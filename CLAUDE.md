@@ -21,9 +21,13 @@ Several chats work on this repo at once. Jeremy is the designer and decides; the
 - **The board:** read `docs/board.md` when you start and after every pull; update it before you push (what
   you're on, requests, findings that matter to other lanes). It replaces Jeremy relaying messages by hand.
 - **Before every push:** `git fetch` and rebase onto origin/main; `./check_godot.sh`; if the push touches `scripts/`
-  or `content/`, `~/gbr/checks/diffcheck.sh <your repo or worktree>` (the ten differential checks, ~1 minute; it must
-  exit 0: any check failing that isn't in `~/gbr/checks/known_failures.txt`, or any `INVALID`, blocks the push until
-  fixed, or the difference is explained on the board to design for Jeremy to accept; see `~/gbr/checks/README.md`); after any change to
+  or `content/`, `~/gbr/checks/diffcheck.sh <your repo or worktree>` (the differential checks; ~20 minutes in full with three
+  lanes on the PC; it prints its run time; it must exit 0: any check failing that isn't in `~/gbr/checks/known_failures.txt`, or any `INVALID`, blocks the push until
+  fixed, or the difference is explained on the board to design for Jeremy to accept; see `~/gbr/checks/README.md`). **Methods 10 (2026-11-28 12:44):** diffcheck runs every **sealed** check from
+  its folder (a check is sealed when its folder holds a `SEALED` file; no hand-kept list), grouped by game; a push runs
+  the fast set (`--fast`: the checks for the files it touches plus a fixed core), and the Lead's watcher runs the full
+  set after every push to origin/main and on a failure the Lead sends it to the pushing lane; a release runs the full set (main builds
+  this after 0.1.9; until then, the full list as now); after any change to
   `scripts/dev/bot.gd`, `refcheck.sh` (3:11 and 5:5 must not drop); `tools/check_board.sh` (fails when docs/board.md
   is 50 KB or more: archive answered requests to docs/board-archive.md); `git status` (no game data, no saves).
 - **WIP branches (Methods 8):** after every finished item, push it to your lane's WIP branch
@@ -35,6 +39,11 @@ Several chats work on this repo at once. Jeremy is the designer and decides; the
   `docs/strategy/<game>.md` (one game), one line with its tag (*seen* / *code* / *book* / *players* / *Jeremy*) and
   where it was learnt; don't edit the sections. The Lead folds the Inboxes in daily (Jeremy, Gold Box Guide 1, 2026-11-20).
 - **Ending a chat:** board updated, repos pushed, lab archive saved, a dated entry at the top of ai-business-ideas `plans/chat-log.md`,
-  and the next chat's opening post. A chat that ends mid-task leaves the task on the board as open.
+  and the next chat's opening post. **The chat-log entry is about five lines** (Methods 10): what landed; the commits;
+  differences found (kind, main path or new area); the weekly usage % at the end (the Lead ranks each run's own
+  tokens in the evening summary: with lanes in parallel, the weekly % isn't one run's); next. Detail goes in commit messages and the lane's docs. Routine opening posts don't ask for a review first. A chat that ends mid-task leaves the task on the board as open.
+- **Evidence behind a decision** (Methods 10): a film or a save cited for a ruling names its frame or byte, and is
+  confirmed by a second look (another frame, another run, or the reconstruction's routine) before it goes to Jeremy, the
+  Lead or the Decisions (Q41 went to Jeremy on a misread film).
 - **Questions for Jeremy:** design and priority questions go to him directly; keep them few and ready to answer
   (options and a recommendation). Everything else, decide within your lane and log it.
