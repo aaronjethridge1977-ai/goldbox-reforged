@@ -2,17 +2,19 @@
 
 ## Download
 
-**Windows:** **[Download Gold Box Reforged 0.1.8 for Windows (zip)](https://github.com/aaronjethridge1977-ai/goldbox-reforged/releases/download/v0.1.8/goldbox-reforged-0.1.8-windows.zip)**
+**Windows:** **[Download Gold Box Reforged 0.1.9 for Windows (zip)](https://github.com/aaronjethridge1977-ai/goldbox-reforged/releases/download/v0.1.9/goldbox-reforged-0.1.9-windows.zip)**
 1. Unzip it (right-click, Extract All).
 2. Run `GoldBoxReforged.exe` (the build is unsigned, so Windows may warn: More info, Run anyway).
 3. Choose your *Pool of Radiance* folder (the one with `GEO1.DAX`).
 
-**Linux:** **[Download Gold Box Reforged 0.1.8 for Linux (tar.gz)](https://github.com/aaronjethridge1977-ai/goldbox-reforged/releases/download/v0.1.8/goldbox-reforged-0.1.8-linux.tar.gz)** (64-bit x86)
-1. Extract it (`tar xzf goldbox-reforged-0.1.8-linux.tar.gz`).
+**Linux:** **[Download Gold Box Reforged 0.1.9 for Linux (tar.gz)](https://github.com/aaronjethridge1977-ai/goldbox-reforged/releases/download/v0.1.9/goldbox-reforged-0.1.9-linux.tar.gz)** (64-bit x86)
+1. Extract it (`tar xzf goldbox-reforged-0.1.9-linux.tar.gz`).
 2. Run `./GoldBoxReforged.x86_64`.
 3. Choose your *Pool of Radiance* folder (the one with `GEO1.DAX`; upper- or lower-case file names both work).
 
 **Bring your own copy:** GOG, Steam or the original disks. [All releases](https://github.com/aaronjethridge1977-ai/goldbox-reforged/releases/latest)
+
+**Differences from the original** we know of and haven't fixed: [docs/known-differences.md](docs/known-differences.md).
 
 Found a problem? [Report it](https://github.com/aaronjethridge1977-ai/goldbox-reforged/issues/new/choose) and say where your copy came from (see [Reporting a problem](#reporting-a-problem)).
 
