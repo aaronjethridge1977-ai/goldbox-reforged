@@ -1,0 +1,211 @@
+# Placed treasure in the Forgotten Realms sequels' scripts
+
+Main chat 163 (2026-11-28), for the Sources' requests (Curse (5), Silver Blades (4), Pools (5) on the board): every item
+list a script's TREASURE hands out, read from each game's own files. **Not here yet:** the items monsters carry (their
+records) and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
+TREASURE's address, and the start of the last text printed before it (the area and square still to be named).
+
+How it was read: `tools/ecl.py` (Curse and Silver Blades load their ECL at 0x8000 with Pool's opcode table; Pools with
+`--pools`); Curse's and Silver Blades' TREASURE names an item block of `ITEM<n>.DAX` (each list number is found in the
+ITEM file of its script's number), 63-byte records named by their three words as the game builds them (ours'
+`ItemNames` on the game's START.EXE: the records' cached names are unreliable); Pools' TREASURE carries its items inline
+as `ITEM0.DAX` record numbers counted from 1 (checked against three texts that name the item: 1:19's MACE +4, Kardal's
+dagger in 1:21, the scroll among 1:23's books), named by the words in Pools' GAME.EXE; 255 there is a random scroll.
+Lab: `~/gbr/lab/data/c163/curse/`, `sb/`, `pools/` (`gear.txt`, `items.tsv`, the listings).
+
+## Curse of the Azure Bonds (12 lists; lists 1 and 5 are shops' stock, left out)
+
+- ECL2.2 0x8573 (after "YOU HAVE FOUND THE TREASURE ROOM."): Banded Mail +1; Long Sword +1; Potion Extra Healing; MU Scroll With 3 Spells; MU Scroll With 3 Spells; Ioun Stone Deep Red; Dust of Disappearance; Potion of Speed; Potion of Invisibility; Potion of Giant Strength
+- ECL2.3 0x9441 (after "BONEGRINDER -- BUT YOU'LL PROBABLY TASTE BETTER.'"): Staff Sling +1; Flail +1; Ioun Stone Pink And Green; Girdle of The Dwarves; Bracers AC 4
+- ECL2.4 0x87C9 (after "YOU FIND A LARGE METAL BOX.  DO YOU OPEN IT?"): Flail +2; Mace +2; Bracers ac10; Long Sword +1 Flame Tongue; Long Sword +3 Frost Brand; Elfin Chain Mail; Necklace of Missiles
+- ECL3.16 0x8F03 (after "THE DEAD CLERIC CLUTCHES A BONE WAND."): Wand of Defoliation; Wand of Lightning
+- ECL3.18 0x9A48 (after "YOU HAVE FOUND A CACHE OF JEWELS AND GEMS!"): Clrc Scroll With 3 Spells; Gloves of Thievery
+- ECL4.32 0x954C (after "YOU WISH TO PURCHASE MAGIC, YES?"): Arrow +1; Dart of Hornets Nest; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; Wand of Magic Missiles; Potion of Invisibility; Potion of Speed; Potion Extra Healing; Javelin of Piercing
+- ECL4.33 0x8F0E (after "YOU SUCCEEDED!"): Arrow +2; Wand of Paralyzation; Long Sword +2 Berserker
+- ECL4.37 0x80AD (after "YOU DISCOVER A SMALL MAGIC SHOP."): Arrow +1; Dart of Hornets Nest; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; Wand of Magic Missiles; Potion of Invisibility; Potion of Speed; Potion Extra Healing; Javelin of Piercing
+- ECL5.51 0x8FC3 (after "AMONG HIS TREASURES YOU FIND THE HELM OF DRAGONS."): MU Scroll With 3 Spells; MU Scroll With 3 Spells; MU Scroll With 3 Spells; Robe of Powerlessness; Ioun Stone Scarlet And Blue; Ring of Wizardry; Wand of Ice Storm; Wand of Fireballs
+- ECL6.64 0x948F (after "WILL YOU?'"): Long Sword +2 Berserker; Long Sword -2 Cursed; Robe of Vermin; Robe of Powerlessness; Hat of Stupidity; Gauntlets of Fumbling; Bracers ac10; Plate Mail Vulnerability
+- ECL6.64 0x9575 (after "THESE ITEMS MAY HELP YOUR QUEST.'"): Staff Sling +3; Ring Of Prot. +2; Scroll Of Prot. Paralyzation; Ring of Invisibility; Light Crossbow +5; Blessed Quarrel
+- ECL6.66 0x8F55 (after "JUST AS THE DYING MAN DESCRIBED, YOU LOCATE A CACHE."): Gauntlets of Dexterity; Girdle of Giant Strength; Long Sword +5
+
+ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another way, or unused).
+
+## Secret of the Silver Blades (39 lists; list 16 is the first shop's stock, left out)
+
+- ECL1.16 0x824B (after "'WE SCRAPED TOGETHER SOME EQUIPMENT AND MONEY FOR YOU. ALAS,"): Plate Mail +1; Shield +2; Long Sword +1; Mace +1; Halberd +2; Bracers AC 6; Wand of Ice Storm; Gauntlets of Ogre Power; Scale Mail +2; Leather Armor +1; Arrow +1; Mage Scroll 3 Spells
+- ECL1.16 0x8822 (after "A FIGHTER ANSWERS THE DOOR, 'MARCUS IS INVOLVED AND CANNOT B"): Wand of Magic Missiles; Arrow +1; Mage Scroll 3 Spells; Cler Scroll 3 Spells; Dart of Hornet's Nest
+- ECL1.16 0x89BA (after "'WE HAVE FOUND MARCUS' STASH OF ITEMS AND ARE SELLING THEM O"): Wand of Magic Missiles; Arrow +1; Mage Scroll 3 Spells; Cler Scroll 3 Spells; Dart of Hornet's Nest
+- ECL1.32 0x905E (after "A DRAGON AND GIANTS GUARD A SMALL TREASURE."): Flail +2; Ring Of Prot +2; Wand of Fireballs; Shield +2
+- ECL1.32 0x9145 (after "HE'S WAITING FOR YOU!"): Cloak of Displacement; Ring of Invisibility; Plate Mail +2; Long Sword +2
+- ECL1.32 0x9266 (after "SEARCHING THE CATAFALQUE CAUSES THE BODY TO DISINTEGRATE."): Scroll Of Prot Dragon Breath; Leather Armor +5; Dagger +2
+- ECL1.33 0x8842 (after "THE MAGES "): Mace +2; Banded Mail +2; Shield +2; Wand of Ice Storm
+- ECL1.33 0x88B2 (after "THE PRIESTS "): Long Sword +2; Shield +2; Plate Mail +2; Necklace of Missiles
+- ECL1.33 0x894F (after "COMMON THREAT."): Mace +2; Banded Armor +2; Shield +2; Wand of Ice Storm; Long Sword +2; Shield +2; Plate Mail +2; Necklace of Missiles
+- ECL1.33 0x89E4 (after " MAGES! "): Mace +2; Banded Armor +2; Shield +2; Wand of Ice Storm; Long Sword +2; Shield +2; Plate Mail +2; Necklace of Missiles
+- ECL1.33 0x8A2D (after " PRIESTS!"): Mace +2; Banded Armor +2; Shield +2; Wand of Ice Storm; Long Sword +2; Shield +2; Plate Mail +2; Necklace of Missiles
+- ECL1.33 0x8C93 (after "THE TREMENDOUS WYRM ATTACKS!"): Bracers AC 4; Potion of Speed; Composite Long Bow +2
+- ECL1.34 0x8BCC (after "THIS IS THE ARMORY. BLACK CIRCLE GUARDS ATTACK!"): Quarter Staff +2; Dagger +2; Dart of Hornet's Nest
+- ECL1.34 0x943D (after "THIS IS THE LIBRARY. YOU FIND SOME SCROLLS."): Mage Scroll 3 Spells; Mage Scroll 3 Spells; Cler Scroll 3 Spells
+- ECL1.34 0x996E (after "YOU'VE ENTERED THE INNER SANCTUM OF THE BLACK CIRCLE!  MAGES"): Girdle of Giant Strength; Bracers AC 3; Wand of Lightning
+- ECL2.49 0x84DC (after "YOU FIND SOME VALUABLES!"): Ring of Fire Resistance; Plate Mail +3; Long Sword +3; Shield +3; Composite Long Bow +2; Arrow +2
+- ECL2.49 0x8677 (after ""): Periapt of Health; Mage Scroll 3 Spells; Wand of Fireballs; Potion of Speed; Potion of Giant Strength; Elixer of Youth
+- ECL2.49 0x8B25 (after "YOU FIND THEIR CACHE OF GEMS."): Boots of Speed; Dart of Hornet's Nest; Potion of Invisibility; Trident +3; Mace +4; Ring Of Prot +2
+- ECL2.49 0x8CBC (after "A LARGE POUCH LIES ON THE GROUND. IT CONTAINS GEMS AND ITEMS"): Ring Of Prot +3
+- ECL2.50 0x84DF (after "YOU FIND SOME ITEMS IN A SECRET COMPARTMENT."): Stone of Good Luck; Cler Scroll 3 Spells; Mage Scroll 3 Spells; Mage Scroll 3 Spells
+- ECL2.50 0x8671 (after "YOU ATTACK!"): Eyes of Charming; Necklace of Missiles
+- ECL2.50 0x8C21 (after "YOU FIND SOME EQUIPMENT AND MONEY!"): Ring of Wizardry; Wand of Lightning; Wand of Ice Storm; Wand of Paralyzation; Potion Extra Healing; Potion Extra Healing; Bracers AC 3; Quarter Staff +3
+- ECL2.50 0x8DDC (after "ON CLOSER EXAMINATION, YOU SEE AN OPEN CHEST FILLED WITH EQU"): Long Sword vs Giants; Banded Mail +5; Cloak of Displacement
+- ECL2.52 0x97AB (after "YOU HAVE FOUND A CACHE OF WEAPONS AND ARMOR."): Bracers AC 4; Shield +3; Dart of Hornet's Nest; Potion Extra Healing; Potion Extra Healing; Potion of Invisibility; Battle Axe +2; Dagger +3; Morning Star +2; Hand Axe +2; Chain Mail +3; Shield +3
+- ECL2.64 0x8809 (after "THEY ATTACK!"): Bracers AC 3; Fine Long Bow
+- ECL2.64 0x8C6F (after " YELLS, 'THE TORTURE CHAMBER IS AN ILLUSION! WE ARE ALMOST S"): Arrow +4; Plate Mail +3; Shield +3; Composite Long Bow +2
+- ECL2.65 0x91A2 (after "THE PYRO-HYDRAS REMAIN."): Bracers AC 2; Wand of Paralyzation; Necklace of Missiles
+- ECL2.65 0x992F (after "THE PYRO-HYDRAS ATTACK!"): Flail +4; Shield +4; Plate Mail +3; Long Sword +3
+- ECL2.66 0x8E5D (after "THE MAGICAL AURA DISAPPEARS!"): Scimitar +4; Quarter Staff +4; Dart +3; Wand of Fireballs; Staff Sling +3
+- ECL2.68 0x8727 (after "SCATTERED ACROSS THIS ROOM ARE JUGS, FLASKS AND ASSORTED ALC"): Potion of Giant Strength; Potion Extra Healing; Potion of Speed; Potion Extra Healing
+- ECL2.68 0x87CB (after "SEARCHING REVEALS SOME INTERESTING SCROLLS."): Mage Scroll 3 Spells; Mage Scroll 3 Spells
+- ECL2.68 0x8F52 (after "A SKELETON WEARING CHAINMAIL IS CHAINED TO THE WALL. THE ARM"): Chain Mail +3
+- ECL3.81 0x95A7 (after "THE KING THANKS YOU AND GIVES YOU HIS TREASURE ..."): Long Sword +4; Shield +4; Plate Mail +4; Dagger +3; Potion Extra Healing; Potion Extra Healing; Potion Extra Healing
+- ECL3.81 0x96F1 (after "THE KING'S TREASURE IS AT YOUR FEET."): Long Sword +4; Shield +4; Plate Mail +4; Dagger +3; Potion Extra Healing; Potion Extra Healing; Potion Extra Healing
+- ECL3.82 0x973A (after "'MAY TYR GO WITH YOU.' "): Silver Long Sword +5; Silver Shield +5
+- ECL3.97 0x821C (after "A CACHE OF GEMS AND ITEMS IS HIDDEN BEHIND A LOOSE STONE."): Elixer of Youth; Potion of Speed; Long Bow +2
+- ECL3.97 0x8773 (after "YOU DISCOVER A TRAPDOOR. BENEATH IS A VALUABLE CACHE."): Wand of Paralyzation; Shield +2; Trident +3; Potion of Invisibility
+- ECL3.97 0x8A3C (after "IT IS OBVIOUS WHY THE ROOM WAS SO VICIOUSLY GUARDED. GEMS AN"): Hammer +4; Scimitar +5; Bracers AC 3; Potion of Giant Strength; Potion Extra Healing
+- ECL3.97 0x8CCE (after "YOU FIND SEVERAL POTIONS THAT ARE STILL GOOD."): Potion of Giant Strength; Potion of Speed; Elixer of Youth; Potion Extra Healing
+
+## Pools of Darkness (135 lists; 1:1's arena list left out)
+
+- ECL1.16 0x945F (after "'GOOD. I KNOW IT IS CUSTOMARY TO PAY AN ADVANCE FO"): Cleric Scroll 3 Spells; Cleric Scroll 3 Spells; Cleric Scroll 3 Spells
+- ECL1.17 0x954B (after "THEY ATTACK!"): item in cell [00C0]; item in cell [00C1]; random scroll
+- ECL1.17 0x9564 (after "THEY ATTACK!"): Composite Short Bow +4; Sling +4; Scale Mail +4; random scroll; random scroll
+- ECL1.18 0x82B7 (after "'HERE IS SOME MAGIC THAT I HAVE SAVED FOR SUCH AN"): Sling +4; Dart +4; Dart +4; Ring; Ring Of Prot from evil
+- ECL1.18 0x8DFB (after "'PLEASE ACCEPT THIS. I THINK YOU WILL NEED IT MORE"): vorpal Long Sword
+- ECL1.19 0x933C (after "'I'LL SELL THIS TO YOU FOR 10 GEMS. IT'S A MACE +4"): Mace +4
+- ECL1.20 0x8BF2 (after "OGRES AND A HILL GIANT SEARCH THE BLACKSMITH'S SHO"): Helm; Banded Mail; Bastard Sword; Short Sword +2; Bolt +4; Leather Armor +4
+- ECL1.20 0x8EAA (after "A WOMAN AND TWO CHILDREN COWER IN THE BACK OF THE"): Leather Armor +4; Arrow +1; Arrow +1
+- ECL1.20 0x93A2 (after "VAMPIRES LEAP TO PROTECT THEIR COFFINS."): Blessed Bolt; Blessed Bolt
+- ECL1.20 0x9927 (after "THERE IS A LOOSE PILE OF LOOT IN THIS ROOM."): Arrow +2; Arrow +2; Light Crossbow +3; Javelin +4; Javelin +4; Bolt +3
+- ECL1.20 0x9A72 (after "CLOUD AND FIRE GIANTS GUARD A PILE OF TREASURE."): Arrow +4; Chain Mail +4; Leather Armor +4
+- ECL1.20 0x9D1F (after "YOU ENTER A RANSACKED TRAVELER'S SUPPLY STORE. UND"): Trident +3; Dagger +3; Light Crossbow +1; Potion of Speed; Potion of Speed
+- ECL1.21 0x9614 (after "YOU RECOGNIZE THE DAGGER AS THE ONE WORN BY KARDAL"): Dagger +4
+- ECL1.21 0x999E (after "'SO! YOU WOULD PLUNDER WHAT IS OURS? WE WILL EAT W"): Long Sword vs Giants; Arrow +2; Bolt +4; Bolt +4; Shield +3; Dagger +3
+- ECL1.21 0x9C49 (after "YOU HAVE FOUND THE SHAMANS VAULT."): Robe; Flail; Cleric Scroll 3 Spells; Ring of Fire Resistance; Scimitar +3
+- ECL1.22 0x81F9 (after "'KIMARR REQUIRES US TO KILL YOU. WE MUST OBEY ORDE"): random scroll; Cloak Of Prot +1; Hammer +1
+- ECL1.22 0x8AA1 (after "THE DROW ARE NOT PLEASED."): Arrow +1; Light Crossbow +1; random scroll
+- ECL1.22 0x8B58 (after "TWO PHLAN GUARDS ARE CHAINED HERE. THEIR OGRE GUAR"): Hand Axe; Broad Sword; Dagger +1; Dart +2
+- ECL1.22 0x8D66 (after "IT SLIDES TO THE FLOOR."): Quarter Staff +3; Mage Scroll 3 Spells
+- ECL1.22 0x9206 (after "THEY DRAW WEAPONS."): Battle Axe +3; random scroll
+- ECL1.22 0x95F9 (after "KIMARR TRANSFORMS INTO A BLUE DRAGON."): Arrow +1; Long Sword +3; Ring of Electrical Immunity; random scroll
+- ECL1.22 0x9D76 (after "'TAYDOME'S SPELL DOES NOT WORK OUTSIDE THE KEEP.'"): Bolt +1; item in cell [00B3]
+- ECL1.23 0x99BC (after "OPENING BOOKS AT RANDOM, YOU FIND A SCROLL."): Mage Scroll 3 Spells
+- ECL1.23 0x9A75 (after "YOU FIND A WAND THAT HAS FALLEN BEHIND SOME BOOKS."): Wand of Magic Missiles
+- ECL1.32 0x8858 (after "SHE VANISHES THROUGH THE SOUTH DOOR."): Ring of Vulnerability
+- ECL1.32 0x96D9 (after "SHE MOTIONS TO THE GUARDS AND THEY FALL UPON YOU."): Two-Handed Sword +2; Trident +3; Javelin +4; Fine Long Bow; Cloak Of Prot +3; Ring of cold resistance
+- ECL1.33 0x8CDE (after "IN THE CORNERS AND SCATTERED ACROSS THE FLOOR ARE"): Leather Armor +4; Bolt +3; Scroll Of Prot Dragon Breath; Battle Axe +4
+- ECL1.33 0x8DE8 (after "THE DRAGONS FEEL YOUR BODY WARMTH AND WARN MODTHRY"): Wand of Ice Storm; Mage Scroll 3 Spells; Ring; Battle Axe; Long Sword +4; Short Sword +2
+- ECL1.33 0x9016 (after "THEY ATTACK!"): Bastard Sword; Scimitar +4; Short Bow; Arrow; Plate Mail; Bolt +2; Hammer +2; Quarter Staff
+- ECL1.33 0x9128 (after "BLACK DRAGONS ARE PAYING HOMAGE TO THE DRAGON WHIC"): Wand of Paralyzation; Mace +3; Long Bow; Dart of Hornet's Nest; Robe
+- ECL1.33 0x92AE (after "MODTHRYTH HEADS TOWARD THE NORTHEAST WALL AS THE D"): Spear; Elfin Chain; Flail +4; Ring; Ring; Long Sword +1; Ring Mail +4; Shield
+- ECL1.33 0x9B19 (after "RATS SCURRY BETWEEN YOUR LEGS AS YOU PICK THROUGH"): Short Sword +4
+- ECL1.33 0x9D56 (after "YOU FIND A CACHE UNDER A PILE OF DEBRIS."): item in cell [00C0]
+- ECL1.34 0x82BC (after "YOU STUMBLE UPON A GROUP OF ROGUES."): Javelin +4; Javelin +4
+- ECL1.34 0x83AA (after "DUMPED IN THE CORNER IS THE ROTTING CORPSE OF A KI"): Composite Long Bow; Club; Cloak; Long Sword; Ring Mail; Plate Mail +2; Plate Mail +2; Short Sword +2; Arrow +4; Sling +4; Short Sword +3; Banded Mail +4; Bolt +4; Elfin Chain +4; Light Crossbow +4
+- ECL1.34 0x970C (after "YOU SEARCH THE HOLE AND FIND A MODEST HORDE."): Arrow +4; Necklace of Missiles; Ring of Fire Resistance; Flail +4; Mace +4; Long Sword +4; Silver Shield +3; Bracers AC 2
+- ECL1.34 0x99DA (after "'IT MAY HELP ME MORE IF YOU HAD THESE.'"): Trident +4; Helm +4
+- ECL1.35 0x9145 (after "BOWS TWANG! TRANED FALLS!"): Composite Short Bow +4; Arrow +3; Drow Long Sword +1; Drow Chain +3; Bracers AC 4
+- ECL1.35 0x995B (after "THE ABBESS PURSUES YOU!"): Drow Long Sword +3; Drow Chain +3; Composite Long Bow +4
+- ECL1.36 0x8A05 (after "THE CHANCELLOR COVERS ARCAM'S RETREAT!"): Cloak of Displacement; Long Sword +4; Quarter Staff +4
+- ECL1.36 0x9245 (after "'DO NOT REST UNTIL ARCAM IS DEAD!' WITH A LAST SHU"): Ring Mail +4; Silver Shield +3
+- ECL1.36 0x956A (after "ARCAM'S TREASURE TROVE!"): Cloak Of Prot +3; Scimitar +4; Eyes of Charming; Potion of Healing
+- ECL1.37 0x86AA (after "'I'M GLAD TO HEAR IT. HERE, TAKE THIS SHIELD. CALL"): Silver Shield +4
+- ECL1.37 0x9245 (after "COFFINS IN THIS ROOM HAVE BEEN BROKEN INTO AND A R"): Helm +2; Bolt +3; Hammer +1; Battle Axe +4
+- ECL1.37 0x97F8 (after "YOU FIND A SACK OF LOOT TUCKED BEHIND A CHEST."): Ring; Dart +4; Ring of Blinking; Plate Mail +4
+- ECL1.39 0x9076 (after "AN OPEN CHEST."): Potion Extra Healing; Potion Extra Healing; Potion Extra Healing; Fine Long Bow +2; vorpal Long Sword; Plate Mail +4
+- ECL1.39 0x9463 (after "THE TRAP IS DISARMED AND THE CHEST OPENS."): Elfin Chain +4; Ring of Blinking; Potion of Invisibility; Potion Extra Healing; Potion Extra Healing; Potion Extra Healing
+- ECL1.39 0x96AA (after "YOU FIND TREASURE."): Boots of Speed; Boots of Speed; Boots of Speed; Girdle of Giant Strength; Girdle of Giant Strength; vorpal Long Sword; vorpal Long Sword; Bracers AC 2; Fine Long Bow +2; Silver Shield +4
+- ECL1.40 0x87A4 (after "A CHEST LIES OPEN BEFORE YOU."): Potion Extra Healing; Potion Extra Healing; Potion Extra Healing; Ring Of Prot +5; Flail +4; Mace +4
+- ECL1.41 0x8405 (after "SOME ELVES BRING TREASURE."): Drow Long Sword +1; Drow Chain +1; Light Crossbow Cursed -3
+- ECL1.48 0x8BBE (after "'KILL THEM! BUT QUIETLY.'"): Dart +4; Bolt +4; Ring of cold resistance
+- ECL1.48 0x8F8D (after "IN THE CENTER OF IT, A NECKLACE GLEAMS!"): Necklace of Missiles
+- ECL1.48 0x92EA (after "EVIL CLERICS ESCORT SOME DROW!"): Elfin Chain +2; Dagger +4; Trident +4; Cleric Scroll 3 Spells; Light Crossbow +4; Dart +4
+- ECL1.49 0x8E1A (after "YOU UNMASK ZHENTIL ILLUSIONISTS!"): Dart +4; Cloak Of Prot +2
+- ECL1.50 0x8D78 (after "YOU FIND MORE VALUABLES ON THE VAMPIRE'S BODY."): Arrow +3; Wand of Fireballs; Potion of Invisibility
+- ECL1.50 0x9038 (after "WHAT WAS ONCE A STATELY LIBRARY IS NOW IN UTTER CH"): Cleric Scroll 3 Spells; Cleric Scroll 3 Spells
+- ECL1.51 0x860A (after "THEY ATTACK!"): item in cell [00C0]; item in cell [00C1]; random scroll
+- ECL1.51 0x8623 (after "THEY ATTACK!"): Javelin +4; Two-Handed Sword +4; Elixir of Youth; random scroll; random scroll
+- ECL1.52 0x8923 (after "MAGES ARE ARGUING OVER HOW TO BEST TAKE ADVANTAGE"): Dart +4
+- ECL1.52 0x8B70 (after "DO YOU LEAVE?"): Dart +4
+- ECL1.52 0x8F45 (after "'MY FRIENDS! MY FRIENDS! I AM FOREVER IN YOUR DEB"): Elixir of Youth; Elixir of Youth; Potion of Healing; Potion of Healing
+- ECL1.52 0x9287 (after "'OH, THANK YOU! BUT BEFORE YOU GO, TAKE THESE. MY"): Scimitar +4; Scale Mail +4
+- ECL1.52 0x9327 (after "'DEFILERS!'"): Arrow +4; Cleric Scroll 3 Spells; Staff Sling +4; Hammer +4
+- ECL1.52 0x9537 (after "MANY OF THE CAPTIVES' BELONGINGS ARE THROWN IN THI"): Boots of Speed; Arrow; Long Sword; Shield +2; Club; Ring Mail +2; Belt; Short Sword; Helm +2; Long Sword +3; Cloak; Leather Armor; Long Bow; Boots; Ring Mail
+- ECL1.52 0x9DAA (after "MAGES LEAP UP FROM THE DEVICE THEY ARE WORKING ON."): Trident +4; Ring Mail +4; Leather Armor +4; Plate Mail +2; Shield +3; Long Sword +3
+- ECL1.53 0x8653 (after "YOU PRY THEM LOOSE AT GREAT COST, THEN RETURN THE"): Scale Mail +4
+- ECL1.53 0x8770 (after "DO YOU USE YOUR TOOLS TO FASHION A WEAPON FROM THE"): item in cell [00BF]
+- ECL1.53 0x8BD8 (after "YOU ALSO FIND A WEAPON."): Dagger +4
+- ECL1.54 0x8528 (after "SILENCE DROPS LIKE A CURTAIN AROUND YOU. A STRONG"): Robe; Boots; Hammer +1; Cloak Of Prot +1
+- ECL1.54 0x8BC0 (after "IT THEN FADES AWAY."): Potion of Speed; Ring Of Prot +4; Drow Long Sword +1
+- ECL1.54 0x979F (after "'THERE IS MORE THAN ENOUGH HERE TO EQUIP MY BAND"): Hammer +4; Two-Handed Sword +3; Wand of Lightning; Quarter Staff +4; Helm +3; Elfin Chain +3
+- ECL1.55 0x91D2 (after "'HERE, PUT THIS TO GOOD USE.'"): Staff Sling +4
+- ECL1.64 0x813B (after "ONE PULLS SASHA THROUGH THE DOOR WHILE THE OTHERS"): Arrow +3; Cloak of Displacement; Dart +4; Quarter Staff +4; Composite Short Bow +4; Arrow +4; Arrow +3; Arrow +3
+- ECL1.64 0x8B96 (after "YOU FIND THE TOWN TREASURY."): Short Sword +4; Elfin Chain +3; Javelin of Lightning; Bracers AC 2; Ring Of Prot +4; Shield +4; Javelin +4; Bolt +4; Bolt +4; Banded Mail +4; Plate Mail +4; Arrow +3; Arrow +2
+- ECL1.64 0x8F05 (after "THEIR TWISTED GLEE TURNS TO MENACE AS THEY NOTICE"): Cloak Of Prot +4; Composite Long Bow +4; Arrow +2; Arrow +2; Plate Mail +3; Scimitar +3; Cloak Of Prot +4; Arrow +2
+- ECL1.64 0x9517 (after "'HERE TAKE THIS, IT IS ALL I HAVE.'"): Ring Of Prot +2; Ring Of Prot +2
+- ECL1.64 0x9A4B (after "GOLD TOTEMS AND OTHER RELICS ARE ARRANGED ON THE A"): Composite Long Bow +3; Arrow +4; Shield +3; Staff Sling +3; Arrow +3; Arrow +3
+- ECL1.65 0x8A48 (after "RAKSHASA ARE REVEALED! THEY SCATTER TO ATTACK."): Hammer +4; Javelin +4; Two-Handed Sword +4; Arrow +4
+- ECL1.65 0x91D2 (after "YOU STEP AMONG REMAINS OF PRIOR VICTIMS."): Helm +4; Plate Mail +4; Ring Of Prot +4; Arrow +4; Staff Sling +2; Arrow +3; Arrow +3; Arrow +3
+- ECL1.66 0x82F0 (after "'SPLENDID! HERE, TAKE THESE. THEY WILL HELP GREATL"): Light Crossbow +4; Bolt +4; Blessed Bolt; Blessed Bolt; Blessed Bolt; Blessed Bolt
+- ECL1.66 0x87E9 (after "HER BEARING IS MORE CONFIDENT AS SHE DIRECTS THE K"): Elfin Chain +4; Arrow +4; Fine Long Bow +2; Light Crossbow +3; Bolt +4
+- ECL1.66 0x8F1E (after "YOU STRIP THE ARMOR OFF THE SKELETON, SCATTERING I"): Girdle of Giant Strength; Blessed Bolt; Blessed Bolt; Bolt +4; Light Crossbow +2
+- ECL1.66 0x90FC (after "YOU FIND A STASH OF ARCHERY SUPPLIES."): Composite Long Bow +3; Arrow +4; Bolt +4; Blessed Bolt; Blessed Bolt; Blessed Bolt; Blessed Bolt; Light Crossbow +3
+- ECL1.67 0x871C (after "THE CLERICS LEFT A FEW THINGS BEHIND."): Quarter Staff +1; Staff Sling +1; Cleric Scroll 3 Spells; Mace +2; Boots of Speed
+- ECL1.68 0x8CAA (after "SHE RELEASES THE SPIDER. DRAWING A SWORD, SHE JOI"): Ring Mail +4; Dart +4
+- ECL1.68 0x8E15 (after "THE DROW FROM THE TEMPLE ARE HERE, ONLY NOW THE SP"): Dart +4; Ring Mail +4
+- ECL1.69 0x8A07 (after "THE ATTENDANT SEES YOU AND RAISES THE ALARM."): Battle Axe +4; Drow Long Sword +1; Drow Long Sword +1; Drow Chain +1; Drow Chain +1
+- ECL1.69 0x8AEC (after "YOU ARE SEEN! THE ATTENDANTS ATTACK!"): Potion of Healing; Potion of Healing
+- ECL1.69 0x9110 (after "DROW GUARD SOME SLAVES."): Fine Long Bow; Light Crossbow +1; Bolt +1
+- ECL1.69 0x91CC (after "DO YOU RESCUE THIS GROUP?"): random scroll; Helm +2; Arrow +3
+- ECL1.69 0x931F (after "YOU RAISE YOUR WEAPONS AND BURST INTO THE ROOM."): Drow Long Sword +1; Drow Long Sword +3; Drow Chain +1; Drow Chain +3; Drow Long Sword +1; Drow Chain +1
+- ECL1.70 0x8939 (after "GUARDS FORM A FIGHTING LINE. A FEW STREAK FOR A SI"): Flail +4
+- ECL1.70 0x8FB3 (after "YOU FIND A FELLOW HERO - TOO LATE. YOU COMPOSE THE"): Javelin +2; Two-Handed Sword +4; Ring Of Prot from evil
+- ECL1.70 0x9181 (after "YOU RIFLE THEM TO FIND LOOT!"): Dagger +1; Bracers AC 6; Robe; Dagger; Dart +1; Mirror; Mage Scroll 3 Spells; Wand of Ice Storm
+- ECL1.70 0x9506 (after "IMPALED BY LIGHT, EVIL SHADES WAIL AND PERISH. WHA"): Helm +4; Ring Mail +4; Two-Handed Sword; Shield +4; Military Pick; Chain Mail +4
+- ECL1.71 0x8396 (after "THEY ATTACK."): Cloak Of Prot +4; Ring Mail +4; Boots of Speed
+- ECL1.71 0x8660 (after "SILK SPEAKS."): Drow Long Sword +3; Drow Chain +3; Drow Long Sword +3; Drow Long Sword +3; Cleric Scroll 3 Spells; Mage Scroll 3 Spells
+- ECL1.73 0x976C (after "ASHES AND RUIN."): Sling +4; Scale Mail +4; Leather Armor +4; Potion of Healing
+- ECL1.73 0x9915 (after "AHA! WEAPONS!"): Staff Sling +3; Arrow +2; Trident +2; Bolt +3; Bolt +3; Dart +3
+- ECL1.73 0x992E (after "AHA! WEAPONS!"): Staff Sling; Dart +3; Javelin +3; Cloak Of Prot +2; Light Crossbow +1; Arrow +2
+- ECL1.74 0x9987 (after "THEY MOVE TO STOP YOU!"): Light Crossbow +3; Bolt
+- ECL1.74 0x99F3 (after "HERE ARE GOTHMENES' FAVORITES - STUDIES IN TERROR!"): Dagger +3; Javelin +3; Arrow +2; Arrow +3; Arrow +3; Arrow +1; Helm +3; Composite Long Bow +2
+- ECL1.74 0x9BD7 (after "LOOT!"): Arrow +3; Arrow +3; Sling +3; Dagger +3; Dagger +3; Javelin +3
+- ECL1.77 0x847C (after "'DEFEAT THEM! KEEP THEM AWAY!'"): Dart +4; Bolt +3; Light Crossbow +3; Staff Sling +3
+- ECL1.77 0x8598 (after "'I MUST PROTECT PETRA, OR ALL IS LOST!'"): Elixir of Youth; Ring of Wizardry
+- ECL1.77 0x8857 (after "TREASURE!"): Dagger +1; Ring; Dart +2; Cloak; Mage Scroll 3 Spells
+- ECL1.80 0x87CF (after "THEY ATTACK!"): item in cell [00C0]; item in cell [00C1]; random scroll
+- ECL1.80 0x87E8 (after "THEY ATTACK!"): Short Sword +4; Chain Mail +4; random scroll; random scroll; random scroll
+- ECL1.81 0x8114 (after "'THIS ISN'T WHAT I SIGNED UP FOR.'"): Elfin Chain +1; Short Sword +1; Dagger +2; Dagger +2; Dagger +2
+- ECL1.81 0x8795 (after "THEY HEAR YOU! DROW GRAB WEAPONS."): Bolt +1; Drow Long Sword +1; Drow Chain +1; Fine Long Bow +2; Silver Shield +3
+- ECL1.81 0x88CF (after "EASILY DISPATCHES THEM."): Arrow; Cloak Of Prot +2; Dagger +2
+- ECL1.81 0x8AAD (after "YOU HEAR FOOTSTEPS. A TALL ELF ENTERS THE ROOM."): Composite Long Bow +4; Dagger +2; Dart +2; Dart +2
+- ECL1.81 0x96D5 (after "YOU SEE AMULETS AND DAGGERS."): Dagger +3; Dagger +3; Dagger +3; Dagger +3; Dagger +3; Dagger +3
+- ECL1.81 0x98D8 (after "GUARDS APPEAR."): Chain Mail +4; Elfin Chain +3; Elfin Chain +3; Ring Mail +3; Long Sword +3; Arrow +3; Arrow +3
+- ECL1.81 0x99BB (after "YOU CANNOT SEE DARIS; ONLY HIS GUARDS."): Ring of Invisibility
+- ECL1.82 0x8A17 (after "A ROOMFUL OF DROW TURN TOWARD YOU."): Helm +2; Banded Mail +2; Mirror; Dart +2; Dart +2
+- ECL1.82 0x8C1B (after "THE PETS AND SPIDERS HESITATE, BUT THE GUARDS COMM"): Banded Mail +3; Flail +1; Cloak Of Prot +1; Potion of Speed
+- ECL1.82 0x8E2B (after "DRIDERS AND SPIDERS ARE UPON YOU!"): Elfin Chain +4; Light Crossbow +3; Bolt +3; Bolt +3
+- ECL1.82 0x9131 (after "YOU BEND OVER IT AND PEER INTO THE DEPTHS."): Potion of Speed; Mage Scroll 3 Spells; Mage Scroll 3 Spells
+- ECL1.82 0x932A (after "DRIDERS. YOU SHOULD HAVE KNOWN THEY'D LIKE TO PLAY"): Scimitar +3; Two-Handed Sword +3; Hammer +3; Trident +3
+- ECL1.82 0x9846 (after "HE'S STILL HERE. HE SEEMS TO ENJOY HIS JOB."): Flail +3; Quarter Staff +3; Mace +3
+- ECL1.83 0x8BBA (after "A SCIMITAR!"): Scimitar +4
+- ECL1.83 0x8F29 (after "YOU SPEAR IT."): Scale Mail +4
+- ECL1.83 0x91A8 (after "A DRIDER GALLOPS UP AND PROMPTLY SPEAKS."): Banded Mail +4
+- ECL1.83 0x929C (after "AND ENCOUNTER SPIDERS!"): Javelin +4
+- ECL1.83 0x92A7 (after "AND ENCOUNTER SPIDERS!"): Cloak Of Prot +3
+- ECL1.83 0x92B2 (after "AND ENCOUNTER SPIDERS!"): Arrow +3; Arrow +3
+- ECL1.83 0x9322 (after "YOU FIND ELFIN CHAIN!"): Elfin Chain +4
+- ECL1.83 0x9393 (after "SPIDERS BOIL OUT OF THE HOLE!"): Long Sword +4
+- ECL1.83 0x9492 (after "YOU FIND WEAPONS!"): Arrow +3; Bolt +3; Scale Mail +4
+- ECL1.83 0x957D (after "YOU FIND WEAPONS!"): Banded Mail +4
+- ECL1.83 0x98D1 (after "YOU FIND A WEAPON!"): Trident +3
+- ECL1.83 0x9977 (after "YOU SEE A SLENDER COCOON AMONG WEBS. OPEN IT?"): Javelin +4
+- ECL1.83 0x99DF (after "SOMETHING GLIMMERS!"): Dagger +3
+- ECL1.83 0x9A67 (after "SOMETHING GLIMMERS!"): Light Crossbow +3; Composite Long Bow +3; Arrow +3; Bolt +3
