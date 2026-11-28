@@ -115,7 +115,7 @@ var _kept_prompt := ""
 # HOLD PERSON f1087-f1105, her instant SLEEP f134-f183, CEDRIC's PRAYER f1246; ours drew the pose alone 0.2 s, then
 # SPELL: on row 24 for the spark only). The caster waiting for its SPELL: line (-1: none).
 var _ai_cast_at := -1
-var _ai_cast_dry := false     # that cast finds nothing to aim at (_on_spell_dropped)
+var _ai_cast_dry := 0.0     # that cast finds nothing to aim at: how long its SPELL: line shows (_on_spell_dropped)
 var _kept_items := []
 var _kept_lit := 0
 var _cast_announced := false
@@ -1248,10 +1248,11 @@ func _show_messages() -> void:
 			_kept_prompt = ""
 			_kept_items = []
 			_refresh()
-			if _ai_cast_dry:
-				_ai_cast_dry = false
+			if _ai_cast_dry > 0.0:
+				var hold := _ai_cast_dry
+				_ai_cast_dry = 0.0
 				_ai_cast_at = -1
-				await SafeWait.secs(self, 0.46)     # row 23 then cleared at the drain's end (_aim_end), the box kept
+				await SafeWait.secs(self, hold)     # row 23 then cleared at the drain's end (_aim_end), the box kept
 				continue
 			await SafeWait.secs(self, 0.04)
 			if _ai_cast_at >= 0 and _ai_cast_at < _combatants.size():
@@ -2175,10 +2176,11 @@ func _after_blow(i: int, shown_before: int, weapon: GameItem) -> void:
 ## burst instead (P86); the bolt's crackle walking its squares (COMSPR 6 / 134) is not drawn yet.
 ## A computer caster's begun spell with nothing to aim at (CombatSpells.resolve_pending): its SPELL:<name> on row 23
 ## with the box kept, then row 23 cleared; no pose, spark or sound (DOSBox, Combat Chat 71: o70a f472-f474).
-func _on_spell_dropped(i: int, _id: int) -> void:
+## A weighed instant spell whose aim then finds nothing: the same for ~0.04 s (o70a f1449-f1451: LIRA's SLEEP).
+func _on_spell_dropped(i: int, _id: int, begun: bool) -> void:
 	if paced() and i >= 0 and i < _combatants.size():
 		_ai_cast_at = i
-		_ai_cast_dry = true
+		_ai_cast_dry = 0.46 if begun else 0.04
 
 
 func _on_spell_cast(i: int, id: int, cell: Vector2i, targets: Array) -> void:

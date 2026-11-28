@@ -22,3 +22,5 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 - **CAN MEMORIZE's count with ORIGINAL'S BUGS on** shows a wrapped count in full ("255") in ours; the original prints its first two characters ("25"). Camp, MEMORIZE after a level drain; display; main path; main chat 162 (bug 27, check 618; to Combat).
 
 ## Text timing
+
+- A computer-run caster's spell that finds nothing to aim at: the original shows SPELL:<name> on row 23 for a time that varies (0.46 s for CEDRIC's begun HOLD PERSON early in check 526's fight, 0.12 s for ELWEN's late, 0.04 s for LIRA's weighed SLEEP; likely with how many figures its aim looks through); ours shows it 0.46 s for a begun spell and 0.04 s for a weighed one. Fights, row 23. Text timing, new area. Source: Combat Chat 71 (lab combat71/README.txt section 2; o70a f472, f1446, f1450).
