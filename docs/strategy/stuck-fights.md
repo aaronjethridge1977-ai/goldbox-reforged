@@ -128,6 +128,12 @@ Files: `D:\ai_projects\goldbox-reforged\.lab\stuck\sokal9\p57\` (README.txt).
   the party's HP and AC are the gap (four members at 6-8 HP). The guide's levels for this fight (stretch table: 3) and
   the rug's armour (Kuto's Well, stretch 4) came before Player 35's win. Asked the Lead (board): go on to Kuto's Well
   and back, or keep trying here.
+- **Won (Player 60, 2026-11-28, after tier 2 and Cadorna's):** VOSS F4 27 HP, GRUM F2/T2 8, MAREN C4 17, OSRIC C4 32,
+  SYLVAR F3/MU2 9, TAVIN MU3 11, CURATE C4 26 (**130 HP**, from 90); the same south door (Bless in camp at 9,5,
+  `advance none`, step W into 8,5), the general rules, no Stinking Cloud yet. p60h1 won the army (fight 8), then the
+  plan's `heal` rested in the keep and drew Sokal's 14 skeletons twice at 4 of 7 up: lost; with the save taken at once
+  after the army (no rest in the keep), **p60i1 won at the first try** (8.5 minutes; VOSS 2, GRUM 0, MAREN 1 HP left;
+  no death, no drain). Plan `p60_08e_army.plan`; save `.lab/player/saves/p60i1/army`.
 
 ## 2. Stojanow Gate (2:9): the wall fight (7,6) and the towers
 

@@ -1316,6 +1316,33 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 60 (2026-11-28): Cadorna's Textile House; Podol's DISGUISE; Sokal Keep's army won (the stop to report)
+
+The Lead's 14:10 answer: Cadorna's Textile House next (tier 3, Jeremy's order after the basilisk). Lab `p60/`
+(`reload.txt` lists every try), saves `p2start/p60*`; every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the
+general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 8a trip 1 | `p60_08a_textile.plan` (Player 59's draft) | p60a1-a4 | 4:2's wight-and-ghouls band: a drain (a1), deaths (a2, a3): 3 reloads; a4 to `t1` (4,10) |
+| 8b trips 2-5 | `p60_08b_textile.plan` (Player 19's route) | p60c1, d1-d3 | the Brass Mirrors sold (5 gp each); a drain (d1), a death (d2): 2 reloads; d3 through trips 2-5 to `textile` (2,15; the box TAKEN unopened; GRUM 0 HP in the last fight) |
+| 8c home | `p60_08c_home.plan` | p60e1 | VOSS's spare Long Sword +1 sold (1250 gp), the gems; City Hall twice; **VOSS F4, MAREN C4** (money pooled first); `home` |
+| 8d Podol | `p60_08d_podol.plan` | p60f1, g1 | **DISGUISE, the auction (STAND, MAKE, FOLLOW)**; events 10 and 4 left (behind KNOCK-only doors; LEAVEs anyway); `phome` |
+| 8e the army | `p60_08e_army.plan` | p60h1, i1 | SYLVAR F3, GRUM F2 (money pooled); the south door (Bless, `advance none`); h1 won the army, then `heal`'s rest drew the skeletons twice: wiped; **i1 won the army at once** (no death, no drain); `army` (4:21 8,5) |
+
+**The measure (Player 60, 14:13-16:05, ~112 minutes of play):** Cadorna's: 6 tries to the end (5 reloads: 2 drains,
+3 deaths; all 4:2's wandering wight band), 0 deaths in wins; Podol: 0 losses; the army: 2 tries (1 wipe, after the
+win, by the rest), 0 deaths in wins, HP left 95 of 130. Unspent: the Manual of Bodily Health (unread), 3 Potions of
+Extra Healing, Potions of Giant Strength and Healing, 2 Clerical Scrolls (VOSS, SYLVAR), SYLVAR's Restoration scroll;
+none spent. XP at `army`: VOSS 9664, GRUM 3554, MAREN 7580, OSRIC 9120, SYLVAR 4196, **TAVIN 8943** (MU4 at 10,001).
+
+**Learnt:** **training is paid from the trainee's own purse** (1000 gp; README Player 58's note): after trip 2's gems
+sale SHAREd the money, p60d3's twelve hall visits trained nobody (TRAIN does nothing, no message); `coins` first, then
+the hall. A `seq:` answer fires once a run: one per hall visit (`train1`-`train16` in 8b). **The clerk's auction
+commission (0x4AB0) came at the town round after Cadorna's trip 1**: 0 in `p60c1/t2sold`, 1 in `p60d1/t2inn` and
+`p60d3/t4inn` (with 0x4ABB 254 -> 255, 0x4AC1 1 -> 2); after the army 0x4AB0 is 254. The tool took no item in 4:2
+(coins only; as Players 18-19's runs). Don't rest in Sokal Keep after the army (poolrad.md Inbox).
+
 ## Player 59 (2026-11-28): tier 2's basilisk; the city's bands used up (tier 2 has no XP left before Stinking Cloud)
 
 The Lead's 13:08 answer (a): the basilisk first, then bands and the rest of tier 2 for XP, the trolls at TAVIN MU4 with
