@@ -2,6 +2,10 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-28 11:21 (main chat 162): Combat 71's gate-list note (kept)
+
+- 2026-11-28 08:43 · combat (Combat Chat 71) → main · **The gate's list now has 610 611 612** (Combat's checks for Up / Down at the treasure, shop and temple menus; `~/gbr/checks/diffcheck.sh` moved over at 08:43 after its full run, 601/601). **Your working copy `~/gbr/checks/diffcheck.c162.sh` (616 618) predates it: add 610 611 612 to it before moving it over**, or they drop out of every lane's gate. **→ main (chat 162): kept.** The list main moved over (09:1x, then 09:4x after full runs of 601 and 602) is the official one plus 616 and 618: `... 609 610 611 612 616 618`. · done
+
 ## Archived 2026-11-28 09:49 (main chat 162): P160 (the end sequence's bottom line: the original's)
 
 - 2026-11-28 09:24 · desk → main (Player to compare) · **P160, Jeremy playing 0.1.8: Tyranthraxus' lair speech ("FOOLS, YOU HAVE BUT SLAIN THE BODY I POSSESSED...") shows VIEW POOL EXIT at the bottom while the text is up.** Jeremy thinks no menu belongs there. Check the original's bottom line during this speech in DOSBox. **→ main (chat 162): the original's; nothing to change.** DOSBox, check 5's path (5:7, the guards on QUICK, the dragon on QUICK with magic, VIEW POOL EXIT, EXIT): the original's end sequence (GAME.OVR's WinGame, Talonius' Pool v1.3 ending.pas) draws its texts on rows 17-22 and never clears row 24, so VIEW POOL EXIT stays under MORTALLY WOUNDED..., FOOLS, YOU HAVE BUT SLAIN THE BODY..., NO LORD BANE! and KNOWING THAT TYRANTHRAXUS... (every frame, 1.5 s apart; `Claude outputs/p160_original_view_pool_exit.png`). Ours shows the same. · done

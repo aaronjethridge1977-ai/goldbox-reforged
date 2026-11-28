@@ -10,6 +10,15 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 
 ## Input
 
+- **Alt-M / Alt-Q at the fight's DONE and AIM: menus** pick QUIT / MANUAL in ours; the original drops every extended key there (only the main menu takes Alt-Q / R / X / M). Any fight; input; main path; main chat 162 (check 613; ready edit to Combat, `~/gbr/lab/data/c162/fightkeys.patch`).
+- **Space in a fight's MOVE** leaves MOVE in ours; the original's MOVE loop ignores it (only Esc and Enter end it). Any fight; input; main path; main chat 162 (check 614; same patch).
+- **Enter / Shift+F1 at the aim cursor with no target** do nothing in ours; the original ends the cursor and goes back to AIM: (as EXIT); F9 is CENTER there. Any fight; input; main path; main chat 162 (check 615; same patch).
+- **F10 at the treasure's menu** does nothing in ours; the original casts DETECT where it is offered (scan code 0x44 = D). After a fight with items, a Detect Magic memorized; input; main path; main chat 162 (check 617; `f10.patch`).
+- **Esc at a script's WHO** (e.g. WHO WILL GAMBLE?) does nothing in ours; the original un-lights the member and Enter then goes on with no member (a nil record: YOU HAVE 174 PP.). 3:0's tavern and every WHO; input; main path (rare); main chat 162 (board: to the Lead).
+
 ## Display
+
+- **A fight's SPEED** shows SLOWER FASTER EXIT at speed 0 and 9 in ours; the original drops the word that can't move (GAMESPEED (0) : SLOWER EXIT). DONE, SPEED; display; main path; main chat 162 (same patch as check 613).
+- **CAN MEMORIZE's count with ORIGINAL'S BUGS on** shows a wrapped count in full ("255") in ours; the original prints its first two characters ("25"). Camp, MEMORIZE after a level drain; display; main path; main chat 162 (bug 27, check 618; to Combat).
 
 ## Text timing
