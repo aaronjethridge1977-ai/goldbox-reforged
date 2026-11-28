@@ -1316,6 +1316,33 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 58 (2026-11-28): party A on Jeremy's tiered route: Kuto's Well, tier 1, Podol Plaza
+
+The Lead's 09:35 answer (leave Sokal Keep's army, train, Kuto's Well), then Jeremy's tiered route (approved 10:09,
+poolrad.md's Inbox: the army waits for tier 3, after Cadorna's). Lab `p58/` (`reload.txt` lists every try), saves
+`p2start/p58*`; every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 4a the boat back, the town, the well, the rug | `p58_04a_kuto.plan` | p58a1-a8 | `rug`: the loadout review (VOSS's Shield +1; MAREN's Chain Mail +1; spares sold, 2063 gp), the well's events, FORCE IT, LOOK at 7,14: Banded Mail +1, Bracers AC 4, Quarter Staff +1. **2 losses** (p58a5, a6: a rest in the well interrupted, the camp again, wiped); won after the 8:29 `inntrip` (an interrupted rest walks to the inn) |
+| 4b the rug's gear, the catacombs, Norris | `p58_04b_kuto.plan` | p58b5-b8 | the Bracers to SYLVAR (no scale mail), Banded +1 to GRUM, Staff +1 to TAVIN; **Norris 2 losses, won at the 3rd** (p58b7: VOSS, OSRIC, the CURATE advancing; 4 knocked out, none dead); `kuto` |
+| 5a training | `p58_05a_train.plan` | p58c1 | VOSS F3, SYLVAR F2; MAREN and GRUM refused: at 0 HP after a street fight ("WE ONLY TRAIN CONSCIOUS PEOPLE") |
+| 5b, 5f the Library's jar and book | `p58_05b_library.plan`, `p58_05f_library2.plan` | p58d3-d30, p58h1-h9 | MAREN C3, GRUM T2 first; both locked doors (8,1 S, 9,14 N) refused PICK and BASH 12 tries running; **with KNOCK** (TAVIN's MU3 spell): the jar (3 Potions of Extra Healing) and the study's Manual of Bodily Health (through the mad man's 11,12) |
+| 5c the Slums' event 19 | `p58_05c_slums19.plan` | p58e1-e7 | **1 loss** (p58e1: walking on hurt with cures only, wiped at 8:29 11,14); `town8` |
+| 5d, 5e, 5g, 5h bands, levels, money | `p58_05d/05e/05g/05h_*.plan` | p58f1-f3, g1, i1, j1-j3 | the cleared Slums and the well's top drew bands only in rests (none on walks or in `campday`); 15 fights at the well gave TAVIN MU3 (KNOCK); the spares sold (GRUM's Short Bow +1) |
+| 6a, 6b Podol Plaza | `p58_06a_podol.plan`, `p58_06b_podol.plan` | p58k1-k3, l1-l3 | SYLVAR MU2, City Hall's clerk; the arena's duel by VOSS (Long Sword +1, Chain Mail); the temple (1,15) behind locked doors by KNOCK; **no DISGUISE prompt and no auction met** on Player 18's route; `podol` |
+
+**Tool (general rules, tactics.py):** Sleep aims within the spell's reach (START.EXE: 7 at MU1, 11 at MU2; at most
+10, Jeremy's army line), not 6; the sleepers already down neither count in a bunch nor are aimed at; no Sleep within 2
+of one laid this fight (p57i8 stacked two). The last two foes standing are walked to at any distance along a route
+round the walls (`_route`), not the greedy steps (p58a4: a zombie behind walls, every member on QUICK, 13 minutes).
+
+**Learnt (plans):** `answerfrom` for an answer that must not fire earlier (KNOCK spent at a Slums door on the way in
+p58h1); a `--after` must name a checkpoint in the plan (p58b1-b4); two reload loops on one DOSBox collide (p58e3-e6:
+stop a loop by its own pgid, `p58/loop.pgid`); New Phlan's shops and halls are shut from hour 14 (`innwait`); sale
+money comes in platinum (`coins ... PLATINUM`); an NPC's items can't be sold; `sell gems share` spreads the money evenly
+(no trainee can pay after it: pool to the trainee with `coins`).
+
 ## Player 57 (2026-11-28): party A created in the original by keys (`create.py`); the clean run from the start
 
 Jeremy's Q42 (2026-11-27 21:38): the Player starts over in the original with party A and beats Pool cleanly; the old

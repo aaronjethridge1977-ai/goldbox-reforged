@@ -1,0 +1,134 @@
+# Player 58, 5h (tier 1's levels and money: "bands near the city for money"): from 5g's `town10` (3:0 inn; the
+# party broke, about 350 gp, so SYLVAR's MU2 refused): sell the spares (GRUM's Short Bow +1, the CURATE's unworn
+# Chain Mail +1), SYLVAR to MU2, the inn; then day rests at the well's top (bands come in rests, not on walks: 5g
+# walked 14 round trips without one), a heal (an interrupted rest walks to the inn) after each, until OSRIC and
+# MAREN have 6001 (C4); then the clerics' hall and the inn.
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|PICK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+picks TAVIN SLEEP, SLEEP
+picks SYLVAR SLEEP
+picks OSRIC HOLD PERSON
+picks CURATE HOLD PERSON
+tactics on
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+answer CHOOSE A FUNCTION|seq:trainM:@SYLVAR,t,y,b
+answer CHOOSE A FUNCTION|seq:trainC:@OSRIC,t,y,@MAREN,t,y,b
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer DO YOU WANT TO TRAIN|YES
+
+
+# (p58j1: the shop asked BREAK IN: closed from hour 14; wait at the inn for the day first)
+innwait
+sellitems GRUM SHORT BOW
+# (p58j2: an NPC's items have no SELL: READY DROP HALVE JOIN ID EXIT)
+sell gems gear
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+coins GRUM GOLD 1000|SYLVAR
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step E
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint town11
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 13,15,16,19,20
+step W
+area 8:29
+alias 8:32
+inntrip
+# (p58a8: the trip's first walk met a fight at 3,1 and its heal camped there again: cures only to the inn)
+norest
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 13,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+norest off
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 13,15,16,19,20
+step W
+area 8:29
+inntrip end
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+xpgoal OSRIC=6001,MAREN=6001 bands3
+campday 1
+heal
+checkpoint bands3
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 13,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innwait
+sell gems share
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint town12

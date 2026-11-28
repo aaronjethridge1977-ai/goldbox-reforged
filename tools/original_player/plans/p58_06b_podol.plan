@@ -1,0 +1,66 @@
+# Player 58, 6b (tier 2, Podol Plaza): from 6a's `podolc` (1:18 14,8 E): the last event (4, 1,15), behind the
+# locked doors 2,13 and 3,15 that refused PICK and BASH in p58k3: KNOCK (TAVIN); GRUM drops the 6 Leather Holy
+# Symbols (weight 256, 0 gp) the robed orc's treasure gave him.
+area 1:18
+rules ../../plans/playthrough.plan
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|VOSS
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|KNOCK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+picks TAVIN SLEEP, SLEEP
+picks SYLVAR SLEEP
+picks OSRIC HOLD PERSON
+picks CURATE HOLD PERSON
+tactics on
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+answer CHOOSE A FUNCTION|seq:trainM:@SYLVAR,t,y,b
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer DO YOU WANT TO TRAIN|YES
+
+
+
+
+drop GRUM LEATHER HOLY SYMBOL
+norest
+walk 1,15 avoid 99
+cure
+checkpoint podol
