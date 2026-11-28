@@ -1,0 +1,89 @@
+# Player 58, stretch 4b (from 4a's `rug`, 8:29 7,14 S): the rug's gear to the guide's members (poolrad.md section 3
+# "Kuto's Well": the Bracers AC 4 to the front-line magic-user, SYLVAR, in place of his scale mail; the Banded Mail
+# +1 to the fighter/thief, GRUM; the Quarter Staff +1 to TAVIN), then down into the catacombs (Player 16's route:
+# the secret door at 5,8 by LOOK) and Norris the Gray (10,3; the Lead's 09:35: the Sleeps on the thickest clump not
+# touching the party, Hold Person on him, the 6-HP members (GRUM, SYLVAR) out of the surround: only VOSS, OSRIC and
+# the CURATE advance), then up again.
+area 8:29
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer CHOOSE A FUNCTION|seq:trainT1:@GRUM,t,y,b
+answer CHOOSE A FUNCTION|seq:trainT2:@GRUM,t,y,b
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+picks TAVIN SLEEP, SLEEP
+picks SYLVAR SLEEP
+picks OSRIC HOLD PERSON
+picks CURATE HOLD PERSON
+tactics on
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+alias 8:32
+trade MAREN BRACERS|SYLVAR
+ready SYLVAR -SCALE MAIL, +BRACERS
+drop SYLVAR SCALE MAIL
+trade VOSS BANDED MAIL +1|GRUM
+ready GRUM -CHAIN MAIL, +BANDED MAIL +1
+drop GRUM CHAIN MAIL
+trade GRUM QUARTER STAFF|TAVIN
+ready TAVIN -QUARTER STAFF +0, +QUARTER STAFF +1
+drop TAVIN QUARTER STAFF +0
+checkpoint rug2
+answerfrom DO YOU WANT TO CLIMB DOWN|YES
+norest
+walk 7,7 avoid 99
+map 8:32
+bumps 8 look
+cure
+walk 7,8 avoid 12
+cure
+walk 5,8 avoid 12
+cure
+walk 5,7 avoid 12
+cure
+walk 5,11 avoid 12
+cure
+walk 5,12 avoid 12
+cure
+walk 5,13 avoid 12
+cure
+walk 4,13 avoid 12
+cure
+walk 1,10 avoid 12
+norest off
+heal
+checkpoint pre12
+advance VOSS,OSRIC,CURATE
+walk 10,3 avoid 99
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+heal
+checkpoint norris
+answerfrom CLIMB UP THE RUNGS|YES
+# (p58b7: CLIMB DOWN still YES at the top: up and down for ever)
+answerfrom DO YOU WANT TO CLIMB DOWN|NO
+walk 7,7 avoid 12
+map
+checkpoint kuto
