@@ -195,7 +195,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   INTEREST (PIC5 66, three frames) at PRESS BUTTON OR RETURN TO CONTINUE. Filmed from check 5's start
   (`data/c163/drg/odrg.sh`; the original eats the first Up after a load): the dragon held its first frame for 8 s;
   with 0x4A6D bit 4 poked into the save (the guards dead: no portrait) it turned (three frames in 3.6 s). Ours turned
-  it both times; now `_pic_drawn` (main.gd). The other candidates (3:0's boat, 5:4's kitchen, 6:1's pens, 7:23's
+  it both times (filmed after the guards: ours before the fix cycled three frames at that menu, windowed on :98 with
+  `drg/drgW.sh`; after it, the first frame held); now `_pic_drawn` (main.gd). The other candidates (3:0's boat, 5:4's kitchen, 6:1's pens, 7:23's
   fountain) follow a step directly.
 
 ## Chat 162: the fight's menus' extended keys, Space in MOVE, Enter at the aim cursor, SPEED at its ends (checks 613-615) and the treasure's F10 (check 617), Combat's files: ready edits; City Hall's Bivant and Zhentil rewards (check 616); the LOOT page's names; bug 27, MEMORIZE after a drain (check 618)
