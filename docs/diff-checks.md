@@ -172,6 +172,32 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 163: Esc at a script's WHO (check 619); bug 28; a portrait stops a menu's picture turning (5:7's dragon)
+
+- **Esc at a script's WHO with no EXIT (input, main path, rare; fixed, check 619).** Talonius' Pool v1.3 charhlp.pas
+  SelectChar: the menu hands Escape back as no key, which clears the pick and keeps asking; Home from no one walks the
+  list to its last member; End from no one follows a nil record; Enter or S leave with whatever is picked, nil too
+  (bug 28). Filmed at 3:0's tavern from check 484's start (`data/c163/o619.sh <out|-> <keys...>`): WHO WILL GAMBLE?
+  SELECT, End lit BAKSHI, Escape lit no one (the question kept), Home lit PHINEAS, Enter: YOU HAVE 1 PP. (his). Ours
+  did nothing on Escape (End, Escape, Home lit THRENDER GRONE). The Lead's (b) + (c) (2026-11-28 11:27): Escape
+  un-lights, Home lights the last, End the first, SELECT / Enter with no one lit do nothing; the nil read is bug 28 in
+  docs/original-bugs.md, not reproduced. Check 619: check 484's keys with End, Escape, Home before the pick; DIFFERS on
+  ebba8cf (0x4A0D: original 133, ours 128), MATCH on b6f0e6a. The picks with EXIT (TRADE TO?, CAST SPELL ON WHOM) were
+  matched by main chat 93 (check 316).
+
+- **A portrait stops a menu's picture turning until a step (display, main path: the finale; fixed in main.gd, no check:
+  lab runs never animate).** Chat 160's open question (which pictures take the picture loader's clearing branch): Talonius'
+  Pool v1.3 eclmenu.pas DisplayPortrait (a head-and-body picture: PICTURE with a head set, or an approaching figure
+  arriving as one) clears the flag a menu needs to turn a picture; the walking loop sets it after every step's on-move
+  entry, before the square's event; PICTURE 255 taking a picture down sets it. Pool's ECL scanned for an animated
+  picture after a portrait with no step between (`data/c163/ecl/`, `data/c163/anim_ids.gd` lists the animated PIC
+  blocks): 5:7's audience hall, TWO GUARDS MOVE TO BAR YOUR PATH (head 12), COMBAT, then THE DRAGON LOOKS AT YOU WITH
+  INTEREST (PIC5 66, three frames) at PRESS BUTTON OR RETURN TO CONTINUE. Filmed from check 5's start
+  (`data/c163/drg/odrg.sh`; the original eats the first Up after a load): the dragon held its first frame for 8 s;
+  with 0x4A6D bit 4 poked into the save (the guards dead: no portrait) it turned (three frames in 3.6 s). Ours turned
+  it both times; now `_pic_drawn` (main.gd). The other candidates (3:0's boat, 5:4's kitchen, 6:1's pens, 7:23's
+  fountain) follow a step directly.
+
 ## Chat 162: the fight's menus' extended keys, Space in MOVE, Enter at the aim cursor, SPEED at its ends (checks 613-615) and the treasure's F10 (check 617), Combat's files: ready edits; City Hall's Bivant and Zhentil rewards (check 616); the LOOT page's names; bug 27, MEMORIZE after a drain (check 618)
 
 Talonius' Pool v1.3 (read only) gave each rule; each was filmed in DOSBox at check 84's goblins (RHIANNON's hand turn,
