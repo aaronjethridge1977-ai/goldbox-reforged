@@ -1095,6 +1095,11 @@ class Tactics:
             # camp's Haste ran out; turned undead flee and don't fight back): a focus figure is walked to at any
             # distance, for up to 30 turns
             far_ok = goal is not None and _focus(goal)
+            # Player 58 (p58a4: Sokal's last zombie behind walls at 29,19, every member on QUICK for 13 minutes, the
+            # fight never ended): the last two foes standing are walked to at any distance too, along a route round
+            # the walls (_route), not the greedy steps
+            last = goal is not None and sum(1 for f in foes if _up(f)) <= 2
+            far_ok = far_ok or last
             if member.upper() in ADVANCE and "MOVE" in items and goal is not None and member not in self.moved \
                     and not (PLAN4 and self._p4_still(p)) \
                     and (_dist(me, goal) <= 8 or far_ok) and self.idle.get(member, 0) < (30 if far_ok else 8):
@@ -1104,8 +1109,12 @@ class Tactics:
                 self.idle[member] = self.idle.get(member, 0) + 1
                 self.moved.add(member)
                 self.move = {"member": member, "goal": goal["n"], "tries": 0, "blocked": set(), "last": None}
-                self.log("TACTICS %s moves toward figure %d %s (%d squares)" % (member, goal["n"], goal["name"],
-                                                                                 _dist(me, goal)))
+                if last:
+                    near = {(c[0] + dx, c[1] + dy) for c in cells(goal) for _k, dx, dy in DIRS}
+                    self.move["route"] = self._route(p, me, near)
+                self.log("TACTICS %s moves toward figure %d %s (%d squares%s)" % (
+                    member, goal["n"], goal["name"], _dist(me, goal),
+                    ", a route of %d" % len(self.move.get("route", [])) if last else ""))
                 return "m", "tactics: %s MOVEs toward figure %d" % (member, goal["n"])
             self.idle[member] = self.idle.get(member, 0) + 1
             self.reach[member] = "done"
