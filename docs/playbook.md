@@ -1053,3 +1053,4 @@ Tool and method notes behind the guide's lines; players can skip this.
 Lanes append new lessons here, one line each, with the source tag (*seen* / *code* / *book* / *players* / *Jeremy*)
 and where it was learnt. The Lead folds them into the sections daily and clears this list.
 - *seen* (Combat Chat 71, DOSBox, 4:21's huge scorpion, lab fixture sk_scorp0): Sleep aimed at a monster next to the caster takes the caster's own square too: a lone ARN fell asleep, the scorpion was untouched, and it slew him helpless. Aim Sleep so the caster stands outside its area.
+- *seen* (Player 58, party A, Kuto's Well 8:29, 2026-11-28): a weak party (6-8 HP members) that camps again after a rest is interrupted, in an area thick with bands, loses: two wipes in a row; the inn trip on the first interruption (walk out, rest in town, come back) won the next try. Walking on hurt with cures only (no camp) lost too (p58e1): heal, but leave at the first interruption.
