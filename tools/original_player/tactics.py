@@ -390,6 +390,7 @@ class Tactics:
         self.cast = {}           # spell -> times ordered this fight (Prayer, Bless once)
         self.held = set()        # figures given Hold Person (not tried again)
         self.slept = {}          # Player 35: figure -> Sleeps aimed at it this fight
+        self.sleep_aims = []     # Player 58: the squares Sleeps were aimed at this fight
         self.slowed = set()      # Player 33: figures inside a Slow's reach (not aimed at again)
         self.order = None        # [member, spell, pages turned] while CAST's list is up
         self.scan = None         # aim: entries with TARGET seen
@@ -640,10 +641,17 @@ class Tactics:
             best = []                  # else any person (the wall's aides)
             # Player 40 (p40c1: LIRA's and ELWEN's Sleeps at the finale's 8th-level guards, the horde order's first):
             # Sleep takes nothing above 4 hit dice: a level in the name over 4, or over 36 HP at full (4d8+4)
-            persons = [f for f in persons if _sleepable(f)]
+            # Player 58 (the Lead's 09:35, Jeremy's won army line: Sleeps "aimed deep into the crowd, up to ten squares
+            # off, never on the same clump"; p57i8 stacked two): the reach is the spell's (START.EXE: 7 at MU1, 11 at
+            # MU2), at most 10, not 6; the sleepers already down neither count in a bunch nor are aimed at; no aim
+            # within 2 of a Sleep laid this fight (their 3x3 areas would overlap)
+            reach = min(spell_range("SLEEP", me) or 6, 10) if me else 99
+            persons = [f for f in persons if _sleepable(f) and not helpless(f)]
+            laid = getattr(self, "sleep_aims", [])
             for f in persons:
-                if any(_up(a) and _dist(a, f) <= 1 for a in party) or (me and _dist(me, f) > 6) \
-                        or self.slept.get(f["n"], 0) >= 2:
+                if any(_up(a) and _dist(a, f) <= 1 for a in party) or (me and _dist(me, f) > reach) \
+                        or self.slept.get(f["n"], 0) >= 2 \
+                        or any(max(abs(f["x"] - x), abs(f["y"] - y)) <= 2 for x, y in laid):
                     continue
                 k = sum(1 for g in persons if _dist(g, f) <= 1)
                 best.append((-k, f["n"]))
@@ -2128,6 +2136,12 @@ class Tactics:
             self.held_at[target] = getattr(self, "mturns", 0)
         if spell == "SLEEP":
             self.slept[target] = self.slept.get(target, 0) + 1
+            try:                         # Player 58: the aim square, so no later Sleep this fight overlaps it
+                t = {f["n"]: f for f in figures(self._mem)}.get(target)
+                if t:
+                    self.sleep_aims = getattr(self, "sleep_aims", []) + [(t["x"], t["y"])]
+            except Exception:
+                pass
         if spell == "STINKING CLOUD":
             # Player 42 (Guide 10 (a): no member inside an area spell): the cloud's 2x2 (aim, right, below, below-right)
             # is kept out of every MOVE walk for the rest of the fight
