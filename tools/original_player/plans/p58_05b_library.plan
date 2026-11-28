@@ -10,6 +10,9 @@ default treasure take
 answer ROUSTED BY THE CITY WATCH|GO
 answer BASH PICK EXIT|PICK
 answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|PICK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
 answer FORTUNE|LEAVE
 answer 'WELL?'|TALK
 answer NOTHING TO SELL|SPEAK
@@ -72,11 +75,26 @@ area 2:15
 norest off
 heal
 checkpoint lib0
+# (p58d11: no route to 8,11 with every other event avoided. 2:15's map (GEO2 block 15): the stacks and their walls
+# are events 1-4 and 17, the basilisk's room 5 (5,4), the mad man 11 (11,12); the middle column (73, 9, 15) is open.
+# SEARCH stays off on the way (the stacks give books, and so the spectre, only to a searching party) and goes on
+# for the last step onto the jar and onto the study's two squares, 12,12 and 13,13 (one is the room's text, 0xAB10,
+# the other the book, 0xAB4C))
+# (p58d19-d29: PICK and BASH failed at both locked doors (8,1 S, 9,14 N) in all 9 tries: the door menu works for the
+# selected member, VOSS, no thief: GRUM (thief 2) selected first: Home to the top, End one down)
+keys grum home,home,home,home,home,home,home,end
+walk 9,11 avoid 1,2,3,4,5,11,16,17
 search on
-walk 8,11 avoid 1,2,3,4,5,6,7,9,10,11,12,14,15,16,17,18,73,74
+walk 8,11 avoid 1,2,3,4,5,11,16,17
+search off
 checkpoint jar
-walk 13,13 avoid 1,2,3,4,5,6,7,9,10,11,12,14,15,16,17,18,73,74
-revisit 13 1
+walk 12,11 avoid 1,2,3,4,5,11,16,17
+walk 12,12 avoid 1,2,3,4,5,11,16,17
+search on
+walk 13,12 avoid 1,2,3,4,5,11,16,17
+walk 13,13 avoid 1,2,3,4,5,11,16,17
+walk 13,12 avoid 1,2,3,4,5,11,16,17
+walk 12,12 avoid 1,2,3,4,5,11,16,17
 search off
 heal
 checkpoint book
