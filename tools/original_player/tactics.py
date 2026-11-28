@@ -52,7 +52,7 @@ def figures(mem):
                     "x": pos[4 * (n - 1)], "y": pos[4 * (n - 1) + 1], "fx": effects(mem, r),
                     "cl": r[0x96], "mu": r[0x9B], "fi": max(r[0x98], r[0x99], r[0x9A]),
                     "fp": max(1, min(4, r[0x6C] & 7)),
-                    "max": r[0x32], "memo": bytes(r[0x17:0x2C])})   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
+                    "max": r[0x32], "memo": bytes(r[0x17:0x2C]), "lv": r[0x73]})   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
     return out
 
 
@@ -180,7 +180,14 @@ def _sleepable(f):
     m = re.search(r"(\d+)(?:ST|ND|RD|TH) L", f["name"].upper())
     # Player 41 (p41d5: LIRA's three Sleeps at Tyranthraxus, 80 HP, 2x2): a foe's record has no "max" (0 passed), so
     # its HP now counts too, and a figure over one square is no small creature
-    return not (m and int(m.group(1)) > 4) and max(f.get("max", 0), f["hp"]) <= 36 and f.get("fp", 1) == 1
+    if m and int(m.group(1)) > 4:
+        return False
+    # Player 61 (p61k1-m2: the Slums' ogres never slept: 2x2 figures): the original prices Sleep by the highest level
+    # alone (record +0x73; Talonius' CharHlp.SleepCost: level 4 costs 6 of the 4d4 pool, 5 a monster's 10, above
+    # that 20, never), not by size: so the level where the record has one, else the old guess
+    if f.get("lv", 0) > 0:
+        return f["lv"] <= 4
+    return max(f.get("max", 0), f["hp"]) <= 36 and f.get("fp", 1) == 1
 
 
 def _is_large(f):
@@ -646,10 +653,16 @@ class Tactics:
             # MU2), at most 10, not 6; the sleepers already down neither count in a bunch nor are aimed at; no aim
             # within 2 of a Sleep laid this fight (their 3x3 areas would overlap)
             reach = min(spell_range("SLEEP", me) or 6, 10) if me else 99
-            persons = [f for f in persons if _sleepable(f) and not helpless(f)]
+            # Player 61: with a level on the record (`_sleepable`), any kind of foe at level 4 or less (the ogres);
+            # without one, the small persons as before
+            persons = [f for f in foes if (f.get("lv", 0) > 0 or f in persons) and _sleepable(f) and not helpless(f)]
             laid = getattr(self, "sleep_aims", [])
+            # Player 61 (p61k1-l2: the Slums' 2x2 ogres touched the line from round 1, so no Sleep was ever aimed): the
+            # spell catches every figure within 1 of the aimed cell (the figure's own x,y; Talonius' TargetArea), so a
+            # member is kept out of that 3x3 (poolrad.md section 3), not merely away from the figure's whole body
             for f in persons:
-                if any(_up(a) and _dist(a, f) <= 1 for a in party) or (me and _dist(me, f) > reach) \
+                if any(_up(a) and _dist(a, {"x": f["x"], "y": f["y"]}) <= 1 for a in party) \
+                        or (me and _dist(me, f) > reach) \
                         or self.slept.get(f["n"], 0) >= 2 \
                         or any(max(abs(f["x"] - x), abs(f["y"] - y)) <= 2 for x, y in laid):
                     continue

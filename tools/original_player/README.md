@@ -1316,6 +1316,31 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 61 (2026-11-28): Sokal Keep finished; TAVIN MU4 (Stinking Cloud); the trolls stuck (5 losses)
+
+The Lead's 16:10 answer (a). Lab `p61/` (`reload.txt` lists every try), saves `p2start/p61*`; every run `OP_MANUAL=1
+OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 9a Sokal Keep | `p61_09a_sokal.plan` | p61a1-a2, b1, c1, d1, e1, f1, g1-g6, h1, i1 | **the keep's undead band (6 skeletons + 6 zombies) meets most walks there since the army**: a1, a2 wiped leaving at 57 HP; the potions first (c1); the inn by boat (`inn1`); **Ferran Martinez** at 7,10 (PARLAY, NICE, LUX, TELL: 4A26=255; 7,6 ran nothing); the inn again (`inn2`; the harbor master's SOKAL passage); **the huge scorpions** (event 8, 2,11: 2, won; 2,8 ran nothing); `sokal` (3:0 the inn). The other stops were the plan's walks |
+| 9b TAVIN's XP | `p61_09b_laps.plan` | p61j1, j2 | 3 laps of the keep by boat (7,10, 2,11, 7,15; `norest`), the inn after each (+214, +290, +275 for TAVIN); j1 a death (MAREN): reloaded; **TAVIN MU4** at 10,070, STINKING CLOUD learnt; `mu4` |
+| 9c the trolls | `p61_09c_trolls.plan` | p61k1-k2, l1, m1, n1 | **5 losses in a row**: stuck-fights.md section 6 |
+
+**The measure (Player 61, 16:13-17:55, ~100 minutes):** Sokal: 2 losses (a1, a2), 0 deaths in wins; the laps: 1
+reload (a death); the trolls: 5 losses. HP lost in wins: healed at the inn each time. Spent: 1 Potion of Extra
+Healing (MAREN's). Unspent: the Manual (unread), 2 Potions of Extra Healing (VOSS's now readied, GRUM's), Giant
+Strength, Healing (MAREN), 2 Clerical Scrolls (VOSS's Cure Light Wounds now OSRIC's; SYLVAR's), the Restoration scroll.
+XP at `mu4`: VOSS 10791, GRUM 3984, MAREN 8514, OSRIC 10247, SYLVAR 4611, TAVIN 10070.
+
+**Learnt (tools):** a potion or scroll is USEd only when readied, in a free hand: `ready <M> -SHIELD, +POTION`, `use`,
+`ready <M> +SHIELD` (b1 drank nothing); `use`'s SPELL ON WHOM for MAREN's potion went three rows down (her potion
+seems to have gone to VOSS: 2 -> 10 HP) and OSRIC's scroll on GRUM did nothing seen: check both before trusting
+them. **A bare `walk` avoids every event's squares** (`no route`): name the events to avoid instead. The second boat
+to Sokal asks the harbor master (`WHAT PASSAGE CAN I SELL YOU|SOKAL`). **tactics.py (general):** Sleep's member test is
+the aimed cell's 3x3 (Talonius' TargetArea), and `_sleepable` uses the record's highest level (+0x73) when it has
+one; neither has yet made a Sleep land on the ogres (section 6).
+
 ## Player 60 (2026-11-28): Cadorna's Textile House; Podol's DISGUISE; Sokal Keep's army won (the stop to report)
 
 The Lead's 14:10 answer: Cadorna's Textile House next (tier 3, Jeremy's order after the basilisk). Lab `p60/`

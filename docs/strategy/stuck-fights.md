@@ -4,7 +4,7 @@ Kept by the Player lane (the Lead's note, Jeremy's decision 2026-11-20 12:44) fo
 stuck-fights chat. One section per fight that has reached five losses in a row under the reload rule. Text only.
 **Each fight's logs, plans and the original's saves are copied to `D:\ai_projects\goldbox-reforged\.lab\stuck\<fight>\`**
 (`/mnt/d/ai_projects/goldbox-reforged/.lab/stuck/<fight>/`; git-ignored; a README.txt in each names every file):
-`sokal9`, `stojanow`, `kobold_king`, `graveyard_spectres`, `finale_guards`. The Player lab's own copies: `~/gbr/player_lab`, saves
+`sokal9`, `stojanow`, `kobold_king`, `graveyard_spectres`, `finale_guards`, `slums_trolls`. The Player lab's own copies: `~/gbr/player_lab`, saves
 `.lab/player/saves/p2start/<name>/`, logs `logs/<run>.log`.
 
 "Loss" here is the reload rule's: a wipe, or a won fight with a member dead (a death is reloaded, not raised).
@@ -1001,3 +1001,20 @@ Files: `D:\ai_projects\goldbox-reforged\.lab\stuck\finale_guards\`.
   slots 2 and 6 (main's most-hit pair), so ARN in slot 2 took it each time. Not a difference in ours: the order's cost
   in the guards' fight, which main's tables didn't include. No code change. Back to Player 49's order (the plan in
   `p49/`). Question to the guide (board).
+
+## 6. The Slums' trolls and ogres (2:20 0,14, event 20): party A, Player 61 (2026-11-28)
+
+**Five losses in a row** (p61k1, k2, l1, m1, n1; each a wipe in about 2 minutes), from `p61k1_pre20` (2:20 6,11,
+rested). Party A at VOSS F4 27 HP, GRUM F2/T2 8, MAREN C4 17, OSRIC C4 32, SYLVAR F3/MU2 9, TAVIN MU4 15, CURATE
+C4 26 (134 HP). The room: 2 ogres (21 HP, 2x2, at 25-26,11) and 4 trolls (36 HP); the party's row 13-14, **in contact
+from round 1** (the 2x2 figures reach row 12).
+- k1, k2: everyone advancing; TAVIN's one cloud on the contact troll; no Sleep cast (SYLVAR, TAVIN guarded).
+- l1: `advance none`: the same (the contact is there from the start).
+- m1: tactics.py's Sleep rule changed to "no member within 1 of the aimed cell" (Talonius' TargetArea: radius 1
+  round the cell) from "no member next to the figure": still no Sleep.
+- n1: `_sleepable` changed to the record's highest level (+0x73; Talonius' CharHlp.SleepCost prices Sleep by level
+  alone: an ogre, level 4, costs 6 of the 4d4 pool) from "one square only": still no Sleep. **Not yet known why**:
+  most likely the monsters' +0x73 reads 0 (the old size test then applies), to be read in DOSBox.
+- **TAVIN's memory was KNOCK, SLEEP, STINKING CLOUD** (n1's CAST lists), not 9b's picks (3 Sleep, 2 clouds): the inn's
+  memorize at `mu4` added SLEEP and STINKING CLOUD to what he had. SYLVAR cast nothing in any try.
+Files: `.lab/stuck/slums_trolls/`. Asked the Lead (board, Requests).
