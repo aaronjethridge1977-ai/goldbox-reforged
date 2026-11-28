@@ -300,16 +300,25 @@ func _walk_zones(overland: bool) -> void:
 			MouseInput.press(KEY_UP))
 
 
+## A roster name's colour (the selected member's is white): light red for a member out of the fight's list (record
+## +0x10D 0), yellow for one on the other side (+0x10E 1), light cyan otherwise (Talonius' Pool v1.3,
+## DisplayCreatureName; DOSBox, Combat Chat 71: check 318's start at 3:0's temple, RHIANNON dead with +0x10D 1 in light
+## cyan; ours drew every member at 0 HP or down in light red). Without a record: the old status test.
+static func name_color(m: PartyMember) -> int:
+	if m.raw.size() > 0x10E:
+		if m.raw[0x10D] == 0:
+			return RED
+		return YELLOW if m.raw[0x10E] == 1 else CYAN
+	return RED if m.status >= PartyMember.STATUS_UNCONSCIOUS or m.hp <= 0 else CYAN
+
+
 func party_list(party: Array, selected: int) -> void:
 	text(17, 2, "NAME", WHITE)
 	text(33, 2, "AC", WHITE)
 	text(37, 2, "HP", WHITE)
 	for i in mini(party.size(), 8):
 		var m: PartyMember = party[i]
-		# The selected member white; one who can't act (unconscious, dying, dead) light red.
-		var down := m.status >= PartyMember.STATUS_UNCONSCIOUS or m.hp <= 0
-		var color := WHITE if i == selected else (RED if down else CYAN)
-		text(17, 4 + i, m.name.left(15), color)
+		text(17, 4 + i, m.name.left(15), WHITE if i == selected else name_color(m))
 		# AC light green; HP light green at full strength, yellow below (as the original).
 		var ac := str(m.ac)
 		text(35 - ac.length(), 4 + i, ac, GREEN)
