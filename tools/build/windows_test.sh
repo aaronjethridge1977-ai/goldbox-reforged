@@ -131,9 +131,10 @@ k=$(grep -E '^(wait|N|O|B|esc|F12|TAB|F4) ' "$T/d.log" | cut -c8- | sort -u | wc
 # (c) the window title on Xvfb
 Xvfb "$SD" -screen 0 1280x800x24 -nolisten tcp > "$T/xvfb.log" 2>&1 & XPID=$!
 sleep 2
-DISPLAY=$SD XDG_DATA_HOME=$T/xc HOME=$T/hc "$R" -- --game-path="$T/game" > "$T/c.log" 2>&1 & GPID=$!
+# (main chat 163: the dummy audio driver: (c) tests the window; a stalled PulseAudio on the build PC printed errors)
+DISPLAY=$SD XDG_DATA_HOME=$T/xc HOME=$T/hc "$R" --audio-driver Dummy -- --game-path="$T/game" > "$T/c.log" 2>&1 & GPID=$!
 title=""
-for i in $(seq 1 20); do
+for i in $(seq 1 60); do   # up to 60 s: a busy PC took ~35 s to set the title (main chat 163)
 	sleep 1
 	# The window opens as the project's name; main.gd adds the version in _ready.
 	title=$(DISPLAY=$SD python3 "$HERE/xtitle.py" 2>/dev/null | grep -F "Gold Box Reforged" | sort -r | head -1 || true)
