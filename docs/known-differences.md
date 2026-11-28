@@ -14,7 +14,6 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 - **Space in a fight's MOVE** leaves MOVE in ours; the original's MOVE loop ignores it (only Esc and Enter end it). Any fight; input; main path; main chat 162 (check 614; same patch).
 - **Enter / Shift+F1 at the aim cursor with no target** do nothing in ours; the original ends the cursor and goes back to AIM: (as EXIT); F9 is CENTER there. Any fight; input; main path; main chat 162 (check 615; same patch).
 - **F10 at the treasure's menu** does nothing in ours; the original casts DETECT where it is offered (scan code 0x44 = D). After a fight with items, a Detect Magic memorized; input; main path; main chat 162 (check 617; `f10.patch`).
-- **Esc at a script's WHO** (e.g. WHO WILL GAMBLE?) does nothing in ours; the original un-lights the member and Enter then goes on with no member (a nil record: YOU HAVE 174 PP.). 3:0's tavern and every WHO; input; main path (rare); main chat 162 (board: to the Lead).
 
 ## Display
 
