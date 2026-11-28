@@ -1,7 +1,7 @@
 # Placed treasure in the Forgotten Realms sequels' scripts
 
 Main chat 163 (2026-11-28), for the Sources' requests (Curse (5), Silver Blades (4), Pools (5) on the board): every item
-list a script's TREASURE hands out, read from each game's own files. **Not here yet:** where each monster below is met, Pools' monsters' items, and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
+list a script's TREASURE hands out, read from each game's own files. **Not here yet:** the places of monsters met through tables (random encounters), Pools' monsters' items, and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
 TREASURE's address, and the start of the last text printed before it (the area and square still to be named).
 
 How it was read: `tools/ecl.py` (Curse and Silver Blades load their ECL at 0x8000 with Pool's opcode table; Pools with
@@ -29,29 +29,29 @@ Lab: `~/gbr/lab/data/c163/curse/`, `sb/`, `pools/` (`gear.txt`, `items.tsv`, the
 
 ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another way, or unused).
 
-### Curse: magic items monsters carry (MON<n>ITM.DAX, by the same block of MON<n>CHA.DAX; where each is met: not yet)
+### Curse: magic items monsters carry (MON<n>ITM.DAX, by the same block of MON<n>CHA.DAX; where met: the scripts' LOAD_MON with its number, in the monster file of the script's number (Silver Blades has only MON1))
 
-- MON1 block 85 RUSTLE: Two-Handed Sword +1
-- MON1 block 88 CYNTHIA: Quarter Staff +1
-- MON1 block 90 GRENDEL: Staff Sling +1
-- MON3 block 17 CULTIST: Ring Mail +1
-- MON3 block 19 ZHENTRIM CLERIC: Mace +1; Splint Mail +2
-- MON3 block 20 ZHENTRIM FGHTR: Broad Sword +1; Banded Mail +1
-- MON3 block 21 ZHENTRIM MAGE: Bracers AC 4; Dart of Hornets Nest
-- MON3 block 24 MOGION: Ioun Stone Incandescent Blue; Cloak of Displacement; Mace +2; Shield +2; Plate Mail +3
-- MON4 block 32 ZHENTIL FIGHTER: Quarrel +1; Light Crossbow +1; Broad Sword +1; Chain Mail +1
-- MON4 block 33 ZHENTIL MAGE: Dart +1; Bracers AC 4; Dagger +1
-- MON4 block 34 ZHENTIL CLERIC: Mace +1; Chain Mail +1
-- MON4 block 41 MINOTAUR: Plate Mail +1; Battle Axe +1
-- MON4 block 43 DARK ELF LORD: Drow Long Sword +5; Shield +2; Drow Chain Mail
-- MON4 block 72 HIGH PRIEST: Flail +1; Plate Mail +2
-- MON5 block 48 DARK ELF LORD: Drow Long Sword +5; Shield +2; Plate Mail +3
-- MON5 block 49 DK ELF FIGHTER: Drow Long Sword +3; Drow Chain Mail
-- MON5 block 50 DARK ELF MAGE: Drow Long Sword +3; Drow Chain Mail
-- MON5 block 51 DARK ELF CLERIC: Drow Mace +3; Drow Chain Mail
-- MON5 block 58 DRACANDROS: Bracers AC 2; Ring Of Prot. +3; Quarter Staff +2
-- MON6 block 72 HIGH PRIEST: Flail +1; Plate Mail +2
-- MON6 block 73 RAKSHASA: Arrow +3; Long Bow +3
+- MON1 block 85 RUSTLE: Two-Handed Sword +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 88 CYNTHIA: Quarter Staff +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 90 GRENDEL: Staff Sling +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON3 block 17 CULTIST: Ring Mail +1 · loaded at ECL3.21 0x8A62 ("GREEN ROBED CULTISTS."), ECL3.17 0x9186 ("MOANDER FANATICS ATTACK!"), ECL3.17 0x92CA ("KAHEE-LEEEEE!!!!!"), ECL3.16 0x9AB7 ("REMAIN HERE UNTIL YOU ARE CALLED.") and 4 more
+- MON3 block 19 ZHENTRIM CLERIC: Mace +1; Splint Mail +2 · loaded at ECL3.21 0x89E8 ("IN FINDING THEM."), ECL3.16 0x8417 ("FOR ZHENTIL KEEP!"), ECL3.16 0x8FDD ("A BAND OF ZHENTIL KEEP MARAUDERS JUMP YO")
+- MON3 block 20 ZHENTRIM FGHTR: Broad Sword +1; Banded Mail +1 · loaded at ECL3.21 0x89EF ("IN FINDING THEM."), ECL3.16 0x841E ("FOR ZHENTIL KEEP!"), ECL3.16 0x8FD5 ("A BAND OF ZHENTIL KEEP MARAUDERS JUMP YO")
+- MON3 block 21 ZHENTRIM MAGE: Bracers AC 4; Dart of Hornets Nest · loaded at ECL3.16 0x8425 ("FOR ZHENTIL KEEP!"), ECL3.16 0x8FE4 ("A BAND OF ZHENTIL KEEP MARAUDERS JUMP YO")
+- MON3 block 24 MOGION: Ioun Stone Incandescent Blue; Cloak of Displacement; Mace +2; Shield +2; Plate Mail +3 · loaded at ECL3.18 0x974F ("FOR YOUR DECISION.")
+- MON4 block 32 ZHENTIL FIGHTER: Quarrel +1; Light Crossbow +1; Broad Sword +1; Chain Mail +1 · loaded at ECL4.33 0x861F ("YOU ARE ATTACKED BY THE PRIESTS OF BANE."), ECL4.33 0x8CC2 ("REINFORCEMENTS ARRIVE, AND THE PRIESTS A"), ECL4.33 0x8D46 ("THE PRIESTS ATTACK!"), ECL4.32 0x8676 ("THE HELL WITH THIS.  LET'S TAKE THEM TO") and 11 more
+- MON4 block 33 ZHENTIL MAGE: Dart +1; Bracers AC 4; Dagger +1 · loaded at ECL4.32 0x867E ("THE HELL WITH THIS.  LET'S TAKE THEM TO"), ECL4.32 0x87EA ("THOSE ARE THE ONES! LORD FZOUL WILL DEAL"), ECL4.37 0x943B ("FIGHTERS AND MAGES."), ECL4.34 0x8D15 ("YOU ARE ATTACKED BY FORCES OF ZHENTIL KE")
+- MON4 block 34 ZHENTIL CLERIC: Mace +1; Chain Mail +1 · loaded at ECL4.33 0x8617 ("YOU ARE ATTACKED BY THE PRIESTS OF BANE."), ECL4.33 0x8CCA ("REINFORCEMENTS ARRIVE, AND THE PRIESTS A"), ECL4.33 0x8D4E ("THE PRIESTS ATTACK!"), ECL4.32 0x8960 ("GET THEM! THEY ATTACKED OUR BROTHERS!.") and 5 more
+- MON4 block 41 MINOTAUR: Plate Mail +1; Battle Axe +1 · loaded at ECL4.37 0x938C ("MINOTAURS!"), ECL4.34 0x8A62 ("YOU ARE ATTACKED BY A BAND OF MINOTAURS"), ECL4.34 0x8C12 ("THEY ATTACK!")
+- MON4 block 43 DARK ELF LORD: Drow Long Sword +5; Shield +2; Drow Chain Mail · loaded at ECL4.37 0x8F44 ("HE LOOKS UP AT YOU AND DRAWS HIS WEAPON"), ECL4.37 0x918E, ECL4.34 0x8AAD ("OGRES ATTACK!"), ECL4.34 0x8B29 ("GRYPHONS ATTACK!") and 1 more
+- MON4 block 72 HIGH PRIEST: Flail +1; Plate Mail +2 · loaded at ECL4.33 0x8627 ("YOU ARE ATTACKED BY THE PRIESTS OF BANE."), ECL4.33 0x8CD2 ("REINFORCEMENTS ARRIVE, AND THE PRIESTS A"), ECL4.33 0x8D56 ("THE PRIESTS ATTACK!"), ECL4.37 0x87B3 ("BEFORE YOU IS A HIGH PRIEST OF BANE.") and 4 more
+- MON5 block 48 DARK ELF LORD: Drow Long Sword +5; Shield +2; Plate Mail +3 · loaded at ECL5.51 0x8A89 ("IN AGONY, HE WORDLESSLY ATTACKS.")
+- MON5 block 49 DK ELF FIGHTER: Drow Long Sword +3; Drow Chain Mail · loaded at ECL5.53 0x8BB7 ("THEY ATTACK."), ECL5.53 0x8C42 ("IMMEDIATELY."), ECL5.50 0x8115 ("BY SALAMANDERS AND DARK ELVES."), ECL5.50 0x8766 ("THEY TAKE MONEY AND ITEMS.") and 14 more
+- MON5 block 50 DARK ELF MAGE: Drow Long Sword +3; Drow Chain Mail · loaded at ECL5.53 0x8BBE ("THEY ATTACK."), ECL5.53 0x8C49 ("IMMEDIATELY."), ECL5.53 0x94AC ("THE OWL BEARS CHARGE."), ECL5.50 0x876D ("THEY TAKE MONEY AND ITEMS.") and 8 more
+- MON5 block 51 DARK ELF CLERIC: Drow Mace +3; Drow Chain Mail · loaded at ECL5.53 0x8BC5 ("THEY ATTACK."), ECL5.53 0x8C50 ("IMMEDIATELY."), ECL5.50 0x8774 ("THEY TAKE MONEY AND ITEMS."), ECL5.50 0x87EB ("A PATROL SPOTS YOU AND ATTACKS.") and 6 more
+- MON5 block 58 DRACANDROS: Bracers AC 2; Ring Of Prot. +3; Quarter Staff +2 · loaded at ECL5.51 0x8F6D ("STEPS FOR TOO LONG. NOW YOU SHALL BE DES")
+- MON6 block 72 HIGH PRIEST: Flail +1; Plate Mail +2 · loaded at ECL6.67 0x8413 ("MINIONS OF TYRANTHRAXUS RUSH TO ATTACK Y"), ECL6.67 0x93D4 ("GLORY, LET YOUR LIVES BE FORFEIT!'")
+- MON6 block 73 RAKSHASA: Arrow +3; Long Bow +3 · loaded at ECL6.64 0x8F3F ("THE RED PLUME STEPS AWAY AND FIRES -- A")
 
 ## Secret of the Silver Blades (39 lists; list 16 is the first shop's stock, left out)
 
@@ -95,24 +95,24 @@ ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another
 - ECL3.97 0x8A3C (after "IT IS OBVIOUS WHY THE ROOM WAS SO VICIOUSLY GUARDED. GEMS AN"): Hammer +4; Scimitar +5; Bracers AC 3; Potion of Giant Strength; Potion Extra Healing
 - ECL3.97 0x8CCE (after "YOU FIND SEVERAL POTIONS THAT ARE STILL GOOD."): Potion of Giant Strength; Potion of Speed; Elixer of Youth; Potion Extra Healing
 
-### Silver Blades: magic items monsters carry (MON<n>ITM.DAX; where each is met: not yet)
+### Silver Blades: magic items monsters carry (MON<n>ITM.DAX; where met: the scripts' LOAD_MON with its number, in the monster file of the script's number (Silver Blades has only MON1))
 
-- MON1 block 15 HILL GIANT: Boulder +1
-- MON1 block 28 DREADLORD: Ring of Invisibility; Cloak of Displacement; Ring Of Prot +3
-- MON1 block 50 SIEGLINDA: Long Sword +5
-- MON1 block 51 CAPET: Long Sword +4
-- MON1 block 65 BC NECROMANCER: Bracers AC 6
-- MON1 block 66 BC WIZARD: Bracers AC 4
-- MON1 block 68 BC VETERAN: Shield +1
-- MON1 block 69 BC LORD: Plate Mail +1; Shield +1; Long Sword +2
-- MON1 block 71 BANITE PRIEST: Plate Mail +1; Mace +2
-- MON1 block 72 FIRE KNIFE: Leather Armor +2
-- MON1 block 73 DREAD GUARD: Plate Mail +3; Long Sword +3; Shield +2
-- MON1 block 75 SWASHBUCKLER: Leather Armor +1
-- MON1 block 77 VALA: Chain Mail +3; Silver Long Sword +3; Silver Shield +3
-- MON1 block 79 GOLDEN WARRIOR: Girdle of Giant Strength; Plate Mail +5; Shield +5; Long Sword +5
-- MON1 block 96 LEGIONAIRE: Shield +3; Plate Mail +3; Long Sword +3
-- MON1 block 97 LEGION WIZARD: Bracers AC 4
+- MON1 block 15 HILL GIANT: Boulder +1 · loaded at ECL1.32 0x9057 ("A DRAGON AND GIANTS GUARD A SMALL TREASU")
+- MON1 block 28 DREADLORD: Ring of Invisibility; Cloak of Displacement; Ring Of Prot +3 · loaded at ECL3.99 0x83E1 ("'YOU STAND WITHIN GROUND CONSECRATED TO")
+- MON1 block 50 SIEGLINDA: Long Sword +5 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 51 CAPET: Long Sword +4 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 65 BC NECROMANCER: Bracers AC 6 · loaded at ECL1.33 0x88AB ("THE PRIESTS"), ECL1.33 0x8941 ("COMMON THREAT."), ECL1.33 0x8A26 ("PRIESTS!"), ECL1.32 0x8E3D ("THE VILLAINS JUMP YOU!") and 16 more
+- MON1 block 66 BC WIZARD: Bracers AC 4 · loaded at ECL3.80 0x8BD0 ("THE KIDNAPPERS ATTACK!"), ECL3.80 0x9355 ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x976D ("THEY ATTACK!"), ECL3.82 0x9918 ("THE BLACK CIRCLE BREAK OFF THEIR ATTACK") and 9 more
+- MON1 block 68 BC VETERAN: Shield +1 · loaded at ECL1.33 0x83D5 ("BLACK CIRCLE TROOPS ATTACK!"), ECL1.33 0x88A4 ("THE PRIESTS"), ECL1.33 0x893A ("COMMON THREAT."), ECL1.33 0x8A1F ("PRIESTS!") and 13 more
+- MON1 block 69 BC LORD: Plate Mail +1; Shield +1; Long Sword +2 · loaded at ECL3.80 0x8BC9 ("THE KIDNAPPERS ATTACK!"), ECL3.80 0x9347 ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x975F ("THEY ATTACK!"), ECL3.82 0x8EED ("CASTLE GUARDS ATTACK!") and 5 more
+- MON1 block 71 BANITE PRIEST: Plate Mail +1; Mace +2 · loaded at ECL3.99 0x83DA ("'YOU STAND WITHIN GROUND CONSECRATED TO"), ECL1.33 0x883B ("THE MAGES"), ECL1.33 0x8948 ("COMMON THREAT."), ECL1.33 0x89DD ("MAGES!") and 5 more
+- MON1 block 72 FIRE KNIFE: Leather Armor +2 · loaded at ECL1.16 0x848A ("RED ROBED ASSASSINS DROP UPON YOU."), ECL1.16 0x96C2 ("SOME ASSASSINS ARE HERE, SHARPENING THEI")
+- MON1 block 73 DREAD GUARD: Plate Mail +3; Long Sword +3; Shield +2 · loaded at ECL3.82 0x8EFB ("CASTLE GUARDS ATTACK!"), ECL3.82 0x990A ("THE BLACK CIRCLE BREAK OFF THEIR ATTACK"), ECL3.98 0x9270 ("BEFORE YOU STANDS A WARRIOR DRESSED IN G"), ECL3.98 0x97B8 ("SARGATHA APPEARS BEFORE YOU. 'I AM AFRAI") and 3 more
+- MON1 block 75 SWASHBUCKLER: Leather Armor +1 · loaded at ECL1.33 0x8459 ("BANITES ATTACK!"), ECL1.33 0x8834 ("THE MAGES"), ECL1.33 0x8933 ("COMMON THREAT."), ECL1.33 0x89D6 ("MAGES!") and 2 more
+- MON1 block 77 VALA: Chain Mail +3; Silver Long Sword +3; Silver Shield +3 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 79 GOLDEN WARRIOR: Girdle of Giant Strength; Plate Mail +5; Shield +5; Long Sword +5 · loaded at ECL3.98 0x9269 ("BEFORE YOU STANDS A WARRIOR DRESSED IN G")
+- MON1 block 96 LEGIONAIRE: Shield +3; Plate Mail +3; Long Sword +3 · loaded at ECL3.80 0x934E ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x9766 ("THEY ATTACK!"), ECL3.82 0x8EF4 ("CASTLE GUARDS ATTACK!"), ECL3.82 0x9911 ("THE BLACK CIRCLE BREAK OFF THEIR ATTACK") and 1 more
+- MON1 block 97 LEGION WIZARD: Bracers AC 4 · loaded at ECL3.80 0x8EAD ("FROST GIANTS COMPLAIN TO SOME MAGES ABOU"), ECL3.80 0x935C ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x9774 ("THEY ATTACK!"), ECL3.82 0x8F02 ("CASTLE GUARDS ATTACK!") and 2 more
 
 ## Pools of Darkness (135 lists; 1:1's arena list left out)
 
