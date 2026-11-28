@@ -695,7 +695,7 @@ func _people_in(cells: Array[Vector2i]) -> Array[int]:
 ## Combatant i casts `id` at `cell` (area spells) or at the figures in `picked`.
 ## A spell going off (P16: the combat screen draws it): caster, spell id, aim cell, targets.
 signal spell_cast(i: int, id: int, cell: Vector2i, targets: Array)
-signal spell_dropped(i: int, id: int)     # a begun spell that finds nothing to aim at (resolve_pending)
+signal spell_dropped(i: int, id: int, begun: bool)     # a computer's spell that finds nothing to aim at (resolve_pending, ai_cast)
 
 
 ## `announced`: the caster's "CASTS A SPELL" already shown before the aim (a player's aimed spell, CombatScreen:
@@ -1280,7 +1280,7 @@ func resolve_pending(i: int) -> bool:
 			(me.who as PartyMember).forget(id)
 			c.message.emit("%s CASTS A SPELL" % (me.who as PartyMember).name)
 			c.message.emit("SPELL: %s" % table.name_of(id))
-			spell_dropped.emit(i, id)
+			spell_dropped.emit(i, id, true)
 			return true
 		cell = plan.cell
 		picked = plan.picked
@@ -1334,7 +1334,12 @@ func ai_cast(i: int, tries: int = -1) -> bool:
 				# An instant attack spell is aimed now.
 				plan = _ai_plan(i, id, true)
 				if plan.is_empty():
+					# Spent, and announced as any computer cast (the screen: SPELL:<name> on row 23 for ~0.04 s, then the
+					# turn ends): DOSBox, Combat Chat 71, check 526's fight (o70a f1449-f1451): LIRA's SLEEP.
 					m.forget(id)
+					c.message.emit("%s CASTS A SPELL" % m.name)
+					c.message.emit("SPELL: %s" % table.name_of(id))
+					spell_dropped.emit(i, id, false)
 					return true
 			cast(i, id, plan.cell, plan.picked)
 			return true
