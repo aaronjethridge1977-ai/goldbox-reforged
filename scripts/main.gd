@@ -1342,9 +1342,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				# Up/Down too (P33, Jeremy 2026-11-14: both pairs in every list).
 				# Chat 123 (DOSBox, 1:18's CHALLENGE, WHO WILL CHALLENGE THE BUCCANEER?): 1 / 7 move it as End / Home (the
 				# keypad's); Space, ',' and '.' do nothing (ours took Space as SELECT).
-				if key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1, KEY_UP, KEY_DOWN]:
-					_list_sel = posmod(clampi(_list_sel, 0, _vm.menu.size() - 1) + (1 if key in [KEY_END, KEY_KP_1, KEY_1, KEY_DOWN] else -1), _vm.menu.size())
-				elif (event.is_action("ui_accept") and key != KEY_SPACE) or key == KEY_S:
+				# Main chat 163 (the Lead's (b) + (c), 2026-11-28; DOSBox at 3:0's tavern from s46sp4, WHO WILL GAMBLE?;
+				# Talonius' Pool v1.3 reads so): a WHO with no EXIT takes Escape as "no one": the member un-lights and the
+				# question stays. Home then lights the last member (DOSBox: End lit BAKSHI, Escape no one, Home PHINEAS;
+				# check 619); End lights the first (ours' choice, see below). With no one lit SELECT / Enter do nothing here: the original leaves with no member
+				# and reads a nil record (its bug #28, docs/original-bugs.md, not reproduced), and its End from none
+				# follows the same nil record. Ours did nothing on Escape.
+				var none := _list_sel < 0
+				if key == KEY_ESCAPE:
+					_list_sel = -1
+				elif key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1, KEY_UP, KEY_DOWN]:
+					var fwd := key in [KEY_END, KEY_KP_1, KEY_1, KEY_DOWN]
+					if none:
+						_list_sel = 0 if fwd else _vm.menu.size() - 1
+					else:
+						_list_sel = posmod(clampi(_list_sel, 0, _vm.menu.size() - 1) + (1 if fwd else -1), _vm.menu.size())
+				elif ((event.is_action("ui_accept") and key != KEY_SPACE) or key == KEY_S) and not none:
 					choice = clampi(_list_sel, 0, _vm.menu.size() - 1)
 			elif _vm.menu_vertical:
 				# A vertical menu (lab, chat 13): Home and End move the highlight up and down,
@@ -4744,7 +4757,7 @@ func _draw_screen() -> void:
 		# pick wrapped round); ours lit PHINEAS.
 		lit = clampi(_vm.list_lit, 0, maxi(_party.size() - 1, 0))
 	if who_label != "":
-		lit = clampi(_list_sel, 0, maxi(_party.size() - 1, 0))
+		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	if _vm.white_from >= 0 and vertical.is_empty() and body == _message.text:
 		# Chat 114 (DOSBox, 8:13's rocks): DAMAGE's hit lines are white under the script's green text. Rows as the
