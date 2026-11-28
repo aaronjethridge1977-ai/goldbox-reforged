@@ -1,0 +1,87 @@
+# Player 62 (from Player 61's 9c), 9c: the Slums' trolls and ogres (2:20, event 20 at 0,14), from Player 61's
+# `p61k1_pre20` (2:20 6,11, rested). `prepare` at 6,11 first: the camp casts TAVIN's KNOCK to free its slot for the
+# picks' second STINKING CLOUD (plans.py `surplus`), memorizes it and rests; then the fight on the general rules
+# (tactics.py: Sleep now takes a level-5 monster, the ogres: SleepCost 10 of 4d4); never QUICK (OP_MANUAL).
+area 2:20
+rules ../../plans/playthrough.plan
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|VOSS
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|PICK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer DO YOU WANT TO TRAIN|YES
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer WHICH ROUTE WILL YOU TAKE|BOAT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|TAKE
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU SAY|type:LUX
+answer HAS THE CITY BEEN FREED|TELL
+picks TAVIN SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks SYLVAR SLEEP, SLEEP
+picks OSRIC HOLD PERSON
+picks CURATE HOLD PERSON
+prepare
+checkpoint pre20
+# (p61k1, k2: lost with every fighter advancing: the ogres in contact from round 1, so no Sleep could be aimed at
+# them (tactics.py: never a foe next to a member); the line holds instead (`advance none`, the army's line;
+# poolrad.md section 3: the fighters hold the ogres in the narrow room, the rest cast from behind)
+advance none
+walk 0,14 avoid 99
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+checkpoint trolls
+heal
+walk 15,4 avoid 99
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint trollsin

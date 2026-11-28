@@ -596,7 +596,7 @@ class Heal:
             raise_stop(p, "heal: a member is dead (a loss under the death rule: reload from the last checkpoint)")
         if self.cure and (next_cure(M) is None or getattr(self, "nocast", False)):
             return True, None, ""
-        spent = self.prep and any(picks(m, M) for m in M)
+        spent = self.prep and any(picks(m, M) or surplus(m) for m in M)   # Player 62: or a slot to free
         # Player 15: at the inn the camp is already open (TO REST HERE): always go through the heal, which memorizes
         # (bot.gd _rest_at_inn rests there) and leaves the camp
         hrs = (self.until - p.g.mem.ecl(0x49C9)[0]) % 24 if self.until is not None else 0
@@ -1036,6 +1036,38 @@ def picks(m, M=None):
         for k in range(n):
             out.append(SPELL_NAMES[known[k % len(known)]])
     return out
+
+
+def surplus(m):
+    """Player 62 (p61j2/mu4: TAVIN's old KNOCK kept the plan's second STINKING CLOUD out: `picks` fill free slots only):
+    with a plan's `picks` line for the member, a memorized spell (done, not one being memorized) of a level whose slots
+    are all taken while a pick of that level is missing, held more times than the picks want it: its name (cast in
+    camp to free the slot; a combat-only one is LOST at the original's question), else None."""
+    over = PICK_OVERRIDE.get(m.get("name"))
+    if not over or m["status"] != 0:
+        return None
+    import ledger
+    from collections import Counter
+    for ids, slot, _ in PICKS:
+        held = [b for b in m["mem"] if (b & 0x7F) in ids]
+        cap = m["rec"][slot]
+        if not cap or len(held) < cap:
+            continue
+        want = Counter([n for n in over if any(i in ids and m["rec"][0x33 + i - 1]
+                                               for i in range(1, 57) if ledger.spell_name(i) == n)][:cap])
+        have = Counter(ledger.spell_name(b & 0x7F) for b in held)
+        if not any(want[n] > have[n] for n in want):
+            continue
+        for b in held:
+            n = ledger.spell_name(b & 0x7F)
+            if not b & 0x80 and have[n] > want[n]:
+                return n
+    return None
+
+
+def ledger_name(b):
+    import ledger
+    return ledger.spell_name(b & 0x7F)
 
 
 class Advance:
@@ -2441,10 +2473,9 @@ class Plan:
         if not needs_rest(M):
             if h.get("prep") and not h.get("prep_done"):
                 # Player 15: bot.gd _prepare: _pick_spells fills the free slots, _memorize rests for them
-                for m in M:
-                    pk = picks(m, M)
-                    if pk:
-                        return self._memo_op(p, h, m, pk)
+                op = self._next_memo(p, h, M)
+                if op:
+                    return op
                 h["prep_done"] = True
                 if h["memo_any"]:
                     return ("rest", None)
@@ -2459,19 +2490,17 @@ class Plan:
             if h["cured"] == 0 and h["round"] > 0:
                 h["phase"] = "days"
             else:
-                for m in M:
-                    pk = picks(m, M)
-                    if pk:
-                        return self._memo_op(p, h, m, pk)
+                op = self._next_memo(p, h, M)
+                if op:
+                    return op
                 if h["memo_any"]:
                     return ("rest", None)
                 h["phase"] = "days"
         # days: the bot's picks and a rest to memorize them first, then rests of min(need, 10) days
         if not h["days_memo"]:
-            for m in M:
-                pk = picks(m, M)
-                if pk:
-                    return self._memo_op(p, h, m, pk)
+            op = self._next_memo(p, h, M)
+            if op:
+                return op
             h["days_memo"] = True
             if h["memo_any"]:
                 return ("rest", None)
@@ -2480,6 +2509,24 @@ class Plan:
             return ("leave",)
         need = max(m["max"] - m["hp"] for m in M if m["status"] in (0, 4, 5))
         return ("rest", min(need, 10) * 24 * 60)
+
+    def _next_memo(self, p, h, M):
+        """The next memorize op: a surplus spell cast to free a slot for the plan's picks (Player 62, `surplus`), else
+        the picks into the free slots; None when every slot holds what it should."""
+        for m in M:
+            s = surplus(m)
+            if s:
+                key = (m["i"], s, sum(1 for b in m["mem"] if ledger_name(b) == s))
+                if key in h.setdefault("freed", set()):
+                    raise_stop(p, "heal: %s's %s still in memory after casting it to free its slot" % (m["name"], s))
+                h["freed"].add(key)
+                p.note("heal", "%s casts %s to free its slot for the plan's picks" % (m["name"], s))
+                return ("cast", m["i"], m["i"], s, False)
+        for m in M:
+            pk = picks(m, M)
+            if pk:
+                return self._memo_op(p, h, m, pk)
+        return None
 
     def _memo_op(self, p, h, m, pk):
         if h.get("memo_last") == (m["i"], tuple(pk)):

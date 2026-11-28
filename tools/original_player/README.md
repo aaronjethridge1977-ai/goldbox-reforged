@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 62 (2026-11-28): the memorize and Sleep faults fixed; the trolls still stuck (5 more losses)
+
+The Lead's 18:00 answer (a). Lab `p62/` (`reload.txt` lists every try), saves `p2start/p62*`; every run `OP_MANUAL=1
+OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| probe | `p62_09c_trolls.plan` | p62probe1 (stopped at round 1) | the foes' +0x73: ogres 5, trolls 7 |
+| 9c the trolls | `p62_09c_trolls.plan` (from `p61k1_pre20`: `prepare` at 6,11, then the fight) | p62b1-b5 | **5 losses in a row**: stuck-fights.md section 6 |
+
+**The measure (Player 62, 18:06-18:19, ~13 minutes of play):** 5 tries, 5 losses (wipes), 0 reloads otherwise, 0 wins.
+Unspent: everything Player 61 listed (the Manual, 2 Potions of Extra Healing, Giant Strength, Healing, 2 Clerical
+Scrolls, the Restoration scroll).
+
+**Tools (general rules):** plans.py `surplus`: with a plan's `picks` line, a spell held beyond the picks in a full
+level is cast in camp to free its slot (a combat-only one LOST at the original's question), then the pick memorized
+(`prepare` / `heal` / `innheal`); the CAST list's "in memory" names are a set (TAVIN held 3 Sleeps all along).
+tactics.py: `_sleepable` follows SleepHandler's price (level 4 or less, or a level-5 monster, race +0x2E 0); a level-5
+figure is aimed at even near an earlier Sleep (one Sleep's pool takes one); the state log adds a "foe levels (+0x73)"
+line (level, race, bytes +0x72-0x75) when it changes.
+
 ## Player 61 (2026-11-28): Sokal Keep finished; TAVIN MU4 (Stinking Cloud); the trolls stuck (5 losses)
 
 The Lead's 16:10 answer (a). Lab `p61/` (`reload.txt` lists every try), saves `p2start/p61*`; every run `OP_MANUAL=1

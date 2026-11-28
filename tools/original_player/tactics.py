@@ -52,7 +52,8 @@ def figures(mem):
                     "x": pos[4 * (n - 1)], "y": pos[4 * (n - 1) + 1], "fx": effects(mem, r),
                     "cl": r[0x96], "mu": r[0x9B], "fi": max(r[0x98], r[0x99], r[0x9A]),
                     "fp": max(1, min(4, r[0x6C] & 7)),
-                    "max": r[0x32], "memo": bytes(r[0x17:0x2C]), "lv": r[0x73]})   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
+                    "max": r[0x32], "memo": bytes(r[0x17:0x2C]), "lv": r[0x73], "race": r[0x2E],
+                    "raw72": bytes(r[0x72:0x76]).hex()})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
     return out
 
 
@@ -185,8 +186,11 @@ def _sleepable(f):
     # Player 61 (p61k1-m2: the Slums' ogres never slept: 2x2 figures): the original prices Sleep by the highest level
     # alone (record +0x73; Talonius' CharHlp.SleepCost: level 4 costs 6 of the 4d4 pool, 5 a monster's 10, above
     # that 20, never), not by size: so the level where the record has one, else the old guess
+    # Player 62 (DOSBox, p62probe1 at the fight's first menu: the ogres' +0x73 reads 5, the trolls' 7): SleepCost
+    # makes a level-5 monster (race +0x2E 0) cost 10 of the 4d4 (a Sleep takes one 59% of the time: worth it), a
+    # level-5 person or anything higher 20 (never)
     if f.get("lv", 0) > 0:
-        return f["lv"] <= 4
+        return f["lv"] <= 4 or (f["lv"] == 5 and f.get("race", 0) == 0)
     return max(f.get("max", 0), f["hp"]) <= 36 and f.get("fp", 1) == 1
 
 
@@ -664,7 +668,8 @@ class Tactics:
                 if any(_up(a) and _dist(a, {"x": f["x"], "y": f["y"]}) <= 1 for a in party) \
                         or (me and _dist(me, f) > reach) \
                         or self.slept.get(f["n"], 0) >= 2 \
-                        or any(max(abs(f["x"] - x), abs(f["y"] - y)) <= 2 for x, y in laid):
+                        or (f.get("lv", 0) <= 4
+                            and any(max(abs(f["x"] - x), abs(f["y"] - y)) <= 2 for x, y in laid)):
                     continue
                 k = sum(1 for g in persons if _dist(g, f) <= 1)
                 best.append((-k, f["n"]))
@@ -808,6 +813,12 @@ class Tactics:
                 len(foes), sum(f["hp"] for f in foes),
                 ", ".join("%d:%s %d @%d,%d/%d" % (f["n"], f["name"][:6], f["hp"], f["x"], f["y"], f["fp"])
                           for f in foes)))
+            # Player 62: the foes' highest level (record +0x73: what Sleep's pool is spent by), when it changes
+            lline = ", ".join("%d:%s L%d R%d [%s]" % (f["n"], f["name"][:6], f.get("lv", 0), f.get("race", 0),
+                                                   f.get("raw72", "")) for f in foes)
+            if lline != getattr(self, "lv_logged", None):
+                self.lv_logged = lline
+                self.log("TACTICS foe levels (+0x73): %s" % lline)
             # Player 50: each member's HP and square when they change (who a breath caught: the original's text isn't logged)
             pline = ", ".join("%s %d @%d,%d" % (f["name"], f["hp"], f["x"], f["y"]) for f in party)
             if pline != getattr(self, "party_logged", None):

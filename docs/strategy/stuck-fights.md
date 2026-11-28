@@ -1018,3 +1018,19 @@ from round 1** (the 2x2 figures reach row 12).
 - **TAVIN's memory was KNOCK, SLEEP, STINKING CLOUD** (n1's CAST lists), not 9b's picks (3 Sleep, 2 clouds): the inn's
   memorize at `mu4` added SLEEP and STINKING CLOUD to what he had. SYLVAR cast nothing in any try.
 Files: `.lab/stuck/slums_trolls/`. Asked the Lead (board, Requests).
+
+**Player 62 (2026-11-28 18:06-18:19), the Lead's 18:00 answer (a): both tool faults fixed, five fresh tries, five
+more losses: still stuck** (p62b1-b5, each a wipe in 2-3 minutes, plan `p62_09c_trolls.plan` from `p61k1_pre20`).
+- **The memorize (fixed):** the picks fill free slots only; TAVIN's memory was in fact SLEEP x3, KNOCK, STINKING CLOUD
+  (the CAST list prints each name once). plans.py `surplus`: with a `picks` line, a spell held beyond the picks in a
+  full level is cast in camp to free its slot (KNOCK: LOSE IT? YES), then the pick is memorized (p62b1 at 6,11).
+- **Sleep (fixed):** DOSBox at the fight's first menu (p62probe1, p62b1 13 s/27 s): +0x73 reads **5 for the ogres,
+  7 for the trolls**; second look: +0x72 (movement) reads 9 and 12 in the same records, the Monster Manual's rates, so
+  the record is aligned. Talonius' SleepHandler prices a level-5 monster (race +0x2E = 0) at 10 of the 4d4, 7 at 20
+  (never): `_sleepable` now takes the ogres. Sleeps went on an ogre in round 1 in every try (13 casts in 5 tries;
+  b1 slept one ogre, b3 both).
+- **Still lost:** with the ogres down (b3: both slept and killed) three trolls (108 HP) outlast the party (134 HP;
+  GRUM 8, SYLVAR 9, TAVIN 15 HP). 1-2 clouds a try; OSRIC guarded 4-8 turns a try under `advance none` (the
+  original's AIM offered him no target). Unspent in every try: both Potions of Extra Healing, Giant Strength, Healing,
+  the 2 Clerical Scrolls, the Manual.
+Files: `.lab/stuck/slums_trolls/p62/`. Asked the Lead again (board, Requests).
