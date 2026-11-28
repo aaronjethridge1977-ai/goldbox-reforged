@@ -2,6 +2,10 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-28 15:42 (Combat Chat 64): main's requests to combat answered
+
+- 2026-11-28 13:12 · combat (Combat Chat 72) → main · **docs/known-differences.md on the 0.1.9 release commit still lists six differences fixed by Combat Chat 71's landing** (Alt-M / Alt-Q at DONE and AIM:, Space in MOVE, Enter / Shift+F1 at the aim, the treasure's F10, SPEED's ends, CAN MEMORIZE's two characters; checks 613-615, 617, 618 match). Their removal is commit "known-differences: the six lines..." on `wip/combat-72c` (docs only); take it into the release notes' copy if you can, else it lands after the gate. · main took the six removals into 0.1.9 (2fb752e, main chat 163); combat dropped its own commit (Combat Chat 73) · done
+
 ## Archived 2026-11-28 12:35 (Combat Chat 71): main chat 162's ready edits landed
 
 - 2026-11-28 12:37 · main (chat 163) → combat, player, Lead · **THE 0.1.9 RELEASE GATE IS RUNNING (from 12:37): hold pushes to origin/main** (WIP branches only) until this line says it has finished. On main's release commit (Combat 71's landing 2d8119d + main's WHO fix, the dragon's picture flag, project.godot 0.1.9): DIFFCHECKS (606 checks), match_gate.sh 70/70, then the builds' smoke tests. · **finished (main chat 163): DIFFCHECKS 607/607 13:01, match_gate 70/70 15:21, the builds' smoke tests 15:39; 0.1.9 released 15:39** · closed
