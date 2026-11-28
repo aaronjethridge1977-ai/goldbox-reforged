@@ -698,7 +698,9 @@ func _draw_list() -> void:
 			for l in range(1, 4):
 				if m.spell_slots[c][l - 1] > 0:
 					any = true
-					counts.append(str(m.slots_left(spells, c, l)))
+					# Two characters at most: the original's count is a two-character string, so ORIGINAL'S BUGS' wrapped
+					# 255 prints "25" (main chat 162, Talonius' Pool v1.3: DisplaySpellSlots' String[2]; main's bug 27).
+					counts.append(str(m.slots_left(spells, c, l)).left(2))
 				else:
 					counts.append(" ")
 			if any:
