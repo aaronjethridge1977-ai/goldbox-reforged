@@ -1,0 +1,111 @@
+# Player 58, 5d (tier 1: "bands near the city ... train"): from 5c's `town8` (3:0 4,12, the inn; the Slums' event 19
+# done) the Slums' plain streets walked back and forth for bands (1 step in 19) until TAVIN has 5001 XP (MU3: her
+# new spell KNOCK, for the Library's two locked doors, which refused PICK and BASH 12 times); then the
+# magic-users' hall (3:11 7,0 E), the inn (memorize KNOCK).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|PICK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+picks TAVIN SLEEP, SLEEP
+picks SYLVAR SLEEP
+picks OSRIC HOLD PERSON
+picks CURATE HOLD PERSON
+tactics on
+advance VOSS,GRUM,MAREN,OSRIC,SYLVAR,CURATE
+answer CHOOSE A FUNCTION|seq:trainM:@TAVIN,t,y,b
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer DO YOU WANT TO TRAIN|YES
+learn KNOCK
+walk 0,4 through 25
+step W
+area 2:20
+inntrip
+norest
+walk 15,4 avoid 13,15,16,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+norest off
+walk 0,4 through 25
+step W
+area 2:20
+inntrip end
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+xpgoal TAVIN=5001 bands
+walk 2,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+walk 14,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+heal
+checkpoint bands
+walk 15,4 avoid 13,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step E
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+picks TAVIN SLEEP, SLEEP, KNOCK
+innheal
+checkpoint town9
