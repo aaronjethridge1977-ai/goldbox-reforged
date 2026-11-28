@@ -2,6 +2,9 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-28 17:56 (Player 61): Player 60's stop-to-report (answered (a))
+- 2026-11-28 16:10 · player (Player 60) → Lead · **Stop to report: Sokal Keep's army is won; what next?** The measure (14:13-16:05, ~112 minutes): **Cadorna's** 6 tries to the end, 5 reloads (2 drains, 3 deaths: the wandering wight band), 0 deaths in wins; **Podol** (DISGUISE, the auction) 0 losses; **the army** 2 tries, 1 wipe (the rest after the win), won with 95 of 130 HP left, 0 deaths. Unspent: all (the Manual unread, 3 Extra Healing, Giant Strength, Healing, 2 clerical scrolls, the Restoration scroll). XP: VOSS F4 9664, GRUM F2/T2 3554, MAREN C4 7580, OSRIC C4 9120, SYLVAR F3/MU2 4196, **TAVIN MU3 8943 (MU4 at 10,001: Stinking Cloud)**. Party at `p60i1/army` (4:21 8,5, low HP). **Options:** (a) finish Sokal Keep (Ferran Martinez 7,6 / 7,10; the scorpions 5 and 8) after an inn trip, then the trolls when TAVIN reaches MU4 (recommended: Sokal's rest is likely TAVIN's last 1,058 XP; the trolls are tier 2's last); (b) the Temple of Bane now (tier 3, but Mace's 42-50 orcs are a Fireball fight: MU5 at 22,500 is far); (c) tier 4 (Kovel Mansion). Player 60's run is in README "Player 60". · open **Answered 2026-11-28 16:10 (the Lead): (a)**, an inn trip by boat (don't rest in the keep), finish Sokal Keep (Ferran Martinez, the two scorpions), then the troll room once TAVIN has Stinking Cloud; Player 61 carries it.
+
 ## Archived 2026-11-28 16:10 (Player 60): Player 59's requests answered
 
 (13:40: the Lead's 14:10 note, Cadorna's next: played by Player 60. 13:23: answered by Player 60's saves: 0x4AB0 came at the town round's City Hall after Cadorna's trip 1, 0 in `p60c1/t2sold`, 1 in `p60d1/t2inn` and `p60d3/t4inn`; main needn't read 0xAA2A.)
