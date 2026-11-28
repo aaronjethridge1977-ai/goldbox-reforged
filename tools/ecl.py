@@ -5,7 +5,9 @@ Usage:
     python3 tools/ecl.py list <ECLn.DAX>              # blocks, coverage, map and wall-set loads
     python3 tools/ecl.py dis  <ECLn.DAX> <block id>   # full listing, following control flow
 
-Same rules as scripts/formats/ecl_script.gd; format notes in the ai-business-ideas repo
+Same rules as scripts/formats/ecl_script.gd; reads Curse of the Azure Bonds' and Secret of the Silver Blades' ECL too
+(each block's load address found from its entry GOTOs: Pool 0x9900, Curse 0x8000; the same opcode table, every block
+with no error; Pools of Darkness' table differs). Format notes in the ai-business-ideas repo
 (research/pool-of-radiance-formats.md).
 """
 import struct
@@ -16,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dax import read_dax  # noqa: E402
 
 BASE = 0x9900
+KNOWN_BASES = (0x8000, 0x9900)   # Curse and Silver Blades, Pool (main chat 163)
 ENTRY_NAMES = ["on move", "on search", "on rest", "on rest interrupted", "on init"]
 # opcode: (name, operand count, index of the operand giving the extra-operand count)
 OPS = {
@@ -94,7 +97,20 @@ def code_of(block):
     return block[2:] if struct.unpack_from("<H", block, 0)[0] == 5000 else block
 
 
+def detect_base(code):
+    """The script's load address: Pool's 0x9900, Curse's 0x8000 (main chat 163, from the files: each block opens with
+    five GOTOs to its entries): the highest known load address not above the lowest entry (a block's entries can all
+    lie a page or more past it: Pool's 5:3)."""
+    global BASE
+    targets = [struct.unpack_from("<H", code, i * 4 + 2)[0] for i in range(len(ENTRY_NAMES))
+               if i * 4 + 3 < len(code) and code[i * 4] == 0x01 and code[i * 4 + 1] == 0x01]
+    lowest = min(targets) if targets else 0x9900
+    BASE = max([b for b in KNOWN_BASES if b <= lowest] or [0x9900])
+    return BASE
+
+
 def follow(code):
+    detect_base(code)
     found, errors, work = {}, [], []
     p = 0
     for _ in ENTRY_NAMES:
