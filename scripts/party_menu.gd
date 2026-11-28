@@ -139,8 +139,7 @@ func _draw_party() -> void:
 	_scr.text(37, 2, "HP", GameScreen.WHITE)
 	for i in mini(party.size(), 8):
 		var m: PartyMember = party[i]
-		var down := m.status >= PartyMember.STATUS_UNCONSCIOUS or m.hp <= 0
-		_scr.text(1, 4 + i, m.name.left(15), GameScreen.WHITE if i == _sel else (GameScreen.RED if down else GameScreen.CYAN))
+		_scr.text(1, 4 + i, m.name.left(15), GameScreen.WHITE if i == _sel else GameScreen.name_color(m))
 		var ac := str(m.ac)
 		_scr.text(35 - ac.length(), 4 + i, ac, GameScreen.GREEN)
 		var hp := str(m.hp)
