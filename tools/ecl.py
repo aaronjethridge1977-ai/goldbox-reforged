@@ -4,6 +4,7 @@
 Usage:
     python3 tools/ecl.py list <ECLn.DAX>              # blocks, coverage, map and wall-set loads
     python3 tools/ecl.py dis  <ECLn.DAX> <block id>   # full listing, following control flow
+    --pools (anywhere): Pools of Darkness' opcode table
 
 Same rules as scripts/formats/ecl_script.gd; reads Curse of the Azure Bonds' and Secret of the Silver Blades' ECL too
 (each block's load address found from its entry GOTOs: Pool 0x9900, Curse 0x8000; the same opcode table, every block
@@ -48,7 +49,25 @@ OPS = {
     0x49: ("UNKNOWN_49", 6, -1), 0x4A: ("UNKNOWN_4A", 0, -1), 0x4B: ("UNKNOWN_4B", 1, -1),
     0x4C: ("PICTURE2", 2, -1),
 }
-STOPS = {"EXIT", "RETURN", "GOTO", "NEW_ECL", "UNUSED_1F"}  # ON_GOTO falls through past its list
+STOPS = {"EXIT", "RETURN", "GOTO", "NEW_ECL", "UNUSED_1F", "CLEAR_TEXT_EXIT"}  # ON_GOTO falls through past its list
+
+# Pools of Darkness (`--pools`; main chat 163): the operand counts that differ from Pool's, read from each handler's
+# operand loads in Talonius' Pools reconstruction (read only; the names are ours). Opcodes past 0x41 are unknown there.
+POOLS_CHANGES = {
+    0x0C: ("SPRITE_START", 4, -1), 0x1D: ("WAIT_KEY", 0, -1), 0x1F: ("JOURNAL_ENTRY", 1, -1),
+    0x21: ("LOAD_FILES", 2, -1), 0x22: ("YES_NO", 0, -1), 0x23: ("CLEAR_TEXT_EXIT", 0, -1),
+    0x27: ("TREASURE", 4, 3), 0x29: ("ENCOUNTER_NOP", 0, -1), 0x2A: ("COPY_MEM", 3, -1),
+    0x2C: ("PLAY_SOUND", 1, -1), 0x31: ("MENU_HORIZONTAL_BOX", 2, 1), 0x34: ("CLOCK", 2, -1),
+    0x37: ("FIND_NPC", 2, -1), 0x3C: ("SHOP", 1, -1), 0x3E: ("REMOVE_MEMBER", 0, -1),
+    0x40: ("TAKE_ITEMS", 1, -1), 0x41: ("GIVE_EXP", 2, -1),
+}
+
+
+def use_pools():
+    """Switches the opcode table to Pools of Darkness'."""
+    for op in [o for o in OPS if o > 0x41]:
+        del OPS[op]
+    OPS.update(POOLS_CHANGES)
 
 
 def text(packed: bytes) -> str:
@@ -153,6 +172,9 @@ def show(a):
 
 
 def main(argv):
+    if "--pools" in argv:
+        argv = [a for a in argv if a != "--pools"]
+        use_pools()
     if len(argv) < 3 or argv[1] not in ("list", "dis"):
         print(__doc__)
         return 1
