@@ -2592,6 +2592,7 @@ func _finish_move(direction: int) -> void:
 			var keep := _vm.text
 			_vm.step_next = true
 			_vm.walk_menu_next = true
+			_pic_drawn = true     # chat 163: the walking loop sets it after the step, before the square's event
 			_vm.start(1)
 			if _vm.text == "" and not _vm.text_changed:
 				_vm.text = keep
@@ -2626,6 +2627,7 @@ func _event_after_refused_step() -> void:
 		return
 	_vm.clear_output()
 	_vm.walk_menu_next = true
+	_pic_drawn = true     # chat 163: a refused step too (the walking loop's pass)
 	_vm.start(1)
 	_after_vm()
 
@@ -2701,6 +2703,7 @@ func _overland_step(direction: int) -> void:
 		# Chat 119 (DOSBox, check 127's start, a step onto Phlan's east edge: YOU ARE ON THE EASTERN EDGE OF THE CITY. ...
 		# types over CAST VIEW ENCAMP SEARCH LOOK, then NORTH SOUTH BOAT LEAVE): the walking menu stays on row 24.
 		_vm.walk_menu_next = true
+		_pic_drawn = true     # chat 163: the walking loop's pass
 		_vm.start(1)
 		_after_vm()
 
@@ -2711,6 +2714,7 @@ func _event_after_river() -> void:
 	if _vm.ecl != null:
 		_vm.clear_output()
 		_vm.walk_menu_next = true
+		_pic_drawn = true     # chat 163: the walking loop's pass
 		_vm.start(1)
 		_after_vm()
 
@@ -3279,6 +3283,8 @@ func _after_vm() -> void:
 		# ALTER PICS' PORTRAITS doesn't hide an event's picture (main chat 106, DOSBox: 3:8's clerk shows her portrait
 		# with it off and on; its flag DS:0x49F5 is read only by the VIEW page, GAME.OVR 0x21530, for the member's
 		# own portrait). Ours had hidden every head picture with it off (a save with 0x49FF = 0: the Player's).
+		if _vm.picture == 255 and _event_image != null and not _vm.on_overland:
+			_pic_drawn = true     # chat 163: taking a picture down redraws the view and sets the flag (see _pic_drawn)
 		_event_image = null if _vm.picture == 255 else _event_picture(_vm.picture_head, _vm.picture)
 		_vm.picture = -1
 	if not _vm.notes.is_empty():
@@ -4330,6 +4336,7 @@ func _sprite_frames(id: int) -> Array:
 func _event_picture(head: int, id: int) -> Image:
 	var img := Image.create_empty(DungeonView.SIZE, DungeonView.SIZE, false, Image.FORMAT_RGB8)
 	if head != 255:
+		_pic_drawn = false     # chat 163: a portrait stops the menus' picture turning until a step (see _pic_drawn)
 		var h := _find_picture("HEAD", head)
 		var b := _find_picture("BODY", id)
 		if h != null:
@@ -4362,6 +4369,13 @@ var _anim_frames: Array[Image] = []
 var _anim_delays: Array[int] = []
 var _anim_i := 0
 var _anim_timer: Timer
+## Main chat 163 (Talonius' Pool v1.3: eclmenu.pas DisplayPortrait / DisplayMonster, eclvm.pas EclPicture and the walking
+## loop; DOSBox at 5:7's audience hall from check 5's start): a menu turns an event's picture only while this is set
+## (with the picture up). Drawing a head-and-body portrait clears it; a step sets it (after the square's on-move entry,
+## before its event), and so does PICTURE 255 taking a picture down. So after the guards' portrait (TWO GUARDS MOVE TO
+## BAR YOUR PATH) and their fight, the dragon's picture holds its first frame at PRESS BUTTON OR RETURN TO CONTINUE;
+## with the guards dead before (no portrait) it turns. Ours turned it both times. False at the start, as the original's.
+var _pic_drawn := false
 
 
 func _start_picture_animation(id: int) -> void:
@@ -4424,7 +4438,7 @@ func _next_picture_frame() -> void:
 ## The script waits at a menu that turns a picture's frames: MENU_HORIZONTAL (PRESS <RETURN> too) or ENCOUNTER_MENU.
 func _picture_menu_animates() -> bool:
 	return _vm != null and _vm.state == EclVM.State.MENU and not _vm.menu_vertical and _vm._menu_kind in ["", "encounter"] \
-			and not _vm.menu.is_empty()
+			and not _vm.menu.is_empty() and _pic_drawn
 
 
 ## First frame of picture block `id` from PREFIX<n>.DAX, preferring the current script's file.
