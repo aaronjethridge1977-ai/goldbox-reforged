@@ -1,8 +1,7 @@
 # Placed treasure in the Forgotten Realms sequels' scripts
 
 Main chat 163 (2026-11-28), for the Sources' requests (Curse (5), Silver Blades (4), Pools (5) on the board): every item
-list a script's TREASURE hands out, read from each game's own files. **Not here yet:** the items monsters carry (their
-records) and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
+list a script's TREASURE hands out, read from each game's own files. **Not here yet:** where each monster below is met, Pools' monsters' items, and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
 TREASURE's address, and the start of the last text printed before it (the area and square still to be named).
 
 How it was read: `tools/ecl.py` (Curse and Silver Blades load their ECL at 0x8000 with Pool's opcode table; Pools with
@@ -29,6 +28,30 @@ Lab: `~/gbr/lab/data/c163/curse/`, `sb/`, `pools/` (`gear.txt`, `items.tsv`, the
 - ECL6.66 0x8F55 (after "JUST AS THE DYING MAN DESCRIBED, YOU LOCATE A CACHE."): Gauntlets of Dexterity; Girdle of Giant Strength; Long Sword +5
 
 ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another way, or unused).
+
+### Curse: magic items monsters carry (MON<n>ITM.DAX, by the same block of MON<n>CHA.DAX; where each is met: not yet)
+
+- MON1 block 85 RUSTLE: Two-Handed Sword +1
+- MON1 block 88 CYNTHIA: Quarter Staff +1
+- MON1 block 90 GRENDEL: Staff Sling +1
+- MON3 block 17 CULTIST: Ring Mail +1
+- MON3 block 19 ZHENTRIM CLERIC: Mace +1; Splint Mail +2
+- MON3 block 20 ZHENTRIM FGHTR: Broad Sword +1; Banded Mail +1
+- MON3 block 21 ZHENTRIM MAGE: Bracers AC 4; Dart of Hornets Nest
+- MON3 block 24 MOGION: Ioun Stone Incandescent Blue; Cloak of Displacement; Mace +2; Shield +2; Plate Mail +3
+- MON4 block 32 ZHENTIL FIGHTER: Quarrel +1; Light Crossbow +1; Broad Sword +1; Chain Mail +1
+- MON4 block 33 ZHENTIL MAGE: Dart +1; Bracers AC 4; Dagger +1
+- MON4 block 34 ZHENTIL CLERIC: Mace +1; Chain Mail +1
+- MON4 block 41 MINOTAUR: Plate Mail +1; Battle Axe +1
+- MON4 block 43 DARK ELF LORD: Drow Long Sword +5; Shield +2; Drow Chain Mail
+- MON4 block 72 HIGH PRIEST: Flail +1; Plate Mail +2
+- MON5 block 48 DARK ELF LORD: Drow Long Sword +5; Shield +2; Plate Mail +3
+- MON5 block 49 DK ELF FIGHTER: Drow Long Sword +3; Drow Chain Mail
+- MON5 block 50 DARK ELF MAGE: Drow Long Sword +3; Drow Chain Mail
+- MON5 block 51 DARK ELF CLERIC: Drow Mace +3; Drow Chain Mail
+- MON5 block 58 DRACANDROS: Bracers AC 2; Ring Of Prot. +3; Quarter Staff +2
+- MON6 block 72 HIGH PRIEST: Flail +1; Plate Mail +2
+- MON6 block 73 RAKSHASA: Arrow +3; Long Bow +3
 
 ## Secret of the Silver Blades (39 lists; list 16 is the first shop's stock, left out)
 
@@ -71,6 +94,25 @@ ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another
 - ECL3.97 0x8773 (after "YOU DISCOVER A TRAPDOOR. BENEATH IS A VALUABLE CACHE."): Wand of Paralyzation; Shield +2; Trident +3; Potion of Invisibility
 - ECL3.97 0x8A3C (after "IT IS OBVIOUS WHY THE ROOM WAS SO VICIOUSLY GUARDED. GEMS AN"): Hammer +4; Scimitar +5; Bracers AC 3; Potion of Giant Strength; Potion Extra Healing
 - ECL3.97 0x8CCE (after "YOU FIND SEVERAL POTIONS THAT ARE STILL GOOD."): Potion of Giant Strength; Potion of Speed; Elixer of Youth; Potion Extra Healing
+
+### Silver Blades: magic items monsters carry (MON<n>ITM.DAX; where each is met: not yet)
+
+- MON1 block 15 HILL GIANT: Boulder +1
+- MON1 block 28 DREADLORD: Ring of Invisibility; Cloak of Displacement; Ring Of Prot +3
+- MON1 block 50 SIEGLINDA: Long Sword +5
+- MON1 block 51 CAPET: Long Sword +4
+- MON1 block 65 BC NECROMANCER: Bracers AC 6
+- MON1 block 66 BC WIZARD: Bracers AC 4
+- MON1 block 68 BC VETERAN: Shield +1
+- MON1 block 69 BC LORD: Plate Mail +1; Shield +1; Long Sword +2
+- MON1 block 71 BANITE PRIEST: Plate Mail +1; Mace +2
+- MON1 block 72 FIRE KNIFE: Leather Armor +2
+- MON1 block 73 DREAD GUARD: Plate Mail +3; Long Sword +3; Shield +2
+- MON1 block 75 SWASHBUCKLER: Leather Armor +1
+- MON1 block 77 VALA: Chain Mail +3; Silver Long Sword +3; Silver Shield +3
+- MON1 block 79 GOLDEN WARRIOR: Girdle of Giant Strength; Plate Mail +5; Shield +5; Long Sword +5
+- MON1 block 96 LEGIONAIRE: Shield +3; Plate Mail +3; Long Sword +3
+- MON1 block 97 LEGION WIZARD: Bracers AC 4
 
 ## Pools of Darkness (135 lists; 1:1's arena list left out)
 
