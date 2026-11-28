@@ -2198,7 +2198,10 @@ class Plan:
     def _buy(self, scr, st, p):
         mem = p.g.mem
         if not hasattr(p, "buy_visit"):
-            p.buy_visit, p.buy_pending, p.buy_pages, p.buy_dir = 0, None, 0, "n"
+            p.buy_visit = 0
+        # Player 59 (p59a2: a sale's empty `buy` line set buy_visit alone, then the next shop's buy crashed)
+        if not hasattr(p, "buy_pending"):
+            p.buy_pending, p.buy_pages, p.buy_dir = None, 0, "n"
         left = self.buys[p.buy_visit]
         menu = scr["bottom"].split()[0]
         P = loot.party(mem)
