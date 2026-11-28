@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 59 (2026-11-28): tier 2's basilisk; the city's bands used up (tier 2 has no XP left before Stinking Cloud)
+
+The Lead's 13:08 answer (a): the basilisk first, then bands and the rest of tier 2 for XP, the trolls at TAVIN MU4 with
+Stinking Cloud. Lab `p59/` (`reload.txt` lists every try), saves `p2start/p59*`; every run `OP_MANUAL=1 OP_FIGHTDEATH=1
+OP_STUCK_KEYS=1500`, the general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 7a the basilisk | `p59_07a_basilisk.plan` | p59a1-a4 | the spares sold (GRUM's Chain Mail +1, SYLVAR's Long Sword +1 and Long Sword, OSRIC's Mace: 2761 gp); a Brass Mirror each at 15,8 (VOSS refused: his pack); in the Library every shield (TAVIN's staff) swapped for the mirror, the CURATE's in his free hand; **event 5 (5,4 from 5,5 N): COMBAT, won, 0 HP lost**; Potion of Giant Strength, Potion of Healing, Cloak of Displacement (to GRUM), the Restoration scroll; shields back; `basil2` |
+| 7b the well's top | `p59_07b_bands.plan` | p59b1 | 40 rest loops: **no band** (at full HP `heal` doesn't rest); `townB` |
+| 7c-7e camp days | `p59_07c_slumscamp.plan`, `p59_07d_slumsloop.plan`, `p59_07e_libcamp.plan` | p59c1, d2, e1 | the Slums' 15,4: 2 bands in the first 4 days (TAVIN +157 XP; GRUM and MAREN near 0 HP once), then **none in 36 more** (8 in place, 16 over 8 re-entries, 4 at the well's top, 4 at the Library's entry); `townE` |
+
+**Learnt:** a `sell gems` visit takes a `buy` line: give it an empty `buy` before a later shop's list (p59a1: the
+mirrors' line was spent at the sale and the purchase "not on the shop's list"); plans.py's `_buy` now sets its own
+state after such a visit (p59a2 crashed on `buy_pending`). **Rests pass the days** (the save's byte 405, the day count,
++14 over 14 camp days) and the reconstruction's CampRest (v1.3 gametime.pas) rolls an interruption only while the area's
+safe-rest value is set: the city's areas (the Slums, the well's top, the Library) seem to have none left for this party.
+Podol's DISGUISE needs the clerk's auction commission (0x4AB0 = 1; ours 0 after Player 58's clerk visit; Player 18's
+`p18a1_s9t` had 1 with Sokal Keep cleared): asked main. `trace.py` in the lab: Combat Chat 62's read order (the seed's
+address first, then the count and the seed together).
+
 ## Player 58 (2026-11-28): party A on Jeremy's tiered route: Kuto's Well, tier 1, Podol Plaza
 
 The Lead's 09:35 answer (leave Sokal Keep's army, train, Kuto's Well), then Jeremy's tiered route (approved 10:09,
