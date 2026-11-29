@@ -186,6 +186,13 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   only for the figures it places. Check 69 (5:6, the altar's damage before the fight): DIRTEN, down as the fight began,
   kept the made start's load 0 in ours, the original's 29399. main.gd now refreshes every party record before the fight
   opens; 69 matches with the load compared (and differs before the change).
+- **FLEE reads the record's cached movement: seen in DOSBox (chat 164's ruling, second look).** Check 78's start (1:18,
+  FLEE escapes the goblins), seed 5151000a, Up, Enter, F: as it is, THE PARTY RUNS AND ESCAPES in the original and ours;
+  with every member's +0x11C poked to 1 (the loads and items untouched), the original's FLEE fails and its fight menu
+  comes (MOVE VIEW AIM USE QUICK DONE), ours "8 GOBLINS RUSH TO ATTACK."; with only DIRTEN's poked, both escape. The
+  original's FLEE takes the stale byte, not the live movement, as ours since 49b64fd. Lab `data/c165/flee/` (`s78p`,
+  `s78d`, `ours1.py <start> <keys> <log>`; the original by `data/c165/orunS.sh` with `SEED=5151000a`). Not sealed (a
+  failed FLEE ends in a fight, where the capture's ENCAMP SAVE can't run).
 - **107, 114: lab starts, not play.** ARN's cached load 510 in the original, 0 in ours, ARN never viewed; in 107 the
   original's capture worked out all six members, in 114 (the same start and keys up to H) only ARN and LIRA. No
   RecalcStats in the camp menu, the party cursor or SaveGame (v1.3) explains ARN: the two captures differ, and only a

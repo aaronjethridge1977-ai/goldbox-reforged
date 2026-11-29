@@ -74,8 +74,9 @@ a second LOAD_MON adds the "+" part when its count isn't 0.
   GIANT SLUG. ECL6.69 rows 0-6: 4 GIANT SPIDER; 3 PHASE SPIDER; 3 HELL HOUND; 4 MARGOYLE; 1 PRIEST OF BANE + 4 HELL
   HOUND; 3 THRI-KREEN + 2 PHASE SPIDER; 1 RAKSHASA + 4 HELL HOUND. **Rows 7-12 of ECL3.21's and ECL6.69's tables are
   ECL5.53's bytes** (monster numbers 48-60, MON5's dark elves, dracolich ...; MON3 and MON6 have no such blocks): reached
-  only with [4C07] 1 or more there. [4C07] is a shared cell each area uses its own way (ECL3.21 and 6.69 add to it and
-  read tables with it at 0x8262 / 0x824B); whether it can reach 1 in those two areas is open (a DOSBox look).
+  only with [4C07] 1 or more there. In ECL3.21 and 6.69 [4C07] is a region level: it rises or falls by a table's step as the party
+  crosses marked squares (ECL3.21 0x8249-0x8297, ECL6.69 from 0x824B); whether it can reach 1 there is open (the
+  region tables, or a DOSBox look).
 - The MON1 NPCs RUSTLE, CYNTHIA and GRENDEL above join by NPC_ADD (ECL1.82); LOAD_CHAR (42 sites) always takes a cell.
 
 ### Curse: random treasure (a TREASURE item operand of 128 + n; main chat 164)
