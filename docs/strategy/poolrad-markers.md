@@ -19,7 +19,11 @@ the game's scripts (ECL<n>.DAX by `tools/ecl.py`) and were checked against party
    - **The party grade:** passes (HP, gear, spells, coins, movement: `grade.py`).
 3. **Check-in at every marker, pass or fail:** one entry, newest first, in `docs/strategy/route-log.md`, and a line on
    the board: the marker; pass or fail; each member's XP, level and HP; the piles found and missing; the losses on the
-   way (each with its film, `losses.md`); the minutes. **On a fail the Player stops, fixes** (back for the pile,
+   way (each with its film, `losses.md`); the minutes.
+   **With a party summary** (Jeremy, 2026-11-29 09:55), a table, one row a member: name, race and class, level(s),
+   XP, HP now / max, AC, THAC0, the six abilities, the readied weapon and armour, the magic items carried, the spells
+   memorized; below it the party's coins, the consumables (potions, scrolls, wands: charges), movement, and PARTY
+   STRENGTH. From the save at the marker (`ledger.py`, `grade.py`). **On a fail the Player stops, fixes** (back for the pile,
    SEARCH on; City Hall; train) **and checks again** before going on.
 4. **SEARCH on** in every area with a hidden find (`poolrad-treasure-xp.md` marks the 15): the tool sets it on entering
    the area.
