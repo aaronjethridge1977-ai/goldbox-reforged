@@ -6,6 +6,30 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 13:21 · M1: the Slums (2:20) · **PASS** (Player 71)
+
+Save `p71b1/m1sleep` (3:0 4,12, the inn; `p2start/p71b1_m1sleep`); `marker.py M1 --record` on the Lead's ruled M1
+(ba9a118: the troll room's and City Hall's rows to M10, the potion man by flag, the floor 2,800): **every row PASS**.
+From Player 70's `p70p1_train3` (first check: FAIL on the grade alone, its two scroll flags), fixed in town: FAELAR
+SCRIBEd the Magic Missile scroll (`p71_01_scribe.plan`, p71a2: READ MAGIC in his one slot, the scroll traded from
+DURGIN; p71a1 a plan fault, picks are read once a plan) and memorized SLEEP again (`p71_02_sleep.plan`, p71b1). The
+Stinking Cloud and Friends scroll is kept for NESSA's MU3 (the Lead's 13:22): grade.py notes it, not a flag, while no
+magic-user has a level-2 slot. ~3 minutes of play; no fights, no losses.
+- **Found (by flag):** 0x4AD6, 0x4ACC, 0x4ACE, 0x4A83, 0x4A81 all 255; 0x4ABB 24. **XP** against 2,800 (multi 1,400):
+  GARRET 4,298, DURGIN 1,908, ALWYN 4,298, TOMAS 4,365, FAELAR 1,921, NESSA 4,230. **Grade:** 0 flags.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F3 | 4298 | 33/33 | 2 | 15 | 18/00 15 16 12 16 14 | Banded Mail, Broad Sword +1, Shield +1 | Broad Sword +1, Shield +1 | - |
+| DURGIN | dwarf fighter/thief | F1/T2 | 1908 | 13/13 | 7 | 19 | 14 13 18 13 15 15 | 10 Arrows, Leather Armor +1, Broad Sword +1 | Short Bow +1, Short Bow +1, Leather Armor +1, Broad Sword +1, 20 Arrows +1 | - |
+| ALWYN | human cleric | C3 | 4298 | 19/19 | 3 | 20 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield | - | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C3 | 4365 | 20/20 | 3 | 19 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F1/MU1 | 1921 | 8/8 | 4 | 18 | 18/27 15 13 13 15 17 | 10 Arrows, Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | SLEEP |
+| NESSA | human magic-user | MU2 | 4230 | 10/10 | 5 | 20 | 15 16 18 14 16 13 | Bracers +4, Ring +1, 4 Darts | Bracers +4, Ring +1 | SLEEP, SLEEP |
+
+Coins: platinum 1,810, gold 2; gems 2. Consumables: GARRET the magic-user scroll (Stinking Cloud, Friends) and a clerical
+scroll (Cure Light Wounds x2). FAELAR's book now has Magic Missile. Movement: 9, 9, 9, 9, 12, 12. PARTY STRENGTH 21.
+
 ## 2026-11-29 13:07 · M1: the Slums (2:20) · **FAIL: 3 rows wait on the Lead** (Player 70)
 
 Save `p70o1/geared` (3:0 4,12, the inn; `p2start/p70o1_geared`; after it GARRET trained to F3, 33 HP: `p2start/p70p1_train3`, the resume point); `marker.py M1 --record` (two check-ins: `p70n1/c4done`

@@ -202,8 +202,15 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
                 put(False, "SPELLS %s has %d cleric slots unmemorized" % (m["name"], sum(m["cl_slots"]) - used))
         if names:
             lines.append("note SPELLS %s memorized: %s" % (m["name"], ", ".join(names)))
+    l2_caster = any(m["mu_slots"][0] and m["mu_slots"][1] for m in ms)
     for who, it, ids in mu_scrolls:
-        put(False, "SPELLS magic-user scroll with %s (%s): READ MAGIC and SCRIBE it" % (
+        if SC in ids and not l2_caster:
+            # Player 71 (the Lead, 2026-11-29 13:22): the Stinking Cloud scroll is kept for the first magic-user with
+            # a level-2 slot (NESSA at MU3) and SCRIBEd then; until one has, it isn't a flag
+            lines.append("note SPELLS magic-user scroll with %s (%s): kept for SCRIBE at the first level-2 slot" % (
+                who, ", ".join(ledger.spell_name(i) for i in ids)))
+            continue
+        put(False,"SPELLS magic-user scroll with %s (%s): READ MAGIC and SCRIBE it" % (
             who, ", ".join(ledger.spell_name(i) for i in ids)))
     # consumables
     for m in ms:
