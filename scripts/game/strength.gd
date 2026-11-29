@@ -42,6 +42,12 @@ static func set_to(m: PartyMember, v: Vector2i) -> void:
 	if m.raw.size() > 0x16:
 		m.raw[0x10] = v.x
 		m.raw[0x16] = m.strength_exceptional
+	# A new strength works the record out again (Talonius' Pool v1.3 AdjustForNewStrength: RecalcStats; main chat
+	# 164, checks 174, 193, 209: CEDRIC's ENLARGE left the original's cached load 550, ours the start's 0; STRENGTH's
+	# new to-hit in the cached THAC0, checks 193, 241).
+	if CharacterSheet.types != null:
+		m.recalculate(CharacterSheet.types)
+	m.refresh_load_word()
 
 
 static func _better(a: Vector2i, b: Vector2i) -> bool:

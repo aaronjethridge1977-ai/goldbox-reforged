@@ -391,16 +391,20 @@ func shots_left() -> int:
 	return maxi(ammo.count, 1)
 
 
-## Uses up one shot. Returns the item if it is now gone (thrown or used up).
+## Uses up one shot. Returns the item if it is now gone (thrown or used up). The attack then works the attacker's
+## record out again (Talonius' Pool v1.3 CombatAttack: RecalcStats after the quantity drops; main chat 164: DARKSTAR's
+## darts thrown in his last turn left ours' cached load 48 after check 613's fight, the original's 38, his coins).
 func use_shot() -> GameItem:
 	if ammo == null:
 		return null
 	if ammo.count > 1:
 		ammo.count -= 1
+		refresh_load_word()
 		return null
 	items.erase(ammo)
 	var gone := ammo
 	ammo = null
+	refresh_load_word()
 	return gone
 
 
