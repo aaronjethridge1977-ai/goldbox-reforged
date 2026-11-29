@@ -328,6 +328,55 @@ ECL2.65 0x9440, ECL3.80 0x994D, ECL3.82 0x84DD.
 - ECL1.83 0x99DF (after "SOMETHING GLIMMERS!"): Dagger +3
 - ECL1.83 0x9A67 (after "SOMETHING GLIMMERS!"): Light Crossbow +3; Composite Long Bow +3; Arrow +3; Bolt +3
 
+### Pools: magic items monsters carry (MON1ITM.DAX, 17-byte records by the same block of MON1CHA.DAX; main chat 165)
+
+The item words from Pools' own GAME.EXE (EXEPACK, unpacked: 21-byte Pascal strings from word 1, Battle Axe); an item's
+name is its words 3, 2, 1 (the third the plus word, 111 = +1). Where met: ECL1's LOAD_MONs with that number (the text
+printed just before). Lab `data/c165/pools/mi/` (`mi.py <Pools dir> words_game.tsv`, `gear.txt`).
+
+- MON1 block 12 GOTHMENES: vorpal Long Sword · loaded at ECL1.39 0x8CCA ("THE FIRST PAIR STEP FORWARD."), ECL1.75 0x92B2 ("'PREPARE FOR THE ENDLESS COLD, YOU INSE), ECL1.75 0x94AF ("'PREPARE FOR THE ENDLESS COLD, YOU INSE)
+- MON1 block 13 KALISTES: Two-Handed Sword +4; Long Sword +4; Dagger +4; Bastard Sword +4; Spear +4 · loaded at ECL1.39 0x8D03 ("THE NEXT TWO STEP UP FOR THEIR CHANCE."), ECL1.82 0x9AAC (" 'HOW DARE YOU?'")
+- MON1 block 35 DROW PRIEST: Bracers AC 4; Drow Long Sword +1 · loaded at ECL1.19 0x86F3 ("YOU ATTACK THE STARTLED GUARDS. ONE SHO), ECL1.19 0x8AC8 ("THEY ATTACK!"), ECL1.19 0x8DEB ("SOME DROW SPOT YOU AND CHARGE UP THE ST), ECL1.19 0x94EF (" 'THERE HE IS! AND THESE MUST BE HIS CO) and 26 more
+- MON1 block 36 DROW SORCEROR: Bracers AC 4; Drow Long Sword +3; Ring Of Prot +1 · loaded at ECL1.1 0x8809 ("A HUGE DEATH DRAGON, FLANKED BY NIGHTMA), ECL1.19 0x8DF2 ("SOME DROW SPOT YOU AND CHARGE UP THE ST), ECL1.19 0x94F6 (" 'THERE HE IS! AND THESE MUST BE HIS CO), ECL1.19 0x9763 ("THE DROW ATTEMPT TO EJECT YOU.") and 17 more
+- MON1 block 37 DROW CHAMPION: Drow Chain +3; Drow Long Sword +3 · loaded at ECL1.19 0x8DF9 ("SOME DROW SPOT YOU AND CHARGE UP THE ST), ECL1.22 0x8A8C ("THE DROW ARE NOT PLEASED."), ECL1.22 0x91F8 ("THEY DRAW WEAPONS."), ECL1.35 0x913E ("BOWS TWANG! TRANED FALLS!") and 16 more
+- MON1 block 38 DROW PRIESTESS: Drow Chain +1; Drow Long Sword +1; Cloak · loaded at ECL1.22 0x8A93 ("THE DROW ARE NOT PLEASED."), ECL1.35 0x96B1 ("NOW DROW ASSAIL YOU!"), ECL1.35 0x9868 ("'BEGONE!' "), ECL1.41 0x83B6 ("DROW LEGIONS ATTACK!") and 15 more
+- MON1 block 39 DROW SORCERESS: Arrow +1; Drow Long Sword +3; Short Bow +1; Drow Chain +3 · loaded at ECL1.22 0x91FF ("THEY DRAW WEAPONS."), ECL1.35 0x8851 ("YOUR MANEUVERS OUTFOX THE DROW!"), ECL1.35 0x9137 ("BOWS TWANG! TRANED FALLS!"), ECL1.35 0x97BC ("YOU UNCOVER A DROW AMBUSH!") and 19 more
+- MON1 block 40 DROW WIZARD: Drow Chain +3; Drow Long Sword +3; Short Bow +2; Arrow +2; Cloak · loaded at ECL1.22 0x8A9A ("THE DROW ARE NOT PLEASED."), ECL1.35 0x95E7 ("'SEE, HERE THEY ARE NOW.'"), ECL1.35 0x96B8 ("NOW DROW ASSAIL YOU!"), ECL1.35 0x9954 ("THE ABBESS PURSUES YOU!") and 14 more
+- MON1 block 41 DRIDER: Composite Long Bow +1; Arrow +1 · loaded at ECL1.4 0x8495 ("'NOT JUST YOUR OWN LIFE, BUT THE REALMS), ECL1.68 0x8518 ("THEY ATTACK!"), ECL1.68 0x8943 ("THEY READY WEAPONS AND ATTACK!"), ECL1.69 0x8A00 ("THE ATTENDANT SEES YOU AND RAISES THE A) and 13 more
+- MON1 block 65 VAMPIRE THIEF: Short Sword +2 · loaded at ECL1.20 0x92CC ("FOREWARNED BY THE BODIES IN THE BARN, Y), ECL1.20 0x938D ("VAMPIRES LEAP TO PROTECT THEIR COFFINS.), ECL1.36 0x8F01 ("YOU FOIL AN UNDEAD AMBUSH!"), ECL1.36 0x943F ("ARCAM'S CHAMBER IS FULL OF ODD ORNAMENT) and 8 more
+- MON1 block 78 MARCUS: Bracers AC 2; Cloak of Displacement; Ring Of Prot +3; Mace +4; Dart of Hornet's Nest; Dart of Hornet's Nest · loaded at ECL1.77 0x8591
+- MON1 block 79 ZHENTIL WARRIOR: Chain Mail +2; Shield +2; Long Sword +2 · loaded at ECL1.16 0x8A07 ("INVADERS EMERGE FROM A SEWER DRAIN. DO ), ECL1.19 0x82D6 ("GUARDS RESPOND TO THE ALARM."), ECL1.19 0x8AC0 ("THEY ATTACK!"), ECL1.19 0x97D6 ("NOT BOTHERING TO ASK QUESTIONS, THEY AT) and 6 more
+- MON1 block 80 ZHENTIL MAGE: Bracers AC 4; Quarter Staff +1; Dart +1; Ring Of Prot +1; Robe · loaded at ECL1.19 0x97DD ("NOT BOTHERING TO ASK QUESTIONS, THEY AT), ECL1.33 0x8DFD ("THE DRAGONS FEEL YOUR BODY WARMTH AND W), ECL1.33 0x9939 ("STOPPING SHORT AS HE SEES YOU, HE ORDER), ECL1.35 0x95E0 ("'SEE, HERE THEY ARE NOW.'") and 7 more
+- MON1 block 81 BANITE CLERIC: Banded Mail +2; Staff Sling +2; Flail +2 · loaded at ECL1.26 0x8262 ("GUARDS RESPOND TO THE ALARM."), ECL1.26 0x975C ("THE SOLDIERS ATTEMPT TO EJECT YOU."), ECL1.36 0x93CC, ECL1.48 0x888E ("'THE MASTER IS CONJURING! HE MUST NOT B) and 22 more
+- MON1 block 82 BLACK MAGE: Bracers AC 4; Quarter Staff +2; Dart +2; Cloak Of Prot +1; Robe · loaded at ECL1.16 0x85C2 ("PHLANERIANS COME TO YOUR AID."), ECL1.16 0x9B75 ("A FAMILY IS BEING HELD AT KNIFEPOINT. D), ECL1.33 0x8C7B (" ONE DRACOLICH RAISES ITSELF TO ITS FUL), ECL1.50 0x8F17 ("THE DOOR SHREDS AS IT HITS THE BLADE BA) and 14 more
+- MON1 block 83 RED MAGE: Bracers AC 4; Quarter Staff +2; Dart +2; Robe · loaded at ECL1.16 0x8A00 ("INVADERS EMERGE FROM A SEWER DRAIN. DO ), ECL1.36 0x8B19, ECL1.36 0x8D0F ("FIRE ELEMENTALS!"), ECL1.48 0x879A ("GUARDS AT THE MAIN GATE RAISE THE ALARM) and 9 more
+- MON1 block 84 MOANDER CULTIST: Banded Mail +2; Trident +3 · loaded at ECL1.52 0x824A ("'YOU WILL CHANGE YOUR MIND, JUST AS THE), ECL1.52 0x9339 (" 'DEFILERS!'"), ECL1.52 0x93A9 ("'YOU MUST JOIN WITH MOANDER. WE WILL TE), ECL1.52 0x9696 ("MOANDER CULTISTS ARE FORCING THE PRIEST) and 9 more
+- MON1 block 85 MANSHOON: Bracers AC 2; Cloak Of Prot +4; Ring Of Prot +3; Dagger +4; Dart +4 · loaded by no LOAD_MON with a fixed number
+- MON1 block 87 SWORDSMAN: Banded Mail +2; Shield +1; Long Sword +2 · loaded at ECL1.21 0x8E14 ("HE SCREAMS FOR HELP AND GUARDS RUSH TO ), ECL1.21 0x96CE ("MONSTERS HAVE CAPTURED KARDAL. HE LIES ), ECL1.26 0x825A ("GUARDS RESPOND TO THE ALARM."), ECL1.26 0x848D and 14 more
+- MON1 block 88 EVIL KNIGHT: Plate Mail +2; Helm; Scimitar +3; Cloak; Shield +1 · loaded at ECL1.26 0x9763 ("THE SOLDIERS ATTEMPT TO EJECT YOU."), ECL1.48 0x89DF (""), ECL1.64 0x8D26 ("GUARDS JUMP UP FROM A TABLE. THEY DRAW ), ECL1.67 0x85C1 ("TOWER GUARDS!") and 4 more
+- MON1 block 89 DARK WARRIOR: Ring Mail +4; Helm +1; Two-Handed Sword +2 · loaded at ECL1.36 0x877E, ECL1.36 0x897F, ECL1.36 0x8B12, ECL1.67 0x8E76 ("RED WIZARDS!")
+- MON1 block 90 ROGUE: Elfin Chain +2; Short Sword +3; Sling +2 · loaded at ECL1.34 0x82C9 ("YOU STUMBLE UPON A GROUP OF ROGUES."), ECL1.36 0x8776, ECL1.36 0x8977, ECL1.48 0x8880 ("'THE MASTER IS CONJURING! HE MUST NOT B) and 4 more
+- MON1 block 91 EVIL CHAMPION: Scale Mail +4; Helm +1; Long Sword +2; Composite Long Bow +1; Arrow +1 · loaded at ECL1.39 0x8E21 ("'ANYTHING ON THIS ISLAND BECOMES MINE W), ECL1.48 0x8793 ("GUARDS AT THE MAIN GATE RAISE THE ALARM), ECL1.48 0x89E6 (""), ECL1.64 0x8D2D ("GUARDS JUMP UP FROM A TABLE. THEY DRAW ) and 4 more
+- MON1 block 92 DARK LORD: Plate Mail +3; Helm +1; Long Sword +3 · loaded at ECL1.36 0x878E, ECL1.36 0x898F, ECL1.64 0x8C15 ("MINIONS ARE BEING INSTRUCTED IN THEIR D), ECL1.64 0x93E4 ("CADORNA'S BLOODLESS EYES GLARE AT YOU W) and 4 more
+- MON1 block 93 MASTER THIEF: Leather Armor +4; Long Sword +3; Sling +3 · loaded at ECL1.36 0x8786, ECL1.36 0x8987, ECL1.39 0x8E28 ("'ANYTHING ON THIS ISLAND BECOMES MINE W), ECL1.70 0x910B ("BEHIND YOU, MORE ENEMIES!")
+- MON1 block 96 VASSAN WARRIOR: Chain Mail +2; Helm +1; Long Sword +2; Cloak · loaded at ECL1.37 0x8FCC ("THE VAASANS WHO MADE IT THROUGH ATTACK!), ECL1.37 0x9337 ("VAASANS AND DROW ARE LAYING PLANS FOR A), ECL1.37 0x9629 ("VAASAN WARRIORS STREAM THROUGH A BREAK )
+- MON1 block 97 VASSAN MAGE: Bracers AC 4; Cloak Of Prot +1; Quarter Staff +1; Robe · loaded at ECL1.37 0x8FD3 ("THE VAASANS WHO MADE IT THROUGH ATTACK!), ECL1.37 0x9630 ("VAASAN WARRIORS STREAM THROUGH A BREAK )
+- MON1 block 106 F K ASSASSIN: Leather Armor +3; Short Sword +3; Sling +3; Dagger +3; Robe · loaded at ECL1.21 0x8B66 (" DO YOU LEAVE?"), ECL1.21 0x8BFA ("THE FIRE KNIFE COMMANDER AND TWO FIRE G), ECL1.32 0x9098 ("BEFORE YOU CAN STOP HER, THE MAGE ESCAP), ECL1.32 0x938E ("'THE MAGE WARNED ME OF YOUR ARROGANCE. ) and 5 more
+- MON1 block 112 NACACIA: Bracers AC 4; Long Sword +3; Composite Long Bow +2; Arrow +3; Ring Of Prot +2 · loaded by no LOAD_MON with a fixed number
+- MON1 block 113 PRIAM: Plate Mail +3; Shield +3; Long Sword +3; Composite Long Bow +2; Arrow +3; Helm +2 · loaded by no LOAD_MON with a fixed number
+- MON1 block 114 VALA: Elfin Chain +4; Silver Shield +3; Silver Long Sword +3; Ring of Blinking · loaded by no LOAD_MON with a fixed number
+- MON1 block 115 SILK: Drow Chain +3; Drow Long Sword +3; Cloak of Displacement · loaded by no LOAD_MON with a fixed number
+- MON1 block 116 SHAL: Plate Mail +4; Dagger +4 · loaded by no LOAD_MON with a fixed number
+- MON1 block 117 RAIZEL: Leather Armor +4; Short Bow +2; Arrow +3; Arrow +2; Dagger +4; Short Sword +3 · loaded by no LOAD_MON with a fixed number
+- MON1 block 118 STORM: Plate Mail +3; Helm +3; Battle Axe +3; Light Crossbow +2; Bolt +3 · loaded by no LOAD_MON with a fixed number
+- MON1 block 119 TRANED: Drow Chain +3; Silver Shield +3; Helm +2; Drow Long Sword +3; Dagger +3; Light Crossbow +2; Bolt +2 · loaded by no LOAD_MON with a fixed number
+- MON1 block 120 SIR CYNEHELM: Plate Mail +3; Shield +2; vorpal Long Sword · loaded by no LOAD_MON with a fixed number
+- MON1 block 121 ALEFRAED: Plate Mail +3; Shield +2; Mace +3 · loaded by no LOAD_MON with a fixed number
+- MON1 block 122 KRISTKA: Robe; Quarter Staff +3; Cloak Of Prot +3; Dart of Hornet's Nest; Dart of Hornet's Nest; Ring Of Prot +2 · loaded by no LOAD_MON with a fixed number
+- MON1 block 125 MYTH KNIGHT: Plate Mail +3; Shield +3; Long Sword +3; Helm +1 · loaded at ECL1.66 0x9094 (" KNIGHTS RALLY TO YOUR SIDE."), ECL1.66 0x942D (" OTHER KNIGHTS RALLY TO THE SOUNDS OF B), ECL1.66 0x9561 ("KNIGHTS RESPOND TO YOUR CALLS.")
+- MON1 block 126 RED PLUME WAR: Plate Mail +2; Shield +2; Helm; Long Sword +2; Composite Short Bow +1; Arrow +1 · loaded at ECL1.50 0x9D3B
+- MON1 block 127 PHLANARIAN WAR: Banded Mail +1; Helm +1; Long Sword +2 · loaded at ECL1.16 0x85C9 ("PHLANERIANS COME TO YOUR AID."), ECL1.16 0x8A0E ("INVADERS EMERGE FROM A SEWER DRAIN. DO ), ECL1.20 0x962D ("THE DRAGONS HAVE LANDED! THEY ENGAGE TH), ECL1.22 0x95DC ("KIMARR TRANSFORMS INTO A BLUE DRAGON.") and 1 more
+
 ### Pools: random items (main chat 165)
 
 **The rule** (Talonius' Pools v1.1 EclTreasure and EclBuildRandomScroll, read only, our words; *code*, not yet
