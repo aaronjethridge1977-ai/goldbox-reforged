@@ -117,6 +117,12 @@
   default <kind> <key>           what to press on a kind of screen (screens.py) with no answer
   sellitems <NAME> <words>, ...  (Player 45) what a `gear` visit sells (that member's items with those words, not readied;
                                  members with no line sell nothing) in place of the bot's spare gear
+                                 (Player 73) and on every visit with a `buy` line, before the purchases
+  pooltake <NAME> <n> <COIN>, ..., <NAME> rest
+                                 (Player 38) the `buy` visit's pool taken back: n of a coin, then `rest` takes every
+                                 coin kind left (a coin word after `rest` is ignored). A purchase paid from the pool
+                                 turns it into platinum and a gold remainder at value (the original's shop), so after
+                                 a `buy` name only PLATINUM and GOLD
   sell gems [share] [identify] [gear]
                                  (Player 45: identify, after the gems: ID every item with hidden name words, 200 gp each)
                                  (Player 15; gear: Player 27, the bot's spare gear after the gems) the next shop visit: every member's gems and jewellery APPRAISEd and
@@ -2008,6 +2014,15 @@ class Plan:
             bw = scr["bottom"].split()
             if kind == "yesno" and "SHOW YOU OUR WARES" in scr.get("text", ""):
                 return "y", "shop: YES (purchases planned)"
+            # Player 73 (the Lead's 18:43): the `sellitems` lists are sold on every planned shop visit, before its
+            # `buy` (p72s1: a visit with a `buy` and no `sell ... gear` line sold nothing)
+            bv = getattr(p, "buy_visit", 0)
+            if SELL_ITEMS and getattr(p, "items_sold_visit", -1) != bv:
+                r = self._sell_gear(scr, st, p, loot.party(p.g.mem), loot.selected(p.g.mem), bw)
+                if r:
+                    return r
+                if kind == "hmenu" and bw[:2] == ["BUY", "VIEW"]:
+                    p.items_sold_visit, p.gear_tries = bv, {}
             if kind == "hmenu" and (bw[:2] == ["BUY", "VIEW"] or bw[:2] == ["ITEMS:", "BUY"]):
                 return self._buy(scr, st, p)
             # The pool's coins back to the last buyer (ours' POOL gives every coin to the buyer): TAKE, each coin
@@ -2033,6 +2048,12 @@ class Plan:
                         rows.append((m.group(1), int(m.group(2))))
                 kinds = [k for k, _v in rows]
                 if pt[5] >= n or COIN_WORDS[coin] not in kinds or pt[6] >= 2:
+                    if COIN_WORDS[coin] not in kinds and pt[5] < n:
+                        # Player 73: a purchase paid from the pool turns the pool into platinum and a gold remainder
+                        # at value (the original's shop; Talonius' v1.3 shop.pas 130, money.pas 107): p72s1's gold
+                        # and silver were platinum after the darts, not lost
+                        p.note("pooltake", "no %s in the pool (%s): a purchase from the pool turned it into platinum"
+                               % (COIN_WORDS[coin], rows))
                     pt[7] = True
                     return "e", "pooltake: %s done (%d %s)" % (name, pt[5], COIN_WORDS[coin])
                 if lit is None:
@@ -2912,9 +2933,11 @@ class Plan:
             if len(lit) != 1:
                 raise_stop(p, "heal: no single lit spell (rows %s)" % lit)
             if lit[0] in hit:
-                if len(op) > 3 and spell in ("BLESS", "PRAYER", "KNOCK", "READ MAGIC", "DETECT MAGIC", "HASTE"):
+                if len(op) > 3 and spell in ("BLESS", "PRAYER", "KNOCK", "READ MAGIC", "DETECT MAGIC", "HASTE",
+                                             "MIRROR IMAGE"):
                     # (Bless and Prayer take the party, no CAST SPELL ON WHOM: the cast is over; Player 35: Knock
-                    # cast in camp to free its slot for Stinking Cloud, the plan's `answer LOSE IT|YES`)
+                    # cast in camp to free its slot for Stinking Cloud, the plan's `answer LOSE IT|YES`; Player 73:
+                    # Mirror Image is the caster's own, p73a1 cast both of NESSA's for one surplus)
                     h["sub"] = "over"
                     p.note("heal", "%s casts %s in camp" % (P[op[1]][1], spell))
                 return "c", "heal: CAST %s (%s)" % (spell, P[op[1]][1])
