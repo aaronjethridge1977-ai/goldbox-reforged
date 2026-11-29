@@ -536,8 +536,10 @@ func choose(index: int) -> State:
 		menu = []
 		state = State.RUNNING
 		return run()
-	if menu.size() > 1:
-		_write(_menu_dest, index)
+	# Main chat 166: a menu of one choice stores it too (0), as the original's HMENU and VMENU (Talonius' Pool v1.3
+	# EclHMenu, EclVMenu: WriteGbvm whatever the count); the bank sweep's check 23: 5:4's PRESS BUTTON menu into
+	# 0x6E81 left 0 in the original, the start's 13 in ours.
+	_write(_menu_dest, index)
 	menu = []
 	state = State.RUNNING
 	return run()
@@ -2130,7 +2132,7 @@ func party_strength() -> int:
 
 
 func _pause_for_menu(dest: Dictionary, items: Array) -> void:
-	# One item is a "press to continue" prompt; its choice is not stored.
+	# One item is a "press to continue" prompt; its choice (0) is stored like any other (main chat 166).
 	_menu_dest = dest
 	_menu_kind = ""
 	row24_left = ""
