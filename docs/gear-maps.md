@@ -31,9 +31,9 @@ ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another
 
 ### Curse: magic items monsters carry (MON<n>ITM.DAX, by the same block of MON<n>CHA.DAX; where met: the scripts' LOAD_MON with its number, in the monster file of the script's number (Silver Blades has only MON1))
 
-- MON1 block 85 RUSTLE: Two-Handed Sword +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
-- MON1 block 88 CYNTHIA: Quarter Staff +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
-- MON1 block 90 GRENDEL: Staff Sling +1 · loaded by no LOAD_MON with a fixed number (an NPC, or a table)
+- MON1 block 85 RUSTLE: Two-Handed Sword +1 · an NPC: NPC_ADD at ECL1.82 0x801F (main chat 165)
+- MON1 block 88 CYNTHIA: Quarter Staff +1 · an NPC: NPC_ADD at ECL1.82 0x8024 (main chat 165)
+- MON1 block 90 GRENDEL: Staff Sling +1 · an NPC: NPC_ADD at ECL1.82 0x8029 (main chat 165)
 - MON3 block 17 CULTIST: Ring Mail +1 · loaded at ECL3.21 0x8A62 ("GREEN ROBED CULTISTS."), ECL3.17 0x9186 ("MOANDER FANATICS ATTACK!"), ECL3.17 0x92CA ("KAHEE-LEEEEE!!!!!"), ECL3.16 0x9AB7 ("REMAIN HERE UNTIL YOU ARE CALLED.") and 4 more
 - MON3 block 19 ZHENTRIM CLERIC: Mace +1; Splint Mail +2 · loaded at ECL3.21 0x89E8 ("IN FINDING THEM."), ECL3.16 0x8417 ("FOR ZHENTIL KEEP!"), ECL3.16 0x8FDD ("A BAND OF ZHENTIL KEEP MARAUDERS JUMP YO")
 - MON3 block 20 ZHENTRIM FGHTR: Broad Sword +1; Banded Mail +1 · loaded at ECL3.21 0x89EF ("IN FINDING THEM."), ECL3.16 0x841E ("FOR ZHENTIL KEEP!"), ECL3.16 0x8FD5 ("A BAND OF ZHENTIL KEEP MARAUDERS JUMP YO")
@@ -52,6 +52,31 @@ ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another
 - MON5 block 58 DRACANDROS: Bracers AC 2; Ring Of Prot. +3; Quarter Staff +2 · loaded at ECL5.51 0x8F6D ("STEPS FOR TOO LONG. NOW YOU SHALL BE DES")
 - MON6 block 72 HIGH PRIEST: Flail +1; Plate Mail +2 · loaded at ECL6.67 0x8413 ("MINIONS OF TYRANTHRAXUS RUSH TO ATTACK Y"), ECL6.67 0x93D4 ("GLORY, LET YOUR LIVES BE FORFEIT!'")
 - MON6 block 73 RAKSHASA: Arrow +3; Long Bow +3 · loaded at ECL6.64 0x8F3F ("THE RED PLUME STEPS AWAY AND FIRES -- A")
+
+### Curse: monsters met through tables (LOAD_MON with a cell operand; main chat 165)
+
+Five LOAD_MONs take the monster from a cell; each cell is written just before from a table in the block's own data
+(`COPY_MEM [table], [index], [cell]`), the index a RANDOM, the count a second table plus a RANDOM (lab
+`data/c165/curse/lm/tables.py <game dir>`, `full13.py`). A row is "count x monster number name" (the script's MON<n>CHA);
+a second LOAD_MON adds the "+" part when its count isn't 0.
+
+- **ECL1.80 0x850F** (PATROL FOREST): index RANDOM 6 (0-6): 80 DISPLACER BEAST, 81 HIPPOGRIFF, 82 ETTIN (x3), 53 BLACK
+  DRAGON (x2); count 7, 7, 5, 6, 7, 1, 2, plus RANDOM 1 (0-1). Then TREASURE 0,0,0,0,0,3,1,129 when a RANDOM 2 (0-2)
+  draws 2.
+- **ECL4.35 0x83C3** (the arena: "YOU ARE BEING ATTACKED BY ..."): index RANDOM 4: 12 GRIFFON, 13 OGRE, 15 OTYUGH, 13
+  MANTICORE, 19 ZHENTIL FIGHTER (MON4 37, 35, 9, 38, 32).
+- **ECL3.21 0x8537, ECL5.53 0x8941, ECL6.69 0x8534** (the wilderness bands, "YOU SPOT MONSTERS."): 13 rows a table;
+  half the time the index is 3 + 3·[4C07] + RANDOM 3, else 3 + 3·[4C07] - RANDOM 3 (so rows 3·L to 3·L + 6 for
+  [4C07] = L; the band's morale 60 + 10·L, at most 100). ECL5.53: 3 x SALAMANDER; 1 BLACK DRAGON; 1 SALAMANDER + 2 OWL
+  BEAR; 2 DK ELF FIGHTER; 1 WYVERN; 1 EFREETI + 3 OWL BEAR; 1 DK ELF FIGHTER + 3 ANHKHEG; 2 BLACK DRAGON; 2 EFREETI + 2
+  SALAMANDER; 1 DRACOLICH; 3 DK ELF FIGHTER + 4 OWL BEAR; 2 DARK ELF MAGE; 1 DARK ELF LORD. ECL3.21 rows 0-6: 4
+  CULTIST; 5 LOOTER; 2 SHAMBLING MOUND; 8 SM VEGEPYGMY; 4 LG VEGEPYGMY + 4 SM VEGEPYGMY; 2 SHAMBLING MOUND + 3 CULTIST; 1
+  GIANT SLUG. ECL6.69 rows 0-6: 4 GIANT SPIDER; 3 PHASE SPIDER; 3 HELL HOUND; 4 MARGOYLE; 1 PRIEST OF BANE + 4 HELL
+  HOUND; 3 THRI-KREEN + 2 PHASE SPIDER; 1 RAKSHASA + 4 HELL HOUND. **Rows 7-12 of ECL3.21's and ECL6.69's tables are
+  ECL5.53's bytes** (monster numbers 48-60, MON5's dark elves, dracolich ...; MON3 and MON6 have no such blocks): reached
+  only with [4C07] 1 or more there. [4C07] is a shared cell each area uses its own way (ECL3.21 and 6.69 add to it and
+  read tables with it at 0x8262 / 0x824B); whether it can reach 1 in those two areas is open (a DOSBox look).
+- The MON1 NPCs RUSTLE, CYNTHIA and GRENDEL above join by NPC_ADD (ECL1.82); LOAD_CHAR (42 sites) always takes a cell.
 
 ### Curse: random treasure (a TREASURE item operand of 128 + n; main chat 164)
 
