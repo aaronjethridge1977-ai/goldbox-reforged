@@ -1,0 +1,19 @@
+# Player 71, 10: NESSA SCRIBEs Friends, the scroll's last spell (the grade: magic-user scrolls are read and SCRIBEd),
+# from p71i3's `train5` (3:0 4,12, the inn); p71_07's recipe. Then the spells memorized again (picks are read once a
+# plan: p71_11).
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer LOSE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA READ MAGIC
+campcast NESSA SLEEP
+prepare
+campcast NESSA READ MAGIC
+scribe NESSA FRIENDS
+checkpoint scribed3

@@ -6,6 +6,17 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-29, Kuto's Well's entry (8:29 13-15,4), party B: 3 losses and reloads, 4 trips ended by the down rule, none five in a row (Player 71)
+
+- **The entry's bands (lizard men, kobolds, gnolls, at 13-15,4, met on almost every entry):** p71c4 a reload at 3
+  down (the rests after each won fight drew 9 bands in a row: cures only in the well since), p71c5 a wipe on the leg
+  home (DURGIN down, every band fought by the default COMBAT: avoiding bands are let go since, Jeremy's band rule),
+  p71c7 a reload (`allup`: ALWYN down from a fight on the plan's `step W`, which the down rule didn't see: fixed).
+  Trips home by the down rule: p71c1, c3, c8, g3 (DURGIN down each time but one: second in the order, so in the front
+  row, 13 HP; the rug's Bracers took him from AC 7 to 4). p71c2 a stalemate (NESSA on QUICK: the original's turn
+  drew dice for 600 s with no key wanted). No films (band fights). Won through at p71c9 (the rug) and p71g4 (Norris,
+  at the first try).
+
 ## 2026-11-29, the Slums at level 1-3 (2:20), party B: 17 losses and reloads, none five in a row at one fight (Player 70)
 
 - **The walk out of the treasure room (0,0) to 15,4, p70b7-b11 (5, all street bands):** party B at level 1, no hireling,

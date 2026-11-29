@@ -33,21 +33,21 @@ answer DO YOU WANT TO CLIMB DOWN|NO
 answer BASH PICK EXIT|BASH
 answer LOCKED. BASH PICK KNOCK EXIT|BASH
 answer LOCKED. BASH EXIT|BASH
-answerfrom DO YOU WANT TO CLIMB DOWN|YES
-answerfrom CLIMB UP THE RUNGS|YES
-answerfrom DO YOU WANT TO CLIMB DOWN|NO
 marker M2
 area 3:0
 rules ../../plans/playthrough.plan
 default treasure take
 tactics on
 advance GARRET,ALWYN,TOMAS
-picks NESSA SLEEP, SLEEP, STINKING CLOUD
+# (p71g1: freeing her Mirror Image slot for Stinking Cloud by a camp cast stopped: the camp list has no Mirror Image)
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
 picks FAELAR SLEEP
 prepare
 fightcheck on
 allup
-tripend norrishome
+# (p71g3: the leg home from the top has no route to the rungs (7,7 avoiding 12): on the top a member down is a
+# reload; the down rule's leg home from the catacombs only)
+tripend off
 checkpoint ntown
 norest
 walk 0,4 through 25
@@ -58,8 +58,11 @@ step W
 area 8:29
 alias 8:32
 cure
+# (p71g2: these answerfrom lines are steps: in the header the last one won and the party never climbed down)
+answerfrom DO YOU WANT TO CLIMB DOWN|YES
 walk 7,7 avoid 99
 map 8:32
+tripend norrishome
 bumps 8 look
 cure
 walk 7,8 avoid 12
@@ -83,7 +86,15 @@ checkpoint pre12b healthy
 walk 10,3 avoid 99
 heal
 checkpoint norris healthy
+# (p71g4: the bandits' treasure is ECL 8:29's event 13 at 13,1 on the catacombs' map (8:32), open only while scratch
+# flag 0x4A0F is 250, set by Norris' win and cleared on leaving the area: taken before the climb, or lost)
+walk 13,1 avoid 99
+checkpoint loot
+# (p71g5: from 13,1 the rungs have no route that avoids event 12: back to Norris' square, his event over)
+walk 10,3 avoid 99
 checkpoint norrishome
+answerfrom CLIMB UP THE RUNGS|YES
+answerfrom DO YOU WANT TO CLIMB DOWN|NO
 walk 7,7 avoid 12
 map
 norest
@@ -98,8 +109,8 @@ walk 4,12 through 9,25
 innheal
 norest off
 checkpoint nhome
-# (p71e1: New Phlan locks its shops, City Hall and halls from hour 14)
-innwait
+# (p71e1: New Phlan locks its shops, City Hall and halls from hour 14; p71g4: after `innwait` City Hall was locked)
+restuntil 8
 alias 3:8
 walk 4,4 through 26,27,28
 walk 4,5 through 26,27,28,29,30,31,32,33,34,35

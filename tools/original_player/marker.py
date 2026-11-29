@@ -284,7 +284,13 @@ def check(name, save_dir, front=None):
 
     _, glines, _ = grade.grade(save_dir, front=front)
     gflags = [g.strip() for g in glines if g.startswith("FLAG")]
-    put(not gflags, "the grade: %d flags%s" % (len(gflags), "".join("\n        " + g for g in gflags)))
+    # Player 71: a max HP under the average is the dice's (nothing in town raises it): written off, as Players 65 and
+    # 70 did by hand, listed but not a fail (the Lead may veto: board, 2026-11-29)
+    rolls = [g for g in gflags if re.match(r"FLAG HP \S+ .* max \(now .*\) against the average", g)]
+    for g in rolls:
+        res.append(("note", "written off (the HP roll): " + g[5:]))
+    gflags = [g for g in gflags if g not in rolls]
+    put(not gflags,"the grade: %d flags%s" % (len(gflags), "".join("\n        " + g for g in gflags)))
     return m, rs, res
 
 

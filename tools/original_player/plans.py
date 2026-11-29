@@ -1789,6 +1789,10 @@ class Plan:
             # light (the original's vertical lists), LEARN takes it. The seq goes on after.
             items = [(r, rows[r].strip("? ").strip()) for r in range(1, 23)]
             items = [(r, t) for r, t in items if t and not re.match(r"\d+(ST|ND|RD|TH) LEVEL", t)]
+            # Player 71 (p71i1, FAELAR's MU2: none of LEARN_ORDER on offer, so the first row was taken, and it was
+            # the title, read this time: Home sent for ever): the title is no spell
+            # (p71i2: then a row of unread glyphs, "\???...", was taken): spell names only
+            items = [(r, t) for r, t in items if "SPELLS TO CHOOSE" not in t and re.fullmatch(r"[A-Z][A-Z' /-]+", t)]
             if not items:
                 raise_stop(p, "seq %s: a spell list with no spells" % name)
             names = [t for _, t in items]
