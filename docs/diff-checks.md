@@ -172,6 +172,31 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 164: the record's cached movement (FLEE); diffcheck from its folders; one headless fight timed
+
+- **The record's cached movement (game state, main path, uncommon; fixed, 49b64fd).** The original works a member's
+  movement out only where it works the record out again (START.EXE 0x1924: VIEW, an item action, a fight's setup and
+  each turn, the treasure's TAKE, ADD_NPC, creation, MODIFY...: the sites ours' `refresh_load_word()` mirrors) and keeps
+  it in the record (+0x11C) beside the load (+0x102); the encounter menu's party speeds (GAME.OVR 0x9484: FLEE gets
+  away on the slowest) and the scripts' party survey [6C1B] read that byte. Coins taken, payments and TRAIN leave it
+  (Talonius' Pool v1.3, read only: the training fee is a plain coin take, TrainingMenu recounts the base skills only).
+  Ours read the live movement. **Seen:** Player 66's saves of the original (MIRA, CHRDATH6.SAV: `p66h1/bands` load 549
+  movement 12; `p66i1/town8`, after her 1000 gp fee and a rest, load 1174 movement 6; `p66j1/town8b`, after READY, 144
+  and 12). **Second look:** statediff now compares the byte ("cached movement", every check): on the code before,
+  check 275 (the fighters' hall's TRAIN: THRENDER GRONE, original 9, ours 3) and check 580 (the ogres' spoils taken:
+  ARN, original 9, ours 3) differ; with the fix they match. Ours now keeps `cache_move` (set at refresh_load_word(),
+  read from a loaded record, written to saves) and FLEE and [6C1B] read it.
+- **diffcheck.sh from its folders** (Methods 10, 12:44): the set is every `data/<n>/SEALED` (all 607 sealed in one
+  step), grouped by game, its run time printed; `--fast` = `core.txt` (66 checks: every screen and ECL block the
+  checks reach, three times over, mkcore.py) + the checks `fastmap.txt` names for the touched files (by the screens and
+  blocks each check's profile shows); `~/gbr/checks/README.md` "Since main chat 164". The old list's script and the new
+  one on 0d429a2: the same 607 result lines (1003 s and 975 s).
+- **One headless fight timed** (the Lead's gap item for the Player's plan search): the Slums' trolls and ogres (2:20
+  0,14) from Player 61's `p61k1/pre20` (party A, 2:20 6,11 S; slot H -> G by `data/c50/slot.py`), the walk as the
+  original was sent it (18 keys), then `tools/lab/planfight.sh` with a plan: **100 fights (50 seeds x 2 plans) in 207 s
+  at 4 at once** (~2 s of wall time a fight, ~8 s per core, the build included). Both plans (everyone QUICK; QUICK with
+  MAGIC ON) lost all 50 (12-13 rounds; TAVIN down every time). Lab `data/c164/tr/` (`run1.sh <seeds> <jobs> <log>`).
+
 ## Chat 163: Esc at a script's WHO (check 619); bug 28; a portrait stops a menu's picture turning (5:7's dragon)
 
 - **Esc at a script's WHO with no EXIT (input, main path, rare; fixed, check 619).** Talonius' Pool v1.3 charhlp.pas
