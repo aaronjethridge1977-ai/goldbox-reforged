@@ -32,10 +32,13 @@ the game's scripts (ECL<n>.DAX by `tools/ecl.py`) and were checked against party
 ## M0: the party (New Phlan, 3:0)
 
 A brand-new party (Jeremy, 2026-11-29 09:52): six members as party A's classes, **CON 15 or more by MODIFY** on any
-member below it (2026-11-28 19:52) and **maximum first-level HP by MODIFY** (the house rule; 2026-11-29 08:17, 09:52);
-nothing else modified. Checked from each CHRDAT record: CON (0x14) >= 15; max HP (0x32) = the class's top die per class
-level 1 (fighter 10, cleric 8, magic-user 4, thief 6; a multi-class the average of its classes' tops) + the CON
-bonus. Shopped by day, the CURATE hired (3:11 7,1). Floor: none.
+member below it (2026-11-28 19:52) and **maximum first-level HP by MODIFY** (the house rule; 2026-11-29 08:17, 09:52)
+and **the human fighter's Strength 18/00 by MODIFY** (Jeremy, 2026-11-29 10:15, "for now": BASH opens the Library's
+barred doors at M3, 2 in 6 a try); nothing else modified. Checked from each CHRDAT record: CON (0x14) >= 15; max HP
+(0x32) = the class's top die per class level 1 (fighter 10, cleric 8, magic-user 4, thief 6; a multi-class the average
+of its classes' tops) + the CON bonus; the fighter's Strength 18/00. Shopped by day. **No hireling** (Jeremy,
+2026-11-29 10:15: a hireling takes an equal share of every fight's experience and its cut of every coin type: Talonius'
+`postcbt.pas`): the party is the six. Floor: none.
 
 ## Tier 1
 
@@ -124,6 +127,12 @@ record: the result screen at 0,14). Floor: the magic-users at MU5.
 Defined when the party reaches M10 (the graveyard, the wilderness sweep, Stojanow and Valjevo), on the same pattern.
 
 ## Open
+
+- **A floor short after every pile is found and City Hall has paid:** the Player doesn't fight bands to close it; it
+  checks in with the shortfall and asks the Lead (the Lead, 2026-11-29 10:15). The projection counted a hireling's
+  share; with six members each share is larger, so the floors should hold.
+- **`marker.py` is tested first on party A's old saves**, where the answers are known (Kuto's rug taken: PASS; the
+  Slums' leather bag missed: FAIL), before it judges the new party (Methods 10's second look).
 
 - The floors use the route's projection; the Manual's 4,800 (M3) isn't seen in DOSBox: M3's floor may move.
 - Piles proved by text depend on the Player's logs keeping the game's lines (they do: `player.py`'s logs).
