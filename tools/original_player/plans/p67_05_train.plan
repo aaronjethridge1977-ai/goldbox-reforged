@@ -1,0 +1,58 @@
+# Player 67, 5: training after City Hall's Kuto reward (+195 XP a member; p67d1's `town17`, 3:0 4,12 the inn):
+# CORVIN F3 (4149), BROK T2 (1783, the thief's line 1251) from their own purses (1661 and 1996 gp); the halls as
+# p58_05a (fighters 8,0 from 8,1 N; 9,1 N; thieves 9,0 from 10,0 W; every hall gets both, the wrong ones refuse);
+# a READY after (the trainee's load), the inn.
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+fightcheck on
+picks MIRA SLEEP, SLEEP
+picks ELANDOR SLEEP
+answer GO BACK AND GET YOUR MONEY|NO
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer CHOOSE A FUNCTION|seq:trainA:@CORVIN,t,y,@BROK,t,y,b
+answer CHOOSE A FUNCTION|seq:trainB:@CORVIN,t,y,@BROK,t,y,b
+answer CHOOSE A FUNCTION|seq:trainC:@CORVIN,t,y,@BROK,t,y,b
+alias 3:11
+walk 8,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 9,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 10,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+ready CORVIN +BROAD SWORD
+ready BROK +SHORT BOW +1
+innheal
+checkpoint town18

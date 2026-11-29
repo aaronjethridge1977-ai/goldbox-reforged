@@ -698,10 +698,14 @@ class Tactics:
                         or (f.get("lv", 0) <= 4
                             and any(max(abs(f["x"] - x), abs(f["y"] - y)) <= 2 for x, y in laid)):
                     continue
+                # Player 67 (the Lead's 02:18 answer to Player 66, Norris: p66p1's Sleeps went on the kobolds, the
+                # 3-attack lizard men stayed up): the bunch with the most hit dice Sleep can take (the levels on
+                # the records, summed), the figures' count only on a tie
+                hd = sum(max(1, g.get("lv", 0)) for g in persons if _dist(g, f) <= 1)
                 k = sum(1 for g in persons if _dist(g, f) <= 1)
-                best.append((-k, f["n"]))
+                best.append((-hd, -k, f["n"]))
             # Player 35 (p35c3: four Sleeps at one aide, none took): a lone figure at most twice a fight
-            return [n for _, n in sorted(best)] or [f["n"] for f in persons if not _is_mage(f)
+            return [b[-1] for b in sorted(best)] or [f["n"] for f in persons if not _is_mage(f)
                                                     and self.slept.get(f["n"], 0) < 2]
         return [f["n"] for f in sorted(foes, key=lambda f: _dist(me, f))]
 
