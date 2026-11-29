@@ -10,7 +10,15 @@ class_name PlanFight
 ##                                                             (else the aim's first), TARGET <picks> times, EXIT
 ##   <MEMBER> <round> use <ITEM> [on <FIGURE>] [x<picks>]     USE the first item whose name holds ITEM, aimed so
 ##   <MEMBER> <round> aim <FIGURE>                             AIM, NEXT to that figure, TARGET
+##   (FIGURE as "@<x>,<y>": the foe in the aim's list nearest that square, a bunch's middle; main chat 165)
 ##   <MEMBER> <round> turn | guard | delay | done | quick      TURN; DONE's GUARD / DELAY / QUIT; QUICK
+##   <MEMBER> <round> move <dir>...                            MOVE, a step each direction (N NE E SE S SW W NW), Enter
+##   <MEMBER> <round> move to <x>,<y>                          MOVE, stepping toward the square (straight, else the two
+##                                                             directions beside it; never into a figure or off the
+##                                                             field), Enter once there, blocked or out of movement
+##                                                             (main chat 165). A move is carried out once a round; the
+##                                                             member's next line for that round then plays (CAST, AIM,
+##                                                             GUARD ...: write it after the move), else DONE (QUIT)
 ##   magic on                                                  Alt-M at the first turn: QUICK members cast
 ##   continue yes | no                                         CONTINUE BATTLE? answered so (default NO; main chat 98)
 ##   waves <n>                                                 follow n fights in a row (default 1; main chat 99): after a
@@ -27,10 +35,13 @@ class_name PlanFight
 ##   PLANFIGHT RESULT outcome=<won|lost|fled|other> rounds=<n> hp=<before>-><after> lost=<n> down=<names> dead=<names>
 
 const _OUTCOMES := {1: "won", 2: "lost", 3: "fled"}
+const _DIR_NAMES := ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]     # Combat.DIRS' order
+const _DIR_KEYS := ["Up", "PageUp", "Right", "PageDown", "Down", "End", "Left", "Home"]     # the MOVE loop's keys
 
 
 static func _parse(path: String) -> Dictionary:
 	var plan := {"entries": [], "magic": false, "cont": false, "waves": 1}
+	var n := 0
 	var wave := 1
 	for raw in FileAccess.get_file_as_string(path).split("\n"):
 		var l := raw.split("#")[0].strip_edges()
@@ -52,7 +63,8 @@ static func _parse(path: String) -> Dictionary:
 		if w.size() < 3:
 			push_warning("planfight: bad line: " + l)
 			continue
-		var e := {"who": w[0].to_upper(), "act": w[2].to_lower(), "arg": "", "on": "", "picks": 1, "line": l, "wave": wave}
+		var e := {"who": w[0].to_upper(), "act": w[2].to_lower(), "arg": "", "on": "", "picks": 1, "line": l, "wave": wave, "i": n}
+		n += 1
 		var r := w[1]
 		if r == "*":
 			e.r0 = 1
@@ -82,12 +94,28 @@ static func _parse(path: String) -> Dictionary:
 		e.arg = " ".join(words).to_upper()
 		if e.act == "aim":
 			e.on = e.arg
+		if e.act == "move":
+			e.on = ""
+			e.steps = []
+			var mw := w.slice(3)
+			if mw.size() >= 2 and mw[0].to_lower() == "to" and "," in mw[1]:
+				e.to = Vector2i(int(mw[1].split(",")[0]), int(mw[1].split(",")[1]))
+			else:
+				for d in mw:
+					var di := _DIR_NAMES.find(d.to_upper())
+					if di < 0:
+						push_warning("planfight: bad direction %s: %s" % [d, l])
+					else:
+						e.steps.append(di)
 		plan.entries.append(e)
 	return plan
 
 
-static func _entry(plan: Dictionary, who: String, rnd: int, wave := 1) -> Dictionary:
+## The member's first entry for that round, skipping the moves already carried out this round (`used`: "i:round").
+static func _entry(plan: Dictionary, who: String, rnd: int, wave := 1, used := {}) -> Dictionary:
 	for e in plan.entries:
+		if used.has("%d:%d" % [e.i, rnd]):
+			continue
 		if e.wave == wave and e.who == who.to_upper() and rnd >= e.r0 and rnd <= e.r1:
 			return e
 	return {}
@@ -129,6 +157,24 @@ static func _prepare_wave(main: Node, plan: Dictionary, wave: int) -> void:
 ## The field as the fight opens: every figure (team, name, cell, HP) and each member's memorized spells, so a plan can
 ## name its figures and spells.
 static func _print_field(cs) -> void:
+	# The ground around the figures (main chat 165, for move orders): '#' no step, '.' ground, 'P' party, 'F' foe.
+	var f = cs._combat.field
+	if f != null:
+		var lo := Vector2i(1 << 20, 1 << 20)
+		var hi := Vector2i(-1, -1)
+		for c in cs._combatants:
+			lo = Vector2i(mini(lo.x, c.cell.x), mini(lo.y, c.cell.y))
+			hi = Vector2i(maxi(hi.x, c.cell.x + 1), maxi(hi.y, c.cell.y + 1))
+		var occ := {}
+		for c in cs._combatants:
+			for p in Combat.cells_at(c.cell, int(c.get("fp", 1))):
+				occ[p] = "P" if c.team == 0 else "F"
+		print("PLANFIGHT MAP x %d-%d" % [lo.x - 4, hi.x + 4])
+		for y in range(lo.y - 4, hi.y + 5):
+			var row := ""
+			for x in range(lo.x - 4, hi.x + 5):
+				row += occ.get(Vector2i(x, y), "." if f.in_bounds(x, y) and f.walkable(x, y) else "#")
+			print("PLANFIGHT MAP %3d %s" % [y, row])
 	for c in cs._combatants:
 		var w: PartyMember = c.who
 		var line := "PLANFIGHT FIELD %s %s %s HP %d" % ["party" if c.team == 0 else "foe", w.name, str(c.cell), w.hp]
@@ -219,9 +265,15 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 	var phase := ""              # "", "choose", "aim", "done"
 	var aim_n := 0
 	var picks := 0
+	var picked := []
+	var list_n := 0     # End presses in the spell list (a guard)
+	var aim_seen := []  # the figures NEXT has lit in this aim    # the figures this aim has TARGETed: a second pick looks for another (main chat 165)
 	var pend := {}      # member -> the entry whose CAST / USE was pressed: a spell with a casting time aims later (main chat 98)
 	var aim_who := ""
 	var tries := {}     # member:round -> menu actions pressed; a 4th falls back to QUICK (main chat 98)
+	var used := {}      # "entry:round" -> true: a move carried out (main chat 165)
+	var moved := {}     # member:round -> moves carried out: with no entry left, DONE rather than QUICK
+	var mv := {}        # the move being walked: {e, n (keys pressed)}
 	var last := ""
 	var steady := 0
 	var pressed_at := ""         # the state a key was sent at: no key again until the state changes (or 3 s pass:
@@ -277,6 +329,9 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			st = "scroll"
 		elif cs._flash != "" or cs._row24_msg != "" or cs._announcing or main._busy:
 			st = ""
+		elif cs._cmode == "move" and cs._combat.active >= 0:
+			var mc: Dictionary = cs._combatants[cs._combat.active]
+			st = "move:%d:%d:%d:%d" % [cs._combat.active, mc.cell.x, mc.cell.y, mc.moves]
 		elif cs._cmode == "aim":
 			st = "aim:%d:%d" % [cs._aim_index, cs._aim_list.size()]
 		elif cs._cmode == "done":
@@ -313,14 +368,25 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				k = "e"
 				why = "no %s to cast: EXIT" % cur.get("arg", "?")
 				cur = {"act": "quick"}
-			elif ids[clampi(sheet._cast_cursor, 0, ids.size() - 1)] != want_id:
+			elif list_n > 2 * sheet._spell_rows(sheet._who()).size() + 2:
+				k = "e"
+				why = "%s not reached on the page: EXIT" % cur.get("arg", "?")
+				cur = {"act": "quick"}
+				list_n = 0
+			elif int(sheet._spell_rows(sheet._who())[clampi(sheet._cast_cursor, 0, sheet._spell_rows(sheet._who()).size() - 1)][1]) != want_id:
+				# _cast_cursor is a row of _spell_rows (the level lines count), not an index of _spell_ids (main chat 165:
+				# MIRA's STINKING CLOUD under its level line was never lit and End ran for good)
 				k = "End"
 				why = "spell list down"
+				list_n += 1
 			else:
 				k = "c"
+				list_n = 0
 				why = "CAST " + cur.arg
 				aim_n = 0
 				picks = 0
+				picked = []
+				aim_seen = []
 		elif st == "use":
 			var m: PartyMember = sheet._who()
 			var at := -1
@@ -340,6 +406,12 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				why = "USE " + m.items[at].name
 				aim_n = 0
 				picks = 0
+				picked = []
+				aim_seen = []
+		elif st.begins_with("move:"):
+			var mk := _move_key(cs, mv)
+			k = mk[0]
+			why = mk[1]
 		elif st == "scroll":
 			# A scroll's own page (<NAME>'S SPELLS ON SCROLL, the last spell lit): CAST it (main chat 98).
 			k = "c"
@@ -352,6 +424,8 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			if aw != aim_who:
 				aim_who = aw
 				picks = 0
+				picked = []
+				aim_seen = []
 				aim_n = 0
 			if pend.has(aw):
 				cur = pend[aw]
@@ -359,13 +433,38 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			var tname := String(cs._combatants[tj].who.name).to_upper() if tj >= 0 else ""
 			var on: String = cur.get("on", "")
 			var match_here := on == "" or on in tname
+			if on.begins_with("@") and "," in on and tj >= 0:
+				var sq := Vector2i(int(on.substr(1).split(",")[0]), int(on.split(",")[1]))
+				var best := -1
+				var bd := 1 << 20
+				if not tj in aim_seen:
+					aim_seen.append(tj)
+				# First the nearest foe in the list; after a whole round of NEXT, the nearest of those NEXT lit (the list
+				# can hold figures NEXT never lights: main chat 165, a Stinking Cloud's NEXT ran 19 times without it).
+				for j in (cs._aim_list if aim_n < cs._aim_list.size() else aim_seen):
+					if cs._combatants[j].team == 0:
+						continue     # a square's figure is a foe: never a cloud or a fireball on our own
+					var cj: Vector2i = cs._combatants[j].cell
+					var dj := maxi(absi(cj.x - sq.x), absi(cj.y - sq.y))
+					if dj < bd:
+						bd = dj
+						best = j
+				match_here = tj == best
+			if tj in picked and cs._aim_list.any(func(j: int) -> bool: return not j in picked and (on == "" or on.begins_with("@") or on in String(cs._combatants[j].who.name).to_upper())):
+				match_here = false     # an earlier pick: another figure of the kind is left
 			if picks >= int(cur.get("picks", 1)) or aim_n > 2 * cs._aim_list.size() + 4:
 				k = "e"
 				why = "aim EXIT"
-			elif "TARGET" in items and (match_here or aim_n >= cs._aim_list.size()):
+			elif on.begins_with("@") and not match_here and aim_n >= 2 * cs._aim_list.size():
+				# A square's foe never lit: EXIT rather than TARGET whoever is lit (main chat 165: a Stinking Cloud on
+				# MIRA herself)
+				k = "e"
+				why = "aim EXIT (no foe near %s lit)" % on
+			elif "TARGET" in items and (match_here or (aim_n >= cs._aim_list.size() and not on.begins_with("@"))):
 				k = "t"
 				why = "TARGET %s %s" % [tname, str(cs._combatants[tj].cell) if tj >= 0 else ""]
 				picks += 1
+				picked.append(tj)
 				aim_n = 0
 			else:
 				k = "n"
@@ -389,12 +488,14 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			var who: PartyMember = cs._combatants[int(p[1])].who
 			var rnd := int(p[2])
 			var items := p[3].split(",")
-			cur = _entry(plan, who.name, rnd, wave)
+			cur = _entry(plan, who.name, rnd, wave, used)
+			var tk := "%s:%d" % [who.name, rnd]
+			if cur.is_empty() and moved.has(tk):
+				cur = {"act": "done", "line": "after the move: DONE"}
 			var act: String = cur.get("act", "quick")
 			aim_who = ""
-			var tk := "%s:%d" % [who.name, rnd]
 			tries[tk] = int(tries.get(tk, 0)) + 1
-			if act != "quick" and tries[tk] > 3:
+			if act != "quick" and tries[tk] > 3 + int(moved.get(tk, 0)):
 				print("   PLANFIGHT round %d %s: %s tried 3 times: QUICK" % [rnd, who.name, act])
 				act = "quick"
 				cur = {}
@@ -408,6 +509,19 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				k = "a"
 				aim_n = 0
 				picks = 0
+				picked = []
+				aim_seen = []
+			elif act == "move":
+				used["%d:%d" % [cur.i, rnd]] = true
+				moved[tk] = int(moved.get(tk, 0)) + 1
+				if "MOVE" in items:
+					k = "m"
+					mv = {"e": cur, "n": 0}
+				else:
+					print("   PLANFIGHT round %d %s: %s: MOVE not on the menu (%s): next entry" % [rnd, who.name, cur.line, ",".join(items)])
+					last = ""
+					steady = 0
+					continue
 			elif act == "turn" and "TURN" in items:
 				k = "t"
 			elif act in ["guard", "delay", "done"]:
@@ -423,8 +537,72 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 		print("   PLANFIGHT %s (%s)" % [k, why])
 		await main._press(k)
 		# Lists (End) and the aim (NEXT) may stay in the same state string: those need no change to go on.
-		pressed_at = "" if k in ["End", "n"] else st
+		pressed_at = "" if k in ["End", "n"] or st.begins_with("move:") else st
 		pressed_ms = Time.get_ticks_msec()
 		last = ""
 		steady = 0
 	return {"result": result, "rounds": rounds, "hp0": hp0, "end": _party_hp(cs), "fight": fight}
+
+
+## The next key of a move entry in the MOVE loop: [key, why]. A direction list steps once a direction; "move to"
+## steps toward its square. Enter (keeping the walk) when done, blocked or out of movement.
+static func _move_key(cs, mv: Dictionary) -> Array:
+	if mv.is_empty():
+		return ["Enter", "MOVE with no move entry: Enter"]
+	var e: Dictionary = mv.e
+	var i: int = cs._combat.active
+	var c: Dictionary = cs._combatants[i]
+	mv.n += 1
+	var dir := -1
+	if e.has("to"):
+		var d: Vector2i = e.to - c.cell
+		if d == Vector2i.ZERO or mv.n > 40:
+			return ["Enter", "MOVE at %s: Enter" % str(c.cell)]
+		var s := Vector2i(signi(d.x), signi(d.y))
+		var s0: int = Combat.DIRS.find(s)
+		var dist := maxi(absi(d.x), absi(d.y))
+		for o in [0, 1, -1]:
+			var di := posmod(s0 + o, 8)
+			var to: Vector2i = c.cell + Combat.DIRS[di]
+			var nd := maxi(absi(e.to.x - to.x), absi(e.to.y - to.y))
+			if o != 0 and nd >= dist:
+				continue
+			if not _can_step(cs, i, to, di):
+				continue
+			dir = di
+			break
+		if dir < 0:
+			return ["Enter", "MOVE toward %s: no step from %s (moves %d): Enter" % [str(e.to), str(c.cell), c.moves]]
+	else:
+		if mv.n > e.steps.size():
+			return ["Enter", "MOVE done at %s: Enter" % str(c.cell)]
+		dir = e.steps[mv.n - 1]
+		if not _can_step(cs, i, c.cell + Combat.DIRS[dir], dir):
+			return ["Enter", "MOVE %s from %s can't be taken (%s): Enter" % [_DIR_NAMES[dir], str(c.cell), _why_not(cs, i, c.cell + Combat.DIRS[dir], dir)]]
+	return [_DIR_KEYS[dir], "MOVE %s from %s" % [_DIR_NAMES[dir], str(c.cell)]]
+
+
+## A step the MOVE loop would take as a walk: on the field, free and walkable, and the movement for it left.
+static func _can_step(cs, i: int, to: Vector2i, dir: int) -> bool:
+	var c: Dictionary = cs._combatants[i]
+	if c.moves < (3 if dir % 2 == 1 else 2):
+		return false
+	var f = cs._combat.field
+	if f != null:
+		for p in Combat.cells_at(to, int(c.get("fp", 1))):
+			if not f.in_bounds(p.x, p.y):
+				return false
+	var fit: Array = cs._combat.fits(i, to)
+	return fit[0] and fit[1] < 0
+
+
+static func _why_not(cs, i: int, to: Vector2i, dir: int) -> String:
+	var c: Dictionary = cs._combatants[i]
+	if c.moves < (3 if dir % 2 == 1 else 2):
+		return "movement %d" % c.moves
+	var fit: Array = cs._combat.fits(i, to)
+	if fit[1] >= 0:
+		return "%s there" % cs._combatants[fit[1]].who.name
+	if not fit[0]:
+		return "ground %d" % cs._combat.field.tile(to.x, to.y)
+	return "off the field"
