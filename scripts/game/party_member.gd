@@ -133,8 +133,8 @@ var load_word := 0
 ## 0x1924: refresh_load_word()) and read by the encounter menu's party speeds (GAME.OVR 0x9484, FLEE) and the
 ## scripts' party survey [6C1B]; coin changes, payments and TRAIN leave it (Talonius' Pool v1.3: only the record's
 ## recompute writes it outside a fight; Player 66's MIRA kept movement 6 and load 1174 after her training fee and a
-## rest, and READY made them 12 and 144: main chat 164). A loaded record keeps the save's; a member never worked
-## out (no record byte) reads the live movement.
+## rest, and READY made them 12 and 144: main chat 164). A loaded record keeps the save's, 0 too; a member with no
+## record yet reads the live movement.
 var cache_move := 0
 var move_cached := false
 var _armor_move := 12          # recalculate()'s movement before the load's limit (the readied armour's step)
@@ -266,7 +266,7 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 	m.hp_max = d[0x32]
 	m.hp = d[0x11B]
 	m.load_word = d.decode_u16(0x102)
-	if d.size() > 0x11C and d[0x11C] != 0:
+	if d.size() > 0x11C:     # the save's byte as it is, 0 too (checks 587, 592: a made start's 0 kept to the end)
 		m.cache_move = d[0x11C]
 		m.move_cached = true
 	m.experience = d.decode_u32(0xAC)
@@ -1203,7 +1203,11 @@ func max_load() -> int:
 ## Whether the character can take an item (treasure TAKE, a shop's BUY, TRADE): GAME.OVR 0x23795
 ## refuses ("OVERLOADED") a 17th item (record byte 0xC7 above 15) or one whose weight (x its count
 ## when that is above 0) takes the load above max_load().
+## GAME.OVR 0x23795 (Talonius' Pool v1.3 CannotCarryItem): the record is worked out again first, the cached load and
+## movement too, refused or not (main chat 164, check 128: a BUY refused over the load left DORN's movement 3 in the
+## original's record; the shop's BUY, TRADE and the treasure's TAKE all test here).
 func can_take_item(it: GameItem) -> bool:
+	refresh_load_word()
 	if items.size() > 15:
 		return false
 	return encumbrance() + it.total_weight() <= max_load()
