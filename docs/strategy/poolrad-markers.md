@@ -51,7 +51,7 @@ of its classes' tops) + the CON bonus; the fighter's Strength 18/00. Shopped by 
 | The loose floorboard's chest (2,300; SEARCH) | flag 0x4A83 = 255 |
 | The potion man's reward (~3,400): the potion fetched from OHLO's booth and given to him | flag 0x4A81 = 255 (250 = fetched, not given) |
 | The set fights but the trolls | flag 0x4ABB = 24 |
-Floor: **2,800** XP. (The Lead, 2026-11-29 13:20, on Player 70's 10:20 and 12:14: the sack-of-grain fight is the troll room (ECL2 block 20 event 20), and City Hall's Slums report needs its 25th won fight once the bands stop at 15, so both rows moved to M10; the floor lowered by their shares (~590 and ~405 a member); the potion man's text goes straight to a treasure screen, so his flag is the proof.)
+Floor: **2,800** XP. (The Lead, 2026-11-29 13:16, on Player 70's 10:20 and 12:14: the sack-of-grain fight is the troll room (ECL2 block 20 event 20), and City Hall's Slums report needs its 25th won fight once the bands stop at 15, so both rows moved to M10; the floor lowered by their shares (~590 and ~405 a member); the potion man's text goes straight to a treasure screen, so his flag is the proof.)
 
 **M2: Kuto's Well (8:29) and Norris.**
 | Pile or fight | Proof |
@@ -120,7 +120,7 @@ Floor: **17,400**. **Train**: the magic-users to MU5 (22,501) before M10: one we
 
 **M10: the Slums' troll room (2:20 0,14)** with Fireball (Jeremy 08:57). Proof: the fight won (the Player's fight
 record: the result screen at 0,14), its pile (~3,900: flag 0x4AD9 = 255), then **City Hall: the Slums (2,700): flag
-0x4ABB = 255** (moved from M1, the Lead 2026-11-29 13:20). Floor: the magic-users at MU5.
+0x4ABB = 255** (moved from M1, the Lead 2026-11-29 13:16). Floor: the magic-users at MU5.
 
 ## Tiers 4-6
 
