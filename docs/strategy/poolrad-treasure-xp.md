@@ -129,7 +129,7 @@ set by the script at the time.
 | 5 | Nomad camp (7:17) | B69A | fight pile | JUST AS YOU THINK YOURSELVES FREE OF DANGER, THE HEADMAN, HIS SHAMAN A… | 8,000 gp | 8,000 |  |
 | 5 | The pyramid (7:23) | A3CF | find | HOWEVER, HIDDEN AMIDST ALL THIS JUNK YOU FIND SOME TREASURE. | 1,200 sp; 400 gp; 3 random items | ~1,912 |  |
 | 5 | Kobold caves (8:13) | A681 | find | 'FOOLS, SUMMON ME ONLY WHEN A VAMPIRE IS NEAR OR FACE MY WRATH.' HE RE… | Efreeti Bottle +10 | 4,000 |  |
-| 5 | Kobold caves (8:13) | AD3A | find | AMONGST A NEST OF LOGS YOU FIND SOME TREASURE. | 1,000 sp; 500 ep; 1,000 gp; 2 gems; 2 jewels; 2 random items | ~7,168 |  |
+| 5 | Kobold caves (8:13) | AD3A | find | AMONGST A NEST OF LOGS YOU FIND SOME TREASURE. | 1,000 sp; 500 ep; 1,000 gp; 2 gems; 2 jewels; 2 random items | ~7,168 | the wyvern's nest (14,6), only after the wyvern fight (0x4A8E = 1); journal entry 28 (the kobold barracks' wall map at 2,3 and 3,3) most likely points here |
 | 5 | Kobold caves (8:13) | AD9A | find | STREWN ACROSS THE FLOOR IS THE ACCUMULATED WEALTH OF THE KOBOLD COMMUN… | 50,000 cp; 6 gems; 2 jewels; Magic User Scroll +1, Magic User Scroll +1, 25 Dust Covered Boots, 5 Rotting Leather Saddle, Silver Brooch, 6 Fungus Covered Tapestry, Silver Mirror, 3 Copper Brazier, 6 Rotting Rug, 50 Chain(s) OF Bone | 6,950 |  |
 | 5 | Ruined castle (8:16) | 9EED | find | YOU FIND SOME TREASURE! | 1,000 gp; 1 gems; 1 jewels | 3,450 |  |
 | 5 | Ruined castle (8:16) | ADA8 | find | YOU FIND SOME TREASURE. | 1,000 sp; 1,000 gp; 1 gems; items: variable | variable |  |
