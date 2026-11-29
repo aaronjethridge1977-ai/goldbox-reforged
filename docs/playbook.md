@@ -833,6 +833,12 @@ experience each. *Jeremy* (2026-11-22 18:14, after trying it)
 - Unsure whether a human would reload? Ask Jeremy (Players: through the Lead). *Jeremy*
 
 **Experience**
+- **A member down ends the trip:** back to town, rent a room, heal them at once, unless a Cure Light Wounds in hand
+  brings them above half their HP. A downed member can't fight, and at a fight's end gets none of its experience (the
+  next line). *Jeremy* (2026-11-29 11:23)
+- (Pool) **Clearing the Slums takes 25 won fights**, set events and wandering bands together: each adds 1 to 0x4ABB
+  and the 25th sets it to 254, the Slums cleared, so City Hall's clerk pays the Slums' reward (2,700). *code* (ECL2
+  block 20, 0xB69C-0xB6BB, called from 14 places: 12 set events, the sack-of-grain fight, the band fights)
 - (Pool) **Most experience is treasure, and it comes with finding it.** A fight's or a find's experience is the
   monsters' worth **plus the pile**: the coins' gold (200 copper = 1 gold), 250 a gem, 2,200 a piece of jewellery, 400
   for each plus of a magic item (the Slums orcs: 60 + 4 + 400 = 464). A pile left on the ground still counts. **City
