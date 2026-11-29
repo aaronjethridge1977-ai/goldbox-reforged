@@ -151,8 +151,11 @@ class Walk:
 
     def next(self, p):
         x, y, f = p.where()
-        if (x, y) == (self.x, self.y):
+        f0 = getattr(self, "_fights0", None)
+        if (x, y) == (self.x, self.y) and (f0 is None or p.fights <= f0):
             return True, None, ""
+        # Player 70 (p70j1: event 2's fight on arrival left two members down and the down rule never saw it): a fight
+        # on the walk's own target square goes through the fight hook below first
         a = p.area()
         if a != self.area and a not in self.aliases:
             raise_stop(p, "walk: in area %d:%d, not %d:%d" % (a + self.area))
@@ -237,6 +240,9 @@ class Walk:
                 p.goal_key = p.g.nkeys
                 self._cpdue = True
                 return False, None, ""
+        if (x, y) == (self.x, self.y):
+            self._cpdue = False
+            return True, None, ""
         if getattr(self, "_cpdue", False) and getattr(self, "plan_i", None) is None:
             self._cpdue = False     # (p65h5: an `inntrip` walk is no plan line: its checkpoint can't be resumed)
         if getattr(self, "_cpdue", False) and (x, y) != (self.x, self.y):
