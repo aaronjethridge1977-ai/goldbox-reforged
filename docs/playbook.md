@@ -839,6 +839,10 @@ experience each. *Jeremy* (2026-11-22 18:14, after trying it)
 - (Pool) **Clearing the Slums takes 25 won fights**, set events and wandering bands together: each adds 1 to 0x4ABB
   and the 25th sets it to 254, the Slums cleared, so City Hall's clerk pays the Slums' reward (2,700). *code* (ECL2
   block 20, 0xB69C-0xB6BB, called from 14 places: 12 set events, the sack-of-grain fight, the band fights)
+- (Pool) **The Slums: bands first, then the treasure** (Jeremy): wander near the entrance, a Sleep on each band, home
+  to the inn when Sleep is spent or a member is down; **the bands stop at 15 won** (0x4A80, its own count: the move and
+  rest generators exit at 15, 0x9B32, 0xADD6); then every pile and set event, which takes the clearing count to 25;
+  then City Hall. *Jeremy* (2026-11-29) + *code* (ECL2 block 20; to see in play)
 - (Pool) **Most experience is treasure, and it comes with finding it.** A fight's or a find's experience is the
   monsters' worth **plus the pile**: the coins' gold (200 copper = 1 gold), 250 a gem, 2,200 a piece of jewellery, 400
   for each plus of a magic item (the Slums orcs: 60 + 4 + 400 = 464). A pile left on the ground still counts. **City
