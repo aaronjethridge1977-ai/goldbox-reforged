@@ -42,8 +42,9 @@ rules ../../plans/playthrough.plan
 default treasure take
 tactics on
 advance GARRET,ALWYN,TOMAS
-picks NESSA SLEEP, SLEEP
+picks NESSA SLEEP, SLEEP, STINKING CLOUD
 picks FAELAR SLEEP
+prepare
 fightcheck on
 allup
 tripend norrishome
@@ -97,6 +98,8 @@ walk 4,12 through 9,25
 innheal
 norest off
 checkpoint nhome
+# (p71e1: New Phlan locks its shops, City Hall and halls from hour 14)
+innwait
 alias 3:8
 walk 4,4 through 26,27,28
 walk 4,5 through 26,27,28,29,30,31,32,33,34,35
