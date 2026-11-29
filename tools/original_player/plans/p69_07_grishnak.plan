@@ -1,0 +1,117 @@
+# Player 69, 7: Grishnak's temple (4:2 event 18: 3,11 from 4,11 W, then 2,12), from p69g1's mu3 (3:0 the inn, MIRA MU3:
+# Sleep, Sleep, Stinking Cloud). The back line's bows readied (the door grade); out by Podol, `prepare` at its door, the
+# door checkpoint at 4,11, the fight, the pile (Gauntlets of Ogre Power, the Fireball scroll, two MU scrolls, the Cursed
+# Necklace: taken by the take rule), home by 4:2 11,0 N (gtown).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer WHICH ROUTE WILL YOU TAKE|BOAT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|TAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+tactics on
+picks MIRA SLEEP, SLEEP, STINKING CLOUD
+picks ELANDOR SLEEP
+ready BROK -LONG SWORD, +SHORT BOW, +20 ARROWS
+ready ELANDOR -LONG SWORD, +SHORT BOW, +10 ARROWS
+ready WARRIOR -SILVER BATTLE AXE, -SHIELD, +LONG BOW, +20 ARROWS
+checkpoint g0
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+norest
+cure
+walk 11,15 avoid 99
+# p69a2-a4: Podol's band took every Sleep, then 4:2's spiders (poison) killed three each time: re-memorize at the door
+cure
+checkpoint gp healthy
+# p69a5: both 8-hour rests were cut by Podol bands that took the Sleeps and Holds, then event 1's 14 hobgoblins
+# wiped a spell-less party: rest till the spells are in (prepare), then the door checkpoint
+prepare
+checkpoint gr healthy
+step S
+area 4:2
+norest
+cure
+walk 4,11 avoid 18,21
+cure
+checkpoint gdoor healthy
+homeif ghome
+step W
+cure
+checkpoint g18 healthy
+walk 2,12 avoid 21
+cure
+checkpoint gpile healthy
+checkpoint ghome healthy
+walk 11,0 avoid 21
+step N
+area 1:18
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint gtown
