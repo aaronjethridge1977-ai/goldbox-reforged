@@ -779,7 +779,7 @@ func _char_get(off: int, whole := false) -> int:
 		0xB8: return m.npc
 		0xD8: return m.raw[0xA0] if m.raw.size() > 0xA0 else 0
 		0x10C: return m.script_team
-		0x11B: return m.movement
+		0x11B: return m.cached_move()     # record +0x11C, the cached movement (main chat 164)
 	return -1
 
 
@@ -1990,7 +1990,7 @@ func _party_moves() -> Vector2i:
 	var lo := 255
 	var hi := 0
 	for m in party:
-		var mv := (m as PartyMember).movement
+		var mv := (m as PartyMember).cached_move()     # the record's cached movement (main chat 164)
 		if (m as PartyMember).has_affect(39):
 			mv = (mv << 1) & 0xFF
 		elif (m as PartyMember).has_affect(42):
