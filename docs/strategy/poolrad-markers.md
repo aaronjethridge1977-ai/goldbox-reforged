@@ -56,7 +56,7 @@ Floor: **2,800** XP. (The Lead, 2026-11-29 13:16, on Player 70's 10:20 and 12:14
 **M2: Kuto's Well (8:29) and Norris.**
 | Pile or fight | Proof |
 |---|---|
-| The bandits' treasure (5,207) | text "YOU HAVE FOUND THE BANDIT'S TREASURE" |
+| The bandits' treasure (5,207): event 13 at **13,1 on the catacombs' map**, open only from Norris' win until the party leaves 8:29 (scratch 0x4A0F 250): take it before going home | text "YOU HAVE FOUND THE BANDIT'S TREASURE" |
 | The rug's compartment (3,200; SEARCH) | flag 0x4A23 bit 4 set |
 | Norris beaten; City Hall: Norris (1,250) | flag 0x4AA6 = 255 |
 Floor: **5,300**.
