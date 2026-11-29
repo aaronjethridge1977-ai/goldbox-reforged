@@ -837,7 +837,9 @@ experience each. *Jeremy* (2026-11-22 18:14, after trying it)
   monsters' worth **plus the pile**: the coins' gold (200 copper = 1 gold), 250 a gem, 2,200 a piece of jewellery, 400
   for each plus of a magic item (the Slums orcs: 60 + 4 + 400 = 464). A pile left on the ground still counts. **City
   Hall's commission rewards are treasure finds** too, so their experience is their pile's (the Slums 2,700, Norris
-  1,250, Sokal Keep 7,850, the graveyard 58,750; poolrad.md's Inbox lists every report's). Bands give ~20 a member a
+  1,250, Sokal Keep 7,850, the graveyard 58,750). **Pool's charts:** every treasure and every City Hall reward with its
+  XP, by area and tier: `docs/strategy/poolrad-treasure-xp.md`; every random band's XP and loot, the hunting list:
+  `docs/strategy/poolrad-hunting.md` (Gold Box Guide 15, 2026-11-29). Bands give ~20 a member a
   fight and run out. **So the method, a loop:** go and get treasure (whatever is safe) -> train -> complete the fights
   now winnable -> turn in the commissions at City Hall -> repeat. Bands only to close a small gap. *Jeremy*
   (2026-11-29 08:17, 08:40) + *code* (spoils.gd, GAME.OVR; ECL3 block 8) + *seen*
