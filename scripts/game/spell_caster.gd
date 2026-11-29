@@ -365,7 +365,22 @@ static func _is_hammer(it: GameItem) -> bool:
 ## new record goes on the end of the list: type 0x14, name words 0x14 0xF3, +1, bytes 61-62
 ## 0x17 0x89, nothing else (no name, weight or price), not readied. Chat 81, check 209 (DOSBox:
 ## CEDRIC, cleric 3, in camp: [23, 3 minutes, power 3] and the hammer, his mace still readied).
+## Whether or not a hammer was made, the handler then works the record out again (Talonius' Pool v1.3 EffSpiritHammer:
+## RecalcStats; main chat 165, checks 209, 210: CEDRIC's cached load 550 in the original after the camp's SPIRITUAL
+## HAMMER, ours a made start's 0).
 static func _hammer_on(m: PartyMember) -> void:
+	_hammer_add(m)
+	_recount(m)
+
+
+## The record worked out again (the cached load, movement, THAC0 and AC), as RecalcStats.
+static func _recount(m: PartyMember) -> void:
+	if CharacterSheet.types != null:
+		m.recalculate(CharacterSheet.types)
+	m.refresh_load_word()
+
+
+static func _hammer_add(m: PartyMember) -> void:
 	if m.items.size() >= 16:
 		return
 	for it in m.items:
@@ -436,11 +451,12 @@ static func ended(m: PartyMember, a: Dictionary, out: PackedStringArray) -> void
 			if m.morale == 0xB3:
 				set_control(m, 0)
 		SPIRITUAL_HAMMER:
-			# 0xF420 with its end flag: the hammer the effect made goes.
+			# 0xF420 with its end flag: the hammer the effect made goes, and the record is worked out again.
 			for it in m.items:
 				if _is_hammer(it):
 					m.items.erase(it)
 					break
+			_recount(m)
 		FRIENDS:
 			# 0xF231: the charisma the effect held comes back.
 			if m.stats.size() > 5 and int(a.value) < 0xFF:
