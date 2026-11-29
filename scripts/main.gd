@@ -3592,13 +3592,12 @@ func _item_list(list_id: int) -> Array[GameItem]:
 	return items
 
 
-## Encamp: the area's "on rest" script sets how often resting may be interrupted.
+## Encamp: the area's "on rest" script sets how often resting may be interrupted (zeroed on entering the area, not
+## here: main chat 166).
 func _make_camp() -> void:
 	if not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 		_status.text = "Can't make camp in the middle of an event; finish it first."
 		return
-	_vm.write_byte(REST_PERIOD, 0)
-	_vm.write_byte(REST_PERCENT, 0)
 	if _vm.ecl != null:
 		_sync_position_to_vm(_facing)
 		_vm.clear_output()
@@ -4189,6 +4188,15 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 	if not loading:
 		for a in range(0x4A00, 0x4A20):
 			_vm.write_byte(a, 0)
+		# Main chat 166: and 0x6E79-0x6E82, the scripts' scratch cells (menu answers, the encounter's draws), in the same
+		# step (Talonius' Pool v1.3 EclInit). DOSBox: check 2's start (0x6E7F 1, 0x6E80 2), one step from 2:20 into 6:25
+		# (whose scripts never write either): both 0 (lab data/c166/bank/o2step); a load keeps them (o17load).
+		for a in range(0x6E79, 0x6E83):
+			_vm.write_byte(a, 0)
+	# The same routine zeroes the rest period and percent on every block load, a loaded game's too (v1.3 EclInit); ENCAMP
+	# doesn't: the area's on-rest sets them, and a path of it that writes neither keeps the last camp's (main chat 166).
+	_vm.write_byte(REST_PERIOD, 0)
+	_vm.write_byte(REST_PERCENT, 0)
 	# GAME.OVR 0x7792, the same routine (before the loading test): 0x49E6 = 1. The wilderness
 	# bands' scripts set it to 0 while the wilderness view is up and back to 1 at their sites; the
 	# encounter menu offers ADVANCE only while it is set (chat 18, EclVM._show_encounter_menu).
