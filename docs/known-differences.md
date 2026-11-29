@@ -8,10 +8,15 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 
 ## Game state
 
+None known.
+
 ## Input
+
+None known.
 
 ## Display
 
+None known.
 
 ## Text timing
 
