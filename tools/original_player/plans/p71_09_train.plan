@@ -1,0 +1,44 @@
+# Player 71, 9: the training p71h2 missed (from its `train4`, 3:0 4,12, the inn): each trainee pays from his own purse
+# (p71h2: GARRET held all the platinum and no hall trained anyone), so 200 pp a level from GARRET's 2,422: DURGIN F2 and
+# T3, ALWYN and TOMAS C4, FAELAR MU2. FAELAR readies his Broad Sword +1 (the grade; the bow unreadied). The inn.
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer 'WELL?'|TALK
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer DO YOU WANT TO TRAIN|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer CHOOSE A FUNCTION|seq:trainF2D:@DURGIN,t,y,b
+answer CHOOSE A FUNCTION|seq:trainC4:@ALWYN,t,y,@TOMAS,t,y,b
+answer CHOOSE A FUNCTION|seq:trainM2F:@FAELAR,t,y,b
+answer CHOOSE A FUNCTION|seq:trainT3:@DURGIN,t,y,b
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP
+coins GARRET PLATINUM 400|DURGIN
+coins GARRET PLATINUM 200|ALWYN
+coins GARRET PLATINUM 200|TOMAS
+coins GARRET PLATINUM 200|FAELAR
+ready FAELAR -SHORT BOW, -10 ARROWS, +BROAD SWORD
+alias 3:11
+walk 8,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step E
+walk 9,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint train5

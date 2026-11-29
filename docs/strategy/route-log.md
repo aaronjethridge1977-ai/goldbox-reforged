@@ -6,6 +6,35 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 15:22 · M2: Kuto's Well (8:29) and Norris · **PASS** (Player 71)
+
+Save `p71k1/m2done` (3:0 4,12, the inn; `p2start/p71k1_m2done`); `marker.py M2 --record`: every row PASS. 21 runs,
+p71c1-p71k1, ~1h50m of play.
+- **Found:** the rug's compartment (0x4A23 31: bit 4; p71c9: Banded Mail +1, Quarter Staff +1, Bracers); Norris beaten at
+  the first try (p71g4: 0x4A24 255); **the bandits' treasure** (text "YOU HAVE FOUND THE BANDIT'S TREASURE", p71g5): ECL
+  8:29's event 13 at **13,1 on the catacombs' map**, open only while scratch flag 0x4A0F is 250 (Norris' win sets it,
+  leaving the area clears it: p71g4 went home without it and was reloaded from `norris`); City Hall's Norris report
+  (0x4AA6 255, p71g6).
+- **XP** against 5,300 (multi 2,650): GARRET 7,048, DURGIN 2,918, ALWYN 6,887, TOMAS 7,115, FAELAR 3,113, NESSA 7,015.
+- **Trained on the way:** FAELAR F2 (p71d1), NESSA MU3 (p71e2; learnt Mirror Image, then SCRIBEd Stinking Cloud from
+  the scroll, p71f1, and Friends, p71j1), DURGIN F2 and T3, ALWYN and TOMAS C4, FAELAR MU2 (Burning Hands) (p71i3).
+- **Grade:** 0 flags; NESSA's max HP 13 against the average 13.5 written off (the roll: marker.py lists it, the
+  Lead may veto). The rug's Bracers to DURGIN (AC 7 -> 4), the Banded Mail +1 on GARRET, the 22 gems sold, the
+  silver and copper left in the shop (movement back to 9-12).
+- **Losses:** 3 (p71c4 reload, c5 wipe, c7 reload), 4 trips home by the down rule, 1 stalemate (`losses.md`).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F3 | 7048 | 33/33 | 1 | 14 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1 | Broad Sword +1, Shield +1, Banded Mail +1 | - |
+| DURGIN | dwarf fighter/thief | F2/T3 | 2918 | 18/18 | 4 | 19 | 14 13 18 13 15 15 | 4 Arrows, Broad Sword +1, Bracers +6 | Short Bow +1, Short Bow +1, Broad Sword +1, 20 Arrows +1, Bracers +6, Long Sword +1 | - |
+| ALWYN | human cleric | C4 | 6887 | 25/25 | 3 | 20 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield | - | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C4 | 7115 | 25/25 | 3 | 19 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F2/MU2 | 3113 | 12/12 | 4 | 17 | 18/27 15 13 13 15 17 | Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | SLEEP, SLEEP |
+| NESSA | human magic-user | MU3 | 7015 | 13/13 | 5 | 19 | 15 16 18 14 16 13 | Bracers +4, Ring +1, Quarter Staff +1 | Bracers +4, Ring +1, Quarter Staff +1 | SLEEP, SLEEP, MIRROR IMAGE |
+
+Coins: platinum 1,421. Consumables: GARRET a clerical scroll (Cure Light Wounds x2). Movement: 12, 12, 9, 9, 12, 12.
+PARTY STRENGTH 25.
+
 ## 2026-11-29 13:21 · M1: the Slums (2:20) · **PASS** (Player 71)
 
 Save `p71b1/m1sleep` (3:0 4,12, the inn; `p2start/p71b1_m1sleep`); `marker.py M1 --record` on the Lead's ruled M1

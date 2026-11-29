@@ -1,0 +1,15 @@
+# Player 71, 11: every slot memorized after the training and SCRIBE (from p71j's `scribed3`, the inn): NESSA Sleep x2
+# and Mirror Image, FAELAR (MU2) Sleep x2; the clerics' new slots by the rules. M2's check-in save.
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP, SLEEP
+prepare
+checkpoint m2done
