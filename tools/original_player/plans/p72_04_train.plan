@@ -1,0 +1,33 @@
+# Player 72, 4: M4's training (from p72i2's `m4done`, 3:0 4,12, the inn): DURGIN F3 (4,047) and FAELAR F3 (4,291) at the
+# fighters' hall (3:11 8,1 N), 200 pp each from GARRET's purse to their own first. The inn.
+marker M4
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer 'WELL?'|TALK
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer DO YOU WANT TO TRAIN|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer CHOOSE A FUNCTION|seq:trainF3:@DURGIN,t,y,@FAELAR,t,y,b
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR MAGIC MISSILE, SLEEP
+coins GARRET PLATINUM 200|DURGIN
+coins GARRET PLATINUM 200|FAELAR
+restuntil 8
+alias 3:11
+walk 8,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint train6
