@@ -1,7 +1,7 @@
 # Placed treasure in the Forgotten Realms sequels' scripts
 
 Main chat 163 (2026-11-28), for the Sources' requests (Curse (5), Silver Blades (4), Pools (5) on the board): every item
-list a script's TREASURE hands out, read from each game's own files. **Not here yet:** the places of monsters met through tables (random encounters), Pools' monsters' items, and the random tables (a TREASURE item operand of 128 and up). Places are given by ECL file and block, the
+list a script's TREASURE hands out, read from each game's own files. **Not here yet:** the places of monsters met through tables (random encounters), Pools' monsters' items, and Silver Blades' and Pools' random items (Curse's: below, main chat 164). Places are given by ECL file and block, the
 TREASURE's address, and the start of the last text printed before it (the area and square still to be named).
 
 How it was read: `tools/ecl.py` (Curse and Silver Blades load their ECL at 0x8000 with Pool's opcode table; Pools with
@@ -52,6 +52,28 @@ ITEM2 block 5 and ITEM5 blocks 48 and 50 are named by no TREASURE (given another
 - MON5 block 58 DRACANDROS: Bracers AC 2; Ring Of Prot. +3; Quarter Staff +2 · loaded at ECL5.51 0x8F6D ("STEPS FOR TOO LONG. NOW YOU SHALL BE DES")
 - MON6 block 72 HIGH PRIEST: Flail +1; Plate Mail +2 · loaded at ECL6.67 0x8413 ("MINIONS OF TYRANTHRAXUS RUSH TO ATTACK Y"), ECL6.67 0x93D4 ("GLORY, LET YOUR LIVES BE FORFEIT!'")
 - MON6 block 73 RAKSHASA: Arrow +3; Long Bow +3 · loaded at ECL6.64 0x8F3F ("THE RED PLUME STEPS AWAY AND FIRES -- A")
+
+### Curse: random treasure (a TREASURE item operand of 128 + n; main chat 164)
+
+**The rule** (Talonius' Curse v1.3 EclTreasure and GenerateRandomItem, read only, our words; *code*, not yet filmed):
+an item operand of 128 + n makes **n random items**, each by one roll table (there are no numbered tables: 129 is one
+item, 139 eleven); **255 gives no items** (the coins only). Each item: a d100:
+- **1-60, a weapon, armour or shield:** a second d100: 1-44, 46, 47 and 50-58 give that item type (types 1-47 are the
+  weapons in word order, Battle Axe to Sling; 50-58 Leather to Plate), 45 (Heavy Crossbow), 48, 49 and 59 a Shield;
+  60-90 a sword by a d10 (1-4 Long, 5-7 Broad, 8 Bastard, 9 Short, 10 Two-Handed); 91-94 10 Arrows; 95-97 a Ring of
+  Prot.; 98-100 Bracers (AC 6 at +1, AC 4 at +2). Each has a plus of a d20: 1-14 +1, 15-20 +2 (**never +3: Pool's 20
+  is +3**); a Javelin is a Javelin of Lightning 1 time in 5.
+- **61-85, a MU Scroll, 86-92 a Clrc Scroll,** with a d3 spells, each of level d5 (**Pool: d3**), one of that level's
+  spells evenly.
+- **93-98:** a d15: 1-9 a Potion of Healing (a d8 of 1-5) or Potion Extra Healing (6-8); 10 a Potion of Giant
+  Strength; 11-15 a Wand of Magic Missiles. (91-92 stop at the cleric's scroll first: the table's ranges overlap.)
+- **99-100:** a Shield (**Pool: type 69, a wand by a template**).
+The fixed items (the potions, the wand, the Javelin of Lightning, and the Gauntlets of Ogre Power no roll reaches) are
+**seven 8-word templates in Curse's START.EXE at file offset 0xAE69** (three name words, weight, value, three
+property bytes), read there: Potion Extra Healing 800, Potion of Giant Strength 1100, Potion of Healing 400, Potion
+of Speed 450 (no roll reaches it), Wand of Magic Missiles 11000, Gauntlets of Ogre Power 15000, Javelin of Lightning
+3000. Pool's table (ours' `scripts/game/treasure_maker.gd`) differs at 93-98 too (a d16 over seven types) and sets no type at 48-49 (the last item's kept).
+**Where:** ECL1.80 0x8520 (1), ECL1.81 0x9A93 (2), ECL2.4 0x837B (2), ECL2.4 0x9005 (2), ECL3.16 0x8FEC (1), ECL3.16 0x9ABF (1), ECL3.16 0x9914 (1), ECL3.17 0x9318 (1), ECL3.18 0x9AD2 (1), ECL4.34 0x8C27 (4), ECL4.34 0x888A (2), ECL4.37 0x8AD2 (1), ECL4.37 0x8F4B (3), ECL4.37 0x87BA (4), ECL4.37 0x88EC (2), ECL4.37 0x91A3 (5), ECL4.37 0x91E6 (11), ECL5.51 0x993E (1), ECL5.51 0x9629 (4), ECL5.53 0x8C57 (2), ECL5.53 0x8EB1 (3), ECL5.53 0x94B3 (2), ECL5.53 0x904B (3), ECL6.64 0x981B (1), ECL6.66 0x8CEC (2), ECL6.66 0x9343 (1), ECL6.69 0x88CE (2), ECL6.69 0x8735 (2). **255 (coins only):** ECL2.3 0x9129, ECL4.32 0x8C59, ECL4.37 0x8E15, ECL4.37 0x9017, ECL4.37 0x9291, ECL5.50 0x9602, ECL5.53 0x92D9, ECL6.64 0x8D15, ECL6.64 0x9AB3, ECL6.67 0x8D6F, ECL6.67 0x90D2. Lab `~/gbr/lab/data/c164/curse/rt/` (`uses.txt`, `words.tsv`).
 
 ## Secret of the Silver Blades (39 lists; list 16 is the first shop's stock, left out)
 
