@@ -1316,6 +1316,46 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 70 (2026-11-29): the route's markers (`marker.py`), the gate, SEARCH on by area; party B made (M0 PASS)
+
+Jeremy's 09:52 and 10:15 (party A stops; a new party; the route gated by markers, a check-in at each; no hireling);
+Gold Box Guide 15's markers (`docs/strategy/poolrad-markers.md`). Lab `p70/` (`reload.txt`, `create_c1.out`).
+
+**New, general (tools):**
+- **`marker.py <M0..M10> <save dir> [--record]`**: PASS / FAIL for each line of a marker, read from the guide's
+  `poolrad-markers.md` (each table row's proof: `flag 0xNNNN = v / >= v / bit b set`, several flags, `text "..."`;
+  anything else MANUAL), the floor (XP 0xAC; a multi-class member at half), the grade (`grade.py`, no FLAG); M0's own
+  lines (six members, no hireling; CON 15+; max HP the first level's top; the human fighter 18/00). Text proofs are
+  searched only in the **save's lineage**: its run's log up to the checkpoint, then the run its p2start save came from
+  (`logs/<run>.queue.txt`: "from <run>_<checkpoint>"), back to a save no run made: a pile found in a reloaded try
+  doesn't count. Logs from before Player 70 have no TEXT lines: a text not found there is UNKNOWN (fails). Then the
+  party summary table (markers rule 3; PARTY STRENGTH the original's figure, GAME.OVR 0x200C as our ecl_vm.gd works it).
+  `--record` appends the verdict to the lab's `markers.txt`. `marker.py gate M<n> <save>` and `marker.py search-areas`.
+- **The gate** (plans.py `marker M<n>`, `approved <who> <time> [why]`; player.py): a plan naming its marker starts
+  only when markers.txt has a PASS of M<n-1> for the start save or a save in its lineage; else the run ends at once
+  ("GATE ... REFUSED" in the log and summary). `approved` overrides it, logged. M0 has no gate.
+- **TEXT lines** (player.py): the game's text box (rows 17-22) as it changes, outside fights: the piles' messages.
+- **SEARCH on by area** (player.py `autosearch`, `game.searching()`): on a walking screen in an area the treasure
+  chart marks (`marker.py search-areas`: 2:15 2:20 8:29 1:24 4:21 4:10 7:23 8:16 5:3) with the scripts' 0x6DCA at 0,
+  press S. **0x6DCA is the ECL cell in the [DS:0x49D6] buffer (+0x2A00), as the area's cell** (seen at 3:0 0,4: S
+  toggled it 0 -> 1 -> 0; DS:0x6DCA and the [DS:0x49D2] buffer stayed 0). `OP_AUTOSEARCH=0` turns it off; three
+  presses with no effect give up with a report.
+- **`create.py --modify`**: after the ADDs, MODIFY on every member: the human fighter's STR Right to 18/00 (18/97 ->
+  18/98 -> 18/99 -> 18/00: seen), CON to 15, HP to the first level's top for the class and new CON (`marker.max_hp1`);
+  each Right checked; then KEEP.
+
+**The test on party A** (Methods 10's second look; Guide 15's read of `p68e1/rtown8`): M1 PASS the treasure room
+(0x4AD6 255) and City Hall (0x4ABB 255); **FAIL the leather bag (0x4ACC 0), the valuables (0x4ACE 250: the fight won,
+the pile not found), the floorboard chest (0x4A83 0)**, the sack-of-grain fight (0x4AD9 0); M2 **PASS the rug (0x4A23
+31: bit 4)** and Norris (0x4AA6 255); M3 FAIL the jar and the book (0x4A2F 0). Second look: the checkpoint's index line
+(read from memory when it was saved) has 4A23=31, 4AA6=255, 4ABB=255, 4ACE=250, 4AD6=255 and no 4ACC, 4A83 (0): the
+same. Agrees with Guide 15 on every line.
+
+**Party B** (`plans/p70_party_b.txt`): GARRET human F, DURGIN dwarf F/T, ALWYN human C, TOMAS human C, FAELAR elf F/MU,
+NESSA human MU. Made by `create.py p70c1 ... --seed=70000001 --modify --begin` (45 rolls: GARRET 31 for 18/xx, NESSA 9
+for INT 16), saved by hand-keys (E, S, H, N: `logs/p70c1.log`) to `p2start/p70_party_b`. Shopped (`p70_00_newphlan.plan`,
+party A's loadout; `p70a1`, one try): **M0 PASS** (`p70a1/shopped`, `p2start/p70a1_shopped`; route-log.md).
+
 ## Player 69 (2026-11-29): Cadorna's Textile House (all but the box room); MIRA MU3; Grishnak won; the box room stuck
 
 The Lead's 04:58 answer (c), Cadorna's Textile House now. Lab `p69/` (`reload.txt` every try, `grade.log` every grade,

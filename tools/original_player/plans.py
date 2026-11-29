@@ -84,6 +84,9 @@
                                  while the party rests), an interrupted day counted, the cures on anyone hurt first;
                                  (Player 20) over when a fight's script moves the party to another area (the
                                  nomads' reward, then NEW_ECL 26 onto the band)
+  marker M<n>                    (Player 70) the stop's marker: player.py refuses the plan unless marker M<n-1> passed
+                                 (marker.py --record) in the save it starts from or one it came from
+  approved <who> <time> [why]    (Player 70) the gate's override (the Lead's or Jeremy's approval, logged)
   search on|off                  (Player 21) main's bot's: SEARCH mode toggled on the walking screen (S), the plan
                                  keeping the state (the library's stacks give their books only to a searching party)
   revisit <event> <n>            (Player 21) main's bot's: n times onto the event's nearest square (off it first),
@@ -1617,6 +1620,8 @@ class Plan:
         self.inntrip = []        # Player 14: the `inntrip` block's goals (an interrupted rest's trip to the inn)
         self.inntrips = {}       # Player 57: each block by the area it starts from (the plan's `area` before it)
         self.mem = None          # Player 14: the game's memory, for `@platinum` answers
+        self.marker = None       # Player 70: `marker M<n>`
+        self.approved = None     # Player 70: `approved <who> <time>`
         self.defaults = {"enter": "enter", "combat": "q", "encounter": "c", "continue": "n",
                          "treasure": "e"}
 
@@ -2919,6 +2924,10 @@ def load(path):
             pl.goals.append(Review(rest.strip()))
         elif cmd == "noshare":
             pl.goals.append(NoShare(rest.strip() == "on"))
+        elif cmd == "marker":       # Player 70: the stop's marker (poolrad-markers.md); player.py's gate reads it
+            pl.marker = rest.strip().upper()
+        elif cmd == "approved":     # Player 70: `approved <who> <time> [why]`: the gate's logged override
+            pl.approved = rest.strip()
         elif cmd == "xpgoal":
             pl.goals.append(XpGoal(rest))
         elif cmd == "homeif":

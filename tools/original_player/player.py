@@ -152,6 +152,12 @@ class Player:
             raise Stop("no input wanted for 60 s (busy)")
         scr = screens.classify(st)
         st["kind"] = scr["kind"]
+        # Player 70 (markers rule 2: piles proved by their text): the game's text box (rows 17-22) as it changes,
+        # outside fights, so marker.py can find each pile's message in the logs
+        if scr.get("text") and scr["text"] != getattr(self, "last_text", None) and not self.in_fight \
+                and scr["kind"] not in ("combat",):
+            self.log("TEXT", scr["text"])
+        self.last_text = scr.get("text")
         if self.g.shortcut_note:       # Player 27: a shortcut win, in the summary's findings
             self.note("report", self.g.shortcut_note)
             self.g.shortcut_note = None
@@ -234,6 +240,10 @@ class Player:
         if scr["kind"] == "walking":
             if plans.RELOAD_RULE:
                 plans.reload_rule(self)       # Player 32: Jeremy's reload rule (plans.py)
+            k = self.autosearch()
+            if k:
+                self.key(k[0], k[1])
+                return True
             if plans.BANDS["on"] and self.on_band():
                 kw = plans.band_spokesman(self)      # Player 36: the band rule's spokesman, lit before the step
                 if kw:
@@ -259,6 +269,31 @@ class Player:
         for kk in (k if isinstance(k, list) else [k]):
             self.key(kk, why)
         return True
+
+    def autosearch(self):
+        """Player 70 (markers rule 4; Jeremy 2026-11-29 09:52): SEARCH on in every area the treasure chart marks (its
+        hidden finds show only to a searching party: the scripts test 0x6DCA = 1; game.searching()). On the walking
+        screen of such an area with the flag 0, press SEARCH (S). OP_AUTOSEARCH=0 turns it off. Three presses with no
+        effect stop it."""
+        if os.environ.get("OP_AUTOSEARCH", "1") == "0" or self.on_band():
+            return None
+        if not hasattr(self, "search_areas"):
+            import marker as MK
+            self.search_areas = set(MK.search_areas())
+            self.search_tries = 0
+        a = "%s:%d" % self.area()
+        if a not in self.search_areas or self.g.searching() == 1:
+            self.search_tries = 0
+            return None
+        if self.search_tries >= 3:
+            if self.search_tries == 3:
+                self.note("report", "SEARCH on: 3 presses left 0x6DCA at %d in %s (given up)" % (
+                    self.g.searching(), a))
+                self.search_tries += 1
+            return None
+        self.search_tries += 1
+        self.searching = True
+        return "s", "SEARCH on (%s: the treasure chart's hidden finds)" % a
 
     def walk(self, st):
         goals = self.plan.goals
@@ -295,6 +330,21 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
     os.makedirs(LOGS, exist_ok=True)
     log_path = os.path.join(LOGS, "%s.log" % run_id)
     plan = plans.load(plan_path)
+    if plan.marker:
+        # Player 70 (Jeremy 2026-11-29 09:52: "the player can't just ignore the route"; poolrad-markers.md rule 1):
+        # a plan naming its marker starts only from a save whose lineage passed the marker before it; an override only
+        # by an `approved <who> <time>` line (the Lead's or Jeremy's, on the board)
+        import marker as MK
+        start = MK._start_of(run_id)
+        sd = os.path.join(SAVES, "p2start", start) if start else ""
+        ok, why = MK.gate(plan.marker, sd)
+        with open(log_path, "a") as f:
+            f.write("    0.0 GATE %s %s from %s: %s%s\n" % (plan.marker, "open" if ok else "REFUSED", start, why,
+                    "; overridden: approved %s" % plan.approved if not ok and plan.approved else ""))
+        if not ok and not plan.approved:
+            with open(os.path.join(LOGS, "%s.summary.txt" % run_id), "w") as f:
+                f.write("%s: refused by the gate: %s\n" % (run_id, why))
+            raise SystemExit("GATE %s REFUSED: %s" % (plan.marker, why))
     if boot:
         G.boot(save)
     p = Player(plan, run_id, log_path)

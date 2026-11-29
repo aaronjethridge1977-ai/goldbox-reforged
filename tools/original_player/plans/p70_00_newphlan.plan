@@ -1,0 +1,31 @@
+# Player 70, M0 (the new party B; poolrad-markers.md M0): New Phlan by day: shop, inn, memorize; then marker.py M0.
+# From p2start/p70_party_b (3:0 0,4 W 00:00, after Rolf's tour; create.py p70c1 --modify). Party B: GARRET F, DURGIN F/T, ALWYN C, TOMAS C,
+# FAELAR F/MU, NESSA MU (party A's classes and order); 595 gold in all (Player 57's prices: Long Sword 15, Mace 8, Short Bow 15, 10 Arrows 1, 4 Darts 1,
+# Chain 75, Banded 90, Shield 15). The grade's loadout: the front (GARRET, the clerics) in banded and shields (AC 3);
+# the back with bows: FAELAR in chain (300: movement 9; scale weighs 400, movement 6: p64a1's grade), DURGIN in leather
+# (150: movement 12, his thief skills free; playbook section 1: the thief shoots from the back); NESSA 20 darts;
+# about 100 gold left for the inn (p64a1: the inn refused with 3 left and nobody memorized).
+marker M0
+area 3:0
+rules ../../plans/playthrough.plan
+buy 0 Long Sword | 0 Banded Mail | 0 Shield | 2 Mace | 2 Banded Mail | 2 Shield | 3 Mace | 3 Banded Mail | 3 Shield | 4 Long Sword | 4 Chain Mail | 4 Short Bow | 4 10 Arrows | 4 10 Arrows | 1 Long Sword | 1 Leather Armor | 1 Short Bow | 1 10 Arrows | 1 10 Arrows | 5 4 Darts | 5 4 Darts | 5 4 Darts | 5 4 Darts | 5 4 Darts
+walk 13,9 through 9,19,20,21,22,23,24
+step N
+readyall
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|NESSA
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+memorize ALWYN Cure Light Wounds, Cure Light Wounds, Bless | TOMAS Cure Light Wounds, Cure Light Wounds, Cure Light Wounds | FAELAR Sleep | NESSA Sleep
+walk 4,12 through 9
+checkpoint shopped
