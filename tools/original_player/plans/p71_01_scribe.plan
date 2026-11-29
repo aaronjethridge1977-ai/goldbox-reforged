@@ -1,0 +1,22 @@
+# Player 71, 1: FAELAR SCRIBEs the Magic Missile scroll (the Lead's 13:22; the grade's flag at M1's check-in), from
+# p70p1's `train3` (3:0 4,12, the inn). p69_08_scribe.plan's recipe (Player 37's): the scroll traded from DURGIN, FAELAR
+# loses his one Sleep (cast in camp: LOSE IT), memorizes READ MAGIC, casts it in camp, SCRIBEs MAGIC MISSILE, then
+# memorizes SLEEP again in the next plan (picks are read once a plan: p71a1 memorized SLEEP for READ MAGIC). The Stinking Cloud and Friends scroll stays with GARRET for NESSA's MU3.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer LOSE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+picks FAELAR READ MAGIC
+trade DURGIN MAGIC USER SCROLL|FAELAR
+campcast FAELAR SLEEP
+prepare
+campcast FAELAR READ MAGIC
+scribe FAELAR MAGIC MISSILE
+checkpoint scribed

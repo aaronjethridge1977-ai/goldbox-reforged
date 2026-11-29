@@ -1,0 +1,15 @@
+# Player 71, 2: FAELAR memorizes SLEEP again (his one slot, spent on READ MAGIC for p71_01's SCRIBE), from p71a2's
+# `scribed` (3:0 4,12, the inn): a rest in the inn. M1's check-in save.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+picks FAELAR SLEEP
+prepare
+checkpoint m1sleep

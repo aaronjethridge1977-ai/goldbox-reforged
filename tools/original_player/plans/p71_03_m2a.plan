@@ -1,0 +1,91 @@
+# Player 71, 3: M2 part a, Kuto's Well's top (8:29) to the rug (poolrad-xp-route.md tier 1; poolrad-markers.md M2), from
+# p71b1's `m1sleep` (3:0 4,12, the inn; M1 PASS). Party B: F3, F1/T2, C3, C3, F1/MU1, MU2. Player 65's route (p65_03):
+# the Slums crossed (its bands spent, 0x4A80 15; the troll room, event 20, walked round), the well's top events from the
+# entry with a rest after each (the top's bands run out after ~10: 0x4A22, Player 68), the rug's compartment at 7,14
+# (SEARCH on: automatic in 8:29; LOOK there as p65). The down rule: `tripend wellhome` (the leg home from the top).
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+picks FAELAR SLEEP
+fightcheck on
+allup
+tripend wellhome
+checkpoint m2town
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 3,19,20
+step W
+area 8:29
+norest off
+alias 8:32
+walk 7,6 avoid 99
+heal
+walk 7,7 avoid 99
+heal
+walk 6,7 avoid 99
+heal
+walk 8,7 avoid 99
+heal
+walk 7,8 avoid 99
+heal
+walk 6,4 avoid 99
+heal
+walk 5,5 avoid 99
+heal
+walk 5,4 avoid 99
+heal
+walk 0,1 avoid 99
+heal
+checkpoint well1 healthy
+# (Player 35, p35j1: rests at 7,13 drew lizard men five times: cures only at the bottom)
+walk 7,13 avoid 99
+cure
+walk 7,14 avoid 99
+keys rug l
+cure
+checkpoint rug
+checkpoint wellhome
+norest
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+allup off
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint welldone
