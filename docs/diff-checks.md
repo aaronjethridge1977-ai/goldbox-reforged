@@ -195,6 +195,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   - *MODIFY's KEEP* (check 350, ZED): the original sets the NPC treasure share 0x85 to 1 (v1.3 ModifyCharacterMenu),
     ours leaves 0. The share counts only for an NPC-flagged member at the treasure split: saved image only
     (known-differences; a one-line ready edit for Combat's `scripts/ui/character_modify.gd`, board).
+- **A new field: the event byte at the party's square** (the save's 0x3205, Talonius' v1.3 eventAtCell beside the
+  wall ahead; ours' ECL 0xC04F, which scripts read): a scratch run of all 607 matched (967 s, lab `data/c167/sq/`), so
+  statediff compares it from now on (a 3D area only, as the wall ahead). The save's 0x3207 (the interface state) is 2
+  in 605 checks' saves, 0 in 380 and 381; ours keeps no such byte. The area script (0x1401-0x3200) isn't comparable:
+  ours loads the block from the game's files, it doesn't save it.
 - **The encounter's morale over 100 is cut to 100 as a fight starts** (main path, game state, saved image only):
   Talonius' Pool v1.3's fight setup, beside clearing 0x6E33; ours (ecl_vm.gd, at COMBAT) now does the same. Its
   known-differences line removed.
