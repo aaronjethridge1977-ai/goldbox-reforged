@@ -34,8 +34,7 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
 ### Tier 2 (~5,000 to ~13,000)
 4. **The Library's basilisk** (brass mirrors), 2,000 in its pile; the Library cleared.
 5. **Podol Plaza (1:18):** DISGUISE and the auction; no treasure; City Hall: the auction 1,250, Podol 1,250.
-6. **The Slums' troll room (2:20 0,14)** with Stinking Cloud and the Slums' Wand of Magic Missiles.
-- **~+9,000: ~8,900 a member.** **Bridge 1: short of 13,000 by ~4,000 each.** Cheapest: go straight into the Textile
+- **~+5,500: ~8,400 a member.** **The troll room is in tier 3 now** (Jeremy 08:57: after Fireball). **Bridge 1: short of 13,000 by ~4,600 each.** Cheapest: go straight into the Textile
   House (stop 7: its pile and rewards alone are ~3,000 a member; Jeremy entered tier 3 so); or hunt the central band
   by Phlan (`poolrad-hunting.md`).
 
@@ -47,6 +46,11 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
 10. **Kovel Mansion (3:14)** (moved from tier 4: Jeremy 2026-11-29 08:49, a trial; if the party loses, a video for Jeremy): THE CASKET IS FILLED WITH TINY PEARLS! (5,000); YOU FIND A WIDE VARIETY OF SCROLLS IN SCROLL CASES. (4,000); INSIDE THIS ROOM YOU FIND A LARGE PILE OF WEAPONS AND SHIELD… (3,600); YOU FIND A POUCH OF SMALL GEMS. (3,000); PILED HERE IS VARIOUS LOOT.  THERE IS A WIDE VARIETY OF NICK… (2,400); INSIDE THE CASKET IS A VARIETY OF GOLD CHAINS, PENDANTS AND … (2,200); INSIDE THE CABINET YOU FIND EIGHTEEN SACKS FILLED WITH GOLD … (1,800); INSIDE THE CASKET ARE SOME BEAUTIFUL GEMS. (750); INSIDE THE CABINET YOU FIND FIFTEEN SACKS FILLED WITH SILVER… (75). City Hall: Kovel 1,150.
 - **Treasure ~54,500 + City Hall 15,250 + fights ~9,200 (+ Sokal's army) = ~79,000: ~19,800 a member.**
   **Bridge 2: short of 25,000 by ~5,200 each:** the graveyard's first piles (the marble chest, 30,570) or 2-3 western bands.
+
+**The Slums' troll room (2:20 0,14), moved from tier 2** (Jeremy 2026-11-29 08:57): when the magic-users reach MU5
+(22,501: ~19,800 a member after Kovel, ~21,800 with the 10% bonus; one western band or the graveyard's first piles
+closes it), with Fireball, Stinking Cloud and the Slums' Wand of Magic Missiles; the Temple of Bane's orcs the same
+trip. ~3,600 for the party (4 trolls, 2 ogres); the Slums' reward was paid without it (Player 67).
 
 ### Tier 4 (~25,000 to ~40,000): the graveyard
 10. **Valhingen Graveyard (4:10)**, a cleric 6 for TURN, Restoration scrolls kept: YOU FIND A MARBLE CHEST.  OPEN IT? (30,570); YOU FIND THE VAMPIRE'S TREASURE TROVE.  DO YOU TAKE IT? (18,800); A5E3 (fight, 11,375); A7E1 (fight, 7,071); VARIOUS OBJECTS ARE SCATTERED ABOUT. WILL YOU PICK THEM UP? (6,124); FROM THE MAGICALLY-LIT TOMB OF A BRAVE KNIGHT, A BODY RISES … (4,800); IN THE CRYPT LIES THE FULLY-EQUIPPED BODY OF A MIGHTY WARRIO… (3,600). City Hall: the
@@ -70,7 +74,7 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
 | Tier | Treasure | City Hall | Set fights (est.) | XP a member | The next line |
 |---|---|---|---|---|---|
 | 1 | 36,000 | 5,200 | 12,000 | ~7,600 | 5,000 ✓ |
-| 2 | 2,000 | 2,500 | 4,500 | ~8,900 | 13,000: **short ~4,000** |
+| 2 (no trolls) | 2,000 | 2,500 | 1,000 | ~8,400 | 13,000: **short ~4,600** |
 | 3 (with Kovel) | 54,500 | 15,250 | 9,200+ | ~19,800 | 25,000: **short ~5,200** |
 | 4 | 82,300 | 60,750 | 37,500 | ~45,600 | 40,000 ✓ |
 | 5 | 67,000 | 91,000 | 50,000 | ~76,000 | 70,000 (F7) ✓ |
