@@ -75,7 +75,10 @@ Floor: **6,000**. **Train** (the halls), then the check-in.
 | Pile or fight | Proof |
 |---|---|
 | The basilisk beaten, its pile (2,000) | flag 0x4A31 bit 64 set |
-| City Hall: the Library (1,250) | flag 0x4AC2 = 255 |
+| The spectre (it comes at the way out once a stacks' book is taken; reload on a drain) | flag 0x4A31 bit 32 set |
+| City Hall: the Library (1,250; paid only with both: 0x4A31 & 96, ECL3 block 8 0x9DC6) | flag 0x4AC2 = 255 |
+
+(The Lead, 2026-11-29 18:43, on Player 72: the spectre row added. The clerk lists at most three open commissions (ECL3 0xA845), so the Library must be paid before the auction is offered.)
 Floor: **6,500**.
 
 **M5: Podol Plaza (1:18).**
