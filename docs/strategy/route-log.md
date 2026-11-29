@@ -6,6 +6,37 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 15:57 · M4: the Library's basilisk (2:15) · **FAIL** (City Hall only; Player 72)
+
+Save `p72d1/m4done` (3:0 4,12, the inn; `p2start/p72d1_m4done`); `marker.py M4 --record`: the basilisk, XP and the
+grade PASS; **City Hall FAIL** (0x4AC2 0). 4 runs, p72a1-p72d1 (a1-c1 plan faults), ~8 minutes of play.
+- **Found:** the basilisk at 5,4 (event 5, from 5,5 N) beaten at the first try, GARRET 44/45 the only loss (a Brass Mirror
+  each, bought at 14,8 E; shields and NESSA's staff unreadied for it, readied again after); its pile: the Cloak of
+  Displacement (ALWYN, not yet worn), a Restoration scroll (x2, TOMAS), 2 potions. 0x4A31 193 (bit 64).
+- **Why City Hall paid nothing:** the clerk's Library reward needs **0x4A31 & 96 = 96** (ECL3 block 8, 0x9DC6-0x9DF2; our
+  quests.json says the same): bit 32 is **the spectre**, which comes only at the Library's way out after a stacks'
+  book (0x4A2F & 159) is taken (ECL2 block 15, 0x9A1F-0x9ADC, MON 17). The guide's tier 1 takes no stacks' book, so
+  M4's row can't pass without the spectre: asked the Lead (board, 15:57).
+- **XP** against 6,500 (multi 3,250): GARRET 8,859, DURGIN 3,692, ALWYN 8,698, TOMAS 8,926, FAELAR 3,936, NESSA 8,826.
+  No one trains yet. **Grade:** 0 flags (NESSA's HP roll written off). **Losses:** none.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 8859 | 45/45 | 1 | 13 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1 | Broad Sword +1, Shield +1, Banded Mail +1, Manual +12 | - |
+| DURGIN | dwarf fighter/thief | F2/T3 | 3692 | 18/18 | 4 | 18 | 14 13 18 13 15 15 | 4 Arrows, Broad Sword +1, Bracers +6 | Short Bow +1, Short Bow +1, Broad Sword +1, 20 Arrows +1, Bracers +6, Long Sword +1 | - |
+| ALWYN | human cleric | C4 | 8698 | 25/25 | 3 | 18 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield | Cloak +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C4 | 8926 | 25/25 | 3 | 17 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F2/MU2 | 3936 | 12/12 | 4 | 17 | 18/27 15 13 13 15 17 | Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | SLEEP, SLEEP |
+| NESSA | human magic-user | MU3 | 8826 | 13/13 | 5 | 19 | 15 16 18 14 16 13 | Bracers +4, Ring +1, Quarter Staff +1 | Bracers +4, Ring +1, Quarter Staff +1 | SLEEP, SLEEP, MIRROR IMAGE |
+
+Coins: copper 0, silver 0, electrum 0, gold 3, platinum 1226; gems 0, jewellery 0.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion; GARRET: Potion; DURGIN: Potion; DURGIN: Potion; ALWYN: Potion; TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION).
+Movement: GARRET 12, DURGIN 12, ALWYN 9, TOMAS 9, FAELAR 12, NESSA 12.
+PARTY STRENGTH: 30 (the original's figure, GAME.OVR 0x200C).
+
+Coins: platinum 1,226, gold 3. Consumables: GARRET a clerical scroll (Cure Light Wounds x2), 2 potions; DURGIN 2
+potions; ALWYN 1 potion; TOMAS a clerical scroll (Restoration x2). Movement: 12, 12, 9, 9, 12, 12. PARTY STRENGTH 30.
+
 ## 2026-11-29 15:37 · M3: Mendor's Library (2:15): the jar and the book · **PASS** (Player 71)
 
 Save `p71m1/m3done` (3:0 4,12, the inn; `p2start/p71m1_m3done`); `marker.py M3 --record`: every row PASS. 5 runs,

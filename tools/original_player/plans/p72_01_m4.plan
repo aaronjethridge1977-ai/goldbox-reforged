@@ -1,0 +1,142 @@
+# Player 72, 1: M4, the Library's basilisk (2:15, event 5 at 5,4 from 5,5 N; poolrad-markers.md M4), then City Hall's
+# Library report (0x4AC2), from p71m1's `m3done` (3:0 4,12, the inn; M3 PASS). Player 59's way (p59_07a): a Brass
+# Mirror each at the shop (13,9 N; a readied mirror turns the gaze back: GAME.OVR 0x10908, Player 17); M3's route in
+# by the Slums and Kuto's Well's top (cures only) to its south exit; at the Library's entry the shields (and NESSA's
+# staff) swapped for the mirrors; the basilisk: COMBAT; the shields again; home; City Hall after `restuntil 8` (the
+# clerk's rounds, p71_04). The down rule: on the way in a member down is a reload (no leg home from the well's top,
+# p71g3); in the Library `tripend libhome`.
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|YES
+marker M4
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP, SLEEP
+fightcheck on
+innwait
+buy 0 Brass Mirror | 1 Brass Mirror | 2 Brass Mirror | 3 Brass Mirror | 4 Brass Mirror | 5 Brass Mirror
+pooltake GARRET rest PLATINUM, GARRET rest GOLD, GARRET rest ELECTRUM
+# (p72a1: the 13,9 N shop has no mirrors; Player 59's came from 14,8 E, the 15,8 shop)
+walk 14,8 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step E
+checkpoint mirrors
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+allup
+tripend off
+checkpoint m4town
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 3,19,20
+step W
+area 8:29
+alias 8:32
+walk 11,15 avoid 99
+step S
+area 2:15
+norest off
+heal
+checkpoint lib1 healthy
+tripend libhome
+# (p72c1: no route from the entry (9,14) to 5,5 but through M3's door at 8,1 S)
+walk 8,1 avoid 1,2,3,4,5,11,16,17
+bashdoor S E 15
+ready GARRET -SHIELD, +BRASS MIRROR
+ready DURGIN +BRASS MIRROR
+ready ALWYN -SHIELD, +BRASS MIRROR
+ready TOMAS -SHIELD, +BRASS MIRROR
+ready FAELAR +BRASS MIRROR
+ready NESSA -QUARTER STAFF, +BRASS MIRROR
+walk 5,5 avoid 1,2,3,4,5,11,16,17
+heal
+checkpoint basil0 healthy
+walk 5,4 avoid 1,2,3,4,11,16,17
+checkpoint basil
+ready GARRET -BRASS MIRROR, +SHIELD
+ready DURGIN -BRASS MIRROR
+ready ALWYN -BRASS MIRROR, +SHIELD
+ready TOMAS -BRASS MIRROR, +SHIELD
+ready FAELAR -BRASS MIRROR
+ready NESSA -BRASS MIRROR, +QUARTER STAFF
+heal
+checkpoint libhome
+norest
+walk 11,0 avoid 1,2,3,4,5,16,17
+step N
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+allup off
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint basildone
+restuntil 8
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 9,25
+innheal
+checkpoint m4done
