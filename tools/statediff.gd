@@ -81,6 +81,14 @@ func _init() -> void:
 		if o_wall != u_wall:
 			diffs += 1
 			print("wall ahead (0xC04E): original %d, ours %d" % [o_wall, u_wall])
+	# Main chat 167: the event byte at the party's square (the save's 0x3205, ECL 0xC04F, which scripts read), a 3D area
+	# only; all 607 checks matched as it was added (docs/diff-checks.md "Chat 167").
+	if orig.size() > 0x3206 and orig[0x3206] == 1:
+		var o_sq: int = orig[0x3205]
+		var u_sq: int = mem[0xC04F] if mem.size() > 0xC04F else -1
+		if o_sq != u_sq:
+			diffs += 1
+			print("square's event byte (0xC04F): original %d, ours %d" % [o_sq, u_sq])
 	# The party: the original's character files beside its save (CHRDAT<letter><n>).
 	var letter := orig_path.get_file().get_basename().right(1)
 	var folder := orig_path.get_base_dir()
