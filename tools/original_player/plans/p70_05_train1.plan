@@ -1,0 +1,41 @@
+# Player 70, the first training (from p70h2's `sold`, 3:0 4,12, the inn; the loop: treasure -> train): GARRET F2,
+# ALWYN and TOMAS C2, NESSA MU2 (2,653 XP each); the fee 1000 gp (200 pp) from each trainee's own purse: GARRET's
+# platinum (2,120 after the sale) to the clerics and NESSA first. The halls (3:11): fighters 8,0 (from 8,1 N), clerics
+# 5,0 (from 6,0 W), magic-users 7,0 (from 6,0 E); NESSA learns Magic Missile. Then the inn (memorize).
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer 'WELL?'|TALK
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer DO YOU WANT TO TRAIN|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer CHOOSE A FUNCTION|seq:trainF:@GARRET,t,y,b
+answer CHOOSE A FUNCTION|seq:trainC:@ALWYN,t,y,@TOMAS,t,y,b
+answer CHOOSE A FUNCTION|seq:trainM:@NESSA,t,y,b
+tactics on
+advance GARRET,ALWYN,TOMAS
+learn MAGIC MISSILE
+picks NESSA SLEEP, SLEEP
+picks FAELAR SLEEP
+coins GARRET PLATINUM 60|ALWYN
+coins GARRET PLATINUM 60|TOMAS
+coins GARRET PLATINUM 150|NESSA
+alias 3:11
+walk 8,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step E
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint train1

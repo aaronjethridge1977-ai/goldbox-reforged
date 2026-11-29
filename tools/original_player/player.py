@@ -386,7 +386,7 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
                                     "KeyturnsStep", "BandsStep", "LightLoot", "NoShare", "AnswerFrom"):
                 g.next(p)
             p.goal += 1
-        if walk_i is not None and type(plan.goals[p.goal]).__name__ != "Walk":
+        if walk_i is not None and type(plan.goals[p.goal]).__name__ not in ("Walk", "Wander"):
             raise SystemExit("--after: plan line %d is not a walk" % walk_i)
     p.log("VERSIONS", GAME_VERSION, "|", DOSBOX_VERSION)
     speed = int(os.environ.get("OP_SPEED", "0"))
