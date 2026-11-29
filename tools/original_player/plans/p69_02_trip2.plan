@@ -1,5 +1,6 @@
 # Player 69, 2: Cadorna's Textile House, trip 2 (P60's: events 2 at 5,9, 4 at 3,9, 22 at 3,8, 5 at 2,8) (from xtown1, 3:0 the inn); as p69_01: out by Podol,
-# `prepare` at its door (1:18 11,15), a checkpoint after each event, home the land way (4:2 11,0 N).
+# `prepare` at its door (1:18 11,15), a checkpoint after each event, home the land way (4:2 11,0 N);
+# `homeif x2home` after each event: home when the party isn't healthy (p69b1: ISOLDE at 0 walked on to a wipe).
 area 3:0
 rules ../../plans/playthrough.plan
 default treasure take
@@ -87,18 +88,22 @@ cure
 walk 5,9 avoid 99
 cure
 checkpoint x2a healthy
+homeif x2home
 cure
 walk 3,9 avoid 99
 cure
 checkpoint x2b healthy
+homeif x2home
 cure
 walk 3,8 avoid 99
 cure
 checkpoint x2c healthy
+homeif x2home
 cure
 walk 2,8 avoid 99
 cure
 checkpoint x2d healthy
+checkpoint x2home healthy
 walk 11,0 avoid 3,6,7,8,12,13,14,15,16,17,18,19,20,21
 step N
 area 1:18
