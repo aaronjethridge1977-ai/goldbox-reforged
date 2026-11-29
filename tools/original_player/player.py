@@ -311,9 +311,12 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
             after, _, rest = after.partition("~w")
             walk_i = int(rest.split("f")[0])
         p.last_cp_name = after
-        if after not in names:
+        # Player 66 (p66d2): a fight checkpoint taken before the plan's first checkpoint is named "start~w..."
+        # (plans.py Walk): resume it from the plan's top, no checkpoint passed
+        top = after == "start" and walk_i is not None and "start" not in names
+        if after not in names and not top:
             raise SystemExit("no checkpoint %r in the plan" % after)
-        while not (isinstance(plan.goals[p.goal], plans.Checkpoint) and plan.goals[p.goal].name == after):
+        while not top and not (isinstance(plan.goals[p.goal], plans.Checkpoint) and plan.goals[p.goal].name == after):
             # Player 57 (p57b2: resumed from e07 with `tactics on` before it, the party fought on QUICK): the plan's
             # setting lines before the checkpoint (no keys: tactics, advance, focus, scrolls, uses, prep, keyturns,
             # bands, lightloot, noshare, answerfrom) are applied again, in order
@@ -323,9 +326,10 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
                 g.next(p)
             p.goal += 1
         # Player 17: the `sell` and `buy` visits before the checkpoint are done too (p17a3 sold again at the next shop)
-        p.sell_visit, p.buy_visit = getattr(plan.goals[p.goal], "shops", (0, 0))
-        p.buy_pending, p.buy_pages, p.buy_dir = None, 0, "n"
-        p.goal += 1
+        if not top:
+            p.sell_visit, p.buy_visit = getattr(plan.goals[p.goal], "shops", (0, 0))
+            p.buy_pending, p.buy_pages, p.buy_dir = None, 0, "n"
+            p.goal += 1
         while walk_i is not None and p.goal < walk_i:
             g = plan.goals[p.goal]     # the lines between the checkpoint and the walk: settings again, the rest done
             if type(g).__name__ in ("TacticsStep", "Advance", "Focus", "ScrollsStep", "UsesStep", "PrepStep",
