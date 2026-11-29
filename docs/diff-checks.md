@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 166: Curse's lab (DOSBox, the made save, the seed and the dice trace); ECL3.21's and 6.69's region level
+## Chat 166: the bank sweep (a one-choice menu's answer, the scratch cells, the rest period); Curse's lab; ECL3.21's and 6.69's region level
 
 - **Curse in main's lab** (Methods 10's first piece; tools/lab/README.md "Chat 166"): the lab's tools take the game as
   a setting (`GBR_GAME=curse`); Curse boots on :99 from main's own copy, a save is made to order (`mksave.py`: any
@@ -180,6 +180,24 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   brawl screen twice, another seed a different one) and the dice trace logs every draw with its caller in Curse's
   GAME.OVR. Pool characters import: a Pool save's character files in Curse's save folder are listed by ADD
   CHARACTER, POOL (check 23's party; ARN added and saved: the first imported record to compare against). Not yet: statediff (ours doesn't load Curse yet), Curse's fight state in the trace (Pool's DS addresses).
+- **The bank sweep: a one-choice menu's answer, the scratch cells and the rest period (game state, main path; fixed,
+  f8508a30).** A scratch statediff comparing the save's other banks too (0x4B00-0x4CFF, 0x6B00-0x6EFF, 0x9700-0x98FF;
+  Pool's save keeps all three, statediff only 0x4900-0x4AFF) over the 607 checks (lab `data/c166/bank/`, `tally.py`:
+  each cell against the check's start) found 30 cells, none in 0x4B00-0x4CFF. **(a)** The original's HMENU and VMENU
+  store the answer whatever the count (Talonius' Pool v1.3 EclHMenu, EclVMenu); ours skipped a one-choice menu (check
+  23: 5:4's PRESS BUTTON menu into 0x6E81, the original 0, ours the start's 13): ours now stores it (the sweep again,
+  `bank2/`: 0x6E81 21 -> 8 checks, 0x6E79 15 -> 2, 0x9800 6 -> 2; no other compare moved). **(b)** Entering an area
+  zeroes 0x6E79-0x6E82 as well as 0x4A00-0x4A1F (v1.3 EclInit; DOSBox: check 2's start, 0x6E7F 1 and 0x6E80 2, one
+  step from 2:20 into 6:25, whose scripts never write them: both 0, `bank/o2step`; a load keeps them, `o17load`);
+  ours kept them (the sweep with (a) and (b), `bank3/`: 0x6E7A-0x6E82 from 425 check-cells to 8, the encounter draws of
+  checks without `tpseed`). **(c)** The rest period and percent (0x6DD2, 0x6DD3) are zeroed on every block load, a loaded
+  game's too, and ENCAMP runs the on-rest without zeroing (v1.3 EclInit, EnterCamp); ours zeroed at ENCAMP, so an
+  on-rest path writing neither (6:28's, 7:17's, the wilderness sites') kept 0 where the original keeps the last camp's.
+  **Explained, no change:** 0x6DD2/0x6DD3/0x6DE1 in most checks (the original's side saves from the camp, whose
+  on-rest writes them; ours' F2 doesn't camp), 0x6E3E (ours reads the party's size live, its memory cell 0),
+  0x6DDE-0x6DE0 (main.gd's door tries, set again on a load), 0x6DC9 (the original clears the move lock as it refuses a
+  step and at every walking menu, ours before the next step; no script reads it: one line in known-differences),
+  the encounter cells of checks without `tpseed` (their own draws: check 17).
 - **ECL3.21's and ECL6.69's bands never use rows 7-12 (Curse, new area; no change: ours doesn't run Curse yet).** The
   region-level step code is dead (no square table holds 64-127 but 100) and NEW_ECL clears 4C00-4C1F (Talonius'
   Curse EclInit), so [4C07] is 0 there. Seen in DOSBox: [4C07] poked to 2 in a made save read 0 after the step into
