@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 164: the record's cached movement (FLEE); diffcheck from its folders; one headless fight timed
+## Chat 164: the record's recompute (cached movement, THAC0 and AC; a joining NPC's base skills); diffcheck from its folders; one headless fight timed
 
 - **The record's cached movement (game state, main path, uncommon; fixed, 49b64fd).** The original works a member's
   movement out only where it works the record out again (START.EXE 0x1924: VIEW, an item action, a fight's setup and
@@ -186,6 +186,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   check 275 (the fighters' hall's TRAIN: THRENDER GRONE, original 9, ours 3) and check 580 (the ogres' spoils taken:
   ARN, original 9, ours 3) differ; with the fix they match. Ours now keeps `cache_move` (set at refresh_load_word(),
   read from a loaded record, written to saves) and FLEE and [6C1B] read it.
+- **The rest of that recompute (game state, main path; fixed, d0b4b2e).** The full set with statediff's cached THAC0
+  and AC compare turned on for every check (a scratch run; normally only checks with a `cache` file) found two more.
+  **(a) A joining NPC's base skills:** the original's join recounts them from the levels (v1.3 AddCharToParty ->
+  RecalcBaseSkills: base THAC0, saves, spell slots); PRINCESS FATIMA's monster record (MON8CHA.DAX block 104) has base
+  THAC0 42, the original's save after her join 43 (cached 44; check 370), ours kept 42: one worse to hit while she's in
+  the party. Ours runs apply_class_tables() at ADD_NPC now. **(b) Every recompute writes the THAC0 and AC cache:** ours
+  unfroze it only at some sites; check 604 (the temple's APPRAISE left by Exit: v1.3 AppraiseMenu recounts after every
+  pick, Exit too) left THRENDER's 41 in ours, 39 (his Broad Sword -2) in the original. refresh_load_word() now
+  unfreezes it too (PARTY_STRENGTH reads it). With the fix the scratch run is 604/607; the three left are hand-poked
+  lab starts (180's levels, recounted by the original at load; 587 and 592's made records with 0 caches), not play.
+  370 and 604 now carry a `cache` file (statediff compares the cache there).
 - **diffcheck.sh from its folders** (Methods 10, 12:44): the set is every `data/<n>/SEALED` (all 607 sealed in one
   step), grouped by game, its run time printed; `--fast` = `core.txt` (66 checks: every screen and ECL block the
   checks reach, three times over, mkcore.py) + the checks `fastmap.txt` names for the touched files (by the screens and
