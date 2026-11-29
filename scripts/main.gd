@@ -3790,6 +3790,11 @@ func _start_event_fight() -> void:
 		await SafeWait.secs(self, 0.15)
 		_battle_keep = false
 		_battle_begins = false
+	# The fight's setup works out every record in its list, the members who are down too (Talonius' Pool v1.3
+	# InitCreatureCombatData: RecalcStats for each; main chat 165, check 69: DIRTEN, down before 5:6's fight, kept a made
+	# start's 0 load in ours, the original's 29399). Combat's own setup does it for the figures it places.
+	for m in _party:
+		(m as PartyMember).refresh_load_word()
 	_combat.open_event(_game_path, map, _pos.x, _pos.y, int(_facing), fighters, maxi(_vm_file, 1),
 		_vm.monsters, _vm.encounter_max, _vm.encounter_advances,
 		_vm.read_byte(EclVM.MORALE_BASE), _vm.read_byte(EclVM.AMBUSH), opponents, _vm.monster_teams, _vm.monster_morale)
