@@ -197,6 +197,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   unfreezes it too (PARTY_STRENGTH reads it). With the fix the scratch run is 604/607; the three left are hand-poked
   lab starts (180's levels, recounted by the original at load; 587 and 592's made records with 0 caches), not play.
   370 and 604 now carry a `cache` file (statediff compares the cache there).
+- **A raw sweep, then the load word (game state, main path; fixed, 690253d5).** A scratch statediff printing every
+  record byte that differs over the 607 checks (lab `data/c164/dcfold/rawsum.txt`, `rawclass.txt`: each offset classed
+  against the check's start: ours kept the start's byte, or the original kept it) showed 115 offsets, mostly pointers
+  (0xC8-0x107), the order slot 0xBF, and hand-poked starts the original recounts at load (thief skills 0x77-0x7E, base
+  THAC0, saves, slots, the cleric's book). **The cached load (+0x102, which the coin tests read) differed in 35
+  records**: (a) **a shot spent in a figure's last turn** (13 checks: DARKSTAR 48 after check 613's fight, the original
+  38, his coins; ELWEN's, PHINEAS', SWORDSMAN's arrows and darts): the original works the attacker's record out after
+  each attack (v1.3 CombatAttack: RecalcStats once the quantity drops), ours only at each turn's start: use_shot() now
+  refreshes; (b) **a new strength** (ENLARGE in camp, checks 174, 225, 226, 233, 234, 248: CEDRIC 550 in the original, a
+  made start's 0 in ours; v1.3 AdjustForNewStrength: RecalcStats): Strength.set_to() now recalculates and refreshes
+  (STRENGTH's new to-hit in the cache too: 193, 241). **Left for the next run:** 209, 210 (CEDRIC 550 / 0 after other
+  camp spells), 107, 114 (ARN 510 / 0 after the camp's VIEW of LIRA's arrows: ARN was never viewed), 69 (DIRTEN 29399 /
+  0 at 5:6): each a made start's 0 where the original works a record out and ours doesn't.
 - **diffcheck.sh from its folders** (Methods 10, 12:44): the set is every `data/<n>/SEALED` (all 607 sealed in one
   step), grouped by game, its run time printed; `--fast` = `core.txt` (66 checks: every screen and ECL block the
   checks reach, three times over, mkcore.py) + the checks `fastmap.txt` names for the touched files (by the screens and
