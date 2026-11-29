@@ -8,7 +8,7 @@ then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-marke
 
 ## 2026-11-29 13:07 · M1: the Slums (2:20) · **FAIL: 3 rows wait on the Lead** (Player 70)
 
-Save `p70o1/geared` (3:0 4,12, the inn; `p2start/p70o1_geared`); `marker.py M1 --record` (two check-ins: `p70n1/c4done`
+Save `p70o1/geared` (3:0 4,12, the inn; `p2start/p70o1_geared`; after it GARRET trained to F3, 33 HP: `p2start/p70p1_train3`, the resume point); `marker.py M1 --record` (two check-ins: `p70n1/c4done`
 13:00, FAIL with the grade's 14 loadout flags; fixed in town, `p70_10_gear.plan`; again at `geared`). SEARCH on in
 2:20 throughout (player.py). 33 runs, p70b1-p70o1, ~2h50m of play.
 - **Found (by flag):** the treasure room 0x4AD6, the stable's leather bag 0x4ACC, the hobgoblins then the valuables

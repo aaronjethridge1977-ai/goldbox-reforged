@@ -1370,6 +1370,7 @@ on`; Jeremy's method by the Lead's 11:26 and 11:28: the bands first, then the pi
 | events 9, 13 | `p70_08_m1c3.plan` | p70m1-m4 | 9 wiped once, won at m2; 13 won at m2 (lost to `allup` at the inn: fixed), m3 a stalemate, **won at m4** (home by the down rule) |
 | events 14, 15, the floorboard chest | `p70_09_m1c4.plan` | p70n1 | **all in one try** (`c4done`, 0x4ABB 24) |
 | the loadout | `p70_10_gear.plan` | p70o1 | the piles' gear shared out, darts, the coins pooled (`geared`) |
+| training 3 | `p70_11_train3.plan` | p70p1 | **GARRET F3** (33 HP; 4,298 XP over 4,001: missed at `geared`) (`train3`) |
 
 **M1 check-in (13:07): FAIL on three rows, all to the Lead:** the sack-of-grain row is the troll room (event 20); the
 potion man's text isn't seen (0x4A81 255 proves it); City Hall needs 0x4ABB 25, the 25th the trolls. Every pile else
@@ -1393,9 +1394,9 @@ walk, and rests in the Slums safe after); 0x4ABB counts every won fight (B69C) t
 potion is delivered. A pile's text that goes straight to the treasure screen isn't on any settled screen (TEXT misses
 it). Clerics' training at 3:11 5,0; the thieves' hall at 9,0 trains on the walk to 10,0.
 
-**The measure (Player 70, 10:01-13:07):** 41 runs: 12 reached their goal, 12 reloads as a tactic (3 down, the down
+**The measure (Player 70, 10:01-13:15):** 42 runs: 13 reached their goal, 12 reloads as a tactic (3 down, the down
 rule, `allup`), 6 wipes, 1 stalemate, 10 plan or tool faults; 0 deaths in wins. XP 0 -> 4,298 (GARRET), 1,908 (DURGIN),
-4,298 (ALWYN), 4,365 (TOMAS), 1,921 (FAELAR), 4,230 (NESSA). **Resume:** `p2start/p70o1_geared` (3:0 4,12, the inn).
+4,298 (ALWYN), 4,365 (TOMAS), 1,921 (FAELAR), 4,230 (NESSA). **Resume:** `p2start/p70p1_train3` (3:0 4,12, the inn; GARRET F3).
 
 ## Player 69 (2026-11-29): Cadorna's Textile House (all but the box room); MIRA MU3; Grishnak won; the box room stuck
 
