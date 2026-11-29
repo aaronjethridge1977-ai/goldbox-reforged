@@ -191,7 +191,28 @@ class Walk:
                 hg.nocast = getattr(self, "nocast", False)
                 p.plan.goals.insert(p.goal, hg)
                 p.goal_key = p.g.nkeys      # the stall guard counts from the heal's start (p14b1: TAKE + heal > 300)
+                self._cpdue = getattr(self, "fightcheck", False)
                 return False, None, ""
+            if getattr(self, "fightcheck", False):
+                # before its checkpoint the spent spells are memorized again (Player 64's b2-b6: Sleeps left spent)
+                p.note("walk", "fight %d won: prepare, then the fight's checkpoint (fightcheck)" % p.fights)
+                hg = Heal(force=True, prep=True)
+                hg.nocast = getattr(self, "nocast", False)
+                p.plan.goals.insert(p.goal, hg)
+                p.goal_key = p.g.nkeys
+                self._cpdue = True
+                return False, None, ""
+        if getattr(self, "_cpdue", False) and (x, y) != (self.x, self.y):
+            # Player 65 (the Lead's 21:08 answer to Player 64: the Slums' long walks, 9 band fights and no
+            # checkpoint): `fightcheck on`: after a won fight on the walk (and its heal), a checkpoint named
+            # <last checkpoint>~w<the walk's plan line>f<fight>; `--after=` that name resumes this walk from there
+            self._cpdue = False
+            name = "%s~w%df%d" % (getattr(p, "last_cp_name", "start"), getattr(self, "plan_i", 0), p.fights)
+            cp = Checkpoint(name)
+            cp.plan_i = None
+            p.plan.goals.insert(p.goal, cp)
+            p.goal_key = p.g.nkeys
+            return False, None, ""
         if self.avoid is not None:      # Player 13: the bot's tour (main.gd _find_path): only these are walked round
             avoid = set(self.avoid) - {R.event(x, y), R.event(self.x, self.y)}
         else:
@@ -2782,6 +2803,7 @@ def load(path):
             pl.goals.append(Walk(x, y, pl.area, through, avoid))
             pl.goals[-1].aliases = pl.aliases
             pl.goals[-1].geo = getattr(pl, "geo", None)
+            pl.goals[-1].fightcheck = getattr(pl, "fightcheck", False)
             pl.goals[-1].norest = getattr(pl, "norest", False)
             pl.goals[-1].bumps = getattr(pl, "bumps", 3)
             pl.goals[-1].look = getattr(pl, "look", False)
@@ -2842,6 +2864,8 @@ def load(path):
             pl.norest = rest.strip() != "off"
         elif cmd == "nocast":
             pl.nocast = rest.strip() != "off"
+        elif cmd == "fightcheck":     # Player 65: a checkpoint after every won fight on the walks that follow
+            pl.fightcheck = rest.strip() != "off"
         elif cmd == "templecure":
             pl.temple_cures.append(rest.strip().upper())
         elif cmd == "prepare":
@@ -2950,4 +2974,6 @@ def load(path):
                 pl.answers.append((words.strip(), choice.strip(), os.path.basename(mr)))
     for g in pl.goals[mark:]:
         g.nocast = getattr(pl, "nocast", False)
+    for i, g in enumerate(pl.goals):     # Player 65: each goal's place in the plan as written (fightcheck's resume)
+        g.plan_i = i
     return pl

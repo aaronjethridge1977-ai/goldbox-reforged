@@ -117,6 +117,8 @@ class Player:
             self.last_cp_dir = d       # Player 48: the door review's ledger
         except Exception as e:
             self.log("NOTE ledger not written: %s" % e)
+        if "~w" not in cp.name:
+            self.last_cp_name = cp.name     # Player 65: fightcheck's names count from the plan's checkpoints
         self.saving = None
         if plans.RELOAD_RULE:
             self.rule_base = plans.rule_state(self)    # Player 32: the reload rule counts from the last checkpoint
@@ -296,6 +298,11 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
     if after:      # resumed by the watchdog from a checkpoint: its goals and the ones before it are done
         import plans
         names = [g.name for g in plan.goals if isinstance(g, plans.Checkpoint)]
+        walk_i = None
+        if "~w" in after:      # Player 65: a fightcheck checkpoint: resume at its walk (the plan line w<n>)
+            after, _, rest = after.partition("~w")
+            walk_i = int(rest.split("f")[0])
+        p.last_cp_name = after
         if after not in names:
             raise SystemExit("no checkpoint %r in the plan" % after)
         while not (isinstance(plan.goals[p.goal], plans.Checkpoint) and plan.goals[p.goal].name == after):
@@ -311,6 +318,14 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
         p.sell_visit, p.buy_visit = getattr(plan.goals[p.goal], "shops", (0, 0))
         p.buy_pending, p.buy_pages, p.buy_dir = None, 0, "n"
         p.goal += 1
+        while walk_i is not None and p.goal < walk_i:
+            g = plan.goals[p.goal]     # the lines between the checkpoint and the walk: settings again, the rest done
+            if type(g).__name__ in ("TacticsStep", "Advance", "Focus", "ScrollsStep", "UsesStep", "PrepStep",
+                                    "KeyturnsStep", "BandsStep", "LightLoot", "NoShare", "AnswerFrom"):
+                g.next(p)
+            p.goal += 1
+        if walk_i is not None and type(plan.goals[p.goal]).__name__ != "Walk":
+            raise SystemExit("--after: plan line %d is not a walk" % walk_i)
     p.log("VERSIONS", GAME_VERSION, "|", DOSBOX_VERSION)
     speed = int(os.environ.get("OP_SPEED", "0"))
     p.log("SPEED was %d, set %d (the game's own speed setting, DS:0x49E2 x 225 ms per message; no dice)" % (
