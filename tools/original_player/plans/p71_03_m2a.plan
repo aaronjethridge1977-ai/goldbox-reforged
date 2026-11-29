@@ -3,6 +3,12 @@
 # the Slums crossed (its bands spent, 0x4A80 15; the troll room, event 20, walked round), the well's top events from the
 # entry with a rest after each (the top's bands run out after ~10: 0x4A22, Player 68), the rug's compartment at 7,14
 # (SEARCH on: automatic in 8:29; LOOK there as p65). The down rule: `tripend wellhome` (the leg home from the top).
+# Jeremy's band rule (poolrad.md, 17:26): a cheap band that avoids the party is let go, one met face to face fled
+# (movement 9 against their 6)
+# (WAIT; p71c1, c3: the entry's avoiding lizard men and kobolds fought by the default COMBAT downed DURGIN twice and the down rule sent the party home).
+answer BEING AVOIDED BY SOME|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
 answer ROUSTED BY THE CITY WATCH|GO
 answer BASH PICK EXIT|BASH
 answer LOCKED. BASH PICK KNOCK EXIT|BASH
@@ -48,27 +54,10 @@ area 2:20
 walk 0,4 avoid 3,19,20
 step W
 area 8:29
-norest off
 alias 8:32
-walk 7,6 avoid 99
-heal
-walk 7,7 avoid 99
-heal
-walk 6,7 avoid 99
-heal
-walk 8,7 avoid 99
-heal
-walk 7,8 avoid 99
-heal
-walk 6,4 avoid 99
-heal
-walk 5,5 avoid 99
-heal
-walk 5,4 avoid 99
-heal
-walk 0,1 avoid 99
-heal
-checkpoint well1 healthy
+# (p71c4: the prepare rests after each won fight at the entry, 14,4, drew 9 bands in a row, then 3 down: cures only in
+# the well, as Player 66-67 learnt for the catacombs; the top's other events (p65's 7,6 ... 0,1) aren't M2's piles:
+# left, Jeremy's loop, treasure first)
 # (Player 35, p35j1: rests at 7,13 drew lizard men five times: cures only at the bottom)
 walk 7,13 avoid 99
 cure
@@ -77,7 +66,6 @@ keys rug l
 cure
 checkpoint rug
 checkpoint wellhome
-norest
 walk 15,4 avoid 99
 step E
 area 2:20
