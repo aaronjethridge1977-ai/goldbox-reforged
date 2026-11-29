@@ -169,7 +169,7 @@ Hap, Yulash, Zhentil Keep); Myth Drannor (Tyranthraxus) opens only when the othe
 parts gives one artifact (the Helm of Dragons, the Gauntlet of Moander, the Amulet of Lathander); all three are needed
 against Tyranthraxus. Players don't all go to Hap first. *players* ([CRPG Addict](https://crpgaddict.blogspot.com/2013/01/curse-of-azure-bonds-four-down-one-to-go.html))
 
-**Levels:** none in the books (a Pool party arrives at about 6-8, new characters at 5; section 1). Levels per stretch
+**The Player's route for party A is section 2a** (Gold Box Guide 15, 2026-11-28). **Levels:** none in the books (a Pool party arrives at about 6-8, new characters at 5; section 1). Levels per stretch
 come from players and our own runs: **unconfirmed**.
 
 | # | Stretch | Areas (Cluebook pages) | Rest | Ends with |
@@ -236,6 +236,116 @@ Stone is the card's place to patrol for XP (Card p.2).
     and thins Tyranthraxus' forces first (pp.29-32).
 12. **The temple:** no rest and no way out: arrive rested, with wands and potions kept back (pp.33-34). *players*
     ([GameBanshee](https://www.gamebanshee.com/curseoftheazurebonds/walkthrough/introduction.php))
+
+## 2a. The Player's route (party A)
+
+Written by Gold Box Guide 15 (2026-11-28) for the Player, from sections 1-5, the Inbox's *code* lines,
+series-party.md sections 1 and 3, and Jeremy's tiered Pool route (poolrad.md section 2) as the pattern. **Play it in
+this order, a part at a time, and nothing out of order** (Jeremy, 12:44 rule 3). Nothing in Curse has been seen in play:
+every level below is **open** until the Player's run fills it in. Party A carries into Curse from Pool (Methods 10,
+13:02): imported into the original Curse when it finishes Pool, or as it stands if our Curse is ready first.
+
+**Party A** (the Player's README, run p57c1; *seen*): VOSS human fighter LG (STR 18/79 INT 18 WIS 14 DEX 17 CON 14
+CHA 17); GRUM dwarf fighter/thief NG (STR 18/69 INT 14 WIS 16 DEX 13 CON 14 CHA 16); MAREN human cleric LG, female
+(WIS 16); OSRIC human cleric NG (WIS 17); SYLVAR elf fighter/magic-user CG (STR 18/15 INT 15); TAVIN human magic-user
+NG, female (INT 16). The CURATE (Pool's hired NPC) is Pool's and doesn't import.
+
+**What this party has going for it in Curse** (from section 1; *book* unless marked)
+- **Two women (MAREN, TAVIN):** either can join the Swanmays at Hap (Silk's offer), which helps at Yulash and the Pit.
+- **All good alignments:** Yulash's commander judges alignment and class (no evil members; GRUM's thief side counts a little against: paladins over thieves).
+- **The demi-humans' caps** (section 1's table): GRUM fighter 9 (STR 18+), thief 12; SYLVAR fighter 7 (STR 18+),
+  magic-user 9 (INT 15: the 16-or-less band). Both hit a cap in Curse; SYLVAR's magic-user 9 gets one 5th-level spell by
+  the tabletop table (check the game's). An elf can't be raised (Manual pp.4, 9): keep
+  SYLVAR out of front-rank deaths.
+- **The 10% XP bonus** (*code*, Inbox, prime requisite 16+, single-class only): VOSS (STR 18), OSRIC (WIS 17), MAREN
+  (WIS 16) and TAVIN (INT 16) get it; GRUM and SYLVAR (multi-class) don't.
+
+### The import
+
+*code* (the Inbox's import lines, main chats 128, 159, 160; not yet run in DOSBox) + *book* (Manual pp.5, 8)
+- **Kept:** the name; abilities, clamped to the race's limits by sex; THAC0; race, class, levels, age, alignment, sex;
+  maximum and current HP; the spell book (a magic-user re-memorizes from it); saving throws; experience; the racial
+  effects only (a dwarf's and gnome's to-hit bonus, the CON save bonus, an elf's Sleep and Charm resistance).
+- **Lost:** every item; memorized spells; every spell effect (Bless, Prayer, poison); the dwarf's poison-save effect
+  (0x5A) is among those dropped: **check GRUM's sheet** for his save against poison. **Money:** coins aren't copied;
+  each member starts with 300 platinum (*book*).
+- **Before importing:** remove (not drop) each member from the Pool party, run `COPYCURS`, then Add character to
+  party, from POOL (section 1). Party A's abilities all fall inside Curse's ranges by race (section 1's list), so the
+  clamp changes nothing for it.
+- **The Strength byte** (*code*, main chat 128; *players*, the original's bug): the three 18/xx males (VOSS, GRUM,
+  SYLVAR) are the case the bug names. **The Player's test:** after the import, and again when an Enlarge wears off,
+  check their Strength on the sheet; if it shows the bug, re-add them from CURSE (the players' fix) and note it.
+- **Open:** whether Pool's experience past its halls' caps all carries (series-party.md section 5, line 4); how a
+  capped multi-class's XP splits in Curse (line 2).
+
+### The fighter's paladin question (the Player's test)
+
+- **The code's rule** (Inbox, HUMAN CHANGE CLASS, *code*, main chat 126): humans only; every ability the old class
+  needs at 15+, every ability the new class needs at 17+. A paladin needs STR, INT, WIS, CON and CHA all 17+ and lawful
+  good. The minimums are START.EXE's table at DS:0x4174, read by main chat 126; nobody has seen the menu yet.
+- **VOSS by that rule does not qualify:** WIS 14 and CON 14 (STR 18/79, INT 18, CHA 17 and LG pass). Pool's Manual of
+  Bodily Health gives CON +1 at most (15); nothing in our files raises Wisdom.
+- **The test, at Tilverton's hall (stretch 1), before training:** open HUMAN CHANGE CLASS for VOSS, record the classes
+  offered, and **choose nothing** (EXIT). Expected by the code: paladin and ranger absent (ranger needs STR, INT, WIS and
+  CON 17+); magic-user offered (INT 18; STR 18 as the old class's); thief not (thieves can't be lawful good). If PALADIN
+  is offered, the code line is wrong: stop and ask the Lead.
+- **When a change would go** (series-party.md section 3): not at the start (the new class starts at level 1 and
+  Tilverton's hall closes at the coach), not inside a bond dungeon; after Hap, at a hall, with side dungeons for XP.
+  For party A no change is on the route: VOSS stays a fighter. A fresh Curse paladin (series-party.md's fallback) would
+  replace a member: Jeremy's call, not this route's.
+
+### The order
+
+**Tilverton, then Hap, Yulash, Zhentil Keep, then Myth Drannor** (the cluebook's order for the middle three). Why
+this order for party A:
+1. **Hap first:** the Swanmay (MAREN or TAVIN) is won there and counts at Yulash (the commander's judgement) and in the
+   Pit (Alias); Hap's tower gives the Ring of Wizardry (TAVIN) and a Wand of Fireballs; finishing a middle bond opens
+   the towns' Search Area dungeons for XP between halls (section 2; series-party.md section 3).
+2. **Yulash second:** the Wand of Defoliation the Pit needs is in Yulash itself (6); the commander's goodwill gives the
+   barracks to rest in.
+3. **Zhentil Keep last of the three:** the city closes for good after the Beholder's caves (section 4), and the
+   Zhentrim bond decides the roads: while it holds, Zhentil patrols let the party pass; once it's gone they attack
+   (section 4). Doing it last keeps the roads easy longest. Its magic shop (darts, arrows, wands, potions) is dear but
+   the cluebook's buy before the Shrine.
+4. **Myth Drannor:** opens only when the other four are done. **Dagger Falls (the Beholder Corps) is not on the
+   route:** the game's deadliest fight, not needed to win; it closes after Tyranthraxus (Cluebook p.34). Ask Jeremy
+   before adding it.
+
+### Readiness by part
+
+Levels are **open** throughout (none in the books; section 2). Spell levels are the books'; the caster level for each
+spell level is the tabletop table's (cleric 4th at 7, 5th at 9; magic-user 4th at 7, 5th at 9), **to check against the
+game's table**. **Curse trains one level a visit** (series-party.md section 3, *players*; Pool's code keeps the XP one
+short of the level after next, Silver Blades' Journal p.5 says the same: Curse's code **open**), so XP for several
+levels is lost in a bond dungeon with no hall: **train before each part's dungeon, every time a hall is open**.
+
+| Part | Stretches (section 2) | Enter with | Rest | The danger (section 3) |
+|---|---|---|---|---|
+| 1. Tilverton | 1 | import; train everyone the XP allows (the casters capped at 6 in Pool carry XP past it); memorize at the inn; the armour shop first; the sage last (half the money) | the inn, free, until the coach | the royal guards after the coach never stop: win the first wave, then the alley |
+| 2. The guild and the sewers | 2 | Knock memorized (TAVIN) for the treasure room (the Dust, the +1 Dex ioun stone: GRUM's DEX 13 or SYLVAR's 14); Fireball and Stinking Cloud for the otyughs and trolls; train at the sewers' hidden hall before the hideout | the guildmaster, then the treasure room; cleared lairs; the hidden chambers | otyughs (three attacks: Prayer, hold the doorway); trolls (burn them; a member on a fallen troll's square stops its rising, *code*) |
+| 3. The Fire Knives' hideout | 3 | rested, FIX, Bless, Enlarge, Haste before room 15 | only the hidden passage | the last room (15). The armoury's Flame Tongue (VOSS, trolls), Frost Brand, elfin chain (GRUM keeps his skills), Necklace of Missiles (a cleric); **don't ready the armoury's bracers (cursed)** |
+| 4. Hap and the caves | 4-5 | Neutralize Poison and fire resistance memorized; the drow patrols beaten by day before the barn; SYLVAR with Minor Globe (MU4) for the drow casters | Hap's inn or temple; the caves a few hours at a time | the drow clerics and mages (50% magic resistance: SYLVAR in with the Globe and a sword, the rest out of sight); the salamanders (the doorway, Frost Brand); Crimdrac only if the party resists (spread out; Magic Missile) |
+| 5. The Wizard's Tower | 6 | the Dragon Slayer and the breath scroll on VOSS; Neutralize Poison; Ice Storm (MU4) for Dracandros | the roof and courtyard; anywhere after 4 patrols | parley NICE or MEEK on the roof, never fight the 14 dragons; Burly; the wyverns' poison; Dracandros (Globe, Fire Shield: mind it before GRUM backstabs) |
+| 6. Yulash and the Pit | 7-8 | the Wand of Defoliation from the shambling mounds at Yulash 6; Fireball, Hold Monster (MU5), Slay Living (C5) if the levels allow; the Swanmay along | the barracks, with the commander's goodwill; in the Pit, only cleared rooms | **shambling mounds: immune to most spells but Magic Missile, made bigger by lightning (not the Wand of Lightning)**, half damage from weapons; giant slugs; Mogion and the bits of Moander |
+| 7. Zhentil Keep, the Shrine, the Beholder | 9-10 | buy at the magic shop (darts for VOSS's DEX 17, arrows, wands, potions); Haste and Enlarge ready for Dexam; GRUM placed to backstab | the inn only; the Shrine's cell (6) | **Bane's priests Hold the party** (hit them first); **Dexam is immune to spells** (Haste and Enlarge before, the fighters swarm, a backstab; if caught unready, out of his sight); the manticores |
+| 8. Myth Drannor and the temple | 11-12 | the three artifacts; the queen's treasure (bury the dead, don't loot); Princess Daemir's blessing; the head rakshasa won by HAUGHTY; arrive rested, wands and potions kept back | nowhere until 10 encounters or patrols; **none in the temple, no way out** | **the rakshasas are immune to the party's spells** (rush one or two with fighters; the Blessed Bolts kill one outright); thri-kreen paralysis; the high priest's Holds and Slay Living; Tyranthraxus' rebounding bolt (spread out, off the walls) |
+
+**Rest and train rules** (*book*, sections 2 and 4, unless marked)
+- FIX in camp heals with every cure and re-memorizes (section "What changed").
+- Train at every hall the party passes, one level a visit (above); don't change class anywhere but at a hall between
+  parts (series-party.md section 3).
+- Haste ages each member a year (Card p.2): keep it for the fights section 3 names.
+- **Check every member's levels after a drain before saving** (Pool's rule, poolrad.md section 2); Curse's drainers
+  aren't mapped yet (section 5's full map is a board request).
+
+**Open (don't guess)**
+- Levels per part; the XP each part gives; where each overland hall is after Tilverton (section 4: "most overland
+  cities have a hall").
+- What 300 platinum buys in gold pieces (training is 1000 gp a level); whether it covers one level for each member at
+  Tilverton.
+- Whether Pool's XP past its caps carries (series-party.md section 5, line 4); a capped multi-class's split in Curse
+  (line 2); Curse's training rule (one level a visit) in its own code.
+- The magic-gear map from Curse's data (section 5; board request).
 
 ## 3. Hard fights
 
