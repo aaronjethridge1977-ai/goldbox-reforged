@@ -164,6 +164,23 @@ def walls(mem):
     return {(i % 50, i // 50) for i, g in enumerate(grid) if table[4 * g] != 1}
 
 
+# Player 63: the combat map's cloud terrains (Talonius' C_TERR: 30 Stinking Cloud, 66 Cloudkill; 31 a corpse). A cloud
+# lasts its caster's level in rounds (Magic.LayCloud: caster-level minutes, a round a minute) and is laid in the map's
+# cells while it lasts; the tool's own list of cast clouds (self.clouds) never ended (p63a2, a3, a5: the contact troll
+# fell inside TAVIN's cloud and nobody could ever walk onto it; it rose)
+CLOUD_IDS = (30, 66)
+
+
+def live_clouds(mem):
+    """Player 63: the cells holding a cloud now (the map's terrain ids 30, 66), or None if unreadable."""
+    try:
+        mo, ms = struct.unpack("<HH", mem.ds(0x6716, 4))
+        grid = mem.far(ms, mo + 7, 50 * 25)
+    except Exception:
+        return None
+    return {(i % 50, i // 50) for i, g in enumerate(grid) if g in CLOUD_IDS}
+
+
 def _is_mage(f):
     w = f["name"].upper().split()
     return any(m in w for m in MAGES) or any(m in f["name"].upper() for m in ("MAGIC", "MAGE"))
@@ -549,7 +566,7 @@ class Tactics:
         for u in USES:
             if id(u) in skip:
                 continue
-            if u["done"] or u["member"] != member:
+            if u["done"] or u["member"] != member or u.get("wait_round") == self.round:
                 continue
             if u.get("hurt") and (me is None or me["hp"] > u["hurt"]):
                 continue           # `hurt=<hp>`: only once the member is down to that
@@ -627,19 +644,29 @@ class Tactics:
             # below-right (seen, Combat Chat 34), not a 3x3 around it: with a troll beside a member the 3x3 never
             # found a free aim (p38-p39: kobold bunches only)
             best = []
+            self.cloud_cell = {}
             for f in foes:
-                area = {(f["x"] + dx, f["y"] + dy) for dx in (0, 1) for dy in (0, 1)}
-                if any(_up(a) and area & set(cells(a)) for a in party) or (me and _dist(me, f) > 6):
+                if me and _dist(me, f) > 6:
                     continue
-                if area & getattr(self, "clouds", set()):
-                    continue           # Player 48 (the guards' rules): no two clouds overlapping
-                inside = [g for g in foes if area & set(cells(g)) and not helpless(g)]
-                k = len(inside)
-                kf = sum(1 for g in inside if _focus(g))
-                # Player 48 (the guards' rules): the foes touching our members first
-                kt = sum(1 for g in inside if any(_up(a) and _dist(a, g) <= 1 for a in party))
-                if k >= 2 or kf:
-                    best.append((-kf, -kt, -k, f["n"]))
+                # Player 63 (p63d1: OSRIC on the contact troll's lower cell, so its corner's 2x2 was never clear): every
+                # cell of the figure is tried as the aim (the cursor must stand on a figure to TARGET), its best kept
+                fb = None
+                for c in cells(f):
+                    area = {(c[0] + dx, c[1] + dy) for dx in (0, 1) for dy in (0, 1)}
+                    if any(_up(a) and area & set(cells(a)) for a in party):
+                        continue
+                    if area & getattr(self, "clouds", set()):
+                        continue           # Player 48 (the guards' rules): no two clouds overlapping
+                    inside = [g for g in foes if area & set(cells(g)) and not helpless(g)]
+                    k = len(inside)
+                    kf = sum(1 for g in inside if _focus(g))
+                    # Player 48 (the guards' rules): the foes touching our members first
+                    kt = sum(1 for g in inside if any(_up(a) and _dist(a, g) <= 1 for a in party))
+                    if (k >= 2 or kf) and (fb is None or (-kf, -kt, -k) < fb[:3]):
+                        fb = (-kf, -kt, -k, c)
+                if fb is not None:
+                    self.cloud_cell[f["n"]] = fb[3]
+                    best.append(fb[:3] + (f["n"],))
             return [b[-1] for b in sorted(best)]
         if spell == "SLOW":            # Player 33 (spell sheet): no save; the strongest not slowed yet, so its
             # reach (the caster's level in figures nearest the aim point) takes the big hitters
@@ -724,6 +751,15 @@ class Tactics:
             return "y", "tactics: ABORT SPELL? YES (no target in reach)"
         if self.use and b.split()[:1] == ["READY"] and "USE" in b.split():
             return self._use_items(st, p)
+        if self.use and b.split()[:1] == ["READY"] and "USE" not in b.split() and "EXIT" in b.split():
+            # Player 63 (p63c2: VOSS in a Stinking Cloud, effect 30: his items page had no USE and the tool stalled):
+            # no item can be used this turn: EXIT; the `uses` line waits for a later round
+            u = self.use.get("item") if isinstance(self.use.get("item"), dict) else None
+            if u is not None:
+                u["wait_round"] = self.round
+            self.log("TACTICS %s's items page has no USE: EXIT" % self.use.get("member"))
+            self.use = None
+            return "e", "tactics: no USE on the items page: EXIT"
         if b.startswith("CHOOSE SPELL:") and self.use and not self.order:
             # (the scroll's page after _spell_list found no such spell on it: EXIT back to the items)
             return "e", "tactics: not on this scroll: EXIT"
@@ -806,6 +842,11 @@ class Tactics:
         self.shot = None
         self.blow = None
         self.scroll_aim = None
+        lc = live_clouds(p.g.mem)
+        if lc is not None:
+            if lc != self.clouds:
+                self.log("TACTICS clouds (the map): %s" % (sorted(lc) or "none"))
+            self.clouds = lc         # Player 63: the clouds standing now, not every cloud cast this fight
         try:
             figs, party, foes = self._sides(p)
             self.log("TACTICS state at %s's menu: party %d up %d HP; enemies %d up %d HP (%s)" % (
@@ -1143,7 +1184,12 @@ class Tactics:
             self.idle[member] = self.idle.get(member, 0) + 1
             self.reach[member] = "done"
             # (p31b2: DORN went QUICK in round 1 with the ettins 7 squares off, and QUICK stays for the fight)
-            if self.idle[member] <= 8 and "DONE" in items:
+            # Player 63 (p63d3: VOSS and GRUM on two fallen trolls' squares went QUICK after 9 idle turns, the
+            # computer walked VOSS off, and the party was destroyed 10 s later with 4 up): a member holding a fallen
+            # figure's square, or any member while a fallen focus figure lies on the field, guards instead of QUICK
+            hold = member in getattr(self, "holding", set()) or (FOCUS and HOLDDOWN and _fallen_focus(
+                self._sides(p)[0], self.party_n))
+            if (self.idle[member] <= 8 or hold) and "DONE" in items:
                 # DONE opens GUARD DELAY QUIT SPEED EXIT (seen, p31b1): GUARD, the figure strikes the first enemy
                 # that steps next to it
                 self.guard = member
@@ -1436,12 +1482,25 @@ class Tactics:
         # Now the distance is to the goal's nearest cell (its footprint), no step goes back onto a cell this MOVE has
         # stood on, and two sideways steps at most: then the fighter stands.
         gcells = cells(goal) if "fp" in goal else [(goal["x"], goal["y"])]
+        if mv.get("square") and mv.get("cells"):
+            gcells = list(mv["cells"])    # Player 63: onto a fallen figure: any of its cells ends the walk
         dist = lambda q: min(max(abs(q[0] - c[0]), abs(q[1] - c[1])) for c in gcells)
         seen = mv.setdefault("visited", set())
         seen.add(pos)
         # Player 42 (Guide 9): no step into the field's walls (p41g1: DORN's keys into 27-28,10 were refused, the log
         # named him on a wall cell, and the turn was lost)
-        taken = taken | walls(p.g.mem) | getattr(self, "clouds", set())
+        # Player 63 (p63a2, a3, a5: OSRIC next to a fallen troll's corner 27,11 for 3-6 turns, "can't step nearer",
+        # and the troll rose): the cause was the never-ending cloud list (live_clouds); p63d1's log read the corpse's
+        # cells as no wall. Kept as a guard: a walk onto a fallen figure may step onto its cells (any one ends it)
+        wl = walls(p.g.mem)
+        if mv.get("square"):
+            fc = set(mv.get("cells") or [mv["square"]])
+            if not mv.get("wlogged"):
+                mv["wlogged"] = True
+                self.log("TACTICS   fallen figure %d's cells %s; read as walls: %s; clouds: %s" % (
+                    mv["goal"], sorted(fc), sorted(fc & wl), sorted(fc & getattr(self, "clouds", set()))))
+            wl = wl - fc
+        taken = taken | wl | getattr(self, "clouds", set())
         here = dist(pos)
         best = None
         for k, dx, dy in DIRS:
@@ -1465,6 +1524,15 @@ class Tactics:
             return self._move_step(st, p)
         if best is None or best[0] > here:
             self.log("TACTICS %s can't step nearer figure %d at %d,%d" % (mv["member"], goal["n"], pos[0], pos[1]))
+            if mv.get("square"):      # Player 63: why each step was refused (a hold-down walk)
+                why = []
+                for k, dx, dy in DIRS:
+                    q = (pos[0] + dx, pos[1] + dy)
+                    r = ("figure" if q in taken - wl - getattr(self, "clouds", set()) else "wall" if q in wl else
+                         "cloud" if q in getattr(self, "clouds", set()) else "blocked" if (pos, k) in mv["blocked"]
+                         else "seen" if q in seen else "d%d" % dist(q))
+                    why.append("%s %d,%d %s" % (k, q[0], q[1], r))
+                self.log("TACTICS   steps: %s (goal cells %s)" % ("; ".join(why), gcells))
             self.move = None
             return "enter", "tactics: move: no step nearer: Enter"
         mv["last"] = (pos, best[1])
@@ -2105,6 +2173,12 @@ class Tactics:
         t = byn[sc["mgoal"]]
         cx, cy = sc["cursor"]
         aim = min(cells(t), key=lambda c: max(abs(c[0] - cx), abs(c[1] - cy)))
+        if spell == "STINKING CLOUD":
+            # Player 63 (p62b1-p63c2, all 12 troll tries: the cloud was aimed at troll 10's lower cell 27,12, nearest
+            # the caster, and its 2x2 (the aim, E, SE, S: Talonius' CloudCell; the map's terrain 30 read at 27-28,
+            # 12-13 in p63c2) gassed VOSS at 27,13 and GRUM at 28,13): aim at the cell the target test checked, the
+            # figure's corner
+            aim = getattr(self, "cloud_cell", {}).get(t["n"], (t["x"], t["y"]))
         dx, dy = (aim[0] > cx) - (aim[0] < cx), (aim[1] > cy) - (aim[1] < cy)
         if (dx, dy) != (0, 0):
             if sc["steps"] - sc["scan0"] > 120:
@@ -2181,7 +2255,8 @@ class Tactics:
             try:
                 t = {f["n"]: f for f in figures(self._mem)}.get(target)
                 if t:
-                    self.clouds |= {(t["x"] + dx, t["y"] + dy) for dx in (0, 1) for dy in (0, 1)}
+                    cx0, cy0 = getattr(self, "cloud_cell", {}).get(target, (t["x"], t["y"]))
+                    self.clouds |= {(cx0 + dx, cy0 + dy) for dx in (0, 1) for dy in (0, 1)}
             except Exception:
                 pass
         if spell == "SLOW":
