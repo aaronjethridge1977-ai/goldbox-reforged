@@ -1,0 +1,62 @@
+# Player 66, after event 9 (p66n1's `town12`, 3:0 4,12, the inn): the loadout review and the sale before ISOLDE's C3
+# (3127 XP; ~130 gp in the party, 1000 to train). CORVIN readies a Broad Sword +1 for his Long Sword; ISOLDE the Flail
+# +1 for her mace (the Chain Mail +1 stays with the WARRIOR: p66o1's TRADE from the hired NPC did nothing and her
+# banded was sold: discarded); sold: the two spare Broad Swords +1 (BROK, BERIC: 1000 gp each, in platinum), the Long
+# Sword, ISOLDE's mace; BROK's 200 pp to ISOLDE; ISOLDE trained (C3) at the clerics' hall; the inn.
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer DO YOU WANT TO CLIMB DOWN|NO
+tactics on
+picks MIRA SLEEP, SLEEP
+picks ELANDOR SLEEP
+advance CORVIN,ISOLDE,BERIC
+fightcheck on
+ready ELANDOR -LONG SWORD, +SHORT BOW, +14 ARROWS
+ready WARRIOR -SILVER BATTLE AXE, -SHIELD, +LONG BOW, +20 ARROWS
+ready CORVIN -LONG SWORD, +BROAD SWORD
+trade CORVIN FLAIL|ISOLDE
+ready ISOLDE -MACE, +FLAIL
+sellitems CORVIN LONG SWORD
+sellitems BROK BROAD SWORD
+sellitems BERIC BROAD SWORD
+sellitems ISOLDE MACE
+sell gems gear
+buy
+innwait
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+coins BROK PLATINUM 200|ISOLDE
+answer CHOOSE A FUNCTION|seq:trainA:@ISOLDE,t,y,b
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint town13

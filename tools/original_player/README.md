@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 66 (2026-11-29): the Slums' events 12, 14 and 9 won, 19 done; four trained; the Library barred; Norris stuck
+
+The Lead's 23:08 answer to Player 65 ((a): leave Norris, the Library's jar and book, the Slums' events 12 and 9, train,
+then Norris). Lab `p66/` (`reload.txt` every try, `grade.log` every grade, write-off, forecast and result). Every run
+`OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, the general rules, `tactics on`, `fightcheck on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| the rug's gear, home, the Slums' event 12 (0,0) | `p66_01_slums12.plan` | p66a1-a3 | a1, a2 reloads (5 and 3 down); **a3 to `town3`**: event 12 gave 20 Arrows +1 (and coins); a chain of fights at 2:20 13,7 on the way back gave ~1100 XP a member |
+| the sale; training | `p66_02a_sell.plan`, `p66_02b_train.plan` | p66b1-b2, c1 | gems sold (b1's sale money went into the shop's pool: GET YOUR MONEY, a stop; b2 to the purses); **CORVIN F2, ISOLDE C2, BERIC C2** (`town4`) |
+| Norris (1) | `p66_03_norris.plan` | p66d1-d6, e1-e4, f1-f4 | d1 a reload at the well's entry camp; d2-d5 a tool stop (below); d6 a plan fault (below); **e1-e3 lost** (Norris in the rest at 1,10, from a hurt `well2`); f1-f4 the well-top camp's kobold and gnoll bands: 3 reloads, stopped |
+| bands near the city; MIRA MU2 | `p66_04_bands.plan`, `p66_05_mira.plan`, `p66_06_mira2.plan` | p66g1, h1, i1 | the walks drew bands only while someone was hurt (a `heal` rests only then); `campday 1` at 14,4 did; **MIRA MU2** (2530; learnt Magic Missile; `town8`) |
+| Norris (2) | `p66_07_norris2.plan` | p66j1 | **lost** (the crossing spent the Sleeps; the rest at 1,10 interrupted by the band) |
+| camps for C3 | `p66_08_camps.plan` | p66k1 | 24 camps, **no band: the city's bands have run out** (0x4ABB 254 from the 23rd band; poolrad.md's Inbox) |
+| the Slums' event 14 (1,5, 32 orcs) | `p66_09_slums14.plan` | p66l1-l2 | **won at the first try**, 0 deaths, +177 XP a member (l1's way home avoided event 13's squares, its only way out) |
+| the Slums' event 19 (15,12) | `p66_10_slums19.plan` | p66m1-m2 | m1 a plan fault (a walk twice); m2: no fight, nothing taken (0x4A81 250) |
+| the Slums' event 9 (3,3) | `p66_11_slums9.plan` | p66n1 | **won at the first try** (the Lead's "only after level 2" read as trained to level 2: event 14, larger, had just been won): Broad Sword +1 x3, Flail +1, Chain Mail +1 |
+| the sale; ISOLDE C3 | `p66_12a_sell.plan` | p66o1-o2 | o1 discarded (a TRADE from the hired WARRIOR does nothing; ISOLDE's banded sold under her); o2: two Broad Swords +1 sold (1000 gp each), **ISOLDE C3** (Hold Person x2) |
+| Norris (3) | `p66_13_norris3.plan` | p66p1 | the coins POOLed at the shop by a purchase, only platinum and gold taken back (movement BERIC 3 -> 9+); the arrows to the bows; reached 1,10 full; **lost at 1,5**: the fifth loss in a row, **stuck** (`docs/strategy/stuck-fights.md` section 7) |
+
+**The Library is barred to party A** (to the Lead): both doors (2:15 8,1 S, 9,14 N) are door type 3 in GEO2 block 15's
+door plane, and Talonius' BashDoor fails a barred door outright below Strength 18/91 (CORVIN 18/07); PICK never opens
+one. Player 58's 12 failed tries agree. KNOCK is the way.
+
+**New, general (tools):** player.py resumes a fight checkpoint taken before the plan's first checkpoint (`start~w...`,
+p66d2-d5: "no checkpoint 'start'") from the plan's top.
+
+**Learnt:** copying a plan's header with `grep "^answer"` takes its `answerfrom` lines too (p66d6: CLIMB UP YES from
+the start, up and down at the well for ever): grep `"^answer "`. **The original keeps a trainee's load from before the
+1000 gp fee** (MIRA: record 0x102 1174 and movement 6 at `town8`, after the fee and a rest; READY recounted it: 144,
+movement 12 at `town8b`, her coins and items weighing ~144): a READY after training. Talonius' PayFromCreature recounts
+(to main, not checked in ours). A hired NPC won't TRADE an item away (p66o1). A shop's POOL with the coins left there
+on leaving (GET YOUR MONEY NO) drops copper and silver for movement.
+
+**The measure (Player 66, 23:11-02:12, ~180 minutes):** 36 runs: 11 done, 5 wipes (all Norris: e1-e3, j1, p1), 6
+reloads as a tactic (a1, a2, d1, f1-f3), 4 tool stops (d2-d5: fixed), 4 plan faults (b1, d6, l1, m1), 2 by hand (e4,
+f4), 1 discarded (o1). 0 deaths in wins. Set fights won: events 12, 14, 9 (each at the first try). XP at `town13`:
+CORVIN 3119 (F2), BROK 1384, ISOLDE 3127 (C3), BERIC 2835, ELANDOR 1234, MIRA 3160 (MU2), the WARRIOR 6154.
+Unspent: CORVIN's clerical scroll (2 Cure Light Wounds). Money: BERIC 200 pp (his C3 at 3001), little else.
+Last saves: `p2start/p66o2_town13` (3:0 the inn; the loadout before the fixes), `p66p1/town13b` (the fixes done).
+
 ## Player 65 (2026-11-28): MODIFY's HP (`--hp-bonus`); the Slums at level 1 won with fight checkpoints; Kuto's Well to the rug; Norris stops it
 
 The Lead's 21:08 answers to Player 64: MODIFY HP (b), the Slums (a). Lab `p65/` (`reload.txt` every try, `grade.log`

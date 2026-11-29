@@ -1065,3 +1065,22 @@ Every try did the Bless, the Giant Strength (round 1) and the Sleeps on the ogre
   and it rises; the three trolls behind (36 HP each, 3 attacks) outlast 134 HP. Spent per try: the Giant Strength, 1-3
   potions; unspent: the 2 Clerical Scrolls, the Restoration scroll, the Manual.
 Files: `.lab/stuck/slums_trolls/p63/` (every log, reload.txt, the plan).
+
+## 7. Norris the Gray (Kuto's catacombs 8:32, event 12: 1,5 5,5 10,3): party A, Player 66 (2026-11-29)
+
+**Stuck: five losses in a row** (p66e1, e2, e3, j1, p1; Player 65's j1, j2 at level 1 before them). The band: Norris
+(L5, 25 HP), 5 lizard men (L3, 11 HP), 9 kobolds: 15 figures, 116 HP, in every try. The party: CORVIN F2, BROK F1/T1,
+ISOLDE C2-C3, BERIC C2, ELANDOR F1/MU1, MIRA MU1-MU2, the hired WARRIOR F2 (57-71 HP).
+- **e1-e3** (from `well2`, 8:29 15,4, hurt: ISOLDE 3/9, MIRA 1/3, the cures not memorized): the band came in the rest
+  at 1,10 each time; destroyed in 60-80 s.
+- **j1** (MU2, 3 Sleeps on paper): the crossing's bands spent the Sleeps; the rest at 1,10 that would have given them
+  back was interrupted by the band (57 HP, 6 up); MIRA's one Sleep came late; ~25 HP a round taken.
+- **p1** (ISOLDE C3, 71 HP, every spell memorized: the city's bands had run out, 0x4ABB 254, so the crossing cost
+  nothing; met at 1,5 on the walk to 10,3): the fight opened adjacent with CORVIN already at 0 HP; ISOLDE's two
+  Hold Persons went on Norris and two kobolds, ELANDOR's and MIRA's Sleeps on kobolds (MIRA's first only rounds in),
+  no lizard man slept; destroyed in ~5 minutes.
+- **What decides it:** the band starts in reach (a rest's encounter or Norris' square), so the lizard men (3 attacks)
+  strike before the casters act; the general rules aim Sleep at the kobolds' clump, not the lizard men.
+- The forecasts (`p66/grade.log`): "a coin toss" (town4), "likely won if met full" (town8b, town13): wrong each time;
+  the incoming was ~25 a round, not 5-8.
+Files: `.lab/stuck/norris/p66/` (the logs, reload.txt, grade.log, the plans).

@@ -39,9 +39,6 @@ ready WARRIOR -SILVER BATTLE AXE, -SHIELD, +LONG BOW, +20 ARROWS
 walk 0,4 through 25
 step W
 area 2:20
-walk 0,4 through 25
-step W
-area 2:20
 prepare
 checkpoint pre19
 walk 15,12 avoid 13,15,16,20
