@@ -1237,6 +1237,10 @@ func refresh_load_word() -> void:
 	load_word = encumbrance()
 	cache_move = movement_at(load_word)
 	move_cached = true
+	# The same recompute writes the cached THAC0 and AC (main chat 164, check 604: the temple's APPRAISE left with
+	# Exit worked THRENDER's out again, 41 -> 39, in the original; Talonius' Pool v1.3 AppraiseMenu: RecalcStats after
+	# every pick, Exit too).
+	refresh_cache()
 
 
 ## The movement in the record (+0x11C) as the original holds it now (cache_move).

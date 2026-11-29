@@ -3449,6 +3449,12 @@ func _add_npcs() -> void:
 				var rng := RandomNumberGenerator.new()
 				rng.randomize()
 				rules.npc_join(m.raw, rng)
+		# The join recounts the base skills from the levels (Talonius' Pool v1.3 AddCharToParty: RecalcBaseSkills):
+		# base THAC0, saves, spell slots (main chat 164, check 370: PRINCESS FATIMA's monster record has base THAC0 42,
+		# the original's save after her join 43, so her cached THAC0 44, ours' 43).
+		var ct := ClassTables.shared(_game_path)
+		if ct != null and m.raw.size() > 0xB8:
+			m.apply_class_tables(ct, SpellTable.shared(_game_path))
 		m.recalculate(_types)
 		m.refresh_load_word()     # ADD_NPC works the record out again (0x3933; Combat Chat 29's load word)
 		m.refresh_cache()         # ... its cached THAC0 and AC too (START.EXE 0xba:0xbb8; check 54: 41, not the record's 149)
