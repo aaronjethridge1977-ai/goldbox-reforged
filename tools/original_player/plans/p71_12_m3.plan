@@ -1,0 +1,99 @@
+# Player 71, 12: M3, Mendor's Library (2:15): the jar under the floorboards (8,11) and the study's book (12,12-13,13,
+# through the mad man's 11,12), SEARCH on (automatic in 2:15), from p71k1's `m2done` (3:0 4,12, the inn; M2 PASS).
+# Player 58's route (p58_05f): the Slums, Kuto's Well's top (cures only), its south exit (11,15 S) into the Library;
+# the stacks (events 1-4, 17), the basilisk (5) and the plants (16) walked round. The locked doors (8,1 S, 9,14 N) are
+# kind 3 (party A: PICK and BASH failed 18 times, KNOCK opened them): only 18/91+ bashes those (GAME.OVR 0x1695F as
+# our main.gd: 18/00 on a d6 of 1-2), so BASH, GARRET's 18/00 (every member tries in turn). The down rule: on the way
+# a member down is a reload (no leg home through the well's top: p71g3); from the Library, `tripend libhome`.
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|YES
+marker M3
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP, SLEEP
+fightcheck on
+allup
+tripend off
+checkpoint m3town
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 3,19,20
+step W
+area 8:29
+alias 8:32
+walk 11,15 avoid 99
+step S
+area 2:15
+norest off
+heal
+checkpoint lib1 healthy
+tripend libhome
+# (p71l2: GARRET's BASH failed once and the menu dropped it: BASH again after a step off the square and back)
+walk 8,1 avoid 1,2,3,4,5,11,16,17
+bashdoor S E 15
+walk 9,11 avoid 1,2,3,4,5,11,16,17
+walk 8,11 avoid 1,2,3,4,5,11,16,17
+checkpoint jar healthy
+walk 12,11 avoid 1,2,3,4,5,16,17
+walk 12,12 avoid 1,2,3,4,5,16,17
+walk 13,12 avoid 1,2,3,4,5,16,17
+walk 13,13 avoid 1,2,3,4,5,16,17
+walk 13,12 avoid 1,2,3,4,5,16,17
+walk 12,12 avoid 1,2,3,4,5,16,17
+checkpoint book healthy
+checkpoint libhome
+norest
+# (p71l3: the study's one way out is the mad man's square, 11,12: through him, as on the way in)
+walk 11,0 avoid 1,2,3,4,5,16,17
+step N
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+allup off
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint libdone

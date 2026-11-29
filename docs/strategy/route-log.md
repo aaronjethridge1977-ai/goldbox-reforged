@@ -6,6 +6,31 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 15:37 · M3: Mendor's Library (2:15): the jar and the book · **PASS** (Player 71)
+
+Save `p71m1/m3done` (3:0 4,12, the inn; `p2start/p71m1_m3done`); `marker.py M3 --record`: every row PASS. 5 runs,
+p71l1-p71m1, ~15 minutes of play. SEARCH on in 2:15 throughout (player.py).
+- **Found:** the jar (0x4A2F bit 32: 3 potions) and the study's book (bit 64: the Manual, GARRET carries it unread);
+  the gold foil (optional) not seen.
+- **The door (8,1 S):** BASH by GARRET's 18/00 (kind-3 door: 18/91+ only, 1-2 on a d6); a failed BASH leaves the menu
+  until the party steps onto another square, so `bashdoor S E 15` (new) steps off and back: it gave at try 7. No Knock
+  needed.
+- **XP** against 6,000 (multi 3,000): GARRET 8,264, DURGIN 3,422, ALWYN 8,103, TOMAS 8,331, FAELAR 3,666, NESSA 8,231.
+  **Trained:** GARRET F4 (45 HP). **Grade:** 0 flags (NESSA's HP roll written off).
+- **Losses:** 1 reload (p71l1: 3 down to lizard men the party had surprised, fought by the default COMBAT: WAIT since).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 8264 | 45/45 | 1 | 14 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1 | Broad Sword +1, Shield +1, Banded Mail +1, Manual +12 | - |
+| DURGIN | dwarf fighter/thief | F2/T3 | 3422 | 18/18 | 4 | 18 | 14 13 18 13 15 15 | 4 Arrows, Broad Sword +1, Bracers +6 | Short Bow +1, Short Bow +1, Broad Sword +1, 20 Arrows +1, Bracers +6, Long Sword +1 | - |
+| ALWYN | human cleric | C4 | 8103 | 25/25 | 3 | 18 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield | - | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C4 | 8331 | 25/25 | 3 | 17 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F2/MU2 | 3666 | 12/12 | 4 | 17 | 18/27 15 13 13 15 17 | Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | SLEEP, SLEEP |
+| NESSA | human magic-user | MU3 | 8231 | 13/13 | 5 | 19 | 15 16 18 14 16 13 | Bracers +4, Ring +1, Quarter Staff +1 | Bracers +4, Ring +1, Quarter Staff +1 | SLEEP, SLEEP, MIRROR IMAGE |
+
+Coins: platinum 1,222 (and a little gold, electrum). Consumables: GARRET a clerical scroll (Cure Light Wounds x2); 3
+potions (GARRET, DURGIN, ALWYN). Movement: 12, 12, 9, 9, 12, 12. PARTY STRENGTH 30.
+
 ## 2026-11-29 15:22 · M2: Kuto's Well (8:29) and Norris · **PASS** (Player 71)
 
 Save `p71k1/m2done` (3:0 4,12, the inn; `p2start/p71k1_m2done`); `marker.py M2 --record`: every row PASS. 21 runs,
