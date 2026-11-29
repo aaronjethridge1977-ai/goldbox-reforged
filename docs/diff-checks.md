@@ -193,6 +193,12 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   original's FLEE takes the stale byte, not the live movement, as ours since 49b64fd. Lab `data/c165/flee/` (`s78p`,
   `s78d`, `ours1.py <start> <keys> <log>`; the original by `data/c165/orunS.sh` with `SEED=5151000a`). Not sealed (a
   failed FLEE ends in a fight, where the capture's ENCAMP SAVE can't run).
+- **A strength effect's end doesn't work the record out (game state, main path; fixed; chat 164's over-reach).** Chat
+  164 made every strength change recompute; the original does only for a new strength (v1.3 AdjustForNewStrength), its
+  ENLARGE / STRENGTH end handler (EffExtraStr) sets the strength back and nothing more. Check 227 (REDUCE lifting
+  CEDRIC's ENLARGE): the original's cached load 0 (the start's), ours 550. `Strength.set_to(m, v, recount)`; the end
+  passes false. **Found by the cache compare on all 607 checks** (a scratch worktree, `compare_cache := true`, THAC0,
+  AC and now the load): 601 matched on 5a9413b7; 227 the only one not a hand-made start.
 - **107, 114: lab starts, not play.** ARN's cached load 510 in the original, 0 in ours, ARN never viewed; in 107 the
   original's capture worked out all six members, in 114 (the same start and keys up to H) only ARN and LIRA. No
   RecalcStats in the camp menu, the party cursor or SaveGame (v1.3) explains ARN: the two captures differ, and only a
