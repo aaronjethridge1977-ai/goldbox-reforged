@@ -1828,6 +1828,10 @@ func _exec(ins: Dictionary) -> void:
 				state = State.COMBAT
 				# Chat 17: a fight starts with 0x6E33 ("an ally was attacked") clear (GAME.OVR 0xE492).
 				write_byte(ALLY_ATTACKED, 0)
+				# Main chat 167: and the encounter's morale over 100 is cut to 100 in the same step (Talonius' Pool v1.3,
+				# the fight's setup beside the line above; the bank sweep, checks 445 and 493: 5:3's and 5:4's patrols' 101).
+				if read_byte(MORALE_BASE) > 100:
+					write_byte(MORALE_BASE, 100)
 			else:
 				_note("combat")
 				write_byte(COMBAT_RESULT, 0)
