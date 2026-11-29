@@ -172,6 +172,37 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 165: SPIRITUAL HAMMER and a fight's setup work the record out; the plan fighter's moves; Cadorna's box room in ours
+
+- **SPIRITUAL HAMMER's recompute (game state, main path; fixed).** The original's handler (Talonius' Pool v1.3
+  EffSpiritHammer) runs RecalcStats after adding the hammer and when the effect ends and the hammer goes; ours added
+  and removed the item only. Checks 209, 210 (the camp's SPIRITUAL HAMMER): CEDRIC's cached load (+0x102) 550 in the
+  original, the made start's 0 in ours. `SpellCaster._hammer_on` and the effect's end now work the record out
+  (`_recount`). **statediff's `--cache` (a check with a `cache` file) now compares the cached load beside the cached
+  THAC0 and AC**; 209, 210 and 69 got a `cache` file (370 and 604 still match with it). Second look: on ea468d5 (before
+  the fix) 209 and 210 differ on CEDRIC's load, with it both match.
+- **A fight's setup works out every member (game state, main path; fixed).** The original's setup (v1.3
+  InitCreatureCombatData) runs RecalcStats for every record in its creature list, members down or dead included; ours
+  only for the figures it places. Check 69 (5:6, the altar's damage before the fight): DIRTEN, down as the fight began,
+  kept the made start's load 0 in ours, the original's 29399. main.gd now refreshes every party record before the fight
+  opens; 69 matches with the load compared (and differs before the change).
+- **107, 114: lab starts, not play.** ARN's cached load 510 in the original, 0 in ours, ARN never viewed; in 107 the
+  original's capture worked out all six members, in 114 (the same start and keys up to H) only ARN and LIRA. No
+  RecalcStats in the camp menu, the party cursor or SaveGame (v1.3) explains ARN: the two captures differ, and only a
+  hand-made start holds a 0 load (a real record is worked out at creation and every change). Classed with 180, 587,
+  592; no change.
+- **The plan fighter's move orders** (the Lead's plan-search item; `scripts/dev/plan_fight.gd`'s header):
+  `<MEMBER> <round> move N NE ...` or `move to <x>,<y>`, then the member's next line for that round; `@<x>,<y>` aims
+  at the foe nearest a square; `PLANFIGHT MAP` prints the ground. Three faults fixed on the way (a second-level spell
+  never lit in the spell list, a multi-pick HOLD PERSON on one figure, an `@` aim falling back onto a member).
+- **Cadorna's box room (4:2 event 21, 12,14) in ours, 50 seeds a plan** (party A: Player 69's door save `p69m1/b1door`
+  with `p69o1/b10`'s records, 97 HP; the ogre and 22 hobgoblins, 153 HP; the party in a pocket north of a 5-wide gap,
+  the band in the room south): MAGIC ON alone won 8; **the Fireball scroll on the bunch in round 1 (`@32,18`) then
+  MAGIC ON 38 (24 without a death)**; the scripted Sleeps and Cloud without the scroll 12; the scroll + Sleeps + Cloud
+  41 (26); + both clerics' Holds 41 (25); + BLESS 42 (31); **+ ISOLDE (13 HP, the front corner) stepping back to 23,13
+  and BLESSing 44 (30)**. ISOLDE is the usual death. Lab `data/c165/box/` (`run.sh <seeds> <jobs> <log> <plans>`,
+  `r50*.log`); posted to the Player.
+
 ## Chat 164: the record's recompute (cached movement, THAC0 and AC; a joining NPC's base skills); diffcheck from its folders; one headless fight timed
 
 - **The record's cached movement (game state, main path, uncommon; fixed, 49b64fd).** The original works a member's
