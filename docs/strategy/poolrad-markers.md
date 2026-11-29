@@ -1,0 +1,125 @@
+# Pool of Radiance: the route's markers
+
+Gold Box Guide 15, 2026-11-29, for Jeremy (09:52: "I want a brand new party, with my modify decisions. I want the
+player to check in every time it passes a marker. We need the markers well defined. The player can't just ignore the
+route."). The route is `poolrad-xp-route.md`; the piles are `poolrad-treasure-xp.md`. *code*: the flags are read from
+the game's scripts (ECL<n>.DAX by `tools/ecl.py`) and were checked against party A's save `p68e1/rtown8`.
+
+## The rules
+
+1. **Every stop ends at its marker.** The Player's next plan may start only when the last marker has **passed**
+   (the tool refuses otherwise). Leaving the route needs the Lead's or Jeremy's approval, logged on the board.
+2. **A marker passes when all four hold:**
+   - **Piles:** every pile listed for the stop is found: by its flag in the save where the game keeps one of its own
+     (`flag` below), otherwise by its text in the run's logs (`text` below: each pile's message, which shows once,
+     when it's found). The fights listed are won (their flag or text).
+   - **City Hall:** the area's report flag is 255 (the clerk has paid) where the stop has one.
+   - **Experience:** every single-class member at or above the floor (90% of the route's projection, before the 10%
+     bonus); multi-class members at half the floor in each class.
+   - **The party grade:** passes (HP, gear, spells, coins, movement: `grade.py`).
+3. **Check-in at every marker, pass or fail:** one entry, newest first, in `docs/strategy/route-log.md`, and a line on
+   the board: the marker; pass or fail; each member's XP, level and HP; the piles found and missing; the losses on the
+   way (each with its film, `losses.md`); the minutes. **On a fail the Player stops, fixes** (back for the pile,
+   SEARCH on; City Hall; train) **and checks again** before going on.
+4. **SEARCH on** in every area with a hidden find (`poolrad-treasure-xp.md` marks the 15): the tool sets it on entering
+   the area.
+5. **Flags 0x4A00-0x4A1F are shared by many areas** (each area's own scratch): never a marker's proof; use the text.
+
+## M0: the party (New Phlan, 3:0)
+
+A brand-new party (Jeremy, 2026-11-29 09:52): six members as party A's classes, **CON 15 or more by MODIFY** on any
+member below it (2026-11-28 19:52) and **maximum first-level HP by MODIFY** (the house rule; 2026-11-29 08:17, 09:52);
+nothing else modified. Checked from each CHRDAT record: CON (0x14) >= 15; max HP (0x32) = the class's top die per class
+level 1 (fighter 10, cleric 8, magic-user 4, thief 6; a multi-class the average of its classes' tops) + the CON
+bonus. Shopped by day, the CURATE hired (3:11 7,1). Floor: none.
+
+## Tier 1
+
+**M1: the Slums (2:20), all but the troll room.** SEARCH on.
+| Pile or fight | Proof |
+|---|---|
+| The treasure room (7,042) | flag 0x4AD6 = 255 |
+| The stable's leather bag (1,400; SEARCH) | flag 0x4ACC = 255 |
+| The hobgoblins over the gold, then the valuables (1,550; SEARCH) | flag 0x4ACE = 255 (250 = fight won, pile not found) |
+| The loose floorboard's chest (2,300; SEARCH) | flag 0x4A83 = 255 |
+| The sack-of-grain fight and its pile (~3,900) | flag 0x4AD9 = 255 |
+| The potion man's reward (~3,400) | text "THE MAN TAKES THE POTION AND GULPS IT GREEDILY" |
+| City Hall: the Slums (2,700) | flag 0x4ABB = 255 |
+Floor: **3,800** XP.
+
+**M2: Kuto's Well (8:29) and Norris.**
+| Pile or fight | Proof |
+|---|---|
+| The bandits' treasure (5,207) | text "YOU HAVE FOUND THE BANDIT'S TREASURE" |
+| The rug's compartment (3,200; SEARCH) | flag 0x4A23 bit 4 set |
+| Norris beaten; City Hall: Norris (1,250) | flag 0x4AA6 = 255 |
+Floor: **5,300**.
+
+**M3: Mendor's Library (2:15): the jar and the book.** SEARCH on (Player 58: both need it).
+| Pile | Proof |
+|---|---|
+| The jar under the floorboards (1,200) | flag 0x4A2F bit 32 set |
+| The study's book (the Manual, kept unread) | flag 0x4A2F bit 64 set |
+| The gold foil (0) | text "A BOX WHICH CONTAINS GOLD FOIL" (optional) |
+Floor: **6,000**. **Train** (the halls), then the check-in.
+
+## Tier 2
+
+**M4: the Library's basilisk.** Brass mirrors readied.
+| Pile or fight | Proof |
+|---|---|
+| The basilisk beaten, its pile (2,000) | flag 0x4A31 bit 64 set |
+| City Hall: the Library (1,250) | flag 0x4AC2 = 255 |
+Floor: **6,500**.
+
+**M5: Podol Plaza (1:18).**
+| Pile or fight | Proof |
+|---|---|
+| The auction; City Hall: the auction (1,250) | flag 0x4AB0 = 255 |
+| Podol cleared; City Hall: Podol (1,250) | flag 0x4AE7 = 255 |
+Floor: **7,200**. **Train**, then the check-in.
+
+## Tier 3
+
+**M6: Cadorna's Textile House (4:2).** Grishnak's pile (2 MU scrolls: Read Magic, SCRIBE).
+| Pile or fight | Proof |
+|---|---|
+| Grishnak beaten, his pile (1,296) | text "ATOP A SMALL BONE ALTAR, STANDS AN ANCIENT, HOBGOBLIN" and the fight won |
+| The box room won, the iron box opened (13,603: the Gauntlets) | text "YOU FIND AN IRON BOX" and the treasure taken |
+| City Hall: Cadorna's treasure (5,000), the Textile House (1,250) | flags 0x4AB8 = 255, 0x4AE6 = 255 |
+Floor: **10,600**.
+
+**M7: Kovel Mansion (3:14)** (moved to tier 3: Jeremy 08:49, a trial).
+| Pile | Proof |
+|---|---|
+| The cabinets' silver and gold (75; 1,800) | flags 0x4AEB = 1, 0x4AEC = 1 |
+| The caskets: pearls (5,000), gems (3,000), gold chains (2,200), gems (750) | text "TINY PEARLS", "A POUCH OF SMALL GEMS", "GOLD CHAINS, PENDANTS", "SOME BEAUTIFUL GEMS" |
+| The loot, the scrolls, the weapons, the tapestries (2,400; 4,000; 3,600; 0) | text "VARIOUS LOOT", "SCROLLS IN SCROLL CASES", "PILE OF WEAPONS AND SHIELD" |
+| City Hall: Kovel (1,150) | flag 0x4AB2 = 255 |
+Floor: **13,900**.
+
+**M8: Sokal Keep (4:21).**
+| Pile | Proof |
+|---|---|
+| The smithy's hammer (400; SEARCH), the gems (1,250), the stands' arms (2,000) | flags 0x4A28, 0x4A29, 0x4A21 = 255 |
+| City Hall: Sokal Keep (7,850) | flag 0x4AA7 = 255 |
+Floor: **15,400**.
+
+**M9: the Temple of Bane (1:24).**
+| Pile | Proof |
+|---|---|
+| The crushed skeleton's jewellery (6,600; SEARCH), the jewellery among the bodies (6,600; SEARCH) | text "UNDERNEATH A BROKEN TABLE", "ADMIST THE BODIES YOU FIND SOME JEWELRY" |
+| The temple cleansed | flag 0x4ABD >= 254 (no reward) |
+Floor: **17,400**. **Train**: the magic-users to MU5 (22,501) before M10: one western band (`poolrad-hunting.md`) or the graveyard's first piles if short.
+
+**M10: the Slums' troll room (2:20 0,14)** with Fireball (Jeremy 08:57). Proof: the fight won (the Player's fight
+record: the result screen at 0,14). Floor: the magic-users at MU5.
+
+## Tiers 4-6
+
+Defined when the party reaches M10 (the graveyard, the wilderness sweep, Stojanow and Valjevo), on the same pattern.
+
+## Open
+
+- The floors use the route's projection; the Manual's 4,800 (M3) isn't seen in DOSBox: M3's floor may move.
+- Piles proved by text depend on the Player's logs keeping the game's lines (they do: `player.py`'s logs).
