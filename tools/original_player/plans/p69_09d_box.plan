@@ -1,0 +1,136 @@
+# Player 69, 9d: Cadorna's box room (4:2 event 21) as p69_09c (the Fireball scroll, advance, BERIC's Potion, the box
+# OPENed), one sortie: at the door (11,14) a `prepare` rest, run with OP_REST_INTERRUPTS=1 so a rest cut by a band stops
+# the try and the loop reloads the door checkpoint (reload as a tactic: p69o1's walk-in bands took the spells and half
+# the HP); home only when the door finds the party unhealthy. From p69n1's ftrain (3:0 the inn).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer WHICH ROUTE WILL YOU TAKE|BOAT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|OPEN
+answer FOLLOW THE OGRE|FOLLOW
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+tactics on
+advance CORVIN,BERIC,ISOLDE
+uses BERIC POTION r1 hurt=8 swap=SHIELD
+picks MIRA SLEEP, SLEEP, STINKING CLOUD
+picks ELANDOR SLEEP
+ready BROK -LONG SWORD, +SHORT BOW, +20 ARROWS
+trade MIRA MAGIC USER SCROLL|ELANDOR
+ready MIRA -QUARTER STAFF, +MAGIC USER SCROLL
+ready ELANDOR -LONG SWORD, +SHORT BOW, +12 ARROWS
+ready WARRIOR -SILVER BATTLE AXE, -SHIELD, +LONG BOW, +20 ARROWS
+innheal
+checkpoint b10
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+norest
+cure
+walk 11,15 avoid 99
+step S
+area 4:2
+norest
+cure
+walk 11,14 avoid 21
+cure
+checkpoint b1door healthy
+homeif b1back
+prepare
+checkpoint b1ready healthy
+homeif b1back spells
+scrolls MIRA FIREBALL
+step E
+cure
+checkpoint b1won healthy
+xpgoal CORVIN=0 bwalkhome
+checkpoint b1back healthy
+walk 11,0 avoid 99
+step N
+area 1:18
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint bskip
+area 4:2
+checkpoint bwalkhome
+walk 11,0 avoid 99
+step N
+area 1:18
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+scrolls MIRA none
+ready MIRA -MAGIC USER SCROLL, +QUARTER STAFF
+checkpoint btown

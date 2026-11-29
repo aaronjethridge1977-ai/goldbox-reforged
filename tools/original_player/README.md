@@ -1335,6 +1335,7 @@ areas' bands are spent but Podol's.
 | the scrolls | `p69_08_scribe.plan` | p69i1 | READ MAGIC, then MIRA SCRIBEs Burning Hands, Mirror Image, Detect Invisibility, Reduce (`scribed`) |
 | the box room (event 21) | `p69_09_box.plan`, `p69_09b_box.plan` | p69j1-j2, k1, m1-m3 | j1 a tool fault (`prepare` ended with empty slots); j2 Podol's door rest chained 9 bands; k1 turned home (`homeif spells`); **m1-m3 lost at full spells** (m3 within 13 HP): **stuck, 7 losses: to the Lead** (stuck-fights.md section 8) |
 | City Hall; F2 | `p69_11_clerk.plan`, `p69_12_train.plan` | p69l2, n1 | the clerk: nothing without the box; **ELANDOR and BROK F2** (`ftrain`) |
+| the box room, (a) | `p69_09c_box.plan`, `p69_09d_box.plan` | p69o1, p1 | the Lead's 09:32 (a): the Fireball scroll, `advance`, BERIC's Potion, the box OPENed; o1's walk-in bands (Podol, three in 4:2) took the spells and half the HP: home; p1: a `prepare` rest at the door under `OP_REST_INTERRUPTS=1` (a cut rest reloads the door), at the door with full spells (`b1ready`), **stopped at the fight's first round: Jeremy paused the lane (09:48)** |
 
 **New, general (tools):** `homeif <checkpoint> [spells]`: skip ahead to the checkpoint (a leg's walk home) when the
 party isn't healthy, or with `spells` when a member's `picks` aren't all memorized. `prepare`: an interrupted rest
@@ -1342,6 +1343,14 @@ rests again while the picks are unmemorized (p69j1: it had ended at full HP with
 tactics.py: **Sleep aims at the 3x3 with the most hit dice expected to sleep**: the original spends the 4d4 pool
 greedily in target order at its costs (level 0-1 1, 2 2, 3 4, 4 6, a level-5 monster 10, higher 20; Talonius'
 SleepHandler, v1.3), the figures' order taken as the target order (p69m3: on a hobgoblin bunch, not the ogre).
+
+**The measure (Player 69, 05:03-09:50, ~4h45m):** 40 runs: Textile House events done (trips 1-2, 3's 12-20, the
+south-west), Grishnak won (h2), MIRA MU3 (g1), ELANDOR and BROK F2 (n1), the scrolls scribed (i1); losses: 7 at the box
+room (stuck), 9 other losses or reloads (spiders, a drain, deaths, spell-less fights), 8 plan or tool faults. 0 deaths
+in wins. XP 4572 -> 5617 for MIRA (`p69o1_b20`: CORVIN 5543, BROK 2285, ISOLDE 5672, BERIC 5295, ELANDOR 2364, the
+WARRIOR 8528). Unspent: the Fireball scroll (for the box room), BERIC's Potion, CORVIN's clerical scroll, the Blink
+scroll. **Resume:** `p2start/p69p1_b1ready` (4:2 11,14, the box room's door, full spells) with `p69_09d_box.plan
+--after b1ready`, `OP_REST_INTERRUPTS=1`; the Lead's (a): up to five tries, each loss to `docs/strategy/losses.md`.
 
 **Learnt:** Podol (1:18) still draws bands though 0x4A35 is 255: one most walks, one at every rest at its door (nine in
 a row, p69j2): no camp before 4:2; 4:2's own bands (the wight and ghouls, the spiders) roam its entrance. The coins:
