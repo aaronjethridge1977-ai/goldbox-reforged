@@ -1,0 +1,136 @@
+# Player 67, 1: tier 2's Podol Plaza for levels (the Lead's 02:18 answer to Player 66: Podol first, train, then Norris).
+# From p66p1's `town13b` (3:0 4,12 the inn, the loadout fixes done). City Hall's clerk first (the rewards; the auction
+# commission 0x4AB0 if she gives it: Podol asks DISGUISE only then), as p18_c34d_09_podol / p58_06a (from 4,5 step E).
+# Then Podol (1:18) by Player 18's order without events 10 and 4 (KNOCK-only doors, LEAVEs anyway; p60f1): events 8 7 1
+# 3 2 11 9 5 6; the auction STAND, MAKE, FOLLOW; the buccaneer's duel by CORVIN; the tavern and the robed orc LEAVE.
+# Cures only in Podol (its rest rule is the inn); home by 15,4 E (p60_08d) to the inn. `fightcheck on`.
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+fightcheck on
+picks MIRA SLEEP, SLEEP
+picks ELANDOR SLEEP
+answer GO BACK AND GET YOUR MONEY|NO
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|CORVIN
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+advance CORVIN,ISOLDE,BERIC
+innwait
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint town14
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+checkpoint pin
+# event 8
+walk 10,1 avoid 99
+cure
+# event 7
+walk 9,0 avoid 99
+cure
+# event 1
+walk 7,6 avoid 99
+cure
+checkpoint pa
+# event 3
+walk 5,8 avoid 99
+cure
+# event 2
+walk 4,8 avoid 99
+cure
+checkpoint pb
+# event 11
+walk 4,0 avoid 99
+cure
+# event 9
+walk 1,0 avoid 99
+cure
+# event 5
+walk 13,8 avoid 99
+cure
+# event 6
+walk 14,8 avoid 99
+cure
+checkpoint pc
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+norest off
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint phome

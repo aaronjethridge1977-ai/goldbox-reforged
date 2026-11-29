@@ -1477,7 +1477,12 @@ class XpGoal:
 
 class Checkpoint:
     def __init__(self, name):
-        self.name = name
+        # Player 67: `checkpoint <name> healthy`: skipped (no save) when anyone is down or the party is under 2/3 of
+        # its HP, the fight checkpoints' rule (p67a1: Podol's `pa`/`pb` were saved with CORVIN and BROK at 0, and
+        # the loop's next try resumed from a party a player wouldn't save)
+        parts = name.split()
+        self.healthy = len(parts) > 1 and parts[-1] == "healthy"
+        self.name = parts[0] if parts else name
         self.done = False
 
     def __repr__(self):
@@ -1487,6 +1492,12 @@ class Checkpoint:
         if self.done:
             return True, None, ""
         if p.saving is None:
+            if self.healthy:
+                ms = [m for m in members(p.g.mem) if m["status"] < 6]
+                if any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms):
+                    p.note("checkpoint", "%s skipped (healthy): %s" % (self.name, party_hp(p.g.mem)))
+                    self.done = True
+                    return True, None, ""
             if any(m["status"] >= 6 for m in members(p.g.mem)) and not game_won(p):
                 # Player 25: never a checkpoint with a member dead or gone (p25l3's s26g6: BRAM and DORN drained
                 # away by 4:10's wight in a fight on a walk's last step, which no walk saw)

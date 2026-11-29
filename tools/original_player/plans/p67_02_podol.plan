@@ -1,0 +1,186 @@
+# Player 67, 2: BERIC C3, then Podol Plaza in three legs, each home to the inn (p67a1: on cures only the crossing's two
+# bands and Podol's events 7 and 1 left CORVIN and BROK at 0, and the plan's checkpoints saved that party: a wipe).
+# From p67a1's `town14` (3:0 4,12 the inn, after City Hall's clerk: +423 XP a member, the auction commission 0x4AB0 1).
+# BERIC trains at the clerics' hall (3:11 5,0 W from 6,0; his 200 pp), READY after (the trainee's load). Podol's
+# checkpoints are `healthy` ones (skipped when anyone is down or the party under 2/3 HP). Leg 1: events 8 7 1; leg 2:
+# events 3 2 (the duel, CORVIN healed first) 11 9; leg 3: events 5 6. Then City Hall's clerk (Podol's reward).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+fightcheck on
+picks MIRA SLEEP, SLEEP
+picks ELANDOR SLEEP
+answer GO BACK AND GET YOUR MONEY|NO
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|CORVIN
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED.  KNOCK EXIT|EXIT
+advance CORVIN,ISOLDE,BERIC
+picks BERIC HOLD PERSON
+answer CHOOSE A FUNCTION|seq:trainA:@BERIC,t,y,b
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step W
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+ready BERIC +MACE
+innheal
+checkpoint town15
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+checkpoint l1in healthy
+# event 8
+walk 10,1 avoid 99
+cure
+checkpoint l1a healthy
+# event 7
+walk 9,0 avoid 99
+cure
+checkpoint l1b healthy
+# event 1
+walk 7,6 avoid 99
+cure
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+norest off
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint home1
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+checkpoint l2in healthy
+# event 3
+walk 5,8 avoid 99
+cure
+checkpoint l2a healthy
+# event 2, the duel
+walk 4,8 avoid 99
+cure
+checkpoint l2b healthy
+# event 11
+walk 4,0 avoid 99
+cure
+checkpoint l2c healthy
+# event 9
+walk 1,0 avoid 99
+cure
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+norest off
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint home2
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+checkpoint l3in healthy
+# event 5
+walk 13,8 avoid 99
+cure
+checkpoint l3a healthy
+# event 6
+walk 14,8 avoid 99
+cure
+walk 15,4 avoid 99
+step E
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+norest off
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint home3
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint phome
