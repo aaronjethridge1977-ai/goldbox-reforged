@@ -1,4 +1,4 @@
-# Player 70: party B, the new party (Jeremy 2026-11-29 09:52, 10:15; poolrad-markers.md M0): party A's six classes,
+# Player 70: party B, the new party (Jeremy 2026-11-29 09:52, 09:59; poolrad-markers.md M0): party A's six classes,
 # new names. Reroll only until the class's prime need; then MODIFY (create.py --modify): the human fighter's STR to
 # 18/00, CON to 15 on any member below it, each member's HP to the first level's top (+ the CON bonus); nothing else.
 # No hireling.

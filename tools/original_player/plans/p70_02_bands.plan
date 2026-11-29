@@ -34,10 +34,13 @@ checkpoint s1home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s2town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -49,10 +52,13 @@ checkpoint s2home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s3town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -64,10 +70,13 @@ checkpoint s3home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s4town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -79,10 +88,13 @@ checkpoint s4home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s5town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -94,10 +106,13 @@ checkpoint s5home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s6town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -109,10 +124,13 @@ checkpoint s6home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s7town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -124,10 +142,13 @@ checkpoint s7home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal
 norest
+allup
 checkpoint s8town
 flaggoal 4A80>=15 bandsdone
 walk 0,4 through 25
@@ -139,6 +160,8 @@ checkpoint s8home healthy
 walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 step E
 area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
 walk 4,12 through 9,25
 norest off
 innheal

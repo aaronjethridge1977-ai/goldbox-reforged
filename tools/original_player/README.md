@@ -1318,7 +1318,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 
 ## Player 70 (2026-11-29): the route's markers (`marker.py`), the gate, SEARCH on by area; party B made (M0 PASS)
 
-Jeremy's 09:52 and 10:15 (party A stops; a new party; the route gated by markers, a check-in at each; no hireling);
+Jeremy's 09:52 and 09:59 (party A stops; a new party; the route gated by markers, a check-in at each; no hireling);
 Gold Box Guide 15's markers (`docs/strategy/poolrad-markers.md`). Lab `p70/` (`reload.txt`, `create_c1.out`).
 
 **New, general (tools):**
@@ -1355,6 +1355,47 @@ same. Agrees with Guide 15 on every line.
 NESSA human MU. Made by `create.py p70c1 ... --seed=70000001 --modify --begin` (45 rolls: GARRET 31 for 18/xx, NESSA 9
 for INT 16), saved by hand-keys (E, S, H, N: `logs/p70c1.log`) to `p2start/p70_party_b`. Shopped (`p70_00_newphlan.plan`,
 party A's loadout; `p70a1`, one try): **M0 PASS** (`p70a1/shopped`, `p2start/p70a1_shopped`; route-log.md).
+
+**M1, the Slums (2:20), SEARCH on** (every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics
+on`; Jeremy's method by the Lead's 11:26 and 11:28: the bands first, then the piles and set fights, then City Hall):
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| the bag, the treasure room (level 1) | `p70_01_m1a.plan` | p70b1-b14, d1-d7, e1 | b1 a rest drew bands: wiped (`norest` since); b2-b6 no route to the floorboard chest (behind event 15); b7-b11 the walk out spell-less: 5 lost (a plan fault: a rest in the room's dead end since); **b14 home with DURGIN at 56 XP** (down at both finds): redone with `allup` (d1-d2), e1 home (`m1town1`, 0x4A80 14) |
+| the bands | `p70_02_bands.plan` | p70f1 | one sortie: **0x4A80 15, the bands stop** (`bandsdone`) |
+| the valuables, the potion errand | `p70_03_m1c1.plan` | p70g1-g2 | g1 a plan fault (BASH); **g2 all in one try** (`c1done`) |
+| the sale, training 1 | `p70_04_sell.plan`, `p70_05_train1.plan` | p70h1-h2, i1-i2 | the gems and jewels: 2,922 pp; **GARRET F2, ALWYN and TOMAS C2, NESSA MU2** (Magic Missile) (`train1`) |
+| events 1, 2, 6 | `p70_06_m1c2.plan` | p70j1-j3 | 6 lost twice (3 down), **won at j3** (`c2done`) |
+| training 2 | `p70_07_train2.plan` | p70k1-k2 | **ALWYN, TOMAS C3; DURGIN thief 2** (`train2`) |
+| events 9, 13 | `p70_08_m1c3.plan` | p70m1-m4 | 9 wiped once, won at m2; 13 won at m2 (lost to `allup` at the inn: fixed), m3 a stalemate, **won at m4** (home by the down rule) |
+| events 14, 15, the floorboard chest | `p70_09_m1c4.plan` | p70n1 | **all in one try** (`c4done`, 0x4ABB 24) |
+| the loadout | `p70_10_gear.plan` | p70o1 | the piles' gear shared out, darts, the coins pooled (`geared`) |
+
+**M1 check-in (13:07): FAIL on three rows, all to the Lead:** the sack-of-grain row is the troll room (event 20); the
+potion man's text isn't seen (0x4A81 255 proves it); City Hall needs 0x4ABB 25, the 25th the trolls. Every pile else
+and every floor passed; the grade's two scroll flags written off.
+
+**New, general (tools):**
+- **The down rule** (Jeremy 2026-11-29 11:22; plans.py Walk, `DownCheck`, `tripend <checkpoint>`): after a walk's fight
+  (a band's, or the event's on the walk's own target square: p70j1) with a member down, the cures in hand only; anyone
+  downed not over half their HP ends the trip: on to just before the `tripend` checkpoint (the leg home, as `homeif`);
+  past it, on home; none: stop as a reload. On by default (`OP_DOWNRULE=0` off).
+- **`allup [off]`**: a walk never steps onto its target's event square with a member at 0 HP (the downed get no share
+  of a pile): a reload instead. **Off on the leg home** (p70m2: the inn's square is an event).
+- **`wander x1,y1 x2,y2 <n> [avoid ...] [until NNNN>=v]`** (Jeremy's 11:26): back and forth near an entrance meeting
+  bands until n fights, no Sleep memorized, or the cell's value; a fight checkpoint resumes into it.
+- **`flaggoal NNNN>=v <checkpoint>`**: as `xpgoal`, by a script cell (the sorties end at 4A80>=15).
+
+**Learnt (*code*, ECL2 block 20; *seen*, p70):** the Slums' walking band comes when RANDOM 0-13 (+4 while SEARCHing,
++5 once 0x4A0B is 255) is over 12: 1 step in 14, 5 in 14 with SEARCH (9B3A; measured 2.8 squares a fight in p70b);
+**the move, rest and rope-guild generators stop at 0x4A80 15 won bands** (9B32, ADD6; seen: no band in p70g2's whole
+walk, and rests in the Slums safe after); 0x4ABB counts every won fight (B69C) to 25; events 3 and 19 close once the
+potion is delivered. A pile's text that goes straight to the treasure screen isn't on any settled screen (TEXT misses
+it). Clerics' training at 3:11 5,0; the thieves' hall at 9,0 trains on the walk to 10,0.
+
+**The measure (Player 70, 10:01-13:07):** 41 runs: 12 reached their goal, 12 reloads as a tactic (3 down, the down
+rule, `allup`), 6 wipes, 1 stalemate, 10 plan or tool faults; 0 deaths in wins. XP 0 -> 4,298 (GARRET), 1,908 (DURGIN),
+4,298 (ALWYN), 4,365 (TOMAS), 1,921 (FAELAR), 4,230 (NESSA). **Resume:** `p2start/p70o1_geared` (3:0 4,12, the inn).
 
 ## Player 69 (2026-11-29): Cadorna's Textile House (all but the box room); MIRA MU3; Grishnak won; the box room stuck
 

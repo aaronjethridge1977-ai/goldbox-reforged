@@ -6,6 +6,43 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 13:07 · M1: the Slums (2:20) · **FAIL: 3 rows wait on the Lead** (Player 70)
+
+Save `p70o1/geared` (3:0 4,12, the inn; `p2start/p70o1_geared`); `marker.py M1 --record` (two check-ins: `p70n1/c4done`
+13:00, FAIL with the grade's 14 loadout flags; fixed in town, `p70_10_gear.plan`; again at `geared`). SEARCH on in
+2:20 throughout (player.py). 33 runs, p70b1-p70o1, ~2h50m of play.
+- **Found (by flag):** the treasure room 0x4AD6, the stable's leather bag 0x4ACC, the hobgoblins then the valuables
+  0x4ACE, the floorboard chest 0x4A83 (behind event 15's 33 guards), the potion man's reward (0x4A81 255: the
+  commission, the booth's package by OHLO, GIVE). Set fights won: events 1, 2, 6, 9, 10, 13, 14, 15; the bands until
+  they stopped (0x4A80 15). **0x4ABB 24.**
+- **FAIL, to the Lead (board, 10:20 and 12:14 requests):** (1) "the sack-of-grain fight" is the troll room (event 20,
+  M10); (2) the potion man's text never shows on a settled screen (straight to the treasure screen): proved by 0x4A81
+  255 instead; (3) City Hall's Slums report needs 0x4ABB 25: with the bands stopped at 15 and events 3 and 19 closed,
+  the 25th is the trolls. Nothing else is left in the Slums for party B.
+- **XP:** every floor passed (3,800; multi-class 1,900): GARRET 4,298, DURGIN 1,908, ALWYN 4,298, TOMAS 4,365, FAELAR
+  1,921, NESSA 4,230. Trained twice on the way (GARRET F2, the clerics C2 then C3, NESSA MU2, DURGIN thief 2).
+- **Grade:** 2 flags, written off (`p70/grade.log`): the Stinking Cloud and Friends scroll waits for NESSA's MU3 (a
+  level-2 spell: SCRIBE it then, Jeremy's rule); FAELAR SCRIBEs the Magic Missile scroll at his next camp.
+- **The down rule (Jeremy 11:22) in the tools from 11:25:** after a fight with a member down, the cures in hand only;
+  anyone downed not over half their HP ends the trip (the plan's `tripend` leg home, the inn). Used twice (p70m2, m4:
+  event 13 left NESSA, then FAELAR and NESSA, down: home). Before it, a reload at 3 down (OP_DOWNRELOAD=3).
+- **Losses:** 17 losses and reloads, none five in a row at one fight (`losses.md`): 5 on the walk out of the treasure
+  room at level 1 (a plan fault: no rest; fixed), event 6 twice, event 9 once, event 13 twice (a tool fault, a
+  stalemate). DURGIN's first pass (p70b14) left him at 56 XP to the others' 2,003 (down at both finds): redone (p70d).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F2 | 4298 | 23/23 | 2 | 15 | 18/00 15 16 12 16 14 | Banded Mail, Broad Sword +1, Shield +1 | Broad Sword +1, Shield +1 | - |
+| DURGIN | dwarf fighter/thief | F1/T2 | 1908 | 13/13 | 7 | 19 | 14 13 18 13 15 15 | 10 Arrows, Leather Armor +1, Broad Sword +1 | Short Bow +1 x2, Leather Armor +1, Broad Sword +1, 20 Arrows +1 | - |
+| ALWYN | human cleric | C3 | 4298 | 19/19 | 3 | 20 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield | - | BLESS x2, CURE LIGHT WOUNDS x2, HOLD PERSON x2, SLOW POISON |
+| TOMAS | human cleric | C3 | 4365 | 20/20 | 3 | 19 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS x2, CURE LIGHT WOUNDS x2, HOLD PERSON x3 |
+| FAELAR | elf fighter/magic-user | F1/MU1 | 1921 | 8/8 | 4 | 18 | 18/27 15 13 13 15 17 | 10 Arrows, Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | SLEEP |
+| NESSA | human magic-user | MU2 | 4230 | 10/10 | 5 | 20 | 15 16 18 14 16 13 | Bracers +4, Ring +1, 4 Darts | Bracers +4, Ring +1 | SLEEP x2 |
+
+Coins: platinum 2,011, gold 2; gems 2. Consumables: GARRET the magic-user scroll (Stinking Cloud, Friends) and a
+clerical scroll (Cure Light Wounds x2); DURGIN a magic-user scroll (Magic Missile). Movement: GARRET 9, DURGIN 9, ALWYN
+9, TOMAS 9, FAELAR 12, NESSA 12. PARTY STRENGTH 20.
+
 ## 2026-11-29 10:15 · M0: the party (New Phlan) · **PASS** (Player 70)
 
 Party B, made by keys (`create.py p70c1 plans/p70_party_b.txt --seed=70000001 --modify --begin`, 45 rolls; every key

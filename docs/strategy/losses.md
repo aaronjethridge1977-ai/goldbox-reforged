@@ -6,6 +6,19 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-29, the Slums at level 1-3 (2:20), party B: 17 losses and reloads, none five in a row at one fight (Player 70)
+
+- **The walk out of the treasure room (0,0) to 15,4, p70b7-b11 (5, all street bands):** party B at level 1, no hireling,
+  DURGIN at 0 HP and every spell spent; each try met a band within a few steps (SEARCH on: a band 5 steps in 14, ECL2
+  9B3A) and lost (3 wipes, 2 reloads at 3+ down). **A plan fault, not a hard fight:** no rest before the walk; fixed by
+  a rest in the room's dead end (p70b12-b14 home). No films (band fights; nothing for Jeremy to see).
+- **Event 6 (7,0: a kobold leader, 15 kobolds), p70j1-j2:** 3 down twice after three Sleeps; won at j3.
+- **Event 9 (3,3: 24 orcs), p70m1:** a wipe after two Sleeps and six Hold Persons; won at m2.
+- **Event 13 (0,7: 34 orcs), p70m2-m3:** m2 won, then lost to a tool fault (`allup` refused the inn's square with NESSA
+  down: fixed); m3 a stalemate (26 orcs and 2 leaders out of reach of members on QUICK, 601 s); won at m4.
+- The rest: band fights reloaded at 3+ down (OP_DOWNRELOAD) or stopped by the down rule's first form. Party B's
+  record in `tools/original_player/README.md` "Player 70".
+
 ## 2026-11-29, Cadorna's box room (the Textile House 4:2, event 21, 12,14): 7 losses (Player 69)
 
 - **The fight:** an ogre (21 HP, 2x2) and 22 hobgoblins (6 HP): 153 HP, opening at range; party A at CORVIN F3,

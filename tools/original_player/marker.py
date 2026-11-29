@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Player 70: the route's markers (Gold Box Guide 15's docs/strategy/poolrad-markers.md; Jeremy 2026-11-29 09:52,
-10:15). Reads a save (the CHRDAT records, the script flags) and the logs of the runs that led to it, and prints PASS /
+09:59). Reads a save (the CHRDAT records, the script flags) and the logs of the runs that led to it, and prints PASS /
 FAIL for each line of a named marker, then the party summary table (markers rule 3; Jeremy 09:55).
 
   marker.py <marker: M0..M10> <save dir> [--front=A,B] [--quiet] [--record]

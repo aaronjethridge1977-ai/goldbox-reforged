@@ -1,0 +1,62 @@
+# Player 70, M1 part c3: the Slums' big set fights at F2, F1/T2, C3, C3, F1/MU1, MU2 (from p70k2's `train2`, 3:0 4,12):
+# event 9 (3,3: 4 orc leaders, 20 orcs; 0x4ACD), event 13 (0,7: "GUARDS RUN TO INTERCEPT", 30 orcs, 4 leaders; 0x4ACF),
+# event 14 (1,5, behind 13: "A GATHERING OF MONSTER LEADERS", 5; 0x4AD0), event 15 (3,11: "YOU HAVE ALERTED THE
+# GUARDS", 33; 0x4AD8), then the floorboard chest behind it (4,10, SEARCH on; 0x4A83). Bands spent: a rest and a door
+# save before each; Sleeps and Hold Person by the tactics; the down rule (tripend c3home). Home, the inn.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU TAKE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+answer LOOSE FLOORBOARD|YES
+picks FAELAR SLEEP
+fightcheck on
+allup
+tripend c3home
+checkpoint c3town
+walk 0,4 through 25
+step W
+area 2:20
+walk 3,4 avoid 3,9,13,14,15,19,20
+prepare
+checkpoint pre9 healthy
+walk 3,3 avoid 3,13,14,15,19,20
+prepare
+walk 0,8 avoid 3,13,14,15,19,20
+prepare
+checkpoint pre13 healthy
+walk 0,7 avoid 3,14,15,19,20
+prepare
+checkpoint pre14 healthy
+walk 1,5 avoid 3,15,19,20
+prepare
+walk 2,11 avoid 3,15,19,20
+prepare
+checkpoint pre15 healthy
+walk 3,11 avoid 3,19,20
+prepare
+checkpoint pre16 healthy
+walk 4,10 avoid 3,19,20
+checkpoint chest healthy
+checkpoint c3home healthy
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+# (p70m2: `allup` refused the inn's square, an event, with NESSA down: the leg home walks without it)
+allup off
+walk 4,12 through 9,25
+innheal
+checkpoint c3done

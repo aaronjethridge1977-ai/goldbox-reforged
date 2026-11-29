@@ -24,7 +24,7 @@ plus the new bonus): each member's HP is logged before and after.
 twice more from CON (CHA, HP) and Right <n> times on the HP row: the HP the game counts for a roll at the new CON
 (CON 15: +1 a level). Each Right is checked to raise HP by 1; then KEEP.
 
---modify (Player 70; Jeremy 2026-11-29 09:52, 10:15; poolrad-markers.md M0): after the ADDs, MODIFY CHARACTER on
+--modify (Player 70; Jeremy 2026-11-29 09:52, 09:59; poolrad-markers.md M0): after the ADDs, MODIFY CHARACTER on
 every member: the human fighter's STR Right to 18/00 (the STR row is lit first); CON Right to 15 when below it (4
 Downs from STR); HP Right to the first level's top for the class and the new CON (6 Downs from STR: marker.max_hp1:
 each class's top die + its CON bonus, a multi-class the mean); nothing else. Every Right is checked to change the
