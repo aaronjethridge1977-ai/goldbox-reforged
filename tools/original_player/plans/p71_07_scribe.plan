@@ -1,0 +1,22 @@
+# Player 71, 7: NESSA (MU3 since p71e2) SCRIBEs Stinking Cloud from GARRET's scroll (the Lead's 13:22: the moment a
+# magic-user can), from p71e2's `town6` (3:0 4,12, the inn). p71_01's recipe: the scroll traded to her, a Sleep cast in
+# camp (LOSE IT) to free a slot, READ MAGIC memorized and cast, then SCRIBE. Friends stays on the scroll (no one wants
+# it; the take rule keeps the scroll). Her spells are memorized again in the next plan (picks are read once a plan).
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer LOSE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA READ MAGIC
+picks FAELAR SLEEP
+trade GARRET MAGIC USER SCROLL|NESSA
+campcast NESSA SLEEP
+prepare
+campcast NESSA READ MAGIC
+scribe NESSA STINKING CLOUD
+checkpoint scribed2
