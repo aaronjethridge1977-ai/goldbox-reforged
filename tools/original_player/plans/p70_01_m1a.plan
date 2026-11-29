@@ -1,0 +1,74 @@
+# Player 70, M1 part a (poolrad-markers.md M1; poolrad-xp-route.md tier 1, the loop: treasure first): the Slums' three
+# piles with no fight, SEARCH on (player.py sets it in 2:20): event 5, the stable's leather bag (5,2; 0x4ACC), event
+# 12, the treasure room (0,0; 0x4AD6: no guards, ECL2 AB05). Every fight
+# event avoided (ECL2 block 20 and the event map: 4 and 21 hold none). From `p70a1_shopped` (3:0 4,12). Party B at
+# level 1, no hireling: the front GARRET, ALWYN, TOMAS; DURGIN and FAELAR shoot; NESSA darts.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer LONG LEATHER BAG|YES
+answer LOOSE FLOORBOARD|YES
+answer DO YOU TAKE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+ready DURGIN -LONG SWORD, +SHORT BOW, +10 ARROWS
+ready FAELAR -LONG SWORD, +SHORT BOW, +10 ARROWS
+fightcheck on
+# p70b14 reached home with DURGIN at 56 XP (down when the bag and the room were found): redone from `in1` (p70d) with
+allup
+walk 0,4 through 25
+step W
+area 2:20
+inntrip
+walk 15,4 avoid 1,2,3,6,7,8,9,10,11,13,14,15,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+innheal
+walk 0,4 through 25
+step W
+area 2:20
+inntrip end
+prepare
+checkpoint in1
+# p70b1: a rest at 14,7 after two goblin bands drew orcs and kobolds: wiped. No rests in the Slums at level 1 (party
+# A's lesson, Player 65): `norest` (fight checkpoints cure only) to the inn.
+norest
+walk 5,2 avoid 1,2,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+checkpoint bag
+# p70b2-b6: no way to the floorboard chest (event 16, 4-5,9-11) but through event 15 (3,10-11: "YOU HAVE ALERTED THE
+# GUARDS", LOAD_MON 2 x12 and 3 x21, ECL2 AC03): not at level 1; after training (M1 part c). DURGIN came out of the
+# bag's walk at 0 HP: the cures first.
+cure
+walk 0,0 avoid 1,2,3,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20
+checkpoint room
+# p70b7-b11: from `room` (DURGIN 0 HP, the spells spent) the walk out lost to the street bands (wipes and 3-down
+# reloads). Rest in the treasure room's dead end first (a band at the rest is fought there), then out.
+norest off
+prepare
+checkpoint room2
+norest
+walk 15,4 avoid 1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint m1town1

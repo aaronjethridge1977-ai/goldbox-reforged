@@ -84,6 +84,8 @@
                                  while the party rests), an interrupted day counted, the cures on anyone hurt first;
                                  (Player 20) over when a fight's script moves the party to another area (the
                                  nomads' reward, then NEW_ECL 26 onto the band)
+  allup [off]                    (Player 70) the walks that follow stop as a reload rather than step onto their target's
+                                 event square with a member at 0 HP (the downed get no share of a pile's experience)
   marker M<n>                    (Player 70) the stop's marker: player.py refuses the plan unless marker M<n-1> passed
                                  (marker.py --record) in the save it starts from or one it came from
   approved <who> <time> [why]    (Player 70) the gate's override (the Lead's or Jeremy's approval, logged)
@@ -248,6 +250,15 @@ class Walk:
         if path is None:
             raise_stop(p, "walk: no route from %d,%d to %d,%d" % (x, y, self.x, self.y))
         nx, ny = path[1]
+        if getattr(self, "allup", False) and (nx, ny) == (self.x, self.y) and R.event(nx, ny):
+            # Player 70 (p70b2-b14: DURGIN at 0 HP when the Slums' bag and treasure room were found: 56 XP to the
+            # others' 2,003; the downed get no share, playbook section 6): `allup on`, never onto the walk's event
+            # square with a member down; a reload as a tactic instead (the last checkpoint with everyone up)
+            own = set(getattr(p, "start_names", None) or [])
+            down = [m["name"] for m in members(p.g.mem) if (not own or m["name"] in own) and m["hp"] <= 0]
+            if down:
+                raise_stop(p, "RELOAD: %s down before the event at %d,%d (allup: the downed get no share)" % (
+                    ", ".join(down), nx, ny))
         want = {(0, -1): "N", (1, 0): "E", (0, 1): "S", (-1, 0): "W"}[(nx - x, ny - y)]
         k = turn(f, want)
         if k == "up":
@@ -2914,6 +2925,7 @@ def load(path):
             pl.goals[-1].norest = getattr(pl, "norest", False)
             pl.goals[-1].bumps = getattr(pl, "bumps", 3)
             pl.goals[-1].look = getattr(pl, "look", False)
+            pl.goals[-1].allup = getattr(pl, "allup", False)
         elif cmd == "step":
             pl.goals.append(Step(rest.strip().upper()))
         elif cmd == "lightloot":
@@ -2977,6 +2989,8 @@ def load(path):
             pl.goals.append(CampCast(who, sp.strip(), to.strip()))
         elif cmd == "bumps":
             pl.bumps, pl.look = int(rest.split()[0]), "look" in rest.split()
+        elif cmd == "allup":        # Player 70: the walks that follow never step onto their event with a member down
+            pl.allup = rest.strip() != "off"
         elif cmd == "norest":
             pl.norest = rest.strip() != "off"
         elif cmd == "nocast":
