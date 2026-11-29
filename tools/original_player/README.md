@@ -1326,8 +1326,12 @@ every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general rules, `
 | 9c the trolls | `p63_09c_trolls.plan` (from `p62b1_pre20`, after `pre20`) | p63a1-a5 | 5 losses |
 | (the cloud-list check) | the same | p63c1, c2 | c1 lost before a troll fell; c2 stopped at VOSS's items page (fault 4) |
 | 9c after the fixes | the same | p63d1-d5 | **5 losses**: stuck-fights.md section 6 |
+| 10a the Temple of Bane (option (b)) | `p63_10a_bane.plan` (from `p62b1_pre20`; Player 21's route and two trips) | p63e1 | **done in one try** (16 min): 13 fights, 0 deaths, `bane_e` at the inn; only +147 XP a member (the orcs are cheap), arrows only |
+| 10b 1:24's hidden treasure | `p63_10b_bane_search.plan` (from `bane_e`; Player 41's `search on`, `revisit 5`) | p63f1-f6, g1-g2, h1 | f1-f6 stopped at the jewellery question (an answer added); g2: **the jewellery at 14,5 taken** (0x4A2E 48 -> 56), `bs_home`; the trap door (event 5, 10,9): 4 + 12 find rolls, never found; h1 stopped by the Lead's 19:50 note |
 
-**The measure (Player 63, 18:27-19:20, ~45 minutes of play):** 11 tries, 11 losses (wipes), 1 stop (c2), 0 wins,
+**Stopped 19:53 by the Lead's 19:50 note** (Jeremy: party A is remade from creation, CON 15 by MODIFY): the old party ends at `p63g2/bs_home` (3:0 the inn).
+
+**The measure, the trolls (Player 63, 18:27-19:20, ~45 minutes of play):** 11 tries, 11 losses (wipes), 1 stop (c2), 0 wins,
 0 reloads otherwise. Fights 1.6-5.4 minutes. Spent per try (reloaded): OSRIC's Bless, VOSS's Giant Strength, MAREN's
 potions as hurt. Unspent: the Manual, 2 Clerical Scrolls, the Restoration scroll.
 
