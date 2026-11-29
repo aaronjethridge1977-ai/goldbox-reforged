@@ -103,6 +103,12 @@ class Game:
         ds_ = self.mem.far(s, (o + 0x6E12 * 2 + 0x2A00) & 0xFFFF, 1)[0]
         return ds_, self.mem.u8(BLOCK)
 
+    def searching(self):
+        """Player 70: SEARCH mode, the scripts' 0x6DCA (1 while searching): the same buffer as the area's cell (seen:
+        3:0 0,4, S toggled it 0 -> 1 -> 0 there; DS:0x6DCA and the 0x49D2 buffer stayed 0)."""
+        s, o = self.mem.farptr(0x49D6)
+        return self.mem.far(s, (o + 0x6DCA * 2 + 0x2A00) & 0xFFFF, 1)[0]
+
     def party(self):
         """[(name, level, hp, max hp)] from the party's records: a list from the far pointer DS:0x5D96, each
         record's next at +0x104; name +0 (length first), max HP +0x32, HP +0x11B, levels +0x96..+0x9D,

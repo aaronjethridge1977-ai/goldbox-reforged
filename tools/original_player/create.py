@@ -1,6 +1,6 @@
 """Player 57: party creation in the original by keys (the training hall's CREATE NEW CHARACTER, ADD, BEGIN).
 
-  create.py <run> <party file> [--seed=<hex>] [--con=<n> [--hp-bonus=<n>]] [--begin]
+  create.py <run> <party file> [--seed=<hex>] [--con=<n> [--hp-bonus=<n>] | --modify] [--begin]
 
 A fresh DOSBox (orig.py's display and pids), the title, then for each line of the party file:
 CREATE NEW CHARACTER, the race, sex, class and alignment picked by name from the lists (End = next, as the
@@ -23,6 +23,12 @@ plus the new bonus): each member's HP is logged before and after.
 --hp-bonus=<n> (Player 65; the Lead's answer (b), 2026-11-28 21:08): with --con, on each member MODIFY raised, Down
 twice more from CON (CHA, HP) and Right <n> times on the HP row: the HP the game counts for a roll at the new CON
 (CON 15: +1 a level). Each Right is checked to raise HP by 1; then KEEP.
+
+--modify (Player 70; Jeremy 2026-11-29 09:52, 10:15; poolrad-markers.md M0): after the ADDs, MODIFY CHARACTER on
+every member: the human fighter's STR Right to 18/00 (the STR row is lit first); CON Right to 15 when below it (4
+Downs from STR); HP Right to the first level's top for the class and the new CON (6 Downs from STR: marker.max_hp1:
+each class's top die + its CON bonus, a multi-class the mean); nothing else. Every Right is checked to change the
+lit value; a value that stops short stops the run (no KEEP). Then KEEP.
 
 The Lead's creation rule (Player 57's post): reroll only until the class's prime need is met; every other score as
 rolled. No memory is written (the seed is set once at the start, as every run's).
@@ -227,6 +233,65 @@ class Creator:
         return st
 
 
+    def modify_full(self, m, con=15):
+        """Player 70 (--modify): STR 18/00 for the human fighter, CON to 15, HP to the first level's top."""
+        import marker
+        name = m["name"]
+        st = self.st()
+        names, hl = self.roster(st)
+        order = [n for _, n in names]
+        if name not in order:
+            raise SystemExit("modify: %s not in the party (%s)" % (name, order))
+        for _ in range(len(order) + 1):
+            if hl == name:
+                break
+            k = "home" if hl in order and order.index(hl) > order.index(name) else "end"
+            st = self.key(k, "roster to %s" % name)
+            _, hl = self.roster(st)
+        if hl != name:
+            raise SystemExit("modify: could not light %s" % name)
+        st = self.menu(st, "MODIFY CHARACTER")
+        if "MODIFY CHARACTER" not in st["bottom"] or name not in st["rows"][1]:
+            raise SystemExit("modify: not at %s's MODIFY page: %r" % (name, st["bottom"]))
+        sc = scores(st["rows"])
+        self.log("MODIFY %s before: %s" % (name, " ".join("%s %d%s" % (k, v[0], "/%02d" % (v[1] % 100) if v[1] else "")
+                                                           for k, v in sc.items())))
+        row = 0      # 0 STR, 1 INT, 2 WIS, 3 DEX, 4 CON, 5 CHA, 6 HP
+
+        def to(r):
+            nonlocal st, row
+            while row < r:
+                st = self.key("down", "to row %d" % (row + 1))
+                row += 1
+
+        def up(what, done, limit):
+            nonlocal st
+            for _ in range(limit):
+                if done(scores(st["rows"])[what]):
+                    return
+                was = scores(st["rows"])[what]
+                st = self.key("right", "%s up (%s)" % (what, was))
+                if scores(st["rows"])[what] == was:
+                    raise SystemExit("modify: Right did not change %s %s (%s)" % (name, what, was))
+            if not done(scores(st["rows"])[what]):
+                raise SystemExit("modify: %s %s short after %d Rights: %s" % (name, what, limit,
+                                                                            scores(st["rows"])[what]))
+        if m["race"] == "HUMAN" and m["class"] == "FIGHTER":
+            up("STR", lambda v: v == (18, 100), 120)
+        to(4)
+        up("CON", lambda v: v[0] >= con, 10)
+        n = scores(st["rows"])["CON"][0]
+        levels = {c: 1 for c in m["class"].split("/")}
+        top = marker.max_hp1({"levels": levels, "con": n})
+        to(6)
+        up("HP", lambda v: v[0] >= top, 20)
+        sc = scores(st["rows"])
+        self.log("MODIFY %s after: %s (the top %d; kept)" % (name, " ".join(
+            "%s %d%s" % (k, v[0], "/%02d" % (v[1] % 100) if v[1] else "") for k, v in sc.items()), top))
+        st = self.key("k", "keep")
+        return st
+
+
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     opts = dict(x[2:].split("=", 1) if "=" in x else (x[2:], "1") for x in sys.argv[1:] if x.startswith("--"))
@@ -263,7 +328,10 @@ def main():
             continue
         total += c.create(m)
     c.add([m["name"] for m in party])
-    if "con" in opts:
+    if "modify" in opts:
+        for m in party:
+            c.modify_full(m)
+    elif "con" in opts:
         for m in party:
             if c.cons.get(m["name"], 99) < int(opts["con"]):
                 c.modify_con(m["name"], int(opts["con"]), int(opts.get("hp-bonus", 0)))
