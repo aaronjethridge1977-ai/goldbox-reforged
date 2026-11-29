@@ -1316,6 +1316,48 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 64 (2026-11-28): the new party A by creation and MODIFY; the party grade (`grade.py`)
+
+Jeremy's 19:48/19:52 decision (ideas Decisions 2026-11-28 19:52): party A remade, the same six classes, CON raised to
+15 by MODIFY CHARACTER. Lab `p64/` (`grade.log`: every grade and its write-offs).
+
+**Creation** (`create.py p64c1 plans/p64_party_a.txt --seed=64000001`, then MODIFY by hand-keys in DOSBox, logged in
+`logs/p64c1.log`; reproduced by `create.py p64c2 ... --con=15`, the same rolls and the same result). MODIFY's keys: the
+hall's roster cursor moves with Home (up) and End (down); MODIFY CHARACTER opens the lit member's sheet with STR lit
+(purple); Down steps INT, WIS, DEX, CON, CHA, HP; Right raises the lit value by 1; KEEP keeps, EXIT drops every change.
+
+| member | race, class, alignment | rolls | scores as rolled (sheet) | CON after MODIFY | HP |
+|---|---|---|---|---|---|
+| CORVIN | human male fighter, LG | 37 (STR 18/xx) | STR 18/07 INT 13 WIS 14 DEX 14 CON 16 CHA 11 | 16 | 8 |
+| BROK | dwarf male fighter/thief, NG | 1 | STR 16 INT 15 WIS 13 DEX 14 CON 14 CHA 14 | **15** | 5 |
+| ISOLDE | human female cleric, LG | 14 (WIS 16+) | STR 16 INT 15 WIS 16 DEX 14 CON 10 CHA 14 | **15** | 5 |
+| BERIC | human male cleric, NG | 2 (WIS 16+) | STR 15 INT 10 WIS 18 DEX 15 CON 15 CHA 15 | 15 | 6 |
+| ELANDOR | elf male fighter/magic-user, CG | 1 | STR 15 INT 14 WIS 15 DEX 15 CON 16 CHA 18 | 16 | 7 |
+| MIRA | human female magic-user, NG | 2 (INT 16+) | STR 14 INT 16 WIS 10 DEX 12 CON 12 CHA 18 | **15** | 2 |
+
+**The original doesn't recount HP after MODIFY raises CON** (reported to the Lead): the sheet kept BROK 5, ISOLDE 5,
+MIRA 2 through each Right and after KEEP (frames: the MODIFY page at CON 15, the roster after KEEP); second look, the
+save's bytes: the three unmodified members have max HP 0x32 = 0xB1 (the roll) + CON bonus (CORVIN 6 + 2, BERIC 5 + 1,
+ELANDOR 5 + 2), the three modified 0x32 = 0xB1 (5, 5, 2). MODIFY's own HP row knows the new bonus: MIRA's HP rises
+by Right to 5 at most (d4 + 1), ELANDOR's to 9 (both left by EXIT, unchanged). Start save **`p2start/p64_party_a`**
+(3:0 0,4 W 00:00, ENCAMP, SAVE H; no items).
+
+**`grade.py <save dir> [--front=A,B] [--room="troll ogre"] [--door] [--plan=<plan>] [--log=<file>] [--what=<text>]`**
+(new, general): the party grade on the Lead's spec (2026-11-28 20:00, with Jeremy's 19:58-20:00 spell rules): HP
+against the 1e average for class, level and CON; the front holders' ACs and every base THAC0 (0x2D) against the
+level's; movement (0x11C) with load and allowance (ledger.py); gear (spare body armour, a better weapon unreadied, bows
+and arrows for the back fighters, arrows with a member who can't shoot, darts for a pure magic-user); spells (Stinking
+Cloud the first level-2 spell unless a scroll of it is at hand to SCRIBE, Knock not before it, Sleep or Stinking Cloud
+memorized, Hold Person only where the room has persons, every slot memorized, magic-user scrolls to SCRIBE);
+consumables (at a door, each wants a plan line: `uses <carrier>`, or a `trade` to a `uses` member). Each line ok /
+FLAG / note; exit 1 on any flag. **The test, Guide 15's sheet** (`p61k1_pre20`, `--front=VOSS,GRUM --room="troll
+ogre" --door --plan=plans/p63_09c_trolls.plan`): 19 flags, every cause the sheet lists: (1) MAREN, OSRIC, the CURATE
+at movement 6 (load and coins; the spare Chain Mail +1); (2) GRUM front with 8 HP, under the average (and SYLVAR,
+MAREN, TAVIN under theirs); (4) Hold Person memorized by MAREN x4, OSRIC x2, the CURATE x1 in a room of non-persons; (5)
+arrows with MAREN, OSRIC, TAVIN (no fighter class), SYLVAR's bow unreadied, TAVIN without darts; and the two clerical
+scrolls with no plan line. The creation grade (`p64_party_a`): 12 flags: HP BROK, ISOLDE, MIRA (MODIFY: written off,
+to the Lead); AC, gear, spells (no armour, bows, darts or memorized spells yet: New Phlan's shops and the first camp).
+
 ## Player 63 (2026-11-28): the trolls with the guide's whole plan; four tool faults fixed; still stuck (11 losses)
 
 The Lead's 18:23 answer (a). Lab `p63/` (`reload.txt` lists every try), saves `p2start/p62b1_pre20` (the start);
