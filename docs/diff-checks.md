@@ -178,7 +178,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   a setting (`GBR_GAME=curse`); Curse boots on :99 from main's own copy, a save is made to order (`mksave.py`: any
   block and square, ECL variables, XP, coins, items, as Pool's), the seed is set (the same seed gave the same tavern
   brawl screen twice, another seed a different one) and the dice trace logs every draw with its caller in Curse's
-  GAME.OVR. Not yet: statediff (ours doesn't load Curse yet), Curse's fight state in the trace (Pool's DS addresses).
+  GAME.OVR. Pool characters import: a Pool save's character files in Curse's save folder are listed by ADD
+  CHARACTER, POOL (check 23's party; ARN added and saved: the first imported record to compare against). Not yet: statediff (ours doesn't load Curse yet), Curse's fight state in the trace (Pool's DS addresses).
 - **ECL3.21's and ECL6.69's bands never use rows 7-12 (Curse, new area; no change: ours doesn't run Curse yet).** The
   region-level step code is dead (no square table holds 64-127 but 100) and NEW_ECL clears 4C00-4C1F (Talonius'
   Curse EclInit), so [4C07] is 0 there. Seen in DOSBox: [4C07] poked to 2 in a made save read 0 after the step into
