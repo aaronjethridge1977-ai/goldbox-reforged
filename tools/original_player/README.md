@@ -1316,6 +1316,48 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 71 (2026-11-29): M1 ruled and passed; M2 (Kuto's Well, Norris) and M3 (the Library) passed; the down rule on a step; `bashdoor`
+
+The Lead's 13:20 ruling on M1 (ba9a118). Lab `p71/` (`reload.txt`, `m1_checkin3.txt`, `m2_checkin.txt`,
+`m3_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M1's scroll flags | `p71_01_scribe.plan`, `p71_02_sleep.plan` | p71a1-a2, b1 | a1 a plan fault (picks are read once a plan); **FAELAR SCRIBEs Magic Missile**; **M1 PASS** (`m1sleep`) |
+| M2a, the rug | `p71_03_m2a.plan` | p71c1-c9 | the entry's bands (13-15,4) nearly every entry: c1, c3, c8 home by the down rule, c2 a stalemate, c4 a reload (the rests drew 9 bands: cures only since), c5 a wipe on the leg home, c7 a reload (the step's fight: fixed); **c9 the rug** (`welldone`) |
+| FAELAR F2 | `p71_05_train.plan` | p71d1 | F2 (12 HP); DURGIN's bow readied (he still guards: the tactics never fired it) |
+| the rug's gear, NESSA MU3 | `p71_06_town.plan`, `p71_07_scribe.plan` | p71e1-e2, f1 | e1 the shop locked after hour 14 (`innwait` since); Banded Mail +1 on GARRET, the Bracers to DURGIN (AC 7 -> 4), darts; **NESSA MU3** (learnt Mirror Image), **SCRIBEd Stinking Cloud** |
+| M2b, Norris | `p71_04_m2b.plan` | p71g1-g6 | g1 a camp cast of Mirror Image (not on the camp list) stopped; g2 the `answerfrom` lines in the header (never climbed down); g3 home by the down rule, then no route from the top; **g4 Norris won at the first try**, but home without the bandits' treasure (reloaded from `norris`); **g5 the treasure (13,1)**; g6 City Hall (`m2clerk`) |
+| training, Friends | `p71_08_train.plan`, `p71_09_train.plan`, `p71_10_scribe.plan`, `p71_11_memorize.plan` | p71h1-h2, i1-i3, j1, k1 | h1 an empty `buy` skipped the pooltake; h2 the gems sold, coins pooled (movement 9-12), no one trained (**each trainee pays from his own purse**); i1-i2 the LEARN list's title and a glyph row taken (fixed); **i3 DURGIN F2/T3, ALWYN and TOMAS C4, FAELAR MU2** (Burning Hands); NESSA SCRIBEs Friends; **M2 PASS** (`m2done`) |
+| M3, the Library | `p71_12_m3.plan` | p71l1-l4 | l1 a reload (surprised lizard men fought: WAIT since); l2 BASH failed once and left the menu; **l3 `bashdoor`: the door gave at try 7; the jar and the book**; l4 home (`libdone`) |
+| GARRET F4 | `p71_13_train.plan` | p71m1 | **F4** (45 HP); **M3 PASS** (`m3done`) |
+
+**New, general (tools):**
+- **The down rule sees a fight on a `step`** (plans.py Walk; p71c7: the well's entry fight came on `step W`, ALWYN down,
+  and the next walk counted fights from its own start): a walk's first look takes the fights since the last walk
+  looked (`p.fights_seen`).
+- **`bashdoor <dir> <away> <n>`** (plans.py BashDoor): a locked door BASHed until it gives; after a refusal, a step
+  `<away>` and back (a failed BASH leaves the door's menu until the party steps onto another square: GAME.OVR's door
+  flags, our main.gd `_step_into`). Answer the menu without BASH with EXIT (`LOCKED.  PICK KNOCK EXIT|EXIT`).
+- **The LEARN list** (plans.py `_seq`): the title row (`<NAME>'S SPELLS TO CHOOSE FROM`) and rows of unread glyphs
+  are no spells (p71i1-i2: Home sent for ever).
+- **grade.py:** a magic-user scroll with Stinking Cloud isn't a flag while no magic-user has a level-2 slot (the
+  Lead's 13:22: SCRIBE it at the first). **marker.py:** a max HP under the average (the roll) is written off, listed
+  as a note (Players 65 and 70 did it by hand; the Lead may veto: board).
+
+**Learnt:** (*code*, ECL8 block 29) the bandits' treasure is event 13 at 13,1 on the catacombs' map, open while
+scratch 0x4A0F is 250 (Norris' win; leaving the area clears it); the event table is at AFD0 (the ON_GOTO's
+COPY_MEM base AFCE + 2: event 6, the secret door at 5,8, and event 12, Norris, check). (*seen*) Kuto's Well's entry
+(13-15,4) met a band on 8 of 11 entries until 0x4A22 reached 9-10. The Library's 8,1 S door bashes at 18/00.
+In the shops and halls the trainee pays his own fee. A cheap band that avoids or is surprised by the party is let go
+(WAIT; Jeremy's band rule): the plans' answers now say so. **The original's QUICK stall** (p71c2): NESSA on QUICK
+(the tactics' 9 idle turns) drew dice for 600 s, the screen unchanged, no key wanted (3 lizard men standing).
+
+**The measure (Player 71, 13:16-15:40):** 34 runs: 17 reached their goal (3 of them home by the down rule), 3
+reloads as a tactic, 1 wipe, 1 stalemate, 12 plan or tool faults (g3's a down-rule trip that stopped); 0 deaths in wins. XP 4,298 -> 8,264 (GARRET),
+1,908 -> 3,422 (DURGIN), 4,298 -> 8,103 (ALWYN), 4,365 -> 8,331 (TOMAS), 1,921 -> 3,666 (FAELAR), 4,230 -> 8,231
+(NESSA). **Resume:** `p2start/p71m1_m3done` (3:0 4,12, the inn; M3 PASS).
+
 ## Player 70 (2026-11-29): the route's markers (`marker.py`), the gate, SEARCH on by area; party B made (M0 PASS)
 
 Jeremy's 09:52 and 09:59 (party A stops; a new party; the route gated by markers, a check-in at each; no hireling);

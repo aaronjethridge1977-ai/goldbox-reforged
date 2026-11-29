@@ -8,6 +8,7 @@
   walk 12,9 avoid 9,12,16        (Player 13) the route crosses every event square but those (main's bot's tour in
                                  `explore 9 12 16`: main.gd _find_path walks round only the plan's left-out events)
   step W                         face W and step (into an event square)
+  bashdoor S N <n>               (Player 71) a locked door BASHed: step S; refused, step N and back, up to n tries
   checkpoint <name>              ENCAMP, SAVE to the run's slot, index line, copy to .lab/player/saves
   exit 7:26                      walk is over when the party is in that area
   answer <words>|type:<WORD>      (Player 13) once: the word's letters, then Enter (a script's typed answer)
@@ -387,6 +388,53 @@ class Step:
         if k == "up" or p.on_band():
             self.sent = p.g.nkeys + 1
         return False, k, "step %s from %d,%d" % (self.d, x, y)
+
+
+class BashDoor:
+    """Player 71: `bashdoor <dir> <away> <n>`: a locked door BASHed until it gives. A failed BASH takes BASH off the
+    door's menu until the party steps onto another square (GAME.OVR's door flags, set again on every step: our
+    main.gd _step_into), so after each refusal the party steps <away> and back, up to n tries (Mendor's Library's
+    kind-3 doors: only 18/91+ strength has a chance, 18/00 a d6 of 1-2). The plan's answers say BASH, then EXIT."""
+    def __init__(self, d, away, n):
+        self.d, self.away, self.n = d, away, n
+        self.start = None
+        self.phase, self.sent, self.tries = "try", None, 0
+
+    def __repr__(self):
+        return "bashdoor %s %s %d" % (self.d, self.away, self.n)
+
+    def next(self, p):
+        x, y, f = p.where()
+        if self.start is None:
+            self.start = (x, y)
+        back = "NESW"[("NESW".index(self.away) + 2) % 4]
+        if self.phase == "try":
+            if (x, y) != self.start:
+                p.note("bashdoor", "the door %s of %d,%d gave at try %d" % (self.d, self.start[0], self.start[1],
+                                                                            self.tries + 1))
+                return True, None, ""
+            if self.sent is not None and p.g.nkeys > self.sent:
+                self.tries += 1
+                if self.tries >= self.n:
+                    raise_stop(p, "bashdoor: the door %s of %d,%d held %d tries" % (self.d, x, y, self.tries))
+                p.note("bashdoor", "try %d refused: step %s and back" % (self.tries, self.away))
+                self.phase, self.sent = "away", None
+            else:
+                k = turn(f, self.d)
+                if k == "up":
+                    self.sent = p.g.nkeys + 1
+                return False, k, "bashdoor: step %s from %d,%d (try %d)" % (self.d, x, y, self.tries + 1)
+        if self.phase == "away":
+            if (x, y) != self.start:
+                self.phase = "back"
+            else:
+                return False, turn(f, self.away), "bashdoor: step %s from %d,%d" % (self.away, x, y)
+        if self.phase == "back":
+            if (x, y) == self.start:
+                self.phase = "try"
+                return False, turn(f, self.d), "bashdoor: face %s at %d,%d" % (self.d, x, y)
+            return False, turn(f, back), "bashdoor: step %s from %d,%d" % (back, x, y)
+        return False, None, ""
 
 
 # Player 21: main's bot's order of want for a magic-user's new spell at training (bot.gd LEARN_ORDER, by name)
@@ -3080,6 +3128,9 @@ def load(path):
             pl.goals[-1].aliases = pl.aliases
         elif cmd == "step":
             pl.goals.append(Step(rest.strip().upper()))
+        elif cmd == "bashdoor":     # Player 71: bashdoor <dir> <away> <n>
+            a = rest.split()
+            pl.goals.append(BashDoor(a[0].upper(), a[1].upper(), int(a[2]) if len(a) > 2 else 12))
         elif cmd == "lightloot":
             pl.goals.append(LightLoot(rest.strip() == "on"))
         elif cmd == "manualread":    # Player 48: the Manual of Bodily Health is read: deaths are reloads again

@@ -1,0 +1,31 @@
+# Player 71, 13: M3's training (the marker: train, then the check-in), from p71l4's `libdone` (3:0 4,12, the inn):
+# GARRET F4 (8,264 over 8,001; the fighters' hall, his own platinum). No one else has a level's XP. The inn.
+marker M3
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer 'WELL?'|TALK
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer DO YOU WANT TO TRAIN|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer CHOOSE A FUNCTION|seq:trainF4:@GARRET,t,y,b
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP
+restuntil 8
+alias 3:11
+walk 8,1 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step N
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint m3done
