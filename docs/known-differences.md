@@ -9,6 +9,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 ## Game state
 
 - The move lock (ECL 0x6DC9, 255 = the step is refused): the original clears it as it refuses the step and at every walking menu, ours before the next step, so a save made after a refused step holds 255 in ours, 0 in the original. No script reads it; play is the same. Any 3D area. Game state (the saved image only), main path. Main chat 166, docs/diff-checks.md "Chat 166" (the bank sweep).
+- The record's derived bytes: the original stores the attack level (+0x6B), thief skills (+0x77-0x7E), the fight's order number (+0xBF), the item count (+0xC7), hands readied (+0x100), the save bonus (+0x101) and attacks this round (+0x113) as it works a character out; ours works them out when used and leaves the bytes as loaded. MODIFY's KEEP sets the NPC treasure share (+0x85) to 1 in the original, 0 in ours (it counts only for an NPC at the treasure split). Play is the same. Game state (the saved image only), main path. Main chat 167, docs/diff-checks.md "Chat 167" (the record sweep).
 - The approach distance and the training hall's class mask (ECL 0x6DC1, 0x6DA8): ours zeroes them after an encounter or a training where the original keeps the last value; both are set again before each use. Game state (the saved image only), main path. Main chat 166, the bank sweep.
 
 ## Input

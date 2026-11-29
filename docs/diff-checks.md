@@ -172,6 +172,37 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 167: the record sweep (every byte of the 285-byte record, all 607); the morale clamp; Curse's figure table
+
+- **The record sweep** (a scratch, `/tmp/wt167`: statediff printing `REC <name> <offset>` for every byte of each member's
+  record that differs; the full set, 983 s; lab `data/c167/rec/`: `full.log`, `names.txt`, `fail/`, `tally.py` per
+  offset against the check's start record: ours kept the start's value O, the original kept it T, neither N;
+  `tally.txt`). 115 offsets differ somewhere. **No difference in play found.** By kind:
+  - *Pointers* (0x7F effects, 0xC8 items, 0xCC-0xFF readied, 0x104 next, 0x108 combat): addresses, not compared.
+  - *Already handled* (memorized order 0x17-0x2B, the cleric spell book 0x33-0x6A, the cache 0x110-0x11A, the slots
+    0xB2-0xB7 and base THAC0 0x2D: statediff's sets, `levels` and `cache` files): as before.
+  - *Lab starts* (checks 201-244, 135, 140, ...: levels poked by hand with highest level 1; the original recounts base
+    THAC0, saves 0x6D-0x71 and highest level as the character joins: chat 133's note).
+  - *Derived bytes ours works out live and never stores* (Talonius' Pool v1.3 RecalcStats and the fight's setup store
+    them): attack level 0x6B (the fighter level for a character of a race, else 1: ours' sweep reads the fighter level,
+    combat.gd `sweep`), thief skills 0x77-0x7E (ours `thief_skill`), the fight's order number 0xBF, the item count
+    0xC7 (ours writes it on export only), hands readied 0x100, the save bonus 0x101, attacks this round 0x113. O in
+    every check (ours keeps the start's byte). Saved image only: one line in known-differences.
+  - *A lab key:* 0x10F QUICK for BAKSHI in checks 71, 77, 80, 445 (ours 1, the original 0): BAKSHI was down before his
+    turn; the lab's `quickall` stands for Q at each member's turn (the original's Q sets only the one acting:
+    Talonius' v1.3 Combat 'Q'), ours' `quick_all` sets every member at once. Alt-Q (every creature, the downed too)
+    matches ours'. Not a play difference.
+  - *MODIFY's KEEP* (check 350, ZED): the original sets the NPC treasure share 0x85 to 1 (v1.3 ModifyCharacterMenu),
+    ours leaves 0. The share counts only for an NPC-flagged member at the treasure split: saved image only
+    (known-differences; a one-line ready edit for Combat's `scripts/ui/character_modify.gd`, board).
+- **The encounter's morale over 100 is cut to 100 as a fight starts** (main path, game state, saved image only):
+  Talonius' Pool v1.3's fight setup, beside clearing 0x6E33; ours (ecl_vm.gd, at COMBAT) now does the same. Its
+  known-differences line removed.
+- **Curse's figure table** (lab, `trace.py` POS lines for Curse): DS:0x66BD + 4 x figure (x, y, aux, size; the count + 1
+  at 0x66C0), found from chat 166's MOVE snaps (figure 6's y at 0x66D6, 10 -> 9 in the snaps' arena numbering; chat
+  166 read it as "moves left") and seen live (Tilverton's tavern, PUNCH BARKEEP: 16 figures, the party at 23-27, 9-13,
+  the patrons at 32-37, 11-15). The occupancy grid is DS:0x6871 + y x 50 + x: chat 166's 0x69E0 is 367 bytes into it.
+
 ## Chat 166: the bank sweep (a one-choice menu's answer, the scratch cells, the rest period); Curse's lab; ECL3.21's and 6.69's region level
 
 - **Curse in main's lab** (Methods 10's first piece; tools/lab/README.md "Chat 166"): the lab's tools take the game as
