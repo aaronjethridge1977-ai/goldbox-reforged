@@ -1,6 +1,6 @@
 """Player 57: party creation in the original by keys (the training hall's CREATE NEW CHARACTER, ADD, BEGIN).
 
-  create.py <run> <party file> [--seed=<hex>] [--begin]
+  create.py <run> <party file> [--seed=<hex>] [--con=<n>] [--begin]
 
 A fresh DOSBox (orig.py's display and pids), the title, then for each line of the party file:
 CREATE NEW CHARACTER, the race, sex, class and alignment picked by name from the lists (End = next, as the
@@ -13,6 +13,12 @@ The party file, one member a line (`#` comments):
 need: `-` (the first roll the game offers), or tests on the shown scores joined by spaces, all to hold:
   STR>=18/01 (exceptional Strength), WIS>=16, INT>=16 ... (the sheet's numbers: the game's own adjustments in)
 Alignments: the first one the game's list offers.
+
+--con=<n> (Player 64; Jeremy 2026-11-28 19:52): after the ADDs, MODIFY CHARACTER raises CON to <n> on every member
+below it, nothing else (the roster's cursor: Home up, End down; in MODIFY the cursor starts on STR, Down steps to INT,
+WIS, DEX, CON, CHA, HP; Right raises the lit score by 1; KEEP keeps, EXIT drops the changes). **The original doesn't
+recount HP for the new CON** (Player 64: max HP 0x32 stays the rolled 0xB1; MODIFY's HP row would allow the rolled HP
+plus the new bonus): each member's HP is logged before and after.
 
 The Lead's creation rule (Player 57's post): reroll only until the class's prime need is met; every other score as
 rolled. No memory is written (the seed is set once at the start, as every run's).
@@ -73,6 +79,7 @@ class Creator:
         self.run = run
         self.logf = open(os.path.join(LAB, "logs", run + ".log"), "a")
         self.g = None
+        self.cons = {}
 
     def log(self, *a):
         s = "%s %s" % (time.strftime("%H:%M:%S"), " ".join(str(x) for x in a))
@@ -143,6 +150,7 @@ class Creator:
             st = self.key("n", "reroll (%s)" % m["need"])
             tries += 1
         self.log("KEPT %s after %d tries: %s" % (m["name"], tries, line))
+        self.cons[m["name"]] = sc["CON"][0]
         st = self.key("y", "keep")
         for ch in m["name"]:
             st = self.key("space" if ch == " " else ch.lower(), "name")
@@ -169,6 +177,42 @@ class Creator:
             self.log("ADDED %s | %s" % (n, st["bottom"]))
             if "EXIT" in st["bottom"].split() and "CHOOSE A FUNCTION" not in st["bottom"]:
                 st = self.key("e", "back to the menu")
+
+    def roster(self, st):
+        """[(row, name)] of the party list (rows 4-9) and the lit name."""
+        lines, hl = self.lit(st, 4, 10)
+        return [(r, t.split()[0]) for r, t in lines], (hl.split()[0] if hl else None)
+
+    def modify_con(self, name, con):
+        st = self.st()
+        names, hl = self.roster(st)
+        order = [n for _, n in names]
+        if name not in order:
+            raise SystemExit("modify: %s not in the party (%s)" % (name, order))
+        for _ in range(len(order) + 1):
+            if hl == name:
+                break
+            k = "home" if hl in order and order.index(hl) > order.index(name) else "end"
+            st = self.key(k, "roster to %s" % name)
+            _, hl = self.roster(st)
+        if hl != name:
+            raise SystemExit("modify: could not light %s" % name)
+        st = self.menu(st, "MODIFY CHARACTER")
+        if "MODIFY CHARACTER" not in st["bottom"] or name not in st["rows"][1]:
+            raise SystemExit("modify: not at %s's MODIFY page: %r" % (name, st["bottom"]))
+        sc = scores(st["rows"])
+        self.log("MODIFY %s before: CON %d HP %d" % (name, sc["CON"][0], sc["HP"][0]))
+        for _ in range(4):
+            st = self.key("down", "to CON")
+        while scores(st["rows"])["CON"][0] < con:
+            was = scores(st["rows"])["CON"][0]
+            st = self.key("right", "CON up")
+            if scores(st["rows"])["CON"][0] != was + 1:
+                raise SystemExit("modify: Right did not raise CON (%d -> %d)" % (was, scores(st["rows"])["CON"][0]))
+        sc = scores(st["rows"])
+        self.log("MODIFY %s after: CON %d HP %d (kept)" % (name, sc["CON"][0], sc["HP"][0]))
+        st = self.key("k", "keep")
+        return st
 
 
 def main():
@@ -207,6 +251,10 @@ def main():
             continue
         total += c.create(m)
     c.add([m["name"] for m in party])
+    if "con" in opts:
+        for m in party:
+            if c.cons.get(m["name"], 99) < int(opts["con"]):
+                c.modify_con(m["name"], int(opts["con"]))
     if "begin" in opts:
         c.key("b", "BEGIN ADVENTURING")
     c.log("END created %d, %d rolls in all" % (len(party), total))

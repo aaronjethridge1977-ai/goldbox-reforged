@@ -1,0 +1,10 @@
+# Player 64: party A remade (Jeremy 2026-11-28 19:48/19:52; ideas Decisions 19:52): Player 57's six classes, new names.
+# The rule: reroll only until the class's prime need; every other score as rolled; then MODIFY CHARACTER raises CON to
+# 15 on any member below it, nothing else modified (create.py --con=15).
+# NAME | race | sex | class | alignments (first offered) | need
+CORVIN  | HUMAN | MALE   | FIGHTER            | LAWFUL GOOD | STR>=18/01
+BROK    | DWARF | MALE   | FIGHTER/THIEF      | NEUTRAL GOOD, CHAOTIC GOOD, LAWFUL GOOD | -
+ISOLDE  | HUMAN | FEMALE | CLERIC             | LAWFUL GOOD | WIS>=16
+BERIC   | HUMAN | MALE   | CLERIC             | NEUTRAL GOOD, LAWFUL GOOD | WIS>=16
+ELANDOR | ELF   | MALE   | FIGHTER/MAGIC-USER | CHAOTIC GOOD, NEUTRAL GOOD | -
+MIRA    | HUMAN | FEMALE | MAGIC-USER         | NEUTRAL GOOD, CHAOTIC GOOD | INT>=16
