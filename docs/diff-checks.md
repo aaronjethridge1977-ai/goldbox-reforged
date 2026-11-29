@@ -179,7 +179,13 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   block and square, ECL variables, XP, coins, items, as Pool's), the seed is set (the same seed gave the same tavern
   brawl screen twice, another seed a different one) and the dice trace logs every draw with its caller in Curse's
   GAME.OVR. Pool characters import: a Pool save's character files in Curse's save folder are listed by ADD
-  CHARACTER, POOL (check 23's party; ARN added and saved: the first imported record to compare against). Not yet: statediff (ours doesn't load Curse yet), Curse's fight state in the trace (Pool's DS addresses).
+  CHARACTER, POOL (check 23's party; ARN added and saved: the first imported record to compare against). **The import,
+  field by field** (lab `data/c166/imp/conv.py <pool .SAV> <curse .SAV>`, against Talonius' Curse ConvertPoolRecord,
+  read only): every field the convert copies came over (name, race, class, age, HP, spells known, saves, levels, XP,
+  portrait, icon, status ...); the coins become 300 platinum alone; the items go (count 0); the record is then worked
+  out without gear (load 300, THAC0 0x30, AC, damage 1d2+6, movement 12, attack level 1 -> 6); **the convert's quirk**:
+  Strength's permanent score becomes the race's exceptional-strength maximum when that is higher (ARN: permanent 100,
+  current 18; VIEW shows the current, 18(00)). For our own import when ours loads Curse. Not yet: statediff (ours doesn't load Curse yet), Curse's fight state in the trace (Pool's DS addresses).
 - **The bank sweep: a one-choice menu's answer, the scratch cells and the rest period (game state, main path; fixed,
   f8508a30).** A scratch statediff comparing the save's other banks too (0x4B00-0x4CFF, 0x6B00-0x6EFF, 0x9700-0x98FF;
   Pool's save keeps all three, statediff only 0x4900-0x4AFF) over the 607 checks (lab `data/c166/bank/`, `tally.py`:
