@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 63 (2026-11-28): the trolls with the guide's whole plan; four tool faults fixed; still stuck (11 losses)
+
+The Lead's 18:23 answer (a). Lab `p63/` (`reload.txt` lists every try), saves `p2start/p62b1_pre20` (the start);
+every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general rules, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 9c the trolls | `p63_09c_trolls.plan` (from `p62b1_pre20`, after `pre20`) | p63a1-a5 | 5 losses |
+| (the cloud-list check) | the same | p63c1, c2 | c1 lost before a troll fell; c2 stopped at VOSS's items page (fault 4) |
+| 9c after the fixes | the same | p63d1-d5 | **5 losses**: stuck-fights.md section 6 |
+
+**The measure (Player 63, 18:27-19:20, ~45 minutes of play):** 11 tries, 11 losses (wipes), 1 stop (c2), 0 wins,
+0 reloads otherwise. Fights 1.6-5.4 minutes. Spent per try (reloaded): OSRIC's Bless, VOSS's Giant Strength, MAREN's
+potions as hurt. Unspent: the Manual, 2 Clerical Scrolls, the Restoration scroll.
+
+**Plan lines (general):** the potions by their item bytes (raw[61]: 0x03 Extra Healing, 0x52 Giant Strength, 0x55
+Healing; the sheet and the game show "POTION" for each unidentified one), `trade` to the drinker, `uses <M> POTION r1
+swap=SHIELD` (`hurt=<hp>` for a heal); `ready SYLVAR -SHIELD, -BROAD SWORD, +SHORT BOW, +20 ARROWS` for the back line;
+`campcast OSRIC BLESS` on the square before the door; `focus TROLL` with the front in `advance` (a member next to a
+troll stays and strikes it; OP_HOLDDOWN takes a fallen troll's square).
+
+**Tools (general rules, tactics.py):** (1) a Stinking Cloud aims at the cell its target test checked, trying every cell
+of a figure (the cursor must be on a figure to TARGET) with no member in the 2x2 (the aim, E, SE, S): before, the cursor
+went to the cell nearest the caster and every troll-room cloud gassed VOSS and GRUM; (2) `live_clouds`: the clouds
+standing now, read from the combat map at each menu (terrain 30 and 66, Talonius' C_TERR; a cloud lasts its caster's
+level in rounds), not every cloud cast this fight; (3) no QUICK for a member holding a fallen figure's square, or for
+anyone while a fallen focus figure lies on the field (he guards); (4) an items page without USE (a member in a cloud)
+is EXITed and the `uses` line waits a round. The log adds "clouds (the map)" when they change, and for a hold-down walk
+that can't step, why each step was refused.
+
 ## Player 62 (2026-11-28): the memorize and Sleep faults fixed; the trolls still stuck (5 more losses)
 
 The Lead's 18:00 answer (a). Lab `p62/` (`reload.txt` lists every try), saves `p2start/p62*`; every run `OP_MANUAL=1

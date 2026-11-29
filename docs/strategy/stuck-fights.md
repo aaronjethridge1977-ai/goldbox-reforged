@@ -1034,3 +1034,34 @@ more losses: still stuck** (p62b1-b5, each a wipe in 2-3 minutes, plan `p62_09c_
   original's AIM offered him no target). Unspent in every try: both Potions of Extra Healing, Giant Strength, Healing,
   the 2 Clerical Scrolls, the Manual.
 Files: `.lab/stuck/slums_trolls/p62/`. Asked the Lead again (board, Requests).
+
+**Player 63 (2026-11-28 18:27-19:20), the Lead's 18:23 answer (a), the guide's whole plan: 11 tries, 11 losses
+(p63a1-a5, the check c1, d1-d5 after four tool fixes): still stuck; on to (b).** Plan `p63_09c_trolls.plan` from
+`p62b1_pre20`: GRUM's Extra Healing to MAREN and his Giant Strength to VOSS (identified by their item bytes, raw[61]:
+0x03 Extra Healing, 0x52 = 59 Giant Strength; MAREN's 0x55 = 62 Healing); VOSS drinks it in round 1, MAREN hers when
+hurt; SYLVAR shoots his Short Bow from the back (the party carries bows: no shop trip); OSRIC's Bless in camp at 0,15;
+`focus TROLL`; VOSS, GRUM, OSRIC (and the hired CURATE, whom the game plays) in `advance`; never QUICK by plan.
+Every try did the Bless, the Giant Strength (round 1) and the Sleeps on the ogres (2-4 a try, both ogres slept in most).
+- **Tool faults found (general rules, tactics.py) and fixed:**
+  1. **Our clouds gassed our own front line, in all 12 troll tries since Player 62** (p62b1-b5, p63a1-a5, c2): the cloud's
+     target test checked the 2x2 from the troll's corner 27,11, but the MANUAL cursor walked to its cell nearest the
+     caster, 27,12, and the 2x2 runs from the aim cell to E, SE and S (Talonius' CloudCell): 27-28,12-13, VOSS's and
+     GRUM's squares. Second look: p63c2's map read the cloud terrain at exactly those four cells, and VOSS carried
+     effect 30 at once. Now the aim is the cell the test checked, every cell of a figure is tried as the aim, and
+     none with a member inside. In the original TAVIN, at 29,14, can't TARGET 27,11 (d3: TARGET leaves the menu there),
+     so with the front line in contact **no cloud can reach the contact troll without gassing the party**: d1-d5 cast none.
+  2. **The cloud list never ended:** a Stinking Cloud lasts the caster's level in rounds (Talonius' Magic.LayCloud:
+     caster-level minutes, a round a minute), laid in the combat map as terrain 30 while it lasts; the tool kept every
+     cast cloud for the whole fight, so the contact troll, fallen inside it, could never be stood on (a2, a3, a5: OSRIC
+     "can't step nearer" 3-6 turns; it rose). Now the clouds are read from the map at each menu (`live_clouds`).
+  3. **QUICK on a held square:** after 9 idle turns the tool put a member on QUICK even on a fallen troll's square
+     (d3: VOSS and GRUM; the computer walked VOSS off and the party was destroyed 10 s later with 4 up). Now a holder,
+     or anyone while a fallen focus figure lies on the field, guards instead.
+  4. A member in a cloud has no USE on his items page (c2: VOSS, the tool stalled): EXIT, the `uses` line waits a round.
+- **With the fixes (d1-d5):** a member stood on a fallen troll's square in 4 of 5 (OSRIC on troll 10 at 27,12;
+  VOSS on 11 at 26,11), and d3 got down to one troll (27 HP) with 4 members up before the QUICK fault. **The losses now:**
+  VOSS (27 HP, AC -1) or MAREN fall in rounds 1-2 to the two ogres and the contact troll, all in reach from the start;
+  in the narrow room our own fallen members block the way to a fallen troll (d4: GRUM 3 times, "figure" on every step),
+  and it rises; the three trolls behind (36 HP each, 3 attacks) outlast 134 HP. Spent per try: the Giant Strength, 1-3
+  potions; unspent: the 2 Clerical Scrolls, the Restoration scroll, the Manual.
+Files: `.lab/stuck/slums_trolls/p63/` (every log, reload.txt, the plan).
