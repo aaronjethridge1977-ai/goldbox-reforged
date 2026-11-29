@@ -161,6 +161,34 @@ of Speed 450 (no roll reaches it), Wand of Magic Missiles 11000, Gauntlets of Og
 - MON1 block 96 LEGIONAIRE: Shield +3; Plate Mail +3; Long Sword +3 · loaded at ECL3.80 0x934E ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x9766 ("THEY ATTACK!"), ECL3.82 0x8EF4 ("CASTLE GUARDS ATTACK!"), ECL3.82 0x9911 ("THE BLACK CIRCLE BREAK OFF THEIR ATTACK") and 1 more
 - MON1 block 97 LEGION WIZARD: Bracers AC 4 · loaded at ECL3.80 0x8EAD ("FROST GIANTS COMPLAIN TO SOME MAGES ABOU"), ECL3.80 0x935C ("THE BLACK CIRCLE ATTACKS!"), ECL3.80 0x9774 ("THEY ATTACK!"), ECL3.82 0x8F02 ("CASTLE GUARDS ATTACK!") and 2 more
 
+### Silver Blades: random treasure (a TREASURE item operand of 128 + n; main chat 165)
+
+**The rule** (Talonius' Silver Blades v1.3 EclTreasure and GenerateRandomItem, read only, our words; *code*, not yet
+filmed): 128 + n makes **n random items**, one roll table; **255 gives none**; under 128 a fixed list from ITEM<disk>.
+Each item: a d100:
+- **1-31, a weapon:** a second d100: 1-20 a d10 (1-2 Hammer, 3-6 Mace, 7-8 Flail, 9 Quarter Staff, 10 Staff Sling);
+  21-44 a d3 (20 Darts, Quarrels, 20 Arrows); 45-60 a d20 (1-3 Javelin, 4-6 Long Bow, 7-9 Composite Long Bow, 10-12
+  Short Bow, 13-14 Composite Short Bow, 15-17 Sling, 18-20 Quarter Staff); 61-100 a d4: 1-3 a sword by a d20 (1-8
+  Long, 9-13 Broad, 14 Scimitar, 15 Bastard, 16-18 Short, 19-20 Two-Handed), 4 a d8 (1 Battle Axe, 2-3 Dagger, 4-5
+  Morning Star, 6 Military Pick, 7 Spear, 8 Halberd).
+- **32-62 a Mage Scroll, 63-70 a Cler Scroll:** a d3 spells, a mage's of level d7, a cleric's of level d6 (**Curse:
+  d5, Pool: d3**), one of the level's spells evenly; worth 150 x the level a spell.
+- **71-80 a Shield; 81-85 a Ring of Prot. +1** (+1 to saves); **86-95 armour** by a d20 (1-3 Leather, 4-11 Banded,
+  12-16 Plate, 17 Ring, 18 Scale, 19-20 Chain).
+- **96-100** a d6: 1-2 Bracers AC 6 (6000); 3-4 a potion by a d8 (1-2 Extra Healing 400, 3-4 Healing 200, 5-6 Speed
+  225, 7-8 Invisibility 500); 5 a Wand of Magic Missiles (5500); 6 a Potion of Giant Strength (550).
+- Weapons, armour and shields have a plus of a d10: **1-6 +1, 7-9 +2, 10 +3** (Curse's d20 never +3); a Javelin is a
+  Javelin of Lightning (1500) 1 time in 5. The seven fixed items are 8-word templates in a 56-word table (three name
+  words, weight, value, three spell bytes).
+**Where** (lab `data/c165/sb/rt/uses.py <game dir>`, `uses.txt`): 129: ECL2.49 0x9347, ECL2.50 0x9516, ECL2.51
+0x95A5; 130: ECL1.32 0x948D, ECL2.49 0x95B0, ECL2.64 0x857A, ECL2.65 0x861D, ECL2.65 0x8D6C, ECL3.96 0x97E0, ECL3.97
+0x8AFB; 131: ECL2.65 0x9014; 132: ECL1.34 0x8B47, ECL2.49 0x8844, 0x888C, 0x88D4, ECL2.64 0x8E78, ECL2.65 0x981A,
+ECL2.66 0x86F3, ECL3.80 0x8D90, 0x977B, ECL3.96 0x911C; 133: ECL2.68 0x8911, 0x8C7D, ECL3.80 0x9363, ECL3.82 0x8A1F;
+134: ECL1.16 0x961F, ECL2.64 0x8DAE, ECL2.66 0x8539, 0x9543, 0x9A0E, ECL2.68 0x869F, ECL3.81 0x8B48; 137: ECL3.98
+0x8DAB; from a cell: ECL1.32 0x8C1F ([7F7D]). **255 (coins only):** ECL1.16 0x8EC6, ECL1.33 0x8A8E, ECL1.34 0x9C23,
+ECL2.49 0x943B, ECL2.50 0x960D, 0x97C7, ECL2.51 0x903E, 0x9699, ECL2.52 0x8E78, 0x920D, ECL2.64 0x903B, 0x9638,
+ECL2.65 0x9440, ECL3.80 0x994D, ECL3.82 0x84DD.
+
 ## Pools of Darkness (135 lists; 1:1's arena list left out)
 
 - ECL1.16 0x945F (after "'GOOD. I KNOW IT IS CUSTOMARY TO PAY AN ADVANCE FO"): Cleric Scroll 3 Spells; Cleric Scroll 3 Spells; Cleric Scroll 3 Spells
@@ -298,3 +326,13 @@ of Speed 450 (no roll reaches it), Wand of Magic Missiles 11000, Gauntlets of Og
 - ECL1.83 0x9977 (after "YOU SEE A SLENDER COCOON AMONG WEBS. OPEN IT?"): Javelin +4
 - ECL1.83 0x99DF (after "SOMETHING GLIMMERS!"): Dagger +3
 - ECL1.83 0x9A67 (after "SOMETHING GLIMMERS!"): Light Crossbow +3; Composite Long Bow +3; Arrow +3; Bolt +3
+
+### Pools: random items (main chat 165)
+
+**The rule** (Talonius' Pools v1.1 EclTreasure and EclBuildRandomScroll, read only, our words; *code*, not yet
+filmed): Pools' TREASURE is platinum, gems, jewellery, a count, then that many item numbers (each from the area's item
+block; an empty definition is skipped). **Item 255 is the one random item: a Mage Scroll with 3 spells** (+1, weight
+1, value 3000), each spell a d126 drawn again until it is a magic-user spell (so any magic-user spell evenly, every
+level). No weapon, armour or potion is random in Pools. **Where** (11 TREASUREs, 15 scrolls; lab
+`data/c165/pools/rt/uses.py`, `uses.txt`): ECL1.17 0x954B (1), 0x9564 (2); ECL1.22 0x81F9, 0x8AA1, 0x9206, 0x95F9 (1
+each); ECL1.51 0x860A (1), 0x8623 (2); ECL1.69 0x91CC (1); ECL1.80 0x87CF (1), 0x87E8 (3).
