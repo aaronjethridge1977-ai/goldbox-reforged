@@ -8,7 +8,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 
 ## Game state
 
-None known.
+- The move lock (ECL 0x6DC9, 255 = the step is refused): the original clears it as it refuses the step and at every walking menu, ours before the next step, so a save made after a refused step holds 255 in ours, 0 in the original. No script reads it; play is the same. Any 3D area. Game state (the saved image only), main path. Main chat 166, docs/diff-checks.md "Chat 166" (the bank sweep).
 
 ## Input
 
