@@ -205,6 +205,8 @@ class Walk:
                 p.goal_key = p.g.nkeys
                 self._cpdue = True
                 return False, None, ""
+        if getattr(self, "_cpdue", False) and getattr(self, "plan_i", None) is None:
+            self._cpdue = False     # (p65h5: an `inntrip` walk is no plan line: its checkpoint can't be resumed)
         if getattr(self, "_cpdue", False) and (x, y) != (self.x, self.y):
             ms = [m for m in members(p.g.mem) if m["status"] < 6]
             if any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms):

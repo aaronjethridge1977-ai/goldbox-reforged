@@ -1,0 +1,79 @@
+# Player 65, Kuto's Well part 2 (from p65i3's `rug`, 8:29 7,14 S; Player 58's p58_04b). The rug's gear as the party took it:
+# the Bracers AC 4 (ISOLDE) to ELANDOR for his chain mail (lighter, AC 4 for 5); the Banded Mail +1 (CORVIN) on CORVIN,
+# the front's fighter, his plain banded left; the Quarter Staff +1 (BROK) to MIRA. Then the catacombs (the secret door
+# at 5,8 by LOOK) and Norris the Gray (10,3) with the front alone advancing, and up again.
+area 8:29
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+advance CORVIN,ISOLDE,BERIC
+alias 8:32
+trade ISOLDE BRACERS|ELANDOR
+ready ELANDOR -CHAIN MAIL, +BRACERS
+drop ELANDOR CHAIN MAIL
+ready CORVIN -BANDED MAIL +0, +BANDED MAIL +1
+drop CORVIN BANDED MAIL +0
+trade BROK QUARTER STAFF|MIRA
+ready MIRA +QUARTER STAFF
+checkpoint rug2
+answerfrom DO YOU WANT TO CLIMB DOWN|YES
+norest
+walk 7,7 avoid 99
+map 8:32
+bumps 8 look
+cure
+walk 7,8 avoid 12
+cure
+walk 5,8 avoid 12
+cure
+walk 5,7 avoid 12
+cure
+walk 5,11 avoid 12
+cure
+walk 5,12 avoid 12
+cure
+walk 5,13 avoid 12
+cure
+walk 4,13 avoid 12
+cure
+walk 1,10 avoid 12
+norest off
+heal
+checkpoint pre12
+advance CORVIN,ISOLDE,BERIC
+walk 10,3 avoid 99
+advance CORVIN,ISOLDE,BERIC
+heal
+checkpoint norris
+answerfrom CLIMB UP THE RUNGS|YES
+# (p58b7: CLIMB DOWN still YES at the top: up and down for ever)
+answerfrom DO YOU WANT TO CLIMB DOWN|NO
+walk 7,7 avoid 12
+map
+checkpoint kuto

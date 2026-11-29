@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 65 (2026-11-28): MODIFY's HP (`--hp-bonus`); the Slums at level 1 won with fight checkpoints; Kuto's Well to the rug; Norris stops it
+
+The Lead's 21:08 answers to Player 64: MODIFY HP (b), the Slums (a). Lab `p65/` (`reload.txt` every try, `grade.log`
+every grade, write-off and the fight forecast). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
+OP_DOWNRELOAD=3` (from p65e1), the general rules, `tactics on`.
+
+**Creation again** (`create.py p65c1 plans/p64_party_a.txt --seed=64000001 --con=15 --hp-bonus=1`): the same 57 rolls
+and party as p64c1; MODIFY's HP row +1 on BROK, ISOLDE, MIRA (HP 6, 6, 3; each Right checked). The save's max HP 0x32
+is raised, the rolled 0xB1 stays (5, 5, 2). Start save **`p2start/p65_party_a`** (3:0 0,4, BEGIN, ENCAMP SAVE H).
+
+**New, general (tools):**
+- `create.py --hp-bonus=<n>`: with `--con`, Down twice more from CON to the HP row and Right n times, then KEEP.
+- **`fightcheck on`** (plan line; plans.py Walk, player.py): after every won fight on a walk, `prepare` (under `norest`:
+  cures only), then a checkpoint named `<last checkpoint>~w<the walk's plan line>f<fight>`; `--after=` that name resumes
+  the walk itself (the reload loop does it as for any checkpoint). Skipped when anyone is at 0 HP or the party is under
+  2/3 of its HP (p65g1 saved ISOLDE at 0 and g2 lost from it), and on `inntrip` walks (no plan line: p65h5's `w0`).
+- **`OP_DOWNRELOAD=<n>`** (player.py): a fight that ends with n or more members at 0 HP stops the run as a reload (reload
+  as a tactic; p65d1's fight 10 left 4 of 6 down and the rests after it drew band after band).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 1 New Phlan | `p64_01_newphlan.plan` | p65a1 | done in one try: `shopped`; grade 1 flag, MIRA's HP 3 against 3.5 (written off: the roll) |
+| 0-1 the hire, the Slums at level 1 | `p65_02_slums.plan` (P64's + `fightcheck on`) | p65d1, e1-e4 | the hire rolled a WARRIOR (13 HP, Long Bow, no arrows); d1 4 down (by hand), e1 wiped, e2-e3 reloads (3 down), **e4 to `slums`** (14,10) from e03's fight checkpoints; XP 218-535 |
+| 1 Kuto's Well, part 1 | `p65_03_kuto.plan` | p65f1-f4, g1-g4, h1-h5, i1-i3 | town: Leather Armor +1 to BROK, Bracers AC 6 to MIRA, the plain leather sold, 20 arrows to the WARRIOR (`town1`); f1 a plan fault (one `inntrip` served both areas: now one per area); the crossing of the Slums to 0,4: f2-h5 lost or stopped 12 times (bands of 9 kobolds or 12 goblins; the rests after each band drew more), `norest` across it; **i1 crossed** (`well1`), i2 wiped, **i3 to `rug`** (7,14) |
+| 1 Kuto's Well, part 2 | `p65_04_kuto.plan` | p65j1-j3 | the rug's gear: Bracers AC 4 to ELANDOR (chain dropped), Banded Mail +1 on CORVIN, Quarter Staff +1 to MIRA; **Norris' band (Norris 25 HP, 5 lizard men, 9 kobolds: 116 HP) wiped the party twice** (j1 in the rest at 1,10, j2 at 1,5 after `pre12`); the forecast says lost; **stopped: to the Lead** |
+
+**The wand:** none in the Slums at level 1: the kobold leader's pile (7,0, p65e2 201-206 s) gave Bracers AC 6 alone,
+and no take note of d1-e4 names one; poolrad.md's row lists a Wand of Magic Missiles for the Slums
+without its square: not found (one look; the skipped events 9, 12, 14, 16, 19 not seen).
+
+**Grishnak's pile (Guide 15's 20:00):** no Player 60 run stood on 4:2 3,11 (every p60 log: 3,10 and 4,11 only, passing;
+second look, the plans: no walk to 3,11): the room was never entered, so the Gauntlets and the two MU scrolls were never
+fought for, not fought and left.
+
+**The measure (Player 65, 21:13-23:03, ~110 minutes of play):** 25 tries: 3 done (a1, e4, i3), 7 wipes (e1, g2, h2, i1,
+i2, j1, j2), 9 reloads as a tactic (d1 by hand, e2, e3, f3, g1, g3, h1, h3, h4: 3+ down), 6 stops (f1 the plan fault, f2
+and h5 rests interrupted 5 times, f4, g4, j3 by hand). 0 deaths in wins (OP_FIGHTDEATH). HP lost per fight not tallied.
+XP at `rug`: CORVIN, ISOLDE, MIRA 1194, BERIC 877, ELANDOR 542, BROK 530 (nobody at level 2; clerics need 1501). Unspent:
+CORVIN's clerical scroll (2 Cure Light Wounds). Grades: at `shopped` and `slums` (`grade.log`), not at each hard door.
+Last saves: `p2start/p65i3_rug` (8:29 7,14), `p65j2_pre12` (8:32 1,10, before Norris).
+
 ## Player 64 (2026-11-28): the new party A by creation and MODIFY; the party grade (`grade.py`)
 
 Jeremy's 19:48/19:52 decision (ideas Decisions 2026-11-28 19:52): party A remade, the same six classes, CON raised to
