@@ -1,0 +1,71 @@
+# Player 69, 8: Grishnak's two MU scrolls read and SCRIBEd (Guide 15's 20:00; the Lead's 04:58), from p69h6's gtown (3:0
+# the inn). Player 37's recipe (p37 kovel): an unidentified scroll lists under Read Magic's effect on the reader, so
+# MIRA loses a Sleep (LOSE IT), memorizes READ MAGIC, casts it in camp, then SCRIBEs from both scrolls (ELANDOR's
+# traded to her first): Burning Hands, Mirror Image, Detect Invisibility, Reduce (her levels 1-2). Blink (3) and
+# Fireball (3) stay on the scrolls: the Fireball is kept for the trolls (fire stops their rising).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer WHICH ROUTE WILL YOU TAKE|BOAT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|TAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+answer LOSE IT|YES
+picks MIRA READ MAGIC, SLEEP, STINKING CLOUD
+picks ELANDOR SLEEP
+trade ELANDOR MAGIC USER SCROLL|MIRA
+campcast MIRA SLEEP
+prepare
+campcast MIRA READ MAGIC
+scribe MIRA BURNING HANDS, MIRROR IMAGE, DETECT INVISIBILITY, REDUCE
+checkpoint scribed
