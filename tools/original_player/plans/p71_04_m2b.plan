@@ -1,0 +1,119 @@
+# Player 71, 4: M2 part b, Kuto's Well's catacombs and Norris the Gray (poolrad-markers.md M2), then City Hall, from
+# p71c's `welldone` (3:0 4,12, the inn). Player 67's winning route (p67_03, p67c1: Norris at the first try): the Slums
+# crossed, the well's top with cures only (the top's camps drew bands: p66d1, f1-f4), the rungs at 7,7, the catacombs'
+# secret door at 5,8 (LOOK), the rest at 1,10, Norris at 10,3 (the bandits' treasure on the win) with the front
+# advancing; up and home (the down rule: `tripend norrishome`); then the clerk's rounds (p67_04) for Norris' report
+# (0x4AA6) and the inn.
+answer BEING AVOIDED BY SOME|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answerfrom DO YOU WANT TO CLIMB DOWN|YES
+answerfrom CLIMB UP THE RUNGS|YES
+answerfrom DO YOU WANT TO CLIMB DOWN|NO
+marker M2
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+picks FAELAR SLEEP
+fightcheck on
+allup
+tripend norrishome
+checkpoint ntown
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 3,19,20
+step W
+area 8:29
+alias 8:32
+cure
+walk 7,7 avoid 99
+map 8:32
+bumps 8 look
+cure
+walk 7,8 avoid 12
+cure
+walk 5,8 avoid 12
+cure
+walk 5,7 avoid 12
+cure
+walk 5,11 avoid 12
+cure
+walk 5,12 avoid 12
+cure
+walk 5,13 avoid 12
+cure
+walk 4,13 avoid 12
+cure
+walk 1,10 avoid 12
+norest off
+heal
+checkpoint pre12b healthy
+walk 10,3 avoid 99
+heal
+checkpoint norris healthy
+checkpoint norrishome
+walk 7,7 avoid 12
+map
+norest
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+allup off
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint nhome
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 9,25
+innheal
+checkpoint m2clerk

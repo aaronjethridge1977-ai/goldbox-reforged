@@ -197,8 +197,12 @@ class Walk:
             self._back = None
         f0 = getattr(self, "_fights0", None)
         if f0 is None:
-            self._fights0 = p.fights
-        elif p.fights > f0:
+            # Player 71 (p71c7: the well's entry fight came on the plan's `step W` into 8:29, ALWYN down, and the next
+            # walk began counting after it, so the down rule never saw it): a walk's first look takes in the fights
+            # since the last walk looked (p.fights_seen), not only its own
+            f0 = self._fights0 = min(p.fights, getattr(p, "fights_seen", p.fights))
+        p.fights_seen = p.fights
+        if p.fights > f0:
             self._fights0 = p.fights
             if any(m["status"] >= 6 for m in members(p.g.mem)) and not game_won(p):
                 # Player 25: a member dead after a walk's fight (p25h2: BRAM in a band fight in 6:25, the rest
