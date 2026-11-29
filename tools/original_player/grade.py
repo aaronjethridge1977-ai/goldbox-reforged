@@ -6,7 +6,7 @@ fixed or written off (one line in the run's log: why).
   grade.py <save dir> [--front=A,B] [--room="troll ogre"] [--door] [--plan=<plan file>] [--log=<file>] [--what=<text>]
 
 <save dir>: a checkpoint or p2start save (SAVGAM?.DAT, CHRDAT?n.SAV / .ITM). --front: the members who hold the front
-(default: the two fighter-class members with the best ACs, then clerics). --room: the foes' kinds (Hold Person's target test, the
+(default: the two best ACs among the fighters and clerics, a fighter first on a tie). --room: the foes' kinds (Hold Person's target test, the
 fight's needs). --door: the grade at a hard fight's door (movement 9+, the consumables' plan lines, under-10-HP members
 out of reach). --plan: the fight's plan file (its `uses` lines count as the consumables' plan lines). --log appends the
 grade to a file (the run's log); --what names the moment (creation, training 2, the trolls' door ...).
@@ -100,7 +100,7 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
     fighters_or_clerics = [m for m in ms if any(c in m["levels"] for c in FIGHTERS + ("CLERIC",))]
     if not front:
         front = [m["name"] for m in sorted(fighters_or_clerics, key=lambda m: (
-            not any(c in m["levels"] for c in FIGHTERS), m["ac"], -m["hpmax"]))[:2]]
+            m["ac"], not any(c in m["levels"] for c in FIGHTERS), -m["hpmax"]))[:2]]
     front = [f.upper() for f in front]
     room = [x.upper() for x in room]
     plan_text = open(plan).read().upper() if plan and os.path.exists(plan) else ""
