@@ -197,7 +197,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   on-rest writes them; ours' F2 doesn't camp), 0x6E3E (ours reads the party's size live, its memory cell 0),
   0x6DDE-0x6DE0 (main.gd's door tries, set again on a load), 0x6DC9 (the original clears the move lock as it refuses a
   step and at every walking menu, ours before the next step; no script reads it: one line in known-differences),
-  the encounter cells of checks without `tpseed` (their own draws: check 17).
+  the encounter cells of checks without `tpseed` (their own draws: check 17), 0x6DC6 (the original clamps the
+  encounter's morale to 100 as a fight starts, v1.3 combatst; ours passes 101 and its side test gives the same: one
+  line in known-differences), 0x6DC1 and 0x6DA8 (the approach distance and the training mask: ours zeroes them where
+  the original keeps them, both set again before use; one line), 0x6BC3 (the character window: ours reads the record
+  live), 0x980F (draws).
 - **ECL3.21's and ECL6.69's bands never use rows 7-12 (Curse, new area; no change: ours doesn't run Curse yet).** The
   region-level step code is dead (no square table holds 64-127 but 100) and NEW_ECL clears 4C00-4C1F (Talonius'
   Curse EclInit), so [4C07] is 0 there. Seen in DOSBox: [4C07] poked to 2 in a made save read 0 after the step into
