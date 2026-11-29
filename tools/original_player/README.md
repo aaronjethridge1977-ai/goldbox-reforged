@@ -1328,7 +1328,8 @@ OP_DOWNRELOAD=3`, `tactics on`.
 | M4's fix, the spectre | `p72_03_spectre.plan` | p72f1-i2 | f1 the camp refills one slot a rest (FAELAR's second Magic Missile); g1 the stacks walked on the wrong rooms (below); h1 the 8,1 door again after a reload; **i1 the spectre won, DURGIN drained: reloaded; i2 won, no drain; City Hall: the Library and three documents; the auction offered: M4 PASS** (16:14) |
 | DURGIN, FAELAR F3 | `p72_04_train.plan` | p72j1 | both F3 (22, 14 HP) |
 | M5a, the auction | `p72_05_podol.plan` | p72k1, l1 | k1 `SLY|NICE` answered the goblins' WHO ARE YOU? with NICE: the cover blown, the plaza's fights chained, 3 down (a reload); **l1 HAUGHTY: the auction at the first try**, Player 67's three legs, City Hall (the auction reported, 16:55) |
-| M5b, Podol cleared | `p72_06_podolclear.plan` | p72m1-o1 | m1 stopped (the wander ends out of Sleep after one encounter: more rounds); n1 a plaza `prepare` cut 5 times by bands: stopped; o1 a wander and `restbands 8 2` a round: RESULT |
+| M5b, Podol cleared | `p72_06_podolclear.plan` | p72m1-o1 | m1 stopped (the wander ends out of Sleep after one encounter: more rounds); n1 a plaza `prepare` cut 5 times by bands: stopped; o1 a wander and `restbands 8 2` a round (stopped for the Lead's 17:34: rest where no band comes); p1 event 10 turned the party back from 0,13 (a locked door at 2,13 W); q1 the door BASHed, the temple's rest (1,15) uninterrupted, then no route out (the wander's avoid list); **q2 a reload inside keeps the count** (1 -> 5), then NESSA down: home by the down rule and FAELAR, NESSA down on the way: a reload; **r1 from q2's count-4 fight checkpoint: 0x4AE7 254 (18:30), City Hall 255** |
+| M5's town work | `p72_07_town.plan`, `p72_08_load.plan` | p72s1, t1 | s1 NESSA MU4 (KNOCK); the pooltake took only the platinum (Podol's gold and silver lost in the pool) and `sellitems` didn't run beside a `buy`; t1 the loads fixed by drops and a coin trade: **M5 PASS** (18:38) |
 
 **Learnt** (*code*, ECL read with tools/ecl.py; each checked by a second look):
 - **City Hall's Library reward needs the spectre as well as the basilisk** (ECL3 block 8 0x9DC6: `AND [4A31],96` = 96
@@ -1347,7 +1348,17 @@ OP_DOWNRELOAD=3`, `tactics on`.
   the auction is on; reset at entry from another area, 0x99A5, but not when 0x49F2 is 18 already; 0x4AE7 254 on the step
   after the ninth, 0xB241). A plaza encounter is a chain of waves and counts once; a rest's interrupting band counts too
   (0x9960 -> 0x9DE2). Party A never had it (0x4AE7 0 in every p6x log).
-- **Tools:** none changed. `wander`'s out-of-Sleep stop and `prepare`'s five-interruption stop shape Podol's plan.
+- **Podol's hidden temple of Ilmater (1,15)** is the one safe rest: Podol's on rest (0x9914-0x9952) sets the band chance
+  0x6DD2 to 0 where [C04F] is 132 (1,15) or 138 (event 10's squares, which turn the party back but for the door at 2,13
+  W); 0xADAB offers free healing. From inside, `walk 1,13` and `bashdoor E W 15` lead out.
+- **Tools:** none changed. `wander`'s out-of-Sleep stop and `prepare`'s five-interruption stop shape Podol's plan; the
+  pooltake takes only the coins it is told (a `rest GOLD` after a `rest PLATINUM` took none: the gold stayed in the pool).
+
+**The measure (Player 72, 15:43-18:38):** 22 runs: 9 reached their goal, 3 reloads as a tactic (p72i1 a drain, p72k1, p72q2),
+10 plan or tool faults or stops (a1-c1, f1, h1, m1-p1, q1; g1 reached its goal without a book), 0 deaths in wins. XP 8,264 -> 11,176 (GARRET), 3,422 -> 4,663 (DURGIN),
+8,103 -> 10,836 (ALWYN), 8,331 -> 11,064 (TOMAS), 3,666 -> 4,907 (FAELAR), 8,231 -> 10,964 (NESSA). **Resume:**
+`p2start/p72t1_m5load` (3:0 4,12, the inn; M5 PASS). NESSA's picks for the next trip: her two level-2 slots hold Mirror
+Image x2 (Stinking Cloud and Knock unmemorized); DURGIN and FAELAR still have a Brass Mirror readied.
 
 ## Player 71 (2026-11-29): M1 ruled and passed; M2 (Kuto's Well, Norris) and M3 (the Library) passed; the down rule on a step; `bashdoor`
 

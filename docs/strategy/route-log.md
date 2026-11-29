@@ -6,6 +6,34 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 18:38 · M5: Podol Plaza (1:18): the auction and the clearing · **PASS** (Player 72)
+
+Save `p72t1/m5load` (3:0 4,12, the inn; `p2start/p72t1_m5load`); `marker.py M5 --record`: every row PASS. Runs p72k1-p72t1,
+~2h30m of play (much of it Podol's long wave fights).
+- **The auction** (p72l1): DISGUISE; the goblins' WHO ARE YOU? answered HAUGHTY (p72k1's NICE blew the cover: a reload);
+  STAND, MAKE, FOLLOW; Player 67's three legs (events 8 7 1 / 3 2 11 9 / 5 6), each home; City Hall 0x4AB0 255.
+- **Podol cleared** (p72q1-r1): nine fights won in one visit after the auction (ECL1 block 18: 0x4A34, 0xB241); SEARCH on,
+  a `wander` on the plaza, a rest between rounds in the hidden temple of Ilmater (1,15: no bands, the Lead's 17:34; the
+  door at 2,13 W BASHed); 0x4AE7 254 at 18:30, City Hall 255.
+- **XP** against 7,200 (multi 3,600): GARRET 11,176, DURGIN 4,663, ALWYN 10,836, TOMAS 11,064, FAELAR 4,907, NESSA 10,964.
+  **Trained:** NESSA MU4 (18 HP, learnt KNOCK). **Grade:** 0 flags after the town work (Podol's Leather Holy Symbols and
+  the mirrors dropped, ALWYN's spare Chain Mail +1 left in town, 300 pp to FAELAR); Podol's gold and silver were lost in
+  the shop's pool (pooltake took only the platinum).
+- **Losses:** 2 reloads at Podol (p72k1: 3 down after the cover blown; p72q2: NESSA down, then FAELAR and NESSA on the way
+  home); plan faults p72m1-p1 (the rests: see README "Player 72").
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 11176 | 45/45 | 1 | 13 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1, Potion +1, Manual +12 | Broad Sword +1, Shield +1, Banded Mail +1, Manual +12, Long Sword +1 | - |
+| DURGIN | dwarf fighter/thief | F3/T3 | 4663 | 22/22 | 4 | 17 | 14 13 18 13 15 15 | Broad Sword +1, 18 Arrows, Bracers +6, Potion +1, Brass Mirror, Potion +1 | Short Bow +1, Short Bow +1, Broad Sword +1, 20 Arrows +1, Bracers +6, Long Sword +1 | - |
+| ALWYN | human cleric | C4 | 10836 | 25/25 | 1 | 18 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield, Potion +1, Cloak +2 | Cloak +2 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C4 | 11064 | 25/25 | 3 | 17 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F3/MU2 | 4907 | 14/14 | 4 | 16 | 18/27 15 13 13 15 17 | Chain Mail +1, 10 Arrows, Broad Sword +1, Brass Mirror | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | MAGIC MISSILE, SLEEP |
+| NESSA | human magic-user | MU4 | 10964 | 18/18 | 5 | 19 | 15 16 18 14 16 13 | Bracers +4, Ring +1, Quarter Staff +1 | Bracers +4, Ring +1, Quarter Staff +1 | SLEEP, SLEEP, SLEEP, MIRROR IMAGE, MIRROR IMAGE |
+
+Coins: platinum 1,618. Consumables: GARRET a clerical scroll (Cure Light Wounds x2), 2 potions; DURGIN 2 potions; ALWYN 1
+potion; TOMAS a clerical scroll (Restoration x2). Movement: 12, 12, 9, 9, 12, 12. PARTY STRENGTH 34.
+
 ## 2026-11-29 16:14 · M4: the Library's basilisk and the spectre (2:15), City Hall · **PASS** (Player 72)
 
 Save `p72i2/m4done` (3:0 4,12, the inn; `p2start/p72i2_m4done`); `marker.py M4 --record`: every row PASS. The 15:57 fail

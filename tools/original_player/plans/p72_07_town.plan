@@ -1,0 +1,41 @@
+# Player 72, 7: M5's town work (the marker: train, then the check-in), from p72r1's `m5done` (3:0 4,12, the inn; the
+# grade's 6 flags: Podol's coins, ALWYN's spare Chain Mail): the mail sold; the coins pooled at the shop by a purchase
+# (darts for NESSA) and taken back: NESSA her fee, GARRET the platinum and 500 gold (the 4,000 silver, worth 40 gp,
+# left: the take rule's coins worth their weight); NESSA trains MU4 (10,964 over 10,001; the magic-users' hall, 3:11
+# 7,0 from 6,0 E), learning KNOCK (the guide: Knock after Stinking Cloud). The inn.
+answer DO YOU WANT TO TRAIN|YES
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y
+answer CHOOSE A FUNCTION|seq:trainM4:@NESSA,t,y,b
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer 'WELL?'|TALK
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer CAN I SHOW YOU SOMETHING|YES
+marker M5
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+learn KNOCK
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR MAGIC MISSILE, SLEEP
+innwait
+sellitems ALWYN CHAIN MAIL
+buy 5 4 Darts
+pooltake NESSA 200 PLATINUM, GARRET rest PLATINUM, GARRET 500 GOLD, GARRET rest ELECTRUM
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+readyall
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+step E
+walk 4,12 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+innheal
+checkpoint m5train

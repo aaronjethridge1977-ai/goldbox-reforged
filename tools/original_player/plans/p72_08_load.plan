@@ -1,0 +1,24 @@
+# Player 72, 8: M5's grade (2 flags at p72s1's `m5train`, 3:0 4,12, the inn): GARRET's load 1,045 over his allowance
+# (movement 3: ledger.py's caps, over 0x200 / 0x300 / 0x400), ALWYN's spare Chain Mail +1. Podol's 6 Leather Holy
+# Symbols (256, worth nothing) and the six Brass Mirrors (the basilisk is dead) dropped; the Chain Mail left in town
+# (dropped: sold, its coins would weigh more); 300 of GARRET's platinum to FAELAR (80 under his allowance).
+marker M5
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR MAGIC MISSILE, SLEEP
+ready GARRET -6 LEATHER HOLY SYMBOLS
+drop GARRET 6 LEATHER HOLY SYMBOLS
+drop GARRET BRASS MIRROR
+drop DURGIN BRASS MIRROR
+drop ALWYN BRASS MIRROR
+drop TOMAS BRASS MIRROR
+drop FAELAR BRASS MIRROR
+drop NESSA BRASS MIRROR
+drop ALWYN CHAIN MAIL
+coins GARRET PLATINUM 300|FAELAR
+ready GARRET
+checkpoint m5load
