@@ -129,6 +129,15 @@ var weight := 0
 ## lower_load), payments and item purchases leave it, and the coin tests read it (0x24CDD). Read from and
 ## written to saves (Q28 (a), chat 63: main's part; Combat Chat 29: the sites and the tests).
 var load_word := 0
+## The movement the original keeps in the record (+0x11C), written with the load at the same recompute (START.EXE
+## 0x1924: refresh_load_word()) and read by the encounter menu's party speeds (GAME.OVR 0x9484, FLEE) and the
+## scripts' party survey [6C1B]; coin changes, payments and TRAIN leave it (Talonius' Pool v1.3: only the record's
+## recompute writes it outside a fight; Player 66's MIRA kept movement 6 and load 1174 after her training fee and a
+## rest, and READY made them 12 and 144: main chat 164). A loaded record keeps the save's; a member never worked
+## out (no record byte) reads the live movement.
+var cache_move := 0
+var move_cached := false
+var _armor_move := 12          # recalculate()'s movement before the load's limit (the readied armour's step)
 
 
 static func load_files(sav_path: String, itm_path: String) -> PartyMember:
@@ -257,6 +266,9 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 	m.hp_max = d[0x32]
 	m.hp = d[0x11B]
 	m.load_word = d.decode_u16(0x102)
+	if d.size() > 0x11C and d[0x11C] != 0:
+		m.cache_move = d[0x11C]
+		m.move_cached = true
 	m.experience = d.decode_u32(0xAC)
 	m.status = d[0x10C]
 	m.class_flags = d[0xB0]
@@ -291,6 +303,7 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 	m.damage = m.base_damage.duplicate()
 	m.damage_large = m.base_damage.duplicate()
 	m.movement = m.base_movement
+	m._armor_move = m.base_movement
 	# Racial abilities are standing effects, as character creation gives them.
 	SpecialAffects.add(m, SpecialAffects.RACIAL.get(m.race_id, []))
 	return m
@@ -317,6 +330,8 @@ func clone() -> PartyMember:
 	m.status = status
 	m.experience = experience
 	m.load_word = load_word
+	m.cache_move = cache_move
+	m.move_cached = move_cached
 	m.money = money.duplicate()
 	m.memorized = memorized.duplicate()
 	m.affects = affects.duplicate(true)
@@ -1022,20 +1037,31 @@ func recalculate(types: ItemTypes) -> void:
 		if armor.plus != 0 and movement <= 9 and types.slot(armor.type) == ItemTypes.SLOT_ARMOR:
 			movement += 3
 	weight &= 0xFFFF
+	_armor_move = movement
+	movement = movement_at(weight)
+	_keep_record_cache()
+
+
+## The movement at a load of `w` coins: the readied armour's step (recalculate()) limited by the load.
+func movement_at(w: int) -> int:
 	# START.EXE 0xF40: the load over the allowance is a 16-bit word tested signed, a negative one taken
 	# as 0 (no limit): above 32767 over it, the original lets a member walk unburdened (Combat Chat 25:
 	# main's 5:6 priest check, DORN at 47338 with an allowance of 2000 walked his splint mail's 6).
-	var over := (weight - load_allowance()) & 0xFFFF
+	var over := (w - load_allowance()) & 0xFFFF
 	if over >= 0x8000:
 		over = 0
-	var by_load := movement
+	var by_load := _armor_move
 	if over > 0x400:
 		by_load = 3
 	elif over > 0x300:
 		by_load = 6
 	elif over > 0x200:
 		by_load = 9
-	movement = mini(movement, by_load)
+	return mini(_armor_move, by_load)
+
+
+## recalculate()'s last part: a record loaded with a cache unlike ours' values keeps it.
+func _keep_record_cache() -> void:
 	if _cache_from_record:
 		_cache_from_record = false
 		# A loaded record keeps its cache (a load doesn't refresh it): stale after a TRAIN in the original.
@@ -1205,6 +1231,13 @@ func coins_room() -> int:
 ## 0xF715, 0x2C14D), 0x7018.
 func refresh_load_word() -> void:
 	load_word = encumbrance()
+	cache_move = movement_at(load_word)
+	move_cached = true
+
+
+## The movement in the record (+0x11C) as the original holds it now (cache_move).
+func cached_move() -> int:
+	return cache_move if move_cached else movement
 
 
 ## GAME.OVR 0x24CC3 / 0x24CA9: the coin sites' changes to the cached load (a word: it wraps).
@@ -1488,7 +1521,7 @@ func to_record() -> PackedByteArray:
 		d[0x115] = clampi(int(damage[0]), 0, 255)
 		d[0x117] = clampi(int(damage[1]), 0, 255)
 		d[0x119] = int(damage[2]) & 0xFF
-		d[0x11C] = clampi(movement, 0, 255)
+		d[0x11C] = clampi(cached_move(), 0, 255)
 	for i in 7:
 		d.encode_u16(0x88 + i * 2, clampi(money[i], 0, 65535))
 	d.encode_u16(0x102, load_word & 0xFFFF)
