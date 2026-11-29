@@ -208,6 +208,9 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   line in known-differences), 0x6DC1 and 0x6DA8 (the approach distance and the training mask: ours zeroes them where
   the original keeps them, both set again before use; one line), 0x6BC3 (the character window: ours reads the record
   live), 0x980F (draws).
+- **Pools' import from SECRET seen in DOSBox** (the Sources' item (2); new area, no change: ours doesn't run Pools):
+  LOAD SAVED GAME, SECRET takes a Silver Blades saved game whole; the shipped party's experience and age came over
+  exactly and the HP whole but MALACHITE's (dwarf fighter/thief, CON 17: 58 -> 61); pools-of-darkness.md Inbox.
 - **ECL3.21's and ECL6.69's bands never use rows 7-12 (Curse, new area; no change: ours doesn't run Curse yet).** The
   region-level step code is dead (no square table holds 64-127 but 100) and NEW_ECL clears 4C00-4C1F (Talonius'
   Curse EclInit), so [4C07] is 0 there. Seen in DOSBox: [4C07] poked to 2 in a made save read 0 after the step into
