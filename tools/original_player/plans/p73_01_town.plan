@@ -1,0 +1,80 @@
+# Player 73, 1: M6's town work, from p72t1's `m5load` (3:0 4,12, the inn). NESSA's picks with Stinking Cloud (her
+# level-2 slots held Mirror Image x2: `prepare` casts the surplus in camp); DURGIN's and FAELAR's readied Brass Mirrors
+# off and dropped (the basilisk is dead); the Long Sword +1 spares kept (magic: the take rule). Cadorna's commission
+# (the clerk named it at p72l1, 0x4A97 254; ECL3 block 8 0xAA52): City Hall from hour 8, the clerk (5,5 from 4,5 E),
+# then Cadorna's chambers east (6,5), Player 18's round, so 0x4A97 is 255 before the Textile House. The inn.
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|YES
+answer SPECTRE SUDDENLY APPEARS|COMBAT
+marker M6
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, MIRROR IMAGE
+picks FAELAR MAGIC MISSILE, SLEEP
+ready DURGIN -BRASS MIRROR
+drop DURGIN BRASS MIRROR
+ready FAELAR -BRASS MIRROR
+drop FAELAR BRASS MIRROR
+checkpoint t0
+restuntil 8
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 9,25
+innheal
+prepare
+checkpoint m6town
