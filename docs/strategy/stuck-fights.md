@@ -1111,4 +1111,10 @@ F1/MU1 7, MIRA MU2-MU3 5-10, the hired WARRIOR F2 13 (85-90 HP).
   spells) was wrong.
 - Spent: nothing but spells. Unspent in every try: the Fireball scroll (kept for the trolls, the Lead's 04:58), BERIC's
   Potion, CORVIN's clerical scroll (a fighter can't read it), the Blink scroll. Minutes: ~55 of fights in all.
-Files: `.lab/stuck/textile_box/p69/` (the logs, reload.txt, grade.log, the plans). Asked the Lead (board, Requests).
+- **Where m3 turned (its film, 457-474 s):** four of ours down, the three standing (BERIC 10, MIRA 10, the WARRIOR 5)
+  guarded 9 turns with the last three hobgoblins (13 HP) out of reach: **the box plans had no `advance` line** (the
+  troll plans have one), so nobody walked to them; the tool then put BERIC and MIRA on QUICK, and the computer lost
+  the fight in 19 s. A plan fault: p69_09c has `advance CORVIN,BERIC,ISOLDE`.
+Films: `.lab/stuck/textile_box/p69/p69m3_video_dosbox.mkv` (m3, ~27 min at speed 9, 779 keys, 0 drifts) with its
+replay log. Files: `.lab/stuck/textile_box/p69/` (the logs, reload.txt, grade.log, the plans). Asked the Lead (board,
+Requests).
