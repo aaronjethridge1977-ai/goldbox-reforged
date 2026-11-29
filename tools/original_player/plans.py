@@ -84,6 +84,14 @@
                                  while the party rests), an interrupted day counted, the cures on anyone hurt first;
                                  (Player 20) over when a fight's script moves the party to another area (the
                                  nomads' reward, then NEW_ECL 26 onto the band)
+  wander x1,y1 x2,y2 <n> [avoid e,..] [until NNNN>=v] (Player 70; Jeremy 2026-11-29 11:26) back and forth between
+                                 the squares, meeting bands, until n fights began, no member has a Sleep memorized, or
+                                 the ECL cell NNNN reaches v (the Slums' 4A80>=15: its bands stop); then the next line
+  flaggoal NNNN>=v <checkpoint>  (Player 70) once the ECL cell reads v or more, on to just before <checkpoint>
+  tripend <checkpoint>|off       (Player 70; Jeremy 2026-11-29 11:22, the down rule) after a walk's fight with a member
+                                 down: the cures in hand (no rest); anyone downed still at half HP or less ends the trip:
+                                 on to just before <checkpoint> (the leg home, as `homeif`). On by default (OP_DOWNRULE=0
+                                 turns it off); with no `tripend` the run stops as a reload
   allup [off]                    (Player 70) the walks that follow stop as a reload rather than step onto their target's
                                  event square with a member at 0 HP (the downed get no share of a pile's experience)
   marker M<n>                    (Player 70) the stop's marker: player.py refuses the plan unless marker M<n-1> passed
@@ -194,6 +202,20 @@ class Walk:
                 # standing well, so no heal came to see it): a loss under the death rule
                 raise_stop(p, "walk: a member is dead after fight %d (a loss under the death rule: reload from the"
                               " last checkpoint)" % p.fights)
+            down = [m["name"] for m in members(p.g.mem) if m["status"] < 6 and m["hp"] <= 0]
+            if down and os.environ.get("OP_DOWNRULE", "1") != "0":
+                # Player 70 (Jeremy 2026-11-29 11:22, the Lead's note): a member down ends the trip (home, the inn,
+                # heal) unless a Cure Light Wounds in hand brings them over half their HP at once: the cures in hand
+                # (no rest), then DownCheck goes on or takes the plan's `tripend` leg home
+                p.note("walk", "fight %d: %s down: the cures in hand, then the down rule" % (p.fights, ", ".join(down)))
+                p.downed = set(down)
+                p.plan.goals.insert(p.goal, DownCheck(getattr(self, "tripend", None)))
+                hg = Heal(force=True, cure=True)
+                hg.nocast = getattr(self, "nocast", False)
+                p.plan.goals.insert(p.goal, hg)
+                p.goal_key = p.g.nkeys
+                self._cpdue = getattr(self, "fightcheck", False)
+                return False, None, ""
             if hurt(members(p.g.mem)):
                 p.note("walk", "fight %d left the party hurt (%s): prepare before going on (bot.gd _hurt, _prepare)" % (
                     p.fights, party_hp(p.g.mem)))
@@ -1526,6 +1548,29 @@ class XpGoal:
         return True, None, ""
 
 
+class FlagGoal:
+    """Player 70: `flaggoal NNNN>=v <checkpoint>`: once the ECL cell NNNN reads v or more (the Slums' bands spent:
+    4A80>=15), skip ahead to just before the checkpoint (a sortie loop ends itself), as `xpgoal`."""
+    def __init__(self, rest):
+        w = rest.split()
+        a, v = w[0].split(">=")
+        self.cell, self.v, self.to = int(a, 16), int(v), w[1]
+
+    def __repr__(self):
+        return "flaggoal %04X>=%d %s" % (self.cell, self.v, self.to)
+
+    def next(self, p):
+        have = p.g.mem.ecl(self.cell)[0]
+        if have >= self.v:
+            goals = p.plan.goals
+            for i in range(p.goal + 1, len(goals)):
+                if isinstance(goals[i], Checkpoint) and goals[i].name == self.to:
+                    p.note("flaggoal", "0x%04X = %d: on to %s" % (self.cell, have, self.to))
+                    p.goal = i - 1
+                    break
+        return True, None, ""
+
+
 class HomeIf:
     """Player 69: `homeif <checkpoint>`: when the party isn't healthy (anyone down, or under 2/3 of its HP: the
     `checkpoint ... healthy` rule), skip ahead to just before the named checkpoint, so a leg goes home instead of
@@ -1552,6 +1597,87 @@ class HomeIf:
                     p.goal = i - 1
                     break
         return True, None, ""
+
+
+class Wander:
+    """Player 70 (Jeremy 2026-11-29 11:26, the Slums at level 1): `wander x1,y1 x2,y2 <n> [avoid ...]`: walk back and
+    forth between two squares near the entrance, meeting the random bands, until n fights have begun since the goal
+    started or no member has a Sleep memorized (out of Sleep: the trip ends, the plan walks home). The walk's own rules
+    hold on each leg (fightcheck, the cures, the down rule's `tripend`, norest); a fight checkpoint resumes here."""
+    SLEEP = 21
+
+    def __init__(self, a, b, n, area, avoid=None):
+        self.pts, self.n, self.area, self.avoid = [a, b], n, area, avoid
+        self.i, self.leg, self.f0 = 0, None, None
+
+    def __repr__(self):
+        return "wander %d,%d %d,%d %d" % (self.pts[0] + self.pts[1] + (self.n,))
+
+    def next(self, p):
+        if self.f0 is None:
+            self.f0 = p.fights
+        if self.leg is not None and self.leg._fights0 is not None and p.fights > self.leg._fights0:
+            done, k, why = self.leg.next(p)      # the leg's fight hook first: cures, the down rule, fightcheck
+            if not done:
+                return False, k, why
+        if p.fights - self.f0 >= self.n:
+            p.note("wander", "%d fights: the wander ends" % (p.fights - self.f0))
+            return True, None, ""
+        u = getattr(self, "until", None)
+        if u and p.g.mem.ecl(u[0])[0] >= u[1]:
+            # Player 70 (the Lead's 11:28, ECL2 9B32 / ADD6: the Slums' bands stop at 15 won, 0x4A80)
+            p.note("wander", "0x%04X = %d (>= %d): the wander ends" % (u[0], p.g.mem.ecl(u[0])[0], u[1]))
+            return True, None, ""
+        sleeps = sum(1 for m in members(p.g.mem) if m["status"] == 0 for b in m["mem"] if b == self.SLEEP)
+        if not sleeps:
+            p.note("wander", "out of Sleep after %d fights: the trip ends (Jeremy 11:26)" % (p.fights - self.f0))
+            return True, None, ""
+        if self.leg is None:
+            w = Walk(*self.pts[self.i], self.area, [], self.avoid)
+            for k in ("aliases", "geo", "fightcheck", "norest", "bumps", "look", "tripend", "nocast", "plan_i"):
+                setattr(w, k, getattr(self, k, None))
+            w.aliases = getattr(self, "aliases", None) or set()
+            w.bumps = getattr(self, "bumps", None) or 3
+            w._fights0 = None
+            self.leg = w
+        done, k, why = self.leg.next(p)
+        if done:
+            self.i ^= 1
+            self.leg = None
+            return False, None, "wander: turn back"
+        return False, k, why
+
+
+class DownCheck:
+    """Player 70 (Jeremy 2026-11-29 11:22): after a fight that downed members and the cures in hand (Heal cure), each
+    of them must stand over half their HP; else the trip ends: skip ahead to just before the walk's `tripend`
+    checkpoint (the leg home, as `homeif`); already past it (on the way home): go on; no `tripend`: stop as a reload."""
+    def __init__(self, to):
+        self.to = to
+
+    def __repr__(self):
+        return "downcheck (tripend %s)" % self.to
+
+    def next(self, p):
+        names = getattr(p, "downed", set())
+        bad = ["%s %d/%d" % (m["name"], m["hp"], m["max"]) for m in members(p.g.mem)
+               if m["name"] in names and m["status"] < 6 and 2 * m["hp"] <= m["max"]]
+        p.downed = set()
+        if not bad:
+            p.note("downrule", "the downed cured over half their HP: the trip goes on")
+            return True, None, ""
+        goals = p.plan.goals
+        for i in range(p.goal + 1, len(goals)):
+            if isinstance(goals[i], Checkpoint) and goals[i].name == self.to:
+                p.note("downrule", "TRIP ENDS: %s (down, not over half by the cures in hand): home by %s" % (
+                    ", ".join(bad), self.to))
+                p.goal = i - 1
+                return True, None, ""
+        if self.to and any(isinstance(g, Checkpoint) and g.name == self.to for g in goals[:p.goal]):
+            p.note("downrule", "%s down on the way home (past %s): on home" % (", ".join(bad), self.to))
+            return True, None, ""
+        raise_stop(p, "RELOAD: TRIP ENDS: %s down and no `tripend` leg home in the plan (the down rule)" % (
+            ", ".join(bad)))
 
 
 def picks_missing(m):
@@ -2926,6 +3052,18 @@ def load(path):
             pl.goals[-1].bumps = getattr(pl, "bumps", 3)
             pl.goals[-1].look = getattr(pl, "look", False)
             pl.goals[-1].allup = getattr(pl, "allup", False)
+            pl.goals[-1].tripend = getattr(pl, "tripend", None)
+        elif cmd == "wander":       # Player 70: `wander x1,y1 x2,y2 <n> [avoid e,e,...]`
+            w = rest.split()
+            pa = tuple(int(v) for v in w[0].split(","))
+            pb = tuple(int(v) for v in w[1].split(","))
+            av = [int(v) for v in w[4].split(",") if v] if len(w) > 4 and w[3] == "avoid" else None
+            pl.goals.append(Wander(pa, pb, int(w[2]), pl.area, av))
+            m = re.search(r"\buntil ([0-9A-Fa-f]{4})>=(\d+)", rest)
+            pl.goals[-1].until = (int(m.group(1), 16), int(m.group(2))) if m else None
+            for k in ("geo", "fightcheck", "norest", "bumps", "look", "tripend"):
+                setattr(pl.goals[-1], k, getattr(pl, k, None))
+            pl.goals[-1].aliases = pl.aliases
         elif cmd == "step":
             pl.goals.append(Step(rest.strip().upper()))
         elif cmd == "lightloot":
@@ -2940,6 +3078,8 @@ def load(path):
             pl.marker = rest.strip().upper()
         elif cmd == "approved":     # Player 70: `approved <who> <time> [why]`: the gate's logged override
             pl.approved = rest.strip()
+        elif cmd == "flaggoal":
+            pl.goals.append(FlagGoal(rest))
         elif cmd == "xpgoal":
             pl.goals.append(XpGoal(rest))
         elif cmd == "homeif":
@@ -2989,6 +3129,8 @@ def load(path):
             pl.goals.append(CampCast(who, sp.strip(), to.strip()))
         elif cmd == "bumps":
             pl.bumps, pl.look = int(rest.split()[0]), "look" in rest.split()
+        elif cmd == "tripend":      # Player 70: the down rule's leg home for the walks that follow (a checkpoint ahead)
+            pl.tripend = rest.split()[0] if rest.strip() and rest.strip() != "off" else None
         elif cmd == "allup":        # Player 70: the walks that follow never step onto their event with a member down
             pl.allup = rest.strip() != "off"
         elif cmd == "norest":

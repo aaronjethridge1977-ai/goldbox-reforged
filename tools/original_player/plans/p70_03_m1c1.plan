@@ -1,0 +1,58 @@
+# Player 70, M1 part c1 (the Slums' bands spent, 0x4A80 = 15 at p70f1's `bandsdone`; Jeremy's order by the Lead's 11:28:
+# then the treasures and set events, then City Hall): event 10's hobgoblins (5; 0,2) and their valuables (0,3, SEARCH
+# on: 0x4ACE 250 -> 255), then the potion errand: event 3 (13,10; TALK, NICE, ACCEPT: 0x4A04 250), event 19's booth
+# (15,12; OHLO: the package, 0x4A81 250), event 3 again (GIVE: the reward, 0x4A81 255; ECL2 9F13-A3BA, AE1E). Home,
+# the inn. Event 3's script puts the party back out at 14,10 (C04B/C04C): entered by one step W from there.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer 'WELL?'|TALK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer NOTHING TO SELL|SPEAK
+answer WHAT DO YOU SAY|type:OHLO
+answer GIVE ME THE POTION|GIVE
+answer DO YOU TAKE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP
+picks FAELAR SLEEP
+fightcheck on
+allup
+norest
+tripend c1home
+checkpoint c1town
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,2 avoid 1,2,3,6,9,13,14,15,19,20
+cure
+walk 0,3 avoid 1,2,3,6,9,13,14,15,19,20
+checkpoint vals healthy
+walk 14,10 avoid 1,2,3,6,9,10,13,14,15,19,20
+step W
+checkpoint comm healthy
+walk 15,12 avoid 1,2,3,6,9,10,13,14,15,20
+checkpoint pkg healthy
+walk 14,10 avoid 1,2,3,6,9,10,13,14,15,19,20
+step W
+checkpoint reward
+checkpoint c1home healthy
+walk 15,4 avoid 1,2,3,6,9,10,13,14,15,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+checkpoint c1done

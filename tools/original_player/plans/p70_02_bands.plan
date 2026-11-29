@@ -1,0 +1,146 @@
+# Player 70, M1 part b: the Slums' bands first (Jeremy 2026-11-29 11:26, 11:28 by the Lead's notes): out at 15,4,
+# `wander` near the entrance (14,4 <-> 14,7, every event avoided) meeting bands, a Sleep in each (tactics), home to the
+# inn when no Sleep is left or a member is down (the down rule, `tripend`), and out again; until the bands stop:
+# 0x4A80 >= 15 band wins (ECL2 9B32, ADD6; SEARCH on: a band 5 steps in 14, not 1, ECL2 9B3A-9B47, our measured 2.8
+# squares a fight). Then the piles and set events (part c), City Hall. From M1a's `m1town1` (3:0 4,12, the inn).
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU TAKE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP
+picks FAELAR SLEEP
+fightcheck on
+allup
+norest
+checkpoint s1town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s1home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s1home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s2town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s2home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s2home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s3town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s3home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s3home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s4town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s4home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s4home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s5town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s5home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s5home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s6town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s6home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s6home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s7town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s7home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s7home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint s8town
+flaggoal 4A80>=15 bandsdone
+walk 0,4 through 25
+step W
+area 2:20
+tripend s8home
+wander 14,4 14,7 8 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 until 4A80>=15
+checkpoint s8home healthy
+walk 15,4 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+norest off
+innheal
+norest
+checkpoint bandsdone

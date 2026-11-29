@@ -1,0 +1,23 @@
+# Player 70, the sale before the first training (from p70g2's `c1done`, 3:0 4,12, the inn): GARRET, ALWYN, TOMAS and
+# NESSA have 2,653 XP (F2 2,001, C2 1,501, MU2 2,501); the fee is 1000 gp from the trainee's own purse. Every gem and
+# jewel sold, the coins pooled, the trainees take platinum (NESSA, the clerics, then GARRET the rest); the Ring +1 and
+# the magic-user scroll (Stinking Cloud) kept. Then the purses are read for the halls.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer WHO WILL PAY|@platinum
+answer TO REST HERE|YES
+answer ROUSTED BY THE CITY WATCH|GO
+tactics on
+advance GARRET,ALWYN,TOMAS
+sell gems
+buy
+pooltake NESSA 200 PLATINUM, ALWYN 200 PLATINUM, TOMAS 200 PLATINUM, GARRET rest PLATINUM, GARRET rest GOLD, GARRET rest ELECTRUM, DURGIN rest SILVER, DURGIN rest COPPER
+innwait
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+checkpoint sold

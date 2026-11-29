@@ -1,0 +1,49 @@
+# Player 70, M1 part c2: the Slums' small set fights at F2/C2/MU2 (from p70i2's `train1`, 3:0 4,12, the inn): event 1
+# (13,1: an orc leader and 3 orcs, 0x4ACA), event 2 (10,1: a goblin leader and 8 goblins, 0x4ACB), event 6 (7,0: a
+# kobold leader and 15 kobolds, 0x4A85) (ECL2 block 20). Bands are spent (0x4A80 = 15), so the move and rest generators
+# are off: a `prepare` rest and a door save before each. A Sleep opens each fight (tactics). Home, the inn.
+marker M1
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer FORTUNE|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU TAKE IT|YES
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP
+picks FAELAR SLEEP
+fightcheck on
+allup
+tripend c2home
+checkpoint c2town
+walk 0,4 through 25
+step W
+area 2:20
+walk 14,1 avoid 1,2,3,6,9,10,13,14,15,19,20
+prepare
+checkpoint pre1 healthy
+walk 13,1 avoid 2,3,6,9,10,13,14,15,19,20
+prepare
+checkpoint pre2 healthy
+walk 10,1 avoid 3,6,9,10,13,14,15,19,20
+prepare
+checkpoint pre6 healthy
+walk 7,0 avoid 3,9,10,13,14,15,19,20
+prepare
+checkpoint e6done healthy
+checkpoint c2home healthy
+walk 15,4 avoid 3,9,10,13,14,15,19,20
+step E
+area 3:0
+walk 4,12 through 9,25
+innheal
+checkpoint c2done

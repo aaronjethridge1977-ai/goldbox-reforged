@@ -33,6 +33,9 @@ ready FAELAR -LONG SWORD, +SHORT BOW, +10 ARROWS
 fightcheck on
 # p70b14 reached home with DURGIN at 56 XP (down when the bag and the room were found): redone from `in1` (p70d) with
 allup
+# the down rule (Jeremy 11:22): a member down and not over half by the cures in hand ends the trip; on the walk home
+# (past room2) it goes on home
+tripend room2
 walk 0,4 through 25
 step W
 area 2:20
