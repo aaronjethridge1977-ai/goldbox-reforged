@@ -897,6 +897,8 @@ experience each. *Jeremy* (2026-11-22 18:14, after trying it)
 
 ## 7. Resting and camping
 
+**Rest in town for spells** (Jeremy, 2026-11-29 17:34: "One of the things I consistently did was go back to town to rest. I generally (not always) only rested where I knew I wouldn't be attacked. Going back to town to get spells saved time because the spells make the fights go so much faster."): rest at the inn or on a square known to be safe, not where bands come; go back for spells rather than fight on without them. An area that counts its fights per visit (Podol Plaza: the count is 0 again on entry) is the exception: look for its safe squares (Podol's on-rest gives no band where [C04F] is 132 or 138: ECL1 block 18 0x9914). *Jeremy* + *code*
+
 **How rest works**
 - While the party rests, the game rolls d100 against the area's encounter chance every 5 minutes. *code* (GAME.OVR
   0x24BC9; Player 3)
