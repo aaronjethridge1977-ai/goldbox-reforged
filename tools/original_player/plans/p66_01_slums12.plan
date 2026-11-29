@@ -1,0 +1,80 @@
+# Player 66, tier 1 after Kuto's Well (the Lead's 23:08 answer to Player 65: (a)). From p65i3's `rug` (8:29 7,14 S):
+# the rug's gear as p65_04 (Bracers AC 4 to ELANDOR, Banded Mail +1 on CORVIN, Quarter Staff +1 to MIRA; the plain
+# chain and banded dropped: too heavy to carry across the Slums for their price); out by the well's 15,4 E and the
+# Slums' 15,4 E to New Phlan's inn (cures only across, `norest`: p65f2-h5); then the Slums' event 12 (the storage
+# room, 0,0: coins, gems, jewellery, Short Bow +1 and 20 Arrows +1, the money for training) and back to the inn.
+# Mendor's Library is not on this plan: both its doors (2:15 8,1 S, 9,14 N) are barred (door type 3), which BASH
+# opens only at Strength 18/91 and up (party A's best: CORVIN 18/07): to the Lead.
+area 8:29
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+advance CORVIN,ISOLDE,BERIC
+fightcheck on
+alias 8:32
+trade ISOLDE BRACERS|ELANDOR
+ready ELANDOR -CHAIN MAIL, +BRACERS
+drop ELANDOR CHAIN MAIL
+ready CORVIN -BANDED MAIL +0, +BANDED MAIL +1
+drop CORVIN BANDED MAIL +0
+trade BROK QUARTER STAFF|MIRA
+ready MIRA +QUARTER STAFF
+checkpoint rug2
+norest
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+norest off
+sell gems gear
+checkpoint town2
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 1,0 avoid 9,13,14,15,16,19,20
+norest off
+prepare
+checkpoint pre12
+walk 0,0 avoid 9,14,16,19
+heal
+checkpoint s12
+norest
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+norest off
+sell gems gear
+checkpoint town3
