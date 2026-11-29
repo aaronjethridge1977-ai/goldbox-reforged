@@ -2,7 +2,7 @@
 # and reported). ECL1 block 18: after the auction a plaza step (the map's open squares, event 0) draws a fight on 1 in
 # 26, 8 in 26 with SEARCH on (0x9AEA); each fight won adds 1 to 0x4A34 (0x9E0C), every entry resets it to 0 (0x99A5),
 # and the step after the ninth writes 254 to 0x4AE7 (0xB241). So one visit: SEARCH on, `wander` on the open squares
-# until 0x4AE7 >= 254, a `prepare` rest in the plaza between rounds (rest bands neither count nor reset), then home and
+# until 0x4AE7 >= 254, a rest on a safe square (0,13) between rounds, then home and
 # City Hall (0x4AE7 255). The down rule: `tripend phome`.
 answer YOUR PRESENCE IS NOT AUTHORIZED|YES
 answer GO BACK AND GET YOUR MONEY|NO
@@ -87,41 +87,160 @@ checkpoint pcin healthy
 tripend phome
 flaggoal 4AE7>=254 pdone
 search on
+# (p72m1: one plaza encounter is a chain of waves (THE MONSTERS STAND READY: 7 fights at 9,4) and counts once;
+# the wander ends out of Sleep after it (Jeremy 11:26). p72n1: a `prepare` rest in the plaza was cut 5 times by bands.
+# The Lead's 17:34 (Jeremy: rest where no band comes, for the spells): Podol's on rest (0x9914-0x9952) sets the band
+# chance 0x6DD2 to 0 where the square's byte [C04F] is 132 or 138: 138 at 0-1,13-14, 0,15, 2,15 (event 10 with bit
+# 128), 132 at 1,15. p72p1: event 10 turns the party back at a locked door (2,13 W, Player 18's p18a5 PICKed and
+# BASHed it); 1,15 is the hidden temple of Ilmater (0xADAB: free healing, 'YOU CAN REST HERE AS LONG AS YOU WISH').
+# So each round: a wander, then the door BASHed (once open it just lets the step through) and a `prepare` at 1,15.)
 wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
 flaggoal 4AE7>=254 pdone
 cure
-checkpoint pc1 healthy
+checkpoint pc1a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
 norest off
 prepare
 norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc1b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
 wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
 flaggoal 4AE7>=254 pdone
 cure
-checkpoint pc2 healthy
+checkpoint pc2a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
 norest off
 prepare
 norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc2b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
 wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
 flaggoal 4AE7>=254 pdone
 cure
-checkpoint pc3 healthy
+checkpoint pc3a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
 norest off
 prepare
 norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc3b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
 wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
 flaggoal 4AE7>=254 pdone
 cure
-checkpoint pc4 healthy
+checkpoint pc4a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
 norest off
 prepare
 norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc4b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
 wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
 flaggoal 4AE7>=254 pdone
 cure
-checkpoint pc5 healthy
+checkpoint pc5a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
 norest off
 prepare
 norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc5b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
+flaggoal 4AE7>=254 pdone
+cure
+checkpoint pc6a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc6b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
+flaggoal 4AE7>=254 pdone
+cure
+checkpoint pc7a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc7b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
+flaggoal 4AE7>=254 pdone
+cure
+checkpoint pc8a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc8b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
+flaggoal 4AE7>=254 pdone
+cure
+checkpoint pc9a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc9b healthy
+# (p72q1: the wander's avoid list keeps the party in the temple: out by 1,13 and the door E first)
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+wander 9,4 9,10 12 avoid 1,2,3,4,5,6,7,8,9,10,11 until 4AE7>=254
+flaggoal 4AE7>=254 pdone
+cure
+checkpoint pc10a healthy
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+norest
+flaggoal 4AE7>=254 pdone
+checkpoint pc10b healthy
 checkpoint pdone
 search off
 checkpoint phome

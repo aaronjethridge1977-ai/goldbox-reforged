@@ -1316,6 +1316,39 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 72 (2026-11-29): M4 passed (the basilisk, then the spectre the Library's reward needs); DURGIN and FAELAR F3; M5: the auction; Podol's clearing
+
+Lab `p72/` (`reload.txt`, `m4_checkin.txt`, `m4_checkin2.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
+OP_DOWNRELOAD=3`, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M4, the basilisk | `p72_01_m4.plan` | p72a1-d1 | a1 the 13,9 N shop has no mirrors (14,8 E has); b1 the shop's greeting unanswered; c1 no route from the entry to 5,5 but by the 8,1 door; **d1 the basilisk at the first try** (a Brass Mirror each, shields and NESSA's staff off for it); **City Hall paid nothing: M4 FAIL** (15:57) |
+| the Cloak | `p72_02_cloak.plan` | p72e1 | ALWYN wears the Cloak of Displacement (AC 3 -> 1) |
+| M4's fix, the spectre | `p72_03_spectre.plan` | p72f1-i2 | f1 the camp refills one slot a rest (FAELAR's second Magic Missile); g1 the stacks walked on the wrong rooms (below); h1 the 8,1 door again after a reload; **i1 the spectre won, DURGIN drained: reloaded; i2 won, no drain; City Hall: the Library and three documents; the auction offered: M4 PASS** (16:14) |
+| DURGIN, FAELAR F3 | `p72_04_train.plan` | p72j1 | both F3 (22, 14 HP) |
+| M5a, the auction | `p72_05_podol.plan` | p72k1, l1 | k1 `SLY|NICE` answered the goblins' WHO ARE YOU? with NICE: the cover blown, the plaza's fights chained, 3 down (a reload); **l1 HAUGHTY: the auction at the first try**, Player 67's three legs, City Hall (the auction reported, 16:55) |
+| M5b, Podol cleared | `p72_06_podolclear.plan` | p72m1-o1 | m1 stopped (the wander ends out of Sleep after one encounter: more rounds); n1 a plaza `prepare` cut 5 times by bands: stopped; o1 a wander and `restbands 8 2` a round: RESULT |
+
+**Learnt** (*code*, ECL read with tools/ecl.py; each checked by a second look):
+- **City Hall's Library reward needs the spectre as well as the basilisk** (ECL3 block 8 0x9DC6: `AND [4A31],96` = 96
+  before 0x9DF2 writes 255 to 0x4AC2; our quests.json `library` agrees). The spectre (MON 17, 0x4A31 bit 32) comes only on
+  the way out once a stacks' book is taken (ECL2 block 15 0x9A1F-0x9ADC, 0x4A2F & 159; seen: p72i1, i2 at 8,2).
+- **The Library's map event numbers index a table at 0x9B5D** (the COPY_MEM base 0x9B5B + 2, as Kuto's Well's): 1 the
+  garden, **2 philosophy** (12-14,6-8: Fyerdetha's, Urgund's, minor works), 3 mathematics (nothing), **4 history**
+  (10-12,2-4: maps, histories, records), 5 rhetoric, which is the basilisk's room. Each step there with SEARCH on draws one.
+  From a save in 2:15 the party stands at 9,14 and the 8,1 S door is locked again.
+- **The clerk lists at most three open commissions** (ECL3 0xA845, 0x4A05 > 2 stops the list): the Slums, Sokal Keep
+  and the books fill it until one is paid, so the auction (0xA9B0, 0x4AB0 1) waits for the Library's reward; Podol's
+  auction runs only with 0x4AB0 = 1 (ECL1 block 18 0x998D: party A, without it, met none).
+- **Podol's WHO ARE YOU?** (ECL1 0x9C31, PARLAY HAUGHTY SLY NICE MEEK ABUSIVE): NICE and MEEK always fight (and the
+  cover is blown, 0x4A35 255); HAUGHTY and ABUSIVE pass when PARTY STRENGTH >= a 0-50 roll; SLY on a 0-30 roll.
+- **Podol is cleared by nine fights won in one visit after the auction** (0x4A34: +1 a fight at 0x9E0C, held at 64 while
+  the auction is on; reset at entry from another area, 0x99A5, but not when 0x49F2 is 18 already; 0x4AE7 254 on the step
+  after the ninth, 0xB241). A plaza encounter is a chain of waves and counts once; a rest's interrupting band counts too
+  (0x9960 -> 0x9DE2). Party A never had it (0x4AE7 0 in every p6x log).
+- **Tools:** none changed. `wander`'s out-of-Sleep stop and `prepare`'s five-interruption stop shape Podol's plan.
+
 ## Player 71 (2026-11-29): M1 ruled and passed; M2 (Kuto's Well, Norris) and M3 (the Library) passed; the down rule on a step; `bashdoor`
 
 The Lead's 13:20 ruling on M1 (ba9a118). Lab `p71/` (`reload.txt`, `m1_checkin3.txt`, `m2_checkin.txt`,
