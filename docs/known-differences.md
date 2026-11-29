@@ -9,6 +9,8 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 ## Game state
 
 - The move lock (ECL 0x6DC9, 255 = the step is refused): the original clears it as it refuses the step and at every walking menu, ours before the next step, so a save made after a refused step holds 255 in ours, 0 in the original. No script reads it; play is the same. Any 3D area. Game state (the saved image only), main path. Main chat 166, docs/diff-checks.md "Chat 166" (the bank sweep).
+- The encounter's morale (ECL 0x6DC6): the original clamps a script's 101 to 100 in memory as a fight starts, ours leaves 101 (its morale test gives the same answer with either). Fights after a script writes 101 (5:3's and 5:4's patrols, checks 445 and 493). Game state (the saved image only), main path. Main chat 166, the bank sweep.
+- The approach distance and the training hall's class mask (ECL 0x6DC1, 0x6DA8): ours zeroes them after an encounter or a training where the original keeps the last value; both are set again before each use. Game state (the saved image only), main path. Main chat 166, the bank sweep.
 
 ## Input
 
