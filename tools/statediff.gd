@@ -182,7 +182,8 @@ func _member(name: String, t: Dictionary, u: Dictionary) -> int:
 			["cleric slots 1", 0xB2, 1], ["cleric slots 2", 0xB3, 1], ["cleric slots 3", 0xB4, 1],
 			["magic-user slots 1", 0xB5, 1], ["magic-user slots 2", 0xB6, 1], ["magic-user slots 3", 0xB7, 1]])
 	if compare_cache:     # chat 82: the record's cached THAC0 and AC (a check with a `cache` file; TRAIN leaves them stale)
-		fields.append_array([["cached THAC0", 0x110, 1], ["cached AC", 0x111, 1]])
+		# Main chat 165: and the cached load (+0x102, the coin tests' word), worked out with them (checks 209, 210).
+		fields.append_array([["cached THAC0", 0x110, 1], ["cached AC", 0x111, 1], ["cached load", 0x102, 2]])
 	for i in 7:
 		fields.append(["coins %d" % i, 0x88 + 2 * i, 2])
 	for i in 7:     # the ability scores and STR 18/xx (chat 66: a temple's RAISE DEAD costs a point of CON)
