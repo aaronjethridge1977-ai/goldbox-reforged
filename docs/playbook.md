@@ -940,11 +940,12 @@ Card panel 6)
 - **With nobody knowing Knock:** PICK, then BASH. After a failed PICK and BASH, a door offers only KNOCK on later
   bumps: have Knock memorized before coming back. *seen* (Players 17, 21)
 - **BASH opens doors** (the strongest member: exceptional Strength): bash again; Knock can be learned after Stinking
-  Cloud. *Jeremy* (2026-11-28 19:58, 20:00)
+  Cloud (or first, with a Stinking Cloud scroll to SCRIBE at once). *Jeremy* (2026-11-28 19:58, 20:00, 20:03)
 
-**A magic-user's first level-2 spell is Stinking Cloud**, unless a scroll of it is at hand to SCRIBE (then
-  learn another and copy the cloud). Training lets a magic-user learn one new spell a level; Knock, Mirror Image
-  and the rest come after it. *Jeremy* (2026-11-28 19:58, 20:00)
+**A magic-user's first level-2 spell is Stinking Cloud**, unless a scroll of it is at hand: then
+  the level-2 choice may be another (Knock, say) and the cloud is SCRIBEd from the scroll at once. Training lets a
+  magic-user learn one new spell a level; otherwise Knock, Mirror Image and the rest come after it. *Jeremy*
+  (2026-11-28 19:58, 20:00, 20:03)
 
 **Secret doors and hidden treasure**
 - **Search where you know things are:** the game gives human players clues (the text, the Journal, the cluebook).
