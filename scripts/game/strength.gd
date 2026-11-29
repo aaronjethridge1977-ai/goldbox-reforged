@@ -36,7 +36,7 @@ static func current(m: PartyMember) -> Vector2i:
 	return Vector2i(m.stats[0], m.strength_exceptional if m.stats[0] == 18 else 0)
 
 
-static func set_to(m: PartyMember, v: Vector2i) -> void:
+static func set_to(m: PartyMember, v: Vector2i, recount := true) -> void:
 	m.stats[0] = v.x
 	m.strength_exceptional = v.y if v.x == 18 else 0
 	if m.raw.size() > 0x16:
@@ -44,7 +44,11 @@ static func set_to(m: PartyMember, v: Vector2i) -> void:
 		m.raw[0x16] = m.strength_exceptional
 	# A new strength works the record out again (Talonius' Pool v1.3 AdjustForNewStrength: RecalcStats; main chat
 	# 164, checks 174, 193, 209: CEDRIC's ENLARGE left the original's cached load 550, ours the start's 0; STRENGTH's
-	# new to-hit in the cached THAC0, checks 193, 241).
+	# new to-hit in the cached THAC0, checks 193, 241). Not when an effect ends: the end handler (v1.3 EffExtraStr) sets
+	# the strength back and nothing more (main chat 165, check 227: REDUCE lifting CEDRIC's ENLARGE left the original's
+	# cached load 0, ours worked it out to 550).
+	if not recount:
+		return
 	if CharacterSheet.types != null:
 		m.recalculate(CharacterSheet.types)
 	m.refresh_load_word()
@@ -81,7 +85,7 @@ static func add(m: PartyMember, type: int, spell: int, s: int, pct: int, minutes
 static func ended(m: PartyMember, a: Dictionary) -> void:
 	if int(a.value) > 0x7F:
 		return
-	set_to(m, unpack(int(a.value)))
+	set_to(m, unpack(int(a.value)), false)
 	var best: Dictionary = {}
 	var best_v := Vector2i.ZERO
 	for o in m.affects:
@@ -93,7 +97,7 @@ static func ended(m: PartyMember, a: Dictionary) -> void:
 	if not best.is_empty():
 		var cur := current(m)
 		best.value = pack(cur.x, cur.y)
-		set_to(m, best_v)
+		set_to(m, best_v, false)
 
 
 ## The Strength spell's new strength for `m` (`roll(count, size)`).
