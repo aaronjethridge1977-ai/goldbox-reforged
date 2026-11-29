@@ -1316,6 +1316,35 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 68 (2026-11-29): bands for MIRA's MU3 in short trips; Kuto's Well's bands spent; to the Lead
+
+The Lead's 03:39 answer (a): bands in short trips, one rest at Kuto's Well's top, then home to the inn, spells full at
+every rest, the first hour measured. Lab `p68/` (`reload.txt` every try, `grade.log` the forecast, the measure and the
+result). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, the general rules.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| bands, 8:29 3,4 then the inn | `p68_01_bands.plan` | p68a1 | trips 1-2 (2 bands, +85 XP a member standing); trip 3's walk back: `fightcheck`'s prepare rest after each walk fight chained 10 bands at 14,4, stopped by hand (a plan fault: `norest` added) |
+| the same, `norest` | `p68_01_bands.plan` | p68b1-b3, d1 | b1, b2 reloads (three down: 4 lizard men, 6 gnolls); b3 trips 3-4 and a reload in trip 5 (its rest began with MIRA at 0: `restbands` now skips an unhealthy rest); d1 trips 5-6 |
+| the same | `p68_01_bands.plan` | p68e1 | trips 7-8: no band; stopped: **the bands are spent** |
+
+**Kuto's Well's top's bands are spent** (*code* and *seen*): 8:29's script (ECL8 block 29) adds 1 to 0x4A22 a band
+(0xAC96-0xAC9D) and at 10 writes 255 (0xA3DB-0xA3E6): no band after. 0x4A22 went 2 (r1a) to 8 (`rtown4~w61f7`) to 255
+(`rtown5`); trips 6-8 (an 8-hour rest each at 3,4) drew none. Podol's 0x4A35 is 255 too, and the Slums' and the
+Library's were spent before (Players 59, 66): **the city has no bands left for party A.**
+
+**New, general (tools):** `restbands <hours> <n>`: a camp rest of that many hours (memorizing first) that ends after n
+fights, so the plan goes home instead of chaining (p67f2); skipped when the party isn't healthy (the checkpoints'
+rule). On band trips use `norest` on the walks: `fightcheck`'s prepare rest after a walk fight is itself a rest that
+draws bands (p68a1).
+
+**The measure (Player 68, 03:42-04:55, ~73 minutes):** 8 runs: 2 trips' stretches done (d1, and the trips inside a1,
+b3, e1), 3 reloads (b1-b3), 1 plan fault (a1), 1 started from a missing save by mistake (c1, stopped at once), 1
+stopped at the bands' end (e1). 0 deaths, 0 wipes. **MIRA 4311 -> 4572 (+261 in the first 64 minutes: ~245 an hour,
+at the Lead's ~250 line)**; 429 short of 5001. XP at `p2start/p68e1_rtown8` (3:0 the inn, full): CORVIN 4410, BROK
+1817, ISOLDE 4539, BERIC 4162, ELANDOR 1876, MIRA 4572, the WARRIOR 7544. `p68_02_train.plan` (MU3, Stinking Cloud,
+BROK's 80 pp to MIRA) is written and not run. Unspent: CORVIN's clerical scroll.
+
 ## Player 67 (2026-11-29): City Hall's clerk; Podol Plaza done; Norris won; CORVIN F3, BERIC C3, BROK T2; tier 2 blocked at Stinking Cloud
 
 The Lead's 02:18 answers to Player 66 (Norris: Podol first for levels, train, Norris with the forecast; the Library
