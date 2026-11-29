@@ -5,6 +5,12 @@
 area 3:0
 rules ../../plans/playthrough.plan
 default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
 answer ROUSTED BY THE CITY WATCH|GO
 answer FORTUNE|LEAVE
 answer 'WELL?'|TALK

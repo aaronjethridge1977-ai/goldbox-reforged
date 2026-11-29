@@ -1083,4 +1083,8 @@ ISOLDE C2-C3, BERIC C2, ELANDOR F1/MU1, MIRA MU1-MU2, the hired WARRIOR F2 (57-7
   strike before the casters act; the general rules aim Sleep at the kobolds' clump, not the lizard men.
 - The forecasts (`p66/grade.log`): "a coin toss" (town4), "likely won if met full" (town8b, town13): wrong each time;
   the incoming was ~25 a round, not 5-8.
+- **Won (Player 67, p67c1, 2026-11-29), the sixth try:** after Podol (the clerk's rewards, BERIC C3: 75 HP, 3 Hold
+  Persons); met at 1,5 again but CORVIN not felled first (69 HP up at the first menu); BERIC's Hold on Norris; round 1's
+  Sleeps still went on kobolds (the lizard men touched the line, and Sleep catches allies), MIRA's second on a lizard
+  man; ~21 HP lost, 0 deaths. What changed: a level and 18 HP more, and a better opening. **Unstuck.**
 Files: `.lab/stuck/norris/p66/` (the logs, reload.txt, grade.log, the plans).

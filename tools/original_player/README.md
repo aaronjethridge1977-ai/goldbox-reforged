@@ -1316,6 +1316,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 67 (2026-11-29): City Hall's clerk; Podol Plaza done; Norris won; CORVIN F3, BERIC C3, BROK T2; tier 2 blocked at Stinking Cloud
+
+The Lead's 02:18 answers to Player 66 (Norris: Podol first for levels, train, Norris with the forecast; the Library
+waits for Knock after Stinking Cloud). Lab `p67/` (`reload.txt` every try, `grade.log` every grade, forecast and
+result). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, the general rules, `fightcheck on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| City Hall's clerk; Podol in one go | `p67_01_podol.plan` | p67a1-a2 | the clerk: **+423 XP a member** and the auction commission (0x4AB0 1: `town14`); then on cures only the crossing's bands and Podol's events 7 and 1 put CORVIN and BROK at 0, the plan's checkpoints saved that party, a wipe at 1:18 5,6; a2 stopped by hand |
+| BERIC C3; Podol in three legs | `p67_02_podol.plan` | p67b1 | **done at the first try, 0 deaths**: DISGUISE, the auction (STAND, MAKE, FOLLOW), the duel by CORVIN (Long Sword +1, Chain Mail +1), events 8 7 1 3 2 11 9 5 6, each leg home to the inn; the clerk (0x4AB0 255) |
+| the sale; Norris (the sixth try) | `p67_03_norris.plan` | p67c1 | the duel's Chain Mail +1 sold (1750); **Norris won at the first try, 0 deaths** (met at 1,5; BERIC's Hold on Norris; round 1's Sleeps on kobolds, the lizard men adjacent); XP only to those standing at the end |
+| the clerk again | `p67_04_clerk.plan` | p67d1 | **+195 XP a member** (Kuto's Well); Cadorna's summons (0x4A97 255) |
+| training | `p67_05_train.plan` | p67e1-e2 | e1 a plan fault (no PARTNER answer); **CORVIN F3** (23 HP), **BROK F1/T2** (`town18`) |
+| bands for MIRA's MU3 | `p67_06_bands.plan` | p67f1-f2 | f1 a plan fault (2:20's locked door, 9,2); f2: no band on two crossings at full HP; the third's rest at 8:29 3,4 drew 18 bands in a row, then **4 lizard men destroyed the party** with its spells spent: a loss; stopped, to the Lead |
+
+**Tier 2 is blocked at Stinking Cloud** (to the Lead): the Library is barred (Knock after Stinking Cloud), the troll
+room waits for Stinking Cloud, MIRA is 4311 of 5001 (MU3), Podol is done, and a band is worth ~18 XP a member
+(p67a1 town14 -> pin) and comes only through rests that chain (p67f2; Player 66's f1-f4).
+
+**New, general (tools):** `checkpoint <name> healthy`: no save when anyone is down or the party is under 2/3 of its HP
+(the fight checkpoints' rule; p67a1's `pa`/`pb`). tactics.py: **Sleep aims at the 3x3 with the most hit dice** (the
+records' levels summed, the count on a tie; the Lead's 02:18): the L3 lizard men before the L0 kobolds, though not
+those touching the line (Sleep catches allies).
+
+**Learnt:** City Hall's clerk pays XP for each area cleared, once (Slums +423, Kuto +195 a member), and gives the
+auction commission Podol's DISGUISE needs: visit her after each area is cleared (from 4,5 step E).
+A fight's XP goes only to the members standing at its end (p67c1: CORVIN and BROK at 0, nothing). Podol's three legs
+each home to the inn cost no reload where one long leg on cures wiped.
+
+**The measure (Player 67, 02:21-03:35, ~75 minutes):** 10 runs: 5 done (b1, c1, d1, e2 and a1's clerk part), 2 wipes
+(a1 Podol, f2 the rest chain), 3 plan faults (e1, f1, and a1's unhealthy checkpoints: fixed), 1 by hand (a2). Set
+fights won: Podol (10 fights), Norris (at the sixth try overall, the first this run). 0 deaths in wins. XP at
+`town18`: CORVIN 4149 (F3), BROK 1783 (F1/T2), ISOLDE 4278 (C3), BERIC 3986 (C3), ELANDOR 1758, MIRA 4311 (MU2), the
+WARRIOR 7305. Unspent: CORVIN's clerical scroll. Last save: `p2start/p67e2_town18` (3:0 the inn, full).
+
 ## Player 66 (2026-11-29): the Slums' events 12, 14 and 9 won, 19 done; four trained; the Library barred; Norris stuck
 
 The Lead's 23:08 answer to Player 65 ((a): leave Norris, the Library's jar and book, the Slums' events 12 and 9, train,
