@@ -122,8 +122,9 @@ CEDRIC cleric, ELWEN C/F/MU, LIRA F/MU, DORN F/T)
   kill it before it gazes (*book*); the library spectre attacks if you took books (*book*). **In tier 1 take only the
   jar (8,11) and the study's book:** both need SEARCH on as the party steps there (0x99BA); the stacks' books (flags
   0x4A2F & 159) are what call the spectre, not the jar or the book. **Both ways in (the doors 8,1 S and 9,14 N) are
-  locked;** PICK and BASH failed 12 tries running with party A (F3/T2): bring KNOCK (it takes the magic-user's one MU3
-  slot, so Stinking Cloud waits: tier 2's troll room). *seen* + *code* (Player 58, DOSBox, 2026-11-28)
+  locked;** PICK and BASH failed 12 tries running with party A (F3/T2), **but BASH opens doors: keep bashing with the
+  strongest member; don't spend a spell choice on KNOCK.** *Jeremy* (2026-11-28 19:58) Player 58 took KNOCK as the
+  magic-user's first level-2 spell and Stinking Cloud waited to the troll room. *seen* + *code* (Player 58, DOSBox, 2026-11-28)
 - (T2) **City Hall, Podol:** the clerk: from 4,5 step east, not north. Podol: DISGUISE, the auction, the buccaneer duel.
   City Hall gives the commissions throughout (the Textile House's and the graveyard's below); tier 5 takes every one
   left before the sweep.
