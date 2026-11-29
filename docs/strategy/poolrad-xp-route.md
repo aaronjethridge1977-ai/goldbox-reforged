@@ -9,7 +9,10 @@ the commissions at City Hall -> repeat.** Numbers: `poolrad-treasure-xp.md` (tre
 ## Rules for every stop
 
 1. **Take every pile and answer yes** (OPEN IT, TAKE IT, PICK THEM UP): the XP comes with finding it; sell later.
-   SEARCH on where a find is hidden (the Library's jar and book; poolrad.md section 2's notes).
+   **SEARCH on in every area with a hidden find** (15 in the game, marked in `poolrad-treasure-xp.md`: the Slums'
+   leather bag, valuables and floorboard chest; Kuto's Well's rug; the Library's jar and book; Bane's two jewellery
+   finds; the graveyard's marble chest and vampire's trove; Sokal Keep's smithy; Valjevo's two; the pyramid's store;
+   the ruined castle's): with it off they don't appear. **Check each area's piles against the chart before leaving.**
 2. **City Hall after every area cleared, before training** (3:0 4,5, step E: the clerk): each report is a treasure find.
 3. **Train at once** when anyone qualifies (one level a visit; the halls: poolrad.md section 2, T0).
 4. **Fights:** the hard ones by section 3 and the stuck-fights plans; parley or flee cheap bands (under ~500 XP).
