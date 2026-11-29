@@ -89,6 +89,8 @@
                                  New Phlan locks its shops, City Hall and halls from hour 14)
   restuntil <hour>               (Player 26) main's bot's: camp and rest (hour - now) mod 24 hours (Stojanow Gate's
                                  trader drives up only before 14:00); an interruption is fought out, not rested again
+  restbands <hours> <n>          (Player 68) a camp rest of that many hours, and the heal ends after n band fights
+                                 (the Lead's 03:39: bands in short trips, one rest then home; p67f2's rest chained)
   innheal                        (Player 14) inside `inntrip`: the heal in the inn's camp (TO REST HERE, the payer,
                                  then the camp opens before the walk sees the inn's square)
   answer <words>|@platinum       (Player 14) on a member list: the member with most platinum (main's bot pays the inn so)
@@ -560,7 +562,8 @@ class Heal:
     cures heal; then rests of min(most HP missing, 10) days until no one is hurt (REST: DAYS is Y, INC / DEC).
     An interrupted rest is fought out (the bot walks to the inn there; noted) and the heal goes on.
     The camp screens are answered in Plan._heal (p.heal holds the state)."""
-    def __init__(self, force=False, inn=False, prep=False, wait=False, cure=False, until=None):
+    def __init__(self, force=False, inn=False, prep=False, wait=False, cure=False, until=None, bands=None):
+        self.bands = bands      # Player 68: `restbands <hour> <n>`: the heal ends after n fights
         self.until = until      # Player 26: `restuntil <hour>` (bot.gd "restuntil"): rest in camp till that hour
         self.cure = cure        # Player 16: `cure` (bot.gd _prepare where the plan's rest rule is the inn: Kuto's
                                 # Well before Norris): camp, the memorized cures on the most hurt, no MEMORIZE, no REST
@@ -570,6 +573,8 @@ class Heal:
         self.prep = prep        # Player 15: `prepare` (bot.gd _prepare): also memorize into free slots
 
     def __repr__(self):
+        if self.bands is not None:
+            return "restbands %d %d" % (self.hours, self.bands)
         if self.until is not None:
             return "restuntil %d" % self.until
         return ("cure" if self.cure else "prepare" if self.prep else "heal") + (" at the inn" if self.inn else
@@ -590,6 +595,12 @@ class Heal:
                     raise_stop(p, "heal: a member is dead after fight %d (a loss under the death rule: reload from"
                                   " the last checkpoint)" % p.fights)
                 h["op"], h["memo_last"] = None, None     # Player 15: the rest's spells may be lost: MEMORIZE again
+                if self.bands is not None and p.fights - h.get("bands0", p.fights) >= self.bands:
+                    # Player 68: `restbands`: n bands fought, the rest is over: the plan goes home
+                    p.note("heal", "restbands: %d fights since the rest began: the rest ends (%s)" % (
+                        p.fights - h["bands0"], party_hp(p.g.mem)))
+                    p.heal = None
+                    return True, None, ""
                 if h.get("campday"):
                     # Player 19: `campday`: the interruption is what the camp waits for (the nomads' kobolds); the
                     # bot's loop counts the day whatever came (bot.gd "campday")
@@ -632,6 +643,15 @@ class Heal:
         spent = self.prep and any(picks(m, M) or surplus(m) for m in M)   # Player 62: or a slot to free
         # Player 15: at the inn the camp is already open (TO REST HERE): always go through the heal, which memorizes
         # (bot.gd _rest_at_inn rests there) and leaves the camp
+        if self.bands is not None:
+            # Player 68: no rest unless the party is healthy (the checkpoints' rule: no one down, 2/3 of its HP;
+            # p68b3's rest began with MIRA at 0 after the walk's fight): the plan goes home instead
+            ms = [m for m in M if m["status"] < 6]
+            if any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms):
+                p.note("heal", "restbands skipped (not healthy): %s" % party_hp(p.g.mem))
+                return True, None, ""
+            # Player 68: `restbands <hours> <n>`: the rest's hours from now
+            self.until = (p.g.mem.ecl(0x49C9)[0] + self.hours) % 24
         hrs = (self.until - p.g.mem.ecl(0x49C9)[0]) % 24 if self.until is not None else 0
         if not self.inn and not spent and not hrs and not (needs_rest(M) if self.force else
                               any(m["status"] != 0 or m["hp"] * 2 < m["max"] for m in M)):
@@ -642,6 +662,7 @@ class Heal:
         p.heal["nocast"] = getattr(self, "nocast", False)
         p.heal["cure"] = self.cure
         p.heal["until"] = self.until
+        p.heal["bands0"] = p.fights
         return False, "e", "heal: ENCAMP"
 
 
@@ -2859,6 +2880,10 @@ def load(path):
             pl.goals.append(Heal(force=True, inn=True, prep=True, wait=True))
         elif cmd == "restuntil":
             pl.goals.append(Heal(force=True, until=int(rest.split()[0])))
+        elif cmd == "restbands":
+            a = rest.split()
+            pl.goals.append(Heal(force=True, prep=True, bands=int(a[1])))
+            pl.goals[-1].hours = int(a[0])
         elif cmd == "innheal":
             pl.goals.append(Heal(force=True, inn=True, prep=True))
         elif cmd == "keys":
