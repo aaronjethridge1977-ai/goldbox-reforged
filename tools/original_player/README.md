@@ -1358,6 +1358,19 @@ arrows with MAREN, OSRIC, TAVIN (no fighter class), SYLVAR's bow unreadied, TAVI
 scrolls with no plan line. The creation grade (`p64_party_a`): 12 flags: HP BROK, ISOLDE, MIRA (MODIFY: written off,
 to the Lead); AC, gear, spells (no armour, bows, darts or memorized spells yet: New Phlan's shops and the first camp).
 
+**The route, tier 0 and tier 1's start** (every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500`, the general
+rules, `tactics on`; lab `p64/reload.txt` lists every try, `p64/grade.log` every grade and write-off):
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| 1 New Phlan | `p64_01_newphlan.plan` | p64a1, a2 | a1: scale mail (400) put BROK and ELANDOR at movement 6, and 3 gold left: the inn refused, nobody memorized (both by the grade); a2 (chain for ELANDOR, leather for BROK, 45 gold kept): `shopped`, the grade's only flags the three MODIFY HP |
+| 0-1 the hire, the Slums at level 1 | `p64_02_slums.plan` | p64b1-b6, d1-d6 | the hire at 3:11 7,1 is rolled: **a THEURGIST (magic-user 4, 13 HP, Sleep x2, Stinking Cloud, Knock)**, not Player 57's CURATE; NPCs fight on the game's own AI. b1 stopped at LOCKED. BASH PICK KNOCK EXIT (answered BASH); **b2-b6, 5 losses: the plan's `heal` left the spent Sleeps unmemorized** (the grade at `p64b3/e08`: ELANDOR and MIRA with neither Sleep nor Stinking Cloud), now `prepare` at every door; **d1-d6, 6 losses in a row** to the Slums' wandering bands at level 1 (12 goblins at 4,1, 4,2 and 14,5 three times; 11 kobolds at 11,2; 6 orcs at 14,7) in contact from the first round; d3 reached `e01`, `e03` (2:20 11,0); d6 won 8 band fights after `e03` and lost the ninth with no checkpoint on the walk to 11,9. **Stopped by the rule (5 losses in a row): to the Lead.** |
+
+**The measure (Player 64, 20:16-21:03, ~47 minutes of play):** 14 tries, 11 losses (wipes), 3 stops (a1 the inn, b1
+the door question; a2 reached its goal), 0 deaths in wins (OP_FIGHTDEATH reloads any), HP lost per fight not tallied.
+XP at `p64d3_e03`: CORVIN 668, BERIC 668, ELANDOR 304, MIRA 191, ISOLDE 92, BROK 87 (no member near level 2).
+Unspent: a clerical scroll (2 Cure Light Wounds, found). The party's last save: `p2start/p64d3_e03` (2:20 11,0).
+
 ## Player 63 (2026-11-28): the trolls with the guide's whole plan; four tool faults fixed; still stuck (11 losses)
 
 The Lead's 18:23 answer (a). Lab `p63/` (`reload.txt` lists every try), saves `p2start/p62b1_pre20` (the start);

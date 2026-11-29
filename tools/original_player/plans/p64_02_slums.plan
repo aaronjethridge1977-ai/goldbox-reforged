@@ -1,14 +1,17 @@
 # Player 64, tier 0's last (hire the CURATE: 3:11 7,1, DO YOU DUEL NO, PARTNER YES; poolrad.md section 2, tier 0) and
 # tier 1's first: the Slums (2:20) at level 1, Player 57's 2a order (every event but 9, 12, 14, 16 and 19; the southern
 # streets avoided). From p64a2's `shopped` (3:0 4,12). The new party A with the CURATE: the front CORVIN, ISOLDE, BERIC
-# and the CURATE (banded, shields); BROK and ELANDOR shoot from the back; MIRA darts. The general rules (`tactics on`),
+# (banded, shields); the hired NPC (rolled: p64b1 got a THEURGIST, magic-user, 13 HP) at the back; BROK and ELANDOR shoot from the back; MIRA darts. The general rules (`tactics on`),
 # heal after each event, an inn trip on an interrupted rest, a checkpoint at every event's door (OP_RELOAD=1).
+# p64b2-b6 (5 losses): `heal` left the spent Sleeps unmemorized (the grade at e08: ELANDOR and MIRA neither Sleep nor
+# Stinking Cloud; no Sleep in p64b4-b6); now `prepare` (memorize the free slots, then heal) before every door.
 area 3:0
 rules ../../plans/playthrough.plan
 default treasure take
 answer ROUSTED BY THE CITY WATCH|GO
 answer BASH PICK EXIT|BASH
 answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
 answer FORTUNE|LEAVE
 answer 'WELL?'|TALK
 answer NOTHING TO SELL|SPEAK
@@ -29,7 +32,7 @@ walk 7,1 through 10,11,12,13,14,15,16,17,18
 walk 4,12 through 9,10,11,12,13,14,15,16,17,18,25
 innheal
 checkpoint hired
-advance CORVIN,ISOLDE,BERIC,CURATE
+advance CORVIN,ISOLDE,BERIC
 walk 0,4 through 25
 step W
 area 2:20
@@ -45,46 +48,46 @@ area 2:20
 inntrip end
 checkpoint e02
 walk 9,0 avoid 9,12,14,16
-heal
+prepare
 checkpoint e04
 walk 5,3 avoid 9,12,14,16
-heal
+prepare
 checkpoint e05
 walk 5,2 avoid 9,12,14,16
-heal
+prepare
 checkpoint e08
 walk 3,5 avoid 9,12,14,16
-heal
+prepare
 checkpoint e07
 walk 1,7 avoid 9,12,14,16
-heal
+prepare
 checkpoint e14
 # event 14 (the locked door 0,8 -> 0,7; 1,5): 30 orcs and 2 leaders, lost at level 1 (p57b2 on QUICK, p57b6 by
 # the rules): left for later with 9 and 12 (two Sleeps at level 1 can't thin 32)
 checkpoint e17
 walk 6,10 avoid 9,12,14,16
-heal
+prepare
 checkpoint e18
 walk 6,11 avoid 9,12,14,16
-heal
+prepare
 checkpoint e21
 walk 1,0 avoid 9,12,14,16
-heal
+prepare
 checkpoint e11
 walk 3,1 avoid 9,12,14,16
-heal
+prepare
 checkpoint e10
 walk 0,2 avoid 9,12,14,16
-heal
+prepare
 checkpoint e06
 walk 7,0 avoid 9,12,14,16
-heal
+prepare
 checkpoint e01
 walk 11,0 avoid 9,12,14,16
-heal
+prepare
 checkpoint e03
 walk 11,9 avoid 9,12,14,16
-heal
+prepare
 checkpoint e19
 # event 19 (15,12): its only route crosses the southern streets (6,11-6,14), where p57b8 was destroyed (as p14b3 at
 # level 1): left for later
