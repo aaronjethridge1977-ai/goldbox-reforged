@@ -44,17 +44,17 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
    takes half: 7,200). City Hall: Cadorna's treasure 5,000, the Textile House 1,250.
 8. **Sokal Keep (4:21)** by boat: DO YOU TAKE IT? (2,000); DO YOU TAKE THE GEMS? (1,250); DO YOU TAKE IT? (400). City Hall: Sokal Keep 7,850.
 9. **The Temple of Bane (1:24):** UNDERNEATH A BROKEN TABLE YOU FIND A CRUSHED SKELETON.  IT H… (6,600); ADMIST THE BODIES YOU FIND SOME JEWELRY.  WILL YOU TAKE IT? (6,600). No City Hall reward.
-- **Treasure ~31,700 + City Hall 14,100 + fights ~7,000 (+ Sokal's army) = ~53,000: ~16,400 a member.**
-  **Bridge 2: short of 25,000 by ~8,600 each** (question 1 below).
+10. **Kovel Mansion (3:14)** (moved from tier 4: Jeremy 2026-11-29 08:49, a trial; if the party loses, a video for Jeremy): THE CASKET IS FILLED WITH TINY PEARLS! (5,000); YOU FIND A WIDE VARIETY OF SCROLLS IN SCROLL CASES. (4,000); INSIDE THIS ROOM YOU FIND A LARGE PILE OF WEAPONS AND SHIELD… (3,600); YOU FIND A POUCH OF SMALL GEMS. (3,000); PILED HERE IS VARIOUS LOOT.  THERE IS A WIDE VARIETY OF NICK… (2,400); INSIDE THE CASKET IS A VARIETY OF GOLD CHAINS, PENDANTS AND … (2,200); INSIDE THE CABINET YOU FIND EIGHTEEN SACKS FILLED WITH GOLD … (1,800); INSIDE THE CASKET ARE SOME BEAUTIFUL GEMS. (750); INSIDE THE CABINET YOU FIND FIFTEEN SACKS FILLED WITH SILVER… (75). City Hall: Kovel 1,150.
+- **Treasure ~54,500 + City Hall 15,250 + fights ~9,200 (+ Sokal's army) = ~79,000: ~19,800 a member.**
+  **Bridge 2: short of 25,000 by ~5,200 each:** the graveyard's first piles (the marble chest, 30,570) or 2-3 western bands.
 
-### Tier 4 (~25,000 to ~40,000)
-10. **Kovel Mansion (3:14):** THE CASKET IS FILLED WITH TINY PEARLS! (5,000); YOU FIND A WIDE VARIETY OF SCROLLS IN SCROLL CASES. (4,000); INSIDE THIS ROOM YOU FIND A LARGE PILE OF WEAPONS AND SHIELD… (3,600); YOU FIND A POUCH OF SMALL GEMS. (3,000); PILED HERE IS VARIOUS LOOT.  THERE IS A WIDE VARIETY OF NICK… (2,400); INSIDE THE CASKET IS A VARIETY OF GOLD CHAINS, PENDANTS AND … (2,200); INSIDE THE CABINET YOU FIND EIGHTEEN SACKS FILLED WITH GOLD … (1,800); INSIDE THE CASKET ARE SOME BEAUTIFUL GEMS. (750); INSIDE THE CABINET YOU FIND FIFTEEN SACKS FILLED WITH SILVER… (75). City Hall: Kovel 1,150.
-11. **Valhingen Graveyard (4:10)**, a cleric 6 for TURN, Restoration scrolls kept: YOU FIND A MARBLE CHEST.  OPEN IT? (30,570); YOU FIND THE VAMPIRE'S TREASURE TROVE.  DO YOU TAKE IT? (18,800); A5E3 (fight, 11,375); A7E1 (fight, 7,071); VARIOUS OBJECTS ARE SCATTERED ABOUT. WILL YOU PICK THEM UP? (6,124); FROM THE MAGICALLY-LIT TOMB OF A BRAVE KNIGHT, A BODY RISES … (4,800); IN THE CRYPT LIES THE FULLY-EQUIPPED BODY OF A MIGHTY WARRIO… (3,600). City Hall: the
+### Tier 4 (~25,000 to ~40,000): the graveyard
+10. **Valhingen Graveyard (4:10)**, a cleric 6 for TURN, Restoration scrolls kept: YOU FIND A MARBLE CHEST.  OPEN IT? (30,570); YOU FIND THE VAMPIRE'S TREASURE TROVE.  DO YOU TAKE IT? (18,800); A5E3 (fight, 11,375); A7E1 (fight, 7,071); VARIOUS OBJECTS ARE SCATTERED ABOUT. WILL YOU PICK THEM UP? (6,124); FROM THE MAGICALLY-LIT TOMB OF A BRAVE KNIGHT, A BODY RISES … (4,800); IN THE CRYPT LIES THE FULLY-EQUIPPED BODY OF A MIGHTY WARRIO… (3,600). City Hall: the
     graveyard 58,750 + the sword and four Restoration scrolls (2,000).
-- **Treasure ~105,000 + City Hall ~62,000 + fights ~40,000 = ~207,000: ~46,000 a member.** Past the caps (40,000).
+- **Treasure ~82,300 + City Hall ~60,750 + fights ~37,500 = ~180,500: ~45,600 a member.** Past the caps (40,000).
 
 ### Tier 5 (the caps): every commission first, then one wilderness sweep from the WEST boat
-12. **The Zhentil outpost (6:28)**, the **Buccaneers' base and fort (6:1)** (the Bivant heir: 17,250), the **nomads
+11. **The Zhentil outpost (6:28)**, the **Buccaneers' base and fort (6:1)** (the Bivant heir: 17,250), the **nomads
     (7:17):** THE SHAMAN WALKS UP TO YOU. 'YOU FOUGHT AS THE HEROES OF LEG… (9,800); JUST AS YOU THINK YOURSELVES FREE OF DANGER, THE HEADMAN, HI… (fight, 8,000); THE HEROIC DEATHS OF THOSE YOU HAVE JUST BATTLED HAS BOUGHT … (fight, 5,000); 'THEN LET US DO IT!' (fight, 3,000); WITHIN TEN MINUTES THE KOBOLDS BREAK, HALF THEIR NUMBER DEAD… (500); **Sorcerer's Island and the pyramid (7:22, 7:23):** HOWEVER, HIDDEN AMIDST ALL THIS JUNK YOU FIND SOME TREASURE. (~1,912); **the ruined castle (8:16):**
     YOU FIND SOME TREASURE! (3,450); **the kobold caves (8:13):** AMONGST A NEST OF LOGS YOU FIND SOME TREASURE. (~7,168); STREWN ACROSS THE FLOOR IS THE ACCUMULATED WEALTH OF THE KOB… (6,950); 'FOOLS, SUMMON ME ONLY WHEN A VAMPIRE IS NEAR OR FACE MY WRA… (4,000); the bands' finds: YOU HAVE FOUND THE WYVERN'S TREASURE! (~10,159); YOU HAVE FOUND SOME TREASURE. (~2,214); YOU ENTER A CAVE ROOM WITH FOUR THRI-KREEN WARRIORS IN IT.  … (fight, ~4,534); THE REMAINS OF SEVERAL OF THE ANHKHEG'S VICTIM.  ADMIST THE … (625).
     City Hall: the river 34,250, the Bivant heir 17,250, the lizard men 14,800, the outpost message 12,750, the kobolds
@@ -62,7 +62,7 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
 - **Treasure ~67,000 + City Hall ~91,000 + fights ~50,000 = ~210,000: ~76,000 a member.** F7 at 70,000.
 
 ### Tier 6
-13. **Stojanow Gate (2:9)**, then **Valjevo Castle (5:3-5:7):** TRY AGAIN? (800); UNDER A LOOSE STONE YOU FIND SOME TREASURE. (600); YOU FIND SOME TREASURE. (11); HE RUNS OUT OF THE HALL. THERE IS TREASURE ALL ABOUT. (4,200); BEHIND THE ALTER ARE TWO CROSSED SWORDS. DO YOU TAKE THEM? (2,400); NEAR IT IS THE OFFERING BOX WITH SOME CHANGE IN IT. (1). City Hall:
+12. **Stojanow Gate (2:9)**, then **Valjevo Castle (5:3-5:7):** TRY AGAIN? (800); UNDER A LOOSE STONE YOU FIND SOME TREASURE. (600); YOU FIND SOME TREASURE. (11); HE RUNS OUT OF THE HALL. THERE IS TREASURE ALL ABOUT. (4,200); BEHIND THE ALTER ARE TWO CROSSED SWORDS. DO YOU TAKE THEM? (2,400); NEAR IT IS THE OFFERING BOX WITH SOME CHANGE IN IT. (1). City Hall:
     Stojanow 22,000.
 
 ## Projection (XP a member, end of each tier)
@@ -71,8 +71,8 @@ Shop by day, inn, hire the CURATE (poolrad.md section 2, T0).
 |---|---|---|---|---|---|
 | 1 | 36,000 | 5,200 | 12,000 | ~7,600 | 5,000 ✓ |
 | 2 | 2,000 | 2,500 | 4,500 | ~8,900 | 13,000: **short ~4,000** |
-| 3 | 31,700 | 14,100 | 7,000+ | ~16,400 | 25,000: **short ~8,600** |
-| 4 | 105,000 | 62,000 | 40,000 | ~46,000 | 40,000 ✓ |
+| 3 (with Kovel) | 54,500 | 15,250 | 9,200+ | ~19,800 | 25,000: **short ~5,200** |
+| 4 | 82,300 | 60,750 | 37,500 | ~45,600 | 40,000 ✓ |
 | 5 | 67,000 | 91,000 | 50,000 | ~76,000 | 70,000 (F7) ✓ |
 | 6 | 8,300 | 22,000 | the finale | | |
 
@@ -80,8 +80,7 @@ Jeremy's single-class run ended at ~82,000 each: the projection agrees.
 
 ## Open
 
-1. **Bridge 2 (for Jeremy):** Kovel Mansion's piles (~22,800, mostly caskets and cabinets; its fights are thieves,
-   ~2,200) would close most of the gap if taken at the end of tier 3 instead of tier 4 (+3,400 a member). Its danger at
-   ~16,000 XP isn't seen yet. Otherwise: hunt the western band (`poolrad-hunting.md`) for ~2-3 bands.
+1. **Kovel at the end of tier 3 is a trial** (Jeremy 08:49): confirm it in play; if it holds, the route stands as
+   written; then the method is codified for the whole project (Jeremy 08:49).
 2. Sokal Keep's army and the Temple's orcs are variable fights (not in the fights column).
 3. The set fights' XP uses each monster's record HP; alternatives in a script can double-count (an upper bound).

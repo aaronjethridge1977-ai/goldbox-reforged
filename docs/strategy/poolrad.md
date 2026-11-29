@@ -44,8 +44,8 @@ thresholds are written for: train by the casters' levels, not the fighters'.
 | 0 | start | New Phlan: shop (by day), inn, memorize; hire the CURATE at the halls' street (3:0, 3:11) | 1 |
 | 1 | 0, to ~5,000 | The Slums but the troll room (2:20); Kuto's Well (8:29); Mendor's Library, the book and the jar only (2:15); bands near the city for money; train | Jeremy: level 1 up; party A (Player 58): done, VOSS F3, MAREN C3, OSRIC C4, SYLVAR F2/MU2, TAVIN MU3, GRUM F1/T2, the CURATE C4 |
 | 2 | ~5,000 (F3/C4/MU3), to ~13,000 | The Library's basilisk (brass mirrors) first; Podol Plaza with DISGUISE and the auction, one visit each (1:18); the Slums' troll room (2:20, 0,14) once a magic-user has Stinking Cloud, with the Slums' Wand of Magic Missiles from the kobold leader (7-8,0-1: 3 missiles a round that never miss; *Jeremy* 2026-11-28 20:05) | Jeremy: trolls at F3/C4/MU3, with Stinking Cloud; party A: Podol done (no DISGUISE prompt or auction met) |
-| 3 | ~13,000 (F4/C5/MU4), to ~25,000 | Cadorna's Textile House to Grishnak (4:2); Sokal Keep by boat, its army with Hold Person, Stinking Cloud, then Fireball (4:21); the Temple of Bane, Mace's 42-50 orcs with Fireball (1:24) | Jeremy: Textile House, then Sokal Keep, then (after tier 4) Bane |
-| 4 | ~25,000, to ~40,000 | Kovel Mansion (3:14); Valhingen Graveyard, with a cleric 6 for the spectres' TURN (4:10) | Jeremy: the graveyard at about F6/C6/MU5 |
+| 3 | ~13,000 (F4/C5/MU4), to ~25,000 | Cadorna's Textile House to Grishnak (4:2); Sokal Keep by boat, its army with Hold Person, Stinking Cloud, then Fireball (4:21); the Temple of Bane, Mace's 42-50 orcs with Fireball (1:24); **Kovel Mansion (3:14), moved here from tier 4 (Jeremy 2026-11-29 08:49, a trial: its ~22,800 in piles bridge tier 4's line; `poolrad-xp-route.md`)** | Jeremy: Textile House, then Sokal Keep, then (after tier 4) Bane |
+| 4 | ~25,000, to ~40,000 | Valhingen Graveyard, with a cleric 6 for the spectres' TURN (4:10) | Jeremy: the graveyard at about F6/C6/MU5 |
 | 5 | ~40,000 (the caps) | Every City Hall commission first (3:8); then **one wilderness sweep from the WEST boat**: the Zhentil outpost (6:28, 3,32), the Buccaneers' base and fort (6:1, 12,31), the nomads (7:17, 25,11), Sorcerer's Island and the pyramid with the pumping-room slaves freed (7:22, 7:23), the ruined castle with the old lizard man before any tunnel (8:16, 37,8), the kobold caves, resting before the wyvern (8:13, 32,15); home from the east dock (35,29); City Hall once | Jeremy: the whole wilderness at F7/C6/MU6; the throne room won at the first try |
 | 6 | the caps | Stojanow Gate, the towers by surprise (2:9); Valjevo Castle by the passwords route and Tyranthraxus (5:3-5:7) | Jeremy: F7 F7 C6 C6 MU6 MU6, the finale won at the first try (section 3) |
 
@@ -57,8 +57,8 @@ Hall rewards (report each area as soon as it's cleared, before training):
 |---|---|---|
 | 1 | ~36,000 (the Slums 19,700, Kuto's Well 8,400, the Library 8,000) | the Slums 2,700, Norris 1,250, the Library 1,250 |
 | 2 | the Library's basilisk 2,000; Podol 0 | the auction 1,250, Podol 1,250 |
-| 3 | ~31,700 (the Textile House 14,900, Bane 13,200, Sokal Keep 3,650) | Sokal Keep 7,850, Cadorna's treasure 5,000, the Textile House 1,250 |
-| 4 | ~105,000 (the graveyard 82,300, Kovel 22,800) | the graveyard 58,750 + its sword and scrolls, Kovel 1,150 |
+| 3 | ~54,500 (Kovel 22,800, the Textile House 14,900, Bane 13,200, Sokal Keep 3,650) | Sokal Keep 7,850, Cadorna's treasure 5,000, the Textile House 1,250, Kovel 1,150 |
+| 4 | ~82,300 (the graveyard) | the graveyard 58,750 + its sword and scrolls |
 | 5 | ~67,000 (the nomads 26,300, the kobold caves 18,100, the bands' finds 17,500, the castle 3,450, the pyramid 1,900) | the river 34,250, the Bivant heir 17,250, the lizard men 14,800, the outpost message 12,750, the kobolds 6,250, the nomads 5,900 |
 | 6 | ~8,300 (Valjevo) | Stojanow Gate 22,000 |
 
@@ -155,7 +155,7 @@ CEDRIC cleric, ELWEN C/F/MU, LIRA F/MU, DORN F/T)
   wait until level 3 (section 3).
 - (T3) **Bane:** goblin slaves KILL; Bane's Mace: Hold Person on him in round 1 (section 3); hay beds SEARCH; the trap
   door at 10,9 needs a find roll.
-- (T4) **Kovel Mansion:** traps AVOID (or clear them if the loot is worth it); locks PICK once, then BREAK.
+- (T3, moved from T4: Jeremy 2026-11-29 08:49) **Kovel Mansion:** traps AVOID (or clear them if the loot is worth it); locks PICK once, then BREAK.
 - (T4) **The graveyard:** not before the council's sword and the Restoration scrolls; nine trips; CURE DISEASE after the
   mummies; the tower door (15,6): LEAVE (section 3).
 - (T5) **Buccaneers, Zhentil:** PUNCH MERCHANT, RELEASE ANIMALS, the pen gate (PICK, BASH), GET HIM; the captain:
