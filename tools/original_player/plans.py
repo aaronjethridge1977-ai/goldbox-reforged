@@ -44,8 +44,9 @@
   advance <NAME>,...|none        (Player 35) a step: who MOVEs toward the enemy when nothing is in reach (OP_ADVANCE)
   learn <spell>, ...             (Player 35) a magic-user's new spell at training: these first, then LEARN_ORDER
   drop <NAME> <words>*<n>, ...   (Player 35) several drops in one VIEW (`<words> +0`: a plain one, matched on the plus)
-  homeif <checkpoint>            (Player 69) the party not healthy (anyone down, or under 2/3 of its HP: the healthy
-                                 checkpoint's rule): skip ahead to that checkpoint (a leg's walk home follows it)
+  homeif <checkpoint> [spells]   (Player 69) the party not healthy (anyone down, or under 2/3 of its HP: the healthy
+                                 checkpoint's rule), or with `spells` a member's `picks` unmemorized: skip ahead to that
+                                 checkpoint (a leg's walk home follows it)
   coins <FROM> <COIN> <n>|<TO>   (Player 38) the money TRADE (VIEW, TRADE, TRADE TO?, the coin, the amount)
   buypurse on|off                (Player 38) a purchase paid from the buyer's own purse (no POOL first)
   tactics on|off                 (Player 30) a step: from here the casters get orders by hand in fights (tactics.py:
@@ -587,6 +588,19 @@ class Heal:
         if h is not None:
             if h["done"]:
                 p.heal = None
+                M = members(p.g.mem)
+                if self.prep and not self.cure and self.bands is None and h["interrupts"] \
+                        and any(picks(m, M) for m in M) and getattr(self, "reprep", 0) < 3:
+                    # Player 69 (p69j1: three rests at Podol's door cut by bands; the heal ended at full HP with
+                    # MIRA's three slots and BERIC's six empty, and the door checkpoint saved that): a `prepare`
+                    # whose rests were interrupted rests again while the plan's picks are unmemorized
+                    self.reprep = getattr(self, "reprep", 0) + 1
+                    p.note("heal", "prepare: spells still unmemorized after %d interrupted rests: rest again (%d)" % (
+                        h["interrupts"], self.reprep))
+                    new_heal(p)
+                    p.heal.update(prep=True, wait=self.wait, nocast=getattr(self, "nocast", False), cure=False,
+                                  until=self.until, bands0=p.fights)
+                    return False, "e", "heal: ENCAMP"
                 p.note("heal", "healed: %s (%d cures, %d rests, %d day rests, %d interrupted)" % (
                     party_hp(p.g.mem), h["cures"], h["rests"], h["days"], h["interrupts"]))
                 return True, None, ""
@@ -1504,12 +1518,19 @@ class HomeIf:
     walking on (p69b1: ISOLDE at 0 after 4:2's first fight; the walk went on to event 5's hobgoblins and a wipe)."""
     def __init__(self, rest):
         self.to = rest.split()[0]
+        # Player 69 (p69j2: Podol's door rests chained 9 bands, nothing memorized): `homeif <cp> spells` also goes
+        # home when a member's plan picks are unmemorized (the walk's bands spent them before a fixed fight)
+        self.spells = "spells" in rest.split()[1:]
 
     def __repr__(self):
-        return "homeif %s" % self.to
+        return "homeif %s%s" % (self.to, " spells" if self.spells else "")
 
     def next(self, p):
-        if not party_healthy(p):
+        M = members(p.g.mem)
+        short = [m["name"] for m in M if self.spells and picks_missing(m)]
+        if short:
+            p.note("homeif", "spells unmemorized (%s)" % ", ".join(short))
+        if not party_healthy(p) or short:
             goals = p.plan.goals
             for i in range(p.goal + 1, len(goals)):
                 if isinstance(goals[i], Checkpoint) and goals[i].name == self.to:
@@ -1517,6 +1538,16 @@ class HomeIf:
                     p.goal = i - 1
                     break
         return True, None, ""
+
+
+def picks_missing(m):
+    """Player 69: a member's plan `picks` (PICK_OVERRIDE) not all memorized (a spell being memorized, its byte's high
+    bit set, doesn't count): the names missing, else []."""
+    import ledger
+    from collections import Counter
+    want = Counter(PICK_OVERRIDE.get(m.get("name"), []))
+    have = Counter(ledger.spell_name(b) for b in m["mem"] if b < 0x80)
+    return [n for n in want if want[n] > have[n]] if m["status"] == 0 else []
 
 
 def party_healthy(p):

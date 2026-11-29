@@ -211,6 +211,34 @@ def _sleepable(f):
     return max(f.get("max", 0), f["hp"]) <= 36 and f.get("fp", 1) == 1
 
 
+_4D4 = {}
+for _a in range(1, 5):
+    for _b in range(1, 5):
+        for _c in range(1, 5):
+            for _d in range(1, 5):
+                _4D4[_a + _b + _c + _d] = _4D4.get(_a + _b + _c + _d, 0) + 1
+
+
+def _sleep_cost(f):
+    lv = max(1, f.get("lv", 0))
+    return {1: 1, 2: 2, 3: 4, 4: 6}.get(lv, 10 if lv == 5 and f.get("race", 0) == 0 else 20)
+
+
+def _sleep_ev(group):
+    """Player 69: the hit dice (levels, 1 at least) a Sleep on these figures is expected to put down: the 4d4 pool
+    spent greedily in the figures' order (Talonius' SleepHandler); a figure the pool left can't pay for is skipped."""
+    ev = 0.0
+    for pool, n in _4D4.items():
+        left, got = pool, 0
+        for g in sorted(group, key=lambda g: g["n"]):
+            c = _sleep_cost(g)
+            if left >= c:
+                left -= c
+                got += max(1, g.get("lv", 0))
+        ev += got * n / 256.0
+    return ev
+
+
 def _is_large(f):
     return any(m in f["name"].upper() for m in LARGE)
 
@@ -701,7 +729,11 @@ class Tactics:
                 # Player 67 (the Lead's 02:18 answer to Player 66, Norris: p66p1's Sleeps went on the kobolds, the
                 # 3-attack lizard men stayed up): the bunch with the most hit dice Sleep can take (the levels on
                 # the records, summed), the figures' count only on a tie
-                hd = sum(max(1, g.get("lv", 0)) for g in persons if _dist(g, f) <= 1)
+                # Player 69 (p69d2, m1: MIRA's first Sleep at 4:2's ogre, a level-5 monster costing 10 of the 4d4
+                # pool, its hobgoblins left awake): the hit dice the spell is expected to take, the original's pool
+                # spent greedily in target order (Talonius' SleepHandler: level 0-1 costs 1, 2 2, 3 4, 4 6, a level-5
+                # monster 10, else 20); the figures' order taken as the target order
+                hd = _sleep_ev([g for g in persons if _dist(g, f) <= 1])
                 k = sum(1 for g in persons if _dist(g, f) <= 1)
                 best.append((-hd, -k, f["n"]))
             # Player 35 (p35c3: four Sleeps at one aide, none took): a lone figure at most twice a fight

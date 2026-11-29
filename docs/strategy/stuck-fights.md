@@ -1088,3 +1088,27 @@ ISOLDE C2-C3, BERIC C2, ELANDOR F1/MU1, MIRA MU1-MU2, the hired WARRIOR F2 (57-7
   Sleeps still went on kobolds (the lizard men touched the line, and Sleep catches allies), MIRA's second on a lizard
   man; ~21 HP lost, 0 deaths. What changed: a level and 18 HP more, and a better opening. **Unstuck.**
 Files: `.lab/stuck/norris/p66/` (the logs, reload.txt, grade.log, the plans).
+
+## 8. Cadorna's box room (the Textile House 4:2, event 21: 12,14): party A, Player 69 (2026-11-29)
+
+**Stuck: seven losses in a row** (p69c1, d1, d2, j1, m1, m2, m3). The room: an OGRE (21 HP, 2x2) and 22 hobgoblins
+(6 HP): 23 figures, 153 HP, the fight opening at range (the ogre at 32,18, the party round 25,11). Cadorna's box and
+most likely the Gauntlets of Ogre Power, the Jewelled Dragon Statuette, the Jewel Studded Bowl and the Gold Banded
+Wand are here: Grishnak's pile (event 18, won p69h2) held only the gear map's first group (the Cursed Necklace, the
+Brass Key, a Potion, the two MU scrolls). The party: CORVIN F3 23, BROK F1/T2 7, ISOLDE C3 13, BERIC C3 17, ELANDOR
+F1/MU1 7, MIRA MU2-MU3 5-10, the hired WARRIOR F2 13 (85-90 HP).
+- **c1, d1** (06:08-06:31): the spells spent first (event 20's fight; a 4:2 band at 8,11): destroyed.
+- **d2** (full spells, MU2: 3 Sleeps, 5 Holds): MIRA's first Sleep at the ogre's 3x3; 14 left at 84 HP.
+- **j1** (07:42): a tool fault, no spell cast: `prepare` at Podol's door ended at full HP with the slots empty after
+  three rests cut by bands (fixed: it rests again while the picks are unmemorized). Not a fair try.
+- **m1, m2** (08:33-08:48, MU3: Sleep x2, Stinking Cloud; full spells, 84 HP): the first Sleep at the ogre again (m1),
+  the Cloud only in round 3-4; 18 left at 118 HP, 11 at 76.
+- **m3** (08:48, tactics.py's new Sleep aim: the hit dice expected to sleep, the original's 4d4 pool spent greedily at
+  its costs, a level-5 ogre 10 of it, a hobgoblin 1: Talonius' SleepHandler, v1.3): MIRA's first Sleep on a hobgoblin
+  bunch; **3 hobgoblins left at 13 HP against 3 of ours at 25 HP**, then wiped. The closest.
+- **What decides it:** 153 HP against 85-90, about 25 HP a round taken once the crowd closes; the two Sleeps and one
+  Cloud put down 8-12 of 23; the ogre stands to the end. The forecast (p69/grade.log: 1-2 losses before a win at full
+  spells) was wrong.
+- Spent: nothing but spells. Unspent in every try: the Fireball scroll (kept for the trolls, the Lead's 04:58), BERIC's
+  Potion, CORVIN's clerical scroll (a fighter can't read it), the Blink scroll. Minutes: ~55 of fights in all.
+Files: `.lab/stuck/textile_box/p69/` (the logs, reload.txt, grade.log, the plans). Asked the Lead (board, Requests).

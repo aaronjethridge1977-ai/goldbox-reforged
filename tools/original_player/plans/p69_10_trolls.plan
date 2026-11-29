@@ -1,0 +1,97 @@
+# Player 69, 10: the Slums' troll room (2:20 0,14, event 20: 2 ogres, 4 trolls) with MIRA's Stinking Cloud (the Lead's
+# 04:58: then the troll room; a lost try gets its video for Jeremy and a question to the Lead before more tries).
+# From btown (3:0 the inn). As p63_09c (the guide's whole plan, the tool fixes since): the Fireball scroll alone on
+# MIRA (the Blink one to ELANDOR), readied in both hands for `scrolls MIRA FIREBALL` (fire stops the trolls rising);
+# BROK, ELANDOR and the WARRIOR shoot from the back; `focus TROLL`; CORVIN, BERIC, ISOLDE advance (a member stands on
+# a fallen troll's square); Bless in camp at 0,15; the rest at 6,11 (the Slums' bands are spent: 0x4ABB 255).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer WHICH ROUTE WILL YOU TAKE|BOAT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|TAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer DULL BROWN REPTILIAN|COMBAT
+answer IT HISSES AT YOU|COMBAT
+tactics on
+picks MIRA SLEEP, SLEEP, STINKING CLOUD
+picks ELANDOR SLEEP
+norest
+checkpoint t0
+walk 0,4 through 25
+step W
+area 2:20
+walk 6,11 avoid 9,12,13,14,15,16,19,20
+prepare
+trade MIRA MAGIC USER SCROLL|ELANDOR
+ready MIRA -QUARTER STAFF, +MAGIC USER SCROLL
+ready BROK -LONG SWORD, +SHORT BOW, +20 ARROWS
+ready ELANDOR -LONG SWORD, +SHORT BOW, +12 ARROWS
+ready WARRIOR -SILVER BATTLE AXE, -SHIELD, +LONG BOW, +20 ARROWS
+checkpoint pre20 healthy
+scrolls MIRA FIREBALL
+focus TROLL
+advance CORVIN,BERIC,ISOLDE
+walk 0,15 avoid 99
+campcast BERIC BLESS
+walk 0,14 avoid 99
+focus none
+scrolls MIRA none
+advance none
+checkpoint trolls
+ready MIRA -MAGIC USER SCROLL, +QUARTER STAFF
+heal
+walk 15,4 avoid 99
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint trollsin
