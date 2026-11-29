@@ -1,0 +1,139 @@
+# Player 72, 3: M4's fix: the Library's spectre (City Hall's Library reward needs 0x4A31 & 96: ECL3 block 8 0x9DC6; bit 32
+# the spectre, ECL2 block 15 0x9A1F-0x9ADC, which comes at the way out once a stacks' book is taken, 0x4A2F & 159), from
+# p72e1's `cloak` (3:0 4,12, the inn). FAELAR's slots to Magic Missile (Sleep and Hold Person don't touch undead). M4's
+# route in; the philosophy stacks (event 2, 12-14,6-8: 3 in 11 a step for Fyerdetha's or Urgund's book or a minor work)
+# and the history stacks (event 4, 10-12,2-4: the maps, histories, records) walked with SEARCH on (each book a council
+# document too, 0x4AAA-0x4AAF); out by 11,0 N: the spectre; home; City Hall (the Library and the documents). A drain is
+# a reload (no OP_RESTORER: TOMAS' Restoration scroll kept for the graveyard). The down rule: `tripend libhome`.
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|YES
+answer SPECTRE SUDDENLY APPEARS|COMBAT
+marker M4
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+# (p72f1: the camp frees and refills one slot, then stops on the second: one Magic Missile)
+picks FAELAR MAGIC MISSILE, SLEEP
+fightcheck on
+prepare
+allup
+tripend off
+checkpoint s4town
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 3,19,20
+step W
+area 8:29
+alias 8:32
+walk 11,15 avoid 99
+step S
+area 2:15
+norest off
+heal
+checkpoint slib1 healthy
+tripend libhome
+# (p72h1: from a save the party stands at 9,14, the 8,1 S door locked again: M4's way)
+walk 8,1 avoid 1,2,3,4,5,11,16,17
+bashdoor S E 15
+# (p72g1: the map's event numbers index the handler table at 0x9B5D (base + 2): 1 the garden, 2 philosophy,
+# 3 mathematics, 4 history, 5 the basilisk's rhetoric; so the philosophy (12-14,6-8) and history (10-12,2-4) stacks)
+walk 12,6 avoid 1,3,4,5,11,16,17
+walk 13,6 avoid 1,3,4,5,11,16,17
+walk 14,6 avoid 1,3,4,5,11,16,17
+walk 14,7 avoid 1,3,4,5,11,16,17
+walk 14,8 avoid 1,3,4,5,11,16,17
+walk 13,8 avoid 1,3,4,5,11,16,17
+walk 12,8 avoid 1,3,4,5,11,16,17
+walk 12,7 avoid 1,3,4,5,11,16,17
+checkpoint stacks2 healthy
+walk 10,4 avoid 1,2,3,5,11,16,17
+walk 11,4 avoid 1,2,3,5,11,16,17
+walk 12,4 avoid 1,2,3,5,11,16,17
+walk 12,3 avoid 1,2,3,5,11,16,17
+walk 12,2 avoid 1,2,3,5,11,16,17
+walk 11,2 avoid 1,2,3,5,11,16,17
+walk 10,2 avoid 1,2,3,5,11,16,17
+walk 10,3 avoid 1,2,3,5,11,16,17
+checkpoint stacks4 healthy
+walk 11,0 avoid 1,2,3,4,5,16,17
+heal
+checkpoint spectre
+checkpoint libhome
+norest
+walk 11,0 avoid 1,2,3,4,5,16,17
+step N
+area 8:29
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 3,19,20
+step E
+area 3:0
+allup off
+walk 4,12 through 9,25
+innheal
+norest off
+checkpoint spectredone
+restuntil 8
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 9,25
+innheal
+checkpoint m4done

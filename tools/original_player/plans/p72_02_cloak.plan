@@ -1,0 +1,12 @@
+# Player 72, 2: town work after M4's basilisk (p72d1's `m4done`, 3:0 4,12, the inn): the basilisk's Cloak of
+# Displacement worn by ALWYN, who carries it (the front: GARRET, ALWYN, TOMAS advance). No one has a level's XP.
+marker M4
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, MIRROR IMAGE
+picks FAELAR SLEEP, SLEEP
+ready ALWYN +CLOAK
+checkpoint cloak

@@ -6,6 +6,31 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 16:14 · M4: the Library's basilisk and the spectre (2:15), City Hall · **PASS** (Player 72)
+
+Save `p72i2/m4done` (3:0 4,12, the inn; `p2start/p72i2_m4done`); `marker.py M4 --record`: every row PASS. The 15:57 fail
+fixed (rule 3): runs p72f1-p72i2 (f1-h1 plan faults), ~12 minutes of play.
+- **The spectre** (needed for 0x4AC2: below): two stacks' books with SEARCH on (philosophy, map event 2 at 12-14,6-8:
+  *Meditations*, a minor work; history, event 4 at 10-12,2-4: Urgund's, the histories), then the spectre at 8,2 on the
+  way out: **p72i1 won but DURGIN drained 2 levels: reloaded** (the scroll kept); **p72i2 won, no drain**. 0x4A31 225.
+- **City Hall:** the Library reward and three documents paid (0x4AC2 255); **the auction commission now offered**
+  (0x4AB0 1).
+- **XP** against 6,500 (multi 3,250): GARRET 9,640, DURGIN 4,047, ALWYN 9,479, TOMAS 9,707, FAELAR 4,291, NESSA 9,607.
+  DURGIN and FAELAR have F3's XP: they train next. **Grade:** 0 flags (NESSA's HP roll written off).
+- **Losses:** 1 reload (p72i1: DURGIN drained by the spectre, in a won fight).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 9640 | 45/45 | 1 | 13 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1 | Broad Sword +1, Shield +1, Banded Mail +1, Manual +12 | - |
+| DURGIN | dwarf fighter/thief | F2/T3 | 4047 | 18/18 | 4 | 18 | 14 13 18 13 15 15 | 4 Arrows, Broad Sword +1, Bracers +6 | Short Bow +1, Short Bow +1, Broad Sword +1, 20 Arrows +1, Bracers +6, Long Sword +1 | - |
+| ALWYN | human cleric | C4 | 9479 | 25/25 | 1 | 18 | 16 15 16 14 15 14 | Mace, Banded Mail, Shield, Cloak +2 | Cloak +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON |
+| TOMAS | human cleric | C4 | 9707 | 25/25 | 3 | 17 | 15 13 16 14 15 15 | Banded Mail, Shield, Flail +1 | Flail +1 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON |
+| FAELAR | elf fighter/magic-user | F2/MU2 | 4291 | 12/12 | 4 | 17 | 18/27 15 13 13 15 17 | Chain Mail +1, Broad Sword +1 | Chain Mail +1, Broad Sword +1, Short Bow +1, 20 Arrows +1 | MAGIC MISSILE, SLEEP |
+| NESSA | human magic-user | MU3 | 9607 | 13/13 | 5 | 19 | 15 16 18 14 16 13 | Bracers +4, Ring +1, Quarter Staff +1 | Bracers +4, Ring +1, Quarter Staff +1 | SLEEP, SLEEP, MIRROR IMAGE |
+
+Coins: platinum 1,624, gold 254. Consumables: GARRET a clerical scroll (Cure Light Wounds x2), 2 potions; DURGIN 2
+potions; ALWYN 1 potion; TOMAS a clerical scroll (Restoration x2). Movement: 12, 9, 9, 9, 12, 12. PARTY STRENGTH 30.
+
 ## 2026-11-29 15:57 · M4: the Library's basilisk (2:15) · **FAIL** (City Hall only; Player 72)
 
 Save `p72d1/m4done` (3:0 4,12, the inn; `p2start/p72d1_m4done`); `marker.py M4 --record`: the basilisk, XP and the
