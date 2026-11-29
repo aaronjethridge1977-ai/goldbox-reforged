@@ -1,0 +1,280 @@
+# Player 68, 1: bands for MIRA's MU3 (4311 of 5001) on the Lead's 03:39 answer (a): short trips, one rest at Kuto's
+# Well's top (8:29 3,4, where p67f2's rest drew its bands), then home to the inn, spells full at every rest. From
+# p67e2's `town18` (3:0 4,12 the inn): to 8:29 3,4, a `healthy` checkpoint, `restbands 8 2` (an 8-hour camp rest that
+# ends after two band fights: p67f2's rest chained 18 then wiped), back across, home, `innheal`, a checkpoint; six
+# times (12 from p68d1, with `xpgoal MIRA=5001`); `norest` on the walks (p68a1: fightcheck's prepare rest after a walk fight at 14,4 chained 10 bands). The first hour is measured (under ~250 XP to MIRA: stop and ask the Lead with (c)'s cost).
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+fightcheck on
+norest
+picks MIRA SLEEP, SLEEP
+picks ELANDOR SLEEP
+answer GO BACK AND GET YOUR MONEY|NO
+answer CLIMB UP THE RUNGS|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer SURPRISED A PARTY OF KOBOLDS|COMBAT
+answer BEING AVOIDED BY SOME LIZARDMEN|COMBAT
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r1a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown1
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r2a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown2
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r3a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown3
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r4a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown4
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r5a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown5
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r6a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown6
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r7a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown7
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r8a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown8
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r9a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown9
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r10a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown10
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r11a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown11
+xpgoal MIRA=5001 rdone
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 3,4 avoid 99
+checkpoint r12a healthy
+restbands 8 2
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint rtown12
+xpgoal MIRA=5001 rdone
+checkpoint rdone
