@@ -44,6 +44,8 @@
   advance <NAME>,...|none        (Player 35) a step: who MOVEs toward the enemy when nothing is in reach (OP_ADVANCE)
   learn <spell>, ...             (Player 35) a magic-user's new spell at training: these first, then LEARN_ORDER
   drop <NAME> <words>*<n>, ...   (Player 35) several drops in one VIEW (`<words> +0`: a plain one, matched on the plus)
+  homeif <checkpoint>            (Player 69) the party not healthy (anyone down, or under 2/3 of its HP: the healthy
+                                 checkpoint's rule): skip ahead to that checkpoint (a leg's walk home follows it)
   coins <FROM> <COIN> <n>|<TO>   (Player 38) the money TRADE (VIEW, TRADE, TRADE TO?, the coin, the amount)
   buypurse on|off                (Player 38) a purchase paid from the buyer's own purse (no POOL first)
   tactics on|off                 (Player 30) a step: from here the casters get orders by hand in fights (tactics.py:
@@ -1496,6 +1498,32 @@ class XpGoal:
         return True, None, ""
 
 
+class HomeIf:
+    """Player 69: `homeif <checkpoint>`: when the party isn't healthy (anyone down, or under 2/3 of its HP: the
+    `checkpoint ... healthy` rule), skip ahead to just before the named checkpoint, so a leg goes home instead of
+    walking on (p69b1: ISOLDE at 0 after 4:2's first fight; the walk went on to event 5's hobgoblins and a wipe)."""
+    def __init__(self, rest):
+        self.to = rest.split()[0]
+
+    def __repr__(self):
+        return "homeif %s" % self.to
+
+    def next(self, p):
+        if not party_healthy(p):
+            goals = p.plan.goals
+            for i in range(p.goal + 1, len(goals)):
+                if isinstance(goals[i], Checkpoint) and goals[i].name == self.to:
+                    p.note("homeif", "not healthy (%s): on to %s" % (party_hp(p.g.mem), self.to))
+                    p.goal = i - 1
+                    break
+        return True, None, ""
+
+
+def party_healthy(p):
+    ms = [m for m in members(p.g.mem) if m["status"] < 6]
+    return not (any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms))
+
+
 class Checkpoint:
     def __init__(self, name):
         # Player 67: `checkpoint <name> healthy`: skipped (no save) when anyone is down or the party is under 2/3 of
@@ -1514,8 +1542,7 @@ class Checkpoint:
             return True, None, ""
         if p.saving is None:
             if self.healthy:
-                ms = [m for m in members(p.g.mem) if m["status"] < 6]
-                if any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms):
+                if not party_healthy(p):
                     p.note("checkpoint", "%s skipped (healthy): %s" % (self.name, party_hp(p.g.mem)))
                     self.done = True
                     return True, None, ""
@@ -2863,6 +2890,8 @@ def load(path):
             pl.goals.append(NoShare(rest.strip() == "on"))
         elif cmd == "xpgoal":
             pl.goals.append(XpGoal(rest))
+        elif cmd == "homeif":
+            pl.goals.append(HomeIf(rest))
         elif cmd == "checkpoint":
             pl.goals.append(Checkpoint(rest.strip()))
             # Player 17: the shop visits planned before it, for a run resumed after it (player.py --after)
