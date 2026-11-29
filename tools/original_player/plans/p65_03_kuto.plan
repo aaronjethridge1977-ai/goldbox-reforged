@@ -1,0 +1,127 @@
+# Player 65, tier 1's Kuto's Well (poolrad.md section 2; the Lead's 21:08 answer, the Slums done first by (a)). From
+# p65e4's `slums` (2:20 14,10 E): out to New Phlan, the loadout review (CORVIN's finds: Leather Armor +1 to BROK, Bracers
+# AC 6 to MIRA; the plain leather sold; arrows for the hired WARRIOR's Long Bow), the inn; then Player 58's well route
+# (p58_04a: the well's events from the top, rests when hurt, cures only at the bottom, the rug by LOOK) and catacombs
+# (p58_04b: the secret door at 5,8 by LOOK, Norris the Gray at 10,3 with the front alone advancing). The rug's gear: the
+# Bracers AC 4 to ELANDOR for his chain mail, the Banded Mail +1 to BROK, the Quarter Staff +1 to MIRA, by p65_04 (who
+# takes them is seen at `rug`). The Slums'
+# undone events (9, 12, 14, 16, 19) are walked round. `fightcheck on`: a checkpoint after every won fight on a walk.
+area 2:20
+rules ../../plans/playthrough.plan
+default treasure take
+answer ROUSTED BY THE CITY WATCH|GO
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer BREAK IN|NO
+answer DO YOU DUEL|NO
+answer DO YOU WANT TO TRAIN|YES
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer CLIMB UP THE RUNGS|NO
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+tactics on
+advance CORVIN,ISOLDE,BERIC
+fightcheck on
+# (p65f1: the well's `inntrip` below served the Slums too and walked as if in 8:29: the Slums' own, P64's)
+inntrip
+walk 15,4 avoid 9,12,14,16,19
+step E
+area 3:0
+walk 4,12 through 9,25
+innheal
+walk 0,4 through 25
+step W
+area 2:20
+inntrip end
+walk 15,4 avoid 9,12,14,16,19
+step E
+area 3:0
+# the loadout review
+trade CORVIN LEATHER ARMOR|BROK
+ready BROK -LEATHER ARMOR +0, +LEATHER ARMOR +1
+trade CORVIN BRACERS|MIRA
+ready MIRA +BRACERS
+sellitems BROK LEATHER ARMOR
+sell gems gear
+buy 1 10 Arrows | 1 10 Arrows
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+trade BROK 10 ARROWS|WARRIOR
+trade BROK 10 ARROWS|WARRIOR
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+checkpoint town1
+# (p65f2-f4: the crossing's rests after each band drew more bands: across the Slums cures only)
+norest
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+norest off
+alias 8:32
+# (p58a5, p58a6: both lost to a rest in the well interrupted, then a camp again: an interrupted rest here walks out to
+# New Phlan's inn instead, as main's bot.gd _rest_at_inn; the well's entry 8:29 15,4, the Slums' 2:20 0,4 and 15,4)
+inntrip
+# (p58a8: the trip's first walk met a fight at 3,1 and its heal camped there again: cures only to the inn)
+norest
+walk 15,4 avoid 99
+step E
+area 2:20
+walk 15,4 avoid 9,12,13,14,15,16,19,20
+step E
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+norest off
+walk 0,4 through 25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+inntrip end
+walk 7,6 avoid 99
+heal
+walk 7,7 avoid 99
+heal
+walk 6,7 avoid 99
+heal
+walk 8,7 avoid 99
+heal
+walk 7,8 avoid 99
+heal
+walk 6,4 avoid 99
+heal
+walk 5,5 avoid 99
+heal
+walk 5,4 avoid 99
+heal
+walk 0,1 avoid 99
+heal
+checkpoint well1
+# (Player 35, p35j1: rests at 7,13 drew lizard men five times: cures only at the bottom)
+walk 7,13 avoid 99
+cure
+walk 7,14 avoid 99
+# (poolrad.md: walking onto 7,14 gives one text; LOOK there finds the compartment)
+keys rug l
+cure
+checkpoint rug

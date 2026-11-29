@@ -195,13 +195,23 @@ class Walk:
                 return False, None, ""
             if getattr(self, "fightcheck", False):
                 # before its checkpoint the spent spells are memorized again (Player 64's b2-b6: Sleeps left spent)
-                p.note("walk", "fight %d won: prepare, then the fight's checkpoint (fightcheck)" % p.fights)
-                hg = Heal(force=True, prep=True)
+                # (p65f2: under `norest` cures only, no rest: the Slums' streets drew a band at every rest)
+                nr = getattr(self, "norest", False)
+                p.note("walk", "fight %d won: %s, then the fight's checkpoint (fightcheck)" % (
+                    p.fights, "cures (norest)" if nr else "prepare"))
+                hg = Heal(force=True, cure=True) if nr else Heal(force=True, prep=True)
                 hg.nocast = getattr(self, "nocast", False)
                 p.plan.goals.insert(p.goal, hg)
                 p.goal_key = p.g.nkeys
                 self._cpdue = True
                 return False, None, ""
+        if getattr(self, "_cpdue", False) and (x, y) != (self.x, self.y):
+            ms = [m for m in members(p.g.mem) if m["status"] < 6]
+            if any(m["hp"] <= 0 for m in ms) or 3 * sum(m["hp"] for m in ms) < 2 * sum(m["max"] for m in ms):
+                # (p65g1: under `norest` the cures ran out and the checkpoint kept ISOLDE at 0 HP; g2 lost from it):
+                # no fight checkpoint of a party a player wouldn't save: anyone down, or under 2/3 of its HP
+                p.note("walk", "fight checkpoint skipped: %s" % party_hp(p.g.mem))
+                self._cpdue = False
         if getattr(self, "_cpdue", False) and (x, y) != (self.x, self.y):
             # Player 65 (the Lead's 21:08 answer to Player 64: the Slums' long walks, 9 band fights and no
             # checkpoint): `fightcheck on`: after a won fight on the walk (and its heal), a checkpoint named

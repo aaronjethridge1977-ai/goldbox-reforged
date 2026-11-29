@@ -194,6 +194,14 @@ class Player:
                 if dead:
                     raise Stop("RELOAD: %s dead in fight %d (a death in the fight is a reload)" % (", ".join(dead),
                                                                                                     self.fights))
+                down = [m["name"] for m in ms if m["hp"] <= 0 and m["status"] < 6]
+                nd = int(os.environ.get("OP_DOWNRELOAD", "0") or 0)
+                if nd and len(down) >= nd and not boss:
+                    # Player 65 (reload as a tactic, Jeremy 2026-11-26 19:48; p65d1's fight 10 in the Slums: four of
+                    # six at 0 HP, and the rests after it drew band after band): OP_DOWNRELOAD=<n>, a fight that ends
+                    # with n or more members down is a reload, as a player reloads it
+                    raise Stop("RELOAD: %s down in fight %d (OP_DOWNRELOAD=%d: reload as a tactic)" % (
+                        ", ".join(down), self.fights, nd))
             self.in_fight = False
             self.g.magic_sent = False      # Player 15: OP_MAGIC: the next fight gets its Alt-M
             if self.g.control_sent:
