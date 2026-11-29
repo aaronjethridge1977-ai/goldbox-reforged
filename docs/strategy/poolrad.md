@@ -2,7 +2,8 @@
 
 Pool of Radiance's route, hard fights, Pool-only rules and treasure, for players. General tactics are in the Gold Box
 Players' Guide (`docs/playbook.md`); its tags (*seen*, *code*, *book*, *players*, *Jeremy*, **unconfirmed**) apply
-here. Rewritten by Gold Box Guide 1 (2026-11-20) with Jeremy, section by section: sections 1-6 are done (section 3 in
+here. Rewritten by Gold Box Guide 1 (2026-11-20) with Jeremy, section by section (section 2's route rebuilt on Jeremy's
+tiered route by Gold Box Guide 15, 2026-11-28): sections 1-6 are done (section 3 in
 part; the rest of the old hard-fight notes are parked below for review). New lessons go in the Inbox at the end; the
 Lead folds them in daily.
 
@@ -29,27 +30,64 @@ The walkthroughs agree on the shape: New Phlan and the Slums first, then the cou
 Stojanow Gate and Valjevo Castle last. *players* ([GameBanshee](https://gamebanshee.com/poolofradiance/walkthrough/gameplaytips.php))
 The game isn't a straight line: take what you can and come back (guide section 4).
 
-**Levels** are the ones the comparison party had in the original, with what happened: *seen*, not yet recommendations
-(Jeremy, 2026-11-20: a place to start; the Player gives feedback). The fight rating and players' numbers will refine
-them: **unconfirmed**.
+**The Player's route is the tiered route** (*Jeremy*, approved 2026-11-28 10:09; built by Gold Box Guide 14 from his
+finished run, 2026-11-22 to 11-28, 0.1.6-0.1.8, party F/F/C/C/MU/MU, all single-class, which won the finale). **Each
+tier is entered at the experience (each member, single-class) that unlocks its spells**, by the AD&D table (his 82k end
+save is F7/C6/MU6): 5,000 F3/C4/MU3 (Stinking Cloud, Hold Person); 13,000 F4/C5/MU4; 22,500 F5/C5/MU5 (Fireball);
+40,000 the F6, C6 and MU6 caps; 70,000 F7; F8 (125,000) is out of reach (his fighters ended at ~82k). Play the tiers in
+order, and the places in a tier in the order given (rule 3, 12:44: Player 57 lost Sokal Keep's army 8 of 8 by playing
+out of order). Party A's multi-classes (playbook section 1) reach these spell levels later than the single-classes the
+thresholds are written for: train by the casters' levels, not the fighters'.
 
-| # | Stretch | Area | Levels the party had (outcome) |
+| Tier | Enter at (XP each) | Places, in order (area) | Levels it was won at |
 |---|---|---|---|
-| 1 | New Phlan: shop, inn, memorize | 3:0 | 1 |
-| 2 | The Slums (the trolls and ogres at 0,14 last) | 2:20 | 1-2 (a 20-figure street fight destroyed level-1 parties); trolls and ogres at 3, won deathless |
-| 3 | Sokal Keep by boat | 4:21 | 2: the big battle lost 8 of 10 (Player 34: 5 of 5 at F2/C2, multis 1); 3: 2 deathless wins in 8, and Player 34's win (multis still 1/1/1) |
-| 4 | Kuto's Well (Norris the Gray) | 8:29 | 3: won deathless at the first try |
-| 5 | Mendor's Library | 2:15 | fighters and cleric 3, multis 1-2 (Player 34's checkpoints) |
-| 6 | City Hall; Podol Plaza | 3:8, 1:18 | fighters and cleric 4 |
-| 7 | Cadorna's Textile House | 4:2 | about 4: Grishnak won 3 of 4, every win with deaths |
-| 8 | The nomads; the Temple of Bane | 7:17, 1:24 | about 4 |
-| 9 | Kovel Mansion | 3:14 | ARN drained to 2 by a spectre |
-| 10 | The kobold caves | 8:13 | 3-5: the throne room lost every try (deferred) |
-| 11 | Sorcerer's Island, the pyramid, the ruined castle | 7:22, 7:23, 8:16 | 3-5 |
-| 12 | The Buccaneers' base; the Zhentil outpost | 6:1, 6:28 | 4-5 |
-| 13 | Valhingen Graveyard | 4:10 | 3-6: the wights won only with magic weapons; two spectres 0 of 18 |
-| 14 | Stojanow Gate | 2:9 | 3-6: the wall fight lost every try (main's bot table expects 7) |
-| 15 | Valjevo Castle and Tyranthraxus | 5:3-5:7 | 4-6: the guards won 1 of 5; Tyranthraxus 0 of 7 (taken by shortcut) |
+| 0 | start | New Phlan: shop (by day), inn, memorize; hire the CURATE at the halls' street (3:0, 3:11) | 1 |
+| 1 | 0, to ~5,000 | The Slums but the troll room (2:20); Kuto's Well (8:29); Mendor's Library, the book and the jar only (2:15); bands near the city for money; train | Jeremy: level 1 up; party A (Player 58): done, VOSS F3, MAREN C3, OSRIC C4, SYLVAR F2/MU2, TAVIN MU3, GRUM F1/T2, the CURATE C4 |
+| 2 | ~5,000 (F3/C4/MU3), to ~13,000 | The Library's basilisk (brass mirrors) first; Podol Plaza with DISGUISE and the auction, one visit each (1:18); the Slums' troll room (2:20, 0,14) once a magic-user has Stinking Cloud | Jeremy: trolls at F3/C4/MU3, with Stinking Cloud; party A: Podol done (no DISGUISE prompt or auction met) |
+| 3 | ~13,000 (F4/C5/MU4), to ~25,000 | Cadorna's Textile House to Grishnak (4:2); Sokal Keep by boat, its army with Hold Person, Stinking Cloud, then Fireball (4:21); the Temple of Bane, Mace's 42-50 orcs with Fireball (1:24) | Jeremy: Textile House, then Sokal Keep, then (after tier 4) Bane |
+| 4 | ~25,000, to ~40,000 | Kovel Mansion (3:14); Valhingen Graveyard, with a cleric 6 for the spectres' TURN (4:10) | Jeremy: the graveyard at about F6/C6/MU5 |
+| 5 | ~40,000 (the caps) | Every City Hall commission first (3:8); then **one wilderness sweep from the WEST boat**: the Zhentil outpost (6:28, 3,32), the Buccaneers' base and fort (6:1, 12,31), the nomads (7:17, 25,11), Sorcerer's Island and the pyramid with the pumping-room slaves freed (7:22, 7:23), the ruined castle with the old lizard man before any tunnel (8:16, 37,8), the kobold caves, resting before the wyvern (8:13, 32,15); home from the east dock (35,29); City Hall once | Jeremy: the whole wilderness at F7/C6/MU6; the throne room won at the first try |
+| 6 | the caps | Stojanow Gate, the towers by surprise (2:9); Valjevo Castle by the passwords route and Tyranthraxus (5:3-5:7) | Jeremy: F7 F7 C6 C6 MU6 MU6, the finale won at the first try (section 3) |
+
+**Check levels after every drainer fight before saving** (the drainers: the Library's spectre, the Textile House's
+wights, the graveyard's undead; the last bullet below).
+
+**Open (not checked; don't guess):** (1) whether City Hall gives the Buccaneer and Zhentil commissions early enough for
+the sweep's order; (2) each area's experience total: the tiers' XP lines are set by spells and fight difficulty, not
+counted per area, so whether a tier's places alone carry the party to the next line (or bands must make up the rest)
+is not known; (3) where Podol's DISGUISE prompt and the auction start (Player 58 met neither; the Lead's 13:08 note
+asks main for one ECL read).
+
+**Jeremy's order, as he played it** (*Jeremy*, 2026-11-22 to 11-28; the tiers are built from it): New Phlan; the Slums
+from level 1; Kuto's Well and a training trip; the Slums' trolls at F3/C4/MU3; Mendor's Library; Podol Plaza; the
+Library's basilisk; Cadorna's Textile House to Grishnak; **Sokal Keep only then**; Podol's DISGUISE and the auction;
+**the graveyard next, at about F6/C6/MU5**; Kovel Mansion; the Temple of Bane; **then the whole wilderness at
+F7/C6/MU6**: the pyramid, the nomads, the kobold caves with the throne room (won first try), the ruined castle, City
+Hall, the Buccaneers' base and fort, the Zhentil outpost, City Hall; Stojanow Gate; Valjevo and Tyranthraxus (won).
+How it differs from the old order below: Sokal Keep after the city's dungeons, not third (the old order's party lost
+its army 8 of 10 at level 2); the graveyard before the wilderness; the wilderness last, at the caps (the old order took
+the kobold caves at 3-5 and lost the throne room every try).
+
+**The old order, with the levels the comparison party had** (*seen*, kept as evidence: not the route; Jeremy,
+2026-11-20: levels are a place to start, refined by the Player's feedback)
+
+| # | Stretch (old order) | Area | Tier now | Levels the party had (outcome) |
+|---|---|---|---|---|
+| 1 | New Phlan: shop, inn, memorize | 3:0 | 0 | 1 |
+| 2 | The Slums (the trolls and ogres at 0,14 last) | 2:20 | 1; trolls 2 | 1-2 (a 20-figure street fight destroyed level-1 parties); trolls and ogres at 3, won deathless |
+| 3 | Sokal Keep by boat | 4:21 | 3 | 2: the big battle lost 8 of 10 (Player 34: 5 of 5 at F2/C2, multis 1); 3: 2 deathless wins in 8, and Player 34's win (multis still 1/1/1) |
+| 4 | Kuto's Well (Norris the Gray) | 8:29 | 1 | 3: won deathless at the first try |
+| 5 | Mendor's Library | 2:15 | 1; basilisk 2 | fighters and cleric 3, multis 1-2 (Player 34's checkpoints) |
+| 6 | City Hall; Podol Plaza | 3:8, 1:18 | 2 (Podol); City Hall throughout | fighters and cleric 4 |
+| 7 | Cadorna's Textile House | 4:2 | 3 | about 4: Grishnak won 3 of 4, every win with deaths |
+| 8 | The nomads; the Temple of Bane | 7:17, 1:24 | 5; 3 | about 4 |
+| 9 | Kovel Mansion | 3:14 | 4 | ARN drained to 2 by a spectre (leaving the library: last bullet below) |
+| 10 | The kobold caves | 8:13 | 5 | 3-5: the throne room lost every try (deferred) |
+| 11 | Sorcerer's Island, the pyramid, the ruined castle | 7:22, 7:23, 8:16 | 5 | 3-5 |
+| 12 | The Buccaneers' base; the Zhentil outpost | 6:1, 6:28 | 5 | 4-5 |
+| 13 | Valhingen Graveyard | 4:10 | 4 | 3-6: the wights won only with magic weapons; two spectres 0 of 18 |
+| 14 | Stojanow Gate | 2:9 | 6 | 3-6: the wall fight lost every try (main's bot table expects 7) |
+| 15 | Valjevo Castle and Tyranthraxus | 5:3-5:7 | 6 | 4-6: the guards won 1 of 5; Tyranthraxus 0 of 7 (taken by shortcut) |
 
 **The comparison party member by member** (*seen*, Player 34 from the original's checkpoint saves; ARN, BRAM fighters,
 CEDRIC cleric, ELWEN C/F/MU, LIRA F/MU, DORN F/T)
@@ -66,38 +104,55 @@ CEDRIC cleric, ELWEN C/F/MU, LIRA F/MU, DORN F/T)
   Stojanow's wall lost at ARN F3, BRAM F5, CEDRIC C6, multis 3-5 (still drained); Valjevo at ARN F5, BRAM F6, CEDRIC
   C6, ELWEN C5/F5/MU4-5, LIRA F4/MU4, DORN F4/T5 (the guards 1 of 5).
 
-**Notes by stretch** (*seen* unless marked; the hard fights are in section 3)
-1. **New Phlan:** buy, ready everything, rest at the inn, memorize.
-2. **The Slums:** heal after each event; avoid the southern streets (6,14) at level 1; an inn trip between visits; the
-   trolls and ogres last (section 3).
-3. **Sokal Keep:** GIVE Ohlo the potion, see the harbor master, take the boat from the pier's end. Event 1: TALK, NICE.
-   The pale form: PARLAY. Ferran Martinez: parley, say LUX, tell the truth (*book*). The big battle (event 9) can wait
-   until level 3 (section 3).
-4. **Kuto's Well:** CLIMB DOWN NO, NAILED SHUT YES; in the catacombs LOOK for the secret door (5,8 N); Norris: FIGHT.
-5. **Mendor's Library:** only a member with a free hand can ready a brass mirror; the basilisk: COMBAT, raise saves,
-   kill it before it gazes (*book*); the library spectre attacks if you took books (*book*).
-6. **City Hall, Podol:** the clerk: from 4,5 step east, not north. Podol: DISGUISE, the auction, the buccaneer duel.
-7. **Textile House:** five trips by band and boat; the graveyard commission brings the council's Two-Handed Sword +1
-   (+3 vs undead) and 4 Restoration scrolls; in 4:2 use cures only and rest at the inn; the chained man: FREE x3, then
-   LEAVE.
-8. **Nomads, Bane:** the feast, lodging, the kobold waves (STAY, DESTROY; they come at 18:00 that day: section 3), the
-   shaman's reward. Bane: goblin slaves KILL; Bane's Mace: Hold Person on him in round 1 (section 3); hay beds SEARCH; the trap door at 10,9 needs a find roll.
-9. **Kovel Mansion:** traps AVOID (or clear them if the loot is worth it); locks PICK once, then BREAK.
-10. **The kobold caves:** enter by the large wyvern cave and rest there (only while the wyvern lives: section 3); free Princess Fatima (she joins); tell the
-    efreeti the truth (*book*). The throne room: section 3.
-11. **Sorcerer's Island and the pyramid:** round the poisoned river's west side to the rowboat (6,14); password NOKNOK;
-    the fountain: DESTROY THE EQUIPMENT, then MOVE QUICKLY AWAY at the first whine (MOVE QUICKLY AWAY alone does
-    nothing: section 3, *code* ECL7 block 23); the dial on BLUE; MOVE ON at the rocks; the human priest (7:22): PARLAY
-    NICE or MEEK, not COMBAT (section 3); cures only in 7:22; the ruined castle is anti-magic (heal by resting). Parley
-    Nice with the caged lizard men (*book*); free the pumping-room slaves before any tunnel in the ruined castle (section
-    4).
-12. **Buccaneers, Zhentil:** PUNCH MERCHANT, RELEASE ANIMALS, the pen gate (PICK, BASH), GET HIM; the captain:
-    ATTACK, not SURRENDER (SURRENDER strips items and money: section 4, *code* ECL6:1); envoys YES; no camp in 6:28:
-    after the night attack stay inside and walk (section 3).
-13. **The graveyard:** not before the council's sword and the Restoration scrolls; nine trips; CURE DISEASE after the
-    mummies; the tower door (15,6): LEAVE (section 3).
-14. **Stojanow Gate:** buy the merchant's wagon by day (section 3).
-15. **Valjevo Castle:** section 3 and section 4's rules.
+**Notes by tier** (*seen* unless marked; the hard fights are in section 3)
+- (T0) **New Phlan:** buy, ready everything, rest at the inn, memorize. **New Phlan's shop is shut at night** (BREAK IN?
+  NO): rest at the inn first. **Hire the CURATE** at the training halls' street (3:11 7,1): DO YOU DUEL NO, PARTNER FOR
+  YOUR ADVENTURING YES, "A FINE WARRIOR WHO WILL JOIN YOU FOR 1 SHARE" YES, CONSIDER SOMEONE ELSE NO. A cleric 4 (26 HP)
+  joined party A at level 1 (36 HP); it then won the Slums' event 9 (24 orcs) at the first try after two losses without
+  him, and event 14 (32 orcs) at the second. *seen* (Player 57, 2026-11-28, the original, p57f1-f5)
+- (T0) **New Phlan's halls** (3:11): fighters 8,0 (from 8,1 N), thieves 9,0 W (from 3:0 10,0 step W; the walk to 9,1
+  enters it first), clerics 5,0 W, magic-users 7,0 E (from 6,0); 9,0 N trains neither cleric nor thief. **A member at 0
+  HP is refused** ("WE ONLY TRAIN CONSCIOUS PEOPLE"): heal before the halls (p58c1 lost two members' training to a
+  street fight on the way). *seen* + *code* (Player 58, DOSBox, 2026-11-28)
+- (T1) **The Slums:** heal after each event; avoid the southern streets (6,14) at level 1; an inn trip between visits;
+  the trolls and ogres last (section 3).
+- (T1) **Kuto's Well:** CLIMB DOWN NO, NAILED SHUT YES; in the catacombs LOOK for the secret door (5,8 N); Norris:
+  FIGHT.
+- (T1) **Mendor's Library:** only a member with a free hand can ready a brass mirror; the basilisk: COMBAT, raise saves,
+  kill it before it gazes (*book*); the library spectre attacks if you took books (*book*). **In tier 1 take only the
+  jar (8,11) and the study's book:** both need SEARCH on as the party steps there (0x99BA); the stacks' books (flags
+  0x4A2F & 159) are what call the spectre, not the jar or the book. **Both ways in (the doors 8,1 S and 9,14 N) are
+  locked;** PICK and BASH failed 12 tries running with party A (F3/T2): bring KNOCK (it takes the magic-user's one MU3
+  slot, so Stinking Cloud waits: tier 2's troll room). *seen* + *code* (Player 58, DOSBox, 2026-11-28)
+- (T2) **City Hall, Podol:** the clerk: from 4,5 step east, not north. Podol: DISGUISE, the auction, the buccaneer duel.
+  City Hall gives the commissions throughout (the Textile House's and the graveyard's below); tier 5 takes every one
+  left before the sweep.
+- (T3) **Textile House:** five trips by band and boat; the graveyard commission brings the council's Two-Handed Sword +1
+  (+3 vs undead) and 4 Restoration scrolls; in 4:2 use cures only and rest at the inn; the chained man: FREE x3, then
+  LEAVE.
+- (T3) **Sokal Keep:** GIVE Ohlo the potion, see the harbor master, take the boat from the pier's end. Event 1: TALK,
+  NICE. The pale form: PARLAY. Ferran Martinez: parley, say LUX, tell the truth (*book*). The big battle (event 9) can
+  wait until level 3 (section 3).
+- (T3) **Bane:** goblin slaves KILL; Bane's Mace: Hold Person on him in round 1 (section 3); hay beds SEARCH; the trap
+  door at 10,9 needs a find roll.
+- (T4) **Kovel Mansion:** traps AVOID (or clear them if the loot is worth it); locks PICK once, then BREAK.
+- (T4) **The graveyard:** not before the council's sword and the Restoration scrolls; nine trips; CURE DISEASE after the
+  mummies; the tower door (15,6): LEAVE (section 3).
+- (T5) **Buccaneers, Zhentil:** PUNCH MERCHANT, RELEASE ANIMALS, the pen gate (PICK, BASH), GET HIM; the captain:
+  ATTACK, not SURRENDER (SURRENDER strips items and money: section 4, *code* ECL6:1); envoys YES; no camp in 6:28: after
+  the night attack stay inside and walk (section 3).
+- (T5) **The nomads:** the feast, lodging, the kobold waves (STAY, DESTROY; they come at 18:00 that day: section 3), the
+  shaman's reward.
+- (T5) **Sorcerer's Island and the pyramid:** round the poisoned river's west side to the rowboat (6,14); password
+  NOKNOK; the fountain: DESTROY THE EQUIPMENT, then MOVE QUICKLY AWAY at the first whine (MOVE QUICKLY AWAY alone does
+  nothing: section 3, *code* ECL7 block 23); the dial on BLUE; MOVE ON at the rocks; the human priest (7:22): PARLAY
+  NICE or MEEK, not COMBAT (section 3); cures only in 7:22; the ruined castle is anti-magic (heal by resting). Parley
+  Nice with the caged lizard men (*book*); free the pumping-room slaves before any tunnel in the ruined castle (section
+  4).
+- (T5) **The kobold caves:** enter by the large wyvern cave and rest there (only while the wyvern lives: section 3);
+  free Princess Fatima (she joins); tell the efreeti the truth (*book*). The throne room: section 3.
+- (T6) **Stojanow Gate:** buy the merchant's wagon by day (section 3).
+- (T6) **Valjevo Castle:** section 3 and section 4's rules.
 - Level drainers load only in 2:15 (Mendor's Library: the spectre, MON2 17), 4:2 (the Textile House: wights) and 4:10 (the graveyard: wights, a wraith, spectres, vampires): every fixed and table LOAD_MON in ECL1-8 read, and MON3CHA (all of ECL3's monsters, Kovel Mansion 3:14's included) has no drainer at all; so the route table's row 14 (`library2` -> `kovel`, "spectre on the way out") and the trips table's row 9 drain happened leaving the library (2:15), not in Kovel: Restoration can go once 4:10 is cleared. *code* (Chat 113, data/c109/dis + MON1-8CHA, for the Lead's 05:04 note)
 
 ## 3. Hard fights
@@ -341,6 +396,11 @@ files); results *seen* unless marked.
   the city. *code*
 - Results: guards 1 win in 5 at levels 4-6 (Player 29), Tyranthraxus 0 of 7 after them; main's bot (7 members,
   levels 6-7) beat him with one death. *seen*
+- **Jeremy's finale, won at the first try** (*Jeremy*, his play 2026-11-28 09:1x, 0.1.8; F7 F7 C6 C6 MU6 MU6, no
+  Genheeris): the 12 guards cost 0 HP in 7 rounds (rounds 1-2: Stinking Cloud from both magic-users twice, Hold Person
+  from both clerics, 3 targets each; then blows on the held). Tyranthraxus died in 4 rounds (CHOP 71 of his 80); his
+  breath killed KABOOM (MU, 26 HP, round 1) and SIR KILLEMGOOD (round 3). No rings readied, no potions logged: the
+  rings' +3 on saves is the counter to the breath.
 - **Plan 5 on the guards** (holds three a cast from the clerics, guards in contact first; clouds not overlapping;
   fighters on the standing, the rest on the helpless): won 5 of 6, 4 with nobody dead; their pile is twelve Rings +3
   (weight 0). *seen* (Player 43, p43f1-f6) Under the chat's key turns (5 tries from the ready save): the guards fell
@@ -831,11 +891,6 @@ Random items (the game's dice, `TreasureMaker`): 2:20 (11-13,9-10 one; 0,14 thre
 
 Lanes append new lessons here, one line each, with the source tag (*seen* / *code* / *book* / *players* / *Jeremy*)
 and where it was learnt. The Lead folds them into the sections daily and clears this list.
-- *Jeremy* (his play 2026-11-28 09:1x, 0.1.8; F7 F7 C6 C6 MU6 MU6, no Genheeris): **the finale won on the first try.** The 12 guards: 0 HP lost in 7 rounds (R1-R2: Stinking Cloud from both magic-users twice, Hold Person from both clerics, 3 targets each; then blows on the held). Tyranthraxus: dead in 4 rounds (CHOP 71 of his 80); his breath twice killed KABOOM (MU, 26 HP, round 1) and SIR KILLEMGOOD (round 3). No rings readied, no potions logged: the rings' +3 on saves is the counter to the breath.
-- *seen* (Player 57, 2026-11-28, party A in the original, p57f1-f5): **the training halls' street (3:11 7,1) hires an NPC:** DO YOU DUEL NO, PARTNER FOR YOUR ADVENTURING YES, "A FINE WARRIOR WHO WILL JOIN YOU FOR 1 SHARE" YES, CONSIDER SOMEONE ELSE NO: a CURATE (cleric 4, 26 HP) joined a level-1 party of 36 HP, which then won the Slums' event 9 (24 orcs) at the first try after two losses without him, and event 14 (32 orcs) at the second; New Phlan's shop is shut at night (BREAK IN? NO): rest at the inn first.
-- *Jeremy* (his finished run, 2026-11-22 to 11-28, 0.1.6-0.1.8; party F/F/C/C/MU/MU, all single-class): **his order, compared with the route table (stretch numbers in brackets):** New Phlan, the Slums from level 1 [2], Kuto's Well [4] and a training trip, the Slums' trolls at F3/C4/MU3 [2], Mendor's Library [5], Podol Plaza [6], the Library's basilisk, Cadorna's Textile House to Grishnak [7], **Sokal Keep only then** [3], Podol's DISGUISE and the auction [6], **the graveyard next, at about F6/C6/MU5** [13], Kovel Mansion [9], the Temple of Bane [8], **then the whole wilderness at F7/C6/MU6**: the pyramid [11], the nomads [8], the kobold caves with the throne room (won first try) [10], the ruined castle [11], City Hall, the Buccaneers' base and fort [12], the Zhentil outpost [12], City Hall, Stojanow Gate [14], Valjevo and Tyranthraxus [15] (won). The differences from the table: Sokal Keep after the city's dungeons, not third (the table's party lost its army 8 of 10 at level 2); the graveyard before the wilderness; the wilderness last, at the level caps (the table took the kobold caves at 3-5 and lost the throne room every try).
-- *Jeremy* (approved 2026-11-28 10:09 as the proposed route for the Player; built by the coach from his finished run): **a tiered route, each tier entered at the XP (each, single-class) that unlocks its spells.** Thresholds (the AD&D table; his 82k end save = F7/C6/MU6): 5,000 F3/C4/MU3 (Stinking Cloud, Hold Person); 13,000 F4/C5/MU4; 22,500 F5/C5/MU5 (Fireball); 40,000 F6, C6 and MU6 caps; 70,000 F7; F8 125,000 is out of reach (his fighters ended at ~82k). **Tier 1 (to ~5k):** the Slums but the troll room; Kuto's Well; Mendor's Library (book and jar only); bands near the city for money; train. **Tier 2 (to ~13k):** the Slums' troll room; the Library's basilisk; Podol Plaza with DISGUISE and the auction (one visit each). **Tier 3 (to ~25k):** Cadorna's Textile House; Sokal Keep (its army with Hold Person, Stinking Cloud, then Fireball); the Temple of Bane (Mace's 42-50 orcs: Fireball). Check levels after every drainer fight before saving. **Tier 4 (to ~40k):** Kovel Mansion; the graveyard (cleric 6 for spectres' TURN). **Tier 5 (caps):** every City Hall commission first, then one wilderness sweep from the WEST boat: Zhentil outpost (3,32) and the Buccaneers (12,31); the nomads (25,11); the pyramid with the pumping-room slaves freed; the ruined castle (37,8), the old lizard man before any tunnel; the kobold caves (32,15), rest before the wyvern; home from the east dock (35,29); City Hall once. Then Stojanow Gate (towers by surprise) and Valjevo (the passwords route). **Unchecked:** whether City Hall gives the Buccaneer and Zhentil commissions early enough for the sweep's order; the tiers' XP lines are set by spells and fight difficulty, not counted per area.
-- *seen* + *code* (Player 58, party A in DOSBox, 2026-11-28): **New Phlan's halls** (3:11): fighters 8,0 (from 8,1 N), thieves 9,0 W (from 3:0 10,0 step W; the walk to 9,1 enters it first), clerics 5,0 W, magic-users 7,0 E (from 6,0); 9,0 N trains neither cleric nor thief. A member at 0 HP is refused ("WE ONLY TRAIN CONSCIOUS PEOPLE", ours' training_plan): heal before the halls (p58c1 lost MAREN's and GRUM's training to a street fight on the way). **Mendor's Library (2:15):** the jar (8,11) and the study's book need SEARCH on as the party steps there (0x99BA); the stacks' books (flags 0x4A2F & 159) are what call the spectre, the jar and book (64, 32) are not; both ways in (the doors 8,1 S and 9,14 N) are locked, and PICK and BASH failed 12 tries running with party A (F3/T2 GRUM): bring KNOCK.
 - *seen* (Player 59, 2026-11-28, party A at F3/C3-4/MU3; p59a4, p59c1-e1): **the basilisk (2:15 5,4, event 5)**: a Brass Mirror (10 gp, 15,8) readied by every member for that fight (shields and TAVIN's staff unreadied first; the NPC's free hand takes one), COMBAT: won, 0 HP lost. **The city's bands run out:** once the Slums, Kuto's Well and the Library are cleared, camp days there draw none (36 days in all; 2 bands in the first 4), so before Stinking Cloud tier 2 has only its set fights for XP: plan tier 1's levels to carry the party to tier 3, or take tier 3's first area early.
 - *seen* (Player 60, party A at F4/C4/MU3, 2026-11-28, p60h1 and p60i1): **after Sokal Keep's army, don't rest in the keep**: a rest at 8,5 drew Sokal's 14 skeletons twice with the party at 4 of 7 up (a wipe); leave by boat (7,15 S) to the inn instead. The army itself fell to 130 HP of party A (VOSS F4, both clerics C4, SYLVAR F3) from the south door with Bless and `advance none`, no Stinking Cloud.
 - *seen* (Player 61, party A at F4/C4/MU3-4, 2026-11-28, p61a1-j2): **after the army, Sokal Keep's walks meet a band of 6 skeletons and 6 zombies on most trips** (no rest needed): at 57 HP leaving the army square it wiped twice; at full HP it is safe XP: three boat laps (7,10, 2,11, 7,15, no rest in the keep, the inn after each) gave TAVIN +779 to MU4 with one death reloaded.
