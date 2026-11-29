@@ -838,9 +838,9 @@ experience each. *Jeremy* (2026-11-22 18:14, after trying it)
   for each plus of a magic item (the Slums orcs: 60 + 4 + 400 = 464). A pile left on the ground still counts. **City
   Hall's commission rewards are treasure finds** too, so their experience is their pile's (the Slums 2,700, Norris
   1,250, Sokal Keep 7,850, the graveyard 58,750; poolrad.md's Inbox lists every report's). Bands give ~20 a member a
-  fight and run out. **So the method:** a straight line for treasure, taking whatever is safe; report every finished
-  commission to the clerk at once, before training; train; then what the party can now defeat; then more treasure.
-  Bands only to close a small gap. *Jeremy* (2026-11-29 08:17) + *code* (spoils.gd, GAME.OVR; ECL3 block 8) + *seen*
+  fight and run out. **So the method, a loop:** go and get treasure (whatever is safe) -> train -> complete the fights
+  now winnable -> turn in the commissions at City Hall -> repeat. Bands only to close a small gap. *Jeremy*
+  (2026-11-29 08:17, 08:40) + *code* (spoils.gd, GAME.OVR; ECL3 block 8) + *seen*
   (Players 59, 67, 68; Gold Box Guide 15)
 - (Pool) **No experience for the downed:** a fight's experience is divided among the members still standing and given
   only to them, so an unconscious or dying member at the fight's end gets none. *code* (Combat Chat 34; GAME.OVR
@@ -949,7 +949,8 @@ Card panel 6)
 - **With nobody knowing Knock:** PICK, then BASH. After a failed PICK and BASH, a door offers only KNOCK on later
   bumps: have Knock memorized before coming back. *seen* (Players 17, 21)
 - **BASH opens locked doors** (the strongest member: exceptional Strength): bash again (a **barred** door needs
-  Strength 18/91+ to bash in Pool: *code*, Player 66); Knock can be learned after Stinking
+  Strength 18/91+ to bash in Pool: *code*, Player 66; Jeremy bashed the Library's with fighters at 18/00, 2 in 6 a
+  try; the Gauntlets of Ogre Power give 18/00; else Knock); Knock can be learned after Stinking
   Cloud (or first, with a Stinking Cloud scroll to SCRIBE at once). *Jeremy* (2026-11-28 19:58, 20:00, 20:03)
 
 **A magic-user's first level-2 spell is Stinking Cloud**, unless a scroll of it is at hand: then

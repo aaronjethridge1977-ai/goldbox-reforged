@@ -124,7 +124,8 @@ CEDRIC cleric, ELWEN C/F/MU, LIRA F/MU, DORN F/T)
   0x4A2F & 159) are what call the spectre, not the jar or the book. **Both ways in (the doors 8,1 S and 9,14 N) are
   locked;** PICK and BASH failed 12 tries running with party A (F3/T2), **BASH opens locked doors: keep bashing with the
   strongest member; but these two are barred (map type 3), and BASH opens a barred door only at Strength 18/91+
-  (*code*, Talonius' Pool; Player 66): without it, Knock; Knock is learned after Stinking Cloud, or first when a Stinking Cloud scroll is at hand to SCRIBE at once.** *Jeremy* (2026-11-28 19:58, 20:00, 20:03) Player 58 took KNOCK as the
+  (*code*, Talonius' Pool; Player 66; Jeremy's fighters were 18/00): the Gauntlets of Ogre Power (Grishnak's, 4:2) give
+  18/00; without them, Knock; Knock is learned after Stinking Cloud, or first when a Stinking Cloud scroll is at hand to SCRIBE at once.** *Jeremy* (2026-11-28 19:58, 20:00, 20:03) Player 58 took KNOCK as the
   magic-user's first level-2 spell and Stinking Cloud waited to the troll room. *seen* + *code* (Player 58, DOSBox, 2026-11-28)
 - (T2) **City Hall, Podol:** the clerk: from 4,5 step east, not north. Podol: DISGUISE, the auction, the buccaneer duel.
   City Hall gives the commissions throughout (the Textile House's and the graveyard's below); tier 5 takes every one
