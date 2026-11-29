@@ -1316,6 +1316,38 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 69 (2026-11-29): Cadorna's Textile House (all but the box room); MIRA MU3; Grishnak won; the box room stuck
+
+The Lead's 04:58 answer (c), Cadorna's Textile House now. Lab `p69/` (`reload.txt` every try, `grade.log` every grade,
+forecast, write-off and result). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, the
+general rules, `tactics on`. In and out by land (3:0 0,4 W, 2:20, 8:29, 1:18 11,15 S; home by 4:2 11,0 N): those
+areas' bands are spent but Podol's.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| trip 1 (events 23, 24, 1) | `p69_01_trip1.plan` | p69a1-a8 | a1 a plan fault; a2-a4 4:2's spiders after Podol's band took the Sleeps; a5 event 1's hobgoblins spell-less; a6 a drain (the wight band at 8,2); a7 deaths; **a8 done** (`xtown1`) |
+| trip 2 (2, 4, 22, 5) | `p69_02_trip2.plan` | p69b1-b3 | b1 ISOLDE at 0 walked on to a wipe (`homeif` made); b2 event 5 spell-less; **b3 done** (`xtown2`) |
+| trip 3 (12 13 16 14 15 20 21) | `p69_03_trip3.plan`, `p69_03b_trip3b.plan` | p69c1, d1-d3 | the shop's regroup (the copper); 12-20 done; **event 21 lost** (c1, d1, d2) |
+| the south-west (7 3 6 8 19 17) | `p69_04_sw.plan` | p69e1-e5 | **all six in one leg** (e1); e2-e3 the walk home crossed Grishnak's 2,12 (event 18) spell-less: a plan fault; e5 home (`xtown5`) |
+| Podol's bands | `p69_05_podolbands.plan` | p69f1 | 2 trips, ~12 bands, 0 losses: **MIRA 5008** |
+| MIRA MU3 | `p69_06_train.plan` | p69g1 | **MU3, Stinking Cloud** (`mu3`, 07:12) |
+| Grishnak (event 18) | `p69_07_grishnak.plan` | p69h1-h6 | h1 lost (his Hold Person on four); **h2 won**, 0 deaths, ~+330 a member; the pile: Cursed Necklace, Brass Key, Potion, two MU scrolls; **no Gauntlets**; h3-h4 a plan fault (2,11's way out); h6 home (`gtown`) |
+| the scrolls | `p69_08_scribe.plan` | p69i1 | READ MAGIC, then MIRA SCRIBEs Burning Hands, Mirror Image, Detect Invisibility, Reduce (`scribed`) |
+| the box room (event 21) | `p69_09_box.plan`, `p69_09b_box.plan` | p69j1-j2, k1, m1-m3 | j1 a tool fault (`prepare` ended with empty slots); j2 Podol's door rest chained 9 bands; k1 turned home (`homeif spells`); **m1-m3 lost at full spells** (m3 within 13 HP): **stuck, 7 losses: to the Lead** (stuck-fights.md section 8) |
+| City Hall; F2 | `p69_11_clerk.plan`, `p69_12_train.plan` | p69l2, n1 | the clerk: nothing without the box; **ELANDOR and BROK F2** (`ftrain`) |
+
+**New, general (tools):** `homeif <checkpoint> [spells]`: skip ahead to the checkpoint (a leg's walk home) when the
+party isn't healthy, or with `spells` when a member's `picks` aren't all memorized. `prepare`: an interrupted rest
+rests again while the picks are unmemorized (p69j1: it had ended at full HP with MIRA's 3 slots and BERIC's 6 empty).
+tactics.py: **Sleep aims at the 3x3 with the most hit dice expected to sleep**: the original spends the 4d4 pool
+greedily in target order at its costs (level 0-1 1, 2 2, 3 4, 4 6, a level-5 monster 10, higher 20; Talonius'
+SleepHandler, v1.3), the figures' order taken as the target order (p69m3: on a hobgoblin bunch, not the ogre).
+
+**Learnt:** Podol (1:18) still draws bands though 0x4A35 is 255: one most walks, one at every rest at its door (nine in
+a row, p69j2): no camp before 4:2; 4:2's own bands (the wight and ghouls, the spiders) roam its entrance. The coins:
+copper weighs (movement 6): POOL at the shop, one purchase, `pooltake` (p69c1). Grishnak's pile is the gear map's first
+group only. The box is worth opening (poolrad-xp-route.md stop 7: 13,603): p69_09c answers OPEN.
+
 ## Player 68 (2026-11-29): bands for MIRA's MU3 in short trips; Kuto's Well's bands spent; to the Lead
 
 The Lead's 03:39 answer (a): bands in short trips, one rest at Kuto's Well's top, then home to the inn, spells full at
