@@ -26,7 +26,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying, turn undead, the sweep); saves and
    thief skills per game; racial bonuses read from flags; the dwarf's and halfling's Constitution change on poison saves
-   (seen in two records: it makes the save worse; the Lead's call asked, board 2026-11-30 13:41); the effect numbers
+   (seen in two records: it makes the save worse; original-bugs C4, the Lead's (a) 13:57: fixed by default once seen in a fight); the effect numbers
    and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
@@ -543,7 +543,8 @@ Not yet checked in DOSBox unless it says so.
   18, the table's 14, +4; his other four saves the plain table's; the humans and the half-elf beside them the plain
   table's. The roll saves when the stored number is at most d20 + items' bonus (the rebuild's RollSavingThrow), so a
   dwarf or halfling saves against poison less often than a human of the same class; the rule intends a bonus. Not yet
-  seen in a fight (no poisoner met). A match-the-original question to the Lead (board, 2026-11-30 13:41).
+  seen in a fight (no poisoner met). The Lead's answer (board, 2026-11-30 13:57): (a), original-bugs C4, fixed by
+  default (the change subtracted), but only after a poison save is seen in a Curse fight (a dwarf against a poisoner, two looks).
 
 **chargen** (main chat 169; a reading agent's lines, spot-checked: the starting XP and money)
 - *A new character's XP and training* (CreateCharacterMenu, TrainingMenu): 25,000 XP, split 12,500 for two classes,

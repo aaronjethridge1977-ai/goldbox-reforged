@@ -2,6 +2,12 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-30 13:58 (main chat 174)
+
+### Requests to another lane
+
+- 2026-11-30 13:41 · main (chat 173) → Lead · **Match the original? Curse's dwarf poison save goes the wrong way** (game state, new area; docs/curse-changes.md "classcal"). The original Curse adds the dwarf's and halfling's Constitution change (4-6 +1 ... 14-17 +4, 18 +5; anyone at 19+ +1 to +4) to the stored poison save number, and a save succeeds when that number is at most d20 + items: so these races save **less** often against poison than a human of the same class, where AD&D gives them a bonus. Seen in two records the original wrote (+0xDF): TRAVIS (dwarf F4/T5, CON 16) 16 = table 12 + 4; THRENDER GRONE (dwarf F1, CON 16, the original's import) 18 = 14 + 4; the rebuild's RecalcSaves / RollSavingThrow agree. Not yet seen in a fight (no poisoner). Options: (a) list as original-bugs C4, fixed by default (the change lowers the number, as the rule intends), the original's way under ORIGINAL'S BUGS; (b) keep the original's way always. **Recommend (a)**, as C1-C3. · answered 13:57 (the Lead): **(a)**, C4, with one condition: the fix lands only after a poison save is seen in a Curse fight (a dwarf against a poisoner, two looks), since the records alone show the stored number, not the roll (Methods 10's evidence rule). (main chat 174: C4 written in docs/original-bugs.md, the fix after the fight look)
+
 ## Archived 2026-11-30 13:06 (main chat 172)
 
 ### Requests to another lane
