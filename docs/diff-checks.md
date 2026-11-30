@@ -194,6 +194,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   this party. Lab `data/c175/mood/f55.sh`, `f55ours.sh` (SEED=), `remap.py` (cmpdraws input from ours' log: ours logs
   a member dead before the fight as `downcell`, first, and numbers `pos` moves among the living; without the remap
   cmpdraws reports "positions of N figures" wrongly).
+- **KILL IT and REFUSE (8:13, the kobold's truce; main path, game state), compared draw by draw, no check:** check
+  452's start, seed 11111111, Up x3, then **KILL IT** ("I'LL NOT GO ALONE!") or **REFUSE** ("THE KOBOLD RETREATS,
+  THEN STRIKES THE WALL"): the roof collapses (5 each, two pages), "BEFORE YOU RECOVER, KOBOLDS ARRIVE", the fight on
+  QUICK: the same fight either way, 6017 draws identical, 26 figures' cells, the party destroyed: **MATCH** both.
+- **ATTACK AS THEY SLEEP (5:3; main path, game state), no check:** check 63's start, seed 11111111, Up, Enter, A: "A
+  LOOSE BOARD CREAKS. THE GIANTS GET TO THEIR FEET", the fight on QUICK: 1133 draws identical, the party destroyed:
+  **MATCH**.
+- **633 (main path, input and game state):** check 3's fight (4:2, Cadorna's textile house), then **OPEN IT** for
+  TAKE IT UNOPENED at the iron box with Cadorna's seal: a page, the box's treasure, EXIT, NO: 12,14 S 11:18.
+  **MATCH**. The original once (the fight runs ~30 minutes there: its first 12441 draws traced, identical to ours,
+  and its end HP the same as ours': the second look at the fight). Break: check 3's own keys against 633's save
+  caught (0x4A17: 1 opened, 0 not).
 
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
