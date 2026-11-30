@@ -755,6 +755,10 @@ Not yet checked in DOSBox unless it says so.
   Wisdom worked out again. Ours: `temple_screen.gd`'s entry for Curse, in that place.
 - As Pool: every other service and price, "cast cure anyway", paying from the member then the pool, change in platinum
   and gold, "Not enough money.", the priest's word on leaving money.
+- **Seen in DOSBox (main chat 170):** Tilverton's Temple of Gond (ECL2 block 1, 0,7): CURE BLINDNESS, CURE DISEASE,
+  CURE LIGHT, SERIOUS, CRITICAL WOUNDS, HEAL, NEUTRALIZE POISON, RAISE DEAD, REMOVE CURSE, STONE TO FLESH; HEAL for
+  MATHEW at full HP: "HEAL WILL ONLY COST 5000 GOLD PIECES." and PAY FOR CURE YES NO (no "cast anyway" question
+  first), as the reading.
 - *Worth a DOSBox look first:* HEAL on a member 2 HP short (full, or short by 1d4?).
 
 **shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
@@ -767,7 +771,11 @@ Not yet checked in DOSBox unless it says so.
   base price; the charge is whatever the routine's price held: a DOSBox purchase decides); 64 (x 4) in ECL1 blocks 80
   and 81 and Zhentil Keep's three shops (ECL4 block 32); 32 (x 2) at the small magic shop (ECL4 block 37); 8 (half
   price) at the general store's discount (ECL5 block 49).
-- *Worth a DOSBox look first:* a purchase at Tilverton's General Store (scale 16: what is charged?).
+- **Seen in DOSBox twice (main chat 170):** at Tilverton's General Store (scale 16) the list shows SILVER MIRROR 25
+  and 1 FLASK OF OIL 20; MATHEW (500 gold, 77 platinum: 885) bought the mirror and was left 174 platinum (870), then
+  the oil and 171 platinum (855): **15 charged each time, whatever the list says** (the buy routine's unset price; the
+  change all in platinum). An original's slip (to the Lead on the board).
+- *Worth a DOSBox look first:* the same at the Weaponers of Cormyr (scale 16) and at a scale-64 shop (x 4).
 
 **textrend** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the typing delay, the pause)
 - *Typing delay in message windows* (DisplayMessageWindow): with the typing delay on, Curse waits game speed x 3 ms a
