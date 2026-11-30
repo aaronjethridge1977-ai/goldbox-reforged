@@ -90,10 +90,10 @@ Floor: **7,200**. **Train**, then the check-in.
 
 ## Tier 3
 
-**M6: Cadorna's Textile House (4:2).** Grishnak's pile (2 MU scrolls: Read Magic, SCRIBE).
+**M6: Cadorna's Textile House (4:2).** Grishnak's pile (2 MU scrolls: Read Magic, SCRIBE; with no magic-user knowing READ MAGIC yet, the scrolls are written off until it is learnt at the next magic-user training).
 | Pile or fight | Proof |
 |---|---|
-| Grishnak beaten, his pile (1,296) | text "ATOP A SMALL BONE ALTAR, STANDS AN ANCIENT, HOBGOBLIN" and the fight won |
+| Grishnak beaten, his pile (1,296) | flag 0x4A74 = 2 (written after his fight, ECL4 block 2 0xA722; the text goes by before a settled screen: the Lead 21:39, on Player 73) |
 | The box room won, the iron box opened (13,603: the Gauntlets) | text "YOU FIND AN IRON BOX" and the treasure taken |
 | City Hall: Cadorna's treasure (5,000), the Textile House (1,250) | flags 0x4AB8 = 255, 0x4AE6 = 255 |
 Floor: **10,600**.
