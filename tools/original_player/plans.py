@@ -75,6 +75,7 @@
   cure                           (Player 16) main's bot's `_prepare` where the plan's rest rule is the inn (Kuto's
                                  Well before Norris): camp, the memorized cures on the most hurt, no MEMORIZE or REST
   templecure CURE DISEASE        (Player 25) at a temple's HEAL VIEW POOL APPRAISE EXIT: that service for each member
+                                 (Player 73: `templecure REMOVE CURSE@DURGIN`: that member only)
                                  who needs it (bot.gd _temple_cures; the original asks CAST CURE ANYWAY otherwise: NO)
   nocast [off]                   (Player 25) the following goals' heals cast nothing (an anti-magic area: 8:16's
                                  castle): `cure` does nothing, `heal` / `prepare` / a walk's stop rest only
@@ -2315,7 +2316,9 @@ class Plan:
         tc = getattr(p, "tc", None)
         if b.startswith("HEAL VIEW POOL"):
             if tc is None:
-                tc = p.tc = {"todo": [(j, c) for j in range(len(P)) for c in self.temple_cures], "cur": None}
+                # Player 73: `templecure <service>@<NAME>`: that member only (REMOVE CURSE for DURGIN's Cursed Necklace)
+                tc = p.tc = {"todo": [(j, c.split("@")[0]) for j in range(len(P)) for c in self.temple_cures
+                                      if "@" not in c or c.split("@")[1] == P[j][1].upper()], "cur": None}
             if tc["cur"] is not None:
                 tc["todo"].pop(0)
                 tc["cur"], tc["asked"] = None, None
