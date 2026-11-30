@@ -26,7 +26,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying, turn undead, the sweep); saves and
    thief skills per game; racial bonuses read from flags; the dwarf's and halfling's Constitution change on poison saves
-   (seen in two records: it makes the save worse; original-bugs C4, the Lead's (a) 13:57: fixed by default once seen in a fight); the effect numbers
+   (seen in two records and two fights: it makes the save worse; original-bugs C4, fixed by default); the effect numbers
    and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
@@ -528,7 +528,9 @@ Not yet checked in DOSBox unless it says so.
   with a readied 0x86 item gets a Constitution change (4-6 +1, 7-10 +2, 11-13 +3, 14-17 +4, 18 +5), and anyone
   Constitution 19+ (+1 to +4); as rebuilt the change is added to the number to roll, so it makes the save harder
   (settled by the original's records, main chat 173: below); the earlier class's pass looks at one class only, so
-  earlier levels never help saves. Ours: as the Lead rules (board, 2026-11-30 13:41).
+  earlier levels never help saves. Ours: original-bugs C4 (the change subtracted by default; seen in two fights, main
+  chat 174). The roll (RollSavingThrow): a natural 1 fails and a natural 20 saves whatever the number; else d20 + the
+  record's save bonus + the attack's modifier must reach the stored number.
 - *Thief skills* (RecalcThiefSkills): earlier thief levels added once active; item 0x82 (a thief under 4 counted as 4,
   else +10 to every skill) and 0x8B (skills at level 5 or 7 and +5); without a 0x8B item the +5 is read from a
   leftover value (as rebuilt); Dexterity under 9 reads past the table. Ours: both items.
@@ -545,6 +547,15 @@ Not yet checked in DOSBox unless it says so.
   dwarf or halfling saves against poison less often than a human of the same class; the rule intends a bonus. Not yet
   seen in a fight (no poisoner met). The Lead's answer (board, 2026-11-30 13:57): (a), original-bugs C4, fixed by
   default (the change subtracted), but only after a poison save is seen in a Curse fight (a dwarf against a poisoner, two looks).
+- **Seen in two fights (main chat 174; lab `data/c174/ps/`, README in `mkspc.py`).** Tilverton's patrol (ECL2 block 1)
+  with the lab copy's royal guard given the giant spider's bite (MON6SPC 66: effect 64; MON6CHA's second attack, 1d8).
+  TRAVIS's poison number in the fight's record 16, as saved (not worked out again for the fight). Poked TRAVIS 21, the
+  rest 1: TRAVIS IS POISONED, IS KILLED at his first bite; the rest, about 20 hits, never. Poked TRAVIS 1, the rest 21:
+  TRAVIS about 9 hits, never; MARK, MATHEW, LEDERA, SHARA, PHILIPPE each poisoned and killed at a bite. So the stored
+  number is what the roll meets, high is worse, and nothing for race is added at the roll: the records' +4 is the
+  whole effect. **Also seen:** the poison attack works only on a hit by the second attack (trigger list 3 = attack
+  phase 2; the spider's bite is its second attack): the guard with the effect and only its sword attack hit TRAVIS
+  (poked 21) about 15 times and poisoned no one; a failed save kills outright (no slow damage).
 
 **chargen** (main chat 169; a reading agent's lines, spot-checked: the starting XP and money)
 - *A new character's XP and training* (CreateCharacterMenu, TrainingMenu): 25,000 XP, split 12,500 for two classes,
