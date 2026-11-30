@@ -6,6 +6,16 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, the Temple of Bane (1:24, GEO1 block 24), party B: 1 loss, won at the next prepared try (Player 76)
+
+- **The big fight (MACE, 5 orc leaders, 20 + 30 orcs: ECL1 block 24 0xAB99), p76f2 (992 s; the lab's `logs/p76f2.*`, no film: a plan fault):** the
+  party destroyed. A plan fault, not a hard fight: band fights on the walk in (SEARCH on: ~15% a step until the temple
+  is cleansed, ECL 0xAD6A) spent the Sleeps, Bless, Prayer and cures, more inside the temple; the plan's `homeif` at
+  13,7 then walked out over the door (2,7: event 4 with 0x4A0F = 2 starts the fight, 0xA402 -> 0xAA67) with the
+  scrolls unreadied and no `focus`. **Fixed** (p76_04_door2): every spell but the cures spared from the start, SEARCH
+  off on the walk (the area's finds taken), and the fight started on purpose at the door (onto 3,7, back onto 2,7) with
+  Bless, both Fireball scrolls and Hold Person on MACE first: **p76h1 won at once, 3 HP lost.**
+
 ## 2026-11-29, Kuto's Well's entry (8:29 13-15,4), party B: 3 losses and reloads, 4 trips ended by the down rule, none five in a row (Player 71)
 
 - **The entry's bands (lizard men, kobolds, gnolls, at 13-15,4, met on almost every entry):** p71c4 a reload at 3
