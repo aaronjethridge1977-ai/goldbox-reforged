@@ -118,7 +118,7 @@ func _init() -> void:
 			var sd := FileAccess.get_file_as_bytes(spc)
 			for o in range(0, sd.size() - 8, 9):
 				if sd[o] != 0:
-					aff.append("%d/%d/%d" % [sd[o], sd.decode_u16(o + 1), sd[o + 3]])
+					aff.append(_aff_key(sd[o], sd.decode_u16(o + 1), sd[o + 3], sd[o + 4]))
 		aff.sort()
 		theirs[_name(d)] = {"record": d, "items": items, "affects": aff}
 		their_order.append(_name(d))
@@ -132,7 +132,7 @@ func _init() -> void:
 			items.append_array(it)
 		var aff := []
 		for e in m.get("affects", []):
-			aff.append("%d/%d/%d" % [int(e.effect), int(e.minutes), int(e.get("value", 0))])
+			aff.append(_aff_key(int(e.effect), int(e.minutes), int(e.get("value", 0)), OriginalSave.end_flag(e)))
 		aff.sort()
 		ours[_name(m.record)] = {"record": m.record, "items": items, "affects": aff}
 		our_order.append(_name(m.record))
@@ -152,6 +152,15 @@ func _init() -> void:
 		print("party order: original %s, ours %s" % [str(their_order), str(our_order)])
 	print("%d difference%s" % [diffs, "" if diffs == 1 else "s"])
 	quit(1 if diffs > 0 else 0)
+
+
+## A standing effect as a comparable key: type / minutes / power, and (main chat 167) the end-handler flag, the .SPC's
+## byte 4 (ours' as OriginalSave writes it: the save export). Not for disease 0x32 and rot 0x39: ours always writes 1
+## there (chat 152's repair of its own old saves), while a lab start poked with 0 keeps 0 in the original.
+static func _aff_key(effect: int, minutes: int, power: int, flag: int) -> String:
+	if effect in [0x32, 0x39]:
+		return "%d/%d/%d" % [effect, minutes, power]
+	return "%d/%d/%d e%d" % [effect, minutes, power, flag]
 
 
 static func _name(d: PackedByteArray) -> String:

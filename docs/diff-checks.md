@@ -205,6 +205,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   order from now on (no longer sorted). Only the name text (0-40) differs (180 checks): the original's is a cached
   string (a trailing space; blank for gems and jewellery; a dart stack's old count, "2 Darts" with 11), ours is blank
   for most bought items and is built from the name words when shown. Saved image only, not compared.
+- **The .SPC end-handler flag (byte 4) for the spells' effects: found and fixed (save export, new area).** A scratch
+  comparing the flag (ours' as OriginalSave writes it) over all 607 (lab `data/c167/spc/`): 71 checks differed, every
+  one the original 0 and ours 1, on the effects of 21 spells cast in the checks (Bless 1 in check 218's camp, 39, 8, 25,
+  71, 52, 9, 49, 2, 17, ...): chat 152 gave every spell's effect 1. Talonius' Pool v1.3 agrees with the saves: the
+  spells' common add passes the flag off but for Friends, Slow Poison, Spiritual Hammer and Cause Disease, and Enlarge,
+  Strength, Stinking Cloud's caster mark and Animate Dead add theirs with it on (a second scratch with the fix,
+  `data/c167/spc2/`: Enlarge 12 saved with 1 in 8 checks, added). Ours' `end_flag` now gives 1 only to those (and the
+  Manual, Slow Poison's tick, disease and rot as before). Disease 0x32 and rot 0x39 are left out of the compare: ours
+  always writes 1 (chat 152's repair), and 35 checks' starts were poked with 0, which the original keeps. statediff
+  compares the flag from now on (`_aff_key`). Ours' play never reads the byte: only a save exported to the original
+  changes (with 1 it ran the type's end handler on expiry where the original's own records run none).
 - **The encounter's morale over 100 is cut to 100 as a fight starts** (main path, game state, saved image only):
   Talonius' Pool v1.3's fight setup, beside clearing 0x6E33; ours (ecl_vm.gd, at COMBAT) now does the same. Its
   known-differences line removed.

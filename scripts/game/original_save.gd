@@ -123,7 +123,18 @@ static func end_flag(a: Dictionary) -> int:
 		return 1
 	if a.has("end"):
 		return int(a.end) & 255
-	return 1 if int(a.get("spell", 0)) != 0 else 0
+	# Main chat 167: of the spells' effects only these get 1 (Talonius' Pool v1.3: the spells' common add passes the flag
+	# off but for Friends, Slow Poison, Spiritual Hammer and Cause Disease; Enlarge, Strength, Stinking Cloud's caster mark
+	# and Animate Dead add their own with it on). The original's saves agree: Bless and 20 other spells' records saved with
+	# 0 in 71 checks, Enlarge's with 1 in 8 (docs/diff-checks.md "Chat 167", the effects sweep); ours wrote 1 for every spell before.
+	if int(a.get("spell", 0)) != 0 and int(a.effect) in END_FLAG_SPELL_EFFECTS:
+		return 1
+	return 0
+
+
+## The spell effects the original adds with the end-handler flag on (see end_flag): Enlarge 12, Friends 14, Slow Poison
+## 22, Spiritual Hammer 23, Animate Dead 32, Cause Disease 34, Strength 38, Stinking Cloud's caster mark 40.
+const END_FLAG_SPELL_EFFECTS := [12, 14, 22, 23, 32, 34, 38, 40]
 
 
 ## Chat 41 (Player 12's request; DOSBox): the original writes no .ITM for a member with no items and no
