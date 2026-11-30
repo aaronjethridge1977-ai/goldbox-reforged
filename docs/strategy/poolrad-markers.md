@@ -102,8 +102,8 @@ Floor: **10,600**.
 | Pile | Proof |
 |---|---|
 | The cabinets' silver and gold (75; 1,800) | flags 0x4AEB = 1, 0x4AEC = 1 |
-| The caskets: pearls (5,000), gems (3,000), gold chains (2,200), gems (750) | text "TINY PEARLS", "A POUCH OF SMALL GEMS", "GOLD CHAINS, PENDANTS", "SOME BEAUTIFUL GEMS" |
-| The loot, the scrolls, the weapons, the tapestries (2,400; 4,000; 3,600; 0) | text "VARIOUS LOOT", "SCROLLS IN SCROLL CASES", "PILE OF WEAPONS AND SHIELD" |
+| The caskets: pearls (5,000), gems (3,000), gold chains (2,200), gems (750) | flag 0x4A46 = 15 (bits 1 pouch, 2 chains, 4 beautiful gems, 8 pearls: ECL3 block 14; the texts never reach the log, the Lead 2026-11-30 09:09) |
+| The loot, the scrolls, the weapons, the tapestries (2,400; 4,000; 3,600; 0) | flag 0x4A47 = 45 (bits 1 loot, 4 tapestries, 8 scrolls, 32 weapons: ECL3 block 14; the Lead 2026-11-30 09:09) |
 | City Hall: Kovel (1,150) | flag 0x4AB2 = 255 |
 Floor: **13,900**.
 
