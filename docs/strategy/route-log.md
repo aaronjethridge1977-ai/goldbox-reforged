@@ -6,6 +6,35 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 13:04 · Gear review 1 (the inn, before M11) · done (Player 77)
+
+The first review by `gear.py` (Jeremy 11:59 with the guide's five changes): `gear.py p2start/p76q1_m10final3
+--front=GARRET,DURGIN,ALWYN,TOMAS --foes=M11 --shop --keep=DURGIN:PLATE,DURGIN:SHIELD +1` (lab `p77/gear_m10final3.txt`).
+Foes: M11's undead from MON4CHA (skeleton AC 7, zombie 8, ghoul 6, wight 5, mummy 3, spectre 2, vampire 1, all man-sized;
+skeletons take half from edged weapons; wights, spectres and the vampire nothing from a weapon without a plus, *book*).
+Damage a round is against each of those seven in turn; value = damage dealt less damage taken (back line at a third).
+
+| member | readied before | AC | value | readied after (plan `p77_01_gear.plan`, run p77a1) | AC (sheet) | value |
+|---|---|---|---|---|---|---|
+| GARRET F5 | Short Sword +2, Shield +2, Banded Mail +1 | 0 | 6.18 | **Two-Handed Sword +1 (+3 vs undead)**, Banded Mail +1 | 3 | 8.15 |
+| DURGIN F4/T5 | Broad Sword +1, Shield +1, plate, Gauntlets | 1 | 5.17 | Broad Sword +1, Shield +1, plate (Jeremy's AC 1 kept; his own STR 14) | 1 | 0.88 |
+| ALWYN C5 | Hammer +1, Shield +1, plate, Cloak of Displacement | -1 | 1.10 | the same | -1 | 1.10 |
+| TOMAS C6 | Mace +2, Shield, plate | 2 | 1.14 | Mace +2, **Shield +2, Gauntlets of Ogre Power** (STR 18/00) | 0 | 6.36 |
+| FAELAR F4/MU4 | Broad Sword +1, plate | 3 | 3.60 | **Short Sword +2** (an elf's +1), plate; bow for opening rounds 4.3 | 3 | 4.15 |
+| NESSA MU5 | Quarter Staff +1, Bracers AC 4, Ring of Protection +1 | 3 | 0.74 | the same | 3 | 0.74 |
+
+Saves (record 0x6D-0x71, unchanged by these moves): GARRET 11/12/13/13/14, DURGIN 12/11/12/15/13, ALWYN and TOMAS
+9/12/13/15/14, FAELAR 13/13/11/15/12, NESSA 15/14/12/16/13 (with her ring). Party value a round 17.9 -> 21.4. The
+review run again on the result (`p2start/p77a1_geared`): no move left; grade 0 flags; movement GARRET 9, NESSA 9, the
+rest 6 (DURGIN's platinum, 2,900, to TOMAS, whose allowance the Gauntlets raised from 200 to 3,000).
+**Spares kept** (the best of each kind): Broad Sword +1 x2 (GARRET, FAELAR), Short Bow +1 (FAELAR), the plain Shield
+(TOMAS), **NESSA's Bracers AC 6** (nobody else can use bracers; never sold). **The shop:** Pool's shops sell no magic, so
+**the Flail +1 can't be bought back**; no plain shop weapon or armour beats what anyone readies (the `--shop` pass).
+**Before the rule:** Player 76 sold ALWYN's unidentified Short Sword (1,000 gp: a magic spare nobody used) before the
+review reached its step; under the rule it would have been kept as a spare (the best Short Sword then). Not yet done:
+GARRET's unidentified Clerical and Magic User scrolls and DURGIN's unidentified potion and scroll (identify at the
+next shop visit; nothing readied unidentified but DURGIN's Ring, known as Feather Falling).
+
 ## 2026-11-30 12:54 · M10 re-recorded on its table and floor · **PASS** (Player 77)
 
 The same save as 12:45 below (`p2start/p76q1_m10final3`, the inn; party summary there, unchanged), judged again on the
