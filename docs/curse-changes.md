@@ -55,7 +55,12 @@ Not yet checked in DOSBox unless it says so.
   SPRITE OFF, VERTICAL MENU, WHO, CLEAR MONSTERS, entering camp, the write into the character cells.
 - *0x34 CLOCK* (EclClock): **two operands in Curse** (an amount and a time unit), one in Pool (which read an unset byte
   for its variable). Ours' opcode table gives 0x34 one operand: for Curse every script after a CLOCK would decode
-  wrongly. The table's arities become per game. Checked in the rebuild twice (main chat 168); DOSBox first.
+  wrongly. The table's arities become per game. Checked in the rebuild twice (main chat 168). **Seen in Curse's own
+  scripts (main chat 169):** ECL1 blocks 80 and 81 (the travel menu's "HOW WILL YOU GET TO") hold `34 01 06 4C 00 04`
+  then a GOTO: two operands decode as CLOCK [0x4C06] days (unit 4 = the day cell, 0x4BCA) and the GOTO; one operand
+  makes the 4 an EXIT and loses the GOTO. The other opcodes' operand counts match Pool's in both rebuilds (a compare of
+  every handler's operand loads); Silver Blades' CLOCK takes two too. `tools/ecl.py` decodes CLOCK with two in blocks
+  loaded at 0x8000 (Curse and Silver Blades: 25 and 22 blocks, no errors; Pool's 29 unchanged).
 - *DIVIDE* (EclArith / EclArithmetic): Curse also stores the remainder at 0x7F3F. Ours: that write for Curse.
 - *RETURN* (EclReturn): with an empty GOSUB stack Curse runs EXIT (the stack cleared, the text cursor reset); Pool only
   stepped past it. Ours: Curse's goes through EXIT.
@@ -100,7 +105,7 @@ Not yet checked in DOSBox unless it says so.
 - *The game loop* (GameLoop): with the previous-script cell 0 Curse starts script 1; the demo runs script 82; the
   overland screen whenever 0x4BE6 = 0 (Pool: its three wilderness scripts only); a load doesn't reload the script; the
   footstep cells 0x4BF0 / 0x4BF1. Ours: the start and load paths for Curse.
-- *Worth a DOSBox look first:* CLOCK's two operands; SURPRISE leaving 0x7ECB alone; CHECK PARTY's movement key; CALL
+- *Worth a DOSBox look first:* ~~CLOCK's two operands~~ (seen in the scripts, main chat 169); SURPRISE leaving 0x7ECB alone; CHECK PARTY's movement key; CALL
   0x2E10 / 0x6803 on the first maps; the overland picture and full-screen ids.
 
 **camp** (main chat 168; from the rebuilds, not yet seen in DOSBox)
@@ -231,6 +236,68 @@ Not yet checked in DOSBox unless it says so.
   an orc and not a troll; a monster's fireball beside its own side; a knight's-move facing; items 97, 98, 100, 101's
   names; a hugger beside a fleeing member.
 
+**magic** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: Magic Missile, Lightning Bolt)
+- *Who can cast what* (- / ClassCanCastSpell, GenerateSpellList): a new gate on the memorised, known and learnable
+  lists: cleric spells need Wisdom 9+ and a cleric level or paladin 9+; druid spells Wisdom 9+ and ranger 7+;
+  magic-user spells Intelligence 9+; a human in body armour can't cast magic-user spells in a fight unless ranger 9+;
+  earlier (dual-class) levels count where the old class is active; special-list spells are never offered. Ours: new.
+- *Miscast* (CastSpellNC / CastSpell): a caster under effect 74 (Spell Failure) fails half its casts (1d2 = 1,
+  "miscasts"), and the spell is neither run nor used up; outside a fight the refusal reads "can't be cast here..."
+  (Pool: "is a combat-only spell..."). Ours: new.
+- *Spell menus* (AddSpellToList, GenerateSpellList, SpellSelection): sorted by level, a repeat shown as "NAME (n)"; 84
+  memorised slots; the book and learn lists cover spells 1-100, so Pool's slip leaving Restoration out of the book is
+  gone; scrolls keep the old line. Ours: the sort and the counts per game.
+- *Magic Missile* (MagicMissileHandler / SpellMagicMissile): the caster level plus 1 is halved, so (level + 1) div 2
+  missiles of 1d4 + 1: level 1 fires one (Pool: none; checked in the rebuild). Ours: per game.
+- *Enlarge* (EnlargeHandler / SpellEnlarge): levels 7, 8, 9 give Strength 19, 20, 21, levels 10-11 give 22, the rest
+  18 (Pool kept a stale percentile); it takes only when it beats the target's own Strength, else "is unaffected".
+  Ours: the levels and the test.
+- *Strength* (StrengthHandler / SpellStrength): paladins and rangers turn points over 18 into percentile too (10 a
+  point, cap 100); it takes only when it beats the current Strength; earlier levels count for the die. Giant Strength
+  gets its own effect 146 (the same 21, 1d4 x 10 + 40). Friends keeps its 2d4 in the effect and works Charisma out
+  again (Pool added it, cap 25). Ours: change; stacking with Strength.
+- *Mirror Image* (MirrorImageHandler / SpellMirrorImage): 1d4 images in the strength byte's high half, the caster
+  level in the low half (so Dispel reads a real level). Ours: the image count moves.
+- *Lightning Bolt* (LightningBoltHandler, LightningPath / SpellLightningBolt, LightningAttackAt): the bolt runs 7
+  squares past the aim (Pool 8; checked in the rebuild); it skips the figure it has just hit; walls bounce it only on
+  3D maps; each step costs its own distance (Pool took off the running total, so bolts stopped short). Javelin and the
+  bounce surcharge as Pool. Ours: `_bolt`'s reach and budget per game.
+- *Dispel Magic* (DispelMagicHandler / SpellDispelMagic): after the effects (the same chance, the same slip of always
+  testing target 1) it tries each Stinking Cloud or Cloudkill in the 3x3 round the aim against its caster's magic-user
+  level: a success ends it, a failure marks it untried again (three of Cloudkill's nine squares can't be matched: a
+  slip). Ours: new.
+- *Remove Curse* (RemoveCurseSpell / SpellRemoveCurse; also spell 89): with no Bestow Curse it unreadies the first
+  cursed item instead of clearing the curse; when that item carries an effect (its third spell byte over 0x7F) the
+  effect goes and the six abilities are worked out again ("has an item un-cursed"). Ours: change (camp and temple).
+- *Stinking Cloud* (SpellStinkingCloud): a figure in several of its four squares is caught once. *Haste / Slow*: no
+  longer reruns the targets' movement and attack rate at once. *Hold* (SpellHold): also Hold Monster (94); large and
+  non-person targets get no free save against 94. Ours: check each.
+- *New cleric and druid spells*: Cure / Cause Serious 2d8 + 1 (58 / 66); Cure / Cause Critical 3d8 + 3 (71 / 72);
+  Flame Strike 6d8 fire (74); Neutralize Poison (67: poison and both Slow Poisons go, 0 HP becomes 1); Raise Dead (75:
+  dead or animated, not an elf, Constitution over 0; loses 1 Constitution, up at 1 HP); Slay Living (76: save or die,
+  2d8 + 1 on a save); Sticks to Snakes (70: targets under level 6); Dispel Evil (73, effect 4 on the caster); Entangle
+  (78: not on 3D maps; its duration read past the table's end, a slip). Ours: all new.
+- *New magic-user spells*: Charm Monsters (81) and Faerie Fire (79: the last target in the list always saves, a slip);
+  Confusion (82, up to 2d8 targets); Dimension Door (83: breaks a grabber's hold first); Fear (84: a cone 3 x 6, those
+  failing flee); Fire Shield (85, hot or cold); Fumble (86: a failed save fumbles, a made one slows); Ice Storm (87,
+  3d10 cold); Minor Globe (88); Invisibility to Animals (80); spell 77; Cloudkill (91, 3x3); Cone of Cold (92: 2 rays,
+  reach (level + 1) div 2, level d4 + level); Feeblemind (93: the save shifted by class, cleric -1, magic-user +4,
+  others +2). Ours: all new.
+- *Ids reused*: Keoghtom's Ointment (58) and the Manual of Bodily Health (67) give their numbers to the new spells;
+  ids 95-100 are new item and monster powers (immunities, a 6d6 cone at full damage only to creature type 18, a 2d4 +
+  2 self-heal, Bestow Curse as 100). Ours: the tables per game.
+- *Monster powers here* (DragonBreathHandler / the breath, gaze and spit routines): the lightning breath (88) as Pool;
+  new fire cone 3 x 9 and acid cone 1 x 6 (three a fight, the monster's HP in damage, half on a breath save; the acid
+  only when every target is a foe); spit acid (30%, within 6); a close fire breath (50%, 7 damage); thrown lightning
+  (the first 4 rounds, 16d6, 10 squares); a petrifying gaze (an item with name id 118 turns it back) and a paralysing
+  gaze (60 turns). Ours: new.
+- As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
+  Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
+  Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
+  Restoration, potions, wands, dust, range, duration, the spell's resolution and the camp's target menu.
+- *Worth a DOSBox look first:* Magic Missile at level 1; Lightning Bolt's length and a wall's bounce; Remove Curse
+  unreadying the item; Enlarge at level 7+; a Spell Failure miscast (the spell kept?); Faerie Fire's last target.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
@@ -238,7 +305,7 @@ identifiers aren't carried into this repo; a line under "Read" names the routine
 comments do.
 
 - **effhndlr** (126 in Pool, 131 in Curse): 0 alike in text, 45 changed, 86 new, 81 gone.
-- **magic** (73 in Pool, 116 in Curse): 0 alike in text, 18 changed, 98 new, 55 gone.
+- **magic** (73 in Pool, 116 in Curse; **read**, main chat 169): 0 alike in text, 18 changed, 98 new, 55 gone.
 - **eclvm** (55 in Pool, 59 in Curse; **read**, main chat 168): 3 alike in text, 42 changed, 14 new, 10 gone.
 - **charhlp** (51 in Pool, 52 in Curse; **read**, main chat 168): 0 alike in text, 41 changed, 11 new, 10 gone.
 - **cbtacts** (38 in Pool, 44 in Curse; **read**, main chat 168): 0 alike in text, 21 changed, 23 new, 17 gone.
