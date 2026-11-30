@@ -139,6 +139,98 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: MAGIC's menu, DROP, SPEED, ORDER (SELECT EXIT / PLACE EXIT) and its moves, the spell-activity tests and
   resets, and gametime's memorize and scribe ends.
 
+**charhlp** (main chat 168; a reading agent's lines, from the rebuilds; not yet seen in DOSBox)
+- *Working a record out* (RecalcStats): slots, coins in the load, the AC parts, the ring-or-magic-armour rule, rear AC 2
+  worse, THAC0 and damage as Pool. Pool's Bag of Holding (up to 5000 coins off the load with a readied item of name
+  part 186) never fires in Curse (its flag is never set); the sweep level (+0x6B) adds the old fighter level when the
+  earlier class counts again (a human above its old level), still for a race only, else 1. AC is two bytes, front then
+  rear. Ours: never had the bag; `combat.gd`'s sweep adds the old fighter level for Curse.
+- *Caster level* (GetCasterLevel): Curse returns 6 for a caster with no cleric or magic-user level and paladin below 9,
+  ranger below 8; then the cleric list the higher of cleric level and paladin less 8; the druid list (new) ranger less 7
+  (not below 0); the magic-user list the higher of magic-user level and ranger less 8; the special list 12; each adds the
+  old level when the earlier class counts; from an item 6 but the special list. Ours: `caster_level()` has the 6 rule and
+  paladin less 8; add the druid list, the ranger branch and the old levels.
+- *Forgetting a cast spell* (RemoveSpell): any creature, 84 slots (Pool 21). Ours: the 21 per game.
+- *The place line* (PrintMiscInfo / PrintPositionAndTime): no wilderness offsets (Pool adds 13 / 26 on its wilderness
+  maps); nothing on the overland map. Ours: per game.
+- *The screen's layout* (DisplayNoncombatInterface): one 3D-view state; a new overland state draws the map only (no party
+  list, no place line); the shop and temple show the village picture when it is loaded, else the portrait, and now draw
+  the party list and place line; Pool's wilderness screen is gone. The party list (DisplayParty) likewise not on the
+  overland map. Ours: an overland layout and the village picture.
+- *Picking a member* (SelectChar): E or Escape clears the pick only when EXIT is offered (Pool either way). Ours: check
+  the pick menus for Curse.
+- *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as
+  177 (which word 135 is in Curse: not sure). Ours: the plural rule per game.
+- *The fight's panel and the message window* (CombatPrintCreatureInfo, PrintNameString / PrintCreatureMessage): the
+  panel redraws on a flag; outside fights no border is drawn before a message (rows 17 or 18 to 22 cleared). Display.
+- *Distance* (CalcDistance): the same rule (the target list's save covers 72 entries in Curse: not sure it matters).
+- *Hillsfar items* (Curse's MakeItem): the save loader makes Hillsfar holdings into items (a chime, wand and ring with
+  charges x 200 or 350, healing potions). Ours: only with a Hillsfar import.
+- As Pool: the weapon and armour adjustments (the elf +1, 150 / 399 and +3 for magic armour, the load steps 512 / 768 /
+  1024 over the allowance to 9 / 6 / 3), the strength and dexterity tables, the level caps (still the fighter caps and the
+  half-elf cleric's 5), the item and effect helpers (over 9 points past 0 kills), the fight helpers, the display helpers,
+  bandaging (moved here). Saves and thief skills aren't worked out here in either game; the dual-class test is in
+  classcal.
+- *Worth a DOSBox look first:* a dual-class human's sweeps below and above the old level; a ranger 8+ casting druid and
+  magic-user spells; an item named "of Holding"; the overland screen.
+
+**cbtacts** (main chat 168; a reading agent's lines, spot-checked: the backstab test and AC)
+- *Backstab* (IsBackstab): no armour test (any armour); weapon type 97 joins 7, 8, 35-37 (or none); earlier thief levels
+  count while that class is active; **the target must be small** (icon size 1 or less); flanked more than once and
+  facing away as Pool (checked in the rebuild). Ours: `_can_backstab` per game.
+- *Backstab's AC and damage* (DoAttack / RollAttacks, CalcWeaponDamage): the rear AC less 4 (Pool less 2; checked);
+  the multiplier (thief level with earlier levels, less 1) div 4 plus 2. Ours: rear AC + 4 and the earlier levels.
+- *The blows* (RollAttacks): an attacker that goes down during its own blows stops at once; the last type-100 missile
+  ends the remaining attacks. Ours: both stops for Curse.
+- *Facing after a blow* (CombatAttack / MakeAttack): the defender turns only while its blow count is under 2 (Pool 3: the
+  known second-striker backstab); each blow resets the 15-round stall clock; type 101 flies like the sling (47).
+- *Direction between figures* (DirTowardTarget): a true eight-way compass (straight within 22.5 degrees of an axis,
+  else diagonal) where Pool takes the first of eight overlapping wedges: a knight's-move target is north in Pool,
+  north-east in Curse. Facing, from-behind, backstab and steps change. Ours: a Curse direction function; the
+  opportunity-attack cone keeps the old test.
+- *Moving* (CombatMoveCreature): a step costs the terrain's cost x 2 (x 3 diagonally); terrain costs 1 floor, 2 scrub,
+  rocks, river bank and the dungeon decoration, 4 water and one ford tile; a step dearer than what is left still moves
+  and leaves 0 (not sure). Ours: `step()` per game.
+- *Free attacks on leaving* (AttacksOfOpportunity): the same rule; the effects 74 and 75 it skips are Spell Failure and
+  Dragon Slayer in Curse (Pool's bite-hold and blood-drain), so a hugger or engulfer does take its free attack (likely
+  the original's slip). Ours: follow Curse.
+- *The computer's spell aim* (PickSpellTarget / SelectSpellTarget): one pick (Pool up to 20) and no test that the area
+  catches its own side; the held-already test stays; Dimension Door (83) aims at squares only. Ours: a Curse branch.
+- *Target lists* (SelectCombatTargets): a new area code 5 picked one by one against a budget: Faerie Fire (79) the
+  caster's level by icon size (1: 1, 2-3: 2, 4: 4); any other code-5 spell 2d4 by level (0-1: 1, 2: 2, 3: 4, more: 8);
+  in the multi-pick codes a failed pick ends the picking. Ours: a new aim mode.
+- *Turn undead* (CombatTurnUndead): the same table and dice; the column for levels 9+ counts earlier cleric levels
+  (1-8 the current level). Ours: the dual-class levels.
+- *Monsters' holds* (RearClawRake, BiteAndHold / AttackEngulf, AttackClawRake, AttackHug, BiteAndHold): Pool's rake
+  (two 2d4 when both claws hit) gone; engulf: both first blows hitting an able target makes it engulfed (effect 13,
+  2d4), two 2d8 blows from behind each turn; hug: a roll of 18+ holds, one 2d8 from behind each turn (Pool's grip 3d4);
+  either ends when a side drops. Ours: Curse's powers.
+- *Beholder's eyes* (Curse's AttackEyeRays): up to 4 a turn at the target in line, each once: range 2 disintegrate (save
+  3), 3 stone (save 1), 4 death (save 0), 5 2d8+1, beyond: Fear, Slow, Sleep. Ours: a new power.
+- *The aim menu* (CombatAimMenu, ManualAimCursor): the arrows go straight into the cursor; square-only spells hide
+  TARGET. Missiles: 100 flies like arrows, 98 and 101 as the sling's stone.
+- As Pool: the target, round start, movement, attack rate, sweep (the same rule), FLEE's attempt, range penalty,
+  guarding, cure and turn targets, casting in a fight, the attack-ally check, the aim list.
+
+**combatst** (main chat 168; the arena and the setup only: rounds, morale and the end are elsewhere)
+- *The fight's setup* (CombatStart): **no morale cap at 100** (Pool's clamp, checked: ours added it in chat 167 for
+  Pool); the cloudkill list reset; each figure's condition-22 effects fire after condition 8; the stall counter starts.
+  Ours: the cap Pool's only.
+- *The wilderness arena* (TerrainClassOf, BuildWildernessArena): the terrain class from a 21-entry table by the
+  overland place (a script cell). River (PlaceRiver, PlotFord): the same 35% / 75% and start column; bank and water rolled
+  each row; a ford on 1 in 20 rows (two cells); no forced ford. Trees (PlaceTrees): none for class bit 0x80; density 10%,
+  bit 2 -5, 4 -2, 0x40 +5, 8 +10; a second roll picks one- or two-cell trees. Scatter (ScatterFeatures): a weight from 50
+  by class bits (0x10 +10, 0x20 +30, 0x40 +20, 4 -10, 2 -20, 0x80 -50) whose band picks five d100 chances for five
+  feature groups. Ours: `battlefield.gd`'s wilderness per game.
+- *The dungeon arena* (Pool's SprinkleRareFeatures gone; Curse's DecorateCell): in an enclosed cell whose event has bit
+  0x40, six middle floor spots become terrain 26 on 1 in 2, each spot beside one 27 on 9 in 10 (both cost 2); one corner
+  tile 7 where Pool has 3. Ours: the dungeon build per game.
+- As Pool: the dungeon arena otherwise, the walls, the tile set (6 random tiles, not 5), placement (`placement.gd` as
+  Pool).
+- *Worth a DOSBox look first:* a short-of-movement step into a cost-2 or -4 square; a thief in chain mail backstabbing
+  an orc and not a troll; a monster's fireball beside its own side; a knight's-move facing; items 97, 98, 100, 101's
+  names; a hugger beside a fleeing member.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
@@ -148,13 +240,13 @@ comments do.
 - **effhndlr** (126 in Pool, 131 in Curse): 0 alike in text, 45 changed, 86 new, 81 gone.
 - **magic** (73 in Pool, 116 in Curse): 0 alike in text, 18 changed, 98 new, 55 gone.
 - **eclvm** (55 in Pool, 59 in Curse; **read**, main chat 168): 3 alike in text, 42 changed, 14 new, 10 gone.
-- **charhlp** (51 in Pool, 52 in Curse): 0 alike in text, 41 changed, 11 new, 10 gone.
-- **cbtacts** (38 in Pool, 44 in Curse): 0 alike in text, 21 changed, 23 new, 17 gone.
+- **charhlp** (51 in Pool, 52 in Curse; **read**, main chat 168): 0 alike in text, 41 changed, 11 new, 10 gone.
+- **cbtacts** (38 in Pool, 44 in Curse; **read**, main chat 168): 0 alike in text, 21 changed, 23 new, 17 gone.
 - **camp** (22 in Pool, 30 in Curse; **read**, main chat 168): 0 alike in text, 20 changed, 10 new, 2 gone.
 - **eclmenu** (32 in Pool, 33 in Curse): 2 alike in text, 29 changed, 2 new, 1 gone.
 - **fxengine** (23 in Pool, 29 in Curse): 1 alike in text, 21 changed, 7 new, 1 gone.
 - **viewchar** (20 in Pool, 27 in Curse): 0 alike in text, 20 changed, 7 new, 0 gone.
-- **combatst** (22 in Pool, 24 in Curse): 1 alike in text, 18 changed, 5 new, 3 gone.
+- **combatst** (22 in Pool, 24 in Curse; **read**, main chat 168): 1 alike in text, 18 changed, 5 new, 3 gone.
 - **blit** (19 in Pool, 30 in Curse): 5 alike in text, 14 changed, 11 new, 0 gone.
 - **cbtmap** (22 in Pool, 23 in Curse): 1 alike in text, 21 changed, 1 new, 0 gone.
 - **money** (21 in Pool, 22 in Curse): 0 alike in text, 21 changed, 1 new, 0 gone.
