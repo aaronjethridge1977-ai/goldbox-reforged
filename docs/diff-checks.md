@@ -172,6 +172,40 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 168: the input sweep (which menu words the 607 checks press); 620-622 (fight turns by hand, the locked door's PICK and KNOCK)
+
+- **The input sweep** (a scratch, `/tmp/wt168`: before each key a replay sends, ours prints `INKEY <key> | <place,
+  screen, block> | <every visible screen's menu words by row, the lit one> ; VM <the script menu's words, the lit one>`;
+  the full set run three times as the capture grew, 1066-1103 s, 607/607 each; lab `data/c168/insw/`: `out/<n>.keys`,
+  `tally.py` -> `tally.txt` (each menu as shown, how many checks showed it, each word pressed in how many: its hot
+  letter, or Enter on the lit word), `never.txt` (words never pressed anywhere), `merge.py`). 211 menus as shown. **What
+  no check pressed:** (1) **a fight turn by hand**: the 607 play fights by QUICK (the `quickall` lab key) or by AIM
+  alone (576-579); CAST, TURN, USE and a hand MOVE were never pressed; (2) **the locked door's PICK and KNOCK** (shown in
+  9 checks: BASH or EXIT taken); (3) script menus' other branches (the parley moods HAUGHTY, SLY, MEEK, ABUSIVE; most
+  one-off story choices: content, read by the VM's opcodes the checks already run); (4) QoL and display only (the save
+  list's NAME, the icon's colours, the load letters other than G). The walking screen's six words, the camp's, the
+  shop's, the temple's and the treasure's are all pressed somewhere. The sweep's capture misses Enter on a list's lit
+  row (the rows aren't one menu), so a list's words count only by their letters.
+- **620 (main path, input and game state):** the 4:2 ghouls and the wight (chat 147's `sthr2G`, tpseed aeba0d61),
+  ELWEN TURN, LIRA CAST (the list opens on the last spell lit: STINKING CLOUD) NEXT x4 to a GHOUL, TARGET, DORN QUICK,
+  CEDRIC TURN, the rest QUICK. The original (`data/c168/turn/ofturn.sh`, twice: the same turns) and ours: **MATCH**;
+  the same keys with QUICK for the TURNs and the cast break it (no save: the turns part). **Seen on the way (known, a
+  QoL):** the original's lists (the spell list here) ignore Up / Down (MenuVertical takes Home / End and PgUp / PgDn
+  only: Talonius' v1.3 MenuCore, and DOSBox: Down then C cast the last spell); ours takes the arrows (Jeremy's P33/P45,
+  chat 97's note): the check uses C straight away.
+- **621 (main path, game state):** check 24's start (5:3's gate, tpseed 11111111): FORCE THE GATE OPEN, then PICK (every
+  member rolls d100 against open locks: fails), Up (the boulders again, PRESS), Enter, KNOCK (ELWEN's memorized KNOCK
+  spent, the gate opens, the party steps to 11,8): **MATCH** (`data/c168/door/odoor.sh`). Breaks: EXIT for KNOCK
+  (place, the spell kept) and no PICK (the boulders' dice shift): both caught. **Read:** a wizard-locked door (type 3) offers KNOCK to any party with a magic-user; K without
+  KNOCK memorized ends the menu with the hit sound (PartyCastsKnock false), and PICK there opens nothing: ours' door
+  menu does the same (main.gd `_locked_door`, `_door_choice`).
+- **622 (main path, input and game state):** the same fight: ARN, BRAM and CEDRIC MOVE north by hand at their first
+  menus (BRAM steps into an empty square, Enter ends the move, then QUICK; CEDRIC's step attacks the GHOUL; ARN moves,
+  Enter), the rest QUICK (`data/c168/turn/ofmove.sh`, twice the same): **MATCH**; CEDRIC QUICK in place of his step
+  breaks it (LIRA's HP).
+- **Open (coverage):** USE by hand in a fight: ELWEN's scrolls can't be readied (hands full) and USE on an unreadied
+  item does nothing in the original; a start with a wand or a free hand is needed. The set is 610.
+
 ## Chat 167: the record sweep (every byte of the 285-byte record, all 607); the morale clamp; Curse's figure table
 
 - **The record sweep** (a scratch, `/tmp/wt167`: statediff printing `REC <name> <offset>` for every byte of each member's
