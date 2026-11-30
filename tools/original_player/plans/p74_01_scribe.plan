@@ -1,0 +1,81 @@
+# Player 74, 1: the M6 scrolls read and SCRIBEd after all (the save's spell book, byte 0x33+17: NESSA and FAELAR
+# know READ MAGIC; p73h1's prepare memorized the plan's Sleep pick, not READ MAGIC). Player 69's recipe (p69_08):
+# FAELAR's scroll to NESSA, a Sleep cast in camp for the slot, READ MAGIC memorized and cast, then NESSA SCRIBEs
+# Burning Hands, Detect Invisibility, Reduce (Mirror Image she knows; Blink and Fireball, level 3, stay: the Fireball
+# kept for the trolls). From p2start/p73h3_m6final (3:0 4,12, the inn).
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+picks NESSA READ MAGIC, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP, STINKING CLOUD
+trade FAELAR MAGIC USER SCROLL|NESSA
+campcast NESSA SLEEP
+prepare
+campcast NESSA READ MAGIC
+scribe NESSA BURNING HANDS, DETECT INVISIBILITY, REDUCE
+# (p74a1: `picks` is read when the plan loads, not as a step: a later `picks NESSA` line overrode the READ MAGIC one,
+# as in p73h1; her Sleeps come back with M7's plan)
+checkpoint scribed

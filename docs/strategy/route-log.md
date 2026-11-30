@@ -6,6 +6,32 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 08:06 · M6: Cadorna's Textile House (4:2), City Hall · **PASS** (Player 74)
+
+Save `p74b2/m6final` (3:0 4,12, the inn; `p2start/p74b2_m6final`); `marker.py M6 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record`. Runs p74a1-p74b2, ~10 minutes of town work on Player 73's p73h3 (the 21:35 check-in). **The Lead's 21:39
+rulings applied:** Grishnak's row is flag 0x4A74 = 2 (the save: 2); the grade waives movement from body armour and
+readied gear (ALWYN 699 against 350, TOMAS 664 against 200: plate, shield, weapon; junk still flags). **The scrolls
+weren't written off after all:** both magic-users know READ MAGIC (the spell book, record byte 0x33 + 17; p73h1 failed
+because a plan's `picks` lines are read when it loads, so its later Sleep pick overrode READ MAGIC: a tool fault).
+p74a2: NESSA cast READ MAGIC in camp and SCRIBEd Burning Hands, Detect Invisibility, Reduce; p74c1: FAELAR SCRIBEd
+Mirror Image. Left on the scrolls: Fireball (NESSA's, kept for the trolls) and Blink (FAELAR's): level 3, for MU5. XP
+unchanged (no training due). No fights, no losses.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 15078 | 45/45 | 1 | 13 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1, Potion Extra Healing +1, Ring | Broad Sword +1, Shield +1, Banded Mail +1, Manual of Bodily Health +12 | - |
+| DURGIN | dwarf fighter/thief | F3/T4 | 6761 | 25/25 | 2 | 14 | 18/00 13 18 13 15 15 | Broad Sword +1, Bracers AC 4 +6, Potion Extra Healing +1, Gauntlets of Ogre Power +2, Plate Mail, Shield | Broad Sword +1, Bracers AC 4 +6, Gauntlets of Ogre Power +2 | - |
+| ALWYN | human cleric | C5 | 15452 | 32/32 | 0 | 18 | 16 15 16 14 15 14 | Mace, Shield, Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail | Cloak of Displacement +2 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER |
+| TOMAS | human cleric | C5 | 15680 | 32/32 | 2 | 17 | 15 13 16 14 15 15 | Shield, Flail +1, Plate Mail | Flail +1 | BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER |
+| FAELAR | elf fighter/magic-user | F3/MU3 | 7005 | 16/16 | 3 | 16 | 18/27 15 13 13 15 17 | Broad Sword +1, 20 Arrows +1, Plate Mail | Broad Sword +1, Short Bow +1, 20 Arrows +1, 20 Arrows +1 | SLEEP, SLEEP, STINKING CLOUD |
+| NESSA | human magic-user | MU4 | 15580 | 18/18 | 5 | 19 | 15 16 18 14 16 13 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD |
+
+Coins: copper 0, silver 0, electrum 0, gold 2, platinum 1780; gems 0, jewellery 0.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion Extra Healing; GARRET: Potion of Giant Strength; DURGIN: Potion Extra Healing; ALWYN: Potion Extra Healing; TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; FAELAR: Magic User Scroll With 2 Spells (BLINK); NESSA: Magic User Scroll With 1 Spell (FIREBALL).
+Movement: GARRET 12, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 12.
+PARTY STRENGTH: 39 (the original's figure, GAME.OVR 0x200C).
+
 ## 2026-11-29 21:35 · M6: Cadorna's Textile House (4:2), City Hall · **FAIL: 3 rows wait on the Lead** (Player 73)
 
 Save `p73h3/m6final` (3:0 4,12, the inn; `p2start/p73h3_m6final`); `marker.py M6 --front=GARRET,DURGIN,ALWYN,TOMAS

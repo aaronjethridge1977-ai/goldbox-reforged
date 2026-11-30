@@ -41,7 +41,7 @@ CLASSES = ["CLERIC", "DRUID", "FIGHTER", "PALADIN", "RANGER", "MAGIC-USER", "THI
 DIE = {"CLERIC": 4.5, "DRUID": 4.5, "FIGHTER": 5.5, "PALADIN": 5.5, "RANGER": 4.5, "MAGIC-USER": 2.5, "THIEF": 3.5,
        "MONK": 2.5}
 FIGHTERS = ("FIGHTER", "PALADIN", "RANGER")
-SC, KNOCK, SLEEP, HOLD = 34, 31, 21, 23
+SC, KNOCK, SLEEP, HOLD, READ = 34, 31, 21, 23, 18
 # the 1st-edition persons (Hold Person's list) among Pool's foes; anything else named in --room counts as not a person
 PERSONS = ("HUMAN", "DWARF", "ELF", "GNOME", "HALFLING", "HALF-ELF", "HALF-ORC", "ORC", "HOBGOBLIN", "GOBLIN",
            "KOBOLD", "BUGBEAR", "LIZARD", "SAHUAGIN", "BANDIT", "THIEF", "FIGHTER", "CLERIC", "MAGE", "MAGIC-USER",
@@ -147,7 +147,16 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
             put(m["move"] >= 9, "MOVE %s %d (%s)%s" % (m["name"], m["move"], why, "" if m["move"] >= 9 else
                                                         ": pool the coins, leave spares in town"))
         else:
-            put(m["move"] >= 9 or over <= 0, "MOVE %s %d (%s)" % (m["name"], m["move"], why))
+            # Player 74 (the Lead 2026-11-29 21:39, Jeremy 21:14): a movement flag that comes from readied body armour
+            # is waived (low AC first); junk weight still flags
+            # (p74b1: TOMAS, STR 15, allowance 200: his shield and flail alone pass it, so the readied gear counts)
+            armour = sum(it["weight"] for it in m["items"] if it["ready"] and ledger._slot(it["type"]) == 2)
+            gear = sum(it["weight"] for it in m["items"] if it["ready"])
+            if m["move"] < 9 and over > 0 and armour and over - gear <= 0:
+                lines.append("note MOVE %s %d (%s): from body armour and readied gear (%d), waived" % (
+                    m["name"], m["move"], why, gear))
+            else:
+                put(m["move"] >= 9 or over <= 0, "MOVE %s %d (%s)" % (m["name"], m["move"], why))
     # gear
     for m in ms:
         fighter = any(c in m["levels"] for c in FIGHTERS)
@@ -209,6 +218,19 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
             # a level-2 slot (NESSA at MU3) and SCRIBEd then; until one has, it isn't a flag
             lines.append("note SPELLS magic-user scroll with %s (%s): kept for SCRIBE at the first level-2 slot" % (
                 who, ", ".join(ledger.spell_name(i) for i in ids)))
+            continue
+        if not any(READ in m["known"] for m in ms if m["mu_slots"][0]):
+            # Player 74 (the Lead 2026-11-29 21:39): with no magic-user knowing READ MAGIC the scrolls are written off
+            # until one learns it at the next magic-user training
+            lines.append("note SPELLS magic-user scroll with %s (%s): waits for READ MAGIC (next magic-user training)"
+                         % (who, ", ".join(ledger.spell_name(i) for i in ids)))
+            continue
+        # Player 74 (p74b1): only a spell some magic-user can SCRIBE now flags: unknown to him and of a level he has
+        # slots for (Fireball and Blink wait for MU5; a known Mirror Image stays on the scroll)
+        lvl = lambda i: 1 if 9 <= i <= 22 else 2 if 29 <= i <= 35 else 3 if 45 <= i <= 55 else 0
+        if not any(lvl(i) and m["mu_slots"][lvl(i) - 1] and i not in m["known"] for i in ids for m in ms):
+            lines.append("note SPELLS magic-user scroll with %s (%s): nothing to SCRIBE yet (known, or above every "
+                         "magic-user's levels)" % (who, ", ".join(ledger.spell_name(i) for i in ids)))
             continue
         put(False,"SPELLS magic-user scroll with %s (%s): READ MAGIC and SCRIBE it" % (
             who, ", ".join(ledger.spell_name(i) for i in ids)))
