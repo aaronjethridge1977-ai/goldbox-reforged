@@ -645,7 +645,7 @@ Not yet checked in DOSBox unless it says so.
   items in Pool), level and XP kept. VIEW shows the dwarf fighter's STR 17, but the record saved (SAVE B from the
   party menu; again from the camp after loading B) holds his permanent Strength 99 with the current 17, and the 18/90
   member's permanent 90 with the current 18: the import's slip is real, hidden until Strength is worked out again (the
-  Player's Enlarge test, curse.md 2a). Loading the new save starts the game in the small room.
+  Player's Enlarge test, curse.md 2a): docs/original-bugs.md C2 (the Lead, 12:39: fixed by default). Loading the new save starts the game in the small room.
 
 **cbtmap** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the cloud flags, the hidden actor)
 - *What a step or a footprint finds* (ProbeDirection): Pool reports a stinking-cloud cell as the terrain found, and a
@@ -774,7 +774,7 @@ Not yet checked in DOSBox unless it says so.
 - **Seen in DOSBox twice (main chat 170):** at Tilverton's General Store (scale 16) the list shows SILVER MIRROR 25
   and 1 FLASK OF OIL 20; MATHEW (500 gold, 77 platinum: 885) bought the mirror and was left 174 platinum (870), then
   the oil and 171 platinum (855): **15 charged each time, whatever the list says** (the buy routine's unset price; the
-  change all in platinum). An original's slip (to the Lead on the board).
+  change all in platinum). An original's slip: docs/original-bugs.md C1 (the Lead, 12:39: fixed by default).
 - *Worth a DOSBox look first:* the same at the Weaponers of Cormyr (scale 16) and at a scale-64 shop (x 4).
 
 **textrend** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the typing delay, the pause)
