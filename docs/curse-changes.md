@@ -178,6 +178,13 @@ Not yet checked in DOSBox unless it says so.
   and the total heals the party in order to each maximum, the clock put back; interrupted: nobody healed, not even by
   the first rolls. Ours (Pool's QoL FIX): first-level slots and Cure Light only, skips members not okay, shows the rest
   display: Curse's rules to follow.
+- **FIX seen in DOSBox five times (main chat 173, Tilverton 6,14, the tavern party: SHARA cleric 5, five first-level
+  slots, no cures memorized; HP lowered in memory, lab `data/c173/rs/hp.py`):** no menu, no rest-time line, no text:
+  the camp menu comes straight back with the clock moved on (the "put back" above is the rest-time setting, not the
+  clock). MATHEW 15/49 and MARK 20/51 (65 short): 5:15 (240 + 5 x 15), MATHEW +23, MARK nothing (one 5d8 budget,
+  in party order); again (42 short): 5:15, MATHEW +11 to full, MARK +20. With fewer short the rest shrinks: **11 short
+  1:45, 5 short 0:40, 10 short 1:20** (315 divided by 3, 8, 4; the 5-minute steps round up), so the budget's start
+  behaves as 40-43 here, not 27: the unset start is real; ours takes the budget from these (a second party to pin it).
 - *REST* (CampRestMenu / RestForSpellPrep, gametime's rest): the time as Pool (4 or 6 hours plus 15 minutes a spell
   level); the menu "REST DAYS HOURS MINS ADD SUBTRACT EXIT" (D, A, S) for Pool's "REST DAYS HOURS MINS INC DEC EXIT"
   (Y, I, D) with single spaces; the interruption "YOUR REPOSE IS SUDDENLY INTERRUPTED!" (Pool: "THE PARTY IS RUDELY
@@ -638,13 +645,23 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: 5-minute steps, 1 HP to all every 288 steps ("The Whole Party Is Healed" even when none healed), the
   clock's limits (the year's carry ages the party at every later call: the original's slip), months folded into days
   (cap 99), effects timing out (10 minutes a pass at most), scribing.
-- *Worth a DOSBox look first:* a rest resumed after the study hours ran out; the rest menu's D; FIX's rest with
-  nothing on screen.
+- *Worth a DOSBox look first:* none left here (the resumed rest, the rest menu's D and FIX's rest seen: below and
+  under camp).
 - **Seen in DOSBox twice (main chat 172, Tilverton, slot B from `data/c172/fs/s2`): the rest menu.** REST TIME shows
   days:hours:minutes (00:00:00 with nothing to study; 00:04:15 with one level-1 spell queued); the menu starts on
   minutes (A adds 5: 00:00:05, 00:00:10); **D picks days** (A then adds 01:00:00), H hours (+1), M minutes again; S
   takes one step off the picked field. Also seen: in Tilverton a rest is cut short within minutes (once by a fight with
   no question first, once by "ROYAL GUARDS TELL YOU TO MOVE ALONG."): the resumed-rest look needs a quieter place.
+- **Seen in DOSBox twice (main chat 173): a rest resumed after the study hours ran out starts them again.** Tilverton's
+  on-rest script (ECL2 block 1) turns interruptions off at x 5+ and y 13+ (ECL C04B / C04C), so the party camped at
+  6,14 (lab `data/c173/rs/`: `rec.py <name>` reads a record's spell slots and study hours from memory). LEDERA
+  queued three ENLARGEs: REST offered 00:04:45 (+0x72 = 4); cut to 4:20, one memorized (4:15), two pending, study
+  hours 0; **REST again offered 00:04:30 and set the study hours to 4 again**; cut to 4:20, the second memorized;
+  REST offered 00:04:15; the third came at its end. So stopping a rest once the study hours are done costs them again
+  (as rebuilt: REST works the hours out afresh from the queue). Also seen: **making camp clears every queued spell**
+  (three poked into a save's record were gone once in camp; the rebuild clears the queue on making and on leaving
+  camp), and the queue sorts to the slots' end (+0x6F..0x71). The
+  rests ran in a blink: "has memorized" never stayed on screen at ~70 ms polls.
 
 **combatai** (main chat 169; a reading agent's lines, spot-checked: the bandage, the spell slots)
 - *QUICK members bandage* (AiMoveAttack): a computer-run member of the party's side bandages the first dying member
