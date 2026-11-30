@@ -1316,6 +1316,42 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 77 (2026-11-30): M10 re-recorded; the gear review (`gear.py`); M11, Valhingen Graveyard, begun
+
+Lab `p77/` (`reload.txt`, `m10_checkin.txt`, `gear_*.txt`, `ecl4_10.txt` (ECL4 block 10 listed), `mktrip.py`). Every
+run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`.
+
+- **`marker.py`** reads a level floor ("Floor: NESSA at MU5; a multi-class magic-user at half"): the class's XP for the
+  level (Pool's magic-user table), for that class's members only, multi-class at half (the Lead 12:51). M10 PASS again.
+- **`gear.py <save> [--front=..] [--foes=M11|<mon>:<NAME>,..] [--shop] [--keep=NAME:WORDS,..] [--plan=<plan>]`**, the
+  gear review (Jeremy 11:59, the guide's five changes 12:05, the Lead's notes 12:06): expected damage a round from the
+  record (base THAC0 0x2D, STR (the Gauntlets' 18/00 while readied; the wearer's own STR from the lineage's first save
+  without them), DEX for missiles, the plus, an elf's +1 with swords and bows), ITEMS' dice (bytes 9-11 against
+  man-sized, 2-4 against large), attacks (0xA1; a bow's ITEMS byte 5), against the next marker's foes from the game's
+  MON<n>CHA.DAX (AC, THAC0, damage, size); "+n vs Undead" counts against undead; skeletons take half from edged weapons
+  (ITEMS byte 7 not 128); wights, wraiths, spectres and vampires nothing from a weapon without a plus (*book*). AC as
+  party_member.gd works it (checked: the sheet's AC matched for all six before and after). Value = damage dealt less
+  damage taken (back line at a third); moves best first (a swap counted for both), 0.25 a round the least worth a
+  trade, restarts from the six best first moves (one greedy pass gave different kits with and without the shop list).
+  Bows apart (opening rounds). `--plan` flags a `sellitems` line selling an item someone would ready or the best spare
+  of its kind; grade.py prints its flags (keep DURGIN's plate and Shield +1: Jeremy's rule). Pool's shops sell no
+  magic: the Flail +1 can't be bought back.
+- **Gear review 1** (p77a1, `p77_01_gear.plan`; route-log 13:04): GARRET the two-hander +3 vs undead, TOMAS Shield +2
+  and the Gauntlets, FAELAR Short Sword +2; DURGIN's platinum to TOMAS (DURGIN's STR 14 without the Gauntlets).
+- **ALWYN C6** (p77g1, `p77_04_train.plan`; `seq:trainC6:@ALWYN,t,y,b`, his own 200 pp): 41 HP.
+- **The graveyard's events** (ECL4 block 10; `evmap.py 4 10`): 2 (west plots) and 6 (south) random skeletons and
+  zombies; 3 (6,4) claws, once; 4 (5,6) the skeleton army, once; 5 (7,6-8) the giant skeleton and the marble chest
+  (0x4A49); 7 (10,15) zombies; 8 (9,15) the juju zombie and the objects (0x4A88); 9 (around the tower, 8-15,5-8)
+  ghouls; 10 (15,6) the tower door, 11 (15,7) wights, 12 (15,8) the wraith and the paladin's body (0x4A89); 13-15
+  (1,12 / 1,13 / 0,15) the west tower's skeletons, fumes and the first summoner (0x4A3C); 16 (5,9) zombies; 18 (4,10)
+  the second summoner; 19 (9,11) mummies; 20 (9,5) wights; 21 (9,6) a trap; 22 (9,7) the third summoner; 23 (9,1) the
+  spectres; 24 (8,2) the knight's tomb (0x4AF8); 25 (12,4) the coffin; 26 (8,9) the mystic man; 27-29 (15,0 / 14,0 /
+  15,1) the pit, the vampire (0x4A4A, 0x4A41), the mystic man's last words.
+- **Learnt:** the gateway (7:26 12,26 and 4:10 0,4 W) asks "ENTER THE NORTHERN CITY GATES OR ENTER THE GRAVEYARD" both
+  ways: `answerfrom ...|GRAVEYARD` before the step in, `answerfrom ...|LEAVE` after it; home by `walk 12,27`, `step E`
+  onto the boat (a walk to 13,28 crosses 13,27's BOAT); 7,6 is reached only across event 3 or 4; never `search on/off`
+  in a SEARCH area (the tool's autosearch flips it back: p77i1 stopped).
+
 ## Player 76 (2026-11-30): M8 recorded on the Lead's (a); M9, the Temple of Bane, cleansed at its door; M10, the troll room, by key turns
 
 Lab `p76/` (`reload.txt`, `m9_checkin.txt`, `m10_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
