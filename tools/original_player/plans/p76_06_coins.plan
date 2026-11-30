@@ -1,0 +1,14 @@
+# Player 76, 6: M9's coins, from p76j1's m9final (3:0 4,12, the inn). GARRET's load 3,792 is 792 over his allowance
+# (over 768: movement 6, not 9): 50 pp to NESSA (her 918 + 50: 768 over, movement 9 holds). DURGIN and ALWYN swap 1 pp
+# so the game works their movement out again (the records read 3 after the pool; ledger.movement: 6).
+marker M9
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks FAELAR SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+checkpoint y0
+coins GARRET PLATINUM 50|NESSA
+coins DURGIN PLATINUM 1|ALWYN
+coins ALWYN PLATINUM 1|DURGIN
+checkpoint m9final2
