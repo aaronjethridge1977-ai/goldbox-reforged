@@ -1,0 +1,24 @@
+# Player 77, 1: the first gear review (gear.py, Jeremy 11:59 with the guide's 12:05; p77/gear_m10final3.txt), from
+# p76q1's m10final3 (3:0 4,12, the inn). Against M11's undead (MON4CHA): GARRET the council's Two-Handed Sword +1
+# (+3 vs undead) without his shield; his Shield +2 to TOMAS; his Short Sword +2 to FAELAR (an elf's +1 with it); the
+# Gauntlets of Ogre Power from DURGIN (his own STR 14, p70_party_b) to TOMAS (STR 15, the better THAC0 at C6);
+# DURGIN keeps plate and Shield +1 (Jeremy's rule). DURGIN's STR falls to 14 (allowance 200), TOMAS's rises to 18/00
+# (3000): DURGIN's platinum goes to TOMAS (2,900: his load stays under 1,024 over the allowance, movement 6).
+marker M11
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks FAELAR SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+checkpoint g0
+ready GARRET -SHIELD, -SHORT SWORD, +TWO-HANDED SWORD
+ready TOMAS -SHIELD
+trade GARRET SHIELD|TOMAS
+ready TOMAS +SHIELD +2
+trade GARRET SHORT SWORD|FAELAR
+ready FAELAR -BROAD SWORD, +SHORT SWORD
+ready DURGIN -GAUNTLETS
+trade DURGIN GAUNTLETS|TOMAS
+ready TOMAS +GAUNTLETS
+coins DURGIN PLATINUM 2900|TOMAS
+checkpoint geared
