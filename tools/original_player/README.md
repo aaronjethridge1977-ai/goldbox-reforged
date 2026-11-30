@@ -1359,6 +1359,26 @@ run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics o
   ways: `answerfrom ...|GRAVEYARD` before the step in, `answerfrom ...|LEAVE` after it; home by `walk 12,27`, `step E`
   onto the boat (a walk to 13,28 crosses 13,27's BOAT); 7,6 is reached only across event 3 or 4; never `search on/off`
   in a SEARCH area (the tool's autosearch flips it back: p77i1 stopped).
+- **QUICK hands the weapons to the original's AI** (*seen*, p77p1, p77r1, p77w1): a member the tactics put on QUICK
+  (nothing in reach for 9 turns) gets the game's own weapon choice: GARRET took up his spare Broad Sword +1 for the
+  two-hander (twice), and ALWYN threw his Hammer +1 (a thrown weapon: ITEMS range 4) and the pile gave it to GARRET.
+  `mktrip.py` readies the review's weapons again after every stop and fetches the hammer back (`ready` and `trade` are
+  idempotent: a row already as wanted, or nothing to trade, is a note).
+- **Coins at the line:** every pile's gold (333 a member) put five members at movement 3 (p77p1). A purchase turns the
+  pooled money into platinum (the town plans' `buy` + `pooltake` to each member's line); the pool's remainder goes to
+  the last taker (no money is lost). From trip 6 on, `noshare on` in the graveyard (the party carries ~9,000 pp: the
+  gold isn't worth its weight; items, gems and jewellery still taken): my lane's call. FAELAR's spare Broad Sword +1
+  dropped (GARRET keeps the same spare). Pool's tables: plate at movement 6 to 1,024 over the allowance.
+- **The pool's TAKE leaves movement bytes stale** (Player 76): a 5-10 pp coin trade from each holder before leaving.
+- **Mummy rot** (*seen*, p77w1): DURGIN at 0/34 took no healing from eight Cure Light Wounds at the inn; the heal loop
+  never ends. `templecure CURE DISEASE` needs the temple's first question answered YES (`answer DO YOU SEEK
+  HEALING|YES`): Player 76's copied `|NO` skipped the temple (p77w1). Bought for GARRET, DURGIN and FAELAR (p77y1).
+- **`sell identify`** (plans.py): the identify visit alone, gems kept; EXIT after the last ID. Identified: GARRET's
+  Magic User Scroll (READ MAGIC, FIREBALL) and Clerical Scroll (ANIMATE DEAD, CURE BLINDNESS); DURGIN's Ring of Feather
+  Falling, Clerical Scroll (CAUSE BLINDNESS), Potion Extra Healing; the zombie room's **Wand of Lightning Bolt** (3
+  charges, to NESSA); GARRET's Potion of Healing.
+- **Never `pgrep -f` a pattern from my own command line** (p77: the kill took my own shell; the memory's rule): find
+  the loop's pid with `ps -eo pid,args | grep '[r]eload.sh <prefix>'`.
 
 ## Player 76 (2026-11-30): M8 recorded on the Lead's (a); M9, the Temple of Bane, cleansed at its door; M10, the troll room, by key turns
 
