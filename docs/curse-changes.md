@@ -759,7 +759,10 @@ Not yet checked in DOSBox unless it says so.
   CURE LIGHT, SERIOUS, CRITICAL WOUNDS, HEAL, NEUTRALIZE POISON, RAISE DEAD, REMOVE CURSE, STONE TO FLESH; HEAL for
   MATHEW at full HP: "HEAL WILL ONLY COST 5000 GOLD PIECES." and PAY FOR CURE YES NO (no "cast anyway" question
   first), as the reading.
-- *Worth a DOSBox look first:* HEAL on a member 2 HP short (full, or short by 1d4?).
+- **Seen in DOSBox three times (main chat 171):** HEAL sets HP to the maximum less 1d4 **even below what the member
+  had**: MATHEW 46 of 49 -> 45, then 45 -> 46; MARK 48 of 51 -> 47 (lab `data/c171/heal/`: tilv with the HP and
+  purse poked). The 5,000 is paid from the member, then the pool (MARK alone, 1,500: nothing paid, HP kept). A
+  member barely hurt can lose HP for 5,000: likely a slip against the rule (the Lead decides, board).
 
 **shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
 - *A price scale* (ShopBuyItemSelection, ShopBuyMenu): the script cell 0x7F6D scales every price: 1 divides by 16, 2
@@ -775,7 +778,10 @@ Not yet checked in DOSBox unless it says so.
   and 1 FLASK OF OIL 20; MATHEW (500 gold, 77 platinum: 885) bought the mirror and was left 174 platinum (870), then
   the oil and 171 platinum (855): **15 charged each time, whatever the list says** (the buy routine's unset price; the
   change all in platinum). An original's slip: docs/original-bugs.md C1 (the Lead, 12:39: fixed by default).
-- *Worth a DOSBox look first:* the same at the Weaponers of Cormyr (scale 16) and at a scale-64 shop (x 4).
+- **Seen in DOSBox twice each (main chat 171):** the Weaponers of Cormyr (scale 16) lists base prices (BATTLE AXE 5,
+  CLUB 1) and takes 15 for each (MATHEW 171 -> 168 -> 165 platinum): the same slip (original-bugs C1). Zhentil Keep's
+  "WHA'CHU WANT?" shop (ECL4 block 32, 9,4; scale 64) lists x 4 (SILVER MIRROR 100, 1 FLASK OF OIL 80) and charges
+  the listed price (885 -> 805 -> 705 gold's worth, change in platinum), as the reading.
 
 **textrend** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the typing delay, the pause)
 - *Typing delay in message windows* (DisplayMessageWindow): with the typing delay on, Curse waits game speed x 3 ms a
