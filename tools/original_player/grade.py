@@ -262,6 +262,14 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
                                                           "a plan line" if planned else "no plan line"))
             else:
                 lines.append("note CONSUMABLE %s's %s%s" % (m["name"], tag, ", readied" if it["ready"] else ""))
+    # Player 77: the gear review's flags (Jeremy 11:59): a member using a worse item than an unused one he holds; a
+    # plan's sale of an item someone would ready or of the best spare of its kind; a readied unidentified item (a note)
+    try:
+        import gear
+        for k, ln in gear.flags(save_dir, front, None, plan, gear.parse_keep("DURGIN:PLATE,DURGIN:SHIELD")):
+            lines.append(("FLAG " if k == "FLAG" else "note ") + ln)
+    except Exception as e:      # the review must never stop the grade
+        lines.append("note GEAR review failed: %s" % e)
     flags = sum(1 for ln in lines if ln.startswith("FLAG"))
     head = "GRADE %s: %d flags; front %s; room %s%s" % (os.path.basename(os.path.normpath(save_dir)), flags,
                                                        ",".join(front), " ".join(room) or "-", "; at the door" if door else "")
