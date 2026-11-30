@@ -206,6 +206,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   **MATCH**. The original once (the fight runs ~30 minutes there: its first 12441 draws traced, identical to ours,
   and its end HP the same as ours': the second look at the fight). Break: check 3's own keys against 633's save
   caught (0x4A17: 1 opened, 0 not).
+- **634 (main path, input and game state):** check 41's walk (6:1, the two guards at the captain's door, 7,11 S
+  18:35): **SHOW PASS** (never pressed; the party has no pass: the question stays up) then **LEAVE** (never pressed:
+  back to 7,10 S): **MATCH** (the original twice). Breaks: SHOW PASS alone leaves no save in ours either (the question
+  stays); LEAVE alone and check 41's BRIBE, LEAVE MATCH as well (neither changes the state here).
+- **ASK FOR MORE MONEY and REFUSE TO GIVE (2:20, the small man with his potion; main path, game state), compared draw
+  by draw, no check:** check 436's start, seed 11111111, Up, Up, BASH, then either: "YOU PRESUME TOO MUCH ... HE
+  GESTURES", the same fight: 10010 draws identical, the party destroyed, figures 0-31's cells agree: **MATCH** (the
+  42 figures pass the trace's 32 logged slots: run such fights with `TPOS=64`).
 
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
