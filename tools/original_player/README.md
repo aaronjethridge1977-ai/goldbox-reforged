@@ -1339,6 +1339,14 @@ run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics o
 - **Gear review 1** (p77a1, `p77_01_gear.plan`; route-log 13:04): GARRET the two-hander +3 vs undead, TOMAS Shield +2
   and the Gauntlets, FAELAR Short Sword +2; DURGIN's platinum to TOMAS (DURGIN's STR 14 without the Gauntlets).
 - **ALWYN C6** (p77g1, `p77_04_train.plan`; `seq:trainC6:@ALWYN,t,y,b`, his own 200 pp): 41 HP.
+- **Pool's level tables** (START.EXE, the class block found by 1,501 / 3,001; scripts/formats/class_tables.gd), *code*:
+  cleric 1,501 / 3,001 / 6,001 / 13,001 / **27,501 (C6, the cap)**; fighter 2,001 / 4,001 / 8,001 / **18,001 (F5)** /
+  **35,001 (F6)** / 70,001 / 125,001 (F8, the cap); magic-user 2,501 / 5,001 / 10,001 / **22,501 (MU5)** / **40,001 (MU6,
+  the cap)**; thief 1,251 / 2,501 / 5,001 / 10,001 / **20,001 (T6)** / 42,501 / 70,001 / 110,001. Player 77's post had F6
+  32,001, F5 16,001 and TOMAS C7: wrong. **Seen:** the fighters' hall ignores TRAIN (no "DO YOU WISH TO TRAIN?") for
+  GARRET at 34,882 (p77l1's snaps); ALWYN's C6 at 27,544 asked at once (p77g1).
+- **Shops after a hall:** the walk back from the hall crosses the inn (4,12), whose rest and heal take the hour past 14:
+  the shop's door then reads LOCKED (p77l1, p77m1). `restuntil 8`, then the shop at once (p77n1), then the hall.
 - **The graveyard's events** (ECL4 block 10; `evmap.py 4 10`): 2 (west plots) and 6 (south) random skeletons and
   zombies; 3 (6,4) claws, once; 4 (5,6) the skeleton army, once; 5 (7,6-8) the giant skeleton and the marble chest
   (0x4A49); 7 (10,15) zombies; 8 (9,15) the juju zombie and the objects (0x4A88); 9 (around the tower, 8-15,5-8)
