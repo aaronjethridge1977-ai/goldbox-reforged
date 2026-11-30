@@ -6,6 +6,49 @@ tables, our own words; every rule checked in DOSBox before ours relies on it, CL
 coverage checklist: each routine read gets its line under "Read" (what Curse does differently and what ours must change,
 or "as Pool"), and the checklist below shrinks as it goes.
 
+## Ours for Curse (main chat 171, 2026-11-30: the engine changes by area, main path first)
+
+Drawn from every unit's "Ours:" line below (176 of them), for Jeremy and the Lead to plan 2 Dec's work. Each item
+names the units whose lines give the detail. "Per game" means a table or branch keyed by the game, Pool's kept as is.
+
+1. **Load and run Curse's scripts at all** (eclvm, eclmenu, menucore, saveload; nothing plays before these):
+   the game as a setting everywhere; the script memory's named cells and banks moved (0x49xx -> 0x4Bxx, 0x6Dxx ->
+   0x7Exx; the script at 0x8000) as a table per game in `ecl_vm.gd` and `main.gd`; **CLOCK decoded with two
+   operands** (one desyncs every script after it); DUMP removing any member, DESTROY ITEMS working each record out,
+   0x3C (the copy-protection question: a design question), PROGRAM 8 and 3, RETURN through EXIT, CLEAR BOX, CALL's
+   keys, DIVIDE's write, DAMAGE's bit, ROB's third operand, CHECK PARTY's keys and layout, the new character reads;
+   the previous-script cell 0x4BF2; the start, load and new-game paths (speed 4, the start room).
+2. **Saves and the party** (saveload, chargen): Curse's save tail and character files (`CHRDAT<x><n>.SAV`, items in
+   `.SWG`); **the Pool import** (300 platinum, no items, level and XP kept; the Strength slip fixed by default,
+   original-bugs C2), checked from a made-to-order Pool save; new characters at level 5 (25,000 XP for a magic-user,
+   300 platinum, its spells), the party menu's import and refusals, MODIFY, hit points and rolls per game.
+3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
+   spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
+   levels); **changing class** (dual class: when the old class counts, unreadying, turn undead, the sweep); saves and
+   thief skills per game; racial bonuses read from flags (no Constitution bonus on poison saves); the effect numbers
+   and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
+   (the paladin's OOPS!, seen).
+4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
+   inverse** (both seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
+   cures, members not okay skipped); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
+   without Pool's wrap; VIEW's bar per game with lay on hands and cure disease; spell lists' titles.
+5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
+   key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
+6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
+   15 fixed by default, original-bugs C1; both seen); the temple's HEAL at 5,000, sixth in the list, to the maximum
+   less 1d4 even below the member's HP (seen: a slip question to the Lead); Curse's treasure tables, random items'
+   plus and scrolls; monsters' items to the pile with no roll; the prime-requisite +10%; the NPC's cut per game.
+7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
+   map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
+   hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
+   portraits, the 8x8 symbols and sounds per game.
+8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule, AC and damage;
+   the blows' two stops; direction, steps and free attacks on leaving; the computer's aim and target lists; QUICK
+   members bandaging; who walks up; area spells near allies; the arenas per game; the view following only seen
+   creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
+   Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
+   the new cleric, druid and magic-user spells and the monsters' new powers.
+
 ## How the checklist was made (main chat 167, 2026-11-29)
 
 A first, mechanical pass (lab `data/c167/cc/`: `rcmp.py` lists each unit's procedures and functions in both rebuilds
