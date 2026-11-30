@@ -6,6 +6,14 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 12:54 · M10 re-recorded on its table and floor · **PASS** (Player 77)
+
+The same save as 12:45 below (`p2start/p76q1_m10final3`, the inn; party summary there, unchanged), judged again on the
+Lead's 12:51 table and floor: `marker.py M10 --front=GARRET,DURGIN,ALWYN,TOMAS --record` (lab `p77/m10_checkin.txt`).
+**PASS:** the troll room's pile 0x4AD9 = 255; City Hall's Slums 0x4ABB = 255; the floor, magic-users at MU5 (22,501),
+multi-class at half: NESSA MU5 29,184 against 22,501, FAELAR F4/MU4 12,410 against 11,250; the grade 0 flags.
+(marker.py now reads a level floor, "at MU<n>", as that class's XP for the level, for that class's members only.)
+
 ## 2026-11-30 12:45 · M10: the Slums' troll room (2:20 0,14), City Hall · **PASS** (Player 76)
 
 Save `p76q1/m10final3` (3:0 4,12, the inn; `p2start/p76q1_m10final3`); `marker.py M10 --front=GARRET,DURGIN,ALWYN,TOMAS
