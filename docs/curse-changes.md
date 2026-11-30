@@ -40,7 +40,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
    15 fixed by default, original-bugs C1; both seen); the temple's HEAL at 5,000, sixth in the list, to the maximum
    less 1d4 even below the member's HP (seen; fixed by default, original-bugs C3); Curse's treasure tables, random items'
-   plus and scrolls; monsters' items to the pile with no roll; the prime-requisite +10%; the NPC's cut per game.
+   plus and scrolls; monsters' items to the pile with no roll; the prime-requisite +10%; the NPC's cut per game;
+   **SHARE's remainder: one more coin to a member while one fits** (seen at the load limit; Pool: only when the whole
+   remainder fits).
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
@@ -617,8 +619,13 @@ Not yet checked in DOSBox unless it says so.
   the whole remainder fits). *TRADE*: the coins' weight goes to the receiver (Pool gave it back to the giver: a slip).
   *TAKE*: "Select type of coin " with SELECT. Ours: per game (Pool's slip under ORIGINAL'S BUGS, if ours has it).
 - As Pool: coin values, the carrying limit, a coin's weight, overload, pooling, gems and jewellery, the amount entry.
-- *Worth a DOSBox look first:* TRADE then both weights; a run of random bracers; SHARE with a member near his
-  load limit (where Curse's one-more-coin rule and Pool's part ways).
+- *Worth a DOSBox look first:* TRADE then both weights; a run of random bracers.
+- **Seen in DOSBox three times (main chat 175): Curse's one-more-coin rule at the load limit.** `data/c175/sh2/` (every
+  purse empty but MATHEW's 11 gold; STR 18(00): carrying limit 3000 + 1500 = 4500; the load is the word at +0x187,
+  ENCUMBRANCE on the sheet, 217 there): POOL, MATHEW's load poked to 4498 (`fx/poke.py MATHEW 187 146`, `188 17`),
+  SHARE: **MATHEW 2 gold** (his part, then the one coin that fits: load 4500), MARK, TRAVIS, LEDERA, SHARA 2, PHILIPPE 1
+  (Pool's rule, the whole remainder must fit, would give MATHEW 1 and PHILIPPE 2); again the same; with 4499: MATHEW 1,
+  the rest 2 (the spare coin goes on to PHILIPPE). Ours for Curse: SHARE's remainder rule per game.
 - **Seen in DOSBox twice (main chat 175, Tilverton's Temple of Gond, lab `data/c175/sh/`: `tilv` with MATHEW given 11
   gold in the file; `fx/coins.py <NAMES>` reads the purses):** the temple's menu HEAL VIEW POOL APPRAISE EXIT shows
   TAKE and SHARE once POOL has put coins on the pile (as Pool). POOL then SHARE among six: **11 gold gave 2, 2, 2, 2, 2,
