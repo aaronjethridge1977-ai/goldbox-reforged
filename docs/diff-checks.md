@@ -214,6 +214,10 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   by draw, no check:** check 436's start, seed 11111111, Up, Up, BASH, then either: "YOU PRESUME TOO MUCH ... HE
   GESTURES", the same fight: 10010 draws identical, the party destroyed, figures 0-31's cells agree: **MATCH** (the
   42 figures pass the trace's 32 logged slots: run such fights with `TPOS=64`).
+- **635, 636, 637 (main path, input and game state):** check 52's keys (7:23, "CHANGE TO WHAT SETTING?" BLUE COPPER
+  SILVER GOLD; check 52 pressed COPPER) with **BLUE**, **SILVER**, **GOLD**, then the same walk to Yarash's desk and
+  its journal pages: all **MATCH** (the original twice each). The setting is 0x4A50 (BLUE 0, COPPER 1, SILVER 2, GOLD
+  3); breaks: SILVER's keys against BLUE's save and COPPER's against GOLD's caught there.
 
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
