@@ -200,6 +200,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   statediff compares it from now on (a 3D area only, as the wall ahead). The save's 0x3207 (the interface state) is 2
   in 605 checks' saves, 0 in 380 and 381; ours keeps no such byte. The area script (0x1401-0x3200) isn't comparable:
   ours loads the block from the game's files, it doesn't save it.
+- **The items' weight and order** (a scratch printing each item's name text, in-use byte and weight in list order, all
+  607; lab `data/c167/itm/`): weight, in-use and order matched in every check, so statediff compares the weight and the
+  order from now on (no longer sorted). Only the name text (0-40) differs (180 checks): the original's is a cached
+  string (a trailing space; blank for gems and jewellery; a dart stack's old count, "2 Darts" with 11), ours is blank
+  for most bought items and is built from the name words when shown. Saved image only, not compared.
 - **The encounter's morale over 100 is cut to 100 as a fight starts** (main path, game state, saved image only):
   Talonius' Pool v1.3's fight setup, beside clearing 0x6E33; ours (ecl_vm.gd, at COMBAT) now does the same. Its
   known-differences line removed.
