@@ -432,8 +432,10 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: the ability column, money rows, LEVEL / EXP, the AC / HP / THAC0 / damage / encumbrance / movement block
   (haste and slow still swapped), weapon, armour and status rows, Home / End, the item menu's words and tests, the
   carrying limit, identify, sell, join, halve, trade and the scribe warning.
-- *Worth a DOSBox look first:* a paladin's VIEW (HEAL, CURE, no prompt); a fighter reading a magic-user scroll
-  ("oops!"); V on the item menu.
+- **Seen in DOSBox (main chat 169):** MATHEW (paladin 5, no items) in VIEW: the bar TRADE DROP HEAL CURE EXIT, no
+  prompt, no portrait; HEAL on a member at full HP, then HEAL is gone from the bar (the day's timer starts even when
+  "unaffected", as the rebuild).
+- *Worth a DOSBox look first:* a fighter reading a magic-user scroll ("oops!"); V on the item menu.
 
 **classcal** (main chat 169; a reading agent's lines, spot-checked: the class change's ability test, the Wisdom slots)
 - *Changing class, new* (- / ChangeClass, QualifiesForClass, IsHuman, FirstEarlierClass): HUMAN CHANGE CLASS (H) on
