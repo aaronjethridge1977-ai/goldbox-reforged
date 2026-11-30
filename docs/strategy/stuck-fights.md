@@ -1118,3 +1118,10 @@ F1/MU1 7, MIRA MU2-MU3 5-10, the hired WARRIOR F2 13 (85-90 HP).
 Films: `.lab/stuck/textile_box/p69/p69m3_video_dosbox.mkv` (m3, ~27 min at speed 9, 779 keys, 0 drifts) with its
 replay log. Files: `.lab/stuck/textile_box/p69/` (the logs, reload.txt, grade.log, the plans). Asked the Lead (board,
 Requests).
+- **Party B, Player 73 (2026-11-29): won** (p73c3, the third try; F4, F3/T3, C4, C4, F3/MU2, MU4: 149 HP, AC 1-5). c1 and
+  c2 lost on the rules (GARRET ran six squares to the ogre alone; held at the door, the casters found no aim once the
+  line touched). **c3 by key turns** (`keyturns on every`, the orders written each round): the party's pocket at x 25-28,
+  y 11-12 is walled at rows 10 and 15; NESSA's Sleep on the main body at 30,18 in round 1 (6 asleep), FAELAR's at 30,16
+  and NESSA's at 27,18 in round 3 (on each caster's clear line: row 15's wall hides x 25-27 from FAELAR's corner),
+  Holds on the front hobgoblins, GARRET on the ogre (dead in round 4); then the sleepers killed by orders. 0 deaths.
+  Jeremy's "four Sleeps" (18:58) held: five memorized, four cast. Details: tools/original_player/README.md "Player 73".

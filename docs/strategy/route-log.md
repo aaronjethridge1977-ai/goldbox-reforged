@@ -6,6 +6,49 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-29 21:35 · M6: Cadorna's Textile House (4:2), City Hall · **FAIL: 3 rows wait on the Lead** (Player 73)
+
+Save `p73h3/m6final` (3:0 4,12, the inn; `p2start/p73h3_m6final`); `marker.py M6 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record`. Runs p73a1-p73h3, ~2h50m. **PASS:** the box room won and the iron box OPENed (p73c3: the field read and
+the orders every round; NESSA's Sleep at 30,18 and 27,18, FAELAR's at 30,16, the clerics' Holds at the front, GARRET
+on the ogre; 0x4A75 255), City Hall 0x4AB8 255 (Cadorna confronts the party: the box opened, ECL3 b8 0x9A72) and
+0x4AE6 255 (the house cleared: 0x4AE4 10, p73d10), the XP floor (10,600; multi 5,300).
+- **FAIL 1, Grishnak's text:** won in p73b13 (figure 7 GRISHNAK in the fight at 3,11, his pile taken at 2,12) but the
+  log reader missed "ATOP A SMALL BONE ALTAR" (ECL4 b2 0xA614-0xA66A: after the room's text and a PRESS RETURN, then
+  the fight). *code* proof: 0x4A74 = 2 (0xA722, written after the fight is won; 1 after event 1's courtyard), in every
+  save since p73b13. **To the Lead:** accept 0x4A74 = 2 for the row.
+- **FAIL 2, the grade, movement 6:** ALWYN and TOMAS (and DURGIN, FAELAR) in Plate Mail: Jeremy via the Lead (21:14):
+  movement 6 from armour is fine. **To the Lead:** waive the flag.
+- **FAIL 3, the grade, the scrolls:** neither magic-user knows READ MAGIC (p73h1: `prepare` memorized a Sleep for it),
+  so FAELAR's (Fireball, Detect Invisibility, Reduce) and NESSA's (Blink, Burning Hands, Mirror Image) scrolls can't be
+  SCRIBEd. **To the Lead:** written off until READ MAGIC is learnt at the next magic-user training (`learn READ MAGIC`).
+- **Trained:** ALWYN and TOMAS C5, FAELAR MU3 (Stinking Cloud), DURGIN T4. **Gear** (the Lead's 21:10, 21:14, 21:25,
+  21:29): the Gauntlets of Ogre Power on DURGIN (STR 18/00); Plate Mail for DURGIN (+ a Shield), ALWYN, TOMAS, FAELAR:
+  AC 4 -> 2, 1 -> 0, 3 -> 2, 4 -> 3; the spares sold (2 Short Bows +1, 2 Long Swords +1, the Statuette, the Bowl, the
+  Wand: not magic, the old Banded Mails, FAELAR's Chain Mail +1); DURGIN's Cursed Necklace (readied by p73e1's
+  `readyall`) lifted at the temple of Tempus (REMOVE CURSE, 3,500 gp) and dropped; **the Manual of Bodily Health kept
+  unread** in GARRET's pack: p73g1 read it on the Lead's 21:0x note, so the town work was redone from **p73f1/m6load**
+  (the save before it, a few minutes back; Jeremy 21:29). The Fireball scroll, TOMAS' Restoration scroll and ALWYN's
+  Cloak kept.
+- **Losses** (reloads as a tactic, no films): the walk-in bands at count 3-8 (scorpions' poison, the wight's drains):
+  p73b7 (NESSA dead), b9 (GARRET, ALWYN dead), b10 (GARRET, DURGIN dead), b11 (wiped), b12 (DURGIN drained), b14
+  (TOMAS drained), c6 (GARRET dead), d1 (DURGIN dead), d5 (GARRET dead), d6 (DURGIN drained), d9 (DURGIN drained); the
+  box room c1, c2 (the rules' tactics: GARRET's lone charge, no Cloud), then won by hand at c3. Never five in a row.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F4 | 15078 | 45/45 | 1 | 13 | 18/00 15 16 12 16 14 | Broad Sword +1, Shield +1, Banded Mail +1, Potion Extra Healing +1, Ring | Broad Sword +1, Shield +1, Banded Mail +1, Manual of Bodily Health +12 | - |
+| DURGIN | dwarf fighter/thief | F3/T4 | 6761 | 25/25 | 2 | 14 | 18/00 13 18 13 15 15 | Broad Sword +1, Bracers AC 4 +6, Potion Extra Healing +1, Gauntlets of Ogre Power +2, Plate Mail, Shield | Broad Sword +1, Bracers AC 4 +6, Gauntlets of Ogre Power +2 | - |
+| ALWYN | human cleric | C5 | 15452 | 32/32 | 0 | 18 | 16 15 16 14 15 14 | Mace, Shield, Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail | Cloak of Displacement +2 | BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER |
+| TOMAS | human cleric | C5 | 15680 | 32/32 | 2 | 17 | 15 13 16 14 15 15 | Shield, Flail +1, Plate Mail | Flail +1 | BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER |
+| FAELAR | elf fighter/magic-user | F3/MU3 | 7005 | 16/16 | 3 | 16 | 18/27 15 13 13 15 17 | Broad Sword +1, 20 Arrows +1, Plate Mail | Broad Sword +1, Short Bow +1, 20 Arrows +1, 20 Arrows +1 | SLEEP, SLEEP, STINKING CLOUD |
+| NESSA | human magic-user | MU4 | 15580 | 18/18 | 5 | 19 | 15 16 18 14 16 13 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD |
+
+Coins: copper 0, silver 0, electrum 0, gold 2, platinum 1780; gems 0, jewellery 0.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion Extra Healing; GARRET: Potion of Giant Strength; DURGIN: Potion Extra Healing; ALWYN: Potion Extra Healing; TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; FAELAR: Magic User Scroll With 3 Spells (FIREBALL, DETECT INVISIBILITY, REDUCE); NESSA: Magic User Scroll (BLINK, BURNING HANDS, MIRROR IMAGE).
+Movement: GARRET 12, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 12.
+PARTY STRENGTH: 39 (the original's figure, GAME.OVR 0x200C).
+
 ## 2026-11-29 18:38 · M5: Podol Plaza (1:18): the auction and the clearing · **PASS** (Player 72)
 
 Save `p72t1/m5load` (3:0 4,12, the inn; `p2start/p72t1_m5load`); `marker.py M5 --record`: every row PASS. Runs p72k1-p72t1,

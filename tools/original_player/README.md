@@ -1316,6 +1316,59 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 73 (2026-11-29): M6, Cadorna's Textile House: Grishnak, the box room by hand, the house cleared; plate mail; training
+
+Lab `p73/` (`reload.txt`, `m6_checkin*.txt`, `kt.sh`: waits for a key turn's field read and prints it). Every run
+`OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`. **The Lead's 18:43 answer** (Player
+72's 18:14): **(b), for any area**: the down rule's home is any place that heals and rests without bands (the inn, a
+town temple, a safe healer inside the area): here Podol's temple of Ilmater (1:18 1,15), every sortie's start and end
+and its `tripend` leg.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| town, Cadorna | `p73_01_town.plan` | p73a1, a2 | a1 the camp cast both of NESSA's Mirror Images for one surplus (fixed); **a2: 0x4A97 255** (Cadorna's commission) |
+| Grishnak | `p73_02_grishnak.plan`, `p73_02b_grishnak.plan` | p73b1-b16 | b1-b10 the walk-in bands took the Sleeps or members (4:2 searched since 2:20's autosearch: `search` fixed); b7, b9-b12, b14 losses (poison, drains); **b13 won from b10's fight checkpoint** (0x4A74 2); b16 home |
+| the box room | `p73_03_box.plan` | p73c1-c7 | c1, c2 lost on the rules (GARRET's lone charge; held at the door, no aim once the line touched); **c3 won by key turns** (below), the box OPENed; c4-c6 the walk out (no cures left; scorpions); c7 home |
+| the house cleared | `p73_04_clear.plan` | p73d1-d10 | a `wander` inside the gate, SEARCH on, until 0x4AE6 >= 254: count 4 -> 10 over d2, d7, d8, d10; d1, d5 deaths, d6, d9 drains; d3, d4 tool stalls (turned undead, `advance none`: fixed) |
+| town | `p73_05_town.plan` - `p73_08_grade.plan` | p73e1-h3 | City Hall (Cadorna confronts; the house paid); ALWYN, TOMAS C5, FAELAR MU3, DURGIN T4; e1's shop locked (after hour 14) and `readyall` readied the junk; f1 plate mail, the spares sold; **g1 read the Manual: reloaded to f1** (Jeremy 21:29); g3 REMOVE CURSE (3,500 gp) at Tempus (0,12); h3 the grade's coins and arrows: **M6 FAIL, 3 rows to the Lead** (21:35) |
+
+**The box room by hand (p73c3), Jeremy's 18:56 and 18:58:** the party enters at x 25-28, y 11-12 (combat cells), in a
+pocket walled at row 10 and row 15 (x 22-26); the main body stands in two rows at y 18-19, x 25-37; the ogre and four
+quick hobgoblins reach the front in round 1. Round 1: NESSA's Sleep at 30,18 (6 asleep; from FAELAR's corner row 15's
+wall hides x 25-27, y 18: his aim stopped at 28,15), Holds on the front hobgoblins, GARRET and DURGIN on the ogre and
+the one beside them; round 3: FAELAR's Sleep at 30,16 (his clear SE diagonal), NESSA's at 27,18 (her clear S line):
+the room asleep but six; round 4 the ogre dead; rounds 5-13 the sleepers killed by `attack x,y` orders. 0 deaths;
+GARRET to 0 HP once (a Hold of TOMAS's aimed at the cell GARRET then walked onto: aim Holds at figures, not cells
+a member may step to).
+
+**Learnt** (*code*, ECL read with tools/ecl.py; each checked by a second look):
+- **4:2's bands** (ECL4 block 2, the step hook 0x9A08): **SEARCH raises the band chance** (0x9A0E-0x9A15: 1 in 5 a step
+  while searching, 1 in 30 not; Podol is the same way round, Player 72); event 22 (the whole building's inside, rows
+  8-15) forces the box room's band (8 hobgoblins and an ogre, 0x9A30) until 0x4A75 is 255; elsewhere each roll adds 1 to
+  0x4AE4 and the kind is the count + RANDOM 10 (0-3 frogs, 4-7 scorpions, 8-12 a wight and ghouls, 13-17 the skeletal
+  force with a wight, 18+ hobgoblins and an ogre); at 9 they stop until the box room is won, then the roll that makes
+  10 writes 0x4AE6 254: the house is cleared, no more bands (the Lead read it too, 20:52).
+- **The iron box** (0xA980): OPEN IT keeps the treasure (0x4AC8 128) and Cadorna confronts the party at City Hall
+  (ECL3 block 8 0x9A72: 0x4AB8 255, no reward); TAKE IT UNOPENED (0x4AC8 1) and the city watch takes it at the gateway
+  (ECL3 block 0 0xAB1A, 0x4AB8 254), the clerk pays.
+- **Grishnak's text** follows the temple room's at 3,11 after a PRESS RETURN (0xA614-0xA66A), then the fight; the win
+  writes 0x4A74 2 (0xA722). The log reader missed the text in p73b13 (the M6 row: to the Lead).
+- **A purchase paid from the shop's pool turns the pool into platinum and a gold remainder at value** (Talonius' v1.3
+  shop.pas 130, money.pas 107; p72s1's ledger: 1,633 pp + 719 gp + 4,000 sp + 23 ep = 1,819 pp after): Podol's gold
+  and silver weren't lost.
+- REMOVE CURSE costs 3,500 gp at the temple of Tempus (3:0 0,12, from 0,11 S; DO YOU SEEK HEALING YES).
+- Party B's magic-users don't know READ MAGIC: the scrolls wait for it (`learn READ MAGIC` at the next training).
+- **Tools:** `search on|off` reads the game's 0x6DCA (it trusted the plan's state, which autosearch had set); `spare
+  <spell>,...|none` (tactics.SPARE: not cast in fights); under `advance none` the last two foes, or any after 3 idle
+  turns, are walked to (turned ghouls at the field's edge stalled two fights); `sellitems` runs on every planned shop
+  visit; `pooltake ... rest` takes every coin kind; a camp Mirror Image ends the cast; `templecure <service>@<NAME>`.
+  **`readyall` readies junk and cursed items**: unready them by name instead, sell junk first.
+
+**The measure (Player 73, 18:43-21:35):** 61 runs: 17 reached their goal, 14 losses or reloads as a tactic (deaths,
+drains, the box room's c1 and c2), 30 plan or tool faults, stops by hand or partial legs (to a fight checkpoint). XP 11,176 -> 15,078 (GARRET), 4,663 -> 6,761 (DURGIN),
+10,836 -> 15,452 (ALWYN), 11,064 -> 15,680 (TOMAS), 4,907 -> 7,005 (FAELAR), 10,964 -> 15,580 (NESSA). **Resume:**
+`p2start/p73h3_m6final` (3:0 4,12, the inn; M6 FAIL on 3 rows waiting on the Lead; M7 gated until then).
+
 ## Player 72 (2026-11-29): M4 passed (the basilisk, then the spectre the Library's reward needs); DURGIN and FAELAR F3; M5: the auction; Podol's clearing
 
 Lab `p72/` (`reload.txt`, `m4_checkin.txt`, `m4_checkin2.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
