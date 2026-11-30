@@ -816,8 +816,8 @@ Not yet checked in DOSBox unless it says so.
 - **Seen in DOSBox twice (main chat 170):** the highlighted line in inverse, black on white (PICK RACE's HUMAN, PICK
   CLASS's MAGIC-USER; on the bottom line VIEW's items and the scroll list's CAST); Enter picks the highlighted item
   ('.' to DROP then Enter opened DROP's coin menu; ',' to TRADE then Enter opened "TRADE TO?").
-- *Worth a DOSBox look first:* at a Curse camp menu, '.' twice then Enter (the third item runs?); a vertical list's
-  highlight (inverse?).
+- **Seen again (main chat 170):** at the camp menu with VIEW highlighted, '.' moved it to MAGIC and Enter opened
+  MAGIC's menu; at QUIT TO DOS YES NO, '.' moves the highlight onto YES (Enter would quit).
 
 **pathing, maptiles, mapcurs** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the walker, the tile slots)
 - *pathing* (NextPathStep, PathFind, WalkLine, BuildTargetList): the line walker rewritten (an error term from 0
@@ -851,7 +851,8 @@ Not yet checked in DOSBox unless it says so.
 - *The code wheel* (CopyProtection): one Espruar rune of 26, one Dethek of 22, one of 3 paths and one of 6 rings; the
   answer one character; 3 tries, then "An unseen force hurls you into the abyss!" and quit (Pool quits silently);
   asked after the title menu. Ours: as decided for Pool.
-- *Worth a DOSBox look first:* the speed in ALTER right after a new party begins (4?).
+- **Seen in DOSBox (main chat 170):** a new party's first game: the start room at 7,13 E (the script's square), ALTER
+  SPEED shows "GAME SPEED = 4".
 
 **ending, border, portrait, mapview** (main chat 170; a reading agent's lines, spot-checked: PROGRAM 8, the frames, the portrait)
 - *The ending* (WinGame, PROGRAM 8): six screens of text (five wait for a key), PIC blocks 74, 75 and 77 (the last
