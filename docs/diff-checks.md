@@ -172,6 +172,26 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 169: 626 (a potion drunk by hand in a fight); Curse's scripts settle CLOCK, SURPRISE and CHECK PARTY; the pickpocket check seen
+
+- **626** (4:2's ghouls and wight, chat 147's `sthr2G`, seed aeba0d61; from DOSBox twice, the same play): ELWEN QUICK;
+  **DORN's first fight menu by hand:** USE (the cursor on his readied SHIELD), READY (the shield off), End x7 to the
+  POTION (type 71), READY, USE: the potion goes and the turn ends; the rest QUICK; the fight's end, EXIT, F2. **MATCH**
+  (the `cache` compare on), with a break test (DORN's starting item file as the original's end: DIFFERS on his items).
+  DORN gets a second turn before the fight ends, so 623's stale load doesn't show here. Lab `data/c169/turn/ofpot.sh`
+  (`WHO=`, `KEYS=` from the fight menu, `STOP=1` at the item page), `op*.log`, `pot1`, `pot2`, `chk626`.
+- **What the first tries showed in the original:** USE on an unreadied item flashes MUST BE READIED on row 24 for a
+  moment and the menu bar comes back (no screen grab caught it; Talonius' Pool v1.3 ItemsMenu: an unreadied item is
+  refused before UseItem); READY is refused while a weapon and a shield fill both hands; CEDRIC's type-84 potion
+  wouldn't READY even with a hand free (the class mask, likely). Ours has both rules (`character_sheet.gd`).
+- **Coverage left for USE in a fight:** a wand's last charge (no wand in a ready fight start: a start with one is
+  needed) and a scroll used by a member whose next turn doesn't come (623, held for Combat's edit).
+- **Curse (no check yet: ours doesn't load Curse):** every Curse script block disassembled again with `tools/ecl.py`'s
+  two-operand CLOCK (lab `data/c169/curse/lm/`): SURPRISE is never used, CHECK PARTY once (ECL4 block 32, keyed so it
+  writes nothing: seen in DOSBox twice), CALL with four keys. `mksave.py` refuses a base save without a script image
+  (Curse's shipped A: an inserted patch made F unloadable, "Couldn't find bigpic0.dax"). docs/curse-changes.md has
+  the rest.
+
 ## Chat 168: the input sweep (which menu words the 607 checks press); 620-625 (fight turns by hand, the locked door's PICK and KNOCK, APPROACH); USE in a fight leaves the load stale (623, held)
 
 - **The input sweep** (a scratch, `/tmp/wt168`: before each key a replay sends, ours prints `INKEY <key> | <place,
