@@ -7,8 +7,8 @@ Usage:
     --pools (anywhere): Pools of Darkness' opcode table
 
 Same rules as scripts/formats/ecl_script.gd; reads Curse of the Azure Bonds' and Secret of the Silver Blades' ECL too
-(each block's load address found from its entry GOTOs: Pool 0x9900, Curse 0x8000; the same opcode table, every block
-with no error; Pools of Darkness' table differs). Format notes in the ai-business-ideas repo
+(each block's load address found from its entry GOTOs: Pool 0x9900, Curse 0x8000; the same opcode table but CLOCK's
+two operands at 0x8000, every block with no error; Pools of Darkness' table differs). Format notes in the ai-business-ideas repo
 (research/pool-of-radiance-formats.md).
 """
 import struct
@@ -125,6 +125,11 @@ def detect_base(code):
                if i * 4 + 3 < len(code) and code[i * 4] == 0x01 and code[i * 4 + 1] == 0x01]
     lowest = min(targets) if targets else 0x9900
     BASE = max([b for b in KNOWN_BASES if b <= lowest] or [0x9900])
+    # CLOCK takes an amount and a time unit in the later games (Curse and Silver Blades, loaded at 0x8000; Pools'
+    # table has it too), one operand in Pool: seen in Curse's ECL1 blocks 80 and 81, where one operand decodes the
+    # second (a literal 4) as EXIT and loses the GOTO after it (main chat 169).
+    if BASE == 0x8000:
+        OPS[0x34] = ("CLOCK", 2, -1)
     return BASE
 
 
