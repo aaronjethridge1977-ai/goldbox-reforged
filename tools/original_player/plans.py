@@ -462,9 +462,14 @@ class Search:
         return "search %s" % ("on" if self.on else "off")
 
     def next(self, p):
-        if self.sent or bool(getattr(p, "searching", False)) == self.on:
+        # Player 73 (p73b3-b9: `search on` in 4:2 sent nothing, the plan's state True from autosearch in 2:20 and 8:29;
+        # 4:2's bands came at 1 in 5 a step): the game's own flag (0x6DCA, game.searching()) decides, 3 presses at most
+        if (p.g.searching() == 1) == self.on:
+            p.searching = self.on
             return True, None, ""
-        self.sent = True
+        self.tries = getattr(self, "tries", 0) + 1
+        if self.tries > 3:
+            raise_stop(p, "search %s: 3 SEARCH presses left 0x6DCA at %d" % ("on" if self.on else "off", p.g.searching()))
         p.searching = self.on
         return False, "s", "search %s: SEARCH" % ("on" if self.on else "off")
 

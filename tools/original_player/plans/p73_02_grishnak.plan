@@ -4,8 +4,8 @@
 # starts here); into 4:2 (1:18 11,15 S), Grishnak, back to the temple by 4:2 11,0 N. 4:2 isn't a SEARCH area: an
 # open-square step draws a band on 1 in 5 (ECL4 block 2 0x9A08), each roll counting toward the house's clearing
 # (0x4AE4; 9 before the box room). Event 22 is the building's whole inside (rows 8-15): there a band is the box room's
-# 8 hobgoblins and ogre until the box room is won (0x9A30, not counted). SEARCH on in 4:2 (1 in 30 a step, 0x9A0E;
-# p73b1: event 1's courtyard waves and a 22 band took every spell before Grishnak's door). The down rule: `tripend
+# 8 hobgoblins and ogre until the box room is won (0x9A30, not counted). SEARCH off in 4:2: a searching party draws a
+# band on 1 in 5 steps, a party not searching on 1 in 30 (0x9A0E-0x9A15; p73b1-b10 searched from 2:20's autosearch). The down rule: `tripend
 # gback` (the temple is home: the Lead's 18:43 (b)). A drain is a reload. `spare SLEEP, STINKING CLOUD` on the walk in
 # (p73b3: the scorpions took the Sleeps): kept for Grishnak.
 answer YOUR PRESENCE IS NOT AUTHORIZED|YES
@@ -77,8 +77,8 @@ default treasure take
 tactics on
 fightcheck on
 advance GARRET,ALWYN,TOMAS
-picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, MIRROR IMAGE
-picks FAELAR MAGIC MISSILE, SLEEP
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP
 tripend off
 checkpoint g0
 norest
@@ -103,8 +103,12 @@ bashdoor E W 15
 walk 11,15 avoid 1,2,3,5,6,7,8
 step S
 area 4:2
-search on
-spare SLEEP, STINKING CLOUD
+search off
+spare SLEEP
+# (p73b7: GARRET ran 8 squares alone into a wight and five ghouls: the line waits for the bands)
+advance none
+# (p73b12, b14: the bands' wight drained DURGIN, TOMAS: blows on it first)
+focus WIGHT
 tripend gback
 cure
 walk 4,11 avoid 18,21
@@ -112,6 +116,7 @@ cure
 checkpoint gdoor healthy
 homeif gback spells
 spare none
+advance GARRET,ALWYN,TOMAS
 step W
 cure
 checkpoint g18 healthy
@@ -121,8 +126,10 @@ checkpoint gpile healthy
 checkpoint gback
 # (p73b3: DURGIN down on the walk back reloaded: the leg home keeps the down rule pointing at itself)
 spare none
-search on
-walk 11,0 avoid 18,21
+advance none
+focus WIGHT
+search off
+walk 11,0 avoid 21
 step N
 area 1:18
 walk 2,13 avoid 1,2,3,5,6,7,8

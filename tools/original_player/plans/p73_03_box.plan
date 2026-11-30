@@ -1,7 +1,7 @@
 # Player 73, 3: M6, Cadorna's box room (4:2 event 21, 12,14: the ogre chief, 18 hobgoblins and 4 more, ECL4 block 2
 # 0xA8EA), from the temple of Ilmater (1:18 1,15; `bt0`: a retry starts here). Jeremy (18:58, via the Lead): at least
 # four Sleeps, so NESSA's three and FAELAR's two, with NESSA's Stinking Clouds; rested on the safe square first. In by
-# 1:18 11,15 S, SEARCH on (event 22's bands, 0x9A30), to the door square 11,14 (event 20: only Skullcrusher's hint),
+# 1:18 11,15 S, SEARCH off (1 in 30 a step, not 1 in 5: 0x9A0E), to the door square 11,14 (event 20: only Skullcrusher's hint),
 # then E into the room. The iron box OPENed (the marker's row: the treasure kept; Cadorna confronts the party at City
 # Hall, ECL3 block 8 0x9A72, 0x4AB8 255). Back to the temple. The down rule: `tripend bback`. Fallback (Jeremy 18:56):
 # behind the wall on the left, the enemy made to come round it. `spare SLEEP, STINKING CLOUD` on the walk in.
@@ -87,8 +87,12 @@ bashdoor E W 15
 walk 11,15 avoid 1,2,3,5,6,7,8
 step S
 area 4:2
-search on
-spare SLEEP, STINKING CLOUD
+search off
+spare SLEEP
+# (p73b7: GARRET ran 8 squares alone into a wight and five ghouls: the line waits for the bands)
+advance none
+# (p73b12, b14: the bands' wight drained DURGIN, TOMAS: blows on it first)
+focus WIGHT
 tripend bback
 cure
 walk 11,14 avoid 18,21
@@ -96,14 +100,29 @@ cure
 checkpoint bdoor healthy
 homeif bback spells
 spare none
+focus none
+# (p73c1: GARRET ran 6 squares to the ogre alone, the line of 22 closed round him: lost. Jeremy's 18:56: make them
+# come to the party: nobody advances, the line holds at the room's west wall by the door)
+advance none
+# (p73c2: held at the door, NESSA cast one Sleep and then guarded once the line touched: no safe aim. The box room
+# by hand: the field read and the orders every round, Jeremy's fallback behind the wall)
+keyturns on every
 step E
+keyturns off
 cure
 checkpoint bwon healthy
 checkpoint bback
+# (p73c3: the fight left GARRET 8/45 (unconscious) and DURGIN 6/22, and `cure` cast nothing: scorpions on the walk out
+# killed FAELAR; no cure left in hand, p73c4-c5): home as it stands, reloads as a tactic
 # (p73b3: a member down on the walk back: the leg home keeps the down rule pointing at itself)
 spare none
-search on
+advance none
+focus WIGHT
+search off
+# (p73c6: the same scorpions two steps out, GARRET dead: the walk out's bands by hand)
+keyturns on every
 walk 11,0 avoid 18,21
+keyturns off
 step N
 area 1:18
 walk 2,13 avoid 1,2,3,5,6,7,8

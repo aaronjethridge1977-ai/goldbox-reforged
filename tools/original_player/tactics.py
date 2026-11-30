@@ -1204,7 +1204,13 @@ class Tactics:
             # the walls (_route), not the greedy steps
             last = goal is not None and sum(1 for f in foes if _up(f)) <= 2
             far_ok = far_ok or last
-            if member.upper() in ADVANCE and "MOVE" in items and goal is not None and member not in self.moved \
+            # Player 73 (p73d3, d4: under `advance none` turned ghouls fled to the edges and the party guarded until
+            # the 1500-key stall): with nobody advancing, a member walks to the last two foes standing, or to the
+            # nearest once he has had nothing in reach for 3 turns (the line holds while they come; they don't)
+            stalled = not ADVANCE and self.idle.get(member, 0) >= 3
+            far_ok = far_ok or stalled
+            mover = member.upper() in ADVANCE or (not ADVANCE and (last or stalled))
+            if mover and "MOVE" in items and goal is not None and member not in self.moved \
                     and not (PLAN4 and self._p4_still(p)) \
                     and (_dist(me, goal) <= 8 or far_ok) and self.idle.get(member, 0) < (30 if far_ok else 8):
                 # Player 35: the line rule: walk toward the nearest enemy (a helpless one first), then attack; not

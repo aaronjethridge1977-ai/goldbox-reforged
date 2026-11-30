@@ -1,0 +1,109 @@
+# Player 73, 2b: p73_02's 4:2 leg (Grishnak, then back to the temple of Ilmater) from a save inside 4:2: p73b10's fight
+# checkpoint `gt0~w22f1` (10,3: the gate's ghouls and wight beaten at full HP, 0x4AE4 4; that run searched, so the
+# leg sets SEARCH off first: its own line, which a resumed walk would skip).
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+marker M6
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+fightcheck on
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP
+norest
+area 4:2
+search off
+spare SLEEP
+# (p73b7: GARRET ran 8 squares alone into a wight and five ghouls: the line waits for the bands)
+advance none
+# (p73b12, b14: the bands' wight drained DURGIN, TOMAS: blows on it first)
+focus WIGHT
+tripend gback
+cure
+walk 4,11 avoid 18,21
+cure
+checkpoint gdoor healthy
+homeif gback spells
+spare none
+advance GARRET,ALWYN,TOMAS
+step W
+cure
+checkpoint g18 healthy
+walk 2,12 avoid 21
+cure
+checkpoint gpile healthy
+checkpoint gback
+# (p73b3: DURGIN down on the walk back reloaded: the leg home keeps the down rule pointing at itself)
+spare none
+advance none
+focus WIGHT
+search off
+walk 11,0 avoid 21
+step N
+area 1:18
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+checkpoint gtemple healthy
