@@ -20,7 +20,7 @@ units the main path runs first (the ECL machine, the camp, the character rules, 
 Each line: the routine read (Pool's name / Curse's), what Curse does differently, what ours must change, or "as Pool".
 Not yet checked in DOSBox unless it says so.
 
-**eclvm** (main chat 168, 2026-11-30; a start: the dispatch and the routines below)
+**eclvm** (main chat 168, 2026-11-30; every routine; the later lines from a reading agent, spot-checked: CLOCK, ROB)
 - *The script memory's named cells move* (the rebuilds' address tables): Pool's 0x49xx block sits at 0x4Bxx in Curse
   (+0x200: the 3D-view flag 0x49E6 -> 0x4BE6, no-automap 0x49FB -> 0x4BFB) and Pool's 0x6Dxx-0x6Exx at 0x7Exx-0x7Fxx
   (+0x1100: the approach distance 0x6DC1 -> 0x7EC1, the move lock's neighbours 0x6DCA / 0x6DCB, the training mask
