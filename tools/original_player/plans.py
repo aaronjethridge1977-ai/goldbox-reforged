@@ -1870,7 +1870,10 @@ class Plan:
             # Player 71 (p71i1, FAELAR's MU2: none of LEARN_ORDER on offer, so the first row was taken, and it was
             # the title, read this time: Home sent for ever): the title is no spell
             # (p71i2: then a row of unread glyphs, "\???...", was taken): spell names only
-            items = [(r, t) for r, t in items if "SPELLS TO CHOOSE" not in t and re.fullmatch(r"[A-Z][A-Z' /-]+", t)]
+            # (p75f1, NESSA's MU5: the light sat on "PROTECTION FROM EVIL, 10' RADIUS": commas and digits are spell names'
+            # too, else the lit row is dropped and no row reads lit)
+            items = [(r, t) for r, t in items if "SPELLS TO CHOOSE" not in t
+                     and re.fullmatch(r"[A-Z][A-Z0-9',' /-]+", t)]
             if not items:
                 raise_stop(p, "seq %s: a spell list with no spells" % name)
             names = [t for _, t in items]

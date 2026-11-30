@@ -1,0 +1,117 @@
+# Player 75, 3: M8, Sokal Keep (4:21), sortie 2b, from p75_02's `f9` (8,9): Ferran (8,10): PARLAY, LUX (this run's
+# first typed answer), TELL THE TRUTH: 0x4A26 255, 0x4AA7 254 (City Hall), 0x4A19 back to 0: a later patrol's word is
+# SAMOSUD (two lines: a typed answer fires once per its words). The stands (event 17, 12,0, past the armory's
+# illusionary wall): YES (0x4A21). The smithy (event 15, 15,6, SEARCH on): the hammer, YES (0x4A28). The barracks
+# (event 7, 4-6,2-4): with 0x4A26 255 and SEARCH on each step rolls 1 in 10 for the floorboard's gems (0x4A29):
+# `wander` until it's set. The frogs (event 6, 13-15,6-8; the third visit): COMBAT. Home by boat.
+marker M8
+area 4:21
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP, STINKING CLOUD
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|NORTH
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer WHAT PASSAGE CAN I SELL YOU|SOKAL
+answer A PALE FORM RISES|PARLAY
+answer A PACK OF UNDEAD|PARLAY
+answer WHAT DO YOU SAY|type:LUX
+answer TYPE A SINGLE WORD|type:SAMOSUD
+answer (TYPE A SINGLE|type:SAMOSUD
+answer GIVE THE PASSWORD|YES
+answer HAS THE CITY BEEN FREED|TELL
+answer THE CROAKING RISES|COMBAT
+answer WHAT DO YOU DO?|LEAVE
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE THE GEMS|YES
+norest
+tripend sback
+walk 8,10 avoid 1,5,8
+checkpoint ferran
+homeif sback spells
+walk 12,0 avoid 1,5,8,12
+cure
+checkpoint stands healthy
+homeif sback spells
+walk 15,6 avoid 1,5,8,12
+cure
+checkpoint smithy healthy
+homeif sback spells
+walk 5,3 avoid 1,5,8,12
+cure
+wander 5,3 4,3 6 avoid 1,5,8,12 until 4A29>=255
+cure
+checkpoint gems healthy
+checkpoint sback
+walk 7,15 avoid 1,5,8,12
+step S
+area 3:0
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+innheal
+prepare
+checkpoint shome3 healthy

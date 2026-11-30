@@ -1,0 +1,102 @@
+# Player 75, 4: M8's town work, from p75d5's shome3 (3:0 4,12, the inn; Sokal's three piles taken, 0x4AA7 254). City
+# Hall's clerk (0x4AA7 255; p74_09's route); gear: TOMAS readies the Mace +2 (the stands') over the Flail +1, ALWYN the
+# stands' Shield +1 over his plain shield (dropped: 15 gp); the shop (13,9 N): the spares sold (the smithy's Hammer +1,
+# the Long Sword +1, the Chain Mail +1: plate stays, AC 3 against 4; the Flail +1), the gems sold, the hidden names
+# identified, the coins pooled to GARRET (spread for the grade in p75_05).
+marker M8
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+advance GARRET,DURGIN
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP, STINKING CLOUD
+checkpoint t0
+restuntil 8
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+walk 4,12 through 9,25
+checkpoint thall
+ready TOMAS -FLAIL, +MACE +2
+trade GARRET SHIELD +1|ALWYN
+ready ALWYN -SHIELD, +SHIELD +1
+drop ALWYN SHIELD
+checkpoint tgear
+restuntil 8
+sellitems GARRET HAMMER
+sellitems DURGIN LONG SWORD
+sellitems ALWYN CHAIN MAIL
+sellitems TOMAS FLAIL
+sell gems identify gear
+pooltake GARRET rest
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+checkpoint tshop
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer TRAIN ONLY MAGIC USERS|snap:greetM:y

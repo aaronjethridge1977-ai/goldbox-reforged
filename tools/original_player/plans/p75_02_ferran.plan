@@ -1,0 +1,99 @@
+# Player 75, 2: M8, Sokal Keep (4:21), sortie 2a: to 8,9, beside Ferran Martinez (event 12, 7-8,10), by the empty
+# hall. From p75a1's shome (the inn, full spells; the army beaten). ECL4 block 21: 0x4A19 is 0 at each visit, so the
+# first undead patrol (event 3) asks for a word: PARLAY, SHESTNI (0x4A19 = 1: the later ones ask GIVE THE PASSWORD?
+# YES). A typed answer fires once a run and Ferran's prompt reads the same as the patrols', so this run stops beside
+# him (`f9`) and p75_03 types LUX first (p75b1: LUX went to a patrol).
+marker M8
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP, STINKING CLOUD
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|NORTH
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer WHAT PASSAGE CAN I SELL YOU|SOKAL
+answer A PALE FORM RISES|PARLAY
+answer A PACK OF UNDEAD|PARLAY
+answer WHAT DO YOU SAY|type:SHESTNI
+answer GIVE THE PASSWORD|YES
+answer HAS THE CITY BEEN FREED|TELL
+answer THE CROAKING RISES|COMBAT
+answer WHAT DO YOU DO?|LEAVE
+answer TAKE A BOAT BACK TO PHLAN|YES
+tripend off
+checkpoint s0
+walk 11,1 through 2,3,4,5,6,19,20,21,22,23,24,25
+walk 14,1 through 2,3,4,5,6,19,20,21,22,23,24,25
+step E
+area 4:21
+norest
+checkpoint sin healthy
+walk 8,9 avoid 1,5,8,12
+cure
+checkpoint f9
+# (the next leg is p75_03's, from here: it goes home first if the party is hurt or spell-spent)
