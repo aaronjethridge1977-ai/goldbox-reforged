@@ -71,6 +71,11 @@ Not yet checked in DOSBox unless it says so.
 - *CHECK PARTY* (EclCheckParty): keys are the address less 0x7FFF; Curse covers all eight thief skills (offsets
   0xA5-0xAC: 0x80A4-0x80AB), Pool only one (0x6BA7); the movement key is 0x9F (not sure: the cells' movement sits at
   0x11B; maybe the original's slip). Ours: `_party_check` takes Curse's keys and record layout.
+  **Curse's scripts (main chat 169, every block disassembled):** one CHECK PARTY in all, ECL4 block 32 0x8A42 (the
+  off-duty Zhentarim with loose purses), keyed 0x7CA5: Pool's pick-pockets cell moved +0x1100, not the 0x80A5 Curse's
+  handler takes, so by the rebuild it writes nothing, the result cell 0x7F79 keeps the 0 the AND before it left, and the
+  pickpocket offer after it never shows. No script uses the movement key. Ours: as the original (DOSBox first: walk
+  that street with a thief).
 - *PARTY STRENGTH* (EclPartyStr / EclPartyStrength): magic-user and cleric levels count the earlier class's levels too
   when that class is active (dual class). Ours: `party_strength()` for Curse.
 - *DAMAGE* (EclDamage): new bit 0x10, the full damage even on a made save (all three save paths). Ours: the bit for
@@ -81,13 +86,16 @@ Not yet checked in DOSBox unless it says so.
   writes the slot and the member's index from 0; none found: slot 255 and the last member's index. Ours' Pool
   emulation stays Pool's; Curse's is the plain search.
 - *SURPRISE 0x23* (EclSurprise): the same dice, but Curse writes the result outside the script banks (0x02CB), so the
-  surprise cell 0x7ECB is never set by it (per the rebuild; DOSBox first).
+  surprise cell 0x7ECB is never set by it (per the rebuild). **Moot for Curse's own scripts (main chat 169):** none
+  uses SURPRISE; they write 0x7ECB themselves (0, 1 or 2, about 20 places).
 - *CLEAR BOX 0x3D* (EclClearBox): Curse redraws the view frame, the party list and the place line, puts back the
   picture's first frame and marks the box cleared (EXIT unmarks it); Pool only blanked the view for 0x3C's text.
   Ours: a Curse branch.
 - *CALL 0x2D* (EclCall): the refresh key is 0x2E10 (Pool 0x2C90; Curse also reads the wall ahead again), the sound key
   0xB200 (Pool 0xBA03; an unknown sound plays the footstep); the duels, the step ahead (0xC01E) and the wall read
   (0xC018) as Pool; new 0x6803: the picture's next animation frame (wrapping), then a pause. Ours: those keys for Curse.
+  Curse's scripts call only four keys (main chat 169): 0x2E10 124 times, 0xB200 19, 0xC01E 13, 0x6803 11 (no duel, no
+  wall read).
 - *PICTURE* (EclPicture): ids from 120 (0x78) are full-screen pictures; others an animation, or a portrait when the head
   cell 0x7EE1 is set; no window frame outdoors. Ours: the full-screen path.
 - *LOAD FILES / PIECES* (EclLoadFiles): outdoors (0x4BE6 = 0) with argument 3 not 0xFF Curse loads the overland picture
@@ -105,8 +113,9 @@ Not yet checked in DOSBox unless it says so.
 - *The game loop* (GameLoop): with the previous-script cell 0 Curse starts script 1; the demo runs script 82; the
   overland screen whenever 0x4BE6 = 0 (Pool: its three wilderness scripts only); a load doesn't reload the script; the
   footstep cells 0x4BF0 / 0x4BF1. Ours: the start and load paths for Curse.
-- *Worth a DOSBox look first:* ~~CLOCK's two operands~~ (seen in the scripts, main chat 169); SURPRISE leaving 0x7ECB alone; CHECK PARTY's movement key; CALL
-  0x2E10 / 0x6803 on the first maps; the overland picture and full-screen ids.
+- *Worth a DOSBox look first:* the pickpocket check (above); CALL 0x2E10 / 0x6803 on the first maps; the overland
+  picture and full-screen ids. (Settled from Curse's scripts, main chat 169: CLOCK's two operands; SURPRISE and CHECK
+  PARTY's movement key are never used.)
 
 **camp** (main chat 168; from the rebuilds, not yet seen in DOSBox)
 - *The camp menu* (CampMainMenu): SAVE VIEW MAGIC REST ALTER FIX EXIT, FIX always there (checked in the rebuild); the
@@ -298,13 +307,83 @@ Not yet checked in DOSBox unless it says so.
 - *Worth a DOSBox look first:* Magic Missile at level 1; Lightning Bolt's length and a wall's bounce; Remove Curse
   unreadying the item; Enlarge at level 7+; a Spell Failure miscast (the spell kept?); Faerie Fire's last target.
 
+**effhndlr** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: magic resistance, Blink)
+- *The effect numbers* (InitEffectHandlers): Pool's meaning -> Curse's: 3 undead-slayer weapon -> Sticks to Snakes; 4
+  / 7 the Manual's training -> Dispel Evil / Faerie Fire; 13 Reduce (nothing) -> engulfed; 27 Feather Fall (nothing)
+  -> helpless; 35 the allies' Prayer -> Confusion; 50 rot stops healing -> fire-vulnerable; 54 the dragon's aura ->
+  cold-vulnerable; 57 mummy rot -> the engulf attack; 60, 63 (nothing) -> weapon resistance, Minor Globe; 68 the
+  ghoul's paralysis -> Feeblemind; 69 the drider's -> invisible to animals; 73 the rear-claw rake -> immune to breath
+  (the rake moves to 139); 74 bite-and-hold -> Spell Failure (the hold moves to 144); 75 blood drain -> Dragon Slayer;
+  76 -> bane weapon; 77 -> berserk; 81 dragon fear -> half damage; 82 mummy fear -> fire and cold resistance; 83
+  petrifying gaze -> the aimed gaze; 84 charm gaze -> absorbs electricity; 85 / 86 drain one / two levels -> resists
+  piercing / the acid spit; 87 rot touch -> eye rays; 90 Constitution against poison -> acid breath; 91 immune to
+  Magic Missile -> Cloudkill's clean-up; 96 silver or magic weapons only -> the hug attack; 103 gaseous escape -> +1d6
+  fire; 122 oil against mummies -> a paralysing touch; 123 silver halves -> a cold touch; 126 the gaze blocked by a
+  mirror -> a paralysing gaze; 128-139 (Pool's ready-item slots and item handlers) -> fire breaths, immunities,
+  banished by one weapon, the ranger's damage, entangle, confused berserk, lasting invisibility, the rake; new 140-146
+  (recently healed, recently cured, fear, zaps the attacker, bite-and-hold, Dispel Evil's touch, Giant Strength). The
+  same meaning under a new name: 15, 18, 26, 41, 42, 47, 48, 56, 62, 64-67, 70-72, 78, 94, 98, 104-121, 124, 125.
+  Ours: the handler table keyed by game (content), not Pool's numbers fixed in `special_affects.gd`.
+- *Magic resistance turned round* (MagicResistance): Curse's chance is the base plus 5 x (11 - caster level), Pool's
+  the base less it (checked in the rebuild): a low-level caster is resisted more (base 50 against level 6: 75%); the
+  byte wraps at high levels (the base-15 kind always resists level 15+). Ours: Curse's rule with the wrap.
+- *Racial bonuses by flags, not names* (EffDwarfThac0 / EffDwarfHitBonus and the gnome's, the dwarf's and gnome's AC):
+  +1 to hit when the target's type flags have the gnome or dwarf bit; -4 to be hit by a large (icon size 2) attacker
+  of the listed types, whatever its name. Ours: drop the name lists for Curse; read the flags.
+- *No Constitution bonus against poison* (90 gone): Curse's creation gives dwarves and halflings only the effect for
+  saves 2 and 4. Ours: no 0x5A for Curse's characters.
+- *Blink turned round* (EffBlinking): the blinker can't be struck while its initiative is 0 (Pool: above 0; checked in
+  the rebuild). Ours: depends on what 0 means in Curse's round.
+- *Invisibility* (EffInvisible): the -4 to hit only against an attacker without See Invisible (24); Pool always.
+- *Mirror Image* (EffMirrorImage): the absorb die is 1d(the byte div 16 + 1), but each absorbed spell takes 1 off the
+  whole byte (images high, level low) and it ends only at 0: 3 images at level 9 can absorb up to 57 spells (likely a
+  slip). Ours: follow Curse.
+- *Empty handlers*: Enlarge's and Strength's (12, 38) and Friends' (14) do nothing in Curse (the spells set the score
+  themselves, magic above). Ours: apply them where Curse does.
+- *Animate Dead's end*: the restored attack level adds the earlier fighter levels while that class is active.
+  *Spiritual Hammer*: its special byte 0xA0; Curse readies it on a temporary copy, so it still arrives unreadied.
+- *Items' effects* (Pool's ready-item, Gauntlets, aligned weapon, Boulder, hammer-gone handlers / one override
+  handler): readying adds the item's effect for good at strength 255 (Pool 12), its handler on removal set, run only
+  outside a fight (Pool always); no Gauntlets-to-18/00, aligned-weapon damage or "must have Giant Strength" here.
+  Ours: find Curse's rules for those items before porting.
+- *Gone from this unit*: the undead slayer, the Manual's training, rot, ghoul and drider paralysis, blood drain,
+  bite-hold, the dragon's aura and fear, mummy fear, the gazes, level drain, Magic Missile immunity, silver-only,
+  gaseous escape: level drain, rot, the vampire's gaze and gaseous escape are handled elsewhere or gone (to find).
+- *New spell effects*: Faerie Fire adds 2 to both stored AC values (cap 60; higher is better AC, so its target is
+  struck more easily); Confusion rolls d100 a round (1-10 flees, fear for 10; 11-60 confused, its turn ends; 61-80
+  berserk for 1; 81-100 "is enraged", nothing), a spell save at -2 ends it; Feeblemind sets Intelligence and Wisdom 7
+  and in a fight stops casting; Minor Globe stops spells under level 4; Dispel Evil -7 to hit for evil-flagged
+  attackers, its touch dispels one unless it saves; Sticks to Snakes spends its strength by the snakes' attacks and
+  ends the victim's turn; Entangle sets movement 0; Spell Failure does nothing here.
+- *New damage powers*: Dragon Slayer against type 3 (1d12 x 3 + 4 + Strength's damage, +2 to hit); the bane weapon +3
+  / +3 against type 8; the ranger + ranger level against flagged foes; +1d6 fire unless immune (20, 54, 61); a cold
+  touch 2d8; zaps an adjacent attacker for double its damage; absorbs electricity: healed a flat 8 (a d8 is rolled and
+  dropped; no cap).
+- *New defences*: weapon resistance (none from plain weapons, half from +1 and +2); half damage always; fire and cold
+  negated on a save when the spell allows one, else halved; piercing class 1 weapons do 1; immune to breath, magic,
+  debilitation, electricity; banished outright by one named weapon.
+- *New vulnerabilities*: fire-vulnerable +2 to saves against cold and double fire damage on a failed save;
+  cold-vulnerable +2 against fire and double cold damage while a save-game flag is 0, whatever the save.
+- *New conditions*: engulfed counts down and kills ("Suffocates") at 0; the paralysing touch holds for good unless it
+  saves (no elf exemption, unlike Pool's ghoul); berserk and confused berserk attack the first neighbour and join the
+  other side; fear's end clears charm and turned; recently cured resets a paladin's Cure Disease uses to (level - 1)
+  div 5 + 1; 27 (helpless) ends the figure's turn like 31 and 51-53.
+- As Pool (renamed or rewritten, about 50 handlers): Bless, Curse, Protection from Evil / Good, the resists, Charm,
+  Shield, Silence, Slow Poison, the stinking cough, blindness, disease, Bestow Curse, Haste, Slow, Protection from
+  Normal Missiles, Prayer, the troll's, regeneration, the poison attacks, paralysing hits, the dust, camouflage, ring
+  invisibility, the delayed revival, the touches, displacement, the halving and immunity handlers, fighting on at 0,
+  the elf's and half-elf's resistance, holy water, magic weapons needed, the boulder dodge, the acid spit.
+- *Worth a DOSBox look first:* magic resistance against a low- and a high-level caster; Mirror Image's count; Blink at
+  initiative 0; Faerie Fire's target struck more easily; cold-vulnerable ignoring the save; a dwarf's poison save
+  without the Constitution bonus.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
 identifiers aren't carried into this repo; a line under "Read" names the routine it read as a reference, as our code's
 comments do.
 
-- **effhndlr** (126 in Pool, 131 in Curse): 0 alike in text, 45 changed, 86 new, 81 gone.
+- **effhndlr** (126 in Pool, 131 in Curse; **read**, main chat 169): 0 alike in text, 45 changed, 86 new, 81 gone.
 - **magic** (73 in Pool, 116 in Curse; **read**, main chat 169): 0 alike in text, 18 changed, 98 new, 55 gone.
 - **eclvm** (55 in Pool, 59 in Curse; **read**, main chat 168): 3 alike in text, 42 changed, 14 new, 10 gone.
 - **charhlp** (51 in Pool, 52 in Curse; **read**, main chat 168): 0 alike in text, 41 changed, 11 new, 10 gone.
