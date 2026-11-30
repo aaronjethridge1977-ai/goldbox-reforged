@@ -6,6 +6,36 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 12:45 · M10: the Slums' troll room (2:20 0,14), City Hall · **PASS** (Player 76)
+
+Save `p76q1/m10final3` (3:0 4,12, the inn; `p2start/p76q1_m10final3`); `marker.py M10 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record` (it checks only the grade: M10's proof isn't in the markers' table form; checked by hand: **the pile 0x4AD9
+= 255, City Hall's Slums report 0x4ABB = 255**). Runs p76l1-p76q1, ~55 minutes. **Two losses on the rules** (p76m1,
+m2: `losses.md`), then **won by key turns** (p76n1: NESSA's Fireball at 23,9 in round 1, the ogres slept and killed,
+each fallen troll's corner cell held, the last troll killed at 20,6; ALWYN and FAELAR unconscious, no death).
+Town: TOMAS C6; FAELAR's sword back and 10 arrows; ALWYN's unidentified Short Sword sold (1,000 gp: a magic spare,
+nobody's weapon, sold before Jeremy's 11:59 gear review rule reached this step); the coins spread.
+- **The Lead's 11:55 asks:** DURGIN's Bracers AC 4 to NESSA: DURGIN stays AC 1 (they added nothing over plate),
+  **NESSA AC 5 -> 3**; her Bracers AC 6 kept in her pack. **ALWYN's "Ring +3" is a Ring of Feather Falling**
+  (START.EXE's item words 238 "Feather Falling", 167 "of", hidden: the record's 0x35 = 6; type 90, a Ring of Protection
+  is 93): no AC; DURGIN wears it (weight 0).
+- **Floor:** "the magic-users at MU5": NESSA MU5; **FAELAR is MU4** (12,410 XP; MU5 at 22,501): the marker has no
+  floor row, so this is to the Lead.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F5 | 28927 | 55/55 | 0 | 11 | 18/00 15 16 12 16 14 | Banded Mail +1, Potion Extra Healing +1, Ring, Shield +2, Short Sword +2 | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Shield +2, Short Sword +2, Two-Handed Sword +1 +3 vs Undead | - |
+| DURGIN | dwarf fighter/thief | F4/T5 | 12912 | 34/34 | 1 | 13 | 18/00 13 18 13 15 15 | Broad Sword +1, Potion Extra Healing +1, Gauntlets of Ogre Power +2, Plate Mail, Shield +1, Ring +3 | Broad Sword +1, Gauntlets of Ogre Power +2, Shield +1, Ring +3 | - |
+| ALWYN | human cleric | C5 | 27349 | 32/32 | -1 | 17 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Shield +1, Hammer +1 | Cloak of Displacement +2, Shield +1, Hammer +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER |
+| TOMAS | human cleric | C6 | 29593 | 34/34 | 2 | 16 | 15 13 16 14 15 15 | Shield, Plate Mail, Mace +2 | Mace +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER |
+| FAELAR | elf fighter/magic-user | F4/MU4 | 12410 | 20/20 | 3 | 15 | 18/27 15 13 13 15 17 | Broad Sword +1, Plate Mail, 10 Arrows | Broad Sword +1, Short Bow +1 | SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD |
+| NESSA | human magic-user | MU5 | 29184 | 23/23 | 3 | 19 | 15 16 18 14 16 13 | Ring Of Protection +1, Quarter Staff +1, Bracers AC 4 +6 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1, Bracers AC 4 +6 | SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL |
+
+Coins: copper 0, silver 0, electrum 0, gold 0, platinum 8273; gems 3, jewellery 8.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion Extra Healing; GARRET: Potion of Giant Strength; GARRET: Clerical Scroll (ANIMATE DEAD, CURE BLINDNESS); GARRET: Magic User Scroll (READ MAGIC, FIREBALL); DURGIN: Potion Extra Healing; DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Potion; DURGIN: Clerical Scroll (CAUSE BLINDNESS); ALWYN: Potion Extra Healing; ALWYN: Clerical Scroll With 3 Spells (HOLD PERSON, CURE BLINDNESS, BESTOW CURSE); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; TOMAS: Clerical Scroll With 3 Spells (PRAYER, REMOVE CURSE, ANIMATE DEAD); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Magic User Scroll With 1 Spell (BLINK); TOMAS: Magic User Scroll With 1 Spell (BLINK); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); NESSA: Magic User Scroll With 2 Spells (BURNING HANDS, MIRROR IMAGE).
+Movement: GARRET 9, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 9.
+PARTY STRENGTH: 47 (the original's figure, GAME.OVR 0x200C).
+
 ## 2026-11-30 11:47 · M9: the Temple of Bane (1:24) · **PASS** (Player 76)
 
 Save `p76k1/m9final2` (3:0 4,12, the inn; `p2start/p76k1_m9final2`); `marker.py M9 --front=GARRET,DURGIN,ALWYN,TOMAS

@@ -6,6 +6,19 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, the Slums' troll room (2:20 0,14, event 20: 2 ogres, 4 trolls), party B at F5/C5/MU5: 2 losses, won by key turns (Player 76)
+
+- **p76m1, p76m2 (rules, `focus TROLL`, `advance GARRET,DURGIN,ALWYN`; the lab's `logs/p76m1.*`, `p76m2.*`; no film):**
+  the party destroyed both times, ~8 minutes each. The rules never laid NESSA's Fireball (the trolls in contact: no
+  member may be within 3 of the point), three fighters spent turns walking to the same fallen troll's square, and the
+  three back trolls rose at 36 HP. Before them p76l1 stalled (every troll down, FAELAR's bow turn DELAYed back to him
+  for ever: tactics.py now QUITs a second DELAY in a row).
+- **p76n1 won by key turns** (`p76_08_trolls_kt.plan`, field reads `logs/p76n1.field/`): round 1 NESSA's Fireball at
+  23,9 (4 squares from the nearest member: the back trolls and an ogre burned; the burned contact troll died for good),
+  the ogres slept and killed, then each fallen troll's corner cell held (GARRET, then NESSA on 27,11, DURGIN on 26,11)
+  while GARRET and TOMAS killed the last troll out at 20,6. ALWYN and FAELAR unconscious, no death; the pile (0x4AD9
+  255) and City Hall (0x4ABB 255). The clouds held nothing (four casts).
+
 ## 2026-11-30, the Temple of Bane (1:24, GEO1 block 24), party B: 1 loss, won at the next prepared try (Player 76)
 
 - **The big fight (MACE, 5 orc leaders, 20 + 30 orcs: ECL1 block 24 0xAB99), p76f2 (992 s; the lab's `logs/p76f2.*`, no film: a plan fault):** the

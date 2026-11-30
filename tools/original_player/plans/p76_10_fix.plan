@@ -1,0 +1,17 @@
+# Player 76, 10: M10's fixes, from p76p1's m10final2 (3:0 4,12, the inn). p76o1's trade found nothing (`trade` takes
+# only an unreadied item: DURGIN's bracers were readied) and NESSA's Bracers AC 6 came off (AC 9): DURGIN unreadies the
+# Bracers AC 4, trades them to NESSA, she readies them (the Lead 11:55). TOMAS's 300 pp pass his allowance with his
+# unreadied scrolls: 165 to DURGIN (plate: movement 6 holds); NESSA 20 to DURGIN (her movement byte reads 6).
+marker M10
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks FAELAR SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+checkpoint z0
+ready DURGIN -BRACERS AC 4
+trade DURGIN BRACERS AC 4|NESSA
+ready NESSA +BRACERS AC 4
+coins TOMAS PLATINUM 165|DURGIN
+coins NESSA PLATINUM 20|DURGIN
+checkpoint m10final3
