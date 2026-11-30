@@ -1321,6 +1321,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 Lab `p77/` (`reload.txt`, `m10_checkin.txt`, `gear_*.txt`, `ecl4_10.txt` (ECL4 block 10 listed), `mktrip.py`). Every
 run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`.
 
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M10 | (marker.py's level floor) | - | **M10 PASS** again on the Lead's table and floor |
+| gear review 1 | `p77_01_gear.plan` | p77a1 | GARRET the two-hander, TOMAS Shield +2 and the Gauntlets, FAELAR Short Sword +2 |
+| trip 1 | `p77_02_g1.plan` | p77b1-e1 | b: the gateway answered LEAVE; c: answered GRAVEYARD on the way out; d: the walk to 13,28 took the boat; e: home (the claws) |
+| trip 2, ALWYN C6 | `p77_03_g2`, `p77_04_train` | p77f1, g1 | the skeleton army; ALWYN C6 |
+| trip 3, town | `p77_05_g3`, `p77_06_town`, `p77_08_arrows` | p77h1-n1 | **the marble chest**, the giant skeleton, the west tower's skeletons; h-j: no route / `search off`; l, m: the shop locked (the hour) |
+| trip 4, town | `p77_07_g4`, `p77_09_town` | p77o1-q1 | **summoner 1** (o1 drained, o2 a death, o3-o4 no route on); the south tower's zombies; GARRET F6 |
+| trip 5, town | `p77_10_g5`, `p77_11_town`, `p77_13_ident` | p77r1-u1 | **summoner 2**; the bandits; coins; `sell identify` |
+| trip 6 | `p77_12_g6` | p77v1-y1 | **the objects** (the Wand of Lightning Bolt), the zombies, the mummies (DURGIN's rot: x1 driders, y1 the temple) |
+| town | `p77_14_train`, `p77_15_town`, `p77_17_train` | p77z1, A1, E1 | DURGIN F5/T5, FAELAR F5/MU4; the wand to NESSA; NESSA MU6 (Lightning Bolt) |
+| trip 7 | `p77_16_g7.plan` | p77B1-D6 | B: no route to 9,5; C: home from 8,9 (spells spent on a band); **D1-D5 lost at the wights**: stopped (losses.md 15:41) |
+
+**The measure (Player 77, 12:51-15:45):** ~60 tries; 8 losses (o1, o2 the first summoner; x1 driders; D1-D5 the
+wights), no death in a won fight (DURGIN down at the mummies, cured); plan faults: the gateway's answer both ways, the
+boat crossed, `search on/off` against the autosearch, no routes past finished events (three times), the temple's NO,
+the shop's hour after the inn, the identify's last screen, the coins at the line. XP 28,927 -> 41,558 (GARRET),
+12,912 -> 18,230 (DURGIN), 27,349 -> 39,980 (ALWYN), 29,593 -> 42,224 (TOMAS), 12,410 -> 18,152 (FAELAR), 29,184 ->
+41,595 (NESSA). **Resume:** `p2start/p77E1_n7home` (3:0 4,12, the inn, full spells; M11 in progress); the next trip is
+`p77_16_g7.plan` (its first lines move ALWYN's and TOMAS's copper to FAELAR) as the Lead answers 15:41.
+
 - **`marker.py`** reads a level floor ("Floor: NESSA at MU5; a multi-class magic-user at half"): the class's XP for the
   level (Pool's magic-user table), for that class's members only, multi-class at half (the Lead 12:51). M10 PASS again.
 - **`gear.py <save> [--front=..] [--foes=M11|<mon>:<NAME>,..] [--shop] [--keep=NAME:WORDS,..] [--plan=<plan>]`**, the
