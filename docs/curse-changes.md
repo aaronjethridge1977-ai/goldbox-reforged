@@ -30,7 +30,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
-   inverse** (both seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
+   inverse** (both seen); **an arrow at the fight menu goes into MOVE with that step** (seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
    cures, members not okay skipped; its rest time seen, the budget 14 + 27 a cleric, pinned with two parties); a
    resumed REST works the study hours
    out again (seen; ours already does); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
@@ -718,7 +718,12 @@ Not yet checked in DOSBox unless it says so.
   computer's test differs). *BANDAGE* now shared with the computer's turns.
 - As Pool: the next figure (highest initiative, ties to a d100, then the later), DELAY, the DONE menu (GUARD with a
   melee or thrown weapon), the cheat keys, Space, the speed menu, a bump's attack.
-- *Worth a DOSBox look first:* an arrow key at the fight menu; a Bless-type start effect firing once or more a turn.
+- *Worth a DOSBox look first:* a Bless-type start effect firing once or more a turn.
+- **Seen in DOSBox twice (main chat 175, the royal guards' fight, lab `data/c175/fs/topatrol.sh`): an arrow key at the
+  fight menu goes straight into MOVE and takes the step.** PHILIPPE's menu (MOVE VIEW AIM CAST QUICK DONE), Left: the
+  figure one square west, the bar "MOVE/ATTACK, MOVE LEFT = 11" (12 before; frames `data/c175/mood/ca0.png`, `fs/kp_0.png`);
+  Esc back to the menu put him on his first square; then Right (an ally there): "ATTACK ALLY: YES NO", NO: still in
+  MOVE with 12 left. Ours for Curse: the arrows at the fight menu open MOVE with that step (per game).
 
 **saveload** (main chat 169; a reading agent's lines, spot-checked: the free-space sum, the import's 300 platinum)
 - *The save's tail* (SaveGame): after the script image, the position at 0x3201, the previous and current screen states
