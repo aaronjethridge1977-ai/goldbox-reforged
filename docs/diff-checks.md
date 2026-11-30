@@ -212,8 +212,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   member's own turn (combat.gd), and LIRA had none after the cast. With `m.refresh_load_word()` after
   `CharacterSheet.spend_use` in `combat_spells.gd` `cast()` (lab `data/c168/use/load_after_use.patch`) 623 MATCHES and
   the full set stays 610/610 (`use/full.log`). Combat's file: a ready edit on the board; 623 is held (`seal.sh --hold`)
-  and joins the set with the fix; one known-differences line until then. USE on an unreadied item does nothing in the
-  original ("MUST BE READIED" on row 24 per the rebuild; the scroll's page only once readied).
+  and joins the set with the fix; one known-differences line until then. USE wants the item readied (the rebuild's ItemsMenu;
+  the scroll's page came only once it was).
 - **624 (main path, input):** the same fight: LIRA CAST, CAST (STINKING CLOUD), MANUAL (the cursor on LIRA), Up x3, Left
   x2 (a back-row GHOUL: TARGET not offered, CENTER EXIT only), Down (the WIGHT: TARGET offered), TARGET; the rest QUICK
   (`data/c168/turn/ofman.sh`, twice the same): **MATCH**; one Left fewer breaks it. The set is 611 (620-622, 624; 623
