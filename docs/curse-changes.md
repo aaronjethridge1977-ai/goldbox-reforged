@@ -74,8 +74,11 @@ Not yet checked in DOSBox unless it says so.
   **Curse's scripts (main chat 169, every block disassembled):** one CHECK PARTY in all, ECL4 block 32 0x8A42 (the
   off-duty Zhentarim with loose purses), keyed 0x7CA5: Pool's pick-pockets cell moved +0x1100, not the 0x80A5 Curse's
   handler takes, so by the rebuild it writes nothing, the result cell 0x7F79 keeps the 0 the AND before it left, and the
-  pickpocket offer after it never shows. No script uses the movement key. Ours: as the original (DOSBox first: walk
-  that street with a thief).
+  pickpocket offer after it never shows. No script uses the movement key. **Seen in DOSBox twice (main chat 169):** the
+  shipped party (TRAVIS a thief 5) stepping onto Zhentil Keep's 13,7 (map 32, event code 30) from 13,6 gets "SOME
+  ZHENTIL KEEP GUARDS COME CRASHING OUT OF THE TAVERN..." (the 0x8D8E branch); the save after: 0x4CE5 = 2 (the branch
+  ran), 0x7F79 = 0 (lab `data/c169/clk/`, saves H and I). The original's slip: the offer is unreachable. Ours: as a
+  slip under the original-bugs rule (play may offer it; checks run as the original).
 - *PARTY STRENGTH* (EclPartyStr / EclPartyStrength): magic-user and cleric levels count the earlier class's levels too
   when that class is active (dual class). Ours: `party_strength()` for Curse.
 - *DAMAGE* (EclDamage): new bit 0x10, the full damage even on a made save (all three save paths). Ours: the bit for
@@ -377,6 +380,143 @@ Not yet checked in DOSBox unless it says so.
   initiative 0; Faerie Fire's target struck more easily; cold-vulnerable ignoring the save; a dwarf's poison save
   without the Constitution bonus.
 
+**eclmenu** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: the banks, the skip's CLOCK)
+- *The script memory's banks* (GbvmZone, ReadGbvm, WriteGbvm, LoadEclScript): flags 0x4B00-0x4EFF (Pool
+  0x4900-0x4CFF), the character bank 0x7C00-0x7FFF (Pool 0x6B00-0x6EFF), the third bank 0x7A00-0x7BFF (Pool
+  0x9700-0x98FF), the script 0x8000-0x9DFF (Pool 0x9900-0xB6FF; checked in the rebuild); the name cell 0x7C00; the sky
+  redraws on writes to 0x4BFD / 0x4BFE. Ours: `ecl_vm.gd`'s ranges and load address from the game (a table per game,
+  as `tools/ecl.py` finds the load address).
+- *Writing the 3D-view flag* (WriteGbvm): a changed value written to 0x4BE6 switches the screen between the overland
+  (0) and the 3D view. Ours: new.
+- *New character reads* (SpecialReadZ1): Intelligence (+0x15), race (+0x72), class (+0x73), gender (+0xD6), the
+  magic-user level with earlier levels while active (+0xC9) and bit 0 of a per-character script flag (+0xE4); the
+  status read (+0x100) gives 0 once after a failed lookup. Ours: those reads for Curse.
+- *Skipping a command under an IF* (SkipEclCmd): SETUP MONSTER skipped as 3 operands (Pool 2: Pool's mismatch, both
+  run it with 3), FIND SPECIAL and DESTROY ITEMS as 1; **CLOCK still skipped as 1** though it runs with 2 (checked in
+  the rebuild): a skipped CLOCK would desync. Curse's two CLOCKs follow a GOTO, not an IF (main chat 169), so it never
+  shows. Ours: skip by the full decode, as now.
+- *A monster's figure off the 3D view* (DisplayMonster): Pool draws the sprite at distance 2 outdoors; Curse draws
+  nothing off the 3D view and redraws the map. "Loading...Please Wait" is light green (Pool white). Ours: no figure
+  off the 3D view for Curse.
+- As Pool: the fight-alone clone, the packed text, comparisons, the GOSUB stack, the operands, sight distance, the
+  party's movement extremes, ROB's items and coins, the Charisma table, the NPC, status, side and quick-fight writes,
+  the wall sets, the position and facing writes, the member pick; Curse also guards writing an empty string.
+- *Worth a DOSBox look first:* a script writing 0x4BE6 inside an area (does the screen flip?); a SETUP MONSTER outside
+  a 3D area (no figure).
+
+**viewchar** (main chat 169; a reading agent's lines, spot-checked: lay on hands, the scroll read)
+- *The VIEW menu* (ViewCharMenu): no "VIEW:" prompt; a paladin gets HEAL and CURE before EXIT; the spell check covers
+  84 memorised slots (Pool 21). Ours: per game.
+- *Lay on hands* (- / CanHeal, PaladinLayOnHands): a paladin (or a dual-class one whose paladin levels are active),
+  OK, outside a fight, not healed within a day: "Heal whom?", the member gains 2 HP a paladin level ("<name> feels
+  better", or "is unaffected"), then a 1,440-minute timer (checked in the rebuild). Ours: new.
+- *Cure disease* (- / CanCure, PaladinCureDisease): the same tests and a use left; "Cure whom?"; a member not diseased
+  gets "is not diseased" and "cure anyway:" yes / no; six disease effects go, a use is spent, "<name> is cured"; a
+  7-day timer refills the uses to (paladin level - 1) div 5 + 1 (1 at creation). Ours: new.
+- *The sheet* (DisplayChar): no portrait; LEVEL shows a dual-class character's earlier class as old / new levels once
+  active; a shared frame routine. Ours: per game.
+- *Spell lists' titles* (SpellMenu): "Spells in Grimoire" (Pool "in Spell Book"), "to Choose" ("to choose from"), "to
+  Memorize" ("to be memorized"), "to Scribe" ("to be scribed"); the frame differs by place. Ours: Curse's words.
+- *Reading a scroll* (UseItem): cast only by a magic-user or cleric (current or earlier class); else a thief over
+  level 9 on 1d100 <= 75 (checked in the rebuild), anyone else "oops!" and nothing; Pool's lowering of spell numbers
+  over 56 by 23 is gone. Ours: the class test and the thief's roll for Curse.
+- *A readied item's power* (ToggleItemEffect, ToggleReadyItem): Curse sorts by the special byte's low 7 bits: 0 the
+  effect handler; 1 doubles magic-user slots of levels 1-3 (unreadied: the slots rebuilt, extra memorised spells
+  forgotten); 2 and 10 Dexterity (2 with thief skills), 11 thief skills; 4 alignment-bound (a wrong owner can't keep
+  it readied and takes the effect div 16 as magic damage); 5 Strength; 6 Constitution and Charisma; 8 the ability the
+  effect names; 12 Intelligence; 13 Strength and Intelligence; 9 ends Spiritual Hammer when unreadied. Ours: new for
+  Curse's items.
+- *An item's raw fields* (ViewItemDetail): V on the item menu (not on the bar) shows the record's fields; likely a
+  developer screen. *Coin menus*: "Select type of coin " gains SELECT before EXIT. Ours: SELECT for Curse; V left out
+  unless DOSBox shows it.
+- As Pool: the ability column, money rows, LEVEL / EXP, the AC / HP / THAC0 / damage / encumbrance / movement block
+  (haste and slow still swapped), weapon, armour and status rows, Home / End, the item menu's words and tests, the
+  carrying limit, identify, sell, join, halve, trade and the scribe warning.
+- *Worth a DOSBox look first:* a paladin's VIEW (HEAL, CURE, no prompt); a fighter reading a magic-user scroll
+  ("oops!"); V on the item menu.
+
+**classcal** (main chat 169; a reading agent's lines, spot-checked: the class change's ability test, the Wisdom slots)
+- *Changing class, new* (- / ChangeClass, QualifiesForClass, IsHuman, FirstEarlierClass): HUMAN CHANGE CLASS (H) on
+  the party menu, shown only with a training hall set (or free training) and no earlier class yet: once a character.
+  The list holds the race's classes that differ from the current one, where every ability the current class needs at
+  9+ is 15+ and every one the new class needs at 9+ is 17+ (permanent scores; checked in the rebuild), and the
+  alignment fits; none: "<name> doesn't qualify." On a pick: XP 0, attacks 2, the old level kept as the earlier level
+  and the highest level noted; level 1 in the new class (a cleric one first-level slot; a magic-user one slot and
+  Detect Magic, Read Magic, Enlarge, Sleep); memorised spells cleared; "<name> is now a 1st level <class>."; items the
+  new class can't use unreadied unless cursed. Ours: to build.
+- *When the earlier class counts again* (EarlierClassActive, RecalcClassStats): once the new class's level passes the
+  level noted at the change: then for THAC0 (the better), the third half-attack (fighter or paladin over 6, ranger
+  over 7), spell slots, the cleric's Wisdom slots and thief skills; the item mask adds the earlier class only below
+  the highest level. Ours: with dual class.
+- *Attacks*: 3 half-attacks for a fighter or paladin over 6 and a ranger over 7 (Pool's routine the fighter only);
+  never back to 2 except by the class change. Ours: `apply_class_tables` already has these.
+- *Spell slots* (RecalcSpellSlots): five spell levels (Pool three); a paladin adds cleric slots from level 9; a ranger
+  druid slots (levels 1-3) and magic-user slots (1-2) from level 8 and knows every druid spell; clerics never get
+  Animate Dead (36) this way; each readied item with special 0x81 doubles magic-user slots of levels 1-3. Ours: five
+  levels, paladin, ranger, the item.
+- *Wisdom's slots* (AwardWisdomBonus / RecalcClericSlots): as Pool for 13-17, plus a fourth-level slot at 18+ when
+  that level has slots (checked in the rebuild). Ours: the fourth-level step.
+- *Saves* (RecalcSaves): the best table value over the classes; new for save 0 (poison): a dwarf, a halfling or one
+  with a readied 0x86 item gets a Constitution change (4-6 +1, 7-10 +2, 11-13 +3, 14-17 +4, 18 +5), and anyone
+  Constitution 19+ (+1 to +4); as rebuilt the change is added to the number to roll, so it makes the save harder
+  (DOSBox to settle); the earlier class's pass looks at one class only, so earlier levels never help saves. Ours:
+  after DOSBox.
+- *Thief skills* (RecalcThiefSkills): earlier thief levels added once active; item 0x82 (a thief under 4 counted as 4,
+  else +10 to every skill) and 0x8B (skills at level 5 or 7 and +5); without a 0x8B item the +5 is read from a
+  leftover value (as rebuilt); Dexterity under 9 reads past the table. Ours: both items.
+- *Unreadying on a recompute*: every recompute unreadies an uncursed item no class in the mask may use. Ours: with
+  dual class.
+- *Worth a DOSBox look first:* a dwarf's poison save at Constitution 18 against a human's; a fighter 5 changed to
+  thief, before and after thief 6; the H item after one change; a ranger over 8's spells.
+
+**chargen** (main chat 169; a reading agent's lines, spot-checked: the starting XP and money)
+- *A new character's XP and training* (CreateCharacterMenu, TrainingMenu): 25,000 XP, split 12,500 for two classes,
+  8,333 for three (checked in the rebuild); after each roll it trains silently and free as far as that reaches; a
+  magic-user learns Magic Missile at level 2, Stinking Cloud and Charm Person at 3, Knock at 4, Fireball at 5. Ours:
+  new.
+- *Rolls*: each ability the best of six 3d6 + 1 (Pool 3d6); percentile Strength at 18 for fighters, rangers and
+  paladins (Pool fighters); "Reroll stats?" for Pool's "Keep this character?"; after the name "Save <name>?". *Money*:
+  300 platinum always (the old dice still rolled, unused). Ours: per game, the unused rolls kept for the dice stream.
+- *Starting spells and extras*: a magic-user starts with Detect Magic, Read Magic, Enlarge, Sleep (Pool Shield for
+  Enlarge); a paladin one Cure Disease use and lasting Protection from Evil; a ranger the ranger's damage effect.
+  *Races*: dwarves, halflings and now gnomes one Constitution save effect (for Pool's poison and spell ones); no
+  half-orcs; a cleric / ranger gets an age (Pool 0).
+- *Hit points* (RollFirstLevelHp, ConHpBonus, HpMaximum): Pool's two-thirds-of-a-die floor at level 1 gone; each roll
+  the better of two; hit dice stop at cleric 10, druid 15, fighter 10, paladin 10, ranger 11, magic-user 12, thief 11,
+  monk 19, then a fixed gain (fighter, paladin 3; ranger, cleric, thief 2; magic-user 1) and no Constitution bonus;
+  fighters, paladins and rangers +1 at Constitution 17, +2 at 18, +3 at 19-20, +4 at 21-23, +5 at 24-25; a first-level
+  ranger doubles it. Ours: `con_hp_bonus` and the roll per game.
+- *Training* (TrainingMenu): caps: dwarf fighters 9 (8 or 7 by Strength), elf magic-users 11 (10 at Intelligence 17, 9
+  below), half-elf rangers as half-elf fighters, half-elf magic-users 8 (7, 6); outside creation a multi-class trains
+  one class a visit (the one whose next level costs most); a ranger over 8 picks a spell each training; a dual-class
+  gains no HP until the new class passes the old level; no fee after the game is won. Ours: the caps and rules per
+  game.
+- *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; QUIT asks "Game not saved.
+  Quit anyway?"; J with a command-line word toggles free training. *Add character*: "Add from where?" Curse / Pool /
+  Hillsfar; a paladin won't join evil ("paladins do not join with evil scum"), a fourth ranger is refused ("too many
+  rangers in party"), an evil one won't join a paladin ("will tolerate no evil!"). Ours: the import menu and the three
+  refusals.
+- *Modify*: while XP is 0, 8,333, 12,500 or 25,000 and no class change; an eighth row edits the name; lowering stops
+  at the class minimum (Pool the race minimum). *The icon*: no portrait step; one icon editor (parts head 0-13, weapon
+  0-31; two colours on six parts; small / large; "Is this icon ok?"). *Drop* deletes the files. Ours: per game.
+- *Worth a DOSBox look first:* a new magic-user (level 5, the five spells); a fighter / magic-user at a hall with XP
+  for both; the three join refusals; a Constitution 17 ranger's first HP.
+
+**money** (main chat 169; a reading agent's lines, spot-checked: the plus roll, the share)
+- *A random item's plus* (RandomBonus): +1 on a d20 of 1-14, +2 on 15-20, no +3 (Pool +3 on a 20; checked in the
+  rebuild): random bracers only AC 6 or 4. Ours: the +3 band goes for Curse.
+- *Random scrolls* (GenerateRandomItem): each of 1d3 spells rolls level 1d5 (Pool 1d3), magic-user 4th and 5th from
+  81-89 and 91-94, cleric from 66-76; cleric 3rd is 37-44, so no Animate Dead on a scroll; 300 a level as before.
+  Ours: wider rolls.
+- *Fixed kinds*: kind 21 gives a Javelin of Lightning one time in five; 71 Healing on 1-5, Extra Healing on 6-8 of a
+  d8 (Pool a d11); 84 and 92 Giant Strength; 78 and 79 a Wand of Magic Missiles; 63 and 67 Gauntlets of Ogre Power; 69
+  and 70 nothing. Ours: Curse's table.
+- *SHARE* (ShareMoney): a member with room takes one more coin of the remainder when one coin fits (Pool: only when
+  the whole remainder fits). *TRADE*: the coins' weight goes to the receiver (Pool gave it back to the giver: a slip).
+  *TAKE*: "Select type of coin " with SELECT. Ours: per game (Pool's slip under ORIGINAL'S BUGS, if ours has it).
+- As Pool: coin values, the carrying limit, a coin's weight, overload, pooling, gems and jewellery, the amount entry.
+- *Worth a DOSBox look first:* SHARE of 7 gold among 3; TRADE then both weights; a run of random bracers.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
@@ -389,20 +529,20 @@ comments do.
 - **charhlp** (51 in Pool, 52 in Curse; **read**, main chat 168): 0 alike in text, 41 changed, 11 new, 10 gone.
 - **cbtacts** (38 in Pool, 44 in Curse; **read**, main chat 168): 0 alike in text, 21 changed, 23 new, 17 gone.
 - **camp** (22 in Pool, 30 in Curse; **read**, main chat 168): 0 alike in text, 20 changed, 10 new, 2 gone.
-- **eclmenu** (32 in Pool, 33 in Curse): 2 alike in text, 29 changed, 2 new, 1 gone.
+- **eclmenu** (32 in Pool, 33 in Curse; **read**, main chat 169): 2 alike in text, 29 changed, 2 new, 1 gone.
 - **fxengine** (23 in Pool, 29 in Curse): 1 alike in text, 21 changed, 7 new, 1 gone.
-- **viewchar** (20 in Pool, 27 in Curse): 0 alike in text, 20 changed, 7 new, 0 gone.
+- **viewchar** (20 in Pool, 27 in Curse; **read**, main chat 169): 0 alike in text, 20 changed, 7 new, 0 gone.
 - **combatst** (22 in Pool, 24 in Curse; **read**, main chat 168): 1 alike in text, 18 changed, 5 new, 3 gone.
 - **blit** (19 in Pool, 30 in Curse): 5 alike in text, 14 changed, 11 new, 0 gone.
 - **cbtmap** (22 in Pool, 23 in Curse): 1 alike in text, 21 changed, 1 new, 0 gone.
-- **money** (21 in Pool, 22 in Curse): 0 alike in text, 21 changed, 1 new, 0 gone.
+- **money** (21 in Pool, 22 in Curse; **read**, main chat 169): 0 alike in text, 21 changed, 1 new, 0 gone.
 - **textrend** (19 in Pool, 22 in Curse): 1 alike in text, 17 changed, 4 new, 1 gone.
-- **chargen** (18 in Pool, 19 in Curse): 0 alike in text, 16 changed, 3 new, 2 gone.
+- **chargen** (18 in Pool, 19 in Curse; **read**, main chat 169): 0 alike in text, 16 changed, 3 new, 2 gone.
 - **saveload** (13 in Pool, 19 in Curse): 0 alike in text, 11 changed, 8 new, 2 gone.
 - **menucore** (19 in Pool, 20 in Curse): 1 alike in text, 18 changed, 1 new, 0 gone.
 - **daxio** (17 in Pool, 19 in Curse): 3 alike in text, 13 changed, 3 new, 1 gone.
 - **combatai** (14 in Pool, 15 in Curse): 0 alike in text, 13 changed, 2 new, 1 gone.
-- **classcal** (4 in Pool, 13 in Curse): 0 alike in text, 2 changed, 11 new, 2 gone.
+- **classcal** (4 in Pool, 13 in Curse; **read**, main chat 169): 0 alike in text, 2 changed, 11 new, 2 gone.
 - **gametime** (14 in Pool, 15 in Curse): 0 alike in text, 14 changed, 1 new, 0 gone.
 - **combat** (13 in Pool, 13 in Curse): 0 alike in text, 12 changed, 1 new, 1 gone.
 - **explore** (13 in Pool, 13 in Curse): 0 alike in text, 12 changed, 1 new, 1 gone.
