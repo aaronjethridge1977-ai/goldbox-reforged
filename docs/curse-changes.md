@@ -353,6 +353,14 @@ Not yet checked in DOSBox unless it says so.
 - *Worth a DOSBox look first* (main chat 171: the tavern brawl offers no CAST; a save before a real fight needed; a level-1
   magic-user is made by +0x10E, +0xE5 and the experience +0x127, `data/c171/mm/mk.py`): Magic Missile at level 1; Lightning Bolt's length and a wall's bounce; Remove Curse
   unreadying the item; Enlarge at level 7+; a Spell Failure miscast (the spell kept?); Faerie Fire's last target.
+- **Seen in DOSBox twice (main chat 172): Magic Missile at level 1 fires one missile.** The fight save: lab
+  `data/c172/fs/` (`mk2.py`: Tilverton 5,10 E, PHILIPPE magic-user 1 with Magic Missile memorized at +0x1E, ECL 4C06 = 1
+  and 4C05 = 1, so a patrol stops the party within a few steps; NO to "SURRENDER?" starts the royal guards' fight;
+  `topatrol.sh`). PHILIPPE's CAST on a ROYAL GUARD in reach: "ROYAL GUARD TAKES 5 POINTS OF DAMAGE FROM MAGIC", one
+  message; the second fight: "TAKES 3", the guard 14 -> 11 on AIM's sheet. Pool's level 1 does nothing (original-bugs 1);
+  Curse's is the rule. Also seen once each: a spell aborted at the AIM prompt (EXIT, ABORT SPELL? YES) is lost from
+  memory and ends the caster's turn (as Pool); CAST shows only with a spell in memory; AIM's NEXT steps onto foes out of
+  range too, their sheet shown with no TARGET.
 
 **effhndlr** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: magic resistance, Blink)
 - *The effect numbers* (InitEffectHandlers): Pool's meaning -> Curse's: 3 undead-slayer weapon -> Sticks to Snakes; 4
@@ -715,6 +723,13 @@ Not yet checked in DOSBox unless it says so.
   bounds, the icon-visible test, scrolling, a creature's cell, size and slot, the arena's edges (50x25).
 - *Worth a DOSBox look first:* a foe acting out of sight (does the view stay?); a member knocked down (the flashing
   icon); a 1x1 member walking through a Stinking Cloud (does the cloud cell under it go?).
+- **Seen in DOSBox (main chat 172, the royal guards' fight, lab `data/c172/fs/`):** *the view stays on the party while
+  foes act out of sight*: every view change saved through two rounds (`vlook.py`, 13 views): the guards walk in at the
+  view's top edge and the view never moves to one still off it (guards moved, MOVE/ATTACK on the bottom line, the view
+  unchanged); in the earlier fights the guards likewise appeared only as they came near. *A member knocked down*: three
+  falls (`s3`: MATHEW, MARK, TRAVIS poked to 2 HP; `guardall.py`): "<name> GOES DOWN AND IS DYING" with the skull
+  icon on the member's cell, then the lying figure; "YOUR TEAMMATE IS DYING" on the bottom line. The 9 flashes 10 ms
+  apart are too quick for the lab's screen polls (~70 ms): the skull frame seen each time, the count not.
 
 **explore** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: Knock on a wizard-locked door, Bash)
 - *The locked-door menu* (ResolveMovement): on a wizard-locked door (kind 3) Curse offers Knock only when someone has
