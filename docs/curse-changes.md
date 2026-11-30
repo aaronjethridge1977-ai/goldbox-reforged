@@ -36,7 +36,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
    15 fixed by default, original-bugs C1; both seen); the temple's HEAL at 5,000, sixth in the list, to the maximum
-   less 1d4 even below the member's HP (seen: a slip question to the Lead); Curse's treasure tables, random items'
+   less 1d4 even below the member's HP (seen; fixed by default, original-bugs C3); Curse's treasure tables, random items'
    plus and scrolls; monsters' items to the pile with no roll; the prime-requisite +10%; the NPC's cut per game.
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
@@ -807,7 +807,8 @@ Not yet checked in DOSBox unless it says so.
 - **Seen in DOSBox three times (main chat 171):** HEAL sets HP to the maximum less 1d4 **even below what the member
   had**: MATHEW 46 of 49 -> 45, then 45 -> 46; MARK 48 of 51 -> 47 (lab `data/c171/heal/`: tilv with the HP and
   purse poked). The 5,000 is paid from the member, then the pool (MARK alone, 1,500: nothing paid, HP kept). A
-  member barely hurt can lose HP for 5,000: likely a slip against the rule (the Lead decides, board).
+  member barely hurt can lose HP for 5,000: a slip against the rule; **the Lead's (a), 2026-11-30 13:05: original-bugs
+  C3**, fixed by default (HP = max(current, maximum - 1d4), the die still drawn), the original's with the bugs on.
 
 **shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
 - *A price scale* (ShopBuyItemSelection, ShopBuyMenu): the script cell 0x7F6D scales every price: 1 divides by 16, 2

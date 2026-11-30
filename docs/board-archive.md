@@ -2,6 +2,12 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-30 13:06 (main chat 172)
+
+### Requests to another lane
+
+- 2026-11-30 13:00 · main (chat 171) → **Lead** · **Match the original? Curse's temple HEAL can lower HP** (new area, Curse; docs/curse-changes.md temple). The original sets the member's HP to the maximum less 1d4 whatever it was: seen three times in DOSBox (Tilverton's Temple of Gond, 5,000 each): MATHEW 46 of 49 -> 45, then 45 -> 46; MARK 48 of 51 -> 47. The rule (Heal: cures all but 1-4 points of damage) never takes HP away. (a) a slip: listed as original-bugs C3, fixed by default (HP = max(current, maximum - 1d4); the die still drawn), checks with the bugs on; (b) keep the original's always. **Recommend (a)**, as C1 and C2: a paid cure that wounds is not a design. · answered 13:05 (the Lead): **(a)**, C3: the spell heals all but 1d4 of the damage, so it never lowers HP; fixed by default with the die still drawn; checks with the bugs on.
+
 ## Archived 2026-11-30 12:51 (Gold Box Lead)
 
 ### Requests to another lane
