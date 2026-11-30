@@ -172,6 +172,22 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 172: no new checks; HEAL listed as original-bugs C3; a Curse save before a real fight and its looks
+
+- No Pool difference found; no check added. The Lead ruled (a) on HEAL (13:05): `docs/original-bugs.md` C3 (HP never
+  lowered; the die still drawn), fixed by default once Curse plays.
+- **A Curse save before a real fight** (lab `data/c172/fs/`, README.txt there): the tavern party in slot B at Tilverton
+  5,10 E with ECL 4C06 = 1 and 4C05 = 1 (the carriage attacked: the next patrol roll stops the party) and spells poked
+  into memory (+0x1E on, the rebuild's layout); `topatrol.sh` steps until "A PATROL SPOTS YOU", NO, and the royal
+  guards' fight opens.
+- **Seen in DOSBox** (each in `docs/curse-changes.md`): Magic Missile at level 1 fires one missile (twice: 5, 3; the
+  guard 14 -> 11); the view stays on the party while foes act out of sight (every view change saved); a fall shows the
+  skull icon with "GOES DOWN AND IS DYING" (three falls; the 9 flashes too quick to count); a member through a level-1
+  Stinking Cloud (once: the cell redrawn after; nausea on the second step); the rest menu (twice: starts on minutes, D
+  days, H hours; DD:HH:MM).
+- Set aside: a dwarf's poison save (no poisoner in Tilverton's streets); a rest resumed after the study hours (rests in
+  Tilverton are cut short within minutes: a quieter place needed).
+
 ## Chat 171: no new checks; Curse's two slips listed (original-bugs C1, C2); three more looks in the original Curse; "Ours for Curse"
 
 - No Pool difference found; no check added. The Lead ruled (a) on chat 170's two Curse slips: `docs/original-bugs.md`
