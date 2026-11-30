@@ -350,7 +350,8 @@ Not yet checked in DOSBox unless it says so.
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
   Restoration, potions, wands, dust, range, duration, the spell's resolution and the camp's target menu.
-- *Worth a DOSBox look first:* Magic Missile at level 1; Lightning Bolt's length and a wall's bounce; Remove Curse
+- *Worth a DOSBox look first* (main chat 171: the tavern brawl offers no CAST; a save before a real fight needed; a level-1
+  magic-user is made by +0x10E, +0xE5 and the experience +0x127, `data/c171/mm/mk.py`): Magic Missile at level 1; Lightning Bolt's length and a wall's bounce; Remove Curse
   unreadying the item; Enlarge at level 7+; a Spell Failure miscast (the spell kept?); Faerie Fire's last target.
 
 **effhndlr** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: magic resistance, Blink)
@@ -444,7 +445,8 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: the fight-alone clone, the packed text, comparisons, the GOSUB stack, the operands, sight distance, the
   party's movement extremes, ROB's items and coins, the Charisma table, the NPC, status, side and quick-fight writes,
   the wall sets, the position and facing writes, the member pick; Curse also guards writing an empty string.
-- *Worth a DOSBox look first:* a script writing 0x4BE6 inside an area (does the screen flip?); a SETUP MONSTER outside
+- *Worth a DOSBox look first:* a script writing 0x4BE6 inside an area (does the screen flip? main chat 171: only the
+  overland scripts write it, ECL1 blocks 80-82, behind story events or city entries); a SETUP MONSTER outside
   a 3D area (no figure).
 
 **viewchar** (main chat 169; a reading agent's lines, spot-checked: lay on hands, the scroll read)

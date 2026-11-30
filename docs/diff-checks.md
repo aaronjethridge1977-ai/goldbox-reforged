@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 171: no new checks; Curse's two slips listed (original-bugs C1, C2); three more looks in the original Curse; "Ours for Curse"
+
+- No Pool difference found; no check added. The Lead ruled (a) on chat 170's two Curse slips: `docs/original-bugs.md`
+  gains a Curse table (C1 the scale-16 shops' 15, C2 the import's permanent Strength), fixed by default once Curse plays.
+- **Curse, seen in DOSBox** (lab `data/c171/`; each fact in `docs/curse-changes.md`): the Weaponers of Cormyr (scale 16)
+  takes 15 for a BATTLE AXE (5) and a CLUB (1), as the general store; Zhentil Keep's scale-64 shop lists x 4 and
+  charges it (oil 80, mirror 100); **HEAL sets HP to the maximum less 1d4 even below what the member had** (three
+  times: 46 -> 45, 48 -> 47, 45 -> 46; a slip question to the Lead). Slot E (punch.sh's tavern) remade at 5,10 E.
+- **Lab lesson:** Curse's SAVGAM<x>.DAT names each member's file with its letter (`CHRDAT<x><n>.SAV` at 0x3216 + 41n):
+  a save copied to another letter loads the old letter's members unless those names change too (`data/c171/mm/mk.py`).
+- Set aside: the fight looks (the tavern brawl's menu has no CAST: a save before a real Curse fight is needed); a script
+  writing 0x4BE6 inside an area (only the overland scripts, ECL1 blocks 80-82, behind story events or city entries).
+
 ## Chat 170: no new checks (623 landed by Combat); Curse's reading finished (all 45 units) and nine looks in the original Curse
 
 - **623** joined the set with Combat Chat 74's landing of the USE recount (sealed by Combat; its known-differences line
