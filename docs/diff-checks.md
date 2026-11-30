@@ -184,6 +184,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   twice each). The two leave the same state (OVERTURN's keys MATCH EXAMINE's save: only the text differs, as 628's
   NICE / SLY); SANCTIFY for EXAMINE caught (0x4A43 251). The original's save bytes 0x3212-0x3246 differ between runs
   of the same keys (not compared). Keys pressed with no wait in DOSBox drop there: `orig.sh` wants `wait=2` between.
+- **RELAX (6:28; main path, game state), compared draw by draw, no check:** check 55's start, the tour, the quarters
+  (5,0 W 00:58), **RELAX**: dusk, the dinner (14:58), NOTHING, SAY LITTLE OR NOTHING, back to the quarters: "YOU ARE
+  ATTACKED BY FOUR GUARDS IN YOUR SLEEP" (a member dies at once), the fight on QUICK. **Seed 11111111:** the party
+  destroyed (THE END!), 2260 draws identical, every figure's cells: **MATCH**. **Seed 11111114** (ours' third seed
+  tried): the guards beaten, 1500 draws identical, the same HP and status: **MATCH**; then the treasure left (EXIT,
+  NO), "AS YOU DEFEAT THE GUARDS SOME MORE MEN RUN IN AND ATTACK": the second wave destroys the party in both (not
+  traced: the original ran it several minutes with the text still on screen). No end save, so no sealed check with
+  this party. Lab `data/c175/mood/f55.sh`, `f55ours.sh` (SEED=), `remap.py` (cmpdraws input from ours' log: ours logs
+  a member dead before the fight as `downcell`, first, and numbers `pos` moves among the living; without the remap
+  cmpdraws reports "positions of N figures" wrongly).
 
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
