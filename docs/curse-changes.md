@@ -519,6 +519,119 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: coin values, the carrying limit, a coin's weight, overload, pooling, gems and jewellery, the amount entry.
 - *Worth a DOSBox look first:* SHARE of 7 gold among 3; TRADE then both weights; a run of random bracers.
 
+**fxengine** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: the replace rule, death's list)
+- *Adding an effect already there* (AddEffectWithMessage): Curse removes the old copy whenever it is timed, even with
+  longer left than the new one (Pool: only when the new one is longer or permanent; checked in the rebuild); a
+  permanent old copy stays beside the new. Ours: the rule per game.
+- *One handler for everything* (CallEffectHandler): a switch sends every effect call to the items' override handler
+  (effhndlr above). Ours: that override.
+- *Ending a score's effect works the score out again* (RemoveEffect / RecalcAbility): Friends (14) ending recomputes
+  Charisma; Enlarge (12), Strength (38), Giant Strength (146) recompute Strength (Pool swapped stored scores).
+  Strength is the best of the permanent score, readied items (code 5: 18/00 or 19-24 by power; code 8 +1 under 18;
+  code 13 sets 3), the Strength spell (a bonus on the permanent score), Giant Strength and Enlarge: never added; over
+  18 a fighter, paladin or ranger gets 18 with 10 percentile a point (to 100), anyone else 18. Ours: `strength.gd`'s
+  swap is Pool's; a recompute for Curse.
+- *Other scores* (RecalcAbility): Dexterity items +4 / +2 / +1 by a base of 0-6 / 7-13 / 14+, code 10 -2; code 6
+  Constitution +1 and Charisma -1; code 12 Intelligence 7; under Feeblemind (68) Intelligence and Wisdom recompute to
+  3 (the handler sets 7). A Constitution change works maximum HP out again from the rolled HP plus each class's bonus
+  (fighter kinds (Constitution - 14) a level at 15-19, 5 at 20, 6 at 21-23, 7 at 24-25; others +1 at 15, +2 above),
+  capped by level, divided by the active classes; current HP moves with it; Constitution 20+ adds regeneration (62)
+  for 60 minutes. Ours: new.
+- *Death clears more* (RemoveEffectsHp0): 19 effects (Pool 16; checked in the rebuild): engulfed (13), Silence (21),
+  the Spiritual Hammer (23), Entangle (136), the rake (139), bite-and-hold (144) join; 54, 74, 75 leave; a berserk
+  (77) creature with NPC byte 0xB3 returns to the party's side. Ending computer control clears 13, 58, 139, 144. Ours:
+  the lists per game.
+- *Healing* (RestoreHitPoints): no rot block (50 is fire-vulnerable in Curse). *Damage without a weapon*: a failed or
+  missing save fires the vulnerabilities' trigger (50, 54). Ours: per game.
+- *Clouds* (ConsiderStinkingCloud / ConsiderTerrainEffects): Stinking Cloud as Pool, but a coughing figure isn't
+  skipped and the caster is credited; new Cloudkill: levels 0-4 die with no save, 5 saves at -4, 6 at 0, 7+ untouched
+  ("is Poisoned", "is killed"). Ours: new.
+- *The trigger lists* (TriggerEffectsWithCondition): rebuilt for Curse's numbers: Pool's mirror-and-gaze list empty;
+  new lists for the vulnerabilities, Confusion at a turn's start with no spell cast, lasting invisibility at a fight's
+  start, Spell Failure (no caller found). Ours: tables per game (content).
+- As Pool: the dice, the saving throw (1 fails, 20 makes), the attack roll (1 misses, 20 counts as 100), the auras
+  (Prayer 6 squares, others 1), adding and removing effects, invisibility's end, death and revival, Strength's
+  modifiers.
+- *Worth a DOSBox look first:* recasting a timed spell with longer left (does it shorten?); Cloudkill on levels 4, 5
+  and 7; Feeblemind's 7 becoming 3 after readying an item.
+
+**gametime** (main chat 169; a reading agent's lines, spot-checked: the step timer, the interruption text)
+- *The memorise countdown stops at 0* (AdvanceSpellPrep): Pool took 1 off regardless, so a timer at 0 wrapped to 256
+  steps (21:20) before the next spell; Curse's next spell comes on the next step (checked in the rebuild). Ours:
+  `camp_screen.gd`'s 256-step wait is Pool's only.
+- *Study hours* (AdvanceSpellPrepBase): counted down each hour as Pool, but unsigned (Pool's signed read never counted
+  128+ down). *Memorised slots*: 84 (Pool 21); 15 minutes a spell level as Pool.
+- *The rest menu* (CampRestMenu): REST DAYS HOURS MINS ADD SUBTRACT EXIT; D days (Pool's Y; Pool's D was DEC), A and S
+  add and subtract; minutes by 5; it starts on minutes. *An interrupted rest*: the same rule (the area's period 0x7ED2
+  and chance 0x7ED3), the words "Your repose is suddenly interrupted!" (Pool "The Party is rudely interrupted!";
+  checked in the rebuild). *FIX's rest*: no menu, no key to stop, no time line; still interruptible. Ours: per game.
+- As Pool: 5-minute steps, 1 HP to all every 288 steps ("The Whole Party Is Healed" even when none healed), the
+  clock's limits (the year's carry ages the party at every later call: the original's slip), months folded into days
+  (cap 99), effects timing out (10 minutes a pass at most), scribing.
+- *Worth a DOSBox look first:* a rest resumed after the study hours ran out; the rest menu's D; FIX's rest with
+  nothing on screen.
+
+**combatai** (main chat 169; a reading agent's lines, spot-checked: the bandage, the spell slots)
+- *QUICK members bandage* (AiMoveAttack): a computer-run member of the party's side bandages the first dying member
+  first, and that ends its turn (checked in the rebuild; Pool's QUICK never does). Ours: for Curse the rule, not ours'
+  QUICK BANDAGES setting.
+- *Who walks up* (AiMoveStep): a magic-user in armour (body slot) walks to a target; an allied NPC walks only when the
+  foes' HP left in % is at most the last morale figure + 1d100; clouds tested after each step. Ours: `combat.gd`'s "a
+  mage never steps" with Curse's exceptions.
+- *A step's cost* (AiCanStep): cost 255 never entered; a step costs 2x the terrain (3x diagonally) and must cost less
+  than the movement left (Pool the plain cost); a square beside a Stinking Cloud is avoided unless immune or a save
+  (type 0) is made then; beside a Cloudkill by anyone under level 7 unless immune. Ours: per game.
+- *Area spells near allies* (AreaHitsNonEnemy): an area spell is dropped only when a non-foe inside fails a save
+  rolled then (Pool: any non-foe inside stops it). Ours: the roll while choosing.
+- *The spell list* (SelectSpellToCast): memorised slots 1-83 of 84 (checked in the rebuild): slot 0 is never chosen.
+  *TURN*: a dual-class former cleric turns when its old cleric level is above its level at the change. *The attack
+  loop* also stops when the figure is disabled.
+- As Pool: morale and surrender, the weapon choice and re-arming, item use, the round's end, the keys during computer
+  turns, the 20-pass limit.
+- *Worth a DOSBox look first:* a QUICK cleric beside a dying member (bandages instead of acting?); a computer fireball
+  beside its own side (the allies' saves decide?).
+
+**combat** (main chat 169; a reading agent's lines, spot-checked: the round limit)
+- *The round limit* (EndOfRound; set in combatst and on each blow): a fight ends after 15 rounds without a blow (as
+  combatst and cbtacts above; Combat's queue has its DOSBox look). *CONTINUE BATTLE*: asked whenever the party is
+  alone except in the demo.
+- *A turn's start* (CreatureAction): the start-of-turn effects fire once a turn (Pool also each time the fight menu
+  was drawn); Confusion's only with no spell being cast; a foe's turn is shown only when its icon is in view.
+- *The fight menu's keys* (CombatMenu, ManualControl, MoveMenu): an arrow or diagonal key at the menu starts a MOVE
+  that way at once; a blocked step reads "can't go there" (Pool "Blocked"); the step's cost as above; the menu line
+  clears after a choice. *TURN* is offered to a dual-class former cleric once the new class passes the old level (the
+  computer's test differs). *BANDAGE* now shared with the computer's turns.
+- As Pool: the next figure (highest initiative, ties to a d100, then the later), DELAY, the DONE menu (GUARD with a
+  melee or thrown weapon), the cheat keys, Space, the speed menu, a bump's attack.
+- *Worth a DOSBox look first:* an arrow key at the fight menu; a Bless-type start effect firing once or more a turn.
+
+**saveload** (main chat 169; a reading agent's lines, spot-checked: the free-space sum, the import's 300 platinum)
+- *The save's tail* (SaveGame): after the script image, the position at 0x3201, the previous and current screen states
+  at 0x3206 / 0x3207, three wall-set slots at 0x3208-0x3213 (Pool kept them in script words), the party size 0x3214,
+  eight 41-byte names from 0x3215: 13,149 bytes (Pool 13,137; the lab's Curse saves are 13,149). Speed at 0x4BFC, the
+  picture flags at 0x4BFF, the data disk at 0x7F12. Ours: `original_save.gd` a Curse layout.
+- *Before writing*: free space checked (12,808 bytes for a new slot, plus 422 a member, 63 an item, 9 an effect;
+  checked in the rebuild), "Can't save.  No room on this disk." Ours: not needed.
+- *Character files* (SaveChar, LoadChar): a character saved alone is <name>.GUY (422 bytes) with .SWG items and .FX
+  effects (Pool .CHA / .ITM / .SPC); an existing name asks "Overwrite <name>? ", No asks "New file name: "; no
+  CHARLIST.TXT (the add list scans files); every load works the record and class out again. Ours: per game.
+- *The add list* (LoadCharlist): Curse's .GUY (422), Pool's .CHA and saved games' CHRDAT .SAV (285; "from saved game
+  x") and Hillsfar's .HIL (188); other sizes, NPCs and members already in the party skipped.
+- *The Pool import* (ConvertPoolRecord): field by field into the 422-byte record; each ability clamped to the race's
+  range; all money replaced by 300 platinum (checked in the rebuild); known spells 1-56 with 36 cleared; only the
+  racial effects kept (18, 26, 47, 48, 97, 107, 124); **Pool's items never read**, though the readied slots are
+  copied; a dwarf's or human's Strength may be set to the race's percentile maximum (99) where that exceeds the score
+  (looks a slip). Ours: build the importer (main's queue: checked from a made-to-order Pool save).
+- *The Hillsfar import* (MergeHillsfarRecord): with a matching .GUY or .CHA, the better abilities, XP and age, gold /
+  5 as platinum when worth more, each class to level 1 then trained silently, HP from Hillsfar, items for the charges;
+  else a new character (300 platinum). Ours: later.
+- *Loading* (LoadGame): NPCs' icons from CPIC by id; the 3D map and walls reload only with 0x4BE6 set, else the
+  overland picture; Pool's Yarash check gone. *NPCs joining*: no random portrait, icon colours or size; the icon from
+  CPIC; class stats worked out. *The save folder*: a disk labelled CURSE refused in A: or B:.
+- As Pool: slots A-J, CHRDAT<letter><n>.SAV, the load order, the icons.
+- *Worth a DOSBox look first:* a Pool dwarf or human fighter imported (Strength, no items, 300 platinum, the readied
+  slots); a Curse save's wall slots at 0x3208.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
@@ -532,7 +645,7 @@ comments do.
 - **cbtacts** (38 in Pool, 44 in Curse; **read**, main chat 168): 0 alike in text, 21 changed, 23 new, 17 gone.
 - **camp** (22 in Pool, 30 in Curse; **read**, main chat 168): 0 alike in text, 20 changed, 10 new, 2 gone.
 - **eclmenu** (32 in Pool, 33 in Curse; **read**, main chat 169): 2 alike in text, 29 changed, 2 new, 1 gone.
-- **fxengine** (23 in Pool, 29 in Curse): 1 alike in text, 21 changed, 7 new, 1 gone.
+- **fxengine** (23 in Pool, 29 in Curse; **read**, main chat 169): 1 alike in text, 21 changed, 7 new, 1 gone.
 - **viewchar** (20 in Pool, 27 in Curse; **read**, main chat 169): 0 alike in text, 20 changed, 7 new, 0 gone.
 - **combatst** (22 in Pool, 24 in Curse; **read**, main chat 168): 1 alike in text, 18 changed, 5 new, 3 gone.
 - **blit** (19 in Pool, 30 in Curse): 5 alike in text, 14 changed, 11 new, 0 gone.
@@ -540,13 +653,13 @@ comments do.
 - **money** (21 in Pool, 22 in Curse; **read**, main chat 169): 0 alike in text, 21 changed, 1 new, 0 gone.
 - **textrend** (19 in Pool, 22 in Curse): 1 alike in text, 17 changed, 4 new, 1 gone.
 - **chargen** (18 in Pool, 19 in Curse; **read**, main chat 169): 0 alike in text, 16 changed, 3 new, 2 gone.
-- **saveload** (13 in Pool, 19 in Curse): 0 alike in text, 11 changed, 8 new, 2 gone.
+- **saveload** (13 in Pool, 19 in Curse; **read**, main chat 169): 0 alike in text, 11 changed, 8 new, 2 gone.
 - **menucore** (19 in Pool, 20 in Curse): 1 alike in text, 18 changed, 1 new, 0 gone.
 - **daxio** (17 in Pool, 19 in Curse): 3 alike in text, 13 changed, 3 new, 1 gone.
-- **combatai** (14 in Pool, 15 in Curse): 0 alike in text, 13 changed, 2 new, 1 gone.
+- **combatai** (14 in Pool, 15 in Curse; **read**, main chat 169): 0 alike in text, 13 changed, 2 new, 1 gone.
 - **classcal** (4 in Pool, 13 in Curse; **read**, main chat 169): 0 alike in text, 2 changed, 11 new, 2 gone.
-- **gametime** (14 in Pool, 15 in Curse): 0 alike in text, 14 changed, 1 new, 0 gone.
-- **combat** (13 in Pool, 13 in Curse): 0 alike in text, 12 changed, 1 new, 1 gone.
+- **gametime** (14 in Pool, 15 in Curse; **read**, main chat 169): 0 alike in text, 14 changed, 1 new, 0 gone.
+- **combat** (13 in Pool, 13 in Curse; **read**, main chat 169): 0 alike in text, 12 changed, 1 new, 1 gone.
 - **explore** (13 in Pool, 13 in Curse): 0 alike in text, 12 changed, 1 new, 1 gone.
 - **view3d** (12 in Pool, 12 in Curse): 0 alike in text, 11 changed, 1 new, 1 gone.
 - **postcbt** (11 in Pool, 12 in Curse): 0 alike in text, 11 changed, 1 new, 0 gone.
