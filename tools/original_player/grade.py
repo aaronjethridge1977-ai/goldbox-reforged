@@ -152,9 +152,17 @@ def grade(save_dir, front=None, room=(), door=False, plan=None):
             # (p74b1: TOMAS, STR 15, allowance 200: his shield and flail alone pass it, so the readied gear counts)
             armour = sum(it["weight"] for it in m["items"] if it["ready"] and ledger._slot(it["type"]) == 2)
             gear = sum(it["weight"] for it in m["items"] if it["ready"])
+            # Player 76 (the Lead 2026-11-30 10:03, (a)): coins that leave the member's real movement as it is without
+            # them pass (ledger.movement with and without the coins' weight, one a coin); junk weight still flags
+            # (p75h2_m8final: ALWYN, plate, 381 pp: movement 6 either way)
+            coin_w = sum(m["coins"][:5])
+            same = ledger.movement(m["base"], m["items"], over) == ledger.movement(m["base"], m["items"], over - coin_w)
             if m["move"] < 9 and over > 0 and armour and over - gear <= 0:
                 lines.append("note MOVE %s %d (%s): from body armour and readied gear (%d), waived" % (
                     m["name"], m["move"], why, gear))
+            elif m["move"] < 9 and over > 0 and armour and over - gear - coin_w <= 0 and same:
+                lines.append("note MOVE %s %d (%s): the coins leave movement unchanged (%d without them), waived" % (
+                    m["name"], m["move"], why, ledger.movement(m["base"], m["items"], over - coin_w)))
             else:
                 put(m["move"] >= 9 or over <= 0, "MOVE %s %d (%s)" % (m["name"], m["move"], why))
     # gear

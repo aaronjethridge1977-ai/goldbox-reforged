@@ -6,6 +6,13 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 10:05 · M8: Sokal Keep (4:21), City Hall · **PASS** (Player 76)
+
+The same save as Player 75's 09:57 (`p2start/p75h2_m8final`), recorded again on the Lead's 10:03 answer **(a)**:
+grade.py now waives coins that leave a member's real movement unchanged (ledger.movement with and without the coins'
+weight): ALWYN's 381 pp leave plate's 6 as it is, so the grade has 0 flags; junk still flags. Every other row as at
+09:57 (the piles' flags, City Hall, the XP floor); the party summary is 09:57's, unchanged. Next: M9, the Temple of Bane.
+
 ## 2026-11-30 09:57 · M8: Sokal Keep (4:21), City Hall · **FAIL: one grade flag, ALWYN's coins (to the Lead)** (Player 75)
 
 Save `p75h2/m8final` (3:0 4,12, the inn; `p2start/p75h2_m8final`); `marker.py M8 --front=GARRET,DURGIN,ALWYN,TOMAS
