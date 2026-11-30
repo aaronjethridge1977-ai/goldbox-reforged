@@ -1341,7 +1341,7 @@ OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`.
 - **The grade (grade.py):** a movement flag from readied armour and gear is a note (the Lead's 21:39); a magic-user
   scroll flags only while it holds a spell some magic-user can SCRIBE now (unknown to him, a level he has slots for).
 
-**The measure (Player 74, 07:55-09:05):** 20 runs: 13 reached their goal (one of them a later
+**The measure (Player 74, 07:55-09:06):** 20 runs: 13 reached their goal (one of them a later
 leg's), 0 losses or reloads as a tactic, 6 plan faults (the picks override, two missing answers: a1, d1-d4, k1). XP 15,078 -> 20,091 (GARRET), 6,761 ->
 9,037 (DURGIN), 15,452 -> 20,465 (ALWYN), 15,680 -> 20,693 (TOMAS), 7,005 -> 9,282 (FAELAR), 15,580 -> 20,593 (NESSA).
 **Resume:** `p2start/p74l1_m7final` (3:0 4,12, the inn; M7 FAIL on six text rows waiting on the Lead).
