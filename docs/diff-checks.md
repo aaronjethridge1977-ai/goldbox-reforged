@@ -218,6 +218,13 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   SILVER GOLD; check 52 pressed COPPER) with **BLUE**, **SILVER**, **GOLD**, then the same walk to Yarash's desk and
   its journal pages: all **MATCH** (the original twice each). The setting is 0x4A50 (BLUE 0, COPPER 1, SILVER 2, GOLD
   3); breaks: SILVER's keys against BLUE's save and COPPER's against GOLD's caught there.
+- **638, 639 (main path, input):** check 421's keys (1:18, the auction; DO YOU: FOLLOW THE OGRE / MOVE QUIETLY AWAY /
+  LOOK FOR THE MAN IN PLAIN CLOTHES, check 421 took the last) with **FOLLOW THE OGRE** ("THE MONSTERS LOOK AROUND FOR
+  A SCAPEGOAT ... TURN AWAY", the auction over) and **MOVE QUIETLY AWAY** ("AS YOU MOVE AWAY ...", "THE AUCTION
+  ENDS"): both **MATCH** (the original twice each; one run lost a key at the plaza's menu and met goblins in a fight:
+  rerun). The three choices end in the same compared state (the breaks MATCH): the original's saves differ only in
+  the cell at 0x5079 (FOLLOW 0, MOVE QUIETLY AWAY 1; save byte 0xEF3), outside statediff's 0x4900-0x4AFF. So these two
+  guard the key path and the walk's end, not the choice.
 
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
