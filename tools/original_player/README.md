@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 74 (2026-11-30): M6 passed (the scrolls SCRIBEd after all); M7, Kovel Mansion, in five sorties; training
+
+Lab `p74/` (`reload.txt`, `m6_checkin*.txt`, `m7_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1
+OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M6's scrolls | `p74_01_scribe.plan`, `p74_03_mirror.plan`, `p74_02_m6final.plan` | p74a1-b2, c1 | a1 the plan's later `picks NESSA` line overrode READ MAGIC (as in p73h1); a2 NESSA SCRIBEd Burning Hands, Detect Invisibility, Reduce; c1 FAELAR Mirror Image; **b2: M6 PASS** |
+| M7, Kovel | `p74_04_kovel1.plan` - `p74_08_kovel5.plan` | p74d1-i1 | d1-d4 no answer for 1:18's WHICH ENTRANCE (LEAVE); **e1, f1, g1, h1, i1: five sorties, each home by `homeif` after the first spent spell; no one down** |
+| town | `p74_09_town.plan` - `p74_11_m7final.plan` | p74j1-l1 | City Hall paid Kovel; the shop; GARRET F5, DURGIN F4, FAELAR F4; DURGIN's armour test; k1 the shop's greeting unanswered (a `sell` line makes the visit); the scrolls; **M7 FAIL on six text rows, to the Lead** |
+
+**Learnt** (*code*: ECL3 block 14 read with tools/ecl.py; *seen*: the runs):
+- **`picks` (and `sellitems`) are read when the plan loads, not as steps:** the last line for a member wins for the
+  whole plan. A plan that memorizes READ MAGIC and then wants its old picks back needs a second plan.
+- **Both magic-users knew READ MAGIC** (record byte 0x33 + 17): Pool's magic-users seem to start with it.
+- **Kovel (3:14):** no rest inside until 0x4AB2 >= 254, written once 0x4A45 (thieves killed: the lone thief +1, the
+  chase's ambush +15, the weapons ambush up to 5) reaches 21; then City Hall pays. Locks BREAK at no cost (0xA066); a
+  failed DISARM sets the trap off and the goods still come. The caskets (6,7) give one casket a visit: step off (6,6)
+  and back. The weapons room: TAKE with 0x4A45 under 18 brings the gas and a thieves' ambush, from 18 harmless gas.
+- **The log reader misses a text printed just before a TREASURE** (Kovel's caskets, loot and scrolls): the treasure
+  screen replaces it at once; such rows need the game's flags (the request to the Lead, 09:04).
+- **Magic-user 5 is 22,501 XP** (AD&D's table), not 20,001.
+- **The grade (grade.py):** a movement flag from readied armour and gear is a note (the Lead's 21:39); a magic-user
+  scroll flags only while it holds a spell some magic-user can SCRIBE now (unknown to him, a level he has slots for).
+
+**The measure (Player 74, 07:55-09:05):** 20 runs: 13 reached their goal (one of them a later
+leg's), 0 losses or reloads as a tactic, 6 plan faults (the picks override, two missing answers: a1, d1-d4, k1). XP 15,078 -> 20,091 (GARRET), 6,761 ->
+9,037 (DURGIN), 15,452 -> 20,465 (ALWYN), 15,680 -> 20,693 (TOMAS), 7,005 -> 9,282 (FAELAR), 15,580 -> 20,593 (NESSA).
+**Resume:** `p2start/p74l1_m7final` (3:0 4,12, the inn; M7 FAIL on six text rows waiting on the Lead).
+
 ## Player 73 (2026-11-29): M6, Cadorna's Textile House: Grishnak, the box room by hand, the house cleared; plate mail; training
 
 Lab `p73/` (`reload.txt`, `m6_checkin*.txt`, `kt.sh`: waits for a key turn's field read and prints it). Every run

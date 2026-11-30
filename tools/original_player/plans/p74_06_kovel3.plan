@@ -1,0 +1,175 @@
+# Player 74, 6: M7, Kovel sortie 3 (from p74f1's khome: sortie 2 won the chase's ambush, 0x4A45 24; before it sortie 1 took events 2 1 8 14: the weapons pile, 0x4A45 9):
+# event 15's chase first with full spells, then Player 22's trip 3; for the rest, sortie 1's notes: Player 22's trips 1 and 2 (events 2 1 8 14 at 11,2 7,3 4,3 3,4;
+# event 15's chase at 6,5: YES, SOUTH, the guild master ATTACKed; the ambush AF19: 15 + 3 thieves, the party
+# surprised), home. From the inn (p74b2's m6final, full spells). Road: 2:20, 8:29, 1:18 (cleared), 7:26 with the band
+# rule, 12,27 E: NORTH into 3:14 (15,4); home by 11,0 N, 7:26 12,27 E: BOAT, the inn. ECL3 block 14 (tools/ecl.py):
+# no rest inside until 0x4AB2 >= 254 (21 thieves counted in 0x4A45: City Hall then pays); locks BROKEN (no cost:
+# 0xA066); traps DISARMed by DURGIN (a failed try sets the trap off and the loot still comes); `tripend kback`.
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer HE TRIES TO ATTACK THE PARTY BUT YOU STOP HIM|ATTACK
+answer PILE OF WEAPONS AND SHIELDS|TAKE
+answer WILL YOU CHASE THEM|YES
+answer WHICH PATH WILL YOU TAKE|SOUTH
+answer I AM THE GUILD MASTER|ATTACK
+answer A WOODEN CABINET|EXAMINE*3
+answer A WOODEN CABINET|LEAVE
+answer FOUR SMALL CASKETS|SEARCH*4
+answer FOUR SMALL CASKETS|LEAVE
+answer WHICH CASKET WILL YOU SEARCH|A*1
+answer WHICH CASKET WILL YOU SEARCH|B*1
+answer WHICH CASKET WILL YOU SEARCH|C*1
+answer WHICH CASKET WILL YOU SEARCH|D*1
+answer THREE CABINETS|A*1
+answer THREE CABINETS|B*1
+answer THREE CABINETS|C*1
+answer THREE CABINETS|LEAVE
+answer HOW WILL YOU OPEN THE LOCK|BREAK
+answer WHAT DO YOU WANT TO DO|DISARM
+answer WHO WILL DISARM THE TRAP|DURGIN
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+marker M7
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP, STINKING CLOUD
+tripend off
+checkpoint k0
+norest
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 9,12,13,14,15,16,19,20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+walk 0,4 avoid 1,2,3,5,6,7,8
+step W
+area 7:26
+bands on
+cure
+answerfrom WHICH ROUTE WILL YOU TAKE|NORTH
+walk 12,27
+step E
+area 3:14
+bands off
+search off
+norest
+checkpoint kin healthy
+tripend kback
+cure
+# event 16
+walk 8,13 avoid 99
+cure
+# event 17
+walk 8,14 avoid 99
+cure
+# event 19
+walk 5,14 avoid 99
+cure
+checkpoint k19 healthy
+homeif kback spells
+# event 6
+walk 3,11 avoid 99
+cure
+# event 12 (the scroll cabinet)
+walk 3,13 avoid 99
+cure
+checkpoint k12 healthy
+homeif kback spells
+# event 20
+walk 4,5 avoid 99
+cure
+# event 7
+walk 5,6 avoid 99
+cure
+# event 13
+walk 6,7 avoid 99
+cure
+# event 18
+walk 10,12 avoid 99
+cure
+checkpoint k18 healthy
+checkpoint kback
+walk 11,0 avoid 99
+step N
+area 7:26
+bands on
+cure
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+walk 12,27
+step E
+area 3:0
+bands off
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint khome healthy

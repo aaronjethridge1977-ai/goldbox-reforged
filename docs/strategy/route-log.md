@@ -6,6 +6,48 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 09:04 · M7: Kovel Mansion (3:14), City Hall · **FAIL: 6 text rows to the Lead (the flags all set)** (Player 74)
+
+Save `p74l1/m7final` (3:0 4,12, the inn; `p2start/p74l1_m7final`); `marker.py M7 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record`. Runs p74d1-p74l1, ~55 minutes. Five sorties from the inn (2:20, 8:29, 1:18, 7:26 12,27 NORTH; home by 11,0
+N and 7:26's BOAT), each ended by `homeif` when a spell was spent, so every fight began with full spells: p74e1 (events
+2 1 8 14: the lone thieves, the weapons pile and its ambush), p74f1 (event 15's chase: SOUTH, the guild master
+ATTACKed, the ambush of 15 + 3 thieves won), p74g1 (events 16 17 19: a second ambush, the files, the NW slate), p74h1
+(events 6 12 20 7 13 18: the scroll cabinet DISARMed badly by DURGIN, the gas taken, the scrolls kept; casket A; the
+jail's ten thugs), p74i1 (caskets B, C, D at 6,7, a visit each from 6,6: the event exits after one casket, ECL3 b14
+0xA598; events 3 9 4 10 5 11: the loot, the three cabinets, the tapestries, the NE map). **No member down, no reload.**
+- **PASS:** the cabinets (0x4AEB 1, 0x4AEC 1), the weapons pile (text), City Hall (0x4AB2 255: the clerk paid, 21+
+  thieves counted in 0x4A45: 39), the XP floor (13,900; multi 6,950), the grade.
+- **FAIL, six text rows:** "TINY PEARLS", "A POUCH OF SMALL GEMS", "GOLD CHAINS, PENDANTS", "SOME BEAUTIFUL GEMS",
+  "VARIOUS LOOT", "SCROLLS IN SCROLL CASES" aren't in the logs or traces: each is a PRINT_CLEAR followed at once by
+  CLEAR_MON / TREASURE (ECL3 b14 0xA56A-0xA586 and the like), so the treasure screen replaces it before the reader sees
+  a settled screen. *code*, two looks: the game keeps its own flags (rule 2): **0x4A46 = 15** (bit 1 the pouch,
+  0xA561; 2 the chains, 0xA666; 4 the beautiful gems, 0xA74D; 8 the pearls, 0xA862) and **0x4A47 = 45** (1 the loot,
+  0x9D66; 4 the tapestries, 0xA2EC; 8 the scrolls, 0xA3D5; 32 the weapons, 0xA9C5/0xAB81), both in the save; and the
+  goods themselves: 35 gems (12 + 3 + 20) and 1 jewellery in p74i1's khome before the sale, the Leather Armor +4 (the
+  loot, list 56) and five Kovel scrolls (list 25) in the packs. **To the Lead:** those flags as the rows' proofs.
+- **Trained:** GARRET F5, DURGIN F4 (F4/T4), FAELAR F4 (F4/MU3). NESSA isn't due: MU5 is 22,501 (she has 20,593).
+- **DURGIN's armour (Jeremy 21:29):** Plate Mail and Shield +1 **AC 1** (movement 6); Leather Armor +4 and Shield +1
+  **AC 2** (movement 12) (p74j1's `dplate` / `dleather`, the sheet's AC from each save): **plate kept for hard
+  fights**, the leather sold (7,500 gp). GARRET readied the Shield +2 and Short Sword +2 (AC 1 -> 0), his Shield +1
+  to DURGIN (AC 2 -> 1); ALWYN the Hammer +1.
+- **Scrolls:** NESSA SCRIBEd Ray of Enfeeblement, FAELAR Detect Invisibility and Reduce; Haste, Slow, Blink, Hold
+  Person and Fireball (three) wait for MU5. The Manual of Bodily Health unread; TOMAS' Restoration scroll kept.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F5 | 20091 | 55/55 | 0 | 12 | 18/00 15 16 12 16 14 | Banded Mail +1, Potion Extra Healing +1, Ring, Shield +2, Short Sword +2 | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Shield +2, Short Sword +2 | - |
+| DURGIN | dwarf fighter/thief | F4/T4 | 9037 | 31/31 | 1 | 13 | 18/00 13 18 13 15 15 | Broad Sword +1, Bracers AC 4 +6, Potion Extra Healing +1, Gauntlets of Ogre Power +2, Plate Mail, Shield +1 | Broad Sword +1, Bracers AC 4 +6, Gauntlets of Ogre Power +2, Shield +1 | - |
+| ALWYN | human cleric | C5 | 20465 | 32/32 | 0 | 17 | 16 15 16 14 15 14 | Shield, Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Hammer +1 | Cloak of Displacement +2, Hammer +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER |
+| TOMAS | human cleric | C5 | 20693 | 32/32 | 2 | 17 | 15 13 16 14 15 15 | Shield, Flail +1, Plate Mail | Flail +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER |
+| FAELAR | elf fighter/magic-user | F4/MU3 | 9282 | 18/18 | 3 | 15 | 18/27 15 13 13 15 17 | Broad Sword +1, 13 Arrows +1, Plate Mail | Broad Sword +1, Short Bow +1, 13 Arrows +1, 20 Arrows +1 | SLEEP, SLEEP, STINKING CLOUD |
+| NESSA | human magic-user | MU4 | 20593 | 18/18 | 5 | 19 | 15 16 18 14 16 13 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD |
+
+Coins: copper 0, silver 0, electrum 0, gold 11, platinum 5339; gems 0, jewellery 0.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion Extra Healing; GARRET: Potion of Giant Strength; GARRET: Magic User Scroll With 3 Spells (FIREBALL, HASTE, HOLD PERSON); DURGIN: Potion Extra Healing; ALWYN: Potion Extra Healing; ALWYN: Clerical Scroll With 3 Spells (HOLD PERSON, CURE BLINDNESS, BESTOW CURSE); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; TOMAS: Clerical Scroll With 3 Spells (PRAYER, REMOVE CURSE, ANIMATE DEAD); FAELAR: Magic User Scroll With 1 Spell (BLINK); FAELAR: Magic User Scroll With 3 Spells (FIREBALL); NESSA: Magic User Scroll With 1 Spell (FIREBALL); NESSA: Magic User Scroll With 3 Spells (BLINK, BURNING HANDS, MIRROR IMAGE); NESSA: Magic User Scroll With 3 Spells (BLINK, SLOW).
+Movement: GARRET 12, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 9.
+PARTY STRENGTH: 44 (the original's figure, GAME.OVR 0x200C).
+
 ## 2026-11-30 08:06 · M6: Cadorna's Textile House (4:2), City Hall · **PASS** (Player 74)
 
 Save `p74b2/m6final` (3:0 4,12, the inn; `p2start/p74b2_m6final`); `marker.py M6 --front=GARRET,DURGIN,ALWYN,TOMAS
