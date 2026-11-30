@@ -95,6 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var fresh := PartyMember.from_bytes(_d, PackedByteArray())
 			for k in [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x32, 0x11B]:
 				_member.raw[k] = _d[k]
+			_member.raw[0x85] = 1           # KEEP sets the NPC treasure share (main chat 167; check 350's ZED)
 			_member.stats = fresh.stats
 			_member.strength_exceptional = fresh.strength_exceptional
 			_member.hp_max = fresh.hp_max
