@@ -1,0 +1,11 @@
+# Player 78, 10: movement (ALWYN 3 with the spare Hammer +1, NESSA 3 with 1,000 pp): the Hammer +1 and platinum to GARRET (12).
+marker M11
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+checkpoint m0
+trade ALWYN HAMMER +1|GARRET
+coins NESSA PLATINUM 600|GARRET
+coins ALWYN PLATINUM 300|GARRET
+coins TOMAS PLATINUM 5|FAELAR
+checkpoint m10fix

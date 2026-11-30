@@ -441,6 +441,29 @@ def bow_line(m, fs):
     return "%s %.1f (%d arrows)" % (b["name"], d, ammo)
 
 
+def _bow_type(r):
+    # (ITEMS: the bows, 41-44 and 94-96, are two-handed (byte 1 = 2) with byte 14 11 or 15; bit 3 alone also covers
+    # slings, darts and the like)
+    return r[0] == 0 and r[1] == 2 and r[14] in (11, 15)
+
+
+def is_bow(it):
+    return kind(it) == "weapon" and _bow_type(trec(it["type"]))
+
+
+def bow_capable(m):
+    """Player 78: some bow type in ITEMS that the member's classes may use (a bow: ITEMS byte 14 bit 3, as bow_line)."""
+    for t in range(len(types())):
+        r = trec(t)
+        if _bow_type(r) and r[13] & m["cf"]:
+            return True
+    return False
+
+
+def has_bow(m):
+    return any(is_bow(i) and usable(m, i) for i in m["items"]) and any(kind(i) == "ammo" for i in m["items"])
+
+
 def parse_keep(text):
     return [(k.split(":", 1)[0].upper(), k.split(":", 1)[1].upper()) for k in (text or "").split(",") if ":" in k]
 
@@ -458,6 +481,12 @@ def flags(save_dir, front=None, foe_spec=None, plan=None, keep=()):
         for it in m["items"]:
             if it["ready"] and it["flags"]:
                 out.append(("note", "GEAR %s has %s readied unidentified (identify first)" % (m["name"], it["name"])))
+    # Player 78 (Jeremy's standing rule, the Lead 2026-11-30 16:23; Decisions, every Gold Box game): everyone whose class
+    # can use a bow carries one with arrows, magic first; a magic bow or magic arrows are never sold while someone who
+    # can use them lacks a bow
+    lack = [m["name"] for m in ms if bow_capable(m) and not has_bow(m)]
+    for n in lack:
+        out.append(("FLAG", "GEAR %s can use a bow and carries no bow with arrows (Jeremy's bow rule)" % n))
     if plan and os.path.exists(plan):
         for ln in open(plan):
             w = ln.split("#", 1)[0].split(None, 2)
@@ -471,6 +500,9 @@ def flags(save_dir, front=None, foe_spec=None, plan=None, keep=()):
                     same = [i for i in pool if kind(i) == kind(it) and i is not it and not i.get("shop") and
                             not any(i in kit for kit in kits.values())]
                     best_spare = kind(it) and not any(i["plus"] >= it["plus"] for i in same) and it["plus"] > 0
+                    if lack and it["plus"] > 0 and (is_bow(it) or kind(it) == "ammo"):
+                        out.append(("FLAG", "GEAR the plan sells %s's magic %s while %s lack a bow (Jeremy's bow "
+                                            "rule)" % (who, it["name"], ", ".join(lack))))
                     if used:
                         out.append(("FLAG", "GEAR the plan sells %s's %s, which %s would ready" % (
                             who, it["name"], used[0])))

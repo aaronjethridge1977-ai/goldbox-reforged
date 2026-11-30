@@ -1316,6 +1316,44 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 78 (2026-11-30): M11 on: the wights and summoner 3, the tower and the paladin's body; stopped at the spectres
+
+Lab `p78/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `mktrip.py`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1
+OP_STUCK_KEYS=1500 OP_DOWNRELOAD=3`, `tactics on`; graveyard trips also `OP_RESTORER=TOMAS OP_RESTORE_MAX=1
+OP_RESTORER_SHIELD="SHIELD +2" OP_NOQUICK=GARRET,DURGIN,ALWYN,TOMAS,FAELAR,NESSA` and key turns every round.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| trip 7 | `p78_01_g7`, `p78_03_g7`, `p78_05_g7`, `p78_06_g7` | p78a1, c1-f1 | a1 lost (the second band, three down); c1 the Restoration loop; d1 the QUICK hang; e1 the wights won; **f1 summoner 3** (0x4A3C 3) |
+| town | `p78_02_town` | p78b1 | bows (GARRET Long Bow, DURGIN Short Bow, 20 arrows each, FAELAR +20); DURGIN the Ring of Protection +1; the wand to FAELAR |
+| trip 8 | `p78_07_g8` | p78g1-i1 | h1 GARRET drained twice (stopped); **i1 the tower door's wights** (0x4AF4 1) |
+| trip 9 | `p78_08_g9` | p78j1 | **the wraith and the paladin's body** (0x4A89 255): Hammer +3, Sling of Seeking +2, a 3-spell scroll, a potion |
+| town | `p78_09_town`, `p78_10_move`, `p78_11_haste`, `p78_16_scribe` | p78k1-o1, x1 | identified; ALWYN the Hammer +3; movement; NESSA Haste, then Invisibility 10' Radius scribed |
+| trip 10 | `p78_12`-`p78_15`, `p78_14_tomb`, `p78_17` | p78p1-w1, y1, z1 | **the spectres: four losses** (s1, t1, u1, w1); no route to 8,2 but through 9,1; the camp can't cast Invisibility |
+
+**The measure (Player 78, 16:12-18:25):** ~30 runs; 6 losses (a1, h1, s1, t1, u1, w1), no death in a won fight; plan
+faults: the second Fireball at a square the turned wights had left (the field read is from the round's start), a run
+of `go` orders into a new band (a1), the restorer's scroll words, the 8,5 spells check that sent every trip home, the
+answer's `?`, the home walk's avoid lists past finished events, the route to 9,2 (behind 9,1). XP 41,558 -> 39,028
+(GARRET), 18,230 -> 18,409 (DURGIN), 39,980 -> 44,680 (ALWYN), 42,224 -> 46,924 (TOMAS), 18,152 -> 20,288 (FAELAR),
+41,595 -> 46,295 (NESSA). **Resume:** `p2start/p78x1_q16inv` (the inn, full spells) once the Lead answers 18:20.
+
+- **Tool changes:** `OP_RESTORE_MAX=<n>` (the Lead 16:12: more than n levels on a member is a reload, not a
+  Restoration); the same Restoration asked twice stops the run (p78c1 looped: the readied 1-spell scroll kept `WITH 2`
+  from readying); `OP_RESTORER_SHIELD` (the restorer readied his plain Shield, not the +2); `OP_NOQUICK=<names>` (those
+  members guard instead of going QUICK: p78d1 hung 12 minutes at a computer-run member's MOVE/ATTACK, Combat Chat 74's
+  bug 29); `homeif <cp> spells=FIREBALL,..` (only those picks); spell names with `_` and no comma in `picks`, `scribe`,
+  `campcast` ("INVISIBILITY_10'_RADIUS"); the camp cast's row match ignores punctuation; `gear.py`'s bow rule (Jeremy:
+  a bow-capable member with no bow and arrows is a FLAG; a magic bow or arrows sold while one lacks a bow is a FLAG).
+- **`p78/kw.sh <run> [orders]`**: writes the orders to the open key turn, then waits for the next one (or ALLDONE) and
+  prints the map, the figures standing, the casters' spells and the Fireball points. Never loop it with fixed orders:
+  a new fight's read takes them (p78a1, j1).
+- **Learnt:** the restored member's XP is the level's floor (DURGIN 18,001); the field read is the round's start (a
+  TURN moves undead before a delayed Fireball lands: p78a1's second Fireball hit nothing); `picks` fill a free slot
+  with the first listed spell of its level, held or not (list the new one first: p78n1); the camp's CAST list has no
+  combat-only spell; the paladin's body is at 15,8 behind the door's wights (DO YOU LEAVE: NO; the wraith: STAY;
+  DO YOU STRIP THE BODY: YES); 8,2 is reached only through 9,1; the door at 15,6 asks "DO YOU LEAVE" (no `?` matched).
+
 ## Player 77 (2026-11-30): M10 re-recorded; the gear review (`gear.py`); M11, Valhingen Graveyard, begun
 
 Lab `p77/` (`reload.txt`, `m10_checkin.txt`, `gear_*.txt`, `ecl4_10.txt` (ECL4 block 10 listed), `mktrip.py`). Every

@@ -6,6 +6,26 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, Valhingen Graveyard's spectres at the brass doors (4:10 9,1, event 23: two spectres, 38 HP, two levels a hit), party B at F6/F5-T5/C6/C6/F5-MU4/MU6: 4 losses, stopped for the Lead (Player 78)
+
+- **p78s1, t1, u1, w1** (key turns every round; plans `p78_12_g10.plan` / `p78_13` / `p78_15` from `p2start/p78p1_gin10`,
+  4:10 0,4; the lab's `logs/p78s1.*`, `p78t1.*`, `p78u1.*`, `p78w1.*` and their `.field/` reads; no film). Under the
+  Lead's 16:12 ruling (a one-level drain is restored, a bigger drain reloads) every spectre hit is a reload.
+  s1: Fireball on both (38 -> 27, 23), ALWYN's TURN sent one off; the other killed by GARRET and DURGIN; DURGIN then
+  chased the turned one alone and was drained 10 -> 4, GARRET 6 -> 4 (the rule's own line, 622.7 s). t1: a spectre
+  struck DURGIN before any menu (field f01_r01: max 35 -> 29). u1: NESSA first, Fireball on both at 7-8 squares; both
+  reached the line in round 1 and drained GARRET (64 -> 44) and DURGIN (35 -> 29) (field f01_r02). w1: NESSA drained
+  before any menu (29 -> 20, f01_r01). t1, u1 and w1 were stopped by hand at that read (the drop is two levels' HP
+  each: the reload rule would have stopped them at the fight's end).
+- **What was tried:** Haste and Bless cast in camp on 10,1 (s1: neither showed in the fight); the Fireball scroll
+  (GARRET's) readied by NESSA (`scrolls NESSA FIREBALL`); Slow from the paladin's scroll (w1: no turn came);
+  Invisibility 10' Radius scribed by NESSA (Talonius' bc-pool EffInvisible: a figure without See Invisible, effect 24,
+  can't target an invisible one; the spectres' effects are 86, 108-111, 117, 119) but **the camp's CAST list holds no
+  combat-only spell** (p78z1: SLEEP, STINKING CLOUD, FIREBALL only), so it can only be cast in round 1. TURN at C6
+  moved one spectre in s1 and u1, none in w1.
+- **The way:** the tomb (8,2) lies only through 9,1 (`route.py`: no route avoiding event 23; poolrad.md says so).
+- **Next (to the Lead, board 18:20):** options in the request.
+
 ## 2026-11-30, Valhingen Graveyard's wights (4:10 9,5, event 20, and the tower ground's undead, event 9), party B at F6/F5-T5/C6/C6/F5-MU4/MU5: 5 losses in a row, stopped for the Lead (Player 77)
 
 - **p77D1-D5** (rules, `tactics on`, `advance GARRET,DURGIN`, both clerics TURN once in round 1; plan

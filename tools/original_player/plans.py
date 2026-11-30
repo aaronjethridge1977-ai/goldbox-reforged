@@ -1002,7 +1002,7 @@ def reload_rule(p):
                 # Player 37: a used-up scroll is gone: ready the next before each USE (a no-op while one is readied:
                 # both hands are taken)
                 gs += [ReadyItems(RESTORER, [(True, RESTORER_SCROLL)]), ReadyItems(RESTORER, [("U:" + n, RESTORER_SCROLL)])]
-            gs += [ReadyItems(RESTORER, [(False, RESTORER_SCROLL), (True, RESTORER_WEAPON), (True, "SHIELD")]),
+            gs += [ReadyItems(RESTORER, [(False, RESTORER_SCROLL), (True, RESTORER_WEAPON), (True, RESTORER_SHIELD)]),
                    RestoreDone()]
             p.plan.goals[p.goal:p.goal] = gs
             p.restoring = True
@@ -1050,6 +1050,8 @@ def manual_exception(p, name, now):
 
 RESTORER = os.environ.get("OP_RESTORER", "")            # Player 32: the cleric who reads the Restoration scroll
 RESTORER_WEAPON = os.environ.get("OP_RESTORER_WEAPON", "MACE +2")
+# Player 78 (p78f1: after the Restorations TOMAS readied his spare plain Shield, the first "SHIELD", not the Shield +2)
+RESTORER_SHIELD = os.environ.get("OP_RESTORER_SHIELD", "SHIELD").upper()
 # Player 37: the words of the restorer's Restoration scrolls (ELWEN also carries a cleric scroll of three other spells)
 RESTORER_SCROLL = os.environ.get("OP_RESTORER_SCROLL", "CLERICAL SCROLL").upper()
 
@@ -1189,6 +1191,18 @@ def band_choice(scr, p):
 
 
 PICK_OVERRIDE = {}    # Player 30: `picks <NAME> <spell>, ...`: these first, in order, into the member's free slots
+
+
+def _spell_word(x):
+    """Player 78: a plan's spell name: '_' for a space, the comma optional ("INVISIBILITY_10'_RADIUS" is START.EXE's
+    "INVISIBILITY, 10' RADIUS", which a comma list can't hold)."""
+    import ledger
+    x = x.replace("_", " ").strip().upper()
+    for i in range(1, 57):
+        n = ledger.spell_name(i)
+        if n and n.replace(",", "") == x.replace(",", ""):
+            return n
+    return x
 
 
 def picks(m, M=None):
@@ -2990,8 +3004,13 @@ class Plan:
             spell = op[3] if len(op) > 3 else "CURE LIGHT WOUNDS"     # Player 33: `campcast`'s spell
             rows = {r: st["rows"][r].strip("?\\ *") for r in range(4, 23)}
             hit = [r for r, t in rows.items() if t == spell]
+            if not hit:
+                # Player 78 (p78y1: INVISIBILITY, 10' RADIUS not found in the camp's list): letters and digits only
+                key = lambda t: re.sub(r"[^A-Z0-9]", "", t.upper())
+                hit = [r for r, t in rows.items() if key(t) and key(t) == key(spell)]
             lit = [r for r in range(4, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
             if not hit:
+                p.note("heal", "the camp's spell rows: %s" % "; ".join(t for t in rows.values() if t))
                 raise_stop(p, "heal: no %s in %s's memory" % (spell, P[op[1]][1]))
             if len(lit) != 1:
                 raise_stop(p, "heal: no single lit spell (rows %s)" % lit)
@@ -3273,11 +3292,11 @@ def load(path):
             pl.goals.append(Heal(force=True, cure=True))
         elif cmd == "scribe":     # Player 37: `scribe <NAME> <spell>, <spell>`
             who, _, sp = rest.strip().partition(" ")
-            pl.goals.append(CampScribe(who.replace("_", " "), sp.split(",")))
+            pl.goals.append(CampScribe(who.replace("_", " "), [_spell_word(x) for x in sp.split(",") if x.strip()]))
         elif cmd == "campcast":   # Player 33: `campcast <CASTER> <SPELL>[|<TARGET>]`
             who, _, sp = rest.strip().partition(" ")
             sp, _, to = sp.partition("|")
-            pl.goals.append(CampCast(who, sp.strip(), to.strip()))
+            pl.goals.append(CampCast(who, _spell_word(sp), to.strip()))
         elif cmd == "bumps":
             pl.bumps, pl.look = int(rest.split()[0]), "look" in rest.split()
         elif cmd == "tripend":      # Player 70: the down rule's leg home for the walks that follow (a checkpoint ahead)
@@ -3343,7 +3362,7 @@ def load(path):
             LEARN_FIRST[:0] = [x.strip().upper() for x in rest.split(",") if x.strip()]
         elif cmd == "picks":      # Player 30: `picks <NAME> <spell>, <spell>`
             who, _, sp = rest.strip().partition(" ")
-            PICK_OVERRIDE[who.strip()] = [x.strip().upper() for x in sp.split(",") if x.strip()]
+            PICK_OVERRIDE[who.strip()] = [_spell_word(x) for x in sp.split(",") if x.strip()]
         elif cmd == "tactics":
             pl.goals.append(TacticsStep(rest.strip() == "on"))
         elif cmd == "focus":      # Player 36: `focus TROLL,...|none` (tactics.FOCUS)
