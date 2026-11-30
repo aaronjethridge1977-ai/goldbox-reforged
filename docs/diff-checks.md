@@ -172,6 +172,21 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 173: no new checks; Curse's dwarf poison save (a question to the Lead), the resumed rest and FIX's rest seen
+
+- No Pool difference found; no check added. Ours (Pool) already works the study hours out afresh at each REST, as the
+  original (`camp_screen.gd` `_start_rest`).
+- **Curse, the dwarf's poison save** (from two records the original wrote, +0xDF): the Constitution change is added to
+  the stored number (TRAVIS 12 + 4 = 16; THRENDER GRONE, the original's import, 14 + 4 = 18), and the roll saves when
+  the number is at most d20 + items: dwarves and halflings save less often. Not seen in a fight (no poisoner). A
+  match-the-original question to the Lead (board 13:41; recommended: original-bugs C4, fixed by default).
+- **Seen in DOSBox** (lab `data/c173/rs/`; each in `docs/curse-changes.md`): Tilverton's rest is quiet at x 5+, y 13+
+  (ECL2 block 1's on-rest script); making camp clears the spell queue; **a rest resumed after the study hours ran out
+  starts them again** (twice: 04:30 then 04:15 offered, +0x72 back to 4); **FIX's rest** (five times): no menu, no
+  line, the clock moved on; 5:15 with five first-level slots; 5 / 10 / 11 HP short -> 0:40 / 1:20 / 1:45 (the heal
+  budget's unset start behaves as 40-43). A second Stinking Cloud try: the member failed its save (turn ended in the
+  cell); the saved case still owed.
+
 ## Chat 172: no new checks; HEAL listed as original-bugs C3; a Curse save before a real fight and its looks
 
 - No Pool difference found; no check added. The Lead ruled (a) on HEAL (13:05): `docs/original-bugs.md` C3 (HP never

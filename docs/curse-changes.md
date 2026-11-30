@@ -25,12 +25,14 @@ names the units whose lines give the detail. "Per game" means a table or branch 
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying, turn undead, the sweep); saves and
-   thief skills per game; racial bonuses read from flags (no Constitution bonus on poison saves); the effect numbers
+   thief skills per game; racial bonuses read from flags; the dwarf's and halfling's Constitution change on poison saves
+   (seen in two records: it makes the save worse; the Lead's call asked, board 2026-11-30 13:41); the effect numbers
    and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
    inverse** (both seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
-   cures, members not okay skipped); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
+   cures, members not okay skipped; its rest time seen, the budget's start 40-43); a resumed REST works the study hours
+   out again (seen; ours already does); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
    without Pool's wrap; VIEW's bar per game with lay on hands and cure disease; spell lists' titles.
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
    key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
@@ -764,6 +766,9 @@ Not yet checked in DOSBox unless it says so.
   two left of the party, 2x2): SHARA stepped into a cloud cell (no text: the save made, 1 movement as open ground),
   stepped out, and **the cloud cell she left was drawn again** (all four cells); stepping back in: "SHARA CHOKES AND
   GAGS FROM NAUSEA" and her turn ended there; she had no turn for the next round. A level-1 cloud was gone by then.
+  *A second try (main chat 173, `s4` again, the cloud two left of PHILIPPE):* TRAVIS (1x1) stepped south into a cloud
+  cell (MOVE LEFT 12 -> 4) and his turn ended there at once, the guards moving next (the failed-save case; the nausea
+  line not caught between ~70 ms polls); the saved member stepping in and out is still owed a second look.
 
 **explore** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: Knock on a wizard-locked door, Bash)
 - *The locked-door menu* (ResolveMovement): on a wizard-locked door (kind 3) Curse offers Knock only when someone has
