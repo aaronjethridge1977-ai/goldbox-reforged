@@ -147,10 +147,10 @@ comments do.
 
 - **effhndlr** (126 in Pool, 131 in Curse): 0 alike in text, 45 changed, 86 new, 81 gone.
 - **magic** (73 in Pool, 116 in Curse): 0 alike in text, 18 changed, 98 new, 55 gone.
-- **eclvm** (55 in Pool, 59 in Curse): 3 alike in text, 42 changed, 14 new, 10 gone.
+- **eclvm** (55 in Pool, 59 in Curse; **read**, main chat 168): 3 alike in text, 42 changed, 14 new, 10 gone.
 - **charhlp** (51 in Pool, 52 in Curse): 0 alike in text, 41 changed, 11 new, 10 gone.
 - **cbtacts** (38 in Pool, 44 in Curse): 0 alike in text, 21 changed, 23 new, 17 gone.
-- **camp** (22 in Pool, 30 in Curse): 0 alike in text, 20 changed, 10 new, 2 gone.
+- **camp** (22 in Pool, 30 in Curse; **read**, main chat 168): 0 alike in text, 20 changed, 10 new, 2 gone.
 - **eclmenu** (32 in Pool, 33 in Curse): 2 alike in text, 29 changed, 2 new, 1 gone.
 - **fxengine** (23 in Pool, 29 in Curse): 1 alike in text, 21 changed, 7 new, 1 gone.
 - **viewchar** (20 in Pool, 27 in Curse): 0 alike in text, 20 changed, 7 new, 0 gone.
