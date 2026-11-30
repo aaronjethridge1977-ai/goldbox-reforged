@@ -174,7 +174,7 @@ Not yet checked in DOSBox unless it says so.
   memorized (Cure Light 1d8, Serious 2d8+1, Critical 3d8+3; the spells stay). The rest: per okay member 240 minutes with
   first-level cleric slots, 360 with fourth- or fifth-level ones, plus 15 / 60 / 75 a slot of those levels; the longest
   member's. A heal budget (27 a member with first-level slots, plus 78 with fifth-level or 34 with fourth-level) shortens
-  the rest by the whole ratio when the party is short of fewer HP. Quirks: the budget's start isn't set (not sure); a
+  the rest by the whole ratio when the party is short of fewer HP. Quirks: the budget's start isn't set (seen: 14, below); a
   member not okay repeats the previous member's times. No rest menu, no countdown, no key stops it, but it can be
   interrupted, heals 1 HP a day and memorizes as REST does. Uninterrupted: each slot rolls again (1d8 / 2d8+1 / 3d8+3)
   and the total heals the party in order to each maximum, the clock put back; interrupted: nobody healed, not even by
@@ -187,6 +187,14 @@ Not yet checked in DOSBox unless it says so.
   in party order); again (42 short): 5:15, MATHEW +11 to full, MARK +20. With fewer short the rest shrinks: **11 short
   1:45, 5 short 0:40, 10 short 1:20** (315 divided by 3, 8, 4; the 5-minute steps round up), so the budget's start
   behaves as 40-43 here, not 27: the unset start is real; ours takes the budget from these (a second party to pin it).
+- **FIX's budget start pinned: 14** (main chat 174, four more rests, the same party at Tilverton 6,14, MATHEW given one
+  first-level cleric slot in memory at +0x12D for a second cleric (the record's cleric slots +0x12D.. by level; SHARA
+  5, 5, 2), HP lowered with `rs/hp.py`, slot pokes with lab `data/c174/fx/poke.py`): two clerics, 11 short: 0:55 (315
+  div 6); one cleric, 21 short: 5:15 (ratio 1, so the budget is at most 41); two clerics, 34 short: 2:40 (315 div 2, so
+  at least 68); again after VIEW first: 2:40. The budget is **14 + 27 for each okay member with first-level cleric
+  slots** (+34 / +78 for fourth / fifth), every one of the eight rests (chat 173's three included) fits 14 and no other
+  start; the rest rounds up to 5 minutes (157 -> 2:40). The rebuild leaves the counter unset (a stack leftover): the
+  original's 14 is steady across boots and with VIEW first. Ours: start the budget at 14.
 - *REST* (CampRestMenu / RestForSpellPrep, gametime's rest): the time as Pool (4 or 6 hours plus 15 minutes a spell
   level); the menu "REST DAYS HOURS MINS ADD SUBTRACT EXIT" (D, A, S) for Pool's "REST DAYS HOURS MINS INC DEC EXIT"
   (Y, I, D) with single spaces; the interruption "YOUR REPOSE IS SUDDENLY INTERRUPTED!" (Pool: "THE PARTY IS RUDELY
