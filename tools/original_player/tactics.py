@@ -544,6 +544,10 @@ class Tactics:
             # Player 36 (the throne room's Plan 1): Stinking Cloud on the focus kind first while one stands unhurt
             # Player 37 (p37n2: LIRA's Fireball came on her third turn, after two clouds): Fireball before the cloud
             prio = ("FIREBALL", "STINKING CLOUD") + tuple(s for s in prio if s not in ("FIREBALL", "STINKING CLOUD"))
+            # Player 76 (the Temple of Bane, poolrad.md's "(T3) Bane:" and Jeremy's play: Hold Person on MACE in round
+            # 1): a cleric's first spell is Hold Person while a focus person stands unheld
+            if me.get("cl") and any(_focus(f) and not helpless(f) and not _is_large(f) for f in foes):
+                prio = ("HOLD PERSON",) + tuple(s for s in prio if s != "HOLD PERSON")
         prio = ("HASTE",) + tuple(s for s in prio if s != "HASTE")
         if PLAN4:
             prio = ("STINKING CLOUD", "HOLD PERSON") + tuple(s for s in prio if s not in ("STINKING CLOUD", "HOLD PERSON"))
@@ -657,7 +661,8 @@ class Tactics:
             pk = getattr(self, "held_at", {})
             up = [a for a in party if _up(a)]
             ok = [f for f in persons if not helpless(f) and mt - pk.get(f["n"], -99) >= 10]
-            return [f["n"] for f in sorted(ok, key=lambda f: (min((_dist(a, f) for a in up), default=99) > 1,
+            # Player 76: a focus kind first (the temple's MACE, a cleric the name test doesn't call a mage)
+            return [f["n"] for f in sorted(ok, key=lambda f: (not _focus(f), min((_dist(a, f) for a in up), default=99) > 1,
                                                               not _is_mage(f), _dist(me, f) if me else 0))]
         if spell == "FIREBALL":        # Player 35: the biggest bunch (2 or more), no party member within 2 of it
             best = []
