@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 168: the input sweep (which menu words the 607 checks press); 620-622 (fight turns by hand, the locked door's PICK and KNOCK)
+## Chat 168: the input sweep (which menu words the 607 checks press); 620-624 (fight turns by hand, the locked door's PICK and KNOCK); USE in a fight leaves the load stale (623, held)
 
 - **The input sweep** (a scratch, `/tmp/wt168`: before each key a replay sends, ours prints `INKEY <key> | <place,
   screen, block> | <every visible screen's menu words by row, the lit one> ; VM <the script menu's words, the lit one>`;
@@ -203,8 +203,21 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   menus (BRAM steps into an empty square, Enter ends the move, then QUICK; CEDRIC's step attacks the GHOUL; ARN moves,
   Enter), the rest QUICK (`data/c168/turn/ofmove.sh`, twice the same): **MATCH**; CEDRIC QUICK in place of his step
   breaks it (LIRA's HP).
-- **Open (coverage):** USE by hand in a fight: ELWEN's scrolls can't be readied (hands full) and USE on an unreadied
-  item does nothing in the original; a start with a wand or a free hand is needed. The set is 610.
+- **623 (main path, game state): found, a ready edit for Combat (board).** The same fight: ELWEN and DORN QUICK; LIRA
+  USE, End x7 (the MAGIC USER SCROLL WITH 1 SPELL), READY (refused: her SPEAR holds the hand), End x7 READY (the spear
+  off), Home x7 READY (the scroll), USE: FIREBALL, CAST, NEXT x3 to a GHOUL, TARGET; the rest QUICK
+  (`data/c168/turn/ofuse.sh`, twice the same). One difference: **LIRA's cached load (+0x102), the original 1879, ours
+  1929**: the spent scroll's 50 still counted. The original's items page runs RecalcStats after every item action, USE
+  in a fight too (Talonius' Pool v1.3 ItemsMenu); ours refreshes a member's load at the fight's setup and at the
+  member's own turn (combat.gd), and LIRA had none after the cast. With `m.refresh_load_word()` after
+  `CharacterSheet.spend_use` in `combat_spells.gd` `cast()` (lab `data/c168/use/load_after_use.patch`) 623 MATCHES and
+  the full set stays 610/610 (`use/full.log`). Combat's file: a ready edit on the board; 623 is held (`seal.sh --hold`)
+  and joins the set with the fix; one known-differences line until then. USE on an unreadied item does nothing in the
+  original ("MUST BE READIED" on row 24 per the rebuild; the scroll's page only once readied).
+- **624 (main path, input):** the same fight: LIRA CAST, CAST (STINKING CLOUD), MANUAL (the cursor on LIRA), Up x3, Left
+  x2 (a back-row GHOUL: TARGET not offered, CENTER EXIT only), Down (the WIGHT: TARGET offered), TARGET; the rest QUICK
+  (`data/c168/turn/ofman.sh`, twice the same): **MATCH**; one Left fewer breaks it. The set is 611 (620-622, 624; 623
+  held).
 
 ## Chat 167: the record sweep (every byte of the 285-byte record, all 607); the morale clamp; Curse's figure table
 
