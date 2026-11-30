@@ -377,6 +377,9 @@ FBCLEAR = int(os.environ.get("OP_FBCLEAR", "4"))
 FLIGHT = os.environ.get("OP_FLIGHT", "").upper()
 # Player 42: OP_QUICKKINDS="STIRGE,..." (members go QUICK when only those kinds stand)
 QUICKKINDS = [k.strip().upper() for k in os.environ.get("OP_QUICKKINDS", "").split(",") if k.strip()]
+# Player 78 (p78d1: NESSA on QUICK after 9 idle turns chasing turned ghouls; a computer-run member then sat at MOVE/ATTACK
+# for 12 minutes, Combat Chat 74's original bug 29): OP_NOQUICK="NESSA,.." guard instead of going QUICK when idle
+NOQUICK = [k.strip().upper() for k in os.environ.get("OP_NOQUICK", "").split(",") if k.strip()]
 # Player 41: OP_GOTO="x,y;x,y" (see _fight)
 GOTO = [tuple(int(v) for v in q.split(",")) for q in os.environ.get("OP_GOTO", "").split(";") if q.strip()]
 # Player 40 (p40t1: a troll rose on the corner 26,10 of a fallen troll whose second cell 26,11 ARN held): OP_HOLDCORNER=1
@@ -1250,7 +1253,7 @@ class Tactics:
             # figure's square, or any member while a fallen focus figure lies on the field, guards instead of QUICK
             hold = member in getattr(self, "holding", set()) or (FOCUS and HOLDDOWN and _fallen_focus(
                 self._sides(p)[0], self.party_n))
-            if (self.idle[member] <= 8 or hold) and "DONE" in items:
+            if (self.idle[member] <= 8 or hold or member.upper() in NOQUICK) and "DONE" in items:
                 # DONE opens GUARD DELAY QUIT SPEED EXIT (seen, p31b1): GUARD, the figure strikes the first enemy
                 # that steps next to it
                 self.guard = member
