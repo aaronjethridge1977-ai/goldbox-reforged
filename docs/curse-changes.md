@@ -781,6 +781,13 @@ Not yet checked in DOSBox unless it says so.
   *A second try (main chat 173, `s4` again, the cloud two left of PHILIPPE):* TRAVIS (1x1) stepped south into a cloud
   cell (MOVE LEFT 12 -> 4) and his turn ended there at once, the guards moving next (the failed-save case; the nausea
   line not caught between ~70 ms polls); the saved member stepping in and out is still owed a second look.
+  *The saved case (main chat 174, `s4`, every member's poison save poked to 1 in memory: lab `data/c174/ps/cl*.png`):*
+  PHILIPPE's cloud two left of TRAVIS (2x2, below-left of him); TRAVIS stepped down into it: "TRAVIS IS COUGHING"
+  shown, MOVE LEFT 12 -> 11 and his move went on; he stepped back out (10) and **the cell he left was drawn again**, all
+  four cells (as SHARA's, chat 172: a second look); in again: "TRAVIS STARTS TO COUGH", 10 -> 9, the move going on.
+  As the rebuild: a made save prints "starts to cough" and, the first time only, "is coughing" (no items or casting
+  that fight, AC 2 worse); a failed one "chokes and gags from nausea" (helpless 2-5). The first entry's "starts to
+  cough" line wasn't read off the screen (it went by before "is coughing"). Settled: nothing owed here.
 
 **explore** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: Knock on a wizard-locked door, Bash)
 - *The locked-door menu* (ResolveMovement): on a wizard-locked door (kind 3) Curse offers Knock only when someone has
