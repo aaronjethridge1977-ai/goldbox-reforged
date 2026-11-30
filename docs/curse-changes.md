@@ -619,7 +619,11 @@ Not yet checked in DOSBox unless it says so.
   the whole remainder fits). *TRADE*: the coins' weight goes to the receiver (Pool gave it back to the giver: a slip).
   *TAKE*: "Select type of coin " with SELECT. Ours: per game (Pool's slip under ORIGINAL'S BUGS, if ours has it).
 - As Pool: coin values, the carrying limit, a coin's weight, overload, pooling, gems and jewellery, the amount entry.
-- *Worth a DOSBox look first:* TRADE then both weights; a run of random bracers.
+- *Worth a DOSBox look first:* a run of random bracers.
+- **Seen in DOSBox twice (main chat 175, `data/c175/sh/`): TRADE moves the coins' weight with them.** VIEW, TRADE,
+  TRADE TO? (the roster; SELECT), SELECT TYPE OF COIN, "HOW MUCH PLATINUM WILL YOU TRADE?" 100: MATHEW's load 217 ->
+  117, MARK's 300 -> 400 (+0x187; the sheet's ENCUMBRANCE redrawn only later); then 10 gold to TRAVIS: 117 -> 107 and
+  300 -> 310. The TRADE TO? cursor keeps its last place (one `end` reached TRAVIS the second time).
 - **Seen in DOSBox three times (main chat 175): Curse's one-more-coin rule at the load limit.** `data/c175/sh2/` (every
   purse empty but MATHEW's 11 gold; STR 18(00): carrying limit 3000 + 1500 = 4500; the load is the word at +0x187,
   ENCUMBRANCE on the sheet, 217 there): POOL, MATHEW's load poked to 4498 (`fx/poke.py MATHEW 187 146`, `188 17`),
