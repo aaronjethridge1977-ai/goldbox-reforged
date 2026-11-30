@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 168: the input sweep (which menu words the 607 checks press); 620-624 (fight turns by hand, the locked door's PICK and KNOCK); USE in a fight leaves the load stale (623, held)
+## Chat 168: the input sweep (which menu words the 607 checks press); 620-625 (fight turns by hand, the locked door's PICK and KNOCK, APPROACH); USE in a fight leaves the load stale (623, held)
 
 - **The input sweep** (a scratch, `/tmp/wt168`: before each key a replay sends, ours prints `INKEY <key> | <place,
   screen, block> | <every visible screen's menu words by row, the lit one> ; VM <the script menu's words, the lit one>`;
@@ -216,8 +216,12 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   the scroll's page came only once it was).
 - **624 (main path, input):** the same fight: LIRA CAST, CAST (STINKING CLOUD), MANUAL (the cursor on LIRA), Up x3, Left
   x2 (a back-row GHOUL: TARGET not offered, CENTER EXIT only), Down (the WIGHT: TARGET offered), TARGET; the rest QUICK
-  (`data/c168/turn/ofman.sh`, twice the same): **MATCH**; one Left fewer breaks it. The set is 611 (620-622, 624; 623
+  (`data/c168/turn/ofman.sh`, twice the same): **MATCH**; one Left fewer breaks it. The set was 611 (620-622, 624; 623
   held).
+- **625 (main path, input):** check 532's start (2:15, Mendor's Library, the basilisk, tpseed 11111111): Enter, APPROACH
+  (IT HISSES AT YOU., the menu now COMBAT WAIT FLEE PARLAY: ECL APPROACH 0x0D), PARLAY (the fight at once, the party's
+  QUICK carried), CONTINUE BATTLE NO, Enter, EXIT, NO (`data/c168/appr/oappr.sh`): **MATCH** once ours' keys drop 532's
+  `magicat=0` (532's original pressed Alt-M, this one didn't); without the APPROACH it breaks. The set is 612.
 
 ## Chat 167: the record sweep (every byte of the 285-byte record, all 607); the morale clamp; Curse's figure table
 
