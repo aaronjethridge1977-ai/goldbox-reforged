@@ -172,6 +172,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 170: no new checks (623 landed by Combat); Curse's reading finished (all 45 units) and nine looks in the original Curse
+
+- **623** joined the set with Combat Chat 74's landing of the USE recount (sealed by Combat; its known-differences line
+  gone). No Pool difference found this run.
+- **Curse, seen in DOSBox** (lab `data/c170/`; each fact's line in `docs/curse-changes.md`): a paladin's OOPS! on a
+  magic-user scroll (twice; the scroll keeps its spells); a new magic-user at level 5 with nine known spells (the
+  record's bytes from 0x78 by spell number); the Pool import (300 platinum, no items, the permanent Strength byte set
+  to the race's percentile cap: twice, from two saves); Enter runs the highlighted item and the highlight is inverse
+  (three menus); a new game at speed 4 and 7,13 E; Tilverton's temple lists HEAL at 5,000; **Tilverton's General
+  Store (price scale 16) charges 15 for anything** (twice: a slip, to the Lead).
+
 ## Chat 169: 626, 627 (a potion and a wand's last charge by hand in a fight); Curse's scripts settle CLOCK, SURPRISE and CHECK PARTY; the pickpocket check seen
 
 - **626** (4:2's ghouls and wight, chat 147's `sthr2G`, seed aeba0d61; from DOSBox twice, the same play): ELWEN QUICK;
