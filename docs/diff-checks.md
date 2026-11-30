@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 175: 630-632 (three never-pressed menu words)
+
+- **630 (main path, input and game state):** check 434's start (2:20, the small man behind the locked door), tpseed
+  11111111: Up, Up, BASH, the talk, NICE, **REJECT IT** (never pressed: "I HAVE NO TIME FOR THE LIKES OF YOU ...
+  BEGONE!", STAY LEAVE ATTACK), LEAVE: 14,10 E 10:57. **MATCH** (the original twice, `data/c175/mood/orig.sh 434`;
+  STAY starts a fight). Break: ACCEPT, Enter, LEAVE caught (the clock, 5 / 0).
+- **631, 632 (main path, input and game state):** check 432's start (4:10, the black marble crypt at 12,4), tpseed
+  11111111: Up, Enter, YES (the scroll: journal 43), Enter, YES at "DO YOU WANT TO DO ANYTHING WITH THE COFFIN?", then
+  **EXAMINE** ("YOU FIND NOTHING.") / **OVERTURN** ("THE COFFIN MAKES A MESS ON THE FLOOR."): both MATCH (the original
+  twice each). The two leave the same state (OVERTURN's keys MATCH EXAMINE's save: only the text differs, as 628's
+  NICE / SLY); SANCTIFY for EXAMINE caught (0x4A43 251). The original's save bytes 0x3212-0x3246 differ between runs
+  of the same keys (not compared). Keys pressed with no wait in DOSBox drop there: `orig.sh` wants `wait=2` between.
+
 ## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
 
 - **628 (main path, input and game state):** check 6's start (4:21, Ferran's ghost), tpseed 11111111: Up, P, **SLY** (a
