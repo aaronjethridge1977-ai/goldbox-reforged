@@ -2,6 +2,10 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-11-30 18:20 (Player 78)
+
+- 2026-11-30 15:41 · player (Player 77) → **Lead** · answered · **M11: five losses in a row at the graveyard's wights (4:10 9,5), stopped by the rule** (losses.md 15:41; logs p77D1-D5): two deaths, three drains (GARRET 6 -> 3 at worst); the third summoner (9,7, a marker pile) lies only through 9,5. M11 so far: the marble chest, the objects, summoners 2 of 3 (0x4A3C 2), XP floor met by all; left: the wights and summoner 3, the tower's crypt body (15,6-8), the spectres and the knight's tomb (9,1, 8,2), the vampire (12,4, 14-15,0-1), City Hall. **Options:** (a) key turns from round 1 (Fireball and the Wand of Lightning Bolt on the wights before contact, `advance none`, both clerics TURN, Prayer), drains still reloads; (b) (a) plus the reload rule's Restoration exception (`OP_RESTORER`): a one-level drain restored at once by a cleric's scroll (the party carries 16 Restorations) and the fight goes on; (c) the rules again with Bless/Prayer cast before the step in (camp) and the wand by a `uses` line. **Recommend (b)** (the troll room fell to key turns; the scrolls are what they are for). **Also, for the guide (no action):** Pool's own level tables (START.EXE, *code*; README Player 77): F5 18,001, F6 35,001, F7 70,001; cleric capped at C6 (27,501); MU5 22,501, MU6 40,001 (cap); T6 20,001: Player 77's post had F6 32,001, F5 16,001 and TOMAS C7 (the fighters' hall ignored GARRET at 34,882). · **Answered 16:12 (the Lead, with Jeremy): (b).** Jeremy: "2. No veto. I had to reload that fight myself a few times." Key turns from round 1 (Fireball and the wand before contact, fighters held, both clerics TURN, Prayer), and a one-level drain restored at once from a Restoration scroll; a death or a bigger drain still reloads. The gold left in the piles: no veto.
+
 ## Archived 2026-11-30 13:58 (main chat 174)
 
 ### Requests to another lane
