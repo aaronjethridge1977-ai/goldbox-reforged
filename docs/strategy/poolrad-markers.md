@@ -121,13 +121,29 @@ Floor: **15,400**.
 | The temple cleansed | flag 0x4ABD >= 254 (no reward) |
 Floor: **17,400**. **Train**: the magic-users to MU5 (22,501) before M10: one western band (`poolrad-hunting.md`) or the graveyard's first piles if short.
 
-**M10: the Slums' troll room (2:20 0,14)** with Fireball (Jeremy 08:57). Proof: the fight won (the Player's fight
-record: the result screen at 0,14), its pile (~3,900: flag 0x4AD9 = 255), then **City Hall: the Slums (2,700): flag
-0x4ABB = 255** (moved from M1, the Lead 2026-11-29 13:16). Floor: the magic-users at MU5.
+**M10: the Slums' troll room (2:20 0,14)** with Fireball (Jeremy 08:57; the table form the Lead, 2026-11-30 12:51, on Player 76's 12:47).
+| Pile | Proof |
+|---|---|
+| The troll room's pile (~3,900) | flag 0x4AD9 = 255 |
+| City Hall: the Slums (2,700; moved from M1, the Lead 2026-11-29 13:16) | flag 0x4ABB = 255 |
+Floor: NESSA at MU5; **a multi-class magic-user at half** (FAELAR passes at MU4), as the XP floors (the Lead 12:51).
 
 ## Tiers 4-6
 
-Defined when the party reaches M10 (the graveyard, the wilderness sweep, Stojanow and Valjevo), on the same pattern.
+M11 by the Lead (2026-11-30 12:51, from ECL4 block 10 and poolrad.md's graveyard section; veto open; one read of the script: the first check-in confirms each flag in the save); M12 on (the wilderness sweep, Stojanow, Valjevo) are written when the party reaches M11.
+
+**M11: Valhingen Graveyard (4:10).** Before entering: every magic weapon readied (GARRET the council's Two-Handed Sword +1, +3 vs undead: wights need magic weapons), the Restoration scrolls carried, Cure Disease memorized for the mummies; the clerics TURN first; the spectres by TURN then a hasted chase (poolrad.md). **The knight's tomb before the vampire's final death** (0x4A41 = 255 stops every event, the tomb's too).
+| Pile | Proof |
+|---|---|
+| The marble chest (7,6; SEARCH) | flag 0x4A49 = 255 (0x9EB8) |
+| The scattered objects | flag 0x4A88 = 255 (0xA09F) |
+| The warrior's body in the crypt | flag 0x4A89 = 255 (0xA3E4) |
+| The three summoners beaten (the shadowy forms making skeletons, zombies, a wight) | flag 0x4A3C >= 3 (+1 a win: 0xA625, 0xA823, 0xAB40) |
+| The knight's tomb (8,2, past the two spectres at 9,1): 8 Restorations, Plate Mail +2, Long Sword +2 (lawful good: GARRET), Shield +1, Ring of Fire Resistance | flag 0x4AF8 >= 1 (0xAD29) |
+| The vampire's treasure trove | flag 0x4A4A = 255 (0xB373) |
+| The vampire destroyed at his coffin (the graveyard cleared) | flag 0x4A41 = 255 |
+| City Hall: the graveyard's special prize | text "SPECIAL PRIZE FOR ENDING THE GRAVEYARD MENACE" (ECL3 block 8 0xA183; if the log misses it, the Lead checks by hand) |
+Floor: **30,000** (multi-class half; the Lead's estimate for tier 4's ~25,000-40,000: adjusted at the first check-in). **Train**: ALWYN to C6 before the spectres (TURN needs 16 at C6, 20 at C5).
 
 ## Open
 
