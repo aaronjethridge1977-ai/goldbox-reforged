@@ -307,6 +307,7 @@ ONCE = ("PRAYER", "BLESS", "HASTE")
 # Player 36: the kobold throne room's Plan 1 (Gold Box Guide 2): `focus TROLL[,...]|none` (plans.py): every blow, arrow and
 # MOVE goes to these kinds first (the helpless of them first), Stinking Cloud at the bunch with most of them
 FOCUS = []
+SPARE = []      # Player 73: spells not cast in fights (the plan's `spare`: kept for the planned fight)
 # Player 37: `scrolls <MEMBER> <spell>, ...`: spells to cast from that member's readied scrolls in fights (USE), one a
 # turn while a target is worth it (the Kovel Fireball scrolls for the graveyard's spectres)
 SCROLLS = {}
@@ -552,6 +553,8 @@ class Tactics:
         for spell in prio:
             if (member, spell) in self.refused or (known is not None and spell not in known):
                 continue
+            if spell in SPARE:
+                continue           # Player 73: kept for the planned fight (`spare`)
             if spell in PREP and spell in PER_CASTER + ("BLESS",):
                 continue           # Player 45 (p45i1: LIRA's one Haste went on the guards in round 1): kept for prep
             # (Plan 5 (2): Haste, Bless, Shield in the CONTINUE BATTLE rounds; Prayer also in the fight, the clerics
