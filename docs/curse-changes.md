@@ -762,7 +762,12 @@ Not yet checked in DOSBox unless it says so.
   by 8, 4 by 4, 8 by 2; 0x20, 0x40, 0x80 multiply by 2, 4, 8; any other value lists the base price, though buying then
   charges a leftover amount (unsure; likely never met). Ours: `shop_screen.gd` scales by that cell for Curse.
 - As Pool: the list, paying, "Not enough Money.", change, OVERLOADED before paying, the menu, Home / End.
-- *Worth a DOSBox look first:* the value of 0x7F6D in each Curse shop (a scaled price seen).
+- **From Curse's scripts (main chat 170, every block's disassembly):** the scale written before each shop: Tilverton's
+  General Store and the Weaponers of Cormyr (ECL2 block 1) 16, which the buy routine doesn't name (the list shows the
+  base price; the charge is whatever the routine's price held: a DOSBox purchase decides); 64 (x 4) in ECL1 blocks 80
+  and 81 and Zhentil Keep's three shops (ECL4 block 32); 32 (x 2) at the small magic shop (ECL4 block 37); 8 (half
+  price) at the general store's discount (ECL5 block 49).
+- *Worth a DOSBox look first:* a purchase at Tilverton's General Store (scale 16: what is charged?).
 
 **textrend** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the typing delay, the pause)
 - *Typing delay in message windows* (DisplayMessageWindow): with the typing delay on, Curse waits game speed x 3 ms a
@@ -806,6 +811,68 @@ Not yet checked in DOSBox unless it says so.
 - *Worth a DOSBox look first:* at a Curse camp menu, '.' twice then Enter (the third item runs?); a vertical list's
   highlight (inverse?).
 
+**pathing, maptiles, mapcurs** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the walker, the tile slots)
+- *pathing* (NextPathStep, PathFind, WalkLine, BuildTargetList): the line walker rewritten (an error term from 0
+  against the long side; x-major also when the sides are equal) picks the same squares and costs (2 straight, 3
+  diagonal) on every line; line of sight, range (range x 2 + 1), the target list and its sort as Pool. Ours: as now.
+- *maptiles* (Load24x24Set, Copy2DTile): a 24x24 set loads a given block and tile count (start slots to 48); Curse's
+  combat sets: dungeon 25 tiles or wilderness 33 at slot 0, the random-combat set's 6 at slot 34 (Pool 24 or 33, then
+  5); the copy protection's runes 26 + 22. Tiles still draw solid; icons as Pool; keys typed during a load dropped.
+  Ours: Curse's counts as content.
+- *mapcurs* (new: SetCursorPosition, DrawCursor, RestoreCursorBackground): the overland's blinking 8x8 cursor
+  (menucore above), its cell from two 32-entry tables by the location number the script keeps at 0x4CA1, shown only on
+  the overland picture (not a village), the background saved under it. Ours: the overland mode for Curse (content
+  tables).
+- *Worth a DOSBox look first:* the overland cursor's blink and colour.
+
+**gameio, gameinit, gameboot, intro, copyprot** (main chat 170; a reading agent's lines, spot-checked: the speed, the start square, the key discards, the abyss)
+- *Keys* (ReadGameKey, PollGameKeys, DiscardPendingKeys): during waits Curse takes one waiting key through the reader
+  (so Ctrl-S works and the key is used up; Pool's poll does nothing); a discard empties the whole buffer (Pool takes
+  one key); the demo reads without waiting; with STING, Ctrl-D logs to debug.txt and Ctrl-Z writes the members'
+  effects (Pool's Ctrl-D: an HP debug line). Ours: Curse's discards.
+- *A new game* (InitializeGame, ResetGameState): speed 4 (Pool 1); the first start square 7,13 facing north (Pool 15,1
+  west), after a reset facing east; the script loads at 0x8000; Num Lock turned on; the sky pictures loaded off CGA
+  (no wilderness tiles); after a game ends Curse resets and goes back to the party menu (Pool quits). Ours: per game.
+- *Start-up* (gameboot): a missing CURSE.CFG asks the adapter, the sound and the save path and writes the file; "TANDY
+  1000 USERS - Make sure NUMLOCK is on." for 2 s at every start. Ours: none.
+- *The introduction* (Introduction, DelayOrKey, Credits): title 1 for 5 s (then the rest only with the full
+  introduction): title 2 with title 3 over it for 10 s, title 4 with the intro song for 10 s, the credits for 10 s; no
+  lightning; each wait drops the keys before and after (one key skips one screen; in Pool the cutting key stays in the
+  buffer). After it a title menu with Play Demo (the demo starts itself after a timeout, at speed 9). Ours: Curse's
+  intro from content; the demo left out unless decided.
+- *The code wheel* (CopyProtection): one Espruar rune of 26, one Dethek of 22, one of 3 paths and one of 6 rings; the
+  answer one character; 3 tries, then "An unseen force hurls you into the abyss!" and quit (Pool quits silently);
+  asked after the title menu. Ours: as decided for Pool.
+- *Worth a DOSBox look first:* the speed in ALTER right after a new party begins (4?).
+
+**ending, border, portrait, mapview** (main chat 170; a reading agent's lines, spot-checked: PROGRAM 8, the frames, the portrait)
+- *The ending* (WinGame, PROGRAM 8): six screens of text (five wait for a key), PIC blocks 74, 75 and 77 (the last
+  tinted, (10 - speed) x 2 times), the Knights' portrait, BIGPIC 122 and "'You have won!'"; then fireworks until a
+  key; PROGRAM 8 sets 0x4CFD = 255, opens the training hall to every class free, heals and revives everyone, shows the
+  party menu (BEGIN refused), asks "You've won. Save before quitting?" and quits (Pool's play goes on). Ours: Curse's
+  ending from content and PROGRAM 8's rules.
+- *Frames* (border): seven fixed full-screen layouts drawn cell by cell from glyph tables (joins and crossings their
+  own glyphs; outer set from symbol 286, inner from 276); the walking screen's rules on row 16 and column 16, combat's
+  on columns 0, 22, 39 and row 22 (row 23 blank); new layouts for the overland, memorise, credits and the title. Ours:
+  `game_screen.gd`'s frame per game, from content tables.
+- *Portraits* (portrait): none on the character view or at creation (the icon editor instead); HEAD / BODY still for
+  script pictures and the ending; new big pictures (BIGPIC, the overland); with animations off a PIC loads its first
+  frame only; Pool's 4-frame cap on PIC 1 gone; the script's 0x4CFF byte tints pictures. Ours: per game.
+- *The map view* (mapview): no wilderness tiles or party icon; off the 3D view only the overland picture is redrawn,
+  with mapcurs's cursor; Curse's sky table has red and green at 2 and 5 (Pool light red, light green; unsure). Ours:
+  the overland mode.
+- *Worth a DOSBox look first:* an outdoor 3D area with sky colour 2 or 5.
+
+**sounddrv, sym8x8, ecltrace, wilds, debug, heaperr** (main chat 170; a reading agent's lines, spot-checked: the auto-stop, the symbol range)
+- *Sounds* (SoundCommand, StartSound): no auto-stop: every sound plays its whole score (Pool silences 0.1 s after most
+  sounds); the same ids for the same events (2 spell bolt ... 11 Fireball), 13 the intro song, 5 also on a failed code
+  wheel; the driver paused around every overlay load. Ours: Curse's sounds play out; the song data from Curse's
+  driver.
+- *8x8 symbols* (Put8x8Sym): the fifth set runs to 295 (Pool 286). Ours: the wider set.
+- *Gone or developer only:* ecltrace (opcode names to debug.txt under STING), wilds (Pool's tiled wilderness and its
+  nine flagged places; Curse's overland is a picture with a cursor), debug (Pool's STING HP line), heaperr as Pool.
+  Ours: the tiled wilderness Pool only.
+
 ## Checklist by unit (first pass; units with the most to read first)
 
 Counts only: the routines' names stay in the lab (`data/c167/cc/units.md`, `rcmp.tsv`), as the reconstructions' own
@@ -838,22 +905,22 @@ comments do.
 - **view3d** (12 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 1 gone.
 - **postcbt** (11 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 0 gone.
 - **temple** (11 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 0 gone.
-- **ending** (3 in Pool, 10 in Curse): 0 alike in text, 2 changed, 8 new, 1 gone.
-- **sounddrv** (10 in Pool, 8 in Curse): 2 alike in text, 3 changed, 3 new, 5 gone.
-- **border** (3 in Pool, 8 in Curse): 0 alike in text, 1 changed, 7 new, 2 gone.
-- **portrait** (9 in Pool, 11 in Curse): 2 alike in text, 6 changed, 3 new, 1 gone.
-- **mapview** (5 in Pool, 5 in Curse): 0 alike in text, 1 changed, 4 new, 4 gone.
-- **pathing** (7 in Pool, 8 in Curse): 1 alike in text, 6 changed, 1 new, 0 gone.
-- **maptiles** (5 in Pool, 6 in Curse): 0 alike in text, 5 changed, 1 new, 0 gone.
-- **gameio** (4 in Pool, 5 in Curse): 0 alike in text, 4 changed, 1 new, 0 gone.
+- **ending** (3 in Pool, 10 in Curse; **read**, main chat 170): 0 alike in text, 2 changed, 8 new, 1 gone.
+- **sounddrv** (10 in Pool, 8 in Curse; **read**, main chat 170): 2 alike in text, 3 changed, 3 new, 5 gone.
+- **border** (3 in Pool, 8 in Curse; **read**, main chat 170): 0 alike in text, 1 changed, 7 new, 2 gone.
+- **portrait** (9 in Pool, 11 in Curse; **read**, main chat 170): 2 alike in text, 6 changed, 3 new, 1 gone.
+- **mapview** (5 in Pool, 5 in Curse; **read**, main chat 170): 0 alike in text, 1 changed, 4 new, 4 gone.
+- **pathing** (7 in Pool, 8 in Curse; **read**, main chat 170): 1 alike in text, 6 changed, 1 new, 0 gone.
+- **maptiles** (5 in Pool, 6 in Curse; **read**, main chat 170): 0 alike in text, 5 changed, 1 new, 0 gone.
+- **gameio** (4 in Pool, 5 in Curse; **read**, main chat 170): 0 alike in text, 4 changed, 1 new, 0 gone.
 - **shop** (4 in Pool, 5 in Curse; **read**, main chat 170): 0 alike in text, 4 changed, 1 new, 0 gone.
-- **gameinit** (1 in Pool, 3 in Curse): 0 alike in text, 0 changed, 3 new, 1 gone.
-- **mapcurs** (0 in Pool, 4 in Curse): 0 alike in text, 0 changed, 4 new, 0 gone.
-- **intro** (3 in Pool, 3 in Curse): 0 alike in text, 3 changed, 0 new, 0 gone.
-- **sym8x8** (2 in Pool, 3 in Curse): 0 alike in text, 2 changed, 1 new, 0 gone.
-- **copyprot** (1 in Pool, 2 in Curse): 0 alike in text, 1 changed, 1 new, 0 gone.
-- **ecltrace** (0 in Pool, 2 in Curse): 0 alike in text, 0 changed, 2 new, 0 gone.
-- **wilds** (2 in Pool, 0 in Curse): 0 alike in text, 0 changed, 0 new, 2 gone.
-- **debug** (1 in Pool, 0 in Curse): 0 alike in text, 0 changed, 0 new, 1 gone.
-- **gameboot** (0 in Pool, 1 in Curse): 0 alike in text, 0 changed, 1 new, 0 gone.
-- **heaperr** (1 in Pool, 1 in Curse): 0 alike in text, 1 changed, 0 new, 0 gone.
+- **gameinit** (1 in Pool, 3 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 3 new, 1 gone.
+- **mapcurs** (0 in Pool, 4 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 4 new, 0 gone.
+- **intro** (3 in Pool, 3 in Curse; **read**, main chat 170): 0 alike in text, 3 changed, 0 new, 0 gone.
+- **sym8x8** (2 in Pool, 3 in Curse; **read**, main chat 170): 0 alike in text, 2 changed, 1 new, 0 gone.
+- **copyprot** (1 in Pool, 2 in Curse; **read**, main chat 170): 0 alike in text, 1 changed, 1 new, 0 gone.
+- **ecltrace** (0 in Pool, 2 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 2 new, 0 gone.
+- **wilds** (2 in Pool, 0 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 0 new, 2 gone.
+- **debug** (1 in Pool, 0 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 0 new, 1 gone.
+- **gameboot** (0 in Pool, 1 in Curse; **read**, main chat 170): 0 alike in text, 0 changed, 1 new, 0 gone.
+- **heaperr** (1 in Pool, 1 in Curse; **read**, main chat 170): 0 alike in text, 1 changed, 0 new, 0 gone.
