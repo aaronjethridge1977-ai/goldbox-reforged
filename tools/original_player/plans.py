@@ -968,6 +968,8 @@ def reload_rule(p):
         if s["lev"] > b["lev"]:
             b["lev"] = s["lev"]          # trained since: the new levels are the ones to keep
             b["abil"] = s["abil"]
+    if not why and not getattr(p, "restoring", False):
+        p.restore_sig = None             # Player 78: a Restoration that took clears the retry guard
     if why and RESTORER and not getattr(p, "restoring", False) and all(" drained (" in w for w in why):
         # Player 32 (Jeremy: a drain with a Restoration scroll in the packs = use it at once and go on): one
         # Restoration a level drained, read by RESTORER (a cleric) from a clerical scroll (seen, p32s4: the scroll
@@ -978,6 +980,20 @@ def reload_rule(p):
             if s is not None and s["lev"] < b["lev"]:
                 lost += [n] * (b["lev"] - s["lev"])
         have = restorations(p)
+        # Player 78 (the Lead 2026-11-30 16:12, with Jeremy: "a one-level drain is restored at once ...; a bigger drain
+        # still reloads"): OP_RESTORE_MAX levels a member at most (unset: no cap, as before)
+        cap = int(os.environ.get("OP_RESTORE_MAX", "0") or 0)
+        if cap and any(lost.count(n) > cap for n in set(lost)):
+            p.note("rule", "drained %s: more than %d level(s) a member: no Restoration (the Lead 16:12)" % (
+                ", ".join(lost), cap))
+            lost = []
+        # Player 78 (p78c1: TOMAS's readied 1-spell scroll kept OP_RESTORER_SCROLL's "WITH 2" from readying, and the
+        # rule asked the same Restorations again for minutes): the same drain a second time stops for a reload
+        sig = tuple(sorted(lost))
+        if lost and getattr(p, "restore_sig", None) == sig:
+            lost = []
+            why.append("the Restoration of %s didn't take" % ", ".join(sig))
+        p.restore_sig = sig if lost else None
         if lost and len(lost) <= have and RESTORER in now and now[RESTORER]["status"] == 0:
             p.note("rule", "drained %s: %d Restoration(s) of %d from the scroll, by %s" % (
                 ", ".join(lost), len(lost), have, RESTORER))
@@ -1669,13 +1685,20 @@ class HomeIf:
         # Player 69 (p69j2: Podol's door rests chained 9 bands, nothing memorized): `homeif <cp> spells` also goes
         # home when a member's plan picks are unmemorized (the walk's bands spent them before a fixed fight)
         self.spells = "spells" in rest.split()[1:]
+        # Player 78 (p78e1: the tower ground's band spent a Prayer and `spells` sent the party home before 9,5's wights
+        # every time): `homeif <cp> spells=FIREBALL,..` checks only those of the plan's picks
+        self.only = [w.split("=", 1)[1].replace("_", " ").upper().split(",") for w in rest.split()[1:]
+                     if w.startswith("spells=")]
+        self.only = self.only[0] if self.only else None
+        self.spells = self.spells or self.only is not None
 
     def __repr__(self):
         return "homeif %s%s" % (self.to, " spells" if self.spells else "")
 
     def next(self, p):
         M = members(p.g.mem)
-        short = [m["name"] for m in M if self.spells and picks_missing(m)]
+        short = [m["name"] for m in M if self.spells and [n for n in picks_missing(m)
+                                                           if self.only is None or n in self.only]]
         if short:
             p.note("homeif", "spells unmemorized (%s)" % ", ".join(short))
         if not party_healthy(p) or short:
