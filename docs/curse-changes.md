@@ -632,6 +632,11 @@ Not yet checked in DOSBox unless it says so.
   (cap 99), effects timing out (10 minutes a pass at most), scribing.
 - *Worth a DOSBox look first:* a rest resumed after the study hours ran out; the rest menu's D; FIX's rest with
   nothing on screen.
+- **Seen in DOSBox twice (main chat 172, Tilverton, slot B from `data/c172/fs/s2`): the rest menu.** REST TIME shows
+  days:hours:minutes (00:00:00 with nothing to study; 00:04:15 with one level-1 spell queued); the menu starts on
+  minutes (A adds 5: 00:00:05, 00:00:10); **D picks days** (A then adds 01:00:00), H hours (+1), M minutes again; S
+  takes one step off the picked field. Also seen: in Tilverton a rest is cut short within minutes (once by a fight with
+  no question first, once by "ROYAL GUARDS TELL YOU TO MOVE ALONG."): the resumed-rest look needs a quieter place.
 
 **combatai** (main chat 169; a reading agent's lines, spot-checked: the bandage, the spell slots)
 - *QUICK members bandage* (AiMoveAttack): a computer-run member of the party's side bandages the first dying member
@@ -730,6 +735,10 @@ Not yet checked in DOSBox unless it says so.
   falls (`s3`: MATHEW, MARK, TRAVIS poked to 2 HP; `guardall.py`): "<name> GOES DOWN AND IS DYING" with the skull
   icon on the member's cell, then the lying figure; "YOUR TEAMMATE IS DYING" on the bottom line. The 9 flashes 10 ms
   apart are too quick for the lab's screen polls (~70 ms): the skull frame seen each time, the count not.
+  *A 1x1 member through a Stinking Cloud* (once; `s4`: PHILIPPE, magic-user 1, with the cloud memorized, cast at a cell
+  two left of the party, 2x2): SHARA stepped into a cloud cell (no text: the save made, 1 movement as open ground),
+  stepped out, and **the cloud cell she left was drawn again** (all four cells); stepping back in: "SHARA CHOKES AND
+  GAGS FROM NAUSEA" and her turn ended there; she had no turn for the next round. A level-1 cloud was gone by then.
 
 **explore** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: Knock on a wizard-locked door, Bash)
 - *The locked-door menu* (ResolveMovement): on a wizard-locked door (kind 3) Curse offers Knock only when someone has
