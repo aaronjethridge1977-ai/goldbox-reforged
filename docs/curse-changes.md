@@ -617,7 +617,13 @@ Not yet checked in DOSBox unless it says so.
   the whole remainder fits). *TRADE*: the coins' weight goes to the receiver (Pool gave it back to the giver: a slip).
   *TAKE*: "Select type of coin " with SELECT. Ours: per game (Pool's slip under ORIGINAL'S BUGS, if ours has it).
 - As Pool: coin values, the carrying limit, a coin's weight, overload, pooling, gems and jewellery, the amount entry.
-- *Worth a DOSBox look first:* SHARE of 7 gold among 3; TRADE then both weights; a run of random bracers.
+- *Worth a DOSBox look first:* TRADE then both weights; a run of random bracers; SHARE with a member near his
+  load limit (where Curse's one-more-coin rule and Pool's part ways).
+- **Seen in DOSBox twice (main chat 175, Tilverton's Temple of Gond, lab `data/c175/sh/`: `tilv` with MATHEW given 11
+  gold in the file; `fx/coins.py <NAMES>` reads the purses):** the temple's menu HEAL VIEW POOL APPRAISE EXIT shows
+  TAKE and SHARE once POOL has put coins on the pile (as Pool). POOL then SHARE among six: **11 gold gave 2, 2, 2, 2, 2,
+  1** and 1671 platinum 279, 279, 279, 278, 278, 278 (each kind's part, then one coin of the remainder to each member in
+  party order); POOL and SHARE again: the same. With room to spare this is Pool's result too.
 
 **fxengine** (main chat 169, 2026-11-30; a reading agent's lines, spot-checked: the replace rule, death's list)
 - *Adding an effect already there* (AddEffectWithMessage): Curse removes the old copy whenever it is timed, even with
