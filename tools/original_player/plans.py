@@ -127,6 +127,7 @@
                                  turns it into platinum and a gold remainder at value (the original's shop), so after
                                  a `buy` name only PLATINUM and GOLD
   sell gems [share] [identify] [gear]
+  sell identify                  (Player 77) the identify visit alone: the gems and jewellery kept
                                  (Player 45: identify, after the gems: ID every item with hidden name words, 200 gp each)
                                  (Player 15; gear: Player 27, the bot's spare gear after the gems) the next shop visit: every member's gems and jewellery APPRAISEd and
                                  SOLD (main's bot sells them before training), then EXIT (or the visit's `buy`);
@@ -2362,7 +2363,13 @@ class Plan:
         bw = scr["bottom"].split()
         P = loot.party(mem)
 
+        # Player 77: `sell identify` (no "gems"): the identify visit without selling the gems and jewellery (they weigh
+        # 1 a piece; sold, they come back as gold coins: p77's party at every member's movement line)
+        keep_gems = "gems" not in self.sells[getattr(p, "sell_visit", 0)].split()
+
         def held(j):
+            if keep_gems:
+                return 0, 0
             r = mem.far(P[j][0][0], P[j][0][1], 0x120)
             return struct.unpack_from("<H", r, 0x92)[0], struct.unpack_from("<H", r, 0x94)[0]
         if scr["kind"] == "yesno" and "SHOW YOU OUR WARES" in scr.get("text", ""):
@@ -2384,6 +2391,10 @@ class Plan:
             r = self._identify(scr, st, p, P, sel, bw)
             if r:
                 return r
+            if bw[:1] == ["READY"] and "ID" in bw and "EXIT" in bw:
+                return "e", "identify: done, EXIT the items"     # Player 77 (p77t1: the last ID left this screen)
+            if bw[:1] and bw[0].startswith("VIEW:") and "EXIT" in bw:
+                return "e", "identify: done, EXIT the sheet"
         if gear and not any(sum(held(j)) for j in range(len(P))):
             r = self._sell_gear(scr, st, p, P, sel, bw)
             if r:
