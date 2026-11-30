@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 169: 626 (a potion drunk by hand in a fight); Curse's scripts settle CLOCK, SURPRISE and CHECK PARTY; the pickpocket check seen
+## Chat 169: 626, 627 (a potion and a wand's last charge by hand in a fight); Curse's scripts settle CLOCK, SURPRISE and CHECK PARTY; the pickpocket check seen
 
 - **626** (4:2's ghouls and wight, chat 147's `sthr2G`, seed aeba0d61; from DOSBox twice, the same play): ELWEN QUICK;
   **DORN's first fight menu by hand:** USE (the cursor on his readied SHIELD), READY (the shield off), End x7 to the
@@ -184,8 +184,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   moment and the menu bar comes back (no screen grab caught it; Talonius' Pool v1.3 ItemsMenu: an unreadied item is
   refused before UseItem); READY is refused while a weapon and a shield fill both hands; CEDRIC's type-84 potion
   wouldn't READY even with a hand free (the class mask, likely). Ours has both rules (`character_sheet.gd`).
-- **Coverage left for USE in a fight:** a wand's last charge (no wand in a ready fight start: a start with one is
-  needed) and a scroll used by a member whose next turn doesn't come (623, held for Combat's edit).
+- **627** (the same start with a Wand of Magic Missiles, check 616's SHAZAM's record cut to **one charge**, added to
+  LIRA's items (count 16): `data/c169/wand/start`; from DOSBox twice, the same play): ELWEN, DORN QUICK; **LIRA:** USE,
+  End x14 (the SPEAR), READY (off), End (the wand), READY, USE: ITEM:WAND OF MAGIC MISSILES and the aim, NEXT x3 to the
+  first GHOUL, TARGET; four QUICKs (LIRA's second turn among them), the fight's end. The wand goes with its last charge
+  (LIRA back to 15 items) in both. **MATCH**, with a break test (LIRA's starting items as the original's: DIFFERS).
+  Lab `data/c169/wand/` (`ow*.log`, `w1`, `w2`), `chk627`, `chk9627`.
+- **Coverage left for USE in a fight:** a member whose next turn doesn't come after the use (623, held for Combat's
+  edit); every other USE kind (scroll, potion, wand) now has a check. Set: 614 (623 held).
 - **Curse (no check yet: ours doesn't load Curse):** every Curse script block disassembled again with `tools/ecl.py`'s
   two-operand CLOCK (lab `data/c169/curse/lm/`): SURPRISE is never used, CHECK PARTY once (ECL4 block 32, keyed so it
   writes nothing: seen in DOSBox twice), CALL with four keys. `mksave.py` refuses a base save without a script image
