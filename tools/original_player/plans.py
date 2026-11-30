@@ -32,6 +32,8 @@
                                  order, while their level has a free slot), then the bot's picks in the rest
   focus <KIND>,...|none          (Player 36) a step: tactics' blows, arrows, MOVEs and Stinking Cloud go to these kinds
                                  first (the helpless of them first): the throne room's TROLL
+  spare <spell>, ...|none        (Player 73) a step: the casters don't cast these in fights from here (kept for the
+                                 planned fight: the walk-in bands fought without them); `spare none` clears
   uses <NAME> <ITEM> r<n>|cont [vs=<w>] [aim=<w>] [swap=<ITEM>] [hurt=<hp>] [ready]
                                  (Player 45) a step: the member USEs that item in a fight (round n on, with a vs foe
                                  standing; cont: a CONTINUE BATTLE round), readying it (swap unreadied first, readied
@@ -1380,6 +1382,22 @@ class Focus:
         import tactics
         tactics.FOCUS[:] = self.kinds
         p.note("tactics", "focus: %s" % (",".join(self.kinds) or "none"))
+        return True, None, ""
+
+
+class Spare:
+    """Player 73: `spare <spell>,...|none`: tactics.SPARE from here (spells the casters keep for the planned fight: the
+    walk-in bands fought without them; p73b1, b3: 4:2's bands took every Sleep before Grishnak's door)."""
+    def __init__(self, spells):
+        self.spells = [] if spells.strip().lower() == "none" else [k.strip().upper() for k in spells.split(",") if k.strip()]
+
+    def __repr__(self):
+        return "spare %s" % (",".join(self.spells) or "none")
+
+    def next(self, p):
+        import tactics
+        tactics.SPARE[:] = self.spells
+        p.note("tactics", "spare: %s" % (",".join(self.spells) or "none"))
         return True, None, ""
 
 
@@ -3285,6 +3303,8 @@ def load(path):
             pl.goals.append(TacticsStep(rest.strip() == "on"))
         elif cmd == "focus":      # Player 36: `focus TROLL,...|none` (tactics.FOCUS)
             pl.goals.append(Focus(rest))
+        elif cmd == "spare":      # Player 73: `spare SLEEP,...|none` (tactics.SPARE)
+            pl.goals.append(Spare(rest))
         elif cmd == "scrolls":    # Player 37: `scrolls <MEMBER> <spell>, ...|none` (tactics.SCROLLS)
             pl.goals.append(ScrollsStep(rest))
         elif cmd == "sellitems":  # Player 45: `sellitems <MEMBER> <words>, ...` (SELL_ITEMS)

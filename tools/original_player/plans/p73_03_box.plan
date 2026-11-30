@@ -1,0 +1,114 @@
+# Player 73, 3: M6, Cadorna's box room (4:2 event 21, 12,14: the ogre chief, 18 hobgoblins and 4 more, ECL4 block 2
+# 0xA8EA), from the temple of Ilmater (1:18 1,15; `bt0`: a retry starts here). Jeremy (18:58, via the Lead): at least
+# four Sleeps, so NESSA's three and FAELAR's two, with NESSA's Stinking Clouds; rested on the safe square first. In by
+# 1:18 11,15 S, SEARCH on (event 22's bands, 0x9A30), to the door square 11,14 (event 20: only Skullcrusher's hint),
+# then E into the room. The iron box OPENed (the marker's row: the treasure kept; Cadorna confronts the party at City
+# Hall, ECL3 block 8 0x9A72, 0x4AB8 255). Back to the temple. The down rule: `tripend bback`. Fallback (Jeremy 18:56):
+# behind the wall on the left, the enemy made to come round it. `spare SLEEP, STINKING CLOUD` on the walk in.
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer DO YOU WANT TO TRAIN|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer OPENING THE BOX WILL DAMAGE THE SEAL|OPEN
+marker M6
+area 1:18
+rules ../../plans/playthrough.plan
+default treasure take
+tactics on
+fightcheck on
+advance GARRET,ALWYN,TOMAS
+picks NESSA SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD
+picks FAELAR SLEEP, SLEEP
+tripend off
+norest off
+prepare
+norest
+checkpoint bt0 healthy
+walk 1,13 avoid 1,2,3,5,6,7,8
+bashdoor E W 15
+walk 11,15 avoid 1,2,3,5,6,7,8
+step S
+area 4:2
+search on
+spare SLEEP, STINKING CLOUD
+tripend bback
+cure
+walk 11,14 avoid 18,21
+cure
+checkpoint bdoor healthy
+homeif bback spells
+spare none
+step E
+cure
+checkpoint bwon healthy
+checkpoint bback
+# (p73b3: a member down on the walk back: the leg home keeps the down rule pointing at itself)
+spare none
+search on
+walk 11,0 avoid 18,21
+step N
+area 1:18
+walk 2,13 avoid 1,2,3,5,6,7,8
+bashdoor W E 15
+walk 1,15 avoid 1,2,3,5,6,7,8
+norest off
+prepare
+checkpoint btemple healthy
