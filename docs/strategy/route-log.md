@@ -6,6 +6,48 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 09:57 · M8: Sokal Keep (4:21), City Hall · **FAIL: one grade flag, ALWYN's coins (to the Lead)** (Player 75)
+
+Save `p75h2/m8final` (3:0 4,12, the inn; `p2start/p75h2_m8final`); `marker.py M8 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record`. Runs p75a1-p75h2, ~45 minutes. Three sorties by boat from the inn: **p75a1 the army** (event 9 from the
+south door 9,5: Bless in camp, `advance none`, a step W onto 8,5; NESSA's Fireball scroll, the Sleeps and nine Hold
+Persons; one fight of ~11 minutes, **won at the first try, no death**: DURGIN and NESSA unconscious, so the down rule
+took the party home by boat); **p75c1** to 8,9 by the empty hall (the patrol: PARLAY, SHESTNI); **p75d1/d5** Ferran
+Martinez (PARLAY, LUX, TELL THE TRUTH: 0x4A26 255, 0x4AA7 254), the stands (12,0: Shield +1, Long Sword +1, Chain
+Mail +1, Mace +2), the smithy's hammer (15,6, SEARCH), the barracks' gems (`wander` 5,3-4,3, SEARCH: the floorboard
+at the first pass). p75b1 lost nothing but time: the run's one typed LUX went to a patrol (two patrol fights won;
+reloaded from the inn). **No member dead, no reload as a tactic.**
+- **PASS:** the hammer, the gems, the stands' arms (0x4A28, 0x4A29, 0x4A21 = 255); City Hall (0x4AA7 255: +2,470 XP
+  each, the Valhingen Graveyard commission: the Two-Handed Sword +1 (+3 vs undead) and four Restoration scrolls); the
+  XP floor (15,400; multi 7,700).
+- **FAIL, the grade, one flag:** ALWYN carries 381 pp against the grade's 315 (allowance 350 less 35 of unreadied
+  scrolls). The party holds 7,618 pp and every other member is at his line (GARRET 2,762 at movement 9, DURGIN 2,970,
+  FAELAR 712, NESSA 658 at movement 9, TOMAS 135); ALWYN's movement is plate's 6 with or without the 66 pp (the
+  original's cap: over by 768 or less). **To the Lead** (board, Requests).
+- **Trained:** NESSA MU5 (learnt FIREBALL), FAELAR MU4, DURGIN T5 (200 pp each from his own purse). **NESSA SCRIBEd
+  Haste, Slow, Blink and Hold Person** (GARRET's scroll and her own); the Fireball scrolls kept (GARRET's, now hers;
+  FAELAR's). TOMAS readies the Mace +2, ALWYN the stands' Shield +1 (AC 0 -> -1); the spares, the gems sold.
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F5 | 22870 | 55/55 | 0 | 11 | 18/00 15 16 12 16 14 | Banded Mail +1, Potion Extra Healing +1, Ring, Shield +2, Short Sword +2 | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Shield +2, Short Sword +2, Two-Handed Sword +1 +3 vs Undead | - |
+| DURGIN | dwarf fighter/thief | F4/T5 | 10160 | 34/34 | 1 | 13 | 18/00 13 18 13 15 15 | Broad Sword +1, Bracers AC 4 +6, Potion Extra Healing +1, Gauntlets of Ogre Power +2, Plate Mail, Shield +1 | Broad Sword +1, Bracers AC 4 +6, Gauntlets of Ogre Power +2, Shield +1 | - |
+| ALWYN | human cleric | C5 | 23244 | 32/32 | -1 | 17 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Hammer +1, Shield +1 | Cloak of Displacement +2, Hammer +1, Shield +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER |
+| TOMAS | human cleric | C5 | 23472 | 32/32 | 2 | 16 | 15 13 16 14 15 15 | Shield, Plate Mail, Mace +2 | Mace +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER |
+| FAELAR | elf fighter/magic-user | F4/MU4 | 10545 | 20/20 | 3 | 15 | 18/27 15 13 13 15 17 | Broad Sword +1, 13 Arrows +1, Plate Mail | Broad Sword +1, Short Bow +1, 13 Arrows +1, 20 Arrows +1 | SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD |
+| NESSA | human magic-user | MU5 | 23063 | 23/23 | 5 | 19 | 15 16 18 14 16 13 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | Bracers AC 6 +4, Ring Of Protection +1, Quarter Staff +1 | SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL |
+
+Coins: copper 0, silver 0, electrum 0, gold 0, platinum 7618; gems 0, jewellery 0.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion Extra Healing; GARRET: Potion of Giant Strength; DURGIN: Potion Extra Healing; DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Potion Extra Healing; ALWYN: Clerical Scroll With 3 Spells (HOLD PERSON, CURE BLINDNESS, BESTOW CURSE); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; TOMAS: Clerical Scroll With 3 Spells (PRAYER, REMOVE CURSE, ANIMATE DEAD); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Magic User Scroll With 1 Spell (BLINK); FAELAR: Magic User Scroll With 1 Spell (FIREBALL); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); NESSA: Magic User Scroll With 3 Spells (BURNING HANDS, MIRROR IMAGE); NESSA: Magic User Scroll With 2 Spells (BLINK); NESSA: Magic User Scroll With 3 Spells (FIREBALL).
+Movement: GARRET 9, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 9.
+PARTY STRENGTH: 46 (the original's figure, GAME.OVR 0x200C).
+
+## 2026-11-30 09:10 · M7: Kovel Mansion (3:14), City Hall · **PASS** (Player 75)
+
+`marker.py M7 p2start/p74l1_m7final --front=GARRET,DURGIN,ALWYN,TOMAS --record` again after the Lead's 09:09 answer
+(accepted: the caskets row is now flag 0x4A46 = 15, the loot row flag 0x4A47 = 45): both PASS (the save: 15, 45);
+every other row as in the 09:04 entry below. Same save, same party (the table below).
+
 ## 2026-11-30 09:04 · M7: Kovel Mansion (3:14), City Hall · **FAIL: 6 text rows to the Lead (the flags all set)** (Player 74)
 
 Save `p74l1/m7final` (3:0 4,12, the inn; `p2start/p74l1_m7final`); `marker.py M7 --front=GARRET,DURGIN,ALWYN,TOMAS

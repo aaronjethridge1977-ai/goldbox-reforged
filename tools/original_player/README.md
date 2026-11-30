@@ -1316,6 +1316,43 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 75 (2026-11-30): M7 passed on Kovel's flags; M8, Sokal Keep, in three sorties; NESSA MU5 and her scrolls
+
+Lab `p75/` (`reload.txt`, `m8_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
+OP_DOWNRELOAD=3`, `tactics on`.
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M7 | (marker.py only) | - | the Lead's 09:09 (the flags 0x4A46 = 15, 0x4A47 = 45): **M7 PASS** |
+| the army | `p75_01_army.plan` | p75a1 | the boat (the harbor master: before 0x4AA7 >= 254 only Sokal's, free), the south door 9,5, Bless in camp, `advance none`, a step W onto 8,5: **won at once, no death** (DURGIN and NESSA unconscious: home by the down rule); NESSA's Fireball scroll cast; FAELAR's not readied (both his scrolls read WITH 1 SPELL) |
+| Ferran, the piles | `p75_02_ferran.plan`, `p75_03_piles.plan` | p75b1-b2, c1, d1-d5 | b1: the run's one typed LUX went to a patrol (two patrol fights; restarted); c1 to 8,9 with SHESTNI; d1: Ferran (LUX, TELL: 0x4A26 255, 0x4AA7 254), the stands, the hammer, the gems' floorboard at once; d1-d4 no answer for DO YOU TAKE THE GEMS; **d5 home** |
+| town | `p75_04_town.plan` - `p75_07_m8final.plan` | p75e1-h2 | e1: City Hall paid (+2,470 XP each; the graveyard commission: Two-Handed Sword +1 +3 vs undead, four Restoration scrolls); the shop locked (hour 14 or later); e2 sold; f1 a tool fault (the spell list); f2 NESSA MU5 (FIREBALL), FAELAR MU4, DURGIN T5; g1 the coins spread, NESSA SCRIBEd Haste, Slow, Blink, Hold Person; **h2: M8 FAIL on one grade flag** (ALWYN's 66 pp: to the Lead) |
+
+**Learnt** (*code*: ECL4 block 21 and ECL3 block 0 with tools/ecl.py; *seen*: the runs):
+- **Sokal Keep (4:21):** Ferran (event 12, 7-8,10) is reached only through the army's hall (every route to 7,10 crosses
+  7,5), so the army comes first. The undead patrol (event 3) asks for a word at each visit (0x4A19 is 0 again: p75b1
+  met it after p75a1's SHESTNI); the right word (SHESTNI; SAMOSUD once Ferran has spoken, who also writes 0x4A19 0) sets
+  0x4A19 1 and later patrols ask GIVE THE PASSWORD?: YES. The barracks' gems (event 7, 4-6,2-4): with 0x4A26 255 and
+  SEARCH on, a 1-in-10 roll a step (A3C0). The stands (event 17, 12,0) and the smithy (event 15, 15,6, SEARCH) ask DO
+  YOU TAKE IT; the gems DO YOU TAKE THE GEMS.
+- **A `type:` answer fires once a run per its words**, and identical prompts can't be told apart: split the plan where
+  the word changes (p75_02 stops beside Ferran, p75_03 types LUX first), or give a second line other words.
+- **New Phlan's doors lock from hour 14** (ECL3 block 0 0x9920: 0x49C9 >= 14 sets the night flag): a shop visit after
+  City Hall needs `restuntil 8` first.
+- **Scrolls in the item list read by the spells left** ("WITH 1 SPELL" for a three-spell scroll with one left): `ready
+  ... +MAGIC USER SCROLL WITH n` can't tell two one-spell scrolls apart.
+- **The pool's TAKE can be refused** (the weight): the tool then SHAREs: spread the coins afterwards with `coins`.
+- **The party's coins against the grade:** 7,618 pp fill every member to the grade's line (GARRET movement 9 at
+  2,762; armoured members: unreadied gear + coins within the allowance; NESSA movement 9 at 658).
+- **Tool fix (plans.py `_seq`):** a learnable spell's name may hold commas and digits ("PROTECTION FROM EVIL, 10'
+  RADIUS"); p75f1 stopped with the light on such a row.
+
+**The measure (Player 75, 09:09-10:00):** 16 runs: 9 reached their goal, 0 losses or reloads as a tactic, 6 plan
+faults (b1 the typed word; d1-d4 the gems' answer; e1 the shop's hours) and 1 tool fault (f1). XP 20,091 -> 22,870
+(GARRET), 9,037 -> 10,160 (DURGIN), 20,465 -> 23,244 (ALWYN), 20,693 -> 23,472 (TOMAS), 9,282 -> 10,545 (FAELAR),
+20,593 -> 23,063 (NESSA). **Resume:** `p2start/p75h2_m8final` (3:0 4,12, the inn; M8 FAIL on ALWYN's coins, waiting
+on the Lead).
+
 ## Player 74 (2026-11-30): M6 passed (the scrolls SCRIBEd after all); M7, Kovel Mansion, in five sorties; training
 
 Lab `p74/` (`reload.txt`, `m6_checkin*.txt`, `m7_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1
