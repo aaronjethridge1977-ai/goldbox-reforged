@@ -518,15 +518,23 @@ Not yet checked in DOSBox unless it says so.
 - *Saves* (RecalcSaves): the best table value over the classes; new for save 0 (poison): a dwarf, a halfling or one
   with a readied 0x86 item gets a Constitution change (4-6 +1, 7-10 +2, 11-13 +3, 14-17 +4, 18 +5), and anyone
   Constitution 19+ (+1 to +4); as rebuilt the change is added to the number to roll, so it makes the save harder
-  (DOSBox to settle); the earlier class's pass looks at one class only, so earlier levels never help saves. Ours:
-  after DOSBox.
+  (settled by the original's records, main chat 173: below); the earlier class's pass looks at one class only, so
+  earlier levels never help saves. Ours: as the Lead rules (board, 2026-11-30 13:41).
 - *Thief skills* (RecalcThiefSkills): earlier thief levels added once active; item 0x82 (a thief under 4 counted as 4,
   else +10 to every skill) and 0x8B (skills at level 5 or 7 and +5); without a 0x8B item the +5 is read from a
   leftover value (as rebuilt); Dexterity under 9 reads past the table. Ours: both items.
 - *Unreadying on a recompute*: every recompute unreadies an uncursed item no class in the mask may use. Ours: with
   dual class.
-- *Worth a DOSBox look first:* a dwarf's poison save at Constitution 18 against a human's; a fighter 5 changed to
-  thief, before and after thief 6; the H item after one change; a ranger over 8's spells.
+- *Worth a DOSBox look first:* a fighter 5 changed to thief, before and after thief 6; the H item after one change; a
+  ranger over 8's spells.
+- **Seen in the original's records (main chat 173): the dwarf's Constitution change makes the poison save worse.** The
+  save numbers the original Curse wrote (+0xDF poison, then petrification, wands, breath, spells): TRAVIS (dwarf
+  fighter 4 / thief 5, Constitution 16, saved in play: lab `data/c173/slotE`) poison 16, his classes' best 12, +4;
+  THRENDER GRONE (dwarf fighter 1, Constitution 16, written by the original's Pool import: `data/c170/imp2`) poison
+  18, the table's 14, +4; his other four saves the plain table's; the humans and the half-elf beside them the plain
+  table's. The roll saves when the stored number is at most d20 + items' bonus (the rebuild's RollSavingThrow), so a
+  dwarf or halfling saves against poison less often than a human of the same class; the rule intends a bonus. Not yet
+  seen in a fight (no poisoner met). A match-the-original question to the Lead (board, 2026-11-30 13:41).
 
 **chargen** (main chat 169; a reading agent's lines, spot-checked: the starting XP and money)
 - *A new character's XP and training* (CreateCharacterMenu, TrainingMenu): 25,000 XP, split 12,500 for two classes,
