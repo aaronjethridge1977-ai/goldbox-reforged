@@ -31,7 +31,8 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
    inverse** (both seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
-   cures, members not okay skipped; its rest time seen, the budget's start 40-43); a resumed REST works the study hours
+   cures, members not okay skipped; its rest time seen, the budget 14 + 27 a cleric, pinned with two parties); a
+   resumed REST works the study hours
    out again (seen; ours already does); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
    without Pool's wrap; VIEW's bar per game with lay on hands and cure disease; spell lists' titles.
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
