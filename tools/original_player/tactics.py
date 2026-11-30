@@ -875,12 +875,23 @@ class Tactics:
             return "g", "tactics: GUARD"
         if self.guard and b.startswith("DELAY"):
             # Player 35: no GUARD with a missile weapon (ours' combat_screen.gd, from the lab): DELAY
+            # Player 76 (p76l1, the troll room with every troll down: FAELAR's bow turn came back to him after each
+            # DELAY, the round never ended): a second DELAY in a row by the same member QUITs (ends his turn)
+            last = getattr(self, "_delayed", None)
+            self._delayed = self.guard
+            if last == self.guard:
+                self.log("TACTICS %s quits (his DELAY came back to him)" % self.guard)
+                self.guard = None
+                self._delayed = None
+                return "q", "tactics: QUIT"
             self.log("TACTICS %s delays (no GUARD with a bow)" % self.guard)
             self.guard = None
             return "d", "tactics: DELAY"
         if scr["kind"] != "combat":
             return None
         member = scr.get("member", "")
+        if member and member != getattr(self, "_delayed", None):
+            self._delayed = None     # Player 76: another member's turn between two DELAYs
         self.order = None
         self.scan = None
         self.shot = None

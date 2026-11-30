@@ -1316,6 +1316,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 76 (2026-11-30): M8 recorded on the Lead's (a); M9, the Temple of Bane, cleansed at its door; M10, the troll room, by key turns
+
+Lab `p76/` (`reload.txt`, `m9_checkin.txt`, `m10_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
+OP_DOWNRELOAD=3`, `tactics on`; from p76h1 on also `OP_AUTOSEARCH=0` (with the plans' `search off`).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| M8 | (grade.py, the Lead's (a)) | - | coins that leave real movement unchanged pass: **M8 PASS** |
+| Bane's lairs | `p76_01_lairs.plan` | p76a1-e1 | the Blink scrolls to TOMAS; trip 1 with SEARCH on: both jewellery piles, the tapestry, the trap door (0x4A2E 63) |
+| the temple | `p76_02_temple.plan`, `p76_03_door.plan`, `p76_04_door2.plan` | p76f1-h1 | f2 **lost** (the big fight met on the way out, half-spent); g1 13 band fights with SEARCH on (stopped); **h1 won at the door at once** (0x4ABD 254) |
+| town | `p76_05_town.plan`, `p76_06_coins.plan` | p76i1-k1 | ALWYN's hammer readied; the Mace +1, arrows sold; a quarter staff pooled the coins; **M9 PASS** |
+| the troll room | `p76_07_trolls.plan`, `p76_08_trolls_kt.plan` | p76l1-n1 | l1 stalled (FAELAR's DELAY loop: fixed); m1, m2 **lost** on the rules; **n1 won by key turns**, City Hall paid (0x4ABB 255) |
+| town | `p76_09_town2.plan`, `p76_10_fix.plan` | p76o1-q1 | TOMAS C6 (`seq:trainC6:@TOMAS,t,y,b`); FAELAR's arrows; NESSA's Bracers AC 4 (AC 3); **M10 PASS** |
+
+**Learnt** (*code*: ECL1 block 24 with tools/ecl.py; *seen*: the runs):
+- **1:24 is two maps:** the lairs (GEO1 block 31: 15,4 from 7:26 SOUTH) and the temple (block 24) through the lairs'
+  west doors (0,4 / 0,11 <-> the temple's 15,4 / 15,11; the map table at 0x99A8): `step W`, then `map 1:24`. Temple
+  events: 4 (2,7-8) the blind orc and 8 guards; 5 (3,7-8) inside (0x4A0F 2); 1-3 trap doors (find rolls); 7 (14,7-8)
+  the altar. The big fight (MACE, 5 leaders, 50 orcs) comes at DESTROY ALTAR, or on stepping back onto 2,7 after 3,7
+  (0xA402 -> 0xAA67): take it there on purpose, prepared.
+- **SEARCH raises 1:24's band roll** ~5x (0xAD6A: RANDOM 59 over 49 searching, over 56 not), until 0x4ABD = 254.
+- **`trade` moves only an unreadied item** (p76o1: "nothing to trade" for DURGIN's readied bracers): `ready -` first.
+- **A dungeon prompt's start can scroll off:** answer by its tail ("JEWELRY ON IT; WILL YOU TAKE IT").
+- **WAIT on a surprised 1:24 band loops** (the menu comes back): those are fought (default COMBAT).
+- **The pool TAKE leaves a member's movement byte stale** (0x11C) until he gives coins in a TRADE (board finding).
+- **Plate holds movement 6 to a load 1,024 over the allowance** (ledger.movement: the cap is 3 only past 0x400).
+- **Tool fixes (tactics.py):** a cleric's Hold Person on a `focus` person first (Bane's MACE, a cleric the name test
+  missed); a second DELAY in a row by one member QUITs (p76l1's endless round with every troll down).
+
+**The measure (Player 76, 10:03-12:50):** 26 runs; 3 losses (the temple's p76f2, the trolls' p76m1-m2), 0 deaths in
+the won fights; plan faults: the copied answers (the wilderness edge, the skeleton's tail), `search off` against the
+autosearch, the clerics' `picks`, WAIT on 1:24's bands, `spare` after the walk-in, the bracers trade, the hall's `seq`.
+XP 22,870 -> 28,927 (GARRET), 10,160 -> 12,912 (DURGIN), 23,244 -> 27,349 (ALWYN), 23,472 -> 29,593 (TOMAS, C6),
+10,545 -> 12,410 (FAELAR), 23,063 -> 29,184 (NESSA). **Resume:** `p2start/p76q1_m10final3` (3:0 4,12, the inn; M10 PASS).
+
 ## Player 75 (2026-11-30): M7 passed on Kovel's flags; M8, Sokal Keep, in three sorties; NESSA MU5 and her scrolls
 
 Lab `p75/` (`reload.txt`, `m8_checkin.txt`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1 OP_STUCK_KEYS=1500
