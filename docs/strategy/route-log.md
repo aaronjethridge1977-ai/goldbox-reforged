@@ -6,6 +6,35 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 18:58 · M11: Valhingen Graveyard (4:10) · **FAIL (in progress: stopped at the spectres for the Lead again)** (Player 79)
+
+Save `p2start/p79g1_gin10` (4:10 0,4, the gateway, full spells: NESSA Magic Missile x4, Fireball, Invisibility 10'
+Radius; FAELAR Magic Missile x3); `marker.py M11 --front=GARRET,DURGIN,ALWYN,TOMAS --record` (lab `p79/m11_checkin.txt`).
+**Done this run:** GARRET's movement 3 -> 12 at the inn (the Lead 18:24: the spare Hammer +1 dropped; 885 pp to ALWYN,
+FAELAR and TOMAS, each still 6 under plate; p79a1 m1fix). **Found:** nothing new. **Missing:** the knight's tomb (8,2,
+behind the spectres at 9,1: on Jeremy's ruling (the Lead 18:35) five more losses, losses.md 18:57, to the Lead), the
+vampire's trove and his end, City Hall. **The floor (30,000; multi-class 15,000): every member over it.** Grade flags:
+NESSA's base THAC0 (the record's cache), DURGIN movement 6 (plate), FAELAR on his bow (Jeremy's bows, kept). Losses
+on the way: p79a1 (the driders at 7:26 11,27, NESSA down at once; the tool's QUIT left the game to DOS), p79b1, g1,
+h1, i1, j1, k1 (the spectres). Minutes: ~30 of play (18:29-18:58).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GARRET | human fighter | F6 | 39028 | 64/64 | 3 | 11 | 18/00 15 16 12 16 14 | Banded Mail +1, Ring, Two-Handed Sword +1 +3 vs Undead | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Two-Handed Sword +1 +3 vs Undead | - |
+| DURGIN | dwarf fighter/thief | F5/T5 | 18409 | 35/35 | 0 | 15 | 14 13 18 13 15 15 | Broad Sword +1, Plate Mail, Shield +1, Ring of Feather Falling +3, Ring Of Protection +1 | Broad Sword +1, Shield +1, Ring of Feather Falling +3, Ring Of Protection +1 | - |
+| ALWYN | human cleric | C6 | 44680 | 41/41 | -1 | 15 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Shield +1, Hammer +3 | Cloak of Displacement +2, Shield +1, Hammer +3 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER, PRAYER |
+| TOMAS | human cleric | C6 | 46924 | 34/34 | 0 | 13 | 18/00 13 16 14 15 15 | Plate Mail, Mace +2, Shield +2, Gauntlets of Ogre Power +2 | Mace +2, Shield +2, Gauntlets of Ogre Power +2, Sling Of Seeking +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER |
+| FAELAR | elf fighter/magic-user | F5/MU4 | 20288 | 23/23 | 3 | 14 | 18/27 15 13 13 15 17 | Short Bow +1, Plate Mail, 10 Arrows | Short Bow +1, Short Sword +2 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD |
+| NESSA | human magic-user | MU6 | 46295 | 29/29 | 4 | 18 | 15 16 18 14 16 13 | Quarter Staff +1, Bracers AC 4 +6 | Bracers AC 6 +4, Quarter Staff +1, Bracers AC 4 +6 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, INVISIBILITY, 10' RADIUS |
+
+Coins: copper 0, silver 0, electrum 0, gold 4, platinum 7925; gems 26, jewellery 23.
+Consumables: GARRET: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); GARRET: Potion of Giant Strength; GARRET: Clerical Scroll With 2 Spells (ANIMATE DEAD, CURE BLINDNESS); GARRET: Magic User Scroll With 2 Spells (READ MAGIC, FIREBALL); GARRET: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); GARRET: Potion of Healing; DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Potion Extra Healing; DURGIN: Clerical Scroll With 1 Spell (CAUSE BLINDNESS); DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Potion Extra Healing; ALWYN: Potion Extra Healing; ALWYN: Clerical Scroll With 3 Spells (HOLD PERSON, CURE BLINDNESS, BESTOW CURSE); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 3 Spells (PRAYER, REMOVE CURSE, ANIMATE DEAD); TOMAS: Potion of Healing; TOMAS: Clerical Scroll With 1 Spell (RESTORATION); TOMAS: Magic User Scroll With 1 Spell (BLINK); TOMAS: Magic User Scroll With 1 Spell (BLINK); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Wand of Lightning Bolt (charges 3); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); NESSA: Magic User Scroll With 2 Spells (BURNING HANDS, MIRROR IMAGE); NESSA: Magic User Scroll With 3 Spells (SLOW, HOLD PERSON).
+Movement: GARRET 12, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 12.
+PARTY STRENGTH: 54 (the original's figure, GAME.OVR 0x200C).
+
+Coins: platinum 7,925, gold 4; gems 26, jewellery 23. Movement: GARRET 12, DURGIN 6, ALWYN 6, TOMAS 6, FAELAR 6, NESSA 12.
+PARTY STRENGTH: 54.
+
 ## 2026-11-30 18:20 · M11: Valhingen Graveyard (4:10) · **FAIL (in progress: stopped at the spectres for the Lead)** (Player 78)
 
 Save `p2start/p78x1_q16inv` (3:0 4,12, the inn, full spells; NESSA: Fireball and Invisibility 10' Radius);

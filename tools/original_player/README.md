@@ -1316,6 +1316,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 79 (2026-11-30): GARRET's movement; the spectres on Jeremy's ruling: five more losses, to the Lead
+
+Lab `p79/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`). Every run as Player 78's (drain settings, `OP_NOQUICK`, key
+turns every round at the spectres).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| town, trip 10 | `p79_01_g10` | p79a1, b1 | **GARRET movement 3 -> 12** (m1fix: Hammer +1 dropped, 885 pp to ALWYN, FAELAR, TOMAS); a1 the driders (NESSA down, QUIT to DOS); b1 the spectres (GARRET drained) |
+| the ruled kit | `p79_02_g10` | p79c1-k1 | c1-f1 the camp's memorize (below); **g1-k1 the spectres: five losses** (j1 won, GARRET drained in round 3) |
+
+**The measure (Player 79, 18:24-19:00):** 11 runs; 7 losses (a1 the driders; b1, g1-k1 the spectres), no death; plan
+faults: Invisibility 10' Radius can't leave memory in camp (not on the camp's CAST list), so NESSA kept one Fireball.
+No XP gained. **Resume:** `p2start/p79g1_gin10` (the gateway, the ruled kit) or `p2start/p79a1_m1fix` (the inn), on
+the Lead's answer to the board's 18:57.
+
+- **Tool change:** the heal's memorize (`plans.py` `_next_memo`, `_memo_op`): a slot freed (a surplus cast, LOSE IT)
+  while a MEMORIZE waits for its rest gets no CHOOSE SPELL list (the game shows the queued list), which stopped p79d1-f1
+  as "still free after MEMORIZE"; now one rest for the queue, then the MEMORIZE again (the stop stays for a second miss).
+- **Learnt:** the spectres reach the line in round 1 in every try (10 of 10, Players 78 and 79), drain before any of
+  our menus in 4; Fireball plus missiles leave them near dead after round 1 (g1) but not before their swings; FAELAR's
+  bolt row (29,12 west) has DURGIN on it at the start; TOMAS's Prayer in round 1 then fire and melee won j1 in 3 rounds.
+
 ## Player 78 (2026-11-30): M11 on: the wights and summoner 3, the tower and the paladin's body; stopped at the spectres
 
 Lab `p78/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `mktrip.py`). Every run `OP_MANUAL=1 OP_FIGHTDEATH=1

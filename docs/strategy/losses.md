@@ -6,6 +6,27 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, Valhingen Graveyard's spectres again (4:10 9,1, event 23), on Jeremy's ruling (the Lead 18:35: a spectre's drain is always a reload; kill them at range with fire): 5 losses in a row, stopped for the Lead (Player 79)
+
+- **p79b1** (the old plan, `p79_01_g10.plan`; loss 5 of Player 78's run: GARRET drained 64 -> 44 before NESSA's
+  Fireball, field f01_r02) and, on the ruling's kit (`p79_02_g10.plan`: NESSA Magic Missile x4, Fireball, GARRET's
+  Fireball scroll readied; FAELAR Magic Missile x3, the wand; fighters hold, nobody closes or chases), from
+  `p2start/p79g1_gin10` (4:10 0,4): **g1** (DURGIN first: Fireball and a missile left them at 2/38 and 6/38, but
+  DURGIN was drained 35 -> 29 as they reached the line; f01_r02), **h1** (DURGIN drained before any menu; f01_r01),
+  **i1** (NESSA first, Fireball: 30/38, 15/38; one flew past the line and drained NESSA 29 -> 20; f01_r02), **j1**
+  (TOMAS first: Prayer, Fireball, missiles, GARRET and DURGIN in melee: **won in 3 rounds**, but GARRET drained 6 -> 4
+  in round 3: the tool's reload rule, log 179.7), **k1** (NESSA drained before any menu; f01_r01). Lab logs
+  `logs/p79b1`, `g1`-`k1` and their `.field/` reads; no film. Each drain is a field read's max-HP drop of two levels'
+  HP (as Player 78's); j1's is the tool's level byte.
+- **What it shows:** the spectres start 7-8 squares off and reach the line (or fly past it to NESSA) in round 1 in
+  every try (10 of 10 over both runs); 4 of 10 drained someone before any of our menus. Fire does its share (g1: both
+  near dead after round 1; j1 won), but they get two to six swings before they fall, at about half a hit each against
+  AC 0-4: a try without a drain is perhaps one in five or worse.
+- **Not tried on the ruling:** Invisibility 10' Radius in round 1 (Jeremy's ruling dropped it; it stays memorized: the
+  camp can't free its slot, p79c1, so NESSA had one Fireball, not two); the wand's bolt (FAELAR's row through the
+  spectres always had DURGIN on it in round 1); ALWYN (AC -1, displacement) in front (no party-order command).
+- **Next (to the Lead, board 18:57):** options in the request.
+
 ## 2026-11-30, Valhingen Graveyard's spectres at the brass doors (4:10 9,1, event 23: two spectres, 38 HP, two levels a hit), party B at F6/F5-T5/C6/C6/F5-MU4/MU6: 4 losses, stopped for the Lead (Player 78)
 
 - **p78s1, t1, u1, w1** (key turns every round; plans `p78_12_g10.plan` / `p78_13` / `p78_15` from `p2start/p78p1_gin10`,

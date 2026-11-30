@@ -2945,6 +2945,8 @@ class Plan:
                 if key in h.setdefault("freed", set()):
                     raise_stop(p, "heal: %s's %s still in memory after casting it to free its slot" % (m["name"], s))
                 h["freed"].add(key)
+                # Player 79 (p79d1): a slot freed after a MEMORIZE makes the same pick list a new request, not a repeat
+                h["memo_last"] = h["memo_rested"] = None
                 p.note("heal", "%s casts %s to free its slot for the plan's picks" % (m["name"], s))
                 return ("cast", m["i"], m["i"], s, False)
         for m in M:
@@ -2954,8 +2956,15 @@ class Plan:
         return None
 
     def _memo_op(self, p, h, m, pk):
+        if h.get("memo_last") == (m["i"], tuple(pk)) and h.get("memo_rested") != h["memo_last"]:
+            # Player 79 (p79d1, p79e1): a slot freed while a MEMORIZE waits for its rest gets no CHOOSE SPELL list
+            # (the game shows the queued list): rest once for the queue, then ask again
+            h["memo_rested"] = h["memo_last"]
+            h["memo_last"] = None
+            p.note("heal", "%s: MEMORIZE showed no free slot (a memorize queued): a rest first" % m["name"])
+            return ("rest", None)
         if h.get("memo_last") == (m["i"], tuple(pk)):
-            raise_stop(p, "heal: %s's free slots still free after MEMORIZE (%s)" % (m["name"], pk))
+            raise_stop(p,"heal: %s's free slots still free after MEMORIZE (%s)" % (m["name"], pk))
         h["memo_last"], h["memo_any"] = (m["i"], tuple(pk)), True
         return ("memorize", m["i"], list(pk))
 
