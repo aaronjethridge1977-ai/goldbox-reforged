@@ -16,6 +16,39 @@ section. New lessons go in the Inbox at the end; the Lead folds them in daily.
 - **Two rules above all:** audit the party before every hard fight (section 4), and reload on anything a human would
   reload for (section 6). *Jeremy*
 
+## The Gold Box method (provisional)
+
+Written by Gold Box Guide 15 (2026-11-29) with Jeremy, from Pool's party B (Players 70-73: M1-M5 passed, the box room
+won at M6 with no deaths, the four single-class members ~11,000 XP at M5 against party A's ~5,000). **Provisional until
+the party passes M10** (the troll room, Pool); then final for every game (Jeremy, 2026-11-29 08:49). Each step is
+built per game, in this order: the next step needs the one before.
+
+1. **Read the game's data first.** Its scripts (every TREASURE, LOAD_MON and flag: `tools/ecl.py`), its monster and
+   item records, its rewards. Walkthroughs fill gaps; the game's data decides. *code*
+2. **Find where the game gives experience, in its code.** Pool: mostly treasure (the coins' gold, a gem 250, jewellery
+   2,200, 400 a plus; counted on finding), and its quest rewards are treasure finds (City Hall). Each later game is
+   checked, not assumed. That rule sets the whole strategy. *code* (Pool: `scripts/combat/spoils.gd`, ECL3 block 8)
+3. **Chart it:** every treasure and reward with its XP, by area (`strategy/poolrad-treasure-xp.md`); what's hidden and
+   how it's found (Pool: 15 finds with SEARCH on; answers such as OPEN, HAUGHTY); the random bands' XP and loot (the
+   hunting list, `strategy/poolrad-hunting.md`: they grow with PARTY_STRENGTH and rarely pay). *code*
+4. **The party spec** (*Jeremy*, 2026-11-28 19:48, 2026-11-29 09:52): CON 15+ and maximum first-level HP, by MODIFY,
+   nothing else (this is the exception to "don't inflate" in section 1: HP is what parties run short of); checked from
+   the saved records. Multi-class members run at about half the experience and HP of the single-classes in the early
+   tiers: plan the front line on single-classes.
+5. **The route, by spell lines and treasure** (`strategy/poolrad-xp-route.md`): tiers entered at the experience that
+   unlocks their spells; in each tier the treasure first, then what's winnable; a hard optional fight waits for the spell
+   that makes it easy when no reward needs it (the trolls for Fireball). An XP projection a member, tier by tier. *Jeremy*
+6. **Markers gate it** (`strategy/poolrad-markers.md`): each stop ends at a marker proved by the game's own state (each
+   pile's flag, or its text where no flag is its own; the reward's flag), an experience floor (90% of the projection)
+   and the party grade. The next stop can't start until the marker passes; leaving the route needs the Lead or Jeremy.
+   **Prove by flags, not by text, where a flag exists:** text before a PRESS RETURN can miss the logs (Pool's M6). *Jeremy*
+7. **Check in at every marker** (`strategy/route-log.md`): pass or fail, a party summary (a row a member), the piles
+   missing, the losses with their films (`strategy/losses.md`, Jeremy's review). On a fail: stop, fix, check again. *Jeremy*
+8. **When a fight keeps being lost, in this order:** is the party at the marker's floor? Is anything left behind (the
+   save against the chart)? Are the tools right (Pool: clouds that never expired, a rest that left the slots empty)?
+   Only then the tactics, with Jeremy's review of the films. *seen* (party A, 2026-11-29)
+9. **Experience comes from treasure, then fights, then (a little) bands** (section 6): bands only to close a small gap.
+
 ## 1. Making the party
 
 **Shape**
@@ -33,6 +66,7 @@ section. New lessons go in the Inbox at the end; the Lead folds them in daily.
 - Consider two clerics: they share the healing, and both can turn undead. *Jeremy*
 - Don't inflate starting stats. Encounter sizes scale with how strong the party looks, so inflated stats bring bigger
   fights without the HP, spells or items to match. *book* (Cluebook)
+  **Except Jeremy's party spec** (CON 15+, maximum first-level HP by MODIFY: the method, step 4). *Jeremy* (2026-11-29)
 - Check the game's training caps before choosing classes. Where the caps are low, multi-class demi-humans give up almost
   nothing. (Pool) Fighter 8, thief 9, cleric 6, magic-user 6. *book* (Manual)
   (Silver Blades) Every human class 15, thieves 18 in every race; the demi-human limits are Curse's (below). *book*
