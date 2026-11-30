@@ -172,6 +172,24 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 174: 628 and 629 (two never-pressed menu words each); Curse's poison save seen in two fights; FIX's budget pinned
+
+- **628 (main path, input and game state):** check 6's start (4:21, Ferran's ghost), tpseed 11111111: Up, P, **SLY** (a
+  parley mood no check pressed), LUX, **RUN AWAY?** (never pressed: RANDOM 3 picks the square, the party lands at 11,11
+  S): **MATCH** (the original twice, `data/c174/mood/omood.sh`; the SAVGAMF bytes at 0x323C differ between the two
+  original runs, not compared). Without the seed it differed (11,11 N): the branch draws dice. Breaks: LIE for RUN AWAY
+  (4A01) and seed 22222222 (8,13 N) caught; NICE for SLY still MATCHES: this script keeps no mood.
+- **629 (main path, input and game state):** check 29's walk (7:22, the rocks room, SEARCH on), **MOVE ON** (never
+  pressed: "A FLASH, AND YOU SUDDENLY FIND YOURSELVES ELSEWHERE"), Enter: **MATCH** (the original twice,
+  `data/c174/mood/orig.sh 29`). Break: GO BACK for MOVE ON caught (the clock, 23 / 22).
+- Set aside: RELAX (check 55's start, 6:28) leads to the commandant's dinner at 14:58 and its talk menus (NOTHING CITY
+  MAGIC POLITICS, then TALK / SAY LITTLE OR NOTHING): a longer chain, `orig.sh 55` with `wait=4` between pages; LEAVE
+  THEM (check 53) shows only with SEARCH on.
+- **Curse (new area), seen in the original:** the poison save in two fights (the lab copy's royal guard given the giant
+  spider's bite; docs/curse-changes.md classcal; original-bugs C4's condition met); the bite poisons only on the second
+  attack; a Stinking Cloud's saved member ("IS COUGHING", "STARTS TO COUGH", the left cell drawn again); FIX's heal
+  budget starts at 14 (four rests with a second cleric). No Pool difference found.
+
 ## Chat 173: no new checks; Curse's dwarf poison save (a question to the Lead), the resumed rest and FIX's rest seen
 
 - No Pool difference found; no check added. Ours (Pool) already works the study hours out afresh at each REST, as the
