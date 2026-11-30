@@ -56,6 +56,11 @@ FOES = {"M11": (4, ["SKELETON", "ZOMBIE", "GHOUL", "WIGHT", "MUMMY", "SPECTRE", 
 UNDEAD = ("SKELETON", "ZOMBIE", "GHOUL", "GHAST", "WIGHT", "WRAITH", "MUMMY", "SPECTRE", "VAMPIRE", "SHADOW",
           "GIANT SKELETON", "JUJU ZOMBIE")
 HALF_EDGED = ("SKELETON",)   # take half from weapons not blunt (ITEMS byte 7 != 128; GAME.OVR's effect 0x73, item_types.gd)
+# level drainers (*book*; poolrad.md: a spectre's hit drains two): a hit taken costs the levels' worth, counted here as
+# DRAIN_COST hit points a level (Player 77: p77D1-D3, four wights drained GARRET 6 -> 3 while the review, weighing a
+# wight's 1d4 alone, had traded his shield for the two-hander)
+DRAINS = {"WIGHT": 1, "WRAITH": 1, "SPECTRE": 2, "VAMPIRE": 2}
+DRAIN_COST = 15
 MAGIC_ONLY = ("WIGHT", "WRAITH", "SPECTRE", "VAMPIRE")      # *book*: hit only by magic (or silver) weapons
 CONSUMABLE = ledger.CONSUMABLE
 NEVER = ("MANUAL",)
@@ -306,7 +311,7 @@ def value(m, kit, fs, front):
     tot = 0.0
     for f in fs:
         p, d, a = weapon_line(m, kit, f)
-        taken = min(0.95, max(0.05, (21 - (f[2] - ac)) / 20.0)) * f[3]
+        taken = min(0.95, max(0.05, (21 - (f[2] - ac)) / 20.0)) * (f[3] + DRAIN_COST * DRAINS.get(f[0], 0))
         tot += p * d * a - (1.0 if front else 1 / 3.0) * taken
     return tot / max(1, len(fs))
 

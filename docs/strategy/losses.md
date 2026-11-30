@@ -6,6 +6,23 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, Valhingen Graveyard's wights (4:10 9,5, event 20, and the tower ground's undead, event 9), party B at F6/F5-T5/C6/C6/F5-MU4/MU5: 5 losses in a row, stopped for the Lead (Player 77)
+
+- **p77D1-D5** (rules, `tactics on`, `advance GARRET,DURGIN`, both clerics TURN once in round 1; plan
+  `p77_16_g7.plan` from `p2start/p77D1_gin7`, 4:10 0,4; the lab's `logs/p77D1.*`-`p77D5.*`; no film): D1 GARRET 6 -> 3,
+  ALWYN 6 -> 2, NESSA 5 -> 4 drained (~3.5 min); D2 GARRET dead; D3 DURGIN drained one level in a random undead band
+  ("YOU FIND SOME UNDEAD") on the tower's ground at 8,8, before 9,5; D4 GARRET and DURGIN dead; D5 GARRET 6 -> 4, DURGIN
+  10 -> 9 drained. The fight: four wights (MON4: AC 5, THAC0 15, 1d4 and a level a hit; magic weapons only), zombies and
+  juju zombies. What the rules did: the fighters walked into the wights (GARRET AC 3 with the two-hander, DURGIN AC 1);
+  NESSA guarded with Fireball in memory (no point clear of members by 3 once they closed), the Wand of Lightning Bolt
+  unused (no `uses` line); each cleric one TURN.
+- **The way:** 9,7 (the third summoner, a marker pile) is reached only through 9,5 (`route.py`: no other route), and
+  9,5 only across the mystic man's square (8,9: no event in p77C1) and the tower ground (event 9). Party A lost here 17
+  times until BRAM readied the two-hander (+3 vs undead) and CEDRIC the Mace +2 (Player 32), as party B has now.
+- **Next (to the Lead, board 15:41):** key turns (the troll room's method): round 1 Fireball and the wand on the wights
+  before contact, the fighters held back (`advance none`), TURN by both clerics, Prayer; and a one-level drain covered
+  at once by a Restoration scroll (`OP_RESTORER`, the reload rule's exception) rather than a reload.
+
 ## 2026-11-30, the Slums' troll room (2:20 0,14, event 20: 2 ogres, 4 trolls), party B at F5/C5/MU5: 2 losses, won by key turns (Player 76)
 
 - **p76m1, p76m2 (rules, `focus TROLL`, `advance GARRET,DURGIN,ALWYN`; the lab's `logs/p76m1.*`, `p76m2.*`; no film):**
