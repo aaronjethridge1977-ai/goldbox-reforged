@@ -45,6 +45,7 @@ LOGS = os.path.join(LAB, "logs")
 
 RACES = ["MONSTER", "DWARF", "ELF", "GNOME", "HALF-ELF", "HALFLING", "HALF-ORC", "HUMAN"]
 TOP = {"FIGHTER": 10, "PALADIN": 10, "RANGER": 8, "CLERIC": 8, "DRUID": 8, "MAGIC-USER": 4, "THIEF": 6, "MONK": 4}
+MU_XP = {1: 0, 2: 2501, 3: 5001, 4: 10001, 5: 22501, 6: 40001, 7: 60001, 8: 90001, 9: 135001}  # Pool's magic-user table
 SHORT = {"FIGHTER": "F", "CLERIC": "C", "MAGIC-USER": "MU", "THIEF": "T", "PALADIN": "P", "RANGER": "R",
          "DRUID": "D", "MONK": "Mk"}
 
@@ -72,6 +73,13 @@ def parse_markers(path=MARKERS_MD):
         f = re.search(r"Floor:\s*\*\*([\d,]+)\*\*", line)
         if f:
             cur["floor"] = int(f.group(1).replace(",", ""))
+        else:
+            # Player 77: a level floor ("Floor: NESSA at MU5; a multi-class magic-user at half"): the class's XP for
+            # that level, judged as an XP floor for that class's members only (multi-class at half: the Lead 12:51)
+            f = re.search(r"Floor:.*?\bat MU(\d+)", line)
+            if f:
+                cur["floor"] = MU_XP[int(f.group(1))]
+                cur["floor_class"] = "MAGIC-USER"
     return out
 
 
@@ -276,6 +284,8 @@ def check(name, save_dir, front=None):
     fl = m["floor"]
     if fl:
         for x in rs:
+            if m.get("floor_class") and m["floor_class"] not in x["levels"]:
+                continue
             need = fl // 2 if len(x["levels"]) > 1 else fl
             put(x["xp"] >= need, "XP %s %s: %d against %d%s" % (
                 x["name"], cls(x), x["xp"], need, " (half the floor: multi-class)" if len(x["levels"]) > 1 else ""))
