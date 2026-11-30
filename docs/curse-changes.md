@@ -436,6 +436,10 @@ Not yet checked in DOSBox unless it says so.
   prompt, no portrait; HEAL on a member at full HP, then HEAL is gone from the bar (the day's timer starts even when
   "unaffected", as the rebuild).
 - *Worth a DOSBox look first:* a fighter reading a magic-user scroll ("oops!"); V on the item menu.
+- **Seen in DOSBox twice (main chat 170):** MATHEW (paladin 5, no cleric spells yet) with a readied "MU SCROLL WITH 3
+  SPELLS" (Fireball, Detect Invisibility, Reduce: a record given in CHRDATH1.SWG, where Curse's saves keep a member's
+  items): USE lists "SPELLS ON SCROLL"; CAST on Detect Invisibility shows "MATHEW / OOPS!" briefly in the message rows
+  and returns to the items page with all three spells still on the scroll (nothing spent), both times.
 
 **classcal** (main chat 169; a reading agent's lines, spot-checked: the class change's ability test, the Wisdom slots)
 - *Changing class, new* (- / ChangeClass, QualifiesForClass, IsHuman, FirstEarlierClass): HUMAN CHANGE CLASS (H) on
@@ -503,6 +507,11 @@ Not yet checked in DOSBox unless it says so.
   0-31; two colours on six parts; small / large; "Is this icon ok?"). *Drop* deletes the files. Ours: per game.
 - *Worth a DOSBox look first:* a new magic-user (level 5, the five spells); a fighter / magic-user at a hall with XP
   for both; the three join refusals; a Constitution 17 ranger's first HP.
+- **Seen in DOSBox (main chat 170):** a new human magic-user: LEVEL 5, EXP 25000, PLATINUM 300, "REROLL STATS? YES
+  NO", the name, no portrait step, the icon editor (PARTS 1ST-COLOR 2ND-COLOR SIZE EXIT), "IS THIS ICON OK?", "SAVE
+  <name>?"; the character goes to <name>.GUY (422 bytes), not into the party (ADD, CURSE adds it). Its record's known
+  spells (byte 0x78 + the spell's number, Curse's numbering with Reduce at 13): Charm Person, Detect Magic, Enlarge,
+  Magic Missile, Read Magic, Sleep, Knock, Stinking Cloud, Fireball, as the reading.
 
 **money** (main chat 169; a reading agent's lines, spot-checked: the plus roll, the share)
 - *A random item's plus* (RandomBonus): +1 on a d20 of 1-14, +2 on 15-20, no +3 (Pool +3 on a 20; checked in the
@@ -631,6 +640,171 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: slots A-J, CHRDAT<letter><n>.SAV, the load order, the icons.
 - *Worth a DOSBox look first:* a Pool dwarf or human fighter imported (Strength, no items, 300 platinum, the readied
   slots); a Curse save's wall slots at 0x3208.
+- **Seen in DOSBox twice (main chat 170):** Pool save A's three copied into Curse's SAVE as CHRDATB<n>.SAV; ADD, POOL
+  lists them "FROM SAVED GAME B"; each joins with PLATINUM 300 and no items (VIEW's bar TRADE DROP EXIT; they had
+  items in Pool), level and XP kept. VIEW shows the dwarf fighter's STR 17, but the record saved (SAVE B from the
+  party menu; again from the camp after loading B) holds his permanent Strength 99 with the current 17, and the 18/90
+  member's permanent 90 with the current 18: the import's slip is real, hidden until Strength is worked out again (the
+  Player's Enlarge test, curse.md 2a). Loading the new save starts the game in the small room.
+
+**cbtmap** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the cloud flags, the hidden actor)
+- *What a step or a footprint finds* (ProbeDirection): Pool reports a stinking-cloud cell as the terrain found, and a
+  cloud anywhere under a large icon's footprint beats costlier terrain under the rest. Curse never returns a cloud as
+  terrain: it raises a Stinking Cloud flag and a Cloudkill flag and returns the costliest of the other cells (cloud
+  alone reads as plain floor, cost 1). Clouds cost 1 in both, so a 1x1 step costs the same; only a large creature half
+  in cloud and half on cost-2 ground pays more in Curse (2, not 1). Ours: the probe returns terrain plus the two cloud
+  flags for Curse; the cloud-wins rule stays for Pool.
+- *Placing or moving a creature* (IsValidCreatureLoc): as Pool through the new probe; a moving party member writes the
+  probed terrain back into its cell, so a step onto a cloud may wipe the cloud cell under it in Curse (unsure). Ours:
+  check in DOSBox before following.
+- *The view follows only creatures you can see* (SetCreatureFacing, DisplayMapViewCentered): Curse adds a "map
+  visible" switch, on at a turn's start for party members and for foes whose icon is on screen (combatai also sets it
+  when something is in range); while off, the view doesn't scroll to the actor and its turns and steps draw nothing.
+  Pool always re-centres on the actor. Ours: for Curse, no scroll or drawing for a hidden foe.
+- *A creature going down* (CreatureDowned): Curse plays the sound first, then flashes the two-frame death icon 9 times
+  10 ms apart on the footprint cells in view (Pool one frame once, the sound after). The corpse rule as Pool (party
+  members only; a stinking cloud kept). Ours: the 9-flash for Curse.
+- *Display only* (SetCombatPalette, SetNoncombatPalette, BuildViewBuffer): Tandy palette registers added; the full
+  redraw's tile-draw flag differs (unsure what it does). Ours: as now.
+- As Pool: icon footprints, view coordinates and the 7x7 view clamp, the cursor, cell and creature lookups, the view
+  bounds, the icon-visible test, scrolling, a creature's cell, size and slot, the arena's edges (50x25).
+- *Worth a DOSBox look first:* a foe acting out of sight (does the view stay?); a member knocked down (the flashing
+  icon); a 1x1 member walking through a Stinking Cloud (does the cloud cell under it go?).
+
+**explore** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: Knock on a wizard-locked door, Bash)
+- *The locked-door menu* (ResolveMovement): on a wizard-locked door (kind 3) Curse offers Knock only when someone has
+  Knock memorised, as on an ordinary locked door (Pool: whenever a magic-user is in the party; checked in the
+  rebuild); Pick on a wizard-locked door still only clears Pick. Ours: `_locked_door` tests a Knock caster on both
+  kinds for Curse.
+- *A step that doesn't happen* (ResolveMovement): no bump sound when the party doesn't move (a wall, a failed or
+  cancelled door try, Exit; Pool always plays it). Ours: no bump in Curse.
+- *A door with nothing left to try* (ChangeBarrierImpassable): Curse returns at once, so the door stays a locked door
+  (Pool turns it into a wall); the step just fails, silently. Ours: the door-to-wall change Pool only.
+- *Bash on an ordinary locked door* (BashDoor): Curse adds Strength 19-25, which Pool's column leaves at no chance:
+  19-20 open on 1-7 of a d8, 21 on 1-9 of a d10, 22-23 on 1-11 of a d12, 24 on 1-19 of a d20, 25 always (checked in
+  the rebuild); the wizard-locked column as Pool. Ours: those cases for Curse.
+- *The party has a class* (PartyHasClass): an active earlier class of a dual-class member counts (a former thief
+  brings Pick). The memorised-spell search covers 84 slots (Pool 21). Ours: per game.
+- *A step* (MovePartyForward3D): a 50 ms wait after the footstep; wrap, the door options reset and the time (a minute,
+  a turn while searching) as Pool. Ours: the pause for Curse.
+- *The command menu* (MapMainMenu): no wilderness branch (Pool's overland steps, the river stench and 12-hour steps
+  are gone); AREA works on a no-automap map with a developer word on the command line; CAST, VIEW and ENCAMP put the
+  highlight back on the first item. Ours: no wilderness in Curse.
+- As Pool: LOOK (a turn, the search entry), SEARCH, turning, leaving the map, the Pick roll (d100 against Open Locks,
+  healthy members, one try a door), Knock spending the spell, a door opened from both sides.
+- *Worth a DOSBox look first:* a step into a wall (silent?); a wizard-locked door with a magic-user without Knock
+  memorised (no Knock?).
+
+**view3d** (main chat 170; a reading agent's lines, spot-checked: the backdrop, the wall-set load)
+- *The backdrop* (DrawBackdrop): on EGA the first horizon line goes (the sky runs to row 59, then the 2-row band, then
+  the ground), then pictures from the SKY file (loaded at start off CGA: north sky, sun, horizon) drawn under an open
+  sky (square event below 0x80) of light cyan: the sun facing east at hours 1-5, south at 3-5 and 13-15, west at
+  13-18, moving with the hour; the north-sky picture facing north; the horizon picture always. Ours: for Curse,
+  `dungeon_view.gd`'s backdrop drops that line and adds the three pictures by facing and hour.
+- *Wall sets* (LoadWallSet): a block of several sets loads 8x8 symbol sets block x 10 + n with no special case for
+  block 0 (Pool's 101-103); the fatal message names the file. Ours: as now unless a Curse block 0 holds several.
+- As Pool: the automap (11x11 window, the symbols, the arrow), the wall, door and event readers (off the map: nothing
+  in scripts 0 and 10, else wrapping), the render order, slices, the GEO load (1,026 bytes), the band colours.
+- *Worth a DOSBox look first:* Tilverton's streets facing east early and west in the afternoon (the sun), facing north
+  (the sky picture); no white horizon line above the grey band.
+
+**daxio** (main chat 170; a reading agent's lines, spot-checked: the missing file, the load)
+- *Finding a file* (OpenWithRetry, FileExists): two configured folders tried in turn (the one that answered tried
+  first next time); a file missing from drive C on shows "Couldn't find <name>. Check install." instead of a disk
+  prompt. *A block* (LoadDax, DecompressDax): the format as Pool (9-byte entries, the run-length code, "tempsize" over
+  36,000); the sound paused for the load. Saving clears old files first and refuses the game disk on A or B. Ours: as
+  now.
+- As Pool: memory rounding, strings and blocks, the row-24 prompt, the disk switch, file names cleaned to 8 capitals.
+
+**blit** (main chat 170; a reading agent's lines, spot-checked: the header, the keys)
+- *Pictures* (LoadPic, ExpandPicFrames): the 17-byte header and frames as Pool; keys typed during a picture's load are
+  dropped (Pool's dropper does nothing). The EGA mask is kept per plane (memory only); tiles and icons drawn by a
+  routine per video mode, a clipped opaque frame at the view's left or right edge drawn with its rows out of step (the
+  rebuild's notes; unsure). New: GrabPic (the map cursor's save-under), a Tandy palette call. Ours: as now
+  (`ega_picture.gd`); keys typed during a load dropped in Curse.
+- As Pool: the transparency mask, colour maps, video modes, mirroring, showing and flushing, recolouring, fills, the
+  EGA palette rule.
+- *Worth a DOSBox look first:* none (the loaders' tests decide); a combat icon clipped at the view's edge, if seen.
+
+**postcbt** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the monsters' items, the duel)
+- *The duel's share* (DetermineLootExp): every Curse duel gives the duelist 100 XP a level of the highest class (Pool
+  only the mirror duel; other Pool duels share out the loot). Ours: per game.
+- *Monsters' items to the pile* (DetermineLootExp): Curse copies every item of every fallen foe, no 3-in-10 roll for
+  an unpriced item and no limit of 8 (checked in the rebuild); a foe still OKAY gives nothing, as a running one. Coin
+  XP, 400 a plus and the divisor as Pool. Ours: `spoils.gd` a Curse rule with no roll and no cap.
+- *The +10% for prime requisites* (AwardExperience): a paladin with Strength and Wisdom over 15, a ranger with
+  Strength, Intelligence and Wisdom over 15 (Pool: neither ever). Ours: both for Curse.
+- *After a fight* (DetermineCombatResults, PostCombat): 19 fixed effects come off each member (Charm, Spiritual
+  Hammer, Helpless, the clouds, Paralyzed, Sleep, Immobile among them) and every record is worked out again. A mirror
+  duel spares the party only while someone lives; after it, dying and 0-HP unconscious members come back OKAY at 1 HP
+  (Pool: dying becomes unconscious). Ours: per game.
+- *The summary* (PostCombatSummary): a party that fled loses the whole pile, coins, items and the script's own
+  treasure ("The party has fled.", 0 XP; Pool still offers the pile); a lost duel says "You have lost the fight." and
+  sets the result cell to 0x80; "The party has won." whenever there were monsters, even all run off; "found Treasure!"
+  only with none. Ours: per game.
+- *The NPC's cut* (NpcTreasureShare): as Pool; the message says "her" for a female NPC. *DETECT on the loot menu*
+  (LootMenu): a third spell id (77) counts too, all memorised slots searched, only an enabled member. Ours: per game.
+- As Pool: TAKE / MONEY / ITEMS and Home / End, the coin rates, the monsters-defeated count, defeat's text, the
+  per-fight cells reset.
+- *Worth a DOSBox look first:* fleeing a Curse fight with treasure (the pile gone, "fled"); a foe with several
+  unpriced items (all in the pile).
+
+**temple** (main chat 170; a reading agent's lines, spot-checked: Heal)
+- *HEAL, a new service* (CureWounds, HealMenu): 5,000 gold, the sixth entry (after CURE CRITICAL WOUNDS, before
+  NEUTRALIZE POISON): HP to the maximum less 1d4, Blind, the six diseases and Feeblemind removed, Intelligence and
+  Wisdom worked out again. Ours: `temple_screen.gd`'s entry for Curse, in that place.
+- As Pool: every other service and price, "cast cure anyway", paying from the member then the pool, change in platinum
+  and gold, "Not enough money.", the priest's word on leaving money.
+- *Worth a DOSBox look first:* HEAL on a member 2 HP short (full, or short by 1d4?).
+
+**shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
+- *A price scale* (ShopBuyItemSelection, ShopBuyMenu): the script cell 0x7F6D scales every price: 1 divides by 16, 2
+  by 8, 4 by 4, 8 by 2; 0x20, 0x40, 0x80 multiply by 2, 4, 8; any other value lists the base price, though buying then
+  charges a leftover amount (unsure; likely never met). Ours: `shop_screen.gd` scales by that cell for Curse.
+- As Pool: the list, paying, "Not enough Money.", change, OVERLOADED before paying, the menu, Home / End.
+- *Worth a DOSBox look first:* the value of 0x7F6D in each Curse shop (a scaled price seen).
+
+**textrend** (main chat 170, 2026-11-30; a reading agent's lines, spot-checked: the typing delay, the pause)
+- *Typing delay in message windows* (DisplayMessageWindow): with the typing delay on, Curse waits game speed x 3 ms a
+  character (Pool x 10; checked in the rebuild); word wrap, punctuation kept with its word, the window and paging as
+  Pool. Ours: the per-character time per game.
+- *Next page of a long message* (DisplayMessageWindow): after "Press any key to continue" Curse drops keys typed ahead
+  before clearing the window (Pool's flush returns at once, so a typed-ahead key reaches the next prompt). Ours: drop
+  buffered keys after a page key in Curse.
+- *Timed pause with no key read* (PauseOnly, behind PrintAndPause): game speed x 100 ms (Pool x 225; checked in the
+  rebuild). Ours: the 0.225 factor becomes 0.100 for Curse where its caller is this pause (an ECL DELAY may differ;
+  unsure).
+- *Text paper colour* (RenderChar and every printer): Curse draws a character with ink and paper colours (Pool's paper
+  always black); spaces "in a colour" become solid blocks; every caller passes black paper except the menu highlights
+  (menucore). Ours: text drawing takes a background colour.
+- *Line input* (ReadString): as Pool (keys ' ' to 'z' echoed in white, Backspace, Enter or Escape ends, Escape keeps
+  the text, uppercased); Curse also ends at once in its demo. *The clock* (GetTicks): Pool's 16-bit overflow in the
+  minutes part fixed (Pool's timeouts can jump inside an hour). Ours: as now.
+- As Pool: the EGA reset, pages, rectangle fills and clears, the font (8X8D1 block 201), row 24's prompts,
+  ReadNumber's six digits (65536 still wraps to 0), the bounds checks.
+- *Worth a DOSBox look first:* a long message's time a character at a known speed; a key typed ahead during a page
+  pause (dropped?).
+
+**menucore** (main chat 170; a reading agent's lines, spot-checked: Enter, the highlight)
+- *Enter at a bottom-line menu* (MenuHorizontal): where Enter is allowed, Curse returns the highlighted item's hot key
+  (checked in the rebuild), so ',' / '.' then Enter acts as typing that item's letter; an empty menu returns Enter.
+  Pool returns Enter itself and leaves it to the caller. Ours: Enter picks the highlighted item in Curse.
+- *Highlight colours* (MenuHorizontal, MenuVertical): the highlighted item or list line drawn in inverse (black on the
+  highlight colour; Pool the highlight colour on black); hot-key letters and the rest as Pool. Ours: inverse highlight
+  for Curse.
+- *The party cursor blinks on the overland map* (MenuHorizontal): new in Curse; while a bottom-line menu waits on the
+  overland picture, the cursor shows at 0.30 s, hides at 0.80 s, then 0.50 s shown / 0.30 s hidden; hidden when the
+  menu ends. Ours: for Curse's overland.
+- *List paging* (MenuVertical): a list that fits the window resets its top row to the first line (Pool can keep a
+  stale top from a longer list). Ours: the reset for Curse.
+- As Pool: items split at digits and capitals, ',' and '.' wrapping, hot keys, Space, Escape, keypad digits and '\' as
+  extended keys, the timeout and its default, the idle animation, Yes/No defaulting to No, Home / End one line, PgUp /
+  PgDn and P / N a page, Next / Prev / Exit added.
+- **Seen in DOSBox twice (main chat 170):** the highlighted line in inverse, black on white (PICK RACE's HUMAN, PICK
+  CLASS's MAGIC-USER; on the bottom line VIEW's items and the scroll list's CAST); Enter picks the highlighted item
+  ('.' to DROP then Enter opened DROP's coin menu; ',' to TRADE then Enter opened "TRADE TO?").
+- *Worth a DOSBox look first:* at a Curse camp menu, '.' twice then Enter (the third item runs?); a vertical list's
+  highlight (inverse?).
 
 ## Checklist by unit (first pass; units with the most to read first)
 
@@ -648,22 +822,22 @@ comments do.
 - **fxengine** (23 in Pool, 29 in Curse; **read**, main chat 169): 1 alike in text, 21 changed, 7 new, 1 gone.
 - **viewchar** (20 in Pool, 27 in Curse; **read**, main chat 169): 0 alike in text, 20 changed, 7 new, 0 gone.
 - **combatst** (22 in Pool, 24 in Curse; **read**, main chat 168): 1 alike in text, 18 changed, 5 new, 3 gone.
-- **blit** (19 in Pool, 30 in Curse): 5 alike in text, 14 changed, 11 new, 0 gone.
-- **cbtmap** (22 in Pool, 23 in Curse): 1 alike in text, 21 changed, 1 new, 0 gone.
+- **blit** (19 in Pool, 30 in Curse; **read**, main chat 170): 5 alike in text, 14 changed, 11 new, 0 gone.
+- **cbtmap** (22 in Pool, 23 in Curse; **read**, main chat 170): 1 alike in text, 21 changed, 1 new, 0 gone.
 - **money** (21 in Pool, 22 in Curse; **read**, main chat 169): 0 alike in text, 21 changed, 1 new, 0 gone.
-- **textrend** (19 in Pool, 22 in Curse): 1 alike in text, 17 changed, 4 new, 1 gone.
+- **textrend** (19 in Pool, 22 in Curse; **read**, main chat 170): 1 alike in text, 17 changed, 4 new, 1 gone.
 - **chargen** (18 in Pool, 19 in Curse; **read**, main chat 169): 0 alike in text, 16 changed, 3 new, 2 gone.
 - **saveload** (13 in Pool, 19 in Curse; **read**, main chat 169): 0 alike in text, 11 changed, 8 new, 2 gone.
-- **menucore** (19 in Pool, 20 in Curse): 1 alike in text, 18 changed, 1 new, 0 gone.
-- **daxio** (17 in Pool, 19 in Curse): 3 alike in text, 13 changed, 3 new, 1 gone.
+- **menucore** (19 in Pool, 20 in Curse; **read**, main chat 170): 1 alike in text, 18 changed, 1 new, 0 gone.
+- **daxio** (17 in Pool, 19 in Curse; **read**, main chat 170): 3 alike in text, 13 changed, 3 new, 1 gone.
 - **combatai** (14 in Pool, 15 in Curse; **read**, main chat 169): 0 alike in text, 13 changed, 2 new, 1 gone.
 - **classcal** (4 in Pool, 13 in Curse; **read**, main chat 169): 0 alike in text, 2 changed, 11 new, 2 gone.
 - **gametime** (14 in Pool, 15 in Curse; **read**, main chat 169): 0 alike in text, 14 changed, 1 new, 0 gone.
 - **combat** (13 in Pool, 13 in Curse; **read**, main chat 169): 0 alike in text, 12 changed, 1 new, 1 gone.
-- **explore** (13 in Pool, 13 in Curse): 0 alike in text, 12 changed, 1 new, 1 gone.
-- **view3d** (12 in Pool, 12 in Curse): 0 alike in text, 11 changed, 1 new, 1 gone.
-- **postcbt** (11 in Pool, 12 in Curse): 0 alike in text, 11 changed, 1 new, 0 gone.
-- **temple** (11 in Pool, 12 in Curse): 0 alike in text, 11 changed, 1 new, 0 gone.
+- **explore** (13 in Pool, 13 in Curse; **read**, main chat 170): 0 alike in text, 12 changed, 1 new, 1 gone.
+- **view3d** (12 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 1 gone.
+- **postcbt** (11 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 0 gone.
+- **temple** (11 in Pool, 12 in Curse; **read**, main chat 170): 0 alike in text, 11 changed, 1 new, 0 gone.
 - **ending** (3 in Pool, 10 in Curse): 0 alike in text, 2 changed, 8 new, 1 gone.
 - **sounddrv** (10 in Pool, 8 in Curse): 2 alike in text, 3 changed, 3 new, 5 gone.
 - **border** (3 in Pool, 8 in Curse): 0 alike in text, 1 changed, 7 new, 2 gone.
@@ -672,7 +846,7 @@ comments do.
 - **pathing** (7 in Pool, 8 in Curse): 1 alike in text, 6 changed, 1 new, 0 gone.
 - **maptiles** (5 in Pool, 6 in Curse): 0 alike in text, 5 changed, 1 new, 0 gone.
 - **gameio** (4 in Pool, 5 in Curse): 0 alike in text, 4 changed, 1 new, 0 gone.
-- **shop** (4 in Pool, 5 in Curse): 0 alike in text, 4 changed, 1 new, 0 gone.
+- **shop** (4 in Pool, 5 in Curse; **read**, main chat 170): 0 alike in text, 4 changed, 1 new, 0 gone.
 - **gameinit** (1 in Pool, 3 in Curse): 0 alike in text, 0 changed, 3 new, 1 gone.
 - **mapcurs** (0 in Pool, 4 in Curse): 0 alike in text, 0 changed, 4 new, 0 gone.
 - **intro** (3 in Pool, 3 in Curse): 0 alike in text, 3 changed, 0 new, 0 gone.
