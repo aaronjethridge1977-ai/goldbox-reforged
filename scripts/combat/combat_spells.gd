@@ -724,6 +724,10 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 		return
 	if item != null:
 		CharacterSheet.spend_use(m, item, id)
+		# The fight's items page works the record out again after USE as after every item action (Talonius' Pool
+		# v1.3 ItemsMenu: RecalcStats at its loop's end; main chat 168, check 623: LIRA's spent FIREBALL scroll left
+		# her cached load 1879 in the original, ours kept the scroll's 50 until her next turn).
+		m.refresh_load_word()
 		item_in_use = true      # the effect at level 6 (0x22BFC); cleared at the end of cast()
 	else:
 		m.forget(id)
