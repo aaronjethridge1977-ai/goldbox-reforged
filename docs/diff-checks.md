@@ -172,6 +172,34 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 180: 671-673 (never-pressed words: 5:4's GO BACK OUTSIDE, 5:5's STAY, 1:18's MIX WITH MONSTERS); 5:3's ATTACK AS THEY SLEEP as draws
+
+- **671 (main path, input and game state):** check 60's keys (5:4, the kitchen: "WHAT DO YOU DO?" KILL THE OVERSEER
+  AND FREE THE SLAVES / GO BACK OUTSIDE / TALK TO THE OVERSEER into 0x6E82; 60 took TALK and KILL), **GO BACK
+  OUTSIDE** (never pressed; End once in the vertical menu): ECL5 block 4 0xAA05, 0x4A65 bit 0 clear, so "AN ALARM
+  STARTS RINGING!" at 13:33. **MATCH** (the original twice, identical but for 0x3245-0x32E6), with `banks`. Break:
+  60's keys against 671's save caught (7 differences, "4A62: original 13, ours 23").
+- **672 (main path, input and game state):** check 61's keys (5:5, the giants' tower: YES NO ATTACK LEAVE, NO, then
+  "YOU BETTER GO LITTLE MEN." STAY LEAVE; 61 took LEAVE), **STAY** (never pressed): "'OH WELL. CAN'T LET HERDREK HAVE
+  ALL FUN.'", the four giants' fight on QUICK (the party wins), the treasure left (EXIT, NO), 13:03. The fight drawn
+  first: **draws identical, all 11 figures' cells agree**; then **MATCH** (the original twice, identical but for
+  0x3212-0x32E5), with `banks`. Break: 61's keys against 672's save caught (29 differences). Lab `mood/f61s.sh`,
+  `mood/o61.sh`; the original side wants an Enter after STAY's text (the fight waits on it).
+- **673 (main path, input and game state):** check 74's keys (1:18, the tavern: MIX WITH MONSTERS / DRINK HEAVILY /
+  ATTACK / LEAVE into 0x6E79; 74 took DRINK HEAVILY), **MIX WITH MONSTERS** (never pressed): "MONSTERS INSULT YOUR
+  ABILITIES AND PARENTAGE.", a second menu (ATTACK / TRY TO LEAVE / INSULT BACK / JOIN IN HEAVY DRINKING), **JOIN**:
+  "YOU HAD A GREAT TIME UNTIL YOU ALL PASSED OUT. YOUR PURSE IS MISSING.", the party at 2,10 S, 10:57. **MATCH** (the
+  original twice, identical but for 0x3245-0x32E5), with `banks`. Break: 74's keys against 673's save caught only with
+  `banks` ("6E79: original 3, ours 1": DRINK HEAVILY and MIX then JOIN end in the same state but the menu cell). The
+  original eats keys while a text is still typing: wait for it before the Enter (`wait=6`). The second menu's ATTACK,
+  TRY TO LEAVE and INSULT BACK are left (fights: the free for all, 25 + 20 + 5 monsters).
+- **5:3's ATTACK AS THEY SLEEP (main path, game state; no check: the party loses):** check 63's keys (SNEAK OUT
+  QUIETLY / ATTACK AS THEY SLEEP; 63 took SNEAK), **ATTACK** (never pressed): "A LOOSE BOARD CREAKS", the giants'
+  fight on QUICK: **1,133 draws identical, all 10 figures' cells agree**, the party falls in both ("THE PARTY HAS
+  FALLEN.", the original back at DOS). Two original runs, identical. Lab `mood/f63a.sh`, `f63b.sh`, `mood/ofight.sh`
+  (any check's start, keys to a fight, the fight traced, keys after it, saved).
+- The input sweep's tally (`~/gbr/lab/data/c168/insw/tally.txt`): marked to 673, **287 left**.
+
 ## Chat 179: 665-670 (never-pressed words: 1:24's KILL THEM, 3:0's STAY, 1:18's LEAVE, 3:14's BREAK, LEAVE, PICK); 1:18's ATTACK as draws; statediff --banks
 
 - **1:18's ATTACK (main path, game state; no check: the party loses):** check 95's keys (CHALLENGE ATTACK FLEE
