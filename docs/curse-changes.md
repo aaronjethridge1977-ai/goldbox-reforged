@@ -1084,7 +1084,12 @@ Not yet checked in DOSBox unless it says so.
 - *The map view* (mapview): no wilderness tiles or party icon; off the 3D view only the overland picture is redrawn,
   with mapcurs's cursor; Curse's sky table has red and green at 2 and 5 (Pool light red, light green; unsure). Ours:
   the overland mode.
-- *Worth a DOSBox look first:* an outdoor 3D area with sky colour 2 or 5.
+- **Seen in DOSBox (main chat 177, Tilverton 4,7 facing east at 04:01 and 04:21, an open square; lab `data/c177/fx/`
+  sky2.png, sky5.png, sky11.png):** Tilverton's step script writes the sky index each step (ECL2 block 1, 0x9D7E), so
+  its literal 11 was changed in memory (`fx/eclpatch.py`) and the party stepped onto the square: **index 2 drew the sky
+  red (EGA 4, pixel 170,0,0), index 5 green (EGA 2, 0,170,0)**, as Curse's table; index 11 light cyan (85,255,255).
+  **The sun is drawn only under the light cyan sky** (none at index 2 or 5; with 11 it stood upper right at 03:41), as
+  the rebuild (View3D's sun: map byte under 0x80 and a light cyan sky). Ours for Curse: the sky table per game.
 
 **sounddrv, sym8x8, ecltrace, wilds, debug, heaperr** (main chat 170; a reading agent's lines, spot-checked: the auto-stop, the symbol range)
 - *Sounds* (SoundCommand, StartSound): no auto-stop: every sound plays its whole score (Pool silences 0.1 s after most
