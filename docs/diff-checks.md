@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 176: 640-645 (6:1's slave pen: PUNCH MERCHANT, AGREE, RESCUE BOY and its submenus)
+## Chat 176: 640-650 (never-pressed words: 6:1's slave pen, 2:20's LEAVEs, 4:21's dead elf, 1:18's SNEAK)
 
 - **640 (main path, input and game state):** check 40's walk (6:1, the slave pen, 7,9 N 18:35; WHAT WILL YOU DO?
   PUNCH MERCHANT / AGREE / SAY NOTHING / RESCUE BOY, check 40 took SAY NOTHING), tpseed 11111111, **PUNCH MERCHANT**
@@ -193,7 +193,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   against 643's and SAY NOTHING's against 644's MATCH (the same state: 643, 644 guard the key path).
 - **645 (main path, game state):** RESCUE BOY, **ATTACK GUARDS**: the fight on QUICK, 1080 draws identical, 11
   figures' cells agree, CONTINUE BATTLE at the same point in both; NO, the treasure left: 7,9 N 18:36, no more text.
-  **MATCH**.
+  **MATCH** (the original twice: the same 1080 draws, the saves equal outside the run-varying bytes). Break: 644's
+  keys caught (the clock and the HP, 16 differences).
+- **646 (main path, input and game state):** check 434's start (2:20, the small man's locked door), Up, Up, BASH,
+  then **LEAVE** at LEAVE TALK ATTACK (never pressed): 14,10 E 10:57. **MATCH** (the original twice). Break: 434's own
+  keys caught (0x4A04 250 / 0).
+- **647 (main path, input and game state):** check 435's start (2:20, the rope guild's booth), Up, Up, **LEAVE** at
+  LEAVE ATTACK SPEAK (never pressed): the script closes the booth (0x4A19 255), puts the party at 14,12 W and goes into
+  the area's random roll: "ANGRY KOBOLDS" (tpseed 11111111), COMBAT on QUICK: 2179 draws identical, 18 figures, the
+  same end (two members down, CONTINUE BATTLE asked in both); NO, the treasure left: W 11:02. **MATCH** (the original
+  twice: the same 2179 draws). Break: 435's own keys caught (30 differences).
+- **648, 649 (main path, input):** check 440's walk to 4:21's dead elf (6,13 W 10:59, WHAT DO YOU DO? LEAVE SEARCH
+  ATTACK TALK; 440 pressed SEARCH and ATTACK): **LEAVE** (648) and **TALK** (649: the parley moods, HAUGHTY, "THE ELF
+  IS LONG DEAD."): both **MATCH** (the original twice each). The two leave the same state (649's keys MATCH 648's
+  save); 440's own keys against 648 caught (the clock).
+- **650 (main path, input and game state):** check 78's start (1:18's plaza, tpseed 5151000a), **SNEAK, REMAINING
+  UNSEEN** (never pressed; the choice kept in 0x4A35 from a table): "YOU SPOT A GROUP OF GOBLINS", "YOUR PARTY SLIPS
+  PAST THEM": **MATCH** (the original twice). Break: 78's keys (STRIDE BOLDLY FORWARD!, FLEE) caught (4 differences).
 - **The cells above statediff's range** (chat 175's note on 0x5079): no Pool script (every ECL1-8 block, `tools/ecl.py
   dis`) reads any cell from 0x4B00 to 0x6AFF; the only script access there is the indexed write at 0x6300 + [0x4A09]
   in 7:26 and 8:27. 0x5079 (auction) and 0x507A (save byte 0xEF4, above) hold the last menu item's index, set by
