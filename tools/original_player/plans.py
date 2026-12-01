@@ -221,6 +221,11 @@ class Walk:
                 raise_stop(p, "walk: a member is dead after fight %d (a loss under the death rule: reload from the"
                               " last checkpoint)" % p.fights)
             down = [m["name"] for m in members(p.g.mem) if m["status"] < 6 and m["hp"] <= 0]
+            # Player 82 (p82w1): a member who fell to 0 during the fight and was cured in it counts as down unless now
+            # over half his HP (Jeremy's down rule)
+            fell = getattr(getattr(p, "tactics", None), "fell", set()) or set()
+            down += [m["name"] for m in members(p.g.mem) if m["status"] < 6 and m["name"] in fell
+                     and m["name"] not in down and 2 * m["hp"] <= m["max"]]
             if down and os.environ.get("OP_DOWNRULE", "1") != "0":
                 # Player 70 (Jeremy 2026-11-29 11:22, the Lead's note): a member down ends the trip (home, the inn,
                 # heal) unless a Cure Light Wounds in hand brings them over half their HP at once: the cures in hand
@@ -2270,6 +2275,13 @@ class Plan:
             bw = scr["bottom"].split()
             if kind == "hmenu" and "ABUSIVE" in bw and "NICE" in bw and BANDS.get("manner"):
                 return self.choose(scr, BANDS["manner"]), "bands: PARLAY %s" % BANDS["manner"]
+        if kind == "encounter" and kind in self.defaults and not p.on_band() \
+                and os.environ.get("OP_AREA_ENCOUNTER_DEFAULT", "0") == "0":
+            # Player 82 (the Lead's 12:28; p82E1: the pumping room's slaves at a distance got the default COMBAT, their
+            # barrels killed GARRET): an encounter menu in an area's event the plan doesn't answer stops the run for a
+            # plan line (a wilderness band keeps the default; OP_AREA_ENCOUNTER_DEFAULT=1 restores the old way)
+            raise_stop(p, "encounter: no plan line for this area menu (%s | %s)" % (
+                scr.get("text", "")[:120], scr["bottom"]))
         if kind in self.defaults:
             return self.defaults[kind], "default for %s" % kind
         return None, ""

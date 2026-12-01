@@ -6,6 +6,39 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-12-01 12:26 · M12b: the nomads (7:17), Sorcerer's Island and the pyramid (7:22, 7:23) · **FAIL (every flag PASS; the shaman's text not logged; the grade 4 flags)** (Player 82)
+
+Save `p2start/p82H1_y82inn` (3:0 4,12, the inn); `marker.py M12b --front=ALWYN,DURGIN,GARRET,TOMAS --record` (lab
+`p82/m12b_checkin.txt`). **Order changed** (Jeremy 10:55 through the Lead: reorder where the scripts call for it): M12a
+waits for City Hall (the clerk's three-offer list, ECL3 block 8 0xA845; board 08:46 (b)); the castle's hidden find came
+before the slaves (8:16's find is reached only through the L-shaped building, whose first entry brings the old lizard
+man once the slaves are free: 0x9F01; board (c)): **the castle's find taken** (p82v1: "YOU FIND SOME TREASURE!", its gem
+and jewellery; the giant lizards beaten first, 0x4A60 bit 8). **Done (M12b):** the nomads' friendly way (p82j1: the
+three waves and the last fight with Hassad's side, the shaman's reward: 0x4A7E = 3, 0x4A7C = 9, 0x4AB7 = 254; the
+shaman's line itself wasn't caught as TEXT, but "NOW PLEASE LEAVE US TO OUR MOURNING" (0xB43C) comes only after his
+reward, 0xB3D4-0xB43C, p82j1 log 1398.0); FAELAR scribed Blink, Slow, Hold Person (p82n1); the pyramid (p82G1): the
+slaves freed (PARLAY NICE after ADVANCE), the fountain destroyed (the run-out at the first whine), **Yarash beaten in
+round 2** (key turns: FAELAR's Fireball, NESSA's and FAELAR's missiles), **all three storerooms paid** (the dial's
+SILVER, GOLD, COPPER: 0x4A52 = 61, bits 1, 4, 8, 16, 32: open question 2 answered), 0x4AB3 = 254. **Grade flags:**
+ALWYN, TOMAS, FAELAR at movement 3 (the pyramid's polearms and a long sword), TOMAS's Guisarme-Voulge +3 unreadied: the
+town step after (identify, the review, the sale). Losses: the kobold waves 3 (p82e1, h1, i1: a fighter alone in the
+swarm), p82w1 (stirges downed NESSA), p82x1 (11 lizard men, spells spared), p82E1 (GARRET killed by the slaves'
+barrels: the default COMBAT at a distance): all reloaded. Minutes: ~3 h 45 of play (08:43-12:26).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DURGIN | dwarf fighter/thief | F5/T6 | 31592 | 38/38 | -1 | 15 | 14 13 18 13 15 15 | Broad Sword +1, Shield +1, Plate Mail +2 | Broad Sword +1, Shield +1, Ring of Feather Falling +3, Plate Mail +2 | - |
+| ALWYN | human cleric | C6 | 73685 | 41/41 | -1 | 15 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Shield +1, Hammer +3 | Cloak of Displacement +2, Shield +1, Hammer +3, Bracers +6, Lucern Hammer +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER, PRAYER |
+| GARRET | human fighter | F6 | 68033 | 64/64 | 1 | 10 | 18/00 15 16 12 16 14 | Banded Mail +1, Ring, Long Sword +2, Shield +1 | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Two-Handed Sword +1 +3 vs Undead, Ring of Fire Resistance +3, Long Sword +2, Shield +1 | - |
+| TOMAS | human cleric | C6 | 75929 | 34/34 | -1 | 13 | 18/00 13 16 14 15 15 | Plate Mail, Mace +2, Shield +2, Gauntlets of Ogre Power +2, Ring Of Protection +1 | Mace +2, Shield +2, Gauntlets of Ogre Power +2, Sling Of Seeking +2, Ring Of Protection +1, Two-Handed Sword +2, Guisarme-Voulge +3 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER |
+| FAELAR | elf fighter/magic-user | F5/MU5 | 33471 | 26/26 | 1 | 12 | 18/27 15 13 13 15 17 | Plate Mail, Short Sword +2, 8 Arrows, Shield +1 | Short Bow +1, Short Sword +2, Shield +1, 5 Darts +1 | MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL |
+| NESSA | human magic-user | MU6 | 75300 | 29/29 | 2 | 18 | 15 16 18 14 16 13 | Quarter Staff +1, Bracers AC 4 +6, Ring Of Protection +2 | Bracers AC 6 +4, Quarter Staff +1, Bracers AC 4 +6, Ring Of Protection +2, Long Sword +1 | MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE |
+
+Coins: copper 0, silver 0, electrum 0, gold 13, platinum 7222; gems 59, jewellery 60.
+Consumables: DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Potion Extra Healing; DURGIN: Clerical Scroll With 1 Spell (CAUSE BLINDNESS); DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Potion Extra Healing; DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); DURGIN: Wand of Magic Missiles (charges 33); DURGIN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Potion Extra Healing; ALWYN: Clerical Scroll With 3 Spells (HOLD PERSON, CURE BLINDNESS, BESTOW CURSE); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: Clerical Scroll With 3 Spells (PRAYER, REMOVE CURSE, ANIMATE DEAD); ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); ALWYN: 3 Potion of Healings; ALWYN: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); GARRET: Potion of Giant Strength; GARRET: Clerical Scroll With 2 Spells (ANIMATE DEAD, CURE BLINDNESS); GARRET: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); GARRET: Potion of Healing; GARRET: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Potion of Healing; TOMAS: Clerical Scroll With 1 Spell (RESTORATION); TOMAS: Magic User Scroll With 1 Spell (BLINK); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); TOMAS: Magic User Scroll With 2 Spells (BURNING HANDS, MIRROR IMAGE); TOMAS: Wand (charges 35); TOMAS: 2 Potions; FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Wand of Lightning Bolt (charges 3); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); FAELAR: Clerical Scroll With 2 Spells (CURE LIGHT WOUNDS, CURE LIGHT WOUNDS); FAELAR: Magic User Scroll With 2 Spells (READ MAGIC, FIREBALL); FAELAR: Wand (charges 23); FAELAR: Magic User Scroll (STINKING CLOUD); NESSA: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); NESSA: Clerical Scroll With 2 Spells (RESTORATION, RESTORATION); NESSA: Potion; NESSA: Clerical Scroll (SLOW POISON, CURE LIGHT WOUNDS).
+Movement: DURGIN 9, ALWYN 3, GARRET 9, TOMAS 3, FAELAR 3, NESSA 9.
+PARTY STRENGTH: 58 (the original's figure, GAME.OVR 0x200C).
+
 ## 2026-12-01 08:25 · M11: Valhingen Graveyard (4:10) · **FAIL (every pile and City Hall PASS; the grade 5 flags)** (Player 81)
 
 Save `p2start/p81n1_m11grade` (3:0 4,12, the inn, healed and memorized); `marker.py M11

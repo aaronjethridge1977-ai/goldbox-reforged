@@ -414,12 +414,13 @@ def main():
         print("\n".join(search_areas()))
         return 0
     if a and a[0] == "gate":       # marker.py gate M1 <start save>: what player.py's gate says
-        ok, why = gate(a[1].upper(), a[2])
-        print("GATE %s %s: %s" % (a[1].upper(), "open" if ok else "REFUSED", why))
+        nm = a[1][:1].upper() + a[1][1:].lower()
+        ok, why = gate(nm, a[2])
+        print("GATE %s %s: %s" % (nm, "open" if ok else "REFUSED", why))
         return 0 if ok else 1
     if len(a) < 2:
         raise SystemExit(__doc__)
-    name, save_dir = a[0].upper(), a[1]
+    name, save_dir = a[0][:1].upper() + a[0][1:].lower(), a[1]     # (Player 82: M12b's letter stays small)
     m, rs, res = check(name, save_dir, front=o["front"].split(",") if o.get("front") else None)
     fails = [r for r in res if r[0] in ("FAIL", "UNKNOWN")]
     verdict = "FAIL" if fails else "PASS"
