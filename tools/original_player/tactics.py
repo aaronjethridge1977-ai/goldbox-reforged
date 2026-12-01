@@ -644,6 +644,10 @@ class Tactics:
         # worse than the front would want its own order (no rewrite yet)
         if spell in ("PRAYER", "BLESS", "POTION", "SHIELD"):
             return None
+        if spell == "INVISIBILITY, 10' RADIUS":
+            # Player 80 (p80b1: "can reach none of its targets": the foes were tried): touch, on the caster (the Lead's
+            # 19:11: NESSA casts it off in a band's round 1 to free the slot for a second Fireball)
+            return None
         if spell == "HASTE":
             return self._haste_points(party)
         if spell == "CURE LIGHT WOUNDS":   # Player 38: the most hurt members first (touch: the scan finds who is near)
@@ -1807,7 +1811,8 @@ class Tactics:
                 byn = {f["n"]: f for f in foes}
                 t = [n for n in t if n in byn and w in byn[n]["name"].upper()] + \
                     [n for n in t if not (n in byn and w in byn[n]["name"].upper())]
-            if spell not in ("PRAYER", "BLESS", "HASTE", "POTION", "SHIELD") and spell != "HOLD PERSON":
+            if spell not in ("PRAYER", "BLESS", "HASTE", "POTION", "SHIELD", "INVISIBILITY, 10' RADIUS") \
+                    and spell != "HOLD PERSON":
                 # (Hold Person too: its picks must be distinct, the original keeps the aim up on a figure picked
                 # again, p30h1; so the persons first, then anyone in reach)
                 t = t + [n for n in near if n not in t]

@@ -1,0 +1,6 @@
+# Player 80, 0: probes. p80a0-a2: the camp's ALTER / ORDER (ALWYN to the first place); p80a5: NESSA's camp CAST list at
+# gin10 (INVISIBILITY, 10' RADIUS listed); p80a6: the camp cast of it at gin10.
+marker M11
+area 4:10
+rules ../../plans/playthrough.plan
+keys order e,end,end,end,end,end,m,c,esc,esc,esc,esc

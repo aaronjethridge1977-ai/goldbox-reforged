@@ -867,6 +867,19 @@ def new_heal(p):
     p.note("heal", "low: %s" % party_hp(p.g.mem))
 
 
+class PicksStep:
+    """Player 80: a `picks <NAME> ...` line reached: that member's picks from here (PICK_OVERRIDE)."""
+    def __init__(self, who, spells):
+        self.who, self.spells = who, spells
+
+    def __repr__(self):
+        return "picks %s %s" % (self.who, ", ".join(self.spells))
+
+    def next(self, p):
+        PICK_OVERRIDE[self.who] = list(self.spells)
+        return True, None, ""
+
+
 class TripEnd:
     """Player 14: the end of an inserted `inntrip` block."""
     def __repr__(self):
@@ -3025,10 +3038,12 @@ class Plan:
                 raise_stop(p, "heal: no single lit spell (rows %s)" % lit)
             if lit[0] in hit:
                 if len(op) > 3 and spell in ("BLESS", "PRAYER", "KNOCK", "READ MAGIC", "DETECT MAGIC", "HASTE",
-                                             "MIRROR IMAGE"):
+                                             "MIRROR IMAGE", "INVISIBILITY, 10' RADIUS"):
                     # (Bless and Prayer take the party, no CAST SPELL ON WHOM: the cast is over; Player 35: Knock
                     # cast in camp to free its slot for Stinking Cloud, the plan's `answer LOSE IT|YES`; Player 73:
-                    # Mirror Image is the caster's own, p73a1 cast both of NESSA's for one surplus)
+                    # Mirror Image is the caster's own, p73a1 cast both of NESSA's for one surplus; Player 80: Invisibility
+                    # 10' Radius takes the party too: p80a7 cast it, the list came back without it, read as "no ... in
+                    # memory" (p78y1, p79c1, p80d1-f1 the same))
                     h["sub"] = "over"
                     p.note("heal", "%s casts %s in camp" % (P[op[1]][1], spell))
                 return "c", "heal: CAST %s (%s)" % (spell, P[op[1]][1])
@@ -3372,6 +3387,9 @@ def load(path):
         elif cmd == "picks":      # Player 30: `picks <NAME> <spell>, <spell>`
             who, _, sp = rest.strip().partition(" ")
             PICK_OVERRIDE[who.strip()] = [_spell_word(x) for x in sp.split(",") if x.strip()]
+            # Player 80 (p80e1: the last line set at parse won, so two picks for one member in turn couldn't be): the
+            # line is a step too, which sets the member's picks when the plan reaches it
+            pl.goals.append(PicksStep(who.strip(), list(PICK_OVERRIDE[who.strip()])))
         elif cmd == "tactics":
             pl.goals.append(TacticsStep(rest.strip() == "on"))
         elif cmd == "focus":      # Player 36: `focus TROLL,...|none` (tactics.FOCUS)
