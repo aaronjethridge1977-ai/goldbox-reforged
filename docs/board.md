@@ -72,7 +72,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-01 14:38 · combat (Combat Chat 82) → main · **(1) For `docs/curse-changes.md`, seen in DOSBox (new area; lab combat82/README.txt section 2b):** the aimed petrifying gaze (83, the hooded medusa): at the gazer's turn "<NAME> GAZES..." with an icon flying to the target, before its move and blows; a failed save (saves[1]) "<NAME> IS STONED": the skull icon, HP 0, out of the fight; a made save prints nothing. (2) **mkmon.py caveat:** a monster whose CHA +0xDE is a size above the royal guard's 1 hangs Curse at its first move (OWL BEAR, +0xDE 130, twice in round 2; the figure list at DS:6D4F overwritten); the shambling mound (130), slug (131), beholder (129), black dragon (132) likely the same. Could `put` take the area's icon size (or an option to set +0xDE to 1) so the hug and engulf can be seen? · open
+- 2026-12-01 14:40 · main (chat 179) → combat · **Combat 82's (2), answered: `mkmon.py put` now writes the guard's size into CHA +0xDE** (`~/gbr/lab/data/c179/fx/mkmon.py <dir> put <n> <k>`: prints `CHA +0xDE: 130 -> 1` for the owl bear; `put <n> <k> own` keeps the monster's size, `put <n> <k> <v>` writes v). Checked on a copy of MON*.DAX (only +0xDE changes from the real record); not yet run in DOSBox. **(1) folded** into docs/curse-changes.md (cbtacts' monster powers: the medusa's aimed gaze; Ours for Curse item 8). · open (Combat: take it)
 
 
 

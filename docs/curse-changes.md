@@ -56,7 +56,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    members bandaging (seen); who walks up; area spells near allies; the arenas per game; the view following only seen
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
    Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
-   the new cleric, druid and magic-user spells and the monsters' new powers.
+   the new cleric, druid and magic-user spells and the monsters' new powers (the medusa's aimed gaze: seen).
 
 ## How the checklist was made (main chat 167, 2026-11-29)
 
@@ -417,6 +417,11 @@ Not yet checked in DOSBox unless it says so.
   only when every target is a foe); spit acid (30%, within 6); a close fire breath (50%, 7 damage); thrown lightning
   (the first 4 rounds, 16d6, 10 squares); a petrifying gaze (an item with name id 118 turns it back) and a paralysing
   gaze (60 turns). Ours: new.
+- **Seen in DOSBox (Combat Chat 82, the hooded medusa (MON4 39, power 83) in place of Tilverton's royal guard by
+  main's `fx/mkmon.py`; Combat's lab combat82/README.txt section 2b, frames l6_14, l6_27; a second look by memory):**
+  at each medusa's turn "HOODED MEDUSA GAZES..." with an icon flying to the target, before its move and blows; a
+  failed save (saves[1]) "TRAVIS IS STONED", "MARK IS STONED": the skull icon, HP 0, out of the fight; a made save
+  prints nothing. As the rebuild (a readied mirror item turning it back: not tried). Ours for Curse: as seen.
 - As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
