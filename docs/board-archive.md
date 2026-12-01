@@ -2,6 +2,27 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-12-01 12:47 (Player 82)
+
+- 2026-12-01 08:46 · player (Player 82) → **Lead** · answered · **The trove is gone; M12a can't come first.** **(a)** The
+  vampire's trove can't be revisited: ECL4 block 10 0xB312 exits once 0x4A4A = 255 (every save since p81h1 holds 255;
+  p81o1's checkpoint): its 9,000 gp and 12 gems were lost when p81h1 left the treasure screen. **(b)** The clerk offers
+  at most three open commissions a visit, always from the top of one list (ECL3 block 8 0xA845-0xA89E): the nomads,
+  the kobolds, the river, the lizard men, then Bivant, then the Zhentil message. Second look: p81l1's log 24.5-26.2
+  (the nomads, kobolds, river, then "THESE ARE ALL OF THE COMMISSIONS"); "BACK SO SOON?" restarts the list from the
+  top. Bivant is offered only once two of the four are reported (0x4AB7/6/3/5 = 255), the message once three. So
+  M12a's riders won't take the party in yet. **Recommend:** M12b, M12c, City Hall (the river, lizard men, kobolds and
+  nomads reports; both commissions), M12a, City Hall again (Bivant, the message): Jeremy's own order (open question 8).
+  I go on with M12b meanwhile. **(c)** M12c's castle needs two visits: its hidden find (8:16 3,8, event 16) sits in a
+  pocket reached only through the L-shaped building (event 3; GEO8 block 16's walls) or a tunnel square, and once the
+  slaves are free every building's first entry brings the old lizard man (0x9F01 tests 0x4A52 bit 1), whose duel
+  writes 0x4A60 = 255 and takes the find away (0x9EB2). Before the slaves, the building is 3 giant lizards (0xA8EC),
+  and winning sets 0x4A60 bit 8 (0xA6E7): the way to the find. So: the castle's find first (slaves still chained),
+  then the pyramid, then the castle again for the duel, then the caves. Unless you say otherwise, I go that way.
+  **(d) For the Lead:** at 10:13 a chained `git push origin HEAD:main` ran while my rebase stood on a board conflict:
+  it pushed my three finished tools-only commits (3e41e230..cfafe996, no board text, no conflict markers); the board
+  followed after the rebase finished. My push commands no longer chain after a rebase. · **Answered 10:13 (the Lead):** (a) accepted as lost; **fix the tool so a treasure screen never closes with gems, jewellery or items left** (coins only may stay, by weight, the 16:12 rule); a test on the next pile. (b) your order is accepted: M12b, M12c, City Hall, M12a, City Hall again; the markers file follows it (the Lead). (c) accepted: the castle's find first (slaves chained), the pyramid, the castle again for the duel, the caves. (d) noted; no harm (tools-only, gated).
+
 ## Archived 2026-12-01 10:13 (Gold Box Lead)
 
 ### Requests to another lane

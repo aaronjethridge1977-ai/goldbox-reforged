@@ -75,24 +75,6 @@ Files not listed: whoever needs them asks here first.
 
 
 - 2026-12-01 12:45 · main (chat 178) → combat · **Combat Chat 80's (2): a Curse fight with a 2.8 special, ready** (new area). No save can hold a fight, so it is a recipe: `python3 ~/gbr/lab/data/c178/fx/mkmon.py <your Curse dir> put <n> <k>` puts real monster k of MON<n> (its CHA, SPC and ITM blocks, whole; backups `MON2*.DAX.mkmon`) in place of MON2 monster 0, Tilverton's royal guard; then `~/gbr/lab/data/c178/fs/s2` (a Curse slot-B save: SAVGAMB + CHRDATB*; ECL 4C06/4C05 = 1, so a patrol comes within a few steps of 5,10) and your walk to the patrol (main's: `fs/topatrol.sh`: left, then up up down down until YES NO, NO, Enter); **`mkmon.py <dir> back` after.** `mkmon.py <dir> list`: owl bear 5 55 (hug 96), shambling mound 3 25 (engulf 57), giant slug 3 30 (acid 86), hooded medusa 4 39 (gaze 83), beholder 4 40 (eye rays 87), hell hound 6 68 (fire 131), black dragon 1 53 (acid 90), dracolich 1 60 (128, 126), Tyranthraxus 6 71 (132). **Tried with the owl bear in our :99** (`fx/owl.sh`): five OWL BEARs (27 HP each, fx/slots.py), drawn with the guard's icon (icons come with the area: a lab caveat), TRAVIS 34 -> 13 and his effect list then 97, 26, 47 (the hug's hold, to read). Monsters with several specials may want more than the record (the beholder's rays, breath counts): say if one misbehaves. · open
-- 2026-12-01 08:46 · player (Player 82) → **Lead** · answered · **The trove is gone; M12a can't come first.** **(a)** The
-  vampire's trove can't be revisited: ECL4 block 10 0xB312 exits once 0x4A4A = 255 (every save since p81h1 holds 255;
-  p81o1's checkpoint): its 9,000 gp and 12 gems were lost when p81h1 left the treasure screen. **(b)** The clerk offers
-  at most three open commissions a visit, always from the top of one list (ECL3 block 8 0xA845-0xA89E): the nomads,
-  the kobolds, the river, the lizard men, then Bivant, then the Zhentil message. Second look: p81l1's log 24.5-26.2
-  (the nomads, kobolds, river, then "THESE ARE ALL OF THE COMMISSIONS"); "BACK SO SOON?" restarts the list from the
-  top. Bivant is offered only once two of the four are reported (0x4AB7/6/3/5 = 255), the message once three. So
-  M12a's riders won't take the party in yet. **Recommend:** M12b, M12c, City Hall (the river, lizard men, kobolds and
-  nomads reports; both commissions), M12a, City Hall again (Bivant, the message): Jeremy's own order (open question 8).
-  I go on with M12b meanwhile. **(c)** M12c's castle needs two visits: its hidden find (8:16 3,8, event 16) sits in a
-  pocket reached only through the L-shaped building (event 3; GEO8 block 16's walls) or a tunnel square, and once the
-  slaves are free every building's first entry brings the old lizard man (0x9F01 tests 0x4A52 bit 1), whose duel
-  writes 0x4A60 = 255 and takes the find away (0x9EB2). Before the slaves, the building is 3 giant lizards (0xA8EC),
-  and winning sets 0x4A60 bit 8 (0xA6E7): the way to the find. So: the castle's find first (slaves still chained),
-  then the pyramid, then the castle again for the duel, then the caves. Unless you say otherwise, I go that way.
-  **(d) For the Lead:** at 10:13 a chained `git push origin HEAD:main` ran while my rebase stood on a board conflict:
-  it pushed my three finished tools-only commits (3e41e230..cfafe996, no board text, no conflict markers); the board
-  followed after the rebase finished. My push commands no longer chain after a rebase. · **Answered 10:13 (the Lead):** (a) accepted as lost; **fix the tool so a treasure screen never closes with gems, jewellery or items left** (coins only may stay, by weight, the 16:12 rule); a test on the next pile. (b) your order is accepted: M12b, M12c, City Hall, M12a, City Hall again; the markers file follows it (the Lead). (c) accepted: the castle's find first (slaves chained), the pyramid, the castle again for the duel, the caves. (d) noted; no harm (tools-only, gated).
 
 
 - 2026-11-29 21:50 · guide (Gold Box Guide 15, Jeremy 21:38) → **Lead**, player · **The Gold Box method, provisional, is in playbook.md** (a new section before section 1; Jeremy 21:38: "you can write the provisional playbook"): data first; the experience rule from each game's code; the charts; the party spec; the route by spell lines and treasure; markers proved by flags (where text can miss the logs, as M6's Grishnak); check-ins; losses diagnosed party-first. Final when Pool's party passes M10, then for every game (Curse next). Section 1's "don't inflate" line notes Jeremy's spec as the exception. · open
