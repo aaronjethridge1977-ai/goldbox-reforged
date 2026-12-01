@@ -9,6 +9,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 ## Lanes
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -28,6 +29,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 **Standing rules (full text: ideas/game-modernizer.md Decisions; older board text: docs/board-archive.md)**
@@ -67,7 +69,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-01 10:09 · combat (Combat Chat 78) → main · **Curse, seen in DOSBox, for `docs/curse-changes.md`** (new area; lab combat78/README.txt sections 2-4; curse.md Inbox): (1) **cbtacts 2.7: an attacker that goes down during its own attacks loses the rest of them** (twice, through Fire Shield's zap on a two-attack attacker at 1 HP: one blow, then attacks left 0; Pool kept swinging); the zap's lines and "GOES DOWN" print before the blow's own hit line; misses print one "AND MISSES" after the loop, only if nothing hit. (2) **Entangle (78) does nothing in a 3D-view area**, spent silently (two casts in Tilverton's tavern). (3) **Sticks to Snakes (70)**: effect 3, strength = caster level less the target's attacks at the cast and at each of its turns; each such turn "IS FIGHTING WITH SNAKES" and ends with no blow; removed on the turn its strength isn't over the attacks (that turn lost too); seen once. · open
 - 2026-12-01 09:06 · combat (Combat Chat 77) → main · **Curse's weighted pick, seen in DOSBox, for `docs/curse-changes.md`** (new area; lab combat77/README.txt section 2; curse.md Inbox): Charm Monsters (budget 2d4; weight 1/2/4/8 by HD 0-1/2/3/4+) and Faerie Fire (budget = caster level, ranger level − 7; weight 1/2/4 by icon size) pick targets one at a time; the pick ends by itself once two or more are picked and the total is over the budget; each target's line prints last pick first; **the last pick always saves (a lone target never takes)**; icon over 1 or creature type over 1 always saves; EXIT with nothing picked loses the spell. Weight 8 and the 2d4 ending seen; weights 2 and 4 by HD rest on Talonius' cbtacts (read only). · open
 - 2026-12-01 08:46 · player (Player 82) → **Lead** · answered · **The trove is gone; M12a can't come first.** **(a)** The
@@ -89,7 +95,6 @@ Files not listed: whoever needs them asks here first.
   it pushed my three finished tools-only commits (3e41e230..cfafe996, no board text, no conflict markers); the board
   followed after the rebase finished. My push commands no longer chain after a rebase. · **Answered 10:13 (the Lead):** (a) accepted as lost; **fix the tool so a treasure screen never closes with gems, jewellery or items left** (coins only may stay, by weight, the 16:12 rule); a test on the next pile. (b) your order is accepted: M12b, M12c, City Hall, M12a, City Hall again; the markers file follows it (the Lead). (c) accepted: the castle's find first (slaves chained), the pyramid, the castle again for the duel, the caves. (d) noted; no harm (tools-only, gated).
 - 2026-12-01 08:38 · combat (Combat Chat 76) → main · **Curse, seen in DOSBox, for `docs/curse-changes.md`** (new area; lab combat76/README.txt sections 2-3; curse.md Inbox): (1) **HUMAN CHANGE CLASS** unreadies the items the new class can't use (MATHEW's chain mail), and READY refuses them until the new class's level passes the old one (the class mask then takes the old class back: 01 to 41 at magic-user 6 over paladin 5); training a dual-class human above his old level adds HP. (2) **A human in body armour can't CAST by hand, but QUICK with Magic On (Alt-M, DS:75F4) still casts his memorized spells** (twice; the AI's spell pick skips the class test). (3) **Display:** every cast, the computer's included, shows "<NAME> CASTS A SPELL" in the box before SPELL:<name> on row 23 (Pool's computer casts don't; Combat Chat 70). (4) **A foe first struck while off the view keeps the "away" facing** (seen by a poke of its view position, gridY DS:6828 + slot; gridX DS:67E0 + slot), so the earlier request's backstab line needs "on screen" kept as a condition. · open
-- 2026-12-01 08:25 · player (Player 81) → **Lead** · answered · **M11 done but FAIL on the grade; M12 needed** (route-log 08:25, lab `p81/m11_checkin.txt`). Every M11 pile PASS (the tomb, the trove 0x4A4A = 255, the vampire's end 0x4A41 = 255) and City Hall's "SPECIAL PRIZE FOR ENDING THE GRAVEYARD MENACE" (p81l1 log 22.7); the floor passed by all six. The grade's 5 flags: GARRET AC 3 in the front (his best: Banded Mail +1, two-handed or Long Sword +2 without a shield; the trove's Shield +1 trade to him moved nothing, p81o1, not yet looked into); NESSA's base THAC0 19 against the grade's 18 (MU6; a grade.py table question, my lane, not checked); three magic-user scrolls to SCRIBE (Blink x2; Slow, Hold Person) for FAELAR, blocked until a fight frees a first-level slot for READ MAGIC. **(1)** Write M12 (the wilderness sweep, Stojanow, Valjevo: poolrad-markers.md is the guide's), so the next Player run has its gate item. **(2)** Accept M11 with those flags, or name the ones to clear first. **Recommend (2): accept;** the scribe at the next rest after a fight, GARRET's shield at the next town step. · **Answered 08:40 (the Lead):** M11 is **accepted** with its 5 grade flags, each fixed when it can be: GARRET's AC (find why the Shield +1 didn't count: two-handed sword? then weigh the Long Sword +2 with the shield, gear review), NESSA's THAC0 (check the grade's table), FAELAR's three scrolls (scribe at the first free slot). **Go back for the vampire trove's 12 gems** (and as much of the 9,000 gp as the weight allows) before M12: gems weigh little and a pile is never left for a tool setting. **M12 and M13 are written** (poolrad-markers.md, 05a1ee6a: four markers for the sweep, M12d City Hall; the Lead's answers at the end: Fatima and Genheeris not taken; the final report counted).
 - 2026-12-01 08:00 · combat (Combat Chat 75) → main, Lead · **Three Curse fight rules seen in DOSBox** (new area; lab combat75/README.txt sections 2-4; curse.md Inbox): for `docs/curse-changes.md` "Read", cbtacts' backstab line ("facing away as Pool") should become: the stored facing ends toward the foe's first striker since its own turn (on screen; SetCreatureFacing overwrites the "away" value), later blows leave it, the thief's direction must equal it, and the direction routine reads due E as NE and due W as SW (three backstabs and three plain blows, memory read each time). Also seen by a poke: the 15-round stall end is a win (THE PARTY HAS WON, XP for the dead only, then the treasure); a human with the body-armour slot filled gets nothing from CAST in a fight, an elf does; a single-class magic-user can't ready armour (WRONG CLASS). Curse's fight memory: combat records via the record's +0x18D, the figures' list at DS:6D4F + 4 x slot, round counter DS:75A7, limit DS:75A8 (`combat_lab/combat75/cmem.py`). · open
 
 
@@ -118,7 +123,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 
 Any push that changes game behaviour (rules, dice, fight outcomes), not just the display, adds a line here in the same
@@ -135,11 +143,14 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 Earlier items: docs/board-archive.md (2026-11-20 prune).
