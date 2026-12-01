@@ -172,6 +172,33 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 176: 640-645 (6:1's slave pen: PUNCH MERCHANT, AGREE, RESCUE BOY and its submenus)
+
+- **640 (main path, input and game state):** check 40's walk (6:1, the slave pen, 7,9 N 18:35; WHAT WILL YOU DO?
+  PUNCH MERCHANT / AGREE / SAY NOTHING / RESCUE BOY, check 40 took SAY NOTHING), tpseed 11111111, **PUNCH MERCHANT**
+  (never pressed): a fight at once, on QUICK: 1273 draws identical, 13 figures' cells agree, and both games ask
+  CONTINUE BATTLE at the same point (the guards' morale); NO, the treasure left, "AFTER YOU DEFEAT THE GUARDS ... A
+  LARGE MAN IN GLEAMING CHAIN MAIL", the merchant begs forgiveness: 7,9 N 18:37. **MATCH** (the original twice: the
+  same 1273 draws, the saves equal outside the run-varying bytes 0x3246-0x32E5). Break: check 40's keys caught (the
+  clock and the HP, 17 differences).
+- **641 (main path, input):** the same with **AGREE** (never pressed: "YOU'LL HAVE TO OUTBID ME FOR THE WAIF"):
+  **MATCH** (the original twice). AGREE and SAY NOTHING leave the same compared state (the break MATCHes): the
+  original's saves differ only at byte 0xEF4 (SAY NOTHING 2, AGREE 1: the menu item's index), so this guards the key
+  path only.
+- **642, 643, 644 (main path, input and game state):** **RESCUE BOY** (never pressed) opens HOW WILL YOU RESCUE THE
+  BOY? SNEAK INTO PEN / ATTACK GUARDS / DO NOT RESCUE BOY NOW (a menu no check had shown). 642: **SNEAK INTO PEN**
+  (the party at the pen's gate, 7,6 S: ATTACK / TRY TO SNEAK BY / LEAVE), **LEAVE**: 7,10 S. 643: SNEAK INTO PEN,
+  **TRY TO SNEAK BY** ("THEY ARE TOO ALERT", ATTACK GUARDS / LEAVE), LEAVE: 7,10 S. 644: **DO NOT RESCUE BOY NOW**:
+  7,9 N. All **MATCH** (the original twice each). Breaks: 644's keys against 642's save caught (the place); 642's
+  against 643's and SAY NOTHING's against 644's MATCH (the same state: 643, 644 guard the key path).
+- **645 (main path, game state):** RESCUE BOY, **ATTACK GUARDS**: the fight on QUICK, 1080 draws identical, 11
+  figures' cells agree, CONTINUE BATTLE at the same point in both; NO, the treasure left: 7,9 N 18:36, no more text.
+  **MATCH**.
+- **The cells above statediff's range** (chat 175's note on 0x5079): no Pool script (every ECL1-8 block, `tools/ecl.py
+  dis`) reads any cell from 0x4B00 to 0x6AFF; the only script access there is the indexed write at 0x6300 + [0x4A09]
+  in 7:26 and 8:27. 0x5079 (auction) and 0x507A (save byte 0xEF4, above) hold the last menu item's index, set by
+  the engine and read by no script: statediff's 0x4900-0x4AFF holds every story cell the scripts read.
+
 ## Chat 175: 630-632 (three never-pressed menu words)
 
 - **630 (main path, input and game state):** check 434's start (2:20, the small man behind the locked door), tpseed
