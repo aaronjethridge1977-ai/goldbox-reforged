@@ -210,6 +210,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 - **650 (main path, input and game state):** check 78's start (1:18's plaza, tpseed 5151000a), **SNEAK, REMAINING
   UNSEEN** (never pressed; the choice kept in 0x4A35 from a table): "YOU SPOT A GROUP OF GOBLINS", "YOUR PARTY SLIPS
   PAST THEM": **MATCH** (the original twice). Break: 78's keys (STRIDE BOLDLY FORWARD!, FLEE) caught (4 differences).
+- **JOIN TYRANTHRAXUS (5:7, the finale's vote; main path, game state), compared draw by draw, no check:** check 5's
+  keys (the guards' fight on QUICK with magic, tpseed 11111111; the dragon's two pages; tpseed 22222222), THRENDER
+  GRONE, BAKSHI, RHIANNON, BROTHER SEAN and DARKSTAR vote ATTACK and **PHINEAS JOINs** (the script marks his record:
+  0x6C0C 129, 0x6BB8 178): RHIANNON paralysed with fear, the fight on QUICK: 2105 draws identical, the party
+  destroyed (THE END!) in both: **MATCH**. Ours ends with PHINEAS at 106 HP, the others dead (the original's records
+  unreadable on THE END's screen). The original's trace has no cell for DARKSTAR (figure 4; ours 25,11): the trace
+  logs a cell only when it changes after the trace starts, and the guards' fight had left his cell there (not
+  checked further; the identical draws, the computer's aim among them, agree). Lab `data/c176/mood/x651.sh` (the
+  original by hand: `trace.py install` after the boot), `j651ours.sh`.
 - **The cells above statediff's range** (chat 175's note on 0x5079): no Pool script (every ECL1-8 block, `tools/ecl.py
   dis`) reads any cell from 0x4B00 to 0x6AFF; the only script access there is the indexed write at 0x6300 + [0x4A09]
   in 7:26 and 8:27. 0x5079 (auction) and 0x507A (save byte 0xEF4, above) hold the last menu item's index, set by
