@@ -1128,6 +1128,10 @@ class Tactics:
                     self.log("TACTICS %s flees: %d steps to the edge at %d,%d" % (member, len(path) - 1, *path[-1]))
                     return "m", "tactics: %s MOVEs to the field's edge (OP_FLIGHT)" % member
                 self.log("TACTICS %s: no way to the field's edge" % member)
+        if "MOVE" in items and member not in self.moved:
+            r = self._sweep_cell(member, p)
+            if r:
+                return r
         if any(BOSS in f["name"].upper() for f in self._sides(p)[2]):
             # Player 48 (Gold Box Guide 13's (3), Jeremy 2026-11-22 09:00: casters never strike Tyranthraxus; Player
             # 47: ELWEN died in both wins, ordered to strike him): a member with cleric or magic-user levels and
@@ -1429,6 +1433,43 @@ class Tactics:
         self.mt = None
         self.mt_after = mt["member"]
         return MOVETEST, "tactics: MOVETEST: %s" % MOVETEST
+
+    def _sweep_cell(self, member, p):
+        """Player 82 (Jeremy 2026-12-01 10:58, through the Lead: a fighter gets one attack a level against foes under
+        1 HD (kobolds, goblins, orcs...): place GARRET and DURGIN where the most weak foes touch them, without breaking
+        the line): a fighter of level 2+ with at most one standing foe under 1 HD beside him steps one square to the
+        free cell that touches 3 or more (the most), staying within 2 squares of another member standing; then the
+        blows from there (the menu comes back after MOVE's Enter)."""
+        figs, party, foes = self._sides(p)
+        me = next((f for f in party if f["name"] == member), None)
+        if me is None or (me.get("fi") or 0) < 2:
+            return None
+        weak = [f for f in foes if not helpless(f) and (f.get("lv") or 0) == 0 and not _is_large(f)]
+        if len(weak) < 3:
+            return None
+        here = sum(1 for f in weak if _dist(me, f) <= 1)
+        if here > 1:
+            return None
+        taken = {c for f in figs if (_up(f) or f["n"] <= self.party_n) and f is not me for c in cells(f)}
+        taken |= walls(p.g.mem) | getattr(self, "clouds", set())
+        mates = [a for a in party if a is not me and _up(a)]
+        best = None
+        for k, dx, dy in DIRS:
+            q = (me["x"] + dx, me["y"] + dy)
+            if q in taken or not (0 <= q[0] < 50 and 0 <= q[1] < 25):
+                continue
+            qf = {"x": q[0], "y": q[1]}
+            if mates and not any(_dist(qf, a) <= 2 for a in mates):
+                continue
+            n = sum(1 for f in weak if _dist(qf, f) <= 1)
+            if n >= 3 and (best is None or n > best[0]):
+                best = (n, k, q)
+        if best is None:
+            return None
+        self.moved.add(member)
+        self.move = {"member": member, "stepback": best[2], "key": best[1], "tries": 0}
+        self.log("TACTICS %s steps to %d,%d: %d weak foes touch it (the sweep)" % (member, best[2][0], best[2][1], best[0]))
+        return "m", "tactics: %s MOVEs to the sweep cell" % member
 
     def _fireball_stepup(self, member, p):
         """Player 82 (Jeremy 2026-12-01 07:15: the magic-users move up to bring the foes into Fireball range, staying

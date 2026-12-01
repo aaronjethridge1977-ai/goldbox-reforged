@@ -221,6 +221,8 @@ step E
 area 7:22
 search off
 cure
+# (as the camp and the castle: out on the pyramid's door square, ENTER would take the party back in: GO BACK, p25)
+answerfrom SECRET DOOR THAT LEADS INTO THE PYRAMID|GO BACK
 walk 15,0 through 1,18
 step N
 area 7:26

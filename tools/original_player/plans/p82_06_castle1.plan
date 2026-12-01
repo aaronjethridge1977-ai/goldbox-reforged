@@ -8,6 +8,7 @@ marker M12
 approved Lead 2026-12-01 08:40 (board: M11 accepted with its 5 grade flags)
 area 3:0
 rules ../../plans/playthrough.plan
+answer RUINED CASTLE|ENTER
 answer HIDDEN TUNNEL LEADING DOWN|NO
 answer PARTIALLY BLOCKED SET OF STAIRS|NO
 answer DEEP POOL OF WATER|NO
@@ -118,6 +119,11 @@ picks NESSA MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING
 picks FAELAR MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
 tripend off
 checkpoint s82done
+# the grade after the nomads (p82n1's s82done): ALWYN at movement 3 with the shaman's Two-Handed Sword +2 and 20 arrows
+# he can't shoot: the arrows to FAELAR (a bow), the sword to TOMAS (carried: a spare, never sold while better), 100 pp
+trade ALWYN 20 ARROWS|FAELAR
+trade ALWYN TWO-HANDED SWORD|TOMAS
+coins ALWYN PLATINUM 100|TOMAS
 spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
 noshare on
 norest
@@ -136,7 +142,8 @@ walk 0,4 avoid 99
 step W
 area 7:26
 cure
-walk 11,20
+# (p82o1: x 11 is the poisoned river's bar, 6-11,21-26, until the river is cleaned: up x 12)
+walk 12,20
 walk 15,20
 step E
 area 8:27
@@ -152,11 +159,15 @@ search on
 walk 4,7 avoid 1,2,4,5,6,7,8,9,10,11,12,13,14
 checkpoint c82lizards
 walk 3,8 avoid 1,2,4,5,6,7,8,9,10,11,12,13,14
-walk 8,15 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,16
-search off
+# (p82s1: out of the pocket through the L-shaped building, quiet since its lizards: 0x4A60 bit 8)
+walk 8,15 avoid 1,2,4,5,6,7,8,9,10,11,12,13,14,16
 nocast off
+# (p82u1: out on the castle's own wilderness square, ENTER took the party back in)
+answerfrom RUINED CASTLE|LEAVE
 step S
 area 8:27
+# (p82t1: SEARCH wouldn't toggle on the castle's exit square: off in the wilderness)
+search off
 checkpoint c82home
 cure
 walk 9,28
