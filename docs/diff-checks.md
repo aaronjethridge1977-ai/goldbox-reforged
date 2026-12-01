@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 179: 665-666 (never-pressed words: 1:24's KILL THEM, 3:0's STAY); 1:18's ATTACK as draws; statediff --banks
+## Chat 179: 665-670 (never-pressed words: 1:24's KILL THEM, 3:0's STAY, 1:18's LEAVE, 3:14's BREAK, LEAVE, PICK); 1:18's ATTACK as draws; statediff --banks
 
 - **1:18's ATTACK (main path, game state; no check: the party loses):** check 95's keys (CHALLENGE ATTACK FLEE
   BRIBE), **ATTACK** (never pressed): the fight on QUICK, **14,033 draws identical**, all 31 figures' cells agree, the
@@ -194,6 +194,22 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   menu cells (0x6E79 1 against 54, the brawl loop's count; 0x980A 0 against 1). Break: 118's keys against 666's save
   caught ("memory 6E79 (scratch): original 1, ours 54"). The second menu's STAY (a fight with the watch, four groups;
   0x4AC0 = 1 after it: the shops refuse service) is left.
+- **667 (main path, input and game state):** check 51's keys (1:18, 14,8 E: "A ROBED ORC IS SITTING HERE. WHAT DO YOU
+  DO?" LEAVE GREET ATTACK; 51 took GREET, 577 ATTACK), **LEAVE** (never pressed): the party put back on 13,8 E, the
+  text kept, 10:58. **MATCH** (the original twice). Break: 51's keys against 667's save caught (the clock, the place,
+  6 differences).
+- **668, 669, 670 (main path, input and game state):** check 90's cabinets (3:14, 14,10 E: cabinet A's door, "IT IS
+  LOCKED. HOW WILL YOU OPEN THE LOCK?" PICK BREAK CAST KNOCK LEAVE into 0x6E79; 90 and 91 took CAST KNOCK), from 90's
+  start: **668 BREAK** (never pressed): "WITH ONE MIGHTY SWING YOU SMASH OPEN THE LOCK ...", no roll, then the files
+  (journal entries 23 and 14), LEAVE the cabinets; **669 the door's LEAVE** (never pressed): 0x4AEA = 3, back to the
+  cabinets, LEAVE; **670 PICK** (never pressed; seed 11111111): WHO WILL TRY TO PICK THE LOCK?, Down x5, SELECT: "YOU
+  TRY TO PICK THE LOCK BUT IT IS TOO COMPLEX ...", PICK again: "YOU HAVE ALREADY TRIED ...", then BREAK and LEAVE. All
+  **MATCH** (the original twice each), all with `banks`: 668's end state equals 90's in 0x4900-0x4AFF (only 0x6E79
+  and the Knock caster's 0x6E7E differ), 670's equals 668's but for 0x6E7B (2 against 5). Breaks: 90's keys on 668's
+  save ("6E79: original 1, ours 2"), 668's on 669's ("4AEA: original 3, ours 1"), 668's on 670's ("6E7B: original 2,
+  ours 5") caught. A pick that succeeds (a thief's roll under the skill, [6BA5]) is not covered.
+- Tally (`data/c168/insw/tally.txt`): 665-670 marked, ATTACK at 1:18 as "draws, chat 179 (no check)"; 292 words left
+  with "!!".
 
 ## Chat 178: 662-664 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE and the auction's LEAVE); Curse looks
 
