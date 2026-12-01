@@ -804,13 +804,22 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: morale and surrender, the weapon choice and re-arming, item use, the round's end, the keys during computer
   turns, the 20-pass limit.
 - *Worth a DOSBox look first:* a computer fireball beside its own side (the allies' saves decide?); a QUICK member with a
-  spell to cast and a dying member (the rebuild: items, a pending spell, TURN and a spell come before the bandage).
+  spell to cast and a dying member **with quick magic on** (the rebuild: items, a pending spell, TURN and a spell come
+  before the bandage; with quick magic off, seen below: the bandage).
 - **Seen in DOSBox twice (main chat 178, the royal guards' fight `fs/s2`, MARK poked dying in memory: status +0x195 = 5,
   enabled 0, HP 0; `fx/slots.py`): a QUICK member bandages a dying member and its turn ends there.** SHARA (a cleric
   with no spells memorized) put on QUICK: MARK went 5 -> 4 (unconscious), the next member's menu came at once and the
   party's squares were unchanged (frame `fs/kp_0.png`); MARK poked dying again, SHARA's next QUICK turn: "IS BANDAGED"
   under her panel, 5 -> 4 again. Control, the round after with no one dying: SHARA's QUICK turn walked ("MOVE/ATTACK,
   MOVE LEFT = 9", then 5). Pool's QUICK never bandages. As the rebuild. Ours for Curse: as above.
+- **Seen in DOSBox (main chat 179, the same fight, `fx/qcast.sh`): a QUICK member with a spell memorized bandages too,
+  when quick magic is off.** PHILIPPE (magic-user 1, Magic Missile memorized, CAST in his bar) put on QUICK in round 1
+  with MARK poked dying: MARK 5 -> 4, TRAVIS's menu next, no cast. Controls with no one dying (round 1 and round 3,
+  the guards adjacent): his QUICK turn did nothing visible, no cast. The rebuild's reason (combatai SelectSpellToCast):
+  a party member's QUICK casts only with quick magic (Alt-M) on; NPCs always may. So the bandage-first order with quick
+  magic on is still unseen: **Alt-M showed no "Magic On" in our Curse DOSBox** (`fx/qcast4.sh`, and `kpoll.py 3 alt+m`
+  twice at a member's menu; the same key works in Pool's lab, chat 170): the key may not reach Curse as sent, or the
+  line is redrawn at once. As the rebuild so far. Ours for Curse: a party member's QUICK casts only with quick magic on.
 
 **combat** (main chat 169; a reading agent's lines, spot-checked: the round limit)
 - *The round limit* (EndOfRound; set in combatst and on each blow): a fight ends after 15 rounds without a blow (as
