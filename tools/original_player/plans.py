@@ -2162,6 +2162,9 @@ class Plan:
                     return "enter", "shop: amount typed"
                 return amt[len(typed)], "shop: amount %s" % amt
         taking = self.defaults.get("treasure") == "take"
+        r = self._pile_gems(scr, st, p, kind)
+        if r:
+            return r
         if taking and kind == "hmenu" and scr["bottom"].split()[0] in ("TAKE:", "ITEMS:"):
             return self._take(scr, st, p)
         if kind == "treasure":
@@ -2200,6 +2203,8 @@ class Plan:
             return "e", "treasure: EXIT" + ("" if taking else " (items left: the pilot takes coins only)")
         if kind != "treasure" and kind != "yesno":
             p.shared = False
+        if kind in ("walking", "combat", "camp"):
+            p.pgems = None               # (Player 82: the pile is closed; the next pile's gems are looked for anew)
         if kind == "yesno" and "CLAIM YOUR TREASURE" in scr["text"] + scr["bottom"]:
             return "n", "treasure left: don't go back (pilot)"
         if kind == "yesno" and "QUIT TO DOS" in scr["bottom"]:
@@ -2270,6 +2275,67 @@ class Plan:
         return None, ""
 
     # -- Player 10: TAKE (`default treasure take`; loot.py) ------------------------------------------------
+    def _pile_gems(self, scr, st, p, kind):
+        """Player 82 (the Lead's 10:13, after p81h1 left the vampire's trove's 12 gems on the screen with its coins:
+        `noshare` left all the MONEY): with `noshare` on, the pile's gems and jewellery are taken before the screen
+        closes (TAKE, MONEY, each GEMS / JEWELRY row lit, its whole count typed: the selected member's); only the
+        coins are left (by weight). None when there is nothing to do."""
+        if not loot.NOSHARE["on"] or self.defaults.get("treasure") != "take":
+            return None
+        bw = scr["bottom"].split()
+        b = " ".join(bw)
+        g = getattr(p, "pgems", None)
+        if kind == "treasure" and g is None and "TAKE" in bw:
+            p.pgems = {"stage": "take", "last": None, "same": 0, "refused": set(), "typed": None}
+            return "t", "pile gems: TAKE (the gems and jewellery first)"
+        if g is None or g["stage"] == "done":
+            return None
+        if kind == "hmenu" and bw[:1] == ["TAKE:"]:
+            if g["stage"] == "take" and "MONEY" in bw:
+                g["stage"] = "coin"
+                return "m", "pile gems: MONEY"
+            g["stage"] = "done"
+            return None
+        if kind == "hmenu" and bw[:1] == ["ITEMS:"] and g["stage"] == "take":
+            g["stage"] = "done"          # (no money in the pile: T went straight to the items)
+            return None
+        if " ".join(bw[:4]) == "SELECT TYPE OF COIN" and g["stage"] in ("coin", "amount"):
+            rows, lit = [], None
+            for r in range(2, 15):
+                m = re.search(r"\b(%s)\s+(\d+)" % "|".join(COIN_WORDS), st["rows"][r])
+                if m:
+                    if screens._rowcol(st["im"], r, 8 * 8, 30 * 8) == screens.WHITE:
+                        lit = len(rows)
+                    rows.append((m.group(1), int(m.group(2))))
+            want = [(i, w, n) for i, (w, n) in enumerate(rows) if w in ("GEMS", "JEWELRY") and w not in g["refused"]]
+            if g["stage"] == "amount":
+                g["stage"] = "coin"
+                left = dict((w, n) for w, n in rows)
+                w = g["coin"]
+                if left.get(w, 0) and left[w] == g["count"]:
+                    g["refused"].add(w)                    # nothing moved: the member can't carry it
+                    p.note("take", "pile gems: %s refused (%d left)" % (w, left[w]))
+                else:
+                    p.note("take", "pile gems: %d %s taken" % (g["count"] - left.get(w, 0), w))
+                want = [(i, w2, n) for i, (w2, n) in enumerate(rows) if w2 in ("GEMS", "JEWELRY")
+                        and w2 not in g["refused"]]
+            if not want:
+                g["stage"] = "done"
+                return "e", "pile gems: none left to take, EXIT (coins stay)"
+            i, w, n = want[0]
+            if lit is None:
+                raise_stop(p, "pile gems: no coin lit (%s)" % rows)
+            if i != lit:
+                return ("end" if i > lit else "home"), "pile gems: light %s" % w
+            g.update(stage="amount", coin=w, count=n, amt=str(min(n, 999)), typed=None)
+            return "enter", "pile gems: %s chosen (%d in the pile)" % (w, n)
+        if b.startswith("HOW MUCH") and g["stage"] == "amount":
+            typed = b.split("?", 1)[1].strip() if "?" in b else ""
+            if typed == g["amt"] or len(typed) >= len(g["amt"]):
+                return "enter", "pile gems: %s typed" % g["amt"]
+            return g["amt"][len(typed)], "pile gems: amount %s" % g["amt"]
+        return None
+
     def _pick(self, p):
         """(loot index, member index, item) of the first item worth taking (main's bot's rule), handed round the
         party in turn from p.take["turn"], skipping members with 16 items, at 0 HP, or already refused it."""

@@ -1,4 +1,4 @@
-# Player 82, 5: M12b's second trip, Sorcerer's Island (7:22, 7:23), from p82's s82done (the inn). The old chain's way
+# Player 82, 5: M12b's second trip, Sorcerer's Island (7:22, 7:23), from p82's c82inn (the inn, after the castle's find). The old chain's way
 # (p24_c34d_19, 20a, p25_c34d_20b: the rowboat 7:26 6,14, ENTER, 7:22 15,7 W into 7:23; the rooms; the rocks' flashes
 # 15,12 -> 11,3, 12,3 -> 0,4, 0,2 -> 0,0; NOKNOK; the fountain; Yarash at 4,1; the teleporter 6,0 on BLUE to 7:22 15,8;
 # out by 15,0 N) with the marker's additions: SEARCH on in 7:23 (off in 7:22); the storerooms (events 19 at 4-5,9-11,
@@ -126,7 +126,7 @@ advance GARRET,DURGIN
 picks NESSA MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
 picks FAELAR MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
 tripend off
-checkpoint s82done
+checkpoint c82inn
 spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
 noshare on
 norest
