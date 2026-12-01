@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 180: 671-673 (never-pressed words: 5:4's GO BACK OUTSIDE, 5:5's STAY, 1:18's MIX WITH MONSTERS); 5:3's ATTACK AS THEY SLEEP as draws
+## Chat 180: 671-675 (never-pressed words: 5:4's GO BACK OUTSIDE, 5:5's STAY, YES and ATTACK, 1:18's MIX WITH MONSTERS); 5:3's ATTACK AS THEY SLEEP as draws
 
 - **671 (main path, input and game state):** check 60's keys (5:4, the kitchen: "WHAT DO YOU DO?" KILL THE OVERSEER
   AND FREE THE SLAVES / GO BACK OUTSIDE / TALK TO THE OVERSEER into 0x6E82; 60 took TALK and KILL), **GO BACK
@@ -198,7 +198,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   fight on QUICK: **1,133 draws identical, all 10 figures' cells agree**, the party falls in both ("THE PARTY HAS
   FALLEN.", the original back at DOS). Two original runs, identical. Lab `mood/f63a.sh`, `f63b.sh`, `mood/ofight.sh`
   (any check's start, keys to a fight, the fight traced, keys after it, saved).
-- The input sweep's tally (`~/gbr/lab/data/c168/insw/tally.txt`): marked to 673, **287 left**.
+- **674, 675 (main path, input and game state):** check 61's keys at the giants' first menu (YES NO ATTACK LEAVE; 61
+  took NO), **YES** (674: "AS THE GIANT TURNS IN TRIUMPH ...", "'YOU NO HURT THEM. THEM MY BUDDIES!' ... THEY TURN AND
+  ATTACK YOU.") and **ATTACK** (675: straight to the fight), each the same four giants' fight as 672's on QUICK (won;
+  the treasure left), 13:03. **MATCH** (the original twice each, identical but for 0x3209-0x32E6), with `banks`. YES's
+  fight drawn too: **2,652 draws identical** (one lost in the original's trace), all 11 figures' cells agree. 674's end
+  state equals 672's, `banks` included (both answers 0 in 0x6E82: the break with 672's keys MATCHes), so 674's break
+  is 61's keys (LEAVE: caught, 29 differences); 675's: 674's keys caught only with `banks` ("6E82: original 2, ours 0").
+- The input sweep's tally (`~/gbr/lab/data/c168/insw/tally.txt`): marked to 675, **285 left**.
 
 ## Chat 179: 665-670 (never-pressed words: 1:24's KILL THEM, 3:0's STAY, 1:18's LEAVE, 3:14's BREAK, LEAVE, PICK); 1:18's ATTACK as draws; statediff --banks
 
