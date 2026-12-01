@@ -1316,6 +1316,37 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 82 (2026-12-01): M12b done and checked in; the castle (find and duel); City Hall's three reports and both M12a commissions; training
+
+Lab `p82/` (`reload.txt`, `m12b_checkin.txt`, `kw.sh`). Order changed (Jeremy 10:55: reorder where the scripts call for
+it): the clerk's three-offer list puts M12a after City Hall (ECL3 block 8 0xA845); the castle's find before the slaves
+(8:16's pocket is reached only through the L-shaped building, 0x9F01).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| town | `p82_01_town`, `p82_02_shield` | p82a1, b1 | the Wand of Magic Missiles, Plate Mail +2, Ring of Protection +2, Potions of Healing identified; GARRET's Shield +1 (his 16 items had blocked p81o1's trade) |
+| the nomads | `p82_03_nomads` | p82c1-l1 | c1 rested in the wilderness (then the rule), d1-d3 STAY's word, e1/h1/i1 a fighter alone in the waves (losses), f1/g1 tool stops; **j1 won** (the whole line moving; the shaman's reward); k1 nomad archers, l1 home |
+| scribe | `p82_04_scribe` | p82m1, n1 | **FAELAR: Blink, Slow, Hold Person** (READ MAGIC after a Magic Missile cast in camp, LOSE IT) |
+| castle 1 | `p82_06_castle1` | p82o1-v1 | the river's bar (x 12), ENTER answers, the pile code; **v1: the giant lizards, the hidden find** |
+| pyramid | `p82_05_pyramid`, `p82_05b_pyhome` | p82w1-H1 | w1 stirges, x1 lizard men (losses), y1-z1 SEARCH left on, A1-D1 the route (secret doors), E1 GARRET killed by the slaves' barrels (default COMBAT); **G1 won** (Yarash by key turns, the slaves, the fountain, three storerooms by the dial); H1 home |
+| town, gear | `p82_07_town`, `p82_08_gear` | p82I1, J1, K1 | identified; J1 sold (the coins weighed: movement 3), **K1 dropped instead: grade 0 flags** |
+| castle 2 | `p82_09_castle2` | p82L1 | **the duel won** (GARRET, 1 HP left; 0x4AB5 = 254) |
+| City Hall, training | `p82_10_hall`, `p82_11_train` | p82M1, N1 | the river, lizard men, nomads reports; **Bivant and the packet**; GARRET F7, DURGIN F6, FAELAR F6 |
+
+**The measure (Player 82, 08:40-12:58):** about 45 runs; losses: the kobold waves 3 (e1, h1, i1), the pyramid trip 3 (w1,
+x1, E1: GARRET dead, reloaded); no drain. **Resume:** `p2start/p82N1_t82train` (the inn, trained).
+
+- **Tool changes (my lane):** grade.py reads the base THAC0 from START.EXE; marker.py reads M12a-d and M13a-b; tactics:
+  an ally the game names (ATTACK ALLY) is no foe, a Fireball caster steps up into range, a fighter steps to the sweep
+  cell (Jeremy 10:58), who fell to 0 in a fight is remembered for the down rule; plans.py: `noshare` takes a pile's gems
+  and jewellery (the Lead's 10:13), an area's unanswered encounter menu stops the run (the Lead's 12:28), the down rule
+  counts a member cured from 0 in the fight.
+- **Learnt:** a `type:` answer fires once a run (add a second line with other words); a choice of two words ("GO BACK")
+  isn't matched: use one ("GO"); stepping out of the nomad camp, the castle or the pyramid lands on its wilderness square,
+  which asks ENTER again (`answerfrom ...|LEAVE`/`GO`); SEARCH carries over in the save (turn it off before 7:22's rocks);
+  `picks` lines before a resume's checkpoint aren't applied again; the route finder doesn't know found secret doors
+  (use `through` and plain steps); sold items come back as coins, which weigh: drop spares when money doesn't matter.
+
 ## Player 81 (2026-12-01): M11 done (the coffin, the lair, the trove, the vampire's end, City Hall's prize); the knight's sword; DURGIN T6, FAELAR MU5
 
 Lab `p81/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `mktrip.py`: REREADY for FAELAR's Short Sword +2 and Shield +1,
