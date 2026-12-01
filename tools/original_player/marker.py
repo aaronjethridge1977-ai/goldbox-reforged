@@ -55,18 +55,19 @@ def parse_markers(path=MARKERS_MD):
     """{name: {"title", "rows": [(what, proof)], "floor": int or None, "search": bool}} from the guide's file."""
     out, cur = {}, None
     for line in open(path, encoding="utf-8"):
-        m = re.match(r"^(?:## |\*\*)(M\d+)\b[:\s]*(.*)", line)
+        # Player 82: M12-M13's headings are "### M12: ..." and "**M12a: ...**" (a letter for each of a marker's stops)
+        m = re.match(r"^(?:#{2,3} |\*\*)(M\d+[a-z]?)\b[:\s]*(.*)", line)
         if m:
             cur = out.setdefault(m.group(1), {"title": m.group(2).strip("* \n"), "rows": [], "floor": None,
                                               "search": False, "text": ""})
-        elif line.startswith("## "):
+        elif line.startswith("#"):
             cur = None
         if cur is None:
             continue
         cur["text"] += line
         if "SEARCH on" in line:
             cur["search"] = True
-        if line.startswith("|") and not re.match(r"^\|\s*(Pile|---)", line):
+        if line.startswith("|") and not re.match(r"^\|\s*(Pile|Report|---)", line):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) >= 2:
                 cur["rows"].append((cells[0], cells[1]))
