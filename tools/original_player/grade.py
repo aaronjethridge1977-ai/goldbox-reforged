@@ -16,7 +16,8 @@ The lines (the Lead's spec):
   bonus a level: 15 +1, 16 +2, 17 +2 (fighters +3), 18 +2 (fighters +4); a multi-class the mean of its classes); at a
   door no front holder under 10 HP (a note elsewhere), and no member under 10 HP unless out of reach (not in --front).
 - AC and THAC0: the front holders at the party's best ACs; each member's base THAC0 (record 0x2D) the level's
-  (fighters 21 - level; clerics 20 - 2 every 3 levels; thieves 20 - 2 every 4; magic-users 20 - 2 every 5; the best).
+  (the game's own table from START.EXE, Player 82; without the game: fighters 21 - level; clerics 20 - 2 every 3
+  levels; thieves 20 - 2 every 4; magic-users 20 - 2 every 5; the best).
 - Movement: the game's own (record 0x11C), load against allowance (ledger.py); at a door 9+ for every member.
 - Gear: no unreadied body armour (a spare: leave it in town); no weapon with a better plus left unreadied; a bow and
   arrows with each fighter-class member who fights from the back; no arrows with a member who can't shoot them (no
@@ -62,7 +63,29 @@ def con_bonus(con, fighter):
     return 4 if fighter else 2
 
 
+_TABLE = []
+
+
+def _game_table():
+    """Player 82: the game's own base-THAC0 table (START.EXE; found as scripts/formats/class_tables.gd finds it, by the
+    fighter-class row's 60-based run), read at run time, never copied here. MU6 is 19 there (NESSA's record), not the
+    formula's 18; thieves 5-8 are 19, not 18. None when the game isn't at hand (the formula below then)."""
+    if not _TABLE:
+        f = os.environ.get("OP_START_EXE", os.path.expanduser("~/gbr/player_lab/game/START.EXE"))
+        try:
+            b = open(f, "rb").read()
+        except OSError:
+            _TABLE.append(None)
+            return None
+        i = b.find(bytes([40, 40, 40, 40, 42, 42, 42, 44, 44, 44, 46, 40]))
+        _TABLE.append(None if i < 0 else [[60 - x for x in b[i + c * 11:i + c * 11 + 11]] for c in range(8)])
+    return _TABLE[0]
+
+
 def thac0_for(cls, lv):
+    t = _game_table()
+    if t:
+        return t[CLASSES.index(cls)][min(max(lv, 0), 10)]
     if cls in FIGHTERS:
         return 21 - lv
     step = {"CLERIC": 3, "DRUID": 3, "MONK": 3, "THIEF": 4, "MAGIC-USER": 5}[cls]
