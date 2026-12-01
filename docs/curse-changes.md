@@ -50,10 +50,10 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    portraits, the 8x8 symbols and sounds per game.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
-   refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen, AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
+   refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
    human in armour casting on QUICK only (seen); "<NAME> CASTS A SPELL" before every cast; the stall end as a win;
    the blows' two stops; direction, steps and free attacks on leaving; the computer's aim and target lists; QUICK
-   members bandaging; who walks up; area spells near allies; the arenas per game; the view following only seen
+   members bandaging (seen); who walks up; area spells near allies; the arenas per game; the view following only seen
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
    Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
    the new cleric, druid and magic-user spells and the monsters' new powers.
@@ -798,8 +798,14 @@ Not yet checked in DOSBox unless it says so.
   loop* also stops when the figure is disabled.
 - As Pool: morale and surrender, the weapon choice and re-arming, item use, the round's end, the keys during computer
   turns, the 20-pass limit.
-- *Worth a DOSBox look first:* a QUICK cleric beside a dying member (bandages instead of acting?); a computer fireball
-  beside its own side (the allies' saves decide?).
+- *Worth a DOSBox look first:* a computer fireball beside its own side (the allies' saves decide?); a QUICK member with a
+  spell to cast and a dying member (the rebuild: items, a pending spell, TURN and a spell come before the bandage).
+- **Seen in DOSBox twice (main chat 178, the royal guards' fight `fs/s2`, MARK poked dying in memory: status +0x195 = 5,
+  enabled 0, HP 0; `fx/slots.py`): a QUICK member bandages a dying member and its turn ends there.** SHARA (a cleric
+  with no spells memorized) put on QUICK: MARK went 5 -> 4 (unconscious), the next member's menu came at once and the
+  party's squares were unchanged (frame `fs/kp_0.png`); MARK poked dying again, SHARA's next QUICK turn: "IS BANDAGED"
+  under her panel, 5 -> 4 again. Control, the round after with no one dying: SHARA's QUICK turn walked ("MOVE/ATTACK,
+  MOVE LEFT = 9", then 5). Pool's QUICK never bandages. As the rebuild. Ours for Curse: as above.
 
 **combat** (main chat 169; a reading agent's lines, spot-checked: the round limit)
 - *The round limit* (EndOfRound; set in combatst and on each blow): a fight ends after 15 rounds without a blow (as
