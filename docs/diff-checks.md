@@ -172,6 +172,21 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 179: 665 (never-pressed words: 1:24's KILL THEM); 1:18's ATTACK as draws; statediff --banks
+
+- **1:18's ATTACK (main path, game state; no check: the party loses):** check 95's keys (CHALLENGE ATTACK FLEE
+  BRIBE), **ATTACK** (never pressed): the fight on QUICK, **14,033 draws identical**, all 31 figures' cells agree, the
+  party falls in round 19 in both (the foes fleeing and guarding from round 16; "THE PARTY HAS FALLEN."). The first
+  original run, cut at 9,650 draws by its 400 s limit, agreed to there (a second look). Lab `mood/f95a.sh`
+  (`OSECS=1200`: the fight wants ~650 s in DOSBox), `att95_*.txt`.
+- **665 (main path, input and game state):** check 11's keys (1:24, the goblin slaves: KILL THEM / LET THEM GO; 11
+  took LET THEM GO), **KILL THEM**: "YOU COLDLY KILL THE DEFENCELESS GOBLINS.", no fight, 14,8 E 10:57. **MATCH** (the
+  original twice, identical but for 0x3245-0x32E5). The choice's only trace is its menu answer, ECL 0x6E79 (save byte
+  0xEF3: 0 KILL THEM, 1 LET THEM GO), outside statediff's 0x4900-0x4AFF, so **statediff takes `--banks`** (a check
+  folder holding a `banks` file; diffcheck.sh and seal.sh pass and seal it): 0x6E79-0x6E82, the scripts' scratch cells
+  (chat 166's sweep). Break: 11's keys against 665's save caught only with `--banks` ("memory 6E79 (scratch): original
+  0, ours 1"); without it, MATCH.
+
 ## Chat 178: 662-664 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE and the auction's LEAVE); Curse looks
 
 - **662 (main path, input and game state):** check 426's keys (4:21, Sokal Keep: the undead patrol's SHESTNI, the chapel,

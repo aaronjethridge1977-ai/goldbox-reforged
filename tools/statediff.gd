@@ -23,6 +23,7 @@ const NAMES := {0x49C3: "wilderness x", 0x49C4: "wilderness y", 0x49C5: "clock m
 ## --cache for a check folder holding a `cache` file); the cache follows the original's refreshes only in part.
 var compare_cache := false
 var compare_levels := false     # chat 133: --levels (a check folder holding a `levels` file)
+var compare_banks := false      # chat 179: --banks (a check folder holding a `banks` file)
 
 
 func _init() -> void:
@@ -38,6 +39,8 @@ func _init() -> void:
 			compare_cache = true
 		elif arg == "--levels":
 			compare_levels = true
+		elif arg == "--banks":
+			compare_banks = true
 		elif arg.begins_with("--ignore="):
 			for a in arg.trim_prefix("--ignore=").split(","):
 				ignore[a.hex_to_int()] = true
@@ -63,6 +66,20 @@ func _init() -> void:
 		if o != u:
 			diffs += 1
 			print("memory %04X%s: original %d, ours %d" % [a, " (%s)" % NAMES[a] if NAMES.has(a) else "", o, u])
+	# Main chat 179: --banks (a check folder holding a `banks` file) compares the scripts' scratch cells 0x6E79-0x6E82
+	# too (menu answers, the encounter's draws; the save's second bank from byte 1 + 2 x 0x400): a choice whose only
+	# trace is its menu answer (check 665) needs it. Chat 166's sweep brought these to the original's in nearly all
+	# checks, but they stay opt-in.
+	if compare_banks and orig.size() >= 1 + 2 * 0x800:
+		for a in range(0x6E79, 0x6E83):
+			if ignore.has(a):
+				continue
+			var k: int = 0x400 + a - 0x6B00
+			var o: int = orig[1 + 2 * k] | (orig[2 + 2 * k] << 8)
+			var u: int = (mem[a] | (int(hi.get(a, 0)) << 8)) if a < mem.size() else -1
+			if o != u:
+				diffs += 1
+				print("memory %04X (scratch): original %d, ours %d" % [a, o, u])
 	# The party's square and facing in a 3D area (chat 51: memory alone missed a step carried one
 	# square on, check 38). The original's save: 0x3201 x, y, facing x 2; 0x3206 the view (1 = 3D).
 	if orig.size() > 0x3206 and orig[0x3206] == 1 and cfg.has_section_key("place", "x"):
