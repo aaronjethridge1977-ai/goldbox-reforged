@@ -172,6 +172,21 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 178: 662 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?); Curse looks
+
+- **662 (main path, input and game state):** check 426's keys (4:21, Sokal Keep: the undead patrol's SHESTNI, the chapel,
+  Ferran Martinez at 8,10 S: PARLAY, LUX, TELL THE TRUTH? LIE? RUN AWAY?), **RUN AWAY?** (never pressed): no text, the
+  party at 11,11 N, 11:16. **MATCH** (the original twice, identical but for 0x3249-0x32E5). The original's walk needs 9 s
+  after the chapel's step (its long text eats the next key; ours' keys are 426's). Break: 427's LIE? against 662's save
+  caught (0x4A01, the place, the square's event byte); a break without the R failed only for "no save".
+- **Curse, seen in DOSBox (docs/curse-changes.md):** a fallen foe's unpriced items all go to the pile (10, then 9: no
+  roll, no cap of 8); Feeblemind's 7 becomes 3 when an item that works Intelligence out again is readied or unreadied
+  (codes 0x88, 0x8D; 0x8C keeps 7 while readied); Cloudkill by the highest level (4 dies with no save, 5 and 6 save, 7+
+  untouched; both ways by a poke in the cloud), range 2 at any level; a QUICK member bandages a dying member and its turn
+  ends (twice, with a control). Combat 80's save for 2.8's specials: `data/c178/fx/mkmon.py` (a real monster's records
+  in place of Tilverton's royal guard) with `fs/s2`. Lab `data/c178/fx/` (`mkmon.py`, `itm10.py`, `pile.sh`, `owl.sh`),
+  `fm/`, `ck/`; `fx/slots.py` takes SHOW=e5,df.
+
 ## Chat 177: 651-661 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master, 5:6's TALK and LEAVE, 6:28's wall, 3:14's cabinets); Curse looks
 
 - **651 (main path, input and game state):** check 370's keys (8:13, PRINCESS FATIMA: YES NO ATTACK HER), **NO**
