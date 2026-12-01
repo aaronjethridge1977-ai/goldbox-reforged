@@ -729,7 +729,15 @@ Not yet checked in DOSBox unless it says so.
   (Prayer 6 squares, others 1), adding and removing effects, invisibility's end, death and revival, Strength's
   modifiers.
 - *Worth a DOSBox look first:* Cloudkill on levels 4, 5
-  and 7; Feeblemind's 7 becoming 3 after readying an item.
+  and 7 (Feeblemind's 3: seen below).
+- **Seen in DOSBox (main chat 178, Tilverton, lab `data/c178/fm/`: `mk.py` gives MATHEW's Silver Mirror an item code
+  in the save's CHRDATB1.SWG +62 (+61 its effect), `run.sh` pokes his first effect node to Feeblemind 68 with
+  Intelligence and Wisdom current at 7, as the cast leaves them, then VIEW, ITEMS, READY twice): **Feeblemind's 7
+  becomes 3 when an item that works Intelligence out again is readied or unreadied.** Code 0x88 with effect 1 (an
+  Intelligence item): readied INT 3, WIS 7, unreadied still 3 (the sheet: INT 3, WIS 7); code 0x8D (Strength and
+  Intelligence): 3 and 3; code 0x8C (Intelligence 7): readied 7, unreadied 3. A code without the high bit (8) does
+  nothing (the toggle runs item effects only for codes over 0x7F), and a plain item (the mirror as it is) leaves 7.
+  Wisdom is worked out only by a code-8 Wisdom item, so it stays 7 here. As the rebuild. Ours for Curse: as the rebuild.
 
 **gametime** (main chat 169; a reading agent's lines, spot-checked: the step timer, the interruption text)
 - *The memorise countdown stops at 0* (AdvanceSpellPrep): Pool took 1 off regardless, so a timer at 0 wrapped to 256
