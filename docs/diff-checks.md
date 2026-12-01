@@ -172,6 +172,28 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 177: 651-656 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master); Curse looks
+
+- **651 (main path, input and game state):** check 370's keys (8:13, PRINCESS FATIMA: YES NO ATTACK HER), **NO**
+  (never pressed): "SHE SMILES. 'SO I SHALL CUT MY OWN WAY OUT. GOOD HUNTING.' SHE LEAVES.", 10:57. **MATCH** (the
+  original twice). Break: 370's YES against 651's save caught (PRINCESS FATIMA in ours' party).
+- **652 (main path, game state):** the same menu, **ATTACK HER** (never pressed): the fight on QUICK, 1236 draws
+  identical (three original runs, the same draws), 7 figures' cells agree, CONTINUE BATTLE asked at the same point;
+  NO, the summary, the pile (VIEW TAKE POOL EXIT), EXIT, "THERE IS STILL TREASURE LEFT ...": NO, 11:03. **MATCH** (the
+  original twice). Break: 651's keys caught (the clock and HP, 19 differences).
+- **653, 654, 655, 656 (main path, input and game state):** check 20's walk (3:0, the harbour master, 11,1 N: SOKAL EAST
+  WEST BAY NONE; check 20 took EAST), **WEST**, **BAY**, **SOKAL** (each: WHO WILL PAY? End, Enter; "CATCH THE BOAT AT
+  THE END OF THE PIER.") and **NONE** (back to the street). All **MATCH** (the original twice each). The boat's place
+  is 0x4AC4 (SOKAL 0, WEST 2, BAY 3). Breaks: WEST's keys on BAY's save, SOKAL's on WEST's, BAY's on SOKAL's caught
+  (0x4AC4), NONE's on WEST's caught (0x4A01 and the purse).
+- Two original runs of the same keys also differ at save bytes 0x3241-0x3245 and 0x32E6 (beside chat 176's 0x3246-0x32E5;
+  not compared).
+- **Curse, seen in DOSBox (docs/curse-changes.md):** a recast replaces a timed copy even when shorter (PROTECTION FROM
+  EVIL, 200 and 90 left both became 15; a permanent copy stays beside); the turn-start effects fire once a turn
+  (engulfed's count, menu redraws leave it); a party that fled loses the pile (twice, with a won control); sky indices 2
+  and 5 red and green, the sun only under light cyan. Lab `data/c177/fx/` (`eff.py`, `slots.py`, `fleet.py`,
+  `cell.py`, `eclpatch.py`).
+
 ## Chat 176: 640-650 (never-pressed words: 6:1's slave pen, 2:20's LEAVEs, 4:21's dead elf, 1:18's SNEAK)
 
 - **640 (main path, input and game state):** check 40's walk (6:1, the slave pen, 7,9 N 18:35; WHAT WILL YOU DO?
