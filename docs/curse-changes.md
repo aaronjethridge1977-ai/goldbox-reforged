@@ -825,9 +825,8 @@ Not yet checked in DOSBox unless it says so.
   "PHILIPPE / CASTS A SPELL" (rows 10-11) with SPELL:FIREBALL on row 23, the Fireball on the melee (patrons, SHARA and
   MARK 9 each). Pool: any friend in the area stops it, and a computer cast prints no CASTS A SPELL line (Combat 70). As
   the rebuild. Ours for Curse: the veto by a failed save, the two lines.
-- *Worth a DOSBox look first:* a computer fireball beside its own side (the monsters' side: the allies' saves decide?); a QUICK member with a
-  spell to cast and a dying member **with quick magic on** (the rebuild: items, a pending spell, TURN and a spell come
-  before the bandage; with quick magic off, seen below: the bandage).
+- *Worth a DOSBox look first:* a computer fireball beside its own side (the monsters' side: the allies' saves decide?); a QUICK member with an
+  item to use, a pending spell or TURN and a dying member (the spell's order: seen below).
 - **Seen in DOSBox twice (main chat 178, the royal guards' fight `fs/s2`, MARK poked dying in memory: status +0x195 = 5,
   enabled 0, HP 0; `fx/slots.py`): a QUICK member bandages a dying member and its turn ends there.** SHARA (a cleric
   with no spells memorized) put on QUICK: MARK went 5 -> 4 (unconscious), the next member's menu came at once and the
@@ -840,8 +839,19 @@ Not yet checked in DOSBox unless it says so.
   the guards adjacent): his QUICK turn did nothing visible, no cast. The rebuild's reason (combatai SelectSpellToCast):
   a party member's QUICK casts only with quick magic (Alt-M) on; NPCs always may. So the bandage-first order with quick
   magic on is still unseen: **Alt-M showed no "Magic On" in our Curse DOSBox** (`fx/qcast4.sh`, and `kpoll.py 3 alt+m`
-  twice at a member's menu; the same key works in Pool's lab, chat 170): the key may not reach Curse as sent, or the
-  line is redrawn at once. As the rebuild so far. Ours for Curse: a party member's QUICK casts only with quick magic on.
+  twice at a member's menu; the same key works in Pool's lab, chat 170). As the rebuild so far. Ours for Curse: a party
+  member's QUICK casts only with quick magic on. **Main chat 180: Alt-M does reach Curse:** quick magic is DS:0x75F4
+  (Combat 83) and Alt-M sets it 0 -> 1 (read before and after, `fx/dspoke.py`, seven runs), with no line printed. And
+  **PHILIPPE could never have cast here**: his one Magic Missile sits in memorized slot 0 (+0x1E = 15), which the AI's
+  pick never reads (slots 1-83, above).
+- **Seen in DOSBox (main chat 180, the same fight, `fx/qcast6.sh`, `fx/qrep.sh`): with quick magic on, a QUICK member
+  casts before he bandages.** PHILIPPE's Magic Missile also put in slots 1-3 (`slots.py`), Alt-M (0x75F4 = 1), two GUARD
+  rounds, then MARK poked dying and PHILIPPE on QUICK, seven runs: **four cast** ("SPELL:MAGIC MISSILE" on row 23, a
+  guard "TAKES 3 POINTS OF DAMAGE FROM MAGIC") **and left MARK dying** (status 5); two cast nothing and bandaged MARK
+  (5 -> 4); one did neither (his turn passed at once; a guard then struck MARK). Controls with nobody dying: two of four
+  cast. As the rebuild (combatai: an item, a pending spell, TURN, then SelectSpellToCast, whose pick is random, 1d7
+  tries by priority; the bandage only in AiMoveAttack after them). The run with neither is unexplained (one in seven).
+  Ours for Curse: the AI's order per game (Pool's QUICK never bandages).
 
 **combat** (main chat 169; a reading agent's lines, spot-checked: the round limit)
 - *The round limit* (EndOfRound; set in combatst and on each blow): a fight ends after 15 rounds without a blow (as
