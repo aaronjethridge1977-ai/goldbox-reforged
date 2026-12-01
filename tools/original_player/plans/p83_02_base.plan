@@ -1,4 +1,5 @@
-# Player 83, 2: M12a's base and fort (6:1), from the outpost's end (6:25 3,31, z83done). ECL6 block 1: the base's square
+# Player 83, 2: M12a's base and fort (6:1), from 6:25 3,31 (z83done: the outpost's end, or p83k1's z83haste before the
+# riders: the outpost waits on the Lead, board 15:50). ECL6 block 1: the base's square
 # 6:25 12,31 (12,30 S): ENTER (ECL6 block 25 0x9DF6); the escort walks the party to the merchants' camp (8,10: event 2;
 # the only rest inside, 0xB623: 1% before the boy). The merchant at the pen (event 3, 7,9): PUNCH MERCHANT (0x9F20:
 # 6 guards, then the crowd lets it go); RELEASE ANIMALS at 11,6 (event 10, 0xB376: 0x4A04 = 255: the pen's guards gone,
@@ -42,6 +43,7 @@ answer WILL YOU FORCE IT OPEN|YES
 answer ARE YOU THE DIPLOMATIC ENVOYS FROM NEW PHLAN|NO
 answer TRESSPASSING ON PRIVATE LAND; LEAVE NOW|LEAVE
 answer TAKE A BOAT BACK TO PHLAN|YES
+answer BACK TO THE CIVILISED SECTION OF PHLAN|TAKE
 answer SEE A LARGE CAVE|IGNORE
 answer YOU SPOT A GROUP OF|WAIT
 answer YOU SURPRISE A GROUP OF|WAIT
@@ -118,9 +120,9 @@ heal
 prepare
 checkpoint b83out healthy
 spare FIREBALL
-walk 13,30
-walk 12,30
-step S
+# (p83n1: the walk east along row 31 meets the base's square, 12,31, from the west)
+walk 11,31
+step E
 area 6:1
 norest
 checkpoint b83in
@@ -128,7 +130,12 @@ walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
 heal
 prepare
 checkpoint b83camp healthy
-walk 7,9 avoid 1,4,5,6,7,8,9,10,11,12
+# p83o1: SEARCH was on from Player 82's save: each step added 10 to the animals' count (0x99B3: +9 while 0x6DCA is
+# set), so they were caught (60) before the pen; and the merchant shows only to a party facing the pen (0x9D96: 0xC04E
+# = 8): from the camp's 7,10 one step north
+search off
+walk 7,10 avoid 1,3,4,5,6,7,8,9,10,11,12
+step N
 cure
 walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
 heal
@@ -140,6 +147,8 @@ walk 7,5 avoid 1,2,3,4,5,6,7,8,9,10,11,12
 walk 7,6 avoid 1,2,3,4,5,6,7,8,9,10,12
 step S
 checkpoint b83boy
+# (the outpost, p83g1-m1: the last fight's spells kept through the waves)
+spare FIREBALL,HOLD PERSON
 # the waves: 20; 4 + 30; 4 + 40 (Fireball kept), then the captain's (every spell, key turns)
 wander 7,5 7,4 99 avoid 1,2,3,4,5,6,7,8,9,10,11,12 nosleep until 4A1A>=3
 cure
@@ -150,14 +159,16 @@ wander 7,5 7,4 99 avoid 1,2,3,4,5,6,7,8,9,10,11,12 nosleep until 4A8B>=255
 keyturns off
 cure
 checkpoint b83won
-walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
+# (p83p1: no route to the camp around the events; with the fort taken every event is quiet, 0x9947)
+walk 8,10 avoid 99
 heal
-walk 8,0 avoid 3,4,5,6,7,8,9,10,11,12
+walk 8,0 avoid 99
 step N
 area 6:25
 walk 15,20
 step E
 area 7:26
+checkpoint b83river
 walk 7,20
 walk 7,28
 step S

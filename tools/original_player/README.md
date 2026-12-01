@@ -1316,6 +1316,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 83 (2026-12-01): M12a's base and fort taken; the outpost stopped at five losses (for the Lead)
+
+Lab `p83/` (`reload.txt`, `kw.sh`). From `p2start/p82N1_t82train` (the inn).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| the way to the outpost | `p83_01_outpost` | p83a1-f2 | a1 rode in hurt (a `healthy` checkpoint saves, it doesn't rest: `heal` added); b1-d2 tool stops (picks, below); e1 GARRET killed by a spotted band fought by default, f1 thri-kreen at the wilderness rest; f2 a REST screen stop; WAIT for a spotted or surprised band |
+| the outpost, Jeremy's way | `p83_01_outpost` | p83f3-h1 | the night (RELAX, the dinner, SLEEP WITH A WATCH: two fights) and the patrols (`wander ... nosleep until 4A17>=7`); f3 ALWYN down at the 4th patrol (one Cure in hand); **g1, h1 lost at the dwarf's / the commandant's groups** |
+| the outpost, the guards' way | `p83_01b`, `p83_01c` | p83i1-m1 | ATTACK the four guards (4,0), two waves, then 4,1: **i1, j1, m1 lost** (FAELAR swarmed; m1 won the dwarf's group, lost the commandant's round 1); k1, l1 tool stops (NESSA's Haste spent by QUICK). **Five in a row: stopped, losses.md, board to the Lead (15:50)** |
+| the base and fort | `p83_02_base` | p83n1-r1 | n1 the base's square (12,31) met from the west; o1 SEARCH on from Player 82 (the animals caught before the pen) and the merchant only facing the pen; **p1: PUNCH, RELEASE, GET HIM (0x4AA9 = 254), three waves, the captain ATTACK by key turns (Hold Person on him, two Fireballs): 0x4A8B = 255**, nobody down; q1 the boat's question (TAKE), r1 home: `p2start/p83r1_b83inn` |
+| City Hall, training | `p83_03_hall` | p83s1 | **Bivant paid** ("BIVANT WAS DELIGHTED", 0x4AA9 = 255); **FAELAR MU6** (east door of 3:11): `p2start/p83s1_t83train` |
+
+- **Tool changes (my lane):** `picks()` counts the spells a member holds (a member with SLEEP x2 left and two free
+  slots queued SLEEP x2 more instead of the list's MAGIC MISSILE, then `surplus` looped: p83b1-d1); `wander ...
+  nosleep` (a wander whose fights aren't Sleep's).
+- **Learnt:** a `checkpoint ... healthy` saves only when healthy; it never rests (`heal`, `prepare` rest). `picks` and
+  `spare` lines before a resume's checkpoint aren't applied: repeat them after it. A caster hit before his turn has no
+  CAST on his menu in the original (the order falls to the rules): Hold Person is a delayed cast ("begins") and breaks
+  on a hit. The tool's QUICK after nine idle turns lets the computer spend a kept spell (Haste). 6:1: the merchant
+  shows only to a party facing the pen (0x9D96: 0xC04E = 8); SEARCH (0x6DCA) adds 9 a step to the animals' count
+  (0x99B3), so they are caught within six steps; after the capture every event is quiet (0x9947).
+
 ## Player 82 (2026-12-01): M12b done and checked in; the castle (find and duel); City Hall's three reports and both M12a commissions; training
 
 Lab `p82/` (`reload.txt`, `m12b_checkin.txt`, `kw.sh`). Order changed (Jeremy 10:55: reorder where the scripts call for
