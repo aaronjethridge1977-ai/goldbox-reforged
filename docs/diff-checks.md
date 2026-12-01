@@ -208,8 +208,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   and the Knock caster's 0x6E7E differ), 670's equals 668's but for 0x6E7B (2 against 5). Breaks: 90's keys on 668's
   save ("6E79: original 1, ours 2"), 668's on 669's ("4AEA: original 3, ours 1"), 668's on 670's ("6E7B: original 2,
   ours 5") caught. A pick that succeeds (a thief's roll under the skill, [6BA5]) is not covered.
-- Tally (`data/c168/insw/tally.txt`): 665-670 marked, ATTACK at 1:18 as "draws, chat 179 (no check)"; 292 words left
-  with "!!".
+- **3:0's GO/STAY, STAY (main path, game state; no check: the party loses):** check 85's keys (resting in the street,
+  seed 30300001: "YOU ARE ROUSTED BY THE CITY WATCH AND TOLD TO MOVE ALONG. WHAT DO YOU DO?" GO STAY; 85 took GO),
+  **STAY** (never pressed): the watch's fight (ECL3 block 0 0xADE2, the same fight as 666's second STAY), on QUICK:
+  **4,925 draws identical, all 44 figures' cells agree**, the party falls in round 2 in both. Two original runs (the
+  first traced 32 figures only: `TPOS=64` for the second). Lab `mood/f85s.sh` (ours' side wants `RW="wait,wait,wait,wait"`
+  before S: a `wait=<s>` token waits in the original only, and ours' rest is still running).
+- Tally (`data/c168/insw/tally.txt`): 665-670 marked; 1:18's ATTACK and 3:0's GO/STAY STAY as "draws, chat 179 (no
+  check)"; 291 words left with "!!".
 
 ## Chat 178: 662-664 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE and the auction's LEAVE); Curse looks
 
