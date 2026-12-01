@@ -28,7 +28,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    level passes the old (seen), turn undead, the sweep); saves and
    thief skills per game; racial bonuses read from flags; the dwarf's and halfling's Constitution change on poison saves
    (seen in two records and two fights: it makes the save worse; original-bugs C4, fixed by default); the effect numbers
-   and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
+   and trigger lists as content tables; a recast replaces a timed copy even when shorter (seen); a score's effect ending works the score out again; who may read which scroll
    (the paladin's OOPS!, seen).
 4. **Menus and keys** (menucore, camp, viewchar, gametime): **Enter runs the highlighted item; the highlight in
    inverse** (both seen); **an arrow at the fight menu goes into MOVE with that step** (seen); list paging's reset; Curse's discarded keys; the camp with FIX on and its own rules (all
@@ -673,6 +673,11 @@ Not yet checked in DOSBox unless it says so.
 - *Adding an effect already there* (AddEffectWithMessage): Curse removes the old copy whenever it is timed, even with
   longer left than the new one (Pool: only when the new one is longer or permanent; checked in the rebuild); a
   permanent old copy stays beside the new. Ours: the rule per game.
+- **Seen in DOSBox (main chat 177, Tilverton camp, the effect list read from memory after each cast, `fx/eff.py`):**
+  SHARA (cleric 5) cast PROTECTION FROM EVIL on herself: effect 8, 15 minutes, strength 5; its time poked to 200 and
+  the spell cast again: **one node, 15 left** (shortened); a second look, poked to 90 and cast again: one node, 15.
+  Cast on MATHEW, who carries a permanent effect 8 (0 minutes, strength 255): **both nodes**, the permanent first and
+  the new 15-minute one after it. As the rebuild; Pool's longer-only rule is not Curse's.
 - *One handler for everything* (CallEffectHandler): a switch sends every effect call to the items' override handler
   (effhndlr above). Ours: that override.
 - *Ending a score's effect works the score out again* (RemoveEffect / RecalcAbility): Friends (14) ending recomputes
@@ -702,7 +707,7 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: the dice, the saving throw (1 fails, 20 makes), the attack roll (1 misses, 20 counts as 100), the auras
   (Prayer 6 squares, others 1), adding and removing effects, invisibility's end, death and revival, Strength's
   modifiers.
-- *Worth a DOSBox look first:* recasting a timed spell with longer left (does it shorten?); Cloudkill on levels 4, 5
+- *Worth a DOSBox look first:* Cloudkill on levels 4, 5
   and 7; Feeblemind's 7 becoming 3 after readying an item.
 
 **gametime** (main chat 169; a reading agent's lines, spot-checked: the step timer, the interruption text)
