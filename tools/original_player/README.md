@@ -1338,6 +1338,19 @@ Lab `p83/` (`reload.txt`, `kw.sh`). From `p2start/p82N1_t82train` (the inn).
   shows only to a party facing the pen (0x9D96: 0xC04E = 8); SEARCH (0x6DCA) adds 9 a step to the animals' count
   (0x99B3), so they are caught within six steps; after the capture every event is quiet (0x9947).
 
+**For the kobold caves (8:13, ECL8 block 13; read, not yet played):** the squares' events (evmap value = the 0x9964
+table's entry): 1 the pool 6,13; 2 tailings 6,11; 3 the truce 8,12 (AGREE 0x9BF5, FOLLOW 0x9C42); 4 net 10,9; 5 spikes
+11,9; 6 the drunken kobold 12,9 (SLIP PAST 0x9ED2); 7/20/24/25 the king's guards (10,4; 3,11; 7,0; 7,2; 4,2; 6,2; 7-9,4;
+4,4; 4,5); 8 voices 5,5 / 7,5; 9 the throne room's horde 4-6,3 (SURRENDER OR DIE: FIGHT, 0xA342, 0xA39F); 10 the secret
+door 5,1; 11 the king in his pit 10,1; 12 the brass bottle 12,0 (SEARCH on; PULL IT OUT, NO); 13 the barracks' map 2,3;
+14 muffled sounds 1,3 (Fatima: 0xA81F, YES, Jeremy); 15 the cell 0,0; 16 the slope 13,9; 17 the wyvern 14,8 / 15,8;
+18 the crippled kobold 15,3; 19 living areas 10,7; 21 rats 5,8; 22 tables 3,7 / 5,7; 23 ballistas; 26 the nest 14,6;
+27 the wealth 13,1; 28 the exits 6,15 / 10,15. **Rest (0xB428):** allowed anywhere while 0x4AC7 = 255 (in by the LARGE
+cave) and the wyvern unfought (0x4A8E = 0); after the wyvern, interrupted every time until the throne room's first fight
+(0x4A8D), then 5%. So: everything but the wyvern first (the throne room included, Haste in camp at its door), the
+wyvern and its nest last. **The truce's escort is a trap while the wyvern lives** (0xB070: the kobold dives under the
+rubble and the wyvern comes, 0xAA0F); after the wyvern, LET IT GO leads to the king's guards (0xB10D -> 0xA45A).
+
 ## Player 82 (2026-12-01): M12b done and checked in; the castle (find and duel); City Hall's three reports and both M12a commissions; training
 
 Lab `p82/` (`reload.txt`, `m12b_checkin.txt`, `kw.sh`). Order changed (Jeremy 10:55: reorder where the scripts call for
