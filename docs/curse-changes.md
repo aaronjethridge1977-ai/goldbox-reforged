@@ -265,6 +265,10 @@ Not yet checked in DOSBox unless it says so.
   the multiplier (thief level with earlier levels, less 1) div 4 plus 2. Ours: rear AC + 4 and the earlier levels.
 - *The blows* (RollAttacks): an attacker that goes down during its own blows stops at once; the last type-100 missile
   ends the remaining attacks. Ours: both stops for Curse.
+- **Seen in DOSBox (Combat Chat 78, twice, Fire Shield's zap on a two-attack attacker at 1 HP):** the attacker that
+  goes down during its own attacks loses the rest (one blow, then attacks left 0; Pool kept swinging); the zap's lines
+  and "GOES DOWN" print before the blow's own hit line; misses print one "AND MISSES" after the loop, only if nothing
+  hit.
 - *Facing after a blow* (CombatAttack / MakeAttack): the defender turns only while its blow count is under 2 (Pool 3: the
   known second-striker backstab); each blow resets the 15-round stall clock; type 101 flies like the sling (47).
 - *Direction between figures* (DirTowardTarget): a true eight-way compass (straight within 22.5 degrees of an axis,
@@ -374,6 +378,10 @@ Not yet checked in DOSBox unless it says so.
   dead or animated, not an elf, Constitution over 0; loses 1 Constitution, up at 1 HP); Slay Living (76: save or die,
   2d8 + 1 on a save); Sticks to Snakes (70: targets under level 6); Dispel Evil (73, effect 4 on the caster); Entangle
   (78: not on 3D maps; its duration read past the table's end, a slip). Ours: all new.
+- **Seen in DOSBox (Combat Chat 78):** Entangle in a 3D-view area does nothing and is spent silently (two casts in
+  Tilverton's tavern). Sticks to Snakes (seen once): effect 3, strength = the caster's level less the target's attacks,
+  taken at the cast and at each of its turns; each such turn "IS FIGHTING WITH SNAKES" and ends with no blow; the
+  effect goes on the turn its strength isn't over the attacks (that turn lost too).
 - *New magic-user spells*: Charm Monsters (81) and Faerie Fire (79: the last target in the list always saves, a slip);
   Confusion (82, up to 2d8 targets); Dimension Door (83: breaks a grabber's hold first); Fear (84: a cone 3 x 6, those
   failing flee); Fire Shield (85, hot or cold); Fumble (86: a failed save fumbles, a made one slows); Ice Storm (87,
