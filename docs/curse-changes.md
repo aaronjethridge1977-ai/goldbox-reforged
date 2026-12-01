@@ -24,7 +24,8 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    300 platinum, its spells), the party menu's import and refusals, MODIFY, hit points and rolls per game.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
-   levels); **changing class** (dual class: when the old class counts, unreadying, turn undead, the sweep); saves and
+   levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new
+   level passes the old (seen), turn undead, the sweep); saves and
    thief skills per game; racial bonuses read from flags; the dwarf's and halfling's Constitution change on poison saves
    (seen in two records and two fights: it makes the save worse; original-bugs C4, fixed by default); the effect numbers
    and trigger lists as content tables; a score's effect ending works the score out again; who may read which scroll
@@ -47,7 +48,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
    portraits, the 8x8 symbols and sounds per game.
-8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule, AC and damage;
+8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
+   toward the first striker, seen**), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
+   human in armour casting on QUICK only (seen); "<NAME> CASTS A SPELL" before every cast; the stall end as a win;
    the blows' two stops; direction, steps and free attacks on leaving; the computer's aim and target lists; QUICK
    members bandaging; who walks up; area spells near allies; the arenas per game; the view following only seen
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
@@ -268,6 +271,14 @@ Not yet checked in DOSBox unless it says so.
   else diagonal) where Pool takes the first of eight overlapping wedges: a knight's-move target is north in Pool,
   north-east in Curse. Facing, from-behind, backstab and steps change. Ours: a Curse direction function; the
   opportunity-attack cone keeps the old test.
+- **Seen in DOSBox (Combat Chats 75-76, memory read at each blow):** a struck foe's stored facing ends toward its
+  first striker since its own turn, while on screen (the facing routine overwrites the "away" value; a foe first
+  struck off the view keeps "away"); later blows leave it; a backstab needs the thief's direction to equal that
+  facing (three backstabs, three plain blows); the direction routine reads due east as north-east and due west as
+  south-west. So "facing away as Pool" above holds only through this facing. The 15-round stall ends as a win (by a
+  poke: THE PARTY HAS WON, XP for the dead only, then the treasure). Curse's fight memory: combat records via the
+  record's +0x18D, the figures at DS:6D4F + 4 x slot, the round counter DS:75A7, its limit DS:75A8 (Combat's
+  `combat75/cmem.py`).
 - *Moving* (CombatMoveCreature): a step costs the terrain's cost x 2 (x 3 diagonally); terrain costs 1 floor, 2 scrub,
   rocks, river bank and the dungeon decoration, 4 water and one ford tile; a step dearer than what is left still moves
   and leaves 0 (not sure). Ours: `step()` per game.
@@ -279,6 +290,12 @@ Not yet checked in DOSBox unless it says so.
 - *Target lists* (SelectCombatTargets): a new area code 5 picked one by one against a budget: Faerie Fire (79) the
   caster's level by icon size (1: 1, 2-3: 2, 4: 4); any other code-5 spell 2d4 by level (0-1: 1, 2: 2, 3: 4, more: 8);
   in the multi-pick codes a failed pick ends the picking. Ours: a new aim mode.
+- **Seen in DOSBox (Combat Chat 77, six casts in the tavern brawl, the patrons' HD, icon and type poked):** Charm
+  Monsters (a 2d4 budget, weights 1 / 2 / 4 / 8 for HD 0-1 / 2 / 3 / 4+) and Faerie Fire (the caster's level, a
+  ranger's less 7; weights 1 / 2 / 4 by icon size) pick one target at a time; the picking ends by itself once two or
+  more are picked and the total passes the budget; the targets' lines print last pick first; **the last pick always
+  saves** (a lone target never takes); icon over 1 or creature type over 1 always saves; EXIT with nothing picked
+  loses the spell. Weight 8 and the 2d4 ending seen; weights 2 and 4 rest on the rebuild.
 - *Turn undead* (CombatTurnUndead): the same table and dice; the column for levels 9+ counts earlier cleric levels
   (1-8 the current level). Ours: the dual-class levels.
 - *Monsters' holds* (RearClawRake, BiteAndHold / AttackEngulf, AttackClawRake, AttackHug, BiteAndHold): Pool's rake
@@ -316,6 +333,11 @@ Not yet checked in DOSBox unless it says so.
   lists: cleric spells need Wisdom 9+ and a cleric level or paladin 9+; druid spells Wisdom 9+ and ranger 7+;
   magic-user spells Intelligence 9+; a human in body armour can't cast magic-user spells in a fight unless ranger 9+;
   earlier (dual-class) levels count where the old class is active; special-list spells are never offered. Ours: new.
+- **Seen in DOSBox (Combat Chats 75-76):** a human with the body-armour slot filled gets nothing from CAST in a fight
+  (an elf does), **but on QUICK with Magic On (Alt-M, DS:75F4) he still casts his memorised spells** (twice: the
+  computer's pick skips the class test); a single-class magic-user can't ready armour (WRONG CLASS). *Display:* every
+  cast, the computer's too, shows "<NAME> CASTS A SPELL" in the box before SPELL:<name> on row 23 (Pool's computer
+  casts don't, Combat Chat 70).
 - *Miscast* (CastSpellNC / CastSpell): a caster under effect 74 (Spell Failure) fails half its casts (1d2 = 1,
   "miscasts"), and the spell is neither run nor used up; outside a fight the refusal reads "can't be cast here..."
   (Pool: "is a combat-only spell..."). Ours: new.
@@ -523,6 +545,9 @@ Not yet checked in DOSBox unless it says so.
   and the highest level noted; level 1 in the new class (a cleric one first-level slot; a magic-user one slot and
   Detect Magic, Read Magic, Enlarge, Sleep); memorised spells cleared; "<name> is now a 1st level <class>."; items the
   new class can't use unreadied unless cursed. Ours: to build.
+- **Seen in DOSBox (Combat Chat 76, MATHEW paladin 5 to magic-user):** the change unreadies his chain mail and READY
+  refuses it until the new class's level passes the old one (the class mask then takes the old class back: 0x01 to
+  0x41 at magic-user 6); training a dual-class human above his old level adds hit points.
 - *When the earlier class counts again* (EarlierClassActive, RecalcClassStats): once the new class's level passes the
   level noted at the change: then for THAC0 (the better), the third half-attack (fighter or paladin over 6, ranger
   over 7), spell slots, the cleric's Wisdom slots and thief skills; the item mask adds the earlier class only below
