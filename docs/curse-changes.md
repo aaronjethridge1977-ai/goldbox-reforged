@@ -879,8 +879,13 @@ Not yet checked in DOSBox unless it says so.
   block 0 (Pool's 101-103); the fatal message names the file. Ours: as now unless a Curse block 0 holds several.
 - As Pool: the automap (11x11 window, the symbols, the arrow), the wall, door and event readers (off the map: nothing
   in scripts 0 and 10, else wrapping), the render order, slices, the GEO load (1,026 bytes), the band colours.
-- *Worth a DOSBox look first:* Tilverton's streets facing east early and west in the afternoon (the sun), facing north
-  (the sky picture); no white horizon line above the grey band.
+- **Seen in DOSBox (main chat 176, Tilverton, the hour poked in the save; lab `data/c176/sun/`):** at 4,7 (an open
+  square) at 04:11 the sun stands upper right facing east and left facing south, none facing west; at 13:11 none
+  facing east, right of centre facing south, top left facing west; facing north the north-sky picture both times; no
+  white line above the grey band. Only squares whose map byte is under 0x80 show the sky colour (0x4BFD): most of
+  Tilverton's squares have bit 7 set and show the ceiling colour (0x4BFE = 9, white), and Tilverton's script sets the
+  sky to light cyan (11) before hour 14 and black (8) from 14 (ECL2 block 1, 0x9D7E), so its afternoon sun shows only
+  at hour 13.
 
 **daxio** (main chat 170; a reading agent's lines, spot-checked: the missing file, the load)
 - *Finding a file* (OpenWithRetry, FileExists): two configured folders tried in turn (the one that answered tried
