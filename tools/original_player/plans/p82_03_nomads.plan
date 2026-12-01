@@ -158,7 +158,8 @@ answerfrom LARGE NOMAD CAMP|LEAVE
 step N
 area 7:17
 checkpoint n82home
-spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
+# (p82k1: 29 nomad archers on the way home with every big spell spared: nothing is planned after the camp)
+spare none
 walk 0,14 avoid 99
 step W
 area 7:26

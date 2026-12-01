@@ -2299,12 +2299,14 @@ class Plan:
         if kind == "hmenu" and bw[:1] == ["ITEMS:"] and g["stage"] == "take":
             g["stage"] = "done"          # (no money in the pile: T went straight to the items)
             return None
-        if " ".join(bw[:4]) == "SELECT TYPE OF COIN" and g["stage"] in ("coin", "amount"):
+        if " ".join(bw[:4]) == "SELECT TYPE OF COIN" and g["stage"] in ("take", "coin", "amount"):
+            if g["stage"] == "take":
+                g["stage"] = "coin"      # (p82q1: a pile of coins only: T went straight to the coin list)
             rows, lit = [], None
             for r in range(2, 15):
                 m = re.search(r"\b(%s)\s+(\d+)" % "|".join(COIN_WORDS), st["rows"][r])
                 if m:
-                    if screens._rowcol(st["im"], r, 8 * 8, 30 * 8) == screens.WHITE:
+                    if screens._rowcol(st["im"], r, 1 * 8, 30 * 8) == screens.WHITE:   # (p82r1: the pile's list starts at column 2)
                         lit = len(rows)
                     rows.append((m.group(1), int(m.group(2))))
             want = [(i, w, n) for i, (w, n) in enumerate(rows) if w in ("GEMS", "JEWELRY") and w not in g["refused"]]
@@ -2324,7 +2326,14 @@ class Plan:
                 return "e", "pile gems: none left to take, EXIT (coins stay)"
             i, w, n = want[0]
             if lit is None:
-                raise_stop(p, "pile gems: no coin lit (%s)" % rows)
+                # (p82r1: no row lit on one poll: the light may blink; polled again a few times first)
+                g["nolit"] = g.get("nolit", 0) + 1
+                p.log("PILE GEMS rows %s colours %s" % (rows, [screens._rowcol(st["im"], r, 1 * 8, 30 * 8)
+                                                                for r in range(1, 6)]))
+                if g["nolit"] > 6:
+                    raise_stop(p, "pile gems: no coin lit (%s)" % rows)
+                return None
+            g["nolit"] = 0
             if i != lit:
                 return ("end" if i > lit else "home"), "pile gems: light %s" % w
             g.update(stage="amount", coin=w, count=n, amt=str(min(n, 999)), typed=None)
