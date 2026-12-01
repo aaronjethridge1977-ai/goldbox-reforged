@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 177: 651-657 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master, 5:6's TALK); Curse looks
+## Chat 177: 651-658 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master, 5:6's TALK and LEAVE); Curse looks
 
 - **651 (main path, input and game state):** check 370's keys (8:13, PRINCESS FATIMA: YES NO ATTACK HER), **NO**
   (never pressed): "SHE SMILES. 'SO I SHALL CUT MY OWN WAY OUT. GOOD HUNTING.' SHE LEAVES.", 10:57. **MATCH** (the
@@ -190,7 +190,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   KILL THEM), **TALK** twice (never pressed: "HIS IMMENSITY, TYRANTHRAXUS, HAS SEEN FIT ...", 0x4A6A bit 8 set, then
   "I HAVE NO MORE TIME TO TALK WITH YOU ...", the menu again each time), then 69's ACCEPT BLESSING path and its fight on
   QUICK: 981 draws identical (three original runs and ours); NO, EXIT, NO: 7:44. **MATCH** (the original twice). Break:
-  69's own keys caught (0x4A6A 60 / 52). The script's LEAVE here throws a fireball and starts the fight (a later look).
+  69's own keys caught (0x4A6A 60 / 52).
+- **658 (main path, game state):** the same menu, **LEAVE** (never pressed): "THE PRIEST SHOUTS, 'WHAT'S THIS? ... A
+  FIREBALL EXPLODES!", every member hit for 15 twice (two DAMAGE ops; DIRTEN left at 4), "THEY ATTACK YOU.", the
+  fight on QUICK: 1164 draws identical (three original runs and ours), all 10 figures' cells agree; NO, EXIT, NO: 7:45.
+  **MATCH** (the original twice). Break: 69's own keys caught (the clock and HP, 17 differences).
 - Two original runs of the same keys also differ at save bytes 0x3241-0x3245 and 0x32E6 (beside chat 176's 0x3246-0x32E5;
   not compared).
 - **Curse, seen in DOSBox (docs/curse-changes.md):** a recast replaces a timed copy even when shorter (PROTECTION FROM
