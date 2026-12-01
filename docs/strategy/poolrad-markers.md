@@ -332,9 +332,8 @@ the route's tier 6 numbers but are left on purpose (above): tier 6's treasure is
 10. 0x4A5A, 0x4A59 (6:28) and 0x4A7E (7:17) are read by one area only in ECL1-8 (grep of every block); M11's caveat
    stands: the first check-in confirms each flag in a save.
 
-**The Lead's answers (08:40, veto open):** (5) Princess Fatima and Genheeris are **not** taken into the party (Jeremy's
-no-hireling rule, 2026-11-29 09:52; each would take a share). (9) After Tyranthraxus, the Player goes back to City Hall
-for the final report and M13b's check-in counts it. (6) The floors are estimates: the first check-in of each marker
+**The Lead's answers (08:40, veto open):** (5) **Jeremy (08:53): Princess Fatima and Genheeris may be taken** ("That shouldn't matter in the long run"; their XP share is accepted). (9) After Tyranthraxus, the Player goes back to City Hall
+for the final report and M13b's check-in counts it (Jeremy 08:53: "Absolutely": the party may go on into Curse). (6) The floors are estimates: the first check-in of each marker
 adjusts them, as M11's. (2), (3), (7): confirmed or not at the first check-in in a save, and written here then.
 (1) The chart and the projection are corrected by the next guide run (Lead's queue).
 
