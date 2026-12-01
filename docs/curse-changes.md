@@ -773,7 +773,13 @@ Not yet checked in DOSBox unless it says so.
   computer's test differs). *BANDAGE* now shared with the computer's turns.
 - As Pool: the next figure (highest initiative, ties to a d100, then the later), DELAY, the DONE menu (GUARD with a
   melee or thrown weapon), the cheat keys, Space, the speed menu, a bump's attack.
-- *Worth a DOSBox look first:* a Bless-type start effect firing once or more a turn.
+- *Worth a DOSBox look first:* none left here (the start effect: seen below).
+- **Seen in DOSBox (main chat 177, the royal guards' fight `fs/s2`, MATHEW's effect node read and poked in memory,
+  `fx/eff.py`): the turn-start effects fire once a turn.** Of Curse's turn-start list (Silence, the cough, Charm,
+  engulfed 13, berserk) only engulfed shows a count: each call takes 1 off its strength and a call at 0 suffocates.
+  MATHEW's node made effect 13, strength 5: his turn's menu came up at **4**; VIEW and back four times (the menu
+  redrawn each time): still 4; next round's turn: **3**, then AIM and back: still 3. Pool fires its list at each menu
+  drawing too (its list has no counting effect). Ours for Curse: the trigger at the turn's start only.
 - **Seen in DOSBox twice (main chat 175, the royal guards' fight, lab `data/c175/fs/topatrol.sh`): an arrow key at the
   fight menu goes straight into MOVE and takes the step.** PHILIPPE's menu (MOVE VIEW AIM CAST QUICK DONE), Left: the
   figure one square west, the bar "MOVE/ATTACK, MOVE LEFT = 11" (12 before; frames `data/c175/mood/ca0.png`, `fs/kp_0.png`);
@@ -835,7 +841,7 @@ Not yet checked in DOSBox unless it says so.
 - As Pool: icon footprints, view coordinates and the 7x7 view clamp, the cursor, cell and creature lookups, the view
   bounds, the icon-visible test, scrolling, a creature's cell, size and slot, the arena's edges (50x25).
 - *Worth a DOSBox look first:* a foe acting out of sight (does the view stay?); a member knocked down (the flashing
-  icon); a 1x1 member walking through a Stinking Cloud (does the cloud cell under it go?).
+  icon) (both seen below); a 1x1 member walking through a Stinking Cloud (seen below, settled in main chat 174).
 - **Seen in DOSBox (main chat 172, the royal guards' fight, lab `data/c172/fs/`):** *the view stays on the party while
   foes act out of sight*: every view change saved through two rounds (`vlook.py`, 13 views): the guards walk in at the
   view's top edge and the view never moves to one still off it (guards moved, MOVE/ATTACK on the bottom line, the view
