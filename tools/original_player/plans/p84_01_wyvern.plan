@@ -1,0 +1,211 @@
+# Player 84, 1: M12c's kobold caves (8:13), trip 1: the wyvern and its nest, from p83's t83train (the inn).
+# The way in (8:27 6,15): LARGE lands at 8:13 10,15 (ECL8 block 27 0x9DAF) and writes 0x4AC7 = 255 (0x9DB5); SMALL
+# lands at 6,15 beside the pool (event 1, 6,13: a member falls in and loses items, 0x9AA0). From 10,15 every square west
+# or north lies past the slope (event 16, 13,9) or the wyvern's ledge (event 17, 14,8): from the east the slope asks
+# WILL YOU GO UP? (0xA998: YES dislodges rocks and the wyvern comes, 0xAA0F; NO puts the party back), from the west the
+# party tumbles down it (0xA952: the wyvern). So the wyvern can't be last from the LARGE cave: it is the first fight
+# there, fought fresh from the free rest on the east side (0xB428: no rest encounter while 0x4AC7 = 255 and 0x4A8E = 0;
+# no wandering kobolds either, 0xB388). Then the nest (14,6: 0x4A8E = 2, 0xAD4F) and home by the boat to rest (after
+# the wyvern every rest inside is interrupted until the throne room's first fight, 0xB435).
+# Every menu of ECL8 block 13 has a line below (the truce and its escort are not walked: 8,12 avoided).
+marker M12
+approved Lead 2026-12-01 17:02 (board: the outpost last in M12; the caves next)
+area 3:0
+rules ../../plans/playthrough.plan
+answer LARGE SMALL EXIT|LARGE
+answer WHAT CAVE WILL YOU ENTER|LARGE
+answer STEEP RUBBLED SLOPE|YES
+answer WE WILL PAY FOR A TRUCE|AGREE
+answer ESCORT YOU TO OUR TREASURE|FOLLOW
+answer THE KOBOLD DISLODGES IT AND PROCEEDS|YES
+answer AROUND THE CORNER IS OUR TREASURE|LET
+answer A DRUNKEN KOBOLD LIES HERE|SLIP
+answer DO YOU WISH AN ESCORT TO THE KING|NO
+answer SURRENDER OR DIE|FIGHT
+answer DEATH OR IMPRISONMENT|FIGHT
+answer BRASS BOTTLE JAMMED INTO A CRACK|PULL
+answer ARE YOU, PERCHANCE, VAMPIRES|NO
+answer SHE OFFERS TO JOIN YOUR BAND|YES
+answer IT CROAKS WEAKLY FOR WATER|GIVE
+answer AFTER IT IS DONE, IT LEAVES|LET
+answer TUNNEL IS TOO NARROW TO AVOID IT|DISARM
+answer WHO WILL DISARM THE TRAP|DURGIN
+answer HE LOOKS AT YOU PATIENTLY|PARLAY
+answer HE LOOKS AT YOU PATIENTLY|WAIT
+answer WHAT IS IT|type:SAVIOR
+answer DO YOU REALLY MEAN|YES
+answer WILL YOU CHAMPION ME|YES
+answer WHO WILL BE MY CHAMPION|GARRET
+answer THEY TURN TO DIVE BACK IN THE WATER|WAIT
+answer RUINED CASTLE|ENTER
+answer HIDDEN TUNNEL LEADING DOWN|NO
+answer PARTIALLY BLOCKED SET OF STAIRS|NO
+answer DEEP POOL OF WATER|NO
+answer BOAT DOCKED HERE|TAKE
+answer YOU SURPRISE A GROUP OF|WAIT
+answer DO YOU REALLY MEAN|YES
+answer THEY ARE WARY, BUT NOT HOSTILE|PARLAY
+answer WHO WILL TRY TO PICK THE LOCK|DURGIN
+answer BASH PICK EXIT|PICK
+answer BASH PICK KNOCK EXIT|PICK
+answer HOW WILL YOU OPEN THE LOCK|BREAK
+answer QUITE MAD|NO
+answer DO YOU INSIST HE COME|NO
+answer RECOVER FROM THE ALCHEMICAL POLLUTION|HIT
+answer HE TRIES TO ATTACK THE PARTY BUT YOU STOP HIM|ATTACK
+answer DRIDERS|FLEE
+answer WHAT DO YOU WANT TO DO|AVOID
+answer DO YOU SEEK HEALING|YES
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer YOU SPOT A GROUP OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+answerfrom OR ENTER THE GRAVEYARD|GRAVEYARD
+answerfrom OR ENTER THE GRAVEYARD|LEAVE
+answer HAUGHTY SLY NICE MEEK ABUSIVE|ABUSIVE
+answerfrom RUINED CASTLE|LEAVE
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+checkpoint t83train
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+spare FIREBALL
+noshare on
+search off
+norest
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+walk 12,20
+walk 15,20
+step E
+area 8:27
+cure
+walk 6,16
+answerfrom DO YOU WANT TO LEAVE|NO
+step N
+area 8:13
+checkpoint k84in
+# the free rest (0xB428) on the east side, then the wyvern fresh (event 17, 14,8)
+walk 14,10 avoid 99
+heal
+prepare
+checkpoint k84wyv healthy
+# p84a1: FAELAR walked up to the wyvern in round 1 and died of its sting (won, everyone else unhurt): key turns, the
+# casters at range (Magic Missile, the wands), the fighters close
+spare none
+walk 14,9 avoid 99
+keyturns on every
+step N
+keyturns off
+checkpoint k84won
+cure
+# the nest (event 26, 14,6)
+walk 14,6 avoid 3,9,16
+checkpoint k84nest
+walk 10,14 avoid 3,9,16,26
+# p84b1: out of the caves the party stands on 8:27 6,15, which asks for a cave again: EXIT (the old chain's way)
+answerfrom DO YOU WANT TO LEAVE|YES
+answerfrom LARGE SMALL EXIT|EXIT
+answerfrom WHAT CAVE WILL YOU ENTER|EXIT
+step S
+area 8:27
+cure
+walk 9,28
+step S
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint k84inn healthy
