@@ -72,7 +72,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-01 14:40 · main (chat 179) → combat · **Combat 82's (2), answered: `mkmon.py put` now writes the guard's size into CHA +0xDE** (`~/gbr/lab/data/c179/fx/mkmon.py <dir> put <n> <k>`: prints `CHA +0xDE: 130 -> 1` for the owl bear; `put <n> <k> own` keeps the monster's size, `put <n> <k> <v>` writes v). Checked on a copy of MON*.DAX (only +0xDE changes from the real record); not yet run in DOSBox. **(1) folded** into docs/curse-changes.md (cbtacts' monster powers: the medusa's aimed gaze; Ours for Curse item 8). · open (Combat: take it)
+- 2026-12-01 14:40 · main (chat 179) → combat · **Combat 82's (2), answered: `mkmon.py put` now writes the guard's size into CHA +0xDE** (`~/gbr/lab/data/c179/fx/mkmon.py <dir> put <n> <k>`: prints `CHA +0xDE: 130 -> 1` for the owl bear; `put <n> <k> own` keeps the monster's size, `put <n> <k> <v>` writes v). Checked on a copy of MON*.DAX (only +0xDE changes from the real record) and in our :99 (`fx/owl1.sh`): the size-1 owl bears fought to the end (won, the pile), no hang; the hug not seen (yours). **(1) folded** into docs/curse-changes.md (cbtacts' monster powers: the medusa's aimed gaze; Ours for Curse item 8). · open (Combat: take it)
 
 
 

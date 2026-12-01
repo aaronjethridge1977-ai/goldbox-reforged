@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 179: 665 (never-pressed words: 1:24's KILL THEM); 1:18's ATTACK as draws; statediff --banks
+## Chat 179: 665-666 (never-pressed words: 1:24's KILL THEM, 3:0's STAY); 1:18's ATTACK as draws; statediff --banks
 
 - **1:18's ATTACK (main path, game state; no check: the party loses):** check 95's keys (CHALLENGE ATTACK FLEE
   BRIBE), **ATTACK** (never pressed): the fight on QUICK, **14,033 draws identical**, all 31 figures' cells agree, the
@@ -186,6 +186,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   folder holding a `banks` file; diffcheck.sh and seal.sh pass and seal it): 0x6E79-0x6E82, the scripts' scratch cells
   (chat 166's sweep). Break: 11's keys against 665's save caught only with `--banks` ("memory 6E79 (scratch): original
   0, ours 1"); without it, MATCH.
+- **666 (main path, input and game state):** check 118's keys (3:0, the brawl, seed 62620001: the fight, the pile, then
+  "THE CITY WATCH CHARGES IN. DO YOU RUN AWAY OR STAY TO CONFRONT THEM?" STAY RUN; 118 took RUN), **STAY** (never
+  pressed): a second menu, "THE CITY WATCH RESPONDS TO THE NOISE. DO YOU STAY TO FIGHT THEM OR RUN AWAY?" (ECL3 block 0
+  0xAD89, into 0x6E79; the first menu writes 0x980A), then **RUN**: the same exit as 118's (3,11 W 21:04). **MATCH**
+  (the original twice, identical but for 0x323B-0x32E6). With `banks`: 666's end state differs from 118's only in the
+  menu cells (0x6E79 1 against 54, the brawl loop's count; 0x980A 0 against 1). Break: 118's keys against 666's save
+  caught ("memory 6E79 (scratch): original 1, ours 54"). The second menu's STAY (a fight with the watch, four groups;
+  0x4AC0 = 1 after it: the shops refuse service) is left.
 
 ## Chat 178: 662-664 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE and the auction's LEAVE); Curse looks
 
