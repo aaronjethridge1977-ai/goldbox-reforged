@@ -198,6 +198,10 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 - **646 (main path, input and game state):** check 434's start (2:20, the small man's locked door), Up, Up, BASH,
   then **LEAVE** at LEAVE TALK ATTACK (never pressed): 14,10 E 10:57. **MATCH** (the original twice). Break: 434's own
   keys caught (0x4A04 250 / 0).
+- **ATTACK at 434's LEAVE TALK ATTACK (2:20; main path, game state), compared draw by draw, no check:** check 434's
+  start, Up, Up, BASH, **ATTACK** (never pressed), the fight on QUICK: 11955 draws identical (one lost in the
+  original's trace, unchecked), figures 0-31's cells agree (42 figures: 32-41 unlogged without `TPOS=64`), the party
+  destroyed in both: **MATCH**.
 - **647 (main path, input and game state):** check 435's start (2:20, the rope guild's booth), Up, Up, **LEAVE** at
   LEAVE ATTACK SPEAK (never pressed): the script closes the booth (0x4A19 255), puts the party at 14,12 W and goes into
   the area's random roll: "ANGRY KOBOLDS" (tpseed 11111111), COMBAT on QUICK: 2179 draws identical, 18 figures, the
