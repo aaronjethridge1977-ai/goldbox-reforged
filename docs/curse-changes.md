@@ -733,12 +733,14 @@ Not yet checked in DOSBox unless it says so.
   first memorized slot to Cloudkill 91, his magic-user level to 12, every member's highest level +0xE5 to 12 and the
   guards' levels 4, 5, 6, 7, 5 with poison saves +0xDF 0, 0, 30, 30, 30; three casts, frames `ck/ck*.png`,
   `fs/kp_*.png`): **Cloudkill goes by the highest level as the rebuild.** "PHILIPPE CREATES A POISONOUS CLOUD"; in it:
-  level 4 (save 0) "IS KILLED" (skull); level 5 with save 30 and level 6 with save 30: "IS POISONED", "IS KILLED"; level
+  level 4 (save 0) and level 5 with save 30 killed (the skull, "IS KILLED"); level 6 with save 30: "IS POISONED", "IS
+  KILLED"; level
   5 with save 0 lived (saved) and level 7 with save 30 lived, both standing in the cloud for two more rounds; then, still
   in it, the level-5 one poked to 4 and the level-7 one to 6: both killed at their next turns (the cloud is checked
   each turn a figure stands in it). The party at level 12 stood in the first cloud untouched. Also seen: Cloudkill's
   range is 2 whatever the level (no TARGET on a guard 3+ away at magic-user 12; the rebuild's spell row: range 2, none a
-  level); its casting time puts the AIM later in the round when cast from a member's turn (twice). Ours for Curse: new.
+  level); after CAST the AIM came at once once and three times only later in the round, with other turns between (its casting
+  time 5: when it waits, not settled). Ours for Curse: new.
 - **Seen in DOSBox (main chat 178, Tilverton, lab `data/c178/fm/`: `mk.py` gives MATHEW's Silver Mirror an item code
   in the save's CHRDATB1.SWG +62 (+61 its effect), `run.sh` pokes his first effect node to Feeblemind 68 with
   Intelligence and Wisdom current at 7, as the cast leaves them, then VIEW, ITEMS, READY twice): **Feeblemind's 7
