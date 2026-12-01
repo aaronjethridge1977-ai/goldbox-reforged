@@ -1242,7 +1242,14 @@ def picks(m, M=None):
             all_ids.setdefault(ledger.spell_name(i), []).append(i)
         free = {slot: max(0, m["rec"][slot] - sum(1 for b in m["mem"] if (b & 0x7F) in ids)) for ids, slot, _ in PICKS}
         chosen = []
+        # Player 83 (p83b1-d1): a pick already held counts against the list (NESSA with SLEEP x2 left and two free
+        # slots queued SLEEP x2 more, not the MAGIC MISSILE x2 the list wanted; `surplus` then looped)
+        from collections import Counter
+        held = Counter(ledger.spell_name(b & 0x7F) for b in m["mem"])
         for name in over:
+            if held[name] > 0:
+                held[name] -= 1
+                continue
             for sid in all_ids.get(name, []):
                 slot = next((sl for ids, sl, _ in PICKS if sid in ids), None)
                 if slot and free.get(slot, 0) > 0 and m["rec"][0x33 + sid - 1]:
@@ -1773,7 +1780,8 @@ class Wander:
             p.note("wander", "0x%04X = %d (>= %d): the wander ends" % (u[0], p.g.mem.ecl(u[0])[0], u[1]))
             return True, None, ""
         sleeps = sum(1 for m in members(p.g.mem) if m["status"] == 0 for b in m["mem"] if b == self.SLEEP)
-        if not sleeps:
+        # Player 83: `nosleep`: a wander whose fights aren't Sleep's (the Zhentil outpost's patrols, 6:28) goes on without it
+        if not sleeps and not getattr(self, "nosleep", False):
             p.note("wander", "out of Sleep after %d fights: the trip ends (Jeremy 11:26)" % (p.fights - self.f0))
             return True, None, ""
         if self.leg is None:
@@ -3339,6 +3347,7 @@ def load(path):
             pl.goals.append(Wander(pa, pb, int(w[2]), pl.area, av))
             m = re.search(r"\buntil ([0-9A-Fa-f]{4})>=(\d+)", rest)
             pl.goals[-1].until = (int(m.group(1), 16), int(m.group(2))) if m else None
+            pl.goals[-1].nosleep = bool(re.search(r"\bnosleep\b", rest))
             for k in ("geo", "fightcheck", "norest", "bumps", "look", "tripend"):
                 setattr(pl.goals[-1], k, getattr(pl, k, None))
             pl.goals[-1].aliases = pl.aliases

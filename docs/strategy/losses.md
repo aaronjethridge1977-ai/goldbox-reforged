@@ -6,6 +6,37 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, the Zhentil outpost's dwarf and commandant (6:28, M12a), party B: 5 losses in a row, stopped for the Lead (Player 83)
+
+- **Jeremy's way** (`p83_01_outpost.plan`: RELAX, the dinner, the night's two fights, then walk 5,0 <-> 6,0 for the
+  patrols, 0x4A17 1-6, ECL6 block 28 0x99CE): **p83g1** (from `p83f3_z83rested`): the five patrols spent every Hold
+  Person and the cures; the dwarf's group (1 + 10 + 12 + 25, 0xA215) boxed the party in the corridor at 25-28,11-13
+  with FAELAR at 9: stopped by hand in round 3 (lost). **p83h1** (from `p83g1_z83night`, `spare FIREBALL,HOLD
+  PERSON,SLEEP` on the patrols): the dwarf's group won by key turns (NESSA's Fireball on 32,16, ALWYN's Hold Person on
+  the dwarf; 15 down in round 1), then the commandant's (Al-Hyam, the commandant, 24 + 20, 0xA28A) at once: ALWYN,
+  FAELAR, NESSA at 0 in round 1 (log 1658-1700).
+- **The guards' way** (`p83_01b_outpost.plan`, the script's other door to the same fights: WALK AROUND, ATTACK the four
+  guards at 4,0 (0x9F2B), SURRENDER OR DIE: ATTACK, two waves of 16 + 4, then 4,1 (0xA1BD); no patrols): the guards'
+  three fights cost little (party near full at `z83guards`). **p83i1**: FAELAR (AC 3 on his bow) swarmed on the west
+  edge (25,11) of the same corridor, 0 in round 7 of the dwarf's fight. **p83j1**: the same, round 7. **p83m1**
+  (`p83_01c`: FAELAR on Short Sword +2 and Shield +1, Prayer from the camp): the dwarf's group won (round 1: both
+  Fireballs, 30 down; ALWYN's and TOMAS's Hold Person on the dwarf and the west aides), FAELAR 7/30 at its end; the
+  commandant's group in round 1: FAELAR and NESSA 0, GARRET 18, DURGIN 8 (log 339-380).
+- **Not losses:** p83k1, p83l1 (NESSA's Haste for the camp at 4,0 spent in the waves by QUICK: the tool hands a member
+  idle nine turns to the computer, which cast it); p83a1-f2 the way in (bands at the wilderness rest on 6:25 3,31: e1
+  GARRET killed by a spotted band fought by default, f1 thri-kreen; then WAIT for a spotted or surprised band).
+- **Where it turns:** the two groups come back to back with no camp (0xA232-0xA2A6), each placed in contact on round 1
+  around a party standing in a corridor; casters hit before their turn lose CAST in the original (TOMAS i1 r2-r3, j1
+  r2, ALWYN m1 r7: "the order cast isn't on his menu": the round's orders fall to the rules), so the commandant's round
+  1 gets the clerics' Hold Person late or not at all, and the 46 reach FAELAR and NESSA first. The party (F7, F6/T6,
+  C6, C6, F6/MU5, MU6) has three Fireballs between both groups; Jeremy's own run used Sleep x2 and Hold Person on the
+  dwarf and Hold Person + two Fireballs on the commandant (poolrad.md 629).
+- **Grade at the door:** not run (no `grade.py` line this run). **Logs:** `.lab\stuck\zhentil_outpost\p83\` (g1, h1,
+  i1, j1, m1 logs and field reads; reload.txt). No film.
+- **Saves:** `p2start/p83g1_z83prep` (6:25 3,31, rested, the clerics' cures in memory, before the riders),
+  `p2start/p83k1_z83haste` (the same with NESSA's Haste and FAELAR's sword and shield), `p2start/p83l1_z83guards`
+  (inside, after the guards' fights: FAELAR and NESSA one Fireball each, ALWYN Hold Person x4, TOMAS x2).
+
 ## 2026-12-01, Sorcerer's Island (7:26's west bank and 7:23's pumping room), party B: 3 losses, the pyramid won on the 4th trip (Player 82)
 
 - **p82w1** (`p82_05_pyramid.plan` from `p2start/p82v1_c82inn`): stirges surprised the party at 7:26 5,18 and downed

@@ -1,0 +1,192 @@
+# Player 83, 1: M12a's outpost (6:28), from p82N1's t82train (the inn, trained). Jeremy's way (poolrad.md 629; the
+# marker): the riders on 6:25 3,31 -> 3,32 S: DIPLOMATIC ENVOYS YES (ECL6 block 25 0x9EE7); the escort's tour hands the
+# packet over (ECL6 block 28 0x9CCC: 0x4A59 = 1) and ends in the quarters (5,0, event 3); RELAX (0xA6A6) -> the dinner
+# (0xA81B: CITY, OLD, TROUBLE, DON'T TALK; MAGIC, MENTION POOL; POLITICS, DON'T KNOW: 0x4A1D counts three topics) ->
+# back in the quarters the night (0xA43F: SLEEP WITH A WATCH: 4 guards, then 5 + 6: the alarm, 0x4A17 = 1). Then stay
+# inside and walk (5,0 <-> 6,0): each step a patrol at 0x4A17 in 15 (0x99CE), 5k men + k+1 fighters (0x99E0-0x9A6D;
+# k = 2 only "GREAT CONFUSION"); at k = 7 (5k > 30, 0x99F8) the dwarf's group (1 + 10 + 12 + 25, 0xA215) and at once
+# the commandant's (Al-Hyam, the commandant, 24 + 20, 0xA28A): won, 0x4AB4 = 1 and 0x4A5A = 1 (0xA2FA). No rest in
+# 6:28 (0xB625: interrupted, a patrol). Fireball spared for the last two fights (key turns: Hold Person on the dwarf,
+# the commandant and Al-Hyam; Fireball). Out by the gate (7,0 N; the gate squares don't leave): 0x4AB4 = 253 (0x993C),
+# then a step on 6:25's 3,32 makes it 254 (ECL6 block 25 0x9E6A). Every 6:28 menu has a line below (the Lead's 12:28).
+marker M12
+approved Lead 2026-12-01 08:40 (board: M11 accepted with its 5 grade flags)
+area 3:0
+rules ../../plans/playthrough.plan
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+answer ARE YOU THE DIPLOMATIC ENVOYS FROM NEW PHLAN|YES
+answer TRESSPASSING ON PRIVATE LAND; LEAVE NOW|LEAVE
+answer BUCCANEERS RIDE OUT TO ESCORT YOU IN|LEAVE
+answer RESTRICTED TO YOUR QUARTERS|RETURN
+answer YOU'VE ANGERED THE GUARDS|GO
+answer 'SURRENDER OR DIE!'|ATTACK
+answer WALK AROUND OR WILL YOU JUST RELAX|RELAX
+answer WHAT WILL YOU TALK ABOUT|CITY
+answer NEW OR OLD PHLAN|OLD
+answer ANY TROUBLE WITH TYRANTHRAXUS|TROUBLE
+answer HOW STRONG ARE THEY|DON'T
+answer BISHOP BRACCIO|DON'T
+answer TROUBLE WITH THE CREATURES FROM OLD PHLAN|TALK
+answer NEXT TOPIC OF DISSCUSION|MAGIC*1
+answer NEXT TOPIC OF DISSCUSION|POLITICS
+answer UNIQUE MAGICAL ITEMS OR PLACES|MENTION
+answer ULRICH EBERHARD|DON'T
+answer HOW DO YOU SPEND THE NIGHT|SLEEP WITH A WATCH
+answer THE WALL IS CLIMBABLE|LEAVE
+answer SEE A LARGE CAVE|IGNORE
+# p83e1: two spotted bands (tigers, giant snakes) fought by default, GARRET killed: Jeremy's band rule lets a spotted one go
+answer YOU SPOT A GROUP OF|WAIT
+answer YOU SURPRISE A GROUP OF|WAIT
+answer STOP RESTING|NO
+answer YOU ARE FACE TO FACE WITH|FLEE
+answer DISAPPEARS INTO A CAVE|IGNORE
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+tripend off
+checkpoint t82train
+innheal
+prepare
+checkpoint z83out healthy
+spare FIREBALL
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+walk 11,20
+walk 2,20
+step W
+area 6:25
+cure
+walk 3,30
+walk 3,31
+# the wilderness rest (Jeremy 12:01) before the riders: 6:28 has no rest
+checkpoint z83ride
+# p83b1-d1: free slots took SLEEP where the picks asked MAGIC MISSILE (picks() didn't count held spells: fixed)
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+# p83a1: a `healthy` checkpoint saves, it doesn't rest (DURGIN rode in at 4/39): rest here (Jeremy 12:01)
+heal
+prepare
+checkpoint z83rested healthy
+# p83f3: the patrols left the clerics one Cure Light Wounds (Bless and Hold Person held the slots): ALWYN down at the
+# fourth: the clerics' first level all cures
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+prepare
+checkpoint z83prep healthy
+spare FIREBALL
+step S
+area 6:28
+norest
+advance none
+checkpoint z83in
+walk 6,0 avoid 99
+walk 5,0 avoid 99
+cure
+checkpoint z83night
+# the patrols (0x4A17 1..6): up to the 30 + 7; Fireball and Hold Person kept (p83g1: the patrols spent every Hold
+# Person and the dwarf's group boxed the party in with Fireball x3 left)
+spare FIREBALL,HOLD PERSON,SLEEP
+wander 6,0 5,0 99 avoid 4 nosleep until 4A17>=7
+cure
+checkpoint z83dwarf
+# the next patrol roll brings the dwarf's group, then the commandant's: every spell, key turns
+spare none
+keyturns on every
+wander 6,0 5,0 99 avoid 4 nosleep until 4A5A>=1
+keyturns off
+cure
+checkpoint z83won
+walk 7,0 avoid 4
+step N
+area 6:25
+walk 3,31
+walk 3,32
+walk 3,31
+# the wilderness rest after the outpost (Jeremy 12:01)
+heal
+prepare
+checkpoint z83done healthy

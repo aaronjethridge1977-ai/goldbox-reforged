@@ -1,0 +1,168 @@
+# Player 83, 2: M12a's base and fort (6:1), from the outpost's end (6:25 3,31, z83done). ECL6 block 1: the base's square
+# 6:25 12,31 (12,30 S): ENTER (ECL6 block 25 0x9DF6); the escort walks the party to the merchants' camp (8,10: event 2;
+# the only rest inside, 0xB623: 1% before the boy). The merchant at the pen (event 3, 7,9): PUNCH MERCHANT (0x9F20:
+# 6 guards, then the crowd lets it go); RELEASE ANIMALS at 11,6 (event 10, 0xB376: 0x4A04 = 255: the pen's guards gone,
+# 0x9A0F's table); the pen gate (7,6), the pen (7,7: its door PICK, then BASH); GET HIM (0xB51B: 0x4AA9 = 254, the party
+# back at 7,6). Then each step a wave may come (0x9A7A: 0x4A19 grows; 0x9AC5 by 0x4A1A): 20; 4 + 30; 4 + 40; then the
+# captain (0xA557): ATTACK, never SURRENDER (0xA6E5 ROB), the captain + 15 + 40: won, 0x4A8B = 255 (0xA7B7), and the
+# fort is ours (rest again). Never flee a wave (0xA811: 0x4AA9 = 128, 0x4A8B = 128: bungled). Out by the gate (8,0 N),
+# home by the boat (7:26 7,29).
+marker M12
+approved Lead 2026-12-01 08:40 (board: M11 accepted with its 5 grade flags)
+area 6:25
+rules ../../plans/playthrough.plan
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+answer BUCCANEERS RIDE OUT TO ESCORT YOU IN|ENTER
+answer PUNCH MERCHANT AGREE SAY NOTHING RESCUE BOY|PUNCH
+answer WHAT WILL YOU DO? PUNCH MERCHANT|PUNCH
+answer HOW WILL YOU RESCUE THE BOY|SNEAK
+answer TWO GUARDS GUARD THE DOOR|LEAVE
+answer YOU CANNOT GET BY THE GUARDS INTO THE SLAVE PEN|LEAVE
+answer THE ANIMALS ARE RESTLESS|RELEASE
+answer STANDING NEAR YOU IS THE YOUNG BOY|GET
+answer DO YOU HAVE A PASS TO SEE THE CAPTAIN|LEAVE
+answer GET OTTA' HERE YA SCUM|LEAVE
+answer 'WHAT DO YOU WANT?'|LEAVE
+answer IT WILL COST YOU ALOT|ATTACK
+answer WANT TO BUY A PASS TO SEE THE CAPTAIN|LEAVE
+answer INSIDE ARE FOUR BUCCANEERS|LEAVE
+answer BARRACKS FILED WITH TWENTY BUCCANEERS|LEAVE
+answer YOU MAY RANSOM YOURSELVES OR DIE|ATTACK
+answer WHO WILL TRY TO PICK THE LOCK|DURGIN
+answer BASH PICK KNOCK EXIT|PICK
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer WILL YOU FORCE IT OPEN|YES
+answer ARE YOU THE DIPLOMATIC ENVOYS FROM NEW PHLAN|NO
+answer TRESSPASSING ON PRIVATE LAND; LEAVE NOW|LEAVE
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer SEE A LARGE CAVE|IGNORE
+answer YOU SPOT A GROUP OF|WAIT
+answer YOU SURPRISE A GROUP OF|WAIT
+answer STOP RESTING|NO
+answer YOU ARE FACE TO FACE WITH|FLEE
+answer DISAPPEARS INTO A CAVE|IGNORE
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BREAK IN|NO
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+checkpoint z83done
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+# p83f3: the outpost's patrols left one Cure Light Wounds in hand (Bless held the slots): the clerics' first level all cures
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+# the wilderness rest (Jeremy 12:01) after the outpost
+heal
+prepare
+checkpoint b83out healthy
+spare FIREBALL
+walk 13,30
+walk 12,30
+step S
+area 6:1
+norest
+checkpoint b83in
+walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
+heal
+prepare
+checkpoint b83camp healthy
+walk 7,9 avoid 1,4,5,6,7,8,9,10,11,12
+cure
+walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
+heal
+prepare
+checkpoint b83punch healthy
+walk 11,9 avoid 1,3,4,5,6,7,8,10,11,12
+walk 11,6 avoid 1,3,4,5,6,7,8,11,12
+walk 7,5 avoid 1,2,3,4,5,6,7,8,9,10,11,12
+walk 7,6 avoid 1,2,3,4,5,6,7,8,9,10,12
+step S
+checkpoint b83boy
+# the waves: 20; 4 + 30; 4 + 40 (Fireball kept), then the captain's (every spell, key turns)
+wander 7,5 7,4 99 avoid 1,2,3,4,5,6,7,8,9,10,11,12 nosleep until 4A1A>=3
+cure
+checkpoint b83capt
+spare none
+keyturns on every
+wander 7,5 7,4 99 avoid 1,2,3,4,5,6,7,8,9,10,11,12 nosleep until 4A8B>=255
+keyturns off
+cure
+checkpoint b83won
+walk 8,10 avoid 1,3,4,5,6,7,8,9,10,11,12
+heal
+walk 8,0 avoid 3,4,5,6,7,8,9,10,11,12
+step N
+area 6:25
+walk 15,20
+step E
+area 7:26
+walk 7,20
+walk 7,28
+step S
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint b83inn healthy
