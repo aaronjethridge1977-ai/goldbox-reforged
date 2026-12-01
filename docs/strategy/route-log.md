@@ -6,6 +6,37 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-12-01 08:25 · M11: Valhingen Graveyard (4:10) · **FAIL (every pile and City Hall PASS; the grade 5 flags)** (Player 81)
+
+Save `p2start/p81n1_m11grade` (3:0 4,12, the inn, healed and memorized); `marker.py M11
+--front=ALWYN,DURGIN,GARRET,TOMAS --record` (lab `p81/m11_checkin.txt`). **Done this run:** the town step (DURGIN's
+Plate Mail +2 readied, the plain plate and TOMAS's plain Shield left in town; the knight's Long Sword +2 to GARRET, the
+only lawful-good fighter: it hurt FAELAR 15 HP and wouldn't ready, p81a1; DURGIN's rings to NESSA and FAELAR, then the
++1 to TOMAS: rings don't add over magic armour); **the coffin SANCTIFYed** (p81d1, 0x4A43 = 251); **the lair won**
+(p81f1, 2nd try: two casters' missiles and the line's blows, the vampire down in round 2, no drain; 0x4A41 = 250);
+**the trove** (p81h1, 0x4A4A = 255; its 9,000 gp and 12 gems left: the tool's `noshare` leaves MONEY); DURGIN T6,
+FAELAR MU5 (Fireball); **the vampire destroyed at his coffin** (p81k2, 2nd try, round 1: missiles; 0x4A41 = 255);
+**City Hall's special prize** (p81l1, log 22.7). **Grade flags:** GARRET AC 3 in the front (Long Sword +2 readied, no
+shield; the trove's Shield +1 trade to him moved nothing, p81o1), NESSA's base THAC0 19, three magic-user scrolls to
+SCRIBE (Blink x2; Slow and Hold Person: FAELAR needs READ MAGIC memorized, every first-level slot holds a Magic
+Missile). Losses on the way: p81e1 (the lair), p81k1 (the coffin): GARRET drained both times, reloaded. Minutes: ~60 of
+play (07:20-08:25).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DURGIN | dwarf fighter/thief | F5/T6 | 28896 | 38/38 | -1 | 15 | 14 13 18 13 15 15 | Broad Sword +1, Shield +1, Plate Mail +2 | Broad Sword +1, Shield +1, Ring of Feather Falling +3, Plate Mail +2 | - |
+| ALWYN | human cleric | C6 | 67755 | 41/41 | -1 | 15 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Shield +1, Hammer +3 | Cloak of Displacement +2, Shield +1, Hammer +3 | BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER, PRAYER |
+| GARRET | human fighter | F6 | 62103 | 64/64 | 3 | 10 | 18/00 15 16 12 16 14 | Banded Mail +1, Ring, Long Sword +2 | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Two-Handed Sword +1 +3 vs Undead, Ring of Fire Resistance +3, Long Sword +2 | - |
+| TOMAS | human cleric | C6 | 69999 | 34/34 | -1 | 13 | 18/00 13 16 14 15 15 | Plate Mail, Mace +2, Shield +2, Gauntlets of Ogre Power +2, Ring Of Protection +1 | Mace +2, Shield +2, Gauntlets of Ogre Power +2, Sling Of Seeking +2, Shield +1, Ring Of Protection +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER |
+| FAELAR | elf fighter/magic-user | F5/MU5 | 30775 | 26/26 | 1 | 12 | 18/27 15 13 13 15 17 | Plate Mail, Short Sword +2, 8 Arrows, Shield +1 | Short Bow +1, Short Sword +2, Shield +1 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL |
+| NESSA | human magic-user | MU6 | 69370 | 29/29 | 2 | 18 | 15 16 18 14 16 13 | Quarter Staff +1, Bracers AC 4 +6, Ring +2 | Bracers AC 6 +4, Quarter Staff +1, Bracers AC 4 +6, Ring +2 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL |
+
+Coins: copper 0, silver 0, electrum 0, gold 38, platinum 7421; gems 58, jewellery 59.
+
+Coins: gold 38, platinum 7,421; gems 58, jewellery 59 (City Hall's prize). Movement (`grade.py`): DURGIN 9, ALWYN 6,
+GARRET 12, TOMAS 6, FAELAR 6, NESSA 9. PARTY STRENGTH 58. DURGIN carries the trove's unidentified Wand (33 charges,
+20,000 gp): identify it at the next shop.
+
 ## 2026-11-30 20:45 · M11: Valhingen Graveyard (4:10) · **FAIL (in progress: the knight's tomb taken; the vampire and City Hall next)** (Player 80)
 
 Save `p2start/p80l1_n10home` (3:0 the inn, 4,12, healed and memorized); `marker.py M11 --front=GARRET,DURGIN,ALWYN,TOMAS

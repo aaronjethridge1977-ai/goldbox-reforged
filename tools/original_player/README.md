@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 81 (2026-12-01): M11 done (the coffin, the lair, the trove, the vampire's end, City Hall's prize); the knight's sword; DURGIN T6, FAELAR MU5
+
+Lab `p81/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `mktrip.py`: REREADY for FAELAR's Short Sword +2 and Shield +1,
+the magic-users' Magic Missile picks, the way home crossing 9). Every graveyard run as Player 80's (drain settings,
+`OP_NOQUICK`, key turns every round at the vampire).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| town | `p81_01_town` | p81a1 | DURGIN's Plate Mail +2 (+ rings), plain plate and Shield left, 223 pp moved; FAELAR's Long Sword +2: 15 HP and refused |
+| trip 11 | `p81_02_g11`, `p81_03_sanct` | p81b1-b3 (no `m1gear` line), c1-c6, d1 | the inn's fixes; the stirges spent a Fireball: home from 12,3; c2-c6 no route home (9 avoided); d1 **the coffin sanctified** |
+| trip 12 | `p81_04_g12` | p81e1 | the lair: GARRET drained (no missiles left after the kobolds) |
+| trip 13 | `p81_05_g13` | p81f1, h1 | **the lair won**; f2-f3 no route to 14,0 (15,0 avoided); g1-g6 seed not hex; h1 **the trove** |
+| town | `p81_06_train` | p81i1-i3, j1 | **DURGIN T6, FAELAR MU5 (Fireball)**; i1-i3 a second thieves' hall visit with no answer |
+| trip 14 | `p81_07_g14` | p81k1, k2 | k1 GARRET drained; **k2 the vampire destroyed** (0x4A41 = 255) |
+| City Hall, grade | `p81_08_hall`, `p81_09_grade`, `p81_10_ac` | p81l1, m1-m2, n1, o1 | **the special prize**; m: no READ MAGIC slot; n1 NESSA's staff, GARRET's Long Sword; o1 the Shield +1 trade moved nothing |
+
+**The measure (Player 81, 07:16-08:30):** about 25 runs (most town or stops); losses: e1 (the lair), k1 (the coffin),
+both drains reloaded; no death. **Resume:** `p2start/p81n1_m11grade` (the inn; M11 checked in, FAIL on the grade).
+
+- **Plan lines:** `spare MAGIC MISSILE,FIREBALL,STINKING CLOUD` from the inn and `spare none` after the checkpoint
+  before the planned fight; `homeif <cp> spells=FIREBALL,MAGIC_MISSILE`; a plan resumed `--after=<cp>` needs that
+  checkpoint line in it (p81b1); `orig.py stop` doesn't end a run waiting on key-turn orders: kill its `player.py` by
+  pid and the loop reloads from the last checkpoint.
+- **Learnt:** the knight's Long Sword +2 hurts and refuses a wielder who isn't lawful good (FAELAR CG, 23 -> 8 HP);
+  DURGIN's two Rings of Protection gave nothing over the Plate Mail +2 (AC -1 with or without: plain plate with the
+  Ring +1 was AC 0); the coffin's SANCTIFY must come before the lair's fight (with 0x4A41 = 250 the coffin fights at
+  once); 14,0 and the way out cross 15,0 (event 27, quiet once 0x4A15 = 1); the 3:11 walk to 10,0 passes the thieves'
+  hall twice. **Tool gaps (my lane, open):** `gear.py` doesn't know the alignment-bound sword (it still proposes it for
+  FAELAR); `noshare` leaves the treasure's gems with the coins.
+
 ## Player 80 (2026-11-30): the spectres beaten, the knight's tomb taken; Invisibility 10' Radius in camp; party order
 
 Lab `p80/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `try.sh`: one spectre try from `p80h1_s10`). Every run as

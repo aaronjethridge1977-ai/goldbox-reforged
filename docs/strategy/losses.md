@@ -6,6 +6,22 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, Valhingen Graveyard's vampire: the lair (14,0) 1 lost, won on the 2nd; the coffin (12,4) 1 lost, won on the 2nd (Player 81)
+
+- **The lair** (event 28: the vampire, 43 HP, and three wolves; the party starts ALWYN 27,12 beside him at 26,12):
+  **p81e1** (`p81_04_g12.plan` from `p2start/p81d1_g11home`; the approach's kobolds at 7:26 11,27 took every Magic
+  Missile under the rules; key turns: TOMAS Prayer, FAELAR's cloud on the wolves, GARRET walked to 27,11 to strike:
+  the vampire drained him 64 -> 44 max in that round, field f02_r05; stopped by hand, a reload). **p81f1 won**
+  (`p81_05_g13.plan`: `spare` kept the missiles, Fireballs and clouds out of the walk's bands; the 15,1 checkpoint
+  with them memorized; Bless and Prayer in camp; round 1 NESSA's and FAELAR's Magic Missiles and ALWYN's blows,
+  TOMAS on 27,11: 43 -> 18; round 2 the same: down, "TURNS INTO A VAPOR CLOUD"; no drain).
+- **The coffin** (event 25, sanctified: the weakened vampire, 15 HP, alone): **p81k1** (`p81_07_g14.plan` from the
+  12,3 checkpoint x14; he struck first and drained GARRET 64 -> 44 before our first menu, field f01_r01; a reload).
+  **p81k2 won** in round 1 (NESSA's and FAELAR's missiles, the line's blows): 0x4A41 = 255, no HP lost.
+- **What it shows:** two casters' Magic Missiles (MU6 three, MU5 three) put the vampire down in one or two rounds;
+  a band on the walk must not have them (`spare`), and the checkpoint before his square makes a drain one short
+  reload. The fighter who steps beside him for a blow is the one he drains: let the missiles do it.
+
 ## 2026-11-30, Valhingen Graveyard's spectres on the Lead's 19:11 answer (two Fireballs, ALWYN in front, TURN first): 4 lost, won on the 5th (Player 80); and the gateway's ghoul packs: 2 lost
 
 - **The gateway's rest (4:10 0,4, `restbands 23 1`, p80_01; to cast Invisibility 10' Radius off in a band's round 1):**
