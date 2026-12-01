@@ -472,6 +472,7 @@ class Tactics:
         # 0x9A74: DURGIN's blows went to HASSAD, "the weakest", and the game asked ATTACK ALLY twice): a figure the game
         # called an ally, and every figure of its name, is no foe for the rest of the fight
         self.allies, self.ally_names = set(), set()
+        self.fell = set()        # Player 82: the members who fell to 0 HP in this fight (the walk's down rule)
         self.use_off = set()     # Player 37: members whose readied scrolls have none of their spells left (this fight)
         self.holding = set()     # Player 38: members standing on a fallen focus figure's square (OP_HOLDDOWN)
         self.clouds = set()      # Player 42: the cells of this fight's Stinking Clouds (no member walks in)
@@ -939,6 +940,9 @@ class Tactics:
                 self.log("TACTICS foe levels (+0x73): %s" % lline)
             # Player 50: each member's HP and square when they change (who a breath caught: the original's text isn't logged)
             pline = ", ".join("%s %d @%d,%d" % (f["name"], f["hp"], f["x"], f["y"]) for f in party)
+            # Player 82 (p82w1: NESSA fell to 0 under the stirges, a CONTINUE BATTLE cure stood her at 6, and the walk's
+            # down rule, which looks after the fight, never saw her): who fell to 0 in this fight
+            self.fell = getattr(self, "fell", set()) | {f["name"] for f in party if f["hp"] <= 0}
             if pline != getattr(self, "party_logged", None):
                 self.party_logged = pline
                 self.log("TACTICS party HP: %s" % pline)
