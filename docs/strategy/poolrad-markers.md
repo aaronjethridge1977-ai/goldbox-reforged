@@ -166,7 +166,7 @@ in only with it: ECL6 block 25 0x9E4C). **The clerk lists at most three commissi
 
 ### M12: Tier 5, the wilderness sweep (one trip, four markers)
 
-**Order (the Lead 10:13, from Player 82's 08:46 read of ECL3 block 8 0xA845):** the clerk offers Bivant only once two of the river, lizard men, kobolds and nomads are reported, and the Zhentil message once three: so **M12b, M12c, City Hall, M12a, City Hall again**. In 8:16 the hidden find comes first (slaves still chained: the L-shaped building's 3 giant lizards open the way), then the pyramid, then the castle's duel, then the caves.
+**Order (the Lead 10:13, from Player 82's 08:46 read of ECL3 block 8 0xA845):** the clerk offers Bivant only once two of the river, lizard men, kobolds and nomads are reported, and the Zhentil message once three: so **M12b, M12c, City Hall, M12a, City Hall again**. In 8:16 the hidden find comes first (slaves still chained: the L-shaped building's 3 giant lizards open the way), then the pyramid, then the castle's duel, then the caves. **Jeremy (10:55): "The order can be adjusted as needed"**: the Player may reorder M12-M13's stops where the scripts or the fights call for it, saying why in the check-in, without asking first.
 
 The route's one sweep from the WEST boat, City Hall once at the end. Split by the sweep's thirds so the Player checks in
 inside the wilderness; **M12a-c have no floor** (City Hall pays about half the tier's XP at M12d), as M0.
