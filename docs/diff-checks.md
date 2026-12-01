@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 178: 662, 663 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE); Curse looks
+## Chat 178: 662-664 (never-pressed words: 4:21 Sokal Keep's Ferran, RUN AWAY?; 1:18's FLEE and the auction's LEAVE); Curse looks
 
 - **662 (main path, input and game state):** check 426's keys (4:21, Sokal Keep: the undead patrol's SHESTNI, the chapel,
   Ferran Martinez at 8,10 S: PARLAY, LUX, TELL THE TRUTH? LIE? RUN AWAY?), **RUN AWAY?** (never pressed): no text, the
@@ -183,6 +183,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   **FLEE** (never pressed): "THE PARTY RUNS AND ESCAPES.", Enter, "YOUR COVER IS BLOWN.", 6,2 S 10:57. **MATCH** (the
   original twice, identical but for 0x3245-0x32E6). Break: 663's keys against 95's own save (the fight's end) caught
   (17 differences, 0x4A35 among them); BRIBE's keys failed only for "no save".
+- **664 (main path, input):** check 421's keys (1:18, the auction: DO YOU WISH TO: STAND AND LISTEN / MOVE IN CLOSER /
+  LISTEN TO COMMENTS / LEAVE; 421, 425, 420 took the first three), **LEAVE** (End x3; never pressed): "AS YOU MOVE AWAY
+  THE MONSTERS GLANCE YOUR WAY, GRUMBLE, AND TURN AWAY.", "THE AUCTION ENDS. YOU DON'T SEE WHO BOUGHT THE ITEM.", "THE
+  AUCTION OVER, THE MONSTERS GRUMBLE AND TURN AWAY.'", 7,8 N 10:57. **MATCH** (the original twice). The end state equals
+  421's own (664's keys against 421's save MATCH: the script keeps nothing of the choice), so 664 guards the pick and its
+  pages: LISTEN TO COMMENTS' keys against 664's save fail ("no save": more pages).
+- Tally (`data/c168/insw/tally.txt`): 651-664 marked; 452/454's REFUSE and KILL IT marked as chat 175's draw compares
+  (no check); 299 words left with "!!".
 - **Curse, seen in DOSBox (docs/curse-changes.md):** a fallen foe's unpriced items all go to the pile (10, then 9: no
   roll, no cap of 8); Feeblemind's 7 becomes 3 when an item that works Intelligence out again is readied or unreadied
   (codes 0x88, 0x8D; 0x8C keeps 7 while readied); Cloudkill by the highest level (4 dies with no save, 5 and 6 save, 7+
