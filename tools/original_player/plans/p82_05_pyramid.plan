@@ -1,0 +1,226 @@
+# Player 82, 5: M12b's second trip, Sorcerer's Island (7:22, 7:23), from p82's s82done (the inn). The old chain's way
+# (p24_c34d_19, 20a, p25_c34d_20b: the rowboat 7:26 6,14, ENTER, 7:22 15,7 W into 7:23; the rooms; the rocks' flashes
+# 15,12 -> 11,3, 12,3 -> 0,4, 0,2 -> 0,0; NOKNOK; the fountain; Yarash at 4,1; the teleporter 6,0 on BLUE to 7:22 15,8;
+# out by 15,0 N) with the marker's additions: SEARCH on in 7:23 (off in 7:22); the storerooms (events 19 at 4-5,9-11,
+# 21 at 13-15,13-15, 20 at 7-9,0-2: ECL7 block 23 0xA344, each its own bit 8/16/32 of 0x4A52, SEARCH needed:
+# 0xA382); the pumping room's slaves (event 24, 5,4: PARLAY NICE frees them, 0xAA12); the fountain DESTROY THE
+# EQUIPMENT, then MOVE QUICKLY AWAY at the first whine (0xA7D4: safe below 3); Yarash (Hold Person, Magic Missile,
+# blows on him; Stinking Cloud and Fireball on the mutants). No rests on the island (7:22 and 7:23 rests are
+# interrupted 10%: 0x6DD3 = 10): cures only; the spells kept for Yarash (`spare` until his checkpoint).
+marker M12
+approved Lead 2026-12-01 08:40 (board: M11 accepted with its 5 grade flags)
+area 3:0
+rules ../../plans/playthrough.plan
+answer DESTROY THE EQUIPMENT|DESTROY*1
+answer DESTROY THE EQUIPMENT|MOVE
+answer THEY RECOIL IN FEAR|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|NICE
+answer YOU SURPRISE A GROUP OF|WAIT
+answer YOU QUICKLY TRANSLATE THEM|type:NOKNOK
+answer DO YOU REALLY MEAN|YES
+answer GO BACK MOVE ON THROW A ROCK|THROW
+answer IT DISAPPEARS WITH A FLASH|MOVE
+answer DO YOU WISH TO CHANGE THE SETTING|NO
+answer WILL YOU TAKE IT TO THE PYRAMID|YES
+answer SECRET DOOR THAT LEADS INTO THE PYRAMID|ENTER
+answer THEY ARE WARY, BUT NOT HOSTILE|PARLAY
+answer WHO WILL TRY TO PICK THE LOCK|DURGIN
+answer BASH PICK EXIT|PICK
+answer BASH PICK KNOCK EXIT|PICK
+answer HOW WILL YOU OPEN THE LOCK|BREAK
+answer QUITE MAD|NO
+answer DO YOU INSIST HE COME|NO
+answer DO YOU WANT TO LEAVE|NO
+answer RECOVER FROM THE ALCHEMICAL POLLUTION|HIT
+answer HE TRIES TO ATTACK THE PARTY BUT YOU STOP HIM|ATTACK
+answer DRIDERS|FLEE
+answer WHAT DO YOU WANT TO DO|AVOID
+default treasure take
+templecure CURE DISEASE
+answer DO YOU SEEK HEALING|YES
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer WILL YOU ENTER|LEAVE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer YOU SPOT A GROUP OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+answerfrom OR ENTER THE GRAVEYARD|GRAVEYARD
+answerfrom OR ENTER THE GRAVEYARD|LEAVE
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+picks NESSA MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+tripend off
+checkpoint s82done
+spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
+noshare on
+norest
+tripend y82home
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+# the poisoned river (0x4AA2 unset) bars 6,21-11,26: round its west side (p24)
+walk 5,26
+walk 5,18
+walk 4,18
+walk 4,17
+walk 3,17
+walk 3,14
+walk 5,14
+cure
+homeif y82home spells=FIREBALL
+checkpoint y82boat
+step E
+area 7:22
+cure
+walk 15,7 through 1,18
+step W
+area 7:23
+search on
+cure
+checkpoint y82in
+walk 3,12
+walk 3,11
+walk 2,11
+walk 2,10
+walk 1,10
+walk 0,10
+walk 3,13 through 1,2,3,4,5,18
+cure
+# the first storeroom (event 19: 4-5,9-11; 4,9 is a flash, 15)
+walk 5,10 avoid 15
+cure
+walk 9,12 avoid 9,10,11,12,13,14,15,16,17,20,21,22,23,24,25,26,27
+walk 9,13
+cure
+# the third storeroom (event 21: 13-15,13-15; 14,13 is a flash)
+walk 13,14 avoid 12,15
+cure
+walk 14,12 avoid 9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,27
+step E
+walk 13,3
+step W
+walk 0,3
+step N
+cure
+# the pumping room's slaves (event 24, 5,4)
+walk 5,4 avoid 11,12,13,14,15,16,20,22,23,25,26,27
+cure
+walk 1,1 avoid 11,12,13,14,15,16,20,23,25,26,27
+walk 2,1 through 22
+cure
+homeif y82home spells=FIREBALL
+checkpoint y82door
+spare none
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+keyturns on every
+focus YARASH
+walk 4,1 through 22,23
+keyturns off
+focus none
+cure
+checkpoint y82yarash
+spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
+# the second storeroom (event 20: 7-9,0-2; 7,0 is a flash); then the teleporter (6,0) on BLUE to 7:22 15,8
+walk 8,1 avoid 15,16,26,27
+cure
+walk 5,0 through 25,26
+step E
+area 7:22
+search off
+cure
+walk 15,0 through 1,18
+step N
+area 7:26
+checkpoint y82home
+walk 12,27
+step E
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint y82inn healthy

@@ -1,0 +1,166 @@
+# Player 82, 3: M12b's first trip, the nomads (7:17), from p82b1's t82ac (the inn). The friendly way only (the
+# marker; Jeremy): the trip wire ADVANCE, PARLAY, JOIN the feast, the lodging, the games, STAY AND FIGHT, the three
+# kobold waves (one a rest: campday, as the old chain's p20_c34d_11 (p20a4); Fireball from both magic-users in round 1
+# of each), DESTROY THE KOBOLDS, the shaman's reward; never ATTACK THE GUARD. Then out onto 7:26 and home by the boat.
+# The coins (3,000, 5,000) left (`noshare`: the party at its movement lines); the items taken.
+marker M12
+approved Lead 2026-12-01 08:40 (board: M11 accepted with its 5 grade flags)
+area 3:0
+rules ../../plans/playthrough.plan
+answer FOLLOW THE GUARD|FOLLOW
+answer WHAT IS YOUR DECISION|STAY
+answer FINISH THIS TOGETHER|DESTROY
+answer LARGE NOMAD CAMP|ENTER
+answer THE NOMADS WAIT FOR YOU|PARLAY
+answer WILL YOU JOIN US|YES
+# p82c1: the band the party surprises ("YOU SURPRISE A GROUP OF DRIDERS") had no answer and was fought: let go (Jeremy's band rule)
+answer YOU SURPRISE A GROUP OF|WAIT
+default treasure take
+templecure CURE DISEASE
+answer DO YOU SEEK HEALING|YES
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer WILL YOU ENTER|LEAVE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer YOU SPOT A GROUP OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+answerfrom OR ENTER THE GRAVEYARD|GRAVEYARD
+answerfrom OR ENTER THE GRAVEYARD|LEAVE
+tactics on
+fightcheck on
+advance GARRET,DURGIN
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+tripend off
+checkpoint t82ac
+coins DURGIN PLATINUM 70|GARRET
+innheal
+prepare
+checkpoint n82out healthy
+spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
+noshare on
+tripend n82home
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+walk 12,12
+# p82c1: a `healthy` checkpoint here rested in the wilderness (bands come): cures in hand only, home if still hurt
+cure
+homeif n82home spells=FIREBALL
+checkpoint n82camp
+spare none
+step N
+area 7:17
+walk 9,11 avoid 99
+cure
+walk 9,12 avoid 99
+walk 0,0 avoid 99
+# Jeremy (the marker): Fireball from both magic-users in round 1 of each wave: `focus` puts Fireball before the horde order's Sleep
+focus KOBOLD
+campday 4
+focus none
+area 7:26
+checkpoint n82done
+step N
+area 7:17
+walk 0,14 avoid 99
+step W
+area 7:26
+checkpoint n82home
+spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
+walk 12,27
+step E
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint n82inn healthy

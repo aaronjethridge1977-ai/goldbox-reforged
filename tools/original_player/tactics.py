@@ -468,6 +468,10 @@ class Tactics:
         self.fx_logged = False
         self.fidle = {}          # Player 36: walks to the focus figure this fight, per member
         self.use = None          # Player 37: a scroll USE under way: {member, spell, tried rows}
+        # Player 82 (p82f1: 7:17's last scene, Hassad and his guards LOAD_CHARed onto the party's side, ECL7 block 17
+        # 0x9A74: DURGIN's blows went to HASSAD, "the weakest", and the game asked ATTACK ALLY twice): a figure the game
+        # called an ally, and every figure of its name, is no foe for the rest of the fight
+        self.allies, self.ally_names = set(), set()
         self.use_off = set()     # Player 37: members whose readied scrolls have none of their spells left (this fight)
         self.holding = set()     # Player 38: members standing on a fallen focus figure's square (OP_HOLDDOWN)
         self.clouds = set()      # Player 42: the cells of this fight's Stinking Clouds (no member walks in)
@@ -519,7 +523,8 @@ class Tactics:
         names = [m[0] for m in p.g.party()]
         self.party_n = len(names)
         party = [f for f in figs if f["n"] <= self.party_n]
-        foes = [f for f in figs if f["n"] > self.party_n and _up(f)]
+        al, aln = getattr(self, "allies", set()), getattr(self, "ally_names", set())
+        foes = [f for f in figs if f["n"] > self.party_n and _up(f) and f["n"] not in al and f["name"] not in aln]
         return figs, party, foes
 
     # -- the menu: choose the member's order ----------------------------------------------------------------
@@ -857,6 +862,16 @@ class Tactics:
             # put a member there): the second in a turn ends the attack's aim (the member guards)
             self.ally_no = getattr(self, "ally_no", 0) + 1
             self.log("TACTICS ATTACK ALLY? NO (%d this turn)" % self.ally_no)
+            sc = self.scan or {}
+            if sc.get("cand"):
+                f = sc["cand"][0][1]
+                if not hasattr(self, "allies"):
+                    self.allies, self.ally_names = set(), set()
+                self.allies.add(f["n"])
+                self.ally_names.add(f["name"])
+                self.log("TACTICS figure %d %s is an ally: no foe this fight" % (f["n"], f["name"]))
+                sc["cand"] = [c for c in sc["cand"] if c[1]["n"] not in self.allies and c[1]["name"] not in self.ally_names]
+                self.ally_no = 0      # (the aim goes on to the next foe, not EXIT)
             return "n", "tactics: ATTACK ALLY: NO"
         if getattr(self, "mt", None) and ("MOVE LEFT" in b or "MOVE/ATTACK" in b):
             return self._move_test(st, p)
