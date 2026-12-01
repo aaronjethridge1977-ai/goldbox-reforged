@@ -6,6 +6,19 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, Sorcerer's Island (7:26's west bank and 7:23's pumping room), party B: 3 losses, the pyramid won on the 4th trip (Player 82)
+
+- **p82w1** (`p82_05_pyramid.plan` from `p2start/p82v1_c82inn`): stirges surprised the party at 7:26 5,18 and downed
+  NESSA (0, cured to 6/29 in the fight); the trip went on into the pyramid because the walk's down rule looked only
+  after the fight (fixed: tactics notes who fell to 0, plans.py counts them). **p82x1**: 11 lizard men at 7:26 4,14
+  (spotted, WAIT, they came) while `spare` kept every Magic Missile, cloud and Fireball: NESSA 0, ALWYN 8 (now `spare
+  FIREBALL` only on a walk with bands). **p82E1**: the pumping room's slaves (7:23 5,4) offered COMBAT WAIT FLEE
+  ADVANCE (no PARLAY at a distance); the plan's PARLAY didn't apply, the tool's default COMBAT enraged them, and their
+  barrels killed GARRET (log 62.5-63.6, key #113): ADVANCE, then PARLAY NICE freed them (p82G1); the tool now stops
+  on an area encounter menu the plan doesn't answer (the Lead's 12:28).
+- **p82G1 won**: Yarash by key turns in round 2 (FAELAR's Fireball on his square from 15 squares, NESSA's and FAELAR's
+  missiles: 27 -> 5 -> dead), the mutants after. No film (the lab's logs `logs/p82w1.*`, `p82x1.*`, `p82E1.*`, `p82G1.*`).
+
 ## 2026-12-01, the nomads' kobold waves (7:17, the friendly way: STAY AND FIGHT, campday), party B: 2 losses (Player 82)
 
 - **p82e1** (`p82_03_nomads.plan` from `p2start/p82d1_n82camp~w32f7`, the hut; `advance GARRET,DURGIN`): wave 1 (44
