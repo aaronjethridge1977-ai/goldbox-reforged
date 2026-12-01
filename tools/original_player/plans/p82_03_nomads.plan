@@ -145,21 +145,23 @@ cure
 walk 9,12 avoid 99
 walk 0,0 avoid 99
 # Jeremy (the marker): Fireball from both magic-users in round 1 of each wave: `focus` puts Fireball before the horde order's Sleep
-# p82e1, p82h1: DURGIN (38 HP) advanced into the waves and went down both times: GARRET alone advances in the camp
-advance GARRET
+# p82e1, p82h1: DURGIN (38 HP) advanced into the waves and went down both times; p82i1: GARRET alone, 3 HP in wave 2: nobody advances in the camp (the line holds, the kobolds come)
+advance none
 focus KOBOLD
 campday 4
 advance GARRET,DURGIN
 focus none
 area 7:26
 checkpoint n82done
+# p82j1-j2: out of the camp, its wilderness square asks LARGE NOMAD CAMP again: LEAVE now (ENTER took the party back in)
+answerfrom LARGE NOMAD CAMP|LEAVE
 step N
 area 7:17
+checkpoint n82home
+spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
 walk 0,14 avoid 99
 step W
 area 7:26
-checkpoint n82home
-spare MAGIC MISSILE,FIREBALL,STINKING CLOUD
 walk 12,27
 step E
 area 3:0

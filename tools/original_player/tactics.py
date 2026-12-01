@@ -1081,6 +1081,10 @@ class Tactics:
                 self.use = {"member": member, "spell": left[0], "tried": set(), "row": None}
                 self.log("TACTICS %s uses a scroll: %s (targets %s)" % (member, left[0], t[:4]))
                 return "u", "tactics: %s USEs a scroll (%s)" % (member, left[0])
+        if "CAST" in items and "MOVE" in items and member not in self.moved:
+            r = self._fireball_stepup(member, p)
+            if r:
+                return r
         if "CAST" in items:
             o = self.choose(member, p)
             if o:
@@ -1425,6 +1429,53 @@ class Tactics:
         self.mt = None
         self.mt_after = mt["member"]
         return MOVETEST, "tactics: MOVETEST: %s" % MOVETEST
+
+    def _fireball_stepup(self, member, p):
+        """Player 82 (Jeremy 2026-12-01 07:15: the magic-users move up to bring the foes into Fireball range, staying
+        out of melee reach; p82e1-j1: 7:17's kobold waves stood 10-15 squares off and no Fireball was ever cast): a
+        caster with Fireball memorized (and not spared), no Fireball aim now, and a bunch of 3 or more standing 10
+        squares off with no member within FBCLEAR of it steps one square toward it, onto a free square with every
+        standing foe 4 or more away; the cast follows from there (the menu comes back after MOVE's Enter, Plan 5)."""
+        known = self.spells.get(member)
+        if not known or "FIREBALL" not in known or "FIREBALL" in SPARE or (member, "FIREBALL") in self.refused:
+            return None
+        figs, party, foes = self._sides(p)
+        me = next((f for f in party if f["name"] == member), None)
+        if me is None:
+            return None
+        try:
+            if self.targets("FIREBALL", me, party, foes):
+                return None
+        except Exception:
+            return None
+        standing = [f for f in foes if not helpless(f)]
+        if not standing or any(_dist(me, f) <= 3 for f in standing):
+            return None
+        bunches = [f for f in standing if _dist(me, f) == 10
+                   and not any(_up(a) and _dist(a, f) <= FBCLEAR - 1 for a in party)
+                   and sum(1 for g in standing if _dist(g, f) <= 1) >= 3]
+        if not bunches:
+            return None
+        taken = {c for f in figs if (_up(f) or f["n"] <= self.party_n) and f is not me for c in cells(f)}
+        taken |= walls(p.g.mem) | getattr(self, "clouds", set())
+        best = None
+        for k, dx, dy in DIRS:
+            q = (me["x"] + dx, me["y"] + dy)
+            if q in taken or not (0 <= q[0] < 50 and 0 <= q[1] < 25):
+                continue
+            qf = {"x": q[0], "y": q[1]}
+            if any(_dist(qf, f) <= 3 for f in standing):
+                continue
+            d = min(_dist(qf, b) for b in bunches)
+            if d <= 9 and (best is None or d < best[0]):
+                best = (d, k, q)
+        if best is None:
+            return None
+        self.moved.add(member)
+        self.move = {"member": member, "stepback": best[2], "key": best[1], "tries": 0}
+        self.log("TACTICS %s steps up to %d,%d into Fireball range (a bunch %d off)" % (member, best[2][0], best[2][1],
+                                                                                   best[0]))
+        return "m", "tactics: %s MOVEs up into Fireball range" % member
 
     def _step_back(self, member, spell, p):
         """Player 43 (Plan 5): a caster next to a standing foe steps back one square (no standing foe next to the new

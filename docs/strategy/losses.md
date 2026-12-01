@@ -6,6 +6,20 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, the nomads' kobold waves (7:17, the friendly way: STAY AND FIGHT, campday), party B: 2 losses (Player 82)
+
+- **p82e1** (`p82_03_nomads.plan` from `p2start/p82d1_n82camp~w32f7`, the hut; `advance GARRET,DURGIN`): wave 1 (44
+  kobolds) won, but DURGIN (38 HP) walked into the swarm and fell to 0; three Cure Light Wounds brought him to ~12, not
+  over half (the down rule): stopped by hand as wave 2 began (log 557-597). **p82h1** (the same, `focus KOBOLD`): wave
+  1 won, wave 2 downed DURGIN again (0/38, log 1123): stopped. Not losses: p82f1 (stopped by hand on a misread: the
+  game asked ATTACK ALLY and the tool said NO), p82g1 (waves 1-2 won, then the tool's stall guard, 1,500 keys in one
+  `campday` goal). No film (the lab's logs `logs/p82e1.*`, `p82h1.*`).
+- **Where it turned:** the kobolds hang back at range (x 12-20 against the party's 27-31); the two advancing fighters
+  stand alone among them and the 38-HP one falls. The casters open with Sleep (the horde order), not Fireball: the
+  bunches start 11-15 squares off, out of reach, and the tool doesn't walk the magic-users up into range (Jeremy's
+  07:15 rule: a tool gap, my lane).
+- **Next:** `advance GARRET` alone (p82i1); the magic-users' walk into Fireball range is the tool's next item.
+
 ## 2026-12-01, Valhingen Graveyard's vampire: the lair (14,0) 1 lost, won on the 2nd; the coffin (12,4) 1 lost, won on the 2nd (Player 81)
 
 - **The lair** (event 28: the vampire, 43 HP, and three wolves; the party starts ALWYN 27,12 beside him at 26,12):
