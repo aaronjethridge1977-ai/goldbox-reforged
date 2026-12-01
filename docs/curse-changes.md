@@ -49,7 +49,8 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
    portraits, the 8x8 symbols and sounds per game.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
-   toward the first striker, seen**), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
+   toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
+   refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen, AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
    human in armour casting on QUICK only (seen); "<NAME> CASTS A SPELL" before every cast; the stall end as a win;
    the blows' two stops; direction, steps and free attacks on leaving; the computer's aim and target lists; QUICK
    members bandaging; who walks up; area spells near allies; the arenas per game; the view following only seen
@@ -283,9 +284,20 @@ Not yet checked in DOSBox unless it says so.
   poke: THE PARTY HAS WON, XP for the dead only, then the treasure). Curse's fight memory: combat records via the
   record's +0x18D, the figures at DS:6D4F + 4 x slot, the round counter DS:75A7, its limit DS:75A8 (Combat's
   `combat75/cmem.py`).
+- **Seen in DOSBox (Combat Chat 80; Combat's lab combat80/README.txt section 2):** the first blow on a foe since its own
+  turn sets its stored facing away from the striker, and turns it toward him only when the foe is on the view. A hand-aimed
+  shot is always on the view (AIM centres on the target), so only a computer-run shooter's far shot (a QUICK member, a
+  monster) leaves the foe facing away until its turn (MATHEW on QUICK at 9-10 squares: stored E; MARK's hand shot: W).
+  Pool turns it toward on or off the view. Ours for Curse: the turn toward only for a foe on the view.
 - *Moving* (CombatMoveCreature): a step costs the terrain's cost x 2 (x 3 diagonally); terrain costs 1 floor, 2 scrub,
   rocks, river bank and the dungeon decoration, 4 water and one ford tile; a step dearer than what is left still moves
   and leaves 0 (not sure). Ours: `step()` per game.
+- **Seen in DOSBox (Combat Chat 81, the tavern brawl, cells poked to existing terrain; Combat's lab combat81/README.txt
+  section 2): the step dearer than what is left is refused, not "moves and leaves 0".** Table squares (terrain 26) cost
+  a double step, river (60-63, a wall in Pool) four; with 2 half-moves left a plain diagonal gave "CAN'T GO THERE" and
+  kept the movement (twice), the figure still turning to the key's direction. Pool's dearer step takes none and zeroes
+  the movement (GAME.OVR 0x12F0D; our combat.gd's "no moves"). Off the arena's edge: "FLEE: YES NO", YES "<NAME> GOT
+  AWAY" (as Pool). Ours for Curse: `step()` per game with Curse's refusal.
 - *Free attacks on leaving* (AttacksOfOpportunity): the same rule; the effects 74 and 75 it skips are Spell Failure and
   Dragon Slayer in Curse (Pool's bite-hold and blood-drain), so a hugger or engulfer does take its free attack (likely
   the original's slip). Ours: follow Curse.
@@ -388,6 +400,15 @@ Not yet checked in DOSBox unless it says so.
   3d10 cold); Minor Globe (88); Invisibility to Animals (80); spell 77; Cloudkill (91, 3x3); Cone of Cold (92: 2 rays,
   reach (level + 1) div 2, level d4 + level); Feeblemind (93: the save shifted by class, cleric -1, magic-user +4,
   others +2). Ours: all new.
+- **Seen in DOSBox (Combat Chat 79, the tavern brawl and the royal guards; Combat's lab combat79/README.txt sections 2-4):**
+  **Confusion (82)**: each confused turn d100: 1-10 runs away ("IS FORCED TO FLEE", effect 142 for 10, flees that turn),
+  11-60 "is confused" (turn lost), 61-80 "goes berserk" (137 for 1 round: joins the side opposite its nearest figure and
+  strikes it; its name drawn in the other side's colour), 81-100 "is enraged" (acts normally); then a spell save at -2
+  ends it; duration 2 + caster level. **Fumble (86)**: one target, range the caster's level; a failed spell save gives 27
+  "is clumsy" (helpless), a made one 42 "is slowed", then the common resolve rolls a second save: made "is unaffected",
+  failed 27 (strength the caster's level). **Fire Shield (85)**: Hot is 50 + 143 ("is protected"), Cold 54 + 143 (no
+  line); Hot doubles fire damage on a failed save, Cold doubles cold damage (seen with Ice Storm, no save); +2 to saves
+  vs the other element (code). Ours for Curse: as seen.
 - *Ids reused*: Keoghtom's Ointment (58) and the Manual of Bodily Health (67) give their numbers to the new spells;
   ids 95-100 are new item and monster powers (immunities, a 6d6 cone at full damage only to creature type 18, a 2d4 +
   2 self-heal, Bestow Curse as 100). Ours: the tables per game.
