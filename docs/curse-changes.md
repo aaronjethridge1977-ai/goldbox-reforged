@@ -948,8 +948,13 @@ Not yet checked in DOSBox unless it says so.
   (LootMenu): a third spell id (77) counts too, all memorised slots searched, only an enabled member. Ours: per game.
 - As Pool: TAKE / MONEY / ITEMS and Home / End, the coin rates, the monsters-defeated count, defeat's text, the
   per-fight cells reset.
-- *Worth a DOSBox look first:* fleeing a Curse fight with treasure (the pile gone, "fled"); a foe with several
-  unpriced items (all in the pile).
+- *Worth a DOSBox look first:* a foe with several unpriced items (all in the pile).
+- **Seen in DOSBox twice (main chat 177, the royal guards' fight `fs/s2`, `fx/fleet.py`): a party that fled loses the
+  pile.** One guard poked to 1 HP and felled on QUICK (dying: its items go to the pile), then every member set running
+  (status 3, out of play) in memory: "THE PARTY HAS FLED. EACH CHARACTER RECEIVES 0 EXPERIENCE POINTS.", then the
+  treasure menu **VIEW POOL EXIT, no TAKE** (twice). Control, the same fight with the four living guards set running
+  instead: "THE PARTY HAS WON. EACH CHARACTER RECEIVES 28", then **VIEW TAKE POOL EXIT**. As the rebuild; ours: per
+  game.
 
 **temple** (main chat 170; a reading agent's lines, spot-checked: Heal)
 - *HEAL, a new service* (CureWounds, HealMenu): 5,000 gold, the sixth entry (after CURE CRITICAL WOUNDS, before
