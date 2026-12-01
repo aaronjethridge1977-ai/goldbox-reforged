@@ -1316,6 +1316,34 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 80 (2026-11-30): the spectres beaten, the knight's tomb taken; Invisibility 10' Radius in camp; party order
+
+Lab `p80/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`, `try.sh`: one spectre try from `p80h1_s10`). Every run as
+Player 79's (drain settings, `OP_NOQUICK`, key turns every round at the spectres).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| probes | `p80_00_order` | p80a0-a8 | the camp's ALTER ORDER keys; NESSA's camp CAST list; the camp cast of Invisibility 10' Radius |
+| a band at the gateway | `p80_01_g10` | p80b1, b2 | lost to the ghoul packs (26, then 24) |
+| inn -> 10,1 -> the spectres -> home | `p80_02_g10` | p80c1-f1 (stops), h1, i2-i5, j1, k1 | **i5 won, the tomb (0x4AF8 = 1)**; k1 home by 8,9 (the mystic man sent away, fought) |
+| town | `p80_03_town` | p80l1 | the tomb's gifts identified (`sell identify`) |
+
+**The measure (Player 80, 19:12-20:45):** about 30 runs (most short probes); losses: b1, b2 (ghouls), h1, i2 (drains),
+i3, i4 (stalemate, tool stop); no death kept. **Resume:** `p2start/p80l1_n10home` (the inn).
+
+- **Tool changes:** (1) `plans.py` camp CAST: Invisibility 10' Radius asks nobody (as Bless): the cast happened and
+  the list came back without it, read as "no ... in memory" (p78y1, p79c1 and p80c1-f1 were all this misreading: **it
+  is castable in camp**); (2) `tactics.py`: it aims on the caster (`targets` None) instead of at foes; (3) `plans.py`:
+  every `picks` line is also a step (the parse still sets it, the last line winning, for the steps before an `--after`).
+- **Plan keys:** `keys order e,a,o,@ALWYN,s,home,home,p,...` (CAMP, ALTER, ORDER, SELECT the member, PLACE: Home moves
+  it up, P sets it; ESC x3 back). The starting squares at the brass doors by order: 1 28,13, 2 27,12 (the forward
+  square the spectres reach), 3 29,14, 4 30,13, 5 29,12, 6 31,14.
+- **Learnt:** the gateway (0,4) draws ghoul packs to any rest; a successful TURN sends the spectres to 7,6 for the rest
+  of the fight; ranged spells at a figure out of reach or sight are lost when the aim EXITs (p80i3: two missiles, a
+  Fireball, a wand charge); from 19,8 NESSA's Fireball and missiles reach 7,6; FAELAR's wand needs `swap=BOW`;
+  NESSA's 2-spell scroll holds Slow and Hold Person, not Fireball; **the camp's Invisibility 10' Radius lasts into
+  the next fight (fx25 on all six)**; seeds must be hex (`SEEDP=80g0` failed).
+
 ## Player 79 (2026-11-30): GARRET's movement; the spectres on Jeremy's ruling: five more losses, to the Lead
 
 Lab `p79/` (`reload.txt`, `m11_checkin.txt`, `kw.sh`). Every run as Player 78's (drain settings, `OP_NOQUICK`, key

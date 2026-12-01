@@ -6,6 +6,27 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-11-30, Valhingen Graveyard's spectres on the Lead's 19:11 answer (two Fireballs, ALWYN in front, TURN first): 4 lost, won on the 5th (Player 80); and the gateway's ghoul packs: 2 lost
+
+- **The gateway's rest (4:10 0,4, `restbands 23 1`, p80_01; to cast Invisibility 10' Radius off in a band's round 1):**
+  **p80b1** (26 ghouls at once; GARRET 63 -> dying in round 1, paralysed; stopped by hand, field f01_r02), **p80b2**
+  (the same pack: TURNed, won; then `prepare`'s rest on the same square drew a second pack of 24 with key turns off:
+  the party destroyed, log 751.3). The gateway is no place to rest; the slot was freed in the inn's camp instead (p80a7).
+- **The spectres** (`p80_02_g10.plan` from `p2start/p80h1_s10`, the checkpoint on 10,1; NESSA Fireball x2 and the
+  memorized missiles; ALWYN in front): **p80h1** (Fireball, missiles, DURGIN on b: b killed; DURGIN drained 35 -> 29
+  max in round 2, field f01_r03), **p80i2** (a killed, b at 8/38; DURGIN drained in round 3, the tool's stop: levels 10
+  -> 8), **p80i3** (both TURNed in round 1: they fled to 7,6 / 8,6 and stayed (turned is for the whole fight:
+  bc-pool cbtacts.pas TurnUndead); Fireball from 23,9 and missiles from 31,14 found no target and their slots went; a
+  missile from 19,8 hit; stopped by hand, a stalemate, no drain), **p80i4** (TURNed; NESSA walked to 19,8 and her
+  Fireball hit both, 38 -> 23; `use SCROLL` opened the 2-spell scroll (Slow, Hold Person) and the tool stopped: no
+  rule), **p80i5 won** (NESSA first: Fireball, a 6/38 and b 18/38; the TURNs failed and both flew past the line;
+  missiles and DURGIN's and TOMAS's blows: both dead in round 3, no drain).
+- **What it shows:** fire first, then missiles and blows on the one in contact, wins when no drain lands before them;
+  a successful TURN sends them to the far corner (7,6) for good, where only a caster walking to about 12 squares
+  (19,8) reaches them. **For the Lead:** every p80 try began with the whole party invisible (fx25 on all six in each
+  f01_r01; Player 79's p79j1 had none): NESSA's camp cast of Invisibility 10' Radius at the inn (to free its slot) is
+  a lasting party effect (bc-pool gamedefs: spell 50, effect 25), so the tries ran with option (c) in effect. Board 20:32.
+
 ## 2026-11-30, Valhingen Graveyard's spectres again (4:10 9,1, event 23), on Jeremy's ruling (the Lead 18:35: a spectre's drain is always a reload; kill them at range with fire): 5 losses in a row, stopped for the Lead (Player 79)
 
 - **p79b1** (the old plan, `p79_01_g10.plan`; loss 5 of Player 78's run: GARRET drained 64 -> 44 before NESSA's

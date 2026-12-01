@@ -6,6 +6,32 @@ PASS or FAIL; each member's XP, level and HP; the piles found and missing; the l
 level(s), XP, HP now / max, AC, THAC0, the six abilities, readied weapon and armour, magic items, spells memorized;
 then the party's coins, consumables, movement and PARTY STRENGTH: `poolrad-markers.md` rule 3). Jeremy reads it to follow the run (2026-11-29 09:52).
 
+## 2026-11-30 20:45 · M11: Valhingen Graveyard (4:10) · **FAIL (in progress: the knight's tomb taken; the vampire and City Hall next)** (Player 80)
+
+Save `p2start/p80l1_n10home` (3:0 the inn, 4,12, healed and memorized); `marker.py M11 --front=GARRET,DURGIN,ALWYN,TOMAS
+--record` (lab `p80/m11_checkin.txt`). **Done this run:** the Lead's 19:11 answer: NESSA's Invisibility 10' Radius
+cast off in the inn's camp (p80a7: castable there; the tool misread it until now) and FIREBALL x2 memorized; ALWYN on
+the forward square (ALTER ORDER); the checkpoint on 10,1 (Jeremy 19:28); **the spectres beaten on the 5th try (p80i5)
+and the knight's tomb taken (0x4AF8 = 1)**: Plate Mail +2 and a Ring +2 (DURGIN), Long Sword +2 (ALWYN), Shield +1
+(TOMAS), Ring of Fire Resistance (GARRET), 8 Restorations; the mystic man (8,9) sent away and his fight won (check
+445's way); the gifts identified in town. **For the Lead:** the party entered every p80 try invisible (the inn's cast
+lasts; losses.md, board 20:32). **Missing:** the vampire's trove and his end (12,4 the coffin; 14,0, 15,0, 15,1), City
+Hall. **The floor (30,000; multi-class 15,000): every member over it.** Grade flags: movement 3 (DURGIN, ALWYN, TOMAS:
+coins and the spare plate), NESSA's base THAC0, the unreadied Short Sword +2 and Quarter Staff +1. Losses on the way:
+p80b1, b2 (the gateway's ghoul packs), h1, i2, i3, i4 (the spectres). Minutes: ~85 of play (19:16-20:41).
+
+| member | race, class | level | XP | HP | AC | THAC0 | STR INT WIS DEX CON CHA | readied | magic items | spells memorized |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DURGIN | dwarf fighter/thief | F5/T5 | 19237 | 35/35 | 0 | 15 | 14 13 18 13 15 15 | Broad Sword +1, Plate Mail, Shield +1, Ring of Feather Falling +3, Ring Of Protection +1 | Broad Sword +1, Shield +1, Ring of Feather Falling +3, Ring Of Protection +1, Plate Mail +2, Ring +2 | - |
+| ALWYN | human cleric | C6 | 46502 | 41/41 | -1 | 15 | 16 15 16 14 15 14 | Potion Extra Healing +1, Cloak of Displacement +2, Plate Mail, Shield +1, Hammer +3 | Cloak of Displacement +2, Shield +1, Hammer +3, Long Sword +2 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, SLOW POISON, PRAYER, PRAYER |
+| GARRET | human fighter | F6 | 40850 | 64/64 | 3 | 11 | 18/00 15 16 12 16 14 | Banded Mail +1, Ring, Two-Handed Sword +1 +3 vs Undead | Broad Sword +1, Banded Mail +1, Manual of Bodily Health +12, Two-Handed Sword +1 +3 vs Undead, Ring of Fire Resistance +3 | - |
+| TOMAS | human cleric | C6 | 48746 | 34/34 | 0 | 13 | 18/00 13 16 14 15 15 | Plate Mail, Mace +2, Shield +2, Gauntlets of Ogre Power +2 | Mace +2, Shield +2, Gauntlets of Ogre Power +2, Sling Of Seeking +2, Shield +1 | BLESS, BLESS, BLESS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER |
+| FAELAR | elf fighter/magic-user | F5/MU4 | 21116 | 23/23 | 3 | 14 | 18/27 15 13 13 15 17 | Short Bow +1, Plate Mail, 8 Arrows | Short Bow +1, Short Sword +2 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD |
+| NESSA | human magic-user | MU6 | 48117 | 29/29 | 4 | 19 | 15 16 18 14 16 13 | Bracers AC 4 +6, Magic User Scroll With 2 Spells +2 | Bracers AC 6 +4, Quarter Staff +1, Bracers AC 4 +6 | MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL |
+
+Coins: gold 4, platinum 7,803; gems 26, jewellery 23. Movement: DURGIN 3, ALWYN 3, GARRET 12, TOMAS 3, FAELAR 6, NESSA 12.
+PARTY STRENGTH: 53.
+
 ## 2026-11-30 18:58 · M11: Valhingen Graveyard (4:10) · **FAIL (in progress: stopped at the spectres for the Lead again)** (Player 79)
 
 Save `p2start/p79g1_gin10` (4:10 0,4, the gateway, full spells: NESSA Magic Missile x4, Fireball, Invisibility 10'
