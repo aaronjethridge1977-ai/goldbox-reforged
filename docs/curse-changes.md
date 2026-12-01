@@ -41,7 +41,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
    15 fixed by default, original-bugs C1; both seen); the temple's HEAL at 5,000, sixth in the list, to the maximum
    less 1d4 even below the member's HP (seen; fixed by default, original-bugs C3); Curse's treasure tables, random items'
-   plus and scrolls; monsters' items to the pile with no roll; the prime-requisite +10%; the NPC's cut per game;
+   plus and scrolls; monsters' items to the pile with no roll and no cap (seen); the prime-requisite +10%; the NPC's cut per game;
    **SHARE's remainder: one more coin to a member while one fits** (seen at the load limit; Pool: only when the whole
    remainder fits).
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
@@ -969,7 +969,14 @@ Not yet checked in DOSBox unless it says so.
   (LootMenu): a third spell id (77) counts too, all memorised slots searched, only an enabled member. Ours: per game.
 - As Pool: TAKE / MONEY / ITEMS and Home / End, the coin rates, the monsters-defeated count, defeat's text, the
   per-fight cells reset.
-- *Worth a DOSBox look first:* a foe with several unpriced items (all in the pile).
+- *Worth a DOSBox look first:* none left here (the unpriced items: seen below).
+- **Seen in DOSBox twice (main chat 178, the royal guards' fight `fs/s2`, lab `data/c178/fx/itm10.py` and `pile.sh`):
+  every unpriced item of a fallen foe goes to the pile.** The lab copy's MON2 monster 0 given 10, then 9, copies of its
+  own items with the value word (+58) at 0; one guard poked to 1 HP and felled on QUICK, the living ones set running in
+  memory (`fx/fleet.py 7 won`): CONTINUE BATTLE NO, then TAKE, ITEMS listed **10** (frame `fx/pile10.png`), then **9**
+  (`fx/pile9.png`, one page, no NEXT): every one, past Pool's 8, with no 3-in-10 roll; the running guards gave none
+  (as the rebuild). Pool keeps an unpriced item only on 1d10 <= 3 while fewer than 8 are kept. Ours for Curse: as
+  `spoils.gd` per game, above.
 - **Seen in DOSBox twice (main chat 177, the royal guards' fight `fs/s2`, `fx/fleet.py`): a party that fled loses the
   pile.** One guard poked to 1 HP and felled on QUICK (dying: its items go to the pile), then every member set running
   (status 3, out of play) in memory: "THE PARTY HAS FLED. EACH CHARACTER RECEIVES 0 EXPERIENCE POINTS.", then the
