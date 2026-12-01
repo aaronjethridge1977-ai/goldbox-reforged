@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 177: 651-658 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master, 5:6's TALK and LEAVE); Curse looks
+## Chat 177: 651-661 (never-pressed words: 8:13's PRINCESS FATIMA, 3:0's harbour master, 5:6's TALK and LEAVE, 6:28's wall, 3:14's cabinets); Curse looks
 
 - **651 (main path, input and game state):** check 370's keys (8:13, PRINCESS FATIMA: YES NO ATTACK HER), **NO**
   (never pressed): "SHE SMILES. 'SO I SHALL CUT MY OWN WAY OUT. GOOD HUNTING.' SHE LEAVES.", 10:57. **MATCH** (the
@@ -195,6 +195,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   FIREBALL EXPLODES!", every member hit for 15 twice (two DAMAGE ops; DIRTEN left at 4), "THEY ATTACK YOU.", the
   fight on QUICK: 1164 draws identical (three original runs and ours), all 10 figures' cells agree; NO, EXIT, NO: 7:45.
   **MATCH** (the original twice). Break: 69's own keys caught (the clock and HP, 17 differences).
+- **659 (main path, input):** check 15's walk (6:28, 14,3 N: THE WALL IS CLIMBABLE HERE ... CLIMB OVER WALL / LEAVE;
+  check 15 climbed), **LEAVE** (never pressed): the street, 10:57. **MATCH** (the original twice). Break: 15's climb
+  caught (0x49E6 and the place).
+- **660, 661 (main path, input and game state):** check 90's cabinets (3:14, 14,10 E: A B C LEAVE; checks 90 and 91
+  open A), **B** (never pressed): IT IS LOCKED, CAST KNOCK, "INSIDE THE CABINET YOU FIND FIFTEEN SACK(S) ...", the
+  pile, EXIT, NO, then LEAVE at A B C LEAVE; **C** (never pressed): "AS YOU TRY TO DEACTIVATE THE TRAP YOU MANAGE TO SET
+  IT OFF ... BROTHER SEAN IS HIT FOR 3", then the same (eighteen). Both **MATCH** (the original twice each; the trap's
+  member and damage by the dice, tpseed 11111111 added to 90's keys). Breaks: B's keys on C's save and C's on B's
+  caught (0x4AEB, HP).
 - Two original runs of the same keys also differ at save bytes 0x3241-0x3245 and 0x32E6 (beside chat 176's 0x3246-0x32E5;
   not compared).
 - **Curse, seen in DOSBox (docs/curse-changes.md):** a recast replaces a timed copy even when shorter (PROTECTION FROM
