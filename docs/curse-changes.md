@@ -866,8 +866,12 @@ Not yet checked in DOSBox unless it says so.
   highlight back on the first item. Ours: no wilderness in Curse.
 - As Pool: LOOK (a turn, the search entry), SEARCH, turning, leaving the map, the Pick roll (d100 against Open Locks,
   healthy members, one try a door), Knock spending the spell, a door opened from both sides.
-- *Worth a DOSBox look first:* a step into a wall (silent?); a wizard-locked door with a magic-user without Knock
-  memorised (no Knock?).
+- **Seen in DOSBox (main chat 176):** Curse's only wizard-locked door (kind 3) is Tilverton's 12,5 east side (GEO2
+  block 1; stored one-sided: stepping west from 13,5 walks through it). With PHILIPPE, magic-user 5, nothing
+  memorised: "LOCKED. BASH PICK EXIT" (twice); with Knock (31) poked into his first memorised slot (+0x1E): "LOCKED.
+  BASH PICK KNOCK EXIT". As the rebuild's rule (Pool offers Knock for any magic-user). Lab `data/c176/wl/` (`setpos.py`
+  pokes the party's square, DS:7229).
+- *Worth a DOSBox look first:* a step into a wall (silent? the lab can't hear DOSBox).
 
 **view3d** (main chat 170; a reading agent's lines, spot-checked: the backdrop, the wall-set load)
 - *The backdrop* (DrawBackdrop): on EGA the first horizon line goes (the sky runs to row 59, then the 2-row band, then
