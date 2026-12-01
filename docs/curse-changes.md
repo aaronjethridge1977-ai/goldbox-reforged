@@ -53,10 +53,11 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
    human in armour casting on QUICK only (seen); "<NAME> CASTS A SPELL" before every cast; the stall end as a win;
    the blows' two stops; direction, steps and free attacks on leaving; the computer's aim and target lists; QUICK
-   members bandaging (seen); who walks up; area spells near allies; the arenas per game; the view following only seen
+   members bandaging (seen); who walks up; area spells near allies (a QUICK member's, with quick magic on: seen); the arenas per game; the view following only seen
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
    Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
-   the new cleric, druid and magic-user spells and the monsters' new powers (the medusa's aimed gaze: seen).
+   the new cleric, druid and magic-user spells and the monsters' new powers (seen: the medusa's aimed gaze, the hug, engulf, the close fire breath, the eye rays, the acid
+   breath).
 
 ## How the checklist was made (main chat 167, 2026-11-29)
 
@@ -422,6 +423,20 @@ Not yet checked in DOSBox unless it says so.
   at each medusa's turn "HOODED MEDUSA GAZES..." with an icon flying to the target, before its move and blows; a
   failed save (saves[1]) "TRAVIS IS STONED", "MARK IS STONED": the skull icon, HP 0, out of the fight; a made save
   prints nothing. As the rebuild (a readied mirror item turning it back: not tried). Ours for Curse: as seen.
+- **Seen in DOSBox (Combat Chat 83, `mkmon.py` monsters in Tilverton's guards' fight; Combat's lab combat83/README.txt
+  section 2a-c):** **the hug (96)**: a hit with a roll of 18+ prints "OWL BEAR / HUGS <NAME>" (rows 12-13) at once and
+  the bear's other blows go on; the victim is IMMOBILE (58: no MOVE on its menu, it still strikes), the bear's 144 makes
+  its next turn one 2d8 blow on it; two huggers on one victim seen. **Engulf (57)**: both first blows hitting, "SHAMBLING
+  MOUND / ENGULFS <NAME>", the victim held (58) with engulfed (13, a 2d4 count; suffocation not reached), the hold gone
+  when the victim falls. **The close fire breath (131)**: adjacent, about half its turns: "HELL HOUND / BREATHES FIRE",
+  "<NAME> TAKES 7 POINTS OF DAMAGE FROM FIRE" (3 on a save), and its turn ends. As the rebuild. Ours for Curse: as seen.
+- **Seen in DOSBox (Combat Chat 84; Combat's lab combat84/README.txt section 2):** **the eye rays (87)**: up to four a
+  turn, chosen by the distance to the target: disintegrate (2), stone (3), death (4), wound 2d8+1 (5), else the spells
+  Fear, Slow, Sleep (as CASTS A SPELL, SPELL:<name>); seen "FIRES A STONE / TO FLESH RAY" / "IS STONED", "FIRES A DEATH
+  / RAY" / "IS KILLED", "WOUNDS YOU" / "TAKES 5 POINTS OF DAMAGE FROM MAGIC", "FIRES A / DISINTEGRATE RAY" (saved: no
+  line), rows 10-12. **The acid breath (90)**: "BLACK DRAGON / BREATHES ACID", then each target "TAKES <the dragon's
+  max HP> POINTS / OF DAMAGE" (48; half on a save), with no "FROM ACID" (the fire breath's says "FROM FIRE"). As the
+  rebuild. Ours for Curse: as seen.
 - As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
@@ -803,7 +818,14 @@ Not yet checked in DOSBox unless it says so.
   loop* also stops when the figure is disabled.
 - As Pool: morale and surrender, the weapon choice and re-arming, item use, the round's end, the keys during computer
   turns, the 20-pass limit.
-- *Worth a DOSBox look first:* a computer fireball beside its own side (the allies' saves decide?); a QUICK member with a
+- **Seen in DOSBox (Combat Chat 83, the brawl; Combat's lab combat83/README.txt section 2d): a QUICK member's area
+  spell with quick magic on** (PHILIPPE, four Fireballs; quick magic poked on, DS:0x75F4 = 1): at the party's own saves
+  ~10 turns with no cast and no action (a friend failing a save, at -2, in any candidate target's area vetoes it, every
+  candidate checked); with the friends' saves poked to 0, "PHILIPPE / BEGINS CASTING", then in the same round
+  "PHILIPPE / CASTS A SPELL" (rows 10-11) with SPELL:FIREBALL on row 23, the Fireball on the melee (patrons, SHARA and
+  MARK 9 each). Pool: any friend in the area stops it, and a computer cast prints no CASTS A SPELL line (Combat 70). As
+  the rebuild. Ours for Curse: the veto by a failed save, the two lines.
+- *Worth a DOSBox look first:* a computer fireball beside its own side (the monsters' side: the allies' saves decide?); a QUICK member with a
   spell to cast and a dying member **with quick magic on** (the rebuild: items, a pending spell, TURN and a spell come
   before the bandage; with quick magic off, seen below: the bandage).
 - **Seen in DOSBox twice (main chat 178, the royal guards' fight `fs/s2`, MARK poked dying in memory: status +0x195 = 5,
