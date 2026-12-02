@@ -1471,6 +1471,11 @@ func _exec(ins: Dictionary) -> void:
 					# (ours looped there; the original doesn't).
 					if square_info.is_valid():
 						write_byte(SQUARE_INFO, int(square_info.call(read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15)))
+					# Curse's refresh also reads the wall ahead again (content/<game>/ecl.json refresh_reads_wall_ahead;
+					# the original only when it redraws, which a script's move or turn always makes it do: check 678).
+					if EclScript.refresh_reads_wall() and wall_info.is_valid():
+						write_byte(WALL_AHEAD, int(wall_info.call(read_byte(PARTY_X) & 15,
+							read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3)))
 					# ... and the place line as 0x49FB is now: a script that sets it after this call (1:18's FLEE,
 					# 0x9E62) still shows the square until the party turns or steps (main chat 109, DOSBox: 9,4 W
 					# 10:56, then S 10:56 at the first turn; ours hid it at once). See main's _place_line.

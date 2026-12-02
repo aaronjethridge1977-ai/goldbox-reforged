@@ -1,5 +1,5 @@
 {
-	"_about": "Curse of the Azure Bonds' script memory (main chat 181; scripts/formats/ecl_script.gd): its four banks moved into the engine's (Pool's) layout as operands are decoded; from Talonius' Curse rebuild (eclmenu.pas GbvmZone, read only) and docs/curse-changes.md 'eclmenu'. ops: CLOCK takes two operands (the unit's cell and the amount; docs/curse-changes.md 'eclvm', the lab's curse/lm disassembly). calls: Curse's CALL keys for the routines Pool has under another key (the refresh 0x2E10 = Pool's 0x2C90, the sound 0xB200 = Pool's 0xBA03; EclCall in the rebuild; not yet Curse's re-read of the wall ahead at the refresh, nor its new 0x6803, the picture's next frame). divide_remainder: DIVIDE's remainder cell (EclArith). press_text: the one-choice menu wording the game shows as its own PRESS <ENTER>/<RETURN> TO CONTINUE (EclHMenu).",
+	"_about": "Curse of the Azure Bonds' script memory (main chat 181; scripts/formats/ecl_script.gd): its four banks moved into the engine's (Pool's) layout as operands are decoded; from Talonius' Curse rebuild (eclmenu.pas GbvmZone, read only) and docs/curse-changes.md 'eclmenu'. ops: CLOCK takes two operands (the unit's cell and the amount; docs/curse-changes.md 'eclvm', the lab's curse/lm disassembly). calls: Curse's CALL keys for the routines Pool has under another key (the refresh 0x2E10 = Pool's 0x2C90, the sound 0xB200 = Pool's 0xBA03; EclCall in the rebuild; refresh_reads_wall_ahead: the refresh also reads the wall ahead again (check 678); not yet its new 0x6803, the picture's next frame). divide_remainder: DIVIDE's remainder cell (EclArith). press_text: the one-choice menu wording the game shows as its own PRESS <ENTER>/<RETURN> TO CONTINUE (EclHMenu).",
 	"banks": [
 		{
 			"game": "0x4B00",
@@ -38,5 +38,6 @@
 		"0xB200": "0xBA03"
 	},
 	"divide_remainder": "0x7F3F",
+	"refresh_reads_wall_ahead": true,
 	"press_text": "PRESS BUTTON OR RETURN TO CONTINUE."
 }
