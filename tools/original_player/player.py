@@ -175,6 +175,13 @@ class Player:
             # goblins' second to fourth fights, p10f1): the fight is seen only at its CONTINUE BATTLE.
             self.fights += 1
             self.note("fight", "fight %d ended at %d,%d %s, all on QUICK (no menu seen)" % ((self.fights,) + self.where()))
+        if not self.g.party_size and not self.in_fight and scr["kind"] not in ("combat", "walking"):
+            # Player 95 (p95b2: Curse's overland has no walking screen; the size stayed unread and the tactics took the
+            # first two hippogriffs for party members 7 and 8): the first screen before any fight reads it (the record
+            # list holds only the party there)
+            self.g.party_size = len(self.g.party())
+            self.start_names = [m[0] for m in self.g.party()]
+            self.log("NOTE party size %d read off the walking screen (%s)" % (self.g.party_size, scr["kind"]))
         if scr["kind"] in ("walking", "treasure", "continue"):   # Player 2: waves fought back to back
             if self.in_fight and os.environ.get("OP_FIGHTDEATH") == "1":
                 # Player 43 (Plan 5's (c), decision 2026-11-20 10:22: a death in the finale's guards' fight is a
@@ -260,6 +267,13 @@ class Player:
         if scr["kind"] == "wiped":
             self.note("loss", "the party was destroyed at %d,%d %s" % self.where())
             raise Stop("the party was destroyed (a loss: reload from the last checkpoint)")
+        # Player 95 (p95b1: Curse's overland, a plan with no walking screen: its `tactics on` never ran and the party
+        # fought on QUICK): the plan's settings at the head of its goals (no key, no walking screen needed) run now
+        goals = self.plan.goals
+        while self.goal < len(goals) and isinstance(goals[self.goal], plans.SETTINGS):
+            goals[self.goal].next(self)
+            self.log("GOAL done (a setting, off the walking screen):", goals[self.goal])
+            self.goal += 1
         k, why = self.plan.answer(scr, st, self)
         if k is None and scr["kind"] == "hmenu" and self.tactics.on and getattr(self, "blank_polls", 0) < 10:
             # Player 39 (p39b1, p39b3: the throne room, a hasted member's blow, then a menu no rule took; the AIM was

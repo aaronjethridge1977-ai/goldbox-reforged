@@ -3460,6 +3460,11 @@ class Plan:
         return None
 
 
+# Player 95: the steps that only set a mode (no key, no walking screen): player.py runs them at the head of the goals
+# on any screen (Curse's overland plans never see the walking screen)
+SETTINGS = (TacticsStep, Advance, LightLoot, Focus, Spare, AnswerFrom)
+
+
 def load(path):
     pl = Plan()
     base = os.path.dirname(os.path.abspath(path))
