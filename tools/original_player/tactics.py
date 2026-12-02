@@ -836,6 +836,11 @@ class Tactics:
                 figs, party, foes = self._sides(p)
             except Exception:
                 party, foes = [], [1]
+            # Player 89 (p89d1: two guards charmed by NESSA (effect 11; ATTACK ALLY? on a blow) stood when the fight
+            # ended; counted as foes, CONTINUE BATTLE went NO and Tyranthraxus came with the party half cured): a
+            # charmed figure is on our side
+            if foes != [1]:
+                foes = [f for f in foes if 11 not in f.get("fx", ())]
             n = getattr(self, "continued", 0)
             dying = any(f["status"] == 5 for f in party)
             cures = any(_up(f) and CLW in f.get("memo", b"") for f in party)
