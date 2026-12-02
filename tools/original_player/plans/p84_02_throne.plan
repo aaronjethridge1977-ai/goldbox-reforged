@@ -209,6 +209,10 @@ drop NESSA CHAIN MAIL*2, LONG SWORD +0
 checkpoint k84door2
 nocast off
 spare none
+# p84s1 (the Lead 20:12, Jeremy: the casters hold the trolls down): the tool's hold-down (Player 38): a member in
+# `advance` walks onto a fallen focus figure nobody holds and stays there (given `rules` at its key turn)
+focus TROLL
+advance NESSA,FAELAR,ALWYN,TOMAS
 # p84d1-d3: with Princess Fatima in the party (seven) the camp's member selection missed TOMAS ('c' on an unchanged
 # CAST menu): Haste only from camp, Prayer in the fight
 campcast NESSA HASTE

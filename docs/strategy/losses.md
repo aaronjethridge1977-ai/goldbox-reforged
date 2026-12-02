@@ -6,7 +6,7 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
-## 2026-12-01, the kobold king's throne room (8:13 4,3, event 9: the horde, the ballista wave, the envoys), party B: 5 losses in a row, stopped for the Lead (Player 84)
+## 2026-12-01, the kobold king's throne room (8:13 4,3, event 9: the horde, the ballista wave, the envoys), party B: 10 losses (5, the Lead's (a), 5 more), stopped by Jeremy's decision (Player 84)
 
 - **The way there:** the LARGE cave lands east of the rubble slope (8:13 10,15; ECL8 block 27 0x9DAF), so the wyvern is
   the first fight there (the slope wakes it either way, ECL8 block 13 0xA998, 0xA952): won on trip 1 by key turns
@@ -29,8 +29,21 @@ write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
   Potion of Extra Healing, DURGIN's 2 Potions of Extra Healing, NESSA's Potion of Speed, the clerical scrolls (7 with
   ALWYN, 5 with DURGIN, 5 with NESSA; unread). Gear the door's grade flagged: ALWYN's Hammer +3 not readied, PRINCESS
   FATIMA unarmed, NESSA movement 3.
-- Logs `~/gbr/player_lab/logs/p84{e,i,l,m}1.*`, key-turn fields `logs/p84{i,l,m}1.field/`; door save
-  `p2start/p84l1_k84door` (spells and cures whole); reload list `p84/reload.txt`.
+- **The Lead's (a), five more from the door save** (`p2start/p84n1_k84door2`: ALWYN's Hammer +3 readied, NESSA's
+  spares dropped; the spell gate on; every member ordered every round): **p84p1** FAELAR sent at a troll, dying (my
+  order); **p84q1** GARRET at 5 under trolls a and b (the clerics two squares off; the Wand of Magic Missiles' USE
+  failed: the tool's item page); **p84r1** the horde won with the trolls held, then the ballista volley (FAELAR hit three
+  times, 21) on a party the CONTINUE rounds hadn't cured (GARRET 13: no key turn there, fixed); **p84s1** DURGIN dying
+  among the kobolds on his way to troll b, and my MOVE orders onto fallen trolls routed round them (a fallen troll in
+  a Stinking Cloud can't be stepped on: the tool's walk counts clouds as taken); **p84t1** TOMAS's `rules` turn cast
+  Hold Person on a kobold instead of the hold-down walk, DURGIN at 3 between trolls b and d. **Jeremy (the Lead
+  20:23): "We are going to have to teach the player to play"**: no more tries; Player 85 writes the doctrine and
+  rebuilds the tactics core.
+- **The cures, by run** (log counts of "begins CURE LIGHT WOUNDS" before / inside the throne room): p84i1 10 / 0 (all
+  on the walk in); p84l1 0 / 2; p84m1 0 / 10; p84r1 0 / 8 (inside fight 1, the rules' turns and mine, not on GARRET
+  when he needed them).
+- Logs `~/gbr/player_lab/logs/p84{e,i,l,m,p,q,r,s,t}1.*`, key-turn fields `logs/p84*1.field/`; door saves
+  `p2start/p84l1_k84door`, `p2start/p84n1_k84door2` (spells and cures whole); reload list `p84/reload.txt`.
 
 ## 2026-12-01, the Zhentil outpost's dwarf and commandant (6:28, M12a), party B: 5 losses in a row, stopped for the Lead (Player 83)
 

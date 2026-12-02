@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 84 (2026-12-01): the wyvern and its nest; the throne room stopped at five losses (for the Lead); the spell gate
+
+Lab `p84/` (`reload.txt`, `kw2.sh`: a 90-second key-turn wait, `kf.sh`: one key turn, the round's party, standing foes
+and memory). From `p2start/p83s1_t83train` (the inn).
+
+| stretch | plan | runs | result |
+|---|---|---|---|
+| the wyvern, its nest | `p84_01_wyvern` | p84a1-c2 | **the LARGE cave can't keep the wyvern last**: it lands at 10,15, east of the rubble slope (13,9: WILL YOU GO UP? wakes it, 0xA998; from the west the party tumbles, 0xA952) and the wyvern's ledge (14,8): the wyvern is the first fight. a1 FAELAR killed by its sting (walked up by the rules); **b1 won by key turns** (Magic Missiles, the fighters; nobody hurt), **the nest** (0x4A8E = 2: 2 gems, 2 jewels, a Ring +1); b1's way out looped (8:27's cave menu: LARGE again: `answerfrom ...|EXIT`); c1 a gnoll band at 7:26 downed GARRET and FAELAR (the down rule); **c2 home**: `p2start/p84c2_k84inn` |
+| the throne room | `p84_02_throne`, `p84_02b_gear` | p84d1-m1 | d1-d3 the camp's Prayer missed TOMAS with seven in the party (PRINCESS FATIMA joins at 1,3): Haste only; **e1, e2 lost** (the rules: the walk had spent the spells); f1-h1 stopped (spells spent on the walk: the tool's QUICK, then `OP_NOQUICK`; a displacer band dropped NESSA); **i1** (rest outside at 8:27 6,16, the Lead 18:40; key turns): the horde won, **lost** in the ballista wave (no cures left); k1 stopped (the CONTINUE rounds' cures ignored `spare`: fixed); **l1 lost** (a fallen troll rose at full HP while I mopped up sleepers); **m1** (the door save): the horde won, **lost** in the ballista wave. **Five in a row: stopped, losses.md, board Requests 19:47.** n1: the door's gear (ALWYN's Hammer +3, NESSA's spares): `p2start/p84n1_k84door2` |
+| the gate's check | `p84_02c_gatecheck` | p84o1 | the walk in from `p84i1_k84out` with the gate on |
+| the throne room, the Lead's (a) | `p84_02_throne` | p84p1-t1 | five more from `p2start/p84n1_k84door2`, every member ordered every round: **p1, q1, r1, s1, t1 lost** (losses.md); r1 won the horde with the trolls held; **Jeremy's decision (the Lead 20:23): no more tries, the Player is taught to play (Player 85)** |
+
+- **Tool changes (my lane):** **the spell gate** (tactics.py `gate()`, the Lead 19:39): at a caster's menu, weapons only
+  when the estimate is cheap: the rounds the party's weapons need (fighters sweep foes under 1 HD, a blow a fighter
+  level) and the damage the standing foes deal meanwhile (hit chance against the party's mean AC x their dice, from
+  the figures' records: THAC0 +0x110, AC +0x111, attacks +0xA1, dice +0xA3/+0xA5/+0xA7), under 15% of the party's HP,
+  no member droppable by the foes touching him, no special foe by name (`GATE_SPECIAL`); one `gate:` line a fight in the
+  log when the call changes; `OP_GATE=0` turns it off. v1 estimates a member's weapon by class (fighter 7, cleric 5,
+  magic-user 3: the record holds bare hands). `spare` stays the plan's reserve. First check (p84o1): a 20-kobold band,
+  "weapons (1.1 rounds, est 2 HP)", won with no spell, 3 HP lost. **Autosearch** (player.py) turns SEARCH off again on
+  the first walking screen of an area the chart doesn't mark: **my slip** (the Lead 19:30): from 2:20 on, p84's runs
+  walked 8:27 and the caves with SEARCH on (the caves' kobolds 1 in 20 a step instead of 1 in 60, ECL8 block 13
+  0xB3AB). **CONTINUE rounds** (tactics.py): a spared Cure Light Wounds waits there too (p84k1).
+- **Learnt:** fallen trolls get up again at full HP while the fight lasts (end the horde fast once the four are down);
+  the throne room's three fights come back to back, the ballista's volley between them (2-21 each); the walk's
+  bands, the tool's QUICK and the after-fight cures spend what the throne room needs: rest outside, `nocast` and
+  `spare` on the walk in, `OP_NOQUICK` on the casters, and a door save to reload (the Lead 19:28); PRINCESS FATIMA
+  leaves at the caves' exit (0x99F5); the camp's member selection misses with seven in the party (p84d1-d3).
+- **Later tool changes (my lane):** key turns come in a CONTINUE round while the party is hurt (`keyturns on every`:
+  the potions and cures between waves by hand, p84r1); the gate's line again in every fight. **Open, for Player 85:**
+  the fight's USE order can't find a wand or potion on a long item page (p84p1 FAELAR's PARALYZATION, p84q1 TOMAS's
+  WAND: "ran long or no single lit row"); the hold-down walk (`focus TROLL`, `advance` casters) wasn't reached from a
+  key turn's `rules` (p84t1: TOMAS cast Hold Person on a kobold) and a fallen troll inside a Stinking Cloud can't be
+  stepped on (the walk counts clouds as taken, p84s1); my MOVE orders route the long way round (p84s1: ALWYN to 32,14
+  for 25,12). ALWYN's Hammer +3 was unreadied between p82N1 and p83s1 (the Lead 20:07): the step not yet found.
+- **Cures** (the Lead 20:07, "begins CURE LIGHT WOUNDS" before / inside the throne room): p84i1 10 / 0 (all on the
+  walk in, at any hurt: NESSA 23/29 got one); p84m1 0 / 10, p84r1 0 / 8 (inside fight 1, the rules' turns and mine; none
+  left for GARRET between the waves).
+- **Not yet used, for the next try:** the potions (ALWYN 3 Healing + 1 Extra Healing, DURGIN 2 Extra Healing, NESSA
+  Speed) and 17 unread clerical scrolls.
+
 ## Player 83 (2026-12-01): M12a's base and fort taken; the outpost stopped at five losses (for the Lead)
 
 Lab `p83/` (`reload.txt`, `kw.sh`). From `p2start/p82N1_t82train` (the inn).

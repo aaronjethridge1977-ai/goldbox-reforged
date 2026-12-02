@@ -529,6 +529,7 @@ class Tactics:
     def reset(self):
         """A new fight."""
         self.cast = {}           # spell -> times ordered this fight (Prayer, Bless once)
+        self._gate_last = None   # Player 84: the gate's line again in every fight
         self.held = set()        # figures given Hold Person (not tried again)
         self.slept = {}          # Player 35: figure -> Sleeps aimed at it this fight
         self.sleep_aims = []     # Player 58: the squares Sleeps were aimed at this fight
@@ -2185,7 +2186,10 @@ class Tactics:
         except Exception as e:
             self.log("TACTICS key turn: the field unreadable: %s" % e)
             return None
-        if not foes:
+        # Player 84 (p84r1: the throne room's CONTINUE rounds between the horde and the ballista wave ran on the rules,
+        # GARRET left at 13 with cures and potions in hand): with `keyturns on every`, a CONTINUE round with the party
+        # hurt is a key turn too (potions, cures aimed by hand)
+        if not foes and not ("every" in KEYTURNS.get("when", ()) and _hurt(party)):
             return None
         # (p46k1: the round count ticks at a member's second menu, and BRAM's menu came up twice in his first turn:
         # LIRA's and CEDRIC's orders were wiped with the round) an order holds until that member's next menu uses it
