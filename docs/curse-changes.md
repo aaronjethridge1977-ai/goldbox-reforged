@@ -920,6 +920,15 @@ Not yet checked in DOSBox unless it says so.
   racial effects kept (18, 26, 47, 48, 97, 107, 124); **Pool's items never read**, though the readied slots are
   copied; a dwarf's or human's Strength may be set to the race's percentile maximum (99) where that exceeds the score
   (looks a slip). Ours: build the importer (main's queue: checked from a made-to-order Pool save).
+- **Seen in DOSBox (Player 89, party A imported into the original Curse: `player_lab/p89/import/`, Pool's files as
+  REMOVE wrote them, Curse saves A and B, the six sheets):** the Strength pair: the first byte the race-and-sex
+  percentile cap (ALWYN 0x32, DURGIN 0x63, FAELAR 0x4B, GARRET 0x64, NESSA 0x32, TOMAS 0x64), the second the real
+  score; **a dwarf's percentile 100 is not clamped to 99** (DURGIN: 0x1C-0x1D 0x64 0x64, the sheet 18(00): the
+  convert copies the exceptional Strength as it is); **both clerics lose ANIMATE DEAD** (book byte 35, spell 36: the
+  convert clears it after copying the 56 bytes, Talonius' Curse saveload.pas ConvertPoolRecord, read only); the .FX
+  keeps 0x61, 0x1A, 0x2F, 0x6B only; a Gauntlets-raised Strength (Pool's current byte) imports as the score;
+  re-adding from CURSE (.GUY) leaves the bytes; COPYCURS copies .CHA and .SPC, not .ITM, and its default target
+  C:\CURSE\SAVE isn't the GOG install's C:\SAVE. As the rebuild. Ours' importer: (1)-(5) as seen.
 - *The Hillsfar import* (MergeHillsfarRecord): with a matching .GUY or .CHA, the better abilities, XP and age, gold /
   5 as platinum when worth more, each class to level 1 then trained silently, HP from Hillsfar, items for the charges;
   else a new character (300 platinum). Ours: later.
