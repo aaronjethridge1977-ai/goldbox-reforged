@@ -1,0 +1,9 @@
+# Player 95, from p95d2_stone_ready (the Standing Stones: everyone full, every slot memorized; the grey-robed man
+# thanked: "SEEK RED TO THE SOUTH"): JOURNEY ON, ESSEMBRA (the road to Hap), TRAIL. Fights by tactics; the run
+# (cqk.sh, DOSBox kept) stops at the first screen it has no rule for.
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer PATROL FOREST JOURNEY ON CAMP|seq:go:j,end,Return,t

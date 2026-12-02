@@ -1,0 +1,10 @@
+# Player 95, from p95e1_essembra (the edge of Essembra: everyone full, every slot memorized): JOURNEY ON, HAP, TRAIL.
+# The road's landmark here is fixed (ECL1.80 9364, flag 4CA2, trail or wilderness): 3 black dragons (15,054). Fights by
+# tactics; at "EDGE OF HAP" CAMP, SAVE to slot H (kept only when nobody died).
+area 2:4
+tactics on
+advance GARRET
+default treasure take
+lightloot keepcoins
+answer ENTER CITY JOURNEY ON CAMP|seq:go:j,Return,t
+answer EDGE OF HAP|seq:save:c,s,h,n
