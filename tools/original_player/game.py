@@ -163,6 +163,13 @@ class Game:
     def searching(self):
         """Player 70: SEARCH mode, the scripts' 0x6DCA (1 while searching): the same buffer as the area's cell (seen:
         3:0 0,4, S toggled it 0 -> 1 -> 0 there; DS:0x6DCA and the 0x49D2 buffer stayed 0)."""
+        if orig.GAME_NAME == "curse":
+            # Player 94: Curse's scripts test SEARCH at ECL 0x7ECA (ECL2.4: Kybor's desk, the storage room, the
+            # random patrols' 10% -> 30%): the area bank (zone1, 0x7C00-0x7FFF, words) at the far pointer DS:0x4FB6,
+            # the next after the global bank's 0x4FB2 (Talonius' gdvars.pas order, read only); seen: S on the walking
+            # screen toggles it 0 -> 1 -> 0 (p94 by hand, the hideout 11,0)
+            s, o = self.mem.farptr(0x4FB6)
+            return self.mem.far(s, (o + (0x7ECA - 0x7C00) * 2) & 0xFFFF, 1)[0]
         if orig.GAME_NAME != "pool":
             raise NotImplementedError("searching(): not mapped for %s yet" % orig.GAME_NAME)
         s, o = self.mem.farptr(0x49D6)

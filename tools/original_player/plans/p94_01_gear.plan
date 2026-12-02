@@ -1,0 +1,16 @@
+# Player 94, from p93s2_q1_hideout_door (the sewers 13,15 S, everyone full, every slot memorized): the small gear
+# (Talonius' Curse viewchar.pas / fxengine.pas, read only): the Girdle (special 0x86: CON +1, CHA -1) to GARRET
+# to carry, NOT readied (p94a1: readying it cut GARRET's max HP 79 -> 62: Curse's CON recompute counts only the levels
+# gained since the import, +0xE6, on the rolled HP, +0x12C; fxengine.pas RecalcAbility); the Ioun Stone Pink and Green (0x88, effect 5: CHA +1 under 18) to FAELAR
+# (CHA 17, the party's best: the parlays); the Staff Sling +1 to TOMAS (a cleric's missile weapon). Then S into the
+# Fire Knives' hideout (ECL2.4).
+marker H1
+approved Lead 2026-12-02 13:52 (go ahead into the hideout)
+area 2:3
+trade NESSA GIRDLE|GARRET
+trade TOMAS IOUN|FAELAR
+ready FAELAR +IOUN
+trade NESSA STAFF SLING|TOMAS
+checkpoint a1_gear
+step S
+checkpoint a2_inside

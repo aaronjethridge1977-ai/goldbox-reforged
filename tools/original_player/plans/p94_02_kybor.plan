@@ -1,0 +1,26 @@
+# Player 94, from p94a2_a2_inside (the hideout 11,0 S, everyone full): ECL2.4 read first (lab p94/ecl24.txt): rest is
+# safe only on the hidden passage's squares (event 21: 15,3-8, 6-9,7, 9-15,8, 13,9-10); anywhere else a rest is
+# interrupted. Kybor's desk (event 27, 14,11) gives its pile only with SEARCH on. Events kept off: 4 (the checkpoint's
+# SURRENDER fight), 7 (the leader: the last fight, then NEW_ECL: overland), 24 (the torture room's assassins).
+marker H2
+approved Lead 2026-12-02 13:52 (go ahead into the hideout; Kybor's desk)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|LEAVE
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|NO
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+walk 13,10 avoid 4,7,24,8
+checkpoint b1_passage
+walk 13,11 avoid 4,7,24,8
+search on
+step E
+search off
+checkpoint b2_desk
