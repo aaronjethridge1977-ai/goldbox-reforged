@@ -47,6 +47,11 @@ wrong version openable with a warning). **Step 1 done (main chat 183):** `scenes
 (`GameLibrary`: the rows from content and the folders; `Launcher`: the list, sort, filter, keys and mouse);
 `content/library.json` (the titles not yet supported); `series` and `year` in each game.json. Not yet the first
 screen: step 2 makes it so.
+**Step 2 done (main chat 183):** the library is the first screen (`run/main_scene` = `scenes/launcher.tscn`); a run with
+any argument after `--`, or `GBR_GAME`, or `--game=` / `--game-path=` skips it to `scenes/main.tscn` as before (the lab,
+the checks, the bot, the replays). Opening a game: `GameData.choose()` (the game and its folder, before anything of
+the game loads), "Last played" written ([launcher] last_<id>), the game's scene. The start menu's **LIBRARY** (only
+when opened from the library) restarts the program (`Launcher.restart`).
 
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".

@@ -195,6 +195,8 @@ func _show_menu() -> void:
 	_items.append("PARTY CREATION")
 	_items.append("SETTINGS")
 	_items.append("ABOUT")
+	if GameData.from_library:
+		_items.append("LIBRARY")     # back to the game library (main chat 183, docs/launcher.md step 2)
 	_items.append("EXIT")
 	_sel = clampi(_sel, 0, _items.size() - 1)
 	_draw()
@@ -453,6 +455,8 @@ func _pick(item: String) -> void:
 			_stage = "about"
 			_about_sel = 0
 			_draw()
+		"LIBRARY":
+			Launcher.restart(get_tree())
 		"EXIT":
 			get_tree().quit()
 

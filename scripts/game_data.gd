@@ -24,6 +24,19 @@ const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse"
 
 static var _game_id := ""
 static var _game := {}
+## The launcher's choice (main chat 183, docs/launcher.md step 2): the game and the folder it was found in, set once
+## before anything game-specific loads; from_library: the game was opened from the library (its start menu offers
+## the way back).
+static var chosen_path := ""
+static var from_library := false
+
+
+## The library opens game `id` found in `path` (before the game's scene loads; nothing of a game is cached yet).
+static func choose(id: String, path: String) -> void:
+	_game_id = String(GAME_ALIASES.get(id, id))
+	_game = {}
+	chosen_path = path
+	from_library = true
 
 
 ## The loaded game's id ("poolrad", "curse"): the content folder's name.
@@ -162,6 +175,8 @@ static func save_game_path(path: String) -> void:
 
 static func _candidates() -> PackedStringArray:
 	var result := PackedStringArray()
+	if chosen_path != "":
+		result.append(chosen_path)
 	for arg in OS.get_cmdline_user_args() + OS.get_cmdline_args():
 		if arg.begins_with("--game-path="):
 			result.append(arg.trim_prefix("--game-path=").trim_prefix("\"").trim_suffix("\""))

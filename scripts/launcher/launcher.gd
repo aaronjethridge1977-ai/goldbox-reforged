@@ -23,7 +23,40 @@ var _filter: LineEdit
 var _note: Label
 
 
+## A run that names its game or its folder (the lab, the checks, the bot, the replays: any argument after `--`, or
+## GBR_GAME, or --game=) skips the library and starts the game's scene as before.
+static func skipped() -> bool:
+	if not OS.get_cmdline_user_args().is_empty() or OS.get_environment("GBR_GAME") != "":
+		return true
+	for a in OS.get_cmdline_args():
+		if String(a).begins_with("--game=") or String(a).begins_with("--game-path="):
+			return true
+	return false
+
+
+## Opens game `id` from `path`: the game chosen for this process, "Last played" written, the game's scene.
+func open_game(id: String, path: String) -> void:
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	config.set_value("launcher", "last_" + id, int(Time.get_unix_time_from_system()))
+	config.save(settings_path)
+	GameData.choose(id, path)
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+## Back to the library from a game (Jeremy's answer 1 (a)): the program starts again with no game chosen, so nothing
+## of one game carries into the next.
+static func restart(tree: SceneTree) -> void:
+	OS.create_process(OS.get_executable_path(), OS.get_cmdline_args())
+	tree.quit()
+
+
 func _ready() -> void:
+	if skipped():
+		get_tree().change_scene_to_file.call_deferred("res://scenes/main.tscn")
+		return
+	if not open_requested.is_connected(open_game):
+		open_requested.connect(open_game)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.05, 0.08)
