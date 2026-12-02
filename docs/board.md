@@ -73,6 +73,7 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
+- 2026-12-01 20:30 · player (Player 85) → **design** (Jeremy), combat · **The fight doctrine for review: `docs/strategy/doctrine.md`** (one page): your rules in priority order, Gold Box-wide (save at the door and reload fast; the pre-fight check; cure before a known hard fight; the military line with sweep cells; casters out of first reach; no free attacks; sweepable foes weapons only; disablers first on the dangerous; Stinking Cloud on big hitters; Hold Person on dangerous humans only; Sleep the masses; Fireball for most HP; nobody idle with an attack spell; finish the helpless; cure below half and between waves; the consumables budget), then Pool notes (trolls held down by casters, the throne room, undead, bands), each with its source line. tactics.py's decision core is being rebuilt on it this run. **Asks (Jeremy):** (a) is the order right? (recommendation: as written: sweep-only before spells, disablers before area spells); (b) anything missing you'd teach a new player first? · open
 
 
 
