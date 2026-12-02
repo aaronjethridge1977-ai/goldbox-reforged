@@ -1316,6 +1316,55 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 92 (2026-12-02): Curse: the Thieves' Guild (FIX, the Fire Knives, the treasure room); CONTINUE fixed; the ledger reads Curse
+
+Lab `p92/` (copied from `p91/`; `shot.py`: drv's keys, then the frame to /tmp/p92_s.png with its lit rows marked).
+Unattended (the Lead's 11:38: go on, FIX in the guild first; 11:39: the six idle CONTINUE rounds; 12:31: read
+docs/strategy/curse-xp-route.md before leaving the guild).
+
+### The guild (Cluebook pp.8-10; the guild is GEO2 block 1's x 8-15: guild x + 8)
+
+Found by hand first (drv, `shot.py`), then by plan where a fight could come.
+
+| step | how | result |
+|---|---|---|
+| the alley | by hand from `p91b6_t7_wave1` (2,0 W): E to 3,0, S to 3,4 ("THE DARK ALLEYWAYS LOOK SAFER"), E 4,4, N 4,3, E 5,3, 6,3 ("'PSST. COMMERE.'"), 7,3: "A THIEF APPEARS ... DO YOU ACCEPT?" YES | the guild, 9,3 S: the guildmaster "CARE TO REST?" YES: camp |
+| FIX (G1) | by hand in that camp: MEMORIZE queues the free slots (ALWYN, TOMAS: 3 Cure Light Wounds, Cure Serious Wounds; NESSA: Knock, Ice Storm; FAELAR: Stinking Cloud, Minor Globe), then FIX | 12:41 -> 14:21, everyone full, every slot memorized (the save's +0x1E lists): **`p2start/p92h1_g1_fixed`** |
+| the Fire Knives (G2) | `plans/p92_01_guild.plan`: one step E (the talk, the side door bursts): 2 Fire Knives, 15 thieves; tactics | p92a1-a2 stalled on the tool (below), **p92a3-a5 won, nobody down**; the guildmaster dies (journal 4); the pile 32 plain items (daggers, leather): `p92a5_g2_knives` |
+| the kennels (G3) | `plans/p92_02_door.plan`: E into 6 (the guest book), S down the corridor, the door E of 11,7 LOCKED (BASH PICK KNOCK EXIT): the plan's snap pressed Enter = the lit BASH, and it gave; 1 Fire Knife, 8 fighting dogs; on to 12,5 | won, nobody down (DURGIN 35/42): **`p92b2_g3_door`** |
+| the treasure room (G4) | `plans/p92_03_treasure.plan`: E onto the door, KNOCK (NESSA's, spent: no caster asked) | "YOU HAVE FOUND THE TREASURE ROOM": 10 items, all taken: 4 potions, the Dust (+5, GARRET), Ioun Stone Deep Red, 2 MU scrolls (Fear / Fire Shield / Fumble; Magic Missile / Dimension Door / Feeblemind), Long Sword +1, Banded Mail +1; 33 pp each after SHARE |
+| the gear, FIX | by hand: GARRET readies the Banded Mail +1 (AC 3 -> 2), FAELAR the Long Sword +1 (THAC0 12 -> 11, damage +3 -> +4), the old ones dropped; the ioun stone NESSA -> DURGIN, readied (DEX 13 -> 14: nobody reaches 15's AC bonus, DURGIN's thief skills gain); FIX | **`p92h2_g4_fixed`**; Curse's FIX re-memorizes only what MEMORIZE has queued: `plans/p92_04_memorize.plan` queues the spent spells and RESTs (NESSA's Knock slot: a third Stinking Cloud): **`p92c2_g4b_memorized`** (every slot full but TOMAS's Dispel Magic, cast at the Fire Knives) |
+| to the sewers | `plans/p92_05_exit.plan`: the clerics' scrolls to NESSA (`p92d1_g5_scrolls`); `walk 10,14 avoid 99` (the guild's squares are nearly all events: a plain walk finds no route); "SOME RUNNING THIEVES": REMAIN CALM; two fights at 8,10 (Fire Knives and thieves; the dogs' howl); the door 10,13 -> 10,14 LOCKED (BASH PICK EXIT): PICK | p92d3: both fights won; p92d4-d5 stopped on the camp heal (below); **p92d6**: won, healed (2 cures, a 2-day rest), `g5_scrolls~w6f3` (`p2start/p92d6_g5w`), PICK failed, then the menu offers BASH only; `plans/p92_06_down.plan` (p92e1): PICK worked on this seed, 10,15 (`p92e1_g8_exitsq`); `plans/p92_07_sewers.plan` (p92e2): S: "YOU ARE ENTERING THE FOUL SMELLING ... SEWERS": **`p2start/p92e2_s1_sewers`** (2:3, everyone full) |
+
+Second looks: the DEX order (GARRET's sheet DEX 12 = the save's fourth pair), the Banded Mail +1 (the sheet's AC 2),
+the load word (three sheets' ENCUMBRANCE).
+
+### The tools
+
+- **CONTINUE BATTLE (the Lead's 11:39):** the rounds went on while anyone was 4 HP down, but the doctrine casts a cure
+  between waves only below 3/4 (rule 15): p91b6 had six rounds of nothing. Now `tactics._cure_due` asks the doctrine's
+  bar (`doctrine.WAVEBAR`): p92a3's Fire Knives ended at once (GARRET 74/79); p92b2's dogs went 5 rounds, each with a
+  cure, and stopped when nobody was below the bar.
+- **Allies:** a figure refused twice at ATTACK ALLY? is an ally by number in tactics, but only ally *names* reached the
+  doctrine: p92a1's guild THIEF (figure 13, fighting for the party) stayed the doctrine's target and the fighters
+  guarded round after round. The numbers go too (`ally_n`). And two refusals on THIEFs made every THIEF an ally while
+  the Fire Knives' own thieves stood (p92a2): no name rule for a name whose figures have fallen in the fight.
+- **The take:** `lightloot keepcoins` (Tilverton's chase) dropped magic items over weight 1 (Pool's finale rule): it
+  keeps magic and missiles now; the pile is logged once a fight (each item, * where the take rule wants it).
+- **The camp heal** reads Curse's counted spell rows ("CURE LIGHT WOUNDS (2)", p92d4) and sets its rest with
+  Curse's keys (REST DAYS HOURS MINS ADD SUBTRACT EXIT: D H M A S, seen in DOSBox; Pool's Y H M I D, p92d5).
+- **`walk` in the guild:** its squares are nearly all events (64): `walk x,y avoid 99`.
+- **`ledger.py` reads Curse** (orig.G rec: coins +0xFB, load +0x187, base movement +0xE4, STR +0x11 / +0x1D; items
+  in `CHRDAT<x><n>.SWG`, Pool's 63-byte records; Curse's 100 spell names): on `p92c2_g4b_memorized` every member's
+  worked-out movement equals the save's own current movement byte (+0x1A5) and the loads match the sheets. **Pool
+  still behaves:** the ledgers of `e88done` and `t87home` unchanged, `ledger_tests.py` passes, the hall run p92p1 26
+  keys (as p91a2).
+
+**Open:** NESSA's darts are not readied (4 stacks); TOMAS's Dispel Magic slot. Next: the sewers (curse.md 2a part 2,
+curse-xp-route.md part 1 step 2): **train at the guild's secret hall in the sewers' hidden chambers (ECL2.3 event 14,
+x 13-15, y 6-15) before the hideout** (ALWYN, TOMAS, NESSA, DURGIN qualify now); the Knight (13,10): answer, don't
+fight; the otyughs at 6: parley and agree.
+
 ## Player 91 (2026-12-02): the fight layer plays Curse; Tilverton T4-T7: both guard waves beaten
 
 Lab `p91/` (copied from `p90/`; `cload.sh` puts a p2start save in Curse's slot I without a run). Unattended (the Lead's
