@@ -63,9 +63,16 @@ var _cursor := 0
 # ADD's list: which waiting characters were added while it is open (shown "* NAME"; main chat 102).
 var _added: Array[bool] = []
 var _list: Array[int] = []
+## A game whose ADD asks where from (Curse: content/<game>/game.json "party_add"; main chat 183): the files listed for the
+## source chosen ({name, shown, path, import, member}), and the session's flags (the original sets them as it scans
+## the party at each ADD and never clears them till the menu closes).
+var _files: Array = []
+var _add_evil := false
+var _add_paladin := ""
 var _scr: GameScreen
 var _note := Label.new()               # what happened, for the bot's log
 var _row24 := ""                       # P57: training's refusal, on row 24 for a moment
+var _row24_color := GameScreen.YELLOW
 var _sheet: CharacterSheet
 var _rng := RandomNumberGenerator.new()
 
@@ -164,14 +171,24 @@ func _refresh() -> void:
 				_scr.menu_line(24, YES_NO, 22, EclVM.menu_lit(YES_NO.size()))
 			else:
 				_scr.text(0, 24, "CONGRATULATIONS...", GameScreen.GREEN)
+		"add_from":
+			var q := String(_add_cfg().get("prompt", "ADD FROM WHERE?"))
+			_scr.text(0, 24, q, MAGENTA)
+			_scr.menu_line(24, _add_words(), q.length() + 1, EclVM.menu_lit(_add_words().size()))
 		"add":
-			for i in roster.size():
-				var shown: String = ("* " if i < _added.size() and _added[i] else "") + roster[i].name
-				_scr.text(1, 2 + i, shown, GameScreen.WHITE if i == _cursor else GameScreen.CYAN)
+			for i in _add_count():
+				var shown: String = ("* " if i < _added.size() and _added[i] else "") + _add_name(i)
+				if i == _cursor and GameScreen.inverse_highlight():
+					_scr.text_inverse(1, 2 + i, shown, GameScreen.WHITE)
+				else:
+					_scr.text(1, 2 + i, shown, GameScreen.WHITE if i == _cursor else int(_add_cfg().get("list_color", GameScreen.CYAN)))
 				_scr.list_line(2 + i, i)
 			_scr.list_chosen(_cursor)
-			_scr.text(0, 24, "ADD A CHARACTER:", MAGENTA)
-			_scr.menu_line(24, ["ADD", "EXIT"], 17, _pick)
+			if _row24 != "":
+				_scr.text(0, 24, _row24, _row24_color)
+			else:
+				_scr.text(0, 24, "ADD A CHARACTER:", MAGENTA)
+				_scr.menu_line(24, _add_cfg().get("list_menu", ["ADD", "EXIT"]), 17, _pick)
 		"learn":
 			# The original (Player 3's still after ELWEN trained): "<NAME>'S" cyan and " SPELLS TO
 			# CHOOSE FROM" green on row 1, rope on row 2; from row 5 a level heading (magenta,
@@ -206,7 +223,7 @@ func _refresh() -> void:
 			match _mode:
 				"menu":
 					if _row24 != "":
-						_scr.text(0, 24, _row24, GameScreen.YELLOW)
+						_scr.text(0, 24, _row24, _row24_color)
 					else:
 						_scr.text(0, 24, "CHOOSE A FUNCTION", MAGENTA)
 				"confirm_drop":
@@ -255,11 +272,18 @@ func _open_save_list() -> void:
 ## (main chat 124, DOSBox at 3:11 at speed 4: TRAINING COSTS 1000 GP. 0.2-0.9 s; at speed 0 it lasts no time).
 ## The wait reads no keys (a plain Delay): one typed meanwhile stays in the BIOS buffer and the menu after takes the
 ## last (main chat 125, DOSBox at 3:11, speed 4: End, End during TRAINING COSTS 1000 GP. moved the light once).
-func _say_24(text: String) -> void:
+func _say_24(text: String, color: int = GameScreen.YELLOW, then_blank := false, per_speed := 0.225) -> void:
 	_row24 = text
+	_row24_color = color
 	_noting = true
 	_refresh()
-	await SafeWait.secs(self, CampScreen.TEXT_SPEED * 0.225)     # P104: speed 4's pace whatever SETTINGS says
+	await SafeWait.secs(self, CampScreen.TEXT_SPEED * per_speed)     # P104: speed 4's pace whatever SETTINGS says
+	if then_blank and _row24 == text:
+		# Curse's paladin refusal pauses again on the cleared row (main chat 183, DOSBox: ~0.1 s each at the lab's speed).
+		_row24 = " "
+		_refresh()
+		await SafeWait.secs(self, CampScreen.TEXT_SPEED * per_speed)
+		text = " "
 	_noting = false
 	if _row24 == text:
 		_row24 = ""
@@ -534,13 +558,32 @@ func _unhandled_input(event: InputEvent) -> void:
 				_who().spell_book[_list[_cursor] - 1] = 1
 				_note.text = "%s LEARNS %s." % [_who().name, spells.names[_list[_cursor]].to_upper()]
 				_show_menu()
+		"add_from":
+			var words := _add_words()
+			var word := ""
+			if enter:
+				word = words[EclVM.menu_lit(words.size())]
+			elif esc:
+				word = String(_add_cfg().get("exit", "EXIT"))
+			elif key == KEY_LEFT or key == KEY_RIGHT or key == KEY_COMMA or key == KEY_PERIOD:
+				EclVM.menu_step(words.size(), -1 if key in [KEY_LEFT, KEY_COMMA] else 1)
+				_refresh()
+			else:
+				for w in words:
+					if String(w).unicode_at(0) == key:
+						word = w
+						break
+			if word != "":
+				_add_source(word)
 		"add":
-			if (up or down) and not roster.is_empty():
-				_cursor = (_cursor + (1 if down else -1) + roster.size()) % roster.size()
+			if (up or down) and _add_count() > 0:
+				_cursor = (_cursor + (1 if down else -1) + _add_count()) % _add_count()
 				_refresh()
 			elif key == KEY_LEFT or key == KEY_RIGHT or key == KEY_COMMA or key == KEY_PERIOD:
 				_pick = 1 - EclVM.menu_lit(2)
 				_refresh()
+			elif (key == KEY_A or (enter and EclVM.menu_lit(2) == 0)) and not _add_cfg().is_empty():
+				_add_file(_cursor)
 			elif key == KEY_A or (enter and EclVM.menu_lit(2) == 0):
 				# Main chat 102 (DOSBox): the list stays open, the added one marked "* NAME" and still lit;
 				# ADD on an added one does nothing. Main chat 104 (DOSBox, GAME.OVR 0x1CB26-0x1CBF5; checks 395, 396,
@@ -575,11 +618,173 @@ func _room_for(m: PartyMember) -> bool:
 
 ## Leaves ADD's list: the added ones leave the waiting list (main chat 102).
 func _close_add() -> void:
+	if not _add_cfg().is_empty():
+		for i in _files.size():
+			if i < _added.size() and _added[i] and _files[i].has("member"):
+				roster.erase(_files[i].member)
+		_files = []
+		_added = []
+		_show_menu()
+		return
 	for i in range(roster.size() - 1, -1, -1):
 		if i < _added.size() and _added[i]:
 			roster.remove_at(i)
 	_added = []
 	_show_menu()
+
+
+# --- ADD from where (Curse; main chat 183) ---------------------------------------------------
+
+func _add_cfg() -> Dictionary:
+	return GameData.game().get("party_add", {})
+
+
+func _add_words() -> Array:
+	var out: Array = []
+	for s in _add_cfg().get("sources", []):
+		out.append(String(s.word))
+	out.append(String(_add_cfg().get("exit", "EXIT")))
+	return out
+
+
+func _add_count() -> int:
+	return _files.size() if not _add_cfg().is_empty() else roster.size()
+
+
+func _add_name(i: int) -> String:
+	return String(_files[i].shown) if not _add_cfg().is_empty() else roster[i].name
+
+
+## The source picked at ADD FROM WHERE?: its list, or back to the menu when it is empty (the original: LoadCharlist
+## found nothing) or on EXIT / Esc.
+func _add_source(word: String) -> void:
+	var src := {}
+	for s in _add_cfg().get("sources", []):
+		if String(s.word) == word:
+			src = s
+	_files = _scan_source(src) if not src.is_empty() else []
+	if _files.is_empty():
+		_show_menu()
+		return
+	_cursor = 0
+	_pick = 0
+	_added = []
+	_added.resize(_files.size())
+	_added.fill(false)
+	_mode = "add"
+	_refresh()
+
+
+## The save folder's files of the source's kinds (LoadCharlist's scan): each kind's files sorted by name (DOSBox's
+## order), the right size, not an NPC's (the npc byte over 0x7F), not named as a member. The first source (the game's
+## own) also lists ours' removed members still waiting (ours keeps them in the roster, not as .GUY files, yet).
+func _scan_source(src: Dictionary) -> Array:
+	var out: Array = []
+	var members := {}
+	for m in party:
+		members[(m as PartyMember).name.left(15)] = true
+	for sc in src.get("scan", []):
+		for f in GameData.list_files(game_path, String(sc.ext)):
+			var path := game_path.path_join(f)
+			var d := GameData.read_bytes(path)
+			if d.size() != int(sc.size):
+				continue
+			var name := ""
+			if sc.has("cname"):
+				var at := String(sc.cname).hex_to_int()
+				for i in 16:
+					if at + i >= d.size() or d[at + i] == 0:
+						break
+					name += char(d[at + i])
+			else:
+				for i in mini(d[0], 15):
+					name += char(d[1 + i])
+			if sc.has("npc") and d[String(sc.npc).hex_to_int()] > 0x7F:
+				continue
+			if members.has(name.left(15)):
+				continue
+			var shown := name
+			if sc.has("note") and f.get_basename().length() == 8:
+				shown = name.rpad(15) + String(sc.note) + f[6]
+			out.append({"name": name, "shown": shown, "path": path, "import": String(src.get("import", ""))})
+	var first: Array = _add_cfg().get("sources", [])
+	if not first.is_empty() and src == first[0]:
+		for m in roster:
+			if not members.has((m as PartyMember).name.left(15)):
+				out.append({"name": m.name, "shown": m.name, "path": "", "import": "", "member": m})
+	return out
+
+
+func _add_member(e: Dictionary) -> PartyMember:
+	if e.has("member"):
+		return e.member
+	match String(e.import):
+		"pool":
+			return PoolImport.member(e.path, party.size(), game_path)
+		"":
+			return PartyMember.load_files(e.path, e.path)
+	return null      # Hillsfar's import: not built (docs/known-differences.md)
+
+
+## ADD on a listed file (AddCharacterMenu): an empty party takes anyone; else the one joins unless already in the party
+## (name and random id), there is no room (six player characters, eight in all), or one of the three refusals holds.
+## The list closes once six player characters or eight in all are in the party.
+func _add_file(i: int) -> void:
+	if i >= _files.size() or _added[i]:
+		return
+	var m := _add_member(_files[i])
+	if m == null:
+		return
+	if party.is_empty():
+		party.append(m)
+		_added[i] = true
+		_sel = 0
+		_refresh()
+		return
+	var players := 0
+	var rangers := 0
+	var dup := false
+	for p in party:
+		var q := p as PartyMember
+		if q.name == m.name and q.raw[0xAB] == m.raw[0xAB]:
+			dup = true
+			break
+		if q.npc < 0x80:
+			players += 1
+		if q.level_in(4) > 0:
+			rangers += 1
+		if _is_evil(q):
+			_add_evil = true
+		if q.level_in(3) > 0:
+			_add_paladin = q.name
+	var max_rangers := int(_add_cfg().get("max_rangers", 3))
+	var room := players < 6 if m.npc < 0x80 else party.size() < 8
+	var paladin_no := m.level_in(3) > 0 and _add_evil
+	var ranger_no := m.level_in(4) > 0 and rangers >= max_rangers
+	var evil_no := _is_evil(m) and _add_paladin != ""
+	if not dup and room and not paladin_no and not ranger_no and not evil_no:
+		party.append(m)
+		_added[i] = true
+		_sel = party.size() - 1
+		if m.npc < 0x80:
+			players += 1
+		_refresh()
+	else:
+		# Curse's bottom-line note: green, a pause of the game speed x 100 ms (Talonius' Curse PauseOnly), cleared.
+		var per := float(_add_cfg().get("pause_per_speed", 0.1))
+		if paladin_no:
+			await _say_24(String(_add_cfg().get("refuse_paladin", "")), GameScreen.GREEN, true, per)
+		elif ranger_no:
+			await _say_24(String(_add_cfg().get("refuse_rangers", "")), GameScreen.GREEN, false, per)
+		elif evil_no:
+			await _say_24(String(_add_cfg().get("refuse_evil", "%s")) % _add_paladin, GameScreen.GREEN, false, per)
+	if players > 5 or party.size() > 7:
+		_close_add()
+
+
+## Evil: lawful, neutral or chaotic evil (the record's alignment 2, 5 or 8).
+static func _is_evil(m: PartyMember) -> bool:
+	return m.raw.size() > 0xA0 and (m.raw[0xA0] + 1) % 3 == 0
 
 
 func _function(item: String) -> void:
@@ -607,7 +812,14 @@ func _function(item: String) -> void:
 				_sheet.open(party, "PARTY", _sel, false, 0, true)
 				_sheet.no_use = true     # the hall's VIEW: no USE (CharacterSheet.no_use)
 		"ADD CHARACTER TO PARTY":
-			if not roster.is_empty():
+			if not _add_cfg().is_empty():
+				_add_evil = false
+				_add_paladin = ""
+				_files = []
+				_pick = 0
+				_mode = "add_from"
+				_refresh()
+			elif not roster.is_empty():
 				_cursor = 0
 				_pick = 0
 				_added = []

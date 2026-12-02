@@ -8,6 +8,24 @@
 	"start_speed": 4,
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
 	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
+	"menus": {"inverse_highlight": true},
+	"party_add": {
+		"_about": "The party menu's ADD (main chat 183; seen in DOSBox, lab data/c183/add, and Talonius' Curse chargen.pas AddCharacterMenu and saveload.pas LoadCharlist, read only): ADD FROM WHERE? asks for the source; each source lists the save folder's files of its kinds and size, sorted by name per kind (as DOSBox lists them), the name (16 bytes, length first, at 0; Hillsfar's a C string at 4) padded to 15 and the note for a saved game's file (its seventh letter); a file whose npc byte is over 0x7F, or whose name is a member's, is left out. An empty list goes back to the menu. Refusals (row 24, green, a pause; the paladin's pauses twice): a paladin when an evil member is in the party, a ranger when three are, an evil one when a paladin is (named).",
+		"prompt": "ADD FROM WHERE?",
+		"sources": [
+			{"word": "CURSE", "scan": [{"ext": "GUY", "size": 422, "npc": "0xF7"}]},
+			{"word": "POOL", "import": "pool", "scan": [{"ext": "CHA", "size": 285, "npc": "0x84"}, {"ext": "SAV", "size": 285, "npc": "0x84", "note": "FROM SAVED GAME "}]},
+			{"word": "HILLSFAR", "import": "hillsfar", "scan": [{"ext": "HIL", "size": 188, "cname": "0x4"}]}
+		],
+		"exit": "EXIT",
+		"list_color": 10,
+		"list_menu": ["ADD ", "EXIT"],
+		"max_rangers": 3,
+		"pause_per_speed": 0.1,
+		"refuse_paladin": "PALADINS DO NOT JOIN WITH EVIL SCUM",
+		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
+		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
+	},
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"creation": {

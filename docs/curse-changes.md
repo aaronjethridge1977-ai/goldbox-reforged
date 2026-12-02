@@ -52,8 +52,14 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    SAVE, a files list). Curse's spell slots 1-3 now load (they didn't: casters had none in ours). **The Pool import's
    converter** (`PoolImport`, `content/curse/import.json`): on Player 89's DOSBox import of party A the six records
    ours imports, works out and writes are the original's but for its own work at load (the poison save, C4; the thief
-   skills by race; 0xF2, 0x189) and pointer bytes (lab `data/c182/imp`). Open: the party menu's ADD (Curse / Pool /
-   Hillsfar, the add list, the three refusals) calling it; the load-time work; memorized slots past 21, spell slots 4-5.
+   skills by race; 0xF2, 0x189) and pointer bytes (lab `data/c182/imp`). **Main chat 183, done:** the party menu's ADD for Curse (`content/curse/game.json` "party_add"): ADD FROM WHERE? CURSE
+   POOL HILLSFAR EXIT; each source's files in the save folder (.GUY 422; .CHA and saved games' .SAV 285, "FROM SAVED GAME
+   <x>"; .HIL 188), sorted per kind, NPCs and members left out; POOL calls `PoolImport.member()`; the three refusals
+   (green, game speed x 100 ms; the paladin's twice) and the limits (six player characters, eight in all; the list
+   closes then); the highlighted word and list line in inverse (`GameScreen.inverse_highlight()`, game.json "menus").
+   **Seen** (lab `data/c183/add`): ours' ADD FROM WHERE? and POOL's list equal the original's cell for cell but the
+   frame. Open: REMOVE writing <NAME>.GUY (ours keeps a roster); the Hillsfar import; the load-time work; memorized
+   slots past 21, spell slots 4-5.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new
@@ -936,6 +942,13 @@ Not yet checked in DOSBox unless it says so.
   CHARLIST.TXT (the add list scans files); every load works the record and class out again. Ours: per game.
 - *The add list* (LoadCharlist): Curse's .GUY (422), Pool's .CHA and saved games' CHRDAT .SAV (285; "from saved game
   x") and Hillsfar's .HIL (188); other sizes, NPCs and members already in the party skipped.
+- **Seen in DOSBox (main chat 183, lab `data/c183/add`, poked Pool .CHA files):** ADD FROM WHERE? over a cleared frame,
+  CURSE lit; POOL's list sorted by name per kind (.CHA, then .SAV: TOMAS FROM SAVED GAME K at column 16), an NPC's
+  CHRDATH7.SAV and the 422-byte .SAVs left out; names green, the lit one inverse; "ADD A CHARACTER: ADD  EXIT" (the
+  word is "ADD " with its space). PALLY (paladin) in: VILE (lawful evil) "PALLY WILL TOLERATE NO EVIL!"; three rangers
+  in, the fourth "TOO MANY RANGERS IN PARTY"; VILE in: PALLY "PALADINS DO NOT JOIN WITH EVIL SCUM" then a blank pause;
+  each about 0.1 s at the lab's speed (PauseOnly: speed x 100 ms); the sixth player character closes the list, the
+  last added lit. REMOVE wrote PALLY.GUY; ADD, CURSE listed PALLY and ZAMMU (.GUY). As the rebuild.
 - *The Pool import* (ConvertPoolRecord): field by field into the 422-byte record; each ability clamped to the race's
   range; all money replaced by 300 platinum (checked in the rebuild); known spells 1-56 with 36 cleared; only the
   racial effects kept (18, 26, 47, 48, 97, 107, 124); **Pool's items never read**, though the readied slots are

@@ -118,6 +118,22 @@ func text(col: int, row: int, s: String, color: int = WHITE) -> void:
 		put_glyph(col + i, row, glyph(s.unicode_at(i)), color)
 
 
+## The highlight drawn in inverse, black on the colour (Curse's MenuHorizontal and MenuVertical; Pool draws the colour
+## on black): the game's content says (game.json "menus" "inverse_highlight"; main chat 183, DOSBox: ADD's list and words).
+static var _inverse := -1
+
+
+static func inverse_highlight() -> bool:
+	if _inverse < 0:
+		_inverse = 1 if bool(GameData.game().get("menus", {}).get("inverse_highlight", false)) else 0
+	return _inverse == 1
+
+
+func text_inverse(col: int, row: int, s: String, color: int = WHITE) -> void:
+	img.fill_rect(Rect2i(col * 8, row * 8, s.length() * 8, 8), EGA[color])
+	text(col, row, s, 0)
+
+
 func text_px(x: int, y: int, s: String, color: int = WHITE) -> void:
 	for i in s.length():
 		put_glyph_px(x + i * 8, y, glyph(s.unicode_at(i)), color)
@@ -170,8 +186,11 @@ func menu_line(row: int, items: Array, col: int = 0, selected: int = -1) -> void
 		var s := String(it)
 		if s == "":
 			continue
-		text(c, row, s.substr(0, 1), WHITE)
-		text(c + 1, row, s.substr(1), WHITE if i == selected else GREEN)
+		if i == selected and inverse_highlight():
+			text_inverse(c, row, s, WHITE)
+		else:
+			text(c, row, s.substr(0, 1), WHITE)
+			text(c + 1, row, s.substr(1), WHITE if i == selected else GREEN)
 		_menu_hits.append([row, c, c + s.length() - 1, s, s.substr(0, 1)])
 		c += s.length() + 1
 		i += 1

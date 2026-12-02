@@ -28,5 +28,9 @@ None known.
 
 Kept apart from Pool's list: Curse is being built (main chat 182 on). Lines for differences found and not yet fixed.
 
-- The Pool import (PoolImport, not yet called from a menu): the original works out the saves, the thief skills by race and the bytes 0xF2 and 0x189 again as an imported member loads (a dwarf's poison save 11 -> 15, original-bugs C4; DURGIN's thief skills +7); ours keeps Pool's. Game state; new area (the import); main chat 182, lab data/c182/imp.
+- The Pool import (PoolImport, called from the party menu's ADD, POOL since main chat 183): the original works out the saves, the thief skills by race and the bytes 0xF2 and 0x189 again as an imported member loads (a dwarf's poison save 11 -> 15, original-bugs C4; DURGIN's thief skills +7); ours keeps Pool's. Game state; new area (the import); main chat 182, lab data/c182/imp.
+- REMOVE in the party menu: Curse saves the member as <NAME>.GUY in the save folder (asking "Overwrite <name>?" when one exists, a new file name on NO) and ADD, CURSE lists the .GUY files; ours keeps the removed member in the game's roster and lists it after the .GUY files. Game state (files) and input; new area; main chat 183.
+- ADD, HILLSFAR: Curse lists the save folder's .HIL files (188 bytes) and merges or makes the character; ours lists them, but ADD on one does nothing (the Hillsfar import not built). Game state; new area; main chat 183.
+- The frames: Curse draws its own frame (grey rope, lab data/c183/add/a3.png); ours draws Pool's tiles on every Curse screen. Display; main chat 183.
+- Highlights: Curse draws the highlighted word and list line in inverse (black on white); ours does it on the bottom-line menus and ADD's list (main chat 183), the other lists still as Pool's (white on black). Display; docs/curse-changes.md "menucore".
 - CLEAR BOX (0x3D): Curse redraws the frame, the party list and the place line and puts the picture's first frame back; ours does nothing. Display; ECL2 block 4 (before NEW_ECL 80) and ECL3 block 16; docs/curse-changes.md "eclvm".
