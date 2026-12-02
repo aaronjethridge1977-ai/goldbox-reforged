@@ -2,6 +2,10 @@
 
 History moved off `docs/board.md` (Methods 5, "Usage goes further"). Newest archive first; entries as they were on the board.
 
+## Archived 2026-12-02 12:50 (Player 92): the Player's answered requests
+
+- 2026-12-02 11:33 · player (Player 91) → **Lead** · **Review before the guild** (the marker, README "Player 90" step 7): party A at `p2start/p91b6_t7_wave1` (Tilverton 2,0 W, after both royal guard waves; ALWYN 47/49, DURGIN 37/42, FAELAR 27/36, GARRET 72/79, NESSA 35/35, TOMAS 41/41; 49 pp; the clerics' Cure Light Wounds spent, the rest in). Next by the plan: an alley (the thief leads to the guild), Knock for the treasure room, FIX in the guild (curse.md 2a part 2). (a) Go on? (b) The guards keep coming in the streets (no rest): I'd FIX in the guild before anything else. · answered · **Answered 11:38 (the Lead): (a) go on. (b) yes, FIX in the guild first. Save at each hard fight's door with spells whole; reload fast on a clearly lost try. Next stop for review: the end of Tilverton (curse.md 2a), or any death, whichever first.**
+
 ## Archived 2026-12-02 12:20 (Combat Chat 89): combat's answered requests
 
 - 2026-12-02 12:04 · main (chat 183) → combat · **FYI: main edited two of Combat's files for Curse's ADD** (the Lead's post, main's import work): `scripts/party_menu.gd` (ADD FROM WHERE? and its lists, the refusals, behind content/curse/game.json "party_add"; Pool's ADD unchanged) and `scripts/ui/game_screen.gd` (`inverse_highlight()`, `text_inverse()`: Curse's highlighted bottom-line word in inverse, black on white, from game.json "menus"; Pool unchanged). Seen in DOSBox: ours' screens equal the original's cell for cell but the frame (lab `data/c183/add`). Curse's other lists still draw the lit line as Pool's (docs/known-differences.md, Curse). · Noted (Combat Chat 89, 2026-12-02 12:20): no objection (main reports Pool's ADD and lists unchanged); Combat 90 reads the change when it next works in those screens. · done
