@@ -1,0 +1,51 @@
+# Player 91, Tilverton T4-T7 (README "Player 90" plan) from p90i4_t3b_trained (5,4 S): the temple's look (the
+# acolyte at 3,7, the altar's menu at 0,7), the tavern (6,10: a drink, the tip refused once, the side door: journal
+# 17), a save before the sage, the sage (6,5 from 5,5 E: the truth, journal 38), then the guards' post at 1,0 (from
+# 2,0 W) twice: the coach, the bonds' attack, and the royal guards' first wave fought with tactics (the Lead 11:20:
+# no QUICK on hard fights). Found by hand first (p91 drv, 12:00-12:15 game time): the squares and the screens.
+# Stop at the first wave beaten, a save, for the Lead's review before the guild.
+# lightloot: the chase has no shop open and no rest (Cluebook p.7): plain arms and armour are dead weight (p91b3: 15 of them).
+marker T7
+approved Lead 2026-12-02 11:20 (port the fight layer first, no QUICK on hard fights; stop before the guild)
+area 2:1
+answer IF YOU WANT HEALING, PRAY AT THE ALTAR|snap:acolyte:enter
+answer HEAL VIEW POOL APPRAISE EXIT|snap:altar:E
+answer WHAT'S YOUR PLEASURE|snap:tavern:H
+answer AND WHAT CAN I GET YOU|seq:drink:down,down,enter
+answer CARE FOR A TIP|NO
+answer HAVE TO SLIP OUTSIDE FOR A MOMENT|YES
+answer DO YOU GO TO|YES
+answer YOU ARE HERE ABOUT THE SIGILS|YES
+answer HOW MUCH DO YOU HAVE|snap:sage:T
+answer DO YOU SURRENDER|NO
+answer DO YOU WANT TO GO BACK AND CLAIM YOUR TREASURE|NO
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+walk 4,7
+step W
+walk 1,7
+step W
+step E
+step E
+step E
+step E
+walk 5,10
+step E
+step W
+step W
+step N
+step N
+step N
+step N
+step N
+step N
+step N
+checkpoint t6_presage
+step E
+walk 2,0
+step W
+walk 2,0
+step W
+checkpoint t7_wave1
