@@ -83,6 +83,10 @@ func _ready() -> void:
 	_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_filter.text_changed.connect(func(_t: String) -> void: refresh())
 	bar.add_child(_filter)
+	var settings := Button.new()
+	settings.text = "Settings"
+	settings.pressed.connect(open_settings)
+	bar.add_child(settings)
 	_tree = Tree.new()
 	_tree.columns = COLUMNS.size()
 	_tree.column_titles_visible = true
@@ -190,3 +194,80 @@ func _on_activated() -> void:
 		open_requested.emit(String(r.id), String(r.path))
 	else:
 		_note.text = "%s: %s." % [String(r.title), String(r.status).to_lower()]
+
+
+# --- Settings (step 3): the library folder and each supported game's own folder ------------------------------------
+
+var _settings: AcceptDialog
+var _fields := {}            # settings key ("launcher/folder", "game/path", "game/path_curse") -> LineEdit
+var _browse: FileDialog
+var _browse_for := ""
+
+
+## The settings window: the library folder (searched two levels down for every game) and each supported game's own
+## folder (it wins over the search). Saved to GBR's settings; the list is read again.
+func open_settings() -> void:
+	if _settings == null:
+		_settings = AcceptDialog.new()
+		_settings.title = "Settings"
+		_settings.ok_button_text = "Save"
+		_settings.add_cancel_button("Cancel")
+		_settings.confirmed.connect(_save_settings)
+		add_child(_settings)
+		_browse = FileDialog.new()
+		_browse.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+		_browse.access = FileDialog.ACCESS_FILESYSTEM
+		_browse.dir_selected.connect(func(d: String) -> void:
+			if _fields.has(_browse_for):
+				(_fields[_browse_for] as LineEdit).text = d)
+		add_child(_browse)
+	for c in _settings.get_children():
+		if c is GridContainer:
+			c.queue_free()
+	_fields.clear()
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	_settings.add_child(grid)
+	_field(grid, config, "launcher/folder", "Library folder (searched two levels down)")
+	for g in GameLibrary.supported_games():
+		var id := String(g.id)
+		var key := "game/path" if id == GameData.DEFAULT_GAME else "game/path_" + id
+		_field(grid, config, key, "%s folder" % String(g.get("title", id)).capitalize())
+	_settings.popup_centered(Vector2i(900, 0))
+
+
+func _field(grid: GridContainer, config: ConfigFile, key: String, label: String) -> void:
+	var l := Label.new()
+	l.text = label
+	grid.add_child(l)
+	var e := LineEdit.new()
+	e.custom_minimum_size = Vector2(520, 0)
+	var parts := key.split("/")
+	e.text = str(config.get_value(parts[0], parts[1], ""))
+	e.placeholder_text = "(none)"
+	grid.add_child(e)
+	_fields[key] = e
+	var b := Button.new()
+	b.text = "Browse"
+	b.pressed.connect(func() -> void:
+		_browse_for = key
+		_browse.popup_centered_ratio(0.7))
+	grid.add_child(b)
+
+
+func _save_settings() -> void:
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	for key in _fields:
+		var parts := String(key).split("/")
+		var v := (_fields[key] as LineEdit).text.strip_edges()
+		if v == "":
+			if config.has_section_key(parts[0], parts[1]):
+				config.erase_section_key(parts[0], parts[1])
+		else:
+			config.set_value(parts[0], parts[1], v)
+	config.save(settings_path)
+	load_rows()
+

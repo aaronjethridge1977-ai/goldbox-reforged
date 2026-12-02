@@ -52,6 +52,10 @@ any argument after `--`, or `GBR_GAME`, or `--game=` / `--game-path=` skips it t
 the checks, the bot, the replays). Opening a game: `GameData.choose()` (the game and its folder, before anything of
 the game loads), "Last played" written ([launcher] last_<id>), the game's scene. The start menu's **LIBRARY** (only
 when opened from the library) restarts the program (`Launcher.restart`).
+**Step 3, the folders (main chat 183):** the library's Settings: the library folder and each supported game's own
+folder (typed or Browse; saved to GBR's settings: [launcher] folder, [game] path / path_<id>, the keys the game
+already reads), the list read again. Open: the per-game settings (ORIGINAL'S BUGS and the QoL switches kept per
+game; today one set for all games, in the start menu's SETTINGS).
 
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".
