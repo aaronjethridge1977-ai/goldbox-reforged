@@ -1,0 +1,113 @@
+# The arena / fight school (lab only)
+
+Jeremy, 2026-12-01 20:30: Combat builds an arena where a party is put against any fight in ours, many times over,
+fast, so the Player (and anyone) can learn fights and test plans before playing the original. Game-neutral by design:
+scenarios and results are data; the game's rules stay behind ours' combat engine (Pool first; other Gold Box games,
+later Might and Magic, Bard's Tale, Wizardry, would add their own engine behind the same files). **Lab only: nothing
+here changes how the game plays.** Started Combat Chat 85 (2026-12-02).
+
+## Files
+
+| file | what |
+|---|---|
+| `arena.py` | the runner: `run <scenario> [--seeds S] [--jobs N] [--out DIR]`, `report <out dir>`, `check <scenario>` |
+| `scenarios/*.json` | the scenarios (format below); the first drills of the curriculum |
+| `scripts/combat/arena_watch.gd` | the recorder in ours (lab key `arena=<file>`): every fight's turns, lines and result |
+| `scripts/combat/lab_hooks.gd` | the lab keys `arena=<file>` and `stagedist=<0-2>` (the test fight's start distance) |
+
+`arena.py run` copies the checkout's project once, imports it, and for each seed runs ours headless (as
+`tools/lab/planfight.sh` does: a game copy, the party's save as slot G, every QoL switch that changes play off, the
+original's dice from the seed with `tpseed=`), then writes into the out folder (default `arena_out/<name>`):
+
+- `results.jsonl`: one line a seed: `outcome` (won / lost / fled / stalled / short: fewer fights won than `waves` /
+  none: no result recorded), `rounds` (summed over the fights), `hp` [party HP at the start, at the end], `lost`, `down`,
+  `dead` (at the end), `fell` (every member who was down at any time), `spent` ({member: {spell or item: count}}),
+  `per_fight` (each fight's outcome and rounds).
+- `turns.jsonl`: one line a party member's turn, **the shared turn format** (tools/original_player/turnreport.py's,
+  with `"source": "arena"`): game, source, run, fight, round, member, action (cast / use / attack / guard / turn /
+  bandage / other, read from the fight's lines in his turn), spell, targets (empty for now), dealt (the foes' HP lost
+  from his turn to the next figure's), taken (his HP lost from this turn to his next), hp [now, null], why (his turn's
+  first lines), gate, foes_up, party_up.
+- `summary.txt`: the table, each pass mark met or not, and the scenario's **trust line**.
+- `logs/<seed>.log` (ours' replay log) and `logs/<seed>.arena.jsonl` (the recorder's log, `gbr-arena-log/1`:
+  the header of `arena_watch.gd`).
+
+## The scenario (`gbr-arena-scenario/1`)
+
+```json
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_boar_charge",
+  "game": "poolrad",
+  "about": "what the drill teaches",
+  "party": {"save": "<folder with an original-format save>", "slot": "H"},
+  "fight": {"kind": "staged", "foes": [{"mon": 120, "count": 5}], "distance": 1},
+  "control": {"quick": true, "magic": true, "continue": "no"},
+  "seeds": "n:20:50010001",
+  "pass": {"win_rate": 0.95, "max_fell": 0.3, "max_mean_hp_lost": 60},
+  "relies_on": [{"mechanic": "...", "checked": true, "where": "the check or film that shows it"}],
+  "max_rounds": 100,
+  "timeout": 900
+}
+```
+
+- `party.save`: a save folder (the original's files, `SAVGAM<x>.DAT` and `CHRDAT<x>*`; `~` and paths relative to the
+  scenario work); `slot`: which slot's files to take. They are copied in as slot G and the names inside SAVGAM patched.
+  The party fights where the save stands: **the map, and for a staged fight the monster file, are the save's area's**
+  (a staged fight's `mon` ids are that area's MON<n>CHA.DAX records: the kobold caves' door save has MON8: 0 KOBOLD,
+  31 TROLL, 87 ENVOY, 120 WILD BOAR). Saves stay outside the repo (game data).
+- `fight.kind`:
+  - `staged`: the test fight (ours' B) against `foes` (`mon` record and `count`), placed by the game's own rules at
+    `distance` 0-2 (the encounter distance), the party copied (the save is never changed).
+  - `script`: the area's own fight: `prelude` (ours' `--keys` words, comma-separated: the walk into it from the save),
+    `waves` (fights in a row, as plan_fight's `waves`). Needs `control.plan`.
+- `control`: `quick` (every member on QUICK; `magic`: Alt-M, the QUICK members cast; `continue`: the answer to
+  CONTINUE BATTLE?) or `plan`: a plan file in `scripts/dev/plan_fight.gd`'s format (main's; a plan with only
+  `waves <n>` plays every turn on QUICK).
+- `seeds`: `n:<count>[:<first hex>]` or a list; the original's dice (TpDice) from each.
+- `pass`: the pass marks: `win_rate` (0-1), `max_mean_hp_lost` (mean over the wins), `max_fell` (members fallen,
+  mean over the wins).
+- `max_rounds` (default 100): a fight still going past it is stopped and the seed's outcome is `stalled` (seen at once:
+  the throne room's wave 2 on QUICK, six KOBOLD LEADERs cornered and fleeing in panic every round, the party guarding,
+  past round 600; main chat 139 saw a stalled round loop in the original's wave 2 too). `timeout`: seconds a seed.
+- `relies_on`: **every mechanic the drill leans on, and whether it is checked against the original** (Jeremy, Decisions
+  2026-12-01 20:50): a drill with one unchecked mechanic is **untrusted** (the summary says so) until Combat checks it
+  in DOSBox (docs/combat-tests.md, docs/known-differences.md).
+
+## Where the arena's results can't be trusted
+
+Ours matches the original roll for roll on the checked fights (the Stage 1 match, the differential checks, regress).
+Beyond those:
+- **Mechanics a drill relies on that were never filmed** (each scenario's `relies_on`; the summary prints them).
+- **docs/known-differences.md**: none of its lines touch fight results today (2026-12-02); check it before trusting a
+  drill near one.
+- **The original's bugs** are fixed in play but **on** in the arena (every lab run turns ORIGINAL'S BUGS on, as the
+  checks do), so a drill plays the original's rules, bugs included, except where the original **crashes**: a wild
+  boar that fights on and outlives its 1d4+1 rounds FALLS DEAD in ours and crashes the original (docs/original-bugs.md
+  23): a run where that happens is one the original would not have finished.
+- **Staged fights** place the foes by the game's rules for a wandering encounter at the save's square; a scripted
+  set battle (the throne room's waves, the ballista's volley) is only as the original in a `script` scenario.
+- **QUICK** is ours' QUICK as the original's (checked); smarter QUICK and smarter monsters (SETTINGS) are off.
+- A seed's dice are the original's draws, but the same seed in the original only gives the same fight when every
+  key and draw before it matches (the arena compares plans in ours; a plan's result in the original is the Player's).
+
+## First results (Combat Chat 85, 2026-12-02; party A from the door save, every turn on QUICK with magic)
+
+| scenario | seeds | result |
+|---|---|---|
+| `pool_trolls_kobolds` (2 trolls, 12 kobolds, distance 1) | 10 | **10 won**, 4.6 rounds, 40 HP lost; PRINCESS FATIMA fell in 3. Pass marks met: too easy to teach anything on QUICK; next run raises it to the throne room's own count (4 trolls) |
+| `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
+
+Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
+the trolls' 10): QUICK throws it (in the field's dropped weapons, found in a won fight's treasure, unreadied): the
+likely answer to the Player's p83p1 question.
+
+## Next (the plan, 2-3 runs; Combat Chat 85's opening)
+
+1. ~~The scenario format, the batch runner, the recorder, the first drills~~ (Combat Chat 85).
+2. **The doctrine as a player**: the Player's `doctrine.decide()` on the arena's field snapshot, N seeds, the win
+   rate and the rounds where it and a hand order differ.
+3. **The interactive mode**: the arena stops at every member's menu, writes the Player's field file and reads its
+   `.orders` lines (field.py's syntax), so key turns and the doctrine run unchanged against ours.
+4. **The curriculum** with pass marks: trolls with kobolds (the throne room's three fights from the door save), a boar
+   charge, enemy casters (the envoys), drainers, a big crowd of small foes; each with its `relies_on` checked.

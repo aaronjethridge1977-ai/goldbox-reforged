@@ -4,7 +4,7 @@ class_name LabHooks
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
 		"ending", "fxlog", "fxwatch", "origaim"]
-const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed="]
+const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist="]
 
 
 ## Whether `n` is one of these keys.
@@ -112,6 +112,12 @@ static func handle(main: Node, n: String) -> bool:
 		combat._encounters = [{"monsters": rows, "text": "staged"}]
 		combat._enc_index = 0
 		combat._load_monsters()
+	elif n.begins_with("stagedist="):   # stagedist=<0-2>: the open test fight's start distance (its +/- keys; Combat Chat 85)
+		combat._distance = clampi(int(n.trim_prefix("stagedist=")), 0, 2)
+		combat._load_monsters()
+	elif n.begins_with("arena="):       # arena=<file>: record every fight from here on for tools/arena (Combat Chat 85)
+		ArenaWatch.watch(main, n.trim_prefix("arena="))     # not awaited: it polls until the replay ends
+		return true
 	elif n == "fxwatch":                # fxwatch: a figure's status, HP and effects whenever they change (Combat Chat 42)
 		Combat.lab_watch_effects = true
 		return true

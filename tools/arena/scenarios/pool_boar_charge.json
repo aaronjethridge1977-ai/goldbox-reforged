@@ -1,0 +1,15 @@
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_boar_charge",
+  "game": "poolrad",
+  "about": "Drill: five wild boars (MON8 120). A downed boar stands up once with 6 HP less the rounds it bled and fights on for 1d4+1 rounds: drop it again before they run out (in the original it is then killed and the game crashes: docs/original-bugs.md 23).",
+  "party": {"save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2", "slot": "H"},
+  "fight": {"kind": "staged", "foes": [{"mon": 120, "count": 5}], "distance": 1},
+  "control": {"quick": true, "magic": true},
+  "seeds": "n:20:50010001",
+  "pass": {"win_rate": 0.95, "max_fell": 0.3, "max_mean_hp_lost": 60},
+  "relies_on": [
+    {"mechanic": "boars fight on after going down (0x63: up with 6 HP less the rounds bled, the fall ends its turn)", "checked": true, "where": "combat.gd; main chat 137's throne room in DOSBox (draws 26946, 40088)"},
+    {"mechanic": "a boar still standing when its 1d4+1 rounds end FALLS DEAD", "checked": false, "where": "never seen: the original crashes there (Runtime error 204, docs/original-bugs.md 23); a run where a risen boar outlives its rounds is one the original would not finish"}
+  ]
+}

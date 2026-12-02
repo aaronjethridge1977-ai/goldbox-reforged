@@ -1,0 +1,16 @@
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_trolls_kobolds",
+  "game": "poolrad",
+  "about": "Drill: two trolls in a kobold crowd (the throne room's first wave in small). Party A at the throne room's door (Player 84's p84n1_k84door2), staged in the kobold caves (MON8: 0 KOBOLD, 31 TROLL).",
+  "party": {"save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2", "slot": "H"},
+  "fight": {"kind": "staged", "foes": [{"mon": 31, "count": 2}, {"mon": 0, "count": 12}], "distance": 1},
+  "control": {"quick": true, "magic": true},
+  "seeds": "n:20:50010001",
+  "pass": {"win_rate": 0.9, "max_fell": 0.5, "max_mean_hp_lost": 80},
+  "relies_on": [
+    {"mechanic": "a troll down to anything but fire or acid stands up at full HP after 3d6 rounds if its square is free", "checked": true, "where": "special_affects.gd 0x64; main chat 137's throne room in DOSBox"},
+    {"mechanic": "the troll's regeneration (3 HP a round after its first damage)", "checked": false, "where": "special_affects.gd 0x62 / 0x65: read in the code, not filmed"},
+    {"mechanic": "the computer's QUICK choices for the party (ours' QUICK as the original's)", "checked": true, "where": "the Stage 1 match and the differential checks"}
+  ]
+}
