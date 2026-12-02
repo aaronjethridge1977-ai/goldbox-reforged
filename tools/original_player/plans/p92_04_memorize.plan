@@ -1,0 +1,11 @@
+# Player 92, the guild's treasure room (13,5 E; "YOU COULD REST HERE SAFELY") from p92h2_g4_fixed: the gear done by
+# hand (p92 drv: GARRET readied the Banded Mail +1, AC 3 -> 2, the old one dropped; FAELAR the Long Sword +1, THAC0
+# 12 -> 11, the old one dropped; NESSA's ioun stone to DURGIN, readied: DEX 13 -> 14) and FIX (HP full). Curse's FIX
+# re-memorizes only what MEMORIZE has queued: the spells spent on the Fire Knives and the dogs are queued here, then
+# REST (the plan's memorize). NESSA's Knock (spent on the door) becomes a third Stinking Cloud.
+marker G4b
+approved Lead 2026-12-02 11:38 (go on; FIX in the guild; stop at Tilverton's end or any death)
+area 2:1
+memorize ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON | NESSA STINKING CLOUD, FIREBALL, HOLD PERSON | FAELAR STINKING CLOUD, HOLD PERSON
+keys camp e
+checkpoint g4b_memorized
