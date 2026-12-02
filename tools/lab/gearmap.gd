@@ -13,7 +13,7 @@ func _init() -> void:
 	var rules := CreationRules.shared(g)
 	var spells := SpellTable.shared(g)
 	for c in 8:
-		print("CLASS\t%d\t%d" % [c, rules._byte(CreationRules.DS_CLASS_FLAGS + c)])
+		print("CLASS\t%d\t%d" % [c, rules._byte(rules.DS_CLASS_FLAGS + c)])
 	var files := []
 	for n in range(1, 9):
 		files.append("ITEM%d" % n)

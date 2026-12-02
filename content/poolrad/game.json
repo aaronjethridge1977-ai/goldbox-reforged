@@ -1,0 +1,28 @@
+{
+	"_about": "Pool of Radiance (DOS): the game's description for the engine (main chat 181, scripts/game_data.gd). folder: where the game's files sit beside the project; marker: a file every copy has. start_exe: the offsets (in START.EXE's data segment, hex) of the tables the engine reads from it, by reader; the data segment is found by its anchor (the race names, a byte pattern every copy has) less the anchor's offset.",
+	"id": "poolrad",
+	"title": "POOL OF RADIANCE",
+	"folder": "Pool of Radiance/POOLRAD",
+	"marker": "GEO1.DAX",
+	"start_exe": {
+		"creation": {
+			"anchor": "0x0F03",
+			"race_names": "0x0F03",
+			"class_names": "0x0D38",
+			"icon_colours": "0x3CF5",
+			"class_lists": "0x3E17",
+			"age": "0x3E5B",
+			"limits": "0x3DA3",
+			"age_marks": "0x3F31",
+			"class_min": "0x3F81",
+			"alignments": "0x3FE7",
+			"gold": "0x4263",
+			"class_flags": "0x05D6",
+			"hp_mask": "0x05DE",
+			"hp_count": "0x08B6",
+			"hp_size": "0x08BE",
+			"heads": "0x2870",
+			"specials": "0x0970"
+		}
+	}
+}
