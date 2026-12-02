@@ -75,7 +75,11 @@ func open(path: String, quick: bool) -> void:
 		add_child(_screen)
 	var dax := DaxFile.open(game_path.path_join("TITLE.DAX"))
 	_logo_pic = _title_block(dax, 1)
-	_title_pic = _title_block(dax, 2)
+	# The title as the game draws it (game.json "title_art": Curse's logo over its painting, main chat 183, seen in DOSBox
+	# pixel for pixel); Pool's block 2 as before.
+	_title_pic = GameLibrary.title_art(GameData.game(), game_path)
+	if _title_pic == null:
+		_title_pic = _title_block(dax, 2)
 	_saves.clear()
 	for c in "ABCDEFGHIJ":
 		if GameData.exists(game_path.path_join("SAVGAM%s.DAT" % c)):

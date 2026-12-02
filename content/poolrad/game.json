@@ -4,6 +4,7 @@
 	"title": "POOL OF RADIANCE",
 	"series": "Forgotten Realms",
 	"year": 1988,
+	"title_art": {"block": 2},
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},

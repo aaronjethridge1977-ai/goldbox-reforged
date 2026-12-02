@@ -4,6 +4,7 @@
 	"title": "CURSE OF THE AZURE BONDS",
 	"series": "Forgotten Realms",
 	"year": 1989,
+	"title_art": {"block": 2, "over": [3, 48, 88]},
 	"folder": "Curse of the Azure Bonds",
 	"marker": "GEO2.DAX",
 	"marker_not": "GEO1.DAX",

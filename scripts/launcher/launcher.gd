@@ -19,6 +19,8 @@ var sort_descending := false
 var settings_path := GameData.SETTINGS_PATH
 
 var _tree: Tree
+var _art: TextureRect
+var _art_cache := {}         # id -> Image (null: none)
 var _filter: LineEdit
 var _note: Label
 
@@ -96,10 +98,23 @@ func _ready() -> void:
 	for i in HEADERS.size():
 		_tree.set_column_title(i, HEADERS[i])
 		_tree.set_column_expand(i, i < 2)
-		_tree.set_column_custom_minimum_width(i, [320, 160, 70, 200, 170][i])
+		_tree.set_column_custom_minimum_width(i, [260, 140, 56, 170, 150][i])
 	_tree.column_title_clicked.connect(_on_header)
 	_tree.item_activated.connect(_on_activated)
-	box.add_child(_tree)
+	_tree.item_selected.connect(_show_art)
+	_tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var middle := HBoxContainer.new()
+	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(middle)
+	middle.add_child(_tree)
+	# Step 4: the chosen game's picture (its own title art, or the player's picture), 320x200 drawn at 1.25x.
+	_art = TextureRect.new()
+	_art.custom_minimum_size = Vector2(400, 250)
+	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	middle.add_child(_art)
 	_note = Label.new()
 	_note.text = "Enter or a double click opens a playable game. Click a column's title to sort by it."
 	box.add_child(_note)
@@ -152,6 +167,17 @@ static func _when(t: int) -> String:
 	return Time.get_datetime_string_from_unix_time(local, true).substr(0, 16)
 
 
+func _show_art() -> void:
+	var it := _tree.get_selected()
+	if it == null or _art == null:
+		return
+	var r: Dictionary = it.get_metadata(0)
+	if not _art_cache.has(r.id):
+		_art_cache[r.id] = GameLibrary.art_for(r, settings_path)
+	var im = _art_cache[r.id]
+	_art.texture = ImageTexture.create_from_image(im) if im != null else null
+
+
 func _chosen_id() -> String:
 	var it := _tree.get_selected() if _tree != null else null
 	return String(it.get_metadata(0).id) if it != null else ""
@@ -166,6 +192,7 @@ func _select_first_playable() -> void:
 	while it != null:
 		if String(it.get_metadata(0).status) == GameLibrary.PLAYABLE:
 			it.select(0)
+			_show_art()
 			_tree.scroll_to_item(it)
 			_tree.grab_focus()
 			return
@@ -220,6 +247,9 @@ func open_settings() -> void:
 		_browse.dir_selected.connect(func(d: String) -> void:
 			if _fields.has(_browse_for):
 				(_fields[_browse_for] as LineEdit).text = d)
+		_browse.file_selected.connect(func(f: String) -> void:
+			if _fields.has(_browse_for):
+				(_fields[_browse_for] as LineEdit).text = f)
 		add_child(_browse)
 	for c in _settings.get_children():
 		if c is GridContainer:
@@ -235,10 +265,11 @@ func open_settings() -> void:
 		var id := String(g.id)
 		var key := "game/path" if id == GameData.DEFAULT_GAME else "game/path_" + id
 		_field(grid, config, key, "%s folder" % String(g.get("title", id)).capitalize())
+		_field(grid, config, "launcher/art_" + id, "%s picture (PNG or JPG)" % String(g.get("title", id)).capitalize(), true)
 	_settings.popup_centered(Vector2i(900, 0))
 
 
-func _field(grid: GridContainer, config: ConfigFile, key: String, label: String) -> void:
+func _field(grid: GridContainer, config: ConfigFile, key: String, label: String, file := false) -> void:
 	var l := Label.new()
 	l.text = label
 	grid.add_child(l)
@@ -253,6 +284,8 @@ func _field(grid: GridContainer, config: ConfigFile, key: String, label: String)
 	b.text = "Browse"
 	b.pressed.connect(func() -> void:
 		_browse_for = key
+		_browse.file_mode = FileDialog.FILE_MODE_OPEN_FILE if file else FileDialog.FILE_MODE_OPEN_DIR
+		_browse.filters = PackedStringArray(["*.png, *.jpg, *.jpeg ; Pictures"]) if file else PackedStringArray()
 		_browse.popup_centered_ratio(0.7))
 	grid.add_child(b)
 
@@ -269,5 +302,6 @@ func _save_settings() -> void:
 		else:
 			config.set_value(parts[0], parts[1], v)
 	config.save(settings_path)
+	_art_cache.clear()
 	load_rows()
 

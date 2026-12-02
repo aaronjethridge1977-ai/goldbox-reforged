@@ -142,3 +142,46 @@ static func filtered(rows: Array, text: String) -> Array:
 		return rows
 	return rows.filter(func(r: Dictionary) -> bool:
 		return String(r.title).to_lower().contains(t) or String(r.series).to_lower().contains(t))
+
+
+## The game's title picture from its own files (game.json "title_art": TITLE.DAX's block, and a block drawn over it
+## at x, y as the game's title screen does: Curse's logo, block 3 at 48,88, seen in DOSBox pixel for pixel, main
+## chat 183); null when the folder or the file isn't there. Nothing is shipped.
+static func title_art(g: Dictionary, folder: String) -> Image:
+	var art: Dictionary = g.get("title_art", {})
+	if art.is_empty() or folder == "":
+		return null
+	var dax := DaxFile.open(folder.path_join("TITLE.DAX"))
+	var base := _block(dax, int(art.get("block", 2)))
+	if base == null:
+		return null
+	var over: Array = art.get("over", [])
+	if over.size() == 3:
+		var top := _block(dax, int(over[0]))
+		if top != null:
+			base = base.duplicate()
+			base.blit_rect(top, Rect2i(Vector2i.ZERO, top.get_size()), Vector2i(int(over[1]), int(over[2])))
+	return base
+
+
+static func _block(dax: DaxFile, id: int) -> Image:
+	if dax == null or not dax.blocks.has(id):
+		return null
+	var pic := EgaPicture.decode(dax.blocks[id])
+	return pic.frames[0] if pic != null and not pic.frames.is_empty() else null
+
+
+## The player's own picture for game `id` ([launcher] art_<id>, a PNG or JPG file), else the game's title art.
+static func art_for(row: Dictionary, settings_path: String = GameData.SETTINGS_PATH) -> Image:
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	var own := str(config.get_value("launcher", "art_" + String(row.id), ""))
+	if own != "" and FileAccess.file_exists(own):
+		var im := Image.load_from_file(own)
+		if im != null and not im.is_empty():
+			return im
+	for g in supported_games():
+		if String(g.id) == String(row.id):
+			return title_art(g, String(row.path))
+	return null
+

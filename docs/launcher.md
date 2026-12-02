@@ -56,6 +56,10 @@ when opened from the library) restarts the program (`Launcher.restart`).
 folder (typed or Browse; saved to GBR's settings: [launcher] folder, [game] path / path_<id>, the keys the game
 already reads), the list read again. Open: the per-game settings (ORIGINAL'S BUGS and the QoL switches kept per
 game; today one set for all games, in the start menu's SETTINGS).
+**Step 4 done (main chat 183):** each row's picture beside the list: the player's own (Settings: a PNG or JPG per
+game, [launcher] art_<id>) or the game's title from its own files (game.json "title_art": Pool TITLE.DAX block 2;
+Curse block 2 with block 3 drawn at 48,88, the original's title screen pixel for pixel in DOSBox: lab
+`data/c183/tt_5.png`); the start menu's title uses the same (ours' Curse title had no logo).
 
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".
