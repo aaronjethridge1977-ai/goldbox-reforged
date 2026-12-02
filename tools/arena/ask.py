@@ -100,7 +100,9 @@ def answer_continue(path, log, state):
         snap = json.load(open(path))
     except ValueError:
         return False
-    st = state.setdefault(wave, {})
+    if wave not in state:
+        state[wave] = initial_state(os.path.dirname(path), wave)
+    st = state[wave]
     n = st.get("continues", 0)
     why = "no one to cure: NO"
     yes = False
@@ -171,6 +173,16 @@ def reserved(snap, d, wave):
     return out
 
 
+def initial_state(d, wave):
+    """The scenario's doctrine state for a wave (`<d>/state.json`, control.state: {"1": {"trolls_ahead": true}}): the
+    keys doctrine.decide() reads from its state (Player 87's rule 9: no cloud without a troll while trolls are still to
+    come; Combat Chat 89)."""
+    try:
+        return dict(json.load(open(os.path.join(d, "state.json"))).get(str(wave), {}))
+    except (OSError, ValueError):
+        return {}
+
+
 def answer(path, log, state):
     if CONT_RE.search(os.path.basename(path)):
         return answer_continue(path, log, state)
@@ -192,7 +204,9 @@ def answer(path, log, state):
         log.flush()
         return True
     me = next((f for f in snap["figs"] if f["name"] == who and f["n"] <= snap["party_n"]), None)
-    st = state.setdefault(wave, {})
+    if wave not in state:
+        state[wave] = initial_state(os.path.dirname(path), wave)
+    st = state[wave]
     fixed = fixed_lines(os.path.dirname(path), wave, who, rnd)
     if fixed:
         order = {"do": "fixed", "why": "the scenario's fixed order (control.fixed)"}
