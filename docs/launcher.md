@@ -1,0 +1,57 @@
+# The GBR launcher: design note (main chat 182, 2026-12-02; for Jeremy before building)
+
+Jeremy's decision (ai-business-ideas Decisions 2026-12-02 11:10, through the Lead): a game library as the first screen.
+This note says how it fits the engine as it stands and asks three questions (end).
+
+## What the player sees
+
+- **The library** (the first screen): one row a game, columns **Title, Series, Year, Status, Last played**. Status is
+  *Playable* (found, supported, the right version), *Found, not yet supported* (a Gold Box title ours can't play yet),
+  *Not found* (dimmed) or *Wrong version* (found, but its key file's fingerprint isn't one we know). Sort by any column
+  (click the header), a filter box (any text in title or series). Mouse: click selects, double-click opens; keys:
+  arrows and Enter (Home / End / Page keys as the game menus).
+- **Every supported game is listed even when not found**, and the other Gold Box titles as *not yet supported* (title,
+  series, year from content; no files needed). The list is content: one `content/<game>/game.json` per supported game
+  (as now), and one `content/library.json` for the titles not yet supported.
+- **Opening a game** goes to its own start menu as now (Continue / Load / New Game); a "Library" item there goes back.
+- **Settings** (a button on the library): the **library folder**, searched (with its subfolders, two levels) for every
+  game's marker file (`game.json` "marker" and "marker_not", as now); a **per-game folder** that overrides it; each row
+  shows where its game was found. Global settings and per-game settings (ORIGINAL'S BUGS, the QoL switches per game).
+  Saves and settings stay in GBR's user data, never in a game folder (as the quick save now; the original's lettered
+  saves stay in the game folder because the original reads them there).
+- **Art:** each row's picture is the player's choice (a file they pick); **the default comes from the game's own
+  files, nothing shipped**: Pool's TITLE.DAX block 2 (its 320x200 picture); Curse's TITLE.DAX block 2 (the painting,
+  320x200) with block 3 (the logo, 240x112) over it as its title screen draws them (block 4 is the series banner).
+  Which block, and the overlay's place, are content (`game.json` "title_art").
+- **The version fingerprint:** `game.json` "fingerprint": the SHA-256 of one key file (START.EXE) for each known
+  version (Pool: the GOG copy's; Curse: the GOG copy's; more as players report them). Unknown: *Wrong version*, still
+  openable with a warning (the player's choice).
+
+## How it fits the engine
+
+- The game is a **setting chosen once per process** (`GameData.game_id()`; EclScript, RecordMap and the class and spell
+  tables cache the game's content on first use). The launcher therefore runs **before anything game-specific loads**:
+  its own scene (`scenes/launcher.tscn`), which sets the game and then loads `scenes/main.tscn`. Going back to the
+  library from a game **restarts the program** with no game chosen (`OS.create_process` on the same executable, then
+  quit): no state from one game can leak into the next. The command line (`--game=`, `GBR_GAME`) still skips the
+  launcher, so the lab, the checks and the bot run as now.
+- Searching the library folder reads only directory listings and the marker files (fast; no game data loaded).
+- "Last played": a time per game in GBR's settings, written when a game is opened.
+- Nothing changes in play, saves or the checks; Pool's start is unchanged when it is the only game found (the
+  library still shows, with Pool selected, so Enter opens it).
+
+## Order of work (each step its own push)
+
+1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
+2. Opening a game and the way back (restart); "Last played".
+3. Settings: the library folder, per-game folders, per-game settings.
+4. Art from the game's files (Pool, Curse), the player's own picture.
+5. The version fingerprints.
+
+## Questions for Jeremy
+
+1. **Going back to the library from a game:** (a) restart the program (recommended: clean, simple, a second's wait);
+   (b) switch in place (every cache made resettable: more code to keep right as the engine grows).
+2. **When only one game is found:** (a) show the library anyway, that game selected (recommended: one screen to learn,
+   and the other titles show what's coming); (b) open the game straight away.
+3. **Wrong version:** (a) listed and openable with a warning (recommended); (b) listed, not openable.
