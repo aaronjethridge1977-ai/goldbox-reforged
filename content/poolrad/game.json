@@ -5,6 +5,7 @@
 	"series": "Forgotten Realms",
 	"year": 1988,
 	"title_art": {"block": 2},
+	"known_copies": {"4c28d37e6d94930e865dd59b528f4cfc 2ac38b4b35a33dafd375b76957463804": "GOG 1.3"},
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},

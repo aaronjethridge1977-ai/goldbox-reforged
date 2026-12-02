@@ -5,6 +5,7 @@
 	"series": "Forgotten Realms",
 	"year": 1989,
 	"title_art": {"block": 2, "over": [3, 48, 88]},
+	"known_copies": {"4cfaf58e9b056d818829f4bd6f4b9aae c2454f8d893ae36c7a4af90111ffb568": "GOG"},
 	"folder": "Curse of the Azure Bonds",
 	"marker": "GEO2.DAX",
 	"marker_not": "GEO1.DAX",

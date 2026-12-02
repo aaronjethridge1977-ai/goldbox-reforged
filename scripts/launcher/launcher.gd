@@ -190,7 +190,7 @@ func _select_first_playable() -> void:
 	var first := root.get_first_child()
 	var it := first
 	while it != null:
-		if String(it.get_metadata(0).status) == GameLibrary.PLAYABLE:
+		if String(it.get_metadata(0).status) in [GameLibrary.PLAYABLE, GameLibrary.WRONG_VERSION]:
 			it.select(0)
 			_show_art()
 			_tree.scroll_to_item(it)
@@ -217,8 +217,10 @@ func _on_activated() -> void:
 	if it == null:
 		return
 	var r: Dictionary = it.get_metadata(0)
-	if r.status == GameLibrary.PLAYABLE or r.status == GameLibrary.WRONG_VERSION:
+	if r.status == GameLibrary.PLAYABLE:
 		open_requested.emit(String(r.id), String(r.path))
+	elif r.status == GameLibrary.WRONG_VERSION:
+		_warn_version(r)
 	else:
 		_note.text = "%s: %s." % [String(r.title), String(r.status).to_lower()]
 
@@ -304,4 +306,24 @@ func _save_settings() -> void:
 	config.save(settings_path)
 	_art_cache.clear()
 	load_rows()
+
+
+# --- Step 5: a copy we don't know -------------------------------------------------------------------------------
+
+var _warning: ConfirmationDialog
+
+
+## A wrong version opens only after a warning (Jeremy's answer 3 (a)).
+func _warn_version(r: Dictionary) -> void:
+	if _warning == null:
+		_warning = ConfirmationDialog.new()
+		_warning.title = "Wrong version"
+		_warning.ok_button_text = "Open anyway"
+		add_child(_warning)
+	for c in _warning.confirmed.get_connections():
+		_warning.confirmed.disconnect(c.callable)
+	_warning.dialog_text = ("This copy of %s isn't one Gold Box Reforged knows\n(%s).\nIt may not play as the original. "
+		+ "Open it anyway?") % [String(r.title).capitalize(), String(r.path)]
+	_warning.confirmed.connect(func() -> void: open_requested.emit(String(r.id), String(r.path)))
+	_warning.popup_centered()
 

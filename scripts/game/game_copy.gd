@@ -15,6 +15,19 @@ const KNOWN := {
 }
 
 static var _cache := {}
+
+
+## The copies known for game `g` (its game.json "known_copies": "<START.EXE MD5> <GAME.OVR MD5>" -> what it is;
+## main chat 183, the launcher's version check), Pool's KNOWN with them.
+static func known_copies(g: Dictionary) -> Dictionary:
+	var out := KNOWN.duplicate() if String(g.get("id", GameData.DEFAULT_GAME)) == GameData.DEFAULT_GAME else {}
+	out.merge(g.get("known_copies", {}), true)
+	return out
+
+
+## The key "<START.EXE MD5> <GAME.OVR MD5>" of the copy in `path`.
+static func copy_key(path: String) -> String:
+	return "%s %s" % [_md5(path.path_join("START.EXE")), _md5(path.path_join("GAME.OVR"))]
 ## The hashing started at launch on its own thread (start), and the folder it reads.
 static var _thread: Thread = null
 static var _thread_path := ""
@@ -73,7 +86,7 @@ static func _read(path: String) -> Dictionary:
 		all += f.to_upper() + " " + _md5(path.path_join(f)) + "\n"
 	info.dax_count = dax.size()
 	info.dax = all.md5_text()
-	info.known = String(KNOWN.get("%s %s" % [info.exe, info.ovr], ""))
+	info.known = String(known_copies(GameData.game()).get("%s %s" % [info.exe, info.ovr], ""))
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		_done.call_deferred()
 	return info

@@ -27,8 +27,14 @@ static func entries(settings_path: String = GameData.SETTINGS_PATH) -> Array:
 	var out: Array = []
 	for g in supported_games():
 		var path := find_folder(g, config)
+		var status := NOT_FOUND
+		if path != "":
+			# Step 5: a copy whose START.EXE and GAME.OVR aren't a known pair (game.json known_copies) is a wrong
+			# version: listed and openable with a warning (Jeremy's answer 3 (a)).
+			var known := GameCopy.known_copies(g)
+			status = PLAYABLE if known.is_empty() or known.has(GameCopy.copy_key(path)) else WRONG_VERSION
 		out.append({"id": g.id, "title": String(g.get("title", g.id)), "series": String(g.get("series", "")),
-			"year": int(g.get("year", 0)), "status": PLAYABLE if path != "" else NOT_FOUND, "path": path,
+			"year": int(g.get("year", 0)), "status": status, "path": path,
 			"last_played": int(config.get_value("launcher", "last_" + String(g.id), 0)), "supported": true})
 	var lib = JSON.parse_string(FileAccess.get_file_as_string("res://content/library.json"))
 	if lib is Dictionary:

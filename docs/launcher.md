@@ -60,6 +60,10 @@ game; today one set for all games, in the start menu's SETTINGS).
 game, [launcher] art_<id>) or the game's title from its own files (game.json "title_art": Pool TITLE.DAX block 2;
 Curse block 2 with block 3 drawn at 48,88, the original's title screen pixel for pixel in DOSBox: lab
 `data/c183/tt_5.png`); the start menu's title uses the same (ours' Curse title had no logo).
+**Step 5 done (main chat 183):** the version check: game.json "known_copies" ("<START.EXE MD5> <GAME.OVR MD5>": what it
+is; Pool GOG 1.3 as GameCopy's KNOWN, Curse's GOG copy) read by GameCopy (the report line) and the library: an unknown
+pair shows *Wrong version*, and opening it asks first ("Open anyway"). All five steps landed; open: the per-game
+settings (step 3's second half).
 
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".
