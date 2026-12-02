@@ -9,6 +9,7 @@ marker M12
 approved Lead 2026-12-01 17:02 (board: the outpost last in M12, fresh; five more losses: stop and ask)
 area 3:0
 rules ../../plans/playthrough.plan
+answer SMALL DARK CAVE. WILL YOU ENTER|LEAVE
 default treasure take
 templecure CURE DISEASE
 tactics on
