@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 87 (2026-12-02): M12 finished: the caves' trip 3, City Hall, the Zhentil outpost won
+
+Lab `p87/` (copied from `p86/`). Unattended (the Lead's 05:22). Times from `date`.
+
+**The core** (`doctrine_tests.py` 13/13, the two new tests fail on Player 86's core): a foe fighting on (effect 95)
+draws one free fighter only, the nearest not holding a fallen troll nor sent to hold one (`_fo_walker`; p86a3 f03_r05:
+GARRET stays on his troll), the magic-user's Magic Missile not from one sent to hold; a Fireball's aim adds the full HP
+of every troll it can drop (E2's fire rule: no return timer), so two weakened trolls away from the envoys draw it (test
+8, p86a1 f03_r01 with the trolls moved). **The arena** (Combat's `ask` mode, `pool_throne_room_doctrine`, seeds
+50010001-04, lab `p87/arena1/`): **1 won of 4** (50010002), the other three lost in wave 3 as before (Combat Chat 85's
+core: 0 of 4); ours' numbers, untrusted mechanics as its summary lists.
+
+**The tool:** an ATTACK ALLY prompt made every figure of the refused figure's name "no foe" for the rest of the fight
+(p87a1 508.8 s: GARRET's second blow at kobold 13; every KOBOLD then idle while the party guarded): now one figure, and
+the name only when a second figure of it is refused (`tactics.py`, Player 82's Hassad case still covered).
+
+| run | result |
+|---|---|
+| p87a1 (05:26) | `p87_01_trip3.plan` from `p2start/p86b1_k84inn2`: the rest outside, 14 band fights on the walk in, the precheck at 6,2; **the king's guards won by key turns** (3 trolls, 3 boars, 24 kobolds, 4 leaders; Haste from camp): two clouds on the trolls, Prayer, Sleep on the boars, the three fallen trolls held by ALWYN, TOMAS and FAELAR beside the cloud until it lifted; GARRET 0 (walked into the boar fighting on, bandaged by TOMAS), the kobolds finished by DURGIN on QUICK (the ATTACK ALLY bug above); cured to 55/67 in camp; the king's pit (0x4A8D 6, 0x4AB6 254), the efreeti's bottle (PULL, NO: 0x4AD3 1, NESSA's Efreeti Bottle 35,000 gp), the wealth (0x4A8D 7); the walk out's lizard men left GARRET down: stopped (no `tripend`: added) |
+| p87a2 (05:47) | from `k87wealth`: home, **`k87inn`** (all six full) -> `p2start/p87a2_k87inn`. **M12c recorded** (FAIL on the grade's town flags and the efreeti's text: the tool logs no TEXT for the PRESS ENTER screen after NO; the flag and the item are the proof) |
+| p87b1-b3, p87c1 | `p87_02_hall.plan`: **City Hall paid the kobolds** (0x4AB6 255); the scribe stopped on FRIENDS (already in NESSA's book: the game's list leaves it out); c1 without it: NESSA scribed Charm Person, Protection from Evil, Strength, Invisibility, Protection from Normal Missiles; TOMAS's spare Chain Mail left: **`h87done`** -> `p2start/p87c1_h87done` |
+| p87d1 | `p87_03_outpost.plan`: stopped at a wilderness SMALL DARK CAVE with no answer (LEAVE added) |
+| p87e1 (06:05) | from `z87out`: **the Zhentil outpost WON, first try** (Player 83 lost 5): the guards' door (three fights), Haste and Prayer from camp at 4,0, key turns: **the dwarf's group** (FAELAR's Fireball on 29,16 and both clerics' Hold Person on the dwarf and the aides in round 1: 18 down; NESSA's Sleep on the west flank) won with nobody below 25; **the commandant's group** (Al-Hyam, the commandant 100 HP, 24 corporals, 20 aides): NESSA 29 -> 5 -> 0 before she could cast, FAELAR's Fireball lost twice to hits before it went off; Al-Hyam held and killed, **the commandant held in round 2 and killed by GARRET and DURGIN**, the corporals held as they reached FAELAR, his third Fireball on the west group (22,13: ten), then Sleeps and a cloud on the aides and the helpless killed one by one; FAELAR at 4, NESSA out to the end, nobody dead: 0x4A5A 1, 0x4AB4 254; **`z87done`** -> `p2start/p87e1_z87done`; **M12a recorded** (its rows pass; the Bivant row reads 255, paid) |
+
+Learnt (poolrad Inbox): the commandant's group in the original shoots and swarms at once (NESSA 29 -> 5 in round 1,
+out of contact): a caster's delayed Fireball is lost to any hit before it goes off; Hold Person on the commandant
+works (round 2) and a held one dies to two fighters. Open: DURGIN and ALWYN at movement 3 after the outpost's coins
+(the grade: loads 1,286 / 1,468); NESSA's Friends scroll (not scribable for her: FAELAR's?); the efreeti's text not
+logged.
+
 ## Player 86 (2026-12-02): the throne room's crash found (a boar's FIGHT_ON freed twice); layer 2 from sources
 
 Lab `p86/` (copied from `p85/`). Unattended (the Lead's 04:01: the crash first).
