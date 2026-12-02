@@ -172,6 +172,31 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 182: 678-684 (Curse 2:1: the bar's menus, turns only, SEARCH off, LOOK, the sage's ROB, ENCAMP SAVE, a sign); saving in Curse's layout
+
+- **678 (Curse 2:1, game state and input):** from the lab's Tilverton save (slot B, 1,7 W; start G, end F as Pool's),
+  the original's dice 11111111: east, south (a rumor at 4,9: Enter), east past 5,10's sign to 6,10's bar: HAVE A DRINK,
+  End and Enter (BASILISK, as the original's highlight: `ck3/o5.png`), two texts, a tip YES, the tale, LEAVE (back to
+  5,10 E). **Found (new area, game state; fixed):** the wall ahead 0xC04E, original 2, ours 0: Curse's refresh 0x2E10
+  reads it again when it redraws (Pool's never does; Talonius' Curse EclCall). Now `content/curse/ecl.json` rules.
+- **679 (turns only):** Left, Down (turns round), Right, Right: 1,7 S, the clock unchanged. **680 (SEARCH off):** S,
+  turn round, five steps east: a minute a step (00:36), no rumor. **681 (LOOK):** two steps, LOOK at 3,7, a step, LOOK
+  at 4,7: 01:21. Break: 681 without its LOOKs caught (the clock). All MATCH.
+- **682 (the sage Filani, 6,5):** YES, TELL THE TRUTH: ROB 1, 50, 0 (half the coins), journal 38, YOU MOVE AWAY (back to
+  5,5 by the refresh). MATCH; Curse's ROB rule (the third operand as the item chance) isn't tested by it: MATHEW's two
+  items are heavy (the chance falls to 0 either way; a break test with Pool's rule matched too).
+- **683 (ENCAMP SAVE):** two steps, ENCAMP, SAVE F, N at QUIT TO DOS, EXIT, F2, with a `files` list (the original's
+  CHRDATF names and sizes: .SAV 422, .SWG, .FX). MATCH. The original asks QUIT TO DOS YES NO after a camp save.
+- **684 (a sign, a text event):** south to 4,12 (the rumor at 4,9), west onto 3,12: YOU SEE A SIGN OVERHEAD / WEAPONERS
+  OF CORMYR (the once-bit, the PRESS page, then the refresh; the lab's save had seen every other sign). MATCH.
+- **Saving in Curse's layout** (ours' camp SAVE; `docs/curse-changes.md` "Ours for Curse" 2): ours' save of the loaded
+  Tilverton save equals the original's byte for byte up to the names (the original fills the rest of each 41-byte
+  name from memory); the original loads ours' save, walks two steps and saves: byte for byte what it saves from its
+  own (lab `data/c182/sv1`).
+- **diffcheck:** the wall-slot ignore (0x4AFA-0x4AFF) is now Pool's checks' only: Curse's 0x4CFA-0x4CFF are script
+  cells and are compared (676-683 match without it). Lab: `data/c182/try.sh <check folder> [repo]` plays one unsealed
+  check as diffcheck does; `mkchk.py <n> <original's save>` makes a Curse check from the Tilverton start.
+
 ## Chat 181: Curse loads in ours; 676, 677 (Curse's first checks: Tilverton's streets)
 
 - **The game as a setting** (Jeremy's yes, 2026-12-01 17:51): `GameData.game_id()` (`--game=`, `GBR_GAME`, settings

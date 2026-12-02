@@ -23,3 +23,10 @@ None known.
 ## Text timing
 
 - A computer-run caster's spell that finds nothing to aim at: the original shows SPELL:<name> on row 23 for a time that varies (0.46 s for CEDRIC's begun HOLD PERSON early in check 526's fight, 0.12 s for ELWEN's late, 0.04 s for LIRA's weighed SLEEP; likely with how many figures its aim looks through); ours shows it 0.46 s for a begun spell and 0.04 s for a weighed one. Fights, row 23. Text timing, new area. Source: Combat Chat 71 (lab combat71/README.txt section 2; o70a f472, f1446, f1450).
+
+## Curse of the Azure Bonds (in progress; not released)
+
+Kept apart from Pool's list: Curse is being built (main chat 182 on). Lines for differences found and not yet fixed.
+
+- The Pool import (PoolImport, not yet called from a menu): the original works out the saves, the thief skills by race and the bytes 0xF2 and 0x189 again as an imported member loads (a dwarf's poison save 11 -> 15, original-bugs C4; DURGIN's thief skills +7); ours keeps Pool's. Game state; new area (the import); main chat 182, lab data/c182/imp.
+- CLEAR BOX (0x3D): Curse redraws the frame, the party list and the place line and puts the picture's first frame back; ours does nothing. Display; ECL2 block 4 (before NEW_ECL 80) and ECL3 block 16; docs/curse-changes.md "eclvm".

@@ -24,15 +24,36 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    remainder 0x7F3F), so every cell ours names keeps its name; the new game's start (ECL2 block 1, 7,13 east). Curse's
    start runs in ours (texts, pictures, walls, walking, the innkeeper); **checks 676, 677** (Tilverton's streets): MATCH;
    the PRESS prompt's wording per game (seen).
-   Open: PROGRAM 8 and 3, RETURN through EXIT, CLEAR BOX, CALL 0x6803 and the refresh's wall re-read, DUMP, DESTROY
-   ITEMS, 0x3C, DAMAGE's bit, ROB's third operand, CHECK PARTY, the new character reads, speed 4.
+   **Main chat 182, done:** Curse's script-engine rules as a table (`content/curse/ecl.json` "rules", `EclScript.rule()`;
+   none for Pool): the refresh 0x2E10 reads the wall ahead again (**seen**, check 678: the bar's LEAVE at 5,10 E, 0xC04E
+   2), RETURN with no GOSUB through EXIT, DAMAGE's 0x10 hurting on a made save, ROB's third operand as the item chance
+   (check 682 runs the sage's ROB 1, 50, 0; its two heavy items aren't a test of it), LOAD_CHAR's one-shot not-found
+   (the 0x100 read); DUMP (any member; the one before made current) and DESTROY ITEMS (each record worked out again):
+   both only in Curse's scripts. The previous-script cell 0x4BF2 behaves as Pool's 0x49F2 (the same writes at NEW_ECL
+   and after the init; the load checks pass through Tilverton's init test). **Curse never calls 0xC018** (only 0x2E10,
+   0x6803, 0xB200, 0xC01E: every block disassembled), so its test is moot. **Ours' new game put Pool's wall-slot values
+   into Curse's script cells 0x4CFA-0x4CFF** (0x4CFE holds ECL2 block 4's flags): fixed (seen in no check: the checks
+   load saves). Checks 678-683.
+   Open: PROGRAM 8 (the ending, ECL6 block 67) and 3 (the demo only, ECL1 block 82); CLEAR BOX's redraw (display;
+   before NEW_ECL 80 and after a fight); CALL 0x6803 (the opening story's animation, ECL1 block 82, display); 0x3C (the
+   copy-protection question, ECL1 block 80: a design question); CHECK PARTY (its one use writes nothing in the original,
+   as ours: no change); speed 4.
 2. **Saves and the party** (saveload, chargen): Curse's save tail and character files (`CHRDAT<x><n>.SAV`, items in
    `.SWG`); **the Pool import** (300 platinum, no items, level and XP kept; the Strength slip fixed by default,
    original-bugs C2), checked from a made-to-order Pool save; new characters at level 5 (25,000 XP for a magic-user,
    300 platinum, its spells), the party menu's import and refusals, MODIFY, hit points and rolls per game.
    **Main chat 181, done:** Curse's saves load (`RecordMap`: the 422-byte record moved into Pool's layout,
    `content/curse/record.json`; .SWG items, .FX effects; the names at 0x3215; the 3D view from 0x4BE6); Curse's
-   racial effects (no 90). Open: memorized slots past 21, spell slots to fifth level, saving in Curse's format.
+   racial effects (no 90). **Main chat 182, done:** saving in Curse's format (ours' camp SAVE: `OriginalSave` with
+   `content/curse/game.json` "save": 0x335D bytes, the wall sets as (set, slot) words at 0x3208, the states at 0x3206,
+   the count at 0x3214; the 422-byte records written as the engine's fields over the record as loaded, kept through the
+   quick save; .SWG, .FX). **Seen:** ours' save of the lab's Tilverton save equals the original's up to the names; the
+   original loads ours' save, walks and saves byte for byte as from its own (lab `data/c182/sv1`); check 683 (ENCAMP
+   SAVE, a files list). Curse's spell slots 1-3 now load (they didn't: casters had none in ours). **The Pool import's
+   converter** (`PoolImport`, `content/curse/import.json`): on Player 89's DOSBox import of party A the six records
+   ours imports, works out and writes are the original's but for its own work at load (the poison save, C4; the thief
+   skills by race; 0xF2, 0x189) and pointer bytes (lab `data/c182/imp`). Open: the party menu's ADD (Curse / Pool /
+   Hillsfar, the add list, the three refusals) calling it; the load-time work; memorized slots past 21, spell slots 4-5.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new
