@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 88 (2026-12-02): the finale's loadout review (movement settled: the byte was stale); M13b
+## Player 88 (2026-12-02): the finale's loadout review (movement settled: the byte was stale); M13b: THE GAME WON (p88k1), the dead raised, City Hall's end
 
 Lab `p88/` (copied from `p87/`). Unattended (the Lead's 07:56). Times from `date`.
 
@@ -1362,6 +1362,27 @@ Every consumable, for the finale (doctrine.md layer 3, "The finale"):
 |---|---|
 | p88a1 (08:03) | `p88_01_load.plan` from `p87q1_t87home`: the drops, the pool; the gems and jewellery left in the shop (my plan's `LEAVE rest`): discarded |
 | p88b1 (08:07) | the same with the gems to NESSA and the jewellery to GARRET: **`l88home`** -> `p2start/p88b1_l88home` |
+| p88c1 (08:16) | `p88_02_valjevo.plan`: Phlan to 5:6, 5:3 by 0,12, the road's giants PARLAY MEEK / HARASH, the well's text but no dive (the dive is a forward press facing N **on** 15,10: ECL5 block 3's on-move 0x9AD7), the gate RHODIA; stopped: no route to the false Tyranthraxus (3,1) |
+| p88d1 | from `v88well`: `keys dive up`: GARRET dove, "AND YOU FIND A SWORD!" (0x4A65 bit 32; 6 HP of water; the sword left: `lightloot`); stopped at the garden's hedge (map 5:5 wall 9) |
+| p88e1 (08:21) | the hedge cut (ECL5 block 5 0x9B4B: one random member saves vs poison or takes 201, DAMAGE 128,1,1,200,0): passed twice; **the false Tyranthraxus PARLAY ABUSIVE fought** (the party's rating, 50-62 by GAME.OVR's figure, plus 0x6DCF reached 85: block 5 0xA9DA), won on rules, 0x4A65 = 96; giant snakes at the rest (won); stopped: my "GO DOWN THESE STAIRS: YES" led into the medusa room at 5:7's entry (5,7): NO there |
+| p88f1 | from `v88s`: **`v88hall`** (5:7 3,6, rested; the chapel's flag 0x4A6A clear; no Genheeris: 0x4A6D 0) |
+| p88g1-i1 | `p88_03_finale.plan`: the loadout at the door (the order, the Gauntlets (+3, Ogre Power's effect 2683, the false one's) to DURGIN, NESSA's Speed to DURGIN) **`f88door`**; g1 the precheck refused SEARCH on; h1 the stairs at 3,6 S answered NO (YES is the way to the guards); i1 the guards' menu had no answer |
+| **p88j1 (08:37)** | **a loss**: the guards won by key turns in 7 rounds, nobody dead (clouds on 27,13 / 25,13, holds on the contacts, blows on the held, NESSA's Charm on one); **his first breath before our menus took the NW line: GARRET 49 -> 9 (a saved 40), TOMAS 27 -> dead**: stopped (a cleric) |
+| **p88k1 (08:44)** | order DURGIN, GARRET, FAELAR, NESSA, ALWYN, TOMAS (GARRET and ALWYN on the NW line): **the guards in 9 rounds, nobody dead**, the last two kept held while ALWYN and DURGIN drank Extra Healing and the clerics cured, then Haste, Prayer, Giant Strength; two CONTINUE rounds (ALWYN's Healing potion: 41/41); **no breath before our menus**; his round 1: 45 damage to him (35/80) and FAELAR (18) dead; round 2: DURGIN dead, he at 14; round 3: **TYRANTHRAXUS fell** (GARRET's and the clerics' hasted blows). **0x4ABA = 254: THE GAME WON in the original**, the script walked the party to New Phlan: `f88won` -> `p2start/p88k1_f88won` (two dead in his fight: Player 29's rule, as p45i5) |
+| p88l1, p88m1 | `p88_04_end.plan`: stopped at the bishop's DIRTEN question; then the temple answered NO by the town rules |
+| **p88n1 (08:58)** | spare gear sold (GARRET's swords and Ring of Fire Resistance, TOMAS's Sling and sword), 1,100 pp traded to each of the dead, **RAISE DEAD for DURGIN and FAELAR** (CON 15 -> 14 each), the inn, **City Hall: "CONGRATULATIONS! YOUR QUEST IS OVER!"** (0x4ABA = 255; ~45,000 XP each, gems 200, jewellery 100): **`e88done`** -> `p2start/p88n1_e88done` (all six alive, all full). **M13b recorded** (FAIL on the loose stone, not on this way, and the grade's Friends scroll; the 254 row passes at `f88won`) |
+
+**Learnt** (poolrad Inbox): the save's movement byte is stale after a money move (above); the well is a forward
+press facing N on it; the false Tyranthraxus's garden costs a poison save a crossing; ABUSIVE fought him (our rating
+under 85 by GAME.OVR's figure: 0x6DCF adds); 5:7's stairs: NO at the entry, YES at 3,6 S (the guards); **with six
+members his lines from 27,13 run N through slots 1 and 6, NW through 2 and 5, NE through 3; slot 4 (26,11) is off them
+all** (main's "slots 4-5 never" was a seven-member formation); keep the last guards held, not killed, until everyone is
+cured and the Haste is cast. `lightloot on` (Player 43's) POOLs every member's money **and gems** into a pile and
+leaves it: p88e1 left ~6,180 pp, 159 gems and 105 jewellery at the false Tyranthraxus's pile (no use after the finale:
+Curse's import keeps no item or coin; but the Raise Dead money had to come from sold gear). **Open:** the loose stone
+(map 5:3 0,2, the west yard: block 3 loads map 3 on an entry facing N or W; not reached); NESSA's Friends scroll; the
+guards' pile gave 4 of 12 rings (the take stopped at "TREASURE LEFT"); the Lead's ruling on the win with two dead
+(raised after).
 
 ## Player 87 (2026-12-02): M12 finished (the caves' trip 3, City Hall, the Zhentil outpost won) and M13a (Stojanow Gate taken)
 

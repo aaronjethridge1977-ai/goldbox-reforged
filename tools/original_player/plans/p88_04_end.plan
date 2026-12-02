@@ -8,6 +8,8 @@ marker M13b
 approved Lead 2026-12-02 07:58 (M13b: City Hall's last report after the finale)
 area 3:0
 answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer WILL YOU ACCOMPANY DIRTEN|NO
+answer DO YOU SEEK HEALING|YES
 rules ../../plans/playthrough.plan
 answer UNDERNEATH A BROKEN TABLE|TAKE
 answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE

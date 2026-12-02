@@ -198,3 +198,9 @@ ALWYN, TOMAS C6; NESSA MU6. No Genheeris (the Lead, 2026-12-02 07:58)):
 - Spend everything here (the Lead, 07:59): Extra Healing and Healing potions, Speed, Giant Strength, the scrolls'
   Prayer and Hold Person (ALWYN), FAELAR's Stinking Cloud scroll and Lightning Bolt wand on the guards. The Manual
   of Bodily Health stays unread.
+- *Tried* (Player 88, p88j1 a loss, p88k1 won): the guards fell with nobody dead both times. **Correction to the order
+  above:** with six members his lines from 27,13 run N through slots 1 and 6, NW through 2 and 5, NE through 3; only
+  slot 4 (26,11) is off them all (one run, p88j1 f02_r01: the NW breath, GARRET 49 -> 9, TOMAS in slot 5 dead; second
+  look wanted). p88k1 put GARRET and ALWYN (the two who outlive a saved 40) on the NW line and had no opening breath;
+  his blows killed FAELAR (18 HP, slot 3) and DURGIN (39) in two rounds while the fighters and clerics took him 80 ->
+  0 in three: cure the front fighters to full before ending the guards' fight (keep the last guards held, not killed).
