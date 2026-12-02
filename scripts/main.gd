@@ -2124,10 +2124,11 @@ func load_original_save(letter: String) -> bool:
 	var ecl := DaxFile.open(_game_path.path_join("ECL%d.DAX" % set_no))
 	if ecl == null:
 		return false
-	# The party.
+	# The party (its file names from 0x3209 in Pool's save, 0x3215 in Curse's: content/<game>/game.json "save").
 	var loaded: Array[PartyMember] = []
+	var names_at := GameData.save_offset("party_names", 0x3209)
 	for k in 8:
-		var o := 0x3209 + k * 41
+		var o := names_at + k * 41
 		var n := s[o]
 		if n <= 0 or n > 12:
 			continue
@@ -2194,7 +2195,12 @@ func load_original_save(letter: String) -> bool:
 	# then the wall sets of 0x4AFA-0x4AFF. Inits that see 0x49F2 already naming their block skip
 	# their LOAD_AREA_MAP (5:4 0x9B6D, 5:7 0x9A42), so without this the party stood on whatever
 	# map was up before (chat 29, Player 3: New Phlan's).
-	if s[0x3206] < 2:
+	# Curse keeps its interface state at 0x3206 (its 3D view is the flag 0x4BE6, the engine's 0x49E6; Talonius' Curse
+	# saveload.pas, read only): content/curse/game.json "save" view_from_flag (main chat 181).
+	var view_3d: bool = s[0x3206] < 2
+	if bool(GameData.game().get("save", {}).get("view_from_flag", false)):
+		view_3d = _vm.mem[EclVM.VIEW_3D] != 0
+	if view_3d:
 		var geo := "GEO%d.DAX" % set_no
 		for i in _maps.size():
 			if _maps[i].file == geo and _maps[i].id == _vm.read_byte(EclVM.AREA_MAP_ID):
@@ -2224,7 +2230,7 @@ func load_original_save(letter: String) -> bool:
 	# camped in 7:17's camp with the NEW_ECL to 26 still pending (image 26, 0x49F2 17, view 1): the original
 	# loads it in the 3D view on 7:17's map, 26's script running (its LARGE NOMAD CAMP one step on); ours put
 	# the party in the wilderness.
-	if s[0x3206] < 2 and _vm.on_overland:
+	if view_3d and _vm.on_overland:
 		_vm.on_overland = false
 	if _vm.on_overland:
 		_wall_slots_reset()

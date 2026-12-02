@@ -1,0 +1,391 @@
+{
+	"_about": "Curse of the Azure Bonds' character record (CHRDAT<x><n>.SAV, 422 bytes; items in .SWG, 63 bytes each as Pool's) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 181; scripts/game/record_map.gd). fields: [what, the engine's offset, the game's offset, length] (hex), from the lab's imp/conv.py (main chat 166: Talonius' Pool TCharRecord and Curse TCreature, read only, checked on saved bytes). The abilities are Curse's current values (each ability a permanent and a current byte). Not moved yet: memorized slots past Pool's 21, spell slots to fifth level, the new class levels' meanings, effects (.FX).",
+	"size": 422,
+	"items": "SWG",
+	"fields": [
+		[
+			"name",
+			"0x0",
+			"0x0",
+			16
+		],
+		[
+			"base THAC0",
+			"0x2D",
+			"0x73",
+			1
+		],
+		[
+			"race",
+			"0x2E",
+			"0x74",
+			1
+		],
+		[
+			"class",
+			"0x2F",
+			"0x75",
+			1
+		],
+		[
+			"age",
+			"0x30",
+			"0x76",
+			2
+		],
+		[
+			"max HP",
+			"0x32",
+			"0x78",
+			1
+		],
+		[
+			"spells known 1-36",
+			"0x33",
+			"0x79",
+			35
+		],
+		[
+			"spells known 38-56",
+			"0x57",
+			"0x9D",
+			20
+		],
+		[
+			"attack level",
+			"0x6B",
+			"0xDD",
+			1
+		],
+		[
+			"icon size",
+			"0x6C",
+			"0xDE",
+			1
+		],
+		[
+			"saves",
+			"0x6D",
+			"0xDF",
+			5
+		],
+		[
+			"movement",
+			"0x72",
+			"0xE4",
+			1
+		],
+		[
+			"highest level",
+			"0x73",
+			"0xE5",
+			1
+		],
+		[
+			"drained levels",
+			"0x74",
+			"0xE7",
+			1
+		],
+		[
+			"drained HP",
+			"0x75",
+			"0xE8",
+			1
+		],
+		[
+			"undead level",
+			"0x76",
+			"0xE9",
+			1
+		],
+		[
+			"thief skills",
+			"0x77",
+			"0xEA",
+			8
+		],
+		[
+			"after effects",
+			"0x83",
+			"0xF6",
+			1
+		],
+		[
+			"npc",
+			"0x84",
+			"0xF7",
+			1
+		],
+		[
+			"modified",
+			"0x85",
+			"0xF8",
+			1
+		],
+		[
+			"coins",
+			"0x88",
+			"0xFB",
+			14
+		],
+		[
+			"class levels",
+			"0x96",
+			"0x109",
+			8
+		],
+		[
+			"gender",
+			"0x9E",
+			"0x119",
+			1
+		],
+		[
+			"char type",
+			"0x9F",
+			"0x11A",
+			1
+		],
+		[
+			"alignment",
+			"0xA0",
+			"0x11B",
+			1
+		],
+		[
+			"attacks",
+			"0xA1",
+			"0x11C",
+			2
+		],
+		[
+			"unarmed rolls",
+			"0xA3",
+			"0x11E",
+			2
+		],
+		[
+			"unarmed dice",
+			"0xA5",
+			"0x120",
+			2
+		],
+		[
+			"unarmed mod",
+			"0xA7",
+			"0x122",
+			2
+		],
+		[
+			"base AC",
+			"0xA9",
+			"0x124",
+			1
+		],
+		[
+			"use strength",
+			"0xAA",
+			"0x125",
+			1
+		],
+		[
+			"random id",
+			"0xAB",
+			"0x126",
+			1
+		],
+		[
+			"XP",
+			"0xAC",
+			"0x127",
+			4
+		],
+		[
+			"class mask",
+			"0xB0",
+			"0x12B",
+			1
+		],
+		[
+			"rolled HP",
+			"0xB1",
+			"0x12C",
+			1
+		],
+		[
+			"xp award",
+			"0xB8",
+			"0x13C",
+			2
+		],
+		[
+			"xp per HP",
+			"0xBA",
+			"0x13E",
+			1
+		],
+		[
+			"portrait",
+			"0xBB",
+			"0x13F",
+			2
+		],
+		[
+			"icon",
+			"0xBD",
+			"0x141",
+			2
+		],
+		[
+			"icon size 2",
+			"0xC0",
+			"0x144",
+			1
+		],
+		[
+			"icon colours",
+			"0xC1",
+			"0x145",
+			6
+		],
+		[
+			"items",
+			"0xC7",
+			"0x14C",
+			1
+		],
+		[
+			"hands",
+			"0x100",
+			"0x185",
+			1
+		],
+		[
+			"save bonus",
+			"0x101",
+			"0x186",
+			1
+		],
+		[
+			"load",
+			"0x102",
+			"0x187",
+			2
+		],
+		[
+			"status",
+			"0x10C",
+			"0x195",
+			1
+		],
+		[
+			"enabled",
+			"0x10D",
+			"0x196",
+			1
+		],
+		[
+			"hostile",
+			"0x10E",
+			"0x197",
+			1
+		],
+		[
+			"THAC0",
+			"0x110",
+			"0x199",
+			1
+		],
+		[
+			"AC",
+			"0x111",
+			"0x19A",
+			2
+		],
+		[
+			"cur attacks",
+			"0x113",
+			"0x19C",
+			2
+		],
+		[
+			"cur rolls",
+			"0x115",
+			"0x19E",
+			2
+		],
+		[
+			"cur dice",
+			"0x117",
+			"0x1A0",
+			2
+		],
+		[
+			"cur mod",
+			"0x119",
+			"0x1A2",
+			2
+		],
+		[
+			"HP",
+			"0x11B",
+			"0x1A4",
+			1
+		],
+		[
+			"cur movement",
+			"0x11C",
+			"0x1A5",
+			1
+		],
+		[
+			"STR",
+			"0x10",
+			"0x11",
+			1
+		],
+		[
+			"INT",
+			"0x11",
+			"0x13",
+			1
+		],
+		[
+			"WIS",
+			"0x12",
+			"0x15",
+			1
+		],
+		[
+			"DEX",
+			"0x13",
+			"0x17",
+			1
+		],
+		[
+			"CON",
+			"0x14",
+			"0x19",
+			1
+		],
+		[
+			"CHA",
+			"0x15",
+			"0x1B",
+			1
+		],
+		[
+			"exceptional STR",
+			"0x16",
+			"0x1C",
+			1
+		],
+		[
+			"memorized spells (Pool's 21 of Curse's 84)",
+			"0x17",
+			"0x1E",
+			21
+		]
+	]
+}

@@ -55,6 +55,15 @@ static func ds_offset(group: String, name: String) -> int:
 	return String(g[name]).hex_to_int()
 
 
+## An offset in the game's saved-game file (content/<game>/game.json "save" -> name, hex), `default` when the
+## game's description gives none (Pool's offsets are the defaults at each use).
+static func save_offset(name: String, default: int) -> int:
+	var g = game().get("save", {})
+	if not g is Dictionary or not g.has(name):
+		return default
+	return String(g[name]).hex_to_int()
+
+
 static func _pick_game() -> String:
 	var want := ""
 	for arg in OS.get_cmdline_user_args() + OS.get_cmdline_args():
