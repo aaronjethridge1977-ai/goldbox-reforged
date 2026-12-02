@@ -30,7 +30,11 @@ class_name PlanFight
 ##                                                             menu with no entry writes the field (the Player's field
 ##                                                             file: ArenaWatch.snapshot) to <dir>/f<wave>_r<round>_<NAME>
 ##                                                             .json and waits (default 600 s) for <same>.orders: plan lines
-##                                                             for that turn (names with _ for spaces); none: QUICK
+##                                                             for that turn (names with _ for spaces); none: QUICK.
+##                                                             A begun spell's aim asks again at the turn it goes off
+##                                                             (a<wave>_r<round>_<NAME>.json, "aim": the spell; orders
+##                                                             `NAME R aim @x,y` or `NAME R aim none`), and an area spell
+##                                                             is never aimed where its area holds one of ours
 ## <round> is a number or a range (1-3) or "*" (every round). A member's turn with no entry is played on QUICK for
 ## that turn (ours' QUICK, as the original's); the member is taken off QUICK again before a round with an entry.
 ## Entries that can't be carried out (no CAST on the menu, the spell not memorized) fall back to QUICK, logged.
@@ -284,6 +288,7 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 	var used := {}      # "entry:round" -> true: a move carried out (main chat 165)
 	var moved := {}     # member:round -> moves carried out: with no entry left, DONE rather than QUICK
 	var asked := {}     # member:round -> the field written and the orders read (`ask`)
+	var reaimed := {}   # member:round -> a begun spell's aim asked again at the turn it goes off (`ask`, Combat Chat 86)
 	var mv := {}        # the move being walked: {e, n (keys pressed)}
 	var last := ""
 	var steady := 0
@@ -440,6 +445,23 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				aim_n = 0
 			if pend.has(aw):
 				cur = pend[aw]
+				# `ask` (Combat Chat 86): a begun spell goes off at the caster's next turn (Fireball, main chat 98); its aim
+				# was ordered on the field of the turn it began. Ask again on this field (arena seed 50010002: both
+				# Fireballs went off on a troll by then in contact with our line).
+				var rk := "%s:%d" % [aw, cs._combat.round_no]
+				if plan.ask != "" and cs._spell_resolving and not reaimed.has(rk):
+					reaimed[rk] = true
+					var on2: String = await _ask_aim(main, plan, cs, cs._combatants[cs._combat.active].who, cs._combat.round_no, wave, String(cur.get("arg", "")))
+					if on2 != "":
+						cur = cur.duplicate()
+						if on2 == "none":
+							cur.abort = true
+						else:
+							cur.on = on2
+						pend[aw] = cur
+					last = ""
+					steady = 0
+					continue
 			var tj: int = cs._aim_list[cs._aim_index] if cs._aim_index < cs._aim_list.size() else -1
 			var tname := String(cs._combatants[tj].who.name).to_upper() if tj >= 0 else ""
 			var on: String = cur.get("on", "")
@@ -455,6 +477,8 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				for j in (cs._aim_list if aim_n < cs._aim_list.size() else aim_seen):
 					if cs._combatants[j].team == 0:
 						continue     # a square's figure is a foe: never a cloud or a fireball on our own
+					if plan.ask != "" and _area_hits_ours(cs, cs._combatants[j].cell):
+						continue     # `ask`: never an area spell whose area (ours' own) holds one of ours
 					var cj: Vector2i = cs._combatants[j].cell
 					var dj := maxi(absi(cj.x - sq.x), absi(cj.y - sq.y))
 					if dj < bd:
@@ -463,7 +487,12 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				match_here = tj == best
 			if tj in picked and cs._aim_list.any(func(j: int) -> bool: return not j in picked and (on == "" or on.begins_with("@") or on in String(cs._combatants[j].who.name).to_upper())):
 				match_here = false     # an earlier pick: another figure of the kind is left
-			if picks >= int(cur.get("picks", 1)) or aim_n > 2 * cs._aim_list.size() + 4:
+			if plan.ask != "" and match_here and tj >= 0 and _area_hits_ours(cs, cs._aim_cell):
+				match_here = false
+			if cur.get("abort", false):
+				k = "e"
+				why = "aim EXIT (asked again at the aim: no safe square)"
+			elif picks >= int(cur.get("picks", 1)) or aim_n > 2 * cs._aim_list.size() + 4:
 				k = "e"
 				why = "aim EXIT"
 			elif on.begins_with("@") and not match_here and aim_n >= 2 * cs._aim_list.size():
@@ -584,6 +613,59 @@ static func _ask(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, w
 		e.i = plan.entries.size()
 		plan.entries.append(e)
 		print("   PLANFIGHT ask: %s" % e.line)
+
+
+## `ask` at a begun spell's aim (Combat Chat 86): the field as <dir>/a<wave>_r<round>_<NAME>.json with "aim": the spell,
+## "aimable": the snapshot numbers of the figures the aim can light), then <same>.orders: one line `NAME R aim @x,y` (the new aim) or `NAME R aim none` (EXIT: ABORT SPELL). Returns
+## "@x,y", "none", or "" (no answer: the first order's aim stands).
+static func _ask_aim(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, wave: int, spell: String) -> String:
+	var base := "%s/a%02d_r%02d_%s" % [plan.ask, wave, rnd, who.name.replace(" ", "_")]
+	var snap := ArenaWatch.snapshot(cs, "Fight %d, round %d: %s's %s goes off: its aim" % [wave, rnd, who.name, spell])
+	snap["aim"] = spell
+	# the figures the aim can light (its list: range and sight), as the snapshot's n (party first, then the foes)
+	var order := []
+	for i in cs._combatants.size():
+		if int(cs._combatants[i].team) == 0:
+			order.append(i)
+	for i in cs._combatants.size():
+		if int(cs._combatants[i].team) != 0:
+			order.append(i)
+	var aimable := []
+	for j in cs._aim_list:
+		aimable.append(order.find(j) + 1)
+	snap["aimable"] = aimable
+	var f := FileAccess.open(base + ".json", FileAccess.WRITE)
+	if f == null:
+		return ""
+	f.store_string(JSON.stringify(snap))
+	f.close()
+	print("   PLANFIGHT ask %s.json (the aim)" % base)
+	var t_end := Time.get_ticks_msec() + int(float(plan.ask_wait) * 1000.0)
+	while not FileAccess.file_exists(base + ".orders") and Time.get_ticks_msec() < t_end:
+		await SafeWait.frame(main)
+	if not FileAccess.file_exists(base + ".orders"):
+		return ""
+	for line in FileAccess.get_file_as_string(base + ".orders").split("\n"):
+		var w := line.strip_edges().split(" ", false)
+		if w.size() >= 4 and not line.strip_edges().begins_with("#") and w[2].to_lower() == "aim":
+			print("   PLANFIGHT ask (the aim): %s" % line.strip_edges())
+			return "none" if w[3].to_lower() == "none" else w[3]
+	return ""
+
+
+## An area spell (the one being aimed) at `cell` would take one of ours not dead (ours' own area, combat_spells.gd).
+static func _area_hits_ours(cs, cell: Vector2i) -> bool:
+	var ms = cs._combat.magic
+	if ms == null or cs._aim_for == "attack" or ms.aim_kind(cs._spell_id) != "area":
+		return false
+	var area: Array = ms.area_cells(cs._combat.active, cs._spell_id, cell)
+	for c in cs._combatants:
+		if c.team != 0 or c.who.status == PartyMember.STATUS_DEAD:
+			continue
+		for p in cs._combat.cells(c):
+			if p in area:
+				return true
+	return false
 
 
 ## The next key of a move entry in the MOVE loop: [key, why]. A direction list steps once a direction; "move to"
