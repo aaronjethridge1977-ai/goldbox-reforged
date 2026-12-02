@@ -144,6 +144,12 @@ static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 	sav_path = GameData.real_path(sav_path)
 	itm_path = GameData.real_path(itm_path)
 	var d := FileAccess.get_file_as_bytes(sav_path)
+	if RecordMap.active():
+		# Another game's record (Curse's 422 bytes, its items in .SWG) moved into the engine's (main chat 181).
+		if d.size() < RecordMap.game_size():
+			return null
+		d = RecordMap.to_engine(d)
+		itm_path = GameData.real_path(itm_path.get_basename() + "." + RecordMap.items_extension())
 	if d.size() < 285:
 		return null
 	var item_data := PackedByteArray()

@@ -6,6 +6,7 @@
 	"marker": "GEO2.DAX",
 	"marker_not": "GEO1.DAX",
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
+	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true},
 	"start_exe": {
 		"creation": {
 			"anchor": "0x0E9E",
