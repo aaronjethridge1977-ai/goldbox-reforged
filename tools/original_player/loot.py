@@ -82,8 +82,14 @@ NOSHARE = {"on": False}     # Player 44: `noshare on`: leave a pile's coins
 
 def worth_taking(it):
     up = it["name"].upper()
+    magic = it["plus"] != 0 or "+" in up or it["type"] in QUEST_ITEM_TYPES or any(w in up for w in LOOT_WORDS)
     if LIGHT["on"] and not (it["weight"] <= 1 or any(w in up for w in ("RING", "GEM", "JEWEL", "NECKLACE"))):
-        return False
+        # Player 92 (the guild's Fire Knives, p92a3: the pile left unread under Tilverton's `lightloot keepcoins`):
+        # the chase's light take still takes magic and missiles (the take rule); Pool's finale take (`lightloot on`) doesn't
+        if not (LIGHT.get("keepcoins") and (magic or any(w in up for w in MISSILE_WORDS))):
+            return False
+    if LIGHT["on"] and LIGHT.get("keepcoins") and any(w in up for w in MISSILE_WORDS):
+        return True
     if it["plus"] != 0 or "+" in up or it["type"] in QUEST_ITEM_TYPES or any(w in up for w in LOOT_WORDS):
         return True
     if JEREMY:
