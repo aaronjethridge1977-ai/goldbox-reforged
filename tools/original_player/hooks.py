@@ -14,61 +14,120 @@ asking (a menu, a text box's Enter, a yes/no, the walking screen...): see README
 """
 import struct
 
+import orig
+
 SEG = 0x30                       # linear 0x300
 ENTER, LEAVE, CALLER, KEY, POLLS, PCALLER = 0x00, 0x02, 0x04, 0x08, 0x0A, 0x0C
 CODE = 0x10
 
-GETKEY = (0x899, 0x59, bytes.fromhex("5589e581ec0201"))       # push bp / mov bp,sp / sub sp,0x102
-AFTER = (0x899, 0x65, bytes.fromhex("8846fe807efe13"))        # mov [bp-2],al / cmp byte [bp-2],0x13
-KEYPRESSED = (0xA40, 0x2FD, bytes.fromhex("803e018500"))      # cmp byte [0x8501],0
+# Each game's three places: (seg, off, the bytes there in the unpacked image).
+# Player 90, Curse (its START.EXE unpacked, re/curse_start.img; GetKey found by its 0x13 test, as Pool's, and the
+# far calls to it): GetKey 0x670:0x112 (image 0x6812) first tests a byte, DS:0x4FD5: when it is set GetKey only
+# polls (KeyPressed, then ReadKey only if a key is there, else key 0); when clear it calls ReadKey (0x83F:0x30D) at
+# 0x670:0x139 and waits. So Curse's enter hook counts only when DS:0x4FD5 is 0, and its leave hook sits on that one
+# blocking call (the call itself moved into the stub; 0x670:0x13E, after it, is a jump target from the poll path).
+# The poll path's own ReadKey call (0x670:0x129, taken only when a key is there) counts enter and leave together, so
+# a key taken while polling still moves the leave count (press() waits for it) and never shows as a wait.
+HOOKS = {
+    "pool": dict(getkey=(0x899, 0x59, bytes.fromhex("5589e581ec0201")),        # push bp / mov bp,sp / sub sp,0x102
+                 after=(0x899, 0x65, bytes.fromhex("8846fe807efe13")),         # mov [bp-2],al / cmp byte [bp-2],0x13
+                 keypressed=(0xA40, 0x2FD, bytes.fromhex("803e018500")),       # cmp byte [0x8501],0
+                 pollflag=None, readcall=None),
+    "curse": dict(getkey=(0x670, 0x112, bytes.fromhex("5589e581ec0601")),      # push bp / mov bp,sp / sub sp,0x106
+                  after=None,
+                  keypressed=(0x83F, 0x2FB, bytes.fromhex("803ebf8c00")),      # cmp byte [0x8CBF],0
+                  pollflag=0x4FD5,                                              # GetKey polls while this is set
+                  readcall=(0x670, 0x139, 0x83F, 0x30D),                        # call far ReadKey (blocking path)
+                  pollread=(0x670, 0x129, 0x83F, 0x30D)),                       # call far ReadKey (polling path)
+}
+H = HOOKS[orig.GAME_NAME]
+GETKEY, KEYPRESSED = H["getkey"], H["keypressed"]
 
 
 def _jmp(off, seg):
     return b"\xEA" + struct.pack("<HH", off, seg)
 
 
+def _count_caller(counter, caller, pollflag=None):
+    """push ds, bx, ax; [skip while the game's DS:pollflag is set]; ds = 0x30; counter += 1; the caller's far
+    return address (ss:[sp+6] IP, ss:[sp+8] CS: 3 words pushed here); pop."""
+    body = bytes.fromhex("B830008ED8 FF06" + "%02x00" % counter +
+                         "89E3 368B4706 A3" + "%02x00" % caller + " 368B4708 A3" + "%02x00" % (caller + 2))
+    skip = b""
+    if pollflag is not None:
+        skip = bytes.fromhex("803E") + struct.pack("<H", pollflag) + b"\x00" + b"\x75" + bytes([len(body)])
+    return bytes.fromhex("1E 53 50") + skip + body + bytes.fromhex("58 5B 1F")
+
+
+def _count_key(also_enter=False):
+    """push ds, ax; ds = 0x30; the key (al); [enter += 1;] leave += 1; pop."""
+    return bytes.fromhex("1E 50 B830008ED8 58 50 A2" + "%02x00" % KEY + (" FF06%02x00" % ENTER if also_enter else "") +
+                         " FF06" + "%02x00" % LEAVE + "58 1F")
+
+
 def _stubs(load):
     """Returns [(stub offset, code)] and the patches [(linear, bytes)]."""
     out, patches = [], []
     off = CODE
-    # 1. GetKey's entry: count, caller (ss:[sp] IP, ss:[sp+2] CS at entry; 3 words pushed here)
-    s, o, orig = GETKEY
-    c = bytes.fromhex("1E 53 50 B830008ED8 FF06" + "%02x00" % ENTER +
-                      "89E3 368B4706 A3" + "%02x00" % CALLER + " 368B4708 A3" + "%02x00" % (CALLER + 2) +
-                      "58 5B 1F") + orig + _jmp(o + len(orig), load + s)
+    # 1. GetKey's entry: count, caller
+    s, o, code0 = GETKEY
+    c = _count_caller(ENTER, CALLER, H["pollflag"]) + code0 + _jmp(o + len(code0), load + s)
     out.append((off, c))
-    patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(orig) - 5)))
+    patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(code0) - 5)))
     off += len(c)
     # 2. after ReadKey: count, key in al
-    s, o, orig = AFTER
-    c = bytes.fromhex("1E 50 B830008ED8 58 50 A2" + "%02x00" % KEY + " FF06" + "%02x00" % LEAVE +
-                      "58 1F") + orig + _jmp(o + len(orig), load + s)
+    if H["after"]:
+        s, o, code0 = H["after"]
+        c = _count_key() + code0 + _jmp(o + len(code0), load + s)
+        patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(code0) - 5)))
+    else:                       # Curse: the blocking far call to ReadKey, moved into the stub, then the count
+        s, o, rs, ro = H["readcall"]
+        c = b"\x9A" + struct.pack("<HH", ro, load + rs) + _count_key() + _jmp(o + 5, load + s)
+        patches.append(((load + s) * 16 + o, _jmp(off, SEG)))
     out.append((off, c))
-    patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(orig) - 5)))
     off += len(c)
     # 3. KeyPressed: count, caller
-    s, o, orig = KEYPRESSED
-    c = bytes.fromhex("1E 53 50 B830008ED8 FF06" + "%02x00" % POLLS +
-                      "89E3 368B4706 A3" + "%02x00" % PCALLER + " 368B4708 A3" + "%02x00" % (PCALLER + 2) +
-                      "58 5B 1F") + orig + _jmp(o + len(orig), load + s)
+    s, o, code0 = KEYPRESSED
+    c = _count_caller(POLLS, PCALLER) + code0 + _jmp(o + len(code0), load + s)
     out.append((off, c))
-    patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(orig) - 5)))
+    patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(code0) - 5)))
     off += len(c)
+    # 4. Curse: the polling path's ReadKey: the call moved into the stub, then enter and leave both counted
+    if H.get("pollread"):
+        s, o, rs, ro = H["pollread"]
+        c = b"\x9A" + struct.pack("<HH", ro, load + rs) + _count_key(True) + _jmp(o + 5, load + s)
+        out.append((off, c))
+        patches.append(((load + s) * 16 + o, _jmp(off, SEG)))
+        off += len(c)
     assert off <= 0xC0, hex(off)
     return out, patches
 
 
+def _expected(load):
+    """[(seg, off, bytes)] the code each patch overwrites, as it stands in memory (far calls relocated)."""
+    exp = [GETKEY, KEYPRESSED]
+    if H["after"]:
+        exp.append(H["after"])
+    else:
+        s, o, rs, ro = H["readcall"]
+        exp.append((s, o, b"\x9A" + struct.pack("<HH", ro, load + rs)))
+    if H.get("pollread"):
+        s, o, rs, ro = H["pollread"]
+        exp.append((s, o, b"\x9A" + struct.pack("<HH", ro, load + rs)))
+    return exp
+
+
 def installed(mem):
-    s, o, orig = GETKEY
+    s, o, code0 = GETKEY
     return mem.lin((mem.load_seg + s) * 16 + o, 1) == b"\xEA"
 
 
 def install(mem):
     if installed(mem):
         return False
-    for s, o, orig in (GETKEY, AFTER, KEYPRESSED):
-        cur = mem.lin((mem.load_seg + s) * 16 + o, len(orig))
-        assert cur == orig, "unexpected code at %x:%x: %s" % (s, o, cur.hex())
+    for s, o, code0 in _expected(mem.load_seg):
+        cur = mem.lin((mem.load_seg + s) * 16 + o, len(code0))
+        assert cur == code0, "unexpected code at %x:%x: %s" % (s, o, cur.hex())
     assert mem.lin(0x300, 0xC0) == bytes(0xC0), "vectors C0-EF in use"
     stubs, patches = _stubs(mem.load_seg)
     for off, code in stubs:

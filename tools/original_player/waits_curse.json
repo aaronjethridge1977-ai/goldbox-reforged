@@ -1,0 +1,4 @@
+{
+  "OVR:3c677": "menu: the party menu, the walking screen and text boxes poll KeyPressed here, then GetKey (Player 90, Curse; more sites as they are seen)",
+  "OVR:00109": "title picture: any key (Curse)"
+}

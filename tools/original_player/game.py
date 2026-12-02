@@ -25,7 +25,10 @@ class _Lazy:
 _keys = _Lazy("keys")
 _lab = _Lazy("lab")
 
-BLOCK = 0x84DC    # the current ECL block (lab: 20 in the Slums -> 18 in Podol Plaza; README.md)
+BLOCK = orig.G["block"]   # the current ECL block (Pool lab: 20 in the Slums -> 18 in Podol Plaza; README.md)
+PARTY = orig.G["party"]   # the far pointer to the party's list (then the fight's monsters)
+POS = orig.G["pos"]       # the party's square and facing (x, y, facing)
+REC = orig.G["rec"]       # a figure's record: size and the offsets the tools read
 
 
 class Timeout(Exception):
@@ -36,7 +39,8 @@ class Stalemate(Timeout):
     """A fight that draws dice but in which no figure's hit points change for OP_STALE seconds (Player 2)."""
 
 
-KINDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "waits.json")))
+KINDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "waits.json" if orig.GAME_NAME == "pool" else "waits_%s.json" % orig.GAME_NAME)))
 
 
 class Game:
@@ -44,7 +48,7 @@ class Game:
         self.mem = orig.Mem()
         hooks.install(self.mem)
         self.keys = hooks.Keys(self.mem)
-        self.where = hooks.Locator(self.mem, orig.GAME, os.path.join(orig.LAB, "re", "start.img"))
+        self.where = hooks.Locator(self.mem, orig.GAME, orig.IMG)
         self.log = log or (lambda *a: None)
         self.nkeys = 0
         self.last = None
@@ -95,10 +99,26 @@ class Game:
 
     def rows(self, im=None):
         im = im or _lab.screen()
-        return {r: _lab.text(im, r) for r in range(25)}, im
+        rows = {r: _lab.text(im, r) for r in range(25)}
+        if orig.GAME_NAME != "pool":
+            # Player 90: Curse draws row 24's prompts ("PRESS <ENTER>/<RETURN> TO CONTINUE") in inverse video,
+            # black on white: read the row inverted when it reads as mostly unknown glyphs
+            t = rows[24].strip()
+            if t and sum(c in "?\\" for c in t) > len(t) / 2:
+                from PIL import ImageOps
+                band = ImageOps.invert(im.crop((0, 192, 320, 200)).convert("RGB"))
+                inv = im.copy()
+                inv.paste(band, (0, 192))
+                alt = _lab.text(inv, 24).rstrip("\\")
+                if sum(c in "?\\" for c in alt) < len(alt.strip()) / 2:
+                    rows[24] = alt
+        return rows, im
 
     def area(self):
-        """(data set, block): the data set is ECL 0x6E12 (words at [DS:0x49D6] + 2 x addr + 0x2A00)."""
+        """(data set, block): the data set is ECL 0x6E12 (words at [DS:0x49D6] + 2 x addr + 0x2A00). Curse: (the 3D
+        map's id, ECL 0x4BC5; the script id, DS:0x8B78)."""
+        if orig.GAME_NAME != "pool":
+            return self.mem.ecl(orig.G["geo"])[0], self.mem.u8(BLOCK)
         s, o = self.mem.farptr(0x49D6)
         ds_ = self.mem.far(s, (o + 0x6E12 * 2 + 0x2A00) & 0xFFFF, 1)[0]
         return ds_, self.mem.u8(BLOCK)
@@ -106,37 +126,39 @@ class Game:
     def searching(self):
         """Player 70: SEARCH mode, the scripts' 0x6DCA (1 while searching): the same buffer as the area's cell (seen:
         3:0 0,4, S toggled it 0 -> 1 -> 0 there; DS:0x6DCA and the 0x49D2 buffer stayed 0)."""
+        if orig.GAME_NAME != "pool":
+            raise NotImplementedError("searching(): not mapped for %s yet" % orig.GAME_NAME)
         s, o = self.mem.farptr(0x49D6)
         return self.mem.far(s, (o + 0x6DCA * 2 + 0x2A00) & 0xFFFF, 1)[0]
 
     def party(self):
         """[(name, level, hp, max hp)] from the party's records: a list from the far pointer DS:0x5D96, each
         record's next at +0x104; name +0 (length first), max HP +0x32, HP +0x11B, levels +0x96..+0x9D,
-        status +0x10C (README.md)."""
+        status +0x10C (README.md). Curse: orig.G's offsets."""
         out = []
-        s, o = self.mem.farptr(0x5D96)
+        s, o = self.mem.farptr(PARTY)
         while s and len(out) < 8:
-            r = self.mem.far(s, o, 0x120)
+            r = self.mem.far(s, o, REC["size"])
             name = r[1:1 + min(r[0], 15)].decode("latin1")
-            lv = "/".join(str(v) for v in r[0x96:0x9E] if v)
-            out.append((name, lv, r[0x11B], r[0x32]))
+            lv = "/".join(str(v) for v in r[REC["levels"]:REC["levels"] + 8] if v)
+            out.append((name, lv, r[REC["hp"]], r[REC["hpmax"]]))
             if self.party_size and len(out) >= self.party_size:
                 break
-            o, s = struct.unpack_from("<HH", r, 0x104)
+            o, s = struct.unpack_from("<HH", r, REC["next"])
         return out
 
     def figures(self, limit=90):
         """[(name, hp, status)] for the whole list from DS:0x5D96: the party, and in fights the monsters after
         it (README.md). Player 2: read at every heartbeat to tell a fight that goes on from one that stalls."""
         out = []
-        s, o = self.mem.farptr(0x5D96)
+        s, o = self.mem.farptr(PARTY)
         while s and len(out) < limit:
-            r = self.mem.far(s, o, 0x120)
-            out.append((r[1:1 + min(r[0], 15)].decode("latin1"), r[0x11B], r[0x10C]))
-            o, s = struct.unpack_from("<HH", r, 0x104)
+            r = self.mem.far(s, o, REC["size"])
+            out.append((r[1:1 + min(r[0], 15)].decode("latin1"), r[REC["hp"]], r[REC["status"]]))
+            o, s = struct.unpack_from("<HH", r, REC["next"])
         return out
 
-    def _shortcut_win(self, site):
+    def _shortcut_win(self, site):        # Pool only (shortcut wins are retired: "No shortcut wins ever")
         """Player 27: the logged shortcut win (Q27 (a)): every figure after the party in DS:0x5D96's list gets HP 0
         (+0x11B), status 6, dead (+0x10C), out of the fight (+0x10D 0), no blows or spells, at the fight's first
         poll, if the party stands where the plan armed it."""
@@ -173,12 +195,12 @@ class Game:
     def _monster_sig(self):
         """Player 29: the figures after the party in DS:0x5D96's list, by name (a new fight's monsters differ)."""
         n, out, i = len(self.party()), [], 0
-        s, o = self.mem.farptr(0x5D96)
+        s, o = self.mem.farptr(PARTY)
         while s and i < 90:
-            r = self.mem.far(s, o, 0x120)
+            r = self.mem.far(s, o, REC["size"])
             if i >= n:
                 out.append(r[1:1 + min(r[0], 15)].decode("latin1"))
-            o, s = struct.unpack_from("<HH", r, 0x104)
+            o, s = struct.unpack_from("<HH", r, REC["next"])
             i += 1
         return tuple(out)
 
@@ -213,12 +235,12 @@ class Game:
                                 ", ".join("%s x%d" % kv for kv in names.items()) or "none"))
 
     def status(self):
-        s, o = self.mem.farptr(0x5D96)
+        s, o = self.mem.farptr(PARTY)
         out = []
         while s and len(out) < 8:
-            r = self.mem.far(s, o, 0x120)
-            out.append(r[0x10C])
-            o, s = struct.unpack_from("<HH", r, 0x104)
+            r = self.mem.far(s, o, REC["size"])
+            out.append(r[REC["status"]])
+            o, s = struct.unpack_from("<HH", r, REC["next"])
         return out
 
     def state(self):
@@ -236,7 +258,7 @@ class Game:
         mark = None
         near = 0
         while time.monotonic() - t < timeout:
-            now = (self.mem.seed(), self.mem.ds(0x6AAD, 3))
+            now = (self.mem.seed(), self.mem.ds(POS, 3))
             if now != mark:            # dice drawn or the party moved: the game is working, not stuck
                 mark, t = now, time.monotonic()
                 if time.monotonic() - self.beat > 30:     # the watchdog's heartbeat while a fight plays itself
@@ -331,6 +353,11 @@ class Game:
         raise Timeout("key %r not taken at %s %s" % (k, kind, site))
 
 
+def st_names(st):
+    import screens
+    return screens.classify(st).get("names")
+
+
 def boot(save, log=print):
     """A fresh DOSBox: the hook goes in before the title, then title -> LOAD SAVED GAME -> the save (and the
     code word whenever it is asked). Returns at the save's first walking menu."""
@@ -354,10 +381,23 @@ def boot(save, log=print):
         k = screens.classify(st)["kind"]
         if k == "walking":
             return g
+        if k == "wheel" and orig.GAME_NAME == "curse":
+            # Player 90: Curse's code wheel: main's cwheel.py sets every answer to A in this DOSBox's memory only
+            sys.path.insert(0, os.path.expanduser("~/gbr/lab"))
+            import cwheel
+            cwheel.seed.pid = orig.pid
+            log("BOOT code wheel patched (%d), answer A" % cwheel.patch())
+            g.press("a")
+            g.press("enter")
+            continue
         if k == "wheel":
             log("BOOT code word: %s" % _keys.solve_wheel(log))
             time.sleep(0.5)
             continue
+        if k == "mainmenu" and orig.GAME_NAME == "curse" and st_names(st):
+            # Curse: the loaded party's menu: BEGIN ADVENTURING; the save's first screen is the Player's
+            g.press("b")
+            return g
         key = {"title": "enter", "mainmenu": "l", "load": save.lower()}.get(k)
         if key is None:
             # Player 2: a save the original refuses stops on a DOS line ("Unable to load wallset in

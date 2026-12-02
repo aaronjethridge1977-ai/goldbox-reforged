@@ -1,4 +1,4 @@
-"""The original Pool of Radiance in DOSBox Staging, driven by program (Player lane).
+"""The original Pool of Radiance (or, with OP_GAME=curse, Curse of the Azure Bonds) in DOSBox Staging, driven by program (Player lane).
 
 A session is one DOSBox on its own virtual display (default :97; the main lane uses :99). Unlike the lab's
 pl.py it only ever stops its own processes (pids kept in $OP_LAB/run/), so it can run beside the main lane.
@@ -16,13 +16,40 @@ LAB = os.environ.get("OP_LAB", os.path.expanduser("~/gbr/player_lab"))
 DISPLAY = os.environ.get("OP_DISPLAY", ":97")
 os.environ["DISPLAY"] = DISPLAY
 RUN = os.path.join(LAB, "run")
-GAME = os.path.join(LAB, "root", "POOLRAD")
 DOSBOX = os.path.join(LAB, "dosbox-staging-linux-x86_64-0.83.0-7b400", "dosbox")
 sys.path.insert(0, LAB)            # the lab's font.json, wheel.json and keys.py (read-only use)
 
-CODE = bytes.fromhex("a128448b1e2a448bc82ef7264512")   # START.EXE NextRand
-CODE_OFF = 0xC18F                  # its place in the unpacked image
-DS_SEG = 0xC7C                     # the data segment, image-relative
+# Player 90: the game is a setting (OP_GAME=pool, the default, or curse); everything per game lives here and in
+# hooks.py's HOOKS; the rest of the tools stay game-neutral. Curse's numbers: its START.EXE is EXEPACKed, unpacked
+# by main's lab (re/curse/start.img, copied to $OP_LAB/re/curse_start.img); NextRand, the data segment and RandSeed
+# as main's seed.py (chat 166).
+GAMES = {
+    "pool": dict(dir=os.path.join(LAB, "root", "POOLRAD"), conf="por.conf", img="start.img",
+                 code="a128448b1e2a448bc82ef7264512", code_off=0xC18F, ds_seg=0xC7C, seed=0x4428, ecl=0x49D2,
+                 ecl_base=0x4900, party=0x5D96, pos=0x6AAD, block=0x84DC,
+                 rec=dict(size=0x120, hp=0x11B, hpmax=0x32, levels=0x96, status=0x10C, next=0x104)),
+    "curse": dict(dir=os.path.join(LAB, "coabroot"), saves=os.path.join(LAB, "coabroot", "SAVE"),
+                  conf="coab.conf", img="curse_start.img",
+                  code="a1f0478b1ef2478bc82ef726", code_off=0xA5A9, ds_seg=0xABE, seed=0x47F0,
+                  # Player 90 (DOSBox, Tilverton's inn, save A): the scripts' variables 0x4B00-0x4EFF are words in the
+                  # far buffer [DS:0x4FB2] (the 3D map's id at 0x4BC5 = 1, the square 0x4BF0 / 0x4BF1 = 7, 13), the
+                  # current script id DS:0x8B78 (1), the party's list DS:0x6520 (ALWYN's record, next at +0x189, the
+                  # .SAV's 422 bytes: max HP +0x78, levels +0x109..+0x110, status +0x195, HP +0x1A4), the square and
+                  # facing DS:0x7229 (7, 13, 2 = E; 0 after a turn to N). Found by the code that reads them (les
+                  # di,[4FB2] ... es:[di+0x1CC], VIEW_3D; mov al,[8B78] ... zone0 PREV_SCRIPT) and by the bytes.
+                  ecl=0x4FB2, ecl_base=0x4B00, party=0x6520, pos=0x7229, block=0x8B78, geo=0x4BC5,
+                  rec=dict(size=0x1A6, hp=0x1A4, hpmax=0x78, levels=0x109, status=0x195, next=0x189)),
+}
+GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
+if GAME_NAME not in GAMES:
+    raise SystemExit("OP_GAME: %s (pool or curse)" % GAME_NAME)
+G = GAMES[GAME_NAME]
+GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
+SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives
+IMG = os.path.join(LAB, "re", G["img"])
+CODE = bytes.fromhex(G["code"])    # START.EXE NextRand
+CODE_OFF = G["code_off"]           # its place in the unpacked image
+DS_SEG = G["ds_seg"]               # the data segment, image-relative
 
 
 # ---- processes -------------------------------------------------------------------------------------------
@@ -48,8 +75,9 @@ def pid(name="dosbox"):
 
 
 def conf():
-    """por.conf with the lab's paths (the original's settings: S3, normal core, fixed 15000 cycles)."""
-    src = open(os.path.join(LAB, "por.conf")).read().replace("/home/claude/lab", LAB)
+    """por.conf (coab.conf for Curse) with the lab's paths (the original's settings: S3, normal core, fixed 15000
+    cycles)."""
+    src = open(os.path.join(LAB, G["conf"])).read().replace("/home/claude/lab", LAB)
     if os.environ.get("OP_CYCLES"):     # Player 36: the speed test (cpu_cycles = N or max for this run only)
         src = re.sub(r"(?m)^cpu_cycles\s*=.*$", "cpu_cycles = " + os.environ["OP_CYCLES"], src)
     path = os.path.join(RUN, "op.conf")
@@ -160,16 +188,17 @@ class Mem:
         return s, o
 
     def ecl(self, a, n=1):
-        """ECL memory 0x4900-0x4CFF (words in the far buffer [DS:0x49D2]; the low byte is the value)."""
-        s, o = self.farptr(0x49D2)
-        raw = self.far(s, (o + (a - 0x4900) * 2) & 0xFFFF, 2 * n)
+        """ECL memory 0x4900-0x4CFF (words in the far buffer [DS:0x49D2]; the low byte is the value); Curse's
+        0x4B00-0x4EFF in [DS:0x4FB2]."""
+        s, o = self.farptr(G["ecl"])
+        raw = self.far(s, (o + (a - G["ecl_base"]) * 2) & 0xFFFF, 2 * n)
         return bytes(raw[0::2])
 
     def seed(self):
-        return struct.unpack("<I", self.ds(0x4428, 4))[0]
+        return struct.unpack("<I", self.ds(G["seed"], 4))[0]
 
     def set_seed(self, v):
-        self.wds(0x4428, struct.pack("<I", v))
+        self.wds(G["seed"], struct.pack("<I", v))
 
 
 if __name__ == "__main__":
