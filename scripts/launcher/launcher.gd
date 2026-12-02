@@ -57,6 +57,9 @@ func _ready() -> void:
 		return
 	if not open_requested.is_connected(open_game):
 		open_requested.connect(open_game)
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))     # as main's title
+	if version != "":
+		get_window().title = "%s %s" % [ProjectSettings.get_setting("application/config/name"), version]
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.05, 0.08)
