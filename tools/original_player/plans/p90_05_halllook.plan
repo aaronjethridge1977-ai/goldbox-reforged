@@ -1,0 +1,5 @@
+# Player 90: a look at Tilverton's training hall (8): its door S at 5,2 (Cluebook p.7; the map's events 11 and 12)
+area 2:1
+walk 5,4 through 5,6
+step N
+step N
