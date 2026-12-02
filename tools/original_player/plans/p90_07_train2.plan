@@ -1,0 +1,12 @@
+# Player 90, Tilverton step 3, visits 2 and 3 (from t3_trained at 5,4): the hall puts the party out at 5,3, so each
+# new visit is one step N. FAELAR's magic-user 7 (his 1,000), DURGIN's thief 7. NESSA can't (her XP 90,000 after visit 1: 90,001 for 8).
+marker T3
+approved Lead 2026-12-02 10:02 (the port, then Tilverton from curse.md 2a)
+area 2:1
+learn MINOR GLOBE OF INVULNERABILITY, HOLD MONSTER, CLOUDKILL, ICE STORM, DIMENSION DOOR, FIRE SHIELD
+answer DO YOU WANT TO TRAIN|YES
+answer CHOOSE A FUNCTION|seq:train2:@FAELAR,T,y,@DURGIN,T,y,b
+step N
+step N
+step S
+checkpoint t3b_trained

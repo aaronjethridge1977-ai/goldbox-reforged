@@ -1,0 +1,14 @@
+# Player 90, Tilverton step 2 (README "Player 90"): the armour shop first (Cluebook p.7: "as soon as it exits the
+# inn"), Weaponers of Cormyr at 2,12 (from 3,12 W). Banded mail (90 gp) not plate (400): the money is training's.
+# Bows for all who can (the three fighters), slings for the clerics, darts and a staff for NESSA (the take rule).
+# Members: 0 ALWYN, 1 DURGIN, 2 FAELAR, 3 GARRET, 4 NESSA, 5 TOMAS.
+marker T2
+approved Lead 2026-12-02 10:02 (the port, then Tilverton from curse.md 2a)
+area 2:1
+answer INTERESTED|YES
+buy 0 BANDED MAIL | 0 SHIELD | 0 FLAIL | 0 SLING | 1 BANDED MAIL | 1 SHIELD | 1 LONG SWORD | 1 LONG BOW | 1 10 ARROWS | 1 10 ARROWS | 1 10 ARROWS | 2 BANDED MAIL | 2 SHIELD | 2 LONG SWORD | 2 LONG BOW | 2 10 ARROWS | 2 10 ARROWS | 2 10 ARROWS | 3 BANDED MAIL | 3 SHIELD | 3 LONG SWORD | 3 LONG BOW | 3 10 ARROWS | 3 10 ARROWS | 3 10 ARROWS | 4 QUARTER STAFF | 4 4 DARTS | 4 4 DARTS | 4 4 DARTS | 4 4 DARTS | 5 BANDED MAIL | 5 SHIELD | 5 FLAIL | 5 SLING
+walk 4,12 through 5,6
+step W
+step W
+readyall
+checkpoint t2_armed

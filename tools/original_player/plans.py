@@ -673,7 +673,7 @@ class CoinTrade:
 
 
 def held_coins(mem, j, coin):
-    return struct.unpack_from("<H", members(mem)[j]["rec"], 0x88 + 2 * coin)[0]
+    return struct.unpack_from("<H", members(mem)[j]["rec"], orig.G["rec"]["coins"] + 2 * coin)[0]
 
 
 class Heal:
@@ -2123,6 +2123,8 @@ class Plan:
                 return k
         if getattr(p, "readying", None) is not None:
             bw = scr["bottom"].split()
+            if orig.GAME_NAME != "pool" and bw[:1] == ["ITEMS"] and "EXIT" in bw:
+                bw = ["VIEW:ITEMS"] + bw[1:]     # Player 90: Curse's sheet reads "ITEMS SPELLS EXIT" (no VIEW:)
             if bw[:1] == ["VIEW:ITEMS"] or (bw[:1] and bw[0].startswith("VIEW:")):
                 if p.ready_over or "VIEW:ITEMS" not in bw:
                     p.ready_over = True
@@ -2810,6 +2812,8 @@ class Plan:
         b = scr["bottom"]
         name = COIN_WORDS[ct["coin"]]
         now = held_coins(p.g.mem, ct["j"], ct["coin"])
+        if orig.GAME_NAME != "pool" and bw[:1] == ["ITEMS"] and "EXIT" in bw:
+            bw = ["VIEW:ITEMS"] + bw[1:]     # Player 90: Curse's sheet reads "ITEMS ... EXIT" (no VIEW:)
         if ct["before"] is not None and not b.startswith("HOW MUCH"):
             moved = ct["before"] - now
             ct["moved"] += moved
@@ -2940,9 +2944,10 @@ class Plan:
         if sel != j:
             return "e", "buy: back to select %s" % P[j][1]
         want = name.upper()
-        rows = {r: st["rows"][r].strip("?\\ ") for r in range(4, 23)}
+        r0 = 4 if orig.GAME_NAME == "pool" else 1       # Player 90: Curse's shop list starts on row 1
+        rows = {r: st["rows"][r].strip("?\\ ") for r in range(r0, 23)}
         hit = [r for r, t in rows.items() if t.startswith(want)]
-        lit = [r for r in range(4, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
+        lit = [r for r in range(r0, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
         if hit:
             if len(lit) != 1:
                 raise_stop(p, "buy: no single lit item on the shop's list (rows %s)" % lit)

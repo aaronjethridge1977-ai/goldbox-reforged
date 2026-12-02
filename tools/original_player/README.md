@@ -1363,6 +1363,61 @@ Steps (each ends at its marker with a check-in: a save in the next free letter, 
 Rules carried: the reload rule (the Manual's exception doesn't apply in Curse: the Lead, 10:03); FIX before each
 marker; Haste only for the fights curse.md section 3 names; the band rule outside.
 
+### The port: the Player's tools play Curse (`OP_GAME=curse`; Pool's default unchanged)
+
+The game is a setting: per-game numbers live in `orig.py`'s `GAMES` and `hooks.py`'s `HOOKS`; the rest stays
+game-neutral (the Lead's 10:02: core, precheck, turn report, field format). Found in DOSBox (Tilverton's inn, save A)
+and by the code that reads them (Curse's START.EXE unpacked by main: `re/curse_start.img`):
+
+| what | Pool | Curse |
+|---|---|---|
+| NextRand / data segment / RandSeed | image 0xC18F, DS 0xC7C, 0x4428 | 0xA5A9, 0xABE, 0x47F0 (main's seed.py) |
+| GetKey (the key wait) | 0x899:0x59 | 0x670:0x112; it only polls while DS:0x4FD5 is set (then its ReadKey at 0x670:0x129 counts enter and leave together); the blocking ReadKey call at 0x670:0x139 is hooked (its call moved into the stub) |
+| KeyPressed | 0xA40:0x2FD | 0x83F:0x2FB |
+| the menu wait / title | OVR:2ce3a / OVR:0010f | OVR:3c677 / OVR:00109 (`waits_curse.json`); the code wheel's prompt EXE:05447 |
+| party head / selected | DS:0x5D96 / 0x5D92 | DS:0x6524 / 0x6520 (both ALWYN at the start; a second look after TOMAS was lit split them) |
+| the record | 0x120 a member (README tables) | 422 bytes as the .SAV: max HP +0x78, known spells +0x79, memorized +0x1E (84), coins +0xFB (pp +0x103), levels +0x109, XP +0x127, next +0x189, status +0x195, HP +0x1A4; abilities in (permanent, current) pairs from +0x10 |
+| the square, facing | DS:0x6AAD | DS:0x7229 (7, 13, 2 = E at the inn; 0 after a turn to N) |
+| the scripts' variables | words at [DS:0x49D2], 0x4900- | words at [DS:0x4FB2], 0x4B00-: the 3D map 0x4BC5 (code: les di,[4FB2] ... es:[di+0x1CC], VIEW_3D) |
+| the area | (data set, block) | (GEO file, map block): Tilverton = GEO2 block 1; the script id DS:0x8B78 (`game.script()`) |
+
+Screens: Curse draws row 24's prompt, a menu's lit item and a list's lit line in inverse video (black on white): read
+cell by cell inverted (`game.rows`); its frames are white chains (never a lit line, `screens._rowcol`); "CAMP:SAVE"
+gets Pool's space; the party menu takes capital letters (`T`, `H`); after SAVE Curse asks QUIT TO DOS (NO); the
+title's PLAY / DEMO line; the code wheel through main's `cwheel.py` (every answer A, this DOSBox only). Lists start on
+row 1 (the shop), the spell sheet's title reads "SPELLS TO MEMORIZE", the view sheet "ITEMS SPELLS EXIT" (no VIEW:).
+Not yet ported (Pool only, or never needed so far): the fight layer (`tactics.py`, the loot list DS:0x6810, the
+monsters' records), story flags, bands, the party-count cell, the game speed. Lab: `p90/cq.sh` (Curse's q.sh: the
+start copied under its own letter too, as Pool's Player 15: the save loads CHRDAT<its letter>), `p90/cqk.sh` (keeps
+DOSBox), `p90/drv.py` (a hand driver on the tools). **Pool still behaves:** the hall plan from `e88done`, p90a1 and
+p90a2 (after every change), the same 26 keys and screens.
+
+### Tilverton by program (T1-T3), from the CON ruling's start
+
+**Jeremy's ruling (via the Lead, 10:45):** DURGIN's and FAELAR's CON back to 15 (pre-finale, `p88g1_f88door`; 14 after
+their raises): the Curse start save's CON pair (+0x18/+0x19) 14 -> 15 each -> **`p2start/p90h0_c90con`**
+(`p89i1_c89import` kept); HP and saves unchanged (the dwarf's band 14-17); the game's sheets show CON 15
+(`p90/con/*.png`). T1-T3 were then played again from it (`p90/chain.sh`; the first pass from the import, p90c6-p90g2,
+is kept only as the trial).
+
+| run | plan | result |
+|---|---|---|
+| p90i1 | `p90_02_inn.plan` (T1) | the inn's texts; ENCAMP, MAGIC, MEMORIZE: ALWYN and TOMAS Bless, Cure Light x3, Prot. Evil, Hold Person x3, Spiritual Hammer x2, Prayer, Dispel Magic; NESSA MM x3, Charm Person, Stinking Cloud x2, Fireball, Hold Person; FAELAR MM x3, Shield, Stinking Cloud x2, Fireball, Hold Person; REST (to 11:15): **`t1_memorized`** |
+| p90i2 | `p90_04_shop.plan` (T2) | Weaponers of Cormyr (2,12): 34 purchases (banded, shields, long swords, three long bows and 30 arrows each, flails, slings, staff, 16 darts), 510 gp; READY all: AC 3 (NESSA 10): **`t2_armed`** (1,698 pp left, all TOMAS's after the shop's pool) |
+| p90i3 | `p90_06_train.plan` (T3) | TRADE 200 pp NESSA, 400 DURGIN, 400 FAELAR, 200 ALWYN, 200 GARRET; the Hall of Training (5,2, from 5,3 N): NESSA 7 (ICE STORM), ALWYN 7, TOMAS 7, FAELAR fighter 7, GARRET 8, DURGIN fighter 7: **`t3_trained`** |
+| p90i4 | `p90_07_train2.plan` (T3) | visit 2 (one step N from 5,3): FAELAR magic-user 7 (MINOR GLOBE OF INVULNERABILITY), DURGIN thief 7: **`t3b_trained`** at 5,4 S |
+
+Party A now: ALWYN cleric 7 (HP 49), DURGIN F/T 7/7 (42), FAELAR F/MU 7/7 (36), GARRET fighter 8 (79), NESSA MU 7 (35),
+TOMAS cleric 7 (41); 98 pp left (TOMAS). **Seen:** training sets the XP to one short of the next level (ALWYN
+178,405 -> 110,000; NESSA 175,513 -> 90,000; DURGIN 70,000): the carried Pool XP buys one level each here, and a
+brawl's few XP would buy another (Cluebook p.8) but the money is gone; GARRET (WIS 16, CON 16, CHA 14): HUMAN CHANGE
+CLASSES offers nothing (the menu redraws at once, the code's "doesn't qualify"). The spell-book "missing SLEEP and
+SLOW" I first read was my misread (the list scrolls a line at a time; SLOW is on its third page): no finding.
+
+**Open (next):** T4-T7: the store (no money: skip), the temple's look, the sage last (half of 98 pp), then the coach and
+the royal guards' first wave: **the fight layer isn't ported yet** (QUICK only would play it; `tactics.py`'s orders
+read Pool's figures and spells). Then the Lead's review before the guild.
+
 ## Player 89 (2026-12-02): five tries at a deathless finale (none); party A imported into the original Curse
 
 Lab `p89/` (copied from `p88/`). Unattended (the Lead's 09:13). Times from `date`.

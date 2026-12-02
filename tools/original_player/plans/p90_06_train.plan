@@ -1,0 +1,23 @@
+# Player 90, Tilverton step 3 (README "Player 90"): the money (all in TOMAS's purse after the shop's pool, 1,698 pp)
+# to the trainees, then the Hall of Training (5,2, from 5,3 N): 1,000 gp a level (Rule Book), one level a visit.
+# Order of value: NESSA 7, 8, 9; ALWYN 7; TOMAS 7; FAELAR (his fighter side first, the dearer next level), then MU 7;
+# GARRET 8; DURGIN fighter 7, then thief 7 on visit 2 (NESSA's second 400 pp: she can take one level only). Curse's party menu takes capital letters (T).
+# Seen (p90g1, p90g2): training sets the XP to one short of the next level (ALWYN 178,405 -> 110,000, NESSA
+# 175,513 -> 90,000): one level per member here; FAELAR's magic-user 7 is visit 2 (p90_07_train2.plan).
+# Members: ALWYN, DURGIN, FAELAR, GARRET, NESSA, TOMAS.
+marker T3
+approved Lead 2026-12-02 10:02 (the port, then Tilverton from curse.md 2a)
+area 2:1
+learn ICE STORM, MINOR GLOBE OF INVULNERABILITY, HOLD MONSTER, CLOUDKILL, DIMENSION DOOR, FIRE SHIELD
+coins TOMAS PLATINUM 200|NESSA
+coins TOMAS PLATINUM 400|DURGIN
+coins TOMAS PLATINUM 400|FAELAR
+coins TOMAS PLATINUM 200|ALWYN
+coins TOMAS PLATINUM 200|GARRET
+answer DO YOU WANT TO TRAIN|YES
+answer CHOOSE A FUNCTION|seq:train1:@NESSA,T,y,@ALWYN,T,y,@TOMAS,T,y,@FAELAR,T,y,@GARRET,T,y,@DURGIN,T,y,b
+walk 5,4 through 5,6
+step N
+step N
+step S
+checkpoint t3_trained
