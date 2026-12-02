@@ -20,7 +20,7 @@ def snap(run, name):
 
 
 def check(label, ok, got):
-    print("%s %s%s" % ("ok  " if ok else "FAIL", label, "" if ok else "  (got: %s)" % got))
+    print("%s %s%s" % ("ok  " if ok else "FAIL", label, "" if ok else "  (got: %s)" % (got,)))
     return ok
 
 
@@ -98,6 +98,31 @@ def main():
                 if not D.in_range(me, c, 3) or any(0 <= q[0] - c[0] <= 1 and 0 <= q[1] - c[1] <= 1 for q in ours):
                     bad.append((m, c))
         fails += not check("p86a2 f1 r1: the clouds in the game's range, none of ours inside", not bad, bad)
+    else:
+        skipped += 1
+    # 7. Player 87 (p86a3 f03_r05): the boar fighting on doesn't pull GARRET off the fallen troll he is sent to hold
+    #    (25,12); those in reach strike it and one free fighter at most walks to it
+    s = snap("p86a3", "f03_r05")
+    if s:
+        o = D.plan_round(s)
+        fails += not check("p86a3 f3 r5: GARRET holds the fallen troll", o["GARRET"]["do"] == "hold"
+                           and tuple(o["GARRET"]["cells"][0]) == (25, 12), o["GARRET"])
+        walk = [m for m, x in o.items() if "steps (bug #23)" in x.get("why", "")]
+        fails += not check("p86a3 f3 r5: one walker at most to the boar (%s)" % ",".join(walk), len(walk) <= 1, walk)
+    else:
+        skipped += 1
+    # 8. Player 87 (E2's fire rule; p86a1 wave 3 missed the trolls): with two trolls a blast can drop standing apart
+    #    from the envoys, the Fireball takes the trolls (p86a1 f03_r01 with the trolls moved to 33,8 / 34,8 at 14 HP)
+    s = snap("p86a1", "f03_r01")
+    if s:
+        for f in s["figs"]:
+            if f["n"] in (8, 9):
+                f["x"], f["y"], f["hp"] = (33 if f["n"] == 8 else 35), 8, 14
+        v = D.View(s)
+        fb = D.fireball_aim(v, v.me("NESSA"))
+        area = D._fb_area(fb[1]) if fb else set()
+        ok = fb is not None and all(set(D.cells(f)) & area for f in s["figs"] if f["n"] in (8, 9))
+        fails += not check("p86a1 f3 r1 (trolls moved, 14 HP): NESSA's Fireball takes both trolls", ok, fb)
     else:
         skipped += 1
     print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
