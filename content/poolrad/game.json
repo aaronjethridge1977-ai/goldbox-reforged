@@ -2,6 +2,8 @@
 	"_about": "Pool of Radiance (DOS): the game's description for the engine (main chat 181, scripts/game_data.gd). folder: where the game's files sit beside the project; marker: a file every copy has. start_exe: the offsets (in START.EXE's data segment, hex) of the tables the engine reads from it, by reader; the data segment is found by its anchor (the race names, a byte pattern every copy has) less the anchor's offset.",
 	"id": "poolrad",
 	"title": "POOL OF RADIANCE",
+	"series": "Forgotten Realms",
+	"year": 1988,
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},

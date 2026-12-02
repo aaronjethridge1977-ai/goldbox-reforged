@@ -1,0 +1,144 @@
+class_name GameLibrary
+extends RefCounted
+## The launcher's list of games (docs/launcher.md, step 1; main chat 183): every supported game from its own
+## content/<id>/game.json (title, series, year, folder, marker, marker_not), every other Gold Box title from
+## content/library.json, and where each supported game's files were found. Reads only content, directory listings
+## and settings: nothing game-specific loads here (the game is a setting chosen once per process: GameData).
+##
+## Where a game is looked for, first found wins:
+##   1. its own folder in the settings ([game] path for Pool, path_<id> for another; as GameData);
+##   2. the library folder ([launcher] folder), with its subfolders two levels down;
+##   3. beside the project and beside the executable: the game's own folder ("Pool of Radiance/POOLRAD"), then the
+##      folder itself searched two levels down.
+
+const PLAYABLE := "Playable"
+const NOT_FOUND := "Not found"
+const FOUND_UNSUPPORTED := "Found, not yet supported"
+const UNSUPPORTED := "Not yet supported"
+const WRONG_VERSION := "Wrong version"
+
+const SEARCH_DEPTH := 2
+
+
+## One row a game: {id, title, series, year, status, path, last_played (unix seconds, 0 never), supported}.
+static func entries(settings_path: String = GameData.SETTINGS_PATH) -> Array:
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	var out: Array = []
+	for g in supported_games():
+		var path := find_folder(g, config)
+		out.append({"id": g.id, "title": String(g.get("title", g.id)), "series": String(g.get("series", "")),
+			"year": int(g.get("year", 0)), "status": PLAYABLE if path != "" else NOT_FOUND, "path": path,
+			"last_played": int(config.get_value("launcher", "last_" + String(g.id), 0)), "supported": true})
+	var lib = JSON.parse_string(FileAccess.get_file_as_string("res://content/library.json"))
+	if lib is Dictionary:
+		for t in lib.get("titles", []):
+			var found := ""
+			if t.has("marker"):
+				found = find_folder(t, config)
+			out.append({"id": String(t.id), "title": String(t.title), "series": String(t.get("series", "")),
+				"year": int(t.get("year", 0)), "status": FOUND_UNSUPPORTED if found != "" else UNSUPPORTED,
+				"path": found, "last_played": 0, "supported": false})
+	return out
+
+
+## Every content/<id>/game.json, sorted by id ("curse", "poolrad").
+static func supported_games() -> Array:
+	var out: Array = []
+	var dir := DirAccess.open("res://content")
+	if dir == null:
+		return out
+	var ids := Array(dir.get_directories())
+	ids.sort()
+	for id in ids:
+		var p := "res://content/%s/game.json" % id
+		if not FileAccess.file_exists(p):
+			continue
+		var g = JSON.parse_string(FileAccess.get_file_as_string(p))
+		if g is Dictionary:
+			g["id"] = String(g.get("id", id))
+			out.append(g)
+	return out
+
+
+## Where game `g` (a game.json) is, "" when nowhere (the order above).
+static func find_folder(g: Dictionary, config: ConfigFile) -> String:
+	var id := String(g.get("id", ""))
+	var own := str(config.get_value("game", "path" if id == GameData.DEFAULT_GAME else "path_" + id, ""))
+	if own != "" and is_game_folder(g, own):
+		return own
+	var lib := str(config.get_value("launcher", "folder", ""))
+	if lib != "":
+		var hit := search(g, lib, SEARCH_DEPTH)
+		if hit != "":
+			return hit
+	var sub := String(g.get("folder", ""))
+	for base in [ProjectSettings.globalize_path("res://"), OS.get_executable_path().get_base_dir()]:
+		if sub != "" and is_game_folder(g, String(base).path_join(sub)):
+			return String(base).path_join(sub)
+	for base in [ProjectSettings.globalize_path("res://"), OS.get_executable_path().get_base_dir()]:
+		var hit := search(g, String(base), SEARCH_DEPTH)
+		if hit != "":
+			return hit
+	return ""
+
+
+## `folder` or a subfolder down to `depth` levels holding the game's marker and not its marker_not; "" if none.
+## Subfolders are tried in name order.
+static func search(g: Dictionary, folder: String, depth: int) -> String:
+	if folder == "" or not DirAccess.dir_exists_absolute(folder):
+		return ""
+	if is_game_folder(g, folder):
+		return folder
+	if depth <= 0:
+		return ""
+	var dir := DirAccess.open(folder)
+	if dir == null:
+		return ""
+	var subs := Array(dir.get_directories())
+	subs.sort()
+	for s in subs:
+		if String(s).begins_with("."):
+			continue
+		var hit := search(g, folder.path_join(s), depth - 1)
+		if hit != "":
+			return hit
+	return ""
+
+
+## The folder holds the game's marker file (any case) and not its marker_not.
+static func is_game_folder(g: Dictionary, folder: String) -> bool:
+	var marker := String(g.get("marker", ""))
+	if marker == "" or folder == "" or not GameData.exists(folder.path_join(marker)):
+		return false
+	var marker_not := String(g.get("marker_not", ""))
+	return marker_not == "" or not GameData.exists(folder.path_join(marker_not))
+
+
+## Rows sorted by `column` (title, series, year, status, last_played), the not-found and unsupported ones after the
+## others for the status column, ties by title.
+static func sorted_rows(rows: Array, column: String, descending: bool) -> Array:
+	var out := rows.duplicate()
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var x = a.get(column)
+		var y = b.get(column)
+		if column == "status":
+			x = _status_rank(String(x))
+			y = _status_rank(String(y))
+		if x == y:
+			return String(a.title) < String(b.title)
+		return (x > y) if descending else (x < y))
+	return out
+
+
+static func _status_rank(s: String) -> int:
+	return [PLAYABLE, WRONG_VERSION, FOUND_UNSUPPORTED, NOT_FOUND, UNSUPPORTED].find(s)
+
+
+## Rows whose title or series holds `text` (any case); all when it is empty.
+static func filtered(rows: Array, text: String) -> Array:
+	var t := text.strip_edges().to_lower()
+	if t == "":
+		return rows
+	return rows.filter(func(r: Dictionary) -> bool:
+		return String(r.title).to_lower().contains(t) or String(r.series).to_lower().contains(t))

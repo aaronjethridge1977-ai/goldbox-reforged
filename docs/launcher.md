@@ -42,6 +42,12 @@ This note says how it fits the engine as it stands and asks three questions (end
 
 ## Order of work (each step its own push)
 
+**Jeremy's answers (2026-12-02 11:50, through the Lead): all three (a)** (restart; the library shown with one game; a
+wrong version openable with a warning). **Step 1 done (main chat 183):** `scenes/launcher.tscn`, `scripts/launcher/`
+(`GameLibrary`: the rows from content and the folders; `Launcher`: the list, sort, filter, keys and mouse);
+`content/library.json` (the titles not yet supported); `series` and `year` in each game.json. Not yet the first
+screen: step 2 makes it so.
+
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".
 3. Settings: the library folder, per-game folders, per-game settings.

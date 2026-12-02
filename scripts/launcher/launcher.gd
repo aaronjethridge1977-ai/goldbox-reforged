@@ -1,0 +1,156 @@
+class_name Launcher
+extends Control
+## The game library, GBR's first screen (docs/launcher.md, Jeremy's decision 2026-12-02 11:10; his answers 11:50:
+## going back restarts the program, the library shows even with one game found, a wrong version opens with a warning).
+## Step 1 (main chat 183): the list (GameLibrary.entries: every supported game and the other Gold Box titles), its
+## columns Title, Series, Year, Status, Last played; a click on a column's header sorts by it (again: the other way);
+## the filter box keeps the rows whose title or series holds its text; the arrows choose, Enter or a double click opens
+## a playable game (open_requested; the opening itself is step 2). Not-found and unsupported rows are dimmed.
+
+signal open_requested(id: String, path: String)
+
+const COLUMNS := ["title", "series", "year", "status", "last_played"]
+const HEADERS := ["Title", "Series", "Year", "Status", "Last played"]
+const DIM := Color(0.5, 0.5, 0.5)
+
+var rows: Array = []
+var sort_column := "title"
+var sort_descending := false
+var settings_path := GameData.SETTINGS_PATH
+
+var _tree: Tree
+var _filter: LineEdit
+var _note: Label
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg := ColorRect.new()
+	bg.color = Color(0.05, 0.05, 0.08)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 24
+	box.offset_top = 16
+	box.offset_right = -24
+	box.offset_bottom = -16
+	add_child(box)
+	var title := Label.new()
+	title.text = "GOLD BOX REFORGED"
+	title.add_theme_font_size_override("font_size", 28)
+	box.add_child(title)
+	var bar := HBoxContainer.new()
+	box.add_child(bar)
+	_filter = LineEdit.new()
+	_filter.placeholder_text = "Filter: title or series"
+	_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_filter.text_changed.connect(func(_t: String) -> void: refresh())
+	bar.add_child(_filter)
+	_tree = Tree.new()
+	_tree.columns = COLUMNS.size()
+	_tree.column_titles_visible = true
+	_tree.hide_root = true
+	_tree.select_mode = Tree.SELECT_ROW
+	_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	for i in HEADERS.size():
+		_tree.set_column_title(i, HEADERS[i])
+		_tree.set_column_expand(i, i < 2)
+		_tree.set_column_custom_minimum_width(i, [320, 160, 70, 200, 170][i])
+	_tree.column_title_clicked.connect(_on_header)
+	_tree.item_activated.connect(_on_activated)
+	box.add_child(_tree)
+	_note = Label.new()
+	_note.text = "Enter or a double click opens a playable game. Click a column's title to sort by it."
+	box.add_child(_note)
+	load_rows()
+
+
+## Reads the list again (content, the folders, the settings).
+func load_rows() -> void:
+	rows = GameLibrary.entries(settings_path)
+	refresh()
+	_select_first_playable()
+
+
+## The rows shown: filtered, sorted.
+func shown_rows() -> Array:
+	return GameLibrary.sorted_rows(GameLibrary.filtered(rows, _filter.text if _filter != null else ""), sort_column,
+		sort_descending)
+
+
+func refresh() -> void:
+	if _tree == null:
+		return
+	var chosen := _chosen_id()
+	_tree.clear()
+	var root := _tree.create_item()
+	for r in shown_rows():
+		var it := _tree.create_item(root)
+		it.set_metadata(0, r)
+		var cells := [String(r.title), String(r.series), str(r.year) if int(r.year) > 0 else "", String(r.status),
+			_when(int(r.last_played))]
+		for i in cells.size():
+			it.set_text(i, cells[i])
+			if r.status != GameLibrary.PLAYABLE and r.status != GameLibrary.WRONG_VERSION:
+				it.set_custom_color(i, DIM)
+		if r.path != "":
+			it.set_tooltip_text(0, String(r.path))
+		if String(r.id) == chosen:
+			it.select(0)
+	for i in HEADERS.size():
+		var mark := ""
+		if COLUMNS[i] == sort_column:
+			mark = " v" if sort_descending else " ^"
+		_tree.set_column_title(i, HEADERS[i] + mark)
+
+
+static func _when(t: int) -> String:
+	if t <= 0:
+		return ""
+	var local := t + int(Time.get_time_zone_from_system().get("bias", 0)) * 60     # the player's own clock
+	return Time.get_datetime_string_from_unix_time(local, true).substr(0, 16)
+
+
+func _chosen_id() -> String:
+	var it := _tree.get_selected() if _tree != null else null
+	return String(it.get_metadata(0).id) if it != null else ""
+
+
+func _select_first_playable() -> void:
+	var root := _tree.get_root()
+	if root == null:
+		return
+	var first := root.get_first_child()
+	var it := first
+	while it != null:
+		if String(it.get_metadata(0).status) == GameLibrary.PLAYABLE:
+			it.select(0)
+			_tree.scroll_to_item(it)
+			_tree.grab_focus()
+			return
+		it = it.get_next()
+	if first != null:
+		first.select(0)
+	_tree.grab_focus()
+
+
+func _on_header(column: int, _button: int) -> void:
+	var c: String = COLUMNS[column]
+	if c == sort_column:
+		sort_descending = not sort_descending
+	else:
+		sort_column = c
+		sort_descending = c == "last_played"     # the latest played first
+	refresh()
+
+
+func _on_activated() -> void:
+	var it := _tree.get_selected()
+	if it == null:
+		return
+	var r: Dictionary = it.get_metadata(0)
+	if r.status == GameLibrary.PLAYABLE or r.status == GameLibrary.WRONG_VERSION:
+		open_requested.emit(String(r.id), String(r.path))
+	else:
+		_note.text = "%s: %s." % [String(r.title), String(r.status).to_lower()]
