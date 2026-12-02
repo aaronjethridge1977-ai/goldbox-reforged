@@ -1,10 +1,31 @@
 {
-	"_about": "Pool of Radiance's script memory (main chat 181; scripts/formats/ecl_script.gd): the engine's own layout, so nothing moves. banks: the game's address, the engine's, the size (hex). ops: opcode arities that differ from the engine's table (none).",
+	"_about": "Pool of Radiance's script memory (main chat 181; scripts/formats/ecl_script.gd): the engine's own layout, so nothing moves. banks: the game's address, the engine's, the size (hex). ops: opcode arities that differ from the engine's table (none). calls: CALL keys that differ from the engine's (none).",
 	"banks": [
-		{"game": "0x4900", "engine": "0x4900", "size": "0x400", "what": "the flags (words)"},
-		{"game": "0x6B00", "engine": "0x6B00", "size": "0x400", "what": "the character bank (words)"},
-		{"game": "0x9700", "engine": "0x9700", "size": "0x200", "what": "the third bank (words)"},
-		{"game": "0x9900", "engine": "0x9900", "size": "0x1E00", "what": "the script (bytes)"}
+		{
+			"game": "0x4900",
+			"engine": "0x4900",
+			"size": "0x400",
+			"what": "the flags (words)"
+		},
+		{
+			"game": "0x6B00",
+			"engine": "0x6B00",
+			"size": "0x400",
+			"what": "the character bank (words)"
+		},
+		{
+			"game": "0x9700",
+			"engine": "0x9700",
+			"size": "0x200",
+			"what": "the third bank (words)"
+		},
+		{
+			"game": "0x9900",
+			"engine": "0x9900",
+			"size": "0x1E00",
+			"what": "the script (bytes)"
+		}
 	],
-	"ops": {}
+	"ops": {},
+	"calls": {}
 }
