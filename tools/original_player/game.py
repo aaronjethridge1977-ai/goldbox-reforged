@@ -116,17 +116,32 @@ class Game:
         im = im or _lab.screen()
         rows = {r: _lab.text(im, r) for r in range(25)}
         if orig.GAME_NAME != "pool":
-            # Player 90: Curse draws row 24's prompts ("PRESS <ENTER>/<RETURN> TO CONTINUE") in inverse video,
-            # black on white: read the row inverted when it reads as mostly unknown glyphs
-            t = rows[24].strip()
-            if t and sum(c in "?\\" for c in t) > len(t) / 2:
-                from PIL import ImageOps
-                band = ImageOps.invert(im.crop((0, 192, 320, 200)).convert("RGB"))
-                inv = im.copy()
-                inv.paste(band, (0, 192))
-                alt = _lab.text(inv, 24).rstrip("\\")
-                if sum(c in "?\\" for c in alt) < len(alt.strip()) / 2:
-                    rows[24] = alt
+            # Player 90: Curse draws row 24's prompt ("PRESS <ENTER>/<RETURN> TO CONTINUE"), a menu's lit item
+            # ("CAMP: SAVE VIEW ...": SAVE) and a list's lit line (MEMORIZE's spells) in inverse video, black on
+            # white: on a row with a cell whose bottom pixel line is (nearly) all white and its top line not (a glyph's
+            # bottom line is blank; the white chain frames are white at the top), every bottom-white cell is read
+            # inverted
+            from PIL import ImageOps
+            inv = None
+            for r in range(25):
+                if "?" not in rows[r] and "\\" not in rows[r]:
+                    continue
+                white = [c for c in range(40)      # (6 of 8: a G's or an S's foot reaches the cell's bottom line)
+                         if sum(im.getpixel((c * 8 + x, r * 8 + 7))[:3] == (255, 255, 255) for x in range(8)) >= 6]
+                glyph = [c for c in white
+                         if not all(im.getpixel((c * 8 + x, r * 8))[:3] == (255, 255, 255) for x in range(8))]
+                n = 0
+                if glyph:                # an inverse glyph on the row: every bottom-white cell there (its spaces too)
+                    for c in white:
+                        box = (c * 8, r * 8, c * 8 + 8, r * 8 + 8)
+                        if inv is None:
+                            inv = im.copy().convert("RGB")
+                        inv.paste(ImageOps.invert(inv.crop(box)), box[:2])
+                        n += 1
+                if n:
+                    rows[r] = _lab.text(inv, r)
+            if rows[24].startswith("CAMP:") and not rows[24].startswith("CAMP: "):
+                rows[24] = "CAMP: " + rows[24][5:]       # Pool's camp menu reads "CAMP: SAVE ..." (its space)
         return rows, im
 
     def area(self):

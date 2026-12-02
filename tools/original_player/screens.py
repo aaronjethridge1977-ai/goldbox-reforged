@@ -16,6 +16,19 @@ SITES = {"pool": {"title": "OVR:0010f", "wiped": "EXE:07cc6"},
 
 
 def _rowcol(im, r, x0=8, x1=312):
+    if orig.GAME_NAME != "pool":
+        # Player 90: Curse lights a line in inverse video (white under black glyphs; its frames are white chains):
+        # WHITE only for such a line (three cells' width of the row's bottom pixel line white, its top line not
+        # mostly white), else the text's colour
+        from collections import Counter
+        line = [im.getpixel((x, r * 8 + 7))[:3] for x in range(x0, x1)]
+        if sum(1 for px in line if px == WHITE) >= 24 and \
+                sum(1 for x in range(x0, x1) if im.getpixel((x, r * 8))[:3] == WHITE) < (x1 - x0) * 3 // 4:
+            return WHITE
+        c = Counter(im.getpixel((x, y))[:3] for x in range(x0, x1) for y in range(r * 8, r * 8 + 8))
+        c.pop((0, 0, 0), None)
+        c.pop(WHITE, None)
+        return c.most_common(1)[0][0] if c else None
     from collections import Counter
     c = Counter(im.getpixel((x, y)) for x in range(x0, x1) for y in range(r * 8, r * 8 + 8))
     c.pop((0, 0, 0), None)

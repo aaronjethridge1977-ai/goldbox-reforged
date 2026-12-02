@@ -929,9 +929,10 @@ CLW = 3
 def members(mem):
     out = []
     for i, ((s, o), name, n, hp) in enumerate(loot.party(mem)):
-        r = mem.far(s, o, 0x120)
-        out.append({"i": i, "name": name, "hp": r[0x11B], "max": r[0x32], "status": r[0x10C],
-                    "mem": [b for b in r[0x17:0x2C] if b], "rec": r})
+        F = orig.G["rec"]       # Player 90: the record's fields per game
+        r = mem.far(s, o, F["size"])
+        out.append({"i": i, "name": name, "hp": r[F["hp"]], "max": r[F["hpmax"]], "status": r[F["status"]],
+                    "mem": [b for b in r[F["memorized"]:F["memorized"] + F["nmemorized"]] if b], "rec": r})
     return out
 
 
@@ -953,7 +954,9 @@ def rule_state(p):
     out = {}
     for m in members(p.g.mem):
         r = m["rec"]
-        out[m["name"]] = {"abil": list(r[0x10:0x16]), "lev": sum(r[0x96:0x9E]), "drained": r[0x74],
+        F = orig.G["rec"]
+        out[m["name"]] = {"abil": list(r[F["abil"]:F["abil"] + 6 * F["abil_step"]:F["abil_step"]]),
+                          "lev": sum(r[F["levels"]:F["levels"] + 8]), "drained": r[F["drained"]],
                           "status": m["status"]}
     return out
 
@@ -2111,6 +2114,8 @@ class Plan:
                 return k
         if kind == "camp" or kind == "saveslot":
             return p.save_step(scr)
+        if kind == "yesno" and scr["bottom"].startswith("QUIT TO DOS") and orig.GAME_NAME != "pool":
+            return "n", "after the save: QUIT TO DOS? NO (Curse asks it after SAVE)"     # Player 90
         ct = getattr(p, "cointrade", None)
         if ct is not None and not ct["over"]:
             k = self._cointrade(scr, st, p, ct)
@@ -2988,7 +2993,8 @@ class Plan:
                 p.memo_done_cur = False
                 return "e", "memorize: EXIT MAGIC"
             return "m", "memorize: MEMORIZE (%s)" % P[left[0][0]][1]
-        if (bw == ["EXIT"] or bw[-1:] == ["EXIT"] and set(bw) <= {"NEXT", "PREV", "EXIT"}) and "TO BE MEMORIZED" in st["rows"][1]:
+        if (bw == ["EXIT"] or bw[-1:] == ["EXIT"] and set(bw) <= {"NEXT", "PREV", "EXIT"}) and ("TO BE MEMORIZED" in st["rows"][1]
+                                                                             or "TO MEMORIZE" in st["rows"][1]):   # Curse
             return "e", "memorize: the list to be memorized shown, EXIT"
         if scr["kind"] == "yesno" and "MEMORIZE THESE SPELLS" in scr["bottom"]:
             left.pop(0)

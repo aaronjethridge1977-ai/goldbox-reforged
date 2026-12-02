@@ -13,11 +13,13 @@ take` in a plan). Found in the lab (p10t2: Podol Plaza's goblins, c24f's party; 
   unchanged (no message seen at game speed 0).
 """
 import struct
+import orig
 
-LOOT = 0x6810
-SELECTED = 0x5D92
-PARTY = 0x5D96
-ITEMS_AT = 0xC8
+LOOT = 0x6810                    # Pool's (Curse's not mapped yet)
+SELECTED = orig.G["selected"]    # Pool 0x5D92, Curse 0x6520 (Player 90)
+PARTY = orig.G["party"]          # Pool 0x5D96, Curse 0x6524
+REC = orig.G["rec"]
+ITEMS_AT = REC["items"]          # Pool 0xC8, Curse 0x14D
 LIMIT = 16
 # main's bot (scripts/dev/bot.gd `_worth_taking`, `_keeper`): what a player carries off.
 QUEST_ITEM_TYPES = (74, 75, 82, 91)
@@ -50,10 +52,10 @@ def party(mem):
     out = []
     s, o = mem.farptr(PARTY)
     while s and len(out) < 8:
-        r = mem.far(s, o, 0x120)
+        r = mem.far(s, o, REC["size"])
         io, iseg = struct.unpack_from("<HH", r, ITEMS_AT)
-        out.append(((s, o), r[1:1 + min(r[0], 15)].decode("latin1"), len(chain(mem, iseg, io)), r[0x11B]))
-        o, s = struct.unpack_from("<HH", r, 0x104)
+        out.append(((s, o), r[1:1 + min(r[0], 15)].decode("latin1"), len(chain(mem, iseg, io)), r[REC["hp"]]))
+        o, s = struct.unpack_from("<HH", r, REC["next"])
     return out
 
 
