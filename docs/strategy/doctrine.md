@@ -1,73 +1,103 @@
 # The Player's fight doctrine
 
-Jeremy's rules for a fight, in priority order: when two clash, the higher one wins. The Player (and tactics.py's
-decision core) applies them every round of a hard fight, from the field map. Each rule names its source line
-(playbook = `docs/playbook.md`, poolrad = `docs/strategy/poolrad.md`). Written by Player 85 (2026-12-01) on Jeremy's
-"We are going to have to teach the player to play" (the Lead 20:23); for Jeremy's review. Not a new rule here: only
-Jeremy's, gathered and ordered.
+How to fight, in layers (Jeremy 2026-12-01 20:44 through the Lead: generic combat first, then enemy types, then each
+game and each set battle). The decision core (`tools/original_player/doctrine.py`) reads layers 0-2 every round and
+cites a rule id for each choice (the field file and the turn report print it); a set battle's supplement is read at its
+door. Every line keeps its source: *Jeremy*, *seen* (the original, a named run), *code* (the game's code), *book*
+(manual, cluebook), *players*. Where two rules clash the earlier one wins. First cut by Player 85 (2026-12-01); layer 2 is
+to be redrafted from sources (cluebook, veteran write-ups) for Jeremy to correct (Player 86).
 
-## Gold Box-wide
+## Layer 0: party combat, any game (as far as it carries)
 
-**Before the fight**
-1. **Save at a hard fight's door with spells and cures whole; reload fast** when a try is clearly lost (a death, a drain,
-   the key opening failed): don't play it out. Retries load the door save. *Jeremy* poolrad Inbox 2026-12-01 19:28;
-   playbook "Reload is a tactic" (2026-11-26 19:48); playbook Inbox 2026-11-30 19:28 (drain: reload at once).
-2. **The pre-fight check:** every member armed with the best weapon readied, spells memorized for this fight's plan,
-   nobody slowed by load (movement 9+ at the door), SEARCH off. *Jeremy* Methods 8 (2026-11-20 07:03, the party audit);
-   Gold Box Guide 13 (2026-11-28 09:00, the door's check).
-3. **Cure before a known hard fight** (rest outside and memorize for it), not on the walk's scratches. *Jeremy* poolrad
-   Inbox 2026-12-01 18:40; playbook Inbox 2026-12-01 (trash fights take no spells).
+- **P1 Disable before damage:** a foe asleep, held or nauseated deals nothing and dies to one blow; damage spells come
+  after the dangerous are out of the fight. *Jeremy* (playbook 5 "Attacking", his play 2026-11-22)
+- **P2 Focus:** put the blows on one dangerous foe at a time; finish the helpless before they wake. *book* + *Jeremy*
+- **P3 Protect the casters:** a line in front, the casters behind it and out of reach; nobody alone. *Jeremy*
+- **P4 Every member's turn counts:** nobody idle while a foe that deserves his spell or blow stands. *Jeremy*
+- **P5 Spend in proportion to the threat:** weapons on the weak, spells on the dangerous, consumables on what spells
+  can't cover; a won fight that cost the next fight's spells is a loss deferred. *Jeremy* (2026-12-01 19:34, 20:01)
+- **P6 Reload is a tactic:** save at a hard fight's door with spells whole; reload the moment a try is clearly lost (a
+  death, a drain, the opening failed). *Jeremy* (playbook "Reload is a tactic"; poolrad Inbox 2026-12-01 19:28)
 
-**Placing the party**
-4. **The military line:** four in front protect the back, nobody out alone; the fighters take the cells that give the
-   most sweep (a blow a fighter level against foes under 1 HD) without opening the line to the casters. *Jeremy*
-   playbook 5 "The line"; playbook Inbox 2026-12-01 10:58.
-5. **Casters out of first reach:** a caster hit before his turn loses CAST for the round. No caster steps forward to
-   cast if that ends in reach of an awake foe; no cleric in reach of a three-attack foe until it is held, asleep or down.
-   *Jeremy* playbook 5 (his play 2026-11-22); *seen* Player 83 (poolrad Inbox, ECL6 outpost).
-6. **No free attacks:** never walk a weak or wounded member past or away from an adjacent foe. *Jeremy* playbook 5.
+## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
 
-**Who gets which spell**
-7. **Sweepable foes (under 1 HD: kobolds, kobold leaders, goblins...) take weapons only**: "each fighter's attack
-   should kill three; each cleric one a round". Spells are kept for the real threats and the waves to come. *Jeremy*
-   poolrad Inbox 2026-12-01 19:34; playbook Inbox 2026-12-01 (trash fights).
-8. **Disablers first on the dangerous:** the foes in contact, then enemy casters; when the back line is the bigger
-   danger, it first. The enemy caster with Hold Person (or any disabler) before any crowd. *Jeremy* playbook 5
-   "Attacking" (2026-11-21 20:38, 2026-11-23 07:33, 2026-11-27).
-9. **Stinking Cloud on the big hitters** (trolls, casters, scorpions); the cloud is 2x2 from its aim (right, below,
-   below-right): no ally inside, never walk into it. *Jeremy* playbook "Stinking Cloud"; playbook 5 (men-at-arms).
-10. **Hold Person on the dangerous humans only** (leaders, casters, the power hitters), never on undead, never on a
-    sweepable kobold. *Jeremy* playbook 5 (Norris, Mace); playbook "Hold Person and Sleep never on undead".
-11. **Sleep the masses:** round 1 on the 3x3 with the most sleepable foes (not the nearest), two squares off the
-    caster; every area spell in the first three rounds on a different cluster in a big band. Not on trolls, spectres,
-    undead. *Jeremy* playbook "Sleep", playbook 5 (Podol Plaza).
-12. **Fireball where it does the most HP:** many low-HP foes, or a pack of big ones (the boars); aimed with every ally
-    4+ squares off (it reaches dx²+dy² <= 10); a caster may step up to bring foes into range, never into reach.
-    *Jeremy* playbook "Fireball"; playbook Inbox 2026-11-30 16:21, 2026-12-01 07:15; poolrad Inbox 2026-12-01 20:11.
-13. **Nobody idle with an attack spell while foes that deserve it stand** (rule 7 still holds: a kobold isn't one).
-    Darts for rounds with no spell worth casting. *Jeremy* playbook "Magic-users".
-14. **Finish the helpless first:** a sleeping, held or clouded foe dies to one blow; fighters strike those before
-    standing ones, and finish each before it wakes. *Jeremy* playbook 5.
+- **M1 The round:** every figure acts once a round in an order the game draws; a hasted figure gets double attacks and
+  moves (not two spells). A spell marked "next turn" (Hold Person, Fireball, Haste, Bless, Prayer, Cure Light Wounds in
+  Pool) goes off later and **is lost if the caster is hit first**; a caster hit before his turn has no CAST that round.
+  *code* (START.EXE spell table; GAME.OVR) + *seen* (Player 83, the outpost) -> cast delayed spells from out of reach.
+- **M2 Reach and free attacks:** melee reaches the 8 squares around a figure; stepping away from (or past) an adjacent
+  awake foe gives it a free blow at your back while its blow this round is still to come. A missile can't be fired with a
+  foe adjacent. *book* (Manual) + *code* (GAME.OVR 0x132F8) -> plan positions before contact; don't walk the wounded out.
+- **M3 Hitting:** a d20 roll hits when it reaches THAC0 minus the target's AC; a +1 weapon is +1 to hit and damage. The
+  third and later attackers on one foe strike its rear at a worse AC. *book* -> gang up three on a dangerous foe.
+- **M4 The fighter's sweep:** against foes under 1 HD (kobolds, goblins...) a fighter gets one attack per level, each
+  kill moving on to the next adjacent foe. *code* + *Jeremy* (2026-12-01 10:58, 19:34) -> place fighters where the most
+  weak foes touch them; weak masses take no spells.
+- **M5 Saving throws:** most area spells allow a save (Fireball half damage, Stinking Cloud none taken on a save, Hold
+  Person none); Prayer lowers the enemy's saves by 1. Sleep has no save but a hit-dice pool. *book* + *code*
+- **M6 Area shapes:** Sleep: the 3x3 around the aim, 4d4 hit dice (1 HD costs 1 ... 4 HD costs 6; nothing over 4 HD
+  but a level-5 monster), the caster too if inside: aim 2+ squares off. Stinking Cloud: 2x2 (the aim, right, below,
+  below-right), range 3. Fireball: every square with dx²+dy² <= 10 from the aim (radius 3), caster level d6. Lightning
+  Bolt: a line (bounces off walls). *code* + *seen* (spell lab, Combat Chat 33-34; p41g1) -> no ally inside, ever.
+- **M7 Helpless foes:** asleep (5 rounds a caster level), held (cleric 4 + 1 a level), nauseated (d4+1 rounds): any one
+  blow kills; they wake on time. *code* (GAME.OVR 0xF6C0)
+- **M8 Disablers by kind:** Hold Person only on persons (one-square humans, humanoids: not undead, trolls, beasts);
+  Sleep and Hold never on undead; Stinking Cloud on anything that breathes. *Jeremy* + *seen* (his 4:2 wights)
+- **M9 Morale and fleeing:** foes break and run; fleeing foes needn't be chased unless they're the fight's goal; turned
+  undead flee and don't fight back. *seen* (p37g1, p57i5) + *Jeremy* (2026-11-26 16:25)
+- **M10 Turning undead:** a cleric's TURN in round 1, against dangerous undead only (drainers, paralysers). *Jeremy*
+- **M11 Rest and memorize:** spells come back only by resting; a camp can be interrupted; memorize for the next fight,
+  not the walk. *Jeremy* (2026-12-01 18:40)
+- **M12 The line and the back rank:** four in front protect the back; fighters guard only when nothing is in reach;
+  movement 6 from heavy armour is normal, load below what the armour gives is not. *Jeremy* (playbook 5; 2026-12-01 20:44)
 
-**Keeping the party up**
-15. **Cure a member below half**, or before a known hard fight; **in a wave fight, between the waves** (the CONTINUE
-    rounds), on the members below half: not every scratch. *Jeremy* playbook Inbox 2026-12-01 (the throne room).
-16. **Consumables within the Lead's budget:** keep the Extra Healings, Speed, Giant Strength, Restoration and Prayer
-    scrolls for the endgame; Potions of Healing and Cure Light Wounds scroll lines are this stretch's. *Jeremy* Gold Box
-    Guide 13 (2026-11-28 09:00: everything may be spent before the last fight); the Lead 2026-12-01 20:01 (the budget).
+## Layer 2: enemy types (first cut; to be redrafted from sources, Player 86)
 
-## Pool notes
+- **E1 Weak masses** (under 1 HD: kobolds, goblins, most orcs): weapons only, fighters placed for the sweep; Sleep or
+  Fireball only when the mass would reach the casters before the fighters thin it. *Jeremy* (2026-12-01 19:34)
+- **E2 Regenerators** (trolls): Stinking Cloud first, kill them fast, and **a caster stands on each fallen troll's
+  square** while the fight lasts (otherwise it rises at full HP); a helpless troll is finished only where someone can
+  then hold its square; a fallen troll under our cloud: stand beside it and step on when the cloud lifts. *Jeremy*
+  (poolrad Inbox 2026-11-30 12:22, 2026-12-01 20:11) + *seen* (p84l1, p84m1 field f02_r04)
+- **E3 Drainers and paralysers** (wights, wraiths, spectres, ghouls): TURN, then Fireball and Magic Missile from range;
+  magic weapons only on drainers; reload on any drain. *Jeremy* (poolrad Inbox 2026-11-30 16:15-19:28)
+- **E4 Enemy casters:** the first target of a disabler (Hold Person, Stinking Cloud), before any crowd; Magic Missile
+  interrupts a cast. *Jeremy* (Bane's Mace, 2026-11-27) + *book*
+- **E5 Big single brutes** (ogres, giants, boars, ettins): Sleep where their level allows (ogres sometimes), else gang up
+  three; Fireball a pack of them. *Jeremy* (2026-12-01 20:11: the boars) + *seen* (Combat Chat 34)
+- **E6 Breathers and area casters:** spread the party out of one blast. *book* (Cluebook)
+- **E7 Poison and petrifiers** (scorpions, basilisk): disable before contact (Stinking Cloud); never trade blows. *Jeremy*
+- **E8 Ranged and siege** (archers, the ballista): their volley comes before contact; cure the party up before it, spread
+  out, close fast or fight from cover. *seen* (p84i1, p85c1: 2-21 each)
+- **E9 Mixed waves:** the next wave starts from what this one left: keep cures and the next wave's spells; cure between
+  waves (CONTINUE rounds) the members below half. *Jeremy* (2026-12-01, the throne room)
 
-- **Trolls:** Stinking Cloud first, put them down fast, and **a caster stands on each fallen troll's square** (a
-  fallen troll rises at full HP otherwise; the square shows nothing: remember where each fell). The magic-users and
-  clerics hold the squares so the fighters stay free to sweep. *Jeremy* poolrad Inbox 2026-11-30 12:22, 2026-12-01
-  20:11; *seen* p84l1/p84m1 (losses.md). A fallen troll inside our own cloud: wait for the cloud to clear or stand on
-  the next square and step on when it does.
-- **The kobold throne room** (8:13, event 9): rest outside, memorize for it; horde: Stinking Cloud on the trolls, weapons
-  on the kobolds; boars: Fireballs and Sleep; envoys: Hold Person on the power hitters, Sleep for the kobolds. *Jeremy*
-  poolrad Inbox 2026-12-01 18:40, 19:34, 20:11.
-- **Undead:** TURN first against drainers and paralysers (wights, ghouls, spectres), then Fireball the turned while
-  they flee; nobody chases; weak undead are fought. *Jeremy* board Pool rules (2026-11-26 16:25); poolrad Inbox
-  2026-11-30 19:26.
-- **Bands on a walk:** spotted or surprised: WAIT; face to face: FLEE; bloodthirsty: fight. Rest in town, a known safe
-  square or the wilderness. *Jeremy* (Player 85's post, THE RULES).
+## Expedition (before and between fights)
+
+- **X1 Memorize for the trip's hard fight**, rest outside it (town, a known safe square, the wilderness). *Jeremy*
+- **X2 Cure before a known hard fight**, not every scratch on the walk; a member down ends the trip unless a cure in
+  hand brings him over half at once. *Jeremy* (post rules; 2026-12-01)
+- **X3 The pre-fight check at the door** (`precheck`): armed, best weapon readied, picks memorized, SEARCH off outside a
+  marked area, no load below the armour's movement. *Jeremy* (Methods 8 audit; 2026-12-01 20:31, 20:44)
+- **X4 Avoid what isn't worth it:** bands spotted or surprised: WAIT; face to face: FLEE; bloodthirsty: fight; trash
+  fights take no spells. *Jeremy*
+- **X5 Consumables per trip:** the Lead's budget a stretch (this one: Potions of Healing ALWYN 3, TOMAS 3, GARRET 1;
+  FAELAR's 2 and NESSA's 1 Cure Light Wounds scroll lines); Extra Healing, Speed, Giant Strength, Restoration and
+  Prayer scrolls kept for the endgame. *Jeremy* (Gold Box Guide 13) + the Lead (2026-12-01 20:01)
+
+## Layer 3: supplements (each game, each set battle)
+
+A game's specifics live in `docs/strategy/<game>.md`; a set battle gets a section there written as a **plan, not a key
+script**: the goal of each round or wave, and what to do if it fails (a cloud missed, a caster hit first). Pool's first:
+
+**The kobold throne room** (8:13 4,3, event 9; three fights back to back, no camp; *Jeremy* 2026-12-01 18:40-20:11,
+*seen* p84, p85c1):
+- Door: rest outside (8:27 6,16), memorize Sleep/Stinking Cloud/Fireball/Haste; Haste from camp at the door; save.
+- Horde (4 trolls, ~35 kobolds, 11 leaders). Goal round 1: every troll touching us clouded (two clouds), Prayer up,
+  fighters on the trolls. Round 2-3: the trolls fall; a caster onto each fallen troll's square at once; the Fireball on
+  the biggest kobold-and-troll bunch clear of us. If a cloud misses: gang the fighters on that troll, the second caster
+  clouds it next. Won when all four trolls are down together (p85c1: round 6, nobody down).
+- Between waves: cure the members below half, and DURGIN-type front members to near full: the volley comes first.
+- Ballista wave (a volley 2-21 each, then boars and kobolds): Fireball the boars (with kobolds behind them), weapons on
+  the rest; Sleep the boars if a Fireball is gone; cure whoever the volley left under a third at once.
+- Envoys: Hold Person on the power hitters; weapons on the kobolds (E1, not Sleep).

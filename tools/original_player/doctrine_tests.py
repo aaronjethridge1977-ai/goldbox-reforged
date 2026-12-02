@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Player 85 (the Lead 2026-12-01 20:47, (2)): the doctrine's tests: saved field snapshots (key turns in the original)
+with the call a player should make. The core passes them before any try in the original:
+
+  python3 doctrine_tests.py            (exit 1 on a failure)
+
+The snapshots stay in the lab (`~/gbr/player_lab/logs/<run>.field/`, OP_LAB), not in the repo; a missing one is
+skipped and said so.
+"""
+import glob, json, os, sys
+
+import doctrine as D
+
+LAB = os.environ.get("OP_LAB", "/home/aaron/gbr/player_lab")
+
+
+def snap(run, name):
+    p = os.path.join(LAB, "logs", "%s.field" % run, name + ".json")
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def check(label, ok, got):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", label, "" if ok else "  (got: %s)" % got))
+    return ok
+
+
+def main():
+    fails, skipped = 0, 0
+    # 1. p84r1 f01_r01: the horde's round 1: both magic-users cloud a troll touching us (E2), nobody hits a troll alone
+    s = snap("p84r1", "f01_r01")
+    if s:
+        o = D.plan_round(s)
+        for m in ("NESSA", "FAELAR"):
+            ok = o[m]["do"] == "cast" and o[m]["what"] == "STINKING CLOUD" and "TROLL" in o[m]["why"]
+            fails += not check("p84r1 r1: %s clouds a troll" % m, ok, o[m])
+    else:
+        skipped += 1
+    # 2. never Hold Person on a kobold (M8, E1: p84t1's TOMAS), in any saved round of Player 84's and 85's runs
+    bad = []
+    for fn in sorted(glob.glob(os.path.join(LAB, "logs", "p8[45]*.field", "*.json"))):
+        s = json.load(open(fn))
+        for m, o in D.plan_round(s).items():
+            if o["do"] == "cast" and o["what"] in ("HOLD PERSON", "SLEEP") and "KOBOLD" in o["why"] \
+                    and "big HD" not in o["why"]:
+                bad.append("%s %s %s" % (os.path.basename(os.path.dirname(fn)), os.path.basename(fn), m))
+    fails += not check("no Hold Person or Sleep on kobolds alone (%d rounds)" % len(glob.glob(
+        os.path.join(LAB, "logs", "p8[45]*.field", "*.json"))), not bad, bad[:5])
+    # 3. p84m1 f02_r04: a fallen troll's corner gets a caster (E2)
+    s = snap("p84m1", "f02_r04")
+    if s:
+        o = D.plan_round(s)
+        holders = [m for m, x in o.items() if x["do"] == "hold"]
+        casters = [m for m in holders if m in ("ALWYN", "TOMAS", "NESSA", "FAELAR")]
+        fails += not check("p84m1 f02 r4: a caster holds a fallen troll", bool(casters), holders)
+    else:
+        skipped += 1
+    # 4. p85d1 f02_r07: the ballista wave after the volley: NESSA's cloud on the boars in contact, FAELAR's Fireball
+    #    clear of us, a cure on the member under a third
+    s = snap("p85d1", "f02_r07")
+    if s:
+        o = D.plan_round(s)
+        fails += not check("p85d1 f2 r7: NESSA clouds the boars", o["NESSA"].get("what") == "STINKING CLOUD"
+                           and "BOAR" in o["NESSA"]["why"], o["NESSA"])
+        fails += not check("p85d1 f2 r7: FAELAR's Fireball", o["FAELAR"].get("what") == "FIREBALL", o["FAELAR"])
+        fails += not check("p85d1 f2 r7: ALWYN cures", o["ALWYN"].get("what") == "CURE LIGHT WOUNDS", o["ALWYN"])
+    else:
+        skipped += 1
+    print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

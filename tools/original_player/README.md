@@ -1316,6 +1316,49 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 85 (2026-12-01): teaching the Player to play: the doctrine, the decision core, the pre-fight check, the turn report
+
+Jeremy (20:23, through the Lead): "We are going to have to teach the player to play." Lab `p85/` (`reload.txt`; `kf.sh`
+one key turn, `reload.sh` now writes the turn report after each try). From `p2start/p84n1_k84door2` (the door).
+
+| item | what | where |
+|---|---|---|
+| the doctrine | `docs/strategy/doctrine.md`: layer 0 (party combat, any game: P1-P6), layer 1 (Gold Box AD&D mechanics: M1-M12), layer 2 (enemy types: E1-E9, first cut), expedition (X1-X5), layer 3 (supplements as plans; the throne room's first) | docs |
+| the decision core | `doctrine.py`: `decide(snap, member, state)` one member's order (cast with cells / hold / move / attack / guard / weapons), the `why` starting with its rule ids; `plan_round` every member's (the field file's "doctrine says" block). Pure: runs on saved field JSON (`python3 doctrine.py <field dir>`) | tools |
+| tactics.py rebuilt | `choose()` and `_fight()`'s move rules now ask the doctrine; the patch layers are gone (`priority` / `horde` lists, `OP_TACTICS=horde`, `OP_PLAN4`, `OP_HOLDDOWN`, `OP_HOLDCORNER`, `_sweep_cell`, `_fireball_stepup`, `_step_back`, `_hard_persons`, the focus walk, the advance walk, the reach-none walk). Kept: the menus, aim and MANUAL, USE, scrolls, `uses`, `prep`, `spare`, TURN, BANDAGE, the field and key turns, the plan directives (`OP_FLIGHT`, `OP_GOTO`, `OP_MOVETEST`, the boss rule), the spell gate (`gate()` -> the doctrine's `cheap`: no attack spells; cures are never gated). A key turn's `rules` (or `go`) is the doctrine | tools |
+| open list fixed | (1) the fight's USE on a long item page: the light's limit is the page's rows x2 + 8 (p84q1: 12 rows down), and a READY that fails (hands full: TOMAS's mace and shield) unreadies the shield (or the weapon) and readies it again next turn; GARRET's Potion of Healing drunk in p85d1 (273.1 s). (2) The hold-down walk comes from the doctrine at every turn, `rules` included. (3) A fallen troll under our cloud: the holder stands beside it (E2) until the cloud lifts; ordered cells in a cloud are reachable. (4) MOVE orders route by the shortest walk, to the nearest reachable cell when the goal is taken (never greedy steps). The hold goes to the fallen troll's **corner** (x, y): it rises there (p40t1) | tools |
+| the pre-fight check | `precheck [waive=NAME:WORD,..]` (plans.py `Precheck`): stops the run when a member has no weapon readied, a better usable weapon unreadied, his picks unmemorized, SEARCH is on outside a marked area, or his load leaves him under the movement his armour gives (Jeremy 20:44: movement 6 from armour is fine). NPCs (`OP_LEAVERS`) noted only. **First catch (p85a1): SEARCH was on in the door save** (8:13 isn't marked: its kobolds 1 in 20 steps); p85b1: DURGIN 6 (9 without his coins and spares), waived for the throne room (no town at the door) | tools |
+| ALWYN's Hammer +3 | **the step found:** readied in `p83o1_b83camp`, in the Buccaneer base fight's treasure pile after p83p1's fight (log 692.1 s, TEXT HAMMER +3) and TAKEn back unreadied at 702.5 s ("take: Hammer +3 ... for member 2"); every save after it has it unreadied until p84n1's `ready`. How it left his hand in the fight (a thrown hammer?) is not confirmed. The precheck now catches it | lab |
+| the turn report | `turnreport.py <log>` -> `<log>.turns.txt` (round by round: member, HP, action, spell, target, HP dealt in his window, HP taken by his next menu) and `<log>.turns.jsonl` (the shared format, below), with a SCORECARD (rounds, party HP lost, members down, spells cast in a fight the gate called cheap). tactics.py logs a `TURNSTATE` line at each member's menu | tools |
+| the tests | `doctrine_tests.py`: 7 calls on saved snapshots (p84r1 round 1 clouds the trolls; no Hold Person or Sleep on kobolds alone in 120 rounds; p84m1 a caster on a fallen troll; p85d1 the ballista wave's cloud, Fireball and cure): run before any try | tools |
+
+**The tries** (`p85_01_throne.plan`: the door, `search off`, `precheck`, key turns every round; I decided every round
+from the field and the doctrine's lines; times from `date`):
+
+| run | result |
+|---|---|
+| p85a1, p85b1 | the precheck refused (SEARCH on; DURGIN's and GARRET's load): fixed in the plan |
+| p85c1 | **the horde won in round 6, nobody down** (two clouds and Prayer in round 1; the Fireball in round 2; three casters on the fallen trolls); the ballista wave: FAELAR's Fireball on the boars; **the original crashed** at 684.5 s: "Runtime error 204 at 00B0:013A" on screen (`logs/p85c1_stop.png`), ~60 s after the last key, during the foes' turns |
+| p85d1 | **the horde won in round 5, nobody down**; between the waves GARRET's potion and three cures; the volley: TOMAS 0 (dying, cured to 2), NESSA 4; NESSA's cloud on three boars, FAELAR's Fireball (84 HP in his window), four boars dead by round 9; **the same crash** at 632.9 s (`logs/p85d1_stop.png`, the same text and address), 60 s after ALWYN's TARGET |
+| p85e1 | no key turns (the doctrine as the rules): see the board |
+
+**Not losses:** the party was winning both waves when the original stopped. The crash (65 figures on the field: the
+tool's BEAT; Talonius' rebuild has 72 arena slots, so not the plain count) is on the board for Combat and the Lead.
+
+**What the Player needs from Combat's arena** (Jeremy approved 20:30, Combat from 2 Dec, on main's plan_fight lab):
+- **Scenarios** from a door save or a field snapshot (the party's records, the foes, the map and placement), so a set
+  battle (the throne room's three waves back to back, the outpost's two groups) can be replayed in ours many times.
+- **An interactive round mode:** the arena stops at every member's menu, writes the same field file and reads the
+  same `.orders` lines (field.py's syntax: cast/use/move/attack/guard/rules), so the Player's key turns and the doctrine
+  run unchanged against ours first.
+- **The doctrine as a player:** `doctrine.decide()` on the arena's snapshot (it is pure), N seeds a plan, the win rate,
+  and the rounds where it and a hand order differ.
+- **The shared turn format** (`turnreport.py`'s JSONL: game, source = original | arena, run, fight, round, member,
+  action, spell, targets, dealt, taken, hp, why, gate, foes_up, party_up) written by the arena too, so a turn report
+  reads the same from either.
+- **Drills:** small fights that teach one rule at a time (a troll held down, a cloud aimed past the line, a Fireball
+  aimed with nobody inside, a cure between waves), each with the doctrine's expected call (doctrine_tests.py's form).
+
 ## Player 84 (2026-12-01): the wyvern and its nest; the throne room stopped at five losses (for the Lead); the spell gate
 
 Lab `p84/` (`reload.txt`, `kw2.sh`: a 90-second key-turn wait, `kf.sh`: one key turn, the round's party, standing foes

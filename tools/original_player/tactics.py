@@ -21,6 +21,8 @@ The original's screens (seen in DOSBox, Player 30, the Stojanow wall from `s28p`
 """
 import os, re, struct
 
+import doctrine
+
 MAGES = ("MU", "MAGE", "MAGIC-USER", "MAGIC USER", "WIZARD", "SHAMAN", "CLERIC", "PRIEST")
 LARGE = ("ETTIN", "GIANT", "OGRE", "TROLL", "DRAGON", "HILL GIANT", "FIRE GIANT", "BASILISK", "BULETTE", "OWLBEAR",
          "WYVERN", "TYRANTHRAXUS", "SCORPION", "SPIDER", "BEETLE", "WOLF", "WORG", "UNDEAD", "SKELETON", "ZOMBIE",
@@ -344,17 +346,8 @@ def _focus(f):
     return any(w in f["name"].upper() for w in FOCUS)
 
 
-# Player 38 (p38e1: the throne room's four trolls all killed, then two rose again at their own squares and beat the
-# last three members; the guide: "stand on a fallen troll's square"): with OP_HOLDDOWN on (default), a fighter in
-# `advance` walks onto a fallen focus figure's square nobody holds, and once there stays (no MOVE off it)
-HOLDDOWN = os.environ.get("OP_HOLDDOWN", "1") != "0"
 # Player 40: OP_MOVETEST=<key> (a hand check: which key ends a MOVE with the member where he stepped): see _fight
 MOVETEST = os.environ.get("OP_MOVETEST", "")
-# Player 42 (Guide 9's Plan 4 for the finale's guards, Jeremy 12:29): OP_PLAN4=1: round 1's spells Stinking Cloud then
-# Hold Person (Hold Person only by a caster with no standing foe next to him: it goes off at his next turn); Fireball
-# only with every member OP_FBCLEAR (4) squares or more from the target figure; nobody walks while a member stands
-# next to a foe that isn't helpless; a held foe out of reach may take a missile (it slays: GAME.OVR 0x13C01).
-PLAN4 = os.environ.get("OP_PLAN4") == "1"
 # Player 43 (Guide 10's Plan 5 for the finale's guards, Jeremy 13:50 / 15:22): OP_PLAN5=1: a member with cleric levels
 # Holds Person first (guards in contact with a member first, none helpless, none picked in the last 10 member turns:
 # a failed save is held again), a pure magic-user Stinking Clouds first (no cloud overlapping one laid, nobody of ours
@@ -387,9 +380,6 @@ QUICKKINDS = [k.strip().upper() for k in os.environ.get("OP_QUICKKINDS", "").spl
 NOQUICK = [k.strip().upper() for k in os.environ.get("OP_NOQUICK", "").split(",") if k.strip()]
 # Player 41: OP_GOTO="x,y;x,y" (see _fight)
 GOTO = [tuple(int(v) for v in q.split(",")) for q in os.environ.get("OP_GOTO", "").split(";") if q.strip()]
-# Player 40 (p40t1: a troll rose on the corner 26,10 of a fallen troll whose second cell 26,11 ARN held): OP_HOLDCORNER=1
-# holds the fallen figure's corner square only
-HOLDCORNER = os.environ.get("OP_HOLDCORNER", "0") == "1"
 # Player 46 (Gold Box Guide 12's step 2: the field read and the chat's key turns): `keyturns on [r1] [contact] [every]
 # [dir=<path>]` / `keyturns off` (plans.py): at a key turn (a fight's round 1; the first round the two sides touch;
 # or every round) the member's menu waits: the field read (field.py) is written to <dir>/f<fight>_r<round>.txt (and
@@ -412,10 +402,6 @@ def _hurt(party):
     # guards): an unconscious member is healed too, first
     return sorted([f for f in party if (_up(f) or (f["status"] == 4 and f["hp"] == 0)) and f.get("max", 0) - f["hp"] >= 4],
                   key=lambda f: f["hp"] > 0)
-
-
-def _fallen_focus(figs, party_n):
-    return [f for f in figs if f["n"] > party_n and _focus(f) and not _up(f)]
 
 
 def _is_drainer(f):
@@ -502,18 +488,6 @@ class Tactics:
     def __init__(self, log):
         self.log = log
         self.on = False
-        # Player 30: v2 (p30a3 lost with Prayer / Bless first: begun spells are lost to a hit before they go off):
-        # the enemy's numbers first, the party's bonuses after
-        # Player 33 (docs/playbook.md "Spell sheet", Combat Chat 33's spell lab, seen in the original): Hold Person
-        # holds persons 95% (a held figure dies to one blow) and goes before Magic Missile (level/2 missiles, none at
-        # level 1); Slow has no save and halves the attacks of the caster's level in figures nearest the aim point
-        # Player 35 (Stojanow Plan 1: LIRA's Fireball at magic-user 5): Fireball first, on the biggest bunch
-        self.priority = ("FIREBALL", "STINKING CLOUD", "HOLD PERSON", "SLOW", "PRAYER", "MAGIC MISSILE", "BLESS",
-                         "SLEEP")
-        self.horde = ("SLEEP", "FIREBALL", "STINKING CLOUD", "HOLD PERSON", "PRAYER", "SLOW", "BLESS", "MAGIC MISSILE")
-        if os.environ.get("OP_TACTICS") == "horde":
-            # Player 30: a horde of small figures (the kobold king): the area spells first
-            self.priority = self.horde
         # Player 31: the Lead's advice: members with nothing to cast attack by hand (helpless enemies first);
         # OP_MELEE=0 keeps Player 30's QUICK
         self.melee = os.environ.get("OP_MELEE", "1") != "0"
@@ -594,12 +568,6 @@ class Tactics:
                     q.append(n)
         return []
 
-    def _p4_still(self, p):
-        """Player 42 (Plan 4): nobody walks while a member stands next to a foe that isn't helpless (a step out of
-        contact draws its free blow; the held front row keeps the guards behind it off)."""
-        figs, party, foes = self._sides(p)
-        return any(_up(a) and _dist(a, f) <= 1 and not helpless(f) for a in party for f in foes)
-
     # -- reading -------------------------------------------------------------------------------------------
     def _sides(self, p):
         figs = figures(p.g.mem)
@@ -612,23 +580,43 @@ class Tactics:
 
     # -- the menu: choose the member's order ----------------------------------------------------------------
     def choose(self, member, p):
-        """The spell this member should cast now, or None (QUICK)."""
+        """The spell this member should cast now, or None. Player 85: the doctrine's order (doctrine.py) when it is a
+        cast (its cells kept for the MANUAL aim); between waves the camp's `prep` spells first."""
         figs, party, foes = self._sides(p)
         me = next((f for f in party if f["name"] == member), None)
-        # (Player 84, p84k1: the CONTINUE rounds after the walk's bands spent the cures `spare` kept for the throne
-        # room's waves: a spared Cure Light Wounds waits here too)
-        if me is not None and not foes and CLW in me.get("memo", b"") and _hurt(party) \
-                and (member, "CURE LIGHT WOUNDS") not in self.refused and "CURE LIGHT WOUNDS" not in SPARE:
-            return "CURE LIGHT WOUNDS"     # Player 38: the continued battle between waves (CONTINUE BATTLE: YES)
         if me is not None and not foes and PREP:
             self._party = party
             for spell in PREP:
                 if PREP_IDS.get(spell) in me.get("memo", b"") and (member, spell) not in self.refused \
                         and self._prep_ok(member, spell):
                     return spell
-        if me is None or not foes:
+        if me is None:
             return None
-        if GATE:
+        o = self._doctrine(member, p, figs, party, foes)
+        if o["do"] == "cast":
+            if o.get("cells"):
+                self.cell_aim[member] = [tuple(c) for c in o["cells"]]
+            return o["what"]
+        return None
+
+    # -- Player 85: the doctrine (docs/strategy/doctrine.md) decides; the rest of this file presses its keys --------
+    def _spellbook(self, f):
+        """{SPELL: (count, range)} from a figure's memorized ids."""
+        spell_range("BLESS", None)
+        out = {}
+        for b in f.get("memo", b""):
+            if 0 < b <= len(_NAMES):
+                nm = _NAMES[b - 1]
+                c = out.get(nm, (0, spell_range(nm, f) or 0))
+                out[nm] = (c[0] + 1, c[1])
+        return out
+
+    def _doc_state(self, member, p, figs, party, foes):
+        st = {"spells_by_name": {f["name"]: self._spellbook(f) for f in party if _up(f)},
+              "spare": list(SPARE) + [s for (m, s) in self.refused if m == member],
+              "held_at": getattr(self, "held_at", {}), "mturns": getattr(self, "mturns", 0),
+              "allies": sorted(getattr(self, "ally_names", set()))}
+        if GATE and foes:
             ok, line = gate(party, foes)
             if line and line.split(" (")[0] != getattr(self, "_gate_last", None):
                 self._gate_last = line.split(" (")[0]
@@ -636,54 +624,32 @@ class Tactics:
                     p.note("tactics", line)
                 except Exception:
                     pass
-            if ok:
-                return None       # weapons only: the member's blows by the rules
-        known = self.spells.get(member)       # the spells seen in this member's CAST list (None: not looked yet)
-        contact = any(_dist(a, f) <= 1 for a in party if _up(a) for f in foes)
-        prio = self.priority
-        if sum(1 for f in foes if not _is_large(f)) >= 10:
-            prio = self.horde     # Player 33 (p33f1: the band's 29 kobolds, Sleep last, CEDRIC dead): a horde
-        if FOCUS and any(_focus(f) and not helpless(f) for f in foes):
-            # Player 36 (the throne room's Plan 1): Stinking Cloud on the focus kind first while one stands unhurt
-            # Player 37 (p37n2: LIRA's Fireball came on her third turn, after two clouds): Fireball before the cloud
-            prio = ("FIREBALL", "STINKING CLOUD") + tuple(s for s in prio if s not in ("FIREBALL", "STINKING CLOUD"))
-            # Player 76 (the Temple of Bane, poolrad.md's "(T3) Bane:" and Jeremy's play: Hold Person on MACE in round
-            # 1): a cleric's first spell is Hold Person while a focus person stands unheld
-            if me.get("cl") and any(_focus(f) and not helpless(f) and not _is_large(f) for f in foes):
-                prio = ("HOLD PERSON",) + tuple(s for s in prio if s != "HOLD PERSON")
-        prio = ("HASTE",) + tuple(s for s in prio if s != "HASTE")
-        if PLAN4:
-            prio = ("STINKING CLOUD", "HOLD PERSON") + tuple(s for s in prio if s not in ("STINKING CLOUD", "HOLD PERSON"))
-        if self._hard_persons(foes):
-            first = ("HOLD PERSON", "STINKING CLOUD") if me.get("cl") else ("STINKING CLOUD", "HOLD PERSON")
-            prio = first + tuple(s for s in prio if s not in first)
-        for spell in prio:
-            if (member, spell) in self.refused or (known is not None and spell not in known):
-                continue
-            if spell in SPARE:
-                continue           # Player 73: kept for the planned fight (`spare`)
-            if spell in PREP and spell in PER_CASTER + ("BLESS",):
-                continue           # Player 45 (p45i1: LIRA's one Haste went on the guards in round 1): kept for prep
-            # (Plan 5 (2): Haste, Bless, Shield in the CONTINUE BATTLE rounds; Prayer also in the fight, the clerics
-            # carry several)
-            if spell in ONCE and self.cast.get(spell):
-                continue           # once a fight
-            if spell in STANDING and any(STANDING[spell] in f.get("fx", ()) for f in party if _up(f)):
-                continue           # Player 33 (p33c1: Bless cast again after the camp's): already on the party
-            if spell == "BLESS" and contact:
-                continue           # before contact
-            if PLAN4 and spell == "HOLD PERSON" and any(_dist(me, f) <= 1 and not helpless(f) for f in foes):
-                continue           # Plan 4: a blow on the caster spoils it before it goes off
-            if spell == "MAGIC MISSILE" and me.get("mu", 2) < 2:
-                continue           # Player 33 (spell sheet): at magic-user level 1 it fires no missile
-            if spell in ("PRAYER", "BLESS") or self.targets(spell, me, party, foes):
-                return spell
-        return None
+            st["cheap"] = ok
+        return st
 
-    def _hard_persons(self, foes):
-        """Player 48: 3 or more standing persons Sleep can't take (the finale's guards): the guards' rules."""
-        return sum(1 for f in foes if not helpless(f) and not _is_large(f) and f.get("fp", 1) == 1
-                   and not _is_undead(f) and not _sleepable(f)) >= HARD_PERSONS
+    def _snap(self, figs, p):
+        try:
+            ws = sorted(walls(p.g.mem))
+        except Exception:
+            ws = []
+        return {"title": "", "figs": figs, "party_n": self.party_n, "walls": ws, "clouds": sorted(self.clouds),
+                "spells": {}}
+
+    def _doctrine(self, member, p, figs=None, party=None, foes=None, nospell=False):
+        if figs is None:
+            figs, party, foes = self._sides(p)
+        st = self._doc_state(member, p, figs, party, foes)
+        if nospell:
+            st["spells_by_name"] = dict(st["spells_by_name"], **{member: {}})
+        try:
+            st["ranged"] = {member: _ranged(p.g.mem, member)}
+        except Exception:
+            pass
+        o = doctrine.decide(self._snap(figs, p), member, st)
+        self.log("DOCTRINE %s: %s %s %s (%s)" % (member, o["do"], o.get("what", ""),
+                                                  " ".join("%d,%d" % tuple(c) for c in o.get("cells", ())),
+                                                  o.get("why", "")))
+        return o
 
     def _prep_ok(self, member, spell):
         """Player 45: a `prep` spell not begun yet in these CONTINUE rounds (Haste once per caster, the rest once)."""
@@ -1072,6 +1038,16 @@ class Tactics:
                 self.rseen = set()
             self.rseen.add(member)
             self.menus = getattr(self, "menus", set()) | {member}    # Player 46: members whose menus came (the NPC's don't)
+            try:
+                # Player 85: the turn report's record (turnreport.py): a member's menu, the fight, round, every figure's HP
+                import json as _json
+                fg = figures(p.g.mem)
+                self.log("TURNSTATE " + _json.dumps({
+                    "fight": self.fight_no, "round": self.round, "member": member, "party_n": self.party_n,
+                    "figs": [[f["n"], f["name"], f["hp"], f["status"], f["x"], f["y"], int(helpless(f))] for f in fg]},
+                    separators=(",", ":")))
+            except Exception as e:
+                self.log("TURNSTATE unreadable: %s" % e)
         items = b.split()
         if KEYTURNS:
             # (p46k3: DORN's Javelin left item_aim set, and LIRA's ordered cloud was aimed as LIGHTNING BOLT: its cells
@@ -1179,17 +1155,13 @@ class Tactics:
                 self.use = {"member": member, "spell": left[0], "tried": set(), "row": None}
                 self.log("TACTICS %s uses a scroll: %s (targets %s)" % (member, left[0], t[:4]))
                 return "u", "tactics: %s USEs a scroll (%s)" % (member, left[0])
-        if "CAST" in items and "MOVE" in items and member not in self.moved:
-            r = self._fireball_stepup(member, p)
-            if r:
-                return r
-        if "CAST" in items:
-            o = self.choose(member, p)
+        if "CAST" in items and PREP and not self._sides(p)[2]:
+            o = self.choose(member, p)        # the camp's `prep` spells between waves
             if o:
                 self.order = [member, o, 0]
                 self.scan = None
                 return "c", "tactics: %s casts %s" % (member, o)
-        if self.melee and "AIM" in items:
+        if self.melee and ("AIM" in items or "CAST" in items or "MOVE" in items):
             return self._fight(member, items, p)
         return "q", "tactics: %s on QUICK (%s)" % (member, "no spell worth casting" if "CAST" in items else "no CAST")
 
@@ -1226,10 +1198,6 @@ class Tactics:
                     self.log("TACTICS %s flees: %d steps to the edge at %d,%d" % (member, len(path) - 1, *path[-1]))
                     return "m", "tactics: %s MOVEs to the field's edge (OP_FLIGHT)" % member
                 self.log("TACTICS %s: no way to the field's edge" % member)
-        if "MOVE" in items and member not in self.moved:
-            r = self._sweep_cell(member, p)
-            if r:
-                return r
         if any(BOSS in f["name"].upper() for f in self._sides(p)[2]):
             # Player 48 (Gold Box Guide 13's (3), Jeremy 2026-11-22 09:00: casters never strike Tyranthraxus; Player
             # 47: ELWEN died in both wins, ordered to strike him): a member with cleric or magic-user levels and
@@ -1288,102 +1256,37 @@ class Tactics:
                              "square": q, "cells": [q], "flee": True}
                 self.log("TACTICS %s GOTO %d,%d from %d,%d" % (member, q[0], q[1], me["x"], me["y"]))
                 return "m", "tactics: %s MOVEs to %d,%d (OP_GOTO)" % (member, q[0], q[1])
-        if FOCUS and HOLDDOWN and member.upper() in ADVANCE:
+        # Player 85: the doctrine decides (doctrine.py); here only its keys. A cast needs CAST on the menu (a caster
+        # hit before his turn has none: the doctrine again without spells); a walk needs MOVE and none yet this turn
+        if not self.reach.get(member):
             figs, party, foes = self._sides(p)
-            me = next((f for f in party if f["name"] == member), None)
-            fallen = _fallen_focus(figs, self.party_n)
-            held = {(f["x"], f["y"]) for f in party if _up(f) and f is not me}
-            # (p38e3: BRAM went round a large troll's corner 25,12 between 26,12 and its second cell 25,13: any of
-            # the fallen figure's cells will do)
-            fcells = {c for f in fallen for c in (cells(f) if not HOLDCORNER else [(f["x"], f["y"])])}
-            if me is not None and fallen:
-                if (me["x"], me["y"]) in fcells:
-                    self.holding = getattr(self, "holding", set()) | {member}
-                elif "MOVE" in items and member not in self.moved and not any(_dist(me, f) <= 1 for f in foes
-                                                                              if _focus(f)):
-                    free = [f for f in fallen if not held & set(cells(f))]
-                    goal = min(free, key=lambda f: _dist(me, f)) if free else None
-                    if goal is not None and _dist(me, goal) <= 8:
-                        self.moved.add(member)
-                        self.move = {"member": member, "goal": goal["n"], "tries": 0, "blocked": set(), "last": None,
-                                     "square": (goal["x"], goal["y"]),
-                                     "cells": cells(goal) if not HOLDCORNER else [(goal["x"], goal["y"])]}
-                        self.log("TACTICS %s walks onto fallen figure %d %s's square %d,%d (%d squares)" % (
-                            member, goal["n"], goal["name"], goal["x"], goal["y"], _dist(me, goal)))
-                        return "m", "tactics: %s MOVEs onto fallen figure %d's square" % (member, goal["n"])
-            if me is not None and member in getattr(self, "holding", set()) and (me["x"], me["y"]) not in fcells:
-                self.holding.discard(member)
-        if member in getattr(self, "holding", set()):
-            self.moved.add(member)       # Player 38: on a fallen troll's square: strike what is in reach, no MOVE off
-        if FOCUS and member.upper() in ADVANCE and "MOVE" in items and member not in self.moved \
-                and not (PLAN4 and self._p4_still(p)):
-            # Player 36 (p36n2: BRAM struck kobolds next to him for ten minutes with a troll two squares off): a fighter
-            # in `advance` with a focus figure within 4 squares and none next to him walks to it, past the small fry
-            # (kobolds hit AC -1 only on a 20), and attacks it by stepping in; 6 such walks a fight at most
-            figs, party, foes = self._sides(p)
-            me = next((f for f in party if f["name"] == member), None)
-            fl = [f for f in foes if _focus(f)]
-            if me is not None and fl and not any(_dist(me, f) <= 1 for f in fl):
-                goal = min(fl, key=lambda f: (not helpless(f), _dist(me, f)))
-                fi = getattr(self, "fidle", {})
-                self.fidle = fi
-                if _dist(me, goal) <= 4 and fi.get(member, 0) < 6:
-                    fi[member] = fi.get(member, 0) + 1
-                    self.moved.add(member)
-                    self.move = {"member": member, "goal": goal["n"], "tries": 0, "blocked": set(), "last": None,
-                                 "focus": True}
-                    self.log("TACTICS %s walks to figure %d %s (%d squares, the focus)" % (
-                        member, goal["n"], goal["name"], _dist(me, goal)))
-                    return "m", "tactics: %s MOVEs to figure %d (the focus)" % (member, goal["n"])
+            nospell = "CAST" not in items
+            o = self._doctrine(member, p, figs, party, foes, nospell=nospell)
+            if o["do"] == "cast":
+                self.order = [member, o["what"], 0]
+                self.scan = None
+                if o.get("cells"):
+                    self.cell_aim[member] = [tuple(c) for c in o["cells"]]
+                return "c", "tactics: %s casts %s (%s)" % (member, o["what"], o.get("why", ""))
+            if o["do"] in ("hold", "move", "attack") and "MOVE" in items and member not in self.moved:
+                me = next((f for f in party if f["name"] == member), None)
+                adj = me is not None and any(_dist(me, f) <= 1 for f in foes)
+                if not (o["do"] == "attack" and adj):
+                    r = self._do_order(member, {"do": o["do"], "what": "", "cells": [tuple(c) for c in o["cells"]],
+                                                "near": o.get("near")}, items, p, figs, party, foes)
+                    if r:
+                        return r
+            if o["do"] == "guard" or (o["do"] in ("hold", "move") and member in self.moved):
+                if "DONE" in items:
+                    self.guard = member
+                    return "d", "tactics: %s guards (%s): DONE" % (member, o.get("why", ""))
+                return "q", "tactics: %s on QUICK (no DONE)" % member
         if self.reach.get(member) == "none":
-            figs, party, foes = self._sides(p)
-            me = next((f for f in party if f["name"] == member), None)
-            goal = min(foes, key=lambda f: (not _focus(f), not helpless(f), _dist(me, f))) if me is not None and foes else None
-            # Player 37 (p37g1: both clerics' TURN sent the spectres 21 squares off and the party guarded while the
-            # camp's Haste ran out; turned undead flee and don't fight back): a focus figure is walked to at any
-            # distance, for up to 30 turns
-            far_ok = goal is not None and _focus(goal)
-            # Player 58 (p58a4: Sokal's last zombie behind walls at 29,19, every member on QUICK for 13 minutes, the
-            # fight never ended): the last two foes standing are walked to at any distance too, along a route round
-            # the walls (_route), not the greedy steps
-            last = goal is not None and sum(1 for f in foes if _up(f)) <= 2
-            far_ok = far_ok or last
-            # Player 73 (p73d3, d4: under `advance none` turned ghouls fled to the edges and the party guarded until
-            # the 1500-key stall): with nobody advancing, a member walks to the last two foes standing, or to the
-            # nearest once he has had nothing in reach for 3 turns (the line holds while they come; they don't)
-            stalled = not ADVANCE and self.idle.get(member, 0) >= 3
-            far_ok = far_ok or stalled
-            mover = member.upper() in ADVANCE or (not ADVANCE and (last or stalled))
-            if mover and "MOVE" in items and goal is not None and member not in self.moved \
-                    and not (PLAN4 and self._p4_still(p)) \
-                    and (_dist(me, goal) <= 8 or far_ok) and self.idle.get(member, 0) < (30 if far_ok else 8):
-                # Player 35: the line rule: walk toward the nearest enemy (a helpless one first), then attack; not
-                # past 8 squares nor after 8 turns without a blow (p35g2: two zombies 21 squares off behind walls,
-                # the greedy steps went round in circles): then GUARD, then QUICK (the computer finds the way)
-                self.idle[member] = self.idle.get(member, 0) + 1
-                self.moved.add(member)
-                self.move = {"member": member, "goal": goal["n"], "tries": 0, "blocked": set(), "last": None}
-                if last:
-                    near = {(c[0] + dx, c[1] + dy) for c in cells(goal) for _k, dx, dy in DIRS}
-                    self.move["route"] = self._route(p, me, near)
-                self.log("TACTICS %s moves toward figure %d %s (%d squares%s)" % (
-                    member, goal["n"], goal["name"], _dist(me, goal),
-                    ", a route of %d" % len(self.move.get("route", [])) if last else ""))
-                return "m", "tactics: %s MOVEs toward figure %d" % (member, goal["n"])
-            self.idle[member] = self.idle.get(member, 0) + 1
             self.reach[member] = "done"
-            # (p31b2: DORN went QUICK in round 1 with the ettins 7 squares off, and QUICK stays for the fight)
-            # Player 63 (p63d3: VOSS and GRUM on two fallen trolls' squares went QUICK after 9 idle turns, the
-            # computer walked VOSS off, and the party was destroyed 10 s later with 4 up): a member holding a fallen
-            # figure's square, or any member while a fallen focus figure lies on the field, guards instead of QUICK
-            hold = member in getattr(self, "holding", set()) or (FOCUS and HOLDDOWN and _fallen_focus(
-                self._sides(p)[0], self.party_n))
-            if (self.idle[member] <= 8 or hold or member.upper() in NOQUICK) and "DONE" in items:
-                # DONE opens GUARD DELAY QUIT SPEED EXIT (seen, p31b1): GUARD, the figure strikes the first enemy
-                # that steps next to it
+            if "DONE" in items:
                 self.guard = member
                 return "d", "tactics: %s guards (nothing in reach): DONE" % member
-            return "q", "tactics: %s on QUICK (nothing in reach for %d turns)" % (member, self.idle[member])
+            return "q", "tactics: %s on QUICK (nothing in reach)" % member
         figs, party, foes = self._sides(p)
         me = next((f for f in party if f["name"] == member), None)
         try:
@@ -1465,7 +1368,9 @@ class Tactics:
             self.use = None
             return "e", "tactics: %s: EXIT" % why
 
-        if u["n"] > 14 or len(lit) != 1:
+        # Player 85 (p84q1: TOMAS's wand was 12 rows down a 16-item page: 12 light moves and two READYs passed the
+        # old 14): the light moves a row a key, so the limit is the page's rows twice over
+        if u["n"] > 2 * len(rows) + 8 or len(lit) != 1:
             return give_up("the item USE ran long or no single lit row")
         word = u["word"]
         if u["phase"] == "reready":
@@ -1502,6 +1407,21 @@ class Tactics:
                         REREADY[member] = sw
                     return k
                 u["swapped"] = True
+            if u["readied"] >= 1 and not u.get("autoswap"):
+                # Player 85 (p84q1: READY on the wand left it NO twice: TOMAS's hands held the mace and the shield):
+                # the shield goes (or, with none, the readied weapon), and comes back at the member's next turn
+                u["autoswap"] = True
+                for w in ("SHIELD", "BOW", "SWORD", "MACE", "HAMMER", "AXE", "FLAIL", "STAFF", "SLING", "SPEAR"):
+                    s = next((r2 for r2, (y, n) in sorted(rows.items()) if y == "YES" and w in n and r2 != r), None)
+                    if s is not None:
+                        k = press(s, "r", "unready (hands free for %s)" % word)
+                        if k[0] == "r":
+                            REREADY[member] = "=" + rows[s][1] if not rows[s][1][:1].isdigit() else w
+                            self.log("TACTICS %s: %s unreadied to ready %s" % (member, rows[s][1], word))
+                            u["readied"] = 0
+                        else:
+                            u["autoswap"] = False
+                        return k
             if u["readied"] >= 2:
                 return give_up("%s won't ready" % word)
             k = press(r, "r", "READY")
@@ -1531,120 +1451,6 @@ class Tactics:
         self.mt = None
         self.mt_after = mt["member"]
         return MOVETEST, "tactics: MOVETEST: %s" % MOVETEST
-
-    def _sweep_cell(self, member, p):
-        """Player 82 (Jeremy 2026-12-01 10:58, through the Lead: a fighter gets one attack a level against foes under
-        1 HD (kobolds, goblins, orcs...): place GARRET and DURGIN where the most weak foes touch them, without breaking
-        the line): a fighter of level 2+ with at most one standing foe under 1 HD beside him steps one square to the
-        free cell that touches 3 or more (the most), staying within 2 squares of another member standing; then the
-        blows from there (the menu comes back after MOVE's Enter)."""
-        figs, party, foes = self._sides(p)
-        me = next((f for f in party if f["name"] == member), None)
-        if me is None or (me.get("fi") or 0) < 2:
-            return None
-        weak = [f for f in foes if not helpless(f) and (f.get("lv") or 0) == 0 and not _is_large(f)]
-        if len(weak) < 3:
-            return None
-        here = sum(1 for f in weak if _dist(me, f) <= 1)
-        if here > 1:
-            return None
-        taken = {c for f in figs if (_up(f) or f["n"] <= self.party_n) and f is not me for c in cells(f)}
-        taken |= walls(p.g.mem) | getattr(self, "clouds", set())
-        mates = [a for a in party if a is not me and _up(a)]
-        best = None
-        for k, dx, dy in DIRS:
-            q = (me["x"] + dx, me["y"] + dy)
-            if q in taken or not (0 <= q[0] < 50 and 0 <= q[1] < 25):
-                continue
-            qf = {"x": q[0], "y": q[1]}
-            if mates and not any(_dist(qf, a) <= 2 for a in mates):
-                continue
-            n = sum(1 for f in weak if _dist(qf, f) <= 1)
-            if n >= 3 and (best is None or n > best[0]):
-                best = (n, k, q)
-        if best is None:
-            return None
-        self.moved.add(member)
-        self.move = {"member": member, "stepback": best[2], "key": best[1], "tries": 0}
-        self.log("TACTICS %s steps to %d,%d: %d weak foes touch it (the sweep)" % (member, best[2][0], best[2][1], best[0]))
-        return "m", "tactics: %s MOVEs to the sweep cell" % member
-
-    def _fireball_stepup(self, member, p):
-        """Player 82 (Jeremy 2026-12-01 07:15: the magic-users move up to bring the foes into Fireball range, staying
-        out of melee reach; p82e1-j1: 7:17's kobold waves stood 10-15 squares off and no Fireball was ever cast): a
-        caster with Fireball memorized (and not spared), no Fireball aim now, and a bunch of 3 or more standing 10
-        squares off with no member within FBCLEAR of it steps one square toward it, onto a free square with every
-        standing foe 4 or more away; the cast follows from there (the menu comes back after MOVE's Enter, Plan 5)."""
-        known = self.spells.get(member)
-        if not known or "FIREBALL" not in known or "FIREBALL" in SPARE or (member, "FIREBALL") in self.refused:
-            return None
-        figs, party, foes = self._sides(p)
-        me = next((f for f in party if f["name"] == member), None)
-        if me is None:
-            return None
-        try:
-            if self.targets("FIREBALL", me, party, foes):
-                return None
-        except Exception:
-            return None
-        standing = [f for f in foes if not helpless(f)]
-        if not standing or any(_dist(me, f) <= 3 for f in standing):
-            return None
-        bunches = [f for f in standing if _dist(me, f) == 10
-                   and not any(_up(a) and _dist(a, f) <= FBCLEAR - 1 for a in party)
-                   and sum(1 for g in standing if _dist(g, f) <= 1) >= 3]
-        if not bunches:
-            return None
-        taken = {c for f in figs if (_up(f) or f["n"] <= self.party_n) and f is not me for c in cells(f)}
-        taken |= walls(p.g.mem) | getattr(self, "clouds", set())
-        best = None
-        for k, dx, dy in DIRS:
-            q = (me["x"] + dx, me["y"] + dy)
-            if q in taken or not (0 <= q[0] < 50 and 0 <= q[1] < 25):
-                continue
-            qf = {"x": q[0], "y": q[1]}
-            if any(_dist(qf, f) <= 3 for f in standing):
-                continue
-            d = min(_dist(qf, b) for b in bunches)
-            if d <= 9 and (best is None or d < best[0]):
-                best = (d, k, q)
-        if best is None:
-            return None
-        self.moved.add(member)
-        self.move = {"member": member, "stepback": best[2], "key": best[1], "tries": 0}
-        self.log("TACTICS %s steps up to %d,%d into Fireball range (a bunch %d off)" % (member, best[2][0], best[2][1],
-                                                                                   best[0]))
-        return "m", "tactics: %s MOVEs up into Fireball range" % member
-
-    def _step_back(self, member, spell, p):
-        """Player 43 (Plan 5): a caster next to a standing foe steps back one square (no standing foe next to the new
-        square; no wall, cloud or figure on it), then casts from there (the menu comes back after MOVE's Enter)."""
-        figs, party, foes = self._sides(p)
-        me = next((f for f in party if f["name"] == member), None)
-        if me is None:
-            return None
-        standing = [f for f in foes if not helpless(f)]
-        if not any(_dist(me, f) <= 1 for f in standing):
-            return None
-        self.stepped = getattr(self, "stepped", set()) | {member}
-        taken = {c for f in figs if (_up(f) or f["n"] <= self.party_n) and f is not me for c in cells(f)}
-        taken |= walls(p.g.mem) | getattr(self, "clouds", set())
-        best = None
-        for k, dx, dy in DIRS:
-            q = (me["x"] + dx, me["y"] + dy)
-            if q in taken or not (0 <= q[0] < 50 and 0 <= q[1] < 25):
-                continue
-            if any(_dist({"x": q[0], "y": q[1]}, f) <= 1 for f in standing):
-                continue
-            d = min(_dist({"x": q[0], "y": q[1]}, f) for f in standing)
-            if best is None or d > best[0]:
-                best = (d, k, q)
-        if best is None:
-            self.log("TACTICS %s can't step back before %s (no free square out of reach)" % (member, spell))
-            return None
-        self.move = {"member": member, "stepback": best[2], "key": best[1], "tries": 0}
-        self.log("TACTICS %s steps back to %d,%d before %s" % (member, best[2][0], best[2][1], spell))
-        return "m", "tactics: %s MOVEs back before %s" % (member, spell)
 
     def _move_step(self, st, p):
         """Player 35: one MOVE key toward the goal figure. In the original's MOVE/ATTACK a step into an enemy attacks
@@ -1844,8 +1650,7 @@ class Tactics:
             if far:
                 # Player 35 (Plan 1s, Gold Box Guide 2): a bow shoots the leaders and magic-users first, never a
                 # helpless one out of reach (the fighters take those with a blow), then the weakest
-                if not PLAN4:
-                    cand = [c for c in cand if not helpless(c[1]) or ent[c[0]][1] <= 3]
+                cand = [c for c in cand if not helpless(c[1]) or ent[c[0]][1] <= 3]
                 cand.sort(key=lambda c: (not _focus(c[1]), not _is_mage(c[1]), not _is_leader(c[1]), c[1]["hp"]))
             else:
                 # (Player 48, the guards' rules: every member, fighters too, the helpless beside him first; Plan 5's
@@ -2283,8 +2088,14 @@ class Tactics:
                 "party_n": self.party_n, "walls": ws, "clouds": sorted(self.clouds),
                 "spells": {str(k): v for k, v in spells.items()}}
         json.dump(snap, open(base + ".json", "w"))
+        try:
+            # Player 85: the doctrine's orders for every member (`go` or `rules` takes a member's)
+            dst = self._doc_state(member, p, figs, party, foes)
+            dline = doctrine.render(doctrine.plan_round(dict(snap, figs=figs), dst)) + "\n"
+        except Exception as e:
+            dline = "doctrine unreadable: %s\n" % e
         open(base + ".txt", "w").write(field.render(figs, self.party_n, ws, self.clouds, title, spells) + "\n" +
-                                       field.ORDER_HELP + "\n")
+                                       dline + field.ORDER_HELP + "\n")
         self.log("KEYTURN fight %d round %d at %s's menu: the field read %s.txt; waiting for %s.orders" % (
             self.fight_no, self.round, member, base, base))
         p.note("keyturn", "fight %d round %d: %s.txt" % (self.fight_no, self.round, base))
@@ -2319,7 +2130,7 @@ class Tactics:
             "%d,%d" % c for c in o["cells"])) for m, o in orders.items()) or "none (the rules)"))
         return orders
 
-    def _route(self, p, me, goals):
+    def _route(self, p, me, goals, nearest=False):
         """Player 46 (p46k3: ELWEN's and CEDRIC's ordered walks went the wrong way round the wall): the shortest walk
         (8 directions; no wall, no other figure's cell, no cloud) from the member's cell to any of the goal cells;
         [] if none (or already there)."""
@@ -2327,7 +2138,10 @@ class Tactics:
         block = walls(p.g.mem) | {c for f in figs if f["name"] != me["name"] and (_up(f) or f["n"] <= self.party_n)
                                   for c in cells(f)} | self.clouds
         start = (me["x"], me["y"])
-        goals = set(goals) - block
+        want = set(goals)
+        # Player 85 (p84s1: a fallen troll inside a cloud): a goal is never blocked by a cloud on it (the doctrine
+        # sends a holder beside a clouded troll, not into the cloud; an ordered cell is the order)
+        goals = want - (block - self.clouds)
         prev, q = {start: None}, [start]
         for c in q:
             if c in goals:
@@ -2338,9 +2152,19 @@ class Tactics:
                 return path[::-1]
             for _k, dx, dy in DIRS:
                 n = (c[0] + dx, c[1] + dy)
-                if 0 <= n[0] < 50 and 0 <= n[1] < 25 and n not in prev and n not in block:
+                if 0 <= n[0] < 50 and 0 <= n[1] < 25 and n not in prev and (n not in block or n in goals):
                     prev[n] = c
                     q.append(n)
+        if nearest and want:
+            # the reachable cell nearest the goal (then the shorter walk)
+            far = lambda c: min(max(abs(c[0] - g[0]), abs(c[1] - g[1])) for g in want)
+            c = min(prev, key=lambda c: (far(c), len(q)))
+            if far(c) < far(start):
+                path = []
+                while c:
+                    path.append(c)
+                    c = prev[c]
+                return path[::-1]
         return []
 
     def _do_order(self, member, o, items, p, figs, party, foes):
@@ -2353,13 +2177,22 @@ class Tactics:
             self.guard = member
             return "d", "tactics: %s guards (ordered): DONE" % member
         me = next((f for f in party if f["name"] == member), None)
-        if do == "move" and "MOVE" in items:
+        if do in ("move", "hold") and "MOVE" in items:
+            # Player 85: `hold` (the doctrine's walk onto a fallen troll's square: holding it once there); a goal
+            # that can't be reached (a figure on it, a cloud) is walked to its nearest reachable cell, by the route,
+            # never by greedy steps (p84s1: ALWYN to 32,14 for 25,12)
             q = cs[0]
+            route = self._route(p, me, cs, nearest=True) if me else []
+            if me is not None and len(route) <= 1 and (me["x"], me["y"]) not in cs:
+                p.note("tactics", "%s: no walk toward %d,%d: the rules" % (member, q[0], q[1]))
+                return None
             self.moved.add(member)
+            end = route[-1] if route else q
             self.move = {"member": member, "goal": 0, "tries": 0, "blocked": set(), "last": None,
-                         "square": q, "cells": [q], "flee": True, "order": True,
-                         "route": self._route(p, me, [q]) if me else []}
-            return "m", "tactics: %s MOVEs to %d,%d (ordered)" % (member, q[0], q[1])
+                         "square": end, "cells": [end], "flee": True, "order": do == "move",
+                         "route": route}
+            return "m", "tactics: %s MOVEs to %d,%d (%s)" % (member, end[0], end[1],
+                                                           "to hold a fallen troll" if do == "hold" else "ordered")
         if do == "attack" and "MOVE" in items:
             t = next((f for f in foes if cs[0] in cells(f)), None)
             if t is not None:

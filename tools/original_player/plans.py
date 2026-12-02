@@ -98,6 +98,9 @@
                                  turns it off); with no `tripend` the run stops as a reload
   allup [off]                    (Player 70) the walks that follow stop as a reload rather than step onto their target's
                                  event square with a member at 0 HP (the downed get no share of a pile's experience)
+  precheck [waive=NAME:WORD,..]  (Player 85) the pre-fight check at a hard fight's door: stop unless every member is
+                                 armed with his best weapon readied, his spells are the plan's picks, SEARCH is off
+                                 outside a marked area and nobody's load leaves him under 9 movement
   marker M<n>                    (Player 70) the stop's marker: player.py refuses the plan unless marker M<n-1> passed
                                  (marker.py --record) in the save it starts from or one it came from
   approved <who> <time> [why]    (Player 70) the gate's override (the Lead's or Jeremy's approval, logged)
@@ -1880,6 +1883,98 @@ class Checkpoint:
         return False, None, ""
 
 
+# Player 85 (Jeremy through the Lead, 2026-12-01 20:31; docs/strategy/doctrine.md rule 2): `precheck [waive=NAME:WORD,..]`
+# at a hard fight's door: the run refuses to go on (a stop, its reasons logged) when a member has no weapon readied, a
+# better weapon he can use lies unreadied (p82N1-p84: ALWYN's Hammer +3), his memorized spells aren't the plan's
+# `picks` (or a slot is empty), SEARCH is on outside an area the treasure chart marks, or his load leaves him under 9
+# movement. The NPCs (OP_LEAVERS) are noted, never refused. `waive=` passes a member's named line (logged).
+WEAPON_KINDS = ("SWORD", "MACE", "FLAIL", "AXE", "HAMMER", "SPEAR", "DAGGER", "STAFF", "SCIMITAR", "MORNING STAR",
+                "HALBERD", "TRIDENT", "CLUB", "PICK", "LANCE", "GLAIVE", "BARDICHE")
+CLERIC_WEAPONS = ("MACE", "HAMMER", "FLAIL", "STAFF", "CLUB")
+MU_WEAPONS = ("DAGGER", "STAFF")
+
+
+class Precheck:
+    def __init__(self, rest):
+        self.waive = set()
+        for w in rest.split():
+            if w.startswith("waive="):
+                self.waive |= {x.strip().upper() for x in w[6:].split(",") if x.strip()}
+        self.done = False
+
+    def __repr__(self):
+        return "precheck"
+
+    def lines(self, p):
+        out = []
+        M = members(p.g.mem)
+        for m in M:
+            r, name = m["rec"], m["name"]
+            if m["status"] != 0:
+                continue
+            fi, cl, mu, th = max(r[0x98], r[0x99], r[0x9A]), r[0x96], r[0x9B], r[0x9C]
+            io, iseg = struct.unpack_from("<HH", r, loot.ITEMS_AT)
+            its = [(loot.item(it), bool(it[52])) for _a, it in loot.chain(p.g.mem, iseg, io)]
+            def usable(n):
+                if fi or th:
+                    return True
+                if cl:
+                    return any(w in n for w in CLERIC_WEAPONS)
+                return any(w in n for w in MU_WEAPONS)
+            weap = [(i, rd) for i, rd in its if any(w in i["name"].upper() for w in WEAPON_KINDS)
+                    and "ARROW" not in i["name"].upper()]
+            bows = [(i, rd) for i, rd in its if ("BOW" in i["name"].upper() and "ARROW" not in i["name"].upper())
+                    or "SLING" in i["name"].upper() or "DART" in i["name"].upper()]
+            ready = [i for i, rd in weap + bows if rd]
+            if not ready:
+                out.append((name, "UNARMED", "%s has no weapon readied" % name))
+            best = max([i["plus"] for i, rd in weap if rd] or [-9])
+            for i, rd in weap:
+                if not rd and usable(i["name"].upper()) and i["plus"] > best:
+                    out.append((name, i["name"].upper(), "%s's %s (+%d) unreadied, readied +%d" % (
+                        name, i["name"], i["plus"], max(best, 0))))
+            left = picks(m, M)
+            if left:
+                out.append((name, "PICKS", "%s's spells not the plan's picks (to memorize: %s)" % (name, ", ".join(left))))
+            # slowed by load, not by body armour (Jeremy 2026-11-29 21:14, grade.py's waiver): the movement the
+            # readied armour alone gives (ledger.movement with no load over the allowance) against the record's
+            import ledger
+            # (p85b1: readied gear is load too: only what isn't readied counts: the unreadied items and the coins)
+            mv = r[0x11C]
+            lst = [dict(i, ready=rd) for i, rd in its]
+            over = struct.unpack_from("<H", r, 0x102)[0] - ledger.allowance(r[0x10], r[0x16])
+            spare_w = sum(i["weight"] for i, rd in its if not rd) + sum(struct.unpack_from("<5H", r, 0x88))
+            arm = ledger.movement(r[0x72], lst, over - spare_w)
+            if mv and mv < 9 and mv < arm:
+                out.append((name, "LOAD", "%s's movement %d, %d without his spares and coins (%d weight)" % (
+                    name, mv, arm, spare_w)))
+        try:
+            import marker as MK
+            a = "%s:%d" % p.area()
+            if p.g.searching() == 1 and a not in set(MK.search_areas()):
+                out.append(("PARTY", "SEARCH", "SEARCH on in %s (not a marked area)" % a))
+        except Exception as e:
+            out.append(("PARTY", "SEARCH", "SEARCH unreadable: %s" % e))
+        return out
+
+    def next(self, p):
+        if self.done:
+            return True, None, ""
+        self.done = True
+        bad, notes = [], []
+        for name, word, line in self.lines(p):
+            if name.upper() in LEAVERS or ("%s:%s" % (name.upper(), word)) in self.waive or name.upper() in self.waive:
+                notes.append(line)
+            else:
+                bad.append(line)
+        for ln in notes:
+            p.note("precheck", "noted (NPC or waived): %s" % ln)
+        if bad:
+            raise_stop(p, "precheck refused: " + "; ".join(bad))
+        p.note("precheck", "passed (%d noted)" % len(notes))
+        return True, None, ""
+
+
 def raise_stop(p, why):
     # player.py runs as __main__: its Stop is __main__.Stop, not player.Stop (Player 2: a plan's stop escaped as
     # a traceback with no summary).
@@ -3375,6 +3470,8 @@ def load(path):
             pl.goals.append(XpGoal(rest))
         elif cmd == "homeif":
             pl.goals.append(HomeIf(rest))
+        elif cmd == "precheck":     # Player 85: the pre-fight check (Precheck)
+            pl.goals.append(Precheck(rest))
         elif cmd == "checkpoint":
             pl.goals.append(Checkpoint(rest.strip()))
             # Player 17: the shop visits planned before it, for a run resumed after it (player.py --after)
