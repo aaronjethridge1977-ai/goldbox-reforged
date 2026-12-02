@@ -69,6 +69,8 @@ static var _engine_banks: Array = []
 static var _ops: Dictionary = OPS
 static var _calls := {}            # the game's CALL key -> the engine's (Pool's) key for the same routine
 static var _divide_remainder := -1 # the cell where the game's DIVIDE leaves its remainder (engine address), -1 none
+## The one-choice menu text the game shows as its own PRESS <ENTER>/<RETURN> prompt (Pool's GAME.OVR 0x1E5A).
+static var _press_text := "PRESS <RETURN> OR BUTTON TO CONTINUE"
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -88,6 +90,8 @@ static func _load_game() -> void:
 			_banks.append([g, g + n, e])
 	if _banks.is_empty():
 		_engine_banks.clear()
+	if data.has("press_text"):
+		_press_text = String(data.press_text)
 	if data.has("divide_remainder"):
 		_divide_remainder = String(data.divide_remainder).hex_to_int()
 	for k in data.get("calls", {}):
@@ -118,6 +122,13 @@ static func to_engine(addr: int) -> int:
 static func divide_remainder() -> int:
 	_load_game()
 	return to_engine(_divide_remainder) if _divide_remainder >= 0 else -1
+
+
+## The script's wording of a one-choice menu that the game replaces with its own prompt (Pool: "PRESS <RETURN> OR
+## BUTTON TO CONTINUE"; Curse: "PRESS BUTTON OR RETURN TO CONTINUE.", Talonius' Curse eclvm.pas EclHMenu, read only).
+static func press_text() -> String:
+	_load_game()
+	return _press_text
 
 
 ## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).

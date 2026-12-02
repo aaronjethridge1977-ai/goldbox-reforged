@@ -1,5 +1,5 @@
 {
-	"_about": "Pool of Radiance's script memory (main chat 181; scripts/formats/ecl_script.gd): the engine's own layout, so nothing moves. banks: the game's address, the engine's, the size (hex). ops: opcode arities that differ from the engine's table (none). calls: CALL keys that differ from the engine's (none).",
+	"_about": "Pool of Radiance's script memory (main chat 181; scripts/formats/ecl_script.gd): the engine's own layout, so nothing moves. banks: the game's address, the engine's, the size (hex). ops: opcode arities that differ from the engine's table (none). calls: CALL keys that differ from the engine's (none). press_text: the one-choice menu wording shown as the game's own prompt (GAME.OVR 0x1E5A).",
 	"banks": [
 		{
 			"game": "0x4900",
@@ -27,5 +27,6 @@
 		}
 	],
 	"ops": {},
-	"calls": {}
+	"calls": {},
+	"press_text": "PRESS <RETURN> OR BUTTON TO CONTINUE"
 }
