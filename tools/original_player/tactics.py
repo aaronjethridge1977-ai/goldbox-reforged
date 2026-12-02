@@ -1398,7 +1398,14 @@ class Tactics:
                 self.use = None
                 self.log("TACTICS %s: %s %s" % (member, word, "readied again" if r is not None else "gone"))
                 return "e", "tactics: %s ready again: EXIT" % word
-            return press(r, "r", "READY")
+            # Player 86 (p86a1 1415-1429 s: ALWYN's Shield +1, unreadied for his potion, wouldn't ready again: 20 READYs
+            # on an unchanged page stopped the run while the envoys' wave was being won): two refused READYs, give up
+            if u.get("rpress", 0) >= 2:
+                return give_up("READY of %s refused twice (hands full?)" % word)
+            k = press(r, "r", "READY")
+            if k[0] == "r":
+                u["rpress"] = u.get("rpress", 0) + 1
+            return k
         it = u["item"]
         r = row(word, "YES")
         if r is None:
