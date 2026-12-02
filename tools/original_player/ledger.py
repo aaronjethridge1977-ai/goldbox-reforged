@@ -16,6 +16,8 @@ import os
 import struct
 import sys
 
+import orig     # Player 92: the record's offsets per game (orig.G["rec"]; OP_GAME=curse reads Curse's saves)
+
 CONSUMABLE = ("POTION", "SCROLL", "WAND", "JAVELIN", "NECKLACE", "DUST", "OIL", "PHILTER", "ELIXIR")
 
 
@@ -23,17 +25,21 @@ _NAMES = None
 
 
 def spell_name(i):
-    """A spell id's name from START.EXE's table (56 names, 41 bytes each, id = index + 1; tactics.spell_range)."""
+    """A spell id's name from START.EXE's table (56 names, 41 bytes each, id = index + 1; tactics.spell_range;
+    Player 92: Curse's 100 from its unpacked START image, orig.IMG)."""
     global _NAMES
     if _NAMES is None:
         _NAMES = {}
         try:
             lab = os.environ.get("OP_LAB", "/home/aaron/gbr/player_lab")
             sys.path.insert(0, lab)
-            import unexepack
-            img = unexepack.unpack(open(os.path.join(lab, "game", "START.EXE"), "rb").read())
+            if orig.GAME_NAME == "pool":
+                import unexepack
+                img = unexepack.unpack(open(os.path.join(lab, "game", "START.EXE"), "rb").read())
+            else:
+                img = open(orig.IMG, "rb").read()
             b = img.find(b"\x05Bless")
-            for k in range(56):
+            for k in range(orig.G["fight"]["nspells"]):
                 o = b + 41 * k
                 _NAMES[k + 1] = img[o + 1:o + 1 + img[o]].decode("latin1").upper()
         except Exception:
@@ -70,7 +76,7 @@ def _slot(t):
     global _SLOTS
     if _SLOTS is None:
         _SLOTS = {}
-        for g in (os.environ.get("OP_GAME", ""), os.path.expanduser("~/gbr/player_lab/game")):
+        for g in (orig.GAME, os.path.expanduser("~/gbr/player_lab/game")):     # Player 92: the game's own ITEMS
             f = os.path.join(g, "ITEMS")
             if g and os.path.exists(f):
                 d = open(f, "rb").read()
@@ -130,14 +136,15 @@ def items(path):
 
 def members(save_dir):
     out = []
+    R = orig.G["rec"]       # Player 92: Pool's offsets were literals here (a Curse checkpoint's LEDGER.txt was garbage)
     for f in sorted(glob.glob(os.path.join(save_dir, "CHRDAT*.SAV"))):
         r = open(f, "rb").read()
         name = r[1:1 + r[0]].decode("latin1")
-        coins = [struct.unpack_from("<H", r, 0x88 + i * 2)[0] for i in range(7)]
-        load = struct.unpack_from("<H", r, 0x102)[0]
-        its = items(f[:-4] + ".ITM")
-        out.append({"name": name, "coins": coins, "load": load, "allow": allowance(r[0x10], r[0x16]),
-                    "hp": r[0x11B] if len(r) > 0x11B else None, "items": its, "base": r[0x72]})
+        coins = [struct.unpack_from("<H", r, R["coins"] + i * 2)[0] for i in range(7)]
+        load = struct.unpack_from("<H", r, R["load"])[0]
+        its = items(f[:-4] + R["itm"])
+        out.append({"name": name, "coins": coins, "load": load, "allow": allowance(r[R["str"]], r[R["strx"]]),
+                    "hp": r[R["hp"]] if len(r) > R["hp"] else None, "items": its, "base": r[R["mvbase"]]})
     return out
 
 
