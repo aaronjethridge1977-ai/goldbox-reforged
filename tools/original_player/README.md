@@ -1368,7 +1368,11 @@ went to the envoys (p86a1 wave 3: casters weigh double).
 | p86a1 (04:17) | horde won in round 8, nobody down; ballista wave won (16 rounds; FAELAR to 0, cured to 1; **two boars fought on and were killed by blows: no crash**); envoys' wave: both boars slept and killed in round 1, both envoys held, troll a killed; **stopped by the tool** (ALWYN's shield re-ready looped, 1429.5 s) with troll b at 4 HP: not a loss |
 | p86a2 (04:40) | horde won in round 8, but **TOMAS under our own cloud** (the fallback aim) went to 0 and stayed out; ballista volley: TOMAS and FAELAR dying: **a loss** (stopped, P6) |
 | p86a3 (04:51) | **won all three waves**: horde in 3 rounds (NESSA's Fireball on 24,10 dropped 31, troll a by fire: no return timer); CONTINUE: GARRET's potion and five cures (252/274); ballista wave: FAELAR's Fireball on the boars and the kobolds, NESSA's cloud, the boar fighting on killed; envoys: TOMAS's and ALWYN's holds, the last boar killed while fighting on, both envoys killed; NESSA down (the envoys' spells). Checkpoint `k84throne` (869.1 s) -> `p2start/p86a3_k84throne`. The walk out's first band won, then the down rule stopped the run (no `tripend` leg) |
-| p86b1 (05:08) | `p86_02_home.plan` (`tripend k84throne` after the throne room) from `p86a3_k84throne`, goal `k84inn2`: see the board's Player line |
+| p86b1 (05:08) | `p86_02_home.plan` (`tripend k84throne` after the throne room) from `p86a3_k84throne`: the walk out's band at 8:27 6,16 won (GARRET 3/67, DURGIN 7/39, NESSA still down), the down rule's leg home, the plan's cures and the inn: **`k84inn2` reached** (553.9 s): all six alive at full HP, ALWYN's Hammer +3 still readied -> `p2start/p86b1_k84inn2` |
+
+Open: the take rule gave the throne room's second Two-Handed Sword +2 (4,000 gp) to PRINCESS FATIMA just before the
+script took her out of the party (p86a3 865.1 s, 892.3 s): loot goes to party members only when an NPC is leaving. ALWYN
+stays in `OP_NOQUICK` (Combat Chat 85: QUICK throws his Hammer +3; the Lead 05:15).
 
 Learnt (Inbox lines in poolrad.md): a member cured while unconscious stays out until the next wave (p86a1 FAELAR,
 p86a2 TOMAS); no cure reaches a member inside a Stinking Cloud (p86a2 ALWYN: no TARGET, the cast spent); a caster hit
