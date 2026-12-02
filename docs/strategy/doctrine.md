@@ -65,6 +65,11 @@ to be redrafted from sources (cluebook, veteran write-ups) for Jeremy to correct
   interrupts a cast. *Jeremy* (Bane's Mace, 2026-11-27) + *book*
 - **E5 Big single brutes** (ogres, giants, boars, ettins): Sleep where their level allows (ogres sometimes), else gang up
   three; Fireball a pack of them. *Jeremy* (2026-12-01 20:11: the boars) + *seen* (Combat Chat 34)
+  **A boar fighting on** (downed at 0 HP, back up at 1-6 HP for 1d4+1 rounds, effect 95) is killed before its timer
+  ends: everyone in reach strikes it, a fighter with only weak foes beside him walks to it, a magic-user's Magic Missile
+  if none reaches; when the timer ends with it standing, Pool's original frees the effect twice and stops with "Runtime
+  error 204" (original-bugs.md #23). *code* (GAME.OVR 0x2AEEA+0x135, FxEngine's RemoveEffect; Player 86) + *seen*
+  (p85c1, p85d1, p85e1)
 - **E6 Breathers and area casters:** spread the party out of one blast. *book* (Cluebook)
 - **E7 Poison and petrifiers** (scorpions, basilisk): disable before contact (Stinking Cloud); never trade blows. *Jeremy*
 - **E8 Ranged and siege** (archers, the ballista): their volley comes before contact; cure the party up before it, spread
