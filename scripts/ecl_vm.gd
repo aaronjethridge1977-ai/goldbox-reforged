@@ -1513,7 +1513,13 @@ func _exec(ins: Dictionary) -> void:
 			# Pool's only CLOCK (7:17 0x9D37, the nomads' escorted walks) always follows a GOSUB,
 			# and there the slot read holds 0: no time passes (DOSBox: 13 + 5 steps, the clock
 			# cells unchanged; differential check 94). Other cases keep the operand (not seen).
-			if prev_op != "GOSUB":
+			if a.size() >= 2:
+				# Curse's CLOCK (two operands, content/curse/ecl.json): the amount, then the clock's counter it
+				# counts (1 minutes ... 4 days; Talonius' Curse eclvm.pas EclClock and AdvanceTime, read only).
+				var unit := _value(a[1])
+				if unit >= 0 and unit <= 6:
+					minutes_passed += GameClock.advance(self, unit, _value(a[0]))
+			elif prev_op != "GOSUB":
 				minutes_passed += GameClock.add_minutes(self, _value(a[0]))
 		"GOSUB":
 			stack.append(pc)
