@@ -48,6 +48,10 @@ const NAMES_AT := 0x3209
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
 		view: int = 1, ahead: int = 0, square: int = 0) -> bool:
+	# Main chat 181: this writes Pool's layout; a game whose records ours moves (Curse: RecordMap) can't read it, so
+	# nothing is written there until that game's own layout is built (the save fails; the quick save still works).
+	if RecordMap.active():
+		return false
 	letter = letter.to_upper()
 	var s := PackedByteArray()
 	s.resize(SIZE)

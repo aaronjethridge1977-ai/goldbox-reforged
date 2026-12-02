@@ -282,6 +282,9 @@ func _ready() -> void:
 	GameCopy.start(_game_path)
 	_types = ItemTypes.load_file(_game_path)
 	GameScreen.load_art(_game_path)
+	# The game speed the program starts with (content/<game>/game.json "start_speed"; Curse's 4, Pool's 1 as CampScreen
+	# has it: Talonius' Curse gameinit.pas InitializeGame, read only; main chat 170 saw GAME SPEED = 4).
+	CampScreen.speed = int(GameData.game().get("start_speed", CampScreen.speed))
 	CharacterSheet.types = _types
 	CharacterSheet.spells = SpellTable.shared(_game_path)
 	CharacterSheet.game_path = _game_path
