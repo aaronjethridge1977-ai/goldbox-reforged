@@ -1,0 +1,6 @@
+# Player 95, attached in Hap (ECL5.49) at the gate 3,0 S, 04:41 (night: the drow are fought by day): to the inn (3,3,
+# event 10, door from 2,3): Akabar Bel Akash joins (YES: Jeremy's NPC rule, a bonus), "DO YOU STAY?" YES.
+area 5:50
+answer LET HIM JOIN|YES
+answer DO YOU STAY|YES
+walk 3,3

@@ -1,0 +1,5 @@
+# Player 95, attached in Hap: back to the inn (3,3)
+area 5:50
+answer DO YOU STAY|YES
+search off
+walk 3,3

@@ -1,0 +1,16 @@
+# Player 95, from p95j3_barn_ready2 (Hap's inn 3,3, 12:23, day: five dark elf patrols beaten (4C47 = 5: no more), everyone
+# full, every slot memorized; Akabar Bel Akash along): to the barn's door (3,12, checkpoint), then S into 3,13: the
+# efreeti and 2 drow mages, 2 drow clerics (ECL5.49 8779: 2 + 2 x (4 - 4C47) of each). Fights by tactics.
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+norest
+answer A DARK ELF PATROL ARRIVES|COMBAT
+answer DO YOU STAY|YES
+search off
+walk 3,12
+checkpoint j1_door
+step S
+checkpoint j2_after

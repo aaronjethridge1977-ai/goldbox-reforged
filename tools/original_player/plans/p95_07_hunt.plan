@@ -1,0 +1,16 @@
+# Player 95, attached in Hap's inn (3,3) by day: one dark elf patrol (a street step draws one 30% of the time with
+# SEARCH on: ECL5.49 850B) fought by tactics (COMBAT), then back to the inn (a safe rest: its squares skip the rest
+# check) for the heal by hand. Piles left: the patrols carry only drow gear, which fades out of the drow's lands. The Cluebook: beat four before the barn (the efreeti's helpers: 2 + 2 x (4 - beaten)).
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+lightloot keepcoins
+norest
+answer A DARK ELF PATROL ARRIVES|COMBAT
+answer DO YOU STAY|YES
+search on
+wander 2,4 2,10 1 nosleep
+search off
+walk 3,3
