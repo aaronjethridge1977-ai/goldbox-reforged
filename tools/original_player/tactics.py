@@ -1787,6 +1787,9 @@ class Tactics:
         items = []
         for r in range(3, 23):
             t = rows[r].strip("? ").strip()
+            # Player 91: Curse lists a spell memorized more than once on one line with its count ("CURE LIGHT WOUNDS
+            # (3)", p91b3: ALWYN's CAST list), Pool one line each
+            t = re.sub(r" \(\d+\)$", "", t)
             if t and not t.endswith(" LEVEL"):
                 items.append((r, t))
         names = [t for _, t in items]

@@ -63,7 +63,8 @@ GAMES = {
                   # same gaps as Pool's. Pool's aimed entry 0xBEFD has no Curse match: None (the panel decides).
                   # 100 spells in START.EXE's table (Bless first, 41 bytes a name; the ranges after them)
                   fight=dict(figs=0x6D4F, cells=0x66C1, arena=0x6EAC, tcount=0x6EB0, tlist=0x6EB1, aimed=None,
-                             ground=0x26A4, loot=0x6FA6, nspells=100, clouds=(28, 30))),
+                             ground=0x26A4, loot=0x6FA6, nspells=100, clouds=(28, 30)),
+                  list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:

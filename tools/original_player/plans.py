@@ -1572,16 +1572,19 @@ class BandsStep:
 
 
 class LightLoot:
-    """Player 43: `lightloot on|off` (loot.LIGHT: Plan 5's weightless take before Tyranthraxus)."""
-    def __init__(self, on):
-        self.on = on
+    """Player 43: `lightloot on|off` (loot.LIGHT: Plan 5's weightless take before Tyranthraxus). Player 91:
+    `lightloot keepcoins`: the light take without POOLing the coins into the pile (Tilverton's chase: the money is
+    the party's for later halls)."""
+    def __init__(self, on, keep=False):
+        self.on, self.keep = on, keep
 
     def __repr__(self):
-        return "lightloot %s" % ("on" if self.on else "off")
+        return "lightloot %s" % (("keepcoins" if self.keep else "on") if self.on else "off")
 
     def next(self, p):
         loot.LIGHT["on"] = self.on
-        p.note("take", "light loot %s" % ("on" if self.on else "off"))
+        loot.LIGHT["keepcoins"] = self.keep
+        p.note("take", "light loot %s" % repr(self).split()[1])
         return True, None, ""
 
 
@@ -2293,7 +2296,7 @@ class Plan:
         if kind == "treasure":
             if self.defaults.get("treasure") == "stop":     # Player 4: lab probes (`default treasure stop`)
                 raise_stop(p, "treasure: stop asked by the plan")
-            if loot.LIGHT["on"] and "POOL" in scr["bottom"].split():
+            if loot.LIGHT["on"] and not loot.LIGHT.get("keepcoins") and "POOL" in scr["bottom"].split():
                 # Player 43 (Plan 5's (b); p43f2: the flight failed at movement 3 with ~6,900 gp and ~8,500 pp
                 # carried): every member's coins POOLed into the guards' pile and left there (the money has no use
                 # after the finale: not carried into Curse), so the party walks at full movement
@@ -2302,7 +2305,8 @@ class Plan:
                 lp = getattr(p, "light_pooled", set())
                 p.light_pooled = lp
                 left = [j for j in range(len(P)) if j not in lp and sum(
-                    struct.unpack_from("<7H", p.g.mem.far(P[j][0][0], P[j][0][1], 0x120), 0x88))]
+                    struct.unpack_from("<7H", p.g.mem.far(P[j][0][0], P[j][0][1], orig.G["rec"]["size"]),
+                                       orig.G["rec"]["coins"]))]
                 if left:
                     j = left[0]
                     if sel != j:
@@ -2310,7 +2314,7 @@ class Plan:
                     lp.add(j)
                     p.note("take", "%s's coins POOLed into the pile (left there: Plan 5's (b))" % P[j][1])
                     return "p", "treasure: POOL (%s)" % P[j][1]
-            if not p.shared and "SHARE" in scr["bottom"].split() and not loot.LIGHT["on"] \
+            if not p.shared and "SHARE" in scr["bottom"].split() and (not loot.LIGHT["on"] or loot.LIGHT.get("keepcoins")) \
                     and not loot.NOSHARE["on"]:
                 p.shared = True
                 return "s", "treasure: SHARE the coins"
@@ -2524,7 +2528,8 @@ class Plan:
         # 37-item pile's second page shows its last 19). The window is found from the rows' names (the tracked start
         # first: piles repeat their names), not assumed.
         bw = scr["bottom"].split()
-        rows = [re.sub(r"^\d+ ", "", st["rows"][4 + j].strip("?\\ *")) for j in range(19)]
+        r0 = orig.G.get("list_row0", 4)      # Player 91: the ITEMS list's first row (Pool 4, Curse 1: p91b3's pile)
+        rows = [re.sub(r"^\d+ ", "", st["rows"][r0 + j].strip("?\\ *")) for j in range(19)]
         k = len([r for r in rows if r])
         starts = [s0 for s0 in range(0, max(1, n - k + 1)) if self._loot_rows_match(rows[:k], L[s0:s0 + k])]
         s0 = t.get("start", 0)
@@ -2542,14 +2547,14 @@ class Plan:
                 t["start"], t["dir"] = max(0, s0 - 19), "p"
                 return "p", "take: PREV page for %s (item %d)" % (it["name"], i + 1)
             raise_stop(p, "take: item %d not in rows %d-%d and no way there (%s)" % (i + 1, s0 + 1, s0 + k, scr["bottom"]))
-        lit = [r for r in range(4, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
+        lit = [r for r in range(r0, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
         if len(lit) != 1:
             raise_stop(p, "take: no single lit item on the ITEMS list (rows %s)" % lit)
-        hl = lit[0] - 4 + s0
+        hl = lit[0] - r0 + s0
         if hl == i:
             t["pending"] = (n, sig, j)
             return "t", "take: %s (%d gp, weight %d) for member %d" % (it["name"], it["price"], it["weight"], j + 1)
-        return ("end" if i > hl else "home"), "take: light to %s (row %d)" % (it["name"], i + 4)
+        return ("end" if i > hl else "home"), "take: light to %s (row %d)" % (it["name"], i - s0 + r0)
 
     @staticmethod
     def _loot_rows_match(rows, items):
@@ -3476,7 +3481,7 @@ def load(path):
             a = rest.split()
             pl.goals.append(BashDoor(a[0].upper(), a[1].upper(), int(a[2]) if len(a) > 2 else 12))
         elif cmd == "lightloot":
-            pl.goals.append(LightLoot(rest.strip() == "on"))
+            pl.goals.append(LightLoot(rest.strip() in ("on", "keepcoins"), rest.strip() == "keepcoins"))
         elif cmd == "manualread":    # Player 48: the Manual of Bodily Health is read: deaths are reloads again
             pl.goals.append(ManualRead())
         elif cmd == "review":

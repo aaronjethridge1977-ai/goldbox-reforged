@@ -1316,6 +1316,56 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 91 (2026-12-02): the fight layer plays Curse; Tilverton T4-T7: both guard waves beaten
+
+Lab `p91/` (copied from `p90/`; `cload.sh` puts a p2start save in Curse's slot I without a run). Unattended (the Lead's
+11:20: port the fight layer first; no QUICK on hard fights; stop before the guild). Main's fight map wasn't waited for:
+read from Curse's GAME.OVR and Talonius' Curse rebuild (read only, nothing copied).
+
+### The fight layer per game (`orig.G` rec and fight; `tactics.py`, `loot.py`, `plans.py` read them)
+
+| what | Pool | Curse | how found |
+|---|---|---|---|
+| the figures' far pointers (n at + 4n) | DS:0x65B9 | DS:0x6D4F | GAME.OVR: `les di,[di+X]` 7 and `mov ax,[di+X]` 16 / 22, the same forms and counts |
+| their cells (x, y at + 4(n - 1)) | 0x5F2B | 0x66C1 | GDVars' order (arenaSlots .. combatCreatures), Pool's gap |
+| the combat map's far pointer (+7: 50 x 25) | 0x6716 | 0x6EAC | `les di,[X]` 87 / 116 |
+| the aim list's count, entries | 0x671A, 0x671B | 0x6EB0, 0x6EB1 | `mov al,[X]` 15 / 16 |
+| the aimed entry | 0xBEFD | none (-1: the panel's name and HP decide, as before) | no match in Curse's code |
+| the ground table (4 bytes an id) | 0x2744 | 0x26A4 | `shl di,2; mov al,[di+X]` 11 / 18 |
+| the loot's item list (63-byte items, as Pool's) | 0x6810 | 0x6FA6 | `les di,[X]` 14 / 14; TItem's fields at Pool's offsets |
+| the record's fight fields | Pool's | TCreature: effects +0xF2, class levels +0x109.., icon size +0xDE, highest level +0xE5, race +0x74, THAC0 / AC now +0x199 / +0x19A, attacks +0x11C, dice +0x11E/+0x120/+0x122 | counted, checked on ALWYN's bytes |
+| spells | 56 | 100 in START.EXE's table (the first 56 are Pool's, same ids and ranges) | the names at 41 bytes, the ranges after |
+| clouds on the map | 30, 66 | 28 (Cloudkill), 30 | C_Terr |
+
+Effect ids (Bless 1, Haste 39, Prayer 49, held 31/52/53) are Pool's. **Checked against a frame** (p91 by hand,
+`p91/fight/first_menu.png`, the coach fight's first menu): the 11 figures' cells match the picture cell by cell
+(GARRET lit at 30,13; the five guards at 25-27, 11-13), HP and AC match the panel (GARRET 79, AC 3); a second look:
+the run's checkpoint save after the fights carries the HP the log read (ALWYN 47, DURGIN 37, FAELAR 27, GARRET 72).
+Screens: Curse's CAST list shows a spell memorized more than once on one line with its count ("CURE LIGHT WOUNDS
+(3)"): read without the count (p91b3: the clerics' cures were refused till then); the ITEMS list starts on row 1
+(`list_row0`). `lightloot keepcoins`: the light take without POOLing the coins away (p91b4 left the party's coins in
+the pile: thrown away, Plan 5's finale rule). **Pool still behaves:** p91a1 and p91a2 (the hall plan from `e88done`),
+the same 26 keys; Pool's offsets are the old literals, moved into `orig.G`.
+
+### Tilverton T4-T7 (`plans/p91_01_coach.plan`, from `p2start/p90i4_t3b_trained`)
+
+Found by hand first (drv), then played by the plan. p91b1-b5 stopped on the tool (routes round event squares, the
+cures, the loot rows, the coins, the key limit: `OP_STUCK_KEYS=2000`): no reload as a tactic, nobody down in any.
+
+| run | result |
+|---|---|
+| p91b6 | the temple: the acolyte (3,7), the altar's menu (0,7: HEAL VIEW POOL APPRAISE EXIT, left); the tavern (6,10): a drink, the tip refused, the side door, the alley at 7,12: journal 17; **`t6_presage`** (5,5); the sage FILANI (6,5): the truth, 49 pp, journal 38; the post at 1,0 twice: the coach, the bonds' attack; **wave 1** (5 royal guards, F3, 21 HP, AC 3) by blows, cures from ALWYN and TOMAS; nothing worth taking (lightloot keepcoins; no coins); "DO YOU SURRENDER?" NO: **wave 2** at once (5 more), cures again; "REINFORCEMENTS ARE COMING. YOU MOVE AWAY.": **`t7_wave1`** at 2,0 W |
+
+Party A at `p2start/p91b6_t7_wave1`: ALWYN 47/49, DURGIN 37/42, FAELAR 27/36, GARRET 72/79, NESSA 35/35, TOMAS 41/41;
+XP +308 each (+140 a class for the multi-class); 49 pp (TOMAS); spells (the save's memorized lists, +0x1E): NESSA's
+and FAELAR's all left; the clerics' six Cure Light Wounds all spent (3 each, between and after the waves), the rest
+left (Bless, Protection from Evil, Hold Person x3, Spiritual Hammer x2, Prayer, Dispel Magic each). **Stopped for the Lead's review before the guild** (README
+"Player 90" plan, step 7; curse.md 2a part 2).
+
+**Open:** the ledger (`ledger.py`) still reads Pool's record (its LEDGER.txt beside a Curse checkpoint is garbage);
+story flags, bands and the speed byte for Curse; the tactics' CONTINUE rounds (6 rounds of nothing when the hurt are
+above the cure threshold: harmless here, slow). Next: the alley and the guild from `t7_wave1` after the Lead's review.
+
 ## Player 90 (2026-12-02): Curse: Tilverton's route plan; the tools' game setting (OP_GAME=curse)
 
 Lab `p90/` (copied from `p89/`). Unattended (the Lead's 09:59). The Lead's answer to Player 89 (10:02): (a), the route
