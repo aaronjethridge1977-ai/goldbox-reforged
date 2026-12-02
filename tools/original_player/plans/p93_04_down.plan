@@ -1,0 +1,14 @@
+# Player 93, the sewers' section 1 to section 2 from p93h_o4_fixed (the otyugh lair 2,14 W, FIX: everyone full, the
+# spent spells queued first): S onto 2,15 (event 15, the way down to section 2).
+marker S5
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+walk 2,15 avoid 1,4,11,18
+checkpoint d1_section2

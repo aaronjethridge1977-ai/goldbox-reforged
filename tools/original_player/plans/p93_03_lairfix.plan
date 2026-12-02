@@ -1,0 +1,9 @@
+# Player 93, the otyugh pack's lair (2,14 W: "WITH THE MONSTERS DEFEATED, THIS LOOKS LIKE A SAFE PLACE TO REST") from
+# p93b2_o2_pack: queue the spent spells (NESSA's Stinking Cloud; TOMAS's two cures and the Dispel Magic slot), REST;
+# then FIX by hand (ALWYN 19/49, DURGIN 18/42).
+marker S4
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; FIX in cleared lairs)
+area 2:3
+memorize NESSA STINKING CLOUD | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, DISPEL MAGIC
+keys camp e
+checkpoint o3_rested

@@ -262,6 +262,11 @@ def _is_large(f):
     return any(m in f["name"].upper() for m in LARGE)
 
 
+def _not_person(f):
+    """Player 93: no Hold Person target: a large figure or one of the doctrine's beasts (otyughs, crocodiles)."""
+    return _is_large(f) or any(m in f["name"].upper() for m in doctrine.BEASTS)
+
+
 UNDEAD = ("SKELETON", "ZOMBIE", "GHOUL", "GHAST", "WIGHT", "WRAITH", "SPECTRE", "MUMMY", "VAMPIRE", "SHADOW",
           "GHOST", "LICH", "UNDEAD")
 # Player 57: the weak undead the rule leaves to blows (the names as the fight list prints them, "SKELET...")
@@ -745,7 +750,7 @@ class Tactics:
             return [f["n"] for f in sorted(_hurt(party), key=lambda f: f["hp"] - f["max"])]
         mages = sorted([f for f in foes if _is_mage(f)], key=lambda f: f["hp"])
         # Player 41 (p41d5: four Hold Persons at Tyranthraxus, a 2x2 figure): a figure over one square is no person
-        persons = [f for f in foes if not _is_large(f) and f.get("fp", 1) == 1]
+        persons = [f for f in foes if not _not_person(f) and f.get("fp", 1) == 1]
         if spell in ("HOLD PERSON", "STINKING CLOUD", "SLEEP"):
             # Player 32 (p32a1: Sleep thrown at 4:10's skeletons): the undead take no Sleep, Hold or poison cloud
             foes = [f for f in foes if not _is_undead(f)]
@@ -1944,7 +1949,7 @@ class Tactics:
             ok = [t for t in sc["targets"] if t in sc["ok"] and t not in sc["picked"]]
             if spell == "HOLD PERSON" and not sc["picked"]:
                 # (p31b2: picks spent on ettins, which Hold Person never holds: the first pick must be a person)
-                persons = {f["n"] for f in foes if not _is_large(f)}
+                persons = {f["n"] for f in foes if not _not_person(f)}
                 ok = [t for t in ok if t in persons]
             if not ok and sc["picked"]:
                 # Player 35: picks taken and nobody else in reach: EXIT ends the aim with what is picked
@@ -2303,7 +2308,7 @@ class Tactics:
         left = [t for t in sc["targets"] if t not in sc["picked"] and t not in sc.setdefault("mbad", set())
                 and t in byn and (_up(byn[t]) or (spell.startswith("CURE") and byn[t]["status"] == 4))]
         if spell == "HOLD PERSON" and not sc["picked"]:
-            persons = {f["n"] for f in foes if not _is_large(f)}
+            persons = {f["n"] for f in foes if not _not_person(f)}
             left = [t for t in left if t in persons]
         # Player 86 (p86a2 round 3: FAELAR's cloud, its ordered cell refused, fell back to figure 15 at 29,12 and its
         # 2x2 took TOMAS at 29,13: he went down helpless and stayed out for the waves): an area spell's fallback never

@@ -1,0 +1,16 @@
+# Player 93, the sewers' section 1 (Cluebook pp.9-10; GEO2 block 3: section 1 is x 0-4, the Cluebook's x - 3) from
+# p92e2_s1_sewers (0,0 S): to the Fire Knife checkpoint's door (1,7; event 1 at 1,8: 5 Fire Knives, "DO YOU
+# SURRENDER?"): a save there, then fight (surrender is a shortcut: the Knives rob the party and pass it on).
+marker S2
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+fightcheck
+walk 1,7 avoid 1,4,11,18
+checkpoint c1_door
+answer SURRENDER|NO
+step S
+checkpoint c2_knives

@@ -78,8 +78,13 @@ def fighting_on(f):
     return up(f) and FIGHT_ON in f.get("fx", ())
 
 
+# Player 93 (p93g1, Curse's sewers: seven Hold Persons thrown at otyughs, three members down): the beasts the
+# Hold Person rule passes by (the book's spell takes humans, demihumans and humanoids), one square or not
+BEASTS = ("OTYUGH", "CROCODILE", "DOG", "MONKEY")
+
+
 def person(f):
-    return f.get("fp", 1) == 1 and not named(f, LARGE) and not named(f, UNDEAD)
+    return f.get("fp", 1) == 1 and not named(f, LARGE) and not named(f, UNDEAD) and not named(f, BEASTS)
 
 
 def danger(f):

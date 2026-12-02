@@ -1,0 +1,15 @@
+# Player 93, section 2 from p93e1_e2_55 (5,5: the second checkpoint gave no fight on this route): to the otyughs'
+# door (7,10; event 5 at 7-9,10-11: "WHAT DO YOU DO?", the trade: parley and agree, curse.md), a save there; the talk
+# by hand.
+marker S7
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+walk 7,10 avoid 2,5,6
+checkpoint t1_door

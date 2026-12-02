@@ -1,0 +1,13 @@
+# Player 93, the southern otyughs from their door p93g1_u1_door (9,13 S, everyone full): p93g1 won but with ALWYN,
+# DURGIN and FAELAR down (seven Hold Persons wasted on otyughs: the doctrine's BEASTS now): again; the piles carried
+# back ("DO YOU WANT TO" carry them: YES).
+marker S8
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; reload fast on a clearly lost try)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+answer CARRY THEM BACK|YES
+fightcheck
+step S
+checkpoint u2_otyughs

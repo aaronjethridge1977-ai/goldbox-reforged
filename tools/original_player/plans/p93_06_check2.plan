@@ -1,0 +1,17 @@
+# Player 93, the sewers' section 2 (x 5-9, the Cluebook's x + 4, y - 16) from p93d2_d2_s2 (9,0 S): to "another
+# checkpoint" (event 2 at 5,5: Fire Knives, "DO YOU SURRENDER?"): its door 5,4 saved, then fight.
+marker S6
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+walk 5,4 avoid 2,5,6,11,17
+checkpoint e1_door
+answer SURRENDER|NO
+step S
+checkpoint e2_knives

@@ -1,0 +1,14 @@
+# Player 93, from p93d1_d1_15 (2,15 S: "A SCRAP OF PURPLE CLOTH ... THE SOUTH DOOR HINGE"): S through the door, into
+# the sewers' section 2 (Cluebook: section 1's foot continues in section 2).
+marker S5
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+step S
+checkpoint d2_s2

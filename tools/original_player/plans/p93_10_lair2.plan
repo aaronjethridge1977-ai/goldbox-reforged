@@ -1,0 +1,9 @@
+# Player 93, the southern otyughs' lair (9,14 S: "THIS LOOKS LIKE A SAFE PLACE TO REST"; the food piles carried) from
+# p93g2_u2_otyughs: the spent spells queued (FAELAR's and NESSA's Stinking Clouds, NESSA's three Magic Missiles,
+# TOMAS's two cures), REST; FIX by hand after.
+marker S9
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; FIX in cleared lairs)
+area 2:3
+memorize FAELAR STINKING CLOUD | NESSA STINKING CLOUD, MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS
+keys camp e
+checkpoint v1_rested
