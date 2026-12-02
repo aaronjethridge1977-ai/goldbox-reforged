@@ -4,7 +4,7 @@
            text rows (the game's own 8x8 font, exact), the party's square and facing, the clock.
   press(k) sends one key, only while the original waits for one, and waits until it has taken it.
 """
-import os, struct, sys, time, json
+import os, re, struct, sys, time, json
 import orig, hooks
 
 sys.path.insert(0, orig.LAB)
@@ -29,6 +29,21 @@ BLOCK = orig.G["block"]   # the current ECL block (Pool lab: 20 in the Slums -> 
 PARTY = orig.G["party"]   # the far pointer to the party's list (then the fight's monsters)
 POS = orig.G["pos"]       # the party's square and facing (x, y, facing)
 REC = orig.G["rec"]       # a figure's record: size and the offsets the tools read
+
+
+_GEO = {}
+
+
+def _geofile(block):
+    """Player 90 (Curse): the GEO<n>.DAX holding a map block (Tilverton's 1 is in GEO2)."""
+    if not _GEO:
+        import dax
+        for f in sorted(os.listdir(orig.GAME)):
+            m = re.match(r"GEO(\d+)\.DAX$", f.upper())
+            if m:
+                for b in dax.read_dax(os.path.join(orig.GAME, f)):
+                    _GEO[b] = int(m.group(1))
+    return _GEO.get(block, 0)
 
 
 class Timeout(Exception):
@@ -118,10 +133,17 @@ class Game:
         """(data set, block): the data set is ECL 0x6E12 (words at [DS:0x49D6] + 2 x addr + 0x2A00). Curse: (the 3D
         map's id, ECL 0x4BC5; the script id, DS:0x8B78)."""
         if orig.GAME_NAME != "pool":
-            return self.mem.ecl(orig.G["geo"])[0], self.mem.u8(BLOCK)
+            # Player 90: (the GEO file, the map's block in it): the walks' map, as Pool's (data set, block); the
+            # script id (DS:0x8B78) is script()
+            mid = self.mem.ecl(orig.G["geo"])[0]
+            return _geofile(mid), mid
         s, o = self.mem.farptr(0x49D6)
         ds_ = self.mem.far(s, (o + 0x6E12 * 2 + 0x2A00) & 0xFFFF, 1)[0]
         return ds_, self.mem.u8(BLOCK)
+
+    def script(self):
+        """The current ECL script (Pool: the block, area()[1]; Curse: DS:0x8B78)."""
+        return self.mem.u8(BLOCK)
 
     def searching(self):
         """Player 70: SEARCH mode, the scripts' 0x6DCA (1 while searching): the same buffer as the area's cell (seen:
