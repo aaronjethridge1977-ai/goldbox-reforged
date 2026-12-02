@@ -41,6 +41,16 @@ One line each, for the member and round of the file's name (names with `_` for s
 [xN]]`, `NAME R use ITEM [on @x,y]`, `NAME R aim @x,y` (the foe nearest that square), `NAME R move to x,y`,
 `NAME R guard`; lines run in order (a move, then an aim). No line, or no file in `ask_wait` seconds: QUICK.
 
+**A begun spell's aim** (Combat Chat 86): a spell with a casting time (Fireball) goes off later (main chat 98); at that
+moment plan_fight writes `a<wave>_r<round>_<NAME>.json` (the field then, `"aim"`: the spell, `"aimable"`: the snapshot
+numbers of the figures the aim can light, its range and sight) and reads `<same>.orders`: one line `NAME R aim @x,y`
+(the new aim) or `NAME R aim none` (EXIT, ABORT SPELL: the spell is lost, as in the original). ask.py answers with the
+doctrine's aim on the new field, else (a Fireball already begun) the lit foe square with the most foe HP whose blast
+misses all of ours, else none. And in ask mode plan_fight never TARGETs an area spell where **ours' own area**
+(`combat_spells.gd` `area_cells`: the spell's targets) holds one of ours not dead: it takes the nearest safe lit foe to
+the `@`, else EXITs. Note for the doctrine: a Stinking Cloud's targets are its radius area (`area_cells`), wider than
+the four cloud cells (`preview_cells`); its 2x2 model can put ours in it (seen: seed 50010008's FAELAR, round 2).
+
 ## The scenario (`gbr-arena-scenario/1`)
 
 ```json
@@ -79,6 +89,10 @@ One line each, for the member and round of the file's name (names with `_` for s
 - `seeds`: `n:<count>[:<first hex>]` or a list; the original's dice (TpDice) from each.
 - `pass`: the pass marks: `win_rate` (0-1), `max_mean_hp_lost` (mean over the wins), `max_fell` (members fallen,
   mean over the wins).
+- `crash_is_loss` (default true; the Lead, 2026-12-02 05:16): a run where a risen wild boar is still standing when its
+  fight-on rounds end (ours: FALLS DEAD; the original: Runtime error 204, docs/original-bugs.md 23) is **lost**
+  (`outcome` lost, `ours_outcome` what ours played, `lost_by` "the original's crash"), so a player learns to finish
+  risen boars.
 - `max_rounds` (default 100): a fight still going past it is stopped and the seed's outcome is `stalled` (seen at once:
   the throne room's wave 2 on QUICK, six KOBOLD LEADERs cornered and fleeing in panic every round, the party guarding,
   past round 600; main chat 139 saw a stalled round loop in the original's wave 2 too). `timeout`: seconds a seed.
@@ -111,6 +125,7 @@ Beyond those:
 | `pool_boar_charge` (5 wild boars, distance 1) | 10 | **10 won**, 3.9 rounds, 11 HP lost; 32 boars rose, none outlived its rounds |
 | `pool_trolls_kobolds_doctrine` (the doctrine ordering every turn) | 10 | **10 won**, 4.0 rounds, 60 HP lost, 0.6 members fallen a run (pass mark missed: seed 50010002's two Fireballs went off on the line, see "Next") |
 | `pool_throne_room_doctrine` | 4 | **0 won: waves 1 and 2 won in 4 of 4, wave 3 (the envoys) lost in 4 of 4**, entering it at 76-142 HP: the same as the Player's p85e1 in the original (the doctrine alone: the horde and the ballista wave won, the envoys' wave lost); 2 runs passed a risen boar's FALLS DEAD (the original would have crashed) |
+| `pool_trolls_kobolds_doctrine`, **Combat Chat 86** (the begun spell's aim asked again, the area guard) | 20 | **20 won**, 4.4 rounds, 38.9 HP lost (was 60), 0.25 fallen a run (was 0.6): pass mark met; seed 50010002 now won with nobody down (was three down); of 38 begun Fireballs' aims, about half aborted (no safe lit square by then) |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
@@ -121,10 +136,8 @@ likely answer to the Player's p83p1 question.
 
 1. ~~The scenario format, the batch runner, the recorder, the first drills~~ (Combat Chat 85).
 2. ~~The doctrine as a player~~ and 3. ~~the interactive mode~~ (Combat Chat 85: `control.ask`; the field file is
-   the Player's format from ours, the orders plan_fight's syntax, `doctrine.decide()` unchanged). Open: **a delayed spell's aim** (Fireball: the aim comes
-   when it goes off, main chat 98; the order's `@x,y` then takes the foe nearest that cell, which by then can be a troll in
-   contact with the party: `pool_trolls_kobolds_doctrine` seed 50010002, both Fireballs on the line, three of ours
-   down): ask again at the aim with the new field, or refuse an `@` whose nearest foe is within 3 of ours; hand mode's
+   the Player's format from ours, the orders plan_fight's syntax, `doctrine.decide()` unchanged). ~~A delayed spell's aim~~ (Combat Chat 86: asked again
+   at the aim, and the area guard). Open: hand mode's
    prompt (a `.orders` written by the Player chat: works, untried), the doctrine's `state` across turns (ask.py keeps
    `prayed` only), and the rounds where the doctrine and QUICK differ (turns.jsonl of both side by side).
 4. **The curriculum** with pass marks: trolls with kobolds (the throne room's three fights from the door save), a boar

@@ -282,6 +282,12 @@ def result_of(sc, seed, rows):
     crash = [r["text"] for r in rows if r["t"] == "msg" and r["text"].endswith("FALLS DEAD")]
     if crash:
         res["original_crashes"] = "%s (original-bugs.md 23: Runtime error 204)" % crash[0]
+        # The Lead (2026-12-02 05:16): a run that leaves a risen boar standing when its fight-on rounds end is a LOSS in
+        # the drills (the original crashes there), so a player learns to finish risen boars
+        if sc.get("crash_is_loss", True):
+            res["ours_outcome"] = res["outcome"]
+            res["outcome"] = "lost"
+            res["lost_by"] = "the original's crash"
     return res
 
 
@@ -347,7 +353,8 @@ def summary(sc, results):
     lines.append("outcomes: " + ", ".join("%s %d" % kv for kv in sorted(outc.items())))
     nc = sum(1 for r in results if r.get("original_crashes"))
     if nc:
-        lines.append("ORIGINAL WOULD CRASH in %d run(s) (a risen wild boar FALLS DEAD: docs/original-bugs.md 23)" % nc)
+        lines.append("ORIGINAL WOULD CRASH in %d run(s) (a risen wild boar FALLS DEAD: docs/original-bugs.md 23)%s" % (
+            nc, ": counted LOST" if sc.get("crash_is_loss", True) else ""))
     p = sc.get("pass", {})
     if p:
         ok = True

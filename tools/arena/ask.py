@@ -8,7 +8,12 @@ Player's field file: tools/original_player/field.py, doctrine.py). This answers 
 tools/original_player/doctrine.py's `decide()` turned into plan lines (scripts/dev/plan_fight.gd's syntax), written
 to <same>.orders (via a .tmp renamed, so the game never reads half a file), and logs the order and its `why` to
 <dir>/ask.log. A person (or the Player chat) can answer instead by writing the .orders file by hand: the interactive
-mode is just "write the orders"; this is the doctrine doing it. Stops when <dir>/STOP exists or after S seconds with
+mode is just "write the orders"; this is the doctrine doing it.
+
+A begun spell's aim (Combat Chat 86): a spell with a casting time (Fireball) goes off at the caster's next turn;
+plan_fight then writes <dir>/a<wave>_r<round>_<NAME>.json (the field now, "aim": the spell) and this answers
+`NAME R aim @x,y` (the doctrine's aim on the new field, among the foes the aim can light ("aimable"); for a blast already begun, the best square that keeps every one
+of ours out, the doctrine's bar for starting one dropped) or `NAME R aim none` (EXIT: ABORT SPELL). Stops when <dir>/STOP exists or after S seconds with
 no new field (default 900).
 """
 import json, os, re, sys, time
@@ -17,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "original_player"))
 import doctrine  # noqa: E402  (pure: reads a snapshot, returns an order)
 
-NAME_RE = re.compile(r"f(\d+)_r(\d+)_(.+)\.json$")
+NAME_RE = re.compile(r"^([fa])(\d+)_r(\d+)_(.+)\.json$")
 
 
 def plan_lines(order, who, rnd, me):
@@ -44,13 +49,61 @@ def plan_lines(order, who, rnd, me):
     return ["%s %d guard" % (w, rnd)]
 
 
+def reaim(snap, who, spell):
+    """A begun spell's aim on the field at the turn it goes off: (cell or None, why)."""
+    sp = spell.upper()
+    have = doctrine.spells_of(snap)
+    have.setdefault(who, {})[sp] = (1, have.get(who, {}).get(sp, (0, 0))[1])   # the spell is begun: no longer memorized
+    v = doctrine.View(snap, {"spells_by_name": have})
+    me = v.me(who)
+    if me is None or not doctrine.up(me):
+        return None, "not up"
+    if "aimable" in snap:       # only the foes the aim can light (range and sight): ours' aim list
+        ok = set(snap["aimable"])
+        v.foes = [f for f in v.foes if f["n"] in ok]
+        v.awake = [f for f in v.awake if f["n"] in ok]
+        v.big = [f for f in v.big if f["n"] in ok]
+    aim = {"FIREBALL": doctrine.fireball_aim, "STINKING CLOUD": doctrine.cloud_aim,
+           "SLEEP": doctrine.sleep_aim}.get(sp)
+    got = aim(v, me) if aim else None
+    if got:
+        return tuple(got[1]), got[2]
+    if sp == "FIREBALL":
+        # begun already: any square the blast keeps ours out of, the most foe HP in it (the doctrine's bar is for
+        # starting one, rule 12)
+        ours = {c for f in v.us for c in doctrine.cells(f)}
+        best = None
+        for f in v.foes:
+            c = (f["x"], f["y"])
+            area = doctrine._fb_area(c)
+            if area & ours:
+                continue
+            hp = sum(g["hp"] for g in v.foes if area & set(doctrine.cells(g)))
+            if best is None or hp > best[0]:
+                best = (hp, c)
+        if best:
+            return best[1], "[M6 E5] Fireball (begun) on %d,%d: %d foe HP in it, none of ours" % (best[1] + (best[0],))
+    return None, "no square for the %s that keeps ours out: ABORT" % sp
+
+
 def answer(path, log, state):
     m = NAME_RE.search(os.path.basename(path))
-    wave, rnd, who = int(m.group(1)), int(m.group(2)), m.group(3).replace("_", " ")
+    kind, wave, rnd, who = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4).replace("_", " ")
     try:
         snap = json.load(open(path))
     except ValueError:      # still being written: the next pass
         return False
+    if kind == "a":
+        cell, why = reaim(snap, who, snap.get("aim", ""))
+        line = "%s %d aim %s" % (who.replace(" ", "_"), rnd, "@%d,%d" % cell if cell else "none")
+        tmp = path[:-5] + ".orders.tmp"
+        with open(tmp, "w") as f:
+            f.write("# doctrine (the aim of a begun %s): %s\n%s\n" % (snap.get("aim", ""), why, line))
+        os.rename(tmp, path[:-5] + ".orders")
+        log.write(json.dumps({"wave": wave, "round": rnd, "member": who, "aim": snap.get("aim", ""), "why": why,
+                              "lines": [line]}) + "\n")
+        log.flush()
+        return True
     me = next((f for f in snap["figs"] if f["name"] == who and f["n"] <= snap["party_n"]), None)
     st = state.setdefault(wave, {})
     try:
