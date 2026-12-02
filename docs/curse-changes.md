@@ -57,7 +57,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
    Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
    the new cleric, druid and magic-user spells and the monsters' new powers (seen: the medusa's aimed gaze, the hug, engulf, the close fire breath, the eye rays, the acid
-   breath).
+   breath, the dracolich's fire breath and paralysing cold touch).
 
 ## How the checklist was made (main chat 167, 2026-11-29)
 
@@ -437,6 +437,10 @@ Not yet checked in DOSBox unless it says so.
   line), rows 10-12. **The acid breath (90)**: "BLACK DRAGON / BREATHES ACID", then each target "TAKES <the dragon's
   max HP> POINTS / OF DAMAGE" (48; half on a save), with no "FROM ACID" (the fire breath's says "FROM FIRE"). As the
   rebuild. Ours for Curse: as seen.
+- **Seen in DOSBox (Combat Chat 87; Combat's arena lab and the curse Inbox):** **the dracolich's fire breath (128)**:
+  "DRACOLICH / BREATHES FIRE", then each figure in its cone (other dracolichs too) "<NAME> / TAKES n POINTS / OF
+  DAMAGE", n the dracolich's full HP, half on a save, with no "FROM" (as the acid breath's); **its touch**: IS PARALYZED
+  (effect 52) and damage FROM COLD. Ours for Curse: as seen.
 - As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
