@@ -71,6 +71,8 @@ static var _calls := {}            # the game's CALL key -> the engine's (Pool's
 static var _divide_remainder := -1 # the cell where the game's DIVIDE leaves its remainder (engine address), -1 none
 ## The one-choice menu text the game shows as its own PRESS <ENTER>/<RETURN> prompt (Pool's GAME.OVR 0x1E5A).
 static var _press_text := "PRESS <RETURN> OR BUTTON TO CONTINUE"
+## The refresh (Pool's CALL 0x2C90) also reads the wall ahead again when it redraws (Curse; Pool: never).
+static var _refresh_reads_wall := false
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -92,6 +94,7 @@ static func _load_game() -> void:
 		_engine_banks.clear()
 	if data.has("press_text"):
 		_press_text = String(data.press_text)
+	_refresh_reads_wall = bool(data.get("refresh_reads_wall_ahead", false))
 	if data.has("divide_remainder"):
 		_divide_remainder = String(data.divide_remainder).hex_to_int()
 	for k in data.get("calls", {}):
@@ -129,6 +132,14 @@ static func divide_remainder() -> int:
 static func press_text() -> String:
 	_load_game()
 	return _press_text
+
+
+## Whether the refresh (the engine's CALL 0x2C90) reads the wall ahead (0xC04E) again from the square and facing it
+## redraws (Curse's 0x2E10: Talonius' Curse eclvm.pas EclCall, read only; seen in DOSBox, check 678: the bar's LEAVE
+## puts the party back at 5,10 E, 0xC04E 2; Pool's refresh leaves the cell as the last step or turn wrote it).
+static func refresh_reads_wall() -> bool:
+	_load_game()
+	return _refresh_reads_wall
 
 
 ## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).
