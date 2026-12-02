@@ -345,10 +345,13 @@ def decide(snap, member, state=None):
 
     if not v.foes:
         # CONTINUE rounds between waves (rule 15): cure a member below half; a holder stays
+        # (p85e1: the envoys' wave began at 106 HP after CONTINUE rounds that cured only below half) before a known
+        # next wave (X2) the bar is three quarters; the most hurt first
+        bar = float(v.state.get("wavebar", 0.75))
         if v.has(member, "CURE LIGHT WOUNDS"):
-            pt = patient(v, me, 0.5)
+            pt = patient(v, me, bar)
             if pt is None:
-                far = [a for a in v.party if up(a) and a.get("max") and a["hp"] < a["max"] / 2.0]
+                far = [a for a in v.party if up(a) and a.get("max") and a["hp"] < a["max"] * bar]
                 if far and member not in holding:
                     a = min(far, key=lambda a: a["hp"] / float(a["max"]))
                     return {"do": "move", "cells": [(a["x"], a["y"])], "near": True,
@@ -384,6 +387,11 @@ def decide(snap, member, state=None):
         s = sleep_aim(v, me)
         if s:
             opts.append((2, s[0], "SLEEP", [s[1]], s[2]))
+        # Prayer once a fight before the save spells land (M5: the foes' saves -1; p85c1, p85d1 round 1), when big
+        # foes stand and nobody of ours has it yet (effect 49)
+        if v.has(member, "PRAYER") and v.big and not any(49 in a.get("fx", ()) for a in v.us) \
+                and not v.state.get("prayed"):
+            opts.append((2, 1, "PRAYER", [], "[M5 P1] Prayer: the foes' saves -1 before the clouds"))
         # rule 8: the disablers on the dangerous first: a big awake foe touching one of ours makes them rank first;
         # otherwise the area spells on the most danger
         contact_big = [f for f in v.big if any(dist(a, f) <= 1 for a in v.us)]
@@ -473,6 +481,8 @@ def plan_round(snap, state=None):
         out[a["name"]] = o
         if o["do"] in ("move", "hold") and o.get("cells"):
             st["taken"].append(tuple(o["cells"][-1]))
+        if o["do"] == "cast" and o["what"] == "PRAYER":
+            st["prayed"] = True
         if o["do"] == "cast" and o["what"] == "STINKING CLOUD":
             c = o["cells"][0]
             snap["clouds"] += [(c[0] + dx, c[1] + dy) for dx in (0, 1) for dy in (0, 1)]

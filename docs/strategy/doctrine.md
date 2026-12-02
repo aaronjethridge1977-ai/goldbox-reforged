@@ -70,7 +70,8 @@ to be redrafted from sources (cluebook, veteran write-ups) for Jeremy to correct
 - **E8 Ranged and siege** (archers, the ballista): their volley comes before contact; cure the party up before it, spread
   out, close fast or fight from cover. *seen* (p84i1, p85c1: 2-21 each)
 - **E9 Mixed waves:** the next wave starts from what this one left: keep cures and the next wave's spells; cure between
-  waves (CONTINUE rounds) the members below half. *Jeremy* (2026-12-01, the throne room)
+  waves (CONTINUE rounds) the members below half first, then everyone toward three quarters (X2: a known wave comes).
+  *Jeremy* (2026-12-01, the throne room) + *seen* (p85e1: the third wave began at 106 HP after cures below half only)
 
 ## Expedition (before and between fights)
 

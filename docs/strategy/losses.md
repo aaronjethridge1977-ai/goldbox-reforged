@@ -6,6 +6,20 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, the kobold king's throne room again (8:13 4,3), party B: 1 loss and 3 crashes of the original (Player 85)
+
+- **p85c1, p85d1** (`p85_01_throne.plan` from `p2start/p84n1_k84door2`, the precheck, key turns every round from the
+  field and the doctrine's lines): **the horde won both times with nobody down** (rounds 6 and 5: two clouds and Prayer
+  in round 1, a Fireball in round 2, casters onto the fallen trolls' corners); in the ballista wave **the original
+  crashed** ("Runtime error 204 at 00B0:013A", frames `logs/p85c1_stop.png` 684.5 s, `p85d1_stop.png` 632.9 s) while the
+  party was winning (d1: four boars dead, TOMAS dying from the volley and cured): not losses.
+- **p85e1** (`p85_01b_rules.plan`, no key turns: the doctrine as the rules): the horde and the ballista wave won; **lost
+  in the envoys' wave** (2 trolls, 2 boars, 2 envoys, kobolds): it began at 106 HP because the CONTINUE rounds cured only
+  members below half; four down by its round 4; then the same crash (`logs/p85e1_stop.png`, 675.4 s).
+- **The round it turned:** the waves after the horde, both times on HP: the volley lands on a party placed back in its
+  start formation; the core's cure bar (below half) is too low before a known wave.
+- Turn reports: `~/gbr/player_lab/logs/p85{c,d,e}1.log.turns.txt` (round by round, the scorecard at the end).
+
 ## 2026-12-01, the kobold king's throne room (8:13 4,3, event 9: the horde, the ballista wave, the envoys), party B: 10 losses (5, the Lead's (a), 5 more), stopped by Jeremy's decision (Player 84)
 
 - **The way there:** the LARGE cave lands east of the rubble slope (8:13 10,15; ECL8 block 27 0x9DAF), so the wyvern is

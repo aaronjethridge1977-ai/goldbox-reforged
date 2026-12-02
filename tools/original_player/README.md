@@ -1340,9 +1340,11 @@ from the field and the doctrine's lines; times from `date`):
 | p85a1, p85b1 | the precheck refused (SEARCH on; DURGIN's and GARRET's load): fixed in the plan |
 | p85c1 | **the horde won in round 6, nobody down** (two clouds and Prayer in round 1; the Fireball in round 2; three casters on the fallen trolls); the ballista wave: FAELAR's Fireball on the boars; **the original crashed** at 684.5 s: "Runtime error 204 at 00B0:013A" on screen (`logs/p85c1_stop.png`), ~60 s after the last key, during the foes' turns |
 | p85d1 | **the horde won in round 5, nobody down**; between the waves GARRET's potion and three cures; the volley: TOMAS 0 (dying, cured to 2), NESSA 4; NESSA's cloud on three boars, FAELAR's Fireball (84 HP in his window), four boars dead by round 9; **the same crash** at 632.9 s (`logs/p85d1_stop.png`, the same text and address), 60 s after ALWYN's TARGET |
-| p85e1 | no key turns (the doctrine as the rules): see the board |
+| p85e1 | **no key turns: the doctrine alone** (`p85_01b_rules.plan`): **the horde won in 5 rounds, nobody down; the ballista wave won too** (13 rounds; ALWYN down once, cured) with no crash; the envoys' wave (2 trolls risen or new, 2 boars, 2 envoys, kobolds) began at 106 HP after CONTINUE rounds that cured nobody above half: four down by round 4 (**a loss**); **then the same crash** at 675.4 s (`logs/p85e1_stop.png`), after NESSA's BANDAGE, not a cure |
 
-**Not losses:** the party was winning both waves when the original stopped. The crash (65 figures on the field: the
+**Not losses:** c1 and d1 were winning when the original stopped; e1 was a loss before its crash. **Three crashes,
+same text and address, in the throne room's second and third waves, each about a minute after the last key during
+the foes' turns** (after a MANUAL cure, a MOVE attack, a BANDAGE): not the cure's aim. The crash (65 figures on the field: the
 tool's BEAT; Talonius' rebuild has 72 arena slots, so not the plain count) is on the board for Combat and the Lead.
 
 **What the Player needs from Combat's arena** (Jeremy approved 20:30, Combat from 2 Dec, on main's plan_fight lab):
@@ -1356,6 +1358,9 @@ tool's BEAT; Talonius' rebuild has 72 arena slots, so not the plain count) is on
 - **The shared turn format** (`turnreport.py`'s JSONL: game, source = original | arena, run, fight, round, member,
   action, spell, targets, dealt, taken, hp, why, gate, foes_up, party_up) written by the arena too, so a turn report
   reads the same from either.
+- **Learnt (for the core, next run):** between waves the core cured only members below half (E9), and the volley and
+  the third wave then found the party at 106-174 HP: before a known next wave, cure to near full (X2 over E9's bar);
+  Prayer was missing from the core (added after p85e1's start: M5).
 - **Drills:** small fights that teach one rule at a time (a troll held down, a cloud aimed past the line, a Fireball
   aimed with nobody inside, a cure between waves), each with the doctrine's expected call (doctrine_tests.py's form).
 

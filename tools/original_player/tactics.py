@@ -615,7 +615,8 @@ class Tactics:
         st = {"spells_by_name": {f["name"]: self._spellbook(f) for f in party if _up(f)},
               "spare": list(SPARE) + [s for (m, s) in self.refused if m == member],
               "held_at": getattr(self, "held_at", {}), "mturns": getattr(self, "mturns", 0),
-              "allies": sorted(getattr(self, "ally_names", set()))}
+              "allies": sorted(getattr(self, "ally_names", set())),
+              "prayed": bool(self.cast.get("PRAYER"))}
         if GATE and foes:
             ok, line = gate(party, foes)
             if line and line.split(" (")[0] != getattr(self, "_gate_last", None):
@@ -1263,6 +1264,7 @@ class Tactics:
             nospell = "CAST" not in items
             o = self._doctrine(member, p, figs, party, foes, nospell=nospell)
             if o["do"] == "cast":
+                self.cast[o["what"]] = self.cast.get(o["what"], 0) + 1
                 self.order = [member, o["what"], 0]
                 self.scan = None
                 if o.get("cells"):
