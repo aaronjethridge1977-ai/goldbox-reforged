@@ -1271,6 +1271,9 @@ class Tactics:
             if o["do"] in ("hold", "move", "attack") and "MOVE" in items and member not in self.moved:
                 me = next((f for f in party if f["name"] == member), None)
                 adj = me is not None and any(_dist(me, f) <= 1 for f in foes)
+                # (p85e1: GARRET's AIM picked a kobold over the troll the doctrine named) an adjacent target goes to AIM
+                # as the preferred figure
+                self.want = (member, tuple(o["cells"][0])) if o["do"] == "attack" and o.get("cells") else None
                 if not (o["do"] == "attack" and adj):
                     r = self._do_order(member, {"do": o["do"], "what": "", "cells": [tuple(c) for c in o["cells"]],
                                                 "near": o.get("near")}, items, p, figs, party, foes)
@@ -1655,7 +1658,9 @@ class Tactics:
             else:
                 # (Player 48, the guards' rules: every member, fighters too, the helpless beside him first; Plan 5's
                 # fighters on the standing guards retired)
-                cand.sort(key=lambda c: (not _focus(c[1]), not helpless(c[1]), not _is_drainer(c[1]), not _is_mage(c[1]),
+                want = getattr(self, "want", None)
+                pref = want[1] if want and want[0] == member else None
+                cand.sort(key=lambda c: (pref not in cells(c[1]), not _focus(c[1]), not helpless(c[1]), not _is_drainer(c[1]), not _is_mage(c[1]),
                                          c[1]["hp"]))
             self.scan = {"spell": (member, "ATTACK"), "cand": cand, "steps": 0, "pos": 0}
         sc = self.scan
