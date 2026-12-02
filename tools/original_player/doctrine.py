@@ -21,6 +21,8 @@ HELPLESS = (0x33, 0x34, 0x35, 0x1F)
 # timer runs out with it standing, the original frees the effect node twice: "Runtime error 204 at 00B0:013A"
 # (original-bugs.md #23; README "Player 86"). A blow kills it safely, so it is the first target in reach (E5).
 FIGHT_ON = 95
+# Player 92: rule 15's bar between waves (a cure for a member below it); tactics' CONTINUE BATTLE reads it too
+WAVEBAR = 0.75
 REGEN = ("TROLL",)                       # fallen ones rise at full HP while the fight lasts (Pool notes)
 UNDEAD = ("SKELET", "ZOMBIE", "GHOUL", "GHAST", "WIGHT", "WRAITH", "SPECTRE", "MUMMY", "VAMPIRE", "SHADOW", "GHOST",
           "LICH", "UNDEAD")
@@ -116,7 +118,9 @@ class View:
         self.party = [f for f in self.figs if f["n"] <= self.pn]
         self.us = [f for f in self.party if up(f)]
         allies = set(self.state.get("allies", ()))
-        self.foes = [f for f in self.figs if f["n"] > self.pn and up(f) and f["name"] not in allies]
+        ally_n = set(self.state.get("ally_n", ()))      # Player 92: allies by figure number (tactics' refusals)
+        self.foes = [f for f in self.figs if f["n"] > self.pn and up(f) and f["name"] not in allies
+                     and f["n"] not in ally_n]
         self.fallen = [f for f in self.figs if f["n"] > self.pn and not up(f) and named(f, REGEN)]
         self.walls = {tuple(c) for c in snap.get("walls", ())}
         self.clouds = {tuple(c) for c in snap.get("clouds", ())}
@@ -379,7 +383,7 @@ def decide(snap, member, state=None):
         # CONTINUE rounds between waves (rule 15): cure a member below half; a holder stays
         # (p85e1: the envoys' wave began at 106 HP after CONTINUE rounds that cured only below half) before a known
         # next wave (X2) the bar is three quarters; the most hurt first
-        bar = float(v.state.get("wavebar", 0.75))
+        bar = float(v.state.get("wavebar", WAVEBAR))
         if v.has(member, "CURE LIGHT WOUNDS"):
             pt = patient(v, me, bar)
             if pt is None:

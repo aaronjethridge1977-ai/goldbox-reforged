@@ -2294,6 +2294,17 @@ class Plan:
         if taking and kind == "hmenu" and scr["bottom"].split()[0] in ("TAKE:", "ITEMS:"):
             return self._take(scr, st, p)
         if kind == "treasure":
+            if getattr(p, "pile_noted", None) != p.fights:
+                # Player 92 (p92a3/a4: the Fire Knives' pile left with nothing in the log to say what it held): the
+                # pile once a fight, each item and whether the take rule wants it
+                p.pile_noted = p.fights
+                try:
+                    L = loot.loot(p.g.mem)
+                    p.note("take", "the pile (%d): %s" % (len(L), "; ".join("%s%s (%+d, %d gp, wt %d)" % (
+                        "*" if loot.worth_taking(it) else "", it["name"], it["plus"], it["price"], it["weight"])
+                        for it in L) or "nothing"))
+                except Exception as e:
+                    p.note("take", "the pile unread: %s" % e)
             if self.defaults.get("treasure") == "stop":     # Player 4: lab probes (`default treasure stop`)
                 raise_stop(p, "treasure: stop asked by the plan")
             if loot.LIGHT["on"] and not loot.LIGHT.get("keepcoins") and "POOL" in scr["bottom"].split():

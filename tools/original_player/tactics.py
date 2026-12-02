@@ -416,6 +416,14 @@ def _hurt(party):
                   key=lambda f: f["hp"] > 0)
 
 
+def _cure_due(party):
+    # Player 92 (the Lead 2026-12-02 11:39; p91b6: six CONTINUE BATTLE rounds of nothing after wave 1, DURGIN 36/42,
+    # FAELAR 30/36, GARRET 72/79: hurt by 4 or more, but the doctrine cures between waves only below WAVEBAR): the
+    # rounds go on only while a cure would be cast: a member up (or unconscious at 0) below the doctrine's bar
+    return [f for f in party if (_up(f) or (f["status"] == 4 and f["hp"] == 0)) and f.get("max", 0)
+            and f["hp"] < f["max"] * doctrine.WAVEBAR]
+
+
 def _is_drainer(f):
     return any(m in f["name"].upper() for m in DRAINERS)
 
@@ -628,6 +636,10 @@ class Tactics:
               "spare": list(SPARE) + [s for (m, s) in self.refused if m == member],
               "held_at": getattr(self, "held_at", {}), "mturns": getattr(self, "mturns", 0),
               "allies": sorted(getattr(self, "ally_names", set())),
+              # Player 92 (p92a1: a guild THIEF, figure 13, refused twice (an ally by number, not by name: his
+              # fellows are the Fire Knives' thieves) stayed a foe to the doctrine: the fighters were ordered onto
+              # him round after round and guarded): the ally figures by number too
+              "ally_n": sorted(getattr(self, "allies", set())),
               "prayed": bool(self.cast.get("PRAYER"))}
         if GATE and foes:
             ok, line = gate(party, foes)
@@ -866,7 +878,7 @@ class Tactics:
                 # Player 45 (p45i3: three idle cure rounds after the last prep spell ran Haste down: only ARN was
                 # still hasted when Tyranthraxus came): once the prep is cast, on into the next fight
                 cures = False
-            if not foes and ((n < CONTINUE and (dying or (cures and _hurt(party))))
+            if not foes and ((n < CONTINUE and (dying or (cures and _cure_due(party))))
                              or (n < CONTINUE + 3 and (prep or uses or going))):
                 self.continued = n + 1
                 self.log("TACTICS CONTINUE BATTLE YES (%d): %s%s" % (self.continued, ", ".join(
@@ -958,7 +970,12 @@ class Tactics:
                     seen = getattr(self, "ally_seen", {})
                     seen.setdefault(f["name"], set()).add(f["n"])
                     self.ally_seen = seen
-                    if len(seen[f["name"]]) >= 2:
+                    # Player 92 (p92a2: two guild THIEFs refused among the Fire Knives' own THIEFs made every THIEF
+                    # an ally, and three enemy thieves left standing stalled the fight): not a name whose figures
+                    # have fallen in this fight (a name shared with foes)
+                    fell = [g for g in figures(p.g.mem) if g["n"] > getattr(self, "party_n", 6)
+                            and g["name"] == f["name"] and not _up(g)]
+                    if len(seen[f["name"]]) >= 2 and not fell:
                         self.ally_names.add(f["name"])
                 self.log("TACTICS figure %d %s refused (%d)%s%s" % (
                     f["n"], f["name"], refused[f["n"]], ": an ally, no foe this fight" if f["n"] in self.allies else "",
