@@ -1,0 +1,10 @@
+# Player 95, from p95a2_fixed (the edge of Tilverton: everyone full, every slot memorized): JOURNEY ON, ASHABENFORD,
+# TRAIL (the Cluebook's road east, Tilver's Gap: "FLYING SHAPES SPIRAL DOWN FROM THE SNOWY PEAKS", hippogriffs).
+# The fight by tactics; the run (cqk.sh, DOSBox kept) stops at the first screen it has no rule for: the town.
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer EDGE OF TILVERTON|seq:go:j,end,Return,t
+answer EDGE OF ASHABENFORD|seq:save:c,s,h,n
