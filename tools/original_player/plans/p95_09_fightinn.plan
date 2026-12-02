@@ -1,0 +1,11 @@
+# Player 95, attached in Hap at a dark elf patrol's menu: COMBAT by tactics (piles left), then the inn (3,3).
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+answer A DARK ELF PATROL ARRIVES|COMBAT
+answer DO YOU STAY|YES
+search off
+walk 3,3

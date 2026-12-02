@@ -1,0 +1,11 @@
+# Player 95, attached in Hap (ECL5.49): a dark elf patrol's fight (2-4 drow fighters, up to one mage and one cleric;
+# the fifth beaten ends them: cell 4C47) by tactics, then on to the inn (3,3: Akabar YES, stay YES).
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+norest
+answer LET HIM JOIN|YES
+answer DO YOU STAY|YES
+walk 3,3

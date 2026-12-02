@@ -1,0 +1,11 @@
+# Player 95, from p95j4_j1_door (the barn's door 3,12 S, 12:3x, everyone full, every slot memorized, Akabar along):
+# S into 3,13: the efreeti, 2 drow mages, 2 drow clerics (ECL5.49 8779). Fights by tactics; won: the efreeti's map
+# (4C5E = 1: the village safe, the caves open); checkpoint after.
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+norest
+step S
+checkpoint k1_after
