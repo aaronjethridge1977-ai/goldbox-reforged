@@ -100,6 +100,10 @@ those waves (with `keep` n: while the party has n or fewer), its CONTINUE answer
   each order and its `why`), or `quick` (every member on QUICK; `magic`: Alt-M, the QUICK members cast; `continue`: the answer to
   CONTINUE BATTLE?) or `plan`: a plan file in `scripts/dev/plan_fight.gd`'s format (main's; a plan with only
   `waves <n>` plays every turn on QUICK).
+- `control.fixed` (hand orders for chosen turns), `control.reserve` (spells hidden from the doctrine in chosen waves) and
+  **`control.state`** (Combat Chat 89: the doctrine's state keys per wave, `{"1": {"trolls_ahead": true}}`, written to
+  `<ask dir>/state.json` and given to `doctrine.decide()` as each wave's starting state: the Player's rule 9 reads
+  `trolls_ahead`).
 - `seeds`: `n:<count>[:<first hex>]` or a list; the original's dice (TpDice) from each.
 - `pass`: the pass marks: `win_rate` (0-1), `max_mean_hp_lost` (mean over the wins), `max_fell` (members fallen,
   mean over the wins).
@@ -148,6 +152,7 @@ Beyond those:
 | `pool_throne_room_haste_reserve` (Combat Chat 87; and no Stinking Cloud or Fireball in wave 2, the last 2 Cure Light Wounds kept, `control.reserve`) | 10 | **5 won**; one lost in wave 2 (no cloud or Fireball on the boars); **wave 3 entered with 2 Fireballs, 1-2 clouds and 1-2 cures, and still won 5 of 9** |
 | `pool_kobold_crowd_doctrine`, **Combat Chat 87** (staged at 6,4, two steps E of the door: all 40 placed) | 10 | **10 won**, 8 rounds, 14.7 HP lost, nobody down, **no spell cast**: the sweeps alone (a crowd of kobolds is weapons' work, as Jeremy's guidance) |
 | `pool_trolls4_doctrine`, **Combat Chat 87** (at 6,4: 4 trolls + 20 kobolds all placed; Combat 86's door run placed 3 + 2) | 10 | **9 won**, 9.9 rounds, 89.9 HP lost in the wins (1.9 down a win); seed 50010004 lost in round 31 |
+| `pool_throne_room_rule9_reserve`, **Combat Chat 89** (as `..._haste_reserve`, with the Player's doctrine core of Player 87: rule 9, a Stinking Cloud's cells must hold a troll while one stands, and `control.state`'s `trolls_ahead` in waves 1-2) | 10 | **5 won** (as before), but **wave 3 won 7 of the 8 runs that reached it** (Combat 87's same seeds: 5 of 9); the other losses come before or after: 2 counted lost for the original's crash (a risen boar outliving its rounds in wave 2: seeds 50010006 and 5001000a, both of which then won wave 3), 1 stalled in wave 2 (50010003, round 63), 1 short (50010002: NESSA died in wave 1 and plan_fight stopped at the next wave's text) |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
