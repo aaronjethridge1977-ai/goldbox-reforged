@@ -99,7 +99,8 @@ static func _party(members: Array, table: SpellTable) -> Array:
 
 ## The open fight as the Player's field file (tools/original_player/field.py and doctrine.py read it; the arena's
 ## interactive mode writes one at each member's menu: plan_fight.gd's `ask`). Figures numbered party first (1..party_n)
-## then the foes, as the Player's: n, name, hp, max, status, x, y, fp (footprint), fx (effect types), cl / mu / fi
+## then the foes, as the Player's: n, name, hp, max, status, x, y, fp (footprint), fx (effect types; 0x5F for a risen
+## boar's fight-on, kept by ours as the combatant's dies_in; Combat Chat 86), dies_in (its rounds left), cl / mu / fi
 ## (cleric, magic-user, fighter-class levels), lv (the top level), race, thac0, ac, att2 (attacks x2), dice; walls (the
 ## field's cells no figure can enter), clouds (Stinking Cloud cells), spells ({n: "Name xK (range R), ..."}: range 0
 ## leaves the doctrine its own default; cures "(touch)").
@@ -122,13 +123,15 @@ static func snapshot(cs, title: String) -> Dictionary:
 		var fx := []
 		for a in m.affects:
 			fx.append(int(a.effect))
+		if int(e.get("dies_in", 0)) > 0 and not 0x5F in fx:
+			fx.append(0x5F)     # a risen wild boar's fight-on (the original's effect 0x5F; ours keeps it as dies_in)
 		var lv := 0
 		for cl in 8:
 			lv = maxi(lv, m.level_in(cl))
 		figs.append({"n": k + 1, "name": m.name, "hp": m.hp, "status": m.status, "x": e.cell.x, "y": e.cell.y,
 			"fx": fx, "cl": m.level_in(0), "mu": m.level_in(5), "fi": maxi(m.level_in(2), maxi(m.level_in(3), m.level_in(4))),
 			"fp": int(e.get("fp", 1)), "max": m.hp_max, "lv": lv, "race": m.race_id, "thac0": m.thac0, "ac": m.ac,
-			"att2": m.half_attacks, "dice": m.damage, "down": bool(e.get("down", false))})
+			"att2": m.half_attacks, "dice": m.damage, "down": bool(e.get("down", false)), "dies_in": int(e.get("dies_in", 0))})
 		if k < party_n:
 			var count := {}
 			var names := []

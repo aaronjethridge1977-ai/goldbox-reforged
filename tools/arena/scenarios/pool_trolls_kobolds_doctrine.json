@@ -41,8 +41,8 @@
     },
     {
       "mechanic": "the troll's regeneration (3 HP a round after its first damage)",
-      "checked": false,
-      "where": "special_affects.gd 0x62 / 0x65: read in the code, not filmed"
+      "checked": true,
+      "where": "the original's memory in the Player's field files (Combat Chat 86): first damage puts 0x3B on the troll, 0x62 follows two rounds' snapshots later, then +3 HP a round to full (p76n1 trolls 10-12, rounds 3-21; p84i1; p85c1; p86a1; p86a3 fight 3 troll 8: 3 -> 6); ours' first rise 3 rounds after the first damage, the same within the once-a-round sampling (not compared draw for draw)"
     },
     {
       "mechanic": "the computer's QUICK choices for the party (ours' QUICK as the original's)",

@@ -1,0 +1,59 @@
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_kobold_crowd_doctrine",
+  "game": "poolrad",
+  "about": "Drill: a big crowd of small foes: forty kobolds at distance 1. Teaches: sweeps (a fighter's blow a level on sub-1-HD foes), Sleep on the mass, no Fireball on trash (doctrine rules M4, M6, 7). Combat Chat 86.",
+  "party": {
+    "save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2",
+    "slot": "H"
+  },
+  "fight": {
+    "kind": "staged",
+    "foes": [
+      {
+        "mon": 0,
+        "count": 40
+      }
+    ],
+    "distance": 1
+  },
+  "control": {
+    "ask": "doctrine",
+    "ask_wait": 120,
+    "magic": false,
+    "continue": "no"
+  },
+  "seeds": "n:10:50010001",
+  "pass": {
+    "win_rate": 0.95,
+    "max_fell": 0.3,
+    "max_mean_hp_lost": 40
+  },
+  "relies_on": [
+    {
+      "mechanic": "a fighter's sweep (one blow a level against foes under 1 HD)",
+      "checked": true,
+      "where": "the Stage 1 match (kobold fights) and the differential checks"
+    },
+    {
+      "mechanic": "Sleep on a mass (hit dice taken, nearest first)",
+      "checked": true,
+      "where": "Combat Chat 34's spell lab; differential checks"
+    },
+    {
+      "mechanic": "staged placement of 40 foes (the game's wandering-encounter rules at the door square)",
+      "checked": false,
+      "where": "ours' staged fight; never compared at this count"
+    },
+    {
+      "mechanic": "the computer's QUICK choices for the party (ours' QUICK as the original's)",
+      "checked": true,
+      "where": "the Stage 1 match and the differential checks"
+    },
+    {
+      "mechanic": "the doctrine's orders carried out by plan_fight's keys as the Player's tool carries them in the original (aims by @x,y: the nearest figure NEXT lights; area spells never on ours)",
+      "checked": false,
+      "where": "ours only; the Player's tool differs in its aim and walk keys"
+    }
+  ]
+}
