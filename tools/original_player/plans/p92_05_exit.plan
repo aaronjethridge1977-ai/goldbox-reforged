@@ -1,0 +1,24 @@
+# Player 92, the guild to the sewers (Cluebook pp.8-10) from p92c2_g4b_memorized (the treasure room, 13,5 E, spells
+# whole): the clerics' two MU scrolls (Fear / Fire Shield / Fumble; Magic Missile / Dimension Door / Feeblemind) to
+# NESSA, then walk to the guild's exit 5 (guild 2,15 = 10,15) and down: the guild's patrols fought with tactics.
+# p92d1: `walk` found no route: the guild's squares are nearly all events (64; GEO2 block 1's INFO): `avoid 99`.
+marker S1
+approved Lead 2026-12-02 11:38 (go on; save at each hard fight's door; stop at Tilverton's end or any death)
+area 2:1
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+# p92d2: "YOU COME UPON SOME RUNNING THIEVES" (the guild's own, fleeing the Fire Knives): not foes: REMAIN CALM
+answer SOME RUNNING THIEVES|REMAIN
+# p92d3: two fights on the walk (8,10: 3 Fire Knives and 5 thieves? then the dogs' howl: 3 Fire Knives, 12 dogs), won;
+# the door from 10,13 to 10,14 LOCKED. BASH PICK EXIT (Knock spent): DURGIN picks, then a bash
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH PICK|BASH*3
+fightcheck
+trade ALWYN SCROLL|NESSA
+trade TOMAS SCROLL|NESSA
+checkpoint g5_scrolls
+walk 10,14 avoid 99
+step S
+checkpoint s1_sewers

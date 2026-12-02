@@ -3255,6 +3255,8 @@ class Plan:
                 return "e", "heal: EXIT the spells in memory"
             spell = op[3] if len(op) > 3 else "CURE LIGHT WOUNDS"     # Player 33: `campcast`'s spell
             rows = {r: st["rows"][r].strip("?\\ *") for r in range(4, 23)}
+            # Player 92 (p92d4: "CURE LIGHT WOUNDS (2)" not found): Curse lists a spell held twice once, with its count
+            rows = {r: re.sub(r" \(\d+\)$", "", t) for r, t in rows.items()}
             hit = [r for r, t in rows.items() if t == spell]
             if not hit:
                 # Player 78 (p78y1: INVISIBILITY, 10' RADIUS not found in the camp's list): letters and digits only
@@ -3390,12 +3392,16 @@ class Plan:
             have = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
             if op[1] is not None:
                 want = (op[1] // 1440, op[1] // 60 % 24, op[1] % 60)
-                for f, key in enumerate("yhm"):
+                # Player 92 (p92d5: 'i' 20 times on Curse's rest menu, REST DAYS HOURS MINS ADD SUBTRACT EXIT; its hot
+                # keys D H M A S, seen in DOSBox: H A A -> 00:02:00, D A -> 01:02:00, S -> 00:02:00)
+                curse_keys = "ADD" in bw and "SUBTRACT" in bw
+                for f, key in enumerate("dhm" if curse_keys else "yhm"):
                     if have[f] != want[f]:
                         if h["field"] != f:
                             h["field"] = f
                             return key, "heal: rest field %s" % ("DAYS", "HOURS", "MINS")[f]
-                        return ("i" if want[f] > have[f] else "d"), "heal: rest %02d:%02d:%02d to %02d:%02d:%02d" % (
+                        up, down = ("a", "s") if curse_keys else ("i", "d")
+                        return (up if want[f] > have[f] else down), "heal: rest %02d:%02d:%02d to %02d:%02d:%02d" % (
                             have + want)
             if have == (0, 0, 0):
                 h["rest_sent"] = True
