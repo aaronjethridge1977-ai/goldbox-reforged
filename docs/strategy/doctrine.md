@@ -4,8 +4,8 @@ How to fight, in layers (Jeremy 2026-12-01 20:44 through the Lead: generic comba
 game and each set battle). The decision core (`tools/original_player/doctrine.py`) reads layers 0-2 every round and
 cites a rule id for each choice (the field file and the turn report print it); a set battle's supplement is read at its
 door. Every line keeps its source: *Jeremy*, *seen* (the original, a named run), *code* (the game's code), *book*
-(manual, cluebook), *players*. Where two rules clash the earlier one wins. First cut by Player 85 (2026-12-01); layer 2 is
-to be redrafted from sources (cluebook, veteran write-ups) for Jeremy to correct (Player 86).
+(manual, cluebook), *players*. Where two rules clash the earlier one wins. First cut by Player 85 (2026-12-01); layer 2
+redrafted from sources by Player 86 (2026-12-02) for Jeremy to correct.
 
 ## Layer 0: party combat, any game (as far as it carries)
 
@@ -51,32 +51,90 @@ to be redrafted from sources (cluebook, veteran write-ups) for Jeremy to correct
 - **M12 The line and the back rank:** four in front protect the back; fighters guard only when nothing is in reach;
   movement 6 from heavy armour is normal, load below what the armour gives is not. *Jeremy* (playbook 5; 2026-12-01 20:44)
 
-## Layer 2: enemy types (first cut; to be redrafted from sources, Player 86)
+## Layer 2: enemy types (redrafted from sources by Player 86, 2026-12-02, for Jeremy to correct)
 
-- **E1 Weak masses** (under 1 HD: kobolds, goblins, most orcs): weapons only, fighters placed for the sweep; Sleep or
-  Fireball only when the mass would reach the casters before the fighters thin it. *Jeremy* (2026-12-01 19:34)
-- **E2 Regenerators** (trolls): Stinking Cloud first, kill them fast, and **a caster stands on each fallen troll's
-  square** while the fight lasts (otherwise it rises at full HP); a helpless troll is finished only where someone can
-  then hold its square; a fallen troll under our cloud: stand beside it and step on when the cloud lifts. *Jeremy*
-  (poolrad Inbox 2026-11-30 12:22, 2026-12-01 20:11) + *seen* (p84l1, p84m1 field f02_r04)
-- **E3 Drainers and paralysers** (wights, wraiths, spectres, ghouls): TURN, then Fireball and Magic Missile from range;
-  magic weapons only on drainers; reload on any drain. *Jeremy* (poolrad Inbox 2026-11-30 16:15-19:28)
-- **E4 Enemy casters:** the first target of a disabler (Hold Person, Stinking Cloud), before any crowd; Magic Missile
-  interrupts a cast. *Jeremy* (Bane's Mace, 2026-11-27) + *book*
-- **E5 Big single brutes** (ogres, giants, boars, ettins): Sleep where their level allows (ogres sometimes), else gang up
-  three; Fireball a pack of them. *Jeremy* (2026-12-01 20:11: the boars) + *seen* (Combat Chat 34)
-  **A boar fighting on** (downed at 0 HP, back up at 1-6 HP for 1d4+1 rounds, effect 95) is killed before its timer
-  ends: everyone in reach strikes it, a fighter with only weak foes beside him walks to it, a magic-user's Magic Missile
-  if none reaches; when the timer ends with it standing, Pool's original frees the effect twice and stops with "Runtime
-  error 204" (original-bugs.md #23). *code* (GAME.OVR 0x2AEEA+0x135, FxEngine's RemoveEffect; Player 86) + *seen*
-  (p85c1, p85d1, p85e1)
-- **E6 Breathers and area casters:** spread the party out of one blast. *book* (Cluebook)
-- **E7 Poison and petrifiers** (scorpions, basilisk): disable before contact (Stinking Cloud); never trade blows. *Jeremy*
-- **E8 Ranged and siege** (archers, the ballista): their volley comes before contact; cure the party up before it, spread
-  out, close fast or fight from cover. *seen* (p84i1, p85c1: 2-21 each)
-- **E9 Mixed waves:** the next wave starts from what this one left: keep cures and the next wave's spells; cure between
-  waves (CONTINUE rounds) the members below half first, then everyone toward three quarters (X2: a known wave comes).
-  *Jeremy* (2026-12-01, the throne room) + *seen* (p85e1: the third wave began at 106 HP after cures below half only)
+Each line names its source: *book* is SSI's Cluebook (George MacDonald) and the Adventurer's Journal as summarised in
+ai-business-ideas `research/pool-of-radiance-strategy.md` section 7; *players* the veteran write-ups listed there and
+read again on 2026-12-02 (the CRPG Addict, GameBanshee, the GOG forum); *code* the game's code (GAME.OVR, or Talonius'
+v1.3 rebuild read only); *seen* our runs; *Jeremy* his play and rulings. Ids E1-E9 keep their meaning (the core cites
+them); E10-E12 are new.
+
+- **E1 Weak masses** (under 1 HD: kobolds, goblins, orcs, hobgoblins and their leaders).
+  - Weapons, fighters placed where most of them touch him (the sweep: a blow a level). *code* + *Jeremy* (2026-12-01)
+  - The leaders (two attacks) are the mass's danger: Sleep or Hold Person on them, not on the rank and file; Sleep when
+    the mass would reach the casters before the fighters thin it (Sleep has no save; short range; it can catch our own
+    front). *Jeremy* (his play 2026-11-22: the 44 orcs) + *book*
+  - A short line with its flanks on walls, a doorway or corridor when outnumbered (about four can reach us there).
+    *book* + *players* (the CRPG Addict)
+  - Hold Person on the front rank blocks the ranks behind it; the hobgoblin leaders carry bows: go to them rather
+    than wait. *book* + *players* (the CRPG Addict)
+  - Kobolds pick up weapons (the envoys' wave): don't leave weapons lying where they stand. *seen* (the Lead, p85)
+- **E2 Regenerators** (trolls).
+  - Stinking Cloud first on the trolls touching us; kill them fast and together, the one in contact first. *Jeremy*
+  - The book's way (the Slums): the two best-AC fighters hold the trolls' companions (ogres) at the front; everyone
+    else, a square back, puts missiles and spells on the trolls; bring the trolls down at about the same time. *book*
+  - A troll downed by weapons rises at full HP 3d6 rounds later unless a figure stands on its square (either square
+    of its corner holds it); it then tries again every round. **A troll downed by fire or acid stays down** (Fireball,
+    burning oil). *code* (rebuild EffTrollBurn / EffTrollReturn: to confirm in the original) + *book* + *seen*
+    (Chat 51; p40t1; p84l1)
+  - A caster stands on each fallen troll's square while the fight lasts; a helpless troll is finished only where
+    someone can then hold its square; a fallen troll under our cloud: stand beside it, step on when the cloud lifts.
+    *Jeremy* (2026-11-30 12:22, 2026-12-01 20:11) + *seen* (p84m1 f02_r04)
+- **E3 Drainers and paralysers** (wights, wraiths, spectres, vampires; ghouls, ghasts).
+  - TURN in round 1, then Fireball the turned ones as they flee (the mummies: TURN, two Fireballs, 0 HP). *Jeremy*
+    A veteran's refinement: TURN late in the round, once the fighters touch them, so they strike as the undead run.
+    *players* (the CRPG Addict; untried here)
+  - Drainers before casters: a drained level comes back by Restoration but not its XP. *players* (the CRPG Addict)
+  - Sleep and Hold Person never on undead (UNAFFECTED on the wight and both ghouls at 4:2). *Jeremy* + *seen*
+  - Only silver or magic weapons hurt wights and their betters: magic weapons in the fighters' hands, Magic Missile
+    from the casters. *code* + *book*
+  - Ghouls paralyse on a hit (elves are immune): kill them first or walk around them (a step past one draws its free
+    blow; lab check 544). Protection from Evil and Prayer for the saves. *book* + *seen* + *code*
+  - Fight drainers just after training (a restored level only brings XP to the level's floor); reload on any drain.
+    *book* + *Jeremy*
+  - Skeletons and zombies are fought, not turned (turned ones run and must be run down). *Jeremy* (2026-11-26)
+  - The graveyard's spectres raise their kind again: kill every one of a kind and its spectre. *book*
+- **E4 Enemy casters** (magic-users, clerics, driders, the envoys).
+  - A hit before its turn loses its spell; Magic Missile never misses: Missile them every round they cast. *book*
+  - An enemy caster with Hold Person (or any disabler) is the first target of our disablers, before any crowd; others
+    come after the foes in contact. *Jeremy* (Bane's Mace 2026-11-27; corrected 2026-11-22)
+  - Spread out against their area spells; Fireball a group of them; nobody alone round a corner (Hold Person takes
+    the lone one). *book* + *players* (the CRPG Addict). Left out on purpose: stepping beside a caster and back to
+    draw its free blow (Jeremy's no-exploits list, research section "Jeremy's direction").
+- **E5 Big single brutes** (ogres, giants, boars, ettins, wyverns).
+  - Sleep where their level allows (4 HD and under: ogres are 4+1, sometimes); else three on one (the third strikes
+    its rear). *code* (M6) + *seen* (Combat Chat 34)
+  - Fireball a pack of them (the ballista wave's boars). *Jeremy* (2026-12-01 20:11)
+  - **A boar fighting on** (downed at 0 HP, back up at 1-6 HP for 1d4+1 rounds, effect 95) is killed before its timer
+    ends: everyone in reach strikes it, a fighter with only weak foes beside him walks to it, a magic-user's Magic
+    Missile if none reaches; when the timer ends with it standing, Pool's original frees the effect twice and stops with
+    "Runtime error 204" (original-bugs.md #23). *code* (GAME.OVR 0x2AEEA+0x135, FxEngine's RemoveEffect; Player 86) +
+    *seen* (p85c1, p85d1, p85e1)
+- **E6 Breathers and area attackers** (dragons, the beholder-kin of later games): spread the party so one blast takes
+  one or two; the casters not beside each other. *book*
+- **E7 Poisoners and petrifiers** (scorpions, giant spiders, snakes; basilisk, medusa).
+  - Disable before contact (Stinking Cloud in round 1: the basilisk at 2:15 died helpless); never trade blows; the
+    poisoners before the others (poison kills unless a temple or Slow Poison is near). *Jeremy* + *players* (the
+    CRPG Addict)
+  - A readied mirror reflects the gaze; spells that raise saves first (Prayer, Protection from Evil). *code* + *book*
+  - Slow Poison or Neutralize in hand before the scorpions (Sokal Keep). *book*
+- **E8 Ranged and siege** (archers, the ballista, kobold and hobgoblin bowmen).
+  - When only they shoot, close at once (a missile can't be fired with a foe adjacent); when only we shoot, start at
+    range and let them come. *book*
+  - Sleep and Hold Person on the archers and the front rank behind which they stand; Sokal Keep's archers run out of
+    arrows after about four rounds. *book*
+  - A volley before contact (the ballista: 2-21 each): cure the party up before it and spread out. *seen* (p84i1, p85c1)
+- **E9 Waves** (the kobold throne room, the nomads, Podol Plaza's crowd).
+  - CONTINUE a round to cure before the next wave, everyone toward three quarters when a wave is known to come (the
+    book's "Continue Combat to heal"). *book* + *seen* (p85e1: the third wave began at 106 HP after cures below half)
+  - Keep the next wave's spells: a wave won with every spell spent is a loss deferred (P5). *Jeremy*
+- **E10 Special movers** (phase spiders, displacer beasts, quicklings): phase spiders are hit only as they move:
+  GUARD (or DELAY) and strike as they come; poison: as E7. *book*
+- **E11 Thri-kreen** (western wilderness): the worst random band there (paralysing bites, they dodge missiles): avoid
+  (X4) or fight them disabled (Sleep is out at their level: Stinking Cloud, Hold Person doesn't take). *book* + *code*
+  (rebuild EffKreenDodge: 60% against missiles)
+- **E12 Talk first** (intelligent bands, patrols): PARLAY, then ABUSIVE scares off the nasty ones, NICE passes the
+  neutral; Sokal's skeletons, Valjevo's patrols and the lizard men have words or answers that avoid the fight. *book*
 
 ## Expedition (before and between fights)
 
