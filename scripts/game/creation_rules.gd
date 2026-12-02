@@ -2,7 +2,7 @@ class_name CreationRules
 extends RefCounted
 ## Pool of Radiance's character creation, as GAME.OVR does it (the function at file 0x19EEB),
 ## with its tables read from START.EXE's data segment (DS offsets below; the segment is
-## found by the race names at DS:0x0F03, "Monster", "Dwarf"...). Checked against the original in the lab.
+## found by the race names at DS:0x0F03 in Pool, "Monster", "Dwarf"...). Checked against the original in the lab.
 ##
 ## The order: race (no half-orc offered), sex, class (the race's list), alignment (the
 ## class's list), then the roll: age once, then abilities, spells, gold and hit points,
@@ -18,21 +18,24 @@ extends RefCounted
 ## bonus, divided among the classes. Gold: each class's dice x 10, divided likewise.
 ## Clerics know every 1st-level cleric spell; magic-users know spells 11, 18, 19 and 21.
 
-const DS_RACE_NAMES := 0x0F03   # 10-byte Pascal strings by race
-const DS_CLASS_NAMES := 0x0D38  # 27-byte Pascal strings by class
-const DS_ICON_COLOURS := 0x3CF5 # 1..6
-const DS_CLASS_LISTS := 0x3E17  # race * 12: count, classes
-const DS_AGE := 0x3E5B          # race * 28 + class * 4: base (u16), dice count, dice size
-const DS_LIMITS := 0x3DA3       # race * 16: STR min, max, 18/xx max (by sex), INT..CHA min, max
-const DS_AGE_MARKS := 0x3F31    # race * 10: u16 x 5
-const DS_CLASS_MIN := 0x3F81    # class * 6
-const DS_ALIGNMENTS := 0x3FE7   # class * 10: count, alignments
-const DS_GOLD := 0x4263         # class * 2: dice count, size
-const DS_CLASS_FLAGS := 0x05D6  # class: bit summed into record 0xB0
-const DS_HP_MASK := 0x05DE
-const DS_HP_COUNT := 0x08B6
-const DS_HP_SIZE := 0x08BE
-const DS_HEADS := 0x2870        # 14 head pictures, then 12 bodies
+## The tables' offsets in START.EXE's data segment, per game: content/<game>/game.json, start_exe.creation
+## (main chat 181; Pool's below as comments). -1 when the game's table isn't known yet (ok stays false).
+var DS_RACE_NAMES := -1  # Pool 0x0F03; 10-byte Pascal strings by race
+var DS_CLASS_NAMES := -1  # Pool 0x0D38; 27-byte Pascal strings by class
+var DS_ICON_COLOURS := -1  # Pool 0x3CF5; 1..6
+var DS_CLASS_LISTS := -1  # Pool 0x3E17; race * 12: count, classes
+var DS_AGE := -1  # Pool 0x3E5B; race * 28 + class * 4: base (u16), dice count, dice size
+var DS_LIMITS := -1  # Pool 0x3DA3; race * 16: STR min, max, 18/xx max (by sex), INT..CHA min, max
+var DS_AGE_MARKS := -1  # Pool 0x3F31; race * 10: u16 x 5
+var DS_CLASS_MIN := -1  # Pool 0x3F81; class * 6
+var DS_ALIGNMENTS := -1  # Pool 0x3FE7; class * 10: count, alignments
+var DS_GOLD := -1  # Pool 0x4263; class * 2: dice count, size
+var DS_CLASS_FLAGS := -1  # Pool 0x05D6; class: bit summed into record 0xB0
+var DS_HP_MASK := -1  # Pool 0x05DE
+var DS_HP_COUNT := -1  # Pool 0x08B6
+var DS_HP_SIZE := -1  # Pool 0x08BE
+var DS_HEADS := -1  # Pool 0x2870; 14 head pictures, then 12 bodies
+
 const HEADS := 14
 const BODIES := 12
 
@@ -44,6 +47,9 @@ const MULTI_AGE_CLASS := {8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 5, 14: 2, 15: 5, 
 ## below it, the young character's).
 const AGE_ADJUST := [[1, -1, -2, -1], [0, 1, 0, 1], [-1, 1, 1, 1], [0, 0, -2, -1], [0, -1, -1, -1], [0, 0, 0, 0]]
 const RACE_ADJUST := {1: [0, 0, 0, 0, 1, -1], 2: [0, 0, 0, 1, -1, 0], 5: [-1, 0, 0, 1, 0, 0], 6: [1, 0, 0, 0, 1, -2]}
+
+const TABLES := ["race_names", "class_names", "icon_colours", "class_lists", "age", "limits", "age_marks",
+	"class_min", "alignments", "gold", "class_flags", "hp_mask", "hp_count", "hp_size", "heads"]
 
 var ok := false
 var _ds := PackedByteArray()
@@ -62,6 +68,26 @@ static func shared(game_path: String) -> CreationRules:
 
 
 func _load(game_path: String) -> void:
+	var table := {}
+	for key in TABLES:
+		table[key] = GameData.ds_offset("creation", key)
+		if table[key] < 0:
+			return   # a table this game's description lacks: no creation rules yet
+	DS_RACE_NAMES = table.race_names
+	DS_CLASS_NAMES = table.class_names
+	DS_ICON_COLOURS = table.icon_colours
+	DS_CLASS_LISTS = table.class_lists
+	DS_AGE = table.age
+	DS_LIMITS = table.limits
+	DS_AGE_MARKS = table.age_marks
+	DS_CLASS_MIN = table.class_min
+	DS_ALIGNMENTS = table.alignments
+	DS_GOLD = table.gold
+	DS_CLASS_FLAGS = table.class_flags
+	DS_HP_MASK = table.hp_mask
+	DS_HP_COUNT = table.hp_count
+	DS_HP_SIZE = table.hp_size
+	DS_HEADS = table.heads
 	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join("START.EXE")))
 	if image.is_empty():
 		return
@@ -69,7 +95,7 @@ func _load(game_path: String) -> void:
 	if at < 0:
 		return
 	_ds = image
-	_base = at - DS_RACE_NAMES
+	_base = at - GameData.ds_offset("creation", "anchor")
 	ok = _byte(DS_CLASS_LISTS + 12) == 3   # dwarves: three classes
 
 

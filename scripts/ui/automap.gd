@@ -132,7 +132,8 @@ func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: 
 
 const KIND_DOOR := 1
 const KIND_OPENING := 2
-const MARKS_PATH := "res://content/poolrad/wall_marks.json"
+## The loaded game's marks: GameData.content_file("wall_marks.json") (Pool: res://content/poolrad/wall_marks.json).
+const MARKS_FILE := "wall_marks.json"
 static var _marks := {}            # "file:block" -> "AWAWD..."
 static var _marks_loaded := false
 
@@ -141,7 +142,7 @@ static var _marks_loaded := false
 static func picture_kind(w: Dictionary) -> int:
 	if not _marks_loaded:
 		_marks_loaded = true
-		var f := FileAccess.open(MARKS_PATH, FileAccess.READ)
+		var f := FileAccess.open(GameData.content_file(MARKS_FILE), FileAccess.READ)
 		if f != null:
 			var d = JSON.parse_string(f.get_as_text())
 			if d is Dictionary and d.get("walls") is Dictionary:

@@ -9,7 +9,8 @@ extends RefCounted
 ## (254: done, the reward due at City Hall; 255: reported). See the file's "conditions" entry for
 ## the condition strings. Nothing here changes the game: the original shows no quest list.
 
-const DEFAULT_PATH := "res://content/poolrad/quests.json"
+## The loaded game's quests: GameData.content_file("quests.json") (Pool: res://content/poolrad/quests.json).
+const FILE := "quests.json"
 
 ## Quest states, in the order a screen would sort them.
 const OPEN := "open"            # known (offered, or a first step taken), not yet done
@@ -22,8 +23,12 @@ var game := ""
 var quests: Array = []
 
 
-static func load_file(path: String = DEFAULT_PATH) -> QuestLog:
+static func load_file(path: String = "") -> QuestLog:
+	if path == "":
+		path = GameData.content_file(FILE)
 	var ql := QuestLog.new()
+	if not FileAccess.file_exists(path):
+		return ql   # a game with no quest data yet (Curse)
 	var text := FileAccess.get_file_as_string(path)
 	if text == "":
 		push_warning("QuestLog: no quest data at %s" % path)

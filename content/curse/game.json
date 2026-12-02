@@ -1,0 +1,24 @@
+{
+	"_about": "Curse of the Azure Bonds (DOS): the game's description for the engine (main chat 181; as content/poolrad/game.json). start_exe.creation: the tables found so far in Curse's data segment (segment 0x0ABE of the unpacked image; found by Pool's own table bytes, chat 181's data/c181/dsmatch.py; not yet checked in DOSBox); the missing ones (icon colours, class flags, the hit-dice mask, heads, the specials) aren't found yet, so the creation rules stay off for Curse until they are.",
+	"id": "curse",
+	"title": "CURSE OF THE AZURE BONDS",
+	"folder": "Curse of the Azure Bonds",
+	"marker": "GEO2.DAX",
+	"marker_not": "GEO1.DAX",
+	"start_exe": {
+		"creation": {
+			"anchor": "0x0E9E",
+			"race_names": "0x0E9E",
+			"class_names": "0x0CB8",
+			"class_lists": "0x3FFC",
+			"age": "0x404A",
+			"limits": "0x3F88",
+			"age_marks": "0x4124",
+			"class_min": "0x4174",
+			"alignments": "0x41DA",
+			"gold": "0x45B3",
+			"hp_count": "0x081A",
+			"hp_size": "0x0822"
+		}
+	}
+}

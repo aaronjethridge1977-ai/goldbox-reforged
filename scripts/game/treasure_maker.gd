@@ -28,7 +28,8 @@ extends RefCounted
 ##   three name words, weight, price, three special bytes), some by a die (69: d10,
 ##   78: d3 + 1, 71: d11, 70: d10); plus 1 and save plus 1 (entry 0x61: 2 and 2).
 
-const DS_SPECIALS := 0x0970
+## The specials' table (Pool DS:0x0970): content/<game>/game.json, start_exe.creation.specials (main chat 181).
+var DS_SPECIALS := -1
 
 var ok := false
 var _rules: CreationRules
@@ -41,7 +42,8 @@ static func shared(game_path: String) -> TreasureMaker:
 	if _shared == null or _shared_path != game_path:
 		_shared = TreasureMaker.new()
 		_shared._rules = CreationRules.shared(game_path)
-		_shared.ok = _shared._rules.ok
+		_shared.DS_SPECIALS = GameData.ds_offset("creation", "specials")
+		_shared.ok = _shared._rules.ok and _shared.DS_SPECIALS >= 0
 		_shared_path = game_path
 	return _shared
 
