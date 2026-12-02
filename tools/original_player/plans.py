@@ -2550,6 +2550,12 @@ class Plan:
         if s0 not in starts:
             if not starts:
                 p.log("TAKE rows %s | loot %s" % (rows[:k], [x["name"] for x in L]))
+                if orig.GAME_NAME != "pool":
+                    # Player 94 (p94k1: the hideout's last room, a 60-item pile of plain gear and arrows; the coins,
+                    # gems and jewellery went by SHARE first): the rest is left, the run goes on
+                    t["done"] = True
+                    p.note("take", "the ITEMS rows match no window of the %d-item loot: the rest left" % n)
+                    return "e", "take: the rest left (no window)"
                 raise_stop(p, "take: the ITEMS rows match no window of the %d-item loot" % n)
             s0 = starts[0] if t.get("dir", "n") == "p" or len(starts) == 1 else starts[-1]
         t["start"] = s0

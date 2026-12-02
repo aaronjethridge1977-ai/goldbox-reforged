@@ -1,0 +1,26 @@
+# Player 94, from p94i1_i1_fixed (the passage 13,10, FIX: everyone full, every slot memorized): the last room (event
+# 7, 3,13, the Cluebook's 15: "YOU MEET THE LEADER OF THE FIRE KNIVES", journal 11; 20 Fire Knives and a mage, 11,425;
+# the pile 2,000 gp, 3,000 pp, 8 gems, 4 jewellery, 2 random items; a fled fight is fought again; won: the princess,
+# Giogi, NEW_ECL 80: overland). Its door 4,13 saved (by 4,12: the checkpoint's event, done). No Haste and no Enlarge:
+# nobody knows Enlarge and NESSA's level-3 slots are full (Fireball x2, Hold Person; p94h1's patrol freed none);
+# Bless and Prayer by the doctrine in round 1; 8 Hold Persons for the Fire Knives (human). This plan walks to the
+# door only (p94j1: a patrol on the way, the door saved hurt, then DURGIN fell): the door save must be full (rerun);
+# p94_11_room15.plan fights from it.
+marker H10
+approved Lead 2026-12-02 13:52 (room 15: save at its door rested; reload fast on a clearly lost try)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|ATTACK
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|NO
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+norest
+fightcheck
+walk 4,13 avoid 7,24,8
+checkpoint j1_door

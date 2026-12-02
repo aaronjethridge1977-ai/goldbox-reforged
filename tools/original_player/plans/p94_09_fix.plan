@@ -1,0 +1,9 @@
+# Player 94, from p94h1_h2_back (the passage 13,10 N after a patrol, won): the clerics' spent cures memorized (ALWYN
+# and TOMAS 3 Cure Light Wounds each), the REST (safe: event 21), then FIX twice (keys), the door of the last room next.
+marker H9
+approved Lead 2026-12-02 13:52 (room 15: save at its door rested, FIX until all are full and every slot memorized)
+area 2:4
+memorize ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS
+keys camp e
+keys fix e,f,f,e
+checkpoint i1_fixed

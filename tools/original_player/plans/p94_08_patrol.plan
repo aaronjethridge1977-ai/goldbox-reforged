@@ -1,0 +1,30 @@
+# Player 94, from p94g1_g3_back (the passage 13,10 N after the checkpoint's fight): ALWYN's three spent Cure Light
+# Wounds memorized (a safe rest: event 21); then one patrol drawn to free a level-3 slot for NESSA's Haste (the Lead:
+# Haste before the last room; nobody knows Enlarge): ECL2.4's rest outside the passage brings "A FIRE KNIFE PATROL,
+# WHO CHARGE IMMEDIATELY" (6 Fire Knives, 3,348) while fewer than 10 are beaten. A day's rest on 12,11 (no event) with
+# Fireball, Ice Storm and Stinking Cloud spared (NESSA's level-3 cast is then Hold Person), then back to the passage.
+marker H8
+approved Lead 2026-12-02 13:52 (room 15: Haste before)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|ATTACK
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|NO
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+memorize ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS
+keys camp e
+checkpoint h1_memorized
+norest
+fightcheck
+walk 12,11 avoid 4,7,24,8
+spare FIREBALL, ICE STORM, STINKING CLOUD
+campday 1
+spare none
+walk 13,10 avoid 4,7,24,8
+checkpoint h2_back

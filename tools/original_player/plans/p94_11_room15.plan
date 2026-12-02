@@ -1,0 +1,18 @@
+# Player 94, from p94j2_j1_door (4,13 W, the last room's door: everyone full, every slot memorized; p94_10's walk had
+# no patrol): W into 3,13: the leader, 20 Fire Knives and a mage (a fled fight is fought again). Won: the princess,
+# Giogi, the dream, NEW_ECL 80: "YOU ARE AT THE EDGE OF TILVERTON. WILL YOU ENTER OR CONTINUE YOUR JOURNEY" (ENTER CITY
+# JOURNEY ON CAMP): CAMP, SAVE to slot H (a checkpoint needs the walking screen), the camp's VIEW and EXITs to give
+# DOSBox time to write; the run stops there (the stop for the Lead's review: Tilverton's end, the party out).
+marker H11
+approved Lead 2026-12-02 13:52 (room 15; stop for review when the party is overland)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer DO YOU SURRENDER|NO
+answer EDGE OF TILVERTON|seq:edge:c,s,h,n,v,e,e,e
+norest
+fightcheck
+step W
+checkpoint k1_after

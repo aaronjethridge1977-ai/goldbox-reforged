@@ -1316,6 +1316,49 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 94 (2026-12-02): Curse: the Fire Knives' hideout won, the party overland; a CON item cuts an import's HP
+
+Lab `p94/` (copied from `p93/`; `geomap.py` prints a GEO block's walls, doors and events). Unattended (the Lead's
+13:52: go into the hideout; stop when the party is overland or at any death). **ECL2.4 read first** (combat's
+`ecl.py dis`, lab `/tmp/p94clue/ecl24.txt` copied to p94/): the only safe rest is the hidden passage (event 21: 15,3-8,
+6-9,7, 9-15,8, 13,9-10); a rest anywhere else draws "A FIRE KNIFE PATROL" (6 Fire Knives, 3,348) while fewer than 10
+are beaten, and a walk meets one on the wander counter's 3rd, 5th, 7th and 9th message; Kybor's desk (event 27,
+14,11) and the storage room give their finds only with SEARCH on; the leader (event 7, 3,13) ends in NEW_ECL 80
+(overland: no way back), so the desk and the armoury come first. The party entered at 11,0 (sewers 13,15 S).
+
+| step | how | result |
+|---|---|---|
+| gear | `p94_01_gear.plan` | p94a1: the Girdle readied on GARRET cut his max HP 79 -> 62 (below): reloaded; p94a2: the Girdle carried unreadied (GARRET), the Ioun Stone Pink and Green readied on FAELAR (CHA 17 -> 18, the parlays), the Staff Sling +1 to TOMAS: `p2start/p94a2_a2_inside` |
+| Kybor's desk | `p94_02_kybor.plan` (SEARCH on for the step E onto 14,11) | journal 9; 500 gp, 500 pp shared, 3 gems, 2 jewellery, Broad Sword +1, 10 Arrows +1: `p94b1_b2_desk` |
+| the torture room | `p94_03_torture` / `03b` (ATTACK) | 6 Fire Knives won (p94c4), nobody down; Gharri freed ("RESCUE NACACIA") |
+| the passage, FIX | `p94_04_passage.plan` (`norest`: p94d1's walk healed by resting outside the passage five times, five patrols, FAELAR 0, ALWYN 2: reloaded); FIX by hand, one press; MEMORIZE: CAN MEMORIZE 0 | `p94d3_fixed` |
+| the armoury | `p94_05_armory.plan` (YES; `lightloot off` for the box: p94e1 left the Elfin Chain Mail, a heavy item with no plus) | p94e2: the Necklace (+6, 7 charges, effect 0x40), Elfin Chain Mail, Long Sword +3 (Frost Brand), Long Sword +1 (Flame Tongue, 4,500 gp), Bracers -1 (cursed: NESSA, never readied), Mace +2, Flail +2 |
+| the weapons | `p94_06_arms.plan` (items matched on their plus) | GARRET the Frost Brand, DURGIN the Flame Tongue, TOMAS the Mace +2, ALWYN the Flail +2; plain swords and TOMAS's flail dropped; Flail +1, Broad Sword +1, Elfin Chain, Girdle kept to sell: `p94f2_f1_arms` |
+| the checkpoint (4,12) | `p94_07_checkpoint.plan` (SURRENDER? NO) | 7 Fire Knives won, nobody down (p94g1) |
+| Haste for room 15 | `p94_08_patrol.plan`: a patrol drawn by a rest on 12,11 with Fireball, Ice Storm, Stinking Cloud spared | won, but NESSA cast no level-3 spell: her slots stayed Fireball x2, Hold Person; nobody knows Enlarge: **room 15 fought without Haste and Enlarge** (Bless, Prayer, 8 Hold Persons) |
+| FIX | `p94_09_fix.plan` (the cures memorized, `keys fix e,f,f,e`) | everyone full, every slot memorized: `p94i1_i1_fixed` |
+| the door | `p94_10_leader.plan` | p94j1 met a patrol on the way, saved the door hurt and lost DURGIN in the fight (status 6; the win unsaved: the run stopped on the overland menu); p94j2: no patrol, full: `p94j2_j1_door` |
+| room 15 | `p94_11_room15.plan` (W; at "EDGE OF TILVERTON": CAMP, SAVE H by `seq`) | p94k1 won (stopped on the take, unsaved); **p94k2, the same seed: won, nobody dead** (ALWYN 10, DURGIN 2, FAELAR 5, NESSA 3, GARRET 42, TOMAS 34); journals 54, 53; the dream; **`p2start/p94k2_k1_out`** (the edge of Tilverton, ENTER CITY JOURNEY ON CAMP; GUARDS BAR the city) |
+
+XP at the end: GARRET 200,588, TOMAS 138,480, ALWYN 133,347, NESSA 118,480, FAELAR 86,512 (MU 8 at 90,001), DURGIN
+80,612; each member ~430 gp and ~590 pp (TOMAS and DURGIN can pay their 1,000 gp training).
+
+**A CON item on an imported character (seen + code):** readying the Girdle (special 0x86: CON +1, CHA -1) set GARRET's
+max HP 79 -> 62 (record +0x78 and +0x1A4; CON +0x19 16 -> 17). Curse's RecalcAbility for CON (fxengine.pas, read only)
+rebuilds max HP from the rolled HP (+0x12C, GARRET's 59) plus the CON bonus for the levels above `levelAtChange`
+(+0xE6), and the import leaves that at the import's level (6, GARRET 7): only the levels gained in Curse get the bonus.
+On the board to the Lead (match the original?) and main. The Ioun Stone Pink and Green (0x88, effect 5) is CHA +1 under
+18.
+
+**The tools:** `game.searching()` reads Curse's SEARCH (zone1 at DS:0x4FB6, cell 0x7ECA; seen toggling); the take's list
+pages 22 rows in Curse (rows 1-22; Pool 19 from row 4); an item the light can't reach on a page is given up after 12
+moves (p94c2: Curse's second page); in Curse a list matching no window leaves the rest (p94k1: 60 plain items); `ready`
+/ `trade` / `drop` match pluses in Curse (the record read to +0x14D). Pool still behaves (p94pool1: 26 keys).
+
+**Open:** FAELAR, NESSA, ALWYN, DURGIN hurt at the edge (FIX in the wilderness first); TOMAS and DURGIN to train at the
+first overland hall; the spares to sell (the Girdle 20,000 gp list, Flail +1, Broad Sword +1, Elfin Chain, the cursed
+Bracers); the Necklace unidentified; the take's page matching in Curse (big piles: a window found wrong).
+
 ## Player 93 (2026-12-02): Curse: the sewers to the hideout's door; NESSA and ALWYN trained at the secret hall; Hold Person passes beasts
 
 Lab `p93/` (copied from `p92/`). Unattended (the Lead's 12:58: curse-xp-route.md, the secret hall before the hideout,
