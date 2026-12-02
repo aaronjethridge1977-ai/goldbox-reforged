@@ -71,8 +71,8 @@ static var _calls := {}            # the game's CALL key -> the engine's (Pool's
 static var _divide_remainder := -1 # the cell where the game's DIVIDE leaves its remainder (engine address), -1 none
 ## The one-choice menu text the game shows as its own PRESS <ENTER>/<RETURN> prompt (Pool's GAME.OVR 0x1E5A).
 static var _press_text := "PRESS <RETURN> OR BUTTON TO CONTINUE"
-## The refresh (Pool's CALL 0x2C90) also reads the wall ahead again when it redraws (Curse; Pool: never).
-static var _refresh_reads_wall := false
+## The game's rules where its script engine differs from Pool's ("rules" in the table; none for Pool): see rule().
+static var _rules := {}
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -94,7 +94,7 @@ static func _load_game() -> void:
 		_engine_banks.clear()
 	if data.has("press_text"):
 		_press_text = String(data.press_text)
-	_refresh_reads_wall = bool(data.get("refresh_reads_wall_ahead", false))
+	_rules = data.get("rules", {})
 	if data.has("divide_remainder"):
 		_divide_remainder = String(data.divide_remainder).hex_to_int()
 	for k in data.get("calls", {}):
@@ -134,12 +134,20 @@ static func press_text() -> String:
 	return _press_text
 
 
-## Whether the refresh (the engine's CALL 0x2C90) reads the wall ahead (0xC04E) again from the square and facing it
-## redraws (Curse's 0x2E10: Talonius' Curse eclvm.pas EclCall, read only; seen in DOSBox, check 678: the bar's LEAVE
-## puts the party back at 5,10 E, 0xC04E 2; Pool's refresh leaves the cell as the last step or turn wrote it).
-static func refresh_reads_wall() -> bool:
+## A rule of the game's script engine where it differs from Pool's (content/<game>/ecl.json "rules"; false for Pool).
+## Curse's (Talonius' Curse eclvm.pas, read only; docs/curse-changes.md "eclvm"):
+## - refresh_reads_wall_ahead: the refresh (the engine's CALL 0x2C90) reads the wall ahead (0xC04E) again from the
+##   square and facing it redraws (EclCall 0x2E10; seen in DOSBox, check 678: the bar's LEAVE puts the party back at
+##   5,10 E, 0xC04E 2; Pool's refresh leaves the cell as the last step or turn wrote it).
+## - return_exits: a RETURN with no GOSUB to go back to runs EXIT (EclReturn).
+## - damage_full_on_save: DAMAGE's flag 0x10 hurts a member who made the save too (EclDamage; in Pool 0x10 is only
+##   part of the save bonus, as it still is in Curse).
+## - rob_item_chance_third: ROB's item chance is its third operand (EclRob; Pool's handler reads the second twice).
+## - load_char_not_found: a LOAD_CHAR past the list's end makes the next read of the condition cell (0x100) give 0
+##   once (EclLoadCharacter, SpecialReadZ1).
+static func rule(name: String) -> bool:
 	_load_game()
-	return _refresh_reads_wall
+	return bool(_rules.get(name, false))
 
 
 ## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).
