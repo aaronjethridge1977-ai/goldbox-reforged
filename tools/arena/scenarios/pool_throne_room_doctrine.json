@@ -2,7 +2,7 @@
   "format": "gbr-arena-scenario/1",
   "name": "pool_throne_room_doctrine",
   "game": "poolrad",
-  "about": "The kobold throne room's three fights back to back (8:13, event 9 at 4,3: the horde with four trolls; the ballista's volley and the boars; the envoys), from Player 84's door save (p84n1_k84door2: 4,4 facing W), one step N. No camp Haste first (the Player casts it at the door). Every party turn ordered by the Player's doctrine through the interactive mode.",
+  "about": "The kobold throne room's three fights back to back (8:13, event 9 at 4,3: the horde with four trolls; the ballista's volley and the boars; the envoys), from Player 84's door save (p84n1_k84door2: 4,4 facing W), one step N. No camp Haste first (the Player casts it at the door). Every party turn ordered by the Player's doctrine through the interactive mode. CONTINUE BATTLE? is the doctrine's (Combat Chat 86): YES while its between-wave turn would still cure someone (the Player's p85e1 cured in CONTINUE rounds).",
   "party": {
     "save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2",
     "slot": "H"
@@ -16,7 +16,7 @@
     "ask": "doctrine",
     "ask_wait": 120,
     "magic": false,
-    "continue": "no"
+    "continue": "ask"
   },
   "seeds": "n:10:50010001",
   "timeout": 2400,
