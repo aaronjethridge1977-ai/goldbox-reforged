@@ -27,12 +27,13 @@ a save), *players*. **open** = not known; nothing is guessed.
    (140 + 10%) and DURGIN and FAELAR +70 each, twice (the save before and after: +308 and +140).
 5. **Training: one level a training, and the XP past one short of the level after next is cut at the hall** (not when
    earned). *code* (the training menu) + *seen* (Player 90). A multi-class trains **one class a training**, the class
-   whose next level costs most among those it qualifies for (*code*); whether a second training in the same visit
-   takes the other class is **open** (try it at the guild's hall). 1,000 gp a level (*code*).
+   whose next level costs most among those it qualifies for (*code*), and **the other class needs another visit**
+   (*seen*, Player 90: FAELAR fighter 7 on one visit, "RETURN AGAIN WHEN YOU ARE READY", magic-user 7 on the next).
+   1,000 gp a level (*code*).
 6. **So:** XP is lost only when a member passes **two** thresholds with no hall between. At party A's levels the
    thresholds are far apart (cleric 8 110,001, 9 225,001; fighter 9 250,001; magic-user 8 90,001, 9 135,001, 10
    250,001; thief 8 70,001, 9 110,001, 10 160,001; the book's tables, the same in the code): **train at every hall
-   on the way, and twice for a multi-class that qualifies in both classes.**
+   on the way, and visit twice for a multi-class that qualifies in both classes.**
 
 ## The halls (where training is open)
 
@@ -162,7 +163,7 @@ two thresholds in one stretch on this route, so the cut costs nothing **if every
 2. The Wizard's Tower's, the Pit level 2's and the Shrine's squares (their events are picked another way).
 3. Fights whose counts are drawn in play (marked `n`): their XP is "n x each".
 4. Whether a fight's script forbids its monsters' items (then their pluses don't count).
-5. A multi-class's second training in one visit.
+5. (Answered by Player 90: a multi-class's second class takes a second visit.)
 6. The Burial Glen's piles: which answers loot.
 
 ## The chart (every placed fight and pile, by script block)
