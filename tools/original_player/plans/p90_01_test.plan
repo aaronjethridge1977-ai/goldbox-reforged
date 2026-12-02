@@ -1,0 +1,5 @@
+# Player 90: the play loop's first Curse test: save A (p89i1_c89import), the inn's opening texts, one step W and back
+# (Tilverton's inn, GEO2 block 1; 7,13 E at the start).
+area 2:1
+walk 6,13
+walk 7,13

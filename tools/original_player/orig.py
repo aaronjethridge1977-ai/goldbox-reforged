@@ -50,6 +50,8 @@ IMG = os.path.join(LAB, "re", G["img"])
 CODE = bytes.fromhex(G["code"])    # START.EXE NextRand
 CODE_OFF = G["code_off"]           # its place in the unpacked image
 DS_SEG = G["ds_seg"]               # the data segment, image-relative
+if GAME_NAME != "pool":
+    os.environ.setdefault("POOLRAD", GAME + "/")   # the lab's route.py reads the maps (GEO<n>.DAX) from there
 
 
 # ---- processes -------------------------------------------------------------------------------------------

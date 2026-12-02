@@ -16,8 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SAVES = os.environ.get("OP_SAVES", os.path.join(orig.LAB, ".lab", "player", "saves"))
 LOGS = os.path.join(orig.LAB, "logs")
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-GAME_VERSION = "GOG Pool of Radiance 1.3 (START.EXE md5 4c28d37e, GAME.OVR md5 2ac38b4b)"
-DOSBOX_VERSION = "DOSBox Staging 0.83.0 (7b400), por.conf: svga_s3, core normal, cpu_cycles 15000, nosound"
+GAME_VERSION = "GOG Pool of Radiance 1.3 (START.EXE md5 4c28d37e, GAME.OVR md5 2ac38b4b)" if orig.GAME_NAME == "pool" \
+    else "GOG Curse of the Azure Bonds 1.3 (coabroot)"
+DOSBOX_VERSION = "DOSBox Staging 0.83.0 (7b400), %s: svga_s3, core normal, cpu_cycles 15000, nosound" % orig.G["conf"]
 
 
 class Stop(Exception):
@@ -77,11 +78,14 @@ class Player:
 
     # -- state --------------------------------------------------------------------------------------------
     def on_band(self):
-        """Player 10: on a wilderness band the view DS:0x49FA is 2-4 (6:25, 7:26, 8:27; 1 in a 3D area)."""
+        """Player 10: on a wilderness band the view DS:0x49FA is 2-4 (6:25, 7:26, 8:27; 1 in a 3D area).
+        Player 90, Curse: no bands mapped yet (its overland is a map screen, not Pool's bands): never."""
+        if orig.GAME_NAME != "pool":
+            return False
         return self.g.mem.u8(0x49FA) in (2, 3, 4)
 
     def where(self):
-        x, y, f = self.g.mem.ds(0x6AAD, 3)
+        x, y, f = self.g.mem.ds(G.POS, 3)
         if self.on_band():
             # Player 10 (lab, p1d/exit on 7:26): the band's square is ECL 0x49C3/0x49C4 (ours' OVERLAND_X/Y), x
             # counted from the band's left edge (the screen shows x + 13 on 7:26: 12,27 -> "25,27"); the 3D
@@ -100,9 +104,9 @@ class Player:
         os.makedirs(d, exist_ok=True)
         # Player 3: only the character files this save wrote: an older save in the slot with a larger party leaves
         # its CHRDAT<slot>7.* behind (the original doesn't delete them), and statediff read them as party members.
-        t0 = os.path.getmtime(os.path.join(orig.GAME, "SAVGAM%s.DAT" % self.slot)) - 30
-        for f in os.listdir(orig.GAME):
-            p = os.path.join(orig.GAME, f)
+        t0 = os.path.getmtime(os.path.join(orig.SAVES, "SAVGAM%s.DAT" % self.slot)) - 30
+        for f in os.listdir(orig.SAVES):
+            p = os.path.join(orig.SAVES, f)
             if f.upper() == "SAVGAM%s.DAT" % self.slot or (f.upper().startswith("CHRDAT%s" % self.slot)
                                                           and os.path.getmtime(p) >= t0):
                 shutil.copy(p, d)
@@ -219,7 +223,8 @@ class Player:
                 # (the count from ECL cell 0x6E3E, the party size Fatima's event compares with 8; the record list
                 # can run on into a fight's leftovers)
                 first = not self.g.party_size
-                n = self.g.mem.ecl(0x6E3E)[0]
+                # Player 90: Curse's party count cell isn't mapped: the record list's length at the walking screen
+                n = self.g.mem.ecl(0x6E3E)[0] if orig.GAME_NAME == "pool" else len(self.g.party())
                 if first or not 1 <= n <= 8:
                     self.g.party_size = 0
                     self.g.party_size = len(self.g.party())
@@ -335,10 +340,13 @@ def index_line(p, event, a, x, y, f, path):
     """plans/player-lane.md: game, area, square, facing, event, story flags, party levels and HP, seed, position
     in the key list, run id."""
     m = p.g.mem
-    fb = m.ecl(0x4A20, 0xE0)
-    flags = " ".join("%04X=%d" % (0x4A20 + i, v) for i, v in enumerate(fb) if v)
+    if orig.GAME_NAME == "pool":
+        fb = m.ecl(0x4A20, 0xE0)
+        flags = " ".join("%04X=%d" % (0x4A20 + i, v) for i, v in enumerate(fb) if v)
+    else:
+        flags = "(not mapped for %s; script %d)" % (orig.GAME_NAME, m.u8(G.BLOCK))   # Player 90
     party = p.g.party()
-    return "pool %d:%d %d,%d %s | %s | flags %s | party %s | seed %08x | key %d | run %s | %s" % (
+    return orig.GAME_NAME + " %d:%d %d,%d %s | %s | flags %s | party %s | seed %08x | key %d | run %s | %s" % (
         a[0], a[1], x, y, f, event, flags, " ".join("%s L%s %d/%d" % pm for pm in party), m.seed(), p.g.nkeys,
         p.run, path)
 
@@ -408,9 +416,12 @@ def run(plan_path, save, seed, run_id, boot=True, after=None):
             raise SystemExit("--after: plan line %d is not a walk" % walk_i)
     p.log("VERSIONS", GAME_VERSION, "|", DOSBOX_VERSION)
     speed = int(os.environ.get("OP_SPEED", "0"))
-    p.log("SPEED was %d, set %d (the game's own speed setting, DS:0x49E2 x 225 ms per message; no dice)" % (
-        p.g.mem.u8(0x49E2), speed))
-    p.g.mem.wds(0x49E2, bytes([speed]))
+    if orig.GAME_NAME == "pool":
+        p.log("SPEED was %d, set %d (the game's own speed setting, DS:0x49E2 x 225 ms per message; no dice)" % (
+            p.g.mem.u8(0x49E2), speed))
+        p.g.mem.wds(0x49E2, bytes([speed]))
+    else:
+        p.log("SPEED left as the save has it (%s's setting not mapped yet)" % orig.GAME_NAME)
     if seed is not None:
         p.g.mem.set_seed(seed)
         p.log("SEED set %08x" % seed)
