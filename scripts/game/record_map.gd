@@ -47,6 +47,12 @@ static func effects_extension() -> String:
 	return String(_table.get("effects", "SPC"))
 
 
+## The table's fields: [what, the engine's offset, the game's offset, length] (offsets as hex strings); [] for Pool.
+static func fields() -> Array:
+	_load()
+	return _table.get("fields", [])
+
+
 ## A record of the game as the engine keeps it: the table's fields copied to their engine offsets, the rest 0.
 ## Pool's (no table) comes back as it is.
 static func to_engine(d: PackedByteArray) -> PackedByteArray:

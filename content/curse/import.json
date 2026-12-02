@@ -1,0 +1,11 @@
+{
+	"_about": "Curse of the Azure Bonds' import of a Pool of Radiance character (285-byte record, .CHA or a saved game's CHRDAT .SAV) into its own 422-byte record (main chat 182; scripts/game/pool_import.gd). From Talonius' Curse saveload.pas ConvertPoolRecord (read only) and checked on Player 89's DOSBox import (player_lab/p89/import: party A's Pool files, the original's records after ADD POOL and SAVE A; lab data/c182/imp/proto.py): every field of record.json's table is copied from Pool's offset back to Curse's, but those named in skip; the abilities clamped to the race's limits (START.EXE's table at the game's creation limits: STR by sex, INT-CHA), each into the permanent and current bytes, then the permanent Strength raised to the race's and sex's percentile maximum where that is higher (the original's slip, docs/original-bugs.md C2: fixed by default in play, kept here as the original wrote it); the exceptional Strength copied as it is to both its bytes (a dwarf's 100 not clamped: seen); all coins replaced by 300 platinum; the level at the last class change set to the highest level; the place in the party at joining; no items (Pool's are never read) and no hands readied; of Pool's effects only the racial ones kept. Not done here (the original works them out as the member loads; ours' engine for Curse not yet): the saves (a dwarf's or halfling's poison save worsened, original-bugs C4) and the thief skills by race (and the bytes 0xF2-0xF5).",
+	"from_size": 285,
+	"skip": ["memorized spells (Pool's 21 of Curse's 84)", "STR", "INT", "WIS", "DEX", "CON", "CHA", "exceptional STR", "coins", "items", "hands"],
+	"abilities": {"from": "0x10", "to": "0x10", "stride": 2},
+	"exceptional": {"from": "0x16", "to": ["0x1C", "0x1D"]},
+	"coins": {"at": "0xFB", "count": 7, "set": {"4": 300}},
+	"copy": [["level at the last class change", "0x73", "0xE6", 1]],
+	"party_place": "0x143",
+	"effects_kept": [18, 26, 47, 48, 97, 107, 124]
+}

@@ -88,15 +88,28 @@ func _load(game_path: String) -> void:
 	DS_HP_COUNT = table.hp_count
 	DS_HP_SIZE = table.hp_size
 	DS_HEADS = table.heads
+	if not load_ds(game_path):
+		return
+	ok = _byte(DS_CLASS_LISTS + 12) == 3   # dwarves: three classes
+
+
+## START.EXE's data segment alone (found by the race names at the game's "anchor"), for a table read without the
+## whole creation set (PoolImport's race limits, main chat 182). False when it isn't found.
+func load_ds(game_path: String) -> bool:
 	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join("START.EXE")))
 	if image.is_empty():
-		return
+		return false
 	var at := ItemNames._find(image, PackedByteArray([7]) + "Monster".to_ascii_buffer() + PackedByteArray([0, 0, 5]) + "Dwarf".to_ascii_buffer())
 	if at < 0:
-		return
+		return false
 	_ds = image
 	_base = at - GameData.ds_offset("creation", "anchor")
-	ok = _byte(DS_CLASS_LISTS + 12) == 3   # dwarves: three classes
+	return true
+
+
+## A byte of the data segment at a table's offset (load_ds first).
+func ds_byte(off: int) -> int:
+	return _byte(off)
 
 
 func _byte(off: int) -> int:
