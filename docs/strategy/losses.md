@@ -6,6 +6,22 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-02, the kobold king's throne room (8:13 4,3), party B: 1 loss, then won (Player 86)
+
+- **p86a2** (`p85_01_throne.plan` from `p2start/p84n1_k84door2`, key turns every round): **lost in the ballista
+  wave**. Turned in the horde's round 3: FAELAR's Stinking Cloud, ordered at 25,11 (out of the game's range: a diagonal
+  costs 1.5), got no TARGET and the tool's fallback aimed at figure 15 (29,12), whose 2x2 took TOMAS (29,13): helpless,
+  then 0 HP; a member inside a cloud can't be given a cure (no TARGET on his cell), and a cured unconscious member
+  stays out until the next wave: the volley then left TOMAS and FAELAR dying; stopped (P6). Fixed in the tool: the
+  core measures range as the game does; an area spell's fallback never takes one of ours. Logs `logs/p86a2.*`.
+- **p86a1** (the same): the horde won in round 8, the ballista wave won (two boars fighting on killed by blows: no
+  crash), the envoys' wave all but won (both envoys held, a troll killed, the last troll at 4 HP) when the tool looped
+  on ALWYN's shield (20 READYs, 1429.5 s): a tool stop, not a loss (fixed).
+- **p86a3 won all three waves** (horde in 3 rounds: NESSA's Fireball on 24,10 dropped 31 including a troll by fire,
+  which got no return timer; between waves GARRET's potion and five cures, the ballista wave met at 252 of 274: FAELAR's
+  Fireball on the boars, NESSA's cloud; the envoys' wave: TOMAS's then ALWYN's Hold Person on the envoys, boar d killed
+  while fighting on; NESSA down to the envoys' spells, unconscious): `p2start/p86a3_k84throne`.
+
 ## 2026-12-01, the kobold king's throne room again (8:13 4,3), party B: 1 loss and 3 crashes of the original (Player 85)
 
 - **p85c1, p85d1** (`p85_01_throne.plan` from `p2start/p84n1_k84door2`, the precheck, key turns every round from the

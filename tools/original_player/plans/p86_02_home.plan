@@ -1,0 +1,248 @@
+# Player 86: p85_01_throne with the leg home kept on a down (p86a3 won the throne room with NESSA down; the walk out's
+# first band then stopped the run: no `tripend`): from p86a3_k84throne, after k84throne, goal k84inn2.
+# Player 85: p84_02_throne with the pre-fight check at the door and the doctrine (docs/strategy/doctrine.md) deciding;
+# key turns every round (the Player decides each round from the field and the doctrine's lines).
+# Player 84, 2: M12c's kobold caves, trip 2: the west and the throne room (event 9, 4,3: three fights back to back,
+# 0x4A8D 0 -> 3, then the king escapes, 4: 0xA2DB), from trip 1's k84inn. Princess Fatima first (1,3, event 14: YES,
+# Jeremy; she leaves the party at the caves' exit, 0x99F5, so she is taken on the throne room's trip). No rest inside
+# (after the wyvern every rest is interrupted until the throne room's first fight, 0xB435). Haste and Prayer cast in
+# camp at the door (4,4). Home after: 0x4A8D = 4; the guards, the pit, the bottle and the wealth on trip 3.
+marker M12
+approved Lead 2026-12-01 17:02 (board: the outpost last in M12; the caves next)
+area 3:0
+rules ../../plans/playthrough.plan
+answer LARGE SMALL EXIT|LARGE
+answer WHAT CAVE WILL YOU ENTER|LARGE
+answer STEEP RUBBLED SLOPE|YES
+answer WE WILL PAY FOR A TRUCE|AGREE
+answer ESCORT YOU TO OUR TREASURE|FOLLOW
+answer THE KOBOLD DISLODGES IT AND PROCEEDS|YES
+answer AROUND THE CORNER IS OUR TREASURE|LET
+answer A DRUNKEN KOBOLD LIES HERE|SLIP
+answer DO YOU WISH AN ESCORT TO THE KING|NO
+answer SURRENDER OR DIE|FIGHT
+answer DEATH OR IMPRISONMENT|FIGHT
+answer BRASS BOTTLE JAMMED INTO A CRACK|PULL
+answer ARE YOU, PERCHANCE, VAMPIRES|NO
+answer SHE OFFERS TO JOIN YOUR BAND|YES
+answer IT CROAKS WEAKLY FOR WATER|GIVE
+answer AFTER IT IS DONE, IT LEAVES|LET
+answer TUNNEL IS TOO NARROW TO AVOID IT|DISARM
+answer WHO WILL DISARM THE TRAP|DURGIN
+answer HE LOOKS AT YOU PATIENTLY|PARLAY
+answer HE LOOKS AT YOU PATIENTLY|WAIT
+answer WHAT IS IT|type:SAVIOR
+answer DO YOU REALLY MEAN|YES
+answer WILL YOU CHAMPION ME|YES
+answer WHO WILL BE MY CHAMPION|GARRET
+answer THEY TURN TO DIVE BACK IN THE WATER|WAIT
+answer RUINED CASTLE|ENTER
+answer HIDDEN TUNNEL LEADING DOWN|NO
+answer PARTIALLY BLOCKED SET OF STAIRS|NO
+answer DEEP POOL OF WATER|NO
+answer BOAT DOCKED HERE|TAKE
+answer YOU SURPRISE A GROUP OF|WAIT
+answer DO YOU REALLY MEAN|YES
+answer THEY ARE WARY, BUT NOT HOSTILE|PARLAY
+answer WHO WILL TRY TO PICK THE LOCK|DURGIN
+answer BASH PICK EXIT|PICK
+answer BASH PICK KNOCK EXIT|PICK
+answer HOW WILL YOU OPEN THE LOCK|BREAK
+answer QUITE MAD|NO
+answer DO YOU INSIST HE COME|NO
+answer RECOVER FROM THE ALCHEMICAL POLLUTION|HIT
+answer HE TRIES TO ATTACK THE PARTY BUT YOU STOP HIM|ATTACK
+answer DRIDERS|FLEE
+answer WHAT DO YOU WANT TO DO|AVOID
+answer DO YOU SEEK HEALING|YES
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer YOU SPOT A GROUP OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+answerfrom OR ENTER THE GRAVEYARD|GRAVEYARD
+answerfrom OR ENTER THE GRAVEYARD|LEAVE
+answer HAUGHTY SLY NICE MEEK ABUSIVE|ABUSIVE
+answerfrom RUINED CASTLE|LEAVE
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+checkpoint k84inn
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+prepare
+checkpoint k84set healthy
+# p84f1: the walk's bands (8:27's cave mouth, the caves' wanderers) spent every attack spell before the door (NESSA and
+# TOMAS empty, FAELAR one Fireball); p84h1: sparing them on the walk let a displacer band drop NESSA: the walk spends
+# freely, the rest outside the caves (8:27 6,16) memorizes for the throne room
+spare none
+noshare on
+search off
+norest
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+walk 12,20
+walk 15,20
+step E
+area 8:27
+# the Lead 19:30: SEARCH was left on from 2:20's autosearch (the caves' kobolds 1 in 20 a step, not 1 in 60)
+search off
+cure
+walk 6,16
+# the Lead 18:40 (Jeremy): rest up outside the caves and memorize for all three fights: Sleep on the 1st level, Stinking
+# Cloud on the 2nd, Fireballs (and Haste) on the 3rd; the clerics' Hold Person kept for the envoys
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+heal
+prepare
+checkpoint k84out healthy
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER
+answerfrom DO YOU WANT TO LEAVE|NO
+step N
+area 8:13
+checkpoint k84in2
+# the slope is quiet now (0x4A18 = 1, 0xA990); the drunken kobold (12,9): SLIP PAST; the spikes (11,9): DURGIN
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER,CURE LIGHT WOUNDS
+# p84i1: the walk in from the rest outside cast every Cure Light Wounds after its bands (the walk's cures under
+# norest): none were left between the throne room's waves, and the ballista's volley left DURGIN at 2: no cures cast
+# on the way in (nocast), the clerics' ten kept for the CONTINUE rounds between the waves
+nocast
+walk 1,3 avoid 1,3,9
+checkpoint k84fatima
+walk 4,4 avoid 1,3,9
+checkpoint k84door
+# the Lead 19:34 (grade.py's flags at the door): ALWYN's Hammer +3 readied; PRINCESS FATIMA armed from NESSA's spares
+# (she leaves at the caves' exit); NESSA's other spares dropped (movement 3)
+ready ALWYN +HAMMER +3
+trade NESSA LONG SWORD +1|PRINCESS_FATIMA
+trade NESSA CHAIN MAIL|PRINCESS_FATIMA
+ready PRINCESS_FATIMA +LONG SWORD +1, +CHAIN MAIL
+drop NESSA CHAIN MAIL*2, LONG SWORD +0
+checkpoint k84door2
+nocast off
+spare none
+# p85a1: the door save had SEARCH on (8:13 isn't a marked area: its kobolds 1 in 20 steps); off before the check
+search off
+# Player 85: the pre-fight check (doctrine rule 2): the run stops unless armed, best weapons readied, picks memorized,
+# SEARCH off, movement 9+
+precheck waive=DURGIN:LOAD,GARRET:LOAD  # p85b1: their coins (the party fund) and spares slow them; no town at the door: next trip leaves them in town
+# p84s1 (the Lead 20:12, Jeremy: the casters hold the trolls down): the tool's hold-down (Player 38): a member in
+# `advance` walks onto a fallen focus figure nobody holds and stays there (given `rules` at its key turn)
+# p84d1-d3: with Princess Fatima in the party (seven) the camp's member selection missed TOMAS ('c' on an unchanged
+# CAST menu): Haste only from camp, Prayer in the fight
+campcast NESSA HASTE
+# p84e1, e2: lost the horde by the rules (the trolls in contact at once): key turns, Jeremy's way (poolrad.md section 3)
+keyturns on every
+step N
+keyturns off
+checkpoint k84throne
+# Player 86: a member down on the way out: the trip is already going home (the down rule's leg home)
+tripend k84throne
+cure
+walk 10,14 avoid 1,3,9,20
+# p84b1: out of the caves the party stands on 8:27 6,15, which asks for a cave again: EXIT (the old chain's way)
+answerfrom DO YOU WANT TO LEAVE|YES
+answerfrom LARGE SMALL EXIT|EXIT
+answerfrom WHAT CAVE WILL YOU ENTER|EXIT
+step S
+area 8:27
+cure
+walk 9,28
+step S
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint k84inn2 healthy

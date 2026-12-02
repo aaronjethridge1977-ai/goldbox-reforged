@@ -1348,6 +1348,32 @@ Lab `p86/` (copied from `p85/`). Unattended (the Lead's 04:01: the crash first).
 - **What the Player does:** a boar standing at 1-6 HP with effect 95 is killed before its timer runs out (a blow then
   takes the hp-zero path with the creature already disabled: no second free). The doctrine's E5 and the core carry it.
 
+**Layer 2 redrafted from sources** (`docs/strategy/doctrine.md`, for Jeremy to correct): the Cluebook (via
+ai-business-ideas research section 7), the CRPG Addict and the GOG thread (read again 2026-12-02), our *seen*/*code*
+lines, every line tagged; E1-E9 keep their ids (the core cites them), E10 special movers, E11 thri-kreen, E12 talk
+first. New *code* lines: a troll downed by fire or acid gets no return timer (EffTrollBurn); the boar fighting on.
+
+**The core and the tool** (`doctrine_tests.py` 10/10): step 1b, a foe fighting on (effect 95) is struck by everyone in
+reach, a fighter walks to it, a magic-user's Magic Missile; an attack order walks past adjacent kobolds when its target
+isn't adjacent; **spell range as the game measures it** (`in_range`: a straight step 2, a diagonal 3, within 2 x range
++ 1; Pathing's line walk); **an area spell's fallback aim never takes one of ours** (p86a2); a USE's shield re-ready
+gives up after two refused READYs (p86a1). Open for the core: step 1b sends everyone, holders too (p86a3 f03_r05: I
+kept GARRET on the troll's square by hand); `go` recomputes at each member's turn, so a Fireball meant for the trolls
+went to the envoys (p86a1 wave 3: casters weigh double).
+
+**The throne room** (`p85_01_throne.plan` from `p2start/p84n1_k84door2`, key turns every round; times from `date`):
+
+| run | result |
+|---|---|
+| p86a1 (04:17) | horde won in round 8, nobody down; ballista wave won (16 rounds; FAELAR to 0, cured to 1; **two boars fought on and were killed by blows: no crash**); envoys' wave: both boars slept and killed in round 1, both envoys held, troll a killed; **stopped by the tool** (ALWYN's shield re-ready looped, 1429.5 s) with troll b at 4 HP: not a loss |
+| p86a2 (04:40) | horde won in round 8, but **TOMAS under our own cloud** (the fallback aim) went to 0 and stayed out; ballista volley: TOMAS and FAELAR dying: **a loss** (stopped, P6) |
+| p86a3 (04:51) | **won all three waves**: horde in 3 rounds (NESSA's Fireball on 24,10 dropped 31, troll a by fire: no return timer); CONTINUE: GARRET's potion and five cures (252/274); ballista wave: FAELAR's Fireball on the boars and the kobolds, NESSA's cloud, the boar fighting on killed; envoys: TOMAS's and ALWYN's holds, the last boar killed while fighting on, both envoys killed; NESSA down (the envoys' spells). Checkpoint `k84throne` (869.1 s) -> `p2start/p86a3_k84throne`. The walk out's first band won, then the down rule stopped the run (no `tripend` leg) |
+| p86b1 (05:08) | `p86_02_home.plan` (`tripend k84throne` after the throne room) from `p86a3_k84throne`, goal `k84inn2`: see the board's Player line |
+
+Learnt (Inbox lines in poolrad.md): a member cured while unconscious stays out until the next wave (p86a1 FAELAR,
+p86a2 TOMAS); no cure reaches a member inside a Stinking Cloud (p86a2 ALWYN: no TARGET, the cast spent); a caster hit
+before his turn loses his CAST (the clerics' cures failed three rounds running in p86a1: cure from out of contact).
+
 ## Player 85 (2026-12-01): teaching the Player to play: the doctrine, the decision core, the pre-fight check, the turn report
 
 Jeremy (20:23, through the Lead): "We are going to have to teach the player to play." Lab `p85/` (`reload.txt`; `kf.sh`
