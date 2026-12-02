@@ -20,7 +20,9 @@ class_name PlanFight
 ##                                                             member's next line for that round then plays (CAST, AIM,
 ##                                                             GUARD ...: write it after the move), else DONE (QUIT)
 ##   magic on                                                  Alt-M at the first turn: QUICK members cast
-##   continue yes | no                                         CONTINUE BATTLE? answered so (default NO; main chat 98)
+##   continue yes | no | ask                                   CONTINUE BATTLE? answered so (default NO; main chat 98); ask
+##                                                             (with `ask`): asked of the orders' writer each time
+##                                                             (c<wave>_r<round>.json -> `continue yes|no`)
 ##   waves <n>                                                 follow n fights in a row (default 1; main chat 99): after a
 ##                                                             won fight, Enter past the texts, EXIT and NO at the
 ##                                                             treasure (left behind), until the next fight opens
@@ -49,7 +51,7 @@ const _DIR_KEYS := ["Up", "PageUp", "Right", "PageDown", "Down", "End", "Left", 
 
 
 static func _parse(path: String) -> Dictionary:
-	var plan := {"entries": [], "magic": false, "cont": false, "waves": 1, "ask": "", "ask_wait": 600.0}
+	var plan := {"entries": [], "magic": false, "cont": false, "cont_ask": false, "waves": 1, "ask": "", "ask_wait": 600.0}
 	var n := 0
 	var wave := 1
 	for raw in FileAccess.get_file_as_string(path).split("\n"):
@@ -73,6 +75,7 @@ static func _parse(path: String) -> Dictionary:
 			continue
 		if w[0].to_lower() == "continue":
 			plan.cont = w.size() > 1 and w[1].to_lower() == "yes"
+			plan.cont_ask = w.size() > 1 and w[1].to_lower() == "ask"
 			continue
 		if w.size() < 3:
 			push_warning("planfight: bad line: " + l)
@@ -365,8 +368,11 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 		var k := ""
 		var why := ""
 		if st == "continue":
-			k = "y" if plan.cont else "n"
-			why = "CONTINUE BATTLE: " + ("YES" if plan.cont else "NO")
+			var yes: bool = plan.cont
+			if plan.get("cont_ask", false) and plan.ask != "":
+				yes = await _ask_continue(main, plan, cs, wave)
+			k = "y" if yes else "n"
+			why = "CONTINUE BATTLE: " + ("YES" if yes else "NO")
 		elif st == "abort":
 			k = "y"
 			why = "ABORT SPELL: YES"
@@ -449,7 +455,8 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				# was ordered on the field of the turn it began. Ask again on this field (arena seed 50010002: both
 				# Fireballs went off on a troll by then in contact with our line).
 				var rk := "%s:%d" % [aw, cs._combat.round_no]
-				if plan.ask != "" and cs._spell_resolving and not reaimed.has(rk):
+				if plan.ask != "" and cs._spell_resolving and not reaimed.has(rk) and cs._combat.magic != null \
+						and cs._combat.magic.aim_kind(cs._spell_id) == "area":
 					reaimed[rk] = true
 					var on2: String = await _ask_aim(main, plan, cs, cs._combatants[cs._combat.active].who, cs._combat.round_no, wave, String(cur.get("arg", "")))
 					if on2 != "":
@@ -474,8 +481,12 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 					aim_seen.append(tj)
 				# First the nearest foe in the list; after a whole round of NEXT, the nearest of those NEXT lit (the list
 				# can hold figures NEXT never lights: main chat 165, a Stinking Cloud's NEXT ran 19 times without it).
+				# `ask` (Combat Chat 86): a helpful spell's square is one of ours (the spell's offensive flag, as the aim's own
+				# list, combat_screen _start_aim); Combat Chat 85's doctrine runs cured the kobold nearest the patient
+				var ours_wanted: bool = plan.ask != "" and cs._aim_for == "spell" and cs._combat.magic != null \
+						and cs._combat.magic.table.field(cs._spell_id, 14) == 0
 				for j in (cs._aim_list if aim_n < cs._aim_list.size() else aim_seen):
-					if cs._combatants[j].team == 0:
+					if (cs._combatants[j].team == 0) != ours_wanted:
 						continue     # a square's figure is a foe: never a cloud or a fireball on our own
 					if plan.ask != "" and _area_hits_ours(cs, cs._combatants[j].cell):
 						continue     # `ask`: never an area spell whose area (ours' own) holds one of ours
@@ -615,7 +626,7 @@ static func _ask(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, w
 		print("   PLANFIGHT ask: %s" % e.line)
 
 
-## `ask` at a begun spell's aim (Combat Chat 86): the field as <dir>/a<wave>_r<round>_<NAME>.json with "aim": the spell,
+## `ask` at a begun area spell's aim (Combat Chat 86; a pick spell, a cure or Hold Person, keeps its first aim): the field as <dir>/a<wave>_r<round>_<NAME>.json with "aim": the spell,
 ## "aimable": the snapshot numbers of the figures the aim can light), then <same>.orders: one line `NAME R aim @x,y` (the new aim) or `NAME R aim none` (EXIT: ABORT SPELL). Returns
 ## "@x,y", "none", or "" (no answer: the first order's aim stands).
 static func _ask_aim(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, wave: int, spell: String) -> String:
@@ -651,6 +662,31 @@ static func _ask_aim(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: in
 			print("   PLANFIGHT ask (the aim): %s" % line.strip_edges())
 			return "none" if w[3].to_lower() == "none" else w[3]
 	return ""
+
+
+## `continue ask` with `ask` (Combat Chat 86): CONTINUE BATTLE? (no foe standing) asked of the orders' writer: the field as
+## <dir>/c<wave>_r<round>.json, then <same>.orders: a line `continue yes` or `continue no` (none, or no file: NO).
+static func _ask_continue(main: Node, plan: Dictionary, cs, wave: int) -> bool:
+	var rnd: int = cs._combat.round_no
+	var base := "%s/c%02d_r%02d" % [plan.ask, wave, rnd]
+	if FileAccess.file_exists(base + ".orders"):
+		base += "_%d" % Time.get_ticks_msec()
+	var f := FileAccess.open(base + ".json", FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(ArenaWatch.snapshot(cs, "Fight %d, round %d: CONTINUE BATTLE?" % [wave, rnd])))
+	f.close()
+	print("   PLANFIGHT ask %s.json (CONTINUE BATTLE?)" % base)
+	var t_end := Time.get_ticks_msec() + int(float(plan.ask_wait) * 1000.0)
+	while not FileAccess.file_exists(base + ".orders") and Time.get_ticks_msec() < t_end:
+		await SafeWait.frame(main)
+	if not FileAccess.file_exists(base + ".orders"):
+		return false
+	for line in FileAccess.get_file_as_string(base + ".orders").split("\n"):
+		var w := line.strip_edges().to_lower().split(" ", false)
+		if w.size() >= 2 and w[0] == "continue":
+			return w[1] == "yes"
+	return false
 
 
 ## An area spell (the one being aimed) at `cell` would take one of ours not dead (ours' own area, combat_spells.gd).

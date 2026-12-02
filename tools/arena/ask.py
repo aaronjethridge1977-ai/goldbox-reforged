@@ -13,7 +13,10 @@ mode is just "write the orders"; this is the doctrine doing it.
 A begun spell's aim (Combat Chat 86): a spell with a casting time (Fireball) goes off at the caster's next turn;
 plan_fight then writes <dir>/a<wave>_r<round>_<NAME>.json (the field now, "aim": the spell) and this answers
 `NAME R aim @x,y` (the doctrine's aim on the new field, among the foes the aim can light ("aimable"); for a blast already begun, the best square that keeps every one
-of ours out, the doctrine's bar for starting one dropped) or `NAME R aim none` (EXIT: ABORT SPELL). Stops when <dir>/STOP exists or after S seconds with
+of ours out, the doctrine's bar for starting one dropped) or `NAME R aim none` (EXIT: ABORT SPELL).
+
+CONTINUE BATTLE? (plan `continue ask`; scenario control "continue": "ask"): <dir>/c<wave>_r<round>.json, answered
+`continue yes` while the doctrine's no-foe turn would still cure someone (at most MAX_CONTINUE rounds a wave), else no. Stops when <dir>/STOP exists or after S seconds with
 no new field (default 900).
 """
 import json, os, re, sys, time
@@ -23,6 +26,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "original_player"))
 import doctrine  # noqa: E402  (pure: reads a snapshot, returns an order)
 
 NAME_RE = re.compile(r"^([fa])(\d+)_r(\d+)_(.+)\.json$")
+CONT_RE = re.compile(r"^c(\d+)_r(\d+)(_\d+)?\.json$")
+MAX_CONTINUE = 12       # CONTINUE rounds a wave at most (a cure walk that never arrives)
 
 
 def plan_lines(order, who, rnd, me):
@@ -86,7 +91,47 @@ def reaim(snap, who, spell):
     return None, "no square for the %s that keeps ours out: ABORT" % sp
 
 
+def answer_continue(path, log, state):
+    """CONTINUE BATTLE? (no foe standing): YES while the doctrine's no-foe turn (rule 15, between waves) would still
+    cure someone (cast, or walk to him with a cure), at most MAX_CONTINUE rounds a wave; else NO."""
+    m = CONT_RE.search(os.path.basename(path))
+    wave, rnd = int(m.group(1)), int(m.group(2))
+    try:
+        snap = json.load(open(path))
+    except ValueError:
+        return False
+    st = state.setdefault(wave, {})
+    n = st.get("continues", 0)
+    why = "no one to cure: NO"
+    yes = False
+    if n >= MAX_CONTINUE:
+        why = "%d CONTINUE rounds: NO" % n
+    else:
+        for f in snap["figs"]:
+            if f["n"] > snap["party_n"] or not doctrine.up(f):
+                continue
+            try:
+                o = doctrine.decide(snap, f["name"], dict(st))
+            except Exception as e:
+                o = {"do": "guard", "why": "doctrine error: %r" % e}
+            if (o.get("do") == "cast" and "CURE" in o.get("what", "").upper()) or \
+                    (o.get("do") == "move" and "cure" in o.get("why", "")):
+                yes, why = True, "%s: %s" % (f["name"], o.get("why", ""))
+                break
+    if yes:
+        st["continues"] = n + 1
+    tmp = path[:-5] + ".orders.tmp"
+    with open(tmp, "w") as f:
+        f.write("# doctrine: %s\ncontinue %s\n" % (why, "yes" if yes else "no"))
+    os.rename(tmp, path[:-5] + ".orders")
+    log.write(json.dumps({"wave": wave, "round": rnd, "continue": yes, "why": why}) + "\n")
+    log.flush()
+    return True
+
+
 def answer(path, log, state):
+    if CONT_RE.search(os.path.basename(path)):
+        return answer_continue(path, log, state)
     m = NAME_RE.search(os.path.basename(path))
     kind, wave, rnd, who = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4).replace("_", " ")
     try:
@@ -134,7 +179,7 @@ def main():
     last = time.time()
     with open(os.path.join(d, "ask.log"), "a") as log:
         while not os.path.exists(os.path.join(d, "STOP")) and time.time() - last < quit_after:
-            todo = sorted(f for f in os.listdir(d) if NAME_RE.search(f)
+            todo = sorted(f for f in os.listdir(d) if (NAME_RE.search(f) or CONT_RE.search(f))
                           and not os.path.exists(os.path.join(d, f[:-5] + ".orders")))
             for f in todo:
                 if answer(os.path.join(d, f), log, state):
