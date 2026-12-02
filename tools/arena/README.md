@@ -90,6 +90,8 @@ those waves (with `keep` n: while the party has n or fewer), its CONTINUE answer
     kobolds placed 2 + 4, 4 trolls + 20 kobolds placed 3 + 2): results.jsonl's `placed` lists each fight's foes and the
     summary says PLACED FEWER FOES. A staged fight takes a `prelude` too (keys walked before the fight is staged), to
     stand on an open square first; the drills want a save at an open square of an area whose monster file has the foe.
+    **From the door save, `"prelude": "s,right,right,up,up"`** (SEARCH off, two steps E to 6,4 facing E) places 30
+    kobolds + 4 trolls in full (the door square 8 kobolds and no troll; 3,4 W 20 kobolds; Combat Chat 87's stageprobe).
   - `script`: the area's own fight: `prelude` (ours' `--keys` words, comma-separated: the walk into it from the save),
     `waves` (fights in a row, as plan_fight's `waves`). Needs `control.plan`.
 - `control`: `ask` (**the interactive mode**: every member's turn asks: `"doctrine"` answers with the Player's
@@ -144,6 +146,8 @@ Beyond those:
 | `pool_throne_room_doctrine_haste`, **Combat Chat 87** (the door routine first: SEARCH off, NESSA's HASTE on six) | 10 | **4 won**, 3 lost, **3 stalled in wave 2** (six KOBOLD LEADERs in the walled corner at 2-5,1-2; `move to` walked the straight steps up the wrong diagonal channel and back each round: fixed, ask mode walks the shortest path from the first step); wave 3 won 4 of 7 |
 | `pool_throne_room_haste_fireball` (Combat Chat 87; and the Player's one hand order of p86a3, NESSA's round-1 Fireball on 24,10, `control.fixed`) | 10 | **4 won** (one counted lost: a risen boar outlived its rounds); no stalls; wave 3 won 5 of 9 |
 | `pool_throne_room_haste_reserve` (Combat Chat 87; and no Stinking Cloud or Fireball in wave 2, the last 2 Cure Light Wounds kept, `control.reserve`) | 10 | **5 won**; one lost in wave 2 (no cloud or Fireball on the boars); **wave 3 entered with 2 Fireballs, 1-2 clouds and 1-2 cures, and still won 5 of 9** |
+| `pool_kobold_crowd_doctrine`, **Combat Chat 87** (staged at 6,4, two steps E of the door: all 40 placed) | 10 | **10 won**, 8 rounds, 14.7 HP lost, nobody down, **no spell cast**: the sweeps alone (a crowd of kobolds is weapons' work, as Jeremy's guidance) |
+| `pool_trolls4_doctrine`, **Combat Chat 87** (at 6,4: 4 trolls + 20 kobolds all placed; Combat 86's door run placed 3 + 2) | 10 | **9 won**, 9.9 rounds, 89.9 HP lost in the wins (1.9 down a win); seed 50010004 lost in round 31 |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of

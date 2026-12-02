@@ -2,7 +2,7 @@
   "format": "gbr-arena-scenario/1",
   "name": "pool_trolls4_doctrine",
   "game": "poolrad",
-  "about": "Drill: the throne room's first wave at its own troll count (4 trolls, 20 kobolds; the real wave has 35 kobolds and 11 KOBOLD LEADERs). Party A at the throne room's door (p84n1_k84door2), staged in the kobold caves (MON8: 0 KOBOLD, 31 TROLL), no camp Haste. Every party turn ordered by the Player's doctrine (Combat Chat 86).",
+  "about": "Drill: the throne room's first wave at its own troll count (4 trolls, 20 kobolds; the real wave has 35 kobolds and 11 KOBOLD LEADERs). Party A at the throne room's door (p84n1_k84door2), staged in the kobold caves (MON8: 0 KOBOLD, 31 TROLL), no camp Haste. Every party turn ordered by the Player's doctrine (Combat Chat 86). Combat Chat 87: staged two steps E of the door save, at 6,4 facing E (SEARCH off first), where 30 kobolds and 4 trolls are all placed (the door square placed 8 kobolds and no troll).",
   "party": {
     "save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2",
     "slot": "H"
@@ -19,7 +19,8 @@
         "count": 20
       }
     ],
-    "distance": 1
+    "distance": 1,
+    "prelude": "s,right,right,up,up"
   },
   "control": {
     "ask": "doctrine",
