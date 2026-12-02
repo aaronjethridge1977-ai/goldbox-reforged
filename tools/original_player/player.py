@@ -282,6 +282,23 @@ class Player:
             self.search_areas = set(MK.search_areas())
             self.search_tries = 0
         a = "%s:%d" % self.area()
+        # Player 84 (the Lead 19:30: p84's runs walked 8:27 and the caves with SEARCH on from 2:20's autosearch, 1 in 20
+        # a step for the caves' kobolds instead of 1 in 60, ECL8 block 13 0xB3AB): SEARCH turned on here goes off again
+        # on the first walking screen of an area the chart doesn't mark (a plan's own `search on` is left alone)
+        auto = getattr(self, "auto_search_area", None)
+        if auto and a != auto and a not in self.search_areas:
+            if self.g.searching() != 1:
+                self.auto_search_area = None
+                self.search_tries = 0
+                return None
+            self.search_tries += 1
+            if self.search_tries > 3:
+                if self.search_tries == 4:
+                    self.note("report", "SEARCH off: 3 presses left 0x6DCA at %d in %s (given up)" % (
+                        self.g.searching(), a))
+                return None
+            self.searching = False
+            return "s", "SEARCH off (%s: left %s, the chart's SEARCH area)" % (a, auto)
         if a not in self.search_areas or self.g.searching() == 1:
             self.search_tries = 0
             return None
@@ -293,6 +310,7 @@ class Player:
             return None
         self.search_tries += 1
         self.searching = True
+        self.auto_search_area = a
         return "s", "SEARCH on (%s: the treasure chart's hidden finds)" % a
 
     def walk(self, st):

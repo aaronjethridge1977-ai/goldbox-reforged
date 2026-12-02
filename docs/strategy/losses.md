@@ -6,6 +6,32 @@ fight together): the date and the fight; the film (a replay of the run's keys in
 on D:, not committed); the plan; `grade.py`'s lines at the door; the logs; one line on the round it turned. The
 write-ups behind each are in `stuck-fights.md`; the Player lane keeps this file.
 
+## 2026-12-01, the kobold king's throne room (8:13 4,3, event 9: the horde, the ballista wave, the envoys), party B: 5 losses in a row, stopped for the Lead (Player 84)
+
+- **The way there:** the LARGE cave lands east of the rubble slope (8:13 10,15; ECL8 block 27 0x9DAF), so the wyvern is
+  the first fight there (the slope wakes it either way, ECL8 block 13 0xA998, 0xA952): won on trip 1 by key turns
+  (p84b1; p84a1 lost FAELAR to its sting), the nest taken (0x4A8E = 2). After it no rest inside until the throne room's
+  first fight (0xB435): every try walked in from town or from a rest outside (8:27 6,16, the Lead 18:40).
+- **p84e1, p84e2** (`p84_02_throne.plan` from p84d1's k84door, the rules, no key turns): wiped in the horde (4 trolls,
+  35 kobolds, 11 leaders). The walk in had spent every attack spell (the tool's QUICK after nine idle turns cast NESSA's
+  Haste and Fireball; the rules' spells on the walk's kobold bands).
+- **p84i1** (from the rest outside, key turns, Jeremy's way): the horde won with nobody down; the ballista wave's volley
+  (DAMAGE 7,2,6: 2-21 each) then five boars at the line: DURGIN at 0, no Cure Light Wounds left (the walk's cures after
+  each band, the CONTINUE rounds' cures). Stopped.
+- **p84l1** (the cures kept: `nocast`, `spare CURE LIGHT WOUNDS`, tactics.py fixed): troll c hit NESSA before her turn
+  (0 HP, no CAST); the trolls fell, but twenty rounds of mopping up sleeping kobolds let a fallen troll rise at full
+  HP (26 -> 36) and drop four members: **fallen trolls get up again while the fight lasts** (*seen*: p84l1.log 920.6 s, figure 10 TROLL fallen then standing at 26 HP; second look p84m1 field f02_r04, figure 8 TROLL fallen then 36/36).
+- **p84m1** (from the door save, the Lead 19:28): the horde won (all four trolls down together ends it); the ballista
+  wave from GARRET 19, FAELAR 10, PRINCESS FATIMA 9 and no cures left (the CONTINUE rounds between the risen trolls
+  spent them): stopped in its round 5 (GARRET 9, NESSA 4, 50 kobolds standing).
+- **The round it turned, every try:** the ballista wave starts from whatever the horde left, with no camp; ten Cure
+  Light Wounds don't cover the horde, the volley and the boars. Unused all along: ALWYN's 3 Potions of Healing and
+  Potion of Extra Healing, DURGIN's 2 Potions of Extra Healing, NESSA's Potion of Speed, the clerical scrolls (7 with
+  ALWYN, 5 with DURGIN, 5 with NESSA; unread). Gear the door's grade flagged: ALWYN's Hammer +3 not readied, PRINCESS
+  FATIMA unarmed, NESSA movement 3.
+- Logs `~/gbr/player_lab/logs/p84{e,i,l,m}1.*`, key-turn fields `logs/p84{i,l,m}1.field/`; door save
+  `p2start/p84l1_k84door` (spells and cures whole); reload list `p84/reload.txt`.
+
 ## 2026-12-01, the Zhentil outpost's dwarf and commandant (6:28, M12a), party B: 5 losses in a row, stopped for the Lead (Player 83)
 
 - **Jeremy's way** (`p83_01_outpost.plan`: RELAX, the dinner, the night's two fights, then walk 5,0 <-> 6,0 for the

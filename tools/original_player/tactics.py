@@ -53,7 +53,12 @@ def figures(mem):
                     "cl": r[0x96], "mu": r[0x9B], "fi": max(r[0x98], r[0x99], r[0x9A]),
                     "fp": max(1, min(4, r[0x6C] & 7)),
                     "max": r[0x32], "memo": bytes(r[0x17:0x2C]), "lv": r[0x73], "race": r[0x2E],
-                    "raw72": bytes(r[0x72:0x76]).hex()})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
+                    "raw72": bytes(r[0x72:0x76]).hex(),
+                    # Player 84 (the spell gate): the record's current THAC0 and AC (+0x110, +0x111: 60 - value, as
+                    # gear.py's sheet_thac0 / sheet_ac), attacks x2 (+0xA1) and damage dice (+0xA3, +0xA5, +0xA7: a
+                    # monster's own; a character's are bare hands, its weapon is estimated)
+                    "thac0": 60 - r[0x110], "ac": 60 - r[0x111], "att2": r[0xA1],
+                    "dice": (r[0xA3], r[0xA5], r[0xA7])})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
     return out
 
 
@@ -417,6 +422,82 @@ def _is_drainer(f):
     return any(m in f["name"].upper() for m in DRAINERS)
 
 
+# -- Player 84: the spell gate (the Lead 19:39, Jeremy: "the tool is currently throwing away spells") ---------------
+# At each caster's menu: weapons only (no spell) when the fight is cheap. The estimate: (a) the rounds the party's
+# weapons need (fighters sweep foes under 1 HD: a blow a fighter level, a hit kills one); (b) the damage the foes deal
+# in those rounds (each standing foe's hit chance against the party's mean AC x its damage, the foes thinning out
+# evenly); (c) whether the foes touching one member could drop him before his next turn. Weapons only when (b) is
+# under GATE_SHARE of the party's HP, (c) is no, and no foe has a special (drain, poison, paralysis, breath, spells:
+# GATE_SPECIAL by name). `spare` (the plan's reserve) is never spent either way. OP_GATE=0 turns the gate off.
+GATE = os.environ.get("OP_GATE", "1") != "0"
+GATE_SHARE = 0.15
+GATE_SPECIAL = ("WIGHT", "GHOUL", "SPECTRE", "WRAITH", "VAMPIRE", "WYVERN", "BASILISK", "COCKATRICE", "SPIDER",
+                "MEDUSA", "DRAGON", "MAGE", "MAGIC", "CLERIC", "PRIEST", "SHAMAN", "ACOLYTE", "TROLL", "OGRE",
+                "GIANT", "MUMMY", "BANSHEE", "WOLFWERE", "WEREWOLF", "WERERAT", "LICH", "BEHOLDER", "ETTIN",
+                "HELL HOUND", "CARRION", "OWLBEAR", "DISPLACER", "MINOTAUR", "COMMANDANT", "AL-HYAM", "ENVOY",
+                "DUNG", "WYVERN", "BLACK", "BLUE", "GREEN", "RED", "WHITE")
+
+
+def _hit(thac0, ac):
+    return max(0.05, min(0.95, (21 - (thac0 - ac)) / 20.0))
+
+
+def _dice(d):
+    n, sides, b = d
+    return n * (sides + 1) / 2.0 + (b - 256 if b > 127 else b) if n and sides else 1.5
+
+
+def _weapon(f):
+    """A member's expected damage a hit (v1: by class; the record holds bare hands, not the readied weapon)."""
+    if f.get("fi"):
+        return 7.0
+    if f.get("cl"):
+        return 5.0
+    return 3.0
+
+
+def gate(party, foes):
+    """(weapons_only, line) for the fight as it stands."""
+    up = [a for a in party if _up(a)]
+    if not up or not foes:
+        return False, ""
+    special = [f["name"] for f in foes if any(w in f["name"].upper() for w in GATE_SPECIAL)]
+    if special:
+        return False, "gate: spells (a special foe: %s)" % special[0]
+    php = sum(a["hp"] for a in up)
+    pac = sum(a.get("ac", 5) for a in up) / float(len(up))
+    trash = [f for f in foes if f.get("lv", 1) == 0 or f["hp"] <= 4]
+    big = [f for f in foes if f not in trash]
+    fac = sum(f.get("ac", 5) for f in foes) / float(len(foes))
+    kill = 0.0      # trash foes killed a round
+    dmg = 0.0       # hit points a round on the rest
+    for a in up:
+        blows = max(1, a.get("att2", 2)) / 2.0
+        ph = _hit(a.get("thac0", 20), fac)
+        if a.get("fi") and trash:
+            kill += a["fi"] * ph
+        else:
+            kill += blows * ph * (1 if trash else 0)
+        dmg += blows * ph * _weapon(a)
+    big_hp = sum(f["hp"] for f in big)
+    rounds = (len(trash) / kill if trash and kill else 0.0) + (big_hp / dmg if big and dmg else 0.0)
+    rounds = max(1.0, rounds)
+    per = sum(max(1, f.get("att2", 2)) / 2.0 * _hit(f.get("thac0", 20), pac) * _dice(f.get("dice", (1, 4, 0)))
+              for f in foes if not helpless(f))
+    taken = per * rounds / 2.0 + per * 0.5
+    worst = None
+    for a in up:
+        near = [f for f in foes if _dist(a, f) <= 1 and not helpless(f)]
+        most = sum(max(1, f.get("att2", 2)) / 2.0 * (lambda d: d[0] * d[1] + (d[2] - 256 if d[2] > 127 else d[2]))(
+            f.get("dice", (1, 4, 0))) for f in near)
+        if near and most >= a["hp"]:
+            worst = a["name"]
+    ok = taken < GATE_SHARE * php and worst is None
+    line = "gate: %s (%.1f rounds, est %d HP of %d%s)" % ("weapons" if ok else "spells", rounds, taken, php,
+                                                       "; %s could drop" % worst if worst else "")
+    return ok, line
+
+
 class Tactics:
     def __init__(self, log):
         self.log = log
@@ -533,8 +614,10 @@ class Tactics:
         """The spell this member should cast now, or None (QUICK)."""
         figs, party, foes = self._sides(p)
         me = next((f for f in party if f["name"] == member), None)
+        # (Player 84, p84k1: the CONTINUE rounds after the walk's bands spent the cures `spare` kept for the throne
+        # room's waves: a spared Cure Light Wounds waits here too)
         if me is not None and not foes and CLW in me.get("memo", b"") and _hurt(party) \
-                and (member, "CURE LIGHT WOUNDS") not in self.refused:
+                and (member, "CURE LIGHT WOUNDS") not in self.refused and "CURE LIGHT WOUNDS" not in SPARE:
             return "CURE LIGHT WOUNDS"     # Player 38: the continued battle between waves (CONTINUE BATTLE: YES)
         if me is not None and not foes and PREP:
             self._party = party
@@ -544,6 +627,16 @@ class Tactics:
                     return spell
         if me is None or not foes:
             return None
+        if GATE:
+            ok, line = gate(party, foes)
+            if line and line.split(" (")[0] != getattr(self, "_gate_last", None):
+                self._gate_last = line.split(" (")[0]
+                try:
+                    p.note("tactics", line)
+                except Exception:
+                    pass
+            if ok:
+                return None       # weapons only: the member's blows by the rules
         known = self.spells.get(member)       # the spells seen in this member's CAST list (None: not looked yet)
         contact = any(_dist(a, f) <= 1 for a in party if _up(a) for f in foes)
         prio = self.priority

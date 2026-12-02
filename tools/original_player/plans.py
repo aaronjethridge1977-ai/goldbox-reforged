@@ -473,6 +473,7 @@ class Search:
         # 4:2's bands came at 1 in 5 a step): the game's own flag (0x6DCA, game.searching()) decides, 3 presses at most
         if (p.g.searching() == 1) == self.on:
             p.searching = self.on
+            p.auto_search_area = None     # Player 84: the plan's own SEARCH state now (autosearch leaves it alone)
             return True, None, ""
         self.tries = getattr(self, "tries", 0) + 1
         if self.tries > 3:

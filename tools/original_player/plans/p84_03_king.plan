@@ -170,6 +170,8 @@ walk 12,20
 walk 15,20
 step E
 area 8:27
+# the Lead 19:30: SEARCH was left on from 2:20's autosearch (the caves' kobolds 1 in 20 a step, not 1 in 60)
+search off
 cure
 walk 6,16
 answerfrom DO YOU WANT TO LEAVE|NO
@@ -181,8 +183,9 @@ walk 6,2 avoid 1,3,20
 cure
 checkpoint k84gdoor
 spare none
+# p84d1-d3: with Princess Fatima in the party (seven) the camp's member selection missed TOMAS ('c' on an unchanged
+# CAST menu): Haste only from camp, Prayer in the fight
 campcast NESSA HASTE
-campcast TOMAS PRAYER
 step E
 checkpoint k84guards
 cure

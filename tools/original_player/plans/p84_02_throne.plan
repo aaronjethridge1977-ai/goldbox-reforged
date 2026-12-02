@@ -148,7 +148,10 @@ picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT 
 picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
 prepare
 checkpoint k84set healthy
-spare FIREBALL,HASTE
+# p84f1: the walk's bands (8:27's cave mouth, the caves' wanderers) spent every attack spell before the door (NESSA and
+# TOMAS empty, FAELAR one Fireball); p84h1: sparing them on the walk let a displacer band drop NESSA: the walk spends
+# freely, the rest outside the caves (8:27 6,16) memorizes for the throne room
+spare none
 noshare on
 search off
 norest
@@ -170,24 +173,49 @@ walk 12,20
 walk 15,20
 step E
 area 8:27
+# the Lead 19:30: SEARCH was left on from 2:20's autosearch (the caves' kobolds 1 in 20 a step, not 1 in 60)
+search off
 cure
 walk 6,16
+# the Lead 18:40 (Jeremy): rest up outside the caves and memorize for all three fights: Sleep on the 1st level, Stinking
+# Cloud on the 2nd, Fireballs (and Haste) on the 3rd; the clerics' Hold Person kept for the envoys
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+heal
+prepare
+checkpoint k84out healthy
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER
 answerfrom DO YOU WANT TO LEAVE|NO
 step N
 area 8:13
 checkpoint k84in2
 # the slope is quiet now (0x4A18 = 1, 0xA990); the drunken kobold (12,9): SLIP PAST; the spikes (11,9): DURGIN
-spare FIREBALL,HASTE,HOLD PERSON
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER,CURE LIGHT WOUNDS
+# p84i1: the walk in from the rest outside cast every Cure Light Wounds after its bands (the walk's cures under
+# norest): none were left between the throne room's waves, and the ballista's volley left DURGIN at 2: no cures cast
+# on the way in (nocast), the clerics' ten kept for the CONTINUE rounds between the waves
+nocast
 walk 1,3 avoid 1,3,9
-cure
 checkpoint k84fatima
 walk 4,4 avoid 1,3,9
-cure
 checkpoint k84door
+# the Lead 19:34 (grade.py's flags at the door): ALWYN's Hammer +3 readied; PRINCESS FATIMA armed from NESSA's spares
+# (she leaves at the caves' exit); NESSA's other spares dropped (movement 3)
+ready ALWYN +HAMMER +3
+trade NESSA LONG SWORD +1|PRINCESS_FATIMA
+trade NESSA CHAIN MAIL|PRINCESS_FATIMA
+ready PRINCESS_FATIMA +LONG SWORD +1, +CHAIN MAIL
+drop NESSA CHAIN MAIL*2, LONG SWORD +0
+checkpoint k84door2
+nocast off
 spare none
+# p84d1-d3: with Princess Fatima in the party (seven) the camp's member selection missed TOMAS ('c' on an unchanged
+# CAST menu): Haste only from camp, Prayer in the fight
 campcast NESSA HASTE
-campcast TOMAS PRAYER
+# p84e1, e2: lost the horde by the rules (the trolls in contact at once): key turns, Jeremy's way (poolrad.md section 3)
+keyturns on every
 step N
+keyturns off
 checkpoint k84throne
 cure
 walk 10,14 avoid 1,3,9,20
