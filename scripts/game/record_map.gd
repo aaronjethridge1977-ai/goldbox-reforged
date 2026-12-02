@@ -41,6 +41,12 @@ static func items_extension() -> String:
 	return String(_table.get("items", "ITM"))
 
 
+## The extension of the game's effects file beside a record (Pool's SPC; Curse's FX, the same 9-byte records).
+static func effects_extension() -> String:
+	_load()
+	return String(_table.get("effects", "SPC"))
+
+
 ## A record of the game as the engine keeps it: the table's fields copied to their engine offsets, the rest 0.
 ## Pool's (no table) comes back as it is.
 static func to_engine(d: PackedByteArray) -> PackedByteArray:
