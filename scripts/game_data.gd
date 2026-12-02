@@ -1,17 +1,88 @@
 class_name GameData
 extends RefCounted
-## Locates the player's own Pool of Radiance (DOS) data folder.
+## Which game is loaded, and the player's own DOS data folder for it.
 ##
-## Search order:
+## The game (main chat 181, Jeremy 2026-12-01 17:51: Curse loads in our engine): Pool of Radiance
+## ("poolrad") unless one of these names another, first found wins:
+##   1. Command line:  --game=curse  (after `--` when run from the editor)
+##   2. Environment:   GBR_GAME=curse (as the lab's tools; "pool" is Pool too)
+##   3. Settings file: user://settings.cfg, key [game] id
+## Each game's description is content: res://content/<id>/game.json (its title, its folder, the file
+## that marks it, the offsets of the tables read from its START.EXE). Its other content files
+## (areas, quests, wall marks) sit beside it: content_file().
+##
+## The folder's search order:
 ##   1. Command line:  --game-path="D:/path/to/POOLRAD"  (after `--` when run from the editor)
-##   2. Settings file: user://settings.cfg, key [game] path
-##   3. Default:       "<project folder>/Pool of Radiance/POOLRAD" (the GOG install copied beside the project),
-##                     or the same path beside the executable in exported builds
+##   2. Settings file: user://settings.cfg, key [game] path (Pool), path_<id> (another game)
+##   3. Default:       "<project folder>/<the game's folder>" (Pool: "Pool of Radiance/POOLRAD", the GOG
+##                     install copied beside the project), or the same path beside the executable in exported builds
 
-const DEFAULT_SUBPATH := "Pool of Radiance/POOLRAD"
 const SETTINGS_PATH := "user://settings.cfg"
-## A file every DOS copy of Pool of Radiance has; used to confirm the folder is right.
-const MARKER_FILE := "GEO1.DAX"
+const DEFAULT_GAME := "poolrad"
+## The names the game setting takes for each game (the lab's GBR_GAME says "pool").
+const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse", "coab": "curse"}
+
+static var _game_id := ""
+static var _game := {}
+
+
+## The loaded game's id ("poolrad", "curse"): the content folder's name.
+static func game_id() -> String:
+	if _game_id == "":
+		_game_id = _pick_game()
+	return _game_id
+
+
+## The loaded game's description (content/<id>/game.json), {} when it has none.
+static func game() -> Dictionary:
+	if _game.is_empty():
+		var data = JSON.parse_string(FileAccess.get_file_as_string(content_file("game.json")))
+		_game = data if data is Dictionary else {}
+	return _game
+
+
+## A content file of the loaded game: res://content/<id>/<file>.
+static func content_file(file: String) -> String:
+	return "res://content/%s/%s" % [game_id(), file]
+
+
+## A table's offset in START.EXE's data segment, from the game's description ("start_exe" -> group -> name,
+## written "0x0F03"); -1 when the game has none (its rules aren't read yet).
+static func ds_offset(group: String, name: String) -> int:
+	var g = game().get("start_exe", {}).get(group, {})
+	if not g is Dictionary or not g.has(name):
+		return -1
+	return String(g[name]).hex_to_int()
+
+
+static func _pick_game() -> String:
+	var want := ""
+	for arg in OS.get_cmdline_user_args() + OS.get_cmdline_args():
+		if arg.begins_with("--game="):
+			want = arg.trim_prefix("--game=")
+			break
+	if want == "":
+		want = OS.get_environment("GBR_GAME")
+	if want == "":
+		var config := ConfigFile.new()
+		if config.load(SETTINGS_PATH) == OK:
+			want = str(config.get_value("game", "id", ""))
+	return String(GAME_ALIASES.get(want.to_lower(), DEFAULT_GAME))
+
+
+## The game's folder beside the project ("Pool of Radiance/POOLRAD").
+static func default_subpath() -> String:
+	return String(game().get("folder", "Pool of Radiance/POOLRAD"))
+
+
+## A file every DOS copy of the game has; used to confirm the folder is right (Pool: GEO1.DAX).
+static func marker_file() -> String:
+	return String(game().get("marker", "GEO1.DAX"))
+
+
+## The settings key holding the game's folder: Pool's stays "path".
+static func _path_key() -> String:
+	return "path" if game_id() == DEFAULT_GAME else "path_" + game_id()
 
 
 static func find_game_path() -> String:
@@ -22,7 +93,11 @@ static func find_game_path() -> String:
 
 
 static func is_valid_game_path(path: String) -> bool:
-	return path != "" and exists(path.path_join(MARKER_FILE))
+	if path == "" or not exists(path.path_join(marker_file())):
+		return false
+	# A file the game hasn't and a sibling game has (Curse: GEO1.DAX, Pool's), so a Pool folder isn't taken for Curse.
+	var marker_not := String(game().get("marker_not", ""))
+	return marker_not == "" or not exists(path.path_join(marker_not))
 
 
 ## The game's files are looked up without regard to case (Lead, 2026-11-19, chat 67): a Linux
@@ -72,7 +147,7 @@ static func list_files(path: String, extension: String = "") -> PackedStringArra
 static func save_game_path(path: String) -> void:
 	var config := ConfigFile.new()
 	config.load(SETTINGS_PATH)
-	config.set_value("game", "path", path)
+	config.set_value("game", _path_key(), path)
 	config.save(SETTINGS_PATH)
 
 
@@ -83,8 +158,8 @@ static func _candidates() -> PackedStringArray:
 			result.append(arg.trim_prefix("--game-path=").trim_prefix("\"").trim_suffix("\""))
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) == OK:
-		result.append(str(config.get_value("game", "path", "")))
-	result.append(ProjectSettings.globalize_path("res://").path_join(DEFAULT_SUBPATH))
+		result.append(str(config.get_value("game", _path_key(), "")))
+	result.append(ProjectSettings.globalize_path("res://").path_join(default_subpath()))
 	# Exported builds: look beside the executable.
-	result.append(OS.get_executable_path().get_base_dir().path_join(DEFAULT_SUBPATH))
+	result.append(OS.get_executable_path().get_base_dir().path_join(default_subpath()))
 	return result
