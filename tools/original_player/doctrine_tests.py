@@ -84,6 +84,22 @@ def main():
                 {m: (x.get("do"), x.get("cells"), x.get("why")) for m, x in o.items()})
         else:
             skipped += 1
+    # 6. Player 86 (p86a2 f01_r01: FAELAR's cloud ordered at 25,11 from 28,14 got no TARGET: the game's range counts a
+    #    diagonal 1.5): every area spell's cell is in the game's range and has none of ours inside
+    s = snap("p86a2", "f01_r01")
+    if s:
+        o = D.plan_round(s)
+        ours = [(f["x"], f["y"]) for f in s["figs"][:s.get("party_n", 7)]]
+        bad = []
+        for m, x in o.items():
+            if x.get("what") == "STINKING CLOUD":
+                me = [f for f in s["figs"] if f["name"] == m][0]
+                c = tuple(x["cells"][0])
+                if not D.in_range(me, c, 3) or any(0 <= q[0] - c[0] <= 1 and 0 <= q[1] - c[1] <= 1 for q in ours):
+                    bad.append((m, c))
+        fails += not check("p86a2 f1 r1: the clouds in the game's range, none of ours inside", not bad, bad)
+    else:
+        skipped += 1
     print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
     return 1 if fails else 0
 

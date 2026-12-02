@@ -44,6 +44,16 @@ def dist(a, b):
     return min(max(abs(p[0] - q[0]), abs(p[1] - q[1])) for p in ca for q in cb)
 
 
+def in_range(me, t, rng):
+    """Player 86 (p86a2: a Stinking Cloud ordered at 25,11 from 28,14, range 3, got no TARGET; the tool's fallback then
+    clouded TOMAS): the game's range measure (Pathing's line walk, read in Talonius' v1.3, read only): a straight step
+    costs 2, a diagonal 3, within 2 x range + 1; to any cell of a figure."""
+    ta = cells(t) if isinstance(t, dict) else (tuple(t),)
+    m = (me["x"], me["y"])
+    return any(2 * max(abs(c[0] - m[0]), abs(c[1] - m[1])) + min(abs(c[0] - m[0]), abs(c[1] - m[1])) <= 2 * rng + 1
+               for c in ta)
+
+
 def up(f):
     return f["hp"] > 0 and f["status"] == 0
 
@@ -186,7 +196,7 @@ def fireball_aim(v, me):
     best = None
     for f in v.foes:
         for c in cells(f):
-            if dist(me, c) > rng:
+            if not in_range(me, c, rng):
                 continue
             area = _fb_area(c)
             if area & ours:
@@ -212,7 +222,7 @@ def cloud_aim(v, me):
     best = None
     for f in v.awake:
         for c in cells(f):
-            if dist(me, c) > rng:
+            if not in_range(me, c, rng):
                 continue
             area = {(c[0] + dx, c[1] + dy) for dx in (0, 1) for dy in (0, 1)}
             if area & ours or area & v.clouds:
@@ -234,7 +244,7 @@ def hold_aims(v, me):
     rng = v.rng(me["name"], "HOLD PERSON") or 6
     tried = v.state.get("held_at", {})
     turn = v.state.get("mturns", 0)
-    ok = [f for f in v.awake if person(f) and not trash(f) and dist(me, f) <= rng
+    ok = [f for f in v.awake if person(f) and not trash(f) and in_range(me, f, rng)
           and turn - tried.get(f["n"], -99) >= 10]
     if not ok:
         return None
@@ -260,7 +270,7 @@ def sleep_aim(v, me):
     mass = sum(1 for f in v.awake if trash(f)) > 3 * max(1, sweep)
     best = None
     for f in v.awake:
-        if named(f, UNDEAD) or _sleep_cost(f) > 10 or dist(me, f) > rng or dist(me, (f["x"], f["y"])) < 2:
+        if named(f, UNDEAD) or _sleep_cost(f) > 10 or not in_range(me, f, rng) or dist(me, (f["x"], f["y"])) < 2:
             continue
         c = (f["x"], f["y"])
         if any(dist(a, c) <= 1 for a in ours):
@@ -279,7 +289,7 @@ def missile_aim(v, me):
     if not v.has(me["name"], "MAGIC MISSILE") or me.get("mu", 0) < 2:
         return None
     rng = v.rng(me["name"], "MAGIC MISSILE") or 12
-    ok = [f for f in v.big if dist(me, f) <= rng]
+    ok = [f for f in v.big if in_range(me, f, rng)]
     if not ok:
         return None
     f = max(ok, key=lambda f: (named(f, MAGES), named(f, DRAINERS), danger(f), -f["hp"]))
@@ -391,7 +401,7 @@ def decide(snap, member, state=None):
             return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] in reach: %s fighting on, %d HP "
                     "(kill before its timer: bug #23)" % (t["name"], t["hp"])}
         if v.has(member, "MAGIC MISSILE") and me.get("mu", 0) >= 2 and \
-                dist(me, t) <= (v.rng(member, "MAGIC MISSILE") or 12):
+                in_range(me, t, v.rng(member, "MAGIC MISSILE") or 12):
             return {"do": "cast", "what": "MAGIC MISSILE", "cells": [(t["x"], t["y"])],
                     "why": "[E5] Magic Missile on %s fighting on at %d,%d (bug #23)" % (t["name"], t["x"], t["y"])}
         if me.get("fi") and member not in holding and all(trash(f) or helpless(f) for f in adj):
