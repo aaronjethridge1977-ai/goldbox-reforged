@@ -1,0 +1,15 @@
+# Player 95, from p95l4_essembra_ready (the edge of Essembra: NESSA magic-user 9 (Enlarge learnt, Feeblemind
+# scribed), FAELAR magic-user 8 (Haste learnt); everyone full, every slot memorized): JOURNEY ON, HAP, TRAIL; ENTER
+# (the village saved: welcome); the gate 3,0 N: "HEADING BACK" YES, "FOLLOW THE MAP TO THE CAVES" CAVES (NEW_ECL 50):
+# the Cave of the Dracolich's door, saved there (the Lead's stop for review).
+area 5:50
+tactics on
+advance GARRET
+default treasure take
+lightloot keepcoins
+answer ENTER CITY JOURNEY ON CAMP|seq:go:j,Return,t
+answer EDGE OF HAP|seq:enter:e
+answer HEADING BACK TO THE WILDERNESS|YES
+answer FOLLOW THE MAP|CAVES
+step N
+checkpoint m1_cave_door

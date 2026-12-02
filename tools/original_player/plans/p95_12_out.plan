@@ -1,0 +1,12 @@
+# Player 95, attached in Hap after the barn (the village safe): to the gate (3,0) and out N: "HEADING BACK TO THE
+# WILDERNESS" YES, "FOLLOW THE MAP TO THE CAVES OR GO INTO THE WILDERNESS" WILDERNESS (NEW_ECL 48: the overland), for
+# Essembra's hall (NESSA magic-user 9, FAELAR magic-user 8 due).
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer HEADING BACK TO THE WILDERNESS|YES
+answer FOLLOW THE MAP|WILDERNESS
+walk 3,0
+step N

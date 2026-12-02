@@ -1316,6 +1316,49 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 95 (2026-12-02): Curse: the overland, two halls, Hap won; stopped at the Cave of the Dracolich's door
+
+Lab `p95/` (copied from `p94/`; new: `memfill.py` memorizes spells by name in camp, `refill.py` lists the slots spent
+against party A's lists, `status.py`, `cell.py` (ECL cells), `items.py`, `xp.py` (the record's XP at +0x127)).
+Unattended (the Lead's review 15:23: heal, train at the first overland hall, Hap, stop at the cave's door or any death).
+**The overland** is a chain of menus (no walking screen): the edge's ENTER CITY / JOURNEY ON / CAMP; JOURNEY ON lists
+the places (a vertical menu, End/Home and Enter), then TRAIL / WILDERNESS / EXIT; each road's landmark (ECL1.80 9120,
+one flag a landmark) fires on either way. Plans run it with `answer <words>|seq:...` lines (the bottom line is matched
+too) and `cqk.sh` (DOSBox kept: the stop screen is the next plan's start or a hand drive's).
+
+| step | how | result |
+|---|---|---|
+| FIX at Tilverton's edge | by hand: CAMP, FIX twice, MEMORIZE each caster (End/Home select in camp) | everyone full: `p2start/p95a2_fixed` |
+| Tilver's Gap (8 hippogriffs) | `p95_01_ashabenford.plan` | p95b1: the plan's `tactics on` never ran (no walking screen): all on QUICK, ALWYN too (not kept); p95b2: the party size unread, the tactics took two hippogriffs for members 7 and 8 (3 down, stopped); **p95b3 (both fixed, below): won in 9 rounds**: `p95b3_asha` |
+| Ashabenford | by hand: **HALL seen**; TRAIN: **DURGIN thief 8, TOMAS cleric 8** (1,000 gp each from their purses); the STORE: Flail +1 2,000, Broad Sword +1 1,000, the Girdle 10,000, the cursed Bracers 1,000, DURGIN's banded mail 45 (**the Elfin Chain readied on DURGIN**, curse.md's hideout line: AC 3 -> 4, movement 9 -> 12); ID 200 each: the Necklace of Missiles (readied on ALWYN), two MU scrolls (3 spells each) | `p95c1_trained`; the coins below; NESSA scribed Fear, Fire Shield, Fumble, Dimension Door: `p95c2_asha_ready` |
+| the Standing Stones | `p95_02_stone.plan` | Fire Knives "DISGUISED AS A PATROL" won; the grey-robed man: "YOU PRESENTLY SERVE FOUR MASTERS. RETURN TO ME WHEN YOU HAVE SLAIN THREE MORE": THANK HIM ("SEEK RED TO THE SOUTH"); the stones' menu PATROL FOREST / JOURNEY ON / CAMP: `p95d2_stone_ready` |
+| Essembra | `p95_03_essembra.plan` | no fight: `p95e1_essembra` |
+| the road to Hap: 3 black dragons | `p95_04_hap.plan` (fixed: ECL1.80 9364, flag 4CA2) | f1 (FAELAR, GARRET dead), f2, f3 (DURGIN dead: he advanced), f4 (GARRET dead): reloaded; **f5 (`advance GARRET` only): won, nobody down**: `p95f5_hap_edge`; FIX, slots: `p95g1_hap_ready` |
+| Hap: the inn, the patrols | `p95_05_inn` .. `p95_09_fightinn` (attached); the patrols' rule below | a night patrol (FLEE failed) won; **Akabar joined** (YES); patrols 2-4 by day (`wander 2,4 2,10 1 nosleep`, SEARCH on), each healed at the inn (FIX, `memfill`); a fifth on the way to the barn (DURGIN, GARRET down, healed): 4C47 = 5, no more patrols: `p95j3_barn_ready2` |
+| the barn | `p95_10_barn.plan` (door checkpoint) + `p95_11_barnfight.plan` | p95j4: **a wipe** (round 1: the drow mages' spells dropped ALWYN, NESSA, Akabar); **p95k1 from the door: won, nobody dead**; the efreeti's map, the village saved (4C5E = 1): `p95k1_k1_after`, `p95k2_barn_fixed` |
+| Essembra's hall | `p95_12_out` (WILDERNESS: **Akabar leaves**, "I MUST FREE THIS TOWN"; the drow gear decays in the sun), `p95_13_essembra` | **HALL seen**; **NESSA magic-user 9 (Enlarge learnt; Feeblemind scribed), FAELAR magic-user 8 (Haste learnt)**: `p95l3_trained`, `p95l4_essembra_ready` |
+| the caves | `p95_14_cave.plan` (Hap's gate asks at once on arrival; CAVES) | "AN ANCIENT LAVA TUBE": 4 salamanders won, nobody down; **`p2start/p95m1_m1_cave_door`** (15,5 facing W; ALWYN 43, DURGIN 30, GARRET 69 of their max) |
+
+XP at the door: GARRET 215,465, TOMAS 157,957, ALWYN 152,824, NESSA 137,957, FAELAR 95,317, DURGIN 87,374. Coins:
+GARRET 2,500 pp, DURGIN 2,000, TOMAS 1,200, FAELAR 244, NESSA 212 (and the 31 gems, 12 jewellery), ALWYN 200.
+
+**Hap's patrols** (ECL5.49, *code*, all seen): a street step draws "A DARK ELF PATROL ARRIVES" 10% of the time, 30% with
+SEARCH on (850B); a rest outside the inn and temple draws one too; COMBAT WAIT FLEE (ADVANCE or PARLAY): fight; 2-4 drow
+fighters, up to one mage and one cleric; each won adds 1 to 4C47 and they stop after five; the barn's efreeti brings
+2 + 2 x (4 - 4C47) mages and as many clerics (2 each from four on); the inn's squares skip the rest check.
+
+**Coins weigh one each in the load** (*seen*, ALWYN: 1,005 coins, encumbrance 1,783, movement 3; without them 666, movement
+9). The store pays sales in platinum. With START.EXE's allowance (ours' `load_allowance()`: 18/00 is 3,000) the 18/00
+members carry thousands at full movement: GARRET 3,205 still 12.
+
+**The tools:** a plan's settings at the head of its goals (`tactics`, `advance`, `lightloot`, `focus`, `spare`,
+`answerfrom`: plans.SETTINGS) run on any screen, and the party's size is read on the first screen before a fight
+(player.py; Curse's overland never shows the walking screen). Pool still behaves (p95pool1: 26 keys).
+
+**Open:** the cave's slot plan (the drow casters' 50% resistance: FAELAR's two Minor Globes; Resist Fire on TOMAS for
+the salamanders); the take keeps drow gear that decays outside (piles left in Hap's patrols); Akabar's loss (the Lead
+may prefer `p95k2_barn_fixed`: CAVES with Akabar, no training).
+
 ## Player 94 (2026-12-02): Curse: the Fire Knives' hideout won, the party overland; a CON item cuts an import's HP
 
 Lab `p94/` (copied from `p93/`; `geomap.py` prints a GEO block's walls, doors and events). Unattended (the Lead's

@@ -1,0 +1,9 @@
+# Player 95, from p95l1_hap_out (the edge of Hap after the barn: Akabar gone, everyone full): JOURNEY ON, ESSEMBRA,
+# TRAIL (the dragons' landmark is spent: 4CA2). Fights by tactics; at "EDGE OF ESSEMBRA" CAMP, SAVE to slot H.
+area 2:4
+tactics on
+advance GARRET
+default treasure take
+lightloot keepcoins
+answer ENTER CITY JOURNEY ON CAMP|seq:go:j,Return,t
+answer EDGE OF ESSEMBRA|seq:save:c,s,h,n
