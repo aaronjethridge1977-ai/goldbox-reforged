@@ -62,6 +62,25 @@ static func load_from(game_path: String) -> ClassTables:
 	var th := ItemNames._find(image, PackedByteArray([40, 40, 40, 40, 42, 42, 42, 44, 44, 44, 46, 40]))
 	var sv := ItemNames._find(image, PackedByteArray([10, 13, 14, 16, 15, 10, 13, 14, 16, 15]))
 	var dice := ItemNames._find(image, PackedByteArray([1, 1, 1, 1, 2, 1, 1, 2, 8, 8, 10, 10, 8, 4, 6, 4]))
+	# The thief tables first: found by their own bytes, so a game whose other tables aren't found yet (Curse) has them.
+	var ts := ItemNames._find(image, PackedByteArray([30, 25, 20, 15, 10, 10, 85, 0, 35, 29]))
+	if ts >= 0:
+		var sb := func(b: int) -> int: return b - 256 if b > 127 else b
+		# The levels the base table holds (Pool 9, Curse 12: content/<game>/game.json start_exe thief_levels; main chat 183,
+		# Curse's START.EXE read in the lab), then the races' rows and the dexterity rows.
+		var tl := int(GameData.game().get("start_exe", {}).get("thief_levels", 9))
+		for lvl in tl:
+			t.thief.append(Array(image.slice(ts + lvl * 8, ts + lvl * 8 + 8)))
+		for r in 7:
+			var row := []
+			for k in 8:
+				row.append(sb.call(image[ts + tl * 8 + r * 8 + k]))
+			t.thief_race.append(row)
+		for dx in 10:
+			var row := []
+			for k in 5:
+				row.append(sb.call(image[ts + tl * 8 + 56 + dx * 5 + k]))
+			t.thief_dex.append(row)
 	if base < 0 or th < 0 or sv < 0:
 		return t
 	for c in CLASS_COUNT:
@@ -84,21 +103,6 @@ static func load_from(game_path: String) -> ClassTables:
 			var q := sv + (c * 9 + lvl) * 5
 			sr.append(PackedInt32Array([image[q], image[q + 1], image[q + 2], image[q + 3], image[q + 4]]))
 		t.saves.append(sr)
-	var ts := ItemNames._find(image, PackedByteArray([30, 25, 20, 15, 10, 10, 85, 0, 35, 29]))
-	if ts >= 0:
-		var sb := func(b: int) -> int: return b - 256 if b > 127 else b
-		for lvl in 9:
-			t.thief.append(Array(image.slice(ts + lvl * 8, ts + lvl * 8 + 8)))
-		for r in 7:
-			var row := []
-			for k in 8:
-				row.append(sb.call(image[ts + 72 + r * 8 + k]))
-			t.thief_race.append(row)
-		for dx in 10:
-			var row := []
-			for k in 5:
-				row.append(sb.call(image[ts + 128 + dx * 5 + k]))
-			t.thief_dex.append(row)
 	if dice >= 0:
 		for c in CLASS_COUNT:
 			t.first_dice[c] = image[dice + c]
@@ -138,7 +142,7 @@ func saves_at(c: int, level: int) -> PackedInt32Array:
 func thief_skill(k: int, level: int, race: int, dex: int) -> int:
 	if level <= 0 or thief.is_empty():
 		return 0
-	var v: int = thief[clampi(level, 1, 9) - 1][k]
+	var v: int = thief[clampi(level, 1, thief.size()) - 1][k]
 	if race >= 1 and race <= thief_race.size():
 		v += thief_race[race - 1][k]
 	if k < 5 and not thief_dex.is_empty():

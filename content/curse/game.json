@@ -28,6 +28,7 @@
 	},
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
+		"thief_levels": 12,
 		"creation": {
 			"anchor": "0x0E9E",
 			"race_names": "0x0E9E",

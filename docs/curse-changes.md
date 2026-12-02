@@ -58,8 +58,15 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    (green, game speed x 100 ms; the paladin's twice) and the limits (six player characters, eight in all; the list
    closes then); the highlighted word and list line in inverse (`GameScreen.inverse_highlight()`, game.json "menus").
    **Seen** (lab `data/c183/add`): ours' ADD FROM WHERE? and POOL's list equal the original's cell for cell but the
-   frame. Open: REMOVE writing <NAME>.GUY (ours keeps a roster); the Hillsfar import; the load-time work; memorized
-   slots past 21, spell slots 4-5.
+   frame. **The load-time work** (`PoolImport.load_time`, import.json "load_time"; Talonius' Curse LoadChar and
+   RecalcClassStats, read only): a thief's skills from Curse's own tables (12 levels; `ClassTables` reads the thief
+   tables apart from the others) plus the race's and dexterity's changes **plus 7** (RecalcThiefSkills adds a local it
+   never sets; the stack byte there is RecalcSaves' last loop value, 7: seen, DURGIN all eight skills +7); the poison
+   save with the dwarf's and halfling's Constitution change added with ORIGINAL'S BUGS on (C4); the files beside an
+   import found by the character's name (`file_stem`: <NAME>.SWG, .FX, .SPC), so a saved game's member gets no racial
+   effects without a <NAME>.SPC. On Player 89's import (bugs on) ours' six records equal the original's but for two
+   heap pointers (+0xF2, +0x189) it never reads back. Open: REMOVE writing <NAME>.GUY (ours keeps a roster); the
+   Hillsfar import; memorized slots past 21, spell slots 4-5.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new

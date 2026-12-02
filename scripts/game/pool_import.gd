@@ -104,19 +104,84 @@ static func kept_effects(spc: PackedByteArray) -> PackedByteArray:
 	return out
 
 
-## A Pool character file pair (.CHA or a saved game's CHRDAT .SAV, and its .SPC) as a member of the game, its game
-## record kept (PartyMember.GAME_RECORD_META); null when either can't be read.
+## A Pool character file (.CHA or a saved game's CHRDAT .SAV) as a member of the game, its game record kept
+## (PartyMember.GAME_RECORD_META); null when it can't be read. As the original's LoadChar (main chat 183; Talonius'
+## Curse saveload.pas, read only): the files beside it are looked up by the character's name made a file name
+## (file_stem), not by the file's own: the game's items and effects files (<NAME>.SWG, <NAME>.FX) if there are any,
+## then Pool's effects (<NAME>.SPC) of which only the kept ones; so a saved game's member gets no racial effects
+## unless a <NAME>.SPC is there too.
 static func member(pool_path: String, place: int, game_path: String) -> PartyMember:
 	var rec := convert_record(GameData.read_bytes(pool_path), place, game_path)
 	if rec.is_empty():
 		return null
 	var d := RecordMap.to_engine(rec)
-	var m := PartyMember.from_bytes(d, PackedByteArray())
+	var folder := pool_path.get_base_dir()
+	var name := ""
+	for i in mini(rec[0], 15):
+		name += char(rec[1 + i])
+	var stem := folder.path_join(file_stem(name))
+	var m := PartyMember.from_bytes(d, GameData.read_bytes(stem + "." + RecordMap.items_extension()))
 	if m == null:
 		return null
 	m.set_meta(PartyMember.GAME_RECORD_META, rec)
 	m.npc = d[0x84]     # as PartyMember.load_files
-	var spc := GameData.read_bytes(pool_path.get_basename() + ".SPC")
-	SpecialAffects.add_records(m, kept_effects(spc))
+	SpecialAffects.add_records(m, GameData.read_bytes(stem + "." + RecordMap.effects_extension()))
+	SpecialAffects.add_records(m, kept_effects(GameData.read_bytes(stem + ".SPC")))
 	m.raise_highest()
+	load_time(m, game_path)
 	return m
+
+
+## What the game works out again as the member loads (import.json "load_time"): a thief's skills from the game's
+## tables, the poison save's Constitution changes.
+static func load_time(m: PartyMember, game_path: String) -> void:
+	_load()
+	var lt: Dictionary = _table.get("load_time", {})
+	if lt.is_empty() or m.raw.size() < 0x7F:
+		return
+	if m.level_in(6) > 0:
+		var t := ClassTables.load_from(game_path)
+		if not t.thief.is_empty() and m.race_id >= 1 and m.race_id <= t.thief_race.size():
+			var stale := int(lt.get("thief_stale", 0))
+			var base_row: Array = t.thief[clampi(m.level_in(6), 1, t.thief.size()) - 1]
+			var race_row: Array = t.thief_race[m.race_id - 1]
+			for k in 8:
+				var base: int = base_row[k]
+				var adj: int = race_row[k]
+				var v := 0
+				if adj >= 0 or base >= -adj + stale:
+					v = base + adj + stale
+					if k < 5 and not t.thief_dex.is_empty():
+						v += int(t.thief_dex[clampi(m.stats[3], 9, 18) - 9][k])
+				m.raw[0x77 + k] = v & 255
+	if m.saves.size() == 5:
+		var con: int = m.stats[4]
+		var change := 0
+		if OriginalBugs.on() and float(m.race_id) in lt.get("con_save_races", []):     # JSON numbers are floats
+			change += _range_value(lt.get("con_save_change", []), con)
+		change += _range_value(lt.get("con_save_high", []), con)
+		if change != 0:
+			m.saves[0] = m.saves[0] + change
+			m.raw[0x6D] = m.saves[0] & 255
+
+
+static func _range_value(ranges: Array, v: int) -> int:
+	for r in ranges:
+		if v >= int(r[0]) and v <= int(r[1]):
+			return int(r[2])
+	return 0
+
+
+
+## A character's name as the game's file name (DaxIo's SanitizeFileName, as Talonius' Curse rebuild reads it): each of
+## the ten characters " .*,?/\\:;|" taken out as one pass finds them (a second of two together stays), the first 8 kept,
+## upper case.
+static func file_stem(name: String) -> String:
+	for del in [" ", ".", "*", ",", "?", "/", "\\", ":", ";", "|"]:
+		var limit := name.length()
+		var i := 0
+		while i < limit:
+			if i < name.length() and name[i] == del:
+				name = name.substr(0, i) + name.substr(i + 1)
+			i += 1
+	return name.left(8).to_upper()
