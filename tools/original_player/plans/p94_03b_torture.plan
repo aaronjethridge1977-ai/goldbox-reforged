@@ -1,0 +1,20 @@
+# Player 94, from p94c1_c1_door (2,9 S, everyone full): the torture room (event 24, 0-1,9-11: "SEEM
+# UNAWARE OF YOU. WHAT DO YOU DO?" ATTACK LEAVE: 6 Fire Knives, 3,348; won, the man on the rack is freed: Gharri, the
+# cleric with a hammer, not a combatant). From its door 2,9 (event 5: nothing; p94c1_c1_door), W.
+marker H3
+approved Lead 2026-12-02 13:52 (go ahead into the hideout)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|ATTACK
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|NO
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+step W
+checkpoint c2_torture

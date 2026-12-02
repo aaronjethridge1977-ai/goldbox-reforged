@@ -1,0 +1,21 @@
+# Player 94, from p94c4_c2_torture (the torture room won, Gharri freed; ALWYN 44, DURGIN 32, FAELAR 29): to the hidden
+# passage (event 21, the hideout's only safe rest: 13,10) for FIX by hand. `norest` (p94d1: the walk's heal rested
+# outside the passage five times: five patrols, FAELAR 0, ALWYN 2: a lost try).
+marker H4
+approved Lead 2026-12-02 13:52 (go ahead into the hideout)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|ATTACK
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|NO
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+norest
+fightcheck
+walk 13,10 avoid 4,7,24,8
+checkpoint d1_passage

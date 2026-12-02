@@ -2148,7 +2148,7 @@ class Plan:
                     # the member's item list (record +0xC8), so "<words> +<n>" is matched on the record's plus
                     try:
                         (ms, mo) = loot.party(p.g.mem)[p.readying][0]
-                        mr = p.g.mem.far(ms, mo, 0x120)
+                        mr = p.g.mem.far(ms, mo, max(0x120, loot.ITEMS_AT + 4))   # Player 94: Curse's +0x14D
                         io, iseg = struct.unpack_from("<HH", mr, loot.ITEMS_AT)
                         pluses = [loot.item(it)["plus"] for _a, it in loot.chain(p.g.mem, iseg, io)]
                     except Exception:
@@ -2499,6 +2499,8 @@ class Plan:
             if not loot.worth_taking(it):
                 continue
             sig = (it["name"], it["type"], it["plus"], it["price"], it["weight"])
+            if sig in t.get("skip", ()):     # Player 94: an item the light never reached (Curse's second page)
+                continue
             for k in range(len(P)):
                 j = (t.get("turn", 0) + k) % len(P)
                 # Player 29: a member who refused an item (overloaded) refuses any as heavy or heavier: skip
@@ -2540,7 +2542,8 @@ class Plan:
         # first: piles repeat their names), not assumed.
         bw = scr["bottom"].split()
         r0 = orig.G.get("list_row0", 4)      # Player 91: the ITEMS list's first row (Pool 4, Curse 1: p91b3's pile)
-        rows = [re.sub(r"^\d+ ", "", st["rows"][r0 + j].strip("?\\ *")) for j in range(19)]
+        page = 23 - r0                       # Player 94: a page's rows (Pool 19 from row 4; Curse 22 from row 1: p94c1)
+        rows = [re.sub(r"^\d+ ", "", st["rows"][r0 + j].strip("?\\ *")) for j in range(page)]
         k = len([r for r in rows if r])
         starts = [s0 for s0 in range(0, max(1, n - k + 1)) if self._loot_rows_match(rows[:k], L[s0:s0 + k])]
         s0 = t.get("start", 0)
@@ -2555,7 +2558,7 @@ class Plan:
                 t["start"], t["dir"] = s0 + k, "n"
                 return "n", "take: NEXT page for %s (item %d)" % (it["name"], i + 1)
             if i < s0 and "PREV" in bw:
-                t["start"], t["dir"] = max(0, s0 - 19), "p"
+                t["start"], t["dir"] = max(0, s0 - page), "p"
                 return "p", "take: PREV page for %s (item %d)" % (it["name"], i + 1)
             raise_stop(p, "take: item %d not in rows %d-%d and no way there (%s)" % (i + 1, s0 + 1, s0 + k, scr["bottom"]))
         lit = [r for r in range(r0, 23) if screens._rowcol(st["im"], r) == screens.WHITE]
@@ -2565,6 +2568,14 @@ class Plan:
         if hl == i:
             t["pending"] = (n, sig, j)
             return "t", "take: %s (%d gp, weight %d) for member %d" % (it["name"], it["price"], it["weight"], j + 1)
+        # Player 94 (p94c2: Curse's second page of a 27-item pile, End sent 20 times on an unchanged screen): after 12
+        # light moves for one item the take gives it up (refused) and goes on
+        mv = t.setdefault("moves", {})
+        mv[(sig, j)] = mv.get((sig, j), 0) + 1
+        if mv[(sig, j)] > 12:
+            t.setdefault("skip", set()).add(sig)
+            p.note("take", "gave up: %s (the light never reached it)" % sig[0])
+            return "e", "take: gave up on %s" % it["name"]
         return ("end" if i > hl else "home"), "take: light to %s (row %d)" % (it["name"], i - s0 + r0)
 
     @staticmethod

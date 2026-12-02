@@ -1,0 +1,18 @@
+# Player 94, from p94e2_e2_back (the passage 13,10 N, everyone full): the armoury's weapons readied (items matched on
+# their plus): the Frost Brand (Long Sword +3) FAELAR -> GARRET, the Flame Tongue (Long Sword +1, 4,500 gp) GARRET ->
+# DURGIN; TOMAS the Mace +2, ALWYN the Flail +2; the plain swords and TOMAS's plain flail (weight 150) dropped. Kept
+# unreadied to sell for training: the Girdle (GARRET), the Flail +1, the Broad Sword +1 (ALWYN), the Elfin Chain Mail
+# (DURGIN); the cursed Bracers (-1, NESSA) never readied. The Necklace (+6, 7 charges, effect 0x40) stays with ALWYN.
+marker H6
+approved Lead 2026-12-02 13:52 (the armoury: take the stolen magic weapons, never ready its bracers)
+area 2:4
+trade GARRET LONG SWORD +1|DURGIN
+trade FAELAR LONG SWORD +3|GARRET
+ready GARRET -LONG SWORD +0, +LONG SWORD +3
+drop GARRET LONG SWORD +0
+ready DURGIN -LONG SWORD +0, +LONG SWORD +1
+drop DURGIN LONG SWORD +0
+ready TOMAS -FLAIL +0, +MACE +2
+drop TOMAS FLAIL +0
+ready ALWYN -FLAIL +1, +FLAIL +2
+checkpoint f1_arms

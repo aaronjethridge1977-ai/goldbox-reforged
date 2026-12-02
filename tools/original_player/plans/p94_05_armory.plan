@@ -1,0 +1,29 @@
+# Player 94, from p94d3_fixed (the passage 13,10, FIX: everyone full, every slot full; MEMORIZE shows CAN MEMORIZE 0
+# for the clerics): the armoury (event 8, 6,13 / 6,15: "YOU FIND A LARGE METAL BOX. DO YOU OPEN IT?" YES: the stolen
+# magic weapons, the Cluebook's Flame Tongue, Frost Brand, elfin chain, the Necklace, +2 flail and mace, and cursed
+# bracers: never readied). In from the corridor's 6,12 (event 6: "YOU SPOT A CHECKPOINT TO THE WEST"), then back to
+# the passage. The box's take with `lightloot off` (p94e1: "THERE IS STILL TREASURE LEFT" after the six magic
+# items: the light take passes a heavy item with no plus).
+marker H5
+approved Lead 2026-12-02 13:52 (the armoury: take the stolen magic weapons, never ready its bracers)
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer WHIRLING ABOUT|WAIT
+answer FROZEN IN|INTERROGATE
+answer SEEM UNAWARE|ATTACK
+answer DO YOU SURRENDER|NO
+answer LARGE METAL BOX|YES
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+norest
+fightcheck
+walk 6,12 avoid 4,7,24,8
+lightloot off
+step S
+lightloot keepcoins
+checkpoint e1_box
+walk 13,10 avoid 4,7,24,8
+checkpoint e2_back
