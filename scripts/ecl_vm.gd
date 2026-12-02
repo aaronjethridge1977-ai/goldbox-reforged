@@ -751,6 +751,9 @@ func _char_get(off: int, whole := false) -> int:
 	if off == 0x2CF:
 		return charisma_bonus(m.stats[5] if m != null and m.stats.size() > 5 else 0)
 	if off == 0x100:
+		if _char_not_found:
+			_char_not_found = false
+			return 0
 		if m == null:
 			return 0
 		return 1 if m.status == PartyMember.STATUS_OKAY else 0x80
@@ -900,6 +903,10 @@ func _wait_typing(for_menu := false) -> bool:
 	return true
 
 
+## Curse's one-shot "not found" from a LOAD_CHAR past the list's end (rule load_char_not_found; never set for Pool).
+var _char_not_found := false
+
+
 func _load_char(v: int) -> void:
 	_script_pick = true
 	if _blank_name >= 0 and _blank_name < party.size():
@@ -915,12 +922,18 @@ func _load_char(v: int) -> void:
 	# window at the one it reaches; past the end of the list it leaves the window where it was (the member
 	# selected before stays). Ours had "no one" (-1), so the parley bonus (0x6DCF) read 0 ever after:
 	# 2:20's patrols were angered at every parley.
+	_char_not_found = false
 	if i < party.size():
 		selected = i
 		selected_creature = -1
 	elif k < monster_teams.size():
 		selected = -1
 		selected_creature = k
+	elif EclScript.rule("load_char_not_found"):
+		# Curse: past the list's end the window stays where it was too, but the next read of the condition cell
+		# (0x100) gives 0 once (Talonius' Curse EclLoadCharacter, SpecialReadZ1, read only): ECL2 block 2's
+		# guildmaster fight walks LOAD_CHAR up the figures until it reads 0.
+		_char_not_found = true
 	if v & 0x80:
 		list_lit = selected
 
@@ -1100,17 +1113,19 @@ func _damage(a: Array) -> void:
 		# no DAMAGE in Pool sets 0x80 and 0x10 together), 0x20 no save for the whole party, 0x40 the whole party.
 		var bonus := flags & 0x1F
 		var kind := extra & 7
+		# Curse: 0x10 also hurts a member who made the save (the save is still rolled; content/<game>/ecl.json rules).
+		var full := (flags & 0x10) != 0 and EclScript.rule("damage_full_on_save")
 		if flags & 0x40:
 			for m in party.duplicate():
-				if flags & 0x20 or not _save_roll(m, bonus, kind):
+				if flags & 0x20 or not _save_roll(m, bonus, kind) or full:
 					_hurt(m, damage)
 		elif extra & 0x80:
 			var m := selected_member()
-			if m != null and (kind == 0 or not _save_roll(m, bonus, kind - 1)):
+			if m != null and (kind == 0 or not _save_roll(m, bonus, kind - 1) or full):
 				_hurt(m, damage)
 		else:
 			var m := picked
-			if m != null and not _save_roll(m, bonus, kind):
+			if m != null and (not _save_roll(m, bonus, kind) or full):
 				_hurt(m, damage)
 	else:
 		for i in flags:
@@ -1168,7 +1183,7 @@ func _rob(a: Array) -> void:
 	for m in victims:
 		if m == null:
 			continue
-		var chance := _value(a[1])
+		var chance := _value(a[2]) if EclScript.rule("rob_item_chance_third") else _value(a[1])
 		for i in m.money.size():
 			m.money[i] = CoinPile.real48_keep(m.money[i], keep)
 		var kept: Array[GameItem] = []
@@ -1377,6 +1392,8 @@ func _exec(ins: Dictionary) -> void:
 					if it.type == kind:
 						compare = 0
 		"DESTROY_ITEM":
+			# Curse's 0x40 (no Pool script has it): every member loses the items of the type, then each record is
+			# worked out again (the cached load, movement, THAC0 and AC; Talonius' Curse EclDestroyItems, read only).
 			var kind := _value(a[0])
 			for m in party:
 				var kept: Array[GameItem] = []
@@ -1384,6 +1401,8 @@ func _exec(ins: Dictionary) -> void:
 					if it.type != kind:
 						kept.append(it)
 				m.items = kept
+				(m as PartyMember).refresh_load_word()
+			party_changed = true
 		"HAS_EFFECT":
 			var m := selected_member()
 			compare = 0 if m != null and m.has_affect(_value(a[0])) else 1
@@ -1405,9 +1424,15 @@ func _exec(ins: Dictionary) -> void:
 			npc_requests.append([_value(a[0]), _value(a[1])])
 			party_changed = true
 		"NPC_REMOVE":
+			# Curse's 0x3E DUMP (no Pool script has it): the current member leaves whatever the NPC flag; the one
+			# before becomes current (the next when it was the first) and is the one put back after the script
+			# (Talonius' Curse EclDump, CharGen.RemoveCreature, read only).
 			var m := selected_member()
-			if m != null and m.npc >= 128:
+			if m != null:
 				party.remove_at(selected)
+				selected = clampi(selected - 1, 0, maxi(party.size() - 1, 0))
+				selected_creature = -1
+				walk_selected = selected
 				party_changed = true
 		"CALL":
 			match EclScript.call_key(int(a[0].value)):
@@ -1471,9 +1496,9 @@ func _exec(ins: Dictionary) -> void:
 					# (ours looped there; the original doesn't).
 					if square_info.is_valid():
 						write_byte(SQUARE_INFO, int(square_info.call(read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15)))
-					# Curse's refresh also reads the wall ahead again (content/<game>/ecl.json refresh_reads_wall_ahead;
+					# Curse's refresh also reads the wall ahead again (content/<game>/ecl.json rules;
 					# the original only when it redraws, which a script's move or turn always makes it do: check 678).
-					if EclScript.refresh_reads_wall() and wall_info.is_valid():
+					if EclScript.rule("refresh_reads_wall_ahead") and wall_info.is_valid():
 						write_byte(WALL_AHEAD, int(wall_info.call(read_byte(PARTY_X) & 15,
 							read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3)))
 					# ... and the place line as 0x49FB is now: a script that sets it after this call (1:18's FLEE,
@@ -1530,7 +1555,14 @@ func _exec(ins: Dictionary) -> void:
 			stack.append(pc)
 			_jump(a[0])
 		"RETURN":
-			if stack.is_empty():
+			if stack.is_empty() and EclScript.rule("return_exits"):
+				# Curse: through EXIT, as EXIT above (its typing wait and the member picked put back; Talonius' Curse
+				# EclReturn). The typing wait runs this RETURN again, which finds the stack still empty.
+				if _wait_typing(true):
+					return
+				_restore_pick()
+				state = State.DONE
+			elif stack.is_empty():
 				state = State.DONE
 			else:
 				pc = stack.pop_back()
