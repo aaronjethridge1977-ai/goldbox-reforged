@@ -571,7 +571,10 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				moved[tk] = int(moved.get(tk, 0)) + 1
 				if "MOVE" in items:
 					k = "m"
-					mv = {"e": cur, "n": 0}
+					# ask mode walks the shortest path from the first step (Combat Chat 87: the straight steps first
+					# led GARRET up the throne room's diagonal channel to 14,1 and back each round, 3 of 10 hasted
+					# runs stalled in wave 2 on kobold leaders in the walled corner at 2-5,1-2)
+					mv = {"e": cur, "n": 0, "path": plan.ask != "" and cur.has("to")}
 				else:
 					print("   PLANFIGHT round %d %s: %s: MOVE not on the menu (%s): next entry" % [rnd, who.name, cur.line, ",".join(items)])
 					last = ""
@@ -690,11 +693,13 @@ static func _ask_continue(main: Node, plan: Dictionary, cs, wave: int) -> bool:
 
 
 ## An area spell (the one being aimed) at `cell` would take one of ours not dead (ours' own area, combat_spells.gd).
+## Stinking Cloud's are the four cloud cells (preview_cells: the cells _lay_cloud tries, as the original's handler),
+## not its radius: Combat Chat 86's guard turned away clouds whose radius but not cloud held one of ours.
 static func _area_hits_ours(cs, cell: Vector2i) -> bool:
 	var ms = cs._combat.magic
 	if ms == null or cs._aim_for == "attack" or ms.aim_kind(cs._spell_id) != "area":
 		return false
-	var area: Array = ms.area_cells(cs._combat.active, cs._spell_id, cell)
+	var area: Array = ms.preview_cells(cs._combat.active, cs._spell_id, cell)
 	for c in cs._combatants:
 		if c.team != 0 or c.who.status == PartyMember.STATUS_DEAD:
 			continue

@@ -47,7 +47,12 @@
       "where": "the original crashes there instead (docs/original-bugs.md 23)"
     },
     {
-      "mechanic": "Stinking Cloud's helplessness and the envoys' spells",
+      "mechanic": "Stinking Cloud: its four cells (the aim, E, SE, S), a save vs paralysis for each figure in them at the cast, each round's end and each step in; failed: helpless (0x1F) 1d4+1 rounds, made: coughing; the cloud lasts the caster's level in rounds",
+      "checked": true,
+      "where": "code: Talonius v1.3 magic.pas (the cloud's handler) and fxengine.pas (the save), as ours' combat_spells.gd from GAME.OVR (Combat Chat 34's spell lab); seen: Player 86's p86a3 f01_r01/r02 (the four cells; ours in the radius untouched; a kobold in the cloud helpless 2+ rounds), Combat Chat 87"
+    },
+    {
+      "mechanic": "the envoys' spells",
       "checked": false,
       "where": "not filmed in this fight"
     },

@@ -129,6 +129,22 @@ def answer_continue(path, log, state):
     return True
 
 
+def fixed_lines(d, wave, who, rnd):
+    """The scenario's fixed orders for this turn (`<d>/fixed.orders`, from control.fixed: `<wave> <plan line>`, e.g.
+    `1 NESSA 1 cast FIREBALL on @24,10`): they replace the doctrine's for that member, wave and round (Combat Chat 87:
+    a hand opening, as the Player's key turns in the original, with the doctrine for the rest)."""
+    out = []
+    try:
+        rows = open(os.path.join(d, "fixed.orders")).read().splitlines()
+    except OSError:
+        return out
+    for row in rows:
+        w = row.split()
+        if len(w) >= 4 and w[0].isdigit() and int(w[0]) == wave and w[1].replace("_", " ") == who and w[2] == str(rnd):
+            out.append(" ".join(w[1:]))
+    return out
+
+
 def answer(path, log, state):
     if CONT_RE.search(os.path.basename(path)):
         return answer_continue(path, log, state)
@@ -151,11 +167,16 @@ def answer(path, log, state):
         return True
     me = next((f for f in snap["figs"] if f["name"] == who and f["n"] <= snap["party_n"]), None)
     st = state.setdefault(wave, {})
-    try:
-        order = doctrine.decide(snap, who, st)
-    except Exception as e:      # a doctrine error: QUICK for this turn, logged
-        order = {"do": "quick", "why": "doctrine error: %r" % e}
-    lines = [] if order.get("do") == "quick" else plan_lines(order, who, rnd, me)
+    fixed = fixed_lines(os.path.dirname(path), wave, who, rnd)
+    if fixed:
+        order = {"do": "fixed", "why": "the scenario's fixed order (control.fixed)"}
+        lines = fixed
+    else:
+        try:
+            order = doctrine.decide(snap, who, st)
+        except Exception as e:      # a doctrine error: QUICK for this turn, logged
+            order = {"do": "quick", "why": "doctrine error: %r" % e}
+        lines = [] if order.get("do") == "quick" else plan_lines(order, who, rnd, me)
     if order.get("do") == "cast" and order.get("what", "").upper() == "PRAYER":
         st["prayed"] = True
     tmp = path[:-5] + ".orders.tmp"

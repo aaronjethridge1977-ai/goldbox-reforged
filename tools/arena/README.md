@@ -48,8 +48,11 @@ numbers of the figures the aim can light, its range and sight) and reads `<same>
 doctrine's aim on the new field, else (a Fireball already begun) the lit foe square with the most foe HP whose blast
 misses all of ours, else none. And in ask mode plan_fight never TARGETs an area spell where **ours' own area**
 (`combat_spells.gd` `area_cells`: the spell's targets) holds one of ours not dead: it takes the nearest safe lit foe to
-the `@`, else EXITs. Note for the doctrine: a Stinking Cloud's targets are its radius area (`area_cells`), wider than
-the four cloud cells (`preview_cells`); its 2x2 model can put ours in it (seen: seed 50010008's FAELAR, round 2).
+the `@`, else EXITs. **Stinking Cloud's area is its four cloud cells** (the aim, E, SE, S: `preview_cells`, the cells
+`_lay_cloud` tries), not its radius (Combat Chat 87 corrected Combat Chat 86's note and the guard: the original's
+handler tries the four cells only (Talonius v1.3 magic.pas), seen in Player 86's p86a3 `f01_r01`/`r02`: the cloud on
+29,11 took KOBOLD 15 at 29,12 (effect 0x1F) and left ALWYN at 28,13, TOMAS at 29,13 and three kobolds in the ring
+untouched). The doctrine's 2x2 model is right.
 
 ## The scenario (`gbr-arena-scenario/1`)
 

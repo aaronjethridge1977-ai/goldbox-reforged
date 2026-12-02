@@ -174,6 +174,9 @@ def run_one(sc, proj, work, outdir, seed, tmo):
                     int(sc["fight"].get("waves", 1)), sc["control"].get("continue", "no")))
             if sc["control"].get("magic"):
                 f.write("magic on\n")
+        if sc["control"].get("fixed"):     # fixed orders for some turns, the doctrine for the rest (ask.py)
+            with open(os.path.join(ad, "fixed.orders"), "w") as f:
+                f.write("\n".join(sc["control"]["fixed"]) + "\n")
         if sc["control"]["ask"] == "doctrine":
             asker = subprocess.Popen([sys.executable, os.path.join(HERE, "ask.py"), ad, "--quit-after", str(tmo)])
     keys = keys_for(sc, seed, alog, plan)

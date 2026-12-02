@@ -15,6 +15,7 @@
     {"mechanic": "the ballista's volley between the waves (2-21 each)", "checked": false, "where": "Player 84/85 saw it in the original; ours' script, not compared draw for draw"},
     {"mechanic": "boars fight on after going down", "checked": true, "where": "main chat 137's throne room in DOSBox (draws 26946, 40088)"},
     {"mechanic": "a risen boar outliving its 1d4+1 rounds FALLS DEAD", "checked": false, "where": "the original crashes there instead (docs/original-bugs.md 23)"},
-    {"mechanic": "Stinking Cloud's helplessness and the envoys' spells", "checked": false, "where": "not filmed in this fight"}
+    {"mechanic": "Stinking Cloud: its four cells (the aim, E, SE, S), a save vs paralysis for each figure in them at the cast, each round's end and each step in; failed: helpless (0x1F) 1d4+1 rounds, made: coughing; the cloud lasts the caster's level in rounds", "checked": true, "where": "code: Talonius v1.3 magic.pas (the cloud's handler) and fxengine.pas (the save), as ours' combat_spells.gd from GAME.OVR (Combat Chat 34's spell lab); seen: Player 86's p86a3 f01_r01/r02 (the four cells; ours in the radius untouched; a kobold in the cloud helpless 2+ rounds), Combat Chat 87"},
+    {"mechanic": "the envoys' spells", "checked": false, "where": "not filmed in this fight"}
   ]
 }
