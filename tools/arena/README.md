@@ -108,6 +108,9 @@ Beyond those:
 | scenario | seeds | result |
 |---|---|---|
 | `pool_trolls_kobolds` (2 trolls, 12 kobolds, distance 1) | 10 | **10 won**, 4.6 rounds, 40 HP lost; PRINCESS FATIMA fell in 3. Pass marks met: too easy to teach anything on QUICK; next run raises it to the throne room's own count (4 trolls) |
+| `pool_boar_charge` (5 wild boars, distance 1) | 10 | **10 won**, 3.9 rounds, 11 HP lost; 32 boars rose, none outlived its rounds |
+| `pool_trolls_kobolds_doctrine` (the doctrine ordering every turn) | 10 | **10 won**, 4.0 rounds, 60 HP lost, 0.6 members fallen a run (pass mark missed: seed 50010002's two Fireballs went off on the line, see "Next") |
+| `pool_throne_room_doctrine` | 4 | **0 won: waves 1 and 2 won in 4 of 4, wave 3 (the envoys) lost in 4 of 4**, entering it at 76-142 HP: the same as the Player's p85e1 in the original (the doctrine alone: the horde and the ballista wave won, the envoys' wave lost); 2 runs passed a risen boar's FALLS DEAD (the original would have crashed) |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
@@ -118,7 +121,10 @@ likely answer to the Player's p83p1 question.
 
 1. ~~The scenario format, the batch runner, the recorder, the first drills~~ (Combat Chat 85).
 2. ~~The doctrine as a player~~ and 3. ~~the interactive mode~~ (Combat Chat 85: `control.ask`; the field file is
-   the Player's format from ours, the orders plan_fight's syntax, `doctrine.decide()` unchanged). Open: hand mode's
+   the Player's format from ours, the orders plan_fight's syntax, `doctrine.decide()` unchanged). Open: **a delayed spell's aim** (Fireball: the aim comes
+   when it goes off, main chat 98; the order's `@x,y` then takes the foe nearest that cell, which by then can be a troll in
+   contact with the party: `pool_trolls_kobolds_doctrine` seed 50010002, both Fireballs on the line, three of ours
+   down): ask again at the aim with the new field, or refuse an `@` whose nearest foe is within 3 of ours; hand mode's
    prompt (a `.orders` written by the Player chat: works, untried), the doctrine's `state` across turns (ask.py keeps
    `prayed` only), and the rounds where the doctrine and QUICK differ (turns.jsonl of both side by side).
 4. **The curriculum** with pass marks: trolls with kobolds (the throne room's three fights from the door save), a boar
