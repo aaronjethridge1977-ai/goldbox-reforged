@@ -731,6 +731,17 @@ static func _move_key(cs, mv: Dictionary) -> Array:
 				continue
 			dir = di
 			break
+		if mv.get("path", false) and dist <= 1 and not cs._combat.fits(i, e.to)[0]:
+			return ["Enter", "MOVE beside %s at %s: Enter" % [str(e.to), str(c.cell)]]
+		if mv.get("path", false) and c.moves >= 2:
+			dir = _path_dir(cs, i, e.to)     # on a detour: keep to it (the straight step would walk back)
+		elif dir < 0 and c.moves >= 2:
+			# No straight step closer (Combat Chat 86: the throne room's diagonal walls held DURGIN at 14,1 for 25 rounds
+			# with a wild boar at 2,1 round them): the first step of the shortest walk there
+			dir = _path_dir(cs, i, e.to)
+			mv.path = dir >= 0
+		if dir >= 0 and not _can_step(cs, i, c.cell + Combat.DIRS[dir], dir):
+			dir = -1     # the detour's step costs more movement than is left
 		if dir < 0:
 			return ["Enter", "MOVE toward %s: no step from %s (moves %d): Enter" % [str(e.to), str(c.cell), c.moves]]
 	else:
@@ -740,6 +751,38 @@ static func _move_key(cs, mv: Dictionary) -> Array:
 		if not _can_step(cs, i, c.cell + Combat.DIRS[dir], dir):
 			return ["Enter", "MOVE %s from %s can't be taken (%s): Enter" % [_DIR_NAMES[dir], str(c.cell), _why_not(cs, i, c.cell + Combat.DIRS[dir], dir)]]
 	return [_DIR_KEYS[dir], "MOVE %s from %s" % [_DIR_NAMES[dir], str(c.cell)]]
+
+
+## The first direction of the shortest 8-way walk from figure i's square to `goal` (or beside it when a figure stands
+## there) over squares it fits on, or -1 (a breadth-first search over the field).
+static func _path_dir(cs, i: int, goal: Vector2i) -> int:
+	var c: Dictionary = cs._combatants[i]
+	var start: Vector2i = c.cell
+	var f = cs._combat.field
+	var first := {start: -1}
+	var q: Array[Vector2i] = [start]
+	var k := 0
+	while k < q.size() and k < 4000:
+		var p: Vector2i = q[k]
+		k += 1
+		if p != start and (p == goal or maxi(absi(p.x - goal.x), absi(p.y - goal.y)) <= 1 and not cs._combat.fits(i, goal)[0]):
+			return int(first[p])
+		for di in 8:
+			var n: Vector2i = p + Combat.DIRS[di]
+			if first.has(n):
+				continue
+			var ok := true
+			for pp in Combat.cells_at(n, int(c.get("fp", 1))):
+				if f == null or not f.in_bounds(pp.x, pp.y):
+					ok = false
+			if not ok:
+				continue
+			var fit: Array = cs._combat.fits(i, n)
+			if not (fit[0] and fit[1] < 0):
+				continue
+			first[n] = di if p == start else first[p]
+			q.append(n)
+	return -1
 
 
 ## A step the MOVE loop would take as a walk: on the field, free and walkable, and the movement for it left.

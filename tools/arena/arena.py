@@ -102,6 +102,8 @@ def keys_for(sc, seed, log, plan):
     if plan:
         k.append("planprep=" + plan)
     if fight["kind"] == "staged":
+        # a staged fight may walk first (Combat Chat 86): the foes are placed around the square it stands on
+        k += [x for x in fight.get("prelude", "").split(",") if x]
         rows = ";".join("%dx%d" % (int(f["mon"]), int(f.get("count", 1))) for f in fight["foes"])
         k += ["b", "stage=" + rows]
         if "distance" in fight:
@@ -278,6 +280,14 @@ def result_of(sc, seed, rows):
     res["fell"] = sorted(fell)
     res["spent"] = spent(start["party"], last["party"])
     res["per_fight"] = [{"fight": e["fight"], "outcome": e["outcome"], "rounds": e["rounds"]} for e in ends]
+    # the foes each fight placed (Combat Chat 86: a staged fight at a cramped square places fewer than it asks)
+    res["placed"] = []
+    for fr in fights:
+        cnt = {}
+        for f in fr["figs"]:
+            if f[6] != 0:
+                cnt[f[1]] = cnt.get(f[1], 0) + 1
+        res["placed"].append(cnt)
     # Where the original stops and ours goes on (docs/original-bugs.md): a run past one is one the original never plays
     crash = [r["text"] for r in rows if r["t"] == "msg" and r["text"].endswith("FALLS DEAD")]
     if crash:
@@ -351,6 +361,12 @@ def summary(sc, results):
     for r in results:
         outc[r["outcome"]] = outc.get(r["outcome"], 0) + 1
     lines.append("outcomes: " + ", ".join("%s %d" % kv for kv in sorted(outc.items())))
+    if sc["fight"]["kind"] == "staged" and results:
+        asked = sum(int(f.get("count", 1)) for f in sc["fight"]["foes"])
+        got = [sum(r["placed"][0].values()) for r in results if r.get("placed")]
+        if got and min(got) < asked:
+            lines.append("PLACED FEWER FOES than asked (%d): %d-%d (the square's room: a staged fight places by the "
+                         "game's rules around the save's square)" % (asked, min(got), max(got)))
     nc = sum(1 for r in results if r.get("original_crashes"))
     if nc:
         lines.append("ORIGINAL WOULD CRASH in %d run(s) (a risen wild boar FALLS DEAD: docs/original-bugs.md 23)%s" % (

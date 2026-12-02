@@ -78,6 +78,10 @@ the four cloud cells (`preview_cells`); its 2x2 model can put ours in it (seen: 
 - `fight.kind`:
   - `staged`: the test fight (ours' B) against `foes` (`mon` record and `count`), placed by the game's own rules at
     `distance` 0-2 (the encounter distance), the party copied (the save is never changed).
+    **The foes placed are fewer when the square is cramped** (Combat Chat 86: at the throne room's door, 2 trolls + 12
+    kobolds placed 2 + 4, 4 trolls + 20 kobolds placed 3 + 2): results.jsonl's `placed` lists each fight's foes and the
+    summary says PLACED FEWER FOES. A staged fight takes a `prelude` too (keys walked before the fight is staged), to
+    stand on an open square first; the drills want a save at an open square of an area whose monster file has the foe.
   - `script`: the area's own fight: `prelude` (ours' `--keys` words, comma-separated: the walk into it from the save),
     `waves` (fights in a row, as plan_fight's `waves`). Needs `control.plan`.
 - `control`: `ask` (**the interactive mode**: every member's turn asks: `"doctrine"` answers with the Player's
