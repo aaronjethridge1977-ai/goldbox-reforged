@@ -81,8 +81,12 @@ func _init() -> void:
 				diffs += 1
 				print("memory %04X (scratch): original %d, ours %d" % [a, o, u])
 	# The party's square and facing in a 3D area (chat 51: memory alone missed a step carried one
-	# square on, check 38). The original's save: 0x3201 x, y, facing x 2; 0x3206 the view (1 = 3D).
-	if orig.size() > 0x3206 and orig[0x3206] == 1 and cfg.has_section_key("place", "x"):
+	# square on, check 38). The original's save: 0x3201 x, y, facing x 2; 0x3206 the view (1 = 3D). Main chat 181:
+	# Curse's 0x3206 is its interface state; its 3D view is the flag 0x4BE6 (the engine's 0x49E6) in the save's bank.
+	var in_3d: bool = orig.size() > 0x3206 and orig[0x3206] == 1
+	if bool(GameData.game().get("save", {}).get("view_from_flag", false)):
+		in_3d = orig.size() > 0x3206 and orig[1 + 2 * (0x49E6 - 0x4900)] != 0
+	if in_3d and cfg.has_section_key("place", "x"):
 		var o_place := "%d,%d %s" % [orig[0x3201], orig[0x3202], "NESW"[(orig[0x3203] >> 1) & 3]]
 		var u_place := "%d,%d %s" % [int(cfg.get_value("place", "x")), int(cfg.get_value("place", "y")),
 			"NESW"[int(cfg.get_value("place", "facing", 0)) & 3]]
@@ -92,7 +96,7 @@ func _init() -> void:
 	# The wall ahead (chat 61): the original's save keeps ECL 0xC04E at 0x3204 (a 3D area only); it is
 	# the last step's or turn's wall, not the square's, after an arrival or a script's jump (13 of the
 	# 74 checks differed there before main.gd's _write_wall_ahead).
-	if orig.size() > 0x3206 and orig[0x3206] == 1:
+	if in_3d:
 		var o_wall: int = orig[0x3204]
 		var u_wall: int = mem[0xC04E] if mem.size() > 0xC04E else -1
 		if o_wall != u_wall:
@@ -100,7 +104,7 @@ func _init() -> void:
 			print("wall ahead (0xC04E): original %d, ours %d" % [o_wall, u_wall])
 	# Main chat 167: the event byte at the party's square (the save's 0x3205, ECL 0xC04F, which scripts read), a 3D area
 	# only; all 607 checks matched as it was added (docs/diff-checks.md "Chat 167").
-	if orig.size() > 0x3206 and orig[0x3206] == 1:
+	if in_3d:
 		var o_sq: int = orig[0x3205]
 		var u_sq: int = mem[0xC04F] if mem.size() > 0xC04F else -1
 		if o_sq != u_sq:
@@ -113,12 +117,15 @@ func _init() -> void:
 	var their_order: Array[String] = []
 	# Chat 41: only the files the save names (its party: 0x3208 the count, 41-byte names from 0x3209); a
 	# slot keeps older files past the party's size (the original leaves them), which aren't the party.
+	# Main chat 181: Curse's count and names sit at 0x3214 / 0x3215 (content/curse/game.json "save"), its records are
+	# moved into Pool's layout (RecordMap), its items are .SWG.
+	var names_at := GameData.save_offset("party_names", 0x3209)
 	var stems: Array[String] = []
-	if orig.size() >= 0x3209 + 41 * 8:
-		for k in mini(orig[0x3208], 8):
-			var ln: int = orig[0x3209 + k * 41]
+	if orig.size() >= names_at + 41 * 8:
+		for k in mini(orig[names_at - 1], 8):
+			var ln: int = orig[names_at + k * 41]
 			if ln > 0 and ln <= 12:
-				stems.append(orig.slice(0x3209 + k * 41 + 1, 0x3209 + k * 41 + 1 + ln).get_string_from_ascii())
+				stems.append(orig.slice(names_at + k * 41 + 1, names_at + k * 41 + 1 + ln).get_string_from_ascii())
 	else:
 		for n in range(1, 9):
 			stems.append("CHRDAT%s%d" % [letter, n])
@@ -126,10 +133,10 @@ func _init() -> void:
 		var sav := folder.path_join(stem + ".SAV")
 		if not FileAccess.file_exists(sav):
 			continue
-		var d := FileAccess.get_file_as_bytes(sav)
-		var itm := folder.path_join(stem + ".ITM")
+		var d := RecordMap.to_engine(FileAccess.get_file_as_bytes(sav))
+		var itm := folder.path_join(stem + "." + RecordMap.items_extension())
 		var items := FileAccess.get_file_as_bytes(itm) if FileAccess.file_exists(itm) else PackedByteArray()
-		var spc := folder.path_join(stem + ".SPC")
+		var spc := folder.path_join(stem + "." + RecordMap.effects_extension())
 		var aff := []
 		if FileAccess.file_exists(spc):
 			var sd := FileAccess.get_file_as_bytes(spc)

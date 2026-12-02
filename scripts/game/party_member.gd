@@ -164,7 +164,7 @@ static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 		# returns +0x84, ADD_NPC writes +0x84; 0xB8 is the monster record's experience value: the shipped
 		# DIRTEN 150 by chance, a hired SWORDSMAN 35, who came back a player character).
 		m.npc = d[0x84]
-	var spc_path := GameData.real_path(sav_path.get_basename() + ".SPC")
+	var spc_path := GameData.real_path(sav_path.get_basename() + "." + RecordMap.effects_extension())
 	if m != null and FileAccess.file_exists(spc_path):
 		SpecialAffects.add_records(m, FileAccess.get_file_as_bytes(spc_path))
 	return m
@@ -311,7 +311,7 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 	m.movement = m.base_movement
 	m._armor_move = m.base_movement
 	# Racial abilities are standing effects, as character creation gives them.
-	SpecialAffects.add(m, SpecialAffects.RACIAL.get(m.race_id, []))
+	SpecialAffects.add(m, SpecialAffects.racial(m.race_id))
 	return m
 
 

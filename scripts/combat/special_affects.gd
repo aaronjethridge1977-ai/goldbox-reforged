@@ -92,6 +92,15 @@ const CHARM := 0x0B
 const RACIAL := {1: [0x5A, 0x61, 0x1A, 0x2F], 2: [0x6B], 3: [0x61, 0x12, 0x2F, 0x30],
 	4: [0x7C], 5: [0x5A, 0x61]}
 
+## The race's standing effects in the loaded game: content/<game>/game.json "racial_effects" (Curse's: no 90 for the
+## dwarf and the halfling; Talonius' Curse chargen.pas, read only; main chat 181), else Pool's RACIAL.
+static func racial(race_id: int) -> Array:
+	var t = GameData.game().get("racial_effects", null)
+	if t is Dictionary:
+		return t.get(str(race_id), [])
+	return RACIAL.get(race_id, [])
+
+
 const DWARF_FOES := ["ORC", "ORC LEADER", "GOBLIN", "GOBLIN LEADER", "HOBGOBLIN",
 	"HOBGOBLIN CHIEF", "GAGOOL", "MACE"]
 const GNOME_FOES := ["KOBOLD", "KOBOLD LEADER", "GOBLIN", "GOBLIN LEADER"]

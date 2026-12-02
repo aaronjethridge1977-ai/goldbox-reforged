@@ -1557,6 +1557,12 @@ func _exec(ins: Dictionary) -> void:
 		"DIVIDE":
 			var d := _value(a[1])
 			_write(a[2], _value(a[0]) / d if d != 0 else 0)
+			# Curse's DIVIDE leaves the remainder in 0x7F3F too (content/curse/ecl.json; Talonius' Curse eclvm.pas
+			# EclArith, read only); the square's search entry picks the event's once-only bit with it (main chat 181,
+			# DOSBox: the Temple of Gond's accolyte at 3,7, 14 mod 8 = 6 in the original's save).
+			var rem_at := EclScript.divide_remainder()
+			if rem_at >= 0:
+				write_var(rem_at, _value(a[0]) % d if d != 0 else 0)
 		"AND":
 			var r := _value(a[0]) & _value(a[1]) & 0xFF   # a byte (GAME.OVR 0x1B6B)
 			_write(a[2], r)
