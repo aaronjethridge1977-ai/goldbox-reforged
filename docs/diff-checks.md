@@ -172,6 +172,38 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 181: Curse loads in ours; 676, 677 (Curse's first checks: Tilverton's streets)
+
+- **The game as a setting** (Jeremy's yes, 2026-12-01 17:51): `GameData.game_id()` (`--game=`, `GBR_GAME`, settings
+  [game] id; Pool by default) and `content/<game>/game.json` (folder, marker, the START.EXE tables' DS offsets, the
+  new game's start, the save's offsets, the racial effects). **Content, not code per game:** Curse's addresses are moved
+  into the engine's own (Pool's) layout at the edges: the script operands as they decode (`content/<game>/ecl.json`:
+  Curse's 0x4B00, 0x7C00, 0x7A00 and 0x8000 banks at Pool's 0x4900, 0x6B00, 0x9700 and 0x9900; CALL keys; CLOCK's two
+  operands; DIVIDE's remainder cell) and the character records as they load (`content/<game>/record.json`, `RecordMap`:
+  Curse's 422 bytes into Pool's 285). Every cell and record field ours names keeps its name and meaning, so the
+  ~200 references needed no change. Pool has no move tables: it loads as before (the full diffcheck and match_gate
+  on the push's code, below).
+- **Curse in ours, seen** (lab `data/c181/probe3.gd`, shots `shot_*.png`): a new game runs ECL2 block 1's init (YOU
+  AWAKEN IN A SMALL ROOM..., the second text, PRESS BUTTON OR RETURN), the start room's walls, a step west to the
+  innkeeper (WELCOME TO THE FAIR CITY OF TILVERTON, her picture); the lab's Tilverton save loads with its party and a
+  step west opens the Temple of Gond (its menu still Pool's: "Ours for Curse" item 6).
+- **Check 676 (Curse 2:1; `data/676/game` = curse; game copy `data/game-curse`):** the lab's slot B (tilv: the
+  Temple of Gond's door, 1,7 W, SEARCH on), Left Left Up Up; the original's save of the same steps (3,7 E, two
+  10-minute steps). Statediff with `--banks`: **MATCH**. Found on the way (new area, game state; fixed): Curse's
+  DIVIDE also leaves the remainder in 0x7F3F and the search entry takes the square's once-only bit from it (the
+  accolyte's greeting at 3,7 showed again in ours); Curse gives the dwarf and the halfling no effect 90; its effects
+  are .FX files. diffcheck.sh now exports the check's game as `GBR_GAME` (ours and statediff read it).
+- **Check 677 (Curse 2:1):** from the same door with the original's dice (`tpseed=11111111` in ours, `seed.py set
+  11111111` in DOSBox after the load; without it the original's own dice gave a rumor at 5,7, "AS YOU ARE PASSING
+  THROUGH THE CROWDS...", and ours none): six SEARCH steps east to 7,7's "THE STREET GROWS NARROW AND DIM HERE...",
+  Enter at its PRESS menu: **MATCH**. Found on the way (new area, display; fixed): the original shows its own PRESS
+  <ENTER>/<RETURN> TO CONTINUE for the script's "PRESS BUTTON OR RETURN TO CONTINUE." (lab `ck2/o6.png`; Talonius'
+  Curse EclHMenu swaps that wording, Pool's swaps another): the wording is now per game (`press_text`).
+- **Pool unchanged:** the full diffcheck on the loading commits 663/663 (1240 s) and on the run's last code commit
+  663/663 (the fast set was the full set); match_gate on the loading commits (f7c91034): 70 of 70 identical. The later
+  commits (game speed, the save guard, the PRESS wording) leave Pool's paths as they were (no start_speed, no record
+  table, Pool's wording as content).
+
 ## Chat 180: 671-675 (never-pressed words: 5:4's GO BACK OUTSIDE, 5:5's STAY, YES and ATTACK, 1:18's MIX WITH MONSTERS); 5:3's ATTACK AS THEY SLEEP as draws
 
 - **671 (main path, input and game state):** check 60's keys (5:4, the kitchen: "WHAT DO YOU DO?" KILL THE OVERSEER

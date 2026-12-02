@@ -18,10 +18,21 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    0x3C (the copy-protection question: a design question), PROGRAM 8 and 3, RETURN through EXIT, CLEAR BOX, CALL's
    keys, DIVIDE's write, DAMAGE's bit, ROB's third operand, CHECK PARTY's keys and layout, the new character reads;
    the previous-script cell 0x4BF2; the start, load and new-game paths (speed 4, the start room).
+   **Main chat 181, done:** the game is a setting (`GameData.game_id()`: `--game=`, `GBR_GAME`, settings [game] id;
+   `content/<game>/game.json`); the script memory moves Curse's banks into the engine's (Pool's) layout as operands
+   decode (`content/curse/ecl.json`: the banks, CLOCK's two operands, the CALL keys 0x2E10 and 0xB200, DIVIDE's
+   remainder 0x7F3F), so every cell ours names keeps its name; the new game's start (ECL2 block 1, 7,13 east). Curse's
+   start runs in ours (texts, pictures, walls, walking, the innkeeper); **checks 676, 677** (Tilverton's streets): MATCH;
+   the PRESS prompt's wording per game (seen).
+   Open: PROGRAM 8 and 3, RETURN through EXIT, CLEAR BOX, CALL 0x6803 and the refresh's wall re-read, DUMP, DESTROY
+   ITEMS, 0x3C, DAMAGE's bit, ROB's third operand, CHECK PARTY, the new character reads, speed 4.
 2. **Saves and the party** (saveload, chargen): Curse's save tail and character files (`CHRDAT<x><n>.SAV`, items in
    `.SWG`); **the Pool import** (300 platinum, no items, level and XP kept; the Strength slip fixed by default,
    original-bugs C2), checked from a made-to-order Pool save; new characters at level 5 (25,000 XP for a magic-user,
    300 platinum, its spells), the party menu's import and refusals, MODIFY, hit points and rolls per game.
+   **Main chat 181, done:** Curse's saves load (`RecordMap`: the 422-byte record moved into Pool's layout,
+   `content/curse/record.json`; .SWG items, .FX effects; the names at 0x3215; the 3D view from 0x4BE6); Curse's
+   racial effects (no 90). Open: memorized slots past 21, spell slots to fifth level, saving in Curse's format.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new
@@ -57,7 +68,8 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    creatures; a falling figure's 9-flash; clouds in the step probe; magic resistance turned round; Blink, Mirror
    Image, Lightning Bolt, Dispel Magic, Remove Curse, Stinking Cloud, Enlarge, Strength and Magic Missile per game;
    the new cleric, druid and magic-user spells and the monsters' new powers (seen: the medusa's aimed gaze, the hug, engulf, the close fire breath, the eye rays, the acid
-   breath, the dracolich's fire breath and paralysing cold touch).
+   breath, the dracolich's fire breath and paralysing cold touch, the slug's acid spit; the dracolich's gaze never
+   fires, as the original).
 
 ## How the checklist was made (main chat 167, 2026-11-29)
 
@@ -441,6 +453,14 @@ Not yet checked in DOSBox unless it says so.
   "DRACOLICH / BREATHES FIRE", then each figure in its cone (other dracolichs too) "<NAME> / TAKES n POINTS / OF
   DAMAGE", n the dracolich's full HP, half on a save, with no "FROM" (as the acid breath's); **its touch**: IS PARALYZED
   (effect 52) and damage FROM COLD. Ours for Curse: as seen.
+- **Seen in DOSBox (Combat Chat 88; Combat's combat88/README.txt section 3, frames s88a_4, s88b_*):** **the
+  dracolich's paralysing gaze (126) never fires**: its handler asks the computer's pick for spell 36, which is marked
+  "targets a friend", so no target is set and the handler exits (code, START.EXE's spell table, DOSBox); the Lead ruled
+  2026-12-02 07:30: as the original. Ours for Curse: no gaze. **The giant slug's acid spit (86)** (MON3 30 in
+  Tilverton's patrol): at the start of the slug's turn, a target within 6: "GIANT SLUG / SPITS ACID", "<NAME> TAKES n
+  POINTS OF DAMAGE FROM MAGIC" (n the slug's maximum HP, half on a save; 5 spits of 15 hit), else "SPITS ACID AND
+  MISSES"; its blows follow in the same turn. As the rebuild. Ours for Curse: as seen. The engulf's suffocation (the
+  count ticks at the victim's own turn start; at 0, "SUFFOCATES") is still not reached.
 - As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
@@ -481,7 +501,8 @@ Not yet checked in DOSBox unless it says so.
   +1 to hit when the target's type flags have the gnome or dwarf bit; -4 to be hit by a large (icon size 2) attacker
   of the listed types, whatever its name. Ours: drop the name lists for Curse; read the flags.
 - *No Constitution bonus against poison* (90 gone): Curse's creation gives dwarves and halflings only the effect for
-  saves 2 and 4. Ours: no 0x5A for Curse's characters.
+  saves 2 and 4. Ours: no 0x5A for Curse's characters (**done, main chat 181**: content/curse/game.json racial_effects,
+  from Talonius' Curse chargen.pas; seen in the lab's saved records: a dwarf's .FX holds 97, 26, 47).
 - *Blink turned round* (EffBlinking): the blinker can't be struck while its initiative is 0 (Pool: above 0; checked in
   the rebuild). Ours: depends on what 0 means in Curse's round.
 - *Invisibility* (EffInvisible): the -4 to hit only against an attacker without See Invisible (24); Pool always.
