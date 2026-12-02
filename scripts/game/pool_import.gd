@@ -1,0 +1,122 @@
+class_name PoolImport
+extends RefCounted
+## A Pool of Radiance character brought into another Gold Box game as that game's own import does it (main chat 182):
+## the game's content/<game>/import.json says how (Curse: its ConvertPoolRecord, checked on Player 89's DOSBox import).
+## The result is the game's own record (Curse's 422 bytes), loaded as a save's is (RecordMap) and kept as the member's
+## game record, so a save writes it back with the engine's fields over it.
+
+static var _table := {}
+static var _loaded := false
+
+
+static func _load() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	var path := GameData.content_file("import.json")
+	if FileAccess.file_exists(path):
+		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if data is Dictionary:
+			_table = data
+
+
+## True when the game imports Pool's characters (a table in content).
+static func active() -> bool:
+	_load()
+	return not _table.is_empty()
+
+
+static func _hex(v) -> int:
+	return String(v).hex_to_int()
+
+
+## Pool's 285-byte record `pool` as the game's record; `place` the member's place in the party at joining (0 first).
+## Empty when the game has no import or the record is short.
+static func convert_record(pool: PackedByteArray, place: int, game_path: String) -> PackedByteArray:
+	_load()
+	if _table.is_empty() or pool.size() < int(_table.get("from_size", 285)):
+		return PackedByteArray()
+	var out := PackedByteArray()
+	out.resize(RecordMap.game_size())
+	# Every field the game's record table moves, back from Pool's offset to the game's, but those the import skips.
+	var skip: Array = _table.get("skip", [])
+	var fields: Array = RecordMap.fields()
+	for f in fields:
+		if String(f[0]) in skip:
+			continue
+		_copy(out, _hex(f[2]), pool, _hex(f[1]), int(f[3]))
+	for f in _table.get("copy", []):
+		_copy(out, _hex(f[2]), pool, _hex(f[1]), int(f[3]))
+	# The abilities, each clamped to the race's limits (START.EXE's table: STR min and max by sex, the percentile
+	# maximum by sex, then INT-CHA min and max), into the permanent and current bytes.
+	var rules := CreationRules.new()
+	var have_limits := rules.load_ds(game_path) and GameData.ds_offset("creation", "limits") >= 0
+	var lim := GameData.ds_offset("creation", "limits")
+	var race := pool[0x2E]
+	var sex := pool[0x9E] & 1
+	var ab: Dictionary = _table.get("abilities", {})
+	var from := _hex(ab.get("from", "0x10"))
+	var to := _hex(ab.get("to", "0x10"))
+	var stride := int(ab.get("stride", 2))
+	for i in 6:
+		var v := pool[from + i]
+		if have_limits:
+			var lo := rules.ds_byte(lim + race * 16 + sex) if i == 0 else rules.ds_byte(lim + race * 16 + 6 + (i - 1) * 2)
+			var hi := rules.ds_byte(lim + race * 16 + 2 + sex) if i == 0 else rules.ds_byte(lim + race * 16 + 7 + (i - 1) * 2)
+			v = clampi(v, lo, hi)
+		out[to + i * stride] = v
+		out[to + i * stride + 1] = v
+	# The exceptional Strength as it is (a dwarf's 100 kept: seen), and the permanent Strength raised to the race's and
+	# sex's percentile maximum where that is higher (the original's slip: docs/original-bugs.md C2).
+	var ex: Dictionary = _table.get("exceptional", {})
+	if not ex.is_empty():
+		for t in ex.get("to", []):
+			out[_hex(t)] = pool[_hex(ex.from)]
+	if have_limits:
+		var pct := rules.ds_byte(lim + race * 16 + 4 + sex)
+		if pct > out[to]:
+			out[to] = pct
+	# Coins: all replaced (Curse: 300 platinum).
+	var coins: Dictionary = _table.get("coins", {})
+	if not coins.is_empty():
+		var at := _hex(coins.at)
+		for k in int(coins.get("count", 7)):
+			out.encode_u16(at + 2 * k, int(coins.get("set", {}).get(str(k), 0)))
+	if _table.has("party_place"):
+		out[_hex(_table.party_place)] = place & 255
+	return out
+
+
+static func _copy(out: PackedByteArray, to: int, src: PackedByteArray, from: int, n: int) -> void:
+	for i in n:
+		if to + i < out.size() and from + i < src.size():
+			out[to + i] = src[from + i]
+
+
+## The effects the import keeps (Curse: the racial ones), from Pool's .SPC records (9 bytes each).
+static func kept_effects(spc: PackedByteArray) -> PackedByteArray:
+	_load()
+	var keep: Array = _table.get("effects_kept", [])
+	var out := PackedByteArray()
+	for k in range(0, spc.size() - 8, 9):
+		if int(spc[k]) in keep:
+			out.append_array(spc.slice(k, k + 9))
+	return out
+
+
+## A Pool character file pair (.CHA or a saved game's CHRDAT .SAV, and its .SPC) as a member of the game, its game
+## record kept (PartyMember.GAME_RECORD_META); null when either can't be read.
+static func member(pool_path: String, place: int, game_path: String) -> PartyMember:
+	var rec := convert_record(GameData.read_bytes(pool_path), place, game_path)
+	if rec.is_empty():
+		return null
+	var d := RecordMap.to_engine(rec)
+	var m := PartyMember.from_bytes(d, PackedByteArray())
+	if m == null:
+		return null
+	m.set_meta(PartyMember.GAME_RECORD_META, rec)
+	m.npc = d[0x84]     # as PartyMember.load_files
+	var spc := GameData.read_bytes(pool_path.get_basename() + ".SPC")
+	SpecialAffects.add_records(m, kept_effects(spc))
+	m.raise_highest()
+	return m
