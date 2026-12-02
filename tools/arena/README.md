@@ -54,6 +54,11 @@ handler tries the four cells only (Talonius v1.3 magic.pas), seen in Player 86's
 29,11 took KOBOLD 15 at 29,12 (effect 0x1F) and left ALWYN at 28,13, TOMAS at 29,13 and three kobolds in the ring
 untouched). The doctrine's 2x2 model is right.
 
+**Fixed orders and held spells** (Combat Chat 87): `control.fixed`, plan lines with the wave first (`"1 NESSA 1 cast
+FIREBALL on @24,10"`), replace the doctrine's order for that member, wave and round (a hand opening, the doctrine for
+the rest); `control.reserve`, `[{"waves": [2], "spell": "FIREBALL", "keep": 0}]`, hides a spell from the doctrine in
+those waves (with `keep` n: while the party has n or fewer), its CONTINUE answer too.
+
 ## The scenario (`gbr-arena-scenario/1`)
 
 ```json
@@ -136,11 +141,32 @@ Beyond those:
 | `pool_trolls4_doctrine` (Combat Chat 86; asked 4 trolls + 20 kobolds, **placed 3 + 2**: the door square is cramped) | 10 | 10 won, 4.0 rounds, 36 HP lost |
 | `pool_envoys_doctrine` (Combat Chat 86; 2 envoys + 8 kobolds, placed 2 + 6) | 10 | **10 won**, 4.7 rounds, 39 HP lost: at full strength the envoys are no match (Hold Person on both, rule M8) |
 | `pool_throne_room_doctrine`, **Combat Chat 86** (cures on ours, the doctrine's CONTINUE, the boar's fight-on shown, walks round walls) | 10 | **4 won** (40%): waves 1-2 won 10/10, wave 3 won 5/10 (one counted lost: a risen boar outlived its rounds, the original's crash; 2 runs passed one). Wave 3 lost at 120-190 HP: the two trolls did 661 of the 917 HP we lost (25 of 33 falls), with 0-1 cures, no Stinking Cloud and at most one Fireball left from waves 1-2; casters "out of first reach" guarded ~10 turns a run. Before these fixes: 0 of 10 (2 stalled in wave 2 on an unreachable boar) |
+| `pool_throne_room_doctrine_haste`, **Combat Chat 87** (the door routine first: SEARCH off, NESSA's HASTE on six) | 10 | **4 won**, 3 lost, **3 stalled in wave 2** (six KOBOLD LEADERs in the walled corner at 2-5,1-2; `move to` walked the straight steps up the wrong diagonal channel and back each round: fixed, ask mode walks the shortest path from the first step); wave 3 won 4 of 7 |
+| `pool_throne_room_haste_fireball` (Combat Chat 87; and the Player's one hand order of p86a3, NESSA's round-1 Fireball on 24,10, `control.fixed`) | 10 | **4 won** (one counted lost: a risen boar outlived its rounds); no stalls; wave 3 won 5 of 9 |
+| `pool_throne_room_haste_reserve` (Combat Chat 87; and no Stinking Cloud or Fireball in wave 2, the last 2 Cure Light Wounds kept, `control.reserve`) | 10 | **5 won**; one lost in wave 2 (no cloud or Fireball on the boars); **wave 3 entered with 2 Fireballs, 1-2 clouds and 1-2 cures, and still won 5 of 9** |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
 the trolls' 10): QUICK throws it (in the field's dropped weapons, found in a won fight's treasure, unreadied): the
 likely answer to the Player's p83p1 question.
+
+**The throne room's losses (Combat Chat 87, the Lead's 2026-12-02 06:03 question; `combat87/spend.py`, `trolls.py`):**
+(1) **Fallen trolls are held:** in Combat Chat 86's 10 runs (`throne_doc10b`) one of ours stood on a fallen troll's
+square for 63% of its down turns (1,501 of 2,379), and only 3 trolls rose in 10 runs (2 in wave 1, 1 in wave 3 at round
+28): the trolls that did the damage were standing ones, not risen ones. (2) **The spend:** yes. Every one of the 10
+entered wave 3 with no Stinking Cloud, 0-1 Fireball and 0-1 Cure Light Wounds (one seed 1): wave 1 took both mages'
+clouds and 1-3 Fireballs, waves 1-2 and their CONTINUE rounds every cure (63 cure orders in wave 1, 37 in wave 2, over
+the 10); wave 2 (boars and kobolds, no trolls) 6 cloud, 13 Fireball and 21 Sleep orders. The original's win (Player 86, p86a3)
+spent 1 cloud, 1 Fireball (a hand order) and no cure in the horde's 3 rounds, 5 cures between the waves and 3 in
+wave 2, and came to wave 3 with a cloud, a Fireball and 2 cures, its party hasted at the door. (3) **But the spend
+alone doesn't decide wave 3:** held back (`pool_throne_room_haste_reserve`), the party came to wave 3 with 2 Fireballs,
+clouds and cures and won it 5 of 9, as before (5 of 10). What the wave-3 field files show: **the casters often start
+wave 3 low** (NESSA 2/29 in seed 50010008: the held cures were never cast on her; the foes' first moves of round 1
+take 4-11 more before our first turn) and round 1 goes on cures; **the doctrine's wave-3 clouds go on the boars and
+kobolds** (rule E2 scores the cell with the most foes: "Stinking Cloud on 28,11: WILD BOAR, WILD BOAR, KOBOLD"),
+leaving both trolls standing; the trolls did the killing. (No volley before wave 3, in ours or the original: ours'
+FIELD at wave 3's open = the last CONTINUE round's HP; the original's p86a1 and p86a3, `f02` last -> `f03_r01`, only
+cures. For the Player: Requests.)
 
 ## Next (the plan, 2-3 runs; Combat Chat 85's opening)
 

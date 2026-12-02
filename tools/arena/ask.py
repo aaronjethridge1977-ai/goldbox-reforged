@@ -111,7 +111,7 @@ def answer_continue(path, log, state):
             if f["n"] > snap["party_n"] or not doctrine.up(f):
                 continue
             try:
-                o = doctrine.decide(snap, f["name"], dict(st))
+                o = doctrine.decide(reserved(snap, os.path.dirname(path), wave), f["name"], dict(st))
             except Exception as e:
                 o = {"do": "guard", "why": "doctrine error: %r" % e}
             if (o.get("do") == "cast" and "CURE" in o.get("what", "").upper()) or \
@@ -145,6 +145,32 @@ def fixed_lines(d, wave, who, rnd):
     return out
 
 
+def reserved(snap, d, wave):
+    """The field with the scenario's reserved spells taken out of the spell lists (`<d>/reserve.json`, control.reserve:
+    [{"waves": [2], "spell": "FIREBALL", "keep": 0}]: in those waves the doctrine doesn't see the spell while the
+    party's count of it is at or under `keep`, or at all when `keep` is 0) (Combat Chat 87: holding spells for the
+    throne room's third fight, the Lead's 2026-12-02 06:03 question)."""
+    try:
+        rules = json.load(open(os.path.join(d, "reserve.json")))
+    except (OSError, ValueError):
+        return snap
+    sp = dict(snap.get("spells", {}))
+    for r in rules:
+        if wave not in r.get("waves", []):
+            continue
+        name = r["spell"].upper()
+        pat = re.compile(r"%s x(\d+)" % re.escape(name), re.I)
+        total = sum(int(m.group(1)) for v in sp.values() for m in pat.finditer(v or ""))
+        keep = int(r.get("keep", 0))
+        if keep and total > keep:
+            continue
+        for k, v in sp.items():
+            sp[k] = ", ".join(x for x in (v or "").split(", ") if not x.upper().startswith(name + " X"))
+    out = dict(snap)
+    out["spells"] = sp
+    return out
+
+
 def answer(path, log, state):
     if CONT_RE.search(os.path.basename(path)):
         return answer_continue(path, log, state)
@@ -173,7 +199,7 @@ def answer(path, log, state):
         lines = fixed
     else:
         try:
-            order = doctrine.decide(snap, who, st)
+            order = doctrine.decide(reserved(snap, os.path.dirname(path), wave), who, st)
         except Exception as e:      # a doctrine error: QUICK for this turn, logged
             order = {"do": "quick", "why": "doctrine error: %r" % e}
         lines = [] if order.get("do") == "quick" else plan_lines(order, who, rnd, me)

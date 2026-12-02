@@ -1,0 +1,95 @@
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_throne_room_haste_reserve",
+  "game": "poolrad",
+  "about": "As pool_throne_room_haste_fireball (the door Haste, NESSA's round-1 Fireball on 24,10, the doctrine for the rest), with spells held for the third fight (control.reserve): no Stinking Cloud or Fireball in wave 2 (the boars and kobolds: weapons and Sleep, as Jeremy's guidance), and the last two Cure Light Wounds kept through waves 1-2 and their CONTINUE rounds. Combat Chat 87, for the Lead's 2026-12-02 06:03 question (the doctrine's spend before the trolls' wave).",
+  "party": {
+    "save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2",
+    "slot": "H"
+  },
+  "fight": {
+    "kind": "script",
+    "prelude": "s,wait,end,end,end,end,end,c,wait,enter,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,esc,wait,right,up,enter",
+    "waves": 3
+  },
+  "control": {
+    "ask": "doctrine",
+    "ask_wait": 120,
+    "magic": false,
+    "continue": "ask",
+    "fixed": [
+      "1 NESSA 1 cast FIREBALL on @24,10"
+    ],
+    "reserve": [
+      {
+        "waves": [
+          2
+        ],
+        "spell": "STINKING CLOUD"
+      },
+      {
+        "waves": [
+          2
+        ],
+        "spell": "FIREBALL"
+      },
+      {
+        "waves": [
+          1,
+          2
+        ],
+        "spell": "CURE LIGHT WOUNDS",
+        "keep": 2
+      }
+    ]
+  },
+  "seeds": "n:10:50010001",
+  "timeout": 2400,
+  "max_rounds": 60,
+  "pass": {
+    "win_rate": 0.5,
+    "max_fell": 2
+  },
+  "relies_on": [
+    {
+      "mechanic": "a troll down to anything but fire or acid stands up at full HP after 3d6 rounds if its square is free",
+      "checked": true,
+      "where": "main chat 137's throne room in DOSBox"
+    },
+    {
+      "mechanic": "the ballista's volley between the waves (2-21 each)",
+      "checked": false,
+      "where": "Player 84/85 saw it in the original; ours' script, not compared draw for draw"
+    },
+    {
+      "mechanic": "boars fight on after going down",
+      "checked": true,
+      "where": "main chat 137's throne room in DOSBox (draws 26946, 40088)"
+    },
+    {
+      "mechanic": "a risen boar outliving its 1d4+1 rounds FALLS DEAD",
+      "checked": false,
+      "where": "the original crashes there instead (docs/original-bugs.md 23)"
+    },
+    {
+      "mechanic": "Stinking Cloud: its four cells (the aim, E, SE, S), a save vs paralysis for each figure in them at the cast, each round's end and each step in; failed: helpless (0x1F) 1d4+1 rounds, made: coughing; the cloud lasts the caster's level in rounds",
+      "checked": true,
+      "where": "code: Talonius v1.3 magic.pas (the cloud's handler) and fxengine.pas (the save), as ours' combat_spells.gd from GAME.OVR (Combat Chat 34's spell lab); seen: Player 86's p86a3 f01_r01/r02 (the four cells; ours in the radius untouched; a kobold in the cloud helpless 2+ rounds), Combat Chat 87"
+    },
+    {
+      "mechanic": "the envoys' spells",
+      "checked": false,
+      "where": "not filmed in this fight"
+    },
+    {
+      "mechanic": "the doctrine's orders carried out by plan_fight's keys as the Player's tool carries them in the original",
+      "checked": false,
+      "where": "ours only"
+    },
+    {
+      "mechanic": "Haste cast at the door lasts into the throne room's first rounds (9 minutes at L6, a step 1 minute with SEARCH off)",
+      "checked": true,
+      "where": "the original: Player 86's p86a3 field file f01_r01 (effect 39 on all six); the rule: Talonius v1.3 explore.pas (a step: 1 minute, a turn with SEARCH on) and gametime.pas (effects aged by game time)"
+    }
+  ]
+}
