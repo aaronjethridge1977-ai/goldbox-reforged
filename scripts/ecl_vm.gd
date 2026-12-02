@@ -1713,7 +1713,9 @@ func _exec(ins: Dictionary) -> void:
 				items.append(_string(a[i]))
 			# GAME.OVR 0x1E5A: a menu of one choice reading exactly this is shown as the
 			# game's own prompt (the other press-return wordings stay as the script has them).
-			if items.size() == 1 and items[0] == "PRESS <RETURN> OR BUTTON TO CONTINUE":
+			# The wording is the game's (content/<game>/ecl.json press_text; main chat 181, DOSBox: Curse's 7,7 narrow street
+			# shows PRESS <ENTER>/<RETURN> TO CONTINUE for its script's PRESS BUTTON OR RETURN TO CONTINUE.).
+			if items.size() == 1 and items[0] == EclScript.press_text():
 				items[0] = PRESS_TO_CONTINUE
 			_pause_for_menu(a[0], items)
 		"MENU_VERTICAL":
