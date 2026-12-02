@@ -8,10 +8,12 @@
 # away with nothing); 5:4, 5:3 (map), 12,15 E E into 5:7; the hall to 3,6 **without 2,5 (Genheeris: no, the Lead
 # 07:58; his square's NO to the deal is a fight, ECL5 block 7 0xA3A5; PARLAY NICE / MEEK then LEAVE sends him off)**.
 # The chapel's swords and box are not on this way (answers NO in case). The loose stone (map 5:3 0,2, the west yard)
-# is not on this way: open. lightloot on: weightless finds only (the loads at the door).
+# is not on this way: open. 5:7's first stairs (5,7): NO (YES is the medusa room, p88e1). The false one's garden is hedged (map 5:5 wall 9): each cut, one random member saves vs
+# poison or takes 201 (ECL5 block 5 0x9B4B, DAMAGE 128,1,1,200,0): a death is a reload. lightloot on: weightless finds only (the loads at the door).
 marker M13b
 approved Lead 2026-12-02 07:58 (board: M13b, no Genheeris; the finale's loadout review first)
 area 3:0
+answer DO YOU WANT TO TRY TO CUT THROUGH|YES
 answer DO YOU WANT TO DIVE IN|YES
 answer WHO WILL DIVE IN|GARRET
 answer TRY AGAIN|YES
@@ -39,7 +41,7 @@ answer WHO SENT YOU|type:TYRANTHRAXUS
 answer WHAT IS THE PASSWORD|GIVE
 answer WHAT PASSWORD DO YOU GIVE|type:RHODIA
 answer SPEND HOURS READING THE RECORDS|NO
-answer GO DOWN THESE STAIRS|YES
+answer GO DOWN THESE STAIRS|NO
 answer GO UP THESE STAIRS|YES
 answer HOW DO YOU VOTE|ATTACK
 rules ../../plans/playthrough.plan
@@ -177,6 +179,10 @@ walk 12,12 avoid 22,31,39,48,49,83
 walk 15,11 avoid 22,31,39,48,49,83
 step N
 checkpoint v88well
+area 5:3
+map 5:5
+keys dive up
+checkpoint v88dove
 walk 13,7 avoid 22,31,39,48,49,83
 step W
 step W
@@ -184,8 +190,26 @@ area 5:5
 map 5:5
 cure
 checkpoint v88g
-walk 3,1 avoid 14,22,31,34,39,42,44,45,47,48,49,50,52,71,75,83
+walk 4,8 avoid 14,22,31,34,39,42,44,45,47,48,49,50,52,69,71,75,83
+step N
+keys secretdoor l,enter
+step N
+step N
+step N
+step N
+step N
+step N
+step W
 checkpoint v88false
+area 5:5
+map 5:5
+step E
+step S
+step S
+step S
+step S
+step S
+step S
 walk 4,0 avoid 14,22,31,34,39,42,44,45,47,48,49,50,52,69,71,75,83
 step N
 map 5:4
@@ -200,6 +224,8 @@ walk 12,15 avoid 21,30,34,35,38,39,40,41,65,68,69,71
 norest off
 cure
 checkpoint v88s
+area 5:5
+map 5:3
 step E
 step E
 area 5:7
