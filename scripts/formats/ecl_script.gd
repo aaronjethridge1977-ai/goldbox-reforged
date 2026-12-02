@@ -67,6 +67,7 @@ static var _game_loaded := false
 static var _banks: Array = []      # [game start, game end (exclusive), engine start]
 static var _engine_banks: Array = []
 static var _ops: Dictionary = OPS
+static var _calls := {}            # the game's CALL key -> the engine's (Pool's) key for the same routine
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -86,6 +87,8 @@ static func _load_game() -> void:
 			_banks.append([g, g + n, e])
 	if _banks.is_empty():
 		_engine_banks.clear()
+	for k in data.get("calls", {}):
+		_calls[String(k).hex_to_int()] = String(data.calls[k]).hex_to_int()
 	var ops: Dictionary = data.get("ops", {})
 	if not ops.is_empty():
 		_ops = OPS.duplicate()
@@ -105,6 +108,12 @@ static func to_engine(addr: int) -> int:
 		if addr >= e[0] and addr < e[1]:
 			return VOID + (addr & 0xFFF)
 	return addr
+
+
+## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).
+static func call_key(key: int) -> int:
+	_load_game()
+	return int(_calls.get(key, key))
 
 
 ## An engine address as the game names it (for listings and the game's own saves; Pool: unchanged).
