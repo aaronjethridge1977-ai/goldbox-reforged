@@ -13,6 +13,8 @@ here changes how the game plays.** Started Combat Chat 85 (2026-12-02).
 | `arena.py` | the runner: `run <scenario> [--seeds S] [--jobs N] [--out DIR]`, `report <out dir>`, `check <scenario>` |
 | `scenarios/*.json` | the scenarios (format below); the first drills of the curriculum |
 | `scripts/combat/arena_watch.gd` | the recorder in ours (lab key `arena=<file>`): every fight's turns, lines and result |
+| `ask.py` | the interactive mode answered by the Player's doctrine: `ask.py <dir>` answers each field file with `doctrine.decide()` as plan lines |
+| `scripts/dev/plan_fight.gd` `ask <dir>` | (main's file, a contained change) at a member's menu with no plan entry: the field file to `<dir>/f<wave>_r<round>_<NAME>.json`, then the turn's orders from `<same>.orders` |
 | `scripts/combat/lab_hooks.gd` | the lab keys `arena=<file>` and `stagedist=<0-2>` (the test fight's start distance) |
 
 `arena.py run` copies the checkout's project once, imports it, and for each seed runs ours headless (as
@@ -32,6 +34,12 @@ original's dice from the seed with `tpseed=`), then writes into the out folder (
 - `summary.txt`: the table, each pass mark met or not, and the scenario's **trust line**.
 - `logs/<seed>.log` (ours' replay log) and `logs/<seed>.arena.jsonl` (the recorder's log, `gbr-arena-log/1`:
   the header of `arena_watch.gd`).
+
+## The orders (`.orders`, plan_fight.gd's syntax)
+
+One line each, for the member and round of the file's name (names with `_` for spaces): `NAME R cast SPELL [on @x,y
+[xN]]`, `NAME R use ITEM [on @x,y]`, `NAME R aim @x,y` (the foe nearest that square), `NAME R move to x,y`,
+`NAME R guard`; lines run in order (a move, then an aim). No line, or no file in `ask_wait` seconds: QUICK.
 
 ## The scenario (`gbr-arena-scenario/1`)
 
@@ -62,7 +70,10 @@ original's dice from the seed with `tpseed=`), then writes into the out folder (
     `distance` 0-2 (the encounter distance), the party copied (the save is never changed).
   - `script`: the area's own fight: `prelude` (ours' `--keys` words, comma-separated: the walk into it from the save),
     `waves` (fights in a row, as plan_fight's `waves`). Needs `control.plan`.
-- `control`: `quick` (every member on QUICK; `magic`: Alt-M, the QUICK members cast; `continue`: the answer to
+- `control`: `ask` (**the interactive mode**: every member's turn asks: `"doctrine"` answers with the Player's
+  doctrine (ask.py, started by the runner), `"hand"` leaves the `.orders` to you or the Player chat (the runner waits
+  `ask_wait` seconds a turn, then QUICK); the field files and orders stay in `<out>/ask/<seed>/`, with `ask.log`:
+  each order and its `why`), or `quick` (every member on QUICK; `magic`: Alt-M, the QUICK members cast; `continue`: the answer to
   CONTINUE BATTLE?) or `plan`: a plan file in `scripts/dev/plan_fight.gd`'s format (main's; a plan with only
   `waves <n>` plays every turn on QUICK).
 - `seeds`: `n:<count>[:<first hex>]` or a list; the original's dice (TpDice) from each.
@@ -106,9 +117,9 @@ likely answer to the Player's p83p1 question.
 ## Next (the plan, 2-3 runs; Combat Chat 85's opening)
 
 1. ~~The scenario format, the batch runner, the recorder, the first drills~~ (Combat Chat 85).
-2. **The doctrine as a player**: the Player's `doctrine.decide()` on the arena's field snapshot, N seeds, the win
-   rate and the rounds where it and a hand order differ.
-3. **The interactive mode**: the arena stops at every member's menu, writes the Player's field file and reads its
-   `.orders` lines (field.py's syntax), so key turns and the doctrine run unchanged against ours.
+2. ~~The doctrine as a player~~ and 3. ~~the interactive mode~~ (Combat Chat 85: `control.ask`; the field file is
+   the Player's format from ours, the orders plan_fight's syntax, `doctrine.decide()` unchanged). Open: hand mode's
+   prompt (a `.orders` written by the Player chat: works, untried), the doctrine's `state` across turns (ask.py keeps
+   `prayed` only), and the rounds where the doctrine and QUICK differ (turns.jsonl of both side by side).
 4. **The curriculum** with pass marks: trolls with kobolds (the throne room's three fights from the door save), a boar
    charge, enemy casters (the envoys), drainers, a big crowd of small foes; each with its `relies_on` checked.

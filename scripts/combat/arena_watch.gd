@@ -95,3 +95,66 @@ static func _party(members: Array, table: SpellTable) -> Array:
 		out.append({"name": pm.name, "hp": pm.hp, "hp_max": pm.hp_max, "status": pm.status,
 			"spells": spells, "items": items})
 	return out
+
+
+## The open fight as the Player's field file (tools/original_player/field.py and doctrine.py read it; the arena's
+## interactive mode writes one at each member's menu: plan_fight.gd's `ask`). Figures numbered party first (1..party_n)
+## then the foes, as the Player's: n, name, hp, max, status, x, y, fp (footprint), fx (effect types), cl / mu / fi
+## (cleric, magic-user, fighter-class levels), lv (the top level), race, thac0, ac, att2 (attacks x2), dice; walls (the
+## field's cells no figure can enter), clouds (Stinking Cloud cells), spells ({n: "Name xK (range R), ..."}: range 0
+## leaves the doctrine its own default; cures "(touch)").
+static func snapshot(cs, title: String) -> Dictionary:
+	var c = cs._combat
+	var order := []
+	for i in cs._combatants.size():
+		if int(cs._combatants[i].team) == 0:
+			order.append(i)
+	var party_n := order.size()
+	for i in cs._combatants.size():
+		if int(cs._combatants[i].team) != 0:
+			order.append(i)
+	var table := SpellTable.shared(cs._game_path)
+	var figs := []
+	var spells := {}
+	for k in order.size():
+		var e: Dictionary = cs._combatants[order[k]]
+		var m: PartyMember = e.who
+		var fx := []
+		for a in m.affects:
+			fx.append(int(a.effect))
+		var lv := 0
+		for cl in 8:
+			lv = maxi(lv, m.level_in(cl))
+		figs.append({"n": k + 1, "name": m.name, "hp": m.hp, "status": m.status, "x": e.cell.x, "y": e.cell.y,
+			"fx": fx, "cl": m.level_in(0), "mu": m.level_in(5), "fi": maxi(m.level_in(2), maxi(m.level_in(3), m.level_in(4))),
+			"fp": int(e.get("fp", 1)), "max": m.hp_max, "lv": lv, "race": m.race_id, "thac0": m.thac0, "ac": m.ac,
+			"att2": m.half_attacks, "dice": m.damage, "down": bool(e.get("down", false))})
+		if k < party_n:
+			var count := {}
+			var names := []
+			for id in m.memorized:
+				if table == null or not table.valid(id):
+					continue
+				var nm := table.name_of(id)
+				if not count.has(nm):
+					names.append(nm)
+				count[nm] = int(count.get(nm, 0)) + 1
+			var parts := PackedStringArray()
+			for nm in names:
+				var u := String(nm).to_upper()
+				var rng := "(touch)" if u.begins_with("CURE") else "(range 0)"
+				parts.append("%s x%d %s" % [String(nm).capitalize(), count[nm], rng])
+			spells[str(k + 1)] = ", ".join(parts)
+	var walls := []
+	var f: Battlefield = c.field
+	for y in Battlefield.HEIGHT:
+		for x in Battlefield.WIDTH:
+			if not f.walkable(x, y):
+				walls.append([x, y])
+	var clouds := []
+	if c.magic != null:
+		for cl in c.magic.clouds:
+			for cell in cl.cells:
+				clouds.append([cell.x, cell.y])
+	return {"title": title, "figs": figs, "party_n": party_n, "walls": walls, "clouds": clouds, "spells": spells,
+		"source": "arena"}

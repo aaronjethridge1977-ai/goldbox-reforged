@@ -1,0 +1,60 @@
+{
+  "format": "gbr-arena-scenario/1",
+  "name": "pool_throne_room_doctrine",
+  "game": "poolrad",
+  "about": "The kobold throne room's three fights back to back (8:13, event 9 at 4,3: the horde with four trolls; the ballista's volley and the boars; the envoys), from Player 84's door save (p84n1_k84door2: 4,4 facing W), one step N. No camp Haste first (the Player casts it at the door). Every party turn ordered by the Player's doctrine through the interactive mode.",
+  "party": {
+    "save": "~/gbr/player_lab/.lab/player/saves/p2start/p84n1_k84door2",
+    "slot": "H"
+  },
+  "fight": {
+    "kind": "script",
+    "prelude": "right,up,enter",
+    "waves": 3
+  },
+  "control": {
+    "ask": "doctrine",
+    "ask_wait": 120,
+    "magic": false,
+    "continue": "no"
+  },
+  "seeds": "n:10:50010001",
+  "timeout": 2400,
+  "max_rounds": 60,
+  "pass": {
+    "win_rate": 0.5,
+    "max_fell": 2
+  },
+  "relies_on": [
+    {
+      "mechanic": "a troll down to anything but fire or acid stands up at full HP after 3d6 rounds if its square is free",
+      "checked": true,
+      "where": "main chat 137's throne room in DOSBox"
+    },
+    {
+      "mechanic": "the ballista's volley between the waves (2-21 each)",
+      "checked": false,
+      "where": "Player 84/85 saw it in the original; ours' script, not compared draw for draw"
+    },
+    {
+      "mechanic": "boars fight on after going down",
+      "checked": true,
+      "where": "main chat 137's throne room in DOSBox (draws 26946, 40088)"
+    },
+    {
+      "mechanic": "a risen boar outliving its 1d4+1 rounds FALLS DEAD",
+      "checked": false,
+      "where": "the original crashes there instead (docs/original-bugs.md 23)"
+    },
+    {
+      "mechanic": "Stinking Cloud's helplessness and the envoys' spells",
+      "checked": false,
+      "where": "not filmed in this fight"
+    },
+    {
+      "mechanic": "the doctrine's orders carried out by plan_fight's keys as the Player's tool carries them in the original",
+      "checked": false,
+      "where": "ours only"
+    }
+  ]
+}

@@ -26,6 +26,11 @@ class_name PlanFight
 ##                                                             treasure (left behind), until the next fight opens
 ##   wave <n>                                                  the entries below are for the n-th fight (those before any
 ##                                                             wave line: the first); MAGIC ON holds for every wave
+##   ask <dir> [<seconds>]                                     the arena's interactive mode (Combat Chat 85): a member's
+##                                                             menu with no entry writes the field (the Player's field
+##                                                             file: ArenaWatch.snapshot) to <dir>/f<wave>_r<round>_<NAME>
+##                                                             .json and waits (default 600 s) for <same>.orders: plan lines
+##                                                             for that turn (names with _ for spaces); none: QUICK
 ## <round> is a number or a range (1-3) or "*" (every round). A member's turn with no entry is played on QUICK for
 ## that turn (ours' QUICK, as the original's); the member is taken off QUICK again before a round with an entry.
 ## Entries that can't be carried out (no CAST on the menu, the spell not memorized) fall back to QUICK, logged.
@@ -40,7 +45,7 @@ const _DIR_KEYS := ["Up", "PageUp", "Right", "PageDown", "Down", "End", "Left", 
 
 
 static func _parse(path: String) -> Dictionary:
-	var plan := {"entries": [], "magic": false, "cont": false, "waves": 1}
+	var plan := {"entries": [], "magic": false, "cont": false, "waves": 1, "ask": "", "ask_wait": 600.0}
 	var n := 0
 	var wave := 1
 	for raw in FileAccess.get_file_as_string(path).split("\n"):
@@ -56,6 +61,11 @@ static func _parse(path: String) -> Dictionary:
 			continue
 		if w[0].to_lower() == "wave" and w.size() > 1:
 			wave = maxi(1, int(w[1]))
+			continue
+		if w[0].to_lower() == "ask" and w.size() > 1:
+			plan.ask = w[1]
+			if w.size() > 2:
+				plan.ask_wait = float(w[2])
 			continue
 		if w[0].to_lower() == "continue":
 			plan.cont = w.size() > 1 and w[1].to_lower() == "yes"
@@ -149,7 +159,7 @@ static func _prepare_wave(main: Node, plan: Dictionary, wave: int) -> void:
 		var w: PartyMember = m
 		if w.npc >= 128:
 			continue
-		var want := not _entry(plan, w.name, 1, wave).is_empty()
+		var want: bool = plan.ask != "" or not _entry(plan, w.name, 1, wave).is_empty()
 		Combat.set_record_quick(w, not want)
 		print("   PLANFIGHT prep%s %s %s" % ["" if wave == 1 else " wave %d" % wave, w.name, "menu in round 1" if want else "QUICK"])
 
@@ -273,6 +283,7 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 	var tries := {}     # member:round -> menu actions pressed; a 4th falls back to QUICK (main chat 98)
 	var used := {}      # "entry:round" -> true: a move carried out (main chat 165)
 	var moved := {}     # member:round -> moves carried out: with no entry left, DONE rather than QUICK
+	var asked := {}     # member:round -> the field written and the orders read (`ask`)
 	var mv := {}        # the move being walked: {e, n (keys pressed)}
 	var last := ""
 	var steady := 0
@@ -307,7 +318,7 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				var w: PartyMember = c.who
 				if c.team != 0 or w.npc >= 128 or i == cs._combat.active:
 					continue
-				var want := not _entry(plan, w.name, last_round, wave).is_empty()
+				var want: bool = plan.ask != "" or not _entry(plan, w.name, last_round, wave).is_empty()
 				if want and c.get("quick", false):
 					c.quick = false
 					Combat.set_record_quick(w, false)
@@ -490,6 +501,10 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			var items := p[3].split(",")
 			cur = _entry(plan, who.name, rnd, wave, used)
 			var tk := "%s:%d" % [who.name, rnd]
+			if cur.is_empty() and plan.ask != "" and not asked.has(tk):
+				asked[tk] = true
+				await _ask(main, plan, cs, who, rnd, wave)
+				cur = _entry(plan, who.name, rnd, wave, used)
 			if cur.is_empty() and moved.has(tk):
 				cur = {"act": "done", "line": "after the move: DONE"}
 			var act: String = cur.get("act", "quick")
@@ -542,6 +557,33 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 		last = ""
 		steady = 0
 	return {"result": result, "rounds": rounds, "hp0": hp0, "end": _party_hp(cs), "fight": fight}
+
+
+## `ask` (Combat Chat 85, the arena's interactive mode, a contained change in main's file): the field for this turn as
+## <dir>/f<wave>_r<round>_<NAME>.json, then the orders from <same>.orders (written whole: tools/arena/ask.py writes a
+## .tmp and renames it) added to the plan for this member, wave and round.
+static func _ask(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, wave: int) -> void:
+	var base := "%s/f%02d_r%02d_%s" % [plan.ask, wave, rnd, who.name.replace(" ", "_")]
+	var f := FileAccess.open(base + ".json", FileAccess.WRITE)
+	if f == null:
+		push_warning("planfight: can't write " + base + ".json")
+		return
+	f.store_string(JSON.stringify(ArenaWatch.snapshot(cs, "Fight %d, round %d: %s's turn" % [wave, rnd, who.name])))
+	f.close()
+	print("   PLANFIGHT ask %s.json" % base)
+	var t_end := Time.get_ticks_msec() + int(float(plan.ask_wait) * 1000.0)
+	while not FileAccess.file_exists(base + ".orders") and Time.get_ticks_msec() < t_end:
+		await SafeWait.frame(main)
+	if not FileAccess.file_exists(base + ".orders"):
+		print("   PLANFIGHT ask: no orders in %d s: QUICK" % int(plan.ask_wait))
+		return
+	var got := _parse(base + ".orders")
+	for e in got.entries:
+		e.who = String(e.who).replace("_", " ")
+		e.wave = wave
+		e.i = plan.entries.size()
+		plan.entries.append(e)
+		print("   PLANFIGHT ask: %s" % e.line)
 
 
 ## The next key of a move entry in the MOVE loop: [key, why]. A direction list steps once a direction; "move to"

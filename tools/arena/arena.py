@@ -19,6 +19,7 @@ import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser("~")
+HERE = os.path.dirname(os.path.abspath(__file__))
 GODOT = os.environ.get("ARENA_GODOT", HOME + "/gbr/checks/bin/godot")
 GAME_DIRS = {"poolrad": HOME + "/gbr/checks/data/game"}
 CFG = os.environ.get("ARENA_CFG", HOME + "/gbr/checks/data/38/ours.cfg")
@@ -55,8 +56,8 @@ def load_scenario(path):
         die("fight.kind must be staged or script")
     if kind == "staged" and not sc["fight"].get("foes"):
         die("a staged fight needs foes")
-    if kind == "script" and not ctl.get("plan"):
-        die("a script fight needs control.plan (a plan with only `waves <n>` plays every turn on QUICK)")
+    if kind == "script" and not (ctl.get("plan") or ctl.get("ask")):
+        die("a script fight needs control.plan or control.ask (a plan with only `waves <n>` plays every turn on QUICK)")
     sc["_path"] = os.path.abspath(path)
     return sc
 
@@ -159,7 +160,21 @@ def run_one(sc, proj, work, outdir, seed, tmo):
     shutil.copy(CFG, os.path.join(w, "ours.cfg"))
     alog = os.path.join(outdir, "logs", seed + ".arena.jsonl")
     glog = os.path.join(outdir, "logs", seed + ".log")
-    keys = keys_for(sc, seed, alog, sc["control"].get("plan"))
+    plan = sc["control"].get("plan")
+    asker = None
+    if sc["control"].get("ask"):
+        # the interactive mode answered by the doctrine (ask.py): a plan of only `ask <dir>`, the waves and CONTINUE
+        ad = os.path.join(outdir, "ask", seed)
+        os.makedirs(ad, exist_ok=True)
+        plan = os.path.join(w, "ask.plan")
+        with open(plan, "w") as f:
+            f.write("ask %s %d\nwaves %d\ncontinue %s\n" % (ad, int(sc["control"].get("ask_wait", 120)),
+                    int(sc["fight"].get("waves", 1)), sc["control"].get("continue", "no")))
+            if sc["control"].get("magic"):
+                f.write("magic on\n")
+        if sc["control"]["ask"] == "doctrine":
+            asker = subprocess.Popen([sys.executable, os.path.join(HERE, "ask.py"), ad, "--quit-after", str(tmo)])
+    keys = keys_for(sc, seed, alog, plan)
     env = dict(os.environ, XDG_DATA_HOME=os.path.join(w, "xdg"))
     cap = int(sc.get("max_rounds", 100))
     stalled = False
@@ -176,6 +191,9 @@ def run_one(sc, proj, work, outdir, seed, tmo):
                 stalled = True
                 os.killpg(p.pid, 15)
                 p.wait()
+    if asker is not None:
+        asker.terminate()
+        asker.wait()
     if stalled:
         with open(alog, "a") as f:
             f.write(json.dumps({"t": "stalled", "max_rounds": cap}) + "\n")
@@ -313,7 +331,8 @@ def summary(sc, results):
     won = [r for r in results if r["outcome"] == "won"]
     mean = lambda xs: sum(xs) / len(xs) if xs else 0.0
     lines = ["arena: %s (%s, %s fight, control %s)" % (sc["name"], sc["game"], sc["fight"]["kind"],
-                                                        "plan " + os.path.basename(sc["control"]["plan"]) if sc["control"].get("plan") else "QUICK"),
+                                                        "plan " + os.path.basename(sc["control"]["plan"]) if sc["control"].get("plan") else
+                                                        ("ask: " + sc["control"]["ask"]) if sc["control"].get("ask") else "QUICK"),
              "runs %d, won %d (%.0f%%), rounds %.1f, HP lost %.1f (wins %.1f)" % (
                  n, len(won), 100.0 * len(won) / n if n else 0, mean([r.get("rounds", 0) for r in results]),
                  mean([r.get("lost", 0) for r in results]), mean([r.get("lost", 0) for r in won]))]
