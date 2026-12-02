@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 183: 685 (Curse 2:1, the training hall's ADD, POOL: the Pool import from the party menu)
+## Chat 183: 685 (Curse 2:1, the training hall's ADD, POOL: the Pool import from the party menu), 686 (the bar to the inn's beds)
 
 - **685 (Curse 2:1, game state; new area):** the lab's Tilverton save with four members (MATHEW, MARK, TRAVIS, LEDERA;
   SHARA's and PHILIPPE's files left out, the count 4) and Pool files in the save folder (lab `data/c183/ck8/mk.py`):
@@ -186,6 +186,12 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   a member from a saved game got its race's effects though the original gives it only <NAME>.SPC's (DORN: none);
   the cached movement was Pool's (6 and 9; the original works it out again: 12). The original saves from the
   party menu with no question (seen; ours too).
+- **686 (Curse 2:1, game state; main path):** from the lab's Tilverton save (start G), the original's dice 11111111: check
+  678's road to the bar (6,10), then four rounds of HAVE A DRINK, BASILISK (+3 to 0x4A0A each), a tip YES and its
+  tale for the first three; at the fourth, 12 >= 10: "AFTER MUCH ROISTERING, THE PARTY PASSES OUT.", the party moved
+  to 7,14 (the inn's beds), "YOU AWAKEN IN YOUR BEDS AT THE INN...", the clock unchanged (01:51); ENCAMP SAVE F.
+  **MATCH** (no change). Seen on the way: a tip NO leads to "A SPECIAL CUSTOMER'S ARRIVED..." (the script's own
+  YES/NO compare). The inn's own squares (the innkeeper, the sign) are once-only and seen in the lab's save.
 - **The import's load-time work** (`PoolImport.load_time`): on Player 89's DOSBox import ours' six records equal the
   original's but for two heap pointers (+0xF2, +0x189). DURGIN's eight thief skills are Curse's table's +7 (the
   rebuild's RecalcThiefSkills adds a local it never sets; RecalcSaves leaves 7 there): kept as the original.
