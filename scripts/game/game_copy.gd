@@ -126,8 +126,10 @@ static func version_of(path: String) -> String:
 ## The one line for a report: our build, the copy's source and version, the files' hashes.
 static func report_line(info: Dictionary) -> String:
 	var build := str(ProjectSettings.get_setting("application/config/version", ""))
-	return "GBR %s | POOLRAD %s %s | START.EXE %s GAME.OVR %s DAX(%d) %s%s" % [
-		build if build != "" else "dev", info.source, info.version if info.version != "" else "?",
+	# The game's name in the line: Pool's stays POOLRAD (main chat 181: Curse's reads CURSE).
+	var game := "POOLRAD" if GameData.game_id() == GameData.DEFAULT_GAME else GameData.game_id().to_upper()
+	return "GBR %s | %s %s %s | START.EXE %s GAME.OVR %s DAX(%d) %s%s" % [
+		build if build != "" else "dev", game, info.source, info.version if info.version != "" else "?",
 		String(info.exe).substr(0, 8), String(info.ovr).substr(0, 8), info.dax_count,
 		String(info.dax).substr(0, 8), (" | SAME AS " + info.known) if info.known != "" else " | NEW FILES"]
 

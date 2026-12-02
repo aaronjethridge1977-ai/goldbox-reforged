@@ -544,12 +544,17 @@ func _new_game() -> void:
 	_vm.overland_band = 0
 	_menu_was_wild = false
 	GameClock.set_time(_vm, 0, 0)
-	_vm.write_byte(EclVM.PARTY_X, NEW_GAME_PLACE.x)
-	_vm.write_byte(EclVM.PARTY_Y, NEW_GAME_PLACE.y)
-	_vm.write_byte(EclVM.PARTY_DIR, NEW_GAME_PLACE.z)
-	_enter_script(3, 0, true, true)
+	# The game's start (content/<game>/game.json "new_game"; main chat 181): Pool's set 3 block 0 at 11,9 facing
+	# south; Curse's ECL2 block 1 at 7,13 facing east (Talonius' Curse gameinit.pas ResetGameState, eclvm.pas: script
+	# 1 when no previous script is set; read only).
+	var start: Dictionary = GameData.game().get("new_game", {})
+	_vm.write_byte(EclVM.PARTY_X, int(start.get("x", NEW_GAME_PLACE.x)))
+	_vm.write_byte(EclVM.PARTY_Y, int(start.get("y", NEW_GAME_PLACE.y)))
+	_vm.write_byte(EclVM.PARTY_DIR, int(start.get("facing", NEW_GAME_PLACE.z)))
+	_enter_script(int(start.get("set", 3)), int(start.get("block", 0)), true, true)
 
 
+## Pool's start, when the game's description gives none.
 const NEW_GAME_PLACE := Vector3i(11, 9, 2)
 const CURRENT_BLOCK := 0x49F2    # the area's block, written after its init
 const NO_COORDINATES := 0x49FB   # 1: no square on the place line, no AREA map (START.EXE 0x35A6)
@@ -4469,7 +4474,9 @@ func _find_picture(prefix: String, id: int) -> Image:
 	for n in order:
 		var name := "%s%d.DAX" % [prefix, n]
 		if not _dax_cache.has(name):
-			_dax_cache[name] = DaxFile.open(_game_path.path_join(name))
+			# A file the game hasn't (Curse has no BODY1.DAX) is skipped without DaxFile's error (main chat 181).
+			var p := _game_path.path_join(name)
+			_dax_cache[name] = DaxFile.open(p) if GameData.exists(p) else null
 		var dax: DaxFile = _dax_cache[name]
 		if dax != null and dax.blocks.has(id):
 			var pic := EgaPicture.decode_any(dax.blocks[id])

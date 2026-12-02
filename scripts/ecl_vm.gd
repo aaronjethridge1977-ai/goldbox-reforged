@@ -1410,7 +1410,7 @@ func _exec(ins: Dictionary) -> void:
 				party.remove_at(selected)
 				party_changed = true
 		"CALL":
-			match int(a[0].value):
+			match EclScript.call_key(int(a[0].value)):
 				0x8000, 0x8001:
 					duel = int(a[0].value) - 0x7FFF
 				0xC01E:
