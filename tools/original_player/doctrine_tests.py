@@ -65,6 +65,25 @@ def main():
         fails += not check("p85d1 f2 r7: ALWYN cures", o["ALWYN"].get("what") == "CURE LIGHT WOUNDS", o["ALWYN"])
     else:
         skipped += 1
+    # 5. Player 86: a boar fighting on (effect 95) is killed before its timer runs out (original-bugs.md #23: the
+    #    original crashed in the next foes' turns both times): someone attacks it this round
+    for run, name, cell in (("p85c1", "f02_r08", (25, 12)), ("p85d1", "f02_r09", (29, 12))):
+        s = snap(run, name)
+        if s:
+            o = D.plan_round(s)
+            def at(x):
+                c = x.get("cells") or [()]
+                return tuple(c[0]) == cell or (x.get("do") == "move" and tuple(c[-1]) and
+                                               max(abs(c[-1][0] - cell[0]), abs(c[-1][1] - cell[1])) <= 1)
+            boar = [f for f in s["figs"] if (f["x"], f["y"]) == cell][0]
+            near = [f["name"] for f in s["figs"] if f["name"] in o and D.up(f) and D.dist(f, boar) <= 1
+                    and o[f["name"]].get("what") != "CURE LIGHT WOUNDS"]   # a cure near death comes first
+            hit = [m for m, x in o.items() if x.get("do") in ("attack", "cast", "move") and at(x)]
+            fails += not check("%s %s: the boar fighting on at %d,%d: all in reach on it, two at least (%s)" % (
+                run, name, cell[0], cell[1], ",".join(hit)), set(near) <= set(hit) and len(hit) >= 2,
+                {m: (x.get("do"), x.get("cells"), x.get("why")) for m, x in o.items()})
+        else:
+            skipped += 1
     print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
     return 1 if fails else 0
 

@@ -1272,7 +1272,11 @@ class Tactics:
                 return "c", "tactics: %s casts %s (%s)" % (member, o["what"], o.get("why", ""))
             if o["do"] in ("hold", "move", "attack") and "MOVE" in items and member not in self.moved:
                 me = next((f for f in party if f["name"] == member), None)
-                adj = me is not None and any(_dist(me, f) <= 1 for f in foes)
+                # Player 86: an attack order waits for AIM only when its target is in reach (a fighter ordered to a
+                # boar fighting on walks past the kobolds beside him)
+                adj = me is not None and any(_dist(me, f) <= 1 for f in foes
+                                             if o["do"] != "attack" or not o.get("cells")
+                                             or tuple(o["cells"][0]) in cells(f))
                 # (p85e1: GARRET's AIM picked a kobold over the troll the doctrine named) an adjacent target goes to AIM
                 # as the preferred figure
                 self.want = (member, tuple(o["cells"][0])) if o["do"] == "attack" and o.get("cells") else None

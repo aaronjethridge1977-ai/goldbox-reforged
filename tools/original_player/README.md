@@ -1316,6 +1316,38 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 86 (2026-12-02): the throne room's crash found (a boar's FIGHT_ON freed twice); layer 2 from sources
+
+Lab `p86/` (copied from `p85/`). Unattended (the Lead's 04:01: the crash first).
+
+**The crash, "Runtime error 204 at 00B0:013A", is a bug in the original** (original-bugs.md #23; main chat 139's
+"00B0:0136" at tpseed 39600016 is the same, its 6 likely a misread A). How it was found, every step read-only:
+- **00B0 is an overlay stub** (the running image, `orig.Mem`, load segment + 0xB0: `CD 3F` header, the overlay's code
+  0x1937 bytes at GAME.OVR 0x2AEEA, 23 entries). Walking the stubs in TP's reverse-`uses` order (`fixmain.pas`, the v1.3
+  tag of Talonius' rebuild) it is the 25th, followed by the non-overlaid CharHlp's code: **unit FxEngine**.
+- **013A** is the return address of `CALL FAR 0AF8:0254` (System.FreeMem) at overlay offset 0x135 (GAME.OVR 0x2B01F),
+  inside the routine at entry 0x0026 (`55 89 E5`): **RemoveEffect** (the only FreeMem in the unit; unlinks one effect
+  node from a creature and frees it). Second look: the stub's entry table and the call's bytes agree.
+- FreeMem (TP 6 heap, System 0AF8:03D3) raises 204 when the pointer is at or above HeapPtr (03EB-03F7) or when a free
+  block already starts there (041E-0422): **a double free**, unless the first free merged the node into a free block
+  just below it (then it passes silently: why some boar fights survive).
+- **The path** (the rebuild's source, read only): the timed-effect walk (GameTime's expiry) removes an expired
+  **FIGHT_ON (effect 95)** with its handler; the handler (a boar still fighting at 0 HP "falls dead") marks the creature
+  dead, which removes the hp-zero effects **by id, FIGHT_ON among them**, so the node still linked is unlinked and
+  freed inside the handler; back in the outer RemoveEffect the node is no longer in the list (it writes through a nil
+  `prev`) and is **freed again: 204**.
+- **Second look in our runs** (field snapshots, record +0x7F's list): just before each crash a live WILD BOAR carried
+  effect 95 and nothing else: p85c1 `logs/p85c1.field/f02_r08.json` figure 9 (4 HP), p85d1 `f02_r09.json` figure 10
+  (1 HP); p85e1 (no field files) had boar 10 at 3 HP at its last TURNSTATE (log 610.0 s). A boar killed outright at 0
+  HP (CAN_FIGHT_ON, effect 99) revives at 6 - overkill HP with FIGHT_ON for 1d4+1 rounds; the crash comes when that
+  timer runs out with the boar still standing. Boars are in waves 2 and 3, never wave 1: all five crashes.
+- **Suspects ruled out:** the lab's DOSBox memory (the game never calls OvrInitEMS, TP uses no XMS; the bug is in the
+  game's logic, the heap's layout only decides 204 or silent); the tool and OP_TRACE (main chat 139's crash was QUICK
+  only, in main's lab; e1 had no key turns); the MANUAL cure (e1 had none); the clouds (c1 had none on the field);
+  the figure count (the game's arrays hold 72).
+- **What the Player does:** a boar standing at 1-6 HP with effect 95 is killed before its timer runs out (a blow then
+  takes the hp-zero path with the creature already disabled: no second free). The doctrine's E5 and the core carry it.
+
 ## Player 85 (2026-12-01): teaching the Player to play: the doctrine, the decision core, the pre-fight check, the turn report
 
 Jeremy (20:23, through the Lead): "We are going to have to teach the player to play." Lab `p85/` (`reload.txt`; `kf.sh`

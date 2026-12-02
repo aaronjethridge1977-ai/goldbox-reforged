@@ -17,6 +17,10 @@ doctrine's rules.
 import json, os, re, sys
 
 HELPLESS = (0x33, 0x34, 0x35, 0x1F)
+# Player 86: effect 95 (FIGHT_ON): a boar fighting on at 0 HP (revived at 6 - overkill HP for 1d4+1 rounds). When the
+# timer runs out with it standing, the original frees the effect node twice: "Runtime error 204 at 00B0:013A"
+# (original-bugs.md #23; README "Player 86"). A blow kills it safely, so it is the first target in reach (E5).
+FIGHT_ON = 95
 REGEN = ("TROLL",)                       # fallen ones rise at full HP while the fight lasts (Pool notes)
 UNDEAD = ("SKELET", "ZOMBIE", "GHOUL", "GHAST", "WIGHT", "WRAITH", "SPECTRE", "MUMMY", "VAMPIRE", "SHADOW", "GHOST",
           "LICH", "UNDEAD")
@@ -56,6 +60,10 @@ def named(f, words):
 def trash(f):
     """Rule 7: sweepable (under 1 HD: a fighter gets a blow a level): level 0 on the record, or 4 HP at most."""
     return (f.get("lv", 1) == 0 or f.get("max", f["hp"]) <= 4) and not named(f, MAGES)
+
+
+def fighting_on(f):
+    return up(f) and FIGHT_ON in f.get("fx", ())
 
 
 def person(f):
@@ -372,6 +380,26 @@ def decide(snap, member, state=None):
         if pt is not None:
             return {"do": "cast", "what": "CURE LIGHT WOUNDS", "cells": [(pt["x"], pt["y"])],
                     "why": "[X2] cure: %s at %d/%d" % (pt["name"], pt["hp"], pt["max"])}
+    # 1b. Player 86: a foe fighting on (effect 95, a boar at 1-6 HP) dies before its 1d4+1 rounds run out: when the
+    #     timer ends with it standing the original crashes (original-bugs.md #23). Whoever touches it strikes it; a
+    #     fighter with only weak or helpless foes beside him walks (4 steps at most) to strike it; a magic-user fires
+    #     a Magic Missile (it never misses), cheap fight or not: a crash costs the whole try
+    fo = [f for f in v.foes if fighting_on(f)]
+    if fo:
+        t = min(fo, key=lambda f: dist(me, f))
+        if dist(me, t) <= 1:
+            return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] in reach: %s fighting on, %d HP "
+                    "(kill before its timer: bug #23)" % (t["name"], t["hp"])}
+        if v.has(member, "MAGIC MISSILE") and me.get("mu", 0) >= 2 and \
+                dist(me, t) <= (v.rng(member, "MAGIC MISSILE") or 12):
+            return {"do": "cast", "what": "MAGIC MISSILE", "cells": [(t["x"], t["y"])],
+                    "why": "[E5] Magic Missile on %s fighting on at %d,%d (bug #23)" % (t["name"], t["x"], t["y"])}
+        if me.get("fi") and member not in holding and all(trash(f) or helpless(f) for f in adj):
+            ring = [(c[0] + dx, c[1] + dy) for c in cells(t) for dx, dy in STEPS]
+            path = v.route(me, ring)
+            if path and len(path) - 1 <= 4:
+                return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] to %s fighting on at %d,%d, "
+                        "%d steps (bug #23)" % (t["name"], t["x"], t["y"], len(path) - 1)}
     # 2. the spells, unless the fight is cheap (rule 7, the gate)
     if not cheap and is_caster:
         opts = []
@@ -419,7 +447,11 @@ def decide(snap, member, state=None):
             return {"do": "cast", "what": "MAGIC MISSILE", "cells": m[1], "why": m[2]}
     # 6. blows: the helpless big ones first (rule 14), then what is in reach
     if adj:
-        t = min(adj, key=lambda f: (not (helpless(f) and not trash(f)), trash(f), not helpless(f), f["hp"]))
+        t = min(adj, key=lambda f: (not fighting_on(f), not (helpless(f) and not trash(f)), trash(f),
+                                    not helpless(f), f["hp"]))
+        if fighting_on(t):
+            return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] in reach: %s fighting on, %d HP "
+                    "(kill before its timer: bug #23)" % (t["name"], t["hp"])}
         return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[P2 M7] in reach: %s %d HP%s" % (
             t["name"], t["hp"], " (helpless)" if helpless(t) else "")}
     if member in holding:
@@ -445,9 +477,10 @@ def fighter_move(v, me):
                 hb = sum(1 for g in around if helpless(g) and not trash(g))
                 sb = min(lvl, sum(1 for g in around if trash(g) and not helpless(g)))
                 bb = sum(1 for g in around if not trash(g) and not helpless(g))
+                fo = sum(1 for g in around if fighting_on(g))
                 # the line: not far out from the casters it shields
                 out = min((dist(a, q) for a in casters), default=0)
-                goals[q] = 4 * hb + sb + 2 * bb - (2 if out > 3 else 0)
+                goals[q] = 4 * hb + sb + 2 * bb + 8 * fo - (2 if out > 3 else 0)
     if not goals:
         return {"do": "guard", "why": "no cell beside a foe"}
     path_to = {}
