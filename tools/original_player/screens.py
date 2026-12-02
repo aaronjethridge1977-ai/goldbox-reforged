@@ -7,7 +7,12 @@ treasure (VIEW TAKE POOL ... EXIT), continue (CONTINUE BATTLE: YES NO), yesno, w
 title, mainmenu, camp, unknown.
 """
 
+import orig
+
 WHITE = (255, 255, 255)
+# Player 90: the wait sites that name a screen, per game (Curse's wiped screen not seen yet)
+SITES = {"pool": {"title": "OVR:0010f", "wiped": "EXE:07cc6"},
+         "curse": {"title": "OVR:00109", "wiped": None}}[orig.GAME_NAME]
 
 
 def _rowcol(im, r, x0=8, x1=312):
@@ -57,14 +62,14 @@ def classify(st):
     b = rows[24].strip("? ")
     text = " ".join(rows[r].strip("? ") for r in range(17, 23) if rows[r].strip("? \\"))
     out = {"bottom": b, "text": text}
-    if site == "OVR:0010f":
+    if site == SITES["title"] or b.startswith("CURSE OF THE AZURE BONDS V"):   # Curse's PLAY / DEMO line
         out["kind"] = "title"
-    elif (site == "EXE:07cc6" and "PRESS <ENTER>" not in b and not b.startswith("PRESS ANY KEY")) \
+    elif (site == SITES["wiped"] and "PRESS <ENTER>" not in b and not b.startswith("PRESS ANY KEY")) \
             or "HAS BEEN DESTROYED" in " ".join(rows[r] for r in range(1, 10)):
         # Player 7: 2:9's damage text before a fight ("PRESS <ENTER>/<RETURN> TO CONTINUE") also waits at EXE:07cc6
         # Player 22: so does a trap's text (Kovel's cabinet, 3:14 3,13: "PRESS ANY KEY TO CONTINUE"): an enter screen
         out["kind"] = "wiped"
-    elif b.startswith("INPUT THE CODE WORD"):
+    elif b.startswith("INPUT THE CODE WORD") or b.startswith("TYPE CHARACTER AND PRESS RETURN"):   # Curse's wheel
         out["kind"] = "wheel"
     elif "ENCAMP" in b and b.endswith("LOOK") and _vmenu_over_walking(rows, im):
         # Player 28: a step script's MENU_VERTICAL can leave the walking menu on row 24 (Valjevo's gate, ECL 5:3
