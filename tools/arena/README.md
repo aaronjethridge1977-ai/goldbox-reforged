@@ -130,6 +130,9 @@ Beyond those:
 | `pool_trolls_kobolds_doctrine` (the doctrine ordering every turn) | 10 | **10 won**, 4.0 rounds, 60 HP lost, 0.6 members fallen a run (pass mark missed: seed 50010002's two Fireballs went off on the line, see "Next") |
 | `pool_throne_room_doctrine` | 4 | **0 won: waves 1 and 2 won in 4 of 4, wave 3 (the envoys) lost in 4 of 4**, entering it at 76-142 HP: the same as the Player's p85e1 in the original (the doctrine alone: the horde and the ballista wave won, the envoys' wave lost); 2 runs passed a risen boar's FALLS DEAD (the original would have crashed) |
 | `pool_trolls_kobolds_doctrine`, **Combat Chat 86** (the begun spell's aim asked again, the area guard) | 20 | **20 won**, 4.4 rounds, 38.9 HP lost (was 60), 0.25 fallen a run (was 0.6): pass mark met; seed 50010002 now won with nobody down (was three down); of 38 begun Fireballs' aims, about half aborted (no safe lit square by then) |
+| `pool_trolls4_doctrine` (Combat Chat 86; asked 4 trolls + 20 kobolds, **placed 3 + 2**: the door square is cramped) | 10 | 10 won, 4.0 rounds, 36 HP lost |
+| `pool_envoys_doctrine` (Combat Chat 86; 2 envoys + 8 kobolds, placed 2 + 6) | 10 | **10 won**, 4.7 rounds, 39 HP lost: at full strength the envoys are no match (Hold Person on both, rule M8) |
+| `pool_throne_room_doctrine`, **Combat Chat 86** (cures on ours, the doctrine's CONTINUE, the boar's fight-on shown, walks round walls) | 10 | **4 won** (40%): waves 1-2 won 10/10, wave 3 won 5/10 (one counted lost: a risen boar outlived its rounds, the original's crash; 2 runs passed one). Wave 3 lost at 120-190 HP: the two trolls did 661 of the 917 HP we lost (25 of 33 falls), with 0-1 cures, no Stinking Cloud and at most one Fireball left from waves 1-2; casters "out of first reach" guarded ~10 turns a run. Before these fixes: 0 of 10 (2 stalled in wave 2 on an unreachable boar) |
 | `pool_throne_room` (the three fights) | 4 | **0 won**: 2 lost (wave 1, rounds 16-17, all seven down), **2 stalled in wave 2** (past round 60: six KOBOLD LEADERs cornered at 2-5,1-2 fleeing in panic every round while the party on QUICK guards at 14-18,1-4; main chat 139 saw a stalled round loop in the original's wave 2) |
 
 Also seen: on QUICK **ALWYN's Hammer +3 leaves his hand** in most fights (spent 1 in the throne room's 4 seeds and 3 of
@@ -144,5 +147,18 @@ likely answer to the Player's p83p1 question.
    at the aim, and the area guard). Open: hand mode's
    prompt (a `.orders` written by the Player chat: works, untried), the doctrine's `state` across turns (ask.py keeps
    `prayed` only), and the rounds where the doctrine and QUICK differ (turns.jsonl of both side by side).
+Combat Chat 86 also found and fixed, in the interactive mode (plan_fight's `ask`, a contained change in main's file):
+**a helpful spell's `@x,y` went on the nearest foe** (Combat Chat 85's doctrine runs healed kobolds: "KOBOLD IS FULLY
+HEALED", throne room seed 50010001 round 6): now a spell whose offensive flag is 0 (the aim list's own test) takes the
+nearest of ours; **CONTINUE BATTLE? was always NO** (no cure rounds between waves): `continue ask`; **the field file
+had no fight-on for a risen boar** (ours keeps it as `dies_in`): now effect 0x5F, so the doctrine's rule 1b fires;
+**`move to` stopped at the first wall** (25 rounds at 14,1 in the throne room's diagonal walls): a breadth-first
+detour.
+
 4. **The curriculum** with pass marks: trolls with kobolds (the throne room's three fights from the door save), a boar
    charge, enemy casters (the envoys), drainers, a big crowd of small foes; each with its `relies_on` checked.
+   Combat Chat 86: `pool_envoys_doctrine`, `pool_kobold_crowd_doctrine` (not run: the door square places only a few;
+   wants a save at an open square), `pool_trolls4_doctrine`; the troll's regeneration checked from the original's
+   memory (the Player's field files). Open: drainers (a save in an area with them), an open-square save for the
+   staged drills, Stinking Cloud's helplessness and duration in DOSBox, the camp Haste before the throne room (the
+   prelude's camp keys).
