@@ -1316,6 +1316,53 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 90 (2026-12-02): Curse: Tilverton's route plan; the tools' game setting (OP_GAME=curse)
+
+Lab `p90/` (copied from `p89/`). Unattended (the Lead's 09:59). The Lead's answer to Player 89 (10:02): (a), the route
+reading first, then the Player's tool layer ported to Curse as a game layer under a game-neutral core.
+
+### Tilverton: the plan (Queues' item 3; curse.md 2a part 1; Cluebook pp.7-8, the map page's scan `p90/clue/t21L.png`)
+
+Party A as it stands in Curse save A (`p2start/p89i1_c89import`; curse.md 2a's party list is an older party A, VOSS ...
+TAVIN: to the Lead for the Guide): ALWYN cleric 6, DURGIN dwarf F/T 6/6, FAELAR elf F/MU 6/6, GARRET fighter 7, NESSA
+MU 6, TOMAS cleric 6; AC 10, no items, 300 pp each (1,800 pp = 9,000 gp; 1 pp = 5 gp, Rule Book). Nothing in Curse is
+seen yet: every price and the XP sums below are the books' or tabletop's, **to check on the screen**.
+
+The map (8 x 16, x east, y south; door places read off the scan, to confirm): 1 the inn (x5-7, y12-15; the party wakes
+here), 2 the armour shop (x0-3, y11-13, door E at 3,12), 3 the "Curse" tavern (x6-7, y8-11), 4 the Temple of Gond
+(x0-3, y5-9), 5 the high priest (0-1,10), 6 Julynn the sage (x6-7, y4-6, door W at 5,5), 7 the general store (x0-2,
+y2-3), 8 the training hall (x5-7, y0-1, door S at 5,2), 9 the guards' posts at the two ways out (2,0 and 2,14), 10 the
+madman (7,14).
+
+Steps (each ends at its marker with a check-in: a save in the next free letter, a frame, the party's money and levels):
+1. **Load A; at the inn, memorize** (both clerics, NESSA, FAELAR) and rest (free; the inn is safe). Marker: the inn,
+   spells in.
+2. **The armour shop (2) first** (Cluebook p.7, "as soon as it exits the inn"). POOL the money, then buy, cheapest
+   that serves (the books' list, p.4): GARRET, DURGIN, FAELAR banded mail (or plate if the money stands), shield,
+   long sword, **long bow and arrows** (bows for all who can: the three fighters; DURGIN's thief side keeps leather
+   only if elfin chain matters later: banded for now, his thieving is a backstab, not locks, here); ALWYN, TOMAS banded,
+   shield, mace or flail, **sling** and stones; NESSA staff and **darts** (the take rule). Spend no more than about
+   1,000 gp on gear: the rest is training. Marker: everyone armed, AC on the sheets.
+3. **The training hall (8)**, 1,000 gp a level (Rule Book), one level a visit (curse.md 2a; to see). Re-enter for
+   another level while the XP and money allow. By the tabletop XP the party could take 13 levels (ALWYN, TOMAS 6 -> 8;
+   NESSA 6 -> 9; GARRET 7 -> 8; DURGIN F 7, T 8; FAELAR F 7 (his cap at STR 18/27), MU 7): about 8,000 gp buys eight.
+   **Order of value:** NESSA 7, 8, 9 (4th- and 5th-level spells, and a new spell each level); ALWYN 7 and TOMAS 7 (4th-
+   level cleric spells: Cure Serious, Neutralize Poison); FAELAR MU 7; GARRET 8; DURGIN F 7; then whatever is left.
+   The XP stays for later halls. Before training, **open HUMAN CHANGE CLASS for GARRET** (curse.md 2a's paladin test,
+   for this party's human fighter: WIS 16, CON 16, CHA 14 by the code's rule give no paladin), record what's offered,
+   choose nothing. Marker: the levels on the sheets, the money left.
+4. **The general store (7)** only if money is left after training (nothing on the route needs it).
+5. **The temple (4)** to see its menu; the tavern (3) for gossip; brawls only if a member is a few XP short of a level
+   (Cluebook p.8): not for party A. Refuse the bartender's tip once (the princess's abduction: a story beat, p.7).
+6. **The sage (6) last** (her fee is half the money: after buying and training). Marker: before the sage, a save.
+7. **The coach:** with 2 and 6 visited, try to pass 9 twice; the coach comes and the bonds force the attack. **Fight
+   the first wave of royal guards** (the Cluebook's path; surrendering to save a fight is a shortcut, not taken), then
+   into an alley between buildings: the thief leads the party to the guild. **Marker: the first wave beaten, a save,
+   the Lead's review before the guild** (curse.md 2a part 2: Knock for the treasure room, FIX in the guild).
+
+Rules carried: the reload rule (the Manual's exception doesn't apply in Curse: the Lead, 10:03); FIX before each
+marker; Haste only for the fights curse.md section 3 names; the band rule outside.
+
 ## Player 89 (2026-12-02): five tries at a deathless finale (none); party A imported into the original Curse
 
 Lab `p89/` (copied from `p88/`). Unattended (the Lead's 09:13). Times from `date`.
