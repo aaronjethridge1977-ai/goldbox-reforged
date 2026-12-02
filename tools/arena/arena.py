@@ -260,6 +260,10 @@ def result_of(sc, seed, rows):
     res["fell"] = sorted(fell)
     res["spent"] = spent(start["party"], last["party"])
     res["per_fight"] = [{"fight": e["fight"], "outcome": e["outcome"], "rounds": e["rounds"]} for e in ends]
+    # Where the original stops and ours goes on (docs/original-bugs.md): a run past one is one the original never plays
+    crash = [r["text"] for r in rows if r["t"] == "msg" and r["text"].endswith("FALLS DEAD")]
+    if crash:
+        res["original_crashes"] = "%s (original-bugs.md 23: Runtime error 204)" % crash[0]
     return res
 
 
@@ -322,6 +326,9 @@ def summary(sc, results):
     for r in results:
         outc[r["outcome"]] = outc.get(r["outcome"], 0) + 1
     lines.append("outcomes: " + ", ".join("%s %d" % kv for kv in sorted(outc.items())))
+    nc = sum(1 for r in results if r.get("original_crashes"))
+    if nc:
+        lines.append("ORIGINAL WOULD CRASH in %d run(s) (a risen wild boar FALLS DEAD: docs/original-bugs.md 23)" % nc)
     p = sc.get("pass", {})
     if p:
         ok = True
@@ -351,7 +358,8 @@ def cmd_run(a):
     checkout = os.path.abspath(a.checkout)
     out = os.path.abspath(a.out or os.path.join("arena_out", sc["name"]))
     os.makedirs(os.path.join(out, "logs"), exist_ok=True)
-    shutil.copy(sc["_path"], os.path.join(out, "scenario.json"))
+    with open(os.path.join(out, "scenario.json"), "w") as f:     # with its paths resolved, for `report`
+        json.dump({k: v for k, v in sc.items() if k != "_path"}, f, indent=1)
     seeds = seeds_of(a.seeds or sc.get("seeds", "n:10"))
     work = tempfile.mkdtemp(prefix="arena.")
     try:
