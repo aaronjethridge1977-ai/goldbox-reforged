@@ -22,7 +22,8 @@ original's dice from the seed with `tpseed=`), then writes into the out folder (
 - `results.jsonl`: one line a seed: `outcome` (won / lost / fled / stalled / short: fewer fights won than `waves` /
   none: no result recorded), `rounds` (summed over the fights), `hp` [party HP at the start, at the end], `lost`, `down`,
   `dead` (at the end), `fell` (every member who was down at any time), `spent` ({member: {spell or item: count}}),
-  `per_fight` (each fight's outcome and rounds).
+  `per_fight` (each fight's outcome and rounds), `original_crashes` (when the run passed a point where the
+  original crashes: a risen boar's FALLS DEAD).
 - `turns.jsonl`: one line a party member's turn, **the shared turn format** (tools/original_player/turnreport.py's,
   with `"source": "arena"`): game, source, run, fight, round, member, action (cast / use / attack / guard / turn /
   bandage / other, read from the fight's lines in his turn), spell, targets (empty for now), dealt (the foes' HP lost
