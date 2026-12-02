@@ -1,0 +1,215 @@
+# Player 88, 2: M13b part 1, Valjevo to the finale's door (poolrad-markers M13b), from p88b1's l88home (Phlan's inn,
+# the loadout settled: fight movement DURGIN 9, ALWYN 6, GARRET 12, TOMAS 6, FAELAR 6, NESSA 12). Player 45's way in
+# (p45/finale45.plan, the game won at p45i5): 3:0 -> 2:20 -> 8:29 -> 1:18 -> 2:9 -> 5:6 -> 5:3 (map 5:5) by 0,12: the
+# road's two giants at 12,12 PARLAY MEEK, HARASH (no alarm); **the well** (map 5:5 15,10, value 49: entered facing N
+# from 15,11, ECL5 block 3 0x9AD7 / 0xADBB: GARRET dives; the sword found sets 0x4A65 bit 32); the gate 13,7 W, RHODIA;
+# 5:5: **the false Tyranthraxus** (3,1: PARLAY ABUSIVE: with the party's rating under 85 (EclPartyStr, ours about 61)
+# he gives up, LET HIM GO: YES, his treasure, 0x4A65 bit 64 (block 5 0xA9DA-0xAABF); MEEK / NICE only send the party
+# away with nothing); 5:4, 5:3 (map), 12,15 E E into 5:7; the hall to 3,6 **without 2,5 (Genheeris: no, the Lead
+# 07:58; his square's NO to the deal is a fight, ECL5 block 7 0xA3A5; PARLAY NICE / MEEK then LEAVE sends him off)**.
+# The chapel's swords and box are not on this way (answers NO in case). The loose stone (map 5:3 0,2, the west yard)
+# is not on this way: open. lightloot on: weightless finds only (the loads at the door).
+marker M13b
+approved Lead 2026-12-02 07:58 (board: M13b, no Genheeris; the finale's loadout review first)
+area 3:0
+answer DO YOU WANT TO DIVE IN|YES
+answer WHO WILL DIVE IN|GARRET
+answer TRY AGAIN|YES
+answer DO YOU TAKE IT|YES
+answer WHAT IS YOUR BUSINESS WITH TYRANTHRAXUS|PARLAY
+answer WHAT IS YOUR BUSINESS WITH TYRANTHRAXUS|ABUSIVE
+answer JUST LET ME GO, OKAY|YES
+answer FEEL THE WRATH AND POWER OF TYRANTHRAXUS|YES
+answer SO WHAT MESSAGE FROM TYRANTHRAXUS|PARLAY
+answer SO WHAT MESSAGE FROM TYRANTHRAXUS|NICE
+answer EXECUTE PHASE 2 OF PLAN A|LEAVE
+answer IN FACT I WILL JOIN YOU. IS IT A DEAL|NO
+answer TWO CROSSED SWORDS|NO
+answer OFFERING BOX WITH SOME CHANGE|NO
+answer ACCEPT THE BLESSING OF LORD BANE|LEAVE
+answer YOU SEE GIANT SNAKES|FLEE
+answer TWO GIANTS COME BOUNDING|PARLAY
+answer TWO GIANTS COME BOUNDING|MEEK
+answer WHAT PASSWORD?|PARLAY
+answer WHAT PASSWORD?|MEEK
+answer TELL ME PASSWORD OR I KILL YOU|type:HARASH
+answer PASSWORD OR I KILL YOU. NOW|type:HARASH
+answer OR I KILL YOU|type:HARASH
+answer WHO SENT YOU|type:TYRANTHRAXUS
+answer WHAT IS THE PASSWORD|GIVE
+answer WHAT PASSWORD DO YOU GIVE|type:RHODIA
+answer SPEND HOURS READING THE RECORDS|NO
+answer GO DOWN THESE STAIRS|YES
+answer GO UP THESE STAIRS|YES
+answer HOW DO YOU VOTE|ATTACK
+rules ../../plans/playthrough.plan
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer LARGE NOMAD CAMP|LEAVE
+answer WILL YOU ENTER|LEAVE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+picks NESSA MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+checkpoint l88home
+spare FIREBALL,HASTE,STINKING CLOUD
+noshare on
+lightloot on
+search off
+norest
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+map 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+map 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+map 1:18
+cure
+walk 11,0 avoid 99
+step N
+area 2:9
+map 2:9
+cure
+walk 4,0 avoid 3,64,65,66
+step N
+area 5:6
+map 5:6
+norest off
+map 5:6
+cure
+checkpoint v88in
+walk 15,12 avoid 99
+step E
+area 5:3
+map 5:5
+norest
+walk 12,12 avoid 22,31,39,48,49,83
+walk 15,11 avoid 22,31,39,48,49,83
+step N
+checkpoint v88well
+walk 13,7 avoid 22,31,39,48,49,83
+step W
+step W
+area 5:5
+map 5:5
+cure
+checkpoint v88g
+walk 3,1 avoid 14,22,31,34,39,42,44,45,47,48,49,50,52,71,75,83
+checkpoint v88false
+walk 4,0 avoid 14,22,31,34,39,42,44,45,47,48,49,50,52,69,71,75,83
+step N
+map 5:4
+walk 0,11 avoid 1,8,9,34,35,36,39,69,70,71
+step W
+map 5:3
+walk 15,10 avoid 21,30,34,35,38,39,40,41,65,68,69,71
+walk 11,10 avoid 21,30,34,35,38,39,40,41,65,68,69,71
+walk 11,14 avoid 21,30,34,35,38,39,40,41,65,68,69,71
+walk 12,14 avoid 21,30,34,35,38,39,40,41,65,68,69,71
+walk 12,15 avoid 21,30,34,35,38,39,40,41,65,68,69,71
+norest off
+cure
+checkpoint v88s
+step E
+step E
+area 5:7
+map
+keys secretdoor l,enter
+step N
+step N
+walk 4,4 avoid 1,2,3,4,5,6,7,8,9,10
+walk 4,5 avoid 1,2,3,4,5,6,7,8,9,10
+walk 4,6 avoid 1,2,3,4,5,6,7,8,9,10
+walk 3,6 avoid 1,2,3,4,5,6,7,8,9,10
+prepare
+checkpoint v88hall healthy

@@ -165,3 +165,36 @@ script**: the goal of each round or wave, and what to do if it fails (a cloud mi
 - Ballista wave (a volley 2-21 each, then boars and kobolds): Fireball the boars (with kobolds behind them), weapons on
   the rest; Sleep the boars if a Fireball is gone; cure whoever the volley left under a third at once.
 - Envoys: Hold Person on the power hitters; weapons on the kobolds (E1, not Sleep).
+
+**The finale: the 12 guards and Tyranthraxus** (5:7: the guards at 3,8, then Tyranthraxus with no camp between;
+written by Player 88, 2026-12-02, before the first try, from poolrad.md "The finale (5:7)", its Inbox, Jeremy's win
+(*Jeremy* 2026-11-28) and Players 43-50 (*seen*); party A: DURGIN F6/T6, GARRET F7, FAELAR F6/MU6 the fighters;
+ALWYN, TOMAS C6; NESSA MU6. No Genheeris (the Lead, 2026-12-02 07:58)):
+- **Door (5:7 3,6):** rested; clerics 5 Cure Light Wounds, 5 Hold Person, 2 Prayer each; NESSA 4 Charm Person,
+  2 Stinking Cloud, Haste, Hold Person; FAELAR 3 Magic Missile and a Shield, 2 Stinking Cloud, 2 Hold Person (no
+  Sleep: 8th-level guards). Movement 6+ by the fight's rule (ledger.fight_movement; Jeremy: 6 from armour is
+  fine). Party order fighters first and the frail out of his breath: DURGIN, GARRET (the sturdiest 2nd: his breath
+  takes slot 2 in about half his first rounds), FAELAR, NESSA, TOMAS, ALWYN (slots 4-5 never caught, 6 a third of
+  the time: the 41-HP cleric there, not NESSA's 29). Save at the door.
+- **Guards (12 fighters 8, 87 HP; they start in contact, a 2-cell doorway behind our back row):** goal
+  rounds 1-2: every guard touching us held or clouded (M7, M8): both clerics' Hold Person on the guards touching a
+  member (3 a cast, about 60% fail), the magic-users' clouds on guards touching ours with no member in the cloud and
+  no overlap, NESSA's Charm Person on a free guard beside the line; FAELAR's Wand of Paralyzation on a free guard;
+  then **a blow from every fighter on a held or clouded guard beside him** (a held foe dies to one blow). Rounds 3+:
+  Hold Person on the next free guards, blows on the held. If a hold fails: the next caster takes the same guard; if a
+  caster is touched: Hold Person on whoever touches him before anything else (a hit loses the cast, M1). Healing
+  potions and cures to a fighter under half at once.
+- **The guards' last rounds (two or three guards left, all held or clouded):** Haste (NESSA, on the party: about 9
+  rounds), Prayer (both clerics), the Potion of Giant Strength on GARRET, the Potion of Speed on DURGIN if Haste
+  failed; then end the fight: idle rounds run the Haste down. Take the pile's **12 Rings of Protection +3** (weight 0).
+- **Tyranthraxus (80 HP, AC 0 (-4 in Player 49's notes), THAC0 5, three attacks, lightning breath, fear; resists every spell in
+  the original: only blows count):** the vote: everyone ATTACK. Round 1: every member READYs a ring (keeps the turn:
+  +3 to saves against breath and fear; AC 3 better for those without magic body armour) and the fighters close.
+  Then **DURGIN, GARRET and FAELAR strike every round**; ALWYN and TOMAS cure the fighters (a fighter under 20 first)
+  and stay off his lines (no caster in his reach; his breath killed members at him and two squares off); NESSA
+  keeps away (spells are wasted on him). If a fighter falls: the clerics bandage or cure him only when it puts him
+  back in reach of a blow; otherwise blows go on. **Reload fast on a clearly lost try** (two fighters down with him
+  above half).
+- Spend everything here (the Lead, 07:59): Extra Healing and Healing potions, Speed, Giant Strength, the scrolls'
+  Prayer and Hold Person (ALWYN), FAELAR's Stinking Cloud scroll and Lightning Bolt wand on the guards. The Manual
+  of Bodily Health stays unread.

@@ -125,6 +125,7 @@
                                  members with no line sell nothing) in place of the bot's spare gear
                                  (Player 73) and on every visit with a `buy` line, before the purchases
   pooltake <NAME> <n> <COIN>, ..., <NAME> rest
+                                 (Player 88) `LEAVE rest` last: what the list didn't take stays in the shop
                                  (Player 38) the `buy` visit's pool taken back: n of a coin, then `rest` takes every
                                  coin kind left (a coin word after `rest` is ignored). A purchase paid from the pool
                                  turns it into platinum and a gold remainder at value (the original's shop), so after
@@ -1897,9 +1898,12 @@ MU_WEAPONS = ("DAGGER", "STAFF")
 class Precheck:
     def __init__(self, rest):
         self.waive = set()
+        self.move = 9       # Player 88: `move=6` (Jeremy 2026-12-01: 6 from armour is acceptable; the Lead's 07:59)
         for w in rest.split():
             if w.startswith("waive="):
                 self.waive |= {x.strip().upper() for x in w[6:].split(",") if x.strip()}
+            elif w.startswith("move="):
+                self.move = int(w[5:])
         self.done = False
 
     def __repr__(self):
@@ -1940,14 +1944,17 @@ class Precheck:
             # readied armour alone gives (ledger.movement with no load over the allowance) against the record's
             import ledger
             # (p85b1: readied gear is load too: only what isn't readied counts: the unreadied items and the coins)
-            mv = r[0x11C]
+            # Player 88: the fight's movement (ledger.fight_movement: the load word against the allowance, as every
+            # fight's start and turn work it out), not 0x11C, stale after a money move (p87q1: TOMAS 3, NESSA 9 read,
+            # 6 and 3 in a fight); a stack weighs count x weight
             lst = [dict(i, ready=rd) for i, rd in its]
             over = struct.unpack_from("<H", r, 0x102)[0] - ledger.allowance(r[0x10], r[0x16])
-            spare_w = sum(i["weight"] for i, rd in its if not rd) + sum(struct.unpack_from("<5H", r, 0x88))
+            mv = ledger.movement(r[0x72], lst, over)
+            spare_w = sum(ledger.item_weight(i) for i, rd in its if not rd) + sum(struct.unpack_from("<5H", r, 0x88))
             arm = ledger.movement(r[0x72], lst, over - spare_w)
-            if mv and mv < 9 and mv < arm:
-                out.append((name, "LOAD", "%s's movement %d, %d without his spares and coins (%d weight)" % (
-                    name, mv, arm, spare_w)))
+            if mv < self.move and mv < arm:
+                out.append((name, "LOAD", "%s's movement %d (0x11C %d), %d without his spares and coins (%d weight)" % (
+                    name, mv, r[0x11C], arm, spare_w)))
         try:
             import marker as MK
             a = "%s:%d" % p.area()
@@ -2888,6 +2895,11 @@ class Plan:
             if pt is not None and pt[7]:
                 pts.pop(0)
                 p.ptake_cur = pt = None
+            if pts and pts[0][0] == "LEAVE":
+                # Player 88: `..., LEAVE rest`: the pool's leftovers (copper, silver) stay in the shop: no TAKE, no SHARE
+                pts.pop(0)
+                p.take_refused, p.buy_shared = True, 1
+                p.note("pooltake", "the pool's rest left in the shop")
             if pts and "TAKE" in scr["bottom"].split():
                 who, n, coin = pts[0]
                 js = [i for i, m in enumerate(P) if m[1].upper() == who]

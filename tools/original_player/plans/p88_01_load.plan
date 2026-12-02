@@ -1,0 +1,124 @@
+# Player 88, 1: the finale's loadout in town (p87q1's t87home, Phlan's inn). Movement: a fight works it out from the
+# load word against the allowance (Talonius v1.3 combatst.pas InitCreatureCombatData and combat.pas CreatureAction call
+# RecalcStats; ledger.movement is that rule); the save's 0x11C is stale after money moves (money.pas Pool/Share/Trade
+# change only the load word): p87q1's "TOMAS 3, NESSA 9" was the stale byte, the fight's were TOMAS 6, NESSA 3.
+# Here: DURGIN 3 -> 9 (his heavy 20 arrows, 8 arrows, the Cause Blindness scroll dropped; his coins to the pool),
+# NESSA 3 -> 12 (her copper and coins to the pool; two unusable swords and the mirror dropped); the pool
+# (darts bought for NESSA) shared by each member's line: GARRET 12 (over <= 512), TOMAS, FAELAR, ALWYN 6 (plate),
+# NESSA 12; the gems to NESSA, the jewellery to GARRET (p88a1 left them: the pool holds them too); the rest (none
+# after a purchase: the pool turns to platinum) left. Then each member VIEWed (the
+# game works the byte out again) and the checkpoint shows the byte = the model.
+marker M13b
+approved Lead 2026-12-02 07:58 (board: the finale's loadout review, movement 6+)
+area 3:0
+rules ../../plans/playthrough.plan
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer LARGE NOMAD CAMP|LEAVE
+answer WILL YOU ENTER|LEAVE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+default treasure take
+templecure CURE DISEASE
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+checkpoint t87home
+drop DURGIN 20 ARROWS, 8 ARROWS, CLERICAL SCROLL WITH 1
+drop NESSA LONG SWORD*2, SILVER MIRROR
+restuntil 8
+buy 5 4 Darts
+pooltake GARRET 2000 PLATINUM, TOMAS 2700 PLATINUM, FAELAR 800 PLATINUM, ALWYN 450 PLATINUM, NESSA 999 PLATINUM, GARRET 999 GOLD, NESSA 999 GEMS, GARRET 999 JEWELRY, LEAVE rest
+walk 13,9 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+step N
+walk 4,12 through 1,2,3,4,5,6,9,19,20,21,22,23,24,25
+ready DURGIN
+ready ALWYN
+ready GARRET
+ready TOMAS
+ready FAELAR
+ready NESSA
+checkpoint l88shop
+innheal
+prepare
+checkpoint l88home healthy

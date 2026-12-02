@@ -18,7 +18,8 @@ The lines (the Lead's spec):
 - AC and THAC0: the front holders at the party's best ACs; each member's base THAC0 (record 0x2D) the level's
   (the game's own table from START.EXE, Player 82; without the game: fighters 21 - level; clerics 20 - 2 every 3
   levels; thieves 20 - 2 every 4; magic-users 20 - 2 every 5; the best).
-- Movement: the game's own (record 0x11C), load against allowance (ledger.py); at a door 9+ for every member.
+- Movement: the fight's (ledger.fight_movement: the load word against the allowance, as the original works it out at
+  every fight's start; the record's 0x11C is stale after a money move: Player 88); at a door 9+ for every member.
 - Gear: no unreadied body armour (a spare: leave it in town); no weapon with a better plus left unreadied; a bow and
   arrows with each fighter-class member who fights from the back; no arrows with a member who can't shoot them (no
   fighter class, or no bow); a missile (darts) with each pure magic-user.
@@ -101,6 +102,8 @@ def read(save_dir):
                   "thac0_base": 60 - r[0x2D], "move": r[0x11C], "known": {i + 1 for i in range(56) if r[0x33 + i]},
                   "memory": [x for x in r[0x17:0x2C] if x], "mu_slots": list(r[0xB5:0xB8]),
                   "cl_slots": list(r[0xB2:0xB5])})
+        # Player 88: the fight's movement (ledger.fight_movement), not 0x11C (stale after a money move); the byte kept
+        m["move_byte"], m["move"] = m["move"], ledger.fight_movement(m)
         out.append(m)
     return out
 

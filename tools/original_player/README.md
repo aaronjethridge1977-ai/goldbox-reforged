@@ -1316,6 +1316,53 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 88 (2026-12-02): the finale's loadout review (movement settled: the byte was stale); M13b
+
+Lab `p88/` (copied from `p87/`). Unattended (the Lead's 07:56). Times from `date`.
+
+**Movement, settled (*code* + *seen*):** the save's movement byte 0x11C goes **stale after a money move**: Talonius'
+v1.3 money.pas PoolMoney / ShareMoney / TradeMoney change only the load word (0x102), while the movement is worked out
+again (charhlp.pas RecalcStats: armour, then the load over the allowance: 512 / 768 / 1024 cap it at 9 / 6 / 3) at
+VIEW (viewchar.pas), at every fight's start (combatst.pas InitCreatureCombatData) and every turn (combat.pas
+CreatureAction). So `ledger.movement` was right and p87q1's "game" figures (TOMAS 3, NESSA 9) were the stale byte: in
+a fight TOMAS moved 6 and NESSA 3. Over Players 84-87's 563 member saves the byte and the rule agree in 527; the 36
+others all follow a money move (rewards, piles, the shop's pool). **Second look:** p88a1 / p88b1 VIEWed every member
+after the pool (`ready <NAME>` alone) and the checkpoint's byte then equals the rule for all six. Plans.py's own
+`coins` note had it already (GAME.OVR 0x250D5 / 0x2165C). **Tool:** `ledger.fight_movement` and `ledger.item_weight`
+(a stack weighs count x weight: DURGIN's "20 Arrows" weighed 200), `grade.py`'s MOVE and `precheck` read the rule,
+not the byte (the byte printed beside it); `precheck move=6` (Jeremy: 6 from armour is fine); `ledger_tests.py` 3/3.
+`pooltake ..., LEAVE rest`: the pool's leftovers stay in the shop (no TAKE, no SHARE).
+
+**The finale's loadout review** (from `p2start/p87q1_t87home`; the door review repeats it at 5:7 3,6):
+
+| member | fight movement at t87home | done (p88b1, `p88_01_load.plan`) | at `l88home` |
+|---|---|---|---|
+| DURGIN F6/T6 (Plate Mail +2) | 3 (over 1,130) | dropped his 20 heavy arrows (200), 8 arrows, the Cause Blindness scroll; coins to the pool | **9** (over 695) |
+| ALWYN C6 (Plate Mail) | 6 | 450 pp | **6** (850) |
+| GARRET F7 (Banded Mail +1) | 6 (860) | 2,000 pp, the party's 104 jewellery | **12** (439) |
+| TOMAS C6 (Plate Mail) | 6 | 2,699 pp | **6** (651) |
+| FAELAR F6/MU6 (Plate Mail) | 6 | 800 pp | **6** (825) |
+| NESSA MU6 | 3 (1,497: 1,229 copper) | NESSA's 4 Darts bought (the pool turned to platinum: the copper ~12 gp), 230 pp, the party's 151 gems; two unusable Long Swords and the Silver Mirror dropped | **12** (367) |
+
+(p88a1 did the same but left the gems and jewellery in the shop's pool: discarded, p88b1 redone from t87home.)
+Every consumable, for the finale (doctrine.md layer 3, "The finale"):
+- Potions: DURGIN 2 Extra Healing, ALWYN Extra Healing and 3 Healing, TOMAS 3 Healing: the front line under half,
+  guards or him. GARRET's Giant Strength: in the guards' last rounds (blows alone count on him). NESSA's Speed: DURGIN's,
+  if NESSA's Haste is lost (one Haste only: FAELAR doesn't know it).
+- Wands: FAELAR's Paralyzation (22) on free guards; Lightning Bolt (3) on a line of guards clear of ours; the Magic
+  Missile wands (TOMAS 35, NESSA 33): guards only (spells don't take him).
+- Scrolls: ALWYN's Hold Person and Prayer (3-spell scrolls) in the guards' fight; FAELAR's Stinking Cloud and
+  Fireball scrolls on the guards (Fireball hardly matters on 87 HP: last); the Cure Light Wounds scrolls are on
+  magic-users who can't read them (NESSA, FAELAR) and the clerics' packs are full (16 items): not used; the
+  Restoration scrolls (22, 43 spells): nothing drains here, kept (no load to spare for selling: the price comes back as coins).
+- Rings: the guards' 12 Rings of Protection +3, READY one each in his first round. The Manual stays unread.
+- Not in this party: the Necklace of Missiles, the Javelin of Lightning (Jeremy's loadout had them).
+
+| run | result |
+|---|---|
+| p88a1 (08:03) | `p88_01_load.plan` from `p87q1_t87home`: the drops, the pool; the gems and jewellery left in the shop (my plan's `LEAVE rest`): discarded |
+| p88b1 (08:07) | the same with the gems to NESSA and the jewellery to GARRET: **`l88home`** -> `p2start/p88b1_l88home` |
+
 ## Player 87 (2026-12-02): M12 finished (the caves' trip 3, City Hall, the Zhentil outpost won) and M13a (Stojanow Gate taken)
 
 Lab `p87/` (copied from `p86/`). Unattended (the Lead's 05:22). Times from `date`.

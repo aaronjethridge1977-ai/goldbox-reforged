@@ -98,6 +98,21 @@ def movement(base, its, over):
     return min(mv, cap)
 
 
+def item_weight(it):
+    """Player 88: an item's weight in the load: a stack weighs its count times its weight (Talonius v1.3 charhlp.pas
+    RecalcStats: quantity * weight; DURGIN's "20 Arrows", weight 10, are 200 of p87q1's load word)."""
+    return it["weight"] * (it["count"] if it.get("count") else 1)
+
+
+def fight_movement(m):
+    """Player 88: the movement the member has in a fight (and on VIEW): the original works it out again from the load
+    word and the allowance at every fight's start and every turn (v1.3 combatst.pas InitCreatureCombatData, combat.pas
+    CreatureAction) and on VIEW (viewchar.pas); the record's 0x11C is only the last one worked out, stale after a money
+    move (money.pas PoolMoney / ShareMoney / TradeMoney change the load word alone: p87q1's TOMAS 3, NESSA 9 read from
+    0x11C were 6 and 3 in a fight). m: a members() entry."""
+    return movement(m["base"], m["items"], m["load"] - m["allow"])
+
+
 def items(path):
     out = []
     if not os.path.exists(path):
