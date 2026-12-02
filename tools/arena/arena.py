@@ -180,6 +180,9 @@ def run_one(sc, proj, work, outdir, seed, tmo):
         if sc["control"].get("reserve"):   # spells held back in some waves (ask.py's reserved)
             with open(os.path.join(ad, "reserve.json"), "w") as f:
                 json.dump(sc["control"]["reserve"], f)
+        if sc["control"].get("state"):     # the doctrine's state keys per wave, e.g. {"1": {"trolls_ahead": true}}
+            with open(os.path.join(ad, "state.json"), "w") as f:
+                json.dump(sc["control"]["state"], f)
         if sc["control"]["ask"] == "doctrine":
             asker = subprocess.Popen([sys.executable, os.path.join(HERE, "ask.py"), ad, "--quit-after", str(tmo)])
     keys = keys_for(sc, seed, alog, plan)
