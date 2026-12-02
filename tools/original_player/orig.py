@@ -29,7 +29,13 @@ GAMES = {
                  ecl_base=0x4900, party=0x5D96, selected=0x5D92, pos=0x6AAD, block=0x84DC,
                  rec=dict(size=0x120, hp=0x11B, hpmax=0x32, levels=0x96, status=0x10C, next=0x104, items=0xC8,
                           memorized=0x17, nmemorized=21, known=0x33, drained=0x74, abil=0x10, abil_step=1,
-                          coins=0x88)),
+                          coins=0x88, fx=0x7F, cl=0x96, mu=0x9B, fi=(0x98, 0x99, 0x9A), fp=0x6C, lvhi=0x73, race=0x2E,
+                          thac0=0x110, ac=0x111, att=0xA1, dice=(0xA3, 0xA5, 0xA7)),
+                 # the fight (Player 30-63): the figures' far pointers (n 1-based at + 4n), their cells (x, y at
+                 # + 4(n - 1)), the combat map's far pointer (+7: 50 x 25 ground ids), the aim list's count and entries,
+                 # the aimed entry, the ground table (4 bytes an id), the loot's item list, the spell table's size
+                 fight=dict(figs=0x65B9, cells=0x5F2B, arena=0x6716, tcount=0x671A, tlist=0x671B, aimed=0xBEFD,
+                            ground=0x2744, loot=0x6810, nspells=56, clouds=(30, 66))),
     "curse": dict(dir=os.path.join(LAB, "coabroot"), saves=os.path.join(LAB, "coabroot", "SAVE"),
                   conf="coab.conf", img="curse_start.img",
                   code="a1f0478b1ef2478bc82ef726", code_off=0xA5A9, ds_seg=0xABE, seed=0x47F0,
@@ -46,7 +52,18 @@ GAMES = {
                   # abilities in (permanent, current) pairs: abil_step 2 from +0x11 reads the current ones
                   rec=dict(size=0x1A6, hp=0x1A4, hpmax=0x78, levels=0x109, status=0x195, next=0x189, items=0x14D,
                            memorized=0x1E, nmemorized=84, known=0x79, drained=0xE7, abil=0x11, abil_step=2,
-                           coins=0xFB)),
+                           coins=0xFB, fx=0xF2, cl=0x109, mu=0x10E, fi=(0x10B, 0x10C, 0x10D), fp=0xDE, lvhi=0xE5,
+                           race=0x74, thac0=0x199, ac=0x19A, att=0x11C, dice=(0x11E, 0x120, 0x122)),
+                  # Player 91: the fight's cells, found in Curse's GAME.OVR by the code that reads them, matched to
+                  # Pool's (the same instruction forms, the same counts: les/mov di,[di+0x6D4F] 7 + 22 times = Pool's
+                  # 0x65B9; les di,[0x6EAC] 116 = Pool's 0x6716; mov al,[0x6EB0] 16 = Pool's [0x671A] 15; the ground
+                  # table read by shl di,2 / mov al,[di+0x26A4] 18 = Pool's 0x2744 11; les di,[0x6FA6] 14 = Pool's
+                  # 0x6810 14); the order between them is Talonius' GDVars (arenaSlots, ..., combatCreatures,
+                  # downedCharacters, downedCount, combatArena, targetCount, targetList; ..., treasureItems), the
+                  # same gaps as Pool's. Pool's aimed entry 0xBEFD has no Curse match: None (the panel decides).
+                  # 100 spells in START.EXE's table (Bless first, 41 bytes a name; the ranges after them)
+                  fight=dict(figs=0x6D4F, cells=0x66C1, arena=0x6EAC, tcount=0x6EB0, tlist=0x6EB1, aimed=None,
+                             ground=0x26A4, loot=0x6FA6, nspells=100, clouds=(28, 30))),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:

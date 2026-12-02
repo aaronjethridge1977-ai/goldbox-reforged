@@ -15,7 +15,7 @@ take` in a plan). Found in the lab (p10t2: Podol Plaza's goblins, c24f's party; 
 import struct
 import orig
 
-LOOT = 0x6810                    # Pool's (Curse's not mapped yet)
+LOOT = orig.G["fight"]["loot"]   # Pool 0x6810, Curse 0x6FA6 (Player 91: treasureItems)
 SELECTED = orig.G["selected"]    # Pool 0x5D92, Curse 0x6520 (Player 90)
 PARTY = orig.G["party"]          # Pool 0x5D96, Curse 0x6524
 REC = orig.G["rec"]
