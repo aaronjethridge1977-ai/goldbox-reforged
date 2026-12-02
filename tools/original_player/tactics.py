@@ -2252,6 +2252,16 @@ class Tactics:
         if spell == "HOLD PERSON" and not sc["picked"]:
             persons = {f["n"] for f in foes if not _is_large(f)}
             left = [t for t in left if t in persons]
+        # Player 86 (p86a2 round 3: FAELAR's cloud, its ordered cell refused, fell back to figure 15 at 29,12 and its
+        # 2x2 took TOMAS at 29,13: he went down helpless and stayed out for the waves): an area spell's fallback never
+        # aims where one of ours (up or down) would be inside
+        area = {"STINKING CLOUD": lambda a, q: 0 <= q[0] - a[0] <= 1 and 0 <= q[1] - a[1] <= 1,
+                "FIREBALL": lambda a, q: (q[0] - a[0]) ** 2 + (q[1] - a[1]) ** 2 <= 10,
+                "SLEEP": lambda a, q: abs(q[0] - a[0]) <= 1 and abs(q[1] - a[1]) <= 1}.get(spell)
+        if area is not None:
+            pn = getattr(self, "party_n", 0) or 0
+            ours = [(f["x"], f["y"]) for f in figs if f["n"] <= pn]
+            left = [t for t in left if not any(area((byn[t]["x"], byn[t]["y"]), q) for q in ours)]
         # (p43b2: ELWEN's Cure Light Wounds walked the cursor 6 squares to DORN: touch) only targets in range
         # (Player 45: an item's aim has the item's range, level 6 (ours' DS:0x6DBF reading), not the bearer's: unfiltered;
         # no TARGET out of reach goes to the next target)
