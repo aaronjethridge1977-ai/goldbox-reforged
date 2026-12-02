@@ -1,0 +1,9 @@
+# Player 95, from p95c2_asha_ready (the edge of Ashabenford: TOMAS cleric 8 and DURGIN thief 8 trained, the spares
+# sold, everyone full, every slot memorized): JOURNEY ON, THE STANDING STONE (the road to Essembra and Hap), TRAIL.
+# Fights by tactics; the run (cqk.sh, DOSBox kept) stops at the first screen it has no rule for.
+area 2:4
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer EDGE OF ASHABENFORD|seq:go:j,end,end,Return,t
