@@ -1,0 +1,19 @@
+# Player 92, the guild's last door and the way down (Cluebook p.8's exit 5, guild 2,15 = 10,15) from p92d6_g5w (8,10
+# S, healed after the two fights of p92_05_exit): p92d6's PICK failed at the door 10,13 -> 10,14 and the menu then
+# offers BASH only (LOCKED. BASH EXIT). Then S onto 10,15 (curse-xp-route.md: "MONKEYS AND FIRE KNIVES ATTACK" there)
+# and down into the sewers.
+marker S1
+approved Lead 2026-12-02 11:38 (go on; save at each hard fight's door; stop at Tilverton's end or any death)
+area 2:1
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer SOME RUNNING THIEVES|REMAIN
+answer LOCKED. BASH PICK|PICK*3
+answer LOCKED. BASH EXIT|BASH*6
+fightcheck
+walk 10,14 avoid 99
+checkpoint g7_lastdoor
+step S
+checkpoint s1_sewers
