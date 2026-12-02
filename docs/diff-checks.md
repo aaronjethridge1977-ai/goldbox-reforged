@@ -172,6 +172,26 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 183: 685 (Curse 2:1, the training hall's ADD, POOL: the Pool import from the party menu)
+
+- **685 (Curse 2:1, game state; new area):** the lab's Tilverton save with four members (MATHEW, MARK, TRAVIS, LEDERA;
+  SHARA's and PHILIPPE's files left out, the count 4) and Pool files in the save folder (lab `data/c183/ck8/mk.py`):
+  DURGIN.CHA and .SPC (Player 89's party A: a dwarf F6/T6), VILE.CHA (lawful evil, poked from GARRET) and DORN from a
+  Pool saved game (check 100's start) as CHRDATJ7.SAV. The original's dice 11111111: east to 4,7, north (the rumor at
+  4,5: Enter) to 4,3, east to 5,3, north into the hall at 5,2: DO YOU WANT TO TRAIN? YES, ADD, POOL (DURGIN, VILE, DORN
+  FROM SAVED GAME J), ADD DURGIN, VILE refused ("MARK WILL TOLERATE NO EVIL!": MARK is the paladin), ADD DORN (six:
+  the list closes), BEGIN ADVENTURING, the hall's text, ENCAMP SAVE F; a `files` list. **MATCH** after three fixes
+  (new area, game state; found by the check): the import kept none of Pool's effects (the kept list compared JSON
+  floats with ints; chat 182's import looked right only because every record gets its race's effects as it loads);
+  a member from a saved game got its race's effects though the original gives it only <NAME>.SPC's (DORN: none);
+  the cached movement was Pool's (6 and 9; the original works it out again: 12). The original saves from the
+  party menu with no question (seen; ours too).
+- **The import's load-time work** (`PoolImport.load_time`): on Player 89's DOSBox import ours' six records equal the
+  original's but for two heap pointers (+0xF2, +0x189). DURGIN's eight thief skills are Curse's table's +7 (the
+  rebuild's RecalcThiefSkills adds a local it never sets; RecalcSaves leaves 7 there): kept as the original.
+- **The ADD screens** (lab `data/c183/add`, `probe_add.gd` and `add/cmp.py`): ours' ADD FROM WHERE? and POOL's list
+  equal the original's DOSBox shots cell for cell but the frame.
+
 ## Chat 182: 678-684 (Curse 2:1: the bar's menus, turns only, SEARCH off, LOOK, the sage's ROB, ENCAMP SAVE, a sign); saving in Curse's layout
 
 - **678 (Curse 2:1, game state and input):** from the lab's Tilverton save (slot B, 1,7 W; start G, end F as Pool's),

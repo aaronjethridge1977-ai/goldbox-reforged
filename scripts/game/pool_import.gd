@@ -99,7 +99,7 @@ static func kept_effects(spc: PackedByteArray) -> PackedByteArray:
 	var keep: Array = _table.get("effects_kept", [])
 	var out := PackedByteArray()
 	for k in range(0, spc.size() - 8, 9):
-		if int(spc[k]) in keep:
+		if float(spc[k]) in keep:     # JSON numbers are floats
 			out.append_array(spc.slice(k, k + 9))
 	return out
 
@@ -125,10 +125,14 @@ static func member(pool_path: String, place: int, game_path: String) -> PartyMem
 		return null
 	m.set_meta(PartyMember.GAME_RECORD_META, rec)
 	m.npc = d[0x84]     # as PartyMember.load_files
+	# Only the effects the files hold (from_bytes gives every record its race's): a saved game's member with no
+	# <NAME>.SPC joins with none (main chat 183, check 685: DORN, a dwarf from CHRDATJ7.SAV, saved with no .FX).
+	m.affects = []
 	SpecialAffects.add_records(m, GameData.read_bytes(stem + "." + RecordMap.effects_extension()))
 	SpecialAffects.add_records(m, kept_effects(GameData.read_bytes(stem + ".SPC")))
 	m.raise_highest()
 	load_time(m, game_path)
+	m.refresh_load_word()     # LoadChar's RecalcStats: the load, the movement (12 with no items), THAC0 and AC
 	return m
 
 
