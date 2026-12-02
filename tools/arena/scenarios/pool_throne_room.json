@@ -16,6 +16,6 @@
     {"mechanic": "boars fight on after going down", "checked": true, "where": "main chat 137's throne room in DOSBox (draws 26946, 40088)"},
     {"mechanic": "a risen boar outliving its 1d4+1 rounds FALLS DEAD", "checked": false, "where": "the original crashes there instead (docs/original-bugs.md 23)"},
     {"mechanic": "Stinking Cloud: its four cells (the aim, E, SE, S), a save vs paralysis for each figure in them at the cast, each round's end and each step in; failed: helpless (0x1F) 1d4+1 rounds, made: coughing; the cloud lasts the caster's level in rounds", "checked": true, "where": "code: Talonius v1.3 magic.pas (the cloud's handler) and fxengine.pas (the save), as ours' combat_spells.gd from GAME.OVR (Combat Chat 34's spell lab); seen: Player 86's p86a3 f01_r01/r02 (the four cells; ours in the radius untouched; a kobold in the cloud helpless 2+ rounds), Combat Chat 87"},
-    {"mechanic": "the envoys' spells", "checked": false, "where": "not filmed in this fight"}
+    {"mechanic": "the envoys' spells", "checked": true, "where": "the original's throne room in sealed differential checks 533 and 538 (main chat 139: every draw identical, 37509 and 48271): the envoys cast MAGIC MISSILE (4 in each; 7-13 damage) and MIRROR IMAGE (1 in 533, 2 in 538) in wave 3, never Sleep, Stinking Cloud or Fireball; their pick by the monster AI the same draw for draw (Combat Chat 88: ours' log of each check's keys, combat88/runchk.sh)"}
   ]
 }

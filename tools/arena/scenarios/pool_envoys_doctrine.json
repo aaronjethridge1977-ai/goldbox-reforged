@@ -36,13 +36,13 @@
   "relies_on": [
     {
       "mechanic": "the envoys' spells (Magic Missile, Mirror Image) and their choice by the monster AI",
-      "checked": false,
-      "where": "ours' monster AI (checked on other casters by the differential checks); the envoys' own casts never filmed"
+      "checked": true,
+      "where": "the original's throne room in sealed differential checks 533 and 538 (main chat 139: every draw identical, 37509 and 48271): the envoys cast MAGIC MISSILE (4 in each; 7-13 damage) and MIRROR IMAGE (1 in 533, 2 in 538) in wave 3, never Sleep, Stinking Cloud or Fireball; their pick by the monster AI the same draw for draw (Combat Chat 88: ours' log of each check's keys, combat88/runchk.sh)"
     },
     {
-      "mechanic": "Mirror Image's images taking blows",
-      "checked": false,
-      "where": "code-read; not filmed"
+      "mechanic": "Mirror Image's images and blows",
+      "checked": true,
+      "where": "ORIGINAL'S BUGS on (the arena's and the checks' setting): an image never takes a blow, the image die still rolled (docs/original-bugs.md 14); check 538's round 6: BRAM and ARN hit a duplicated envoy for 14 each, every draw identical to the original (Combat Chat 88)"
     },
     {
       "mechanic": "Hold Person on a person (save, rounds held)",

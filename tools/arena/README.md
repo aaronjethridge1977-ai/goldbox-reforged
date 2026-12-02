@@ -172,6 +172,16 @@ leaving both trolls standing; the trolls did the killing. (No volley before wave
 FIELD at wave 3's open = the last CONTINUE round's HP; the original's p86a1 and p86a3, `f02` last -> `f03_r01`, only
 cures. For the Player: Requests.)
 
+**The envoys' spells: checked** (Combat Chat 88, 2026-12-02). Sealed differential checks 533 and 538 (main chat 139)
+play the original's throne room, all three waves on QUICK, from Player 39's door save, and match the original draw for
+draw (37,509 and 48,271 draws). Ours' log of their keys (`combat88/runchk.sh` in the lab) shows the wave-3 envoys
+casting: **MAGIC MISSILE** (4 in each check, 7-13 damage on one figure) and **MIRROR IMAGE** (1 in 533, 2 in 538: "ENVOY
+IS DUPLICATED"), never Sleep, Stinking Cloud or Fireball though their record holds them; then into melee. With
+ORIGINAL'S BUGS on (the arena's setting) an image never takes a blow (docs/original-bugs.md 14): 538's round 6, BRAM and
+ARN hit a duplicated envoy for 14 each, the image die still drawn, the same draws as the original. The drills'
+`relies_on` updated: the envoys' spells and Mirror Image are checked; the ballista's volley, the boar that outlives its
+fight-on rounds and the doctrine's keys are what stays unchecked in the throne room.
+
 ## Next (the plan, 2-3 runs; Combat Chat 85's opening)
 
 1. ~~The scenario format, the batch runner, the recorder, the first drills~~ (Combat Chat 85).

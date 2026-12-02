@@ -78,8 +78,8 @@
     },
     {
       "mechanic": "the envoys' spells",
-      "checked": false,
-      "where": "not filmed in this fight"
+      "checked": true,
+      "where": "the original's throne room in sealed differential checks 533 and 538 (main chat 139: every draw identical, 37509 and 48271): the envoys cast MAGIC MISSILE (4 in each; 7-13 damage) and MIRROR IMAGE (1 in 533, 2 in 538) in wave 3, never Sleep, Stinking Cloud or Fireball; their pick by the monster AI the same draw for draw (Combat Chat 88: ours' log of each check's keys, combat88/runchk.sh)"
     },
     {
       "mechanic": "the doctrine's orders carried out by plan_fight's keys as the Player's tool carries them in the original",
