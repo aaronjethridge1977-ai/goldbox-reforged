@@ -68,6 +68,7 @@ static var _banks: Array = []      # [game start, game end (exclusive), engine s
 static var _engine_banks: Array = []
 static var _ops: Dictionary = OPS
 static var _calls := {}            # the game's CALL key -> the engine's (Pool's) key for the same routine
+static var _divide_remainder := -1 # the cell where the game's DIVIDE leaves its remainder (engine address), -1 none
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -87,6 +88,8 @@ static func _load_game() -> void:
 			_banks.append([g, g + n, e])
 	if _banks.is_empty():
 		_engine_banks.clear()
+	if data.has("divide_remainder"):
+		_divide_remainder = String(data.divide_remainder).hex_to_int()
 	for k in data.get("calls", {}):
 		_calls[String(k).hex_to_int()] = String(data.calls[k]).hex_to_int()
 	var ops: Dictionary = data.get("ops", {})
@@ -108,6 +111,13 @@ static func to_engine(addr: int) -> int:
 		if addr >= e[0] and addr < e[1]:
 			return VOID + (addr & 0xFFF)
 	return addr
+
+
+## The cell DIVIDE also writes its remainder into, as the engine keeps it (Curse's 0x7F3F, the engine's 0x6E3F); -1
+## when the game's DIVIDE writes none (Pool).
+static func divide_remainder() -> int:
+	_load_game()
+	return to_engine(_divide_remainder) if _divide_remainder >= 0 else -1
 
 
 ## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).

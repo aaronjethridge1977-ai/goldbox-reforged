@@ -1,5 +1,5 @@
 {
-	"_about": "Curse of the Azure Bonds' character record (CHRDAT<x><n>.SAV, 422 bytes; items in .SWG, 63 bytes each as Pool's) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 181; scripts/game/record_map.gd). fields: [what, the engine's offset, the game's offset, length] (hex), from the lab's imp/conv.py (main chat 166: Talonius' Pool TCharRecord and Curse TCreature, read only, checked on saved bytes). The abilities are Curse's current values (each ability a permanent and a current byte). Not moved yet: memorized slots past Pool's 21, spell slots to fifth level, the new class levels' meanings, effects (.FX).",
+	"_about": "Curse of the Azure Bonds' character record (CHRDAT<x><n>.SAV, 422 bytes; items in .SWG, 63 bytes each as Pool's) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 181; scripts/game/record_map.gd). fields: [what, the engine's offset, the game's offset, length] (hex), from the lab's imp/conv.py (main chat 166: Talonius' Pool TCharRecord and Curse TCreature, read only, checked on saved bytes). The abilities are Curse's current values (each ability a permanent and a current byte). effects: the effects file's extension (.FX, the same 9-byte records as Pool's .SPC). Not moved yet: memorized slots past Pool's 21, spell slots to fifth level, the new class levels' meanings.",
 	"size": 422,
 	"items": "SWG",
 	"fields": [
@@ -387,5 +387,6 @@
 			"0x1E",
 			21
 		]
-	]
+	],
+	"effects": "FX"
 }
