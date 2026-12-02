@@ -125,6 +125,29 @@ def main():
         fails += not check("p86a1 f3 r1 (trolls moved, 14 HP): NESSA's Fireball takes both trolls", ok, fb)
     else:
         skipped += 1
+    # 9. Player 87 (the Lead 07:01, rule 9; Combat Chat 87: wave 3's clouds on boars and kobolds): in every saved round
+    #    of Player 84-87's runs with an awake troll standing, every Stinking Cloud ordered covers a troll; with
+    #    `trolls_ahead` and no troll up, no cloud at all
+    bad, n, bad2 = [], 0, []
+    for fn in sorted(glob.glob(os.path.join(LAB, "logs", "p8[4-7]*.field", "*.json"))):
+        s = json.load(open(fn))
+        v = D.View(s)
+        up_trolls = [f for f in v.awake if D.named(f, D.REGEN)]
+        tcells = {c for f in up_trolls for c in D.cells(f)}
+        for m, o in D.plan_round(s).items():
+            if o.get("what") != "STINKING CLOUD":
+                continue
+            n += 1
+            c = tuple(o["cells"][0])
+            area = {(c[0] + dx, c[1] + dy) for dx in (0, 1) for dy in (0, 1)}
+            if up_trolls and not area & tcells:
+                bad.append("%s %s %s" % (os.path.basename(os.path.dirname(fn)), os.path.basename(fn), m))
+        if not up_trolls:
+            for m, o in D.plan_round(s, {"trolls_ahead": True}).items():
+                if o.get("what") == "STINKING CLOUD":
+                    bad2.append("%s %s %s" % (os.path.basename(os.path.dirname(fn)), os.path.basename(fn), m))
+    fails += not check("with a troll up, every cloud on a troll (%d clouds)" % n, not bad, bad[:5])
+    fails += not check("trolls ahead and none up: no cloud", not bad2, bad2[:5])
     print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
     return 1 if fails else 0
 

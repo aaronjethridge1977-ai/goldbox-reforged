@@ -527,7 +527,7 @@ class Tactics:
         # Player 82 (p82f1: 7:17's last scene, Hassad and his guards LOAD_CHARed onto the party's side, ECL7 block 17
         # 0x9A74: DURGIN's blows went to HASSAD, "the weakest", and the game asked ATTACK ALLY twice): a figure the game
         # called an ally, and every figure of its name, is no foe for the rest of the fight
-        self.allies, self.ally_names, self.ally_seen = set(), set(), {}
+        self.allies, self.ally_names, self.ally_seen, self.ally_refused = set(), set(), {}, {}
         self.fell = set()        # Player 82: the members who fell to 0 HP in this fight (the walk's down rule)
         self.use_off = set()     # Player 37: members whose readied scrolls have none of their spells left (this fight)
         self.holding = set()     # Player 38: members standing on a fallen focus figure's square (OP_HOLDDOWN)
@@ -929,18 +929,26 @@ class Tactics:
                 f = sc["cand"][0][1]
                 if not hasattr(self, "allies"):
                     self.allies, self.ally_names = set(), set()
-                self.allies.add(f["n"])
-                # Player 87 (p87a1 508.8 s: GARRET's second blow at kobold 13 asked ATTACK ALLY, and every KOBOLD
-                # became "no foe" for the rest of the guards' fight): a name is an ally only when a second figure of it
-                # is refused too (Player 82's Hassad and his guards: one turn more)
-                seen = getattr(self, "ally_seen", {})
-                seen.setdefault(f["name"], set()).add(f["n"])
-                self.ally_seen = seen
-                if len(seen[f["name"]]) >= 2:
-                    self.ally_names.add(f["name"])
-                self.log("TACTICS figure %d %s is an ally: no foe this fight%s" % (
-                    f["n"], f["name"], " (and every %s)" % f["name"] if f["name"] in self.ally_names else ""))
-                sc["cand"] = [c for c in sc["cand"] if c[1]["n"] not in self.allies and c[1]["name"] not in self.ally_names]
+                # Player 87 (p87a1 508.8 s, p87f1 945.5-946.6 s: one refused aim at a kobold, then two at two nomads,
+                # made every KOBOLD / NOMAD "no foe" and the fights stalled with foes standing: the game asks ATTACK
+                # ALLY when the aim lands on one of ours, not only on a real ally): a figure is an ally only after two
+                # refusals on it, a name only once two of its figures are (Player 82's Hassad and his guards)
+                refused = getattr(self, "ally_refused", {})
+                refused[f["n"]] = refused.get(f["n"], 0) + 1
+                self.ally_refused = refused
+                if refused[f["n"]] >= 2:
+                    self.allies.add(f["n"])
+                    seen = getattr(self, "ally_seen", {})
+                    seen.setdefault(f["name"], set()).add(f["n"])
+                    self.ally_seen = seen
+                    if len(seen[f["name"]]) >= 2:
+                        self.ally_names.add(f["name"])
+                self.log("TACTICS figure %d %s refused (%d)%s%s" % (
+                    f["n"], f["name"], refused[f["n"]], ": an ally, no foe this fight" if f["n"] in self.allies else "",
+                    " (and every %s)" % f["name"] if f["name"] in self.ally_names else ""))
+                # (this turn's aim drops the refused figure; a later turn may try it once more)
+                sc["cand"] = [c for c in sc["cand"] if c[1]["n"] != f["n"] and c[1]["n"] not in self.allies
+                              and c[1]["name"] not in self.ally_names]
                 self.ally_no = 0      # (the aim goes on to the next foe, not EXIT)
             return "n", "tactics: ATTACK ALLY: NO"
         if getattr(self, "mt", None) and ("MOVE LEFT" in b or "MOVE/ATTACK" in b):

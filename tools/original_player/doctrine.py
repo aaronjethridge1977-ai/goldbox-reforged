@@ -224,6 +224,13 @@ def cloud_aim(v, me):
         return None
     rng = v.rng(me["name"], "STINKING CLOUD") or 3
     ours = {c for f in v.us for c in cells(f)}
+    # Player 87 (the Lead 07:01, rule 9 and the Pool troll note, Jeremy's: the clouds are for the trolls; Combat Chat
+    # 87's arena: the throne room's wave-3 clouds went on boars and kobolds, both trolls left up): with a troll
+    # standing, the cloud's cells must hold one; with trolls still to come (state "trolls_ahead": the throne room's
+    # waves 1-2 before the envoys), no cloud on anything else
+    trolls = [g for g in v.awake if named(g, REGEN)]
+    if not trolls and v.state.get("trolls_ahead"):
+        return None
     best = None
     for f in v.awake:
         for c in cells(f):
@@ -234,6 +241,8 @@ def cloud_aim(v, me):
                 continue
             inside = [g for g in v.awake if area & set(cells(g))]
             if not any(not trash(g) for g in inside):
+                continue
+            if trolls and not any(named(g, REGEN) for g in inside):
                 continue
             score = sum(danger(g) for g in inside)
             if best is None or score > best[0]:
