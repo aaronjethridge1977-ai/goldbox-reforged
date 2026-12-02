@@ -204,3 +204,9 @@ ALWYN, TOMAS C6; NESSA MU6. No Genheeris (the Lead, 2026-12-02 07:58)):
   look wanted). p88k1 put GARRET and ALWYN (the two who outlive a saved 40) on the NW line and had no opening breath;
   his blows killed FAELAR (18 HP, slot 3) and DURGIN (39) in two rounds while the fighters and clerics took him 80 ->
   0 in three: cure the front fighters to full before ending the guards' fight (keep the last guards held, not killed).
+- *Tried* (Player 89, five tries for a deathless win, none): FAELAR (AC 3) died in slot 3 in the guards' round 1
+  (p89b1): the order DURGIN, GARRET, TOMAS, NESSA, ALWYN, FAELAR from then; touched clerics lose CAST for the round,
+  so round 1's two clouds from the back row and the Wand of Paralyzation carry the guards (p89d1, p89e1: nobody down);
+  hold, don't charm (charmed guards stood as allies and the tool ended the cure rounds, p89d1); with the party cured
+  and hasted, his opening breath still took the N line (slots 1 and 6: DURGIN 31 dead, FAELAR dying, p89e1) or the NW
+  one at half HP (p89d1): the opening breath, not our play, decides a deathless finale.

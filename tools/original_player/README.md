@@ -1316,6 +1316,70 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 89 (2026-12-02): five tries at a deathless finale (none); party A imported into the original Curse
+
+Lab `p89/` (copied from `p88/`). Unattended (the Lead's 09:13). Times from `date`.
+
+**The deathless finale** (the Lead, 09:16: up to 5 tries from `p2start/p88g1_f88door`, stop at the first deathless win;
+else `p88n1_e88done` imports). `plans/p89_01_finale.plan` (p88_03's from f88door), key turns every round:
+
+| run | result |
+|---|---|
+| p89a1 (09:15) | order as p88k1; the guards hit the clerics before their turns (no CAST: castAllowed, below), FAELAR (slot 3) dying in round 1, DURGIN dying in round 3, TOMAS at 2: stopped (clearly lost) |
+| p89b1 (09:19) | **FAELAR (slot 3, AC 3, 31 HP) dead in the guards' round 1** before he acted: a loss. New order from here: **DURGIN, GARRET, TOMAS (AC -1), NESSA (slot 4, off his lines), ALWYN, FAELAR** (slot 6: the N line, which kills DURGIN's 39 anyway on a saved breath) |
+| p89c1 (09:22) | the new order; ALWYN and TOMAS hit before their turns three rounds running (no CAST), ALWYN 5, TOMAS dying: stopped |
+| p89d1 (09:25) | **the guards won with nobody dead** (clouds 25,13 / 28,13 in round 1, holds, FAELAR's Wand of Paralyzation, blows on the held; TOMAS unconscious at 0, cured to 16); but two guards were **charmed** (NESSA, effect 11) and stood as allies when the fight ended: **the tool counted them as foes and answered CONTINUE BATTLE NO**, so Tyranthraxus came at once with the party half cured; **his opening breath (NW line) killed GARRET (42) and ALWYN (22)**: a loss |
+| **p89e1 (09:32)** | tactics fixed (a charmed figure is ours at CONTINUE BATTLE); no charms; **the guards in 13 rounds, nobody down** (round 1: both clouds and both clerics' holds landed), the last five held while everyone was cured (DURGIN 31/39, GARRET 58/67, TOMAS 34/34, the rest full), Haste, Prayer, Giant Strength; **his opening breath, before any menu, ran N through slots 1 and 6: DURGIN (31) dead, FAELAR (31, not beside him) dying** (field f02_r02 -> f02_r03): a loss |
+
+**No deathless win in five**: `p2start/p88n1_e88done` (Player 88's win, DURGIN and FAELAR raised) is the party that imports.
+Honest note: his opening breath decides it more than our play: the N line (slots 1 and 6) and the NE line (slot 3) kill
+anyone under 41 even on a saved 40, and only GARRET and ALWYN are over 40; the NW line (GARRET, ALWYN) is the only
+survivable one. Seen twice now (p88j1 NW, p89e1 N; p89d1 NW at half HP).
+
+**The import into the original Curse** (`p89f2`, 09:44-09:53; *seen*, frames and bytes in `p89/import/`):
+1. Pool (`e88done`, slot I) -> the training hall at 3:0 6,0 E ("WE TRAIN ONLY MAGIC USERS HERE... YES": the in-game
+   party menu) -> **REMOVE CHARACTER FROM PARTY** six times: Pool wrote `<NAME>.CHA/.ITM/.SPC` and CHARLIST.TXT
+   (Talonius v1.3 saveload.pas SaveChar) (`plans/p89_02_hall.plan` walks there; the removes by hand).
+2. My own Curse copy (`~/gbr/player_lab/coabroot`, from the GOG folder, empty SAVE; `p89/coab.conf`, display :97;
+   `p89/curse.py start | keys | text | shot | big | cwheel`; main's cwheel patch aimed at this DOSBox only). EXIT TO
+   DOS, **COPYCURS**: "Pool of Radiance to Curse of the Azure Bonds", FROM C: (C:\POOLRAD\), TO Other `c:\save`
+   (this install's CURSE.CFG save path; COPYCURS's default is C:\CURSE\SAVE): it copied the six `.CHA` and the four
+   `.SPC`, **no `.ITM`**.
+3. `START`, the code wheel, **ADD CHARACTER TO PARTY, ADD FROM WHERE? POOL**: a list marked with ADD (End = next); the
+   party comes in alphabetical order. **SAVE CURRENT GAME A** -> `p2start/p89i1_c89import` (Curse save A).
+
+What carried, against `e88done` (sheets `p89/import/curse/view_1..6.png`; bytes from save A):
+
+| member | Curse sheet | against Pool |
+|---|---|---|
+| ALWYN | female human cleric 6, age 31; STR 16 INT 15 WIS 16 DEX 14 CON 15 CHA 14; HP 41; XP 178,405; THAC0 18 | all the same; items gone (AC 10) |
+| DURGIN | male dwarf F/T 6/6, age 70; **STR 18(00)** INT 13 WIS 18 DEX 13 CON 14 CHA 15; HP 38; XP 78,729; THAC0 12 | the same; his 18/00 was the Gauntlets' (Pool effect 0x26, dropped): **kept as his own** |
+| FAELAR | male elf F/MU 6/6, age 190; STR 18(27) INT 15 WIS 13 DEX 13 CON 14 CHA 17; HP 29; XP 80,608; THAC0 14 | the same; spell book byte for byte (16 spells) |
+| GARRET | male human fighter 7, age 28; STR 18(00) INT 15 WIS 16 DEX 12 CON 16 CHA 14; HP 67; XP 172,108; THAC0 11 | the same |
+| NESSA | female human MU 6, age 39; STR 15 INT 16 WIS 18 DEX 14 CON 16 CHA 13; HP 29; XP 175,513; THAC0 19 | the same; spell book byte for byte (25 spells) |
+| TOMAS | male human cleric 6, age 31; **STR 18(00)** INT 13 WIS 16 DEX 14 CON 15 CHA 15; HP 34; XP 180,649; THAC0 15 | the same; 18/00 from the Gauntlets of Ogre Power: **kept** |
+
+Every member: 300 platinum, no item (AC 10), status OKAY, HP full. Pool's coins, gems, jewellery and every item stay
+behind (the Manual of Bodily Health unread, as Jeremy's rule). THAC0s are without weapons now.
+- **The Strength bytes** (record 0x10-0x11, a pair; 0x1C-0x1D the percentile pair): the **first** byte now holds the
+  race-and-sex percentile cap, the second the real score (which the sheet shows): ALWYN 0x32 (50) / 16, DURGIN 0x63
+  (99) / 18, FAELAR 0x4B (75) / 18, GARRET 0x64 (100) / 18, NESSA 0x32 (50) / 15, TOMAS 0x64 (100) / 18; as main chat
+  128 read the code. DURGIN's percentile stays 100 (not clamped to the dwarf's 99). **The players' fix does not clear
+  it**: ALWYN removed (`ALWYN.GUY`) and added from CURSE keeps 0x32 / 0x10 (save B, `p89/import/curse/saveB`). What it
+  does in play (when a Strength effect ends) is not yet seen.
+- **Effects** (`.FX`): DURGIN keeps 0x61, 0x1A, 0x2F; his 0x5A (poison save) and 0x26 (Gauntlets) dropped; FAELAR keeps
+  0x6B; ALWYN's 0x59 and TOMAS's 0x26 dropped: as main chat 159 read the code.
+- **The clerics' spell book loses ANIMATE DEAD** (Pool's spell 36: book byte 35 is 0 in Curse for both clerics, seen
+  in saves A and B); every other book byte is copied. Main's reading said the 56 bytes are copied as they are: a
+  difference to find in the code (main).
+
+**Learnt** (poolrad / curse Inboxes): a hit before a caster's turn clears CAST for that round (Talonius v1.3
+cbtacts.pas: castAllowed, reset each round; scrolls still offered), so the guards' first round decides how many holds
+land; a charmed foe stays on the field as an ally when the fight ends; FAELAR (AC 3) in a front slot dies in the
+guards' round 1; the import's steps above. **Open:** the Strength bytes in play (an Enlarge or Strength wearing off);
+the clerics' lost ANIMATE DEAD (where in Curse's code); the Player's tools in Curse (orig.py, game.py, hooks are
+Pool's: Curse play by program needs them ported, or main's map).
+
 ## Player 88 (2026-12-02): the finale's loadout review (movement settled: the byte was stale); M13b: THE GAME WON (p88k1), the dead raised, City Hall's end
 
 Lab `p88/` (copied from `p87/`). Unattended (the Lead's 07:56). Times from `date`.

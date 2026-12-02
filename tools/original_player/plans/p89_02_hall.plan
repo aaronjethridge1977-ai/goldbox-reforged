@@ -1,0 +1,9 @@
+# Player 89, 2: party A (p88n1_e88done, New Phlan) to the training hall's door (3:0 6,0), for Curse's import: the
+# members are removed there by hand (the hall's menu: Remove Character from Party writes <name>.cha/.itm/.spc and
+# CHARLIST.TXT: Talonius v1.3 saveload.pas SaveChar), then COPYCURS.
+marker M13b
+approved Lead 2026-12-02 09:16 (after the finale: the import into the original Curse)
+area 3:0
+rules ../../plans/playthrough.plan
+alias 3:11
+walk 6,0 through 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25
