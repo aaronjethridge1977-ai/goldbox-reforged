@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 87 (2026-12-02): M12 finished: the caves' trip 3, City Hall, the Zhentil outpost won
+## Player 87 (2026-12-02): M12 finished (the caves' trip 3, City Hall, the Zhentil outpost won) and M13a (Stojanow Gate taken)
 
 Lab `p87/` (copied from `p86/`). Unattended (the Lead's 05:22). Times from `date`.
 
@@ -1340,11 +1340,29 @@ the name only when a second figure of it is refused (`tactics.py`, Player 82's H
 | p87d1 | `p87_03_outpost.plan`: stopped at a wilderness SMALL DARK CAVE with no answer (LEAVE added) |
 | p87e1 (06:05) | from `z87out`: **the Zhentil outpost WON, first try** (Player 83 lost 5): the guards' door (three fights), Haste and Prayer from camp at 4,0, key turns: **the dwarf's group** (FAELAR's Fireball on 29,16 and both clerics' Hold Person on the dwarf and the aides in round 1: 18 down; NESSA's Sleep on the west flank) won with nobody below 25; **the commandant's group** (Al-Hyam, the commandant 100 HP, 24 corporals, 20 aides): NESSA 29 -> 5 -> 0 before she could cast, FAELAR's Fireball lost twice to hits before it went off; Al-Hyam held and killed, **the commandant held in round 2 and killed by GARRET and DURGIN**, the corporals held as they reached FAELAR, his third Fireball on the west group (22,13: ten), then Sleeps and a cloud on the aides and the helpless killed one by one; FAELAR at 4, NESSA out to the end, nobody dead: 0x4A5A 1, 0x4AB4 254; **`z87done`** -> `p2start/p87e1_z87done`; **M12a recorded** (its rows pass; the Bivant row reads 255, paid) |
 
+| p87f1 (06:44) | `p87_04_home.plan`: the walk home's nomad band stalled: two refused aims on two nomads made every NOMAD "no foe" (tactics.py fixed: a figure after two refusals on it); stopped by hand, not a loss |
+| p87g1-g3, p87h1 | g: the 7:26 boat question had no answer (TAKE added); **h1: home, City Hall paid the Zhentil message** (0x4AB4 255; Cadorna named a traitor, Urslingen's summons): **`m87done`** -> `p2start/p87h1_m87done`; **M12d recorded** (every report and XP floor PASS; FAIL only on the grade's load flags) |
+| p87i1, p87j1 (07:21) | `p87_05_stojanow.plan` (M13a part 1): the load audit (coins moved within each member's band: DURGIN and ALWYN 3 -> 6; the potion trades to ALWYN failed silently: 16 items); i1 stopped at the trader's text-less menu (`answerfrom ...PARLAY*1`); **j1: the wagon bought, the toll, the west tower by surprise: two Fireballs and FAELAR's second, won in 2 rounds, nobody hurt** (`s87w`) |
+| p87k1, p87l1 | `p87_06_gate.plan`: no east garrison came at 4,5; l1 met the gate's bugbears **from outside** (7,10; two clouds, Hold Person, Sleep: won, nobody below 27) but the gate stayed untaken (0x4AB9 0) |
+| p87m1, **p87n1 (a loss)**, p87o1 | the wall: **event 13 at 7,6 / 8,6 (0xB081) fights whatever the answer and loads both garrisons** (2 x LEVEL 6 MU, 2 aides, 6 ettins) though the west one was dead: their two Fireballs went first, ALWYN and FAELAR 0, NESSA 1 in round 1: stopped (reload rule); o1: no route to 11,5 avoiding 7,6 |
+| **p87p1 (07:42)** | `p87_08_east.plan` from `s87east` (west tower beaten, before the bugbears): **the east tower by surprise** (two Fireballs, FAELAR's second and a Magic Missile: won in 2 rounds, nobody hurt), rest, then **the bugbears met from inside** at 7,7 (event 8: surprised; two Fireballs: 15 of 16 down at once), **"YOU HAVE TAKEN THE GATE!"** (239.6 s), home by the boat, **City Hall paid** (0x4AB9 255): **`s87done`** -> `p2start/p87p1_s87done`; **M13a recorded** (every row and XP floor PASS but the grade's loads: the reward's coins put DURGIN and TOMAS at 3) |
+
+**Stojanow's gate, from the script** (ECL 2:9, read twice: the event table 0x9D7B-0x9D84 indexed by the square's value
+& 31; 0xA617-0xA702; 0xA41A-0xA476; 0xAD0E; 0xB081; 0x9920; *seen* p87l1 / p87n1 / p87p1): "the gate taken" (0x4AB9 =
+254, which City Hall pays) is written only after 0xA60E with the bugbears beaten: **the order is each tower's room, then
+the bugbears met from inside at 7,7 / 8,7 (event 8: "BUGBEARS WERE WAITING ON THE OTHER SIDE OF THE GATE", surprised;
+its win takes the gate)**. Met from outside (7,10, 0xA72C) the bugbears set only bit 16; then, with a tower still manned,
+7,6 / 8,6 (event 13) brings both garrisons whatever the answer, and the one-garrison wall fight (0xA3FC) is at the
+towers' stairs (4,5, 11,5) under the alarm; with both towers beaten and the bugbears met from outside, no event takes
+the gate. Second look: Player 35's `s35g` (towers first; the bugbears "came out to 8,7", the inside event) reads 0x4AB9 = 254: taken, as the reading says.
+
+| p87q1 (07:49) | `p87_09_town.plan`: the shop's pool and `pooltake` from `s87done`: **`t87home`** -> `p2start/p87q1_t87home` (Phlan's inn, all full); the pool gave the platinum back as asked but the copper (1,229) went whole to NESSA ("rest") and the silver back to everyone: movement (the save's byte) DURGIN 3, ALWYN 6, GARRET 9, TOMAS 3, FAELAR 6, NESSA 9. **`ledger.movement` disagrees with the game's byte** (TOMAS: the model 6 with or without coins, the game 3; NESSA: the model 3 at 1,497 over, the game 9): the band rule above is the model's, unconfirmed: open |
+
 Learnt (poolrad Inbox): the commandant's group in the original shoots and swarms at once (NESSA 29 -> 5 in round 1,
 out of contact): a caster's delayed Fireball is lost to any hit before it goes off; Hold Person on the commandant
-works (round 2) and a held one dies to two fighters. Open: DURGIN and ALWYN at movement 3 after the outpost's coins
-(the grade: loads 1,286 / 1,468); NESSA's Friends scroll (not scribable for her: FAELAR's?); the efreeti's text not
-logged.
+works (round 2) and a held one dies to two fighters. Open: **the finale's loadout review before M13b** (movement from the game's byte: DURGIN and TOMAS 3; the ledger's
+model disagrees, see p87q1); the Genheeris deal (the Lead's call, markers M13b); NESSA's Friends scroll (not scribable
+for her: FAELAR's?); the efreeti's text not logged (a PRESS ENTER screen).
 
 ## Player 86 (2026-12-02): the throne room's crash found (a boar's FIGHT_ON freed twice); layer 2 from sources
 

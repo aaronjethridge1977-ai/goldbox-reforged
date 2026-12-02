@@ -1,0 +1,162 @@
+marker M12
+approved Lead 2026-12-01 17:02 (board: M12 to the outpost; the route's next stop after it: M13a, poolrad-markers.md)
+area 3:0
+rules ../../plans/playthrough.plan
+answer A MAN DRIVING A WAGON|PARLAY
+answer SELL YOU MY WAGON|YES
+answer TAKE IT OR LEAVE IT|TAKE
+answer LETS HAVE THE 15 GOLD|YES
+answer THROW DOWN YOUR WEAPONS|ATTACK
+answer CAN'T YOU UNDERSTAND COMMON|TAKE
+answer WANT TO GO UPSTAIRS|YES
+answer WANT TO GO DOWNSTAIRS|YES
+answer THEY SEEM UNAWARE OF YOU|COMBAT
+answer SMALL DARK CAVE. WILL YOU ENTER|LEAVE
+answer ARE YOU THE DIPLOMATIC ENVOYS FROM NEW PHLAN|YES
+answer TRESSPASSING ON PRIVATE LAND; LEAVE NOW|LEAVE
+answer BUCCANEERS RIDE OUT TO ESCORT YOU IN|LEAVE
+answer RESTRICTED TO YOUR QUARTERS|ATTACK
+answer YOU'VE ANGERED THE GUARDS|ATTACK
+answer 'SURRENDER OR DIE!'|ATTACK
+answer WALK AROUND OR WILL YOU JUST RELAX|WALK
+answer WHAT WILL YOU TALK ABOUT|CITY
+answer NEW OR OLD PHLAN|OLD
+answer ANY TROUBLE WITH TYRANTHRAXUS|TROUBLE
+answer HOW STRONG ARE THEY|DON'T
+answer BISHOP BRACCIO|DON'T
+answer TROUBLE WITH THE CREATURES FROM OLD PHLAN|TALK
+answer NEXT TOPIC OF DISSCUSION|MAGIC*1
+answer NEXT TOPIC OF DISSCUSION|POLITICS
+answer UNIQUE MAGICAL ITEMS OR PLACES|MENTION
+answer ULRICH EBERHARD|DON'T
+answer HOW DO YOU SPEND THE NIGHT|SLEEP WITH A WATCH
+answer THE WALL IS CLIMBABLE|LEAVE
+answer SEE A LARGE CAVE|IGNORE
+answer YOU SPOT A GROUP OF|WAIT
+answer YOU SURPRISE A GROUP OF|WAIT
+answer STOP RESTING|NO
+answer YOU ARE FACE TO FACE WITH|FLEE
+answer DISAPPEARS INTO A CAVE|IGNORE
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SLY|NICE
+answer PAY WELL|ACCEPT
+answer WHAT DO YOU SAY|type:OHLO
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU SEEK HEALING|NO
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer BASH PICK EXIT|BASH
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer LOCKED. BASH PICK EXIT|BASH
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer BASH PICK KNOCK EXIT|BASH
+answer CLIMB UP THE RUNGS|NO
+answer LOCKED. BASH PICK KNOCK EXIT|BASH
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answer THERE IS A BOAT HERE THAT WILL TAKE YOU BACK|TAKE
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks NESSA MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR MAGIC MISSILE, MAGIC MISSILE, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, FIREBALL
+checkpoint s87g
+# Player 87, 7: M13a part 3, from s87g (the bugbears beaten, the alarm ringing): ECL 2:9 (read twice, 0xA617-0xA702 and
+# 0xA41A-0xA476) takes the gate (0x4AB9 = 254, "YOU HAVE TAKEN THE GATE!") only when the wall fight (events 10/11,
+# 7,6 / 8,6, while the alarm rings, 0x9B67) is won after the bugbears with a tower still manned (with both beaten the
+# wall event exits): the east tower's garrison (the 6th-level magic-user: Mirror Image, Fireball; an aide; three
+# ettins) charges from the far tower. Key turns. Then out by 4,15 S, home (the eastern edge's BOAT), City Hall, the inn.
+area 2:9
+# p87n1 (a loss): event 13 at 7,6 / 8,6 (0xB081) fights whatever the answer (WAIT too) and loads both garrisons
+# (2 x 24, 2 x 53, 6 x 71) though the west one is dead; the magic-users' Fireballs went first (ALWYN and FAELAR to 0 in
+# round 1). The one-garrison wall fight (0xA3FC) is the event at the towers' stairs (values 74 / 75 & 31 = 10 / 11,
+# 0x9D7B-0x9D84): 11,5 under the alarm brings the east tower's garrison down its steps (0xA4EC); won, 0xA60E -> 0xA689:
+# the gate taken. The walk avoids 7,6 / 8,6 (13), the gate (8) and the warnings (3).
+keyturns on every
+walk 11,5 avoid 3,8,13
+keyturns off
+cure
+checkpoint s87gate
+tripend s87gate
+walk 4,15 avoid 3,64,65,66
+step S
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+cure
+walk 12,27
+step E
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint s87inn healthy
+restuntil 8
+alias 3:8
+walk 4,4 through 26,27,28
+walk 4,5 through 26,27,28,29,30,31,32,33,34,35
+step E
+walk 4,3 through 26,27,28,29,30,31,32,33,34,35
+step N
+checkpoint s87hall
+walk 4,12 through 9,25
+innheal
+prepare
+checkpoint s87done healthy
