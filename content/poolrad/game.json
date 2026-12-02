@@ -5,6 +5,7 @@
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},
+	"save": {"party_names": "0x3209"},
 	"start_exe": {
 		"creation": {
 			"anchor": "0x0F03",
