@@ -22,6 +22,11 @@ The original's screens (seen in DOSBox, Player 30, the Stojanow wall from `s28p`
 import os, re, struct
 
 import doctrine
+import orig
+
+# Player 91: the game's numbers (Pool's, or Curse's with OP_GAME=curse): orig.G's record offsets and fight cells
+REC = orig.G["rec"]
+FIGHT = orig.G["fight"]
 
 MAGES = ("MU", "MAGE", "MAGIC-USER", "MAGIC USER", "WIZARD", "SHAMAN", "CLERIC", "PRIEST")
 LARGE = ("ETTIN", "GIANT", "OGRE", "TROLL", "DRAGON", "HILL GIANT", "FIRE GIANT", "BASILISK", "BULETTE", "OWLBEAR",
@@ -36,31 +41,33 @@ def _name(r):
 def figures(mem):
     """The fight's figures: [{n, name, hp, status, x, y}] (n 1-based, as the aim list)."""
     out = []
-    pos = mem.ds(0x5F2B, 4 * 64)
+    pos = mem.ds(FIGHT["cells"], 4 * 64)
     for n in range(1, 64):
-        off, seg = struct.unpack("<HH", mem.ds(0x65B9 + 4 * n, 4))
+        off, seg = struct.unpack("<HH", mem.ds(FIGHT["figs"] + 4 * n, 4))
         if not seg:
             if n > 1 and not out:
                 continue
             break
-        r = mem.far(seg, off, 0x120)
+        r = mem.far(seg, off, REC["size"])
         # Player 41 (p41c10: Podol's crowd in four waves): records left from an earlier wave, with an empty name or
         # NULs in it ("UARD\0\0", 111 HP), stood among the party as enemies, so nobody went for the four goblins at
         # the map's edge (everyone guarded "in reach of" them): skipped (the numbers of the others stay)
         nm = _name(r)
         if not nm.strip() or any(ord(c) < 32 for c in nm):
             continue
-        out.append({"n": n, "name": nm, "hp": r[0x11B], "status": r[0x10C],
+        R = REC
+        out.append({"n": n, "name": nm, "hp": r[R["hp"]], "status": r[R["status"]],
                     "x": pos[4 * (n - 1)], "y": pos[4 * (n - 1) + 1], "fx": effects(mem, r),
-                    "cl": r[0x96], "mu": r[0x9B], "fi": max(r[0x98], r[0x99], r[0x9A]),
-                    "fp": max(1, min(4, r[0x6C] & 7)),
-                    "max": r[0x32], "memo": bytes(r[0x17:0x2C]), "lv": r[0x73], "race": r[0x2E],
-                    "raw72": bytes(r[0x72:0x76]).hex(),
+                    "cl": r[R["cl"]], "mu": r[R["mu"]], "fi": max(r[i] for i in R["fi"]),
+                    "fp": max(1, min(4, r[R["fp"]] & 7)),
+                    "max": r[R["hpmax"]], "memo": bytes(r[R["memorized"]:R["memorized"] + R["nmemorized"]]),
+                    "lv": r[R["lvhi"]], "race": r[R["race"]],
+                    "raw72": bytes(r[R["lvhi"] - 1:R["lvhi"] + 3]).hex(),
                     # Player 84 (the spell gate): the record's current THAC0 and AC (+0x110, +0x111: 60 - value, as
                     # gear.py's sheet_thac0 / sheet_ac), attacks x2 (+0xA1) and damage dice (+0xA3, +0xA5, +0xA7: a
                     # monster's own; a character's are bare hands, its weapon is estimated)
-                    "thac0": 60 - r[0x110], "ac": 60 - r[0x111], "att2": r[0xA1],
-                    "dice": (r[0xA3], r[0xA5], r[0xA7])})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
+                    "thac0": 60 - r[R["thac0"]], "ac": 60 - r[R["ac"]], "att2": r[R["att"]],
+                    "dice": tuple(r[i] for i in R["dice"])})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
     return out
 
 
@@ -68,7 +75,7 @@ def effects(mem, r):
     """Player 31: a record's standing effects (types): the far pointer at +0x7F, 9-byte entries (type, minutes u16,
     power, ?, next far pointer at +5) (ai-business-ideas research/pool-of-radiance-formats.md; README "Player 31")."""
     out = []
-    off, seg = struct.unpack("<HH", r[0x7F:0x83])
+    off, seg = struct.unpack("<HH", r[REC["fx"]:REC["fx"] + 4])
     while seg and len(out) < 24:
         a = mem.far(seg, off, 9)
         out.append(a[0])
@@ -104,13 +111,17 @@ def spell_range(spell, f):
             import sys
             sys.path.insert(0, lab)
             import unexepack
-            img = unexepack.unpack(open(os.path.join(lab, "game", "START.EXE"), "rb").read())
+            if orig.GAME_NAME == "pool":
+                img = unexepack.unpack(open(os.path.join(lab, "game", "START.EXE"), "rb").read())
+            else:
+                img = open(orig.IMG, "rb").read()     # Player 91: Curse's START.EXE, unpacked by main's lab
             i = img.find(b"\x05Bless")
-            for k in range(56):
+            ns = FIGHT["nspells"]
+            for k in range(ns):
                 o = i + 41 * k
                 nm = img[o + 1:o + 1 + img[o]].decode("latin1").upper()
                 _NAMES.append(nm)
-                _RANGES.setdefault(nm, []).append(tuple(img[i + 56 * 41 + 16 * k:i + 56 * 41 + 16 * k + 16]))
+                _RANGES.setdefault(nm, []).append(tuple(img[i + ns * 41 + 16 * k:i + ns * 41 + 16 * k + 16]))
         except Exception:
             pass
     out = None
@@ -130,13 +141,14 @@ def spell_range(spell, f):
 
 def aim_dist(mem):
     """Player 43: {figure: range in squares} from the aim list (DS:0x671B, its second byte half squares)."""
-    n = mem.u8(0x671A)
-    return {mem.u8(0x671B + 3 * i): mem.u8(0x671B + 3 * i + 1) // 2 for i in range(n)}
+    n, t = mem.u8(FIGHT["tcount"]), FIGHT["tlist"]
+    return {mem.u8(t + 3 * i): mem.u8(t + 3 * i + 1) // 2 for i in range(n)}
 
 
 def aim_list(mem):
-    n = mem.u8(0x671A)
-    return [mem.u8(0x671B + 3 * i) for i in range(n)], mem.u8(0xBEFD) - 1
+    n, t = mem.u8(FIGHT["tcount"]), FIGHT["tlist"]
+    # Curse: no aimed-entry cell known (None): -1, so _aimed goes by the right panel's name and HITPOINTS
+    return [mem.u8(t + 3 * i) for i in range(n)], (mem.u8(FIGHT["aimed"]) - 1 if FIGHT["aimed"] else -1)
 
 
 def _up(f):
@@ -163,9 +175,9 @@ def walls(mem):
     0x1F a fallen figure's square); an id's move cost is the first of its 4 bytes in START.EXE's ground table
     DS:0x2744 (1, or 0xFF impassable; ours battlefield.gd). Returns a set of (x, y); empty if unreadable."""
     try:
-        mo, ms = struct.unpack("<HH", mem.ds(0x6716, 4))
+        mo, ms = struct.unpack("<HH", mem.ds(FIGHT["arena"], 4))
         grid = mem.far(ms, mo + 7, 50 * 25)
-        table = mem.ds(0x2744, 4 * 256)
+        table = mem.ds(FIGHT["ground"], 4 * 256)
     except Exception:
         return set()
     return {(i % 50, i // 50) for i, g in enumerate(grid) if table[4 * g] != 1}
@@ -175,13 +187,13 @@ def walls(mem):
 # lasts its caster's level in rounds (Magic.LayCloud: caster-level minutes, a round a minute) and is laid in the map's
 # cells while it lasts; the tool's own list of cast clouds (self.clouds) never ended (p63a2, a3, a5: the contact troll
 # fell inside TAVIN's cloud and nobody could ever walk onto it; it rose)
-CLOUD_IDS = (30, 66)
+CLOUD_IDS = FIGHT["clouds"]       # Pool (30, 66); Curse (28, 30): Talonius' Curse C_Terr
 
 
 def live_clouds(mem):
     """Player 63: the cells holding a cloud now (the map's terrain ids 30, 66), or None if unreadable."""
     try:
-        mo, ms = struct.unpack("<HH", mem.ds(0x6716, 4))
+        mo, ms = struct.unpack("<HH", mem.ds(FIGHT["arena"], 4))
         grid = mem.far(ms, mo + 7, 50 * 25)
     except Exception:
         return None
@@ -270,7 +282,7 @@ def _magic_weapon(mem, member):
     import loot
     for (s, o), name, _n, _hp in loot.party(mem):
         if name == member:
-            r = mem.far(s, o, 0x120)
+            r = mem.far(s, o, REC["size"])
             io, iseg = struct.unpack_from("<HH", r, loot.ITEMS_AT)
             for _a, it in loot.chain(mem, iseg, io):
                 i = loot.item(it)
@@ -285,7 +297,7 @@ def _ranged(mem, member):
     import loot
     for (s, o), name, _n, _hp in loot.party(mem):
         if name == member:
-            r = mem.far(s, o, 0x120)
+            r = mem.far(s, o, REC["size"])
             io, iseg = struct.unpack_from("<HH", r, loot.ITEMS_AT)
             names = [loot.item(it)["name"].upper() for _a, it in loot.chain(mem, iseg, io) if it[52]]
             bow = any(("BOW" in n and "ARROW" not in n) or "SLING" in n for n in names)
@@ -1661,8 +1673,8 @@ class Tactics:
         it (p31c1: a scan of all 55 entries took ~28 s a turn). A weapon's aim doesn't set DS:0xBEFD (p31c2), so the
         place is counted: the aim opens on the member's own entry 0 and NEXT steps one entry on (seen, p31a2)."""
         mem = p.g.mem
-        n_ent = mem.u8(0x671A)
-        ent = [(mem.u8(0x671B + 3 * i), mem.u8(0x671C + 3 * i)) for i in range(n_ent)]
+        n_ent, t = mem.u8(FIGHT["tcount"]), FIGHT["tlist"]
+        ent = [(mem.u8(t + 3 * i), mem.u8(t + 1 + 3 * i)) for i in range(n_ent)]
         figs, party, foes = self._sides(p)
         member = self.order[0]
         can = "TARGET" in st["bottom"].split()
@@ -1738,7 +1750,7 @@ class Tactics:
         sc = self.scan
         if sc is None or sc.get("spell") != (member, "SHOOT"):
             sc = self.scan = {"spell": (member, "SHOOT"), "ok": {}, "steps": 0, "goal": None,
-                              "n": max(p.g.mem.u8(0x671A), len(figs))}
+                              "n": max(p.g.mem.u8(FIGHT["tcount"]), len(figs))}
         sc["steps"] += 1
         if sc["steps"] > 3 * sc["n"] + 10:
             self.order, self.reach[member] = None, "none"
@@ -1766,7 +1778,7 @@ class Tactics:
             self.order = None
             self.reach[self.scan["spell"][0]] = "none"
             return "e", "tactics: no enemy TARGET takes: EXIT"
-        sc["pos"] = (sc["pos"] + 1) % max(p.g.mem.u8(0x671A), 1)
+        sc["pos"] = (sc["pos"] + 1) % max(p.g.mem.u8(FIGHT["tcount"]), 1)
         return "n", "tactics: to figure %d (the last one out of reach)" % sc["cand"][0][1]["n"]
 
     def _spell_list(self, st, p):
