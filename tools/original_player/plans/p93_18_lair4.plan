@@ -1,0 +1,9 @@
+# Player 93, the trolls' swamp (11,3 E: "THIS LOOKS LIKE A SAFE PLACE TO REST") from p93o1_k2_trolls (won, nobody
+# down): the spent spells queued (NESSA's two Stinking Clouds, ALWYN's Prayer and the three cure slots Bonegrinder's
+# FIX left empty, FAELAR's Fireball, TOMAS's two cures), REST; FIX by hand after.
+marker S17
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; FIX in cleared lairs)
+area 2:3
+memorize NESSA STINKING CLOUD, STINKING CLOUD | ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, PRAYER | FAELAR FIREBALL | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS
+keys camp e
+checkpoint k3_rested

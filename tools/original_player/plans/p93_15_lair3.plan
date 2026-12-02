@@ -1,0 +1,9 @@
+# Player 93, Bonegrinder's lair (15,4 N: "THIS LOOKS LIKE A SAFE PLACE TO REST") from p93l1_z2_bone (won: ALWYN, DURGIN,
+# FAELAR unconscious at 0, nobody dead): the spent spells queued (NESSA's three Magic Missiles and Fireball, TOMAS's
+# two cures), REST; FIX by hand after.
+marker S14
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; FIX in cleared lairs)
+area 2:3
+memorize NESSA MAGIC MISSILE, MAGIC MISSILE, MAGIC MISSILE, FIREBALL, FIREBALL | TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS
+keys camp e
+checkpoint z3_rested

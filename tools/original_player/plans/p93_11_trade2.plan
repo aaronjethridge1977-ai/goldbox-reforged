@@ -1,0 +1,12 @@
+# Player 93, from p93v2_fixed (the southern otyughs' lair 9,14 S, the food piles carried, FIX, NESSA's darts readied):
+# back to the trading otyughs (event 5; 7,11 from 7,12): the piles handed over; the trade's text by hand after.
+marker S10
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+fightcheck
+walk 7,12 avoid 2,5,6
+checkpoint w1_back

@@ -1,0 +1,13 @@
+# Player 93, from p93q1_k5_slots (the swamp 11,3, every slot full): to the Knight of Myth Drannor's door (13,9; event
+# 3 at 13,10: the Cluebook's "Remains of a Checkpoint": claim allegiance to the princess, don't fight); the talk by hand.
+marker S19
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer PIECES OF TROLLS|BURN
+fightcheck
+walk 13,9 avoid 3,7,8,14
+checkpoint n1_door

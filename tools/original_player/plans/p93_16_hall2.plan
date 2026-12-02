@@ -1,0 +1,18 @@
+# Player 93, from p93z5_gear (Bonegrinder's lair 15,4, FIX three times, by hand: the Bracers AC 4 to NESSA (AC 10 ->
+# 4), the Flail +1 to ALWYN, the old one dropped): the coins to ALWYN (1,000 gp for cleric 8: the pile's 200 pp was
+# shared), back to the hidden chambers' door (13,6); the training by hand.
+marker S15
+approved Lead 2026-12-02 12:58 (curse-xp-route.md: train at the guild's secret hall before the hideout)
+area 2:3
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer PIECES OF TROLLS|BURN
+fightcheck
+coins GARRET PLATINUM 66|ALWYN
+coins FAELAR PLATINUM 49|ALWYN
+coins DURGIN PLATINUM 34|ALWYN
+coins TOMAS PLATINUM 14|ALWYN
+walk 13,6 avoid 3,7,8,14
+checkpoint h1_door

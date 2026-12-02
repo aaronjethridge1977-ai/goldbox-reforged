@@ -1,0 +1,19 @@
+# Player 93, from p93y2_nessa8 (the secret hall 14,6 E: NESSA trained by hand to magic-user 8, Confusion learnt;
+# nobody else holds 1,000 gp): NESSA's new slots memorized (Fireball, Ice Storm), REST in the hidden chambers; then
+# Bonegrinder's lair (event 8, 13-15,2-4: 4 trolls; the pile: 200 pp, 3 gems, a jewel, the Girdle of the Dwarves,
+# Bracers AC 4, three +1s): its door 15,5 saved, the fight (the doctrine's troll rules: fire, the hold-down).
+marker S13
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+memorize NESSA FIREBALL, ICE STORM
+keys camp e
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer PIECES OF TROLLS|BURN
+fightcheck
+walk 15,5 avoid 3,7,8
+checkpoint z1_door
+step N
+checkpoint z2_bonegrinder

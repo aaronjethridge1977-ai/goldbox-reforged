@@ -1,0 +1,8 @@
+# Player 93, from p93k4_fixed (the swamp 11,3, FIX: everyone full): the last free slots (ALWYN's level 3: a second
+# Prayer; TOMAS's last cure), REST.
+marker S18
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; FIX in cleared lairs)
+area 2:3
+memorize ALWYN PRAYER | TOMAS CURE LIGHT WOUNDS
+keys camp e
+checkpoint k5_slots

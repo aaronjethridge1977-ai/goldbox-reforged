@@ -1,0 +1,19 @@
+# Player 93, from p93h3_alwyn8 (the secret hall 15,6 E: ALWYN trained by hand to cleric 8 with the party's pooled
+# platinum; SEARCH needed to find the hall again: "JUST SEARCH AROUND THIS AREA TO FIND US AGAIN"): ALWYN's new slots
+# (Prayer, Cure Serious Wounds), REST; then the trolls and crocodiles (event 7, 11-12,2-3: 4 trolls, 12 crocodiles,
+# "ANOTHER PILE OF MEAT"): their door 10,3 saved, the fight.
+marker S16
+approved Lead 2026-12-02 12:58 (curse-xp-route.md; save at each hard fight's door; stop at the hideout's door or any death)
+area 2:3
+memorize ALWYN PRAYER, CURE SERIOUS WOUNDS
+keys camp e
+tactics on
+advance GARRET,DURGIN,FAELAR
+default treasure take
+lightloot keepcoins
+answer PIECES OF TROLLS|BURN
+fightcheck
+walk 10,3 avoid 3,7,8,14
+checkpoint k1_door
+step E
+checkpoint k2_trolls

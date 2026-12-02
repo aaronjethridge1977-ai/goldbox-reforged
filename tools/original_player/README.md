@@ -1316,6 +1316,45 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 93 (2026-12-02): Curse: the sewers to the hideout's door; NESSA and ALWYN trained at the secret hall; Hold Person passes beasts
+
+Lab `p93/` (copied from `p92/`). Unattended (the Lead's 12:58: curse-xp-route.md, the secret hall before the hideout,
+stop at the hideout's door or any death). **The map:** GEO2 block 3 holds the Cluebook's three sections side by side:
+section 1 is x 0-4 (the Cluebook's x - 3), section 2 x 5-9 (x + 4, y - 16), section 3 x 10-15 (x + 10, y - 32); 2,15
+S leads to 9,0, 5,15 S to 11,0 (the walks can't see those links: one plan a section).
+
+| step | how | result |
+|---|---|---|
+| the checkpoint (1,8) | `p93_01_checkpoint.plan`: `walk 1,7 avoid 1,4,11,18`, SURRENDER? NO | 5 Fire Knives won (p93a2), nobody down |
+| the otyugh pack (2,14) | `p93_02_otyughs.plan` (a locked door on 3,13: PICK) | won in 3 rounds (Stinking Cloud); "A SAFE PLACE TO REST": `p93_03_lairfix.plan` + FIX by hand: `p2start/p93h_o4_fixed` |
+| section 2 | `p93_04_down`, `p93_05_s2`, `p93_06_check2` | the second checkpoint (5,5) gave no fight on this route |
+| the otyughs' trade (event 5) | by hand from 7,10: ATTACK BARGAIN FLEE: BARGAIN; AGREE ("BRING US" the southern otyughs' food) | `p2start/p93t2_agreed` |
+| the southern otyughs (9,14) | `p93_08_south.plan` (p93g1: won, ALWYN, DURGIN, FAELAR down: seven Hold Persons thrown at otyughs, below); `p93_09_otyughs2.plan` (p93g2) | won in 5 rounds, FAELAR 3 HP; "CARRY THEM BACK": YES; FIX, NESSA's 4 dart stacks joined (16) and readied (the staff unreadied first): `p2start/p93v2_fixed` |
+| the trade's pay | by hand (7,12 has no way N: round by 6,10 and 7,10) | "YOU MAY PASS THROUGH FREELY": the Zhentrim jewellery, 5 gems, 2 jewellery, 941 XP each: `p2start/p93w2_traded` |
+| the secret hall | `p93_13_hall.plan` (coins to NESSA; "PIECES OF TROLLS" at 10,2: BURN); the secret door 13,6 E found on a second step; YES; **NESSA magic-user 8** (Confusion learnt) | `p2start/p93y2_nessa8` |
+| Bonegrinder (15,4) | `p93_14_bonegrinder.plan` (NESSA's new slots: Fireball, Ice Storm) | won; ALWYN, DURGIN, FAELAR unconscious (VIEW: UNCONSCIOUS, nobody dead); the pile: Bracers AC 4, the Girdle (of the Dwarves), Ioun Stone Pink and Green, Flail +1, Staff Sling +1; the 200 pp shared; FIX (three presses) |
+| gear, ALWYN | by hand: Bracers to NESSA (AC 10 -> 4), the Flail +1 to ALWYN (the old one dropped); the platinum pooled to ALWYN; the hall found again only with SEARCH on ("JUST SEARCH AROUND THIS AREA TO FIND US AGAIN"): **ALWYN cleric 8** | `p2start/p93h3_alwyn8` |
+| the trolls' swamp (11,3) | `p93_17_trolls.plan` | won, nobody down (Prayer, two clouds, FAELAR's Fireball on 9 big); FIX, every slot full: `p2start/p93q1_k5_slots` |
+| the Knight (13,10) | by hand: FIRE KNIVES / PRINCESS NACACIA / NO ONE: PRINCESS ("DON'T KILL THE CLERIC WITH A HAMMER") | passed: `p2start/p93n2_knight` |
+| the hideout's door | `p93_21_door.plan` (12,12's door: PICK failed, BASH) | **`p2start/p93s2_q1_hideout_door`** (13,15 S, everyone full, every slot full) |
+
+Levels at the door: ALWYN cleric 8 (119,846), NESSA magic-user 8 (104,979), GARRET 8, TOMAS cleric 7 (124,979: qualifies),
+DURGIN 7/7 (74,476: thief 8 qualifies), FAELAR 7/7 (84,418: MU 8 at 90,001). **Training is 1,000 gp from the trainee's
+own purse** (Talonius' Curse, chargen.pas, read only; the party had ~1,335 gp, and ~1,250 after Bonegrinder's 200 pp):
+two trained, TOMAS and DURGIN wait for the first overland hall (gems and jewellery not sold). Curse's training keeps
+the XP (ALWYN 118,079 before, 119,846 after: not set to one short, as p90 read Tilverton's).
+
+**The tool:** the doctrine's Hold Person took any one-square foe as a person: p93g1 threw seven at otyughs. `BEASTS`
+(otyughs, crocodiles, dogs, monkeys) in doctrine.py and tactics.py: p93g2 cast none. Pool still behaves (p93pool1,
+the hall plan from `e88done`: 26 keys).
+
+**FIX in Curse:** one press may stop with members still hurt (Bonegrinder's lair: DURGIN 5, FAELAR 0): press again
+until the party is full; afterwards MEMORIZE shows the free slots (ALWYN's three cure slots were empty after p93m1's
+FIX and went into the swamp fight empty): read "CAN MEMORIZE" after every FIX.
+
+**Open:** the Girdle (NESSA carries it) and the Ioun Stone Pink and Green (TOMAS) not readied; the Staff Sling +1
+(NESSA); the hideout (ECL2.4) from 13,15 S.
+
 ## Player 92 (2026-12-02): Curse: the Thieves' Guild (FIX, the Fire Knives, the treasure room); CONTINUE fixed; the ledger reads Curse
 
 Lab `p92/` (copied from `p91/`; `shot.py`: drv's keys, then the frame to /tmp/p92_s.png with its lit rows marked).
