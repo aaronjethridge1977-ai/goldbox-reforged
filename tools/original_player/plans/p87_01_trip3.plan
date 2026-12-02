@@ -1,0 +1,229 @@
+# Player 87, 1: M12c's kobold caves, trip 3 (p84_03_king.plan's route, with p85_01_throne's walk): from p86b1's k84inn2
+# (0x4A8D = 4: the throne room quiet). The rest outside at 8:27 6,16 memorizes for the king's guards (event 20, 7,2:
+# 0xA463, LOAD_MON 31 x3 trolls, 120 x3 wild boars, 0 x20 kobolds, 1 x4 leaders; 0x4A8D = 5); the pre-fight check at
+# the door (6,2), Haste from camp, key turns on the guards only. Then the king in his pit (event 11, 10,1: 0x4A8D = 6,
+# 0x4AB6 = 254), the brass bottle (event 12, 12,0: SEARCH on only here; PULL IT OUT, then NO: 0x4AD3 = 1), the kobolds'
+# wealth (event 27, 13,1: 0x4A8D = 7). Home by the LARGE cave and the boat. No NPC this trip (the take rule's open item).
+marker M12
+approved Lead 2026-12-01 17:02 (board: the outpost last in M12; the caves next)
+area 3:0
+rules ../../plans/playthrough.plan
+answer LARGE SMALL EXIT|LARGE
+answer WHAT CAVE WILL YOU ENTER|LARGE
+answer STEEP RUBBLED SLOPE|YES
+answer WE WILL PAY FOR A TRUCE|AGREE
+answer ESCORT YOU TO OUR TREASURE|FOLLOW
+answer THE KOBOLD DISLODGES IT AND PROCEEDS|YES
+answer AROUND THE CORNER IS OUR TREASURE|LET
+answer A DRUNKEN KOBOLD LIES HERE|SLIP
+answer DO YOU WISH AN ESCORT TO THE KING|NO
+answer SURRENDER OR DIE|FIGHT
+answer DEATH OR IMPRISONMENT|FIGHT
+answer BRASS BOTTLE JAMMED INTO A CRACK|PULL
+answer ARE YOU, PERCHANCE, VAMPIRES|NO
+answer SHE OFFERS TO JOIN YOUR BAND|YES
+answer IT CROAKS WEAKLY FOR WATER|GIVE
+answer AFTER IT IS DONE, IT LEAVES|LET
+answer TUNNEL IS TOO NARROW TO AVOID IT|DISARM
+answer WHO WILL DISARM THE TRAP|DURGIN
+answer HE LOOKS AT YOU PATIENTLY|PARLAY
+answer HE LOOKS AT YOU PATIENTLY|WAIT
+answer WHAT IS IT|type:SAVIOR
+answer DO YOU REALLY MEAN|YES
+answer WILL YOU CHAMPION ME|YES
+answer WHO WILL BE MY CHAMPION|GARRET
+answer THEY TURN TO DIVE BACK IN THE WATER|WAIT
+answer RUINED CASTLE|ENTER
+answer HIDDEN TUNNEL LEADING DOWN|NO
+answer PARTIALLY BLOCKED SET OF STAIRS|NO
+answer DEEP POOL OF WATER|NO
+answer BOAT DOCKED HERE|TAKE
+answer YOU SURPRISE A GROUP OF|WAIT
+answer DO YOU REALLY MEAN|YES
+answer THEY ARE WARY, BUT NOT HOSTILE|PARLAY
+answer WHO WILL TRY TO PICK THE LOCK|DURGIN
+answer BASH PICK EXIT|PICK
+answer BASH PICK KNOCK EXIT|PICK
+answer HOW WILL YOU OPEN THE LOCK|BREAK
+answer QUITE MAD|NO
+answer DO YOU INSIST HE COME|NO
+answer RECOVER FROM THE ALCHEMICAL POLLUTION|HIT
+answer HE TRIES TO ATTACK THE PARTY BUT YOU STOP HIM|ATTACK
+answer DRIDERS|FLEE
+answer WHAT DO YOU WANT TO DO|AVOID
+answer DO YOU SEEK HEALING|YES
+answer UNDERNEATH A BROKEN TABLE|TAKE
+answer JEWELRY ON IT; WILL YOU TAKE IT|TAKE
+answer FIND SOME JEWELRY.  WILL YOU TAKE IT|TAKE
+answer ADMIST THE BODIES|TAKE
+answer BEAUTIFUL TAPESTRY|TAKE
+answer YOU FIND A TRAP DOOR|OPEN
+answer ON THE FLOOR YOU FIND A TRAP DOOR|OPEN
+answer CRUDE HAY BEDS|SEARCH
+answer PLEASE DON'T KILL US|KILL
+answer YOU SPOT A GROUP OF MERCHANTS|PARLAY
+answer YOU TRIP ON A WIRE|ADVANCE
+answer BACK INTO THE WILDERNESS|YES
+answer DISPLACER BEAST|FLEE
+answer THEY ARE AS SURPRISED AS YOU|FLEE
+answer CAUTIOSLY LOOK YOU OVER|WAIT
+answer YOUR PRESENCE IS NOT AUTHORIZED|YES
+answer GO BACK AND GET YOUR MONEY|NO
+answer CAN I SHOW YOU SOMETHING|YES
+answer ROUSTED BY THE CITY WATCH|GO
+answer FORTUNE|LEAVE
+answer 'WELL?'|TALK
+answer NOTHING TO SELL|SPEAK
+answer PAY WELL|ACCEPT
+answer ATTACK|LEAVE
+answer NOT RECEIVING VISITORS|LEAVE
+answer TO REST HERE|YES
+answer WHO WILL PAY|@platinum
+answer A PALE FORM RISES|PARLAY
+answer TAKE A BOAT BACK TO PHLAN|YES
+answer DO YOU TAKE IT|YES
+answer DO YOU DUEL|NO
+answer PARTNER FOR YOUR ADVENTURING|NO
+answer WILL YOU FORCE IT OPEN|YES
+answer SURRENDER FIGHT|FIGHT
+answer BENEATH A RUG YOU FIND A COMPARTMENT|YES
+answer BEING AVOIDED BY SOME|WAIT
+answer YOU HAVE SURPRISED A PARTY OF|WAIT
+answer YOU SPOT A GROUP OF|WAIT
+answer FACE TO FACE WITH ARMED KOBOLDS|FLEE
+answer FACE TO FACE WITH ARMED LIZARDMEN|FLEE
+answer LOCKED. BASH EXIT|BASH
+answer LOCKED. BASH KNOCK EXIT|BASH
+answer BREAK IN|NO
+answer LOCKED.  PICK KNOCK EXIT|EXIT
+answer LOCKED.  PICK EXIT|EXIT
+answer LOCKED.  KNOCK EXIT|EXIT
+answer DO YOU WANT TO CLIMB DOWN|NO
+answer MERCY! MERCY|COMBAT
+answer PLAZA AHEAD IS CROWDED|DISGUISE
+answer STAND AND LISTEN|STAND
+answer MAKE A BID|MAKE
+answer FOLLOW THE OGRE|FOLLOW
+answer WHO WILL IT BE|CHALLENGE
+answer WHO WILL CHALLENGE|GARRET
+answer ROBED ORC|LEAVE
+answer IN NEED OF HEALING|YES
+answer HEAL VIEW POOL APPRAISE EXIT|EXIT
+answer DULL BROWN REPTILIAN|FLEE
+answer IT HISSES AT YOU|FLEE
+answer CLIMB UP THE RUNGS|NO
+answer WHAT DO YOU DO WITH THE MAN|FREE*3
+answer WHAT DO YOU DO WITH THE MAN|LEAVE
+answer LEAVE SEARCH ATTACK TALK|TALK
+answer WHAT DO YOU DO WITH THE BODY|SEARCH*2
+answer WHAT DO YOU DO WITH THE BODY|LEAVE
+answer KNOCK EXIT|EXIT
+answer ENCHANTED WEAPON IF YOU ACCEPT|YES
+answer THIEVES ONLY|LEAVE
+answer LOSE IT|YES
+answer NORTH EDGE OF THE CITY|LEAVE
+answer WHICH ENTRANCE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|SOUTH
+answerfrom WHICH ROUTE WILL YOU TAKE|LEAVE
+answerfrom WHICH ROUTE WILL YOU TAKE|BOAT
+answer YOU FIND A MARBLE CHEST|YES
+answer WILL YOU PICK THEM UP|YES
+answerfrom OR ENTER THE GRAVEYARD|GRAVEYARD
+answerfrom OR ENTER THE GRAVEYARD|LEAVE
+answer HAUGHTY SLY NICE MEEK ABUSIVE|ABUSIVE
+answerfrom RUINED CASTLE|LEAVE
+default treasure take
+templecure CURE DISEASE
+tactics on
+fightcheck on
+advance none
+tripend off
+picks NESSA SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, MAGIC MISSILE, MAGIC MISSILE, STINKING CLOUD, STINKING CLOUD, FIREBALL
+picks ALWYN CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+picks TOMAS CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, CURE LIGHT WOUNDS, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, HOLD PERSON, PRAYER, PRAYER
+checkpoint k84inn2
+prepare
+checkpoint k87set healthy
+# the walk spends freely (p84f1, p84h1); the rest outside the caves memorizes for the guards
+spare none
+noshare on
+search off
+norest
+walk 0,4 through 9,19,20,21,22,23,24,25
+step W
+area 2:20
+walk 0,4 avoid 20
+step W
+area 8:29
+walk 0,4 avoid 99
+step W
+area 1:18
+cure
+walk 0,4 avoid 99
+step W
+area 7:26
+cure
+walk 12,20
+walk 15,20
+step E
+area 8:27
+# the Lead 19:30: SEARCH was left on from 2:20's autosearch (the caves' kobolds 1 in 20 a step, not 1 in 60)
+search off
+cure
+walk 6,16
+# the guards: 3 trolls (two clouds, the fire rule: a Fireball finishes a downed troll), 3 boars and 24 kobolds (Sleep,
+# the Fireball on a bunch); the clerics' Hold Person on the leaders only if they matter (E1: weapons on kobolds)
+picks NESSA SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL, HASTE
+picks FAELAR SLEEP, SLEEP, SLEEP, SLEEP, STINKING CLOUD, STINKING CLOUD, FIREBALL
+heal
+prepare
+checkpoint k87out healthy
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER
+answerfrom DO YOU WANT TO LEAVE|NO
+step N
+area 8:13
+checkpoint k87in
+# the clerics' cures kept for after the guards (p84i1: nocast on the way in)
+spare FIREBALL,HASTE,HOLD PERSON,STINKING CLOUD,SLEEP,MAGIC MISSILE,PRAYER,CURE LIGHT WOUNDS
+nocast
+walk 6,2 avoid 1,3,20
+checkpoint k87gdoor
+nocast off
+spare none
+search off
+# the pre-fight check (doctrine rule 2); DURGIN's and GARRET's loads waived as at the throne room's door (the party fund)
+precheck waive=DURGIN:LOAD,GARRET:LOAD
+campcast NESSA HASTE
+keyturns on every
+step E
+keyturns off
+checkpoint k87guards
+cure
+# the downed get no share of a pile's experience: stop rather than walk on with a member at 0 HP
+allup
+walk 10,1 avoid 1,3
+checkpoint k87king
+search on
+walk 12,0 avoid 1,3
+search off
+checkpoint k87bottle
+walk 13,1 avoid 1,3
+checkpoint k87wealth
+allup off
+cure
+walk 10,14 avoid 1,3
+# out of the caves the party stands on 8:27 6,15, which asks for a cave again: EXIT
+answerfrom DO YOU WANT TO LEAVE|YES
+answerfrom LARGE SMALL EXIT|EXIT
+answerfrom WHAT CAVE WILL YOU ENTER|EXIT
+step S
+area 8:27
+cure
+walk 9,28
+step S
+area 3:0
+walk 4,12 through 2,3,9,25
+innheal
+prepare
+checkpoint k87inn healthy

@@ -205,10 +205,15 @@ def fireball_aim(v, me):
             big = sum(min(g["hp"], hit) for g in inside if not trash(g))
             small = sum(min(g["hp"], hit) for g in inside if trash(g))
             nbig = sum(1 for g in inside if not trash(g) and not helpless(g))
-            score = big + small / 4.0
-            if (nbig >= 2 or big >= 25) and (best is None or score > best[0]):
-                best = (score, c, "[M6 E5] Fireball on %d,%d: %d big (%d HP) and %d small" % (
-                    c[0], c[1], nbig, big, len(inside) - nbig))
+            # Player 87 (E2's fire rule, *code* + *seen* p86a3 f01_r03): a troll the blast can drop stays down (no
+            # return timer): worth its whole HP again (a holder saved), so it outweighs a caster's HP elsewhere
+            # (p86a1 wave 3: the blast went to the envoys and missed the trolls)
+            burn = [g for g in inside if named(g, REGEN) and g["hp"] <= hit]
+            score = big + small / 4.0 + sum(g.get("max", g["hp"]) for g in burn)
+            if (nbig >= 2 or big >= 25 or burn) and (best is None or score > best[0]):
+                best = (score, c, "[M6 E5%s] Fireball on %d,%d: %d big (%d HP) and %d small%s" % (
+                    " E2" if burn else "", c[0], c[1], nbig, big, len(inside) - nbig,
+                    ", %d troll(s) finished by fire" % len(burn) if burn else ""))
     return best
 
 
@@ -400,16 +405,16 @@ def decide(snap, member, state=None):
         if dist(me, t) <= 1:
             return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] in reach: %s fighting on, %d HP "
                     "(kill before its timer: bug #23)" % (t["name"], t["hp"])}
-        if v.has(member, "MAGIC MISSILE") and me.get("mu", 0) >= 2 and \
+        if v.has(member, "MAGIC MISSILE") and me.get("mu", 0) >= 2 and member not in assign and \
                 in_range(me, t, v.rng(member, "MAGIC MISSILE") or 12):
             return {"do": "cast", "what": "MAGIC MISSILE", "cells": [(t["x"], t["y"])],
                     "why": "[E5] Magic Missile on %s fighting on at %d,%d (bug #23)" % (t["name"], t["x"], t["y"])}
-        if me.get("fi") and member not in holding and all(trash(f) or helpless(f) for f in adj):
-            ring = [(c[0] + dx, c[1] + dy) for c in cells(t) for dx, dy in STEPS]
-            path = v.route(me, ring)
-            if path and len(path) - 1 <= 4:
-                return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] to %s fighting on at %d,%d, "
-                        "%d steps (bug #23)" % (t["name"], t["x"], t["y"], len(path) - 1)}
+        # Player 87 (p86a3 f03_r05: GARRET, sent to hold a fallen troll, was sent to the boar instead): only one free
+        # fighter walks, the nearest one not holding nor sent to hold; the rest stay at their work
+        walker = _fo_walker(v, t, holding, assign)
+        if walker is not None and walker[0] == member:
+            return {"do": "attack", "cells": [(t["x"], t["y"])], "why": "[E5] to %s fighting on at %d,%d, "
+                    "%d steps (bug #23)" % (t["name"], t["x"], t["y"], len(walker[1]) - 1)}
     # 2. the spells, unless the fight is cheap (rule 7, the gate)
     if not cheap and is_caster:
         opts = []
@@ -471,6 +476,22 @@ def decide(snap, member, state=None):
                 "why": "[P3 M1] a caster out of first reach"}
     # 7. fighters (and fighter-casters): the cell with the most sweep, or the helpless, within a short walk (rule 4)
     return fighter_move(v, me)
+
+
+def _fo_walker(v, t, holding, assign):
+    """The one free fighter who walks (4 steps at most) to a foe fighting on: not in reach of it already, not holding a
+    fallen troll nor sent to hold one, only weak or helpless foes beside him; the nearest by path. (name, path) or None."""
+    ring = [(c[0] + dx, c[1] + dy) for c in cells(t) for dx, dy in STEPS]
+    best = None
+    for a in v.us:
+        if not a.get("fi") or a["name"] in holding or a["name"] in assign or dist(a, t) <= 1:
+            continue
+        if not all(trash(f) or helpless(f) for f in v.foes if dist(a, f) <= 1):
+            continue
+        path = v.route(a, ring)
+        if path and len(path) - 1 <= 4 and (best is None or len(path) < len(best[1])):
+            best = (a["name"], path)
+    return best
 
 
 def fighter_move(v, me):
