@@ -1,5 +1,5 @@
 {
-	"_about": "Curse of the Azure Bonds (DOS): the game's description for the engine (main chat 181; as content/poolrad/game.json). start_exe.creation: the tables found so far in Curse's data segment (segment 0x0ABE of the unpacked image; found by Pool's own table bytes, chat 181's data/c181/dsmatch.py; not yet checked in DOSBox); the missing ones (icon colours, class flags, the hit-dice mask, heads, the specials) aren't found yet, so the creation rules stay off for Curse until they are.",
+	"_about": "Curse of the Azure Bonds (DOS): the game's description for the engine (main chat 181; as content/poolrad/game.json). save (main chat 182; Talonius' Curse saveload.pas, read only, and the lab's DOSBox saves): the names at 0x3215 (count at 0x3214), 0x335D bytes, the wall sets as (set, slot) words at 0x3208 (not in the script cells), the interface states at 0x3206 as a camp's save writes them (before: 4 the 3D view, 3 the overland, as after an area change; the original's LOAD overwrites that byte unread; now: 2 camping). start_exe.creation: the tables found so far in Curse's data segment (segment 0x0ABE of the unpacked image; found by Pool's own table bytes, chat 181's data/c181/dsmatch.py; not yet checked in DOSBox); the missing ones (icon colours, class flags, the hit-dice mask, heads, the specials) aren't found yet, so the creation rules stay off for Curse until they are.",
 	"id": "curse",
 	"title": "CURSE OF THE AZURE BONDS",
 	"folder": "Curse of the Azure Bonds",
@@ -7,7 +7,7 @@
 	"marker_not": "GEO1.DAX",
 	"start_speed": 4,
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
-	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true},
+	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"creation": {

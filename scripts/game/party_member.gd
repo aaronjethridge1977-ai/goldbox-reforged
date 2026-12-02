@@ -140,14 +140,21 @@ var move_cached := false
 var _armor_move := 12          # recalculate()'s movement before the load's limit (the readied armour's step)
 
 
+## The game's own record as a member was loaded, when the game's differs from the engine's (RecordMap): its fields the
+## engine doesn't model go back into the save as they came (main chat 182).
+const GAME_RECORD_META := "game_record"
+
+
 static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 	sav_path = GameData.real_path(sav_path)
 	itm_path = GameData.real_path(itm_path)
 	var d := FileAccess.get_file_as_bytes(sav_path)
+	var raw := PackedByteArray()
 	if RecordMap.active():
 		# Another game's record (Curse's 422 bytes, its items in .SWG) moved into the engine's (main chat 181).
 		if d.size() < RecordMap.game_size():
 			return null
+		raw = d.slice(0, RecordMap.game_size())
 		d = RecordMap.to_engine(d)
 		itm_path = GameData.real_path(itm_path.get_basename() + "." + RecordMap.items_extension())
 	if d.size() < 285:
@@ -156,6 +163,8 @@ static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 	if FileAccess.file_exists(itm_path):
 		item_data = FileAccess.get_file_as_bytes(itm_path)
 	var m := from_bytes(d, item_data)
+	if m != null and not raw.is_empty():
+		m.set_meta(GAME_RECORD_META, raw)    # saved back under the engine's fields (OriginalSave, main chat 182)
 	if m != null:
 		m.raise_highest()     # a character joining the party: the recount (0x1F55A)
 		# Chat 31 (Player 5): who controls a character (the scripts' 0x6BB8: 128 + morale / 2 for an NPC, 0 a

@@ -63,3 +63,22 @@ static func to_engine(d: PackedByteArray) -> PackedByteArray:
 			if g + i < d.size() and e + i < ENGINE_SIZE:
 				out[e + i] = d[g + i]
 	return out
+
+
+## The engine's record moved back into the game's (main chat 182): the game's own record as it was loaded (raw: its
+## fields ours doesn't model kept as they were; empty: zeros) with the table's fields written over it from the engine's
+## offsets. Pool's (no table) comes back as it is.
+static func from_engine(d: PackedByteArray, raw: PackedByteArray) -> PackedByteArray:
+	_load()
+	if _table.is_empty():
+		return d
+	var out := raw.duplicate()
+	out.resize(game_size())
+	for f in _table.get("fields", []):
+		var e := String(f[1]).hex_to_int()
+		var g := String(f[2]).hex_to_int()
+		var n := int(f[3])
+		for i in n:
+			if e + i < d.size() and g + i < out.size():
+				out[g + i] = d[e + i]
+	return out

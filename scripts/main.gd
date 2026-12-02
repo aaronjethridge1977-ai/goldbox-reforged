@@ -1850,6 +1850,8 @@ func _quick_save() -> void:
 			"spell_book": m.spell_book, "affects": m.affects, "npc": m.npc, "quick_order": m.quick_order})
 		if m.has_meta(LevelDrain.DRAINED_META) and not (m.get_meta(LevelDrain.DRAINED_META) as Array).is_empty():
 			members[-1]["drained"] = m.get_meta(LevelDrain.DRAINED_META)     # bug #8's fix (Combat Chat 36)
+		if m.has_meta(PartyMember.GAME_RECORD_META):
+			members[-1]["game_record"] = m.get_meta(PartyMember.GAME_RECORD_META)   # Curse's own record (main chat 182)
 	cfg.set_value("party", "members", members)
 	var roster := []
 	for m in _party_menu.roster:
@@ -2060,10 +2062,22 @@ func _save_original(letter: String) -> bool:
 	# Saving over a named slot keeps its name (Jeremy, Q22 (c), 2026-11-17; the combat lane): read before
 	# the save is written, while the slot's companion still belongs to it.
 	var label := String(CompanionSave.read(_game_path, letter, true).get("label", ""))
+	# The wall sets as worked out above, as six words (ids, then slot numbers). A game whose save keeps them in its tail
+	# (Curse: content/<game>/game.json save.wall_sets) gets them there, and its cells as the scripts left them.
+	var wall_words := []
+	for i in 6:
+		wall_words.append(mem[0x4AFA + i] | (int(hi.get(0x4AFA + i, 0)) << 8))
+	if GameData.save_offset("wall_sets", -1) >= 0:
+		for i in 6:
+			mem[0x4AFA + i] = _vm.mem[0x4AFA + i]
+			if _vm.hi.has(0x4AFA + i):
+				hi[0x4AFA + i] = _vm.hi[0x4AFA + i]
+			else:
+				hi.erase(0x4AFA + i)
 	var ok := OriginalSave.write(_game_path, letter, _vm_file, mem, _vm.read_byte(EclVM.PARTY_X),
 		_vm.read_byte(EclVM.PARTY_Y), _vm.read_byte(EclVM.PARTY_DIR), _party, true, hi,
 		2 + _vm.overland_band if _vm.on_overland else 1, _vm.read_byte(EclVM.WALL_AHEAD),
-		_vm.read_byte(EclVM.SQUARE_INFO))
+		_vm.read_byte(EclVM.SQUARE_INFO), wall_words)
 	var qol := {"visited": _automap.to_save(), "offers": PackedStringArray(_vm.shown_texts.keys()),
 		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save()}
 	if label != "":
@@ -2103,6 +2117,10 @@ const WALL_SLOTS_RESET := [0, 0xFFFF, 0xFFFF, 1, 0xFFFF, 0xFFFF]
 
 
 func _wall_slots_reset() -> void:
+	# A game whose save keeps the wall sets in its tail (Curse) has script cells here (Curse's 0x4CFA-0x4CFF: 0x4CFD the
+	# game won, 0x4CFE ECL2 block 4's flags): nothing of Pool's goes into them (main chat 182).
+	if GameData.save_offset("wall_sets", -1) >= 0:
+		return
 	for i in 6:
 		_vm.write_var(0x4AFA + i, WALL_SLOTS_RESET[i])
 
@@ -2325,6 +2343,8 @@ func _quick_load() -> void:
 		var rebuilt: Array[PartyMember] = []
 		for saved in members:
 			var m := PartyMember.from_bytes(saved.record, PackedByteArray())
+			if (saved as Dictionary).has("game_record"):
+				m.set_meta(PartyMember.GAME_RECORD_META, saved.game_record)
 			m.raise_highest()     # the original's recount as the party is loaded (0x1F55A)
 			rebuilt.append(m)
 		_party.assign(rebuilt)

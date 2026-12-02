@@ -47,14 +47,17 @@ const NAMES_AT := 0x3209
 
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
-		view: int = 1, ahead: int = 0, square: int = 0) -> bool:
-	# Main chat 181: this writes Pool's layout; a game whose records ours moves (Curse: RecordMap) can't read it, so
-	# nothing is written there until that game's own layout is built (the save fails; the quick save still works).
-	if RecordMap.active():
-		return false
+		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = []) -> bool:
 	letter = letter.to_upper()
+	# Main chat 182: the game's own layout (content/<game>/game.json "save"; Pool's when it gives none). Curse's
+	# (Talonius' Curse saveload.pas SaveGame, read only; DOSBox saves in the lab): 0x335D bytes, the same cells,
+	# script and square; at 0x3206 the interface state before and now (4 or 3, then 2: camping), then the three wall sets as
+	# (set, slot) words at 0x3208 (Pool keeps them in the cells 0x4AFA-0x4AFF, which are script cells in Curse), the
+	# member count at 0x3214 and the names from 0x3215.
+	var names_at := GameData.save_offset("party_names", NAMES_AT)
+	var walls_at := GameData.save_offset("wall_sets", -1)
 	var s := PackedByteArray()
-	s.resize(SIZE)
+	s.resize(GameData.save_offset("size", SIZE))
 	s[0] = set_no
 	for k in CELLS:
 		var a := cell_address(k)
@@ -71,14 +74,25 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 	s[POS_AT + 2] = (facing & 3) * 2
 	s[POS_AT + 3] = ahead & 0xFF
 	s[POS_AT + 4] = square & 0xFF
-	s[POS_AT + 5] = view
-	s[POS_AT + 6] = 2 if started else 0
-	s[POS_AT + 7] = party.size()
+	if walls_at >= 0:
+		# The state before the camp (4 the 3D view, 3 the overland, as after the last area change; after a load the
+		# original has the saved one there until the next: its LOAD overwrites the byte unread) and the camp's (2).
+		var states: Array = GameData.game().get("save", {}).get("camp_states_3d" if view == 1 else "camp_states_overland", [2, 2])
+		s[POS_AT + 5] = int(states[0])
+		s[POS_AT + 6] = int(states[1])
+		for i in 3:
+			s.encode_u16(walls_at + 4 * i, int(walls[i]) & 0xFFFF if walls.size() == 6 else 0xFFFF)
+			s.encode_u16(walls_at + 4 * i + 2, int(walls[3 + i]) & 0xFFFF if walls.size() == 6 else 0xFFFF)
+		s[names_at - 1] = party.size()
+	else:
+		s[POS_AT + 5] = view
+		s[POS_AT + 6] = 2 if started else 0
+		s[POS_AT + 7] = party.size()
 	for k in mini(party.size(), 8):
 		var stem := "CHRDAT%s%d" % [letter, k + 1]
-		s[NAMES_AT + k * 41] = stem.length()
+		s[names_at + k * 41] = stem.length()
 		for i in stem.length():
-			s[NAMES_AT + k * 41 + 1 + i] = stem.unicode_at(i)
+			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
 		if not _write_character(game_path.path_join(stem), party[k]):
 			return false
 	return _put(game_path.path_join("SAVGAM%s.DAT" % letter), s)
@@ -112,7 +126,12 @@ static func _write_character(stem: String, m: PartyMember) -> bool:
 		r[4] = end_flag(a)
 		spc.append_array(r)
 	d[0xC7] = mini(itm.size() / GameItem.SIZE, 255)
-	return _put(stem + ".SAV", d) and _put_or_remove(stem + ".ITM", itm) and _put_or_remove(stem + ".SPC", spc)
+	# Another game's record (Curse's 422 bytes): the engine's fields written over the record the member was loaded with
+	# (RecordMap.from_engine), the items and effects under the game's extensions (.SWG, .FX: the same records).
+	if RecordMap.active():
+		d = RecordMap.from_engine(d, m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()))
+	return _put(stem + ".SAV", d) and _put_or_remove(stem + "." + RecordMap.items_extension(), itm) \
+		and _put_or_remove(stem + "." + RecordMap.effects_extension(), spc)
 
 
 ## A .SPC record's byte 4, the end-handler flag (GAME.OVR 0x2AF70: the removal 0x2AF10 runs the type's end handler

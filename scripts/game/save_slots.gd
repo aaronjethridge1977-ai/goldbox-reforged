@@ -91,14 +91,14 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 		cell.call(0x49CB), s[1 + 2 * (0x49CC - 0x4900)] | (s[2 + 2 * (0x49CC - 0x4900)] << 8)])
 	var party: Array[Dictionary] = []
 	for k in 8:
-		var o := OriginalSave.NAMES_AT + k * 41
+		var o := GameData.save_offset("party_names", OriginalSave.NAMES_AT) + k * 41
 		var n := s[o]
 		if n <= 0 or n > 12:
 			continue
 		var stem := game_path.path_join(s.slice(o + 1, o + 1 + n).get_string_from_ascii())
 		var rec := GameData.read_bytes(stem + ".SAV")
-		if rec.size() >= 285:     # a name whose file is gone: the load skips it too
-			party.append(_member(rec))
+		if rec.size() >= RecordMap.game_size():     # a name whose file is gone: the load skips it too
+			party.append(_member(RecordMap.to_engine(rec)))
 	e.party = party
 	e.companion = CompanionSave.state(game_path, letter)
 	var extra := CompanionSave.read(game_path, letter, true)
