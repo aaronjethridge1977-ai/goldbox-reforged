@@ -161,11 +161,14 @@ static func load_time(m: PartyMember, game_path: String) -> void:
 	if m.saves.size() == 5:
 		var con: int = m.stats[4]
 		var change := 0
-		if OriginalBugs.on() and float(m.race_id) in lt.get("con_save_races", []):     # JSON numbers are floats
-			change += _range_value(lt.get("con_save_change", []), con)
+		if float(m.race_id) in lt.get("con_save_races", []):     # JSON numbers are floats
+			# Original-bugs C4: the original adds the change (a worse save); fixed, it is the bonus Pool gives at the
+			# roll, subtracted here (Curse's roll adds nothing for poison: SpecialAffects.poison_con_effect).
+			var v := _range_value(lt.get("con_save_change", []), con)
+			change += v if OriginalBugs.on() else -v
 		change += _range_value(lt.get("con_save_high", []), con)
 		if change != 0:
-			m.saves[0] = m.saves[0] + change
+			m.saves[0] = maxi(m.saves[0] + change, 0)
 			m.raw[0x6D] = m.saves[0] & 255
 
 

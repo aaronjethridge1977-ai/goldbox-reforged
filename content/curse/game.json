@@ -43,6 +43,7 @@
 		"_about": "A character out of the party waits in its own file (main chat 184; Talonius' Curse saveload.pas SaveChar and DeleteCharacterFiles, read only; DOSBox, lab data/c184/guy): REMOVE writes a player character's record as <NAME>.GUY (the name without spaces, dots and the like, 8 letters) with its items (.SWG) and effects (.FX), as a saved game's; an existing file asks the overwrite question (yellow) YES NO, NO lit; NO asks for a new file name (green; up to 8 letters, white from name_column) and asks again while that one exists too. A new character is written the same way. A game's save, its load and DROP delete each member's <NAME> files. ADD's first source lists only these files.",
 		"ext": "GUY", "overwrite": "OVERWRITE %s?", "new_name": "NEW FILE NAME:", "name_column": 16, "name_length": 8
 	},
+	"poison_con_effect": -1,
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"thief_levels": 12,
