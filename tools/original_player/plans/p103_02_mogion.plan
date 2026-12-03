@@ -1,0 +1,20 @@
+# Player 103, from p103b2_fixed (the Pit level 2, 13,6, rested: every slot memorized, everyone full; the Lead's 12:52
+# answer): the Wand of Ice Storm to FAELAR; back to the altar's door (12,4); Bless, Prayer, Haste, Enlarge on GARRET
+# in camp; N onto 12,3 (region 12, ECL3.18 90B4): Mogion (91A1): ATTACK; 5 mounds, Mogion, 6 cultists (975D), then
+# the three bits of Moander (984B). Key turns every round.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer ATTACK FLEE WAIT PARLAY|ATTACK
+answer ATTACK FLEE|ATTACK
+trade NESSA WAND OF ICE STORM|FAELAR
+walk 12,4 avoid 2,3,4,5,6,7,8,9,10,12,13,14
+checkpoint c_door_full
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA HASTE
+campcast NESSA ENLARGE|GARRET
+step N
+checkpoint d_mogion_won
