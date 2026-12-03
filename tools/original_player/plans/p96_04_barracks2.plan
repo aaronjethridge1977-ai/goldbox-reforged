@@ -1,0 +1,17 @@
+# Player 96, from p96b1_b_barracks_door (13,2 facing E, the elf barracks' locked door; everyone full, every slot
+# memorized). p96b2 (no door spells) lost in 7 rounds (ALWYN, DURGIN, GARRET down; 9 drow standing). The door spells in
+# camp (Bless, Prayer, Haste last), PICK the lock, E into 14,2: 12 dark elf fighters by tactics.
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+answer BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+norest
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+bumps 6
+walk 14,2 avoid 6,8,10,11,12,13,14,15
+checkpoint c_barracks_won
