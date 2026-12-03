@@ -27,6 +27,16 @@ const RED := 12
 
 static var _font := PackedByteArray()
 static var _tiles: Array[Image] = []
+## A game whose frame is drawn cell by cell from its own tables (Curse: game.json "frame"; main chat 184; Talonius'
+## Curse border.pas and Sym8x8, read only): START.EXE's glyph tables (each frame edge and rule indexed by its column or
+## row, in storage order: FRAME_FIELDS), the outer glyphs from block 202's frame `outer`, the view's inner box from
+## `inner`. Empty: Pool's three tiles everywhere.
+static var _frame := PackedByteArray()
+static var _frame_outer := 0
+static var _frame_inner := 0
+const FRAME_FIELDS := {"top": 0, "hrule": 40, "bottom": 80, "inn_top": 118, "inn_bot": 131, "left": 146, "vrule": 170,
+	"right": 187, "inn_left": 209, "inn_right": 222, "cb_left": 237, "cb_mid": 260, "cb_right": 283}
+const FRAME_SIZE := 306
 
 var img: Image
 ## Mouse (MouseInput): each menu word drawn since the last clear(): [row, first col, last col, text, hot letter].
@@ -57,6 +67,21 @@ static func load_art(game_path: String) -> void:
 				var t: Image = f.duplicate()
 				t.convert(Image.FORMAT_RGBA8)
 				_tiles.append(t)
+	var fc: Dictionary = GameData.game().get("frame", {})
+	if fc.has("ds"):
+		var rules := CreationRules.new()
+		if rules.load_ds(game_path):
+			var at := String(fc.ds).hex_to_int()
+			for i in FRAME_SIZE:
+				_frame.append(rules.ds_byte(at + i))
+			_frame_outer = int(fc.get("outer", 0))
+			_frame_inner = int(fc.get("inner", 0))
+			# Colour 13 is the symbols' clear colour (Load8x8Set): what was under the cell shows through.
+			for t in _tiles:
+				for y in t.get_height():
+					for x in t.get_width():
+						if t.get_pixel(x, y).is_equal_approx(EGA[13]):
+							t.set_pixel(x, y, Color(0, 0, 0, 0))
 
 
 func _init() -> void:
@@ -66,6 +91,46 @@ func _init() -> void:
 	stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	img = Image.create(W, H, false, Image.FORMAT_RGBA8)
+
+
+## Curse's frame glyph for a frame cell drawn with Pool's tile `index` (20 a corner or joint, 21 upright, 22 across), as
+## Border's procedures leave it, the later loops over the earlier: the window frame (top, then the sides over its
+## corners, then the bottom over theirs), a rule across (rows 2, 3, 8, 16: its joints with the sides are the rule's), the
+## view's rule down (column 16 to row 16, over the rule across), the view's inner box (its sides over its corners), the
+## combat frame (columns 0, 22, 39 over the top, its bottom on row 22 over them).
+func _frame_tile(col: int, row: int, index: int) -> int:
+	var field := "hrule"
+	var i := col
+	var inner := false
+	if _drawing_inner:
+		inner = true
+		if col == 2 or col == 14:
+			field = "inn_left" if col == 2 else "inn_right"
+			i = row
+		else:
+			field = "inn_top" if row == 2 else "inn_bot"
+	elif combat_frame:
+		if row == 22:
+			field = "bottom"
+		elif col == 0 or col == 22 or col == 39:
+			field = "cb_left" if col == 0 else ("cb_mid" if col == 22 else "cb_right")
+			i = row
+		elif row == 0:
+			field = "top"
+	elif col == 16 and row <= 16 and index != 22:
+		field = "vrule"
+		i = row
+	elif row == 23:
+		field = "bottom"
+	elif (col == 0 or col == 39) and not (index == 20 and row != 0):
+		field = "left" if col == 0 else "right"
+		i = row
+	elif row == 0:
+		field = "top"
+	var at := int(FRAME_FIELDS[field]) + i
+	if at < 0 or at >= _frame.size():
+		return -1
+	return (_frame_inner if inner else _frame_outer) + _frame[at]
 
 
 ## Glyph index in the font for a character: '0'-'?' and space as they are, letters from 1.
@@ -158,13 +223,35 @@ func put_glyph_px(x0: int, y0: int, g: int, color: int) -> void:
 
 ## The combat screens draw the frame tiles over their grey: black is left out (lab, chat 11).
 var transparent_tiles := false
+## The combat screen's frame (Curse's own glyphs for columns 0, 22 and 39 and its bottom on row 22): set by the screen.
+var combat_frame := false
+var _drawing_inner := false      # frame_main is drawing the view's inner box
 
 
 func tile(col: int, row: int, index: int) -> void:
-	if index >= _tiles.size():
+	if not _frame.is_empty() and index >= 20 and index <= 22:
+		index = _frame_tile(col, row, index)
+	if index < 0 or index >= _tiles.size():
 		return
 	if not transparent_tiles:
-		img.blit_rect(_tiles[index], Rect2i(0, 0, 8, 8), Vector2i(col * 8, row * 8))
+		if _frame.is_empty():
+			img.blit_rect(_tiles[index], Rect2i(0, 0, 8, 8), Vector2i(col * 8, row * 8))
+		elif combat_frame:
+			# Curse's combat frame: the glyphs' black and dark grey change places (DOSBox, cell by cell on two fights'
+			# shots: lab data/c174/ps/aim.png and data/c182/cz/f1.png; cl1.png and f0.png agree).
+			var t: Image = _tiles[index]
+			for y in 8:
+				for x in 8:
+					var c := t.get_pixel(x, y)
+					if c.a == 0:
+						continue
+					if c.is_equal_approx(EGA[0]):
+						c = EGA[8]
+					elif c.is_equal_approx(EGA[8]):
+						c = EGA[0]
+					img.set_pixel(col * 8 + x, row * 8 + y, c)
+		else:
+			img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), Vector2i(col * 8, row * 8))
 		return
 	var t: Image = _tiles[index]
 	for y in 8:
@@ -244,6 +331,7 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 	if not view_frame:
 		return
 	# The view's own frame.
+	_drawing_inner = true
 	for c in range(2, 15):
 		tile(c, 2, 22)
 		tile(c, 14, 22)
@@ -252,6 +340,7 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 		tile(14, r, 21)
 	for p in [Vector2i(2, 2), Vector2i(14, 2), Vector2i(2, 14), Vector2i(14, 14)]:
 		tile(p.x, p.y, 20)
+	_drawing_inner = false
 
 
 ## The walking screen. `view` is the 88x88 3D view (or event picture); `lines` the text

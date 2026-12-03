@@ -100,7 +100,14 @@ names the units whose lines give the detail. "Per game" means a table or branch 
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
-   portraits, the 8x8 symbols and sounds per game.
+   portraits, the 8x8 symbols and sounds per game. **Main chat 184, done: Curse's frames** (`content/curse/game.json`
+   "frame"; `GameScreen._frame_tile`; Talonius' Curse border.pas and sym8x8.pas, read only): every frame cell ours
+   draws with Pool's three tiles takes Curse's glyph for its place from START.EXE's tables (DS 0x0B50, 306 bytes: the
+   edges, the rules, the view's inner box, the combat frame's columns), block 202's frames from 30 (the inner box from
+   20); colour 13 clear; in combat the glyphs' black and dark grey change places. **Seen:** the walking screen's 225
+   frame cells, the temple's menu and list, the party menu, the combat frame's 143 cells (three fights' shots) equal
+   DOSBox's (lab `data/c184/tmp1`, `probe_cframe.gd`). The temple's list has no rule under the greeting in Curse
+   (game.json "temple" "title_rule").
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

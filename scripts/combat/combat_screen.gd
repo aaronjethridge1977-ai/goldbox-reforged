@@ -572,6 +572,7 @@ func _draw_original(field: Image) -> void:
 	if dev_view:
 		return
 	var g := _scr
+	g.combat_frame = true            # Curse's own combat frame glyphs (GameScreen._frame_tile; main chat 184)
 	g.img.fill(GameScreen.EGA[8])   # the original's combat screen is dark grey throughout
 	for c in 40:
 		g.tile(c, 0, 22)
