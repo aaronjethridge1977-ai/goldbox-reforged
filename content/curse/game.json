@@ -30,6 +30,7 @@
 		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
 		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
 	},
+	"poison_con_effect": -1,
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"thief_levels": 12,
