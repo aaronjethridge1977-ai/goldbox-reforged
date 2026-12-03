@@ -1,0 +1,16 @@
+# Player 97, at 4,9 with the marching order altered (ALWYN, GARRET, TOMAS in front; DURGIN, FAELAR, NESSA behind): door spells, S into the six wyverns.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+checkpoint m_wyvern_door_order
+campcast TOMAS PROTECTION FROM EVIL|DURGIN
+campcast ALWYN PROTECTION FROM EVIL|FAELAR
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 4,10
+checkpoint l_wyverns_won

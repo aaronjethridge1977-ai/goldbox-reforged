@@ -1316,6 +1316,53 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 97 (2026-12-03): Curse: the Wizard's Tower to Dracandros' door; five losses there, stopped for the Lead
+
+Lab `p97/` (copied from `p96/`; new: `waitend.py` (polls a run's log for `END `: a foreground `sleep` is refused),
+`face.py` (turn to N/E/S/W, then keys), `toroof.sh` (level 4's stairs up to the roof, FIX, memorize), `ecl551.txt`,
+`tower_map.txt`; `refill.py` knows Protection from Evil and Cure Serious Wounds). Unattended (the Lead's 05:22 answers:
+the barracks left, find why no Fireball; SURRENDER YES; banded mail back on GARRET).
+
+**Why no Fireball in the elf barracks** (*code*): a tool fault: the doctrine's core ranked a Stinking Cloud on the one
+drow touching DURGIN (tier 3, +1 in contact) above a Fireball on ten (236 HP). Fixed (a blast taking 4+ big awake foes
+ranks first; `doctrine_tests` 10, the round rebuilt as `logs/p96b2.field/f01_r01.json`).
+
+**The tower (ECL5.51, GEO5 block 51)**: four levels and the roof on one 16x16 map (the Cluebook p.17-18): the roof
+0-3,0-3; level 4 x 4-9 y 0-4; level 3 x 9-14 y 0-5; level 2 x 9-15 y 6-12; level 1 x 0-7 y 5-12 and the courtyard
+y 13-15. Region numbers are the GEO events (geomap's hex: 0x0a = 10). **Stairs fire on pressing forward against the
+stair wall** (not on stepping in), facing the 9C81 table's way (0-3 = N E S W): the roof 3,1 N (down), level 4 8,0 S
+(up), 5,4 W (down), level 3 9,5 E (up), 14,1 N (down), level 2 14,6 S (up), 9,12 W (down), level 1 0,12 E (up); a
+plan does it with `walk` onto the square then `keys stairs up` (and `answer THE STAIRS LEAD|YES`). **The stair events
+fire going down**, at the square arrived on: Burly (the roof's stairs down), the note (14,1 down: NO; reading it is the
+magic-user's level x 5 %), the spike trap (9,12 down: 3d6 each, 16 seen). Rest: the roof and the courtyard only, and
+anywhere once 4C1A passes 4 (five patrols; ECL 9A28: then no more patrols) until Dracandros dies or the bedroom (18) is
+looted (it sets 4C1A to 0). The way down crosses the owl bears at 14,2 (17), the wyverns at 4,10/5,11 (15) and
+Dracandros at 4,13 (10): **the courtyard and the exit (7,15) only through Dracandros' square**.
+
+| step | how | result |
+|---|---|---|
+| the lair | `p97_01_surrender.plan` (GARRET's banded mail on; Resist Fire on GARRET, Bless, Prayer, Haste); SURRENDER YES; the roof's menu ATTACK WIZARD by hand | `p97a1_a_lair_door_banded`; the dragons leave; Dracandros' patrol (an efreet, 2 drow, a mage) **won, nobody down** (`p97_02_roof`): `p97b1_b_roof_won` |
+| Burly (the dark elf lord, L12, 108 HP) | the roof's stairs down, spells on the roof | p97d1: won, two dead (the gate called him "weapons": NESSA guarded all fight; fixed); **p97d3 won, nobody down**: `p97d3_d_burly_won` |
+| the wyverns at 6,0 (region 16) | `p97_06`, `p97_08` (Protection from Evil on DURGIN) | **four losses** (DURGIN or TOMAS stung dead each try; DURGIN also walked out alone: fixed); **left** (no key item) |
+| five patrols | `p97_10_patrol.plan` by the roof's stairs (SEARCH on), `toroof.sh` between | efreet bands, armoured drow, salamanders: all won; 4C1A = 5 |
+| the owl bears at 14,2 | `p97_12`, `p97_13` | p97j1 a wipe; **p97j2 won, nobody down**: `p97j2_j_owlbears_won` |
+| the egg | `p97_14_egg`, `p97_15_egg2` (the note NO; forward, reach in, take it) | **4C65 = 1** (Silk's pay at the cave's 6,15); the spikes 16 each: `p97k2_k_l1` |
+| the wyverns at 4,10 (region 15) | `p97_16`, `p97_17` | five losses (FAELAR and DURGIN die each time: the weakest poison saves, in the front three); **ALTER ORDER (ALWYN, GARRET, TOMAS in front; DURGIN, FAELAR, NESSA behind): `p97_18` won at once, nobody down**: `p97m2_l_wyverns_won` |
+| Dracandros (4,13: 6 efreeti L10 55 HP, 4 drow, him L11 32 HP behind a Minor Globe) | the drow gear dropped (`p97_19_drop`); `p97_20`, `p97_21` from `p97o1_o_dracandros_door` | **five losses** (three wipes): the efreeti hit for 20+ a blow; Stinking Cloud holds them; Fireball doesn't hurt them (the doctrine counted them: fixed), nor him behind the globe (fixed, with Magic Missile and Hold Person); Ice Storm added. **Stopped: Requests** |
+
+XP at Dracandros' door (`p97o1_o_dracandros_door`, 4,12, everyone full): GARRET 270,661, TOMAS 216,933, ALWYN 211,800,
+NESSA 196,933, FAELAR 120,663, DURGIN 112,720. Flags: 4C1A = 5, 4C65 = 1 (the egg), 4C00 = 1 (Burly).
+
+**Tool changes:** the gate counts Curse's named and leader foes and any foe of level 10+ as special; the doctrine holds
+back fighters not on the plan's `advance` list (no far walk out; tactics.ADVANCE_SET), ranks a big Fireball first,
+leaves fire-immune foes out of a Fireball (`FIRE_IMMUNE`), leaves a Minor Globe's foes out of the level 1-3 spells
+(`GLOBED`), casts Ice Storm (`icestorm_aim`: an enemy caster inside counts twice). Pool still behaves (p97pool1: 26 keys).
+
+**Open:** Dracandros (Requests); the Sphere (12 at 7,2: one magic-user, a random walk at about 35% a step, lost at
+4 net steps: the member is gone for good; won at 4: the chests, ~78,880; SURRENDER any round costs items and money:
+Requests); the wyverns at 6,0, the second owl bears (14), the bedroom (18) and Burly's Plate Mail +3 left; ALWYN's
+first-level slot holds Cause Light Wounds (a memorize misfire) instead of Protection from Evil.
+
 ## Player 96 (2026-12-03): Curse: the Cave of the Dracolich by the Cluebook's path; stopped at Crimdrac's lair
 
 Lab `p96/` (copied from `p95/`; new: `where.py` (square, facing, area), `fixloop.sh` (ENCAMP, FIX until full, an

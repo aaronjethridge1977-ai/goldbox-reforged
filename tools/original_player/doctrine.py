@@ -24,6 +24,16 @@ FIGHT_ON = 95
 # Player 92: rule 15's bar between waves (a cure for a member below it); tactics' CONTINUE BATTLE reads it too
 WAVEBAR = 0.75
 REGEN = ("TROLL",)                       # fallen ones rise at full HP while the fight lasts (Pool notes)
+# Player 97 (p97o1: FAELAR's round-1 Fireball scored 8 big on Dracandros' six efreeti and four drow): foes the fire
+# doesn't hurt (AD&D: efreeti, salamanders, hell hounds, red dragons) don't count in a Fireball's score
+FIRE_IMMUNE = ("EFREET", "SALAMANDER", "HELL HOUND", "RED DRAGON",
+               "DRACANDROS")    # (his Minor Globe stops spells of level 3 and under: the Cluebook p.19)
+# Player 97: the enemy casters an Ice Storm (MU4, 3d10, no save; passes a Minor Globe) goes for first (the Cluebook p.19:
+# Ice Storm to hurt Dracandros through his globe)
+CASTERS = ("DRACANDROS", "MAGE", "CLERIC", "PRIEST", "SHAMAN", "WIZARD")
+# Player 97 (p97o2: four Magic Missiles into Dracandros' Minor Globe): foes behind a Minor Globe (spells of level 3
+# and under stop at it: Magic Missile, Hold Person, Stinking Cloud, Fireball): no such spell is aimed at them
+GLOBED = ("DRACANDROS",)
 UNDEAD = ("SKELET", "ZOMBIE", "GHOUL", "GHAST", "WIGHT", "WRAITH", "SPECTRE", "MUMMY", "VAMPIRE", "SHADOW", "GHOST",
           "LICH", "UNDEAD")
 DRAINERS = ("WIGHT", "WRAITH", "SPECTRE", "VAMPIRE")
@@ -210,7 +220,7 @@ def fireball_aim(v, me):
             area = _fb_area(c)
             if area & ours:
                 continue
-            inside = [g for g in v.foes if area & set(cells(g))]
+            inside = [g for g in v.foes if area & set(cells(g)) and not named(g, FIRE_IMMUNE)]
             big = sum(min(g["hp"], hit) for g in inside if not trash(g))
             small = sum(min(g["hp"], hit) for g in inside if trash(g))
             nbig = sum(1 for g in inside if not trash(g) and not helpless(g))
@@ -223,6 +233,34 @@ def fireball_aim(v, me):
                 best = (score, c, "[M6 E5%s] Fireball on %d,%d: %d big (%d HP) and %d small%s" % (
                     " E2" if burn else "", c[0], c[1], nbig, big, len(inside) - nbig,
                     ", %d troll(s) finished by fire" % len(burn) if burn else ""))
+    return best
+
+
+def icestorm_aim(v, me):
+    """Player 97: Ice Storm (MU4, 3d10 a foe, no save, through a Minor Globe), aimed as a Fireball (the same area kept
+    clear of ours): the cell with the most HP, an enemy caster inside counting its whole HP twice. (score, cell, line,
+    tier) or None; tier 5 with a caster inside or 4 big foes, else 2."""
+    if not v.has(me["name"], "ICE STORM"):
+        return None
+    hit = 16.5
+    rng = v.rng(me["name"], "ICE STORM") or 9
+    ours = {c for f in v.us for c in cells(f)}
+    best = None
+    for f in v.foes:
+        for c in cells(f):
+            if not in_range(me, c, rng):
+                continue
+            area = _fb_area(c)
+            if area & ours:
+                continue
+            inside = [g for g in v.foes if area & set(cells(g))]
+            cast = [g for g in inside if named(g, CASTERS) and not helpless(g)]
+            nbig = sum(1 for g in inside if not trash(g) and not helpless(g))
+            score = sum(min(g["hp"], hit) for g in inside) + sum(2 * g["hp"] for g in cast)
+            if (cast or nbig >= 2) and (best is None or score > best[0]):
+                best = (score, c, "[E4 M6] Ice Storm on %d,%d: %d big%s" % (
+                    c[0], c[1], nbig, ", the caster %s" % cast[0]["name"] if cast else ""),
+                    5 if cast or nbig >= 4 else 2)
     return best
 
 
@@ -267,7 +305,7 @@ def hold_aims(v, me):
     rng = v.rng(me["name"], "HOLD PERSON") or 6
     tried = v.state.get("held_at", {})
     turn = v.state.get("mturns", 0)
-    ok = [f for f in v.awake if person(f) and not trash(f) and in_range(me, f, rng)
+    ok = [f for f in v.awake if person(f) and not trash(f) and in_range(me, f, rng) and not named(f, GLOBED)
           and turn - tried.get(f["n"], -99) >= 10]
     if not ok:
         return None
@@ -312,7 +350,7 @@ def missile_aim(v, me):
     if not v.has(me["name"], "MAGIC MISSILE") or me.get("mu", 0) < 2:
         return None
     rng = v.rng(me["name"], "MAGIC MISSILE") or 12
-    ok = [f for f in v.big if in_range(me, f, rng)]
+    ok = [f for f in v.big if in_range(me, f, rng) and not named(f, GLOBED)]
     if not ok:
         return None
     f = max(ok, key=lambda f: (named(f, MAGES), named(f, DRAINERS), danger(f), -f["hp"]))
@@ -451,6 +489,9 @@ def decide(snap, member, state=None):
             area = _fb_area(fb[1])
             nbig = sum(1 for g in v.big if area & set(cells(g)))
             opts.append((5 if nbig >= 4 else 2, fb[0] / 5.0, "FIREBALL", [fb[1]], fb[2]))
+        ic = icestorm_aim(v, me)
+        if ic:
+            opts.append((ic[3], ic[0] / 5.0 + 1, "ICE STORM", [ic[1]], ic[2]))
         s = sleep_aim(v, me)
         if s:
             opts.append((2, s[0], "SLEEP", [s[1]], s[2]))

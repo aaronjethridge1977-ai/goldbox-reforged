@@ -2322,6 +2322,7 @@ class Tactics:
         # aims where one of ours (up or down) would be inside
         area = {"STINKING CLOUD": lambda a, q: 0 <= q[0] - a[0] <= 1 and 0 <= q[1] - a[1] <= 1,
                 "FIREBALL": lambda a, q: (q[0] - a[0]) ** 2 + (q[1] - a[1]) ** 2 <= 10,
+                "ICE STORM": lambda a, q: (q[0] - a[0]) ** 2 + (q[1] - a[1]) ** 2 <= 10,   # Player 97: kept as wide
                 "SLEEP": lambda a, q: abs(q[0] - a[0]) <= 1 and abs(q[1] - a[1]) <= 1}.get(spell)
         if area is not None:
             pn = getattr(self, "party_n", 0) or 0

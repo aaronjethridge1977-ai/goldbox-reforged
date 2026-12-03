@@ -1,0 +1,19 @@
+# Player 97, attached at 0,12 on level 1 (full; 4C1A = 5: rest anywhere): checkpoint; to 4,9, the door of the second
+# wyverns (4,10 / 5,11: ECL5.51 97F9, region 15, 6 wyverns; the only way to the courtyard and Dracandros):
+# checkpoint; door spells (Protection from Evil on DURGIN, Bless, Prayer, Haste last); S in.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+checkpoint l_l1_full
+walk 4,9 avoid 15,10
+checkpoint l_wyvern_door
+campcast TOMAS PROTECTION FROM EVIL|DURGIN
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 4,10
+checkpoint l_wyverns_won

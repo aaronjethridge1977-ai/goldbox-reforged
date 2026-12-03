@@ -1,0 +1,18 @@
+# Player 97, attached at 4,10 on level 1 (the wyverns won; the drow gear dropped; full): checkpoint; S to 4,12, the
+# square before Dracandros (4,13: ECL5.51 8EEC, region 10: Dracandros, 6 efreeti, 4 dark elf fighters, 38,330);
+# checkpoint; door spells (Resist Fire on GARRET, Bless, Prayer, Haste last); S in. After him the Helm of Dragons'
+# pile (4C59, 4C60; 25 gems, 18 jewellery, 8 items): the tool's take.
+area 5:51
+tactics on
+advance GARRET
+norest
+search off
+checkpoint o_l1_full
+walk 4,12 avoid 10
+checkpoint o_dracandros_door
+campcast TOMAS RESIST FIRE|GARRET
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 4,13
+checkpoint o_dracandros_won

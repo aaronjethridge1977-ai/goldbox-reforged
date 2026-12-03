@@ -1,0 +1,8 @@
+# Player 97, at 4,10 on level 1 (the wyverns won): the drow gear dropped before the Helm's pile (it decays in the
+# sun; the packs were full): GARRET's two drow chain mails, FAELAR's chain and sword, TOMAS' and NESSA's swords.
+area 5:51
+search off
+drop GARRET DROW CHAIN MAIL*2
+drop FAELAR DROW CHAIN MAIL, DROW LONG SWORD
+drop TOMAS DROW LONG SWORD
+drop NESSA DROW LONG SWORD
