@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 104 (2026-12-03): Curse: the Pit's last-ditch force, the Lead's plan (a) lost twice (losses 4 and 5); stopped for review
+
+Lab `p104/` (from `p103/`, nothing new). The Lead's 14:45 answer: (a) the two Fireballs four rows ahead, FAELAR's two
+Minor Globes on the clerics, Slow aimed at the squares in front; two more tries (h1-h3 count as losses 1-3).
+
+| try | orders (key turns, `p103g4_force_door`, `p103_06_force.plan`) | result |
+|---|---|---|
+| i1 (seed 10410001) | round 1 as h3: NESSA Fireball 27,9, FAELAR Fireball 23,9, ALWYN and TOMAS Hold Person on row 12, GARRET attack 26,12 | **FAELAR held before his turn** (his Fireball never cast); after NESSA's Fireball (8 foes down) GARRET 90 to 0 and NESSA engulfed (fx13, no CAST on her menu: her round-2 Slow fell to the rules); round 2 ALWYN's Dispel Magic at 28,14 freed nobody; round 3 **TOMAS dying**: reloaded, **loss 4** |
+| i2 (seed 10410002) | the same | both Fireballs went off (9 foes down, the party untouched: 433 HP before and after); FAELAR held after; **mounds t and q reached row 12 in round 1 and dropped ALWYN and TOMAS (both dying) before their turns**: reloaded, **loss 5: stopped** (Requests) |
+
+**Why it loses** (*seen*, i1 and i2 fields `f01_r02`): the mounds start 3-5 rows off and close in round 1 (6 squares),
+so Slow (casting time) can't catch them before they reach the front row, and the front row is **ALWYN, TOMAS, GARRET,
+NESSA**: the fight places the party in list order, members 1-4 in the row in front (*code*: Talonius' Curse
+combatst.pas PlaceAllCreatures walks the party list in order; *seen*: h3, i1, i2 the same cells). The Globes never got
+cast (FAELAR held both times). **QUIT** on the combat menu only ends a member's actions (combat.pas DoneMenu): no way
+out of the fight. The fight's flag 4C2D is set before COMBAT (ECL3.17 9259), so the force comes once.
+
+**Haste this run:** none. Ages as at Player 103's end (no change).
+
+Pool p104pool1 not run (no shared tool changed).
+
 ## Player 103 (2026-12-03): Curse: Mogion's altar won (try c4, nobody dead); the cache; stopped at the Pit's last-ditch force
 
 Lab `p103/` (from `p102/`; new: `fx.sh` (a field's figures with all their effects, and the ground), `att.sh` (attach a
