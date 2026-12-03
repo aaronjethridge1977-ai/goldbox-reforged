@@ -1,0 +1,9 @@
+# Player 101, from p101s4_altar_order (the Pit level 2, the altar's door 12,4, order ALWYN TOMAS GARRET NESSA FAELAR
+# DURGIN): to 13,6, a room square (GEO info bit 7: ECL3.18 8066 sets a 20 chance there, 100 in the corridors), for the
+# FIX and the rest before Mogion. Fanatics (86BF) by key turns.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+walk 13,6 avoid 2,3,4,5,6,7,8,9,10,12,13,14

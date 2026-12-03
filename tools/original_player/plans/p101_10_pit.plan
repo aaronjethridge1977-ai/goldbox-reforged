@@ -1,0 +1,21 @@
+# Player 101, from p101k3_barracks_ready (Yulash's barracks, rested, the Wand of Defoliation on NESSA): to the Pit's
+# entrance (11,0, region 0x26, ECL3.16 9CC9; forward from 11,0 at x 11: NEW_ECL 17, one way). Street bands: key turns;
+# mounds FLEE; looters and Red Plumes WAIT / FLEE; checkpoints waved through. In the Pit (ECL3.17): stop at the first
+# unknown screen.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer GUARDS WAVE YOU THROUGH|seq:wave:Return
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer DRESSED IN RAGS|WAIT
+answer FILTHY GROUP|WAIT
+answer ATTACK FLEE|FLEE
+answer RED PLUME|FLEE
+answer SHIFTY AND DIRTY|FLEE
+walk 11,1 avoid 13,14,15,16
+step N
+step N
+checkpoint l_pit_in

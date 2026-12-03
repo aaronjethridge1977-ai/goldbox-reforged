@@ -1316,6 +1316,39 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 101 (2026-12-03): Curse: out of the tower, Essembra's hall, the items named, Yulash won, the Pit to Mogion's door; stopped for review
+
+Lab `p101/` (from `p100/`; new: `rollkt.sh` starts key-turn tries until a random band's size is small enough, `stoprun.sh`
+stops a run's player.py by pid, `yulash_map.txt`, `pit1_map.txt`, ECL3.16-3.18 dumps). The Lead's 09:18 answer: rest
+on the roof or courtyard, out to the overland, train at the next hall, identify at the next town, then the next bond
+(stop at its end or any death).
+
+| step | how | result |
+|---|---|---|
+| rest | the courtyard (4,13), FIX | `p2start/p101h1_rested` |
+| out | 7,15 facing E (ECL5.51 87D7: the wall bump), WILDERNESS, DEPART | Hap's edge: `p101a1_hap_edge` |
+| Hap's road | `p101_01_essembra` | **the Dracolich** (ECL1.80 93E9: once the Helm is taken, 4C62): the rules sent GARRET alone (`advance`), he dropped (not dead); the party QUIT the fight (no XP, 4C62 set); the bridge's old man on the way (9AA4: any answer passes, the wheel patched to A) |
+| Essembra | the hall by hand | **ALWYN, TOMAS cleric 9, GARRET fighter 9, DURGIN thief 9**; FAELAR short of MU 9 |
+| the items | the store's ID (200 gp each; POOL first: a member's purse alone can't pay) | **Wand of Fireballs, Wand of Ice Storm, Ring of Wizardry (on NESSA), Robe of Powerlessness (sold, 500), Ring of Protection +3 and Bracers AC 2 (readied on NESSA, AC -1), Quarter Staff +2, Gauntlets of Dexterity, GARRET's spare Long Sword +2 Dragon Slayer and readied Long Sword +3 Frost Brand**; Bracers AC 4 sold (9,000); the Ioun Stone Scarlet and Blue keeps its colour name: not readied. `p101c1_essembra_trained` |
+| the Stone, Hillsfar | `p101_02_hillsfar` | "SEEK GREEN TO THE NORTHWEST"; Fire Knives disguised as fighters won: `p101d2_hillsfar_ready` (rested, memorized) |
+| the Hillsfar-Yulash road | `p101_03_yulash` / `_04_yulash_kt` | **the Red Plume patrol** (ECL1.81 9AAF: 12 fighters L5 while the Zhentrim bond holds, 4C5A = 0; every pass): p101e1 **wiped** (the rules: one Fireball by round 5); p101e2 won (DURGIN down): `p101e2_yulash_edge` |
+| Yulash: the commander | `p101_05_enter`, `p101_06_spies` | ASK PERMISSION, PARLAY, GO WITH GUARDS; the spies (8363: a cleric, 8 fighters L?, 2 mages, all in contact at round 1): g1 ALWYN dead, g2 DURGIN and GARRET dead; **g3 won, nobody dead** (Protection from Evil on the front fighters, Bless, Prayer, Haste, ALTER ORDER DURGIN GARRET ALWYN NESSA TOMAS FAELAR, the rear casters' Holds on the four touching slot 2); the commander: NICE, "**I SEE YOU HAVE ONE OF THE SWANMAYS WITH YOU**", pleased (journal 22): `p101g3_f_spies_won` |
+| the barracks, the bone wand | `p101_07`, `_08*` | a street band of Zhentrim marauders **wiped** the party (i3); `rollkt.sh` for a mound roll of 2 (8EBB: 2-6); **won, nobody down: the Wand of Defoliation (NESSA), the Wand of Lightning (FAELAR)**: `p101j_i_wands`; rested in the barracks: `p101k3_barracks_ready` |
+| the Pit level 1 | `p101_10_pit`, `_11_alias`, `_12_stairs` | in (11,0 N: the ceiling falls); **Alias and Dragonbait joined** (1,4: PARLAY, TELL HER YOUR STORY, YES); round every band to the stairs (7,14): `p101n2_level2`. The KAHEE force left (region 15 on level 1) |
+| level 2: the slug | `p101_13`, `_14_slug` | the dead Zhentrim (journal 46), Alias' tattoo (TELL TRUTH); 1 giant slug and 8 cultists at 12,10: p1 won with three down (no cure left, no rest: reloaded); **p2 won, nobody down** (PfE, Bless, Prayer, Haste; MM on the slug, Holds): `p101p2_p_slug_won` |
+| Mogion | `p101_16`, `_17_mogion` (from `p101r1_r_altar_door` 12,4, and `p101s4_altar_order`: ALWYN TOMAS GARRET NESSA FAELAR DURGIN) | 975D: Mogion (60 HP), 6 cultists, 5 mounds; then at once 984B: **three bits of Moander, 140 HP each, 4x4**. s2 DURGIN dead (round 3); s3 a replay that wasn't exact, lost; s5 Mogion's Holds failed, GARRET walked into three mounds; **s6 Mogion won** (round 1 Fireballs on the clustered row: 4 cultists, round 2 three Holds and MMs: Mogion held, killed round 4; the Wand of Defoliation on the mounds) **but three members down when the bits came: lost**. **Stopped: Requests** |
+| a rest before Mogion | `p101_18_rest` | 13,6 (a room square): FIX went through; the REST drew the fanatics (10 cultists): **wiped** (their Holds) |
+
+**Learnt** (curse.md Inbox): Pit level 2 rests only on "room" squares (GEO info bit 7: a 20 chance; corridors 100;
+ECL3.17 84F6, 3.18 8066), and an interruption is 5-10 cultists who Hold; a magic-user hit before her turn loses CAST
+from her menu (seen: ALWYN's menu without CAST after a blow); the Wand of Defoliation fires (range 3) and hurts a mound
+or a bit (seen: 40 to 11 with blows); Minor Globe isn't on the camp CAST list (FAELAR, twice): Player 100's open point.
+
+**Tool faults** (open): orders aimed at a 2x2 or larger figure (`shoot`, a spell's cells) find no TARGET at the figure's
+listed cell (MANUAL), and fall to the rules' aim; a replay with the same seed and the same orders files diverged in
+round 3 (p101s3); `keyturns` now runs on Curse's overland (plans.SETTINGS); seq answers fire once (a repeated menu
+needs a word answer). Pool p101pool1: 26 keys.
+
 ## Player 100 (2026-12-03): Curse: Dracandros won (try 4 of 5), the Helm and his pile taken; stopped for review
 
 Lab `p100/` (from `p99/`; `cons.py` lists each member's scrolls, potions and wands with their raw bytes 44-62). The

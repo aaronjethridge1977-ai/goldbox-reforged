@@ -1,0 +1,16 @@
+# Player 101, from p101n2_level2 (the Pit level 2, 15,14; ECL3.18, level 1's map with its own events): to 12,11, the
+# square before the cultists feeding a peasant to a giant slug (region 14 at 12,10, 8A24). The dead Zhentrim (17):
+# EXAMINE CORPSE (journal 46); Alias' tattoo question (13): TELL TRUTH.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer DO YOU WISH TO GO UP|NO
+answer LEAVE EXAMINE CORPSE|seq:ex:e
+answer TELL TRUTH EVADE|seq:tt1:t
+answer TELL TRUTH LIE|seq:tt2:t
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+walk 12,11 avoid 2,3,4,5,6,7,8,9,10,12,14
+checkpoint o_slug_door

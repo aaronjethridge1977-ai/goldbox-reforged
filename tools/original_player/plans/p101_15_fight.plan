@@ -1,0 +1,7 @@
+# Player 101, attached in a fight in the Pit level 2: key turns every round, then a checkpoint.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+checkpoint q_after

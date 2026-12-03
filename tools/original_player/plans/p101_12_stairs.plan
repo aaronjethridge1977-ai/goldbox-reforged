@@ -1,0 +1,15 @@
+# Player 101, from p101m1_m_alias (the Pit level 1, 1,4 W, Alias and Dragonbait in the party): to the stairs down
+# (7,14, region 6, ECL3.17 8D8D) round the bands (regions 7-15); YES down (ECL3.18). Alias' questions: TELL TRUTH.
+area 3:17
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer DO YOU WISH TO GO DOWN|YES
+answer DO YOU WISH TO GO UP|NO
+answer TELL TRUTH EVADE|seq:tt1:t
+answer TELL TRUTH LIE|seq:tt2:t
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+walk 7,14 avoid 7,8,9,10,11,12,13,14,15
+checkpoint n_level2

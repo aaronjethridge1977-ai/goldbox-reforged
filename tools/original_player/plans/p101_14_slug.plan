@@ -1,0 +1,16 @@
+# Player 101, from p101o2_o_slug_door (the Pit level 2, 12,11 N): Bless, Prayer, Haste in camp; N onto 12,10 (region
+# 14, ECL3.18 8A24): ATTACK the cultists feeding a peasant to a giant slug (1 slug, 8 cultists: 10,112). Key turns
+# every round.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer ATTACK FLEE|ATTACK
+campcast TOMAS PROTECTION FROM EVIL|GARRET
+campcast ALWYN PROTECTION FROM EVIL|DURGIN
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+step N
+checkpoint p_slug_won

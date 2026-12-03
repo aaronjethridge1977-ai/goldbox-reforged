@@ -1,0 +1,17 @@
+# Player 101, attached in Yulash's streets: back to the barracks (5,2); locked doors
+# picked or bashed; the rag-dressed people waited out (WAIT). Key turns at round 1 and contact for street fights.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer GUARDS WAVE YOU THROUGH|seq:wave:Return
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer DRESSED IN RAGS|WAIT
+answer FILTHY GROUP|WAIT
+answer ATTACK FLEE|FLEE
+answer RED PLUME|FLEE
+answer SHIFTY AND DIRTY|FLEE
+answer RED PLUME GUARDS AHEAD|FLEE
+walk 5,2 avoid 13,14,15,16

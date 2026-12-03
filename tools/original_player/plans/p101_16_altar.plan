@@ -1,0 +1,19 @@
+# Player 101, attached at 12,10 after the slug (the Pit level 2): to the altar's entrance (12,4, region 15, ECL3.18
+# 8B22), a checkpoint; Bless, Prayer, Haste, FAELAR's Minor Globe on himself in camp; N onto 12,3 (region 12, 90B4):
+# Mogion (91A1): the menus ATTACK; 5 mounds, Mogion, 6 cultists (975D), then the three bits of Moander (984B).
+# Key turns every round.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer ATTACK FLEE WAIT PARLAY|ATTACK
+answer ATTACK FLEE|ATTACK
+walk 12,4 avoid 2,3,4,5,6,7,8,9,10,12,13,14
+checkpoint r_altar_door
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA HASTE
+campcast FAELAR MINOR GLOBE OF INVULNERABILITY|FAELAR
+step N
+checkpoint s_mogion_won

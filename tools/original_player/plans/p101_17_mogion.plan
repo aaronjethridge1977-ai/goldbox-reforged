@@ -1,0 +1,15 @@
+# Player 101, from p101r1_r_altar_door (the Pit level 2, the altar's entrance 12,4 N, region 15, ECL3.18 8B22): Bless, Prayer, Haste, (FAELAR's Minor Globe is not on the camp CAST list: round 1); N onto 12,3 (region 12, 90B4):
+# Mogion (91A1): the menus ATTACK; 5 mounds, Mogion, 6 cultists (975D), then the three bits of Moander (984B).
+# Key turns every round.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer ATTACK FLEE WAIT PARLAY|ATTACK
+answer ATTACK FLEE|ATTACK
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA HASTE
+step N
+checkpoint s_mogion_won

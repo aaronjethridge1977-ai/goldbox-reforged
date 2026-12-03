@@ -1,0 +1,13 @@
+# Player 101, from p101l1_l_pit_in (the Pit level 1, 0,0 E; ECL3.17): to Alias and Dragonbait (1,4, region 5, 89DC)
+# round the bands (regions 7-15); PARLAY NICE (8B6B: anything but ABUSIVE), TELL HER YOUR STORY, YES (8D0F NPC_ADD).
+area 3:17
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer COMBAT ADVANCE WAIT FLEE PARLAY|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|seq:nice:n
+answer TELL HER YOUR STORY|TELL HER YOUR STORY
+answer WANT THEM TO JOIN|YES
+walk 1,4 avoid 7,8,9,10,11,12,13,14,15
+checkpoint m_alias
