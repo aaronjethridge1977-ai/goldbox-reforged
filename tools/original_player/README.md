@@ -1316,6 +1316,42 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 96 (2026-12-03): Curse: the Cave of the Dracolich by the Cluebook's path; stopped at Crimdrac's lair
+
+Lab `p96/` (copied from `p95/`; new: `where.py` (square, facing, area), `fixloop.sh` (ENCAMP, FIX until full, an
+interrupting patrol fled), `memrest.sh` (refill.py's lists memorized, REST; again after an interruption: it clears the
+queue), `cask.py` (one cask, GARRET going); `refill.py`'s FAELAR list now has Haste and two Minor Globes). Unattended
+(the Lead's review 17:05: keep the training, go on from `p95m1_m1_cave_door`; stop at the tower's door or any death).
+**The cave (ECL5.50) on GEO5 block 50, columns 6-15** (the Cluebook's map p.15 at x + 6): walks need `avoid` lists (the
+event squares 3 and 4 by Silk's room block every route otherwise): `walk x,y avoid 6,7,8,10,11,12,13,14,15`.
+
+| step | how | result |
+|---|---|---|
+| Silk | `p96_01_silk.plan` (SEARCH on: the arrows at 14,5 and 13,5); the guards at 14,7 YES; Silk at 15,8 | **ALWYN wears Silk's mark** (the first healthy woman in party order; 4C61 = 1); FIX and REST at 15,8, nobody came |
+| the elf barracks (14,2: a locked door from 13,2 E; 12 dark elf fighters, 40,236) | `p96_02`/`03` (no door spells), `p96_04_barracks2.plan` (Bless, Prayer, Haste in camp; PICK, BASH when the pick fails) | **three losses**: p96b2 (round 7: ALWYN, DURGIN, GARRET down, 9 drow standing), p96c4 a wipe with the door Haste; DURGIN falls first, the doctrine never finds a Fireball cell. **Left** (Requests): door save `p96b1_b_barracks_door` |
+| the walk west | `p96_05_casks.plan` from the barracks' door | four patrols on the way (all won; DURGIN, FAELAR down at the end): `p96e1_e_after4` (11,1); FIX in camp, the rest's patrols fled |
+| the salamander cavern (7,2 facing N) | Resist Fire on GARRET in camp; PARLAY **SLY** ("WE HAVE NO LOVE FOR DARK ELVES"); the six casks by hand and `cask.py` (GARRET goes: no heat damage with Resist Fire; TOMAS without it took 10) | 2,933-3,466 XP each a cask (~18,300 each in all); 24 gems, 18 jewellery; **a Scroll and a Long Sword (the Cluebook's breath scroll and dragon slayer, on GARRET)**, Gauntlets, an Ioun Stone Pale Blue (TOMAS), 2 MU and a cleric scroll, a mace; the 12,000 pp left (a member takes only so much: GARRET refused 1,000, took 100): `p96g1_g_casks_done` |
+| the anhkhegs (12,3) | `p96_06_anhkhegs.plan` (Drow Chain Mail +3 readied on GARRET, the banded mail kept) | won (GARRET down, healed) |
+| the archway's efreeti and drow (13,15) | `p96_07_efreeti.plan` (door: 12,15; Bless, Prayer, Haste) | **won, nobody down**: `p96i1_i_efreeti_won` |
+| the fixed patrol (9,10) | `p96_08`/`09` (door 10,10; Resist Fire on GARRET, Bless, Prayer, NESSA's Haste) | **won, nobody down** ("GREAT DANGER LIES BEFORE YOU"): `p96j3_j_patrol_won` |
+| Crimdrac's door | `p96_10_lair_door.plan` | **`p2start/p96k1_k_lair_door`** (7,11 facing W; everyone full, every slot memorized) |
+
+XP at the door: GARRET 249,014, TOMAS 195,286, ALWYN 190,153, NESSA 175,286, FAELAR 110,823, DURGIN 102,880. Flags: 4C48 =
+40 (the fixed patrol and the efreeti), 4C01 = 5, 4C61 = 1 (the mark), 4C63 = 6 (the casks).
+
+**The way to the tower** (*code*, ECL5.50 92B6, geomap): every route to the tower door (6,15) crosses 7,12, Crimdrac's
+square; while he lives and Dracandros does, he asks "DO YOU SURRENDER?": YES walks the party up the ramp into the tower
+(NEW_ECL 51: "GIVE MY GREETINGSSS TO DRACANDROSSS"); NO is the fight (51,450). So the tower's door is his lair.
+
+**Resting in the cave** (*code* 859E/85C7/8855, *seen*): a rest is interrupted while 4C01 <= 8 and Dracandros lives; each
+interruption adds 1 to 4C01 and brings "THE PATROL WATCHES YOU" (COMBAT WAIT FLEE PARLAY or ADVANCE): **FLEE always
+works** (ECL 97A6: no fight) but the memorize queue is lost; a walking step draws a patrol 10% (30% with SEARCH on) and
+adds 1 too; from 4C01 = 9 neither happens (the Cluebook's "10 random patrols").
+
+**Open:** the elf barracks (Requests); Silk's pay at 6,15 needs Dracandros dead and the black heart or eggs; NESSA's
+first-level slot holds Charm Person (Enlarge not memorized); the drow gear taken from the patrols' piles (the tool's take;
+it decays outside) fills GARRET's and FAELAR's packs (16 items): drop it before the tower's piles.
+
 ## Player 95 (2026-12-02): Curse: the overland, two halls, Hap won; stopped at the Cave of the Dracolich's door
 
 Lab `p95/` (copied from `p94/`; new: `memfill.py` memorizes spells by name in camp, `refill.py` lists the slots spent

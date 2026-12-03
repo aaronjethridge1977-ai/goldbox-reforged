@@ -1,0 +1,13 @@
+# Player 96, attached at 9,10 (the fixed patrol won; FIX and every slot memorized): to 7,11, the square before
+# Crimdrac's lair (7,12, ECL5.50 92B6; the only way to the tower: "DO YOU SURRENDER?" YES walks the party up into the
+# Wizard's Tower, NEW_ECL 51); checkpoint: the Lead's review.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+walk 7,11 avoid 6,7,8,10,11,12,13,14,15
+checkpoint k_lair_door

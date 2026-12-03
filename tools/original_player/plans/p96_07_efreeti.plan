@@ -1,0 +1,18 @@
+# Player 96, attached at 12,3 in camp (the anhkhegs won; FIX and every slot memorized): to 12,15, the square before the
+# archway patrol (13,15, ECL5.50 9460: 4 efreeti, 2 dark elf fighters, 17,610 XP); checkpoint; door spells in camp
+# (Bless, Prayer, Haste last); E into it.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+walk 12,15 avoid 6,7,8,10,11,12,13,14,15
+checkpoint i_efreeti_door
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 13,15 avoid 6,7,8,10,11,12,14,15
+checkpoint i_efreeti_won

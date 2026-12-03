@@ -1,0 +1,20 @@
+# Player 96, attached at 13,15 in camp (the efreeti won; FIX and every slot memorized): to 10,10, the square before the
+# fixed patrol (9,10, ECL5.50 9100: 3 salamanders, 3 dark elf fighters, 1 dark elf cleric, 17,680 XP); checkpoint; Resist
+# Fire on GARRET and the door spells in camp; W into it. After it: to 7,11, the square before Crimdrac's lair (the only
+# way to the tower), checkpoint there: the Lead's review.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+walk 10,10 avoid 6,7,8,10,11,12,13,14,15
+checkpoint j_patrol_door
+campcast TOMAS RESIST FIRE|GARRET
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 9,10 avoid 6,7,8,11,12,13,14,15
+checkpoint j_patrol_won

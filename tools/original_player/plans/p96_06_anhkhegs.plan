@@ -1,0 +1,14 @@
+# Player 96, attached at 7,2 in camp (the casks done; FIX and every slot memorized): Drow Chain Mail (+3) readied on
+# GARRET for the cave (it decays in the sun: the banded mail kept); the anhkhegs' mound (12,3, ECL5.50 8EAE: 5 anhkheg,
+# 2 dark elf fighters, 8,856 XP): checkpoint at the square before, then in.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+ready GARRET -BANDED MAIL, +DROW CHAIN MAIL
+walk 12,3 avoid 7,8,10,11,12,13,14,15
+checkpoint h_anhkhegs_won
