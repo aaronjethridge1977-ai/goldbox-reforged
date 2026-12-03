@@ -27,6 +27,8 @@ const COUNT := 67
 const CLERIC := 0
 const MAGE := 1
 const MONSTER := 2
+## Curse's druid list (rangers; main chat 184): no list of Pool's, so no cleric's or magic-user's check takes it.
+const DRUID := 3
 
 const TARGET_COMBAT := 0
 const TARGET_SELF := 1
@@ -42,6 +44,17 @@ static var _shared_path := ""
 
 var names: PackedStringArray = []     # by id; index 0 unused
 var entries: Array = []               # by id: PackedByteArray of 16
+## The game's own sizes (content/<game>/game.json "spell_table"; main chat 184, Combat Chat 90's request): Curse's
+## START.EXE holds 100 names and 100 entries after them (Pool: 56 named, 67 entries).
+var named := NAMED
+## The game's class byte as the engine's (game.json "spell_table" "classes": Curse's 0 cleric, 1 druid, 2 magic-user,
+## 3 special as CLERIC, DRUID, MAGE, MONSTER); empty: Pool's bytes as they are.
+var class_map: Array = []
+
+
+## The number of named spells in the loaded game's table (Pool's 56; Curse's 100).
+static func named_count() -> int:
+	return int(GameData.game().get("spell_table", {}).get("named", NAMED))
 
 
 static func shared(game_path: String) -> SpellTable:
@@ -61,13 +74,16 @@ static func load_from(game_path: String) -> SpellTable:
 	var at := ItemNames._find(image, "\u0005Bless".to_ascii_buffer())
 	if at < 0:
 		return t
-	for i in NAMED:
+	t.named = named_count()
+	t.class_map = GameData.game().get("spell_table", {}).get("classes", [])
+	var count := int(GameData.game().get("spell_table", {}).get("count", COUNT))
+	for i in t.named:
 		var p := at + i * NAME_SIZE
 		t.names.append(image.slice(p + 1, p + 1 + mini(image[p], NAME_SIZE - 1)).get_string_from_ascii())
-	var base := at + NAMED * NAME_SIZE
-	for i in COUNT:
+	var base := at + t.named * NAME_SIZE
+	for i in count:
 		t.entries.append(image.slice(base + i * ENTRY_SIZE, base + (i + 1) * ENTRY_SIZE))
-	for i in range(NAMED + 1, COUNT + 1):
+	for i in range(t.named + 1, count + 1):
 		t.names.append("")
 	return t
 
@@ -111,7 +127,7 @@ func valid(id: int) -> bool:
 
 
 func name_of(id: int) -> String:
-	if id > NAMED:
+	if id > named:
 		return ITEM_NAMES.get(id, "")
 	return names[id].to_upper() if id > 0 and id < names.size() else ""
 
@@ -121,7 +137,8 @@ func field(id: int, i: int) -> int:
 
 
 func spell_class(id: int) -> int:
-	return field(id, 0)
+	var c := field(id, 0)
+	return int(class_map[c]) if c < class_map.size() else c
 
 
 func level(id: int) -> int:
@@ -164,7 +181,7 @@ func duration_for(id: int, lvl: int) -> int:
 
 ## The effect's name for DISPLAY: the name of the first spell that gives it.
 func effect_name(effect_id: int) -> String:
-	for id in range(1, NAMED + 1):
+	for id in range(1, named + 1):
 		if effect(id) == effect_id:
 			return name_of(id)
 	return "EFFECT %d" % effect_id

@@ -75,7 +75,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    for cell; check 687 MATCH (ours' MAT2.GUY and the saved records equal the original's but heap pointers). Open: the
    creator's "SAVE <NAME>?" question, DROP's three lines (docs/known-differences.md); the
    Hillsfar import; memorized slots past 21, spell slots 4-5.
-3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
+3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): **main chat 184: the spell table
+   per game** (Combat Chat 90's reading: 100 names and 100 entries in Curse's START.EXE; the class byte mapped:
+   game.json "spell_table"); memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old
    levels); **changing class** (dual class: when the old class counts, unreadying and READY refused until the new
    level passes the old (seen), turn undead, the sweep); saves and

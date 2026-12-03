@@ -768,7 +768,7 @@ func _replay_keys(names: PackedStringArray) -> void:
 				rec[1 + i] = label[i]
 			rec[46] = 61
 			rec.encode_u16(55, 1)
-			for id in range(1, SpellTable.NAMED + 1):
+			for id in range(1, SpellTable.named_count() + 1):
 				if table.name_of(id).strip_edges().to_upper() == a[1].replace("_", " ").to_upper():
 					rec[60] = id
 			_party[int(a[0])].items.append(GameItem.from_record(rec))

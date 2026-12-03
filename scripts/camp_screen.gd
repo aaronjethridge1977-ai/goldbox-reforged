@@ -269,7 +269,7 @@ func open_start_memorize(party: Array[PartyMember], table: SpellTable) -> bool:
 
 ## Whether `m` has a free slot for a spell in its book (cleric and magic-user, levels 1-3).
 func _can_learn(m: PartyMember) -> bool:
-	for id in range(1, SpellTable.NAMED + 1):
+	for id in range(1, SpellTable.named_count() + 1):
 		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= 3 \
 				and m.slots_left(spells, spells.spell_class(id), spells.level(id)) > 0:
 			return true
@@ -1226,7 +1226,7 @@ func _open_list(kind: String) -> void:
 			# A character who can't memorize: nothing happens (lab: a fighter).
 			if m.status != PartyMember.STATUS_OKAY or not m.has_slots():
 				return
-			for id in range(1, SpellTable.NAMED + 1):
+			for id in range(1, SpellTable.named_count() + 1):
 				if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= 3:
 					ids.append(id)
 		"cast":
