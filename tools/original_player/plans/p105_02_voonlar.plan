@@ -1,0 +1,13 @@
+# Player 105, from p105k2_rested (the edge of Yulash after the Pit, Alias and Dragonbait gone; rested, FIXed, every
+# slot memorized): JOURNEY ON, VOONLAR (Yulash's list: VOONLAR, TESHWAVE, ZHENTIL KEEP, HILLSFAR), TRAIL. Fights by
+# tactics. At "EDGE OF VOONLAR" CAMP, SAVE to slot H (Voonlar's HALL, by the scripts, is next: by hand).
+area 2:4
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF YULASH|seq:go:j,Return,t
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer EDGE OF VOONLAR|seq:save:c,s,h,n
