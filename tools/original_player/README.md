@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 99 (2026-12-03): Curse: what hit GARRET, the door fight's ECL, five more Dracandros tries; stopped for review
+
+Lab `p99/` (copied from `p98/`; new: `kt.sh <run> <seed> [start]` starts a key-turn try in the background, `wr.sh <run>
+<round>` waits for a round's field and prints it). The Lead's 07:44 answer: (c) then (a).
+
+**(c) What struck GARRET at 24,9 in p98a5: Dracandros' Magic Missile.** p98a5 replayed with its seed (98010005) and its
+orders files (run p99g1; the same HP, round for round: the replay is exact) and filmed (`/tmp/p99film/g1.mkv`, 10 fps;
+the frames kept in lab `logs/p99film/`): round 2 (film ~62.8 s) "GARRET TAKES 19 POINTS OF DAMAGE FROM MAGIC" after
+"SPELL: MAGIC MISSILE" from Dracandros at 37,23, who had cast Fire Shield on himself the turn before; round 3 (~78.8 s)
+the same, 24 points. Two looks, two rounds. The field's 2-square cells were right (Talonius' Curse `combatIconOffsets`
+size 2: the cell and the one south). A second film (p99g2, the replay of p99a2) shows his **Lightning Bolt**: GARRET
+19, then FAELAR 39 on the bounce (dead) (~97.5-99 s). His sight reaches through the gap to its north-west (23,9, 24,8,
+24,9 were struck), not to the cells east of it (25,8, 26,7-9 never were).
+
+**The ECL: the efreeti don't leave.** ECL5.51 8F6C-8F8A: CLEAR_MON, LOAD_MON 58 (Dracandros) x1, 52 (efreeti) x6, 49
+(drow) x4, one COMBAT; if the party fled ([7EC7] > 128) the same fight again; then the Helm (4C59, 4C60) and the pile
+(TREASURE 25 gems, 18 jewellery, item 49). Nothing ends the fight when he dies; it's won when all eleven are down or
+gone.
+
+**Party order changed** (a camp ALTER / ORDER, nothing else): `p2start/p99o1_door_order` = ALWYN, TOMAS, GARRET,
+NESSA, DURGIN, FAELAR (was ALWYN, GARRET, TOMAS, DURGIN, FAELAR, NESSA), so GARRET, not TOMAS, takes the front corner
+28,12 (the start's cells follow the order: slots 1-6 at 27,12, 26,12, 28,12, 26,11, 25,11, 27,11) and both magic-users
+stand where their clouds reach the front.
+
+| try | seed | plan | result |
+|---|---|---|---|
+| p99a1 | 99010001 | in place (old order), clouds on the three beside us | FAELAR's cloud refused (28,13 out of range from 25,11); TOMAS dead, NESSA dying in round 2 |
+| p99a2 | 99010002 | in place (new order) | efreeti c, e, f dead by round 3 (clouds, blows); Dracandros' Lightning Bolt killed FAELAR in round 3 |
+| p99a3 | 99010003 | north of the wall | NESSA's cloud on the gap laid before ALWYN and FAELAR were through: both cut off south, lost by round 3 |
+| p99a4 | 99010004 | north: GARRET 23,9, ALWYN 26,9, DURGIN 24,8, TOMAS 25,8, casters 25,7 / 26,7 | all through; efreet f killed in the gap, but ALWYN at 26,9 was the only one beside the gap: each efreet there struck her alone: dying in round 4 |
+| p99a5 | 99010005 | north, a kill box: nobody beside the gap; GARRET 24,8, ALWYN 25,8, TOMAS 26,8, DURGIN 24,7, FAELAR 25,7, NESSA 26,7; a cloud on the mouth (24,9) | **best: three efreeti and three drow dead by round 7**; but ALWYN (11) and TOMAS (17) were caught in round 1's walk, both down by round 6; round 8: GARRET 11 beside a woken efreet: stopped |
+
+**Learnt** (curse.md Inbox): Dracandros casts Magic Missile (19-24) and Lightning Bolt (bounces) at anyone in his sight
+from 37,23; **Magic Missile does nothing to him** (p99a2 61.7 s: NESSA's at figure 7, 32/32 after; one look); the spell
+range counts a diagonal step as a half (25,11 to 28,13 refused at range 3; 26,7 to 24,9 taken); **a 2-square efreet
+can't stand where its south cell is wall**, so north of the wall it can only be in the mouth (24-25,9-10); members
+beside the gap itself (23,9, 26,9) are struck by whatever waits in it, members one row back (row 8) only by what comes
+into the mouth, where three can strike back; a cloud laid on the gap closes it to our own walkers too. **Open (tools):**
+p99a4 152.1 s, TOMAS's Cure Serious Wounds went from CHOOSE SPELL straight to the next figure's turn with no aim screen,
+and nobody was healed (one look); Cure Light Wounds aimed normally (195.6 s).
+
 ## Player 98 (2026-12-03): Curse: Dracandros by key turns, five losses; stopped for the Lead's review
 
 Lab `p98/` (copied from `p97/`). Unattended; the Lead's 07:20 answer (Jeremy agreed 07:31): key turns, the Player
