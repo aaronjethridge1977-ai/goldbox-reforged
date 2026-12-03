@@ -1316,6 +1316,45 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 105 (2026-12-03): Curse: the Pit's last-ditch force won (reordered party); Voonlar's hall; Zhentil Keep; the fourth bond gone; stopped in the Cave (rest question)
+
+Lab `p105/` (from `p104/`; new: `ECL4.32-34.txt` dumps, `zk_route.md` (a route sheet for Zhentil Keep, the Shrine and
+the Cave, read from ECL4.32-34 by a helper; its **[inf]** lines are inferences), `zk_map.txt`, `beholder_map.txt`).
+The Lead's 14:55 answer: (a') reorder in camp, (b) Haste on GARRET only after two losses; five tries; then out, train,
+Zhentil Keep.
+
+| step | how | result |
+|---|---|---|
+| ORDER | by hand in camp (ALTER, ORDER: Home/End light a member, S SELECT, Home/End to the slot, P PLACE) | **the NPCs move too**: GARRET, DURGIN, ALIAS, DRAGONBAIT, ALWYN, TOMAS, NESSA, FAELAR, camp SAVE, checked in the character files: `p105a1_ordered` |
+| force j1 | `p103_06_force.plan` (Bless, Prayer in camp); key turns | Fireballs 27,9 and 23,9 took 8 cultists and 2 vegepygmies, **the mounds took nothing (fire)**; Slow at 25,9 (round 2) and 26,10 (round 3) slowed all five; Slay Living killed one, a cloud made one helpless (one blow); my Confusion at 25,11 left fx35 on ALWYN and ALIAS (*seen*, not checked further); round 19 **NESSA dead** (engulfed by the last mound at 2 HP): reloaded, **loss 1** |
+| j2, j3 | `p105_01_force.plan` with FAELAR's two Minor Globes for GARRET and DURGIN in camp | **tool stops, not fights**: Curse's Minor Globe is the caster's own (both went on FAELAR); plan changed |
+| **force j4** | `p105_01_force.plan` (Enlarge GARRET, Bless, Prayer in camp) | round 1 as j1 (GARRET engulfed at once); round 2 NESSA's Slow at 27,9 caught four mounds; NESSA's cloud at 27,11, Slay Living (ALWYN) and blows killed them one by one; FAELAR's Slow on the fifth; **won round 10, nobody down**; 1,11, W: 0,11 W, a step W: **Alias and Dragonbait leave**, the Zhentil army takes Yulash, the overland: `p105j4_g_out`, `p105k1_overland` |
+| rest | the edge of Yulash (wilderness): `refill.py`, `memfill.py`, REST, FIX | everyone full: `p105k2_rested` |
+| Voonlar | `p105_02_voonlar.plan` (TRAIL, no fight) | **HALL seen** (INN STORE HALL TEMPLE BAR); **DURGIN fighter 8, NESSA magic-user 10 (Hold Monster learnt), FAELAR magic-user 9 (Hold Monster learnt)**; FAELAR's fighter 8 not offered (elf limit, STR 18/27): `p105l2_trained`. Voonlar's list: SHADOWDALE, TESHWAVE, YULASH (no Zhentil Keep) |
+| to Zhentil Keep | by hand: Yulash, then ZHENTIL KEEP by TRAIL | each road: "A PATROL FROM ZHENTIL KEEP ... NOTING THE SIGILS ON YOUR ARMS, THEY LET YOU PASS": `p105m1_zk_edge` |
+| Olive | `p105_03_zk_olive.plan` (n1, n2 attached) | the legless soldier at 7,2 (LET HIM GO); Olive at 10,11 YES: the Shrine at 7,14 (journal 51) |
+| Dimswart | `p105_04_cell.plan` | the cell door LOCKED (PICK); "WILL YOU TAKE DIMSWART ALONG" YES: `p105n4_cell` |
+| the altar | `p105_05_altar.plan` (search on; single steps) | the minions face to face: FLEE (got away); the secret door at 5,15; the altar OPEN DOOR: gas (DURGIN, FAELAR 16 each) and the pile (Wand of Paralyzation, Long Sword +2 (the Berserker one, carried, not readied), 20 Arrows +2) |
+| the cell | `p105_06_back_cell.plan`; FIX, memfill (Hold Monster, NESSA's new Stinking Cloud), REST (chance 0) | full: `p105o5_cell_ready` |
+| the woman | `p105_07_woman.plan`, `p105_08_woman2.plan` | 4,10: FOLLOW YES; the Cave at 5,7: Fzoul ashed by Dexam, **"THE BOND OF FZOUL FADES" (the fourth bond, by script, ECL4.34 8365)**; at once minotaurs and priests: won by the tool's tactics, nobody down: `p105p2_cave` |
+| to Dexam q1 | `p105_09_to_dexam.plan` (key turns) | the placed fight at 5,2 (4 minotaurs, 4 clerics, 2 high priests): **DURGIN (38/49) dead in round 1**: reloaded, **loss 1 there** |
+| q2 | DURGIN cured in camp first | a melee-room band at 7,7 (8 minotaurs, 2 clerics, 2 high priests): round 1 **GARRET 90 to 0**, FAELAR dying, NESSA held; round 2 **ALWYN dead**: reloaded, **loss 1 there** |
+| q3 | Enlarge GARRET, Bless, Prayer in camp too | no melee-room fight; **two Zhentil forces bands won** (11,2: 11 fighters, 2 mages, 2 clerics, a high priest; two Fireballs, three casters' Holds; 9,1: three fighters left); DURGIN 0 (unconscious, cured in camp: `p105_10_cure.plan`): **`p105r1_cave_9_1`** (GARRET 31/90, DURGIN 15/49, most cures and Fireballs spent) |
+
+**Stopped:** the way on (5,2's placed fight, then Dexam: 10 minotaurs, a medusa, the beholder, then a Zhentil forces
+fight at once) can't be fought with what is left, and the Cave has no safe rest (ECL4.34 8482: outside the melee room a
+rest is interrupted at 25 in 100 a 96-minute period, by one of five wandering bands): **a question for the Lead**
+(board Requests). Minotaurs in Curse hit hard: GARRET lost 90 HP in one round to the 7,7 band.
+
+**Haste this run:** none. Ages unchanged (Player 103's list).
+
+**Tool faults:** a plan's `answer` choice of several words ("LET HIM GO", "PASS ON BY") is not matched: use its first
+word; `campcast <MU> MINOR GLOBE OF INVULNERABILITY|<member>` ignores the target (the caster's own in Curse); `walk`
+takes 'D' doors for walls (the Shrine's and the Cave's doors: single `step`s); an order whose cell is out of a spell's
+range falls to the rules' aim (FAELAR's cloud from 30,14 to 27,11, j1); a member hit before his turn has no CAST
+(the order falls to the rules); a bare `guard` loop let GARRET chase fleeing foes across the field (q3).
+Pool p105pool1 not run (no shared tool changed).
+
 ## Player 104 (2026-12-03): Curse: the Pit's last-ditch force, the Lead's plan (a) lost twice (losses 4 and 5); stopped for review
 
 Lab `p104/` (from `p103/`, nothing new). The Lead's 14:45 answer: (a) the two Fireballs four rows ahead, FAELAR's two

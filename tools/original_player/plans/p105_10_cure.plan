@@ -1,0 +1,6 @@
+# Player 105, attached in the Cave at 9,1 N after two Zhentil forces bands (p105q3): DURGIN (0, unconscious) cured in
+# camp by ALWYN, a checkpoint. The rest of the way to Dexam waits for the Lead (resting in the Cave: board Requests).
+area 4:33
+alias 4:34
+campcast ALWYN CURE SERIOUS WOUNDS|DURGIN
+checkpoint r_cured

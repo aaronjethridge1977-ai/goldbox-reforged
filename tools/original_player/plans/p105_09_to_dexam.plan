@@ -1,0 +1,26 @@
+# Player 105, attached in the Cave of the Beholder (ECL4.34) at 5,7 after the first fight: E out of the melee room
+# (single steps: the walk takes 'D' doors for walls), round by 12,2 and 7,0 to 6,2, W onto 5,2 (the placed minotaurs
+# and priests), on to 2,10 (the square N of Dexam's 2,11). Events avoided: 7/8 the ogres (6,4 9,5), 15/16 Dexam (1,10
+# 2,11), 17/18 the melee room, 20 the teleporter (0,0). Bands: the tool's tactics; key turns from round 1.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+campcast ALWYN CURE SERIOUS WOUNDS|DURGIN
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+step E
+step E
+step E
+step E
+walk 6,2 avoid 7,8,15,16,17,18,20
+step W
+walk 2,10 avoid 7,8,15,16,17,18,20
+checkpoint q_dexam_door
