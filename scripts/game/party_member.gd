@@ -558,7 +558,7 @@ func scribable(table: SpellTable) -> Array:
 			continue
 		for k in [60, 61, 62]:
 			var id: int = it.raw[k] & 0x7F
-			if id == 0 or id > SpellTable.NAMED or table.spell_class(id) != SpellTable.MAGE:
+			if id == 0 or id > SpellTable.named_count() or table.spell_class(id) != SpellTable.MAGE:
 				continue
 			out.append([it, k, id])
 	return out
@@ -1513,7 +1513,7 @@ func apply_class_tables(t: ClassTables, table: SpellTable) -> void:
 		raw[0xB5 + k] = mu[k]
 	# Clerics know every cleric spell of the levels they have slots for.
 	if table != null and level_in(0) > 0:
-		for id in range(1, mini(spell_book.size(), SpellTable.NAMED) + 1):
+		for id in range(1, mini(spell_book.size(), SpellTable.named_count()) + 1):
 			if table.spell_class(id) == SpellTable.CLERIC and table.level(id) <= 3 \
 					and cl[table.level(id) - 1] > 0:
 				spell_book[id - 1] = 1
@@ -1522,7 +1522,7 @@ func apply_class_tables(t: ClassTables, table: SpellTable) -> void:
 ## Magic-user spells this character could learn now (levels it has slots for, not known).
 func learnable_spells(table: SpellTable) -> Array[int]:
 	var out: Array[int] = []
-	for id in range(1, mini(spell_book.size(), SpellTable.NAMED) + 1):
+	for id in range(1, mini(spell_book.size(), SpellTable.named_count()) + 1):
 		if table.spell_class(id) == SpellTable.MAGE and table.level(id) <= 3 \
 				and spell_slots[1][table.level(id) - 1] > 0 and spell_book[id - 1] == 0:
 			out.append(id)
