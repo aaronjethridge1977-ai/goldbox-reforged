@@ -88,8 +88,12 @@ static func load_from(game_path: String) -> SpellTable:
 	return t
 
 
-## The spell an item's record byte 61 casts: over 56 it is reduced by 23 (GAME.OVR 0x22B62).
+## The spell an item's record byte 61 casts: over 56 it is reduced by 23 (GAME.OVR 0x22B62). A game whose item
+## names its spell directly (content game.json "item_spell_direct": Curse, whose UseItem casts the byte's low 7 bits,
+## Talonius' Curse viewchar.pas, read only; Combat Chat 91: NESSA's Wand of Defoliation, 98, cast 75 in ours).
 static func from_item(b: int) -> int:
+	if GameData.game().get("item_spell_direct", false):
+		return b & 0x7F
 	return b - 23 if b > 56 else b
 
 

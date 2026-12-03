@@ -148,6 +148,27 @@ def prepare(checkout, work):
     return proj
 
 
+def ready_item(game, who, what):
+    """party.ready (Combat Chat 91): ready a member's item in the copied save, as the player does at the door (the
+    Curse door save's wands were not readied, and USE takes a readied item): the item record's byte 52 set to 1 in
+    the member's item file (.SWG in Curse, .ITM in Pool; 63-byte records, the name text in the first 42 bytes)."""
+    for sav in glob.glob(os.path.join(game, "CHRDATG*.SAV")):
+        d = open(sav, "rb").read()
+        if d[1:1 + d[0]].decode("latin1").strip().upper() != who.upper():
+            continue
+        for ext in (".SWG", ".ITM"):
+            itm = sav[:-4] + ext
+            if not os.path.exists(itm):
+                continue
+            b = bytearray(open(itm, "rb").read())
+            for o in range(0, len(b) - 62, 63):
+                if what.upper() in b[o:o + 42].decode("latin1").upper():
+                    b[o + 52] = 1
+                    open(itm, "wb").write(bytes(b))
+                    return
+    die("party.ready: no %s with %s in the save" % (who, what))
+
+
 def run_one(sc, proj, work, outdir, seed, tmo):
     w = os.path.join(work, "w_" + seed)
     ud = os.path.join(w, "xdg", "godot", "app_userdata", "Gold Box Reforged")
@@ -167,6 +188,8 @@ def run_one(sc, proj, work, outdir, seed, tmo):
             open(os.path.join(game, name), "wb").write(d)
         else:
             shutil.copy(src, os.path.join(game, name))
+    for who, what in sc["party"].get("ready", []):
+        ready_item(game, who, what)
     shutil.copy(CFG or CFGS[sc["game"]], os.path.join(w, "ours.cfg"))
     alog = os.path.join(outdir, "logs", seed + ".arena.jsonl")
     glog = os.path.join(outdir, "logs", seed + ".log")
