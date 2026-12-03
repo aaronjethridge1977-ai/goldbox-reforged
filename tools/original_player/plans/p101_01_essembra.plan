@@ -1,0 +1,9 @@
+# Player 101, from p101a1_hap_edge (Hap's edge after the tower, healed in the courtyard): JOURNEY ON, ESSEMBRA,
+# TRAIL. Fights by tactics; at "EDGE OF ESSEMBRA" CAMP, SAVE to slot H (the hall: ALWYN, TOMAS cleric 9, GARRET, DURGIN).
+area 2:4
+tactics on
+advance GARRET
+default treasure take
+lightloot keepcoins
+answer ENTER CITY JOURNEY ON CAMP|seq:go:j,Return,t
+answer EDGE OF ESSEMBRA|seq:save:c,s,h,n

@@ -1,0 +1,16 @@
+# Player 101, from p101c1_essembra_trained (Essembra's edge, camp; ALWYN, TOMAS cleric 9, GARRET fighter 9, DURGIN
+# thief 9 trained, the new items named): JOURNEY ON to the Standing Stone, then HILLSFAR (the stone's list: ASHABENFORD,
+# ESSEMBRA, HILLSFAR), by TRAIL. Fights by tactics. The bridge's old man (ECL1.80 9AA4, any answer passes; the wheel
+# patched to A). At "EDGE OF HILLSFAR" CAMP, SAVE to slot H.
+area 2:4
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF ESSEMBRA|seq:go1:j,end,Return,t
+answer PATROL FOREST JOURNEY ON CAMP|seq:go2:j,end,end,Return,t
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer THANK HIM ATTACK LEAVE|seq:thank:t
+answer EDGE OF HILLSFAR|seq:save:c,s,h,n
