@@ -1,0 +1,17 @@
+# Player 108, attached at 2,10 S, rested and full (p108r2_door_full; 4C01 = 4, so the Amulet chains no Zhentil fight:
+# ECL4.34 8C94). The Lead's 18:05 answer: g5's way (Player 107) plus Invisibility, 10' Radius in camp (casters unseen
+# until they cast or strike; the rays pick a random visible member). Enlarge GARRET, Bless, Prayer, Invisibility last,
+# one step S onto 2,11; key turns by hand every round.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA INVISIBILITY, 10' RADIUS
+step S
+checkpoint f_dexam

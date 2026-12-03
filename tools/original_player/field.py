@@ -169,20 +169,22 @@ ORDER_HELP = """orders: one line per member (members not named: the tool's rules
   <MEMBER> scroll <SPELL> [at x,y ...]   that spell from one of his readied scrolls (aimed as cast)
   <MEMBER> ready <ITEM WORD>   READY that item on his items page (the turn kept; e.g. BOW, then his next line)
   <MEMBER> shoot x,y     AIM a readied bow at the figure on that cell (a helpless one too); no walk
+  <MEMBER> quit           DONE, then QUIT (the turn ends: no GUARD swing, an invisible member stays unseen)
+  <MEMBER> delay          DONE, then DELAY (his turn comes back at the round's end: name his next line)
   <MEMBER> guard | quick | rules
   (a member named again: that line at his next menu: after a move, or a hasted second turn)
   go                     no orders: the rules for everyone"""
 
 
 def parse_orders(text):
-    """{MEMBER: {"do": cast|scroll|use|ready|move|attack|shoot|guard|quick|rules, "what": .., "cells": [(x, y)], "swap": ..}}"""
+    """{MEMBER: {"do": cast|scroll|use|ready|move|attack|shoot|guard|delay|quit|quick|rules, "what": .., "cells": [(x, y)], "swap": ..}}"""
     out = {}
     for line in text.splitlines():
         line = line.split("#", 1)[0].strip()
         if not line or line.lower() == "go":
             continue
         w = line.split()
-        verbs = ("cast", "scroll", "use", "ready", "move", "attack", "shoot", "guard", "quick", "rules")
+        verbs = ("cast", "scroll", "use", "ready", "move", "attack", "shoot", "guard", "delay", "quit", "quick", "rules")
         i = next((j for j, x in enumerate(w) if x.lower() in verbs), None)
         if i is None or i == 0:
             raise ValueError("no member or no order in %r" % line)

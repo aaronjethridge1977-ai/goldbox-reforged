@@ -1316,6 +1316,45 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 108 (2026-12-03): Curse: the fourth Zhentil band won (4C01 now 4); Dexam lost five times under the Lead's surround plan; stopped for review
+
+Lab `p108/` (from `p107/`). The Lead's 18:05 answer: a fourth Zhentil fight at full strength, rest, then Dexam g5's way
+with Invisibility, 10' Radius from camp; five tries, then review. The Lead's notes during the run (18:45, 19:05, 19:12,
+Jeremy's idea): close unseen, wait until the strikers are beside him, Haste in camp, strike after his action (DELAY).
+
+| try | how | result |
+|---|---|---|
+| b1, b2, b4 | `p108_01_band.plan` from `p106f1_door_full` (Enlarge, Bless, Prayer in camp; the corridor 4,4, 2,3 and back) | no band met (the routine at ECL4.34 89D4: 15 % a step, a third of those the Zhentil forces at 8C94) |
+| b3 | band at 4,8 (7 fighters, 4 mages, 2 clerics, high priest) | **loss** (tool fault): FAELAR's Fireball at 28,16 had no TARGET and the fallback scan put it on figure 7, beside four of ours (party from full to DURGIN 26, NESSA 16, FAELAR 13 in round 1); round 2 NESSA's the same; four dying; GARRET's route stepped into a cloud: wiped |
+| b5 | band at 2,4 (7 fighters, 3 mages, 3 clerics, high priest) | **won**, nobody down: round 1 Holds on the six in contact, FAELAR's Fireball at 22,8; round 2 Holds and Missiles; the clerics behind the wall at 28-30,8-9 came round the gap at 24-25,10 and fell; the high priest lay dying (status 4) and the fight went on until ALWYN finished him. **4C01 = 4** (SAVGAMH byte 0x203; again after the rest): `p108b5_band_won` |
+| rest | camp SAVE first (`p108r1_camp_saved`), memfill, REST 13:16 to 23:31 uninterrupted, FIX | everyone full; NESSA with Haste, Invisibility, 10' Radius, one Fireball, Hold Monsters: **`p108r2_door_full`** (2,10 S, swords readied) |
+| d1 | `p108_02_dexam.plan` (Enlarge, Bless, Prayer, Invisibility in camp), g5's round 1 | NESSA's Haste at 27,14 took ALWYN only (g5: all three; ALWYN was invisible too, so not explained); DURGIN feared off at once; round 2 GARRET stoned, ALWYN and FAELAR dead: **loss 1** |
+| d2 | same camp; round 1 only TOMAS (Slay Living) and NESSA (Hold Monsters on the box) acted, the rest GUARD | medusa dead, box held, nobody hurt; round 2 his Slow and Fear (aimed at the visible casters) caught GARRET and ALWYN unseen too; round 3 FAELAR's Fireball at 29,16 killed b; he came out to 28,13: GARRET stoned, FAELAR dead: **loss 2** |
+| d3 | `p108_03_dexam_haste.plan` (+ NESSA's Haste in camp before Invisibility: all six hasted at the first menu) | round 2 NESSA's Fireball at 29,16 killed seven minotaurs (only e, g, j left); GARRET and DURGIN walked unseen to 27,14 and 28,14, DELAYed, struck: 75 to 55 to 40 to 31 to 21; GARRET stoned, then DURGIN disintegrated, ALWYN stoned; FAELAR (one `guard`, his bow: DELAY) went back to the rules, which cast at him: **loss 3** |
+| d4 | as d3, waiting members QUIT | the Haste was gone by round 3 (cast in camp it lasts about two fight rounds); one Fireball landed on the outer minotaurs; a and b held kept the box shut; when a fell he walked out to 23,8 among the casters: DURGIN and NESSA dead, ALWYN and FAELAR stoned: **loss 4** |
+| d5 | `p108_02_dexam.plan` (no camp Haste: NESSA's Haste kept for the strike) | round 2 Fear sent GARRET, DURGIN, TOMAS off to 19-24,5-8; round 3 both Fireballs at 29,16 killed eight minotaurs (j and i left); round 4, before the strikers were back, he came out to 27,12: NESSA and FAELAR dead, ALWYN dying, the rest fled: **loss 5** |
+
+**What the tries show** (*seen*, one try each unless said; a second look before any ruling): (1) the box opens to
+Fireballs aimed at 29,16 (d3, d5: seven or eight minotaurs a cast), and a Hold Monsters on a, b, c, e keeps it shut; (2)
+once a box square is open he may walk out to the visible casters (d2, d4, d5) or stay (d3); (3) his Fear and Slow,
+aimed at a visible member, take invisible members near it (d2, d5), and Fear runs the strikers ten squares off; (4) the
+minotaurs swing at an invisible member beside them (ALWYN 64 to 24 in d5); (5) the strike landed only with two
+strikers beside him (d3: 54 damage in three rounds), and each striker, visible once he strikes, was rayed in turn.
+
+**Tool changes:** `tactics.py` (a blast spell, Fireball or Ice Storm, whose ordered cells give no TARGET no longer falls
+back to the nearest foe: b3; it takes the doctrine's safe picks or EXITs); key-turn orders `delay` (DONE, DELAY; name his
+next line) and `quit` (DONE, QUIT: the turn ends with no GUARD swing) (`field.py`, `tactics.py`). Lab `p108/memfill.py`:
+a member with spells already queued opens on the queue's list; EXIT, then NO at "MEMORIZE THESE SPELLS?" drops that queue,
+so give a member all his spells in one call. Pool `p108pool1` (p89_02_hall from p88n1_e88done): 26 keys, as before.
+
+**Haste this run:** d1 NESSA in the fight at 27,14 (ALWYN only); d3 and d4 NESSA in camp (all six); d2, d5 none. Every
+try reloaded: no age kept. Ages unchanged (Player 103's list): ALWYN 41 and TOMAS 41 human (middle-aged; old at 61),
+GARRET 38 human (middle-aged at 41), NESSA 49 human (middle-aged; old at 61), FAELAR 200 elf (mature; middle-aged at
+551), DURGIN 80 dwarf (mature; middle-aged at 151).
+
+**Stopped** for the Lead's review (five losses at Dexam under the 18:05 answer). Start **`p2start/p108r2_door_full`** (the
+band done, 4C01 = 4, rested, full).
+
 ## Player 107 (2026-12-03): Curse: Dexam under the Lead's plan: won once (g5) but the chained Zhentil fight lost; (b) at range lost four times; stopped for review
 
 Lab `p107/` (from `p106/`). The Lead's 17:12 answer (Jeremy approved 17:21): (a) Haste on the three front fighters,

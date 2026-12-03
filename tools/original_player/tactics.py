@@ -1015,6 +1015,14 @@ class Tactics:
             self.log("TACTICS %s: no BANDAGE in DONE's menu (%s)" % (self.bandage, b))
             self.bandage = None
             return "e", "tactics: no BANDAGE: EXIT"
+        if getattr(self, "quitting", None) and "QUIT" in b.split():
+            self.log("TACTICS %s quits (ordered)" % self.quitting)
+            self.quitting = None
+            return "q", "tactics: QUIT"
+        if getattr(self, "delaying", None) and "DELAY" in b.split():
+            self.log("TACTICS %s delays (ordered)" % self.delaying)
+            self.delaying = None
+            return "d", "tactics: DELAY"
         if b.startswith("GUARD DELAY") and self.guard:
             self.log("TACTICS %s guards" % self.guard)
             self.guard = None
@@ -2267,6 +2275,15 @@ class Tactics:
         if do == "guard" and "DONE" in items:
             self.guard = member
             return "d", "tactics: %s guards (ordered): DONE" % member
+        if do == "quit" and "DONE" in items:
+            # Player 108 (p108d3: ALWYN's GUARD swung at the minotaur beside him and he turned visible): DONE, QUIT
+            self.quitting = member
+            return "d", "tactics: %s quits (ordered): DONE" % member
+        if do == "delay" and "DONE" in items:
+            # Player 108 (the Lead's 19:12, Jeremy's: the strikers DELAY so Dexam spends his action first, then all
+            # strike after him in the same round): DONE, then DELAY; his next line waits for the turn's return
+            self.delaying = member
+            return "d", "tactics: %s delays (ordered): DONE" % member
         me = next((f for f in party if f["name"] == member), None)
         if do in ("move", "hold") and "MOVE" in items:
             # Player 85: `hold` (the doctrine's walk onto a fallen troll's square: holding it once there); a goal

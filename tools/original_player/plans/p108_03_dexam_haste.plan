@@ -1,0 +1,18 @@
+# Player 108, attached at 2,10 S, rested and full (p108r2_door_full; 4C01 = 4). The Lead's 19:05 surround plan: Enlarge
+# GARRET, Bless, Prayer, then NESSA's Haste in camp (out of combat it takes the whole party; Jeremy allows boss Haste,
+# ages may be edited back) and Invisibility, 10' Radius last; one step S onto 2,11. In the fight: casts only from the
+# squares at 5 (NESSA 25,11, TOMAS 26,11); the strikers wait unseen until he is beside them, then DELAY and strike.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA HASTE
+campcast NESSA INVISIBILITY, 10' RADIUS
+step S
+checkpoint f_dexam
