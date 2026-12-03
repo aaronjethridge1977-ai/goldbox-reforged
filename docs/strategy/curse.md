@@ -655,4 +655,4 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - *seen* (Player 108, p108b5): **a Zhentil band won by Holds on all six in contact in round 1 and Fireballs only on cells clear of ours** (22,8 and the like behind the band); a cast aimed behind a wall gets no TARGET.
 - *seen* (Player 108, p108d3, p108d5): **Dexam's box opens to a Fireball aimed at 29,16 from NESSA's 25,11**: seven or eight minotaurs a cast, none of ours in it (Hold Monsters on 27,13 28,13 29,13 29,15 first keeps it shut meanwhile).
 - *seen* (Player 108, p108d2, p108d5): **his Fear and Slow, aimed at a visible member, also take invisible members near it**; Fear sent the waiting strikers ten squares off; the minotaurs still strike invisible members beside them.
-- *seen* (Player 108, p108d3-d4): **Haste cast in camp before the step onto Dexam lasted only about two fight rounds**; cast in the fight it holds through the strike.
+- *seen* (Player 108, p108d3-d4): **Haste cast in camp before the step onto Dexam was gone from most members by round 3** (ALWYN kept it to round 6 in d3): keep it for the strike.
