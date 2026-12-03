@@ -20,6 +20,10 @@ redrafted from sources by Player 86 (2026-12-02) for Jeremy to correct.
   death, a drain, the opening failed). *Jeremy* (playbook "Reload is a tactic"; poolrad Inbox 2026-12-01 19:28)
   A reloaded death is a loss, not a stop; stop for review after five losses at one fight, or at a death that would
   stand. *Jeremy* (Decisions 2026-12-03 11:55)
+- **P7 Haste ages:** every Haste cast ages each target a year ("<NAME> AGES"; the matrix, Combat 44; Card p.2), and the
+  party carries on through the series. Haste only for a boss or a fight already lost without it (the route's named
+  fights), never on bands or patrols, and on the fewest members that need it; the Potion of Speed counts the same.
+  Each run's end lists every Haste cast and each member's age against the next age category. *Jeremy* (Decisions 2026-12-03 13:05)
 
 ## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
 
