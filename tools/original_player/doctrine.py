@@ -444,7 +444,13 @@ def decide(snap, member, state=None):
             opts.append((3, h[0], "HOLD PERSON", h[1], h[2]))
         fb = fireball_aim(v, me)
         if fb:
-            opts.append((2, fb[0] / 5.0, "FIREBALL", [fb[1]], fb[2]))
+            # Player 97 (the Lead 2026-12-03 05:22; p96b2 r1, p96c4: the elf barracks' 12 dark elf fighters, three
+            # losses, no Fireball in round 1): a cloud on the one drow touching DURGIN (tier 3, +1 in contact) beat a
+            # Fireball on 10 (236 HP) whatever the scores. A blast taking 4 or more big awake foes now ranks above
+            # the disablers (tier 5); fewer stay tier 2
+            area = _fb_area(fb[1])
+            nbig = sum(1 for g in v.big if area & set(cells(g)))
+            opts.append((5 if nbig >= 4 else 2, fb[0] / 5.0, "FIREBALL", [fb[1]], fb[2]))
         s = sleep_aim(v, me)
         if s:
             opts.append((2, s[0], "SLEEP", [s[1]], s[2]))
