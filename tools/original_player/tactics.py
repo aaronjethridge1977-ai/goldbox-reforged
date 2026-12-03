@@ -1908,9 +1908,12 @@ class Tactics:
                 t = [n for n in t if n in byn and w in byn[n]["name"].upper()] + \
                     [n for n in t if not (n in byn and w in byn[n]["name"].upper())]
             if spell not in ("PRAYER", "BLESS", "HASTE", "POTION", "SHIELD", "INVISIBILITY, 10' RADIUS") \
-                    and spell != "HOLD PERSON":
+                    and spell not in ("HOLD PERSON", "FIREBALL", "ICE STORM"):
                 # (Hold Person too: its picks must be distinct, the original keeps the aim up on a figure picked
                 # again, p30h1; so the persons first, then anyone in reach)
+                # Player 108 (p108b3 round 1: FAELAR's ordered Fireball cell had no TARGET, the scan went on to the
+                # nearest foe, figure 7 beside GARRET, and the blast took four of ours): a blast spell keeps to the
+                # targets' safe picks (none: EXIT)
                 t = t + [n for n in near if n not in t]
             self.scan = {"spell": (caster, spell), "ok": set(), "steps": 0, "goal": None, "picked": set(),
                          "targets": t, "scan0": 0}
