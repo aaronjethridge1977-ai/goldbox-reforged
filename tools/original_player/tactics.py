@@ -446,7 +446,11 @@ GATE_SPECIAL = ("WIGHT", "GHOUL", "SPECTRE", "WRAITH", "VAMPIRE", "WYVERN", "BAS
                 "MEDUSA", "DRAGON", "MAGE", "MAGIC", "CLERIC", "PRIEST", "SHAMAN", "ACOLYTE", "TROLL", "OGRE",
                 "GIANT", "MUMMY", "BANSHEE", "WOLFWERE", "WEREWOLF", "WERERAT", "LICH", "BEHOLDER", "ETTIN",
                 "HELL HOUND", "CARRION", "OWLBEAR", "DISPLACER", "MINOTAUR", "COMMANDANT", "AL-HYAM", "ENVOY",
-                "DUNG", "WYVERN", "BLACK", "BLUE", "GREEN", "RED", "WHITE")
+                "DUNG", "WYVERN", "BLACK", "BLUE", "GREEN", "RED", "WHITE",
+                # Player 97 (p97d1: Burly, the tower's DARK ELF LORD, L12 108 HP, gated "weapons, est 9 HP" and dealt
+                # 34 in a round; NESSA guarded the whole fight): Curse's named and leader foes
+                "LORD", "EFREET", "DRACANDROS", "OWL BEAR", "DRACOLICH", "SALAMANDER")
+GATE_LEVEL = 10     # Player 97: a foe of this level or more is special too (its damage isn't in its record's dice)
 
 
 def _hit(thac0, ac):
@@ -472,7 +476,8 @@ def gate(party, foes):
     up = [a for a in party if _up(a)]
     if not up or not foes:
         return False, ""
-    special = [f["name"] for f in foes if any(w in f["name"].upper() for w in GATE_SPECIAL)]
+    special = [f["name"] for f in foes if any(w in f["name"].upper() for w in GATE_SPECIAL)
+               or f.get("lv", 0) >= GATE_LEVEL]
     if special:
         return False, "gate: spells (a special foe: %s)" % special[0]
     php = sum(a["hp"] for a in up)

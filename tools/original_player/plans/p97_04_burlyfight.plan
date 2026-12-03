@@ -1,0 +1,10 @@
+# Player 97, attached at Burly's "HE WORDLESSLY ATTACKS" (the roof's stairs down to level 4 at 8,0: ECL5.51 89C4, the
+# dark elf lord, 11,844; Bless, Prayer, Haste cast on the roof just before); his pile looked at and left if drow gear.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+checkpoint d_burly_won

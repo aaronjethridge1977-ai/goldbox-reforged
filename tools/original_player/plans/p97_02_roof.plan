@@ -1,0 +1,11 @@
+# Player 97, attached on the tower's roof after ATTACK WIZARD (ECL5.51 850C: the dragons leave; "TROOPS DEFEND ME!":
+# 1 efreeti, 2 dark elf fighters, 1 dark elf mage, 13,142); door spells cast at the lair's door (Resist Fire on GARRET,
+# Bless, Prayer, Haste). Then "YOU CAN HOLD THE ROOF WELL ENOUGH TO REST SAFELY": checkpoint.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+checkpoint b_roof_won

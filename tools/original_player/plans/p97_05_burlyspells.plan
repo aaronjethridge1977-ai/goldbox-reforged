@@ -1,0 +1,9 @@
+# Player 97, from p97c1_c_roof_stairs (3,1 facing N at the roof's stairs; full): the door spells for Burly (Bless,
+# Prayer, Haste last); then by hand: forward into the stairs, YES: Burly attacks at 8,0 (p97_04_burlyfight attached).
+area 5:51
+tactics on
+norest
+search off
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
