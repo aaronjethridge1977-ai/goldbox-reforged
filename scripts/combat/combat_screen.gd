@@ -1513,14 +1513,14 @@ static func fallen_monsters_on() -> bool:
 		var c := ConfigFile.new()
 		_fallen_cache = 0
 		if c.load(GameData.SETTINGS_PATH) == OK:
-			_fallen_cache = 1 if bool(c.get_value("qol", FALLEN_KEY, false)) else 0
+			_fallen_cache = 1 if bool(GameData.setting(c, FALLEN_KEY, false)) else 0
 	return _fallen_cache == 1
 
 
 static func save_fallen_monsters(value: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", FALLEN_KEY, value)
+	GameData.set_setting(c, FALLEN_KEY, value)
 	c.save(GameData.SETTINGS_PATH)
 	_fallen_cache = 1 if value else 0
 var _drain_notes: Array = []
@@ -1530,13 +1530,13 @@ static func drain_reminder_on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(c.get_value("qol", DRAIN_KEY, true))
+	return bool(GameData.setting(c, DRAIN_KEY, true))
 
 
 static func save_drain_reminder(value: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", DRAIN_KEY, value)
+	GameData.set_setting(c, DRAIN_KEY, value)
 	c.save(GameData.SETTINGS_PATH)
 
 
@@ -1850,13 +1850,13 @@ static func skip_party_on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(cf.get_value("qol", SKIP_PARTY_KEY, true))
+	return bool(GameData.setting(cf, SKIP_PARTY_KEY, true))
 
 
 static func save_skip_party(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", SKIP_PARTY_KEY, on)
+	GameData.set_setting(cf, SKIP_PARTY_KEY, on)
 	cf.save(GameData.SETTINGS_PATH)
 
 
@@ -2791,13 +2791,13 @@ static func show_area_on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(cf.get_value("qol", SHOW_AREA_KEY, true))
+	return bool(GameData.setting(cf, SHOW_AREA_KEY, true))
 
 
 static func save_show_area(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", SHOW_AREA_KEY, on)
+	GameData.set_setting(cf, SHOW_AREA_KEY, on)
 	cf.save(GameData.SETTINGS_PATH)
 
 

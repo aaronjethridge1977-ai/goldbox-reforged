@@ -103,13 +103,13 @@ static func matched_portraits() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(c.get_value("qol", SETTINGS_KEY, true))
+	return bool(GameData.setting(c, SETTINGS_KEY, true))
 
 
 static func save_matched_portraits(on: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", SETTINGS_KEY, on)
+	GameData.set_setting(c, SETTINGS_KEY, on)
 	c.save(GameData.SETTINGS_PATH)
 
 

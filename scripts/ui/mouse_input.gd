@@ -16,14 +16,14 @@ static func on() -> bool:
 		var cf := ConfigFile.new()
 		_cached = 1
 		if cf.load(GameData.SETTINGS_PATH) == OK:
-			_cached = int(bool(cf.get_value("qol", SETTINGS_KEY, true)))
+			_cached = int(bool(GameData.setting(cf, SETTINGS_KEY, true)))
 	return _cached == 1
 
 
 static func save_on(value: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", SETTINGS_KEY, value)
+	GameData.set_setting(cf, SETTINGS_KEY, value)
 	cf.save(GameData.SETTINGS_PATH)
 	_cached = int(value)
 

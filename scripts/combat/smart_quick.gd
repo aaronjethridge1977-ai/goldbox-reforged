@@ -50,13 +50,13 @@ static func on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return false
-	return bool(cf.get_value("qol", KEY, false))
+	return bool(GameData.setting(cf, KEY, false))
 
 
 static func save(enabled: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", KEY, enabled)
+	GameData.set_setting(cf, KEY, enabled)
 	cf.save(GameData.SETTINGS_PATH)
 
 
@@ -64,13 +64,13 @@ static func monsters_on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return false
-	return bool(cf.get_value("qol", MONSTERS_KEY, false))
+	return bool(GameData.setting(cf, MONSTERS_KEY, false))
 
 
 static func save_monsters(enabled: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", MONSTERS_KEY, enabled)
+	GameData.set_setting(cf, MONSTERS_KEY, enabled)
 	cf.save(GameData.SETTINGS_PATH)
 
 

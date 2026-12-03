@@ -27,13 +27,13 @@ static func setting() -> bool:
 		var cf := ConfigFile.new()
 		_on = 1
 		if cf.load(GameData.SETTINGS_PATH) == OK:
-			_on = int(bool(cf.get_value("qol", KEY, true)))
+			_on = int(bool(GameData.setting(cf, KEY, true)))
 	return _on == 1
 
 
 static func save_on(value: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", KEY, value)
+	GameData.set_setting(cf, KEY, value)
 	cf.save(GameData.SETTINGS_PATH)
 	_on = int(value)

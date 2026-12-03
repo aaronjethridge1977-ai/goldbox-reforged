@@ -35,7 +35,7 @@ static func on() -> bool:
 		return true
 	if _setting < 0:
 		var cf := ConfigFile.new()
-		_setting = 1 if cf.load(GameData.SETTINGS_PATH) == OK and bool(cf.get_value("qol", KEY, false)) else 0
+		_setting = 1 if cf.load(GameData.SETTINGS_PATH) == OK and bool(GameData.setting(cf, KEY, false)) else 0
 	return _setting == 1
 
 
@@ -56,6 +56,6 @@ static func lab_run() -> bool:
 static func save(value: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", KEY, value)
+	GameData.set_setting(cf, KEY, value)
 	cf.save(GameData.SETTINGS_PATH)
 	_setting = 1 if value else 0

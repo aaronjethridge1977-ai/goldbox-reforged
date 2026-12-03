@@ -689,13 +689,13 @@ static func quick_bandages_on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return false
-	return bool(cf.get_value("qol", QUICK_BANDAGES_KEY, false))
+	return bool(GameData.setting(cf, QUICK_BANDAGES_KEY, false))
 
 
 static func save_quick_bandages(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", QUICK_BANDAGES_KEY, on)
+	GameData.set_setting(cf, QUICK_BANDAGES_KEY, on)
 	cf.save(GameData.SETTINGS_PATH)
 
 
@@ -708,13 +708,13 @@ static func magic_menu_on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(cf.get_value("qol", MAGIC_MENU_KEY, true))
+	return bool(GameData.setting(cf, MAGIC_MENU_KEY, true))
 
 
 static func save_magic_menu(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", MAGIC_MENU_KEY, on)
+	GameData.set_setting(cf, MAGIC_MENU_KEY, on)
 	cf.save(GameData.SETTINGS_PATH)
 
 

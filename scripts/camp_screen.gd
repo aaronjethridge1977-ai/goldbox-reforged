@@ -375,7 +375,7 @@ static func start_memorized_on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(c.get_value("qol", START_MEMORIZED_KEY, true))
+	return bool(GameData.setting(c, START_MEMORIZED_KEY, true))
 
 
 # --- FIX (QoL, P42; Jeremy 2026-11-14: an exception to the QoL pause) -----------------------------
@@ -402,13 +402,13 @@ static func fix_on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(c.get_value("qol", FIX_KEY, true))
+	return bool(GameData.setting(c, FIX_KEY, true))
 
 
 static func save_fix(on: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", FIX_KEY, on)
+	GameData.set_setting(c, FIX_KEY, on)
 	c.save(GameData.SETTINGS_PATH)
 
 
@@ -489,7 +489,7 @@ func _fix_heal() -> void:
 static func save_start_memorized(on: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", START_MEMORIZED_KEY, on)
+	GameData.set_setting(c, START_MEMORIZED_KEY, on)
 	c.save(GameData.SETTINGS_PATH)
 
 

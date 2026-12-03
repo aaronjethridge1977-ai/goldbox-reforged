@@ -166,6 +166,44 @@ static func list_files(path: String, extension: String = "") -> PackedStringArra
 	return result
 
 
+## Per-game settings (main chat 184, docs/launcher.md step 3): ORIGINAL'S BUGS and the QoL switches are kept per game,
+## the start menu's SETTINGS showing and changing the open game's. Pool's stay in [qol] as before (the old keys are
+## Pool's); another game's in [qol_<id>], and a switch it has never set reads Pool's (so a new game starts with the
+## player's choices, and the lab's and the checks' settings files, which write [qol], serve every game). The display,
+## the mouse, the sound, RECORD MY GAME and the save list's look are the player's, not a game's: kept in [qol] for all.
+const GLOBAL_SETTINGS := ["fullscreen", "fullscreen_scale", "mouse", "sound", "record_game", "savelist"]
+
+
+## The settings file's section that keeps switch `key` for the open game.
+static func settings_section(key: String) -> String:
+	if key in GLOBAL_SETTINGS or game_id() == DEFAULT_GAME:
+		return "qol"
+	return "qol_" + game_id()
+
+
+## Switch `key` for the open game from settings file `cf` (loaded), `default` when neither its section nor Pool's has it.
+static func setting(cf: ConfigFile, key: String, default: Variant) -> Variant:
+	var section := settings_section(key)
+	if cf.has_section_key(section, key):
+		return cf.get_value(section, key)
+	return cf.get_value("qol", key, default)
+
+
+## Sets switch `key` for the open game in settings file `cf` (the caller saves it).
+static func set_setting(cf: ConfigFile, key: String, value: Variant) -> void:
+	cf.set_value(settings_section(key), key, value)
+
+
+## Every switch as the open game reads it (Pool's [qol] with the game's own on top): what a recording carries.
+static func settings_snapshot(cf: ConfigFile) -> Dictionary:
+	var out := {}
+	for section in ["qol", settings_section("")]:
+		if cf.has_section(section):
+			for k in cf.get_section_keys(section):
+				out[k] = cf.get_value(section, k)
+	return out
+
+
 static func save_game_path(path: String) -> void:
 	var config := ConfigFile.new()
 	config.load(SETTINGS_PATH)

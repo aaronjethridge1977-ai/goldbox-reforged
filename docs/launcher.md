@@ -54,16 +54,20 @@ the game loads), "Last played" written ([launcher] last_<id>), the game's scene.
 when opened from the library) restarts the program (`Launcher.restart`).
 **Step 3, the folders (main chat 183):** the library's Settings: the library folder and each supported game's own
 folder (typed or Browse; saved to GBR's settings: [launcher] folder, [game] path / path_<id>, the keys the game
-already reads), the list read again. Open: the per-game settings (ORIGINAL'S BUGS and the QoL switches kept per
-game; today one set for all games, in the start menu's SETTINGS).
+already reads), the list read again. **The per-game settings (main chat 184):** ORIGINAL'S BUGS and the QoL switches
+are kept per game (`GameData.setting()` / `set_setting()`): Pool's in [qol] as before (its old keys are Pool's),
+another game's in [qol_<id>], a switch that game has never set reading Pool's (a new game starts with the player's
+choices; the lab's and the checks' settings files write [qol] and serve every game); the start menu's SETTINGS shows and
+changes the open game's. The player's own (the display, the mouse, the sound, RECORD MY GAME, the save list's look:
+`GameData.GLOBAL_SETTINGS`) stay one set in [qol]. A recording carries the open game's switches as before.
 **Step 4 done (main chat 183):** each row's picture beside the list: the player's own (Settings: a PNG or JPG per
 game, [launcher] art_<id>) or the game's title from its own files (game.json "title_art": Pool TITLE.DAX block 2;
 Curse block 2 with block 3 drawn at 48,88, the original's title screen pixel for pixel in DOSBox: lab
 `data/c183/tt_5.png`); the start menu's title uses the same (ours' Curse title had no logo).
 **Step 5 done (main chat 183):** the version check: game.json "known_copies" ("<START.EXE MD5> <GAME.OVR MD5>": what it
 is; Pool GOG 1.3 as GameCopy's KNOWN, Curse's GOG copy) read by GameCopy (the report line) and the library: an unknown
-pair shows *Wrong version*, and opening it asks first ("Open anyway"). All five steps landed; open: the per-game
-settings (step 3's second half).
+pair shows *Wrong version*, and opening it asks first ("Open anyway"). All five steps landed, and step 3's
+second half in main chat 184: the launcher is done.
 
 1. The library scene with the list from content and the folder search (status, sort, filter, keys and mouse).
 2. Opening a game and the way back (restart); "Last played".

@@ -48,13 +48,13 @@ static func enabled() -> bool:
 	if OriginalBugs.lab_run():
 		return false
 	var cf := ConfigFile.new()
-	return cf.load(GameData.SETTINGS_PATH) == OK and bool(cf.get_value("qol", KEY, false))
+	return cf.load(GameData.SETTINGS_PATH) == OK and bool(GameData.setting(cf, KEY, false))
 
 
 static func save(value: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", KEY, value)
+	GameData.set_setting(cf, KEY, value)
 	cf.save(GameData.SETTINGS_PATH)
 	if not value:
 		stop()
@@ -83,9 +83,8 @@ static func begin(kind: String, letter: String, files: Dictionary, extra: Dictio
 			saved[name] = Marshalls.raw_to_base64(bytes)
 	var qol := {}
 	var cf := ConfigFile.new()
-	if cf.load(GameData.SETTINGS_PATH) == OK and cf.has_section("qol"):
-		for k in cf.get_section_keys("qol"):
-			qol[k] = cf.get_value("qol", k)
+	if cf.load(GameData.SETTINGS_PATH) == OK:
+		qol = GameData.settings_snapshot(cf)   # the open game's switches (main chat 184: kept per game)
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var commit := build_commit()
 	_file.store_line(JSON.stringify({"format": 1, "build": version if commit == "" else "%s (%s)" % [version, commit],

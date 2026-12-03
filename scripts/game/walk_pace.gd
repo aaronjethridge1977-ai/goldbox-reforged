@@ -12,13 +12,13 @@ static var _fast := -1      # -1: not read yet
 static func fast() -> bool:
 	if _fast < 0:
 		var cf := ConfigFile.new()
-		_fast = 1 if cf.load(GameData.SETTINGS_PATH) == OK and bool(cf.get_value("qol", KEY, false)) else 0
+		_fast = 1 if cf.load(GameData.SETTINGS_PATH) == OK and bool(GameData.setting(cf, KEY, false)) else 0
 	return _fast == 1
 
 
 static func save_fast(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", KEY, on)
+	GameData.set_setting(cf, KEY, on)
 	cf.save(GameData.SETTINGS_PATH)
 	_fast = 1 if on else 0

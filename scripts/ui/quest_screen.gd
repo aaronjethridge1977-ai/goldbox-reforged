@@ -44,13 +44,13 @@ static func on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(c.get_value("qol", KEY, true))
+	return bool(GameData.setting(c, KEY, true))
 
 
 static func save_on(value: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", KEY, value)
+	GameData.set_setting(c, KEY, value)
 	c.save(GameData.SETTINGS_PATH)
 
 
@@ -59,13 +59,13 @@ static func all_steps_on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return false
-	return bool(c.get_value("qol", STEPS_KEY, false))
+	return bool(GameData.setting(c, STEPS_KEY, false))
 
 
 static func save_all_steps(value: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", STEPS_KEY, value)
+	GameData.set_setting(c, STEPS_KEY, value)
 	c.save(GameData.SETTINGS_PATH)
 
 

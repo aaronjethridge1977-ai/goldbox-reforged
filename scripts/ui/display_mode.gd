@@ -18,13 +18,13 @@ static func load_on() -> bool:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return false
-	return bool(c.get_value("qol", SETTINGS_KEY, false))
+	return bool(GameData.setting(c, SETTINGS_KEY, false))
 
 
 static func save_on(on: bool) -> void:
 	var c := ConfigFile.new()
 	c.load(GameData.SETTINGS_PATH)
-	c.set_value("qol", SETTINGS_KEY, on)
+	GameData.set_setting(c, SETTINGS_KEY, on)
 	c.save(GameData.SETTINGS_PATH)
 
 
@@ -35,7 +35,7 @@ static func scale_mode() -> String:
 	var c := ConfigFile.new()
 	if c.load(GameData.SETTINGS_PATH) != OK:
 		return "fractional"
-	return str(c.get_value("qol", SCALE_KEY, "fractional"))
+	return str(GameData.setting(c, SCALE_KEY, "fractional"))
 
 
 ## Puts the window in the saved mode (at start-up, and after SETTINGS changes it).

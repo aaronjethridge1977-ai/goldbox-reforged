@@ -84,13 +84,13 @@ static func on() -> bool:
 	var cf := ConfigFile.new()
 	if cf.load(GameData.SETTINGS_PATH) != OK:
 		return true
-	return bool(cf.get_value("qol", SETTINGS_KEY, true))
+	return bool(GameData.setting(cf, SETTINGS_KEY, true))
 
 
 static func save_on(value: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load(GameData.SETTINGS_PATH)
-	cf.set_value("qol", SETTINGS_KEY, value)
+	GameData.set_setting(cf, SETTINGS_KEY, value)
 	cf.save(GameData.SETTINGS_PATH)
 	if not value and _node != null:
 		_node._stop()
