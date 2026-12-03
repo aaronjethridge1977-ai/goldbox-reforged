@@ -66,8 +66,8 @@
     },
     {
       "mechanic": "the ballista's volley between the waves (2-21 each)",
-      "checked": false,
-      "where": "Player 84/85 saw it in the original; ours' script, not compared draw for draw"
+      "checked": true,
+      "where": "the original's throne room in sealed differential checks 533 and 538 (every draw identical; both MATCH on 2026-12-03, Combat Chat 90): BALLISTA APPEAR AND FIRE, then each member's hit (538: LIRA 9, BRAM 6, PRINCESS FATIMA 5, CEDRIC dies, ELWEN 4; 533: ARN 5, DORN 4, ...)"
     },
     {
       "mechanic": "boars fight on after going down",

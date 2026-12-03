@@ -12,7 +12,7 @@
   "pass": {"win_rate": 0.5, "max_fell": 2},
   "relies_on": [
     {"mechanic": "a troll down to anything but fire or acid stands up at full HP after 3d6 rounds if its square is free", "checked": true, "where": "main chat 137's throne room in DOSBox"},
-    {"mechanic": "the ballista's volley between the waves (2-21 each)", "checked": false, "where": "Player 84/85 saw it in the original; ours' script, not compared draw for draw"},
+    {"mechanic": "the ballista's volley between the waves (2-21 each)", "checked": true, "where": "the original's throne room in sealed differential checks 533 and 538 (every draw identical; both MATCH on 2026-12-03, Combat Chat 90): BALLISTA APPEAR AND FIRE, then each member's hit (538: LIRA 9, BRAM 6, PRINCESS FATIMA 5, CEDRIC dies, ELWEN 4; 533: ARN 5, DORN 4, ...)"},
     {"mechanic": "boars fight on after going down", "checked": true, "where": "main chat 137's throne room in DOSBox (draws 26946, 40088)"},
     {"mechanic": "a risen boar outliving its 1d4+1 rounds FALLS DEAD", "checked": false, "where": "the original crashes there instead (docs/original-bugs.md 23)"},
     {"mechanic": "Stinking Cloud: its four cells (the aim, E, SE, S), a save vs paralysis for each figure in them at the cast, each round's end and each step in; failed: helpless (0x1F) 1d4+1 rounds, made: coughing; the cloud lasts the caster's level in rounds", "checked": true, "where": "code: Talonius v1.3 magic.pas (the cloud's handler) and fxengine.pas (the save), as ours' combat_spells.gd from GAME.OVR (Combat Chat 34's spell lab); seen: Player 86's p86a3 f01_r01/r02 (the four cells; ours in the radius untouched; a kobold in the cloud helpless 2+ rounds), Combat Chat 87"},
