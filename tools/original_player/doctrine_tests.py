@@ -148,6 +148,14 @@ def main():
                     bad2.append("%s %s %s" % (os.path.basename(os.path.dirname(fn)), os.path.basename(fn), m))
     fails += not check("with a troll up, every cloud on a troll (%d clouds)" % n, not bad, bad[:5])
     fails += not check("trolls ahead and none up: no cloud", not bad2, bad2[:5])
+    # 10. Player 97 (the Lead 05:22): the elf barracks' round 1 (p96b2 f01_r01, rebuilt from the TURNSTATE and
+    #     p96b1's records): a Fireball on 10 drow outranks a cloud on the one touching DURGIN
+    s = snap("p96b2", "f01_r01")
+    if s:
+        o = D.decide(s, "NESSA", {})
+        fails += not check("p96b2 r1: NESSA's Fireball on the drow", o.get("what") == "FIREBALL", o)
+    else:
+        skipped += 1
     print("%d failed, %d skipped (snapshot missing)" % (fails, skipped))
     return 1 if fails else 0
 
