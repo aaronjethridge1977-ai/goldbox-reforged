@@ -50,7 +50,7 @@ var _creator: CharacterCreator
 var _modifier: CharacterModify
 
 var _sel := 0
-var _mode := "menu"   # menu, confirm_train, congrats, confirm_drop, confirm_drop2, quit, save, learn, add
+var _mode := "menu"   # menu, confirm_train, congrats, confirm_drop, confirm_drop2, quit, save, learn, add, overwrite, newname
 ## The lit word: the highlight every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B, EclVM.menu_hl; main chat
 ## 122, Combat Chat 55): what a menu here leaves lit, the next menu anywhere lights, and the other way round.
 var _pick: int:
@@ -69,6 +69,12 @@ var _list: Array[int] = []
 var _files: Array = []
 var _add_evil := false
 var _add_paladin := ""
+## A game whose characters wait in their own files (Curse: game.json "char_file"; main chat 184): the member being
+## written (REMOVE, a new character), its file name, what follows ("remove", "create"), the name being typed.
+var _file_member: PartyMember
+var _file_stem := ""
+var _file_then := ""
+var _typed := ""
 var _scr: GameScreen
 var _note := Label.new()               # what happened, for the bot's log
 var _row24 := ""                       # P57: training's refusal, on row 24 for a moment
@@ -230,6 +236,13 @@ func _refresh() -> void:
 					var q := "DROP %s FOREVER?" % _who().name
 					_scr.text(0, 24, q, PROMPT)
 					_scr.menu_line(24, YES_NO, q.length() + 1, EclVM.menu_lit(YES_NO.size()))
+				"overwrite":
+					var q := String(_file_cfg().get("overwrite", "OVERWRITE %s?")) % _file_stem
+					_scr.text(0, 24, q, PROMPT)
+					_scr.menu_line(24, YES_NO, q.length() + 1, EclVM.menu_lit(YES_NO.size()))
+				"newname":
+					_scr.text(0, 24, String(_file_cfg().get("new_name", "NEW FILE NAME:")), GameScreen.GREEN)
+					_scr.text(int(_file_cfg().get("name_column", 16)), 24, _typed, GameScreen.WHITE)
 				"confirm_drop2":
 					_scr.text(0, 24, "ARE YOU SURE?", PROMPT)
 					_scr.menu_line(24, YES_NO, 14, EclVM.menu_lit(YES_NO.size()))
@@ -324,7 +337,47 @@ func _modify() -> void:
 
 
 func _on_created(m: PartyMember) -> void:
+	if OriginalSave.char_file_ext() != "":
+		_to_file(m, "create")      # Curse: a new character goes to its own file (SaveChar), not the party
+		return
 	roster.append(m)
+	_show_menu()
+
+
+# --- A character's own file (Curse's <NAME>.GUY; main chat 184) -----------------------------------
+
+## Writes `m` to its own file (Talonius' Curse saveload.pas SaveChar, read only; DOSBox, lab data/c184/guy): the name
+## made a file name (PoolImport.file_stem); an existing file asks "OVERWRITE <NAME>? " (yellow) YES NO, NO lit, and NO
+## asks "NEW FILE NAME: " (green, up to 8 letters, white from column 16) and asks again while that one exists too.
+func _to_file(m: PartyMember, then: String) -> void:
+	_file_member = m
+	_file_stem = PoolImport.file_stem(m.name)
+	_file_then = then
+	_file_next()
+
+
+func _file_cfg() -> Dictionary:
+	return GameData.game().get("char_file", {})
+
+
+func _file_next() -> void:
+	if GameData.exists(game_path.path_join(_file_stem + "." + OriginalSave.char_file_ext())):
+		_pick = 1
+		_mode = "overwrite"
+		_refresh()
+		return
+	_file_write()
+
+
+func _file_write() -> void:
+	OriginalSave.write_char_file(game_path, _file_stem, _file_member)
+	_note.text = "%s -> %s.%s" % [_file_member.name, _file_stem, OriginalSave.char_file_ext()]
+	if _file_then == "remove":
+		var i := party.find(_file_member)
+		if i >= 0:
+			party.remove_at(i)
+			_sel = clampi(i - 1, 0, maxi(party.size() - 1, 0))
+	_file_member = null
 	_show_menu()
 
 
@@ -497,6 +550,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						_pick = 1
 						_refresh()
 					"confirm_drop2":
+						OriginalSave.delete_char_files(game_path, party[_sel])     # Curse: its own files too (main chat 184)
 						party.remove_at(_sel)
 						# Chat 88 (DOSBox): the member before the dropped one is lit (the first if it was the first).
 						_sel = clampi(_sel - 1, 0, maxi(party.size() - 1, 0))
@@ -504,6 +558,33 @@ func _unhandled_input(event: InputEvent) -> void:
 					"quit": get_tree().quit()
 			elif no:
 				_show_menu()
+		"overwrite":
+			# YesNoMenu: Y or N only.
+			if key == KEY_Y:
+				_file_write()
+			elif key == KEY_N:
+				_typed = ""
+				_mode = "newname"
+				_refresh()
+		"newname":
+			# ReadString: Enter or Esc ends; an empty name asks again; Backspace; any key from space to z added.
+			if enter or esc:
+				if _typed != "":
+					_file_stem = _typed
+					_file_next()
+				else:
+					_refresh()
+			elif key == KEY_BACKSPACE:
+				_typed = _typed.left(_typed.length() - 1)
+				_refresh()
+			elif _typed.length() < int(_file_cfg().get("name_length", 8)):
+				var u := (event as InputEventKey).unicode
+				if u == 0:
+					var ks := OS.get_keycode_string(key)
+					u = ks.unicode_at(0) if ks.length() == 1 else (0x20 if key == KEY_SPACE else 0)
+				if u >= 0x20 and u <= 0x7A:
+					_typed += char(u).to_upper()
+					_refresh()
 		"load":
 			if esc:
 				_show_menu()
@@ -677,7 +758,7 @@ func _add_source(word: String) -> void:
 
 ## The save folder's files of the source's kinds (LoadCharlist's scan): each kind's files sorted by name (DOSBox's
 ## order), the right size, not an NPC's (the npc byte over 0x7F), not named as a member. The first source (the game's
-## own) also lists ours' removed members still waiting (ours keeps them in the roster, not as .GUY files, yet).
+## own) also lists ours' removed members still waiting, in a game without character files (Curse writes .GUY files).
 func _scan_source(src: Dictionary) -> Array:
 	var out: Array = []
 	var members := {}
@@ -708,7 +789,7 @@ func _scan_source(src: Dictionary) -> Array:
 				shown = name.rpad(15) + String(sc.note) + f[6]
 			out.append({"name": name, "shown": shown, "path": path, "import": String(src.get("import", ""))})
 	var first: Array = _add_cfg().get("sources", [])
-	if not first.is_empty() and src == first[0]:
+	if not first.is_empty() and src == first[0] and OriginalSave.char_file_ext() == "":
 		for m in roster:
 			if not members.has((m as PartyMember).name.left(15)):
 				out.append({"name": m.name, "shown": m.name, "path": "", "import": "", "member": m})
@@ -722,7 +803,12 @@ func _add_member(e: Dictionary) -> PartyMember:
 		"pool":
 			return PoolImport.member(e.path, party.size(), game_path)
 		"":
-			return PartyMember.load_files(e.path, e.path)
+			# The original works the record out again as it loads (LoadChar; main chat 184, check 687: a .GUY's member
+			# kept its saved THAC0, AC and damage bytes without its readied items' share).
+			var m := PartyMember.load_files(e.path, e.path)
+			if m != null and types != null:
+				m.recalculate(types)
+			return m
 	return null      # Hillsfar's import: not built (docs/known-differences.md)
 
 
@@ -829,7 +915,14 @@ func _function(item: String) -> void:
 				_refresh()
 		"REMOVE CHARACTER FROM PARTY":
 			# The original removes the last one too (main chat 103, DOSBox at 3:11: REMOVE x6 empties the party).
-			if not party.is_empty():
+			if not party.is_empty() and OriginalSave.char_file_ext() != "":
+				# Curse (main chat 184; Talonius' Curse chargen.pas, read only): a player character is written to its own
+				# file and leaves; an NPC is offered DROP instead.
+				if party[_sel].npc < 0x80:
+					_to_file(party[_sel], "remove")
+				else:
+					_function("DROP CHARACTER")
+			elif not party.is_empty():
 				roster.append(party[_sel])
 				party.remove_at(_sel)
 				# Chat 88 (DOSBox): as after DROP, the member before the removed one is lit.

@@ -95,10 +95,36 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
 		if not _write_character(game_path.path_join(stem), party[k]):
 			return false
+		# Curse (main chat 184; Talonius' Curse saveload.pas SaveGame, read only): each member saved deletes its working
+		# files, the <NAME>.GUY / .SWG / .FX a REMOVE wrote (game.json "char_file").
+		delete_char_files(game_path, party[k])
 	return _put(game_path.path_join("SAVGAM%s.DAT" % letter), s)
 
 
-static func _write_character(stem: String, m: PartyMember) -> bool:
+## A character's own files (game.json "char_file": Curse's <NAME>.GUY with .SWG items and .FX effects; main chat 184):
+## the file stem for `m` (PoolImport.file_stem: the name without spaces, dots and the like, 8 letters), "" for a game
+## without them (Pool keeps a removed character in ours' roster).
+static func char_file_ext() -> String:
+	return String(GameData.game().get("char_file", {}).get("ext", ""))
+
+
+## Writes `m` as <stem>.<char_file ext> with its items and effects beside it (SaveChar): the record as a saved game's.
+static func write_char_file(game_path: String, stem: String, m: PartyMember) -> bool:
+	return _write_character(game_path.path_join(stem), m, char_file_ext())
+
+
+## Deletes `m`'s working files (DeleteCharacterFiles: <NAME>.GUY, .SWG, .FX), as the original does when the member is
+## saved with a game, loaded with one, or dropped.
+static func delete_char_files(game_path: String, m: PartyMember) -> void:
+	var ext := char_file_ext()
+	if ext == "" or game_path == "":
+		return
+	var stem := game_path.path_join(PoolImport.file_stem(m.name))
+	for e in [ext, RecordMap.items_extension(), RecordMap.effects_extension()]:
+		_put_or_remove(stem + "." + e, PackedByteArray())
+
+
+static func _write_character(stem: String, m: PartyMember, ext: String = "SAV") -> bool:
 	var d := m.to_record()
 	if d.size() < 285:
 		return false
@@ -130,7 +156,7 @@ static func _write_character(stem: String, m: PartyMember) -> bool:
 	# (RecordMap.from_engine), the items and effects under the game's extensions (.SWG, .FX: the same records).
 	if RecordMap.active():
 		d = RecordMap.from_engine(d, m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()))
-	return _put(stem + ".SAV", d) and _put_or_remove(stem + "." + RecordMap.items_extension(), itm) \
+	return _put(stem + "." + ext, d) and _put_or_remove(stem + "." + RecordMap.items_extension(), itm) \
 		and _put_or_remove(stem + "." + RecordMap.effects_extension(), spc)
 
 

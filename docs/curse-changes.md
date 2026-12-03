@@ -65,7 +65,15 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    save with the dwarf's and halfling's Constitution change added with ORIGINAL'S BUGS on (C4); the files beside an
    import found by the character's name (`file_stem`: <NAME>.SWG, .FX, .SPC), so a saved game's member gets no racial
    effects without a <NAME>.SPC. On Player 89's import (bugs on) ours' six records equal the original's but for two
-   heap pointers (+0xF2, +0x189) it never reads back. Open: REMOVE writing <NAME>.GUY (ours keeps a roster); the
+   heap pointers (+0xF2, +0x189) it never reads back. **Main chat 184, done: REMOVE writes <NAME>.GUY**
+   (`content/curse/game.json` "char_file"; `OriginalSave.write_char_file`, `PartyMenu._to_file`): a player character's
+   record with .SWG and .FX under the name made a file name; an existing file asks "OVERWRITE <NAME>? " (yellow) YES
+   NO, NO lit, NO asks "NEW FILE NAME: " (green; 8 letters, white from column 16; Enter or Esc ends, empty asks again)
+   and asks again while that one exists; an NPC gets DROP instead; ADD, CURSE lists only the .GUY files (no roster); a
+   new character goes to its file too; a game's save, its load and DROP delete each member's <NAME> files; a .GUY's
+   member worked out again as it joins. **Seen** (lab `data/c184/guy`, `ck10`): the prompts' row 24 equal DOSBox's cell
+   for cell; check 687 MATCH (ours' MAT2.GUY and the saved records equal the original's but heap pointers). Open: the
+   creator's "SAVE <NAME>?" question, DROP's three lines (docs/known-differences.md); the
    Hillsfar import; memorized slots past 21, spell slots 4-5.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): memorised slots 84 (Pool 21),
    spell slots to fifth level with paladin, ranger and the slot items; caster level (druid list, ranger, the old

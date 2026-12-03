@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 184: 687 (Curse 2:1, REMOVE writes <NAME>.GUY)
+
+- **687 (Curse 2:1, game state (files); new area):** check 685's four-member start (no Pool files), the original's dice
+  11111111, into Tilverton's hall as 685; REMOVE MATHEW (MATHEW.GUY, .SWG, .FX written), ADD, CURSE (MATHEW, ZAMMU... :
+  ours' game copy has no other .GUY), ADD MATHEW, EXIT, REMOVE again: OVERWRITE MATHEW? NO, NEW FILE NAME: MAT2 (MAT2.GUY),
+  ADD, CURSE, the first MATHEW (MAT2's), EXIT, BEGIN, the hall's text, ENCAMP SAVE F: the save deletes MATHEW.GUY / .SWG
+  / .FX (the member's own name), MAT2's stay. The `files` list holds MAT2's three: **diffcheck.sh now lists a game's
+  own character files beside CHRDATF*** (any .GUY, .SWG or .FX not named CHRDAT, left or wrongly kept). **MATCH** after
+  one fix found by the check (new area, game state): a member added from a .GUY kept its saved THAC0, AC and damage
+  bytes without its readied items' share (the original works the record out again as it loads). Original side: lab
+  `data/c184/ck10/orig.sh` (`clean.py` first), `mkchk687.py`; `try.sh` now compares the files list and keeps ours' files
+  (`ours_files/`).
+
 ## Chat 183: 685 (Curse 2:1, the training hall's ADD, POOL: the Pool import from the party menu), 686 (the bar to the inn's beds)
 
 - **685 (Curse 2:1, game state; new area):** the lab's Tilverton save with four members (MATHEW, MARK, TRAVIS, LEDERA;

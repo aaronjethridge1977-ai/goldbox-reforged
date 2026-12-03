@@ -2160,6 +2160,10 @@ func load_original_save(letter: String) -> bool:
 			loaded.append(m)
 	if loaded.is_empty():
 		return false
+	# Curse (main chat 184; Talonius' Curse LoadGame, read only): the loaded members' working files (<NAME>.GUY, .SWG,
+	# .FX) are deleted.
+	for m in loaded:
+		OriginalSave.delete_char_files(_game_path, m)
 	# A game saved before the adventure started (an empty script image, as the original writes
 	# it from the starting party menu) goes back to that menu with its party.
 	var started := false
