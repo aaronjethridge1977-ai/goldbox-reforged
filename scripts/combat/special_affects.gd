@@ -145,6 +145,16 @@ static func add(m: PartyMember, types: Array) -> void:
 ## The effects in a .SPC file or MONnSPC block: 9-byte records of type, minutes left
 ## (u16, 0 = for good), power, then the game's own list pointers. A saved character keeps
 ## spells still running this way (the shipped party carries a Bless with 2 minutes left).
+## A game's effect id whose handler differs from Pool's (game.json effects_own) is held as OWN + id (Combat Chat 91);
+## the save writes it back as the id (original_save.gd: effect & 255). Curse's that the engine runs:
+const OWN := 0x100
+const CURSE_ENGULF := OWN + 57          # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
+const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
+const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
+										# where the spell allows a save, else half
+const CURSE_ABSORB_ELECTRIC := OWN + 84  # (EffAbsorbElectricity, condition 6) electricity: no damage, +8 HP (a d8
+										# drawn and dropped)
+
 static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	# Each record of the file is an effect, two of a type too (main chat 82, check 217: ARN's two blindness
 	# records, the camp's CURE BLINDNESS lifts the first); only the copy of an effect already on the member
@@ -152,10 +162,13 @@ static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	var held := {}
 	for a in m.affects:
 		held[int(a.effect)] = int(held.get(int(a.effect), 0)) + 1
+	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
 	for o in range(0, data.size() - 8, 9):
 		var type := data[o]
 		if type == 0:
 			continue
+		if float(type) in own:      # JSON numbers are floats
+			type = OWN + type       # a game's own meaning of the id (game.json effects_own; Combat Chat 91)
 		if int(held.get(type, 0)) > 0:
 			held[type] = int(held[type]) - 1
 			continue
@@ -320,6 +333,8 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		dmg = int(roll.call(3, 8))
 	if target.has_affect(0x75) and wtype == TYPE_HOLY_WATER and roll.is_valid():
 		dmg = int(roll.call(1, 6)) + 1
+	if target.has_affect(CURSE_HALF_DAMAGE):
+		dmg >>= 1       # Curse's 81 in the defender's condition 5 (cbtacts.pas CalcWeaponDamage, read only)
 	return dmg
 
 

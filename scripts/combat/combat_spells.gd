@@ -623,6 +623,32 @@ func preview_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 	return out
 
 
+## Curse's Wand of Defoliation, spell 98 (Talonius' Curse magic.pas SpellConeBlast and CollectConeTargets with one
+## ray of reach 3, read only; Combat Chat 91): the line from the user through the aim, 3 cells, cut short by a wall;
+## each figure on it but the user, once, ours too: 6d6 drawn, then a plant (character type 18: a shambling mound, a bit
+## of Moander) takes it with no save; any other counts as saved and the spell's save result (1) leaves it nothing.
+func _defoliate(i: int, id: int) -> void:
+	var from: Vector2i = c.combatants[i].cell
+	if _cast_cell == from:
+		return
+	var w: Dictionary = c._walker(from, from + (_cast_cell - from) * 50)
+	var hit := []
+	for k in 3:
+		if not c._walk_step(w):
+			break
+		var p: Vector2i = w.cur
+		if not c.field.in_bounds(p.x, p.y) or not c.field.walkable(p.x, p.y):
+			break
+		var j := c.occupant(p)
+		if j >= 0 and j != i and not j in hit:
+			hit.append(j)
+	for j in hit:
+		var t: PartyMember = c.combatants[j].who
+		var dmg := c.roll(6, 6, "defoliation")
+		if t.raw.size() > 0x9F and t.raw[0x9F] == 18:
+			_damage(i, id, j, dmg, 6)
+
+
 ## Cells an area spell aimed at `cell` covers (its targets; the preview's through preview_cells).
 func area_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
@@ -950,6 +976,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			bolt_path = []
 			_bolt_square(i, id, _cast_cell, dmg, lvl)
 			c._bolt(me.cell, _cast_cell, 3, 20, func(p: Vector2i) -> bool: return _bolt_square(i, id, p, 20, lvl))
+		98:         # Curse's Wand of Defoliation (Combat Chat 91)
+			_defoliate(i, id)
 		65:         # Wand of Magic Missiles: 2d4+2
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
@@ -1149,6 +1177,17 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 		return
 	var kind := kind_of(id)
 	dmg = SpecialAffects.element_damage(t, kind, dmg)
+	# Curse's 82 and 84, last in condition 6 (Talonius' Curse fxengine.pas InflictNonWeaponDamage, effhndlr.pas, read
+	# only; Combat Chat 91): 82's save is drawn for any fire or cold, the damage already 0 (immune to fire) too.
+	if t.has_affect(SpecialAffects.CURSE_FIRE_COLD) and (kind & (SpecialAffects.FIRE | SpecialAffects.COLD)) != 0:
+		if c._save(t, 4, 0) and table.field(id, 8) != 0:
+			dmg = 0
+		else:
+			dmg >>= 1
+	if t.has_affect(SpecialAffects.CURSE_ABSORB_ELECTRIC) and (kind & SpecialAffects.ELECTRIC) != 0:
+		c.roll(1, 8, "%s absorbs (dropped)" % t.name)
+		t.hp += 8
+		dmg = 0
 	dmg = resisted(t, kind, dmg, dice)
 	dmg = SpecialAffects.efreeti_fire(t, kind, dmg, dice)
 	if (id == 15 or id == 65) and t.has_affect(0x5B):

@@ -341,8 +341,8 @@ func start_round() -> void:
 		c.struck = false           # record +0x108 byte 8 (0x12829), set by the attack (0x13C01)
 		if magic:
 			magic.adjust_round(c)
-		if _stirge_on(i):
-			c.moves = 0          # effect 0x3A's handler in the movement routine (see _stirge_on)
+		if _stirge_on(i) or _engulfed(i):
+			c.moves = 0          # effect 0x3A's handler in the movement routine (see _stirge_on, _engulfed)
 		# A held figure still draws its initiative (GAME.OVR 0x1289F tests only record +0x10d,
 		# the figure in the fight; lab, Combat Chat 2: Brother Sean paralysed by Yarash's wand
 		# in 7:23) and is picked in the turn order (next_turn passes it by).
@@ -1885,6 +1885,9 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false) -> void:
 		# A giant mantis grips anyone with STR under 19 ("IS HELD FAST", GAME.OVR 0x10590).
 		combatants[i]["gripping"] = j
 		message.emit("%s IS HELD FAST" % tm.name)
+	if not slot2 and am.has_affect(SpecialAffects.CURSE_ENGULF) and int(combatants[i].get("hits", 0)) == 2 \
+			and not t.down and not _engulfed(j) and not _stirge_on(j):
+		_engulf(i, j)
 	if _hit_has(am, allowed, 0x4C) and int(combatants[i].get("latched", -1)) < 0 and not t.down:
 		combatants[i]["latched"] = j        # a stirge latches on (0x4C)
 		combatants[i]["drink"] = 207 >> 4
@@ -2779,6 +2782,7 @@ func ai_act() -> bool:
 		var smart := SmartQuick.smart(self, active)
 		if c.team == 0 and (party_judge.is_valid() or quick_bandages or smart) and bandage():
 			return false
+		_engulf_strip(active)
 		var morale := _morale_check(active)
 		if c.team == 0 and party_judge.is_valid() and party_judge.call(self, active) == "flee":
 			morale = "flee"
@@ -3282,6 +3286,37 @@ func _stirge_on(j: int) -> bool:
 		if int(c.get("latched", -1)) == j and not c.down:
 			return true
 	return false
+
+
+## Curse's engulf (Talonius' Curse cbtacts.pas AttackEngulf, read only; Combat Chat 91): when both blows of the first
+## attack hit (a shambling mound's, a bit of Moander's: effect 57) and the target is up, neither immobile (58) nor
+## already engulfed (13), "<NAME> ENGULFS <TARGET>": the target is immobile (58: its movement 0 at once and at each
+## round's start, the stirge's 0x3A here) with 13 at 2d4, and the attacker holds it (139). The holds never last
+## (docs/original-bugs.md C8, seen in DOSBox, Combat Chat 89): every computer-run turn's morale check strips the actor's
+## 13, 58 and 139, and 139's removal frees the victim, so the hold goes at the mound's next turn (and at a QUICK victim's
+## own), before its 2d8 blows, and 13 never runs out (no SUFFOCATES).
+func _engulf(i: int, j: int) -> void:
+	message.emit("%s ENGULFS %s" % [(combatants[i].who as PartyMember).name, (combatants[j].who as PartyMember).name])
+	roll(2, 4, "engulfed count")     # 13's strength (FxEngine.RollDice(2, 4)), drawn
+	combatants[i]["engulfing"] = j
+	combatants[j].moves = 0
+
+
+## Is figure j held by an engulfer still in the fight?
+func _engulfed(j: int) -> bool:
+	for c in combatants:
+		if int(c.get("engulfing", -1)) == j and not c.down:
+			return true
+	return false
+
+
+## A computer-run turn's morale check strips its actor's holds (C8): an engulfer lets go; an engulfed figure is freed.
+func _engulf_strip(i: int) -> void:
+	if combatants[i].has("engulfing"):
+		combatants[i].engulfing = -1
+	for c in combatants:
+		if int(c.get("engulfing", -1)) == i:
+			c.engulfing = -1
 
 
 ## A stirge's drinking (effect 0x4B, set by its hit's 0x4C; GAME.OVR 0x103CB): the effect's handler at the start of

@@ -210,7 +210,17 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 		var itm := DaxFile.open(itm_path)
 		if itm and itm.blocks.has(id):
 			item_data = itm.blocks[id]
-	var m := from_bytes(cha.blocks[id], item_data)
+	var block: PackedByteArray = cha.blocks[id]
+	var game_raw := PackedByteArray()
+	if RecordMap.active() and block.size() >= RecordMap.game_size():
+		# Another game's monster record (Curse's MON<n>CHA blocks are its 422-byte records) moved into the engine's,
+		# as a saved member's is (Combat Chat 91: ours read Curse's monsters at Pool's offsets: MOGION 8 HP, a
+		# SHAMBLING MOUND 4, a BIT O' MOANDER 8, where MON3CHA 24-26 hold 60, 65 and 140 at Curse's 0x78/0x1A4).
+		game_raw = block.slice(0, RecordMap.game_size())
+		block = RecordMap.to_engine(block)
+	var m := from_bytes(block, item_data)
+	if m and not game_raw.is_empty():
+		m.set_meta(GAME_RECORD_META, game_raw)
 	if m:
 		# As GAME.OVR loads a monster record (0x1EF8B, side chat 2): 0xC0 from the race (1,
 		# 3, 5: 1; 2, 4, 6, 7: 2), then five icon colours, each (d6 + 8) * 16 + the same d6,
