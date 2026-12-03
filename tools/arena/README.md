@@ -188,7 +188,9 @@ IS DUPLICATED"), never Sleep, Stinking Cloud or Fireball though their record hol
 ORIGINAL'S BUGS on (the arena's setting) an image never takes a blow (docs/original-bugs.md 14): 538's round 6, BRAM and
 ARN hit a duplicated envoy for 14 each, the image die still drawn, the same draws as the original. The drills'
 `relies_on` updated: the envoys' spells and Mirror Image are checked; the ballista's volley, the boar that outlives its
-fight-on rounds and the doctrine's keys are what stays unchecked in the throne room.
+fight-on rounds and the doctrine's keys are what stays unchecked in the throne room. **Combat Chat 90: the volley is
+checked too**: checks 533 and 538 hold it ("BALLISTA APPEAR AND FIRE.", then each member's hit: 538 LIRA 9, BRAM 6,
+PRINCESS FATIMA 5, CEDRIC dies, ELWEN 4) and both MATCH the original draw for draw (2026-12-03's fast diffcheck).
 
 ## Next (the plan, 2-3 runs; Combat Chat 85's opening)
 
