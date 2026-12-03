@@ -1,0 +1,21 @@
+# Player 97, from p96k1_k_lair_door (7,11, everyone full, every slot memorized): GARRET's banded mail back on (the Lead
+# 05:23: before the drow chain decays in the sun); the door spells in camp (Resist Fire on GARRET for the efreeti,
+# Bless, Prayer, Haste last); into Crimdrac's lair (7,12): "DO YOU SURRENDER?" YES walks the party up into the Wizard's
+# Tower (NEW_ECL 51); Dracandros' approach: WAIT; the roof's vertical menu (ATTACK WIZARD) is answered by hand.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+answer DO YOU SURRENDER|YES
+answer PLAY YOUR PART|WAIT
+ready GARRET -DROW CHAIN MAIL, +BANDED MAIL
+checkpoint a_lair_door_banded
+campcast TOMAS RESIST FIRE|GARRET
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 7,12 avoid 6,7,8,10,11,13,14,15

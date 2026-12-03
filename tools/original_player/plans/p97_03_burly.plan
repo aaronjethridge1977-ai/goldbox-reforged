@@ -1,0 +1,20 @@
+# Player 97, attached on the roof (3,1; everyone full, every slot memorized): checkpoint; the roof's stairs (3,1 facing
+# N, ECL5.51 890C: DOWN) to level 4 (8,0); checkpoint; door spells (Bless, Prayer, Haste); E onto 9,0 facing E: the
+# stairs UP to the roof, guarded by Burly (89C4: the dark elf lord, 11,844, Symbol of Pain); after him, the roof.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+checkpoint c_roof_full
+walk 3,2
+walk 3,1
+checkpoint c_l4_burly_door
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 9,0
+checkpoint c_burly_won
