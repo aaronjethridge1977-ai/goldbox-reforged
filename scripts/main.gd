@@ -435,6 +435,7 @@ func _open_starting_party_menu() -> void:
 	_party_menu.spells = SpellTable.shared(_game_path)
 	_party_menu.types = _types
 	_party_menu.game_path = _game_path
+	_party_menu.game_won = false
 	_party_menu.open(_party, 0)
 
 
@@ -3517,6 +3518,9 @@ func _run_program() -> void:
 			# The hall opens on the selected member and leaves its own pick selected (Combat Chat 19, c18c7:
 			# the original's training opened on BRAM, lit after the treasure, and DORN, trained last, paid at the inn).
 			_party_menu._sel = clampi(_vm.selected, 0, maxi(_party.size() - 1, 0))
+			# Curse (main chat 184): the game won (game.json "party_menu" "won_cell", 0x4CFD) refuses BEGIN.
+			var won_cell := String(GameData.game().get("party_menu", {}).get("won_cell", ""))
+			_party_menu.game_won = won_cell != "" and _vm.read_var(won_cell.hex_to_int()) != 0
 			_party_menu.open(_party, _vm.read_byte(EclVM.TRAINING_MASK))
 			_dev_reseed([_party_menu._rng])
 		9:

@@ -42,6 +42,9 @@ const LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 var party: Array[PartyMember] = []
 var roster: Array[PartyMember] = []   # characters removed from the party
 var hall_mask := 0                     # 0x6DA8: the classes this hall trains (0 = no training)
+## The game is won (Curse: game.json "party_menu" "won_cell", set by the game as it opens the menu; main chat 184):
+## BEGIN ADVENTURING does nothing.
+var game_won := false
 var tables: ClassTables
 var spells: SpellTable
 var types: ItemTypes
@@ -124,9 +127,34 @@ func _items() -> Array:
 	var out := ["CREATE NEW CHARACTER", "DROP CHARACTER", "MODIFY CHARACTER"]
 	if hall_mask > 0:
 		out.append("TRAIN CHARACTER")
+		if _can_change_class(_who()):
+			out.append(String(_menu_cfg().get("change_class", "")))
 	out.append_array(["VIEW CHARACTER", "ADD CHARACTER TO PARTY", "REMOVE CHARACTER FROM PARTY",
 		"SAVE CURRENT GAME", "BEGIN ADVENTURING", "EXIT TO DOS"])
 	return out
+
+
+## A game's own party menu (content/<game>/game.json "party_menu"; Curse, main chat 184).
+func _menu_cfg() -> Dictionary:
+	return GameData.game().get("party_menu", {})
+
+
+## Curse's HUMAN CHANGE CLASSES (Talonius' Curse chargen.pas MainMenu, read only; DOSBox, lab data/c184/guy: shown with
+## MATHEW or MARK lit in Tilverton's hall, gone with LEDERA): in a hall, the lit member a human (the game record's race
+## byte) with no level in an earlier class (its old class levels all 0). The change itself: not built yet.
+func _can_change_class(m: PartyMember) -> bool:
+	var cc := _menu_cfg()
+	if m == null or String(cc.get("change_class", "")) == "":
+		return false
+	var raw: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var race_at := String(cc.get("race_at", "0")).hex_to_int()
+	var old_at := String(cc.get("old_levels_at", "0")).hex_to_int()
+	if raw.size() <= old_at + 7 or raw[race_at] != int(cc.get("human", 7)):
+		return false
+	for i in 8:
+		if raw[old_at + i] != 0:
+			return false
+	return true
 
 
 # --- Drawing ------------------------------------------------------------------------------
@@ -938,7 +966,7 @@ func _function(item: String) -> void:
 				_mode = "save"
 				_refresh()
 		"BEGIN ADVENTURING":
-			if not party.is_empty():
+			if not party.is_empty() and not game_won:
 				visible = false
 				closed.emit()
 		"EXIT TO DOS":

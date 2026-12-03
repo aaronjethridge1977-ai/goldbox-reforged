@@ -731,7 +731,10 @@ Not yet checked in DOSBox unless it says so.
   one class a visit (the one whose next level costs most); a ranger over 8 picks a spell each training; a dual-class
   gains no HP until the new class passes the old level; no fee after the game is won. Ours: the caps and rules per
   game.
-- *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; QUIT asks "Game not saved.
+- *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; **main chat 184, done:**
+  HUMAN CHANGE CLASSES shown after TRAIN in a hall while the lit member is a human with no earlier class (game.json
+  "party_menu"; seen at Tilverton's hall: with MATHEW or MARK lit, gone with LEDERA; ours' rows 12-24 equal DOSBox's;
+  the change itself not built: H does nothing), BEGIN does nothing while 0x4CFD (the game won) is set (not yet seen); QUIT asks "Game not saved.
   Quit anyway?"; J with a command-line word toggles free training. *Add character*: "Add from where?" Curse / Pool /
   Hillsfar; a paladin won't join evil ("paladins do not join with evil scum"), a fourth ranger is refused ("too many
   rangers in party"), an evil one won't join a paladin ("will tolerate no evil!"). Ours: the import menu and the three
