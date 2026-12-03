@@ -30,6 +30,11 @@
 		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
 		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
 	},
+	"temple": {
+		"_about": "The temple's cure list (main chat 184; Talonius' Curse temple.pas HealMenu and CureWounds, read only; DOSBox at Tilverton's Temple of Gond, lab data/c184/tmp1): Pool's nine with HEAL (5,000) sixth, and no EXIT line (the list routine's EXIT is gone; HEAL EXIT on the bottom line leaves). HEAL asks no CAST CURE ANYWAY; its d4 and its slip: original-bugs C3.",
+		"cures": [["CURE BLINDNESS", 1000], ["CURE DISEASE", 1000], ["CURE LIGHT WOUNDS", 100], ["CURE SERIOUS WOUNDS", 350], ["CURE CRITICAL WOUNDS", 600], ["HEAL", 5000], ["NEUTRALIZE POISON", 1000], ["RAISE DEAD", 5500], ["REMOVE CURSE", 3500], ["STONE TO FLESH", 2000]],
+		"exit_row": false
+	},
 	"party_menu": {
 		"_about": "The party menu's own items (main chat 184; Talonius' Curse chargen.pas MainMenu, read only; DOSBox, lab data/c184/guy): change_class shown after TRAIN CHARACTER in a hall while the lit member is a human (the record's race byte at race_at is human) with no earlier class (the 8 old class levels from old_levels_at all 0); BEGIN ADVENTURING does nothing while the won_cell variable is not 0.",
 		"change_class": "HUMAN CHANGE CLASSES", "race_at": "0x74", "human": 7, "old_levels_at": "0x111", "won_cell": "0x4CFD"

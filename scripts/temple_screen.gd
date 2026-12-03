@@ -50,10 +50,18 @@ const YES_NO := ["YES", "NO"]
 ## Shift+F1 (0x54) is TAKE and Shift+F3 (0x56) VIEW, as the shop's.
 const SCAN_LETTERS := {KEY_DELETE: KEY_S, KEY_F7: KEY_A, KEY_MASK_SHIFT | KEY_F1: KEY_T, KEY_MASK_SHIFT | KEY_F3: KEY_V}
 const BLIND := 0x21     # Cause Blindness's effect (GAME.OVR 0x47D9 tests it, 0x4834 removes it)
+## Curse's HEAL also lifts Feeblemind's effect (Talonius' Curse temple.pas CureWounds, read only).
+const FEEBLEMIND := 68
+
+## The game's cure list (content/<game>/game.json "temple"; main chat 184): Curse's ten with HEAL sixth and no EXIT line
+## (Talonius' Curse temple.pas HealMenu, read only; DOSBox at Tilverton's Temple of Gond, lab data/c184/tmp1); Pool's
+## CURES with its EXIT line when the game gives none.
+var cures: Array = CURES
+var _exit_row := true
 
 var _party: Array[PartyMember] = []
 var _who := 0
-var _cure := 0               # the chosen line of the list (CURES.size() is EXIT)
+var _cure := 0               # the chosen line of the list (cures.size() is EXIT, where there is one)
 var _mode := "menu"          # menu, list, anyway, pay, coins, amount, ask_leave, appraise, value
 var _app_text := ""          # APPRAISE's text box (the shop's: ShopScreen), "" when none
 var _jewel := false          # APPRAISE: the piece just valued is jewellery
@@ -84,10 +92,15 @@ func _init() -> void:
 
 
 func cure_index(name: String) -> int:
-	for i in CURES.size():
-		if CURES[i][0] == name:
+	for i in cures.size():
+		if cures[i][0] == name:
 			return i
 	return -1
+
+
+## The list's lines: the cures, then EXIT where the game has it (Pool).
+func _rows() -> int:
+	return cures.size() + (1 if _exit_row else 0)
 
 
 ## The member selected when the temple closes: it stays selected, as the shop's last buyer (Combat Chat 23).
@@ -101,6 +114,9 @@ func who() -> int:
 func open(party: Array[PartyMember], who: int = 0) -> void:
 	_party = party
 	_who = clampi(who, 0, maxi(party.size() - 1, 0))
+	var tc: Dictionary = GameData.game().get("temple", {})
+	cures = tc.get("cures", CURES)
+	_exit_row = bool(tc.get("exit_row", true))
 	_cure = 0
 	_mode = "menu"
 	_pick = 0
@@ -157,9 +173,12 @@ func _refresh() -> void:
 	var m: PartyMember = _party[_who] if not _party.is_empty() else null
 	if m != null:
 		_scr.text(1, 1, "%s, HOW CAN WE HELP YOU?" % m.name, GameScreen.WHITE)
-	for i in CURES.size() + 1:
-		var label: String = CURES[i][0] if i < CURES.size() else "EXIT"
-		_scr.text(2, 4 + i, label, GameScreen.WHITE if i == _cure and _mode == "list" else GameScreen.GREEN)
+	for i in _rows():
+		var label: String = cures[i][0] if i < cures.size() else "EXIT"
+		if i == _cure and _mode == "list" and GameScreen.inverse_highlight():
+			_scr.text_inverse(2, 4 + i, label)       # Curse: the lit line in inverse (DOSBox)
+		else:
+			_scr.text(2, 4 + i, label, GameScreen.WHITE if i == _cure and _mode == "list" else GameScreen.GREEN)
 	for i in mini(_lines.size(), 6):
 		_scr.text(1, 17 + i, _lines[i][0], _lines[i][1])
 	match _mode:
@@ -265,7 +284,7 @@ func settle(sell: bool) -> void:
 
 
 func _ask() -> void:
-	if _cure >= CURES.size():
+	if _cure >= cures.size():
 		_mode = "menu"
 		_pick = MENU.size() - 1
 		_lines = []
@@ -275,8 +294,9 @@ func _ask() -> void:
 	if not _needs(m, _cure):
 		_mode = "anyway"
 		_pick = 1        # NO lit (lab)
-		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [NOT_NEEDED[_cure], GameScreen.GREEN]]
-		_note.text = "%s %s" % [m.name, NOT_NEEDED[_cure]]
+		var why := String(NOT_NEEDED[CURES.map(func(c): return c[0]).find(cures[_cure][0])])
+		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [why, GameScreen.GREEN]]
+		_note.text = "%s %s" % [m.name, why]
 		_refresh()
 		return
 	_ask_price()
@@ -285,14 +305,14 @@ func _ask() -> void:
 func _ask_price() -> void:
 	_mode = "pay"
 	_pick = 0
-	_say([["%s WILL ONLY COST %d GOLD PIECES." % [CURES[_cure][0], CURES[_cure][1]], GameScreen.GREEN]])
+	_say([["%s WILL ONLY COST %d GOLD PIECES." % [cures[_cure][0], int(cures[_cure][1])], GameScreen.GREEN]])
 	_refresh()
 
 
 ## Does character `m` have what cure `i` cures? (Wound cures are always offered.)
 func _needs(m: PartyMember, i: int) -> bool:
-	match CURES[i][0]:
-		"CURE LIGHT WOUNDS", "CURE SERIOUS WOUNDS", "CURE CRITICAL WOUNDS":
+	match cures[i][0]:
+		"CURE LIGHT WOUNDS", "CURE SERIOUS WOUNDS", "CURE CRITICAL WOUNDS", "HEAL":
 			return true
 		"CURE DISEASE":
 			return SpecialAffects.temple_cure_needed(m)
@@ -316,7 +336,7 @@ func _needs(m: PartyMember, i: int) -> bool:
 func _pay() -> void:
 	var m := _party[_who]
 	# GAME.OVR 0x46E1: the purse pays if it is worth the price, else the pile, else nothing.
-	var price: int = CURES[_cure][1]
+	var price := int(cures[_cure][1])
 	var purse := CoinPile.gold_of(m.money)
 	if price <= purse:
 		m.money = CoinPile.set_gold(m.money, purse - price)
@@ -330,9 +350,11 @@ func _pay() -> void:
 		_mode = "list"
 		_refresh()
 		return
-	match CURES[_cure][0]:
+	match cures[_cure][0]:
 		"CURE LIGHT WOUNDS":
 			_heal(m, _d8(1))
+		"HEAL":
+			_heal_all(m)
 		"CURE SERIOUS WOUNDS":
 			_heal(m, _d8(2) + 1)
 		"CURE CRITICAL WOUNDS":
@@ -410,6 +432,26 @@ func _d8(n: int) -> int:
 	for k in n:
 		t += (TpDice.random(8, "cure") + 1) if TpDice.on else _rng.randi_range(1, 8)
 	return t
+
+
+## Curse's HEAL (Talonius' Curse temple.pas CureWounds 4, read only): a d4 from the game's dice after the payment, HP
+## to the maximum less it (the original adds max - HP - d4 as a byte, so it lands there even below the member's HP:
+## original-bugs C3, DOSBox three times in main chat 171; with ORIGINAL'S BUGS off never below the member's HP), then
+## Blind, the diseases and Feeblemind lifted and Intelligence and Wisdom worked out again.
+func _heal_all(m: PartyMember) -> void:
+	var d := (TpDice.random(4, "cure") + 1) if TpDice.on else _rng.randi_range(1, 4)
+	var to := maxi(m.hp_max - d, 0)
+	# As the other cures' HP (RestoreHitPoints): none while diseased, nor for the dead.
+	if not SpecialAffects.diseased(m) and m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_UNCONSCIOUS, PartyMember.STATUS_DYING]:
+		m.hp = to if OriginalBugs.on() else maxi(m.hp, to)
+		if m.hp > 0:
+			m.status = PartyMember.STATUS_OKAY
+			if m.raw.size() > 0x10D:
+				m.raw[0x10D] = 1
+	for b in m.affects.duplicate():
+		if int(b.effect) in [BLIND, FEEBLEMIND]:
+			m.affects.erase(b)
+	SpecialAffects.cure_disease(m)
 
 
 func _heal(m: PartyMember, amount: int) -> void:
@@ -533,7 +575,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _mode == "list":
 			# Home / End wrap (the list routine 0x3C5:0x34, GAME.OVR 0x50E7: EXIT is the list's last line; main chat
 			# 156, DOSBox at 3:0's temple: eight Homes from CURE BLINDNESS light CURE LIGHT WOUNDS; check 586).
-			_cure = posmod(_cure + step, CURES.size() + 1)
+			_cure = posmod(_cure + step, _rows())
 		elif _mode == "coins":
 			var nk := ShopScreen.coin_kinds_of(pile).size()     # Home / End wrap (the list routine 0x3C5:0x34: main chat 155)
 			if nk > 0:

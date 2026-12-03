@@ -1156,6 +1156,13 @@ Not yet checked in DOSBox unless it says so.
   purse poked). The 5,000 is paid from the member, then the pool (MARK alone, 1,500: nothing paid, HP kept). A
   member barely hurt can lose HP for 5,000: a slip against the rule; **the Lead's (a), 2026-11-30 13:05: original-bugs
   C3**, fixed by default (HP = max(current, maximum - 1d4), the die still drawn), the original's with the bugs on.
+- **Main chat 184, done:** the cure list per game (`content/curse/game.json` "temple": the ten with HEAL sixth, no EXIT
+  line; Pool's list and EXIT line when a game gives none), HEAL as above (`TempleScreen._heal_all`: the d4 after the
+  payment, HP not while diseased nor for the dead; Blind, the diseases and Feeblemind's 68 lifted; Intelligence and
+  Wisdom not worked out again yet), the lit line in inverse. **Seen** (lab `data/c184/tmp1`): ours' list rows equal
+  DOSBox's cell for cell but the frame's two dividers; check 688 MATCH (HEAL for MATHEW, 5,000 from his platinum).
+  The lab's DOSBox shows "AURE BLINDNESS": `cwheel.py`'s 'A's land on the string in memory (START.EXE has "Cure
+  Blindness"): not the original's.
 
 **shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
 - *A price scale* (ShopBuyItemSelection, ShopBuyMenu): the script cell 0x7F6D scales every price: 1 divides by 16, 2

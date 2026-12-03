@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 184: 687 (Curse 2:1, REMOVE writes <NAME>.GUY)
+## Chat 184: 687 (Curse 2:1, REMOVE writes <NAME>.GUY), 688 (Curse 2:1, the Temple of Gond's HEAL)
 
 - **687 (Curse 2:1, game state (files); new area):** check 685's four-member start (no Pool files), the original's dice
   11111111, into Tilverton's hall as 685; REMOVE MATHEW (MATHEW.GUY, .SWG, .FX written), ADD, CURSE (MATHEW, ZAMMU... :
@@ -184,6 +184,10 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   bytes without its readied items' share (the original works the record out again as it loads). Original side: lab
   `data/c184/ck10/orig.sh` (`clean.py` first), `mkchk687.py`; `try.sh` now compares the files list and keeps ours' files
   (`ours_files/`).
+- **688 (Curse 2:1, game state; new area):** chat 171's heal start (tilv, MATHEW 46 of 49 with 2,000 platinum), the
+  original's dice 11111111: west into the Temple of Gond, HEAL's list, End x5 to HEAL (sixth; ours had Pool's nine and
+  EXIT), H, PAY FOR CURE YES (1,000 platinum paid; the d4 3: HP 46, the maximum less 3), EXIT, EXIT, ENCAMP SAVE F.
+  **MATCH**. Original side: lab `data/c184/ck11/orig.sh`, `mkchk2.py` (a start folder as an argument).
 
 ## Chat 183: 685 (Curse 2:1, the training hall's ADD, POOL: the Pool import from the party menu), 686 (the bar to the inn's beds)
 
