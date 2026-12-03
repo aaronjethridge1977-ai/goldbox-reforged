@@ -159,15 +159,18 @@ func _refresh() -> void:
 		ShopScreen.draw_coin_page(_scr, pile, _mode == "coins", _coin, _amount_coin, _typed)
 		return
 	_scr.clear()
+	# Curse's list has no rule under the greeting (DrawRowDivider: rows 16 only; game.json "temple" "title_rule").
+	var title_rule := bool(GameData.game().get("temple", {}).get("title_rule", true))
 	for c in 40:
 		_scr.tile(c, 0, 22)
-		_scr.tile(c, 2, 22)
+		if title_rule:
+			_scr.tile(c, 2, 22)
 		_scr.tile(c, 16, 22)
 		_scr.tile(c, 23, 22)
 	for r in range(1, 23):
 		_scr.tile(0, r, 21)
 		_scr.tile(39, r, 21)
-	for r in [0, 2, 16, 23]:
+	for r in ([0, 2, 16, 23] if title_rule else [0, 16, 23]):
 		_scr.tile(0, r, 20)
 		_scr.tile(39, r, 20)
 	var m: PartyMember = _party[_who] if not _party.is_empty() else null
