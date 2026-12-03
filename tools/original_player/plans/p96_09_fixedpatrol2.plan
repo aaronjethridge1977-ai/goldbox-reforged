@@ -1,0 +1,13 @@
+# Player 96, attached at 10,10 (Resist Fire on GARRET, Bless and Prayer cast; FAELAR had no Haste memorized): NESSA's
+# Haste, W into the fixed patrol (9,10).
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+campcast NESSA HASTE
+walk 9,10 avoid 6,7,8,11,12,13,14,15
+checkpoint j_patrol_won
