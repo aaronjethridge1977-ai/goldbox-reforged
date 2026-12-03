@@ -65,6 +65,16 @@ static func to_engine(d: PackedByteArray) -> PackedByteArray:
 		var e := String(f[1]).hex_to_int()
 		var g := String(f[2]).hex_to_int()
 		var n := int(f[3])
+		if f.size() > 4:
+			# A packed list (Combat Chat 91: Curse's 84 memorized-spell slots, sorted by id with the empty ones first
+			# and a cast spell's slot left 0 in place: Talonius' Curse camp.pas SortMemorizedSpells, charhlp.pas, read
+			# only): its non-zero bytes in order into the engine's n (the first n of them).
+			var k := 0
+			for i in int(f[4]):
+				if k < n and g + i < d.size() and d[g + i] != 0 and e + k < ENGINE_SIZE:
+					out[e + k] = d[g + i]
+					k += 1
+			continue
 		for i in n:
 			if g + i < d.size() and e + i < ENGINE_SIZE:
 				out[e + i] = d[g + i]
@@ -84,7 +94,48 @@ static func from_engine(d: PackedByteArray, raw: PackedByteArray) -> PackedByteA
 		var e := String(f[1]).hex_to_int()
 		var g := String(f[2]).hex_to_int()
 		var n := int(f[3])
+		if f.size() > 4:
+			_unpack(out, g, int(f[4]), d, e, n)
+			continue
 		for i in n:
 			if e + i < d.size() and g + i < out.size():
 				out[g + i] = d[e + i]
 	return out
+
+
+## A packed list back into the game's slots (to_engine's packed field): of the first n non-zero slots as loaded, each
+## still in the engine's list keeps its place and the others go to 0 (a cast spell's slot, as the original leaves it);
+## slots past those n stay as they were; the engine's bytes not matched go into the first empty slots, then the whole
+## list is sorted by id with the empty slots first (as the original's memorizing does).
+static func _unpack(out: PackedByteArray, g: int, glen: int, d: PackedByteArray, e: int, n: int) -> void:
+	var left := []
+	for i in n:
+		if e + i < d.size() and d[e + i] != 0:
+			left.append(d[e + i])
+	var seen := 0
+	for i in glen:
+		if g + i >= out.size() or seen >= n:
+			break
+		var b := out[g + i]
+		if b == 0:
+			continue
+		seen += 1
+		var at := left.find(b)
+		if at >= 0:
+			left.remove_at(at)
+		else:
+			out[g + i] = 0
+	if left.is_empty():
+		return
+	for i in glen:
+		if left.is_empty() or g + i >= out.size():
+			break
+		if out[g + i] == 0:
+			out[g + i] = left.pop_front()
+	var slots := []
+	for i in glen:
+		if g + i < out.size():
+			slots.append(out[g + i])
+	slots.sort_custom(func(a, b): return (a & 0x7F) < (b & 0x7F))
+	for i in slots.size():
+		out[g + i] = slots[i]

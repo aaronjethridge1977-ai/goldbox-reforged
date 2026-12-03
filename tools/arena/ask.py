@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The arena's interactive mode, answered by the Player's doctrine (Combat Chat 85).
 
-  ask.py <dir> [--quit-after S]
+  ask.py <dir> [--quit-after S] [--policy <file.py>]
 
 plan_fight.gd's `ask <dir>` writes the field at each party member's menu as <dir>/f<wave>_r<round>_<NAME>.json (the
 Player's field file: tools/original_player/field.py, doctrine.py). This answers each with
@@ -38,14 +38,20 @@ def plan_lines(order, who, rnd, me):
     at = lambda c: "@%d,%d" % c
     if do == "cast":
         sp = order["what"].upper()
+        pre = ["%s %d move to %d,%d" % (w, rnd, *order["move"])] if order.get("move") else []
         if not cells:
-            return ["%s %d cast %s" % (w, rnd, sp)]
+            return pre + ["%s %d cast %s" % (w, rnd, sp)]
         picks = " x%d" % len(cells) if len(cells) > 1 else ""
-        return ["%s %d cast %s on %s%s" % (w, rnd, sp, at(cells[0]), picks)]
+        return pre + ["%s %d cast %s on %s%s" % (w, rnd, sp, at(cells[0]), picks)]
     if do == "hold":
         return ["%s %d move to %d,%d" % (w, rnd, cells[0][0], cells[0][1]), "%s %d guard" % (w, rnd)]
     if do == "move":
         return ["%s %d move to %d,%d" % (w, rnd, cells[0][0], cells[0][1])]
+    if do == "use":         # an item (a wand): `NAME R use ITEM [on @x,y]`, a move first when the policy gives one
+        pre = ["%s %d move to %d,%d" % (w, rnd, *order["move"])] if order.get("move") else []
+        if not cells:
+            return pre + ["%s %d use %s" % (w, rnd, order["what"])]
+        return pre + ["%s %d use %s on %s" % (w, rnd, order["what"], at(cells[0]))]
     if do == "attack":
         c = cells[0]
         if me is not None and max(abs(me["x"] - c[0]), abs(me["y"] - c[1])) > 1:
@@ -213,7 +219,7 @@ def answer(path, log, state):
         lines = fixed
     else:
         try:
-            order = doctrine.decide(reserved(snap, os.path.dirname(path), wave), who, st)
+            order = DECIDE(reserved(snap, os.path.dirname(path), wave), who, st)
         except Exception as e:      # a doctrine error: QUICK for this turn, logged
             order = {"do": "quick", "why": "doctrine error: %r" % e}
         lines = [] if order.get("do") == "quick" else plan_lines(order, who, rnd, me)
@@ -230,8 +236,22 @@ def answer(path, log, state):
     return True
 
 
+DECIDE = doctrine.decide
+
+
 def main():
+    global DECIDE
     d = sys.argv[1]
+    if "--policy" in sys.argv:
+        # A policy file instead of the doctrine (Combat Chat 91: the altar's plans): a module with
+        # decide(snap, who, state) -> an order as the doctrine's ({"do": cast / use / move / attack / hold / guard /
+        # quick, "what", "cells", optional "move": [x, y] before a cast or use, "why"}).
+        import importlib.util
+        p = sys.argv[sys.argv.index("--policy") + 1]
+        spec = importlib.util.spec_from_file_location("policy", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        DECIDE = mod.decide
     quit_after = 900
     if "--quit-after" in sys.argv:
         quit_after = int(sys.argv[sys.argv.index("--quit-after") + 1])

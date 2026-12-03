@@ -21,8 +21,12 @@ from concurrent.futures import ThreadPoolExecutor
 HOME = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.abspath(__file__))
 GODOT = os.environ.get("ARENA_GODOT", HOME + "/gbr/checks/bin/godot")
-GAME_DIRS = {"poolrad": HOME + "/gbr/checks/data/game"}
-CFG = os.environ.get("ARENA_CFG", HOME + "/gbr/checks/data/38/ours.cfg")
+GAME_DIRS = {"poolrad": HOME + "/gbr/checks/data/game", "curse": HOME + "/gbr/checks/data/game-curse"}
+# ours' start cfg a game (as a differential check's ours.cfg: without one ours waits at its first screen); Curse's from
+# sealed check 685 (Combat Chat 91: the arena's first Curse fight, Mogion's altar)
+CFGS = {"poolrad": HOME + "/gbr/checks/data/38/ours.cfg", "curse": HOME + "/gbr/checks/data/685/ours.cfg"}
+CFG = os.environ.get("ARENA_CFG")
+GBR_GAMES = {"poolrad": "pool", "curse": "curse"}    # ours' GBR_GAME (as diffcheck.sh's: Curse reads content/curse)
 QOL_OFF = ["rememorize", "fix", "magic_menu", "aim_skips_party", "start_memorized", "quick_bandages", "smart_quick",
            "smart_monsters"]
 STATUS = ["OKAY", "ANIMATED", "TEMP GONE", "RUNNING", "UNCONSCIOUS", "DYING", "DEAD", "STONED", "GONE"]
@@ -51,6 +55,10 @@ def load_scenario(path):
         ctl["plan"] = os.path.expanduser(rel(ctl["plan"]))
         if not os.path.isfile(ctl["plan"]):
             die("plan not found: " + ctl["plan"])
+    if ctl.get("policy"):     # a policy file answers the turns instead of the doctrine (ask.py --policy)
+        ctl["policy"] = os.path.expanduser(rel(ctl["policy"]))
+        if not os.path.isfile(ctl["policy"]):
+            die("policy not found: " + ctl["policy"])
     kind = sc["fight"].get("kind")
     if kind not in ("staged", "script"):
         die("fight.kind must be staged or script")
@@ -159,7 +167,7 @@ def run_one(sc, proj, work, outdir, seed, tmo):
             open(os.path.join(game, name), "wb").write(d)
         else:
             shutil.copy(src, os.path.join(game, name))
-    shutil.copy(CFG, os.path.join(w, "ours.cfg"))
+    shutil.copy(CFG or CFGS[sc["game"]], os.path.join(w, "ours.cfg"))
     alog = os.path.join(outdir, "logs", seed + ".arena.jsonl")
     glog = os.path.join(outdir, "logs", seed + ".log")
     plan = sc["control"].get("plan")
@@ -184,9 +192,10 @@ def run_one(sc, proj, work, outdir, seed, tmo):
             with open(os.path.join(ad, "state.json"), "w") as f:
                 json.dump(sc["control"]["state"], f)
         if sc["control"]["ask"] == "doctrine":
-            asker = subprocess.Popen([sys.executable, os.path.join(HERE, "ask.py"), ad, "--quit-after", str(tmo)])
+            pol = ["--policy", sc["control"]["policy"]] if sc["control"].get("policy") else []
+            asker = subprocess.Popen([sys.executable, os.path.join(HERE, "ask.py"), ad, "--quit-after", str(tmo)] + pol)
     keys = keys_for(sc, seed, alog, plan)
-    env = dict(os.environ, XDG_DATA_HOME=os.path.join(w, "xdg"))
+    env = dict(os.environ, XDG_DATA_HOME=os.path.join(w, "xdg"), GBR_GAME=GBR_GAMES[sc["game"]])
     cap = int(sc.get("max_rounds", 100))
     stalled = False
     with open(glog, "w") as out:
