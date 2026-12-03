@@ -1,0 +1,15 @@
+# Player 103, from p103f1_out_ready (the Pit level 2, 12,0 W, rested after the cache): up the stairs (15,14, region 1,
+# ECL3.18 827A: YES), arriving at level 1's stairs (7,14; the walk then stops: p103_05_exit
+# goes on). Bands by key turns at round 1 and contact.
+area 3:17
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer DO YOU WISH TO GO UP|YES
+answer DO YOU WISH TO GO DOWN|NO
+answer TELL TRUTH EVADE|seq:tt1:t
+answer TELL TRUTH LIE|seq:tt2:t
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+walk 15,14 avoid 2,3,4,5,6,7,8,9,10

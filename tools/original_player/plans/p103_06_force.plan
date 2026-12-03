@@ -1,0 +1,21 @@
+# Player 103, from p103g4_force_door (the Pit level 1, 1,13 W, rested: everyone full, every slot memorized): through 0,12 (the last-ditch force) to 1,11, then W to 0,11
+# (ECL3.17 82E1: with Moander dead, Alias and Dragonbait leave, 4C5B = 255, NEW_ECL 81). Level 1's bands (regions 7-15)
+# avoided but those the only way needs (ECL3.17: 9 vegepygmies 8E5E, 13 slugs once: EVADE, 19 exits, 15 at 0,12 the
+# last-ditch force 9249: 10 cultists, 5 MON28, 5 shambling mounds); key turns at round 1 and contact.
+area 3:17
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer DO YOU WISH TO GO DOWN|NO
+answer DO YOU WISH TO GO UP|NO
+answer ATTACK EVADE|EVADE
+answer TELL TRUTH EVADE|seq:tt1:t
+answer TELL TRUTH LIE|seq:tt2:t
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+walk 1,11 avoid 7,8,9,10,11,12,14
+step W
+checkpoint g_out

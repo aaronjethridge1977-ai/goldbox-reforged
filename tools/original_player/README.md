@@ -1316,6 +1316,46 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 103 (2026-12-03): Curse: Mogion's altar won (try c4, nobody dead); the cache; stopped at the Pit's last-ditch force
+
+Lab `p103/` (from `p102/`; new: `fx.sh` (a field's figures with all their effects, and the ground), `att.sh` (attach a
+plan to the running game: `player.py attach`, no boot), `hand17.plan`; `refill.py`'s target is the altar's loadout).
+The Lead's 12:52 answer: rest out of the Pit, back fully memorized, door buffs, the doctrine for fight 1, the Cluebook's
+list for the bits; five tries. Changed on the board before the try (12:52, 13:20): **the Pit seals behind the party**
+(ECL3.17 8143), so the rest is on level 2's room square 13,6 with the save reloaded on fanatics; no Hold Monster in any
+grimoire; **NESSA's Slow on the mounds** (Talonius' Curse: no save).
+
+| step | how | result |
+|---|---|---|
+| rest | `p103_01_rest` (13,6), memfill, REST, camp SAVE, FIX | a1's FIX drew the fanatics (reloaded); a2 rested, FIX: `p2start/p103b2_fixed` (every slot, everyone full) |
+| the altar, c1 | `p103_02_mogion` (the Ice Storm wand to FAELAR; Bless, Prayer, Haste, Enlarge GARRET in camp) | round 2 a mound came 3 squares and engulfed GARRET (82 to 0) before any cloud reached (range 3): **reloaded, nobody dead** |
+| c2 | round 1 NESSA's Slow at 21,8 | only 2 mounds and Mogion slowed (the rest had moved); GARRET walked to the cultists, engulfed by unslowed a, **dead** (status 6): **loss 1** |
+| c3 | Slow round 1, FAELAR's Slow round 2 | 4 of 5 slowed; GARRET stepped out of contact with three foes to reach Mogion: 71 to 0 by free blows: **reloaded, nobody dead** |
+| **c4** | the same, nobody walks into contact | **all five slowed by round 2**; clouds and blows on the slowed mounds (a slowed mound has one attack: no engulf); **fight 1 won round 10, nobody down but TOMAS at 2**; Mogion dead; CONTINUE rounds for cures, Bless, Prayer |
+| the bits | Confusion, the Defoliation wand, Slay Living, Magic Missiles | **ALWYN's Slay Living took bit a (139) at once**; c engulfed GARRET, DURGIN, TOMAS, FAELAR in turn (all unconscious, none dead), killed by the wand and blows; b hurt to 53 **fled: won**, `p2start/p103c4_d_mogion_won` |
+| heal | the altar (12,3) and 12,0, room squares: REST, FIX with the save first | all full, all memorized: `p103d4_ready`, `p103f1_out_ready` |
+| the cache | `p103_03_cache` (SEARCH on; two bands: mounds, 14 vegepygmies) | **the cache at 12,0** (journal 20, gems shared, Gloves +2 to FAELAR, a Clrc Scroll to ALIAS; a Deck left: Tool faults): `p103e3_e_cache` |
+| out | `p103_04_out` (stairs up), `p103_05_exit` (to 1,13: vegepygmies at 3,9, the slugs EVADEd) | `p103g4_force_door` (level 1, 1,13 W, rested) |
+| the last-ditch force | `p103_06_force` (Bless, Prayer in camp; key turns every round) | 0,12 (ECL3.17 9249): 10 cultists in contact, 5 large vegepygmies, 5 mounds. h1 TOMAS dying, two held in round 1; h2, h3 **Fireballs at row 9 (27,9 and 23,9) took 7 cultists and most vegepygmies in round 1 without touching row 13**, but the cultists' Holds held 2-3 a round, Slow aimed at the mounds went off after they moved: **reloaded each time, nobody dead; stopped for review** |
+
+**Haste this run** (the Lead's 13:06 P7): one cast kept, NESSA's in camp at the altar's door in c4 (c1-c3's were reloaded
+away): all eight aged a year (`p103b2_fixed` to `p103c4_d_mogion_won`). Ages now (race; Talonius' Curse ageThresholds,
+read only): ALWYN 41 and TOMAS 41 human (**middle-aged since this Haste**; old at 61), GARRET 38 human (middle-aged at 41),
+NESSA 49 human (middle-aged; old at 61), FAELAR 200 elf (mature; middle-aged at 551), DURGIN 80 dwarf (mature; middle-aged
+at 151), ALIAS 8, DRAGONBAIT 24 (NPCs). *code*: Curse changes abilities by age only at character creation (chargen.pas);
+in play the years only count (gametime.pas, EffHasted "ages").
+
+**Learnt** (curse.md Inbox): the Pit is sealed until Moander dies; Slow has no save (radius 2, caster level of foes) and
+a slowed mound never engulfed, but its casting time lets them walk out: aim where they will be; Slay Living kills a bit;
+the last bit flees when hurt; after Moander the way out (level 1's 0,11 facing W) crosses the last-ditch force at 0,12.
+
+**Tool faults:** `stoprun.sh` ends with `orig.py stop`, which stops DOSBox too (p103g1's unsaved progress lost: use it only
+on boot runs); a `move` order routes round blocked squares (fallen figures, clouds, members) and can end far off (NESSA
+into the south room, c4); the Ice Storm wand's USE fails on FAELAR's long item list ("no single lit row") after the tool
+unreadies his shield; the treasure TAKE named the cache's Deck but took the Gloves (the Deck stayed); key turns `r1 contact`
+fire only in a run's first fight; with `keyturns every` the hasted party's turns make a "round" end at ALWYN's menu.
+Pool p103pool1 not rerun (no shared tool changed).
+
 ## Player 102 (2026-12-03): Curse: Mogion's altar, try 5 lost (the fifth loss); stopped for review
 
 Lab `p102/` (from `p101/`). The Lead's 11:28 answer: (a) once from `p101s4_altar_order`; if lost, stop and leave the
