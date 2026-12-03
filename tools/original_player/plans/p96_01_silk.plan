@@ -1,0 +1,18 @@
+# Player 96, from p95m1_m1_cave_door (the Cave of the Dracolich, ECL5.50, 15,5 facing W): SEARCH on, the arrows
+# (14,5 west, 13,5 south), Silk's honour guard at 14,7 (YES: escorted to Silk at 15,8; the first woman takes the mark);
+# the cave's patrols (ECL5.50 8855: 10% a step, 30% searching, until 4C01 > 8) fought (the Cluebook: rest only after 10).
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+answer THE PATROL WATCHES YOU|COMBAT
+answer WILL YOU ACCOMPANY THEM|YES
+answer STEP FORWARD?|YES
+search on
+walk 14,5
+walk 13,5
+walk 13,6
+walk 14,7
+checkpoint a_silk

@@ -1,0 +1,14 @@
+# Player 96, attached at Silk's square (15,8, camp exited; FIX and every slot memorized, 02:34): the elf barracks
+# (14,2, ECL5.50 8F67: 12 dark elf fighters, 40,236 XP; 4C48 bit 2 once won): checkpoint at 13,2, then in.
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+answer THE PATROL WATCHES YOU|COMBAT
+search off
+walk 13,2 avoid 6,7,8,10,11,12,13,14,15
+checkpoint b_barracks_door
+step E
+checkpoint b_barracks_won
