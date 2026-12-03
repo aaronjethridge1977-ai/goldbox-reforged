@@ -511,7 +511,11 @@ Not yet checked in DOSBox unless it says so.
   Tilverton's patrol): at the start of the slug's turn, a target within 6: "GIANT SLUG / SPITS ACID", "<NAME> TAKES n
   POINTS OF DAMAGE FROM MAGIC" (n the slug's maximum HP, half on a save; 5 spits of 15 hit), else "SPITS ACID AND
   MISSES"; its blows follow in the same turn. As the rebuild. Ours for Curse: as seen. The engulf's suffocation (the
-  count ticks at the victim's own turn start; at 0, "SUFFOCATES") is still not reached.
+  count ticks at the victim's own turn start; at 0, "SUFFOCATES") is still not reached. **The owl bear's hug**
+  (Combat Chat 90, *code*, Talonius' Curse v1.3, read only; then seen in DOSBox: original-bugs C9, kept): power 96 (AttackHug, a hit roll of
+  18+) gives the victim 58 (immobile) and the bear 144 (BiteAndHold's 2d8 squeeze); 144 is in the morale check's strip
+  list (13, 58, 139, 144), so at the bear's next turn the hold ends and the squeeze never comes, as the engulf's (C8);
+  users: OWL BEAR (MON5 55; ECL5.51, 5.53), SHAMBLING MOUND and BIT O' MOANDER (MON3 25, 26). Ours: as C8 and C9.
 - As Pool: Bless, Curse, the light cures and causes, the detections, protections and resists, Burning Hands, Charm
   Person, Reduce, Shield, Shocking Grasp, Sleep, Silence, Slow Poison, Snake Charm, Spiritual Hammer, Invisibility,
   Knock, Ray of Enfeeblement, Animate Dead (also 90), blindness and disease, Prayer, Bestow Curse, Blink, Fireball,
