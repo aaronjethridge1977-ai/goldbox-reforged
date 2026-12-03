@@ -1,0 +1,6 @@
+# Player 107, in camp at 2,10 (p106f1_door_full): NESSA loses one Slow (a combat-only spell: LOSE IT? YES) so a
+# 3rd-level slot takes Invisibility, 10' Radius (memfill.py, then FIX).
+area 4:33
+alias 4:34
+campcast NESSA SLOW
+checkpoint i_lost

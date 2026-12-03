@@ -1,0 +1,27 @@
+# Player 107, attached at 2,10 S, full (p106f1_door_full): to the melee room's west door (4,9), then Enlarge GARRET,
+# FAELAR's Minor Globes on GARRET and DURGIN (their clerics' Holds took both in p107m1), Bless, Prayer in camp; step E
+# into the room (events 17/18: 35 % a step, half Zhentil forces) and walk it; key turns every round. A fourth
+# Zhentil forces fight sets 4C01 to 4, so Dexam's win no longer chains one (ECL4.34 8C94).
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+walk 4,9 avoid 15,16,17,18
+checkpoint m_door
+campcast NESSA ENLARGE|GARRET
+campcast FAELAR MINOR GLOBE OF INVULNERABILITY|GARRET
+campcast FAELAR MINOR GLOBE OF INVULNERABILITY|DURGIN
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+step E
+walk 8,9 avoid 15,16
+walk 8,6 avoid 15,16
+walk 5,6 avoid 15,16
+walk 5,9 avoid 15,16
+checkpoint m_melee

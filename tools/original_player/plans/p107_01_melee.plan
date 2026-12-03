@@ -1,0 +1,21 @@
+# Player 107, attached at 2,10 S, full (p106f1_door_full): the Cave's Zhentil-forces counter (4C01) is 3; at 4 Dexam's
+# win no longer chains a Zhentil forces fight (ECL4.34 8C94). Walk the melee room (events 17/18: 35 % a step, half
+# Zhentil forces, half minotaurs and priests; up to 8 steps) until a fight; key turns every round.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+walk 5,8 avoid 15,16
+walk 8,8 avoid 15,16
+walk 8,6 avoid 15,16
+walk 6,6 avoid 15,16
+walk 6,9 avoid 15,16
+walk 8,9 avoid 15,16
+walk 5,9 avoid 15,16
+checkpoint m_melee

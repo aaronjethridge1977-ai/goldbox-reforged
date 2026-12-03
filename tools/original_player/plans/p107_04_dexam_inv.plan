@@ -1,0 +1,16 @@
+# Player 107, attached at 2,10 S, full (p107a2_door_inv: NESSA has Invisibility, 10' Radius): Bless, Prayer, then
+# Invisibility, 10' Radius last (out of combat it takes the whole party; a member turns visible when he attacks or
+# casts), one step S onto 2,11 (Dexam). His eye rays and his spells pick only visible targets (Talonius' Curse
+# AcquireTarget with relaxed 0, read only): members act only from 5+ squares (only the 2d8+1 wound reaches there).
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+campcast NESSA INVISIBILITY, 10' RADIUS
+step S
+checkpoint f_dexam

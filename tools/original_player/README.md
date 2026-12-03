@@ -1316,6 +1316,60 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 107 (2026-12-03): Curse: Dexam under the Lead's plan: won once (g5) but the chained Zhentil fight lost; (b) at range lost four times; stopped for review
+
+Lab `p107/` (from `p106/`). The Lead's 17:12 answer (Jeremy approved 17:21): (a) Haste on the three front fighters,
+Enlarge GARRET, Hold Monster the minotaurs to wall him, swarm, DURGIN backstabs; five tries, then (b) at range, then review.
+
+| try | how | result |
+|---|---|---|
+| g1 | `p106_06_dexam.plan`; NESSA's Haste **aimed at 27,14** (took GARRET, DURGIN, ALWYN only), FAELAR's Fireball on the beholder | the Fireball did nothing to him (**effect 129: immune to all magic**) and killed minotaur b: the box opened, GARRET and ALWYN stoned round 1: loss |
+| g2 | Haste 27,14; FAELAR's Holds on the outer minotaurs; fighters on b and a | round 1 Slow on four (fx42); round 2 DURGIN dead, ALWYN and TOMAS stoned, GARRET feared off: loss |
+| g3 | as g2, fighters on the medusa | round 1 GARRET and DURGIN dead, ALWYN and NESSA stoned: loss |
+| g4 | FAELAR's Hold on the box (a, b, c, e), ALWYN's Hold Person on the medusa | round 1 DURGIN dead, TOMAS stoned: loss |
+| g5 | as g4 | **Dexam won in round 3**, nobody down (medusa and minotaur a round 1; GARRET hasted through 27,14 onto him, 75 to 39 to 0); **"YOU RETRIEVE THE AMULET OF LATHANDER"** (log 265.0), then at once the Zhentil forces fight (fight 4): my blind `go`s let the doctrine run its first rounds (GARRET, ALWYN, TOMAS down) and the party was destroyed: the chain lost, nothing saved between |
+| m1 | `p107_01_melee.plan` (a fourth band first: below) | a band at 3,3 on the long way round, in contact, unbuffed: their clerics held GARRET and DURGIN round 1; loss (reloaded) |
+| b1 | (b): Holds on a, b, c; medusa; the front to the pocket | DURGIN dead before the first menu: loss |
+| b2 | as b1 | ALWYN stoned round 1; DURGIN's ordered blow killed the medusa and the rules then struck held a (the box open); FAELAR dead, DURGIN disintegrated: loss |
+| v1 | `p107_04_dexam_inv.plan` from `p107a2_door_inv` (NESSA rested with **Invisibility, 10' Radius**; Bless, Prayer, then Invisibility in camp: all six fx25) | **nobody invisible was rayed**; the bows never fired (`ready BOW` failed, below); FAELAR's DELAY came back to the doctrine (Fireball: the box broke), the beholder came to 28,13; the swarm took him to 24/75 before GARRET was disintegrated, DURGIN killed, TOMAS stoned: loss |
+| v2 | `p107a3_door_bows` (bows readied in camp: shield and sword off), every order followed by `guard` twice | the bows fired (75 to 50 in four rounds); **each of his actions at range was Fear + Slow + Sleep**: GARRET, TOMAS, FAELAR feared off, everyone slowed, the box broke, the party down: loss |
+
+**Dexam (*code*, Talonius' Curse, read only):** `cbtacts.pas` AcquireTarget: **the rays' target is random among the
+members he can target** (not the nearest; Player 106's note corrected), with a clear line first; CanTarget fails on an
+**invisible** member (effect 25) for the rays and his spells (relaxed 0), while melee AI (relaxed 1) still swings at
+them. After each ray he keeps the target unless it fell. Distance (doubled steps: straight 2, diagonal 3, halved): 2 or
+less disintegrate (save 3), 3 stone (save 1), 4 death (save 0), 5 a 2d8+1 wound; beyond 5 Fear, Slow, Sleep, once each
+an action. Effect 129 (EffImmuneMagic) on him: Fireball, Hold, Stinking Cloud do nothing. A member turns visible when he
+attacks or casts (fxengine AttackRoll, magic.pas). **Haste in a fight** (`magic.pas` HasteSlowLogic, gdconsts targetType
+10): radius 2 (doubled distance 5 or less) round the aimed cell, caster's side, up to the caster level; on a slowed
+member it only removes the Slow. Aimed at 27,14 from the opening it takes exactly GARRET, DURGIN, ALWYN. Out of combat
+Haste and Invisibility, 10' Radius take the whole party (targeting 4). Curse's temple Stone to Flesh: 2000 gp, no CON
+change (`temple.pas`). Dwarves' CON save bonus covers save types 2 and 4 only (not the rays).
+
+**The room** (`p107/los.py`, distances from 28,15): the opening puts GARRET and ALWYN at 3, DURGIN and FAELAR at 4, TOMAS
+and NESSA at 5. With minotaurs a, b, c (27-29,13-14) held, nothing south of row 13 can reach the party's pocket (24-26,11,
+23-26,10, 22-25,9: all 5 or more, wound only). Bows: GARRET, DURGIN, FAELAR (Long Bow), NESSA darts.
+
+**The chain:** `4C01` (Cave's Zhentil forces fights, bank 0x4B00 in Curse's SAVGAM: offset 1 + 2*(addr-0x4B00); `flags.py`
+reads Pool's layout) is **3** at Dexam's door; ECL4.34 8C94 skips the fight after the Amulet when it is 4 or more. The
+melee room (events 17/18, 35 % a step, half bands) is reached only by the east door at 8,7 (the long way round).
+
+**Stopped** for the Lead's review (Requests 17:59): 8 losses at Dexam since the answer (g1-g4, b1, b2, v1, v2; g5 won
+Dexam and lost the chained fight). Start **`p2start/p107a3_door_bows`** (2,10 S, camp save, full, every slot memorized,
+NESSA with Invisibility, 10' Radius instead of one Slow, GARRET, DURGIN, FAELAR with bows readied, shields and swords
+off) or `p106f1_door_full` (as Player 106 left it).
+
+**Haste this run:** g1-g5 NESSA cast it at 27,14 (GARRET, DURGIN, ALWYN; g2 hasted none before the loss): every try
+reloaded, no age kept; v2 none (no CAST). Ages unchanged (Player 103's list: ALWYN 41, TOMAS 41, GARRET 38, NESSA 49
+humans; FAELAR 200 elf; DURGIN 80 dwarf).
+
+**Tool faults:** `ready BOW` presses READY on the bow and logs "readied" without checking: with a shield and a sword
+readied the bow stays NO (unready both first; done by hand in camp for `p107a3`); `guard` for a bow-holder is DELAY and
+the returning turn goes to the doctrine (FAELAR's Fireball broke the box): name `guard` twice (DELAY, then QUIT); after an
+ordered target falls, the rest of a member's attacks go to the rules, which strike held foes (name `guard` after
+`attack`); a caster hit before his turn has no CAST (NESSA's v2 Haste fell to the rules); `walk` found no route into the
+melee room's west door (4,9: the door is the east one). Pool p107pool1 not run (no shared tool changed).
+
 ## Player 106 (2026-12-03): Curse: rested in the Cave (the Lead's ruling); 5,2 and a Zhentil band won; Dexam lost five times (stopped for review)
 
 Lab `p106/` (from `p105/`). The Lead's 16:15 answer: rest in the Cave as the Pit was ruled (save first, reload a lost
