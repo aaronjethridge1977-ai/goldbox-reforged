@@ -1316,6 +1316,31 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 98 (2026-12-03): Curse: Dracandros by key turns, five losses; stopped for the Lead's review
+
+Lab `p98/` (copied from `p97/`). Unattended; the Lead's 07:20 answer (Jeremy agreed 07:31): key turns, the Player
+orders every round, up to five tries, the Sphere left. Plan `p98_01_dracandros_kt.plan` (the door spells, `keyturns on
+every`, no advance list) from `p97o1_o_dracandros_door`; each round's field and orders in `logs/p98a<n>.field/`.
+
+**Tool change:** an orders file may name a member twice or more: the second line is his order at his next menu (the
+rest of the turn after a move, a hasted second turn); before, that menu fell to the doctrine (p98a1: FAELAR's ordered
+move, then the doctrine's Fireball; p98a3: NESSA's Ice Storm at round 1's end). Pool still behaves (p98pool1: 26 keys).
+
+| try | plan of the round 1 orders | result |
+|---|---|---|
+| p98a1 | one efreet beside us at the start: NESSA's cloud on it, TOMAS's blow | **the held efreet (55 HP) died to TOMAS's one blow**; the other five reached us in round 1; NESSA dead, TOMAS down: reloaded at round 2 |
+| p98a2 | all far: the party north through the gap (24-25,10) | TOMAS, last to act, caught at 28,12 and dying; the north room sees nothing south but the gap; GARRET out alone at 30 HP: reloaded at round 3 |
+| p98a3 | three beside us at the start: clouds on them, blows on the held | **all six efreeti and one drow killed by round 5**; GARRET's ordered attacks walked him round to 31,14 among the drow: dead in round 5 |
+| p98a4 | all far: two clouds laid first on the east approach | FAELAR, struck before her turn, had no CAST in rounds 1 and 2; TOMAS and FAELAR dead in round 2 |
+| p98a5 | all far: the gap fortress (fighters 24,9 / 25,9, casters 24,7 / 25,7, a cloud on the gap) | ALWYN, last to act, caught at 27,12 and dead in round 4; the cloud held two efreeti in the gap's mouth (the gap plugged), out of the blockers' reach |
+
+**Learnt** (curse.md Inbox): a clouded (helpless) efreet dies to one blow; the efreeti reach any member still south of
+the wall in round 1; a caster struck before his turn has no CAST that round (a4 rounds 1 and 2); after a MOVE the
+menu has no CAST (a3 round 5, NESSA); an ordered `attack` walks the route to any cell beside the target, however far
+(a3: GARRET from 26,12 to 31,14). **Open:** GARRET at 24,9 in p98a5 lost 17-24 HP a round in rounds 2-3 with no figure
+beside him by the field (log 60.1, 86.1, 172.2 s): either a size-2 figure's cells are read wrong (the field draws them
+x,y and x,y+1) or something strikes past the wall; not yet looked at in a film.
+
 ## Player 97 (2026-12-03): Curse: the Wizard's Tower to Dracandros' door; five losses there, stopped for the Lead
 
 Lab `p97/` (copied from `p96/`; new: `waitend.py` (polls a run's log for `END `: a foreground `sleep` is refused),

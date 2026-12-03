@@ -1,0 +1,13 @@
+# Player 98 (the Lead 07:20: key turns), from p97o1_o_dracandros_door (4,12, full): door spells, S into Dracandros (4,13).
+area 5:51
+tactics on
+keyturns on every
+# no advance list: under orders every round
+norest
+search off
+campcast TOMAS RESIST FIRE|GARRET
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 4,13
+checkpoint o_dracandros_won

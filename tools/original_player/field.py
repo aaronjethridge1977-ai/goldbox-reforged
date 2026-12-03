@@ -167,6 +167,7 @@ ORDER_HELP = """orders: one line per member (members not named: the tool's rules
   <MEMBER> move x,y      walk there (no blow on the way; the rest of the turn by the rules)
   <MEMBER> attack x,y    walk to the figure on that cell and strike it
   <MEMBER> guard | quick | rules
+  (a member named again: that line at his next menu: after a move, or a hasted second turn)
   go                     no orders: the rules for everyone"""
 
 
@@ -197,8 +198,14 @@ def parse_orders(text):
             raise ValueError("%s needs one cell x,y: %r" % (verb, line))
         if verb in ("cast", "use") and not rest:
             raise ValueError("%s needs a spell or item: %r" % (verb, line))
-        out[member] = {"do": verb, "what": " ".join(rest).replace("_", " ").upper(), "cells": cs,
-                       "swap": opt.get("swap", "").replace("_", " ").upper()}
+        o = {"do": verb, "what": " ".join(rest).replace("_", " ").upper(), "cells": cs,
+             "swap": opt.get("swap", "").replace("_", " ").upper()}
+        # Player 98 (p98a1: FAELAR's ordered move, then the doctrine's Fireball at the same turn's menu; a hasted
+        # member's second menu): a member's second (third..) line is his order at his next menu, in turn
+        if member in out:
+            out[member].setdefault("then", []).append(o)
+        else:
+            out[member] = o
     return out
 
 

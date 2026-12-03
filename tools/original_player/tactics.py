@@ -2123,6 +2123,8 @@ class Tactics:
             self.kt_reason = "; ".join(why)
             self.orders = self._ask(figs, party, foes, member, p)
         o = self.orders.pop(member, None)
+        if o and o.get("then"):      # Player 98: his next line waits for his next menu
+            self.orders[member] = dict(o["then"][0], then=o["then"][1:])
         if not o or o["do"] == "rules":
             return None
         return self._do_order(member, o, items, p, figs, party, foes)
