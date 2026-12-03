@@ -1,0 +1,8 @@
+# Player 97: attached in a fight: finish it (tactics), the pile left
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off

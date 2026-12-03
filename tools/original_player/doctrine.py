@@ -540,9 +540,13 @@ def fighter_move(v, me):
         return {"do": "guard", "why": "no cell beside a foe"}
     path_to = {}
     best = None
+    # Player 97 (p97e1, p97g1: DURGIN walked out alone to a far wyvern and was stung dead twice): with the plan's
+    # `advance` list set, a fighter not on it steps at most 2 squares and never walks out toward a far foe
+    adv = [n.upper() for n in v.state.get("advance", ())]
+    held = bool(adv) and me["name"].upper() not in adv
     for q, sc in sorted(goals.items(), key=lambda kv: -kv[1])[:30]:
         path = v.route(me, [q])
-        if not path or len(path) - 1 > 6:
+        if not path or len(path) - 1 > (2 if held else 6):
             continue
         k = (sc, -(len(path) - 1))
         if best is None or k > best[0]:
@@ -551,6 +555,8 @@ def fighter_move(v, me):
         near = min(v.foes, key=lambda f: dist(me, f))
         if dist(me, near) <= 2:
             return {"do": "guard", "why": "[M2] foes close: let them come"}
+        if held:
+            return {"do": "guard", "why": "[P3] held back (not on the advance list): let them come"}
         return {"do": "move", "cells": [(near["x"], near["y"])], "near": True,
                 "why": "toward %s at %d,%d (no short walk)" % (near["name"], near["x"], near["y"])}
     q = best[1]

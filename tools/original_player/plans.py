@@ -1324,6 +1324,7 @@ class Advance:
     def next(self, p):
         import tactics
         tactics.ADVANCE[:] = self.names
+        tactics.ADVANCE_SET = True       # Player 97: the doctrine holds back the fighters not named
         p.note("tactics", "advance: %s" % (",".join(self.names) or "none"))
         return True, None, ""
 

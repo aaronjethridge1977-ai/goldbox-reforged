@@ -1,0 +1,15 @@
+# Player 97, from p97e1_e_roof_full (the roof, 3,1 S, full): the roof's stairs down to level 4 (8,0; a patrol may meet
+# the party there: fought); W to 7,0 (the wyverns' door): checkpoint, the state looked at by hand.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+walk 3,2
+walk 3,1
+keys stairs up
+walk 7,0
+checkpoint f_wyvern_door

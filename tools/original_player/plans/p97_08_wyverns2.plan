@@ -1,0 +1,15 @@
+# Player 97, attached at 7,0 (the wyverns' door; full, p97f1_f_wyvern_door): door spells (Protection from Evil on
+# DURGIN, the first stung in p97e1; Bless, Prayer, Haste last), W into the wyverns (6,0: 4 wyverns, poison).
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+campcast TOMAS PROTECTION FROM EVIL|DURGIN
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 6,0
+checkpoint g_wyverns_won

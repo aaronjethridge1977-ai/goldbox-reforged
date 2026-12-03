@@ -1,0 +1,23 @@
+# Player 97, attached at 7,0 on level 4 (five patrols beaten: 4C1A = 5, no more patrols, rest anywhere; full):
+# checkpoint; past the Sphere's door (NO) to the stairs down (5,4 facing W) to level 3 (9,5); E to 13,2: checkpoint;
+# door spells (Bless, Prayer, Haste last); E into the owl bears (14,2: 8 owl bears, 3 dark elf fighters, a cleric).
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+answer WISH TO ENTER|NO
+answer WILL YOU PAY|NO
+checkpoint j_l4_full
+walk 5,4 avoid 16
+keys stairs up
+walk 13,2 avoid 17
+checkpoint j_owlbear_door
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 14,2
+checkpoint j_owlbears_won

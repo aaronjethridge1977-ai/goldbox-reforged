@@ -1,0 +1,23 @@
+# Player 97, attached at 14,2 on level 3 (the owl bears won; full): checkpoint; the stairs down (14,1 facing N) to
+# level 2 (14,6); S past the second owl bears (region 14) and the bedroom (18) to the laboratory (14,11, ECL5.51 8FE6):
+# forward, reach into the pool, take the leathery egg (4C65 = 1: Silk's pay at the cave's 6,15); then the stairs down
+# (9,12 facing W) to level 1 (0,12): checkpoint.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+answer DO YOU GO FORWARD|YES
+answer REACH INTO THE POOL|YES
+answer PULSES FAINTLY|YES
+checkpoint k_l3_full
+answer PICK IT UP AND READ|NO
+walk 14,1
+keys stairs up
+walk 14,11 avoid 14,18
+walk 9,12 avoid 14,18
+keys stairs2 up
+checkpoint k_l1
