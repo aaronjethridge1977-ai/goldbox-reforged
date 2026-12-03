@@ -1316,6 +1316,35 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 102 (2026-12-03): Curse: Mogion's altar, try 5 lost (the fifth loss); stopped for review
+
+Lab `p102/` (from `p101/`). The Lead's 11:28 answer: (a) once from `p101s4_altar_order`; if lost, stop and leave the
+door save for Combat's arena.
+
+**The kit at the door** (cons.py, item byte 60 = charges, 61 = the spell): NESSA's Wand of Defoliation **89 charges**
+(spell 98), Wand of Fireballs 12, Wand of Ice Storm 15; FAELAR's Wand of Lightning 12; ALWYN's Necklace of Missiles 7;
+TOMAS carries three MU scrolls from the Helm's pile (spells 92/55/81, 53/54/51, 82/92/49; unread: no Read Magic). The
+Defoliation wand needn't be saved for the bits. **The FIX at 13,6 was skipped**: only ALWYN was short (50/64) and a
+fanatic interruption there is a wipe; s6 had started from the same state (the walk is `p102a1`, harmless).
+
+| round | orders (key turns, `p102s5`, seed 10210005, `p101_17_mogion.plan`) | result |
+|---|---|---|
+| 1 | NESSA Fireball 21,6 and 18,6; FAELAR Fireball 20,6, Minor Globe; the rest guard | cultists g h i l dead; Mogion 29/60 came beside ALWYN and GARRET; mound b at 24,11 |
+| 2 | Holds on Mogion and the two cultists, NESSA's MMs on Mogion, GARRET attack Mogion | Mogion 8; cultist j held; **mound b reached GARRET: 79 to 0 (engulfed) before his turn** |
+| 3 | MM and Spiritual Hammer on Mogion, ALWYN's Cure Serious on GARRET | **Mogion dead**; mound b sits on GARRET's square |
+| 4-5 | Defoliation on b, ALWYN, TOMAS, DURGIN attack b | b dead; **ALWYN 7 (engulfed: fx13, no MOVE on her menu), TOMAS 13** |
+| 6 | ALWYN and TOMAS to step back two squares and heal | ALWYN had no MOVE (the rules cast a cure); TOMAS fell to a blow as he stepped |
+| 7 | Defoliation on e, ALWYN's Cure Serious on herself | **ALWYN down: GARRET, TOMAS, ALWYN out**, mounds a 48, c 65, d 62, e 23 standing, the bits (420 HP) still to come: **lost, stopped** |
+
+**Learnt** (curse.md Inbox): **a shambling mound engulfs when both its attacks hit** (*code*: Talonius' Curse
+`cbtacts.pas` AttackEngulf / AttackClawRake, read only; *seen*: p102s5 GARRET 79 to 0 in one round, ALWYN fx13 and no
+MOVE): the victim is immobile and takes two 2d8 blows "as from behind" each of the mound's turns until it drops (then
+it's let go), and suffocates when effect 13's 2d4 count runs out. So nobody may stand where a mound can reach: the
+fighters' "guard" in front of the mounds is what loses this fight (s6, s5); one wand use a round, even Hasted.
+
+**Tool faults:** the log names a Wand of Defoliation's use "MAGIC MISSILE" (the zap is right: b 53 to 23); a second
+`use` line in the same round is never used.
+
 ## Player 101 (2026-12-03): Curse: out of the tower, Essembra's hall, the items named, Yulash won, the Pit to Mogion's door; stopped for review
 
 Lab `p101/` (from `p100/`; new: `rollkt.sh` starts key-turn tries until a random band's size is small enough, `stoprun.sh`
