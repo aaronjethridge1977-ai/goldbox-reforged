@@ -1,0 +1,17 @@
+# Player 101: p101_03_yulash.plan with key turns every round (the Red Plume patrol on the road: 12 fighters L5, ECL1.81 9AAF).
+# Player 101, from p101d2_hillsfar_ready (Hillsfar's edge, camp, everyone full and memorized): JOURNEY ON, YULASH
+# (Hillsfar's list: YULASH, THE STANDING STONE, PHLAN), TRAIL. Fights by tactics. At Yulash (ECL3.16): ASK PERMISSION;
+# GO WITH GUARDS; the spies from the commander's office: FIGHT THE MEN (+10 goodwill when won, 8447/8454); the
+# commander's PARLAY: NICE (+10, 8B15). Stops at the first unknown screen inside (the side door, 2,5).
+area 2:4
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer EDGE OF HILLSFAR|seq:go:j,Return,t
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer SNEAK IN ASK PERMISSION LEAVE|seq:ask:a
+answer GO WITH GUARDS FIGHT RUN AWAY|seq:guards:g
+answer FIGHT THE MEN LET THEM GO|seq:spies:f

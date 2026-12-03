@@ -1,0 +1,17 @@
+# Player 101, from p101h3_barracks_rested (Yulash's barracks 5,2, rested, order DURGIN GARRET ALWYN NESSA TOMAS FAELAR):
+# to the dead cleric (11,7, region 0x0b, ECL3.16 8D99): the encounter COMBAT, then 2-6 shambling mounds (8EBB), then
+# the bone wand's pile (the Wand of Defoliation and the Wand of Lightning, 8F03). Key turns at round 1 and contact.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer COMBAT WAIT FLEE ADVANCE PARLAY|seq:enc:c
+answer ATTACK FLEE|seq:atk:a
+answer GUARDS WAVE YOU THROUGH|seq:wave:Return
+answer LOCKED. BASH PICK EXIT|seq:pick:p
+answer LOCKED. BASH EXIT|seq:bash:b
+
+walk 10,7 avoid 11
+step E
+checkpoint i_wands

@@ -3462,8 +3462,9 @@ class Plan:
 
 
 # Player 95: the steps that only set a mode (no key, no walking screen): player.py runs them at the head of the goals
-# on any screen (Curse's overland plans never see the walking screen)
-SETTINGS = (TacticsStep, Advance, LightLoot, Focus, Spare, AnswerFrom)
+# on any screen (Curse's overland plans never see the walking screen). Player 101: `keyturns` too (p101e2: a road
+# fight on Curse's overland ran by the rules, its key turns never set)
+SETTINGS = (TacticsStep, Advance, LightLoot, Focus, Spare, AnswerFrom, KeyturnsStep)
 
 
 def load(path):

@@ -1,0 +1,8 @@
+# Player 101, from p101g3_f_spies_won (Yulash 2,5 E, the commander's side door, goodwill kept): to the Red Plumes'
+# barracks (5,2, region 0x19, ECL3.16 94EE: rest allowed with 4C42 = 1). Fights by the rules with key turns.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+walk 5,2

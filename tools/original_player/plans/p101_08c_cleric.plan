@@ -1,0 +1,13 @@
+# Player 101, from p101i7_cleric_door (10,7, beside the dead cleric): Prayer in camp, E onto 11,7 (ECL3.16 8D99): the
+# encounter COMBAT, 2-6 shambling mounds (8EBB), then the bone wand's pile. Key turns at round 1 and contact.
+area 3:16
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+answer DEAD CLERIC|COMBAT
+answer SHAMBLING MOUNDS|COMBAT
+answer ATTACK FLEE|ATTACK
+campcast TOMAS PRAYER
+step E
+checkpoint i_wands

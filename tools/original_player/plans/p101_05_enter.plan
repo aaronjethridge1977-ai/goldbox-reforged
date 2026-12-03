@@ -1,0 +1,14 @@
+# Player 101, from p101e2_yulash_edge (Yulash's edge, camp, everyone full): ENTER CITY; ASK PERMISSION (ECL3.16 80E3);
+# GO WITH GUARDS; the spies (8349: 1 cleric, 8 fighters, 2 mages): FIGHT THE MEN (+10 goodwill if won); the
+# commander's PARLAY NICE (+10, 8B15). Key turns at round 1 and contact. Stops at the first unknown screen.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer EDGE OF YULASH|seq:in:e
+answer SNEAK IN ASK PERMISSION LEAVE|seq:ask:a
+answer RUN AWAY FIGHT PARLAY|seq:parlay:p
+answer GO WITH GUARDS FIGHT RUN AWAY|seq:guards:g
+answer FIGHT THE MEN LET THEM GO|seq:spies:f
+answer HAUGHTY SLY NICE MEEK ABUSIVE|seq:nice:n

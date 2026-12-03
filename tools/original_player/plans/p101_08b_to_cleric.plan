@@ -1,0 +1,18 @@
+# Player 101, attached in Yulash's streets: on to 10,7 (beside the dead cleric, 11,7) avoiding region 11; locked doors
+# picked or bashed; the rag-dressed people waited out (WAIT). Key turns at round 1 and contact for street fights.
+area 3:16
+tactics on
+keyturns on r1 contact
+default treasure take
+lightloot keepcoins
+answer GUARDS WAVE YOU THROUGH|seq:wave:Return
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer DRESSED IN RAGS|WAIT
+answer FILTHY GROUP|WAIT
+answer RED PLUME|FLEE
+answer SHIFTY AND DIRTY|FLEE
+answer RED PLUME GUARDS AHEAD|FLEE
+campcast ALWYN CURE SERIOUS WOUNDS|NESSA
+campcast TOMAS CURE SERIOUS WOUNDS|TOMAS
+walk 10,7 avoid 11
