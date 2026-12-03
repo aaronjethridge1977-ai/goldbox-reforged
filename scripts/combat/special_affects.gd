@@ -187,13 +187,22 @@ static func save_bonus(m: PartyMember, kind: int) -> int:
 		con_bonus = 2
 	elif con >= 4:
 		con_bonus = 1
-	if kind == 0 and m.has_affect(0x5A):
+	if kind == 0 and m.has_affect(poison_con_effect()):
 		b += con_bonus
 	if (kind == 2 or kind == 4) and m.has_affect(0x61):
 		b += con_bonus
 	if kind == 0 and (m.has_affect(0x6F) or m.has_affect(0x7D)):
 		b += 100
 	return b
+
+
+## The effect whose holder adds the Constitution bonus to its kind 0 (poison) saves in the loaded game:
+## content/<game>/game.json "poison_con_effect", else Pool's 0x5A. Curse has none (-1): its effect 90 is the black
+## dragon's acid breath, and the dwarf's and halfling's poison change sits in the stored save instead (Talonius' Curse
+## fxengine.pas RollSavingThrow adds only the record's bonus and the condition-12 handlers: 97 for kinds 2 and 4, 111
+## and 125 for kind 0; classcal.pas RecalcSaves; read only; original-bugs C4).
+static func poison_con_effect() -> int:
+	return int(GameData.game().get("poison_con_effect", 0x5A))
 
 
 ## Whether `m` throws off an effect of `type` (SLEEP, CHARM, PARALYZED, POISONED);
