@@ -18,6 +18,8 @@ redrafted from sources by Player 86 (2026-12-02) for Jeremy to correct.
   can't cover; a won fight that cost the next fight's spells is a loss deferred. *Jeremy* (2026-12-01 19:34, 20:01)
 - **P6 Reload is a tactic:** save at a hard fight's door with spells whole; reload the moment a try is clearly lost (a
   death, a drain, the opening failed). *Jeremy* (playbook "Reload is a tactic"; poolrad Inbox 2026-12-01 19:28)
+  A reloaded death is a loss, not a stop; stop for review after five losses at one fight, or at a death that would
+  stand. *Jeremy* (Decisions 2026-12-03 11:55)
 
 ## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
 
