@@ -1,0 +1,5 @@
+# Player 108, attached at 2,10 S (p108b5_band_won: the fourth Zhentil band won, 4C01 = 4): a checkpoint only; the rest
+# (the Lead's Cave ruling: save first, reload a lost interruption) and the memorizing are by hand in camp.
+area 4:33
+alias 4:34
+checkpoint r_camp

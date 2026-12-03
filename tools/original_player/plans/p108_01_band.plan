@@ -1,0 +1,21 @@
+# Player 108, attached at 2,10 S, full (p106f1_door_full: swords and shields readied): the Lead's 18:05 answer: a fourth
+# Zhentil forces fight at full strength first. The Cave's random routine (ECL4.34 89D4: 15 % a step, 45 % in the melee
+# room; a third of those go to 8C94, the Zhentil forces, which adds 1 to 4C01 while it is under 4). Player 106's e5 way:
+# Enlarge GARRET, Bless, Prayer in camp, then the corridor where the bands met them (4,4-4,5, 3,3) and back to the door.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+walk 4,4 avoid 7,8,15,16,17,18,20
+walk 2,3 avoid 7,8,15,16,17,18,20
+walk 2,10 avoid 7,8,15,16,17,18,20
+checkpoint b_band
