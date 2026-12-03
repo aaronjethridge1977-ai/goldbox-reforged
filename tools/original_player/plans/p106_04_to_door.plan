@@ -1,0 +1,17 @@
+# Player 106, from 5,2 W after its placed fight (p106d1 d_52won): rested to full in camp (p106e3_full52), then on to
+# 2,10 (the square N of Dexam's 2,11); e5 on: Enlarge GARRET, Bless, Prayer in camp first (the Zhentil band at 4,4-4,5 twice), the events avoided as p105_09; a checkpoint there (the rest and the buffs next).
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+walk 2,10 avoid 7,8,15,16,17,18,20
+checkpoint e_door

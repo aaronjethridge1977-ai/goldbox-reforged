@@ -1316,6 +1316,40 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 106 (2026-12-03): Curse: rested in the Cave (the Lead's ruling); 5,2 and a Zhentil band won; Dexam lost five times (stopped for review)
+
+Lab `p106/` (from `p105/`). The Lead's 16:15 answer: rest in the Cave as the Pit was ruled (save first, reload a lost
+interruption); Haste at Dexam only after a loss without it, GARRET alone (Jeremy confirmed, 16:21).
+
+| step | how | result |
+|---|---|---|
+| rest at 9,1 | camp SAVE first (`p106a2_camp_saved`), `memfill.py` each caster, FIX | a1: interrupted at once (01:05) by **12 griffons and a hasted dark elf lord**, GARRET 31/90: reloaded before anyone acted; a3: **FIX through, everyone full**, every slot memorized; ALWYN's Cure Blindness on DURGIN in camp (`p106_02_blind.plan`): `p106c1_rested` |
+| 5,2 | `p106_03_to_52.plan` (Bless, Prayer in camp) | **9 minotaurs, 2 clerics, 2 high priests: won in 3 rounds** (the doctrine's round 1: two Fireballs, two clerics' Holds), DURGIN unconscious, cured: `p106d1_52won`. The pile (2 Plate Mail +2, 2 Flails +1) left: nobody could carry it |
+| to 2,10 | `p106_04_to_door.plan` | e1: a **Zhentil forces band at 4,5** (straight into combat): round 1 GARRET and ALWYN dying, TOMAS and FAELAR held before any order: **loss 1**; rested to full at 5,2 (`p106e3_full52`); e3: the band again at 4,4: GARRET dying round 2, casters hit before their turns, ALWYN and TOMAS held: **loss 2**; **e5 won** (Enlarge, Bless, Prayer in camp; round 1 clerics' Holds, NESSA's and FAELAR's Fireballs on the mages and the back, Hold Monsters; 18 down, one fled), nobody dead: `p106e5_band_won`; `p106_05_door2.plan` to 2,10: `p106e6_door`; FIX there, full: **`p106f1_door_full`** |
+| Dexam f1 | `p106_06_dexam.plan` (Enlarge GARRET, Bless, Prayer in camp; one step S) | 10 minotaurs, the hooded medusa (26,13, beside GARRET and DURGIN), the beholder (28,15): round 1 FAELAR dead, GARRET stoned: **loss 1** (no Haste) |
+| f2 | NESSA's Haste on GARRET's cell | **Curse's Haste in a fight is an area: it took GARRET, ALWYN, TOMAS, NESSA, FAELAR**; Slay Living killed the medusa; the beholder moved to 28,13 and stoned GARRET, killed ALWYN; round 2 NESSA dead, FAELAR gone (status 8): **loss 2** (reloaded: the ages go with it) |
+| f3 | no Haste; both Hold Monsters in round 1, fighters on the medusa | 5 minotaurs held, a wall before the beholder, nobody down; round 2 at GARRET's blow **the party was destroyed within 10 s** ("THE MONSTERS REJOICE", `p106f3_screen_wiped.png`; who did it not seen): **loss 3** |
+| f4 | as f3 | DURGIN dead before the first menu: **loss 4** |
+| f5 | as f3 | the medusa killed round 1, 3 minotaurs held; GARRET stoned round 1; FAELAR's Fireball killed 6 minotaurs; round 3 ALWYN unconscious, TOMAS held and feared, NESSA feared, the beholder 75/75: **loss 5: stopped for the Lead** |
+
+**The beholder** (*code*, Talonius' Curse `cbtacts.pas` AttackEyeRays, read only): each action up to four rays, each
+kind once, at the nearest target first: **disintegrate at distance 2 or less, stone at 3, death at 4, a 2d8+1 wound at
+5**, each with a save; **beyond 5 it casts Fear (a 3-ray cone of 6 cells: fx142, seen on TOMAS and NESSA), Slow,
+Sleep**; the rays never test line of sight. The medusa's gaze is reflected by an equipped item of name id 118
+(magic.pas, effect 127). So the casters lose nothing by standing 6+ squares off, and a fighter beside him faces all
+four rays every action.
+
+**Stopped:** five losses at Dexam; a question for the Lead (board Requests, 17:05): Haste (area) for the front, or a
+range fight. Start **`p2start/p106f1_door_full`** (2,10 S, everyone full, every slot memorized).
+
+**Haste this run:** one cast (f2, NESSA, on GARRET's cell: five members), reloaded: no age kept. Ages unchanged
+(Player 103's list).
+
+**Tool faults:** a `campcast` runs as the heal goal (works); casters hit before their turn have no CAST (the order falls
+to the rules: Curse's rule, M1); `move` orders often refused ("no walk toward"); a fled foe (status 3) kept the fight
+open for rounds; the down rule stopped p106e5 after a won fight (ALWYN cured from 0: "down").
+Pool p106pool1 not run (no shared tool changed).
+
 ## Player 105 (2026-12-03): Curse: the Pit's last-ditch force won (reordered party); Voonlar's hall; Zhentil Keep; the fourth bond gone; stopped in the Cave (rest question)
 
 Lab `p105/` (from `p104/`; new: `ECL4.32-34.txt` dumps, `zk_route.md` (a route sheet for Zhentil Keep, the Shrine and

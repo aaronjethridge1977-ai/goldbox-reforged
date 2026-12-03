@@ -1,0 +1,15 @@
+# Player 106, attached at 2,10 S, full (p106f1_door_full): Enlarge GARRET, Bless, Prayer in camp; one step S onto
+# 2,11 (Dexam: 10 minotaurs, the medusa, the beholder; ECL4.34 events 15/16); key turns every round. Won: the Amulet,
+# then a Zhentil forces fight at once (unless four are done).
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+campcast NESSA ENLARGE|GARRET
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+step S
+checkpoint f_dexam

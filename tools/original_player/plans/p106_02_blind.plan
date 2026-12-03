@@ -1,0 +1,6 @@
+# Player 106, attached in the Cave at 9,1 N after the rest (p106a3: FIX, everyone full): DURGIN's Cause Blindness
+# (from p105q3) cured in camp by ALWYN; a checkpoint.
+area 4:33
+alias 4:34
+campcast ALWYN CURE BLINDNESS|DURGIN
+checkpoint c_rested

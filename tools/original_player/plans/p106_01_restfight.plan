@@ -1,0 +1,10 @@
+# Player 106, attached at a rest interruption in the Cave (ECL4.34 8482's wandering bands): the tool's tactics with
+# key turns every round; then a checkpoint.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+checkpoint b_after

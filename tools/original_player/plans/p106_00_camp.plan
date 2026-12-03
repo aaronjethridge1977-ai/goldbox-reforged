@@ -1,0 +1,5 @@
+# Player 106, attached in the Cave of the Beholder (ECL4.34) at 9,1 N (p105r1_cave_9_1): a checkpoint only; the rest
+# (the Lead's answer, 2026-12-03 16:15: as the Pit was ruled: save first, reload a lost interruption) is by hand in camp.
+area 4:33
+alias 4:34
+checkpoint a_camp

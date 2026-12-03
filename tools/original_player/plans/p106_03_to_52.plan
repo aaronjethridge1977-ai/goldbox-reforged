@@ -1,0 +1,17 @@
+# Player 106, from the Cave's 9,1 N rested (p106c1_rested): Bless, Prayer in camp; 9,0, W to 7,0, S to 7,2, W 6,2,
+# then W onto 5,2 (the placed minotaurs and priests: 4 minotaurs, 4 clerics, 2 high priests); key turns every round.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+walk 6,2 avoid 7,8,15,16,17,18,20
+step W
+checkpoint d_52won
