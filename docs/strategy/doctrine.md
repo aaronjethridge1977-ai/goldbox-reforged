@@ -24,6 +24,7 @@ redrafted from sources by Player 86 (2026-12-02) for Jeremy to correct.
   party carries on through the series. Haste only for a boss or a fight already lost without it (the route's named
   fights), never on bands or patrols, and on the fewest members that need it; the Potion of Speed counts the same.
   Each run's end lists every Haste cast and each member's age against the next age category. *Jeremy* (Decisions 2026-12-03 13:05)
+  If ageing ever threatens a member, Jeremy allows editing the age back in the save (as the CON restore): ask the Lead first. *Jeremy* (2026-12-03 13:10)
 
 ## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
 
