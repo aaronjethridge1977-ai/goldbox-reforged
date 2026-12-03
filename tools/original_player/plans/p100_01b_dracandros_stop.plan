@@ -1,0 +1,21 @@
+# Player 100: p100_01 with `default treasure stop`: the exact replay of p100t4 left at the first treasure screen for a hand take
+# Player 100 (the Lead 08:20: (b) then (a), Protection from Evil on the clerics, every consumable planned), from
+# p100k4_door_rm (p99o1_door_order with GARRET's scroll (Minor Globe, Cloudkill, Hold Monsters) identified by FAELAR's
+# Read Magic and readied on NESSA): the door spells (TOMAS's one
+# Protection from Evil on himself, the lower-HP cleric; ALWYN's Giant Strength potion;
+# (p100a3: FAELAR's Minor Globe wasn't on the loaded game's camp CAST list (one screen): left for the fight), key turns every round, then S into Dracandros (4,13).
+area 5:51
+tactics on
+keyturns on every
+norest
+search off
+ready ALWYN +POTION
+use ALWYN POTION|ALWYN
+campcast TOMAS RESIST FIRE|GARRET
+campcast TOMAS PROTECTION FROM EVIL|TOMAS
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+default treasure stop
+walk 4,13
+checkpoint o_dracandros_won

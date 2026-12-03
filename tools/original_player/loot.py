@@ -80,8 +80,15 @@ LIGHT = {"on": False}
 NOSHARE = {"on": False}     # Player 44: `noshare on`: leave a pile's coins
 
 
+# Player 100 (Dracandros' pile: the drow gear left, as the post asks): OP_NOTAKE=<word>,...: items whose name holds one
+# of the words are never taken (opt-in; unset, the take rule is unchanged)
+NOTAKE = [w.strip().upper() for w in __import__("os").environ.get("OP_NOTAKE", "").split(",") if w.strip()]
+
+
 def worth_taking(it):
     up = it["name"].upper()
+    if any(w in up for w in NOTAKE):
+        return False
     magic = it["plus"] != 0 or "+" in up or it["type"] in QUEST_ITEM_TYPES or any(w in up for w in LOOT_WORDS)
     if LIGHT["on"] and not (it["weight"] <= 1 or any(w in up for w in ("RING", "GEM", "JEWEL", "NECKLACE"))):
         # Player 92 (the guild's Fire Knives, p92a3: the pile left unread under Tilverton's `lightloot keepcoins`):

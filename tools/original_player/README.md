@@ -1316,6 +1316,54 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 100 (2026-12-03): Curse: Dracandros won (try 4 of 5), the Helm and his pile taken; stopped for review
+
+Lab `p100/` (from `p99/`; `cons.py` lists each member's scrolls, potions and wands with their raw bytes 44-62). The
+Lead's 08:20 answer: (b) then (a), Protection from Evil on the clerics, every consumable listed and planned (a boss).
+
+**The kit** (item affects 60-62 read against Talonius' Curse spell ids, read only): GARRET's MU scroll = Minor Globe,
+Cloudkill, **Hold Monsters** (88 / 91 / 94); GARRET's Dust = **Dust of Disappearance** (63); his two Scrolls =
+protection from breath (95) and from paralysis (96); NESSA's cleric scroll = Raise Dead, Flame Strike, Curse (75 / 74 /
+2); potions: ALWYN Giant Strength (59), DURGIN Invisibility (97) and Healing (99), FAELAR Speed (57); NESSA's one-spell
+scroll = Magic Missile; TOMAS's Ioun Stone Pale Blue left unreadied (Strength: his 18/00 is kept from Pool).
+**A magic-user scroll lists its spells only to a reader with Read Magic on** (*code*: Talonius' `AddScrollSpells` clears
+the scroll's unid byte, item offset 53, when the reader has effect 16; *seen*: NESSA's USE in p100a2 went straight back
+to the items page; the byte went 06 -> 00 when FAELAR opened SCRIBE with Read Magic on). Read Magic is camp-only and
+NESSA's level-1 slots are all combat spells, so: the scroll to FAELAR, his free level-1 slot memorized with Read Magic
+(4C1A = 5 at the door: no more patrols, a 4h15 rest undisturbed), cast, SCRIBE opened (identified for good), the scroll
+back to NESSA, readied, Shield memorized again: **`p2start/p100k4_door_rm`** (by hand; plans `p100_00_door_kit`,
+`p100_00b_read_magic`). The plan's `trade` of a readied item failed ("Must be unreadied"): unready first.
+
+**New key-turn orders** (field.py, tactics.py): `<MEMBER> scroll <SPELL> [at cells]` (a readied scroll's spell),
+`<MEMBER> ready <ITEM>` (READY mid-fight, the turn kept), `<MEMBER> shoot x,y` (a readied bow's AIM at that figure, a
+helpless one too; not yet used in a fight). `loot.OP_NOTAKE=<words>` (opt-in): items holding a word are never taken.
+
+| try | seed | plan | result |
+|---|---|---|---|
+| p100a1 | 10010001 | kill box, GARRET's Dust in round 1 | an efreet beside GARRET before anyone moved; FAELAR dead in round 1 (after his cloud); the Dust: on GARRET only (he had walked away from the others): he fell in round 2 anyway (cause unfilmed) |
+| p100a2 | 10010002 | kill box; NESSA's Hold Monsters from the gap | the scroll unreadable (no Read Magic: above); GARRET, who acted last, caught south of the wall among five: lost |
+| p100t3 | 10010003 | kill box, clerics behind (ALWYN 26,8; TOMAS 25,7) | GARRET acted last in round 1, knocked out at 28,12 before his turn; the box killed one efreet, but a drow came round through 23,9 to NESSA; DURGIN down in round 4: lost |
+| **p100t4** | 10010004 | **in place**: round 1 GARRET's Dust and FAELAR's Minor Globe, the rest guard; round 2 NESSA's Hold Monsters on four efreeti (one held), FAELAR's cloud | **won, nobody down, 11 rounds**: clouds and Hold made the efreeti helpless, one blow each (rounds 2-7); the drow by blows and Hold Person; Dracandros (who never struck us) by one Ice Storm from 33,20 (round 11) |
+
+p100t4 replayed exactly twice (the same seed, its orders files copied first): p100t4r (`default treasure take`,
+`OP_NOTAKE=DROW`) took the Helm pile's items but none of the gems or jewellery, and missed Dracandros' own items on the
+first screen (the light never moved past the 23-row list, and ALWYN, the taker, already held 16 items: the limit);
+p100t4s (`p100_01b_dracandros_stop.plan`, `default treasure stop`) by hand: **the first screen** (the fight's drop):
+NESSA took the Ring (+3), the Bracers (+8) and the Quarter Staff (+2), ALWYN 8 gems; the drow gear, short bows,
+shields and 24 arrows left; **the Helm's pile** ("EACH CHARACTER RECEIVES 9575 EXPERIENCE POINTS" on finding): DURGIN 25
+gems and 18 jewellery, TOMAS 2 wands (+5, +6), the Ring (+10), the Ioun Stone Scarlet and Blue, the Robe (cursed by
+curse.md's list: never ready it) and 3 MU scrolls. 4C59 = 4C60 = 1 (the Helm). **`p2start/p100t4h_helm_taken`**
+(5:51 4,13, camp; GARRET 34/79, DURGIN 35/45, the rest near full). The Sphere: left.
+
+**Learnt** (curse.md Inbox): Dracandros carries effect 54 (cold damage doubled), 138 (lasting invisibility), 143
+(melee hitters zapped), 41 (nonmagical weapons miss) (*code*, Talonius' effect handlers): Ice Storm is the answer;
+**the Dust of Disappearance covers its user and the members beside him** (p100t4: GARRET, ALWYN, FAELAR fx71; NESSA two
+squares off not; p100a1: GARRET alone), but GARRET still lost 26 HP in p100t4 rounds 2-4 while carrying it (what hit him
+unfilmed: open); Hold Monsters from a scroll held one of four efreeti (the rest saved);
+whoever acts last in round 1 is caught in any walk (three tries of three): fight in place. **Open:** p100a3 the loaded
+game's camp CAST list had no Minor Globe for FAELAR although his save file holds two (one screen); ALWYN's Giant
+Strength potion: READY gave "NO POTION" and nothing was drunk (one look).
+
 ## Player 99 (2026-12-03): Curse: what hit GARRET, the door fight's ECL, five more Dracandros tries; stopped for review
 
 Lab `p99/` (copied from `p98/`; new: `kt.sh <run> <seed> [start]` starts a key-turn try in the background, `wr.sh <run>
