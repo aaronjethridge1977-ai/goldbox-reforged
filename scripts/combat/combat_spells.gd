@@ -628,17 +628,8 @@ func preview_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 ## each figure on it but the user, once, ours too: 6d6 drawn, then a plant (character type 18: a shambling mound, a bit
 ## of Moander) takes it with no save; any other counts as saved and the spell's save result (1) leaves it nothing.
 func _defoliate(i: int, id: int) -> void:
-	var from: Vector2i = c.combatants[i].cell
-	if _cast_cell == from:
-		return
-	var w: Dictionary = c._walker(from, from + (_cast_cell - from) * 50)
 	var hit := []
-	for k in 3:
-		if not c._walk_step(w):
-			break
-		var p: Vector2i = w.cur
-		if not c.field.in_bounds(p.x, p.y) or not c.field.walkable(p.x, p.y):
-			break
+	for p in _defoliation_cells(i, _cast_cell):
 		var j := c.occupant(p)
 		if j >= 0 and j != i and not j in hit:
 			hit.append(j)
@@ -649,11 +640,30 @@ func _defoliate(i: int, id: int) -> void:
 			_damage(i, id, j, dmg, 6)
 
 
+## Defoliation's line: 3 cells from the user through `cell`, stopped by a wall.
+func _defoliation_cells(i: int, cell: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var from: Vector2i = c.combatants[i].cell
+	if cell == from:
+		return out
+	var w: Dictionary = c._walker(from, from + (cell - from) * 50)
+	for k in 3:
+		if not c._walk_step(w):
+			break
+		var p: Vector2i = w.cur
+		if not c.field.in_bounds(p.x, p.y) or not c.field.walkable(p.x, p.y):
+			break
+		out.append(p)
+	return out
+
+
 ## Cells an area spell aimed at `cell` covers (its targets; the preview's through preview_cells).
 func area_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	if id == LIGHTNING:
 		return _bolt_cells(i, cell)
+	if id == 98 and SpellTable.named_count() > 56:
+		return _defoliation_cells(i, cell)
 	var r := radius(id)
 	for y in range(cell.y - r * 2 - 1, cell.y + r * 2 + 2):
 		for x in range(cell.x - r * 2 - 1, cell.x + r * 2 + 2):
@@ -976,6 +986,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			bolt_path = []
 			_bolt_square(i, id, _cast_cell, dmg, lvl)
 			c._bolt(me.cell, _cast_cell, 3, 20, func(p: Vector2i) -> bool: return _bolt_square(i, id, p, 20, lvl))
+		87:         # Curse's Ice Storm (Talonius' Curse magic.pas SpellIceStorm -> ResolveSpell, read only; Combat Chat 91):
+			# one 3d10 for every figure in the area, cold (element 10: cold and magic), no save (save result 0)
+			var dmg := c.roll(3, 10, "ice storm")
+			for j in targets:
+				_damage(i, id, j, dmg, 3)
 		98:         # Curse's Wand of Defoliation (Combat Chat 91)
 			_defoliate(i, id)
 		65:         # Wand of Magic Missiles: 2d4+2
@@ -1247,6 +1262,8 @@ static func kind_of(id: int) -> int:
 			return SpecialAffects.FIRE
 		20, 51, 60:
 			return SpecialAffects.ELECTRIC
+		87:     # Curse's Ice Storm (element 10)
+			return SpecialAffects.COLD | SpecialAffects.MAGIC
 	return SpecialAffects.MAGIC
 
 
@@ -1415,11 +1432,14 @@ func ai_use_item(i: int, tries: int) -> bool:
 			var slot := CharacterSheet.types.slot(it.type)
 			if (slot >= 11 and slot <= 13) or it.raw[62] >= 0x80 or it.raw[61] == 0:
 				continue
-			var id := SpellTable.from_item(it.raw[61])
+			# The weighing takes the byte less 23 over 56 in both games (Talonius' Curse combatai.pas, read only); the
+			# use casts the item's own spell (SpellTable.from_item: Curse's byte as it is; Combat Chat 91).
+			var b: int = it.raw[61]
+			var id := b - 23 if b > 56 else b
 			if table.field(id, 13) < priority or _ai_plan(i, id).is_empty():
 				continue
 			chosen = it
-			chosen_id = id
+			chosen_id = SpellTable.from_item(b)
 			break
 		if chosen != null:
 			break

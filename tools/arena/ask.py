@@ -199,7 +199,7 @@ def answer(path, log, state):
     except ValueError:      # still being written: the next pass
         return False
     if kind == "a":
-        cell, why = reaim(snap, who, snap.get("aim", ""))
+        cell, why = REAIM(snap, who, snap.get("aim", ""))
         line = "%s %d aim %s" % (who.replace(" ", "_"), rnd, "@%d,%d" % cell if cell else "none")
         tmp = path[:-5] + ".orders.tmp"
         with open(tmp, "w") as f:
@@ -237,10 +237,11 @@ def answer(path, log, state):
 
 
 DECIDE = doctrine.decide
+REAIM = reaim
 
 
 def main():
-    global DECIDE
+    global DECIDE, REAIM
     d = sys.argv[1]
     if "--policy" in sys.argv:
         # A policy file instead of the doctrine (Combat Chat 91: the altar's plans): a module with
@@ -252,6 +253,7 @@ def main():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         DECIDE = mod.decide
+        REAIM = getattr(mod, "reaim", reaim)     # its own aim for a begun spell (cell or None, why), else the doctrine's
     quit_after = 900
     if "--quit-after" in sys.argv:
         quit_after = int(sys.argv[sys.argv.index("--quit-after") + 1])
