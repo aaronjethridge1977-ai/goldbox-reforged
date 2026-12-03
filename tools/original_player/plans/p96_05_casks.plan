@@ -1,0 +1,15 @@
+# Player 96, from p96b1_b_barracks_door (13,2; the elf barracks left after three losses: p96b2, p96c4 a wipe with the
+# door Haste). To the salamander cavern's archway (7,2 facing N; ECL5.50 8149: wall 137 facing N): Resist Fire on GARRET
+# in camp first; PARLAY SLY ("WE HAVE NO LOVE FOR DARK ELVES"), then the six casks by hand.
+area 5:50
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE PATROL WATCHES YOU|COMBAT
+walk 7,2 avoid 6,7,8,10,11,12,13,14,15
+checkpoint d_cavern_door
+campcast TOMAS RESIST FIRE|GARRET
+step N

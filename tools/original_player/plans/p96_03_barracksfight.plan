@@ -1,0 +1,9 @@
+# Player 96, attached in the elf barracks (14,2) at "WHO RISE UP IN ANGER": 12 dark elf fighters by tactics; the pile left
+# (drow gear decays outside); checkpoint after.
+area 5:50
+tactics on
+advance GARRET,DURGIN
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+checkpoint b_barracks_won
