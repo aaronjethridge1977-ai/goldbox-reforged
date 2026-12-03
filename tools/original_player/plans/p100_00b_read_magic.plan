@@ -1,0 +1,9 @@
+# Player 100: a magic-user scroll lists its spells only to a reader with Read Magic on (Talonius' Curse AddScrollSpells,
+# read only; NESSA's USE in p100a2 came back to the items page). From p100k2_door_kit: the scroll to FAELAR, his Shield
+# cast in camp (the one level-1 spell castable there) to free a slot; Read Magic is memorized, cast and the scroll viewed
+# by hand (4C1A = 5: no more patrols, the door is safe to rest).
+area 5:51
+norest
+search off
+trade NESSA MU SCROLL|FAELAR
+campcast FAELAR SHIELD|FAELAR

@@ -166,20 +166,23 @@ ORDER_HELP = """orders: one line per member (members not named: the tool's rules
   <MEMBER> use <ITEM WORD> [at x,y] [swap=<word>]   an item (wand, Javelin, Necklace, potion)
   <MEMBER> move x,y      walk there (no blow on the way; the rest of the turn by the rules)
   <MEMBER> attack x,y    walk to the figure on that cell and strike it
+  <MEMBER> scroll <SPELL> [at x,y ...]   that spell from one of his readied scrolls (aimed as cast)
+  <MEMBER> ready <ITEM WORD>   READY that item on his items page (the turn kept; e.g. BOW, then his next line)
+  <MEMBER> shoot x,y     AIM a readied bow at the figure on that cell (a helpless one too); no walk
   <MEMBER> guard | quick | rules
   (a member named again: that line at his next menu: after a move, or a hasted second turn)
   go                     no orders: the rules for everyone"""
 
 
 def parse_orders(text):
-    """{MEMBER: {"do": cast|use|move|attack|guard|quick|rules, "what": .., "cells": [(x, y)], "swap": ..}}"""
+    """{MEMBER: {"do": cast|scroll|use|ready|move|attack|shoot|guard|quick|rules, "what": .., "cells": [(x, y)], "swap": ..}}"""
     out = {}
     for line in text.splitlines():
         line = line.split("#", 1)[0].strip()
         if not line or line.lower() == "go":
             continue
         w = line.split()
-        verbs = ("cast", "use", "move", "attack", "guard", "quick", "rules")
+        verbs = ("cast", "scroll", "use", "ready", "move", "attack", "shoot", "guard", "quick", "rules")
         i = next((j for j, x in enumerate(w) if x.lower() in verbs), None)
         if i is None or i == 0:
             raise ValueError("no member or no order in %r" % line)
@@ -191,12 +194,12 @@ def parse_orders(text):
             j = [x.lower() for x in rest].index("at")
             cs = [tuple(int(v) for v in c.split(",")) for c in rest[j + 1:]]
             rest = rest[:j]
-        elif verb in ("move", "attack"):
+        elif verb in ("move", "attack", "shoot"):
             cs = [tuple(int(v) for v in c.split(",")) for c in rest]
             rest = []
-        if verb in ("move", "attack") and len(cs) != 1:
+        if verb in ("move", "attack", "shoot") and len(cs) != 1:
             raise ValueError("%s needs one cell x,y: %r" % (verb, line))
-        if verb in ("cast", "use") and not rest:
+        if verb in ("cast", "scroll", "use", "ready") and not rest:
             raise ValueError("%s needs a spell or item: %r" % (verb, line))
         o = {"do": verb, "what": " ".join(rest).replace("_", " ").upper(), "cells": cs,
              "swap": opt.get("swap", "").replace("_", " ").upper()}

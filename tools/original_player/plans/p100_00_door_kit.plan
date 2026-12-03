@@ -1,0 +1,10 @@
+# Player 100 (the Lead 08:20: every scroll, wand and potion planned for Dracandros), from p99o1_door_order (5:51 4,12):
+# GARRET's MU scroll (Minor Globe, Cloudkill, Hold Monsters: item affects 88 / 91 / 94) to NESSA, readied; NESSA's
+# one-spell scroll (Magic Missile) to FAELAR, so hers is the only MU scroll; then the door save.
+area 5:51
+norest
+search off
+trade GARRET MU SCROLL|NESSA
+trade NESSA SCROLL WITH|FAELAR
+ready NESSA +MU SCROLL
+checkpoint door_kit

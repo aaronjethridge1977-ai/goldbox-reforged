@@ -1789,7 +1789,10 @@ class Tactics:
                 sc["ok"][sig] = cur
             if sc["steps"] <= sc["n"]:
                 return "n", "tactics: %s's shot, scan %d of %d (at %s)" % (member, sc["steps"], sc["n"], sig)
-            ok = sorted(sc["ok"].values(), key=lambda f: (helpless(f), not _is_mage(f), not _is_leader(f), f["hp"]))
+            want = getattr(self, "want", None)
+            pref = want[1] if want and want[0] == member else None
+            ok = sorted(sc["ok"].values(), key=lambda f: (pref not in cells(f), helpless(f), not _is_mage(f),
+                                                          not _is_leader(f), f["hp"]))
             if not ok:
                 self.order, self.reach[member] = None, "none"
                 return "e", "tactics: %s: nothing to shoot: EXIT" % member
@@ -2302,6 +2305,26 @@ class Tactics:
             if cs:
                 self.cell_aim[member] = list(cs)
             return "u", "tactics: %s USEs %s (ordered)" % (member, what)
+        if do == "scroll" and "USE" in items:
+            # Player 100: a spell from a readied scroll (the `scrolls` path: each readied scroll's list until one has it)
+            self.use = {"member": member, "spell": what, "tried": set(), "row": None}
+            if cs:
+                self.cell_aim[member] = list(cs)
+            self.log("TACTICS %s uses a scroll: %s (ordered)" % (member, what))
+            return "u", "tactics: %s USEs a scroll (%s, ordered)" % (member, what)
+        if do == "ready" and "USE" in items:
+            # Player 100 (the Lead 08:20, Player 99's (b)): READY an item mid-fight (a bow for a helpless efreet out of
+            # reach): `uses ... ready`'s path: the items page, READY on the row, EXIT; the turn is kept (his next line)
+            u = {"member": member, "item": what, "when": "r", "round": 1, "vs": "", "aim": "", "swap": "",
+                 "hurt": 0, "ready": True, "done": False}
+            self.use = {"member": member, "item": u, "word": what, "phase": "reready", "n": 0}
+            self.log("TACTICS %s readies %s (ordered, round %d)" % (member, what, self.round))
+            return "u", "tactics: %s USE: ready %s (ordered)" % (member, what)
+        if do == "shoot" and "AIM" in items:
+            # Player 100: a bow's AIM at the figure on that cell first, helpless or not (_aim_shoot's `want`)
+            self.order, self.far, self.scan = [member, "ATTACK", 0], True, None
+            self.want = (member, tuple(cs[0]))
+            return "a", "tactics: %s shoots at %d,%d (ordered): AIM" % (member, cs[0][0], cs[0][1])
         p.note("tactics", "%s: the order %s isn't on his menu (%s): the rules" % (member, do, " ".join(items)))
         return None
 
