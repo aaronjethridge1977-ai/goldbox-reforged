@@ -1,0 +1,17 @@
+# Player 97, attached at 14,6 on level 2 (the note left): the laboratory's egg (14,11), the stairs down to level 1.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+answer DO YOU GO FORWARD|YES
+answer REACH INTO THE POOL|YES
+answer PULSES FAINTLY|YES
+answer PICK IT UP AND READ|NO
+walk 14,11 avoid 14,18
+walk 9,12 avoid 14,18
+keys stairs2 up
+checkpoint k_l1

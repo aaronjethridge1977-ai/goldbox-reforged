@@ -1,0 +1,22 @@
+# Player 97, attached on the roof (3,1; full after Burly, p97d3): checkpoint; the roof's stairs (3,1 facing N: forward
+# into them) down to level 4 (8,0); W to 7,0, the wyverns' door (6,0, ECL5.51 97F9: region 16, 6 wyverns, 8,070,
+# poison: TOMAS' Neutralize Poison); door spells; W in.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+checkpoint e_roof_full
+walk 3,2
+walk 3,1
+keys stairs up
+walk 7,0
+checkpoint e_wyvern_door
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 6,0
+checkpoint e_wyverns_won

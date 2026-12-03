@@ -315,6 +315,7 @@ def _ranged(mem, member):
 # "MOVE/ATTACK, MOVE LEFT = n", the arrows and Home / PgUp / End / PgDn step (a step into an enemy attacks it), Esc
 # back to the menu (ours' combat_screen.gd, from the lab).
 ADVANCE = [n.strip().upper() for n in os.environ.get("OP_ADVANCE", "ARN,BRAM,DORN").split(",") if n.strip()]
+ADVANCE_SET = "OP_ADVANCE" in os.environ    # Player 97: a plan's `advance` line (or OP_ADVANCE) names them
 DIRS = (("up", 0, -1), ("pgup", 1, -1), ("right", 1, 0), ("pgdn", 1, 1), ("down", 0, 1), ("end", -1, 1),
         ("left", -1, 0), ("home", -1, -1))
 
@@ -650,7 +651,8 @@ class Tactics:
               # fellows are the Fire Knives' thieves) stayed a foe to the doctrine: the fighters were ordered onto
               # him round after round and guarded): the ally figures by number too
               "ally_n": sorted(getattr(self, "allies", set())),
-              "prayed": bool(self.cast.get("PRAYER"))}
+              "prayed": bool(self.cast.get("PRAYER")),
+              "advance": list(ADVANCE) if ADVANCE_SET else []}
         if GATE and foes:
             ok, line = gate(party, foes)
             if line and line.split(" (")[0] != getattr(self, "_gate_last", None):

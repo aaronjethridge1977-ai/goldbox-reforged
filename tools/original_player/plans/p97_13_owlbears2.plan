@@ -1,0 +1,15 @@
+# Player 97, from p97j1_j_owlbear_door (13,2 on level 3, full): door spells (Bless, Prayer, Haste last), E into the
+# owl bears (14,2: 8 owl bears, 3 dark elf fighters, a dark elf cleric; p97j1 a wipe).
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+campcast ALWYN BLESS
+campcast TOMAS PRAYER
+campcast FAELAR HASTE
+walk 14,2
+checkpoint j_owlbears_won

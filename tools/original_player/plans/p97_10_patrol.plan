@@ -1,0 +1,19 @@
+# Player 97, from the roof (3,1, full): the patrols by the roof's stairs (the Cluebook: rest anywhere after four
+# patrols; ECL5.51 9A28: none after 4C1A passes 4): down the stairs (8,0), SEARCH on (45% a step), back and forth
+# 8,0 - 7,1 until one patrol is fought; then up to the roof by hand to rest.
+area 5:51
+tactics on
+advance GARRET
+default treasure e
+answer CLAIM YOUR TREASURE|NO
+norest
+search off
+answer THE STAIRS LEAD|YES
+answer WISH TO ENTER|NO
+checkpoint i_roof_full
+walk 3,2
+walk 3,1
+keys stairs up
+search on
+wander 8,0 7,1 1 nosleep
+search off
