@@ -1,0 +1,25 @@
+# Player 105, attached in the Shrine's cell (7,15; rested, Hold Monster memorized): N x5 to 7,10, W x3 to the hooded
+# woman at 4,10 (ECL4.33 87DE: needs Dimswart; shows every 2nd visit): DO YOU FOLLOW? YES -> the Cave (ECL4.34: 12,7
+# W, auto-walk to 5,7, Dexam's scene: its menu's answer is ignored (8150), the bond of Fzoul fades, 4CFF = 255).
+area 4:32
+alias 4:33
+alias 4:34
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer UNWASHED MINIONS|FLEE
+answer DO YOU FOLLOW|YES
+answer OFFER IS STILL OPEN|YES
+answer COMBAT WAIT FLEE ADVANCE PARLAY|WAIT
+step N
+step N
+step N
+step N
+step N
+step W
+step W
+step W
+checkpoint p_cave

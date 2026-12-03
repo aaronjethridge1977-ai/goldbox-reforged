@@ -1,0 +1,23 @@
+# Player 105, attached in the Shrine's cell (7,15, Dimswart along): search mode on, to 5,15, the secret door W
+# (ECL4.33 872D: each member rolls with search mode on), on to the altar 2,15 (8D78): OPEN DOOR (no Find Traps in
+# memory: the gas; single steps: the walk's route takes the 'D' doors for walls, and the pile anyway, 8E26 -> 8F0D), search off, back to the cell.
+area 4:32
+alias 4:33
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer OPEN DOOR DETECT TRAP EXIT|OPEN
+answer UNWASHED MINIONS|FLEE
+search on
+step N
+step W
+step S
+step W
+step W
+step W
+step W
+search off
+checkpoint o_altar

@@ -1,0 +1,11 @@
+# Player 105, attached in the Shrine of Bane (ECL4.33) at 7,14 after Olive: S into the cell 7,15, Dimswart (YES), a
+# checkpoint. The rest is by hand (the cell: rest chance 0, ECL4.33 84B7).
+area 4:32
+alias 4:33
+tactics on
+advance GARRET,DURGIN
+answer TAKE DIMSWART|YES
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+step S
+checkpoint n_dimswart

@@ -1,0 +1,16 @@
+# Player 105, attached at the altar (2,15): back to the cell 7,15 by single steps (E x4, N, E, S), search off.
+area 4:32
+alias 4:33
+tactics on
+advance GARRET,DURGIN
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer UNWASHED MINIONS|FLEE
+step E
+step E
+step E
+step E
+step N
+step E
+step S
+checkpoint o_cell
