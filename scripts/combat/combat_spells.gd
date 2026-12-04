@@ -1518,6 +1518,10 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 	if c.combatants[j].down:
 		return
 	var kind := kind_of(id)
+	var curse_mr := SpecialAffects.curse_magic_resistance()
+	if curse_mr and SpecialAffects.magic_resists(t, table.level(id),
+			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
+		dmg = 0                 # Curse: drawn first and always (special_affects.gd curse_magic_resistance)
 	dmg = SpecialAffects.element_damage(t, kind, dmg)
 	# Curse's 82 and 84, last in condition 6 (Talonius' Curse fxengine.pas InflictNonWeaponDamage, effhndlr.pas, read
 	# only; Combat Chat 91): 82's save is drawn for any fire or cold, the damage already 0 (immune to fire) too.
@@ -1538,7 +1542,7 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 	# squares are electricity and magic (GAME.OVR 0x29936: 0x6819 = 0x0C), so it is tried there too (Combat Chat 52,
 	# Player 48's p45i5 draw 6028: TYRANITHRAXUS's d100 after his save against GENHEERIS's bolt; ours drew none).
 	var magic_kind := (kind & SpecialAffects.MAGIC) != 0 or id in [20, 51, 60]
-	if dmg > 0 and magic_kind and SpecialAffects.magic_resists(t, table.level(id),
+	if dmg > 0 and magic_kind and not curse_mr and SpecialAffects.magic_resists(t, table.level(id),
 			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
 		dmg = 0
 	if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
@@ -1548,7 +1552,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 	if t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE) and table.level(id) > 0 and table.level(id) < 4:
 		return                  # Curse's 63, last in condition 6 (EffMinorGlobe: NullifyAttack, as 129's: no line)
 	if dmg <= 0:
-		c.message.emit("%s IS UNAFFECTED" % t.name)
+		if not curse_mr:
+			c.message.emit("%s IS UNAFFECTED" % t.name)
 		return
 	if id == 4 or id == 20:
 		# A touch spell's damage is the damage routine's line, its words and its burst (START.EXE 0x2B8B from 0x2C3C7):

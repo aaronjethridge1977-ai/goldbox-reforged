@@ -3566,6 +3566,9 @@ func _act_powers(i: int) -> void:
 			return
 		j = c.target
 		t = combatants[j]
+	if m.has_affect(SpecialAffects.CURSE_LIGHTNING) and round_no <= 4:
+		_throw_lightning(i)
+		return
 	if m.has_affect(0x53):
 		# Stoning gaze (0x10908): a readied Mirror turns it back on the gazer.
 		message.emit("%s GAZES..." % m.name)
@@ -3651,6 +3654,61 @@ func _breathe(i: int, j: int) -> void:
 			break
 	c.moves = 0
 	c.attacks = 0
+
+
+## Curse's Tyranthraxus (effect 132; Combat Chat 95: Talonius' Curse magic.pas EffThrowLightning, LightningAttackAt,
+## LightningPath, read only): while the round counter is under 4 (ours' round_no 1-4), "THROWS LIGHTNING", aimed as a
+## computer's Lightning Bolt (spell 51; with nobody to aim at, his own square), 16d6 on the aim's figure (himself
+## too), then a fresh 16d6 walked on 10 squares from it as Lightning Bolt's bolt (no first-bounce cost), each figure
+## saving vs spells for half; then his turn ends.
+func _throw_lightning(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	message.emit("%s THROWS LIGHTNING" % m.name)
+	var aim: Vector2i = c.cell
+	if magic != null:
+		var plan: Dictionary = magic._ai_plan(i, 51, true)
+		if not plan.is_empty():
+			aim = plan.cell
+		magic.reveal(m)
+	var lvl: int = m.caster_level(magic.table, 51) if magic != null else 6
+	var first := roll(16, 6, "lightning")
+	var state := {"last": occupant(aim)}   # the figure just hit (prevCr), none after a bounce
+	_curse_bolt_hit(aim, first, lvl, -1)
+	var dmg := roll(16, 6, "lightning bolt")
+	var hit_one := func(p: Vector2i) -> bool:
+		var wall := _curse_bolt_hit(p, dmg, lvl, int(state.last))
+		state.last = -1 if wall else occupant(p)
+		return wall
+	_bolt(c.cell, aim, 10, dmg, hit_one)
+	c.moves = 0
+	c.attacks = 0
+
+
+## A Curse bolt's hit on one square (LightningAttackAt): the figure there, unless it is `skip` (the one just hit),
+## saves vs spells, then the damage handlers (special_affects.gd curse_magic_resistance: magic resistance first, at
+## the thrower's level), half on the save; electricity, no line for 0. True at a wall.
+func _curse_bolt_hit(p: Vector2i, dmg: int, lvl: int, skip: int) -> bool:
+	var k := occupant(p)
+	if k >= 0 and k != skip and not combatants[k].down:
+		var t: PartyMember = combatants[k].who
+		var saved := _save(t, 4, 0)
+		var hit := dmg
+		if SpecialAffects.magic_resists(t, 0, func(): return roll(1, 100, "%s resists" % t.name), lvl):
+			hit = 0
+		hit = SpecialAffects.element_damage(t, SpecialAffects.ELECTRIC, hit)
+		if t.has_affect(SpecialAffects.CURSE_ABSORB_ELECTRIC):
+			roll(1, 8, "%s absorbs (dropped)" % t.name)
+			t.hp += 8
+			hit = 0
+		if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
+			hit = 0
+		if saved:
+			hit /= 2
+		if hit > 0:
+			message.emit(SpecialAffects.damage_words(t.name, hit, SpecialAffects.ELECTRIC))
+			hurt(k, hit, SpecialAffects.ELECTRIC | SpecialAffects.MAGIC)
+	return field != null and field.tile(p.x, p.y) > 0 and not field.walkable(p.x, p.y)
 
 
 ## The bolt's hit on one square (0x298D4): the figure standing there, if any, takes `dmg`
