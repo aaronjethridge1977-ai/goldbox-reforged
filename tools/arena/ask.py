@@ -52,6 +52,8 @@ def plan_lines(order, who, rnd, me):
         if not cells:
             return pre + ["%s %d use %s" % (w, rnd, order["what"])]
         return pre + ["%s %d use %s on %s" % (w, rnd, order["what"], at(cells[0]))]
+    if do == "throw":       # a missile or thrown weapon at the cell from where it stands (Combat Chat 97): no step first
+        return ["%s %d aim %s" % (w, rnd, at(cells[0]))]
     if do == "attack":
         c = cells[0]
         if me is not None and max(abs(me["x"] - c[0]), abs(me["y"] - c[1])) > 1:
