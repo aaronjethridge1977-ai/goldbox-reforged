@@ -1,0 +1,34 @@
+# Player 121, the XP trip: from p121c3_md_edge (Myth Drannor's edge, the overland, camp) to Essembra and its SEARCH
+# AREA (ECL1.80: Myth Drannor's list THE STANDING STONE (8E47); the Stone's 84A5 (PATROL FOREST, JOURNEY ON, CAMP) and
+# its list ASHABENFORD, ESSEMBRA, HILLSFAR, MYTH DRANNOR (8DDD); Essembra's edge (town 8) SEARCH AREA: 8189 -> 8655,
+# NEW_ECL 53 (ECL5.53: from town 8, 4C08 = 2, "A TWISTING CAVERN", 2,4 N). Fights on the road by key turns.
+# p121d0: in the cave at 2,3 N, 3 salamanders at once (won). p121d1 on: a camp save at Essembra's edge (slot H), then the
+# cave (ECL5.53 on search, every step: an encounter at 10%, x3 with SEARCH on; half of them the town's story (Essembra's
+# three: drawings, altar, then 6 owl bears and a drow (94A5)), else a band by depth (4C07), at most 9 (4C06) between
+# doors; with SEARCH on and no encounter, 50% "A BREATH OF FRESH AIR ... EXIT?": NO). The wander keeps off the doors
+# (a door of wall type 14 or 9 changes depth or leaves: 8303).
+area 5:53
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF MYTH DRANNOR|seq:md:j,Return
+answer AT THE STANDING STONES|seq:st:j,end,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st2:j,end,Return
+answer EDGE OF ESSEMBRA|seq:essave:c,s,h,n
+answer EDGE OF ESSEMBRA|SEARCH
+answer THANK HIM ATTACK LEAVE|THANK
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer BREATH OF FRESH AIR|NO
+answer ABOUT TO LEAVE|NO
+answer GREETINGS TRAVELLERS|NO
+fightcheck
+search on
+wander 2,2 4,2 6 nosleep
+checkpoint e1_cave6

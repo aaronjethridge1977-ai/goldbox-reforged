@@ -1,0 +1,33 @@
+# Player 121, the XP trip: out of Essembra's cave and on to Ashabenford's (ECL5.53 from town 2: 4C08 = 1, "A DARK PIT",
+# 2,4 N; its story (8F79, 4C22): a note, the ashen remains' pile (904B), the young man and the skeletal form (monster 60,
+# 9187), then the man's gem: 4 of monster 57 and 5 of 52 (9290) and the gem's pile (92D9)). From p121e0_rb6 (Essembra's
+# cave 3,2 E, rested). Out by "A BREATH OF FRESH AIR ... EXIT?" YES (ECL5.53 878B: with SEARCH on and no encounter, 50%
+# a step), the bands on the way fought; Essembra's list HAP, THE STANDING STONE (8E32 has ESSEMBRA's: 8E10); the Stone's
+# ASHABENFORD first; Ashabenford's edge: a camp save (slot H), then SEARCH AREA.
+# p121f0: the heal's rests in the cave drew bands (no checkpoint after them) and stopped at 5: norest from p121f1.
+area 5:53
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer BREATH OF FRESH AIR|YES
+answer ABOUT TO LEAVE|YES
+answer GREETINGS TRAVELLERS|NO
+answer CLAIM YOUR TREASURE|NO
+answer EDGE OF ESSEMBRA|seq:ess:j,end,Return
+answer AT THE STANDING STONES|seq:st:j,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st2:j,Return
+answer EDGE OF ASHABENFORD|seq:asave:c,s,h,n
+answer EDGE OF ASHABENFORD|SEARCH
+answer THANK HIM ATTACK LEAVE|THANK
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+fightcheck
+norest
+search on
+wander 2,2 4,2 20 nosleep

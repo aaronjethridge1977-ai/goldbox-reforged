@@ -1,0 +1,29 @@
+# Player 121, the XP trip: from p121b1's g9_glen (the Glen, 15,12 W, in from the ruins' west edge) to the wilderness by
+# the north edge (ECL6.64 on move: C04D 0, 2, 3 -> 8187 "HEADING TOWARD THE WILDERNESS ... DO YOU CONTINUE?" YES:
+# NEW_ECL 80; 1 is the ruins' path). Every Glen event avoided (the graves, the webs, the spiders' nests, the thri-kreen). p121c0: the knights
+# (ECL6.64 84F7, 12,12) loop on WAIT; a wandering band; every answer but ADVANCE leaves (9ACF): FLEE.
+area 6:64
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer HEADING TOWARD THE WILDERNESS|YES
+answer TRAVEL VIA A PATH|TURN
+answer FLEE PARLAY|PARLAY
+answer INSECTS|WAIT
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who2:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who3:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who4:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who5:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who6:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who7:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who8:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer COMBAT WAIT FLEE ADVANCE|FLEE
+answer WAIT ATTACK FLEE|WAIT
+answer EDGE OF MYTH DRANNOR|seq:mdsave:c,s,h,n
+walk 15,0 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
+step N
+checkpoint w0_md_edge

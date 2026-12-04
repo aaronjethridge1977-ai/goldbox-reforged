@@ -1316,6 +1316,49 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 121 (2026-12-04): Curse: the XP trip (the Lead's (1)), stopped by the Lead at Ashabenford's edge; +28,016 party XP
+
+Lab `p121/` (`run.sh <run> <start> <plan> <seed>`: a plan through `p113/cq.sh` in the background, pid in `p121/<run>.pid`;
+`peek.sh <run>`: one look (a key turn waiting, the end, or the last notes); `wait.sh` / `turn.sh`: as Player 120's,
+the whole field; `autogo.sh <run>`: `go` (the doctrine) at every key turn while the run lives; `stop.sh`; `xp.py <start>`:
+each member's XP from record +0x127; `ecl5_53.txt`: the Search Area's script; `reload.txt`). Plans `p121_01`-`p121_07`.
+
+**The route as run (from `p117c_door_set`, the ruins' door after p117a2's guards and pile, on `p116a_door_read`'s line):**
+(1) **the rakshasas' band (ECL6.66 event 10, 1,3: 6 rakshasas, 8 margoyles) left**: p121a0 and a1 (seeds 121011-12)
+both lost TOMAS in round 1, the second time out of contact (the rakshasas' spells); both mages struck before their menus
+once; the clouds took no margoyle; rakshasas carry fx129 (immune to spells). (2) Out by the ruins' west edge (event 1,
+Tirsheya, is on the only way to 0,12) to the Glen at 15,12 (`p2start/p121b1_g9_glen`); the Glen's north edge to the
+overland (the knights, a wandering band: every answer but ADVANCE leaves, 9ACF; the thri-kreen: PARLAY, TYRANTHRAXUS):
+`p2start/p121c3_md_edge`. (3) The Standing Stone, Essembra, SEARCH AREA: **Essembra's story ran in the first steps
+(drawings, altar, then 6 owl bears and a drow mage: won; Short Sword +1, Drow Chain Mail +3, Drow Long Sword +3, Arrows
++2)**: `p2start/p121d1_cave_w5`, rested: `p121e0_rb6`. Depth-0 bands met: salamanders, owl bears, dark elves, a wyvern.
+(4) Out by "A BREATH OF FRESH AIR" and on to Ashabenford: **`p2start/p121f1_asha_edge`** (camp at Ashabenford's edge;
+p121f1 went on into the Dark Pit and read its first story step, the note: not kept), where the Lead stopped the trip (14:03: Combat 97's arena
+loses at Tyranthraxus at +1 to +3 levels and triple HP).
+
+**XP (record +0x127):** `p117c_door_set` 1,667,118 -> `p121f1_asha_edge` **1,695,134** (+28,016): GARRET 385,177,
+DURGIN 153,480, ALWYN 319,414, TOMAS 336,670, NESSA 325,305, FAELAR 175,088. **Levels unchanged** (GARRET F9, DURGIN
+F8/T9, ALWYN C9, TOMAS C9, NESSA MU10, FAELAR F7/MU9); nobody trained (NESSA's MU11 is 375,001). No hall reached.
+
+**The Search Area (*code*, ECL5.53; the lab's dis):** the town's index picks the cave (4C08: Shadowdale 0 "A DANK
+CAVERN", Ashabenford 1 "A DARK PIT", Essembra 2 "A TWISTING CAVERN"; one map, block 53). Every step runs its "search"
+block: an encounter at 10% (5% on cells 192+), **x3 with SEARCH on**; half are the town's story while its counter lasts
+(Shadowdale 4C21: a wounded man, a drow band (4 + 1 + 1), the drow's main force with a pile, a maiden and 2 black
+dragons, YES twice: the 4000 pile and out; Ashabenford 4C22: a note, the ashen remains' pile, the young man and the
+skeletal form (monster 60), the man's gem: 4 of 57 and 5 of 52 and the gem's 15; Essembra 4C23: drawings, altar, owl
+bears and a drow), else a band by depth (4C07) at 60 + 10 x depth strength, at most 9 (4C06) between doors. With
+SEARCH on and no encounter, 50%: "A BREATH OF FRESH AIR ... EXIT?". Rests are interrupted by bands (87D4); doors of
+wall type 14 or 9 change depth or lead out (8303); in the Dark Pit the wander found itself at 3,7
+soon after the entry (2,4 N), with no route to its 2,2 (Essembra's wander squares).
+
+**Reloads: 5** (`p121/reload.txt`): a0, a1 (TOMAS dead, the rakshasas); e1 (a wyvern's sting killed DURGIN, 49/49, in
+round 1); e2 (**a fight that went on with every listed foe dead**: the field read listed three salamanders, all 0 HP,
+status 6, and the battle ran on; not waited out: P8, the 15-round ending; stopped at 300 keys); f0 (the heal's rests in
+the cave drew bands with no checkpoint after them, DURGIN to 0 twice, and stopped at 5 interruptions). **Tool limits
+(open):** `heal` in a cave whose rests draw bands loses those fights (use `norest`, or rest on the overland); a fight
+with a foe the field doesn't list stalls the rules (GUARD) toward the 15-round ending; `wander` counts the CONTINUE
+rounds as fights. A difference from the original needing a code change: no.
+
 ## Player 120 (2026-12-04): Curse: the Lead's (2), margoyle-first, at Tyranthraxus: five counted tries lost; 15 rounds without a blow end the fight and run the game's ending
 
 Lab `p120/` (as `p119/`): `next.sh <prefix> <seed> <max>` reloads (logged in `reload.txt`) **only when a member is down

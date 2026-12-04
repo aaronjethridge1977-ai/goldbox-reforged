@@ -1,0 +1,36 @@
+# Player 121, the XP trip: out of the ruins, from p117c_door_set (7,1 N). p121a0, a1 (p121_01, seeds 121011-12): the
+# rakshasas' band (event 10) killed TOMAS in round 1 both times (the margoyles in contact, the rakshasas' spells; the
+# clouds took none): left. The west edge (ECL6.66 on move, C04D 3: 8177, "HEADING INTO THE GRAVEYARD", YES) to the Glen;
+# event 1 (1,12, Tirsheya: Player 115's answers) is on the only way to 0,12.
+area 6:66
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer DO YOU FLEE|NO
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer HEADING INTO THE GRAVEYARD|YES
+answer EDGE OF MYTH DRANNOR|ENTER
+answer FLEE PARLAY|PARLAY
+answer INSECTS|WAIT
+answer COMBAT WAIT FLEE ADVANCE|WAIT
+answer GREET FLEE ATTACK|GREET
+answer ACCEPT REJECT KILL FLEE|ACCEPT
+answer LOOT GRAVE REBURY SKELETON GO|REBURY
+answer LOOT REPLACE IN CRYPTS IGNORE|REPLACE
+answer GO UPSTAIRS TAKE ARMOR ATTACK RETREAT|GO
+answer ENTER IT SPEAK HACK IT RETREAT|RETREAT
+answer AGREE REFUSE PAYMENT DISAGREE|AGREE
+answer ENTER THE BUILDING|YES
+answer TRAVEL VIA A PATH|PATH
+answer WAIT ATTACK FLEE|WAIT
+answer WILL YOU GO WITH HIM|NO
+answer GO TO THE RESCUE|YES
+answer RESIDES HERE IN SPLENDOR|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+walk 0,12 avoid 2,3,5,7,8,9,10,11,12,13
+step W
+checkpoint g9_glen
