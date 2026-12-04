@@ -3602,6 +3602,10 @@ func _run_program() -> void:
 			var won_cell := String(GameData.game().get("party_menu", {}).get("won_cell", ""))
 			_party_menu.game_won = won_cell != "" and _vm.read_var(won_cell.hex_to_int()) != 0
 			_party_menu.open(_party, _vm.read_byte(EclVM.TRAINING_MASK))
+			# Main chat 194 (DOSBox, check 718: Ashabenford's HALL, BEGIN ADVENTURING: the village menu comes back with
+			# INN lit, ours HALL): the hall's member list opens as a list, which puts the shared highlight on the first
+			# word (Talonius' Curse menucore.pas MenuVertical, read only). Curse's rule; Pool's hall not looked at.
+			EclVM.menu_first()
 			_dev_reseed([_party_menu._rng])
 		9:
 			_vm.close_program()
