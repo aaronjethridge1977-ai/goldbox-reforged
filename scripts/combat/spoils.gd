@@ -45,6 +45,7 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 	# head, one by one, so they come first and in reverse order, the last figure's last item at the top
 	# (Combat Chat 16; DOSBox, the Player's p11t1: DIRTEN's items listed last to first after the fight).
 	var theirs: Array[GameItem] = []
+	var all_items: bool = GameData.game().get("monster_items_all", false)
 	for m in defeated:
 		var pm: PartyMember = m
 		s.fought = true
@@ -56,7 +57,9 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 		if OS.has_environment("APDBG"):
 			print("   spoils: %s status %d hp %d items %s" % [pm.name, pm.status, pm.hp, ", ".join(pm.items.map(func(x): return "%s/%d/n%d/r%d" % [x.name, x.price, x.count, 1 if x.readied else 0]))])
 		for it in pm.items:
-			if it.price == 0 and (kept >= 8 or _d10() > 3):
+			# Curse puts every one on the pile, no d10 and no cap (game.json monster_items_all; Talonius' Curse postcbt.pas
+			# DetermineLootExp, read only; Combat Chat 93, h5: the original drew nothing after the win, ours two d10s).
+			if it.price == 0 and not all_items and (kept >= 8 or _d10() > 3):
 				continue
 			kept += 1
 			var c := it.copy()
