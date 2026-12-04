@@ -136,6 +136,9 @@ var outdoors := false
 ## from its terrain table: CurseWild, main chat 192).
 var wild_walk: Array = WILD_WALKABLE
 var wild_clear: Array = WILD_CLEAR
+## Curse's overland field: each picture's terrain cost (the terrain table's first byte; a step costs it x 2, x 3
+## diagonally). Empty: every ground costs 1 (Pool's fields; main chat 193).
+var wild_cost: Dictionary = {}
 var _terrain := 0
 var _ecl_4ab3 := 0
 var _slot := 0      # an unset terrain's flags: the stack byte 0xCE75 reads (see _flags)
@@ -181,6 +184,7 @@ func _die(roll: Callable, n: int, ret: int) -> int:
 ## under the band square, `ecl_4ab3` ECL word 0x4AB3, `roll` the fight's die (1..n).
 func make_wild(terrain: int, ecl_4ab3: int, roll: Callable) -> void:
 	outdoors = true
+	wild_cost = {}
 	_terrain = terrain & 0xFF
 	_ecl_4ab3 = ecl_4ab3
 	cells.fill(FLOOR)
@@ -473,3 +477,10 @@ func _draw_square(dx: int, dy: int) -> void:
 	_put(o, 0, 6, f6)
 	_put(o, 1, 5, g5)
 	_put(o, 1, 6, g6)
+
+
+## The terrain cost of cell (x, y): Curse's overland field by its picture (CurseWild), else 1 (main chat 193).
+func ground_cost(x: int, y: int) -> int:
+	if wild_cost.is_empty() or not in_bounds(x, y):
+		return 1
+	return int(wild_cost.get(tile(x, y), 1))

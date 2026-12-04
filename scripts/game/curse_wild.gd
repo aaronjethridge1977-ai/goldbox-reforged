@@ -13,7 +13,8 @@ extends RefCounted
 ##   the ground's features on every grass cell, by a weight (50, plus 10 for 0x10, 30 for 0x20, 20 for 0x40, less 10
 ##   for 0x04, 20 for 0x02, 50 for 0x80) that picks one of five sets of odds.
 ## The field's cells hold terrain numbers; the battlefield keeps each one's picture (the terrain table's fourth
-## byte), and a picture can be stood on when its terrain's cost isn't 255 and seen across when its blocking byte is 0.
+## byte), and a picture can be stood on when its terrain's cost isn't 255 and seen across when its blocking byte is 0
+## (the field's terrains' rules only; a step costs the terrain's first byte x 2, x 3 diagonally: Battlefield.wild_cost).
 
 const GRASS := 23          # the fill; its picture (22) is the open ground the trees and the features test
 const OPEN_PICTURE := 22
@@ -74,15 +75,25 @@ static func build(field: Battlefield, game_path: String, location: int, roll: Ca
 	_features(t, cls, roll)
 	var walk: Array = []
 	var clear: Array = []
-	for n in _terrain.size() / 4:
-		var p := picture(n + 1)
-		if _info(n + 1, 0) != 255 and not p in walk:
+	var cost := {}
+	# From the terrains this field holds only: the table's terrains 1-31 reuse the overland's pictures with other
+	# rules (picture 4 is T5's open ground and T36's tree top, 10 T11's ground and T42's tree, 16 T17's cost 1 and
+	# T48's 2), while the field's own (23, 32-65) give each picture one cost and one blocking (main chat 193, check
+	# 706's draws: FAELAR saw 7 foes through tree tops where the original saw 5).
+	var used := {}
+	for v in t:
+		used[v] = true
+	for v in used:
+		var p := picture(v)
+		if _info(v, 0) != 255 and not p in walk:
 			walk.append(p)
-		if _info(n + 1, 2) == 0 and not p in clear:
+			cost[p] = _info(v, 0)
+		if _info(v, 2) == 0 and not p in clear:
 			clear.append(p)
 	field.outdoors = true
 	field.wild_walk = walk
 	field.wild_clear = clear
+	field.wild_cost = cost
 	for i in t.size():
 		field.cells[i] = picture(t[i])
 	return true

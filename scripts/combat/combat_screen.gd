@@ -1778,6 +1778,10 @@ func _after_player_action(what: String) -> void:
 		# GAME.OVR 0xA478 -> START.EXE 0xBA:0x1693: "Blocked" on row 24 in green for the message pause, then the
 		# MOVE line again (Combat Chat 40; was CAN'T GO THERE, not an original string).
 		_say("BLOCKED")
+	elif what == "refused":
+		# Curse: a step dearer than the movement left, the movement kept, the figure turned (Combat Chat 81, DOSBox:
+		# a game-speed pause on row 24, then the MOVE prompt back; main chat 193).
+		_say("CAN'T GO THERE")
 	elif what == "no attacks":
 		_on_message("CAN'T GO THERE")    # an enemy's square with no attacks left: not yet seen in the original
 	elif what == "fell":
