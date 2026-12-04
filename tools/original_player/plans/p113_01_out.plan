@@ -1,0 +1,20 @@
+# Player 113, from the rest after Dexam (p113_00_camp.plan, then memfill and REST by hand, a camp SAVE): the walk to the exit at 11,15 (ECL4.34 8465 -> 9305: Olive, NEW_ECL 81). The placed fights left on the
+# way (minotaurs and priests at 8A0E, manticores at 8B34) by key turns; the events the earlier walks avoided avoided.
+# norest and fightcheck: no rest by the tool after a fight (p113w4's rested at 8,14 without a save and drew two bands);
+# a checkpoint after each won fight, the rest by hand from it.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer LOCKED. BASH PICK EXIT|PICK
+answer LOCKED. BASH EXIT|BASH
+answer SNEAK PAST|SNEAK
+campcast TOMAS BLESS
+campcast ALWYN PRAYER
+norest
+fightcheck
+walk 11,15 avoid 7,8,15,16,17,18,20,21,22
+checkpoint c_out

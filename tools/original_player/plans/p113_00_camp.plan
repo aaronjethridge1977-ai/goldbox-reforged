@@ -1,0 +1,10 @@
+# Player 113, from p113h5_dexam_won (2,11 S, Dexam dead, the Amulet taken): a camp save first (the Lead's Cave rest:
+# save first, reload a lost interruption) and ALWYN's cures on GARRET and TOMAS; memfill, REST and the camp SAVE follow
+# by hand (a plan's `memorize` runs only at an inn).
+area 4:33
+alias 4:34
+checkpoint a_saved
+campcast ALWYN CURE SERIOUS WOUNDS|GARRET
+campcast ALWYN CURE LIGHT WOUNDS|TOMAS
+campcast ALWYN CURE LIGHT WOUNDS|TOMAS
+checkpoint b_cured

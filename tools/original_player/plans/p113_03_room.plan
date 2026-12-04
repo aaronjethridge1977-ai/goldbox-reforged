@@ -1,0 +1,12 @@
+# Player 113, from p113w2_won412 (4,12 after the minotaurs and priests, GARRET 28/90, DURGIN 4/49): to the room at
+# x 5-8, y 6-9, where ECL4.34's rest handler (8482) sets the rest chance to 100/1 against 25/96 elsewhere; the rest
+# there by hand. Dexam's squares (16, 17) are spent (4C03 = 1).
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+walk 11,15 avoid 7,8,15,16,18,20,21,22
+checkpoint d_room
