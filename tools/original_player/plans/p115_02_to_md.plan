@@ -1,0 +1,24 @@
+# Player 115, from p115c_voonlar_kit (Voonlar's edge, camp; the store's loadout pass done): the way to Myth Drannor on
+# Jeremy's go (the Lead's note 2026-12-04 07:31). ECL1.81 8A43: Voonlar's list SHADOWDALE first; ECL1.80 8D17:
+# Shadowdale's ASHABENFORD second; 8D4B: Ashabenford's THE STANDING STONE third; 8DDD: the Stone's MYTH DRANNOR fourth
+# (the Helm 4C59 and the Amulet 4C5A taken); the Stone's man (82E0): THANK HIM; Myth Drannor's edge ENTER (85C8 ->
+# NEW_ECL 64, the Burial Glen). Fights by key turns; an unknown menu stops the run (the band rule by hand).
+area 2:4
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF VOONLAR|seq:v:j,Return
+answer EDGE OF SHADOWDALE|seq:s:j,end,Return
+answer EDGE OF ASHABENFORD|seq:a:j,end,end,Return
+answer THANK HIM ATTACK LEAVE|THANK
+answer PATROL FOREST JOURNEY ON CAMP|seq:st:j,end,end,end,Return
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer ACCEPT REFUSE COMBAT|ACCEPT
+# p115d2: the bridge keeper (ECL1.80 9AAA): as p105_02's answers
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer EDGE OF MYTH DRANNOR|seq:mdsave:c,s,h,n
