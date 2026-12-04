@@ -82,6 +82,8 @@ var _scr: GameScreen
 var _note := Label.new()               # what happened, for the bot's log
 var _row24 := ""                       # P57: training's refusal, on row 24 for a moment
 var _row24_color := GameScreen.YELLOW
+var _row24_bg := -1                    # the note's background (-1 black): Curse's DOESN'T QUALIFY. is red on white
+var _classes: Array[int] = []          # HUMAN CHANGE CLASSES' list (ClassChange; main chat 185)
 var _sheet: CharacterSheet
 var _rng := RandomNumberGenerator.new()
 
@@ -249,6 +251,22 @@ func _refresh() -> void:
 			_scr.text(0, 24, "CHOOSE SPELL:", MAGENTA)
 			var words := _learn_menu()
 			_scr.menu_line(24, words, 14, EclVM.menu_lit(words.size()))
+		"change_class":
+			# Curse's PICK NEW CLASS (DOSBox, lab data/c185/cc k02): the label magenta on row 2, the classes from row 3, the
+			# lit one in inverse; SELECT EXIT on row 24, SELECT lit.
+			_scr.text(1, 2, String(ClassChange._cfg().get("title", "PICK NEW CLASS")), MAGENTA)
+			for i in _classes.size():
+				var s := ClassChange.class_name_of(_classes[i], game_path)
+				if i == _cursor and GameScreen.inverse_highlight():
+					_scr.text_inverse(1, 3 + i, s, GameScreen.WHITE)
+				else:
+					_scr.text(1, 3 + i, s, GameScreen.WHITE if i == _cursor else GameScreen.GREEN)
+				_scr.list_line(3 + i, i)
+			_scr.list_chosen(_cursor)
+			if _row24 != "":
+				_scr.text(0, 24, _row24, _row24_color)
+			else:
+				_scr.menu_line(24, CHANGE_MENU, 0, EclVM.menu_lit(CHANGE_MENU.size()))
 		_:
 			_draw_party()
 			var items := _items()
@@ -256,7 +274,10 @@ func _refresh() -> void:
 				_scr.menu_line(12 + i, [items[i]], 2, -1)
 			match _mode:
 				"menu":
-					if _row24 != "":
+					if _row24 != "" and _row24_bg >= 0:
+						_scr.text_inverse(0, 24, _row24, _row24_bg)
+						_scr.text(0, 24, _row24, _row24_color)
+					elif _row24 != "":
 						_scr.text(0, 24, _row24, _row24_color)
 					else:
 						_scr.text(0, 24, "CHOOSE A FUNCTION", MAGENTA)
@@ -286,6 +307,38 @@ func _refresh() -> void:
 	_scr.update()
 
 
+const CHANGE_MENU := ["SELECT", "EXIT"]
+
+
+## HUMAN CHANGE CLASSES (Curse; ClassChange): the classes the lit member may take, or "<NAME> DOESN'T QUALIFY." (red
+## on white) for a moment.
+func _change_class() -> void:
+	var m := _who()
+	if m == null or game_path == "":
+		return
+	_classes = ClassChange.choices(m, game_path)
+	if _classes.is_empty():
+		_say_24(String(ClassChange._cfg().get("no_class", "%s DOESN'T QUALIFY.")) % m.name, 4, false, 0.225, GameScreen.WHITE)
+		return
+	_cursor = 0
+	_pick = 0
+	_mode = "change_class"
+	_refresh()
+
+
+## The pick made: the change, "<NAME> IS NOW A 1ST LEVEL <CLASS>." (light green) on row 24 for a moment over the list,
+## then the hall's menu.
+func _change_class_to(i: int) -> void:
+	var m := _who()
+	var c := _classes[i]
+	ClassChange.apply(m, c, game_path, tables, spells, types)
+	m.recalculate(types)
+	var msg := String(ClassChange._cfg().get("done", "%s IS NOW A 1ST LEVEL %s.")) % [m.name, ClassChange.class_name_of(c, game_path)]
+	_note.text = msg
+	await _say_24(msg, GameScreen.GREEN)
+	_show_menu()
+
+
 func _show_menu() -> void:
 	_mode = "menu"
 	_refresh()
@@ -313,9 +366,10 @@ func _open_save_list() -> void:
 ## (main chat 124, DOSBox at 3:11 at speed 4: TRAINING COSTS 1000 GP. 0.2-0.9 s; at speed 0 it lasts no time).
 ## The wait reads no keys (a plain Delay): one typed meanwhile stays in the BIOS buffer and the menu after takes the
 ## last (main chat 125, DOSBox at 3:11, speed 4: End, End during TRAINING COSTS 1000 GP. moved the light once).
-func _say_24(text: String, color: int = GameScreen.YELLOW, then_blank := false, per_speed := 0.225) -> void:
+func _say_24(text: String, color: int = GameScreen.YELLOW, then_blank := false, per_speed := 0.225, bg := -1) -> void:
 	_row24 = text
 	_row24_color = color
+	_row24_bg = bg
 	_noting = true
 	_refresh()
 	await SafeWait.secs(self, CampScreen.TEXT_SPEED * per_speed)     # P104: speed 4's pace whatever SETTINGS says
@@ -667,6 +721,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				_who().spell_book[_list[_cursor] - 1] = 1
 				_note.text = "%s LEARNS %s." % [_who().name, spells.names[_list[_cursor]].to_upper()]
 				_show_menu()
+		"change_class":
+			if (up or down) and not _classes.is_empty():
+				_cursor = posmod(_cursor + (1 if down else -1), _classes.size())
+				_refresh()
+			elif key == KEY_LEFT or key == KEY_RIGHT or key == KEY_COMMA or key == KEY_PERIOD:
+				EclVM.menu_step(CHANGE_MENU.size(), -1 if key in [KEY_LEFT, KEY_COMMA] else 1)
+				_refresh()
+			elif key == KEY_S or (enter and EclVM.menu_lit(CHANGE_MENU.size()) == 0):
+				_change_class_to(_cursor)
+			elif key == KEY_E or esc or (enter and EclVM.menu_lit(CHANGE_MENU.size()) == 1):
+				_show_menu()
 		"add_from":
 			var words := _add_words()
 			var word := ""
@@ -902,6 +967,9 @@ static func _is_evil(m: PartyMember) -> bool:
 
 
 func _function(item: String) -> void:
+	if item != "" and item == String(_menu_cfg().get("change_class", "")):
+		_change_class()
+		return
 	match item:
 		"CREATE NEW CHARACTER":
 			if game_path != "":
