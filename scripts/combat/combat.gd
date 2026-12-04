@@ -1702,6 +1702,11 @@ func free_attacks(i: int, to: Vector2i) -> void:
 		# guard attacks (Player 18, p18a5 draw 11293: a goblin guard asleep struck BRAM in ours; Jeremy's P79).
 		if CombatSpells.held(e.who):
 			continue
+		# Nor one that can't target the mover (an invisible one, unless it sees invisible): Pool v1.3's
+		# MoveOpportunityAttacks and Curse's AttacksOfOpportunity ask CanAttackTarget / CanTarget next (Talonius' rebuilds,
+		# read only; Combat Chat 99, Player 123's p123b0 draw 2134: invisible NESSA stepped away from a margoyle, no blow).
+		if not targetable(j, i):
+			continue
 		# Not at its back: GAME.OVR 0x132E7 tries d = facing - 2 .. facing + 2 and asks 0x300CD whether the
 		# mover lies in d's wedge from the two figures' own cells (DS:0x5F27 / 0x5F28, a large figure's
 		# anchor), as 0x14E38 does; not the first wedge from their closest cells.
@@ -3818,6 +3823,14 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 	var budget := reach * 2
 	var sgn := 1
 	var last := occupant(aim)
+	# Curse (game.json curse_bolt; Talonius' Curse magic.pas LightningPath / LightningAttackAt, read only; Combat Chat 99,
+	# Player 123's p123c0 draw 756 and p123d0 draw 172): the budget loses only the steps since the last stop (lastDist,
+	# a byte kept across a bounce, so the first stop after one wraps it and ends the bolt), and a wall turns the bolt only
+	# in a 3D area (VIEW_3D: taken as 1, the fights so far are all in one) when the last square didn't (`blocked`, cleared
+	# on each plain square walked).
+	var curse: bool = GameData.game().get("curse_bolt", false)
+	var last_dist := 0
+	var blocked := false
 	while budget > 0:
 		var end := aim + (aim - from) * sgn * budget
 		var w := _walker(aim, end)
@@ -3828,6 +3841,8 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 				var moved := _walk_step(w)
 				var fig := occupant(w.cur)
 				var ground: int = field.tile(w.cur.x, w.cur.y) if field != null else 1
+				if curse and ground > 0 and (field == null or field.walkable(w.cur.x, w.cur.y)):
+					blocked = false
 				if not moved or (fig >= 0 and fig != last) or ground <= 0 \
 						or (field != null and not field.walkable(w.cur.x, w.cur.y)):
 					break
@@ -3839,6 +3854,9 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 			if ground2 <= 0:
 				budget = 0
 			var wall: bool = hit.call(cur) if hit.is_valid() else _bolt_hit(cur, dmg)
+			if curse:
+				wall = wall and not blocked
+				blocked = wall
 			if wall:
 				if first:
 					var back := _walker(cur, from)
@@ -3850,7 +3868,12 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 				aim = cur
 				sgn = -sgn
 				last = -1
-			budget = 0 if int(w.steps) >= budget else budget - int(w.steps)
+			if curse:
+				last_dist = (int(w.steps) - last_dist) & 0xFF
+				budget = budget - last_dist if last_dist < budget else 0
+				last_dist = int(w.steps) & 0xFF
+			else:
+				budget = 0 if int(w.steps) >= budget else budget - int(w.steps)
 			if wall or budget <= 0:
 				break
 	return
