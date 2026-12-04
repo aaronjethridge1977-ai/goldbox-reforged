@@ -1566,7 +1566,7 @@ var step_ally := -1            # the teammate a step ran into ("ally": the scree
 ## Steps the active combatant one cell in direction `dir` (0..7, 0 = up, clockwise), or
 ## attacks whoever stands there. Returns "moved", "attacked", "fell" (brought down by a
 ## free attack on the way), "ally" (a teammate there: `step_ally`), "edge" (off the field: Flee?),
-## "blocked" or "no moves".
+## "blocked", "no moves" or (Curse) "refused".
 func step(dir: int) -> String:
 	if active < 0:
 		return "blocked"
@@ -1594,7 +1594,12 @@ func step(dir: int) -> String:
 	if not fit[0]:
 		# A wall: "Blocked" (GAME.OVR 0xA466: the ground's cost, DS:0x2744, over the movement left; 0xFF a wall).
 		return "blocked"
-	var cost := 3 if dir % 2 == 1 else 2
+	var cost := step_cost(to, dir)
+	if cost > c.moves and GameData.game().get("step_dearer_refused", false):
+		# Curse (Combat Chat 81, DOSBox, the tavern brawl's poked terrain): a step dearer than the movement left is
+		# refused with CAN'T GO THERE, the movement kept and the figure turned to the key's direction.
+		c.dir = dir
+		return "refused"
 	if cost > c.moves:
 		# GAME.OVR 0x12F0D: a step dearer than the movement left takes none and ends the movement (the
 		# MOVE loop 0xA236 then ends: the menu without MOVE). Combat Chat 39, Player 39's p37i1: ARN, 2
@@ -2729,6 +2734,14 @@ func _gets_away(i: int, say_blocked: bool = true) -> bool:
 	return away
 
 
+## A step's cost in half-moves: 2, or 3 diagonally, times the ground's terrain cost (Curse's overland field: scrub,
+## rocks and the river bank 2, the river 4; the figure's own square only, a large one's too; Talonius' Curse v1.3
+## cbtacts.pas CombatMoveCreature, read only; main chat 193). Every other field's ground costs 1.
+func step_cost(to: Vector2i, dir: int) -> int:
+	var g := field.ground_cost(to.x, to.y) if field != null else 1
+	return (3 if dir % 2 == 1 else 2) * g
+
+
 ## Could the computer step in direction `dir`? It needs more movement left than the cost.
 func _can_step(c: Dictionary, dir: int) -> bool:
 	var fit := fits(combatants.find(c), c.cell + DIRS[dir])
@@ -2737,7 +2750,7 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 	# GAME.OVR 0xB235 (side chat 2): the step is allowed when the movement left is at least its
 	# cost (2, or 3 diagonally); the original's computer does spend its last half-moves (lab:
 	# Phineas used all 20 of his).
-	var cost := 3 if dir % 2 == 1 else 2
+	var cost := step_cost(c.cell + DIRS[dir], dir)
 	# Into a Stinking Cloud (ground 0x1E) the step costs the moves left + 1, so the computer never takes it,
 	# unless the mover already has effect 0x20, 0x1E, 0x6F or 0x7D (GAME.OVR 0xB304-0xB375; Combat Chat 34:
 	# the spell lab's Slums orcs walked round the cloud).

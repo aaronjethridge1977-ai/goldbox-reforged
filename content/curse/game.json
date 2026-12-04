@@ -19,6 +19,7 @@
 	"aim_exit_casts": true,
 	"step_morale": true,
 	"step_cost_under": true,
+	"step_dearer_refused": true,
 	"approach_sectors": true,
 	"aim_one_try": true,
 	"curse_bolt": true,
