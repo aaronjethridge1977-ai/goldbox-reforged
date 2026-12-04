@@ -99,7 +99,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    data/c185/mag). Not yet seen: CAST's and SCRIBE's lists, DISPLAY, the VIEW sheet's SPELLS page.
    **Main chat 188, done:** VIEW's menu without the "VIEW:" title (menus.view_title) and the ITEMS list's lit line in
    inverse (columns 2 to the name's end): the camp's VIEW, ITEMS and End equal DOSBox cell for cell (lab data/c188/hl).
-   Open: the shops' and the treasure's lists (a look needs a save there).
+   Open: the treasure's list (a look needs a save there). **Main chat 189, done:** the shop's BUY list (game.json
+  "shop": no SHOP title, 22 lines from row 1, the first item lit at every BUY, the lit line inverse from the name to the
+  price's end) equals DOSBox cell for cell at the Weaponers of Cormyr (lab data/c189/shop).
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
    key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
@@ -1232,7 +1234,8 @@ Not yet checked in DOSBox unless it says so.
 **shop** (main chat 170; a reading agent's lines, spot-checked: the price scale)
 - *A price scale* (ShopBuyItemSelection, ShopBuyMenu): the script cell 0x7F6D scales every price: 1 divides by 16, 2
   by 8, 4 by 4, 8 by 2; 0x20, 0x40, 0x80 multiply by 2, 4, 8; any other value lists the base price, though buying then
-  charges a leftover amount (unsure; likely never met). Ours: `shop_screen.gd` scales by that cell for Curse.
+  charges a leftover amount (15 in DOSBox). **Main chat 189:** ours scales by that cell for Curse (`ShopScreen.price_scale`,
+  game.json shop.scale_cell), 15 charged at an unnamed scale with ORIGINAL'S BUGS on (C1); check 698.
 - As Pool: the list, paying, "Not enough Money.", change, OVERLOADED before paying, the menu, Home / End.
 - **From Curse's scripts (main chat 170, every block's disassembly):** the scale written before each shop: Tilverton's
   General Store and the Weaponers of Cormyr (ECL2 block 1) 16, which the buy routine doesn't name (the list shows the

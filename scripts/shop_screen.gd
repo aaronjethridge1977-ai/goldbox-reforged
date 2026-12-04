@@ -40,6 +40,44 @@ extends Control
 signal closed
 
 const PAGE := 19
+## Curse's BUY list (main chat 189; Talonius' Curse shop.pas ShopBuyItemSelection and menucore.pas MenuVertical, read
+## only; DOSBox at Tilverton's Weaponers of Cormyr, lab data/c189/shop): no SHOP title, 22 lines from row 1, BATTLE AXE
+## (the first) lit at every BUY with the list at its top, the lit line inverse from the name to the price's end.
+## game.json "shop": title, first_row, rows, opens_at. Pool: SHOP, row 4, 19 lines, the second item.
+static func _layout() -> Dictionary:
+	return GameData.game().get("shop", {})
+
+
+static func _page_rows() -> int:
+	return int(_layout().get("rows", PAGE))
+
+
+static func _opens_at() -> int:
+	return int(_layout().get("opens_at", 1))
+
+
+## Curse's price scale (main chat 189; Talonius' Curse shop.pas, read only; docs/curse-changes.md "shop"): the script
+## cell game.json shop.scale_cell (Curse's 0x7F6D) as the shop opened; -1 (Pool) lists and charges the item's price.
+## 1, 2, 4, 8 divide by 16, 8, 4, 2; 0x20, 0x40, 0x80 multiply by 2, 4, 8; any other value lists the price unscaled, and
+## the purchase takes what the buy routine's unset price held: 15 in DOSBox (Tilverton's scale 16, main chats 170-171,
+## check 698; docs/original-bugs.md C1, fixed by default: the listed price).
+var price_scale := -1
+const SCALE_DIV := {1: 16, 2: 8, 4: 4, 8: 2}
+const SCALE_MUL := {0x20: 2, 0x40: 4, 0x80: 8}
+
+
+func list_price(it: GameItem) -> int:
+	if SCALE_DIV.has(price_scale):
+		return it.price / int(SCALE_DIV[price_scale])
+	if SCALE_MUL.has(price_scale):
+		return it.price * int(SCALE_MUL[price_scale])
+	return it.price
+
+
+func charge(it: GameItem) -> int:
+	if price_scale >= 0 and not SCALE_DIV.has(price_scale) and not SCALE_MUL.has(price_scale) and OriginalBugs.on():
+		return 15
+	return list_price(it)
 const MENU := ["BUY", "VIEW", "POOL", "APPRAISE", "EXIT"]
 const POOL_MENU := ["BUY", "VIEW", "TAKE", "POOL", "SHARE", "APPRAISE", "EXIT"]
 const ASK_MENU := ["YES", "NO"]
@@ -100,7 +138,7 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	_pick = 0
 	_note.text = ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
-	_cursor = mini(1, maxi(items.size() - 1, 0))
+	_cursor = mini(_opens_at(), maxi(items.size() - 1, 0))
 	_top = _cursor
 	_rng.randomize()
 	if _scr == null:
@@ -246,17 +284,25 @@ func _draw_list() -> void:
 		_scr.tile(39, r, 21)
 	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]:
 		_scr.tile(p.x, p.y, 20)
-	_scr.text(17, 1, "SHOP", GameScreen.WHITE)     # (lab: x 136, not centred)
-	for i in PAGE:
+	var title := String(_layout().get("title", "SHOP"))
+	if title != "":
+		_scr.text(17, 1, title, GameScreen.WHITE)     # (lab: x 136, not centred)
+	var row0 := int(_layout().get("first_row", 4))
+	for i in _page_rows():
 		var k := _top + i
 		if k >= _items.size():
 			break
 		var it := _items[k]
-		var color := GameScreen.WHITE if k == _cursor else GameScreen.GREEN
-		_scr.text(1, 4 + i, it.name.to_upper().left(26), color)
-		var price := str(it.price)
-		_scr.text(31 - price.length(), 4 + i, price, color)
-		_scr.list_line(4 + i, k)
+		var name := it.name.to_upper().left(26)
+		var price := str(list_price(it))
+		if k == _cursor and GameScreen.inverse_highlight():
+			# Curse: the name and price as one 30-column line, lit from its first to its last letter (DOSBox).
+			_scr.text_inverse(1, row0 + i, (name + " ".repeat(30)).left(30 - price.length()) + price)
+		else:
+			var color := GameScreen.WHITE if k == _cursor else GameScreen.GREEN
+			_scr.text(1, row0 + i, name, color)
+			_scr.text(31 - price.length(), row0 + i, price, color)
+		_scr.list_line(row0 + i, k)
 	_scr.list_chosen(_cursor)
 	if _flash != "":
 		_scr.text(0, 24, _flash, GameScreen.GREEN if _flash_green else GameScreen.YELLOW)
@@ -285,8 +331,9 @@ func _buy() -> void:
 	# Money."), then the item is added through 0x6F0D (refused as "OverLoaded" by 0x23795, main's
 	# PartyMember.can_take_item), and only then paid for.
 	var purse := CoinPile.gold_of(member.money)
-	var from_pile := it.price > purse
-	if from_pile and it.price > CoinPile.gold_of(pile):
+	var cost := charge(it)
+	var from_pile := cost > purse
+	if from_pile and cost > CoinPile.gold_of(pile):
 		_note.text = "NOT ENOUGH MONEY."
 		_show_flash("NOT ENOUGH MONEY.", true)
 		return
@@ -306,9 +353,9 @@ func _buy() -> void:
 	member.items.append(bought)
 	member.refresh_load_word()
 	if from_pile:
-		pile = CoinPile.set_gold(pile, CoinPile.gold_of(pile) - it.price)
+		pile = CoinPile.set_gold(pile, CoinPile.gold_of(pile) - cost)
 	else:
-		member.money = CoinPile.set_gold(member.money, purse - it.price)
+		member.money = CoinPile.set_gold(member.money, purse - cost)
 	_note.text = ""
 	var has := 0
 	for own in member.items:
@@ -360,8 +407,8 @@ func _reselect(i: int) -> void:
 	if i < 0 or i >= _items.size():
 		return
 	_cursor = i
-	if _cursor < _top or _cursor >= _top + PAGE:
-		_top = clampi(_cursor, 0, maxi(_items.size() - PAGE, 0))
+	if _cursor < _top or _cursor >= _top + _page_rows():
+		_top = clampi(_cursor, 0, maxi(_items.size() - _page_rows(), 0))
 	if _mode == "list":
 		list_top = _top
 	_refresh()
@@ -373,7 +420,7 @@ func _reselect(i: int) -> void:
 ## PREV EXIT" in the middle, "BUY PREV EXIT" at the end.
 func _list_menu() -> Array:
 	var m: Array = ["BUY"]
-	if _top + PAGE < _items.size():
+	if _top + _page_rows() < _items.size():
 		m.append("NEXT")
 	if _top > 0:
 		m.append("PREV")
@@ -386,9 +433,9 @@ func _list_menu() -> Array:
 func _page(step: int) -> void:
 	var row := _cursor - _top
 	if step > 0:
-		_top = mini(_top + PAGE, maxi(_items.size() - PAGE, 0))
+		_top = mini(_top + _page_rows(), maxi(_items.size() - _page_rows(), 0))
 	else:
-		_top = maxi(_top - PAGE, 0)
+		_top = maxi(_top - _page_rows(), 0)
 	list_top = _top
 	_cursor = clampi(_top + row, 0, maxi(_items.size() - 1, 0))
 	_refresh()
@@ -404,11 +451,11 @@ func _move(step: int) -> void:
 		return
 	var c := _cursor + step
 	if step > 0:
-		if c > _top + PAGE - 1 or c > n - 1:
+		if c > _top + _page_rows() - 1 or c > n - 1:
 			c = _top
 	else:
 		if c < _top:
-			c = _top + PAGE - 1
+			c = _top + _page_rows() - 1
 		if c > n - 1:
 			c = n - 1
 	_reselect(c)
@@ -747,7 +794,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					# The original lights item 1 at every BUY (0x7050; Player 14, p13a1 key 64: ours reopened it
 					# where the last purchase left it) and keeps the list top unless it is past the light
 					# (0x2D766; main chat 103, p17a6: after the mirror shop's PREV the arms shop opened at its top).
-					_cursor = mini(1, maxi(_items.size() - 1, 0))
+					# Curse lights the first item (ShopBuyMenu's idx 0), so the list opens at its top.
+					_cursor = mini(_opens_at(), maxi(_items.size() - 1, 0))
 					_top = mini(list_top, _cursor)
 					if _top > _items.size():
 						_top = 0
