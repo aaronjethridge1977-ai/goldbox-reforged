@@ -186,6 +186,8 @@ func _finish() -> void:
 		_member.recalculate(types)
 		_stage = "save"
 		_draw()
+		# The original asks over the icon page, blacked (main chat 188, DOSBox: lab data/c188/cr/a11.png).
+		_icons.backdrop(String(CurseCreation.cfg().get("save_prompt", "SAVE %s?")) % _member.name)
 		return
 	var d := _member.to_record()
 	d[0] = _name.length()
@@ -378,7 +380,7 @@ static func draw_sheet(g: GameScreen, m: PartyMember, portrait: Image, highlight
 # ---------------------------------------------------------------- keys
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not event is InputEventKey or not event.is_pressed() or (_icons != null and _icons.visible):
+	if not visible or not event is InputEventKey or not event.is_pressed() or (_icons != null and _icons.visible and not _icons.backdrop_on):
 		return
 	get_viewport().set_input_as_handled()
 	var k := (event as InputEventKey).keycode
@@ -406,10 +408,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_name = ""
 		"save":
 			if k == KEY_Y:
+				_icons.end_backdrop()
 				visible = false
 				created.emit(_member)
 				return
 			elif k in [KEY_N, KEY_ENTER, KEY_KP_ENTER]:
+				_icons.end_backdrop()
 				_back()
 				return
 		"keep":
