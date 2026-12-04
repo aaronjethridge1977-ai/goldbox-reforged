@@ -99,7 +99,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    data/c185/mag). Not yet seen: CAST's and SCRIBE's lists, DISPLAY, the VIEW sheet's SPELLS page.
    **Main chat 188, done:** VIEW's menu without the "VIEW:" title (menus.view_title) and the ITEMS list's lit line in
    inverse (columns 2 to the name's end): the camp's VIEW, ITEMS and End equal DOSBox cell for cell (lab data/c188/hl).
-   Open: the treasure's list (a look needs a save there). **Main chat 189, done:** the shop's BUY list (game.json
+   **Main chat 189, done:** the treasure's LOOT list (game.json "loot": no title, 22 lines from row 1, the lit line
+  inverse) and THE PARTY HAS WON's PRESS line inverse, equal DOSBox after Tilverton's patrol (monkeys by fx/mkmon.py,
+  five slings; lab data/c189/tr_*.png against loot/u*.png, `probe_loot.gd`); and the shop's BUY list (game.json
   "shop": no SHOP title, 22 lines from row 1, the first item lit at every BUY, the lit line inverse from the name to the
   price's end) equals DOSBox cell for cell at the Weaponers of Cormyr (lab data/c189/shop).
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page

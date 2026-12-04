@@ -28,6 +28,15 @@ const MONEY_LABELS := ["COPPER", "SILVER", "ELECTRUM", "GOLD", "PLATINUM", "GEMS
 const MENU := ["VIEW", "TAKE", "POOL", "SHARE", "EXIT"]
 const TAKE_MENU := ["MONEY", "ITEMS", "EXIT"]
 const PAGE := 19
+## Curse's LOOT list (main chat 189; Talonius' Curse postcbt.pas LootTakeItemSelection, MenuVertical (1, 1, 38, 22),
+## read only; DOSBox after Tilverton's patrol, lab data/c189/tr_t*.png): no LOOT title, 22 lines from row 1, the lit line
+## inverse from its first to its last letter. game.json "loot": title, first_row, rows. Pool: LOOT, row 4, 19 lines.
+static func _layout() -> Dictionary:
+	return GameData.game().get("loot", {})
+
+
+static func _rows() -> int:
+	return int(_layout().get("rows", PAGE))
 const ASK_MENU := ["YES", "NO"]
 
 ## The chest picture main sets before opening (88 x 88).
@@ -183,7 +192,7 @@ func _draw_mode() -> void:
 					else:
 						line = w if line == "" else line + " " + w
 				_scr.text(5, row, line, GameScreen.GREEN)
-			_scr.text(0, 24, "PRESS <ENTER>/<RETURN> TO CONTINUE", GameScreen.WHITE)
+			_press_line()
 			_scr.update()
 		"results":
 			_page_frame()
@@ -192,7 +201,7 @@ func _draw_mode() -> void:
 			_scr.text(1, 3, _won_text, GameScreen.GREEN)
 			_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 			_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
-			_scr.text(0, 24, "PRESS <ENTER>/<RETURN> TO CONTINUE", GameScreen.WHITE)
+			_press_line()
 			_scr.update()
 		"menu":
 			_walk(_menu(), PackedStringArray([_detect_line]) if _detect_line != "" else PackedStringArray())
@@ -223,23 +232,38 @@ func _draw_mode() -> void:
 			_scr.update()
 		"items":
 			_page_frame()
-			_scr.text(17, 1, "LOOT", GameScreen.WHITE)
+			var title := String(_layout().get("title", "LOOT"))
+			if title != "":
+				_scr.text(17, 1, title, GameScreen.WHITE)
+			var row0 := int(_layout().get("first_row", 4))
 			# Each line is built by the item-line routine (GAME.OVR 0x60CF-0x6105 walks the pile, DS:0x6810, through
 			# START.EXE 0xBA:0x442), so Detect Magic marks it as the sheet's lists: "* " before a magic item's name
 			# while any member has the effect (Combat Chat 47, Jeremy's P96: ours left the loot unmarked).
 			var detect := PartyMember.party_detects_magic(_party)
-			for i in PAGE:
+			for i in _rows():
 				var k := _top + i
 				if k >= _spoils.items.size():
 					break
 				var it := _spoils.items[k]
 				var name := ("* " if detect and it.detect_magic_marks() else "") + (it.name if it.name != "" else "ITEM").to_upper()
-				_scr.text(1, 4 + i, name.left(38), GameScreen.WHITE if k == _cursor else GameScreen.GREEN)
-				_scr.list_line(4 + i, k)
+				if k == _cursor and GameScreen.inverse_highlight():
+					_scr.text_inverse(1, row0 + i, name.left(38).strip_edges(false, true))
+				else:
+					_scr.text(1, row0 + i, name.left(38), GameScreen.WHITE if k == _cursor else GameScreen.GREEN)
+				_scr.list_line(row0 + i, k)
 			_scr.list_chosen(_cursor)
 			_scr.text(0, 24, "ITEMS:", 13)
 			_scr.menu_line(24, _list_menu(), 7, EclVM.menu_lit(_list_menu().size()))
 			_scr.update()
+
+
+## Row 24's PRESS <ENTER>/<RETURN> TO CONTINUE: white, or in Curse inverse as its one-word menu (main chat 189, DOSBox
+## after Tilverton's patrol: THE PARTY HAS WON's page, lab data/c189/tr_f2.png).
+func _press_line() -> void:
+	if GameScreen.inverse_highlight():
+		_scr.text_inverse(0, 24, EclVM.PRESS_TO_CONTINUE)
+	else:
+		_scr.text(0, 24, EclVM.PRESS_TO_CONTINUE, GameScreen.WHITE)
 
 
 ## The LOOT list pages as the shop's list (Player 16's p16d1 after Norris: a 22-item pile shows
@@ -247,7 +271,7 @@ func _draw_mode() -> void:
 ## row: 17 Ends from the top row light item 21). Ours scrolled and had no NEXT.
 func _list_menu() -> Array:
 	var m: Array = ["TAKE"]
-	if _top + PAGE < _spoils.items.size():
+	if _top + _rows() < _spoils.items.size():
 		m.append("NEXT")
 	if _top > 0:
 		m.append("PREV")
@@ -259,9 +283,9 @@ func _turn_page(step: int) -> void:
 	var n := _spoils.items.size()
 	var row := _cursor - _top
 	if step > 0:
-		_top = mini(_top + PAGE, maxi(n - PAGE, 0))
+		_top = mini(_top + _rows(), maxi(n - _rows(), 0))
 	else:
-		_top = maxi(_top - PAGE, 0)
+		_top = maxi(_top - _rows(), 0)
 	_cursor = clampi(_top + row, 0, maxi(n - 1, 0))
 
 
@@ -343,11 +367,11 @@ func _step_loot(step: int) -> void:
 		return
 	var c := _cursor + step
 	if step > 0:
-		if c > _top + PAGE - 1 or c > n - 1:
+		if c > _top + _rows() - 1 or c > n - 1:
 			c = _top
 	else:
 		if c < _top:
-			c = _top + PAGE - 1
+			c = _top + _rows() - 1
 		if c > n - 1:
 			c = n - 1
 	_cursor = c
