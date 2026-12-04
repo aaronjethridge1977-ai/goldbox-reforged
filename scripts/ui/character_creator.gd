@@ -160,6 +160,7 @@ func _reroll() -> void:
 	if CurseCreation.active():
 		_member = CurseCreation.roll(_rules, _record, tables, spells, types, _rng, game_path)
 		_stage = "keep"
+		EclVM.menu_hl = 1     # REROLL STATS? is a YesNoMenu: NO lit, and the icon editor's menu after lights its 2nd word
 		_draw()
 		return
 	_rules.roll(_record, _rng)
