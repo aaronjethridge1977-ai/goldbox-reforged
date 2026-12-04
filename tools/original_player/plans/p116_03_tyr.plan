@@ -1,0 +1,18 @@
+# Player 116, from p116d2_t2_up (upstairs at 2,5 after the entry fight; no cures left but ALWYN's Cure Serious; no rest
+# in the temple). Walk to 6,0 and save (the last fight's door), then 6,1: ECL6.67 9280: "GROVEL", then 28 margoyles,
+# Tyranthraxus, 8 high priests (93BE); a lost or fled fight is fought again (93DC); a win is PROGRAM 8 (the end).
+marker T3
+approved Lead 2026-12-04 09:08 (go: enter the temple; P6; saves at each door)
+area 6:67
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer STAIRS LEAD UP HERE|NO
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+walk 6,0 avoid 7,8,9,10,14,15,16,18,23,24,26
+checkpoint t3_door
+step S

@@ -1,0 +1,21 @@
+# Player 116, from p116c_wands (the temple 0,13 after the entry fight; NESSA's Wand of Fireballs and FAELAR's Wand of Ice
+# Storm readied, FAELAR's shield off). No rest in the temple (ECL6.67 818C, seen). Each floor square (event 0) rolls a
+# minions' band about 19% of steps (8236; 50% wander off: the rakshasa's 4CBD). The stairs up (event 23, 10,7) put the
+# party at 2,5 upstairs; Tyranthraxus (event 26) is 6,1: stop on 6,0 and save (the door of the last fight).
+marker T2
+approved Lead 2026-12-04 09:08 (go: enter the temple; P6; saves at each door)
+area 6:67
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer STAIRS LEAD UP HERE|YES
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+walk 9,7 avoid 7,8,9,10,14,15,16,18,23,24,26
+step E
+checkpoint t2_up
+walk 6,0 avoid 7,8,9,10,14,15,16,18,23,24,26
+checkpoint t2_tyr_door

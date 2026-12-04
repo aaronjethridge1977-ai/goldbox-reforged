@@ -1316,6 +1316,56 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 116 (2026-12-04): Curse: the scrolls read, into Myth Drannor's temple (the entry fight won), two losses; stopped for the Lead
+
+Lab `p116/` (`d.sh`: drv.py with Curse's settings; `sel.py`: a member selected at a camp menu; `keep.sh <name>`: camp
+SAVE to slot H copied to `p2start/<name>`; `raw.py`: weapon bytes; `finale_r1_field.txt`: the last fight's first field
+read). The Lead's review (board, 09:08): Read Magic yes, the +5, Haste only for Tyranthraxus' fight, Invisibility 10'
+only if his targeting respects it.
+
+**The scrolls (from `p115i_door_ready`, the door's camp):** NESSA's only camp-castable first-level spell was Enlarge (the
+Strength slip: no), so FAELAR cast Shield on herself, memorized Read Magic (18; camp only, 2 rounds a level), rested
+4:15, took NESSA's three scrolls, cast it and opened SCRIBE's list (Talonius' magic.pas AddScrollSpells: Read Magic
+identifies a scroll whenever a list is built): **(1) Cone of Cold, Slow, Charm Monsters; (2) Protection from Good 10',
+Protection from Normal Missiles, Lightning Bolt; (3) Confusion, Cone of Cold, Hold Person** (nothing scribed). (1) and
+(2) back to NESSA, (3) kept by FAELAR (a Cone each). Every empty slot refilled (ALWYN 5 Cure Light, TOMAS 4 Cure Light
+and Prayer, NESSA 4 Magic Missile, FAELAR 2 Magic Missile and 2 Stinking Cloud), rested to 09:46: **`p2start/p116a_door_read`**.
+**The Frost Brand (*code*):** its affect byte 0x4C = effect 76 (EffBaneWeapon: +3 to hit and damage against charType 8);
+charType is record byte 282 (after the coins and class levels): hell hound 8, Tyranthraxus 2, priests 0, margoyle 17:
+**the +5 stays**.
+
+**The temple's answers (*code*, ECL6.67; monsters MON6CHA):** the entry (852F): the speech, then 2 high priests (72),
+6 hell hounds (68), 6 margoyles (69) (1/4/4 with the knights' diversion, 4CBC; not met). Each plain floor square (event
+0, 8236): 5% the Helm's hint, 5% the bonds' warning, else about 20% a band (types and counts from 94E8/94EC; 4C15-4C18
+add each fight's loaded counts, a type stops past 100), 50% wandering off with the rakshasa's 4CBD. **No rest (817F/
+818C; seen: REST answers "YOUR BANDS WILL NOT LET YOU REST.")**. The rooms (event: square): kennel 7 (10 hell hounds),
+statues 8 (10 margoyles), chapel 9 (a high priest, 4 priests), bedroom 10 (loot: a fight), barracks 14 and worship 15
+(8 priests), the circle 16 (8d6, a high priest, 3 priests), library 18 (valuables); the stairs up 23 at 10,7 to 2,5
+upstairs; **Tyranthraxus 26 at 6,1** (9280): 28 margoyles, Tyranthraxus, 8 high priests; a lost fight is fought again;
+the win is PROGRAM 8. Tyranthraxus (71): 100 HP, AC -7, fighter 15, effects 24 (SEE_INVISIBLE), 112 (immune to fire),
+79 (2d10 fire touch), 106 (magic resistance 15), **132: rounds 1-4, two 16d6 lightning bolts a round** (magic.pas
+EffThrowLightning; no spell id is set, so a Minor Globe doesn't stop it). High priest (72): cleric 10, 60 HP, Hold
+Person x3, Cause Serious, Dispel Magic, Cure Critical x2; margoyle (69): 30 HP, AC 2, four blows, effect 119 (only magic
+weapons). GARRET's scroll spell 96 gives effect 109 (cancels paralysis: Hold Person is effect 52).
+
+**p116b3: the entry fight won with nobody down** (`p116_01_temple_in.plan`; "A DREAM-LIKE VOICE ... DO YOU STILL
+CONTINUE" answered YES; key turns every round): ALWYN's Hold Person held one high priest, NESSA's Hold Monsters three
+margoyles, both fighters killed the other priest, then Stinking Clouds and blows; the tool's cure rounds spent every cure
+(GARRET 46/90, DURGIN 27/49, ALWYN 52/64, TOMAS 40/49, NESSA 50, FAELAR 34/42): `p2start/p116b3_t1_in` (0,13). FAELAR's
+ordered Stinking Cloud fell to the rules: a member hit before its turn has no CAST (castAllowed). **Wands:** one readied
+at a time, and a wand needs a free hand; the order's `swap=` loops in the tool (tactics: "light to WAND OF
+DEFOLIATION" six times, then nothing; open), and a USEd wand is labelled MAGIC MISSILE in the log (the fireball came).
+Readied in camp: NESSA's Fireballs, FAELAR's Ice Storm (her shield off, AC 3): **`p2start/p116c_wands`**.
+
+**p116d2 (loss 1):** to the stairs (`p116_02_to_tyr.plan`; `walk 9,7` then `step E`: a walk's goal doesn't take the
+stairs' move) and up: `p2start/p116d2_t2_up` (2,5); then a band (4 hell hounds, 4 margoyles): the hounds' fire and the
+margoyles put DURGIN (dying, saved by ALWYN's last Cure Serious), ALWYN and TOMAS at 0; won, but the down rule ended the
+run (no cures left, no rest). **p116e1 (loss 2):** from `p116d2_t2_up` (seed 116031) to 6,0 (`p2start/p116e1_t3_door`),
+then 6,1: at GARRET's first menu **DURGIN was dead and NESSA dying**: 28 margoyles round the party struck first. Stopped.
+
+**Stopped for the Lead** (board Requests): the finale needs the party full and a set memorized at the ruins' door (no
+rest inside). A difference from the original needing a code change: no.
+
 ## Player 115 (2026-12-04): Curse: the Glen read, the kit cleared at Voonlar, the princess's blessing, the ruins' cache, stopped at the temple's door
 
 Lab `p115/` (`ecl6_64/66/67/69.txt`, `ecl1_80.txt`: the disassemblies; `sellh.py`: a store's item list by name: SELL
