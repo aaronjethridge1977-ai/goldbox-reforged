@@ -166,6 +166,9 @@ const CURSE_ABSORB_ELECTRIC := OWN + 84  # (EffAbsorbElectricity, condition 6) e
 const CURSE_IMMUNE_MAGIC := OWN + 129   # (EffImmuneMagic, conditions 6 and 9, last in both) a spell's damage (every
 										# Curse spell's element has the magic bit) is 0, no line; any effect added is
 										# refused ("IS UNAFFECTED"): the beholder (Combat Chat 93, h5's draw 1096)
+const CURSE_LIGHTNING := OWN + 132     # (magic.pas EffThrowLightning, condition 14) Tyranthraxus' lightning in the
+										# fight's first four rounds (combat.gd _throw_lightning; Combat Chat 95)
+const CURSE_IMMUNE_ELECTRIC := OWN + 135  # (EffImmuneElectricity, condition 6, after 129) electricity: no damage, no line
 
 static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	# Each record of the file is an effect, two of a type too (main chat 82, check 217: ARN's two blindness
@@ -301,8 +304,20 @@ static func own_id(effect: int) -> int:
 ## breath) as against an 11th-level caster, the base.
 static func magic_resists(m: PartyMember, spell_level: int, roll_d100: Callable,
 		caster_level: int = -1) -> bool:
+	var curse := curse_magic_resistance()
 	for pair in [[0x69, 50], [0x6A, 15]]:
 		if m.has_affect(pair[0]):
+			if curse:
+				# Curse's rule (Talonius' Curse effhndlr.pas MagicResistance, read only; Combat Chat 95): base + 5 x
+				# (11 - the acting figure's caster level for the spell), in a byte; a figure with no cleric or
+				# magic-user levels (a monster, a fighter's item) at 6 (charhlp.pas GetCasterLevel).
+				var lvl := caster_level if caster_level >= 0 else 6
+				var c_chance: int = (int(pair[1]) + 5 * (11 - lvl)) & 0xFF
+				if not OriginalBugs.on():
+					c_chance = clampi(int(pair[1]) + 5 * (11 - lvl), 0, 100)
+				if int(roll_d100.call()) <= c_chance:
+					return true
+				continue
 			var chance: int = (int(pair[1]) - 5 * (11 - spell_level)) & 0xFF
 			if not OriginalBugs.on():
 				var lvl := caster_level if caster_level >= 1 else 11
@@ -310,6 +325,14 @@ static func magic_resists(m: PartyMember, spell_level: int, roll_d100: Callable,
 			if int(roll_d100.call()) <= chance:
 				return true
 	return false
+
+
+## Curse's magic resistance (content game.json "curse_magic_resistance"): the caster's level, not the spell's, sets the
+## chance; every spell's damage carries the magic bit, so the d100 is drawn for every damage spell, first among the
+## damage handlers (condition 6: 105, 106 before 112, 114, 82, 84, 129, 135), whatever the damage left; damage
+## brought to 0 prints no line (fxengine.pas InflictNonWeaponDamage).
+static func curse_magic_resistance() -> bool:
+	return bool(GameData.game().get("curse_magic_resistance", false))
 
 
 ## To-hit adjustment for `attacker` against `target` from either side's standing effects.
@@ -521,6 +544,8 @@ static func element_damage(target: PartyMember, element: int, dmg: int) -> int:
 	if (element & COLD) and target.has_affect(0x6E):
 		return 0
 	if (element & ELECTRIC) and target.has_affect(0x5B):
+		return 0
+	if (element & ELECTRIC) and target.has_affect(CURSE_IMMUNE_ELECTRIC):
 		return 0
 	if (element & COLD) and target.has_affect(0x76):
 		dmg /= 2
