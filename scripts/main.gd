@@ -134,6 +134,7 @@ static var lab_keys := "--lab" in OS.get_cmdline_user_args() \
 		or (OS.is_debug_build() and not "--player-keys" in OS.get_cmdline_user_args())
 const LAB_KEYS := [KEY_N, KEY_O, KEY_B, KEY_F4, KEY_F9, KEY_F12, KEY_G]
 var _view_img: Image
+var _arrival_held: Image = null    # the old area's view while a Curse arrival's init waits (main chat 194)
 var _area_view := false            # AREA: the overhead map in the view window
 var _automap: Automap               # QoL: mini-map (M) and full map (F) of visited squares
 
@@ -2817,6 +2818,21 @@ func _event_after_river() -> void:
 
 ## The 3D view's sky colours by the sky cell's value (DS:0x0C26, read in DOSBox; chat 120).
 const SKY_COLOURS := [0, 15, 12, 11, 13, 10, 9, 14, 0, 15, 12, 11, 13, 10, 9, 14]
+var _sky_table: Array = []
+
+
+## The sky colours of the loaded game: Pool's above, or the game's own table in START.EXE (game.json start_exe view
+## sky_colours; main chat 194, DOSBox check 712: Curse's sewers' green and Tilverton's red are the dark ones).
+func _sky_colours() -> Array:
+	if _sky_table.is_empty():
+		_sky_table = SKY_COLOURS
+		var at := GameData.ds_offset("view", "sky_colours")
+		var rules := CreationRules.new()
+		if at >= 0 and rules.load_ds(_game_path):
+			_sky_table = []
+			for i in 16:
+				_sky_table.append(rules.ds_byte(at + i))
+	return _sky_table
 
 
 ## The wilderness's party mark (chat 120, GAME.OVR 0x2DB87): ICON.DAX's rider, frame _rider_n (DS:0x6DDC, 0..5), which
@@ -4362,6 +4378,14 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 	_vm.clear_output()
 	_vm.area_map = []
 	var from_wild := _vm.on_overland and arrive
+	# Main chat 194 (DOSBox, check 712: Tilverton's guild to the sewers): in Curse an area entered from another 3D
+	# area keeps the old view on screen while the init waits (the sewers' entry text over the guild's door); the new
+	# view comes once the init is done. Only an entry from the overland redraws once the init has loaded both its map
+	# and its walls (Talonius' Curse eclvm.pas, read only: the redraw asks the overland as the state before).
+	_arrival_held = null
+	if arrive and not loading and not from_wild and _view_img != null and not _vm.on_overland \
+			and GameData.game().get("arrival_view_after_init", false):
+		_arrival_held = _view_img
 	_vm.begin_arrival()
 	_vm.start(4)
 	if from_wild and not _vm.on_overland and not _vm.text_changed:
@@ -4736,7 +4760,7 @@ func _show() -> void:
 	if _vm.place_drawn.has("sky") and _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing]:
 		# Chat 121: the sky as CALL 0x2C90 drew it, until the next redraw (see EclVM.place_drawn).
 		sky_code = int(_vm.place_drawn["sky"][1 if sky_cell == EclVM.SKY_INDOORS else 0])
-	_dungeon.sky_color = SKY_COLOURS[sky_code & 15]
+	_dungeon.sky_color = _sky_colours()[sky_code & 15]
 	# Chat 121 (GAME.OVR 0x2ED72): the view reads off-map squares at the map's other edge but in blocks 0 and 10.
 	_dungeon.wrap = int(e.id) != 0 and int(e.id) != 10
 	_dungeon.set_backdrop(_vm.backdrop_ground, _vm.backdrop_line)
@@ -4760,7 +4784,12 @@ func _show() -> void:
 		else:
 			vpos = _stale_view[0]
 			vface = _stale_view[1]
-	if _vm.view_blank and _event_image == null:
+	if _arrival_held != null and not (_vm.running_entry == 4 and _vm.state in [EclVM.State.MENU, EclVM.State.WAIT, EclVM.State.INPUT]):
+		_arrival_held = null
+	if _arrival_held != null:
+		_view_img = _arrival_held
+		_picture.texture = ImageTexture.create_from_image(_view_img)
+	elif _vm.view_blank and _event_image == null:
 		var v := DungeonView.to_image(_dungeon.render(e.map, _walls, _pos.x, _pos.y, _facing))
 		_view_img = Image.create(v.get_width(), v.get_height(), false, Image.FORMAT_RGBA8)
 		_view_img.fill(Color.BLACK)
