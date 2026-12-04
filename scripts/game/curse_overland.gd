@@ -1,0 +1,94 @@
+class_name CurseOverland
+extends RefCounted
+## Curse's overland map (main chat 191): while the 3D-view cell 0x4BE6 is 0 and the village picture isn't up, the
+## screen's top (rows 1-15, the whole width) is a full-screen picture from BIGPIC<data set> with the party's place
+## marked by a solid white 8x8 cell that blinks while a script menu waits. Everything here comes from the game's
+## content (content/<game>/game.json "overland"); a game without that key has no overland screen.
+##
+## The rules (Talonius' Curse portrait.pas DisplayBigPic, mapcurs.pas, menucore.pas MenuHorizontal, charhlp.pas; read
+## only) and DOSBox (lab data/c191/ov, the Player's p113v3_voonlar_full): the picture at cell (1, 1); the cursor's cell
+## from two tables in START.EXE's data segment (columns, then rows, 32 each) by the location number the script keeps in
+## the cell `location`; hidden at first, shown at 0.30 s, then 0.50 s shown and 0.30 s hidden.
+
+static var _pic: Image = null
+static var _pic_key := ""
+static var _cols := PackedByteArray()
+static var _rows := PackedByteArray()
+static var _tables_for := ""
+
+
+static func _cfg() -> Dictionary:
+	return GameData.game().get("overland", {})
+
+
+## True when the game has an overland screen.
+static func active() -> bool:
+	return not _cfg().is_empty()
+
+
+## The cell holding the place's number (Curse 0x4CA1).
+static func location_cell() -> int:
+	return String(_cfg().get("location", "0")).hex_to_int()
+
+
+## The overland picture's id (Curse 121) and the village picture's (80: the walking layout with it in the view).
+static func picture_id() -> int:
+	return int(_cfg().get("picture", -1))
+
+
+static func village_id() -> int:
+	return int(_cfg().get("village", -1))
+
+
+## The picture (304 x 120 for Curse), from BIGPIC<set> or, when that file lacks it, the first BIGPIC file that has it.
+static func picture(game_path: String, set_no: int) -> Image:
+	var key := "%s|%d" % [game_path, set_no]
+	if _pic != null and _pic_key == key:
+		return _pic
+	_pic = null
+	_pic_key = key
+	var stem := String(_cfg().get("file", "BIGPIC"))
+	var order := [set_no]
+	for n in range(1, 10):
+		if n != set_no:
+			order.append(n)
+	for n in order:
+		var path := GameData.real_path(game_path.path_join("%s%d.DAX" % [stem, n]))
+		if not FileAccess.file_exists(path):
+			continue
+		var dax := DaxFile.open(path)
+		if dax != null and dax.blocks.has(picture_id()):
+			var p := EgaPicture.decode_any(dax.blocks[picture_id()])
+			if p != null and not p.frames.is_empty():
+				_pic = p.frames[0].duplicate()
+				_pic.convert(Image.FORMAT_RGBA8)
+				break
+	return _pic
+
+
+## The cursor's cell (8x8 units) for a place number; (-1, -1) when the tables can't be read.
+static func cursor_cell(game_path: String, location: int) -> Vector2i:
+	if _tables_for != game_path:
+		_tables_for = game_path
+		_cols = PackedByteArray()
+		_rows = PackedByteArray()
+		var rules := CreationRules.new()
+		var n := int(_cfg().get("places", 32))
+		if rules.load_ds(game_path):
+			var c := String(_cfg().get("cursor_columns", "0")).hex_to_int()
+			var r := String(_cfg().get("cursor_rows", "0")).hex_to_int()
+			for i in n:
+				_cols.append(rules.ds_byte(c + i))
+				_rows.append(rules.ds_byte(r + i))
+	if location < 0 or location >= _cols.size():
+		return Vector2i(-1, -1)
+	return Vector2i(_cols[location], _rows[location])
+
+
+## Whether the cursor shows `ms` milliseconds after a menu began waiting.
+static func cursor_shown(ms: int) -> bool:
+	var b: Array = _cfg().get("blink_ms", [300, 500, 300])
+	var first := int(b[0])
+	if ms < first:
+		return false
+	return (ms - first) % (int(b[1]) + int(b[2])) < int(b[1])

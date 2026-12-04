@@ -384,6 +384,37 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 	update()
 
 
+## Curse's overland map (main chat 191; CurseOverland): the screen's top drawn again over the walking layout: the
+## window frame and its rule across row 16 (no view, no party list, no place line), the picture at cell (1, 1), and the
+## cursor's cell when shown. The text box and the menu below stay as drawn.
+func overland_top(pic: Image, cursor: Vector2i, shown: bool) -> void:
+	img.fill_rect(Rect2i(0, 0, W, 17 * 8), EGA[0])
+	_zones.clear()
+	for c in 40:
+		tile(c, 0, 22)
+		tile(c, 16, 22)
+	for r in range(1, 16):
+		tile(0, r, 21)
+		tile(39, r, 21)
+	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 16), Vector2i(39, 16)]:
+		tile(p.x, p.y, 20)
+	if pic != null:
+		img.blit_rect(pic, Rect2i(0, 0, mini(pic.get_width(), 304), mini(pic.get_height(), 120)), Vector2i(8, 8))
+	overland_cursor(pic, cursor, shown)
+
+
+## The overland cursor's cell: solid white when shown, the picture under it when hidden (mapcurs.pas).
+func overland_cursor(pic: Image, cursor: Vector2i, shown: bool) -> void:
+	if cursor.x < 1 or cursor.y < 1 or cursor.x > 38 or cursor.y > 15:
+		return
+	var at := cursor * 8
+	if shown:
+		img.fill_rect(Rect2i(at, Vector2i(8, 8)), EGA[15])
+	elif pic != null:
+		img.blit_rect(pic, Rect2i(at - Vector2i(8, 8), Vector2i(8, 8)), at)
+	update()
+
+
 ## Mouse step 2b (C11-1): clicks in the view while the adventure menu is up. The 3D view: the left
 ## third turns left, the right third turns right, the middle steps forward, the bottom strip steps
 ## back (Left, Right, Up, Down). The wilderness map: the side clicked is the way stepped.
@@ -438,6 +469,10 @@ func party_list(party: Array, selected: int) -> void:
 func text_box(lines: PackedStringArray, color: int = GREEN, white_line: int = -1) -> void:
 	var start := maxi(lines.size() - 6, 0)
 	for i in range(start, lines.size()):
+		if i == white_line and inverse_highlight():
+			# Main chat 191 (DOSBox, Curse's JOURNEY ON list: SHADOWDALE black on white, the fill the text's width).
+			text_inverse(1, 17 + i - start, lines[i], WHITE)
+			continue
 		text(1, 17 + i - start, lines[i], WHITE if i == white_line else color)
 
 
