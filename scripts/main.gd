@@ -266,7 +266,7 @@ func _ready() -> void:
 	_automap.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_automap.gate = func() -> bool:
 		_automap.party_rows = _party.size()     # Combat: the mini-map stays below the party list
-		return _screen.visible and _mode == Mode.WALK and not _vm.on_overland and not (_shop.visible \
+		return _screen.visible and _mode == Mode.WALK and not _vm.on_overland and not _off_3d() and not (_shop.visible \
 			or _sheet.visible or _combat.visible or _treasure.visible or _camp.visible \
 			or _temple.visible or _party_menu.visible or (_start_menu != null and _start_menu.visible) \
 			or (_ending != null and _ending.visible))
@@ -3361,6 +3361,7 @@ func _after_vm() -> void:
 		if _vm.picture == 255 and _event_image != null and not _vm.on_overland:
 			_pic_drawn = true     # chat 163: taking a picture down redraws the view and sets the flag (see _pic_drawn)
 		_event_image = null if _vm.picture == 255 else _event_picture(_vm.picture_head, _vm.picture)
+		_loaded_pic = _vm.picture      # Curse's overland: the village picture (80) shows the walking layout
 		_vm.picture = -1
 	if not _vm.notes.is_empty():
 		_message.text += "\n[not built yet: %s]" % ", ".join(_vm.notes)
@@ -4204,7 +4205,7 @@ func _on_shop_closed() -> void:
 
 ## Loads the event script for the current map (when it changes) and runs its init.
 func _ensure_area_script() -> void:
-	if _vm_map == _map_index:
+	if _vm_map == _map_index or _off_3d():     # Curse's overland: ECL1 runs with no area map (main chat 191)
 		return
 	_vm_map = _map_index
 	var e: Dictionary = _maps[_map_index]
@@ -4668,7 +4669,7 @@ func _show() -> void:
 	if dev_no_draw:
 		# Chat 17: the lab's headless runs (--no-draw) skip the drawing: about 9 ms a call, a
 		# third of a coverage run's time. Only what the game needs from here is done.
-		if not _vm.on_overland:
+		if not _vm.on_overland and not _off_3d():
 			_ensure_area_script()
 			# The automap's visited squares still count (chat 37): the bot's checkpoints are quick
 			# saves, and a checkpoint loaded for play or a recording should carry the map.
@@ -4752,7 +4753,8 @@ func _show() -> void:
 	_map_view.set_marker(_pos, _facing)
 	# P118 (Combat Chat 67): the view's pictures when it was drawn from here, for the automap's door marks.
 	var drawn_walls: WallSet = _walls if _event_image == null and not _vm.view_blank and _stale_view.is_empty() else null
-	_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), area.to_upper(), drawn_walls)
+	if not _off_3d():      # Curse's overland and villages: no area map is up (main chat 191)
+		_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), area.to_upper(), drawn_walls)
 	var facing_name: String = ["North", "East", "South", "West"][_facing]
 	var map: GeoMap = e.map
 	var night := GameClock.hour(_vm) >= 14
@@ -4890,6 +4892,7 @@ func _draw_screen() -> void:
 	if who_label != "":
 		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
+	_overland_draw()
 	if _vm.white_from >= 0 and vertical.is_empty() and body == _message.text:
 		# Chat 114 (DOSBox, 8:13's rocks): DAMAGE's hit lines are white under the script's green text. Rows as the
 		# VM laid them out (a leading blank row stripped from `lines` shifts them).
@@ -4946,6 +4949,64 @@ func _draw_screen() -> void:
 		_screen.text(0, 24, "LOCKED.", 13)
 		_screen.menu_line(24, door_words, 8, EclVM.menu_lit(door_words.size()))   # chat 122: the shared highlight
 		_screen.update()
+
+
+## Curse's overland screen (main chat 191; CurseOverland): while 0x4BE6 is 0 and the village picture isn't up, the top
+## is the overland picture with the party's place; the cursor blinks while a script menu waits (from when it began).
+var _ov_timer: Timer
+var _loaded_pic := -1
+var _ov_menu_key := ""
+var _ov_menu_since := 0
+var _ov_shown := false
+
+
+## Curse off the 3D view (0x4BE6 = 0): the overland map or a city's village picture; no area map is up.
+func _off_3d() -> bool:
+	return CurseOverland.active() and _vm.mem[EclVM.VIEW_3D] == 0
+
+
+func _overland_up() -> bool:
+	return _off_3d() and _loaded_pic != CurseOverland.village_id() \
+			and not _camp.visible and not _combat.visible
+
+
+func _overland_draw() -> void:
+	if not _overland_up():
+		if _ov_timer != null:
+			_ov_timer.stop()
+		_ov_menu_key = ""
+		return
+	var waiting := _vm.state == EclVM.State.MENU
+	var key := "%d|%s" % [_vm.pc, str(_vm.menu)] if waiting else ""
+	if key != _ov_menu_key:
+		_ov_menu_key = key
+		_ov_menu_since = Time.get_ticks_msec()
+	_ov_shown = waiting and CurseOverland.cursor_shown(Time.get_ticks_msec() - _ov_menu_since)
+	_screen.overland_top(CurseOverland.picture(_game_path, _vm_file), _overland_cursor(), _ov_shown)
+	if waiting:
+		if _ov_timer == null:
+			_ov_timer = Timer.new()
+			_ov_timer.wait_time = 0.02
+			_ov_timer.timeout.connect(_overland_blink)
+			add_child(_ov_timer)
+		if _ov_timer.is_stopped():
+			_ov_timer.start()
+	elif _ov_timer != null:
+		_ov_timer.stop()
+
+
+func _overland_cursor() -> Vector2i:
+	return CurseOverland.cursor_cell(_game_path, _vm.read_byte(EclScript.to_engine(CurseOverland.location_cell())))
+
+
+func _overland_blink() -> void:
+	if not _overland_up() or _vm.state != EclVM.State.MENU or _ov_menu_key == "":
+		_ov_timer.stop()
+		return
+	var shown := CurseOverland.cursor_shown(Time.get_ticks_msec() - _ov_menu_since)
+	if shown != _ov_shown:
+		_ov_shown = shown
+		_screen.overland_cursor(CurseOverland.picture(_game_path, _vm_file), _overland_cursor(), shown)
 
 
 ## PRINT_RUNES (EclVM.RUNE_BASE): the text box's runes over the blanks GameScreen.text_box left for them, and a
