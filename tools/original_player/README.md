@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 122 (2026-12-04): Curse: the Strength slip tested in the original; the Lead's approved edit (p122_str_fixed, p122_str_fixed_door)
+
+Lab `p122/` (`reload.sh [<p2start save>] <note>`: a fresh DOSBox on :97 booted at slot I, logged in `reload.txt`;
+`str.py`: each member's record bytes 0x10-0x1D live; `film.py <tag> <keys>`: frames grabbed from before the last key,
+so a camp line shown for 0.1 s is read (the lab's `k.py`/`shot.py` only see the screen after it); frames in `p122/frames/`).
+Every test from `p2start/p121f1_asha_edge`, reloaded after each (11 boots); nothing kept but the edited saves.
+**Keys in Curse's camp lists:** Home / End (`kp7` / `kp1`, or `home` / `end` on the party list) move one line up / down;
+`up` / `down` don't. A spell cast that fails asks LOSE IT? (answer N).
+
+**(1) The bytes (record 0x10-0x1D: STR, INT, WIS, DEX, CON, CHA as permanent / current pairs, then 0x1C the current
+percentile, 0x1D the rolled one; Talonius' TCreature) and the sheets:**
+
+| member | 0x10 perm STR | 0x11 cur | 0x1C / 0x1D % | INT | WIS | DEX | CON | CHA | sheet |
+|---|---|---|---|---|---|---|---|---|---|
+| GARRET | 100 | 18 | 100 / 100 | 15/15 | 16/16 | 12/12 | 16/16 | 14/14 | STR 18(00), THAC0 4, 1D8+11, MV 12 |
+| DURGIN | 99 | 18 | 100 / 100 | 13/13 | 18/18 | 13/16 | 15/15 | 15/15 | STR 18(00), THAC0 9, 1D8+7, MV 12 |
+| ALWYN | 50 | 16 | 0 / 0 | 15/15 | 16/16 | 14/15 | 15/15 | 14/14 | STR 16, THAC0 14, 1D6+4, MV 3 |
+| TOMAS | 100 | 18 | 100 / 100 | 13/14 | 16/16 | 14/14 | 15/15 | 15/15 | STR 18(00), THAC0 10, 1D6+10, MV 9 |
+| NESSA | 50 | 15 | 0 / 0 | 16/16 | 18/18 | 14/14 | 16/16 | 13/13 | STR 15, THAC0 19, 1D3, MV 6 |
+| FAELAR | 75 | 18 | 27 / 27 | 15/15 | 13/13 | 13/13 | 15/15 | 17/18 | STR 18(27), THAC0 11, 1D8+4, MV 9 |
+
+**(2)-(4) The tests (*seen*; frames named):**
+
+| test | the game's line | Strength (0x10 / 0x11, sheet) | verdict |
+|---|---|---|---|
+| Enlarge (NESSA, MU10) on GARRET | "GARRET IS UNAFFECTED" (enl_garret4) | 100 / 18, unchanged; no effect; the spell spent | doesn't work |
+| Enlarge on DURGIN | "DURGIN IS UNAFFECTED" (enl_durgin) | 99 / 18, unchanged | doesn't work |
+| Girdle (DURGIN's unidentified "GIRDLE": 0x85, Giant Strength 24) readied by GARRET | no line | 100 / **100**, sheet **STR 100, THAC0 7, 1D8+5, MV 3** | harms; holds after an 8-hour rest and after unreadying |
+| the Girdle readied by DURGIN | no line | 99 / **99**, sheet STR 99, THAC0 9 -> 12, 1D8+7 -> 1D8+1, MV 12 -> 3 | harms |
+| ALWYN's "POTION" (type 84): READY | "WRONG CLASS" (USE unreadied: "MUST BE READIED") | - | can't be quaffed by him |
+| the potion traded to GARRET (shield unreadied: "YOUR HANDS ARE FULL!"), READY, USE | "GARRET USES AN ITEM / POTION", no IS STRONGER (potion_g_use) | 100 / **100**, an effect added, sheet STR 100, THAC0 7, 1D8+5, MV 3 | harms |
+
+**The edit (the Lead's 14:15 and 14:17, Jeremy approved):** in each CHRDAT .SAV only +0x10 set to +0x11 (the
+percentile bytes as they were), one byte a file, the rest byte-identical (cmp); backups in `p122/backup/`:
+GARRET 100 -> 18, DURGIN 99 -> 18, ALWYN 50 -> 16, TOMAS 100 -> 18, NESSA 50 -> 15, FAELAR 75 -> 18, in
+**`p2start/p122_str_fixed`** (from p121f1_asha_edge) and **`p2start/p122_str_fixed_door`** (from p117i2_t3_door; loads
+at 6,67 in the 3D view). **Checked in the original on p122_str_fixed:** the sheets load as before (GARRET 18(00),
+THAC0 4, 1D8+11); NESSA's Enlarge on GARRET: **"GARRET IS STRONGER"** (fix_enl_garret), 0x11 22, 0x1C 0, sheet STR 22,
+THAC0 3, 1D8+15; the Girdle on GARRET: sheet **STR 24, THAC0 1, 1D8+17, MV 12**, held after an 8-hour rest. Neither
+test kept. A difference from the original needing a code change: no (Combat 98 has ours' potion and Girdle in its queue).
+
 ## Player 121 (2026-12-04): Curse: the XP trip (the Lead's (1)), stopped by the Lead at Ashabenford's edge; +28,016 party XP
 
 Lab `p121/` (`run.sh <run> <start> <plan> <seed>`: a plan through `p113/cq.sh` in the background, pid in `p121/<run>.pid`;
