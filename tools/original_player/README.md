@@ -1316,6 +1316,58 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 115 (2026-12-04): Curse: the Glen read, the wand identified, the kit cleared at Voonlar, to Myth Drannor's edge
+
+Lab `p115/` (`ecl6_64/66/67/69.txt`, `ecl1_80.txt`: the disassemblies; `sellh.py`: a store's item list by name: SELL
+(an offer over 100 on a name without a plus is refused: magic?), `--id`, `--ready`, `--trade`; `whom.py`: TRADE WITH
+WHOM by name (screens.classify's highlight); `abil.py`/`str.py`/`items.py`: the live records; `up.sh`: a save booted with
+no plan; `poll.sh`/`auto.sh`: a run's key turns, `go` for weak bands).
+
+**The Burial Glen's answers (*code*, ECL6.64; Talonius' c_gbvm.pas for 7F71):** an honour byte `4CBA` starts at 128;
+LOOT GRAVE (8D0B) and LOOT the bones (9AA9) -1, REBURY SKELETON / REPLACE IN CRYPTS +1, the stair's armour TAKE or
+ATTACK -2, GO UPSTAIRS +1 (only above 127). **The princess (89A2):** ACCEPT above 127 gives her blessing, +5 and `4CBB`
+= 2, copied into **7F71, the party's THAC0 modifier, in every Myth Drannor block (64, 66, 67): +2 to hit through the
+temple**; REJECT or KILL: -10 and -2 to hit. **The tower's spirit (93E8):** above 127 the gifts (12 gems, 8 jewellery,
+items: 28,200); at 127 or less -5 and "WILL YOU?" (the 7,800 pile, the tower falls). One loot before the tower costs the
+gifts. "YOU GATHER UP SOME VALUABLES" (982E) is the thri-kreen bivouac's spoils, no honour cost. **So: rebury and
+replace everything, ACCEPT, GO UPSTAIRS.** The knights (84F7): PARLEY; 4C28 (Tilverton's brother helped) or a won
+parley sets `4CBC`: a diversion in the temple (ECL6.67 8A6C: part of the force leaves). The ruins' rakshasa in splendour
+(9611): PARLEY, HAUGHTY (PARLAY 1,0,0,0,0) sets `4CBD`: in the temple a minions' band wanders off at 50% (8342).
+**The way out:** the Glen's edges other than north go to the overland (NEW_ECL 80, 8187); the ruins' south edge to the
+Glen (8177); north from the ruins, or the sewer grate (95C1), into the temple (no way back). So the Glen and the ruins
+can be left for a hall (DURGIN's T10).
+
+**The wand (*code* then *seen*):** NESSA's (10 charges, spell byte 61): Talonius' magic.pas spells[61] =
+SpellWandOfParalyzation (effect 52 PARALYZED, one target, range 6, save negates); Voonlar's store ID (200 gp): **WAND OF
+PARALYZATION** (frame `p115/wand_id.png`). Wand bytes are the spell id as they are (Fireballs 47, Lightning 51, Ice
+Storm 87).
+
+**Every member carried 16 items (the cap): trades refused.** Voonlar's store (from `p115a_wand_id`): every unknown
+identified, junk sold. Found: TOMAS readied a Mace +2 and carried a **Mace +3** (now readied); FAELAR carried **Banded
+Mail +1** (now worn: AC 3 -> 2, movement 9 -> 12); ALWYN's **Flail +2**; DURGIN's **Long Sword +1 Flame Tongue**;
+**20 Arrows +2** (NESSA's, to GARRET, readied); TOMAS's Staff Sling +1; two Darts of Hornet's Nest; DURGIN's potions
+(Invisibility, Extra Healing). Sold: Bracers AC 4 x2, Mace +2, Mace +1, Broad Sword +1, Gloves of Thievery (the
+Gauntlets' slot), Long Sword +2 Berserker, spare armour, stray arrows, quarrels, darts, slings. **The Gauntlets of
+Dexterity to DURGIN** (Curse's code, fxengine RecalcAbility: +2 Dexterity under 14 permanent, +1 from 14, and +10 thief
+skills; GARRET 12 -> 14 gains nothing): DURGIN DEX 13 -> 16, AC 4 -> 2 (seen on his sheet). TOMAS readied the Scarlet and
+Blue (INT). TOMAS's three MU scrolls and a Dart of Hornet's Nest to NESSA. Coins pooled; 300 pp each taken (training is
+1,000 gp; nothing to buy past the Glen); the rest left in the shop (8,590 pp, 278 gems, 64 jewellery: weight, no use).
+**Movement (the door's rule, 9+):** GARRET 12, DURGIN 12, ALWYN 9, TOMAS 9, NESSA 12, FAELAR 12 (9: plain banded).
+Lesson (p115 first pass): identify before selling: a "MACE" sold for 5,000 was a Mace +3 (reloaded).
+
+**The import's Strength slip, seen in play (original-bugs C2; curse-changes "Open: the Strength bytes in play"):** the
+records' permanent Strength holds the percentile (GARRET 100, DURGIN 99, ALWYN 50, TOMAS 100, NESSA 50, FAELAR 75; the
+real score only in the current byte). Readying the Pale Blue (Strength) on ALWYN made RecalcAbility copy the permanent
+into the current: **his sheet read STR 50** (out of TranslatedStrength's 0-25: undefined bonuses; damage 1D6+3 against
+1D6+4 at 16), and unreadying left it (the recalculation reads the permanent). Reloaded `p115a_wand_id`; **the Pale Blue
+stays unreadied (TOMAS)**. Anything that recalculates Strength does the same: the Potion of Giant Strength (ALWYN),
+Strength, Enlarge, the ruins' Girdle of Giant Strength: not used.
+
+**To Myth Drannor** (`p115_02_to_md.plan`, ECL1.81 8A43 / ECL1.80 8D17, 8D4B, 8DDD): Voonlar, Shadowdale, Ashabenford,
+the Standing Stone (THANK HIM), MYTH DRANNOR; the lizard men's ambush (12 and a crocodile) won by the rules; the bridge
+keeper answered as p105. p115d1-d4 left no save (d1: `keyturns every` waits each round; d3: the stuck guard at 300 keys,
+now `OP_STUCK_KEYS=3000`); **p115d5: `p2start/p115d5_md_edge`** (Myth Drannor's edge, camp, 307 of 344 HP).
+
 ## Player 114 (2026-12-04): Curse: Voonlar's hall: nobody qualifies to train; stopped for the Lead before Myth Drannor
 
 Lab `p114/` (`tmsg.py`: a key at the hall's menu and every row read each 50 ms for 4 s; `kit.py`: each member's items
