@@ -172,6 +172,31 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 187: 692-696 (Curse 2:1, CREATE NEW CHARACTER; TRAIN's thief skill items)
+
+All five from 690's start (`data/c187/tr/s`; ours' start with MATHEW's bytes as the original's load works them out:
+`cr/pokem.py`), the dice 11111111, into Tilverton's hall (687's path); BEGIN, the hall's text, ENCAMP SAVE F; a `files`
+list with the new .GUY and .FX files. Every record byte equal but memory pointers (+0xF2, +0x14D, +0x151.., +0x189, the
+.FX records' bytes 5-8); before main chat 187 ours made Pool's characters in Curse (Pool's rules and screens).
+
+- **692 (game state, input; new area, Curse's main path: a new party is made here):** C, HUMAN, MALE, FIGHTER, LAWFUL
+  GOOD; the roll: STR 16 INT 13 WIS 17 DEX 17 CON 15 CHA 11, age 19, fighter 5 with 25,000 XP, HP 36, 300 platinum;
+  N at REROLL STATS? (NO lit), the name CRA, the icon E, Y, SAVE CRA? (NO lit) Y: CRA.GUY (no .SWG, no .FX). Found on
+  the way: Curse's age table is at DS 0x404E (game.json had 0x404A: ours' fighter came out 18 + 1d4, so STR and WIS
+  took the age changes). Lab `data/c187/chk692`, the original's look `cr/look1.sh`, `cr/orig.sh`, shots `cr/a*`, `b*`.
+- **693:** an elf fighter / magic-user / thief (LAWFUL NEUTRAL, the list's first; 8,333 XP, 4/3/4, the elf's .FX), then a
+  female human paladin rolled twice (Y at REROLL STATS?: the second roll kept; Protection from Evil in the .FX, a Cure
+  Disease use). Shots `cr/c*`.
+- **696:** a human magic-user (level 5: its four spells and the free training's five, HP 27) and a half-elf cleric /
+  ranger (4/4 with 12,500; the ranger's doubled first-level Constitution bonus, cleric spells, the half-elf's and the
+  ranger's effects). Shots `cr/d*`.
+- **694 (game state; new area): TRAIN's skill item 0x8B:** TRAVIS (dwarf fighter 4 / thief 5) given h5's Gauntlets of
+  Dexterity readied, the special poked to 0x8B (`tr3/mk.py`; the start's load 310 as the original's load works it out);
+  T, Y: fighter 5, the skills 60 72 55 45 36 20 80 20 (without the item 62 69 62 52 43 27 87 27: skill 1 at level 5 + 5,
+  skill 2 read at level 7, the six after it with 0 where the unset value gave 7). The original's look `tr3/orig.sh s8b`.
+- **695: the skill item 0x82** (the Gauntlets as they are): each skill +10 (72 79 72 62 53 37 97 37); Dexterity stays 17
+  (the item's Dexterity power runs at READY, not at a load). `tr3/orig.sh s82`.
+
 ## Chat 186: 690-691 (Curse 2:1, TRAIN CHARACTER)
 
 - **691 (Curse 2:1, game state; new area):** 690's start (`data/c186/tr2/mk.py`) with MARK a ranger 8 (225,001 XP) and

@@ -769,7 +769,10 @@ Not yet checked in DOSBox unless it says so.
   a fighter 4 / thief 5 with both ready trains fighter (35,001 beats 20,001; kept as the original, the Lead 2026-12-04
   10:10); an imported member's level at the change
   is Pool's highest level (import.json), so its HP at TRAIN come only while its highest level is above that. The ranger's
-  spell pick and druid spells: check 691. Not yet: the skill items, no fee after the win.
+  spell pick and druid spells: check 691. **Main chat 187:** the skill items (RecalcThiefSkills: 0x82 +10 a skill or
+  thief level 4's table, 0x8B the first two skills' floors; checks 694-695, seen in DOSBox). No fee after the win: the
+  rebuild's victoryStart is set only by the win program (ECL PROGRAM 8) and cleared by every load and new game, so it
+  covers the session right after the win; not built (Curse's ending isn't), not seen.
 - *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; **main chat 184, done:**
   HUMAN CHANGE CLASSES shown after TRAIN in a hall while the lit member is a human with no earlier class (game.json
   "party_menu"; seen at Tilverton's hall: with MATHEW or MARK lit, gone with LEDERA; ours' rows 12-24 equal DOSBox's;
@@ -788,6 +791,17 @@ Not yet checked in DOSBox unless it says so.
   <name>?"; the character goes to <name>.GUY (422 bytes), not into the party (ADD, CURSE adds it). Its record's known
   spells (byte 0x78 + the spell's number, Curse's numbering with Reduce at 13): Charm Person, Detect Magic, Enlarge,
   Magic Missile, Read Magic, Sleep, Knock, Stinking Cloud, Fireball, as the reading.
+- **Main chat 187, done: CREATE in Curse** (`scripts/game/curse_creation.gd`, game.json "chargen"; checks 692, 693, 696:
+  a human fighter, an elf fighter / magic-user / thief, a human paladin rolled twice, a human magic-user, a half-elf
+  cleric / ranger: every .GUY and .FX byte equal but memory pointers). The lists titled (PICK RACE ...) with SELECT
+  EXIT, SELECT lit; REROLL STATS? and SAVE <NAME>? with NO lit; no portrait step; the page without the portrait frame,
+  PLATINUM 300. The rebuild's 8,333 for a magic-user / thief (two classes) kept, not seen. Curse's age table: DS 0x404E.
+  The draws: the random id, the age, six 3d6 each ability (Random(100) for 18/xx), each class's old gold dice, two
+  rolls of each class's first hit dice, then two rolls of each trained class's die a level.
+- **Main chat 187: the load-time recalc stays out** (task 3): the original's LoadChar works RecalcClassStats, the
+  attack level and the load out again; ours keeps the saved bytes. An honest save (the original's or ours') already
+  holds them, so only a poked or hand-made record differs; ours' recalc misses the items' other powers (Combat's), and
+  working them out at every load would risk an honest save. The checks poke their starts instead (`cr/pokem.py`).
 
 **money** (main chat 169; a reading agent's lines, spot-checked: the plus roll, the share)
 - *A random item's plus* (RandomBonus): +1 on a d20 of 1-14, +2 on 15-20, no +3 (Pool +3 on a 20; checked in the
