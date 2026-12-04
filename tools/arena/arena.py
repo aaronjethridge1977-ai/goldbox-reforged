@@ -232,7 +232,10 @@ def run_one(sc, proj, work, outdir, seed, tmo):
                 pass
             if _last_round(alog) > cap:      # a fight that never ends (foes cornered in panic, the party guarding)
                 stalled = True
-                os.killpg(p.pid, 15)
+                try:
+                    os.killpg(p.pid, 15)
+                except ProcessLookupError:      # it ended between the poll and the kill (Combat Chat 96)
+                    pass
                 p.wait()
     if asker is not None:
         asker.terminate()
