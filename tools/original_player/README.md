@@ -1316,6 +1316,62 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 112 (2026-12-03): Curse: the Cave's way out read; the kit listed; Dexam five losses on p107g5's way (one kill with a death); stopped for review
+
+Lab `p112/` (from `p111/`; new: `ECL1.81.txt`, the overland east). The Lead's 21:13 answer: read whether the party can
+leave the Cave before Dexam and come back; list every consumable; then up to five tries of p107g5's way; then stop.
+
+**Leaving and coming back (*code*: ECL4.34, ECL1.81, ECL4.32-33, every ECL block searched; Talonius' Curse eclmenu.pas
+and eclvm.pas for the flags, read only).** (1) The exit at **11,15** (event 19, ECL4.34 8465 -> 9305) **doesn't check the
+Amulet**: Olive takes Dimswart, `4CE2` = 1, `7F12` = 1, DESTROY_ITEM 97 and 96, NEW_ECL 81 (the overland east).
+`4CE2` is written there and **read nowhere** in ECL1-6. (2) The overland's Zhentil Keep entry (ECL1.81 828D, location
+13 -> 8324) refuses only when **`4C5A` = 1 (the Amulet taken)**: "THE CITY IS SEALED, PENDING A REORGANIZATION OF THE
+GOVERNMENT"; without it, NEW_ECL 32 (the city) as before. So the Cluebook's "Zhentil Keep closes" is the Amulet, not the
+exit. (3) **The way back into the Cave is only the hooded woman's** (ECL4.33 87DE -> NEW_ECL 34): Zhentil Keep ->
+Olive (10,11, YES) or the temple front -> the Shrine's cell, where Dimswart's event (84F1) runs again (its flag `4C01` is
+a script-local) -> the woman (needs Dimswart along, shows every second visit). (4) **On re-entry the Cave's script-local
+flags `4C00`-`4C1F` are cleared** (the engine zeroes them at every script load unless a saved game was just loaded):
+`4C01` = 0 again, so **the chained Zhentil fight after Dexam comes back** (up to four), the placed fights (5,2, 4,12,
+8,14 ...) come back, and the arrival scene (Fzoul, "KILL THEM") replays. Leaving costs the Cave's whole route twice and
+gives back the chain; it doesn't change Dexam's opening.
+
+**The kit at the door** (`p112/cons.py` with `OP_GAME=curse`; spell ids against Talonius' spell list, read only):
+GARRET: scrolls of protection from breath (95) and from paralysis (96), Gauntlets of Dexterity. DURGIN: Potion of
+Invisibility (97), **Potion of Healing x3** (99), Ioun Stone Deep Red (readied). ALWYN: **Potion of Giant Strength**
+(59), Necklace of Missiles 7 (readied). TOMAS: three MU scrolls (Cone of Cold / Slow / Charm Monsters; Protection from
+Good 10' / Protection from Normal Missiles / Lightning Bolt; Confusion / Cone of Cold / Hold Person; unread: no Read
+Magic), Ioun Stones Pale Blue and Scarlet and Blue (not readied). NESSA: cleric scroll (Raise Dead, Flame Strike,
+Curse), MU scroll (Minor Globe, Cloudkill), **Wand of Fireballs 12**, Wand of Defoliation 77, an unidentified wand (10
+charges, effect id 61). FAELAR: **Potion of Speed** (57), MU scrolls (Remove Curse / Friends / Dimension Door; Magic
+Missile), Wand of Lightning 12, **Wand of Ice Storm 15**. **The Dust of Disappearance and the Hold Monsters scroll are
+gone** (spent before Player 107). For Dexam (immune to magic, effect 129) only the potions could help: the Speed potion
+(P7) or Giant Strength on a striker; drinking costs the striker's round 1, when the opening is decided.
+
+| try | seed | result |
+|---|---|---|
+| g1 | 61120101 | `p106_06_dexam.plan` (no Invisibility, as p107g5), round 1 as p107g5 (Haste 27,14; FAELAR's Hold Monsters on a, b, c, e; TOMAS's Slay Living and ALWYN's Hold Person on the medusa; GARRET and DURGIN strike her), each waiting member queued three lines: the Haste took GARRET, DURGIN, ALWYN, but **before TOMAS's menu GARRET and TOMAS were stoned and DURGIN dead**; the Hold took c and e: **loss 1** (bad opening) |
+| g2 | 61120202 | TOMAS's Slay Living killed the medusa; ALWYN stoned and FAELAR hit (his Hold lost) before the Haste fired; the box open: **loss 2** (bad opening) |
+| g3 | 61120303 | GARRET stoned before his menu; medusa (TOMAS) and minotaur a dead; Haste on DURGIN and ALWYN; FAELAR's Hold held none. Round 2: NESSA's Hold Monsters on b, c, e, f (c, e, f held), DURGIN through 27,14 onto him (75 to 47), ALWYN killed b; round 3 ALWYN to 28,14, **Dexam 6/75**, TOMAS feared off; round 4 **Dexam killed**, but **FAELAR dead** by his last ray: **loss 3** (a kill with a death; a magic-user's death always reloads) |
+| g4 | 61120404 | GARRET dead, ALWYN stoned, TOMAS feared (no Slay Living) in round 1; the Hold took a, b, c, e; Haste on DURGIN only: **loss 4** |
+| g5 | 61120505 | GARRET, DURGIN and FAELAR dead, NESSA feared off before her Haste, all in round 1: **loss 5** |
+
+**What the tries show** (*seen*, one run each; a second look before any ruling): (1) without Invisibility the opening
+lost a striker or more before their first menus in 4 of 5 (g1, g3, g4, g5) and g2 lost ALWYN in round 1; with
+Invisibility in camp (Players 108-111) it was 2 in 10: **the camp Invisibility is what protects the opening** (the rays
+need a visible target), so p107g5's clean kill was the dice. (2) Once the medusa and one box minotaur are down and the
+rest of the box held, two hasted strikers take him from 75 to 6 in two rounds (g3, as p107g5 and p108d3); his rays in
+those rounds still kill one of ours. (3) FAELAR's round-1 Hold Monsters held 2, 0, 0 and 4 of four (g1-g4): a hit
+before it fires loses it (g2). **At Dexam since Player 107: 35 tries, one clean kill (p107g5), two with deaths (p109e5,
+p112g3).**
+
+**Haste this run** (Jeremy, P7): g1 NESSA at 27,14 (GARRET, DURGIN, ALWYN); g2 begun, never fired (NESSA kept it);
+g3 at 27,14 (DURGIN, ALWYN); g4 at 27,14 (DURGIN); g5 none. Every try reloaded: no age kept. **Ages unchanged:** GARRET
+human 38 (middle-aged at 41); ALWYN human 41 and TOMAS human 41 (middle-aged; old at 61); NESSA human 49 (middle-aged;
+old at 61); FAELAR elf 200 (mature; middle-aged at 551); DURGIN dwarf 80 (mature; middle-aged at 151).
+
+**Stopped** for Jeremy's morning review (the Lead's 21:13: five tries, then stop). Start **`p2start/p108r2_door_full`**
+again. No tool changed (Pool's p14 check not needed).
+
 ## Player 111 (2026-12-03): Curse: Dexam, five losses under the Lead's 20:50 answer (options 2 and 3); stopped for review
 
 Lab `p111/` (from `p110/`). All from `p108r2_door_full` with `p108_02_dexam.plan`. The Lead's 20:50 answer: ALWYN walks
