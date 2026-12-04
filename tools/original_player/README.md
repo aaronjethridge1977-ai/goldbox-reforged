@@ -1316,6 +1316,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 124 (2026-12-04): Curse: the Lead's (a), two traced Tyranthraxus tries (5 of 5): both lost, him slain in one
+
+Lab `p124/` (from `p123/`; `try.sh` adds `OP_KEYMENU=NESSA`). **New in the tool, `OP_KEYMENU="NESSA,.."`
+(tactics.py):** every menu of a named member is a key turn of its own (`f<fight>_r<round>_<MEMBER><n>.txt`), written
+when her menu comes up, so her order is chosen seeing what the round has done so far (the Lead's "the moment he is in
+sight and wounded"); its orders are added to the round's and replace none (`go` keeps hers). **The tool's round label:** a
+hasted member's second menu starts the tool's next "round" and a new key turn, whose orders replace the round's that
+weren't used: write the members still to act in round 1 again (p124c0's `f01_r02.orders`). Same camp
+(`p2start/p123a_buffed`), plan and round-1 orders as Player 123; reloads (`p124/reload.txt`): 4 (TOMAS or FAELAR down
+before the first menu).
+
+| try | run, seed | trace (draws) | what happened |
+|---|---|---|---|
+| 4 | p124a1, 61240101 | 2,387,348 lines, 21 MB (the first `LOST` after draw 10,069; the no-blow rounds and the ending run on in it: cut it where the fight ends) | round 1: FAELAR dead, NESSA's Fireballs (to 15 margoyles); round 2: GARRET, DURGIN, ALWYN dead, **him at 6**; **NESSA (left at 25,11, 50 HP) dropped to 0 before her round-2 menu came** (no key menu asked); TOMAS alone at 27,8: the no-blow limit and the ending (P8, not a win) |
+| 5 | p124c0, 61240300 | 398,788 bytes, no `LOST` | round 1 all six up; GARRET dying, him at 4 after the fighters; FAELAR's Hold Monsters on him, then **DURGIN struck him dead** (4 HP) and fell; GARRET, DURGIN, ALWYN dying; NESSA's BANDAGE; then TOMAS (18), NESSA (39), FAELAR (40) all fell before another menu: **destroyed**. A loss with him slain |
+
+**What this shows (*seen*):** the fighters bring him to 4-6 HP in round 2 in four of five tries and kill him in two, but
+the party loses three or more members in the same round, and the last three fall within one enemy phase; a caster
+kept back at 25,11 is reached as fast as one walking north (try 4). The plan after his death (the y=10 gap) never
+came into play: no fighter was standing. This fight's count is 5 of P6's 5. A difference from the original needing
+a code change: none found.
+
 ## Player 123 (2026-12-04): Curse: three traced Tyranthraxus tries (the Lead's 14:38) with the Strength fixed; all lost, him killed in one
 
 Lab `p123/` (from `p120/`): `try.sh <run> <seed>` one try from `${START:-p123a_buffed}` with **the original's dice

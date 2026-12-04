@@ -406,6 +406,10 @@ GOTO = [tuple(int(v) for v in q.split(",")) for q in os.environ.get("OP_GOTO", "
 # quick); members not named, and every turn after a key turn's, by the rules. OP_ORDERWAIT seconds (3600) with no
 # orders file: the rules. {} = off.
 KEYTURNS = {}
+# Player 124 (the Lead 2026-12-04 15:10: NESSA casts at Tyranthraxus the moment he is in sight and wounded; a round's
+# orders are written at its first menu, before the fighters strike): OP_KEYMENU="NESSA,.." every menu of a named member
+# is a key turn of its own (f<fight>_r<round>_<MEMBER><n>.txt); its orders add to the round's, they don't replace them
+KEYMENU = [k.strip().upper() for k in os.environ.get("OP_KEYMENU", "").split(",") if k.strip()]
 
 # Player 38 (p38e3: the throne room's second wave began with the party at 49 HP; the tool answered CONTINUE BATTLE NO;
 # the book: "between waves, Continue Combat for a round or two to heal"): when the last enemy falls, CONTINUE BATTLE
@@ -2145,6 +2149,11 @@ class Tactics:
             self.orders = self._ask(figs, party, foes, member, p)
             for m, o in kept.items():
                 self.orders.setdefault(m, o)
+        elif member.upper() in KEYMENU:
+            self.kt_menu = getattr(self, "kt_menu", 0) + 1
+            self.kt_reason = "%s's menu (OP_KEYMENU)" % member
+            new = self._ask(figs, party, foes, member, p, suffix="_%s%d" % (member, self.kt_menu))
+            self.orders.update(new)
         o = self.orders.pop(member, None)
         if o and o.get("then"):      # Player 98: his next line waits for his next menu
             self.orders[member] = dict(o["then"][0], then=o["then"][1:], cont=True)
@@ -2166,7 +2175,7 @@ class Tactics:
             out.append("%s x%d (%s)" % (nm.title(), k, "touch" if r == 1 else ("range %d" % r if r else "self")))
         return ", ".join(out)
 
-    def _ask(self, figs, party, foes, member, p):
+    def _ask(self, figs, party, foes, member, p, suffix=""):
         import field, json, time
         try:
             p.goal_key = p.g.nkeys     # (p46k2: a fight under orders ran past the 300-key stall guard) a key turn is progress
@@ -2175,7 +2184,7 @@ class Tactics:
         d = KEYTURNS.get("dir") or os.path.join(os.environ.get("OP_LAB", "/home/aaron/gbr/player_lab"), "logs",
                                                 "%s.field" % getattr(p, "run", "run"))
         os.makedirs(d, exist_ok=True)
-        base = os.path.join(d, "f%02d_r%02d" % (self.fight_no, self.round))
+        base = os.path.join(d, "f%02d_r%02d%s" % (self.fight_no, self.round, suffix))
         try:
             ws = sorted(walls(p.g.mem))
         except Exception:
