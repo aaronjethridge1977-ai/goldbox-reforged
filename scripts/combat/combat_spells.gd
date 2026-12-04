@@ -1969,20 +1969,56 @@ func _ai_plan(i: int, id: int, aiming: bool = false) -> Dictionary:
 	var kind := table.field(id, 15)
 	var aims := max_picks(id) if aim_kind(id) == "pick" else 1
 	var picked: Array[int] = []
+	# Curse (game.json aim_one_try): SelectSpellTarget makes one AcquireTarget (tries := 1) and a pick it can't take (none
+	# found, or a held figure for a holding spell) ends the aiming (SelectCombatTargets' menuCnt := 0): Talonius' Curse
+	# cbtacts.pas, read only; Combat Chat 99, Player 123's p123b0 draws 1021-1028.
+	var one_try: bool = GameData.game().get("aim_one_try", false)
 	for a in aims:
-		for k in 20:
-			var t: int = near[c.roll(1, near.size(), "%s aims" % me.who.name) - 1]
-			me.target = t
+		var stop := false
+		for k in (1 if one_try else 20):
+			var t := _acquire(i, near)
+			if t < 0:
+				stop = one_try
+				continue
 			if holds and held(c.combatants[t].who):
+				stop = one_try
 				continue
 			if kind > 0 and _area_catches_own(i, c.combatants[t], kind, id):
 				continue
 			if not t in picked:
 				picked.append(t)
 			break
+		if stop:
+			break
 	if picked.is_empty():
 		return {}
 	return {"cell": c.combatants[picked[0]].cell, "picked": picked}
+
+
+## One target pick for a computer's spell (Pool v1.3's and Curse's AcquireTarget with forceNew, read only; Pool GAME.OVR
+## 0x15FDF -> 0x160DB): two passes over the list in range, nearest first (`near`), each up to 20 draws of d(list size);
+## a figure the caster can't target (Combat.targetable: Invisibility, Disappearance, a repelled vampire) is struck off
+## the list and the draws go on until none is left. Returns the figure, the caster's new target, or -1 (no target).
+## (Combat Chat 99, Player 123's p123b0 held at draws 1021-1028: the High Priest's begun Hold Person, ALWYN and GARRET
+## both invisible: 8 draws, two passes, nobody; ours had held ALWYN.)
+func _acquire(i: int, near: Array[int]) -> int:
+	var me: Dictionary = c.combatants[i]
+	for _p in 2:
+		var slots := near.duplicate()
+		var cnt := slots.size()
+		var tries := 20
+		while tries > 0 and cnt > 0:
+			tries -= 1
+			var k: int = c.roll(1, cnt, "%s aims" % me.who.name) - 1
+			if slots[k] < 0:
+				continue
+			if c.targetable(i, slots[k]):
+				me.target = slots[k]
+				return slots[k]
+			slots[k] = -1
+			if slots.max() < 0:
+				cnt = 0
+	return -1
 
 
 ## Would an area of reach `kind` round enemy figure `t` (its own square) catch a standing
