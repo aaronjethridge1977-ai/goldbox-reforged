@@ -188,8 +188,23 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    JOURNEY ON's list** takes the lit place (VOONLAR), as ours: seen, no change.
    **No figure off the 3D view:** every SPRITE_START on the map (ECL1 blocks 80-82) runs straight into COMBAT; the
    "A BATTLE BEGINS..." screen equals DOSBox's (the overland picture up, the box cleared, no figure). **ENCOUNTER
-   MENU** is not used by the overland's blocks (80-82): nothing to draw outdoors. **Not yet:** a journey with a menu
-   encounter (the green-robed group's ATTACK TALK IGNORE, 0x9946) seen in DOSBox.
+   MENU** is not used by the overland's blocks (80-82): nothing to draw outdoors.
+   **Main chat 193, built (checks 709-711; lab check 706 still unsealed):** **a menu encounter on the map:** the
+   journeys' encounter table (ECL1 block 81 at 0x9D09, by 0x4C9D = place x 4 + choice) gives encounter 9 on Voonlar
+   to Teshwave (21); by WILDERNESS (0x4C9E = 1) it reaches "A GREEN ROBED GROUP FOLLOWS YOU. WHAT DO YOU DO?" ATTACK
+   TALK IGNORE (0x9921; needs 0x4C5B = 0 and 0x4C8D = 0; no dice), TALK: "THEY SAY THEY ARE FOLLOWING THE 'CHOSEN
+   ONES' TO YULASH.", Teshwave's edge (check 709; every screen equal DOSBox's but the party's square's blink phase:
+   it blinks at the menu in both). In the journey list only Home and End move the lit line in the original (Up and
+   Down do nothing; ours' Up and Down are P33's QoL). **Zhentil Keep from the map** (0x4C9B = 0x4C9C = 12, 0x4C5A = 0
+   poked): ENTER CITY (0x8324) runs NEW_ECL 32: journal 32's questioning, the guard's line, "YOU JOIN THE TEEMING
+   MASSES OF THE INNER CITY.", the 3D view at 2,0 S (check 710); turned round, a step N off the map leaves by ECL4
+   32's on-move (0x7ED5, NEW_ECL 81) to Zhentil Keep's edge (check 711); saves equal byte for byte, screens equal but
+   ours' automap (QoL). **The overland fight's terrain** (Combat's request, built by main on the Lead's note): a step
+   costs the terrain's cost x 2 (x 3 diagonally); the player's dearer step is refused with CAN'T GO THERE in every
+   Curse fight (Combat Chat 81); and the field's walk, sight and costs come from its own terrains (23, 32-65): terrains
+   1-31 reuse the pictures with other rules, and ours had walked and seen through tree tops. Check 706 traced against
+   the original's dice: equal for 3559 draws, then a fighter's arrow at FAELAR hits the original's rear AC (Curse's
+   facing after a blow: section 8, Combat's).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

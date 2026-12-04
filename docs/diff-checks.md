@@ -172,6 +172,26 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 193: 709-711 (Curse 1:overland: the green-robed group; Zhentil Keep from the map and back); 706 traced
+
+Each original's side by hand in the lab (`data/c193/ck24`, `ck25`, `ck26`: `orig.sh` each; `putas.py`, `pl.py boot B`,
+`seed.py set 11111111`, `pl.py do ...`, `slots.py save`), the dice 11111111 after the load on both sides. Each save
+equal the original's byte for byte; the screens equal DOSBox's cell for cell but ours' automap (QoL), the overland
+square's blink phase (it blinks at every overland menu in both) and the load's GAME LOADED. note (P39).
+- **709 (game state; new area, Curse's main path):** ck17's Voonlar edge with 0x4C5B poked to 0; JOURNEY ON, End
+  (TESHWAVE), WILDERNESS: journey 21's encounter 9 by wilderness (ECL1 0x98F1 -> 0x9921): "A GREEN ROBED GROUP
+  FOLLOWS YOU." ATTACK TALK IGNORE; TALK, its text, Teshwave's edge, CAMP SAVE. (The journey list moves by Home and End
+  only in the original; Up and Down do nothing there: ours' are P33's QoL.)
+- **710 (game state; new area):** ck17's save poked to Zhentil Keep's edge (0x4C9B = 0x4C9C = 12, 0x4C5A = 0): ENTER
+  CITY (0x8324, NEW_ECL 32), journal 32's questioning, the guard's line, the inner city, the 3D view at 2,0 S; ENCAMP
+  SAVE.
+- **711 (game state; new area):** 710's end: turn round, step N off the map (ECL4 32's on-move, 0x7ED5 -> NEW_ECL 81):
+  Zhentil Keep's edge, CAMP SAVE.
+- **706 (lab, unsealed):** traced against the original's dice (`data/c193/tr706/orig.sh`, trace.py; cmpdraws): before
+  main chat 193 the draws parted at 2733 (FAELAR's target list: ours saw through tree tops, the field's pictures read
+  with terrains 1-31's rules); with the terrain costs and the field's own terrains equal to 3559; then a fighter's
+  arrow at FAELAR (rear AC in the original: Curse's facing after a blow, Combat's).
+
 ## Chat 192: 707-708 (Curse 1:overland, the Pit from the map and back); 706 in the lab
 
 All from the original's save after the Zhentil patrol at Yulash's edge (lab `data/c192/ck20/F`, as G; made from
