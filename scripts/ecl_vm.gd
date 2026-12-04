@@ -446,6 +446,7 @@ static func menu_step(count: int, step: int) -> void:
 		menu_hl = posmod(menu_lit(count) + step, count)
 var _arrival_loads := -1
 var redraw_pending := false   # a CALL 0x2C90 waits for its text to type: main keeps the old square till then
+var redraw_calls := 0      # the CALLs that redrew the view so far (main's _arrival_held; main chat 194)
 var view_redrawn := false   # the script ran something that redraws the view (main's _stale_view; main chat 110)
 var view_blank := false
 var _box_blank := false   # view_blank set by Curse's CLEAR_BOX (cleared by a view op or the script's stop)
@@ -1545,6 +1546,7 @@ func _exec(ins: Dictionary) -> void:
 					# 0x9E62) still shows the square until the party turns or steps (main chat 109, DOSBox: 9,4 W
 					# 10:56, then S 10:56 at the first turn; ours hid it at once). See main's _place_line.
 					view_redrawn = true
+					redraw_calls += 1
 					# The original's handler (GAME.OVR 0x3A3F) redraws only with a redraw flag set (DS:0x84E0/E3/E5/E6/E8);
 					# a step clears 0x84E0 after its own redraw, before the square's script (0x421E), so the step script's
 					# CALL leaves a blanked place line blank (chat 115, DOSBox: 5:5's hedge, check 121's keys).
