@@ -1053,6 +1053,26 @@ Not yet checked in DOSBox unless it says so.
 - *The Hillsfar import* (MergeHillsfarRecord): with a matching .GUY or .CHA, the better abilities, XP and age, gold /
   5 as platinum when worth more, each class to level 1 then trained silently, HP from Hillsfar, items for the charges;
   else a new character (300 platinum). Ours: later.
+  **Main chat 189, the format and the rules** (Talonius' Curse saveload.pas LoadChar / MergeHillsfarRecord, chargen.pas
+  AddCharacterMenu and TrainingMenu, read only; our words): **.HIL, 188 bytes**, listed by size, the name a C string at
+  4 (no NPC byte, so never skipped as one); Strength 0x14 and its exceptional part 0x15, INT WIS DEX CON CHA 0x16-0x1A,
+  alignment 0x1C, chime charges 0x1D, age (word) 0x1E, HP now 0x20 and maximum 0x21, wand charges 0x23, a script flag
+  0x26 (sets the record's first script flag), gold (long) 0x28, gender 0x2C, race 0x2D (Curse's race less 1; a half-orc
+  comes in human), experience (long) 0x2E, a class code 0x35 (low four bits through a 16-entry map to Curse's class),
+  ring charges 0x86, healing potions 0x87, cleric / magic-user / fighter / thief flags 0xB7-0xBA. **The paths:** (a) a
+  .GUY with the same stored name: that record (read from the .HIL's own base name + .GUY: a slip when the names
+  differ), the better abilities, exceptional Strength, XP and age, the gold as platinum (gold / 5) when worth more than
+  the coins (the coins dropped), each flagged class to level 1 (others 0), then trained silently to the XP (no fee, no
+  hall's limit, no spell choice; magic-user levels 2-5 learn fixed spells), HP now and maximum from the .HIL (rolled HP
+  = maximum less the CON bonus); items for the charges (chime, wand x 350, ring, potions x 10 doses); (b) a Pool .CHA of
+  that name: converted as POOL's import, then (a)'s merge without the items; (c) neither: a new character (Curse's
+  defaults: AC base 50, THAC0 base 40, two attacks 1d2, move 12, a random id, the default icon colours and size by
+  race, the racial effects), the flagged classes at level 1, a magic-user knowing four first-level spells, trained
+  silently, 300 platinum, HP from the .HIL. Then the joins' tests as any ADD. **Seen in DOSBox (main chat 189, lab
+  data/c189/hil):** a made-to-order HILDA.HIL (`hil/mkhil.py`: human fighter flags, 5,000 XP, HP 14/14, 100 gold, no
+  .GUY or .CHA) is listed ("HILDA"), ADD marks it "* HILDA" and she joins: MALE HUMAN AGE 20, FIGHTER LEVEL 3, EXP
+  5000, PLATINUM 300 (the gold unused), AC 9, THAC0 17, HP 14, DAMAGE 1D2+1; her record in `hil/F` (CHRDATF5.SAV, the
+  camp's save F after BEGIN): the reference for ours' build and its check.
 - *Loading* (LoadGame): NPCs' icons from CPIC by id; the 3D map and walls reload only with 0x4BE6 set, else the
   overland picture; Pool's Yarash check gone. *NPCs joining*: no random portrait, icon colours or size; the icon from
   CPIC; class stats worked out. *The save folder*: a disk labelled CURSE refused in A: or B:.
