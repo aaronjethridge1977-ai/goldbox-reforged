@@ -172,6 +172,16 @@ static func load_time(m: PartyMember, game_path: String) -> void:
 			m.raw[0x6D] = m.saves[0] & 255
 
 
+## import.json "load_time" (CurseTraining's saves take its Constitution changes too).
+static func load_time_rules() -> Dictionary:
+	_load()
+	return _table.get("load_time", {})
+
+
+static func range_value(ranges: Array, v: int) -> int:
+	return _range_value(ranges, v)
+
+
 static func _range_value(ranges: Array, v: int) -> int:
 	for r in ranges:
 		if v >= int(r[0]) and v <= int(r[1]):
