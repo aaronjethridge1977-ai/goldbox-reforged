@@ -17,6 +17,9 @@ static var last_view: Image
 static var last_place := ""
 static var last_wild := false
 static var last_overland := false
+## The place line a shop's or temple's screen shows: none in Pool; Curse prints the facing, the time and SEARCH on
+## row 15 (main sets it as the screen opens: see main's _shop_look).
+static var shop_place := ""
 ## The camp's picture and place line as it last drew them (the sheet's CAST SPELL ON WHOM
 ## in camp shows them: lab, Combat Chat 5).
 static var camp_view: Image

@@ -34,6 +34,8 @@
 		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
 		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
 	},
+	"shop_place_line": true,
+	"_shop_place_line": "Main chat 185: the shop's and temple's screen prints the place line on row 15 (Talonius' Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, then PrintPositionAndTime; read only; DOSBox, Tilverton's Temple of Gond: W 00:41 SEARCH). Pool prints none.",
 	"temple": {
 		"_about": "The temple's cure list (main chat 184; Talonius' Curse temple.pas HealMenu and CureWounds, read only; DOSBox at Tilverton's Temple of Gond, lab data/c184/tmp1): Pool's nine with HEAL (5,000) sixth, and no EXIT line (the list routine's EXIT is gone; HEAL EXIT on the bottom line leaves). HEAL asks no CAST CURE ANYWAY; its d4 and its slip: original-bugs C3.",
 		"cures": [["CURE BLINDNESS", 1000], ["CURE DISEASE", 1000], ["CURE LIGHT WOUNDS", 100], ["CURE SERIOUS WOUNDS", 350], ["CURE CRITICAL WOUNDS", 600], ["HEAL", 5000], ["NEUTRALIZE POISON", 1000], ["RAISE DEAD", 5500], ["REMOVE CURSE", 3500], ["STONE TO FLESH", 2000]],

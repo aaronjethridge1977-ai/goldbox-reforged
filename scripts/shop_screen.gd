@@ -142,8 +142,11 @@ func _refresh() -> void:
 	if _mode != "ask_leave":
 		for l in _note.text.split("\n"):
 			lines.append_array(PrintWrap.lines(l, 38))
-	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, "", lines, menu,
+	var mini := Automap.mini_shown
+	Automap.mini_shown = false     # no mini-map over the shop: Curse's place line is whole (main chat 185)
+	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, menu,
 		false, false, EclVM.menu_lit(menu.size()))
+	Automap.mini_shown = mini
 	if _mode == "menu":
 		_scr.party_clickable(_party.size(), _buyer)
 	if _mode == "ask_leave":
