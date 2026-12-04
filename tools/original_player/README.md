@@ -1316,6 +1316,46 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 117 (2026-12-04): Curse: the Lead's option (1): the ruins' guards, the temple again, Tyranthraxus three more losses (5 of 5); stopped for the Lead
+
+Lab `p117/` (`ccast.py <caster> <SPELL> [<target>]`: a camp cast with the WHOM light steered by the lit row (the camp's
+selected cell doesn't move at WHOM: p117e1 lost three cures to it, reloaded from the unsaved state); `load.sh <start>`:
+a kept start booted in slot I; `pass.sh <run>`: QUIT for all in no-foe key turns, stops at a field with foes; `keep.sh`,
+`sel.py` as Player 116's). Plans `p117_01`-`p117_06`.
+
+**The ruins (p117a2, from `p116a_door_read`):** ECL6.66's events are 0-based: event 2 at 3,14 (8BF4) is the guards (6
+hell hounds, 6 margoyles; "DO YOU FLEE" NO), event 3 at 2,14 the searched pile (8C78, SEARCH on), event 10 at 1,3 six
+rakshasas and 8 margoyles. The guards won with nobody down; NESSA's three Slows spent (a member struck before his turn
+has no CAST: NESSA had none in rounds 1-2, then two rounds kept open for her last Slows); GARRET took Bracers, DURGIN an MU
+scroll. At the door (p117b1) the camp: **NESSA's book has no Protection from Evil 10'** (it is a cleric 4th-level
+spell here): TOMAS cast his Neutralize Poison in camp to free a slot for it; NESSA memorized Haste, Invisibility 10',
+Hold Person; rest 10:38-18:53 untouched: `p2start/p117c_door_set`; NESSA's Wand of Fireballs and FAELAR's Wand of Ice
+Storm readied (her shield off): **`p2start/p117d_wands`**.
+
+**The temple (p117e1):** the entry fight won with nobody down (both high priests fell in round 1 to the clerics' Holds and
+the fighters; NESSA's wand twice); DURGIN cured in camp (the temple allows ENCAMP and camp casting, not REST) to 36:
+`p117f_t1_cured`. **Loss 3 (p117g1):** six hell hounds on the first floor square: their fire took DURGIN 36 -> 19 -> 0
+before his step back, dead before ALWYN's Cure Serious. **The retry (p117i2, from `p117h_t1_resist`: TOMAS's Resist Fire
+on DURGIN, GARRET alone advancing, `norest`: the walk's heal otherwise loops on REST, refused):** three bands won (3 hell
+hounds; 3 priests of Bane; 2 hell hounds), the stairs, 6,0: **`p2start/p117i2_t3_door`** (GARRET 61, DURGIN 30, ALWYN 45;
+cures left: three Cure Serious). Tool limits: the Necklace and the Ice Storm wand can't be aimed by orders (labelled
+FIREBALL / MAGIC MISSILE with too short a reach: "no TARGET at the ordered cell").
+
+**The camp at 6,0 (`p117k_buffed`):** every cure spent (DURGIN 49, GARRET 69); TOMAS's PFE 10' (Curse's fxengine
+TriggerEffect: PFE 10' and Prayer are auras, one cell and six cells from the carrier in combat, *code*); GARRET's two
+scrolls read (the first was Protection from Dragon Breath, effect 73; the second spell 96, effect 109: the .FX file);
+NESSA's Haste took all six; **Curse's Haste ages nobody** (*code* magic.pas SpellHaste / HasteSlowLogic, no age; *seen*:
+no age byte moved in the six records), so no ages to report; Invisibility 10' last, on all six.
+
+**Tyranthraxus (*code* magic.pas EffThrowLightning; combatai.pas AiMoveAttack):** each of his turns in rounds 1-4: one
+16d6 bolt at a cell and a second 16d6 along a 10-cell path, fired at the start of his own turn. **Loss 4 (p117l1):**
+everyone up at the first menu (invisible); FAELAR at 0 before her turn, ALWYN struck (no CAST); NESSA's Fireball took the
+foes 1,333 -> 784 HP (most margoyles at 2), then she fell; destroyed in round 2. **Loss 5 (p117l2):** NESSA's Hold
+Monsters held him (effect 52, his record, rounds 1-3) and **no bolts came in rounds 2-3** (*seen*; the code's second look:
+the bolts are part of his turn), but his round-1 bolts came first: FAELAR dead, TOMAS at 0, GARRET 10; ended in round 3.
+The margoyles struck invisible members too (GARRET invisible from 69 to 2). **Stopped for the Lead** (board Requests).
+A difference from the original needing a code change: no.
+
 ## Player 116 (2026-12-04): Curse: the scrolls read, into Myth Drannor's temple (the entry fight won), two losses; stopped for the Lead
 
 Lab `p116/` (`d.sh`: drv.py with Curse's settings; `sel.py`: a member selected at a camp menu; `keep.sh <name>`: camp
