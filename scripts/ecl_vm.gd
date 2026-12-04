@@ -52,6 +52,10 @@ const OVERLAND_X := 0x49C3
 const OVERLAND_Y := 0x49C4
 const OVERLAND_HEADING := 0x033D
 const VIEW_3D := 0x49E6         # 1 on entering an area; the bands' scripts clear it for their wilderness view
+## Curse's overland (main chat 192): the 3D-view cell as the screen was last drawn, while a script's write to the cell
+## waits for a redraw: the original keeps the screen until a CLEAR_BOX, a PICTURE or a NEW_ECL (DOSBox, Yulash's SEARCH
+## AREA, ECL1 0x82FF: 0x4BE6 = 1, then "YOU ENTER THE PIT." over the overland picture). -1: the screen follows the cell.
+var view_held := -1
 
 enum State { IDLE, RUNNING, MENU, WAIT, SHOP, COMBAT, DONE, NEW_ECL, ERROR, TEMPLE, PROGRAM, INPUT }
 
@@ -1348,6 +1352,7 @@ func _exec(ins: Dictionary) -> void:
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
 		view_redrawn = true
 	if op == "COMBAT":
+		view_held = -1
 		picture_up = false      # GAME.OVR 0x24E1 clears DS:0x84C8-9 after the fight (0x261F)
 	match op:
 		"EXIT":
@@ -1655,7 +1660,11 @@ func _exec(ins: Dictionary) -> void:
 				# the monsters' name, put together this way by the random encounters).
 				_write_string(a[1], _string(a[0]))
 			else:
+				var view_was := read_byte(VIEW_3D)
 				_write(a[1], _value(a[0]))
+				if view_held < 0 and int(a[1].get("value", -1)) == VIEW_3D and read_byte(VIEW_3D) != view_was \
+						and CurseOverland.active():
+					view_held = view_was
 		"WRITE_MEM_BASE_OFF":
 			_write(a[1], _value(a[0]), _value(a[2]))
 		"COPY_MEM":
@@ -1701,6 +1710,7 @@ func _exec(ins: Dictionary) -> void:
 				text_changed = true
 		"CLEAR_BOX":
 			_runes_to_box = true
+			view_held = -1
 		"SPRITE_START":
 			if _wait_typing():
 				return
@@ -1756,6 +1766,7 @@ func _exec(ins: Dictionary) -> void:
 			delay_chars = print_chars
 			print_chars = 0
 		"PICTURE":
+			view_held = -1
 			if print_chars > 0 and running_entry != 2 and text.strip_edges() != "":
 				# Chat 113 (DOSBox, 2:20's patrol, PAY: THEY PAW THROUGH YOUR COINS AND LEAVE. types over the kobold,
 				# then PICTURE 255 brings the view back with the text up): the old picture stays while the text types.
@@ -1819,6 +1830,7 @@ func _exec(ins: Dictionary) -> void:
 					stack.append(pc)
 				_jump(a[index + 2])
 		"NEW_ECL":
+			view_held = -1
 			if print_chars > 0 and running_entry != 2 and text.strip_edges() != "":
 				# As at COMBAT (main chat 108): the original types the text printed since the script last stopped
 				# before the next instruction runs (START.EXE 0x7782), so it is up for its typing time before the

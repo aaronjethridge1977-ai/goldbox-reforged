@@ -1408,6 +1408,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				# (0x2F18) never. With two or more choices only the letters (and the mouse) choose;
 				# Enter and the arrows do nothing.
 				choice = 0
+			elif _vm.menu.size() > 1 and _vm._menu_kind == "" and event.is_action("ui_accept") and key != KEY_SPACE \
+					and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)):
+				# Curse (main chat 192, DOSBox three times at Yulash's edge, ENTER CITY JOURNEY ON CAMP SEARCH AREA: Enter
+				# took ENTER CITY; after '.', JOURNEY ON): a script's MENU_HORIZONTAL of several words takes Enter as its
+				# lit word (game.json menus.enter_takes_lit; Talonius' Curse rebuild ignores it there: not the GOG game's).
+				choice = EclVM.menu_lit(_vm.menu.size())
 			if choice >= 0 and choice < _vm.menu.size():
 				if _vm._menu_kind != "who" and not _vm.menu_vertical:
 					EclVM.menu_hl = choice   # chat 122: the shared highlight stays on the word taken (0x2CF4B)
@@ -3879,6 +3885,9 @@ func _start_event_fight() -> void:
 	_combat.wild = [_vm_block - 25, _vm.read_var(0x49C3), _vm.read_var(0x49C4), _vm.read_var(0x4AB3)] \
 			if _vm_block in WILD_MODE_BLOCKS else []
 	_combat.open_two = _vm.read_var(0x49E6) == 0   # COMBAT's distance is 2 (GAME.OVR 0x253D, 0x7955)
+	# Curse's overland field (main chat 192): a fight while the cell 0x4BE6 is 0, by the place number.
+	_combat.curse_wild = _vm.read_byte(EclScript.to_engine(CurseOverland.location_cell())) if CurseWild.active() and CurseOverland.active() \
+			and _vm.read_var(0x49E6) == 0 else -1
 	if _duelist != null:
 		_combat.duel_party = _party.duplicate()   # a duel's figure order (combat lane, Combat Chat 6)
 	if CombatScreen.paced():
@@ -4986,7 +4995,7 @@ var _ov_shown := false
 
 ## Curse off the 3D view (0x4BE6 = 0): the overland map or a city's village picture; no area map is up.
 func _off_3d() -> bool:
-	return CurseOverland.active() and _vm.mem[EclVM.VIEW_3D] == 0
+	return CurseOverland.active() and (_vm.view_held if _vm.view_held >= 0 else _vm.mem[EclVM.VIEW_3D]) == 0
 
 
 func _overland_up() -> bool:

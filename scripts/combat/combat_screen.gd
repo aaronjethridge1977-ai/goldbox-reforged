@@ -58,6 +58,9 @@ var area_block := 0
 ## Set by main before a scripted fight in the wilderness bands (the original's view DS:0x49FA
 ## 2-4): [band 0-2, x, y, ECL 0x4AB3]; empty elsewhere. See Battlefield.make_wild.
 var wild: Array = []
+## Set by main before a fight on Curse's overland map (the cell 0x4BE6 at 0): the place number (0x4CA1) whose class
+## byte steers the field (CurseWild); -1 elsewhere.
+var curse_wild := -1
 ## Set by main before a scripted fight: ECL 0x49E6 is 0 (the wilderness view). COMBAT (GAME.OVR
 ## 0x253D) takes the lesser of the approach distance (ECL 0x6DC1) and 0x7955's open squares
 ## ahead, and 0x7955 with 0x49E6 at 0 sets 0x6DC1 to 2 and gives 2: the fight starts at 2
@@ -925,7 +928,13 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		clutter_rng.seed = seed_value
 	else:
 		clutter_rng.randomize()
-	if not wild.is_empty():
+	if curse_wild >= 0:
+		# Curse's overland field (main chat 192): built where the original builds the arena, before the places.
+		if CurseWild.build(_field, _game_path, curse_wild, func(n: int) -> int:
+				return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n)):
+			_art = CombatArt.load_set(_game_path, true)
+		curse_wild = -1
+	elif not wild.is_empty():
 		# The wilderness field (GAME.OVR 0xD785) comes first, with the clutter on top.
 		_field.make_wild(_wild_terrain(), int(wild[3]), func(n: int) -> int:
 			return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n))
@@ -940,6 +949,11 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 	_place_order = everyone if duel_party.is_empty() else []
 	_place()
 	_place_order = []
+	if _start_cell.x >= 0:
+		# The view opens on figure 1's square as placed on the fight's own field (main chat 192: Curse's overland
+		# field is built here, after open_test's placement on the map's; DOSBox f_007, the Zhentil patrol: GARRET at
+		# the view's centre, FAELAR a row above; ours had opened a row lower).
+		_centre_on(_start_cell)
 	if TpDice.on:
 		for c in _combatants:
 			TpDice.log.append("cell %s %d,%d" % [c.who.name, c.cell.x, c.cell.y])
