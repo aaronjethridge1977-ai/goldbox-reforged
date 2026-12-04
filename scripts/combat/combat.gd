@@ -1296,6 +1296,33 @@ func finish() -> void:
 	for m in members:
 		if m.raw.size() > 0x10D:
 			m.raw[0x10D] = 1 if m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED] else 0
+	_after_fight_removals()
+
+
+## A game's effects taken off every party member as a fight ends (content game.json "after_fight_removed": Curse's
+## postcbt.pas loop over GDConsts.postCombatRemovalEffects 1-19, Talonius' Curse, read only; Combat Chat 94; Pool has
+## none): in party order, each id's first record, its end run (a charm's side; 137's and 142's control byte 0xB3 back
+## to 0, as EffConfusedBerserk and EffFear do when removed).
+func _after_fight_removals() -> void:
+	var ids: Array = (GameData.game().get("after_fight_removed", {}) as Dictionary).get("ids", [])
+	if ids.is_empty():
+		return
+	var members: Array = []
+	for c in combatants:
+		if c.who is PartyMember and not c.who.is_monster:
+			members.append(c.who)
+	members.append_array(aside_members)
+	for m in members:
+		var pm: PartyMember = m
+		for raw_id in ids:
+			var id := SpecialAffects.own_id(int(raw_id))
+			for a in pm.affects:
+				if int(a.effect) == id:
+					pm.affects.erase(a)
+					SpellCaster.ended(pm, a, PackedStringArray())
+					if (id == SpecialAffects.CURSE_BERSERK or id == 142) and pm.npc == 0xB3:
+						SpellCaster.set_control(pm, 0)
+					break
 
 
 # --- Actions ----------------------------------------------------------------------------
