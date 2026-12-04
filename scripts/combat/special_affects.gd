@@ -153,7 +153,11 @@ const CURSE_SNAKES := OWN + 3          # (EffSticksToSnakes, condition 7: the tu
 										# FIGHTING WITH SNAKES" and the turn ends (combat_spells.gd snakes)
 const CURSE_MINOR_GLOBE := OWN + 63     # (EffMinorGlobe, conditions 6 and 9) a spell of levels 1-3: no damage (no
 										# line), no effect added ("IS UNAFFECTED") (combat_spells.gd 88)
-const CURSE_ENGULF := OWN + 57        # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
+const CURSE_CONFUSED := OWN + 35       # (EffConfusion, condition 21: the turn's start, not mid-cast) Confusion
+										# (combat_spells.gd confusion_turn)
+const CURSE_BERSERK := OWN + 137       # (EffConfusedBerserk) a confused figure's round on the other side; its
+										# power the side it had (combat_spells.gd tick)
+const CURSE_ENGULF := OWN + 57       # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
 const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
 const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
 										# where the spell allows a save, else half

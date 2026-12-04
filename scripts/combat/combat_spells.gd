@@ -298,10 +298,84 @@ func haste_mark(m: PartyMember) -> void:
 ## A round passes for every effect on the field.
 func tick() -> void:
 	var people: Array = []
-	for e in c.combatants:
-		people.append(e.who)
+	var berserk: Array[int] = []
+	for k in c.combatants.size():
+		people.append(c.combatants[k].who)
+		if (c.combatants[k].who as PartyMember).has_affect(SpecialAffects.CURSE_BERSERK):
+			berserk.append(k)
 	SpellCaster.pass_time(people, 1)
+	for k in berserk:
+		var f: Dictionary = c.combatants[k]
+		var fm: PartyMember = f.who
+		if not fm.has_affect(SpecialAffects.CURSE_BERSERK) and f.has("berserk_team"):
+			# 137's end (EffConfusedBerserk, removed): the side back from its power; a 0xB3 control byte back to 0.
+			f.team = int(f.berserk_team)
+			f.erase("berserk_team")
+			if fm.npc == 0xB3:
+				SpellCaster.set_control(fm, 0)
 	_cloud_time()
+
+
+## Curse's Confusion at figure i's turn (Talonius' Curse effhndlr.pas EffConfusion and EffConfusedBerserk, combat.pas
+## CreatureAction's condition 21, read only; Combat Chat 94): a d100: 1-10 the confusion ends and the figure runs away
+## (as Fear: turned, quick, a player character's control 0xB3, its target dropped; effect 142 for 10, "RUNS AWAY", the
+## add's blocks may refuse it); 11-60 "IS CONFUSED" and its turn ends; 61-80 "GOES BERSERK": effect 137 for 1 with its
+## side as power (refused or not, the handler runs): quick, control 0xB3 (0xB2 for an NPC), its target the nearest
+## figure, its side that figure's enemy, till 137 ends (tick); 81-100 "IS ENRAGED" and it acts. Then a save vs spells
+## at -2 ends the confusion. Returns true when the turn is over.
+func confusion_turn(i: int) -> bool:
+	var f: Dictionary = c.combatants[i]
+	var tm: PartyMember = f.who
+	var r := c.roll(1, 100, "%s's confusion" % tm.name)
+	var over := false
+	if r <= 10:
+		_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
+		f.turned_undead = true
+		f.quick = true
+		if tm.npc <= 0x7F:
+			SpellCaster.set_control(tm, 0xB3)
+		f.target = -1
+		if resists(tm, 142):
+			c.message.emit("%s IS UNAFFECTED" % tm.name)
+		else:
+			SpellCaster.add_affect(tm, 142, 82, 10, 0)
+			c.message.emit("%s RUNS AWAY" % tm.name)
+	elif r <= 60:
+		c.message.emit("%s IS CONFUSED" % tm.name)
+		f.init = 0
+		f.pending = {}
+		f.guarding = false
+		f.moves = 0
+		over = true
+	elif r <= 80:
+		if resists(tm, SpecialAffects.CURSE_BERSERK):
+			c.message.emit("%s IS UNAFFECTED" % tm.name)
+		else:
+			SpellCaster.add_affect(tm, SpecialAffects.CURSE_BERSERK, 82, 1, int(f.team))
+			f["berserk_team"] = int(f.team)
+			c.message.emit("%s GOES BERSERK" % tm.name)
+		f.quick = true
+		SpellCaster.set_control(tm, 0xB3 if tm.npc <= 0x7F or tm.npc == 0xB3 else 0xB2)
+		var others: Array[int] = []
+		for k in c.combatants.size():
+			if k != i and not c.combatants[k].down:
+				others.append(k)
+		c._by_distance(f, others, true)
+		if not others.is_empty():
+			f.target = others[0]
+			f.team = 1 - int(c.combatants[others[0]].team)
+	else:
+		c.message.emit("%s IS ENRAGED" % tm.name)
+	if save(tm, 4, -2, null):
+		_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
+	return over
+
+
+func _drop_affect(m: PartyMember, effect: int) -> void:
+	for a in m.affects:
+		if int(a.effect) == effect:
+			m.affects.erase(a)
+			break
 
 
 # --- Stinking Cloud's cloud ---------------------------------------------------------------
@@ -1177,6 +1251,23 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 						snakes(j)
 				else:
 					c.message.emit("%s SMASHES THEM FLAT" % tm.name)
+		82:         # Curse's Confusion (Talonius' Curse magic.pas SpellConfusion, read only; Combat Chat 94; NESSA's): 2d8
+			# drawn first, the targets past that many dropped; each saves vs spells, then the add (its blocks drawn,
+			# saved or not): saved or refused, "IS UNAFFECTED"; else effect 35 for the spell's time, "IS CONFUSED".
+			# What it does at the figure's turns: confusion_turn.
+			var most := c.roll(2, 8, "confusion's count")
+			for n in mini(targets.size(), most):
+				var j: int = targets[n]
+				var tm: PartyMember = c.combatants[j].who
+				var saved_it := save(tm, 4, 0, m)
+				if resists(tm, SpecialAffects.CURSE_CONFUSED) or saved_it:
+					c.message.emit("%s IS UNAFFECTED" % tm.name)
+				else:
+					# Curse's add (fxengine.pas AddEffectWithMessage) takes off a timed copy first, whatever the new
+					# one's time (seen: PHILIPPE confused again, his 35 moved after his 137).
+					_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
+					SpellCaster.add_affect(tm, SpecialAffects.CURSE_CONFUSED, id, dur, 0)
+					c.message.emit("%s IS CONFUSED" % tm.name)
 		76:         # Curse's Slay Living (Talonius' Curse magic.pas SpellSlayLiving, read only; Combat Chat 92, h5's draw
 			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
 			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
