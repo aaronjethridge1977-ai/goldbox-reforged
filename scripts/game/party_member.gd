@@ -871,7 +871,9 @@ func cached_text() -> String:
 # --- Ability tables (AD&D 1st edition) ---------------------------------------------
 
 ## Strength as one number: 3..17 as is, 18 = 18, 18/01-50 = 19, /51-75 = 20, /76-90 = 21,
-## /91-99 = 22, 18/00 = 23, and 19..25 = 24..30.
+## /91-99 = 22, 18/00 = 23, and 19..25 = 24..30. A score above 25 (Curse's slipped byte 0x10 made the current
+## Strength: original-bugs C2) is out of TranslatedStrength's range: no to-hit, no damage, no load allowance
+## (Player 122's DOSBox look: GARRET STR 100, THAC0 4 to 7, damage +11 to +5, MV 3; Combat Chat 99).
 func strength_group() -> int:
 	var s := stats[0]
 	if s < 18:
@@ -896,6 +898,8 @@ func strength_hit_bonus() -> int:
 	if not strength_applies:
 		return 0
 	var g := strength_group()
+	if g > 30:
+		return 0
 	if g <= 3:
 		return -3
 	if g <= 5:
@@ -919,6 +923,8 @@ func strength_damage_bonus() -> int:
 	if not strength_applies:
 		return 0
 	var g := strength_group()
+	if g > 30:
+		return 0
 	if g <= 2:
 		return -2
 	if g <= 5:
@@ -937,6 +943,8 @@ func strength_damage_bonus() -> int:
 ## Coins of load before movement suffers (negative for the very weak).
 func load_allowance() -> int:
 	var g := strength_group()
+	if g > 30:
+		return 0
 	if g <= 3:
 		return -350
 	if g <= 5:

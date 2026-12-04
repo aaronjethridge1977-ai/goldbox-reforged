@@ -1335,6 +1335,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				# Curse's Strength and Giant Strength by the same test (Combat Chat 98; magic.pas SpellStrength: nothing
 				# and no message; SpellGiantStrength: no IS STRONGER, its duration drawn above)
 				elif SpecialAffects.enlarge_refused(t, v):
+					if id == 59:
+						SpecialAffects.giant_strength_refused(t)
 					continue
 				# Giant Strength's 1d4 x 10 + 40 minutes is the one roll above (GAME.OVR 0x2783D; Combat Chat 52, Player 48's
 				# p45i5 draw 4307: BRAM's potion, one d4 in the original, ours rolled it again here).
