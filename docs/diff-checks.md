@@ -172,6 +172,21 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 191: 704-705 (Curse 1:overland, the overland map after a load)
+
+Both from the Player's `p2start/p113v3_voonlar_full` (ECL1 block 81, 0x4BE6 = 0, at Voonlar's edge; as G), the dice
+11111111; the original's sides by hand in the lab (`data/c191/ck17`, `ck18`: `putas.py`, `pl.py boot B`, `pl.py do ...`,
+`slots.py save`). Each save equal the original's byte for byte (cells, script image, tail) but the names' leftover bytes
+(0x321F on) and heap pointers.
+- **704 (game state; new area, Curse's main path):** load, ENTER CITY, LEAVE, CAMP (the script's PROGRAM 9), SAVE F.
+  Before main chat 191 ours ended the load's init and showed the walking menu: E opened ours' camp (0x7F79 23 against
+  the original's 2), and the save took Tilverton's square byte and the reset wall sets.
+- **705 (game state; new area):** load, JOURNEY ON, SHADOWDALE, TRAIL, CAMP SAVE at Shadowdale's edge (through block
+  80; no encounter on these dice): the journey's hours and kind (0x4C06 = 6, 0x4C08 = 2) kept through the NEW_ECL, the
+  script bank cleared past block 80's end, 0x3205 = 0 and 0x3206 = 3.
+- statediff (main chat 191): a game's own effect ids (OWN + id) and Curse's 84 memorized slots are compared right
+  (both had shown false differences on this party: GARRET's effect 76, NESSA's 26 spells).
+
 ## Chat 190: 699-703 (Curse 2:1, ADD, HILLSFAR's three paths)
 
 Each from check 697's start (tr3/s82 with MATHEW's and LEDERA's load-time bytes), a made-to-order .HIL in the start

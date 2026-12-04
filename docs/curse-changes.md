@@ -149,6 +149,24 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    (saveload LoadGame), the game loop sets the overland state, keeps the saved script image and runs its init entry
    (eclvm GameLoop); the walking menu does nothing in the overland state (explore MapMainMenu), so every menu on the map
    is the script's.
+   **Main chat 191, built (steps 2-4 of the plan; checks 704, 705):** (2) **the load**: ECL1's init is the whole
+   overland (it falls into the edge's loop at 0x814B and waits at its menus), so an overland load keeps that wait
+   (ours had ended the init and shown the walking menu: E opened ours' camp, not ENTER CITY); the save on the map keeps
+   the square byte and the wall sets it loaded. (3) **the screen** (`scripts/game/curse_overland.gd`, game.json
+   "overland", `GameScreen.overland_top`): BIGPIC1 block 121 (304x120) at cell (1, 1) in the window frame with the rule
+   across row 16; the cursor's tables at START.EXE DS 0x0A4A (columns) and 0x0A6A (rows), 32 places (5 Voonlar at
+   20,4; 1 Shadowdale at 12,8: seen); its blink from menucore; no automap and no area script off the 3D view. A
+   script's vertical list lights its line inverse (DOSBox: SHADOWDALE black on white, the text's width). **Cell for
+   cell against DOSBox:** the edge's screen, JOURNEY ON's list and Voonlar's village screen equal ours but for the
+   cursor's blink phase. (4) **0x4BE6** (part): the screen follows the cell at every redraw; WriteGbvm's interface
+   state (`EclVM.ifc_state`, `prev_ifc`) gives an overland camp save's 0x3206. **A journey after a load (705)** found
+   three more rules: the load's flag stands through every NEW_ECL from the overland's init (the per-visit cells
+   0x4C00-0x4C1F and 0x7F79-0x7F82 kept: the journey's hours 0x4C06 = 6); a block loads into a cleared script bank
+   (ecl.json `script_bank_cleared`); after an overland load no map is in memory (a NEW_ECL's square byte reads 0).
+   **Not yet:** step (4)'s rest (LOAD FILES outdoors, ENCOUNTER MENU's outdoor drawing, a fight from the map and the
+   picture after it, no figure off the 3D view); (5) CLEAR BOX's redraw; a NEW_ECL into a city's 3D area from the map
+   (ENTER CITY at Zhentil Keep, the Pit) and back; a journey with an encounter; Escape at JOURNEY ON's list (ours
+   picks the first place: not checked in DOSBox).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
