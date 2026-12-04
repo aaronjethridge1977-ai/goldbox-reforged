@@ -1,0 +1,4 @@
+# Player 113: load a Cave save and stop on the walking screen (a rest by hand follows: memfill, REST, the camp SAVE).
+area 4:33
+alias 4:34
+checkpoint z_loaded

@@ -1,0 +1,12 @@
+# Player 113, from p113w5_c_out (11,15 S, the Amulet taken, the placed fights won): the exit fires when the party walks
+# off the map's edge (ECL4.34 8465: event 19 and 7ED5 = 1; ECL4.32 81F7 reads 7ED5 the same way): one step S. Olive
+# takes Dimswart; NEW_ECL 81 (the overland east). A camp save there.
+area 4:33
+alias 4:34
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+norest
+step S
+checkpoint e_overland
