@@ -470,10 +470,18 @@ func _draw_items(m: PartyMember, cursor_lit: bool, last_row := 99) -> void:
 		if 5 + i > last_row:
 			break
 		var it := m.items[i]
-		var color := GameScreen.WHITE if i == _cursor and cursor_lit and _message == "" else GameScreen.GREEN
-		_t(2, 5 + i, "YES" if it.readied else "NO", color)
+		var lit := i == _cursor and cursor_lit and _message == ""
+		var color := GameScreen.WHITE if lit else GameScreen.GREEN
 		var mark := "* " if detect and it.detect_magic_marks() else ""
-		_t(7, 5 + i, mark + item_label(it).to_upper(), color)
+		if lit and GameScreen.inverse_highlight():
+			# Curse (main chat 188, DOSBox lab data/c188/hl/v5.png, the camp's VIEW ITEMS): the lit line one inverse block
+			# from column 2 to the name's end, the gap included.
+			var line := ("YES" if it.readied else "NO").rpad(5) + mark + item_label(it).to_upper()
+			_t(2, 5 + i, line, GameScreen.WHITE)
+			_scr.text_inverse(2, 5 + i, line)
+		else:
+			_t(2, 5 + i, "YES" if it.readied else "NO", color)
+			_t(7, 5 + i, mark + item_label(it).to_upper(), color)
 		_scr.list_line(5 + i, i)
 	if cursor_lit:
 		_scr.list_chosen(_cursor, KEY_HOME, KEY_END)      # mouse step 2: a click picks the line
@@ -720,8 +728,12 @@ func _refresh() -> void:
 		"view":
 			_draw_page(m)
 			if _message == "":
-				_t(0, 24, "VIEW:", MAGENTA)
-				_menu(_current_menu(), 5)
+				# Curse's VIEW menu has no title (main chat 188, DOSBox lab data/c188/hl/v4.png; Talonius' Curse
+				# viewchar.pas, read only): game.json menus.view_title.
+				var title := String(GameData.game().get("menus", {}).get("view_title", "VIEW:"))
+				if title != "":
+					_t(0, 24, title, MAGENTA)
+				_menu(_current_menu(), title.length())
 		"items":
 			_draw_items(m, true)
 			if _message == "":
