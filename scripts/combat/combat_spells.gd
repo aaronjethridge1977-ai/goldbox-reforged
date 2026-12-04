@@ -1013,7 +1013,9 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 	var cone := cone_of(id)
 	if cone.size() == 2:
 		var aim := aim_point(i, id, cell, targets)
-		targets = cone_targets(i, aim, int(cone[0]), int(cone[1]))
+		# A reach under 1 (-1) is the caster's level + 1, halved, at least 1 (Curse's Cone of Cold, Combat Chat 94).
+		var reach := int(cone[1]) if int(cone[1]) > 0 else maxi((level_of(me.who, id) + 1) >> 1, 1)
+		targets = cone_targets(i, aim, int(cone[0]), reach)
 		cell = aim
 	# The caster turns to the aim (GAME.OVR 0x27DCA: the 0x300CD wedges from its own square to DS:0x6DB9 / 0x6DBA,
 	# 0x3E0:0x57 -> 0x31232), in a fight for every spell: a spell with no aim (area code 0) leaves the aim on the
@@ -1268,6 +1270,16 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
 					SpellCaster.add_affect(tm, SpecialAffects.CURSE_CONFUSED, id, dur, 0)
 					c.message.emit("%s IS CONFUSED" % tm.name)
+		92:         # Curse's Cone of Cold (Talonius' Curse magic.pas SpellConeOfCold, read only; Combat Chat 94; NESSA's
+			# scrolls for the temple): the cone (game.json cone_spells: 2 rays, reach (level + 1) / 2); one damage for
+			# all, the level + level d4, cold and magic (element 10); each target saves vs spells for half.
+			var dmg := lvl + c.roll(lvl, 4, "cone of cold")
+			for j in targets:
+				var t: PartyMember = c.combatants[j].who
+				var hit := dmg
+				if save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m):
+					hit /= 2
+				_damage(i, id, j, hit, lvl)
 		76:         # Curse's Slay Living (Talonius' Curse magic.pas SpellSlayLiving, read only; Combat Chat 92, h5's draw
 			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
 			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
@@ -1581,7 +1593,7 @@ static func kind_of(id: int) -> int:
 			return SpecialAffects.FIRE
 		20, 51, 60:
 			return SpecialAffects.ELECTRIC
-		87:     # Curse's Ice Storm (element 10)
+		87, 92:     # Curse's Ice Storm, Cone of Cold (element 10)
 			return SpecialAffects.COLD | SpecialAffects.MAGIC
 	return SpecialAffects.MAGIC
 
