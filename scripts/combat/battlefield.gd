@@ -132,6 +132,10 @@ const TERRAIN_FLAGS := [
 ]
 
 var outdoors := false
+## The outdoor pictures that can be stood on and seen across (Pool's by default; Curse's overland field sets its own
+## from its terrain table: CurseWild, main chat 192).
+var wild_walk: Array = WILD_WALKABLE
+var wild_clear: Array = WILD_CLEAR
 var _terrain := 0
 var _ecl_4ab3 := 0
 var _slot := 0      # an unset terrain's flags: the stack byte 0xCE75 reads (see _flags)
@@ -310,7 +314,7 @@ func _wild_scatter(roll: Callable) -> void:
 
 func walkable(x: int, y: int) -> bool:
 	if outdoors:
-		return tile(x, y) in WILD_WALKABLE
+		return tile(x, y) in wild_walk
 	return tile(x, y) in WALKABLE
 
 
@@ -318,7 +322,7 @@ func walkable(x: int, y: int) -> bool:
 ## the river and some low ground block a step, not the view.
 func see_through(x: int, y: int) -> bool:
 	if outdoors:
-		return tile(x, y) in WILD_CLEAR
+		return tile(x, y) in wild_clear
 	return walkable(x, y)
 
 
