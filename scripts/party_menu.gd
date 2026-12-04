@@ -53,7 +53,7 @@ var _creator: CharacterCreator
 var _modifier: CharacterModify
 
 var _sel := 0
-var _mode := "menu"   # menu, confirm_train, congrats, confirm_drop, confirm_drop2, quit, save, learn, add, overwrite, newname
+var _mode := "menu"   # menu, confirm_train, congrats, confirm_drop, confirm_drop2, quit, quit_unsaved, save, learn, add, overwrite, newname
 ## The lit word: the highlight every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B, EclVM.menu_hl; main chat
 ## 122, Combat Chat 55): what a menu here leaves lit, the next menu anywhere lights, and the other way round.
 var _pick: int:
@@ -62,6 +62,10 @@ var _pick: int:
 	set(v):
 		EclVM.menu_hl = v
 var _plan: Array[int] = []
+## Curse's "game not saved" (game.json "party_menu" "not_saved"; main chat 188, Talonius' Curse chargen.pas MainMenu
+## and saveload.pas SaveGame, read only): set by a finished save, cleared as the menu opens and by any menu key but
+## EXIT and SAVE. QUIT TO DOS's YES with a party and the flag clear asks the question first.
+var _saved := false
 var _cursor := 0
 # ADD's list: which waiting characters were added while it is open (shown "* NAME"; main chat 102).
 var _added: Array[bool] = []
@@ -101,6 +105,7 @@ func open(members: Array[PartyMember], mask: int) -> void:
 	if _scr == null:
 		_build()
 	_note.text = ""
+	_saved = false
 	visible = true
 	_show_menu()
 
@@ -298,6 +303,10 @@ func _refresh() -> void:
 				"quit":
 					_scr.text(0, 24, "QUIT TO DOS", PROMPT)
 					_scr.menu_line(24, YES_NO, 12, EclVM.menu_lit(YES_NO.size()))
+				"quit_unsaved":
+					var q := String(_menu_cfg().get("not_saved", ""))
+					_scr.text(0, 24, q, PROMPT)
+					_scr.menu_line(24, YES_NO, q.length() + 1, EclVM.menu_lit(YES_NO.size()))
 				"save":
 					_scr.text(0, 24, "SAVE WHICH GAME:", MAGENTA)
 					_scr.menu_line(24, LETTERS, 17, -1)
@@ -356,6 +365,7 @@ func _open_save_list() -> void:
 			save_failed = false
 			save_requested.emit(slot)
 			_note.text = "COULDN'T SAVE THE GAME." if save_failed else "GAME SAVED."
+			_saved = not save_failed
 			_show_menu())
 		_save_list.cancelled.connect(_show_menu)
 	_save_list.open("save", game_path)
@@ -613,9 +623,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			for it in _items():
 				if String(it).unicode_at(0) == key:
+					if not String(it).left(1) in ["E", "S"]:
+						_saved = false
 					_function(it)
 					return
-		"confirm_train", "confirm_drop", "confirm_drop2", "quit":
+		"confirm_train", "confirm_drop", "confirm_drop2", "quit", "quit_unsaved":
 			# The hall's questions take only Y and N: Enter and Left / Right do nothing, the
 			# light stays on NO (main chat 89, DOSBox at 3:11: DO YOU WISH TO TRAIN?, QUIT TO DOS; check 289;
 			# Q24 extended, as the temple's).
@@ -645,8 +657,21 @@ func _unhandled_input(event: InputEvent) -> void:
 						# Chat 88 (DOSBox): the member before the dropped one is lit (the first if it was the first).
 						_sel = clampi(_sel - 1, 0, maxi(party.size() - 1, 0))
 						_show_menu()
-					"quit": get_tree().quit()
+					"quit":
+						# Curse (main chat 188, DOSBox at Tilverton's hall, lab data/c188/q): with a party and no save
+						# since the menu's last other key, "GAME NOT SAVED.  QUIT ANYWAY?" (yellow) YES NO, NO lit.
+						if String(_menu_cfg().get("not_saved", "")) != "" and not party.is_empty() and not _saved:
+							_mode = "quit_unsaved"
+							_pick = 1
+							_refresh()
+						else:
+							get_tree().quit()
+					"quit_unsaved": get_tree().quit()
 			elif no:
+				if _mode == "quit_unsaved":
+					# NO saves: the SAVE WHICH GAME: prompt, then the menu (DOSBox; Esc there back to the menu).
+					_function("SAVE CURRENT GAME")
+					return
 				if _mode in ["confirm_drop", "confirm_drop2"]:
 					# Main chat 185 (DOSBox, both games' halls): NO at either question: "<NAME> BREATHES A SIGH OF RELIEF."
 					# for a moment (cut at 40 columns: Pool's THRENDER GRONE loses the stop).
@@ -698,6 +723,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					save_failed = false
 					save_requested.emit(l)
 					_note.text = "COULDN'T SAVE THE GAME." if save_failed else "GAME SAVED."
+					_saved = not save_failed
 					_show_menu()
 		"learn":
 			var words := _learn_menu()
