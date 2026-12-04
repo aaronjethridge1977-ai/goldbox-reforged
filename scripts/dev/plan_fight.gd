@@ -603,6 +603,10 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 		pressed_ms = Time.get_ticks_msec()
 		last = ""
 		steady = 0
+	# The screen can close before its result was read here (a member's death adds messages; Combat Chat 90's r9res seed
+	# 50010002: a won wave with NESSA dead logged other(0) and the next wave never ran): the fight's own outcome then.
+	if result == 0 and fight != null:
+		result = fight.outcome()
 	return {"result": result, "rounds": rounds, "hp0": hp0, "end": _party_hp(cs), "fight": fight}
 
 
