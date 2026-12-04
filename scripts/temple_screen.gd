@@ -119,7 +119,11 @@ func open(party: Array[PartyMember], who: int = 0) -> void:
 	_exit_row = bool(tc.get("exit_row", true))
 	_cure = 0
 	_mode = "menu"
-	_pick = 0
+	# Main chat 194 (DOSBox, check 719: Hillsfar's TEMPLE from the village menu opens with APPRAISE lit, the fourth
+	# word as TEMPLE was): Curse's temple keeps the shared highlight (Talonius' Curse temple.pas, read only: no reset
+	# before its menu); game.json temple open_keeps_lit. Pool's opens on HEAL.
+	if not bool(tc.get("open_keeps_lit", false)):
+		_pick = 0
 	_lines = []
 	_note.text = ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
@@ -599,8 +603,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	# and the party keys: Enter and Left / Right do nothing there; the HEAL list keeps Enter for its lit word
 	# but not Left / Right (GAME.OVR's own loop 0x5280; main chats 88-89, DOSBox at 3:0's temple, checks 284,
 	# 291, 293; Q24 extended to it, the Lead 2026-11-21).
-	if (_mode in ["menu", "anyway", "pay", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
-			or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT]):
+	# Curse's temple menu is a plain horizontal menu that takes Enter for its lit word (Talonius' Curse temple.pas, read
+	# only; DOSBox, main chat 194, check 719: Enter on Hillsfar's lit APPRAISE opens it): game.json menus enter_takes_lit.
+	var enter_lit := _mode == "menu" and key in [KEY_ENTER, KEY_KP_ENTER] \
+			and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false))
+	if not enter_lit and ((_mode in ["menu", "anyway", "pay", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT,
+			KEY_RIGHT]) or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT])):
 		return
 	if (key == KEY_COMMA or key == KEY_PERIOD) and not items.is_empty():
 		EclVM.menu_step(items.size(), -1 if key == KEY_COMMA else 1)     # 0x2CE93 / 0x2CEB7 (main chat 122)
