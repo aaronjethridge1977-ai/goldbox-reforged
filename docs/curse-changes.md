@@ -126,6 +126,13 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    frame cells, the temple's menu and list, the party menu, the combat frame's 143 cells (three fights' shots) equal
    DOSBox's (lab `data/c184/tmp1`, `probe_cframe.gd`). The temple's list has no rule under the greeting in Curse
    (game.json "temple" "title_rule").
+   **Main chat 190, a first DOSBox look at the overland** (the Player's `p2start/p113v3_voonlar_full` as slot B; lab
+   `data/c190/ov` o1-o4): the overland picture fills the view's top (rows 1-15, the whole width, no party list or
+   place line), a white square on the party's place (Voonlar; its blink not timed yet); the message window below (rows
+   17-22) "YOU ARE AT THE EDGE OF VOONLAR. WILL YOU ENTER OR CONTINUE YOUR JOURNEY?", the menu ENTER CITY JOURNEY ON
+   CAMP SEARCH AREA; JOURNEY ON lists "FROM HERE YOU MAY JOURNEY TO" SHADOWDALE TESHWAVE YULASH in the window (the
+   first lit, inverse); a pick asks "HOW WILL YOU GET TO SHADOWDALE?" TRAIL WILDERNESS EXIT (EXIT back to the edge's
+   menu). The menus are ECL1's; the build plan is on the board (main chat 190).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
