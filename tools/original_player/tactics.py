@@ -1965,7 +1965,11 @@ class Tactics:
                 sc["ok"].add(cur)
             if cur is not None and cur == next((t for t in sc["targets"] if t not in sc["picked"]), None) and can:
                 return self._take(member, spell, cur)
-            if sc["steps"] - sc["scan0"] <= len(lst):
+            # Player 119 (p119c13: NESSA's Charm Monsters scroll with nothing in reach: NEXT left the aim on her, so 20
+            # unchanged screens stopped the run): eight NEXTs on the same figure end the scan
+            sc["same"] = sc.get("same", 0) + 1 if cur is not None and cur == sc.get("last") else 0
+            sc["last"] = cur
+            if sc["steps"] - sc["scan0"] <= len(lst) and sc["same"] < 8:
                 return "n", "tactics: aim scan (%d of %d; at %s)" % (sc["steps"] - sc["scan0"], len(lst), cur)
             ok = [t for t in sc["targets"] if t in sc["ok"] and t not in sc["picked"]]
             if spell == "HOLD PERSON" and not sc["picked"]:

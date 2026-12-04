@@ -1316,6 +1316,34 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 119 (2026-12-04): Curse: the Lead's (b) at Tyranthraxus: four counted tries lost, one void, the reload budget spent; the XP trip planned for the Lead
+
+Lab `p119/` (as `p118/`, from `p117k_buffed`, the Paralyzation wand kept in the pack): `next.sh <prefix> <seed> <max>`
+reloads (logged in `reload.txt`) when a member is down before round 1's first menu, either mage is below her start HP
+there (NESSA 50, FAELAR 40: struck, so no CAST), or (read at round 2's key turn) either mage's log has no "casts HOLD
+MONSTERS (ordered)" in round 1; it writes round 1's orders (both mages Hold Monsters at 29,16, ALWYN Prayer, TOMAS
+quit; from try 4 the mages also quit on their hasted second turn, staying in TOMAS's PFE cell). `turn.sh <run>` writes
+stdin as the waiting key turn's orders and prints the next compact (`show.sh`: the party, him with HELD / free, the
+margoyles and priests standing, the cloud and Fireball aims).
+
+**The Lead's answer (11:27): (b).** **Reloads: 49** (budget ~40, plus 8 allowed to finish the fifth; none qualified):
+about one opening in ten qualifies. **Counted tries:**
+
+| try | run | him | what happened |
+|---|---|---|---|
+| 1 | p119a5 | **held** (FAELAR's; NESSA's lost to a hit mid-cast) | round 2 GARRET's and FAELAR's Long Bows (READY mid-fight keeps the turn): **no TARGET at him** past the margoyles, only the near ones; round 3 FAELAR's Fireball; round 4 five down |
+| 2 | p119b1 | **held** (both landed) | round 2 FAELAR's Stinking Cloud took four margoyles; NESSA struck before her turn (no CAST); wiped in round 3, 24 margoyles up |
+| - | p119c13 | free | **void**: NESSA readied the Cone/Slow/Charm scroll and read Charm Monsters: no TARGET from 28,8 (she had stepped away on her second turn); the rules' aim looped on her and the tool stopped the run. **Tool fix:** tactics.py ends an aim scan after eight NEXTs on the same figure |
+| 3 | p119d1 | free | NESSA's Charm Monsters scroll: **no TARGET at 29,16 from 25,11 (5 squares)**; the rules' aim charmed margoyles 13 and 21; the fighters' `attack 29,16` walked into margoyles; stopped round 3, three down |
+| 4 | p119e13 | free | GARRET, TOMAS down before round 2; NESSA struck before her turn; destroyed in round 2 |
+
+**What this shows (*seen*):** held or free, the 28 margoyles drop the party in two or three rounds (holding him stops
+only his bolts: p117l2, p119a5, p119b1); nobody reaches him through their three ranks; the bows and the Charm scroll
+can't aim at him. **The Search Area dungeons (*code*, ECL1.80 8189-8672):** SEARCH AREA at Shadowdale, Ashabenford and
+Essembra (towns 1, 2, 8) loads ECL5.53 (the XP chart's "Hap's wilderness"), at Dagger Falls ECL4.37, at Tilverton the
+sewers. ECL5.53's set fights and piles: ~170,600 party XP without the Dracolich (51,450). The plan is on the board
+(Requests, 2026-12-04 12:10). A difference from the original needing a code change: no.
+
 ## Player 118 (2026-12-04): Curse: the Lead's option (3): five counted tries at Tyranthraxus, all lost; option (2) planned for the Lead
 
 Lab `p118/` (`try.sh <run> <seed>`: one try from `$START` (default `p118a_paralyz`) through `p113/cq.sh` in the
