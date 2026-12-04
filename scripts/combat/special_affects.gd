@@ -166,6 +166,11 @@ const CURSE_ABSORB_ELECTRIC := OWN + 84  # (EffAbsorbElectricity, condition 6) e
 const CURSE_IMMUNE_MAGIC := OWN + 129   # (EffImmuneMagic, conditions 6 and 9, last in both) a spell's damage (every
 										# Curse spell's element has the magic bit) is 0, no line; any effect added is
 										# refused ("IS UNAFFECTED"): the beholder (Combat Chat 93, h5's draw 1096)
+const CURSE_WEAPON_RESIST := OWN + 60   # (EffWeaponResistance, condition 5) the blow's weapon (a shot's missile): no
+										# plus, no damage; +1 or +2, half (the rakshasa)
+const CURSE_BANISH := OWN + 130         # (EffBanishByWeapon, condition 5) a shot whose missile is a quarrel (type 28)
+										# with name word 135 (record 0x31) banishes it (combat.gd _banished; the
+										# rakshasa and the queen's bolts)
 const CURSE_LIGHTNING := OWN + 132     # (magic.pas EffThrowLightning, condition 14) Tyranthraxus' lightning in the
 										# fight's first four rounds (combat.gd _throw_lightning; Combat Chat 95)
 const CURSE_IMMUNE_ELECTRIC := OWN + 135  # (EffImmuneElectricity, condition 6, after 129) electricity: no damage, no line
@@ -403,6 +408,13 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		dmg = int(roll.call(3, 8))
 	if target.has_affect(0x75) and wtype == TYPE_HOLY_WATER and roll.is_valid():
 		dmg = int(roll.call(1, 6)) + 1
+	if target.has_affect(CURSE_WEAPON_RESIST):
+		# Curse's 60 before 81 in condition 5 (Talonius' Curse effhndlr.pas EffWeaponResistance, read only; Combat
+		# Chat 95)
+		if weapon == null or weapon.plus == 0:
+			dmg = 0
+		elif weapon.plus < 3:
+			dmg >>= 1
 	if target.has_affect(CURSE_HALF_DAMAGE):
 		dmg >>= 1       # Curse's 81 in the defender's condition 5 (cbtacts.pas CalcWeaponDamage, read only)
 	return dmg
