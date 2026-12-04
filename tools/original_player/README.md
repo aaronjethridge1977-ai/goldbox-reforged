@@ -1316,6 +1316,44 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 109 (2026-12-03): Curse: Dexam under the Lead's option 1, five losses; e5 killed him but lost ALWYN and DURGIN; stopped for review
+
+Lab `p109/` (from `p108/`). The Lead's 19:03 answer (option 1): casters in the pocket, fighters away from his spells'
+reach of any visible caster, quit while waiting, strike after his action (DELAY), five tries. All from
+`p108r2_door_full` with `p108_02_dexam.plan` (Enlarge, Bless, Prayer, Invisibility, 10' Radius in camp; no camp Haste).
+
+| try | seed | how | result |
+|---|---|---|---|
+| e1 | 61090101 | round 1 the fighters DELAYed to walk out after the casters | **loss 1**: DURGIN dead before TOMAS's Slay Living landed; the DELAYed returns wiped the queued walks (tool, fixed) and the walks out were boxed in by the casters (the rules then struck: GARRET, ALWYN visible); both Fireballs at 29,16 killed eight; he came out to 29,13; wiped |
+| e2 | 61090202 | DURGIN out by 25,12-24,11, GARRET after him (21,8, 22,8 unseen) | NESSA at 25,11 (5 from him) was wounded before her turn every round: no CAST in her menu for four rounds; members I left unnamed got the rules and walked off (my error: name all six every turn); NESSA's fight Haste at 19,8 took DURGIN only, gone two rounds later; he walked out to 27,13; **DURGIN 75 to 39, GARRET to 11 in one round**; then GARRET dead, DURGIN stoned, FAELAR gone: **loss 2** |
+| e3 | 61090303 | strikers to 20-22,6; NESSA unseen at 24,9 until her Fireball | the medusa saved against Slay Living (6 damage); GARRET, DELAYed beside the visible casters, was slowed in round 1; Fireballs killed six; he went 29,13, 28,15, 27,13, then up the pocket to 25,10; ALWYN, TOMAS stoned; NESSA's Haste at 24,8: nobody; slowed strike 75 to 30, then two misses, wiped: **loss 3** |
+| e4 | 61090404 | round 1: FAELAR, NESSA walk out unseen (no Hold), only TOMAS visible | GARRET and DURGIN out unslowed; the medusa saved again; one Fireball at 28,15 killed seven; FAELAR stoned unseen at 24,8 (the medusa came up beside the casters), NESSA, ALWYN stoned; the last three minotaurs came out onto the strikers at 20-21,6; DURGIN dead: **loss 4** |
+| e5 | 61090505 | both clerics' Slay Living on the medusa in round 1 | medusa dead, strikers out unslowed; both Fireballs at 29,16: eight down; ALWYN (slowed, 1 move left) was routed into 27,13 beside him and died; he walked up to 26,10; Missiles killed d; GARRET and DURGIN DELAYed and struck: **75 to 32**; DURGIN dead; GARRET 32 to 12 to 2: **Dexam dead** (round 8), NESSA stoned: **loss 5** (a cleric's death and a fighter's: reload) |
+
+**What the tries show** (*seen*; one try each unless said): (1) **the strike kills him**: two unslowed fighters did 64
+(e2) and 43 (e5) in one round, and GARRET alone finished him in e5; (2) once the box thins he walks out up the pocket
+toward the visible casters (e2, e3, e4, e5: 27,13, 25,10, 25,9, 26,10), within a walk of strikers waiting unseen at
+20-21,6; (3) a member exactly 5 from him is wounded before his turn and gets no CAST that round (e2: NESSA at 25,11, four
+rounds); (4) one Slay Living on the medusa failed twice (e3, e4: 6 damage); the medusa alive stoned unseen members (e4);
+both clerics' in round 1 killed her (e5); (5) his Fear also takes his own minotaurs and the medusa (fx142; they ran: e3,
+e4); (6) a fight Haste is unreliable: e1 at 28,12 took ALWYN only, e2 at 19,8 took DURGIN not GARRET beside him and was
+gone two rounds later, e3 at 24,8 took nobody (`HasteSlowLogic` has no invisibility filter, so d1's riddle is something
+else; not yet looked at again); (7) slowed strikers miss (e3); a striker DELAYed beside a visible caster in round 1 gets
+the Slow (e3); (8) the opening: DURGIN's way out (25,12, 24,11) is free from the start, GARRET's opens when DURGIN or
+FAELAR has moved, ALWYN's only when FAELAR has.
+
+**Tool changes** (`tactics.py`): a DELAYed member's return opens a new key turn (the round count ticks at a second
+menu): his queued next line now stays unless the new orders name him; an ordered walk with no route takes the member's
+next line at once (e.g. `quit`) instead of the rules. Still open: an ordered walk ignores danger (e5: ALWYN, slowed,
+stepped toward the foe). Key-turn practice: name all six every turn (unnamed members get the rules).
+
+**Haste this run:** e1 NESSA in the fight at 28,12 (ALWYN); e2 NESSA at 19,8 (DURGIN); e3 NESSA at 24,8 (nobody); e4, e5
+none. Every try reloaded: no age kept. Ages unchanged (Player 103's list): ALWYN 41 and TOMAS 41 human (middle-aged; old
+at 61), GARRET 38 human (middle-aged at 41), NESSA 49 human (middle-aged; old at 61), FAELAR 200 elf (mature; middle-aged
+at 551), DURGIN 80 dwarf (mature; middle-aged at 151).
+
+**Stopped** for the Lead's review (five losses under the 19:03 answer). Start **`p2start/p108r2_door_full`** again.
+
 ## Player 108 (2026-12-03): Curse: the fourth Zhentil band won (4C01 now 4); Dexam lost five times under the Lead's surround plan; stopped for review
 
 Lab `p108/` (from `p107/`). The Lead's 18:05 answer: a fourth Zhentil fight at full strength, rest, then Dexam g5's way

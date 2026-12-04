@@ -2135,10 +2135,15 @@ class Tactics:
             self.kt_why = []
             self.contact_seen = self.contact_seen or contact
             self.kt_reason = "; ".join(why)
+            # Player 109 (p109e1: the DELAYed members' returning menus opened a new key turn, and their queued
+            # next lines were wiped with it): a member's waiting next line stays unless the new orders name him
+            kept = {m: o for m, o in self.orders.items() if o.get("cont")}
             self.orders = self._ask(figs, party, foes, member, p)
+            for m, o in kept.items():
+                self.orders.setdefault(m, o)
         o = self.orders.pop(member, None)
         if o and o.get("then"):      # Player 98: his next line waits for his next menu
-            self.orders[member] = dict(o["then"][0], then=o["then"][1:])
+            self.orders[member] = dict(o["then"][0], then=o["then"][1:], cont=True)
         if not o or o["do"] == "rules":
             return None
         return self._do_order(member, o, items, p, figs, party, foes)
@@ -2292,6 +2297,14 @@ class Tactics:
             q = cs[0]
             route = self._route(p, me, cs, nearest=True) if me else []
             if me is not None and len(route) <= 1 and (me["x"], me["y"]) not in cs:
+                # Player 109 (p109e1: GARRET's and ALWYN's walks out of the opening were boxed in by the casters;
+                # the rules then struck, and they turned visible): his next line, if he has one, at once
+                nxt = self.orders.pop(member, None)
+                if nxt:
+                    if nxt.get("then"):
+                        self.orders[member] = dict(nxt["then"][0], then=nxt["then"][1:], cont=True)
+                    p.note("tactics", "%s: no walk toward %d,%d: his next line" % (member, q[0], q[1]))
+                    return self._do_order(member, nxt, items, p, figs, party, foes)
                 p.note("tactics", "%s: no walk toward %d,%d: the rules" % (member, q[0], q[1]))
                 return None
             self.moved.add(member)
