@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 189: 698 (Curse 2:1, the Weaponers of Cormyr's BUY at price scale 16)
+
+- **698 (game state; new area):** `data/c189/shop/s0` (chat 170's `tilv` walked to 3,12 W and saved by the original),
+  the dice 11111111; west into the shop, YES, BUY, NEXT, End to MORNING STAR (listed 5), BUY for MATHEW, the list's
+  and the shop's EXIT, the farewell, ENCAMP SAVE F. The original takes 15 (171 -> 168 platinum: original-bugs C1, on in
+  the checks); before main chat 189 ours took the listed 5 (170) and had no price scale at all. The bought item's
+  record keeps the base value (bytes 58-59), as Pool. Every record byte equal but memory pointers (.SWG items' links,
+  .FX bytes 5-8). Lab `data/c189/chk698`, the original's side `ck12/orig.sh`; the BUY list's screens `shop/o1-o7`
+  (DOSBox) against `shop/s04-s08` (ours, `probe_shop.gd`): equal cell for cell but our QoL BOUGHT line.
+
 ## Chat 188: 697 (Curse 2:1, the party menu's GAME NOT SAVED.  QUIT ANYWAY?)
 
 - **697 (input; new area):** 694-695's start (`data/c188/tr3/s82`, MATHEW poked by `cr/pokem.py` and TRAVIS's thief

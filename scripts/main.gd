@@ -3621,6 +3621,9 @@ func _open_shop() -> void:
 			it.price = 1
 	_sync_shell()
 	_shop_look()
+	# Curse's price scale cell (game.json shop.scale_cell; ShopScreen.price_scale); Pool has none.
+	var scale_cell := String(GameData.game().get("shop", {}).get("scale_cell", ""))
+	_shop.price_scale = _vm.read_byte(scale_cell.hex_to_int()) if scale_cell != "" else -1
 	_shop.open(stock, _party, "SHOP", _vm.selected)
 	_dev_reseed([_shop._rng])
 
