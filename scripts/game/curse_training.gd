@@ -404,7 +404,11 @@ static func _saves(m: PartyMember, t: ClassTables) -> void:
 		m.raw[0x6D + k] = s[k]
 
 
-## RecalcThiefSkills (no skill items: the 0x82 and 0x8B specials not read yet).
+## RecalcThiefSkills, with the skill items (main chat 187): the first readied item whose special is 0x82 or 0x8B (the
+## search stops there; other readied specials past 0x80 pass): 0x82 lifts a thief below level 4 to level 4's table, else
+## adds 10 to every skill; 0x8B reads the first skill at level 5 at least and the second at level 7 at least, and the
+## value the rest add (thief_unset without the item) becomes 0 where the floor lifted the level, else 5, the second
+## skill's carried to the six after it.
 static func _thief(m: PartyMember, act: int, game_path: String) -> void:
 	var rules := CreationRules.new()
 	if not rules.load_ds(game_path):
@@ -413,11 +417,30 @@ static func _thief(m: PartyMember, act: int, game_path: String) -> void:
 	var ts := _cc_hex("thief_at", -1)
 	var tl := int(cc.get("thief_levels", 12))
 	var extra := int(cc.get("thief_unset", 0))
+	var floor_item := false
+	var bonus_item := false
+	for it in m.items:
+		if floor_item or bonus_item:
+			break
+		if it.readied and it.raw.size() > 62 and it.raw[62] > 0x80:
+			floor_item = (it.raw[62] & 0x7F) == 11
+			bonus_item = (it.raw[62] & 0x7F) == 2
 	var lvl := clampi(m.level_in(6) + old_level(m, 6) * act, 0, tl)
+	if lvl < 4 and bonus_item:
+		lvl = 4
+		bonus_item = false
 	var race: int = m.raw[0x2E]
 	var dex := clampi(m.stats[3], 9, 18)
 	for k in 8:
-		var b := rules.ds_byte(ts + (lvl - 1) * 8 + k)
+		var at_lvl := lvl
+		if floor_item and k < 2:
+			var least := 5 if k == 0 else 7
+			if at_lvl < least:
+				at_lvl = least
+				extra = 0
+			else:
+				extra = 5
+		var b := rules.ds_byte(ts + (clampi(at_lvl, 1, tl) - 1) * 8 + k)
 		var ra := rules.ds_byte(ts + tl * 8 + (clampi(race, 1, 7) - 1) * 8 + k)
 		ra = ra - 256 if ra > 127 else ra
 		var v := 0
@@ -426,4 +449,6 @@ static func _thief(m: PartyMember, act: int, game_path: String) -> void:
 			if k < 5:
 				var d := rules.ds_byte(ts + tl * 8 + 56 + (dex - 9) * 5 + k)
 				v += d - 256 if d > 127 else d
+		if bonus_item:
+			v += 10
 		m.raw[0x77 + k] = v & 0xFF
