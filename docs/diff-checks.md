@@ -172,6 +172,29 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 194: 712-718 (Curse: the coverage pass of the Player's route: the sewers, the hideout, Hap, Yulash, Myth Drannor, Ashabenford)
+
+Each from the Player's save at that point of its Curse route (`~/gbr/player_lab/.lab/player/saves/p2start/`), the
+original's side from a fresh load with the dice 11111111 (`data/c194/ckorig.sh <work dir> <save> <keys>`: putas.py,
+pl.py boot, seed.py, pl.py do, camp, slots.py save F; `mkck.sh` makes the folder, `inst.sh` installs and holds it;
+`scr.sh` takes ours' screens and compares them with the original's frames). Each save equal the original's byte for
+byte; every screen equal cell for cell after the fixes but ours' automap (QoL; its place-line wrap, main chat 118)
+and the overland square's blink.
+- **712 (display; new area, Curse's main path):** p92e1_g8_exitsq (the guild's exit, 10,15 S): a step S, the sewers'
+  entry text, Enter, a step. Found: the sky colours (Curse's own table), the old view kept while the init waits.
+- **713 (display):** p93s2_q1_hideout_door: a step S into the hideout (ECL2.4), its two texts, a step. Found: the
+  held view ends at the init's redraw CALL.
+- **714 (display):** p95f5_hap_edge: ENTER CITY (ECL5.49), the text, a step. Found: Hap's walls (the running
+  script's LOAD_AREA_DECO).
+- **715:** p95l1_hap_out: ENTER, turn, a step N, YES, WILDERNESS: Hap's edge, CAMP SAVE. (CAVES instead: the lava tube
+  equal DOSBox's, then a fight at once: no check.)
+- **716 (display):** p101e2_yulash_edge: ENTER, ASK PERMISSION, the horseman (5 damage by the dice), PARLAY, GO WITH
+  GUARDS, the waiting room. Found: the guard's picture over the room.
+- **717 (display):** p115d5_md_edge: ENTER (the thri-kreen at once), WAIT, PARLAY, TYRANTHRAXUS typed, "THEY LEAVE.",
+  a step. Found: the close-up picture in the encounter menu.
+- **718 (display):** p95b3_asha: ENTER, HALL, BEGIN ADVENTURING, LEAVE, CAMP SAVE. Found: the menu's highlight after
+  the hall.
+
 ## Chat 193: 709-711 (Curse 1:overland: the green-robed group; Zhentil Keep from the map and back); 706 traced
 
 Each original's side by hand in the lab (`data/c193/ck24`, `ck25`, `ck26`: `orig.sh` each; `putas.py`, `pl.py boot B`,

@@ -205,6 +205,25 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    1-31 reuse the pictures with other rules, and ours had walked and seen through tree tops. Check 706 traced against
    the original's dice: equal for 3559 draws, then a fighter's arrow at FAELAR hits the original's rear AC (Curse's
    facing after a blow: section 8, Combat's).
+   **Main chat 194, the coverage pass of the Player's route (checks 712-718; each from a Player save, the original's
+   side from a fresh load with the dice, saves equal byte for byte, screens cell for cell but ours' automap):** 712
+   the guild's last door into the sewers (ECL2.3), 713 the sewers into the Fire Knives' hideout (ECL2.4), 714 Hap from
+   the map (ECL5.49), 715 Hap's gate back to the wilderness, 716 Yulash (ENTER, ASK PERMISSION, the horseman's 5
+   damage, PARLAY, GO WITH GUARDS, the waiting room), 717 Myth Drannor (the thri-kreen's WAIT, PARLAY and the typed
+   TYRANTHRAXUS), 718 Ashabenford's HALL and LEAVE. **Built, each a display difference seen in DOSBox:** the 3D view's
+   sky colours are Curse's own table (START.EXE DS 0x0A8A: values 2 and 13 dark red and dark green; Pool's light ones
+   before; game.json start_exe view); an area entered from another 3D area keeps the old view on screen while its init
+   waits, until the init ends or calls the view redraw (the sewers' entry text over the guild's door; the hideout's
+   init redraws first; only an entry from the map redraws once map and walls are in: eclvm, read only;
+   arrival_view_after_init); an area's walls are the running script's LOAD_AREA_DECO (Hap and the Cave of the
+   Dracolich share GEO5 map 50, ours drew the Cave's in Hap; deco_from_script); a figure reaching the party draws no
+   picture while a picture is up under the same head (Yulash's guards' walk, ecl.json figure_same_head_not_redrawn)
+   and never inside the encounter menu (encounter_figure_no_picture: Myth Drannor's thri-kreen stays a figure through
+   WAIT, PARLAY and its question: eclmenu DisplayMonster, read only); the training hall's member list puts the shared
+   highlight on the first word (the village menu after HALL comes back on INN: menucore MenuVertical, read only).
+   Seen, no check: the Cave of the Dracolich from Hap's gate (YES, CAVES: "YOU HAVE ENTERED AN ANCIENT LAVA TUBE.")
+   equal DOSBox's to the salamanders' fight, which starts at once (no camp before it; the fight's first screen: a
+   look for Combat).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
