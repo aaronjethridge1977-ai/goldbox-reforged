@@ -149,7 +149,11 @@ func _refresh() -> void:
 		if _mode != "ask_leave":
 			for l in _app_text.split("\n", false):
 				lines.append_array(PrintWrap.lines(l, 38))
-		_scr.draw_walk(OverlayLook.last_view, _party, _who, "", lines, _menu_items(), false, false, EclVM.menu_lit(_menu_items().size()))
+		var mini := Automap.mini_shown
+		Automap.mini_shown = false     # no mini-map over the temple: Curse's place line is whole (main chat 185)
+		_scr.draw_walk(OverlayLook.last_view, _party, _who, OverlayLook.shop_place, lines, _menu_items(), false, false,
+			EclVM.menu_lit(_menu_items().size()))
+		Automap.mini_shown = mini
 		if _mode == "ask_leave":
 			TreasureScreen.draw_ask(_scr, "AS YOU LEAVE A PRIEST SAYS, \"EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE\"",
 				"DO YOU WANT TO GO BACK AND RETRIEVE YOUR MONEY?")
