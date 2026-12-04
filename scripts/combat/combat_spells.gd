@@ -1315,6 +1315,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				var v := Strength.enlarge_target(lvl) if id == 12 else Vector2i(21, 0)
 				if id == 35:
 					v = Strength.spell_target(t, func(n, d): return c.roll(n, d, "strength"))
+				if id == 12:
+					v = SpecialAffects.enlarge_target(lvl, v)
+					if SpecialAffects.enlarge_refused(t, v):
+						c.message.emit("%s IS UNAFFECTED" % t.name)
+						continue
 				# Giant Strength's 1d4 x 10 + 40 minutes is the one roll above (GAME.OVR 0x2783D; Combat Chat 52, Player 48's
 				# p45i5 draw 4307: BRAM's potion, one d4 in the original, ours rolled it again here).
 				if Strength.add(t, table.effect(id), id, v.x, v.y, dur):

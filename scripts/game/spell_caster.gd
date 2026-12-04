@@ -149,6 +149,11 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 			var v := Strength.enlarge_target(lvl) if id == 12 else Vector2i(21, 0)
 			if id == 35:
 				v = Strength.spell_target(t, func(n, d): return _roll(rng, n, d))
+			if id == 12:     # Curse's Enlarge (Combat Chat 94: SpecialAffects.enlarge_target / enlarge_refused)
+				v = SpecialAffects.enlarge_target(lvl, v)
+				if SpecialAffects.enlarge_refused(t, v):
+					out.append("%s IS UNAFFECTED" % t.name)
+					return out
 			var minutes := special_duration(table, id, lvl, rng, false)
 			if Strength.add(t, table.effect(id), id, v.x, v.y, minutes):
 				out.append("%s IS STRONGER" % t.name)
