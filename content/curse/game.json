@@ -21,6 +21,7 @@
 	"step_cost_under": true,
 	"step_dearer_refused": true,
 	"arrival_view_after_init": true,
+	"deco_from_script": true,
 	"approach_sectors": true,
 	"aim_one_try": true,
 	"curse_bolt": true,
