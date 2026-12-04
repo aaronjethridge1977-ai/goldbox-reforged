@@ -154,6 +154,12 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				if SpecialAffects.enlarge_refused(t, v):
 					out.append("%s IS UNAFFECTED" % t.name)
 					return out
+			# Curse's Strength and Giant Strength by the same test (Combat Chat 98; magic.pas SpellStrength: nothing and
+			# no message; SpellGiantStrength: no IS STRONGER, its 1d4 x 10 + 40 minutes still drawn)
+			elif SpecialAffects.enlarge_refused(t, v):
+				if id == 59:
+					special_duration(table, id, lvl, rng, false)
+				return out
 			var minutes := special_duration(table, id, lvl, rng, false)
 			if Strength.add(t, table.effect(id), id, v.x, v.y, minutes):
 				out.append("%s IS STRONGER" % t.name)
