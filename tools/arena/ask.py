@@ -56,6 +56,8 @@ def plan_lines(order, who, rnd, me):
         return ["%s %d aim %s" % (w, rnd, at(cells[0]))]
     if do == "delay":       # DELAY: the member is asked again at its turn later in the round (Combat Chat 98)
         return ["%s %d delay" % (w, rnd)]
+    if do == "done":        # DONE: the turn ends with no guard (Combat Chat 100: an invisible member stays unseen)
+        return ["%s %d done" % (w, rnd)]
     if do == "attack":
         c = cells[0]
         if me is not None and max(abs(me["x"] - c[0]), abs(me["y"] - c[1])) > 1:

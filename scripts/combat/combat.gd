@@ -3070,6 +3070,13 @@ func ai_act() -> bool:
 					# ends the turn (movement 0 now): an invisible enemy costs the figure two more draws and becomes
 					# its target (Combat Chat 58, the spell matrix q30k: draws 1898-1899).
 					find_target(active, true)
+					# That turn loop's guard (FinishRound) finds the initiative the first guard's turn end set to 0 and
+					# only ends the turn (EndActions: initiative, movement, guard): the figure isn't guarding, though
+					# "IS GUARDING" showed (Combat Chat 100, Player 123's p123b0: the original's record at draw 600 held
+					# guard 0, initiative 0, movement 0 and its attacks for margoyles 13, 20, 26 and 31, which had guarded
+					# so in ours; the guard struck DURGIN at draw 2934 in ours only. Pool v1.3 and Curse combatai.pas
+					# CombatAiControl, AiMoveAttack and FinishRound alike, read only).
+					c.guarding = false
 					return false
 				if SmartQuick.applies(self, active) and ((not shooting and SmartQuick.hurt(self, active))
 						or SmartQuick.stays(self, active)):
