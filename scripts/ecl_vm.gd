@@ -99,6 +99,7 @@ var sprite_distance := 0
 ## (DOSBox: 6:28's tour, after the commandant's PICTURE 50 the guard's SPRITE_START 16, 1, 6 at the barracks, the
 ## watch towers and the quarters shows nothing; ours drew the guard). The figure's distance still counts.
 var picture_up := false
+var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
 ## Monsters loaded for the next COMBAT: [[monster id, count, picture id], ...].
 var monsters: Array = []
@@ -263,6 +264,7 @@ func copy_from(src: EclVM) -> void:
 	_press_queue = src._press_queue.duplicate(true)
 	_blank_name = src._blank_name
 	picture_up = src.picture_up
+	figure_head_shown = src.figure_head_shown
 	white_from = src.white_from
 	row24_left = src.row24_left
 	damage_page = src.damage_page
@@ -2133,6 +2135,14 @@ func _arrived() -> void:
 	# square (main's _overland_view); no picture comes up (the bands' ENCOUNTER_MENU has picture 0 and distance 0:
 	# ours showed PIC 0, the same scaly warrior for every wilderness encounter).
 	if sprite_id >= 0 and encounter_distance == 0 and not on_overland:
+		# Main chat 194 (DOSBox, check 716: Yulash's guards lead the party to the waiting room, the view redrawn at
+		# each step, then SPRITE_START 16, 0, 16 under head 16 again: the original shows the room, ours the guard).
+		# Curse draws a figure's picture only when no picture is up or the head differs from the one the last figure
+		# drew (Talonius' Curse eclmenu.pas DisplayMonster, read only).
+		if picture_up and figure_head_shown == sprite_head and EclScript.rule("figure_same_head_not_redrawn"):
+			sprite_id = -1
+			return
+		figure_head_shown = sprite_head
 		picture = sprite_picture
 		picture_head = sprite_head
 		sprite_id = -1
