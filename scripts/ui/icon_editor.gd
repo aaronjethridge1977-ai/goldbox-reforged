@@ -78,8 +78,51 @@ func end_backdrop() -> void:
 	visible = false
 
 
+## A game's own editor (content/<game>/game.json "icon_editor"; Curse, main chat 188: Talonius' Curse chargen.pas
+## CustomizePortrait, read only; DOSBox lab data/c188/cr/a09-a11.png): "main" the first menu's words, "face" the colour
+## list's third part after the second colour, "lit" the shared lit word shown (inverse in Curse) and taken by Enter,
+## moved by Left / Right and ',' '.'; IS THIS ICON OK? opens with NO lit; "box" "curse" the boxes' 2-pixel edges.
+func _cfg() -> Dictionary:
+	return GameData.game().get("icon_editor", {})
+
+
+func _lit() -> bool:
+	return bool(_cfg().get("lit", false))
+
+
+## The words on row 24 at the current stage.
+func _words() -> Array:
+	match _stage:
+		"main": return _cfg().get("main", ["PARTS", "COLOR-1", "COLOR-2", "SIZE", "EXIT"])
+		"parts": return ["HEAD", "WEAPON", "EXIT"]
+		"colour":
+			var w: Array = PARTS + ["EXIT"]
+			if _nibble == 4 and _cfg().has("face"):
+				w[2] = String(_cfg()["face"])
+			return w
+		"step": return ["NEXT", "PREV", "KEEP", "EXIT"]
+		"size": return [_size_word(), "KEEP", "EXIT"]
+		"ok": return ["YES", "NO"]
+	return []
+
+
 func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 	var g := _screen
+	if String(_cfg().get("box", "")) == "curse":
+		# The box as the original shows it under the combat palette (a10.png): READY light grey with white edges top
+		# and left (two pixels at the left), ACTION the page's grey with light grey edges; black right (two) and bottom.
+		var edge: Color = GameScreen.EGA[7 if attack else 15]
+		g.img.fill_rect(Rect2i(x, y, 24, 24), GameScreen.EGA[8 if attack else 7])
+		g.img.fill_rect(Rect2i(x, y, 23, 1), edge)
+		g.img.fill_rect(Rect2i(x, y, 2, 23), edge)
+		g.img.fill_rect(Rect2i(x, y + 23, 1, 1), edge)
+		g.img.fill_rect(Rect2i(x + 23, y, 1, 1), GameScreen.EGA[0])
+		g.img.fill_rect(Rect2i(x + 22, y + 1, 2, 23), GameScreen.EGA[0])
+		g.img.fill_rect(Rect2i(x + 1, y + 23, 23, 1), GameScreen.EGA[0])
+		var ic := _art.record_icon(d, attack)
+		if ic != null:
+			g.img.blend_rect(ic, Rect2i(0, 0, mini(ic.get_width(), 24), mini(ic.get_height(), 24)), Vector2i(x, y))
+		return
 	g.img.fill_rect(Rect2i(x, y, 24, 24), GameScreen.EGA[7])
 	g.img.fill_rect(Rect2i(x, y, 24, 1), GameScreen.EGA[15])
 	g.img.fill_rect(Rect2i(x, y, 1, 24), GameScreen.EGA[15])
@@ -112,6 +155,19 @@ func _draw() -> void:
 	_icon_box(104, 104, shown, true)
 	g.text(3, 16, "READY", GameScreen.WHITE)
 	g.text(11, 16, "ACTION", GameScreen.WHITE)
+	if _lit() and _stage != "ask":
+		var w := _words()
+		var at := 17 if _stage == "ok" else 0
+		if _stage == "ok":
+			g.text(0, 24, "IS THIS ICON OK?", 13)
+		g.menu_line(24, w, at, EclVM.menu_lit(w.size()))
+		# The combat palette shows colour 0 (the inverse word's letters) dark grey.
+		for y in range(192, 200):
+			for x in 320:
+				if g.img.get_pixel(x, y) == GameScreen.EGA[0]:
+					g.img.set_pixel(x, y, GameScreen.EGA[8])
+		g.update()
+		return
 	match _stage:
 		"main":
 			g.menu_line(24, ["PARTS", "COLOR-1", "COLOR-2", "SIZE", "EXIT"])
@@ -177,6 +233,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	var k := (event as InputEventKey).keycode
+	if _lit():
+		var w := _words()
+		if k in [KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD]:
+			EclVM.menu_step(w.size(), -1 if k in [KEY_LEFT, KEY_COMMA] else 1)
+			_draw()
+			return
+		if k in [KEY_ENTER, KEY_KP_ENTER]:
+			k = OS.find_keycode_from_string(String(w[EclVM.menu_lit(w.size())]).left(1))
+		for i in w.size():
+			if OS.find_keycode_from_string(String(w[i]).left(1)) == k:
+				EclVM.menu_hl = i     # a choice by letter leaves the light on its word
+				break
+	var was := _stage
 	match _stage:
 		"main":
 			match k:
@@ -192,6 +261,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_E, KEY_ESCAPE: _stage = "main"
 		"colour":
 			var i := ["W", "B", "H", "S", "A", "L"].find(OS.get_keycode_string(k))
+			if _lit() and _nibble == 4 and _cfg().has("face"):
+				i = ["W", "B", String(_cfg()["face"]).left(1), "S", "A", "L"].find(OS.get_keycode_string(k))
 			if i >= 0:
 				_field = PART_FIELDS[i]
 				_stage = "step"
@@ -233,4 +304,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			elif k == KEY_N:
 				_stage = "main"
+	if _lit() and _stage == "ok" and was != "ok":
+		EclVM.menu_hl = 1     # YesNoMenu: NO lit
 	_draw()
