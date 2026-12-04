@@ -20,6 +20,7 @@
 	"step_morale": true,
 	"step_cost_under": true,
 	"step_dearer_refused": true,
+	"arrival_view_after_init": true,
 	"approach_sectors": true,
 	"aim_one_try": true,
 	"curse_bolt": true,
@@ -105,6 +106,7 @@
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"thief_levels": 12,
+		"view": {"_about": "The 3D view's sky colours by the sky cell's value (main chat 194: found in Curse's START.EXE by the colours DOSBox showed, check 712's sewers and Tilverton: values 2 and 13 draw dark red and dark green, Pool's light red and light green): 16 bytes.", "sky_colours": "0x0A8A"},
 		"creation": {
 			"anchor": "0x0E9E",
 			"race_names": "0x0E9E",
