@@ -28,10 +28,22 @@ extends RefCounted
 ##   three name words, weight, price, three special bytes), some by a die (69: d10,
 ##   78: d3 + 1, 71: d11, 70: d10); plus 1 and save plus 1 (entry 0x61: 2 and 2).
 
+##
+## Curse's (content/curse/game.json "random_items" rules "curse"; main chat 186, Combat Chats 92-93: Talonius' Curse
+## eclvm.pas's TREASURE and money.pas GenerateRandomItem, read only; h5's saved game H in DOSBox):
+##   the kind: as Pool's to 60, but 48 and 49 give type 59; 93-98 a d15: 1-9 type 71, 10 84, 11-15 79; 99-100 type 59
+##   the plus: a d20, 1-14 +1, 15-20 +2
+##   type 21's d5 of 5: the specials' entry 49
+##   scrolls: each spell's level a d5 (magic-user 4: d9+80, 5: d4+90; cleric 3: d8+36, 4: d5+65, 5: d6+70)
+##   other types: 63 and 67 entry 41, 78 and 79 entry 33, 84 and 92 entry 9, 71 a d8 (1-5 entry 17, 6-8 entry 1);
+##   the specials' table at Curse's START.EXE DS:0x0830 (entry 1's first word), plus and save plus 1.
+
 ## The specials' table (Pool DS:0x0970): content/<game>/game.json, start_exe.creation.specials (main chat 181).
 var DS_SPECIALS := -1
 
 var ok := false
+## Curse's rules (game.json random_items.rules "curse").
+var curse := false
 var _rules: CreationRules
 
 static var _shared: TreasureMaker = null
@@ -43,7 +55,9 @@ static func shared(game_path: String) -> TreasureMaker:
 		_shared = TreasureMaker.new()
 		_shared._rules = CreationRules.shared(game_path)
 		_shared.DS_SPECIALS = GameData.ds_offset("creation", "specials")
-		_shared.ok = _shared._rules.ok and _shared.DS_SPECIALS >= 0
+		_shared.curse = String(GameData.game().get("random_items", {}).get("rules", "pool")) == "curse"
+		# Curse's creation rules aren't all found yet (CreationRules.ok false): its data segment alone serves.
+		_shared.ok = _shared.DS_SPECIALS >= 0 and (_shared._rules.ok or (_shared.curse and _shared._rules.load_ds(game_path)))
 		_shared_path = game_path
 	return _shared
 
@@ -54,7 +68,7 @@ func make(count: int, die: Callable) -> Array[GameItem]:
 	var out: Array[GameItem] = []
 	var kind := 0
 	for n in count:
-		kind = _pick_kind(die, kind)
+		kind = _pick_kind_curse(die) if curse else _pick_kind(die, kind)
 		out.push_front(GameItem.from_record(build(kind, die)))
 	return out
 
@@ -100,6 +114,39 @@ static func _pick_kind(die: Callable, last: int) -> int:
 	return 0x45
 
 
+## Curse's kind (Talonius' Curse eclvm.pas, TREASURE; read only).
+static func _pick_kind_curse(die: Callable) -> int:
+	var r: int = die.call(1, 100)
+	if r <= 60:
+		var r2: int = die.call(1, 100)
+		if r2 <= 47 or (r2 >= 50 and r2 <= 59):
+			return 59 if r2 == 45 else r2
+		if r2 >= 60 and r2 <= 90:
+			var d: int = die.call(1, 10)
+			if d <= 4:
+				return 36
+			if d <= 7:
+				return 35
+			return [34, 37, 38][d - 8]
+		if r2 >= 91 and r2 <= 94:
+			return 73
+		if r2 >= 95 and r2 <= 97:
+			return 93
+		if r2 >= 98:
+			return 77
+		return 59      # 48, 49
+	if r <= 85:
+		return 61
+	if r <= 92:
+		return 62
+	if r <= 98:
+		var d15: int = die.call(1, 15)
+		if d15 <= 9:
+			return 71
+		return 84 if d15 == 10 else 79
+	return 59
+
+
 ## GAME.OVR 0x25C99: a 63-byte item record of `type`.
 func build(type: int, die: Callable) -> PackedByteArray:
 	var rec := PackedByteArray()
@@ -108,12 +155,12 @@ func build(type: int, die: Callable) -> PackedByteArray:
 	rec[0x2E] = type
 	var special := 0
 	if (type >= 1 and type <= 0x3B) or type in [0x49, 0x4D, 0x5D]:
-		var plus := _plus(die)
+		var plus := _plus(die, curse)
 		rec[0x32] = plus
 		match type:
 			0x15:
 				if die.call(1, 5) == 5:
-					special = 0x90
+					special = 49 if curse else 0x90
 				rec[0x31] = 0x15
 				rec[0x30] = plus + 0xA1
 			0x1C:
@@ -157,12 +204,12 @@ func build(type: int, die: Callable) -> PackedByteArray:
 		rec.encode_u16(0x37, 25)
 		var price := 0
 		for k in range(1, spells + 1):
-			var level: int = die.call(1, 3)
-			rec[0x3B + k] = _mu_spell(level, die) if type == 0x3D else _cleric_spell(level, die)
+			var level: int = die.call(1, 5 if curse else 3)
+			rec[0x3B + k] = _mu_spell(level, die) if type == 0x3D else (_cleric_spell_curse(level, die) if curse else _cleric_spell(level, die))
 			price += level * 300
 		rec.encode_u16(0x3A, price & 0xFFFF)
 	else:
-		special = _special_of(type, die)
+		special = _special_of_curse(type, die) if curse else _special_of(type, die)
 	if special != 0:
 		_apply_special(rec, special)
 	return rec
@@ -176,6 +223,10 @@ static func _mu_spell(level: int, die: Callable) -> int:
 			return die.call(1, 7) + 0x1C
 		3:
 			return die.call(1, 11) + 0x2C
+		4:
+			return die.call(1, 9) + 80     # Curse's levels 4 and 5
+		5:
+			return die.call(1, 4) + 90
 	return 0
 
 
@@ -190,12 +241,27 @@ static func _cleric_spell(level: int, die: Callable) -> int:
 	return 0
 
 
-## 0x25C5B: d20, 1-14 +1, 15-19 +2, 20 +3.
-static func _plus(die: Callable) -> int:
+static func _cleric_spell_curse(level: int, die: Callable) -> int:
+	match level:
+		1:
+			return die.call(1, 8)
+		2:
+			return die.call(1, 7) + 21
+		3:
+			return die.call(1, 8) + 36
+		4:
+			return die.call(1, 5) + 65
+		5:
+			return die.call(1, 6) + 70
+	return 0
+
+
+## 0x25C5B: d20, 1-14 +1, 15-19 +2, 20 +3 (Curse: 15-20 +2).
+static func _plus(die: Callable, curse_rule := false) -> int:
 	var d: int = die.call(1, 20)
 	if d <= 14:
 		return 1
-	return 2 if d <= 19 else 3
+	return 2 if d <= 19 or curse_rule else 3
 
 
 ## 0x25F0E: [weight, count] by type.
@@ -295,6 +361,20 @@ static func _special_of(type: int, die: Callable) -> int:
 		0x46:
 			var d: int = die.call(1, 10)
 			return 0x59 if d <= 7 else 0x89
+	return 0
+
+
+## Curse's specials' entry for the other types (0: none).
+static func _special_of_curse(type: int, die: Callable) -> int:
+	match type:
+		63, 67:
+			return 41
+		78, 79:
+			return 33
+		84, 92:
+			return 9
+		71:
+			return 17 if die.call(1, 8) <= 5 else 1
 	return 0
 
 

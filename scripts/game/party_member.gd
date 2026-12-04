@@ -188,9 +188,16 @@ static var colours_drawn := {}
 static var _colour_rng := RandomNumberGenerator.new()
 
 
+## Whether loading a monster record draws its five icon colours (content/<game>/game.json "monster_colour_dice"; Pool
+## true, GAME.OVR 0x1EF8B; Curse false: its LoadCreatureData keeps the record's own size and colours and draws no dice,
+## Talonius' Curse, read only; Combat Chats 92-93, h5's stream; main chat 186).
+static func monster_colours() -> bool:
+	return bool(GameData.game().get("monster_colour_dice", true))
+
+
 ## LOAD_MON's draws: five d6 for the record's colours (lab dice only, as load_monster's).
 static func draw_colours(id: int) -> void:
-	if not TpDice.on:
+	if not TpDice.on or not monster_colours():
 		return
 	var five := []
 	for k in 5:
@@ -223,7 +230,7 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 	if m and not game_raw.is_empty():
 		m.set_meta(GAME_RECORD_META, game_raw)
 		m.memorized_from_game(game_raw)
-	if m:
+	if m and monster_colours():
 		# As GAME.OVR loads a monster record (0x1EF8B, side chat 2): 0xC0 from the race (1,
 		# 3, 5: 1; 2, 4, 6, 7: 2), then five icon colours, each (d6 + 8) * 16 + the same d6,
 		# in 0xC1-0xC3 and 0xC5-0xC6, 0xC4 = 0xC4. ADD_NPC loads its record so (0x1F248 ->
