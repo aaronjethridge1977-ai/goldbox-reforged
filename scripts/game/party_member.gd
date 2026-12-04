@@ -1419,6 +1419,8 @@ func class_indices() -> Array[int]:
 ## trains every ready class it teaches (a cleric/fighter/magic-user trains fighter in the
 ## fighters' hall when that class is ready).
 func training_plan(t: ClassTables, hall_mask: int) -> Dictionary:
+	if CurseTraining.active():
+		return CurseTraining.plan(self, t, hall_mask)     # Curse's rules (main chat 186)
 	if status != STATUS_OKAY:
 		return {"error": "WE ONLY TRAIN CONSCIOUS PEOPLE"}
 	if (wealth_copper() + 100) / COIN_VALUE[3] < 1000:     # 0x238F8: rounded (main chat 146)
@@ -1456,6 +1458,8 @@ func training_plan(t: ClassTables, hall_mask: int) -> Dictionary:
 ## the game's dice at 0x1DC04; at level 1 at least two thirds of the die), summed; record 0xB1
 ## gains that / the number of classes (at least 1), max HP that plus the CON bonus, / classes.
 func train(t: ClassTables, table: SpellTable, classes: Array[int], rng: RandomNumberGenerator) -> bool:
+	if CurseTraining.active():
+		return CurseTraining.train(self, t, table, classes, rng, t.game_path, ItemTypes.load_file(t.game_path))
 	freeze_cache()     # the original's TRAIN leaves +0x110/+0x111 as they were (main chat 82)
 	pay_training(1000)
 	var old_mu := level_in(5)
