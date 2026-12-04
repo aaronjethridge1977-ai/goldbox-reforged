@@ -159,6 +159,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 			elif SpecialAffects.enlarge_refused(t, v):
 				if id == 59:
 					special_duration(table, id, lvl, rng, false)
+					SpecialAffects.giant_strength_refused(t)
 				return out
 			var minutes := special_duration(table, id, lvl, rng, false)
 			if Strength.add(t, table.effect(id), id, v.x, v.y, minutes):

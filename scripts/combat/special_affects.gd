@@ -291,6 +291,22 @@ static func enlarge_refused(m: PartyMember, v: Vector2i) -> bool:
 	return not (v.x > rec[0x10] or (v.x == 18 and v.y > rec[0x1D]))
 
 
+## A refused Curse Giant Strength with ORIGINAL'S BUGS on (original-bugs C2; the Lead, 2026-12-04 14:48: (b)): magic.pas
+## SpellGiantStrength still adds its effect and runs RecalcAbility(STRENGTH), whose base is the record's byte 0x10 and
+## 0x1D: with no Strength effect in force the current Strength becomes them (an imported party's slipped 50-100;
+## Player 122 saw GARRET STR 100, THAC0 4 to 7, damage +11 to +5, MV 3). With the switch off ours keeps the score.
+static func giant_strength_refused(m: PartyMember) -> void:
+	if not OriginalBugs.on():
+		return
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x1D:
+		return
+	for a in m.affects:
+		if int(a.effect) in Strength.TYPES and int(a.value) < 0x80:
+			return
+	Strength.set_to(m, Vector2i(rec[0x10], rec[0x1D]))
+
+
 ## A game's own meaning of an effect id (game.json effects_own: Curse's): OWN + id, else the id (Combat Chat 94: a
 ## Curse spell's effect from the spell table, as the records' in add_records).
 static func own_id(effect: int) -> int:
