@@ -1244,6 +1244,13 @@ func finish() -> void:
 	# until the fixes: no share (Player 51's p45i5, Combat Chat 53: LIRA, bandaged and cured in the guards' fight,
 	# got none in the original, a sixth in ours; the others' shares 6/5 of ours).
 	paid = []
+	# The attack counters stay in the record as the last round left them (+0x113, +0x114; main chat 186, Combat Chat
+	# 93's h5 save H: Curse's 0x19C read GARRET 0, DURGIN 1, ALWYN 1, TOMAS 0, NESSA 1, FAELAR 0 in the original, as
+	# ours' counters at the end; ours had kept the loaded record's).
+	for c in combatants:
+		if c.team == 0 and not c.who.is_monster and c.who.raw.size() > 0x114:
+			c.who.raw[0x113] = int(c.get("ctr", 0)) & 0xFF
+			c.who.raw[0x114] = int(c.get("ctr2", 0)) & 0xFF
 	for c in combatants:
 		var w: PartyMember = c.who
 		if c.team == 0 and not w.is_monster and not c.down and not c.get("fled", false) \

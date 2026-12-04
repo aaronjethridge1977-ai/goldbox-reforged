@@ -108,7 +108,7 @@ static func from_engine(d: PackedByteArray, raw: PackedByteArray, packed: Array 
 
 
 ## A packed list back into the game's slots (to_engine's packed field): of the first n non-zero slots as loaded, each
-## still in the engine's list keeps its place and the others go to 0 (a cast spell's slot, as the original leaves it);
+## still in the engine's list keeps its place and a spell's copies gone go to 0 from its first slots (a cast spell's slot, as the original leaves it);
 ## slots past those n stay as they were; the engine's bytes not matched go into the first empty slots, then the whole
 ## list is sorted by id with the empty slots first (as the original's memorizing does).
 static func _unpack(out: PackedByteArray, g: int, glen: int, d: PackedByteArray, e: int, n: int) -> void:
@@ -154,19 +154,28 @@ static func packed_bytes(raw: PackedByteArray) -> Array:
 ## `left` (the bytes the member still has) into the game's slots: of the first n non-zero slots as loaded, each still
 ## in `left` keeps its place and the others go to 0; then the rest of `left` into the empty slots, all sorted.
 static func _place(out: PackedByteArray, g: int, glen: int, left: Array, n: int) -> void:
-	var seen := 0
+	# A spell's copies gone since the load leave from its first slots (main chat 186, Combat Chat 93's h5 save H: the
+	# original's cast empties the first slot holding the spell, Talonius' Curse charhlp.pas RemoveSpell, read only;
+	# ALWYN's [4, 23, 23] became [4, 0, 23] there, ours had emptied the last).
+	var slots_seen := []
 	for i in glen:
-		if g + i >= out.size() or seen >= n:
+		if g + i >= out.size() or slots_seen.size() >= n:
 			break
+		if out[g + i] != 0:
+			slots_seen.append(i)
+	var drop := {}
+	for i in slots_seen:
 		var b := out[g + i]
-		if b == 0:
-			continue
-		seen += 1
-		var at := left.find(b)
-		if at >= 0:
-			left.remove_at(at)
-		else:
+		drop[b] = int(drop.get(b, 0)) + 1
+	for b in drop:
+		drop[b] = maxi(0, int(drop[b]) - left.count(b))
+	for i in slots_seen:
+		var b := out[g + i]
+		if int(drop[b]) > 0:
+			drop[b] = int(drop[b]) - 1
 			out[g + i] = 0
+		else:
+			left.remove_at(left.find(b))
 	if left.is_empty():
 		return
 	for i in glen:

@@ -61,6 +61,8 @@
 		"ext": "GUY", "overwrite": "OVERWRITE %s?", "new_name": "NEW FILE NAME:", "name_column": 16, "name_length": 8
 	},
 	"poison_con_effect": -1,
+	"monster_colour_dice": false,
+	"random_items": {"_about": "TREASURE with an item list of 128 + n makes n random items at once (scripts/game/treasure_maker.gd, its Curse rules; main chat 186: Talonius' Curse eclvm.pas TREASURE and money.pas GenerateRandomItem, read only; Combat Chats 92-93, h5 in DOSBox). The specials' entries are start_exe creation specials (entry 1's first word at DS 0x0830, found by the table's bytes; the offset given is entry 0's). monster_colour_dice false: loading a monster record (LOAD_MON, ADD_NPC) keeps its own size and colours and draws no dice (Pool draws five d6s).", "rules": "curse"},
 	"racial_effects": {"1": [97, 26, 47], "2": [107], "3": [97, 18, 47, 48], "4": [124], "5": [97]},
 	"start_exe": {
 		"thief_levels": 12,
@@ -76,7 +78,8 @@
 			"alignments": "0x41DA", "class_flags": "0x3EA2",
 			"gold": "0x45B3",
 			"hp_count": "0x081A",
-			"hp_size": "0x0822"
+			"hp_size": "0x0822",
+			"specials": "0x082E"
 		}
 	}
 }
