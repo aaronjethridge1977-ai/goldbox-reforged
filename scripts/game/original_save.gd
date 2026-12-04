@@ -155,7 +155,7 @@ static func _write_character(stem: String, m: PartyMember, ext: String = "SAV") 
 	# Another game's record (Curse's 422 bytes): the engine's fields written over the record the member was loaded with
 	# (RecordMap.from_engine), the items and effects under the game's extensions (.SWG, .FX: the same records).
 	if RecordMap.active():
-		d = RecordMap.from_engine(d, m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()))
+		d = RecordMap.from_engine(d, m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
 	return _put(stem + "." + ext, d) and _put_or_remove(stem + "." + RecordMap.items_extension(), itm) \
 		and _put_or_remove(stem + "." + RecordMap.effects_extension(), spc)
 

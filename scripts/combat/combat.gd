@@ -2095,7 +2095,7 @@ func _within(i: int, j: int, reach: int) -> bool:
 ## the second pass (all enemies) takes its pick without the can-be-attacked test 0x13880 (0x16110-0x1611F: DS:[0x6716]+6
 ## is set as that pass starts and cleared at the exit), so an invisible enemy can become the target there (Combat Chat
 ## 57, the spell matrix q30k: a kobold took the invisible BAKSHI and the action picked again; ours struck him off).
-func find_target(i: int, unchecked := false) -> bool:
+func find_target(i: int, unchecked := false, rng := -1) -> bool:
 	var c: Dictionary = combatants[i]
 	var keep: int = c.get("target", -1)
 	if _enemy_of(c, keep) and targetable(i, keep):
@@ -2104,7 +2104,8 @@ func find_target(i: int, unchecked := false) -> bool:
 	var seen: Array[int] = []
 	var all: Array[int] = []
 	for j in combatants.size():
-		if _enemy_of(c, j):
+		# `rng`: only those within that many squares (Curse's aimed gaze: AcquireTarget's CountTargets(range)).
+		if _enemy_of(c, j) and (rng < 0 or range_of(c, combatants[j]) <= rng):
 			all.append(j)
 			if clear_line(c, combatants[j]).y == 1:
 				seen.append(j)
@@ -2474,9 +2475,11 @@ func _morale_check(i: int) -> String:
 		own = 0
 	own = _morale_hooks(m, own)
 	var lost := 100 - (m.hp * 100) / m.hp_max
+	c["combat_morale"] = own       # Curse's step roll reads what the test left (_step_morale)
 	if not (own < lost or own == 0):
 		return ""
 	var side := _morale_hooks(m, enemy_health)
+	c["combat_morale"] = side
 	if c.team == 1 and not (side < 100 - morale_base or side == 0):
 		return ""
 	if _fastest(1 - c.team) <= _speed(m):
@@ -2510,6 +2513,9 @@ func _flee_step(i: int) -> String:
 		# instead (0xBB0F: on guard, or done with a missile weapon) and the action strikes nothing
 		# (Player 23's p22c4, draw 1745: a KOBOLD LEADER stopped with 1 left; ours shot DORN).
 		return "stop" if c.moves <= 0 else "end"
+	if not _step_morale(i):
+		guard(i)
+		return "end"
 	var base := flee_dir if c.team == 1 else (flee_dir + 4) % 8
 	# The d2 becomes the figure's pattern (GAME.OVR 0xB49A): the next turn's pattern check reads it.
 	c.pattern = roll(1, 2, "%s runs" % m.name)
@@ -2625,10 +2631,28 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 			var m: PartyMember = c.who
 			if not (m.has_affect(0x20) or m.has_affect(0x1E) or m.has_affect(0x6F) or m.has_affect(0x7D)):
 				return false
+	# Curse's computer step needs its cost under the movement left, not equal (Talonius' Curse v1.3 combatai.pas
+	# AiCanStep, read only; Combat Chat 92, h5's draws 572-574: a minotaur stopped where ours took two more steps).
+	if GameData.game().get("step_cost_under", false):
+		return cost < c.moves
 	return cost <= c.moves
 
 
 ## One step towards the target. Returns "moved", "retry" or "end".
+## Curse's step roll (Talonius' Curse v1.3 combatai.pas AiMoveStep, read only; Combat Chat 92, h5's draws 523-524 at
+## OVR:0c4ba, a minotaur's d100 before each step): before each computer-run step, with a half-move left, a figure with
+## morale over 127 rolls d100; a monster steps whatever it rolls, a party-side NPC steps only when the monsters' HP
+## share is at most the morale its last test left plus the roll, else its turn ends. Pool has no such roll. True: it
+## may step.
+func _step_morale(i: int) -> bool:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	if not GameData.game().get("step_morale", false) or m.morale <= 0x7F:
+		return true
+	var r := roll(1, 100, "%s steps (morale)" % m.name)
+	return c.team == 1 or enemy_health <= int(c.get("combat_morale", 0)) + r
+
+
 func _approach(i: int) -> String:
 	var c: Dictionary = combatants[i]
 	var m: PartyMember = c.who
@@ -2636,7 +2660,7 @@ func _approach(i: int) -> String:
 	# 0xB444-0xB455 goes straight to the guard end (0xBB0F), armour or not (Combat Chat 38, Player 36's p36e1:
 	# YARASH stood all fight in 7:23 in the original, a HOLD at draw 2218 showed his +3 at 6 and +6 at 24; ours
 	# walked him 8 squares because his items count as armour here).
-	if c.moves / 2 <= 0 or m.class_id == CLASS_MAGE:
+	if c.moves / 2 <= 0 or not _step_morale(i) or m.class_id == CLASS_MAGE:
 		guard(i)
 		return "end"
 	# The base direction is GAME.OVR 0x14E38's (called at 0xB47D): from the mover's own square
@@ -3256,6 +3280,80 @@ func stone(j: int) -> void:
 	_went_down(j)
 
 
+## Curse's beholder (power 87, held as 0x100 + 87: content game.json effects_own; Combat Chat 92: Talonius' Curse
+## cbtacts.pas AttackEyeRays, read only; DOSBox, Player 113's h5, Dexam's turns): its target dropped, a new pick with the
+## can-be-targeted test (forced new, not relaxed); then up to four eyes, each by the distance to the target (in squares,
+## CalcDistance): 2 or less a disintegrate ray (save 3, "IS DISINTERGRATED", the original's spelling, GONE), 3 stone to
+## flesh (save 1, STONED), 4 a death ray (save 0, killed), 5 "WOUNDS YOU" (2d8 + 1, no save), each kind once a turn and
+## the target picked again after each (kept while it can be targeted); further off (or with those kinds spent) the
+## spells 84, 55 (Slow), 21 (Sleep), one an eye, at the target. No target, no ray. Original's bug C10: the pick tests
+## the line to the target and never reads the result, so a ray goes through walls; with ORIGINAL'S BUGS off a blocked
+## line ends the rays (Jeremy's rule: the bug hurts the player).
+func _eye_rays(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	var used := 0
+	var eyes := 4
+	c.target = -1
+	find_target(i, false)
+	while true:
+		var j: int = c.get("target", -1)
+		eyes -= 1
+		if j >= 0 and not combatants[j].down and not (not OriginalBugs.on() and clear_line(c, combatants[j]).y != 1):
+			var t: Dictionary = combatants[j]
+			var tm: PartyMember = t.who
+			var dist := range_of(c, t)
+			if dist <= 2 and used & 1 == 0:
+				used |= 1
+				message.emit("%s FIRES A DISINTEGRATE RAY" % m.name)
+				if not _save(tm, 3, 0):
+					_ray_kill(j, SpecialAffects.GONE, "IS DISINTERGRATED")
+				find_target(i, false)
+			elif dist <= 3 and used & 2 == 0:
+				used |= 2
+				message.emit("%s FIRES A STONE TO FLESH RAY" % m.name)
+				if not _save(tm, 1, 0):
+					_ray_kill(j, SpecialAffects.STONED, "IS STONED")
+				find_target(i, false)
+			elif dist <= 4 and used & 4 == 0:
+				used |= 4
+				message.emit("%s FIRES A DEATH RAY" % m.name)
+				if not _save(tm, 0, 0):
+					_ray_kill(j, PartyMember.STATUS_DEAD, "IS KILLED")
+				find_target(i, false)
+			elif dist <= 5 and used & 8 == 0:
+				used |= 8
+				message.emit("%s WOUNDS YOU" % m.name)
+				_hurt(j, roll(2, 8, "%s's ray" % m.name) + 1, 0, true)
+				find_target(i, false)
+			else:
+				for bit_id in [[0x10, 84], [0x20, 55], [0x40, 21]]:
+					if used & bit_id[0] == 0:
+						used |= bit_id[0]
+						if magic != null:
+							var plan := magic._ai_plan(i, bit_id[1], true)
+							if not plan.is_empty():
+								magic.cast(i, bit_id[1], plan.cell, plan.picked)
+						break
+		elif j >= 0 and not combatants[j].down:
+			c.target = -1     # C10 fixed: the line is blocked
+		if eyes <= 0 or c.get("target", -1) < 0 or c.down:
+			return
+
+
+## A ray's kill (FxEngine.KillCreature): the status, the words, out of the fight.
+func _ray_kill(j: int, status: int, words: String) -> void:
+	var t: Dictionary = combatants[j]
+	var tm: PartyMember = t.who
+	if t.down:
+		return
+	message.emit("%s %s" % [tm.name, words])
+	tm.status = status
+	tm.hp = 0
+	t.down = true
+	_went_down(j)
+
+
 ## At the start of a computer-run turn: a mantis's grip (a stirge's drinking is _stirge_drink, before the pattern;
 ## the gazes, spit and breath are _act_powers, before each step or blow).
 func _turn_start_powers(i: int) -> void:
@@ -3364,6 +3462,52 @@ func _act_powers(i: int) -> void:
 	if j < 0 or j >= combatants.size() or combatants[j].down:
 		return
 	var t: Dictionary = combatants[j]
+	if m.has_affect(0x100 + 87):
+		_eye_rays(i)
+		return
+	if m.has_affect(0x100 + 0x53):
+		# Curse's petrifying gaze is aimed (content game.json effects_own 83; Combat Chat 92: Talonius' Curse magic.pas
+		# EffAimedPetrifyingGaze, read only; DOSBox, Player 113's h5, the hooded medusa's first turn, draws 180-205: its
+		# target dropped, a new pick with the can-be-targeted test (forced new, not relaxed: 16 + 10 picks, the party
+		# invisible) found nobody, so no gaze, and it struck one of the two beside it (the d2 at draw 206); ours gazed
+		# at invisible DURGIN, its turn's unchecked pick, and stoned him). Aimed as spell 65 (its range).
+		c.target = -1
+		var rng := magic.spell_range(i, 65) if magic != null else -1
+		if not find_target(i, false, rng):
+			c.target = -1
+			return
+		j = c.target
+		t = combatants[j]
+		message.emit("%s GAZES..." % m.name)
+		var victim := j
+		if m.has_affect(0x7F) and SpecialAffects.readied_with(t.who, SpecialAffects.WORD_MIRROR) != null:
+			message.emit("%s REFLECTS IT!" % t.who.name)
+			victim = i
+		if not _save(combatants[victim].who, 1, 0):
+			stone(victim)
+		if c.down:
+			return
+	if m.has_affect(0x100 + 131):
+		# Curse's hell hound (effect 131; Combat Chat 92: Talonius' Curse magic.pas EffBreatheFireAdjacent, read only;
+		# not yet seen in DOSBox): a target pick as for spell 65, then d100: over 50 nothing; else a target beside it
+		# (distance below 2) takes "BREATHES FIRE", 7 damage, half on a save vs breath, and the hound's turn ends.
+		c.target = -1
+		var reach := magic.spell_range(i, 65) if magic != null else -1
+		var found := find_target(i, false, reach)
+		if roll(1, 100, "%s breathes?" % m.name) <= 50 and found and range_of(c, combatants[c.target]) < 2:
+			j = c.target
+			c.moves = 0
+			c.attacks = 0
+			message.emit("%s BREATHES FIRE" % m.name)
+			var fire := 7
+			if _save(combatants[j].who, 3, 0):
+				fire /= 2
+			_hurt(j, fire, 0, true)
+			return
+		if not found:
+			return
+		j = c.target
+		t = combatants[j]
 	if m.has_affect(0x53):
 		# Stoning gaze (0x10908): a readied Mirror turns it back on the gazer.
 		message.emit("%s GAZES..." % m.name)

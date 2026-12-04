@@ -930,8 +930,12 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		_field.make_wild(_wild_terrain(), int(wild[3]), func(n: int) -> int:
 			return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n))
 		_art = CombatArt.load_set(_game_path, true)
-	_field.scatter(func(n: int) -> int:
-		return TpDice.random(n, "clutter") + 1 if TpDice.on else clutter_rng.randi_range(1, n), area_block == 10)
+	# Curse has no clutter roll (content game.json "clutter": false; Combat Chat 92: Talonius' Curse combatst.pas
+	# BuildDungeonArena and BuildWildernessArena, read only, call no SprinkleRareFeatures; DOSBox, Player 113's h5 at
+	# Dexam: 51 draws to TOMAS's first menu, the 15 colours, 18 initiative and 18 places; ours drew 724 for clutter).
+	if GameData.game().get("clutter", true):
+		_field.scatter(func(n: int) -> int:
+			return TpDice.random(n, "clutter") + 1 if TpDice.on else clutter_rng.randi_range(1, n), area_block == 10)
 	# The members who are down get places too (Placement.place_team's `down`), in party order.
 	_place_order = everyone if duel_party.is_empty() else []
 	_place()
@@ -2054,8 +2058,14 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 				# goes off on the figures picked, and with none picked the original asks (0x27EF2) "ABORT SPELL?".
 				# The aim's answer, none, is the caster's target now (0x1465B; Combat Chat 34, hpo1: BAKSHI's
 				# QUICK turn after two EXITs picked a new target with d4).
+				# Curse's EXIT ends the picking: the spell goes off on the figures picked so far (Talonius' Curse
+				# cbtacts.pas, the pick loop's count set to 0; Combat Chat 92, h5's draw 480: ALWYN's HOLD PERSON at
+				# the medusa alone, ours had restarted the aim and took the beholder as well).
 				_combatants[_combat.active].target = -1
 				_picks_left -= 1
+				if GameData.game().get("aim_exit_casts", false) and not _spell_picks.is_empty():
+					_finish_cast()
+					return
 				if _picks_left > 0:
 					_restart_pick_aim()
 					return

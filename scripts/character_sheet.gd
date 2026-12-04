@@ -479,11 +479,50 @@ func _draw_items(m: PartyMember, cursor_lit: bool, last_row := 99) -> void:
 		_scr.list_chosen(_cursor, KEY_HOME, KEY_END)      # mouse step 2: a click picks the line
 
 
+## A spell list the way Curse builds it (content game.json "spell_list_counts"; Combat Chat 92: Talonius' Curse
+## magic.pas AddSpellToList and GenerateSpellList, read only; DOSBox, Player 113's h5: NESSA's "MAGIC MISSILE (6)",
+## "STINKING CLOUD (8)", the light on the last row, HOLD MONSTERS): each spell once, by level, in the order first met
+## within its level, a repeat counted as " (n)"; a level heading where the level changes. Rows [text, id].
+static func counted_rows(table: SpellTable, ids: Array) -> Array:
+	var order := []
+	var counts := {}
+	for id in ids:
+		if id <= 0:
+			continue
+		if counts.has(id):
+			counts[id] += 1
+			continue
+		var lv := table.level(id) if table != null else 1
+		var at := order.size()
+		for i in order.size():
+			if (table.level(order[i]) if table != null else 1) > lv:
+				at = i
+				break
+		order.insert(at, id)
+		counts[id] = 1
+	var rows := []
+	var last := -1
+	for id in order:
+		var lv := table.level(id) if table != null else 1
+		if lv != last:
+			rows.append([LEVEL_WORDS[clampi(lv - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+			last = lv
+		var name: String = table.name_of(id) if table != null else str(id)
+		rows.append([name + (" (%d)" % counts[id] if counts[id] > 1 else ""), id])
+	return rows
+
+
 func _spell_rows(m: PartyMember) -> Array:
 	var rows := []
 	var last := -1
 	# The record keeps them last first (party_member.gd reads 0x2B down); the page lists
 	# them in the record's own order.
+	if GameData.game().get("spell_list_counts", false):
+		var ids := []
+		for k in range(m.memorized.size() - 1, -1, -1):
+			if m.memorized[k] < PartyMember.LEARNING:
+				ids.append(m.memorized[k])
+		return counted_rows(spells, ids)
 	for k in range(m.memorized.size() - 1, -1, -1):
 		var id := m.memorized[k]
 		if id >= PartyMember.LEARNING:

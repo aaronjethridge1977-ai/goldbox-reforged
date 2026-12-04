@@ -165,6 +165,7 @@ static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 	var m := from_bytes(d, item_data)
 	if m != null and not raw.is_empty():
 		m.set_meta(GAME_RECORD_META, raw)    # saved back under the engine's fields (OriginalSave, main chat 182)
+		m.memorized_from_game(raw)
 	if m != null:
 		m.raise_highest()     # a character joining the party: the recount (0x1F55A)
 		# Chat 31 (Player 5): who controls a character (the scripts' 0x6BB8: 128 + morale / 2 for an NPC, 0 a
@@ -221,6 +222,7 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 	var m := from_bytes(block, item_data)
 	if m and not game_raw.is_empty():
 		m.set_meta(GAME_RECORD_META, game_raw)
+		m.memorized_from_game(game_raw)
 	if m:
 		# As GAME.OVR loads a monster record (0x1EF8B, side chat 2): 0xC0 from the race (1,
 		# 3, 5: 1; 2, 4, 6, 7: 2), then five icon colours, each (d6 + 8) * 16 + the same d6,
@@ -666,20 +668,22 @@ func learn_study_hours(table: SpellTable) -> int:
 ## 0x17's end). `memorized` runs from 0x2B down, so the list then reads highest id first (Combat Chat 19,
 ## c18c7: CEDRIC's two new Cure Light Wounds listed above his Bless; ours had appended them below it).
 func sort_memorized() -> void:
+	# Curse's record holds 84 (Combat Chat 92: RecordMap's packed field); Pool's 21.
+	var cap := 21 if RecordMap.packed_field().is_empty() else int(RecordMap.packed_field()[1])
 	var b: Array[int] = []
-	b.resize(21)
+	b.resize(cap)
 	b.fill(0)
 	for k in memorized.size():
-		if k < 21:
-			b[20 - k] = memorized[k]
-	for i in 20:
-		for j in range(i, 21):
+		if k < cap:
+			b[cap - 1 - k] = memorized[k]
+	for i in cap - 1:
+		for j in range(i, cap):
 			if b[i] % LEARNING > b[j] % LEARNING:
 				var t := b[i]
 				b[i] = b[j]
 				b[j] = t
 	var out: Array[int] = []
-	for k in range(20, -1, -1):
+	for k in range(cap - 1, -1, -1):
 		if b[k] != 0:
 			out.append(b[k])
 	memorized = out
@@ -707,6 +711,27 @@ func set_record_byte(r: int, v: int) -> void:
 		spell_book[r - 0x33] = v
 	elif r < raw.size():
 		raw[r] = v
+
+
+## Another game's memorized spells as its record holds them (Combat Chat 92: Curse's 84 slots; the engine's record
+## keeps Pool's 21, so NESSA's 26 at Dexam's door came in as 21). `memorized` runs from the record's top down, as Pool's.
+func memorized_from_game(game_raw: PackedByteArray) -> void:
+	if RecordMap.packed_field().is_empty():
+		return
+	var b := RecordMap.packed_bytes(game_raw)
+	var out: Array[int] = []
+	for i in range(b.size() - 1, -1, -1):
+		out.append((b[i] & 0x7F) + LEARNING if b[i] & 0x80 else b[i])
+	memorized = out
+
+
+## The memorized spells as the game's record bytes, in the record's order (0x80 on one still being memorized).
+func memorized_game_bytes() -> Array:
+	var out := []
+	for k in range(memorized.size() - 1, -1, -1):
+		var s: int = memorized[k]
+		out.append((s - LEARNING) | 0x80 if s >= LEARNING else s)
+	return out
 
 
 ## Removes one memorized copy of `id` (after casting it, or losing it).
