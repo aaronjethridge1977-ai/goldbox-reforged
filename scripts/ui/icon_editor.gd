@@ -31,6 +31,12 @@ var _stage := "main"
 var _field := 0                       # record offset being changed
 var _nibble := 0                      # 0 low (COLOR-1), 4 high (COLOR-2)
 var _back := "main"                   # the list NEXT PREV KEEP EXIT returns to
+## Curse's SAVE <NAME>? (main chat 188, DOSBox lab data/c188/cr/a11.png): after IS THIS ICON OK? YES the page stays
+## with its grey cleared to black, the OLD and NEW icons and their words kept, and the creator's question on row 24.
+## Keys pass through to the creator while it shows (backdrop()).
+var _question := ""
+var _menu_at := 0
+var backdrop_on := false
 const PARTS := ["WEAPON", "BODY", "HAIR", "SHIELD", "ARM", "LEG"]
 const PART_FIELDS := [0xC6, 0xC1, 0xC4, 0xC5, 0xC2, 0xC3]   # record byte of each part, in menu order
 
@@ -51,8 +57,23 @@ func open(game_path: String, m: PartyMember) -> void:
 		ShopScreen._fill(_screen, 0)
 		add_child(_screen)
 	_stage = "main"
+	backdrop_on = false
 	visible = true
 	_draw()
+
+
+## Shows the last page again, black, with a YES NO question on row 24 (NO lit); keys go to the screen below.
+func backdrop(question: String) -> void:
+	_question = question
+	_stage = "ask"
+	backdrop_on = true
+	visible = true
+	_draw()
+
+
+func end_backdrop() -> void:
+	backdrop_on = false
+	visible = false
 
 
 func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
@@ -69,7 +90,7 @@ func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 
 func _draw() -> void:
 	var g := _screen
-	g.img.fill(GameScreen.EGA[8])
+	g.img.fill(GameScreen.EGA[0 if _stage == "ask" else 8])
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 23, 22)
@@ -108,6 +129,9 @@ func _draw() -> void:
 		"ok":
 			g.text(0, 24, "IS THIS ICON OK?", 13)
 			g.menu_line(24, ["YES", "NO"], 17)
+		"ask":
+			g.text(0, 24, _question, 13)
+			g.menu_line(24, ["YES", "NO"], _question.length() + 1, 1)
 	g.update()
 
 
@@ -133,7 +157,7 @@ func _step(d: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not event is InputEventKey or not event.is_pressed():
+	if not visible or backdrop_on or not event is InputEventKey or not event.is_pressed():
 		return
 	get_viewport().set_input_as_handled()
 	var k := (event as InputEventKey).keycode
