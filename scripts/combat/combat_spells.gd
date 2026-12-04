@@ -77,6 +77,10 @@ const EFFECT_DISAPPEAR := 0x47
 const RING_FIRE := 0x3D
 const NECKLACE := 64
 
+## The words of a Curse spell whose effect is Curse's own (its handler's ResolveSpell message; Talonius' Curse magic.pas,
+## read only; Combat Chat 94). 88 Minor Globe of Invulnerability.
+const OWN_WORDS := {88: "IS PROTECTED"}
+
 const MAGIC_MISSILE := 15
 const LIGHTNING := 51
 const FIREBALL := 47
@@ -107,6 +111,29 @@ static func held(m: PartyMember) -> bool:
 		if m.has_affect(e):
 			return true
 	return false
+
+
+## Curse's Sticks to Snakes on figure j (Talonius' Curse effhndlr.pas EffSticksToSnakes and charhlp.pas EndActions,
+## read only; Combat Chat 94): run as the spell lands and at each of the figure's turns (condition 7, CreatureAction):
+## the effect's strength drops by the figure's attacks this round (both kinds), and goes when it would reach 0;
+## "<NAME> IS FIGHTING WITH SNAKES"; its initiative, casting, guard and movement end.
+func snakes(j: int) -> void:
+	var f: Dictionary = c.combatants[j]
+	var tm: PartyMember = f.who
+	for a in tm.affects:
+		if int(a.effect) == SpecialAffects.CURSE_SNAKES:
+			var n := int(f.get("attacks", 0))
+			if int(a.value) > n:
+				a.value = int(a.value) - n
+			else:
+				tm.affects.erase(a)
+				SpellCaster.ended(tm, a, PackedStringArray())
+			break
+	c.message.emit("%s IS FIGHTING WITH SNAKES" % tm.name)
+	f.init = 0
+	f.pending = {}
+	f.guarding = false
+	f.moves = 0
 
 
 func _affect(m: PartyMember, effect: int) -> Dictionary:
@@ -1121,6 +1148,35 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			var dmg := c.roll(3, 10, "ice storm")
 			for j in targets:
 				_damage(i, id, j, dmg, 3)
+		68:         # Curse's Poison (Talonius' Curse magic.pas SpellPoison, effhndlr.pas EffPoisonAttack and PoisonTarget,
+			# read only; Combat Chat 94; a priest of Bane's and a high priest's in Myth Drannor): the table's save
+			# (save result 1, kind 0) is rolled and nothing follows from it (no effect, no damage); then the add's
+			# blocks (condition 9 for effect 64: magic resistance's d100, immune to magic) and the poison's own save
+			# (kind 0, no bonus): failed, "IS POISONED" (effect 55, power 255) and "IS KILLED".
+			if not targets.is_empty() and not c.combatants[targets[0]].down:
+				var j: int = targets[0]
+				var tm: PartyMember = c.combatants[j].who
+				save(tm, 0, 0, m)
+				if not resists(tm, 64) and not save(tm, 0, 0, m):
+					c.message.emit("%s IS POISONED" % tm.name)
+					SpellCaster.add_affect(tm, SpecialAffects.POISONED, 0, 0, 0xFF)
+					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS KILLED")
+		70:         # Curse's Sticks to Snakes (Talonius' Curse magic.pas SpellSticksToSnakes, effhndlr.pas EffSticksToSnakes,
+			# read only; Combat Chat 94; a priest of Bane's and a high priest's): a first target whose highest level
+			# (record 0xE5, ours 0x73) is under 6 gets effect 3 (no save; the add's blocks may refuse it: "IS
+			# UNAFFECTED"), strength the caster's level, and fights the snakes at once (snakes(): its turn this round
+			# is gone); 6 or more: "<NAME> SMASHES THEM FLAT".
+			if not targets.is_empty():
+				var j: int = targets[0]
+				var tm: PartyMember = c.combatants[j].who
+				if (tm.raw[0x73] if tm.raw.size() > 0x73 else 0) < 6:
+					if resists(tm, SpecialAffects.CURSE_SNAKES):
+						c.message.emit("%s IS UNAFFECTED" % tm.name)
+					else:
+						SpellCaster.add_affect(tm, SpecialAffects.CURSE_SNAKES, id, dur, lvl)
+						snakes(j)
+				else:
+					c.message.emit("%s SMASHES THEM FLAT" % tm.name)
 		76:         # Curse's Slay Living (Talonius' Curse magic.pas SpellSlayLiving, read only; Combat Chat 92, h5's draw
 			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
 			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
@@ -1306,7 +1362,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 ## `saved`: saves already rolled (figure -> saved), else each target rolls its save here.
 func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictionary = {}) -> void:
 	var m: PartyMember = c.combatants[i].who
-	var effect := table.effect(id)
+	var effect := SpecialAffects.own_id(table.effect(id))    # Curse's own ids (game.json effects_own; Combat Chat 94)
+	var words: String = OWN_WORDS.get(id, "") if effect >= SpecialAffects.OWN else SpellCaster.WORDS.get(id, "")
 	for j in targets:
 		var t: PartyMember = c.combatants[j].who
 		# The effect routine (GAME.OVR 0x278DB) rolls the save for any save kind but 0 (0x2797F); the add (0x2C540) lets
@@ -1330,8 +1387,8 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 			SpellCaster.add_affect(t, effect, id, dur, lvl)
 			if effect == SpellCaster.SPIRITUAL_HAMMER:
 				SpellCaster._hammer_on(t)      # its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81)
-		if SpellCaster.WORDS.has(id):
-			c.message.emit("%s %s" % [t.name, SpellCaster.WORDS[id]])
+		if words != "":
+			c.message.emit("%s %s" % [t.name, words])
 
 
 ## The touch roll of an effect spell (0x2BBA1 from 0x279EF: drawn whatever the target's state; the
@@ -1380,6 +1437,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 		return                  # Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
 	if image_takes_it(t, id):
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
+	if t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE) and table.level(id) > 0 and table.level(id) < 4:
+		return                  # Curse's 63, last in condition 6 (EffMinorGlobe: NullifyAttack, as 129's: no line)
 	if dmg <= 0:
 		c.message.emit("%s IS UNAFFECTED" % t.name)
 		return

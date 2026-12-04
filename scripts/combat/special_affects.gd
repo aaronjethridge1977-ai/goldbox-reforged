@@ -148,7 +148,12 @@ static func add(m: PartyMember, types: Array) -> void:
 ## A game's effect id whose handler differs from Pool's (game.json effects_own) is held as OWN + id (Combat Chat 91);
 ## the save writes it back as the id (original_save.gd: effect & 255). Curse's that the engine runs:
 const OWN := 0x100
-const CURSE_ENGULF := OWN + 57          # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
+const CURSE_SNAKES := OWN + 3          # (EffSticksToSnakes, condition 7: the turn's start) Sticks to Snakes: its
+										# strength (the caster's level) less the figure's attacks, gone at 0; "IS
+										# FIGHTING WITH SNAKES" and the turn ends (combat_spells.gd snakes)
+const CURSE_MINOR_GLOBE := OWN + 63     # (EffMinorGlobe, conditions 6 and 9) a spell of levels 1-3: no damage (no
+										# line), no effect added ("IS UNAFFECTED") (combat_spells.gd 88)
+const CURSE_ENGULF := OWN + 57        # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
 const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
 const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
 										# where the spell allows a save, else half
@@ -242,7 +247,16 @@ static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: 
 		return true
 	if type == POISONED and (m.has_affect(0x6F) or m.has_affect(0x7D)):
 		return true
+	if spell_level > 0 and spell_level < 4 and m.has_affect(CURSE_MINOR_GLOBE):
+		return true
 	return m.has_affect(CURSE_IMMUNE_MAGIC)
+
+
+## A game's own meaning of an effect id (game.json effects_own: Curse's): OWN + id, else the id (Combat Chat 94: a
+## Curse spell's effect from the spell table, as the records' in add_records).
+static func own_id(effect: int) -> int:
+	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
+	return OWN + effect if effect > 0 and float(effect) in own else effect
 
 
 ## Magic resistance (Combat Chat 4; GAME.OVR 0x11570, types 0x69 at 50 and 0x6A at 15, first in
