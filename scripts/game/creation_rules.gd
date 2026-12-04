@@ -69,9 +69,11 @@ static func shared(game_path: String) -> CreationRules:
 
 func _load(game_path: String) -> void:
 	var table := {}
+	# Curse's creation (CurseCreation) has no portraits, its own icon colours and Curse's hit dice (ClassTables).
+	var optional: Array = ["icon_colours", "hp_mask", "hp_count", "hp_size", "heads"] if CurseCreation.active() else []
 	for key in TABLES:
 		table[key] = GameData.ds_offset("creation", key)
-		if table[key] < 0:
+		if table[key] < 0 and not key in optional:
 			return   # a table this game's description lacks: no creation rules yet
 	DS_RACE_NAMES = table.race_names
 	DS_CLASS_NAMES = table.class_names
@@ -90,7 +92,7 @@ func _load(game_path: String) -> void:
 	DS_HEADS = table.heads
 	if not load_ds(game_path):
 		return
-	ok = _byte(DS_CLASS_LISTS + 12) == 3   # dwarves: three classes
+	ok = _byte(DS_CLASS_LISTS + _list_size()) == 3   # dwarves: three classes
 
 
 ## START.EXE's data segment alone (found by the race names at the game's "anchor"), for a table read without the
@@ -140,9 +142,15 @@ func class_name_of(c: int) -> String:
 
 func classes_for(race: int) -> Array[int]:
 	var out: Array[int] = []
-	for i in _byte(DS_CLASS_LISTS + race * 12):
-		out.append(_byte(DS_CLASS_LISTS + race * 12 + 1 + i))
+	var at := DS_CLASS_LISTS + race * _list_size()
+	for i in _byte(at):
+		out.append(_byte(at + 1 + i))
 	return out
+
+
+## A race's class list's bytes (Pool 12; Curse 14: game.json chargen class_list_size).
+static func _list_size() -> int:
+	return int(CurseCreation.cfg().get("class_list_size", 12))
 
 
 func alignments_for(c: int) -> Array[int]:
@@ -153,11 +161,11 @@ func alignments_for(c: int) -> Array[int]:
 
 
 func head_id(index: int) -> int:
-	return _byte(DS_HEADS + posmod(index, HEADS))
+	return _byte(DS_HEADS + posmod(index, HEADS)) if DS_HEADS >= 0 else 0
 
 
 func body_id(index: int) -> int:
-	return _byte(DS_HEADS + HEADS + posmod(index, BODIES))
+	return _byte(DS_HEADS + HEADS + posmod(index, BODIES)) if DS_HEADS >= 0 else 0
 
 
 ## The classes (0..7) a class id is made of.
@@ -190,8 +198,9 @@ static func _between(rng: RandomNumberGenerator, lo: int, hi: int) -> int:
 func start_record(race: int, sex: int, c: int, alignment: int, rng: RandomNumberGenerator) -> PackedByteArray:
 	var d := PackedByteArray()
 	d.resize(285)
+	var colours: Array = CurseCreation.cfg().get("icon_colours", [])
 	for i in range(1, 7):
-		var k := _byte(DS_ICON_COLOURS + i)
+		var k := int(colours[i - 1]) if DS_ICON_COLOURS < 0 and i <= colours.size() else _byte(DS_ICON_COLOURS + i)
 		d[0xC0 + i] = ((k + 8) << 4) + k
 	d[0xA9] = 50
 	d[0x2D] = 40
@@ -224,10 +233,22 @@ func start_record(race: int, sex: int, c: int, alignment: int, rng: RandomNumber
 
 ## Rolls abilities, spells, gold and hit points into the record (again on each reroll).
 func roll(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
+	roll_abilities(d, rng)
+	_roll_rest(d, rng)
+
+
+## The six abilities (and exceptional Strength) into the record: each the best of six 3d6 (+ the game's ability_bonus:
+## Curse 1), the race's adjustment (see bug 20), age, the limits and the class's minimums; exceptional Strength at 18
+## for a fighter (Curse: a fighter, paladin or ranger, game.json chargen exceptional_classes).
+func roll_abilities(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 	var race := d[0x2E]
 	var sex := d[0x9E] & 1
 	var c := d[0x2F]
 	var age := d.decode_u16(0x30)
+	var plus := int(CurseCreation.cfg().get("ability_bonus", 0))
+	var strong := false
+	for k in CurseCreation.cfg().get("exceptional_classes", [2]):
+		strong = strong or d[0x96 + int(k)] > 0
 	d[0x16] = 0
 	for i in 6:
 		var best := 0
@@ -236,7 +257,7 @@ func roll(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 		# human) for the race, so no race is ever adjusted; fixed with ORIGINAL'S BUGS off.
 		var adjust: int = RACE_ADJUST[race][i] if RACE_ADJUST.has(race) and not OriginalBugs.on() else 0
 		for k in 6:
-			var r: int = dice(rng, 3, 6) + adjust
+			var r: int = dice(rng, 3, 6) + plus + adjust
 			best = maxi(best, r)
 		for m in 4:
 			var mark := _word(DS_AGE_MARKS + race * 10 + m * 2)
@@ -259,8 +280,13 @@ func roll(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 		if i == 2 and best < 13 and c >= 8 and c <= 12:
 			best = 13
 		d[0x10 + i] = best
-		if i == 0 and best == 18 and d[0x98] > 0:
+		if i == 0 and best == 18 and strong:
 			d[0x16] = mini(_between(rng, 1, 100), _byte(DS_LIMITS + race * 16 + 4 + sex))
+
+
+## Pool's spells, gold and hit points after the abilities.
+func _roll_rest(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
+	var c := d[0x2F]
 	# Spells, gold and hit points.
 	for k in range(0x33, 0x6B):
 		d[k] = 0

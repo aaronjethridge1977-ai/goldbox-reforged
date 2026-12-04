@@ -7,6 +7,10 @@ extends Control
 ##     (No rolls again);
 ##   "CHARACTER NAME:" (up to 15 letters), then the portrait: HEAD BODY KEEP.
 ##   then the combat icon (IconEditor).
+## Curse's (CurseCreation; main chat 187, DOSBox lab data/c187/cr): each list titled on row 2 (PICK RACE ...), its entries
+##   from row 3 with the lit one in inverse, SELECT EXIT below (SELECT lit); the roll trained as far as it reaches,
+##   "REROLL STATS? YES NO" (NO lit; Y rolls again); the name; no portrait; the combat icon; "SAVE <NAME>? YES NO" (NO
+##   lit): YES writes <NAME>.GUY (the hall's created), NO discards it.
 
 signal created(member: PartyMember)
 signal cancelled
@@ -86,6 +90,10 @@ func _choose(value: int) -> void:
 			_class = value
 			_show_list("align")
 		"align":
+			if CurseCreation.active():
+				_record = CurseCreation.start_record(_rules, _race, _sex, _class, value, _rng)
+				_reroll()
+				return
 			_record = _rules.start_record(_race, _sex, _class, value, _rng)
 			if matched_portraits():
 				_match_portrait()
@@ -149,6 +157,11 @@ func _match_portrait() -> void:
 
 
 func _reroll() -> void:
+	if CurseCreation.active():
+		_member = CurseCreation.roll(_rules, _record, tables, spells, types, _rng, game_path)
+		_stage = "keep"
+		_draw()
+		return
 	_rules.roll(_record, _rng)
 	_member = _rules.member(_record, tables, spells, types)
 	_stage = "keep"
@@ -163,6 +176,17 @@ func _back() -> void:
 
 
 func _finish() -> void:
+	if CurseCreation.active():
+		CurseCreation.finish(_member, _name)
+		if _icons == null:
+			_icons = IconEditor.new()
+			add_child(_icons)
+		_icons.open(game_path, _member)
+		await _icons.finished
+		_member.recalculate(types)
+		_stage = "save"
+		_draw()
+		return
 	var d := _member.to_record()
 	d[0] = _name.length()
 	for i in 15:
@@ -198,6 +222,18 @@ func _frame(g: GameScreen) -> void:
 func _draw() -> void:
 	var g := _screen
 	g.clear()
+	if _stage in ["race", "sex", "class", "align"] and CurseCreation.active():
+		_frame(g)
+		g.text(1, 2, String(CurseCreation.cfg().get("titles", {}).get(_stage, "")), MAGENTA)
+		for i in _items.size():
+			var s := String(_items[i][0])
+			if i == _sel and GameScreen.inverse_highlight():
+				g.text_inverse(3, 3 + i, s, GameScreen.WHITE)
+			else:
+				g.text(3, 3 + i, s, GameScreen.WHITE if i == _sel else GameScreen.GREEN)
+		g.menu_line(24, ["SELECT", "EXIT"], 0, 0)
+		g.update()
+		return
 	if _stage in ["race", "sex", "class", "align"]:
 		_frame(g)
 		for i in _items.size():
@@ -205,8 +241,16 @@ func _draw() -> void:
 		g.text(1, 24, "EXIT", GameScreen.WHITE)
 		g.update()
 		return
-	draw_sheet(g, _member, _portrait())
+	draw_sheet(g, _member, _portrait() if CurseCreation.portraits() else null)
 	match _stage:
+		"keep" when CurseCreation.active():
+			var q := String(CurseCreation.cfg().get("reroll", "REROLL STATS?"))
+			g.text(0, 24, q, MAGENTA)
+			g.menu_line(24, ["YES", "NO"], q.length() + 1, 1)
+		"save":
+			var q := String(CurseCreation.cfg().get("save_prompt", "SAVE %s?")) % _member.name
+			g.text(0, 24, q, MAGENTA)
+			g.menu_line(24, ["YES", "NO"], q.length() + 1, 1)
 		"keep":
 			g.text(0, 24, "KEEP THIS CHARACTER?", MAGENTA)
 			g.menu_line(24, ["YES", "NO"], 21)
@@ -264,18 +308,22 @@ static func portrait_for(game_path: String, head: int, body: int) -> Image:
 ## The original's character page (as creation shows it): the frame with the portrait's
 ## own frame at the top right (columns 27-39, rows 0-12), labels white, values green.
 static func draw_sheet(g: GameScreen, m: PartyMember, portrait: Image, highlight: int = -1) -> void:
+	var framed := CurseCreation.portraits()     # Curse's page has no portrait frame (DOSBox, lab data/c187/cr a07)
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 23, 22)
-	for c in range(27, 40):
-		g.tile(c, 12, 22)
+	if framed:
+		for c in range(27, 40):
+			g.tile(c, 12, 22)
 	for r in range(1, 23):
 		g.tile(0, r, 21)
 		g.tile(39, r, 21)
-		if r < 12:
+		if r < 12 and framed:
 			g.tile(27, r, 21)
-	for p in [Vector2i(0, 0), Vector2i(27, 0), Vector2i(39, 0), Vector2i(27, 12), Vector2i(39, 12),
-			Vector2i(0, 23), Vector2i(39, 23)]:
+	var corners := [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]
+	if framed:
+		corners += [Vector2i(27, 0), Vector2i(27, 12), Vector2i(39, 12)]
+	for p in corners:
 		g.tile(p.x, p.y, 20)
 	if portrait != null:
 		g.img.blit_rect(portrait, Rect2i(0, 0, 88, 88), Vector2i(224, 8))
@@ -293,7 +341,17 @@ static func draw_sheet(g: GameScreen, m: PartyMember, portrait: Image, highlight
 			v += "(%02d)" % (m.strength_exceptional % 100)
 		g.text(1, 7 + i, names[i], G)
 		g.text(5, 7 + i, v, MAGENTA if highlight == i else G)
-	g.text(16, 7, "GOLD %d" % m.money[3], G)
+	var coins: Array = CurseCreation.cfg().get("money_names", [])
+	if coins.is_empty():
+		g.text(16, 7, "GOLD %d" % m.money[3], G)
+	else:
+		# Curse: each coin held, its name ending at column 19 (DOSBox a07: "PLATINUM 300" from column 12).
+		var row := 7
+		for i in range(coins.size() - 1, -1, -1):
+			if m.money[i] > 0:
+				var w := String(coins[i])
+				g.text(20 - w.length(), row, "%s %d" % [w, m.money[i]], G)
+				row += 1
 	var levels := PackedStringArray()
 	for c in m.class_indices():
 		levels.append(str(m.level_in(c)))
@@ -332,10 +390,26 @@ func _unhandled_input(event: InputEvent) -> void:
 				_sel = (_sel + _items.size() - 1) % _items.size()
 			elif k in [KEY_END, KEY_KP_1, KEY_DOWN]:
 				_sel = (_sel + 1) % _items.size()
-			elif k == KEY_ENTER or k == KEY_KP_ENTER:
+			elif k == KEY_ENTER or k == KEY_KP_ENTER or (k == KEY_S and CurseCreation.active()):
 				_choose(int(_items[_sel][1]))
 				return
 			elif k == KEY_ESCAPE or k == KEY_E:
+				_back()
+				return
+		"keep" when CurseCreation.active():
+			# YesNoMenu, NO lit: Y rolls again, N (or Enter on NO) keeps.
+			if k == KEY_Y:
+				_reroll()
+				return
+			elif k in [KEY_N, KEY_ENTER, KEY_KP_ENTER]:
+				_stage = "name"
+				_name = ""
+		"save":
+			if k == KEY_Y:
+				visible = false
+				created.emit(_member)
+				return
+			elif k in [KEY_N, KEY_ENTER, KEY_KP_ENTER]:
 				_back()
 				return
 		"keep":
@@ -348,6 +422,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		"name":
 			if (k == KEY_ENTER or k == KEY_KP_ENTER) and _name.strip_edges() != "":
 				_name = _name.strip_edges()
+				if not CurseCreation.portraits():
+					_finish()
+					return
 				_stage = "portrait"
 			elif k == KEY_BACKSPACE:
 				_name = _name.left(_name.length() - 1)
