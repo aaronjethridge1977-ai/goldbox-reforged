@@ -1316,6 +1316,43 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 111 (2026-12-03): Curse: Dexam, five losses under the Lead's 20:50 answer (options 2 and 3); stopped for review
+
+Lab `p111/` (from `p110/`). All from `p108r2_door_full` with `p108_02_dexam.plan`. The Lead's 20:50 answer: ALWYN walks
+out in round 1 and casts Slay Living in round 2 if the medusa lives; NESSA's Haste on GARRET and DURGIN in the strike
+round; reload at once on a bad opening (a striker down, the medusa alive after round 2), counted a loss; strikers 3+
+squares from where he arrives until they strike. Losses in `p111/reload.txt`.
+
+| try | seed | result |
+|---|---|---|
+| g1 | 61110101 | TOMAS's round-1 Slay Living killed the medusa; NESSA's Fireball 18 on the box (FAELAR's never came); ALWYN slowed at 26,10; DURGIN's one queued `quit` was spent and **his next menu came before the next key turn: the rules walked him to 25,11**; Dexam came to 25,12: DURGIN dead, ALWYN status 7 (round 5): **loss 1** |
+| g2 | 61110202 | medusa dead round 1 (TOMAS); both Fireballs (five dead, the rest at 2-6); Dexam out to 27,13, then 28,12 (the corner: from the pocket one strike cell, 27,12); **NESSA (slowed) and FAELAR (feared) had no menu rounds 3-6**; round 7 NESSA's Haste: 20,6 gave no TARGET from 24,9, the scan put it on GARRET at 21,6: **hasted nobody** (no fx39); GARRET's strike walk stopped on minotaur b; ALWYN status 7: **loss 2** |
+| g3 | 61110303 | medusa dead round 1 (TOMAS); NESSA kept unseen (FAELAR's Fireball alone) but **slowed anyway in round 2** (his Slow aimed at the visible members beside her); strike ordered at 27,13 in round 3: he walked to 27,11 first, GARRET's walk ended at 25,12; NESSA no menu; round 4 NESSA dead, FAELAR status 7 before any Haste (Dexam 75 to 58 by Missiles and the Hammer): **loss 3** |
+| g4 | 61110404 | TOMAS's Slay Living saved (14); **ALWYN's ordered walk to 25,10 took DURGIN's empty 26,12, beside the medusa**; his round-2 Slay Living killed her, then he died there (round 2): **loss 4** |
+| g5 | 61110505 | **GARRET dead before the first menu** (90 to 0 in the opening contact; ALWYN 64 to 39): bad opening, reloaded at once: **loss 5** |
+
+**What the tries show** (*seen*, a second look before any ruling): (1) TOMAS's round-1 Slay Living from 26,11 killed the
+medusa 3 of 4 (g1-g3; g4 saved): the round-1 opening is now mostly the dice of the contact (g5, and p110f4: a striker dead
+before any menu in 2 of 10 tries). (2) **Key turns come at one member's menu; between two key turns another member can
+have two menus** (initiative is rolled each round): a waiting member needs two or three queued lines (`quit` x3) or the
+rules take him (g1: DURGIN walked into the front and died). (3) Dexam's Slow and Fear, aimed at a visible member, take the
+unseen casters within their area too (g2, g3: NESSA slowed, FAELAR feared); a slowed NESSA had no menu for four rounds, so
+the strike-round Haste never came in time (g2, g3). (4) His walk out varies: 27,13, 25,12 (g1), 28,12, the corner with
+one strike cell from our side (g2), 27,11 (g3); strikers waiting 6-8 squares off at 20-22,6 either fell short (g3) or
+were blocked by the surviving minotaurs (g2). (5) In-fight Haste (*code*, Talonius' Curse magic.pas and cbtacts.pas,
+read only): range 6, a radius-2 area round the aimed cell, casting time 3, up to the caster's level of our members; a
+slowed target only loses the Slow.
+
+**Haste this run** (Jeremy, P7): g2 NESSA's at 21,6 (GARRET's cell; hasted nobody); g1, g3, g4, g5 none. Every try
+reloaded: no age kept. **Ages unchanged:** GARRET human 38 (middle-aged at 41); ALWYN human 41 and TOMAS human 41
+(middle-aged; old at 61); NESSA human 49 (middle-aged; old at 61); FAELAR elf 200 (mature; middle-aged at 551); DURGIN
+dwarf 80 (mature; middle-aged at 151).
+
+**Stopped** for the Lead's review (five losses under the 20:50 answer; board Requests: what a different approach would
+need). Start **`p2start/p108r2_door_full`** again. At Dexam since Player 107: 30 tries, one clean kill (p107g5: Haste at
+27,14 in round 1 on the three in contact, Holds on the box, GARRET through 27,14 onto him in round 3) and one kill with
+deaths (p109e5).
+
 ## Player 110 (2026-12-03): Curse: Dexam, five more losses under e5's way (the Lead's option 1, Jeremy's yes); stopped for review
 
 Lab `p110/` (from `p109/`). All from `p108r2_door_full` with `p108_02_dexam.plan`, round 1 as e5 (both clerics'
