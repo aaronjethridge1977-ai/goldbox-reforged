@@ -2316,6 +2316,11 @@ class Tactics:
                                                            "to hold a fallen troll" if do == "hold" else "ordered")
         if do == "attack" and "MOVE" in items:
             t = next((f for f in foes if cs[0] in cells(f)), None)
+            if t is None and what:
+                # Player 110 (p110f1: Dexam walked off the ordered cell during the strikers' DELAY and the rules sent
+                # them at the medusa): `attack BEHOLDER at x,y` follows the named foe nearest the cell
+                named = [f for f in foes if f.get("name", "").upper().startswith(what)]
+                t = min(named, key=lambda f: max(abs(f["x"] - cs[0][0]), abs(f["y"] - cs[0][1])), default=None)
             if t is not None:
                 self.moved.add(member)
                 near = {(c[0] + dx, c[1] + dy) for c in cells(t) for _k, dx, dy in DIRS}

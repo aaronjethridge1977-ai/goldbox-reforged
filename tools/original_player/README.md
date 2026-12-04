@@ -1316,6 +1316,38 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 110 (2026-12-03): Curse: Dexam, five more losses under e5's way (the Lead's option 1, Jeremy's yes); stopped for review
+
+Lab `p110/` (from `p109/`). All from `p108r2_door_full` with `p108_02_dexam.plan`, round 1 as e5 (both clerics'
+Slay Living at the medusa, strikers out unseen to 20-21,6, FAELAR and NESSA to 25,10 and 24,9), round 2 both Fireballs
+at 29,16. Losses in `p110/reload.txt`.
+
+| try | seed | result |
+|---|---|---|
+| f1 | 61100101 | ALWYN (in contact with three minotaurs) began his Slay Living, was hit before it went off: the spell gone, the medusa untouched; TOMAS's landed in round 2 for nothing; ALWYN's walk west (3 squares) left him beside the medusa; FAELAR, then ALWYN stoned; the strikers' DELAYed `attack 26,12` found Dexam gone (he walked) and the rules sent them at the medusa (tool, fixed); then 75 to 25 by GARRET and DURGIN, DURGIN and NESSA dead: **loss 1** |
+| f2 | 61100202 | ALWYN's Slay Living lost the same way; TOMAS had no round-1 turn and my round-2 orders replaced his unused cast (my error: keep an unused order); GARRET boxed in at 27,12 killed the medusa with two Missiles in round 3; Dexam walked onto him: **GARRET disintegrated** (Dexam 75 to 47): **loss 2** |
+| f3 | 61100303 | ALWYN wounded before his round-1 turn: **no CAST on his menu**; TOMAS's saved (4); NESSA had no round-2 turn (also f1; not explained); one Fireball, minotaurs at 8-21; ALWYN's round-2 Slay Living lost when hit; GARRET (DELAY) killed the medusa in round 4; strike: 75 to 24, **DURGIN disintegrated, FAELAR dead**: **loss 3** |
+| f4 | 61100404 | **DURGIN dead before the first menu** (the opening contact): **loss 4** |
+| f5 | 61100505 | ALWYN wounded before round 1 (55/64): he walked out to 26,10 instead; TOMAS's saved (13); round 2 both Fireballs (seven down) and the medusa died; Dexam came to 27,13 beside GARRET (boxed in, DELAYed for the medusa): **GARRET dead, TOMAS stoned**: **loss 5** |
+
+**What the tries show** (*seen*): (1) **ALWYN's round-1 Slay Living fails every time here** (f1, f2: begun, then
+lost when a minotaur hit him before it went off; f3, f5: hit before his turn, no CAST at all); e5's success was luck. A
+cleric hit before his turn has no CAST that round (f3 rounds 1 and 4: ALWYN's menu MOVE VIEW AIM USE TURN QUICK DONE).
+(2) TOMAS's alone saved twice (f3 4, f5 13 damage); with ALWYN out at 26,10 in round 1 and casting in round 2, the
+medusa died in round 2 (f5). (3) Dexam walks up to the front (27,13, 26,12, 25,10) by round 3-5, beside whoever is
+still in the opening: every member within 2 of him risks disintegration (f2, f5: GARRET where he walked up; f1, f3:
+DURGIN in his strike rounds). (4) Two unslowed strikers do 28-50 a round: two rounds beside him, so
+he gets two rounds of rays at them. (5) The opening itself can kill before any order (f4).
+
+**Tool change** (`tactics.py`): `attack <NAME> at x,y` (e.g. `attack BEHOLDER at 27,13`) strikes the named foe nearest
+the cell when the cell is empty (he walks during a DELAY). Pool p110pool1: 26 keys.
+
+**Haste this run:** none. Ages unchanged (Player 103's list): ALWYN 41 and TOMAS 41 human (middle-aged; old at 61),
+GARRET 38 human (middle-aged at 41), NESSA 49 human (middle-aged; old at 61), FAELAR 200 elf (mature; middle-aged at
+551), DURGIN 80 dwarf (mature; middle-aged at 151).
+
+**Stopped** for the Lead's review (five losses under e5's way). Start **`p2start/p108r2_door_full`** again.
+
 ## Player 109 (2026-12-03): Curse: Dexam under the Lead's option 1, five losses; e5 killed him but lost ALWYN and DURGIN; stopped for review
 
 Lab `p109/` (from `p108/`). The Lead's 19:03 answer (option 1): casters in the pocket, fighters away from his spells'
