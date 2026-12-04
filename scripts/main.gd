@@ -3368,6 +3368,7 @@ func _after_vm() -> void:
 			for m in _party:
 				m.recalculate(_types)
 			_sync_shell()
+			_shop_look()
 			_temple.open(_party, _vm.selected)   # opens on the selected member (combat lane, Combat Chat 7)
 			_dev_reseed([_temple._rng])
 			return
@@ -3592,6 +3593,19 @@ func _begin_adventure() -> void:
 
 
 ## Opens the shop for the script's TREASURE item list.
+## What a shop's or temple's screen shows as it opens (main chat 185). The original draws the portrait the script's
+## last PICTURE set (Talonius' Pool and Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE; read only): Curse's
+## temples run PICTURE, the temple flag and COMBAT in one go (ECL2 block 1, 0x91D4), so ours' view had not been drawn
+## since and the temple showed the old 3D view (DOSBox, Tilverton's Temple of Gond: the priest). Curse also prints the
+## place line there (PrintPositionAndTime: "W 00:41 SEARCH"; game.json "shop_place_line"); Pool prints none.
+func _shop_look() -> void:
+	if _event_image != null:
+		OverlayLook.last_view = _event_image
+	OverlayLook.shop_place = ""
+	if bool(GameData.game().get("shop_place_line", false)):
+		OverlayLook.shop_place = _place_line() + (" SEARCH" if _searching else "")
+
+
 func _open_shop() -> void:
 	var list_id: int = _vm.treasure[_vm.treasure.size() - 1] if not _vm.treasure.is_empty() else 255
 	var stock := _item_list(list_id)
@@ -3604,6 +3618,7 @@ func _open_shop() -> void:
 		if it.price == 0:
 			it.price = 1
 	_sync_shell()
+	_shop_look()
 	_shop.open(stock, _party, "SHOP", _vm.selected)
 	_dev_reseed([_shop._rng])
 
