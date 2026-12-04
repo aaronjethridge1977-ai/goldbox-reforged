@@ -1052,7 +1052,7 @@ Not yet checked in DOSBox unless it says so.
   C:\CURSE\SAVE isn't the GOG install's C:\SAVE. As the rebuild. Ours' importer: (1)-(5) as seen.
 - *The Hillsfar import* (MergeHillsfarRecord): with a matching .GUY or .CHA, the better abilities, XP and age, gold /
   5 as platinum when worth more, each class to level 1 then trained silently, HP from Hillsfar, items for the charges;
-  else a new character (300 platinum). Ours: later.
+  else a new character (300 platinum). Ours: built (main chat 190, below).
   **Main chat 189, the format and the rules** (Talonius' Curse saveload.pas LoadChar / MergeHillsfarRecord, chargen.pas
   AddCharacterMenu and TrainingMenu, read only; our words): **.HIL, 188 bytes**, listed by size, the name a C string at
   4 (no NPC byte, so never skipped as one); Strength 0x14 and its exceptional part 0x15, INT WIS DEX CON CHA 0x16-0x1A,
@@ -1073,6 +1073,16 @@ Not yet checked in DOSBox unless it says so.
   .GUY or .CHA) is listed ("HILDA"), ADD marks it "* HILDA" and she joins: MALE HUMAN AGE 20, FIGHTER LEVEL 3, EXP
   5000, PLATINUM 300 (the gold unused), AC 9, THAC0 17, HP 14, DAMAGE 1D2+1; her record in `hil/F` (CHRDATF5.SAV, the
   camp's save F after BEGIN): the reference for ours' build and its check.
+  **Main chat 190, built** (`scripts/game/hillsfar_import.gd`, game.json "hillsfar", START.EXE's class map at DS 0x051A;
+  DOSBox, lab data/c190 ck13-ck16): (c) checks 699 (HILDA) and 700 (ELSA, elf fighter/magic-user 20,000 XP, HP 9/20:
+  fighter 5 / magic-user 4, rolled HP 16 = 20 less CON's 4); (a) checks 701 and 702 (q697's MATHEW as HILDA.GUY: fighter 9
+  reset to 1 and trained back to 10, items kept; with chime 1, wand 2, ring 3, potions 4 and 50,000 gold: the four charge
+  items as game.json charge_items, **MATHEW's own two items lost** (original-bugs C11) and 4,465 platinum, what his load
+  allowed, the rest to the pool); (b) check 703 (the lab's Pool DURGIN.CHA, dwarf F6/T6, with DURGIN.HIL fighter/thief
+  5,000 XP: F7/T8, **no .FX: the racial effects gone** (C12), the Pool import's C2 Strength byte kept). **Every ADD numbers
+  the joiner** (AddCharToParty): the record's 0x143 the lowest 0-7 no member holds (game.json party_add place_at; ours had
+  left a .GUY's own number and the creator's 10). The member's own .GUY/.SWG/.FX go at the next save (SaveGame), as any
+  member's.
 - *Loading* (LoadGame): NPCs' icons from CPIC by id; the 3D map and walls reload only with 0x4BE6 set, else the
   overland picture; Pool's Yarash check gone. *NPCs joining*: no random portrait, icon colours or size; the icon from
   CPIC; class stats worked out. *The save folder*: a disk labelled CURSE refused in A: or B:.
