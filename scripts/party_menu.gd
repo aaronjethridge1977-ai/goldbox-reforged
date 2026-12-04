@@ -632,13 +632,27 @@ func _unhandled_input(event: InputEvent) -> void:
 						_pick = 1
 						_refresh()
 					"confirm_drop2":
-						OriginalSave.delete_char_files(game_path, party[_sel])     # Curse: its own files too (main chat 184)
-						party.remove_at(_sel)
+						# Main chat 185 (DOSBox, Pool's 3:11 hall and Curse's Tilverton hall, row 24 read every ~8 ms): the
+						# farewell on row 24 (light green) for a moment with the member still listed, then the drop
+						# (Talonius' Pool and Curse chargen.pas DropCharacterMenu, read only: "YOU DUMP <NAME> OUT BACK."
+						# for a member out of action, not yet seen). Ours had dropped at once, saying nothing.
+						var m: PartyMember = party[_sel]
+						var out := m.status != PartyMember.STATUS_OKAY and m.status != PartyMember.STATUS_ANIMATED
+						_mode = "menu"
+						await _say_24((("YOU DUMP %s OUT BACK." if out else "%s BIDS YOU FAREWELL.") % m.name).left(40), GameScreen.GREEN)
+						OriginalSave.delete_char_files(game_path, m)     # Curse: its own files too (main chat 184)
+						party.erase(m)
 						# Chat 88 (DOSBox): the member before the dropped one is lit (the first if it was the first).
 						_sel = clampi(_sel - 1, 0, maxi(party.size() - 1, 0))
 						_show_menu()
 					"quit": get_tree().quit()
 			elif no:
+				if _mode in ["confirm_drop", "confirm_drop2"]:
+					# Main chat 185 (DOSBox, both games' halls): NO at either question: "<NAME> BREATHES A SIGH OF RELIEF."
+					# for a moment (cut at 40 columns: Pool's THRENDER GRONE loses the stop).
+					_mode = "menu"
+					_say_24(("%s BREATHES A SIGH OF RELIEF." % _who().name).left(40), GameScreen.GREEN)
+					return
 				_show_menu()
 		"overwrite":
 			# YesNoMenu: Y or N only.
