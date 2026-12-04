@@ -172,6 +172,26 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 186: 690 (Curse 2:1, TRAIN CHARACTER)
+
+- **690 (Curse 2:1, game state; new area, Curse's main path: every party trains):** check 685's four-member start
+  (`data/c186/tr/mk.py`) poked: MATHEW a changed fighter 9 (old paladin 9, level at the change 9) with 500,001 XP and
+  300 platinum (attack level 9 and load 335 as the original's boot works them out), MARK paladin 5 with 45,001, TRAVIS
+  (dwarf fighter 4 / thief 5) with 25,000, LEDERA unchanged; the dice 11111111, into Tilverton's hall (687's path); T, Y
+  on each (End between), T on LEDERA (NOT ENOUGH EXPERIENCE); BEGIN, the hall's text, ENCAMP SAVE F; a `levels` file.
+  The original: MATHEW fighter 10, base THAC0 49, attacks 3, saves 8 9 10 9 11, the paladin's cleric slot 1 and cleric
+  spells 1-8 known, mask 0x40 -> 0x48, HP +3 (the fixed gain at fighter 10, no dice); MARK paladin 6, THAC0 45, HP +13
+  (two d10s, the better, + Constitution 17's 3); TRAVIS **fighter** 5 (not thief 6: the original reads every class's
+  next cost at the last class's level), THAC0 44, saves 15 11 12 13 13 (original-bugs C4 on), HP +7 ((10 + 4) / 2); 1000
+  gp each. Ours could train no one in Curse (its class tables weren't found); with main chat 186's CurseTraining every
+  record byte equals the original's but memory pointers. MATCH; the code before differs (levels, HP, coins). Lab
+  `data/c186/chk690`, the original's look `tr/look1.sh` and shots `tr/a*.png`.
+- **Not a check, Combat 92/93's request (game state; new area):** h5's Dexam fight from p108r2_door_full (tpseed
+  61130505) in ours against the original's trace: all 1574 draws equal from draw 1 (`data/c186/h5/h5.sh`,
+  `cmpd.py`; before, draws 4-18 were 15 colour d6s that by luck kept the stream); saved game H against the original's:
+  XP equal (was 1,600 short), the memorized slots equal, record 0x19C equal; left: memory pointers and GARRET's Enlarge
+  (Combat's).
+
 ## Chat 185: 689 (Curse 2:1, HUMAN CHANGE CLASSES)
 
 - **689 (Curse 2:1, game state; new area):** check 685's four-member start, the dice 11111111, into Tilverton's hall

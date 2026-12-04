@@ -237,7 +237,9 @@ Not yet checked in DOSBox unless it says so.
   full stop). Ours: Curse's words.
 - *TREASURE* (EclTreasure): the random item's dice change: a second roll of 48-49 gives item 59; the 91-98 branch rolls
   d15 (1-9: 71, 10: 84, 11-15: 79); a first roll of 99-100 gives 59; the rest as Pool. Ours: a Curse table in the
-  treasure maker (content).
+  treasure maker (content). **Main chat 186, done** (TreasureMaker's Curse rules, game.json "random_items"; with
+  LOAD_MON's colour d6s gone, `monster_colour_dice` false): h5's 1574 draws equal the original's from draw 1 and saved
+  game H's XP equals (Combat Chats 92-93's request).
 - *The game loop* (GameLoop): with the previous-script cell 0 Curse starts script 1; the demo runs script 82; the
   overland screen whenever 0x4BE6 = 0 (Pool: its three wilderness scripts only); a load doesn't reload the script; the
   footstep cells 0x4BF0 / 0x4BF1. Ours: the start and load paths for Curse.
@@ -307,7 +309,8 @@ Not yet checked in DOSBox unless it says so.
   (not below 0); the magic-user list the higher of magic-user level and ranger less 8; the special list 12; each adds the
   old level when the earlier class counts; from an item 6 but the special list. Ours: `caster_level()` has the 6 rule and
   paladin less 8; add the druid list, the ranger branch and the old levels.
-- *Forgetting a cast spell* (RemoveSpell): any creature, 84 slots (Pool 21). Ours: the 21 per game.
+- *Forgetting a cast spell* (RemoveSpell): any creature, 84 slots (Pool 21). Ours: the 21 per game. **Main chat 186:**
+  the first slot holding the spell goes to 0 (RecordMap._place; h5's save H: ALWYN, TOMAS, FAELAR equal).
 - *The place line* (PrintMiscInfo / PrintPositionAndTime): no wilderness offsets (Pool adds 13 / 26 on its wilderness
   maps); nothing on the overland map. Ours: per game.
 - *The screen's layout* (DisplayNoncombatInterface): one 3D-view state; a new overland state draws the map only (no party
@@ -695,7 +698,9 @@ Not yet checked in DOSBox unless it says so.
 - *When the earlier class counts again* (EarlierClassActive, RecalcClassStats): once the new class's level passes the
   level noted at the change: then for THAC0 (the better), the third half-attack (fighter or paladin over 6, ranger
   over 7), spell slots, the cleric's Wisdom slots and thief skills; the item mask adds the earlier class only below
-  the highest level. Ours: with dual class.
+  the highest level. Ours: with dual class. **Main chat 186, done at TRAIN** (`CurseTraining.recalc`; check 690: a fighter
+  9 with an old paladin 9 to 10 took the paladin's cleric slot, its eight 1st-level spells and mask 0x48, as the
+  original). Elsewhere (the sweep, caster level, backstab, turning) as each lane's lines say.
 - *Attacks*: 3 half-attacks for a fighter or paladin over 6 and a ranger over 7 (Pool's routine the fighter only);
   never back to 2 except by the class change. Ours: `apply_class_tables` already has these.
 - *Spell slots* (RecalcSpellSlots): five spell levels (Pool three); a paladin adds cleric slots from level 9; a ranger
@@ -758,7 +763,12 @@ Not yet checked in DOSBox unless it says so.
   below), half-elf rangers as half-elf fighters, half-elf magic-users 8 (7, 6); outside creation a multi-class trains
   one class a visit (the one whose next level costs most); a ranger over 8 picks a spell each training; a dual-class
   gains no HP until the new class passes the old level; no fee after the game is won. Ours: the caps and rules per
-  game.
+  game. **Main chat 186, done** (`scripts/game/curse_training.gd`, game.json "training", Curse's tables in ClassTables;
+  check 690, every record byte equal): ours could not train in Curse before (its tables weren't found). Seen in DOSBox:
+  "the one whose next level costs most" reads every class's cost at the LAST class's level (the loop's variable reused):
+  a fighter 4 / thief 5 with both ready trains fighter (35,001 beats 20,001); an imported member's level at the change
+  is Pool's highest level (import.json), so its HP at TRAIN come only while its highest level is above that. Not yet:
+  the ranger's spell pick, the skill items, no fee after the win.
 - *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; **main chat 184, done:**
   HUMAN CHANGE CLASSES shown after TRAIN in a hall while the lit member is a human with no earlier class (game.json
   "party_menu"; seen at Tilverton's hall: with MATHEW or MARK lit, gone with LEDERA; ours' rows 12-24 equal DOSBox's;
@@ -786,7 +796,8 @@ Not yet checked in DOSBox unless it says so.
   Ours: wider rolls.
 - *Fixed kinds*: kind 21 gives a Javelin of Lightning one time in five; 71 Healing on 1-5, Extra Healing on 6-8 of a
   d8 (Pool a d11); 84 and 92 Giant Strength; 78 and 79 a Wand of Magic Missiles; 63 and 67 Gauntlets of Ogre Power; 69
-  and 70 nothing. Ours: Curse's table.
+  and 70 nothing. Ours: Curse's table. **Main chat 186, done** (TreasureMaker's Curse rules; the specials at Curse's
+  START.EXE DS 0x0830).
 - *SHARE* (ShareMoney): a member with room takes one more coin of the remainder when one coin fits (Pool: only when
   the whole remainder fits). *TRADE*: the coins' weight goes to the receiver (Pool gave it back to the giver: a slip).
   *TAKE*: "Select type of coin " with SELECT. Ours: per game (Pool's slip under ORIGINAL'S BUGS, if ours has it).
