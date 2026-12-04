@@ -90,7 +90,13 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    cures, members not okay skipped; its rest time seen, the budget 14 + 27 a cleric, pinned with two parties); a
    resumed REST works the study hours
    out again (seen; ours already does); the rest menu's words and keys (D, A, S; minutes first), the memorise countdown
-   without Pool's wrap; VIEW's bar per game with lay on hands and cure disease; spell lists' titles.
+   without Pool's wrap; VIEW's bar per game with lay on hands and cure disease; spell lists' titles. **Main chat 185,
+   done:** the spell lists' titles (game.json "words", `GameData.word`: IN GRIMOIRE, TO MEMORIZE seen; TO SCRIBE, TO
+   CHOOSE from the rebuild), the memorize list's frame (no rope under the title), its lit line in inverse, and the
+   shared highlight back on the first word as ENCAMP, CAST, VIEW, the camp's VIEW/MAGIC/REST/ALTER and MAGIC's
+   CAST/MEMORIZE open (game.json menus.first_word_on_open, `EclVM.menu_first`; camp on SAVE, MAGIC on CAST seen):
+   LEDERA's (fighter/magic-user) and SHARA's (cleric, both pages) camp MEMORIZE equal DOSBox cell for cell (lab
+   data/c185/mag). Not yet seen: CAST's and SCRIBE's lists, DISPLAY, the VIEW sheet's SPELLS page.
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
    key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
@@ -98,7 +104,10 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    less 1d4 even below the member's HP (seen; fixed by default, original-bugs C3); Curse's treasure tables, random items'
    plus and scrolls; monsters' items to the pile with no roll and no cap (seen); the prime-requisite +10%; the NPC's cut per game;
    **SHARE's remainder: one more coin to a member while one fits** (seen at the load limit; Pool: only when the whole
-   remainder fits).
+   remainder fits). **Main chat 185, done:** the temple's and shop's screen shows the portrait the script's last
+   PICTURE set (Curse runs PICTURE, the flag and COMBAT in one go: ours had kept the old 3D view; both games' rule) and
+   Curse's place line on row 15 (game.json shop_place_line): the Temple of Gond equals DOSBox cell for cell; the shop
+   from the code (the same routine), not yet seen.
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
@@ -673,7 +682,13 @@ Not yet checked in DOSBox unless it says so.
   alignment fits; none: "<name> doesn't qualify." On a pick: XP 0, attacks 2, the old level kept as the earlier level
   and the highest level noted; level 1 in the new class (a cleric one first-level slot; a magic-user one slot and
   Detect Magic, Read Magic, Enlarge, Sleep); memorised spells cleared; "<name> is now a 1st level <class>."; items the
-  new class can't use unreadied unless cursed. Ours: to build.
+  new class can't use unreadied unless cursed. Ours: to build. **Main chat 185, done** (`scripts/game/class_change.gd`,
+  game.json "class_change"; check 689: MATHEW to fighter, every changed byte equal): the list (PICK NEW CLASS, the lit
+  line inverse, SELECT EXIT), the change and the recalcs from Curse's own START.EXE tables (THAC0 DS 0x3E3A, saves
+  0x45C3, thief skills 0x3EC9 with the original's level-0 row and uninitialised +7, class flags 0x3EA2, the race lists
+  0x3FFA at 14 a race). Not yet: the earlier class counting again once the new level passes it (THAC0, attacks, saves,
+  slots, the class mask; `EarlierClassActive`), the skill and save items' specials in the recalc, DOESN'T QUALIFY's
+  look (red on white from the code; no unqualified human at hand), a change to cleric or magic-user in DOSBox.
 - **Seen in DOSBox (Combat Chat 76, MATHEW paladin 5 to magic-user):** the change unreadies his chain mail and READY
   refuses it until the new class's level passes the old one (the class mask then takes the old class back: 0x01 to
   0x41 at magic-user 6); training a dual-class human above his old level adds hit points.
