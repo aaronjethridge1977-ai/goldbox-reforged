@@ -133,7 +133,8 @@ func _init() -> void:
 		var sav := folder.path_join(stem + ".SAV")
 		if not FileAccess.file_exists(sav):
 			continue
-		var d := RecordMap.to_engine(FileAccess.get_file_as_bytes(sav))
+		var raw := FileAccess.get_file_as_bytes(sav)
+		var d := RecordMap.to_engine(raw)
 		var itm := folder.path_join(stem + "." + RecordMap.items_extension())
 		var items := FileAccess.get_file_as_bytes(itm) if FileAccess.file_exists(itm) else PackedByteArray()
 		var spc := folder.path_join(stem + "." + RecordMap.effects_extension())
@@ -144,7 +145,7 @@ func _init() -> void:
 				if sd[o] != 0:
 					aff.append(_aff_key(sd[o], sd.decode_u16(o + 1), sd[o + 3], sd[o + 4]))
 		aff.sort()
-		theirs[_name(d)] = {"record": d, "items": items, "affects": aff}
+		theirs[_name(d)] = {"record": d, "items": items, "affects": aff, "game": raw}
 		their_order.append(_name(d))
 	var ours := {}
 	var our_order: Array[String] = []
@@ -156,9 +157,16 @@ func _init() -> void:
 			items.append_array(it)
 		var aff := []
 		for e in m.get("affects", []):
-			aff.append(_aff_key(int(e.effect), int(e.minutes), int(e.get("value", 0)), OriginalSave.end_flag(e)))
+			# Main chat 191: a game's own effect id is kept as OWN + id (SpecialAffects.add_records); its file holds the id.
+			aff.append(_aff_key(int(e.effect) % SpecialAffects.OWN, int(e.minutes), int(e.get("value", 0)),
+					OriginalSave.end_flag(e)))
 		aff.sort()
-		ours[_name(m.record)] = {"record": m.record, "items": items, "affects": aff}
+		# Main chat 191: ours' whole memorized list as the save writes it (PartyMember.memorized_game_bytes).
+		var spells := []
+		for k in m.get("memorized", []):
+			spells.append((int(k) - PartyMember.LEARNING) | 0x80 if int(k) >= PartyMember.LEARNING else int(k))
+		spells.sort()
+		ours[_name(m.record)] = {"record": m.record, "items": items, "affects": aff, "memorized": spells}
 		our_order.append(_name(m.record))
 	for name in theirs:
 		if not ours.has(name):
@@ -237,6 +245,13 @@ func _member(name: String, t: Dictionary, u: Dictionary) -> int:
 			print("%s %s: original %d, ours %d" % [name, f[0], x, y])
 	var ts := _spells(a)
 	var us := _spells(b)
+	# Main chat 191 (check 704): a game whose list is longer than the engine's 21 (Curse's 84 slots, RecordMap's packed
+	# field) is compared whole: the original's from its own record, ours' from the save's list (the engine's record holds
+	# the first 21 only).
+	var tg: PackedByteArray = t.get("game", PackedByteArray())
+	if RecordMap.active() and not tg.is_empty() and u.has("memorized"):
+		ts = _packed_spells(tg)
+		us = u.memorized
 	if ts != us:
 		n += 1
 		print("%s memorized spells: original %s, ours %s" % [name, str(ts), str(us)])
@@ -293,6 +308,19 @@ static func _spells(d: PackedByteArray) -> Array:
 	for i in range(0x17, mini(0x2C, d.size())):
 		if d[i] != 0:
 			out.append(d[i])
+	out.sort()
+	return out
+
+
+## A game's packed memorized list (RecordMap's field with a slot count), from its own record: the non-zero ids, sorted.
+static func _packed_spells(g: PackedByteArray) -> Array:
+	var out := []
+	for f in RecordMap.fields():
+		if f.size() > 4:
+			var at := String(f[2]).hex_to_int()
+			for i in int(f[4]):
+				if at + i < g.size() and g[at + i] != 0:
+					out.append(g[at + i])
 	out.sort()
 	return out
 
