@@ -133,6 +133,22 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    CAMP SEARCH AREA; JOURNEY ON lists "FROM HERE YOU MAY JOURNEY TO" SHADOWDALE TESHWAVE YULASH in the window (the
    first lit, inverse); a pick asks "HOW WILL YOU GET TO SHADOWDALE?" TRAIL WILDERNESS EXIT (EXIT back to the edge's
    menu). The menus are ECL1's; the build plan is on the board (main chat 190).
+   **Main chat 191, the look finished** (lab `data/c191/ov`: `blink.py` polls the cursor's cell every ~7 ms, `film.py`
+   saves every changed screen): **the cursor** is a solid white 8x8 cell (all 64 pixels 255,255,255) on the party's
+   place, Voonlar at cell (20, 4) (pixels 160-167, 32-39), Shadowdale at (12, 8); hidden, the picture under it shows
+   again. **Its blink, timed twice:** after JOURNEY ON's list came up the cell was hidden, shown at 0.25-0.30 s, hidden
+   at 0.76 s, then shown 0.50 s / hidden 0.26-0.33 s for as long as the menu waits (the edge's horizontal menu and
+   JOURNEY ON's vertical list alike): the code's 0.30 / 0.80 then 0.50 / 0.30 (menucore). **A journey (TRAIL to
+   Shadowdale, no encounter this time):** no walk along the road; the message window is overwritten (not cleared
+   first) with "YOU ARE AT THE EDGE OF SHADOWDALE. WILL YOU ENTER OR CONTINUE YOUR JOURNEY?" typed out, the menu ENTER
+   CITY JOURNEY ON CAMP SEARCH AREA drawn, then the cursor at the new place 0.3 s later (`t_001`-`t_005`). **ENTER
+   CITY** (`e_001`): the walking screen's layout comes back at once: the village picture in the 3D view's box, the party
+   list, the place line "S 03:49" (facing and time, no coordinates), "YOU ARE IN SHADOWDALE. WHAT PLACE WILL YOU VISIT?"
+   and INN STORE HALL TEMPLE BAR LEAVE. **LEAVE** (`l_001`-`l_016`) goes back to the overland picture and the edge's
+   text and menu. **The code (Talonius' Curse, read only):** a load with 0x4BE6 = 0 loads the overland picture
+   (saveload LoadGame), the game loop sets the overland state, keeps the saved script image and runs its init entry
+   (eclvm GameLoop); the walking menu does nothing in the overland state (explore MapMainMenu), so every menu on the map
+   is the script's.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
