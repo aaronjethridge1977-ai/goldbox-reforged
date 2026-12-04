@@ -4746,6 +4746,12 @@ func _show() -> void:
 	if _walls_for != _map_index:
 		var file_no := int(String(e.file).trim_prefix("GEO").trim_suffix(".DAX"))
 		_deco = _area_deco(file_no, e.id)
+		# Main chat 194 (DOSBox, check 714): Curse's Hap (ECL5.49) and the Cave of the Dracolich (ECL5.50) share GEO5's
+		# map 50 with their own walls (12; the Cave's 8 and 14): the walls are the running script's LOAD_AREA_DECO, not
+		# the first script found for the map (ours drew the Cave's red trees in Hap's streets).
+		if GameData.game().get("deco_from_script", false) and _vm.area_deco.size() == 3 \
+				and not _vm.area_map.is_empty() and int(_vm.area_map[0]) == int(e.id):
+			_deco = _vm.area_deco.duplicate()
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
 	if _walls == null or _walls.walls.is_empty():
