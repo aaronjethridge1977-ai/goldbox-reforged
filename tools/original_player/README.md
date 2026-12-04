@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 118 (2026-12-04): Curse: the Lead's option (3): five counted tries at Tyranthraxus, all lost; option (2) planned for the Lead
+
+Lab `p118/` (`try.sh <run> <seed>`: one try from `$START` (default `p118a_paralyz`) through `p113/cq.sh` in the
+background, pid in `p118/<run>.pid`; `wait.sh <run>`: up to 100 s for a key turn with no orders yet (prints the
+party and the foes but margoyles) or the run's end; `next.sh <prefix> <seed> <max>`: starts tries until round 1's first
+menu has nobody down, the others stopped and logged in `reload.txt` (the Lead's opening reload); `stop.sh <run>`: the
+try's process group and DOSBox). Plan `p117_06_tyr.plan` unchanged; orders written into `logs/<run>.field/f01_rNN.orders`.
+
+**The Lead's answer (11:04):** (3): five counted tries; a round-1 opening where he acts first and a member is down before
+our first menu is reloaded, not counted (`p118/reload.txt`; budget ~20). **Reloads: 1** (p118a: ALWYN and FAELAR dead
+before the first menu). **Counted tries, all lost** (each stopped once three or more were down and he stood at 100/100):
+
+| try | start | first menu | what happened |
+|---|---|---|---|
+| 1 p118b0 | p117k_buffed | NESSA, nobody hit | NESSA's Hold Monsters chosen, then she was struck (50 -> 19) and it was gone from memory with no aim (*seen*); FAELAR's landed on figure 35, no hold; round 2 the Wand of Paralyzation won't ready (the Fireballs wand readied: one wand at a time) |
+| 2 p118c0 | p118a_paralyz | FAELAR, NESSA 27 | FAELAR's Hold Monsters landed, no hold; NESSA's wand (readied in camp): "no TARGET" at 29,16 from 25,11 (range 6), so the tool's aim spent a charge on a margoyle |
+| 3 p118d0 | p118a_paralyz | NESSA 19 | NESSA struck before her turn: no CAST; FAELAR's landed, no hold |
+| 4 p118e0 | p118a_paralyz | DURGIN, nobody hit | FAELAR struck before her turn: no CAST; NESSA's landed, no hold; round 2: TOMAS dead, three down |
+| 5 p118f0 | p118a_paralyz | ALWYN 17, FAELAR 16 | ALWYN and FAELAR struck: no CAST; NESSA's landed, no hold; round 2's bolts before NESSA's Fireball; round 3 five down |
+
+`p2start/p118a_paralyz` = `p117k_buffed` with NESSA's Wand of Paralyzation readied instead of the Fireballs (and her
+darts unreadied). **Totals:** Hold Monsters reached him 6 times in Players 117-118 and held him once (p117l2); in 4
+of the 5 counted tries a mage was struck before her first menu and lost CAST. The others weren't moved apart: the
+margoyles stand in contact at the first menu (a step away draws their blows) and TOMAS carries PFE 10' (one cell);
+his round-1 bolts come before most of our menus anyway. **The fight is fixed (*code*, ECL6.67 93BE-93DB):** 28
+margoyles, Tyranthraxus, 8 high priests on every path: the knights' diversion (4CBC) and the rakshasa's parley (4CBD)
+change only the entry fight and the floor bands (8026, 8A6C, 8342). **XP now** (`p117k_buffed`, record +0x127):
+GARRET 383,174, DURGIN 152,570, ALWYN 317,411, TOMAS 334,667, NESSA 323,302, FAELAR 174,178. Stopped for the Lead
+(board Requests 2026-12-04 11:20). A difference from the original needing a code change: no.
+
 ## Player 117 (2026-12-04): Curse: the Lead's option (1): the ruins' guards, the temple again, Tyranthraxus three more losses (5 of 5); stopped for the Lead
 
 Lab `p117/` (`ccast.py <caster> <SPELL> [<target>]`: a camp cast with the WHOM light steered by the lit row (the camp's
