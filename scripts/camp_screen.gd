@@ -1177,6 +1177,9 @@ func _build_list(ids: Array, mark: String = "") -> void:
 		var last := -1
 		var up := ids.duplicate()
 		up.reverse()
+		if GameData.game().get("spell_list_counts", false):
+			_list = CharacterSheet.counted_rows(spells, up)
+			up = []
 		for id in up:
 			var l := spells.level(id)
 			if l != last:

@@ -84,7 +84,7 @@ static func to_engine(d: PackedByteArray) -> PackedByteArray:
 ## The engine's record moved back into the game's (main chat 182): the game's own record as it was loaded (raw: its
 ## fields ours doesn't model kept as they were; empty: zeros) with the table's fields written over it from the engine's
 ## offsets. Pool's (no table) comes back as it is.
-static func from_engine(d: PackedByteArray, raw: PackedByteArray) -> PackedByteArray:
+static func from_engine(d: PackedByteArray, raw: PackedByteArray, packed: Array = []) -> PackedByteArray:
 	_load()
 	if _table.is_empty():
 		return d
@@ -95,7 +95,11 @@ static func from_engine(d: PackedByteArray, raw: PackedByteArray) -> PackedByteA
 		var g := String(f[2]).hex_to_int()
 		var n := int(f[3])
 		if f.size() > 4:
-			_unpack(out, g, int(f[4]), d, e, n)
+			if not packed.is_empty() or n < int(f[4]) and _count(raw, g, int(f[4])) > n:
+				# The member's whole list (Combat Chat 92: Curse keeps 84; the engine's record holds 21).
+				_place(out, g, int(f[4]), packed.duplicate(), int(f[4]))
+			else:
+				_unpack(out, g, int(f[4]), d, e, n)
 			continue
 		for i in n:
 			if e + i < d.size() and g + i < out.size():
@@ -112,6 +116,44 @@ static func _unpack(out: PackedByteArray, g: int, glen: int, d: PackedByteArray,
 	for i in n:
 		if e + i < d.size() and d[e + i] != 0:
 			left.append(d[e + i])
+	_place(out, g, glen, left, n)
+
+
+## The non-zero bytes among a record's slots g .. g + glen.
+static func _count(d: PackedByteArray, g: int, glen: int) -> int:
+	var c := 0
+	for i in glen:
+		if g + i < d.size() and d[g + i] != 0:
+			c += 1
+	return c
+
+
+## The packed list's game slots as [game offset, slot count] ([] when the game has none: Pool).
+static func packed_field() -> Array:
+	_load()
+	for f in _table.get("fields", []):
+		if f.size() > 4:
+			return [String(f[2]).hex_to_int(), int(f[4])]
+	return []
+
+
+## A game record's packed list: its non-zero slot bytes in slot order (Combat Chat 92: all of Curse's 84 memorized
+## spells, where the engine's record keeps 21: NESSA's 26 at Dexam's door lost SLOW's third, CONFUSION, FEEBLEMIND and
+## HOLD MONSTERS).
+static func packed_bytes(raw: PackedByteArray) -> Array:
+	var out := []
+	var pf := packed_field()
+	if pf.is_empty():
+		return out
+	for i in int(pf[1]):
+		if pf[0] + i < raw.size() and raw[pf[0] + i] != 0:
+			out.append(raw[pf[0] + i])
+	return out
+
+
+## `left` (the bytes the member still has) into the game's slots: of the first n non-zero slots as loaded, each still
+## in `left` keeps its place and the others go to 0; then the rest of `left` into the empty slots, all sorted.
+static func _place(out: PackedByteArray, g: int, glen: int, left: Array, n: int) -> void:
 	var seen := 0
 	for i in glen:
 		if g + i >= out.size() or seen >= n:
