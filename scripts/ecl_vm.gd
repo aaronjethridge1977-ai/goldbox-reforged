@@ -99,6 +99,7 @@ var sprite_distance := 0
 ## (DOSBox: 6:28's tour, after the commandant's PICTURE 50 the guard's SPRITE_START 16, 1, 6 at the barracks, the
 ## watch towers and the quarters shows nothing; ours drew the guard). The figure's distance still counts.
 var picture_up := false
+var figure_kept := false          # Curse: the figure at distance 0 stays a figure (main's DELAY end too)
 var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
 ## Monsters loaded for the next COMBAT: [[monster id, count, picture id], ...].
@@ -265,6 +266,7 @@ func copy_from(src: EclVM) -> void:
 	_blank_name = src._blank_name
 	picture_up = src.picture_up
 	figure_head_shown = src.figure_head_shown
+	figure_kept = src.figure_kept
 	white_from = src.white_from
 	row24_left = src.row24_left
 	damage_page = src.damage_page
@@ -1734,6 +1736,7 @@ func _exec(ins: Dictionary) -> void:
 				return
 			# A figure walks up: sprite id, starting distance, the portrait it ends on.
 			sprite_id = _value(a[0])
+			figure_kept = false
 			encounter_max = _value(a[1])
 			encounter_advances = 0
 			write_byte(APPROACH_MAX, encounter_max)
@@ -1970,7 +1973,7 @@ func _exec(ins: Dictionary) -> void:
 			sprite_head = read_byte(PICTURE_HEAD)
 			sprite_distance = encounter_distance
 			sprite_hidden = picture_up and sprite_distance > 0
-			_arrived()
+			_arrived(true)
 			_show_encounter_menu()
 		"TREASURE":
 			treasure = []
@@ -2121,7 +2124,7 @@ func _close_in() -> bool:
 		write_byte(APPROACH_DISTANCE, encounter_distance)
 		sprite_distance = encounter_distance
 		sprite_hidden = picture_up and sprite_distance > 0
-		_arrived()
+		_arrived(true)
 		return true
 	return false
 
@@ -2130,7 +2133,14 @@ func _close_in() -> bool:
 ## capture of the original (New Phlan 14,5 S: "YOU ARE BEING APPROACHED BY SOME ANGRY
 ## GOBLINS." with no ADVANCE, a wall ahead, the goblin's picture in the view). As an
 ## approaching figure's arrival at the end of a DELAY (main), and a SPRITE_ADVANCE to 0 (chat 40).
-func _arrived() -> void:
+func _arrived(in_menu := false) -> void:
+	# Main chat 194 (DOSBox, check 717: Myth Drannor's thri-kreen, WAIT, then INSECTS WATCH YOU at distance 0): in
+	# Curse a figure the encounter menu brings to the party stays a figure, its close-up picture never drawn
+	# (Talonius' Curse eclmenu.pas DisplayMonster, read only: the menu's flag with a switch nothing sets).
+	figure_kept = false
+	if in_menu and EclScript.rule("encounter_figure_no_picture"):
+		figure_kept = sprite_id >= 0 and encounter_distance == 0
+		return
 	# P151 (main chat 160, DOSBox at 7:26 16,26 S): on the wilderness map the figure stays a figure at the party's
 	# square (main's _overland_view); no picture comes up (the bands' ENCOUNTER_MENU has picture 0 and distance 0:
 	# ours showed PIC 0, the same scaly warrior for every wilderness encounter).
