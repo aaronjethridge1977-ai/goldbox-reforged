@@ -172,7 +172,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 186: 690 (Curse 2:1, TRAIN CHARACTER)
+## Chat 186: 690-691 (Curse 2:1, TRAIN CHARACTER)
+
+- **691 (Curse 2:1, game state; new area):** 690's start (`data/c186/tr2/mk.py`) with MARK a ranger 8 (225,001 XP) and
+  LEDERA (elf fighter 4 / magic-user 4) with 23,000; MATHEW's bytes as the original's load works them out. T, Y on MARK:
+  ranger 9, "MARK'S SPELLS TO CHOOSE" (1st level only, SLEEP lit: the list's last), Enter; End x2, T, Y on LEDERA:
+  magic-user 5 (the costlier next level), her list over a page (FIREBALL lit, LEARN NEXT), Enter; BEGIN, ENCAMP SAVE F.
+  The original: MARK THAC0 48, attacks 3, a druid and a magic-user 1st-level slot, druid spells 77-80 and SLEEP known,
+  HP +11; LEDERA slots 4 2 1, FIREBALL known, HP +4. Every record byte equal but memory pointers; origin/main differs
+  (MARK's spell book: no pick). Lab `data/c186/chk691`, the original's look `tr2/look.sh`, shots `tr2/b*.png`.
 
 - **690 (Curse 2:1, game state; new area, Curse's main path: every party trains):** check 685's four-member start
   (`data/c186/tr/mk.py`) poked: MATHEW a changed fighter 9 (old paladin 9, level at the change 9) with 500,001 XP and

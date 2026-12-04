@@ -766,9 +766,10 @@ Not yet checked in DOSBox unless it says so.
   game. **Main chat 186, done** (`scripts/game/curse_training.gd`, game.json "training", Curse's tables in ClassTables;
   check 690, every record byte equal): ours could not train in Curse before (its tables weren't found). Seen in DOSBox:
   "the one whose next level costs most" reads every class's cost at the LAST class's level (the loop's variable reused):
-  a fighter 4 / thief 5 with both ready trains fighter (35,001 beats 20,001); an imported member's level at the change
-  is Pool's highest level (import.json), so its HP at TRAIN come only while its highest level is above that. Not yet:
-  the ranger's spell pick, the skill items, no fee after the win.
+  a fighter 4 / thief 5 with both ready trains fighter (35,001 beats 20,001; kept as the original, the Lead 2026-12-04
+  10:10); an imported member's level at the change
+  is Pool's highest level (import.json), so its HP at TRAIN come only while its highest level is above that. The ranger's
+  spell pick and druid spells: check 691. Not yet: the skill items, no fee after the win.
 - *The party menu* (MainMenu): HUMAN CHANGE CLASS (H); BEGIN refused once the game is won; **main chat 184, done:**
   HUMAN CHANGE CLASSES shown after TRAIN in a hall while the lit member is a human with no earlier class (game.json
   "party_menu"; seen at Tilverton's hall: with MATHEW or MARK lit, gone with LEDERA; ours' rows 12-24 equal DOSBox's;
