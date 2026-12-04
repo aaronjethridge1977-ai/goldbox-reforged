@@ -1,0 +1,9 @@
+# Player 114, from p113v3_voonlar_full (Voonlar's edge, camp, everyone full): into Voonlar, the HALL, TRAIN asked for
+# each member (p114a1/a2: the hall's answer is a pause dismissed by the next key: so t, then Return, each screen snapped first), every question answered NO and snapped, to read who qualifies
+# (the hall's own texts). Stops at the next screen without a rule.
+area 2:4
+tactics on
+answer EDGE OF VOONLAR|seq:in:e
+answer INN STORE HALL TEMPLE BAR LEAVE|seq:hall:h
+answer CHOOSE A FUNCTION|seq:ask:@GARRET,t,Return,@DURGIN,t,Return,@ALWYN,t,Return,@TOMAS,t,Return,@NESSA,t,Return,@FAELAR,t,Return
+answer TRAIN|snap:no:n
