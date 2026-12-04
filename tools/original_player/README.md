@@ -1316,6 +1316,33 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 120 (2026-12-04): Curse: the Lead's (2), margoyle-first, at Tyranthraxus: five counted tries lost; 15 rounds without a blow end the fight and run the game's ending
+
+Lab `p120/` (as `p119/`): `next.sh <prefix> <seed> <max>` reloads (logged in `reload.txt`) **only when a member is down
+before round 1's first menu** (the Lead, 12:14); round 1's orders from `pick.py <field txt>`: each mage's Stinking
+Cloud on the 2x2 with most standing foes within 3 squares of her, none overlapping (her second, hasted line: another
+cloud of 3+, else Fireball at a listed point over 3 squares from the party), ALWYN Prayer, TOMAS quit, the fighters by
+the rules (the helpless first). From round 2 `turn.sh`: Hold Monsters at 29,16. **Reloads: 1** (p120c0, TOMAS down).
+
+| try | run | round 1 | what happened |
+|---|---|---|---|
+| 1 | p120a0 | both clouds (25,13, 27,13): 2 helpless, 1 slain of 8 | ALWYN, TOMAS down; round 2 both mages struck before their menus (no CAST); destroyed in round 2 |
+| 2 | p120b0 | NESSA's cloud: 3 helpless; FAELAR struck (no CAST) | FAELAR, TOMAS down; destroyed in round 2 before NESSA's Hold Monsters |
+| 3 | p120c1 | FAELAR's cloud: 1 helpless; NESSA struck (the rules stepped her to 28,8) | FAELAR's Hold Monsters at him; NESSA's: no TARGET from 28,8; destroyed in round 2 |
+| 4 | p120d0 | NESSA's cloud; FAELAR struck | three down in round 1; NESSA alone at 28,6 (5 HP), out of every foe's reach: **the fight ended** after 15 rounds without a blow |
+| 5 | p120e0 | NESSA's cloud: 3 helpless; FAELAR struck | as 4: NESSA alone at 28,6 (22 HP); the fight ended, **then the game's ending ran** |
+
+**What this shows (*seen*):** a hasted mage casts once a round (the second line never came); a mage is struck before
+her menu in 4 of 5 qualified openings (no CAST: the cloud or the hold lost); Curse's margoyles mostly save against
+the cloud (2-3 helpless of 4-8 covered). **The round limit (*seen* twice, p120d0 and p120e0, and *code*):** a fight
+ends when 15 rounds pass without a blow (Curse cbtacts.pas MakeAttack sets the limit to the round + 15 at every blow;
+combat.pas EndOfRound) and postcbt.pas DetermineCombatResults scores it won when a member is OKAY; the treasure screen
+(pile nothing) and **ECL6.67 then runs the ending** (`player_lab/p120/p120e0_ending.png`, 12:45: "YOU ARE TELEPORTED
+TO SHADOWDALE ... 'YOU HAVE WON!'") with him at 100/100 and 34 foes up. A shortcut (the board's "no shortcut wins
+ever") and five members dead: not counted a win; the run was stopped at the ending's text. Ours: no such limit found
+by a grep of `scripts/` (curse-changes.md lists it; Combat's queue holds its DOSBox look): to Combat on the board.
+A difference from the original needing a code change: not by this lane (ours unchecked: Combat's).
+
 ## Player 119 (2026-12-04): Curse: the Lead's (b) at Tyranthraxus: four counted tries lost, one void, the reload budget spent; the XP trip planned for the Lead
 
 Lab `p119/` (as `p118/`, from `p117k_buffed`, the Paralyzation wand kept in the pack): `next.sh <prefix> <seed> <max>`
