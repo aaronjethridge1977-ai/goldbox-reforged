@@ -230,7 +230,7 @@ func _refresh() -> void:
 			# white (the last at first); row 24 "CHOOSE SPELL:" LEARN.
 			var who := _who().name + "'S"
 			_scr.text(1, 1, who, GameScreen.CYAN)
-			_scr.text(2 + who.length(), 1, "SPELLS TO CHOOSE FROM", GameScreen.GREEN)
+			_scr.text(2 + who.length(), 1, GameData.word("spells_to_choose", "SPELLS TO CHOOSE FROM"), GameScreen.GREEN)
 			for c in 40:
 				_scr.tile(c, 2, 22)
 			# P136 (Jeremy, 0.1.8: SHAZAM's 3rd-level list ran past the frame onto row 24): the original pages it as the

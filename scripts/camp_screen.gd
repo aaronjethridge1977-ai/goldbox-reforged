@@ -209,6 +209,7 @@ func open(party: Array[PartyMember], period: int, percent: int) -> void:
 	_walk = false
 	_plain_rope = false
 	_pick = 3                    # carried over from ENCAMP (lab: REST lit)
+	EclVM.menu_first()           # Curse: SAVE lit (main chat 185, DOSBox)
 	Rememorize.note_camp(party)
 	_say_lines([["", GameScreen.GREEN], ["THE PARTY MAKES CAMP...", GameScreen.GREEN]])
 	visible = true
@@ -664,11 +665,15 @@ func _draw_list() -> void:
 	var ropes := [0, 2, 23] if _list_kind != "memorize" or _mode != "list" else [0, 2, 16, 23]
 	if not _lines.is_empty():
 		ropes = [0, 2, 16, 23]
+	if _list_kind == "memorize" and _mode == "list" and not bool(GameData.game().get("menus", {}).get("memorize_title_rope", true)):
+		ropes.erase(2)     # Curse's memorize frame: no rope under the title (main chat 185, DOSBox; Talonius' DrawMemorizeFrame)
 	_page_frame(ropes)
-	var title: String = {"memorize": "SPELLS IN SPELL BOOK", "cast": "SPELLS IN MEMORY",
-		"scribe": "SPELLS ON SCROLLS"}.get(_list_kind, "SPELLS IN SPELL BOOK")
+	var book := GameData.word("spells_book", "SPELLS IN SPELL BOOK")     # Curse: IN GRIMOIRE (main chat 185, DOSBox)
+	var title: String = {"memorize": book, "cast": "SPELLS IN MEMORY",
+		"scribe": "SPELLS ON SCROLLS"}.get(_list_kind, book)
 	if _mode in ["pending", "confirm"]:
-		title = "SPELLS TO BE SCRIBED" if _list_kind == "scribe" else "SPELLS TO BE MEMORIZED"
+		title = GameData.word("spells_to_scribe", "SPELLS TO BE SCRIBED") if _list_kind == "scribe" \
+				else GameData.word("spells_to_memorize", "SPELLS TO BE MEMORIZED")
 	var who := "%s'S" % m.name
 	_scr.text(1, 1, who, GameScreen.CYAN)
 	_scr.text(2 + who.length(), 1, title, GameScreen.GREEN)
@@ -685,7 +690,10 @@ func _draw_list() -> void:
 			_scr.text(1, r, row[0], MAGENTA)
 		else:
 			var lit := i == _cursor and _mode in ["list", "pending"] and _lines.is_empty()
-			_scr.text(2 if _mode in ["pending", "confirm"] else 3, r, row[0], GameScreen.WHITE if lit else GameScreen.GREEN)
+			if lit and GameScreen.inverse_highlight():
+				_scr.text_inverse(2 if _mode in ["pending", "confirm"] else 3, r, row[0])     # Curse (main chat 185, DOSBox)
+			else:
+				_scr.text(2 if _mode in ["pending", "confirm"] else 3, r, row[0], GameScreen.WHITE if lit else GameScreen.GREEN)
 			if _mode == "list" and _list_kind == "scribe" and row.size() > 2 and _marked(int(row[2])):
 				_scr.text(2, r, "*", GameScreen.WHITE if lit else GameScreen.GREEN)
 	if _mode == "list" and _list_kind == "memorize":
@@ -1755,6 +1763,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _act(choice: String) -> void:
+	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE"]):
+		EclVM.menu_first()     # Curse's light back on the first word (main chat 185; EclVM.menu_first)
 	match _mode:
 		"camp":
 			match choice:

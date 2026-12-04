@@ -420,6 +420,15 @@ static func menu_lit(count: int) -> int:
 	return menu_hl
 
 
+## Curse puts the shared highlight back on a menu's first word as some screens open (Talonius' Curse explore.pas and
+## camp.pas set menuChoice to 1 before CAST, VIEW and ENCAMP from the walking menu, the camp's VIEW, MAGIC, REST and
+## ALTER, MAGIC's CAST and MEMORIZE; read only. DOSBox, main chat 185, Tilverton: ENCAMP after ENCAMP's light opens on
+## SAVE, MAGIC on CAST; ours kept the light's place, as Pool). game.json menus.first_word_on_open; Pool keeps it.
+static func menu_first() -> void:
+	if bool(GameData.game().get("menus", {}).get("first_word_on_open", false)):
+		menu_hl = 0
+
+
 ## ',' (step -1) and '.' (+1) on a horizontal menu of `count` words (0x2CE93 / 0x2CEB7): the next word, wrapping.
 static func menu_step(count: int, step: int) -> void:
 	if count > 0:

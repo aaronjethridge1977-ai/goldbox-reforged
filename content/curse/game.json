@@ -12,7 +12,7 @@
 	"start_speed": 4,
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
 	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
-	"menus": {"inverse_highlight": true},
+	"menus": {"inverse_highlight": true, "first_word_on_open": true, "memorize_title_rope": false},
 	"item_spell_direct": true,
 	"effects_own": {"_about": "Effect ids whose handler means something else in this game than in Pool (Combat Chat 91: Talonius' Pool v1.3 and Curse effhndlr.pas handler tables compared, read only; renamed handlers with the same rule left out). An effect of these ids read from a record (.FX, MON<n>SPC) becomes 0x100 + id in the engine, so no Pool power runs for it (Curse's 81 was Pool's Tyranthraxus fear, 84 a vampire's charm gaze); the save writes it back as the id (effect & 255). Those the engine knows: 57 engulf (combat.gd), 81 half weapon damage, 82 fire and cold: a save vs spells negates where the spell allows a save, else half, 84 absorbs electricity (+8 HP; a d8 drawn and dropped) (special_affects.gd, combat_spells.gd); the rest do nothing yet.", "ids": [3, 4, 7, 13, 35, 50, 54, 57, 60, 63, 68, 69, 73, 74, 75, 76, 77, 78, 81, 82, 84, 85, 87, 91, 96, 103, 113, 122, 123, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139]},
 	"spell_table": {"_about": "START.EXE's spell table (main chat 184, Combat Chat 90's reading): 100 names (41 bytes each, from Bless) and 100 16-byte entries right after them (Pool: 56 and 67); the class byte 0 cleric, 1 druid, 2 magic-user, 3 special (Talonius' Curse TSpellRec, read only) as the engine's cleric 0, druid 3, magic-user 1, monster 2.", "named": 100, "count": 100, "classes": [0, 3, 1, 2]},
@@ -34,6 +34,7 @@
 		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
 		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
 	},
+	"words": {"_about": "Wordings Curse prints its own way (GameData.word; main chat 185): the spell lists' titles (Talonius' Curse viewchar.pas SpellMenu, read only: Pool's 'in Spell Book', 'to choose from', 'to be memorized', 'to be scribed'). DOSBox, Tilverton, LEDERA's camp MEMORIZE: SPELLS IN GRIMOIRE, SPELLS TO MEMORIZE; TO SCRIBE and TO CHOOSE from the code, not yet seen.", "spells_book": "SPELLS IN GRIMOIRE", "spells_to_memorize": "SPELLS TO MEMORIZE", "spells_to_scribe": "SPELLS TO SCRIBE", "spells_to_choose": "SPELLS TO CHOOSE"},
 	"shop_place_line": true,
 	"_shop_place_line": "Main chat 185: the shop's and temple's screen prints the place line on row 15 (Talonius' Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, then PrintPositionAndTime; read only; DOSBox, Tilverton's Temple of Gond: W 00:41 SEARCH). Pool prints none.",
 	"temple": {
