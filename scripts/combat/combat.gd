@@ -3550,7 +3550,10 @@ func _act_powers(i: int) -> void:
 			var fire := 7
 			if _save(combatants[j].who, 3, 0):
 				fire /= 2
-			_hurt(j, fire, 0, true)
+			# The damage routine's line, fire (element 1): seen (Combat Chat 94, mkmon 6 68 in Tilverton's patrol)
+			# "PHILIPPE TAKES 7 POINTS OF DAMAGE FROM FIRE", and TRAVIS the same.
+			_routine_line(j, SpecialAffects.damage_words(combatants[j].who.name, fire, SpecialAffects.FIRE))
+			hurt(j, fire, SpecialAffects.FIRE)
 			return
 		if not found:
 			return
