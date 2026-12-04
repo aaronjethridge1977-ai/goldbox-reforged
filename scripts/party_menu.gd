@@ -942,7 +942,9 @@ func _add_member(e: Dictionary) -> PartyMember:
 			if m != null and types != null:
 				m.recalculate(types)
 			return m
-	return null      # Hillsfar's import: not built (docs/known-differences.md)
+		"hillsfar":
+			return HillsfarImport.member(e.path, party.size(), game_path, tables, spells, types, _rng)
+	return null
 
 
 ## ADD on a listed file (AddCharacterMenu): an empty party takes anyone; else the one joins unless already in the party
