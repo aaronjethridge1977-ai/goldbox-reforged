@@ -130,12 +130,38 @@ static func plan(m: PartyMember, t: ClassTables, hall_mask: int) -> Dictionary:
 	return {"classes": classes}
 
 
+## The free training at creation (TrainingMenu with autoTraining; main chat 187): every class not at its race's cap
+## whose next level the experience reaches trains at once, the experience kept; [] when none (the creation stops).
+static func auto_classes(m: PartyMember, t: ClassTables) -> Array[int]:
+	var out: Array[int] = []
+	if m.status != PartyMember.STATUS_OKAY:
+		return out
+	for c in 8:
+		var cur := m.level_in(c)
+		if cur <= 0 or _capped(m, c, cur):
+			continue
+		var need := _thr(t, c, cur + 1)
+		if need > 0 and need <= m.experience:
+			out.append(c)
+	return out
+
+
+## The attack level (charhlp.pas RecalcStats; record +0xDD, the engine's 0x6B): the fighter level plus an active
+## earlier fighter class's, 1 for a member with neither.
+static func attack_level(m: PartyMember) -> int:
+	var act := earlier(m)
+	if m.level_in(2) > 0 or (old_level(m, 2) > 0 and act):
+		return m.level_in(2) + act * old_level(m, 2)
+	return 1
+
+
 ## As PartyMember.train (the fee, the levels, the recalc, the hit points); true when a new magic-user level asks for a
-## spell. `types` unreadies what the new item mask refuses.
+## spell. `types` unreadies what the new item mask refuses. `fee` false: the creation's free training.
 static func train(m: PartyMember, t: ClassTables, spells: SpellTable, classes: Array[int], rng: RandomNumberGenerator,
-		game_path: String, types: ItemTypes = null) -> bool:
+		game_path: String, types: ItemTypes = null, fee := true) -> bool:
 	m.freeze_cache()
-	m.pay_training(1000)
+	if fee:
+		m.pay_training(1000)
 	var old_mu := m.level_in(5)
 	var count := 0
 	for c in 8:
