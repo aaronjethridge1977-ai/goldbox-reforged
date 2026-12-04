@@ -1149,7 +1149,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				if kept or blocked:
 					c.message.emit("%s IS UNAFFECTED" % t.name)
 					continue
-				SpellCaster.add_affect(t, EFFECT_PARALYZE, id, dur, lvl)
+				_add_spell_effect(t, EFFECT_PARALYZE, id, dur, lvl)
 				c.message.emit("%s IS HELD" % t.name)
 		15:         # Magic Missile: the original's handler (GAME.OVR 0x28451) rolls (level / 2)d4
 			# + level / 2, not the rule book's (level + 1) / 2 missiles: at level 1 no damage
@@ -1303,7 +1303,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					if resists(tm, 142):
 						c.message.emit("%s IS UNAFFECTED" % tm.name)
 					else:
-						SpellCaster.add_affect(tm, 142, id, dur, 0)
+						_add_spell_effect(tm, 142, id, dur, 0)
 						c.message.emit("%s RUNS IN TERROR" % tm.name)
 					c.combatants[j].turned_undead = true
 					c.combatants[j].quick = true
@@ -1492,11 +1492,29 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 			c.message.emit("%s IS UNAFFECTED" % t.name)
 			continue
 		if effect > 0:
-			SpellCaster.add_affect(t, effect, id, dur, lvl)
+			_add_spell_effect(t, effect, id, dur, lvl)
 			if effect == SpellCaster.SPIRITUAL_HAMMER:
 				SpellCaster._hammer_on(t)      # its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81)
 		if words != "":
 			c.message.emit("%s %s" % [t.name, words])
+
+
+## A spell's effect added (Curse: content game.json "add_replaces_timed"; Combat Chat 95: Talonius' Curse fxengine.pas
+## AddEffectWithMessage, read only, the generic spell path, Hold Person's and Fear's): the first copy of the effect
+## already held goes first when it is timed, whatever the new time (a permanent one stays); Pool's add_affect keeps a
+## timed copy that the new time doesn't outlast. Seen in Combat Chat 94: a second Confusion moved PHILIPPE's 35 after
+## his 137.
+func _add_spell_effect(t: PartyMember, effect: int, id: int, dur: int, lvl: int) -> void:
+	if not GameData.game().get("add_replaces_timed", false):
+		SpellCaster.add_affect(t, effect, id, dur, lvl)
+		return
+	for a in t.affects:
+		if int(a.effect) == effect:
+			if int(a.minutes) > 0:
+				t.affects.erase(a)
+				SpellCaster.ended(t, a, PackedStringArray())
+			break
+	t.affects.append({"effect": effect, "spell": id, "minutes": dur, "value": lvl})
 
 
 ## The touch roll of an effect spell (0x2BBA1 from 0x279EF: drawn whatever the target's state; the
