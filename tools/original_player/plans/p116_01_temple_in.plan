@@ -1,0 +1,24 @@
+# Player 116, from p116a_door_read (the ruins 7,1 N, camp; FAELAR read the three MU scrolls with Read Magic, NESSA holds
+# two (Cone of Cold, Slow, Charm Monsters; Protection from Good 10', Protection from Normal Missiles, Lightning Bolt),
+# FAELAR the third (Confusion, Cone of Cold, Hold Person); every slot memorized). North into the temple (ECL6.66 80BA:
+# YES). ECL6.67 852F: the entry speech, then "KILL THEM MY PETS": 2 high priests (72), 6 hell hounds (68), 6 margoyles
+# (69) (no diversion: the knights not met, 4CBC 0); the princess's +2 (4CBB) copied into 7F71 for the fight (8400).
+marker T1
+approved Lead 2026-12-04 09:08 (go: enter the temple; P6; saves at each door)
+area 6:66
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer HEADING TOWARD A LARGE RUINED TEMPLE|YES
+answer DO YOU STILL CONTINUE|YES
+answer SEWER GRATE HERE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+answer STAIRS LEAD UP HERE|NO
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+step N
+step N
+checkpoint t1_in
