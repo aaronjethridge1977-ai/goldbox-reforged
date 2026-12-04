@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 185: 689 (Curse 2:1, HUMAN CHANGE CLASSES)
+
+- **689 (Curse 2:1, game state; new area):** check 685's four-member start, the dice 11111111, into Tilverton's hall
+  (687's path); H with MATHEW lit (paladin 5, lawful good, STR 18(00) INT 17 WIS 16 DEX 17 CON 17 CHA 17): PICK NEW
+  CLASS lists FIGHTER and MAGIC-USER; End, Home, S: MATHEW IS NOW A 1ST LEVEL FIGHTER. (HUMAN CHANGE CLASSES gone
+  for him); End to MARK, H (the same two), EXIT; BEGIN, the hall's text, ENCAMP SAVE F. MATHEW's record in the
+  original: base THAC0 44 -> 40, class 3 -> 2, saves 9 9 11 11 12 -> 14 15 16 17 17, highest 5 -> 1, the level at
+  the change 5, the old paladin level 5, XP 0, class mask 0x40 -> 0x08, **thief skills from 0 to 23 36 8 14 15 11
+  13 14** (ChangeClass recalcs them for any class: a non-thief's level 0 reads the 8 bytes before level 1's row, plus
+  an uninitialised extra, 7 here), the THAC0 cache left at 47. Ours equal byte for byte but for the item list's heap
+  pointer (0x14F, never read back); MATCH, sealed. Lab `data/c185/cc` (`orig2.sh`, shots m*.png; the first look
+  `orig.sh`, k*.png), `data/c185/chk689`.
+- **Screens, cell by cell against DOSBox (no check: display):** the Temple of Gond's screen with the priest's portrait
+  and the place line (`data/c185/tmp1` t01 against o02); LEDERA's and SHARA's camp MAGIC (the MAGIC menu, MEMORIZE's
+  list on both of SHARA's pages, the pending page, MEMORIZE THESE SPELLS?) (`data/c185/mag`, o*/c* against u*;
+  `probe_camp.gd`).
+
 ## Chat 184: 687 (Curse 2:1, REMOVE writes <NAME>.GUY), 688 (Curse 2:1, the Temple of Gond's HEAL)
 
 - **687 (Curse 2:1, game state (files); new area):** check 685's four-member start (no Pool files), the original's dice

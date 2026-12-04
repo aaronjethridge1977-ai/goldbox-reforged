@@ -167,9 +167,14 @@ def follow(code):
     return found, errors
 
 
-def show(a):
+JUMPS = {"GOTO": 0, "GOSUB": 0, "ON_GOTO": 2, "ON_GOSUB": 2}
+
+
+def show(a, jump=False):
+    """An operand as text. Type 2 is a 16-bit number (Talonius' Curse GetEclVar, read only; Combat Chat 89's request,
+    main chat 185): shown as a number, except as a jump target ([addr])."""
     t, v = a
-    if t in (0x00, 0x04):
+    if t in (0x00, 0x04) or (t == 0x02 and not jump):
         return str(v)
     if t == 0x80:
         return f'"{v}"'
@@ -200,7 +205,8 @@ def main(argv):
         if p in entries:
             print(f"; --- {entries[p]} ---")
         name, args, _ = found[p]
-        print(f"{p + BASE:04X}  {name:18} {', '.join(show(a) for a in args)}")
+        j = JUMPS.get(name, 99)
+        print(f"{p + BASE:04X}  {name:18} {', '.join(show(a, i >= j) for i, a in enumerate(args))}")
     for e in errors:
         print("; error:", e)
     return 0
