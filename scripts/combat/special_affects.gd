@@ -277,7 +277,8 @@ static func enlarge_target(lvl: int, v: Vector2i) -> Vector2i:
 	return Vector2i(18, 0)
 
 
-## Does Curse's Enlarge do nothing on `m` ("IS UNAFFECTED")? AdjustForNewStrength takes the new Strength only above
+## Does Curse's Enlarge do nothing on `m` ("IS UNAFFECTED")? (Also Strength's and Giant Strength's test, Combat Chat 98:
+## the same AdjustForNewStrength.) AdjustForNewStrength takes the new Strength only above
 ## the record's byte 0x10 (Talonius' "permanent" Strength; in the Player's imported party it holds 50-100, not the
 ## score: GARRET 100 at 18/100), or at 18 above the rolled percentage (0x1D). Seen (Combat Chat 94, Player 113's h5
 ## held at its battle's start): NESSA's camp Enlarge spent, no effect 12 on anyone; the original's save H the same.
