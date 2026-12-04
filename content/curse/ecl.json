@@ -40,6 +40,8 @@
 	"divide_remainder": "0x7F3F",
 	"rules": {
 		"refresh_reads_wall_ahead": true,
+		"figure_same_head_not_redrawn": true,
+		"_about_figure_same_head_not_redrawn": "Main chat 194 (check 716, Yulash's waiting room; Talonius' Curse eclmenu DisplayMonster, read only): a figure reaching distance 0 draws no picture while a picture is up and the last figure's head is the same.",
 		"return_exits": true,
 		"damage_full_on_save": true,
 		"rob_item_chance_third": true,
