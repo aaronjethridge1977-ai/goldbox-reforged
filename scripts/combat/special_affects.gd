@@ -154,6 +154,9 @@ const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) f
 										# where the spell allows a save, else half
 const CURSE_ABSORB_ELECTRIC := OWN + 84  # (EffAbsorbElectricity, condition 6) electricity: no damage, +8 HP (a d8
 										# drawn and dropped)
+const CURSE_IMMUNE_MAGIC := OWN + 129   # (EffImmuneMagic, conditions 6 and 9, last in both) a spell's damage (every
+										# Curse spell's element has the magic bit) is 0, no line; any effect added is
+										# refused ("IS UNAFFECTED"): the beholder (Combat Chat 93, h5's draw 1096)
 
 static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	# Each record of the file is an effect, two of a type too (main chat 82, check 217: ARN's two blindness
@@ -239,7 +242,7 @@ static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: 
 		return true
 	if type == POISONED and (m.has_affect(0x6F) or m.has_affect(0x7D)):
 		return true
-	return false
+	return m.has_affect(CURSE_IMMUNE_MAGIC)
 
 
 ## Magic resistance (Combat Chat 4; GAME.OVR 0x11570, types 0x69 at 50 and 0x6A at 15, first in

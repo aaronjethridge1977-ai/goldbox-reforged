@@ -726,6 +726,126 @@ func _people_in(cells: Array[Vector2i]) -> Array[int]:
 	return out
 
 
+# --- Curse's cone ---------------------------------------------------------------------------
+# (Combat Chat 93; Talonius' Curse magic.pas CollectConeTargets and pathing.pas PathFind / NextPathStep / WalkLine,
+# read only; h5's Fear at draw 815: the original rolled two saves, ours one.) The game's `cone_spells` maps a spell
+# to [rays, reach]. The line from the caster through the aim point is stretched to the reach (the first line's own
+# steps repeated, 2 a straight step and 3 a diagonal one, against the reach x 2; it stops at the arena's edge), cut
+# at the first cell (the caster's own first) whose ground blocks the view, and walked: each figure on it once, in
+# the order met. Two or three rays add a line to the cell beside the end on one side, then the other (the sides
+# by the direction of the last step onto a figure on the first line; those lines are not cut by walls). The caster
+# is left out. Original quirks kept: once a figure is met again on the first line (a large one's second cell),
+# no new figure on that line is added (the "found" flag is never cleared); with no figure on the first line the
+# side direction is the stack's leftover (ours: the last step's); the wall walk's distance cap reads an unset
+# word (ours: no cap).
+const CONE_DIRS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
+	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
+const CONE_SIDE_A: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, -1), Vector2i(1, 0),
+	Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, 1), Vector2i(-1, 0)]
+const CONE_SIDE_B: Array[Vector2i] = [Vector2i(1, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, 1),
+	Vector2i(-1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, -1)]
+
+
+static func cone_of(id: int) -> Array:
+	var cones: Dictionary = GameData.game().get("cone_spells", {})
+	return cones.get(str(id), [])
+
+
+## Curse's line walk (PathFind): x-major when |dx| >= |dy|, the error from 0.
+static func _cline(a: Vector2i, b: Vector2i) -> Dictionary:
+	return {"cur": a, "b": b, "adx": absi(b.x - a.x), "ady": absi(b.y - a.y), "sx": signi(b.x - a.x),
+		"sy": signi(b.y - a.y), "err": 0, "dist": 0, "step": 8}
+
+
+## One step (NextPathStep): false at the end; `step` the direction 0-7 (north first, clockwise).
+static func _cline_step(w: Dictionary) -> bool:
+	var cur: Vector2i = w.cur
+	var b: Vector2i = w.b
+	var adx: int = w.adx
+	var ady: int = w.ady
+	var d := Vector2i.ZERO
+	var moved := false
+	if adx >= ady:
+		if cur.x != b.x:
+			d.x = w.sx
+			w.err = int(w.err) + 2 * ady
+			w.dist = int(w.dist) + 2
+			if int(w.err) >= adx:
+				w.err = int(w.err) - 2 * adx
+				d.y = w.sy
+				w.dist = int(w.dist) + 1
+			moved = true
+	elif cur.y != b.y:
+		d.y = w.sy
+		w.err = int(w.err) + 2 * adx
+		w.dist = int(w.dist) + 2
+		if int(w.err) >= ady:
+			w.err = int(w.err) - 2 * ady
+			d.x = w.sx
+			w.dist = int(w.dist) + 1
+		moved = true
+	w.cur = cur + d
+	w.step = CONE_DIRS.find(d) if d != Vector2i.ZERO else 8
+	return moved
+
+
+## The figures in the cone from figure i's cell through `aim` (see above), in the original's order.
+func cone_targets(i: int, aim: Vector2i, rays: int, reach: int) -> Array[int]:
+	var o: Vector2i = c.combatants[i].cell
+	var t := aim
+	var dirs: Array[int] = []
+	var w := _cline(o, t)
+	while _cline_step(w):
+		dirs.append(int(w.step))
+	var half := int(w.dist)
+	var n := 0
+	while half < reach * 2 and not dirs.is_empty():
+		if t.x <= 0 or t.x >= 49 or t.y <= 0 or t.y >= 24:
+			break
+		half += 2 if dirs[n] % 2 == 0 else 3
+		t += CONE_DIRS[dirs[n]]
+		n = (n + 1) % dirs.size()
+	t = Vector2i(clampi(t.x, 0, 49), clampi(t.y, 0, 24))
+	if c.field != null:      # WalkLine: the first cell that blocks the view ends the line there
+		var wl := _cline(o, t)
+		while true:
+			if not c.field.see_through(wl.cur.x, wl.cur.y):
+				t = wl.cur
+				break
+			if not _cline_step(wl):
+				break
+	var list: Array[int] = []
+	var found := false
+	var center := 8
+	w = _cline(o, t)
+	while _cline_step(w):
+		var k := c.occupant(w.cur)
+		if k < 0:
+			continue
+		for x in list:
+			if x == k:
+				found = true
+		if list.is_empty():
+			found = false
+		if not found:
+			list.append(k)
+		center = int(w.step)
+	if center == 8:
+		center = dirs[dirs.size() - 1] if not dirs.is_empty() else 0
+	if rays > 1:
+		var side_a := t + CONE_SIDE_A[center]
+		var side_b := t + CONE_SIDE_B[center]
+		var ends := [side_b, side_a] if rays > 2 else [side_b]
+		for e in ends:
+			var s := _cline(o, Vector2i(clampi(e.x, 0, 49), clampi(e.y, 0, 24)))
+			while _cline_step(s):
+				var k := c.occupant(s.cur)
+				if k >= 0 and not k in list:
+					list.append(k)
+	list.erase(i)
+	return list
+
+
 # --- Casting ------------------------------------------------------------------------------
 
 ## Combatant i casts `id` at `cell` (area spells) or at the figures in `picked`.
@@ -789,10 +909,15 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 				c.by_distance_from(cell, targets)     # the area's list, nearest the aim point first (0x14A64)
 		"pick":
 			targets = picked.duplicate()
+	var cone := cone_of(id)
+	if cone.size() == 2:
+		var aim := aim_point(i, id, cell, targets)
+		targets = cone_targets(i, aim, int(cone[0]), int(cone[1]))
+		cell = aim
 	# The caster turns to the aim (GAME.OVR 0x27DCA: the 0x300CD wedges from its own square to DS:0x6DB9 / 0x6DBA,
 	# 0x3E0:0x57 -> 0x31232), in a fight for every spell: a spell with no aim (area code 0) leaves the aim on the
 	# caster's own square (0x148E2), whose first wedge is 0, so the caster turns north.
-	me.dir = Combat.wedge_dir(me.cell, aim_point(i, id, cell, targets))
+	me.dir = Combat.wedge_dir(me.cell, cell if cone.size() == 2 else aim_point(i, id, cell, targets))
 	spell_cast.emit(i, id, cell, targets)
 	_cast_cell = cell
 	_resolve(i, id, targets)
@@ -901,18 +1026,21 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				c.combatants[j].quick = true
 				c.combatants[j].target = -1
 				c.message.emit("%s IS CHARMED" % t.name)
-		23, 49:     # Hold Person
+		23, 49, 94: # Hold Person; Curse's Hold Monsters (94) too (Talonius' Curse magic.pas SpellHold and
+			# ApplyEffectToTargets, read only; Combat Chat 93, h5's draw 1134: ours sent 94 through _effects, first to
+			# last, so the same four d20s held other minotaurs): -3 on one target, and no figure is spared for its size
+			# or kind.
 			# The original's handler (GAME.OVR 0x28670) takes the targets last to first; each
 			# saves (d20; -2 for the cleric's, -3 for the magic-user's on one target, -1 on two),
 			# is unaffected anyway with record 0x9F or 0x6C over 1, and then the add-effect
 			# routine (0x2C540) runs its resistances (d100s), saved or not. (Combat Chat 10,
 			# Player 8's 4:2 3,11: LIRA's elven d100 came after her save.)
-			var bonus: int = [0, -3 if id == 49 else -2, -1, 0, 0][mini(targets.size(), 4)]
+			var bonus: int = [0, -2 if id == 23 else -3, -1, 0, 0][mini(targets.size(), 4)]
 			for n in range(targets.size() - 1, -1, -1):
 				var j: int = targets[n]
 				var t: PartyMember = c.combatants[j].who
 				var kept := save(t, table.field(id, 9), bonus, m)
-				if (t.raw[0x9F] if t.raw.size() > 0x9F else 0) > 1 or t.size > 1:
+				if id != 94 and ((t.raw[0x9F] if t.raw.size() > 0x9F else 0) > 1 or t.size > 1):
 					kept = true
 				var blocked := resists(t, SpecialAffects.PARALYZED)
 				if kept or blocked:
@@ -924,7 +1052,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			# + level / 2, not the rule book's (level + 1) / 2 missiles: at level 1 no damage
 			# and no dice (lab 2026-11-14, a QUICK Bakshi's missile drew nothing).
 			var n := lvl / 2
-			if not OriginalBugs.on():
+			# Curse's own handler has the fix (Talonius' Curse magic.pas SpellMagicMissile, read only: (level + 1) div 2;
+			# Combat Chat 93, h5's draw 1051: FAELAR, magic-user 9, five d4 in the original, ours four).
+			if not OriginalBugs.on() or GameData.game().get("missile_half_up", false):
 				n = (lvl + 1) / 2     # bug #1's fix: one missile at levels 1-2, one more every two levels
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
@@ -1001,6 +1131,28 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
 				else:
 					c._hurt(j, c.roll(2, 8, "slay living") + 1, 0, true)
+		84:         # Curse's Fear (Talonius' Curse magic.pas SpellFear and effhndlr.pas EffFear, read only; Combat Chat 93,
+			# h5's draw 815): the cone's figures (cone_spells: 3 rays, 6 long) in order, each a save vs spells: failed,
+			# effect 142 for the spell's time, "RUNS IN TERROR", forced to flee (the turned flag), quick, a player
+			# character's control byte 0xB3 if under 0x80, its target dropped; made, "IS UNAFFECTED". (EffFear's end,
+			# control and quick back to 0, is not run yet.)
+			for j in targets:
+				var tm: PartyMember = c.combatants[j].who
+				if not save(tm, 4, 0, m):
+					# The add's resistances (condition 9: an elf's d100, magic resistance, 129) may refuse the effect
+					# ("IS UNAFFECTED"); the flight below is set either way, as SpellFear does.
+					if resists(tm, 142):
+						c.message.emit("%s IS UNAFFECTED" % tm.name)
+					else:
+						SpellCaster.add_affect(tm, 142, id, dur, 0)
+						c.message.emit("%s RUNS IN TERROR" % tm.name)
+					c.combatants[j].turned_undead = true
+					c.combatants[j].quick = true
+					if tm.morale <= 0x7F:
+						SpellCaster.set_control(tm, 0xB3)
+					c.combatants[j].target = -1
+				else:
+					c.message.emit("%s IS UNAFFECTED" % tm.name)
 		98:         # Curse's Wand of Defoliation (Combat Chat 91)
 			_defoliate(i, id)
 		65:         # Wand of Magic Missiles: 2d4+2
@@ -1224,6 +1376,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 	if dmg > 0 and magic_kind and SpecialAffects.magic_resists(t, table.level(id),
 			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
 		dmg = 0
+	if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
+		return                  # Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
 	if image_takes_it(t, id):
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
 	if dmg <= 0:
