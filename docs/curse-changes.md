@@ -502,7 +502,8 @@ Not yet checked in DOSBox unless it says so.
   tile 7 where Pool has 3. Ours: the dungeon build per game.
 - As Pool: the dungeon arena otherwise, the walls, the tile set (6 random tiles, not 5), placement (`placement.gd` as
   Pool).
-- *Worth a DOSBox look first:* a short-of-movement step into a cost-2 or -4 square; a thief in chain mail backstabbing
+- *Worth a DOSBox look first:* (a short-of-movement step into a cost-2 or -4 square: seen, Combat Chat 81, refused with
+  CAN'T GO THERE; built main chat 193); a thief in chain mail backstabbing
   an orc and not a troll; a monster's fireball beside its own side; a knight's-move facing; items 97, 98, 100, 101's
   names; a hugger beside a fleeing member.
 
@@ -1416,7 +1417,8 @@ Not yet checked in DOSBox unless it says so.
   (menucore above), its cell from two 32-entry tables by the location number the script keeps at 0x4CA1, shown only on
   the overland picture (not a village), the background saved under it. Ours: the overland mode for Curse (content
   tables).
-- *Worth a DOSBox look first:* the overland cursor's blink and colour.
+- *Worth a DOSBox look first:* none left here (the overland cursor's blink: seen at the green-robed group's menu, main
+  chat 193, blink.py: about 0.3 s off, then 0.5 s white and 0.3 s off, as ours' game.json blink_ms).
 
 **gameio, gameinit, gameboot, intro, copyprot** (main chat 170; a reading agent's lines, spot-checked: the speed, the start square, the key discards, the abyss)
 - *Keys* (ReadGameKey, PollGameKeys, DiscardPendingKeys): during waits Curse takes one waiting key through the reader
