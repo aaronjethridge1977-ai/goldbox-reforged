@@ -163,10 +163,33 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    three more rules: the load's flag stands through every NEW_ECL from the overland's init (the per-visit cells
    0x4C00-0x4C1F and 0x7F79-0x7F82 kept: the journey's hours 0x4C06 = 6); a block loads into a cleared script bank
    (ecl.json `script_bank_cleared`); after an overland load no map is in memory (a NEW_ECL's square byte reads 0).
-   **Not yet:** step (4)'s rest (LOAD FILES outdoors, ENCOUNTER MENU's outdoor drawing, a fight from the map and the
-   picture after it, no figure off the 3D view); (5) CLEAR BOX's redraw; a NEW_ECL into a city's 3D area from the map
-   (ENTER CITY at Zhentil Keep, the Pit) and back; a journey with an encounter; Escape at JOURNEY ON's list (ours
-   picks the first place: not checked in DOSBox).
+   **Main chat 192, built (steps 4 and 5; checks 707, 708; lab check 706 unsealed):** **a fight from the map**
+   (DOSBox, p113v3's Voonlar, dice 11111111, JOURNEY ON YULASH TRAIL: the Zhentil patrol): the text over the overland
+   picture, "A BATTLE BEGINS..." on row 24 with the picture still up and the text box cleared, then the arena: Curse's
+   wilderness field (`scripts/game/curse_wild.gd`; combatst.pas BuildWildernessArena, read only; START.EXE DS 0x0354
+   the class byte by the place number in 0x4CA1, DS 0x26A8 the 65 terrains: cost, clearance, blocking, picture):
+   grass; a river (class 0x20: 35%, 0x10: 75%) from column 34 - 5d4 down to the right with d20 fords; trees (10%
+   +/- by class, a second roll for the one-cell kind); the ground's features by a weight's five odds. The first menu's
+   screen equals DOSBox's cell for cell (`ov/f_007`, ours with --anim) but the rope's knots (Combat's, board). The
+   view opens on figure 1 as placed on the fight's own field. After the fight: THE PARTY HAS WON, the treasure, the
+   overland picture drawn again and the edge's text and menu (equal but the fight's HP). **The fight itself differs**
+   (check 706: HP, arrows, the clock): terrain step costs (2 and 4 outdoors) aren't in ours' combat (Combat's,
+   board). **Enter at a script menu:** Curse's MENU_HORIZONTAL of several words takes Enter as its lit word (DOSBox
+   three times; the rebuild reads otherwise: the GOG game's rule kept; game.json menus.enter_takes_lit). **0x4BE6
+   held:** a script's write to it keeps the screen until CLEAR_BOX, PICTURE, NEW_ECL or COMBAT (DOSBox: "YOU ENTER
+   THE PIT." over the overland picture; EclVM.view_held). **Into a 3D area and back:** Yulash's ENTER CITY is "TOO
+   HEAVY" after the Pit's start (0x4C5B); SEARCH AREA enters the Pit (NEW_ECL 17; check 707), its back door facing W
+   leads out to the map ("AS YOU DEPART, A HUGE FORCE OF ZHENTIL KEEP TROOPS INVADES THE CITY FROM THE NORTH.":
+   check 708); both saves equal the original's byte for byte. **(5) CLEAR BOX** (EclClearBox): the frame, the list and
+   the place line redrawn, the view black inside its frame until an op redraws the view or the script stops (DOSBox,
+   Yulash's first entry, 0x4C5B and 0x4C40 poked in a lab save: SNEAK IN's horse pages). **The backdrop** (view3d
+   DrawBackdrop): SKY.DAX 250-252, the horizon picture (the cobbled ground) always, the sun and north sky under an
+   open light-cyan sky (DOSBox, Yulash facing W and E at 04:01: equal cell for cell but ours' automap). **Escape at
+   JOURNEY ON's list** takes the lit place (VOONLAR), as ours: seen, no change.
+   **No figure off the 3D view:** every SPRITE_START on the map (ECL1 blocks 80-82) runs straight into COMBAT; the
+   "A BATTLE BEGINS..." screen equals DOSBox's (the overland picture up, the box cleared, no figure). **ENCOUNTER
+   MENU** is not used by the overland's blocks (80-82): nothing to draw outdoors. **Not yet:** a journey with a menu
+   encounter (the green-robed group's ATTACK TALK IGNORE, 0x9946) seen in DOSBox.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 192: 707-708 (Curse 1:overland, the Pit from the map and back); 706 in the lab
+
+All from the original's save after the Zhentil patrol at Yulash's edge (lab `data/c192/ck20/F`, as G; made from
+`p113v3_voonlar_full` with JOURNEY ON, YULASH, TRAIL, the patrol on QUICK, CONTINUE BATTLE NO, the treasure left, CAMP
+SAVE), the dice 11111111 after the load on both sides (`data/c192/ck21/orig.sh`; a run continued from the patrol had
+the Pit's arrival roll come up a fight). Each save equal the original's byte for byte but the names' leftover bytes.
+- **707 (game state; new area, Curse's main path):** ENTER CITY by Enter ("THE COMBAT IS TOO HEAVY TO ENTER.": 0x4C5B
+  set; Curse takes Enter as a several-word script menu's lit word, Pool doesn't), SEARCH AREA ("YOU ENTER THE PIT.":
+  0x4BE6 = 1 written, the overland picture kept until NEW_ECL 17), the Pit's texts, ENCAMP SAVE.
+- **708 (game state; new area):** as 707 into the Pit, then turn W and step through the back door: ECL3 block 17's
+  on-move (0x4C5B = 255, NEW_ECL 81), "AS YOU DEPART, A HUGE FORCE OF ZHENTIL KEEP TROOPS INVADES THE CITY FROM THE
+  NORTH.", the edge's menu, CAMP SAVE.
+- **706 (lab only, unsealed: `data/c192/chk706`):** p113v3's Voonlar, JOURNEY ON YULASH TRAIL, the patrol on QUICK
+  (quickall, CONTINUE BATTLE NO), the treasure left, CAMP SAVE. Curse's wilderness field now equals the original's;
+  the fight still goes another way (9 differences: HP, FAELAR's arrows, the clock): Curse's terrain step costs aren't
+  built (Combat's; board). Main's number 706 kept for it.
+
 ## Chat 191: 704-705 (Curse 1:overland, the overland map after a load)
 
 Both from the Player's `p2start/p113v3_voonlar_full` (ECL1 block 81, 0x4BE6 = 0, at Voonlar's edge; as G), the dice
