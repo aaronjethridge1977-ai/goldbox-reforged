@@ -584,6 +584,10 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 				k = "t"
 			elif act in ["guard", "delay", "done"]:
 				k = "d"
+				# `ask` (Combat Chat 98): a DELAY spends its entry and the member's turn later in the round is asked again
+				if act == "delay" and plan.ask != "" and cur.has("i"):
+					used["%d:%d" % [cur.i, rnd]] = true
+					asked.erase(tk)
 			else:
 				if act != "quick":
 					print("   PLANFIGHT round %d %s: %s not on the menu (%s): QUICK" % [rnd, who.name, act, ",".join(items)])
@@ -607,6 +611,10 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 ## .tmp and renames it) added to the plan for this member, wave and round.
 static func _ask(main: Node, plan: Dictionary, cs, who: PartyMember, rnd: int, wave: int) -> void:
 	var base := "%s/f%02d_r%02d_%s" % [plan.ask, wave, rnd, who.name.replace(" ", "_")]
+	# asked again in the same round (after a DELAY, Combat Chat 98): the old field first, then its orders
+	for ext in [".json", ".orders"]:
+		if FileAccess.file_exists(base + ext):
+			DirAccess.remove_absolute(base + ext)
 	var f := FileAccess.open(base + ".json", FileAccess.WRITE)
 	if f == null:
 		push_warning("planfight: can't write " + base + ".json")
