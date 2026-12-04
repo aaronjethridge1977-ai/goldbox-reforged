@@ -43,7 +43,9 @@
 		"return_exits": true,
 		"damage_full_on_save": true,
 		"rob_item_chance_third": true,
-		"load_char_not_found": true
+		"load_char_not_found": true,
+		"script_bank_cleared": true,
+		"_about_script_bank_cleared": "Main chat 191 (check 705; Talonius' Curse eclmenu LoadEclScript, read only): a block loads into a cleared script bank (Pool's keeps what a longer block left past its end). DOSBox: after a TRAIL from Voonlar (ECL1 81) into block 80, the save's image past 80's end is 0."
 	},
 	"press_text": "PRESS BUTTON OR RETURN TO CONTINUE."
 }

@@ -47,7 +47,7 @@ const NAMES_AT := 0x3209
 
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
-		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = []) -> bool:
+		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = []) -> bool:
 	letter = letter.to_upper()
 	# Main chat 182: the game's own layout (content/<game>/game.json "save"; Pool's when it gives none). Curse's
 	# (Talonius' Curse saveload.pas SaveGame, read only; DOSBox saves in the lab): 0x335D bytes, the same cells,
@@ -77,7 +77,8 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 	if walls_at >= 0:
 		# The state before the camp (4 the 3D view, 3 the overland, as after the last area change; after a load the
 		# original has the saved one there until the next: its LOAD overwrites the byte unread) and the camp's (2).
-		var states: Array = GameData.game().get("save", {}).get("camp_states_3d" if view == 1 else "camp_states_overland", [2, 2])
+		if states.size() != 2:
+			states = GameData.game().get("save", {}).get("camp_states_3d" if view == 1 else "camp_states_overland", [2, 2])
 		s[POS_AT + 5] = int(states[0])
 		s[POS_AT + 6] = int(states[1])
 		for i in 3:

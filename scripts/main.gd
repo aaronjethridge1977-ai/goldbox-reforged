@@ -78,6 +78,12 @@ var _menu_was_wild := false
 ## A Curse overland load's wall-set words from its save's tail (ids, then slots), saved again until a script loads wall
 ## sets (main chat 191); [] otherwise.
 var _overland_tail := []
+## A Curse overland load whose init is still running (it waits at its menus): NEW_ECLs from it keep the per-visit cells
+## (_enter_script; main chat 191).
+var _load_chain := false
+## Curse: no 3D map in memory since an overland load (the original's map buffer is empty): a square's byte reads 0
+## (NewEclDone's GetMapEvent; DOSBox, check 705: 0x3205 0 after a journey). Cleared when a 3D map loads.
+var _no_map := false
 ## The script blocks the original runs in its wilderness modes (0x49FA 2-4: GAME.OVR 0x3F4C, from the
 ## block number 0x84DC); every other block, 6:19's cave among them, is mode 1 (3D) though ours shows
 ## some of them over the band.
@@ -2087,7 +2093,7 @@ func _save_original(letter: String) -> bool:
 	var ok := OriginalSave.write(_game_path, letter, _vm_file, mem, _vm.read_byte(EclVM.PARTY_X),
 		_vm.read_byte(EclVM.PARTY_Y), _vm.read_byte(EclVM.PARTY_DIR), _party, true, hi,
 		2 + _vm.overland_band if _vm.on_overland else 1, _vm.read_byte(EclVM.WALL_AHEAD),
-		_vm.read_byte(EclVM.SQUARE_INFO), wall_words)
+		_vm.read_byte(EclVM.SQUARE_INFO), wall_words, [_vm.prev_ifc, 2] if _off_3d() else [])
 	var qol := {"visited": _automap.to_save(), "offers": PackedStringArray(_vm.shown_texts.keys()),
 		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save()}
 	if label != "":
@@ -2251,8 +2257,15 @@ func load_original_save(letter: String) -> bool:
 	# loaded: DOSBox, the Player's p113v3_voonlar_full loaded, ENTER CITY, LEAVE, CAMP SAVE: 0x93 and 3/1, 8/2, none,
 	# the last 3D area's. Kept until a script loads wall sets again.
 	_overland_tail = []
+	_load_chain = false
+	# The interface state (EclVM.ifc_state): LoadGame keeps the saved one as the state before (0x3207), the game loop
+	# sets the overland's or the 3D view's by the cell (Talonius' Curse saveload, eclvm GameLoop, read only).
+	_vm.prev_ifc = s[0x3207]
+	_vm.ifc_state = 4 if view_3d else 3
 	var walls_at := GameData.save_offset("wall_sets", -1)
+	_no_map = false
 	if not view_3d and _overland_flag_game() and walls_at >= 0:
+		_no_map = true
 		_vm.area_deco = []
 		for i in 6:
 			_overland_tail.append(s.decode_u16(walls_at + 4 * (i % 3) + (2 if i >= 3 else 0)))
@@ -2291,6 +2304,8 @@ func load_original_save(letter: String) -> bool:
 	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0 \
 			and not _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.NEW_ECL]):
 		_vm.state = EclVM.State.DONE
+	else:
+		_load_chain = true       # the original's "loaded a saved game" until that init returns (_enter_script)
 	_vm.typewriter = true    # chat 118: the original loads through its start (GAME.OVR 0xE974 sets DS:0x4A00)
 	_rider_n = 1             # chat 120: the wilderness's rider as after an original load
 	_rider_at = []
@@ -2318,6 +2333,8 @@ func _shown_from_save(keys) -> void:
 func _quick_load() -> void:
 	_record_start("quick")
 	_overland_tail = []
+	_load_chain = false
+	_no_map = false
 	var cfg := ConfigFile.new()
 	if cfg.load(_save_path()) != OK:
 		_status.text = "No quick save yet (F2 in walk mode saves)."
@@ -2874,7 +2891,7 @@ func _sync_position_to_vm(direction: int) -> void:
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
 	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0):
-		_vm.write_byte(EclVM.SQUARE_INFO, map.flag(_pos.x, _pos.y))
+		_vm.write_byte(EclVM.SQUARE_INFO, 0 if _no_map else map.flag(_pos.x, _pos.y))
 	# Not the wall ahead (0xC04E, DS 0x6AB0): the original writes it only on a step, a turn, CALL
 	# 0xC01E / 0xC018 and a load (chat 61, _write_wall_ahead); an arrival, a script's jump and a
 	# fight leave the last step's value.
@@ -3335,6 +3352,8 @@ func _script_delay() -> float:
 
 ## Shows what a script run produced and carries on with whatever it was waiting for.
 func _after_vm() -> void:
+	if _load_chain and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+		_load_chain = false      # the loaded block's init (and its NEW_ECLs) came to rest (main chat 191)
 	_follow_area_map()
 	if _automap.full_open and _vm.state not in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR, EclVM.State.NEW_ECL]:
 		# P109 (Jeremy): a script's text, menu or fight (a random encounter) closes the full map, so what it asks
@@ -4282,7 +4301,11 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 	# A loaded save keeps them for its init (lab, chat 16: a game saved down Kuto's Well, 0x4A10 = 1,
 	# loads in the original down the well: 8:29's init loads map 32 when 0x4A10 is 1; zeroed, it
 	# loaded the top, map 29).
-	if not loading:
+	# Main chat 191 (check 705; Talonius' Curse eclvm GameLoop and NewEclDone, eclmenu EclInit, read only): the zeroing
+	# below is skipped while the load's flag stands, until the loaded block's init returns to the walking loop. ECL1's
+	# init is the whole overland, so every NEW_ECL from it (a journey through block 80) keeps them: DOSBox, a TRAIL
+	# from Voonlar to Shadowdale after a load kept 0x4C06 (the journey's hours, 6) and 0x4C08 (2).
+	if not loading and not _load_chain:
 		for a in range(0x4A00, 0x4A20):
 			_vm.write_byte(a, 0)
 		# Main chat 166: and 0x6E79-0x6E82, the scripts' scratch cells (menu answers, the encounter's draws), in the same
@@ -4347,6 +4370,7 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 	if follow_map and not _vm.on_overland and not _vm.area_map.is_empty() and _vm.area_map[0] < 127:
 		for i in _maps.size():
 			if _maps[i].id == _vm.area_map[0]:
+				_no_map = false
 				_map_index = i
 				# Loading the area again brings back its doors as the data has them (a bashed
 				# door stays open only until then, as in the original).

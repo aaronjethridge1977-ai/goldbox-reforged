@@ -293,6 +293,8 @@ func copy_from(src: EclVM) -> void:
 	overland = src.overland
 	overland_band = src.overland_band
 	on_overland = src.on_overland
+	ifc_state = src.ifc_state
+	prev_ifc = src.prev_ifc
 	block_key = src.block_key
 	_at = src._at
 	_menu_at = src._menu_at
@@ -306,6 +308,11 @@ func copy_from(src: EclVM) -> void:
 func load_script(block: PackedByteArray, key: String = "") -> void:
 	block_key = key
 	ecl = EclScript.decode(block)
+	if EclScript.rule("script_bank_cleared"):
+		# Curse's LoadEclScript clears the bank first (content/<game>/ecl.json rules; main chat 191, check 705).
+		for i in OriginalSave.SCRIPT_BYTES:
+			if EclScript.BASE + i < mem.size():
+				mem[EclScript.BASE + i] = 0
 	for i in ecl.code.size():
 		if EclScript.BASE + i < mem.size():
 			mem[EclScript.BASE + i] = ecl.code[i]
@@ -717,9 +724,20 @@ func read_var(addr: int) -> int:
 
 ## A script's variable write (GAME.OVR 0x814A): the whole value (16 bits) into a cell, a byte
 ## elsewhere.
+## The interface state as Curse's WriteGbvm keeps it (main chat 191; Talonius' Curse eclmenu, read only): a script's
+## write that changes the 3D-view cell makes the state before it `prev_ifc` and the new one 3 (the overland, for 0) or
+## 4 (the 3D view); the engine's own write of 1 on a block load (EclInit) changes neither. A camp save on the overland
+## keeps prev_ifc at 0x3206 (DOSBox, checks 704-705).
+var ifc_state := 4
+var prev_ifc := 4
+
+
 func write_var(addr: int, value: int) -> void:
 	addr &= 0xFFFF
 	value &= 0xFFFF
+	if addr == VIEW_3D and mem[addr] != (value & 0xFF):
+		prev_ifc = ifc_state
+		ifc_state = 3 if value == 0 else 4
 	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300 and _char_set(addr - CHAR_WINDOW, value, true):
 		return
 	if not is_cell(addr):
