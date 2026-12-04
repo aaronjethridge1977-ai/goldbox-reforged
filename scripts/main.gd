@@ -135,6 +135,7 @@ static var lab_keys := "--lab" in OS.get_cmdline_user_args() \
 const LAB_KEYS := [KEY_N, KEY_O, KEY_B, KEY_F4, KEY_F9, KEY_F12, KEY_G]
 var _view_img: Image
 var _arrival_held: Image = null    # the old area's view while a Curse arrival's init waits (main chat 194)
+var _arrival_calls := 0             # EclVM.redraw_calls when it was kept
 var _area_view := false            # AREA: the overhead map in the view window
 var _automap: Automap               # QoL: mini-map (M) and full map (F) of visited squares
 
@@ -4380,12 +4381,14 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 	var from_wild := _vm.on_overland and arrive
 	# Main chat 194 (DOSBox, check 712: Tilverton's guild to the sewers): in Curse an area entered from another 3D
 	# area keeps the old view on screen while the init waits (the sewers' entry text over the guild's door); the new
-	# view comes once the init is done. Only an entry from the overland redraws once the init has loaded both its map
+	# view comes once the init is done, or at its CALL that redraws the view (ECL2.4's before "YOU ARE ENTERING THE
+	# HIDEOUT.", check 713). Only an entry from the overland redraws once the init has loaded both its map
 	# and its walls (Talonius' Curse eclvm.pas, read only: the redraw asks the overland as the state before).
 	_arrival_held = null
 	if arrive and not loading and not from_wild and _view_img != null and not _vm.on_overland \
 			and GameData.game().get("arrival_view_after_init", false):
 		_arrival_held = _view_img
+		_arrival_calls = _vm.redraw_calls
 	_vm.begin_arrival()
 	_vm.start(4)
 	if from_wild and not _vm.on_overland and not _vm.text_changed:
@@ -4784,7 +4787,8 @@ func _show() -> void:
 		else:
 			vpos = _stale_view[0]
 			vface = _stale_view[1]
-	if _arrival_held != null and not (_vm.running_entry == 4 and _vm.state in [EclVM.State.MENU, EclVM.State.WAIT, EclVM.State.INPUT]):
+	if _arrival_held != null and (_vm.redraw_calls != _arrival_calls
+			or not (_vm.running_entry == 4 and _vm.state in [EclVM.State.MENU, EclVM.State.WAIT, EclVM.State.INPUT])):
 		_arrival_held = null
 	if _arrival_held != null:
 		_view_img = _arrival_held
