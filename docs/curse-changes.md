@@ -205,7 +205,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    1-31 reuse the pictures with other rules, and ours had walked and seen through tree tops. Check 706 traced against
    the original's dice: equal for 3559 draws, then a fighter's arrow at FAELAR hits the original's rear AC (Curse's
    facing after a blow: section 8, Combat's).
-   **Main chat 194, the coverage pass of the Player's route (checks 712-718; each from a Player save, the original's
+   **Main chat 194, the coverage pass of the Player's route (checks 712-719; each from a Player save, the original's
    side from a fresh load with the dice, saves equal byte for byte, screens cell for cell but ours' automap):** 712
    the guild's last door into the sewers (ECL2.3), 713 the sewers into the Fire Knives' hideout (ECL2.4), 714 Hap from
    the map (ECL5.49), 715 Hap's gate back to the wilderness, 716 Yulash (ENTER, ASK PERMISSION, the horseman's 5
@@ -220,7 +220,10 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    picture while a picture is up under the same head (Yulash's guards' walk, ecl.json figure_same_head_not_redrawn)
    and never inside the encounter menu (encounter_figure_no_picture: Myth Drannor's thri-kreen stays a figure through
    WAIT, PARLAY and its question: eclmenu DisplayMonster, read only); the training hall's member list puts the shared
-   highlight on the first word (the village menu after HALL comes back on INN: menucore MenuVertical, read only).
+   highlight on the first word (the village menu after HALL comes back on INN: menucore MenuVertical, read only). The
+   temple keeps the shared highlight as it opens and takes Enter for the lit word (719: Hillsfar's TEMPLE on APPRAISE;
+   temple.pas, read only; game.json temple open_keeps_lit, menus enter_takes_lit). Not built: Curse's APPRAISE page
+   (money.pas AppraiseMenu: its own layout and gem roll; known-differences).
    Seen, no check: the Cave of the Dracolich from Hap's gate (YES, CAVES: "YOU HAVE ENTERED AN ANCIENT LAVA TUBE.")
    equal DOSBox's to the salamanders' fight, which starts at once (no camp before it; the fight's first screen: a
    look for Combat).

@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 194: 712-718 (Curse: the coverage pass of the Player's route: the sewers, the hideout, Hap, Yulash, Myth Drannor, Ashabenford)
+## Chat 194: 712-719 (Curse: the coverage pass of the Player's route: the sewers, the hideout, Hap, Yulash, Myth Drannor, Ashabenford, Hillsfar)
 
 Each from the Player's save at that point of its Curse route (`~/gbr/player_lab/.lab/player/saves/p2start/`), the
 original's side from a fresh load with the dice 11111111 (`data/c194/ckorig.sh <work dir> <save> <keys>`: putas.py,
@@ -194,6 +194,10 @@ and the overland square's blink.
   a step. Found: the close-up picture in the encounter menu.
 - **718 (display):** p95b3_asha: ENTER, HALL, BEGIN ADVENTURING, LEAVE, CAMP SAVE. Found: the menu's highlight after
   the hall.
+- **719 (display):** p101d2_hillsfar_ready: ENTER (Hillsfar's village, 7,15 E on the place line), INN ("BEGONE
+  ZHENTRIM SCUM"), TEMPLE (it opens with APPRAISE lit: the shared highlight as TEMPLE left it), EXIT, LEAVE, CAMP SAVE.
+  Found: the temple's highlight and its Enter. Not in the check: Enter on APPRAISE opens Curse's own APPRAISE page
+  (known-differences).
 
 ## Chat 193: 709-711 (Curse 1:overland: the green-robed group; Zhentil Keep from the map and back); 706 traced
 
