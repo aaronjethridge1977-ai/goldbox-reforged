@@ -175,6 +175,18 @@ func outcome() -> int:
 	# Every enemy dead or gone: the fight ends at once (QoL, decided 2026-11-10). With some
 	# only down (dying, unconscious) the original plays out the round and then asks
 	# CONTINUE BATTLE (next_turn; checked roll for roll in the lab, 2026-11-14); NO wins.
+	if time_up:
+		# The limit reached (postcbt.pas DetermineCombatResults): won when a party member stands okay or animated (no
+		# foe need be down: Player 120's p120e0 scored it won with him 100/100); else lost, or fled if one got away.
+		for c in combatants:
+			var w: PartyMember = c.who
+			if c.team == 0 and not w.is_monster and not c.get("fled", false) \
+					and w.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED]:
+				return 1
+		for c in combatants:
+			if c.team == 0 and c.get("fled", false):
+				return 3
+		return 2
 	if standing(1) == 0 and (decided or (enemies_all_gone() and not lab_play_out())):
 		# After the fight (GAME.OVR 0x5AD8) the party lives on only if a player character (record +0x84 under 0x80:
 		# no NPC, no charmed member) stands on its side (status okay, animated or running); else THE MONSTERS
@@ -295,11 +307,28 @@ func _end_round() -> void:
 	_regenerate()
 	if magic:
 		magic.cloud_round()      # each figure in a Stinking Cloud saves (GAME.OVR 0xA0CE, after category 0x13)
+	# Curse's end test (combat.pas EndOfRound, after the round's effects): the counter (the rounds played) at the limit.
+	if _no_blow_rounds() > 0 and round_no >= blow_limit:
+		time_up = true
+
+
+## Curse's no-blow limit in rounds (0: none, Pool).
+func _no_blow_rounds() -> int:
+	return int(GameData.game().get("no_blow_rounds", 0))
+
+
+## An attack made (MakeAttack, melee or missile, hit or miss): the limit moves to the counter + 15. The original's
+## counter is the rounds already ended (0 in round 1).
+func _blow_made() -> void:
+	if _no_blow_rounds() > 0:
+		blow_limit = round_no - 1 + _no_blow_rounds()
 
 
 func start_round() -> void:
 	if round_no > 0:
 		_end_round()
+		if time_up:
+			return
 	else:
 		_battle_start_powers()
 		_count_enemy_health()     # the fight's setup (GAME.OVR 0xE550)
@@ -381,6 +410,8 @@ func next_turn() -> int:
 			# plays another round. (Combat Chat 8: ours also asked when every enemy standing was
 			# on the run; Tyranthraxus, his morale failed, breathed and fought on.)
 			_end_round()
+			if time_up:
+				break
 			if round_no > 0 and asked_round != round_no and standing(1) == 0:
 				asked_round = round_no
 				if lab_watch_effects:
@@ -543,6 +574,12 @@ func delay_cast(i: int, d: int) -> void:
 
 
 var ended_round := -1           # the round whose end has been played (_end_round)
+## Curse's no-blow limit (game.json "no_blow_rounds"; Combat Chat 97, Talonius' Curse read only: combatst.pas sets the
+## limit to 15 as a fight starts, cbtacts.pas MakeAttack to the round counter + 15 at every attack, combat.pas
+## EndOfRound ends the fight once its counter reaches it). Seen by the Player (Player 120, p120d0 and p120e0: NESSA alone
+## out of every foe's reach, the fight ended after 15 rounds without a blow and was scored won). Pool has none (v1.3).
+var blow_limit := 15
+var time_up := false
 ## DELAY (the original's DONE menu): the active combatant acts again after everyone else
 ## this round, keeping what it has left. Once a round.
 func delay() -> bool:
@@ -856,6 +893,7 @@ func shoot(i: int, j: int) -> void:
 		return
 	a.target = j
 	a.struck = true                # (the attack routine 0x13C01, as attack())
+	_blow_made()
 	_note_attack(a, t)
 	if t.received < 3:
 		t.dir = face_dir(t, a)
@@ -1724,6 +1762,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 	var tm: PartyMember = t.who
 	var behind := free
 	a.struck = true                # the attack routine 0x13C01 sets record +0x108 byte 8
+	_blow_made()
 	if not free:
 		# Whoever it attacks becomes its target (GAME.OVR 0x14126; a free attack puts the old
 		# one back, 0x13402).
