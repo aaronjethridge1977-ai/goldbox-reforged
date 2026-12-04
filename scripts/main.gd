@@ -3124,7 +3124,7 @@ func _on_timer() -> void:
 		return
 	# End of a script DELAY: an approaching figure that has arrived becomes its portrait.
 	_busy = false
-	if _vm.sprite_id >= 0 and _vm.sprite_distance == 0 and not _vm.on_overland:
+	if _vm.sprite_id >= 0 and _vm.sprite_distance == 0 and not _vm.on_overland and not _vm.figure_kept:
 		_event_image = _event_picture(_vm.sprite_head, _vm.sprite_picture)
 		_vm.sprite_id = -1
 	_vm.resume()
