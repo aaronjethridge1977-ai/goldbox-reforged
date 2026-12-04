@@ -2669,6 +2669,12 @@ func _approach(i: int) -> String:
 	# on 24,10-24,11, its own square NW of him, where ours aimed W at 24,11).
 	var pair := [c.cell, combatants[c.target].cell]
 	var base := wedge_dir(pair[0], pair[1])
+	# Curse's approach aims by the eight sectors (dir_to; Talonius' Curse v1.3 combatai.pas AiMoveStep calls
+	# cbtacts.pas DirTowardTarget, read only; Combat Chat 92, h5's draw 574, DOSBox held at 572 with the arena and the
+	# figures read: a minotaur at 34,16 for a target at 26,12 aimed north-west, all five tries blocked, it stayed;
+	# Pool's wedges said west and ours stepped south).
+	if GameData.game().get("approach_sectors", false):
+		base = dir_to(pair[0], pair[1])
 	# Pattern p is row p - 1 (the original's table at DS:0x02AE, read in side chat 2: pattern p
 	# takes bytes p * 5 + 1 .. p * 5 + 5; ours read the row of p + 1).
 	var turns: Array = PATTERN_TURNS[c.pattern - 1]
@@ -3333,7 +3339,15 @@ func _eye_rays(i: int) -> void:
 						if magic != null:
 							var plan := magic._ai_plan(i, bit_id[1], true)
 							if not plan.is_empty():
+								# At once, and the turn goes on (CastSpell, not the combat cast: no casting time,
+								# no end of the turn; Combat Chat 92, h5's round 2: ours' beholder "BEGAN CASTING" its
+								# Fear and Slow, the original's went off at once).
+								var kept := [c.moves, c.attacks, c.get("resolving", false)]
+								c.resolving = true
 								magic.cast(i, bit_id[1], plan.cell, plan.picked)
+								c.moves = kept[0]
+								c.attacks = kept[1]
+								c.resolving = kept[2]
 						break
 		elif j >= 0 and not combatants[j].down:
 			c.target = -1     # C10 fixed: the line is blocked

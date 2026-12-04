@@ -991,6 +991,16 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			var dmg := c.roll(3, 10, "ice storm")
 			for j in targets:
 				_damage(i, id, j, dmg, 3)
+		76:         # Curse's Slay Living (Talonius' Curse magic.pas SpellSlayLiving, read only; Combat Chat 92, h5's draw
+			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
+			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
+			# 2d8 + 1. (The target's condition-9 effects that cancel it are not read yet.)
+			if not targets.is_empty() and not c.combatants[targets[0]].down:
+				var j: int = targets[0]
+				if not save(c.combatants[j].who, 4, 0, m):
+					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
+				else:
+					c._hurt(j, c.roll(2, 8, "slay living") + 1, 0, true)
 		98:         # Curse's Wand of Defoliation (Combat Chat 91)
 			_defoliate(i, id)
 		65:         # Wand of Magic Missiles: 2d4+2
