@@ -911,7 +911,7 @@ func shoot(i: int, j: int) -> void:
 			var dmg := maxi(roll(dice[0], dice[1], "%s damage" % am.name) + int(dice[2]), 0)
 			var imaged: bool = magic != null and magic.image_die(tm)
 			var weapon: GameItem = gone if gone != null else am.readied_weapon(types)
-			if _banished(i, j, weapon):
+			if _banished(i, j, weapon, how):
 				if gone != null and types != null:
 					am.recalculate(types)
 				break
@@ -945,15 +945,23 @@ func _zero_hit_shown() -> bool:
 
 ## Curse's rakshasa (effect 130; Combat Chat 95: Talonius' Curse effhndlr.pas EffBanishByWeapon and cbtacts.pas
 ## ProcessAttackResult, read only): a shot whose missile is a quarrel (type 28) named with word 135 (record 0x31, the
-## third name word) takes it out at once (status gone): "<A> ATTACKS <T>" with no damage line, then IS KILLED.
-func _banished(i: int, j: int, missile: GameItem) -> bool:
+## third name word) takes it out at once (status gone). Seen (Combat Chat 96, DOSBox, mkmon rakshasas in Tilverton's
+## patrol, MARK's crafted quarrels, lab combat96/README): on a hit only, "<A> ATTACKS <T> HITTING FOR 0 POINTS OF
+## DAMAGE" (the damage left after the handler took its HP to 0), HP 35 to 0 in the same frame, and no other line.
+func _banished(i: int, j: int, missile: GameItem, how: String = "") -> bool:
 	var tm: PartyMember = combatants[j].who
 	if not tm.has_affect(SpecialAffects.CURSE_BANISH) or missile == null or missile.type != ItemTypes.TYPE_QUARREL:
 		return false
 	if missile.raw.size() <= 0x31 or missile.raw[0x31] != 135:
 		return false
-	message.emit("%s ATTACKS %s" % [(combatants[i].who as PartyMember).name, tm.name])
-	_ray_kill(j, SpecialAffects.GONE, "IS KILLED")
+	var t: Dictionary = combatants[j]
+	if t.down:
+		return true
+	message.emit("%s ATTACKS %s%s HITTING FOR 0" % [(combatants[i].who as PartyMember).name, tm.name, how])
+	tm.status = SpecialAffects.GONE
+	tm.hp = 0
+	t.down = true
+	_went_down(j)
 	return true
 
 
