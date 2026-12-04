@@ -32,7 +32,9 @@ var _field := 0                       # record offset being changed
 var _nibble := 0                      # 0 low (COLOR-1), 4 high (COLOR-2)
 var _back := "main"                   # the list NEXT PREV KEEP EXIT returns to
 ## Curse's SAVE <NAME>? (main chat 188, DOSBox lab data/c188/cr/a11.png): after IS THIS ICON OK? YES the page stays
-## with its grey cleared to black, the OLD and NEW icons and their words kept, and the creator's question on row 24.
+## under the normal palette again (the page shows the combat palette, 0 and 8 swapped: Talonius' Curse chargen.pas
+## CustomizePortrait, read only), so its grey turns black and the icons' outlines dark grey; the creator's question
+## on row 24.
 ## Keys pass through to the creator while it shows (backdrop()).
 var _question := ""
 var _menu_at := 0
@@ -90,7 +92,7 @@ func _icon_box(x: int, y: int, d: PackedByteArray, attack: bool) -> void:
 
 func _draw() -> void:
 	var g := _screen
-	g.img.fill(GameScreen.EGA[0 if _stage == "ask" else 8])
+	g.img.fill(GameScreen.EGA[8])
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 23, 22)
@@ -130,9 +132,23 @@ func _draw() -> void:
 			g.text(0, 24, "IS THIS ICON OK?", 13)
 			g.menu_line(24, ["YES", "NO"], 17)
 		"ask":
+			_swap_0_8(g.img)
 			g.text(0, 24, _question, 13)
 			g.menu_line(24, ["YES", "NO"], _question.length() + 1, 1)
 	g.update()
+
+
+## The combat palette's swap undone on a drawn page: black and dark grey change places.
+static func _swap_0_8(img: Image) -> void:
+	var k := GameScreen.EGA[0]
+	var d := GameScreen.EGA[8]
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c == k:
+				img.set_pixel(x, y, d)
+			elif c == d:
+				img.set_pixel(x, y, k)
 
 
 ## The SIZE list's first word: the size the NEW icon would switch to.
