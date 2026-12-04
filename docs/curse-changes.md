@@ -73,7 +73,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    new character goes to its file too; a game's save, its load and DROP delete each member's <NAME> files; a .GUY's
    member worked out again as it joins. **Seen** (lab `data/c184/guy`, `ck10`): the prompts' row 24 equal DOSBox's cell
    for cell; check 687 MATCH (ours' MAT2.GUY and the saved records equal the original's but heap pointers). Open: the
-   creator's "SAVE <NAME>?" question, DROP's three lines (docs/known-differences.md); the
+   creator's "SAVE <NAME>?" question (main chat 188: done), DROP's three lines (docs/known-differences.md); the
    Hillsfar import; memorized slots past 21, spell slots 4-5.
 3. **The character record and rules** (charhlp, classcal, fxengine, effhndlr, magic): **main chat 184: the spell table
    per game** (Combat Chat 90's reading: 100 names and 100 entries in Curse's START.EXE; the class byte mapped:
@@ -97,6 +97,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    CAST/MEMORIZE open (game.json menus.first_word_on_open, `EclVM.menu_first`; camp on SAVE, MAGIC on CAST seen):
    LEDERA's (fighter/magic-user) and SHARA's (cleric, both pages) camp MEMORIZE equal DOSBox cell for cell (lab
    data/c185/mag). Not yet seen: CAST's and SCRIBE's lists, DISPLAY, the VIEW sheet's SPELLS page.
+   **Main chat 188, done:** VIEW's menu without the "VIEW:" title (menus.view_title) and the ITEMS list's lit line in
+   inverse (columns 2 to the name's end): the camp's VIEW, ITEMS and End equal DOSBox cell for cell (lab data/c188/hl).
+   Open: the shops' and the treasure's lists (a look needs a save there).
 5. **Text timing** (textrend, blit): the per-character typing time per game; the timed pause's factor 0.100; a page
    key drops the keys typed ahead; keys typed during a load dropped; the text's background colour.
 6. **Towns: shops, temples, treasure** (shop, temple, money, postcbt): the price scale cell (x 4, x 2, half; scale 16's
@@ -777,7 +780,9 @@ Not yet checked in DOSBox unless it says so.
   HUMAN CHANGE CLASSES shown after TRAIN in a hall while the lit member is a human with no earlier class (game.json
   "party_menu"; seen at Tilverton's hall: with MATHEW or MARK lit, gone with LEDERA; ours' rows 12-24 equal DOSBox's;
   the change itself not built: H does nothing), BEGIN does nothing while 0x4CFD (the game won) is set (not yet seen); QUIT asks "Game not saved.
-  Quit anyway?"; J with a command-line word toggles free training. *Add character*: "Add from where?" Curse / Pool /
+  Quit anyway?" (**main chat 188, done**, check 697: after QUIT TO DOS's YES, with a party and the flag clear; a
+  finished save sets it, the menu's opening and any menu key but E and S clear it, so does leaving the camp; NO lit;
+  NO opens SAVE WHICH GAME: and goes back to the menu; seen at Tilverton's hall, lab data/c188/q); J with a command-line word toggles free training. *Add character*: "Add from where?" Curse / Pool /
   Hillsfar; a paladin won't join evil ("paladins do not join with evil scum"), a fourth ranger is refused ("too many
   rangers in party"), an evil one won't join a paladin ("will tolerate no evil!"). Ours: the import menu and the three
   refusals.
@@ -798,6 +803,12 @@ Not yet checked in DOSBox unless it says so.
   PLATINUM 300. The rebuild's 8,333 for a magic-user / thief (two classes) kept, not seen. Curse's age table: DS 0x404E.
   The draws: the random id, the age, six 3d6 each ability (Random(100) for 18/xx), each class's old gold dice, two
   rolls of each class's first hit dice, then two rolls of each trained class's die a level.
+- **Main chat 188: SAVE <NAME>? over the icon page** (CustomizePortrait runs under the combat palette, 0 and 8 swapped,
+  and puts the normal one back before the question: the page black, the icons' outlines dark grey; DOSBox cr/a11.png;
+  ours `IconEditor.backdrop()`). **The editor's own Curse look** (game.json "icon_editor"): PARTS 1ST-COLOR 2ND-COLOR
+  SIZE EXIT, the colour list's HAIR as FACE after 2ND-COLOR (from the code, not seen), the shared lit word inverse
+  (REROLL STATS?'s NO leaves it on 1ST-COLOR; IS THIS ICON OK? opens on NO), the boxes' edges (READY white, ACTION
+  light grey; the page's colour 0 shows dark grey): cr/a09-a11 against ours' cr/u2/v16-v18, every cell equal.
 - **Main chat 187: the load-time recalc stays out** (task 3): the original's LoadChar works RecalcClassStats, the
   attack level and the load out again; ours keeps the saved bytes. An honest save (the original's or ours') already
   holds them, so only a poked or hand-made record differs; ours' recalc misses the items' other powers (Combat's), and

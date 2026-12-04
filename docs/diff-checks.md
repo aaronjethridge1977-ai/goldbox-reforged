@@ -172,6 +172,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 188: 697 (Curse 2:1, the party menu's GAME NOT SAVED.  QUIT ANYWAY?)
+
+- **697 (input; new area):** 694-695's start (`data/c188/tr3/s82`, MATHEW poked by `cr/pokem.py` and TRAVIS's thief
+  skills by `q697/poke.py`: the original's load gives the Gauntlets' +10, ours keeps the saved bytes), the dice
+  11111111, into Tilverton's hall; E, Y at QUIT TO DOS, GAME NOT SAVED.  QUIT ANYWAY? (NO lit) N: SAVE WHICH GAME: B;
+  R (MATHEW to MATHEW.GUY); BEGIN, the hall's text, ENCAMP SAVE F. Before main chat 188 ours quit at YES (the check
+  ends with no save). Every record byte equal but memory pointers. Lab `data/c188/chk697`, the original's side
+  `q697/orig.sh` (shots o1-o4), the first look `q/` (h1-h5).
+
 ## Chat 187: 692-696 (Curse 2:1, CREATE NEW CHARACTER; TRAIN's thief skill items)
 
 All five from 690's start (`data/c187/tr/s`; ours' start with MATHEW's bytes as the original's load works them out:
