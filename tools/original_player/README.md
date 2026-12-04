@@ -1316,6 +1316,34 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 113 (2026-12-03): Curse: Dexam killed with nobody down (the fifth counted try); filmed for Jeremy
+
+Lab `p113/` (from `p112/`; new: `go.sh <run> <seed>` starts a try from `p108r2_door_full` with `p108_02_dexam.plan`
+and prints the first key turn; `filmkt.sh` replays a key-turn try from its seed and its orders files, copied into the
+new run's field folder before the start, and films display :97 once its X server is up). The Lead's 21:36 answer:
+option (1): Invisibility in camp, p107g5's rounds; a bad opening (a fighter down or stoned in round 1) reloaded at
+once and not counted (budget ~20), five counted tries. Round 1 every time as p107g5 (`p113/r1.txt`). Log `p113/reload.txt`.
+
+| try | seed | result |
+|---|---|---|
+| h1 | 61130101 | strikers standing after round 1 (medusa dead, c and e held, Haste on GARRET and ALWYN) but NESSA stoned; round 2 GARRET dead, ALWYN stoned as Dexam came to 27,14: **counted loss 1** |
+| h2 | 61130202 | the best opening (medusa dead, a b c held, all full; Haste on ALWYN); round 2 b and c dead, GARRET to 28,14 beside him; round 3 75 to 53, then he walked to 27,12 into our rows: GARRET and DURGIN disintegrated (status 8), ALWYN stoned, NESSA and FAELAR dead, one round: **loss 2** |
+| h3 | 61130303 | good opening (Haste GARRET, ALWYN; a b e held); round 2 the medusa and four minotaurs dead, Dexam to 27,13 beside the three fighters; DURGIN feared off; 75 to 45 by round 4, then GARRET stoned, TOMAS disintegrated: **loss 3** |
+| h4 | 61130404 | clean opening (b c held, Haste GARRET DURGIN ALWYN); round 2 GARRET killed a and struck him from 27,14, then ALWYN stoned, DURGIN dead, GARRET and TOMAS feared off (no key turn for round 3): **loss 4** |
+| h5 | 61130505 | medusa and minotaur a dead, b c e held in round 1; NESSA's Haste fell on minotaur a's cell (he had come to 27,13): **none of ours hasted**; round 2 all three fighters beside him: **DURGIN 75 to 49, GARRET 49 to 0: Dexam dead in round 2**; NESSA's Hold Monsters held d and h; round 3 NESSA's and FAELAR's Fireballs ended the fight. **Won, all six standing** (GARRET 75/90, TOMAS 41/49); "YOU RETRIEVE THE AMULET OF LATHANDER": `p2start/p113h5_dexam_won` (2,11 S) |
+
+**No opening was bad** (no reload needed): the five openings all left the fighters standing; the losses came in rounds
+2-4, from his rays once he stood beside our rows. The win came when he walked up to the three fighters in round 1 and
+they struck first in round 2 (*seen*, one run; at Dexam since Player 107: 40 tries, two clean kills, p107g5 and p113h5).
+
+**The film for Jeremy** (Lead's 21:36): `p113h5` replayed as `p113v2` (same seed, same orders files, OP_KEYDELAY 0.35;
+the end seed 5af3e7cf and every HP as h5's: exact), filmed at 15 fps from DOSBox's screen: `D:\ai_projects\
+goldbox-reforged\Claude outputs\dexam-best-try.mp4` (4:20, 1280x800; the fight begins ~0:48, DURGIN's blows ~1:55,
+GARRET's killing blow ~2:46; frames at 2:30 and 3:35 checked). Game footage: never committed.
+
+**Haste this run** (P7): h1 GARRET, ALWYN; h2 ALWYN; h3 GARRET, ALWYN; h4 GARRET, DURGIN, ALWYN (all reloaded: no age
+kept); **h5, the kept try: none of ours hasted** (a minotaur took it). Ages unchanged (as Player 112's list).
+
 ## Player 112 (2026-12-03): Curse: the Cave's way out read; the kit listed; Dexam five losses on p107g5's way (one kill with a death); stopped for review
 
 Lab `p112/` (from `p111/`; new: `ECL1.81.txt`, the overland east). The Lead's 21:13 answer: read whether the party can
