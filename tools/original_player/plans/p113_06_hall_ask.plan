@@ -1,0 +1,8 @@
+# Player 113, from p113v3_voonlar_full (Voonlar's edge, camp, everyone full): into Voonlar, the HALL, TRAIN asked for
+# each member without a yes, to read who qualifies (the hall's own texts); stops at the next screen without a rule.
+area 2:4
+# (Player 114: a setting as the plan's one goal; with none, player.py's key() fell over at the first key: p113h1a)
+tactics on
+answer EDGE OF VOONLAR|seq:in:e
+answer INN STORE HALL TEMPLE BAR LEAVE|seq:hall:h
+answer CHOOSE A FUNCTION|seq:ask:@NESSA,T,@ALWYN,T,@TOMAS,T,@FAELAR,T,@GARRET,T,@DURGIN,T

@@ -1344,6 +1344,16 @@ GARRET's killing blow ~2:46; frames at 2:30 and 3:35 checked). Game footage: nev
 **Haste this run** (P7): h1 GARRET, ALWYN; h2 ALWYN; h3 GARRET, ALWYN; h4 GARRET, DURGIN, ALWYN (all reloaded: no age
 kept); **h5, the kept try: none of ours hasted** (a minotaur took it). Ages unchanged (as Player 112's list).
 
+**Out of the Cave and to Voonlar** (plans `p113_00`-`p113_05`): the Cave's placed fights at 4,12 and 8,14 won, rests
+by hand from saves; out at 11,15 (Olive takes Dimswart), the edge of Zhentil Keep (sealed now: the Amulet), camp and
+rest there: `p2start/p113x2_rested`. `p113_05_voonlar.plan` (run p113v2t, seed 61131702): JOURNEY ON to Teshwave, then
+Voonlar; on the road **a Zhentil Keep patrol** ("CONDEMNED TO DEATH": twelve L5 fighters, then six more waves, seven
+fights in all) **won with nobody down** (GARRET 24/90, DURGIN 5/49 at the end); the coins left on the last pile (the
+pilot's "don't go back"). Saved at Voonlar's edge (`p113v2t_voonlar_edge`), then camp, rest and memorize:
+**`p2start/p113v3_voonlar_full`**. **Cut off** at 23:29 by the PC's restart: `p113_06_hall_ask.plan` (run p113h1a) had
+fallen over at its first key (a plan with no goal line: player.py's key() indexes the goals; fixed by Player 114 with a
+`tactics on` line); the hall was never reached.
+
 ## Player 112 (2026-12-03): Curse: the Cave's way out read; the kit listed; Dexam five losses on p107g5's way (one kill with a death); stopped for review
 
 Lab `p112/` (from `p111/`; new: `ECL1.81.txt`, the overland east). The Lead's 21:13 answer: read whether the party can

@@ -1,0 +1,16 @@
+# Player 113, from p113x2_rested (the edge of Zhentil Keep, camp, everyone full and memorized; the Amulet taken, so the
+# city is sealed): JOURNEY ON to Voonlar's hall (the Lead's: the nearest hall; ECL1.81: Zhentil Keep's list (8B15) is
+# TESHWAVE, YULASH, PHLAN; Teshwave's (8A89) DAGGER FALLS, VOONLAR, YULASH, ZHENTIL KEEP; Voonlar (location 6) enters by
+# the HALL menu (828D -> 840F). Fights by key turns; an unknown encounter menu stops the run (the band rule by hand).
+# At "EDGE OF VOONLAR" CAMP, SAVE to slot H.
+area 2:4
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF ZHENTIL KEEP|seq:go:j,Return
+answer EDGE OF TESHWAVE|seq:go2:j,end,Return
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer EDGE OF VOONLAR|seq:save:c,s,h,n
