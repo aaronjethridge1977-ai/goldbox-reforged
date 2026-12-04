@@ -169,7 +169,9 @@ static func train(m: PartyMember, t: ClassTables, spells: SpellTable, classes: A
 		m.hp = m.hp_max - lost
 		m.raw[0x32] = m.hp_max & 0xFF
 		m.raw[0xB1] = m.hp_rolled & 0xFF
-	return m.level_in(5) > old_mu
+	# A new magic-user level, or any ranger level past 8, picks a spell (DOSBox, check 691: MARK at ranger 9 chose
+	# SLEEP from the 1st-level list, the list's last lit, as a magic-user's).
+	return m.level_in(5) > old_mu or m.level_in(4) > 8
 
 
 static func _mask_of(classes: Array[int]) -> int:
@@ -266,6 +268,7 @@ static func _slots(m: PartyMember, t: ClassTables, spells: SpellTable, g: Packed
 	var mu := [0, 0, 0, 0, 0]
 	var know_cleric := false
 	var know_paladin := false
+	var know_druid := false
 	for c in 8:
 		var lv := old_level(m, c) if act and old_level(m, c) != 0 else m.level_in(c)
 		if lv <= 0:
@@ -299,6 +302,7 @@ static func _slots(m: PartyMember, t: ClassTables, spells: SpellTable, g: Packed
 							dr[k] += _gain(t, 4, j, k)
 						for k in range(3, 5):
 							mu[k - 3] += _gain(t, 4, j, k)
+					know_druid = true
 			5:
 				mu[0] += 1
 				for j in range(2, lv + 1):
@@ -316,6 +320,11 @@ static func _slots(m: PartyMember, t: ClassTables, spells: SpellTable, g: Packed
 			var lvl := spells.level(id)
 			if spells.spell_class(id) == SpellTable.CLERIC and lvl >= 1 and lvl <= 5 and cl[lvl - 1] > 0 \
 					and (know_paladin or id != skip):
+				_know(m, g, id)
+	if spells != null and know_druid:
+		# A ranger past 7 knows every druid spell (DOSBox, check 691: MARK at ranger 9 knew 77-80).
+		for id in range(1, SpellTable.named_count() + 1):
+			if spells.spell_class(id) == SpellTable.DRUID:
 				_know(m, g, id)
 	var at := _cc_hex("spell_slots_at", 0x12D)
 	if at + 15 <= g.size():
