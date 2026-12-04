@@ -1,0 +1,28 @@
+# Player 117, from p116a_door_read (the ruins 7,1 N, the temple's door; every slot memorized, the scrolls read). The
+# Lead's option (1) (board 2026-12-04 09:57): one of the ruins' skipped fights to spend NESSA's three Slows, then rest at
+# the door. ECL6.66 (0-based events): event 2 at 3,14 (8BF4): "SOME MARGOYLES AND HELL HOUNDS GUARD THE ENTRANCE ...
+# DO YOU FLEE?" NO: 6 hell hounds (68), 6 margoyles (69) (4CD1); then event 3 at 2,14 (8C78, SEARCH on: 7ECA): the
+# valuables (4CD2). Chosen over event 10 (1,3: 6 rakshasas, 8 margoyles: Slow's targets the margoyles only).
+marker R5
+approved Lead 2026-12-04 09:57 (option 1: a ruins fight, then rest at the door)
+area 6:66
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer DO YOU FLEE|NO
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+walk 3,13 avoid 1,2,3,5,7,8,9,10,11,12,13
+step S
+checkpoint r5_guards
+search on
+step W
+search off
+checkpoint r6_pile
+walk 7,0 avoid 1,2,3,5,7,8,9,10,11,12,13
+step N
+checkpoint r7_door
