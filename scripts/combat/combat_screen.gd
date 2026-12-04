@@ -109,8 +109,8 @@ var _aim_rows_kept := false
 var _kept_row23 := ""             # row 23 as the aim left it (SPELL:<name> or ITEM:<name>), kept through the lines
 var _aim_end := false              # the cast's end frame: row 23 cleared, the AIM row kept (Combat Chat 67)
 var _kept_prompt := ""
-# A computer-run cast (no CASTS A SPELL before an aim; GAME.OVR's computer turn): the original shows no CASTS A SPELL
-# line but SPELL:<name> on row 23 with the caster's box still on, then the box off, the cast pose and the spark at once,
+# A computer-run cast (no CASTS A SPELL before an aim; GAME.OVR's computer turn): at speed 0 the original shows no CASTS
+# A SPELL line (at higher speeds it stays the speed's pause first: Combat Chat 99) but SPELL:<name> on row 23 with the caster's box still on, then the box off, the cast pose and the spark at once,
 # and row 23 stays through the spell's lines (DOSBox, Combat Chat 69-70: check 526's fight, o526a / o70a: ELWEN's
 # HOLD PERSON f1087-f1105, her instant SLEEP f134-f183, CEDRIC's PRAYER f1246; ours drew the pose alone 0.2 s, then
 # SPELL: on row 24 for the spark only). The caster waiting for its SPELL: line (-1: none).
@@ -1242,7 +1242,18 @@ func _show_messages() -> void:
 			continue
 		if _ai_cast_at >= 0 and msg.ends_with(" CASTS A SPELL") and not _pending_msgs.is_empty() \
 				and _pending_msgs[0].begins_with("SPELL: "):
-			continue     # a computer cast: no CASTS A SPELL line (see _ai_cast_at)
+			# A computer cast's CASTS A SPELL (see _ai_cast_at) stays the speed's pause, then the panel is cleared
+			# before its SPELL: line: PrintCastSpellMsg pauses the same for every cast (Talonius' Pool v1.3 combatai.pas
+			# and Curse's, read only: game delay x 225 ms in Pool, x 100 in Curse), so at speed 0 nothing shows (o70a);
+			# seen in Curse (Combat Chat 94's cf_watch.log 52.41 / 54.92 / 56.29: a priest's CASTS A SPELL a line's time).
+			if message_hold() > 0.0:
+				_panel_msgs.clear()
+				_panel_msgs.append(msg)
+				_refresh()
+				await SafeWait.secs(self, message_hold())
+				_panel_msgs.clear()
+				_refresh()
+			continue
 		if _ai_cast_at >= 0 and msg.begins_with("SPELL: "):
 			# A computer cast: SPELL:<name> on row 23 with the box kept, then the box off, the pose and the spark (o70a
 			# f134-f136: 0.04 s at speed 0), row 23 kept through the lines and cleared at their end (_aim_end).
