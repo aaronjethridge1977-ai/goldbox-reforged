@@ -256,6 +256,32 @@ static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: 
 	return m.has_affect(CURSE_IMMUNE_MAGIC)
 
 
+## Curse's Enlarge (content game.json "curse_enlarge"; Talonius' Curse magic.pas SpellEnlarge and fxengine.pas
+## AdjustForNewStrength, read only; Combat Chat 94): the new Strength from the caster's level (1-6: 18 with 0, 1, 51,
+## 76, 91, 100 percent; 7-11: 19, 20, 21, 22, 22; 12 or more: 18/00), else Pool's `v`.
+static func enlarge_target(lvl: int, v: Vector2i) -> Vector2i:
+	if not GameData.game().get("curse_enlarge", false):
+		return v
+	if lvl >= 1 and lvl <= 6:
+		return Vector2i(18, [0, 1, 51, 76, 91, 100][lvl - 1])
+	if lvl >= 7 and lvl <= 11:
+		return Vector2i([19, 20, 21, 22, 22][lvl - 7], 0)
+	return Vector2i(18, 0)
+
+
+## Does Curse's Enlarge do nothing on `m` ("IS UNAFFECTED")? AdjustForNewStrength takes the new Strength only above
+## the record's byte 0x10 (Talonius' "permanent" Strength; in the Player's imported party it holds 50-100, not the
+## score: GARRET 100 at 18/100), or at 18 above the rolled percentage (0x1D). Seen (Combat Chat 94, Player 113's h5
+## held at its battle's start): NESSA's camp Enlarge spent, no effect 12 on anyone; the original's save H the same.
+static func enlarge_refused(m: PartyMember, v: Vector2i) -> bool:
+	if not GameData.game().get("curse_enlarge", false):
+		return false
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x1D:
+		return false
+	return not (v.x > rec[0x10] or (v.x == 18 and v.y > rec[0x1D]))
+
+
 ## A game's own meaning of an effect id (game.json effects_own: Curse's): OWN + id, else the id (Combat Chat 94: a
 ## Curse spell's effect from the spell table, as the records' in add_records).
 static func own_id(effect: int) -> int:
