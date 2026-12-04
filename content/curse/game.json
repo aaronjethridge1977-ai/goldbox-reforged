@@ -12,7 +12,7 @@
 	"start_speed": 4,
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
 	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
-	"menus": {"inverse_highlight": true},
+	"menus": {"inverse_highlight": true, "first_word_on_open": true, "memorize_title_rope": false},
 	"item_spell_direct": true,
 	"spell_list_counts": true,
 	"clutter": false,
@@ -43,6 +43,7 @@
 		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
 		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
 	},
+	"words": {"_about": "Wordings Curse prints its own way (GameData.word; main chat 185): the spell lists' titles (Talonius' Curse viewchar.pas SpellMenu, read only: Pool's 'in Spell Book', 'to choose from', 'to be memorized', 'to be scribed'). DOSBox, Tilverton, LEDERA's camp MEMORIZE: SPELLS IN GRIMOIRE, SPELLS TO MEMORIZE; TO SCRIBE and TO CHOOSE from the code, not yet seen.", "spells_book": "SPELLS IN GRIMOIRE", "spells_to_memorize": "SPELLS TO MEMORIZE", "spells_to_scribe": "SPELLS TO SCRIBE", "spells_to_choose": "SPELLS TO CHOOSE"},
 	"shop_place_line": true,
 	"_shop_place_line": "Main chat 185: the shop's and temple's screen prints the place line on row 15 (Talonius' Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, then PrintPositionAndTime; read only; DOSBox, Tilverton's Temple of Gond: W 00:41 SEARCH). Pool prints none.",
 	"temple": {

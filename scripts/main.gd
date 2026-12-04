@@ -1458,6 +1458,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key == KEY_F3:
 			_quick_load()
 		elif key == KEY_V:
+			EclVM.menu_first()
 			for m in _party:
 				m.recalculate(_types)
 			# VIEW, ENCAMP and CAST redraw the whole screen on the way back: the text box is empty
@@ -1570,6 +1571,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and sel_ok:
 				# As VIEW's: the box is empty after, HAS NO SPELLS MEMORIZED's moment too (chat 116, DOSBox 4:10).
 				_message.text = ""
+				EclVM.menu_first()
 				for m in _party:
 					m.recalculate(_types)
 				var menu: Array = ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]

@@ -61,6 +61,12 @@ static func content_file(file: String) -> String:
 
 ## A table's offset in START.EXE's data segment, from the game's description ("start_exe" -> group -> name,
 ## written "0x0F03"); -1 when the game has none (its rules aren't read yet).
+## A wording the game prints in its own way (game.json "words": {key: text}), else Pool's `default` (main chat 185:
+## Curse's spell-list titles).
+static func word(key: String, default: String) -> String:
+	return String(game().get("words", {}).get(key, default))
+
+
 static func ds_offset(group: String, name: String) -> int:
 	var g = game().get("start_exe", {}).get(group, {})
 	if not g is Dictionary or not g.has(name):
