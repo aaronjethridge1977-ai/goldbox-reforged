@@ -1,0 +1,53 @@
+# Player 115, from p115h1_r0_ruins (the ruins, 0,12; reached from p115g2_princess by p115h1): the tower's spirit (1,3) left:
+# every way crosses the bones (event 22: six phase spiders) or the funnel (19). Out by the east edge (ECL6.64 80E1: PATH:
+# the ruins at 0,12), the ruins (ECL6.66, events from 0): Tirsheya (1, 1,12) declined; the dying man (4: 3,5) rescued
+# from the hell hounds, his cache (6: 14,3, SEARCH on: 8F13); the rakshasa in splendour (13: 9,6) PARLAY HAUGHTY
+# (9611: 4CBD, the temple's minions wander off at 50%); then the north edge, the temple's question answered NO (80BA)
+# and a save at the door. The XP fights and piles (3: 2,14; 10: 1,3) and the sewer grate (12) left.
+area 6:66
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer EDGE OF MYTH DRANNOR|ENTER
+answer FLEE PARLAY|PARLAY
+answer INSECTS|WAIT
+answer COMBAT WAIT FLEE ADVANCE|WAIT
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who2:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who3:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who4:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who5:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who6:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who7:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who8:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer GREET FLEE ATTACK|GREET
+answer ACCEPT REJECT KILL FLEE|ACCEPT
+answer LOOT GRAVE REBURY SKELETON GO|REBURY
+answer LOOT REPLACE IN CRYPTS IGNORE|REPLACE
+answer GO UPSTAIRS TAKE ARMOR ATTACK RETREAT|GO
+answer ENTER IT SPEAK HACK IT RETREAT|RETREAT
+answer AGREE REFUSE PAYMENT DISAGREE|AGREE
+answer ENTER THE BUILDING|YES
+answer TRAVEL VIA A PATH|PATH
+answer WAIT ATTACK FLEE|WAIT
+answer WILL YOU GO WITH HIM|NO
+answer GO TO THE RESCUE|YES
+answer RESIDES HERE IN SPLENDOR|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+walk 3,5 avoid 2,3,5,7,8,9,10,11,12,13
+checkpoint r1_rescued
+search on
+walk 14,3 avoid 2,3,5,7,8,9,10,11,12,13
+search off
+checkpoint r2_cache
+walk 9,6 avoid 2,3,5,7,8,9,10,11,12
+checkpoint r3_rakshasa
+walk 7,0 avoid 2,3,5,7,8,9,10,11,12,13
+step N
+checkpoint r4_door

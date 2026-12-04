@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 115 (2026-12-04): Curse: the Glen read, the wand identified, the kit cleared at Voonlar, to Myth Drannor's edge
+## Player 115 (2026-12-04): Curse: the Glen read, the kit cleared at Voonlar, the princess's blessing, the ruins' cache, stopped at the temple's door
 
 Lab `p115/` (`ecl6_64/66/67/69.txt`, `ecl1_80.txt`: the disassemblies; `sellh.py`: a store's item list by name: SELL
 (an offer over 100 on a name without a plus is refused: magic?), `--id`, `--ready`, `--trade`; `whom.py`: TRADE WITH
@@ -1367,6 +1367,41 @@ Strength, Enlarge, the ruins' Girdle of Giant Strength: not used.
 the Standing Stone (THANK HIM), MYTH DRANNOR; the lizard men's ambush (12 and a crocodile) won by the rules; the bridge
 keeper answered as p105. p115d1-d4 left no save (d1: `keyturns every` waits each round; d3: the stuck guard at 300 keys,
 now `OP_STUCK_KEYS=3000`); **p115d5: `p2start/p115d5_md_edge`** (Myth Drannor's edge, camp, 307 of 344 HP).
+
+**The Glen** (`p115_03_glen.plan`; `p115_04_cure.plan`: cures need a walking screen, so into the Glen and out again,
+the rest at the edge: `p115f5_edge_ready`, FAELAR 33/42). **The event list counts from 0** (ECL6.64 8259; my first
+reading was off by one): the princess is event 3 (13,14), the tower's spirit 11 (1,3), the graves 4 (1,9 6,12 11,4).
+p115g1: at the grave 1,9 the excavator's band (2 giant, 3 phase spiders, a thri-kreen; 8C17, 33%) killed three in
+round 1 by poison and wiped the party: reloaded. The thri-kreen bands: WAIT, then PARLAY, then **TYRANTHRAXUS** typed
+(842B: they leave); a blank menu WAIT (ADVANCE closes in). **p115g2: the princess met at 13,14, ACCEPT answered**
+(the log's key line; the +2 is the code's, ECL6.64 8ABD-8ADD and 8249; Curse's ECL cells aren't mapped in the lab's
+tools, so not read from memory) -> `p115g2_princess`. **The tower's spirit left:** every route to 1,3 crosses the
+bones (event 22: six phase spiders) or the web funnel (19) (route.py on GEO6 block 64); the Red Plume (phase spiders
+and a rakshasa) left too.
+
+**The ruins** (`p115_06_ruins.plan`, from `p115h1_r0_ruins`: the Glen's east edge, PATH; a plan's walks read the map of
+its `area` line, so the ruins need their own plan): **the dying man rescued** (YES; 6 hell hounds won with nobody down),
+his cache at 14,3 with SEARCH on: **Long Sword +5, Girdle (special 0x85, effect 6: Strength 24), Gauntlets (0x82:
+Dexterity)**; the rakshasa in splendour (9,6) PARLAY, HAUGHTY; the north edge at 7,0: "HEADING TOWARD A LARGE RUINED
+TEMPLE" answered NO: **`p115h2_r4_door`** (7,1 N, everyone full). Readied there: the Gauntlets on ALWYN (DEX 14 -> 15,
+AC 3 -> 2), the Long Sword +5 on GARRET (THAC0 6 -> 4, damage 1D8+11): **`p2start/p115i_door_ready`**.
+
+**The loadout review at the temple's door** (Guide 13's rule; for the Lead; `p115i_door_ready`, everyone full):
+
+| member | AC / THAC0 / move | weapon; readied | consumables (every one a line) |
+|---|---|---|---|
+| GARRET F9 90 | 2 / 4 / 12 | Long Sword +5 (1D8+11); 20 Arrows +2, Long Bow | 2 protection scrolls (spells 95, 96: from breath and paralysis per Player 112) |
+| DURGIN F8/T9 49 | 2 / 9 / 12 | Flame Tongue +1; Gauntlets of Dexterity (DEX 16), Deep Red | Potion of Invisibility; Potion Extra Healing (3 doses) |
+| ALWYN C9 64 | 2 / 14 / 9 | Flail +2; Gauntlets (DEX 15) | Necklace of Missiles (7); Potion of Giant Strength: **not to drink** (the Strength slip) |
+| TOMAS C9 49 | 3 / 10 / 9 | Mace +3; Scarlet and Blue | Staff Sling +1; Pale Blue unreadied (the slip) |
+| NESSA MU10 50 | -1 / 19 / 12 | 16 Darts | Wand of Fireballs 12, Defoliation 77, **Paralyzation 10**; cleric scroll (Raise Dead, Flame Strike, Curse); MU scroll readied (Minor Globe, Cloudkill); **three unread MU scrolls: Cone of Cold x2, Slow, Charm Monsters, Protection from Good 10', Protection from Normal Missiles, Lightning Bolt, Confusion, Hold Person** (Read Magic needed); Dart of Hornet's Nest |
+| FAELAR F7/MU9 42 | 2 / 11 / 12 | Long Sword +1; Banded Mail +1, 44 Arrows, Long Bow | Potion of Speed; Wand of Lightning 12, Ice Storm 15; MU scrolls (Remove Curse, Friends, Dimension Door; Magic Missile); Dart of Hornet's Nest |
+
+Spells as memorized after the edge's rest (the field reads list them). Not taken or left: the tower's gifts, the Glen's
+looting piles (honour), the ruins' fights and piles (events 3 and 10: ~30,040 and ~35,220), the Girdle unreadied
+(every permanent Strength is 50+: it can never apply), DURGIN's T10 (no hall trip). **Open for the review:** Read
+Magic for the three scrolls (NESSA memorizes it in a camp at the door); the Frost Brand (+3, +6 against fire users) or
+the +5 against the temple; the Haste and Invisibility opening (P7).
 
 ## Player 114 (2026-12-04): Curse: Voonlar's hall: nobody qualifies to train; stopped for the Lead before Myth Drannor
 
