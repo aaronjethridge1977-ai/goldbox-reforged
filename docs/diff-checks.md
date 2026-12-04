@@ -172,6 +172,24 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 190: 699-703 (Curse 2:1, ADD, HILLSFAR's three paths)
+
+Each from check 697's start (tr3/s82 with MATHEW's and LEDERA's load-time bytes), a made-to-order .HIL in the start
+(`data/c190/hil/mkhil.py`; diffcheck copies a start's every file into the game copy, so the .HIL, .GUY and .CHA come
+along), the dice 11111111; into Tilverton's hall as 697, ADD, HILLSFAR, ADD on the file, EXIT, BEGIN, ENCAMP SAVE F.
+The original's sides: `data/c190/ck13/orig.sh` (699), `ck14` (700), `ck15/orig.sh <run> <mkhil args>` (701 a1, 702 a2),
+`ck16/orig.sh b1 ...` (703); the checks by `ck15/mk.sh`. Every joined record (CHRDATF5) equal byte for byte but heap
+pointers (+0xF2, +0x14D.., +0x189..; .SWG links).
+- **699 (game state; new area):** path (c), HILDA: human fighter flags, 5,000 XP, HP 14/14: fighter 3, 300 platinum.
+- **700:** path (c), ELSA: elf fighter/magic-user (class code 6), 20,000 XP, HP 9/20: F5/MU4, the elf's effect, the
+  magic-user's spells, rolled HP 16.
+- **701:** path (a), MATHEW's .GUY as HILDA.GUY (.SWG, .FX): fighter 9 to 1 and trained back to 10, items kept.
+- **702:** path (a) with chime 1, wand 2, ring 3, potions 4 and 50,000 gold: the four charge items only (original-bugs
+  C11, on in the checks), 4,465 platinum (the load's room; ours shows the overload line). Before main chat 190 ours
+  added nothing on any .HIL.
+- **703:** path (b), the lab's Pool DURGIN.CHA (and .SPC) with DURGIN.HIL fighter/thief: F7/T8, no .FX (C12).
+- Also from these: every ADD sets the joiner's record 0x143 to the lowest 0-7 free (AddCharToParty).
+
 ## Chat 189: 698 (Curse 2:1, the Weaponers of Cormyr's BUY at price scale 16)
 
 - **698 (game state; new area):** `data/c189/shop/s0` (chat 170's `tilv` walked to 3,12 W and saved by the original),

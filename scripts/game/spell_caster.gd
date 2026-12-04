@@ -229,7 +229,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				if SpecialAffects.blocks(m, table.effect(id), func(): return _roll(rng, 1, 100), table.level(id)):
 					out.append("%s IS UNAFFECTED" % m.name)
 					continue
-				add_affect(m, table.effect(id), id, special_duration(table, id, lvl, rng, false), lvl)
+				add_spell_affect(m, table.effect(id), id, special_duration(table, id, lvl, rng, false), lvl)
 				out.append("%s %s" % [m.name, WORDS[id]])
 				# The handler gets the member's first record of the type: one already aged (bit
 				# 0x10) ages nobody and the new record keeps its plain power (chat 84, check 236,
@@ -315,7 +315,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 			if SpecialAffects.blocks(t, table.effect(id), func(): return _roll(rng, 1, 100), table.level(id)):
 				out.append("%s IS UNAFFECTED" % t.name)
 				return out
-			add_affect(t, table.effect(id), id, special_duration(table, id, lvl, rng, false), old)
+			add_spell_affect(t, table.effect(id), id, special_duration(table, id, lvl, rng, false), old)
 			out.append("%s %s" % [t.name, WORDS[id]])
 			return out
 		62:                 # Potion of Healing
@@ -344,7 +344,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 			if SpecialAffects.blocks(m, effect, func(): return _roll(rng, 1, 100), table.level(id)):
 				out.append("%s IS UNAFFECTED" % m.name)
 				continue
-			add_affect(m, effect, id, minutes, lvl)
+			add_spell_affect(m, effect, id, minutes, lvl)
 			if effect == SPIRITUAL_HAMMER:
 				_hammer_on(m)
 		if WORDS.has(id):
@@ -514,6 +514,23 @@ static func set_control(m: PartyMember, v: int) -> void:
 ## removed (0x2AF10) only when the new one lasts longer (the old one not 0) or the new one is 0; the new record
 ## is always appended (0x2BD3C). So an equal or shorter one is a second record (chat 83, DOSBox: CEDRIC's
 ## BLESS cast twice in camp leaves two [1, 6 minutes, 1] records on each member; check 218).
+## A camp spell's effect, through the game's add-effect routine (Pool's GAME.OVR 0x2C540; Curse's AddEffectWithMessage,
+## content game.json "add_replaces_timed": the first copy held goes first when it is timed, whatever the new time, a
+## permanent one stays; Combat Chat 95's reading of Talonius' Curse fxengine.pas, read only, as combat_spells.gd
+## _add_spell_effect; main chat 190). Pool: add_affect.
+static func add_spell_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
+	if not GameData.game().get("add_replaces_timed", false):
+		add_affect(m, effect, spell, minutes, value)
+		return
+	for a in m.affects:
+		if int(a.effect) == effect:
+			if int(a.minutes) > 0:
+				m.affects.erase(a)
+				ended(m, a, PackedStringArray())
+			break
+	m.affects.append({"effect": effect, "spell": spell, "minutes": minutes, "value": value})
+
+
 static func add_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
 	for a in m.affects:
 		if int(a.effect) == effect:

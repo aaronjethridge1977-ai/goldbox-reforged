@@ -110,7 +110,8 @@ static func kept_effects(spc: PackedByteArray) -> PackedByteArray:
 ## (file_stem), not by the file's own: the game's items and effects files (<NAME>.SWG, <NAME>.FX) if there are any,
 ## then Pool's effects (<NAME>.SPC) of which only the kept ones; so a saved game's member gets no racial effects
 ## unless a <NAME>.SPC is there too.
-static func member(pool_path: String, place: int, game_path: String) -> PartyMember:
+## `spc` false: Hillsfar's merge (path b) reads no .SPC (LoadChar takes it only in POOL's import).
+static func member(pool_path: String, place: int, game_path: String, spc := true) -> PartyMember:
 	var rec := convert_record(GameData.read_bytes(pool_path), place, game_path)
 	if rec.is_empty():
 		return null
@@ -129,7 +130,8 @@ static func member(pool_path: String, place: int, game_path: String) -> PartyMem
 	# <NAME>.SPC joins with none (main chat 183, check 685: DORN, a dwarf from CHRDATJ7.SAV, saved with no .FX).
 	m.affects = []
 	SpecialAffects.add_records(m, GameData.read_bytes(stem + "." + RecordMap.effects_extension()))
-	SpecialAffects.add_records(m, kept_effects(GameData.read_bytes(stem + ".SPC")))
+	if spc:
+		SpecialAffects.add_records(m, kept_effects(GameData.read_bytes(stem + ".SPC")))
 	m.raise_highest()
 	load_time(m, game_path)
 	m.refresh_load_word()     # LoadChar's RecalcStats: the load, the movement (12 with no items), THAC0 and AC

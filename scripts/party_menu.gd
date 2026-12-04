@@ -947,6 +947,26 @@ func _add_member(e: Dictionary) -> PartyMember:
 	return null
 
 
+## The joiner's place number (AddCharToParty, Talonius' Curse saveload.pas, read only; DOSBox, checks 699-702): the
+## lowest of 0-7 no member holds, in the game record (game.json party_add "place_at"; Curse's order number 0x143).
+func _join_number(m: PartyMember) -> void:
+	var at := String(_add_cfg().get("place_at", "")).hex_to_int()
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if at <= 0 or g.size() <= at:
+		return
+	var used := {}
+	for p in party:
+		var pg: PackedByteArray = (p as PartyMember).get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		if pg.size() > at:
+			used[pg[at]] = true
+	var n := 0
+	while n < 8 and used.has(n):
+		n += 1
+	g = g.duplicate()
+	g[at] = n
+	m.set_meta(PartyMember.GAME_RECORD_META, g)
+
+
 ## ADD on a listed file (AddCharacterMenu): an empty party takes anyone; else the one joins unless already in the party
 ## (name and random id), there is no room (six player characters, eight in all), or one of the three refusals holds.
 ## The list closes once six player characters or eight in all are in the party.
@@ -956,7 +976,12 @@ func _add_file(i: int) -> void:
 	var m := _add_member(_files[i])
 	if m == null:
 		return
+	if m.has_meta("join_note"):
+		# The Hillsfar merge's GivePlatinum to an overloaded member (PrintBottomLine: green, a pause, cleared).
+		await _say_24(String(m.get_meta("join_note")), GameScreen.GREEN, false, float(_add_cfg().get("pause_per_speed", 0.1)))
+		m.remove_meta("join_note")
 	if party.is_empty():
+		_join_number(m)
 		party.append(m)
 		_added[i] = true
 		_sel = 0
@@ -984,6 +1009,7 @@ func _add_file(i: int) -> void:
 	var ranger_no := m.level_in(4) > 0 and rangers >= max_rangers
 	var evil_no := _is_evil(m) and _add_paladin != ""
 	if not dup and room and not paladin_no and not ranger_no and not evil_no:
+		_join_number(m)
 		party.append(m)
 		_added[i] = true
 		_sel = party.size() - 1
