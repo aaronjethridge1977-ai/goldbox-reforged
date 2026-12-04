@@ -1,0 +1,19 @@
+# Player 117, from p117a2's r6_pile~w11f3 (2,14 W: the guards (event 2) and the pile (event 3) done; GARRET took
+# Bracers +6, DURGIN an MU scroll; cures spent in CONTINUE rounds). Back to the temple's door as Player 115's plan:
+# 7,0, then N (the temple's question answered NO), the camp there.
+marker R7
+approved Lead 2026-12-04 09:57 (option 1: a ruins fight, then rest at the door)
+area 6:66
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer DO YOU FLEE|NO
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+walk 7,0 avoid 1,5,7,8,9,10,11,12,13
+step N
+checkpoint r7_door
