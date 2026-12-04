@@ -26,6 +26,7 @@ redrafted from sources by Player 86 (2026-12-02) for Jeremy to correct.
   Each run's end lists every Haste cast and each member's age against the next age category. *Jeremy* (Decisions 2026-12-03 13:05)
   If ageing ever threatens a member, Jeremy allows editing the age back in the save (as the CON restore): ask the Lead first. *Jeremy* (2026-12-03 13:10)
   **Not in Curse (Jeremy, 2026-12-04 13:05):** Curse's Haste ages nobody (Player 117: Talonius' Haste routine, and no age byte moved in six records), so in Curse Haste has no limit. P7 holds for Pool and any game where Haste ages.
+- **P8 No timer wins (Jeremy, 2026-12-04 13:10):** a fight ended by the original's 15 rounds without a blow (Curse cbtacts MakeAttack / combat.pas EndOfRound) is never a tactic and never counts as a win, even if the game scores it won (Player 120: Tyranthraxus untouched, the ending ran).
 
 ## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
 
