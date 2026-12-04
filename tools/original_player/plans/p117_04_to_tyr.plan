@@ -1,0 +1,20 @@
+# Player 117, from p117e*_t1_in (the temple 0,13 after the entry fight). No rest in the temple (ECL6.67 818C). Each
+# floor square may draw a band; the fewest squares: to 9,7, the stairs (event 23, 10,7: up to 2,5), then 6,0 (the
+# last fight's door: Tyranthraxus is event 26 at 6,1). Saves at each stop.
+marker T2
+approved Lead 2026-12-04 09:57 (option 1; P6; saves at each safe stop)
+area 6:67
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer STAIRS LEAD UP HERE|YES
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+walk 9,7 avoid 7,8,9,10,14,15,16,18,23,24,26
+step E
+checkpoint t2_up
+walk 6,0 avoid 7,8,9,10,14,15,16,18,23,24,26
+checkpoint t2_tyr_door
