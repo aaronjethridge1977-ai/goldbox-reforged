@@ -75,6 +75,9 @@ var _held_message := ""
 ## screen (START.EXE 0xBA:0x2B5E), so the first wilderness menu after leaving a 3D area or loading
 ## shows an empty box: the jump's arrival text in 6:25, IGNORE CAVE after 6:19's LEAVE (chat 53).
 var _menu_was_wild := false
+## A Curse overland load's wall-set words from its save's tail (ids, then slots), saved again until a script loads wall
+## sets (main chat 191); [] otherwise.
+var _overland_tail := []
 ## The script blocks the original runs in its wilderness modes (0x49FA 2-4: GAME.OVR 0x3F4C, from the
 ## block number 0x84DC); every other block, 6:19's cave among them, is mode 1 (3D) though ours shows
 ## some of them over the band.
@@ -2049,7 +2052,9 @@ func _save_original(letter: String) -> bool:
 		# WALLDEF block: the block before it fills it) is saved empty, id and number 0xFFFF; the
 		# original stopped on "Unable to load wallset" for ours' 255 (8:13) and 25 (5:x). Lab: the
 		# original's own save in 8:13 (LOAD_AREA_DECO 17, 18, 255) holds 17, 18, 0xFFFF / 1, 2, 0xFFFF.
-		var wd := DaxFile.open(_game_path.path_join("WALLDEF%d.DAX" % _vm_file))
+		var wd_path := _game_path.path_join("WALLDEF%d.DAX" % _vm_file)
+		# Curse has no WALLDEF1 (ECL1 is the overland's script: main chat 191).
+		var wd := DaxFile.open(wd_path) if FileAccess.file_exists(GameData.real_path(wd_path)) else null
 		for i in 3:
 			var id := int(walls[i])
 			if id == 255 or id == 127 or (wd != null and not wd.blocks.has(id)):
@@ -2070,6 +2075,8 @@ func _save_original(letter: String) -> bool:
 	var wall_words := []
 	for i in 6:
 		wall_words.append(mem[0x4AFA + i] | (int(hi.get(0x4AFA + i, 0)) << 8))
+	if _overland_tail.size() == 6 and _vm.area_deco.is_empty():
+		wall_words = _overland_tail.duplicate()     # an overland load's, as loaded (main chat 191)
 	if GameData.save_offset("wall_sets", -1) >= 0:
 		for i in 6:
 			mem[0x4AFA + i] = _vm.mem[0x4AFA + i]
@@ -2239,6 +2246,16 @@ func load_original_save(letter: String) -> bool:
 				break
 	# The saved wall ahead (0x3204), as the original reads it back before the init (chat 61).
 	_vm.write_byte(EclVM.WALL_AHEAD, s[0x3204])
+	# Main chat 191 (check 704; Talonius' Curse saveload LoadGame, read only): on the overland map nothing loads a map or
+	# wall sets, so the original saves again the square's byte (0x3205) and the wall sets (the tail's six words) it
+	# loaded: DOSBox, the Player's p113v3_voonlar_full loaded, ENTER CITY, LEAVE, CAMP SAVE: 0x93 and 3/1, 8/2, none,
+	# the last 3D area's. Kept until a script loads wall sets again.
+	_overland_tail = []
+	var walls_at := GameData.save_offset("wall_sets", -1)
+	if not view_3d and _overland_flag_game() and walls_at >= 0:
+		_vm.area_deco = []
+		for i in 6:
+			_overland_tail.append(s.decode_u16(walls_at + 4 * (i % 3) + (2 if i >= 3 else 0)))
 	# The saved square, so the init sees it (_enter_script writes _pos and _facing to the VM).
 	_pos = Vector2i(s[0x3201] & 15, s[0x3202] & 15)
 	_facing = ((s[0x3203] / 2) & 3) as DungeonView.Dir
@@ -2265,7 +2282,15 @@ func load_original_save(letter: String) -> bool:
 	_pos = Vector2i(s[0x3201] & 15, s[0x3202] & 15)
 	_facing = ((s[0x3203] / 2) & 3) as DungeonView.Dir
 	_sync_position_to_vm(_facing)
-	_vm.state = EclVM.State.DONE
+	if not _overland_tail.is_empty():
+		_vm.write_byte(EclVM.SQUARE_INFO, s[0x3205])     # as loaded (main chat 191, above)
+	# Main chat 191 (Curse's overland; Talonius' Curse eclvm GameLoop, read only): a game saved on the overland map
+	# (0x4BE6 = 0) runs its saved script's init, and ECL1's init is the whole overland: it falls into the edge's loop and
+	# waits at its menu (DOSBox: "YOU ARE AT THE EDGE OF VOONLAR ..." with ENTER CITY JOURNEY ON CAMP SEARCH AREA). That
+	# wait stays; elsewhere the load ends the init as before.
+	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0 \
+			and not _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.NEW_ECL]):
+		_vm.state = EclVM.State.DONE
 	_vm.typewriter = true    # chat 118: the original loads through its start (GAME.OVR 0xE974 sets DS:0x4A00)
 	_rider_n = 1             # chat 120: the wilderness's rider as after an original load
 	_rider_at = []
@@ -2273,6 +2298,12 @@ func load_original_save(letter: String) -> bool:
 	_status.text = "Loaded saved game %s." % letter.to_upper()
 	_show()
 	return true
+
+
+## A game whose 3D view is the script cell 0x4BE6 (Curse: 0 the overland map; content/<game>/game.json "save"
+## view_from_flag); Pool's view is the save's interface byte and its wilderness bands.
+func _overland_flag_game() -> bool:
+	return bool(GameData.game().get("save", {}).get("view_from_flag", false))
 
 
 ## The offer texts a save says were shown (CompanionSave / the quick save's [qol] offers); none for
@@ -2286,6 +2317,7 @@ func _shown_from_save(keys) -> void:
 
 func _quick_load() -> void:
 	_record_start("quick")
+	_overland_tail = []
 	var cfg := ConfigFile.new()
 	if cfg.load(_save_path()) != OK:
 		_status.text = "No quick save yet (F2 in walk mode saves)."
@@ -2840,7 +2872,9 @@ func _sync_position_to_vm(direction: int) -> void:
 	_vm.write_byte(EclVM.PARTY_X, _pos.x)
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
-	_vm.write_byte(EclVM.SQUARE_INFO, map.flag(_pos.x, _pos.y))
+	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
+	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0):
+		_vm.write_byte(EclVM.SQUARE_INFO, map.flag(_pos.x, _pos.y))
 	# Not the wall ahead (0xC04E, DS 0x6AB0): the original writes it only on a step, a turn, CALL
 	# 0xC01E / 0xC018 and a load (chat 61, _write_wall_ahead); an arrival, a script's jump and a
 	# fight leave the last step's value.
