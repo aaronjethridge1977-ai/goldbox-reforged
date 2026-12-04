@@ -448,6 +448,7 @@ var _arrival_loads := -1
 var redraw_pending := false   # a CALL 0x2C90 waits for its text to type: main keeps the old square till then
 var view_redrawn := false   # the script ran something that redraws the view (main's _stale_view; main chat 110)
 var view_blank := false
+var _box_blank := false   # view_blank set by Curse's CLEAR_BOX (cleared by a view op or the script's stop)
 var _runes_to_box := false
 
 
@@ -671,6 +672,10 @@ func run(max_steps: int = 20000) -> State:
 		var next := pc + int(ins["size"])
 		pc = next
 		_exec(ins)
+	if _box_blank and state in [State.DONE, State.IDLE]:
+		# Curse's CLEAR_BOX: the view comes back when the script stops (DOSBox, Yulash's SNEAK IN, main chat 192).
+		_box_blank = false
+		view_blank = false
 	return state
 
 
@@ -1351,6 +1356,9 @@ func _exec(ins: Dictionary) -> void:
 		return
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
 		view_redrawn = true
+		if _box_blank:
+			_box_blank = false
+			view_blank = false
 	if op == "COMBAT":
 		view_held = -1
 		picture_up = false      # GAME.OVR 0x24E1 clears DS:0x84C8-9 after the fight (0x261F)
@@ -1711,6 +1719,12 @@ func _exec(ins: Dictionary) -> void:
 		"CLEAR_BOX":
 			_runes_to_box = true
 			view_held = -1
+			if bool(GameData.game().get("clear_box_redraws", false)):
+				# Curse (Talonius' Curse eclvm.pas EclClearBox, read only; DOSBox, main chat 192, Yulash's SNEAK IN): the
+				# frame, the party list and the place line redrawn, the view black inside its frame (a picture up keeps
+				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
+				_box_blank = true
+				view_blank = true
 		"SPRITE_START":
 			if _wait_typing():
 				return

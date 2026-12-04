@@ -33,6 +33,15 @@ var line_top := 15
 var line_grey := 7
 ## Chat 121: off-map squares read the map's other edge (GAME.OVR 0x2ED72: every block but 0 and 10).
 var wrap := false
+## Curse's backdrop (main chat 192; game.json "backdrop"; Talonius' Curse view3d.pas DrawBackdrop, read only; DOSBox
+## main chat 176 (the sun by hour and facing) and 192 (Yulash, the Pit: the cobbled ground)): no white line over the
+## grey band; under an open sky (the square's map byte under 0x80) of light cyan the sun by hour and facing and the
+## north sky facing north; then the horizon picture (the band and the ground) always. Pictures as colour indices
+## ({"w", "h", "px"}, 13 clear): [north sky, sun, horizon]; empty for Pool. `hour` the clock's hour (main sets it).
+var sky_pics: Array = []
+var hour := 0
+static var _sky_for := ""
+static var _sky_cache: Array = []
 
 
 ## Returns the view as colour indices (88 * 88 bytes).
@@ -40,6 +49,8 @@ func render(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> PackedB
 	var px := PackedByteArray()
 	px.resize(SIZE * SIZE)
 	_backdrop(px)
+	if sky_pics.size() == 3:
+		_sky_pictures(px, map.flag(x, y) < 0x80, facing)
 	var visible := _visible_walls(map, x, y, facing)
 	for distance in 3:          # 0 far, 1 middle, 2 near
 		for placement in 3:     # 0 ahead, 1 left, 2 right
@@ -129,7 +140,7 @@ func _backdrop(px: PackedByteArray) -> void:
 	# Sky to row 43, a white and a grey horizon line, then ground.
 	for row in SIZE:
 		var c := sky_color
-		if row == 43:
+		if row == 43 and sky_pics.is_empty():
 			c = line_top
 		elif row == 44 or row == 45:
 			c = line_grey
@@ -259,3 +270,74 @@ static func draw_sprite(px: PackedByteArray, frame: Dictionary) -> void:
 			if c == 0:
 				continue
 			px[sy * SIZE + sx] = 0 if c == 13 else c
+
+
+## Curse's three backdrop pictures from the game's file (game.json "backdrop": file, north, sun, horizon blocks);
+## empty when the game has none.
+static func load_sky(game_path: String) -> Array:
+	if _sky_for == game_path:
+		return _sky_cache
+	_sky_for = game_path
+	_sky_cache = []
+	var cfg: Dictionary = GameData.game().get("backdrop", {})
+	if cfg.is_empty():
+		return _sky_cache
+	var dax := DaxFile.open(game_path.path_join(String(cfg.get("file", "SKY")) + ".DAX"))
+	if dax == null:
+		return _sky_cache
+	var pal := PackedByteArray(EgaPicture.PALETTE_RGB)
+	var out := []
+	for k in ["north", "sun", "horizon"]:
+		var n := int(cfg.get(k, -1))
+		var pic: EgaPicture = EgaPicture.decode_any(dax.blocks[n]) if dax.blocks.has(n) else null
+		if pic == null or pic.frames.is_empty():
+			return _sky_cache
+		var img: Image = pic.frames[0]
+		var w := img.get_width()
+		var h := img.get_height()
+		var px := PackedByteArray()
+		px.resize(w * h)
+		for yy in h:
+			for xx in w:
+				var c := img.get_pixel(xx, yy)
+				var best := 0
+				for i in 16:
+					if absi(pal[i * 3] - c.r8) + absi(pal[i * 3 + 1] - c.g8) + absi(pal[i * 3 + 2] - c.b8) < 8:
+						best = i
+						break
+				px[yy * w + xx] = best
+		out.append({"w": w, "h": h, "px": px})
+	_sky_cache = out
+	return _sky_cache
+
+
+## The sun, the north sky and the horizon at their cells (8-pixel units from the view's corner).
+func _sky_pictures(px: PackedByteArray, open: bool, facing: int) -> void:
+	if open and sky_color == 11:
+		if hour >= 1 and hour <= 5:
+			if facing == Dir.EAST:
+				_put_sky(px, sky_pics[1], 7, 5 - hour)
+			elif facing == Dir.SOUTH and hour > 2:
+				_put_sky(px, sky_pics[1], hour - 3, 5 - hour)
+		elif hour >= 13 and hour <= 18:
+			if facing == Dir.WEST:
+				_put_sky(px, sky_pics[1], 0, hour - 13)
+			elif facing == Dir.SOUTH and hour < 16:
+				_put_sky(px, sky_pics[1], hour - 8, hour - 13)
+		if facing == Dir.NORTH:
+			_put_sky(px, sky_pics[0], 0, 0)
+	_put_sky(px, sky_pics[2], 0, 5)
+
+
+func _put_sky(px: PackedByteArray, pic: Dictionary, cx: int, cy: int) -> void:
+	var w: int = pic.w
+	var src: PackedByteArray = pic.px
+	for yy in int(pic.h):
+		var vy := cy * 8 + yy
+		if vy < 0 or vy >= SIZE:
+			continue
+		for xx in w:
+			var vx := cx * 8 + xx
+			var c := src[yy * w + xx]
+			if c != 13 and vx >= 0 and vx < SIZE:
+				px[vy * SIZE + vx] = c

@@ -4740,6 +4740,8 @@ func _show() -> void:
 	# Chat 121 (GAME.OVR 0x2ED72): the view reads off-map squares at the map's other edge but in blocks 0 and 10.
 	_dungeon.wrap = int(e.id) != 0 and int(e.id) != 10
 	_dungeon.set_backdrop(_vm.backdrop_ground, _vm.backdrop_line)
+	_dungeon.sky_pics = DungeonView.load_sky(_game_path)    # Curse's backdrop pictures (main chat 192)
+	_dungeon.hour = GameClock.hour(_vm)
 	if _vm.view_blank:
 		# After a rune page, an empty view until the party turns or steps (EclVM.view_blank; DOSBox, main chat 109).
 		var here := [_pos, _facing, _map_index]
