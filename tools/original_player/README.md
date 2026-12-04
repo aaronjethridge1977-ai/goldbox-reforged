@@ -1316,6 +1316,43 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 123 (2026-12-04): Curse: three traced Tyranthraxus tries (the Lead's 14:38) with the Strength fixed; all lost, him killed in one
+
+Lab `p123/` (from `p120/`): `try.sh <run> <seed>` one try from `${START:-p123a_buffed}` with **the original's dice
+trace** (`OP_TRACE=1 GBR_GAME=curse`: `logs/<run>.trace.txt`); `next.sh <prefix> <seed> <max>` reloads (logged in
+`reload.txt`) only when a member is down before round 1's first menu (none was); `turn.sh`, `wait.sh`, `show.sh`,
+`stop.sh` as Player 120's. **The lab's trace made Curse-aware:** `trace.py` and `tp.py` from Combat 92's `olab` (main's
+Curse trace), `seed.py` from main's lab (plus the Player lab's `run/dosbox.pid`), `re/curse/start.img` (= the lab's
+`re/curse_start.img`); the Pool versions in `p123/pool_tools_bak/`. p123a0 ran without the image (no trace): stopped,
+not counted, rerun as p123b0 on the same seed: **the same opening** (the trace stub doesn't change the draws).
+
+**The camp at 6,0 (`p2start/p123a_buffed`, from `p122_str_fixed_door`):** as Player 117's: ALWYN's two Cure Serious on
+DURGIN (30 to 49), TOMAS's on GARRET (61 to 67); **DURGIN's Girdle traded to GARRET and readied (STR 24)**; **NESSA's
+Enlarge on DURGIN (STR 22)**; TOMAS's PFE 10'; GARRET's two scrolls (USE needs READY first); NESSA's Haste, then
+Invisibility 10'. The save's CHRDATs: GARRET 0x10/0x11 = 18/24, DURGIN 18/22. GARRET's readied "LONG SWORD" is the +5
+(curse.md: better against him than the Frost Brand). The Giant Strength potion not used (ALWYN can't; not in the Lead's
+14:38 set).
+
+**The plan (Combat 98's 'walls'):** round 1 both mages' Fireballs on the priests and margoyles, ALWYN Prayer, TOMAS
+Bless, GARRET and DURGIN DELAY then `attack 29,16`; round 2 the casters to 27,9 / 27,8 / 28,7 / 28,8 (north of the
+y=10 wall), the fighters at him; then the doctrine (`go`). Orders in `logs/<run>.field/f01_rNN.orders`; plan
+`p117_06_tyr.plan`. Combat's replay: start `p123a_buffed` in slot I, the seed, the orders files (as Combat 92's
+`otrace.sh`).
+
+| try | run, seed | trace (draws) | round 1 | what happened |
+|---|---|---|---|---|
+| 1 | p123b0, 61230100 | 15,072 | NESSA struck before her menu (no CAST); FAELAR's Fireball (37 to 33 foes) | round 2: **DURGIN 100 to 72, GARRET 72 to 0: Tyranthraxus slain**; round 3 five down (TOMAS and FAELAR held by the priests); round 4 NESSA: **destroyed** |
+| 2 | p123c0, 61230200 | 39,936 (cut at the first LOST, in the ending's text after the fight) | NESSA's Fireball (to 18 margoyles); FAELAR dead | round 2 four down, him 100 to 86 (DURGIN); TOMAS alone at 30,9, out of reach, GUARD: **the 15-round no-blow limit ended the fight and the ending ran** ("TYRANTHRAXUS IS SLAIN THIS DAY") with him at 86: P8, not a win; stopped in the ending's text |
+| 3 | p123d0, 61230300 | 4,400 | NESSA's Fireball; FAELAR dead; ALWYN 6 | round 2: GARRET struck a margoyle in his path and fell; **DURGIN 100 to 49 to 5** (two hasted turns), then fell; ALWYN, TOMAS down; NESSA's order was the plan's walk to 28,7: **destroyed** with him at 5 |
+
+**What this shows (*seen*):** the Strength fix works in the fight (DURGIN 51 and 44 a turn; GARRET 72 in one turn);
+the fighters reached him in round 2 in all three tries, but the margoyles and priests drop the party in rounds 2-3.
+**A member who MOVEs has no CAST left that turn** (NESSA, p123b0 round 2), so the 'walls' walk costs each caster
+round 2's spell; **one free Magic Missile would have won try 3** (him at 5 after DURGIN, NESSA's turn next): orders are
+written per round, so the plan's walk went ahead. The tool labels the menu after a round-1 DELAY as round 2's (p123b0:
+DURGIN's, p123d0: GARRET's); whether it is round 1's delayed return is for the trace to show. A difference from the
+original needing a code change: none found by this lane (the arena check is Combat 99's).
+
 ## Player 122 (2026-12-04): Curse: the Strength slip tested in the original; the Lead's approved edit (p122_str_fixed, p122_str_fixed_door)
 
 Lab `p122/` (`reload.sh [<p2start save>] <note>`: a fresh DOSBox on :97 booted at slot I, logged in `reload.txt`;
