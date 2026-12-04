@@ -426,6 +426,10 @@ func next_turn() -> int:
 			continue
 		if magic and (c.who as PartyMember).has_affect(CombatSpells.EFFECT_COUGH):
 			magic.cough(active)      # its turn start's handlers (category 15, GAME.OVR 0x9AA3)
+		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
+				and (c.who as PartyMember).has_affect(SpecialAffects.CURSE_CONFUSED):
+			if magic.confusion_turn(active):     # Curse's condition 21 (CombatSpells.confusion_turn)
+				continue
 		c.acted = true
 		c.received = 0
 		c.turned = 0
