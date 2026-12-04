@@ -911,6 +911,10 @@ func shoot(i: int, j: int) -> void:
 			var dmg := maxi(roll(dice[0], dice[1], "%s damage" % am.name) + int(dice[2]), 0)
 			var imaged: bool = magic != null and magic.image_die(tm)
 			var weapon: GameItem = gone if gone != null else am.readied_weapon(types)
+			if _banished(i, j, weapon):
+				if gone != null and types != null:
+					am.recalculate(types)
+				break
 			var notes: Array = []
 			var before := dmg
 			if not imaged:
@@ -929,6 +933,20 @@ func shoot(i: int, j: int) -> void:
 			am.recalculate(types)
 	if not am.missile_ready or am.shots_left() <= 0:
 		a.attacks = 0
+
+
+## Curse's rakshasa (effect 130; Combat Chat 95: Talonius' Curse effhndlr.pas EffBanishByWeapon and cbtacts.pas
+## ProcessAttackResult, read only): a shot whose missile is a quarrel (type 28) named with word 135 (record 0x31, the
+## third name word) takes it out at once (status gone): "<A> ATTACKS <T>" with no damage line, then IS KILLED.
+func _banished(i: int, j: int, missile: GameItem) -> bool:
+	var tm: PartyMember = combatants[j].who
+	if not tm.has_affect(SpecialAffects.CURSE_BANISH) or missile == null or missile.type != ItemTypes.TYPE_QUARREL:
+		return false
+	if missile.raw.size() <= 0x31 or missile.raw[0x31] != 135:
+		return false
+	message.emit("%s ATTACKS %s" % [(combatants[i].who as PartyMember).name, tm.name])
+	_ray_kill(j, SpecialAffects.GONE, "IS KILLED")
+	return true
 
 
 ## One missile used (thrown ones land on the field, picked up after the fight). Returns the item
