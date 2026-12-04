@@ -923,7 +923,7 @@ func shoot(i: int, j: int) -> void:
 				message.emit(n)
 			if imaged:
 				pass                # an image took it (bug #14's fix: ORIGINAL'S BUGS off)
-			elif dmg == 0 and before > 0:
+			elif dmg == 0 and before > 0 and not (_zero_hit_shown() and notes.is_empty()):
 				if notes.is_empty():
 					message.emit("%s ATTACKS %s%s AND MISSES" % [am.name, tm.name, how])
 			else:
@@ -933,6 +933,14 @@ func shoot(i: int, j: int) -> void:
 			am.recalculate(types)
 	if not am.missile_ready or am.shots_left() <= 0:
 		a.attacks = 0
+
+
+## Curse prints a blow its target's effects brought to 0 as a hit (content game.json "zero_hit_shown"; Combat Chat
+## 95, DOSBox, rakshasas (effect 60) in Tilverton's patrol: MATHEW, MARK, SHARA, TRAVIS "ATTACKS RAKSHASA HITTING FOR 0
+## POINTS OF DAMAGE", its HP 35 kept; Talonius' Curse cbtacts.pas ProcessAttackResult prints the damage left). Pool
+## calls it a miss.
+func _zero_hit_shown() -> bool:
+	return bool(GameData.game().get("zero_hit_shown", false))
 
 
 ## Curse's rakshasa (effect 130; Combat Chat 95: Talonius' Curse effhndlr.pas EffBanishByWeapon and cbtacts.pas
@@ -1780,7 +1788,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			dmg = magic.damage_after(am, dmg)
 		var before := dmg
 		dmg = SpecialAffects.weapon_damage(am, tm, am.readied_weapon(types), types, dmg, _dice)
-		if dmg == 0 and before > 0:
+		if dmg == 0 and before > 0 and not _zero_hit_shown():
 			# Only magic (or silver) hurts it: the original reports the blow as a miss (lab: a
 			# party with THAC0 1 "ATTACKS FERRAN MARTINEZ AND MISSES" round after round).
 			message.emit("%s %s %s%s AND MISSES" % [am.name, verb, tm.name, how])
