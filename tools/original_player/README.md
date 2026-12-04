@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 114 (2026-12-04): Curse: Voonlar's hall: nobody qualifies to train; stopped for the Lead before Myth Drannor
+
+Lab `p114/` (`tmsg.py`: a key at the hall's menu and every row read each 50 ms for 4 s; `kit.py`: each member's items
+from the running game). Resumed Player 113 after the PC's restart. **p113h1a's result:** none: the run fell over at its
+first key (the plan had no goal line; fixed, `tactics on`). Re-run from `p113v3_voonlar_full` as `p114_01_hall_ask.plan`
+(runs p114a1-a6).
+
+**The hall:** Voonlar's HALL opens the party menu with TRAIN CHARACTER shown (the hall trains); TRAIN (`t`) on each of
+the six gave **no "WILL BECOME" screen** (p114a2, a4: each screen snapped; p114a5: every row read each 50 ms for 4 s
+after `t` on DURGIN: the menu redrawn, no text). **Second look, *code*** (Talonius' Curse chargen.pas TrainingMenu and
+gdconsts.pas's experience table, read only; XP read from memory, the record's u32 at +0x127, `p113/xp.py`): nobody has
+the next level's experience, so the original refuses with a short timed message that the redraw hides:
+
+| member | levels | XP | next | needs |
+|---|---|---|---|---|
+| GARRET | fighter 9 | 371,156 | F10 500,001 | 128,845 |
+| DURGIN (dwarf) | fighter 8 / thief 9 | 147,107 | T10 160,001 (F9 250,001) | 12,894 |
+| ALWYN | cleric 9 | 305,393 | C10 450,001 (Curse's last) | 144,608 |
+| TOMAS | cleric 9 | 322,649 | C10 450,001 | 127,352 |
+| NESSA | magic-user 10 | 311,284 | MU11 375,001 (Curse's last) | 63,717 |
+| FAELAR (elf) | fighter 7 / magic-user 9 | 168,715 | MU10 250,001 (fighter at the elf's limit) | 81,286 |
+
+As `docs/strategy/curse-xp-route.md`'s projection had it: every level due by Zhentil Keep was trained at Essembra
+(Player 101). **No training, so no `p114_voonlar_trained` save:** the start stays **`p2start/p113v3_voonlar_full`**
+(Voonlar's edge, camp, everyone full: GARRET 90, DURGIN 49, ALWYN 64, TOMAS 49, NESSA 50, FAELAR 42).
+
+**The kit** (`p113/cons.py`; ids as Player 112): DURGIN Potion of Invisibility x1 and Healing x3, Ioun Stone Deep Red
+(readied); ALWYN Giant Strength, Necklace of Missiles (readied); FAELAR Speed, Wand of Lightning 12, Wand of Ice Storm
+15, Ioun Stone Pink and Green (readied), MU scrolls (3 spells, 1 spell); NESSA Wand of Fireballs 12, Wand of
+Defoliation 77, the unidentified wand (10, effect 61), a cleric scroll (Raise Dead, Flame Strike, Curse), an MU scroll
+(2 spells); TOMAS three MU scrolls (unread: no Read Magic), Ioun Stones Pale Blue and Scarlet and Blue (not readied);
+GARRET two protection scrolls, Gauntlets of Dexterity (not readied), Long Sword +3 Frost Brand and +2 Dragon Slayer.
+No wand charge spent since Player 112.
+
+**The way to Myth Drannor (*code*, ECL1.80 8CBA-8E47):** the Standing Stone's list (location 4) adds MYTH DRANNOR when
+the Helm of Dragons (`4C59`, written at Hap's 8FB6) and the Amulet (`4C5A`) are both taken and `4C5B` (Myth Drannor
+done) is 0: both are taken now. Voonlar to the Stone: Shadowdale, Ashabenford, the Stone (west), or Yulash, Hillsfar,
+the Stone; the halls nearest the door are Ashabenford, Essembra and Hillsfar.
+
+**Stopped** for the Lead (the post's step 4; board Requests). A difference from the original needing a code change: no.
+
 ## Player 113 (2026-12-03): Curse: Dexam killed with nobody down (the fifth counted try); filmed for Jeremy
 
 Lab `p113/` (from `p112/`; new: `go.sh <run> <seed>` starts a try from `p108r2_door_full` with `p108_02_dexam.plan`
