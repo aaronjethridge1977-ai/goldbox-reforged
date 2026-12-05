@@ -1183,7 +1183,8 @@ func _save_roll(m: PartyMember, bonus: int, kind: int) -> bool:
 		return true
 	# The condition-12 handlers (Shield, Blind, Bestow Curse) change the roll and the shown AC; a total below 0
 	# wraps (a byte) and is made (Combat Chat 112, check 741's gas trap).
-	var t := d + bonus + CombatSpells.racial_save_bonus(m, clampi(kind, 0, 4)) + CombatSpells.ecl_save_handlers(m)
+	# The readied items' save bonus (RollSavingThrow's saveBonus; main chat 201, check 757: NESSA's Ring of Prot. +3).
+	var t := d + bonus + m.item_save + CombatSpells.racial_save_bonus(m, clampi(kind, 0, 4)) + CombatSpells.ecl_save_handlers(m)
 	return t < 0 or t >= need
 
 

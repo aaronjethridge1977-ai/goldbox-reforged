@@ -46,6 +46,8 @@
 		"_about_figure_same_head_not_redrawn": "Main chat 194 (check 716, Yulash's waiting room; Talonius' Curse eclmenu DisplayMonster, read only): a figure reaching distance 0 draws no picture while a picture is up and the last figure's head is the same.",
 		"return_exits": true,
 		"damage_full_on_save": true,
+		"item_saves_every": true,
+		"_about_item_saves_every": "Main chat 201 (check 757, DOSBox: the ruins' doorway collapse, DAMAGE 192 with a save: NESSA's d20 of 10 against 11 saved with her Ring of Prot. +3, save byte 3; Talonius' Curse charhlp.pas AddItemArmorAdjust and fxengine.pas RollSavingThrow, read only): every readied item of armour code 0 (rings too) adds its record byte 51 to the wearer's saves. Without it (Pool, Talonius' Pool charhlp.pas ArmorAdjustHelper): the best ring's larger of plus and byte 51, once, and the other code-0 items' byte 51.",
 		"rob_item_chance_third": true,
 		"load_char_not_found": true,
 		"damage_lights_current": true,

@@ -622,6 +622,13 @@ Not yet checked in DOSBox unless it says so.
   computer's pick skips the class test); a single-class magic-user can't ready armour (WRONG CLASS). *Display:* every
   cast, the computer's too, shows "<NAME> CASTS A SPELL" in the box before SPELL:<name> on row 23 (Pool's computer
   casts don't, Combat Chat 70).
+- **Combat Chat 90 (curse_combat_notes 4.7, lab combat90/README section 5; DOSBox, Tilverton's patrol, save fs/s2):**
+  the AI's pick (combatai.pas SelectSpellToCast, DecideCastSpell, cbtacts.pas CastSpellCombat) never asks
+  ClassCanCastSpell, whose armour test only the menu's list uses. A pure human magic-user can't READY body armour
+  (PHILIPPE's Banded Mail refused silently, twice); armour marked readied in the record (+52 = 1) loads but isn't worn
+  (AC 7, CAST still offered); a QUICK magic-user's cast empties the first slot holding the spell (Magic Missile in slots
+  0 and 1: [15,15] to [0,15] to [0,0]). So 4.7 matters only for a dual-class human whose earlier class wears armour
+  (not set up: no such character in the lab's saves).
 - *Miscast* (CastSpellNC / CastSpell): a caster under effect 74 (Spell Failure) fails half its casts (1d2 = 1,
   "miscasts"), and the spell is neither run nor used up; outside a fight the refusal reads "can't be cast here..."
   (Pool: "is a combat-only spell..."). Ours: new.
