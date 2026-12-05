@@ -208,7 +208,7 @@ func _menu_items() -> Array:
 		"appraise": return appraise_words(_app_counts) if appraise_page() else ["GEMS", "JEWELRY", "EXIT"]
 		"value": return ["SELL", "KEEP"] if _keep_ok else ["SELL"]
 		"ask_leave": return ASK_MENU
-		"coins": return ["EXIT"]
+		"coins": return TreasureScreen.coin_menu()
 	return POOL_MENU if CoinPile.has_money(pile) else MENU
 
 
@@ -234,13 +234,16 @@ static func draw_coin_page(scr: GameScreen, coins: PackedInt32Array, choosing: b
 	for i in kinds.size():
 		var c: int = kinds[i]
 		var lit := choosing and i == coin
-		scr.text(2, 2 + i, "%s %d" % [TreasureScreen.MONEY_LABELS[c], coins[c]],
-			GameScreen.WHITE if lit else GameScreen.GREEN)
+		if lit and GameScreen.inverse_highlight():
+			scr.text_inverse(2, 2 + i, "%s %d" % [TreasureScreen.MONEY_LABELS[c], coins[c]])
+		else:
+			scr.text(2, 2 + i, "%s %d" % [TreasureScreen.MONEY_LABELS[c], coins[c]],
+				GameScreen.WHITE if lit else GameScreen.GREEN)
 		scr.list_line(2 + i, i)
 	if choosing:
 		scr.list_chosen(coin)
 		scr.text(0, 24, "SELECT TYPE OF COIN", 13)
-		scr.menu_line(24, ["EXIT"], 20, 0)
+		scr.menu_line(24, TreasureScreen.coin_menu(), 20, 0)   # Curse: SELECT EXIT (main chat 198, money.pas TakeMoneyMenu)
 	else:
 		var ask := "HOW MUCH %s WILL YOU TAKE? " % TreasureScreen.MONEY_LABELS[amount_coin]
 		scr.text(0, 24, ask, GameScreen.GREEN)
@@ -878,7 +881,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				"APPRAISE": _appraise()
 				"EXIT": _leave()
 		"coins":
-			if choice == "COIN":
+			if choice in ["COIN", "SELECT"]:
 				var kinds := _coin_kinds()
 				if _coin < kinds.size():
 					_amount_coin = kinds[_coin]

@@ -582,7 +582,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	match _mode:
 		"list": items = LIST_MENU
 		"anyway", "pay": items = YES_NO
-		"coins": items = ["EXIT"]
+		"coins": items = TreasureScreen.coin_menu()
 	# The original moves through lists and the party with Home and End (keypad 7 and 1).
 	var up := key in [KEY_HOME, KEY_KP_7, KEY_UP]
 	var down := key in [KEY_END, KEY_KP_1, KEY_DOWN]
@@ -707,7 +707,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		"value":
 			settle(choice == "SELL")
 		"coins":
-			if choice == "COIN":
+			if choice in ["COIN", "SELECT"]:
 				var kinds := ShopScreen.coin_kinds_of(pile)
 				if _coin < kinds.size():
 					_amount_coin = kinds[_coin]
