@@ -10,8 +10,10 @@ extends RefCounted
 ## same. At a new row the spaces at i are skipped (0x77A4). Ours had wrapped whole words at 38 columns:
 ## 314 of the game's 1390 PRINT_CLEAR texts broke their rows elsewhere.
 ## A message is one string here; the original prints each PRINT's string apart, so at the seam between two
-## PRINTs a row may break one chunk differently (a PRINT's last word ending at column 38, a PRINT ending
-## with a quote): not seen yet.
+## PRINTs a row may break one chunk differently (a PRINT ending with a quote): not seen yet. A row filled to the
+## last column moves the cursor to the next row (the printer's end: Talonius' Pool v1.3 and Curse textrend.pas
+## DisplayMessageWindow, read only), so a PRINT_RETURN after it leaves a blank row (main chat 197, DOSBox: the Pit's
+## "ALIAS AND HER COMPANION AS DRAGONBAIT.", 38 columns, then a blank row; check 725).
 
 const SEPARATORS := "!,-.:;?"
 
@@ -19,9 +21,17 @@ const SEPARATORS := "!,-.:;?"
 ## `s` laid out `width` columns wide, as rows (trailing spaces cut); "\n" starts a new row.
 static func lines(s: String, width: int) -> PackedStringArray:
 	var out := PackedStringArray()
-	for para in s.split("\n"):
-		out.append_array(_para(para, width))
+	var paras := s.split("\n")
+	for k in paras.size():
+		var rows := _para(paras[k], width)
+		out.append_array(rows)
+		if k + 1 < paras.size() and _full_last:
+			out.append("")
 	return out
+
+
+## Whether _para's last row reached the last column (the cursor past it).
+static var _full_last := false
 
 
 static func _para(s: String, width: int) -> PackedStringArray:
@@ -51,5 +61,6 @@ static func _para(s: String, width: int) -> PackedStringArray:
 			continue
 		row += s.substr(i, j - i + 1)
 		i = j + 1
+	_full_last = row.length() >= width
 	out.append(row.rstrip(" "))
 	return out

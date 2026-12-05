@@ -3563,7 +3563,11 @@ func _add_npcs() -> void:
 		# monster 0x18, which joins turned (1). The monster record's own 0x10E stayed before chat 29,
 		# so with Combat Chat 6's turned members (0x10E = 1 fights with the monsters) DIRTEN fought
 		# the party from his first fight (full run c29a, 2:15).
-		if m.raw.size() > 0x10F:
+		# Curse's ADD_NPC (game.json npc_add.record_kept; main chat 197, check 725: ALIAS and DRAGONBAIT keep the
+		# record's portrait, head 255) loads the record and draws nothing, sets no side (Talonius' Curse saveload.pas
+		# AddCreatureToParty, read only): Pool's draws and side byte below are Pool's.
+		var kept := bool(GameData.game().get("npc_add", {}).get("record_kept", false))
+		if m.raw.size() > 0x10F and not kept:
 			m.raw[0x10E] = 1 if int(req[0]) == 0x18 else 0
 			# ... and draws byte 0xAB and the portrait (main chat 101: GAME.OVR 0x1F248; MAD MAN traced,
 			# GENHEERIS and PRINCESS FATIMA vary so in the original's saves). Monster 0x18 too (chat 102:
@@ -5027,6 +5031,9 @@ func _draw_screen() -> void:
 		lit = clampi(_vm.list_lit, 0, maxi(_party.size() - 1, 0))
 	if who_label != "":
 		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
+	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas
+	# EclParlay, read only; Pool's v1.3 the same: not yet seen in Pool's DOSBox, so game.json parlay_col, Curse's 1).
+	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	_overland_draw()
 	if _vm.white_from >= 0 and vertical.is_empty() and body == _message.text:
