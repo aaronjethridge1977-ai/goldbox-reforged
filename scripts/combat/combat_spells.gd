@@ -267,11 +267,13 @@ func image_takes_it(tm: PartyMember, id: int) -> bool:
 	return true
 
 
+## A blow, a shot or a cast makes its maker visible: Invisibility (0x19) only. Disappearance (0x47, the Dust) stays
+## (Pool v1.3 and Curse RemoveInvisibility, Talonius' rebuilds, read only; seen in Curse, Combat Chat 101: MARK and
+## MATHEW, dusted, struck bar patrons three times and kept effect 71 in memory after each blow).
 func reveal(m: PartyMember) -> void:
-	for e in [EFFECT_INVISIBLE, EFFECT_DISAPPEAR]:
-		var a := _affect(m, e)
-		if not a.is_empty():
-			m.affects.erase(a)
+	var a := _affect(m, EFFECT_INVISIBLE)
+	if not a.is_empty():
+		m.affects.erase(a)
 
 
 ## Moves and attacks at the start of a round, after Haste and Slow.
