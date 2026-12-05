@@ -383,7 +383,12 @@ static func _fight(main: Node, plan: Dictionary, wave: int) -> Dictionary:
 			var ids: Array = sheet._spell_ids()
 			var want_id := -1
 			for row in sheet._spell_rows(sheet._who()):
-				if row[1] != 0 and String(row[0]).to_upper() == cur.get("arg", ""):
+				# Curse's list counts the copies ("FIREBALL (3)", character_sheet.counted_rows): match the name before
+				# the count (Combat Chat 101: every Curse spell held twice or more fell to QUICK here).
+				var nm := String(row[0]).to_upper()
+				if nm.ends_with(")") and nm.rfind(" (") > 0:
+					nm = nm.left(nm.rfind(" ("))
+				if row[1] != 0 and nm == cur.get("arg", ""):
 					want_id = int(row[1])
 					break
 			if want_id < 0 or not want_id in ids:
