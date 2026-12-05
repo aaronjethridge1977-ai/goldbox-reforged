@@ -1,0 +1,43 @@
+# Player 125: the ruins (from the Glen path) to the temple door square 7,0, stopping before the door
+area 6:66
+tactics on
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer EDGE OF MYTH DRANNOR|ENTER
+answer FLEE PARLAY|PARLAY
+answer INSECTS|WAIT
+answer COMBAT WAIT FLEE ADVANCE|WAIT
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who2:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who3:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who4:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who5:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who6:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who7:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who8:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer GREET FLEE ATTACK|GREET
+answer ACCEPT REJECT KILL FLEE|ACCEPT
+answer LOOT GRAVE REBURY SKELETON GO|REBURY
+answer LOOT REPLACE IN CRYPTS IGNORE|REPLACE
+answer GO UPSTAIRS TAKE ARMOR ATTACK RETREAT|GO
+answer ENTER IT SPEAK HACK IT RETREAT|RETREAT
+answer AGREE REFUSE PAYMENT DISAGREE|AGREE
+answer ENTER THE BUILDING|YES
+answer TRAVEL VIA A PATH|PATH
+answer WAIT ATTACK FLEE|WAIT
+answer WILL YOU GO WITH HIM|NO
+answer GO TO THE RESCUE|YES
+answer RESIDES HERE IN SPLENDOR|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer DO YOU FLEE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+answer HEADING INTO THE GRAVEYARD|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer DO YOU FLEE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+walk 7,0 avoid 2,3,5,7,8,9,10,11,12,13
+checkpoint r4_door
