@@ -151,7 +151,7 @@ func _detect() -> void:
 
 ## The coin list's row-24 menu: Pool's EXIT; Curse's SELECT EXIT with the lit coin inverse (game.json "coin_menu";
 ## Talonius' Curse money.pas TakeMoneyMenu, MenuVertical with 'Select', read only; DOSBox, main chat 198, check 737).
-func _coin_menu() -> Array:
+static func coin_menu() -> Array:
 	return GameData.game().get("coin_menu", ["EXIT"])
 
 
@@ -243,7 +243,7 @@ func _draw_mode() -> void:
 				_scr.list_chosen(_cursor)
 			if _mode == "coins":
 				_scr.text(0, 24, "SELECT TYPE OF COIN", 13)
-				_scr.menu_line(24, _coin_menu(), 20, 0)
+				_scr.menu_line(24, coin_menu(), 20, 0)
 			else:
 				var ask := "HOW MUCH %s WILL YOU TAKE? " % MONEY_LABELS[_amount_coin]
 				_scr.text(0, 24, ask, GameScreen.GREEN)
@@ -555,7 +555,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	match _mode:
 		"take": items = TAKE_MENU
 		"items": items = _list_menu()
-		"coins": items = _coin_menu()
+		"coins": items = coin_menu()
 		"ask_exit": items = ASK_MENU
 	var choice := ""
 	# The treasure's menu (VIEW TAKE POOL ... EXIT) and THERE IS STILL TREASURE LEFT's YES NO take only their
