@@ -12,6 +12,9 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 - The record's derived bytes: the original stores the attack level (+0x6B), thief skills (+0x77-0x7E), the fight's order number (+0xBF), the item count (+0xC7), hands readied (+0x100), the save bonus (+0x101) and attacks this round (+0x113) as it works a character out; ours works them out when used and leaves the bytes as loaded. An item's name text (item bytes 0-40) is a cached string in the original (a trailing space, an old count), blank or built from the name words in ours. Play is the same. Game state (the saved image only), main path. Main chat 167, docs/diff-checks.md "Chat 167" (the record sweep).
 - The approach distance and the training hall's class mask (ECL 0x6DC1, 0x6DA8): ours zeroes them after an encounter or a training where the original keeps the last value; both are set again before each use. Game state (the saved image only), main path. Main chat 166, the bank sweep.
 
+- Saving throws in a fight leave out the readied items' save bonus (a Ring or Cloak of Protection: RollSavingThrow's
+  saveBonus; both games; main chat 201): the scripts' DAMAGE saves count it since main chat 201 (check 757); the fight's
+  saves are Combat's (board request, main chat 201). Pool's rule by the code only (no DOSBox look yet; the Pool checks, 495 of them with ~40 parties wearing a ring, still equal).
 ## Input
 
 None known.
@@ -47,3 +50,6 @@ Kept apart from Pool's list: Curse is being built (main chat 182 on). Lines for 
 - Curse's ending (main chat 200, built): the original shows LOADING...PLEASE WAIT on the bottom row while it reads animations 75 and 77 from the disk (ours: no line); the fireworks draw on their own random numbers (the original's Random: the dice after the win differ from then on) and a burst starts every 0.5-3.5 s (the original polls Random(10000) < 1 as fast as the machine runs). Display; Curse's last screen.
 - (Fixed, main chat 200, checks 750-754: the paladin's HEAL and CURE on VIEW built; after TRAIN VIEW showed the old THAC0; the hall's VIEW drew a portrait and lit TRADE where the original lights EXIT; the hall's leaving text showed the place line.)
 - Curse, USE of an effect item and a non-reader's OOPS! (main chat 200; text timing, Curse main path): ours holds the message for the rebuild's PauseOnly (game speed x 100 ms, speed 4 kept: 0.4 s plus the typing); the lab's DOSBox shows it for about a fifth of that (83 ms at speed 4, 200 ms at speed 9). Kept: the Lead, 2026-12-05 12:18, chose the rebuild's length (the lab DOSBox's fixed cycles aren't a fair witness for CPU-timed waits); reopen if Jeremy finds it slow.
+- (Fixed, main chat 201, checks 755-757: the encounter menu takes Enter as its lit word, as MENU_HORIZONTAL (the ruins'
+  rakshasa); a script's DAMAGE save counts the readied items' save bonus (NESSA's Ring of Prot. +3 at the doorway's
+  collapse). The rakshasa hall's fight, first screen (frames-only chk9055: the figures' places and the view): to Combat.)
