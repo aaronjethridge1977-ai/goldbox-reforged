@@ -306,7 +306,11 @@ func _end_round() -> void:
 	_count_enemy_health()
 	_regenerate()
 	if magic:
-		magic.cloud_round()      # each figure in a Stinking Cloud saves (GAME.OVR 0xA0CE, after category 0x13)
+		# Each figure in a Stinking Cloud saves (GAME.OVR 0xA0CE, after category 0x13). Curse (game.json curse_stink):
+		# none, its EndOfRound runs ConsiderTerrainEffects with flag 0, which skips the stinking cloud (Talonius' Curse
+		# combat.pas, fxengine.pas, read only; Combat Chat 102-103); the Cloudkill below still runs.
+		if not GameData.game().get("curse_stink", false):
+			magic.cloud_round()
 		magic.killcloud_round()  # Curse's Cloudkill (EndOfRound: every figure)
 	# Curse's end test (combat.pas EndOfRound, after the round's effects): the counter (the rounds played) at the limit.
 	if _no_blow_rounds() > 0 and round_no >= blow_limit:
@@ -2769,10 +2773,8 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 		for p in cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))):     # every cell of a large figure
 			if field.tile(p.x, p.y) == CombatSpells.CLOUD_GROUND:
 				in_cloud = true
-		if in_cloud:
-			var m: PartyMember = c.who
-			if not (m.has_affect(0x20) or m.has_affect(0x1E) or m.has_affect(0x6F) or m.has_affect(0x7D)):
-				return false
+		if in_cloud and not _cloud_step_ok(c, cost):
+			return false
 		if magic.killcloud_balks(c.who, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))), bool(c.get("turned_undead", false))):
 			return false
 	# Curse's computer step needs its cost under the movement left, not equal (Talonius' Curse v1.3 combatai.pas
@@ -2780,6 +2782,25 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 	if GameData.game().get("step_cost_under", false):
 		return cost < c.moves
 	return cost <= c.moves
+
+
+## May the computer step into a Stinking Cloud? Pool: only a mover with effect 0x20, 0x1E, 0x6F or 0x7D. Curse
+## (game.json curse_stink; Talonius' Curse combatai.pas AiCanStep, read only; Combat Chat 103): also 129 or 63 (Minor
+## Globe), or turned; else, for a step whose cost is under the movement left (none other is taken, and no die is
+## drawn for it), a save vs poison at +0 (so a figure that made the cloud's save, coughing, 0x1E, steps in too).
+func _cloud_step_ok(c: Dictionary, cost: int) -> bool:
+	var m: PartyMember = c.who
+	var curse: bool = GameData.game().get("curse_stink", false)
+	for fx in ([0x20, 0x1E, 0x6F, 0x7D, 129, 63] if curse else [0x20, 0x1E, 0x6F, 0x7D]):
+		if m.has_affect(SpecialAffects.own_id(fx)):      # Curse's 129 and 63 are its own (OWN + id)
+			return true
+	if not curse:
+		return false
+	if bool(c.get("turned_undead", false)):
+		return true
+	if cost >= int(c.moves):
+		return false
+	return _save(m, 0, 0)
 
 
 ## One step towards the target. Returns "moved", "retry" or "end".

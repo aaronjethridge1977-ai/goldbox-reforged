@@ -455,8 +455,10 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 			inside = true
 	if not inside:
 		return
+	# Curse (game.json curse_stink; Talonius' Curse fxengine.pas ConsiderTerrainEffects, read only; Combat Chat 103)
+	# spares the sick, the animated and 111/125 but not the coughing: a coughing figure that steps in saves again.
 	for fx in CLOUD_SPARED:
-		if t.has_affect(fx):
+		if t.has_affect(fx) and not (fx == EFFECT_COUGH and GameData.game().get("curse_stink", false)):
 			return
 	# Either effect goes on through the add-effect routine (0x2C540: the resistances, an elf's or half-elf's d100;
 	# Combat Chat 34, the spell lab's sco2: BAKSHI in his own cloud), then its handler runs at once (0x2AEEA).
@@ -603,7 +605,7 @@ func killcloud_balks(m: PartyMember, cells: Array, turned: bool) -> bool:
 	if lvl >= 7:
 		return false
 	for fx in [129, 111, 133, 125]:
-		if m.has_affect(fx):
+		if m.has_affect(SpecialAffects.own_id(fx)):     # 129 and 133 are Curse's own (OWN + id)
 			return false
 	return true
 
