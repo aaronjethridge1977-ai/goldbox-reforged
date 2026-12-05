@@ -1316,6 +1316,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 133 (2026-12-05): Silver Blades stretch 3, first half (Marcus, his assassins, the Ruins to the Ancient Red Dragon)
+
+- **Silver UI (seen):** after SAVE, "QUIT TO DOS YES NO" has NO lit (N, or Enter, goes back; Right+Enter quits);
+  shop and door YES/NO prompts have YES lit; selling is VIEW, ITEMS, SELL, Enter on YES (half the value); treasure TAKE
+  asks MONEY / ITEMS while coins lie there (SHARE first); leaving a pile asks "go back?" (YES lit); E on an aim row asks
+  "ABORT SPELL? YES NO" with NO lit (Y aborts); camp FIX heals (it casts the clerics' cures and rests) but leaves spent
+  spells spent: MEMORIZE then REST; the DONE menu offers BANDAGE while a member is dying (status 5); darts readied can't
+  be thrown at an adjacent foe and stop melee (DONE, QUIT); a FLEE at a dragon's "challenges" prompt moves the party
+  off the square (Ruins sub-area 9: to 0,3, one step S of it).
+- **The Ruins (ECL1/GEO1 block 32) fold a large maze onto one 16x16 map** with ten sub-areas (script variable 0x4C4B);
+  the town's AREA map is off there. The model (lab `ruins.py`): an event square e in sub-area A walked in its exit
+  direction (a 64-byte face table; squares 1-4 have a second) puts the party on the square of event tgt&63, tgt from A's
+  64-byte table (255: blocked); tgt bit 64 changes the sub-area by a per-area rule; the tables sit 2 bytes after
+  ecl.py's printed addresses. Checked on every step of ~600 walked (`rgo.py` stops on any mismatch: none).
+- **Lab tools** (`~/gbr/player_lab/p133/`, outside the repo): `ctl.py` (a fight by plan: each caster's spells in order,
+  an aim order per spell, a melee preference; the others melee by `turn.py`; NESSA ends her turn), `ok.py` (exit 1 when
+  a member is held or down: the reload-as-a-tactic test after round 1), `bier.sh` / `prelate.sh` (reload, buff, start
+  a fight), `march.sh` / `rgo.py` / `ruins.py` (walk the Ruins by the model), `after.sh` / `leave.sh` (end a fight, list
+  the loot, leave it, FIX), `sell.py`, `inv.py`, `rv.py`, `mv.py`, `reach.py`, `pdfjpg.py` (the Cluebook's maps).
+- **Stretch 3:** see `docs/strategy/silver-blades-plan.md`, "Stretch 3 played, first half"; ends at
+  `p2start/p133f_ancient_dragon` (slot H). Next: the Black Circle HQ (ECL1 block 34; Ruins location 14), then training.
+
 ## Player 132 (2026-12-05): the fight layer checked at the Well; stretch 2 (the Well of Knowledge) played
 
 - **The fight layer's addresses for `OP_GAME=silver` (Player 131) all held** against the screen in two fights (the

@@ -76,6 +76,27 @@ cost movement before the dragons (take-rule exception, judgement). The ACs after
 367,500-433,000 (no training: the next marker is after stretch 3). **`p2start/p132a_s2_done`** (slot F, in town at
 10,8, healed at the temple, every caster memorized; **don't rest in town**: rest in the Well).
 
+**Stretch 3 played, first half (Player 133, *seen*):** from `p132a_s2_done`. **Marcus's guards** (14,11, STAY then NO:
+seven BC Lords, held and cut down; 6,725 XP each): DURGIN and KELVAN took Plate +1 and Long Sword +2, the other sets
+sold (~54,000). **Marcus's house** (15,10: an 8d6 trap, then three cockatrices, three fire giants, two medusae; 18,759
+XP; one reload: DURGIN dead, ALWYN stoned): a medusa's gaze is turned only by a READY mirror (the shield comes off).
+**The assassins** (15,12, six Fire Knives, 4,486 XP; one reload: two dead of their poison): held first, no damage.
+After them a rest in town is safe. The old man (2,9): no scroll. **The Ruins** (on foot from the town's east exit; the
+Well's three portals read dead from the Well): the sub-adult red dragon and two hill giants (6,144; Shield +2 KELVAN,
+Ring of Protection +2 NESSA, a Wand of Fireballs, Flail +2); **the bier** (sub-area 3, 8,15, SEARCH: Leather +5 and
+Dagger +2 DURGIN, the Protection from Dragon Breath scroll NESSA; then **"outraged Banite clerics"**: three rogues, two
+swashbucklers, two Banite clerics, two Banite priests; 3,376; four tries, see the Inbox: their Hold Person plus one
+hit kills); **the insane prelate's band** at sub-area 6 (5,5) (four swashbucklers, three ogres, two Banite clerics;
+3,891; one reload, TOMAS dead; won by FIX and PfE/Bless/Prayer one square before it, at 6,0); **the Ancient Red
+Dragon** at sub-area 9: met one step N of (0,3) ("an old red dragon challenges": FLEE puts the party at 0,3), Resist
+Fire on all six, one Hold Monster, 6,268 XP; Long Sword +2, **Cloak of Displacement (NESSA, AC 0)**, a ring (TOMAS),
+the Amulet ("you also find an amulet": no item in any pack: a flag); the Plate Mail +2 (450 lb) stayed (nobody could
+carry it). Random bands on the way: minotaurs, hill giants, ogres, crocodiles, BC troopers and warlocks. Not yet: the
+Black Circle HQ (Ruins location 14), so no training yet. Saves: `p2start/p133a_guards`, `p133b_marcus_house`,
+`p133c_assassins`, `p133d_ruins_dragon2`, `p133e_bier`, **`p133f_ancient_dragon`** (slot H, Ruins sub-area 9 at the
+dragon's square, healed by FIX, the casters' spells partly spent: REST before the HQ). NESSA carries coins: movement 3
+(bank them in town).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
