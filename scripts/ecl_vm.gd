@@ -1181,7 +1181,10 @@ func _save_roll(m: PartyMember, bonus: int, kind: int) -> bool:
 		return false
 	if d == 20:
 		return true
-	return d + bonus + CombatSpells.racial_save_bonus(m, clampi(kind, 0, 4)) >= need
+	# The condition-12 handlers (Shield, Blind, Bestow Curse) change the roll and the shown AC; a total below 0
+	# wraps (a byte) and is made (Combat Chat 112, check 741's gas trap).
+	var t := d + bonus + CombatSpells.racial_save_bonus(m, clampi(kind, 0, 4)) + CombatSpells.ecl_save_handlers(m)
+	return t < 0 or t >= need
 
 
 func _random_member() -> PartyMember:
