@@ -214,6 +214,16 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 199:** copies in `data/c199/` (`data/c198/cp199.py`, with `ck73`-`ck94 ta chk733`-`chk740 chk9049 chk9050 parlay ng`);
+`/tmp/coab199`, `/tmp/proj199` (`tools/lab/wl.gd <GEO> <block> <x,y>...`: a square's walls, doors and flag;
+`pw.gd`: PrintWrap's rows). `steps.py` takes `wait` in STEPS (the original's `wait=1`, ours' `wait`; a grab after it
+too). `togslot.py <dir> <dst>`: a Curse save as slot G with the party's file names inside rewritten (a hand copy that
+kept CHRDATB* loaded nothing in ours). Work dirs: `ck95` (the Cave's look from p106a1), `ck96` (741), `ck97` (Dexam,
+frames only: `chk9051`), `ck98`-`ck99` (742: the kitchen), `ck100`-`ck101` (743: the storeroom), `ck102`-`ck103` (the
+high priest's circle, frames only: `chk9052`), `ck104`-`ck105` (744: the glen's thri-kreen, spirit and web), `ck106`-`ck107`
+(745: the knights), `ck108`-`ck109` (glen walks that met fights). `mgate.sh`/`mgate.out`/`mgate.log`: the match gate on the DAMAGE box
+change and the rest (run on e0932846). Gate logs `dck_fast.log`, `dck_curse.log` (`curse_list7.txt` now to 745).
+
 **Chat 198:** copies in `data/c198/` (`data/c197/cp198.py`, with `ck50`-`ck72 p23 ph gbak chk725`-`chk732 chk9047 chk9048`);
 `/tmp/coab198`. `evmap.gd <GEOn.DAX> <block>` (each square's event, flag & 63, as a grid), `/tmp/proj198/tools/lab/pk2.gd`
 (pathkeys.gd without its event-30 block). Work dirs: `ck73`-`ck74` (733: Olive, Dimswart), `ck75`-`ck76` (734: the
