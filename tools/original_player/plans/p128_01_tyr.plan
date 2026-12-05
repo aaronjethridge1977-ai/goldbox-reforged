@@ -1,0 +1,20 @@
+# Player 128 (copy of p117_06): from p128f_dust_haste (6,0 E: the Dust used outside, Haste on all six, DURGIN's Girdle)
+# TOMAS's Protection from Evil 10' (an aura of one cell in combat: Curse's fxengine TriggerEffect, effects 21/45/46/49);
+# GARRET's scrolls read (effect 73, dragon breath: the wrong scroll first; effect 109, paralysis cancelled: spell 96);
+# NESSA's Haste on all six (Curse's Haste ages nobody: magic.pas, no age byte moved); NESSA's Invisibility 10' on all
+# six, last). Then 6,1: ECL6.67 9280: 28 margoyles (69), Tyranthraxus (71), 8 high priests (72); a lost fight is
+# fought again (93DC); the win is PROGRAM 8.
+marker T3
+approved Lead 2026-12-05 07:20 (Jeremy: use the Dust and beat the game)
+area 6:67
+tactics on
+keyturns on every
+default treasure take
+lightloot keepcoins
+fightcheck
+norest
+answer STAIRS LEAD UP HERE|NO
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+step S
+checkpoint t4_won
