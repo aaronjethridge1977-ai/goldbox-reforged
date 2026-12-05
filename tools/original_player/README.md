@@ -1316,6 +1316,37 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 131 (2026-12-05): KELVAN for FAELAR; ALWYN's WIS 17; the fight layer's addresses for Silver Blades; stretch 1
+
+Unattended (Jeremy's 10:17 and 10:21 through the Lead). Lab `p131/` (k.py's screens; `ks.py`, `scanovr.py`,
+`wis_edit.py` and its log, `give.py` (TAKE: Down picks the taker), `ready.py`, `buy.py` (money pooled), `sellgems.py`,
+`walk.py` (GEO walls, MOVE mode), `memo.py` (MEMORIZE), `adv.sh` (Enter through text pages), `ecl1_16.txt` (the town's
+script)).
+
+**(1) KELVAN** (Silver Blades' CREATE NEW CHARACTER: human, male, ranger, neutral good; the first roll kept: STR 18/75,
+INT 13, WIS 14, DEX 13, CON 17, CHA 14, 78 HP, level 8, 200,000 XP; `p131/kelvan_sheet.png`). FAELAR out by REMOVE
+CHARACTER FROM PARTY (his `.WHO` written), KELVAN in by ADD, SECRET. **ALWYN's WIS 17:** the game's MODIFY refuses any
+character whose XP isn't exactly 0, 66,667, 100,000 or 200,000 (rebuild's ModifyCharacterMenu; seen: ALWYN chosen, the
+menu comes straight back; KELVAN chosen, the MODIFY screen): her `.SAV` bytes 0x14/0x15 16 -> 17 (`p131/wis_edit.py`,
+backup `p131/backup/`), the sheet shows 17, the game's own save keeps it. Saves `p131a_ranger`, `p131b_alwyn17`.
+
+**(2) The fight layer for `OP_GAME=silver`** (`orig.py`'s row; `tactics.py` / `ledger.py` take `spell_stride` and
+`range_div`): arena 0x86CE, target count 0x86D2, targets 0x86D3, creatures 0x8571, arenaLoc 0x7EE3, loot 0x87C8,
+ground table DS:0x1A9E, clouds 29 / 27, 117 spell names of 35 bytes, range = base + per level x level div 4. Found by the
+instruction forms Player 91 used for Curse (`p131/scanovr.py` on both GAME.OVRs: the same counts and spacing) and the
+rebuild's GDVars order. **Seen:** the ground table equals the rebuild's terrainInfo; **the loot list** at the mayor's
+treasure read his twelve items in the screen's order and `give.py` took them by it. **Not yet seen** (no fight in
+town): the figures, the arena and the targets: the first fight's job. Pool and Curse unchanged (the spell ranges
+compared; doctrine_tests and ledger_tests pass).
+
+**(3) Stretch 1 (New Verdigris):** the intro, the mayor's gifts (+2,500 XP; items to GARRET, DURGIN, ALWYN, NESSA,
+KELVAN; Leather +1 to TOMAS spare); DURGIN thief 10 at the hall (the party menu with TRAIN; free); 15 gems sold at the
+armoury for 677 pp (full value), the town list bought; the casters memorized and rested. **Silver's screens:** Up/Down
+pick the member on the walking, TAKE and shop screens; a list's lit line is white text (not inverse: count white pixels
+over the whole cell row); MEMORIZE's pages only go forward (NEXT) and, with spells pending, it shows them first and only
+NO reopens the book (clearing them): memorize a day in one forward pass. The plan's section "Stretch 1 played" has the
+rest. **`p2start/p131d_s1_done`** (slot E). A difference from the original needing a code change: no.
+
 ## Player 130 (2026-12-05): `OP_GAME=silver`; party A exported from Curse and imported; the demi-humans; the XP chart
 
 Unattended (the Lead's 08:57 and 08:58). Nothing played in Silver Blades past the import.

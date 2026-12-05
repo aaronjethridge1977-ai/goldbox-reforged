@@ -44,6 +44,21 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
 - Saves: `p2start/p131a_ranger` (slot B: KELVAN in, FAELAR out, ALWYN WIS 16) and **`p2start/p131b_alwyn17`** (slot C:
   the same with WIS 17; the run's start).
 
+**Stretch 1 played (Player 131, *seen*):** the save began before the intro: the mayor's texts, "EACH CHARACTER RECEIVES
+2500" (+2,750 with the 10% bonus, KELVAN +2,500, DURGIN +1,250), his twelve items as listed below and 20 gems. DURGIN
+trained to thief 10 (HP 50); nobody else has the XP yet. **Money: the armoury's APPRAISE buys gems at their full value,
+paid in platinum** (15 gems of 5-2,500 gp: 677 pp = 3,385 gp; 5 kept); the town list bought (below) and 571 pp shared.
+**The mayor's magic-user scroll is Stone to Flesh, Disintegrate and Lightning Bolt:** not scribed (NESSA knows Lightning
+Bolt; the 6th-level two are kept as scroll spells for the castle). **NESSA's book has no Minor Globe** (4th level:
+Confusion, Dimension Door, Fear, Fire Shield, Fumble, Ice Storm): she scribes it from the HQ library's or Mine 2's
+scroll. **The old man (2,9)** gives his scroll (then the Cloak) only on a 36% roll, once a town visit (*code*: ECL1.16
+0x97A1; none this visit): try on every return. KELVAN's druid spells at 8: Detect Magic, Entangle, Faerie Fire,
+Invisibility to Animals (one slot: Entangle). Slots: ALWYN 6/6/4/2/1 (WIS 17), TOMAS 6/6/3/2/1, NESSA 4/4/3/2/2. The
+ACs in town: GARRET -1, DURGIN 3, ALWYN 3, TOMAS 3, KELVAN 4 (banded, the Halberd +2 two-handed until the Well's Long
+Sword), NESSA 6. Town squares (GEO1 block 16's events): the training hall 7,6 (door from 7,7), the armoury 14,6 (from
+14,7), the temple 10,9, the vault 7,9, Marcus 14,11, the old man 2,9. **`p2start/p131d_s1_done`** (slot E: camp at
+3,9, every caster memorized and rested).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
@@ -451,10 +466,10 @@ list that no script hands out (gear-maps: no TREASURE names it).
 | Stretch: where | Get | Put on |
 |---|---|---|
 | 1: the mayor (town 1) | Plate Mail +1, Shield +2, Long Sword +1 | GARRET |
-| | Gauntlets of Ogre Power | **ALWYN** (STR 16 -> 18/00). **Never DURGIN or GARRET:** readying them on DURGIN works his Strength out again from 18/00 and loses the import's 24 (section 1) |
+| | Gauntlets of Ogre Power | **KELVAN** (18/75 -> 18/00; Jeremy 10:17, section 3a) |
 | | Scale Mail +2 | DURGIN |
 | | Mace +1 | ALWYN |
-| | Bracers AC 6, the magic-user scroll (scribe it), Wand of Ice Storm (4 charges) | NESSA |
+| | Bracers AC 6, the magic-user scroll (Stone to Flesh, Disintegrate, Lightning Bolt: kept, not scribed; *seen*), Wand of Ice Storm (4 charges) | NESSA |
 | | Halberd +2, Leather +1, 30 Arrows +1 | Arrows to KELVAN; the rest spare (or sold) |
 | 1: the armoury | banded mail and a shield each for ALWYN, TOMAS, KELVAN; a shield for DURGIN; a mace (TOMAS), broad sword (DURGIN), long bow (KELVAN); **a mirror for all six, two canaries** | as listed |
 | 2: Well 22 (any choice gives all eight) | Plate Mail +2, Long Sword +2 | GARRET (his Plate +1 to TOMAS, Long Sword +1 to KELVAN) |
@@ -583,7 +598,7 @@ the import's Dexterity bytes (section 1).
 |---|---|---|
 | MU: Stone to Flesh, Disintegrate, Lightning Bolt | the mayor (stretch 1) | NESSA keeps it unscribed: **Disintegrate for the Dreadlord**, Stone to Flesh for a stoned member mid-castle |
 | MU: Globe of Invulnerability, Delayed Blast Fireball, Cloudkill; cleric: Cause Serious, Flame Strike, Slay Living | **Marcus's shop** (4x price, 12,000 gp, until he is gone; then 3,000 from the townsmen) and the HQ library (21) | **the Globe scrolls for every magic-user before the Dreadlord, Oswulf's gate and the storm giants**; Delayed Blast for the castle's giants |
-| MU: Confusion, Dimension Door, Minor Globe | the HQ library (21) | scribe Dimension Door (NESSA) |
+| MU: Confusion, Dimension Door, Minor Globe | the HQ library (21) | scribe Dimension Door and **Minor Globe** (NESSA: not in her book, *seen*) |
 | MU: Cone of Cold, Minor Globe, Power Word Stun | Mine 2, 21 | Power Word Stun kept for a remorhaz or worm |
 | cleric: three Raise Dead; MU: Feeblemind, Cone of Cold, Disintegrate; MU: Stone to Flesh, Flesh to Stone, Mass Invisibility | Mine 5, 51 | Raise Dead for a fighter's death after a won fight; Disintegrate for the Dreadlord |
 | MU: Dimension Door, Fear, Fumble; MU: Charm Monsters, Ice Storm, Power Word Stun | the Drider Base library (22, SEARCH) | |
@@ -598,7 +613,7 @@ Globes.
 | Caster | Now | Learns | Memorizes, the usual day | For the hard fights |
 |---|---|---|---|---|
 | **NESSA** (MU 10, INT 16; human: bracers only) | levels 1-5 (36 spells: Cloudkill, Cone of Cold, Feeblemind, Hold Monster, Ice Storm, Fire Shield ...) | at 11 (375,001): Dimension Door if not scribed, else any gap; **at 12 (750,001): Death Spell**, then Globe of Invulnerability at 13 | Magic Missile x4; Stinking Cloud, Mirror Image; Fireball x2, Haste, Lightning; Ice Storm, Minor Globe; Hold Monster x2 (x4 with the ring), Cloudkill | Dreadlord: Globe (scroll), Magic Missile x4, Disintegrate (scroll), Feeblemind; **FAELAR's jobs (Jeremy 10:17): Haste on the party before every set fight, Enlarge on GARRET (a 1st-level slot for Magic Missile), the Fireballs and Minor Globe** |
-| ~~FAELAR~~ (replaced, Jeremy 10:17) | | | **his jobs go to NESSA** (above): Haste before every set fight, the Fireballs on giant groups, Minor Globe, Enlarge on GARRET | |
+| ~~FAELAR~~ (replaced, Jeremy 10:17) | | | **his jobs go to NESSA** (above): Haste before every set fight, the Fireballs on giant groups, Minor Globe (once scribed, stretch 3), Enlarge on GARRET | |
 | **KELVAN** (ranger 8, human; WIS 14, INT 13) | druid spells from 8, magic-user from 9 (*code*; the list **open** until seen in camp) | one magic-user spell a level from 9 (*code*): Enlarge first | what his slots allow (open) | blows: + his level in damage against giants (the ranger's bonus) |
 | **ALWYN** (cleric 9, **WIS 17** by Jeremy's 10:21 edit) | every cleric spell 1-5 | **at 11 (675,001): Heal and Harm** (6th level) | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: Prayer, Bless, cures; **Harm on him (an option)**; Raise Dead after |
 | **TOMAS** (cleric 9, WIS 16) | every cleric spell 1-5 | none new (no 6th level) | the same, Resist Cold instead of Prot. Evil in the crevasses | Prayer, Bless, Hold Person on the priests, cures |
