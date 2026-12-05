@@ -5,13 +5,11 @@ area 5:53
 tactics on
 keyturns on r1
 advance GARRET,DURGIN
-default treasure take
-lightloot keepcoins
 answer BREATH OF FRESH AIR|YES
 answer ABOUT TO LEAVE|YES
 answer GREETINGS TRAVELLERS|NO
 answer CLAIM YOUR TREASURE|NO
-answer EDGE OF ESSEMBRA|seq:essave:c,s,h,n
+answer EDGE OF ESSEMBRA|seq:essave126:c,s,h,n
 answer THANK HIM ATTACK LEAVE|THANK
 answer ACCEPT REFUSE COMBAT|ACCEPT
 fightcheck
