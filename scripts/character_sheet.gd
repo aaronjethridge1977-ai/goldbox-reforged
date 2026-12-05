@@ -396,6 +396,9 @@ func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 		var color := W if k == coin_lit else G
 		_t(20 - name.length(), 7 + k, name, color)
 		_t(21, 7 + k, str(m.money[held[k]]), color)
+		if k == coin_lit and GameScreen.inverse_highlight():
+			# Curse: the lit coin as one inverse line from its name to its count (DOSBox, main chat 198, lab ck94's DROP)
+			_scr.text_inverse(20 - name.length(), 7 + k, name + " " + str(m.money[held[k]]))
 	var levels := PackedStringArray()
 	for c in m.class_indices():
 		levels.append(str(m.level_in(c)))
@@ -697,8 +700,10 @@ func _current_menu() -> Array:
 			return _view_menu() if _editable() else ["EXIT"]
 		"items":
 			return _item_menu()
-		"spells", "coin":
+		"spells":
 			return ["EXIT"]
+		"coin":
+			return TreasureScreen.coin_menu()     # Pool's EXIT, Curse's SELECT EXIT (game.json coin_menu)
 		"cast":
 			return _cast_menu()
 		"order":
@@ -788,7 +793,7 @@ func _refresh() -> void:
 		"coin":
 			_draw_page(m, _coin_cursor)
 			_t(0, 24, "SELECT TYPE OF COIN", MAGENTA)
-			_menu(["EXIT"], 20)
+			_menu(TreasureScreen.coin_menu(), 20)
 		"amount":
 			_draw_page(m)
 			var q := "HOW MUCH %s WILL YOU %s?" % [COIN_NAMES[_coin], "TRADE" if _pending == "coin_trade" else "DROP"]
@@ -1684,7 +1689,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_coin_cursor = (_coin_cursor - 1 + held.size()) % held.size()
 			elif key == KEY_END and not held.is_empty():
 				_coin_cursor = (_coin_cursor + 1) % held.size()
-			elif event.is_action("ui_accept") and not held.is_empty():
+			elif (choice == "SELECT" or (event.is_action("ui_accept") and not items.has("SELECT"))) and not held.is_empty():
+				# Pool's Enter takes the coin under EXIT; Curse's takes the lit word (SELECT or EXIT)
 				_coin = held[clampi(_coin_cursor, 0, held.size() - 1)]
 				_amount = ""
 				_mode = "amount"
