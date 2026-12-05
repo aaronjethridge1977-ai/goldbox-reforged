@@ -149,6 +149,22 @@ func _detect() -> void:
 	_refresh()
 
 
+## The coin list's row-24 menu: Pool's EXIT; Curse's SELECT EXIT with the lit coin inverse (game.json "coin_menu";
+## Talonius' Curse money.pas TakeMoneyMenu, MenuVertical with 'Select', read only; DOSBox, main chat 198, check 737).
+func _coin_menu() -> Array:
+	return GameData.game().get("coin_menu", ["EXIT"])
+
+
+## Back from the coin list: TAKE: MONEY ITEMS EXIT again while the pile holds both, else the main menu with TAKE lit
+## (the original's take loop ends once either kind runs out; LootTakeMenu, main chat 198, check 737).
+func _after_take_part() -> void:
+	if _spoils.has_money() and not _spoils.items.is_empty():
+		_mode = "take"
+	else:
+		_mode = "menu"
+		_pick = maxi(_menu().find("TAKE"), 0)
+
+
 ## TAKE goes straight to the items (no MONEY ITEMS EXIT step) when the pile has items and no money.
 func _items_only() -> bool:
 	return _spoils != null and not _spoils.has_money() and not _spoils.items.is_empty()
@@ -217,14 +233,17 @@ func _draw_mode() -> void:
 			for i in kinds.size():
 				var c: int = kinds[i]
 				var lit := _mode == "coins" and i == _cursor
-				_scr.text(2, 2 + i, "%s %d" % [MONEY_LABELS[c], _spoils.money[c]],
-					GameScreen.WHITE if lit else GameScreen.GREEN)
+				if lit and GameScreen.inverse_highlight():
+					_scr.text_inverse(2, 2 + i, "%s %d" % [MONEY_LABELS[c], _spoils.money[c]])
+				else:
+					_scr.text(2, 2 + i, "%s %d" % [MONEY_LABELS[c], _spoils.money[c]],
+						GameScreen.WHITE if lit else GameScreen.GREEN)
 				_scr.list_line(2 + i, i)
 			if _mode == "coins":
 				_scr.list_chosen(_cursor)
 			if _mode == "coins":
 				_scr.text(0, 24, "SELECT TYPE OF COIN", 13)
-				_scr.menu_line(24, ["EXIT"], 20, 0)
+				_scr.menu_line(24, _coin_menu(), 20, 0)
 			else:
 				var ask := "HOW MUCH %s WILL YOU TAKE? " % MONEY_LABELS[_amount_coin]
 				_scr.text(0, 24, ask, GameScreen.GREEN)
@@ -523,7 +542,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# row when the list got shorter.
 			_cursor = mini(_cursor, maxi(_coin_kinds().size() - 1, 0))
 			if _coin_kinds().is_empty():
-				_mode = "take"
+				_after_take_part()
 		elif key == KEY_ESCAPE:
 			_mode = "coins"
 		_refresh()
@@ -536,7 +555,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	match _mode:
 		"take": items = TAKE_MENU
 		"items": items = _list_menu()
-		"coins": items = ["EXIT"]
+		"coins": items = _coin_menu()
 		"ask_exit": items = ASK_MENU
 	var choice := ""
 	# The treasure's menu (VIEW TAKE POOL ... EXIT) and THERE IS STILL TREASURE LEFT's YES NO take only their
@@ -622,6 +641,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					# T, then "ITEMS: TAKE EXIT"; E, VIEW TAKE POOL EXIT again; Combat Chat 16).
 					if _items_only():
 						_open_items()
+					elif _spoils.items.is_empty():
+						# Main chat 198 (DOSBox, check 737: the temple's bedroom, coins only): with no items on the pile TAKE
+						# opens the coin list at once (Talonius' Pool and Curse postcbt.pas LootTakeMenu, read only).
+						_mode = "coins"
+						_cursor = 0
 					else:
 						_mode = "take"
 					_refresh()
@@ -644,14 +668,14 @@ func _unhandled_input(event: InputEvent) -> void:
 					_mode = "menu"
 					_refresh()
 		"coins":
-			if choice == "COIN":
+			if choice in ["COIN", "SELECT"]:
 				var kinds := _coin_kinds()
 				if _cursor < kinds.size():
 					_amount_coin = kinds[_cursor]
 					_typed = ""
 					_mode = "amount"
 			else:
-				_mode = "take"
+				_after_take_part()
 			_refresh()
 		"items":
 			match choice:
