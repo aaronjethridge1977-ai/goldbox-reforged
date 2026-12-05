@@ -424,6 +424,7 @@ func _take_item(i: int) -> bool:
 		_refuse("OVERLOADED")
 		return false
 	_spoils.items.remove_at(i)
+	Conveniences.gained(it)     # AUTO IDENTIFY (the Conveniences, main chat 201; off in every check)
 	m.items.append(it)
 	# ... and once the item is added, again (0x7018), as BUY: the cached load counts it (Combat Chat 34, Player 32's
 	# p15c5: ARN's and ELWEN's words were stale at the next SHARE, and one electrum went to ELWEN, not ARN).

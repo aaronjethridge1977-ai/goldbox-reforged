@@ -4,7 +4,7 @@ Main chat 200, 2026-12-05, for the Lead's 07:47 request (Jeremy, ideas Decisions
 menu for Pool and Curse, every option off in a new game, checks and replays with them off: (1) auto identify, (2) auto
 train ((a) keep the experience the original cuts, (b) level up anywhere, no hall, no fee). This page writes down what
 each game's halls and identify do today, from ours' code (built to the original, checked in DOSBox), Talonius'
-rebuilds (read only, nothing copied) and the checks. Nothing here is built yet.
+rebuilds (read only, nothing copied) and the checks. **Built in main chat 201: see "The menu as built" at the end.**
 
 ## Identify (the shop's ID on VIEW's item list)
 
@@ -56,3 +56,30 @@ class at once, the experience kept (`CurseTraining.auto_classes`): the nearest t
 
 Both games' checks and replays run with every Convenience off. Proposed: the switches live in the save's .GBR (a new
 game starts with all off), so an old save or a replay never meets one switched on.
+
+## The menu as built (main chat 201, 2026-12-05)
+
+The Lead's go (13:45) on the recommendations: one TRAIN takes every level; (2b) independent of (2a); the switches in
+the save's .GBR, all off in a new game.
+
+- **K on the walking screen** opens CONVENIENCES (`scripts/ui/conveniences_screen.gd`; K is no key on either game's
+  walking screen). Three lines as SETTINGS draws them: AUTO IDENTIFY, FULL EXPERIENCE KEPT, LEVEL UP ANYWHERE; the lit
+  one's help and the original's way under the rope; CHANGE EXIT. Up / Down / Home / End, C or Enter changes the lit
+  one, A / F / L change that one, E / Esc / K close. FEATURES lists it (content/features.json "conveniences").
+- **Kept per saved game** (`scripts/game/conveniences.gd`): the companion's `[qol] conveniences` and the quick save's;
+  a save without one, a new game (`_new_game`) and every lab run (OriginalBugs.lab_run: checks, regress, key
+  replays) have all off. A RECORD MY GAME replay plays the session's own presses of K. `GBR_CONVENIENCES=identify,
+  keep_xp,anywhere` turns them on for a test run.
+- **AUTO IDENTIFY:** a treasure's TAKE and a shop's BUY clear byte 53 and cache the full name (as the paid ID's
+  `reveal_name`). A scroll so identified is also readable without Read Magic, as after the paid ID. The pile's list
+  still shows the unidentified name until it is taken.
+- **FULL EXPERIENCE KEPT:** the hall's plan skips the cut (`training_plan(..., cut=false)`); after CONGRATULATIONS
+  (and each spell pick) the hall plans again and trains on while a class is ready and the fee can be paid: 1000 gp a
+  level (Pool: every ready class the hall teaches each step; Curse: one class a step, as its hall picks).
+- **LEVEL UP ANYWHERE:** back on the walking screen with nothing else up, every member whose experience reaches a
+  level (every class taught, conscious, under the race's caps) trains on the hall's own screens (WILL BECOME,
+  CONGRATULATIONS held 1.5 s, the spell pick), no fee; with FULL EXPERIENCE KEPT off the cut is the hall's.
+- Tried in ours (lab `data/c201/conv`): Curse's Tilverton hall (check 752's start: a paladin 8 to 11 in one TRAIN,
+  3000 gp; a second paladin stopped at the money), anywhere in Tilverton (free; cut as the hall's when kept is off;
+  a fighter/magic-user 4/4 to 7/8 with four picks), Pool's Slums (fighter 1 to 6, magic-user 1 to 5), check 402's
+  chest (SHIELD +1 on TAKE), the switches through F2 / F3.
