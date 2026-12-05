@@ -73,7 +73,7 @@ Monsters: how many monster records have the spell memorized (record bytes 0x17-0
 | 44 | Bestow Curse | cleric 3 | 3 | built | -4 to hit and saves (handler 0x24) |
 | 45 | Blink | magic-user 3 | 2 | missing | effect added; no blinking (handler 0x25: attacks on the blinker miss) |
 | 46 | Dispel Magic | magic-user 3 |  | partial | as 41 |
-| 47 | Fireball | magic-user 3 | 18 | built | level d6, half on a save, radius 3 (2 outdoors) |
+| 47 | Fireball | magic-user 3 | 18 | built | level d6, half on a save, radius 3 (2 on the wilderness field: read from the field since Combat Chat 110, never applied before) |
 | 48 | Haste | magic-user 3 | 1 | built | doubles moves and attacks; Slow cancels it; ages the target a year once |
 | 49 | Hold Person | magic-user 3 | 1 | built | 1-4 targets |
 | 50 | Invisibility, 10' Radius | magic-user 3 |  | built | as Invisibility, on everyone near |
@@ -84,13 +84,13 @@ Monsters: how many monster records have the spell memorized (record bytes 0x17-0
 | 55 | Slow | magic-user 3 |  | built | halves moves and attacks |
 | 56 | Restoration | cleric 7 |  | checked | from clerical scrolls (26 in the treasure lists, two Restorations each): GAME.OVR 0x29C5B gives back one drained level (the class whose next level costs least, not at its race cap), the drained HP / drained levels, the experience up to that level's total; nothing on the undrained. Camp USE checked against the original record for record (Combat Chat 5); Pool's temples don't offer it |
 | 57 | Potion of Speed | item/monster 6 |  | built | Potion of Speed: haste 5d4 rounds unless slowed, 'IS SPEEDY' |
-| 58 | (item spell 81) | item/monster 6 |  | partial | Neutralize Poison item built (0x29E65, main chat 23); the not-poisoned branch (heals 1d4+8) missing |
+| 58 | (item spell 81) | item/monster 6 |  | partial | Neutralize Poison item built (0x29E65, main chat 23); the not-poisoned branch (heals 1d4+8) missing. Curse's 58 is Cure Serious Wounds, 2d8+1 (built, Combat Chat 110) |
 | 59 | Potion of Giant Strength | item/monster 6 |  | built | Potion of Giant Strength: STR 21 for 1d4x10+40, 'IS STRONGER' |
 | 60 | Javelin of Lightning | item/monster 6 |  | partial | Javelin of Lightning: 1d6+20 electricity, half on a save, one target (the original's line not traced) |
 | 61 | Wand of Paralyzation | item/monster 6 |  | checked | held 5d4 rounds, 'IS PARALYZED'; the save before the 5d4 (Yarash's wand roll for roll, Combat Chat 2) |
 | 62 | Potion of Healing | item/monster 6 |  | built | Potion of Healing: 2d4+2, 'IS HEALED' |
 | 63 | Dust of Disappearance | item/monster 6 |  | built | Dust of Disappearance: the user's side invisible (0x47, -4 to hit) |
-| 64 | Necklace of Missiles | item/monster 6 |  | built | Necklace of Missiles: Fireball's handler |
+| 64 | Necklace of Missiles | item/monster 6 |  | built | Necklace of Missiles: Fireball's handler, (d3 * 2 + 1) d6 (Combat Chat 110: was the user's level) |
 | 65 | Wand of Magic Missiles | item/monster 6 |  | built | Wand of Magic Missiles: 2d4+2 magic damage |
 | 66 | Cloak of Displacement (use) | item/monster 6 |  | built | Cloak of Displacement's use does nothing (handler empty) |
 | 67 | Manual of Bodily Health | item/monster 6 |  | built | Manual of Bodily Health: a day reading, 30 days training, CON + 1 (HP recount for CON 15+ not built) |
