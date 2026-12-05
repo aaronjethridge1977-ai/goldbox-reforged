@@ -1042,8 +1042,18 @@ var row24_left := ""
 var _press_queue: Array = []
 
 
+## Where each PRINT's string begins in `text` (PrintWrap.lines' seams; main chat 197): kept with the text they were
+## made for, so any other text (a page, a title, a restored box) has none.
+var _seams := PackedInt32Array()
+var _seams_text := ""
+
+
+func seams_of(s: String) -> PackedInt32Array:
+	return _seams if s != "" and s == _seams_text else PackedInt32Array()
+
+
 func _box_start() -> void:
-	_box_rows = PrintWrap.lines(text, 38) if text != "" else PackedStringArray([""])
+	_box_rows = PrintWrap.lines(text, 38, seams_of(text)) if text != "" else PackedStringArray([""])
 	_box_row = _box_rows.size() - 1
 	if _box_rows[_box_row].length() >= 38:
 		_box_row += 1
@@ -1704,7 +1714,14 @@ func _exec(ins: Dictionary) -> void:
 			_runes_to_box = false
 			if msg_log != null:
 				msg_log.script_text(_print_string(a[0]), text.strip_edges() == "")
+			if text == "":
+				_seams = PackedInt32Array()
+			else:
+				if _seams_text != text:
+					_seams = PackedInt32Array()
+				_seams.append(text.length())
 			text += _print_string(a[0])
+			_seams_text = text
 			print_chars += typed_chars(_print_string(a[0]))
 			typewriter = false
 			text_changed = true
@@ -1736,7 +1753,10 @@ func _exec(ins: Dictionary) -> void:
 			else:
 				if msg_log != null:
 					msg_log.script_break()
+				var seamed := _seams_text == text
 				text += "\n"
+				if seamed:
+					_seams_text = text
 				text_changed = true
 		"CLEAR_BOX":
 			_runes_to_box = true

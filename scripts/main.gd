@@ -5007,9 +5007,18 @@ func _draw_screen() -> void:
 	# Chat 128 (DOSBox, 3:0's " DOES ANYONE WANT TO GAMBLE?"): a text's leading spaces print (the printer skips spaces
 	# only at a wrap, 0x77A4); only leading line breaks go. Ours had cut the spaces too (the question a column left).
 	var shown := body.strip_edges(false, true)
+	var seams := _vm.seams_of(body)
 	if not press24:
 		shown = shown.lstrip("\n")
-	var lines := PrintWrap.lines(shown, 38)
+	if not seams.is_empty() and shown.length() < body.length():
+		# The PRINTs' seams (PrintWrap; main chat 197) moved by the line breaks cut at the front.
+		var cut := body.strip_edges(false, true).length() - shown.length()
+		var moved := PackedInt32Array()
+		for p in seams:
+			if p > cut:
+				moved.append(p - cut)
+		seams = moved
+	var lines := PrintWrap.lines(shown, 38, seams)
 	var white := -1
 	if not vertical.is_empty():
 		white = lines.size() + selected
@@ -5039,7 +5048,7 @@ func _draw_screen() -> void:
 	if _vm.white_from >= 0 and vertical.is_empty() and body == _message.text:
 		# Chat 114 (DOSBox, 8:13's rocks): DAMAGE's hit lines are white under the script's green text. Rows as the
 		# VM laid them out (a leading blank row stripped from `lines` shifts them).
-		var all_rows := PrintWrap.lines(body.strip_edges(false, true), 38)
+		var all_rows := PrintWrap.lines(body.strip_edges(false, true), 38, _vm.seams_of(body))
 		var shift := all_rows.size() - lines.size()
 		var top := maxi(lines.size() - 6, 0)
 		for i in range(maxi(_vm.white_from - shift, top), lines.size()):
