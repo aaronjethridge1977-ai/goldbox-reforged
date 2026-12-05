@@ -1881,6 +1881,12 @@ func _start_aim(purpose: String = "attack") -> void:
 	# (Combat._by_distance). Ours sorted by range in steps, enemies first, and so walked a different figure
 	# (Combat Chat 34: the spell lab's hand-cast Sleep, replayed in ours, aimed 12 deep at another kobold).
 	others.assign(others.filter(func(j): return _combat.clear_line(_combatants[me], _combatants[j]).y == 1))
+	# NEXT / PREV pass over a figure the aimer can't target (Combat.targetable: Invisibility unless he sees invisible,
+	# Disappearance, a repelled vampire): both games' aim menus step on while the target veto refuses (Pool v1.3
+	# CanAttackTarget, Curse CanTarget, Talonius' rebuilds, read only). Seen: Curse's finale traced (combat113 ty113b,
+	# seed 22222222): GARRET's AIM, NEXT, NEXT, TARGET struck margoyle 8 (28,13), passing the invisible FAELAR and
+	# DURGIN; ours struck margoyle 7 (27,13) and parted at draw 2634.
+	others.assign(others.filter(func(j): return _combat.targetable(me, j)))
 	_combat._by_distance(_combatants[me], others)
 	_aim_list.append_array(others)
 	if OS.has_environment("AIMDBG") and purpose == "spell":
