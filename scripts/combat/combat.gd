@@ -1904,10 +1904,13 @@ func view_line(c: Dictionary) -> void:
 
 
 ## CombatAnimateMovingIcon: a spell's or missile's flight. Both ends in view: the view stays; within 6 squares of
-## each other: centred between them; farther: it follows the flight and ends centred on its end. Flights of
-## fewer than four third-squares (to a square next door) aren't drawn.
+## each other: centred between them; farther: it follows the flight and ends centred on its end. Only a flight to
+## its own square isn't drawn: NextPathStep returns False without moving once at the end (pathing.pas), so a flight
+## to the square next door has three third-steps and four entries (pathCount 2) and is drawn, view rule and all
+## (Combat Chat 111: the lightning's bounce off the wall north of TOMAS at the finale's door, ck111, where the
+## original's view at NESSA's first menu is (23,8), the flight's centre (26,11) - 3).
 func view_flight(a: Vector2i, b: Vector2i) -> void:
-	if not view_on or maxi(absi(b.x - a.x), absi(b.y - a.y)) < 2:
+	if not view_on or a == b:
 		return
 	var qa := a - view
 	var qb := b - view
@@ -4029,6 +4032,10 @@ func _throw_lightning(i: int) -> void:
 			aim = plan.cell
 		magic.reveal(m)
 	var lvl: int = m.caster_level(magic.table, 51) if magic != null else 6
+	# EffThrowLightning animates the throw to the aim (CombatAnimateMovingIcon) first, then LightningPath each stretch:
+	# the view follows both (Talonius' Curse magic.pas, read only; Combat Chat 111: main's finale door, ck111, where the
+	# original's view at NESSA's first menu stood a square up and left of ours).
+	view_flight(c.cell, aim)
 	var first := roll(16, 6, "lightning")
 	var state := {"last": occupant(aim)}   # the figure just hit (prevCr), none after a bounce
 	_curse_bolt_hit(aim, first, lvl, -1)
@@ -4114,6 +4121,7 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 		var end := aim + (aim - from) * sgn * budget
 		var w := _walker(aim, end)
 		while true:
+			var seg_from: Vector2i = w.cur
 			while true:
 				if w.cur == end:
 					break
@@ -4132,6 +4140,8 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 			var ground2: int = field.tile(cur.x, cur.y) if field != null else 1
 			if ground2 <= 0:
 				budget = 0
+			if curse:
+				view_flight(seg_from, cur)     # LightningPath animates each stretch (CombatAnimateMovingIcon) before its hit
 			var wall: bool = hit.call(cur) if hit.is_valid() else _bolt_hit(cur, dmg)
 			if curse:
 				wall = wall and not blocked
