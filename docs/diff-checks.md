@@ -172,6 +172,25 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 201: 755-756 (Curse: the temple's preserving room and biers); the ruins' rakshasa hall (frames only); the Conveniences
+
+From check 743's end (the original's save, `data/c201/ck101/F`: the temple's storeroom 15,3 S, SEARCH on), the original's
+side from a fresh load with the dice 11111111 (`ckorig.sh`); saves equal byte for byte, frames equal (`scr.sh`; ours'
+mini-map and the SEARCH word it moves are no difference).
+- **755 (none found):** round by 13,4-13,8 and 11,7 to the preserving room (ECL6.67 event 22, 10,5): THE STENCH OF
+  PRESERVING FLUIDS ... SHIFT AND RISE AT YOUR ENTRANCE, Enter, BUT SOON YOU REALIZE THAT THE LIGHT IS PLAYING TRICKS
+  ON YOUR EYES, Enter; CAMP SAVE. (Going on with SEARCH on, a band of Tyranthraxus' minions met the party on the way
+  north: `ck125`.)
+- **756 (none found):** 755's end: S (SEARCH off), north by 11,2 to the biers (event 21, 9,2): THE ROOM CONTAINS OLD
+  BIERS AND CASKETS, Enter; CAMP SAVE.
+- Frames only: `chk9055` (748's end, the ruins at 12,6: west to the rakshasa's hall 9,6, A RAKSHASA RESIDES HERE IN
+  SPLENDOR, COMBAT WAIT FLEE PARLAY; equal). **A difference (input; Curse main path):** Enter at the encounter menu
+  takes the lit word (COMBAT) in the original (DOSBox twice: `ck129` at once, `ck130` after three waits); ours ignored
+  it. Fixed: game.json menus.enter_takes_lit now covers the encounter menu as the script's MENU_HORIZONTAL. The
+  fight's first screen (the rakshasa and the margoyles) differs: to Combat (`ck130/a3.png`, ours `ws3.png`).
+- **The Conveniences** (no check: every check runs with them off; tried in ours, `data/c201/conv`): docs/conveniences.md
+  "The menu as built".
+
 ## Chat 200: 750-754 (Curse: the paladin's HEAL and CURE, the paladin and the ranger at TRAIN, the cure's refill); Curse's ending
 
 From chk689's or chk691's start (Tilverton, MATHEW paladin 5, MARK ranger 8), poked where said, the original's side from

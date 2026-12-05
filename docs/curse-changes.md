@@ -306,6 +306,9 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    stats out again (VIEW's THAC0 at once); the sheet has no portrait; a menu letter leaves menuChoice on its word in charMenu
    'C D M T H V A R L S B E J' (VIEW's bar then lights its sixth word); BEGIN draws no place line (it comes back with the
    walking screen).
+   **Main chat 201 (checks 755-756):** the temple's preserving room and biers equal; **the encounter menu takes Enter as
+   its lit word** in Curse, as MENU_HORIZONTAL (DOSBox twice at the rakshasa's hall, 9,6 of the ruins; frames-only
+   `chk9055`).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

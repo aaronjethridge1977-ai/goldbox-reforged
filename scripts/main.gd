@@ -1418,11 +1418,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				# (0x2F18) never. With two or more choices only the letters (and the mouse) choose;
 				# Enter and the arrows do nothing.
 				choice = 0
-			elif _vm.menu.size() > 1 and _vm._menu_kind == "" and event.is_action("ui_accept") and key != KEY_SPACE \
+			elif _vm.menu.size() > 1 and _vm._menu_kind in ["", "encounter"] and event.is_action("ui_accept") and key != KEY_SPACE \
 					and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)):
 				# Curse (main chat 192, DOSBox three times at Yulash's edge, ENTER CITY JOURNEY ON CAMP SEARCH AREA: Enter
 				# took ENTER CITY; after '.', JOURNEY ON): a script's MENU_HORIZONTAL of several words takes Enter as its
 				# lit word (game.json menus.enter_takes_lit; Talonius' Curse rebuild ignores it there: not the GOG game's).
+				# The encounter menu too (main chat 201, DOSBox twice, the ruins' rakshasa at 9,6: COMBAT WAIT FLEE PARLAY,
+				# COMBAT lit, Enter started the fight after three waits; ours ignored it; lab ck129, ck130).
 				choice = EclVM.menu_lit(_vm.menu.size())
 			if choice >= 0 and choice < _vm.menu.size():
 				if _vm._menu_kind != "who" and not _vm.menu_vertical:
