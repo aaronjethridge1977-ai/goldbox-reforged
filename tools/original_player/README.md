@@ -1316,6 +1316,61 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 126 (2026-12-04): Curse: the Lead's 21:27 plan: the slots spent, the finale's set, Cloudkill tested, the gear edit
+
+Unattended. Lab `p126/` (`run.sh`, `wait.sh`, `turn.sh`, `reload.sh`, `autogo.sh` as Player 125's; `figs.py`: the combat
+figures live; `ready.py <member> <row>..`: READY toggles on the items page, then the sheet's AC / MOVEMENT;
+`gear_edit.py`: the edit below; `reload.txt`; `backup/`). Plans `p126_01`-`p126_04`.
+
+**(1) The slots** (the Lead's 21:27, from `p125b_asha_tomas_plate`, Ashabenford's edge): Ashabenford's SEARCH AREA
+(p126a1) put the party at 3,7 into its story: **a dracolich killed NESSA before her first turn** (loss 1). Essembra's
+cave instead (its story done in p121d1; `p126_02`, every round a key turn): an efreeti and 3 owl bears won, NESSA's
+Feeblemind, Hold Monsters, Hold Person, Confusion, Invisibility 10', Enlarge and FAELAR's 2 Slows and Hold Monsters
+spent (`p126b0_w3`). The way out (p126c0) lost DURGIN to salamanders after dark elves (loss 2: the down rule), so the
+rest was taken in the cave's camp: NESSA **SCRIBEd Cloudkill and Cone of Cold** from her scroll (Lightning Bolt
+wouldn't mark: already in her book). **Each MAGIC MEMORIZE session replaces the last one's marks, and leaving the camp
+or an interrupted rest drops them** (the bytes +0x80 gone; *seen*): one memfill call per member, then REST. The second
+rest drew a band (a salamander, 2 owl bears: fought on the game's QUICK). **QUICK is kept in the record: byte 0x198 = 1
+for every member after QUICK presses**, so the next fight ran with no menu (p126g0, "all on QUICK", the tool's Space
+never sent); `p126f2_cave_set_ctl` is `p126f_cave_set` with 0x198 set back to 0 in the six CHRDAT files (what Space does
+in a fight; one byte a file, backup in `p126/backup/`). p126g0 also took a 150-weight Drow Chain Mail onto TOMAS and
+NESSA (the plans now leave piles). **Cloudkill tested (p126g2, fight 1 round 2, *seen*: the field read f01_r02/r03 and
+the TURNSTATE lines):** NESSA (29,12) on 27,13: the cloud covered 26-28 x 12-14 (3x3, range 2); the owl bear in it (L6,
+27 HP) died at the cast (status 6); **GARRET (28,13) and DURGIN (27,12), inside, lost nothing** (88 and 33 before and
+after); the second owl bear walked into it and fell; NESSA carries fx91 after. The Lead's 22:16 (only Hold Monsters
+holds Tyranthraxus) came after the first rest: NESSA's 5th refilled at Essembra's edge as **Cloudkill + Hold Monsters**.
+**The set** (`p126j_ess_rested`, Essembra's edge, rested 11:55): NESSA MM x6, Charm, Mirror Image, Stinking Cloud x7,
+Fireball x3, Haste, Lightning Bolt x2, Confusion, Ice Storm, Cloudkill, Hold Monsters; FAELAR MM x4, Stinking Cloud x3,
+Fireball x3, Minor Globe x2, Hold Monsters; ALWYN Cure Light x5, Cause Light, Hold Person x3, Spiritual Hammer x3,
+Dispel, Prayer x2, Cure Serious x2, Slay Living; TOMAS Bless, Cure Light x5, Hold Person x3, Resist Fire, Spiritual
+Hammer x2, Dispel x2, Prayer, Cure Serious, PFE 10', Slay Living. (The Lead's 22:10 Invisibility 10' was spent in the
+first fight, before the note: no 3rd-level slot is free for it; the Lightning Bolts stay unless cast.)
+
+**(2) The gear edit** (Jeremy 21:40, the Lead's 21:26; `p126/gear_edit.py`, log `p126/gear_edit.log`): first, in the
+game, the arrow stacks JOINed (GARRET 15 -> 12 items, DURGIN 15 -> 12) and DURGIN's Flame Tongue readied again (a take
+had left it unreadied: sheet 1D2+6): `p126k_pre_edit`. **The records are the game's own:** Burly's pile = MON5ITM.DAX
+block 48 (Drow Long Sword +5, Shield +2 wt 50, Plate Mail +3), Mogion's = MON3ITM.DAX block 24 (Ioun Stone
+Incandescent Blue, Cloak +2 17,500 gp, Mace +3 8,000 gp, Shield +2 wt 100, Plate Mail +3 15,500 gp): prices, weights
+and pluses as the piles' logs (p97d3 75.7, p103c4 801.6). As the original's pile copy makes them (Talonius' Curse
+postcbt.pas: the monster's item, `equipped` 0, `next` nil, the printed name), appended to the .SWG (saveload.pas reads
+63-byte records to the end of the file); unidentified bits as in the block. GARRET + Mogion's Plate +3 and Burly's
+Shield +2; DURGIN + Burly's Plate +3 and Mogion's Shield +2; ALWYN + Mace +3 and the Ioun Stone (TOMAS already wields a
+Mace +3); NESSA + the Cloak. Everything else byte-identical (cmp): `p126l_gear_edit`. **In the game (sheets):** GARRET
+AC 2 -> **-3**, MV 12 -> 9 (Banded Mail +1, plain Shield, Broad Sword dropped); DURGIN AC 7 -> **-5**, MV 9; ALWYN
+Mace +3 and Ioun: WIS 16 -> 17, THAC0 14 -> 13, 1D6+4 -> 1D6+5, MV 9 -> 6: the Flail +2 and Short Sword dropped and his
+550 platinum traded to GARRET: encumbrance 1,195 -> 590, **MV 9**; the Cloak: NESSA -1 -> -3, FAELAR 3 -> 1 (the same
+2): to FAELAR, whose sword and shield were readied again (the QUICK fight had readied his bow): FAELAR AC **0**.
+**`p2start/p126m_geared`** (Essembra's edge, camp): ACs -3, -5, 2, 2, -1, 0. **Movement (*code*, charhlp.pas
+ArmorMoveAdjust / EncumbranceAdjust):** body armour up to 150 leaves the base, up to 399 caps it at 9, more at 6;
+magic armour adds 3 when that leaves 9 or less (plate +2/+3: 9); then encumbrance over the Strength allowance (16: 350;
+18/00: 1,500) caps it: 513-768 over at 9, 769-1,024 at 6, more at 3. ALWYN with Plate Mail +2 (450 for 300) would carry
+740, 390 over: no cap, the plate's 9. **The Wand of Fireballs: 12 charges** (item byte 60, `charges`); Defoliation 77, Paralyzation 10.
+
+**Dagger Falls' shop (the Lead's 22:16, *code*):** ECL4.37 (Dagger Falls' SEARCH AREA) opens on "YOU DISCOVER A SMALL
+MAGIC SHOP" (805D), SHOP = item block 32 (ITEM4.DAX): record 2 the MU scroll Minor Globe / Cloudkill / Hold Monsters
+(88, 91, 94; value 2,250); stock is a list, not a count. The way from Essembra: the Standing Stone, Ashabenford,
+Shadowdale, Dagger Falls (ECL1.80's menus), four legs each way. Asked the Lead (board 22:31).
+
 ## Player 125 (2026-12-04): Curse: the Lead's Dust plan blocked: the Dust was taken (Player 92) and spent (Player 100)
 
 Unattended; stopped early by the Lead's usage ceiling. Nothing played, no DOSBox, no tries counted. The Lead's 20:21
