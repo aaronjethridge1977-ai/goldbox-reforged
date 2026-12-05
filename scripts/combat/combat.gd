@@ -1507,7 +1507,35 @@ func dir_between(a: Dictionary, b: Dictionary) -> int:
 ## (Combat Chat 28: the troll fight, seed 98e616ec draw 2972: the original's troll faced 5 and had turned 4,
 ## so PHINEAS's blow was a plain one; ours, from the closest cells, had it facing 6, turned 5, struck from behind).
 func face_dir(a: Dictionary, b: Dictionary) -> int:
+	if GameData.game().get("curse_dir", false):
+		return slope_dir(a.cell, b.cell)
 	return wedge_dir(a.cell, b.cell)
+
+
+## Curse's direction from one figure to another (content game.json "curse_dir"; Talonius' Curse cbtacts.pas
+## DirTowardTarget, read only; Combat Chat 105): the first d, 0 (north) clockwise, whose sector holds `to`, the sectors
+## cut by the slopes 106/256 and 618/256 of the x distance, each product rounded down. So a square one step east is
+## north-east (618/256 of 1 rounds to 2, not under the y distance 0), as is any square at x distance 1 or 2 with a y
+## distance up to its rounded slope. Every facing of Curse's fight takes it: the blow's turn, the flank count's angle, the
+## attack from behind, the attacker's own facing. Seen in Curse, DOSBox: Player 124's p124c0, the original held at draw
+## 3048: TYRANTHRAXUS (29,16) facing 1 after GARRET's blow from 30,16, GARRET facing 5; at 3205 DURGIN's blows from 28,17
+## took his rear AC (ours, by Pool's wedges, faced him 2 and struck his front).
+static func slope_dir(from: Vector2i, to: Vector2i) -> int:
+	var dx := absi(to.x - from.x)
+	var dy := absi(to.y - from.y)
+	var steep := (618 * dx) >> 8
+	var flat := (106 * dx) >> 8
+	var north := to.y <= from.y
+	var south := to.y >= from.y
+	var east := to.x >= from.x
+	var west := to.x <= from.x
+	var slant := steep >= dy and flat <= dy
+	var sectors := [north and steep <= dy, north and east and slant, east and flat >= dy, south and east and slant,
+			south and steep <= dy, south and west and slant, west and flat >= dy, north and west and slant]
+	for d in 8:
+		if sectors[d]:
+			return d
+	return 0
 
 
 ## Range from a to b in squares, from their closest cells.
