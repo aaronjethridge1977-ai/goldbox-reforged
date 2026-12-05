@@ -33,8 +33,10 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
   never gain a level here. DURGIN is the only thief: every trap is his.
 - **The Strength byte trap:** DURGIN arrives with STR 24 (the Girdle's, kept in the record's current byte) but loses it
   for good at the first Enlarge or Girdle/Gauntlets change: no Enlarge on DURGIN, ever.
-- **Experience comes from treasure, as in Pool** (a gem 250, jewellery 2,200): about 240,000 a member in the Cluebook's
-  piles. Training is one level a visit and loses the rest: **back to town to train after every big find**.
+- **Experience comes from treasure, as in Pool** (a gem 250, jewellery 2,200), **the scripts' quest awards** (each
+  member gets the whole award: ~700,000 a member, over half of it in the Dungeon's riddles, keys and teleporters) and
+  the fixed fights: **about 1.6 million a member in all** (section 2, the XP chart, Player 130). Training is one level a
+  visit and loses the rest: **back to town to train after every big find**, three times in the Dungeon.
 - **The route is the Cluebook's** (twelve stretches; the gates force the order). Front-line AC goes from -1 in town to
   -6 in the mines and **-10 at the Dreadlord's door** (Curse's last fight was faced at 2 to 3).
 - **The castle plan rests on scrolls:** Globe of Invulnerability (Marcus's shop, the HQ library) on every magic-user,
@@ -55,6 +57,19 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
 
 
 ## 1. The import of party A
+
+**Done and seen in DOSBox (Player 130; the tables below are Player 129's reading, kept; where they differ, this
+paragraph wins).** Exported from Curse as Jeremy's answer says: every ability item and DURGIN's Flame Tongue put
+away (its effect would have read in Silver Blades as permanent immunity to electricity), saved, then REMOVE CHARACTER
+for each member, which writes `NAME.GUY` (the 422-byte record), `NAME.FX` and `NAME.SWG`. The won save refuses BEGIN
+ADVENTURING, so DURGIN's Dust of Disappearance could not be rested off: it arrives as 104 minutes of Silver Blades'
+"magically highlighted" (temporary). Only DURGIN's effects file was carried (`DURGIN.SFX`, Q3 (b)): his dwarf effects
+keep their meaning. Imported with ADD CHARACTER, CURSE, in the order GARRET, DURGIN, ALWYN, TOMAS, NESSA, FAELAR; **every
+sheet matched Curse's**: GARRET F9 405,630 XP 90 HP STR 18/00; DURGIN F8/T9 162,777 49 HP STR 18/00 DEX 13; ALWYN C9
+339,867 64 HP WIS 16; TOMAS C9 357,123 49 HP; NESSA MU10 345,758 50 HP; FAELAR F7/MU9 184,385 42 HP, OKAY; all AC 10,
+no items, no coins; the spell books equal by name (ALWYN 35, TOMAS 35, NESSA 36, FAELAR 19). Saves: `p2start/p130a_export`
+(Curse J, items put away, with the `.GUY` files) and `p2start/p130b_sbimport` (Silver Blades A, the party in town,
+untrained). *seen*
 
 ### Party A as it left Curse (`p128h_won`, *seen*: the six records decoded byte by byte)
 
@@ -188,6 +203,11 @@ five.
 
 ## Before the first step: the lab and the charts (the next Player run's work, nothing played)
 
+**Player 130: items 1-4 done.** (1) `OP_GAME=silver` in the tools (`tools/original_player/README.md`, "Player 130": the
+addresses, each seen in DOSBox and checked against the rebuild's routine; the fight layer is not yet ported); (2) the
+import, section 1; (3) and (4) the XP chart and the markers, section 2. What waits: Jeremy's answer on the demi-humans
+(section 1a, the board); then stretch 1.
+
 1. **The lab's game setting** (as Curse's in Player 89-90): a private copy of the GOG folder in the lab
    (`~/gbr/player_lab/sbroot`, empty SAVE, its own DOSBox config on display :97); the tools' `OP_GAME=silver` row in
    `orig.py`'s `GAMES` and `hooks.py`'s `HOOKS` (the random-number routine and seed, the key wait, the party head, the
@@ -262,7 +282,7 @@ The XP column is the Cluebook's fixed piles by the code's rule (gems, jewellery,
 monsters), split six ways; Vala (and Sir Deric in the Drider Base) take a share while they are in the party. *book* +
 *code*
 
-**Entry levels: a floor from the piles alone** (each member's XP from section 1, plus the piles column split six
+**Entry levels: a floor from the piles alone** (Player 129's first estimate, superseded by the XP chart below; each member's XP from section 1, plus the piles column split six
 ways, plus the 10% bonus for GARRET, the clerics and NESSA, half for DURGIN and FAELAR; *code* for the rules, *book*
 for the piles). The monsters' own worth comes on top and is **open** until the chart (the method's step 3), so these are
 floors, not the projection:
@@ -279,6 +299,71 @@ What the floor says: **the plan's two big spells depend on the monsters' XP**: A
 (675,001) and NESSA's Death Spell magic-user 12 (750,001); the piles alone bring neither. The chart decides whether the
 side trips (below) are needed to reach them before the castle; **the gear gates don't depend on it**: the scrolls
 (Globe, Disintegrate) and the +3-to-+5 weapons and armour carry the castle plan at these levels.
+
+### The XP chart from the scripts (the method's steps 3, 5 and 6; Player 130)
+
+Read from the game's ECL1-3.DAX with main's `tools/ecl.py` (the lab's `p130/xpchart.py`, output `p130/xpchart.tsv`):
+every TREASURE (coins, gems, jewellery by the rule above; a fixed item list 400 a plus, a random item ~330), every
+fixed LOAD_MON (the monster record's award plus its per-hit-point bonus times its hit dice, times the count, at
+Veteran) and every GIVE_EXP. *code*. Checked once against the screen: the mayor's gift is 15,000 in the script and
+showed 2,500 a member split six ways. *seen*
+
+- **The quest awards are the big find:** a GIVE_EXP with mode 1 gives **every member the whole amount** (a
+  multi-class member divides it), so the Dungeon's riddles (20,000 each), keys (Brass 25,000, Silver 30,000) and
+  teleporters (30,000) are worth **375,000 a member** in the Dungeon alone. Mode 0 (1,000-1,500 for a disarmed trap or a
+  failed talk, 8,000 at the Sanctum's door) goes to one character. *code* (the rebuild's GIVE_EXP; the awards in the
+  scripts)
+- **Counted:** one branch at each alternative (the Well's faction fight: the "common threat" one; the king convinced,
+  not fought; the riddles and the castle password answered, so the golems they replace are not counted); the shops
+  (Marcus's stash for sale, the mayor's shop) dropped; random encounters (no fixed count) dropped; the Prison of Delight
+  (Sanctum 8) left out as optional. Shares split six ways (Vala's share in the mines is ignored: small).
+
+| Stretch (blocks) | Piles, a member | Fixed fights, a member | Quest awards, a member | Total, a member | Running total |
+|---|---|---|---|---|---|
+| 1 town (1.16, before Marcus) | 3,000 | 0 | 0 | 3,000 | 3,000 |
+| 2 Well (1.33) | 13,700 | 8,300 | 0 | 22,000 | 25,000 |
+| 3 Marcus, Ruins, HQ (1.16, 1.32, 1.34) | 35,800 | 40,300 | 60,000 (the HQ's Inner Sanctum) | 136,100 | 161,000 |
+| 4 Temple, Mines 1-8 (2.52, 2.49, 2.50) | 60,900 | 8,600 | 96,000 (Temple 66,000; two staff pieces and Vala 30,000) | 165,600 | 326,600 |
+| 5 Mines 9-10 (2.51) | 0 | 11,100 | 10,000 | 21,200 | 347,800 |
+| 6-7 Dungeon, Drider Base (2.64, 2.65, 2.66, 2.68) | 85,600 | 162,000 | 375,000 | 622,600 | 970,400 |
+| 8-10 crevasses, village, gate (3.80, 3.81, 3.82) | 72,800 | 140,600 | 140,000 (the village 90,000, Oswulf 50,000) | 353,400 | 1,323,800 |
+| 11-12 castle (3.96, 3.97, 3.98, 3.99) | 25,700 | 240,700 | 15,000 | 281,400 | 1,605,200 |
+
+The Dungeon's blocks one by one (a member): 2.64 about 184,000; 2.65 about 229,000; 2.66 about 146,000; the Drider
+Base 63,000. Which block is which stretch is by the scripts' texts and the Cluebook (*book*); the split of the Dungeon's
+levels between stretches 6 and 7 is **open** until seen.
+
+**The projection** (Curse's XP plus the running total, times 1.1 for GARRET, the clerics and NESSA, halved for DURGIN
+and FAELAR; the levels from the rebuild's tables and race limits: dwarf fighter 9 at STR 18, elf fighter 7, elf
+magic-user 9 below INT 17; *code*), the level at the **end** of each stretch, trained:
+
+| End of | GARRET F | DURGIN F/T | ALWYN C | TOMAS C | NESSA MU | FAELAR F/MU |
+|---|---|---|---|---|---|---|
+| 1-2 | 9 (433k) | 8/10 | 9 (367k) | 9 | 10 (373k) | 7/9 (capped) |
+| 3 | 10 (583k) | 8/11 | 10 (517k) | 10 | 11 (523k) | 7/9 |
+| 4-5 | 11 (788k) | 9/11 (fighter capped) | 11 (722k) | 11 | 11 (728k) | 7/9 |
+| 6-7 | 13 (1,473k) | 9/12 | 14 (1,407k) | 14 | 13 (1,413k) | 7/9 |
+| 8-10 | 15 (1,862k) | 9/13 | 15 (1,796k) | 15 | 14 (1,802k) | 7/9 |
+| 11-12 | 15 | 9/14 | 15 | 15 | 15 | 7/9 |
+
+Without the fixed fights (piles and quests only, the floor): ALWYN 647,000 (cleric 10) and NESSA 653,000 (MU 11) when
+the Dungeon starts; cleric 14 and MU 13 by the castle. So **the floor table above is superseded: the levels come from
+the quest awards**, and NESSA's Death Spell (MU 12, 750,001) comes early in the Dungeon either way.
+
+**The markers (where to train; the method's step 6):**
+
+1. After stretch 3 (the HQ won): everyone trains once (GARRET 10, the clerics 10, NESSA 11, DURGIN thief 11).
+2. After the Temple of Tyr (its treasury and 66,000 in awards), and again at the end of the mines: GARRET 11, the
+   clerics 11, DURGIN fighter 9 (his limit).
+3. **In the Dungeon, after each of its three blocks** (by the teleporters to the Well): a block is worth 150,000-230,000
+   a member, more than one level from cleric 11 up; trained only at the end, ALWYN would go from 722,000 to 1,407,000 and
+   keep 1,125,000 (one level, cleric 12, and the rest down to one short of 13): **about 280,000 lost** and two levels
+   short.
+4. After the village (the king's treasure, 292,950, and 90,000 in awards) and after Oswulf.
+5. Before the Sanctum (stretch 12): everyone at the chart's level; the castle's fights are the hardest and the last.
+
+What is **open**: the monsters' worth assumes each fixed fight is fought once and every monster killed (fled or
+charmed ones give less); the random items' worth is an average; DS:0xA4C2's area numbers are to be seen changing.
 
 **Side trips worth their time** (not needed to win, *book*): the mines' guarded rooms (Mine 2 12-17, Mine 3 32-36, Mine
 4 42-47: two random items and 18-42 gems each, ~150,000 in all); the Prison of Delight (Sanctum 8: 8,000 platinum, 80

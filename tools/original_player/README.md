@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 130 (2026-12-05): `OP_GAME=silver`; party A exported from Curse and imported; the demi-humans; the XP chart
+
+Unattended (the Lead's 08:57 and 08:58). Nothing played in Silver Blades past the import.
+
+**The lab's Silver Blades setting.** `~/gbr/player_lab/sbroot` (a copy of the GOG folder; `SAVE/`), `sb.conf` (from
+`coab.conf`; mounts `sbroot`; **the DOS mouse off**, or GetKey polls the mouse), `re/silver_start.img` (START.EXE
+unpacked). `OP_GAME=silver python3 tools/original_player/orig.py start|stop|...` as for Curse, display :97. The
+`silver` row in `orig.py` (each address seen in DOSBox and checked against the rebuild's routine; the evidence is in
+the row's comments):
+
+| What | Silver Blades |
+|---|---|
+| data segment (image), RandSeed, NextRand | 0x0DE2, DS:0x599C, image 0xD2FE |
+| script banks zone0-3 | DS:0x67C6 / 0x67CA / 0x67CE / 0x67D2 |
+| party head, selected member | DS:0x7D3C, DS:0x7D38 |
+| square and facing | DS:0x89D7 (x, y, facing: 2 E, 4 S) |
+| script id, map id | DS:0xA4C2 (still to be seen changing at an area change); global cell 0x4BC5 (16 = the town) |
+| record (439 bytes) | stats 0x10 (base, cur), strExc 0x1C/0x1D, memorized 0x1E (75), race 0x6B, hpMax 0x70, known spells 0x71, effects 0xFB, coins 0x103, levels 0x111-0x117, XP 0x12C, items 0x161, next 0x19D, status 0x1A6, THAC0 0x1AA, AC 0x1AB, HP 0x1B5 |
+
+**Keys (`hooks.py`).** Silver Blades' GetKey (0x6EF:0x243) takes a waiting key at once; with no key it polls a mouse
+or joystick if present, returns 0 in the demo (DS:0x67E9), else blocks in ReadKey (0x6EF:0x2A3). Polled screens go
+through the game's input poll (0x6EF:0x3A9, which calls Crt's KeyPressed); the title and the text prompts call Crt's ReadKey directly, so
+a third hook sits on ReadKey's `int 16h` (0xB79:0x318): BIN counts before the read and READS after it, and BIN ≠ READS
+is a BIOS wait (`wait_kind` gives "key" at BCALLER). The counters moved: BIN 0x10, BCALLER 0x12, the stubs from 0x16;
+the room is 0x100 for Silver Blades (vectors F0-FF, seen zero), 0xC0 for Pool and Curse (stubs end at Pool 0x88, Curse
+0xAD, Silver 0xDF). `press()` counts a key as taken when READS moves. `waits_silver.json` names two waits so far.
+
+**Playing it by hand (what differs from Curse).** The walking screen's arrows move the menu light: walking needs MOVE
+first, EXIT leaves it. Letters don't pick from vertical menus; Enter and the arrows do, and a menu remembers its
+cursor. In camp the party selection moves with the arrows (not Home/End). The lit item is drawn in inverse video
+(the lab's `p130/lit.py` finds it on a screenshot).
+
+**The export from Curse.** VIEW, ITEMS on the main menu to put the items away (`p128/ready.py`), save, then REMOVE
+CHARACTER: it writes `NAME.GUY` (the 422-byte record; equal to `CHRDATJn.SAV` but the next pointer at 0x189-0x18C),
+`NAME.FX`, `NAME.SWG`. Silver Blades' ADD CHARACTER, CURSE lists the `.GUY` files from SAVE. Saves `p2start/p130a_export`
+(Curse J and the `guy/` files) and `p2start/p130b_sbimport` (Silver Blades A, the party in town, untrained).
+
+**Not ported yet:** the fight layer (`fight=` has no loot table), `boot()` for Silver Blades (start by hand from the
+title), the plans' Home/End selection. Lab: `p130/` (k.py, peek.py, lit.py, drv.py, cdrv.py, abilitems.py, mons.py,
+rate.py, xpchart.py and its `.tsv`).
+
 ## Player 129 (2026-12-05): the Silver Blades plan for Jeremy's review (nothing played)
 
 Unattended (the Lead's 07:57; Jeremy 07:20: a complete plan before Secret starts). **`docs/strategy/silver-blades-plan.md`**:
