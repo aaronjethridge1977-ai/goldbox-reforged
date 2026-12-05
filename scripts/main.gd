@@ -3600,6 +3600,7 @@ func _add_npcs() -> void:
 		if m == null:
 			continue
 		m.is_monster = false
+		var record_npc: int = m.raw[0x84] if m.raw.size() > 0x84 else m.npc   # Curse's game record 0xF7 (178 for ALIAS, DRAGONBAIT, AKABAR)
 		m.npc = 128 + int(req[1]) / 2
 		# ... written to the record's 0x84, the morale (ADD_NPC, GAME.OVR 0x38C4; chat 102, checks 54 and 367-372: ours
 		# kept the monster record's, 255 for every NPC).
@@ -3628,8 +3629,15 @@ func _add_npcs() -> void:
 		# The join recounts the base skills from the levels (Talonius' Pool v1.3 AddCharToParty: RecalcBaseSkills):
 		# base THAC0, saves, spell slots (main chat 164, check 370: PRINCESS FATIMA's monster record has base THAC0 42,
 		# the original's save after her join 43, so her cached THAC0 44, ours' 43).
+		# Curse (main chat 202, check 761, DOSBox: Hap's AKABAR BEL AKASH joined with base THAC0 40 and magic-user slots
+		# 4 / 2 / 1; ours had Pool's recount, 39 and none): the join recounts with Curse's RecalcClassStats, and only when
+		# the record's own NPC byte is over 127, before ADD_NPC writes the morale (Talonius' Curse saveload.pas
+		# AddCharToParty, eclvm.pas EclAddNpc, read only).
 		var ct := ClassTables.shared(_game_path)
-		if ct != null and m.raw.size() > 0xB8:
+		if CurseTraining.active():
+			if ct != null and record_npc > 127:
+				CurseTraining.recalc(m, ct, SpellTable.shared(_game_path), _game_path, _types)
+		elif ct != null and m.raw.size() > 0xB8:
 			m.apply_class_tables(ct, SpellTable.shared(_game_path))
 		m.recalculate(_types)
 		m.refresh_load_word()     # ADD_NPC works the record out again (0x3933; Combat Chat 29's load word)
