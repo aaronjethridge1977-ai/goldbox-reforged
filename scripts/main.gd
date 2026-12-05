@@ -5054,7 +5054,7 @@ func _draw_screen() -> void:
 	if who_label != "":
 		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
 	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas
-	# EclParlay, read only; Pool's v1.3 the same: not yet seen in Pool's DOSBox, so game.json parlay_col, Curse's 1).
+	# EclParlay, read only; Pool's the same, seen in DOSBox main chat 198, 4:21's dead elf): game.json parlay_col, both 1.
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	_overland_draw()
