@@ -59,6 +59,23 @@ Sword), NESSA 6. Town squares (GEO1 block 16's events): the training hall 7,6 (d
 14,7), the temple 10,9, the vault 7,9, Marcus 14,11, the old man 2,9. **`p2start/p131d_s1_done`** (slot E: camp at
 3,9, every caster memorized and rested).
 
+**Stretch 2 played (Player 132, *seen*):** the mayor's archway (3,0) to the Well (1,1); script id 16 -> 33 at the
+crossing. **The faction fight (4,1): DUCK** (three swashbucklers and a Banite priest, three held by one Hold Person):
+all eight Well 22 items, as listed in section 3; GARRET Plate +2 and Long Sword +2 (his Plate +1 to TOMAS, Long Sword +1 to
+KELVAN), ALWYN Banded +2, Shield +2, Mace +2, TOMAS Shield +2, Mace +2, the Necklace, NESSA the Wand. Random bands on the
+way: Black Circle troops (twice), Banites (twice: their cleric's Hold Person killed a held ALWYN once: reload). **The
+hatchlings (5,5)** cost a reload (two deaths, blades only) and were won on the third try with Resist Fire on all six
+(KELVAN unconscious, not dead). **The sub-adults (6,6):** Resist Fire, Prayer, Hold Monsters held two of three; won (NESSA
+unconscious at the end). **The Ancient Red Dragon (7,7):** Resist Fire, Hold Monster held it, one blow; won twice (the
+first win was lost to a reload: an assassin raid on a rest in town killed three). Its hoard: **Bracers AC 4 (NESSA),
+Composite Long Bow +2 (KELVAN), Potion of Speed (GARRET)**, 2,000 gp, 1,000 pp, 100 gems, 6 jewellery shared. The Well
+asked for gems: declined (Q4). **The old man's scroll is Protection from Dragon Breath** (seen in the lost timeline;
+none in the kept one's two visits). The plain Plate Mail the bands carried (400 gp, 450 lb) was left: it would have
+cost movement before the dragons (take-rule exception, judgement). The ACs after the stretch: **GARRET -2, DURGIN 2
+(Shield +1), ALWYN -1, TOMAS -1, KELVAN 2 (Shield +1, banded: plain plate drops him to movement 6), NESSA 4.** XP about
+367,500-433,000 (no training: the next marker is after stretch 3). **`p2start/p132a_s2_done`** (slot F, in town at
+10,8, healed at the temple, every caster memorized; **don't rest in town**: rest in the Well).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
