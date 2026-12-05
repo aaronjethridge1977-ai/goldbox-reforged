@@ -1366,6 +1366,28 @@ magic armour adds 3 when that leaves 9 or less (plate +2/+3: 9); then encumbranc
 18/00: 1,500) caps it: 513-768 over at 9, 769-1,024 at 6, more at 3. ALWYN with Plate Mail +2 (450 for 300) would carry
 740, 390 over: no cap, the plate's 9. **The Wand of Fireballs: 12 charges** (item byte 60, `charges`); Defoliation 77, Paralyzation 10.
 
+**(3) The trip (plans `p126_05`-`p126_09`; no take but the temple's pile):** Essembra's edge -> the Standing Stone ->
+Myth Drannor's edge, no band (`p126n0_md_edge`); the Glen to the ruins, no fight (`p126o0_r0_ruins`); the ruins to the
+door (`p126p0_r4_door`); the wands readied at the door (NESSA's Wand of Fireballs for Defoliation; FAELAR's Ice Storm
+wand for his shield, AC 0 -> 1): **`p126q_door_wands`**. **The entry fight (p126r0, key turns every round), won in 6
+rounds, nobody down:** round 1 both clerics' Hold Person on the high priests, GARRET and DURGIN on them, NESSA's wand
+on the far cluster, FAELAR's Stinking Cloud by ALWYN (one priest fell in round 1, the other to NESSA's Magic Missile and
+DURGIN in round 3); TOMAS's Cure Serious on ALWYN (27/64); the rest by blades on the helpless; then guards only through
+the 15 no-blow rounds (`p126/autoguard.sh`). Pile: both Plate Mail +2, 2 Flails +1, 2 plain shields. **Camp at 0,13:**
+ALWYN Plate Mail +2: AC 2 -> **-1**, MOVEMENT **9** (her Banded Mail dropped: encumbrance 690); DURGIN's +2 traded to
+TOMAS: AC 2 -> **0**, MV 9 (his plain plate and the Flails dropped): `p126s_t1_geared`. The cures cast in camp (GARRET
+82/90, DURGIN 49, ALWYN 56/64, TOMAS 46/49, FAELAR 32/42); **REST at 0,13: "YOUR BANDS WILL NOT LET YOU REST."** (*seen*:
+no rest in the temple; the marks dropped): `p126u_t1_cured`. **To 6,0** (p126v0, key turns): one band (3 margoyles: the
+wand killed one at 13 squares, blades the rest), nobody hurt: **`p2start/p126v0_t2_tyr_door`** (6,0 E). **There:** HP
+GARRET 82/90, DURGIN 49/49, ALWYN 56/64, TOMAS 46/49, NESSA 50/50, FAELAR 32/42; ACs -3, -5, -1, 0, -1, 1; NESSA MM x3,
+Charm, Shield, Mirror Image, Stinking Cloud x7, Fireball x3, Haste, Lightning Bolt x2, Confusion, Ice Storm, Cloudkill,
+Hold Monsters; FAELAR MM x3, Stinking Cloud x2, Fireball x3, Minor Globe x2, Hold Monsters; ALWYN Cause Light, Hold
+Person x2, Spiritual Hammer x3, Dispel, Prayer x2, Slay Living; TOMAS Bless, Hold Person, Resist Fire, Spiritual Hammer
+x2, Dispel x2, Prayer, PFE 10', Slay Living (no cures left: cast in camp); charges: Wand of Fireballs 9, Ice Storm 15,
+Lightning 12, Paralyzation 10, Necklace of Missiles 7, DURGIN's Potion Extra Healing 3, FAELAR's Potion of Speed.
+Nothing counted at Tyranthraxus (the Lead's (4)). **Reloads: 2 losses** (p126a1, p126c0) and hand reloads in
+`p126/reload.txt`. A difference from the original needing a code change: no.
+
 **Dagger Falls' shop (the Lead's 22:16, *code*):** ECL4.37 (Dagger Falls' SEARCH AREA) opens on "YOU DISCOVER A SMALL
 MAGIC SHOP" (805D), SHOP = item block 32 (ITEM4.DAX): record 2 the MU scroll Minor Globe / Cloudkill / Hold Monsters
 (88, 91, 94; value 2,250); stock is a list, not a count. The way from Essembra: the Standing Stone, Ashabenford,

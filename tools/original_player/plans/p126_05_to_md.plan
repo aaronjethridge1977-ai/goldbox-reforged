@@ -1,0 +1,23 @@
+# Player 126: the trip (the Lead's 21:27 (3)), first leg: from p126m_geared (Essembra's edge, camp, the set memorized,
+# the gear edit worn) JOURNEY ON to the Standing Stone (Essembra's list HAP, THE STANDING STONE), then MYTH DRANNOR
+# (the Stone's list ASHABENFORD, ESSEMBRA, HILLSFAR, MYTH DRANNOR; as p115_02); at Myth Drannor's edge a camp save in
+# slot H, then the run stops there (copied to p2start by hand). No take (the gear is set).
+area 6:64
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+fightcheck
+answer EDGE OF ESSEMBRA|seq:ess126:j,end,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st126:j,end,end,end,Return
+answer EDGE OF MYTH DRANNOR|seq:md126:c,s,h,n
+answer THANK HIM ATTACK LEAVE|THANK
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer FLEE PARLAY|PARLAY
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer GREET FLEE ATTACK|GREET
+walk 2,15
