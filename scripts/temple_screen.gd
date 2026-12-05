@@ -65,6 +65,7 @@ var _cure := 0               # the chosen line of the list (cures.size() is EXIT
 var _mode := "menu"          # menu, list, anyway, pay, coins, amount, ask_leave, appraise, value
 var _app_text := ""          # APPRAISE's text box (the shop's: ShopScreen), "" when none
 var _jewel := false          # APPRAISE: the piece just valued is jewellery
+var _app_counts := [0, 0]    # Curse's APPRAISE page: the gems and jewellery as the page last drew them
 var _value := 0              # ... and its value
 var _keep_ok := true         # ... and KEEP is offered for it
 ## The temple's money pile (CoinPile): POOL puts coins on it, TAKE and SHARE give them back.
@@ -158,6 +159,9 @@ func _refresh() -> void:
 		_scr.draw_walk(OverlayLook.last_view, _party, _who, OverlayLook.shop_place, lines, _menu_items(), false, false,
 			EclVM.menu_lit(_menu_items().size()))
 		Automap.mini_shown = mini
+		if _mode in ["appraise", "value"] and ShopScreen.appraise_page():
+			ShopScreen.draw_appraise_page(_scr, _party[_who], _app_counts, _app_value_line(), _mode == "value",
+				_menu_items(), EclVM.menu_lit(_menu_items().size()))
 		if _mode == "ask_leave":
 			TreasureScreen.draw_ask(_scr, "AS YOU LEAVE A PRIEST SAYS, \"EXCUSE ME BUT YOU HAVE LEFT SOME MONEY HERE\"",
 				"DO YOU WANT TO GO BACK AND RETRIEVE YOUR MONEY?")
@@ -216,7 +220,7 @@ func _menu_items() -> Array:
 	if _mode == "ask_leave":
 		return YES_NO
 	if _mode == "appraise":
-		return ["GEMS", "JEWELRY", "EXIT"]
+		return ShopScreen.appraise_words(_app_counts) if ShopScreen.appraise_page() else ["GEMS", "JEWELRY", "EXIT"]
 	if _mode == "value":
 		return ["SELL", "KEEP"] if _keep_ok else ["SELL"]
 	return POOL_MENU if CoinPile.has_money(pile) else MENU
@@ -250,8 +254,15 @@ func _appraise() -> void:
 func _show_collection() -> void:
 	_app_text = "\n".join(ShopScreen.collection_lines(_party[_who]))
 	_note.text = _app_text.replace("\n", " ")
-	_pick = 0
+	_app_counts = [_party[_who].money[5], _party[_who].money[6]]
+	if not ShopScreen.appraise_page():
+		_pick = 0       # Pool's page opens on GEMS; Curse's keeps the shared highlight (ShopScreen.appraise_page)
 	_refresh()
+
+
+## The page's value line (Curse): the last words of APPRAISE while valuing.
+func _app_value_line() -> String:
+	return _app_text if _mode == "value" else ""
 
 
 func appraise_one(jewel: bool) -> int:
@@ -267,7 +278,8 @@ func appraise_one(jewel: bool) -> int:
 	_mode = "value"
 	_app_text = "THE %s IS VALUED AT %d GP." % ["JEWEL" if jewel else "GEM", _value]
 	_note.text = _app_text
-	_pick = 0
+	if not ShopScreen.appraise_page():
+		_pick = 0
 	_refresh()
 	return _value
 
@@ -562,7 +574,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# offer reads with ORIGINAL'S BUGS on); other letters and Backspace do nothing.
 		if key in [KEY_HOME, KEY_KP_7]:
 			key = KEY_G
-		elif key in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_END, KEY_KP_1,
+		elif (key in [KEY_ENTER, KEY_KP_ENTER] and not ShopScreen.appraise_page()) or key in [KEY_SPACE, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_END, KEY_KP_1,
 				KEY_KP_2, KEY_KP_4, KEY_KP_6, KEY_KP_8] or (key >= KEY_0 and key <= KEY_9):
 			_party[_who].refresh_load_word()
 			return
@@ -639,11 +651,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		for it in items:
 			if String(it).unicode_at(0) == key:
 				choice = it
-		if _mode == "value" and not _keep_ok and key == KEY_K:
+		# Pool's K sells when KEEP isn't offered; Curse's SELL-only menu ignores it (DOSBox, main chat 195: ALWYN with
+		# 16 items, K, G, K, E left YOU CAN : SELL up).
+		if _mode == "value" and not _keep_ok and key == KEY_K and not ShopScreen.appraise_page():
 			choice = "SELL"
 	if choice == "":
 		return
-	if choice != "COIN":
+	# Curse's APPRAISE: Esc and the extended keys (Left / Right at SELL KEEP) leave the shared light where it was (its
+	# MenuHorizontal sets it only for a letter; DOSBox, main chat 195, lab data/c195/ck40: Left's KEEP, then GEMS lit;
+	# Esc from the page, then HEAL lit).
+	var keeps_lit := _mode in ["appraise", "value"] and ShopScreen.appraise_page() and key in [KEY_ESCAPE, KEY_LEFT, KEY_RIGHT, KEY_KP_4,
+			KEY_KP_6, KEY_HOME, KEY_KP_7]
+	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	match _mode:
 		"menu":
@@ -682,7 +701,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					_party[_who].refresh_load_word()
 					_mode = "menu"
 					_app_text = ""
-					_pick = _menu_items().find("APPRAISE")
+					if not ShopScreen.appraise_page():
+						_pick = _menu_items().find("APPRAISE")
 					_refresh()
 		"value":
 			settle(choice == "SELL")

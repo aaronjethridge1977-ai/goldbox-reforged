@@ -283,6 +283,37 @@ func menu_line(row: int, items: Array, col: int = 0, selected: int = -1) -> void
 		i += 1
 
 
+## A menu given as the original's string, each word where the string puts it from column `col` (Curse's APPRAISE
+## page: "  GEMS  JEWELRY EXIT" after "APPRAISE : "; main chat 195), word `selected` lit as menu_line lights it.
+func menu_words(row: int, col: int, s: String, selected: int = -1) -> void:
+	_menu_hits = _menu_hits.filter(func(h: Array) -> bool: return h[0] != row)
+	var i := 0
+	var at := 0
+	while at < s.length():
+		if s[at] == " ":
+			at += 1
+			continue
+		var end := s.find(" ", at)
+		if end < 0:
+			end = s.length()
+		var w := s.substr(at, end - at)
+		var c := col + at
+		if i == selected and inverse_highlight():
+			# The light takes the spaces after the word but the last before the next word (DOSBox: "GEMS " lit in
+			# "  GEMS  JEWELRY EXIT"; main chat 195).
+			var nxt := end
+			while nxt < s.length() and s[nxt] == " ":
+				nxt += 1
+			var lit := w + (" ".repeat(nxt - end - 1) if nxt < s.length() else "")
+			text_inverse(c, row, lit, WHITE)
+		else:
+			text(c, row, w.substr(0, 1), WHITE)
+			text(c + 1, row, w.substr(1), WHITE if i == selected else GREEN)
+		_menu_hits.append([row, c, c + w.length() - 1, w, w.substr(0, 1)])
+		at = end
+		i += 1
+
+
 ## Forgets row `row`'s menu words (a screen drawing a prompt where a menu was, without clear()).
 func forget_menu(row: int) -> void:
 	_menu_hits = _menu_hits.filter(func(h: Array) -> bool: return h[0] != row)

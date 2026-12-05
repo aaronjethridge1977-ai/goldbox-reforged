@@ -227,6 +227,18 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    Seen, no check: the Cave of the Dracolich from Hap's gate (YES, CAVES: "YOU HAVE ENTERED AN ANCIENT LAVA TUBE.")
    equal DOSBox's to the salamanders' fight, which starts at once (no camp before it; the fight's first screen: a
    look for Combat).
+   **Main chat 195, Curse's APPRAISE (checks 720-722; Hillsfar's temple and STORE from the Player's
+   p101d2_hillsfar_ready, the original's side from a fresh load with the dice; saves equal byte for byte, every frame
+   equal):** a page of its own (money.pas AppraiseMenu, read only): the walking screen's inside cleared, its border
+   kept; the member's name (row 1), "YOU HAVE A FINE COLLECTION OF:" (7), the gems (9) and the jewellery (10); row 24
+   "APPRAISE :" in magenta and the menu string "  GEMS  JEWELRY EXIT" (a word only for what the member has; the lit
+   word's light takes the extra space after it: MenuHorizontal's options); a piece's value on row 12 under the counts
+   as they were, "YOU CAN :" SELL KEEP; the page drawn again after the choice. The value rolls are Pool's (the same
+   dice: 500, 1368, 1000 in both). Every menu keeps the shared highlight (KEEP lights JEWELRY next; EXIT the temple's
+   third word, POOL; Esc and the arrows leave it where it was: only a letter sets it). Enter takes the lit word (Pool's
+   page ignores Enter); the extended keys are Pool's (Right sells, Left keeps; on the page they do nothing but Home);
+   K at a SELL-only menu does nothing (Pool's sells). The shop keeps the shared highlight as it opens (Hillsfar's
+   STORE opens on VIEW; shop.pas ShopMainMenu). game.json appraise.page, shop.open_keeps_lit.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
