@@ -1328,7 +1328,7 @@ targets" and EXIT). **The saves (*seen*):** `DUST` is in GARRET's item list in e
 `p100t4_o_dracandros_won` on, so `p122_str_fixed` and `p123a_buffed` have none. Three picks emptied an item of 5 uses
 (or the rest were lost at EXIT): open, for Combat. **The last save before Myth Drannor's temple:**
 `p2start/p122_str_fixed` (Ashabenford's edge, Strength fixed); `p122_str_fixed_door` is inside (6,0). Asked the Lead
-the next step (board Requests). A difference from the original needing a code change: no.
+the next step (board Requests). **The Lead's 20:21 gear (*seen*, from `p123a_buffed`; `p125/reload.sh`, the lab's `p113/shot.py` keys, 4 boots in `p125/reload.txt`):** DURGIN: Elfin Chain unreadied, Plate Mail READY: sheet AC 2 -> **-2**, MOVEMENT 6 -> **4** (the plate's own cap: with the Elfin Chain dropped, tried and reloaded, still 4); ALWYN: Banded -> Plate: AC 2 -> **-1**, MOVEMENT 1 -> 1 (1 before too; dropping the Banded Mail, tried and reloaded, left 1); a second armour READY over a worn one is refused silently; FAELAR's Shield READY refused (Long Sword and the Ice Storm wand hold both hands): left off; GARRET's Bracers: no gain over Banded Mail and Shield. Kept: **`p2start/p125a_plate`** (camp at 6,0, 19:44; second boot: AC 2, -2, -1, 3, -1, 3). A difference from the original needing a code change: no.
 
 ## Player 124 (2026-12-04): Curse: the Lead's (a), two traced Tyranthraxus tries (5 of 5): both lost, him slain in one
 
