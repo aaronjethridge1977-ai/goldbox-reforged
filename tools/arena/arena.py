@@ -457,7 +457,54 @@ def cmd_run(a):
     finally:
         if not a.keep:
             shutil.rmtree(work, ignore_errors=True)
-    report(out, sc)
+    if not report(out, sc):
+        sys.exit(3)
+
+
+ORDER_RE = re.compile(r"PLANFIGHT \w \(round (\d+) ([A-Z][A-Z' ]*?): \S+ \d+ cast ([A-Z][A-Z' ]*?)(?: on [^)]*)?\)")
+REFUSED_RE = re.compile(r"PLANFIGHT \w \((no (.+?) to cast: EXIT|(.+?) not reached on the page: EXIT)\)")
+START_RE = re.compile(r"PLANFIGHT FIELD party (.+?) \(\d+, \d+\) HP \d+(?: spells (.*))?$")
+
+
+def spell_guard(out):
+    """Combat Chat 102 (Jeremy, the Lead's 21:23 (1): the arena's Curse casts fell to QUICK unseen in Combat 92-101): per
+    set, the casts each member was ordered (by spell) and the casts made ("<NAME> CASTS A SPELL"); a run where an ordered
+    spell the member held at the start was refused by the menu ("no X to cast", "not reached on the page": the driver's
+    defect, not the fight's) fails the set. Returns (lines, failed)."""
+    orders, made, bad = {}, {}, []
+    for p in sorted(glob.glob(os.path.join(out, "logs", "*.log"))):
+        seed = os.path.basename(p).split(".")[0]
+        held, last = {}, None
+        for line in open(p, errors="replace"):
+            m = START_RE.search(line)
+            if m:
+                if m.group(1) not in held:
+                    held[m.group(1)] = {re.sub(r" \(\d+\)$", "", x.strip()).upper()
+                                        for x in (m.group(2) or "").split(",") if x.strip()}
+                continue
+            m = ORDER_RE.search(line)
+            if m:
+                last = (m.group(2), m.group(3).strip())
+                k = "%s %s" % last
+                orders[k] = orders.get(k, 0) + 1
+                continue
+            m = REFUSED_RE.search(line)
+            if m and last:
+                sp = (m.group(2) or m.group(3) or "").strip().upper()
+                if sp in held.get(last[0], set()):
+                    bad.append("%s %s %s" % (seed, last[0], sp))
+                continue
+            m = re.match(r"([A-Z][A-Z' ]*?) CASTS A SPELL", line)
+            if m:
+                made[m.group(1)] = made.get(m.group(1), 0) + 1
+    lines = ["casts ordered (all runs): " + (", ".join("%s %d" % kv for kv in sorted(orders.items())) or "none"),
+             "casts made (all runs, '<NAME> CASTS A SPELL'): " + (", ".join("%s %d" % kv for kv in sorted(made.items())) or "none")]
+    if bad:
+        lines.append("SPELL GUARD: FAILED: an ordered spell the member held was refused by the menu in %d order(s): %s"
+                     % (len(bad), "; ".join(bad[:8])))
+    else:
+        lines.append("SPELL GUARD: ok (no ordered spell the member held was refused)")
+    return lines, bool(bad)
 
 
 def report(out, sc=None):
@@ -475,12 +522,15 @@ def report(out, sc=None):
         for t in turns:
             f.write(json.dumps(t) + "\n")
     s = summary(sc, results)
+    gl, failed = spell_guard(out)
+    s += "\n" + "\n".join(gl)
     open(os.path.join(out, "summary.txt"), "w").write(s + "\n")
     for r in results:
         print("%s %-6s rounds %-3s hp %s fell %s spent %s" % (r["seed"], r["outcome"], r.get("rounds", "-"),
                                                              r.get("hp", "-"), ",".join(r.get("fell", [])) or "-",
                                                              json.dumps(r.get("spent", {}))))
     print(s)
+    return not failed
 
 
 def main():

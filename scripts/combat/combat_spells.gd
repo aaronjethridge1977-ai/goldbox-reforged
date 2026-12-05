@@ -316,6 +316,7 @@ func tick() -> void:
 			if fm.npc == 0xB3:
 				SpellCaster.set_control(fm, 0)
 	_cloud_time()
+	_killcloud_time()
 
 
 ## Curse's Confusion at figure i's turn (Talonius' Curse effhndlr.pas EffConfusion and EffConfusedBerserk, combat.pas
@@ -490,6 +491,143 @@ func cloud_round() -> void:
 		cloud_save(j)
 
 
+# --- Curse's Cloudkill (Combat Chat 102) ----------------------------------------------------
+# (Talonius' Curse magic.pas SpellCloudkill, fxengine.pas ConsiderTerrainEffects, cbtmap.pas ProbeDirection, combat.pas
+# EndOfRound, combatai.pas AiCanStep, effhndlr.pas EffClearCloudkill, read only.) The cloud covers the aim square and the
+# eight round it (cloudkillDirections: 8, then 0-7: N, NE, E, SE, S, SW, W, NW), each square whose ground can be walked;
+# their ground becomes terrain 28 (picture 36), the old ground kept. Its clock is effect 91 on the caster for the
+# caster's level in rounds. A figure standing in it when it is laid (once for each of the nine squares it stands on), at
+# each round's end (every figure, whatever Stinking Cloud's flag) and after each step: highest level (record 0x73) 0-4
+# "IS POISONED" and "IS KILLED"; 5 the same unless it saves vs poison at -4; 6 unless it saves at +0; 7 and up nothing.
+# The computer won't step into it below level 7 (AiCanStep: cost over the movement) unless it holds effect
+# 129, 111, 133 or 125 or is turned. Not yet: Dispel Magic on a Cloudkill (magic.pas 1749).
+const KILLCLOUD_STEPS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0),
+		Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
+const KILLCLOUD_GROUND := 36       # terrain 28's picture
+var killclouds: Array = []        # {cells: Array[Vector2i], under: Array[int], rounds: int}
+
+
+func _lay_killcloud(i: int, cell: Vector2i, lvl: int) -> void:
+	var cl := {"cells": [] as Array[Vector2i], "under": [], "rounds": maxi(lvl, 1)}
+	var who: Array[int] = []
+	for d in KILLCLOUD_STEPS:
+		var p: Vector2i = cell + d
+		if c.field == null or not c.field.in_bounds(p.x, p.y):
+			continue
+		var j := c.occupant(p)
+		if j >= 0:
+			who.append(j)          # once for each square (a large figure is tried for each of its squares)
+		var t: int = c.field.tile(p.x, p.y)
+		if t == KILLCLOUD_GROUND or t == CLOUD_GROUND:
+			for o in killclouds + clouds:
+				var k: int = (o.cells as Array).find(p)
+				if k >= 0 and int(o.under[k]) != KILLCLOUD_GROUND and int(o.under[k]) != CLOUD_GROUND:
+					t = int(o.under[k])
+					break
+		elif not c.field.walkable(p.x, p.y):
+			continue
+		cl.cells.append(p)
+		cl.under.append(t)
+	for p in cl.cells:
+		c.field.cells[p.y * Battlefield.WIDTH + p.x] = KILLCLOUD_GROUND
+	if not (cl.cells as Array).is_empty():
+		killclouds.append(cl)
+	c.cloud_shows.append({"aim": cell, "cells": cl.cells.duplicate(), "under": cl.under.duplicate()})
+	var was := c.fx_subject
+	c.fx_subject = -1
+	c.message.emit("%s CREATES A POISONOUS CLOUD" % c.combatants[i].who.name)
+	c.fx_subject = was
+	for j in who:
+		killcloud_check(j)
+
+
+## Is cell `p` under a Cloudkill?
+func in_killcloud(p: Vector2i) -> bool:
+	for cl in killclouds:
+		if p in (cl.cells as Array):
+			return true
+	return false
+
+
+## ConsiderTerrainEffects' Cloudkill half for figure j (a figure on the field, not down).
+func killcloud_check(j: int) -> void:
+	if killclouds.is_empty():
+		return
+	var e: Dictionary = c.combatants[j]
+	if e.down:
+		return
+	var inside := false
+	for p in c.cells(e):
+		if in_killcloud(p):
+			inside = true
+	if not inside:
+		return
+	var t: PartyMember = e.who
+	var lvl: int = t.raw[0x73] if t.raw.size() > 0x73 else 0
+	var dies := false
+	if lvl <= 4:
+		dies = true
+	elif lvl == 5:
+		dies = not save(t, 0, -4, null)
+	elif lvl == 6:
+		dies = not save(t, 0, 0, null)
+	if not dies:
+		return
+	var was := c.fx_subject
+	c.fx_subject = j
+	c.message.emit("%s IS POISONED" % t.name)
+	SpellCaster.add_affect(t, SpecialAffects.POISONED, 0, 0, 0xFF)
+	c._ray_kill(j, PartyMember.STATUS_DEAD, "IS KILLED")
+	c.fx_subject = was
+
+
+## The round's end: every figure in a Cloudkill (combat.pas EndOfRound, the list in order).
+func killcloud_round() -> void:
+	if killclouds.is_empty():
+		return
+	for j in c.combatants.size():
+		killcloud_check(j)
+
+
+## Would the computer balk at a step onto `cells` (AiCanStep's terrain-28 test)?
+func killcloud_balks(m: PartyMember, cells: Array, turned: bool) -> bool:
+	if killclouds.is_empty() or turned:
+		return false
+	var near := false
+	for p in cells:
+		if in_killcloud(p):
+			near = true
+	if not near:
+		return false
+	var lvl: int = m.raw[0x73] if m.raw.size() > 0x73 else 0
+	if lvl >= 7:
+		return false
+	for fx in [129, 111, 133, 125]:
+		if m.has_affect(fx):
+			return false
+	return true
+
+
+## The Cloudkills' clocks (the caster's effect 91): one whose time is up gives its ground back ("THE AIR CLEARS A
+## LITTLE..."); a square another cloud still covers stays cloud.
+func _killcloud_time() -> void:
+	var keep: Array = []
+	var gone: Array = []
+	for cl in killclouds:
+		cl.rounds = int(cl.rounds) - 1
+		if int(cl.rounds) > 0:
+			keep.append(cl)
+		else:
+			gone.append(cl)
+	killclouds = keep
+	for cl in gone:
+		c.message.emit("THE AIR CLEARS A LITTLE...")
+		for k in (cl.cells as Array).size():
+			var p: Vector2i = cl.cells[k]
+			if not in_killcloud(p) and c.field.tile(p.x, p.y) == KILLCLOUD_GROUND:
+				c.field.cells[p.y * Battlefield.WIDTH + p.x] = int(cl.under[k])
+
+
 ## The clouds' clocks (the caster's effect 0x28): a cloud whose time is up gives its ground back.
 func _cloud_time() -> void:
 	var keep: Array = []
@@ -613,7 +751,8 @@ func area_code(id: int) -> int:
 ## "self", "area" (radius) or "pick" (several figures).
 func aim_kind(id: int) -> String:
 	var code := area_code(id)
-	if code == 0 or table.target(id) == SpellTable.TARGET_SELF or id == 63:
+	# Pool's Dust of Disappearance takes the caster's whole side with no aim; Curse's is picked figure by figure (see 63).
+	if code == 0 or table.target(id) == SpellTable.TARGET_SELF or (id == 63 and SpellTable.named_count() <= 56):
 		return "self"
 	if code >= 8 and code <= 14:
 		return "area"
@@ -716,6 +855,13 @@ func why_not_figure(i: int, id: int, j: int) -> String:
 ## (Jeremy's play, 2026-11-21: the cloud landed right of and below the radius-1 preview). The cast's target list
 ## (cast(): the caster's facing, the hit pictures) stays the original's area.
 func preview_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
+	if id == 91 and SpellTable.named_count() > 56:
+		var kc: Array[Vector2i] = []
+		for d in KILLCLOUD_STEPS:
+			var p: Vector2i = cell + d
+			if c.field.in_bounds(p.x, p.y) and (c.field.walkable(p.x, p.y) or c.field.tile(p.x, p.y) in [CLOUD_GROUND, KILLCLOUD_GROUND]):
+				kc.append(p)
+		return kc
 	if id != 34:
 		return area_cells(i, id, cell)
 	var out: Array[Vector2i] = []
@@ -1186,6 +1332,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				c.message.emit("%s FALLS ASLEEP" % t.name)
 		34:         # Stinking Cloud: the cloud on four cells from the aim point, not the targets' area (see _lay_cloud)
 			_lay_cloud(i, _cast_cell, lvl)
+		91:         # Curse's Cloudkill (see _lay_killcloud)
+			if SpellTable.named_count() > 56:
+				_lay_killcloud(i, _cast_cell, lvl)
 		32:         # Mirror Image: d4 images
 			# The d4 (0x28AB2) is the power, the count of images; the effect goes on through the add-effect
 			# routine (0x278DB -> 0x2C540), so the caster's category 9 runs: a half-elf's d100 (0x11A3F), magic
@@ -1205,7 +1354,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				var hit_one := func(p: Vector2i) -> bool: return _bolt_square(i, id, p, dmg, lvl)
 				bolt_path = []
 				hit_one.call(_cast_cell)
-				c._bolt(me.cell, _cast_cell, 8, dmg, hit_one, true)
+				# Curse's walk is 7 squares' worth (Talonius' Curse magic.pas SpellLightningBolt: LightningPath(7, ...),
+				# read only; Combat Chat 102).
+				c._bolt(me.cell, _cast_cell, 7 if GameData.game().get("curse_bolt", false) else 8, dmg, hit_one, true)
 				return
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
@@ -1286,10 +1437,20 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
 			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
 			# 2d8 + 1. (The target's condition-9 effects that cancel it are not read yet.)
+			# Curse (Combat Chat 102): the condition-9 effects first: magic resistance (105, 106) draws its d100 and,
+			# under its chance (caster level), "IS UNAFFECTED" (effhndlr.pas MagicResistance: drawn when the pending
+			# effect, a global left by the last effect added, isn't 0: taken as always so here); a made save's 2d8 + 1
+			# goes through the damage handlers (magic resistance again).
 			if not targets.is_empty() and not c.combatants[targets[0]].down:
 				var j: int = targets[0]
-				if not save(c.combatants[j].who, 4, 0, m):
+				var tm: PartyMember = c.combatants[j].who
+				if SpecialAffects.curse_magic_resistance() and SpecialAffects.magic_resists(tm, table.level(id),
+						func(): return c.roll(1, 100, "%s resists" % tm.name), _resolving_caster):
+					c.message.emit("%s IS UNAFFECTED" % tm.name)
+				elif not save(tm, 4, 0, m):
 					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
+				elif SpecialAffects.curse_magic_resistance():
+					_damage(i, id, j, c.roll(2, 8, "slay living") + 1)
 				else:
 					c._hurt(j, c.roll(2, 8, "slay living") + 1, 0, true)
 		84:         # Curse's Fear (Talonius' Curse magic.pas SpellFear and effhndlr.pas EffFear, read only; Combat Chat 93,
@@ -1361,11 +1522,16 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				SpellCaster.add_affect(t, EFFECT_HASTE, id, dur, lvl)
 				c.message.emit("%s IS SPEEDY" % t.name)
 				haste_mark(t)
-		63:         # Dust of Disappearance: the caster's whole side
+		63:         # Dust of Disappearance: the caster's whole side (Pool). Curse (Combat Chat 102; Talonius' Curse cbtacts.pas
+			# CastSpellCombat's last case, read only: target type 7, so (7 and 3) + 1 = 4 picks, Escape ends them; seen in
+			# DOSBox, Combat 101: MATHEW's two TARGETs dusted MATHEW and MARK): the figures picked, a duration drawn for each (ResolveSpell).
 			var side: Array[int] = []
-			for j in range(c.combatants.size()):
-				if not c.combatants[j].down and c.combatants[j].team == me.team:
-					side.append(j)
+			if SpellTable.named_count() > 56:
+				side = targets.duplicate()
+			else:
+				for j in range(c.combatants.size()):
+					if not c.combatants[j].down and c.combatants[j].team == me.team:
+						side.append(j)
 			for j in side:
 				var t: PartyMember = c.combatants[j].who
 				SpellCaster.add_affect(t, EFFECT_DISAPPEAR, id, c.roll(2, 10, "duration") * 10, lvl)

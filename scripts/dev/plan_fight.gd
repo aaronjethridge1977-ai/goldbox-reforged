@@ -720,6 +720,9 @@ static func _area_hits_ours(cs, cell: Vector2i) -> bool:
 	for c in cs._combatants:
 		if c.team != 0 or c.who.status == PartyMember.STATUS_DEAD:
 			continue
+		# Curse's Cloudkill leaves a figure of level 7 and up untouched (Combat Chat 102): no harm to ask it on them.
+		if cs._spell_id == 91 and SpellTable.named_count() > 56 and c.who.raw.size() > 0x73 and c.who.raw[0x73] >= 7:
+			continue
 		for p in cs._combat.cells(c):
 			if p in area:
 				return true
