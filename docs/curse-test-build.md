@@ -55,6 +55,10 @@ spots along it.
 
 ## 4. The note for Jeremy: what to test, what's known broken
 
+**Cut 2026-12-05 13:33: 0.2.0-test1** (Windows and Linux, from a7515d77; the full diffcheck 742/742, Pool's match gate
+70/70, the smoke tests OK; Curse starts on the exported program). The note below sits beside each build as
+CURSE-TEST-NOTE.txt. Not in it: chat 200's later USE / OOPS! fixes (on main after it).
+
 **To test** (pick Curse in the launcher; the game's folder holds the DOS files):
 
 - A new party with CREATE: a paladin and a ranger (or cleric/ranger) among them; and ADD with POOL to bring Pool
