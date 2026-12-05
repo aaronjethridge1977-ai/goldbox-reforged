@@ -1,0 +1,23 @@
+# Player 125, from p125g_door_wands (the ruins 7,0 E): as p117_03_temple_in, one step N (the door square is 7,0).
+# NESSA Haste, Invisibility 10', Hold Person in the Slows' slots; TOMAS Protection from Evil 10' (cleric 4th: NESSA's
+# book has none) in Neutralize Poison's; NESSA's Wand of Fireballs and FAELAR's Wand of Ice Storm readied (her shield
+# off), ALWYN's Necklace of Missiles). The Lead's option (1): in the temple, wands and the Necklace before any cure.
+# North into the temple (ECL6.66 80BA: YES); ECL6.67 852F: 2 high priests, 6 hell hounds, 6 margoyles.
+marker T1
+approved Lead 2026-12-04 09:57 (option 1; P6; saves at each safe stop)
+area 6:66
+tactics on
+# keyturns off (Player 125: the doctrine)
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer HEADING TOWARD A LARGE RUINED TEMPLE|YES
+answer DO YOU STILL CONTINUE|YES
+answer SEWER GRATE HERE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+answer STAIRS LEAD UP HERE|NO
+answer STAIRS LEAD DOWN HERE|NO
+answer LOOT THE ROOM|NO
+step N
+checkpoint t1_in

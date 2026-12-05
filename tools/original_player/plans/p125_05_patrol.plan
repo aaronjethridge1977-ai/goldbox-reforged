@@ -1,0 +1,24 @@
+# Player 125 (the Lead's 21:14): from p125g_door_wands (the ruins' door, 7,0, rested): walk by the door until a ruins
+# patrol (ECL6.66 8294-85A4: hell hounds 68, margoyles 69, a rakshasa 67 at times) comes; COMBAT; key turns every round
+# to spend the slots that block the finale's spells (NESSA Feeblemind, Hold Monsters, Hold Person, Charm Person; FAELAR
+# Slow x2; clouds). Then back to the door.
+area 6:66
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+fightcheck
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+answer SPOTTED BY A PATROL|COMBAT
+answer PATROL ADVANCES|COMBAT
+answer PATROL CONFRONTS|COMBAT
+answer DO YOU FLEE|NO
+answer RESIDES HERE IN SPLENDOR|PARLAY
+answer HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+search on
+wander 7,1 7,4 1 avoid 2,3,5,7,8,9,10,11,12,13 nosleep
+search off
+walk 7,0 avoid 2,3,5,7,8,9,10,11,12,13
+checkpoint p1_door
