@@ -222,11 +222,11 @@ kept CHRDATB* loaded nothing in ours). Work dirs: `ck95` (the Cave's look from p
 frames only: `chk9051`), `ck98`-`ck99` (742: the kitchen), `ck100`-`ck101` (743: the storeroom), `ck102`-`ck103` (the
 high priest's circle, frames only: `chk9052`), `ck104`-`ck105` (744: the glen's thri-kreen, spirit and web), `ck106`-`ck107`
 (745: the knights), `ck108`-`ck109` (glen walks that met fights). `mgate.sh`/`mgate.out`/`mgate.log`: the match gate on the DAMAGE box
-change and the rest (run on e0932846). Gate logs `dck_fast.log`, `dck_curse.log` (`curse_list7.txt` now 676-748, 706
+change and the rest (run on e0932846). Gate logs `dck_fast.log`, `dck_curse.log` (`curse_list7.txt` now 676-749, 706
 included). `ck113` (ours' item menu after USE, VIEW's TRADE by Enter; GARRET's SCROLL used), `sc/use2.mkv` and `sc/oops/`
 (the original's USE films; oops.mkv started late), `ck114`-`ck115` (746: the rakshasa Tirsheya), `ck116`-`ck117` (747: the
 margoyles' doorway), `ck118`-`ck119` (748: the cache to the rakshasa's hall; FLEE there fails into the fight), `ck120`-`ck122`
-(the ruins' north edge to the temple: frames only `chk9054`; ck122 the second look at page 6). `mktar199.sh`: the archive.
+(the ruins' north edge to the temple: frames only `chk9054`; ck122 the second look at page 6), `ck123`-`ck124` (749: Tirsheya, NO). `mktar199.sh`: the archive.
 
 **Chat 198:** copies in `data/c198/` (`data/c197/cp198.py`, with `ck50`-`ck72 p23 ph gbak chk725`-`chk732 chk9047 chk9048`);
 `/tmp/coab198`. `evmap.gd <GEOn.DAX> <block>` (each square's event, flag & 63, as a grid), `/tmp/proj198/tools/lab/pk2.gd`

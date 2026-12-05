@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 199: 741-748 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen and ruins)
+## Chat 199: 741-749 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen and ruins)
 
 Each from the Player's save (or the lab's 739 end save, `ck91/F`), the original's side from a fresh load with the dice
 11111111 (`data/c199/ckorig.sh`); saves equal byte for byte, frames equal after the fixes (`scr.sh`; ours' automap rows
@@ -204,6 +204,8 @@ and the pictures' animation phase are no difference).
   they hold the doorway); CAMP SAVE.
 - **748 (none found):** p115h2 r2_cache (14,3 W): south and west past Nameless ("THE TEMPLE IS TO THE NORTH") to 10,6;
   CAMP SAVE. The rakshasa's hall (9,6) is a fight: FLEE fails into it.
+- **749 (none found):** 746's start: Tirsheya, WAIT, go with him: NO (LOOKING DEJECTED, TIRSHEYA TURNS AND LEAVES), a
+  step on; CAMP SAVE.
 - Frames only: `chk9054` (p115h2 r4_door, 7,1 N: the north edge, YES twice, 13 pages: Nameless unmasked, the bond's
   control fading, Tyranthraxus' speech (journal 48), the minions; equal, page 6 on a second look (`ck122`: the first
   grab caught the draw); the fight's first screen to Combat).
