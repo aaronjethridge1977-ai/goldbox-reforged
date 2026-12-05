@@ -1,0 +1,67 @@
+# Player 127: the Lead's 23:00 (a), leg 3: back from Dagger Falls' edge (p127c_df_bought: 8 Minor Globe / Cloudkill /
+# Hold Monsters scrolls bought) to the ruins' door: JOURNEY ON (ECL1.80's lists; "end" moves one down): Dagger Falls
+# SHADOWDALE, TESHWAVE; Shadowdale TILVERTON, ASHABENFORD, ...; Ashabenford TILVERTON, SHADOWDALE, THE STANDING STONE;
+# the Stone ASHABENFORD, ESSEMBRA, HILLSFAR, MYTH DRANNOR; a camp save in slot H at each edge; Myth Drannor's edge
+# ENTER; the Glen to its east edge and the PATH (p126_06), the ruins to the door 7,0 (p126_07). Key turns every round;
+# no take.
+area 6:64
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+fightcheck
+answer EDGE OF DAGGER FALLS|seq:df:j,Return
+answer EDGE OF SHADOWDALE|seq:shdsave:c,s,h,n
+answer EDGE OF SHADOWDALE|seq:shd:j,end,Return
+answer EDGE OF ASHABENFORD|seq:ashsave:c,s,h,n
+answer EDGE OF ASHABENFORD|seq:ash:j,end,end,Return
+answer AT THE STANDING STONES|seq:st:j,end,end,end,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st2:j,end,end,end,Return
+answer EDGE OF MYTH DRANNOR|seq:mdsave:c,s,h,n
+answer EDGE OF MYTH DRANNOR|ENTER
+answer BY BOAT WILDERNESS EXIT|BY BOAT
+answer BY BOAT EXIT|BY BOAT
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer RESCUE LEAVE|LEAVE
+answer THANK HIM ATTACK LEAVE|THANK
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer HEADING TOWARD THE WILDERNESS|NO
+answer INSECTS|FLEE
+answer FLEE PARLAY|PARLAY
+answer COMBAT WAIT FLEE ADVANCE|WAIT
+answer HAUGHTY SLY NICE MEEK ABUSIVE|NICE
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who2:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who3:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who4:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who5:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who6:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who7:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who8:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer GREET FLEE ATTACK|GREET
+answer ACCEPT REJECT KILL FLEE|ACCEPT
+answer LOOT GRAVE REBURY SKELETON GO|REBURY
+answer LOOT REPLACE IN CRYPTS IGNORE|REPLACE
+answer GO UPSTAIRS TAKE ARMOR ATTACK RETREAT|GO
+answer ENTER IT SPEAK HACK IT RETREAT|RETREAT
+answer AGREE REFUSE PAYMENT DISAGREE|AGREE
+answer ENTER THE BUILDING|YES
+answer TRAVEL VIA A PATH|PATH
+answer EDGE OF MYTH DRANNOR|ENTER
+answer WAIT ATTACK FLEE|WAIT
+answer WILL YOU GO WITH HIM|NO
+answer GO TO THE RESCUE|YES
+answer RESIDES HERE IN SPLENDOR|PARLAY
+answer SEWER GRATE HERE|NO
+answer HEADING TOWARD A LARGE RUINED TEMPLE|NO
+answer DO YOU FLEE|NO
+answer HEADING INTO THE GRAVEYARD|NO
+walk 15,12 avoid 2,4,5,7,8,9,10,14,15,16,17,18,19,20,21,22
+step E
+area 6:66
+answerfrom HAUGHTY SLY NICE MEEK ABUSIVE|HAUGHTY
+walk 7,0 avoid 2,3,5,7,8,9,10,11,12,13
+checkpoint door
