@@ -861,15 +861,23 @@ func experience_worth() -> int:
 ## Adds a share of a fight's experience the way the original does (GAME.OVR 0x58D3-0x5A26, main chat 96): +10% for
 ## a cleric with WIS, a fighter with STR, a magic-user with INT, a thief with DEX over 15 (no other class has a bonus:
 ## not the paladin or the ranger); half for the two-class kinds (8, 10-14 and 16, the magic-user/thief too), a third
-## for the three-class ones (9, 15), whatever their level limits. Returns what was added.
+## for the three-class ones (9, 15), whatever their level limits. Returns what was added. Curse (game.json
+## xp_bonus_paladin_ranger) adds the paladin's with STR and WIS over 15 and the ranger's with STR, INT and WIS over 15
+## (Talonius' Curse postcbt.pas AwardExperience, read only; seen: Combat Chat 115's check 790, MATHEW and MARK 14 short
+## of the original's 140 share + 10%).
 func gain_experience(share: int) -> int:
 	var st := stats
 	var add := share
+	var pr := bool(GameData.game().get("xp_bonus_paladin_ranger", false))
 	match class_id:
 		0:
 			if st[2] > 15: add += share / 10
 		2:
 			if st[0] > 15: add += share / 10
+		3:
+			if pr and st[0] > 15 and st[2] > 15: add += share / 10
+		4:
+			if pr and st[0] > 15 and st[1] > 15 and st[2] > 15: add += share / 10
 		5:
 			if st[1] > 15: add += share / 10
 		6:

@@ -903,9 +903,11 @@ func spell_range(i: int, id: int) -> int:
 var item_in_use := false
 
 
-## The level a spell is cast at (START.EXE 0xBA:0x26C2): the caster's, or 6 with an item in use.
+## The level a spell is cast at (START.EXE 0xBA:0x26C2): the caster's, or 6 with an item in use. Curse's druid list
+## too (Talonius' Curse charhlp.pas GetCasterLevel: 6 for any list but the special one while an item is in use, read
+## only; Pool has no druid list): code only, no druid-list item seen.
 func level_of(m: PartyMember, id: int) -> int:
-	if item_in_use and table.spell_class(id) in [SpellTable.CLERIC, SpellTable.MAGE]:
+	if item_in_use and table.spell_class(id) in [SpellTable.CLERIC, SpellTable.MAGE, SpellTable.DRUID]:
 		return 6
 	return m.caster_level(table, id)
 
