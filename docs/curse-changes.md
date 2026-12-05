@@ -850,7 +850,10 @@ Not yet checked in DOSBox unless it says so.
   "unaffected", as the rebuild).
 - *Worth a DOSBox look first:* a fighter reading a magic-user scroll ("oops!", the scroll readied). Seen main chat 199
   (p106a1 camp, GARRET's unreadied SCROLL, film frames g055-g060): USE shows MUST BE READIED on the bottom row, then the
-  item menu with READY lit; ours shows the same message (`_use_item`), the lit word after it not yet compared. V on the camp item menu: does nothing in the original (main chat 199).
+  item menu with READY lit (ours the same since this run). GARRET's two SCROLLs readied and used: each is an effect item
+  (UseItem's "uses an item" path, not ItemReadable), gone after USE, HALVE added, READY lit, as ours; ours shows GARRET /
+  USES AN ITEM / SCROLL for its pause, the original's screen at 0.4 s was already the list (the film started late:
+  the pause's length not seen; needs a scroll from a fresh load). "oops!" needs a spell scroll on a fighter: still to see. V on the camp item menu: does nothing in the original (main chat 199).
 - **Seen in DOSBox twice (main chat 170):** MATHEW (paladin 5, no cleric spells yet) with a readied "MU SCROLL WITH 3
   SPELLS" (Fireball, Detect Invisibility, Reduce: a record given in CHRDATH1.SWG, where Curse's saves keep a member's
   items): USE lists "SPELLS ON SCROLL"; CAST on Detect Invisibility shows "MATHEW / OOPS!" briefly in the message rows

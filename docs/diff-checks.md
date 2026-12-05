@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 199: 741-745 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen)
+## Chat 199: 741-748 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen and ruins)
 
 Each from the Player's save (or the lab's 739 end save, `ck91/F`), the original's side from a fresh load with the dice
 11111111 (`data/c199/ckorig.sh`); saves equal byte for byte, frames equal after the fixes (`scr.sh`; ours' automap rows
@@ -196,7 +196,20 @@ and the pictures' animation phase are no difference).
   JUST), back to 13,14 (the princess's spirit already met); CAMP SAVE. The glen's random parties come often (15%-45% a
   step): further walks there met fights (the thri-kreen after an empty answer or a failed PARLAY).
 - Frames only: `chk9051` (p106e6 e_door: Dexam and the medusa, texts equal; the fight's first screen to Combat), `chk9052`
-  (743's end: the high priest's circle, the text, DAMAGE's page and DISRUPTED equal; the fight's first screen to Combat).
+  (743's end: the high priest's circle, the text, DAMAGE's page and DISRUPTED equal; the fight's first screen to Combat),
+  `chk9053` (p127h1 t2_tyr_door: Tyranthraxus' three texts equal; the finale's first screen to Combat).
+- **746 (none found):** p115h1 r0_ruins (Myth Drannor's ruins, ECL6.66, 0,12 E): the rakshasa Tirsheya (WAIT: journal 5;
+  go with him: YES), the guarded entrance (attack: NO; run: YES); CAMP SAVE.
+- **747 (none found):** p115h2 r1_rescued (3,5 N): the walk east to the margoyles torturing an animal (attack: NO, twice:
+  they hold the doorway); CAMP SAVE.
+- **748 (none found):** p115h2 r2_cache (14,3 W): south and west past Nameless ("THE TEMPLE IS TO THE NORTH") to 10,6;
+  CAMP SAVE. The rakshasa's hall (9,6) is a fight: FLEE fails into it.
+- Frames only: `chk9054` (p115h2 r4_door, 7,1 N: the north edge, YES twice, 13 pages: Nameless unmasked, the bond's
+  control fading, Tyranthraxus' speech (journal 48), the minions; equal, page 6 on a second look (`ck122`: the first
+  grab caught the draw); the fight's first screen to Combat).
+- **706 installed** (Combat 108's rules: all 6905 draws and 0 differences on main's rebased tree).
+- **Curse's item list** (lab `ck113`, DOSBox films `sc/use2.mkv`): READY lit each time the list comes back, Enter takes
+  the lit word on the item menu and the VIEW page (fixed: input, Curse main path).
 - Camp FIX in Curse (lab ck94 a1: CAMP:SAVE VIEW MAGIC REST ALTER FIX EXIT, column 5; Talonius' Curse campMenu): shown
   always (check 740's frames equal).
 
