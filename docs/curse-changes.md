@@ -577,6 +577,7 @@ Not yet checked in DOSBox unless it says so.
   loses the spell. Weight 8 and the 2d4 ending seen; weights 2 and 4 rest on the rebuild.
 - *Turn undead* (CombatTurnUndead): the same table and dice; the column for levels 9+ counts earlier cleric levels
   (1-8 the current level). Ours: the dual-class levels.
+  A paladin has no TURN in either game (Combat Chat 111: ours offered it; seen in DOSBox, fixed).
 - *Monsters' holds* (RearClawRake, BiteAndHold / AttackEngulf, AttackClawRake, AttackHug, BiteAndHold): Pool's rake
   (two 2d4 when both claws hit) gone; engulf: both first blows hitting an able target makes it engulfed (effect 13,
   2d4), two 2d8 blows from behind each turn; hug: a roll of 18+ holds, one 2d8 from behind each turn (Pool's grip 3d4);
@@ -782,7 +783,8 @@ Not yet checked in DOSBox unless it says so.
   attackers, its touch dispels one unless it saves; Sticks to Snakes spends its strength by the snakes' attacks and
   ends the victim's turn; Entangle sets movement 0; Spell Failure does nothing here.
 - *New damage powers*: Dragon Slayer against type 3 (1d12 x 3 + 4 + Strength's damage, +2 to hit); the bane weapon +3
-  / +3 against type 8; the ranger + ranger level against flagged foes; +1d6 fire unless immune (20, 54, 61); a cold
+  / +3 against type 8; the ranger + ranger level against flagged foes (Ours: effect 134 against type-flag bit 3: bugbears, ettins,
+  trolls, ogres; seen in DOSBox, Combat Chat 111); +1d6 fire unless immune (20, 54, 61); a cold
   touch 2d8; zaps an adjacent attacker for double its damage; absorbs electricity: healed a flat 8 (a d8 is rolled and
   dropped; no cap).
 - *New defences*: weapon resistance (none from plain weapons, half from +1 and +2); half damage always; fire and cold
@@ -865,6 +867,16 @@ Not yet checked in DOSBox unless it says so.
   (UseItem's "uses an item" path, not ItemReadable), gone after USE, HALVE added, READY lit, as ours; ours shows GARRET /
   USES AN ITEM / SCROLL for its pause, the original's screen at 0.4 s was already the list (the film started late:
   the pause's length not seen; needs a scroll from a fresh load). "oops!" needs a spell scroll on a fighter: still to see. V on the camp item menu: does nothing in the original (main chat 199).
+  **Seen in DOSBox, main chat 200** (lab data/c200/use, oops; films at 60 fps): (a) USE on GARRET's SCROLL (an effect
+  item) at speed 4: GARRET / USES AN ITEM / SCROLL typed in 3 frames, held 5 frames (83 ms), the inside cleared, the
+  list; the second SCROLL at speed 9: held 12 frames (200 ms). The rebuild's PauseOnly is game speed x 100 ms: the
+  lab's DOSBox runs it at about a fifth (main chat 189's ADD notes saw "about 0.1 s" at speed 4 too). Ours now times
+  Curse's USE by the rebuild (game.json item_use: the words typed x 3 ms, then x 100 ms; Pool's 1.4 s was used before);
+  the DOSBox pace is a question for the Lead (board). (b) "oops!": DURGIN (fighter 8 / thief 9; the lab's start
+  data/c200/oops/sB, NESSA's MU SCROLL WITH 2 SPELLS copied into his .SWG): USE opens DURGIN'S SPELLS ON SCROLL (the
+  lit spell an inverse block over its name), CAST prints DURGIN / OOPS! on rows 18-19 over the page (the spell
+  unlit, CAST lit), then the item list, the scroll whole. Ours said OOPS! at USE (Pool's order) and lit the scroll's
+  spell in white text: both fixed (game.json item_use oops_at_cast; frames compared, equal).
 - **Seen in DOSBox twice (main chat 170):** MATHEW (paladin 5, no cleric spells yet) with a readied "MU SCROLL WITH 3
   SPELLS" (Fireball, Detect Invisibility, Reduce: a record given in CHRDATH1.SWG, where Curse's saves keep a member's
   items): USE lists "SPELLS ON SCROLL"; CAST on Detect Invisibility shows "MATHEW / OOPS!" briefly in the message rows

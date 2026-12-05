@@ -245,6 +245,9 @@ func _build() -> void:
 		elif _mode == "pal_said":
 			_mode = "view"
 			_pick = 0
+		elif _mode == "scroll_oops":
+			_scroll = null
+			_mode = "items"
 		_refresh()
 		# Keys typed during a timed text (ID's answer, an item's USES AN ITEM, a spell's result) wait for the menu
 		# after it, which reads them as the get-key does (KeyBurst: one kind, the last key).
@@ -894,6 +897,15 @@ func _refresh() -> void:
 			_draw_spells(m)
 		"scroll":
 			_draw_scroll(m)
+		"scroll_oops":
+			# PrintCreatureMessage outside a fight over the scroll's page: rows 17-22 cleared, the name, OOPS! below; the
+			# spell unlit, CAST still lit (DOSBox, lab data/c200/oops: DURGIN's MU scroll, frames g056-g062).
+			_draw_scroll(m, false)
+			_t(0, 24, "CHOOSE SPELL:", MAGENTA)
+			_menu(["CAST", "EXIT"], 14)
+			_scr.img.fill_rect(Rect2i(8, 17 * 8, 38 * 8, 6 * 8), GameScreen.EGA[0])
+			_t(1, 18, m.name, GameScreen.name_color(m))
+			_t(1, 19, "OOPS!", GameScreen.GREEN)
 		"scroll_whom", "use_whom":
 			_draw_whom("CAST SPELL ON WHOM", camp_look)
 		"item_uses":
@@ -1127,12 +1139,31 @@ func _is_scroll(it: GameItem) -> bool:
 	return s >= 11 and s <= 13
 
 
+## Curse (game.json item_use oops_at_cast; main chat 200: Talonius' Curse viewchar.pas UseItem, read only; seen in
+## DOSBox twice, main chat 170: MATHEW, paladin 5): any member's USE opens the scroll's spells; CAST by a member who
+## isn't a reader prints "<NAME> / OOPS!" over the page for the item pause, the scroll kept whole, then the item list.
+## Pool says OOPS! at USE.
+static func _oops_at_cast() -> bool:
+	return bool(GameData.game().get("item_use", {}).get("oops_at_cast", false))
+
+
+## Curse's reader: a cleric or magic-user level now or as an earlier class; else a thief over 9 on 1d100 <= 75.
+func _scroll_caster(m: PartyMember) -> bool:
+	if m.level_in(0) > 0 or m.level_in(5) > 0 or CurseTraining.old_level(m, 0) > 0 \
+			or CurseTraining.old_level(m, 5) > 0:
+		return true
+	if m.level_in(6) > 9:
+		var roll := (TpDice.random(100, "scroll oops") + 1) if TpDice.on else _rng.randi_range(1, 100)
+		return roll <= 75
+	return false
+
+
 func _use_item(m: PartyMember, it: GameItem, wasted: bool) -> String:
 	if not it.readied:
 		return "MUST BE READIED"
 	var id := 0
 	if _is_scroll(it):
-		if m.class_level(0) == 0 and m.class_level(1) == 0:
+		if m.class_level(0) == 0 and m.class_level(1) == 0 and not _oops_at_cast():
 			return "OOPS!"
 		if not scroll_read(m, it):
 			return ""
@@ -1181,7 +1212,14 @@ func _use_item(m: PartyMember, it: GameItem, wasted: bool) -> String:
 ## it (0x709:0xDBE, game speed x 225 ms): at speed 0 none (Combat Chat 58, DOSBox: check 187's start at speed 0,
 ## LIRA's potion of Disappearance: the item list again at once; at speed 4 each line about 1.2 s).
 ## P104 (Q39, A): held at speed 4's pace whatever SETTINGS says (CampScreen.TEXT_SPEED).
+## Curse (game.json "item_use", main chat 200; Talonius' viewchar.pas UseItem, read only): only the words are typed
+## (game speed x 3 ms a character), then PauseOnly (game speed x 100 ms). The lab's DOSBox runs both faster
+## (GARRET's SCROLL, lab data/c200/use: 83 ms at speed 4, 200 ms at speed 9; known-differences).
 static func _line_time(who: String, words: String) -> float:
+	var cfg: Dictionary = GameData.game().get("item_use", {})
+	if not cfg.is_empty():
+		return CampScreen.TEXT_SPEED * (float(cfg.get("char_s", 0.003)) * EclVM.typed_chars(words)
+				+ float(cfg.get("pause_s", 0.1)))
 	var chars := EclVM.typed_chars(who) + EclVM.typed_chars(words)
 	return CampScreen.TEXT_SPEED * (0.010 * chars + 0.225)
 
@@ -1247,6 +1285,9 @@ func _draw_scroll(m: PartyMember, lit := true) -> void:
 			row += 1
 			last = lv
 		_t(3, row, spells.name_of(ids[i]).to_upper(), GameScreen.WHITE if lit and i == _scroll_cursor else GameScreen.GREEN)
+		if lit and i == _scroll_cursor and GameScreen.inverse_highlight():
+			# Curse: the lit spell one inverse block over its name (DOSBox, lab data/c200/oops/o3.png: CLOUD KILL).
+			_scr.text_inverse(3, row, spells.name_of(ids[i]).to_upper())
 		_scr.list_line(row, i)
 		row += 1
 	if not lit:
@@ -1484,7 +1525,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return     # Ctrl / Alt and a letter: no menu letter (KeyBurst.menu_key; main chat 129, DOSBox)
 		event = dk
 	get_viewport().set_input_as_handled()
-	if _mode in ["id_reply", "item_uses", "scroll_said", "pal_said"]:
+	if _mode in ["id_reply", "item_uses", "scroll_said", "pal_said", "scroll_oops"]:
 		# ID's answer waits with no key read (GAME.OVR 0x23138): a key typed meanwhile stays buffered and the item
 		# menu after it takes the last one (main chat 126, DOSBox at speed 4: check 152's start, ID, then Y and E typed
 		# during IT LOOKS LIKE SOME SORT OF BROAD SWORD: the item menu took EXIT; ours ended the answer on the key).
@@ -1630,6 +1671,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_mode = "items"
 			elif choice == "CAST" and not ids.is_empty():
 				var id: int = ids[clampi(_scroll_cursor, 0, ids.size() - 1)]
+				if not in_combat and _oops_at_cast() and not _scroll_caster(m):
+					_mode = "scroll_oops"
+					_held_key.clear()
+					_timer.start(_line_time(m.name, "OOPS!"))
+					_refresh()
+					return
 				if in_combat:
 					var used := _scroll
 					scroll_pick[used] = _scroll_slot()

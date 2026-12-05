@@ -51,7 +51,7 @@ spots along it.
 | Caster levels (paladin 9+, ranger 8+) | built (Combat's), not checked in a fight |
 | HEAL (lay on hands) and CURE (cure disease) on VIEW | built, checked (750: HEAL at full HP, CURE ANYWAY; 751: HEAL on a hurt member) |
 | CURE's 7-day refill (the uses come back when the effect ends) | built, checked (754: the effect poked to 3 minutes left, five steps) |
-| The ranger's damage against flagged foes, the paladin's fight rules | Combat's; not checked |
+| The ranger's damage against flagged foes (effect 134), the paladin's fight rules (no TURN, Protection from Evil, half-attacks) | Combat's (Chat 111): seen in DOSBox, no sealed check |
 
 ## 4. The note for Jeremy: what to test, what's known broken
 
@@ -72,6 +72,6 @@ spots along it.
 - The ending: ours shows no "LOADING" line between screens; the fireworks' sparks are random, so they won't match
   the original spark for spark.
 - Hap's Wizard's Tower is seen, not checked. Dagger Falls isn't walked.
-- The paladin's and ranger's caster levels in a fight, the ranger's extra damage, the paladin's fight rules: built
-  by Combat, not checked against the original.
+- The paladin's and ranger's caster levels in a fight: built by Combat, not checked against the original. The
+  ranger's extra damage and the paladin's fight rules: seen in DOSBox, no sealed check.
 - Nobody has played the whole route in ours in one go.
