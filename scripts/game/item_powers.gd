@@ -239,6 +239,9 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 					val += 1
 	match k:
 		0:
+			# The strength effects as Curse's records hold them (a save's .FX). Open: ours' own Curse casts of Strength,
+			# Enlarge and Giant Strength still keep Pool's power byte (Strength.add), so a READY under one of them may
+			# read it differently from the original (Combat Chat 106; not seen yet).
 			for t in [Strength.STRENGTH, 146, Strength.ENLARGE]:
 				var a := _first_affect(m, t)
 				if a.is_empty():
