@@ -928,6 +928,7 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		clutter_rng.seed = seed_value
 	else:
 		clutter_rng.randomize()
+	var dungeon := curse_wild < 0 and wild.is_empty()
 	if curse_wild >= 0:
 		# Curse's overland field (main chat 192): built where the original builds the arena, before the places.
 		if CurseWild.build(_field, _game_path, curse_wild, func(n: int) -> int:
@@ -942,6 +943,10 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 	# Curse has no clutter roll (content game.json "clutter": false; Combat Chat 92: Talonius' Curse combatst.pas
 	# BuildDungeonArena and BuildWildernessArena, read only, call no SprinkleRareFeatures; DOSBox, Player 113's h5 at
 	# Dexam: 51 draws to TOMAS's first menu, the 15 colours, 18 initiative and 18 places; ours drew 724 for clutter).
+	if dungeon and GameData.game().get("curse_decorate", false):
+		# Curse's dungeon field draws its decoration as it is built (Battlefield.rebuild_decorated).
+		_field.rebuild_decorated(func(n: int) -> int:
+			return TpDice.random(n, "decorate") + 1 if TpDice.on else clutter_rng.randi_range(1, n), area_block)
 	if GameData.game().get("clutter", true):
 		_field.scatter(func(n: int) -> int:
 			return TpDice.random(n, "clutter") + 1 if TpDice.on else clutter_rng.randi_range(1, n), area_block == 10)

@@ -86,6 +86,75 @@ func scatter(roll: Callable, no_bones: bool = false) -> void:
 				cells[i] = CLUTTER[2] if roll.call(10) <= 6 else CLUTTER[3]
 
 
+## Curse's dungeon field draws its floor decoration as it builds (game.json curse_decorate; Talonius' Curse
+## combatst.pas BuildDungeonArena and DecorateCell, view3d.pas GetMapEvent, read only; Combat Chat 104): after each
+## map square is drawn, in the build's order, a square that is enclosed (a solid side, no door, and no two opposite
+## solid sides unless all four are) and whose map byte has 0x40 rolls d10 for each bare floor cell of its six
+## (columns 2-3 plus rows 2-4 across, rows 2-4 down): 1-5 makes it ground 34 (cost 2), and then each bare floor
+## cell beside it (north, east, south, west) rolls d10, 1-9 ground 35. A later square's floor draws over what lies
+## in it. Off the map the byte comes from the edge's far side (column 16 reads 0, -1 reads 15) unless the area's
+## block is 0 or 10.
+## The dungeon arena isn't cleared first (combatst.pas: the wilderness build fills it, the dungeon build takes the
+## memory as it comes), so a cell no square has drawn yet isn't floor: the cells past a square's own floor (its
+## columns 6 and 7) and the neighbours in the next row of squares roll nothing. Seen in DOSBox (Combat Chat 106,
+## Tilverton's bar fight from save B, tpseed 11111111): held at the first d10, the arena past the drawn squares held
+## 0, 255 and other leftover bytes; the original drew 15 d10s (9,8: 4; 10,8: 8; 9,9: 3), ours with a floor fill 30;
+## with this, all 47 draws to the first menu and the arena held after the build equal, cell for cell.
+func rebuild_decorated(roll: Callable, block: int) -> void:
+	cells.fill(0xFF)
+	for dy in range(-2, 3):
+		for dx in range(-6, 7):
+			_draw_square(dx, dy)
+			_decorate(dx, dy, roll, block)
+	wild_cost = {34: 2}
+
+
+const _NEXT := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+
+
+func _decorate(dx: int, dy: int, roll: Callable, block: int) -> void:
+	var x := _px + dx
+	var y := _py + dy
+	var n := side(x, y, GeoMap.Side.NORTH)
+	var e := side(x, y, GeoMap.Side.EAST)
+	var s := side(x, y, GeoMap.Side.SOUTH)
+	var w := side(x, y, GeoMap.Side.WEST)
+	var enclosed := (n == WALL or e == WALL or s == WALL or w == WALL) \
+			and (n != WALL or s != WALL or (e == WALL and w == WALL)) \
+			and (e != WALL or w != WALL or (n == WALL and s == WALL)) \
+			and n != DOOR and e != DOOR and s != DOOR and w != DOOR
+	if not enclosed or (_map_event(x, y, block) & 0x40) == 0:
+		return
+	var o := square_origin(dx, dy)
+	for i in [2, 3]:
+		for j in [2, 3, 4]:
+			var p := Vector2i(o.x + i + j, o.y + j)
+			if not in_bounds(p.x, p.y) or cells[p.y * WIDTH + p.x] != FLOOR:
+				continue
+			if int(roll.call(10)) > 5:
+				continue
+			cells[p.y * WIDTH + p.x] = 34
+			for d in _NEXT:
+				var q: Vector2i = p + d
+				if in_bounds(q.x, q.y) and cells[q.y * WIDTH + q.x] == FLOOR and int(roll.call(10)) <= 9:
+					cells[q.y * WIDTH + q.x] = 35
+
+
+func _map_event(x: int, y: int, block: int) -> int:
+	var on := x >= 0 and y >= 0 and x < GeoMap.SIZE and y < GeoMap.SIZE
+	if not on and (block == 0 or block == 10):
+		return 0
+	if x > 15:
+		x = 0
+	elif x < 0:
+		x = 15
+	if y > 15:
+		y = 0
+	elif y < 0:
+		y = 15
+	return _map.flag(x, y)
+
+
 # --- The wilderness field (Combat Chat 30) -----------------------------------------------
 #
 # GAME.OVR 0xD8A2 builds the dungeon field (0xCDE1) when the view DS:0x49FA is 1 and the
