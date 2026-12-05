@@ -70,6 +70,7 @@
 			{"at": "0x86", "type": 69, "names": [168, 167, 66], "value": 200, "effect": 31},
 			{"at": "0x87", "type": 70, "names": [185, 167, 64], "weight": 10, "weight_per": true, "value": 400, "effect": 62}],
 		"layout": {"name": "0x4", "strength": "0x14", "strength_exceptional": "0x15", "abilities": "0x16", "alignment": "0x1C", "age": "0x1E", "hp": "0x20", "hp_max": "0x21", "gold": "0x28", "gender": "0x2C", "race": "0x2D", "experience": "0x2E", "class_code": "0x35", "class_flags": "0xB7", "script_flag": "0x26"}},
+	"coin_menu": ["SELECT", "EXIT"], "_coin_menu": "The treasure's coin list: SELECT EXIT, the lit coin inverse (main chat 198, check 737; Talonius' Curse money.pas TakeMoneyMenu, read only; DOSBox: the temple's bedroom).",
 	"shop_place_line": true,
 	"_shop_place_line": "Main chat 185: the shop's and temple's screen prints the place line on row 15 (Talonius' Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, then PrintPositionAndTime; read only; DOSBox, Tilverton's Temple of Gond: W 00:41 SEARCH). Pool prints none.",
 	"anim_request": "0x4AFF", "_anim_request": "the picture-tint request's cell (EclVM.anim_request_cell; main chat 195): the game's 0x4CFF, Talonius' Curse c_gbvm.pas ANIM_REQUEST",
