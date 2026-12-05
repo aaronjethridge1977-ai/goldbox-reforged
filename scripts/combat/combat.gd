@@ -442,6 +442,11 @@ func next_turn() -> int:
 			_lab_fx_watch("turn")
 		if c.down:
 			continue
+		if curse_view():
+			# Curse's turn start clears the attacks counted on it before its held test (combat.pas CreatureAction:
+			# flankCount, flankSpread, then condition 7), so a held figure's count starts afresh too.
+			c.received = 0
+			c.turned = 0
 		if field_log():
 			_write_field(active)
 		if lab_print_effects:
@@ -460,6 +465,8 @@ func next_turn() -> int:
 			c.guarding = false
 			c.pending = {}
 			continue
+		if curse_view():
+			view_turn_start(c)
 		if magic and (c.who as PartyMember).has_affect(CombatSpells.EFFECT_COUGH):
 			magic.cough(active)      # its turn start's handlers (category 15, GAME.OVR 0x9AA3)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
@@ -900,10 +907,12 @@ func shoot(i: int, j: int) -> void:
 	a.struck = true                # (the attack routine 0x13C01, as attack())
 	_blow_made()
 	_note_attack(a, t)
-	if t.received < 3:
-		t.dir = face_dir(t, a)
+	_target_turns(a, t, false)
 	var behind: bool = t.received > 1 and face_dir(a, t) == t.dir and t.turned > 4
 	a.dir = face_dir(a, t)       # as attack(): 0x1407F turns the attacker by 0x14E38 from the two figures' own cells
+	if curse_view():
+		view_face(a)
+		view_flight(a.cell, t.cell)     # AnimateMissile (cbtacts.pas), before the rolls
 	a.moves = 0
 	var reach: int = range_of(a, t)
 	var third: int = (am.missile_range) / 3
@@ -1579,6 +1588,8 @@ func step(dir: int) -> String:
 		return "blocked"
 	var c: Dictionary = combatants[active]
 	var to: Vector2i = c.cell + DIRS[dir]
+	if curse_view() and not c.get("quick", false):
+		view_face(c)                   # MoveMenu turns it to the key first (SetCreatureFacing)
 	var fit := fits(active, to)
 	var other: int = fit[1]
 	if other < 0 and field != null:
@@ -1613,6 +1624,11 @@ func step(dir: int) -> String:
 		# half-moves left, pressed Home (a diagonal, 3) and the original's menu came back without MOVE.
 		c.moves = 0
 		return "no moves"
+	var from: Vector2i = c.cell
+	if curse_view() and c.get("quick", false):
+		# AiMoveStep: the map shows for the party's side or a figure in view, then it turns to the step (scrolls).
+		map_visible = c.team == 0 or in_view(c)
+		view_face(c)
 	free_attacks(active, to)
 	if c.down:
 		c.moves = 0
@@ -1620,6 +1636,14 @@ func step(dir: int) -> String:
 		return "fell"
 	c.moves -= cost
 	c.cell = to
+	if curse_view():
+		# CombatMoveCreature: a computer's step out of view first brings its old square within 2; then the new
+		# square within 3 (the computer's) or 1 (a member's own MOVE), while the map shows.
+		var q: Vector2i = to - view
+		if c.get("quick", false) and map_visible and (q.x < 0 or q.x > 6 or q.y < 0 or q.y > 6):
+			view_scroll(from, 2)
+		if map_visible:
+			view_scroll(to, 3 if c.get("quick", false) else 1)
 	if TpDice.on:
 		TpDice.log.append("pos %d:%d,%d" % [active, to.x, to.y])
 	c.dir = dir
@@ -1685,6 +1709,8 @@ func guard_attacks(i: int) -> void:
 		if not fresh:
 			e.second = int(e.get("ctr2", 0))
 		e.guard_attacks = 0
+		if curse_view():
+			view_scroll(c.cell, 2)     # GuardersAttack (cbtacts.pas)
 		attack(j, i)
 		if fresh and e.attacks > 0:
 			e.moves = moves
@@ -1771,6 +1797,126 @@ func _note_attack(a: Dictionary, t: Dictionary) -> void:
 	t.turned = (t.turned + diff) % 8
 
 
+## Curse's combat view (game.json curse_facing; Talonius' Curse cbtmap.pas BuildViewBuffer, ScrollView,
+## CombatIconVisible, SetCreatureFacing, DisplayMapViewCentered and charhlp.pas CombatAnimateMovingIcon,
+## PrintNameStringAnim, read only; Combat Chat 104): the 7x7 squares the screen shows, kept here because Curse's
+## blow turns its target by it (view_turn). `view` is its top-left square; `map_visible` the original's flag
+## (a turn start sets it for the party's side or a figure in view; a blow, a cast and a free attack set it).
+var view := Vector2i.ZERO
+var view_on := false
+var map_visible := false
+
+
+func curse_view() -> bool:
+	return GameData.game().get("curse_facing", false)
+
+
+## CombatIconVisible: any of the figure's squares in the view (`whole`: all of them). A fallen figure has none.
+func in_view(c: Dictionary, whole := false, fallen_too := false) -> bool:
+	if c.down and not fallen_too:
+		return false
+	var any := false
+	for p in cells(c):
+		var q: Vector2i = p - view
+		var ok := q.x >= 0 and q.x <= 6 and q.y >= 0 and q.y <= 6
+		if whole and not ok:
+			return false
+		any = any or ok
+	return any
+
+
+## BuildViewBuffer: moves the view's centre the least to bring `cell` within `delta` of it (255: onto it), the
+## centre kept within 3..46 and 3..21.
+func view_scroll(cell: Vector2i, delta: int) -> void:
+	if not view_on:
+		return
+	var cx := view.x + 3
+	var cy := view.y + 3
+	var d := 0 if delta == 255 else delta
+	if delta != 255 and absi(cell.x - cx) <= d and absi(cell.y - cy) <= d:
+		return
+	if cell.x < cx - d:
+		while cell.x < cx and cx > 3:
+			cx -= 1
+	elif cell.x > cx + d:
+		while cell.x > cx and cx < 46:
+			cx += 1
+	if cell.y < cy - d:
+		while cell.y < cy and cy > 3:
+			cy -= 1
+	elif cell.y > cy + d:
+		while cell.y > cy and cy < 21:
+			cy += 1
+	view = Vector2i(cx - 3, cy - 3)
+
+
+## SetCreatureFacing's scroll: a figure not wholly in view is brought in (3) while the map shows.
+func view_face(c: Dictionary, fallen_too := false) -> void:
+	if view_on and map_visible and not in_view(c, true, fallen_too):
+		view_scroll(c.cell, 3)
+
+
+## PrintNameStringAnim and CreatureDowned: a figure not wholly in view is brought in (3), map shown or not.
+func view_line(c: Dictionary) -> void:
+	if view_on and not in_view(c, true, true):
+		view_scroll(c.cell, 3)
+
+
+## CombatAnimateMovingIcon: a spell's or missile's flight. Both ends in view: the view stays; within 6 squares of
+## each other: centred between them; farther: it follows the flight and ends centred on its end. Flights of
+## fewer than four third-squares (to a square next door) aren't drawn.
+func view_flight(a: Vector2i, b: Vector2i) -> void:
+	if not view_on or maxi(absi(b.x - a.x), absi(b.y - a.y)) < 2:
+		return
+	var qa := a - view
+	var qb := b - view
+	if qa.x >= 0 and qa.x <= 6 and qa.y >= 0 and qa.y <= 6 and qb.x >= 0 and qb.x <= 6 and qb.y >= 0 and qb.y <= 6:
+		return
+	var dx := b.x - a.x
+	var dy := b.y - a.y
+	if absi(dx) <= 6 and absi(dy) <= 6:
+		view_scroll(Vector2i(a.x + int(dx / 2.0), a.y + int(dy / 2.0)), 255)
+	else:
+		view_scroll(b, 255)
+
+
+## Curse's turn start (combat.pas CreatureAction): the map shows for the party's side or a figure in view, and the
+## view comes within 2 of the figure. The fight's first view: the party's first figure's square - 3.
+func view_turn_start(c: Dictionary) -> void:
+	_view_init()
+	map_visible = c.team == 0 or in_view(c)
+	if map_visible:
+		view_scroll(c.cell, 2)
+
+
+func _view_init() -> void:
+	if view_on:
+		return
+	for f in combatants:
+		if f.team == 0:
+			view = (f.cell as Vector2i) - Vector2i(3, 3)     # CombatStart (combatst.pas): the party's head - 3
+			break
+	view_on = true
+
+
+## Curse's blow (cbtacts.pas MakeAttack): its first attack since its own turn or last step, not a free one, turns
+## the target to face the attacker when any of its squares is in view, else to face away; later attacks and free
+## ones leave it. Then the attacker turns (both scroll as SetCreatureFacing does). Pool's rule: the first two attacks
+## turn it to the attacker.
+func _target_turns(a: Dictionary, t: Dictionary, free: bool) -> void:
+	if not curse_view():
+		if not free and t.received < 3:
+			t.dir = face_dir(t, a)
+		return
+	_view_init()
+	map_visible = true
+	var seen := in_view(t)
+	if not free and t.received < 2:
+		t.dir = face_dir(t, a) if seen else (face_dir(t, a) + 4) % 8
+	if seen:
+		view_face(t)
+
+
 ## Combatant i attacks combatant j with all its attacks left this round, stopping when j
 ## falls. `free` marks a free attack (from behind, and the target doesn't turn).
 func attack(i: int, j: int, free: bool = false) -> void:
@@ -1794,16 +1940,19 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		# never struck from behind (Combat Chat 11, 4:2 seed 2468ace1 draw 2506: GRISHNAK, DORN's
 		# third attacker of the round, hits his rear AC 56; a probe in the to-hit showed it).
 		_note_attack(a, t)
-		if t.received < 3:
-			t.dir = face_dir(t, a)
+		_target_turns(a, t, false)
 		if t.received > 1 and face_dir(a, t) == t.dir and t.turned > 4:
 			behind = true
+	elif curse_view():
+		_target_turns(a, t, true)
 	# The attacker turns to its target as 0x1407F turns it (its second 0x14E38 call: attacker, target), from the two
 	# figures' own cells (a large figure's anchor), not their closest cells (Combat Chat 54, Player 23's p23a4: BRAM's
 	# blow at the troll on 29,12 left him facing north-east in the original, east in ours; eight attacks later his
 	# turned sum was 4 there, 5 here, and the leader's arrow at draw 16203 struck him from behind only in ours; the
 	# original's record held at each of the eight: facing, count and turned sum as these rules give them).
 	a.dir = face_dir(a, t)
+	if curse_view():
+		view_face(a)
 	var moves_was: int = a.moves
 	a.moves = 0
 	var stab := not free and _can_backstab(a, t)
@@ -2498,6 +2647,8 @@ func turn_undead(i: int) -> void:
 		if d20 < absi(v):
 			break
 		any = true
+		if curse_view() and map_visible:
+			view_scroll(e.cell, 3)       # CombatTurnUndead centres on each one it affects (cbtacts.pas)
 		if v > 0:
 			e.turned_undead = true
 			e.fleeing = true
@@ -2741,6 +2892,8 @@ func _gets_away(i: int, say_blocked: bool = true) -> bool:
 		# round's end or a figure falling (CombatSpells._enemy_left; Combat Chat 7, 2:9's last ettin).
 		c.away_round = round_no
 		c.away_fallen = fallen_count()
+		if curse_view() and map_visible:
+			view_scroll(c.cell, 3)       # PutOutOfPlayWithStatus (fxengine.pas)
 		c.down = true
 		c.fled = true
 		m.status = PartyMember.STATUS_RUNNING
@@ -2998,6 +3151,8 @@ func ai_act() -> bool:
 			# (CombatSpells._enemy_left).
 			c.surrender_round = round_no
 			c.surrender_fallen = fallen_count()
+			if curse_view() and map_visible:
+				view_scroll(c.cell, 3)       # PutOutOfPlayWithStatus (fxengine.pas)
 			message.emit("%s SURRENDERS" % sm.name)
 			return false
 		# After its morale check (a goblin that surrendered drew nothing more) the original's
@@ -3167,6 +3322,8 @@ func ai_act() -> bool:
 		if c.attacks <= 0:
 			return false
 		c.target = t
+		if curse_view():
+			view_scroll(c.cell + DIRS[face_dir(c, combatants[t])], 2)     # AiMoveAttack, in range (combatai.pas)
 		if sweep(active, t):
 			# The sweep ends the action loop (0xB6FC) as "not done", so the turn loop (0xAD72)
 			# finds a target once more (kept if the last one swept still stands, else a pick:
@@ -3392,6 +3549,8 @@ func _revive(i: int, hp: int) -> bool:
 	m.status = PartyMember.STATUS_OKAY
 	m.hp = hp
 	c.down = false
+	if curse_view() and map_visible:
+		view_scroll(c.cell, 3)       # ReviveDeadCreature (fxengine.pas)
 	c.bleeding = 0
 	message.emit("%s %s" % [m.name, "STANDS UP AND GRINS" if c.team == 1 else "GETS BACK UP"])
 	return true
@@ -3409,6 +3568,8 @@ const DOWN_STRIPS := [0x07, 0x0B, 0x1E, 0x1F, 0x20, 0x33, 0x34, 0x35, 0x36, 0x3A
 func _went_down(j: int) -> void:
 	var t: Dictionary = combatants[j]
 	var tm: PartyMember = t.who
+	if curse_view():
+		view_line(t)      # CreatureDowned (cbtmap.pas): the fallen figure brought into view
 	for a in tm.affects:
 		if int(a.effect) == CombatSpells.EFFECT_CHARM:
 			# The removal (0x2AF10) runs the charm's handler (0xF05B) with its flag: the side back from bit 6, and a

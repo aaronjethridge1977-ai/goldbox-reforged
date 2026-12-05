@@ -398,6 +398,8 @@ var clouds: Array = []            # {cells: Array[Vector2i], under: Array[int], 
 
 
 func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
+	if c.curse_view():
+		c.view_scroll(cell, 255)     # SpellStinkingCloud / SpellCloudkill centre on the aim (magic.pas)
 	var cl := {"cells": [] as Array[Vector2i], "under": [], "rounds": maxi(lvl, 1)}
 	var who: Array[int] = []
 	for d in CLOUD_STEPS:
@@ -510,6 +512,8 @@ var killclouds: Array = []        # {cells: Array[Vector2i], under: Array[int], 
 
 
 func _lay_killcloud(i: int, cell: Vector2i, lvl: int) -> void:
+	if c.curse_view():
+		c.view_scroll(cell, 255)     # SpellStinkingCloud / SpellCloudkill centre on the aim (magic.pas)
 	var cl := {"cells": [] as Array[Vector2i], "under": [], "rounds": maxi(lvl, 1)}
 	var who: Array[int] = []
 	for d in KILLCLOUD_STEPS:
@@ -1171,6 +1175,16 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 	# 0x3E0:0x57 -> 0x31232), in a fight for every spell: a spell with no aim (area code 0) leaves the aim on the
 	# caster's own square (0x148E2), whose first wedge is 0, so the caster turns north.
 	me.dir = Combat.wedge_dir(me.cell, cell if cone.size() == 2 else aim_point(i, id, cell, targets))
+	if c.curse_view():
+		# Curse's cast (magic.pas): the map shows, the caster turns (scrolls), the spell flies to the aim, the caster
+		# is drawn again; Fireball then centres on its aim (SpellFireball), the clouds in their own (Combat Chat 104).
+		c.map_visible = true
+		c.view_face(me)
+		c.view_flight(me.cell, cell if cone.size() == 2 else aim_point(i, id, cell, targets))
+		if c.in_view(me):
+			c.view_face(me)
+		if id == FIREBALL:
+			c.view_scroll(cell, 0)
 	spell_cast.emit(i, id, cell, targets)
 	_cast_cell = cell
 	_resolve(i, id, targets)
@@ -1755,6 +1769,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 		# had no FROM MAGIC and the spell's sparkles).
 		c._routine_line(j, SpecialAffects.damage_words(t.name, dmg, kind))
 	else:
+		if c.curse_view():
+			c.view_line(c.combatants[j])     # the damage line (fxengine.pas: PrintNameStringAnim)
 		var words := kind if kind != SpecialAffects.MAGIC or id == 15 or id == 65 else 0
 		c.message.emit(SpecialAffects.damage_words(t.name, dmg, words))
 	c.hurt(j, dmg, kind)

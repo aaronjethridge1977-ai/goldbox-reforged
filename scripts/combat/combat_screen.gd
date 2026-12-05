@@ -1898,6 +1898,8 @@ func _show_aim() -> void:
 	_selected = _aim_list[_aim_index]
 	_aim_cell = _combatants[_selected].cell
 	_spell_cell = _aim_cell
+	if _combat.curse_view() and _combat.map_visible:
+		_combat.view_scroll(_aim_cell, 3)     # Curse's aim menu centres on its figure (cbtacts.pas, Combat Chat 104)
 	if OS.has_environment("AIMDBG"):     # lab: each aim step's figure, cell, range and TARGET (Combat Chat 64)
 		print("AIMSTEP %d %s %s range %d target %s tl %d near %d" % [_aim_index, _combatants[_selected].who.name,
 			_aim_cell, _combat.range_of(_combatants[_combat.active], _combatants[_selected]), _can_target(),
