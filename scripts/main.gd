@@ -1422,8 +1422,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				# A script's horizontal menu (YES / NO) leaves the box as it is: the script's next ops
 				# decide (chat 51, DOSBox: NO at Kuto's Well, 8:29 0xAF71, then EXIT, keeps the question;
 				# the rowboat's NO clears it with its own PRINT_CLEAR " ", 7:26 0xAD47). Only the menu's
-				# options line goes. The other menus clear the box, as before.
-				if _vm._menu_kind == "" and not _vm.menu_vertical:
+				# options line goes. The other menus clear the box, as before. Main chat 197 (DOSBox, Curse's ruins at 9,6:
+				# PARLAY from the rakshasa's COMBAT WAIT FLEE PARLAY keeps "A RAKSHASA RESIDES HERE IN SPLENDOR" over HAUGHTY
+				# SLY NICE MEEK ABUSIVE; check 729): the encounter menu and PARLAY leave it too (Talonius' Pool v1.3 and Curse
+				# eclvm.pas EclEncounter, EclParlay, read only: neither clears the window).
+				if _vm._menu_kind in ["", "encounter", "parlay"] and not _vm.menu_vertical:
 					_message.text = _vm.text
 				else:
 					_message.text = ""
