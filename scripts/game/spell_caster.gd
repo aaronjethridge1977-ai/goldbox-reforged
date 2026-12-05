@@ -452,6 +452,12 @@ static func remove_effect(m: PartyMember, type: int) -> void:
 
 ## What happens when effect `a` ends (it is already out of m.affects). Lines go to `out`.
 static func ended(m: PartyMember, a: Dictionary, out: PackedStringArray) -> void:
+	# Curse's recently-cured effect (game.json "paladin" "recently_cured"; Talonius' Curse effhndlr.pas EffRecentCure,
+	# read only; main chat 200): its end refills a paladin's Cure Disease uses to (paladin levels - 1) div 5 + 1.
+	var pal = GameData.game().get("paladin", {})
+	if pal is Dictionary and not pal.is_empty() and int(a.effect) == int(pal.get("recently_cured", 141)):
+		CharacterSheet.set_cure_uses(m, maxi(CharacterSheet.paladin_levels(m) - 1, 0) / 5 + 1)
+		return
 	match int(a.effect):
 		Strength.ENLARGE, Strength.STRENGTH:
 			Strength.ended(m, a)

@@ -240,6 +240,9 @@ func _build() -> void:
 			_after_uses()
 		elif _mode == "scroll_said":
 			_next_said()
+		elif _mode == "pal_said":
+			_mode = "view"
+			_pick = 0
 		_refresh()
 		# Keys typed during a timed text (ID's answer, an item's USES AN ITEM, a spell's result) wait for the menu
 		# after it, which reads them as the get-key does (KeyBurst: one kind, the last key).
@@ -613,6 +616,117 @@ func _spell_ids() -> Array[int]:
 	return out
 
 
+# --- Curse's paladin on VIEW (main chat 200) ------------------------------------------------------------------------
+# Talonius' Curse viewchar.pas ViewCharMenu, CanHeal, CanCure, PaladinLayOnHands, PaladinCureDisease and fxengine.pas
+# RestoreHitPoints (read only); game.json "paladin". HEAL (lay on hands) and CURE (cure disease) show for a paladin, or a
+# dual-class human whose earlier paladin levels count again, outside a fight and OKAY: HEAL while the day's effect
+# (recently_healed) is off, CURE while uses are left (the game record's cure_disease_at). HEAL WHOM? / CURE WHOM? on the
+# walking screen; HEAL gives 2 HP a paladin level (earlier ones while they count) to an OKAY, ANIMATED, unconscious or
+# dying member, even at full HP ("FEELS BETTER"; else "IS UNAFFECTED"), then 1,440 minutes of recently_healed on the
+# paladin; CURE takes the six disease effects (START.EXE's list at cure_effects_at), asking CURE ANYWAY: for a member
+# with none, spends a use and starts recently_cured (10,080 minutes) unless it runs; its end refills the uses
+# (SpellCaster.ended). The bottom line shows for game speed x 100 ms (PrintBottomLine's PauseOnly).
+
+var _pal_line := ""
+
+
+static func _pal_cfg() -> Dictionary:
+	var c = GameData.game().get("paladin", {})
+	return c if c is Dictionary else {}
+
+
+static func paladin_levels(m: PartyMember) -> int:
+	return m.level_in(3) + CurseTraining.old_level(m, 3) * CurseTraining.earlier(m)
+
+
+static func cure_uses(m: PartyMember) -> int:
+	var g = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var at := String(_pal_cfg().get("uses_at", "0x191")).hex_to_int()
+	return int(g[at]) if g is PackedByteArray and at < g.size() else 0
+
+
+static func set_cure_uses(m: PartyMember, n: int) -> void:
+	var g = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var at := String(_pal_cfg().get("uses_at", "0x191")).hex_to_int()
+	if g is PackedByteArray and at < g.size():
+		g[at] = clampi(n, 0, 255)
+		m.set_meta(PartyMember.GAME_RECORD_META, g)
+
+
+func _paladin_can(m: PartyMember, what: String) -> bool:
+	var cfg := _pal_cfg()
+	if cfg.is_empty() or m == null or in_combat or not _editable():
+		return false
+	if not (m.class_id == int(cfg.get("class", 3)) or (CurseTraining.old_level(m, 3) > 0 and CurseTraining.earlier(m) == 1)):
+		return false
+	if m.status != PartyMember.STATUS_OKAY:
+		return false
+	if what == "heal":
+		return not m.has_affect(int(cfg.get("recently_healed", 140)))
+	return cure_uses(m) > 0
+
+
+static var _disease_ids: Array = []
+
+
+func _paladin_diseases() -> Array:
+	if _disease_ids.is_empty():
+		var rules := CreationRules.new()
+		if rules.load_ds(GameData.find_game_path()):
+			var at := String(_pal_cfg().get("cure_effects_at", "0")).hex_to_int()
+			for i in int(_pal_cfg().get("cure_effects", 6)):
+				_disease_ids.append(rules.ds_byte(at + i))
+	return _disease_ids
+
+
+func _paladin_diseased(t: PartyMember) -> bool:
+	for id in _paladin_diseases():
+		if t.has_affect(int(id)):
+			return true
+	return false
+
+
+func _paladin_say(line: String) -> void:
+	_pal_line = line.left(40)
+	_mode = "pal_said"
+	_timer.start(maxf(CampScreen.speed * 0.1, 0.01))
+
+
+func _paladin_heal(m: PartyMember, t: PartyMember) -> void:
+	var ok := t.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED, PartyMember.STATUS_UNCONSCIOUS,
+		PartyMember.STATUS_DYING]
+	if ok:
+		t.hp = mini(t.hp + paladin_levels(m) * 2, t.hp_max)
+		if t.raw.size() > 0x10D and t.raw[0x10D] == 0:
+			if t.status == PartyMember.STATUS_DYING:
+				t.status = PartyMember.STATUS_UNCONSCIOUS
+			if t.status == PartyMember.STATUS_UNCONSCIOUS and t.hp > 0:
+				# Effect 78's handler (the delayed revival) outside a fight: up again.
+				t.status = PartyMember.STATUS_OKAY
+				t.raw[0x10D] = 1
+	SpellCaster.add_affect(m, int(_pal_cfg().get("recently_healed", 140)), 0, 1440, 0)
+	_paladin_say("%s %s" % [t.name, String(_pal_cfg().get("better" if ok else "unaffected",
+		"FEELS BETTER" if ok else "IS UNAFFECTED"))])
+
+
+func _paladin_cure(m: PartyMember, t: PartyMember) -> void:
+	var ids := _paladin_diseases()
+	var keep: Array = []
+	for a in t.affects:
+		if not int(a.effect) in ids:
+			keep.append(a)
+	t.affects = keep
+	set_cure_uses(m, maxi(cure_uses(m) - 1, 0))
+	var cured := int(_pal_cfg().get("recently_cured", 141))
+	if not m.has_affect(cured):
+		# Added with its end handler on (AddEffect's last argument: the record's byte 4, 1; DOSBox, check 750).
+		SpellCaster.add_affect(m, cured, 0, 10080, 0)
+		for a in m.affects:
+			if int(a.effect) == cured:
+				a["end"] = 1
+	_paladin_say("%s %s" % [t.name, String(_pal_cfg().get("cured", "IS CURED"))])
+
+
 ## The walking screen with a prompt (TRADE WITH WHOM?, TRADE TO?) and SELECT EXIT.
 func _draw_whom(prompt: String, camp: bool = false) -> void:
 	if camp and OverlayLook.camp_view != null:
@@ -661,6 +775,11 @@ func _view_menu() -> Array:
 		items.append("TRADE")
 	if money:
 		items.append("DROP")
+	# Curse's paladin: HEAL and CURE before EXIT (viewchar.pas ViewCharMenu; main chat 200).
+	if _paladin_can(m, "heal"):
+		items.append("HEAL")
+	if _paladin_can(m, "cure"):
+		items.append("CURE")
 	if _orders_on(m):
 		items.append("ORDER")
 	items.append("EXIT")
@@ -709,8 +828,10 @@ func _current_menu() -> Array:
 			return _cast_menu()
 		"order":
 			return SmartQuick.ORDER_NAMES + ["EXIT"]
-		"whom", "coin_whom":
+		"whom", "coin_whom", "pal_whom":
 			return ["SELECT", "EXIT"]
+		"pal_cure_q":
+			return ["YES", "NO"]
 		"confirm", "id_reply":
 			return ["YES", "NO"]
 		"scroll":
@@ -797,6 +918,25 @@ func _refresh() -> void:
 			_draw_whom("TRADE WITH WHOM?", camp_look)
 		"coin_whom":
 			_draw_whom("TRADE TO?", camp_look)
+		"pal_whom":
+			_draw_whom("HEAL WHOM? " if _pending == "pal_heal" else "CURE WHOM? ", camp_look)   # SelectChar's prompts end in a space: SELECT at column 12 (DOSBox, check 750)
+		"pal_said":
+			_draw_whom("", camp_look)
+			_rows[24] = " ".repeat(40)
+			_scr.img.fill_rect(Rect2i(0, 24 * 8, GameScreen.W, 8), GameScreen.EGA[0])
+			_t(0, 24, _pal_line, GameScreen.GREEN)
+		"pal_cure_q":
+			# PrintCreatureMessage outside a fight: the box cleared, the name on row 18, the words from row 19.
+			_draw_whom("", camp_look)
+			_scr.img.fill_rect(Rect2i(8, 17 * 8, 38 * 8, 6 * 8), GameScreen.EGA[0])
+			_scr.img.fill_rect(Rect2i(0, 24 * 8, GameScreen.W, 8), GameScreen.EGA[0])
+			var tgt: PartyMember = _people[_target]
+			_t(1, 18, tgt.name, GameScreen.name_color(tgt))
+			_t(1, 19, String(_pal_cfg().get("not_diseased", "IS NOT DISEASED")), GameScreen.GREEN)
+			var q := String(_pal_cfg().get("cure_anyway", "CURE ANYWAY:"))
+			_rows[24] = " ".repeat(40)
+			_t(0, 24, q, MAGENTA)
+			_menu(["YES", "NO"], q.length() + 1)
 		"coin":
 			_draw_page(m, _coin_cursor)
 			_t(0, 24, "SELECT TYPE OF COIN", MAGENTA)
@@ -1342,7 +1482,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return     # Ctrl / Alt and a letter: no menu letter (KeyBurst.menu_key; main chat 129, DOSBox)
 		event = dk
 	get_viewport().set_input_as_handled()
-	if _mode in ["id_reply", "item_uses", "scroll_said"]:
+	if _mode in ["id_reply", "item_uses", "scroll_said", "pal_said"]:
 		# ID's answer waits with no key read (GAME.OVR 0x23138): a key typed meanwhile stays buffered and the item
 		# menu after it takes the last one (main chat 126, DOSBox at speed 4: check 152's start, ID, then Y and E typed
 		# during IT LOOKS LIKE SOME SORT OF BROAD SWORD: the item menu took EXIT; ours ended the answer on the key).
@@ -1357,7 +1497,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _timer != null:
 			_timer.stop()
 	# The lists' digits as the keypad's keys (the list routine's menu, 0x2D8A0; KeyBurst.ext_digit; main chat 157).
-	if event is InputEventKey and _mode in ["items", "coin", "cast", "whom", "coin_whom", "scroll_whom", "use_whom"]:
+	if event is InputEventKey and _mode in ["items", "coin", "cast", "whom", "coin_whom", "scroll_whom", "use_whom", "pal_whom"]:
 		event = KeyBurst.ext_digit(event as InputEventKey)
 	var key := (event as InputEventKey).keycode if event is InputEventKey else KEY_NONE
 	# P33/P45 (an exception, Jeremy 2026-11-14): Up/Down move through every list here as
@@ -1389,7 +1529,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# caller takes no word for it; Enter is SELECT (main chat 158, DOSBox at 3:0's camp; check 595). Ours took Space as
 	# Enter (Godot's ui_accept). A scroll's and an item's CAST SPELL ON WHOM? are the same member pick (START.EXE
 	# 0xBA:0x2C48), so the same by the code.
-	if _mode in ["whom", "coin_whom", "scroll_whom", "use_whom"] and key == KEY_SPACE:
+	if _mode in ["whom", "coin_whom", "scroll_whom", "use_whom", "pal_whom"] and key == KEY_SPACE:
 		return
 	if (key == KEY_COMMA or key == KEY_PERIOD) and not items.is_empty() and _mode != "amount":
 		EclVM.menu_step(items.size(), -1 if key == KEY_COMMA else 1)     # 0x2CE93 / 0x2CEB7 (main chat 122)
@@ -1434,6 +1574,36 @@ func _unhandled_input(event: InputEvent) -> void:
 				"ORDER":
 					_mode = "order"
 					_pick = clampi(m.quick_order, 0, 4)
+				"HEAL", "CURE":
+					# SelectChar from the party's first member, SELECT lit.
+					_pending = "pal_heal" if choice == "HEAL" else "pal_cure"
+					_mode = "pal_whom"
+					_target = 0
+					_pick = 0
+			_refresh()
+		"pal_whom":
+			if key == KEY_HOME:
+				_target = (_target - 1 + _people.size()) % _people.size() if _target >= 0 else _people.size() - 1
+			elif key == KEY_END:
+				_target = (_target + 1) % _people.size() if _target >= 0 else 0
+			elif cancel or choice == "EXIT" or (choice == "SELECT" and _target < 0):
+				_mode = "view"
+				_pick = 0
+			elif choice == "SELECT":
+				if _pending == "pal_heal":
+					_paladin_heal(m, _people[_target])
+				elif _paladin_diseased(_people[_target]):
+					_paladin_cure(m, _people[_target])
+				else:
+					_mode = "pal_cure_q"
+					_pick = 1
+			_refresh()
+		"pal_cure_q":
+			if choice == "YES":
+				_paladin_cure(m, _people[_target])
+			elif choice == "NO":
+				_mode = "view"
+				_pick = 0
 			_refresh()
 		"order":
 			if choice == "EXIT" or cancel:

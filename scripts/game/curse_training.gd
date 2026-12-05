@@ -82,11 +82,17 @@ static func _thr(t: ClassTables, c: int, level: int) -> int:
 	return t.needed(c, level) if level <= 12 else -1
 
 
+## The session right after the win (Talonius' Curse eclvm.pas EclProgram 8 sets victoryStart, gameinit.pas clears it at
+## every load and new game; read only): TRAIN asks no fee and takes none. Set by main's Curse ending, cleared by main at
+## a load or a new game.
+static var victory_start := false
+
+
 ## As PartyMember.training_plan: {"error": text} or {"classes": [...]}; the experience lowered at once.
 static func plan(m: PartyMember, t: ClassTables, hall_mask: int) -> Dictionary:
 	if m.status != PartyMember.STATUS_OKAY:
 		return {"error": "WE ONLY TRAIN CONSCIOUS PEOPLE"}
-	if (m.wealth_copper() + 100) / PartyMember.COIN_VALUE[3] < 1000:
+	if (m.wealth_copper() + 100) / PartyMember.COIN_VALUE[3] < 1000 and not victory_start:
 		return {"error": "TRAINING COSTS 1000 GP."}
 	var bits := ClassTables.CLASS_MASKS
 	var mask_a := 0
@@ -160,7 +166,7 @@ static func attack_level(m: PartyMember) -> int:
 static func train(m: PartyMember, t: ClassTables, spells: SpellTable, classes: Array[int], rng: RandomNumberGenerator,
 		game_path: String, types: ItemTypes = null, fee := true) -> bool:
 	m.freeze_cache()
-	if fee:
+	if fee and not victory_start:
 		m.pay_training(1000)
 	var old_mu := m.level_in(5)
 	var count := 0
