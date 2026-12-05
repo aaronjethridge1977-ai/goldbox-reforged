@@ -157,12 +157,17 @@ static func coin_menu() -> Array:
 
 ## Back from the coin list: TAKE: MONEY ITEMS EXIT again while the pile holds both, else the main menu with TAKE lit
 ## (the original's take loop ends once either kind runs out; LootTakeMenu, main chat 198, check 737).
-func _after_take_part() -> void:
+## Curse's coin list ends on a word of SELECT EXIT, and the next menu lights the same place (the shared highlight,
+## menuChoice: Talonius' Curse menucore.pas MenuHorizontal, read only; main chat 199, check 741, DOSBox: SELECT until the
+## coins ran out lights VIEW; check 737's EXIT lit TAKE). `chosen`: that word's index.
+func _after_take_part(chosen := -1) -> void:
 	if _spoils.has_money() and not _spoils.items.is_empty():
 		_mode = "take"
+		if coin_menu().size() > 1 and chosen >= 0:
+			_pick = chosen
 	else:
 		_mode = "menu"
-		_pick = maxi(_menu().find("TAKE"), 0)
+		_pick = chosen if coin_menu().size() > 1 and chosen >= 0 else maxi(_menu().find("TAKE"), 0)
 
 
 ## TAKE goes straight to the items (no MONEY ITEMS EXIT step) when the pile has items and no money.
@@ -542,7 +547,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# row when the list got shorter.
 			_cursor = mini(_cursor, maxi(_coin_kinds().size() - 1, 0))
 			if _coin_kinds().is_empty():
-				_after_take_part()
+				_after_take_part(0)
 		elif key == KEY_ESCAPE:
 			_mode = "coins"
 		_refresh()
@@ -675,7 +680,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_typed = ""
 					_mode = "amount"
 			else:
-				_after_take_part()
+				_after_take_part(maxi(coin_menu().find(choice), 0))
 			_refresh()
 		"items":
 			match choice:
