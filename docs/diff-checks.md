@@ -172,6 +172,20 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 195: 720-722 (Curse: APPRAISE at Hillsfar's temple and STORE)
+
+From the Player's p101d2_hillsfar_ready (Hillsfar's edge), the original's side from a fresh load with the dice
+11111111 (`data/c195/ckorig.sh`, as chat 194), TOMAS chosen with End (ALWYN carries 16 items: KEEP not offered).
+Each save equal the original's byte for byte; every frame equal cell for cell (`scr.sh`, lab `ck39`, `ck40`, `ck41`).
+- **720 (display; new area, Curse's main path):** ENTER, TEMPLE (APPRAISE lit), End, Enter: the APPRAISE page; G
+  (500), S, J (1368), K, G (1000), K, E (the temple's menu on POOL), E, LEAVE, CAMP SAVE. Found: Curse's page (built:
+  ShopScreen.draw_appraise_page, game.json appraise.page), the shared highlight kept through the page, K ignored at a
+  SELL-only menu (ALWYN, seen: Pool's sells).
+- **721 (input):** the same with the keys: Enter on the lit word (GEMS), Right on the page (nothing), Right at SELL
+  KEEP (sells), Left (keeps; the light stays on GEMS), Enter, Enter, Esc (the temple's menu on HEAL), E, LEAVE.
+- **722 (display):** STORE (it opens on VIEW: the shared highlight; found and built, game.json shop.open_keeps_lit),
+  End, APPRAISE, G, S, J, K, Esc (the shop's menu on VIEW), EXIT, LEAVE, CAMP SAVE.
+
 ## Chat 194: 712-719 (Curse: the coverage pass of the Player's route: the sewers, the hideout, Hap, Yulash, Myth Drannor, Ashabenford, Hillsfar)
 
 Each from the Player's save at that point of its Curse route (`~/gbr/player_lab/.lab/player/saves/p2start/`), the
@@ -197,7 +211,7 @@ and the overland square's blink.
 - **719 (display):** p101d2_hillsfar_ready: ENTER (Hillsfar's village, 7,15 E on the place line), INN ("BEGONE
   ZHENTRIM SCUM"), TEMPLE (it opens with APPRAISE lit: the shared highlight as TEMPLE left it), EXIT, LEAVE, CAMP SAVE.
   Found: the temple's highlight and its Enter. Not in the check: Enter on APPRAISE opens Curse's own APPRAISE page
-  (known-differences).
+  (built in chat 195: checks 720-722).
 
 ## Chat 193: 709-711 (Curse 1:overland: the green-robed group; Zhentil Keep from the map and back); 706 traced
 

@@ -97,6 +97,8 @@ var _flash_green := false   # the flash is the original's refusal, not our BOUGH
 ## The character sheet main uses, for VIEW (set by main).
 var sheet: CharacterSheet
 var _keep_ok := true     # APPRAISE: KEEP offered for the piece just valued
+var _app_counts := [0, 0] # Curse's APPRAISE page: the gems and jewellery as the page last drew them
+var _app_value := ""      # Curse's APPRAISE page: the value line while SELL / KEEP is up
 var _mode := "menu"      # menu, list, appraise (the collection), value (SELL / KEEP), coins, amount, ask_leave
 ## The shop's money pile (CoinPile): POOL puts coins on it, TAKE and SHARE give them back.
 var pile := PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
@@ -135,7 +137,11 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	_party = party
 	_buyer = clampi(who, 0, maxi(party.size() - 1, 0))
 	_mode = "menu"
-	_pick = 0
+	# Curse's shop keeps the shared highlight as it opens (Talonius' Curse shop.pas ShopMainMenu, read only: no reset;
+	# DOSBox, main chat 195, lab data/c195/ck41: Hillsfar's STORE, the second word, opens on VIEW); game.json shop
+	# open_keeps_lit. Pool's opens on BUY.
+	if not bool(GameData.game().get("shop", {}).get("open_keeps_lit", false)):
+		_pick = 0
 	_note.text = ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 	_cursor = mini(_opens_at(), maxi(items.size() - 1, 0))
@@ -185,6 +191,9 @@ func _refresh() -> void:
 	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, menu,
 		false, false, EclVM.menu_lit(menu.size()))
 	Automap.mini_shown = mini
+	if _mode in ["appraise", "value"] and appraise_page():
+		draw_appraise_page(_scr, _party[_buyer], _app_counts, _app_value if _mode == "value" else "", _mode == "value",
+			menu, EclVM.menu_lit(menu.size()))
 	if _mode == "menu":
 		_scr.party_clickable(_party.size(), _buyer)
 	if _mode == "ask_leave":
@@ -196,7 +205,7 @@ func _refresh() -> void:
 ## Row 24's words in the current mode (not the item list's).
 func _menu_items() -> Array:
 	match _mode:
-		"appraise": return ["GEMS", "JEWELRY", "EXIT"]
+		"appraise": return appraise_words(_app_counts) if appraise_page() else ["GEMS", "JEWELRY", "EXIT"]
 		"value": return ["SELL", "KEEP"] if _keep_ok else ["SELL"]
 		"ask_leave": return ASK_MENU
 		"coins": return ["EXIT"]
@@ -526,7 +535,9 @@ func _appraise() -> void:
 
 func _show_collection() -> void:
 	_note.text = "\n".join(collection_lines(_party[_buyer]))
-	_pick = 0
+	_app_counts = [_party[_buyer].money[5], _party[_buyer].money[6]]
+	if not appraise_page():
+		_pick = 0       # Pool's page opens on GEMS; Curse's keeps the shared highlight (appraise_page)
 	_refresh()
 
 
@@ -543,7 +554,9 @@ func appraise_one(jewel: bool) -> int:
 	_mode = "value"
 	_keep_ok = keep_offered(m)
 	_note.text = "THE %s IS VALUED AT %d GP." % ["JEWEL" if jewel else "GEM", _value]
-	_pick = 0
+	_app_value = _note.text
+	if not appraise_page():
+		_pick = 0
 	_refresh()
 	return _value
 
@@ -566,6 +579,51 @@ static func collection_lines(m: PartyMember) -> PackedStringArray:
 	if m.money[6] > 0:
 		lines.append("%d PIECE%s OF JEWELRY" % [m.money[6], "" if m.money[6] == 1 else "S"])
 	return lines
+
+
+## Curse's APPRAISE is a page of its own (Talonius' Curse money.pas AppraiseMenu, read only; DOSBox, main chat 195 at
+## Hillsfar's temple, lab data/c195/ck39, check 720): the walking screen's inside cleared (its border kept), the
+## member's name at the top, "YOU HAVE A FINE COLLECTION OF:" on row 7, the gems on row 9 and the jewellery on row 10
+## (a count of none leaves its row empty), row 24 "APPRAISE :" in magenta and the menu string "  GEMS  JEWELRY EXIT"
+## (a word only for what the member has); a piece's value goes on row 12 under the counts as they were (the page is
+## drawn again only after SELL or KEEP), with "YOU CAN :" SELL KEEP. Every menu keeps the shared highlight's place
+## (KEEP lights JEWELRY next; EXIT the temple's third word). game.json "appraise" "page"; Pool's is the text box.
+static func appraise_page() -> bool:
+	return bool(GameData.game().get("appraise", {}).get("page", false))
+
+
+## The page's menu words for `counts` ([gems, jewellery]).
+static func appraise_words(counts: Array) -> Array:
+	var w := []
+	if int(counts[0]) > 0:
+		w.append("GEMS")
+	if int(counts[1]) > 0:
+		w.append("JEWELRY")
+	w.append("EXIT")
+	return w
+
+
+## Draws the page over a walking screen just drawn (draw_walk): `counts` the counts as the page last showed them,
+## `value_line` the piece's value ("" none), `valuing` the SELL / KEEP menu (`words` the menu's words).
+static func draw_appraise_page(scr: GameScreen, m: PartyMember, counts: Array, value_line: String, valuing: bool,
+		words: Array, lit: int) -> void:
+	scr.img.fill_rect(Rect2i(8, 8, 38 * 8, 22 * 8), GameScreen.EGA[0])
+	scr.img.fill_rect(Rect2i(0, 24 * 8, 40 * 8, 8), GameScreen.EGA[0])
+	scr.text(1, 1, m.name, GameScreen.name_color(m))
+	scr.text(1, 7, "YOU HAVE A FINE COLLECTION OF:")
+	if int(counts[0]) > 0:
+		scr.text(1, 9, "%d GEM%s" % [counts[0], "" if int(counts[0]) == 1 else "S"])
+	if int(counts[1]) > 0:
+		scr.text(1, 10, "%d PIECE%s OF JEWELRY" % [counts[1], "" if int(counts[1]) == 1 else "S"])
+	if value_line != "":
+		scr.text(1, 12, value_line)
+	var query := "YOU CAN : " if valuing else "APPRAISE : "
+	scr.text(0, 24, query, 13)
+	var s := ""
+	for w in words:
+		s += (" " if valuing and s != "" else ("" if valuing else (" " if w == "EXIT" else "  "))) + String(w)
+	scr.menu_words(24, query.length(), s, lit)
+	scr.update()
 
 
 static func gem_value(rng: RandomNumberGenerator) -> int:
@@ -706,7 +764,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# offer reads with ORIGINAL'S BUGS on); other letters and Backspace do nothing.
 		if key in [KEY_HOME, KEY_KP_7]:
 			key = KEY_G
-		elif key in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_END, KEY_KP_1,
+		elif (key in [KEY_ENTER, KEY_KP_ENTER] and not appraise_page()) or key in [KEY_SPACE, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_END, KEY_KP_1,
 				KEY_KP_2, KEY_KP_4, KEY_KP_6, KEY_KP_8] or (key >= KEY_0 and key <= KEY_9):
 			_party[_buyer].refresh_load_word()
 			get_viewport().set_input_as_handled()
@@ -722,7 +780,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# take no Enter; neither they nor the BUY list (ITEMS: BUY NEXT PREV EXIT) move the light with Left / Right;
 	# the list takes Enter for its lit word (main chat 89, DOSBox at 3:0's arms and armour shop, checks 285, 286,
 	# 292, 293; Q24 extended).
-	if (_mode in ["menu", "appraise", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
+	# Curse's APPRAISE page takes Enter for its lit word (Talonius' Curse menucore.pas MenuHorizontal, read only; DOSBox,
+	# main chat 195, lab data/c195/ck40: Enter on GEMS values a gem; Right on the page does nothing, as Pool's).
+	var page := _mode == "appraise" and appraise_page()
+	if not (page and key in [KEY_ENTER, KEY_KP_ENTER]) and (_mode in ["menu", "appraise", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
 			or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT]):
 		get_viewport().set_input_as_handled()
 		return
@@ -777,15 +838,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		for it in items:
 			if String(it).unicode_at(0) == key:
 				choice = it
-		if _mode == "value" and not _keep_ok and key == KEY_K:
-			choice = "SELL"
+		if _mode == "value" and not _keep_ok and key == KEY_K and not appraise_page():
+			choice = "SELL"     # Pool's; Curse's SELL-only menu ignores K (main chat 195, DOSBox)
 	get_viewport().set_input_as_handled()
 	if choice == "":
 		return
 	# The chosen item stays highlighted, and the index carries over to the next menu
 	# (lab, chat 10: EXIT, the fourth of the list's menu, leaves APPRAISE, the fourth of the
 	# shop's, highlighted).
-	if choice != "COIN":
+	# Curse's APPRAISE: Esc and the extended keys (Left / Right at SELL KEEP) leave the shared light where it was (its
+	# MenuHorizontal sets it only for a letter; DOSBox, main chat 195, lab data/c195/ck40: Left's KEEP, then GEMS lit;
+	# Esc from the page, then HEAL lit).
+	var keeps_lit := _mode in ["appraise", "value"] and appraise_page() and key in [KEY_ESCAPE, KEY_LEFT, KEY_RIGHT, KEY_KP_4,
+			KEY_KP_6, KEY_HOME, KEY_KP_7]
+	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	match _mode:
 		"menu":
