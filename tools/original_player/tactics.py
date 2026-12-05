@@ -117,11 +117,12 @@ def spell_range(spell, f):
                 img = open(orig.IMG, "rb").read()     # Player 91: Curse's START.EXE, unpacked by main's lab
             i = img.find(b"\x05Bless")
             ns = FIGHT["nspells"]
+            st = FIGHT.get("spell_stride", 41)    # Player 131: Silver Blades 35
             for k in range(ns):
-                o = i + 41 * k
+                o = i + st * k
                 nm = img[o + 1:o + 1 + img[o]].decode("latin1").upper()
                 _NAMES.append(nm)
-                _RANGES.setdefault(nm, []).append(tuple(img[i + ns * 41 + 16 * k:i + ns * 41 + 16 * k + 16]))
+                _RANGES.setdefault(nm, []).append(tuple(img[i + ns * st + 16 * k:i + ns * st + 16 * k + 16]))
         except Exception:
             pass
     out = None
@@ -132,7 +133,7 @@ def spell_range(spell, f):
         if e[2] == 255:
             r = 1
         else:
-            r = e[2] + e[3] * lvl
+            r = e[2] + e[3] * lvl // FIGHT.get("range_div", 1)    # Player 131: Silver Blades' (per level x level) div 4
             if r == 0 and e[6]:
                 r = 1
         out = r if out is None else max(out, r)

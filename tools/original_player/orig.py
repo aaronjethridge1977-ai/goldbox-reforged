@@ -96,9 +96,23 @@ GAMES = {
                             coins=0x103, fx=0xFB, cl=0x111, mu=0x116, fi=(0x113, 0x114, 0x115), fp=0xE7, lvhi=0xEE,
                             race=0x6B, thac0=0x1AA, ac=0x1AB, att=0x1AD, dice=(0x1AF, 0x1B1, 0x1B3),
                             load=0x19B, mvbase=0xED, str=0x11, strx=0x1D, itm=".STF"),
-                   # the fight layer: not ported yet (as Curse's at Player 90); the loot list (treasureItems) is to
-                   # be found at the first treasure screen (no TREASURE pending when the addresses were read)
-                   fight=dict(loot=None),
+                   # Player 131: the fight's cells, found in Silver Blades' GAME.OVR by the instruction forms Player 91
+                   # matched in Curse (lab p131/scanovr.py): les di,[0x86CE] 132 times with mov al,[0x86D2] 18 (Curse
+                   # 0x6EAC 116 / 0x6EB0 16): arenaPtr, targetCount, targets after it; les di,[di+0x8571] 8 (the
+                   # creatures[] table, 1-based: creatures[1] at 0x8575), 349 bytes before the arena as in Curse; the
+                   # arenaLoc table read by shl di,2 / mov al,[di+0x7EDF..0x7EE2] (x of figure 1 at 0x7EE3); the loot
+                   # (treasureItems) les di,[0x87C8] 15, at arena+0xFA as Curse's 0x6FA6, vaultCur 0x87CE after the two
+                   # teamCount bytes; the ground table shl di,2 / mov al,[di+0x1A9E] 8 (Curse 0x26A4 8). The order is
+                   # Talonius' Silver Blades GDVars (arenaLoc, gridX, gridY, creatureIndexGrid 25 x 50, creatures,
+                   # downed, downedCount, arenaPtr, targetCount, targets; treasureMoney, treasureItems), the sizes
+                   # adding up (read only). Seen in DOSBox: the ground table's 4-byte entries equal the rebuild's
+                   # terrainInfo (1: 255,1,2,0 ... 12); the rest at the first fight and treasure (README Player 131).
+                   # 117 spell names of 35 bytes (String[34]) in START.EXE, then the 16-byte range records as Curse's;
+                   # clouds: terrain 29 (Stinking Cloud), 27 (Cloudkill) (Talonius' Silver CbtMap.ProbeDirection); a spell's
+                   # range is base + (per level x level) div 4 (its CalcSpellRange; Curse's per level is a quarter of it)
+                   fight=dict(figs=0x8571, cells=0x7EE3, arena=0x86CE, tcount=0x86D2, tlist=0x86D3, aimed=None,
+                              ground=0x1A9E, loot=0x87C8, nspells=117, spell_stride=35, range_div=4,
+                              clouds=(29, 27)),
                    list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()

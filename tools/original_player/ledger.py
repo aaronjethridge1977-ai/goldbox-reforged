@@ -40,7 +40,7 @@ def spell_name(i):
                 img = open(orig.IMG, "rb").read()
             b = img.find(b"\x05Bless")
             for k in range(orig.G["fight"]["nspells"]):
-                o = b + 41 * k
+                o = b + orig.G["fight"].get("spell_stride", 41) * k
                 _NAMES[k + 1] = img[o + 1:o + 1 + img[o]].decode("latin1").upper()
         except Exception:
             pass
