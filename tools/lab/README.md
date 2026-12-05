@@ -214,6 +214,17 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 202:** copies in `data/c202/` (`data/c201/cp202.py`, with `conv ck125`-`ck133 chk755`-`chk757 chk9055`); `/tmp/coab202`.
+**Coverage map** (`pos/`): `run.sh <check>` plays a check on `/tmp/pos202/proj` (ours with a POSLOG print at each
+key, in `_try_move` and `_finish_move`) and keeps `out/<n>.pos`; `gaps.py` (each ECL block's event squares, from
+`ev/<file>.<block>.txt` = `evmap.gd`'s grids, against the squares stood on) -> `gaps.txt`; `ecl2.1.txt`, `ecl5.49.txt`
+(the blocks' code). Work dirs `ck134` (the high priest's look), `ck135` (758), `ck136`-`ck137` (759; ck136 met the
+crowd rumours), `ck138`-`ck141` (the guards' walk, rumour by rumour), `ck142` (760), `ck143`-`ck144` (Hap's inn look),
+`ck145` (761). Pool's ring save: `runpool202.sh` (runours.sh for Pool), `rs/s452` (check 452's start; `osheet.png`
+the original without the ring), `rs/sring` (RHIANNON with a readied Ring of Protection +1; `osheet.png`);
+`/tmp/dbg202` (ours with SAVEDBG / ITEMSDBG / NPCDBG prints). `curse_list10.txt`: 676-761. Gate logs `dck_fast.log`,
+`dck_curse.log`.
+
 **Chat 201:** copies in `data/c201/` (`data/c200/cp201.py`, with `ph ph1 ph2 ph2s ph3 ph3s rg1 rg1s rf1 rf2 rf2s endt use oops chk750`-`chk754`);
 `/tmp/coab201`. **The Conveniences** (`conv/`): `hall.sh <out> <keys after the walk>` (check 752's start, Tilverton's
 hall), `runpool.sh <start dir> <out> <keys>` (endt/run.sh for Pool); `GBR_CONVENIENCES=identify,keep_xp,anywhere`

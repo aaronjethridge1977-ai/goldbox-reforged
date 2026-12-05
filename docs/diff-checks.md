@@ -172,6 +172,35 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 202: 758-761 (Curse: Tilverton's high priest, temple service and royal guards; Hap's Akabar); Pool's ring save
+
+**The route's event squares against the checks** (the Lead's (a), 2026-12-05 15:04): every Curse check's walk traced in
+a lab copy of ours (a POSLOG line at each key: `data/c202/pos/run.sh`, all 82 checks), against each ECL block's event
+map (`evmap.gd`; `pos/gaps.py`, list `pos/gaps.txt`). Reached / events by block: Tilverton 2.1 14/22 (2.2 2), 2.3 0/19,
+2.4 1/29; Yulash 3.16 0/38, 3.17 9/19, 3.21 0/58; Zhentil Keep 4.32 28/36, 4.33 4/36, 4.34 (the Cave) 1/21, 4.37 0/40;
+**Hap 5.49 1/16, 5.51 0/20, 5.53 0/56**; Myth Drannor 6.64 3/22, 6.66 7/13, 6.67 10/26, 6.69 0/63. Many values are
+plain (a name, a wall-side); the list is where to look, the event's code in `all_curse.txt` says what matters.
+Checks from check 676's start (Tilverton, 1,7 W, SEARCH on) or 714's end (Hap's gate 3,1 S); dice 11111111; saves equal
+byte for byte, frames equal (ours' mini-map apart).
+- **758 (none found):** the high priest's residence (2.1 event 15, 1,10): I AM THE HIGH PRIEST ... TELL ME YOUR STORY?
+  YES: REMOVE CURSE, journal entry 19, YOU MOVE AWAY.
+- **759 (none found):** the temple service (event 21, 1,6): three pages (the sermon, the comment, people file out).
+- **760 (none found):** the royal guards at the town's north end (event 17, 1,1): THIS WAY IS CLOSED ... THEY SEND YOU
+  BACK, to 2,1. Three crowd rumours on the way (on-move, random: 4,5, 4,1, 2,1) each wait for Enter.
+- **761: a difference (game state; Curse main path), fixed:** Hap's inn (5.49 event 10, 3,3 from 3,1 by 3,2 2,2 2,3):
+  AKABAR BEL AKASH joins (YES), the innkeeper's DO YOU STAY, NO (back out to 2,3). The original's Akabar: base THAC0 40,
+  magic-user slots 4 / 2 / 1; ours 39 and none: ours ran Pool's join recount (apply_class_tables) in Curse. Curse's
+  AddCharToParty recounts with RecalcClassStats only when the record's own NPC byte is over 127 (178 in all three
+  records seen), before ADD_NPC writes the morale (Talonius' Curse saveload.pas, eclvm.pas EclAddNpc, read only).
+  `main.gd _add_npcs` now calls `CurseTraining.recalc` for Curse; 725 (ALIAS 45, DRAGONBAIT 46) stays equal.
+- **Pool's item save bonus (seen, matching; no check: a poked start):** check 452's start, a Ring of Protection +1
+  (ITEM2 block 40 record 1, type 93, byte 51 = 0) given to RHIANNON readied (`data/c202/rs/sring`, `give.py`; the
+  record's +0x101 left 0), dice 11111111, Up x3, K (KILL IT), Enter: THE ROOF COLLAPSES (DAMAGE 192, kind 1). Ours'
+  rolls RHIANNON 12 against 13: without the ring the original hits her (`rs/s452/osheet.png`), with it she isn't hit
+  (`rs/sring/osheet.png`), THRENDER, BROTHER SEAN, DARKSTAR and PHINEAS hit both times: the ring's plus counts in
+  Pool's script saves (ecl.json's Pool rule, the best ring's larger of plus and byte 51). Ours the same. (The knight's
+  tomb RING, ITEM4 29:5 type 69, has armour byte 0: not a protection ring.)
+
 ## Chat 201: 755-756 (Curse: the temple's preserving room and biers); the ruins' rakshasa hall (frames only); the Conveniences
 
 From check 743's end (the original's save, `data/c201/ck101/F`: the temple's storeroom 15,3 S, SEARCH on), the original's
