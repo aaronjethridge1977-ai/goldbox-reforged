@@ -258,6 +258,27 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    stays on its row (PrintWrap.lines with EclVM.seams_of; lab `seamscan.py`: 18 Curse texts and 3 Pool texts change).
    *Worth a DOSBox look:* Pool's PARLAY menu (column 1 by the code); a member with no gems at APPRAISE ("NO GEMS OR
    JEWELRY": every member of the Player's Hillsfar party carries both).
+   **Main chat 198, the coverage pass on (checks 733-739):** Zhentil Keep's streets to Olive, her niche and Dimswart
+   (733); the Shrine's cell to the hooded woman's door (734); the temple front's GO WITH THEM (735); the magistrate,
+   the courthouse and the arena's bar (736: **NewEclDone redraws the view once the new block's init is done**, both
+   games: eclvm.pas DisplayMapView, read only; ours kept the barkeeper); the temple's office and bedroom (737: **TAKE
+   on a coins-only pile opens the coin list at once**, both games, postcbt.pas LootTakeMenu; **Curse's coin list is
+   MenuVertical with SELECT**, money.pas TakeMoneyMenu, also the shop's and temple's TAKE: game.json coin_menu); the
+   walk to 13,2 (738) and the library with SEARCH (739). **A PICTURE that loads drops keys typed ahead** (Curse only:
+   portrait.pas LoadAnimation / LoadPortraitBufs, blit.pas LoadPic end with DiscardPendingKeys; seen twice: the Cave's
+   corridor, the temple front's GO WITH THEM; game.json picture_drops_keys). Frames only: the woman, the Cave and
+   Dexam's scene (chk9049: equal; the bond's fade makes the next roll the player's wait), the chapel (chk9050: the
+   fight's first turn to Combat). **Fixed from ck94 (check 740):** the sheet's "* " marks (Curse's readied items lend no effect by Pool's power
+   table: its 0x88 raises an ability, and an item's effect goes in the effect list itself: viewchar.pas
+   ToggleItemEffect; game.json items_lend_effects false); the shop menu takes Enter for its lit word (a letter takes
+   at once: the "letter only lights" read was the NO GEMS line, ~100 ms); the sheet's coin menu from column 21
+   (' Select'; game.json sheet_coin_col); the camp's box is empty after VIEW (both games: camp.pas
+   prints THE PARTY MAKES CAMP... once before its loop; Pool's DOSBox too); Curse's camp menu has FIX of its own
+   (gdconsts.pas campMenu), so its EXIT lights AREA after camp (game.json menus.camp_has_fix). **APPRAISE for a
+   member without gems** (both games: money.pas AppraiseMenu's PrintBottomLine): filmed at 60 fps, row 24 "NO GEMS OR
+   JEWELRY" in green for the speed's pause in place of the menu, the box untouched (shop and temple). **Pool's PARLAY
+   moods menu** starts at column 1 as Curse's (DOSBox, 4:21's dead elf; poolrad game.json parlay_col). **The camp
+   sheet's coin list** (DROP, TRADE) is SELECT EXIT with the lit coin inverse (lab ck94; TreasureScreen.coin_menu).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
