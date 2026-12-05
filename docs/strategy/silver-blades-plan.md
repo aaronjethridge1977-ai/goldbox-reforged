@@ -26,11 +26,29 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
 - **The demi-humans: check first** (what a new character starts at; the hard fights with and without FAELAR and DURGIN):
   section 1a, on the board to design. **No stretch is played before Jeremy's answer.**
 
+## Jeremy's answers (2026-12-05 10:17, 10:21) and what they change (Player 131)
+
+- **FAELAR is replaced by a new human ranger, KELVAN; DURGIN stays** (10:17; section 1a's option (b)). KELVAN was made
+  in Silver Blades' own creation (*seen*, Player 131): human male, neutral good, ranger 8, 200,000 XP; **the first roll
+  kept** (no reroll, no MODIFY): **STR 18/75, INT 13, WIS 14, DEX 13, CON 17, CHA 14; 78 HP; THAC0 11; AC 10**; no
+  items, no money. FAELAR was taken out with REMOVE CHARACTER FROM PARTY (his `FAELAR.WHO` written; nothing dropped).
+  KELVAN takes FAELAR's planned gear (the mayor's Gauntlets first: 18/75 -> 18/00); FAELAR's spell jobs (Fireball,
+  Haste, Minor Globe) are NESSA's (section 4). KELVAN gets no 10% bonus (INT 13, WIS 14).
+- **ALWYN's Wisdom 16 -> 17** (10:21: as a human player would, by MODIFY if the game allows it, else by save edit).
+  **The game's MODIFY refuses her** (*code*: it opens only for a character whose XP is exactly 0, 66,667, 100,000 or
+  200,000 and who has never changed class; *seen* twice: ALWYN chosen, the menu comes straight back; KELVAN chosen, the
+  MODIFY screen opens). So by save edit: her record's bytes 0x14 and 0x15 (Wisdom's base and current) 16 -> 17, nothing
+  else (lab `p131/wis_edit.py`, its log, the record backed up); her sheet shows WIS 17 and the game's own save kept it.
+  **Heal and Harm come back at cleric 11** (675,001; the chart's marker 2): **Harm is an option on the Dreadlord**
+  again (section 4).
+- Saves: `p2start/p131a_ranger` (slot B: KELVAN in, FAELAR out, ALWYN WIS 16) and **`p2start/p131b_alwyn17`** (slot C:
+  the same with WIS 17; the run's start).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
-  (*code*). Nobody but DURGIN can train at once. **FAELAR is at both his limits** (elf fighter 7 / magic-user 9) and will
-  never gain a level here. DURGIN is the only thief: every trap is his.
+  (*code*). Nobody but DURGIN can train at once. ~~FAELAR is at both his limits~~: **replaced by KELVAN, a new human
+  ranger 8** (Jeremy 10:17, above). DURGIN is the only thief: every trap is his.
 - **The Strength byte trap:** DURGIN arrives with STR 24 (the Girdle's, kept in the record's current byte) but loses it
   for good at the first Enlarge or Girdle/Gauntlets change: no Enlarge on DURGIN, ever.
 - **Experience comes from treasure, as in Pool** (a gem 250, jewellery 2,200), **the scripts' quest awards** (each
@@ -40,7 +58,7 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
 - **The route is the Cluebook's** (twelve stretches; the gates force the order). Front-line AC goes from -1 in town to
   -6 in the mines and **-10 at the Dreadlord's door** (Curse's last fight was faced at 2 to 3).
 - **The castle plan rests on scrolls:** Globe of Invulnerability (Marcus's shop, the HQ library) on every magic-user,
-  Disintegrate (the mayor's and Mine 5's); no Harm (Jeremy's answers above). The Dreadlord can't be held,
+  Disintegrate (the mayor's and Mine 5's); Harm from cleric 11 (ALWYN's WIS 17, Jeremy 10:21). The Dreadlord can't be held,
   burnt, frozen or Death-Spelled.
 
 ## Open questions for Jeremy (each with a recommendation)
@@ -196,7 +214,7 @@ actions a round in the fights with ten foes, and **without DURGIN no thief** for
 Girdle, and he is the only thief. FAELAR is the slot that falls behind (about 20-25% less than a new ranger against most
 foes, half against giants), but his Fireballs and Hold Monster carry most of that slot's weight in the giant fights,
 the castle plan rests on scrolls, Girdles and the +5 gear rather than his levels, and party A carried whole is the
-point of the run. Give FAELAR the mayor's Gauntlets of Ogre Power (18/27 -> 18/00; nobody else gains from them). **If
+point of the run. **(Answered 10:17: (b), KELVAN for FAELAR; see Jeremy's answers at the top.)** Give FAELAR the mayor's Gauntlets of Ogre Power (18/27 -> 18/00; nobody else gains from them). **If
 you want the stronger party instead:** replace FAELAR with a new human ranger (rolled, not MODIFY'd, as party A's
 scores were; level 8 at once, 10 by the castle), the best gain in the giant fights. Not recommended: playing four or
 five.
@@ -334,17 +352,22 @@ Base 63,000. Which block is which stretch is by the scripts' texts and the Clueb
 levels between stretches 6 and 7 is **open** until seen.
 
 **The projection** (Curse's XP plus the running total, times 1.1 for GARRET, the clerics and NESSA, halved for DURGIN
-and FAELAR; the levels from the rebuild's tables and race limits: dwarf fighter 9 at STR 18, elf fighter 7, elf
+and FAELAR; KELVAN no bonus; the levels from the rebuild's tables and race limits: dwarf fighter 9 at STR 18, elf fighter 7, elf
 magic-user 9 below INT 17; *code*), the level at the **end** of each stretch, trained:
 
-| End of | GARRET F | DURGIN F/T | ALWYN C | TOMAS C | NESSA MU | FAELAR F/MU |
+| End of | GARRET F | DURGIN F/T | ALWYN C | TOMAS C | NESSA MU | KELVAN R (FAELAR's slot) |
 |---|---|---|---|---|---|---|
-| 1-2 | 9 (433k) | 8/10 | 9 (367k) | 9 | 10 (373k) | 7/9 (capped) |
-| 3 | 10 (583k) | 8/11 | 10 (517k) | 10 | 11 (523k) | 7/9 |
-| 4-5 | 11 (788k) | 9/11 (fighter capped) | 11 (722k) | 11 | 11 (728k) | 7/9 |
-| 6-7 | 13 (1,473k) | 9/12 | 14 (1,407k) | 14 | 13 (1,413k) | 7/9 |
-| 8-10 | 15 (1,862k) | 9/13 | 15 (1,796k) | 15 | 14 (1,802k) | 7/9 |
-| 11-12 | 15 | 9/14 | 15 | 15 | 15 | 7/9 |
+| 1-2 | 9 (433k) | 8/10 | 9 (367k) | 9 | 10 (373k) | 8 (~225k: 9 at 225,001, on the edge) |
+| 3 | 10 (583k) | 8/11 | 10 (517k) | 10 | 11 (523k) | 9 (~361k; trained to 9 he keeps 325,000) |
+| 4-5 | 11 (788k) | 9/11 (fighter capped) | 11 (722k) | 11 | 11 (728k) | 10 (~547k) |
+| 6-7 | 13 (1,473k) | 9/12 | 14 (1,407k) | 14 | 13 (1,413k) | 12 (~1,170k) |
+| 8-10 | 15 (1,862k) | 9/13 | 15 (1,796k) | 15 | 14 (1,802k) | 13 (~1,524k) |
+| 11-12 | 15 | 9/14 | 15 | 15 | 15 | 14 (~1,805k) |
+
+KELVAN's column (Player 131): 200,000 plus the same running total a member (no bonus); the ranger's table from the
+rebuild (9 at 225,001, 10 at 325,001, 11 at 650,001, 12 at 975,001, 13 at 1,300,001, 14 at 1,625,001; *code*); one
+level a visit, as for the others. Druid spells from ranger 8, magic-user spells from 9 (*code*); what his list holds is
+**open** until seen in camp.
 
 Without the fixed fights (piles and quests only, the floor): ALWYN 647,000 (cleric 10) and NESSA 653,000 (MU 11) when
 the Dungeon starts; cleric 14 and MU 13 by the castle. So **the floor table above is superseded: the levels come from
@@ -394,13 +417,14 @@ that cast Strength. *code*; where each is handed out: main's `docs/gear-maps.md`
 |---|---|---|---|
 | **Girdle of Giant Strength** (kind 5, choice 5) | **STR 23** (+5 to hit, +11 damage) | **the Black Circle HQ's Inner Sanctum (HQ 25, ECL1.34)**, stretch 3 | **DURGIN**, at once (Jeremy: his Strength first): back near Curse's 24 |
 | Girdle of Giant Strength (the same record) | STR 23 | **the Golden Warrior** (Sanctum 19, MON1ITM 79), stretch 12, before the Dreadlord | **GARRET**, for the Dreadlord and the Vault |
-| Gauntlets of Ogre Power (kind 3) | 18/00 (+3, +6) | **the mayor's gifts** (town 1, ECL1.16), stretch 1 | **FAELAR** (18/27 -> 18/00); GARRET, DURGIN and TOMAS are 18/00 already (or the new member if FAELAR is replaced: section 1a) |
+| Gauntlets of Ogre Power (kind 3) | 18/00 (+3, +6) | **the mayor's gifts** (town 1, ECL1.16), stretch 1 | **KELVAN** (18/75 -> 18/00; Jeremy 10:17); GARRET, DURGIN and TOMAS are 18/00 already |
 | Potion of Giant Strength (casts spell 59) | STR 21 (+4, +9) for 50-80, **on anyone, 18/00 included** (it beats 18/00) | Mine 2 (ECL2.49), Dungeon 68 (ECL2.68), the castle middle (ECL3.97, two), the random table (1 in 120 items) | GARRET and TOMAS for the Golden Warrior and the Dreadlord (DURGIN's Girdle is better) |
 | Ring of Wizardry (kind 1) | doubles 5th-level magic-user slots | Mine 7 (ECL2.50) | NESSA (section 4) |
 
 **No item raises Wisdom, Intelligence, Dexterity or Constitution in Silver Blades:** no Ioun Stone, no Gauntlets of
 Dexterity, no manual or tome in any item file (the Periapt of Health is disease immunity; the Stone of Good Luck is a
-save bonus). So **ALWYN stays at WIS 16 all game: no Heal, no Harm** (6th-level cleric spells need 17), TOMAS likewise;
+save bonus). So ~~ALWYN stays at WIS 16 all game~~ **ALWYN's WIS 17 is by save edit (Jeremy 10:21; top): Heal and Harm at
+cleric 11**; TOMAS stays at 16 (no 6th level);
 DURGIN's DEX 13 and ALWYN's 14 stand, so section 3's ACs are one or two points worse for them than the table below says
 (it was worked out with the Curse items' Dexterity). ITEM1.DAX block 99 holds another Girdle and Gauntlets in a 39-item
 list that no script hands out (gear-maps: no TREASURE names it).
@@ -431,47 +455,47 @@ list that no script hands out (gear-maps: no TREASURE names it).
 | | Scale Mail +2 | DURGIN |
 | | Mace +1 | ALWYN |
 | | Bracers AC 6, the magic-user scroll (scribe it), Wand of Ice Storm (4 charges) | NESSA |
-| | Halberd +2, Leather +1, 30 Arrows +1 | Arrows to FAELAR; the rest spare (or sold) |
-| 1: the armoury | banded mail and a shield each for ALWYN, TOMAS, FAELAR; a shield for DURGIN; a mace (TOMAS), broad sword (DURGIN), long bow (FAELAR); **a mirror for all six, two canaries** | as listed |
-| 2: Well 22 (any choice gives all eight) | Plate Mail +2, Long Sword +2 | GARRET (his Plate +1 to TOMAS, Long Sword +1 to FAELAR) |
+| | Halberd +2, Leather +1, 30 Arrows +1 | Arrows to KELVAN; the rest spare (or sold) |
+| 1: the armoury | banded mail and a shield each for ALWYN, TOMAS, KELVAN; a shield for DURGIN; a mace (TOMAS), broad sword (DURGIN), long bow (KELVAN); **a mirror for all six, two canaries** | as listed |
+| 2: Well 22 (any choice gives all eight) | Plate Mail +2, Long Sword +2 | GARRET (his Plate +1 to TOMAS, Long Sword +1 to KELVAN) |
 | | Banded Mail +2, Shield +2 | ALWYN |
 | | Shield +2, Mace +2, Necklace of Missiles | TOMAS |
-| | Wand of Ice Storm (12) | FAELAR |
+| | Wand of Ice Storm (12) | NESSA (FAELAR's wands: a ranger's use of wands is **open**, to be seen at the pickup) |
 | 2: Well 20, the dragon | Bracers AC 4 | NESSA |
-| | Composite Long Bow +2 | FAELAR |
+| | Composite Long Bow +2 | KELVAN |
 | | Potion of Speed | kept (section 5) |
-| 3: Ruins 2 | Shield +2 | FAELAR |
+| 3: Ruins 2 | Shield +2 | KELVAN |
 | | Ring of Protection +2, Wand of Fireballs | NESSA |
 | 3: Ruins 5 (SEARCH the bier) | Leather Armor +5, Dagger +2 | DURGIN (the thief's armour: backstab needs leather; *book*, Journal p.11) |
 | 3: Ruins 13, the dragon | **the Amulet of Eldamar** | anyone (a flag) |
 | | Cloak of Displacement | **NESSA** (the main caster, 50 HP) |
-| | Plate Mail +2 | FAELAR |
+| | Plate Mail +2 | KELVAN |
 | | Long Sword +2, Ring of Invisibility | DURGIN |
 | 3: HQ 14, 25 | Girdle of Giant Strength | GARRET |
 | | Bracers AC 3, Dart of the Hornet's Nest | NESSA |
-| | Wand of Lightning | FAELAR (for the iron golems: it slows them) |
+| | Wand of Lightning | NESSA (for the iron golems: it slows them) |
 | 4: Temple 7 | two Shields +3 | GARRET, DURGIN |
 | | 2 Potions of Extra Healing, Potion of Invisibility; Chain +3, Bracers AC 4, axes, Dagger +3, Morning Star +2 | potions kept; the rest spare |
 | 4: Mine 1, 11 | Plate Mail +3, Shield +3 | ALWYN |
 | | Long Sword +3, Ring of Fire Resistance | GARRET |
-| | 20 Arrows +2 | FAELAR |
+| | 20 Arrows +2 | KELVAN |
 | 4: Mine 2, 21 | Periapt of Health | DURGIN |
-| | Wand of Fireballs | FAELAR |
+| | Wand of Fireballs | NESSA (the second one: TOMAS or DURGIN if their class may use it, **open**) |
 | 4: Mine 3, 31 | **Boots of Speed** | GARRET (he must reach the Dreadlord) |
 | | Mace +4 | ALWYN |
 | 4: Mine 4, 41 | **Ring of Protection +3** | NESSA (the +2 spare) |
 | 4: Mine 5, 51 | Stone of Good Luck | NESSA |
-| 4: Mine 6, 61 | Eyes of Charming | FAELAR (CHA 18) |
+| 4: Mine 6, 61 | Eyes of Charming | KELVAN (CHA 14; who may use them **open**) |
 | | Necklace of Missiles | ALWYN |
 | 4: Mine 7, 71 | **Ring of Wizardry**, Quarterstaff +3 | NESSA |
-| | Wands of Ice Storm, Lightning, Paralysis | FAELAR, NESSA |
+| | Wands of Ice Storm, Lightning, Paralysis | NESSA (spares carried) |
 | 4: Mine 8, 81 | **Banded Mail +5**, Cloak of Displacement | GARRET (his Plate +2 to TOMAS) |
 | | Long Sword vs. Giants | GARRET, carried; readied for the giants (stretches 8-12) |
 | 6: Dungeon 10 | Plate Mail +3, Shield +3 | TOMAS |
-| | 6 Arrows +4 | FAELAR |
+| | 6 Arrows +4 | KELVAN |
 | 7: Dungeon 39 | **Bracers AC 2**, Wand of Paralysis | NESSA |
-| 7: Dungeon 45 | Shield +4 | GARRET (his +3 to FAELAR) |
-| | Plate Mail +3 | FAELAR |
+| 7: Dungeon 45 | Shield +4 | GARRET (his +3 to KELVAN) |
+| | Plate Mail +3 | KELVAN |
 | | Long Sword +3 | DURGIN |
 | | Flail +4 | TOMAS |
 | 7: Dungeon 55 | Quarterstaff +4, Darts +3 | NESSA |
@@ -483,7 +507,7 @@ list that no script hands out (gear-maps: no TREASURE names it).
 | | Hammer +4 | TOMAS |
 | 12: Sanctum 19, the Golden Warrior | **Plate Mail +5** | GARRET (his Plate +4 to ALWYN) |
 | | Shield +5 | TOMAS |
-| | Long Sword +5 | FAELAR |
+| | Long Sword +5 | KELVAN |
 | | Girdle of Giant Strength | ALWYN (her Gauntlets off) |
 | 12: Sanctum 22, the Dreadlord | Cloak of Displacement | ALWYN, before the Vault |
 
@@ -492,7 +516,7 @@ while they are worth XP or a swap; the rest stays in the Vault in town.
 
 ### The ACs at each marker (worked out by the code's rules; to be checked on the sheets)
 
-| End of stretch | GARRET | DURGIN | ALWYN | TOMAS | FAELAR | NESSA |
+| End of stretch | GARRET | DURGIN | ALWYN | TOMAS | KELVAN (DEX 13, as FAELAR's) | NESSA |
 |---|---|---|---|---|---|---|
 | 1 (town) | -1 | 1 | 2 | 3 | 3 | 6 |
 | 2 (the Well) | -2 | 1 | -2 | -1 | 3 | 4 |
@@ -528,12 +552,12 @@ the import's Dexterity bytes (section 1).
   **Hold Monster**: up to four targets (save -3 on one, -1 on two).
 - **Cloudkill:** kills 4 HD or less outright, 5 HD saves at -4, 6 HD normally, **7 HD and up untouched (the whole party
   can stand in it)**. **Death Spell:** no save, no magic resistance, a budget of 8-160 hit-dice points; **9 HD and up is
-  immune, and it kills party members of 8 HD or less inside its radius** (DURGIN, FAELAR): never on the party's own
+  immune, and it kills party members of 8 HD or less inside its radius** (DURGIN; KELVAN's hit dice at ranger 8 **open**): never on the party's own
   squares.
 - **Minor Globe / Globe of Invulnerability** cancel spells of level 3 or less / 4 or less, **friendly ones too**: buff
   first, globe last. Ice Storm (4th) passes a Minor Globe; Delayed Blast Fireball (7th) passes both.
 - **Power Word Stun** goes by current HP: 30 or less 4d4 rounds, 60 or less 2d4, 90 or less 1d4, above 90 nothing.
-- **Harm:** touch, no save, no to-hit roll: the target is left at 1-4 HP. **Heal** needs Wisdom 17 (ALWYN only).
+- **Harm:** touch, no save, no to-hit roll: the target is left at 1-4 HP. **Heal** and Harm need Wisdom 17 (ALWYN, by Jeremy's 10:21 edit; at cleric 11).
 - **Magic resistance** (driders 15, the Lizard King 20) falls by 5 a caster level below 11. Disintegrate and Flesh to
   Stone seem to skip it (**open**: a DOSBox look).
 
@@ -551,7 +575,7 @@ the import's Dexterity bytes (section 1).
 | Umber hulks | 10 | Hold Monster, damage | Death Spell |
 | Lizard men | 2 | Cloudkill, Sleep, Death Spell (~10 a cast) | — |
 | Banite priests | 12, human | **Hold Person**, Fireball, Ice Storm; their Hold Person is inside a Minor Globe's reach | Death Spell, Cloudkill |
-| **The Dreadlord** | 18, 135 HP | **Magic Missile**, Disintegrate / Flesh to Stone (scrolls), Feeblemind; weapons (Harm would, but nobody casts it: WIS 16, section 3a) | fire, cold, lightning, sleep, charm, fear, **hold**, poison, Death Spell, Slay Living, Stinking Cloud. His own: Magic Missile, Stinking Cloud, Lightning, Ice Storm, Hold Monster: **a Globe of Invulnerability stops all but his Hold Monster** |
+| **The Dreadlord** | 18, 135 HP | **Magic Missile**, Disintegrate / Flesh to Stone (scrolls), Feeblemind; weapons; **Harm (ALWYN at cleric 11: an option, a touch that leaves him at 1-4 HP)** | fire, cold, lightning, sleep, charm, fear, **hold**, poison, Death Spell, Slay Living, Stinking Cloud. His own: Magic Missile, Stinking Cloud, Lightning, Ice Storm, Hold Monster: **a Globe of Invulnerability stops all but his Hold Monster** |
 
 ### The scrolls (fixed ones; *code*: ITEM*.DAX and the scripts)
 
@@ -573,19 +597,20 @@ Globes.
 
 | Caster | Now | Learns | Memorizes, the usual day | For the hard fights |
 |---|---|---|---|---|
-| **NESSA** (MU 10, INT 16; human: bracers only) | levels 1-5 (36 spells: Cloudkill, Cone of Cold, Feeblemind, Hold Monster, Ice Storm, Fire Shield ...) | at 11 (375,001): Dimension Door if not scribed, else any gap; **at 12 (750,001): Death Spell**, then Globe of Invulnerability at 13 | Magic Missile x4; Stinking Cloud, Mirror Image; Fireball x2, Haste, Lightning; Ice Storm, Minor Globe; Hold Monster x2 (x4 with the ring), Cloudkill | Dreadlord: Globe (scroll), Magic Missile x4, Disintegrate (scroll), Feeblemind |
-| **FAELAR** (F7/MU9, elf; casts in armour) | 19 spells (Fireball, Haste, Minor Globe, Hold Monster ...) | nothing (capped); scribes what the scrolls give at levels 1-4 | Magic Missile x4; Stinking Cloud, Invisibility; Fireball x2, Haste or Lightning; Minor Globe, Ice Storm; Hold Monster | Haste (as many members as his level), Enlarge on the fighters, Globe scroll |
-| **ALWYN** (cleric 9, WIS 16: no item carries, none in the game raises it) | every cleric spell 1-5 | none new (no 6th level: Jeremy 08:57, section 3a) | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: Prayer, Bless, cures; Raise Dead after |
+| **NESSA** (MU 10, INT 16; human: bracers only) | levels 1-5 (36 spells: Cloudkill, Cone of Cold, Feeblemind, Hold Monster, Ice Storm, Fire Shield ...) | at 11 (375,001): Dimension Door if not scribed, else any gap; **at 12 (750,001): Death Spell**, then Globe of Invulnerability at 13 | Magic Missile x4; Stinking Cloud, Mirror Image; Fireball x2, Haste, Lightning; Ice Storm, Minor Globe; Hold Monster x2 (x4 with the ring), Cloudkill | Dreadlord: Globe (scroll), Magic Missile x4, Disintegrate (scroll), Feeblemind; **FAELAR's jobs (Jeremy 10:17): Haste on the party before every set fight, Enlarge on GARRET (a 1st-level slot for Magic Missile), the Fireballs and Minor Globe** |
+| ~~FAELAR~~ (replaced, Jeremy 10:17) | | | **his jobs go to NESSA** (above): Haste before every set fight, the Fireballs on giant groups, Minor Globe, Enlarge on GARRET | |
+| **KELVAN** (ranger 8, human; WIS 14, INT 13) | druid spells from 8, magic-user from 9 (*code*; the list **open** until seen in camp) | one magic-user spell a level from 9 (*code*): Enlarge first | what his slots allow (open) | blows: + his level in damage against giants (the ranger's bonus) |
+| **ALWYN** (cleric 9, **WIS 17** by Jeremy's 10:21 edit) | every cleric spell 1-5 | **at 11 (675,001): Heal and Harm** (6th level) | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: Prayer, Bless, cures; **Harm on him (an option)**; Raise Dead after |
 | **TOMAS** (cleric 9, WIS 16) | every cleric spell 1-5 | none new (no 6th level) | the same, Resist Cold instead of Prot. Evil in the crevasses | Prayer, Bless, Hold Person on the priests, cures |
 
-**Buffs before every set fight** (*book*, Cluebook pp.43, 51): Bless, Prayer (clerics), Haste (FAELAR), Enlarge on
+**Buffs before every set fight** (*book*, Cluebook pp.43, 51): Bless, Prayer (clerics), Haste (NESSA), Enlarge on
 GARRET (never on DURGIN while his 24 lasts: section 1), Resist Fire or Cold as the foe needs; the Globes last.
 
 ## 5. The hard fights, the traps and the things given once
 
 ### The reload rule (the board's, unchanged) and what it means here
 
-Reload on a wipe, a death (an elf can't be raised: FAELAR's death is always a reload), a level drain without a
+Reload on a wipe, a death (KELVAN, a human, can be raised), a level drain without a
 Restoration at once, permanent ability loss, a key item lost, petrification with no affordable cure, or anything that
 costs an hour without gain. Silver Blades adds: **petrification is common** (medusae, basilisks, cockatrices from Mine 1
 to the end); the town's temple and Derf heal free, but a stoned member is out of the fight that is going on: **a stoned
