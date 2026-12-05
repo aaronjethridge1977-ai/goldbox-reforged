@@ -467,6 +467,8 @@ func caster_level(table: SpellTable, id: int) -> int:
 	# START.EXE 0xba:0x26c2 (chat 80, check 186): the item spells (class 2, ids 57-67: Speed, Giant
 	# Strength, Healing...) are cast at a fixed 12, whoever uses the item (DOSBox: LIRA, magic-user 1,
 	# drinks a Potion of Speed in camp: haste with power 12).
+	if GameData.game().get("curse_caster_level", false):
+		return _curse_caster_level(table, id)
 	if table.spell_class(id) == SpellTable.MONSTER:
 		return 12
 	var cl := class_level(0)
@@ -480,6 +482,41 @@ func caster_level(table: SpellTable, id: int) -> int:
 			return maxi(cl, paladin - 8)
 		SpellTable.MAGE:
 			return mu
+	return 6
+
+
+## Curse's caster level (game.json curse_caster_level; Talonius' Curse charhlp.pas GetCasterLevel and classcal.pas
+## EarlierClassActive / CurrentDualClassLevel, read only; Combat Chat 103 for main's 14:57): no cleric or magic-user
+## level, paladin under 9 and ranger under 8: 6, whatever the list (an item's special spell too, where Pool gives 12).
+## Else a list's class level plus its old (dual-class) level when the earlier class is active (a human whose first
+## current class level is over the level at the change): cleric list the better of cleric and paladin - 8, druid list
+## ranger - 7 (not below 0), magic-user list the better of magic-user and ranger - 8, the special list 12. The old
+## levels and the level at the change have no place in the engine's record: read from the game's own (record +0x111,
+## +0xE6, race +0x74, human 7).
+func _curse_caster_level(table: SpellTable, id: int) -> int:
+	var cur: Array[int] = []
+	for k in 8:
+		cur.append(raw[0x96 + k] if raw.size() > 0x96 + k else 0)
+	if cur[0] == 0 and cur[5] == 0 and cur[3] < 9 and cur[4] < 8:
+		return 6
+	var old: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0]
+	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
+	if g.size() > 0x118 and g[0x74] == 7:
+		var i := 0
+		while i < 7 and cur[i] == 0:
+			i += 1
+		if cur[i] > _signed(g[0xE6]):
+			for k in 8:
+				old[k] = _signed(g[0x111 + k])
+	match table.spell_class(id):
+		SpellTable.CLERIC:
+			return maxi(cur[0] + old[0], cur[3] + old[3] - 8)
+		SpellTable.DRUID:
+			return maxi(cur[4] + old[4] - 7, 0)
+		SpellTable.MAGE:
+			return maxi(cur[5] + old[5], cur[4] + old[4] - 8)
+		SpellTable.MONSTER:
+			return 12
 	return 6
 
 
