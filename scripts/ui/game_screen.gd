@@ -260,8 +260,14 @@ func tile(col: int, row: int, index: int) -> void:
 	for y in 8:
 		for x in 8:
 			var c := t.get_pixel(x, y)
+			var drawn := c.r8 != 0 or c.g8 != 0 or c.b8 != 0
+			if combat_frame and not _frame.is_empty() and c.a > 0 and c.is_equal_approx(EGA[8]):
+				# Curse's combat palette swaps black and dark grey: the glyphs' black is the screen's grey (left out),
+				# their dark grey shows black (Combat Chat 112: the rope's 30 knot cells, 134 pixels, against main's
+				# frames of Dexam's first menu, ck97 a3, and the high priest's circle, ck103 a5 and a6: now equal).
+				c = EGA[0]
 			# Only inside the screen (Combat Chat 42: release builds don't check set_pixel's bounds).
-			if (c.r8 != 0 or c.g8 != 0 or c.b8 != 0) and col * 8 + x >= 0 and row * 8 + y >= 0 \
+			if drawn and col * 8 + x >= 0 and row * 8 + y >= 0 \
 					and col * 8 + x < img.get_width() and row * 8 + y < img.get_height():
 				img.set_pixel(col * 8 + x, row * 8 + y, c)
 
