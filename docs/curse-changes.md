@@ -295,6 +295,17 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    comes back with READY lit after any command (USE on an unreadied scroll: MUST BE READIED, then READY; film
    `data/c199/sc/use2.mkv` g055-g060); its MenuHorizontal takes Enter for the lit word on the item menu and the VIEW
    page (DOSBox: '.' Enter on TRADE opens TRADE TO?; ours ignored Enter there, Pool's rule). Lab ck113: ours equal.
+   **Main chat 200 (checks 750-754):** **the ending** (ending.pas WinGame, eclvm.pas EclProgram 8): six screens typed
+   into the box as PRINTs over the screen the fight left (animations 74, 75, 77 in the view, the knight's head and body
+   65, BIGPIC 122 in the overland layout, fireworks until a key), then every member healed and up, 0x4CFD 255 (BEGIN
+   refused), the hall's mask 0xFF and the session's free training (victoryStart: TRAIN asks no fee; a load or a new game
+   clears it), and the hall's menu: the game ends at EXIT TO DOS (the "You've won. Save before quitting?" question comes
+   only after a BEGIN, which the won game refuses). `scripts/ui/curse_ending.gd`, game.json "ending" (the words read from
+   GAME.OVR). **The paladin's HEAL and CURE** on VIEW (viewchar.pas; game.json "paladin"; START.EXE's six disease
+   effects at DS 0x996); EffRecentCure's refill at the effect's end (spell_caster.gd). **The hall:** TRAIN works the class
+   stats out again (VIEW's THAC0 at once); the sheet has no portrait; a menu letter leaves menuChoice on its word in charMenu
+   'C D M T H V A R L S B E J' (VIEW's bar then lights its sixth word); BEGIN draws no place line (it comes back with the
+   walking screen).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

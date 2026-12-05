@@ -24,7 +24,7 @@ were equal byte for byte and the screens equal. **Seen** means looked at in DOSB
 | Zhentil Keep, the Dark Shrine, the Cave of the Beholder | built, checked | 709-711, 727, 733-741 |
 | Myth Drannor: the glen, the ruins, the temple of Bane | built, checked | 717, 728-730, 742-749 |
 | The fight with Tyranthraxus | built; its first screen differs (below) | frames only |
-| The ending (after Tyranthraxus) | **not built**: ours plays Pool's closing pages | main chat 200 builds it |
+| The ending (after Tyranthraxus) | built (main chat 200), compared with the Player's film of the original screen by screen; no sealed check (it needs the last fight replayed) | |
 | Dagger Falls (the Beholder Corps) | not on the route; not walked | |
 
 Fights: Combat's traces equal the original's dice on the Player's recorded fights. Five big fights open on a different
@@ -35,8 +35,8 @@ spots along it.
 ## 2. What blocks a test build
 
 1. **Curse's ending** (PROGRAM 8): six screens, then the party healed and raised, the hall's menu (any class trains,
-   no fee), "You've won. Save before quitting?" and the game ends. Ours plays Pool's ending in its place.
-2. **The paladin's HEAL and CURE on VIEW** (lay on hands, cure disease): not built.
+   no fee); the game ends there by EXIT TO DOS. **Built in main chat 200.**
+2. **The paladin's HEAL and CURE on VIEW** (lay on hands, cure disease). **Built in main chat 200** (checks 750, 751).
 3. No known crash. The launcher lists Curse as playable when its folder is found.
 
 ## 3. The paladin and the ranger
@@ -47,7 +47,31 @@ spots along it.
 | Joining: "paladins do not join with evil scum", "too many rangers", "will tolerate no evil" | built, seen (main chat 183) |
 | TRAIN: a ranger over 8 picks a spell and knows the druid spells | built, checked (691) |
 | TRAIN: a paladin's cleric slots (as an earlier class at the class change) | built, checked (690) |
-| TRAIN: a plain paladin 9's cleric slots, a plain ranger 8's slots | built, not checked |
+| TRAIN: a paladin 8 to 9 (its cleric slot), a ranger 7 to 8 (its slots) | built, checked (752, 753; main chat 200) |
 | Caster levels (paladin 9+, ranger 8+) | built (Combat's), not checked in a fight |
-| HEAL (lay on hands) and CURE (cure disease) on VIEW, the 7-day refill | not built (main chat 200) |
+| HEAL (lay on hands) and CURE (cure disease) on VIEW | built, checked (750: HEAL at full HP, CURE ANYWAY; 751: HEAL on a hurt member) |
+| CURE's 7-day refill (the uses come back when the effect ends) | built, checked (754: the effect poked to 3 minutes left, five steps) |
 | The ranger's damage against flagged foes, the paladin's fight rules | Combat's; not checked |
+
+## 4. The note for Jeremy: what to test, what's known broken
+
+**To test** (pick Curse in the launcher; the game's folder holds the DOS files):
+
+- A new party with CREATE: a paladin and a ranger (or cleric/ranger) among them; and ADD with POOL to bring Pool
+  characters in.
+- The route from Tilverton on: the Thieves' Guild, Hap, Ashabenford, Hillsfar, Voonlar, Essembra, Yulash and the Pit,
+  Zhentil Keep and the Cave of the Beholder, Myth Drannor, Tyranthraxus, then the ending and the hall after it.
+- The paladin on VIEW: HEAL (once a day) and CURE (once a week per five levels); TRAIN at the halls for both
+  classes (a ranger over 8 picks a druid spell).
+- Anything that differs from your memory of the original, and any crash (the save and the steps).
+
+**Known broken or unchecked:**
+
+- Five big fights open on a different first screen and turn order than the original (the slug in the Pit, the
+  temple's chapel, Dexam, the high priest, Tyranthraxus); the dice after that agree.
+- The ending: ours shows no "LOADING" line between screens; the fireworks' sparks are random, so they won't match
+  the original spark for spark.
+- Hap's Wizard's Tower is seen, not checked. Dagger Falls isn't walked.
+- The paladin's and ranger's caster levels in a fight, the ranger's extra damage, the paladin's fight rules: built
+  by Combat, not checked against the original.
+- Nobody has played the whole route in ours in one go.

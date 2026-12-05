@@ -172,6 +172,29 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 200: 750-754 (Curse: the paladin's HEAL and CURE, the paladin and the ranger at TRAIN, the cure's refill); Curse's ending
+
+From chk689's or chk691's start (Tilverton, MATHEW paladin 5, MARK ranger 8), poked where said, the original's side from
+a fresh load with the dice 11111111 (`data/c200/ckorig.sh`); saves equal byte for byte, frames equal after the fixes
+(`scr.sh`; ours' automap rows and SEARCH moved by the mini-map, the camp fire's phase are no difference).
+- **750 (none found after the build; Curse new area):** camp, VIEW MATHEW: the bar ITEMS TRADE DROP HEAL CURE EXIT; HEAL,
+  HEAL WHOM? (SELECT at column 12: the prompt ends in a space), End, SELECT (MARK at full HP: HEAL gone from the bar,
+  effect 140 for 1,440 minutes on MATHEW); CURE, SELECT on MATHEW: MATHEW / IS NOT DISEASED, CURE ANYWAY: YES NO (NO
+  lit), Y: the use spent (+0x191 0), effect 141 for 10,080 minutes with its end flag 1; CAMP SAVE.
+- **751 (none found):** TRAVIS poked to 10 HP: HEAL on him, 20 HP (2 a paladin level).
+- **752 (display, input; Curse main path):** MATHEW poked to paladin 8 with 600,000 XP and 1,171 platinum: the hall's
+  TRAIN to 9 (a cleric slot, the eight first-level cleric spells known, HP 49 to 62), VIEW, BEGIN. Found and fixed:
+  VIEW's THAC0 stayed the old figure after TRAIN (the class stats now worked out again at once); the sheet drew a
+  portrait from the hall (Curse's has none); VIEW's bar lit TRADE where the original lit EXIT (a hall letter leaves the
+  shared highlight on its word: V is the sixth of C D M T H V A R L S B E J); the hall's leaving text showed the place
+  line (BEGIN draws none; it comes back with the walking screen).
+- **753 (none found after 752's fixes):** MARK poked to ranger 7: TRAIN to 8 (no spell pick; a druid slot), VIEW, BEGIN.
+- **754 (none found):** MATHEW with no Cure Disease use and effect 141 poked to 3 minutes left: HEAL only on the bar;
+  five steps (30 minutes): CURE back (the effect's end: (5 - 1) div 5 + 1 = 1 use).
+- **Curse's ending** (no check: it needs Tyranthraxus' fight replayed): the dev key `program=8` from chk749's start,
+  ours' screens against the Player's film of the original (p128g1, 648-700 s): the six screens' words and rows,
+  animations 74, 75, 77, the knight's portrait, Shadowdale and the fireworks; then the hall's menu with the party healed.
+
 ## Chat 199: 741-749 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen and ruins)
 
 Each from the Player's save (or the lab's 739 end save, `ck91/F`), the original's side from a fresh load with the dice
