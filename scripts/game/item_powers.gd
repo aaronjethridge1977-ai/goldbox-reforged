@@ -25,9 +25,20 @@ extends RefCounted
 ##       unreadying takes off the first of that id: Flame Tongue 6, Frost Brand 76, Dragon Slayer 75. The save's
 ##       records carry it, so no item lends from its slot.
 ##   4   the aligned sword, as Pool's 0x84.     9   the hammer, as Pool's 0x89.
-##   1 (Ring of Wizardry), 2 (Gauntlets of Dexterity), 5 (Gauntlets of Ogre Power, a Girdle), 6, 8 (an Ioun
-##   Stone: ability <byte 61> + 1), 10-13: abilities worked out from the readied items; not built yet (readying
-##   changes nothing). No Boulder test.
+##   2 (Gauntlets of Dexterity), 5 (Gauntlets of Ogre Power 0, a Girdle 1-6: STR 18/00, 19-24), 8 (an Ioun Stone:
+##       ability <byte 61> + 1 under 18), 10 (DEX - 2), 12 (INT 7), 13 (STR 3, INT 3): readying or unreadying works
+##       the ability out again from the record's permanent score, every readied item and the strength effects
+##       (curse_recalc; Combat Chat 106). Seen in DOSBox (save B, MATHEW, paladin 18/00): READY a Girdle (byte 61 6),
+##       the record's STR 18/18 -> 18/24, exceptional 100 -> 0, the sheet STR 24, THAC0 9, DAMAGE 1D8+13 with the
+##       Flame Tongue; unready, back to 18/00.
+##   1   the Ring of Wizardry: readying doubles the magic-user slots of levels 1-3 as they stand; unreadying works
+##       the five levels out again from the magic-user level alone (one first-level slot, then the class table's gains
+##       for levels 2 and up; an earlier magic-user class counts once active) and the memorized magic-user spells
+##       past a level's new count go, counted from the record's first slot (curse_wizardry). Seen in DOSBox (save B,
+##       PHILIPPE, magic-user 5): READY 4 2 1 -> 8 4 2; unready back to 4 2 1, five memorized Sleeps -> four (the
+##       record's last slot cleared), five still being memorized all kept.
+##   6 (CON + 1, CHA - 1), 8 on CON, 11 (thief skills) and code 2's thief skills: not built yet (readying changes
+##   nothing). No Boulder test.
 
 const LENDS := [0x81, 0x85, 0x88, 0x8A]
 const GAUNTLETS := 0x83
@@ -35,6 +46,8 @@ const ALIGNED := 0x84
 const BOULDER := 0x87
 const HAMMER := 0x89
 const CURSE_EFFECT := 0x80
+const CURSE_ABILITY := 0x100
+const CURSE_WIZARDRY := 0x101
 
 
 static func power(it: GameItem) -> int:
@@ -55,6 +68,8 @@ static func handler(it: GameItem) -> int:
 		0: return CURSE_EFFECT
 		4: return ALIGNED
 		9: return HAMMER
+		1: return CURSE_WIZARDRY
+		2, 5, 8, 10, 12, 13: return CURSE_ABILITY
 	return 0
 
 
@@ -93,6 +108,11 @@ static func changed(m: PartyMember, it: GameItem, readying: bool) -> PackedStrin
 					if int(a.effect) == e:
 						m.affects.erase(a)
 						break
+		CURSE_ABILITY:
+			for k in _curse_abilities(it):
+				curse_recalc(m, k)
+		CURSE_WIZARDRY:
+			curse_wizardry(m, readying)
 		0x81, 0x85, 0x88, 0x8A:
 			# 0x11B35: readying appends a record of the effect (0 minutes, power 12; 0x2BD3C), unreadying removes
 			# the bearer's first record of that type (0x2AF10). So the .SPC carries it, and a computer-run member
@@ -150,3 +170,171 @@ static func _drop_gauntlets(m: PartyMember) -> void:
 			m.affects.erase(a)
 			Strength.ended(m, a)
 			return
+
+
+## The abilities a Curse ability item's readying works out again (STR 0, INT 1, WIS 2, DEX 3, CHA 5; CON not built).
+static func _curse_abilities(it: GameItem) -> Array:
+	match power(it) & 0x7F:
+		2, 10: return [3]
+		5: return [0]
+		12: return [1]
+		13: return [0, 1]
+		8:
+			var k: int = it.raw[61]
+			return [k] if k in [0, 1, 2, 3, 5] else []
+	return []
+
+
+## Curse's ability recalculation (Talonius' Curse fxengine.pas RecalcAbility, read only; Combat Chat 106): ability `k`
+## (STR 0, INT 1, WIS 2, DEX 3, CHA 5) from the game record's permanent score (byte 0x10 + 2k; exceptional STR 0x1D),
+## the readied items with a code above 0 and the effects; the current score (and exceptional STR) set to it.
+static func curse_recalc(m: PartyMember, k: int) -> void:
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x118 or k < 0 or k > 5 or k == 4:
+		return
+	var val: int = rec[0x10 + 2 * k]
+	var exc: int = rec[0x1D]
+	var override := -1
+	var b := 0
+	var e := 0
+	for it in m.items:
+		if not it.readied or power(it) <= 0x80:
+			continue
+		var code := power(it) & 0x7F
+		var par: int = it.raw[61]
+		match k:
+			0:
+				if code == 5 and par <= 6:
+					b = 18 if par == 0 else 18 + par
+					if par == 0:
+						e = 100
+				elif code == 8 and par == 0 and rec[0x10] < 18:
+					b = rec[0x10] + 1
+					e = 0
+				elif code == 13:
+					override = 3
+				if b > val or (b == 18 and e > exc):
+					val = b
+					exc = e
+			1:
+				if code == 8 and par == 1 and rec[0x12] < 18:
+					val += 1
+				elif code == 12:
+					override = 7
+				elif code == 13:
+					override = 3
+			2:
+				if code == 8 and par == 2 and rec[0x14] < 18:
+					val += 1
+			3:
+				if code == 2:
+					var p0: int = rec[0x16]
+					val += 4 if p0 <= 6 else (2 if p0 <= 13 else 1)
+				elif code == 8 and par == 3 and rec[0x16] < 18:
+					val += 1
+				elif code == 10:
+					val -= 2
+			5:
+				if code == 8 and par == 5 and rec[0x1A] < 18:
+					val += 1
+	match k:
+		0:
+			for t in [Strength.STRENGTH, 146, Strength.ENLARGE]:
+				var a := _first_affect(m, t)
+				if a.is_empty():
+					continue
+				var v := _curse_strength(int(a.value))
+				b = v.x
+				e = v.y
+				if t == Strength.STRENGTH and val <= 18 and exc < 100:
+					b = val + b
+					if b > 18:
+						var fighter := false
+						for c in [2, 3, 4]:
+							fighter = fighter or m.level_in(c) > 0 or rec[0x111 + c] > 0
+						if fighter:
+							e = mini(m.strength_exceptional + (b - 18) * 10, 100)
+						b = 18
+				if b > val or (b == 18 and e > exc):
+					val = b
+					exc = e
+			var v := Vector2i(override, 0) if override >= 0 else Vector2i(val, exc)
+			Strength.set_to(m, v)
+			# Curse keeps the percentage at any score (exStrCur: the Girdle's 24 with 0); it counts only at 18.
+			m.strength_exceptional = v.y
+			if m.raw.size() > 0x16:
+				m.raw[0x16] = v.y
+			return
+		1, 2:
+			if not _first_affect(m, 68).is_empty():
+				override = 3
+		5:
+			var a := _first_affect(m, 14)
+			if not a.is_empty():
+				val += int(a.value)
+	m.stats[k] = override if override >= 0 else val
+	if m.raw.size() > 0x10 + k:
+		m.raw[0x10 + k] = m.stats[k]
+	if CharacterSheet.types != null:
+		m.recalculate(CharacterSheet.types)
+
+
+static func _first_affect(m: PartyMember, t: int) -> Dictionary:
+	for a in m.affects:
+		if int(a.effect) == t:
+			return a
+	return {}
+
+
+## A Curse strength effect's power byte as a strength (fxengine.pas StrengthEffectToStrength): 101 or less 18/(v - 1),
+## else v - 100 with no percentage.
+static func _curse_strength(v: int) -> Vector2i:
+	v &= 0x7F
+	return Vector2i(18, v - 1) if v <= 101 else Vector2i(v - 100, 0)
+
+
+## Curse's Ring of Wizardry (Talonius' Curse viewchar.pas ToggleItemEffect, code 1, read only; Combat Chat 106): see
+## the header. The slots live in the game record (magic-user list at 0x137, five levels) and the engine's first three.
+static func curse_wizardry(m: PartyMember, readying: bool) -> void:
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x13B:
+		return
+	var mu := []
+	for k in 5:
+		mu.append(int(rec[0x137 + k]))
+	if readying:
+		for k in 3:
+			mu[k] += mu[k]
+	else:
+		var lvl := CurseTraining.earlier(m) * CurseTraining.old_level(m, 5) + m.level_in(5)
+		var t := ClassTables.shared(GameData.find_game_path())
+		mu = [1, 0, 0, 0, 0]
+		for j in range(2, lvl + 1):
+			if j < t.slot_gain[5].size():
+				var row: Array = t.slot_gain[5][j]
+				for k in mini(5, row.size()):
+					mu[k] += int(row[k])
+		var table := CharacterSheet.spells
+		if table != null:
+			# The record's order is `memorized` from the end (PartyMember.memorized_from_game). A spell still being
+			# memorized isn't counted and stays (its byte carries 0x80; DOSBox: PHILIPPE's five pending Sleeps kept).
+			var seen := [0, 0, 0, 0, 0, 0]
+			for i in range(m.memorized.size() - 1, -1, -1):
+				if m.memorized[i] >= PartyMember.LEARNING:
+					continue
+				var id := m.memorized[i]
+				if table.spell_class(id) != SpellTable.MAGE:
+					continue
+				var l := table.level(id)
+				if l < 1 or l > 5:
+					continue
+				seen[l] += 1
+				if seen[l] > mu[l - 1]:
+					m.memorized.remove_at(i)
+	for k in 5:
+		rec[0x137 + k] = mu[k] & 0xFF
+	m.set_meta(PartyMember.GAME_RECORD_META, rec)
+	m.spell_slots[1] = mu.slice(0, 3)
+	for k in 3:
+		m.raw[0xB5 + k] = mu[k] & 0xFF
+
