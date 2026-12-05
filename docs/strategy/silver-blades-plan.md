@@ -1,0 +1,499 @@
+# Secret of the Silver Blades: the plan for party A
+
+Written by Player 129 (2026-12-05) for Jeremy's review before the Player starts Silver Blades (Lead's note 07:57,
+Jeremy's ideas Decisions 07:20). **Nothing here has been played.** Built on `docs/strategy/silver-blades.md` (the books
+processed by Gold Box Sources 2), the guide (`docs/playbook.md`, the Gold Box method, steps 1-11), the Cluebook and the
+Adventurer's Journal (the OCR in the lab), Talonius' Silver Blades rebuild v1.3 (read only, nothing copied: every rule
+below is in our words), the game's own files (read, never committed) and party A's end save in Curse,
+`p2start/p128h_won`.
+
+Each fact carries its source: *code* (the rebuild or the game's data), *book* (Cluebook or Journal, page), *seen*
+(read from a save or seen in DOSBox), *players* (online players), **open** (nobody has checked it). Riddle answers and
+passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it says "the answer from `.lab`".
+
+## In short
+
+- **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
+  (*code*). Nobody but DURGIN can train at once. **FAELAR is at both his limits** (elf fighter 7 / magic-user 9) and will
+  never gain a level here. DURGIN is the only thief: every trap is his.
+- **The Strength byte trap:** DURGIN arrives with STR 24 (the Girdle's, kept in the record's current byte) but loses it
+  for good at the first Enlarge or Girdle/Gauntlets change: no Enlarge on DURGIN, ever.
+- **Experience comes from treasure, as in Pool** (a gem 250, jewellery 2,200): about 240,000 a member in the Cluebook's
+  piles. Training is one level a visit and loses the rest: **back to town to train after every big find**.
+- **The route is the Cluebook's** (twelve stretches; the gates force the order). Front-line AC goes from -1 in town to
+  -6 in the mines and **-10 at the Dreadlord's door** (Curse's last fight was faced at 2 to 3).
+- **The castle plan rests on scrolls:** Globe of Invulnerability (Marcus's shop, the HQ library) on every magic-user,
+  Disintegrate (the mayor's and Mine 5's), and ALWYN's Harm if she reaches cleric 11. The Dreadlord can't be held,
+  burnt, frozen or Death-Spelled.
+
+## Open questions for Jeremy (each with a recommendation)
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| Q1 | **The play level** (ALTER, LEVEL): monsters' HP is x0.5 at Novice, x1 at Veteran, x1.5 at Champion (*code*) | Novice ... Champion | **Veteran**: the game's default, what the Cluebook's advice is written for, and the original as shipped |
+| Q2 | **Ability gains by export:** the import keeps an item's gain (the record's current byte). Party A's own readied items carry anyway (DURGIN's STR 24, ALWYN's WIS 17). Should the Player also *move* items in Curse before exporting (e.g. the Girdle onto GARRET, a Wisdom stone onto TOMAS for Heal at cleric 11)? | (a) export as party A stands at `p128h_won`, Dust worn off; (b) re-arrange the Curse items first | **(a)**: what a player finishing Curse would carry; (b) is a known trick that game-plays the import |
+| Q3 | **The racial effects:** Silver Blades reads no Curse effects file, so DURGIN loses his dwarf bonuses (Con save, +1 to hit, the giants' defence) and FAELAR his elf Sleep/Charm resistance unless a `<name>.SFX` is supplied. DURGIN's own file renamed carries his correctly; FAELAR's would turn into confusion | (a) no `.SFX` (as the importer gives); (b) DURGIN's renamed, FAELAR none; (c) (b) plus a made FAELAR file | **(b)**: the players' documented way (the transfer guide), with the game's own bytes; (c) is a save edit |
+| Q4 | **The riddles and passwords** (the Dungeon's spirit, the blind mage, the castle's golems): answer from the Cluebook (in `.lab`) or fight / pay the Well 100 gems | answer / fight | **Answer**: the route is the Cluebook's and the answers give more XP than the golems (*book*, p.23) |
+| Q5 | **Vala** (mine 6): a 13th-level fighter NPC with Silver Long Sword +3, Silver Shield +3, Chain +3; she takes a share of every find while along | take her / leave her | **Take her** (the Cluebook: "a very good idea"; she knows the castle, p.43): the lost share is small against her sword |
+| Q6 | **Optional fights:** the ten remorhaz (village 17), the seven purple worms (Dungeon 68), the Drider Base's golem room (27), the Prison of Delight (Sanctum 8) | fight / skip | **Skip** the remorhaz and the seven worms (nothing named there); the golem room and the Prison **only if the XP chart says the levels need them** |
+| Q7 | **Marcus's shop before he is gone** (4x price: 12,000 gp a Globe scroll) | buy at 4x early / wait for the townsmen's 3,000 | **Wait**: the Globes are needed only from Oswulf's gate on, long after Marcus |
+
+
+## 1. The import of party A
+
+### Party A as it left Curse (`p128h_won`, *seen*: the six records decoded byte by byte)
+
+Abilities as permanent / current where they differ (the current one is what an item adds). Everyone at full HP, no
+drain, no bad status.
+
+| Member | Race, sex, alignment, age | Class and level | XP | HP | STR | Other abilities |
+|---|---|---|---|---|---|---|
+| GARRET | human M LG, 40 | fighter 9 | 405,630 | 90 | 18/00 | INT 15, WIS 16, DEX 12, CON 16, CHA 14 |
+| DURGIN | dwarf M NG, 82 | fighter 8 / thief 9 | 162,777 | 49 | **18/00 / 24** (the Girdle) | DEX **13 / 16** (Gauntlets of Dexterity, an Ioun Stone), INT 13, WIS 18, CON 15, CHA 15 |
+| ALWYN | human F LG, 43 | cleric 9 | 339,867 | 64 | 16 | WIS **16 / 17** (an Ioun Stone), DEX 14 / 15 (Gauntlets), INT 15, CON 15, CHA 14 |
+| TOMAS | human M NG, 42 | cleric 9 | 357,123 | 49 | 18/00 | INT 13 / 14 (an Ioun Stone), WIS 16, DEX 14, CON 15, CHA 15 |
+| NESSA | human F NG, 50 | magic-user 10 | 345,758 | 50 | 15 | INT 16, WIS 18, DEX 14, CON 16, CHA 13 |
+| FAELAR | elf M CG, 201 | fighter 7 / magic-user 9 | 184,385 | 42 | 18/27 | INT 15, WIS 13, DEX 13, CON 15, CHA 17 / 18 (an Ioun Stone) |
+
+**Spell books** (*seen*): ALWYN and TOMAS know every cleric spell of levels 1-5; NESSA's book holds 36 spells of levels
+1-5 (Cone of Cold, Cloudkill, Feeblemind, Hold Monster, Ice Storm, Fire Shield among them); FAELAR's 19 (Fireball,
+Haste, Minor Globe, Hold Monster among them).
+
+### What Silver Blades does with them (*code*: the rebuild's import, saveload.pas and chargen.pas; not yet seen in DOSBox)
+
+| | What happens |
+|---|---|
+| **Kept as they are** | name, race, sex, alignment, age, class, every class level, **XP (no cap, no raise to level 8)**, maximum and current HP, rolled HP, saving throws, thief skills, status, **both bytes of every ability** (permanent and current) and both Strength percentiles |
+| **Worked out again on loading** | THAC0, attacks, saves, thief skills, spell slots (clerics by the *current* Wisdom, magic-users by the current Intelligence), AC, movement |
+| **Limited** | only the permanent Strength byte, to the race's maximum (18 for all three 18-Strength males): nothing changes for party A |
+| **Lost** | **every item, all money** (GARRET's and TOMAS's 1,056 platinum each: nothing carries, nothing is given), every memorized spell, every effect (Curse's .FX file is not read) |
+| **The spell book** | copied, except a few Curse spells whose numbers Silver Blades reuses (Animate Dead, Restoration, the magic-user's Bestow Curse): party A knows none of them, so **its books carry whole** |
+| **Party rules** | at most six player characters (plus two NPCs); party A passes |
+
+**The Strength byte trap (and the other ability gains).** An ability raised by a readied item lives in the *current*
+byte, and the import copies it. So **DURGIN arrives with STR 24 if he is exported wearing the Girdle**, ALWYN with WIS
+17, and so on, with no item. But Silver Blades works Strength out again from the permanent byte whenever a Girdle or
+Gauntlets of Ogre Power is readied or put away, Enlarge or Strength begins or ends on him, a disease is cured, or Remove
+Curse frees an item: **the first Enlarge on DURGIN drops him to 18/00 for good.** Dexterity, Wisdom, Intelligence and
+Charisma gains last far longer (only Remove Curse's recount, a Feeblemind cure or Raise Dead redo them). *code*
+(fxengine.pas, viewchar.pas, magic.pas, camp.pas, temple.pas) + *players* (the transfer guide: "ability gains from
+readied items stay")
+
+**What the import means for each member** (*code*: the hall's limits, silver-blades.md Inbox)
+- **GARRET, NESSA, ALWYN, TOMAS (humans):** every class to 15 now. GARRET (405,630) needs 500,001 for fighter 10; NESSA
+  (345,758) 375,001 for magic-user 11; the clerics (339,867, 357,123) 450,001 for cleric 10. **Nobody but DURGIN can
+  train at the start.**
+- **DURGIN (dwarf fighter / thief):** fighter stops at 9 (Strength 18), thief goes to 18; he can train thief 10 at once
+  (160,001). He is the party's only thief: **every trap in section 5 is his**.
+- **FAELAR (elf fighter 7 / magic-user 9): at both his limits** (fighter 7 with Strength 18; magic-user 9 with
+  Intelligence 15). He gains nothing more in Silver Blades, and as a two-class member he still takes a full share of
+  every find and earns half of it. He stays useful (4/3/3/2/1 slots: Fireball, Haste, Minor Globe, one Hold Monster),
+  but he never grows. An elf can't be raised: his death is always a reload.
+- **ALWYN needs Wisdom 17 for Heal and Harm** (6th level, at cleric 11; *book*, Journal p.55): she has it only by the
+  Ioun Stone's current byte, which the import keeps. TOMAS (WIS 16) never gets 6th-level spells.
+- **Ages:** humans 40-50, FAELAR 201, DURGIN 82: nobody is near old age (*book*, Journal p.3 warns of Haste); Haste
+  still ages a year a cast (*code*, effhndlr.pas).
+
+### What to do in Curse before exporting
+
+1. **Rest until the Dust has worn off** (all six carry it, 84-173 minutes left): a renamed effects file would turn it
+   into Faerie Fire, and without one it is lost anyway. *code*
+2. **Leave the ability items readied** (DURGIN's Girdle, Gauntlets and Ioun Stone; ALWYN's stone and Gauntlets;
+   TOMAS's and FAELAR's stones): their current bytes are what carries. This is what a player who exported at the end of
+   Curse would get, so it is the original's behaviour. Whether to *add* gains (readying another member's item before the
+   save, e.g. the Girdle on GARRET for the export) is question **Q2**.
+3. **Nothing else to spend:** money and items are lost whatever is done (*code*).
+4. **The export:** the import lists only `.GUY` files of exactly 422 bytes in Silver Blades' SAVE folder, by the name
+   inside. Removing each member from the party in Curse writes his `.GUY`; or copy `CHRDATHn.SAV` to `<NAME>.GUY`.
+   Then in Silver Blades: remove the ready-made party, ADD CHARACTER, FROM WHERE: CURSE. *code* (correction to
+   silver-blades.md section 1: not the `.SAV` files, and effects come only from a `<name>.SFX`)
+5. **The racial effects:** without a `.SFX`, DURGIN loses his dwarf effects (the Constitution save bonus, +1 to hit, the
+   giants' defence) and FAELAR his elf Sleep and Charm resistance, because Curse's effect file is never read. DURGIN's
+   own `.FX` renamed to `DURGIN.SFX` (after the Dust and the Flame Tongue effect are gone) carries his three dwarf
+   effects with the same meaning; **FAELAR's must not be renamed** (his elf resistance's number means confusion in
+   Silver Blades). Question **Q3**. *code* (both games' effect tables)
+
+**Seen-in-DOSBox check, first thing:** each sheet after the import against this table; DURGIN's STR 24, then 18/00
+after an Enlarge ends; ALWYN's WIS 17; FAELAR not berserk; the books whole.
+
+## Before the first step: the lab and the charts (the next Player run's work, nothing played)
+
+1. **The lab's game setting** (as Curse's in Player 89-90): a private copy of the GOG folder in the lab
+   (`~/gbr/player_lab/sbroot`, empty SAVE, its own DOSBox config on display :97); the tools' `OP_GAME=silver` row in
+   `orig.py`'s `GAMES` and `hooks.py`'s `HOOKS` (the random-number routine and seed, the key wait, the party head, the
+   record's offsets, the square and facing, the scripts' variables), each address found in DOSBox and checked against
+   the rebuild's routine, as Curse's were. Silver Blades' character file is 439 bytes (Curse's 422). The GOG copy has
+   SSI's copy-protection check removed (*code*: the rebuild's README); if a word is still asked, the answers are in
+   `.lab`. Party A's Curse save is copied into the lab's SAVE folder under its own letter (CHRDATH*), after clearing
+   any older CHRDATH* there (Combat 110's finding: a stale .FX loads onto the wrong member).
+2. **The import, in DOSBox, checked byte by byte** against section 1's table (what carries, the Strength line, HP, the
+   spell book): the first thing played, and the plan's section 1 corrected from what is seen.
+3. **The XP chart from the scripts** (the method's step 3): every TREASURE's coins, gems and jewellery by area and
+   stretch, the mines' gem bags and digging squares, and the fixed fights' monsters' worth. Main's `docs/gear-maps.md`
+   has the items; the money is the missing half. Then the XP projection a member, stretch by stretch, and the markers
+   (steps 5-6).
+4. **The level each stretch needs** is set from that chart (step 5); the entry-level floors in section 2 are a
+   first estimate until then.
+
+## 2. The route
+
+### What gives experience (the method's step 2) and what that means
+
+- **Treasure gives experience when it is found, as in Pool:** every gold piece 1, platinum 5, **a gem 250, a piece of
+  jewellery 2,200**, and 400 for each plus on a magic item; the total is split evenly over the party (NPCs count), then
+  a single-class member with a high prime requisite gets 10% more, a multi-class member half (two classes) or a third.
+  The same routine runs after a fight and after a scripted find with no monsters, so a pile in a room pays like a
+  pile after a fight. *code* (postcbt.pas, the loot and award routines; eclvm.pas, the COMBAT opcode's no-monster arm)
+- **The bonus thresholds in the code** (not the Journal's 16): cleric Wisdom 15+, fighter Strength 16+, magic-user
+  Intelligence 16+, thief Dexterity 16+, paladin Strength and Wisdom 16+, ranger Strength, Intelligence and Wisdom 16+.
+  *code* (same routine)
+- **Silver Blades is a gem game:** the Cluebook's fixed piles alone come to about **1.4 million experience, about
+  240,000 a member** (the gems and jewellery listed in its area notes, counted by stretch below; the mines' loose bags of
+  100-200 gems, the digging, the items' pluses and the monsters' own worth come on top). The Temple of Tyr's treasury
+  alone (200 gems, 50 jewellery) is **160,000**, the Dungeon's teleporter fight at 54 (400 gems) 111,000. *book*
+  (Cluebook pp.6-51) counted by the code's rule; the exact chart from the scripts (the method's step 3) is **open**: the
+  first job before play (see "Before the first step").
+- **Training is free, one level a visit:** a member with experience for two or more levels trains one and **keeps one
+  point short of the level after next; the rest is lost**. *code* (chargen.pas, the training routine) + *book* (Manual
+  p.7). New Verdigris' hall (town 5) is the only hall in the Cluebook. **So: go back to town and train after every big
+  find** (the Temple's treasury, Mine 3's and 4's rooms, the Dungeon's 54 and 45): one find can be worth more than a
+  level, and an untrained second level is thrown away. The Well's teleporters make the trip short once its dragon is
+  dead (town 2 to Well 1, Well 5 to the Temple of Tyr).
+- **A magic-user who trains picks a new spell for the book** at every level gained (and a ranger above 8). *code*
+  (chargen.pas, the training routine)
+- **The play level** (ALTER, LEVEL: Novice, Squire, Veteran, Adept, Champion) scales every hostile monster's hit points
+  by (level + 2) / 4: half at Novice, full at **Veteran (the default)**, half again at Champion; the Cluebook adds rests
+  interrupted and flights failed more often at the harder levels. *code* (eclvm.pas, the monster-loading opcode;
+  gameinit.pas sets Veteran) + *book* (Cluebook pp.14, 37-51). The plan assumes Veteran (question Q1).
+
+### The order
+
+The Cluebook's order (pp.2-4), which is also the only order the gates allow: the Well first (its dragon opens the
+teleporters), then the town's traitor and the Ruins (the Amulet of Eldamar, needed to see the Dungeon's keys), then the
+mines (the Ring of Tyr, the staff), then up the Dungeon (the three keys), the crevasses and the village, and the castle
+(the staff lets the party in, the keys open the Sanctum). *book*
+
+| # | Stretch | Gate to enter | Main pickups | Piles' XP (a member of 6) | Ends with |
+|---|---|---|---|---|---|
+| 1 | **New Verdigris** (town) | the import; train | the mayor's twelve gifts and 20 gems; mirrors and canaries (the old man's scroll and Cloak: **open**, section 3) | 0 | everyone trained, armed, mirrors and canaries in packs |
+| 2 | **The Well of Knowledge** | stretch 1 done | Well 22's eight items (two Plate +2-class suits, two Shields +2, Long Sword +2, Wand of Ice Storm, Necklace); the dragon's Bracers AC 4, Potion of Speed, Composite Long Bow +2 | ~7,500 | the Ancient Red Dragon dead (the teleporters open) |
+| 3 | **Marcus; the Ruins; the Black Circle HQ** | the Well's dragon dead; trained | the Ruins' Flail +2, Ring of Protection +2, Wand of Fireballs, Shield +2 (2), Leather +5 (5), **the Amulet of Eldamar**, Cloak of Displacement, Ring of Invisibility, Plate +2, Long Sword +2 (13); the HQ's Girdle of Giant Strength, Bracers AC 3, Wand of Lightning (25) | ~19,000 | Marcus gone, his house's assassins dead, the HQ's Inner Sanctum won |
+| 4 | **The Temple of Tyr; Mines 1-8** | trained after stretch 3 | Temple 7's Chain +3, two Shields +3, Bracers AC 4 and the rest; the Ring of Tyr; Mine 1's Plate +3, Long Sword +3, Shield +3, Ring of Fire Resistance; Mine 2's Periapt and Wand of Fireballs; Mine 3's **Boots of Speed**, Mace +4, Ring of Protection +2; Mine 4's Ring of Protection +3; Mine 5's Stone of Good Luck and scrolls; Mine 6's Vala and the Eyes of Charming; Mine 7's **Ring of Wizardry**, Bracers AC 3, three wands; Mine 8's **Banded Mail +5**, Cloak, Long Sword vs. Giants; the eight staff pieces | ~74,000 + the mines' gem bags | the staff mended by Derf; **train at least twice on the way** (the Temple's treasury alone is 26,700 a member) |
+| 5 | **Mines 9-10** | the staff whole; healed (the teleporter at Mine 8, 82 costs 25-30 each and drops the party among ten umber hulks) | none named | patrols only | the force wall's artifact destroyed; the wheel lift to 10; the Dungeon's breach |
+| 6 | **The Dungeon, levels 10-7** | the Amulet carried | Dungeon 6's Bracers AC 3, Fine Long Bow; 10's Plate +3, Shield +3, Arrows +4; the Brass Key (22) | ~67,000 with stretch 7 | the riddles or the golems; level 7 reached |
+| 7 | **The Dungeon, levels 6-1; the Drider Base** | trained after stretch 6 (via the Dungeon's teleporters to the Well: 7, 15, 37, 49) | 39's **Silver Key**, **Bracers AC 2**, Wand of Paralysis, Necklace; 45's Flail +4, Shield +4, Plate +3, Long Sword +3; 55's Scimitar +4 and the blind mage's cache; the Gold Key (66); the Drider Base's Chain +3 and its rooms | (above) | the three keys; Sir Deric's mission; the exit to the crevasses |
+| 8 | **The Western Crevasses** | trained | random items only | ~34,000 with 9-10 | the Phlan clerk rescued; the village's door |
+| 9 | **The Frost Giant Village** | Resist Cold ready | the king's treasure: **Long Sword +4, Shield +4, Plate +4**, Dagger +3, three Potions of Extra Healing | (above) | the king convinced |
+| 10 | **The Eastern Crevasses; the castle gate** | the staff; trained; the full buff routine for 8 and 14 | Oswulf's **Silver Long Sword +5 and Silver Shield +5** (16) | (above) | Oswulf's spirit passed |
+| 11 | **The Castle's entrance and middle level** | Vala's or the thief's trap work (below); the password from `.lab` for the golems | middle 15's Hammer +4, **Scimitar +5**, Bracers AC 3; 10's Shield +2, Trident +3, Wand of Paralysis; 1's Elixir, Speed, Long Bow +2; 20's potions | ~37,700 with 12 | the stairs to the Sanctum |
+| 12 | **The Dreadlord's Sanctum** | everything worn (section 3's last column); every key; trained | 19's **Plate +5, Shield +5, Long Sword +5, Girdle of Giant Strength** (the Golden Warrior); the Dreadlord's Ring of Protection +3, Cloak, Ring of Invisibility | (above) | the Dreadlord; the Vault of the Soul (24): the end |
+
+The XP column is the Cluebook's fixed piles by the code's rule (gems, jewellery, coins; no items, bags, digging or
+monsters), split six ways; Vala (and Sir Deric in the Drider Base) take a share while they are in the party. *book* +
+*code*
+
+**Entry levels: a floor from the piles alone** (each member's XP from section 1, plus the piles column split six
+ways, plus the 10% bonus for GARRET, the clerics and NESSA, half for DURGIN and FAELAR; *code* for the rules, *book*
+for the piles). The monsters' own worth comes on top and is **open** until the chart (the method's step 3), so these are
+floors, not the projection:
+
+| At the start of | GARRET (fighter) | DURGIN (F / thief) | ALWYN (cleric) | TOMAS (cleric) | NESSA (MU) | FAELAR |
+|---|---|---|---|---|---|---|
+| 1-2 (the import) | 9 | 8 / 9 (thief 10 at once) | 9 | 9 | 10 | 7 / 9 (capped) |
+| 4 (the mines) | 9 | 8 / 10 | 9 | 9 | 10 | capped |
+| 6 (the Dungeon) | 10 (from ~516,000) | 8 / 10 | 10 (~450,000) | 10 | **11** (~456,000) | capped |
+| 11 (the castle) | 10 | 9 / 11 (casts MU scrolls) | 10 | 10 | 11 | capped |
+| the Dreadlord | 10 (~650,000) | 9 / 11 | 10 (~600,000) | 10 | 11 (~616,000) | capped |
+
+What the floor says: **the plan's two big spells depend on the monsters' XP**: ALWYN's Harm and Heal need cleric 11
+(675,001) and NESSA's Death Spell magic-user 12 (750,001); the piles alone bring neither. The chart decides whether the
+side trips (below) are needed to reach them before the castle; **the gear gates don't depend on it**: the scrolls
+(Globe, Disintegrate) and the +3-to-+5 weapons and armour carry the castle plan at these levels.
+
+**Side trips worth their time** (not needed to win, *book*): the mines' guarded rooms (Mine 2 12-17, Mine 3 32-36, Mine
+4 42-47: two random items and 18-42 gems each, ~150,000 in all); the Prison of Delight (Sanctum 8: 8,000 platinum, 80
+gems, 30 jewellery, eight items; touching the treasure starts six iron golems and six driders: last, with the party at
+its best); the Frost Giant Village's white dragons (30-31: five ancient ones, five random items, 67 gems, 15 jewellery).
+
+**Where to rest** (*book*, Cluebook pp.5-51): the town (once Marcus is gone), the Temple of Tyr (completely safe; Derf
+heals free once the staff is mended), the Well after its dragon, the Drider Base's storeroom (4), the Prison of Delight
+(Sanctum 8, if nothing is touched). Everywhere else a FIX or a memorize usually gets through.
+
+## 3. The equipment plan (the method's step 10)
+
+Every item is from the game's own scripts and item files (main's `docs/gear-maps.md` and this run's reading of ITEM*.DAX
+and ECL*.DAX, *code*), checked against the Cluebook (*book*); nothing seen in play yet. The scripts disagree with the
+books four times: **the old man in town (3) gives nothing in the scripts** (the Cluebook's breath scroll and Cloak are
+in the item files but no script hands them out: check in DOSBox); **Well 22 holds eight items, not two**; Dungeon 10
+also holds Plate +3, a Shield +3 and a Composite Long Bow +2; **the mayor gives twelve items and 20 gems, no coins**.
+Three corrections to `silver-blades.md` (for its Inbox): the scroll library is HQ 21 (not the Temple's 21), Oswulf's
+tomb is Mine 8, 81 (not level 9), the mayor's list has twelve items.
+
+### The AC rules (*code*)
+
+- Body armour and bracers don't add: the better one counts. A shield gives 1 + its plus. A Cloak of Displacement gives 2.
+- **A Ring of Protection counts only with non-magical body armour (or bracers), and only the best ring counts.** So
+  rings go to the magic-users, never to a fighter in magic armour.
+- Dexterity: 15 gives 1, 16 gives 2 (ALWYN 1, DURGIN 2 with the import's current bytes; everyone else 0).
+
+### The shops (New Verdigris; *code*: the price is the item's value times the shop's level)
+
+- **The armoury (town 9):** leather 5 gp, banded mail 90, a shield 10, long bow 60, arrows 1 for 10, mace 8, broad sword
+  10, **mirror 20, canary 10**. No plate, no long swords, no healing potions anywhere in the game's shops.
+- **Marcus's shop (town 10), four times dearer until he is gone:** a Wand of Magic Missiles, Arrows +1, a magic-user
+  scroll and a cleric scroll (three fixed spells each: section 4), the Dart of the Hornet's Nest. After Marcus, the
+  townsmen sell at a quarter of that, once a visit.
+- **Money at the start:** the import brings none and the mayor gives 20 gems; **how the armoury is paid** (gems as
+  money, or selling the spare Leather +1 / Halberd +2) is **open**: the first thing to see in town.
+
+### Who wears what, pickup by pickup
+
+| Stretch: where | Get | Put on |
+|---|---|---|
+| 1: the mayor (town 1) | Plate Mail +1, Shield +2, Long Sword +1 | GARRET |
+| | Gauntlets of Ogre Power | **ALWYN** (STR 16 -> 18/00). **Never DURGIN or GARRET:** readying them on DURGIN works his Strength out again from 18/00 and loses the import's 24 (section 1) |
+| | Scale Mail +2 | DURGIN |
+| | Mace +1 | ALWYN |
+| | Bracers AC 6, the magic-user scroll (scribe it), Wand of Ice Storm (4 charges) | NESSA |
+| | Halberd +2, Leather +1, 30 Arrows +1 | Arrows to FAELAR; the rest spare (or sold) |
+| 1: the armoury | banded mail and a shield each for ALWYN, TOMAS, FAELAR; a shield for DURGIN; a mace (TOMAS), broad sword (DURGIN), long bow (FAELAR); **a mirror for all six, two canaries** | as listed |
+| 2: Well 22 (any choice gives all eight) | Plate Mail +2, Long Sword +2 | GARRET (his Plate +1 to TOMAS, Long Sword +1 to FAELAR) |
+| | Banded Mail +2, Shield +2 | ALWYN |
+| | Shield +2, Mace +2, Necklace of Missiles | TOMAS |
+| | Wand of Ice Storm (12) | FAELAR |
+| 2: Well 20, the dragon | Bracers AC 4 | NESSA |
+| | Composite Long Bow +2 | FAELAR |
+| | Potion of Speed | kept (section 5) |
+| 3: Ruins 2 | Shield +2 | FAELAR |
+| | Ring of Protection +2, Wand of Fireballs | NESSA |
+| 3: Ruins 5 (SEARCH the bier) | Leather Armor +5, Dagger +2 | DURGIN (the thief's armour: backstab needs leather; *book*, Journal p.11) |
+| 3: Ruins 13, the dragon | **the Amulet of Eldamar** | anyone (a flag) |
+| | Cloak of Displacement | **NESSA** (the main caster, 50 HP) |
+| | Plate Mail +2 | FAELAR |
+| | Long Sword +2, Ring of Invisibility | DURGIN |
+| 3: HQ 14, 25 | Girdle of Giant Strength | GARRET |
+| | Bracers AC 3, Dart of the Hornet's Nest | NESSA |
+| | Wand of Lightning | FAELAR (for the iron golems: it slows them) |
+| 4: Temple 7 | two Shields +3 | GARRET, DURGIN |
+| | 2 Potions of Extra Healing, Potion of Invisibility; Chain +3, Bracers AC 4, axes, Dagger +3, Morning Star +2 | potions kept; the rest spare |
+| 4: Mine 1, 11 | Plate Mail +3, Shield +3 | ALWYN |
+| | Long Sword +3, Ring of Fire Resistance | GARRET |
+| | 20 Arrows +2 | FAELAR |
+| 4: Mine 2, 21 | Periapt of Health | DURGIN |
+| | Wand of Fireballs | FAELAR |
+| 4: Mine 3, 31 | **Boots of Speed** | GARRET (he must reach the Dreadlord) |
+| | Mace +4 | ALWYN |
+| 4: Mine 4, 41 | **Ring of Protection +3** | NESSA (the +2 spare) |
+| 4: Mine 5, 51 | Stone of Good Luck | NESSA |
+| 4: Mine 6, 61 | Eyes of Charming | FAELAR (CHA 18) |
+| | Necklace of Missiles | ALWYN |
+| 4: Mine 7, 71 | **Ring of Wizardry**, Quarterstaff +3 | NESSA |
+| | Wands of Ice Storm, Lightning, Paralysis | FAELAR, NESSA |
+| 4: Mine 8, 81 | **Banded Mail +5**, Cloak of Displacement | GARRET (his Plate +2 to TOMAS) |
+| | Long Sword vs. Giants | GARRET, carried; readied for the giants (stretches 8-12) |
+| 6: Dungeon 10 | Plate Mail +3, Shield +3 | TOMAS |
+| | 6 Arrows +4 | FAELAR |
+| 7: Dungeon 39 | **Bracers AC 2**, Wand of Paralysis | NESSA |
+| 7: Dungeon 45 | Shield +4 | GARRET (his +3 to FAELAR) |
+| | Plate Mail +3 | FAELAR |
+| | Long Sword +3 | DURGIN |
+| | Flail +4 | TOMAS |
+| 7: Dungeon 55 | Quarterstaff +4, Darts +3 | NESSA |
+| | Staff Sling +3 | TOMAS |
+| 9: the village king (13) | Plate Mail +4, Long Sword +4 | GARRET |
+| | Shield +4 | ALWYN |
+| 10: Oswulf (16) | **Silver Long Sword +5, Silver Shield +5** (the shield reflects gazes) | GARRET (his Shield +4 to DURGIN, Long Sword +4 to DURGIN) |
+| 11: castle middle 15 (the amulet from 18 first) | Scimitar +5 | DURGIN (the backstab blade) |
+| | Hammer +4 | TOMAS |
+| 12: Sanctum 19, the Golden Warrior | **Plate Mail +5** | GARRET (his Plate +4 to ALWYN) |
+| | Shield +5 | TOMAS |
+| | Long Sword +5 | FAELAR |
+| | Girdle of Giant Strength | ALWYN (her Gauntlets off) |
+| 12: Sanctum 22, the Dreadlord | Cloak of Displacement | ALWYN, before the Vault |
+
+The magic-users' rings: NESSA wears the Ring of Protection and the Ring of Wizardry (two rings). Spares are carried only
+while they are worth XP or a swap; the rest stays in the Vault in town.
+
+### The ACs at each marker (worked out by the code's rules; to be checked on the sheets)
+
+| End of stretch | GARRET | DURGIN | ALWYN | TOMAS | FAELAR | NESSA |
+|---|---|---|---|---|---|---|
+| 1 (town) | -1 | 1 | 2 | 3 | 3 | 6 |
+| 2 (the Well) | -2 | 1 | -2 | -1 | 3 | 4 |
+| 3 (Ruins, HQ) | -2 | 0 | -2 | -1 | -2 | -1 |
+| 4 (the mines) | -6 | -3 | -5 | -2 | -2 | -2 |
+| 7 (the Dungeon) | -7 | -3 | -5 | -4 | -4 | -3 |
+| 9 (the village) | -8 | -3 | -6 | -4 | -4 | -3 |
+| 10 (the gate) | -9 | -4 | -6 | -4 | -4 | -3 |
+| 12 (the Dreadlord's door) | **-10** | -4 | -7 (-9 with the Cloak after him) | -6 | -4 | -3 |
+
+Curse's last fight was faced at ACs 2 to 3 (the guide's step 10): here the front line is at -6 or better from the mines
+on. DURGIN stays high because he wears leather for the thief's work and the backstab; **whether armour cuts his thief
+skills in Silver Blades' code is open**: if it doesn't, he wears Plate +3 between trapped stretches (-7). The ACs assume
+the import's Dexterity bytes (section 1).
+
+## 4. The spell plan (the method's step 11)
+
+### The rules that matter (*code*, the rebuild's magic, camp and class routines; the monster records MON1CHA/MON1SPC)
+
+- **Slots a day:** magic-user 10: 4/4/3/2/2; 11: 4/4/4/3/3; 12: 4/4/4/4/4/1; 13: 5/5/5/4/4/2; 14: +one 7th. Cleric 9:
+  4/4/3/2/1; 10: 4/4/3/3/2; 11: 5/4/4/3/2/1; plus Wisdom's extras (13 and 14 a 1st each, 15 and 16 a 2nd each, 17 a
+  3rd, 18 a 4th), and **no 6th-level slots below Wisdom 17**. 6th-level magic-user spells need Intelligence 12, 7th 14.
+- **The Ring of Wizardry doubles 5th-level magic-user slots only** (NESSA at 11: 3 -> 6 Hold Monsters or Cloudkills).
+  Confirms the Cluebook (p.60).
+- **A human magic-user can't cast in body armour; a demi-human can** (FAELAR casts in plate). A thief of 11+ casts from
+  magic-user scrolls (DURGIN from thief 11).
+- **Learning:** one free pick at every magic-user level trained; scribing from a scroll needs a slot of that level and
+  always works (no roll); **casting from a scroll has no level check** (after Read Magic): NESSA at 10 can cast Globe of
+  Invulnerability, Delayed Blast Fireball or Power Word Stun from a scroll.
+- **Memorizing:** 4 hours if every spell is 1st-2nd level, else 6, plus 15 minutes a spell level (5th-7th: 6 hours,
+  not Curse's 8).
+- **Hold Person fails on every non-human foe** (it works on the Black Circle's men, Banite priests, Dread Guards).
+  **Hold Monster**: up to four targets (save -3 on one, -1 on two).
+- **Cloudkill:** kills 4 HD or less outright, 5 HD saves at -4, 6 HD normally, **7 HD and up untouched (the whole party
+  can stand in it)**. **Death Spell:** no save, no magic resistance, a budget of 8-160 hit-dice points; **9 HD and up is
+  immune, and it kills party members of 8 HD or less inside its radius** (DURGIN, FAELAR): never on the party's own
+  squares.
+- **Minor Globe / Globe of Invulnerability** cancel spells of level 3 or less / 4 or less, **friendly ones too**: buff
+  first, globe last. Ice Storm (4th) passes a Minor Globe; Delayed Blast Fireball (7th) passes both.
+- **Power Word Stun** goes by current HP: 30 or less 4d4 rounds, 60 or less 2d4, 90 or less 1d4, above 90 nothing.
+- **Harm:** touch, no save, no to-hit roll: the target is left at 1-4 HP. **Heal** needs Wisdom 17 (ALWYN only).
+- **Magic resistance** (driders 15, the Lizard King 20) falls by 5 a caster level below 11. Disintegrate and Flesh to
+  Stone seem to skip it (**open**: a DOSBox look).
+
+### What each foe takes (*code*: the monster records)
+
+| Foe | HD | Works | Doesn't |
+|---|---|---|---|
+| Red dragons (hatchling / sub-adult / ancient) | 7 / 11 / 15 | Fireball (no fire immunity in the data), Ice Storm, Hold Monster; Death Spell and Cloudkill on hatchlings only | Hold Person |
+| Driders (MR 15) | 8 | **Death Spell**, Hold Monster, Fireball; their own spells (Magic Missile, Stinking Cloud, Lightning, Fear) all stop at a Minor Globe | Hold Person, Cloudkill |
+| Iron golems | 18 | nothing: every spell is cancelled; **Lightning slows them 3 rounds, fire heals them**; only +3 weapons | Fireball, Delayed Blast |
+| Storm giants | 15 | Fireball, Ice Storm, Hold Monster, Disintegrate; their Lightning Bolts stop at a Minor Globe | Death Spell, lightning |
+| Fire / frost giants | 11 / 10 | the other element, Hold Monster | their own element |
+| Remorhaz, purple worms | 14 / 15 | Hold Monster, damage, Power Word Stun (1d4 rounds) | Death Spell, Cloudkill |
+| Medusae, basilisks, cockatrices | 6 / 6 / 5 | **Cloudkill**, Death Spell, Hold Monster; mirrors | — |
+| Umber hulks | 10 | Hold Monster, damage | Death Spell |
+| Lizard men | 2 | Cloudkill, Sleep, Death Spell (~10 a cast) | — |
+| Banite priests | 12, human | **Hold Person**, Fireball, Ice Storm; their Hold Person is inside a Minor Globe's reach | Death Spell, Cloudkill |
+| **The Dreadlord** | 18, 135 HP | **Magic Missile, Harm** (ALWYN, cleric 11), Disintegrate / Flesh to Stone, Feeblemind; weapons | fire, cold, lightning, sleep, charm, fear, **hold**, poison, Death Spell, Slay Living, Stinking Cloud. His own: Magic Missile, Stinking Cloud, Lightning, Ice Storm, Hold Monster: **a Globe of Invulnerability stops all but his Hold Monster** |
+
+### The scrolls (fixed ones; *code*: ITEM*.DAX and the scripts)
+
+| Scroll | Where | Use |
+|---|---|---|
+| MU: Stone to Flesh, Disintegrate, Lightning Bolt | the mayor (stretch 1) | NESSA keeps it unscribed: **Disintegrate for the Dreadlord**, Stone to Flesh for a stoned member mid-castle |
+| MU: Globe of Invulnerability, Delayed Blast Fireball, Cloudkill; cleric: Cause Serious, Flame Strike, Slay Living | **Marcus's shop** (4x price, 12,000 gp, until he is gone; then 3,000 from the townsmen) and the HQ library (21) | **the Globe scrolls for every magic-user before the Dreadlord, Oswulf's gate and the storm giants**; Delayed Blast for the castle's giants |
+| MU: Confusion, Dimension Door, Minor Globe | the HQ library (21) | scribe Dimension Door (NESSA) |
+| MU: Cone of Cold, Minor Globe, Power Word Stun | Mine 2, 21 | Power Word Stun kept for a remorhaz or worm |
+| cleric: three Raise Dead; MU: Feeblemind, Cone of Cold, Disintegrate; MU: Stone to Flesh, Flesh to Stone, Mass Invisibility | Mine 5, 51 | Raise Dead for a fighter's death after a won fight; Disintegrate for the Dreadlord |
+| MU: Dimension Door, Fear, Fumble; MU: Charm Monsters, Ice Storm, Power Word Stun | the Drider Base library (22, SEARCH) | |
+| Protection from Dragon Breath | the Ruins' bier (5) (the old man's: **open**) | the Eastern Crevasses' red dragons |
+
+No fixed scroll holds Death Spell or Hold Monster; they come from training picks. Whether Marcus's (or the townsmen's)
+scrolls can be bought again and again (the shop gives a copy) or once a visit is **open**: the plan needs only six
+Globes.
+
+### Who learns what
+
+| Caster | Now | Learns | Memorizes, the usual day | For the hard fights |
+|---|---|---|---|---|
+| **NESSA** (MU 10, INT 16; human: bracers only) | levels 1-5 (36 spells: Cloudkill, Cone of Cold, Feeblemind, Hold Monster, Ice Storm, Fire Shield ...) | at 11 (375,001): Dimension Door if not scribed, else any gap; **at 12 (750,001): Death Spell**, then Globe of Invulnerability at 13 | Magic Missile x4; Stinking Cloud, Mirror Image; Fireball x2, Haste, Lightning; Ice Storm, Minor Globe; Hold Monster x2 (x4 with the ring), Cloudkill | Dreadlord: Globe (scroll), Magic Missile x4, Disintegrate (scroll), Feeblemind |
+| **FAELAR** (F7/MU9, elf; casts in armour) | 19 spells (Fireball, Haste, Minor Globe, Hold Monster ...) | nothing (capped); scribes what the scrolls give at levels 1-4 | Magic Missile x4; Stinking Cloud, Invisibility; Fireball x2, Haste or Lightning; Minor Globe, Ice Storm; Hold Monster | Haste (as many members as his level), Enlarge on the fighters, Globe scroll |
+| **ALWYN** (cleric 9, WIS 17 by the import) | every cleric spell 1-5 | 6th level at cleric 11 (675,001): **Heal and Harm** | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: **Harm** (touch: walk up with Haste), Prayer, Heal |
+| **TOMAS** (cleric 9, WIS 16) | every cleric spell 1-5 | none new (no 6th level) | the same, Resist Cold instead of Prot. Evil in the crevasses | Prayer, Bless, Hold Person on the priests, cures |
+
+**Buffs before every set fight** (*book*, Cluebook pp.43, 51): Bless, Prayer (clerics), Haste (FAELAR), Enlarge on
+GARRET (never on DURGIN while his 24 lasts: section 1), Resist Fire or Cold as the foe needs; the Globes last.
+
+## 5. The hard fights, the traps and the things given once
+
+### The reload rule (the board's, unchanged) and what it means here
+
+Reload on a wipe, a death (an elf can't be raised: FAELAR's death is always a reload), a level drain without a
+Restoration at once, permanent ability loss, a key item lost, petrification with no affordable cure, or anything that
+costs an hour without gain. Silver Blades adds: **petrification is common** (medusae, basilisks, cockatrices from Mine 1
+to the end); the town's temple and Derf heal free, but a stoned member is out of the fight that is going on: **a stoned
+member mid-fight counts as a death for the reload rule unless the fight is already won**. *Jeremy* (the board's rule)
++ *book* (Manual p.4; Cluebook pp.5, 12) **Quick-save at each hard fight's door** and reload at the first bad sign
+(the board's "reload as a tactic", Jeremy 2026-11-26).
+
+### The hard fights
+
+Each with: the threat, what disables what, the plan. *book* is the Cluebook (page), unless marked.
+
+| Fight (stretch) | Foes | Threat | Plan |
+|---|---|---|---|
+| **The Well's red dragons** (2): hatchlings (18), three sub-adults (19), the Ancient Red Dragon (20) | breathers | breath can kill a member at once (p.8) | Resist Fire on everyone; spread out (no two side by side); magic-users far back; Fireball and Ice Storm on the hatchlings; Hold Monster on the ancient one (a dragon is a monster, not a person) and the fighters swarm it. pp.7-8, 52-53 |
+| **Marcus's house** (3; town 11) | the trap (~30 each), three cockatrices, two medusae, three fire giants | stoning (gaze, touch); boulders | **enter at full HP** (the trap hits before the fight); a mirror READY on everyone; the high-AC members away from the cockatrices (missiles and spells on them); no Fireball on the giants: Hold Monster, Ice Storm. Then the six assassins in 12 (ends the assassin raids). p.6 |
+| **The HQ's Inner Sanctum** (3; HQ 25, after the hatchling pool 24) | four veterans, three necromancers, four lords, two wizards; the pool's hatchlings re-spawn on every square until 25 falls | mages' spells | Fireball and Ice Storm the casters in round 1 (a caster hit loses its spell: Journal p.11); go straight through the pool, don't fight it square by square. pp.9-11 |
+| **The Ruins' Ancient Red Dragon** (3; Ruins 13) | as the Well's | breath | as the Well's. pp.27-28 |
+| **Mine 7's umber hulks** (4; after 71's treasure) | six umber hulks | confusion by gaze; heavy claws | fight at full HP, Prayer and Bless; Hold Monster (Death Spell doesn't touch 10 HD); Mine 8's teleporter (82) drops the party among **ten** of them already hurt (25-30 each): **cure to full on Mine 8 before stepping in**. pp.20-21, 57 |
+| **The Lizard King** (4; Mine 6, 61) | the king, ten giant snakes, ten lizard men | poison bites | prepare before entering; Fireball and Ice Storm on the snakes before they close; Neutralize Poison memorized; Vala and a staff piece are the prize. p.20 |
+| **The barricade** (4; Mine 6, 66) | 20 lizard men, eight snakes; javelins if seen | — | approach unseen (the Ring of Invisibility; Mass Invisibility if a magic-user has it); Fireball, Death Spell. p.20 |
+| **Margoyles and gargoyles** (5; Mine 9, 91-94) | 5 + 5 at the artifact; patrols of 15-19 with a basilisk | magic weapons only; a basilisk's gaze | everyone with a magic weapon (by then all have one); mirrors; Fireball. pp.21-22 |
+| **Mine 10's patrols** (5) | 12-16 margoyles, spiders or centipedes with 4-8 medusae and 2-8 basilisks | gazes en masse | mirrors READY on all, every fight; Fireball first round. p.23 |
+| **Pyro-hydras** (6-7; Dungeon 11, 39, 45, 50, 54) | five to seven 12-headed pyro-hydras | many bites a round, fire | Resist Fire; fight in a corridor so the front hydra blocks the rest (p.55); Ice Storm (cold on fire beasts: **open** in the code), Hold Monster. 39 holds the **Silver Key** |
+| **Driders** (6-11, everywhere) | 4-9 at a time, often with mages | they cast; magic resistance; poison | hit as many as possible each round to stop their spells; Bless and Prayer for the saves; keep them off the high-AC members (p.53). Their resistance: the spell plan's table |
+| **Purple worms** (7; Dungeon 61, 66, 68) | one, four (the Gold Key), seven | swallow, poison sting, huge HP | kill at range; the nearest worm placed to block the others (pp.33-34, 57); Hold Monster; **don't fight 68 (seven)** unless the plan needs it (nothing is listed there) |
+| **The Drider Base's iron golems** (7; 26) | five iron golems | only +3 weapons hurt them; **Fireball heals them** | Enlarge on the members with +3 or better weapons, Haste if it goes badly; Lightning Bolt slows them; everyone else away (they are slow). "Very difficult". The treasure room (27) behind is 1,000 gp, 1,000 pp, five items: **optional**. p.37 |
+| **Ten remorhaz** (9; village 17) | ten remorhaz | one good hit swallows and kills any fighter | **optional** (nothing named in the room): skip it. If fought: all spells at once, the purple worm placing. p.41 |
+| **White dragons** (9; village 27, 30) | ten sub-adults; five ancients | cold breath | Resist Cold on all; Fireball. 30-31 optional (five items, 67 gems, 15 jewellery). p.41 |
+| **Three Ancient Red Dragons, twice** (10; Eastern Crevasses 8 and 14) | three each | three breaths a round | Bless, Prayer, Haste, Enlarge, Resist Fire on all before; spread; Hold Monster on two, the fighters on the third. p.43 |
+| **Oswulf's gate** (10; 15) | five cloud giants and four white dragons, then five castle guards, four legionaries, three BC wizards, three legion wizards | boulders; the wizards' spells | Bless, Prayer, Enlarge, Haste, Resist Cold; magic-users' Globes last. The reward: the Silver Long Sword +5 and Silver Shield +5. p.43 |
+| **Sargatha** (11; entrance and middle 21/23) | 4 basilisks, 4 storm giants, 6 medusae; later 6 storm giants, 4 cockatrices, 4 medusae | stoning; lightning | **don't sign, don't read her scroll: attack at once**; don't chase her into 22 (the teleport trap). Mirrors; Globes on the magic-users. pp.45, 47 |
+| **Seven storm giants** (11; middle 9) | seven storm giants | Lightning Bolts that bounce off the walls | refuse the map (it is false; the true one is on their bodies); every caster a Minor Globe or Globe of Invulnerability; Fireball and Ice Storm **even on the party's own squares**. p.47 |
+| **The Golden Warrior** (12; Sanctum 19) | a fighter with Plate +5, Shield +5, Girdle, Long Sword +5; six Dread Guards, four medusae, four Banite priests | his blows; the priests' Holds | Hold Person on the priests and Dread Guards (human); on the Warrior himself only if his record is human (**open**), else Hold Monster; mirrors; the prize is the game's best armour |
+| **The Dreadlord** (12; Sanctum 22), "the most difficult battle in the game" | the lich, ten storm giants, six Banite priests | his spells; immune to nearly all magic; AC | Enlarge on GARRET, Haste, Bless, Prayer, a Globe of Invulnerability (scrolls) on every magic-user, **before the door** (the Globe stops all his spells but Hold Monster); if they win the initiative and cast, back round a corner and let them come; else Fireball and Ice Storm on the giants, Hold Person on the priests, while the fighters close on him. **He is immune to hold, fire, cold, lightning, Death Spell** (*code*): what hurts him is weapons, **Magic Missile, ALWYN's Harm** (no save: leaves him at 1-4 HP), the mayor's and Mine 5's **Disintegrate** scrolls, Feeblemind; DURGIN's backstab once his guards are down. pp.51, 55 |
+| **The Vault of the Soul** (12; 24): the last | twelve iron golems, six medusae | the golems (+3 weapons only, Fireball heals); stoning | mirrors; every +3 weapon (by then: the Silver Long Sword +5, Long Sword +5, +4s, Scimitar +5, Hammer +4, Mace +4); Enlarge, Haste; no Fireball. p.51 |
+
+### The traps (who can find and disarm them)
+
+**The rule in the code:** a script's trap test reads the party's thief skills (the best, the worst or the average of the
+party, as the script asks); a member with no thief levels has them at 0. *code* (eclvm.pas, the party-attribute test)
+Whether a cleric's Find Traps counts is **open** (the series lane's request on the board). So: **GARRET (or whoever has
+thief levels: section 1) walks first in every trapped stretch**, and the trapped squares below are walked with a save
+before them.
+
+| Where (stretch) | Trap | Cost if sprung | Found and disarmed by |
+|---|---|---|---|
+| Marcus's house 11 (3) | a magic trap on entering | ~30 each | nothing: enter at full HP |
+| HQ 17 (3) | a rolling sphere of flame | 2-8 each | a member with Dispel Magic can dispel it |
+| Temple 22 (4) | an illusion of a horde | 6-11 each | recognised (a save) |
+| Mine 2, 22 (4) | a trap door to level 3 | falling damage | SEARCH, a dwarf (DURGIN) or a thief |
+| Mine 2, 21 and 23-25 (4) | trapped chests | **open** | a thief |
+| the mines' "C" squares (4-5) | toxic fumes | serious damage if the party goes on | **a canary carried** (it dies first: turn back) |
+| Mine 8, 82 (4-5) | the broken teleporter (the only way down) | 25-30 each, then ten umber hulks | unavoidable: go in at full HP |
+| Dungeon 10 (6) | an illusion of torture | surprise by five driders, two necromancers, a medusa | a save (anyone) |
+| Dungeon 12 (6) | poison gas | 2-20 each | a thief |
+| Dungeon 16, 17 (6) | pits to level 9 | 1-6 each | **open** |
+| Dungeon 18, 19 (6) | illusionary walls | — | a dwarf (DURGIN) sees them |
+| Dungeon 27 (7) | a trap behind the riddler's image | 4-14 each | detect, then a thief |
+| Dungeon 41 (7) | a trap cloaked in illusion: a drop to level 5 | the fall | **open** |
+| Dungeon 51 (7) | the walls fall | 4-18 each | **open** |
+| Castle entrance 8, 9, 10 (11) | spiked pit, scimitars, the ceiling | **open** | a thief |
+| Castle middle 7, 8 (11) | ceiling, floor | 6-36 each | a thief |
+| Castle middle 12, 13 (11) | ballista bolts | 6-36 each | a thief |
+| Castle middle 22 (11) | teleport to the Dungeon | the walk back | a thief; don't chase Sargatha |
+| Castle middle 28, 30 (11) | the lever; the "obvious trap" | 6-36 | don't pull, don't advance |
+| Sanctum 3 (12) | the Dreadlord's image | attacking it teleports the party onto spikes and six medusae, then among iron golems | **let the image attack**: the illusion ends |
+| Sanctum 9 (12) | illusory lightning on a lock | 5-30 to a lock-picker | **bash** the door |
+| Sanctum 13, 18, 20 (12) | the key doors | the wrong key summons golems, pyro-hydras or medusae | the Silver Key at 13, the Gold at 18, the Brass at 20 |
+| Sanctum 14 (12) | a trap | 4-24 each | a thief |
+| Sanctum 15 (12) | four inactive iron golems | a fight | don't read the inscription, don't attack |
+
+*book* (Cluebook pp.5-51)
+
+### Given once: spend them on the hard fights, not before
+
+| Item | Where | Spend it on |
+|---|---|---|
+| Potions of Speed | Well 20; Mine 2, 21; castle middle 1; middle 20 | the Dreadlord (a fighter each), the Vault |
+| Potions of Giant Strength | Mine 2, 21; middle 15; middle 20 | the Dreadlord, the Vault (a fighter without the Girdle) |
+| Potions of Extra Healing | Temple 7 (2); Mine 7 (2); the village king (3); middle 15; middle 20 | emergencies in the castle |
+| Elixirs of Youth | Mine 2, 21; middle 1; middle 20 | the oldest after Haste (section 1's ages) |
+| Scrolls of Protection from Dragon Breath | the old man (town 3); the Ruins' bier (5) | the Eastern Crevasses' red dragons (8, 14) |
+| Necklaces of Missiles | Well 22; Mine 6, 61; Dungeon 39 | groups of driders, giants |
+| Wands (Fireballs, Ice Storm, Lightning, Paralysis) | section 3 | Lightning on the iron golems (slows them); Paralysis on giants; the rest on groups |
+| The Prison of Delight (Sanctum 8) | eight items, 8,000 pp | last, after the Dreadlord if the party wants the XP |
+
+*book* (Cluebook pp.6-51; the scripts' lists in `docs/gear-maps.md`, *code*)

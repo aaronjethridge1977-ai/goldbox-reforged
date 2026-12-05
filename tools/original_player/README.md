@@ -1316,6 +1316,17 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 129 (2026-12-05): the Silver Blades plan for Jeremy's review (nothing played)
+
+Unattended (the Lead's 07:57; Jeremy 07:20: a complete plan before Secret starts). **`docs/strategy/silver-blades-plan.md`**:
+the import of party A from `p2start/p128h_won` (the six records decoded; Silver Blades' import read in Talonius' v1.3,
+read only), the route in twelve stretches with entry-level floors and gear gates, the equipment plan (every notable item
+from the scripts and item files, who wears it, the ACs at each marker), the spell plan (slots, scrolls, what each foe
+takes from the monster records), the hard fights, traps and once-given consumables, seven questions for Jeremy. Found:
+treasure gives XP as in Pool; DURGIN's STR 24 carries in the record's current byte but is lost at the first Enlarge;
+FAELAR is at both his limits; the import reads `.GUY` files and `<name>.SFX` only. silver-blades.md Inbox 2 lines. On
+the board to design (Jeremy). A difference from the original needing a code change: no.
+
 ## Player 128 (2026-12-05): Curse: the Dust restored, the Girdle on DURGIN, Tyranthraxus slain at the first try, the game won
 
 Unattended (Jeremy 07:20: "He needs to use the dust and beat the game"). Lab `p128/` (p127's tools; `dust_edit.py`,
