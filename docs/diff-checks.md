@@ -172,6 +172,42 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 198: 733-740 (Curse: Zhentil Keep's streets, the Shrine, the arena's bar, the temple's rooms)
+
+Each from the Player's save (or the lab's ck26/startB inside Zhentil Keep at 2,0 S), the original's side from a fresh
+load with the dice 11111111 (`data/c198/ckorig.sh`); saves equal byte for byte, frames equal after the fixes (`scr.sh`;
+ours' automap rows, the pictures' animation phase and a grab caught mid-print are no difference).
+- **733 (none found):** ck26/startB: the streets to 10,11 (the guards' text, the GORGE AND GROG sign, the dream voice),
+  Olive (DO YOU FOLLOW HER? YES), the Shrine (ECL4.33) to 7,14, the cell's lock PICKed, Dimswart YES; CAMP SAVE.
+- **734 (none found):** p105o4 o_cell (7,15 S): N through three locked doors (PICK, PICK fails, BASH) to 5,10 W; CAMP SAVE.
+- **735 (none found):** ck26/startB: the streets, Olive NO ("THE HARD WAY"), N to 10,7, W to the temple front 3,7: PRIESTS
+  OF BANE RUSH, PARLAY, GO WITH THEM (the Shrine's cell), Dimswart YES; CAMP SAVE. Waits after G: keys typed while the
+  Shrine loads are dropped (below).
+- **736 (display; both games):** ck26/startB: the magistrate's door PICKed, LEAVE; the courthouse (NO TRIAL); the arena
+  14,6 (ECL4.35): GROG (tale 38), RULES, YES, ACCUSED (lost), NOTHING, NO; CAMP SAVE at 13,6. Found: back in 4.32 the
+  original shows the 3D view under the sign; ours kept the barkeeper (NewEclDone's DisplayMapView after the init).
+- **737 (input, display; TAKE both games):** p117i2 start~w4f9 (6,10 N): round to the office (12,12) and the bedroom
+  (10,12): YES, TAKE (straight to the coins), GOLD 100, EXIT, EXIT, NO; CAMP SAVE. Found: ours showed TAKE: MONEY ITEMS
+  EXIT first; Curse's coin list SELECT EXIT with the lit coin inverse.
+- **738 (none found):** start~w4f9: N, E to 13,8, N to 13,2 (13,1 rolls a band under these dice); CAMP SAVE.
+- **739 (none found):** 738's save: SEARCH, 13,1, the library 14,1 (HIDDEN AWAY ARE A FEW VALUABLES), TAKE 1 electrum,
+  VIEW POOL EXIT, EXIT; CAMP SAVE.
+- Frames only: `chk9049` (p105p1 p_cave: the hooded woman, the Cave's corridor, Dexam's scene; equal; the minotaurs'
+  roll after the bond's fade can't match), `chk9050` (the chapel: texts equal, the fight's first screen to Combat).
+- Found apart (DOSBox twice: the corridor's Enter, GO WITH THEM's keys; ours windowed): Curse drops keys typed ahead
+  when a picture loads (EclVM.keys_dropped).
+- Looks, no check (frames only): Pool's PARLAY moods (check 649's start, 4:21's dead elf, TALK: the original's menu from
+  column 1, ours' 0: fixed, lab `data/c198/parlay`); APPRAISE without gems (lab ck94's shop, GARRET; filmed at 60 fps,
+  `data/c198/ng/app2.mkv` frames 91-97, 199-205, 305-311: row 24 NO GEMS OR JEWELRY in green, the box empty: fixed).
+  The camp sheet's coin list (lab ck94's DROP, GARRET: SELECT TYPE OF COIN SELECT EXIT, the lit coin inverse from its
+  name to its count; ours windowed `ng/s3`-`s8`): fixed. The camp's box after VIEW (empty in the original: ck94 a9, and Pool's
+  4:21 camp from 649's start, `parlay/k3`, `k4`) and the light after camp (AREA: ck94 a10; ours `ng/v9`, `v10`): fixed.
+- **740 (display, input, game state; Curse, new area):** lab ck94 (GARRET's gems and jewellery DROPped in Zhentil Keep's
+  camp, VIEW, the walk to the equipment shop, APPRAISE without gems, Enter on the lit APPRAISE, End, Enter; CAMP SAVE).
+  Found and fixed: the sheet's "* " (FAELAR's Ioun Stone lent Detect Magic by Pool's table), the coin list's SELECT
+  EXIT from column 21 and inverse, the camp box after VIEW, AREA lit after camp, the shop's Enter, NO GEMS on row 24.
+  0 differences; frames equal but the automap and the fire's phase.
+
 ## Chat 197: 725-732 (Curse: the Pit's Alias and stairs, the Shrine's way back, Myth Drannor's ruins and temple, Voonlar, Essembra)
 
 Each from the Player's save at that point (or the lab's), the original's side from a fresh load with the dice 11111111
