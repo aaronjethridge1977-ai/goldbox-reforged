@@ -1796,6 +1796,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 	# turned sum was 4 there, 5 here, and the leader's arrow at draw 16203 struck him from behind only in ours; the
 	# original's record held at each of the eight: facing, count and turned sum as these rules give them).
 	a.dir = face_dir(a, t)
+	var moves_was: int = a.moves
 	a.moves = 0
 	var stab := not free and _can_backstab(a, t)
 	var ac: int = tm.rear_ac if behind else tm.ac
@@ -1869,6 +1870,13 @@ func attack(i: int, j: int, free: bool = false) -> void:
 				# with one left sends it to a new target (0x15FDF, its d-count pick at 0x160DB) before the rake
 				# ends the turn (0x2637) (Player 35's p35i7, draw 29060: LIRA fell to the first rear claw, d5).
 				find_target(i)
+	# A figure whose own blow fells its target with attacks left keeps its movement: MakeAttack ends the turn only when
+	# no attacks are left (Pool v1.3 and Curse cbtacts.pas, Talonius' rebuilds, read only). Seen in Curse (Combat Chat
+	# 99, p124c0 draw 2572: GARRET's move-into kill, MOVE LEFT 24, he walks on) and in Pool (Combat Chat 101, DOSBox,
+	# fixture orc3 seed 12345678: ARN, fighter 7, MOVE into an orc kills it with his first of two blows, draws 883-884;
+	# MOVE/ATTACK, MOVE LEFT = 2 stays and no draw follows).
+	if i == active and not free and t.down and a.attacks > 0:
+		a.moves = moves_was
 	if i != active and a.attacks <= 0:
 		# Out of turn (a guard's strike, a free attack) with its attacks spent: that is its
 		# turn for this round (GAME.OVR 0x142AB ends the attacker's turn, 0xBA:0x2637; lab:

@@ -221,6 +221,10 @@ run orig_G_c43_throne 0 bash -c "python3 combat43/putg.py combat43/saves/s39door
 # QUICKSET, MAGICAT=826, the first round's setup): the weapon choice's attack count (Haste mid-round) and the sweep
 # cap cleared by an attack (two original runs agree). Slot G is the Yarash save again after it.
 run orig_G_c44_throne_magic 0 bash -c "python3 combat43/putg.py combat43/saves/s39door G >/dev/null && QUICKSET=1 MAGICAT=826 DRAWS_ONLY=1 ./cmpfight3.sh G 39600002 '' right,up,enter $WHAT; python3 combat43/putg.py combat43/saves/slotG_yarash G >/dev/null"
+# Combat Chat 101: the move-into kill with attacks left keeps the movement (Pool v1.3; fixture orc3 = hp_orc with k220z's ARN,
+# fighter 7: round 2 MOVE left, left kills an orc with his first of two blows, MOVE LEFT = 2 stays; Escape, GUARD). Ours
+# without the rule parts at 899 of 963.
+run orig_A_c101_moveinto 0 ./combat51/regline.sh orc3 12345678 "up,up" "enter,fightmenu,q,fightmenu,q,fightmenu,d,g,fightmenu,q,fightmenu,q,fightmenu,m,left,left,esc,d,g,fightend,n,wait,wait,wait,wait,wait,wait,tplog,partyhp"
 [ $WHAT = ours ] && run orig_61_gate 1 ./reg61.sh   # Combat Chat 7: 6:1's run for the gate (Player 2's p2e entry, seed 2468ace1, QUICK), 7346 draws to the fight's end; the start is the Player lab's save (combat6/g61 slot F); draws only (DRAWS_ONLY)
 # Combat Chat 8: Tyranthraxus alone from Player 5/6's save (combat6/g61 slot B), seeds 12345678 and 2468ace1, to his fall.
 [ $WHAT = ours ] && run orig_B_tyr1 1 ./regtyr.sh 12345678
