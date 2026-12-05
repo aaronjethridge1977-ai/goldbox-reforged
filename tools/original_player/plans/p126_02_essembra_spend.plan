@@ -1,0 +1,36 @@
+# Player 126: the Lead's 21:27 (1), after p126a1 (Ashabenford's Dark Pit: its story's dracolich killed NESSA in round 1):
+# from p125b_asha_tomas_plate (Ashabenford's edge, camp) JOURNEY ON to the Standing Stone, then ESSEMBRA (as p121_04)
+# and its SEARCH AREA (ECL5.53, town 8: Essembra's story fights done in p121d1: depth-0 bands only), every round a key
+# turn: NESSA's Feeblemind, Hold Monsters, Hold Person, Confusions and FAELAR's Slows and Hold Monsters cast, so the
+# rest after fills those slots with the finale's set. A camp save at Essembra's edge (slot H) on the way in.
+area 5:53
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF ASHABENFORD|seq:a:j,end,end,Return
+answer AT THE STANDING STONES|seq:st:j,end,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st2:j,end,Return
+answer EDGE OF ESSEMBRA|seq:essave:c,s,h,n
+answer EDGE OF ESSEMBRA|SEARCH
+answer THANK HIM ATTACK LEAVE|THANK
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer BREATH OF FRESH AIR|NO
+answer ABOUT TO LEAVE|NO
+answer GREETINGS TRAVELLERS|NO
+answer CLAIM YOUR TREASURE|NO
+fightcheck
+norest
+search on
+wander 2,2 4,2 1 nosleep
+checkpoint w1
+wander 2,2 4,2 1 nosleep
+checkpoint w2
+wander 2,2 4,2 1 nosleep
+checkpoint w3
