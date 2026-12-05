@@ -78,6 +78,7 @@ var _menu_was_wild := false
 ## A Curse overland load's wall-set words from its save's tail (ids, then slots), saved again until a script loads wall
 ## sets (main chat 191); [] otherwise.
 var _overland_tail := []
+var _load_deco := []          # a 3D load's wall sets from the save's tail, while no script has loaded any (main chat 199)
 ## A Curse overland load whose init is still running (it waits at its menus): NEW_ECLs from it keep the per-visit cells
 ## (_enter_script; main chat 191).
 var _load_chain := false
@@ -2276,6 +2277,15 @@ func load_original_save(letter: String) -> bool:
 	_vm.ifc_state = 4 if view_3d else 3
 	var walls_at := GameData.save_offset("wall_sets", -1)
 	_no_map = false
+	# Main chat 199 (check 741, DOSBox: the Player's p106a1 in the Cave of the Beholder, ECL4.34 on GEO4's map 33): the
+	# original draws a load with the wall sets its save holds (the tail: 3, 8, none); an init that returns before its
+	# LOAD_AREA_DECO (4.34's when 0x49F2 is already 34) loads none, and ours took map 33's own script's (the Shrine's).
+	_load_deco = []
+	if view_3d and walls_at >= 0:
+		_vm.area_deco = []       # what the init loads now, else the save's
+		for i in 3:
+			var id := s.decode_u16(walls_at + 4 * i)
+			_load_deco.append(255 if id == 0xFFFF else id)
 	if not view_3d and _overland_flag_game() and walls_at >= 0:
 		_no_map = true
 		_vm.area_deco = []
@@ -4831,6 +4841,8 @@ func _show() -> void:
 		if GameData.game().get("deco_from_script", false) and _vm.area_deco.size() == 3 \
 				and not _vm.area_map.is_empty() and int(_vm.area_map[0]) == int(e.id):
 			_deco = _vm.area_deco.duplicate()
+		elif GameData.game().get("deco_from_script", false) and _vm.area_deco.is_empty() and _load_deco.size() == 3:
+			_deco = _load_deco.duplicate()
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
 	if _walls == null or _walls.walls.is_empty():
