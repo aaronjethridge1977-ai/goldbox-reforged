@@ -793,7 +793,8 @@ func _refresh() -> void:
 		"coin":
 			_draw_page(m, _coin_cursor)
 			_t(0, 24, "SELECT TYPE OF COIN", MAGENTA)
-			_menu(TreasureScreen.coin_menu(), 20)
+			# Curse's sheet passes ' Select' (a leading space: viewchar.pas, read only): its menu from column 21 (DOSBox, ck94)
+			_menu(TreasureScreen.coin_menu(), int(GameData.game().get("sheet_coin_col", 20)))
 		"amount":
 			_draw_page(m)
 			var q := "HOW MUCH %s WILL YOU %s?" % [COIN_NAMES[_coin], "TRADE" if _pending == "coin_trade" else "DROP"]

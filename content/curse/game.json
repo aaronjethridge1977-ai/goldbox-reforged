@@ -70,6 +70,7 @@
 			{"at": "0x86", "type": 69, "names": [168, 167, 66], "value": 200, "effect": 31},
 			{"at": "0x87", "type": 70, "names": [185, 167, 64], "weight": 10, "weight_per": true, "value": 400, "effect": 62}],
 		"layout": {"name": "0x4", "strength": "0x14", "strength_exceptional": "0x15", "abilities": "0x16", "alignment": "0x1C", "age": "0x1E", "hp": "0x20", "hp_max": "0x21", "gold": "0x28", "gender": "0x2C", "race": "0x2D", "experience": "0x2E", "class_code": "0x35", "class_flags": "0xB7", "script_flag": "0x26"}},
+	"sheet_coin_col": 21, "_sheet_coin_col": "The camp sheet's coin list menu starts at column 21: Curse's viewchar.pas passes ' Select' with a leading space (DOSBox, main chat 198, lab ck94 frames 3, 5, 7).",
 	"items_lend_effects": false, "_items_lend_effects": "Curse's readied items lend no effect by Pool's power table (0x81/0x85/0x88/0x8A with byte 61): its specials differ (0x88 an ability) and an item's effect goes in the effect list itself (ItemPowers.lends; main chat 198, lab ck94's \"* \" marks).",
 	"picture_drops_keys": true, "_picture_drops_keys": "A PICTURE that loads drops the keys typed ahead (EclVM.keys_dropped; main chat 198).",
 	"coin_menu": ["SELECT", "EXIT"], "_coin_menu": "The treasure's coin list: SELECT EXIT, the lit coin inverse (main chat 198, check 737; Talonius' Curse money.pas TakeMoneyMenu, read only; DOSBox: the temple's bedroom).",
