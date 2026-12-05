@@ -792,7 +792,7 @@ func has_affect(effect_id: int) -> bool:
 		if int(a.effect) == effect_id:
 			return true
 	for it in items:
-		if it.readied and it.raw.size() > 62 and it.raw[62] in ItemPowers.LENDS and it.raw[61] == effect_id:
+		if it.readied and it.raw.size() > 62 and it.raw[62] in ItemPowers.lends() and it.raw[61] == effect_id:
 			return true     # a readied item lends it (ItemPowers)
 	return false
 

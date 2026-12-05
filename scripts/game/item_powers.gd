@@ -25,6 +25,15 @@ const BOULDER := 0x87
 const HAMMER := 0x89
 
 
+## The powers that lend an effect while readied: Pool's. Curse's item specials are numbered otherwise (0x88 raises the
+## ability byte 61 names: FAELAR's Ioun Stone, 0x88 with 5, lent "Detect Magic" and the camp sheet marked his weapons
+## with "* "; main chat 198, DOSBox lab ck94) and an item's effect is put in the bearer's effect list itself (Talonius'
+## Curse viewchar.pas ToggleItemEffect, effhndlr.pas EffGrantItemEffect, read only): the saved list holds it. game.json
+## "items_lend_effects": false.
+static func lends() -> Array:
+	return LENDS if bool(GameData.game().get("items_lend_effects", true)) else []
+
+
 static func power(it: GameItem) -> int:
 	return it.raw[62] if it.raw.size() > 62 and it.raw[62] >= 0x80 else 0
 
