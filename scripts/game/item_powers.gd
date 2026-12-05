@@ -37,8 +37,9 @@ extends RefCounted
 ##       past a level's new count go, counted from the record's first slot (curse_wizardry). Seen in DOSBox (save B,
 ##       PHILIPPE, magic-user 5): READY 4 2 1 -> 8 4 2; unready back to 4 2 1, five memorized Sleeps -> four (the
 ##       record's last slot cleared), five still being memorized all kept.
-##   6 (CON + 1, CHA - 1), 8 on CON, 11 (thief skills) and code 2's thief skills: not built yet (readying changes
-##   nothing). No Boulder test.
+##   6 (CON + 1, CHA - 1) and 8 on CON (+ 1 under 18): the same recalculation, Constitution's with the hit points
+##       (_curse_con; Combat Chat 107, seen in DOSBox). 11 (thief skills) and code 2's thief skills: not built yet
+##       (readying changes nothing). No Boulder test.
 
 const LENDS := [0x81, 0x85, 0x88, 0x8A]
 const GAUNTLETS := 0x83
@@ -69,7 +70,7 @@ static func handler(it: GameItem) -> int:
 		4: return ALIGNED
 		9: return HAMMER
 		1: return CURSE_WIZARDRY
-		2, 5, 8, 10, 12, 13: return CURSE_ABILITY
+		2, 5, 6, 8, 10, 12, 13: return CURSE_ABILITY
 	return 0
 
 
@@ -181,9 +182,10 @@ static func _curse_abilities(it: GameItem) -> Array:
 		5: return [0]
 		12: return [1]
 		13: return [0, 1]
+		6: return [4, 5]
 		8:
 			var k: int = it.raw[61]
-			return [k] if k in [0, 1, 2, 3, 5] else []
+			return [k] if k in [0, 1, 2, 3, 4, 5] else []
 	return []
 
 
@@ -192,7 +194,7 @@ static func _curse_abilities(it: GameItem) -> Array:
 ## the readied items with a code above 0 and the effects; the current score (and exceptional STR) set to it.
 static func curse_recalc(m: PartyMember, k: int) -> void:
 	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
-	if rec.size() <= 0x118 or k < 0 or k > 5 or k == 4:
+	if rec.size() <= 0x118 or k < 0 or k > 5:
 		return
 	var val: int = rec[0x10 + 2 * k]
 	var exc: int = rec[0x1D]
@@ -228,6 +230,9 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 			2:
 				if code == 8 and par == 2 and rec[0x14] < 18:
 					val += 1
+			4:
+				if code == 6 or (code == 8 and par == 4 and rec[0x18] < 18):
+					val += 1
 			3:
 				if code == 2:
 					var p0: int = rec[0x16]
@@ -237,7 +242,9 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 				elif code == 10:
 					val -= 2
 			5:
-				if code == 8 and par == 5 and rec[0x1A] < 18:
+				if code == 6:
+					val -= 1
+				elif code == 8 and par == 5 and rec[0x1A] < 18:
 					val += 1
 	match k:
 		0:
@@ -270,6 +277,8 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 			if m.raw.size() > 0x16:
 				m.raw[0x16] = v.y
 			return
+		4:
+			_curse_con(m, val)
 		1, 2:
 			if not _first_affect(m, 68).is_empty():
 				override = 3
@@ -282,6 +291,59 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 		m.raw[0x10 + k] = m.stats[k]
 	if CharacterSheet.types != null:
 		m.recalculate(CharacterSheet.types)
+
+
+## Curse's Constitution (RecalcAbility's CON branch, Combat Chat 107): the maximum hit points are worked out again from the
+## rolled ones and the score's bonus for each class's levels below its cap (the game's con_caps; the bonus per level
+## the game's con_hp from 15 up, a fighter, paladin or ranger class with training's fighter_con; a ranger one level
+## more when it has no earlier class or its earlier ranger levels are the level at the change), the old classes'
+## levels and the new class's past the change, the sum shared over the current classes; the current hit points move
+## by the change (not below 0), and effect 62 (60, strength 255) is on while the score is 20 or more. Seen in DOSBox
+## (save B, MATHEW, paladin 5, CON 17, rolled 34, 49 HP): a CON Ioun Stone 18 and 54, with a code-6 item 19 and 59
+## (CHA 16), with two 20 and 59 (CHA 15; 30 HP -> 40; effect 62 60/255 e1); both off again 17 and 49.
+static func _curse_con(m: PartyMember, val: int) -> void:
+	var t := ClassTables.shared(GameData.find_game_path())
+	var change := CurseTraining.level_at_change(m)
+	var acc := 0
+	var count := 0
+	for c in 8:
+		var old := CurseTraining.old_level(m, c)
+		if old > 0:
+			acc += _con_levels_bonus(m, t, c, old, val, change)
+		var now := m.level_in(c)
+		if now > 0:
+			count += 1
+		var capped := mini(now, int(t.con_caps[c]) if c < t.con_caps.size() else now)
+		if capped > change:
+			acc += _con_levels_bonus(m, t, c, capped - change, val, change)
+	var before := m.hp_max
+	m.hp_max = m.hp_rolled + (acc / count if count > 0 else 0)
+	if m.hp_max > before:
+		m.hp += m.hp_max - before
+	elif m.hp_max < before:
+		m.hp = m.hp - (before - m.hp_max) if m.hp > before - m.hp_max else 0
+	m.stats[4] = val
+	if m.raw.size() > 0x14:
+		m.raw[0x14] = val
+	var e62 := SpecialAffects.own_id(62)
+	var on := _first_affect(m, e62)
+	if val >= 20:
+		if on.is_empty():
+			m.affects.append({"effect": e62, "spell": 0, "minutes": 60, "value": 255, "end": 1})
+	elif not on.is_empty():
+		m.affects.erase(on)
+
+
+static func _con_levels_bonus(m: PartyMember, t: ClassTables, c: int, levels: int, con: int, change: int) -> int:
+	var cap := int(t.con_caps[c]) if c < t.con_caps.size() else 255
+	if cap <= levels:
+		levels = cap - 1
+	if c == 4 and (change == 0 or CurseTraining.old_level(m, 4) == change):
+		levels += 1
+	var per := maxi(int(t.con_hp[clampi(con, 0, t.con_hp.size() - 1)]), 0)
+	if c in [2, 3, 4] and con >= 15:
+		per += PoolImport.range_value(CurseTraining.cfg().get("fighter_con", []), con)
+	return per * levels
 
 
 static func _first_affect(m: PartyMember, t: int) -> Dictionary:
