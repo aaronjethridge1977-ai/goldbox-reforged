@@ -45,9 +45,20 @@ built per game, in this order: the next step needs the one before.
 7. **Check in at every marker** (`strategy/route-log.md`): pass or fail, a party summary (a row a member), the piles
    missing, the losses with their films (`strategy/losses.md`, Jeremy's review). On a fail: stop, fix, check again. *Jeremy*
 8. **When a fight keeps being lost, in this order:** is the party at the marker's floor? Is anything left behind (the
-   save against the chart)? Are the tools right (Pool: clouds that never expired, a rest that left the slots empty)?
+   save against the chart; the gear and spell plans, steps 10-11: is everyone wearing the plan's best and memorizing the plan's spells)? Are the tools right (Pool: clouds that never expired, a rest that left the slots empty)?
    Only then the tactics, with Jeremy's review of the films. *seen* (party A, 2026-11-29)
 9. **Experience comes from treasure, then fights, then (a little) bands** (section 6): bands only to close a small gap.
+10. **The equipment plan, at the start of every game** (*Jeremy*, 2026-12-04 21:15): list every item the game holds (its
+   fixed treasure, shop stocks and rewards, from the item records and scripts; walkthroughs fill gaps) and plan who wears
+   what and when: not "put the best X on Y" but "go to place P at tier T, get X, put it on Y". The route (step 5) carries
+   the pickups; each marker (step 6) checks them taken and worn, with each member's AC from the game's sheet. Learned the
+   hard way in Curse: Tyranthraxus faced with ACs 2-3 while two Plate Mail +3, two Shields +2 and the Cloak of
+   Displacement were left in the Pit and the Wizard's Tower, and two Plate Mail +2 sat in packs.
+11. **The spell plan, at the start of every game** (*Jeremy*, 2026-12-04 21:15): read the whole spell list (the game's
+   own table, effects from its code), and plan the casting strategy for the whole game: which spells each caster learns
+   (scrolls to find or buy, and where), what to memorize for each tier and each hard fight, and what each one does to
+   the game's known foes. Learned in Curse: neither magic-user knew Cloudkill, which kills or forces a save on every
+   foe of level 6 or less and can't touch a party of level 7 or more.
 
 ## 1. Making the party
 
