@@ -3733,6 +3733,12 @@ func _on_party_menu_closed() -> void:
 		return
 	_vm.write_byte(EclVM.TRAINING_MASK, 0)
 	_message.text = ""
+	if bool(GameData.game().get("party_menu", {}).get("begin_blanks_place", false)):
+		# Curse's BEGIN draws the view's frame and the party, not the place line (Talonius' Curse chargen.pas MainMenu
+		# 'B', read only): the hall's leaving text shows none; it comes back with the walking screen (main chat 200,
+		# DOSBox, checks 752 and 753 at Tilverton's hall).
+		_vm.place_blank = [_vm.read_byte(EclVM.PARTY_X) & 15, _vm.read_byte(EclVM.PARTY_Y) & 15, _vm.read_byte(EclVM.PARTY_DIR) & 3]
+		_vm.place_back_at_rest = true
 	# The member lit in the hall stays the selected one (Combat Chat 19, c18c7 s3a -> slums2: DORN, trained
 	# last, paid at the inn in the original; ours went back to ARN).
 	if not _party.is_empty():

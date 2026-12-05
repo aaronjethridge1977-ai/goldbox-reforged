@@ -167,7 +167,9 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	no_use = false
 	shop_pile_platinum = 0
 	shop_pile = PackedInt32Array()
-	portrait = with_portrait
+	# Curse's sheet has no portrait (viewchar.pas DisplayChar; game.json chargen "portraits" false; main chat 200, DOSBox,
+	# check 752: the hall's VIEW drew none, ours drew the head and body).
+	portrait = with_portrait and CurseCreation.portraits()
 	camp_look = false
 	own_look = false
 	own_view = null

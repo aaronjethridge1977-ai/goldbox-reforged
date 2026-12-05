@@ -496,6 +496,10 @@ func _train() -> void:
 func _do_train() -> void:
 	var m := _who()
 	var learn := m.train(tables, spells, _plan, _rng)
+	if CurseTraining.active() and types != null:
+		# Curse's TRAIN works the class stats out again (RecalcClassStats): VIEW then shows the new THAC0 (main chat 200,
+		# DOSBox, check 752: a paladin 8 to 9 showed THAC0 9 at the hall's VIEW; ours kept the old figure).
+		m.recalculate(types)
 	_note.text = "CONGRATULATIONS..."
 	if learn and spells != null:
 		_list = m.learnable_spells(spells)
@@ -625,6 +629,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				if String(it).unicode_at(0) == key:
 					if not String(it).left(1) in ["E", "S"]:
 						_saved = false
+					# Curse's menu is a horizontal one over its letters (game.json party_menu "letters"; Talonius' Curse
+					# gdconsts.pas charMenu, read only): a letter leaves the shared highlight on its word, so VIEW's bar
+					# opens lit at V's place (main chat 200, DOSBox, check 752: EXIT lit, the sixth word).
+					var letters := String(GameData.game().get("party_menu", {}).get("letters", ""))
+					if letters != "":
+						EclVM.menu_hl = maxi(letters.split(" ").find(String(it).left(1)), 0)
 					_function(it)
 					return
 		"confirm_train", "confirm_drop", "confirm_drop2", "quit", "quit_unsaved":
