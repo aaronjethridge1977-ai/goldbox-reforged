@@ -1767,6 +1767,11 @@ func _exec(ins: Dictionary) -> void:
 				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
 				_box_blank = true
 				view_blank = true
+				# ... the roster drawn on the current member (DisplayParty(curChar); main chat 197, DOSBox: the travel's
+				# LOAD_CHAR walk, ECL1 0xB2EB, leaves the last member loaded, and Essembra's CLEAR_BOX lights FAELAR;
+				# check 732).
+				if selected >= 0:
+					list_lit = selected
 		"SPRITE_START":
 			if _wait_typing():
 				return
