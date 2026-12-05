@@ -1316,6 +1316,50 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 128 (2026-12-05): Curse: the Dust restored, the Girdle on DURGIN, Tyranthraxus slain at the first try, the game won
+
+Unattended (Jeremy 07:20: "He needs to use the dust and beat the game"). Lab `p128/` (p127's tools; `dust_edit.py`,
+`try.sh <run> <seed>`: one traced try from `p128f_dust_haste`, `rnd.sh <run>`: orders on stdin, then the party and the
+live foes from the next json, `film.sh`: a run's keys replayed and filmed, Curse; `backup/p127h1_t2_tyr_door`). Plan
+`p128_01_tyr` (p117_06 with this start).
+
+**(1) The Dust by save edit** (`p128/dust_edit.py`, log `p128/dust_edit.log`). **The record is the game's own:
+ITEM2.DAX block 2 record 6** (Tilverton's guild treasure room), as the original copied it into GARRET's file when Player
+92 took it (`p100k4_door_rm` CHRDATI3.SWG item 6: bytes 46-62 equal the DAX record's). Appended to GARRET's
+CHRDATH1.SWG as item 12 (11 -> 12 items, 693 -> 756 bytes) with only bytes 42-45 (`next`) set to 0 (`08 00 06 53` in
+p100k4); bytes 0-41 (the name the original wrote, " No   Dust ") and 46-62 as the original's. Every other file
+byte-identical (cmp). **Charges: byte 60 = 1, as the game's record** (byte 50 = 5 is its plus; Combat 103 closed the
+"5 uses" as a misread): not changed, so nothing is invented; one USE outside dusts all six. **Holder GARRET, not NESSA:**
+the orders name none, NESSA's pack is full (16), and GARRET held it in this timeline. `p2start/p128d0_dust`. **Seen in
+DOSBox:** GARRET's ITEMS lists "NO DUST" (row 16; `p128/dust_items1.png`).
+
+**(2) The Girdle** (`ready.py 1 15`): DURGIN "YES GIRDLE"; his sheet: **STR 24**, THAC0 6, DAMAGE 1D8+13, AC -5, MOVEMENT 9
+(`p128/durgin_sheet.png`). ALWYN's Cure Serious x2 in camp (DURGIN 38 -> 45, FAELAR 29 -> 35): **`p2start/p128e_girdle`**
+(the fight's start, camp at 6,0). Then the orders' before-the-trigger steps: **USE the Dust: refused while unreadied
+(nothing happens), READY, USE: the row gone**; NESSA's Haste in camp: **`p2start/p128f_dust_haste`** (second look: all six
+.FX carry effect 71, durations 110, 130, 200, 140, 160, 160, and effect 39, 13).
+
+**(3) The fight: try 1 of a fresh count, p128g1 (seed 61280101), traced (`logs/p128g1.trace.txt`, 19.9 MB), key turns
+every round (orders in `logs/p128g1.field/*.orders`): WON, nobody dead.** Round 1: FAELAR's Minor Globe, NESSA's Minor
+Globe scroll, TOMAS's Hold Person on the priests at 28,16 / 27,16, GARRET and DURGIN two margoyles; ALWYN's Hold Person
+spoiled by a hit (50 -> 45), and at her hasted second menu **there was no CAST** (MOVE VIEW AIM USE TURN QUICK DONE; one
+sighting, after a spoiled cast), so the tool's rules walked her to 31,11. Round 2: both memorized Hold Monsters at him
+(no hold). Round 3: NESSA to 25,12, both read a Hold Monsters scroll (no hold); ALWYN's Prayer; the Haste gone. Round 4:
+the next two scrolls: **him held** (fx 52 in the round-5 field; the field's text cuts the effects column: read the json).
+Round 5: NESSA walked 7 squares round the margoyles and **struck him: TYRANTHRAXUS dead** (HP 0, status 5), DURGIN on
+the way; FAELAR's Fireball on the priests. Rounds 6-11: Fireballs and Magic Missiles on the priests, DURGIN's blade (every
+priest dead by round 12); rounds 12-22: the fighters on the margoyles (the dusted party unseen: none struck back), the
+last fled. Nobody fell; HP at the end 289 of 306. Hold Monsters spent: 2 memorized + 4 scrolls (NESSA 2 of her 4 left,
+FAELAR 1 of 3). **The count at this fight: 1 try, 1 won, 0 lost, 0 deaths** (Combat 109's 27/30 on ours).
+
+**(4) The ending (*seen*):** the spirit's texts, the Gauntlet of Moander shattered in the pool, "TYRANTHRAXUS IS SLAIN
+THIS DAY", the Knights of Myth Drannor, then Shadowdale's feast: **"YOU HAVE WON!"** (`p128/end_you_have_won.png`), and
+the game returns to the party menu with every member healed (90, 49, 64, 49, 50, 42). **End save: `p2start/p128h_won`**
+(SAVE CURRENT GAME, slot H). The plan tool stopped at the ending's animated pictures (a polled site, no key wait: its
+process stopped by pid, cq.sh first so DOSBox stayed up). **Films** (on the PC, `Claude outputs/p128_curse_win/`, never
+committed): `p128_ending_live.mp4` (the ending as it played, 07:40-07:44) and `p128g1_tyranthraxus_win.mp4` (the try
+replayed from its keys by `p128/film.sh`, Player 42's replay.py). A difference from the original needing a code change: no.
+
 ## Player 127 (2026-12-04): Curse: Dagger Falls' scroll shop (the Lead's 23:00 (a)), back to 6,0
 
 Unattended. Lab `p127/` (p126's tools; `t.sh <run>`: turn.sh cut to the figures and the doctrine; `clear.sh` /
