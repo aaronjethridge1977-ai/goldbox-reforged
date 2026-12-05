@@ -23,14 +23,13 @@ were equal byte for byte and the screens equal. **Seen** means looked at in DOSB
 | Yulash and the Pit (Mogion, Alias) | built, checked | 707, 708, 716, 724-726 |
 | Zhentil Keep, the Dark Shrine, the Cave of the Beholder | built, checked | 709-711, 727, 733-741 |
 | Myth Drannor: the glen, the ruins, the temple of Bane | built, checked | 717, 728-730, 742-749 |
-| The fight with Tyranthraxus | built; its first screen differs (below) | frames only |
+| The fight with Tyranthraxus | built, traced against the original (Combat 113: one run with Invisibility up still parts at draw 5383) | frames only |
 | The ending (after Tyranthraxus) | built (main chat 200), compared with the Player's film of the original screen by screen; no sealed check (it needs the last fight replayed) | |
 | Dagger Falls (the Beholder Corps) | not on the route; not walked | |
 
-Fights: Combat's traces equal the original's dice on the Player's recorded fights. Five big fights open on a different
-first screen and turn order than the original (the slug in the Pit, the temple's chapel, Dexam, the high priest,
-Tyranthraxus): known-differences, Combat's queue. Nobody has played the whole route in ours in one go: the checks are
-spots along it.
+Fights: Combat's traces equal the original's dice on the Player's recorded fights; the big fights' first screens equal
+the original's (Combat Chats 107, 111-112; known-differences). Nobody has played the whole route in ours in one go:
+the checks are spots along it.
 
 ## 2. What blocks a test build
 
@@ -71,8 +70,10 @@ CURSE-TEST-NOTE.txt. Not in it: chat 200's later USE / OOPS! fixes (on main afte
 
 **Known broken or unchecked:**
 
-- Five big fights open on a different first screen and turn order than the original (the slug in the Pit, the
-  temple's chapel, Dexam, the high priest, Tyranthraxus); the dice after that agree.
+- The fights: the big fights' first screens now equal the original's (Combat's fixes, in this build); two later
+  fixes are not in it: the rope's knots' colour in Curse's combat frame, and See Invisible cancelling Invisibility's
+  -4 to hit (Tyranthraxus' blows on an invisible member). One traced finale with Invisibility up still parts from
+  the original's dice (Combat's, open).
 - The ending: ours shows no "LOADING" line between screens; the fireworks' sparks are random, so they won't match
   the original spark for spark.
 - Hap's Wizard's Tower is seen, not checked. Dagger Falls isn't walked.
