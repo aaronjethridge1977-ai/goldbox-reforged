@@ -28,6 +28,7 @@ extends Control
 ## character with no experience yet.
 
 signal closed
+signal level_up_done      # LEVEL UP ANYWHERE's training is over (the Conveniences, main chat 201)
 signal save_requested(letter: String)
 ## LOAD SAVED GAME with an empty party (main chat 103): the game loads the slot and closes the hall.
 signal load_requested(letter: String)
@@ -90,6 +91,7 @@ var _row24_bg := -1                    # the note's background (-1 black): Curse
 var _classes: Array[int] = []          # HUMAN CHANGE CLASSES' list (ClassChange; main chat 185)
 var _sheet: CharacterSheet
 var _rng := RandomNumberGenerator.new()
+var _level_up := false                 # LEVEL UP ANYWHERE: no hall's menu, free, every ready member in turn
 
 
 func _init() -> void:
@@ -481,7 +483,7 @@ func _train() -> void:
 	var m := _who()
 	if m == null or tables == null:
 		return
-	var plan := m.training_plan(tables, hall_mask)
+	var plan := m.training_plan(tables, hall_mask, not Conveniences.keep_xp())
 	if plan.has("error"):
 		_note.text = plan.error
 		_say_24(plan.error)           # GAME.OVR 0x1C359-0x1C67F
@@ -495,7 +497,7 @@ func _train() -> void:
 
 func _do_train() -> void:
 	var m := _who()
-	var learn := m.train(tables, spells, _plan, _rng)
+	var learn := m.train(tables, spells, _plan, _rng, not _level_up)
 	if CurseTraining.active() and types != null:
 		# Curse's TRAIN works the class stats out again (RecalcClassStats): VIEW then shows the new THAC0 (main chat 200,
 		# DOSBox, check 752: a paladin 8 to 9 showed THAC0 9 at the hall's VIEW; ours kept the old figure).
@@ -518,9 +520,58 @@ func _do_train() -> void:
 			return
 	_mode = "congrats"
 	_refresh()
-	await SafeWait.secs(self, 0.6 * CampScreen.text_scale())     # P104
+	await SafeWait.secs(self, (1.5 if _level_up else 0.6) * CampScreen.text_scale())     # P104
 	if _mode == "congrats":
-		_show_menu()
+		_after_train_step()
+
+
+## After a level's CONGRATULATIONS (and its spell pick). The Conveniences (main chat 201): with FULL EXPERIENCE KEPT on,
+## one TRAIN goes on through every level the experience reaches (the hall's fee each, while it can be paid); LEVEL UP
+## ANYWHERE trains every ready member so, free, then hands back to the walking screen. Else the hall's menu.
+func _after_train_step() -> void:
+	if _level_up or Conveniences.keep_xp():
+		var m := _who()
+		var plan := m.training_plan(tables, Conveniences.all_classes() if _level_up else hall_mask,
+				not Conveniences.keep_xp(), _level_up) if m != null else {}
+		if plan.has("classes"):
+			_plan.assign(plan.classes)
+			_do_train()
+			return
+	if _level_up:
+		_level_up_next()
+		return
+	_show_menu()
+
+
+## LEVEL UP ANYWHERE (the Conveniences, main chat 201): trains every member Conveniences.ready finds, one after
+## another, on the hall's own screens (WILL BECOME, CONGRATULATIONS, the spell pick); no menu, no fee.
+func open_level_up(members: Array[PartyMember]) -> void:
+	party = members
+	hall_mask = Conveniences.all_classes()
+	_rng.randomize()
+	if _scr == null:
+		_build()
+	_note.text = ""
+	_level_up = true
+	_sel = -1
+	visible = true
+	_level_up_next()
+
+
+func _level_up_next() -> void:
+	for i in range(_sel + 1, party.size()):
+		if Conveniences.ready(party[i], tables):
+			_sel = i
+			var plan := party[i].training_plan(tables, hall_mask, not Conveniences.keep_xp(), true)
+			if plan.has("classes"):
+				_plan.assign(plan.classes)
+				_do_train()
+				return
+	_level_up = false
+	_sel = 0
+	_mode = "menu"
+	visible = false
+	level_up_done.emit()
 
 
 const LEARN_PAGE := 18                 # the learn page's rows, 5-22 (p41t1)
@@ -770,7 +821,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif word == "LEARN":
 				_who().spell_book[_list[_cursor] - 1] = 1
 				_note.text = "%s LEARNS %s." % [_who().name, spells.names[_list[_cursor]].to_upper()]
-				_show_menu()
+				_after_train_step()
 		"change_class":
 			if (up or down) and not _classes.is_empty():
 				_cursor = posmod(_cursor + (1 if down else -1), _classes.size())

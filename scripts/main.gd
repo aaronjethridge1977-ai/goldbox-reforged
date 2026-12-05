@@ -148,6 +148,7 @@ var _quest_log: QuestLog
 var _quest_screen: QuestScreen       # combat lane: the quest log's screen (C11-4), made at the first Q
 var _msg_log := MessageLog.new()     # P58 (QoL): every script text and fight line, kept with the save
 var _msg_screen: MessageScreen       # its screen, made at the first H / Esc
+var _conv_screen: ConveniencesScreen  # the Conveniences' switches (main chat 201), made at the first K
 
 
 ## The quest tracker's view of the game now (QuestLog.evaluate with the offers shown), for its
@@ -258,6 +259,7 @@ func _ready() -> void:
 	_party_menu.closed.connect(_on_party_menu_closed)
 	_party_menu.save_requested.connect(_save_original)
 	_party_menu.load_requested.connect(_on_party_menu_load)
+	_party_menu.level_up_done.connect(_on_level_up_done)
 	add_child(_party_menu)
 	_temple = TempleScreen.new()
 	_temple.visible = false
@@ -553,6 +555,7 @@ func _record_start(kind: String, letter: String = "") -> void:
 func _new_game() -> void:
 	_record_start("new")
 	CurseTraining.victory_start = false   # Curse's session flag after the win (main chat 200): cleared by a new game
+	Conveniences.reset()                   # every Convenience off in a new game (main chat 201)
 	_mode = Mode.WALK
 	# A fresh start: no flags or places from an earlier game.
 	_vm.mem.fill(0)
@@ -622,7 +625,7 @@ func _replay_keys(names: PackedStringArray) -> void:
 			_run_program()
 		elif n.begins_with("screen="):      # screen=<png>: the open overlay's 320x200 picture (headless)
 			var scr: GameScreen = _screen
-			for o in [_combat, _combat._sheet, _party_menu, _camp, _temple, _treasure, _shop, _party_menu._sheet, _camp._sheet, _treasure._sheet, _sheet]:
+			for o in [_combat, _combat._sheet, _party_menu, _camp, _temple, _treasure, _shop, _party_menu._sheet, _camp._sheet, _treasure._sheet, _sheet, _conv_screen]:
 				if o != null and o.visible and o.get("_scr") != null:
 					scr = o._scr
 			for sl in [_camp.get("_save_list"), _party_menu.get("_save_list")]:
@@ -1532,6 +1535,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			_msg_screen.open(_msg_log)
 			get_viewport().set_input_as_handled()
 			return
+		elif key == KEY_K and _msg_log_keys(event as InputEventKey) and not _busy \
+				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and _door_options == "":
+			# The Conveniences (main chat 201; Jeremy, ideas Decisions 2026-12-05 07:47): K is no key on either game's
+			# walking screen. Not in a lab run (_msg_log_keys).
+			if _conv_screen == null:
+				_conv_screen = ConveniencesScreen.new()
+				_conv_screen.closed.connect(func() -> void: _show())
+				add_child(_conv_screen)
+			_conv_screen.open()
+			get_viewport().set_input_as_handled()
+			return
 		elif key == KEY_Q and QuestScreen.on() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 			# The quest log (combat lane, C11-4): Q is no key on the original's adventure menu.
 			if _quest_screen == null:
@@ -1865,6 +1879,7 @@ func _quick_save() -> void:
 	cfg.set_value("qol", "offers", PackedStringArray(_vm.shown_texts.keys()))
 	cfg.set_value("qol", "messages", _msg_log.to_save())      # P58
 	cfg.set_value("qol", "rememorize", Rememorize.to_save(_party))   # combat lane (C11-2)
+	cfg.set_value("qol", "conveniences", Conveniences.to_save())     # main chat 201
 	var before := ConfigFile.new()       # the quick save's name stays too (Q22 (c), the combat lane)
 	if before.load(_save_path()) == OK and String(before.get_value("qol", "label", "")) != "":
 		cfg.set_value("qol", "label", before.get_value("qol", "label"))
@@ -2111,7 +2126,8 @@ func _save_original(letter: String) -> bool:
 		2 + _vm.overland_band if _vm.on_overland else 1, _vm.read_byte(EclVM.WALL_AHEAD),
 		_vm.read_byte(EclVM.SQUARE_INFO), wall_words, [_vm.prev_ifc, 2] if _off_3d() else [])
 	var qol := {"visited": _automap.to_save(), "offers": PackedStringArray(_vm.shown_texts.keys()),
-		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save()}
+		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save(),
+		"conveniences": Conveniences.to_save()}
 	if label != "":
 		qol["label"] = label
 	if ok and not CompanionSave.write(_game_path, letter, qol):
@@ -2210,6 +2226,7 @@ func load_original_save(letter: String) -> bool:
 	_automap.from_save(extra.get("visited", {}))
 	_shown_from_save(extra.get("offers", []))
 	_msg_log.from_save(extra.get("messages", []))
+	Conveniences.from_save(extra.get("conveniences", {}))     # main chat 201: none in the companion, all off
 	if not started:
 		_party.assign(loaded)
 		_vm.party = _party
@@ -2396,6 +2413,7 @@ func _quick_load() -> void:
 	_automap.from_save(cfg.get_value("qol", "visited", {}))
 	_shown_from_save(cfg.get_value("qol", "offers", []))
 	_msg_log.from_save(cfg.get_value("qol", "messages", []))
+	Conveniences.from_save(cfg.get_value("qol", "conveniences", {}))     # main chat 201
 	_facing = int(cfg.get_value("place", "facing", 0)) as DungeonView.Dir
 	_vm_file = cfg.get_value("script", "file", 0)
 	_vm_block = cfg.get_value("script", "block", -1)
@@ -3750,6 +3768,32 @@ func _on_party_menu_closed() -> void:
 	_show()
 
 
+## LEVEL UP ANYWHERE (the Conveniences, main chat 201): back on the walking screen with nothing else up, a member whose
+## experience reaches a level trains at once on the hall's screens (PartyMenu.open_level_up), free.
+func _maybe_level_up() -> void:
+	if not Conveniences.anywhere() or _mode != Mode.WALK or _busy or _battle_begins or _starting_party or _party.is_empty() \
+			or not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] or _shop.visible or _sheet.visible \
+			or _combat.visible or _treasure.visible or _camp.visible or _temple.visible or _party_menu.visible \
+			or (_start_menu != null and _start_menu.visible) or (_ending != null and _ending.visible) \
+			or (_conv_screen != null and _conv_screen.visible) or (_msg_screen != null and _msg_screen.visible) \
+			or (_quest_screen != null and _quest_screen.visible):
+		return
+	var t := ClassTables.shared(_game_path)
+	if not _party.any(func(m: PartyMember) -> bool: return Conveniences.ready(m, t)):
+		return
+	_party_menu.tables = t
+	_party_menu.spells = SpellTable.shared(_game_path)
+	_party_menu.types = _types
+	_party_menu.game_path = _game_path
+	_party_menu.open_level_up(_party)
+
+
+func _on_level_up_done() -> void:
+	for m in _party:
+		m.recalculate(_types)
+	_show()
+
+
 func _begin_adventure() -> void:
 	_new_game()
 	_show()
@@ -4845,6 +4889,8 @@ func _layout() -> void:
 
 func _show() -> void:
 	_layout()
+	if _mode == Mode.WALK and Conveniences.anywhere():
+		_maybe_level_up.call_deferred()
 	if _mode == Mode.PICTURES:
 		if _pictures.is_empty():
 			_status.text = "No pictures decoded."

@@ -366,6 +366,7 @@ func _buy() -> void:
 	bought.price = it.price
 	if bought.raw.size() >= 60:
 		bought.raw.encode_u16(58, it.price)
+	Conveniences.gained(bought)     # AUTO IDENTIFY (the Conveniences, main chat 201; off in every check)
 	member.items.append(bought)
 	member.refresh_load_word()
 	if from_pile:

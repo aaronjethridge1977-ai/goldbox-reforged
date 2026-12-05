@@ -1467,12 +1467,14 @@ func class_indices() -> Array[int]:
 ## classes that it reaches (0x1C5A3..0x1C61C: no carrying two levels' worth); then the hall
 ## trains every ready class it teaches (a cleric/fighter/magic-user trains fighter in the
 ## fighters' hall when that class is ready).
-func training_plan(t: ClassTables, hall_mask: int) -> Dictionary:
+## The Conveniences (main chat 201): `cut` false keeps the experience (FULL EXPERIENCE KEPT); `free` skips the fee's
+## test (LEVEL UP ANYWHERE).
+func training_plan(t: ClassTables, hall_mask: int, cut := true, free := false) -> Dictionary:
 	if CurseTraining.active():
-		return CurseTraining.plan(self, t, hall_mask)     # Curse's rules (main chat 186)
+		return CurseTraining.plan(self, t, hall_mask, cut, free)     # Curse's rules (main chat 186)
 	if status != STATUS_OKAY:
 		return {"error": "WE ONLY TRAIN CONSCIOUS PEOPLE"}
-	if (wealth_copper() + 100) / COIN_VALUE[3] < 1000:     # 0x238F8: rounded (main chat 146)
+	if not free and (wealth_copper() + 100) / COIN_VALUE[3] < 1000:     # 0x238F8: rounded (main chat 146)
 		return {"error": "TRAINING COSTS 1000 GP."}
 	var have_mask := 0
 	var exp_mask := 0
@@ -1488,7 +1490,7 @@ func training_plan(t: ClassTables, hall_mask: int) -> Dictionary:
 		var after := t.needed(c, level_in(c) + 2)
 		if after > 0 and experience >= after and after - 1 > cap:
 			cap = after - 1
-	if cap > 0:
+	if cap > 0 and cut:
 		experience = cap
 	if have_mask & hall_mask == 0:
 		return {"error": "WE DON'T TRAIN THAT CLASS HERE"}
@@ -1506,11 +1508,13 @@ func training_plan(t: ClassTables, hall_mask: int) -> Dictionary:
 ## Hit points (0x1C923): one roll of each trained class's dice (DS:0x8B6 count, 0x8BE size,
 ## the game's dice at 0x1DC04; at level 1 at least two thirds of the die), summed; record 0xB1
 ## gains that / the number of classes (at least 1), max HP that plus the CON bonus, / classes.
-func train(t: ClassTables, table: SpellTable, classes: Array[int], rng: RandomNumberGenerator) -> bool:
+## `fee` false: LEVEL UP ANYWHERE's free training (the Conveniences, main chat 201).
+func train(t: ClassTables, table: SpellTable, classes: Array[int], rng: RandomNumberGenerator, fee := true) -> bool:
 	if CurseTraining.active():
-		return CurseTraining.train(self, t, table, classes, rng, t.game_path, ItemTypes.load_file(t.game_path))
+		return CurseTraining.train(self, t, table, classes, rng, t.game_path, ItemTypes.load_file(t.game_path), fee)
 	freeze_cache()     # the original's TRAIN leaves +0x110/+0x111 as they were (main chat 82)
-	pay_training(1000)
+	if fee:
+		pay_training(1000)
 	var old_mu := level_in(5)
 	for c in classes:
 		set_level(c, level_in(c) + 1)

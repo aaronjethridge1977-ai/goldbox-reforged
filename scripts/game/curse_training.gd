@@ -88,11 +88,12 @@ static func _thr(t: ClassTables, c: int, level: int) -> int:
 static var victory_start := false
 
 
-## As PartyMember.training_plan: {"error": text} or {"classes": [...]}; the experience lowered at once.
-static func plan(m: PartyMember, t: ClassTables, hall_mask: int) -> Dictionary:
+## As PartyMember.training_plan: {"error": text} or {"classes": [...]}; the experience lowered at once (`cut` false: kept;
+## `free`: no fee's test; the Conveniences, main chat 201).
+static func plan(m: PartyMember, t: ClassTables, hall_mask: int, cut := true, free := false) -> Dictionary:
 	if m.status != PartyMember.STATUS_OKAY:
 		return {"error": "WE ONLY TRAIN CONSCIOUS PEOPLE"}
-	if (m.wealth_copper() + 100) / PartyMember.COIN_VALUE[3] < 1000 and not victory_start:
+	if (m.wealth_copper() + 100) / PartyMember.COIN_VALUE[3] < 1000 and not victory_start and not free:
 		return {"error": "TRAINING COSTS 1000 GP."}
 	var bits := ClassTables.CLASS_MASKS
 	var mask_a := 0
@@ -123,7 +124,7 @@ static func plan(m: PartyMember, t: ClassTables, hall_mask: int) -> Dictionary:
 		var after := _thr(t, best_class, cur + 2)
 		if after > 0 and m.experience >= after and after > best_xp:
 			best_xp = after - 1
-	if best_xp > 0:
+	if best_xp > 0 and cut:
 		m.experience = best_xp
 	if mask_b & hall_mask == 0:
 		return {"error": "WE DON'T TRAIN THAT CLASS HERE"}
