@@ -24,6 +24,7 @@
 	"deco_from_script": true,
 	"approach_sectors": true,
 	"aim_one_try": true,
+	"aim_no_area": true,
 	"npc_cpic_icon": true,
 	"curse_bolt": true,
 	"curse_stink": true,

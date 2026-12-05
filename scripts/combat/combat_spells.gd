@@ -835,7 +835,10 @@ func aim_point(i: int, id: int, cell: Vector2i, targets: Array) -> Vector2i:
 
 
 func radius(id: int) -> int:
-	if (id == FIREBALL or id == NECKLACE) and outdoors:
+	# The wilderness field (no 3D view): 2 (Talonius' Pool v1.3 and Curse SpellFireball's BuildTargetList(2) when VIEW_3D
+	# is 0, read only). Combat Chat 110: the flag was never set, so every Fireball took 3 (seen in Curse: check 706's
+	# start, the original's 7 saves at draws 6039-6045, ours 9).
+	if (id == FIREBALL or id == NECKLACE) and (outdoors or (c.field != null and c.field.outdoors)):
 		return 2
 	return area_code(id) & 7
 
@@ -1284,10 +1287,12 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			_effects(i, id, side, dur, lvl)
 		2:          # Curse: the other side
 			_effects(i, id, targets.filter(func(j): return c.combatants[j].team != me.team), dur, lvl)
-		3:          # Cure Light Wounds
+		3, 58:      # Cure Light Wounds 1d8; Cure Serious Wounds 2d8+1 (Talonius' Pool v1.3 and Curse SpellCureSeriousWounds,
+			# read only; seen in Curse, check 706's start with NESSA all Stinking Cloud: TOMAS's begun cure, the original's
+			# 2d8 at draws 6477-6478; ours had no handler and drew nothing)
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
-				var amount := c.roll(1, 8, "cure")
+				var amount := c.roll(1, 8, "cure") if id == 3 else c.roll(2, 8, "cure") + 1
 				if not SpecialAffects.diseased(t):
 					t.hp = mini(t.hp + amount, t.hp_max)
 					if c.combatants[j].down and t.status == PartyMember.STATUS_DYING:
@@ -1414,7 +1419,12 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				SpellCaster.add_affect(m, EFFECT_MIRROR, id, dur, images)
 				c.message.emit("%s IS DUPLICATED" % m.name)
 		47, 51, NECKLACE:   # Fireball, Lightning Bolt: the caster's level in d6, half on a save
-			var dmg := c.roll(lvl, 6, "%s damage" % (table.name_of(id).to_lower()))
+			# The Necklace's missile: (d3 * 2 + 1) d6, whoever throws it (Talonius' Pool v1.3 and Curse SpellFireball, read
+			# only; seen in Curse, check 706's start with NESSA all Stinking Cloud: the original's d3 at draw 6033, then 5d6).
+			var dice := lvl
+			if id == NECKLACE:
+				dice = c.roll(1, 3, "necklace missile") * 2 + 1
+			var dmg := c.roll(dice, 6, "%s damage" % (table.name_of(id).to_lower()))
 			if id == LIGHTNING:
 				# Combat Chat 36 (GAME.OVR 0x29BCF; the spell lab's lb1, BAKSHI hit by his own bolt): the
 				# breath's bolt routines, the aim square first (0x298D4), then the walk from it, 8 squares'
@@ -2226,6 +2236,11 @@ func _ai_plan(i: int, id: int, aiming: bool = false) -> Dictionary:
 	# found, or a held figure for a holding spell) ends the aiming (SelectCombatTargets' menuCnt := 0): Talonius' Curse
 	# cbtacts.pas, read only; Combat Chat 99, Player 123's p123b0 draws 1021-1028.
 	var one_try: bool = GameData.game().get("aim_one_try", false)
+	# Curse (game.json aim_no_area; Combat Chat 110): SelectSpellTarget has no area test, so an area spell may be aimed at
+	# an enemy beside the caster's own side (the weighing's saves above are the only check). Seen: check 706's start with
+	# NESSA all Stinking Cloud, the original's draws 6032-6045: ALWYN's Necklace aimed (d4), then its d3, 5d6 and 7 saves.
+	if GameData.game().get("aim_no_area", false):
+		kind = 0
 	for a in aims:
 		var stop := false
 		for k in (1 if one_try else 20):
@@ -2276,8 +2291,8 @@ func _acquire(i: int, near: Array[int]) -> int:
 
 ## Would an area of reach `kind` round enemy figure `t` (its own square) catch a standing
 ## figure of i's side, the caster included (GAME.OVR 0xAE15 weighing, 0x14740 aiming)?
-## `saves`: Curse's weighing (_area_save_fails). The aim (below in _ai_plan) keeps this diceless test in both games;
-## Talonius' Curse SelectSpellTarget has no area test at all (read only; not seen in a replay yet: Combat Chat 108).
+## `saves`: Curse's weighing (_area_save_fails). The aim (in _ai_plan) uses this diceless test in Pool only; Curse's
+## SelectSpellTarget has no area test (game.json aim_no_area; Talonius' Curse, read only; seen: Combat Chat 110).
 func _area_catches_own(i: int, t: Dictionary, kind: int, id: int, saves := false) -> bool:
 	var me: Dictionary = c.combatants[i]
 	if saves:
