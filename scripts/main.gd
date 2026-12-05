@@ -4474,6 +4474,12 @@ func _arrival_event(from_step: bool) -> bool:
 	# As in the original, the square arrived on runs its event (New Phlan's gateway
 	# text when coming in from the Slums).
 	_sync_position_to_vm(_facing)
+	# Main chat 198 (DOSBox, check 736: Zhentil Keep's arena bar, ECL4.35, NO to the gamble: NEW_ECL 32, whose init
+	# only clears 0x4AE4): once the new block's init is done the original redraws the 3D view before the on-move and
+	# the square's event (Talonius' Pool and Curse eclvm.pas NewEclDone, DisplayMapView; read only), so the sign's
+	# text shows over the street. Ours kept the barkeeper's picture up.
+	if not _vm.on_overland:
+		_event_image = null
 	if from_step:
 		# The step goes on in the new area, starting again with its on-move script (lab,
 		# chat 13: a step that enters Podol Plaza shows its "HOW WILL YOU PROCEDE?" menu
