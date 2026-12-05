@@ -51,6 +51,7 @@ const EFFECT_CURSE := 2
 const EFFECT_PROT_EVIL := 8
 const EFFECT_PROT_GOOD := 9
 const EFFECT_SHIELD := 17
+const EFFECT_SEE_INVISIBLE := 24
 const EFFECT_INVISIBLE := 25
 const EFFECT_MIRROR := 28
 const EFFECT_ENFEEBLED := 29
@@ -162,13 +163,27 @@ func hit_bonus(am: PartyMember, tm: PartyMember) -> int:
 	# 8's 2:20 0,14 seed 2468ace1: the ogre's d20 of 16 hits CEDRIC under it in the original.)
 	if not OriginalBugs.on() and _protected_from(tm, am):
 		b -= 2      # bug #13's fix (ORIGINAL'S BUGS off): evil (good) attackers -2 to hit
-	if tm.has_affect(EFFECT_INVISIBLE) or tm.has_affect(EFFECT_DISAPPEAR):
+	if tm.has_affect(EFFECT_DISAPPEAR) or (tm.has_affect(EFFECT_INVISIBLE) and not _sees_invisible(am)):
 		b -= 4
 	if am.has_affect(EFFECT_BLIND):
 		b -= 4
 	if am.has_affect(EFFECT_BESTOW_CURSE):
 		b -= 4
 	return b
+
+
+## Curse's Invisible handler (effect 25) takes the 4 off the roll only when the figure whose turn it is (the attacker,
+## or the mover in a free attack) has no See Invisible (effect 24: Tyranthraxus, the black dragon, Dracandros, the
+## rakshasas, the dark elf lords, the hell hounds, the Zhentrim cleric and mage); Pool's always takes it (Talonius'
+## Curse and Pool v1.3 EffInvisible, read only; game.json see_invisible_hits). Seen: the finale traced in the original
+## (Combat Chat 113, combat113 ty113a, draw 13169): Tyranthraxus' d20 of 3 hit the invisible NESSA (AC -1, his THAC0 1).
+func _sees_invisible(am: PartyMember) -> bool:
+	if not GameData.game().get("see_invisible_hits", false):
+		return false
+	var cur := am
+	if c != null and c.active >= 0 and c.active < c.combatants.size():
+		cur = c.combatants[c.active].who
+	return cur.has_affect(EFFECT_SEE_INVISIBLE)
 
 
 func _protected_from(tm: PartyMember, am: PartyMember) -> bool:
