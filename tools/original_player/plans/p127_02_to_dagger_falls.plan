@@ -1,0 +1,59 @@
+# Player 127: the Lead's 23:00 (a), leg 2: from p127a0's a_glen (the Glen, 15,12 W) out by the north edge (p121_03's
+# walk: every Glen event avoided) to Myth Drannor's edge, then JOURNEY ON (ECL1.80's lists, 0-based town 4C9B: 13 Myth
+# Drannor THE STANDING STONE; 4 the Stone ASHABENFORD first; 2 Ashabenford TILVERTON, SHADOWDALE, THE STANDING STONE;
+# 1 Shadowdale TILVERTON, ASHABENFORD, DAGGER FALLS, VOONLAR: "down" is not taken in these lists (p127b3); "end"
+# moves one down (p127b4: Tilverton's j,end chose ASHABENFORD, its second; p126_05's three ends the Stone's fourth)); by boat where offered (8F19/8F83: the leg's time not
+# multiplied), else TRAIL; the Daggerdale farm (953D, RESCUE / LEAVE): LEAVE. At Dagger Falls' edge a camp save in
+# slot H, then SEARCH AREA (town 3: 8665, NEW_ECL 37); the shop's SHOP / EXPLORE menu is left to the hand session (the
+# run stops there). Fights by key turns every round; no take.
+area 6:64
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+fightcheck
+answer HEADING TOWARD THE WILDERNESS|YES
+answer TRAVEL VIA A PATH|TURN
+answer FLEE PARLAY|PARLAY
+answer WHO IS YOUR MASTER|seq:who1:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who2:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who3:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who4:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who5:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who6:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who7:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer WHO IS YOUR MASTER|seq:who8:t,y,r,a,n,t,h,r,a,x,u,s,Return
+answer GREET FLEE ATTACK|GREET
+answer WAIT ATTACK FLEE|WAIT
+answer EDGE OF MYTH DRANNOR|seq:md:j,Return
+answer AT THE STANDING STONES|seq:st:j,Return
+answer PATROL FOREST JOURNEY ON CAMP|seq:st2:j,Return
+answer EDGE OF ASHABENFORD|seq:ashsave:c,s,h,n
+answer EDGE OF ASHABENFORD|seq:ash:j,end,Return
+answer EDGE OF SHADOWDALE|seq:shdsave:c,s,h,n
+answer EDGE OF SHADOWDALE|seq:shd:j,end,end,Return
+answer EDGE OF DAGGER FALLS|seq:dfsave:c,s,h,n
+answer EDGE OF DAGGER FALLS|SEARCH
+answer BY BOAT WILDERNESS EXIT|BY BOAT
+answer BY BOAT EXIT|BY BOAT
+answer TRAIL WILDERNESS EXIT|TRAIL
+answer WILDERNESS EXIT|WILDERNESS
+answer RESCUE LEAVE|LEAVE
+answer THANK HIM ATTACK LEAVE|THANK
+answer ACCEPT REFUSE COMBAT|ACCEPT
+answer WHAT IS YOUR QUEST|seq:q1:h,Return
+answer WHAT IS YOUR FAVORITE FRUIT|seq:q2:p,Return
+answer TYPE CHARACTER AND PRESS RETURN|seq:q3:a,Return
+answer INSECTS|FLEE
+answer COMBAT WAIT FLEE ADVANCE|WAIT
+answer HAUGHTY SLY NICE MEEK ABUSIVE|NICE
+answer ACCEPT REJECT KILL FLEE|ACCEPT
+answer LOOT GRAVE REBURY SKELETON GO|REBURY
+answer LOOT REPLACE IN CRYPTS IGNORE|REPLACE
+answer GO UPSTAIRS TAKE ARMOR ATTACK RETREAT|GO
+answer ENTER IT SPEAK HACK IT RETREAT|RETREAT
+answer AGREE REFUSE PAYMENT DISAGREE|AGREE
+answer ENTER THE BUILDING|YES
+walk 15,0 avoid 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
+step N
+area 4:37
+walk 8,8
