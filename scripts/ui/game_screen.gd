@@ -378,6 +378,10 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 ## box's lines (the last six show); `menu` the bottom line's items. `overland`: the
 ## wilderness screen; `wild`: its map view, 120x120 from (8, 8) with no frame of its own
 ## (an event picture there sits in the usual framed view).
+## The walking screen's row-24 menu starts here (main sets it per menu: Curse's PARLAY has a one-space prompt).
+var menu_col := 0
+
+
 func draw_walk(view: Image, party: Array, selected: int, place: String, lines: PackedStringArray,
 		menu: Array, wild: bool = false, overland: bool = false, menu_selected: int = 0,
 		white_line: int = -1) -> void:
@@ -409,7 +413,7 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 	text(17, 15, place, GREEN)
 	text_box(lines, GREEN, white_line)
 	if not menu.is_empty():
-		menu_line(24, menu, 0, menu_selected)
+		menu_line(24, menu, menu_col, menu_selected)
 	if "ENCAMP" in menu:
 		_walk_zones(overland)
 	update()

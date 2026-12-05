@@ -71,6 +71,8 @@
 	"shop_place_line": true,
 	"_shop_place_line": "Main chat 185: the shop's and temple's screen prints the place line on row 15 (Talonius' Curse charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, then PrintPositionAndTime; read only; DOSBox, Tilverton's Temple of Gond: W 00:41 SEARCH). Pool prints none.",
 	"anim_request": "0x4AFF", "_anim_request": "the picture-tint request's cell (EclVM.anim_request_cell; main chat 195): the game's 0x4CFF, Talonius' Curse c_gbvm.pas ANIM_REQUEST",
+	"parlay_col": 1, "_parlay_col": "PARLAY's menu starts at column 1, after its one-space prompt (Talonius' Curse eclvm.pas EclParlay, read only; DOSBox, main chat 197, the Pit's ALIAS, check 725). Pool's v1.3 has the same call; Pool not yet seen in DOSBox.",
+	"npc_add": {"record_kept": true, "_about": "ADD_NPC loads the monster record and draws nothing (no 0xAB, no portrait; the side byte kept): Talonius' Curse saveload.pas AddCreatureToParty, read only; DOSBox, main chat 197, the Pit's ALIAS and DRAGONBAIT (head 255; check 725). Pool's draws (GAME.OVR 0x1F248) when false."},
 	"appraise": {"page": true, "_about": "APPRAISE (the temple's and the shop's) is a page of its own: Talonius' Curse money.pas AppraiseMenu, read only; DOSBox, main chat 195, Hillsfar's temple (lab data/c195/ck39, check 720). ShopScreen.appraise_page; Pool's is the text box."},
 	"temple": {"open_keeps_lit": true, 
 		"_about": "The temple's cure list (main chat 184; Talonius' Curse temple.pas HealMenu and CureWounds, read only; DOSBox at Tilverton's Temple of Gond, lab data/c184/tmp1): Pool's nine with HEAL (5,000) sixth, and no EXIT line (the list routine's EXIT is gone; HEAL EXIT on the bottom line leaves). HEAL asks no CAST CURE ANYWAY; its d4 and its slip: original-bugs C3.",
