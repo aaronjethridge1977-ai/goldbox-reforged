@@ -64,6 +64,8 @@ var _who := 0
 var _cure := 0               # the chosen line of the list (cures.size() is EXIT, where there is one)
 var _mode := "menu"          # menu, list, anyway, pay, coins, amount, ask_leave, appraise, value
 var _app_text := ""          # APPRAISE's text box (the shop's: ShopScreen), "" when none
+var _flash := ""             # row 24's message in place of the menu for a moment (APPRAISE's NO GEMS OR JEWELRY)
+var _flash_id := 0
 var _jewel := false          # APPRAISE: the piece just valued is jewellery
 var _app_counts := [0, 0]    # Curse's APPRAISE page: the gems and jewellery as the page last drew them
 var _value := 0              # ... and its value
@@ -156,9 +158,13 @@ func _refresh() -> void:
 				lines.append_array(PrintWrap.lines(l, 38))
 		var mini := Automap.mini_shown
 		Automap.mini_shown = false     # no mini-map over the temple: Curse's place line is whole (main chat 185)
-		_scr.draw_walk(OverlayLook.last_view, _party, _who, OverlayLook.shop_place, lines, _menu_items(), false, false,
-			EclVM.menu_lit(_menu_items().size()))
+		var flash := _flash != "" and _mode == "menu"     # APPRAISE's refusal on row 24 in place of the menu
+		_scr.draw_walk(OverlayLook.last_view, _party, _who, OverlayLook.shop_place, lines, [] if flash else _menu_items(),
+			false, false, EclVM.menu_lit(_menu_items().size()))
 		Automap.mini_shown = mini
+		if flash:
+			_scr.text(0, 24, _flash, GameScreen.GREEN)
+			_scr.update()
 		if _mode in ["appraise", "value"] and ShopScreen.appraise_page():
 			ShopScreen.draw_appraise_page(_scr, _party[_who], _app_counts, _app_value_line(), _mode == "value",
 				_menu_items(), EclVM.menu_lit(_menu_items().size()))
@@ -243,9 +249,19 @@ func _say(lines: Array) -> void:
 func _appraise() -> void:
 	var m := _party[_who]
 	if m.money[5] == 0 and m.money[6] == 0:
-		_app_text = "NO GEMS OR JEWELRY"
-		_note.text = _app_text
+		# Main chat 198 (DOSBox, filmed in the shop; the temple's is the same routine): row 24 in green in place of
+		# the menu for the speed's pause, the text box left as it was (ShopScreen._appraise).
+		_note.text = "NO GEMS OR JEWELRY"
+		_flash = _note.text
+		_flash_id += 1
+		var id := _flash_id
 		_refresh()
+		if not is_inside_tree():
+			return
+		await SafeWait.secs(self, CharacterSheet.MESSAGE_TIME * CampScreen.text_scale())
+		if id == _flash_id and _flash != "":
+			_flash = ""
+			_refresh()
 		return
 	_mode = "appraise"
 	_show_collection()
@@ -538,6 +554,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return     # Ctrl / Alt and a letter: no menu letter (KeyBurst.menu_key; main chat 129, DOSBox)
 		event = dk
+	_flash = ""          # a key brings the menu back at once
 	if _party.is_empty():
 		visible = false
 		closed.emit()
