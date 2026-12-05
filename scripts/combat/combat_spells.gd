@@ -468,7 +468,7 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 		# A made save (GAME.OVR 0x2BAA1) adds effect 0x1E, "starts to cough", for a round: see cough() (Combat
 		# Chat 33; the message seen in the original).
 		c.message.emit("%s STARTS TO COUGH" % t.name)
-		if resists(t, -1):
+		if resists(t, -1, EFFECT_COUGH):
 			return
 		# Power 0xFF for both (GAME.OVR 0x2BAFD; seen in the spell matrix, Combat Chat 42): Dispel Magic passes them over.
 		SpellCaster.add_affect(t, EFFECT_COUGH, 34, 1, 0xFF)
@@ -476,15 +476,19 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 		return
 	var sick := c.roll(1, 4, "nausea") + 1
 	c.message.emit("%s CHOKES AND GAGS FROM NAUSEA" % t.name)
-	if resists(t, -1):
+	if resists(t, -1, EFFECT_HELPLESS):
 		return
 	SpellCaster.add_affect(t, EFFECT_HELPLESS, 34, sick, 0xFF)
 	# ... and runs the effect's handler at once (0x2BB30: 0x2AEEA with 0x1F), the held figure's turn end
 	# (0xFF9A -> 0xBA:0x2637): guard and spell gone, and no turn left this round (Combat Chat 34: the Slums
 	# orc made sick by the cloud was not picked again that round in the original; ours gave it its turn).
+	# EndActions also empties its movement (Pool v1.3 and Curse charhlp.pas EndActions, read only; seen in Curse, DOSBox:
+	# Player 123's p123b0, draws 11906-11909: a margoyle stepping in at 26,9 made sick drew its next step's d100 and
+	# stepped no more; ours walked on to NESSA, Combat Chat 105).
 	e.guarding = false
 	e.pending = {}
 	e.init = 0
+	e.moves = 0
 
 
 ## Each round's start: every figure standing in a cloud saves (0xA0CE).
@@ -729,10 +733,58 @@ func _bolt_square(i: int, id: int, p: Vector2i, dmg: int, lvl: int) -> bool:
 	return c.field != null and c.field.tile(p.x, p.y) > 0 and not c.field.walkable(p.x, p.y)
 
 
-## Whether `t` throws off Sleep, Charm, Hold or poison (SpecialAffects.blocks).
-func resists(t: PartyMember, type: int) -> bool:
-	return SpecialAffects.blocks(t, type, func(): return c.roll(1, 100, "%s resists" % t.name),
+## Whether `t` throws off Sleep, Charm, Hold or poison (SpecialAffects.blocks). `eff`: the effect being added when
+## `type` is -1 (for Curse's effect check below).
+func resists(t: PartyMember, type: int, eff: int = 0) -> bool:
+	if curse_effect_check():
+		var e := type if type > 0 else eff
+		effect_check = (e - SpecialAffects.OWN if e >= SpecialAffects.OWN else e) & 0xFF
+	var out := SpecialAffects.blocks(t, type, func(): return c.roll(1, 100, "%s resists" % t.name),
 			table.level(_resolving) if _resolving > 0 else 0, _resolving_caster)
+	if out:
+		effect_check = 0
+	return out
+
+
+## Curse's effect check (content game.json "curse_effect_check"; Combat Chat 105: Talonius' Curse fxengine.pas
+## AddEffectWithMessage and effhndlr.pas NullifyAttack, read only): every add-effect leaves the effect's id in a global
+## (GDVars.effectCheck) that only an immunity cancelling it clears; it outlives the spell, the turn and the round. The
+## immunities to one effect test it (EffImmuneParalysis: `== 52`), so a later Slay Living, which runs the target's
+## condition-9 effects without setting it, is cancelled by an immunity to whatever was added last (seen in Curse, DOSBox:
+## Player 123's p123b0, draw 5426: a priest's Slay Living on GARRET, effect 109, after a priest's Hold Person, drew no
+## save; the original's state held there: GARRET's effects 73, 109, 39 only). Not carried between fights (0 at each start).
+static func curse_effect_check() -> bool:
+	return bool(GameData.game().get("curse_effect_check", false))
+
+
+var effect_check := 0
+
+
+## Curse's condition-9 effects on `t` for a spell that adds no effect (Slay Living): an elf's 90% or a half-elf's 30% d100
+## (drawn whatever the check), then the immunities to Sleep and Charm (108, 125), paralysis (109, 111, 125) and poison
+## (111, 125) against `effect_check`, Minor Globe below spell level 4, and 129 while the check isn't 0. Magic resistance
+## (105, 106, first) is the caller's. True: cancelled ("IS UNAFFECTED"), and the check is 0.
+func _cond9_cancels(t: PartyMember, spell_level: int) -> bool:
+	var e := effect_check
+	var mind := e == SpecialAffects.SLEEP or e == SpecialAffects.CHARM
+	var out := false
+	if t.has_affect(0x6B) and c.roll(1, 100, "%s resists" % t.name) <= 90 and mind:
+		out = true
+	if not out and (t.has_affect(0x6C) or t.has_affect(0x7D)) and mind:
+		out = true
+	if not out and e == SpecialAffects.PARALYZED and (t.has_affect(0x6D) or t.has_affect(0x6F) or t.has_affect(0x7D)):
+		out = true
+	if not out and e == SpecialAffects.POISONED and (t.has_affect(0x6F) or t.has_affect(0x7D)):
+		out = true
+	if t.has_affect(0x7C) and c.roll(1, 100, "%s resists" % t.name) <= 30 and mind:
+		out = true
+	if not out and spell_level > 0 and spell_level < 4 and t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE):
+		out = true
+	if not out and e != 0 and t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
+		out = true
+	if out:
+		effect_check = 0
+	return out
 
 
 var _resolving := 0     # the spell going off (the original's DS:0x681B), for magic resistance
@@ -1356,7 +1408,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			# routine (0x278DB -> 0x2C540), so the caster's category 9 runs: a half-elf's d100 (0x11A3F), magic
 			# resistance (the spell matrix, mik1, Combat Chat 43: BAKSHI's d100 at draw 1865).
 			var images := c.roll(1, 4, "images")
-			if resists(m, -1):
+			if resists(m, -1, EFFECT_MIRROR):
 				c.message.emit("%s IS UNAFFECTED" % m.name)
 			else:
 				SpellCaster.add_affect(m, EFFECT_MIRROR, id, dur, images)
@@ -1462,6 +1514,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				var tm: PartyMember = c.combatants[j].who
 				if SpecialAffects.curse_magic_resistance() and SpecialAffects.magic_resists(tm, table.level(id),
 						func(): return c.roll(1, 100, "%s resists" % tm.name), _resolving_caster):
+					c.message.emit("%s IS UNAFFECTED" % tm.name)
+				elif curse_effect_check() and _cond9_cancels(tm, table.level(id)):
 					c.message.emit("%s IS UNAFFECTED" % tm.name)
 				elif not save(tm, 4, 0, m):
 					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
@@ -1582,7 +1636,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				# The effect goes on through the add-effect routine (0x278DB -> 0x2C540), so the target's category 9
 				# runs: an elf's or half-elf's d100 (0x115ED, 0x11A3F; DOSBox, sp_kob: BAKSHI's d100 at draw 2046,
 				# before the order's), magic resistance clearing the effect.
-				if not resists(t, -1):
+				if not resists(t, -1, SpellCaster.SLOWED_POISON):
 					SpellCaster.add_affect(t, SpellCaster.SLOWED_POISON, id, table.duration_for(id, lvl), 0xFF)
 				c.message.emit("%s IS AFFECTED" % t.name)
 				if t.status != PartyMember.STATUS_OKAY:

@@ -593,13 +593,13 @@ var ended_round := -1           # the round whose end has been played (_end_roun
 var blow_limit := 15
 var time_up := false
 ## DELAY (the original's DONE menu): the active combatant acts again after everyone else
-## this round, keeping what it has left. Once a round.
+## this round, keeping what it has left. Its initiative becomes 1 (after everyone with more, ties
+## by the d100), with no once-a-round limit: a delayed turn may DELAY again (Pool v1.3 and Curse
+## DoneMenu, Talonius' rebuilds, read only; seen in Curse, DOSBox: Player 123's p123b0, NESSA
+## delayed twice in round 1 and held initiative 1 at draw 3149, Combat Chat 105).
 func delay() -> bool:
-	if active < 0 or combatants[active].get("delayed_round", 0) == round_no:
+	if active < 0:
 		return false
-	combatants[active].delayed_round = round_no
-	# Initiative 1: after everyone with more, ties by the d100 (assumed, not yet checked in
-	# the lab; the original's DELAY is still to trace).
 	combatants[active].init = 1
 	order.append(active)
 	return true
