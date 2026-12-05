@@ -1358,7 +1358,7 @@ the game returns to the party menu with every member healed (90, 49, 64, 49, 50,
 (SAVE CURRENT GAME, slot H). The plan tool stopped at the ending's animated pictures (a polled site, no key wait: its
 process stopped by pid, cq.sh first so DOSBox stayed up). **Films** (on the PC, `Claude outputs/p128_curse_win/`, never
 committed): `p128_ending_live.mp4` (the ending as it played, 07:40-07:44) and `p128g1_tyranthraxus_win.mp4` (the try
-replayed from its keys by `p128/film.sh`, Player 42's replay.py). A difference from the original needing a code change: no.
+replayed from its keys by `p128/film.sh`, Player 42's replay.py: 731 keys, 0 drifts, the same "YOU HAVE WON!": a second look at the win). A difference from the original needing a code change: no.
 
 ## Player 127 (2026-12-04): Curse: Dagger Falls' scroll shop (the Lead's 23:00 (a)), back to 6,0
 
