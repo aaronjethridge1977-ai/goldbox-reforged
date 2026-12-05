@@ -2494,6 +2494,11 @@ func _menu_choice(event: InputEvent, key: Key, items: Array) -> String:
 		# RHIANNON's hand turn: Enter and Space at each menu left the screen unchanged; ours took the lit word).
 		if _cmode == "manual" and key != KEY_SPACE:
 			return _cursor_enter(items)
+		if key != KEY_SPACE and GameData.game().get("menu_enter_lit", false):
+			# Curse's menu routine turns Enter into the lit word's first letter (Talonius' Curse menucore.pas
+			# MenuHorizontal, read only). DOSBox, main's frames of the high priest's circle (lab c199 ck103 a6) and the
+			# finale's door (ck111): NESSA's Enter on the lit MOVE gave MOVE/ATTACK, MOVE LEFT = 6 (Combat Chat 111).
+			return String(items[clampi(_lit(items), 0, items.size() - 1)])
 		return ""
 	if _cmode == "manual" and event is InputEventKey and not (event as InputEventKey).ctrl_pressed \
 			and not (event as InputEventKey).alt_pressed:

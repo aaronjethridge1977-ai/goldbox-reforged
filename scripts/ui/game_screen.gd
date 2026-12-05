@@ -196,7 +196,10 @@ static func inverse_highlight() -> bool:
 
 func text_inverse(col: int, row: int, s: String, color: int = WHITE) -> void:
 	img.fill_rect(Rect2i(col * 8, row * 8, s.length() * 8, 8), EGA[color])
-	text(col, row, s, 0)
+	# The letters are colour 0 (Talonius' Curse menucore.pas DisplayOption: RenderChar ink 0 on the highlight paper, read
+	# only), which Curse's combat screen shows as its dark grey: DOSBox, main's frames of Dexam's, the high priest's
+	# circle's and the temple door's first menus (lab c199 ck97 a3, ck103 a5, ck121 a17; Combat Chat 111); ours drew black.
+	text(col, row, s, 8 if combat_frame else 0)
 
 
 func text_px(x: int, y: int, s: String, color: int = WHITE) -> void:
