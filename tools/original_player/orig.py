@@ -72,10 +72,19 @@ GAMES = {
                   fight=dict(figs=0x6D4F, cells=0x66C1, arena=0x6EAC, tcount=0x6EB0, tlist=0x6EB1, aimed=None,
                              ground=0x26A4, loot=0x6FA6, nspells=100, clouds=(28, 30)),
                   list_row0=1),
+    # Player 130: Silver Blades (GOG; its START.EXE is EXEPACKed, unpacked by the lab's unexepack.py to
+    # $OP_LAB/re/silver_start.img): NextRand at image 0xD2FE (Curse's bytes with RandSeed DS:0x599C), the data
+    # segment 0x0DE2 (System init at image 0xC5D0: mov dx,0DE2 / mov ds,dx / mov [5996],es, PrefixSeg 6 below
+    # RandSeed as Curse's 0x47EA / 0x47F0). The rest is filled in as it is found in DOSBox (see README, Player 130).
+    "silver": dict(dir=os.path.join(LAB, "sbroot"), saves=os.path.join(LAB, "sbroot", "SAVE"),
+                   conf="sb.conf", img="silver_start.img",
+                   code="a19c598b1e9e598bc82ef726", code_off=0xD2FE, ds_seg=0xDE2, seed=0x599C,
+                   block=0, party=0, pos=0, selected=0, rec={},   # TODO130
+                   list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool or curse)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse or silver)" % GAME_NAME)
 G = GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives

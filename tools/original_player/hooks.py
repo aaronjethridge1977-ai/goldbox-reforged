@@ -17,8 +17,9 @@ import struct
 import orig
 
 SEG = 0x30                       # linear 0x300
-ENTER, LEAVE, CALLER, KEY, POLLS, PCALLER = 0x00, 0x02, 0x04, 0x08, 0x0A, 0x0C
-CODE = 0x10
+ENTER, LEAVE, CALLER, KEY, READS, POLLS, PCALLER = 0x00, 0x02, 0x04, 0x08, 0x09, 0x0A, 0x0C
+BIN, BCALLER = 0x10, 0x12       # Player 130 (Silver Blades): ReadKey's BIOS waits begun, and its caller
+CODE = 0x16
 
 # Each game's three places: (seg, off, the bytes there in the unpacked image).
 # Player 90, Curse (its START.EXE unpacked, re/curse_start.img; GetKey found by its 0x13 test, as Pool's, and the
@@ -39,6 +40,24 @@ HOOKS = {
                   pollflag=0x4FD5,                                              # GetKey polls while this is set
                   readcall=(0x670, 0x139, 0x83F, 0x30D),                        # call far ReadKey (blocking path)
                   pollread=(0x670, 0x129, 0x83F, 0x30D)),                       # call far ReadKey (polling path)
+    # Player 130, Silver Blades (re/silver_start.img; GetKey found by its 0x13 test and its three far calls, image
+    # 0x7133 = 0x6EF:0x243; Talonius' ReadGameKey, read only, for the paths): a waiting key is read at once
+    # (KeyPressed, then ReadKey at 0x6EF:0x258); with a mouse or joystick (DS:0xA64A / 0xA602) it polls them
+    # (sb.conf has no DOS mouse, so that path is not taken); in the demo (DS:0x67E9 set) it returns 0; else the
+    # blocking ReadKey at 0x6EF:0x2A3. So the enter hook counts when DS:0x67E9 is 0 (as Curse's), and both reads
+    # count leave only (the entry already counted the enter): pollread_enter False.
+    # The screens that poll (the title, the walking screen...) ask InputPending (0x6EF:0x3A9, image 0x7299), which
+    # calls Crt's KeyPressed (0xB79:0x2FA) itself: so the poll hook sits on InputPending's entry, where the caller is
+    # the screen's own code; and some of them take the key by Crt's ReadKey directly, never through GetKey (the
+    # title: seen), so a fourth hook counts every key ReadKey takes from the BIOS (its int 16h at 0xB79:0x318) in
+    # the byte READS: press() takes a polled key as taken when READS moves.
+    "silver": dict(getkey=(0x6EF, 0x243, bytes.fromhex("5589e581ec0c01")),    # push bp / mov bp,sp / sub sp,0x10c
+                   after=None,
+                   keypressed=(0x6EF, 0x3A9, bytes.fromhex("5589e583ec04")),    # InputPending: push bp / ... sub sp,4
+                   biosread=(0xB79, 0x318, bytes.fromhex("32e4cd160ac0")),      # xor ah,ah / int 16h / or al,al
+                   pollflag=0x67E9,
+                   readcall=(0x6EF, 0x2A3, 0xB79, 0x30C),
+                   pollread=(0x6EF, 0x258, 0xB79, 0x30C), pollread_enter=False),
 }
 H = HOOKS[orig.GAME_NAME]
 GETKEY, KEYPRESSED = H["getkey"], H["keypressed"]
@@ -63,6 +82,11 @@ def _count_key(also_enter=False):
     """push ds, ax; ds = 0x30; the key (al); [enter += 1;] leave += 1; pop."""
     return bytes.fromhex("1E 50 B830008ED8 58 50 A2" + "%02x00" % KEY + (" FF06%02x00" % ENTER if also_enter else "") +
                          " FF06" + "%02x00" % LEAVE + "58 1F")
+
+
+def _room():
+    """The stubs' room: vectors C0-EF; Player 130: Silver Blades' five hooks need F0-FF too (zero there, seen)."""
+    return 0x100 if H.get("biosread") else 0xC0
 
 
 def _stubs(load):
@@ -95,11 +119,24 @@ def _stubs(load):
     # 4. Curse: the polling path's ReadKey: the call moved into the stub, then enter and leave both counted
     if H.get("pollread"):
         s, o, rs, ro = H["pollread"]
-        c = b"\x9A" + struct.pack("<HH", ro, load + rs) + _count_key(True) + _jmp(o + 5, load + s)
+        c = b"\x9A" + struct.pack("<HH", ro, load + rs) + _count_key(H.get("pollread_enter", True)) + \
+            _jmp(o + 5, load + s)
         out.append((off, c))
         patches.append(((load + s) * 16 + o, _jmp(off, SEG)))
         off += len(c)
-    assert off <= 0xC0, hex(off)
+    # 5. Player 130, Silver Blades: Crt ReadKey's BIOS read: the moved code (xor ah,ah / int 16h), READS += 1 (a
+    # byte), then its or al,al (the flags its jne tests) and back
+    if H.get("biosread"):
+        s, o, code0 = H["biosread"]
+        # before the int 16h: BIN += 1 and ReadKey's caller (ss:[sp+4], [sp+6] after the two pushes; ReadKey keeps
+        # no frame); after it READS += 1: BIN != READS while ReadKey waits in the BIOS
+        c = bytes.fromhex("1E 50 B830008ED8 FE06%02x00 89E3 368B4704 A3%02x00 368B4706 A3%02x00 58 1F" %
+                          (BIN, BCALLER, BCALLER + 2)) + code0[:4] + \
+            bytes.fromhex("1E 50 B830008ED8 FE06%02x00 58 1F" % READS) + code0[4:] + _jmp(o + len(code0), load + s)
+        out.append((off, c))
+        patches.append(((load + s) * 16 + o, _jmp(off, SEG) + b"\x90" * (len(code0) - 5)))
+        off += len(c)
+    assert off <= _room(), hex(off)
     return out, patches
 
 
@@ -114,6 +151,8 @@ def _expected(load):
     if H.get("pollread"):
         s, o, rs, ro = H["pollread"]
         exp.append((s, o, b"\x9A" + struct.pack("<HH", ro, load + rs)))
+    if H.get("biosread"):
+        exp.append(H["biosread"])
     return exp
 
 
@@ -128,7 +167,7 @@ def install(mem):
     for s, o, code0 in _expected(mem.load_seg):
         cur = mem.lin((mem.load_seg + s) * 16 + o, len(code0))
         assert cur == code0, "unexpected code at %x:%x: %s" % (s, o, cur.hex())
-    assert mem.lin(0x300, 0xC0) == bytes(0xC0), "vectors C0-EF in use"
+    assert mem.lin(0x300, _room()) == bytes(_room()), "vectors C0-%X in use" % (0xBF + _room() // 4)
     stubs, patches = _stubs(mem.load_seg)
     for off, code in stubs:
         mem.wlin(SEG * 16 + off, code)
@@ -144,12 +183,14 @@ class Keys:
         self.mem = mem
 
     def read(self):
-        b = self.mem.lin(SEG * 16, 0x10)
+        b = self.mem.lin(SEG * 16, CODE)
         enter, leave, cip, ccs = struct.unpack_from("<4H", b, 0)
         key = b[KEY]
         polls, pip, pcs = struct.unpack_from("<3H", b, POLLS)
+        bip, bcs = struct.unpack_from("<2H", b, BCALLER)
         return {"enter": enter, "leave": leave, "waiting": enter != leave, "caller": (ccs, cip),
-                "key": key, "polls": polls, "pcaller": (pcs, pip)}
+                "key": key, "polls": polls, "pcaller": (pcs, pip), "reads": b[READS],
+                "bioswait": "biosread" in H and b[BIN] != b[READS], "bcaller": (bcs, bip)}
 
 
 class Locator:

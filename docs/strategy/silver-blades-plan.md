@@ -11,6 +11,21 @@ Each fact carries its source: *code* (the rebuild or the game's data), *book* (C
 (read from a save or seen in DOSBox), *players* (online players), **open** (nobody has checked it). Riddle answers and
 passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it says "the answer from `.lab`".
 
+## Jeremy's answers (2026-12-05 08:57, 08:58) and what they change (Player 130)
+
+**Q1-Q7 as recommended.** Two changes, which overrule the lines below where they differ:
+
+- **No ability gain from any item carries.** Party A is exported from Curse with every ability item put away (the
+  Girdle, both Gauntlets, the Ioun Stones), so each member arrives at their own scores: **DURGIN STR 18/00, DEX 13;
+  ALWYN WIS 16, DEX 14; TOMAS INT 13; FAELAR CHA 17**. So the Strength byte trap below is gone, and **ALWYN never gets
+  Heal or Harm in Silver Blades**: her own Wisdom is 16, and no item in the game raises Wisdom (section 3a). The castle
+  plan leans on the **Disintegrate scrolls** (the mayor's, Mine 5's), **Globe of Invulnerability scrolls**, Magic
+  Missile and the weapons (section 4's Dreadlord lines read without Harm).
+- **The Player gets replacement items in Silver Blades** (08:58): every ability item in the game, where it is and who
+  gets it, is section 3a: **the Black Circle HQ's Girdle of Giant Strength (STR 23) goes to DURGIN** at stretch 3.
+- **The demi-humans: check first** (what a new character starts at; the hard fights with and without FAELAR and DURGIN):
+  section 1a, on the board to design. **No stretch is played before Jeremy's answer.**
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
@@ -23,7 +38,7 @@ passwords stay in `.lab` (Jeremy, 2026-11-21): where the route needs one, it say
 - **The route is the Cluebook's** (twelve stretches; the gates force the order). Front-line AC goes from -1 in town to
   -6 in the mines and **-10 at the Dreadlord's door** (Curse's last fight was faced at 2 to 3).
 - **The castle plan rests on scrolls:** Globe of Invulnerability (Marcus's shop, the HQ library) on every magic-user,
-  Disintegrate (the mayor's and Mine 5's), and ALWYN's Harm if she reaches cleric 11. The Dreadlord can't be held,
+  Disintegrate (the mayor's and Mine 5's); no Harm (Jeremy's answers above). The Dreadlord can't be held,
   burnt, frozen or Death-Spelled.
 
 ## Open questions for Jeremy (each with a recommendation)
@@ -115,6 +130,61 @@ readied items stay")
 
 **Seen-in-DOSBox check, first thing:** each sheet after the import against this table; DURGIN's STR 24, then 18/00
 after an Enlarge ends; ALWYN's WIS 17; FAELAR not berserk; the books whole.
+
+## 1a. The demi-humans: keep FAELAR and DURGIN, or not (Player 130, for Jeremy)
+
+**What a new character starts at in Silver Blades** (*code*: Talonius' v1.3 chargen, read only; *seen*: three made in
+the lab's DOSBox, none kept). A new character is given **200,000 XP** (two classes 100,000, three 66,667) and trained at
+once as far as that goes, for free: **fighter 8, magic-user 9, thief 10, cleric 8, paladin 8, ranger 8** (two-class
+humans can't be made; an elf fighter / magic-user starts 7 / 8, the fighter 5-6 with Strength under 18). Hit points are rolled for every level (*seen*: two
+fighters 64 and 68 HP, a magic-user 36). **No items, no money** (a thief 2d6 gp; *seen*: no coin lines, AC 10). A
+magic-user's book is fixed: 28 spells of levels 1-5 (*seen*: ten 1st, five 2nd, eight 3rd with Fireball, Haste,
+Lightning Bolt, Slow; Charm Monsters, Confusion, Fire Shield, Minor Globe; Hold Monsters), slots 4/3/3/2/1. Then the
+mayor's gifts come to everyone alike (twelve items, 20 gems; *seen*: "EACH CHARACTER RECEIVES 15000 EXPERIENCE" for a
+party of one). MODIFY CHARACTER is offered for a new character (its scores can be set by hand). Party A, by comparison,
+arrives naked too, at 340,000-405,000 XP for the humans; **DURGIN (162,777) and FAELAR (184,385) are below a new
+character**.
+
+**Where each of the two stands** (the plan's floor, piles only, split six ways, section 2; monsters' XP on top):
+
+| | at the import | at the Dreadlord | grows? |
+|---|---|---|---|
+| FAELAR (elf F/MU) | fighter 7 / magic-user 9, 42 HP | **the same** (both at the elf's limits) | never; an elf can't be raised (a death is a reload) |
+| a new human ranger instead | ranger 8 | ranger 10 (~445,000) | yes; +his level in damage against giants |
+| a new human magic-user instead | magic-user 9 (the 28-spell book) | magic-user 11 (4/4/4/3/3; two free picks) | yes; casts only without armour |
+| DURGIN (dwarf F/T) | fighter 8 / thief 9 (thief 10 at once), 49 HP | fighter 9 / thief 11 (~285,000) | to fighter 9, thief to 18 |
+| a new human fighter instead | fighter 8 | fighter 9-10 (~445,000) | yes; **no thief left** |
+
+**The hard fights, slot by slot** (expected melee damage a round of that one slot, by the code's to-hit and Strength
+rules and the monster records MON1CHA: the Dreadlord AC 0, 135 HP; a storm giant AC 1, 78 HP; an iron golem AC 3, 80
+HP; an ancient red dragon AC -1, 88 HP; each with a +3 long sword, 3/2 attacks; Strength 18/00 is the mayor's Gauntlets,
+23 the HQ's Girdle; lab `p130/rate.py`):
+
+| slot | Dreadlord | storm giant | iron golem | ancient red dragon |
+|---|---|---|---|---|
+| FAELAR F7/MU9, 18/00 | 13.2 | 14.2 | 16.2 | 12.1 |
+| new ranger 10, 18/00 | 16.2 | **30.0** | 19.2 | 15.2 |
+| DURGIN F9/T11, Girdle 23 | 23.6 | 25.0 | 26.4 | 22.2 |
+| new fighter 10, Girdle 23 | 25.0 | 26.4 | 26.4 | 23.6 |
+
+Spells: FAELAR's 3rd-level slots (three Fireballs of 9d6, about 31 a giant caught, half on a save) do more against the
+giant groups than any slot's blows; a magic-user 11 casts 11d6 Fireballs, six-missile Magic Missiles (21 a round on the
+Dreadlord against FAELAR's 17.5) and three Hold Monsters against one, but stands in bracers (AC about 3 against
+FAELAR's -4 in plate). A ranger 10 casts almost nothing.
+
+**Playing short-handed instead** (the treasure split five or four ways; *code*: the split is by heads): about 20% or
+50% more XP each, which by the Dreadlord makes GARRET fighter 10-11, NESSA magic-user 11 (12 and Death Spell only with
+the monsters' XP on top), the clerics 10-11 (no 6th level either way: Wisdom 16); against that, one or two fewer
+actions a round in the fights with ten foes, and **without DURGIN no thief** for the traps (section 5).
+
+**Recommendation: keep both; party A whole.** DURGIN is worth a new fighter blow for blow once he wears the HQ's
+Girdle, and he is the only thief. FAELAR is the slot that falls behind (about 20-25% less than a new ranger against most
+foes, half against giants), but his Fireballs and Hold Monster carry most of that slot's weight in the giant fights,
+the castle plan rests on scrolls, Girdles and the +5 gear rather than his levels, and party A carried whole is the
+point of the run. Give FAELAR the mayor's Gauntlets of Ogre Power (18/27 -> 18/00; nobody else gains from them). **If
+you want the stronger party instead:** replace FAELAR with a new human ranger (rolled, not MODIFY'd, as party A's
+scores were; level 8 at once, 10 by the castle), the best gain in the giant fights. Not recommended: playing four or
+five.
 
 ## Before the first step: the lab and the charts (the next Player run's work, nothing played)
 
@@ -228,6 +298,27 @@ in the item files but no script hands them out: check in DOSBox); **Well 22 hold
 also holds Plate +3, a Shield +3 and a Composite Long Bow +2; **the mayor gives twelve items and 20 gems, no coins**.
 Three corrections to `silver-blades.md` (for its Inbox): the scroll library is HQ 21 (not the Temple's 21), Oswulf's
 tomb is Mine 8, 81 (not level 9), the mayor's list has twelve items.
+
+### 3a. Ability items in Silver Blades: where, who, when (Jeremy 08:58; Player 130)
+
+Every item record in ITEM1-3.DAX and MON1ITM.DAX whose ability byte is set (byte 62, 0x80 and up: the code's
+RecalcAbility reads byte 62 & 0x7F as the kind and byte 61 as the choice; lab `p130/abilitems.py`), and the potions
+that cast Strength. *code*; where each is handed out: main's `docs/gear-maps.md` (the scripts' TREASURE lists).
+
+| Item | What it gives (*code*) | Where | Who, when |
+|---|---|---|---|
+| **Girdle of Giant Strength** (kind 5, choice 5) | **STR 23** (+5 to hit, +11 damage) | **the Black Circle HQ's Inner Sanctum (HQ 25, ECL1.34)**, stretch 3 | **DURGIN**, at once (Jeremy: his Strength first): back near Curse's 24 |
+| Girdle of Giant Strength (the same record) | STR 23 | **the Golden Warrior** (Sanctum 19, MON1ITM 79), stretch 12, before the Dreadlord | **GARRET**, for the Dreadlord and the Vault |
+| Gauntlets of Ogre Power (kind 3) | 18/00 (+3, +6) | **the mayor's gifts** (town 1, ECL1.16), stretch 1 | **FAELAR** (18/27 -> 18/00); GARRET, DURGIN and TOMAS are 18/00 already (or the new member if FAELAR is replaced: section 1a) |
+| Potion of Giant Strength (casts spell 59) | STR 21 (+4, +9) for 50-80, **on anyone, 18/00 included** (it beats 18/00) | Mine 2 (ECL2.49), Dungeon 68 (ECL2.68), the castle middle (ECL3.97, two), the random table (1 in 120 items) | GARRET and TOMAS for the Golden Warrior and the Dreadlord (DURGIN's Girdle is better) |
+| Ring of Wizardry (kind 1) | doubles 5th-level magic-user slots | Mine 7 (ECL2.50) | NESSA (section 4) |
+
+**No item raises Wisdom, Intelligence, Dexterity or Constitution in Silver Blades:** no Ioun Stone, no Gauntlets of
+Dexterity, no manual or tome in any item file (the Periapt of Health is disease immunity; the Stone of Good Luck is a
+save bonus). So **ALWYN stays at WIS 16 all game: no Heal, no Harm** (6th-level cleric spells need 17), TOMAS likewise;
+DURGIN's DEX 13 and ALWYN's 14 stand, so section 3's ACs are one or two points worse for them than the table below says
+(it was worked out with the Curse items' Dexterity). ITEM1.DAX block 99 holds another Girdle and Gauntlets in a 39-item
+list that no script hands out (gear-maps: no TREASURE names it).
 
 ### The AC rules (*code*)
 
@@ -375,7 +466,7 @@ the import's Dexterity bytes (section 1).
 | Umber hulks | 10 | Hold Monster, damage | Death Spell |
 | Lizard men | 2 | Cloudkill, Sleep, Death Spell (~10 a cast) | — |
 | Banite priests | 12, human | **Hold Person**, Fireball, Ice Storm; their Hold Person is inside a Minor Globe's reach | Death Spell, Cloudkill |
-| **The Dreadlord** | 18, 135 HP | **Magic Missile, Harm** (ALWYN, cleric 11), Disintegrate / Flesh to Stone, Feeblemind; weapons | fire, cold, lightning, sleep, charm, fear, **hold**, poison, Death Spell, Slay Living, Stinking Cloud. His own: Magic Missile, Stinking Cloud, Lightning, Ice Storm, Hold Monster: **a Globe of Invulnerability stops all but his Hold Monster** |
+| **The Dreadlord** | 18, 135 HP | **Magic Missile**, Disintegrate / Flesh to Stone (scrolls), Feeblemind; weapons (Harm would, but nobody casts it: WIS 16, section 3a) | fire, cold, lightning, sleep, charm, fear, **hold**, poison, Death Spell, Slay Living, Stinking Cloud. His own: Magic Missile, Stinking Cloud, Lightning, Ice Storm, Hold Monster: **a Globe of Invulnerability stops all but his Hold Monster** |
 
 ### The scrolls (fixed ones; *code*: ITEM*.DAX and the scripts)
 
@@ -399,7 +490,7 @@ Globes.
 |---|---|---|---|---|
 | **NESSA** (MU 10, INT 16; human: bracers only) | levels 1-5 (36 spells: Cloudkill, Cone of Cold, Feeblemind, Hold Monster, Ice Storm, Fire Shield ...) | at 11 (375,001): Dimension Door if not scribed, else any gap; **at 12 (750,001): Death Spell**, then Globe of Invulnerability at 13 | Magic Missile x4; Stinking Cloud, Mirror Image; Fireball x2, Haste, Lightning; Ice Storm, Minor Globe; Hold Monster x2 (x4 with the ring), Cloudkill | Dreadlord: Globe (scroll), Magic Missile x4, Disintegrate (scroll), Feeblemind |
 | **FAELAR** (F7/MU9, elf; casts in armour) | 19 spells (Fireball, Haste, Minor Globe, Hold Monster ...) | nothing (capped); scribes what the scrolls give at levels 1-4 | Magic Missile x4; Stinking Cloud, Invisibility; Fireball x2, Haste or Lightning; Minor Globe, Ice Storm; Hold Monster | Haste (as many members as his level), Enlarge on the fighters, Globe scroll |
-| **ALWYN** (cleric 9, WIS 17 by the import) | every cleric spell 1-5 | 6th level at cleric 11 (675,001): **Heal and Harm** | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: **Harm** (touch: walk up with Haste), Prayer, Heal |
+| **ALWYN** (cleric 9, WIS 16: no item carries, none in the game raises it) | every cleric spell 1-5 | none new (no 6th level: Jeremy 08:57, section 3a) | Bless, Cure Light x3, Prot. Evil; Hold Person x3, Resist Fire x2; Prayer, Dispel Magic, Remove Curse; Cure Serious, Neutralize Poison; Raise Dead or Slay Living | Dreadlord: Prayer, Bless, cures; Raise Dead after |
 | **TOMAS** (cleric 9, WIS 16) | every cleric spell 1-5 | none new (no 6th level) | the same, Resist Cold instead of Prot. Evil in the crevasses | Prayer, Bless, Hold Person on the priests, cures |
 
 **Buffs before every set fight** (*book*, Cluebook pp.43, 51): Bless, Prayer (clerics), Haste (FAELAR), Enlarge on
@@ -443,7 +534,7 @@ Each with: the threat, what disables what, the plan. *book* is the Cluebook (pag
 | **Sargatha** (11; entrance and middle 21/23) | 4 basilisks, 4 storm giants, 6 medusae; later 6 storm giants, 4 cockatrices, 4 medusae | stoning; lightning | **don't sign, don't read her scroll: attack at once**; don't chase her into 22 (the teleport trap). Mirrors; Globes on the magic-users. pp.45, 47 |
 | **Seven storm giants** (11; middle 9) | seven storm giants | Lightning Bolts that bounce off the walls | refuse the map (it is false; the true one is on their bodies); every caster a Minor Globe or Globe of Invulnerability; Fireball and Ice Storm **even on the party's own squares**. p.47 |
 | **The Golden Warrior** (12; Sanctum 19) | a fighter with Plate +5, Shield +5, Girdle, Long Sword +5; six Dread Guards, four medusae, four Banite priests | his blows; the priests' Holds | Hold Person on the priests and Dread Guards (human); on the Warrior himself only if his record is human (**open**), else Hold Monster; mirrors; the prize is the game's best armour |
-| **The Dreadlord** (12; Sanctum 22), "the most difficult battle in the game" | the lich, ten storm giants, six Banite priests | his spells; immune to nearly all magic; AC | Enlarge on GARRET, Haste, Bless, Prayer, a Globe of Invulnerability (scrolls) on every magic-user, **before the door** (the Globe stops all his spells but Hold Monster); if they win the initiative and cast, back round a corner and let them come; else Fireball and Ice Storm on the giants, Hold Person on the priests, while the fighters close on him. **He is immune to hold, fire, cold, lightning, Death Spell** (*code*): what hurts him is weapons, **Magic Missile, ALWYN's Harm** (no save: leaves him at 1-4 HP), the mayor's and Mine 5's **Disintegrate** scrolls, Feeblemind; DURGIN's backstab once his guards are down. pp.51, 55 |
+| **The Dreadlord** (12; Sanctum 22), "the most difficult battle in the game" | the lich, ten storm giants, six Banite priests | his spells; immune to nearly all magic; AC | Enlarge on GARRET, Haste, Bless, Prayer, a Globe of Invulnerability (scrolls) on every magic-user, **before the door** (the Globe stops all his spells but Hold Monster); if they win the initiative and cast, back round a corner and let them come; else Fireball and Ice Storm on the giants, Hold Person on the priests, while the fighters close on him. **He is immune to hold, fire, cold, lightning, Death Spell** (*code*): what hurts him is weapons (GARRET with the Golden Warrior's Girdle, DURGIN with the HQ's, a Potion of Giant Strength on TOMAS), **Magic Missile** (NESSA and FAELAR, every 1st-level slot), the mayor's and Mine 5's **Disintegrate** scrolls, Feeblemind; DURGIN's backstab once his guards are down. **No Harm** (Jeremy 08:57: ALWYN's Wisdom is 16). pp.51, 55 |
 | **The Vault of the Soul** (12; 24): the last | twelve iron golems, six medusae | the golems (+3 weapons only, Fireball heals); stoning | mirrors; every +3 weapon (by then: the Silver Long Sword +5, Long Sword +5, +4s, Scimitar +5, Hammer +4, Mace +4); Enlarge, Haste; no Fireball. p.51 |
 
 ### The traps (who can find and disarm them)

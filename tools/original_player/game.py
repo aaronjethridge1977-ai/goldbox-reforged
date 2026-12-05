@@ -102,6 +102,9 @@ class Game:
         b = self.keys.read()
         if b["waiting"]:
             return "key", self.where(*b["caller"])
+        if b["bioswait"] and a["bioswait"]:
+            # Player 130: Silver Blades' text prompts (a name) wait in Crt's ReadKey, not GetKey: the site is its caller
+            return "key", self.where(*b["bcaller"])
         if b["polls"] != a["polls"] and b["pcaller"] == a["pcaller"]:
             return "poll", self.where(*b["pcaller"])
         if b["polls"] != a["polls"]:
@@ -392,6 +395,9 @@ class Game:
         while time.monotonic() - t < 5:
             now = self.keys.read()
             if now["leave"] != before["leave"]:
+                return kind, site
+            # Player 130: Silver Blades' polled screens take some keys by Crt's ReadKey, not GetKey (hooks.py READS)
+            if "biosread" in hooks.H and now["reads"] != before["reads"]:
                 return kind, site
             time.sleep(0.02)
         raise Timeout("key %r not taken at %s %s" % (k, kind, site))

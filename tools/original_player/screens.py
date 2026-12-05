@@ -12,7 +12,8 @@ import orig
 WHITE = (255, 255, 255)
 # Player 90: the wait sites that name a screen, per game (Curse's wiped screen not seen yet)
 SITES = {"pool": {"title": "OVR:0010f", "wiped": "EXE:07cc6"},
-         "curse": {"title": "OVR:00109", "wiped": None}}[orig.GAME_NAME]
+         "curse": {"title": "OVR:00109", "wiped": None},
+         "silver": {"title": None, "wiped": None}}[orig.GAME_NAME]      # Player 130: filled in as seen
 
 
 def _rowcol(im, r, x0=8, x1=312):
