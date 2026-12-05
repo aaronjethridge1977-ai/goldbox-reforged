@@ -2222,6 +2222,7 @@ func load_original_save(letter: String) -> bool:
 	_timer.stop()
 	_busy = false
 	_type_ahead = null
+	_vm.pic_loaded = -1
 	_walk_path.clear()
 	_held_message = ""
 	_event_image = null
@@ -3378,6 +3379,9 @@ func _script_delay() -> float:
 
 ## Shows what a script run produced and carries on with whatever it was waiting for.
 func _after_vm() -> void:
+	if _vm.keys_dropped:
+		_vm.keys_dropped = false
+		_type_ahead = null      # Curse: a picture loaded drops the keys typed ahead (EclVM.keys_dropped)
 	if _load_chain and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
 		_load_chain = false      # the loaded block's init (and its NEW_ECLs) came to rest (main chat 191)
 	_follow_area_map()
