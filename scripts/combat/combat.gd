@@ -2268,7 +2268,7 @@ func _save(m: PartyMember, kind: int, bonus: int) -> bool:
 	if magic:
 		return magic.save(m, kind, bonus, null)
 	var d := roll(1, 20, "%s saves" % m.name)
-	return d != 1 and (d == 20 or d + bonus + SpecialAffects.save_bonus(m, kind) >= (m.saves[kind] if kind < m.saves.size() else 20))
+	return d != 1 and (d == 20 or d + bonus + m.item_save + SpecialAffects.save_bonus(m, kind) >= (m.saves[kind] if kind < m.saves.size() else 20))
 
 
 ## Level drain as GAME.OVR does it (overlay 0x10D7D): LevelDrain.drain (the record keeps
