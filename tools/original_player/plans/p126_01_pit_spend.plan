@@ -1,0 +1,26 @@
+# Player 126: the Lead's 21:27 (1): from p125b_asha_tomas_plate (Ashabenford's edge, camp, TOMAS's plate) SEARCH AREA
+# into the Dark Pit (ECL5.53, town 2: arrives at 3,7 N; wanders 2,6-4,6, no events) and its bands, every round a key turn: NESSA's Feeblemind, Hold Monsters,
+# Hold Person, Confusions and FAELAR's Slows and Hold Monsters cast, so the rest after fills those slots with the
+# finale's set. A checkpoint after each fight; out by "A BREATH OF FRESH AIR ... EXIT?" when the slots are spent.
+area 5:53
+tactics on
+keyturns on every
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer EDGE OF ASHABENFORD|SEARCH
+answer BREATH OF FRESH AIR|NO
+answer ABOUT TO LEAVE|NO
+answer GREETINGS TRAVELLERS|NO
+answer CLAIM YOUR TREASURE|NO
+answer THANK HIM ATTACK LEAVE|THANK
+answer ACCEPT REFUSE COMBAT|ACCEPT
+fightcheck
+norest
+search on
+wander 2,6 4,6 1 nosleep
+checkpoint w1
+wander 2,6 4,6 1 nosleep
+checkpoint w2
+wander 2,6 4,6 1 nosleep
+checkpoint w3

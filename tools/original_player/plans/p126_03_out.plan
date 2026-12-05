@@ -1,0 +1,20 @@
+# Player 126: out of Essembra's cave (from p126c_cave_cured, 4,2 E, the slots spent, cures cast) by "A BREATH OF FRESH
+# AIR ... EXIT?" YES (ECL5.53 878B, SEARCH on); at Essembra's edge a camp save in slot H, then the run stops there
+# (the next walk has no route on the overland): the save is copied to p2start by hand.
+area 5:53
+tactics on
+keyturns on r1
+advance GARRET,DURGIN
+default treasure take
+lightloot keepcoins
+answer BREATH OF FRESH AIR|YES
+answer ABOUT TO LEAVE|YES
+answer GREETINGS TRAVELLERS|NO
+answer CLAIM YOUR TREASURE|NO
+answer EDGE OF ESSEMBRA|seq:essave:c,s,h,n
+answer THANK HIM ATTACK LEAVE|THANK
+answer ACCEPT REFUSE COMBAT|ACCEPT
+fightcheck
+norest
+search on
+wander 2,2 4,2 20 nosleep
