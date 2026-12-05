@@ -2618,8 +2618,10 @@ func _ai_begin(i: int) -> void:
 
 
 # --- Turning undead ----------------------------------------------------------------------
-# Clerics, and paladins from 3rd level as a cleric two levels lower, can try once a fight
-# (TURN on the fight menu; quick clerics do it when undead are in sight). As GAME.OVR 0x13965
+# Clerics can try once a fight (TURN on the fight menu; quick clerics do it when undead are in sight); paladins
+# never do in either game (Combat Chat 111: Talonius' Pool v1.3 and Curse combat.pas menus, combatai.pas TurnUndeadAi
+# and cbtacts.pas CombatTurnUndead test only a cleric level, read only; ours had paladins from 3rd level turn, with
+# the column of a cleric level 0: 10). Curse also counts an earlier cleric level (turn_earlier_cleric). As GAME.OVR 0x13965
 # does it (Combat Chat 5, the graveyard's spectres roll for roll): a d12 for how many, then
 # one d20 for all of them. The column is the cleric level (record 0x96): 1-8, 9 for 9-13,
 # else 10. Again and again it takes, from the nearest-first list of the standing figures in
@@ -2643,10 +2645,31 @@ const TURN_VALUES := [
 	[99, 99, 99, 99, 99, 20, 16, 13, 10, 4]]
 
 
-static func turn_level(m: PartyMember) -> int:
+## The cleric level a figure turns at (0: no TURN). Curse's menu adds an earlier cleric level while the earlier
+## class is active (combat.pas: classLevels[cleric] + oldClassLevels[cleric] x EarlierClassActive); its quick
+## figures turn on an earlier cleric level above the level at the change (combatai.pas TurnUndeadAi): `quick`.
+static func turn_level(m: PartyMember, quick := false) -> int:
 	if m == null or m.is_monster:
 		return 0
-	return maxi(m.level_in(0), m.level_in(3) - 2)
+	var lv := m.level_in(0)
+	if GameData.game().get("turn_earlier_cleric", false):
+		var old := CurseTraining.old_level(m, 0)
+		if quick:
+			if lv == 0 and old > CurseTraining.level_at_change(m):
+				return old
+		else:
+			lv += old * CurseTraining.earlier(m)
+	return lv
+
+
+## The turning table's column (CombatTurnUndead): the level 1-8 itself, 9 for 9-13, else 10. In Curse a level 1-8
+## gives the current cleric level as the column, so one turning only by an earlier cleric level reads column 0:
+## the table's byte before the row (the row above's column 10; Pascal's absolute array, unchecked bounds).
+static func turn_column(m: PartyMember, quick := false) -> int:
+	var lv := turn_level(m, quick)
+	if lv >= 1 and lv <= 8:
+		return m.level_in(0) if GameData.game().get("turn_earlier_cleric", false) else lv
+	return 9 if lv >= 9 and lv <= 13 else 10
 
 
 static func is_undead(m: PartyMember) -> bool:
@@ -2665,7 +2688,7 @@ func _undead_in_sight(i: int) -> Array[int]:
 
 func can_turn(i: int) -> bool:
 	var c: Dictionary = combatants[i]
-	return turn_level(c.who) > 0 and not c.get("tried_turning", false) and not _undead_in_sight(i).is_empty()
+	return turn_level(c.who, true) > 0 and not c.get("tried_turning", false) and not _undead_in_sight(i).is_empty()
 
 
 func turn_undead(i: int) -> void:
@@ -2674,8 +2697,7 @@ func turn_undead(i: int) -> void:
 	var m: PartyMember = c.who
 	var count := roll(1, 12, "how many undead")
 	var d20 := roll(1, 20, "%s turns undead" % m.name)
-	var lv := m.level_in(0)
-	var col := lv if lv >= 1 and lv <= 8 else (9 if lv >= 9 and lv <= 13 else 10)
+	var col := turn_column(m, bool(c.get("quick", false)))
 	var extra := 6
 	var any := false
 	while count > 0:
@@ -2684,7 +2706,7 @@ func turn_undead(i: int) -> void:
 			break
 		var e: Dictionary = combatants[j]
 		var kind: int = clampi(int(e.who.raw[0x76]), 1, TURN_VALUES.size() - 1)
-		var v: int = TURN_VALUES[kind][col - 1]
+		var v: int = TURN_VALUES[kind][col - 1] if col > 0 else (TURN_VALUES[kind - 1][9] if kind > 1 else 99)
 		if d20 < absi(v):
 			break
 		any = true
