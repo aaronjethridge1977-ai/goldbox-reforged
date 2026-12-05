@@ -239,6 +239,14 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    page ignores Enter); the extended keys are Pool's (Right sells, Left keeps; on the page they do nothing but Home);
    K at a SELL-only menu does nothing (Pool's sells). The shop keeps the shared highlight as it opens (Hillsfar's
    STORE opens on VIEW; shop.pas ShopMainMenu). game.json appraise.page, shop.open_keeps_lit.
+   **Main chat 195, the coverage pass on:** the guild's treasure room (check 723: KNOCK at the wizard-locked door, the
+   treasure's 3048 XP, TAKE ITEMS, the leave question, the room's rest text) and the Pit's first texts (724: ECL3.17,
+   0,0 to 2,2) equal the original's. The Wizard's Tower (ECL5.51, from p97a1 at the lair's door; frames only: every
+   choice on the roof ends in a fight): its init's PICTURE 51 ends a held arrival view (ours kept the ramp under "YOU
+   HAVE COME OUT INTO THE COURTYARD"); the bonds fade (9D15 writes 1 to 0x4AFF, the game's 0x4CFF, ANIM_REQUEST, then
+   PICTURE 55): while a horizontal menu waits, each pass sends a quarter of the picture's pixels of the tinted colours
+   to light red, and the menu clears the cell as it returns (portrait.pas DisplayImageBuf, blit.pas RemapPic,
+   menucore.pas, read only; DOSBox: about a pass each 0.13 s, the last stray pixels random). game.json anim_request.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a

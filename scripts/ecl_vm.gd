@@ -439,6 +439,20 @@ static func menu_lit(count: int) -> int:
 ## camp.pas set menuChoice to 1 before CAST, VIEW and ENCAMP from the walking menu, the camp's VIEW, MAGIC, REST and
 ## ALTER, MAGIC's CAST and MEMORIZE; read only. DOSBox, main chat 185, Tilverton: ENCAMP after ENCAMP's light opens on
 ## SAVE, MAGIC on CAST; ours kept the light's place, as Pool). game.json menus.first_word_on_open; Pool keeps it.
+## Curse's picture-tint request (game.json "anim_request": the engine's cell, Curse's script cell 0x4AFF, the game's
+## 0x4CFF): a script sets it before a PICTURE; while a horizontal menu waits the picture is tinted a pass at a time, and
+## the menu clears it as it returns (Talonius' Curse menucore.pas MenuHorizontal, portrait.pas DisplayImageBuf, read
+## only; DOSBox, main chat 195: the Wizard's Tower's bonds fade, ECL5.51 9D15). -1: none (Pool).
+static var _anim_cell := -2
+
+
+static func anim_request_cell() -> int:
+	if _anim_cell == -2:
+		var c := String(GameData.game().get("anim_request", ""))
+		_anim_cell = c.hex_to_int() if c.begins_with("0x") else -1
+	return _anim_cell
+
+
 static func menu_first() -> void:
 	if bool(GameData.game().get("menus", {}).get("first_word_on_open", false)):
 		menu_hl = 0
@@ -518,6 +532,8 @@ static func val_number(text: String) -> int:
 func choose(index: int) -> State:
 	if state != State.MENU:
 		return state
+	if not menu_vertical and anim_request_cell() >= 0:
+		write_var(anim_request_cell(), 0)
 	if coverage != null and _menu_kind != "who" and menu.size() > 1:
 		var c := index
 		if _menu_kind == "encounter" and index == 3 and not advance_offered():

@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 195: 720-722 (Curse: APPRAISE at Hillsfar's temple and STORE)
+## Chat 195: 720-724 (Curse: APPRAISE at Hillsfar's temple and STORE; the guild's treasure room; the Pit's first texts)
 
 From the Player's p101d2_hillsfar_ready (Hillsfar's edge), the original's side from a fresh load with the dice
 11111111 (`data/c195/ckorig.sh`, as chat 194), TOMAS chosen with End (ALWYN carries 16 items: KEEP not offered).
@@ -185,6 +185,14 @@ Each save equal the original's byte for byte; every frame equal cell for cell (`
   KEEP (sells), Left (keeps; the light stays on GEMS), Enter, Enter, Esc (the temple's menu on HEAL), E, LEAVE.
 - **722 (display):** STORE (it opens on VIEW: the shared highlight; found and built, game.json shop.open_keeps_lit),
   End, APPRAISE, G, S, J, K, Esc (the shop's menu on VIEW), EXIT, LEAVE, CAMP SAVE.
+- **723 (none found):** p92b2_g3_door (Tilverton's guild, 12,5 N): Right, a step E onto the wizard-locked door, KNOCK
+  (no caster asked), "YOU HAVE FOUND THE TREASURE ROOM.", the treasure (3048 XP each), TAKE, ITEMS, TAKE (a potion),
+  EXIT, EXIT, EXIT (THERE IS STILL TREASURE LEFT), NO, the rest text, CAMP SAVE.
+- **724 (none found):** p101l1_l_pit_in (the Pit, ECL3.17, 0,0 E): three steps E (the dead cultist, the bread's
+  smell), S, S, W (the shambling mound's ichor, the bread stronger), CAMP SAVE.
+- **Seen, no check (display; Curse's main path):** the Wizard's Tower from p97a1 (the lair, YES, the ramp, the
+  courtyard, Dracandros' WAIT, the roof, the illusion, the bonds' fade, the roof's menu; lab ck46): found the
+  courtyard's picture under a held view and the bonds' fade (both built); the rest equal.
 
 ## Chat 194: 712-719 (Curse: the coverage pass of the Player's route: the sewers, the hideout, Hap, Yulash, Myth Drannor, Ashabenford, Hillsfar)
 

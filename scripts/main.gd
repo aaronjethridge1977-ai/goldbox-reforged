@@ -3403,6 +3403,12 @@ func _after_vm() -> void:
 		if _vm.picture == 255 and _event_image != null and not _vm.on_overland:
 			_pic_drawn = true     # chat 163: taking a picture down redraws the view and sets the flag (see _pic_drawn)
 		_event_image = null if _vm.picture == 255 else _event_picture(_vm.picture_head, _vm.picture)
+		# Main chat 195 (DOSBox, lab data/c195/ck46: the Wizard's Tower's init, ECL5.51 9965, draws PICTURE 51 before
+		# "YOU HAVE COME OUT INTO THE COURTYARD"): a picture ends a Curse arrival's held view (ours kept the ramp).
+		_arrival_held = null
+		if _event_image != null and _vm.picture_head == 255 and EclVM.anim_request_cell() >= 0 \
+				and _vm.read_var(EclVM.anim_request_cell()) != 0:
+			_start_tint()
 		_loaded_pic = _vm.picture      # Curse's overland: the village picture (80) shows the walking layout
 		_vm.picture = -1
 	if not _vm.notes.is_empty():
@@ -4556,6 +4562,58 @@ var _anim_timer: Timer
 ## BAR YOUR PATH) and their fight, the dragon's picture holds its first frame at PRESS BUTTON OR RETURN TO CONTINUE;
 ## with the guards dead before (no portrait) it turns. Ours turned it both times. False at the start, as the original's.
 var _pic_drawn := false
+
+
+## Curse's tinted picture (EclVM.anim_request_cell; Talonius' Curse portrait.pas DisplayImageBuf and blit.pas RemapPic,
+## read only): each pass sends a quarter of the pixels of every tinted colour to light red (black, blue, green, cyan,
+## dark grey, light blue, light cyan, light magenta and white; red, magenta, brown, light grey, light green and yellow
+## stay), one pass as the picture is drawn and one each pass of a horizontal menu's wait until the menu clears the
+## request. DOSBox (main chat 195, the Wizard's Tower, lab data/c195/ck46 c1-c6, d1-d8): the bond fades to the light
+## red field in 2-3 s and stays so (the last stray pixels are random in both). The original's passes draw on its own
+## Random (a count that follows the player's wait): ours draws on the display's.
+const TINT_TO := [12, 12, 12, 12, 4, 5, 6, 7, 12, 12, 10, 12, 12, 12, 14, 12]
+const TINT_PASS := 0.13     # a pass about every 0.13 s once the menu waits (DOSBox: 2602 pixels to 29 in 2.5 s)
+var _tint_timer: Timer
+var _tint_rng := RandomNumberGenerator.new()
+
+
+func _start_tint() -> void:
+	_event_image = _event_image.duplicate()
+	_event_image.convert(Image.FORMAT_RGB8)
+	_tint_pass_once()
+	if _tint_timer == null:
+		_tint_timer = Timer.new()
+		_tint_timer.one_shot = true
+		_tint_timer.timeout.connect(_tint_tick)
+		add_child(_tint_timer)
+	_tint_timer.start(TINT_PASS)
+
+
+func _tint_tick() -> void:
+	var cell := EclVM.anim_request_cell()
+	if _event_image == null or cell < 0 or _vm.read_var(cell) == 0:
+		return
+	if _vm.state == EclVM.State.MENU and not _vm.menu_vertical:
+		_tint_pass_once()
+		_show()
+	_tint_timer.start(TINT_PASS)
+
+
+func _tint_pass_once() -> void:
+	var pal := EgaPicture.PALETTE_RGB
+	var index := {}
+	for i in 16:
+		index[Color8(pal[i * 3], pal[i * 3 + 1], pal[i * 3 + 2])] = i
+	var to_c: Array[Color] = []
+	for i in 16:
+		var t: int = TINT_TO[i]
+		to_c.append(Color8(pal[t * 3], pal[t * 3 + 1], pal[t * 3 + 2]))
+	for y in _event_image.get_height():
+		for x in _event_image.get_width():
+			var c := _event_image.get_pixel(x, y)
+			var i: int = index.get(Color8(c.r8, c.g8, c.b8), -1)
+			if i >= 0 and TINT_TO[i] != i and _tint_rng.randi() % 4 == 0:
+				_event_image.set_pixel(x, y, to_c[i])
 
 
 func _start_picture_animation(id: int) -> void:
