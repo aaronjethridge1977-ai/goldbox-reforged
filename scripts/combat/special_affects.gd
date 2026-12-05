@@ -174,6 +174,20 @@ const CURSE_BANISH := OWN + 130         # (EffBanishByWeapon, condition 5) a sho
 const CURSE_LIGHTNING := OWN + 132     # (magic.pas EffThrowLightning, condition 14) Tyranthraxus' lightning in the
 										# fight's first four rounds (combat.gd _throw_lightning; Combat Chat 95)
 const CURSE_IMMUNE_ELECTRIC := OWN + 135  # (EffImmuneElectricity, condition 6, after 129) electricity: no damage, no line
+const CURSE_RANGER := OWN + 134         # (EffRangerDamageBonus, condition 4) a blow's damage + the ranger level (the
+										# current class's, record 0x9A) when the target's type flags have bit 3 (the
+										# giant kind: ettins, bugbears, trolls, ogres); a new ranger's record holds it
+										# (game.json chargen class_effects; Combat Chat 111)
+
+
+## A figure's creature type flags (game.json type_flags_at: Curse's record byte 0x14B; 0 for Pool, which has none).
+static func type_flags(m: PartyMember) -> int:
+	var at = GameData.game().get("type_flags_at", null)
+	if not (at is Dictionary):
+		return 0
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var o := String(at.get("at", "0")).hex_to_int()
+	return rec[o] if o > 0 and o < rec.size() else 0
 
 static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	# Each record of the file is an effect, two of a type too (main chat 82, check 217: ARN's two blindness
@@ -385,6 +399,8 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 	var wtype := weapon.type if weapon != null else -1
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		dmg += 2
+	if attacker.has_affect(CURSE_RANGER) and (type_flags(target) & 8) != 0:
+		dmg += attacker.level_in(4)     # Curse's 134, last of the attacker's condition 4, before the target's 5
 	if target.has_affect(0x78) and ranged and wtype == TYPE_BOULDER and roll.is_valid() \
 			and int(roll.call(1, 100)) <= 50:
 		notes.append("%s AVOIDS IT" % target.name)
