@@ -1316,6 +1316,33 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 132 (2026-12-05): the fight layer checked at the Well; stretch 2 (the Well of Knowledge) played
+
+- **The fight layer's addresses for `OP_GAME=silver` (Player 131) all held** against the screen in two fights (the
+  Banites and swashbucklers after DUCK at the Well, then Black Circle troopers) and in every fight after: figures
+  (0x8571), arenaLoc (0x7EE3), arena (0x86CE: walls and figure rows matched at 24 px squares), the aim list (0x86D2 /
+  0x86D3: distances in half squares, max + min/2 from the actor; it holds the last aimer's list, a monster's too), the
+  loot list (each take shrank it). One fix in `tactics.figures()`: the creature table runs on past the last monster into
+  a record of 0xFF bytes (name "ÿÿÿ", HP 255) standing on a member's cell: skipped like an empty name.
+- **Silver's combat menus (seen; the rebuild's combat code read only):** MOVE VIEW AIM USE CAST QUICK DONE; **DONE opens
+  GUARD DELAY QUIT SPEED EXIT, and QUIT ends the turn** (Y doesn't). With no foe standing, QUIT comes back to "CONTINUE
+  BATTLE: YES NO" and NO ends the fight; the fight does not end by itself when the foes are down. A Q on the main menu
+  is QUICK (computer control); Space on a manual member's menu takes everyone off QUICK. Spells have a casting time: the
+  targets are asked when the spell goes off later in the round ("23 SPELL:<name>" plus the AIM row; Hold Person / Hold
+  Monster take up to three picks, E ends them, E with none asks ABORT SPELL?). A member hit earlier in the round has no
+  CAST. Unconscious members can't be aimed at with cures in a fight.
+- **Other Silver UI:** horizontal YES/NO prompts take Enter on the lit word (the Y key answered NO at "MEMORIZE THESE
+  SPELLS?"; Left / Right move the light); SAVE offers A-J only; the treasure menu is VIEW TAKE POOL SHARE EXIT (Up / Down
+  picks the taker; TAKE asks MONEY / ITEMS when coins lie there); the temple (10,9) heals free (HEAL, the member, HEAL);
+  camp MAGIC: CAST / MEMORIZE, and memorized spells come back only after MEMORIZE then REST (rest heals no HP); DROP asks
+  YES NO with NO lit.
+- **Lab tools** (`~/gbr/player_lab/p132/`, outside the repo): `walk.py` (BFS over GEO walls, any block), `turn.py` /
+  `fight.sh` (melee turns: strike the held or weakest adjacent foe, else step to the nearest; DONE-QUIT; stops at a
+  caster's turn or a "23 SPELL:" aim), `tgt.py` / `cast.sh` (AIM by figure number, the panel's name checked),
+  `endfight.sh`, `give2.py` (Silver's treasure menu), `cure.sh` / `memo2.sh` (camp casting and memorizing), `fl.py`
+  (figures, held, the aim list, a wall map), `ready.py` takes `#n` for unidentified twins.
+- **Stretch 2:** see `docs/strategy/silver-blades-plan.md`, "Stretch 2 played"; ends at `p2start/p132a_s2_done` (slot F).
+
 ## Player 131 (2026-12-05): KELVAN for FAELAR; ALWYN's WIS 17; the fight layer's addresses for Silver Blades; stretch 1
 
 Unattended (Jeremy's 10:17 and 10:21 through the Lead). Lab `p131/` (k.py's screens; `ks.py`, `scanovr.py`,

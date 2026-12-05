@@ -53,7 +53,9 @@ def figures(mem):
         # NULs in it ("UARD\0\0", 111 HP), stood among the party as enemies, so nobody went for the four goblins at
         # the map's edge (everyone guarded "in reach of" them): skipped (the numbers of the others stay)
         nm = _name(r)
-        if not nm.strip() or any(ord(c) < 32 for c in nm):
+        # Player 132 (Silver Blades, the Well's fights): the creature table runs on past the last monster into a record
+        # of 0xFF bytes (name "ÿÿÿ...", HP 255, status 255, footprint 4, standing on a member's cell): skipped too
+        if not nm.strip() or any(ord(c) < 32 or ord(c) == 0xFF for c in nm):
             continue
         R = REC
         out.append({"n": n, "name": nm, "hp": r[R["hp"]], "status": r[R["status"]],
