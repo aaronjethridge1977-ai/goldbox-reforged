@@ -41,19 +41,19 @@ HOOKS = {
                   readcall=(0x670, 0x139, 0x83F, 0x30D),                        # call far ReadKey (blocking path)
                   pollread=(0x670, 0x129, 0x83F, 0x30D)),                       # call far ReadKey (polling path)
     # Player 130, Silver Blades (re/silver_start.img; GetKey found by its 0x13 test and its three far calls, image
-    # 0x7133 = 0x6EF:0x243; Talonius' ReadGameKey, read only, for the paths): a waiting key is read at once
+    # 0x7133 = 0x6EF:0x243; the rebuild's key routine, read only, for the paths): a waiting key is read at once
     # (KeyPressed, then ReadKey at 0x6EF:0x258); with a mouse or joystick (DS:0xA64A / 0xA602) it polls them
     # (sb.conf has no DOS mouse, so that path is not taken); in the demo (DS:0x67E9 set) it returns 0; else the
     # blocking ReadKey at 0x6EF:0x2A3. So the enter hook counts when DS:0x67E9 is 0 (as Curse's), and both reads
     # count leave only (the entry already counted the enter): pollread_enter False.
-    # The screens that poll (the title, the walking screen...) ask InputPending (0x6EF:0x3A9, image 0x7299), which
-    # calls Crt's KeyPressed (0xB79:0x2FA) itself: so the poll hook sits on InputPending's entry, where the caller is
+    # The screens that poll (the title, the walking screen...) ask the input poll (0x6EF:0x3A9, image 0x7299), which
+    # calls Crt's KeyPressed (0xB79:0x2FA) itself: so the poll hook sits on the input poll's entry, where the caller is
     # the screen's own code; and some of them take the key by Crt's ReadKey directly, never through GetKey (the
     # title: seen), so a fourth hook counts every key ReadKey takes from the BIOS (its int 16h at 0xB79:0x318) in
     # the byte READS: press() takes a polled key as taken when READS moves.
     "silver": dict(getkey=(0x6EF, 0x243, bytes.fromhex("5589e581ec0c01")),    # push bp / mov bp,sp / sub sp,0x10c
                    after=None,
-                   keypressed=(0x6EF, 0x3A9, bytes.fromhex("5589e583ec04")),    # InputPending: push bp / ... sub sp,4
+                   keypressed=(0x6EF, 0x3A9, bytes.fromhex("5589e583ec04")),    # the input poll: push bp / ... sub sp,4
                    biosread=(0xB79, 0x318, bytes.fromhex("32e4cd160ac0")),      # xor ah,ah / int 16h / or al,al
                    pollflag=0x67E9,
                    readcall=(0x6EF, 0x2A3, 0xB79, 0x30C),

@@ -79,7 +79,26 @@ GAMES = {
     "silver": dict(dir=os.path.join(LAB, "sbroot"), saves=os.path.join(LAB, "sbroot", "SAVE"),
                    conf="sb.conf", img="silver_start.img",
                    code="a19c598b1e9e598bc82ef726", code_off=0xD2FE, ds_seg=0xDE2, seed=0x599C,
-                   block=0, party=0, pos=0, selected=0, rec={},   # TODO130
+                   # Player 130 (DOSBox, party A imported, New Verdigris' mayor's house 3,3): the four script banks are
+                   # far pointers DS:0x67C6 (the global bank 0x4B00-0x4EFF, words: the 3D map's id 0x4BC5 = 16, GEO1
+                   # block 16, the town), 0x67CA (the area bank 0x7C00-), 0x67CE (0x7A00-), 0x67D2 (the script code:
+                   # ECL1 block 16 seen there) in the rebuild's order (read only); the selected member DS:0x7D38 and
+                   # the party's list DS:0x7D3C (GARRET's record, next at +0x19D: the list walked in party A's order;
+                   # the camp's Down moved 0x7D38 to DURGIN, 0x7D3C stayed), the square and facing DS:0x89D7 (3, 3, 4 =
+                   # S; 2 after MOVE, Left); the script id DS:0xA4C2 (16; its code: five reads, three writes, as
+                   # Curse's 0x8B78's five and two; to be seen changing at the first area change)
+                   ecl=0x67C6, ecl_base=0x4B00, party=0x7D3C, selected=0x7D38, pos=0x89D7, block=0xA4C2, geo=0x4BC5,
+                   # the record (439 bytes, as the .SAV and the import's .WHO; the rebuild's record, offsets counted and
+                   # checked on GARRET's bytes: STR (18, 18) and 100 at +0x1C/+0x1D, max HP 90 at +0x70, fighter 9 at
+                   # +0x113, XP 408,380 at +0x12C after the mayor's 2,500 + 10%, AC 10 as 50 at +0x129 / +0x1AB, HP +0x1B5)
+                   rec=dict(size=0x1B7, hp=0x1B5, hpmax=0x70, levels=0x111, status=0x1A6, next=0x19D, items=0x161,
+                            memorized=0x1E, nmemorized=75, known=0x71, drained=0xF0, abil=0x11, abil_step=2,
+                            coins=0x103, fx=0xFB, cl=0x111, mu=0x116, fi=(0x113, 0x114, 0x115), fp=0xE7, lvhi=0xEE,
+                            race=0x6B, thac0=0x1AA, ac=0x1AB, att=0x1AD, dice=(0x1AF, 0x1B1, 0x1B3),
+                            load=0x19B, mvbase=0xED, str=0x11, strx=0x1D, itm=".STF"),
+                   # the fight layer: not ported yet (as Curse's at Player 90); the loot list (treasureItems) is to
+                   # be found at the first treasure screen (no TREASURE pending when the addresses were read)
+                   fight=dict(loot=None),
                    list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
