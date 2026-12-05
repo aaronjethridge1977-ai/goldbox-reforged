@@ -78,7 +78,10 @@ var _menu_was_wild := false
 ## A Curse overland load's wall-set words from its save's tail (ids, then slots), saved again until a script loads wall
 ## sets (main chat 191); [] otherwise.
 var _overland_tail := []
-var _load_deco := []          # a 3D load's wall sets from the save's tail, while no script has loaded any (main chat 199)
+## Main chat 199 (check 744, DOSBox: the glen's red web, RETREAT): a square's script that moves the party leaves the
+## square's byte (0xC04F) as it was; the original reads it again only on a step (and after the on-move script's move).
+var _square_kept := false
+var _load_deco := false       # a 3D load: the walls are the running script's own until a script loads some (main chat 199)
 ## A Curse overland load whose init is still running (it waits at its menus): NEW_ECLs from it keep the per-visit cells
 ## (_enter_script; main chat 191).
 var _load_chain := false
@@ -2278,14 +2281,13 @@ func load_original_save(letter: String) -> bool:
 	var walls_at := GameData.save_offset("wall_sets", -1)
 	_no_map = false
 	# Main chat 199 (check 741, DOSBox: the Player's p106a1 in the Cave of the Beholder, ECL4.34 on GEO4's map 33): the
-	# original draws a load with the wall sets its save holds (the tail: 3, 8, none); an init that returns before its
-	# LOAD_AREA_DECO (4.34's when 0x49F2 is already 34) loads none, and ours took map 33's own script's (the Shrine's).
-	_load_deco = []
-	if view_3d and walls_at >= 0:
-		_vm.area_deco = []       # what the init loads now, else the save's
-		for i in 3:
-			var id := s.decode_u16(walls_at + 4 * i)
-			_load_deco.append(255 if id == 0xFFFF else id)
+	# original draws a load with the wall sets it loaded before the save (its tail: 3, 8, none); an init that returns
+	# before its LOAD_AREA_DECO (4.34's when 0x49F2 is already 34) loads none, and ours took map 33's own script's (the
+	# Shrine's). The running script's own LOAD_AREA_DECO for its map is what its init loaded (the tail can't say it:
+	# check 744, the glen's 17, 18, 16 saves as 17, none, 16, set 17's block filling slot 2).
+	_load_deco = view_3d and walls_at >= 0
+	if _load_deco:
+		_vm.area_deco = []       # what the init loads now, else the running script's own (below, the walls' build)
 	if not view_3d and _overland_flag_game() and walls_at >= 0:
 		_no_map = true
 		_vm.area_deco = []
@@ -2700,6 +2702,7 @@ func _finish_move(direction: int) -> void:
 		# door is found, and each such bump rolls the search's eight d6 again (DOSBox, Player 16).
 		if _vm.ecl != null and _step_from.x >= 0 and not _vm.on_overland:
 			_step_from = Vector2i(-1, -1)
+			_square_kept = false
 			_sync_position_to_vm(_facing)
 			var keep := _vm.text
 			_vm.step_next = true
@@ -2756,6 +2759,7 @@ func _step_into(next: Vector2i) -> void:
 	_vm.write_byte(EclVM.PREVIOUS_Y, _pos.y)
 	_pos = next
 	_pass_time(GameClock.TEN_MINUTES if _searching else GameClock.MINUTE, 1)
+	_square_kept = false
 	if _vm.ecl != null:
 		_sync_position_to_vm(_facing)
 		_write_wall_ahead()   # GAME.OVR 0x16E71: the new square's wall
@@ -2927,7 +2931,8 @@ func _sync_position_to_vm(direction: int) -> void:
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
-	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0):
+	var kept := _square_kept and _vm.read_byte(EclVM.PARTY_X) == _pos.x and _vm.read_byte(EclVM.PARTY_Y) == _pos.y
+	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0) and not kept:
 		_vm.write_byte(EclVM.SQUARE_INFO, 0 if _no_map else map.flag(_pos.x, _pos.y))
 	# Not the wall ahead (0xC04E, DS 0x6AB0): the original writes it only on a step, a turn, CALL
 	# 0xC01E / 0xC018 and a load (chat 61, _write_wall_ahead); an arrival, a script's jump and a
@@ -3019,6 +3024,8 @@ func _adopt_position_from_vm() -> void:
 	var moved := now.x != _synced.x or now.y != _synced.y
 	var turned := now.z != _synced.z and now.z < 4
 	_synced = now
+	if moved and not _vm.on_overland:
+		_square_kept = true
 	if now.x >= GeoMap.SIZE or now.y >= GeoMap.SIZE:
 		return
 	var target := Vector2i(now.x, now.y)
@@ -4304,6 +4311,7 @@ func _ensure_area_script() -> void:
 
 ## Switches to another ECL block (NEW_ECL or area change) and runs its init.
 func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive: bool = false, loading: bool = false, image := PackedByteArray(), defer := false) -> void:
+	_square_kept = false
 	var ecl := DaxFile.open(_game_path.path_join("ECL%d.DAX" % file_no))
 	if ecl == null or not ecl.blocks.has(block_id):
 		# Look in the other script files.
@@ -4841,8 +4849,12 @@ func _show() -> void:
 		if GameData.game().get("deco_from_script", false) and _vm.area_deco.size() == 3 \
 				and not _vm.area_map.is_empty() and int(_vm.area_map[0]) == int(e.id):
 			_deco = _vm.area_deco.duplicate()
-		elif GameData.game().get("deco_from_script", false) and _vm.area_deco.is_empty() and _load_deco.size() == 3:
-			_deco = _load_deco.duplicate()
+		elif GameData.game().get("deco_from_script", false) and _vm.area_deco.is_empty() and _load_deco:
+			var own := _script(_vm_file, _vm_block)
+			if own != null and own.loads_map(int(e.id)):
+				var ids := own.wall_ids_for_map(int(e.id))
+				if ids.size() == 3:
+					_deco = ids
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
 	if _walls == null or _walls.walls.is_empty():
