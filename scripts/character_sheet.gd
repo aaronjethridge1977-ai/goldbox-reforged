@@ -80,6 +80,7 @@ var _people: Array[PartyMember] = []
 var _index := 0
 var _title := ""
 var _mode := "view"      # view, items, spells, whom, coin_whom, coin, amount, confirm
+var _drawn_mode := ""    # the mode last drawn: Curse lights the item menu's first word as the list comes back
 var _cursor := 0         # the chosen item
 ## The lit menu item: the highlight every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B, EclVM.menu_hl;
 ## main chat 122: after VIEW's EXIT, its 4th word, the walking menu lights ENCAMP).
@@ -722,6 +723,12 @@ func _current_menu() -> Array:
 func _refresh() -> void:
 	if _scr == null:
 		return
+	# Curse's item list is a vertical menu, which puts the shared light on its first word each time it runs (Talonius'
+	# Curse menucore.pas MenuVertical and viewchar.pas UseItemMenu, read only; DOSBox, main chat 199, p106a1's camp:
+	# GARRET's unreadied SCROLL, USE: MUST BE READIED, then READY lit). game.json menus.first_word_on_open; Pool keeps it.
+	if _mode == "items" and _drawn_mode != "items":
+		EclVM.menu_first()
+	_drawn_mode = _mode
 	_clear()
 	if _people.is_empty():
 		_frame()
@@ -1368,7 +1375,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# The VIEW page's menu (VIEW:ITEMS ... EXIT) and the ITEMS menu (READY USE TRADE ...) take only their letters and
 	# Esc (EXIT): Enter and Left / Right do nothing (main chat 90, DOSBox at 3:0's camp, check 303).
-	if _mode in ["view", "items"] and (event.is_action("ui_accept") or event.is_action("ui_left") \
+	# Curse takes Enter for the lit word on both (its MenuHorizontal; DOSBox, main chat 199, p106a1's camp: '.' then
+	# Enter on the VIEW page's TRADE opens TRADE TO?, on the item menu's USE gives MUST BE READIED; game.json menus
+	# enter_takes_lit).
+	var enter_lit := bool(GameData.game().get("menus", {}).get("enter_takes_lit", false))
+	if _mode in ["view", "items"] and ((event.is_action("ui_accept") and not enter_lit) or event.is_action("ui_left") \
 			or event.is_action("ui_right")):
 		return
 	# TRADE WITH WHOM? SELECT EXIT keeps its light on Left / Right (Enter is SELECT; main chat 90, check 302).
@@ -1597,6 +1608,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_say(_halve(m, it))
 			elif choice == "JOIN":
 				_join(m, it)
+			if choice != "" and _mode == "items":
+				EclVM.menu_first()     # the list's menu runs again: its first word lit (Curse; see _refresh)
 			_after_change()
 		"whom", "coin_whom":
 			# Esc takes the light off the party (no one chosen) and stays; SELECT with no one backs out as EXIT;
