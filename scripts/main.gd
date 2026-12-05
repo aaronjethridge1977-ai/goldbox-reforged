@@ -552,6 +552,7 @@ func _record_start(kind: String, letter: String = "") -> void:
 
 func _new_game() -> void:
 	_record_start("new")
+	CurseTraining.victory_start = false   # Curse's session flag after the win (main chat 200): cleared by a new game
 	_mode = Mode.WALK
 	# A fresh start: no flags or places from an earlier game.
 	_vm.mem.fill(0)
@@ -2167,6 +2168,7 @@ func load_original_save(letter: String) -> bool:
 	var path := _game_path.path_join("SAVGAM%s.DAT" % letter.to_upper())
 	var s := GameData.read_bytes(path)
 	_menu_was_wild = false
+	CurseTraining.victory_start = false   # and by a load
 	if s.size() >= 0x3300:
 		_record_start("slot", letter)
 	if s.size() < 0x3300:
@@ -2356,6 +2358,7 @@ func _shown_from_save(keys) -> void:
 
 func _quick_load() -> void:
 	_record_start("quick")
+	CurseTraining.victory_start = false
 	_overland_tail = []
 	_load_chain = false
 	_no_map = false
@@ -3649,6 +3652,9 @@ func _run_program() -> void:
 			_vm.close_program()
 			_back_to_start()
 		8:
+			if CurseEnding.active():
+				_curse_ending()
+				return
 			# Tyranthraxus is beaten: the closing pictures and words, then the script goes on.
 			if _ending == null:
 				_ending = EndingScreen.new()
@@ -3665,6 +3671,40 @@ func _run_program() -> void:
 		_:
 			_vm.close_program()
 			_after_vm()
+
+
+## Curse's PROGRAM 8 (main chat 200; Talonius' Curse eclvm.pas EclProgram 8, read only): the ending's six screens
+## (CurseEnding) over the screen as the fight left it, then every member healed to full and up again (OKAY, in play),
+## the game marked won (game.json "party_menu" "won_cell": BEGIN refused from now on), the hall's mask set to every
+## class and the session's no-fee training (CurseTraining.victory_start), and the hall's menu: the game ends there by
+## EXIT TO DOS (the original's "You've won. Save before quitting?" comes only after a BEGIN, which the won game refuses).
+func _curse_ending() -> void:
+	if _ending != null and not _ending is CurseEnding:
+		_ending.queue_free()
+		_ending = null
+	if _ending == null:
+		_ending = CurseEnding.new()
+		add_child(_ending)
+		_ending.finished.connect(_after_curse_ending)
+	var e := _ending as CurseEnding
+	e.start_image = _screen.img.duplicate() if _screen != null and _screen.img != null else null
+	e.typewriter = _vm.typewriter
+	e.open(_game_path)
+
+
+func _after_curse_ending() -> void:
+	for m in _party:
+		m.hp = m.hp_max
+		m.status = PartyMember.STATUS_OKAY
+		if m.raw.size() > 0x10D:
+			m.raw[0x10D] = 1
+	var won_cell := String(GameData.game().get("party_menu", {}).get("won_cell", ""))
+	if won_cell != "":
+		_vm.write_var(won_cell.hex_to_int(), 255)
+	_vm.write_byte(EclVM.TRAINING_MASK, 0xFF)
+	CurseTraining.victory_start = true
+	_vm.program = 0
+	_run_program()
 
 
 ## The hall's LOAD SAVED GAME (an empty party; main chat 103, DOSBox at 3:11, check 384): the slot loads straight into
