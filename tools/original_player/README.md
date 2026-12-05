@@ -1316,6 +1316,51 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 127 (2026-12-04): Curse: Dagger Falls' scroll shop (the Lead's 23:00 (a)), back to 6,0
+
+Unattended. Lab `p127/` (p126's tools; `t.sh <run>`: turn.sh cut to the figures and the doctrine; `clear.sh` /
+`clearg.sh <run>`: "go" / guard for all while no foe stands (the no-blow rounds), stopping at the next foe; `reload.txt`).
+Plans `p127_01`-`p127_03`.
+
+**(1) There** (from `p126q_door_wands`): the ruins' west edge to the Glen (p127a0, `p2start/p127a0_glen`); the Glen's
+north edge, Myth Drannor's edge, the Standing Stone, Ashabenford, Shadowdale, Dagger Falls' edge, SEARCH AREA (p127_02).
+p127b0-b1 stopped on Glen answers the plan lacked (the thri-kreen's question, INSECTS); **p127b2: loss 1** (INSECTS
+answered PARLAY: 6 giant and 5 phase spiders, key turn at round 1 only: GARRET 0, DURGIN 1; the plan now FLEEs INSECTS
+and takes key turns every round); p127b3-b4 went to Tilverton (thri-kreen won by key turns in p127b4, nobody down).
+**ECL1.80's journey lists (*seen*): "down" is not taken; "end" moves the light one down** (Tilverton's `j,end` chose
+ASHABENFORD, its second; p126_05's three ends the Stone's fourth). p127b5 (from p127b4's fight checkpoint): no band,
+camp saves at each edge, the shop's SHOP / EXPLORE: `p2start/p127b5_df_edge`.
+
+**(2) The shop (hand session, *seen*):** SHOP is a TREASURE screen with BUY VIEW POOL APPRAISE EXIT (after POOL: TAKE
+and SHARE too); **the price is twice the item's value**: ITEM4.DAX block 32 lists in reverse, and record 2 (Minor
+Globe / Cloudkill / Hold Monsters, value 2,250) is the fifth MU scroll at **4,500** (the others 900-3,600: records 6-3,
+values 450-1,800). The pool (650 pp after three scrolls from 3,350 pp) ran short, so the gems and jewellery were sold:
+TAKE them to a member, APPRAISE, SELL each (54 gems, 10-1,000 gp, about 12,980; 17 jewellery, 222-7,092 gp, 37,982).
+A pack holds 16 items: NESSA's Cleric scroll TRADEd to ALWYN, FAELAR's 6 arrows JOINed to his 44. **Bought 8: NESSA 5,
+FAELAR 3** (spell bytes 88, 91, 94 read in memory; all READY), 36,000 gp. 6,336 pp left and SHAREd: `p127c_df_bought`.
+
+**(3) Back** (p127_03, p127d0): the four legs and the Glen and the ruins, no band: `p127d0_door` (7,0). **At the door:**
+the empty slots marked (one memfill visit a member) and REST (8 h, no band): **NESSA's Invisibility 10' back** (the 3rd
+slot spent in the thri-kreen fight); every set as Player 126's. **The coins:** SHARE left each member 1,056 pp (1,056
+encumbrance): NESSA, FAELAR and ALWYN fell to MOVEMENT 3; their and DURGIN's platinum DROPped (4,224 pp; MOVEMENT 12, 12,
+9, 9); GARRET and TOMAS keep 1,056 each (MOVEMENT 9). Scrolls readied: `p127e_door_set`.
+
+**(4) The temple.** The entry fight (p127f0, key turns every round), won in 6 rounds, nobody down: the Wand of
+Fireballs at the far cluster, both Hold Persons on the high priests and the fighters on them, the clouds on the hounds.
+Camp at 0,13: ALWYN Plate Mail +2 (Banded dropped): AC -1, MV 9; DURGIN's +2 to TOMAS (plain plate and Flail dropped):
+AC 0, MV 9; GARRET's Flail dropped; TOMAS's Cure Light x4 on DURGIN (15 -> 33): `p127g_t1_geared`. To 6,0: p127h0 drew 7
+hell hounds and 4 margoyles: **DURGIN 0 and GARRET 45/90 in round 2: reloaded** (reload as a tactic: the finale's spells
+kept); p127h1: 2 hell hounds (Stinking Cloud, blades), then the plan's camp heal: **`p2start/p127h1_t2_tyr_door`**
+(6,0 E). **There:** HP GARRET 90/90, DURGIN 38/49, ALWYN 50/64, TOMAS 49/49, NESSA 50/50, FAELAR 29/42; ACs -3, -5, -1,
+0, -1, 1; NESSA MM x2, Charm, Shield, Mirror Image, Stinking Cloud x4, Fireball x2, Haste, Invisibility 10', Lightning
+Bolt x2, Confusion, Ice Storm, Cloudkill, Hold Monsters; FAELAR MM, Stinking Cloud x2, Fireball x3, Minor Globe x2, Hold
+Monsters; ALWYN Cause Light, Hold Person x2, Spiritual Hammer x3, Dispel, Prayer x3, Cure Serious x2, Slay Living;
+TOMAS Bless, Hold Person, Resist Fire, Spiritual Hammer x2, Dispel x2, PFE 10', Slay Living; **readied scrolls: NESSA 5
+and FAELAR 3 of Minor Globe / Cloudkill / Hold Monsters, NESSA's Minor Globe (1)**; charges: Wand of Fireballs 11, Ice
+Storm 15, Lightning 12, Paralyzation 10, Necklace of Missiles 7, DURGIN's Potion Extra Healing 3, FAELAR's Potion of
+Speed, DURGIN's Potion of Invisibility. Nothing counted at Tyranthraxus. **Reloads:** 1 loss (p127b2) and 1 by hand
+(p127h0). A difference from the original needing a code change: no.
+
 ## Player 126 (2026-12-04): Curse: the Lead's 21:27 plan: the slots spent, the finale's set, Cloudkill tested, the gear edit
 
 Unattended. Lab `p126/` (`run.sh`, `wait.sh`, `turn.sh`, `reload.sh`, `autogo.sh` as Player 125's; `figs.py`: the combat
