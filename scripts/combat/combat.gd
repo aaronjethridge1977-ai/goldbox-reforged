@@ -1267,7 +1267,9 @@ func _hurt(j: int, dmg: int, kind: int = 0, routine := false) -> void:
 			# The spell is dropped (combat byte +0), but START.EXE 0xBA:0x148B takes it out of the memory of
 			# the figure whose turn it is (DS:0x5D92), not the wounded caster's: the caster keeps it, an attacker
 			# with the same spell memorized loses one (Combat Chat 33, the spell lab's Prayer: BAKSHI's 19 kept).
-			if not OriginalBugs.on():
+			# Curse (game.json curse_lost_spell; Talonius' Curse cbtacts.pas RollAttacks and fxengine.pas, read only:
+			# RemoveSpell(defender); Combat Chat 103) takes it from the wounded caster, ORIGINAL'S BUGS or not.
+			if not OriginalBugs.on() or GameData.game().get("curse_lost_spell", false):
 				tm.forget(int(t.pending.id))     # bug #5's fix: the caster loses the spoiled spell
 			elif active >= 0 and active < combatants.size():
 				(combatants[active].who as PartyMember).forget(int(t.pending.id))
