@@ -92,6 +92,10 @@ var picture_head := 255
 ## A figure approaching in the 3D view: sprite id (-1 none), distance 2 far .. 0 close,
 ## and the portrait it turns into once close (picture id, head id or 255).
 var sprite_id := -1
+## The original's eclGraphics / spriteShown (Talonius' Pool and Curse EclPicture, read only): a picture or a figure shown
+## since PICTURE 255 or SPRITE_OFF last redrew the view. PICTURE 255 redraws the view only when it is set (main chat 199,
+## check 744, DOSBox: the glen's red web, RETREAT moves the party back with PICTURE 255 and the web's view stays).
+var gfx_shown := false
 var sprite_distance := 0
 ## Chat 114: a picture is up (the original's DS:0x84C9: set by PICTURE n and by a figure that became its picture,
 ## cleared by PICTURE 255 and when the script stops, GAME.OVR 0x159C / 0xD47). While it is, a figure at a distance
@@ -272,6 +276,7 @@ func copy_from(src: EclVM) -> void:
 	_press_queue = src._press_queue.duplicate(true)
 	_blank_name = src._blank_name
 	picture_up = src.picture_up
+	gfx_shown = src.gfx_shown
 	figure_head_shown = src.figure_head_shown
 	figure_kept = src.figure_kept
 	white_from = src.white_from
@@ -1411,7 +1416,10 @@ func _exec(ins: Dictionary) -> void:
 	if op in QUIET:
 		return
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
-		view_redrawn = true
+		if not (op == "PICTURE" and _value(a[0]) == 255 and not gfx_shown and sprite_id < 0):
+			view_redrawn = true
+		if op == "COMBAT":
+			gfx_shown = true
 		if _box_blank:
 			_box_blank = false
 			view_blank = false
@@ -1802,6 +1810,7 @@ func _exec(ins: Dictionary) -> void:
 				return
 			# A figure walks up: sprite id, starting distance, the portrait it ends on.
 			sprite_id = _value(a[0])
+			gfx_shown = true
 			figure_kept = false
 			encounter_max = _value(a[1])
 			encounter_advances = 0
@@ -1837,6 +1846,7 @@ func _exec(ins: Dictionary) -> void:
 			if _wait_typing():
 				return
 			sprite_id = -1
+			gfx_shown = false
 		"CLEAR_MON":
 			# GAME.OVR 0x1FA3: the creature count (0x4435) back to 0, the coin pile (0x67F4) and the item
 			# pile (0x6810) emptied: a TREASURE before CLEAR_MON is gone (no Pool script has one; chat 63).
@@ -1867,6 +1877,7 @@ func _exec(ins: Dictionary) -> void:
 			picture = _value(a[0])
 			picture_head = read_byte(PICTURE_HEAD)
 			picture_up = picture != 255
+			gfx_shown = picture != 255
 			if picture != 255 and GameData.game().get("picture_drops_keys", false):
 				if picture_head != 255 or picture >= 120 or picture != pic_loaded:
 					keys_dropped = true
@@ -2040,6 +2051,7 @@ func _exec(ins: Dictionary) -> void:
 			# The monsters' figure stands at that distance (it becomes their picture
 			# when they reach the party).
 			sprite_id = _value(a[0])
+			gfx_shown = true
 			sprite_picture = _value(a[2])
 			sprite_head = read_byte(PICTURE_HEAD)
 			sprite_distance = encounter_distance
