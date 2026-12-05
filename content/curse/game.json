@@ -25,6 +25,7 @@
 	"approach_sectors": true,
 	"aim_one_try": true,
 	"aim_no_area": true,
+	"cure_serious_id": 58,
 	"npc_cpic_icon": true,
 	"curse_bolt": true,
 	"curse_stink": true,

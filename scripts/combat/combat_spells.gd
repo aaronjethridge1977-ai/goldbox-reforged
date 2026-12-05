@@ -1272,7 +1272,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	var dur := SpellTable.special_duration(id, func(n, d): return c.roll(n, d, "duration"), true)
 	if dur < 0:
 		dur = table.duration_for(id, lvl)
-	match id:
+	# Curse's Cure Serious Wounds (game.json cure_serious_id 58; Pool's 58 is Keoghtom's Ointment) takes Cure Light
+	# Wounds' branch with its own dice.
+	var serious: bool = id == int(GameData.game().get("cure_serious_id", -1))
+	match (3 if serious else id):
 		42:         # Prayer: on the caster alone, its reach is prayer()'s (GAME.OVR 0x2B04A)
 			_effects(i, id, [i], dur, lvl)
 		1:          # Bless: the caster's side, not those next to an enemy
@@ -1287,12 +1290,12 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			_effects(i, id, side, dur, lvl)
 		2:          # Curse: the other side
 			_effects(i, id, targets.filter(func(j): return c.combatants[j].team != me.team), dur, lvl)
-		3, 58:      # Cure Light Wounds 1d8; Cure Serious Wounds 2d8+1 (Talonius' Pool v1.3 and Curse SpellCureSeriousWounds,
-			# read only; seen in Curse, check 706's start with NESSA all Stinking Cloud: TOMAS's begun cure, the original's
-			# 2d8 at draws 6477-6478; ours had no handler and drew nothing)
+		3:          # Cure Light Wounds 1d8; Curse's Cure Serious Wounds 2d8+1 (Talonius' Curse SpellCureSeriousWounds, read
+			# only; seen: check 706's start with NESSA all Stinking Cloud, TOMAS's begun cure, the original's 2d8 at draws
+			# 6477-6478 (DOSBox held there: his spellCast 58); ours had no handler and drew nothing)
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
-				var amount := c.roll(1, 8, "cure") if id == 3 else c.roll(2, 8, "cure") + 1
+				var amount := c.roll(2, 8, "cure") + 1 if serious else c.roll(1, 8, "cure")
 				if not SpecialAffects.diseased(t):
 					t.hp = mini(t.hp + amount, t.hp_max)
 					if c.combatants[j].down and t.status == PartyMember.STATUS_DYING:
