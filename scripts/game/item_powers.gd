@@ -38,8 +38,8 @@ extends RefCounted
 ##       PHILIPPE, magic-user 5): READY 4 2 1 -> 8 4 2; unready back to 4 2 1, five memorized Sleeps -> four (the
 ##       record's last slot cleared), five still being memorized all kept.
 ##   6 (CON + 1, CHA - 1) and 8 on CON (+ 1 under 18): the same recalculation, Constitution's with the hit points
-##       (_curse_con; Combat Chat 107, seen in DOSBox). 11 (thief skills) and code 2's thief skills: not built yet
-##       (readying changes nothing). No Boulder test.
+##       (_curse_con; Combat Chat 107, seen in DOSBox). 11 (thief skills) and code 2 also work the thief skills
+##       out again (_curse_thief; Combat Chat 107, seen in DOSBox). No Boulder test.
 
 const LENDS := [0x81, 0x85, 0x88, 0x8A]
 const GAUNTLETS := 0x83
@@ -70,7 +70,7 @@ static func handler(it: GameItem) -> int:
 		4: return ALIGNED
 		9: return HAMMER
 		1: return CURSE_WIZARDRY
-		2, 5, 6, 8, 10, 12, 13: return CURSE_ABILITY
+		2, 5, 6, 8, 10, 11, 12, 13: return CURSE_ABILITY
 	return 0
 
 
@@ -114,6 +114,8 @@ static func changed(m: PartyMember, it: GameItem, readying: bool) -> PackedStrin
 		CURSE_ABILITY:
 			for k in _curse_abilities(it):
 				curse_recalc(m, k)
+			if power(it) & 0x7F in [2, 11]:
+				_curse_thief(m)
 		CURSE_WIZARDRY:
 			curse_wizardry(m, readying)
 		0x81, 0x85, 0x88, 0x8A:
@@ -344,6 +346,20 @@ static func _con_levels_bonus(m: PartyMember, t: ClassTables, c: int, levels: in
 	if c in [2, 3, 4] and con >= 15:
 		per += PoolImport.range_value(CurseTraining.cfg().get("fighter_con", []), con)
 	return per * levels
+
+
+## Codes 2 and 11 work the thief skills out again (ToggleItemEffect's RecalcThiefSkills; Combat Chat 107): Curse's
+## training recalculation (CurseTraining._thief: the first readied coded item, 2 adding 10 to each skill or raising a
+## level under 4 to 4, 11 the first two skills at levels 5 and 7 at least), for a member with thief levels. Seen in
+## DOSBox (save B, TRAVIS, fighter 4 / thief 5, DEX 17): the Gauntlets 62 69 62 52 43 27 87 27 -> DEX 18, 84 91 84 74
+## 65 44 104 44; a code-11 item -> 60 72 55 45 36 20 80 20. The original also writes a non-thief's (not built).
+static func _curse_thief(m: PartyMember) -> void:
+	var act := CurseTraining.earlier(m)
+	if m.level_in(6) > 0 or (act > 0 and CurseTraining.old_level(m, 6) > 0):
+		# The bonus the original leaves unset without a code-11 item (its stack's leftover) is 14 on this path, not the
+		# class change's 7 (game.json curse_ready_thief_unset; DOSBox: TRAVIS at DEX 17 and 13, every skill 7 above
+		# the class change's value).
+		CurseTraining._thief(m, act, GameData.find_game_path(), int(GameData.game().get("curse_ready_thief_unset", -1)))
 
 
 static func _first_affect(m: PartyMember, t: int) -> Dictionary:

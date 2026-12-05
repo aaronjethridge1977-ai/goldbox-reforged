@@ -409,14 +409,14 @@ static func _saves(m: PartyMember, t: ClassTables) -> void:
 ## adds 10 to every skill; 0x8B reads the first skill at level 5 at least and the second at level 7 at least, and the
 ## value the rest add (thief_unset without the item) becomes 0 where the floor lifted the level, else 5, the second
 ## skill's carried to the six after it.
-static func _thief(m: PartyMember, act: int, game_path: String) -> void:
+static func _thief(m: PartyMember, act: int, game_path: String, unset := -1) -> void:
 	var rules := CreationRules.new()
 	if not rules.load_ds(game_path):
 		return
 	var cc: Dictionary = GameData.game().get("class_change", {})
 	var ts := _cc_hex("thief_at", -1)
 	var tl := int(cc.get("thief_levels", 12))
-	var extra := int(cc.get("thief_unset", 0))
+	var extra := int(cc.get("thief_unset", 0)) if unset < 0 else unset     # unset: the caller's leftover (Combat 107: READY's 14)
 	var floor_item := false
 	var bonus_item := false
 	for it in m.items:
