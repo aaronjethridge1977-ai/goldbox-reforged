@@ -793,7 +793,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Curse's APPRAISE page takes Enter for its lit word (Talonius' Curse menucore.pas MenuHorizontal, read only; DOSBox,
 	# main chat 195, lab data/c195/ck40: Enter on GEMS values a gem; Right on the page does nothing, as Pool's).
 	var page := _mode == "appraise" and appraise_page()
-	if not (page and key in [KEY_ENTER, KEY_KP_ENTER]) and (_mode in ["menu", "appraise", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
+	# Curse's shop menu is a plain horizontal menu: Enter takes the lit word, as its temple's (Talonius' Curse shop.pas,
+	# read only; DOSBox, main chat 198, Zhentil Keep's shop: Enter on the lit APPRAISE, filmed three times, each the NO
+	# GEMS OR JEWELRY line): game.json menus enter_takes_lit.
+	var enter_lit := page or (_mode == "menu" and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)))
+	if not (enter_lit and key in [KEY_ENTER, KEY_KP_ENTER]) and (_mode in ["menu", "appraise", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
 			or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT]):
 		get_viewport().set_input_as_handled()
 		return
