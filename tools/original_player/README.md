@@ -1316,6 +1316,20 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 125 (2026-12-04): Curse: the Lead's Dust plan blocked: the Dust was taken (Player 92) and spent (Player 100)
+
+Unattended; stopped early by the Lead's usage ceiling. Nothing played, no DOSBox, no tries counted. The Lead's 20:21
+plan (Combat 101: fetch the Dust of Disappearance from Tilverton's guild treasure room, use it before Tyranthraxus'
+trigger) can't be run: **party A took the game's one Dust in Player 92** (the treasure room opened with Knock, all 10
+items taken, the Dust to GARRET: `p2start/p92h2_g4_fixed`) **and spent it at Dracandros in Player 100** (p100t4, the
+win; `logs/p100t4r.log` keys 93-136: one USE, TARGET on figures 3, 1, 6, i.e. GARRET, ALWYN, FAELAR, then "no more
+targets" and EXIT). **The saves (*seen*):** `DUST` is in GARRET's item list in every p2start save up to
+`p100k4_door_rm` (item bytes 44-62 `06 53 46 c2 a7 60 05 00 ...`; 05 the 5 uses) and in none from
+`p100t4_o_dracandros_won` on, so `p122_str_fixed` and `p123a_buffed` have none. Three picks emptied an item of 5 uses
+(or the rest were lost at EXIT): open, for Combat. **The last save before Myth Drannor's temple:**
+`p2start/p122_str_fixed` (Ashabenford's edge, Strength fixed); `p122_str_fixed_door` is inside (6,0). Asked the Lead
+the next step (board Requests). A difference from the original needing a code change: no.
+
 ## Player 124 (2026-12-04): Curse: the Lead's (a), two traced Tyranthraxus tries (5 of 5): both lost, him slain in one
 
 Lab `p124/` (from `p123/`; `try.sh` adds `OP_KEYMENU=NESSA`). **New in the tool, `OP_KEYMENU="NESSA,.."`
