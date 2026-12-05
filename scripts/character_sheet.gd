@@ -956,7 +956,7 @@ func _ready_item(m: PartyMember, it: GameItem) -> String:
 	var hp0 := m.hp
 	var st0 := m.status
 	var lines := ItemPowers.changed(m, it, true)
-	if in_combat and not lines.is_empty() and ItemPowers.power(it) == ItemPowers.ALIGNED:
+	if in_combat and not lines.is_empty() and ItemPowers.handler(it) == ItemPowers.ALIGNED:
 		# In a fight the damage goes through the damage routine on the fight's screen (GAME.OVR 0x11D45: 0xBA:0x2B88
 		# draws the field, then 0xB0:0x7F's line, burst and fall words), and the item list comes back after it
 		# (DOSBox, Combat Chat 63, sw_kob at speed 6: BAKSHI / TAKES 15 POINTS / OF DAMAGE FROM / MAGIC, the burst,
