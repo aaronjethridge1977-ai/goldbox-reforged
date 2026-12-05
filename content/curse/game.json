@@ -40,6 +40,8 @@
 	"curse_enlarge": true,
 	"curse_magic_resistance": true,
 	"zero_hit_shown": true,
+	"single_volley": true,
+	"area_weigh_saves": true,
 	"no_blow_rounds": 15,
 	"add_replaces_timed": true,
 	"cone_spells": {"_about": "Curse's cone spells: [rays, reach] (Combat Chat 93; Talonius' Curse magic.pas CollectConeTargets callers, read only; combat_spells.gd cone_targets). 84 Fear; 92 Cone of Cold, its reach -1: (level + 1) / 2, at least 1 (Combat Chat 94).", "84": [3, 6], "92": [2, -1]},

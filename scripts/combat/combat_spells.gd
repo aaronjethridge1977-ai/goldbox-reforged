@@ -2052,6 +2052,13 @@ func ai_use_item(i: int, tries: int) -> bool:
 	var plan := _ai_plan(i, chosen_id, true)
 	item_in_use = false
 	if plan.is_empty():
+		# The use is spent all the same: the original's UseItem ends the turn (EndActions, always True) for a spell
+		# usable in a fight, then spends a charge, a piece of a stack or the scroll's spell whenever the turn is done
+		# (Talonius' Pool v1.3 and Curse viewchar.pas UseItem, read only). Seen in check 706 (Combat Chat 108): NESSA's
+		# Wand of Defoliation, weighed as 75 and aimed as 98 with no one found twice, 77 charges to 75 in the
+		# original; ours kept 77.
+		CharacterSheet.spend_use(m, chosen, chosen_id)
+		m.refresh_load_word()
 		me.moves = 0
 		me.attacks = 0
 		return true
@@ -2165,13 +2172,19 @@ func _ai_plan(i: int, id: int, aiming: bool = false) -> Dictionary:
 		var reach := spell_range(i, id)
 		var kind := table.field(id, 15)
 		var any := false
-		for t in c.combatants:
+		var in_reach: Array[int] = []
+		for j in c.combatants.size():
+			var t: Dictionary = c.combatants[j]
 			# Only figures in sight count (0xBA:0x2433 counts the in-sight list 0x3DB:0x3E
 			# builds; Combat Chat 5: the graveyard's turned spectre, out of sight at range 16).
 			if t.down or t.team == me.team or c.range_of(me, t) > reach or c.clear_line(me, t).y != 1:
 				continue
 			any = true
-			if kind > 0 and _area_catches_own(i, t, kind, id):
+			in_reach.append(j)
+		if _weigh_saves() and kind > 0:
+			c._by_distance(me, in_reach)        # CountTargets' list, nearest first: the first veto ends the weighing
+		for j in in_reach:
+			if kind > 0 and _area_catches_own(i, c.combatants[j], kind, id, _weigh_saves()):
 				return {}
 		if not any:
 			return {}
@@ -2263,8 +2276,12 @@ func _acquire(i: int, near: Array[int]) -> int:
 
 ## Would an area of reach `kind` round enemy figure `t` (its own square) catch a standing
 ## figure of i's side, the caster included (GAME.OVR 0xAE15 weighing, 0x14740 aiming)?
-func _area_catches_own(i: int, t: Dictionary, kind: int, id: int) -> bool:
+## `saves`: Curse's weighing (_area_save_fails). The aim (below in _ai_plan) keeps this diceless test in both games;
+## Talonius' Curse SelectSpellTarget has no area test at all (read only; not seen in a replay yet: Combat Chat 108).
+func _area_catches_own(i: int, t: Dictionary, kind: int, id: int, saves := false) -> bool:
 	var me: Dictionary = c.combatants[i]
+	if saves:
+		return _area_save_fails(i, t, kind, id)
 	for e in c.combatants:
 		# The area is built round the enemy's own square (GAME.OVR 0xAF63: its position
 		# 0x5F27/0x5F28, a large figure's first cell), not its nearest cell (Combat Chat
@@ -2278,3 +2295,37 @@ func _area_catches_own(i: int, t: Dictionary, kind: int, id: int) -> bool:
 					me.who.name, id, e.who.name, e.cell, kind, t.who.name, t.cell, near_e])
 			return true
 	return false
+
+
+## Curse (content game.json "area_weigh_saves"; Combat Chat 108): weighing an area spell, the figures within its AI
+## reach (table byte 15) of the enemy's own square along a clear line, nearest first, are gone through, and each of the
+## caster's side, the caster too, rolls a save against the spell's save type (byte 9; -2 for a party caster, +8 for a
+## monster's) unless a save would negate it (byte 8 = 1); one that fails keeps the spell back. Every such figure rolls,
+## the first failure doesn't stop the rest. (Talonius' Curse combatai.pas DecideCastSpell's AreaHitsNonEnemy with
+## FxEngine.RollSavingThrow, read only; Pool v1.3's has no save: any figure of the caster's side vetoes.) Seen in
+## check 706's original trace: ALWYN's Necklace of Missiles (Fireball) weighed at draws 6290-6291, two d20s at a
+## routine (OVR:36328) none of the 6289 draws before had used, between the item d7 and the spell d7.
+func _area_save_fails(i: int, t: Dictionary, kind: int, id: int) -> bool:
+	var me: Dictionary = c.combatants[i]
+	var inside: Array[int] = []
+	for j in c.combatants.size():
+		var e: Dictionary = c.combatants[j]
+		if e.down:
+			continue
+		for q in c.cells(e):
+			if c.range_between(t.cell, q) <= kind and c.line_steps(t.cell, q).y == 1:
+				inside.append(j)
+				break
+	c.by_distance_from(t.cell, inside)
+	var fails := false
+	for j in inside:
+		var e: Dictionary = c.combatants[j]
+		if e.team != me.team or table.field(id, 8) == 1:
+			continue
+		if not save(e.who, table.field(id, 9), -2 if me.team == 0 else 8, me.who):
+			fails = true
+	return fails
+
+
+func _weigh_saves() -> bool:
+	return bool(GameData.game().get("area_weigh_saves", false))

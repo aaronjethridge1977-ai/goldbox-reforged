@@ -653,9 +653,19 @@ func attacks_for(m: PartyMember) -> int:
 	if round_no % 2 == 0:
 		half += 1
 	var n := half / 2
-	if shooting:
+	if shooting and not _single_volley(m):
 		n = mini(n, m.shots_left())
 	return n
+
+
+## Curse (content game.json "single_volley"; Combat Chat 108): a missile weapon that is its own ammunition and a single
+## item (quantity 0) is not held to one shot: its attacks all roll, then it is gone (Talonius' Curse cbtacts.pas
+## RecalcAttacksLeft caps the attacks only when the quantity is above 0; MakeAttack takes the quantity off after the
+## attack rolls, and removes the item at 0; read only). Pool v1.3 caps it at 1. Seen in DOSBox (check 706, holds
+## before draws 3658-5435): FAELAR's Dart (type 100, half-attacks 28, quantity 0) readied with 14 attacks, 12 left
+## two throws into his turn, 44 arrows untouched; ours threw it once.
+func _single_volley(m: PartyMember) -> bool:
+	return m.ammo != null and m.ammo.count == 0 and bool(GameData.game().get("single_volley", false))
 
 
 ## Haste and Slow work on the half-attacks before the round's rounding (category 0x12 between GAME.OVR 0x135A7
@@ -944,10 +954,11 @@ func shoot(i: int, j: int) -> void:
 			_hurt(j, tm.hp + 5)
 			return
 	var how := " (FROM BEHIND)" if behind else ""
+	var volley := _single_volley(am)       # Curse: a single item's attacks all roll, then it goes (below)
 	while a.attacks > 0 and not t.down and am.shots_left() > 0:
 		a.attacks -= 1
 		a.ctr = maxi(int(a.get("ctr", 0)) - 1, 0)
-		var gone := _spend_shot(am)
+		var gone: GameItem = null if volley else _spend_shot(am)
 		var need: int = am.thac0 - ac - bonus
 		need -= SpecialAffects.hit_bonus(am, tm)
 		need -= script_hit_mod(am)
@@ -983,6 +994,8 @@ func shoot(i: int, j: int) -> void:
 				_hurt(j, dmg)
 		if gone != null and types != null:
 			am.recalculate(types)
+	if volley and _spend_shot(am) != null and types != null:
+		am.recalculate(types)
 	if not am.missile_ready or am.shots_left() <= 0:
 		a.attacks = 0
 
