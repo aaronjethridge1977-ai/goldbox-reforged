@@ -300,7 +300,7 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 ## the game's con_hp from 15 up, a fighter, paladin or ranger class with training's fighter_con; a ranger one level
 ## more when it has no earlier class or its earlier ranger levels are the level at the change), the old classes'
 ## levels and the new class's past the change, the sum shared over the current classes; the current hit points move
-## by the change (not below 0), and effect 62 (60, strength 255) is on while the score is 20 or more. Seen in DOSBox
+## by the change (not below 0), and effect 62 (60, strength 255) goes on at 20 or more (and stays below: see the end). Seen in DOSBox
 ## (save B, MATHEW, paladin 5, CON 17, rolled 34, 49 HP): a CON Ioun Stone 18 and 54, with a code-6 item 19 and 59
 ## (CHA 16), with two 20 and 59 (CHA 15; 30 HP -> 40; effect 62 60/255 e1); both off again 17 and 49.
 static func _curse_con(m: PartyMember, val: int) -> void:
@@ -333,7 +333,19 @@ static func _curse_con(m: PartyMember, val: int) -> void:
 		if on.is_empty():
 			m.affects.append({"effect": e62, "spell": 0, "minutes": 60, "value": 255, "end": 1})
 	elif not on.is_empty():
+		# Taking 62 off runs its handler (its end flag set), which ignores that it is being removed: it adds 62 again
+		# (60 minutes, the old strength) and gives back 1 HP up to the maximum (Talonius' Curse fxengine.pas
+		# RemoveEffect, effhndlr.pas EffConRegeneration, RestoreHitPoints; read only). So 62 stays once CON has been 20.
+		# Seen in DOSBox (Combat Chat 108, from c107con4: MATHEW CON 20, HP 40/59): the Pale Blue Ioun Stone unready
+		# alone, CON 19, HP 41, effect 62 (60, 255, end 1) still on; the Gauntlets alone (second look), CON 19, CHA 16,
+		# HP 41, 62 on.
 		m.affects.erase(on)
+		if int(on.get("end", 0)) != 0:
+			m.affects.append({"effect": e62, "spell": int(on.get("spell", 0)), "minutes": 60,
+				"value": int(on.get("value", 255)), "end": 1})
+			if m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED, PartyMember.STATUS_UNCONSCIOUS,
+					PartyMember.STATUS_DYING] and m.hp < m.hp_max:
+				m.hp = mini(m.hp + 1, m.hp_max)
 
 
 static func _con_levels_bonus(m: PartyMember, t: ClassTables, c: int, levels: int, con: int, change: int) -> int:
