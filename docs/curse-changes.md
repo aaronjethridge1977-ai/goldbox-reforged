@@ -270,7 +270,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    Dexam's scene (chk9049: equal; the bond's fade makes the next roll the player's wait), the chapel (chk9050: the
    fight's first turn to Combat). **Fixed from ck94 (check 740):** the sheet's "* " marks (Curse's readied items lend no effect by Pool's power
    table: its 0x88 raises an ability, and an item's effect goes in the effect list itself: viewchar.pas
-   ToggleItemEffect; game.json items_lend_effects false); the shop menu takes Enter for its lit word (a letter takes
+   ToggleItemEffect; landed as Combat's game.json curse_item_codes, b91dae1a, the same night); the shop menu takes Enter for its lit word (a letter takes
    at once: the "letter only lights" read was the NO GEMS line, ~100 ms); the sheet's coin menu from column 21
    (' Select'; game.json sheet_coin_col); the camp's box is empty after VIEW (both games: camp.pas
    prints THE PARTY MAKES CAMP... once before its loop; Pool's DOSBox too); Curse's camp menu has FIX of its own
