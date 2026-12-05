@@ -181,6 +181,12 @@ const CURSE_RANGER := OWN + 134         # (EffRangerDamageBonus, condition 4) a 
 
 
 ## A figure's creature type flags (game.json type_flags_at: Curse's record byte 0x14B; 0 for Pool, which has none).
+## Curse's race to-hit rules by type flags, char type and size (type_flags_at.race_hit; Pool: the name lists).
+static func race_hit_by_flags() -> bool:
+	var at = GameData.game().get("type_flags_at", null)
+	return at is Dictionary and bool(at.get("race_hit", false))
+
+
 static func type_flags(m: PartyMember) -> int:
 	var at = GameData.game().get("type_flags_at", null)
 	if not (at is Dictionary):
@@ -376,6 +382,22 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 	var b := 0
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		b += 2      # a weapon +3 against undead (handler 0x03: also +2 damage)
+	if race_hit_by_flags():
+		# Curse (Combat Chat 112; Talonius' Curse effhndlr.pas, read only): the dwarf's +1 (26) against type flag 4 and
+		# the gnome's (18) against flag 2, the attacker's condition 10; the target's condition 16: the dwarf's -4 (47)
+		# against an attacker of char type 2 or 10 and size 2, the gnome's (48) against char type 1 and size 2.
+		var tf := type_flags(target)
+		if attacker.has_affect(0x1A) and tf & 4:
+			b += 1
+		if attacker.has_affect(0x12) and tf & 2:
+			b += 1
+		var kind := _raw(attacker, 0x9F)
+		if (_raw(attacker, 0x6C) & 0x7F) == 2:
+			if target.has_affect(0x2F) and (kind == 2 or kind == 10):
+				b -= 4
+			if target.has_affect(0x30) and kind == 1:
+				b -= 4
+		return b
 	if _raw(target, 0x9F) == 1 and _raw(target, 0x6C) == 1:
 		if attacker.has_affect(0x1A) and _named(target, DWARF_FOES):
 			b += 1

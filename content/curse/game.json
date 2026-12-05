@@ -26,7 +26,7 @@
 	"aim_one_try": true,
 	"aim_no_area": true,
 	"cure_serious_id": 58,
-	"type_flags_at": {"_about": "The record's creature type flags (Combat Chat 111: Talonius' Curse TCreature.creatureTypeFlags, read only, after the six icon colours at 0x145; MON<n>CHA: an ettin 8, a bugbear 0x0C, a troll, an ogre and Tyranthraxus 0x0E, an efreeti, a salamander, a hell hound 1). Bit 3: the ranger's damage (effect 134, special_affects.gd weapon_damage); bits 0-2 (Dispel Evil, the dwarf's and gnome's to-hit) not read yet.", "at": "0x14B"},
+	"type_flags_at": {"_about": "The record's creature type flags (Combat Chat 111: Talonius' Curse TCreature.creatureTypeFlags, read only, after the six icon colours at 0x145; MON<n>CHA: an ettin 8, a bugbear 0x0C, a troll, an ogre and Tyranthraxus 0x0E, an efreeti, a salamander, a hell hound 1). Bit 3: the ranger's damage (effect 134, special_affects.gd weapon_damage); bit 2: the dwarf's +1 to hit (effect 26), bit 1: the gnome's (effect 18); race_hit: those, and the dwarf's and gnome's -4 defences (effects 47, 48) by the attacker's char type and size in place of Pool's name lists (Combat Chat 112: Talonius' Curse EffDwarfHitBonus, EffGnomeHitBonus, EffDwarfGiantDefense, EffGnomeBugDefense, read only); bit 0 (Dispel Evil) not read yet.", "at": "0x14B", "race_hit": true},
 	"turn_earlier_cleric": true,
 	"menu_enter_lit": true,
 	"npc_cpic_icon": true,

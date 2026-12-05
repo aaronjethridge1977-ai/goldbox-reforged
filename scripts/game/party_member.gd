@@ -359,6 +359,10 @@ func readied_weapon(types: ItemTypes) -> GameItem:
 ## the party in every full run's Tyranthraxus fight; the arena's ROLF set the duelist's 0x84.
 func clone() -> PartyMember:
 	var m := from_bytes(raw.duplicate(), PackedByteArray())
+	# The game's own record goes too (Combat Chat 112): a fight's second and later monsters of a kind are clones of
+	# the first, and Curse's type flags (the ranger's damage, the dwarf's and gnome's to-hit) live only there.
+	if has_meta(GAME_RECORD_META):
+		m.set_meta(GAME_RECORD_META, (get_meta(GAME_RECORD_META) as PackedByteArray).duplicate())
 	m.is_monster = is_monster
 	m.hp = hp
 	m.status = status
