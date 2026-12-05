@@ -172,6 +172,34 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 199: 741-745 (Curse: the Cave of the Beholder's elf, the temple's kitchen and storeroom, Myth Drannor's glen)
+
+Each from the Player's save (or the lab's 739 end save, `ck91/F`), the original's side from a fresh load with the dice
+11111111 (`data/c199/ckorig.sh`); saves equal byte for byte, frames equal after the fixes (`scr.sh`; ours' automap rows
+and the pictures' animation phase are no difference).
+- **741 (display, both games and Curse; main path):** p106a1 a_camp (the Cave, 9,1 N): the walk to 13,1 (no random
+  fight under these dice), the elf fighter's remains: EXAMINE, POKE AT POUCH (End: the vertical menu moves by End, not
+  Down), PICK UP POUCH: A GAS TRAP GOES OFF! (GARRET and ALWYN hit), the map (journal 59; the place line shows the
+  square from then on), the treasure: TAKE, ITEMS (GARRET overloaded: OVERLOADED, P71's time), MONEY (platinum 150,
+  gems 10, jewellery 4), EXIT, NO; CAMP SAVE. Found and fixed: the view drew the Shrine's walls after the load (the script's own
+  LOAD_AREA_DECO now); ALWYN's hit a row low after GARRET's full row (both games); Curse lights the current member during
+  the hits (FAELAR); VIEW lit after the coin list's SELECT. Kept: DURGIN's AC 8 on the damage pages (Combat).
+- **742 (none found):** p117i2 start~w4f9 (6,10 N): the kitchen (13,14), on to 15,15 (the sewer's text needs a flag).
+- **743 (none found):** 739's end (`ck91/F`, the library 14,1 E): the food storeroom (15,3), LOOK; CAMP SAVE.
+- **744 (game state, display; both games for PICTURE 255; Curse new area):** p115e1 g0_in (the glen, ECL6.64, 2,15 E): a
+  random thri-kreen party (PARLAY: WHO IS YOUR MASTER? TYRANTHRAXUS: they leave), the elf spirit (GREET: journal 25),
+  the red web (SPEAK, HELLO: it glows more brightly; RETREAT); CAMP SAVE. Found and fixed: the glen's walls (the load
+  drew 17, none, 16 from the save's tail: the running script's own LOAD_AREA_DECO now; the Cave's as before); RETREAT's
+  PICTURE 255 left the web's view up in the original (it redraws only after a picture or a figure: EclPicture, both
+  games); the square's byte 0xC04F stays the web's (130) after RETREAT moves the party back (ours read 128 at the camp).
+- **745 (none found):** p115g2 g1_princess (13,14 S): a random band of knights (WAIT, ADVANCE, PARLAY: YOUR CAUSE IS
+  JUST), back to 13,14 (the princess's spirit already met); CAMP SAVE. The glen's random parties come often (15%-45% a
+  step): further walks there met fights (the thri-kreen after an empty answer or a failed PARLAY).
+- Frames only: `chk9051` (p106e6 e_door: Dexam and the medusa, texts equal; the fight's first screen to Combat), `chk9052`
+  (743's end: the high priest's circle, the text, DAMAGE's page and DISRUPTED equal; the fight's first screen to Combat).
+- Camp FIX in Curse (lab ck94 a1: CAMP:SAVE VIEW MAGIC REST ALTER FIX EXIT, column 5; Talonius' Curse campMenu): shown
+  always (check 740's frames equal).
+
 ## Chat 198: 733-740 (Curse: Zhentil Keep's streets, the Shrine, the arena's bar, the temple's rooms)
 
 Each from the Player's save (or the lab's ck26/startB inside Zhentil Keep at 2,0 S), the original's side from a fresh

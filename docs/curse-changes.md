@@ -279,6 +279,19 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    JEWELRY" in green for the speed's pause in place of the menu, the box untouched (shop and temple). **Pool's PARLAY
    moods menu** starts at column 1 as Curse's (DOSBox, 4:21's dead elf; poolrad game.json parlay_col). **The camp
    sheet's coin list** (DROP, TRADE) is SELECT EXIT with the lit coin inverse (lab ck94; TreasureScreen.coin_menu).
+   **Main chat 199 (checks 741-745):** the camp menu shows FIX always (campMenu; ck94's frame). **A load draws the wall
+   sets it had loaded** when the init loads none (saveload.pas LoadGame keeps the slots; ECL4.34's init returns before its
+   LOAD_AREA_DECO when 0x49F2 is 34: ours drew the Shrine's walls in the Cave). **EclInflictDamage** sets the column to
+   38 before each hit (a hit after a full row lands a row further: ours' box joined a full row with a newline, both
+   games) and redraws the party list on curChar (DisplayParty: the LOAD_CHAR walk's last member lit; ecl.json
+   damage_lights_current). **MenuHorizontal's menuChoice** is one global index, reset only past a menu's end: after
+   the coin list's SELECT the treasure menu lights VIEW (postcbt.pas LootMenu). The script's vertical menus move by
+   End and Home (Down does nothing: the elf's pouch). **EclPicture's 255** redraws the view only with eclGraphics or
+   spriteShown set (a picture or a figure since the last redraw; Pool's the same): the glen's red web, RETREAT, keeps the
+   web's view. **0xC04F** is read on a step (and after the on-move script); a square's script moving the party leaves
+   it (check 744). A load whose init loads no walls: the running script's own LOAD_AREA_DECO for the map (the save's
+   tail drops an id whose set has no block: 17, 18, 16 saves as 17, none, 16). The Cave, the kitchen, the storeroom
+   and the glen's knights otherwise equal.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
