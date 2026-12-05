@@ -681,7 +681,30 @@ func save(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 	if m.has_affect(EFFECT_BLIND) or m.has_affect(EFFECT_BESTOW_CURSE):
 		d -= 4
 	var need: int = m.saves[kind] if kind < m.saves.size() else 20
-	return d >= need
+	# The total is a byte (both games): below 0 it wraps to 252-255 and the save is made (Combat Chat 112).
+	return d < 0 or d >= need
+
+
+## A save's condition-12 handlers outside a fight (an ECL DAMAGE's save), both games (Pool v1.3 and Curse
+## RollSavingThrow, run only when the d20 is neither 1 nor 20; EffShield, EffBlind, EffBestowCurse; Talonius,
+## read only): returns what they add to the roll (Shield +1, Blind -4, Bestow Curse -4) and leaves the record's AC
+## as they do: Shield no worse than 3, then Blind 4 worse (front and rear). The AC stays so until the member's next
+## recalculate (the original's RecalcStats: the treasure screen, VIEW, a shop...). Seen: check 741, the Cave's gas
+## trap (DAMAGE 192,1,12,0,3): blind DURGIN's AC 8 on the damage page and the next, 4 on the treasure screen (main
+## chat 199's frames a8, a9, a11). In a fight the original recomputes the defender before each attack, so ours
+## keeps those AC changes in armour() there.
+static func ecl_save_handlers(m: PartyMember) -> int:
+	var d := 0
+	if m.has_affect(EFFECT_SHIELD):
+		m.ac = mini(m.ac, 3)
+		d += 1
+	if m.has_affect(EFFECT_BLIND):
+		m.ac += 4
+		m.rear_ac += 4
+		d -= 4
+	if m.has_affect(EFFECT_BESTOW_CURSE):
+		d -= 4
+	return d
 
 
 ## Save bonus from standing effects (SpecialAffects: racial CON bonuses, undead that
