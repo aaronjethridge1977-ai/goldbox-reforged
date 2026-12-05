@@ -103,6 +103,9 @@ var quick_order := 0                  # B3: SmartQuick.FREE/NOSPELL/MELEE/HOLD/H
 # Derived by recalculate()
 var ac := 10
 var rear_ac := 10
+## The readied items' bonus to every saving throw (the original's record saveBonus, worked out by RecalcStats; main
+## chat 201): recalculate() sets it, EclScript rule item_saves_every picks the game's rule.
+var item_save := 0
 var thac0 := 20
 var damage := [1, 2, 0]             # against small and man-sized
 var damage_large := [1, 2, 0]       # against large
@@ -1066,6 +1069,12 @@ func recalculate(types: ItemTypes) -> void:
 	var armor_60 := 0            # best body armour, 60-based, including its plus
 	var magic_armor := false
 	var shield_bonus := 0
+	# The saves' item bonus (main chat 201; Talonius' Pool charhlp.pas ArmorAdjustHelper and Curse AddItemArmorAdjust,
+	# read only; Curse seen in DOSBox, check 757): an armour-code-0 item adds its byte 51; Pool's rings give instead the
+	# best ring's larger of plus and byte 51, once (magic body armour cancels only the ring's AC); Curse's rings add theirs.
+	var every := EclScript.rule("item_saves_every")
+	var ring_save := 0
+	item_save = 0
 	for it in items:
 		weight += it.total_weight()
 		if not it.readied or not types.has(it.type):
@@ -1083,14 +1092,21 @@ func recalculate(types: ItemTypes) -> void:
 			shield = it
 			shield_bonus = a + it.plus
 		elif a == 0:
+			var sb := it.raw[51] - 256 if it.raw.size() > 51 and it.raw[51] > 127 else (it.raw[51] if it.raw.size() > 51 else 0)
 			if slot == 9:
 				ring_plus = maxi(ring_plus, it.plus)
+				if every:
+					item_save += sb
+				else:
+					ring_save = maxi(ring_save, maxi(it.plus, sb))
 			else:
 				other_plus += it.plus
+				item_save += sb
 		elif a + it.plus > armor_60:
 			armor_60 = a + it.plus
 			armor = it
 			magic_armor = it.plus > 0 and slot == ItemTypes.SLOT_ARMOR
+	item_save += ring_save
 	if magic_armor:
 		ring_plus = 0   # magic armour and a ring of protection don't combine
 	var body := maxi(armor_60, base_ac_60)

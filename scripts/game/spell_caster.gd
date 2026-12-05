@@ -299,7 +299,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				return out
 			var d := _roll(rng, 1, 20)
 			var need: int = t.saves[4] if t.saves.size() > 4 else 20
-			if d != 1 and (d == 20 or d + SpecialAffects.save_bonus(t, 4) >= need):
+			if d != 1 and (d == 20 or d + t.item_save + SpecialAffects.save_bonus(t, 4) >= need):     # item_save: main chat 201
 				return out
 			for a in t.affects:
 				if int(a.effect) == Strength.ENLARGE:
