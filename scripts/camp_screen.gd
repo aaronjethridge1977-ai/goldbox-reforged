@@ -419,9 +419,14 @@ static func save_fix(on: bool) -> void:
 
 
 ## The camp menu: the original's, with FIX before EXIT when the setting is on (the sequels'
-## menu, "CAMP:" then the items with no space: 40 columns).
+## menu, "CAMP:" then the items with no space: 40 columns). Curse's own menu has FIX always (game.json
+## menus.camp_has_fix; DOSBox lab ck94 a1, Talonius' Curse campMenu, read only: main chat 199).
 func _camp_menu() -> Array:
-	return CAMP_MENU_FIX if fix_on() else CAMP_MENU
+	return CAMP_MENU_FIX if _has_fix() else CAMP_MENU
+
+
+static func _has_fix() -> bool:
+	return bool(GameData.game().get("menus", {}).get("camp_has_fix", false)) or fix_on()
 
 
 var _fixing := false       # the rest under way is a FIX
@@ -564,7 +569,7 @@ func _draw_walk() -> void:
 		"walk":
 			_scr.menu_line(24, _walk_menu, 0, EclVM.menu_lit(_walk_menu.size()))
 		"camp":
-			_labelled("CAMP:", _camp_menu(), 5 if fix_on() else 6)
+			_labelled("CAMP:", _camp_menu(), 5 if _has_fix() else 6)
 		"save":
 			_scr.text(0, 24, "SAVE WHICH GAME:", MAGENTA)
 			_scr.menu_line(24, SAVE_LETTERS, 17, -1)
