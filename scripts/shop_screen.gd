@@ -188,9 +188,13 @@ func _refresh() -> void:
 			lines.append_array(PrintWrap.lines(l, 38))
 	var mini := Automap.mini_shown
 	Automap.mini_shown = false     # no mini-map over the shop: Curse's place line is whole (main chat 185)
-	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, menu,
+	var flash := _flash != "" and _mode == "menu"     # row 24's message in place of the menu (APPRAISE's refusal)
+	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, [] if flash else menu,
 		false, false, EclVM.menu_lit(menu.size()))
 	Automap.mini_shown = mini
+	if flash:
+		_scr.text(0, 24, _flash, GameScreen.GREEN)
+		_scr.update()
 	if _mode in ["appraise", "value"] and appraise_page():
 		draw_appraise_page(_scr, _party[_buyer], _app_counts, _app_value if _mode == "value" else "", _mode == "value",
 			menu, EclVM.menu_lit(menu.size()))
@@ -529,8 +533,11 @@ func _appraise() -> void:
 		return
 	var m := _party[_buyer]
 	if m.money[5] == 0 and m.money[6] == 0:
+		# Main chat 198 (DOSBox, Curse's Zhentil Keep shop, filmed at 60 fps, three presses; Talonius' money.pas
+		# AppraiseMenu, read only, both games): row 24 shows the line in green in place of the menu for the speed's
+		# pause, then the menu comes back; the text box is left as it was.
 		_mode = "menu"
-		_note.text = "NO GEMS OR JEWELRY"
+		_show_flash("NO GEMS OR JEWELRY", true)
 		return
 	_mode = "appraise"
 	_show_collection()
