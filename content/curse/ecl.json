@@ -48,6 +48,8 @@
 		"damage_full_on_save": true,
 		"rob_item_chance_third": true,
 		"load_char_not_found": true,
+		"damage_lights_current": true,
+		"_about_damage_lights_current": "Main chat 199 (check 741, the Cave of the Beholder's gas trap; Talonius' Curse EclInflictDamage, read only): each hit redraws the party list lit on the current member (the LOAD_CHAR walk's last).",
 		"script_bank_cleared": true,
 		"_about_script_bank_cleared": "Main chat 191 (check 705; Talonius' Curse eclmenu LoadEclScript, read only): a block loads into a cleared script bank (Pool's keeps what a longer block left past its end). DOSBox: after a TRAIL from Voonlar (ECL1 81) into block 80, the save's image past 80's end is 0."
 	},

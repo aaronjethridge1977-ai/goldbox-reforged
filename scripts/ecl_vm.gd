@@ -1073,10 +1073,22 @@ func _box_start() -> void:
 
 
 func _box_page(prompt: String) -> void:
-	_box_pages.append(["\n".join(_box_rows), prompt, _party_snap(), _box_white, _box_hits])
+	_box_pages.append([_box_text(), prompt, _party_snap(), _box_white, _box_hits])
 	_box_rows = PackedStringArray([""])
 	_box_row = 0
 	_box_white = -1
+
+
+## The box's rows as one text for the printer (PrintWrap): a row that fills its 38 columns has already moved the
+## cursor on, so no newline follows it (main chat 199, check 741, DOSBox: the Cave's gas trap, "GARRET IS HIT FOR 11
+## POINTS OF DAMAGE." fills row 18 and ALWYN's hit is on row 20; ours' newline after the full row put it on 21).
+func _box_text() -> String:
+	var s := ""
+	for i in _box_rows.size():
+		if i > 0 and _box_rows[i - 1].length() < 38:
+			s += "\n"
+		s += _box_rows[i]
+	return s
 
 
 func _box_line(line: String) -> void:
@@ -1148,6 +1160,11 @@ func _hurt(m: PartyMember, damage: int) -> void:
 	# the hedge, THRENDER GRONE in 4:2; ours kept 1), with 0 HP (0x22EA; chat 150: a member down with HP left too).
 	m.take_damage(damage)
 	_box_hits += 1
+	if EclScript.rule("damage_lights_current") and selected >= 0:
+		# Curse: each hit redraws the party list on the current member (Talonius' Curse EclInflictDamage, DisplayParty
+		# (curChar), read only; main chat 199, check 741, DOSBox: the Cave's gas trap after a LOAD_CHAR walk past the
+		# party's end lights FAELAR).
+		list_lit = selected
 
 
 ## The original's saving throw (GAME.OVR 0x2BC4D, the same one fights use: Combat's `_save`): a natural 1
@@ -1215,7 +1232,7 @@ func _damage(a: Array) -> void:
 	for m in party:
 		if m.status == PartyMember.STATUS_OKAY:
 			standing = true
-	text = "\n".join(_box_rows)
+	text = _box_text()
 	text_changed = true
 	if not standing and not party.is_empty():
 		# Chat 122 (GAME.OVR 0x371B-0x37DF; DOSBox, 7:23's wrong password, DAMAGE 224 on all six): the boxes that
