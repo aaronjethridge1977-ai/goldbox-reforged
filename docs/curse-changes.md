@@ -291,7 +291,10 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    web's view. **0xC04F** is read on a step (and after the on-move script); a square's script moving the party leaves
    it (check 744). A load whose init loads no walls: the running script's own LOAD_AREA_DECO for the map (the save's
    tail drops an id whose set has no block: 17, 18, 16 saves as 17, none, 16). The Cave, the kitchen, the storeroom
-   and the glen's knights otherwise equal.
+   and the glen's knights otherwise equal. **MenuVertical** sets menuChoice to 1 each time it runs: the item list's menu
+   comes back with READY lit after any command (USE on an unreadied scroll: MUST BE READIED, then READY; film
+   `data/c199/sc/use2.mkv` g055-g060); its MenuHorizontal takes Enter for the lit word on the item menu and the VIEW
+   page (DOSBox: '.' Enter on TRADE opens TRADE TO?; ours ignored Enter there, Pool's rule). Lab ck113: ours equal.
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
@@ -845,7 +848,9 @@ Not yet checked in DOSBox unless it says so.
 - **Seen in DOSBox (main chat 169):** MATHEW (paladin 5, no items) in VIEW: the bar TRADE DROP HEAL CURE EXIT, no
   prompt, no portrait; HEAL on a member at full HP, then HEAL is gone from the bar (the day's timer starts even when
   "unaffected", as the rebuild).
-- *Worth a DOSBox look first:* a fighter reading a magic-user scroll ("oops!"); V on the item menu.
+- *Worth a DOSBox look first:* a fighter reading a magic-user scroll ("oops!", the scroll readied). Seen main chat 199
+  (p106a1 camp, GARRET's unreadied SCROLL, film frames g055-g060): USE shows MUST BE READIED on the bottom row, then the
+  item menu with READY lit; ours shows the same message (`_use_item`), the lit word after it not yet compared. V on the camp item menu: does nothing in the original (main chat 199).
 - **Seen in DOSBox twice (main chat 170):** MATHEW (paladin 5, no cleric spells yet) with a readied "MU SCROLL WITH 3
   SPELLS" (Fireball, Detect Invisibility, Reduce: a record given in CHRDATH1.SWG, where Curse's saves keep a member's
   items): USE lists "SPELLS ON SCROLL"; CAST on Detect Invisibility shows "MATHEW / OOPS!" briefly in the message rows
