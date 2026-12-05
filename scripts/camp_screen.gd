@@ -323,6 +323,11 @@ func _build() -> void:
 	_sheet.visible = false
 	_sheet.visibility_changed.connect(func() -> void:
 		if not _sheet.visible and visible:
+			if not _walk and _mode == "camp":
+				# Main chat 198 (DOSBox, both games: Pool's 4:21 camp and Curse's Zhentil Keep, VIEW then EXIT; Talonius'
+				# camp.pas, read only, prints THE PARTY MAKES CAMP... once before the menu's loop): VIEW redraws the
+				# screen, so the camp's box is empty on the way back.
+				_say_lines([])
 			_refresh())
 	add_child(_sheet)
 
@@ -1762,6 +1767,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		# (Combat Chat 57, DOSBox at 3:11; main chat 123's request). With FIX shown EXIT is the 7th, past the walking
 		# menu's end (AREA lit): EXIT keeps the original's place.
 		_pick = CAMP_MENU.find("EXIT")
+	if _mode == "camp" and choice == "EXIT" and bool(GameData.game().get("menus", {}).get("camp_has_fix", false)):
+		# Curse's own camp menu has FIX (Talonius' Curse gdconsts.pas campMenu, read only): its EXIT is the 7th word,
+		# past the walking menu's end, so AREA lights after camp (main chat 198, DOSBox, lab ck94).
+		_pick = CAMP_MENU_FIX.find("EXIT")
 	_act(choice)
 
 
