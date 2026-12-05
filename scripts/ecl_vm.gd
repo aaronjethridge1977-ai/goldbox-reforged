@@ -99,6 +99,13 @@ var sprite_distance := 0
 ## (DOSBox: 6:28's tour, after the commandant's PICTURE 50 the guard's SPRITE_START 16, 1, 6 at the barracks, the
 ## watch towers and the quarters shows nothing; ours drew the guard). The figure's distance still counts.
 var picture_up := false
+## Curse (game.json "picture_drops_keys"): a PICTURE that loads (a portrait, a big picture, a PIC animation not already
+## loaded) drops the keys typed ahead (Talonius' Curse portrait.pas LoadAnimation, LoadPortraitBufs and blit.pas LoadPic
+## end with GameIo.DiscardPendingKeys, read only; DOSBox, main chat 198: an Enter typed during the Cave's corridor walk
+## was gone at Dexam's PRESS ENTER, and one typed while the temple's GO WITH THEM loaded the Shrine). Main drops its
+## type-ahead when keys_dropped is set. pic_loaded: the PIC animation up (-1 none; NewEclDone frees it).
+var keys_dropped := false
+var pic_loaded := -1
 var figure_kept := false          # Curse: the figure at distance 0 stays a figure (main's DELAY end too)
 var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
@@ -353,6 +360,7 @@ var running_entry := -1    # the entry point start() last ran (4: the init)
 ## Before an area's init (see arrival_hide).
 func begin_arrival() -> void:
 	_arrival_loads = 0
+	pic_loaded = -1      # Curse's NewEclDone frees the animation before the new block's init
 	backdrop_ground = 0x41
 	backdrop_line = 9
 	arrival_hide = -1
@@ -1842,6 +1850,11 @@ func _exec(ins: Dictionary) -> void:
 			picture = _value(a[0])
 			picture_head = read_byte(PICTURE_HEAD)
 			picture_up = picture != 255
+			if picture != 255 and GameData.game().get("picture_drops_keys", false):
+				if picture_head != 255 or picture >= 120 or picture != pic_loaded:
+					keys_dropped = true
+				if picture_head == 255:
+					pic_loaded = picture if picture < 120 else -1
 			if picture == 255:
 				write_byte(PICTURE_HEAD, 255)
 		"MENU_HORIZONTAL":
