@@ -214,6 +214,21 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 197:** copies in `data/c197/` (`data/c195/cp197.py`, with `ck36`-`ck49 chk720`-`chk724 chk9046`); `/tmp/coab197`.
+`walk.py <dir> <keys>` (a look walk in the lab's DOSBox: each key, a grab `l<i>.png` and rows 15-24 printed, PRESS ENTER
+answered; `I0=<n>` numbers on), `steps.py <dir> o|u` with `STEPS="<key>[:<shot>] ..."` (one list gives the original's
+pl.py keys with grabs and ours' keys with shots; `steps72x.txt` each check's list), `ckorig2.sh` (ckorig.sh with
+`NOSAVE=1`: a fresh seeded load to look, no camp save), `runours.sh <check> <keys>` (ours alone, `run.log`),
+`disall.gd` (every ECL block disassembled: `all_pool.txt`, `all_curse.txt`), `seamscan.py <all_*.txt>` (the texts
+whose rows change with the per-PRINT printer: `seam_pool.txt`, `seam_curse.txt`). Work dirs: `ck50`-`ck53` (725:
+Alias), `ck54`-`ck55` (726: the stairs), `ck56` (the slug, frames only: `chk9047`), `ck57` (Dexam's hall from the cave
+door, frames only: `chk9048`), `ck58`-`ck60` (727: the Shrine; it shows no coordinates), `ck61`-`ck62` (728: Tirsheya),
+`ck63`-`ck65` (729: the rakshasa; `ck65` FLEE from its menu gives a fight), `ck66`-`ck67` (730: the temple's upper
+floor), `ck68`-`ck69` (731: Voonlar's BAR), `ck70`-`ck71` (732: the Standing Stones, Essembra; journey lists move by
+Home and End), `ck72` (APPRAISE at Hillsfar's temple: every member has gems), `p23` and `ph` (Pool's DOSBox: 5:4's
+records text, the hall's highlight; Pool's slot G restored from `gbak`). `board197.py <time> [end]` (with `now197.txt`,
+`req197.txt`), `docs197.py`. Gate logs `dck_fast.log`, `dck_curse.log` (`curse_list7.txt` now with 725-732).
+
 **Chat 195:** copies in `data/c195/` (`data/c194/cp195.py`, with `ck27`-`ck35 chk712`-`chk719`); `/tmp/coab195`. Work dirs:
 `ck36`-`ck38` (APPRAISE's first looks: ALWYN, 16 items, gets SELL only and K does nothing; Down doesn't change the member
 at Curse's temple, End does), `ck39` (720), `ck40` (721: Enter, Right, Left, Esc), `ck41` (722, the STORE), `ck42`-`ck44`

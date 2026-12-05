@@ -172,6 +172,39 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 197: 725-732 (Curse: the Pit's Alias and stairs, the Shrine's way back, Myth Drannor's ruins and temple, Voonlar, Essembra)
+
+Each from the Player's save at that point (or the lab's), the original's side from a fresh load with the dice 11111111
+(`data/c197/ckorig.sh`); each save equal the original's byte for byte; every frame equal cell for cell after the fixes
+(`scr.sh`; ours' automap rows, the map cursor's blink and the pictures' animation phase are no difference).
+- **725 (game state, display; new area, Curse's main path):** p101l1 l_pit_in (the Pit, ECL3.17): to 2,2 as 724, then
+  2,3, 2,4 (the dead clerics, the crashing cleric, the deathly quiet), 1,4: Alias and Dragonbait, PARLAY NICE, TELL HER
+  YOUR STORY, the journal, YES: they join; CAMP SAVE. Found: ADD_NPC draws no portrait in Curse (head 255: game.json
+  npc_add), PARLAY's menu from column 1 (parlay_col), a PRINT_RETURN after a row filled to column 38 leaves a blank row.
+- **726 (display):** p101m1 m_alias (1,4 W): the texts at 3,5, 4,5, 4,9, 7,11; 7,13's locked door PICKed, the stairs
+  YES (ECL3.18, 15,14), NO to going up; CAMP SAVE. Found: the printer lays out each PRINT apart (4,9: "A SLIGHT TANG OF
+  LEMON IS IN THE AIR.  " fills its row, its last space prints on the next, " ALIAS SAYS," from column 2).
+- **727 (none found):** p105o3 o_altar (the Dark Shrine, ECL4.33): the Player's way back to the cell: E x4, N, two locked
+  doors (PICK fails, then BASH), into the cell; CAMP SAVE.
+- **728 (none found):** p115h1 r0_ruins (Myth Drannor's ruins, ECL6.66, 0,12 E): a step E, Tirsheya (WAIT, his tale, NO),
+  a step on; CAMP SAVE.
+- **729 (display):** p115h2 r2_cache (14,3 W): the walk to 9,6 (Nameless at 13,7), the rakshasa's COMBAT WAIT FLEE
+  PARLAY, PARLAY, HAUGHTY, his story; a step; CAMP SAVE. Found: an encounter menu's and PARLAY's choice keep the box
+  ("A RAKSHASA RESIDES HERE IN SPLENDOR" over the parlay menu; both games).
+- **730 (none found):** p116d2 t2_up (the temple's upper floor, ECL6.67, 2,5 N): to Tyranthraxus' door 6,0 (each step
+  rolls for a band); CAMP SAVE.
+- **731 (none found):** the lab's ck17/startB (Voonlar's edge): ENTER, BAR, HAVE A DRINK, BEER (tale 27), RELAX (tale
+  58), EXIT, LEAVE; CAMP SAVE on the map.
+- **732 (display):** chk720's start (Hillsfar's edge): JOURNEY ON, THE STANDING STONE (End), TRAIL, the grey-robed man,
+  THANK HIM, JOURNEY ON, ESSEMBRA, TRAIL, ENTER, LEAVE; CAMP SAVE on the map. Found: Curse's CLEAR_BOX lights the
+  current member (the travel's LOAD_CHAR walk leaves the last one: FAELAR).
+- **Seen, frames only (fights at once; for Combat):** the slug (p101o2 o_slug_door, 3.18 12,10: text and ATTACK FLEE
+  equal; the fight opens on DURGIN in the original, a cultist in ours: Requests), Dexam's hall from Zhentil Keep's cave
+  door (p105p1: PICK, the hooded woman, YES, Fzoul, Dexam's menu: equal but the pictures' animation phase).
+- **Pool, seen in DOSBox (display):** 5:4's records building (check 23's start): " DO YOU WISH TO SPEND HOURS READING"
+  one column in after the full row, as the new printer; the hall (check 333's start): AREA lit after BEGIN ADVENTURING
+  (the YES before the hall lights the first word anyway).
+
 ## Chat 195: 720-724 (Curse: APPRAISE at Hillsfar's temple and STORE; the guild's treasure room; the Pit's first texts)
 
 From the Player's p101d2_hillsfar_ready (Hillsfar's edge), the original's side from a fresh load with the dice

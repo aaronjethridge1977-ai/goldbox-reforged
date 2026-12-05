@@ -247,6 +247,17 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    PICTURE 55): while a horizontal menu waits, each pass sends a quarter of the picture's pixels of the tinted colours
    to light red, and the menu clears the cell as it returns (portrait.pas DisplayImageBuf, blit.pas RemapPic,
    menucore.pas, read only; DOSBox: about a pass each 0.13 s, the last stray pixels random). game.json anim_request.
+   **Main chat 197, the coverage pass on (checks 725-732):** the Pit's Alias and Dragonbait (ADD_NPC in Curse loads the
+   record and draws nothing: saveload.pas AddCreatureToParty, read only; game.json npc_add), PARLAY's one-space prompt
+   (EclParlay; game.json parlay_col: Curse only until Pool's is seen), the stairs; the Shrine's way back to the cell;
+   Myth Drannor's Tirsheya and the rakshasa (an encounter menu's and PARLAY's choice leave the box: EclEncounter); the
+   temple's upper floor; Voonlar's BAR; the Standing Stones and Essembra (CLEAR_BOX redraws the roster on the current
+   member: EclClearBox). **The printer per PRINT (both games):** textrend.pas DisplayMessageWindow prints each PRINT's
+   string apart with the cursor carried: the skip of spaces at a wrap never takes a string's last character, a row
+   filled to its end moves the cursor on (a PRINT_RETURN after it leaves a blank row), a closing quote ending a PRINT
+   stays on its row (PrintWrap.lines with EclVM.seams_of; lab `seamscan.py`: 18 Curse texts and 3 Pool texts change).
+   *Worth a DOSBox look:* Pool's PARLAY menu (column 1 by the code); a member with no gems at APPRAISE ("NO GEMS OR
+   JEWELRY": every member of the Player's Hillsfar party carries both).
 8. **Combat** (cbtacts, combatst, combatai, cbtmap, magic, effhndlr; Combat's lane): backstab's rule (**the facing
    toward the first striker, seen**; only for a foe on the view, seen); terrain's step cost and the dearer step
    refused with CAN'T GO THERE (seen); Confusion, Fumble and Fire Shield as seen; Cloudkill by the highest level, range 2 (seen); Feeblemind's 3 on readying an Intelligence item (seen), AC and damage; the code-5 target picks (Charm Monsters, Faerie Fire: seen); a
