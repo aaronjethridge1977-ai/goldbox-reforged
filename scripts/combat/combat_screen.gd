@@ -143,6 +143,7 @@ var _muted := false
 ## and other thrown weapons as COMSPR's two-frame stone and axe.
 signal flight_done
 var _posed := -1
+var _turn_cleared := false   # Curse: a figure's turn began and no line has come since (the panel cleared)
 var _message_count := 0   # every message so far (_messages keeps only the last six)
 var _flying := false
 var _flight := {}          # {img: Image, at: Vector2i} while a missile is drawn
@@ -637,7 +638,7 @@ func _draw_original(field: Image) -> void:
 	var shown := []
 	if paced():
 		shown = Array(_panel_msgs)
-	elif not _messages.is_empty() and not String(_messages[-1]).begins_with("ROUND "):
+	elif not _turn_cleared and not _messages.is_empty() and not String(_messages[-1]).begins_with("ROUND "):
 		shown = [_messages[-1]]
 	var prev := ""
 	for m_text in shown:
@@ -1511,6 +1512,7 @@ func _on_message(text: String) -> void:
 			and dev_round_check.call(int(text.substr(6))):
 		_dev_win_now = true
 	_messages.append(text)
+	_turn_cleared = false
 	_message_count += 1
 	if _messages.size() > 6:
 		_messages = _messages.slice(_messages.size() - 6)
@@ -1648,7 +1650,20 @@ func _advance() -> void:
 	_ai_cast_at = -1
 	_turn_weapon_of = i
 	_turn_weapon = _weapon_text(_combatants[i].who)
-	if paced():
+	if _combat.curse_view() and _combat.view_on:
+		# Curse's turn start (Talonius' Curse combat.pas, read only: DisplayMapViewCentered, then CombatPrintCreatureInfo
+		# with combatRedraw set clears the whole panel, ClearBox 23,1-38,21): the view is the model's (combat.gd view),
+		# and the last figure's lines go. Main's chapel fight (ECL6.67), DOSBox, Combat Chat 107: TOMAS's first menu with
+		# FAELAR's 23,11 in the view's first column and an empty panel under his weapon; ours centred on TOMAS and kept
+		# HIGH PRIEST BEGINS CASTING.
+		_view = _combat.view
+		_panel_msgs.clear()
+		_turn_cleared = true
+		if paced():
+			_box_off = false
+			_move_label = ""
+			_moves_after_step = int(_combatants[i].get("moves", 0))
+	elif paced():
 		_ensure_view(_combatants[i].cell, 2)
 		_box_off = false
 		_move_label = ""
