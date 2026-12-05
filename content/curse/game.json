@@ -27,6 +27,7 @@
 	"curse_bolt": true,
 	"curse_stink": true,
 	"curse_caster_level": true,
+	"curse_lost_spell": true,
 	"missile_half_up": true,
 	"monster_items_all": true,
 	"after_fight_removed": {"_about": "Effects taken off every party member as a fight ends (Combat Chat 94: Talonius' Curse postcbt.pas, GDConsts.postCombatRemovalEffects 1-19, read only; combat.gd _after_fight_removals): each id's first record, in this order; the effects_own ids as Curse's own.", "ids": [3, 11, 13, 21, 23, 27, 35, 40, 51, 52, 53, 58, 91, 136, 137, 139, 142, 144, 31]},
