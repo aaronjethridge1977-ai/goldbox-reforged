@@ -102,7 +102,9 @@ static func changed(m: PartyMember, it: GameItem, readying: bool) -> PackedStrin
 		CURSE_EFFECT:
 			var e := SpecialAffects.own_id(int(it.raw[61]))
 			if readying:
-				m.affects.append({"effect": e, "spell": 0, "minutes": 0, "value": 255})
+				# Byte 4 (the end flag) 1: the grant adds it with its end to run (Talonius' Curse effhndlr.pas
+				# EffGrantItemEffect, read only; check 706's original end save: DURGIN's Flame Tongue record 6/0/255 e1).
+				m.affects.append({"effect": e, "spell": 0, "minutes": 0, "value": 255, "end": 1})
 			else:
 				for a in m.affects:
 					if int(a.effect) == e:
