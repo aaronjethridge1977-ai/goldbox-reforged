@@ -855,8 +855,14 @@ func _place() -> void:
 		var cell: Vector2i = mon_cells[t] if t >= 0 else party_cells[home.find(m)]
 		if cell.x < 0:
 			continue
-		_combatants.append({"who": m, "team": 1 if t >= 0 else 0, "cell": cell,
-			"icon": _art.character_icon(m), "dir": (party_dir + 4) % 8 if t >= 0 else party_dir, "pic": -1})
+		var fig := {"who": m, "team": 1 if t >= 0 else 0, "cell": cell,
+			"icon": _art.character_icon(m), "dir": (party_dir + 4) % 8 if t >= 0 else party_dir, "pic": -1}
+		var np := _npc_pic(m)
+		if not np.is_empty():
+			fig.icon = _art.monster_icon(np[0], np[1])
+			fig.pic = np[1]
+			fig.pic_file = np[0]
+		_combatants.append(fig)
 	if TpDice.on:
 		for i in down:
 			TpDice.log.append("downcell %s %d,%d" % [home[i].name, party_cells[i].x, party_cells[i].y])
@@ -1056,8 +1062,28 @@ func _wild_terrain() -> int:
 func _attack_icon(e: Dictionary) -> Image:
 	if not e.has("icon_attack"):
 		var pic: int = e.get("pic", -1)
-		e.icon_attack = _art.monster_icon(_mon_file, pic, true) if pic >= 0 else _art.character_icon(e.who, true)
+		e.icon_attack = _art.monster_icon(e.get("pic_file", _mon_file), pic, true) if pic >= 0 \
+			else _art.character_icon(e.who, true)
 	return e.icon_attack if e.icon_attack != null else e.icon
+
+
+## Curse (content game.json "npc_cpic_icon"; Combat Chat 109): a party member whose NPC byte is 0x80 or more (ALIAS,
+## DRAGONBAIT) is drawn from CPIC<disk> block <its random id> (record 0xAB), as a monster is, not from CHEAD/CBODY: its
+## record holds icon size 0 and colours 0, which Pool's way draws as a bare outline. (Talonius' Curse saveload.pas: the
+## load's icon pass and AddCreatureToParty, read only.) The original loads it at the load or the join from the disk
+## then in use; ours takes the fight's file, else the first CPIC that holds the block (ALIAS 22 and DRAGONBAIT 23 are
+## only in CPIC3). Seen: Combat 107's slug frame (lab combat107/slug/both.png): the original draws DRAGONBAIT's
+## knight, ours drew an outline. Returns [file, block] or [] for a member drawn as a character.
+func _npc_pic(m: PartyMember) -> Array:
+	if not GameData.game().get("npc_cpic_icon", false) or m.raw.size() <= 0xAB or m.raw[0x84] < 0x80:
+		return []
+	var id: int = m.raw[0xAB]
+	if _art.monster_icon(_mon_file, id) != null:
+		return [_mon_file, id]
+	for f in range(1, 10):
+		if _art.monster_icon(f, id) != null:
+			return [f, id]
+	return []
 
 
 ## The original's view rule (GAME.OVR 0x30F0E), see _box_off.
