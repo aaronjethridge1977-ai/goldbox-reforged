@@ -686,7 +686,9 @@ func save(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 		return false
 	if d == 20:
 		return true
-	d += bonus
+	# The readied items' save bonus (the record's saveBonus, both games: Talonius' Pool v1.3 and Curse RollSavingThrow,
+	# read only; main chat 201's request: Curse's check 757, NESSA's Ring of Prot. +3 outside a fight).
+	d += bonus + m.item_save
 	if m.has_affect(EFFECT_SHIELD):
 		d += 1
 	d += prayer(m)
