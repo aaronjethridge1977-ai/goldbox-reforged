@@ -307,6 +307,7 @@ func _end_round() -> void:
 	_regenerate()
 	if magic:
 		magic.cloud_round()      # each figure in a Stinking Cloud saves (GAME.OVR 0xA0CE, after category 0x13)
+		magic.killcloud_round()  # Curse's Cloudkill (EndOfRound: every figure)
 	# Curse's end test (combat.pas EndOfRound, after the round's effects): the counter (the rounds played) at the limit.
 	if _no_blow_rounds() > 0 and round_no >= blow_limit:
 		time_up = true
@@ -1630,6 +1631,7 @@ func step(dir: int) -> String:
 		c.moves = 0
 	if magic:
 		magic.cloud_save(active)     # a step into a Stinking Cloud (GAME.OVR 0xA4ED, 0xB6E2)
+		magic.killcloud_check(active)     # and Curse's Cloudkill (ConsiderTerrainEffects after the step)
 	return "moved"
 
 
@@ -2771,6 +2773,8 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 			var m: PartyMember = c.who
 			if not (m.has_affect(0x20) or m.has_affect(0x1E) or m.has_affect(0x6F) or m.has_affect(0x7D)):
 				return false
+		if magic.killcloud_balks(c.who, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))), bool(c.get("turned_undead", false))):
+			return false
 	# Curse's computer step needs its cost under the movement left, not equal (Talonius' Curse v1.3 combatai.pas
 	# AiCanStep, read only; Combat Chat 92, h5's draws 572-574: a minotaur stopped where ours took two more steps).
 	if GameData.game().get("step_cost_under", false):
