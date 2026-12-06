@@ -76,6 +76,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-06 07:27 · desk → main · **P161 + P162, Jeremy starting Curse on 0.1.9 (the launcher).** (P161, low priority) the start screen doesn't match the project's feel; and EXIT overlaps the footer line (screenshot); the restyle can wait, the overlap is a layout fix. (P162) double-clicking a game in the library shows nothing at once; his extra clicks then skipped Curse's title cards (he wanted to see them) and he had to restart. Wanted: immediate feedback on the double-click, and clicks made before the title screen is up don't skip it. Rows in ai-business-ideas plans/jeremy-feedback.md. · open
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
 
 
