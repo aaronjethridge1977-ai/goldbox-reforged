@@ -716,10 +716,14 @@ func _draw_original(field: Image) -> void:
 		g.text(0, 24, "ATTACK ALLY:", MAGENTA)     # 0x151C5: "Attack Ally: " with 0x2D9A0's colour 0xD, as FLEE's
 		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
 	elif _asking_flame:
-		# MenuHorizontal('flame type: ', 'Hot Cold', LightMagenta, LightGreen, White): the prompt, the words after it
+		# MenuHorizontal('flame type: ', 'Hot Cold', LightMagenta, LightGreen, White): the prompt, the words after it;
+		# row 23 keeps SPELL:FIRE SHIELD in green (DOSBox, Combat Chat 119: 6.64's spiders, NESSA's delayed cast, frames
+		# combat119/fs/11_u.png and 12_esc.png, rows 23-24 read cell by cell; the same under ABORT SPELL?).
+		g.text(0, 23, _flame_row23(), GameScreen.GREEN)
 		g.text(0, 24, "FLAME TYPE:", MAGENTA)
 		g.menu_line(24, ["HOT", "COLD"], 12, _lit(["HOT", "COLD"]))
 	elif _asking_flame_abort:
+		g.text(0, 23, _flame_row23(), GameScreen.GREEN)
 		g.text(0, 24, "ABORT SPELL?", MAGENTA)     # MenuHorizontal('Abort spell? ', 'Yes No', LightMagenta, ...)
 		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
 	elif _asking_abort:
@@ -2837,6 +2841,10 @@ func _abort_spell() -> void:
 
 
 ## Row 23 under a spell's or an item's aim and lines: SPELL:<spell> or ITEM:<the item's name>.
+func _flame_row23() -> String:
+	return "SPELL:" + _combat.magic.table.name_of(int(GameData.game().get("fire_shield_id", -1)))
+
+
 func _row23_label() -> String:
 	if _use_item != null and PartyMember.is_scroll(_use_item):
 		return ""     # a scroll's spell (c68scr2: row 23 empty through the aim and the lines)
