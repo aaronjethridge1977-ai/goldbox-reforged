@@ -1,0 +1,26 @@
+{
+	"game": "Curse of the Azure Bonds (DOS)",
+	"about": "The automap's door marks (P118's rule; P172, Combat Chat 118): what each wall picture shows in the 3D view. Keyed 'file:block' (WALLDEF<file>.DAX block), one letter per wall in the block's order: D a door (or a building's entrance, a gate), A an archway or opening (a tunnel, stairs, an open gateway, a low broken wall), W a wall or scenery (hedges, trees, graves, fences, counters). Sorted by eye from every picture of Curse's WALLDEF2-6 rendered alone (lab combat118/aw, combat67's allwalls.gd), checked against the door bits of the sides that use each picture (combat118/picbits.txt).",
+	"walls": {
+		"2:1": "DDDWD",
+		"2:2": "WDAWD",
+		"2:3": "DWWWW",
+		"2:4": "WWDWD",
+		"3:3": "DWWWW",
+		"3:5": "AWDWD",
+		"3:6": "AAAWD",
+		"3:7": "WDAWD",
+		"4:3": "DWWWW",
+		"4:8": "WWAAD",
+		"4:9": "WDAWD",
+		"4:10": "DDWWD",
+		"4:11": "WWDWD",
+		"5:8": "WWAAD",
+		"5:12": "WDWDW",
+		"5:14": "WWADWDWDAW",
+		"6:3": "DWWWW",
+		"6:13": "AWDWD",
+		"6:16": "WWWWA",
+		"6:17": "DWWWWWAWAD"
+	}
+}
