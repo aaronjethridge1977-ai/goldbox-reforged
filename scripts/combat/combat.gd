@@ -3256,6 +3256,12 @@ func ai_act() -> bool:
 		if not find_target(active, true):
 			guard(active)
 			return false
+		# Curse (game.json quick_bandage): a computer-run figure of the party's side, a target found, first bandages the
+		# first dying member and its turn ends (Talonius' Curse combatai.pas AiMoveAttack, charhlp.pas BandageDying, read
+		# only; seen in DOSBox by main chats 178-179, and Combat Chat 116's tr116a: the trolls' swamp from the Player's
+		# p93o1/k1_door, NESSA's QUICK turn after ALWYN fell dying drew nothing after its spell weighing, draw 2398).
+		if c.team == 0 and GameData.game().get("quick_bandage", false) and bandage():
+			return false
 		# The action (GAME.OVR 0xB6FC) runs the powers category (0x0E: breath, spit) before a
 		# runner's steps too (Combat Chat 8: Tyranthraxus failed his morale and breathed, seed
 		# 12345678 draw 1216; ours ran).
