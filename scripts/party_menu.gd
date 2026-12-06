@@ -455,7 +455,7 @@ func _file_cfg() -> Dictionary:
 
 
 func _file_next() -> void:
-	if GameData.exists(game_path.path_join(_file_stem + "." + OriginalSave.char_file_ext())):
+	if GameData.exists(GameData.save_folder(game_path).path_join(_file_stem + "." + OriginalSave.char_file_ext())):
 		_pick = 1
 		_mode = "overwrite"
 		_refresh()
@@ -959,8 +959,9 @@ func _scan_source(src: Dictionary) -> Array:
 	for m in party:
 		members[(m as PartyMember).name.left(15)] = true
 	for sc in src.get("scan", []):
-		for f in GameData.list_files(game_path, String(sc.ext)):
-			var path := game_path.path_join(f)
+		var saves := GameData.save_folder(game_path)     # the game's save folder (main chat 204, P165)
+		for f in GameData.list_files(saves, String(sc.ext)):
+			var path := GameData.real_path(saves.path_join(f))
 			var d := GameData.read_bytes(path)
 			if d.size() != int(sc.size):
 				continue

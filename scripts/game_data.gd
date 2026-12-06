@@ -148,6 +148,56 @@ static func real_path(path: String) -> String:
 	return path
 
 
+## The folder the game's saved games and character files are in (main chat 204, P165): the save path in the game's
+## own setup file (game.json "cfg": the file and its line; Curse's CURSE.CFG line 3, Pool's POOL.CFG line 4: Talonius'
+## gameboot, read only), a DOS path such as C:\SAVE\ found under the game's folder or a folder above it (DOSBox's C:
+## is GOG's Curse folder, so C:\SAVE\ is <game>/SAVE; for Pool it is the folder above POOLRAD, so C:\POOLRAD\ is the
+## game's own). The game's folder when there is no such file or the folder isn't there (the lab's copies have none).
+static func save_folder(game_path: String) -> String:
+	var cfg: Dictionary = game().get("cfg", {})
+	if game_path == "" or cfg.is_empty():
+		return game_path
+	var file := real_path(game_path.path_join(String(cfg.get("file", ""))))
+	if not FileAccess.file_exists(file):
+		return game_path
+	var lines := FileAccess.get_file_as_string(file).split("\n")
+	var n := int(cfg.get("save_line", 0)) - 1
+	if n < 0 or n >= lines.size():
+		return game_path
+	var dos := lines[n].strip_edges().replace("\\", "/")
+	if dos.length() < 2 or dos[1] != ":":
+		return game_path
+	var parts := dos.substr(2).split("/", false)
+	var base := game_path
+	for up in 3:
+		var dir := _real_dir(base, parts)
+		if dir != "":
+			return dir
+		var above := base.get_base_dir()
+		if above == base or above == "":
+			break
+		base = above
+	return game_path
+
+
+## `base` followed by the folder names `parts`, each matched without regard to case; "" when one isn't there.
+static func _real_dir(base: String, parts: PackedStringArray) -> String:
+	var path := base
+	for name in parts:
+		var d := DirAccess.open(path)
+		if d == null:
+			return ""
+		var found := ""
+		for f in d.get_directories():
+			if f.to_upper() == name.to_upper():
+				found = f
+				break
+		if found == "":
+			return ""
+		path = path.path_join(found)
+	return path
+
+
 ## FileAccess.file_exists, blind to the name's case (real_path).
 static func exists(path: String) -> bool:
 	return FileAccess.file_exists(real_path(path))

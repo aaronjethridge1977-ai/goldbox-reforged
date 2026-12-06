@@ -9,6 +9,7 @@
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},
+	"cfg": {"file": "POOL.CFG", "save_line": 4},
 	"save": {"party_names": "0x3209"},
 	"parlay_col": 1, "_parlay_col": "PARLAY's moods menu starts at column 1, as in Curse (DOSBox, main chat 198: 4:21's dead elf, TALK, check 649's start; the screen text ' HAUGHTY SLY NICE MEEK ABUSIVE' and the frame's H at x=8, two looks).",
 	"start_exe": {

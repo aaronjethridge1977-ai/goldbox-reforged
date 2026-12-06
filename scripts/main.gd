@@ -529,10 +529,11 @@ func _seed_all(n: int) -> void:
 func _record_start(kind: String, letter: String = "") -> void:
 	var files := {}
 	if kind == "slot":
-		for f in GameData.list_files(_game_path):
+		var saves := GameData.save_folder(_game_path)     # the game's save folder (P165)
+		for f in GameData.list_files(saves):
 			var u := f.to_upper()
 			if u == "SAVGAM%s.DAT" % letter.to_upper() or u.begins_with("CHRDAT%s" % letter.to_upper()):
-				files[f] = _game_path.path_join(f)
+				files[f] = GameData.real_path(saves.path_join(f))
 		var c := CompanionSave.path(_game_path, letter)
 		if FileAccess.file_exists(c):
 			files[c.get_file()] = c
@@ -2183,7 +2184,8 @@ func _wall_slots_reset() -> void:
 ## the party's square at 0x3201 (x, y, facing x2), and from 0x3209 the character file names
 ## (a length byte and 40 bytes each).
 func load_original_save(letter: String) -> bool:
-	var path := _game_path.path_join("SAVGAM%s.DAT" % letter.to_upper())
+	var saves := GameData.save_folder(_game_path)     # the game's save folder (main chat 204, P165: GOG's Curse C:\SAVE\)
+	var path := saves.path_join("SAVGAM%s.DAT" % letter.to_upper())
 	var s := GameData.read_bytes(path)
 	_menu_was_wild = false
 	CurseTraining.victory_start = false   # and by a load
@@ -2205,7 +2207,7 @@ func load_original_save(letter: String) -> bool:
 		if n <= 0 or n > 12:
 			continue
 		var stem := s.slice(o + 1, o + 1 + n).get_string_from_ascii()
-		var m := PartyMember.load_files(_game_path.path_join(stem + ".SAV"), _game_path.path_join(stem + ".ITM"))
+		var m := PartyMember.load_files(saves.path_join(stem + ".SAV"), saves.path_join(stem + ".ITM"))
 		if m != null:
 			m.recalculate(_types)
 			loaded.append(m)

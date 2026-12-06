@@ -94,12 +94,12 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 		s[names_at + k * 41] = stem.length()
 		for i in stem.length():
 			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
-		if not _write_character(game_path.path_join(stem), party[k]):
+		if not _write_character(GameData.save_folder(game_path).path_join(stem), party[k]):
 			return false
 		# Curse (main chat 184; Talonius' Curse saveload.pas SaveGame, read only): each member saved deletes its working
 		# files, the <NAME>.GUY / .SWG / .FX a REMOVE wrote (game.json "char_file").
 		delete_char_files(game_path, party[k])
-	return _put(game_path.path_join("SAVGAM%s.DAT" % letter), s)
+	return _put(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % letter), s)
 
 
 ## A character's own files (game.json "char_file": Curse's <NAME>.GUY with .SWG items and .FX effects; main chat 184):
@@ -111,7 +111,7 @@ static func char_file_ext() -> String:
 
 ## Writes `m` as <stem>.<char_file ext> with its items and effects beside it (SaveChar): the record as a saved game's.
 static func write_char_file(game_path: String, stem: String, m: PartyMember) -> bool:
-	return _write_character(game_path.path_join(stem), m, char_file_ext())
+	return _write_character(GameData.save_folder(game_path).path_join(stem), m, char_file_ext())
 
 
 ## Deletes `m`'s working files (DeleteCharacterFiles: <NAME>.GUY, .SWG, .FX), as the original does when the member is
@@ -120,7 +120,7 @@ static func delete_char_files(game_path: String, m: PartyMember) -> void:
 	var ext := char_file_ext()
 	if ext == "" or game_path == "":
 		return
-	var stem := game_path.path_join(PoolImport.file_stem(m.name))
+	var stem := GameData.save_folder(game_path).path_join(PoolImport.file_stem(m.name))
 	for e in [ext, RecordMap.items_extension(), RecordMap.effects_extension()]:
 		_put_or_remove(stem + "." + e, PackedByteArray())
 
