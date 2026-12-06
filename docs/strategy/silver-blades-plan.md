@@ -141,6 +141,15 @@ FIX in the practice room drew a guard band (5 troopers, 2 veterans, a warlock, 2
 spent party: GARRET and TOMAS dead, reloaded. **The library** (7-8,12-13): a clerical scroll and two mage scrolls, no
 guards; NESSA's spellbook already holds Dimension Door (read in memory; Lightning Bolt scribed from her own scroll).
 Saves `p2start/p135a_practice` (slot I, at 7,9 after the win), **`p135b_well`** (slot I: rested at the Well 14,14).
+**The illusion, the guard posts and the hatchling pool (Player 135, *seen*):** the illusion's band (a wizard, four
+troopers) killed ALWYN on the first try; won on the second with Hold Person from both clerics and NESSA's Fireball
+(`p135c_illusion`). The guard post (10,11) and its second band (warlocks, necromancers, a veteran) fell to the same
+opening: NESSA's Hold Monsters, both clerics' Hold Person, melee on the held (`p135d_post1`, `p135f_post2`; rested at the
+Well between, `p135e_well2`, `p135g_well3`). **The pool is entered from (14,11) by stepping south: its prompt ("THE POOL IS
+FULL OF RED DRAGON HATCHLINGS!") is on (14,12).** Eight hatchlings (11 HP each) breathe before round 1; camp buffs as at
+the practice room plus Resist Fire on GARRET and KELVAN, then NESSA's Haste and Hold Monsters, melee: **won on the first
+real try, nobody dead** (DURGIN at 4 HP; 1,246 XP each; no treasure; `p135i_pool`, slot I, on 14,12). **Don't rest by the
+pool:** a camp REST on (14,12) drew a second hatchling band on the unbuffed party (NESSA dead: reloaded).
 
 ## In short
 
