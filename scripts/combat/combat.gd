@@ -501,6 +501,12 @@ func next_turn() -> int:
 		# duel lost by BAKSHI in round 1, the original's save has his 1-minute disguise (effect 1) gone; ours never ran
 		# round 1's end and kept it).
 		_end_round()
+	elif outcome() == 1:
+		# Won with every enemy dead or gone, ended at once (the QoL rule of 2026-11-10): the original plays the round
+		# out and its end runs (combat.pas EndOfRound: a minute off every figure's effects, the dying's counters),
+		# so that round's end still runs here, unseen (Combat Chat 118, check 801: Yulash's last mound got away, the
+		# original's save has FAELAR's effects a minute lower; ours kept them). Run once (ended_round).
+		_end_round()
 	if lab_watch_effects:
 		_lab_fx_watch("end")
 	return -1
