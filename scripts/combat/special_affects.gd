@@ -151,6 +151,9 @@ const OWN := 0x100
 const CURSE_SNAKES := OWN + 3          # (EffSticksToSnakes, condition 7: the turn's start) Sticks to Snakes: its
 										# strength (the caster's level) less the figure's attacks, gone at 0; "IS
 										# FIGHTING WITH SNAKES" and the turn ends (combat_spells.gd snakes)
+const CURSE_FAERIE_FIRE := OWN + 7     # (EffFaerieFire, condition 11, last) the struck figure's stored AC 2 better
+										# (harder to hit, as the original), 60 at most: AC 0 from 2 or better (Combat
+										# Chat 116; combat_spells.gd armour)
 const CURSE_MINOR_GLOBE := OWN + 63     # (EffMinorGlobe, conditions 6 and 9) a spell of levels 1-3: no damage (no
 										# line), no effect added ("IS UNAFFECTED") (combat_spells.gd 88)
 const CURSE_CONFUSED := OWN + 35       # (EffConfusion, condition 21: the turn's start, not mid-cast) Confusion

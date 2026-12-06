@@ -46,6 +46,8 @@ var _spell_id := 0
 var _spell_cell := Vector2i.ZERO
 var _spell_picks: Array[int] = []
 var _picks_left := 0          # the aim's picks still to make (GAME.OVR 0x14AD1's count)
+var _pick_budget := -1        # Curse's area code 5: the picks' budget (combat_spells.gd weighted_pick), -1 for none
+var _pick_vote := 0           # the weights picked so far
 var _view := Vector2i.ZERO       # top-left cell of the 7x7 window
 var _facing := 0
 var _morale_base := 99      # the encounter's morale (from the script)
@@ -2156,6 +2158,12 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 				# the medusa alone, ours had restarted the aim and took the beholder as well).
 				_combatants[_combat.active].target = -1
 				_picks_left -= 1
+				if _pick_budget >= 0:
+					# Area code 5: EXIT ends the picking and the spell goes off on whoever was picked; with nobody it is
+					# spent for nothing (Combat Chat 77: the memorized slot cleared, no ABORT SPELL?).
+					_spell_cell = _combatants[_combat.active].cell
+					_finish_cast()
+					return
 				if GameData.game().get("aim_exit_casts", false) and not _spell_picks.is_empty():
 					_finish_cast()
 					return
@@ -2667,6 +2675,11 @@ func _begin_spell(id: int, item: GameItem) -> void:
 	_combat.magic.item_in_use = item != null     # the aim's range at level 6 with an item (DS:0x6DBF)
 	_spell_picks = []
 	_picks_left = _combat.magic.max_picks(id) if _combat.magic.aim_kind(id) == "pick" else 1
+	_pick_budget = -1
+	_pick_vote = 0
+	if _combat.magic.weighted_pick(id):
+		_pick_budget = _combat.magic.pick_budget(_combat.active, id)     # drawn as the aim begins
+		_picks_left = 255
 	var self_spell := _combat.magic.aim_kind(_spell_id) == "self"
 	if self_spell and item != null:
 		_spell_cell = _combatants[_combat.active].cell
@@ -2742,7 +2755,15 @@ func _spell_target() -> void:
 	else:
 		_spell_picks.append(who)
 		_picks_left -= 1
-		if _picks_left <= 0:
+		if _pick_budget >= 0:
+			# Area code 5: the picking ends by itself once two or more are picked and their weights pass the budget
+			# (Combat Chat 77, DOSBox: Charm Monsters on an HD-4 patron then an HD-1 ended at the second pick).
+			_pick_vote += _combat.magic.pick_weight(who, _spell_id)
+			if _spell_picks.size() > 1 and _pick_vote > _pick_budget:
+				_finish_cast(true)
+			else:
+				_restart_pick_aim()
+		elif _picks_left <= 0:
 			_finish_cast(true)
 		else:
 			_restart_pick_aim()
@@ -3077,7 +3098,7 @@ func _refresh() -> void:
 			_prompt.text = "%s: %s   Arrows: aim   Tab: next figure   %s%sEsc: abort" % [
 				_combat.magic.table.name_of(_spell_id), why if why != "" else "RANGE %d" % _combat.magic.spell_range(_combat.active, _spell_id),
 				"Enter: cast   " if why == "" else "",
-				("D: done (%d of %d picked)   " % [_spell_picks.size(), _combat.magic.max_picks(_spell_id)]) if kind == "pick" else ""]
+				(("D: done (%d picked)   " % _spell_picks.size()) if _pick_budget >= 0 else ("D: done (%d of %d picked)   " % [_spell_picks.size(), _combat.magic.max_picks(_spell_id)])) if kind == "pick" else ""]
 		elif _aiming:
 			var j: int = _aim_list[_aim_index]
 			var why := _aim_why(j)

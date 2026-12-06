@@ -200,10 +200,19 @@ func armour(tm: PartyMember, ac: int) -> int:
 	if tm.has_affect(EFFECT_COUGH):
 		# The cough's handler, last of the struck figure's category 11 (GAME.OVR 0x2B1E4), works the record out
 		# again and makes its rear AC 2 worse (AC 10 at most, 0xF71D) and its AC the same (0xF744).
-		return mini(tm.rear_ac + 2, 10)
-	if tm.has_affect(EFFECT_BLIND):
-		ac += 4
-	return mini(ac, 3) if tm.has_affect(EFFECT_SHIELD) else ac
+		ac = mini(tm.rear_ac + 2, 10)
+	else:
+		if tm.has_affect(EFFECT_BLIND):
+			ac += 4
+		if tm.has_affect(EFFECT_SHIELD):
+			ac = mini(ac, 3)
+	# Curse's Faerie Fire, last of condition 11 (Talonius' Curse effhndlr.pas EffFaerieFire, fxengine.pas, read only): the
+	# stored AC (60 - AC) 2 higher, 60 at most, front and rear: the highlighted figure is harder to hit. Seen: Combat
+	# Chat 116's pr116a, the original's draw 627 (TRAVIS's d20 of 13 at a highlighted ROYAL GUARD drew no damage; ours
+	# hit, needing 13).
+	if tm.has_affect(SpecialAffects.CURSE_FAERIE_FIRE):
+		ac = ac - 2 if ac > 2 else 0
+	return ac
 
 
 ## Effect 0x1E's handler (GAME.OVR 0xF6C0), run as Stinking Cloud's save is made (0x2AEEA) and at the
@@ -868,7 +877,7 @@ func aim_point(i: int, id: int, cell: Vector2i, targets: Array) -> Vector2i:
 		"pick":
 			if targets.is_empty():
 				return cell
-			if id == 23 or id == 49:
+			if id == 23 or id == 49 or weighted_pick(id):
 				return c.combatants[targets[targets.size() - 1]].cell
 			return c.combatants[targets[0]].cell
 	return cell
@@ -890,6 +899,45 @@ func max_picks(id: int) -> int:
 	if area_code(id) == 15:
 		return 1
 	return (area_code(id) & 3) + 1
+
+
+## Curse's area code 5 (Faerie Fire 79, Charm Monsters 81; Talonius' Curse cbtacts.pas SelectCombatTargets, read only;
+## seen in DOSBox, Combat Chat 77, six casts in the tavern brawl): figures are picked one at a time against a budget
+## (pick_budget), each adding its weight (pick_weight); the picking ends once two or more are picked and the weights
+## pass the budget, or at EXIT or a failed pick (the spell is spent even with nobody picked). A computer's figure
+## picked again costs the budget 1 (the picking ends at 0); the player's gets "Already been targeted".
+func weighted_pick(id: int) -> bool:
+	return area_code(id) == 5 and SpellTable.named_count() > 56
+
+
+## The budget, drawn as the aim begins: Faerie Fire the caster's level (a ranger's less 7), any other 2d4.
+func pick_budget(i: int, id: int) -> int:
+	if id == 79:
+		return level_of(c.combatants[i].who, id)
+	return c.roll(2, 4, "pick budget")
+
+
+## A pick's weight: Faerie Fire by icon size (1: 1, 2-3: 2, 4: 4), any other by highest level (record 0xE5, ours 0x73;
+## 0-1: 1, 2: 2, 3: 4, more: 8).
+func pick_weight(j: int, id: int) -> int:
+	var t: PartyMember = c.combatants[j].who
+	if id == 79:
+		match t.size:
+			1:
+				return 1
+			2, 3:
+				return 2
+			4:
+				return 4
+		return 0
+	var hd: int = t.raw[0x73] if t.raw.size() > 0x73 else 0
+	if hd <= 1:
+		return 1
+	if hd == 2:
+		return 2
+	if hd == 3:
+		return 4
+	return 8
 
 
 func spell_range(i: int, id: int) -> int:
@@ -1395,6 +1443,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				c.combatants[j].quick = true
 				c.combatants[j].target = -1
 				c.message.emit("%s IS CHARMED" % t.name)
+		79, 81 when weighted_pick(id):
+			_weighted_effects(i, id, targets, dur, lvl)
 		23, 49, 94: # Hold Person; Curse's Hold Monsters (94) too (Talonius' Curse magic.pas SpellHold and
 			# ApplyEffectToTargets, read only; Combat Chat 93, h5's draw 1134: ours sent 94 through _effects, first to
 			# last, so the same four d20s held other minotaurs): -3 on one target, and no figure is spared for its size
@@ -1796,6 +1846,55 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 				SpellCaster._hammer_on(t)      # its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81)
 		if words != "":
 			c.message.emit("%s %s" % [t.name, words])
+
+
+## Faerie Fire and Charm Monsters (Talonius' Curse magic.pas ApplyEffectToTargets, SpellFaerieFire, SpellCharmMonsters,
+## effhndlr.pas EffCharm, read only; seen in DOSBox, Combat Chat 77): the picks last to first, the spell flying to each
+## but the last; the last pick saves without a roll (so a lone target never takes), the others roll; a creature type or
+## an icon over 1 saves anyway; then the add's resistances. Charm Monsters' power is the caster's level, and its handler
+## puts the figure on the side the power's bit 7 gives once bit 5 and its own side are added: the party's (0) at any
+## level under 32, whoever casts it (seen: a patron's side byte 1 -> 0).
+func _weighted_effects(i: int, id: int, targets: Array[int], dur: int, lvl: int) -> void:
+	var me: Dictionary = c.combatants[i]
+	var m: PartyMember = me.who
+	var effect := SpecialAffects.own_id(table.effect(id))
+	for n in range(targets.size() - 1, -1, -1):
+		var j: int = targets[n]
+		var t: PartyMember = c.combatants[j].who
+		if n < targets.size() - 1 and c.curse_view():
+			c.view_flight(me.cell, c.combatants[j].cell)
+		var kept := true
+		if n < targets.size() - 1:
+			kept = save(t, table.field(id, 9), 0, m) and table.field(id, 8) == 1
+		if (t.raw[0x9F] if t.raw.size() > 0x9F else 0) > 1 or t.size > 1:
+			kept = true
+		var blocked := effect > 0 and resists(t, effect)
+		if kept or blocked:
+			c.message.emit("%s IS UNAFFECTED" % t.name)
+			continue
+		if id == 79:
+			_add_spell_effect(t, effect, id, dur, lvl)
+			c.message.emit("%s IS HIGHLIGHTED" % t.name)
+			continue
+		_add_spell_effect(t, EFFECT_CHARM, id, dur, lvl & 0xFF)
+		c.message.emit("%s IS CHARMED" % t.name)
+	if id != 81:
+		return
+	# Then the charm's handler for each target holding the charm, on its first charm effect (HasEffect): only a fresh one
+	# (bit 5 clear) moves the figure.
+	for j in targets:
+		var t: PartyMember = c.combatants[j].who
+		for a in t.affects:
+			if int(a.effect) != EFFECT_CHARM:
+				continue
+			if (int(a.value) & 0x20) == 0:
+				a.value = (int(a.value) + 0x20 + c.combatants[j].team * 0x40) & 0xFF
+				c.combatants[j].team = int(a.value) >> 7
+				c.combatants[j].quick = true
+				c.combatants[j].target = -1
+				if t.morale <= 0x7F:
+					SpellCaster.set_control(t, 0xB3)
+			break
 
 
 ## A spell's effect added (Curse: content game.json "add_replaces_timed"; Combat Chat 95: Talonius' Curse fxengine.pas
@@ -2286,6 +2385,28 @@ func _ai_plan(i: int, id: int, aiming: bool = false) -> Dictionary:
 	# NESSA all Stinking Cloud, the original's draws 6032-6045: ALWYN's Necklace aimed (d4), then its d3, 5d6 and 7 saves.
 	if GameData.game().get("aim_no_area", false):
 		kind = 0
+	if weighted_pick(id):
+		# Area code 5 (SelectCombatTargets, read only; weighted_pick): one try a pick; a figure picked again costs the
+		# budget 1 (a byte) and the picking ends at 0; a failed pick ends it, the spell spent on whoever was picked.
+		var budget := pick_budget(i, id)
+		var vote := 0
+		while true:
+			var t := _acquire(i, near)
+			if t < 0 or (holds and held(c.combatants[t].who)):
+				break
+			if t in picked:
+				budget = (budget - 1) & 0xFF
+			else:
+				picked.append(t)
+				vote += pick_weight(t, id)
+				if picked.size() > 1 and vote > budget:
+					break
+			if budget == 0:
+				break
+		var none: Array[int] = []
+		if picked.is_empty():
+			return {"cell": me.cell, "picked": none}
+		return {"cell": c.combatants[picked[picked.size() - 1]].cell, "picked": picked}
 	for a in aims:
 		var stop := false
 		for k in (1 if one_try else 20):
