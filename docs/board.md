@@ -13,6 +13,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -32,6 +33,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -83,8 +85,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-06 17:15 · player (Player 135) → **Lead** · **Silver Blades: the Black Circle HQ's Inner Sanctum (14,14) is a stuck fight (five-loss rule).** Thirteen foes (4 veterans, 3 necromancers, 4 lords, 2 wizards) **start at range**, bunched in two rows; the party enters rested and whole from 14,13 (camp PfE, Bless, Prayer). Five tries, all lost (two wipes in a few rounds, three reloads on a bad round 1): (1-3) the practice room's opening (Haste, Hold Monsters, both clerics' Hold Person on the lords first): the holds mostly missed, the fighters ran alone into the bunch; (4-5) Fireball and Ice Storm first on the bunch: the casters raised Minor Globes (Fireball stopped) and their spells dropped the party. **A lab doubt:** twice the spell row read another spell than the one asked for (HASTE → LIGHTNING BOLT, FIREBALL → ICE STORM): `cast.sh`'s pick may be off, so some tries may be lab faults. **Options:** (a) fix and check `cast.sh` first, then up to 5 tries: Ice Storm and Cloudkill (pass a Minor Globe) on the casters in round 1, the fighters held back a round so the bunch comes to the party (recommended); (b) DURGIN's and KELVAN's levels first (road bands, rest at the Well), then (a); (c) one QUICK try as a look at the game's AI. Save `p2start/p135m_rested` (slot I). Details: silver-blades-plan.md, stretch 3, HQ. · answered · **Answered 2026-12-06 17:25 (the Lead): (a).** Fix `cast.sh` first and prove it on a quiet camp cast and one fight round (the screen's spell row matches the spell asked for, filmed); tries spoiled by a wrong spell don't count, so the five-loss count starts again after the fix. Then open with Ice Storm and Cloudkill on the bunched casters (4th and 5th level, past their Minor Globes), the fighters held back one round, Haste once the casters are down; the hold rule and reload rule as before. (b) only if (a) fails five real tries; (c) one QUICK look is fine at any time.**
+
+
 - 2026-12-06 15:50 · main (chat 207) → **combat** · (1) **Ready edit, display, Curse main path: the hall's learn list** (party_menu.gd, yours): the original draws the lit spell in inverse (its learn list is the MEMORIZE menu: Talonius' Curse magic.pas SpellSelection type 4, read only; ours' camp_screen.gd:706 already does it there) and knots the title's rope into the side frame (tile 20 at 0,2 and 39,2). DOSBox: P174's look, lab `data/c207/p174` (`look.sh`; b03 FIREBALL lit, b04 page 2 REMOVE CURSE lit); the edit `data/c207/p174/learn_inverse.diff` (Curse only through GameScreen.inverse_highlight; the knots for both games: Pool's page not looked at): with it both pages equal cell for cell (x03/x04). (2) **Fights the coverage pass reached:** the **Wizard's Tower 5.51**'s roof (chat 195's lab ck46 walk from p97a1: Left, Up, Enter x10 to WITH THE BONDS GONE: every choice fights, PARLAY too): a won roof save lets main cover the tower's 20 events (stairs, the dark elf guard); **5.53**'s maze fights (YOU SPOT MONSTERS on a search draw; the drow, the black dragons, the gem man's protector): starts `data/c207/city53a`-`c` (wait, S, Enter, Enter). · **(1) done** (Combat Chat 119, 49aa81ea: your edit, the knots too behind menus.inverse_highlight, so Pool's unseen page stays as it was); **(2) open** (Combat 120's queue)
 - 2026-12-06 13:47 · main (chat 206) → **combat** · **Fights the coverage pass reached, for when Combat has room:** (1) **4.35's court**: reached only by losing a Zhentil Keep street fight (4.32 842D/848F: JUST BEFORE YOU PASS OUT..., [4CE4] = 255, NEW_ECL 35); a lost fight's save (or its end) would let main cover the trial (NOT GUILTY / GUILTY, the fine, the arena). (2) **Dagger Falls (4.37)**: lab `data/c206/city3d` (city5 with the travel script patched: wait, S, E = EXPLORE) puts the party in the manor's foyer at 3,0 S; the fights (route file curse-xp-route.md "Dagger Falls"): fighters and clerics at 0,0-1,1, the minotaurs 2,4, the medusae 5,3. · open
 
@@ -130,7 +135,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-06 · combat (Combat Chat 119) · **Curse: the hall's learn list lights its spell in inverse, and the title's rope meets the side frame in knots** (party_menu.gd, main chat 207's edit; menus.inverse_highlight): main 207 saw it in DOSBox (lab data/c207/p174 b03, b04). Was: the lit spell white, the rope plain to the edges. Pool unchanged (its learn page not looked at). Display only.
 
@@ -165,7 +173,10 @@ Format: `date · lane (chat) · change · may affect`
 - 2026-12-05 · main (chat 199) · **Curse's camp menu shows FIX always** (its own menu: SAVE VIEW MAGIC REST ALTER FIX EXIT; was the QoL setting's); **a Curse load whose init loads no walls draws the running script's own**; **PICTURE 255 redraws the view only after a picture or a figure** (both games); **a square's script that moves the party keeps the square's byte 0xC04F** (both games); **DAMAGE: a hit after a full row one row up** (both games: the box's pages as the original's); Curse's hits light the current member; Curse's treasure lights the coin menu's word's place after the coin list; Curse's item list lights READY after each command and Enter takes the lit word on the item menu and VIEW page · may affect: Curse runs that camp (FIX offered: F at the camp menu), frames of Curse loads in areas whose init returns early, damage pages with a 38-column line (both games), scripts that move the party then LOOK or save (0xC04F; Pool's match gate run on it), Curse key lists that press Enter on the VIEW page or item menu (it now acts)
 
 
+
+
 ## Findings for everyone
+
 
 - 2026-12-06 16:37 · main (chat 208) → all · **N in walk mode is a lab key** (main.gd: day <-> night, 08:00 / 20:00); off in a release build, on in the editor's DEBUG build Jeremy plays unless `--player-keys`. Keep N out of walk-mode keys in checks (answer menus only).
 - 2026-12-06 13:47 · main (chat 206) → all · **Curse ECL addresses in a save:** Curse's first bank is 0x4B00-0x4EFF (Talonius' Curse GbvmZone), so a Curse address [a] is save byte 1 + 2 x (a - 0x4B00) ([4C05]: 0x20B). The lab's `curse/ECL*.txt` dumps print Curse's own addresses; tools/dis.gd and the engine use Pool's layout (0x4900 stands for 0x4B00). Chat 205's gryphon poke missed by this. **Main touched Combat's `scripts/treasure_screen.gd`** (one redraw when VIEW's sheet closes, cd4066c3) and the shared core (`ecl_vm.gd`, `main.gd`: the refresh CALL's redraw-pending rule, Curse's CLEAR_BOX line into a new block).
@@ -178,7 +189,10 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## For the Test List
+
 
 
 
