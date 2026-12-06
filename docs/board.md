@@ -11,6 +11,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -30,6 +31,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -75,10 +77,13 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-06 07:53 · desk → main (design office: the Decisions line) · **P168, Jeremy (07:51): fix the import's Gauntlets Strength.** A Pool member wearing Gauntlets of Ogre Power imports with their Strength as his own (faithful: curse-changes.md, main chat 170); players shouldn't have to unequip in Pool first. Asked: import the member's own Strength; a new original-bugs entry beside C2, fixed by default; check other score-raising items. · open
 - 2026-12-06 07:36 · desk → main · **P167 (with P165):** ADD > POOL goes straight back to the menu: no Pool files in the folder ours scans, and an empty list closes silently. Check what the original shows for an empty list. · open
-- 2026-12-06 07:35 · desk → **Lead** (for Jeremy; design office after) · **P166, Jeremy asks your view: an IMPORT item on Curse's party creation screen (QoL).** The original's way stays (ADD CHARACTER TO PARTY > ADD FROM WHERE? POOL); he'd forgotten it, which is the point. Desk's note: the gain would be IMPORT finding Pool's characters where they are (Pool's own folder, known to the launcher's library: his are in `Pool of Radiance\POOLRAD\`) with no copying into Curse's save folder; it could open the same POOL list. Weigh it against P165 (save folder from CURSE.CFG) and the QoL-only rule. Please answer Jeremy with a recommendation. · answered · **Answered 2026-12-06 08:45 (the Lead): yes, in two parts, after P165/P167.** (1) **ADD > POOL finds Pool's characters where they are**: Pool's own save folder (POOL.CFG's, or the folder the launcher's library knows), no copying into Curse's folder; the original's path and prompts stay. That is most of the gain and isn't a menu change. (2) **An IMPORT FROM POOL item on Curse's party creation menu** that opens the same POOL list: a shortcut only (same list, same import rules, P168's Strength fix included), so it stays within the QoL-only rule; shown always, since it changes nothing a player gets. Order for main: P165 (save folder from the .CFG) and P167 first, then (1), then (2). Jeremy's veto open.**
 - 2026-12-06 07:33 · desk → main · **P163-P165, Jeremy starting Curse on 0.1.9 (DEBUG).** (P163) a long delay after the title screens before the start screen; show something while it loads. (P164) Curse's start screen is headed POOL OF RADIANCE. (P165, the one that blocks him) PARTY CREATION > LOAD SAVED GAME offers A-J and none loads: GOG's CURSE.CFG sets the save folder to C:\SAVE\, and his `Curse of the Azure Bonds\SAVE\` holds game A (SAVGAMA.DAT, CHRDATA1-6.SAV); ours reads the game folder's root (`_save_list.open(..., game_path)`; ADD's scans too), where there are none. Asked: use the save folder from the game's .CFG for LOAD, SAVE and ADD (POOL.CFG likewise); check in DOSBox whether the prompt lists only letters with a save. Rows in plans/jeremy-feedback.md. · open
 - 2026-12-06 07:27 · desk → main · **P161 + P162, Jeremy starting Curse on 0.1.9 (the launcher).** (P161, low priority) the start screen doesn't match the project's feel; and EXIT overlaps the footer line (screenshot); the restyle can wait, the overlap is a layout fix. (P162) double-clicking a game in the library shows nothing at once; his extra clicks then skipped Curse's title cards (he wanted to see them) and he had to restart. Wanted: immediate feedback on the double-click, and clicks made before the title screen is up don't skip it. Rows in ai-business-ideas plans/jeremy-feedback.md. · open
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
@@ -117,6 +122,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -145,21 +152,12 @@ Any push that changes game behaviour (rules, dice, fight outcomes), not just the
 push: what changed and what it may affect. Other lanes re-take their baselines (the reference check first).
 Format: `date · lane (chat) · change · may affect`
 - 2026-12-05 · main (chat 199) · **Curse's camp menu shows FIX always** (its own menu: SAVE VIEW MAGIC REST ALTER FIX EXIT; was the QoL setting's); **a Curse load whose init loads no walls draws the running script's own**; **PICTURE 255 redraws the view only after a picture or a figure** (both games); **a square's script that moves the party keeps the square's byte 0xC04F** (both games); **DAMAGE: a hit after a full row one row up** (both games: the box's pages as the original's); Curse's hits light the current member; Curse's treasure lights the coin menu's word's place after the coin list; Curse's item list lights READY after each command and Enter takes the lit word on the item menu and VIEW page · may affect: Curse runs that camp (FIX offered: F at the camp menu), frames of Curse loads in areas whose init returns early, damage pages with a 38-column line (both games), scripts that move the party then LOOK or save (0xC04F; Pool's match gate run on it), Curse key lists that press Enter on the VIEW page or item menu (it now acts)
-- 2026-12-04 · main (chat 198) · **TAKE on a pile with no items opens the coin list at once** (both games; Talonius' postcbt.pas LootTakeMenu, read only; DOSBox: Curse's temple bedroom, check 737): TAKE: MONEY ITEMS EXIT only when the pile holds both, and back to the main menu once either kind runs out. **An arrival's init done redraws the 3D view** (both games; NewEclDone's DisplayMapView): a picture left up by the old block goes (the arena bar, check 736). **Curse:** the coin list (treasure, shop, temple) is SELECT EXIT with the lit coin inverse (game.json `coin_menu`); **a PICTURE that loads drops keys typed ahead** (game.json `picture_drops_keys`; EclVM.keys_dropped) (`scripts/treasure_screen.gd`, `scripts/main.gd`, `scripts/ecl_vm.gd`; `scripts/shop_screen.gd`, `scripts/temple_screen.gd`: Combat's files, main touched them) **APPRAISE without gems** (both games): row 24 NO GEMS OR JEWELRY for the speed's pause in place of the menu, the box untouched (`scripts/shop_screen.gd`, `scripts/temple_screen.gd`: Combat's). **Pool's PARLAY moods menu from column 1** (poolrad game.json parlay_col). **Curse's camp sheet coin list** (DROP, TRADE): SELECT EXIT, the lit coin inverse, Enter takes the lit word (`scripts/character_sheet.gd`: Combat's). **The camp's box is empty after VIEW** (both games, DOSBox); **Curse's camp EXIT lights AREA** after camp (its own menu has FIX: game.json menus.camp_has_fix) (`scripts/camp_screen.gd`: Combat's). **Curse's shop menu takes Enter for its lit word**; the sheet's coin menu from column 21 (sheet_coin_col) · may affect: a bot reading the shop's text box after APPRAISE; a key list that pressed M after T on a coins-only pile (Pool's match gate run on it); Curse key lists typed ahead across a picture load
-
-
-
-
-
-
-
-
-
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
