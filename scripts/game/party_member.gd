@@ -611,8 +611,7 @@ func scribe_next() -> int:
 				var id: int = it.raw[k] & 0x7F
 				it.raw[k] = id       # unmarked (spend_scroll_spell empties the spell's last slot)
 				it.raw[53] = 0       # the scroll has been read (lab: "MAGIC USER SCROLL WITH 2 SPELLS" after)
-				if id <= spell_book.size():
-					spell_book[id - 1] = 1
+				learn_spell(id)      # Curse's spells past the engine's book into the game record's list
 				spend_scroll_spell(it, id)
 				return id
 	return 0
@@ -668,7 +667,9 @@ func scribe_refusal(table: SpellTable, it: GameItem, k: int) -> String:
 	if it.raw[k] > 0x80:
 		return "YOU ARE ALREADY SCIBING THAT SPELL"     # sic, the original's spelling
 	var lvl := table.level(id)
-	if lvl < 1 or lvl > 3 or spell_slots[1][lvl - 1] == 0:
+	# A slot at the spell's level (Curse's 4th and 5th too: Talonius' Curse camp.pas, spellSlots[class, level] > 0;
+	# read only; main chat 206, beside P174).
+	if lvl < 1 or lvl > top_level() or slots(1, lvl) == 0:
 		return "YOU CAN NOT SCRIBE THAT SPELL."
 	return ""
 
