@@ -388,6 +388,8 @@ func start(entry: int) -> State:
 	running_entry = entry
 	step_fresh = step_next
 	step_next = false
+	draw_dirty = false
+	place_hold = false
 	picture_up = false
 	row24_left = WALK_MENU_LEFT if walk_menu_next else ""
 	walk_menu_next = false
@@ -420,6 +422,13 @@ var _keep_runes := false     # resume() from a typing wait: run() leaves the run
 ## The place line CALL 0x2C90 drew: {"hide": 0x49FB then, "at": [x, y, facing]} (main's _place_line keeps it until the
 ## party is elsewhere); {} for the live cell.
 var place_drawn := {}
+## Main chat 206 (DOSBox, Curse 4.34: after the elf's pouch, 0x889C clears 0x4BFB, then PICTURE 255 and CALL 0x2E10: the
+## line stays "W 17:31", "13,1 S" only at the next turn; Talonius' Curse eclvm.pas EclCall, read only): the refresh CALL
+## redraws only with a redraw pending (a picture, a figure, the party moved or turned, the sky or colours, a DAMAGE
+## page: draw_dirty), and a script's write to 0x49FB redraws nothing. place_hold: the line drawn before such a write
+## is held in place_drawn, and a CALL with nothing pending keeps it.
+var draw_dirty := false
+var place_hold := false
 ## Chat 121 (GAME.OVR 0x403E, 0x19BA): entering an area, the original redraws the whole screen, place line and all
 ## (START.EXE 0x34AB), as soon as the init has run both a LOAD_AREA_MAP and a LOAD_AREA_DECO (flags DS:0x4433/0x4434
 ## under 0x4432), else after the init. begin_arrival() before the init; arrival_hide is 0x49FB at that redraw
@@ -734,6 +743,7 @@ func write_byte(addr: int, value: int) -> void:
 	addr &= 0xFFFF
 	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x300 and _char_set(addr - CHAR_WINDOW, value & 0xFF):
 		return
+	_note_redraw(addr, value)
 	mem[addr] = value & 0xFF
 	if not hi.is_empty():
 		hi.erase(addr)
@@ -779,6 +789,16 @@ var ifc_state := 4
 var prev_ifc := 4
 
 
+## A script's write that the refresh CALL cares about (see draw_dirty, place_hold).
+func _note_redraw(addr: int, value: int) -> void:
+	if addr == 0x49FB:
+		if state == State.RUNNING and running_entry != 4 and place_drawn.is_empty() and mem[addr] != value & 0xFF:
+			place_drawn = {"hide": mem[addr], "at": [mem[PARTY_X] & 15, mem[PARTY_Y] & 15, mem[PARTY_DIR] & 3]}
+			place_hold = true
+	elif addr in [PARTY_X, PARTY_Y, PARTY_DIR, SKY_OUTDOORS, SKY_INDOORS, BACKDROP_GROUND, BACKDROP_LINE]:
+		draw_dirty = true
+
+
 func write_var(addr: int, value: int) -> void:
 	addr &= 0xFFFF
 	value &= 0xFFFF
@@ -790,6 +810,7 @@ func write_var(addr: int, value: int) -> void:
 	if not is_cell(addr):
 		write_byte(addr, value)
 		return
+	_note_redraw(addr, value)
 	mem[addr] = value & 0xFF
 	if value >> 8:
 		hi[addr] = value >> 8
@@ -1148,6 +1169,7 @@ func _show_page(page: Array) -> void:
 		place_blank = [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3]
 		place_back_at_rest = false
 		step_fresh = false
+		draw_dirty = true
 	if page.size() > 2 and (page[2] as Array).size() == party.size():
 		for i in party.size():
 			(party[i] as PartyMember).hp = page[2][i][0]
@@ -1430,6 +1452,8 @@ func _exec(ins: Dictionary) -> void:
 			view_redrawn = true
 		if op == "COMBAT":
 			gfx_shown = true
+		if op != "COMBAT" and (op != "PICTURE" or _value(a[0]) != 255):
+			draw_dirty = true   # a fight's end redraws the screen whole (DOSBox, 4.34's pouch: no redraw after it)
 		if _box_blank:
 			_box_blank = false
 			view_blank = false
@@ -1628,8 +1652,11 @@ func _exec(ins: Dictionary) -> void:
 					# Chat 121: with the clock and the sky as drawn then (6:28's init calls this at the hour it found,
 					# then sets the hour to 0, and its on-move turns 0x49FD to day; DOSBox: the escort's PRESS page
 					# shows 20:56 under a black sky, ours 00:56 under cyan).
-					place_drawn = {"hide": read_byte(0x49FB), "at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15,
-						read_byte(PARTY_DIR) & 3], "time": GameClock.text(self), "sky": [read_byte(0x49FD), read_byte(0x49FE)]}
+					if not place_hold or draw_dirty:
+						place_drawn = {"hide": read_byte(0x49FB), "at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15,
+							read_byte(PARTY_DIR) & 3], "time": GameClock.text(self), "sky": [read_byte(0x49FD), read_byte(0x49FE)]}
+						place_hold = false
+					draw_dirty = false
 					# The redraw also wipes an approaching figure: City Hall's guard (3:8 0xB3D9)
 					# walks up, YES to "DO YOU LEAVE?" puts the party outside and calls this;
 					# ours kept drawing the guard over the street (Jeremy, 2026-11-13).
@@ -1810,6 +1837,9 @@ func _exec(ins: Dictionary) -> void:
 				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
 				_box_blank = true
 				view_blank = true
+				if place_hold:
+					place_drawn = {}    # the place line redrawn as 0x49FB now stands (main chat 206)
+					place_hold = false
 				# ... the roster drawn on the current member (DisplayParty(curChar); main chat 197, DOSBox: the travel's
 				# LOAD_CHAR walk, ECL1 0xB2EB, leaves the last member loaded, and Essembra's CLEAR_BOX lights FAELAR;
 				# check 732).
@@ -1821,6 +1851,7 @@ func _exec(ins: Dictionary) -> void:
 			# A figure walks up: sprite id, starting distance, the portrait it ends on.
 			sprite_id = _value(a[0])
 			gfx_shown = true
+			draw_dirty = true
 			figure_kept = false
 			encounter_max = _value(a[1])
 			encounter_advances = 0
@@ -2062,6 +2093,7 @@ func _exec(ins: Dictionary) -> void:
 			# when they reach the party).
 			sprite_id = _value(a[0])
 			gfx_shown = true
+			draw_dirty = true
 			sprite_picture = _value(a[2])
 			sprite_head = read_byte(PICTURE_HEAD)
 			sprite_distance = encounter_distance
