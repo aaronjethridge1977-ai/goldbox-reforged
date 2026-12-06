@@ -53,3 +53,4 @@ Kept apart from Pool's list: Curse is being built (main chat 182 on). Lines for 
 - (Fixed, main chat 201, checks 755-757: the encounter menu takes Enter as its lit word, as MENU_HORIZONTAL (the ruins'
   rakshasa); a script's DAMAGE save counts the readied items' save bonus (NESSA's Ring of Prot. +3 at the doorway's
   collapse). The rakshasa hall's fight, first screen (frames-only chk9055: the figures' places and the view): to Combat.)
+- (Fixed, main chat 203, checks 771-772: Curse's shop opens with the script's text kept in the box (Hap's general store); after a shop or temple the 3D view comes back, the script's picture gone, as after a fight (both games; Hap's temple of Sune, whose script stops with no redraw). Each seen in DOSBox.)

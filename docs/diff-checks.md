@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 203: Pool's ring save settled by trace
+## Chat 203: 762-772 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves); Pool's ring save settled by trace
 
 - **Pool's ring save (the Lead's item, Combat 115's request):** check 452's start with RHIANNON's Ring of Protection +1
   (`data/c203/rs`; `rs/otr.sh` runs the original with trace.py), seed 11111111, Up x3, K, Enter: the original's
@@ -182,6 +182,36 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   plus is not counted; (c) as (b), the ring's byte 51 set to 1 (`sb51`): **saved**. Ours (Combat's 0f2b0b0a, byte 51
   only) the same in (b) and (c). Chat 202's frame is not reproduced. No code change; known-differences' line on the
   fight's saves dropped (fixed by Combat 115), the record's line notes the original's load doesn't recount.
+
+**Hap (5.49, the coverage pass's next stretch):** the town's step event (ON_GOTO on [C04F] & 127 at 9DE1). From 714's
+end (Hap's gate 3,1 S), dice 11111111; saves equal byte for byte, frames equal (ours' mini-map apart). Values: 11 the
+temple of Sune, 10 the inn, 4 / 6 the peasants' houses (6 the general store once [4A5E] is set), 8 the barn (the
+efreet's fight), 1 the gate's way out (a step north off 3,0); 0 rolls a dark elf patrol (RANDOM 99 under 10,
+under 30 when [6DCA] is 1; none once [4A5E] is set or more than 4 patrols are beaten, [4A47]).
+- **762 (none found):** the temple of Sune (1,7) before the inn: AKABAR BEL AKASH asks to join there; NO: 'I UNDERSTAND
+  ...', then A PRIEST APPROACHES, 'WE WILL HIDE YOU HERE ...' (A624).
+- **763 (none found):** the same, YES: Akabar joins at the temple (ADD_NPC 59), then the priest.
+- **764 / 765 (none found):** the peasants' house (1,1): LEAVE (back to 2,1); TRY TO TALK FURTHER (THE CRINGING
+  PEASANTS FLEE).
+- **After the barn, made to order** (`data/c203/hapwon`: 714's end with [4A5E] = 1 and [4A01] = 5 poked, the bytes the
+  barn's win writes; the listing's [4A5E] is the save's byte 0x2BD, Pool's 1 + 2 x (cell - 0x4900)):
+  **766** the store (1,5): JUST BROWSE; **767** the inn: 'THANK YOU FOR YOUR BRAVERY ...'; **768** the peasants:
+  'THANK YOU AGAIN ...'; **769** the temple: 'PLEASE COME IN AND REST ... WE SHALL HEAL YOU', NO; **770** the gate:
+  north off 3,0, YOU ARE HEADING BACK TO THE WILDERNESS, YES, CAVES / WILDERNESS: WILDERNESS (the overland's
+  ENTER CITY / JOURNEY ON / CAMP; CAMP there). The overland party marker blinks in both (its phase in a frame is
+  timing). (CAVES: NEW_ECL 50, YOU HAVE ENTERED AN ANCIENT LAVA TUBE, then 5.50's init loads 4 salamanders and 3
+  dark elves and fights unless [4A60] = 1: a fight, to Combat with the barn's.)
+- **771: a difference (display; Hap, Curse main path), fixed:** the store, BUY SOMETHING: the original's shop menu
+  keeps the store's text in the box (frame a2); ours' shop opened with it empty. Talonius' Curse ShopMainMenu draws
+  through DisplayNoncombatInterface, which leaves the text box alone (Pool's DrawNoncombatWindows clears it).
+  `shop_screen.gd open(..., text)` with game.json shop `open_keeps_text` (Curse). BUY's list: SILVER MIRROR 12,
+  FLASK OF OIL 10 in both; EXIT, EXIT.
+- **772: a difference (display; Hap, Curse main path), fixed:** the temple, YES (HEAL VIEW POOL APPRAISE EXIT),
+  EXIT: the script stops (EXIT at A70D, no redraw call); the original shows the 3D view, ours kept the priest's
+  picture. The COMBAT op (both reconstructions) goes back to the walking screen after a shop or temple as after a
+  fight; ours' fight end dropped the picture, the shop's and temple's didn't. `main.gd _drop_event_picture` on both
+  closes (both games; Pool's scripts take the picture down right after anyway: PICTURE 255 follows every Pool shop
+  and temple COMBAT).
 
 ## Chat 202: 758-761 (Curse: Tilverton's high priest, temple service and royal guards; Hap's Akabar); Pool's ring save
 
