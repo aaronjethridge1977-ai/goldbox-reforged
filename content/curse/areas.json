@@ -1,0 +1,121 @@
+{
+	"game": "Curse of the Azure Bonds (DOS)",
+	"about": "Area names for ours' additions (the automap's title, the save/load menu), as Pool's areas.json (main chat 205, P171: Curse's automap said BUCCANEER BASE, Pool's old short table). Keyed by the area's ECL data set and script block. Names from docs/strategy/curse-xp-route.md's headings (the Cluebook's areas). 'confirmed': false until Jeremy confirms. The original shows no area names.",
+	"areas": {
+		"1:80": {
+			"name": "Overland",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"1:81": {
+			"name": "Overland",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"2:1": {
+			"name": "Tilverton",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"2:2": {
+			"name": "Thieves' Guild",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"2:3": {
+			"name": "Sewers",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"2:4": {
+			"name": "Fire Knives' Hideout",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"3:16": {
+			"name": "Yulash",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"3:17": {
+			"name": "Pit of Moander, Level 1",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"3:18": {
+			"name": "Pit of Moander, Level 2",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"3:21": {
+			"name": "Yulash Wilderness",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"4:32": {
+			"name": "Zhentil Keep",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"4:33": {
+			"name": "Shrine of Bane",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"4:34": {
+			"name": "Cave of the Beholder",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"4:35": {
+			"name": "Zhentil Keep Arena",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"4:37": {
+			"name": "Dagger Falls",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"5:49": {
+			"name": "Hap",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"5:50": {
+			"name": "Cave of the Dracolich",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"5:51": {
+			"name": "Wizard's Tower",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"5:53": {
+			"name": "Hap Wilderness",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"6:64": {
+			"name": "Burial Glen",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"6:66": {
+			"name": "Myth Drannor Ruins",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"6:67": {
+			"name": "Grand Ruined Temple",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		},
+		"6:69": {
+			"name": "Myth Drannor Wilderness",
+			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
+			"confirmed": false
+		}
+	}
+}
