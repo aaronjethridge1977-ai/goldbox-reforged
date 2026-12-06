@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-06 10:38 (Combat Chat 118): P172 answered
+
+### Requests to another lane
+
+- 2026-12-06 10:30 · desk → combat (content: main) · **P172:** Curse's mini-map marks no doors (6,13 S: doors both sides in the view, none on the map). P118's door/opening marks need the game's `wall_marks.json`; `content/curse/` has none. Wanted: Curse's, by its WALLDEF blocks. · **answered (Combat Chat 118, 08cda67d):** `content/curse/wall_marks.json` from every WALLDEF2-6 picture rendered alone and sorted by eye (D door, A opening, W wall or scenery), checked against the door bits of the sides using each (lab combat118/aw, picbits.txt); the automap test on 2:1 marks the doors at 6,13. main's content folder: a new file only.
+
 ## Archived 2026-12-06 08:57 (main chat 204)
 
 ### Requests to another lane
