@@ -5240,9 +5240,11 @@ func _draw_screen() -> void:
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
 	_overland_draw()
-	if _vm.white_from >= 0 and vertical.is_empty() and body == _message.text:
+	if _vm.white_from >= 0 and vertical.is_empty() and _message.text.begins_with(body):
 		# Chat 114 (DOSBox, 8:13's rocks): DAMAGE's hit lines are white under the script's green text. Rows as the
-		# VM laid them out (a leading blank row stripped from `lines` shifts them).
+		# VM laid them out (a leading blank row stripped from `lines` shifts them). Main chat 206 (DOSBox, Curse 4.34's
+		# teleporter: DAMAGE, then the script's one-word PRESS menu): they stay white under a script's menu (the
+		# message text then carries the menu's words after the body).
 		var all_rows := PrintWrap.lines(body.strip_edges(false, true), 38, _vm.seams_of(body))
 		var shift := all_rows.size() - lines.size()
 		var top := maxi(lines.size() - 6, 0)
