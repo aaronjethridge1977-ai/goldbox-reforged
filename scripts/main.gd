@@ -4975,6 +4975,13 @@ func _show() -> void:
 				var ids := own.wall_ids_for_map(int(e.id))
 				if ids.size() == 3:
 					_deco = ids
+			elif own != null and not own.loads_any_map():
+				# Main chat 204 (DOSBox, check 810: the Player's save in the Shrine, ECL4.33 on 4.32's map): a script that
+				# loads no map of its own draws with its own LOAD_AREA_DECO (4.33's 3, 10, 11: the altar room's wooden
+				# walls); ours took the map's owner's (4.32's stone).
+				var ids := own.wall_ids_for_map(-1)
+				if ids.size() == 3:
+					_deco = ids
 		_walls = WallSet.build_for_area(_game_path, file_no, _deco)
 		_walls_for = _map_index
 	if _walls == null or _walls.walls.is_empty():

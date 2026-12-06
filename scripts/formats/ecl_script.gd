@@ -256,6 +256,15 @@ func monster_pictures() -> Dictionary:
 
 
 ## True if some LOAD_AREA_MAP names map_id literally.
+## Whether the script loads any map (LOAD_AREA_MAP). Curse's Shrine (ECL4.33) loads none: it runs on the map 4.32
+## loaded, with its own walls (main chat 204).
+func loads_any_map() -> bool:
+	for off in instructions:
+		if instructions[off].op == "LOAD_AREA_MAP":
+			return true
+	return false
+
+
 func loads_map(map_id: int) -> bool:
 	for off in instructions:
 		var ins: Dictionary = instructions[off]
