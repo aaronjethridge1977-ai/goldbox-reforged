@@ -4525,6 +4525,10 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 	# doesn't: the area's on-rest sets them, and a path of it that writes neither keeps the last camp's (main chat 166).
 	_vm.write_byte(REST_PERIOD, 0)
 	_vm.write_byte(REST_PERCENT, 0)
+	# And the head cell: no portrait, so a PICTURE shows its PIC (v1.3 EclInit; Talonius' Curse EclInit, read only).
+	# Main chat 204, P170 (DOSBox: Curse's opening at 7,13 E, PICTURE 10 the arm with the patterns, lab data/c204/p170
+	# o4 and o5): ours kept the save's 0x6DE1 and drew a portrait's head instead.
+	_vm.write_byte(EclVM.PICTURE_HEAD, 255)
 	# GAME.OVR 0x7792, the same routine (before the loading test): 0x49E6 = 1. The wilderness
 	# bands' scripts set it to 0 while the wilderness view is up and back to 1 at their sites; the
 	# encounter menu offers ADVANCE only while it is set (chat 18, EclVM._show_encounter_menu).
