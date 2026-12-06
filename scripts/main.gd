@@ -4577,8 +4577,10 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 	# Chat 121 (GAME.OVR 0x19BA): the place line as the arrival's redraw drew it, when the init then changed 0x49FB
 	# (DOSBox: 8:13 from the band shows "6,15 N 12:50" though its init sets 0x49FB, then "W 12:50" at a turn; the
 	# pyramid and Valjevo's castle set it before their LOAD_AREA_MAP and show no square at once).
+	# Not when the init called the refresh after that redraw: it drew the line again (place_drawn; main chat 204,
+	# DOSBox: Curse's 3.21 sets 0x49FB, then CALL 0x2E10: "E 09:27" at once).
 	if _place_left.is_empty() and not _vm.on_overland and _vm.arrival_hide >= 0 and _vm.arrival_at.size() == 3 \
-			and (_vm.arrival_hide != 0) != (_vm.read_byte(NO_COORDINATES) != 0):
+			and (_vm.arrival_hide != 0) != (_vm.read_byte(NO_COORDINATES) != 0) and _vm.redraw_calls == _vm.arrival_calls:
 		var at: Array = _vm.arrival_at
 		var line := "%s %s" % ["NESW"[int(at[2])], GameClock.text(_vm)]
 		if _vm.arrival_hide == 0:

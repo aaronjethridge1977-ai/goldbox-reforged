@@ -380,6 +380,7 @@ func _arrival_load(bit: int) -> void:
 		_arrival_loads = -1
 		arrival_hide = read_byte(0x49FB)
 		arrival_at = [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3]
+		arrival_calls = redraw_calls
 
 
 ## Runs an entry point to completion or until a menu.
@@ -432,6 +433,9 @@ const BACKDROP_LINE := 0xC05F
 var backdrop_ground := 0x41
 var backdrop_line := 9
 var arrival_at := []
+## redraw_calls at that redraw: a refresh CALL after it (Curse's 3.21 init: CALL 0x2E10 after it sets 0x49FB) draws the
+## place line again as 0x49FB then stands (main chat 204, DOSBox: SEARCH AREA at Voonlar's edge shows "E 09:27").
+var arrival_calls := 0
 ## Chat 122: the highlight every horizontal menu shares (GAME.OVR's menu routine 0x2CC8C keeps it in DS:0x6B2B, one
 ## byte for the whole session, not saved). 0-based here. A menu lights it, made 0 for good when past its last word
 ## (0x2CCDE); a choice by letter leaves it on that word (0x2CF4B); ',' and '.' move it left and right, wrapping
