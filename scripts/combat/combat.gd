@@ -74,6 +74,12 @@ var party_hit_mod := 0
 var party_move_mod := 0
 var flee_dir := 0            # where the monsters run: the party's facing on the grid
 var enemy_health := 100      # the monsters' remaining HP, percent in fives
+## Curse's morale value (Talonius' Curse gdvars.pas combatMorale, read only): one for the fight, left by the last morale
+## test that got as far as setting it, and read by the step roll (_step_morale). A turned figure's test stops before
+## setting it, so its step roll reads the last figure's (Combat Chat 117, DOSBox tr117c, Yulash's troops, seed 33333333,
+## draws 791-792: DURGIN, forced to flee, rolled 28 at OVR:0C4BA and stepped (the Random(2) at 0C543 after it); ours
+## read his own 0 and he guarded).
+var combat_morale := 0
 var types: ItemTypes = null  # for re-readying weapons (missiles, the computer's choices)
 var dropped: Array[GameItem] = []   # thrown weapons left on the field (found after a win)
 var drained := {}                    # QoL (DRAIN REMINDER): a party member -> the levels this fight drained
@@ -982,6 +988,7 @@ func shoot(i: int, j: int) -> void:
 			var before := dmg
 			if not imaged:
 				dmg = SpecialAffects.weapon_damage(am, tm, weapon, types, dmg, _dice, range_of(a, t) > 1, notes)
+				_zap(i, j, dmg)
 			for n in notes:
 				message.emit(n)
 			if imaged:
@@ -998,6 +1005,21 @@ func shoot(i: int, j: int) -> void:
 		am.recalculate(types)
 	if not am.missile_ready or am.shots_left() <= 0:
 		a.attacks = 0
+
+
+## Curse's 143 (Fire Shield; Talonius' Curse effhndlr.pas EffZapAttacker, read only; Combat Chat 117): a blow on the
+## shielded figure from next to it (distance under 2) zaps the attacker for twice the blow's damage (a byte), from magic,
+## through the damage routine, before the blow's own line (condition 5, last).
+func _zap(i: int, j: int, dmg: int) -> void:
+	if not (combatants[j].who as PartyMember).has_affect(SpecialAffects.CURSE_ZAP) or combatants[i].down \
+			or range_of(combatants[i], combatants[j]) >= 2:
+		return
+	var am: PartyMember = combatants[i].who
+	message.emit("%s GETS ZAPPED" % am.name)
+	var z := (dmg << 1) & 0xFF
+	if z > 0:
+		_routine_line(i, SpecialAffects.damage_words(am.name, z, SpecialAffects.MAGIC))
+		hurt(i, z, SpecialAffects.MAGIC)
 
 
 ## Curse prints a blow its target's effects brought to 0 as a hit (content game.json "zero_hit_shown"; Combat Chat
@@ -2054,6 +2076,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			dmg = magic.damage_after(am, dmg)
 		var before := dmg
 		dmg = SpecialAffects.weapon_damage(am, tm, am.readied_weapon(types), types, dmg, _dice)
+		_zap(i, j, dmg)
 		if dmg == 0 and before > 0 and not _zero_hit_shown():
 			# Only magic (or silver) hurts it: the original reports the blow as a miss (lab: a
 			# party with THAC0 1 "ATTACKS FERRAN MARTINEZ AND MISSES" round after round).
@@ -2840,11 +2863,11 @@ func _morale_check(i: int) -> String:
 		own = 0
 	own = _morale_hooks(m, own)
 	var lost := 100 - (m.hp * 100) / m.hp_max
-	c["combat_morale"] = own       # Curse's step roll reads what the test left (_step_morale)
+	combat_morale = own       # Curse's step roll reads what the test left (_step_morale)
 	if not (own < lost or own == 0):
 		return ""
 	var side := _morale_hooks(m, enemy_health)
-	c["combat_morale"] = side
+	combat_morale = side
 	if c.team == 1 and not (side < 100 - morale_base or side == 0):
 		return ""
 	if _fastest(1 - c.team) <= _speed(m):
@@ -3044,7 +3067,7 @@ func _step_morale(i: int) -> bool:
 	if not GameData.game().get("step_morale", false) or m.morale <= 0x7F:
 		return true
 	var r := roll(1, 100, "%s steps (morale)" % m.name)
-	return c.team == 1 or enemy_health <= int(c.get("combat_morale", 0)) + r
+	return c.team == 1 or enemy_health <= combat_morale + r
 
 
 func _approach(i: int) -> String:

@@ -183,6 +183,11 @@ const CURSE_RANGER := OWN + 134         # (EffRangerDamageBonus, condition 4) a 
 										# (game.json chargen class_effects; Combat Chat 111)
 const CURSE_FIRE_BONUS := OWN + 103    # (EffFireDamageBonus, condition 4, after 29 and 6) a blow's damage + 1d6 fire
 const CURSE_BANE := OWN + 76           # (EffBaneWeapon, conditions 10 and 4) +3 to hit and damage against char type 8
+const CURSE_HOT_SHIELD := OWN + 50     # (EffFireVulnerable, conditions 12 and 20) Fire Shield's hot flames: cold +2 to save,
+										# fire not saved against doubled (combat_spells.gd element_save_bonus, _damage)
+const CURSE_COLD_SHIELD := OWN + 54    # (EffColdVulnerable, conditions 12 and 20) its cold flames: the reverse
+const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
+										# ZAPPED for twice the blow's damage, from magic (combat.gd _zap)
 										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
 
 
