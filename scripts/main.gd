@@ -5602,4 +5602,8 @@ func _area_name(e: Dictionary) -> String:
 		var a := AreaNames.lookup(int(digits), int(e.id))
 		if String(a.get("name", "")) != "":
 			return a.name
+	# The old short table is Pool's (P171, main chat 205: Curse's Tilverton was titled BUCCANEER BASE); every other game
+	# names its areas in its own areas.json.
+	if GameData.game_id() != "poolrad":
+		return "unnamed area"
 	return GeoMap.AREA_NAMES.get(e.id, "unnamed area")
