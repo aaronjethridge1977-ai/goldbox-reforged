@@ -80,6 +80,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-06 08:40 · desk → main · **P169:** a Pool-imported cleric (SOOTHY Q, Pool's game A) gets no 3rd-level spells to memorize in Curse (1st and 2nd only). Compare with the same import in DOSBox (slots and spell list). · open
 
 
 - 2026-12-06 07:53 · desk → main (design office: the Decisions line) · **P168, Jeremy (07:51): fix the import's Gauntlets Strength.** A Pool member wearing Gauntlets of Ogre Power imports with their Strength as his own (faithful: curse-changes.md, main chat 170); players shouldn't have to unequip in Pool first. Asked: import the member's own Strength; a new original-bugs entry beside C2, fixed by default; check other score-raising items. · open
