@@ -790,9 +790,10 @@ func _bolt_square(i: int, id: int, p: Vector2i, dmg: int, lvl: int) -> bool:
 	if j >= 0:
 		var t: PartyMember = c.combatants[j].who
 		var hit := dmg
-		if save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), c.combatants[i].who):
+		var sv := save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), c.combatants[i].who)
+		if sv:
 			hit /= 2
-		_damage(i, id, j, hit, lvl)
+		_damage(i, id, j, hit, lvl, sv)
 	return c.field != null and c.field.tile(p.x, p.y) > 0 and not c.field.walkable(p.x, p.y)
 
 
@@ -1379,6 +1380,19 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	# Curse's Cure Serious Wounds (game.json cure_serious_id 58; Pool's 58 is Keoghtom's Ointment) takes Cure Light
 	# Wounds' branch with its own dice.
 	var serious: bool = id == int(GameData.game().get("cure_serious_id", -1))
+	if id == int(GameData.game().get("fire_shield_id", -1)):
+		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
+		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
+		# weighing, ours none): a computer-run caster rolls d10 for the flames, over 5 hot (50, IS PROTECTED), else cold
+		# (54, no line); either way 143. A player picks HOT or COLD from a menu (not built here: hot, no draw).
+		var hot := true
+		if me.team == 1 or me.get("quick", false):
+			hot = c.roll(1, 10, "%s flame type" % m.name) > 5
+		_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, lvl)
+		if hot:
+			c.message.emit("%s IS PROTECTED" % m.name)
+		_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, lvl)
+		return
 	match (3 if serious else id):
 		42:         # Prayer: on the caster alone, its reach is prayer()'s (GAME.OVR 0x2B04A)
 			_effects(i, id, [i], dur, lvl)
@@ -1548,9 +1562,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
 				var hit := dmg
-				if save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m):
+				var sv := save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m)
+				if sv:
 					hit /= 2
-				_damage(i, id, j, hit, lvl)
+				_damage(i, id, j, hit, lvl, sv)
 		60:         # Javelin of Lightning
 			# GAME.OVR 0x29F65 (Combat Chat 39, seen in DOSBox: fixture jav_kob, 24 then 20, 20): the aim square's
 			# figure 1d6+20 (0x298D4, save 4), then the bolt's walk on from it (0x29973: reach 3, no first-bounce
@@ -1617,9 +1632,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
 				var hit := dmg
-				if save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m):
+				var sv := save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m)
+				if sv:
 					hit /= 2
-				_damage(i, id, j, hit, lvl)
+				_damage(i, id, j, hit, lvl, sv)
 		76:         # Curse's Slay Living (Talonius' Curse magic.pas SpellSlayLiving, read only; Combat Chat 92, h5's draw
 			# 547, DOSBox held at 789: the hooded medusa's failed save (d20 6) and it was gone from the arena; ours
 			# rolled the save and did nothing): the first target saves vs spells or is slain; a made save costs it
@@ -1943,7 +1959,8 @@ func _touch_roll(i: int, j: int) -> bool:
 	return d != 1 and (d == 20 or d >= need) and not free_miss
 
 
-func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
+## `saved`: the target saved (its damage already cut): Curse's Fire Shield doubles only damage not saved against.
+func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -> void:
 	var t: PartyMember = c.combatants[j].who
 	if c.combatants[j].down:
 		return
@@ -1964,6 +1981,11 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1) -> void:
 		c.roll(1, 8, "%s absorbs (dropped)" % t.name)
 		t.hp += 8
 		dmg = 0
+	# Curse's Fire Shield (condition 20, damage not saved against: fxengine.pas InflictNonWeaponDamage): hot flames
+	# double fire, cold flames double cold
+	if not saved and (((kind & SpecialAffects.FIRE) and t.has_affect(SpecialAffects.CURSE_HOT_SHIELD))
+			or ((kind & SpecialAffects.COLD) and t.has_affect(SpecialAffects.CURSE_COLD_SHIELD))):
+		dmg = (dmg << 1) & 0xFF
 	dmg = resisted(t, kind, dmg, dice)
 	dmg = SpecialAffects.efreeti_fire(t, kind, dmg, dice)
 	if (id == 15 or id == 65) and t.has_affect(0x5B):
@@ -2007,6 +2029,11 @@ static func element_save_bonus(t: PartyMember, kind: int) -> int:
 		b += 3
 	if (kind & SpecialAffects.FIRE) and t.has_affect(RING_FIRE):
 		b += 4
+	# Curse's Fire Shield (condition 12 in the save): hot flames +2 against cold, cold flames +2 against fire
+	if (kind & SpecialAffects.COLD) and t.has_affect(SpecialAffects.CURSE_HOT_SHIELD):
+		b += 2
+	if (kind & SpecialAffects.FIRE) and t.has_affect(SpecialAffects.CURSE_COLD_SHIELD):
+		b += 2
 	return b
 
 
