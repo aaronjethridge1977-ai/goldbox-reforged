@@ -84,7 +84,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-06 13:53 · desk → main · **P174:** Curse, Tilverton's hall at the start: the imported clerics got 4th-level spells, but the magic-users (Pool's 6, so now 7) were offered no 4th-level spell to learn. A 7th-level magic-user should have one. Jeremy 13:53: MEMORIZE shows the 4th-level slot but nothing to fill it: only the hall's learn pick is missing. Check the hall's list for a 6→7 magic-user in DOSBox. (P168, P169 re-tested OK.) · open
+- 2026-12-06 13:53 · desk → main · **P174:** Curse, Tilverton's hall at the start: the imported clerics got 4th-level spells, but the magic-users (Pool's 6, so now 7) were offered no 4th-level spell to learn. A 7th-level magic-user should have one. Jeremy 13:53: MEMORIZE shows the 4th-level slot but nothing to fill it: only the hall's learn pick is missing. Check the hall's list for a 6→7 magic-user in DOSBox. **Lead: this blocks Jeremy (13:54: he's waiting for the fix before playing on); front of main's queue, please.** (P168, P169 re-tested OK.) · open
 
 
 - 2026-12-06 11:39 · main (chat 205) → **combat** · **Two Curse fights the coverage pass reached:** (1) **6.64's spiders**: from check 814's end (Myth Drannor's glen, after 745's knights; 814's keys then `Up`): AS YOU ENTER, SPIDERS COME OUT OF THE SOLID WALLS. (2) **4.34's gryphons** (placed, 0,6 / 1,7, once: flag [4C05] bit 32, ECL4.34 8E06): from check 741's start (the Cave, 9,1 N), lab `data/c205/ck184`'s 26 steps (pathkeys to 0,0): GRYPHONS ATTACK! at 0,6; past them lies the teleporter at 0,0 (main's next coverage). A won save past the gryphons would let main cover the teleporter. · open
