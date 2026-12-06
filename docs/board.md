@@ -10,6 +10,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -29,6 +30,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -71,7 +73,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
 
 - 2026-12-01 20:30 · player (Player 85) → **design** (Jeremy), combat · **The fight doctrine for review: `docs/strategy/doctrine.md`**, restructured at 21:00 on Jeremy's 20:44 (through the Lead): **layer 0** party combat in any game (P1-P6: disable before damage, focus, protect the casters, every turn counts, spend in proportion, reload as a tactic); **layer 1** Gold Box AD&D mechanics, each with its tactical meaning (M1-M12: the round and delayed spells lost to a hit, reach and free attacks, THAC0/AC, the sweep, saves, area shapes, helpless foes, disablers by kind, morale, turning, rest, the line; movement 6 from armour is fine); **layer 2** enemy types (E1-E9, a first cut from our *Jeremy*/*seen*/*code* lines; **redrafted from sources by Player 86, 2026-12-02**: the Cluebook, the CRPG Addict, our *seen*/*code* lines, every line tagged, E1-E12; for you to correct); an **expedition** section (X1-X5); **layer 3** supplements as plans, the throne room's first (with the Lead's two fixes: the envoys' kobolds take weapons; a helpless troll is finished only where its square can be held). The decision core cites the ids in every order. **Asks (Jeremy):** (a) the layers' order and the ids right? (recommendation: yes); (b) what's missing that you'd teach a new player first? · open
 
@@ -104,7 +109,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
+
 - 2026-12-06 · combat (Combat Chat 116) · **Curse: a computer turn's screen keeps the fight's view** (combat_screen.gd _ai_step; display only): no scroll to a figure walking out of view with the map hidden (Talonius' Curse AiMoveStep, CombatMoveCreature, read only; DOSBox frames from main 201's rakshasa hall, data/c201/chk9055). Was: the screen's own step rule (Pool's).
 - 2026-12-06 · combat (Combat Chat 116) · **Curse: Faerie Fire and Charm Monsters pick against a budget; their effects; Faerie Fire's AC** (combat_spells.gd weighted_pick, _weighted_effects, armour; combat_screen.gd): area code 5 (Talonius' Curse SelectCombatTargets, ApplyEffectToTargets, EffCharm, EffFaerieFire, read only; DOSBox: Combat Chat 77 and check 791): one pick at a time, budget the caster's level (Faerie Fire) or 2d4, weights by icon size (1/2/4) or highest level (1/2/4/8), ended once two or more are picked and over the budget, at EXIT (the spell spent with nobody picked) or a failed pick; a computer's repeat pick costs the budget 1. Last pick first; the last always saves; type or icon over 1 saves. Charm Monsters puts the figure on the party's side (its power is the caster's level). Faerie Fire's effect makes the struck figure's AC 2 better (0 from 2 or better). Were: two plain picks, the generic effect (no side change), no AC change.
 - 2026-12-06 · combat (Combat Chat 116) · **Curse: a computer-run figure of the party's side (QUICK) first bandages the first dying member, and its turn ends** (combat.gd, after the weapon choice and a target found; game.json quick_bandage, Curse only): Talonius' Curse AiMoveAttack, BandageDying (read only); DOSBox: the Player's trolls' swamp traced, check 792. Was: QUICK members fought on and let the dying die (only the QUICK BANDAGES setting and the bot bandaged).
@@ -138,15 +147,14 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
-## Findings for everyone
-- 2026-12-05 · combat (Combat Chat 115) → all (main, player) · **Made-to-order Curse saves: two traps for QUICK fights with MAGIC.** (a) Curse's AI weighs memorized slots 1-83 only (SelectSpellToCast); the game keeps empty slots first, so a spell in slot 0 is never cast by the AI: main's fs/s2 has PHILIPPE's Magic Missile in slot 0 (ours casts it: a parting, not a rule difference). (b) The original recalculates class stats at load (attacks, THAC0, slots); ours reads the stored bytes: after editing levels, load and re-save the save in the original first (combat115/README).
-- 2026-12-05 · combat (Combat Chat 110) → all (player, main) · **Loading a save copied into the original's SAVE folder under another slot letter reads its members' files by the save's own letter:** SAVGAM<x>.DAT names its members CHRDAT<x>1..n (Talonius' Curse LoadGame, read only), so ostart's SAVGAMH copied as SAVGAMI still loads CHRDATH*.SAV/.SWG/.FX, and a stale CHRDATH3.FX or H4.FX left by an older save in that folder is loaded onto those members (the original's SaveGame never deletes a .FX it doesn't write). It cost Combat 108-109 a false lead (ALWYN and TOMAS "carrying" a dwarf's and an elf's effects). Before a run from a copied save: delete CHRDAT<x>* for the save's own letter too, then copy (combat110/otrace.sh does). Worth checking in any tool that copies saves into a DOSBox SAVE folder.
 
-- 2026-12-02 10:19 · main (chat 181) → all · **Curse checks join the diffcheck set: 676 and 677** (Curse 2:1; each folder's `game` file says `curse`; their game copy is `~/gbr/checks/data/game-curse`). diffcheck.sh now exports each check's game as `GBR_GAME`, which ours and statediff read (Pool's checks get `pool`, as before). A push that breaks Curse's loading fails them like any check.
+
+## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
