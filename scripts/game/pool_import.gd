@@ -31,8 +31,10 @@ static func _hex(v) -> int:
 
 
 ## Pool's 285-byte record `pool` as the game's record; `place` the member's place in the party at joining (0 first).
-## Empty when the game has no import or the record is short.
-static func convert_record(pool: PackedByteArray, place: int, game_path: String) -> PackedByteArray:
+## Empty when the game has no import or the record is short. `spc`: Pool's effects file beside it (<NAME>.SPC), for
+## the member's own Strength under a raised one (own_strength).
+static func convert_record(pool: PackedByteArray, place: int, game_path: String,
+		spc := PackedByteArray()) -> PackedByteArray:
 	_load()
 	if _table.is_empty() or pool.size() < int(_table.get("from_size", 285)):
 		return PackedByteArray()
@@ -58,8 +60,12 @@ static func convert_record(pool: PackedByteArray, place: int, game_path: String)
 	var from := _hex(ab.get("from", "0x10"))
 	var to := _hex(ab.get("to", "0x10"))
 	var stride := int(ab.get("stride", 2))
+	var ex: Dictionary = _table.get("exceptional", {})
+	var own := own_strength(spc)
 	for i in 6:
 		var v := pool[from + i]
+		if i == 0 and own.x > 0:
+			v = own.x
 		if have_limits:
 			var lo := rules.ds_byte(lim + race * 16 + sex) if i == 0 else rules.ds_byte(lim + race * 16 + 6 + (i - 1) * 2)
 			var hi := rules.ds_byte(lim + race * 16 + 2 + sex) if i == 0 else rules.ds_byte(lim + race * 16 + 7 + (i - 1) * 2)
@@ -68,10 +74,9 @@ static func convert_record(pool: PackedByteArray, place: int, game_path: String)
 		out[to + i * stride + 1] = v
 	# The exceptional Strength as it is (a dwarf's 100 kept: seen), and the permanent Strength raised to the race's and
 	# sex's percentile maximum where that is higher (the original's slip: docs/original-bugs.md C2).
-	var ex: Dictionary = _table.get("exceptional", {})
 	if not ex.is_empty():
 		for t in ex.get("to", []):
-			out[_hex(t)] = pool[_hex(ex.from)]
+			out[_hex(t)] = own.y if own.x > 0 else pool[_hex(ex.from)]
 	if have_limits:
 		var pct := rules.ds_byte(lim + race * 16 + 4 + sex)
 		if pct > out[to]:
@@ -85,6 +90,21 @@ static func convert_record(pool: PackedByteArray, place: int, game_path: String)
 	if _table.has("party_place"):
 		out[_hex(_table.party_place)] = place & 255
 	return out
+
+
+## The member's own Strength (STR, exceptional) under a raised one, from Pool's effects `spc`: the Strength effect in
+## force (Enlarge 0x0C or Strength 0x26, power byte's bit 7 clear) holds the score to go back to (strength.gd); (0, 0)
+## when none is in force, or with ORIGINAL'S BUGS on. The original's import takes Pool's current bytes, so a member
+## wearing Gauntlets of Ogre Power, or under Enlarge or Strength when removed, comes in with that Strength for good
+## (Curse's import keeps no items and only the racial effects; docs/original-bugs.md C13; DOSBox, Player 89's import:
+## DURGIN 18/100 over a score of 14 (0x26, power 0x72), TOMAS 18/100 over 15 (0x73)).
+static func own_strength(spc: PackedByteArray) -> Vector2i:
+	if OriginalBugs.on():
+		return Vector2i.ZERO
+	for k in range(0, spc.size() - 8, 9):
+		if spc[k] in Strength.TYPES and spc[k + 3] & 0x80 == 0:
+			return Strength.unpack(spc[k + 3])
+	return Vector2i.ZERO
 
 
 static func _copy(out: PackedByteArray, to: int, src: PackedByteArray, from: int, n: int) -> void:
@@ -112,15 +132,18 @@ static func kept_effects(spc: PackedByteArray) -> PackedByteArray:
 ## unless a <NAME>.SPC is there too.
 ## `spc` false: Hillsfar's merge (path b) reads no .SPC (LoadChar takes it only in POOL's import).
 static func member(pool_path: String, place: int, game_path: String, spc := true) -> PartyMember:
-	var rec := convert_record(GameData.read_bytes(pool_path), place, game_path)
+	var pool := GameData.read_bytes(pool_path)
+	var folder := pool_path.get_base_dir()
+	var name := ""
+	if pool.size() > 0:
+		for i in mini(pool[0], mini(15, pool.size() - 1)):
+			name += char(pool[1 + i])
+	var stem := folder.path_join(file_stem(name))
+	var spc_data := GameData.read_bytes(stem + ".SPC")
+	var rec := convert_record(pool, place, game_path, spc_data)
 	if rec.is_empty():
 		return null
 	var d := RecordMap.to_engine(rec)
-	var folder := pool_path.get_base_dir()
-	var name := ""
-	for i in mini(rec[0], 15):
-		name += char(rec[1 + i])
-	var stem := folder.path_join(file_stem(name))
 	var m := PartyMember.from_bytes(d, GameData.read_bytes(stem + "." + RecordMap.items_extension()))
 	if m == null:
 		return null
@@ -131,7 +154,7 @@ static func member(pool_path: String, place: int, game_path: String, spc := true
 	m.affects = []
 	SpecialAffects.add_records(m, GameData.read_bytes(stem + "." + RecordMap.effects_extension()))
 	if spc:
-		SpecialAffects.add_records(m, kept_effects(GameData.read_bytes(stem + ".SPC")))
+		SpecialAffects.add_records(m, kept_effects(spc_data))
 	m.raise_highest()
 	load_time(m, game_path)
 	m.refresh_load_word()     # LoadChar's RecalcStats: the load, the movement (12 with no items), THAC0 and AC

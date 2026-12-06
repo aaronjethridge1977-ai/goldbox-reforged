@@ -1255,7 +1255,7 @@ Not yet checked in DOSBox unless it says so.
   score; **a dwarf's percentile 100 is not clamped to 99** (DURGIN: 0x1C-0x1D 0x64 0x64, the sheet 18(00): the
   convert copies the exceptional Strength as it is); **both clerics lose ANIMATE DEAD** (book byte 35, spell 36: the
   convert clears it after copying the 56 bytes, Talonius' Curse saveload.pas ConvertPoolRecord, read only); the .FX
-  keeps 0x61, 0x1A, 0x2F, 0x6B only; a Gauntlets-raised Strength (Pool's current byte) imports as the score;
+  keeps 0x61, 0x1A, 0x2F, 0x6B only; a Gauntlets-raised Strength (Pool's current byte) imports as the score (docs/original-bugs.md C13: fixed by default, main chat 204);
   re-adding from CURSE (.GUY) leaves the bytes; COPYCURS copies .CHA and .SPC, not .ITM, and its default target
   C:\CURSE\SAVE isn't the GOG install's C:\SAVE. As the rebuild. Ours' importer: (1)-(5) as seen.
 - *The Hillsfar import* (MergeHillsfarRecord): with a matching .GUY or .CHA, the better abilities, XP and age, gold /
