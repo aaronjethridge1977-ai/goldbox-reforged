@@ -172,6 +172,33 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 205: 811, 812 (Curse: MEMORIZE to the 5th level); the desk's P169-P173: MODIFY, the pending list, the areas' names
+
+**Desk items (Jeremy playing Curse).** Each against DOSBox; lab `data/c205/p170`, `p169`, `p171`, `p173`.
+- **MODIFY CHARACTER (P170's look; a difference: input, Curse main path; fixed):** the original's MODIFY opened for
+  MATHEW at 25000 (no portrait, as P170 expected); ours refused every character with experience (Pool's rule). Curse's
+  (Talonius' Curse chargen.pas ModifyCharacterMenu, HpMinimum, HpMaximum, ClassConAdj, read only): experience 0, 8333,
+  12500 or 25000 and no change of class; eight rows (the name the eighth); **End / Home move, Up / Down do nothing**
+  (DOSBox: Down left STR lit, End lit INT); typing on the name row overwrites (XATHEW). Ours' frames (the page, INT 18,
+  HP 50 lit, the name row, XATHEW) equal the original's pixel for pixel; a KEEP (INT 18, CON 15, CHA 18) saved to F:
+  the six records equal but the runtime pointers (0xF2-0xF5, 0x189-0x18C); the rolled HP 0x12C 44 in both. The WIS
+  row's slot reset left after EXIT: original-bugs C14. Up / Down kept as row moves (QoL).
+- **The pending list (P169's film; display, Curse main path; fixed):** TOMAS (cleric 9, 6 6 3 2 1) picking BLESS x6,
+  FIND TRAPS x6, CAUSE BLINDNESS x3, POISON x2, FLAME STRIKE: the original lists " *BLESS (6)" ... on one page
+  (AddSpellToList), then asks MEMORIZE THESE SPELLS? YES NO. Ours listed each copy.
+- **The 4th and 5th spell levels (game state, Curse main path; fixed):** ours' CAN MEMORIZE showed 6 6 3 and offered
+  levels 1-3 only (the engine's three levels; Curse's spells 58-100 past its 56-entry book). Now levels 4-5 come from the
+  game record (slots at 0x12D, known spells at 0x79), the memory holds 84. **811** (leave camp after the picks: the
+  original drops them, MATCH) and **812** (save from the camp menu: the picks saved with the pending bit; before the
+  fix DIFFERS: ours lacked POISON x2 and FLAME STRIKE; after, MATCH); the memorize pages and the pending list equal
+  the original's frames; frames 4-5 differ only in the campfire's sparks (timing).
+- **P171 (display, Curse, ours' addition):** the automap's title came from Pool's old short table (block 1: BUCCANEER
+  BASE). Curse's own `content/curse/areas.json`; the old table only for Pool.
+- **P173 (none found):** the original Curse keeps AREA CAST VIEW ENCAMP SEARCH LOOK on row 24 while a square's text
+  types (DOSBox `p173/u00.png`, check 677's start, Tilverton's crossroads: "YOU HEAR, 'THE WOMAN IN THE GREE" typing);
+  second look, the reconstruction: EclPrint never touches row 24 (the PRESS ENTER prompt replaces it). Ours the same
+  (Pool's: chat 117).
+
 ## Chat 204: 774-789, 810 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south; 3.21 from Voonlar's and Phlan's edges); Curse's window reads the race; the arrival's place line after a refresh
 
 **Yulash (3.16), on from 773:** the step event's ON_GOTO at 9AF7 (value v jumps to its v-th address; `evmap.gd`'s grid
