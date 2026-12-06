@@ -987,7 +987,8 @@ func shoot(i: int, j: int) -> void:
 			var notes: Array = []
 			var before := dmg
 			if not imaged:
-				dmg = SpecialAffects.weapon_damage(am, tm, weapon, types, dmg, _dice, range_of(a, t) > 1, notes)
+				dmg = SpecialAffects.weapon_damage(am, tm, weapon, types, dmg, _dice, range_of(a, t) > 1, notes,
+						func(): return _save(tm, 4, 0))
 				_zap(i, j, dmg)
 			for n in notes:
 				message.emit(n)
@@ -2075,7 +2076,8 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		if magic:
 			dmg = magic.damage_after(am, dmg)
 		var before := dmg
-		dmg = SpecialAffects.weapon_damage(am, tm, am.readied_weapon(types), types, dmg, _dice)
+		dmg = SpecialAffects.weapon_damage(am, tm, am.readied_weapon(types), types, dmg, _dice, false, [],
+			func(): return _save(tm, 4, 0))
 		_zap(i, j, dmg)
 		if dmg == 0 and before > 0 and not _zero_hit_shown():
 			# Only magic (or silver) hurts it: the original reports the blow as a miss (lab: a
@@ -3854,24 +3856,28 @@ func _engulf(i: int, j: int) -> void:
 	message.emit("%s ENGULFS %s" % [(combatants[i].who as PartyMember).name, (combatants[j].who as PartyMember).name])
 	roll(2, 4, "engulfed count")     # 13's strength (FxEngine.RollDice(2, 4)), drawn
 	combatants[i]["engulfing"] = j
+	combatants[j]["engulfed_by"] = i
 	combatants[j].moves = 0
 
 
-## Is figure j held by an engulfer still in the fight?
+## Does figure j carry the engulfed effects (13, 58), placed by an engulfer still in the fight?
 func _engulfed(j: int) -> bool:
-	for c in combatants:
-		if int(c.get("engulfing", -1)) == j and not c.down:
-			return true
-	return false
+	var by := int(combatants[j].get("engulfed_by", -1))
+	return by >= 0 and not combatants[by].down
 
 
-## A computer-run turn's morale check strips its actor's holds (C8): an engulfer lets go; an engulfed figure is freed.
+## A computer-run turn's morale check strips its actor's own 13, 58 and 139 (C8). The hold (139, on the engulfer) and
+## the victim's 13 and 58 are separate effects: an engulfed figure's own QUICK turn takes off its 13 and 58 and leaves
+## the engulfer's 139, and the engulfer's strip later frees the figure that 139 names, whoever engulfed it since
+## (Talonius' Curse fxengine.pas RemoveAiEffects, cbtacts.pas AttackClawRake, read only; DOSBox, Combat Chat 118:
+## Yulash's mounds, seed 11111111, draw 3025: GARRET freed his own hold, a second mound engulfed him, the first mound's
+## turn freed him, and a third engulfed him).
 func _engulf_strip(i: int) -> void:
-	if combatants[i].has("engulfing"):
+	combatants[i]["engulfed_by"] = -1
+	var v := int(combatants[i].get("engulfing", -1))
+	if v >= 0:
+		combatants[v]["engulfed_by"] = -1
 		combatants[i].engulfing = -1
-	for c in combatants:
-		if int(c.get("engulfing", -1)) == i:
-			c.engulfing = -1
 
 
 ## A stirge's drinking (effect 0x4B, set by its hit's 0x4C; GAME.OVR 0x103CB): the effect's handler at the start of
