@@ -397,9 +397,29 @@ static func curse_magic_resistance() -> bool:
 	return bool(GameData.game().get("curse_magic_resistance", false))
 
 
+## Flame Tongue (effect 6, both games: Talonius' Pool v1.3 and Curse effhndlr.pas EffFlameTongue, read only): to hit
+## and damage + 1 against char type 10, + 2 against 9 and 12, + 3 against 4 (undead); its blow is fire (element mask 9),
+## which a target's Curse 82 resists (weapon_damage). DOSBox: Combat Chat 118, Yulash's shambling mounds, DURGIN's blow
+## at draw 2073 and the mound's save at 2074.
+const FLAME_TONGUE := 0x06
+
+
+static func flame_tongue_bonus(target: PartyMember) -> int:
+	match _raw(target, 0x9F):
+		10:
+			return 1
+		9, 12:
+			return 2
+		4:
+			return 3
+	return 0
+
+
 ## To-hit adjustment for `attacker` against `target` from either side's standing effects.
 static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 	var b := 0
+	if attacker.has_affect(FLAME_TONGUE):
+		b += flame_tongue_bonus(target)
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		b += 2      # a weapon +3 against undead (handler 0x03: also +2 damage)
 	if race_hit_by_flags():
@@ -439,8 +459,11 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 ## ("AVOIDS IT") are added to `notes`.
 static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: GameItem,
 		types: ItemTypes, dmg: int, roll: Callable = Callable(), ranged: bool = false,
-		notes: Array = []) -> int:
+		notes: Array = [], save: Callable = Callable()) -> int:
 	var wtype := weapon.type if weapon != null else -1
+	var fire := attacker.has_affect(FLAME_TONGUE)
+	if fire:
+		dmg += flame_tongue_bonus(target)     # the attacker's condition 4: after 29, before 103
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		dmg += 2
 	if attacker.has_affect(CURSE_FIRE_BONUS) and roll.is_valid() and not target.has_affect(0x14) \
@@ -503,6 +526,13 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 			dmg >>= 1
 	if target.has_affect(CURSE_HALF_DAMAGE):
 		dmg >>= 1       # Curse's 81 in the defender's condition 5 (cbtacts.pas CalcWeaponDamage, read only)
+	if fire and target.has_affect(CURSE_FIRE_COLD) and save.is_valid():
+		# Curse's 82 after 81 in condition 5 (Talonius' Curse effhndlr.pas EffFireColdResistance, read only): a fire
+		# blow (Flame Tongue) draws a save vs spells; a made save clears the damage only where the spell being cast
+		# allows a save, and between spells that is spell 0 (magic.pas clears it after each), whose byte reads 0 here:
+		# half, saved or not (DOSBox: Combat Chat 118, the shambling mounds, draw 2074).
+		save.call()
+		dmg >>= 1
 	return dmg
 
 
