@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 204: 774-789 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south; 3.21 from Voonlar's and Phlan's edges); Curse's window reads the race; the arrival's place line after a refresh
+## Chat 204: 774-789, 810 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south; 3.21 from Voonlar's and Phlan's edges); Curse's window reads the race; the arrival's place line after a refresh
 
 **Yulash (3.16), on from 773:** the step event's ON_GOTO at 9AF7 (value v jumps to its v-th address; `evmap.gd`'s grid
 in the lab README). The SNEAK IN corridor (0,6 to 2,6) leads only through the checkpoint at 3,6, and the waiting room
@@ -237,6 +237,18 @@ planned to an event.
 - **789 (none found):** Voonlar's with the same keys: the path out (its doors' moves change the draws), NO.
 - Not covered in 3.21: Voonlar's graffiti (not lined up), the fights (YOU SPOT MONSTERS, the plant bodies, the
   cultists, ATTACK on the Red Plumes / Zhentrim: Combat's when it takes 3.21).
+
+**Zhentil Keep, the Shrine (4.33):** ECL4.33 loads no map: it runs on 4.32's (GEO4 block 32; `evmap.gd` and
+`pathkeys.gd` take it as `map=`), with its own decoration (3, 10, 11). Events: 9 the scrying room (8,14-9,15 and 3,4), 6
+the hooded woman (YES leads to Dexam; frames-only chk9049 has it), 8 the altar door (the Player's save is past it), 7
+the secret door (found), 4 and 5 (Olive, Dimswart).
+- **810: a difference (display; Zhentil Keep, Curse main path), fixed:** 727's start (2,15 W, a save in the Shrine),
+  walked through the altar room to the scrying room (the gryphons' picture). On the load the original draws the wood
+  walls of 4.33's own LOAD_AREA_DECO; ours drew 4.32's stone (the map's owner) until the first step. Now a script with
+  no LOAD_AREA_MAP draws with its own walls on a load (`EclScript.loads_any_map`, main.gd's load decoration). Frames
+  22, 31, 34: the picture's animation phase (sampling, not a difference).
+- Not covered in 4.33: the secret and altar doors' other states, Olive and Dimswart's own paths (need saves before
+  them); 4.34-4.37 next.
 
 ## Chat 203: 762-773 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves; Yulash's checkpoint); Pool's ring save settled by trace
 

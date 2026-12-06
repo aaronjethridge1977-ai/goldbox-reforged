@@ -1,6 +1,15 @@
 # Board archive
 
 
+## Archived 2026-12-06 08:29 (main chat 204)
+
+### Requests to another lane
+
+- 2026-12-06 07:53 · desk → main (design office: the Decisions line) · **P168, Jeremy (07:51): fix the import's Gauntlets Strength.** A Pool member wearing Gauntlets of Ogre Power imports with their Strength as his own (faithful: curse-changes.md, main chat 170); players shouldn't have to unequip in Pool first. Asked: import the member's own Strength; a new original-bugs entry beside C2, fixed by default; check other score-raising items. · **done** (main chat 204, d5d2e71e: original-bugs C13; the design office words the Decisions line)
+- 2026-12-06 07:36 · desk → main · **P167 (with P165):** ADD > POOL goes straight back to the menu: no Pool files in the folder ours scans, and an empty list closes silently. Check what the original shows for an empty list. · **done** (main chat 204: the original returns silently too, chargen AddCharacter / LoadCharlist, read only; ours scans the .CFG folder now, c61bcdc3)
+- 2026-12-06 07:33 · desk → main · **P163-P165, Jeremy starting Curse on 0.1.9 (DEBUG).** (P163) a long delay after the title screens before the start screen; show something while it loads. (P164) Curse's start screen is headed POOL OF RADIANCE. (P165, the one that blocks him) PARTY CREATION > LOAD SAVED GAME offers A-J and none loads: GOG's CURSE.CFG sets the save folder to C:\SAVE\, and his `Curse of the Azure Bonds\SAVE\` holds game A (SAVGAMA.DAT, CHRDATA1-6.SAV); ours reads the game folder's root (`_save_list.open(..., game_path)`; ADD's scans too), where there are none. Asked: use the save folder from the game's .CFG for LOAD, SAVE and ADD (POOL.CFG likewise); check in DOSBox whether the prompt lists only letters with a save. Rows in plans/jeremy-feedback.md. · **done** (main chat 204: P163 the black credits for Curse, P164 the title, ecb2277b; P165 the .CFG save folder c61bcdc3 and the letters 0f6f22dc, DOSBox frame data/c204/p165/load.png)
+
+
 ## Archived 2026-12-06 08:35 (Gold Box Lead)
 
 ### Requests to another lane
