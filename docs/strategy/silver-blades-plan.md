@@ -97,7 +97,7 @@ Black Circle HQ (Ruins location 14), so no training yet. Saves: `p2start/p133a_g
 dragon's square, healed by FIX, the casters' spells partly spent: REST before the HQ). NESSA carries coins: movement 3
 (bank them in town).
 
-**Stretch 3, the Black Circle HQ (Player 134, *seen*; in progress).** The HQ door is **Ruins sub-area 8, (0,2) facing
+**Stretch 3, the Black Circle HQ (Player 134, *seen*; stopped at the practice room, to the Lead).** The HQ door is **Ruins sub-area 8, (0,2) facing
 S** (the Ruins script's blocked-exit table: sub-area 8's exit 255 runs NEW_ECL 34; the party appears at HQ 8,0). Inside
 (ECL1/GEO1 block 34; the Cluebook's pp.9-11 map matches the GEO events): the gate guards attack at once (the BC are
 hostile since Marcus); bands are rolled on entry (guard posts and the gate: 2-5 troopers, 1-4 veterans, 1-3 warlocks,
@@ -122,7 +122,15 @@ now GARRET, DURGIN, KELVAN in front, ALWYN, TOMAS, NESSA behind (KELVAN lost eve
 room (7,9: 5 veterans, 2 lords, 3 necromancers, a wizard, mixed in among the party at the start; **every path south
 runs through it**; lost six tries before training), the library (7-8,12-13: scrolls, no guards), the illusion (9,15),
 the guard posts (10,11), (12,10), the hatchling pool and the Inner Sanctum (13-14,14-15). Saves: `p2start/p134a_gate`,
-`p134b_post`, `p134c_commander`, `p134d_town`, `p134e_mouth`, **`p134f_trained`** (slot J, in town, rested).
+`p134b_post`, `p134c_commander`, `p134d_town`, `p134e_mouth`, `p134f_trained` (in town, rested), **`p134g_office`**
+(slot J: trained, rested, at the Well's portal square 14,14; LOOK, then the portal puts the party in the HQ office).
+**The practice room after training:** about 31 tries in all (some never reached the fight: lab script faults), every real
+fight lost or reloaded: the eleven start mixed in among the party, so Fireballs and Stinking Clouds hit friends, and the
+necromancers' Slow and Charm and the lords' blows drop a front-liner in round 1 or 2; Prayer, Bless, Protection from Evil,
+Enlarge and Minor Globe did not change that. **HASTE is not on the camp CAST list** (camp shows only spells that can be cast
+outside a fight), so it has to be cast in round 1. Open to try (the Lead's call, board 2026-12-06): Haste in round 1, then Hold
+Monsters on the lords; KELVAN and DURGIN trained first (DURGIN needs ~10,000 XP more, from road bands); or the fight
+QUICKed by the game's own AI to compare.
 
 ## In short
 

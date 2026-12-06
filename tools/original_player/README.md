@@ -1316,6 +1316,22 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 134 (2026-12-06): Silver Blades, the Black Circle HQ, first part (to the practice room)
+
+- **Silver UI (seen):** the camp CAST list shows only spells castable outside a fight (HASTE is missing: cast it in
+  round 1); a magic mouth's "LEAVE CONTINUE" has LEAVE lit (Right, Enter continues); room texts fire one square early
+  while walking on, but not after a camp stop (walk to the square before, buff, then step); a picked lock relocks after a
+  reload; the Well's portal squares ask YES/NO and the HQ office's teleporter opens the Well's building 16 (14,14).
+- **Lab tools** (`~/gbr/player_lab/p134/`, outside the repo; p133's carried on): `ctl.py` gains `rest=NAME,...` (they
+  end their turns), BANDAGE in the DONE menu, and a failed cast drops only that caster's spell; `gplan.py` (a ctl plan
+  from the live figures: clouds on the casters, holds on the fighters, MMFIRST=1 for Magic Missiles first);
+  `hqfight.sh` (reload a slot, walk, step into a room, check round 1, fight; INSIDE=1, PLAN=...); `gate.sh` /
+  `gatetry.sh` (reload to a small band); `rest.sh` (MEMORIZE the loadout and REST, reloading on an interruption; FIX=1);
+  `goto.sh` (a Ruins walk with fights); `hqpath.py` (a move string over the HQ's walls); `inv2.py` (inventory with
+  pluses, readied, weight, price); `keep.sh`; `mouth.sh`, `practice.sh` (the two rooms' loops); `reload.txt` (every reload).
+- **Stretch 3, the HQ:** see `docs/strategy/silver-blades-plan.md`, "Stretch 3, the Black Circle HQ"; ends at
+  `p2start/p134g_office` (slot J). The practice room (7,9) is stuck: the board's request to the Lead, 2026-12-06 12:02.
+
 ## Player 133 (2026-12-05): Silver Blades stretch 3, first half (Marcus, his assassins, the Ruins to the Ancient Red Dragon)
 
 - **Silver UI (seen):** after SAVE, "QUIT TO DOS YES NO" has NO lit (N, or Enter, goes back; Right+Enter quits);
