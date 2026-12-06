@@ -131,6 +131,16 @@ Enlarge and Minor Globe did not change that. **HASTE is not on the camp CAST lis
 outside a fight), so it has to be cast in round 1. Open to try (the Lead's call, board 2026-12-06): Haste in round 1, then Hold
 Monsters on the lords; KELVAN and DURGIN trained first (DURGIN needs ~10,000 XP more, from road bands); or the fight
 QUICKed by the game's own AI to compare.
+**The practice room won (Player 135, 2026-12-06, the Lead's (a), *seen*):** from `p134g_office`, camp buffs as before
+(PfE, Bless, Prayer, Enlarge on GARRET, Minor Globe; no camp Haste), then in round 1 **NESSA's HASTE on the party's
+middle member, her two Hold Monsters, and both clerics' Hold Person on the lords first, then the necromancers and the
+wizard, then the veterans** (lab `p135/pplan.py`); melee on the held. **Won on the first try both times** (the second a
+replay after an unsaved loss): nobody dead (a front-liner dying at the end, unconscious after it). The loot: Bracers AC 6
+and three AC 4, two Long Swords +2, seven Shields +1, two Plate Mail +1. **Save at once after a win in the HQ:** a camp
+FIX in the practice room drew a guard band (5 troopers, 2 veterans, a warlock, 2 necromancers: "GUARDS ATTACK!") on the
+spent party: GARRET and TOMAS dead, reloaded. **The library** (7-8,12-13): a clerical scroll and two mage scrolls, no
+guards; NESSA's spellbook already holds Dimension Door (read in memory; Lightning Bolt scribed from her own scroll).
+Saves `p2start/p135a_practice` (slot I, at 7,9 after the win), **`p135b_well`** (slot I: rested at the Well 14,14).
 
 ## In short
 
