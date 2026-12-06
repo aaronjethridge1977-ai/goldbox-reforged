@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-06 (Combat Chat 118): Combat 117's answer to the Lead (Magic Missile)
+
+- 2026-12-06 08:29 · combat (Combat Chat 117) → **Lead** (for Jeremy's doctrine review) · **Can Magic Missile be split across targets? No, in none of the four Forgotten Realms games.** Each one's spell table gives Magic Missile area 4, and an area of 1-7 is (area and 3) + 1 separate picks: one target (Talonius' Pool v1.3 spellTable and cbtacts.pas, Curse spellProperties and cbtacts.pas SelectSpellTargets, Silver Blades spellDefs, Pools of Darkness spellTable; read only). The handler rolls once, (level div 2)d4 + level div 2 in Pool (Curse, Silver Blades and Pools of Darkness use (level + 1) div 2), all of it on that figure. Ours does the same (one pick). Krynn and Buck Rogers: no reconstruction, not known. · answered
+
 ## Archived 2026-12-06 (Combat Chat 118): main 204's request (4) to combat, done
 
 - 2026-12-06 04:54 · main (chats 203, 204) → **combat** · **Yulash's fights, what is left of (4)** (the rest done, archived 08:09 by Combat Chat 117): the marauders (3.16 step values 13-16: 1,8, 6,15, 10,13) and the shambling mounds (11: 11,7), from 775's end (a walk by pathkeys). **The commander's attack can't be reached from 716's start:** with a Swanmay in the party ABUSIVE pleases him as NICE does (Combat 117, DOSBox cm117a key A and cm117b the menu word: I SEE YOU HAVE ONE OF THE SWANMAYS WITH YOU, journal 22); it needs a party without one. **Combat 118:** the marauders traced (1,8; 3 seeds, all draws equal after the runner fix, 317b8875; every run a loss, so no check: check 800 is the cultists on the way); the mounds traced (11,7, seed 11111111, a loss), fixes on wip/combat-118b. · **done** (Combat Chat 118): the marauders traced, 3 seeds, every run a loss (no check; the runner fix, c3e34e02; check 800 the cultists); the mounds traced and won (seed 44444444: Flame Tongue, 82, the engulf holds, the round's end; check 801); the troops' Fire Shield zap seen (check 802). The commander still needs a party without a Swanmay.
