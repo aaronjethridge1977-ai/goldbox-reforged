@@ -220,7 +220,8 @@ trace.py on); traces `rs/tr_sring*.txt` (the ring only in the file), `rs/tr_read
 `rs/tr_b51.txt` (`rs/sb51`: the ring's byte 51 = 1). Run ours on a Pool start with `load=G` keys (runpool202.sh; its
 ours.cfg isn't the start). Hap: `hapwon` / `hapwonG` (714's end, [4A5E] = 1 and [4A01] = 5 poked: save bytes 0x2BD,
 0x203; the G copy needs the party list's slot letters changed too, as mkchk2.py's copy_slot), work dirs `ck146`-`ck157`
-(762-772; ck150 the CAVES look, which ends in the lava tube's fight), `curse_list11.txt` (676-772).
+(762-772; ck150 the CAVES look, which ends in the lava tube's fight), `ck158` (773, Yulash's SNEAK IN), `ck159`
+(PARLAY, RUN AWAY: a fight, no check); `curse_list12.txt` (676-773; dck_curse.sh reads it).
 
 **Chat 202:** copies in `data/c202/` (`data/c201/cp202.py`, with `conv ck125`-`ck133 chk755`-`chk757 chk9055`); `/tmp/coab202`.
 **Coverage map** (`pos/`): `run.sh <check>` plays a check on `/tmp/pos202/proj` (ours with a POSLOG print at each

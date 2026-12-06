@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 203: 762-772 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves); Pool's ring save settled by trace
+## Chat 203: 762-773 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves; Yulash's checkpoint); Pool's ring save settled by trace
 
 - **Pool's ring save (the Lead's item, Combat 115's request):** check 452's start with RHIANNON's Ring of Protection +1
   (`data/c203/rs`; `rs/otr.sh` runs the original with trace.py), seed 11111111, Up x3, K, Enter: the original's
@@ -212,6 +212,15 @@ under 30 when [6DCA] is 1; none once [4A5E] is set or more than 4 patrols are be
   fight; ours' fight end dropped the picture, the shop's and temple's didn't. `main.gd _drop_event_picture` on both
   closes (both games; Pool's scripts take the picture down right after anyway: PICTURE 255 follows every Pool shop
   and temple COMBAT).
+
+**Yulash (3.16, begun):** the step event's ON_GOTO on [C04F] & 63 at 9AF7 (40 values: direction signs that ask
+ATTEMPT TO SNEAK PAST / MOVE NORMALLY, Red Plume checkpoints, patrols on RANDOM). From check 716's start (the
+overland edge), ENTER CITY, SNEAK IN (716 took ASK PERMISSION): the horseman's two pages (DAMAGE to ALWYN), the party
+put at 0,6 E.
+- **773 (none found):** Up to 1,6: YOU SEE A CHECKPOINT MANNED BY RED PLUME GUARDS TO THE EAST, ATTEMPT TO SNEAK
+  PAST; Up x2 to 3,6: A GUARD WARILY COMES OUT OF A CHECKPOINT (RUN AWAY / FIGHT / PARLAY), RUN AWAY: back to 2,6 W.
+- PARLAY there: 'YOU MUST COME WITH US TO SEE THE COMMANDER' (GO WITH GUARDS / FIGHT / RUN AWAY); RUN AWAY then
+  starts a fight (no check). GO WITH GUARDS leads to the commander, as check 716's way in.
 
 ## Chat 202: 758-761 (Curse: Tilverton's high priest, temple service and royal guards; Hap's Akabar); Pool's ring save
 
