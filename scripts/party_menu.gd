@@ -434,7 +434,11 @@ func _modify() -> void:
 	_modifier.spells = spells
 	_modifier.types = types
 	var m := _who()
-	_modifier.open(game_path, m, CharacterCreator.portrait_for(game_path, maxi(m.raw[0xBB] - 1, 0), maxi(m.raw[0xBC] - 1, 0)))
+	# P170 (main chat 204): Curse's page has no portrait (chargen "portraits": false, as creation and VIEW); MODIFY drew
+	# Pool's head and body choices from Curse's files: a head over a sliver of shoulders.
+	var pic := CharacterCreator.portrait_for(game_path, maxi(m.raw[0xBB] - 1, 0), maxi(m.raw[0xBC] - 1, 0)) \
+			if CurseCreation.portraits() else null
+	_modifier.open(game_path, m, pic)
 
 
 func _on_created(m: PartyMember) -> void:
