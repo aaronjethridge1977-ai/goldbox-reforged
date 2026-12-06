@@ -40,6 +40,13 @@ const PROMPT := 14
 const YES_NO := ["YES", "NO"]
 const LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 
+
+## LOAD WHICH GAME's letters: those with a saved game in the save folder (main chat 204, P165; DOSBox, Curse's party
+## creation with saves A-F, H, I: "A B C D E F H I"; Talonius' Curse LoadGame, read only).
+func _load_letters() -> Array:
+	var saves := GameData.save_folder(game_path)
+	return LETTERS.filter(func(l): return GameData.exists(saves.path_join("SAVGAM%s.DAT" % l)))
+
 var party: Array[PartyMember] = []
 var roster: Array[PartyMember] = []   # characters removed from the party
 var hall_mask := 0                     # 0x6DA8: the classes this hall trains (0 = no training)
@@ -314,7 +321,7 @@ func _refresh() -> void:
 					_scr.menu_line(24, LETTERS, 17, -1)
 				"load":
 					_scr.text(0, 24, "LOAD WHICH GAME:", MAGENTA)
-					_scr.menu_line(24, LETTERS, 17, -1)
+					_scr.menu_line(24, _load_letters(), 17, -1)
 	_scr.update()
 
 
@@ -771,7 +778,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if esc:
 				_show_menu()
 				return
-			for l in LETTERS:
+			for l in _load_letters():
 				if String(l).unicode_at(0) == key:
 					load_requested.emit(l)
 					return
@@ -1155,6 +1162,8 @@ func _function(item: String) -> void:
 				_sel = clampi(_sel - 1, 0, maxi(party.size() - 1, 0))
 				_show_menu()
 		"LOAD SAVED GAME":
+			if _load_letters().is_empty():
+				return     # the original's LoadGame: no saved game, back to the menu without a word
 			_mode = "load"
 			_refresh()
 		"SAVE CURRENT GAME":
