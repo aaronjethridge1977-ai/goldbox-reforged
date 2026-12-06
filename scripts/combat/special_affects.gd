@@ -182,6 +182,7 @@ const CURSE_RANGER := OWN + 134         # (EffRangerDamageBonus, condition 4) a 
 										# giant kind: ettins, bugbears, trolls, ogres); a new ranger's record holds it
 										# (game.json chargen class_effects; Combat Chat 111)
 const CURSE_FIRE_BONUS := OWN + 103    # (EffFireDamageBonus, condition 4, after 29 and 6) a blow's damage + 1d6 fire
+const CURSE_BANE := OWN + 76           # (EffBaneWeapon, conditions 10 and 4) +3 to hit and damage against char type 8
 										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
 
 
@@ -405,6 +406,8 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 			b += 1
 		if attacker.has_affect(0x12) and tf & 2:
 			b += 1
+		if attacker.has_affect(CURSE_BANE) and _raw(target, 0x9F) == 8:
+			b += 3      # Curse's 76, the bane weapon (EffBaneWeapon; with its damage, weapon_damage)
 		var kind := _raw(attacker, 0x9F)
 		if (_raw(attacker, 0x6C) & 0x7F) == 2:
 			if target.has_affect(0x2F) and (kind == 2 or kind == 10):
@@ -440,6 +443,10 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		# Curse's 103 (Talonius' Curse effhndlr.pas EffFireDamageBonus, read only; DOSBox: Combat Chat 116's cv116a,
 		# Hap's lava tube, draw 185: a salamander's blow on DURGIN, its two d6 and then this d6)
 		dmg += int(roll.call(1, 6))
+	if attacker.has_affect(CURSE_BANE) and _raw(target, 0x9F) == 8:
+		# Curse's 76 (Talonius' Curse effhndlr.pas EffBaneWeapon, read only; DOSBox: Combat Chat 117's cv117f, Hap's lava
+		# tube, seed 22222222: GARRET's blow at draws 900-901, d12 12, took the salamander 42 -> 18, ours 21)
+		dmg += 3
 	if attacker.has_affect(CURSE_RANGER) and (type_flags(target) & 8) != 0:
 		dmg += attacker.level_in(4)     # Curse's 134, last of the attacker's condition 4, before the target's 5
 	if target.has_affect(0x78) and ranged and wtype == TYPE_BOULDER and roll.is_valid() \
