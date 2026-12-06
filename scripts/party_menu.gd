@@ -1166,8 +1166,9 @@ func _function(item: String) -> void:
 				_refresh()
 		"MODIFY CHARACTER":
 			if _who() != null and game_path != "":
-				if _who().experience > 0:
+				if not CharacterModify.allowed(_who()):
 					# GAME.OVR 0x1BA25: experience (record +0xAC) above 0: "<name> can't be modified." as a row-24 note.
+					# Curse: a starting experience and no change of class (CharacterModify.allowed; main chat 205).
 					_say_24("%s CAN'T BE MODIFIED." % _who().name)
 				else:
 					_modify()
