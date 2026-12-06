@@ -172,6 +172,26 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 208: 822-825 (Curse: 5.53's search draws: the wounded man, the note, the drawings; a wall bump draws)
+
+Each against DOSBox, the original's side by `data/c208/mk.sh` (now with `DICE=<hex>`: ckorig.sh and steps.py take
+the dice from it, 11111111 by default). 5.53's on-search entry (ECL5.53 86B2) runs on every step in the cave: the
+chance 10 (5 on a square flagged >= 192), x3 searching; under it, half the draws go to the story (8A7E by the cave,
+[4A21] counting: the wounded man, then the others), half to YOU SPOT MONSTERS; above it, searching, a 50 roll for
+YOU FEEL A BREATH OF FRESH AIR. DO YOU WANT TO EXIT?
+- **822 (none found):** `city53a`, dice **22222222**: S (search on) at 7,5, a step to 6,5: YOU FIND A WOUNDED MAN
+  (picture 50, 09:37), back east: the fresh-air question, NO. MATCH; the original filmed at both (ck212 `o5`, `o9`,
+  `o10`). With 11111111 no walk of ~20 draws met a story or monsters (fresh air only).
+- **823 (none found):** `city53a`, dice 11111111: fresh air at 1,8, NO, into the dead end 0,8 W and bumps: **a bump
+  into a wall draws too, in both** (the original filmed bump by bump, ck211 `g5`-`g16`: the question after the third
+  bump, again after the next); NO each time. MATCH.
+- **824, 825 (none found):** dice 22222222, S at the entry and one step: `city53b` (the dark pit, 3,7 -> 3,6 N): YOU
+  COME UPON A NOTE ...; `city53c` (the twisting cavern, 2,3 -> 2,2 N): ... SOME CRUDE DRAWINGS SHOWING OWL BEARS ...;
+  Enter back to the walk. MATCH; the original filmed at each (ck214, ck215 `o5`, `o6`). Not yet: the altar and the
+  later stories ([4A21] 3-5), the monsters' draw (Combat's).
+- Ours' **N in walk mode** is a debug key (it moves the clock 09:47 -> 20:00 -> 08:00): keep it out of walk-mode
+  steps in checks.
+
 ## Chat 207: 818-821 (Curse: Hap's wilderness caves 5.53, its three entries and its exit); P174 seen in DOSBox
 
 Each against DOSBox (dice 11111111), the original's side by `data/c207/mk.sh`; frames by `scr.sh`.
