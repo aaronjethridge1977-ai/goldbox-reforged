@@ -4670,6 +4670,11 @@ func _arrival_event(from_step: bool) -> bool:
 		_arrival_on_move = false
 		if not shown:
 			_vm.text = before
+		# Main chat 207 (DOSBox, Curse 5.53 from 1.80's SEARCH AREA: the init puts the party at 2,8 W facing a maze door,
+		# and the on-move at once sends it through (ECL5.53 84CF: 0xC04B / 0xC04C from the table, CALL 0x2E10); the
+		# original's first walking view is the new square). Ours wrote the init's square back before the square's event.
+		_jump_next = true
+		_adopt_position_from_vm()
 	_arrival_square_event()
 	return false
 
