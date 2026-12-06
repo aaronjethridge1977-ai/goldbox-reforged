@@ -13,8 +13,9 @@ This page is the lab as it is used now. The history, chat by chat, with the deta
   Windows folders are read only, except for writing the lab archive at the end of a chat.
 - Side lane: the cloud workspace, its own lab built with `rebuild.sh` (see "The whole lab inside the cloud
   workspace").
-- **After a PC shutdown or reboot:** follow `~/gbr/lead/RESTART.md` (the Lead's restart procedure: the one command
-  that starts the Lead, then what was cut off, the lab's stale pid files, the full gate, usage and the lanes).
+- **After a PC shutdown or reboot:** follow `~/gbr/lead/RESTART.md` (the Lead's restart procedure: tmux first, then
+  the command that starts the Lead, what was cut off and its WIP branches, the labs' stale pid files (Player's too),
+  the full gate as the Lead's watcher, usage and the lanes).
 - The original runs in DOSBox Staging and our engine in Godot 4.7.2, both on virtual displays (Xvfb).
   Game files, `font.json`, `wheel.json` and `wheel_solver.py` stay in the git-ignored `.lab` folder or the lab, never in a repo.
 
