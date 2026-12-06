@@ -48,8 +48,8 @@ static func note_pick(m: PartyMember, table: SpellTable) -> void:
 	var now := _ids(m)
 	var spare := {}
 	for c in 2:
-		for l in 3:
-			spare[Vector2i(c, l + 1)] = int(m.spell_slots[c][l]) if c < m.spell_slots.size() else 0
+		for l in m.top_level():
+			spare[Vector2i(c, l + 1)] = m.slots(c, l + 1)
 	for id in now:
 		var k := Vector2i(table.spell_class(id), table.level(id))
 		spare[k] = int(spare.get(k, 0)) - 1
