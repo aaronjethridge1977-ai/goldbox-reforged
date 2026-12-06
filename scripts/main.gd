@@ -4143,6 +4143,7 @@ func _msg_log_keys(ev: InputEventKey) -> bool:
 var _duelist: PartyMember = null
 var _arena := false
 var _fled := false   # the party ran from the fight: the treasure menu's EXIT ends it with 0x6DC7 = 129
+var _mirror_lost := false   # Curse: lost with ECL 0x6DE6 set (the party stands up): EXIT ends it with 0x6DC7 = 0x80
 var _look_flag_after := -1     # a LOOK's script is running: 0x6DCA's value for when it ends
 ## Q26 (Jeremy, (a)): a NEW_ECL from the rest-interrupted script loads the block and stops; the arrival
 ## (init, on-move, event) waits for the next step or LOOK (GAME.OVR 0x3B19 returns without testing 0x442F).
@@ -4235,6 +4236,20 @@ func _on_event_fight_finished(result: int) -> void:
 			(m as PartyMember).status = PartyMember.STATUS_UNCONSCIOUS
 		elif result != 3 and (m as PartyMember).status == PartyMember.STATUS_UNCONSCIOUS and (m as PartyMember).hp > 0:
 			(m as PartyMember).status = PartyMember.STATUS_OKAY
+	# Curse (game.json mirror_stands_up; Talonius' Curse postcbt.pas DetermineCombatResults, read only; Combat Chat 117):
+	# with ECL 0x6DE6 (Curse's 0x7EE6) set, a fight not fled stands every dying member, and every unconscious one with
+	# no hit points, up OKAY at 1 HP (Pool's only keeps the party from being destroyed). Hap's lava tube sets it (5:50
+	# 0x9A07): DOSBox, check 794, ALWYN and DURGIN bandaged at 0 HP were OKAY at 1 HP in the original's save.
+	var mirror_up: bool = result != 3 and _vm.read_byte(0x6DE6) != 0 and bool(GameData.game().get("mirror_stands_up", false))
+	if mirror_up:
+		for m in _party:
+			var pm := m as PartyMember
+			if pm.status == PartyMember.STATUS_UNCONSCIOUS:
+				pm.status = PartyMember.STATUS_OKAY
+				if pm.hp <= 0:
+					pm.hp = 1
+				if pm.raw.size() > 0x10D:
+					pm.raw[0x10D] = 1
 	# The fight drew over the view: back on the walking screen the original shows the 3D view, not
 	# the encounter's picture (chat 40, DOSBox: the Slums' orcs at 13,1 W, the corridor after the
 	# treasure; the picture stays up only until the fight opens).
@@ -4279,8 +4294,17 @@ func _on_event_fight_finished(result: int) -> void:
 	# character counts as standing (0x5B0F), so the party is never destroyed: the fight ends as won
 	# (0x6DC7 = 0, no experience if nobody is up, the pile) and the script goes on (THE CITY WATCH
 	# CHARGES IN). Chat 63; ours ended the game.
-	if result == 2 and _vm.read_byte(0x6DE6) != 1:
+	# Curse: with the flag set the party is lost only when nobody is even down but alive (DetermineCombatResults'
+	# anyAlive): the members stood up above count.
+	if result == 2 and _vm.read_byte(0x6DE6) != 1 \
+			and not (mirror_up and _party.any(func(m): return (m as PartyMember).status == PartyMember.STATUS_OKAY)):
 		_party_lost()
+		return
+	if result == 2 and mirror_up:
+		# Curse's summary with the flag and nobody standing at the end (PostCombatSummary): "You have lost the fight.",
+		# no experience, the combat result 0x80; the pile follows (the second seed of check 794's fight, DOSBox cv117d).
+		_mirror_lost = true
+		_after_fight([], "YOU HAVE LOST THE FIGHT.")
 		return
 	if _arena and _duelist != null:
 		# The arena (lab 2026-11-11): no experience for the double and none of its gear;
@@ -4364,8 +4388,9 @@ func _on_treasure_closed() -> void:
 	if _treasure._who >= 0 and _treasure._who < _party.size():
 		_vm.selected = _treasure._who
 		_vm.list_lit = _vm.selected
-	_vm.end_combat(129 if _fled else 0)
+	_vm.end_combat(129 if _fled else (0x80 if _mirror_lost else 0))
 	_fled = false
+	_mirror_lost = false
 	_after_vm()
 	_show()
 
