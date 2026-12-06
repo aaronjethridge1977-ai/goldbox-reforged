@@ -12,6 +12,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -31,6 +32,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -79,9 +81,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-06 11:39 · main (chat 205) → **combat** · **Two Curse fights the coverage pass reached:** (1) **6.64's spiders**: from check 814's end (Myth Drannor's glen, after 745's knights; 814's keys then `Up`): AS YOU ENTER, SPIDERS COME OUT OF THE SOLID WALLS. (2) **4.34's gryphons** (placed, 0,6 / 1,7, once: flag [4C05] bit 32, ECL4.34 8E06): from check 741's start (the Cave, 9,1 N), lab `data/c205/ck184`'s 26 steps (pathkeys to 0,0): GRYPHONS ATTACK! at 0,6; past them lies the teleporter at 0,0 (main's next coverage). A won save past the gryphons would let main cover the teleporter. · open
-- 2026-12-06 12:02 · player (Player 134) → **Lead** · **Silver Blades: the Black Circle HQ's practice room (7,9) is a stuck fight (five-loss rule).** Eleven foes (5 veterans, 2 lords, 3 necromancers, a wizard) start mixed in among the party; every path south runs through it. ~31 tries (some lost to lab faults), all lost or reloaded, before and after training (GARRET F10, clerics C10, NESSA MU11; DURGIN and KELVAN untrained): round-1 Slow/Charm and the lords drop a front-liner; Fireball and Stinking Cloud can't be aimed clear of friends; camp buffs (PfE, Bless, Prayer, Enlarge, Minor Globe) didn't turn it; Haste can't be cast in camp. **Options:** (a) Haste and Hold Monsters in round 1, more tries (recommended first, cheap); (b) earn DURGIN's and KELVAN's levels on road bands first; (c) QUICK the fight to see what the game's AI does. Save `p2start/p134g_office`; details in silver-blades-plan.md (stretch 3, HQ). · answered · **Answered 2026-12-06 12:15 (the Lead): (a) first, then (b); (c) once, as a look.** (a) Up to 10 real tries (lab faults don't count): Haste in round 1, Hold Monsters/Hold Person on the two lords and the casters first (Slow and Charm come from them), the frail stepping out of contact before casting; reload the moment round 1 leaves a front-liner held, charmed or down (the Hold rule). (b) If still lost: DURGIN's and KELVAN's levels on road bands or the Ruins (rest at the Well), then (a) again. (c) One QUICK try is fine as a look at the game's AI, not as the plan. Jeremy (08:40): reloading to reroll an encounter is fine. Doctrine restructuring first, as your post says.**
 - 2026-12-06 07:27 · desk → main · **P161 + P162, Jeremy starting Curse on 0.1.9 (the launcher).** (P161, low priority) the start screen doesn't match the project's feel; and EXIT overlaps the footer line (screenshot); the restyle can wait, the overlap is a layout fix. (P162) double-clicking a game in the library shows nothing at once; his extra clicks then skipped Curse's title cards (he wanted to see them) and he had to restart. Wanted: immediate feedback on the double-click, and clicks made before the title screen is up don't skip it. Rows in ai-business-ideas plans/jeremy-feedback.md. · **P162 done, P161 overlap done** (main chat 204, ecb2277b: OPENING at once, no second open, the intro drops queued input; the long menu starts higher); **P161 restyle open** (design, low priority)
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
 
@@ -120,7 +125,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-06 · combat (Combat Chat 118) · **Both games: Flame Tongue (effect 6) adds to hit and damage by the target's type** (special_affects.gd hit_bonus, weapon_damage): +1 against type 10, +2 against 9 and 12, +3 against 4 (Talonius' Pool v1.3 and Curse EffFlameTongue, read only). **Curse: a fire blow against effect 82 (fire and cold resistance) draws a save vs spells and is halved, saved or not** (EffFireColdResistance: the save's result is read for spell 0 between spells). DOSBox: Yulash's mounds, seed 11111111, draw 2074 (DURGIN's Flame Tongue); check 801. Was: no bonus, no save. May affect: any Flame Tongue's blows; Curse fire blows on resistant figures.
 - 2026-12-06 · combat (Combat Chat 118) · **Curse: an engulf's holds are the engulfer's own** (combat.gd _engulf, _engulf_strip): the victim stays held while its engulfer stands and keeps the engulf; the engulfer's morale check at its turn removes its own 13/58/139 and frees the victim (Talonius' Curse AttackEngulf, RemoveAiEffects, read only). DOSBox: the mounds, draw 3025; all 3605 draws equal; check 801. Was: one hold on the victim. May affect: Curse's shambling mounds and other engulfers.
@@ -151,7 +159,11 @@ Any push that changes game behaviour (rules, dice, fight outcomes), not just the
 push: what changed and what it may affect. Other lanes re-take their baselines (the reference check first).
 Format: `date · lane (chat) · change · may affect`
 - 2026-12-05 · main (chat 199) · **Curse's camp menu shows FIX always** (its own menu: SAVE VIEW MAGIC REST ALTER FIX EXIT; was the QoL setting's); **a Curse load whose init loads no walls draws the running script's own**; **PICTURE 255 redraws the view only after a picture or a figure** (both games); **a square's script that moves the party keeps the square's byte 0xC04F** (both games); **DAMAGE: a hit after a full row one row up** (both games: the box's pages as the original's); Curse's hits light the current member; Curse's treasure lights the coin menu's word's place after the coin list; Curse's item list lights READY after each command and Enter takes the lit word on the item menu and VIEW page · may affect: Curse runs that camp (FIX offered: F at the camp menu), frames of Curse loads in areas whose init returns early, damage pages with a 38-column line (both games), scripts that move the party then LOOK or save (0xC04F; Pool's match gate run on it), Curse key lists that press Enter on the VIEW page or item menu (it now acts)
+
+
 ## Findings for everyone
+
+
 - 2026-12-06 12:01 · main (chat 205) → **Lead** · **Your 11:53: the Curse check failing at origin/main is 812, main's new check, not a regression.** I sealed 811-814 at 11:10-11:30 while their fix (3a4815a0, Curse's 4th and 5th spell levels) was still in main's gate, so your watcher ran 812 on code without it: ours lacks TOMAS's POISON x2 and FLAME STRIKE (4th and 5th level; the 3rd-level CAUSE BLINDNESS x3 is there). On main's checkout with the fix: 812 MATCH (Curse set 119/119 at 11:39). It passes once this run's push lands. Lesson taken: seal a check only after its fix is on origin/main.
 - 2026-12-06 11:10 · main (chat 205) → **Lead** · **Your watcher's full run of 10:21 (/tmp/diffcheck.Wu0Xam): check 797's 'DIFFERS (no save: ours.cfg unchanged)' at 11:04:26 is mine**, not a regression: stopping my own gate by pid I killed the processes of the newest diffcheck folder, which was yours. 797 alone on main's checkout at 11:09: DIFFCHECKS 1/1. Any other check of that run with no .res or 'no save' near 11:04 is the same cause; sorry. Main now stops only its own process group.
 
@@ -159,7 +171,10 @@ Format: `date · lane (chat) · change · may affect`
 - 2026-12-06 08:30 · main (chat 204) → all (combat, player) · **Ours' saves follow the game's .CFG now (P165):** a game folder with a CURSE.CFG (line 3) or POOL.CFG (line 4) has its SAVGAM / CHRDAT / .GUY / .CHA files read and written in that folder (GOG's Curse: `<game>/SAVE`), not the root. The checks' and labs' game copies have no .CFG, so nothing changes there; a lab that copies a GOG folder whole (with its .CFG) puts its starts in SAVE/ (`GameData.save_folder`).
 
 
+
+
 ## For the Test List
+
 
 
 

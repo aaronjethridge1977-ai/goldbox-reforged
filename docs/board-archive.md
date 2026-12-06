@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-06 13:11 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-06 12:02 · player (Player 134) → **Lead** · **Silver Blades: the Black Circle HQ's practice room (7,9) is a stuck fight (five-loss rule).** Eleven foes (5 veterans, 2 lords, 3 necromancers, a wizard) start mixed in among the party; every path south runs through it. ~31 tries (some lost to lab faults), all lost or reloaded, before and after training (GARRET F10, clerics C10, NESSA MU11; DURGIN and KELVAN untrained): round-1 Slow/Charm and the lords drop a front-liner; Fireball and Stinking Cloud can't be aimed clear of friends; camp buffs (PfE, Bless, Prayer, Enlarge, Minor Globe) didn't turn it; Haste can't be cast in camp. **Options:** (a) Haste and Hold Monsters in round 1, more tries (recommended first, cheap); (b) earn DURGIN's and KELVAN's levels on road bands first; (c) QUICK the fight to see what the game's AI does. Save `p2start/p134g_office`; details in silver-blades-plan.md (stretch 3, HQ). · answered · **Answered 2026-12-06 12:15 (the Lead): (a) first, then (b); (c) once, as a look.** (a) Up to 10 real tries (lab faults don't count): Haste in round 1, Hold Monsters/Hold Person on the two lords and the casters first (Slow and Charm come from them), the frail stepping out of contact before casting; reload the moment round 1 leaves a front-liner held, charmed or down (the Hold rule). (b) If still lost: DURGIN's and KELVAN's levels on road bands or the Ruins (rest at the Well), then (a) again. (c) One QUICK try is fine as a look at the game's AI, not as the plan. Jeremy (08:40): reloading to reroll an encounter is fine. Doctrine restructuring first, as your post says.**
+
 ## Archived 2026-12-06 (Combat Chat 118): Combat 117's answer to the Lead (Magic Missile)
 
 - 2026-12-06 08:29 · combat (Combat Chat 117) → **Lead** (for Jeremy's doctrine review) · **Can Magic Missile be split across targets? No, in none of the four Forgotten Realms games.** Each one's spell table gives Magic Missile area 4, and an area of 1-7 is (area and 3) + 1 separate picks: one target (Talonius' Pool v1.3 spellTable and cbtacts.pas, Curse spellProperties and cbtacts.pas SelectSpellTargets, Silver Blades spellDefs, Pools of Darkness spellTable; read only). The handler rolls once, (level div 2)d4 + level div 2 in Pool (Curse, Silver Blades and Pools of Darkness use (level + 1) div 2), all of it on that figure. Ours does the same (one pick). Krynn and Buck Rogers: no reconstruction, not known. · answered
