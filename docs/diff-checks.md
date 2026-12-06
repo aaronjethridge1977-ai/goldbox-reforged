@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 207: 818-820 (Curse: Hap's wilderness caves 5.53, its three entries)
+## Chat 207: 818-821 (Curse: Hap's wilderness caves 5.53, its three entries and its exit); P174 seen in DOSBox
 
 Each against DOSBox (dice 11111111), the original's side by `data/c207/mk.sh`; frames by `scr.sh`.
 - **Starts:** `city53a`, `city53b` (city5 with [4C9B] = [4C9C] = 1 / 2 at bytes 0x337 / 0x339 and the 1.81 travel
@@ -189,6 +189,15 @@ Each against DOSBox (dice 11111111), the original's side by `data/c207/mk.sh`; f
   arrival takes the square the on-move left. MATCH; 16 frames equal but the mini-map; DIFFERS on origin/main.
 - **819, 820 (the same fix):** `city53b` (the dark pit: moved to 3,7 at once) and `city53c` (the twisting cavern:
   2,3), 10 moves each. MATCH, 14 frames each equal but the mini-map; both DIFFER on origin/main.
+- **821 (none found after 818's fix):** `city53a`: the entry, E, a step through the door to 2,8 E, a step: YOU ARE
+  ABOUT TO LEAVE. DO YOU WANT TO? NO (the move refused), the step again, YES: no drow items, NEW_ECL 80, Shadowdale's
+  location menu (OVER=1). MATCH; frames equal but the overland marker's blink.
+- **P174's look (display; Curse main path):** chat 186's Tilverton start (`data/c186/tr2/s`) with LEDERA a single-class
+  magic-user 6 with 60,001 XP (`data/c207/p174/mk.py`), TRAIN: the original's list and ours equal (levels 1-3, NEXT,
+  4th level CHARM MONSTERS .. REMOVE CURSE on page 2). Found: the original draws the lit spell in inverse and knots the
+  title's rope at columns 0 and 39 (two grabs, two pages; its learn list is the MEMORIZE menu, Talonius' Curse
+  magic.pas SpellSelection, read only). party_menu.gd is Combat's: a ready edit (`p174/learn_inverse.diff`; both pages
+  then equal) on the board. The Wizard's Tower 5.51: every roof choice fights (Combat's).
 
 ## Chat 206: 815-817 (Curse: 4.34's teleporter and the elf's pouch; 4.37 Dagger Falls' magic shop and the manor)
 

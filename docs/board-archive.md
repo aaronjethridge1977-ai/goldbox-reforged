@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-06 15:50 (main chat 207)
+
+- 2026-12-06 13:53 · desk → main · **P174:** Curse, Tilverton's hall at the start: the imported clerics got 4th-level spells, but the magic-users (Pool's 6, so now 7) were offered no 4th-level spell to learn. A 7th-level magic-user should have one. Jeremy 13:53: MEMORIZE shows the 4th-level slot but nothing to fill it: only the hall's learn pick is missing. Check the hall's list for a 6→7 magic-user in DOSBox. **Lead: this blocks Jeremy (13:54: he's waiting for the fix before playing on); front of main's queue, please.** (P168, P169 re-tested OK.) · **P174 pushed** (14:31, main chat 206, f4e9fd9e; gates fast 284/284, Curse 122/122): the hall's learn list reaches levels 4-5 for magic-users, in level order, as the original's (Talonius' Curse GenerateSpellList / AddSpellToList; read only; not yet seen in DOSBox). **For Jeremy:** the learn pick comes only at the training itself, so a magic-user already trained 6 → 7 in ours keeps no 4th-level spell: load a save from before that training and train again (or scribe a 4th-level scroll: SCRIBE's own 4th/5th-level fix is main's next item). · **Seen in DOSBox** (main chat 207, 15:45): LEDERA made a magic-user 6 with 60,001 XP at Tilverton's hall: the original's list and ours equal (levels 1-3, NEXT, 4th level CHARM MONSTERS .. REMOVE CURSE); the lit spell's inverse went to Combat. · done
+
 
 ## Archived 2026-12-06 13:47 (main chat 206)
 

@@ -220,8 +220,8 @@ the 14:50 power cut: Xvfb :99 (pid 11893) and :98 (12689) started by hand (`lab.
 Starts `city53a`-`city53c` (5.53's three entries; docs/diff-checks.md "Chat 207"); `oursC.sh` (ours windowed,
 Curse, :98), `oursCH.sh` (the same headless; its work dir `/tmp/oc207` holds a `GBR_TR=1` instruction trace in
 its copy of ecl_vm.gd: engine addresses, a Curse script's 0x8000 is 0x9900); `map53.txt` (GEO5 block 53's walls and
-events, by `p205s/proj/map53.gd`). Work dirs `ck205` (the first look), `ck206`-`ck208` (818-820). `wtb`: a worktree
-at origin/main before the fix. `curse_list16.txt` (676-789, 810-820; dck_curse.sh reads it).
+events, by `p205s/proj/map53.gd`). Work dirs `ck205` (the first look), `ck206`-`ck209` (818-821). `wtb`: a worktree
+(origin/main; used before the fix and for Combat's ready edit). `p174/` (P174's look: `mk.py`, `look.sh`, `b*` the original, `w*` ours, `x*` with `learn_inverse.diff`). `curse_list16.txt` (676-789, 810-821; dck_curse.sh reads it).
 
 **Chat 206:** copies in `data/c206/` (`data/c205/cp206.py`, with chat 205's `chk811`-`chk814 p169`-`ck188` added).
 **Curse ECL addresses in a save:** the first bank is 0x4B00-0x4EFF (Talonius' Curse GbvmZone): byte 1 + 2 x (a -
