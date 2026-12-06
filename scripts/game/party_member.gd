@@ -1671,13 +1671,31 @@ func apply_class_tables(t: ClassTables, table: SpellTable) -> void:
 
 
 ## Magic-user spells this character could learn now (levels it has slots for, not known).
+## The magic-user spells the hall offers to learn: a free slot at the spell's level, not yet known. Curse's reach its
+## 4th and 5th levels (P174, main chat 206: a magic-user 6 -> 7 was offered no 4th-level spell; Talonius' Curse magic.pas
+## GenerateSpellList, type 4: spells 1-100 with slots at their class and level, not known; AddSpellToList puts each
+## before the first spell of a higher level, so Bestow Curse, 100, lists with the 4th level; read only).
 func learnable_spells(table: SpellTable) -> Array[int]:
 	var out: Array[int] = []
-	for id in range(1, mini(spell_book.size(), SpellTable.named_count()) + 1):
-		if table.spell_class(id) == SpellTable.MAGE and table.level(id) <= 3 \
-				and spell_slots[1][table.level(id) - 1] > 0 and spell_book[id - 1] == 0:
-			out.append(id)
+	for want in range(1, top_level() + 1):
+		if slots(1, want) <= 0:
+			continue
+		for id in range(1, SpellTable.named_count() + 1):
+			if table.spell_class(id) == SpellTable.MAGE and table.level(id) == want and not knows(id):
+				out.append(id)
 	return out
+
+
+## Marks a spell known: the engine's book, or for Curse's spells past it the game record's list (see knows).
+func learn_spell(id: int) -> void:
+	if id >= 1 and id <= spell_book.size():
+		spell_book[id - 1] = 1
+		return
+	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray()).duplicate()
+	var at := 0x79 + id - 1
+	if id <= 100 and at < g.size():
+		g[at] = 1
+		set_meta(GAME_RECORD_META, g)
 
 
 ## The character record with everything that changes in play written back (for saves).

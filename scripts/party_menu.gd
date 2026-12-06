@@ -842,7 +842,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_pick = words.find(word)
 				_learn_page(1 if word == "NEXT" else -1)
 			elif word == "LEARN":
-				_who().spell_book[_list[_cursor] - 1] = 1
+				_who().learn_spell(_list[_cursor])
 				_note.text = "%s LEARNS %s." % [_who().name, spells.names[_list[_cursor]].to_upper()]
 				_after_train_step()
 		"change_class":
