@@ -3269,11 +3269,13 @@ func ai_act() -> bool:
 			turn_undead(active)
 			return false
 		spell_d7 = roll(1, 7, "%s weighs a spell" % c.who.name)
-		if c.get("turned_undead", false):
-			pass
-		elif c.fleeing:
+		# A runner (morale, or turned: "IS FORCED TO FLEE") still weighs and casts its spells; only a turn without a
+		# spell sends it on its way (Talonius' Pool v1.3 and Curse combatai.pas CombatAiControl, SelectSpellToCast, read
+		# only; DOSBox, Combat Chat 118: Yulash's marauders, seed 33333333, draw 616, a turned FAELAR's spell picks; the
+		# cultists at 2,8, seed 22222222, draw 1160, a fleeing CULTIST's nine picks of its one spell).
+		if c.fleeing and not c.get("turned_undead", false):
 			message.emit("%s FLEES IN PANIC" % c.who.name)
-		elif smart and SmartQuick.order(self, active) in [SmartQuick.NOSPELL, SmartQuick.MELEE]:
+		if smart and SmartQuick.order(self, active) in [SmartQuick.NOSPELL, SmartQuick.MELEE]:
 			pass                       # B3: this one doesn't cast
 		elif smart and (SmartQuick.heal(self, active) or
 				(SmartQuick.order(self, active) != SmartQuick.HEAL and SmartQuick.cast(self, active))):
