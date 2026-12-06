@@ -481,6 +481,13 @@ Invisibility or the Dust, just before the trigger (Card p.2). Haste ages each me
   Keep). A conscious NPC keeps what he is given; take it back only if he dies (Manual p.8; Cluebook pp.14, 22, 26).
 - Elves can't be raised; for others the chance depends on Constitution (Manual p.9).
 
+
+**Spells and foes by the doctrine's ids** (Player 135, 2026-12-06, Jeremy's review through the Lead 08:28: the doctrine
+keeps only generic rules; each game's specifics live here)
+- **M6 Spells: area shapes and targets:** Pool's shapes (poolrad.md section 4, M6) until checked here. Magic Missile: one target, the whole roll on it, the level term (level + 1) div 2 (Combat 117: Talonius' Curse spell table and handler, read only; ours matches).
+- **Haste (doctrine P7's game line):** **Curse's Haste ages nobody** (Player 117: Talonius' Haste routine, and no age byte moved in six records): no limit on Haste in Curse. *code* + *seen* (Jeremy 2026-12-04 13:05)
+- **Foes by the doctrine's enemy types (E1-E12):** the set battles in section 3 name theirs; lines go here under the doctrine's ids as they're learnt.
+
 ## 5. The magic-gear map
 
 **From the books** (Gold Box Sources 1; *book*, the Cluebook's "Special items" pp.43-46 and its area notes). Where the

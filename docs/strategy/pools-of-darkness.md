@@ -413,6 +413,13 @@ ready **mirrors or silver shields** against gazes, missiles and spells against w
 **Interface** (Manual pp.5-12; Card panels 4-6) as Silver Blades': mouse and joystick, ESC takes back a combat move,
 ALT Q, ALT M, Space, CTRL S; DISPLAY shows the effects on the party; AREA isn't available everywhere.
 
+
+**Spells and foes by the doctrine's ids** (Player 135, 2026-12-06, Jeremy's review through the Lead 08:28: the doctrine
+keeps only generic rules; each game's specifics live here)
+- **M6 Spells: area shapes and targets:** Pool's shapes (poolrad.md section 4, M6) until checked here. Magic Missile: one target, the whole roll on it, the level term (level + 1) div 2 (Combat 117: Talonius' Pools of Darkness spell table and handler, read only; ours matches).
+- **Haste (doctrine P7's game line):** not yet checked whether it ages here.
+- **Foes by the doctrine's enemy types (E1-E12):** section 3 names them; lines go here under the doctrine's ids as they're learnt.
+
 ## 5. The magic-gear map
 
 **From the books** (Gold Box Sources 3; *book*: the Cluebook's "Major Magic Items: Where to Find Them", pp.11-12, and

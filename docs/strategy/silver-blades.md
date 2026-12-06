@@ -359,6 +359,13 @@ against gazes (basilisk, medusa); Haste ages each member a year (Journal p.24).
 - **Barkskin** is AC -1; **Charm Person or Mammal** turns a person or mammal in a fight.
 - **Stone to Flesh** (a magic-user spell here) undoes petrification; the temple also cures it (Manual p.4).
 
+
+**Spells and foes by the doctrine's ids** (Player 135, 2026-12-06, Jeremy's review through the Lead 08:28: the doctrine
+keeps only generic rules; each game's specifics live here)
+- **M6 Spells: area shapes and targets:** Pool's shapes (poolrad.md section 4, M6) until checked here. Magic Missile: one target, the whole roll on it, the level term (level + 1) div 2 (Combat 117: Talonius' Silver Blades spell table and handler, read only; ours matches).
+- **Haste (doctrine P7's game line):** not yet checked whether it ages here (Curse's doesn't, Pool's does); Haste can't be cast in camp here (Player 134, the practice room request, board 2026-12-06 12:02). *seen*
+- **Foes by the doctrine's enemy types (E1-E12):** section 3 and `silver-blades-plan.md` name each stretch's; lines go here under the doctrine's ids as they're learnt.
+
 ## 5. The magic-gear map
 
 **From the books** (Gold Box Sources 2; *book*: the Cluebook's "Major Magic Items: Where to Find Them", pp.59-60, and

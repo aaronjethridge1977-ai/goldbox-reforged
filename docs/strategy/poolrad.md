@@ -630,6 +630,68 @@ The other hard fights are still in "Not yet folded in" below, to be reviewed wit
 - (4:2) The wight with 10 skeletons and 8 zombies: an easy win but slow; one TURN routs most skeletons and zombies and the rest is a mop-up once the wight is down (every blow on it after the TURN). Jeremy skipped it as not worth the time on a run to the end. *Jeremy* (2026-11-26 10:13)
 - Scorpions: disable before contact with Stinking Cloud. A large scorpion's 1-HP sting killed CHOP outright twice (IS POISONED, IS KILLED, from 45 HP); two Stinking Clouds won it for 2 HP. A Sleep also put one down in ours; whether Sleep works on scorpions in the original is being checked (Jeremy 2026-11-26 13:57): until then, don't count on it. *Jeremy* (his play 2026-11-26)
 
+
+**Set-battle plans (moved from the doctrine's layer 3, Player 135, 2026-12-06, on Jeremy's review through the Lead)**:
+each written as a **plan, not a key script** (the goal of each round or wave, and what to do if it fails); the doctrine
+keeps a pointer to each.
+
+**The kobold throne room** (8:13 4,3, event 9; three fights back to back, no camp; *Jeremy* 2026-12-01 18:40-20:11,
+*seen* p84, p85c1):
+- Door: rest outside (8:27 6,16), memorize Sleep/Stinking Cloud/Fireball/Haste; Haste from camp at the door; save.
+- Horde (4 trolls, ~35 kobolds, 11 leaders). Goal round 1: every troll touching us clouded (two clouds), Prayer up,
+  fighters on the trolls. Round 2-3: the trolls fall; a caster onto each fallen troll's square at once; the Fireball on
+  the biggest kobold-and-troll bunch clear of us. If a cloud misses: gang the fighters on that troll, the second caster
+  clouds it next. Won when all four trolls are down together (p85c1: round 6, nobody down).
+- Between waves: cure the members below half, and DURGIN-type front members to near full: the volley comes first.
+- Ballista wave (a volley 2-21 each, then boars and kobolds): Fireball the boars (with kobolds behind them), weapons on
+  the rest; Sleep the boars if a Fireball is gone; cure whoever the volley left under a third at once.
+- Envoys: Hold Person on the power hitters; weapons on the kobolds (E1, not Sleep).
+
+**The finale: the 12 guards and Tyranthraxus** (5:7: the guards at 3,8, then Tyranthraxus with no camp between;
+written by Player 88, 2026-12-02, before the first try, from poolrad.md "The finale (5:7)", its Inbox, Jeremy's win
+(*Jeremy* 2026-11-28) and Players 43-50 (*seen*); party A: DURGIN F6/T6, GARRET F7, FAELAR F6/MU6 the fighters;
+ALWYN, TOMAS C6; NESSA MU6. No Genheeris (the Lead, 2026-12-02 07:58)):
+- **Door (5:7 3,6):** rested; clerics 5 Cure Light Wounds, 5 Hold Person, 2 Prayer each; NESSA 4 Charm Person,
+  2 Stinking Cloud, Haste, Hold Person; FAELAR 3 Magic Missile and a Shield, 2 Stinking Cloud, 2 Hold Person (no
+  Sleep: 8th-level guards). Movement 6+ by the fight's rule (ledger.fight_movement; Jeremy: 6 from armour is
+  fine). Party order fighters first and the frail out of his breath: DURGIN, GARRET (the sturdiest 2nd: his breath
+  takes slot 2 in about half his first rounds), FAELAR, NESSA, TOMAS, ALWYN (slots 4-5 never caught, 6 a third of
+  the time: the 41-HP cleric there, not NESSA's 29). Save at the door.
+- **Guards (12 fighters 8, 87 HP; they start in contact, a 2-cell doorway behind our back row):** goal
+  rounds 1-2: every guard touching us held or clouded (M7, M8): both clerics' Hold Person on the guards touching a
+  member (3 a cast, about 60% fail), the magic-users' clouds on guards touching ours with no member in the cloud and
+  no overlap, NESSA's Charm Person on a free guard beside the line; FAELAR's Wand of Paralyzation on a free guard;
+  then **a blow from every fighter on a held or clouded guard beside him** (a held foe dies to one blow). Rounds 3+:
+  Hold Person on the next free guards, blows on the held. If a hold fails: the next caster takes the same guard; if a
+  caster is touched: Hold Person on whoever touches him before anything else (a hit loses the cast, M1). Healing
+  potions and cures to a fighter under half at once.
+- **The guards' last rounds (two or three guards left, all held or clouded):** Haste (NESSA, on the party: about 9
+  rounds), Prayer (both clerics), the Potion of Giant Strength on GARRET, the Potion of Speed on DURGIN if Haste
+  failed; then end the fight: idle rounds run the Haste down. Take the pile's **12 Rings of Protection +3** (weight 0).
+- **Tyranthraxus (80 HP, AC 0 (-4 in Player 49's notes), THAC0 5, three attacks, lightning breath, fear; resists every spell in
+  the original: only blows count):** the vote: everyone ATTACK. Round 1: every member READYs a ring (keeps the turn:
+  +3 to saves against breath and fear; AC 3 better for those without magic body armour) and the fighters close.
+  Then **DURGIN, GARRET and FAELAR strike every round**; ALWYN and TOMAS cure the fighters (a fighter under 20 first)
+  and stay off his lines (no caster in his reach; his breath killed members at him and two squares off); NESSA
+  keeps away (spells are wasted on him). If a fighter falls: the clerics bandage or cure him only when it puts him
+  back in reach of a blow; otherwise blows go on. **Reload fast on a clearly lost try** (two fighters down with him
+  above half).
+- Spend everything here (the Lead, 07:59): Extra Healing and Healing potions, Speed, Giant Strength, the scrolls'
+  Prayer and Hold Person (ALWYN), FAELAR's Stinking Cloud scroll and Lightning Bolt wand on the guards. The Manual
+  of Bodily Health stays unread.
+- *Tried* (Player 88, p88j1 a loss, p88k1 won): the guards fell with nobody dead both times. **Correction to the order
+  above:** with six members his lines from 27,13 run N through slots 1 and 6, NW through 2 and 5, NE through 3; only
+  slot 4 (26,11) is off them all (one run, p88j1 f02_r01: the NW breath, GARRET 49 -> 9, TOMAS in slot 5 dead; second
+  look wanted). p88k1 put GARRET and ALWYN (the two who outlive a saved 40) on the NW line and had no opening breath;
+  his blows killed FAELAR (18 HP, slot 3) and DURGIN (39) in two rounds while the fighters and clerics took him 80 ->
+  0 in three: cure the front fighters to full before ending the guards' fight (keep the last guards held, not killed).
+- *Tried* (Player 89, five tries for a deathless win, none): FAELAR (AC 3) died in slot 3 in the guards' round 1
+  (p89b1): the order DURGIN, GARRET, TOMAS, NESSA, ALWYN, FAELAR from then; touched clerics lose CAST for the round,
+  so round 1's two clouds from the back row and the Wand of Paralyzation carry the guards (p89d1, p89e1: nobody down);
+  hold, don't charm (charmed guards stood as allies and the tool ended the cure rounds, p89d1); with the party cured
+  and hasted, his opening breath still took the N line (slots 1 and 6: DURGIN 31 dead, FAELAR dying, p89e1) or the NW
+  one at half HP (p89d1): the opening breath, not our play, decides a deathless finale.
+
 ## 4. Pool-only rules
 
 (Jeremy, 2026-11-20: a starting point.)
@@ -760,6 +822,71 @@ The other hard fights are still in "Not yet folded in" below, to be reviewed wit
 - *code* + *seen* (main chat 148, GAME.OVR 0x12DE7 -> 0x2BEF4; DOSBox lab check 578): a member who falls in a fight (knocked out or killed) while training under the Manual of Bodily Health gets the +1 CON at once and the 30 days of training end; ours gives the same once Combat lands the ready edit (until then ours drops the training without the point).
 - *code* + *seen* (main chat 149, GAME.OVR 0x252C3; DOSBox checks 579, 581): after a won fight a dead or unconscious member still takes an even part at SHARE and can TAKE items from the pile (both games); a monster that ran off the field takes its money and items with it (0x557E; check 580).
 - *seen* + *code* (main chat 152, DOSBox: Player 56's 4:2 ghoul save, ARN stepping away by hand; GAME.OVR 0x13ECE and the slay-helpless blow): **don't step a non-elf away from two or more ghouls**: each step gives every adjacent ghoul a free swing, and once one paralyses him the next ghoul's swing slays the held member outright (ARN at 250 HP went to 0, dying), whatever his hit points; fight from where he stands or let an elf move.
+
+
+**Rules moved from the doctrine** (Player 135, 2026-12-06, Jeremy's review through the Lead 08:28: the doctrine keeps
+only generic rules; ids kept, the decision core cites them)
+- **P7 Haste ages (Pool):** every Haste cast ages each target a year ("<NAME> AGES"; the matrix, Combat 44; Card p.2), and the
+  party carries on through the series. Haste only for a boss or a fight already lost without it (the route's named
+  fights), never on bands or patrols, and on the fewest members that need it; the Potion of Speed counts the same.
+  Each run's end lists every Haste cast and each member's age against the next age category. *Jeremy* (Decisions 2026-12-03 13:05)
+  If ageing ever threatens a member, Jeremy allows editing the age back in the save (as the CON restore): ask the Lead first. *Jeremy* (2026-12-03 13:10)
+  Curse's Haste ages nobody (curse.md section 4); the rule holds in any game where Haste ages.
+- **M6 Spells: area shapes (Pool):** Sleep: the 3x3 around the aim, 4d4 hit dice (1 HD costs 1 ... 4 HD costs 6; nothing over 4 HD
+  but a level-5 monster), the caster too if inside: aim 2+ squares off. Stinking Cloud: 2x2 (the aim, right, below,
+  below-right), range 3. Fireball: every square with dx²+dy² <= 10 from the aim (radius 3), caster level d6. Lightning
+  Bolt: a line (bounces off walls). *code* + *seen* (spell lab, Combat Chat 33-34; p41g1) -> no ally inside, ever.
+  Magic Missile: one target, the whole roll on it ((level div 2)d4 + level div 2). *code* (Combat 117; Talonius' Pool
+  v1.3 spell table, read only)
+- **E9 Waves (Pool: the kobold throne room, the nomads, Podol Plaza's crowd).**
+  - CONTINUE a round to cure before the next wave, everyone toward three quarters when a wave is known to come (the
+    book's "Continue Combat to heal"). *book* + *seen* (p85e1: the third wave began at 106 HP after cures below half)
+  - Keep the next wave's spells: a wave won with every spell spent is a loss deferred (P5). *Jeremy*
+- **X5 Consumables per trip (party A in Pool):** the Lead's budget a stretch (this one: Potions of Healing ALWYN 3, TOMAS 3, GARRET 1;
+  FAELAR's 2 and NESSA's 1 Cure Light Wounds scroll lines); Extra Healing, Speed, Giant Strength, Restoration and
+  Prayer scrolls kept for the endgame. *Jeremy* (Gold Box Guide 13) + the Lead (2026-12-01 20:01)
+
+**Pool's foes by the doctrine's enemy types** (layer 2's Pool lines, moved from the doctrine, Player 135, 2026-12-06;
+redrafted from sources by Player 86, 2026-12-02: *book* is SSI's Cluebook and the Adventurer's Journal as summarised in
+ai-business-ideas `research/pool-of-radiance-strategy.md` section 7; *players* the veteran write-ups listed there)
+- **E1 Weak masses** (kobolds, goblins, orcs, hobgoblins and their leaders): the leaders (two attacks) are the mass's
+  danger: Sleep or Hold Person on them, not on the rank and file. *Jeremy* (his play 2026-11-22: the 44 orcs) + *book*
+  The hobgoblin leaders carry bows: go to them rather than wait. *book* + *players* (the CRPG Addict) Kobolds pick up
+  weapons (the envoys' wave): don't leave weapons lying where they stand. *seen* (the Lead, p85)
+- **E2 Regenerators** (trolls).
+  - The book's way (the Slums): the two best-AC fighters hold the trolls' companions (ogres) at the front; everyone
+    else, a square back, puts missiles and spells on the trolls; bring the trolls down at about the same time. *book*
+  - A troll downed by weapons rises at full HP 3d6 rounds later unless a figure stands on its square (either square
+    of its corner holds it); it then tries again every round. **A troll downed by fire or acid stays down** (Fireball,
+    burning oil). *code* (rebuild EffTrollBurn / EffTrollReturn: to confirm in the original) + *book* + *seen*
+    (Chat 51; p40t1; p84l1)
+- **E3 Drainers and paralysers** (wights, wraiths, spectres, vampires; ghouls, ghasts).
+  - The mummies: TURN, two Fireballs, 0 HP. *Jeremy* Sleep and Hold Person: UNAFFECTED on the wight and both ghouls
+    at 4:2. *seen*
+  - Only silver or magic weapons hurt wights and their betters. *code* + *book*
+  - Ghouls paralyse on a hit (elves are immune): a step past one draws its free blow (lab check 544). *book* + *seen* + *code*
+  - The graveyard's spectres raise their kind again: kill every one of a kind and its spectre. *book*
+- **E4 Enemy casters:** driders and the envoys among them; Bane's Mace (2026-11-27): the caster with Hold Person
+  first. *Jeremy*
+- **E5 Big single brutes** (ogres, giants, boars, ettins, wyverns).
+  - Sleep where their level allows (ogres are 4+1, sometimes). *code* (M6) + *seen* (Combat Chat 34)
+  - Fireball a pack of them (the ballista wave's boars). *Jeremy* (2026-12-01 20:11)
+  - **A boar fighting on** (downed at 0 HP, back up at 1-6 HP for 1d4+1 rounds, effect 95) is killed before its timer
+    ends: everyone in reach strikes it, a fighter with only weak foes beside him walks to it, a magic-user's Magic
+    Missile if none reaches; when the timer ends with it standing, Pool's original frees the effect twice and stops with
+    "Runtime error 204" (original-bugs.md #23). *code* (GAME.OVR 0x2AEEA+0x135, FxEngine's RemoveEffect; Player 86) +
+    *seen* (p85c1, p85d1, p85e1)
+- **E7 Poisoners and petrifiers** (scorpions, giant spiders, snakes; basilisk, medusa): Stinking Cloud in round 1: the
+  basilisk at 2:15 died helpless. *seen* Slow Poison or Neutralize in hand before the scorpions (Sokal Keep). *book*
+- **E8 Ranged and siege** (the ballista, kobold and hobgoblin bowmen): Sokal Keep's archers run out of arrows after
+  about four rounds. *book* The ballista's volley (2-21 each) before contact: cure the party up before it and spread
+  out. *seen* (p84i1, p85c1)
+- **E10 Special movers:** phase spiders are hit only as they move: GUARD (or DELAY) and strike as they come. *book*
+- **E11 Thri-kreen** (western wilderness): the worst random band there (paralysing bites, they dodge missiles): avoid
+  (X4) or fight them disabled (Sleep is out at their level: Stinking Cloud, Hold Person doesn't take). *book* + *code*
+  (rebuild EffKreenDodge: 60% against missiles)
+- **E12 Talk first:** Sokal's skeletons, Valjevo's patrols and the lizard men have words or answers that avoid the
+  fight. *book*
 
 ## 5. The magic-gear map
 
