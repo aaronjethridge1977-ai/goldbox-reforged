@@ -172,6 +172,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 203: Pool's ring save settled by trace
+
+- **Pool's ring save (the Lead's item, Combat 115's request):** check 452's start with RHIANNON's Ring of Protection +1
+  (`data/c203/rs`; `rs/otr.sh` runs the original with trace.py), seed 11111111, Up x3, K, Enter: the original's
+  draws are the same in every run (d61 x2, d6 1 and 4, then the saves' d20s 5 20 12 10 9 11); RHIANNON needs 13 (kind 1).
+  (a) the ring only added to her file (`sring`): AC 0, as without it (the original's load doesn't recount the
+  record), hit; (b) the ring un-readied and readied in DOSBox first (AC -1: the recount ran): **hit on 12**, so the
+  plus is not counted; (c) as (b), the ring's byte 51 set to 1 (`sb51`): **saved**. Ours (Combat's 0f2b0b0a, byte 51
+  only) the same in (b) and (c). Chat 202's frame is not reproduced. No code change; known-differences' line on the
+  fight's saves dropped (fixed by Combat 115), the record's line notes the original's load doesn't recount.
+
 ## Chat 202: 758-761 (Curse: Tilverton's high priest, temple service and royal guards; Hap's Akabar); Pool's ring save
 
 **The route's event squares against the checks** (the Lead's (a), 2026-12-05 15:04): every Curse check's walk traced in
@@ -200,6 +211,8 @@ byte for byte, frames equal (ours' mini-map apart).
   (`rs/sring/osheet.png`), THRENDER, BROTHER SEAN, DARKSTAR and PHINEAS hit both times: the ring's plus counts in
   Pool's script saves (ecl.json's Pool rule, the best ring's larger of plus and byte 51). Ours the same. (The knight's
   tomb RING, ITEM4 29:5 type 69, has armour byte 0: not a protection ring.)
+  **Corrected by chat 203: not reproduced.** Traced, the original hits her with the ring readied and recounted; only
+  byte 51 counts (Chat 203 below).
 
 ## Chat 201: 755-756 (Curse: the temple's preserving room and biers); the ruins' rakshasa hall (frames only); the Conveniences
 

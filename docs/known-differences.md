@@ -11,10 +11,9 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 - The move lock (ECL 0x6DC9, 255 = the step is refused): the original clears it as it refuses the step and at every walking menu, ours before the next step, so a save made after a refused step holds 255 in ours, 0 in the original. No script reads it; play is the same. Any 3D area. Game state (the saved image only), main path. Main chat 166, docs/diff-checks.md "Chat 166" (the bank sweep).
 - The record's derived bytes: the original stores the attack level (+0x6B), thief skills (+0x77-0x7E), the fight's order number (+0xBF), the item count (+0xC7), hands readied (+0x100), the save bonus (+0x101) and attacks this round (+0x113) as it works a character out; ours works them out when used and leaves the bytes as loaded. An item's name text (item bytes 0-40) is a cached string in the original (a trailing space, an old count), blank or built from the name words in ours. Play is the same. Game state (the saved image only), main path. Main chat 167, docs/diff-checks.md "Chat 167" (the record sweep).
 - The approach distance and the training hall's class mask (ECL 0x6DC1, 0x6DA8): ours zeroes them after an encounter or a training where the original keeps the last value; both are set again before each use. Game state (the saved image only), main path. Main chat 166, the bank sweep.
-
-- Saving throws in a fight leave out the readied items' save bonus (a Ring or Cloak of Protection: RollSavingThrow's
-  saveBonus; both games; main chat 201): the scripts' DAMAGE saves count it since main chat 201 (check 757); the fight's
-  saves are Combat's (board request, main chat 201). Pool's rule by the code only (no DOSBox look yet; the Pool checks, 495 of them with ~40 parties wearing a ring, still equal).
+  The original's load doesn't recount either: a save whose readied items were changed outside the game keeps the
+  stored AC and save bonus until the next recount (a READY, for one); ours recounts on load. Only edited saves show it
+  (main chat 203, DOSBox: a ring added to RHIANNON's file left her AC 0 until READY made it -1).
 ## Input
 
 None known.

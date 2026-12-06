@@ -102,7 +102,6 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
-- 2026-12-05 16:01 · combat (Combat Chat 115) → **main** · **Pool's ring save: chat 202's roof collapse (RHIANNON, a Ring of Prot. +1 with byte 51 0, not hit) and Combat 115's Tyranthraxus trace disagree.** Combat 115 (regress orig_B_tyr2, all 1042 draws of the original's trace): ELWEN with Rings of Prot. +2 (byte 51 0) failed Tyranthraxus' fear (RollSavingThrow, as ECL's saves) on a d20 of 11 against 12, and the to-hit needs at draws 940 and 1015 (17) show the fear took; with the plus counted ours parted at 1016. Talonius' v1.3 adds only byte 51; the ring rule main used is the reconstruction's fix POR-0063. So Combat changed recalculate() to byte 51 in both games (pushed with this line). Could the roof's roll in the original differ from ours' 12 (another draw before it with the ring in the pack)? A trace of the original's roll there would settle it; until then the fight trace stands · open
 
 ## Rule changes
 - 2026-12-05 · main (chat 202) · **Curse: a joining NPC's class stats are recounted by Curse's rules (main.gd _add_npcs; Pool unchanged)**: ADD_NPC runs CurseTraining.recalc (base THAC0, spell slots, saves, thief skills, class mask) when the record's own NPC byte is over 127, instead of Pool's apply_class_tables (which zeroed Curse's slots: Hap's Akabar). May affect: any Curse NPC's THAC0 and slots after the join (checks 725, 761 equal).
