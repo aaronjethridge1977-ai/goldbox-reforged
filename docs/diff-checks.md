@@ -172,6 +172,50 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 204: 774-784 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south); Curse's window reads the race
+
+**Yulash (3.16), on from 773:** the step event's ON_GOTO at 9AF7 (value v jumps to its v-th address; `evmap.gd`'s grid
+in the lab README). The SNEAK IN corridor (0,6 to 2,6) leads only through the checkpoint at 3,6, and the waiting room
+(0,3) only out over the troops' square (1,3): past the garrison, [4A42] is 1 (the commander pleased) or 255 (he was
+killed: a fight). From 774's end with [4A42] = 1 the signs print and the checkpoints wave the party through; the
+signs' ATTEMPT TO SNEAK PAST / MOVE NORMALLY menu shows only with [4A42] = 255 (made to order, `data/c204/cmdead`:
+save byte 0x285). Value 1's menu (1,6) writes [4A09] = 0 whatever is picked (9E4E), so the SNEAK IN corridor's
+checkpoint always says HALT. Saves equal byte for byte; frames equal but ours' mini-map (and, with a two-digit x, the
+place line's time a row up beside it: main chat 118's layout, QoL).
+- **774 (none found):** 716's start, SNEAK IN, 1,6's sign (A), the checkpoint's HALT, PARLAY, GO WITH GUARDS (the walk,
+  [4A00] = 3), the waiting room (0,3 E), Up: TROOPS COME BURSTING OUT ..., LET THEM GO ('WHY'D YOU LET THEM GO? ...'),
+  the commander, NICE: I SEE YOU HAVE ONE OF THE SWANMAYS ..., YOU HAVE PLEASED THE COMMANDER (journal 22), the side
+  door: 2,5 E. (Frame 10, the original's walk at 1 s mid-way: ours' replay shoots once the engine is idle.)
+- **775 (none found):** 774's end: 3,5 from the west (value 27: nothing unless the last square was 4,5), the
+  checkpoint from the north and back from the south (THE GUARDS WAVE YOU THROUGH), 3,8's sign from the south (NORTH).
+- **776 (none found):** the mess hall (3,1): YES twice (TAVERN TALE 15, then another; no coins taken: the script has no
+  payment op), NO: back to 3,2 facing W ([4A00]), the THEN YOU MUST LEAVE text cleared at once; 2,2's wall west.
+- **777 (none found):** made to order (`cmdead`, [4A42] = 255): 3,8's sign, ATTEMPT TO SNEAK PAST, the checkpoint: A RED
+  PLUME GUARD LOOKS UP (RUN AWAY / FIGHT / WAIT), WAIT: SO, TRYING TO SNEAK PAST US, HUH?, the guard, RUN AWAY (3,7 W);
+  the sign again, MOVE NORMALLY: HALT, RUN AWAY.
+- **778 (none found):** made to order (`cpgone`: 775's end, [4A34] = 255, byte 0x269): the deserted checkpoint (9F19)
+  three times, then A BAND OF RED PLUME GUARDS SALUTE YOU AND PASS ON BY (RANDOM over 75, [4A42] = 1).
+- **779 (none found):** `cmdead`: 5,6's sign from the east (WEST), SNEAK PAST, the checkpoint's guard twice, RUN AWAY.
+- **780 (none found):** 775's end south: the locked door at 4,8 E (PICK), 5,12's DESTROYED CHECKPOINT (its text stays
+  after Enter: the script EXITs with no redraw), 6,12's deserters (ENCOUNTER_MENU at middle distance), FLEE: 5,12 W.
+  (A first try had walking-view letters after an encounter that didn't come: ours' lab-only N key moved the clock.
+  Not a difference: the test keys answer only in debug builds.)
+- **781 (none found):** the door at 5,10 E (PICK), 6,10's looters: ADVANCE, PARLAY, NICE (journal 34), LET THEM GO: AFTER
+  THEY LEAVE, DURGIN NOTICES THAT HIS PURSE IS CONSIDERABLY LIGHTER (ROB 0, 20, 0).
+- **782 (none found):** doors at 7,9 and 8,9 (PICK), 9,10's weak walls: DURGIN NOTICES ... LEADS YOU PAST THEM (B4D3).
+- **783 (none found):** a door at 8,11, on to 13,12; 13,13's sign (SOUTH), the south checkpoint (13,15) waves the party
+  through, 11,15's sign from the west (EAST).
+- **784: a difference (game state; Yulash, Curse main path), fixed:** 8,15's sinkhole (value 30): the original's
+  DURGIN NOTICES A POSSIBLE SINKHOLE; ours' party fell (THE GROUND SUDDENLY COLLAPSES ...). The notice routine (B4D3)
+  gives each member +1 for [6B72] = 1 (a dwarf) and +1 for [6BA7] over 0, then 50% or 75%: ours' draws were the
+  original's (tplog: one d100 a member, DURGIN's 71), but ours read [6B72] as 0. Curse's character window reads the
+  race at 0x72 (Talonius' Curse SpecialReadZ1, read only); Pool's has no case for it. Rule `window_reads_race`
+  (content/curse/ecl.json). Also read in 2.3 and 2.4 (elves and half-elves, race 2 / 4). Curse's other window fields
+  Pool lacks (0x15, 0xC9, 0xD6, 0xE4) are listed in known-differences, to check when the pass reaches 5.50, 5.51, 1.80.
+- Not covered: value 7 (15,15) and 9-10 (11,2 sign, 11,1 checkpoint) are not reached from the garrison's side (the
+  town's other entries); 11 (the shambling mounds), 13-16 (Zhentil marauders), 37's fight and the troops' FIGHT are
+  fights (to Combat when Combat takes Yulash).
+
 ## Chat 203: 762-773 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves; Yulash's checkpoint); Pool's ring save settled by trace
 
 - **Pool's ring save (the Lead's item, Combat 115's request):** check 452's start with RHIANNON's Ring of Protection +1

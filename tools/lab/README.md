@@ -214,6 +214,16 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 204:** copies in `data/c204/` (`data/c203/cp204.py`, with `hapwon hapwonG ck146`-`ck159 chk762`-`chk773`);
+`/tmp/coab204`. Godot lab scripts run as `$G --headless --path /tmp/proj198 --script res://tools/lab/<x>.gd -- <args>`
+(without `--script ... --` they hang). Yulash 3.16: work dirs `ck160` (a look: the waiting room at 0,3), `ck161`-`ck172`
+(774-784); made-to-order starts `cmdead` (775's end, [4A42] = 255: save byte 0x285) and `cpgone` (775's end, [4A34] =
+255: byte 0x269). New: `rd.sh <work dir> <start> "<steps>"` (the original looked at, no save: each frame's text rows; P gets
+wait=2, a lock pick), `mk.sh <n> <work dir> <start> "<steps>"` (ckorig, mkck, inst --hold, the check run, ours' frames and
+`mmonly.py`; it doesn't seal: seal by hand once its check MATCHes), `mmonly.py` (scr.sh's output: the frames differing
+outside ours' mini-map). `curse_list13.txt` (676-784). Ours' dice: the `tplog` key prints the draws since `tpseed=`.
+Never send walking-view letters N, O, B, G to ours in a check (lab-only test keys: N moves the clock).
+
 **Chat 203:** copies in `data/c203/` (`data/c202/cp203.py`, with `pos ck134`-`ck145 rs chk758`-`chk761`); `/tmp/coab203`.
 Pool's ring save: `rs/otr.sh <start> <trace out> <secs> <pl.py keys>` (the original from a Pool start, seed 11111111,
 trace.py on); traces `rs/tr_sring*.txt` (the ring only in the file), `rs/tr_ready.txt` (readied again in DOSBox),
