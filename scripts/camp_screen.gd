@@ -662,7 +662,10 @@ func _page_frame(ropes: Array) -> void:
 ## shows the last 18), and so does SCRIBE's (P150, Combat Chat 69, DOSBox: Jeremy's KABOOM, 35 rows: 18 a page,
 ## NEXT the last 18, PREV back to the top; ours paged 17, so NEXT, NEXT, PREV left the top's heading out of reach).
 func _page_rows() -> int:
-	if _list_kind == "memorize":
+	# P169 (main chat 204): MEMORIZE's 11 rows (CAN MEMORIZE below) only on its own list; the TO MEMORIZE list is the
+	# full page (Talonius' Curse and Pool SpellSelection, read only: selection type 0 down to row 22), so a cleric
+	# with 5 and 5 picks no longer lost the 3RD LEVEL rows below the 11th.
+	if _list_kind == "memorize" and not _mode in ["pending", "confirm"]:
 		return 11
 	if _list_kind == "cast" or (_list_kind == "scribe" and not _mode in ["pending", "confirm"]):
 		return 18
@@ -735,11 +738,19 @@ func _draw_list() -> void:
 			_scr.text(0, 24, "LOSE IT?", MAGENTA)
 			_scr.menu_line(24, YES_NO, 9, EclVM.menu_lit(YES_NO.size()))
 		"pending":
-			_scr.menu_line(24, ["EXIT"], 1, 0)
+			_scr.menu_line(24, _pending_menu(), 1, 0)
 		"confirm":
 			var ask := "SCRIBE THESE SPELLS?" if _list_kind == "scribe" else "MEMORIZE THESE SPELLS?"
 			_scr.text(0, 24, ask, PROMPT)
 			_scr.menu_line(24, YES_NO, ask.length() + 1, EclVM.menu_lit(YES_NO.size()))
+
+
+## The pending list's menu (SPELLS TO BE MEMORIZED / SCRIBED): EXIT, with NEXT and PREV as the list's own when it is
+## longer than a page (P169, main chat 204).
+func _pending_menu() -> Array:
+	var items := _list_menu()
+	items.remove_at(0)
+	return items
 
 
 func _list_menu() -> Array:
@@ -1532,7 +1543,7 @@ func _items() -> Array:
 		"rest": return REST_MENU.map(func(it): return it[0])
 		"magic": return MAGIC_MENU
 		"list": return _list_menu()
-		"pending": return ["EXIT"]
+		"pending": return _pending_menu()
 		"display": return _display_menu()
 		"confirm", "drop", "ask", "quit": return YES_NO
 		"whom": return ["SELECT", "EXIT"]
@@ -1859,6 +1870,9 @@ func _act(choice: String) -> void:
 				"EXIT": _leave_list()
 				_: _choose()
 		"pending":
+			if choice in ["NEXT", "PREV"]:     # P169: a list longer than its page pages, as the original's MenuVertical
+				_turn_page(1 if choice == "NEXT" else -1)
+				return
 			_mode = "confirm"
 			_pick = 1                # NO lit (lab)
 			_refresh()
