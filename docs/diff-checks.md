@@ -172,6 +172,33 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 206: 815-817 (Curse: 4.34's teleporter and the elf's pouch; 4.37 Dagger Falls' magic shop and the manor)
+
+Each against DOSBox (dice 11111111), the original's side by `data/c206/mk.sh`; frames by `scr.sh`.
+- **The gryphons' flag settled:** Curse's first bank is 0x4B00-0x4EFF (Talonius' Curse eclmenu.pas GbvmZone, read
+  only), so a Curse ECL address [a] is save byte 1 + 2 x (a - 0x4B00): [4C05] is byte 0x20B (chat 205 poked 0x60B,
+  which is [4E05]; the lab's `curse/ECL*.txt` print Curse's own addresses, ours' tools/dis.gd dumps the engine's,
+  where 0x4900 stands for 0x4B00). `gryph2`: 741's start with byte 0x20B |= 32: no gryphons at 0,6.
+- **815 (display; Curse, new area; fixed):** `gryph2`, pathkeys' 39 steps to 0,0: A GUT WRENCHING JERK, the blur,
+  SLAMMED AGAINST A WALL (NESSA 9), 13,1 W: the elf fighter's remains, EXAMINE, PICK UP POUCH, DURGIN finds and
+  removes the gas trap, the map (journal 59), 2141 XP each, VIEW, EXIT, EXIT, NO (leave the rest). MATCH. Frames,
+  three differences, all fixed: (1) after the map the script clears [4BFB] and calls the refresh: the original keeps
+  "W 17:31" until the next turn ("13,1 S"), ours showed "13,1 W" at once (its refresh CALL redraws only with a redraw
+  pending: EclVM.draw_dirty / place_hold); (2) the hit line stays white under the script's PRESS menu after DAMAGE
+  (ours green); (3) back from VIEW the treasure menu lights SHARE (the shared highlight at EXIT's place), ours kept
+  VIEW lit until a key (treasure_screen.gd). After: every frame equal but the mini-map.
+- **816 (display; Curse, new area; fixed):** `city3d`: city5 with [4C9B] = [4C9C] = 3 (bytes 0x337, 0x339) and the
+  1.81 travel script's SEARCH AREA patched in the save's script image (0x8478's WRITE 3 -> 4 at [7F12], NEW_ECL 21 ->
+  37: 1.80's own Dagger Falls path, 0x8665; no save stands on 1.80's map): YOU DISCOVER A SMALL MAGIC SHOP, SHOP,
+  BUY's list, EXIT, EXIT, the Mulmaster rumour, RETURN TO DAGGER FALLS (the location menu); OVER=1. MATCH. Found:
+  the original keeps the travel script's CLEAR_BOX line "7,15 E 09:27" through 4.37's init (Curse's arrival redraw
+  wants a member-list pick, which CLEAR_BOX clears: eclvm.pas EclLoadFiles); ours drew "E 09:27". Fixed; the shop
+  draws it anew. After: equal but the overland marker's blink phase.
+- **817 (none found):** `city3d`: EXPLORE (THE FOYER OF THE MANOR, 3,0 S), the locked door PICKed, south to 3,2,
+  turns and a bump; equal but the marker's blink.
+- **Not reached:** 4.35's court (needs a lost street fight: [4CE4] = 255 from 4.32's 842D/848F; a fight, Combat's);
+  Dagger Falls' fights (the pets, the priest, the medusae, the beholders: Combat's).
+
 ## Chat 205: 811-814 (Curse: MEMORIZE to the 5th level; 6.69 Hillsfar's SEARCH AREA; 6.64 the glen); the desk's P169-P173: MODIFY, the pending list, the areas' names
 
 **Desk items (Jeremy playing Curse).** Each against DOSBox; lab `data/c205/p170`, `p169`, `p171`, `p173`.
