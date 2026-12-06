@@ -1221,6 +1221,20 @@ func _build_list(ids: Array, mark: String = "") -> void:
 			if _list[i][1] != 0:
 				_cursor = i
 		return
+	if mark != "" and GameData.game().get("spell_list_counts", false):
+		# Curse's pending list (SPELLS TO MEMORIZE): each spell once with its count, " *BLESS (6)" (Talonius' Curse
+		# magic.pas AddSpellToList, read only; DOSBox, main chat 205, lab data/c205/p169: TOMAS's 6 6 3 2 1 picks on
+		# one page). Pool's lists each copy.
+		var sorted := ids.duplicate()
+		sorted.sort()
+		for row in CharacterSheet.counted_rows(spells, sorted):
+			_list.append([(mark + row[0]) if row[1] != 0 else row[0], row[1]])
+		_top = 0
+		_cursor = -1
+		for i in mini(_list.size(), _page_rows()):
+			if _list[i][1] != 0:
+				_cursor = i
+		return
 	var by_level := {}
 	for id in ids:
 		by_level.get_or_add(spells.level(id), []).append(id)
