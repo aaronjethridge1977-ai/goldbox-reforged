@@ -139,7 +139,7 @@ func _items() -> Array:
 	# An empty party (every member removed, or PARTY CREATION's start): the original's hall offers only these four
 	# (main chat 103, DOSBox at 3:11 after REMOVE x6; check 384).
 	if party.is_empty():
-		return ["CREATE NEW CHARACTER", "ADD CHARACTER TO PARTY", "LOAD SAVED GAME", "EXIT TO DOS"]
+		return _with_import(["CREATE NEW CHARACTER", "ADD CHARACTER TO PARTY", "LOAD SAVED GAME", "EXIT TO DOS"])
 	var out := ["CREATE NEW CHARACTER", "DROP CHARACTER", "MODIFY CHARACTER"]
 	if hall_mask > 0:
 		out.append("TRAIN CHARACTER")
@@ -147,7 +147,19 @@ func _items() -> Array:
 			out.append(String(_menu_cfg().get("change_class", "")))
 	out.append_array(["VIEW CHARACTER", "ADD CHARACTER TO PARTY", "REMOVE CHARACTER FROM PARTY",
 		"SAVE CURRENT GAME", "BEGIN ADVENTURING", "EXIT TO DOS"])
-	return out
+	return _with_import(out)
+
+
+## P166 (2) (QoL; the Lead's answer 2026-12-06 08:45): the game's import shortcut (game.json party_menu "import_item",
+## Curse's IMPORT FROM POOL) after ADD CHARACTER TO PARTY, on PARTY CREATION's menu only (a hall's is full to row 22)
+## and not in lab runs (the checks compare with the original's menu).
+func _with_import(items: Array) -> Array:
+	var word := String(_menu_cfg().get("import_item", ""))
+	if word == "" or hall_mask > 0 or OriginalBugs.lab_run():
+		return items
+	var at := items.find("ADD CHARACTER TO PARTY")
+	items.insert(at + 1 if at >= 0 else items.size(), word)
+	return items
 
 
 ## A game's own party menu (content/<game>/game.json "party_menu"; Curse, main chat 184).
@@ -1133,6 +1145,14 @@ static func _is_evil(m: PartyMember) -> bool:
 func _function(item: String) -> void:
 	if item != "" and item == String(_menu_cfg().get("change_class", "")):
 		_change_class()
+		return
+	if item != "" and item == String(_menu_cfg().get("import_item", "")):
+		# The ADD list of the import's source at once (P166 (2)): as ADD > POOL, back to the menu after.
+		_add_evil = false
+		_add_paladin = ""
+		_files = []
+		_pick = 0
+		_add_source(String(_menu_cfg().get("import_source", "")))
 		return
 	match item:
 		"CREATE NEW CHARACTER":
