@@ -1786,6 +1786,7 @@ func _ai_step() -> void:
 	_note_falls(up_before)
 	if paced() and not actor.is_empty():
 		_after_blow(_combat.active, shown_before, weapon_before)
+	var curse_model_view: bool = _combat.curse_view() and _combat.view_on
 	if paced() and not actor.is_empty():
 		# The box goes at the figure's first step or blow; a guard with no step keeps it through GUARDING
 		# (DOSBox, Combat Chat 49, tu_spec5 at speed 5: a cornered turned SPECTRE's box stayed up with GUARDING;
@@ -1802,14 +1803,23 @@ func _ai_step() -> void:
 			_move_label = "MOVE/ATTACK, MOVE LEFT = %d" % (moves_before / 2)
 			var stepped: Vector2i = actor.cell - before
 			_moves_after_step = maxi(0, moves_before - (3 if stepped.x != 0 and stepped.y != 0 else 2))
-			# GAME.OVR 0x12F0D: a computer-run step whose square is off the view first brings
-			# the walker's own square within 2, then keeps the new one in view.
-			if not _on_screen(actor.cell):
-				_ensure_view(before, 2)
-			_ensure_view(actor.cell, 3)
+			if not curse_model_view:
+				# GAME.OVR 0x12F0D: a computer-run step whose square is off the view first brings
+				# the walker's own square within 2, then keeps the new one in view.
+				if not _on_screen(actor.cell):
+					_ensure_view(before, 2)
+				_ensure_view(actor.cell, 3)
 		var t: int = actor.get("target", -1)
-		if _draining and t >= 0 and t < _combatants.size() and _combat.touching(actor, _combatants[t]):
+		if curse_model_view:
+			# Curse: the model's view (combat.gd: CombatMoveCreature, AiMoveStep, MakeAttack's rules), which holds still
+			# while a figure out of view walks with the map hidden (Combat Chat 116, main 201's rakshasa hall: the
+			# original's g4 and g5, frames 0.15 s apart, keep the view (25,10) while the first margoyle walks in from
+			# 23,10 and strikes DURGIN; ours' screen scrolled to the walker by the steps' rule above, main's ws3).
+			_view = _combat.view
+		elif _draining and t >= 0 and t < _combatants.size() and _combat.touching(actor, _combatants[t]):
 			_ensure_view(_combatants[t].cell, 2)   # a blow; missiles are framed as they fly (step 4)
+	elif curse_model_view:
+		_view = _combat.view
 	else:
 		_centre_on_selected()
 	_refresh()
