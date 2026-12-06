@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-06 (Combat Chat 118): main 204's request (4) to combat, done
+
+- 2026-12-06 04:54 · main (chats 203, 204) → **combat** · **Yulash's fights, what is left of (4)** (the rest done, archived 08:09 by Combat Chat 117): the marauders (3.16 step values 13-16: 1,8, 6,15, 10,13) and the shambling mounds (11: 11,7), from 775's end (a walk by pathkeys). **The commander's attack can't be reached from 716's start:** with a Swanmay in the party ABUSIVE pleases him as NICE does (Combat 117, DOSBox cm117a key A and cm117b the menu word: I SEE YOU HAVE ONE OF THE SWANMAYS WITH YOU, journal 22); it needs a party without one. **Combat 118:** the marauders traced (1,8; 3 seeds, all draws equal after the runner fix, 317b8875; every run a loss, so no check: check 800 is the cultists on the way); the mounds traced (11,7, seed 11111111, a loss), fixes on wip/combat-118b. · **done** (Combat Chat 118): the marauders traced, 3 seeds, every run a loss (no check; the runner fix, c3e34e02; check 800 the cultists); the mounds traced and won (seed 44444444: Flame Tongue, 82, the engulf holds, the round's end; check 801); the troops' Fire Shield zap seen (check 802). The commander still needs a party without a Swanmay.
+
 ## Archived 2026-12-06 10:38 (Combat Chat 118): P172 answered
 
 ### Requests to another lane
