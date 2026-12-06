@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 204: 774-784 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south); Curse's window reads the race
+## Chat 204: 774-789 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south; 3.21 from Voonlar's and Phlan's edges); Curse's window reads the race; the arrival's place line after a refresh
 
 **Yulash (3.16), on from 773:** the step event's ON_GOTO at 9AF7 (value v jumps to its v-th address; `evmap.gd`'s grid
 in the lab README). The SNEAK IN corridor (0,6 to 2,6) leads only through the checkpoint at 3,6, and the waiting room
@@ -215,6 +215,28 @@ place line's time a row up beside it: main chat 118's layout, QoL).
 - Not covered: value 7 (15,15) and 9-10 (11,2 sign, 11,1 checkpoint) are not reached from the garrison's side (the
   town's other entries); 11 (the shambling mounds), 13-16 (Zhentil marauders), 37's fight and the troops' FIGHT are
   fights (to Combat when Combat takes Yulash).
+
+**3.21 (SEARCH AREA at a city's edge):** the overland's SEARCH AREA (offered once [4A59], [4A5A] or [4A5B] is set)
+loads 3.21 for a city numbered 6 or under ([4A9B]; 7 and 11 load 6.69: Hillsfar, 11, shows "AN EERIE BLOCK OF RUINS";
+Yulash, 10, just enters the city). 3.21 is a maze whose doors move the party by table (place line hidden, [49FB] = 1);
+each step rolls a d100 under 10 (30 with SEARCH on) for an event, then under 50 for the city's story (Voonlar, city 5:
+graffiti twice, then the plant bodies' and the cultists' fights; Phlan, city 6: Red Plumes and Zhentrim, ATTACK /
+LEAVE) or else a monster fight; with SEARCH on a step without one rolls under 51 for YOU LOCATE A PATH OUT. Made to
+order: 719's start (Hillsfar's edge, [4A59] = 1) with [4A9C] and [4A9B] = 5 (`data/c204/city5`, save bytes 0x339,
+0x337) or 6 (`city6`). The dice are Turbo Pascal's from 0x11111111 (ours' `tplog` lists them), so a walk can be
+planned to an event.
+- **785: a difference (display; Curse, 3.21 on the way to Voonlar), fixed:** SEARCH AREA: A WAR BLASTED SECTION OF THE
+  CITY, then 24 steps through the doors. The original's place line shows E 09:27 at once; ours showed the overland's
+  7,15 E 09:27 until the first step. The init loads its map and decoration (the arrival redraw), sets [49FB], then
+  CALL 2E10, which redraws the line; ours' arrival rule (chat 121, Pool's 8:13, which calls nothing after) put back
+  the arrival redraw's line regardless. Now only when no refresh ran after it (`EclVM.arrival_calls`, both games).
+- **786 (none found):** SEARCH on, YOU LOCATE A PATH OUT, NO, a step. **787 (none found):** the same, YES: back at
+  Voonlar's edge (the overland's menu; CAMP there).
+- **788 (none found):** Phlan's (city 6): AN UNCONQUERED PART OF THE CITY; twelve steps with SEARCH off, SEARCH on, a
+  step: YOU COME UPON A CONTINGENT OF ZHENTRIM TROOPS ... (ATTACK / LEAVE), LEAVE.
+- **789 (none found):** Voonlar's with the same keys: the path out (its doors' moves change the draws), NO.
+- Not covered in 3.21: Voonlar's graffiti (not lined up), the fights (YOU SPOT MONSTERS, the plant bodies, the
+  cultists, ATTACK on the Red Plumes / Zhentrim: Combat's when it takes 3.21).
 
 ## Chat 203: 762-773 (Curse: Hap's temple of Sune, peasants, inn, store, the way to the caves; Yulash's checkpoint); Pool's ring save settled by trace
 

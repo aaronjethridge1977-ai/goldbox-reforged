@@ -221,7 +221,7 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 255: byte 0x269). New: `rd.sh <work dir> <start> "<steps>"` (the original looked at, no save: each frame's text rows; P gets
 wait=2, a lock pick), `mk.sh <n> <work dir> <start> "<steps>"` (ckorig, mkck, inst --hold, the check run, ours' frames and
 `mmonly.py`; it doesn't seal: seal by hand once its check MATCHes), `mmonly.py` (scr.sh's output: the frames differing
-outside ours' mini-map). `curse_list13.txt` (676-784). Ours' dice: the `tplog` key prints the draws since `tpseed=`.
+outside ours' mini-map). 3.21: `city5` / `city6` (719's start with [4A9C] and [4A9B] = 5 Voonlar / 6 Phlan: bytes 0x339, 0x337), work dirs `ck173` (Yulash's SEARCH AREA: enters the city), `look718` / `look719` (Hillsfar's SEARCH AREA: 6.69), `ck174`-`ck178` (785-789), `ck179` (Voonlar's graffiti try, not lined up). `mk.sh` takes AREA="Curse <set>:<block>" and OVER=1 (camp from the overland's menu). Dice planning: Turbo Pascal's LCG from 0x11111111 (x 134775813 + 1, (seed >> 16) mod n). `curse_list13.txt` (676-789). Ours' dice: the `tplog` key prints the draws since `tpseed=`.
 Never send walking-view letters N, O, B, G to ours in a check (lab-only test keys: N moves the clock).
 
 **Chat 203:** copies in `data/c203/` (`data/c202/cp203.py`, with `pos ck134`-`ck145 rs chk758`-`chk761`); `/tmp/coab203`.
