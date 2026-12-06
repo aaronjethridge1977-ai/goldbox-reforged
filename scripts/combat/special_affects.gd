@@ -181,6 +181,8 @@ const CURSE_RANGER := OWN + 134         # (EffRangerDamageBonus, condition 4) a 
 										# current class's, record 0x9A) when the target's type flags have bit 3 (the
 										# giant kind: ettins, bugbears, trolls, ogres); a new ranger's record holds it
 										# (game.json chargen class_effects; Combat Chat 111)
+const CURSE_FIRE_BONUS := OWN + 103    # (EffFireDamageBonus, condition 4, after 29 and 6) a blow's damage + 1d6 fire
+										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
 
 
 ## A figure's creature type flags (game.json type_flags_at: Curse's record byte 0x14B; 0 for Pool, which has none).
@@ -433,6 +435,11 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 	var wtype := weapon.type if weapon != null else -1
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		dmg += 2
+	if attacker.has_affect(CURSE_FIRE_BONUS) and roll.is_valid() and not target.has_affect(0x14) \
+			and not target.has_affect(OWN + 54) and not target.has_affect(0x3D):
+		# Curse's 103 (Talonius' Curse effhndlr.pas EffFireDamageBonus, read only; DOSBox: Combat Chat 116's cv116a,
+		# Hap's lava tube, draw 185: a salamander's blow on DURGIN, its two d6 and then this d6)
+		dmg += int(roll.call(1, 6))
 	if attacker.has_affect(CURSE_RANGER) and (type_flags(target) & 8) != 0:
 		dmg += attacker.level_in(4)     # Curse's 134, last of the attacker's condition 4, before the target's 5
 	if target.has_affect(0x78) and ranged and wtype == TYPE_BOULDER and roll.is_valid() \
