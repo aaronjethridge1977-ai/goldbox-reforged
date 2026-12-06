@@ -3496,9 +3496,11 @@ func _after_vm() -> void:
 				_message.text += options
 			return
 		EclVM.State.SHOP:
+			_place_left = []     # main chat 206 (DOSBox, 4.37's magic shop): the shop draws the place line anew
 			_open_shop()
 			return
 		EclVM.State.TEMPLE:
+			_place_left = []     # (Talonius' Curse charhlp.pas DisplayNoncombatInterface: shop and temple alike, read only)
 			for m in _party:
 				m.recalculate(_types)
 			_sync_shell()
@@ -3532,6 +3534,8 @@ func _after_vm() -> void:
 			_by_new_ecl = true
 			if _step_off_map and _pending_move >= 0 and not _vm.on_overland and _vm.place_blank.is_empty():
 				_place_left_text = _place_line()     # chat 119: kept on the new area's square (see _place_left)
+			elif _vm.box_line_kept != "":
+				_place_left_text = _vm.box_line_kept  # main chat 206: Curse's CLEAR_BOX line (EclVM.box_line)
 			_step_off_map = false
 			_enter_script(set_no if set_no >= 1 and set_no <= 8 else _vm_file, _vm.new_ecl, true, true)
 			return
