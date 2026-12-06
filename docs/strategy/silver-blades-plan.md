@@ -149,7 +149,15 @@ Well between, `p135e_well2`, `p135g_well3`). **The pool is entered from (14,11) 
 FULL OF RED DRAGON HATCHLINGS!") is on (14,12).** Eight hatchlings (11 HP each) breathe before round 1; camp buffs as at
 the practice room plus Resist Fire on GARRET and KELVAN, then NESSA's Haste and Hold Monsters, melee: **won on the first
 real try, nobody dead** (DURGIN at 4 HP; 1,246 XP each; no treasure; `p135i_pool`, slot I, on 14,12). **Don't rest by the
-pool:** a camp REST on (14,12) drew a second hatchling band on the unbuffed party (NESSA dead: reloaded).
+pool:** a camp REST on (14,12) drew a second hatchling band on the unbuffed party (NESSA dead: reloaded); with reloads on
+an interrupted rest (rest.sh) it went through on the next tries. **Every pool square holds a fixed band** (rerolls don't
+clear it): (14,13) had three hatchlings, won at once (`p135l_pool2`); rested and fixed there (`p135m_rested`).
+**The Inner Sanctum (14,14), stuck (five losses, request to the Lead 2026-12-06 17:15):** the entry text ("YOU'VE ENTERED THE
+INNER SANCTUM ... MAGES AND SOLDIERS PREPARE TO DEFEND THEMSELVES", ATTACK / RETREAT); the thirteen start **at range**,
+bunched in two rows. The practice room's opening (holds first) lost three times (holds missed, the fighters ran alone into
+the bunch); Fireball first lost twice (the casters raised Minor Globes, and their spells dropped the party in a few
+rounds). Twice the spell row read another spell than the one `cast.sh` asked for: check the lab's pick first. Lab
+`p135/sanct.sh`, `splan.py`.
 
 ## In short
 

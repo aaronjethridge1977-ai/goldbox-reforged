@@ -1316,6 +1316,21 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 135 (2026-12-06): Silver Blades, the Black Circle HQ to the Inner Sanctum
+
+- Lab `~/gbr/player_lab/p135/` (copied from p134, paths changed). New: `pplan.py` (the practice room's round 1: Haste on
+  the member with most members near, holds on the lords and casters first), `hplan.py` (the hatchlings), `splan.py` (the
+  Sanctum: area spells first on the foe with most foes within 1 and no member within 2), `pool.sh`/`pool2.sh` (buffs, one
+  step south, the fight), `sanct.sh` (the Sanctum, reload on a bad round 1 by `ok.py`), `peek.sh` (reload, perturb, walk,
+  report: does a square's event reroll?), `rest.sh` takes `NMEMO='"SPELL" ...'` for NESSA's empty slots.
+- **ctl.py run with `setsid nohup ... &` from a tool call ended after a turn or two**: run it in the foreground with a
+  timeout (and answer an `ATTACK ALLY: YES NO` with N, then run it again: it loops on that prompt).
+- **Doubt, unchecked:** in the Sanctum the SPELL row twice read another spell than the one `cast.sh` asked for (HASTE ->
+  LIGHTNING BOLT, FIREBALL -> ICE STORM); it may also be an enemy's cast on its own turn (ctl.py's `aim X -> []`). Check
+  `sel.py`'s pick on NESSA's combat list before the next Sanctum try.
+- A tool call's background job is stopped after 10 minutes unless started with `run_in_background` and a long timeout:
+  long rests (`rest.sh`, ~6 minutes a try) need that.
+
 ## Player 134 (2026-12-06): Silver Blades, the Black Circle HQ, first part (to the practice room)
 
 - **Silver UI (seen):** the camp CAST list shows only spells castable outside a fight (HASTE is missing: cast it in
