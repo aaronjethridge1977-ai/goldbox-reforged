@@ -1266,11 +1266,23 @@ func cone_targets(i: int, aim: Vector2i, rays: int, reach: int) -> Array[int]:
 ## Combatant i casts `id` at `cell` (area spells) or at the figures in `picked`.
 ## A spell going off (P16: the combat screen draws it): caster, spell id, aim cell, targets.
 signal spell_cast(i: int, id: int, cell: Vector2i, targets: Array)
+## Set by the fight screen: a player-run caster's Fire Shield waits for its FLAME TYPE menu (cast leaves flame_wait).
+var flame_menu := false
 signal spell_dropped(i: int, id: int, begun: bool)     # a computer's spell that finds nothing to aim at (resolve_pending, ai_cast)
 
 
 ## `announced`: the caster's "CASTS A SPELL" already shown before the aim (a player's aimed spell, CombatScreen:
 ## GAME.OVR 0x27D60 prints it once, then aims), so no line here.
+## Curse's Fire Shield on figure i: the hot flames (50, IS PROTECTED) or the cold (54, no line), and either way the zap
+## (143) (Talonius' Curse magic.pas SpellFireShield, read only).
+func fire_shield_flames(i: int, hot: bool, id: int, dur: int, lvl: int) -> void:
+	var m: PartyMember = c.combatants[i].who
+	_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, lvl)
+	if hot:
+		c.message.emit("%s IS PROTECTED" % m.name)
+	_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, lvl)
+
+
 func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = null, announced := false) -> void:
 	var me: Dictionary = c.combatants[i]
 	var m: PartyMember = me.who
@@ -1384,14 +1396,15 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
 		# weighing, ours none): a computer-run caster rolls d10 for the flames, over 5 hot (50, IS PROTECTED), else cold
-		# (54, no line); either way 143. A player picks HOT or COLD from a menu (not built here: hot, no draw).
-		var hot := true
+		# (54, no line); either way 143. A player's caster answers FLAME TYPE: HOT COLD (MenuHorizontal; any other
+		# key asks ABORT SPELL? YES NO, and YES loses the spell): with flame_menu set (the fight screen) the cast stops
+		# here and the screen asks, then calls fire_shield_flames (Combat Chat 118); without a screen, hot.
 		if me.team == 1 or me.get("quick", false):
-			hot = c.roll(1, 10, "%s flame type" % m.name) > 5
-		_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, lvl)
-		if hot:
-			c.message.emit("%s IS PROTECTED" % m.name)
-		_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, lvl)
+			fire_shield_flames(i, c.roll(1, 10, "%s flame type" % m.name) > 5, id, dur, lvl)
+		elif flame_menu and me.get("resolving", false):
+			me.flame_wait = {"id": id, "dur": dur, "lvl": lvl}
+		else:
+			fire_shield_flames(i, true, id, dur, lvl)
 		return
 	match (3 if serious else id):
 		42:         # Prayer: on the caster alone, its reach is prayer()'s (GAME.OVR 0x2B04A)
