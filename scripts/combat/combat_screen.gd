@@ -715,6 +715,13 @@ func _draw_original(field: Image) -> void:
 			g.text(0, 23, "RANGE = %d" % _aim_range(), GameScreen.GREEN)
 		g.text(0, 24, "ATTACK ALLY:", MAGENTA)     # 0x151C5: "Attack Ally: " with 0x2D9A0's colour 0xD, as FLEE's
 		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
+	elif _asking_flame:
+		# MenuHorizontal('flame type: ', 'Hot Cold', LightMagenta, LightGreen, White): the prompt, the words after it
+		g.text(0, 24, "FLAME TYPE:", MAGENTA)
+		g.menu_line(24, ["HOT", "COLD"], 12, _lit(["HOT", "COLD"]))
+	elif _asking_flame_abort:
+		g.text(0, 24, "ABORT SPELL?", MAGENTA)     # MenuHorizontal('Abort spell? ', 'Yes No', LightMagenta, ...)
+		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
 	elif _asking_abort:
 		g.text(0, 23, "SPELL:" + _combat.magic.table.name_of(_spell_id), GameScreen.GREEN)
 		g.text(0, 24, "ABORT SPELL?", GameScreen.YELLOW)     # 0x27EFD: colour 0xE through 0x2D9A0 (Combat Chat 41)
@@ -1004,6 +1011,7 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 	var table := SpellTable.shared(_game_path)
 	if table.is_loaded():
 		_combat.magic = CombatSpells.new(_combat, table)
+		_combat.magic.flame_menu = true
 		_combat.magic.spell_cast.connect(_on_spell_cast)
 		_combat.magic.spell_dropped.connect(_on_spell_dropped)
 	_combat.flee_dir = Placement.FACING_TO_DIR[_facing]
@@ -1044,6 +1052,8 @@ var _asking_continue := false
 var _asking_ally := false
 var _move_start := {}          # where MOVE began (Esc puts the figure back there)
 var _asking_abort := false     # ABORT SPELL? (EXIT from a spell's aim)
+var _asking_flame := false     # Curse's Fire Shield: FLAME TYPE: HOT COLD (CombatSpells.flame_wait)
+var _asking_flame_abort := false     # its other keys: ABORT SPELL? YES NO
 var _ally_target := -1
 var _asking_flee := false      # Combat Chat 40: "FLEE:" YES NO, a MOVE step off the field's edge (GAME.OVR 0xA413)
 var _ally_from_move := false   # asked from MOVE (a step onto a teammate): NO stays in MOVE, YES strikes as a step does
@@ -1713,6 +1723,13 @@ func _advance() -> void:
 		await SafeWait.secs(self, 0.5 * CampScreen.delay_scale())
 		if _draining:
 			await messages_shown
+		if _combat != null and _combat.active == i and _combatants[i].has("flame_wait"):
+			# Curse's Fire Shield: FLAME TYPE: HOT COLD after the cast's lines (magic.pas SpellFireShield); the turn
+			# ends after the answer (_flame_answer).
+			_asking_flame = true
+			_pick = 0
+			_refresh()
+			return
 		if _combat != null and _combat.active == i:
 			_combat.done()
 			_advance()
@@ -2485,6 +2502,23 @@ func _fly(a: Vector2i, b: Vector2i, frames: Array, speed: float, sound := 0) -> 
 	flight_done.emit()
 
 
+## Curse's Fire Shield answered (hot or cold; or aborted: the spell already spent), then the turn ends as a begun
+## spell's does.
+func _flame_answer(hot: bool, aborted := false) -> void:
+	var i: int = _combat.active
+	var w: Dictionary = _combatants[i].get("flame_wait", {})
+	_combatants[i].erase("flame_wait")
+	if not aborted and not w.is_empty():
+		_combat.magic.fire_shield_flames(i, hot, int(w.id), int(w.dur), int(w.lvl))
+	_refresh()
+	await SafeWait.secs(self, 0.5 * CampScreen.delay_scale())
+	if _draining:
+		await messages_shown
+	if _combat != null and _combat.active == i:
+		_combat.done()
+		_advance()
+
+
 ## The hot letter or Enter on the lit item ("" for neither).
 ## A YES / NO question's key (0x2D9A0 through the menu 0x2CC8C): 1 YES, 0 NO, -1 none. Only Y and N answer: the
 ## question asks again until the menu returns one of them (the set at 0x2D980), so Enter (0x2CC8C returns 0x0D) and
@@ -2887,6 +2921,15 @@ func _finish_cast(by_target := false) -> void:
 	_spell_resolving = false
 	_use_item = null
 	_refresh()
+	if _combatants[me].has("flame_wait"):
+		# Curse's Fire Shield going off: FLAME TYPE: HOT COLD after the cast's lines (_flame_answer ends the turn).
+		if _draining:
+			await messages_shown
+		if _combat != null and _combat.active == me:
+			_asking_flame = true
+			_pick = 0
+			_refresh()
+			return
 	_advance()
 
 
@@ -3228,6 +3271,30 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _announcing:
 		get_viewport().set_input_as_handled()
 		return
+	if _asking_flame:
+		get_viewport().set_input_as_handled()
+		var w := _menu_choice(event, key, ["HOT", "COLD"])
+		if w != "":
+			_asking_flame = false
+			_flame_answer(w == "HOT")
+		elif key == KEY_ESCAPE:
+			_asking_flame = false        # any other answer: ABORT SPELL? (SpellFireShield's loop)
+			_asking_flame_abort = true
+			_pick = 0
+			_refresh()
+		return
+	if _asking_flame_abort:
+		get_viewport().set_input_as_handled()
+		var yn := _yes_no(event, key)
+		if yn == 0:
+			_asking_flame_abort = false
+			_asking_flame = true         # NO: FLAME TYPE again
+			_pick = 0
+			_refresh()
+		elif yn == 1:
+			_asking_flame_abort = false
+			_flame_answer(false, true)   # YES: the spell is gone, nothing more
+		return
 	if _asking_abort:
 		get_viewport().set_input_as_handled()
 		var yn := _yes_no(event, key)
@@ -3318,7 +3385,7 @@ const _DIR_KEYS := [KEY_UP, KEY_PAGEUP, KEY_RIGHT, KEY_PAGEDOWN, KEY_DOWN, KEY_E
 
 func _field_click(p: Vector2i, _double: bool) -> void:
 	if _combat == null or _combat.active < 0 or _result != 0 or _combatants[_combat.active].get("quick", false) \
-			or _flash != "" or _asking_ally or _asking_flee or _asking_abort or _casting != "":
+			or _flash != "" or _asking_ally or _asking_flee or _asking_abort or _asking_flame or _asking_flame_abort or _casting != "":
 		return
 	var cell := _view + Vector2i(p.x / CELL, p.y / CELL)
 	var me: Dictionary = _combatants[_combat.active]
