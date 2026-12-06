@@ -1701,7 +1701,14 @@ func step(dir: int) -> String:
 		# QUICK CEDRIC, paralysed by a ghoul as he stepped, still struck).
 		c.moves = 0
 	if magic:
+		var was_sick: bool = c.who.has_affect(CombatSpells.EFFECT_HELPLESS)
 		magic.cloud_save(active)     # a step into a Stinking Cloud (GAME.OVR 0xA4ED, 0xB6E2)
+		# A computer's step that leaves it sick ends its actions (EndActions: initiative 0), and the AI's move/attack loop
+		# stops there, before any blow (Pool v1.3 and Curse combatai.pas AiMoveAttack's initiative test, read only;
+		# DOSBox: Combat Chat 117's cv117d, Hap's lava tube, draw 1446: FAELAR stepped into AKABAR's cloud, made sick,
+		# and struck nothing; ours struck the salamander next to it). A member's own MOVE keeps its blows (P129).
+		if not was_sick and c.who.has_affect(CombatSpells.EFFECT_HELPLESS) and (c.team == 1 or c.get("quick", false)):
+			c.sick_stop = true
 		magic.killcloud_check(active)     # and Curse's Cloudkill (ConsiderTerrainEffects after the step)
 	return "moved"
 
@@ -2609,6 +2616,7 @@ func _ai_begin(i: int) -> void:
 	var c: Dictionary = combatants[i]
 	c.ai = true
 	c.tries = 0
+	c.sick_stop = false
 	c.fails = 0
 	c.last_step = 8
 	var p: int = c.get("pattern", 0)
@@ -3294,6 +3302,9 @@ func ai_act() -> bool:
 	var ran_out: bool = c.get("fleeing_was", false)
 	c.fleeing_was = false
 	while true:
+		if c.get("sick_stop", false):
+			c.sick_stop = false
+			return false
 		c.tries += 1
 		if c.tries > 20 or c.down:
 			guard(active)

@@ -446,6 +446,20 @@ func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 			who.append(j)
 	for p in cl.cells:
 		c.field.cells[p.y * Battlefield.WIDTH + p.x] = CLOUD_GROUND
+	# Curse (game.json cloud_clock_effect; Talonius' Curse magic.pas SpellStinkingCloud, read only; Combat Chat 117): the
+	# cloud's clock is a record on the caster, effect 40, the caster's level in minutes, power the level + 16 x the
+	# caster's clouds counted over the list but its newest node; the fight's end takes off only the first such record,
+	# so a second cloud's stays (DOSBox, check 794: AKABAR's two clouds, 40/4/5 in the original's save after the fight).
+	var clock := int(GameData.game().get("cloud_clock_effect", 0))
+	if clock > 0:
+		var who_cast: PartyMember = c.combatants[i].who
+		var mine := 0
+		for k in clouds.size() - 1:
+			if clouds[k].get("caster") == who_cast:
+				mine += 1
+		who_cast.affects.append({"effect": clock, "spell": 0, "minutes": maxi(lvl, 1),
+				"value": (maxi(lvl, 1) + 16 * mine) & 0xFF, "end": 1})
+		cl["caster"] = who_cast
 	if not (cl.cells as Array).is_empty():
 		clouds.append(cl)
 	# GAME.OVR 0x28ECF-0x28F09: with the four cells laid, "<caster> Creates a noxious cloud" on row 10 (0xBA:0x16EC;
