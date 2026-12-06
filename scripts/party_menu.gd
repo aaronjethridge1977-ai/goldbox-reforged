@@ -917,6 +917,21 @@ func _close_add() -> void:
 
 # --- ADD from where (Curse; main chat 183) ---------------------------------------------------
 
+## Another game's save folder for ADD (P166, the Lead's answer 08:45: ADD > POOL finds Pool's characters where they are,
+## with no copying): the folder the library finds for game `id` (its settings path, the library folder, beside GBR),
+## then its own .CFG's save folder; "" when there's none.
+func _other_game_saves(id: String) -> String:
+	if id == "" or OriginalBugs.lab_run():     # the checks compare with the original's list: its own folder only
+		return ""
+	var config := ConfigFile.new()
+	config.load(GameData.SETTINGS_PATH)
+	for g in GameLibrary.supported_games():
+		if String(g.get("id", "")) == id:
+			var path := GameLibrary.find_folder(g, config)
+			return GameData.save_folder(path, g) if path != "" else ""
+	return ""
+
+
 func _add_cfg() -> Dictionary:
 	return GameData.game().get("party_add", {})
 
@@ -965,31 +980,39 @@ func _scan_source(src: Dictionary) -> Array:
 	var members := {}
 	for m in party:
 		members[(m as PartyMember).name.left(15)] = true
+	var folders := [GameData.save_folder(game_path)]     # the game's save folder (main chat 204, P165)
+	var other := _other_game_saves(String(src.get("also_game", "")))
+	if other != "" and other.simplify_path() != String(folders[0]).simplify_path():
+		folders.append(other)
+	var listed := {}     # the file names listed (P166: one copied into this game's folder too is listed from there)
 	for sc in src.get("scan", []):
-		var saves := GameData.save_folder(game_path)     # the game's save folder (main chat 204, P165)
-		for f in GameData.list_files(saves, String(sc.ext)):
-			var path := GameData.real_path(saves.path_join(f))
-			var d := GameData.read_bytes(path)
-			if d.size() != int(sc.size):
-				continue
-			var name := ""
-			if sc.has("cname"):
-				var at := String(sc.cname).hex_to_int()
-				for i in 16:
-					if at + i >= d.size() or d[at + i] == 0:
-						break
-					name += char(d[at + i])
-			else:
-				for i in mini(d[0], 15):
-					name += char(d[1 + i])
-			if sc.has("npc") and d[String(sc.npc).hex_to_int()] > 0x7F:
-				continue
-			if members.has(name.left(15)):
-				continue
-			var shown := name
-			if sc.has("note") and f.get_basename().length() == 8:
-				shown = name.rpad(15) + String(sc.note) + f[6]
-			out.append({"name": name, "shown": shown, "path": path, "import": String(src.get("import", ""))})
+		for saves in folders:
+			for f in GameData.list_files(saves, String(sc.ext)):
+				if listed.has(f):
+					continue
+				var path := GameData.real_path(String(saves).path_join(f))
+				var d := GameData.read_bytes(path)
+				if d.size() != int(sc.size):
+					continue
+				var name := ""
+				if sc.has("cname"):
+					var at := String(sc.cname).hex_to_int()
+					for i in 16:
+						if at + i >= d.size() or d[at + i] == 0:
+							break
+						name += char(d[at + i])
+				else:
+					for i in mini(d[0], 15):
+						name += char(d[1 + i])
+				if sc.has("npc") and d[String(sc.npc).hex_to_int()] > 0x7F:
+					continue
+				if members.has(name.left(15)):
+					continue
+				var shown := name
+				if sc.has("note") and f.get_basename().length() == 8:
+					shown = name.rpad(15) + String(sc.note) + f[6]
+				listed[f] = true
+				out.append({"name": name, "shown": shown, "path": path, "import": String(src.get("import", ""))})
 	var first: Array = _add_cfg().get("sources", [])
 	if not first.is_empty() and src == first[0] and OriginalSave.char_file_ext() == "":
 		for m in roster:

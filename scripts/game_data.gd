@@ -153,8 +153,9 @@ static func real_path(path: String) -> String:
 ## gameboot, read only), a DOS path such as C:\SAVE\ found under the game's folder or a folder above it (DOSBox's C:
 ## is GOG's Curse folder, so C:\SAVE\ is <game>/SAVE; for Pool it is the folder above POOLRAD, so C:\POOLRAD\ is the
 ## game's own). The game's folder when there is no such file or the folder isn't there (the lab's copies have none).
-static func save_folder(game_path: String) -> String:
-	var cfg: Dictionary = game().get("cfg", {})
+## `g`: another game's game.json (P166: Curse's ADD > POOL reads Pool's own save folder); the open game's by default.
+static func save_folder(game_path: String, g: Dictionary = {}) -> String:
+	var cfg: Dictionary = (g if not g.is_empty() else game()).get("cfg", {})
 	if game_path == "" or cfg.is_empty():
 		return game_path
 	var file := real_path(game_path.path_join(String(cfg.get("file", ""))))

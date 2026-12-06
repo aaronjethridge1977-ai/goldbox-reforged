@@ -70,7 +70,7 @@
 		"prompt": "ADD FROM WHERE?",
 		"sources": [
 			{"word": "CURSE", "scan": [{"ext": "GUY", "size": 422, "npc": "0xF7"}]},
-			{"word": "POOL", "import": "pool", "scan": [{"ext": "CHA", "size": 285, "npc": "0x84"}, {"ext": "SAV", "size": 285, "npc": "0x84", "note": "FROM SAVED GAME "}]},
+			{"word": "POOL", "import": "pool", "also_game": "poolrad", "scan": [{"ext": "CHA", "size": 285, "npc": "0x84"}, {"ext": "SAV", "size": 285, "npc": "0x84", "note": "FROM SAVED GAME "}]},
 			{"word": "HILLSFAR", "import": "hillsfar", "scan": [{"ext": "HIL", "size": 188, "cname": "0x4"}]}
 		],
 		"exit": "EXIT",
