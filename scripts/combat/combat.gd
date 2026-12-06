@@ -311,6 +311,13 @@ func _end_round() -> void:
 	# the original's troll 21 HP at draw 2972 where ours' had 24.)
 	_count_enemy_health()
 	_regenerate()
+	# A charm's handler runs at each round's end too (Curse: Talonius' Curse effhndlr.pas EffCharm, read only, every
+	# call but the removal sets the fight's one morale value to 100), so a charmed figure on the field leaves 100 for
+	# the next step roll (_step_morale; Pool has no step roll, so this reads nowhere there). Combat Chat 118.
+	for f in combatants:
+		if f.who.has_affect(CombatSpells.EFFECT_CHARM):    # every figure in the list, down or not
+			combat_morale = 100
+			break
 	if magic:
 		# Each figure in a Stinking Cloud saves (GAME.OVR 0xA0CE, after category 0x13). Curse (game.json curse_stink):
 		# none, its EndOfRound runs ConsiderTerrainEffects with flag 0, which skips the stinking cloud (Talonius' Curse

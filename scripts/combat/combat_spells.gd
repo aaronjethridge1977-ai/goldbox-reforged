@@ -1483,6 +1483,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				c.combatants[j].team = me.team
 				c.combatants[j].quick = true
 				c.combatants[j].target = -1
+				c.combat_morale = 100    # the charm's handler, run by the spell (Curse's step roll reads it)
 				c.message.emit("%s IS CHARMED" % t.name)
 		79, 81 when weighted_pick(id):
 			_weighted_effects(i, id, targets, dur, lvl)
@@ -1937,6 +1938,7 @@ func _weighted_effects(i: int, id: int, targets: Array[int], dur: int, lvl: int)
 				c.combatants[j].target = -1
 				if t.morale <= 0x7F:
 					SpellCaster.set_control(t, 0xB3)
+			c.combat_morale = 100    # the handler's every call (Talonius' Curse EffCharm, read only): see _end_round
 			break
 
 
