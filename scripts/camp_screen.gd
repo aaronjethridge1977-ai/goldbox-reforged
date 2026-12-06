@@ -268,10 +268,10 @@ func open_start_memorize(party: Array[PartyMember], table: SpellTable) -> bool:
 	return true
 
 
-## Whether `m` has a free slot for a spell in its book (cleric and magic-user, levels 1-3).
+## Whether `m` has a free slot for a spell in its book (cleric and magic-user, levels 1-3; Curse 1-5).
 func _can_learn(m: PartyMember) -> bool:
 	for id in range(1, SpellTable.named_count() + 1):
-		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= 3 \
+		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level() \
 				and m.slots_left(spells, spells.spell_class(id), spells.level(id)) > 0:
 			return true
 	return false
@@ -716,8 +716,8 @@ func _draw_list() -> void:
 		for c in 2:
 			var counts := PackedStringArray()
 			var any := false
-			for l in range(1, 4):
-				if m.spell_slots[c][l - 1] > 0:
+			for l in range(1, m.top_level() + 1):
+				if m.slots(c, l) > 0:
 					any = true
 					# Two characters at most: the original's count is a two-character string, so ORIGINAL'S BUGS' wrapped
 					# 255 prints "25" (main chat 162, Talonius' Pool v1.3: DisplaySpellSlots' String[2]; main's bug 27).
@@ -1273,7 +1273,7 @@ func _open_list(kind: String) -> void:
 			if m.status != PartyMember.STATUS_OKAY or not m.has_slots():
 				return
 			for id in range(1, SpellTable.named_count() + 1):
-				if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= 3:
+				if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level():
 					ids.append(id)
 		"cast":
 			if m.status != PartyMember.STATUS_OKAY:

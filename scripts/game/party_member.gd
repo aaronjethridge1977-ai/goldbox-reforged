@@ -528,7 +528,40 @@ func _curse_caster_level(table: SpellTable, id: int) -> int:
 
 
 func knows(id: int) -> bool:
-	return id > 0 and id <= spell_book.size() and spell_book[id - 1] != 0
+	if id > spell_book.size():
+		# Curse's spells past the engine's 56 (its 4th and 5th levels: 58-100) are known in the game record's own list
+		# (record.json "spells known": 100 bytes from 0x79; main chat 205).
+		var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
+		var at := 0x79 + id - 1
+		return id <= 100 and at < g.size() and g[at] != 0
+	return id > 0 and spell_book[id - 1] != 0
+
+
+## The highest spell level a caster can hold slots at: 3 (Pool), 5 in a game whose record keeps five (Curse's
+## training slot_levels; main chat 205: P169's film, TOMAS's CAN MEMORIZE 6 6 3 2 1).
+func top_level() -> int:
+	var n := int(GameData.game().get("training", {}).get("slot_levels", 3))
+	return n if n > 3 and get_meta(GAME_RECORD_META, PackedByteArray()).size() >= 0x12D + 15 else 3
+
+
+## Spell slots of `spell_class` (0 cleric, 1 magic-user) at `level`: levels 1-3 the engine's, 4-5 the game record's
+## (Curse's three lists of five from 0x12D: cleric, druid, magic-user; class_change spell_slots_at).
+func slots(spell_class: int, level: int) -> int:
+	if spell_class < 0 or spell_class > 1 or level < 1:
+		return 0
+	if level <= 3:
+		return int(spell_slots[spell_class][level - 1]) if spell_class < spell_slots.size() else 0
+	if level > top_level():
+		return 0
+	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
+	var at := 0x12D + (0 if spell_class == 0 else 10) + level - 1
+	return g[at] if at < g.size() else 0
+
+
+## How many spells the record holds: Pool's 21, Curse's 84 (RecordMap's packed list).
+static func memory_size() -> int:
+	var pf := RecordMap.packed_field()
+	return int(pf[1]) if not pf.is_empty() else 21
 
 
 func ready_spells() -> Array[int]:
@@ -660,28 +693,28 @@ func learning_spells() -> Array[int]:
 
 ## Free slots for spells of `spell_class` at `level`, counting those being memorized.
 func slots_left(table: SpellTable, spell_class: int, level: int) -> int:
-	if spell_class < 0 or spell_class > 1 or level < 1 or level > 3:
+	if spell_class < 0 or spell_class > 1 or level < 1 or level > top_level():
 		return 0
 	var used := 0
 	for s in memorized:
 		var id := s % LEARNING
 		if table.spell_class(id) == spell_class and table.level(id) == level:
 			used += 1
-	var left: int = spell_slots[spell_class][level - 1] - used
+	var left: int = slots(spell_class, level) - used
 	if left < 0 and OriginalBugs.on():
 		# The original's bug 27 (main chat 162, DOSBox; Talonius' Pool v1.3 camp.pas SpellSlotsRemaining): the count is a
 		# byte, so a caster holding more spells at a level than his slots there (a level drain lowers the slots and
 		# keeps the spells) has 256 less that many left and MEMORIZE takes more (BROTHER SEAN, slots poked 3 -> 1 with
 		# two Cure Light Wounds held: CAN MEMORIZE 25, i.e. "255" in two characters; two Resist Cold taken). The
 		# record holds 21 spells; past them the original writes beyond its array: ours stops there.
-		return mini(left & 0xFF, maxi(21 - memorized.size(), 0))
+		return mini(left & 0xFF, maxi(memory_size() - memorized.size(), 0))
 	return left
 
 
 func has_slots() -> bool:
 	for c in 2:
-		for l in 3:
-			if spell_slots[c][l] > 0:
+		for l in range(1, top_level() + 1):
+			if slots(c, l) > 0:
 				return true
 	return false
 
