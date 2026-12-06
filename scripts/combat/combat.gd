@@ -983,6 +983,8 @@ func shoot(i: int, j: int) -> void:
 		need -= script_hit_mod(am)
 		var d20 := roll(1, 20, "%s shoots %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
+		if d20 > 1 and blinked(j):
+			free_miss = true
 		# A roll that misses a helpless target (the effects 0xBA:0xB73 tests, DS:0x286C: 51, 52, 53, 31) hits anyway
 		# (GAME.OVR 0x13ED3), so one made helpless by an earlier blow of the same attack is struck (a ghoul's bite).
 		var hit := (d20 != 1 and (d20 == 20 or d20 >= need) and not free_miss) or CombatSpells.held(tm)
@@ -2073,6 +2075,8 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		var need: int = am.thac0 - ac - bonus - SpecialAffects.hit_bonus(am, tm) - script_hit_mod(am)
 		var d20 := roll(1, 20, "%s to hit %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
+		if d20 > 1 and blinked(j):
+			free_miss = true
 		# A roll that misses a helpless target (the effects 0xBA:0xB73 tests, DS:0x286C: 51, 52, 53, 31) hits anyway
 		# (GAME.OVR 0x13ED3), so one made helpless by an earlier blow of the same attack is struck (a ghoul's bite).
 		var hit := (d20 != 1 and (d20 == 20 or d20 >= need) and not free_miss) or CombatSpells.held(tm)
@@ -2409,8 +2413,8 @@ func _enemy_of(c: Dictionary, j: int) -> bool:
 ## target, then category 0 on the attacker, either setting DS:0x681E; Combat Chat 4): not a
 ## figure under Invisibility (0x19) unless the attacker sees invisible (0x18, Tyranthraxus),
 ## nor one under Disappearance (0x47); a vampire (0x7E) not one with a readied mirror or wooden
-## holy symbol. (0x25, the phase spider's blink, also refuses when its fight record's +3 is
-## above 0: not built.)
+## holy symbol; in Curse, a blinking figure with no initiative left (blinked, below). (Pool's 0x25, the
+## phase spider's blink, refuses when its fight record's +3 is above 0: not built.)
 func targetable(i: int, j: int) -> bool:
 	if i == j:
 		return true
@@ -2420,7 +2424,24 @@ func targetable(i: int, j: int) -> bool:
 		return false
 	if t.has_affect(0x47):
 		return false
+	if blinked(j):
+		return false
 	return not SpecialAffects.repels(a, t)
+
+
+## Curse: a blinking figure (0x25: the phase spiders, Blink) is out of reach once it has no initiative left this
+## round, its turn over (game.json curse_blink): the can-target test refuses it and an attack roll on it misses
+## (Talonius' Curse EffBlinking, conditions 1 and 16, read only: initiative 0; EndActions clears it at the turn's
+## end, so a figure in its own turn still has it). Pool v1.3's handler tests the reverse (above 0): not built.
+## DOSBox: 6.64's phase spiders, seed 11111111, draw 167: GARRET's 13 missed a spider that had acted (Combat Chat 119).
+func blinked(j: int) -> bool:
+	if j < 0 or j >= combatants.size() or not GameData.game().get("curse_blink", false):
+		return false
+	var t: Dictionary = combatants[j]
+	if not (t.who as PartyMember).has_affect(0x25):
+		return false
+	var ini: int = int(t.get("init_was", 0)) if j == active else int(t.get("init", 0))
+	return ini <= 0
 
 
 ## Line of sight between two cells: a straight line across the grid (the original's own
@@ -2654,6 +2675,7 @@ func _ai_begin(i: int) -> void:
 	var c: Dictionary = combatants[i]
 	c.ai = true
 	c.tries = 0
+	c.last_pass = false
 	c.sick_stop = false
 	c.fails = 0
 	c.last_step = 8
@@ -3347,12 +3369,22 @@ func ai_act() -> bool:
 			return false
 		c.tries += 1
 		if c.tries > 20 or c.down:
+			if c.get("last_pass", false):
+				return false
 			guard(active)
-			return false
+			# Curse: the pass that ends the round at the limit still seeks a blow, as the next pass would (Talonius'
+			# Curse AiMoveAttack, read only: FinishRound, then the pick from those in range; DOSBox: 6.64's spiders,
+			# seed 11111111, draw 375, FAELAR's 21st d2 pick). Pool's loop reads the same in Talonius' Pool v1.3: not
+			# built for Pool (unseen there). Ours' guard spends the attacks, so a good last pick strikes nothing (not seen).
+			if c.down or not GameData.game().get("ai_last_pass", false):
+				return false
+			c.last_pass = true
 		# The original's turn loop (GAME.OVR 0xAD72) finds a target first each time round
 		# (0x15FDF: kept if it still stands, else a new pick); ours did only when nothing was in
 		# reach (lab, side chat 5: Darkstar's dart killed its kobold mid-volley, and the next
 		# dart's d17 target pick was missing).
+		if c.get("last_pass", false) and not _enemy_of(c, c.get("target", -1)):
+			return false
 		if not ran_out and not _enemy_of(c, c.get("target", -1)) and not find_target(active, true):
 			guard(active)
 			return false
@@ -3376,6 +3408,11 @@ func ai_act() -> bool:
 		# for roll in side chat 2, with the target lists nearest first.)
 		if not _enemy_of(c, t) or combatants[t].team == 0 or not _within(active, t, reach):
 			t = -1
+		# Curse: a kept target it can't target now (a blinked phase spider, its turn over) is not struck; a pick from
+		# those in reach follows (Talonius' Curse AiMoveAttack: CanTarget before the range test, read only; DOSBox: 6.64's
+		# spiders, seed 11111111, draw 1582: ALWYN's d2 after the second pass's unchecked pick).
+		elif blinked(t):
+			t = -1
 		if t < 0:
 			# The ones to pick from: every enemy within reach, clear shot or not (GAME.OVR
 			# 0xB90F, the same count as for spells; lab: Phineas's darts had four to pick
@@ -3389,6 +3426,8 @@ func ai_act() -> bool:
 						range_of(c, combatants[j]) <= reach and clear_line(c, combatants[j]).y == 1):
 					near.append(j)
 			if near.is_empty():
+				if c.get("last_pass", false):
+					return false
 				if not find_target(active):
 					guard(active)
 					# The guard (0xB948 -> 0xBB0F) leaves the action's "going on" flag set, so the action returns
@@ -3419,6 +3458,13 @@ func ai_act() -> bool:
 				t = SmartQuick.weakest(self, active, near)
 			else:
 				t = near[roll(1, near.size(), "%s picks who to hit" % c.who.name) - 1]
+				# Curse: a pick neither next to it nor one it can target (a blinked phase spider) is no blow; the turn
+				# loop goes round again (Talonius' Curse AiMoveAttack: in range when the distance is 1 or CanTarget,
+				# read only; DOSBox: 6.64's spiders, seed 11111111, draws 355-375: FAELAR's 21 d2 picks, no shot).
+				if blinked(t) and not touching(c, combatants[t]):
+					if c.get("last_pass", false):
+						return false
+					continue
 			if OS.has_environment("APDBG"):
 				var ns := ""
 				for j in near:
