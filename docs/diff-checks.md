@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 205: 811, 812 (Curse: MEMORIZE to the 5th level); the desk's P169-P173: MODIFY, the pending list, the areas' names
+## Chat 205: 811-814 (Curse: MEMORIZE to the 5th level; 6.69 Hillsfar's SEARCH AREA; 6.64 the glen); the desk's P169-P173: MODIFY, the pending list, the areas' names
 
 **Desk items (Jeremy playing Curse).** Each against DOSBox; lab `data/c205/p170`, `p169`, `p171`, `p173`.
 - **MODIFY CHARACTER (P170's look; a difference: input, Curse main path; fixed):** the original's MODIFY opened for
@@ -198,6 +198,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   types (DOSBox `p173/u00.png`, check 677's start, Tilverton's crossroads: "YOU HEAR, 'THE WOMAN IN THE GREE" typing);
   second look, the reconstruction: EclPrint never touches row 24 (the PRESS ENTER prompt replaces it). Ours the same
   (Pool's: chat 117).
+
+- **813 (none found):** 6.69 from `city11` (city5's start with [4A9B] and [4A9C] = 11: bytes 0x337, 0x339): SEARCH
+  AREA, YOU HAVE FOUND AN EERIE BLOCK OF RUINS, nine steps with turns (no event under 11111111); frames equal but the
+  mini-map.
+- **814 (none found):** 6.64 from 745's start (13,14 S): the knights (WAIT, ADVANCE, PARLAY), back, then north past
+  12,10 (event 19) to 12,8; the next step: AS YOU ENTER, SPIDERS COME OUT OF THE SOLID WALLS (a fight: to Combat).
+- **4.34's teleporter (not reached):** from 741's start the only way to 0,0 passes 0,6, the gryphons' placed fight
+  ([4C05] bit 32, ECL4.34 8E06); 741's start with byte 0x60B |= 32 (`gryph`) still met them: not settled (Combat asked
+  for a won save; or read the cell live).
 
 ## Chat 204: 774-789, 810 (Curse: Yulash 3.16, the commander, the garrison's squares, the checkpoints, the town's south; 3.21 from Voonlar's and Phlan's edges); Curse's window reads the race; the arrival's place line after a refresh
 
