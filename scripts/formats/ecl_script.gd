@@ -145,6 +145,8 @@ static func press_text() -> String:
 ## - rob_item_chance_third: ROB's item chance is its third operand (EclRob; Pool's handler reads the second twice).
 ## - load_char_not_found: a LOAD_CHAR past the list's end makes the next read of the condition cell (0x100) give 0
 ##   once (EclLoadCharacter, SpecialReadZ1).
+## - window_reads_race: the character window's 0x72 reads the member's race (SpecialReadZ1; Pool's window read has
+##   no case for it: a plain cell, 0).
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))

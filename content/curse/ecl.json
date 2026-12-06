@@ -50,6 +50,8 @@
 		"_about_item_saves_every": "Main chat 201 (check 757, DOSBox: the ruins' doorway collapse, DAMAGE 192 with a save: NESSA's d20 of 10 against 11 saved with her Ring of Prot. +3, save byte 3; Talonius' Curse charhlp.pas AddItemArmorAdjust and fxengine.pas RollSavingThrow, read only): every readied item of armour code 0 (rings too) adds its record byte 51 to the wearer's saves. Without it (Pool, Talonius' Pool charhlp.pas ArmorAdjustHelper): the best ring's larger of plus and byte 51, once, and the other code-0 items' byte 51.",
 		"rob_item_chance_third": true,
 		"load_char_not_found": true,
+		"window_reads_race": true,
+		"_about_window_reads_race": "Main chat 204 (check 784, DOSBox: Yulash's sinkhole at 8,15, 3.16 B4D3: a dwarf, race 1, gets +1 on the notice roll; the original's DURGIN noticed on a draw of 71, so 75%; ours read [6B72] as 0 and the party fell; Talonius' Curse eclmenu SpecialReadZ1, read only, has 0x72 read the race): the character window's 0x72 is the member's race. Pool's window has no case for it (a plain cell, 0).",
 		"damage_lights_current": true,
 		"_about_damage_lights_current": "Main chat 199 (check 741, the Cave of the Beholder's gas trap; Talonius' Curse EclInflictDamage, read only): each hit redraws the party list lit on the current member (the LOAD_CHAR walk's last).",
 		"script_bank_cleared": true,

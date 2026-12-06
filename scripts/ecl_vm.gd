@@ -843,6 +843,8 @@ func _char_get(off: int, whole := false) -> int:
 		return coins & 0xFF if off == base else (coins >> 8) & 0xFF
 	if off >= 0xA5 and off <= 0xAC:
 		return m.thief_skill(tables, off - 0xA5) if tables != null else 0
+	if off == 0x72 and EclScript.rule("window_reads_race"):
+		return m.race_id      # Curse (rule window_reads_race; Pool's window has no case for it, below)
 	match off:
 		0x18: return m.stats[4]
 		# Not 0x72 (race): the original's window read (GAME.OVR 0x7C8F) has no case for it, so
