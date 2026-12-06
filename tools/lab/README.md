@@ -215,6 +215,14 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 207:** copies in `data/c207/` (`data/c206/cp207.py`, with chat 206's `gryph2`-`ck204` added). Restarted after
+the 14:50 power cut: Xvfb :99 (pid 11893) and :98 (12689) started by hand (`lab.py` needs :99 even to read a png).
+Starts `city53a`-`city53c` (5.53's three entries; docs/diff-checks.md "Chat 207"); `oursC.sh` (ours windowed,
+Curse, :98), `oursCH.sh` (the same headless; its work dir `/tmp/oc207` holds a `GBR_TR=1` instruction trace in
+its copy of ecl_vm.gd: engine addresses, a Curse script's 0x8000 is 0x9900); `map53.txt` (GEO5 block 53's walls and
+events, by `p205s/proj/map53.gd`). Work dirs `ck205` (the first look), `ck206`-`ck208` (818-820). `wtb`: a worktree
+at origin/main before the fix. `curse_list16.txt` (676-789, 810-820; dck_curse.sh reads it).
+
 **Chat 206:** copies in `data/c206/` (`data/c205/cp206.py`, with chat 205's `chk811`-`chk814 p169`-`ck188` added).
 **Curse ECL addresses in a save:** the first bank is 0x4B00-0x4EFF (Talonius' Curse GbvmZone): byte 1 + 2 x (a -
 0x4B00); the `curse/ECL*.txt` dumps print Curse's own addresses, tools/dis.gd's the engine's (0x4900 for 0x4B00).

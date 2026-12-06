@@ -172,6 +172,24 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 207: 818-820 (Curse: Hap's wilderness caves 5.53, its three entries)
+
+Each against DOSBox (dice 11111111), the original's side by `data/c207/mk.sh`; frames by `scr.sh`.
+- **Starts:** `city53a`, `city53b` (city5 with [4C9B] = [4C9C] = 1 / 2 at bytes 0x337 / 0x339 and the 1.81 travel
+  script's SEARCH AREA patched in the save's image at 0x8478: WRITE 3 -> 5 at [7F12], NEW_ECL 21 -> 53, as 1.80's own
+  0x8655 path); `city53c` (the same with 8, and 1.81's `COMPARE [4C9B], 6` at 0x824C made 8: 1.81 sends only
+  locations up to 6 to 0x8478). 5.53's init picks the cave by location (1: A DANK CAVERN at 2,8 W; 2: A DARK PIT and
+  8: A TWISTING CAVERN, both 2,4 N), then the torn-up party's text.
+- **818 (game state; Curse, new area; fixed):** `city53a`: the entry, then 13 moves through the maze's doors (7,5,
+  6,5, 2,8 ...). The original's first walking view after the texts is already another square: 5.53's on-move runs
+  straight after the init (Talonius' Curse eclvm.pas NewEclDone: entries 5, then 1 and 2; read only) and, the party
+  facing a maze door (wall type 15), sends it through by the event's table (ECL5.53 84CF: 0xC04B / 0xC04C, CALL
+  0x2E10) to 7,5 W. Ours ran the on-move too but its arrival then wrote the init's square back before the square's
+  event (main.gd `_arrival_event`): the party stayed at 2,8 and the maze ran on from the wrong square. Fixed: the
+  arrival takes the square the on-move left. MATCH; 16 frames equal but the mini-map; DIFFERS on origin/main.
+- **819, 820 (the same fix):** `city53b` (the dark pit: moved to 3,7 at once) and `city53c` (the twisting cavern:
+  2,3), 10 moves each. MATCH, 14 frames each equal but the mini-map; both DIFFER on origin/main.
+
 ## Chat 206: 815-817 (Curse: 4.34's teleporter and the elf's pouch; 4.37 Dagger Falls' magic shop and the manor)
 
 Each against DOSBox (dice 11111111), the original's side by `data/c206/mk.sh`; frames by `scr.sh`.
