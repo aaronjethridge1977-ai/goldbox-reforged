@@ -270,6 +270,15 @@ static func poison_con_effect() -> int:
 static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: int = 0,
 		caster_level: int = -1) -> bool:
 	if magic_resists(m, spell_level, roll_d100, caster_level):
+		# Curse runs every condition-9 handler after magic resistance cancels the effect: the elf's and half-elf's d100s
+		# are still drawn (Talonius' Curse fxengine.pas TriggerEffectsWithCondition 9, effhndlr.pas MagicResistance,
+		# NullifyAttack, read only; DOSBox: Combat Chat 116's br116a, Hap's barn, draws 1160-1161: a dark elf mage's
+		# magic resistance, then its 90% roll, against a Stinking Cloud's nausea).
+		if curse_magic_resistance():
+			if m.has_affect(0x6B):
+				roll_d100.call()
+			if m.has_affect(0x7C):
+				roll_d100.call()
 		return true
 	var mind := type == SLEEP or type == CHARM
 	if mind and (m.has_affect(0x6C) or m.has_affect(0x7D)):
