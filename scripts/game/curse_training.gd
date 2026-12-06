@@ -69,6 +69,15 @@ static func earlier(m: PartyMember) -> int:
 	return 1 if dual_level(m) > level_at_change(m) else 0
 
 
+## RecalcClericSlots with its rebuild (MODIFY's KEEP; main chat 205): the spell slots worked out again from the levels
+## and Wisdom, in the game record and the engine's.
+static func recalc_slots(m: PartyMember, t: ClassTables, spells: SpellTable) -> void:
+	var g := _g(m).duplicate()
+	_slots(m, t, spells, g, earlier(m))
+	if not g.is_empty():
+		m.set_meta(PartyMember.GAME_RECORD_META, g)
+
+
 static func _capped(m: PartyMember, c: int, level: int) -> bool:
 	for cap in cfg().get("caps", []):
 		if int(cap[0]) == m.race_id and int(cap[1]) == c and int(cap[3]) == level:
