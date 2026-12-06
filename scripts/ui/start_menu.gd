@@ -53,6 +53,7 @@ var _wipe_src: Image
 var _wipe_img: Image
 var _wipe_t := -1.0
 var _logo_t := 0.0
+var _opened_ms := 0      # when open() ran (P162: input queued during the load is dropped)
 
 
 func open(path: String, quick: bool) -> void:
@@ -81,8 +82,9 @@ func open(path: String, quick: bool) -> void:
 	if _title_pic == null:
 		_title_pic = _title_block(dax, 2)
 	_saves.clear()
+	_opened_ms = Time.get_ticks_msec()
 	for c in "ABCDEFGHIJ":
-		if GameData.exists(game_path.path_join("SAVGAM%s.DAT" % c)):
+		if GameData.exists(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % c)):     # P165: the .CFG's folder
 			_saves.append(c)
 	_continue_slot = _newest_save()
 	_title.visible = true
@@ -117,7 +119,8 @@ func _start_title() -> void:
 func _start_original_credits() -> void:
 	_wipe_t = -1.0
 	_credits_layout = Credits.original_layout(game_path)
-	if _credits_layout.is_empty():
+	# P163 (main chat 204): Curse's GAME.OVR read with Pool's routine gives scraps and no frames, a black screen for 10 s.
+	if _credits_layout.is_empty() or (_credits_layout.get("frames", []) as Array).is_empty():
 		_intro = false
 		_show_menu()
 		return
@@ -231,17 +234,21 @@ func _draw() -> void:
 		g.tile(39, r, 21)
 	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]:
 		g.tile(p.x, p.y, 20)
-	g.text(10, 2, "POOL OF RADIANCE", GameScreen.YELLOW)
+	# The open game's title (P164, main chat 204: Curse's start screen was headed POOL OF RADIANCE), centred as Pool's.
+	var title := String(GameData.game().get("title", "POOL OF RADIANCE"))
+	g.text(18 - title.length() / 2, 2, title, GameScreen.YELLOW)
 	g.text(9, 3, "GOLD BOX REFORGED", GameScreen.CYAN)
 	if _stage == "menu":
+		# P161 (main chat 204): eight items from row 7 ran into the footer (rows 20-21); a long list starts higher.
+		var top := mini(7, 19 - 2 * (_items.size() - 1))
 		for i in _items.size():
 			var s: String = _items[i]
-			g.text(12, 7 + i * 2, s.substr(0, 1), GameScreen.WHITE)
-			g.text(13, 7 + i * 2, s.substr(1), GameScreen.WHITE if i == _sel else GameScreen.GREEN)
+			g.text(12, top + i * 2, s.substr(0, 1), GameScreen.WHITE)
+			g.text(13, top + i * 2, s.substr(1), GameScreen.WHITE if i == _sel else GameScreen.GREEN)
 			if s == "CONTINUE":
-				g.text(22, 7 + i * 2, "(QUICK SAVE)" if _continue_slot == "QUICK" else "(SAVE %s)" % _continue_slot,
+				g.text(22, top + i * 2, "(QUICK SAVE)" if _continue_slot == "QUICK" else "(SAVE %s)" % _continue_slot,
 						GameScreen.CYAN)
-			g.list_line(7 + i * 2, i)
+			g.list_line(top + i * 2, i)
 		g.list_chosen(_sel)
 		g.text(2, 20, "YOUR OWN COPY OF THE GAME'S FILES", GameScreen.CYAN)
 		g.text(2, 21, "PLAYS HERE.", GameScreen.CYAN)
@@ -271,14 +278,28 @@ func _draw() -> void:
 func _input(event: InputEvent) -> void:
 	if not visible or not MouseInput.on() or not _stage in ["logo", "title", "orig_credits"]:
 		return
+	if _queued(event):
+		return
 	var b := event as InputEventMouseButton
 	if b != null and b.pressed and b.button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		MouseInput.press(KEY_ENTER)
 
 
+## P162 (main chat 204, Jeremy): clicks and keys made while the game was loading from the library arrive at once and
+## skipped the title cards he wanted to see. From the library only (the lab's runs drive these screens with keys), the
+## intro takes no input in its first half second.
+func _queued(event: InputEvent) -> bool:
+	if not GameData.from_library or not _stage in ["logo", "title"] or Time.get_ticks_msec() - _opened_ms >= 500:
+		return false
+	get_viewport().set_input_as_handled()
+	return event.is_pressed()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or not event.is_pressed() or event.is_echo():
+		return
+	if _queued(event):
 		return
 	get_viewport().set_input_as_handled()
 	var key := (event as InputEventKey).keycode if event is InputEventKey else KEY_NONE
@@ -424,7 +445,7 @@ func _newest_save() -> String:
 		if SaveListScreen.quick_path != "":
 			best_t = FileAccess.get_modified_time(SaveListScreen.quick_path)
 	for c in _saves:
-		var t := FileAccess.get_modified_time(GameData.real_path(game_path.path_join("SAVGAM%s.DAT" % c)))
+		var t := FileAccess.get_modified_time(GameData.real_path(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % c)))
 		if t > best_t:
 			best = c
 			best_t = t

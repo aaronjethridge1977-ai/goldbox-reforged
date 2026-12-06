@@ -23,6 +23,7 @@ var _art: TextureRect
 var _art_cache := {}         # id -> Image (null: none)
 var _filter: LineEdit
 var _note: Label
+var _opening := false       # a game is opening (P162): no second open
 
 
 ## A run that names its game or its folder (the lab, the checks, the bot, the replays: any argument after `--`, or
@@ -43,6 +44,18 @@ func open_game(id: String, path: String) -> void:
 	config.set_value("launcher", "last_" + id, int(Time.get_unix_time_from_system()))
 	config.save(settings_path)
 	GameData.choose(id, path)
+	# P162 (main chat 204, Jeremy): the game's loading (every picture and map, a few seconds in a debug build) froze the
+	# library with no sign the double click took. Say so at once, take no more clicks, and draw that before the load.
+	_opening = true
+	if _note != null:
+		_note.text = "OPENING %s..." % String(GameData.game().get("title", id)).to_upper()
+	if is_inside_tree():
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		if _tree != null:
+			_tree.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_tree.release_focus()
+		await get_tree().process_frame
+		await get_tree().process_frame
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
@@ -213,6 +226,8 @@ func _on_header(column: int, _button: int) -> void:
 
 
 func _on_activated() -> void:
+	if _opening:
+		return
 	var it := _tree.get_selected()
 	if it == null:
 		return
