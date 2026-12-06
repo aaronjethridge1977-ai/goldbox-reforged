@@ -105,6 +105,11 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 		_sheet = CharacterSheet.new()
 		_sheet.visible = false
 		add_child(_sheet)
+		# VIEW's sheet closed: the menu drawn again, lit as the sheet's menu left the shared highlight (main chat 206,
+		# DOSBox: 4.34's pouch, VIEW then E: SHARE lit, EXIT's place on ITEMS TRADE DROP EXIT; ours kept VIEW lit).
+		_sheet.closed.connect(func() -> void:
+			if visible:
+				_refresh())
 	visible = true
 	_refresh()
 
