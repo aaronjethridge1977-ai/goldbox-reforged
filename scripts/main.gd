@@ -3839,7 +3839,7 @@ func _open_shop() -> void:
 	# Curse's price scale cell (game.json shop.scale_cell; ShopScreen.price_scale); Pool has none.
 	var scale_cell := String(GameData.game().get("shop", {}).get("scale_cell", ""))
 	_shop.price_scale = _vm.read_byte(scale_cell.hex_to_int()) if scale_cell != "" else -1
-	_shop.open(stock, _party, "SHOP", _vm.selected)
+	_shop.open(stock, _party, "SHOP", _vm.selected, _vm.text)
 	_dev_reseed([_shop._rng])
 
 
@@ -3904,8 +3904,23 @@ func _on_temple_closed() -> void:
 		_vm.list_lit = _vm.selected
 		_vm.selected_creature = -1
 	_vm.close_temple()
+	_drop_event_picture()
 	_after_vm()
 	_show()
+
+
+## Main chat 203 (DOSBox, Hap's temple of Sune: lab data/c203/ck157 a3, the 3D view after EXIT where the script
+## stops with no redraw; Talonius' Curse and Pool eclvm.pas, the COMBAT op, read only): after a shop or temple, as
+## after a fight, the original goes back to the walking screen and draws the 3D view, so the script's picture is gone.
+## Taking it down sets _pic_drawn as PICTURE 255 would (Pool's scripts take it down right after: no change there).
+## On Curse's overland the village picture stays (DisplayNoncombatInterface's OVERLAND case): not touched.
+func _drop_event_picture() -> void:
+	if _vm.on_overland:
+		return
+	if _event_image != null:
+		_pic_drawn = true
+	_event_image = null
+	_vm.sprite_id = -1
 
 
 ## The walking menu's VIEW is open (the shop shares _sheet).
@@ -4382,6 +4397,7 @@ func _on_shop_closed() -> void:
 		_vm.selected_creature = -1
 	_message.text = ""
 	_vm.close_shop()
+	_drop_event_picture()
 	_after_vm()
 	_show()
 

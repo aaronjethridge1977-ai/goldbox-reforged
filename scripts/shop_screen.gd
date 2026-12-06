@@ -132,7 +132,7 @@ func _init() -> void:
 ## walking screen's) moves the one selected member: the shop opens on it and leaves the last buyer selected
 ## (Combat Chat 23, Player 19's p13a1: the original left New Phlan's arms shop with DORN lit, its last buyer, and
 ## paid at the inn with him; ours opened on ARN and went back to the member lit before).
-func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "SHOP", who: int = 0) -> void:
+func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "SHOP", who: int = 0, text: String = "") -> void:
 	_items = items
 	_party = party
 	_buyer = clampi(who, 0, maxi(party.size() - 1, 0))
@@ -142,7 +142,10 @@ func open(items: Array[GameItem], party: Array[PartyMember], _title: String = "S
 	# open_keeps_lit. Pool's opens on BUY.
 	if not bool(GameData.game().get("shop", {}).get("open_keeps_lit", false)):
 		_pick = 0
-	_note.text = ""
+	# Curse's shop keeps the script's text in the box as it opens (main chat 203, DOSBox: Hap's general store after BUY
+	# SOMETHING, lab data/c203/ck156 a2; Talonius' Curse shop.pas ShopMainMenu draws through DisplayNoncombatInterface,
+	# which leaves the text box alone, read only); game.json shop open_keeps_text. Pool's opens with it empty.
+	_note.text = text if bool(GameData.game().get("shop", {}).get("open_keeps_text", false)) else ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 	_cursor = mini(_opens_at(), maxi(items.size() - 1, 0))
 	_top = _cursor
