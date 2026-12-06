@@ -97,6 +97,33 @@ Black Circle HQ (Ruins location 14), so no training yet. Saves: `p2start/p133a_g
 dragon's square, healed by FIX, the casters' spells partly spent: REST before the HQ). NESSA carries coins: movement 3
 (bank them in town).
 
+**Stretch 3, the Black Circle HQ (Player 134, *seen*; in progress).** The HQ door is **Ruins sub-area 8, (0,2) facing
+S** (the Ruins script's blocked-exit table: sub-area 8's exit 255 runs NEW_ECL 34; the party appears at HQ 8,0). Inside
+(ECL1/GEO1 block 34; the Cluebook's pp.9-11 map matches the GEO events): the gate guards attack at once (the BC are
+hostile since Marcus); bands are rolled on entry (guard posts and the gate: 2-5 troopers, 1-4 veterans, 1-3 warlocks,
+1-2 necromancers; 6 to 19 seen), so **reload until a small band, buff, Magic Missile the casters first** (a hit caster
+loses its spell), holds on the fighters. **Resting:** the Ruins check for an interruption only every 160 rest ticks
+(~13 hours) at 30% (the Ruins' on-rest sets 7ED2 = 12 x 4CF4 - 120, 7ED3 = 5 x 4CF4 + 20; 4CF4 = 2 here; the rebuild's
+rest loop), so a rest at the HQ door works with a reload on interruption; **walking a spent party through the Ruins
+does not** (three wipes and two deaths to road bands). Once the commander's office (10,5) is taken, **its teleporter
+(10,6) opens the Well's building 16 portal**: HQ office <-> Well (14,14) <-> Well (1,1) <-> town archway (3,0); the Well
+is a safe rest (its dragon dead). Done: the gate (try 4 of a reload series), the guard post (9,5), **the commander**
+(BC Lord, 4 troopers, 3 veterans, 2 necromancers: two Long Swords +2, Bracers AC 6 x2, Short Sword +1, Mace +1, a mage
+scroll, 30 gems, 4 jewellery), the office (key, journal 16, 45), the secret door (8,4: LOOK with the key), the locked
+door (8,7: DURGIN picks it; it relocks after a reload), the alarm, the clerk twice (SOOTH HER: journal 69, 55, 49, 40),
+the flame sphere (3,10: TOMAS's Dispel Magic, 50%), **the magic mouth** (1,12: 4 veterans, 2 lords, 2 necromancers, a
+wizard; they start 5-10 squares off: NESSA's two Fireballs on the casters in round 1; won on the third try). Feeblemind
+(necromancers) was cured free at the temple (HEAL). In town: all coins to the vault (POOL at 7,9), spares sold (~59,000:
+five Bracers AC 6, Shields +1, leathers, spare maces and swords; Leather +5 and Dagger +2 kept), the old man (journal
+17, no scroll). **Trained early** (everyone eligible; the marker's levels): GARRET fighter 10, ALWYN and TOMAS cleric
+10, **NESSA MU 11, learning Minor Globe of Invulnerability** (it stops the casters' Lightning Bolts; Dimension Door is
+on the library's scrolls, to scribe). DURGIN (210,312: thief 11 at 220,001) and KELVAN (300,763) not yet. Party order
+now GARRET, DURGIN, KELVAN in front, ALWYN, TOMAS, NESSA behind (KELVAN lost every turn behind). Left: the practice
+room (7,9: 5 veterans, 2 lords, 3 necromancers, a wizard, mixed in among the party at the start; **every path south
+runs through it**; lost six tries before training), the library (7-8,12-13: scrolls, no guards), the illusion (9,15),
+the guard posts (10,11), (12,10), the hatchling pool and the Inner Sanctum (13-14,14-15). Saves: `p2start/p134a_gate`,
+`p134b_post`, `p134c_commander`, `p134d_town`, `p134e_mouth`, **`p134f_trained`** (slot J, in town, rested).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
