@@ -842,8 +842,13 @@ func is_large() -> bool:
 	return size > 0x80 or (size & 7) > 1
 
 
+## Signed, as both games keep their class levels (ShortInt: Talonius' Pool v1.3 and Curse TCreature.classLevels, read
+## only): Curse's phase spider holds 255 (-1) there and is no thief (Combat Chat 119: 6.64's spiders, seed 22222222,
+## draw 469: ours backstabbed TOMAS for 195; the original drew his save against the poison).
 func thief_level() -> int:
-	return raw[0x9C] if raw.size() > 0x9C else 0
+	if raw.size() <= 0x9C:
+		return 0
+	return raw[0x9C] - 256 if raw[0x9C] > 127 else raw[0x9C]
 
 
 const STATUS_ANIMATED := 1
