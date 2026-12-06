@@ -429,6 +429,12 @@ var place_drawn := {}
 ## is held in place_drawn, and a CALL with nothing pending keeps it.
 var draw_dirty := false
 var place_hold := false
+## Main chat 206 (DOSBox, Curse's travel script 1.80 at Dagger Falls: CLEAR_BOX, NEW_ECL 37; 4.37's init loads its map
+## and pieces and asks SHOP EXPLORE under "7,15 E 09:27"): Curse's arrival redraw after both loads wants a member list
+## pick up (Talonius' Curse eclvm.pas EclLoadFiles, charSelectActive, read only), which CLEAR_BOX clears, so the line
+## CLEAR_BOX drew stays into the new block. box_line: that line's text; box_line_kept: it, when NEW_ECL came next.
+var box_line := ""
+var box_line_kept := ""
 ## Chat 121 (GAME.OVR 0x403E, 0x19BA): entering an area, the original redraws the whole screen, place line and all
 ## (START.EXE 0x34AB), as soon as the init has run both a LOAD_AREA_MAP and a LOAD_AREA_DECO (flags DS:0x4433/0x4434
 ## under 0x4432), else after the init. begin_arrival() before the init; arrival_hide is 0x49FB at that redraw
@@ -1837,6 +1843,9 @@ func _exec(ins: Dictionary) -> void:
 				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
 				_box_blank = true
 				view_blank = true
+				box_line = "%s %s" % ["NESW"[read_byte(PARTY_DIR) & 3], GameClock.text(self)]
+				if read_byte(0x49FB) == 0:
+					box_line = "%d,%d %s" % [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, box_line]
 				if place_hold:
 					place_drawn = {}    # the place line redrawn as 0x49FB now stands (main chat 206)
 					place_hold = false
@@ -1989,6 +1998,7 @@ func _exec(ins: Dictionary) -> void:
 			place_back_at_rest = not place_blank.is_empty()   # kept blank into the new area (chat 117)
 			row24_left = ""
 			new_ecl = _value(a[0])
+			box_line_kept = box_line if prev_op == "CLEAR_BOX" and bool(GameData.game().get("clear_box_redraws", false)) else ""
 			state = State.NEW_ECL
 			# Combat Chat 28, GAME.OVR 0x404E: entering the new block clears the script-pick flag (0x4430), so
 			# a LOAD_CHAR before NEW_ECL is never undone: the member it left stays selected (8:13's DO YOU
