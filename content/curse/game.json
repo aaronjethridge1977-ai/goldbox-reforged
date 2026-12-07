@@ -16,7 +16,7 @@
 	"cfg": {"file": "CURSE.CFG", "save_line": 3},
 	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
 	"menus": {"enter_takes_lit": true, "inverse_highlight": true, "first_word_on_open": true, "camp_has_fix": true, "memorize_title_rope": false, "view_title": "", "display_list": true},
-	"speaker": {"_about": "The PC-speaker driver in START.EXE (unpacked): its note table's offset in the driver's segment (Pool's 0x3AD; the rest of the layout is Pool's; Combat Chat 121: the code's mov si,0170h and mov ax,[si+04A2h]). plays_out: each sound plays to its end or until the next starts (no 0.1 s cut: DOSBox, Combat Chat 121).", "notes": "0x2F0", "plays_out": true},
+	"speaker": {"_about": "The PC-speaker driver in START.EXE (unpacked): its note table's offset in the driver's segment (Pool's 0x3AD; the rest of the layout is Pool's; Combat Chat 121: the code's mov si,0170h and mov ax,[si+04A2h]). plays_out: each sound plays to its end or until the next starts (no 0.1 s cut: DOSBox, Combat Chat 121). missile: a missile's flight sound by its item type (AnimateMissile; Pool's is 6 for all).", "notes": "0x2F0", "plays_out": true, "missile": {"9": 12, "21": 12, "100": 12, "28": 12, "31": 12, "73": 12, "2": 9, "7": 9, "20": 9, "85": 6, "86": 6, "101": 6, "47": 6, "98": 6, "else": 9}},
 	"item_spell_direct": true,
 	"spell_list_counts": true,
 	"clutter": false,
