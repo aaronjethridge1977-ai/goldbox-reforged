@@ -84,6 +84,7 @@ const MAGIC_MENU := ["CAST", "MEMORIZE", "SCRIBE", "DISPLAY", "REST", "EXIT"]
 const ALTER_MENU := ["ORDER", "DROP", "SPEED", "ICON", "PICS", "EXIT"]
 const SAVE_LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 ## The rest menu: [text, column, hot letter's place in the text].
+## Pool's; a game's own comes from game.json camp_rest.menu, [text, column, hot letter's place, role] (_rest_table).
 const REST_MENU := [["REST", 0, 0], ["DAYS", 7, 2], ["HOURS", 12, 0], ["MINS", 18, 0],
 	["INC", 25, 0], ["DEC", 29, 0], ["EXIT", 35, 0]]
 const YES_NO := ["YES", "NO"]
@@ -668,12 +669,17 @@ func _draw_rest(with_menu := true) -> void:
 		_scr.text(12 + 3 * i, 17, "%02d" % parts[i], GameScreen.WHITE if lit else GameScreen.GREEN)
 		if i < 2:
 			_scr.text(14 + 3 * i, 17, ":", GameScreen.GREEN)
-	for i in (REST_MENU.size() if with_menu else 0):
-		var it: Array = REST_MENU[i]
+	var table := _rest_table()
+	for i in (table.size() if with_menu else 0):
+		var it: Array = table[i]
 		var s: String = it[0]
 		var hot: int = it[2]
+		if i == EclVM.menu_lit(table.size()) and GameScreen.inverse_highlight():
+			# Curse: the lit word in inverse, resting or not (main chat 217, DOSBox: REST and ADD lit; check 845).
+			_scr.text_inverse(it[1], 24, s, GameScreen.WHITE)
+			continue
 		for k in s.length():
-			var white: bool = k >= hot if i == EclVM.menu_lit(REST_MENU.size()) else k == hot
+			var white: bool = k >= hot if i == EclVM.menu_lit(table.size()) else k == hot
 			if _resting and k == 0:
 				white = true     # lab: while resting DAYS shows its D lit as well as its Y
 			_scr.text(it[1] + k, 24, s[k], GameScreen.WHITE if white else GameScreen.GREEN)
@@ -996,7 +1002,7 @@ func _rest_menu(from: String = "camp") -> void:
 		for m in _party:
 			need = maxi(need, m.learn_minutes(spells))
 		_to_rest = (need + 4) / 5
-	_pick = clampi(_pick, 0, REST_MENU.size() - 1)
+	_pick = clampi(_pick, 0, _rest_table().size() - 1)
 	# INC and DEC start on the minutes at every REST, whatever word is lit (GAME.OVR 0x244F7; main chat 159).
 	_field = 2
 	_lines = []
@@ -1691,7 +1697,7 @@ func _items() -> Array:
 	match _mode:
 		"camp": return _camp_menu()
 		"save": return SAVE_LETTERS
-		"rest": return REST_MENU.map(func(it): return it[0])
+		"rest": return _rest_table().map(func(it): return it[0])
 		"magic": return MAGIC_MENU
 		"list": return _list_menu()
 		"pending": return _pending_menu()
@@ -1705,9 +1711,25 @@ func _items() -> Array:
 	return []
 
 
+## The REST menu's words, columns and hot letters: Pool's REST_MENU, or the game's camp_rest.menu (main chat 217,
+## DOSBox at Dagger Falls, check 845's start: Curse's REST DAYS HOURS MINS ADD SUBTRACT EXIT, single spaces, hot keys
+## R D H M A S E; Talonius' Curse gametime.pas CampRestMenu, read only). Ours had Pool's in Curse (D was DEC, A nothing).
+func _rest_table() -> Array:
+	var m: Array = GameData.game().get("camp_rest", {}).get("menu", [])
+	return m if not m.is_empty() else REST_MENU
+
+
+## A REST menu word's role (Pool's word): the fourth field of a camp_rest.menu entry.
+func _rest_role(word: String) -> String:
+	for it in _rest_table():
+		if it[0] == word:
+			return String(it[3]) if it.size() > 3 else word
+	return word
+
+
 func _hot(item: String) -> int:
 	if _mode == "rest":
-		for it in REST_MENU:
+		for it in _rest_table():
 			if it[0] == item:
 				return String(it[0]).unicode_at(it[2])
 	return item.unicode_at(0)
@@ -1995,7 +2017,7 @@ func _act(choice: String) -> void:
 			_pick = 1
 			_show_menu()
 		"rest":
-			match choice:
+			match _rest_role(choice):
 				# REST TIME 00:00:00: straight back, as EXIT (main chat 93, DOSBox: the camp menu with SAVE lit, or
 				# MAGIC's menu with CAST lit); ours stayed in the REST menu. Check 313.
 				# R keeps the light on REST (SAVE or CAST lit after), Enter where it was (main chat 159).
@@ -2006,7 +2028,7 @@ func _act(choice: String) -> void:
 				"INC": _change(1)
 				"DEC": _change(-1)
 				"EXIT":
-					_pick = REST_MENU.size() - 1    # past the camp's and MAGIC's menus: SAVE or CAST lit
+					_pick = _rest_table().size() - 1    # past the camp's and MAGIC's menus: SAVE or CAST lit
 					_rest_leave()
 			_refresh()
 		"magic":
