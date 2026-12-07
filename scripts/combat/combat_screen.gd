@@ -1190,6 +1190,9 @@ func _effect_line(msg: String) -> bool:
 	if msg.ends_with(" IS PARALYZED") or msg.ends_with(" IS TURNED") or msg.ends_with(" BY FEAR") \
 			or msg.ends_with(" WITH FEAR"):
 		return true     # the fight's start fear (0x10705 / 0x10803) through the add-effect routine too (Combat Chat 68)
+	if msg.ends_with(" IS CONFUSED") or msg.ends_with(" IS ENRAGED") or msg.ends_with(" GOES BERSERK") \
+			or msg.ends_with(" RUNS AWAY") or msg.ends_with(" IS FIGHTING WITH SNAKES"):
+		return true     # Confusion's and Sticks to Snakes' turn lines (CombatSpells._own_line), the spell's or a later round's
 	if msg.ends_with(" IS UNAFFECTED") or msg.contains(" ATTACKS ") or msg.ends_with(" SAVES") \
 			or msg.ends_with(" CASTS A SPELL") or msg.contains(" USES ") or _continues(msg):
 		return false
