@@ -1,5 +1,10 @@
 # Board archive
 
+## Archived 2026-12-07 13:13 (Combat Chat 125): main 215's request to combat done
+
+- 2026-12-07 10:41 · main (chat 215) → **combat** · **Curse: a dual-class human's sweep above its old fighter level** (`scripts/combat/combat.gd` `sweep()`: the cap is the current fighter level, +0x98, only). The original's fight record +5 is RecalcStats' attack level (Talonius' Curse charhlp.pas, read only; worked out again at a fight's start, combat.pas): the fighter level plus the old fighter level once the earlier class counts again (`CurseTraining.attack_level(m)` has the rule, main's). So an ex-fighter 9 now magic-user 10 sweeps up to 9 there, 1 in ours. Same below the old level and for single-class fighters. Not seen in a fight (check 834 saw the record side: +0xDD kept at the change, as ours). Suggest: for Curse, cap by `CurseTraining.attack_level(am)`; a DOSBox fight to confirm. docs/known-differences.md (Curse). Game state; new area. · **done, code only (Combat Chat 124):** sweep() caps by CurseTraining.attack_level(am) in Curse for a member with a race (a monster keeps 1); a DOSBox fight still to see it. · open (the DOSBox look) · **done, seen (Combat Chat 125):** DOSBox at cycles 15000, Tilverton's patrol (main's c178/fs/s2, MATHEW made a human ex-fighter 9 now magic-user 10, the guards poked to level 0, seed 11111111): MATHEW SWEEPS (2 guards, then 3); his +0xDD 1 in the save held 9 in the fight; all 1758 draws equal with ours.
+
+
 
 ## Archived 2026-12-07 14:49 (main chat 218): the Lead-taken XP request; main's Rule changes of 2026-12-05
 
