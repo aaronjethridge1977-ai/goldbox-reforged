@@ -271,7 +271,17 @@ unconscious, nobody dead). **The force wall's artifact is event 2 at (3,0), half
 fold; CHARGE): **five gargoyles and five margoyles**, won on the first try, nobody down: "YOU FIND THE MAGICAL ITEM
 THAT GENERATES THE BARRIER AND DESTROY IT" (0x4C70 = 1). The lift is event 61 at (3,3). Mine 9's other events (*code*):
 gargoyle-margoyle patrols at events 9, 30, 43 (7-9 of each and a basilisk), gem bags at 4, 21, 22, 25, 33; half 1 has
-only wanderers.
+only wanderers. **Mine 10 (*seen*):** the lift now goes to 9 and 10. **The only way from the lift (3,3) to the breach
+cavern (event 63 at 13,15, half 0) runs through all six patrols** ("THE MINE AHEAD IS BLOCKED BY A GROUP OF MONSTER
+GUARDS": events 4 at 11,0; 11 at 7,2; 8 at 9,1; 43 at 0,11; 24 at 1,5; 50 at 6,12; each once: 8-16 of a kind (cockatrices,
+margoyles, ...) with **four medusae and two basilisks**). Avoid the gas squares (events 16, 23, 35, 55; 3d6+12 each;
+TOMAS's canary warns) and the hulk ambushes (26, 32). **Patrol 1 was won three times with ALWYN stoned; patrol 2 once
+with five stoned (reloaded).** **A mirror readies only in a free hand** (*seen*: NESSA's stayed NO until her readied
+wand was put away; the others' take the shield's place: GARRET AC -3, ALWYN 0, DURGIN, KELVAN, TOMAS 2); *code*: a
+medusa's gaze (effect 59) is turned back on her by a target carrying effect 72. **With mirrors on all six, patrol 2
+(12 margoyles, 4 medusae, 2 basilisks) and a band of eight medusae right after were won with nobody stoned.** (The
+reflection itself isn't in our fight log: one win, not yet proof.) **The town temple's Stone to Flesh is free**
+(*seen*: ALWYN, with no coins carried; *code*: temple.pas charges nothing).
 
 ## In short
 
