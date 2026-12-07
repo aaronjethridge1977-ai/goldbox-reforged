@@ -36,6 +36,20 @@ const LOGO_SECS := 7.0
 # code wheel; the credits screen is drawn in over about 0.4 s.
 const TITLE_SECS := 5.0
 const CREDITS_SECS := 10.0
+# Main chat 210 (Curse's introduction, DOSBox from a fresh boot, lab data/c210/intro: the logo 5.4 s, the title 10.5 s,
+# TITLE.DAX block 4 over it at 0,88 with sound 13 for 10 s, the credits 10 s; Talonius' Curse intro.pas Introduction,
+# read only): game.json "intro" gives each game's times (logo_secs, title_secs, credits_secs) and the pictures shown
+# after the title ({"block", "x", "y", "secs", "sound"}), each drawn over the screen at once; Pool's as before.
+var _pic_i := -1
+var _dax: DaxFile
+
+
+static func _intro_cfg() -> Dictionary:
+	return GameData.game().get("intro", {})
+
+
+static func _secs(key: String, fallback: float) -> float:
+	return float(_intro_cfg().get(key, fallback))
 var _intro := false        # first launch: the screens move on by themselves, as the original's
 var _hold_t := 0.0
 var _credits_layout := {}
@@ -75,6 +89,7 @@ func open(path: String, quick: bool) -> void:
 		ShopScreen._fill(_screen, 0)
 		add_child(_screen)
 	var dax := DaxFile.open(game_path.path_join("TITLE.DAX"))
+	_dax = dax
 	_logo_pic = _title_block(dax, 1)
 	# The title as the game draws it (game.json "title_art": Curse's logo over its painting, main chat 183, seen in DOSBox
 	# pixel for pixel); Pool's block 2 as before.
@@ -112,7 +127,33 @@ func _title_block(dax: DaxFile, id: int) -> Image:
 func _start_title() -> void:
 	_stage = "title"
 	_hold_t = 0.0
+	_pic_i = -1
 	_wipe_in(_title_pic)
+
+
+## After the title: the next of game.json's intro pictures, else the original's credits.
+func _after_title() -> void:
+	var pics: Array = _intro_cfg().get("pictures", [])
+	_pic_i += 1
+	if _pic_i >= pics.size():
+		_start_original_credits()
+		return
+	var p: Dictionary = pics[_pic_i]
+	_stage = "picture"
+	_hold_t = 0.0
+	_wipe_t = -1.0
+	var block := _title_block(_dax, int(p.get("block", 0)))
+	if _wipe_src != null:
+		var comp := _wipe_src.duplicate() as Image
+		if block != null:
+			block.convert(comp.get_format())
+			comp.blit_rect(block, Rect2i(Vector2i.ZERO, block.get_size()), Vector2i(int(p.get("x", 0)), int(p.get("y", 0))))
+		_wipe_src = comp
+		_wipe_img = comp.duplicate() as Image
+		_title.texture = ImageTexture.create_from_image(_wipe_img)
+	if p.has("sound"):
+		Speaker.play(int(p.sound), true)
+	set_process(true)
 
 
 ## The original's credits screen, read from the player's GAME.OVR; straight to the menu without it.
@@ -166,23 +207,28 @@ func _process(delta: float) -> void:
 			_wipe_t = -1.0
 	elif _stage == "logo":
 		_logo_t += delta
-		if _logo_t >= LOGO_SECS:
+		if _logo_t >= _secs("logo_secs", LOGO_SECS):
 			_start_title()
 	elif _stage == "title" and _intro:
 		_hold_t += delta
-		if _hold_t >= TITLE_SECS:
-			_start_original_credits()
+		if _hold_t >= _secs("title_secs", TITLE_SECS):
+			_after_title()
+	elif _stage == "picture":
+		_hold_t += delta
+		var pics: Array = _intro_cfg().get("pictures", [])
+		if _pic_i < pics.size() and _hold_t >= float((pics[_pic_i] as Dictionary).get("secs", TITLE_SECS)):
+			_after_title()
 	elif _stage == "orig_credits":
 		var steps: int = _credits_layout.texts.size()
 		if _draw_t >= 0.0:
 			_draw_t += minf(delta, 1.0 / 30.0)
-			var n := clampi(int(steps * _draw_t / WIPE_SECS), 0, steps)
+			var n := clampi(int(steps * _draw_t / _secs("credits_draw_secs", WIPE_SECS)), 0, steps)
 			Credits.draw_original(_screen, _credits_layout, n)
 			if n >= steps:
 				_draw_t = -1.0
 		else:
 			_hold_t += delta
-			if _hold_t >= CREDITS_SECS:
+			if _hold_t >= _secs("credits_secs", CREDITS_SECS):
 				_intro = false
 				_show_menu()
 	else:
@@ -276,7 +322,7 @@ func _draw() -> void:
 ## P83 (Jeremy): on the screens that wait for any key (the SSI logo, the title, the original's credits) a
 ## left click goes on as Enter does. The pictures' controls stop the click before _unhandled_input sees it.
 func _input(event: InputEvent) -> void:
-	if not visible or not MouseInput.on() or not _stage in ["logo", "title", "orig_credits"]:
+	if not visible or not MouseInput.on() or not _stage in ["logo", "title", "picture", "orig_credits"]:
 		return
 	if _queued(event):
 		return
@@ -309,9 +355,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _stage == "title":
 		_wipe_t = -1.0
 		if _intro:
-			_start_original_credits()
+			_after_title()
 		else:
 			_show_menu()
+		return
+	if _stage == "picture":
+		_after_title()
 		return
 	if _stage == "orig_credits":
 		_intro = false

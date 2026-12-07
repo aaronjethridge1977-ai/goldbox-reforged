@@ -5,6 +5,8 @@
 	"series": "Forgotten Realms",
 	"year": 1989,
 	"title_art": {"block": 2, "over": [3, 48, 88]},
+	"intro": {"_about": "The introduction (main chat 210: DOSBox from a fresh boot, lab data/c210/intro; Talonius' Curse intro.pas, read only): the logo 5 s, the title 10 s, TITLE.DAX block 4 over it at 0,88 with sound 13 (sndIntro) 10 s, the credits 10 s, drawn at once.", "logo_secs": 5, "title_secs": 10, "pictures": [{"block": 4, "x": 0, "y": 88, "secs": 10, "sound": 13}], "credits_secs": 10, "credits_draw_secs": 0.03},
+	"credits": {"_about": "The credits in GAME.OVR (scripts/ui/credits.gd; main chat 210): the table starts with first; four bytes a string (column, row, colour, background); one call draws the window frame with rope across rows 3 and 8: three boxes.", "first": "based on the tsr", "args": 4, "frames": [[1, 1, 38, 2], [1, 4, 38, 7], [1, 9, 38, 22]]},
 	"known_copies": {"4cfaf58e9b056d818829f4bd6f4b9aae c2454f8d893ae36c7a4af90111ffb568": "GOG"},
 	"folder": "Curse of the Azure Bonds",
 	"marker": "GEO2.DAX",
