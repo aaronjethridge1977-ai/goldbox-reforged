@@ -1461,6 +1461,11 @@ func _show_messages() -> void:
 					if (_combatants[k].who as PartyMember).name.to_upper() == who:
 						_lingering.erase(k)
 						_skulls.append(k)
+						# The fall's sound (id 5), played out while the line holds (both games' CreatureDowned:
+						# Pool GAME.OVR 0x3154B, its wrapper's wait off first; Talonius' Pool v1.3 and Curse
+						# cbtmap.pas, read only). DOSBox: Combat Chat 10's Pool capture (a 0.75 s sound: row 4,
+						# 177 ticks); Combat Chat 121's Curse capture (row 4 at 30.6 s, until the next sound).
+						Speaker.play(Speaker.DOWN, true)
 						if OS.has_environment("AIMDBG"):     # lab (Combat Chat 65)
 							print("SKULL %d at %s subj %d last %d" % [k, _combatants[k].cell, subj, _last_hurt])
 						break
