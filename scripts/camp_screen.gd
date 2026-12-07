@@ -1574,6 +1574,7 @@ func _cast(target: PartyMember) -> void:
 			_flame_ask()
 			return
 	await _back_to_list()
+	_hand_on()
 
 
 ## Curse's Fire Shield cast in camp (Talonius' Curse magic.pas SpellFireShield, read only; main chat 216's request): after
