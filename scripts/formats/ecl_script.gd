@@ -151,6 +151,8 @@ static func press_text() -> String:
 ##   no case for it: a plain cell, 0).
 ## - window_reads_curse: the character window's 0x15 (Intelligence), 0xC9 (the magic-user level) and 0xD6 (the gender)
 ##   read the member (SpecialReadZ1; check 869: Silk's mark). Pool's window has none of them.
+## - who_keeps_cursor: WHO blanks the text box but leaves the printer's row where the text before it ended; a DAMAGE
+##   after it prints its hit line there (EclWho; check 870). Pool not seen: off.
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))

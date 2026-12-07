@@ -1019,6 +1019,11 @@ func _wait_typing(for_menu := false) -> bool:
 	return true
 
 
+## Main chat 220: the text before a Curse WHO and the WHO's own prompt (see WHO, rule who_keeps_cursor).
+var _who_prev := ""
+var _who_text := ""
+
+
 ## Curse's one-shot "not found" from a LOAD_CHAR past the list's end (rule load_char_not_found; never set for Pool).
 var _char_not_found := false
 
@@ -1112,10 +1117,17 @@ func seams_of(s: String) -> PackedInt32Array:
 
 
 func _box_start() -> void:
-	_box_rows = PrintWrap.lines(text, 38, seams_of(text)) if text != "" else PackedStringArray([""])
+	var blank := _who_prev != "" and text == _who_text
+	var src := _who_prev if blank else text
+	_box_rows = PrintWrap.lines(src, 38, seams_of(src)) if src != "" else PackedStringArray([""])
 	_box_row = _box_rows.size() - 1
 	if _box_rows[_box_row].length() >= 38:
 		_box_row += 1
+	if blank:
+		# After a Curse WHO: the rows are blank, the printer's row where the text before the WHO left it.
+		for i in _box_rows.size():
+			_box_rows[i] = ""
+	_who_prev = ""
 	_box_pages = []
 	_box_white = -1
 	if _damage_left.size() == 2 and text == _damage_left[0]:
@@ -1517,7 +1529,13 @@ func _exec(ins: Dictionary) -> void:
 			_load_char(lc)
 		"WHO":
 			# The prompt, then a party member is picked; the window shows them.
+			# Curse (rule who_keeps_cursor; Talonius' Curse EclWho, read only; main chat 220, check 870, DOSBox: the
+			# Cave of the Dracolich's casks): WHO blanks the text box but leaves the printer's row where the text before
+			# it ended, so a DAMAGE after it prints its hit line there (row 20 after a three-row question), not under
+			# the prompt. _who_prev keeps that text for _box_start.
+			_who_prev = text if EclScript.rule("who_keeps_cursor") else ""
 			text = _string(a[0])
+			_who_text = text
 			text_changed = true
 			var names := []
 			for m in party:

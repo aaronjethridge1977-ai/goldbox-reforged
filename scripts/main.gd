@@ -4403,6 +4403,10 @@ func _on_treasure_closed() -> void:
 	_vm.end_combat(129 if _fled else (0x80 if _mirror_lost else 0))
 	_fled = false
 	_mirror_lost = false
+	# Main chat 220 (check 870, DOSBox: the Cave of the Dracolich's casks, DO YOU WANT TO TRY FOR ANOTHER? over the 3D
+	# view; ours kept the salamanders' picture): a treasure-only COMBAT ends as a fight, shop or temple does, on the
+	# walking screen (both games' EclCombat, Talonius' rebuilds, read only): the script's picture is gone.
+	_drop_event_picture()
 	_after_vm()
 	_show()
 

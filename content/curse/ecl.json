@@ -54,6 +54,8 @@
 		"load_char_not_found": true,
 		"window_reads_race": true,
 		"_about_window_reads_race": "Main chat 204 (check 784, DOSBox: Yulash's sinkhole at 8,15, 3.16 B4D3: a dwarf, race 1, gets +1 on the notice roll; the original's DURGIN noticed on a draw of 71, so 75%; ours read [6B72] as 0 and the party fell; Talonius' Curse eclmenu SpecialReadZ1, read only, has 0x72 read the race): the character window's 0x72 is the member's race. Pool's window has no case for it (a plain cell, 0).",
+		"who_keeps_cursor": true,
+		"_about_who_keeps_cursor": "Main chat 220 (check 870, DOSBox: the Cave of the Dracolich's casks, 5.50 9C88: WHO WILL GO?, then DAMAGE: ALWYN IS HIT FOR 9 POINTS OF DAMAGE. on row 20 in a blank box; ours printed the prompt on row 17 and the hit under it; Talonius' Curse EclWho, read only: ClearRect of the box, the printer's row left as the text before it ended): after WHO the box is blank and a DAMAGE prints where the text before the WHO left the printer.",
 		"window_reads_curse": true,
 		"_about_window_reads_curse": "Main chat 220 (check 869, DOSBox: the Cave of the Dracolich, 5.50 A767: Silk marks the first woman, LOAD_CHAR then [6BD6] = 1; the original found ALWYN, ours read a plain cell, 0, and Silk left: IT IS TOO BAD YOU HAVE NO WOMEN; Talonius' Curse eclmenu SpecialReadZ1, read only): the character window reads 0x15 Intelligence, 0xC9 the magic-user level (an active earlier class's added) and 0xD6 the gender. 0x15 and 0xC9 (5.51's note in Dracandros' tower, A5A9, and its spell book, AC87) from the code only. Pool's window has no case for them.",
 		"damage_lights_current": true,
