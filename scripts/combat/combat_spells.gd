@@ -130,7 +130,7 @@ func snakes(j: int) -> void:
 				tm.affects.erase(a)
 				SpellCaster.ended(tm, a, PackedStringArray())
 			break
-	c.message.emit("%s IS FIGHTING WITH SNAKES" % tm.name)
+	_own_line(j, "%s IS FIGHTING WITH SNAKES" % tm.name)
 	f.init = 0
 	f.pending = {}
 	f.guarding = false
@@ -343,6 +343,16 @@ func tick() -> void:
 	_killcloud_time()
 
 
+## A figure's line through the original's PrintNameStringAnim with its effect flag (both games: Talonius' Pool v1.3
+## chardisp.pas and Curse charhlp.pas, effhndlr.pas Confusion and Sticks to Snakes, read only): the effect's sparkles on
+## that figure and sound 4 (combat_screen.gd _effect_line), not a plain line.
+func _own_line(j: int, text: String) -> void:
+	var was := c.fx_subject
+	c.fx_subject = j
+	c.message.emit(text)
+	c.fx_subject = was
+
+
 ## Curse's Confusion at figure i's turn (Talonius' Curse effhndlr.pas EffConfusion and EffConfusedBerserk, combat.pas
 ## CreatureAction's condition 21, read only; Combat Chat 94): a d100: 1-10 the confusion ends and the figure runs away
 ## (as Fear: turned, quick, a player character's control 0xB3, its target dropped; effect 142 for 10, "RUNS AWAY", the
@@ -366,9 +376,9 @@ func confusion_turn(i: int) -> bool:
 			c.message.emit("%s IS UNAFFECTED" % tm.name)
 		else:
 			SpellCaster.add_affect(tm, 142, 82, 10, 0)
-			c.message.emit("%s RUNS AWAY" % tm.name)
+			_own_line(i, "%s RUNS AWAY" % tm.name)
 	elif r <= 60:
-		c.message.emit("%s IS CONFUSED" % tm.name)
+		_own_line(i, "%s IS CONFUSED" % tm.name)
 		f.init = 0
 		f.pending = {}
 		f.guarding = false
@@ -380,7 +390,7 @@ func confusion_turn(i: int) -> bool:
 		else:
 			SpellCaster.add_affect(tm, SpecialAffects.CURSE_BERSERK, 82, 1, int(f.team))
 			f["berserk_team"] = int(f.team)
-			c.message.emit("%s GOES BERSERK" % tm.name)
+			_own_line(i, "%s GOES BERSERK" % tm.name)
 		f.quick = true
 		SpellCaster.set_control(tm, 0xB3 if tm.npc <= 0x7F or tm.npc == 0xB3 else 0xB2)
 		var others: Array[int] = []
@@ -392,7 +402,7 @@ func confusion_turn(i: int) -> bool:
 			f.target = others[0]
 			f.team = 1 - int(c.combatants[others[0]].team)
 	else:
-		c.message.emit("%s IS ENRAGED" % tm.name)
+		_own_line(i, "%s IS ENRAGED" % tm.name)
 	if save(tm, 4, -2, null):
 		_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
 	return over
