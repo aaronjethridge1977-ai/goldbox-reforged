@@ -20,7 +20,7 @@ None known.
 
 ## Display
 
-None known.
+- The hall's learn page (TRAIN for a magic-user, SPELLS TO CHOOSE FROM): the original knots the rope under the title into the side frame (row 2, columns 0 and 39); ours draws the plain rope there. Display; main path (every magic-user's training). Seen by main chat 210 against chat 156's DOSBox frames (lab `data/c156/l0`-`l4`, ours `data/c210/pl588`); a ready edit with Combat (party_menu.gd, `data/c210/pl588/knots_pool.diff`: all five frames equal with it). Remove this line when it lands.
 
 ## Text timing
 
