@@ -1323,6 +1323,15 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   wyvern lair: reload H, camp buffs, step E, a plan with aim lists for every area spell), `wander.sh` (a wandering band:
   ATTACK, melee, won.sh). `mgeo.py` takes `GEO=GEO1` (the town is GEO1 16, the Well GEO1 33). `ctl.py` stops with the
   screen when one member's same turn line comes six times running (try 1's log had a GARRET line repeated many times).
+- Later in the run: `np.py` (the party's figure count: **Vala makes it 7**; `ctl.py`, `turn.py`, `foesleft.py`, `ok.py`
+  and others take foes as figures above it; Vala acts on her own), `foesleft.py` (a fight isn't won while a foe stands:
+  held foes made one script call a fight won), `pfight.sh PLAN LOG` (a fight on screen: ctl, then melee until no foe),
+  `wander.sh`, `bdoor.sh`/`bfight.sh` (Mine 6's barricade), `kdoor.sh`/`kfight.sh` (the Lizard King), `m7.sh` (Mine 7's
+  mage and hulks), `temple.sh` (lift prompt to inside the Temple), `lift.sh N` (Temple to mine level N), `reloadp.sh
+  SAVE WHY`. `mines.py` takes `MECL=50` for Mines 5-8 (`mgo.py` picks it by level). `ctl.py` answers NO to "ATTACK
+  ALLY" (a stale square). **Open:** `memo.py` memorizes SHIELD when asked for MAGIC MISSILE once the Ring of Wizardry
+  is worn (NESSA has four Shields); dying foes keep a fight open after `won.sh`'s endfight (press DONE, run it again);
+  `load.sh` waits 9 s (6 s missed the title once); never start a second fight script while one runs (two DOSBoxes).
 - **A spell in a ctl plan with no `@SPELL=` aim list is cast at nothing** (`aim FIREBALL -> []`): give every area spell
   its list.
 - **Silver UI (seen):** the temple's HEAL list is vertical (`sel.py HEAL`); VIEW ITEMS's TRADE takes an unreadied item

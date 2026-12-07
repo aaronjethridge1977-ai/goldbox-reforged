@@ -251,6 +251,15 @@ piece 8: "YOU HAVE FOUND ALL OF THE PIECES"**. A hulk ambush at (9,3) on the onl
 patrol at 13,2 avoided). **The tools' party is 7 figures with Vala** (lab `np.py`; Vala fights on her own). XP after
 Mine 8: GARRET 721,138, DURGIN 299,154, KELVAN 466,860, ALWYN 642,773, TOMAS 672,631, NESSA 656,629. Last save
 **`p2start/p138zb_mine8_done`** (slot H: Mine 8, 7,10).
+**Stretch 4 finished (Player 138):** on the way back six wyverns killed NESSA once (reloaded; the second band, nine
+cockatrices and four minotaurs, won with Haste and Hold Monsters, no area spells: they start among the party). **Derf
+(14,2) mends the staff when all eight pieces are found** (flag 0x4C86; +60,000 each; "YOU ARE NOW SILVER BLADES"); tgo
+paged through his text. In town: **trained GARRET fighter 11, ALWYN and TOMAS cleric 11** (ALWYN's first 6th-level
+slot: Heal); **the vault (7,9) holds 40,798 platinum, 2,008 gold, 689 gems and 114 jewellery**: DEPOSIT, then POOL puts
+every member's coins, gems and jewellery in at once; Player 137's 17,800 platinum is there, not lost. Spares sold at the
+armoury (14,6) and the takings banked (a shop keeps sale money in its pool: SHARE it, then the vault's POOL). Vala
+carries the Plate, two Bracers AC 4 and scrolls (her row was out of the sell tool's reach). Last save
+**`p2start/p138zd_town_banked`** (slot H: town 7,8, rested, every caster memorized). Next: stretch 5 (Mines 9-10).
 
 ## In short
 
