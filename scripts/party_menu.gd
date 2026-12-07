@@ -261,11 +261,10 @@ func _refresh() -> void:
 			_scr.text(2 + who.length(), 1, GameData.word("spells_to_choose", "SPELLS TO CHOOSE FROM"), GameScreen.GREEN)
 			for c in 40:
 				_scr.tile(c, 2, 22)
-			if GameScreen.inverse_highlight():
-				# Main chat 207 (P174's look, DOSBox, Curse: lab data/c207/p174 b03, b04): the rope meets the side frame in
-				# knots (tile 20), as the frame's own junctions. Pool's learn page not looked at: left as it was.
-				_scr.tile(0, 2, 20)
-				_scr.tile(39, 2, 20)
+			# Main chat 207 (P174's look, DOSBox, Curse: lab data/c207/p174 b03, b04) and chat 210 (Pool: chat 156's
+			# l0-l4, DARKSTAR's two pages): the rope meets the side frame in knots (tile 20) in both games.
+			_scr.tile(0, 2, 20)
+			_scr.tile(39, 2, 20)
 			# P136 (Jeremy, 0.1.8: SHAZAM's 3rd-level list ran past the frame onto row 24): the original pages it as the
 			# camp's lists, 18 rows (5-22) headings included, LEARN NEXT / LEARN PREV (Player 41's p41t1, ELWEN at magic-user
 			# 5: rows 5-22 1ST LEVEL .. DISPEL MAGIC lit, NEXT, eight Homes to FIREBALL; p35e2 the same; no EXIT).
