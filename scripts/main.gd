@@ -66,6 +66,12 @@ var _redraw_gen := 0
 var _keys_replay := false    # a --keys replay key by key (not timed=): no hold (each key waits for the last anyway)
 const REDRAW_TURN_MS := 160
 const REDRAW_STEP_MS := 300
+## Curse (Combat Chat 124, DOSBox at cycles 15000, Tilverton's street, c210/tilv; lab combat124/burst.py): a step takes
+## ~0.03 s and a turn ~0.025 s before the next key is read (Up every 0.04 s: 4 of 4 steps; every 0.02 s: 3 of 4, 0.01 s:
+## 2 of 4; Left every 0.02 s: gaps 0.021-0.028 s). Its sound call doesn't wait as Pool's does (Talonius' Curse
+## explore.pas, read only). game.json "walk_hold_ms" {"step", "turn"}; Pool's are the constants above.
+static func _walk_hold(kind: String, pool_ms: int) -> int:
+	return int(GameData.game().get("walk_hold_ms", {}).get(kind, pool_ms))
 var _walk_path: Array[Vector2i] = []
 var _walk_final_dir := 0
 var _held_message := ""
@@ -1672,7 +1678,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var was := _pos
 			_try_move(_facing)
 			if _pos != was:
-				_redraw_hold(REDRAW_STEP_MS)
+				_redraw_hold(_walk_hold("step", REDRAW_STEP_MS))
 		elif event.is_action("ui_down"):
 			# Down turns the party round where it stands (GAME.OVR 0x17187: scan code 0x50, the facing
 			# + 4 of 8, the wall ahead read again, no sound); chat 61 in DOSBox: 2:20 3,4 E, Down, 3,4 W.
@@ -1681,7 +1687,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_write_wall_ahead()
 			_vm.sprite_id = -1
 			_event_image = null     # P125: a turn redraws the 3D view (below)
-			_redraw_hold(REDRAW_TURN_MS)
+			_redraw_hold(_walk_hold("turn", REDRAW_TURN_MS))
 		elif event.is_action("ui_left") or event.is_action("ui_right"):
 			# A turn redraws the view from the map, as a step does: a figure an encounter left
 			# standing (THE MONSTERS FLEE, a parley's end) is gone (P38; the original draws a
@@ -1694,7 +1700,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_vm.sprite_id = -1
 			_event_image = null
 			Speaker.play(Speaker.STEP)    # GAME.OVR 0x171DF / 0x17224 (Combat's sound)
-			_redraw_hold(REDRAW_TURN_MS)
+			_redraw_hold(_walk_hold("turn", REDRAW_TURN_MS))
 		else:
 			return
 	elif _mode == Mode.MAPS and event.is_action("ui_accept"):
