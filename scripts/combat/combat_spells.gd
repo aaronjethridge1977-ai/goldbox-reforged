@@ -477,10 +477,13 @@ func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 
 ## A figure in the cloud saves (GAME.OVR 0x2B9D1), unless already coughing or sick. `by`: the figure whose
 ## turn it is (Protection from Evil against an evil caster).
-func cloud_save(j: int, by: PartyMember = null) -> void:
+func cloud_save(j: int, by: PartyMember = null, stepping := false) -> void:
 	var was := c.fx_subject
 	c.fx_subject = j        # its lines are its own (the add-effect's sparkles go on it)
+	if stepping:
+		_stepper = c.combatants[j].who
 	_cloud_save(j, by)
+	_stepper = null
 	c.fx_subject = was
 
 
@@ -803,11 +806,33 @@ func resists(t: PartyMember, type: int, eff: int = 0) -> bool:
 	if curse_effect_check():
 		var e := type if type > 0 else eff
 		effect_check = (e - SpecialAffects.OWN if e >= SpecialAffects.OWN else e) & 0xFF
+	var caster := _resolving_caster
+	if _resolving <= 0 and _stepper != null and SpecialAffects.curse_magic_resistance():
+		caster = _no_spell_level(_stepper)
 	var out := SpecialAffects.blocks(t, type, func(): return c.roll(1, 100, "%s resists" % t.name),
-			table.level(_resolving) if _resolving > 0 else 0, _resolving_caster)
+			table.level(_resolving) if _resolving > 0 else 0, caster)
 	if out:
 		effect_check = 0
 	return out
+
+
+## Curse's caster level with no spell being cast (GDVars.spellId 0 between spells): GetCasterLevel reads spell 0's class
+## from before the spell table (castClass 0, the cleric list), for the figure whose turn it is (Talonius' Curse
+## charhlp.pas GetCasterLevel, effhndlr.pas MagicResistance, read only): 6 with no cleric or magic-user levels (a
+## paladin under 9, a ranger under 8), else the better of its cleric level and paladin level - 8, as a byte, so a
+## monster's -1 (255) cleric level makes magic resistance's chance wrap to 110. Used for the step into a Stinking Cloud,
+## where the stepper is the figure whose turn it is. DOSBox: Combat Chat 120, 5.53's drow rear guard (dice 0A0B0C0D,
+## draw 1332): a dark elf mage stepping in made sick resisted at 94 and walked on.
+func _no_spell_level(m: PartyMember) -> int:
+	var lv: Array[int] = []
+	for k in 6:
+		lv.append(m.level_in(k))
+	if lv[0] == 0 and lv[5] == 0 and lv[3] < 9 and lv[4] < 8:
+		return 6
+	return maxi(lv[0], lv[3] - 8) & 0xFF
+
+
+var _stepper: PartyMember = null     # the figure stepping into a cloud (its own turn), for _no_spell_level
 
 
 ## Curse's effect check (content game.json "curse_effect_check"; Combat Chat 105: Talonius' Curse fxengine.pas
