@@ -260,6 +260,18 @@ every member's coins, gems and jewellery in at once; Player 137's 17,800 platinu
 armoury (14,6) and the takings banked (a shop keeps sale money in its pool: SHARE it, then the vault's POOL). Vala
 carries the Plate, two Bracers AC 4 and scrolls (her row was out of the sell tool's reach). Last save
 **`p2start/p138zd_town_banked`** (slot H: town 7,8, rested, every caster memorized). Next: stretch 5 (Mines 9-10).
+**Stretch 5, Mines 9-10 (Player 139, *seen* and *code*: ECL2 51):** the lift's script (ECL2 48) loads ECL2 51 for
+levels 9-10 only once 0x4C70 is set ("an impenetrable wall blocking the ninth level"); **Mines 9-10 run on ECL2 51 over
+GEO2 49, the temple level's map** (0x4C05 = level - 9; the temple level is 2). The way in is **Mine 8's malfunctioning
+teleporter, room event 0 at (10,2), half 0** (ENTER): 25-30 damage each, Mine 9 (13,3) half 1, **ten umber hulks**
+(+10,000 each once). On the way from Mine 8's lift the fold passes (6,3), **a hulk ambush (event 12, once: four
+hulks)**: won, nobody down. Phase spiders (seven) on the way poisoned KELVAN dead (reloaded). The ten hulks: won on the
+first try (NESSA's two Hold Monsters, Fireballs, Ice Storms; the fighters on GUARD round 1; DURGIN and ALWYN
+unconscious, nobody dead). **The force wall's artifact is event 2 at (3,0), half 0** (38 steps from the landing by the
+fold; CHARGE): **five gargoyles and five margoyles**, won on the first try, nobody down: "YOU FIND THE MAGICAL ITEM
+THAT GENERATES THE BARRIER AND DESTROY IT" (0x4C70 = 1). The lift is event 61 at (3,3). Mine 9's other events (*code*):
+gargoyle-margoyle patrols at events 9, 30, 43 (7-9 of each and a basilisk), gem bags at 4, 21, 22, 25, 33; half 1 has
+only wanderers.
 
 ## In short
 

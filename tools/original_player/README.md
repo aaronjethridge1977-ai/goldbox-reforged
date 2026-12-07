@@ -1316,6 +1316,24 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 139 (2026-12-07): the memorize fault fixed; Silver Blades stretch 5: Mines 9-10
+
+- Lab `~/gbr/player_lab/p139/` (copied from p138, paths changed). **The memorize fault (asking for MAGIC MISSILE kept
+  SHIELD) was full slots, not a wrong pick** (*seen*): a member's MEMORIZE list shows the free slots per level on row 18;
+  with 0 free, M does nothing, memo.py still printed "ok", and REST relearned the old SHIELDs. A slot frees only when its
+  spell is cast (NESSA cast her four Shields in camp). `memo.py` now prints the free slots, reports **NO FREE SLOT**
+  when M leaves the count unchanged, pages back with PREV (forward-only paging missed ALWYN's PRAYER after HEAL),
+  clears a pending queue (MEMORIZE on a member with an unconfirmed queue opens "SPELLS TO MEMORIZE": E, NO clears it,
+  YES keeps it and adds nothing) and no longer drops the first spell with `--here`. Proof: four Magic Missiles
+  memorized, REST, `ps.py` showed MAGIC MISSILE x4 (`p2start/p139a_town_mm`).
+- New: `restall.sh [SLOT] [N]` (camp: memorize each caster's gaps by `missing.py`, whose loadouts are now the run's,
+  then REST; reload on an interruption), `save.sh TAG` (save slot H, check the file changed, keep it: a first E after
+  a walk is sometimes lost), `m8a.sh` / `tele.sh` / `art.sh` (Mine 8's ambush, the teleporter, Mine 9's artifact:
+  reload, camp Bless/Prayer, step, fight). `mines.py` takes `MECL=51` (Mines 9-10: GEO2 49, the temple level's map;
+  `mgo.py` picks it by level). The fight scripts' "go on" loop now also accepts an AIM row (ctl.py's round-1 budget can
+  end mid-aim).
+- REST relearns only what MEMORIZE queued: spent spells stay spent until memorized again.
+
 ## Player 138 (2026-12-07): Silver Blades stretch 4: KELVAN cured, Mines 3-4
 
 - Lab `~/gbr/player_lab/p138/` (copied from p137, paths changed). New: `stats.py` (each member's six abilities, base /
