@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 216: checks 841, 843 (Curse: camp FIX by Curse's rules)
+## Chat 216: checks 841, 843, 844 (Curse: camp FIX by Curse's rules; Remove Curse outside fights)
 
 - **Check 841 (Curse 4:37):** `fx/s` (lab `data/c216/fx`: s826 with GARRET, NESSA, DURGIN, FAELAR at 1 HP (+0x1A4);
   ALWYN 10/64, ALIAS 43/48: 277 short; clerics ALWYN and TOMAS with slots 6 6 3 2 1 and Cure Light / Serious
@@ -186,6 +186,12 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   everyone full, **GARRET at 90 of 90 still UNCONSCIOUS** (original-bugs C15; ours as the original with ORIGINAL'S
   BUGS on, woken off). MATCH. Game state; Curse main path. **Check 842** is the same made before +0x10D was set
   (a poke, not whole): held, never sealed.
+- **Check 844 (Curse 4:37):** `rc/s` (s826 with ALWYN's memorized only 43 Remove Curse, NESSA's only 89 (the
+  magic-user's), GARRET's readied Shield (item 0) and Banded Mail (item 5) cursed, byte 54 = 1), steps `E M C Enter
+  End End Enter` (ALWYN on GARRET), `E End End End M C Enter Home Enter` (NESSA on GARRET), `E E`. The original: the
+  Shield unreadied with its curse byte kept, the mail still readied and cursed (NESSA's 89 found the Shield again).
+  Main before: DIFFERS (Pool's: the Shield's byte cleared, still readied; 89 nothing). Fixed (`spell_caster.gd`
+  `_curse_remove_curse`, game.json `camp_spells` 43, 89); MATCH. Game state; Curse main path (cursed items).
 - **The rest's interruption line in Curse** (code and Curse's GAME.OVR string, not filmed: Dagger Falls' manor never
   interrupts): YOUR REPOSE IS SUDDENLY INTERRUPTED! and PauseOnly's game speed x 0.1 s. Text; Curse main path.
 
