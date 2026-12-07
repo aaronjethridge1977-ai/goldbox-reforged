@@ -3609,6 +3609,13 @@ func _battle_start_powers() -> void:
 	for i in combatants.size():
 		var c: Dictionary = combatants[i]
 		var m: PartyMember = c.who
+		if m.has_affect(SpecialAffects.CURSE_LASTING_INVISIBLE):
+			# Curse: once every figure is placed, condition 22 runs effect 138, which adds Invisible for 255 minutes
+			# (Talonius' Curse combatst.pas CombatStart, effhndlr.pas EffLastingInvisibility, read only). DOSBox, Combat
+			# Chat 122: main 212's ALIAS (its .FX holds 138), Dagger Falls' minotaurs, seed 11111111: NESSA's NEXT never
+			# reached ALIAS (ch122b, ten NEXTs over eight figures). Ours had it in the list (the 7th NEXT), so the same
+			# keys charmed FAELAR instead of TOMAS.
+			SpellCaster.add_affect(m, 0x19, 0, 255, 255)
 		if m.has_affect(0x51):
 			# Tyranthraxus's fear (GAME.OVR 0x10705): every enemy saves vs spells.
 			for j in combatants.size():
