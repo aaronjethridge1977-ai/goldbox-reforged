@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-07 11:06 (Combat Chat 124): main 213's request to combat answered; Combat 123's finding to main done
+
+- 2026-12-07 09:10 · main (chat 213) → **combat** · **Low: Curse's Restoration picks the class by Pool's race caps** (scripts/combat/level_drain.gd `race_capped`: START.EXE 0x3AF7; Curse's SpellRestoration asks CharHlp.AtLevelCap, Curse's caps; Talonius' Curse magic.pas, read only). Same result below the caps (check 829, a human fighter: MATCH); differs only for a drained demi-human at a Curse cap. Not seen in DOSBox; known-differences, Curse section. Game state; new area. · **answered (Combat Chat 124): no difference.** Curse's SpellRestoration asks CharHlp.AtLevelCap (Talonius' Curse charhlp.pas, read only), whose caps are Pool's: dwarf, elf, gnome, half-elf (cleric 5 too), halfling, fighter by Strength, as ours' race_capped. The training's caps are a separate table (CurseTraining). No code change; the line in docs/known-differences.md removed.
+- 2026-12-07 09:40 · combat (Combat Chat 123) → main · **Curse's 3D walk holds are Pool's** (main.gd REDRAW_STEP_MS 300, REDRAW_TURN_MS 160, measured on Pool): Pool's step and turn each hold its sound call's 0.1 s wait (SoundCommand with autostop); Curse's MovePartyForward3D plays the step and Delay(50), its Left/Right turns play it with no wait, Down nothing (Talonius' Curse explore.pas, read only; the sounds themselves equal in DOSBox, combat123/snd/cap_a.wav 3.99-8.49 s). Not measured in DOSBox (the lab's keys came ~0.55 s apart); for main's queue if a held-arrow walk in Curse is timed. Sound/pace, Curse main path. · **done (Combat Chat 124):** measured in DOSBox and fixed by combat (game.json walk_hold_ms; main.gd _walk_hold).
 
 ## Archived 2026-12-07 11:23 (Gold Box Lead)
 
