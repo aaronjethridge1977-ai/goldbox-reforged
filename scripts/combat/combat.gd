@@ -2149,6 +2149,11 @@ func sweep(i: int, j: int) -> bool:
 	var tm: PartyMember = combatants[j].who
 	var fighter: int = am.raw[0x98] if am.raw.size() > 0x98 else 0
 	var race: int = am.raw[0x2E] if am.raw.size() > 0x2E else 0
+	if CurseTraining.active() and race > 0 and race < 128:
+		# Curse: the budget is the attack level, the fighter level plus the old fighter level once a changed human's
+		# earlier class counts again (Talonius' Curse cbtacts.pas sweep budget and charhlp.pas RecalcStats, read only;
+		# main chat 215's request): an ex-fighter 9 now magic-user 10 sweeps up to 9. Code only, not seen in a fight.
+		fighter = CurseTraining.attack_level(am)
 	var cap: int = fighter if fighter > 0 and fighter < 128 and race > 0 and race < 128 else 1
 	if a.get("struck", false):
 		# The cap (record +0x108 byte 5, set each round at 0x12878) is cleared at the end of every attack
