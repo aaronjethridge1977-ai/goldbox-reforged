@@ -226,6 +226,20 @@ of 4 margoyles and 4 gargoyles on the way left DURGIN dying: **the fight goes on
 the DONE menu of a member next to him** (GARRET stepped beside him; a cure spell needs touch range). Last save
 **`p2start/p138j_mine5_box`** (slot H: Mine 5, 14,12, half 0, full HP; NESSA's Hold Monsters, Haste, one Magic Missile
 spent).
+**Mine 6 (the Lizard King), *seen*:** the throne room is **room event 5 at (14,14), half 0**; the only way there runs
+over **the barricade (event 6, 5,1, half 0)**: with the Ring of Tyr "THE GUARDS HAVEN'T NOTICED YOU YET", ATTACK bashes
+through and moves the party to (12,7), half 1, into 8 giant snakes and 20 lizard men (won on the first try: Cloud
+Kill, Fireball, Ice Storm, the clerics' Hold Person on the lizard men; afterwards the square is "A DAMAGED BARRACADE"
+and passable both ways); then **three lizard-man patrols (8 snakes, 8 lizard men; events 14, 35, 58 at 14,3, 14,9 and
+9,15, half 0; they come every time while the king lives)**, all won with Hold Person and melee. Two reloads on the way
+for wandering bands near (14,4) (7 minotaurs and 4 giant slugs: three members unconscious, no cleric standing; then 5
+margoyles and 2 basilisks: three members turned to stone). **The king** (the king, 10 giant snakes, 10 lizard men; from
+13,14 step E, ATTACK): try 1 lost TOMAS (reloaded: a cleric), try 2 won with nobody down (fighters on GUARD round 1;
+NESSA's three Fireballs and two Ice Storms on the snakes, Cloud Kill on the lizard men; Hold Person and Hold Monsters
+on the king). Loot: **Eyes of Charming** (KELVAN), **Necklace of Missiles** (ALWYN), 45 gems and 7 jewellery shared;
+the Ring of Tyr opens the cage (3d6 to everyone): **Vala joins** (HP 100, AC -2) and staff piece 6. Last save
+**`p2start/p138u_vala`** (slot H: Mine 6, 14,14, half 0, full HP; NESSA's area spells and the clerics' Hold Person
+spent).
 
 ## In short
 
