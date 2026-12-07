@@ -490,6 +490,7 @@ Not yet checked in DOSBox unless it says so.
   ICON per game.
 - *CAST from camp* (NoncombatCastMenu): the list keeps its highlight after a cast (Pool goes back to the start); no
   frame round the message area. Ours: keep the highlight for Curse.
+- **Seen in DOSBox (main chat 212, check 826, lab `data/c212/ck220`):** after ALWYN's CURE SERIOUS WOUNDS the list comes back with the light on the same row (on the next row's spell when the level's last copy went: SLAY LIVING); at the lab's speed no heal line stays up. Ours lit the last spell (Combat's ready edit, `ck221/cast_keeps_light.diff`). **Spell ids 58, 67, 71** are Curse's Cure Serious Wounds, Neutralize Poison and Cure Critical Wounds, Pool's item powers on the same numbers (Keoghtom's Ointment, the Manual): ours' camp cast ran Pool's (fixed: game.json `camp_spells`; the original's cure 10 -> 26 HP). Not yet: 56 Restoration and 75 Raise Dead outside fights.
 - As Pool: MAGIC's menu, DROP, SPEED, ORDER (SELECT EXIT / PLACE EXIT) and its moves, the spell-activity tests and
   resets, and gametime's memorize and scribe ends.
 

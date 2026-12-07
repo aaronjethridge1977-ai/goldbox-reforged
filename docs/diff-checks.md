@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 212: check 826 (Curse's camp Cure Serious Wounds); a Charm Monsters save for Combat
+
+- **Check 826 (Curse 4:37, fixed):** `s826` (lab `data/c212/s826`: `charm/F`, Dagger Falls' manor facing the minotaurs'
+  door, ALWYN's HP poked 64 -> 10), steps `E M C Home Enter Enter E E E` (ENCAMP, MAGIC, CAST, CURE SERIOUS WOUNDS, on
+  ALWYN). The original healed him 10 -> 26 (2d8 + 1); ours ran Pool's 58 (Keoghtom's Ointment, 1d4 + 8, "IS HEALED"):
+  Curse's 58, 67 (Neutralize Poison: ours ran Pool's Manual of Bodily Health) and 71 now run Curse's handlers
+  (game.json `camp_spells`). Game state; Curse main path. MATCH with the fix; frames: the list after the cast keeps its
+  light in the original (a ready edit to Combat, `ck221/cast_keeps_light.diff`; with it all frames equal but the
+  campfire).
+- **For Combat 120's (5):** `charm/F` (the original's save: check 830's party, ALIAS the NPC as member 7, NESSA with
+  Charm Monsters; `Up B` from it: the minotaurs' fight).
+
 ## Chat 211: no check (Curse's camp screens and Pool's spell lists against DOSBox; a ready edit to Combat)
 
 - **Seen equal (cell for cell, `add/cmp.py`):** Curse's camp CAST lists (LEDERA, SHARA, spells poked) and SCRIBE's list
