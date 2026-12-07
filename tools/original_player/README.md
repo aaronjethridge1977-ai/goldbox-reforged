@@ -1333,6 +1333,16 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   `mgo.py` picks it by level). The fight scripts' "go on" loop now also accepts an AIM row (ctl.py's round-1 budget can
   end mid-aim).
 - REST relearns only what MEMORIZE queued: spent spells stay spent until memorized again.
+- **`np.py`'s NP counted `loot.party`, which in a fight lists the foes too** (*seen*: turn.py said "no foes" beside a
+  margoyle; ok.py named a PHASE SPIDER and GIANT SPIDER as members, three needless reloads). Now NP counts only the
+  members and `ours(f)` tells a member by name (a fixed list); `ok.py`, `foesleft.py`, `ppat.py` use it; foesleft also
+  skips garbage records (name bytes 0x88, HP 143: they made ctl ask ATTACK ALLY).
+- Mine 10: `ppat.py` (a patrol plan from the live figures: Hold Monsters on the medusae, area spells medusae first),
+  `pat.sh BH BX BY` (one patrol: reload, buffs, step, fight; tries), `cont.sh LOG` (carry on a fight on screen with
+  the log's LEFT plan; `CONTN`), `chain10.sh "before:patrol:tag" ...` (rest, walk, save, fight, won.sh for each),
+  `back10.sh N` (town to Mine N). **Fights over ten minutes must run with `run_in_background`** (a foreground call is
+  moved to the background at 10 minutes and stopped 10 later): poll their output with a foreground until-loop.
+- **A mirror readies only in a free hand** (ready.py's R left it NO while a shield or a readied wand held the hand).
 
 ## Player 138 (2026-12-07): Silver Blades stretch 4: KELVAN cured, Mines 3-4
 
