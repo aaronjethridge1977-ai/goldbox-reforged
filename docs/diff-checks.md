@@ -172,6 +172,38 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 219: checks 850-854 (Curse: Tilverton's sewers, ECL2.3; Tilverton's General Store); the place line after a sewer fall fixed
+
+Tilverton's sewers (map 2.3) had none of their 19 events reached by the checks (chat 202's map). Starts from the
+Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab `data/c219/ck241`-`ck245`).
+- **Check 850 (Curse 2:3; text; main path):** p93n1_h1_door (13,6 S), the walk to 13,10: the slaughtered checkpoint's
+  remains and the Knight of Myth Drannor (event 3; his sprite), the allegiance menu, P (PRINCESS NACACIA): HE LAUGHS ...
+  HE LETS YOU PASS., a step. MATCH at once; frames equal but the mini-map.
+- **Check 851 (Curse 2:3; main path):** the same start, Left Up, S (SEARCH on), Up into 15,6 (event 14, its third visit:
+  only with SEARCH; the step takes 10 minutes): the secret training hall's picture, WOULD YOU CARE TO TRAIN?, Y: the
+  hall's full menu (CREATE ... EXIT TO DOS), B: JUST SEACH AROUND THIS AREA TO FIND US AGAIN. MATCH; frames equal but
+  the mini-map (SEARCH above it, P78).
+- **Check 852 (Curse 2:1, Tilverton's General Store; game state; main path):** 676's start (1,7 W), east and north by
+  4,7-4,3 (one crowd rumour under these dice), west to 2,3 (event 2): Y, BUY: SILVER MIRROR 25 and 1 FLASK OF OIL 20 at
+  price scale 16; B (the mirror), End, B (the oil), EXIT, EXIT: 'THANK YOU. RETURN SOON.' YOU MOVE AWAY. Both cost 15
+  (original-bugs C1, on in the checks). MATCH. **Input, kept QoL:** a first try with Down in place of End bought a
+  second mirror in the original (Down leaves the lit line where it is; DOSBox twice: the check's frame 5 and a
+  second run, `/tmp` grabs) and the oil in ours: Up / Down in lists, kept by the Lead's 2026-12-07 06:00 rule
+  (known-differences, the spell lists' line, widened). The first try kept in the lab as `old852_a`, `ck243_down`.
+- **Check 853 (Curse 2:3; game state; main path):** p92e2_s1_sewers (0,0 S, the guild's way in), south and west to the
+  Fire Knives' checkpoint at 1,8 (event 1; on the way 1,6's YOU SPOT A CHECKPOINT TO THE SOUTH. turns the party S):
+  DO YOU SURRENDER? Y: THEY COLLECT MONEY AND EQUIPMENT ... (ROB 1, 75, 125: every member's money changed, GARRET's and
+  NESSA's items lessened under these dice), a step. MATCH at once, saves equal byte for byte.
+- **Check 854 (Curse 2:3; display; main path): a difference, fixed.** 853's walk, then to 3,9 (event 18): YOU SPOT
+  SOMETHING FLAPPING ... ONLY A THIEF COULD SUCCEED. Y, WHO WILL CLIMB? S (ALWYN): THE WALLS PROVE TOO SLIMY ... HE
+  FALLS. ALWYN IS HIT FOR 4 POINTS OF DAMAGE., DOES ANYONE WANT TO TRY AGAIN? N, a step. State MATCH; the original's
+  place line stays blank after N until the step (DOSBox twice: frame 5 and a second run); ours drew "E 01:39" again at
+  the script's closing CALL 0x2E10. Talonius' Curse (read only): EclInflictDamage clears the line; neither DAMAGE nor
+  the rest of the script sets any of EclCall's refresh flags. Ours (chat 115's Pool model) let a DAMAGE page count as a
+  pending refresh. **Fix:** rule `damage_sets_no_redraw` (content/curse/ecl.json; `ecl_vm.gd` `dirty_from_damage`):
+  in Curse a refresh pending only from a DAMAGE page keeps the blanked line. Pool unchanged. The other Curse checks with
+  a DAMAGE page (741, 757, 773, 774, 815) give the same frames as before the change.
+
 ## Chat 218: checks 847, 848 (Curse: REST's Left / Right; a dual-class human past his old level); the shop's screen seen; DOESN'T QUALIFY's pause fixed; 849 (Tilverton's royal guards)
 
 - **Check 847 (Curse 4:37; input):** `fx/s` (845's start), steps `E R Right A Left Left A R`, 25 waits, `E` (lab
