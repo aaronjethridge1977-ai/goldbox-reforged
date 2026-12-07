@@ -79,6 +79,12 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 	var lvl := caster.caster_level(table, id)
 	if from_item and table.spell_class(id) != SpellTable.MONSTER:
 		lvl = 6
+	# Curse's own cleric spells on Pool's item-power ids (58, 67, 71; game.json camp_spells): Curse's handlers, ahead of
+	# Pool's (main chat 212, DOSBox: ALWYN's CURE SERIOUS WOUNDS in camp, 10 -> 26 HP, past Pool's 58's 1d4 + 8;
+	# Talonius' Curse magic.pas, read only).
+	var kind := String(GameData.game().get("camp_spells", {}).get(str(id), ""))
+	if kind != "":
+		return _curse_cleric(kind, targets[0], rng, out)
 	match id:
 		CURE_LIGHT:
 			var t: PartyMember = targets[0]
@@ -727,6 +733,35 @@ static func _cure_292a2(t: PartyMember, out: PackedStringArray) -> bool:
 				if int(b.effect) == pair[0] or int(b.effect) in pair[1]:
 					t.affects.erase(b)
 	return cured
+
+
+## Curse's cures and Neutralize Poison (SpellCureSeriousWounds 2d8 + 1, SpellCureCriticalWounds 3d8 + 3: the heal,
+## then "IS FULLY HEALED" / "IS PARTIALLY HEALED" as Cure Light Wounds; SpellNeutralizePoison: nothing on the animated,
+## the poisoned at 0 HP put at 1, the poison's three effects gone, "IS UNPOISONED", up and in the fight's list again;
+## anyone else "IS UNAFFECTED").
+static func _curse_cleric(kind: String, t: PartyMember, rng: RandomNumberGenerator,
+		out: PackedStringArray) -> PackedStringArray:
+	match kind:
+		"cure_serious", "cure_critical":
+			var amount := _roll(rng, 2, 8) + 1 if kind == "cure_serious" else _roll(rng, 3, 8) + 3
+			if _heal(t, amount):
+				out.append("%s %s" % [t.name, "IS FULLY HEALED" if t.hp >= t.hp_max else "IS PARTIALLY HEALED"])
+		"neutralize_poison":
+			if t.status == PartyMember.STATUS_ANIMATED:
+				return out
+			if not t.has_affect(POISONED):
+				out.append("%s IS UNAFFECTED" % t.name)
+				return out
+			if t.hp == 0:
+				t.hp = 1
+			for b in t.affects.duplicate():
+				if int(b.effect) in [POISONED, SLOWED_POISON, POISON_TICK]:
+					t.affects.erase(b)
+			out.append("%s IS UNPOISONED" % t.name)
+			t.status = PartyMember.STATUS_OKAY
+			if t.raw.size() > 0x10D:
+				t.raw[0x10D] = 1
+	return out
 
 
 static func _heal(m: PartyMember, amount: int) -> bool:
