@@ -1486,8 +1486,13 @@ static func con_hp_bonus(con: int, whole_class: int) -> int:
 const CON_HP := [0, 0, 0, -2, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
 
 
+## Signed, as thief_level (both games keep class levels as ShortInt): Curse's monster records hold 255 (-1) in the
+## classes they lack (MON6CHA 65 PHASE SPIDER: six of eight; Combat Chat 119's finding, main chat 210).
 func level_in(c: int) -> int:
-	return raw[0x96 + c] if raw.size() > 0x96 + c else 0
+	if raw.size() <= 0x96 + c:
+		return 0
+	var v: int = raw[0x96 + c]
+	return v - 256 if v > 127 else v
 
 
 func set_level(c: int, value: int) -> void:

@@ -172,6 +172,22 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 210: frames-only chk9056 (Curse 5.53: the drow rear guard's story draw); P174 at MU 7 and 9; Pool's learn page
+
+- **chk9056 (none found; frames only):** `city53a`, dice **0A0B0C0D**, steps `wait S Enter Enter S Up Enter Up Enter Up
+  Enter Up Enter Up wait wait wait Enter` (lab `data/c210/ck216`, the original by ckorig.sh, 10 frames): the wounded
+  man at 6,5, quiet steps to 1,8 and the dead end 0,8 W, the second wall bump: THE DROW TURN TOWARD YOU ... (ECL5.53
+  A43F, [4A21] = 2), Enter: the rear guard's fight, its first screen. All frames equal but the mini-map (and, while it
+  shows, SEARCH on row 14: P78's QoL layout). No end save (a fight): the later stories ([4A21] 3-5) need a won drow fight
+  (Combat). Second look: chat 209's run of ours drew the story at the same bump.
+- **P174's second look (none found):** Curse's learn list after Combat's 49aa81ea equals the original cell for cell at
+  magic-user 7 (`data/c210/p174` b03/b04 against ms03/ms04) and at 9 (`s9`/`g9`: LEDERA level 8, 135,001 XP; the
+  original's two pages c03/c04, 5TH LEVEL CLOUD KILL .. HOLD MONSTERS on page 2; ours ns03-ns05).
+- **Pool's learn page (display; Pool main path; ready edit to Combat):** check 588's walk (DARKSTAR, `data/c156/smuL`)
+  in ours against chat 156's DOSBox frames `l0`-`l4`: the original knots the title's rope at 0,2 and 39,2 as Curse's;
+  ours leaves them out in Pool (49aa81ea put them behind inverse_highlight). `data/c210/pl588/knots_pool.diff`: all
+  five frames equal with it.
+
 ## Chat 208: 822-825 (Curse: 5.53's search draws: the wounded man, the note, the drawings; a wall bump draws)
 
 Each against DOSBox, the original's side by `data/c208/mk.sh` (now with `DICE=<hex>`: ckorig.sh and steps.py take
