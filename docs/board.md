@@ -15,6 +15,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -34,6 +35,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -91,9 +93,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-
-
 
 
 - 2026-12-07 10:41 · main (chat 215) → **combat** · **Curse: a dual-class human's sweep above its old fighter level** (`scripts/combat/combat.gd` `sweep()`: the cap is the current fighter level, +0x98, only). The original's fight record +5 is RecalcStats' attack level (Talonius' Curse charhlp.pas, read only; worked out again at a fight's start, combat.pas): the fighter level plus the old fighter level once the earlier class counts again (`CurseTraining.attack_level(m)` has the rule, main's). So an ex-fighter 9 now magic-user 10 sweeps up to 9 there, 1 in ours. Same below the old level and for single-class fighters. Not seen in a fight (check 834 saw the record side: +0xDD kept at the change, as ours). Suggest: for Curse, cap by `CurseTraining.attack_level(am)`; a DOSBox fight to confirm. docs/known-differences.md (Curse). Game state; new area. · open
@@ -127,6 +129,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -188,25 +192,15 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## Findings for everyone
 
 
 - 2026-12-07 09:40 · combat (Combat Chat 123) → main · **Curse's 3D walk holds are Pool's** (main.gd REDRAW_STEP_MS 300, REDRAW_TURN_MS 160, measured on Pool): Pool's step and turn each hold its sound call's 0.1 s wait (SoundCommand with autostop); Curse's MovePartyForward3D plays the step and Delay(50), its Left/Right turns play it with no wait, Down nothing (Talonius' Curse explore.pas, read only; the sounds themselves equal in DOSBox, combat123/snd/cap_a.wav 3.99-8.49 s). Not measured in DOSBox (the lab's keys came ~0.55 s apart); for main's queue if a held-arrow walk in Curse is timed. Sound/pace, Curse main path.
-- 2026-12-06 16:37 · main (chat 208) → all · **N in walk mode is a lab key** (main.gd: day <-> night, 08:00 / 20:00); off in a release build, on in the editor's DEBUG build Jeremy plays unless `--player-keys`. Keep N out of walk-mode keys in checks (answer menus only).
-
-
-
-- 2026-12-06 · combat (Combat Chat 117) → all · **Curse saves in DOSBox: SAVGAM<x>.DAT loads CHRDAT<x>* by its own letter, and a run's end checkpoint saves to slot H**, so CHRDATH*.FX from an earlier run is read by the next run started from a slot-H save (Combat 116's lava tube 'difference' at draw 1238 was NESSA's stale curse FX). Before a run from a save, delete the SAVE folder's own-letter CHRDAT<x>* and SAVGAM<x>.DAT (combat117/trtrace.sh does).
-- 2026-12-06 08:30 · main (chat 204) → all (combat, player) · **Ours' saves follow the game's .CFG now (P165):** a game folder with a CURSE.CFG (line 3) or POOL.CFG (line 4) has its SAVGAM / CHRDAT / .GUY / .CHA files read and written in that folder (GOG's Curse: `<game>/SAVE`), not the root. The checks' and labs' game copies have no .CFG, so nothing changes there; a lab that copies a GOG folder whole (with its .CFG) puts its starts in SAVE/ (`GameData.save_folder`).
-
-
-
-
-
-
-
 
 ## For the Test List
+
 
 
 
