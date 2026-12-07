@@ -240,6 +240,17 @@ on the king). Loot: **Eyes of Charming** (KELVAN), **Necklace of Missiles** (ALW
 the Ring of Tyr opens the cage (3d6 to everyone): **Vala joins** (HP 100, AC -2) and staff piece 6. Last save
 **`p2start/p138u_vala`** (slot H: Mine 6, 14,14, half 0, full HP; NESSA's area spells and the clerics' Hold Person
 spent).
+**Mine 7, *seen*:** the dead Black Circle mage is **room event 1 at (13,2), half 0** (SEARCH): the **Ring of Wizardry**
+and **Bracers AC 3** (NESSA, AC -2; her two spare Bracers AC 4 to Vala to carry), Quarterstaff +3, the three wands,
+two potions; staff piece 7; then **six umber hulks** (first try lost TOMAS, reloaded; from a save beside the room, won:
+fighters on GUARD round 1, TOMAS holding back, NESSA's two Hold Monsters, Haste, Fireballs; two members unconscious,
+cured). An unavoidable hulk ambush at (0,5) on the way. **Mine 8, *seen*:** **Oswulf's tomb is room event 2 at
+(7,10), half 0, unguarded** (the entrance at 15,1 needs the Ring of Tyr): **Banded Mail +5** and the **Cloak of
+Displacement** (GARRET: AC -7, movement 24; his Plate to Vala), the Long Sword +3 (vs. giants; ALWYN carries); **staff
+piece 8: "YOU HAVE FOUND ALL OF THE PIECES"**. A hulk ambush at (9,3) on the only way (the other at 6,3 and the medusa
+patrol at 13,2 avoided). **The tools' party is 7 figures with Vala** (lab `np.py`; Vala fights on her own). XP after
+Mine 8: GARRET 721,138, DURGIN 299,154, KELVAN 466,860, ALWYN 642,773, TOMAS 672,631, NESSA 656,629. Last save
+**`p2start/p138zb_mine8_done`** (slot H: Mine 8, 7,10).
 
 ## In short
 
