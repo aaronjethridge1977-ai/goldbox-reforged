@@ -1740,7 +1740,7 @@ func step(dir: int) -> String:
 		c.moves = 0
 	if magic:
 		var was_sick: bool = c.who.has_affect(CombatSpells.EFFECT_HELPLESS)
-		magic.cloud_save(active)     # a step into a Stinking Cloud (GAME.OVR 0xA4ED, 0xB6E2)
+		magic.cloud_save(active, null, true)     # a step into a Stinking Cloud (GAME.OVR 0xA4ED, 0xB6E2)
 		# A computer's step that leaves it sick ends its actions (EndActions: initiative 0), and the AI's move/attack loop
 		# stops there, before any blow (Pool v1.3 and Curse combatai.pas AiMoveAttack's initiative test, read only;
 		# DOSBox: Combat Chat 117's cv117d, Hap's lava tube, draw 1446: FAELAR stepped into AKABAR's cloud, made sick,
