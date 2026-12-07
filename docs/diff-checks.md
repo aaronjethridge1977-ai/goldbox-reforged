@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 216: checks 841, 843 (Curse: camp FIX by Curse's rules)
+
+- **Check 841 (Curse 4:37):** `fx/s` (lab `data/c216/fx`: s826 with GARRET, NESSA, DURGIN, FAELAR at 1 HP (+0x1A4);
+  ALWYN 10/64, ALIAS 43/48: 277 short; clerics ALWYN and TOMAS with slots 6 6 3 2 1 and Cure Light / Serious
+  memorized), steps `E F` (FIX), waits, `E`. The original: the clock 10:45 on (645 minutes: 360 + 6 x 15 + 2 x 60 +
+  75; the budget 224 is under 277, no shortening), ALWYN and GARRET full, NESSA 1 -> 35, DURGIN and FAELAR still 1
+  (the pool spent in party order). Main before the fix: DIFFERS (Pool's QoL FIX: the clock and the HP). Fixed
+  (`scripts/game/camp_fix.gd`); MATCH, dice for dice. Game state; Curse main path (FIX in every camp).
+- **Check 843 (Curse 4:37):** `fx2/s` (s826 with GARRET, member 3 after the cleric TOMAS, unconscious: +0x195 4,
+  +0x1A4 0, +0x10D 0 as the Player's unconscious records): 149 short. The original: 5:25 (645 div 2: the budget 329
+  counts GARRET with TOMAS's times, the original never clearing them; without the quirk 224 div 149 = 1, 10:45),
+  everyone full, **GARRET at 90 of 90 still UNCONSCIOUS** (original-bugs C15; ours as the original with ORIGINAL'S
+  BUGS on, woken off). MATCH. Game state; Curse main path. **Check 842** is the same made before +0x10D was set
+  (a poke, not whole): held, never sealed.
+- **The rest's interruption line in Curse** (code and Curse's GAME.OVR string, not filmed: Dagger Falls' manor never
+  interrupts): YOUR REPOSE IS SUDDENLY INTERRUPTED! and PauseOnly's game speed x 0.1 s. Text; Curse main path.
+
 ## Chat 215: checks 833-835, 840 (Curse: a ranger's camp casting; the attack level at a class change; an "of Holding" item; a Player's save loaded and saved)
 
 - **Check 833 (Curse 4:37):** `rg/s` (lab `data/c215/rg`: s826 with GARRET made a human ranger 10: +0x75 4, +0x109..
