@@ -934,7 +934,7 @@ Not yet checked in DOSBox unless it says so.
   0x45C3, thief skills 0x3EC9 with the original's level-0 row and uninitialised +7, class flags 0x3EA2, the race lists
   0x3FFA at 14 a race). The earlier class counting again once the new level passes it: seen (main chat 218, check 848:
   an ex-fighter 9 trained to magic-user 10: THAC0, attacks 3, mask 0x09, magic-user saves, slots, all equal). Not yet: the skill and save items' specials in the recalc, DOESN'T QUALIFY's
-  look (red on white from the code; no unqualified human at hand), a change to cleric or magic-user in DOSBox.
+  look seen (main chat 218: red on white, cell for cell; its pause fixed to Curse's 0.1 s a speed step), a change to cleric or magic-user in DOSBox.
 - **Seen in DOSBox (Combat Chat 76, MATHEW paladin 5 to magic-user):** the change unreadies his chain mail and READY
   refuses it until the new class's level passes the old one (the class mask then takes the old class back: 0x01 to
   0x41 at magic-user 6); training a dual-class human above his old level adds hit points.

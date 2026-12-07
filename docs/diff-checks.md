@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 218: checks 847, 848 (Curse: REST's Left / Right; a dual-class human past his old level); the shop's screen seen
+## Chat 218: checks 847, 848 (Curse: REST's Left / Right; a dual-class human past his old level); the shop's screen seen; DOESN'T QUALIFY's pause fixed; 849 (Tilverton's royal guards)
 
 - **Check 847 (Curse 4:37; input):** `fx/s` (845's start), steps `E R Right A Left Left A R`, 25 waits, `E` (lab
   `data/c218/ck238`). The original (Talonius' Curse gametime.pas CampRestMenu, read only, agrees): REST's field starts
@@ -190,6 +190,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   lab `data/c218/chk9057`): the shop's menu, BUY's two pages and back equal DOSBox cell for cell (the portrait, row 15's
   place line); the walking frames differ only by the QoL mini-map (and SEARCH above it, P78). Hap's store (771's start,
   lab `shop218`) on today's main: the same. Seen equal (curse-changes item 6's "not yet seen" closed).
+- **Check 849 (Curse 2:1, Tilverton; game state and text; main path):** 676's start (1,7 W), the dice 11111111: Right,
+  Up: the Temple of Gond's service (event 21 at 1,6: three pages, the facing set W), Right Up, then north by 4,7-4,1
+  (two crowd rumours, the street's on-move draws), west to 2,1 (a third), Up: YOU ENCOUNTER A GROUP OF ROYAL GUARDS ... THEY SEND YOU
+  BACK. YOU MOVE AWAY. (event 17, the first pass: [4A04] + 1, back to 2,1). MATCH at once; frames equal but SEARCH
+  above the mini-map (P78). Events 21 and 17 were gaps in chat 202's route map (lab `data/c218/ck240`, the walk `gp/`).
+- **DOESN'T QUALIFY (frames only, chk9058; text timing; Curse, Tilverton's hall): a difference, fixed.** `dq/s`
+  (`dq/mk.py`: 690's start with MATHEW, paladin 5, at Wisdom 14, under the 15 his class needs), the hall, H: the
+  original shows "MATHEW DOESN'T QUALIFY." red on white from column 0, black after (row 24 equal to ours' cell for
+  cell), then CHOOSE A FUNCTION; polled every ~15 ms (`dq/poll2.py`), the note is gone 0.12-0.15 s after the key in
+  four runs (the first read lands ~0.115 s in). Talonius' Curse (read only): PrintAndPause, gameDelay x 100 ms, as ADD's
+  notes; ours held Pool's 0.225 s a speed step (0.9 s at 4), now 0.1 (game.json class_change.pause_per_speed;
+  `party_menu.gd`). Code's 0.4 s at speed 4 against DOSBox's ~0.1 s: the Lead's question (board).
 
 ## Chat 217: checks 845, 846 (Curse: the camp's REST menu; camp casts of 69 and 88); an interrupted REST and FIX seen
 
