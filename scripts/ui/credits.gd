@@ -16,11 +16,19 @@ extends RefCounted
 ## offset (MOV DI,nnnn / PUSH CS = BF lo hi 0E) for each call: six arguments draw a frame
 ## (interior x1, y1, x2, y2, then two zeros), three draw a string (column, row, colour). The
 ## routine ends with MOV SP,BP / POP BP (89 EC 5D).
+##
+## Curse (main chat 210; DOSBox from a fresh boot, lab data/c210/intro/intro_030; Talonius' Curse intro.pas Credits,
+## read only): its table starts with another string and each string takes four bytes (column, row, colour, then the
+## background), and one call draws the whole frame (the window frame with rope across rows 3 and 8), so game.json
+## "credits" gives the table's first string ("first"), the arguments a string ("args") and the frames ("frames", each
+## a box's interior x1, y1, x2, y2, drawn first).
 static func original_layout(game_path: String) -> Dictionary:
 	var d := GameData.read_bytes(game_path.path_join("GAME.OVR"))
 	if d.is_empty():
 		return {}
-	var mark := "scenario created by:".to_ascii_buffer()
+	var cfg: Dictionary = GameData.game().get("credits", {})
+	var nargs := int(cfg.get("args", 3))
+	var mark := String(cfg.get("first", "scenario created by:")).to_ascii_buffer()
 	var s0 := _find(d, mark, 1)
 	if s0 < 1:
 		return {}
@@ -30,6 +38,9 @@ static func original_layout(game_path: String) -> Dictionary:
 		return {}
 	var frames: Array = []
 	var texts: Array = []
+	for f in cfg.get("frames", []):
+		frames.append([int(f[0]), int(f[1]), int(f[2]), int(f[3])])
+		texts.append(["frame", frames.size() - 1])
 	var pushes: Array[int] = []
 	var base := -1
 	var stop := mini(p + 4096, d.size() - 4)
@@ -46,14 +57,14 @@ static func original_layout(game_path: String) -> Dictionary:
 				var a := pushes.slice(pushes.size() - 6)
 				frames.append([a[0], a[1], a[2], a[3]])
 				texts.append(["frame", frames.size() - 1])
-			elif pushes.size() >= 3:
+			elif pushes.size() >= nargs:
 				if base < 0:
 					base = s0 - off   # the first string drawn is the first in the table
 				var at := base + off
 				if at >= 0 and at < d.size():
 					var n := d[at]
 					var s := d.slice(at + 1, at + 1 + n).get_string_from_ascii()
-					var a := pushes.slice(pushes.size() - 3)
+					var a := pushes.slice(pushes.size() - nargs)
 					texts.append([a[0], a[1], a[2], s])
 			pushes.clear()
 			p += 4
