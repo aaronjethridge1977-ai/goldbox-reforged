@@ -3045,6 +3045,18 @@ func step_cost(to: Vector2i, dir: int) -> int:
 	return (3 if dir % 2 == 1 else 2) * g
 
 
+## The computer's test of a step's cost: 2, or 3 diagonally, times the costliest ground under every cell the figure
+## would cover there (a large figure's whole footprint), where the step itself spends only its top-left cell's (step_cost).
+## Talonius' Curse v1.3 cbtmap.pas ProbeDirection and combatai.pas AiCanStep, read only; DOSBox: Dagger Falls' minotaurs
+## (Combat Chat 120, seed 11111111, draw 107: a minotaur at 31,16 could not step W, its lower cell on rubble, cost 2).
+func probe_cost(c: Dictionary, dir: int) -> int:
+	var g := 1
+	if field != null:
+		for p in cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))):
+			g = maxi(g, field.ground_cost(p.x, p.y))
+	return (3 if dir % 2 == 1 else 2) * g
+
+
 ## Could the computer step in direction `dir`? It needs more movement left than the cost.
 func _can_step(c: Dictionary, dir: int) -> bool:
 	var fit := fits(combatants.find(c), c.cell + DIRS[dir])
@@ -3053,7 +3065,7 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 	# GAME.OVR 0xB235 (side chat 2): the step is allowed when the movement left is at least its
 	# cost (2, or 3 diagonally); the original's computer does spend its last half-moves (lab:
 	# Phineas used all 20 of his).
-	var cost := step_cost(c.cell + DIRS[dir], dir)
+	var cost := probe_cost(c, dir)
 	# Into a Stinking Cloud (ground 0x1E) the step costs the moves left + 1, so the computer never takes it,
 	# unless the mover already has effect 0x20, 0x1E, 0x6F or 0x7D (GAME.OVR 0xB304-0xB375; Combat Chat 34:
 	# the spell lab's Slums orcs walked round the cloud).
