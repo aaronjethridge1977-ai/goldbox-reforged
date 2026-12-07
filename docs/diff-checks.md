@@ -172,6 +172,32 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 215: checks 833-835 (Curse: a ranger's camp casting; the attack level at a class change; an "of Holding" item)
+
+- **Check 833 (Curse 4:37):** `rg/s` (lab `data/c215/rg`: s826 with GARRET made a human ranger 10: +0x75 4, +0x109..
+  `0 0 0 0 10 0 0 0`, mask +0x12B 0x40, base THAC0 +0x73 49 and THAC0 +0x199 55, memorized 19 Shield and 80
+  Invisibility to Animals at the end of +0x1E..0x71, both known, slots druid 1, magic-user 1), steps `E End End M C Enter
+  Enter Home Enter E E` (GARRET, MAGIC, CAST: the light on the last spell, INVISIBILITY TO ANIMALS on himself, then
+  SHIELD; with the last spell cast the MAGIC menu comes back). The original: CHRDATF3.FX `45 0d00 03` (effect 69, 13
+  rounds, strength 3) and `11 0a00 02` (effect 17, 10, strength 2): GetCasterLevel's ranger less 7 (druid) and less 8
+  (magic-user). MATCH on main; sealed (no fix). The check's keys have six more waits after SHIELD: ours' spell text at
+  speed 4 runs longer than the lab original's, and the two E typed during it fold into one (the get-key's burst rule).
+  A first start with the fighter's base THAC0 48 left: the original wrote 49 back (ranger 10's), so the start carries 49.
+  Game state; Curse, new area (no ranger 8+ in the party yet).
+- **Check 834 (Curse 2:1):** check 689's start with MATHEW made a human fighter 9 (+0xDD 9, base THAC0 48, saves as
+  GARRET's), into Tilverton's hall: HUMAN CHANGE CLASSES lists MAGIC-USER only; S, BEGIN, ENCAMP SAVE. The original:
+  class 5, MU 1, old fighter 9, level at change 9, base THAC0 40, **+0xDD still 9** (no RecalcStats before the save;
+  Curse works it out at a load and a fight's start). MATCH on main; sealed (no fix). Game state; Curse main path (the
+  hall).
+- **Check 835 (Curse 4:37):** `hold/s` (s826 with GARRET's readied Shield, item 0 of CHRDATF3.SWG, given name part 186
+  at byte 47: Pool's NAME_HOLDING), load and ENCAMP SAVE. The original's load stays 1755 (Pool's Bag of Holding would
+  take it to his readied weight, 515); a second look from a start with the load poked to 1000 saves 1755 (Curse works
+  the load out again at a load, and the item takes nothing off). MATCH on main; sealed. Game state; new area.
+- **Found by reading, not fixed (Combat's):** ours' sweep caps by the current fighter level only; the original's attack
+  level adds the old fighter level once the earlier class counts again, so a dual-class human above its old fighter
+  level sweeps up to that level there, 1 in ours. Board request to Combat; docs/known-differences.md. Game state; new
+  area.
+
 ## Chat 214: checks 831-832 (Curse's camp Neutralize Poison and Cure Critical Wounds)
 
 - **Check 831 (Curse 4:37):** `np/s` (lab `data/c214/np`: s826 with TOMAS's memorized 76 (byte 0x71) made 71, sorted
