@@ -2303,8 +2303,9 @@ func _after_blow(i: int, shown_before: int, weapon: GameItem) -> void:
 		frames = [3, 131]
 	if not frames.is_empty():
 		# GAME.OVR 0x14EAB: id 6 as the missile flies, played out; at its end id 12, and the wait
-		# set again at once (0x15065), which silences the speaker: id 12 is never heard.
-		_fly(c.cell, _combatants[t].cell, frames, 720.0, Speaker.MISSILE)
+		# set again at once (0x15065), which silences the speaker: id 12 is never heard. Curse's by the item's
+		# type (Speaker.missile_sound).
+		_fly(c.cell, _combatants[t].cell, frames, 720.0, Speaker.missile_sound(weapon.type))
 
 
 ## A spell went off (paced): the caster's pose; for a spell aimed away from the caster, COMSPR's

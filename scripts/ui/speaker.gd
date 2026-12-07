@@ -99,6 +99,17 @@ static func plays_out() -> bool:
 	return bool(GameData.game().get("speaker", {}).get("plays_out", false))
 
 
+## A missile's flight sound for an item type: Pool's MISSILE (6) for all; a game.json "speaker" "missile" table
+## ({"<type>": id, ..., "else": id}) gives another game's (Curse: its launch's 12 is followed at once by 12, 9 or 6 by
+## the type, and that one plays through the flight: Talonius' Curse cbtacts.pas AnimateMissile, read only; DOSBox,
+## Combat Chat 121's capture: row 11 (id 12) after arrows at 21.2, 24.6, 30.1 s).
+static func missile_sound(item_type: int) -> int:
+	var t: Dictionary = GameData.game().get("speaker", {}).get("missile", {})
+	if t.is_empty():
+		return MISSILE
+	return int(t.get(str(item_type), t.get("else", MISSILE)))
+
+
 ## SETTINGS: SOUND (on by default, as the original with a PC speaker).
 static func on() -> bool:
 	var cf := ConfigFile.new()
