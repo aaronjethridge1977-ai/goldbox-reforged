@@ -761,7 +761,35 @@ static func _curse_cleric(kind: String, t: PartyMember, rng: RandomNumberGenerat
 			t.status = PartyMember.STATUS_OKAY
 			if t.raw.size() > 0x10D:
 				t.raw[0x10D] = 1
+		"raise_dead":
+			_curse_raise_dead(t, out)
 	return out
+
+
+## Curse's Raise Dead outside fights (Talonius' Curse magic.pas SpellRaiseDead, read only; main chat 213): the dead or
+## animated, not an elf (the game record's race, 0x74), with a permanent CON (the record's 0x18) above 0: the first
+## Animate Dead (0x20) and poison (0x37) effects go, OKAY and back in the list, permanent CON - 1 and the CON recount
+## (ItemPowers.curse_recalc: the maximum HP worked out again from the rolled ones), HP 1, "IS RAISED"; anyone else
+## nothing. Seen in DOSBox (check 827, lab `data/c213/rd`): GARRET, human fighter 9 dead, CON 16, 90 HP max, rolled
+## 68: OKAY, CON 15, 1 of 70 HP.
+static func _curse_raise_dead(t: PartyMember, out: PackedStringArray) -> void:
+	var rec: PackedByteArray = t.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x74 or not t.status in [PartyMember.STATUS_DEAD, PartyMember.STATUS_ANIMATED] \
+			or rec[0x18] == 0 or rec[0x74] == 2:
+		return
+	for type in [0x20, POISONED]:
+		for a in t.affects:
+			if int(a.effect) == type:
+				t.affects.erase(a)
+				break
+	t.status = PartyMember.STATUS_OKAY
+	if t.raw.size() > 0x10D:
+		t.raw[0x10D] = 1
+	rec[0x18] -= 1
+	t.set_meta(PartyMember.GAME_RECORD_META, rec)
+	ItemPowers.curse_recalc(t, 4)
+	t.hp = 1
+	out.append("%s IS RAISED" % t.name)
 
 
 static func _heal(m: PartyMember, amount: int) -> bool:
