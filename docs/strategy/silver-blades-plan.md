@@ -216,7 +216,16 @@ NESSA wore one already), Trident +3, the Hornet's Nest dart, a potion; 52 gems a
 **Ring of Protection +3** (NESSA, AC -1; her old ring is a spare), 11 gems, 3 jewellery; staff piece 4. Wanderers on 3:
 minotaurs (8), displacer beasts, giant spiders, all melee wins. Guarded rooms (32-36, 42-47) left. XP: GARRET 638,700,
 DURGIN 265,906, KELVAN 387,363, ALWYN 572,937, TOMAS 590,193, NESSA 574,191. Last save **`p2start/p138g_mine4_pouch`**
-(slot H: Mine 4, 8,11, half 0, full HP; NESSA's area spells partly spent).
+(slot H: Mine 4, 8,11, half 0, full HP; NESSA's area spells partly spent). Then rested at the Temple
+(`p138h_temple_rested`). **Mines 5-8 run on ECL2 50 over the same GEO2 48 map** (the lift's ECL2 48 picks 49 for levels
+1-4, 50 for 5-8, 51 for the temple; 0x4C05 = level - 5; `mines.py` takes `MECL=50`, `mgo.py` picks it by level).
+**Mine 5's box is room event 4 at (14,12), half 0** (Cluebook 51; "SEARCH"): the Stone of Good Luck (DURGIN carries it
+until NESSA has room), the cleric scroll of three Raise Deads (ALWYN), two mage scrolls; staff piece 5. The only way
+there passes **(11,14), half 0: umber hulks** (4; NESSA's two Hold Monsters held three, then melee, nobody down). A band
+of 4 margoyles and 4 gargoyles on the way left DURGIN dying: **the fight goes on while a figure is dying; BANDAGE is in
+the DONE menu of a member next to him** (GARRET stepped beside him; a cure spell needs touch range). Last save
+**`p2start/p138j_mine5_box`** (slot H: Mine 5, 14,12, half 0, full HP; NESSA's Hold Monsters, Haste, one Magic Missile
+spent).
 
 ## In short
 
