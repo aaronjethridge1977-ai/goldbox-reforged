@@ -448,6 +448,9 @@ func _fix() -> void:
 		return
 	_fix_pool = 0
 	_fix_slots = 0
+	if CampFix.on():
+		_fix_curse()
+		return
 	var most := 0
 	var can := 0
 	for m in _party:
@@ -478,7 +481,33 @@ func _fix() -> void:
 	_start_rest()
 
 
+## Curse's FIX (scripts/game/camp_fix.gd): the memorized cures rolled, the rest from the cleric slots, then the slots'
+## rolls and the heal unless interrupted.
+var _fix_plan := {}
+
+
+func _fix_curse() -> void:
+	_fix_pool = CampFix.roll_memorized(_party, _rng)
+	_fix_plan = CampFix.plan(_party)
+	var most: int = _fix_plan.minutes
+	if spells != null and Rememorize.refill(_party, spells) > 0:      # P75's QoL, as Pool's FIX above
+		for m in _party:
+			if m.status == PartyMember.STATUS_OKAY:
+				most = maxi(most, m.learn_minutes(spells))
+	if most <= 0:
+		_fix_heal()
+		return
+	_fixing = true
+	_rest_back = "camp"
+	_to_rest = (most + 4) / 5
+	_start_rest()
+
+
 func _fix_heal() -> void:
+	if CampFix.on():
+		CampFix.heal(_party, _fix_pool, _fix_plan, _rng)
+		_fix_pool = 0
+		return
 	for k in _fix_slots:
 		_fix_pool += _rng.randi_range(1, 8)
 	_fix_slots = 0
@@ -575,7 +604,12 @@ func _draw_walk() -> void:
 			_scr.text(0, 24, "SAVE WHICH GAME:", MAGENTA)
 			_scr.menu_line(24, SAVE_LETTERS, 17, -1)
 		"rest":
-			_draw_rest()
+			# Curse's FIX rests with no rest display; an interruption shows REST TIME (Talonius' Curse gametime.pas
+			# CampRest(False), read only).
+			if not (_fixing and CampFix.on()):
+				_draw_rest()
+			elif _interrupting:
+				_draw_rest(false)
 		"stop_ask":
 			# Row 24 cleared first: STOP RESTING? YES NO alone (main chat 127, DOSBox data/c127/rk_x.png; ours drew it
 			# over the rest menu's words, whose glyphs a space doesn't erase).
@@ -1048,6 +1082,8 @@ func _tick() -> void:
 		if _to_rest <= 0:
 			_stop_rest()
 			return
+		if _rest_key and _fixing and CampFix.on():
+			_rest_key = false      # Curse's FIX reads no keys while it rests
 		if _rest_key:
 			# GAME.OVR 0x24B1D: with a key waiting, the rest stops before the next step and asks STOP RESTING? on row
 			# 24 (magenta) with the shared Yes / No (0x2D9A0: NO lit, only Y or N answer) (main chat 126, DOSBox).
@@ -1136,12 +1172,16 @@ var _interrupt_keys := KeyBurst.new()
 
 func _interrupt() -> void:
 	_timer.stop()
-	_say_lines([["", GameScreen.GREEN], ["", GameScreen.GREEN], ["THE PARTY IS RUDELY INTERRUPTED!", GameScreen.WHITE]])
+	# Curse (game.json camp_rest): YOUR REPOSE IS SUDDENLY INTERRUPTED! and PauseOnly's game speed x 0.1 s (Talonius'
+	# Curse gametime.pas CampRest and textrend.pas PauseOnly, read only; Pool's 0.225).
+	var cr: Dictionary = GameData.game().get("camp_rest", {})
+	_say_lines([["", GameScreen.GREEN], ["", GameScreen.GREEN],
+		[String(cr.get("interrupted", "THE PARTY IS RUDELY INTERRUPTED!")), GameScreen.WHITE]])
+	_interrupting = true
 	_refresh()
 	typed_ahead = null
 	_interrupt_keys.clear()
-	_interrupting = true
-	await SafeWait.secs(self, TEXT_SPEED * 0.225)     # P104: speed 4's pace
+	await SafeWait.secs(self, TEXT_SPEED * float(cr.get("pause_s", 0.225)))     # P104: speed 4's pace
 	_interrupting = false
 	typed_ahead = _interrupt_keys.take()
 	_resting = false
