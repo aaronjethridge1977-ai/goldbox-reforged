@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 211: no check (Curse's camp screens and Pool's spell lists against DOSBox; a ready edit to Combat)
+
+- **Seen equal (cell for cell, `add/cmp.py`):** Curse's camp CAST lists (LEDERA, SHARA, spells poked) and SCRIBE's list
+  (FAELAR's two MU scrolls), each opening on its last spell (MenuVertical's index -1 wraps to the end); Pool's learn page
+  after Combat's knots (588's walk, all of chat 156's `l0`-`l4`); Curse's intro times headless (5/10/10/10 s).
+- **Found (a ready edit to Combat, `data/c211/ck217/curse_display_spells.diff`; fast set 445/445 with it):** (1) Curse's
+  DISPLAY is a vertical menu (no title, rows 4-22, a lit blank first, names never lit, Home / End wrap); (2) Curse's VIEW
+  SPELLS page lights its last spell and EXIT in inverse; (3) both games' spell lists ignore Up / Down (the Lead decides
+  match or QoL). A check for (3) can follow the Lead's ruling and the fix (check 311's start: E End End End M M Up Enter).
+
 ## Chat 210: frames-only chk9056 (Curse 5.53: the drow rear guard's story draw); P174 at MU 7 and 9; Pool's learn page
 
 - **chk9056 (none found; frames only):** `city53a`, dice **0A0B0C0D**, steps `wait S Enter Enter S Up Enter Up Enter Up

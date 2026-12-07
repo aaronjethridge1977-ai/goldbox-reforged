@@ -215,6 +215,22 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 211:** copies in `data/c211/` (`data/c210/cp211.py`, with chat 210's `ck216 chk9056 pl588 intro` added). No check made.
+**Camp screens against DOSBox** (`add/cmp.py` cell by cell; `cmpn.py` the same with nearest scaling for 4x windowed grabs):
+`ck217/` (`mk.py`: chat 171's heal/s with SHARA's and LEDERA's spells poked at +0x1E; `orig.sh` the original's CAST lists, `o*`;
+`ours.sh <checkout> <keys>`: ours headless from `s` as B with `probe.gd`, shots `w<nn>` (main), `u<nn>` (the camp), `v<nn>` (the
+camp's sheet) before key nn; `proj/` holds the edit; **`curse_display_spells.diff`**, the ready edit), `ck218/` (chat 200's
+`oops/sB` as H: FAELAR's SCRIBE, DISPLAY `d0`-`d8`, Home / End / Up / Down), `ck219/` (Pool: check 311's start as G,
+ELWEN's MEMORIZE, Up / Down / Home). `dck_fast_wt.log`: the fast set on a worktree with the edit (445/445; the
+worktree is removed). **Pool's learn page again:** `pl588/k0`-`k5` (588's walk on main after Combat's knots: equal to
+chat 156's `l0`-`l4`). **Curse's intro on main:** `intro/m211` (windowed grabs: the logo/title alternation there is the
+grab, not ours), `intro/probe_intro.gd` (headless: each start-menu stage with its time; `intro/h/`): logo 5.0 s after its
+draw, title 10.0, picture 4 10.0, credits 10.0, as intro.pas's DelayOrKey(5/10/10/10); the original's extra 0.4 s on
+the logo is the next picture's load. **Dagger Falls' manor:** `map437.txt` (GEO4 block 37 by `p205s/proj/map53.gd`),
+`df830/start` (check 830's end, F -> G: the party at 2,4 S after the minotaurs; ALWYN and TOMAS at 0 HP); the walk north
+meets a locked door at 2,4 N (Up, then P; dice decide) and every code-0 square rolls 5% for a fight (9201): not covered.
+`mktar211.sh` (lab211.tar.gz).
+
 **Chat 210:** copies in `data/c210/` (`data/c209/cp210.py`). **Frames-only `chk9056`** (5.53's drow rear guard draw):
 `ck216` (the original by ckorig.sh with `DICE=0A0B0C0D CAMP=wait`, frames `a1`-`a10`; `steps.txt`, `dice.txt`), `chk9056/`
 (`start` = city53a, `keys` = ours' steps for scr.sh). **P174:** `p174/s9`, `g9` (LEDERA magic-user 8 with 135,001 XP; B and

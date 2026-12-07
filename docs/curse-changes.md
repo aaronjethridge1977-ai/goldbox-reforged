@@ -227,8 +227,8 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    WAIT, PARLAY and its question: eclmenu DisplayMonster, read only); the training hall's member list puts the shared
    highlight on the first word (the village menu after HALL comes back on INN: menucore MenuVertical, read only). The
    temple keeps the shared highlight as it opens and takes Enter for the lit word (719: Hillsfar's TEMPLE on APPRAISE;
-   temple.pas, read only; game.json temple open_keeps_lit, menus enter_takes_lit). Not built: Curse's APPRAISE page
-   (money.pas AppraiseMenu: its own layout and gem roll; known-differences).
+   temple.pas, read only; game.json temple open_keeps_lit, menus enter_takes_lit). Curse's APPRAISE page: built since
+   (money.pas AppraiseMenu: its own layout and gem roll; checks 720-722, 351f0064).
    Seen, no check: the Cave of the Dracolich from Hap's gate (YES, CAVES: "YOU HAVE ENTERED AN ANCIENT LAVA TUBE.")
    equal DOSBox's to the salamanders' fight, which starts at once (no camp before it; the fight's first screen: a
    look for Combat).
