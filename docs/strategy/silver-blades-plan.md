@@ -175,6 +175,33 @@ back once trained and better armed (Mine 1's Plate +3, the Ring of Fire Resistan
 loadout (NESSA's Minor Globe on herself, the clerics' Dispel Magic on the casters' globes), up to 5 tries. Until it is won
 the Black Circle's road bands go on and the mine's guards come back (Cluebook p.11, event 25).
 
+**Stretch 4 played, first part (Player 137, 2026-12-07, *seen*):** from `p135m_rested`. Out of the HQ by the office
+teleporter and the main gate (8,0 N: Ruins sub-area 8, 0,2). **The mine entrance is Ruins sub-area 8, (3,12)** (event 59,
+squares 3-4,12-13; a step E from 2,12): its guards (2 minotaurs, 3 BC veterans, 2 necromancers; their number grows by one
+kind each visit while the Sanctum stands) won on the second try (the first: NESSA dead, reloaded); a road band (4
+veterans, 3 necromancers) on the way, won at once (three Bracers AC 4). A second rest outside the mine drew Banites (three
+dead, reloaded). **"DO YOU GO INTO THE MINE?"** puts the party on the temple level (GEO2 49, ECL2 51) at the wheel lift
+(3,3). **The temple's guard post** (8 displacer beasts, 8 minotaurs; a step S of 3,6 lands on 5,12): one try, nobody
+down (fighters on GUARD round 1, NESSA's Fireballs and Ice Storm at range, then Haste). The doors (5,15 S) open the
+Temple (GEO2 50, ECL2 52): **Derf** (14,2: TALK, NO to interrupting) gives journal 18 and **the Ring of Tyr**; the
+locked door to the treasury (7,11 S) would not pick, BASH opened it; **the treasury (10,12): 200 gems, 50 jewellery**;
+**the Silver Blades' cache (15,13)**: Shields +3 to GARRET and DURGIN, Chain +3 to TOMAS (same AC as his Plate +1, 150
+lighter), three potions and the Hornet's Dart kept, Bracers AC 4 sold; the gateway (2,15) goes to the Well's building 5.
+**Trained** (town hall): DURGIN thief 11, KELVAN ranger 9 (+9 HP); spares sold (~150,000: the coins came as **17,800
+platinum, which loaded KELVAN to movement 3 and blocked every TAKE** until pooled and left; keep coins out of packs).
+**Mines 1-4 are one folded map** (GEO2 48, ECL2 49; lab `mines.py`, `mgo.py`): pressing forward into a type-1 wall
+moves the party to another square and half (0x4C6B) by per-level tables; checked on every step walked. **Mine 1's dead
+adventurer is (1,1), half 0** (event 1): Plate +3 and Shield +3 (ALWYN, AC -4), Long Sword +3 and the Ring of Fire
+Resistance (GARRET), Arrows +2 (KELVAN), staff piece 1 (+10,000 each). **Mine 2's chest room is (10,2), half 0** (room
+event 0): the trapdoor at (1,3) is on the only path (SEARCH on: "AVOID TRAPDOOR"); DURGIN disarmed the chests: Periapt of
+Health (DURGIN), Wand of Fireballs (KELVAN carries it: NESSA is at 16 items), Potions of Speed and Giant Strength
+(GARRET), Elixir of Youth, a mage scroll; staff piece 2. Wanderers every 20-40 steps on levels 1-2 (displacer beasts,
+minotaurs, centipedes; umber hulks at fixed squares: Hold Monsters, then melee); TALK failed twice. **The Temple rests
+safely** (lift to TEMPLE, 7 steps S, ENTER). XP now: GARRET 606,006, DURGIN 250,137 (**fighter 9 is due**), KELVAN
+355,820, ALWYN 540,243, TOMAS 557,499, NESSA 541,497. KELVAN's sheet shows INT 3 and WIS 3 with a star (a
+necromancer's Feeblemind?): cure at the temple in town. Last save **`p2start/p137u_mine2_chest`** (slot H: Mine 2,
+10,2, half 0). Next: Mine 3 (Boots of Speed, Mace +4; the guarded rooms 32-36), Mine 4, the Temple to rest.
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost

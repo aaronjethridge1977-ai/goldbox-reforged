@@ -1316,6 +1316,22 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 137 (2026-12-07): Silver Blades stretch 4: the Temple of Tyr, Mines 1-2
+
+- Lab `~/gbr/player_lab/p137/` (copied from p136, paths changed). New: `mines.py` (Mines 1-4, GEO2 48 / ECL2 49: a press
+  forward into a type-1 wall moves the party by the level's tables (0x4C69 - 1) and sets the half 0x4C6B; route with
+  avoid squares), `mgo.py H X Y [h,x,y ...]` (walk it, checked each step; Enters through rubble and noise texts, NO at
+  the lift), `mgeo.py` (`BLK=n`: any GEO2 map's walls and events, a path), `tgo.sh X Y` (walk a GEO2 map through text
+  pages: the Temple is `BLK=50`), `mine.sh` / `minefight.sh` (the Ruins' mine entrance, Ruins 8 (3,12)), `tdoor.sh`
+  (the temple's guard post), `won.sh TAG` (end a won fight, SHARE, take light magic items by `takelight.py`, FIX, save
+  slot H, keep), `sellall.sh MEMBER NAMES` (a shop), `xp.py` (each member's XP, offset 300), `nbr.py`.
+- **Silver UI (seen):** the wheel lift's menu (SURFACE TEMPLE 1 2 ... 9 B) starts lit on SURFACE: Right n times, Enter;
+  TAKE asks MONEY / ITEMS while coins lie there (`give2.py` now presses I); the coin list's order shifts as kinds run
+  out; a training hall's PICK CHARACTER takes `pick.py`, Enter, then Y; GEO2 maps print event numbers by the cell's
+  first column (an off-by-one cost a walk to the wrong square).
+- `ps.py`'s spell lists show what is memorized: after a REST a slot may stay empty (TOMAS's second Prayer, NESSA's
+  Stinking Cloud): MEMORIZE again and rest once more.
+
 ## Player 136 (2026-12-07): the lab's spell pick checked; the Inner Sanctum, five more losses
 
 - Lab `~/gbr/player_lab/p136/` (copied from p135, paths changed). **The "wrong spell" doubt was the foes' casts, not
