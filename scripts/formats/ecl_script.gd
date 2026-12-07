@@ -142,6 +142,8 @@ static func press_text() -> String:
 ## - return_exits: a RETURN with no GOSUB to go back to runs EXIT (EclReturn).
 ## - damage_full_on_save: DAMAGE's flag 0x10 hurts a member who made the save too (EclDamage; in Pool 0x10 is only
 ##   part of the save bonus, as it still is in Curse).
+## - damage_sets_no_redraw: a DAMAGE page in a step's script sets no redraw flag (EclDamage, EclCall): the script's
+##   later refresh leaves the blanked place line blank until a step or turn (check 854).
 ## - rob_item_chance_third: ROB's item chance is its third operand (EclRob; Pool's handler reads the second twice).
 ## - load_char_not_found: a LOAD_CHAR past the list's end makes the next read of the condition cell (0x100) give 0
 ##   once (EclLoadCharacter, SpecialReadZ1).

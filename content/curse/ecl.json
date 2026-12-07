@@ -46,6 +46,8 @@
 		"_about_figure_same_head_not_redrawn": "Main chat 194 (check 716, Yulash's waiting room; Talonius' Curse eclmenu DisplayMonster, read only): a figure reaching distance 0 draws no picture while a picture is up and the last figure's head is the same.",
 		"return_exits": true,
 		"damage_full_on_save": true,
+		"damage_sets_no_redraw": true,
+		"_about_damage_sets_no_redraw": "Main chat 219 (check 854, DOSBox twice: the sewers' ceiling climb at 3,9, ECL2.3 AE99: ALWYN falls for 4, N at TRY AGAIN, then SPRITE_OFF and CALL 0x2E10: the place line stays blank until the next step; Talonius' Curse EclDamage, EclInflictDamage and EclCall, read only: the hit blanks the line and sets none of the refresh's flags). A DAMAGE page in a step's script leaves the step's state: the script's later refresh doesn't draw the line again. Pool keeps chat 115's rule (the refresh after a hit draws it).",
 		"item_saves_every": true,
 		"_about_item_saves_every": "Main chat 201 (check 757, DOSBox: the ruins' doorway collapse, DAMAGE 192 with a save: NESSA's d20 of 10 against 11 saved with her Ring of Prot. +3, save byte 3; Talonius' Curse charhlp.pas AddItemArmorAdjust and fxengine.pas RollSavingThrow, read only): every readied item of armour code 0 (rings too) adds its record byte 51 to the wearer's saves. Without it (Pool, Talonius' Pool charhlp.pas ArmorAdjustHelper): the best ring's larger of plus and byte 51, once, and the other code-0 items' byte 51.",
 		"rob_item_chance_third": true,

@@ -389,6 +389,7 @@ func start(entry: int) -> State:
 	step_fresh = step_next
 	step_next = false
 	draw_dirty = false
+	dirty_from_damage = false
 	place_hold = false
 	picture_up = false
 	row24_left = WALK_MENU_LEFT if walk_menu_next else ""
@@ -428,6 +429,9 @@ var place_drawn := {}
 ## page: draw_dirty), and a script's write to 0x49FB redraws nothing. place_hold: the line drawn before such a write
 ## is held in place_drawn, and a CALL with nothing pending keeps it.
 var draw_dirty := false
+## Curse (rule damage_sets_no_redraw): draw_dirty was set only by a DAMAGE page, which sets none of the refresh's
+## flags in the original; the refresh then keeps a blanked place line blank (main chat 219, check 854).
+var dirty_from_damage := false
 var place_hold := false
 ## Main chat 206 (DOSBox, Curse's travel script 1.80 at Dagger Falls: CLEAR_BOX, NEW_ECL 37; 4.37's init loads its map
 ## and pieces and asks SHOP EXPLORE under "7,15 E 09:27"): Curse's arrival redraw after both loads wants a member list
@@ -803,6 +807,7 @@ func _note_redraw(addr: int, value: int) -> void:
 			place_hold = true
 	elif addr in [PARTY_X, PARTY_Y, PARTY_DIR, SKY_OUTDOORS, SKY_INDOORS, BACKDROP_GROUND, BACKDROP_LINE]:
 		draw_dirty = true
+		dirty_from_damage = false
 
 
 func write_var(addr: int, value: int) -> void:
@@ -1174,7 +1179,12 @@ func _show_page(page: Array) -> void:
 	if damage_page:
 		place_blank = [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3]
 		place_back_at_rest = false
-		step_fresh = false
+		# Curse's DAMAGE sets none of the refresh's flags: the script's later refresh leaves the line blank unless
+		# something else is pending (rule damage_sets_no_redraw; main chat 219, check 854). Pool keeps chat 115's model.
+		if EclScript.rule("damage_sets_no_redraw"):
+			dirty_from_damage = not draw_dirty or dirty_from_damage
+		else:
+			step_fresh = false
 		draw_dirty = true
 	if page.size() > 2 and (page[2] as Array).size() == party.size():
 		for i in party.size():
@@ -1459,6 +1469,7 @@ func _exec(ins: Dictionary) -> void:
 		if op == "COMBAT":
 			gfx_shown = true
 		if op != "COMBAT" and (op != "PICTURE" or _value(a[0]) != 255):
+			dirty_from_damage = false
 			draw_dirty = true   # a fight's end redraws the screen whole (DOSBox, 4.34's pouch: no redraw after it)
 		if _box_blank:
 			_box_blank = false
@@ -1653,7 +1664,12 @@ func _exec(ins: Dictionary) -> void:
 					# The original's handler (GAME.OVR 0x3A3F) redraws only with a redraw flag set (DS:0x84E0/E3/E5/E6/E8);
 					# a step clears 0x84E0 after its own redraw, before the square's script (0x421E), so the step script's
 					# CALL leaves a blanked place line blank (chat 115, DOSBox: 5:5's hedge, check 121's keys).
-					if not step_fresh:
+					# Curse (rule damage_sets_no_redraw): only a pending redraw (draw_dirty: a picture, a figure, the
+					# party moved or turned, the sky or colours) draws it again (Talonius' Curse EclCall, read only).
+					if EclScript.rule("damage_sets_no_redraw"):
+						if draw_dirty and not dirty_from_damage:
+							place_blank = []
+					elif not step_fresh:
 						place_blank = []
 					# Chat 121: with the clock and the sky as drawn then (6:28's init calls this at the hour it found,
 					# then sets the hour to 0, and its on-move turns 0x49FD to day; DOSBox: the escort's PRESS page
@@ -1663,6 +1679,7 @@ func _exec(ins: Dictionary) -> void:
 							read_byte(PARTY_DIR) & 3], "time": GameClock.text(self), "sky": [read_byte(0x49FD), read_byte(0x49FE)]}
 						place_hold = false
 					draw_dirty = false
+					dirty_from_damage = false
 					# The redraw also wipes an approaching figure: City Hall's guard (3:8 0xB3D9)
 					# walks up, YES to "DO YOU LEAVE?" puts the party outside and calls this;
 					# ours kept drawing the guard over the street (Jeremy, 2026-11-13).
@@ -1861,6 +1878,7 @@ func _exec(ins: Dictionary) -> void:
 			sprite_id = _value(a[0])
 			gfx_shown = true
 			draw_dirty = true
+			dirty_from_damage = false
 			figure_kept = false
 			encounter_max = _value(a[1])
 			encounter_advances = 0
@@ -2104,6 +2122,7 @@ func _exec(ins: Dictionary) -> void:
 			sprite_id = _value(a[0])
 			gfx_shown = true
 			draw_dirty = true
+			dirty_from_damage = false
 			sprite_picture = _value(a[2])
 			sprite_head = read_byte(PICTURE_HEAD)
 			sprite_distance = encounter_distance
