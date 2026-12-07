@@ -88,6 +88,7 @@ const SAVE_LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 const REST_MENU := [["REST", 0, 0], ["DAYS", 7, 2], ["HOURS", 12, 0], ["MINS", 18, 0],
 	["INC", 25, 0], ["DEC", 29, 0], ["EXIT", 35, 0]]
 const YES_NO := ["YES", "NO"]
+const FLAME_MENU := ["HOT", "COLD"]     # Curse's Fire Shield in camp (_flame_ask)
 const LEVEL_WORDS := ["1ST LEVEL", "2ND LEVEL", "3RD LEVEL", "4TH LEVEL", "5TH LEVEL"]
 const LIST_TOP := 5
 const DISPLAY_PAGE := 17              # DISPLAY's rows 5-21
@@ -569,7 +570,7 @@ func _refresh() -> void:
 	if _scr == null or not visible:
 		return
 	match _mode:
-		"list", "pending", "confirm", "ask", "casting":
+		"list", "pending", "confirm", "ask", "casting", "flame", "flame_said", "abort":
 			_draw_list()
 		"display":
 			_draw_display()
@@ -778,6 +779,12 @@ func _draw_list() -> void:
 		"ask":
 			_scr.text(0, 24, "LOSE IT?", MAGENTA)
 			_scr.menu_line(24, YES_NO, 9, EclVM.menu_lit(YES_NO.size()))
+		"flame", "flame_said":
+			_scr.text(0, 24, "FLAME TYPE:", MAGENTA)
+			_scr.menu_line(24, FLAME_MENU, 12, EclVM.menu_lit(FLAME_MENU.size()))
+		"abort":
+			_scr.text(0, 24, "ABORT SPELL?", MAGENTA)
+			_scr.menu_line(24, YES_NO, 13, EclVM.menu_lit(YES_NO.size()))
 		"pending":
 			_scr.menu_line(24, _pending_menu(), 1, 0)
 		"confirm":
@@ -1563,6 +1570,38 @@ func _cast(target: PartyMember) -> void:
 			await SafeWait.secs(self, 1.0 * (TEXT_SPEED + 1) / 5.0)     # P104: speed 4's pace
 			if not visible or _mode != "casting":
 				return
+		if _cast_id == int(GameData.game().get("fire_shield_id", -1)):
+			_flame_ask()
+			return
+	await _back_to_list()
+
+
+## Curse's Fire Shield cast in camp (Talonius' Curse magic.pas SpellFireShield, read only; main chat 216's request): after
+## "<NAME> CASTS" / "FIRE SHIELD" the message rows clear and row 24 asks FLAME TYPE: HOT COLD, HOT lit; HOT adds effect 50
+## with "<NAME>" / "IS PROTECTED" (rows 18-19, the question kept on row 24) and 143, COLD 54 and 143 with no line, each for
+## the spell's duration and strength 0; any other key asks ABORT SPELL? YES NO (NO lit; YES: the spell is spent, NO: asked
+## again). DOSBox, Combat Chat 125 (combat119's fs_save, NESSA at magic-user 10, ENCAMP, MAGIC, CAST, FIRE SHIELD, H):
+## those screens in that order; the camp save's .FX: 50 for 12 strength 0, 143 for 12. Ours spent it and added nothing.
+func _flame_ask() -> void:
+	_lines = []
+	_mode = "flame"
+	_pick = 0
+	_refresh()
+
+
+func _flame(hot: bool) -> void:
+	var lvl := _caster.caster_level(spells, _cast_id)
+	var minutes := SpellCaster.special_duration(spells, _cast_id, lvl, _rng2, false)
+	SpellCaster.add_spell_affect(_caster, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD,
+		_cast_id, minutes, 0)
+	SpellCaster.add_spell_affect(_caster, SpecialAffects.CURSE_ZAP, _cast_id, minutes, 0)
+	if hot:
+		_mode = "flame_said"
+		_say_name(_caster.name, "IS PROTECTED")
+		_refresh()
+		await SafeWait.secs(self, 1.0 * (TEXT_SPEED + 1) / 5.0)     # P104: speed 4's pace
+		if not visible or _mode != "flame_said":
+			return
 	await _back_to_list()
 	_hand_on()
 
@@ -1702,7 +1741,8 @@ func _items() -> Array:
 		"list": return _list_menu()
 		"pending": return _pending_menu()
 		"display": return _display_menu()
-		"confirm", "drop", "ask", "quit": return YES_NO
+		"confirm", "drop", "ask", "quit", "abort": return YES_NO
+		"flame": return FLAME_MENU
 		"whom": return ["SELECT", "EXIT"]
 		"alter": return ALTER_MENU
 		"order": return ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"]
@@ -1778,7 +1818,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not (event as InputEventKey).echo:
 			_interrupt_keys.add(event as InputEventKey)
 		return
-	if _mode in ["shown", "casting"] or _none_left:
+	if _mode in ["shown", "casting", "flame_said"] or _none_left:
 		# A spell's text waits with no key read (GAME.OVR 0x2A41B: game speed x 225 ms): a key typed meanwhile stays
 		# buffered and the spell list after it takes the last one (main chat 126, DOSBox: check 173's start, CAST on
 		# ARN, E typed during ARN / IS PROTECTED: the list took EXIT; ours dropped it).
@@ -1960,6 +2000,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		for it in items:
 			if _hot(it) == key:
 				choice = it
+	if choice == "" and _mode == "flame":
+		_mode = "abort"
+		_pick = 1        # NO lit (MenuHorizontal's ABORT SPELL?, as the fight's: Combat Chat 123)
+		_refresh()
+		return
 	if choice == "":
 		return
 	_pick = items.find(choice)
@@ -2106,6 +2151,13 @@ func _act(choice: String) -> void:
 				_whom_off = 0
 				_sel = maxi(_party.find(_caster), 0)
 				_back_to_list()
+		"flame":
+			_flame(choice == "HOT")
+		"abort":
+			if choice == "YES":
+				_back_to_list()
+			else:
+				_flame_ask()
 		"ask":
 			if choice == "YES":
 				_who().forget(_cast_id)
