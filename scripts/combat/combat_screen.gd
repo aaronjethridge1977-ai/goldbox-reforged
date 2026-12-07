@@ -2554,6 +2554,11 @@ func _yes_no(event: InputEvent, key: Key) -> int:
 	if key == KEY_N:
 		_pick = 1
 		return 0
+	if event.is_action("ui_accept") and key != KEY_SPACE and GameData.game().get("menu_enter_lit", false):
+		# Curse's YesNoMenu is MenuHorizontal with NO lit, and Curse's Enter gives the lit word's letter (Pool's gives
+		# Enter, so its loop waits for Y or N; Talonius' Pool v1.3 and Curse menucore.pas, read only). DOSBox, Combat
+		# Chat 123, the minotaurs' fight (c123a, frames 056-057): Enter at CONTINUE BATTLE: THE PARTY HAS WON.
+		return 1 if _pick == 0 else 0
 	return -1
 
 
