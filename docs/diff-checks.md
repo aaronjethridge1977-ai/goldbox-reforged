@@ -197,6 +197,9 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   69 asks WHOM (ALWYN on himself), 88 none (on the caster). The original: ALWYN's .FX gains effect 0x2D, NESSA's 0x3F
   (63, the globe) for 9; both lists empty. Ours: MATCH, no change (the table's effects, as chat 216 expected). Game
   state; Curse main path (camp casts).
+- **STOP RESTING? (seen equal):** `fx/s`, `E R D` then `A` x 8 (08:00:00), `R` and `x` at once (lab `data/c217/sr`):
+  the original and ours both rest one day (HP +1, 07:00:00 left) and show STOP RESTING? YES NO with NO lit inverse:
+  equal but the fire's frame.
 - **The overland screen (seen equal):** check 705's start at Voonlar (lab `data/c217/ov`): the map, ENTER CITY
   JOURNEY ON CAMP SEARCH AREA, J and Enter's TRAIL WILDERNESS EXIT: three frames equal cell for cell.
 
