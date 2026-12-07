@@ -472,10 +472,19 @@ Not yet checked in DOSBox unless it says so.
   slots** (+34 / +78 for fourth / fifth), every one of the eight rests (chat 173's three included) fits 14 and no other
   start; the rest rounds up to 5 minutes (157 -> 2:40). The rebuild leaves the counter unset (a stack leftover): the
   original's 14 is steady across boots and with VIEW first. Ours: start the budget at 14.
+- **FIX by Curse's rules: main chat 216, done** (`scripts/game/camp_fix.gd`, game.json `camp_rest`; Talonius' Curse
+  camp.pas CampFixMenu, read only): the memorized cures rolled first, the slot times and the budget from 14, a member
+  not OKAY repeating the previous one's times, no rest display, no key stopping it, the slots rolled after and the pool
+  healed in order. **Checks 841** (s826 with four members at 1 HP, 277 short: 10:45; ALWYN and GARRET full, NESSA
+  1 -> 35, DURGIN and FAELAR untouched) and **843** (GARRET unconscious after TOMAS, 149 short: 5:25, the repeat
+  quirk: budget 329, not 224): MATCH, dice for dice. **Seen:** an unconscious member healed by FIX keeps status 4 at
+  full HP (RestoreHitPoints wakes only a member whose fight flag is clear): original-bugs C15 (ours wakes it with
+  ORIGINAL'S BUGS off). Check 842 is 843 made before the record was whole (+0x10D): held, never sealed.
 - *REST* (CampRestMenu / RestForSpellPrep, gametime's rest): the time as Pool (4 or 6 hours plus 15 minutes a spell
   level); the menu "REST DAYS HOURS MINS ADD SUBTRACT EXIT" (D, A, S) for Pool's "REST DAYS HOURS MINS INC DEC EXIT"
   (Y, I, D) with single spaces; the interruption "YOUR REPOSE IS SUDDENLY INTERRUPTED!" (Pool: "THE PARTY IS RUDELY
-  INTERRUPTED!"); healing as Pool (1 HP a day); Pool's preparation timer wraps below 0, Curse's stops at 0 (no 256-step
+  INTERRUPTED!"; main chat 216: ours' line and its pause, game speed x 0.1 s (PauseOnly; Pool's 0.225), per
+  game, game.json `camp_rest`; the string is in Curse's GAME.OVR); healing as Pool (1 HP a day); Pool's preparation timer wraps below 0, Curse's stops at 0 (no 256-step
   pause after a spent scroll). Ours: the words, keys and columns per game; the wrap Pool's only.
 - *Memorized spells and slots*: Pool 21 memorized, 2 classes x 3 levels; Curse 84, 3 classes (cleric, druid,
   magic-user) x 5 levels; the rules as Pool. Ours: `party_member.gd`'s 21 and `spell_slots` per game.
