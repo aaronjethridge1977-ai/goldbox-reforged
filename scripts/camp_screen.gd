@@ -1557,7 +1557,20 @@ func _back_to_list() -> void:
 	else:
 		# The list is built again: the first page, its last spell lit (Combat Chat 18, DOSBox: after a cure
 		# cast from the second row, after Bless, after LOSE IT? NO; ours kept the light where it was).
+		# Curse keeps the list's light where it was (game.json cast_keeps_light; main chat 212, DOSBox check 826: ALWYN's
+		# CURE SERIOUS WOUNDS cast from the fourth level's row, the light still on it; with the level's last copy cast,
+		# the same row lights SLAY LIVING below: Talonius' Curse camp.pas NoncombatCastMenu, read only).
+		var top := _top
+		var at := _cursor
 		_build_list(_caster.ready_spells())
+		if GameData.game().get("cast_keeps_light", false) and at >= 0 and not _list.is_empty():
+			_top = top
+			_cursor = clampi(at, 0, _list.size() - 1)
+			while _cursor < _list.size() - 1 and _list[_cursor][1] == 0:
+				_cursor += 1
+			while _cursor > 0 and _list[_cursor][1] == 0:
+				_cursor -= 1
+			_top = clampi(_top, maxi(_cursor - _page_rows() + 1, 0), _cursor)
 		_mode = "list"
 		_pick = 0
 		_refresh()
