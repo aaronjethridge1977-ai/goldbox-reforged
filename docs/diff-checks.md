@@ -172,6 +172,36 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 220: checks 860-868 (Curse: Tilverton's sewers, ECL2.3, the rest of its non-fight events); no difference
+
+Main's numbers jump to 860: Combat Chat 126 made a check 855 (ALTER PICS) while chat 219 named 855 main's next. Starts
+from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab
+`data/c220/ck246`-`ck254`). The saves' script cells: SAVGAM byte 1 + 2 * (cell - 0x4A00) (e.g. 4A0B at 0x217); the
+party's x, y, facing at 0x3201.
+- **Check 860 (Curse 2:3; text; main path):** p93f1_t1_door (7,10 S, 4A0B 0), Up into 7,11 (event 5): the otyughs'
+  pyramids, ATTACK BARGAIN FLEE, B: the telepathic offer, AGREE COMBAT FLEE, A (4A0B 1), a step. MATCH; frames equal but
+  the mini-map and the picture's animation phase (the original's own two looks differ the same way).
+- **Checks 861, 862 (Curse 2:3; text; main path):** 850's walk to the Knight of Myth Drannor (event 3), then F (FIRE
+  KNIVES): FLEE SURRENDER ATTACK, S: HE ACCEPTS YOUR SURRENDER ... YOU MIGHT BE A DISTRACTION.; and N (NO ONE): 'FOR A
+  SMALL CITY'S SEWER ... HE LETS YOU PASS. MATCH; frames equal but the mini-map.
+- **Check 863 (Curse 2:3; text; main path):** p93c1_o3_rested (2,14 W), Left Up into 2,15 (event 15): YOU SEE A SCRAP OF
+  PURPLE CLOTH ... (4A03 +64), back north. MATCH.
+- **Check 864 (Curse 2:3; text; main path):** p93j1_x2_s3 (11,0 S), to 10,3 (event 16): BURNT INTO THE WALL HERE IS THE
+  SYMBOL OF A HAND ... (4A1E 1), a step. MATCH.
+- **Check 865 (Curse 2:3; main path):** p93k3_y1_136 (13,6 E, 4A03 64), SEARCH on, out to 13,5 and back into 13,6 (event
+  9): YOU FOUND A SECRET DOOR TO THE EAST. (4A03 +1), SEARCH off, a step. MATCH; frames equal but the mini-map (SEARCH
+  above it, P78).
+- **Check 866 (Curse 2:3; game state; main path):** p93i1_w1_back (7,12 W, 4A0B 2: the other otyughs' piles carried),
+  round by 7,10 (event 17) into 7,11: THE OTYUGH BOUNCE ABOUT ... YOU MAY PASS THROUGH FREELY.', the Zhentarim jewellery
+  page, 941 XP each, the treasure: TAKE, GEMS 5 (S 5 Enter), JEWELRY 2 (S 2 Enter), EXIT, a step. MATCH; frames as 860.
+- **Checks 867, 868 (Curse 2:3; text; main path):** 864's start, past the symbol east along row 4: at 12,4 a wandering
+  text under these dice, RATS, THE SIZE OF LARGE DOGS, RUSH AWAY AT YOUR APPROACH. (it eats the keys typed under it: 867
+  ends there, turned about); 868 answers it and goes on into 13,5 (event 19): YOU HEAR A SOUND, SUDDENLY CUT OFF, TO
+  THE SOUTH AND WEST. (4A2B +4). MATCH.
+- **Not reachable from these saves:** the placard at the sewers' edge (EXIT TO THE WILDERNESS?) needs 4A2A 1, set only
+  by Tilverton's ending (ECL2.4 0x9D2F, the room shaking before the dream); the secret door at 15,15 (event 10; no
+  Player save near it); the fights (events 4, 6, 7, 8) and the checkpoint sightings 11-13 (each needs 4A2B bit 1 clear).
+
 ## Chat 219: checks 850-854 (Curse: Tilverton's sewers, ECL2.3; Tilverton's General Store); the place line after a sewer fall fixed
 
 Tilverton's sewers (map 2.3) had none of their 19 events reached by the checks (chat 202's map). Starts from the
