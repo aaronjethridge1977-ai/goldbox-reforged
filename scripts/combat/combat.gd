@@ -3614,6 +3614,14 @@ func _battle_start_powers() -> void:
 	for i in combatants.size():
 		var c: Dictionary = combatants[i]
 		var m: PartyMember = c.who
+		var race: int = m.raw[0x2E] if m.raw.size() > 0x6B else 0
+		if CurseTraining.active() and c.team == 0 and race > 0 and race < 128:
+			# Curse works the party's stats out again as the fight starts (RecalcStats for each party member: Talonius'
+			# Curse combatst.pas InitCreatureCombatData, read only), so the record's attack level (+0xDD) becomes
+			# CurseTraining.attack_level, which the sweep reads. DOSBox, Combat Chat 125 (Tilverton's patrol, the save's
+			# MATHEW a human ex-fighter 9): magic-user 10 with +0xDD 1 in the save held 9 in the fight; magic-user 1 with
+			# check 834's kept 9 held 1. Ours kept the saved byte.
+			m.raw[0x6B] = CurseTraining.attack_level(m)
 		if m.has_affect(SpecialAffects.CURSE_LASTING_INVISIBLE):
 			# Curse: once every figure is placed, condition 22 runs effect 138, which adds Invisible for 255 minutes
 			# (Talonius' Curse combatst.pas CombatStart, effhndlr.pas EffLastingInvisibility, read only). DOSBox, Combat
