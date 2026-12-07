@@ -1309,13 +1309,15 @@ signal spell_dropped(i: int, id: int, begun: bool)     # a computer's spell that
 ## `announced`: the caster's "CASTS A SPELL" already shown before the aim (a player's aimed spell, CombatScreen:
 ## GAME.OVR 0x27D60 prints it once, then aims), so no line here.
 ## Curse's Fire Shield on figure i: the hot flames (50, IS PROTECTED) or the cold (54, no line), and either way the zap
-## (143) (Talonius' Curse magic.pas SpellFireShield, read only).
-func fire_shield_flames(i: int, hot: bool, id: int, dur: int, lvl: int) -> void:
+## (143) (Talonius' Curse magic.pas SpellFireShield, read only). Both with strength 0, not the caster's level (Combat
+## Chat 126, DOSBox, combat119's fs_save at 6.64's spiders, seed 22222222, NESSA's HOT: in memory mid-fight her effect
+## 50 at 0x4D018, duration 11, strength 0, its next 143 at 0x551F0, duration 11, strength 0; the camp's save the same).
+func fire_shield_flames(i: int, hot: bool, id: int, dur: int) -> void:
 	var m: PartyMember = c.combatants[i].who
-	_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, lvl)
+	_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, 0)
 	if hot:
 		c.message.emit("%s IS PROTECTED" % m.name)
-	_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, lvl)
+	_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, 0)
 
 
 func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = null, announced := false) -> void:
@@ -1441,11 +1443,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		# key asks ABORT SPELL? YES NO, and YES loses the spell): with flame_menu set (the fight screen) the cast stops
 		# here and the screen asks, then calls fire_shield_flames (Combat Chat 118); without a screen, hot.
 		if me.team == 1 or me.get("quick", false):
-			fire_shield_flames(i, c.roll(1, 10, "%s flame type" % m.name) > 5, id, dur, lvl)
+			fire_shield_flames(i, c.roll(1, 10, "%s flame type" % m.name) > 5, id, dur)
 		elif flame_menu and me.get("resolving", false):
-			me.flame_wait = {"id": id, "dur": dur, "lvl": lvl}
+			me.flame_wait = {"id": id, "dur": dur}
 		else:
-			fire_shield_flames(i, true, id, dur, lvl)
+			fire_shield_flames(i, true, id, dur)
 		return
 	match (3 if serious else (-1 if curse_kind == "neutralize_poison" else id)):
 		-1:         # Curse's Neutralize Poison: a poisoned target (not an animated one) has its poison, its slowing and its

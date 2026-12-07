@@ -2535,7 +2535,7 @@ func _flame_answer(hot: bool, aborted := false) -> void:
 	var w: Dictionary = _combatants[i].get("flame_wait", {})
 	_combatants[i].erase("flame_wait")
 	if not aborted and not w.is_empty():
-		_combat.magic.fire_shield_flames(i, hot, int(w.id), int(w.dur), int(w.lvl))
+		_combat.magic.fire_shield_flames(i, hot, int(w.id), int(w.dur))
 	_refresh()
 	await SafeWait.secs(self, 0.5 * CampScreen.delay_scale())
 	if _draining:
