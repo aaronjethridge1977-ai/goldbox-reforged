@@ -201,7 +201,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   cell), then CHOOSE A FUNCTION; polled every ~15 ms (`dq/poll2.py`), the note is gone 0.12-0.15 s after the key in
   four runs (the first read lands ~0.115 s in). Talonius' Curse (read only): PrintAndPause, gameDelay x 100 ms, as ADD's
   notes; ours held Pool's 0.225 s a speed step (0.9 s at 4), now 0.1 (game.json class_change.pause_per_speed;
-  `party_menu.gd`). Code's 0.4 s at speed 4 against DOSBox's ~0.1 s: the Lead's question (board).
+  `party_menu.gd`). Code's 0.4 s at speed 4 against DOSBox's ~0.1 s: kept by the Lead's 2026-12-05 12:18 rule
+  (docs/known-differences.md, OOPS!'s line).
 
 ## Chat 217: checks 845, 846 (Curse: the camp's REST menu; camp casts of 69 and 88); an interrupted REST and FIX seen
 
