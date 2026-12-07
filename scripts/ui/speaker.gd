@@ -75,12 +75,27 @@ static func play(id: int, full := false, cut := 0.0) -> void:
 	var s := _instance()
 	if s == null:
 		return
+	if plays_out():
+		# Curse: the game's SoundCommand starts the song and returns; the driver stays on the timer, so a sound plays
+		# to its end or until the next one starts (no 0.1 s wait and cut, no stop when a drawing ends).
+		if id == 0xFF:
+			return
+		full = true
+		cut = 0.0
 	if id == 0 or id == 0xFF:
 		s._stop()
 	elif id >= 2:
 		s._start(id - 1, full)
 		if full and cut > 0.0:
 			s._left = int(cut * MIX_HZ)
+
+
+## game.json "speaker": {"plays_out": true}: every sound plays to its end or until the next (Curse; Combat Chat 121:
+## Talonius' Curse sounddrv.pas SoundCommand, read only, has no wait; DOSBox, Dagger Falls' minotaurs, seed 11111111,
+## lab combat121/snd/cap_c.txt: a melee hit (row 6, 66 ticks) runs about 40 ticks until the next hit starts, and the
+## last of a run 60 or more; a miss its whole 10). Pool's wrapper waits 0.1 s and stops it (DS:0x5374).
+static func plays_out() -> bool:
+	return bool(GameData.game().get("speaker", {}).get("plays_out", false))
 
 
 ## SETTINGS: SOUND (on by default, as the original with a PC speaker).
