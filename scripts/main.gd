@@ -2929,7 +2929,7 @@ func _overland_view() -> Image:
 	# distance 1), whatever the distance, and never becomes a close-up (Talonius' Pool reconstruction, v1.3, read for
 	# the rule: its monster display draws distance 2 of its 1-based three off the 3D map). Ours had shown picture 0
 	# instead (the same scaly warrior for every wilderness encounter).
-	if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.show_monsters:
+	if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.monsters_shown():
 		var frames := _sprite_frames(_vm.sprite_id)
 		if not frames.is_empty():
 			_draw_frame(img, frames[mini(1, frames.size() - 1)], Vector2i(16, 16))
@@ -4834,6 +4834,8 @@ func _start_picture_animation(id: int) -> void:
 			var pic := EgaPicture.decode_animated(dax.blocks[id])
 			if pic == null or pic.frames.size() < 2:
 				return
+			if not CampScreen.pictures_animate():
+				return        # Curse's ANIMATION OFF: the first frame only (Talonius' Curse portrait.pas, read only)
 			_anim_frames = EgaPicture.xor_frames(dax.blocks[id])
 			_anim_delays = pic.delays
 			break
@@ -5085,7 +5087,7 @@ func _show() -> void:
 		_picture.texture = ImageTexture.create_from_image(_view_img)
 	else:
 		var view := _dungeon.render(e.map, _walls, vpos.x, vpos.y, vface)
-		if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.show_monsters:
+		if _vm.sprite_id >= 0 and not _vm.sprite_hidden and CampScreen.monsters_shown():
 			var frames := _sprite_frames(_vm.sprite_id)
 			if not frames.is_empty():
 				# A figure can't stand beyond a wall right in front of you.

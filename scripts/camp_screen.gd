@@ -157,9 +157,38 @@ var _plain_rope := false
 ## ALTER's SPEED: 0 fastest .. 9 slowest; scales the pause after each message. 1 when the program
 ## starts (GAME.OVR 0xE999); a loaded game brings its own (main.gd SPEED_CELL).
 static var speed := 1
-## ALTER's PICS.
+## ALTER's PICS. Pool: MONSTERS (the figures) and PORTRAITS. Curse (game.json menus.pics_animation; Combat Chat 126,
+## DOSBox at sw10's camp, ALTER, P; Talonius' Curse camp.pas, read only): PICS ON / ANIMATION ON|OFF / EXIT, with
+## pictures off only PICS OFF / EXIT; the same two bits of the save (2 pictures, 1 animation), so show_monsters holds
+## PICS and show_portraits ANIMATION. Curse reads PICS nowhere else (the figures stay: monsters_shown()); ANIMATION
+## OFF loads a picture's first frame only (portrait.pas).
 static var show_monsters := true
 static var show_portraits := true
+
+
+static func pics_animation() -> bool:
+	return bool(GameData.game().get("menus", {}).get("pics_animation", false))
+
+
+## The figures in the view and over the map: Pool's MONSTERS; always in Curse.
+static func monsters_shown() -> bool:
+	return show_monsters or pics_animation()
+
+
+## A picture's frames turn: always in Pool; Curse's ANIMATION ON.
+static func pictures_animate() -> bool:
+	return show_portraits or not pics_animation()
+
+
+## PICS's words, each lit with the space after it (the original's word runs to the next word's letter less one:
+## DOSBox, Curse, the lit band is "PICS ON " and "ANIMATION OFF "; Pool lights in white text, the space unseen).
+func _pics_items() -> Array:
+	if pics_animation():
+		if not show_monsters:
+			return ["PICS OFF ", "EXIT"]
+		return ["PICS ON ", "ANIMATION " + ("ON " if show_portraits else "OFF "), "EXIT"]
+	return ["MONSTERS " + ("ON " if show_monsters else "OFF "),
+		"PORTRAITS " + ("ON " if show_portraits else "OFF "), "EXIT"]
 var _icon_editor: IconEditor
 var _scrolls: Array = []          # SCRIBE list: [item, record byte, spell id]
 var _learn_timer := {}             # member -> steps until its next spell is memorized
@@ -632,12 +661,8 @@ func _draw_walk() -> void:
 		"speed":
 			_labelled("GAME SPEED:", _speed_menu(), 12)
 		"pics":
-			var items := ["MONSTERS " + ("ON" if show_monsters else "OFF"),
-				"PORTRAITS " + ("ON" if show_portraits else "OFF"), "EXIT"]
-			var col := 0
-			for i in items.size():
-				_scr.menu_line(24, [items[i]], col, 0 if i == EclVM.menu_lit(items.size()) else -1)
-				col += items[i].length() + 2
+			var items := _pics_items()
+			_scr.menu_line(24, items, 0, EclVM.menu_lit(items.size()))
 		"quit":
 			_scr.text(0, 24, "QUIT TO DOS", PROMPT)
 			_scr.menu_line(24, YES_NO, 12, EclVM.menu_lit(YES_NO.size()))
@@ -1748,7 +1773,7 @@ func _items() -> Array:
 		"alter": return ALTER_MENU
 		"order": return ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"]
 		"speed": return _speed_menu()
-		"pics": return ["MONSTERS", "PORTRAITS", "EXIT"]
+		"pics": return _pics_items().map(func(w: String) -> String: return w.split(" ")[0])
 	return []
 
 
@@ -2187,7 +2212,7 @@ func _act(choice: String) -> void:
 					_icon_editor.open(GameData.find_game_path(), _who())
 				"PICS":
 					_pick = 0            # lab: MONSTERS lit, not carried over
-					_to_menu("pics", ["MONSTERS", "PORTRAITS", "EXIT"])
+					_to_menu("pics", _pics_items().map(func(w: String) -> String: return w.split(" ")[0]))
 				"EXIT":
 					_pick = ALTER_MENU.size() - 1
 					_show_menu()
@@ -2231,10 +2256,11 @@ func _act(choice: String) -> void:
 			_show_speed()
 		"pics":
 			match choice:
-				"MONSTERS": show_monsters = not show_monsters
-				"PORTRAITS": show_portraits = not show_portraits
+				"MONSTERS", "PICS": show_monsters = not show_monsters
+				"PORTRAITS", "ANIMATION": show_portraits = not show_portraits
 				"EXIT":
-					_pick = 2
+					# The light keeps its index: EXIT's 3rd word lights ALTER's SPEED, PICS OFF's 2nd DROP (DOSBox).
+					_pick = _pics_items().size() - 1
 					_alter_menu()
 					return
 			_refresh()
