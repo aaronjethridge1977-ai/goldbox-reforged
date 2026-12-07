@@ -530,7 +530,9 @@ Not yet checked in DOSBox unless it says so.
 - *The screen's layout* (DisplayNoncombatInterface): one 3D-view state; a new overland state draws the map only (no party
   list, no place line); the shop and temple show the village picture when it is loaded, else the portrait, and now draw
   the party list and place line; Pool's wilderness screen is gone. The party list (DisplayParty) likewise not on the
-  overland map. Ours: an overland layout and the village picture.
+  overland map. Ours: an overland layout and the village picture. **Seen equal (main chat 217, lab `data/c217/ov`,
+  check 705's start at Voonlar):** the map with its place text, ENTER CITY JOURNEY ON CAMP SEARCH AREA, and JOURNEY
+  ON's HOW WILL YOU GET TO SHADOWDALE? / TRAIL WILDERNESS EXIT: three frames equal DOSBox's cell for cell (as chats 191-192).
 - *Picking a member* (SelectChar): E or Escape clears the pick only when EXIT is offered (Pool either way). Ours: check
   the pick menus for Curse.
 - *An item's name* (PrintItemString): arrows and quarrels (types 73, 28) keep no plural with name part 135 as well as

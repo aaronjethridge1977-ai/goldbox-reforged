@@ -188,6 +188,12 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   REPOSE IS SUDDENLY INTERRUPTED! on row 19, then 16:05 and YOU ARE ATTACKED BY FIGHTERS AND MAGES. (ECL4.37 920F's
   roll), then the fight. Ours after the fix (`ri/win.log`): the same clock, the same HP (ALWYN 14, the four 5, ALIAS
   47) and encounter. Game state equal; the line's frame not caught in ours (its 0.1 s).
+- **An interrupted FIX (seen, no check):** the same start, dice **22222222** (11111111 to 55555555 tried: the first to
+  interrupt), `E F`: the original (lab `data/c217/rf`, f_a-f23) goes straight to 12:05 (the first roll, 30 steps =
+  2:30) and YOU ARE ATTACKED BY OTYUGHS!, nobody healed (ALWYN 10, the four 1); the line not caught at 0.12 s grabs.
+  Ours (`rf/win.log`): 12:05, the same HP, OTYUGHS. Game state equal; Curse main path (camp_fix.gd's interrupted branch).
+- **The overland screen (seen equal):** check 705's start at Voonlar (lab `data/c217/ov`): the map, ENTER CITY
+  JOURNEY ON CAMP SEARCH AREA, J and Enter's TRAIL WILDERNESS EXIT: three frames equal cell for cell.
 
 ## Chat 216: checks 841, 843, 844 (Curse: camp FIX by Curse's rules; Remove Curse outside fights)
 
