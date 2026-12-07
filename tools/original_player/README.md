@@ -1316,6 +1316,22 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 136 (2026-12-07): the lab's spell pick checked; the Inner Sanctum, five more losses
+
+- Lab `~/gbr/player_lab/p136/` (copied from p135, paths changed). **The "wrong spell" doubt was the foes' casts, not
+  `cast.sh`:** a party member's aim shows `SPELL:<name>` on row 23 **with the AIM row on row 24** ("AIM:NEXT PREV MANUAL
+  TARGET CENTER EXIT"); a foe's cast shows the same row 23 with row 24 empty and the foe on the panel. `ctl.py` took the
+  foes' rows for its own and pressed aim keys into them. Fixed: `ctl.py` aims only when row 24 offers TARGET (else prints
+  `foe casts X (who)` and waits); `sel.py` checks the light a second time before Enter. Proof (filmed, `p136/proof/`):
+  a camp INVISIBILITY (the list lost it, nothing else), HASTE three times and FIREBALL twice in Sanctum rounds.
+- New: `enter.sh T TAG` (reload I, camp buffs, step S into the Sanctum; T perturbs the start), `sanct2.sh T` (one try:
+  `tplan.py`'s round 1, `ok.py` or `OK=ok2.py`, fight on with ctl's `LEFT:` plan), `tplan.py` (the Lead's (a): Ice Storm,
+  Cloudkill on the casters, holds on the lords; `HOLDBACK=guard|spread|hide` for the fighters' first turn), ctl.py's
+  `guard=`, `spread=`, `hide=` (first turn) and `stay=` (melee only when adjacent, else GUARD; `turn.py --stay`) items and
+  its closing `LEFT:` line (the plan still to run: the old sanct.sh restarted every list on each call), `spread.py`,
+  `hide.py`, `ok2.py` (bad only if a caster or two members are down), `litrow.py`.
+- The party's XP is the record's u32 at offset 300 (Silver; one value for both of DURGIN's classes).
+
 ## Player 135 (2026-12-06): Silver Blades, the Black Circle HQ to the Inner Sanctum
 
 - Lab `~/gbr/player_lab/p135/` (copied from p134, paths changed). New: `pplan.py` (the practice room's round 1: Haste on

@@ -158,6 +158,18 @@ bunched in two rows. The practice room's opening (holds first) lost three times 
 the bunch); Fireball first lost twice (the casters raised Minor Globes, and their spells dropped the party in a few
 rounds). Twice the spell row read another spell than the one `cast.sh` asked for: check the lab's pick first. Lab
 `p135/sanct.sh`, `splan.py`.
+**Player 136 (2026-12-07), on the Lead's (a), five more real losses (*seen*):** the spell-row doubt was the foes' own
+casts (a foe's SPELL row has no AIM row under it); `cast.sh` picks right (filmed: HASTE three times, FIREBALL twice). In
+every try **the foes' casters threw three to five area spells (Lightning Bolts, Ice Storm, then Feeblemind, Charm Person,
+Minor Globes) before the party's first cast went off**, on a party still in its 3x2 entry block; NESSA was usually hit
+before her turn (no CAST). (1) fighters on GUARD: wiped in round 2; (2) fighters stepping apart: no square farther from
+the party that wasn't nearer a foe, round 1 lost GARRET and ALWYN; (3, 4) the whole party walking west behind the wall row
+(y 10) out of the casters' sight: the bolts still reached them (DURGIN, then GARRET and KELVAN down), and NESSA's Ice
+Storm found no target; (5) GUARD and stay: five down in round 1. One QUICK look (not a try): the computer-run party
+wiped too, killing one necromancer and one wizard. XP now (record offset 300): GARRET 534,381, DURGIN 216,671 (thief 11
+at 220,001, fighter 9 at 250,001), KELVAN 308,488 (ranger 9 at 325,001), ALWYN 468,618, TOMAS 485,874, NESSA 469,872.
+(b), training DURGIN and KELVAN, adds one level each (about +15 HP in all) against 100+ damage a member in round 1:
+back to the Lead (board, 2026-12-07). Lab `p136/sanct2.sh`, `tplan.py`, logs `f_t1-5.log`.
 
 ## In short
 
