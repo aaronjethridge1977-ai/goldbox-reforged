@@ -763,7 +763,29 @@ static func _curse_cleric(kind: String, t: PartyMember, rng: RandomNumberGenerat
 				t.raw[0x10D] = 1
 		"raise_dead":
 			_curse_raise_dead(t, out)
+		"remove_curse":
+			_curse_remove_curse(t, out)
 	return out
+
+
+## Curse's Remove Curse outside fights, the cleric's 43 and the magic-user's 89 (one handler: Talonius' Curse magic.pas
+## SpellRemoveCurse, read only; main chat 216): a Bestow Curse effect (0x24) goes ("IS UN-CURSED"); else the first
+## cursed item is unreadied, its curse byte kept, an item effect over 0x7F taken off ("HAS AN ITEM UN-CURSED"). Pool's
+## clears the byte and leaves it readied (check 211). Seen in DOSBox (check 844, lab `data/c216/rc`): ALWYN's 43 on
+## GARRET took his cursed Shield off; NESSA's 89 found the Shield again: his cursed Banded Mail stayed readied.
+static func _curse_remove_curse(t: PartyMember, out: PackedStringArray) -> void:
+	for b in t.affects:
+		if int(b.effect) == 0x24:
+			t.affects.erase(b)
+			out.append("%s IS UN-CURSED" % t.name)
+			return
+	for it in t.items:
+		if it.cursed:
+			it.readied = false
+			if it.raw.size() > 62 and it.raw[62] > 0x7F:
+				ItemPowers.changed(t, it, false)
+			out.append("%s HAS AN ITEM UN-CURSED" % t.name)
+			return
 
 
 ## Curse's Raise Dead outside fights (Talonius' Curse magic.pas SpellRaiseDead, read only; main chat 213): the dead or
