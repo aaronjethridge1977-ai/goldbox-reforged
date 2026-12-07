@@ -358,7 +358,10 @@ func _change_class() -> void:
 		return
 	_classes = ClassChange.choices(m, game_path)
 	if _classes.is_empty():
-		_say_24(String(ClassChange._cfg().get("no_class", "%s DOESN'T QUALIFY.")) % m.name, 4, false, 0.225, GameScreen.WHITE)
+		# PrintAndPause: game speed x 0.1 s, as ADD's notes (main chat 218, DOSBox at Tilverton's hall, MATHEW at Wisdom 14:
+		# red on white from column 0, gone ~0.12-0.15 s after H at the lab's speed in four polls; ours held Pool's 0.225).
+		_say_24(String(ClassChange._cfg().get("no_class", "%s DOESN'T QUALIFY.")) % m.name, 4, false,
+				float(ClassChange._cfg().get("pause_per_speed", 0.1)), GameScreen.WHITE)
 		return
 	_cursor = 0
 	_pick = 0
