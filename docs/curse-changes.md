@@ -504,8 +504,9 @@ Not yet checked in DOSBox unless it says so.
 - *Caster level* (GetCasterLevel): Curse returns 6 for a caster with no cleric or magic-user level and paladin below 9,
   ranger below 8; then the cleric list the higher of cleric level and paladin less 8; the druid list (new) ranger less 7
   (not below 0); the magic-user list the higher of magic-user level and ranger less 8; the special list 12; each adds the
-  old level when the earlier class counts; from an item 6 but the special list. Ours: `caster_level()` has the 6 rule and
-  paladin less 8; add the druid list, the ranger branch and the old levels.
+  old level when the earlier class counts; from an item 6 but the special list. Ours: `_curse_caster_level()` (game.json
+  `curse_caster_level`, Combat Chat 103) has all of it, the druid list, the ranger branch and the old levels (main chat
+  214: the line here was stale); not yet seen in DOSBox.
 - *Forgetting a cast spell* (RemoveSpell): any creature, 84 slots (Pool 21). Ours: the 21 per game. **Main chat 186:**
   the first slot holding the spell goes to 0 (RecordMap._place; h5's save H: ALWYN, TOMAS, FAELAR equal).
 - *The place line* (PrintMiscInfo / PrintPositionAndTime): no wilderness offsets (Pool adds 13 / 26 on its wilderness

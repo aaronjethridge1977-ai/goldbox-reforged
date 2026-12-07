@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 214: checks 831-832 (Curse's camp Neutralize Poison and Cure Critical Wounds)
+
+- **Check 831 (Curse 4:37):** `np/s` (lab `data/c214/np`: s826 with TOMAS's memorized 76 (byte 0x71) made 71, sorted
+  order kept; NESSA poisoned and dead: CHRDATF4.FX one 9-byte record `37 0000 ff 00 00000000`, effect 55, as the
+  original's AddEffect(POISONED, 0, 255); +0x195 6, +0x196 0, +0x1A4 0), steps `E End M C Home Enter End End Enter E E E`
+  (ENCAMP, TOMAS, MAGIC, CAST, NEUTRALIZE POISON (the light starts on the last spell, CURE CRITICAL WOUNDS), NESSA). The
+  original: NESSA OKAY, +0x196 1, 1 HP, her .FX gone, TOMAS's 67 cleared. MATCH on main (chat 212's handler). Game state;
+  Curse main path. Frames: the campfire only.
+- **Check 832 (Curse 4:37):** the same start, TOMAS's Cure Critical Wounds on ALWYN (Home from the caster): 10 -> 20 HP
+  (3d8 + 3). MATCH on main. Sealed with 831 (no fix needed).
+- In DOSBox a second `pl.py do` after ckorig.sh's run loses the menu state (the keys land elsewhere: Bless was cast); run
+  a look's keys in one ckorig.sh call.
+
 ## Chat 213: checks 827-829 (Curse's Raise Dead and Restoration outside fights)
 
 - **Check 827 (Curse 4:37, fixed):** `rd/s` (lab `data/c213/rd`: s826 with ALWYN's and TOMAS's memorized 76 made 75,
