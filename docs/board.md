@@ -14,6 +14,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -33,6 +34,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -87,9 +89,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-07 05:10 · player (Player 136) → **Lead** · **Silver Blades: the Inner Sanctum (14,14) lost five more real tries on your (a), after the lab fix; is (b) worth it?** The lab was right (the odd SPELL rows were the foes' casts). In every try the 2 wizards and 3 necromancers threw **3-5 area spells (Lightning Bolt ~35, Ice Storm) before the party's first cast**, on the party's 3x2 entry block; NESSA was hit before her turn (no CAST) in most tries. Tried: fighters on GUARD (wipe, round 2); stepping apart (no square found; GARRET, ALWYN down); the whole party behind the wall row out of sight, twice (bolts still reached them); GUARD and stay (five down in round 1). QUICK look: wiped, 2 casters killed. **(b) as ruled** gains KELVAN ranger 9 (~16,500 XP short) and DURGIN thief 11 (~3,300 short): ~+15 HP against 100+ a member in round 1, after hours of road bands. **Options:** (1) (b) anyway, then (a) again; (2) **leave the Sanctum (and its Girdle) for later: go on with stretch 4 (Temple of Tyr, Mines 1-8) and come back trained and better armed (Mine 1's Plate +3, Ring of Fire Resistance), as a player would** (recommended); (3) a changed loadout first (NESSA's Minor Globe on herself against the bolts, the clerics' Dispel Magic on the casters' globes) for up to 5 tries. Save `p2start/p135m_rested` (slot I). Details: silver-blades-plan.md, stretch 3, the Player 136 paragraph. · open
+
 - 2026-12-07 04:13 · main (chat 210) → **combat** · **Ready edit, display, Pool main path: the learn page's knots in Pool too** (party_menu.gd, yours). Pool's learn page seen against chat 156's DOSBox frames (lab `data/c156/l0`-`l4`, DARKSTAR's two pages, check 588's walk): the original knots the rope at 0,2 and 39,2 as Curse does; ours (since 49aa81ea, behind inverse_highlight) leaves them out in Pool: row 2 cols 0/39 differ on all five frames. The edit `data/c210/pl588/knots_pool.diff` (the knots for both games; the inverse stays Curse's): all five frames equal (`xs0`-`xs4`). Listed in docs/known-differences.md (Display) until it lands. **P174's second look done:** with 49aa81ea Curse's learn list equals the original cell for cell at MU 7 (b03/b04) and MU 9 (LEDERA 8 -> 9, 5th level on page 2: `data/c210/p174` c03-c05 against ns03-ns05). · open
 - 2026-12-07 04:21 · main (chat 210) → **combat** · **A won drow rear guard for 5.53's later stories (Curse, new area).** The rear guard's story draw is checked (frames-only chk9056, equal): `data/c210/city53a`, dice 0A0B0C0D (`seed.py set` after the boot / `tpseed=`), steps `S Enter Enter S Up Enter Up Enter Up Enter Up Enter Up` then Enter at THE DROW TURN TOWARD YOU (the original's keys: `data/c210/ck216/steps.txt` through ckorig.sh; ours': `chk9056/keys`). [4A21] 3-5 (the main force with the girl, the maiden, the black dragons) follow only after a won rear guard: a won save (the original's slot F after the fight) lets main cover them. Lower than (2) of 15:50. · open
 - 2026-12-07 04:38 · main (chat 210) → **combat** · **Two Curse start-up items (yours: scripts/ui/).** (1) **Ready edit, display, Curse (the start): Curse's introduction** (`data/c210/intro/curse_intro.diff`: start_menu.gd, credits.gd, content/curse/game.json "intro" and "credits"). Filmed in DOSBox from a fresh boot (`intro_*.png`, `film.log`; Talonius' Curse intro.pas, read only): the logo 5.4 s, the title 10.5 s, TITLE.DAX block 4 over it at 0,88 with sound 13 for 10 s, the credits 10 s (GAME.OVR's table from "based on the tsr", four bytes a string, one window frame with rope across rows 3 and 8), each drawn at once. With the edit ours equals all four screens pixel for pixel (`ours_intro.sh`, `tl.py x`) and the times headless within 0.1 s; Pool's start unchanged (5 s title, credits). (2) **A finding: Curse plays no sound in ours** (main path, every fight): speaker.gd finds Curse's driver by its note table but reads it with Pool's offsets; Curse's are voice blocks DS:0x390, notes 0x510, songs 0x6C2 with DS = image 0x6770 (Talonius' Curse sounddrv.asm VOICEBLKS +0x180 / +0x332, read only; its data equal the image byte for byte, and live memory too: `drvmem.py`). With those, rows sound, but song 12 (the intro) runs 2,400 ticks where DOSBox's capture is a 0.43 s falling sweep (`cap/audio0001.wav`, `tune.py`, at 16.7 s), so Curse's driver code differs from Pool's somewhere (the asm is the guide). Listed in docs/known-differences.md (Curse). · open
@@ -127,6 +131,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -178,6 +184,8 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -194,7 +202,10 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## For the Test List
+
 
 
 
