@@ -15,7 +15,7 @@
 	"new_game": {"set": 2, "block": 1, "x": 7, "y": 13, "facing": 1},
 	"cfg": {"file": "CURSE.CFG", "save_line": 3},
 	"save": {"party_names": "0x3215", "size": "0x335D", "view_from_flag": true, "wall_sets": "0x3208", "camp_states_3d": [4, 2], "camp_states_overland": [3, 2]},
-	"menus": {"enter_takes_lit": true, "inverse_highlight": true, "first_word_on_open": true, "camp_has_fix": true, "memorize_title_rope": false, "view_title": ""},
+	"menus": {"enter_takes_lit": true, "inverse_highlight": true, "first_word_on_open": true, "camp_has_fix": true, "memorize_title_rope": false, "view_title": "", "display_list": true},
 	"item_spell_direct": true,
 	"spell_list_counts": true,
 	"clutter": false,
