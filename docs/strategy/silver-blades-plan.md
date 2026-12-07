@@ -202,6 +202,22 @@ safely** (lift to TEMPLE, 7 steps S, ENTER). XP now: GARRET 606,006, DURGIN 250,
 necromancer's Feeblemind?): cure at the temple in town. Last save **`p2start/p137u_mine2_chest`** (slot H: Mine 2,
 10,2, half 0). Next: Mine 3 (Boots of Speed, Mace +4; the guarded rooms 32-36), Mine 4, the Temple to rest.
 
+**Stretch 4 played, second part (Player 138, 2026-12-07, *seen*):** from `p137u_mine2_chest`. To town (lift to TEMPLE,
+7 S, the doors; the Temple's gateway 2,15 to the Well's 3,3; the Well's 1,1 to the town archway 3,0): **KELVAN's INT 3 /
+WIS 3 was Feeblemind** (base 13 / 14 kept): the town temple's **HEAL** (10,9) lifts it, even at full HP (*code*,
+temple.pas's CureWounds kind 4); **trained** DURGIN fighter 9 and KELVAN ranger 10 (the hall offered it at 355,820);
+rested in camp at 7,7. Back the same way (the Well's 3,3 portal to the Temple's 2,15; the Temple's door N of 8,0 to the
+temple level's 5,15; 7 N to the lift). **Mine 3's wyvern lair is room event 2 at (7,10), half 0** (Cluebook 31; 8
+wyverns, 39 HP): the first try lost KELVAN (no aim list for NESSA's Fireball), the second won with nobody down (fighters
+on GUARD, NESSA Haste, 2 Hold Monsters, then Fireball / Ice Storm): **Boots of Speed** (GARRET, movement 18), **Mace +4**
+(ALWYN), Ring of Protection +2 (spare: **a Ring of Protection gives nothing over magic armour**, seen on KELVAN, and
+NESSA wore one already), Trident +3, the Hornet's Nest dart, a potion; 52 gems and 5 jewellery shared; staff piece 3.
+**Mine 4's pouch is event 40 at (8,11), half 0, unguarded** (Cluebook 41; avoid the umber hulks' squares 5,0 and 15,4):
+**Ring of Protection +3** (NESSA, AC -1; her old ring is a spare), 11 gems, 3 jewellery; staff piece 4. Wanderers on 3:
+minotaurs (8), displacer beasts, giant spiders, all melee wins. Guarded rooms (32-36, 42-47) left. XP: GARRET 638,700,
+DURGIN 265,906, KELVAN 387,363, ALWYN 572,937, TOMAS 590,193, NESSA 574,191. Last save **`p2start/p138g_mine4_pouch`**
+(slot H: Mine 4, 8,11, half 0, full HP; NESSA's area spells partly spent).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost

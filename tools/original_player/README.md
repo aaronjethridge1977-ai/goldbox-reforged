@@ -1316,6 +1316,18 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 138 (2026-12-07): Silver Blades stretch 4: KELVAN cured, Mines 3-4
+
+- Lab `~/gbr/player_lab/p138/` (copied from p137, paths changed). New: `stats.py` (each member's six abilities, base /
+  current, and the effects bytes: KELVAN's 13/3 and 14/3 showed the Feeblemind), `wdoor.sh` / `wfight.sh` (Mine 3's
+  wyvern lair: reload H, camp buffs, step E, a plan with aim lists for every area spell), `wander.sh` (a wandering band:
+  ATTACK, melee, won.sh). `mgeo.py` takes `GEO=GEO1` (the town is GEO1 16, the Well GEO1 33). `ctl.py` stops with the
+  screen when one member's same turn line comes six times running (try 1's log had a GARRET line repeated many times).
+- **A spell in a ctl plan with no `@SPELL=` aim list is cast at nothing** (`aim FIREBALL -> []`): give every area spell
+  its list.
+- **Silver UI (seen):** the temple's HEAL list is vertical (`sel.py HEAL`); VIEW ITEMS's TRADE takes an unreadied item
+  only, and TRADE WITH WHOM's light doesn't follow `pick.py`; R in ITEMS toggles the lit row (the light starts on row 1).
+
 ## Player 137 (2026-12-07): Silver Blades stretch 4: the Temple of Tyr, Mines 1-2
 
 - Lab `~/gbr/player_lab/p137/` (copied from p136, paths changed). New: `mines.py` (Mines 1-4, GEO2 48 / ECL2 49: a press
