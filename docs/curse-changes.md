@@ -96,7 +96,12 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    shared highlight back on the first word as ENCAMP, CAST, VIEW, the camp's VIEW/MAGIC/REST/ALTER and MAGIC's
    CAST/MEMORIZE open (game.json menus.first_word_on_open, `EclVM.menu_first`; camp on SAVE, MAGIC on CAST seen):
    LEDERA's (fighter/magic-user) and SHARA's (cleric, both pages) camp MEMORIZE equal DOSBox cell for cell (lab
-   data/c185/mag). Not yet seen: CAST's and SCRIBE's lists, DISPLAY, the VIEW sheet's SPELLS page.
+   data/c185/mag). **Main chat 211, seen** (lab data/c211/ck217-ck219): the camp's CAST list (LEDERA, SHARA; spells
+   poked at +0x1E) and SCRIBE's list (FAELAR's two MU scrolls, a level heading at every change of level) equal DOSBox
+   cell for cell, each opening on its last spell (MenuVertical's index -1 wraps to the list's end). **Differences (a
+   ready edit to Combat, `ck217/curse_display_spells.diff`):** DISPLAY is a vertical menu with no title (rows 4-22: a
+   lit blank first, names never lit, Home / End wrap; camp.pas CampDisplayMenu); the VIEW sheet's SPELLS page lights
+   its last spell and EXIT in inverse; the lists ignore Up / Down (Home / End only; Pool's the same).
    **Main chat 188, done:** VIEW's menu without the "VIEW:" title (menus.view_title) and the ITEMS list's lit line in
    inverse (columns 2 to the name's end): the camp's VIEW, ITEMS and End equal DOSBox cell for cell (lab data/c188/hl).
    **Main chat 189, done:** the treasure's LOOT list (game.json "loot": no title, 22 lines from row 1, the lit line
