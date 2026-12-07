@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 217: check 845 (Curse: the camp's REST menu); an interrupted REST seen
+## Chat 217: checks 845, 846 (Curse: the camp's REST menu; camp casts of 69 and 88); an interrupted REST and FIX seen
 
 - **Check 845 (Curse 4:37):** `fx/s` (check 841's start: four members at 1 HP), steps `E R D A A R`, waits, `E`
   (lab `data/c217/ck236`). The original: REST's menu is Curse's own, REST DAYS HOURS MINS ADD SUBTRACT EXIT with
@@ -192,6 +192,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   interrupt), `E F`: the original (lab `data/c217/rf`, f_a-f23) goes straight to 12:05 (the first roll, 30 steps =
   2:30) and YOU ARE ATTACKED BY OTYUGHS!, nobody healed (ALWYN 10, the four 1); the line not caught at 0.12 s grabs.
   Ours (`rf/win.log`): 12:05, the same HP, OTYUGHS. Game state equal; Curse main path (camp_fix.gd's interrupted branch).
+- **Check 846 (Curse 4:37):** `pg/s` (`fx/s` with ALWYN's memorized only 69 Protection from Evil 10' Radius, NESSA's
+  only 88 Minor Globe of Invulnerability), steps `E M C Enter Enter E End End End M C Enter E E` (lab `data/c217/ck237`):
+  69 asks WHOM (ALWYN on himself), 88 none (on the caster). The original: ALWYN's .FX gains effect 0x2D, NESSA's 0x3F
+  (63, the globe) for 9; both lists empty. Ours: MATCH, no change (the table's effects, as chat 216 expected). Game
+  state; Curse main path (camp casts).
 - **The overland screen (seen equal):** check 705's start at Voonlar (lab `data/c217/ov`): the map, ENTER CITY
   JOURNEY ON CAMP SEARCH AREA, J and Enter's TRAIL WILDERNESS EXIT: three frames equal cell for cell.
 
