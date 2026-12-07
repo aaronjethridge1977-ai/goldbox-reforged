@@ -1738,6 +1738,7 @@ func _advance() -> void:
 		if _combat != null and _combat.active == i and _combatants[i].has("flame_wait"):
 			# Curse's Fire Shield: FLAME TYPE: HOT COLD after the cast's lines (magic.pas SpellFireShield); the turn
 			# ends after the answer (_flame_answer).
+			_flame_panel()
 			_asking_flame = true
 			_pick = 0
 			_refresh()
@@ -2943,11 +2944,21 @@ func _finish_cast(by_target := false) -> void:
 		if _draining:
 			await messages_shown
 		if _combat != null and _combat.active == me:
+			_flame_panel()
 			_asking_flame = true
 			_pick = 0
 			_refresh()
 			return
 	_advance()
+
+
+## Curse's FLAME TYPE (and its ABORT SPELL?): the caster's plain panel and no box on the field (DOSBox, Combat Chat
+## 119: 6.64's spiders, NESSA's delayed Fire Shield, combat119/fs frames 11, 12 and 13 all show NESSA's name, hit
+## points, AC and darts only and no figure boxed; ours, paced, boxed her: Combat Chat 122's fsf_old/08_Q.png and
+## 09_Q.png). The lines are cleared too for the unpaced lab runs, which showed the CASTS A SPELL line.
+func _flame_panel() -> void:
+	_panel_msgs.clear()
+	_row24_msg = ""
 
 
 var _use_item: GameItem = null
@@ -3104,7 +3115,8 @@ func _refresh() -> void:
 			continue
 		var icon: Image = e.icon
 		var at: Vector2i = (e.cell - _view) * CELL
-		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening:
+		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
+				and not _asking_flame and not _asking_flame_abort:
 			_bevel(img, at)
 		if i == _posed:
 			icon = _attack_icon(e)
