@@ -1860,7 +1860,11 @@ func _ai_step() -> void:
 		if _combat == null or not visible or not is_inside_tree():
 			return
 	if more:
-		_ai_timer.start(0.15 if paced() else 0.3)
+		# Pool's ~0.15 s between a computer turn's steps holds its sound call's 0.1 s wait (SoundCommand with autostop:
+		# SoundDelay(10), DS:0x5374); Curse's call returns at once (Speaker.plays_out), so its steps come ~0.05 s apart
+		# (DOSBox, Combat Chat 123, combat123/snd/cap_a.wav, the minotaurs' fight, all 367 draws equal: a minotaur's 5
+		# steps between ALWYN's miss at 44.418 s and ALIAS's guard blow at 44.663 s; round 1's at 9.20-9.46 s).
+		_ai_timer.start((0.05 if Speaker.plays_out() else 0.15) if paced() else 0.3)
 	else:
 		# The next figure's panel follows the last line's clearing at once (~0.03 s, a frame).
 		await SafeWait.frame(self)
