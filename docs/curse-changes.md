@@ -500,13 +500,19 @@ Not yet checked in DOSBox unless it says so.
   worse, THAC0 and damage as Pool. Pool's Bag of Holding (up to 5000 coins off the load with a readied item of name
   part 186) never fires in Curse (its flag is never set); the sweep level (+0x6B) adds the old fighter level when the
   earlier class counts again (a human above its old level), still for a race only, else 1. AC is two bytes, front then
-  rear. Ours: never had the bag; `combat.gd`'s sweep adds the old fighter level for Curse.
+  rear. Ours: never had the bag. **Main chat 215:** `combat.gd`'s sweep caps by the current fighter level (+0x98) only,
+  so a dual-class human above its old fighter level sweeps 1 where the original's attack level is the old level
+  (Combat's: board request, known-differences). Below the old level both give 1. Check 834 (DOSBox, Tilverton's hall: a
+  fighter 9 to MAGIC-USER): the saved +0xDD stays 9 after the change in the original (no recalc before the save), as
+  ours.
 - *Caster level* (GetCasterLevel): Curse returns 6 for a caster with no cleric or magic-user level and paladin below 9,
   ranger below 8; then the cleric list the higher of cleric level and paladin less 8; the druid list (new) ranger less 7
   (not below 0); the magic-user list the higher of magic-user level and ranger less 8; the special list 12; each adds the
   old level when the earlier class counts; from an item 6 but the special list. Ours: `_curse_caster_level()` (game.json
   `curse_caster_level`, Combat Chat 103) has all of it, the druid list, the ranger branch and the old levels (main chat
-  214: the line here was stale); not yet seen in DOSBox.
+  214: the line here was stale). **Seen in DOSBox (main chat 215, check 833):** a ranger 10's camp Invisibility to
+  Animals (80) gives .FX `45 0d00 03` (10 + 3 rounds, strength 3: ranger less 7) and Shield (19) `11 0a00 02` (5 x 2,
+  strength 2: ranger less 8). MATCH on main.
 - *Forgetting a cast spell* (RemoveSpell): any creature, 84 slots (Pool 21). Ours: the 21 per game. **Main chat 186:**
   the first slot holding the spell goes to 0 (RecordMap._place; h5's save H: ALWYN, TOMAS, FAELAR equal).
 - *The place line* (PrintMiscInfo / PrintPositionAndTime): no wilderness offsets (Pool adds 13 / 26 on its wilderness
@@ -529,8 +535,10 @@ Not yet checked in DOSBox unless it says so.
   half-elf cleric's 5), the item and effect helpers (over 9 points past 0 kills), the fight helpers, the display helpers,
   bandaging (moved here). Saves and thief skills aren't worked out here in either game; the dual-class test is in
   classcal.
-- *Worth a DOSBox look first:* a dual-class human's sweeps below and above the old level; a ranger 8+ casting druid and
-  magic-user spells; an item named "of Holding"; the overland screen.
+- *Worth a DOSBox look first:* a dual-class human's sweeps in a fight above the old level (Combat's); the overland
+  screen. (A ranger 8+ casting: seen, check 833; the record's attack level at a class change: check 834; **an item named
+  "of Holding": check 835**, GARRET's readied Shield given name part 186: the original's load stays 1755 (Pool's rule
+  would make it 515), and a poked load of 1000 comes back 1755 at the load: no bag in Curse, as ours.)
 
 **cbtacts** (main chat 168; a reading agent's lines, spot-checked: the backstab test and AC)
 - *Backstab* (IsBackstab): no armour test (any armour); weapon type 97 joins 7, 8, 35-37 (or none); earlier thief levels
