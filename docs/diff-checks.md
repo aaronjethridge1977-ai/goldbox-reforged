@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 220: checks 860-868 (Curse: Tilverton's sewers, ECL2.3, the rest of its non-fight events); no difference
+## Chat 220: checks 860-870 (Curse: Tilverton's sewers' remaining non-fight events; the Cave of the Dracolich, ECL5.50); Silk's mark, WHO's box and the picture after a treasure fixed
 
 Main's numbers jump to 860: Combat Chat 126 made a check 855 (ALTER PICS) while chat 219 named 855 main's next. Starts
 from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab
@@ -198,6 +198,33 @@ from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dic
   text under these dice, RATS, THE SIZE OF LARGE DOGS, RUSH AWAY AT YOUR APPROACH. (it eats the keys typed under it: 867
   ends there, turned about); 868 answers it and goes on into 13,5 (event 19): YOU HEAR A SOUND, SUDDENLY CUT OFF, TO
   THE SOUTH AND WEST. (4A2B +4). MATCH.
+- **Coverage map again** (lab `pos/gaps220.txt`, `pos/run220.sh`: every Curse check played with a POSLOG line per step):
+  the Cave of the Dracolich (ECL5.50, Hap's map 50 east of x 5) had none of its events reached; Yulash (3.16) 16 of 38,
+  Hap (5.49) 6 of 16. The cave's script cells, as the sewers' (0x201 + 2n).
+- **Check 869 (Curse 5:50; game state; main path): a difference, fixed.** p95m1_m1_cave_door (15,5 W, a fresh cave),
+  SEARCH on: the arrows at 14,5 (YOU FIND AN ARROW POINTING WEST ...) and 13,5 (AN ARROW MADE OF SMALL STONES POINTS
+  SOUTH, HERE.), south by 13,6-13,7 (event 3: no patrol under these dice) and east into 14,7 (event 4): FOUR FEMALE
+  DARK ELVES ..., WILL YOU ACCOMPANY THEM? YES: the walk to 15,8, Silk (A DARK ELFIN WOMAN ...), 'YOU MAY CALL ME SILK
+  ... ALWYN, STEP FORWARD ..., JOURNAL ENTRY 44, Y: ALWYN STEPS FORWARD ... A TATOO OF A STYLIZED SWAN APPEARS., the
+  good-luck page, SEARCH off, a step. Ours: IT IS TOO BAD YOU HAVE NO WOMEN ... SHE LEAVES. (4A61 and the name at 4A68
+  unset). 5.50 A767 walks the party with LOAD_CHAR and reads [6BD6] = 1; Curse's window reads the gender there
+  (Talonius' Curse eclmenu SpecialReadZ1, read only), ours had no case (a plain cell, 0). Seen twice (the check's run
+  and a hand run). **Fix:** rule `window_reads_curse` (content/curse/ecl.json; `ecl_vm.gd` `_char_get`): 0xD6 the
+  gender, and from the code only 0x15 Intelligence and 0xC9 the magic-user level (5.51's explosive-runes note, A5A9:
+  5 x level against d100; its spell book, AC87). 0xE4 (a Hillsfar import's flag, ECL1 block 80's pinned note) left:
+  known-differences. MATCH after; frames equal but SEARCH's place (P78).
+- **Check 870 (Curse 5:50; display; main path): two differences, fixed.** p96f2_d_cavern_door (7,2 W), out to 7,3 and
+  back, Up at 7,2 facing N (the on-move test, C04F 137): THE ROOM IS FILLED WITH ACTIVE GEYSERS ..., the encounter
+  menu COMBAT WAIT FLEE PARLAY, P, SLY: 'WE HAVE NO LOVE FOR DARK ELVES ...', the six casks, Y, WHO WILL GO? ALWYN:
+  hit for 9 (the list shows his AC 7 on the hit page, in the original and ours), THE HEAT IS TOO INTENSE, Y, ALWYN again: hit for 10,
+  2933 XP each, the treasure (PLATINUM 2000, GEMS 4, JEWELRY 3): TAKE the gems and jewellery, EXIT, EXIT, N (leave the
+  platinum), DO YOU WANT TO TRY FOR ANOTHER? N. State MATCH at once. (1) After WHO the original's box is blank and the
+  hit line goes to row 20, where the question before the WHO ended; ours kept WHO WILL GO? on row 17 and the hit under
+  it (Talonius' Curse EclWho: ClearRect, the printer's row kept; rule `who_keeps_cursor`). (2) After the treasure the
+  original shows the 3D view under DO YOU WANT TO TRY FOR ANOTHER?; ours the salamanders' picture (both rebuilds'
+  EclCombat: no monsters, the treasure, then the walking screen; `main.gd` `_on_treasure_closed` drops the picture as
+  after a shop). Left: the second hit page's picture frame (the original shows the salamander's first frame on both hit
+  pages, a7 and a9, and in the hand run; ours animates on): known-differences, display.
 - **Not reachable from these saves:** the placard at the sewers' edge (EXIT TO THE WILDERNESS?) needs 4A2A 1, set only
   by Tilverton's ending (ECL2.4 0x9D2F, the room shaking before the dream); the secret door at 15,15 (event 10; no
   Player save near it); the fights (events 4, 6, 7, 8) and the checkpoint sightings 11-13 (each needs 4A2B bit 1 clear).
