@@ -28,7 +28,7 @@ extends Control
 ##   "DROP IT?" YES NO with NO lit.
 ## SPELLS: "<NAME>'S SPELLS IN MEMORY", rope at row 2, from row 5 the spells in memory in
 ##   their order, a level heading ("1ST LEVEL", magenta) wherever the level changes; the
-##   spells at column 3, green, the last one white. Menu " EXIT".
+##   spells at column 3, green, the last one white (Curse: inverse, and EXIT too). Menu " EXIT".
 ## TRADE (money): the walking screen, "TRADE TO?" SELECT EXIT; then the view page with the
 ##   chosen coin white, "SELECT TYPE OF COIN" (magenta) EXIT; Home/End choose; Enter asks
 ##   "HOW MUCH <COIN> WILL YOU TRADE?" (green; digits white one column after); then back to
@@ -569,8 +569,14 @@ func _draw_spells(m: PartyMember) -> void:
 		else:
 			var lit := i == rows.size() - 1 if _mode != "cast" else i == _cast_cursor
 			_t(3, y, String(rows[i][0]).to_upper(), GameScreen.WHITE if lit else GameScreen.GREEN)
+			# Curse: the lit spell and the lone EXIT in inverse (main chat 211, DOSBox: SHARA's VIEW SPELLS, the last
+			# spell lit from column 3 to its name's end; lab data/c211/ck217 o10, o17).
+			if lit and _mode != "cast" and GameScreen.inverse_highlight():
+				_scr.text_inverse(3, y, String(rows[i][0]).to_upper())
 	if _mode != "cast":
 		_t(1, 24, "EXIT", GameScreen.WHITE)
+		if GameScreen.inverse_highlight():
+			_scr.text_inverse(1, 24, "EXIT")
 
 
 ## CAST's page: the spell rows of _spell_rows shown (rows _cast_top .. _cast_top + 17).
