@@ -881,6 +881,14 @@ func _char_get(off: int, whole := false) -> int:
 		return m.thief_skill(tables, off - 0xA5) if tables != null else 0
 	if off == 0x72 and EclScript.rule("window_reads_race"):
 		return m.race_id      # Curse (rule window_reads_race; Pool's window has no case for it, below)
+	if EclScript.rule("window_reads_curse"):
+		# Curse's window reads (rule window_reads_curse; Talonius' Curse SpecialReadZ1, read only; main chat 220):
+		# 0x15 Intelligence, 0xC9 the magic-user level (an active earlier class's added), 0xD6 the gender (1 female):
+		# 5.50's Silk marks only a woman (check 869, DOSBox: ALWYN). Pool's window has no case for them (plain cells).
+		match off:
+			0x15: return m.stats[1]
+			0xC9: return m.level_in(5) + CurseTraining.old_level(m, 5) * CurseTraining.earlier(m)
+			0xD6: return m.raw[0x9E] if m.raw.size() > 0x9E else 0
 	match off:
 		0x18: return m.stats[4]
 		# Not 0x72 (race): the original's window read (GAME.OVR 0x7C8F) has no case for it, so

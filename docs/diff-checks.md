@@ -176,8 +176,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 
 Main's numbers jump to 860: Combat Chat 126 made a check 855 (ALTER PICS) while chat 219 named 855 main's next. Starts
 from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab
-`data/c220/ck246`-`ck254`). The saves' script cells: SAVGAM byte 1 + 2 * (cell - 0x4A00) (e.g. 4A0B at 0x217); the
-party's x, y, facing at 0x3201.
+`data/c220/ck246`-`ck254`). The saves' script cells (the dump's [4A00 + n]): SAVGAM byte 0x201 + 2n (e.g. 4A0B at
+0x217); the party's x, y, facing at 0x3201.
 - **Check 860 (Curse 2:3; text; main path):** p93f1_t1_door (7,10 S, 4A0B 0), Up into 7,11 (event 5): the otyughs'
   pyramids, ATTACK BARGAIN FLEE, B: the telepathic offer, AGREE COMBAT FLEE, A (4A0B 1), a step. MATCH; frames equal but
   the mini-map and the picture's animation phase (the original's own two looks differ the same way).
