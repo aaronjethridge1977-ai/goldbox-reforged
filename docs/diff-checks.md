@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 213: checks 827-829 (Curse's Raise Dead and Restoration outside fights)
+
+- **Check 827 (Curse 4:37, fixed):** `rd/s` (lab `data/c213/rd`: s826 with ALWYN's and TOMAS's memorized 76 made 75,
+  Raise Dead; GARRET and FAELAR dead: +0x195 6, +0x196 0, +0x1A4 0), steps `E End M C Enter End Enter E E E` (ENCAMP,
+  TOMAS, MAGIC, CAST, RAISE DEAD (lit: the last), GARRET (the WHOM light starts on the caster; End / Home move it, Down
+  doesn't)). The original (two runs): GARRET OKAY, CON 16 -> 15, 1 of 70 HP (from 90 max: rolled 68 + the CON bonus
+  for the levels past levelAtChange 7); ours had no Curse handler (GARRET stayed dead: DIFFERS, HP 1 / 0). Fixed:
+  game.json `camp_spells` 75 -> `SpellCaster._curse_raise_dead`. Game state; Curse main path. Frames: the campfire only.
+- **Check 828 (Curse 4:37):** the same start, ALWYN's Raise Dead on FAELAR (an elf): nothing, the spell spent. MATCH
+  (before the fix too: ours did nothing for anyone).
+- **Check 829 (Curse 4:37):** `rst/s` (s826 with NESSA's clerical scroll copied to ALWYN, first spell made 56; GARRET
+  drained by hand to fighter 8, drained 1 / 10 HP, XP 200,000); steps `E V I End x16 R U Home Home Enter End End Enter
+  E E E` (the scroll must be readied before USE: "Must be Readied"). The original: fighter 9, 90 of 90 HP, XP 250,001,
+  drained 0 / 0. MATCH on main already (the scroll path's LevelDrain.restore). Its start holds 17 items (Curse's cap is
+  16: AddItem, money.pas), so ours' list (16 rows) hides the 17th where the original shows it: a test artifact, not a
+  difference. Restoration is cleric level 7 in Curse's table: no cleric memorizes it, a scroll is the only way.
+
 ## Chat 212: check 826 (Curse's camp Cure Serious Wounds); a Charm Monsters save for Combat
 
 - **Check 826 (Curse 4:37, fixed):** `s826` (lab `data/c212/s826`: `charm/F`, Dagger Falls' manor facing the minotaurs'
