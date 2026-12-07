@@ -177,6 +177,7 @@ var _skulls: Array[int] = []    # a spell's missile, flown after its "CASTS A SP
 var _box_off := false
 var _move_label := ""
 var _moves_after_step := 0    # the figure's moves (half-moves) at its turn's start or after its last step: the label before GUARDING
+var _ai_step_ms := -100000    # Time.get_ticks_msec() of a computer-run figure's last step (its sound)
 var _turn_weapon_of := -1   # paced: the figure whose turn began, and its weapon line then
 var _turn_weapon := ""
 var _shown_by := {}      # paced: attackers whose blows were shown in this run of messages
@@ -1377,6 +1378,14 @@ func _show_messages() -> void:
 				# DOSBox at speed 6 (Combat Chat 67): c67ha's BAKSHI IS HASTED, then BAKSHI AGES as the sparkles end;
 				# c65sl's four FALLS ASLEEP 0.01 s apart (ours left the panel empty 0.2 s before each).
 				await SafeWait.frame(self)
+			elif Speaker.plays_out() and msg.contains(" ATTACKS ") and Time.get_ticks_msec() - _ai_step_ms < 150:
+				# Curse: a computer-run figure's blow straight after its step comes ~0.09 s after the step's sound
+				# (DOSBox, Combat Chat 123's combat123/snd/cap_a.wav, the minotaurs' fight: the last step's sound
+				# 9.374 s -> the blow's 9.458 s in round 1; ~44.545 s -> 44.636 s in round 2): MakeAttack's Delay(100)
+				# after the step (Talonius' Curse cbtacts.pas, read only). Ours waited the step's 0.05 s and then
+				# MESSAGE_GAP (0.25 s in all; combat123 s3r.log 8733 -> 8980 ms). A blow with no step before it is
+				# not measured yet and keeps MESSAGE_GAP.
+				await SafeWait.secs(self, 0.04)
 			else:
 				await SafeWait.secs(self, MESSAGE_GAP)
 			if _flying:
@@ -1832,6 +1841,7 @@ func _ai_step() -> void:
 			_box_off = true     # (a computer cast's box goes at its SPELL: line, _show_messages)
 		if actor.cell != before:
 			Speaker.play(Speaker.STEP)    # a square moved (GAME.OVR 0x13071)
+			_ai_step_ms = Time.get_ticks_msec()
 			_move_label = "MOVE/ATTACK, MOVE LEFT = %d" % (moves_before / 2)
 			var stepped: Vector2i = actor.cell - before
 			_moves_after_step = maxi(0, moves_before - (3 if stepped.x != 0 and stepped.y != 0 else 2))
