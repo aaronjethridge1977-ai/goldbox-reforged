@@ -215,6 +215,20 @@ another slot (the Player's are slot I). Checks driver with its own output folder
 
 **Chat 194:** copies in `data/c194/` (`data/c193/cp194.py`, with `ck24`-`ck26 chk709`-`chk711 tr706`); `/tmp/coab194` from `/tmp/coab193`. **The coverage pass of the Player's Curse route** (checks 712-719, each from a Player save in `~/gbr/player_lab/.lab/player/saves/p2start/`): `ckorig.sh <work dir> <save> <pl.py do keys>` (the original's side: putas.py as B, boot, dice 11111111, the keys, camp by `CAMP` (`e` in 3D, the default; `c` on the map; `wait` to skip the save while looking), slots.py save F; a B-named `startB` copy), `mkck.sh <n> <work dir> <area> <ours' keys>` (mkchk2 plus 707's ours.cfg and levels, `files`), `inst.sh <n>` (into ~/gbr/checks/data, `seal.sh --hold`), `scr.sh <n> <work dir> <keys with shot=W/w<i>.png>` (ours windowed, shrunk, `add/cmp.py` against the original's `a<i>.png`). Work dirs `ck27` (712, the sewers), `ck28` (713, the hideout), `ck29` (714, Hap), `ck30` (the Cave of the Dracolich's entry: frames only, `a5`/`ws5` the salamander fight's first screen), `ck31` (715), `ck32` (716, Yulash), `ck33` (717, Myth Drannor), `ck34` (718, Ashabenford), `ck35` (719, Hillsfar; its earlier `a5`-`a8` were the APPRAISE path). ECL dumps `ecl2_3.txt`, `ecl2_4.txt`, `ecl3_16.txt`, `ecl5_49.txt`, `ecl6_64.txt` (tools/dis.gd from `/tmp/proj194`); `findds.gd` found Curse's sky table (DS 0x0A8A). `curse_list5.txt` (the Curse checks with 712-719), `board194.py <time> [end]`, `mktar194.sh`. Gate logs `fast194c.log` (103/103), `curse194b.log` (43/43). **The lab's DOSBox (:99)** left at Hillsfar's edge (slot B).
 
+**Chat 210:** copies in `data/c210/` (`data/c209/cp210.py`). **Frames-only `chk9056`** (5.53's drow rear guard draw):
+`ck216` (the original by ckorig.sh with `DICE=0A0B0C0D CAMP=wait`, frames `a1`-`a10`; `steps.txt`, `dice.txt`), `chk9056/`
+(`start` = city53a, `keys` = ours' steps for scr.sh). **P174:** `p174/s9`, `g9` (LEDERA magic-user 8 with 135,001 XP; B and
+G names), `look9.sh` (the original's TRAIN to 9: `c03`-`c06`), ours `m*` (MU 7), `n*` (MU 9). **Pool's learn page:**
+`pl588/` (check 588's walk from `data/c156/smuL` in ours, `w*`; against chat 156's `l0`-`l4`; `x*` with
+`knots_pool.diff`). **Curse's introduction:** `intro/` (`intro_*.png` + `film.log`: DOSBox filmed from a fresh boot by
+`ov/film.py`; `coab_snd.conf` (sound on, capture to `intro/cap`), `cap/audio0001.wav` (Ctrl+F6 from the boot),
+`tune.py <wav>` (sounds and their per-tick divisors), `drvmem.py` (Curse's speaker songs in the running original's
+memory against the EXE), `spk_ours_curse.txt` / `spk_curse_fixed.txt` (ours' driver rows on Curse, Pool's offsets / Curse's),
+`ours_intro.sh <checkout> <out> [secs]` (ours' start-up windowed on :93, root grabs every ~0.5 s: uneven under load, time
+stages headless instead), `tl.py <grabs>` (each grab against the original's four screens), `x/` (grabs with the edit),
+`curse_intro.diff` (the ready edit)). `/tmp/img_curse.bin` and `/tmp/img_pool.bin`: START.EXE unpacked (by `intro/imgdump.gd`,
+run from a copy of the project as `sndprobe.gd` / `segdump.gd`). Gate logs `dck_fast210.log` (66/66), `dck_curse.log` (130/130). `mktar210.sh` (lab210.tar.gz).
+
 **Chat 209:** copies in `data/c209/` (`data/c208/cp209.py`, with chat 208's `ck210`-`ck215 old822_a` added). No
 check made. **5.53's second story draw found in ours:** `DICE=0A0B0C0D run53.sh "S,Enter,Enter,S,Up,Enter,Up,Enter,Up,Enter,Up,Enter,Up"`:
 the wounded man at 6,5 ([4A21] = 1), quiet steps to 1,8 and the dead end 0,8 W, then the second bump draws
