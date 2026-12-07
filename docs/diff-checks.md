@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 215: checks 833-835 (Curse: a ranger's camp casting; the attack level at a class change; an "of Holding" item)
+## Chat 215: checks 833-835, 840 (Curse: a ranger's camp casting; the attack level at a class change; an "of Holding" item; a Player's save loaded and saved)
 
 - **Check 833 (Curse 4:37):** `rg/s` (lab `data/c215/rg`: s826 with GARRET made a human ranger 10: +0x75 4, +0x109..
   `0 0 0 0 10 0 0 0`, mask +0x12B 0x40, base THAC0 +0x73 49 and THAC0 +0x199 55, memorized 19 Shield and 80
@@ -193,6 +193,15 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   at byte 47: Pool's NAME_HOLDING), load and ENCAMP SAVE. The original's load stays 1755 (Pool's Bag of Holding would
   take it to his readied weight, 515); a second look from a start with the load poked to 1000 saves 1755 (Curse works
   the load out again at a load, and the item takes nothing off). MATCH on main; sealed. Game state; new area.
+- **The Player's Curse route saves through ours (lab `data/c215/sweep`):** all 280 Curse saves in
+  `~/gbr/player_lab/.lab/player/saves/p2start` (422-byte records, p100-p130) loaded by `probe_save.gd` (each under its
+  own letter: the save names its members' files) and saved again with ours' SAVE: 280 of 280 load and save, no script
+  error. A byte round trip of seven of them (`rt.sh`, `rt/`): only the in-memory pointers (the items' links, the .FX
+  next words), the names' leftover bytes from 0x321F, the letter and 0x3206, and a few script cells the save path
+  without a camp leaves (0x6DD2-0x6DD3 the rest period and chance, 0x6DC6 morale, 0x6E79 scratch).
+- **Check 840 (Curse 3:0):** the Player's `p101r1_r_altar_door` (slot H, set 3; 0x6DD2 1, 0x6DD3 100), load, ENCAMP,
+  SAVE F. The original keeps the rest cells and writes morale 0x6DC6 0x4B -> 0x50 at the load; ours the same. MATCH on
+  main; sealed. (Check numbers: Combat Chat 123 took 836-837 meanwhile; main jumped to 840.)
 - **Found by reading, not fixed (Combat's):** ours' sweep caps by the current fighter level only; the original's attack
   level adds the old fighter level once the earlier class counts again, so a dual-class human above its old fighter
   level sweeps up to that level there, 1 in ours. Board request to Combat; docs/known-differences.md. Game state; new
