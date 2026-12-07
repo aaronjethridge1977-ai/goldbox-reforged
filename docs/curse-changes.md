@@ -119,7 +119,7 @@ names the units whose lines give the detail. "Per game" means a table or branch 
    remainder fits). **Main chat 185, done:** the temple's and shop's screen shows the portrait the script's last
    PICTURE set (Curse runs PICTURE, the flag and COMBAT in one go: ours had kept the old 3D view; both games' rule) and
    Curse's place line on row 15 (game.json shop_place_line): the Temple of Gond equals DOSBox cell for cell; the shop
-   from the code (the same routine), not yet seen.
+   too (main chat 218: Tilverton's Weaponers and Hap's store, the menu and BUY's pages cell for cell).
 7. **The overland map and the 3D view** (menucore, eclmenu, view3d, explore, charhlp): the overland mode (picture,
    map view, cursor blink, tables as content), the 3D-view flag 0x4BE6 switching screens; the backdrop by facing and
    hour; no figure off the 3D view; no bump on a refused step, the step's pause; the locked door with Knock; frames,
@@ -932,8 +932,8 @@ Not yet checked in DOSBox unless it says so.
   game.json "class_change"; check 689: MATHEW to fighter, every changed byte equal): the list (PICK NEW CLASS, the lit
   line inverse, SELECT EXIT), the change and the recalcs from Curse's own START.EXE tables (THAC0 DS 0x3E3A, saves
   0x45C3, thief skills 0x3EC9 with the original's level-0 row and uninitialised +7, class flags 0x3EA2, the race lists
-  0x3FFA at 14 a race). Not yet: the earlier class counting again once the new level passes it (THAC0, attacks, saves,
-  slots, the class mask; `EarlierClassActive`), the skill and save items' specials in the recalc, DOESN'T QUALIFY's
+  0x3FFA at 14 a race). The earlier class counting again once the new level passes it: seen (main chat 218, check 848:
+  an ex-fighter 9 trained to magic-user 10: THAC0, attacks 3, mask 0x09, magic-user saves, slots, all equal). Not yet: the skill and save items' specials in the recalc, DOESN'T QUALIFY's
   look (red on white from the code; no unqualified human at hand), a change to cleric or magic-user in DOSBox.
 - **Seen in DOSBox (Combat Chat 76, MATHEW paladin 5 to magic-user):** the change unreadies his chain mail and READY
   refuses it until the new class's level passes the old one (the class mask then takes the old class back: 0x01 to
@@ -1163,7 +1163,8 @@ Not yet checked in DOSBox unless it says so.
 - **Seen in DOSBox twice (main chat 172, Tilverton, slot B from `data/c172/fs/s2`): the rest menu.** REST TIME shows
   days:hours:minutes (00:00:00 with nothing to study; 00:04:15 with one level-1 spell queued); the menu starts on
   minutes (A adds 5: 00:00:05, 00:00:10); **D picks days** (A then adds 01:00:00), H hours (+1), M minutes again; S
-  takes one step off the picked field. Also seen: in Tilverton a rest is cut short within minutes (once by a fight with
+  takes one step off the picked field. **Left / Right (main chat 218, check 847):** move the picked field (Right: MINS
+  -> DAYS -> HOURS, wrapping; Left back), the lit word stays; Escape: the camp menu, REST lit; seen equal. Also seen: in Tilverton a rest is cut short within minutes (once by a fight with
   no question first, once by "ROYAL GUARDS TELL YOU TO MOVE ALONG."): the resumed-rest look needs a quieter place.
 - **Seen in DOSBox twice (main chat 173): a rest resumed after the study hours ran out starts them again.** Tilverton's
   on-rest script (ECL2 block 1) turns interruptions off at x 5+ and y 13+ (ECL C04B / C04C), so the party camped at

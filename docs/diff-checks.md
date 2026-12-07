@@ -172,6 +172,25 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 218: checks 847, 848 (Curse: REST's Left / Right; a dual-class human past his old level); the shop's screen seen
+
+- **Check 847 (Curse 4:37; input):** `fx/s` (845's start), steps `E R Right A Left Left A R`, 25 waits, `E` (lab
+  `data/c218/ck238`). The original (Talonius' Curse gametime.pas CampRestMenu, read only, agrees): REST's field starts
+  on MINS (its digits white on row 17); Right moves it right and wraps (MINS -> DAYS -> HOURS), Left back; neither
+  moves the lit word; A after Right adds a day, after Left Left an hour: 01:01:00, rested. Escape goes back to the camp
+  menu with REST lit; the next REST starts at 00:00:00 on MINS (lab `rl/`: the original's `a*`-`c*`, ours' `w0`-`w8`,
+  every frame equal but the picture's fire). MATCH at once; ours had it (`camp_screen.gd` `_field`). Seen equal.
+- **Check 848 (Curse 2:1, Tilverton's hall; game state):** `dual/s` (`dual/mk.py`: 690's start with MATHEW a changed
+  magic-user 9, old fighter 9, level at the change 9, mask 0x01, 300,000 XP), the dice 11111111, 690's path, T Y on
+  MATHEW: A LEVEL 10 MAGIC-USER, his spell (KNOCK lit, the list's last), BEGIN (lab `data/c218/ck239`, the first look
+  `dual/o1`). The original: the fighter counts again: base THAC0 44 -> 48, attacks 2 -> 3 (+0x11C), mask 0x01 -> 0x09;
+  saves 13 11 9 13 10 (magic-user 10's: the earlier class doesn't help them); slots 4 4 3 2 2; HP 49 -> 56. MATCH at once,
+  every frame equal but the mini-map. Seen equal (curse-changes: "the earlier class counting again" closed).
+- **The shop's screen (frames only, chk9057):** Tilverton's Weaponers of Cormyr from 698's start (`Up Y B N E E Enter`,
+  lab `data/c218/chk9057`): the shop's menu, BUY's two pages and back equal DOSBox cell for cell (the portrait, row 15's
+  place line); the walking frames differ only by the QoL mini-map (and SEARCH above it, P78). Hap's store (771's start,
+  lab `shop218`) on today's main: the same. Seen equal (curse-changes item 6's "not yet seen" closed).
+
 ## Chat 217: checks 845, 846 (Curse: the camp's REST menu; camp casts of 69 and 88); an interrupted REST and FIX seen
 
 - **Check 845 (Curse 4:37):** `fx/s` (check 841's start: four members at 1 HP), steps `E R D A A R`, waits, `E`
