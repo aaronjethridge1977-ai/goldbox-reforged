@@ -16,7 +16,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
   (main chat 203, DOSBox: a ring added to RHIANNON's file left her AC 0 until READY made it -1).
 ## Input
 
-- The camp's spell lists (MAGIC's MEMORIZE, SCRIBE, CAST; main chat 211): the original moves the lit spell by Home / End (7 / 1) only, Up / Down do nothing (DOSBox, ELWEN's MEMORIZE from check 311's start; Curse's the same); ours moves it on Up / Down too (**kept as QoL**, an addition, like MODIFY's arrows: the Lead, board 2026-12-07 06:00; Home / End work as in the original). Input; main path.
+- The camp's spell lists (MAGIC's MEMORIZE, SCRIBE, CAST; main chat 211): the original moves the lit spell by Home / End (7 / 1) only, Up / Down do nothing (DOSBox, ELWEN's MEMORIZE from check 311's start; Curse's the same); ours moves it on Up / Down too (**kept as QoL**, an addition, like MODIFY's arrows: the Lead, board 2026-12-07 06:00; Home / End work as in the original). Input; main path. **A shop's ITEMS list the same** (main chat 219, Curse, Tilverton's General Store: the original's Down left SILVER MIRROR lit, so B bought a second mirror; ours moved to the oil; End moves it in both: check 852).
 
 ## Display
 

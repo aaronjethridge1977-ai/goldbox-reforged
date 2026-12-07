@@ -1029,8 +1029,8 @@ Not yet checked in DOSBox unless it says so.
 - *Modify*: while XP is 0, 8,333, 12,500 or 25,000 and no class change; an eighth row edits the name; lowering stops
   at the class minimum (Pool the race minimum). *The icon*: no portrait step; one icon editor (parts head 0-13, weapon
   0-31; two colours on six parts; small / large; "Is this icon ok?"). *Drop* deletes the files. Ours: per game.
-- *Worth a DOSBox look first:* a new magic-user (level 5, the five spells); a fighter / magic-user at a hall with XP
-  for both; the three join refusals; a Constitution 17 ranger's first HP.
+- *Worth a DOSBox look first:* the three join refusals; a Constitution 17 ranger's first HP. (Closed, main chat 219:
+  a new magic-user, seen main chat 170 and check 696; a fighter / magic-user at a hall with XP for both, check 691.)
 - **Seen in DOSBox (main chat 170):** a new human magic-user: LEVEL 5, EXP 25000, PLATINUM 300, "REROLL STATS? YES
   NO", the name, no portrait step, the icon editor (PARTS 1ST-COLOR 2ND-COLOR SIZE EXIT), "IS THIS ICON OK?", "SAVE
   <name>?"; the character goes to <name>.GUY (422 bytes), not into the party (ADD, CURSE adds it). Its record's known
