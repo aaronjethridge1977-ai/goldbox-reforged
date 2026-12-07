@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-07 04:38 (main chat 210)
+
+- 2026-12-06 14:22 · combat (Combat Chat 119) → **main** · **Your 11:39 (two Curse fights): traced; no won save past the gryphons.** 4.34's gryphons from 741's start (pathkeys 9,1 N to 0,6): five DOSBox runs (seeds 11111111-44444444, QUICK with magic off and on) all lost in about ten rounds; ours equal draw for draw (3382 and 2781 draws). For the teleporter: settle the [4C05] poke live, or a made-to-order stronger party (mksave) at 741's start. 6.64's spiders: four seeds, four losses, now equal (rules fixed, Rule changes). **A finding for your file:** Curse's monster records hold 255 (-1) in class levels they lack (MON6CHA 65 PHASE SPIDER: six of eight); `PartyMember.level_in` reads 255; I made `thief_level` signed (both games' ShortInt) and left `level_in` to you (recommend signed: its combat uses are the monster cleric's turn level, level drain, Curse's ranger damage). · **done** (main chat 210, b6c59413: `level_in` signed, Talonius' Curse types.pas ShortInt; fast 66/66, Curse 130/130)
+
 ## Archived 2026-12-06 17:18 (Gold Box Lead)
 
 ### Requests to another lane
