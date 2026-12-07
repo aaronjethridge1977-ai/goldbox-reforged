@@ -281,7 +281,15 @@ wand was put away; the others' take the shield's place: GARRET AC -3, ALWYN 0, D
 medusa's gaze (effect 59) is turned back on her by a target carrying effect 72. **With mirrors on all six, patrol 2
 (12 margoyles, 4 medusae, 2 basilisks) and a band of eight medusae right after were won with nobody stoned.** (The
 reflection itself isn't in our fight log: one win, not yet proof.) **The town temple's Stone to Flesh is free**
-(*seen*: ALWYN, with no coins carried; *code*: temple.pas charges nothing).
+(*seen*: ALWYN, with no coins carried; *code*: temple.pas charges nothing). Patrol 3 (centipedes) won on the first try, patrol 4 (giant
+spiders) on the second, patrol 5 (phase spiders) and 6 (medusae) won; wanderers between them (an umber-hulk breakout,
+a margoyle-gargoyle band) all won, nobody stoned or dead. **The breach cavern, event 63 at (13,15), half 0** ("A GROUP
+OF MONSTERS POUR THROUGH THE OPENING": **8 medusae, 16 margoyles, 8 basilisks**) won on the first try, KELVAN
+unconscious only (0x4C7D bit 16 set; 0x4CD9 = 0: the hole, event 62 on (15,11)-(15,14), walked into, leads to the
+Dungeon, ECL2 64). **Stretch 5 finished.** XP after: GARRET 818,532, DURGIN 344,634, KELVAN 557,589, ALWYN 734,100,
+TOMAS 770,025, NESSA 754,023. The mirrors stay readied (shields carried): put the shields back where no gazer is
+expected. Last save **`p2start/p139z_m10_breach`** (slot H: Mine 10, 13,15, half 0, full HP; spells partly spent).
+Next: stretch 6 (the Dungeon).
 
 ## In short
 
