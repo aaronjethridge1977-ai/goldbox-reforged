@@ -170,6 +170,10 @@ wiped too, killing one necromancer and one wizard. XP now (record offset 300): G
 at 220,001, fighter 9 at 250,001), KELVAN 308,488 (ranger 9 at 325,001), ALWYN 468,618, TOMAS 485,874, NESSA 469,872.
 (b), training DURGIN and KELVAN, adds one level each (about +15 HP in all) against 100+ damage a member in round 1:
 back to the Lead (board, 2026-12-07). Lab `p136/sanct2.sh`, `tplan.py`, logs `f_t1-5.log`.
+**The Inner Sanctum is open (the Lead, 2026-12-07 05:15, option (2)):** left with its Girdle for later; stretch 4 first;
+back once trained and better armed (Mine 1's Plate +3, the Ring of Fire Resistance, the Temple's Shields +3), then (3)'s
+loadout (NESSA's Minor Globe on herself, the clerics' Dispel Magic on the casters' globes), up to 5 tries. Until it is won
+the Black Circle's road bands go on and the mine's guards come back (Cluebook p.11, event 25).
 
 ## In short
 
