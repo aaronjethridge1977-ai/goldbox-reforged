@@ -36,7 +36,7 @@ extends Control
 ##     moment each, then the list without it. A member spell shows no CASTS line.
 ##     From the adventure menu (open_cast) the list opens at once; EXIT, or the last spell
 ##     cast, goes back to the adventure menu; the clock doesn't move.
-##     DISPLAY: "DISPLAY" (white, column 16, row 1), each member (cyan) from row 5, three rows
+##     DISPLAY: "DISPLAY" (white, column 16, row 1; Curse: none, a lit blank at 1,4), each member (cyan) from row 5, three rows
 ##     apart, the spell effects under them (column 2), EXIT.
 ##   ALTER: ORDER DROP SPEED ICON PICS EXIT.
 ##     ORDER: "PARTY ORDER:" SELECT EXIT; SELECT: "<NAME>" / "HAS BEEN SELECTED", PLACE EXIT,
@@ -137,6 +137,7 @@ var _list: Array = []              # rows: [text, spell id or 0 for a heading]
 var _cursor := 0
 var _top := 0                      # the list's first row on the screen (a page, or the last page's overlap)
 var _display_top := 0              # DISPLAY's first row on the screen
+var _display_cursor := 0           # Curse's DISPLAY: the lit row (an index into _display_rows)
 var _cast_id := 0
 var _caster: PartyMember = null    # while choosing whom a spell is cast on
 ## CAST SPELL ON WHOM starts on the last target picked since MAGIC was opened (chat 83, DOSBox: LIRA's ENLARGE on
@@ -770,21 +771,49 @@ func _list_menu() -> Array:
 func _draw_display() -> void:
 	_plain_rope = false
 	_page_frame([0, 23])
-	_scr.text(16, 1, "DISPLAY", GameScreen.WHITE)
+	# Curse: no title; a vertical menu from row 4 (_display_list; its first row, a blank, lit as it opens).
+	if not _display_list():
+		_scr.text(16, 1, "DISPLAY", GameScreen.WHITE)
 	# One list for the party, paged as the camp's lists: rows 5-21, NEXT / PREV, the last page showing the list's last
 	# rows (main chat 156, DOSBox: p2c's seven members, NEXT shows BRAM to DIRTEN).
 	var rows := _display_rows()
-	_display_top = clampi(_display_top, 0, maxi(rows.size() - DISPLAY_PAGE, 0))
-	for i in range(_display_top, mini(_display_top + DISPLAY_PAGE, rows.size())):
+	var page := _display_page_rows()
+	var top_row := LIST_TOP - 1 if _display_list() else LIST_TOP
+	_display_top = clampi(_display_top, 0, maxi(rows.size() - page, 0))
+	for i in range(_display_top, mini(_display_top + page, rows.size())):
 		var row: Array = rows[i]
-		_scr.text(row[1], LIST_TOP + i - _display_top, row[0], row[2])
+		var text := String(row[0])
+		if _display_list() and i == _display_cursor:
+			# The lit row in inverse from its first letter to its last (a blank row: one cell at column 1).
+			var a := 0
+			while a < text.length() - 1 and text[a] == " ":
+				a += 1
+			_scr.text_inverse(row[1] + a, top_row + i - _display_top, text.substr(a).strip_edges(false, true) if text.strip_edges() != "" else " ")
+		else:
+			_scr.text(row[1], top_row + i - _display_top, text, row[2])
 	_scr.menu_line(24, _display_menu(), 1, 0)
 
 
 ## DISPLAY's rows: each member's name, the effects the original names, or " <NO SPELL EFFECTS>"; a blank row between
-## members ([text, column, colour]).
+## members ([text, column, colour]; Curse's: a fourth field, whether the row can be lit).
 func _display_rows() -> Array:
 	var rows: Array = []
+	if _display_list():
+		# Curse: a blank first row (lit as DISPLAY opens), each member's name (a label, never lit), the effects (" " and
+		# the name, column 1), a blank row after every member, the last too.
+		rows.append([" ", 1, GameScreen.GREEN, true])
+		for m in _party:
+			rows.append([m.name, 1, GameScreen.CYAN, false])
+			var any := false
+			for a in m.affects:
+				var n := display_effect_name(int(a.effect))
+				if n != "":
+					rows.append([" " + n, 1, GameScreen.GREEN, true])
+					any = true
+			if not any:
+				rows.append([" <NO SPELL EFFECTS>", 1, GameScreen.GREEN, true])
+			rows.append([" ", 1, GameScreen.GREEN, true])
+		return rows
 	for m in _party:
 		if not rows.is_empty():
 			rows.append(["", 1, GameScreen.GREEN])
@@ -800,10 +829,65 @@ func _display_rows() -> Array:
 	return rows
 
 
+## Curse's DISPLAY is a vertical menu (menus.display_list): no title, rows 4-22, a lit row that Home / End (7 / 1) move
+## with a wrap on the page and the list, past the names; the arrows do nothing; NEXT / PREV (PgDn / PgUp) turn a page
+## keeping the lit row's place (main chat 211, DOSBox: lab data/c211/ck217 o08, o12, ck218 d0-d8; Talonius' Curse
+## camp.pas CampDisplayMenu and menucore.pas MenuVertical, read only).
+func _display_list() -> bool:
+	return bool(GameData.game().get("menus", {}).get("display_list", false))
+
+
+func _display_page_rows() -> int:
+	return 19 if _display_list() else DISPLAY_PAGE
+
+
+## Home / End on Curse's DISPLAY: one row up or down, wrapping on the page and at the list's end, then past names.
+func _display_move(down: bool) -> void:
+	var rows := _display_rows()
+	var page := _display_page_rows()
+	var n := rows.size()
+	var i := _display_cursor + (1 if down else -1)
+	i = _display_wrap(i, n, page, down)
+	_display_cursor = _display_skip(rows, i, page, down)
+	_refresh()
+
+
+func _display_wrap(i: int, n: int, page: int, down: bool) -> int:
+	if down:
+		if i > _display_top + page - 1 or i > n - 1:
+			i = _display_top
+	else:
+		if i < _display_top:
+			i = _display_top + page - 1
+		if i > n - 1:
+			i = n - 1
+	return i
+
+
+func _display_skip(rows: Array, i: int, page: int, down: bool) -> int:
+	var k := 0
+	while k < page and not bool(rows[i][3]):
+		k += 1
+		i = _display_wrap(i + (1 if down else -1), rows.size(), page, down)
+	return i
+
+
+## NEXT / PREV on Curse's DISPLAY: the page turns (NEXT no further than the list's last page), the lit row keeps its
+## place on the screen, then past a name.
+func _display_turn(down: bool) -> void:
+	var rows := _display_rows()
+	var page := _display_page_rows()
+	var rel := _display_cursor - _display_top
+	_display_top = mini(_display_top + page, rows.size() - page) if down else maxi(_display_top - page, 0)
+	_display_cursor = clampi(_display_top + rel, 0, rows.size() - 1)
+	_display_cursor = _display_skip(rows, _display_cursor, page, down)
+	_refresh()
+
+
 func _display_menu() -> Array:
 	var words: Array = []
 	var n := _display_rows().size()
-	if _display_top + DISPLAY_PAGE < n:
+	if _display_top + _display_page_rows() < n:
 		words.append("NEXT")
 	if _display_top > 0:
 		words.append("PREV")
@@ -1659,6 +1743,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		down = key in [KEY_DOWN, KEY_KP_2]
 		if key in [KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN]:
 			return
+	if _mode == "display" and _display_list():
+		# Curse's DISPLAY moves its light on Home / End (7 / 1) only: the arrows (8 / 2) do nothing (main chat 211,
+		# DOSBox: Curse's DISPLAY; the list routine takes Home, End, PgUp, PgDn only: Talonius' Curse menucore.pas
+		# MenuVertical, read only). The spell lists do the same in both games (DOSBox: Pool's ELWEN's MEMORIZE from
+		# check 311's start; Curse's FAELAR's SCRIBE) but ours keeps the arrows there until the Lead's answer
+		# (board, main chat 211's 05:34 question).
+		up = key in [KEY_HOME, KEY_KP_7]
+		down = key in [KEY_END, KEY_KP_1]
+		if key in [KEY_UP, KEY_DOWN, KEY_KP_8, KEY_KP_2]:
+			return
 	if _mode == "speed" and key in [KEY_UP, KEY_KP_8, KEY_DOWN, KEY_KP_2]:
 		# GAME SPEED: Up (8) is SLOWER and Down (2) FASTER where the menu offers them (main chat 157, DOSBox at 3:0's
 		# camp, ALTER SPEED from 0: Up 1, Down 0, 8 1, 2 0; Home, End, 7, 1, 4, 6 nothing). Ours took neither.
@@ -1700,6 +1794,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_change(1 if up else -1)
 		elif _mode in ["list", "pending"]:
 			_move_cursor(step)
+		elif _mode == "display" and _display_list():
+			_display_move(down)
 		elif _mode == "whom" and _whom_off != 0:
 			# From no one (after Esc): Home lights the last member, End no one past the party's end (bug 19; with
 			# the bugs off the first member); Home from past the end no one again (main chat 93, as TRADE's, chat 92).
@@ -1868,6 +1964,7 @@ func _act(choice: String) -> void:
 				"DISPLAY":
 					_mode = "display"
 					_display_top = 0
+					_display_cursor = 0
 					_refresh()
 				"REST":
 					Rememorize.refill(_party, spells)
@@ -1907,7 +2004,9 @@ func _act(choice: String) -> void:
 					_who().cancel_learning()
 			_magic_menu()
 		"display":
-			if choice == "NEXT":
+			if choice in ["NEXT", "PREV"] and _display_list():
+				_display_turn(choice == "NEXT")
+			elif choice == "NEXT":
 				_display_top += DISPLAY_PAGE
 				_refresh()
 			elif choice == "PREV":
