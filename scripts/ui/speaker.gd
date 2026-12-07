@@ -26,6 +26,7 @@ extends Node
 const TICK_HZ := 1193182.0 / 0x13B1
 const MIX_HZ := 44100.0
 const VOLUME := 0.12
+## Pool's layout; another game's comes from its game.json "speaker" (_layout).
 const BLOCK := 0x22D
 const NOTES := 0x3AD
 const TABLE := 0x55F
@@ -49,6 +50,9 @@ static var sync_cs := 10
 
 var _m := PackedByteArray()
 var _size := 0x30
+var _block := BLOCK
+var _notes := NOTES
+var _table := TABLE
 var _ret := 0
 var _playing := false
 var _left := -1             # samples until the wrapper stops the sound (-1: never)
@@ -107,7 +111,11 @@ static func _instance() -> Speaker:
 		return null
 	_node = Speaker.new()
 	_node._m = seg.duplicate()
-	_node._size = maxi(seg[0x1DA], 0x30)
+	var lay := _layout()
+	_node._notes = lay[0]
+	_node._block = lay[1]
+	_node._table = lay[2]
+	_node._size = maxi(seg[lay[3]], 0x30)
 	tree.root.add_child.call_deferred(_node)
 	return _node
 
@@ -124,12 +132,29 @@ static func _driver_segment() -> PackedByteArray:
 	var image := Exepack.unpack(GameData.read_bytes(path.path_join("START.EXE")))
 	var sig := PackedByteArray([0x84, 0x8E, 0x84, 0x86, 0xF7, 0x7E, 0xD7, 0x77])
 	var at := ItemNames._find(image, sig)
-	if at < NOTES:
+	var notes: int = _layout()[0]
+	if at < notes:
 		return _segment
-	var base := at - NOTES
+	var base := at - notes
 	_segment = image.slice(base, mini(base + 0x10000, image.size()))
 	_segment.resize(0x10000)
 	return _segment
+
+
+## The driver's offsets in its segment: [note table, voice blocks, song table, the blocks' stride byte]. Curse's driver
+## is Pool's op for op with the same layout (blocks = notes - 0x180, songs = blocks + 0x332, stride byte at blocks -
+## 0x53), its data 0x220 lower in the segment: game.json "speaker": {"notes": "0x2F0"} (Combat Chat 121: the code's
+## own operands, mov si,0170h and mov ax,[si+04A2h], in START.EXE unpacked; with them every song row lands on a score
+## and song 12, the introduction's, equals DOSBox's 0.43 s falling sweep tick for tick: main 210's cap/audio0001.wav;
+## Talonius' Curse sounddrv.asm, read only). The old reading (Pool's offsets, then main 210's 0x390 blocks) put songs
+## 8-18 and the wobble table into the noise table.
+static func _layout() -> Array:
+	var notes := NOTES
+	var cfg: Dictionary = GameData.game().get("speaker", {})
+	if cfg.has("notes"):
+		notes = String(cfg["notes"]).hex_to_int()
+	var block := notes - (NOTES - BLOCK)
+	return [notes, block, block + (TABLE - BLOCK), block - (BLOCK - 0x1DA)]
 
 
 func _ready() -> void:
@@ -187,8 +212,8 @@ static func _signed(v: int) -> int:
 ## 0xA222: row `row`'s scripts into the four voices.
 func _start(row: int, full: bool) -> void:
 	for k in 4:
-		var ptr := _w(TABLE + 8 * row + 2 * k)
-		var v := BLOCK + k * _size
+		var ptr := _w(_table + 8 * row + 2 * k)
+		var v := _block + k * _size
 		if ptr != 0:
 			for o in range(0, 0x30, 2):
 				_sw(v + o, 0)
@@ -204,8 +229,8 @@ func _stop() -> void:
 	_div = 0
 	_left = -1
 	for k in 4:
-		_sw(BLOCK + k * _size, 0)
-		_sw(BLOCK + k * _size + 2, 0)
+		_sw(_block + k * _size, 0)
+		_sw(_block + k * _size + 2, 0)
 
 
 ## One timer tick (0x9F57): the speaker's divisor, or 0 for off.
@@ -213,7 +238,7 @@ func _tick() -> int:
 	var pick := 0
 	var any := false
 	for k in 4:
-		var si := BLOCK + k * _size
+		var si := _block + k * _size
 		if _w(si) != 0:
 			_step(si)
 			if pick == 0 and _w(si + 0xA) != 0 and _w(si) != 0:
@@ -291,7 +316,7 @@ func _events(si: int) -> void:
 					di = tgt
 			continue
 		if bl == 0xFD:                       # reset another voice
-			_reset(_w(di) + BLOCK)
+			_reset(_w(di) + _block)
 			di += 2
 			continue
 		if bl == 0xFA:                       # reset this voice
@@ -316,7 +341,7 @@ func _events(si: int) -> void:
 		# Note events (0xA1A4): byte 0 (voice in bits 5-7), note (bit 7: the last), duration.
 		for guard2 in 64:
 			var cl := bl >> 5
-			var v := BLOCK + cl * _size
+			var v := _block + cl * _size
 			var tempo := _w(si + 0xE) & 0xFF
 			var dur := _m[(di + 1) & 0xFFFF]
 			if tempo > 1:
@@ -330,7 +355,7 @@ func _events(si: int) -> void:
 				var n := (note + _w(v + 0x12)) & 0xFFFF
 				_sw(v + 0x18, 0)
 				_sw(v + 0x1A, 1)
-				var div := _w(NOTES + 2 * (n % 12)) >> (n / 12)
+				var div := _w(_notes + 2 * (n % 12)) >> (n / 12)
 				_sw(v + 4, div)
 				_sw(v + 8, div)
 			var last := _m[di & 0xFFFF] & 0x80
