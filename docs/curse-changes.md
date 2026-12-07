@@ -482,7 +482,8 @@ Not yet checked in DOSBox unless it says so.
   ORIGINAL'S BUGS off). Check 842 is 843 made before the record was whole (+0x10D): held, never sealed.
 - *REST* (CampRestMenu / RestForSpellPrep, gametime's rest): the time as Pool (4 or 6 hours plus 15 minutes a spell
   level); the menu "REST DAYS HOURS MINS ADD SUBTRACT EXIT" (D, A, S) for Pool's "REST DAYS HOURS MINS INC DEC EXIT"
-  (Y, I, D) with single spaces; the interruption "YOUR REPOSE IS SUDDENLY INTERRUPTED!" (Pool: "THE PARTY IS RUDELY
+  (Y, I, D) with single spaces (**main chat 217, seen and fixed:** ours had Pool's menu in Curse, D was DEC; game.json
+  `camp_rest.menu`, check 845; the lit word inverse); the interruption "YOUR REPOSE IS SUDDENLY INTERRUPTED!" (Pool: "THE PARTY IS RUDELY
   INTERRUPTED!"; main chat 216: ours' line and its pause, game speed x 0.1 s (PauseOnly; Pool's 0.225), per
   game, game.json `camp_rest`; the string is in Curse's GAME.OVR); healing as Pool (1 HP a day); Pool's preparation timer wraps below 0, Curse's stops at 0 (no 256-step
   pause after a spent scroll). Ours: the words, keys and columns per game; the wrap Pool's only.

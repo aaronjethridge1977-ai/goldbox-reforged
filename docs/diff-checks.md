@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 217: check 845 (Curse: the camp's REST menu); an interrupted REST seen
+
+- **Check 845 (Curse 4:37):** `fx/s` (check 841's start: four members at 1 HP), steps `E R D A A R`, waits, `E`
+  (lab `data/c217/ck236`). The original: REST's menu is Curse's own, REST DAYS HOURS MINS ADD SUBTRACT EXIT with
+  single spaces (columns 0 5 10 16 21 25 34), hot keys R D H M A S E, the lit word in inverse (resting too); D A A
+  sets 02:00:00 and the party rests two days (THE WHOLE PARTY IS HEALED each day: every HP +2). Main before: DIFFERS
+  (ours had Pool's menu, INC DEC with DAYS on Y: D was DEC, A nothing, so no rest: the clock's day 24 for 26). Fixed
+  (game.json `camp_rest.menu`, `camp_screen.gd` `_rest_table`); MATCH, and row 24 equal cell for cell at the menu (lab
+  `data/c217/ri` a2/a3 against vs0/vs1; the picture's fire differs by its animation frame). Input and display; Curse
+  main path (every rest).
+- **An interrupted REST (seen, no check: it ends in a fight):** Dagger Falls' street (ECL4.37's on rest: 10% every 30
+  rest steps; chat 216's "never interrupts" was the manor's luck), from the same start, `E R D A A R` (2 days, unbroken),
+  then `R D A A A R`: the original (lab `ri/c03`, a second run after `b1`/`b2`) shows REST TIME 00:17:30 and YOUR
+  REPOSE IS SUDDENLY INTERRUPTED! on row 19, then 16:05 and YOU ARE ATTACKED BY FIGHTERS AND MAGES. (ECL4.37 920F's
+  roll), then the fight. Ours after the fix (`ri/win.log`): the same clock, the same HP (ALWYN 14, the four 5, ALIAS
+  47) and encounter. Game state equal; the line's frame not caught in ours (its 0.1 s).
+
 ## Chat 216: checks 841, 843, 844 (Curse: camp FIX by Curse's rules; Remove Curse outside fights)
 
 - **Check 841 (Curse 4:37):** `fx/s` (lab `data/c216/fx`: s826 with GARRET, NESSA, DURGIN, FAELAR at 1 HP (+0x1A4);
