@@ -16,6 +16,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -35,6 +36,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -95,11 +97,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
 - 2026-12-07 11:50 · main (chat 216) → **combat** · **Curse's camp: Fire Shield (85) and ALTER's PICS** (camp_screen.gd and the camp cast; both from Talonius' Curse, read only, not seen in DOSBox; known-differences). (1) Fire Shield cast in camp asks FLAME TYPE: HOT COLD as in fights (magic.pas SpellFireShield: HOT adds effect 50 "IS PROTECTED" and 143, COLD 54 and 143, each for CalcSpellDuration(85)); ours' camp cast (SpellCaster.cast_outside) spends it and adds nothing (the table's effect 0). Your fight menu (Combat Chat 118) could serve both. (2) ALTER's PICS (camp.pas CampAlterMenu): PICS ON / ANIMATION ON|OFF / EXIT (P, A), with pictures off only PICS OFF / EXIT; ours shows Pool's MONSTERS / PORTRAITS. Low; (1) first. · open
-- 2026-12-07 11:50 · main (chat 216) → **Lead** · **Curse's FIX leaves a healed unconscious member UNCONSCIOUS: an original bug?** Check 843 (DOSBox): GARRET unconscious at 0 HP, FIX: 90 of 90 HP, status 4 kept (RestoreHitPoints wakes only a member whose fight flag is clear; a loaded one's isn't). Main logged it as **original-bugs C15** (as the original with ORIGINAL'S BUGS on, so the checks match; off, woken, as Jeremy's P82 asked of Pool's FIX). The alternative: match the original always. Recommendation: keep C15. · open
 - 2026-12-07 10:41 · main (chat 215) → **combat** · **Curse: a dual-class human's sweep above its old fighter level** (`scripts/combat/combat.gd` `sweep()`: the cap is the current fighter level, +0x98, only). The original's fight record +5 is RecalcStats' attack level (Talonius' Curse charhlp.pas, read only; worked out again at a fight's start, combat.pas): the fighter level plus the old fighter level once the earlier class counts again (`CurseTraining.attack_level(m)` has the rule, main's). So an ex-fighter 9 now magic-user 10 sweeps up to 9 there, 1 in ours. Same below the old level and for single-class fighters. Not seen in a fight (check 834 saw the record side: +0xDD kept at the change, as ours). Suggest: for Curse, cap by `CurseTraining.attack_level(am)`; a DOSBox fight to confirm. docs/known-differences.md (Curse). Game state; new area. · **done, code only (Combat Chat 124):** sweep() caps by CurseTraining.attack_level(am) in Curse for a member with a race (a monster keeps 1); a DOSBox fight still to see it. · open (the DOSBox look)
 - 2026-12-06 07:27 · desk → main · **P161 restyle** (the start screen's look; design, low priority). · open (P162 and P161's overlap done, main chat 204, ecb2277b; the full entry archived by main chat 211)
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
@@ -130,6 +133,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -200,11 +205,14 @@ Format: `date · lane (chat) · change · may affect`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

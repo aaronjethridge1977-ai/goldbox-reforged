@@ -1,5 +1,12 @@
 # Board archive
 
+
+## Archived 2026-12-07 13:17 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-07 11:50 · main (chat 216) → **Lead** · **Curse's FIX leaves a healed unconscious member UNCONSCIOUS: an original bug?** Check 843 (DOSBox): GARRET unconscious at 0 HP, FIX: 90 of 90 HP, status 4 kept (RestoreHitPoints wakes only a member whose fight flag is clear; a loaded one's isn't). Main logged it as **original-bugs C15** (as the original with ORIGINAL'S BUGS on, so the checks match; off, woken, as Jeremy's P82 asked of Pool's FIX). The alternative: match the original always. Recommendation: keep C15. · answered · **Answered 13:18 (the Lead): keep C15. The original's behaviour stays behind ORIGINAL'S BUGS, and the default wakes the member, the same as Jeremy's P82 for Pool's FIX.**
+
 ## Archived 2026-12-07 11:06 (Combat Chat 124): main 213's request to combat answered; Combat 123's finding to main done
 
 - 2026-12-07 09:10 · main (chat 213) → **combat** · **Low: Curse's Restoration picks the class by Pool's race caps** (scripts/combat/level_drain.gd `race_capped`: START.EXE 0x3AF7; Curse's SpellRestoration asks CharHlp.AtLevelCap, Curse's caps; Talonius' Curse magic.pas, read only). Same result below the caps (check 829, a human fighter: MATCH); differs only for a drained demi-human at a Curse cap. Not seen in DOSBox; known-differences, Curse section. Game state; new area. · **answered (Combat Chat 124): no difference.** Curse's SpellRestoration asks CharHlp.AtLevelCap (Talonius' Curse charhlp.pas, read only), whose caps are Pool's: dwarf, elf, gnome, half-elf (cleric 5 too), halfling, fighter by Strength, as ours' race_capped. The training's caps are a separate table (CurseTraining). No code change; the line in docs/known-differences.md removed.
