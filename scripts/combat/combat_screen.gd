@@ -101,6 +101,12 @@ var _messages := PackedStringArray()
 ## runs and the lab's replays are unchanged.
 const MESSAGE_GAP := 0.2
 const TURN_START := 0.05
+## Curse (Speaker.plays_out(), as for the 0.04 s blow): a computer-run figure's first draw comes ~0.01 s after the
+## draws that pick it (Talonius' Curse combat.pas: no delay before CombatAiControl; read only). DOSBox at cycles 15000
+## (Combat Chat 126, Tilverton's patrol, a time-stamped dice trace, all 1237 draws equal with ours): the pick -> the
+## first step draw 0.008-0.016 s in 13 of 16 turns (3 at ~0.055), the pick -> the first to-hit 0.048-0.068 s over 14
+## (that 0.01 and MakeAttack's ~0.04). Ours waited Pool's filmed TURN_START.
+const TURN_START_CURSE := 0.01
 var _panel_msgs := PackedStringArray()      # paced: the messages now on the right
 var _pending_msgs := PackedStringArray()    # paced: still to be shown
 var _pending_subj: Array[int] = []           # each one's Combat.fx_subject when it was said
@@ -1765,7 +1771,7 @@ func _advance() -> void:
 			# step or blow (Combat Chat 12, main's cold-open capture, rounds 2-3: the panel ~0.03 s
 			# after the last line clears, the blow's line 0.2 s later; the round-1 menus there were
 			# the recorder's Q key, sent every 0.5 s).
-			_ai_timer.start(TURN_START)
+			_ai_timer.start(TURN_START_CURSE if Speaker.plays_out() else TURN_START)
 
 
 ## Keys typed before the fight's first menu (main hands them on; Combat.key_queue): taken in order.
