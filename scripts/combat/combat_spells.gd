@@ -1427,6 +1427,12 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	# Curse's Cure Serious Wounds (game.json cure_serious_id 58; Pool's 58 is Keoghtom's Ointment) takes Cure Light
 	# Wounds' branch with its own dice.
 	var serious: bool = id == int(GameData.game().get("cure_serious_id", -1))
+	# Curse's ids that are Pool's item powers (game.json camp_spells: 58, 67, 71; main chat 212's camp fix): in a fight
+	# too, Neutralize Poison (67) and Cure Critical Wounds (71) are Curse's handlers (Talonius' Curse magic.pas
+	# SpellNeutralizePoison, SpellCureCriticalWounds, read only), not Pool's Manual of Bodily Health and item power 71.
+	var curse_kind: String = str(GameData.game().get("camp_spells", {}).get(str(id), ""))
+	var critical := curse_kind == "cure_critical"
+	serious = serious or critical
 	if id == int(GameData.game().get("fire_shield_id", -1)):
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
@@ -1441,7 +1447,27 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		else:
 			fire_shield_flames(i, true, id, dur, lvl)
 		return
-	match (3 if serious else id):
+	match (3 if serious else (-1 if curse_kind == "neutralize_poison" else id)):
+		-1:         # Curse's Neutralize Poison: a poisoned target (not an animated one) has its poison, its slowing and its
+			# ticks lifted, 0 HP made 1, and is back in the fight (enabled, OKAY: no line of its own, no square test),
+			# "IS UNPOISONED"; anyone else "IS UNAFFECTED" (Curse's PrintCreatureMessage: no sparkle, no sound).
+			for j in targets:
+				var e: Dictionary = c.combatants[j]
+				var t: PartyMember = e.who
+				if t.status == PartyMember.STATUS_ANIMATED:
+					continue
+				if not t.has_affect(SpellCaster.POISONED):
+					c.message.emit("%s IS UNAFFECTED" % t.name)
+					continue
+				if t.hp <= 0:
+					t.hp = 1
+				for b in t.affects.duplicate():
+					if int(b.effect) in [SpellCaster.POISONED, SpellCaster.SLOWED_POISON, SpellCaster.POISON_TICK]:
+						t.affects.erase(b)
+				c.message.emit("%s IS UNPOISONED" % t.name)
+				t.status = PartyMember.STATUS_OKAY
+				e.down = false
+				e.bleeding = 0
 		42:         # Prayer: on the caster alone, its reach is prayer()'s (GAME.OVR 0x2B04A)
 			_effects(i, id, [i], dur, lvl)
 		1:          # Bless: the caster's side, not those next to an enemy
@@ -1456,12 +1482,14 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			_effects(i, id, side, dur, lvl)
 		2:          # Curse: the other side
 			_effects(i, id, targets.filter(func(j): return c.combatants[j].team != me.team), dur, lvl)
-		3:          # Cure Light Wounds 1d8; Curse's Cure Serious Wounds 2d8+1 (Talonius' Curse SpellCureSeriousWounds, read
+		3:          # Cure Light Wounds 1d8; Curse's Cure Serious Wounds 2d8+1, Cure Critical Wounds 3d8+3 (Talonius' Curse
+			# SpellCureSeriousWounds, SpellCureCriticalWounds, read
 			# only; seen: check 706's start with NESSA all Stinking Cloud, TOMAS's begun cure, the original's 2d8 at draws
 			# 6477-6478 (DOSBox held there: his spellCast 58); ours had no handler and drew nothing)
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
-				var amount := c.roll(2, 8, "cure") + 1 if serious else c.roll(1, 8, "cure")
+				var amount := (c.roll(3, 8, "cure") + 3 if critical else c.roll(2, 8, "cure") + 1) if serious \
+						else c.roll(1, 8, "cure")
 				if not SpecialAffects.diseased(t):
 					t.hp = mini(t.hp + amount, t.hp_max)
 					if c.combatants[j].down and t.status == PartyMember.STATUS_DYING:
