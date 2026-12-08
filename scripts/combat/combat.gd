@@ -1236,6 +1236,24 @@ func choose_weapon(i: int) -> void:
 		c.attacks = attacks_for(m) + c.second
 		c.ctr = c.attacks
 		c.ctr2 = c.second
+	elif GameData.game().get("struck_attacks_reset", false):
+		c.attacks = _struck_first_kind(c, m) + int(c.second)
+		c.ctr = c.attacks
+
+
+## Curse (game.json "struck_attacks_reset"): the computer turn's attack count for a figure that has already struck this
+## round (a free blow at a runner, say). The first kind's attacks left become the new whole count when it is below them,
+## or (hand to hand) below twice them; otherwise the record's half-attacks as they stand (Talonius' Curse cbtacts.pas
+## RecalcAttacksLeft, read only: it loads the half-attacks first and keeps them when neither test passes). DOSBox
+## (Combat Chat 131, the tower's first owl bear room, seed 11111111, draws 3126-3132): GARRET (3/2), with one of his two
+## attacks spent on a fleeing dark elf, went berserk and struck ALWYN three times; ours once. Pool keeps the count.
+func _struck_first_kind(c: Dictionary, m: PartyMember) -> int:
+	var left: int = int(c.attacks) - int(c.second)
+	var n := attacks_for(m)
+	var shooting := m.weapon_ranged and m.missile_ready
+	if n < left or (n < left * 2 and not shooting):
+		return n
+	return m.half_attacks
 
 
 ## Hands held by `m`'s readied items (record 0x100: ITEMS byte 1 of each, START.EXE 0xBA:0xBB8).
