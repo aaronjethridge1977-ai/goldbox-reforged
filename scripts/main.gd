@@ -2812,6 +2812,13 @@ func _finish_move(direction: int) -> void:
 func _event_after_refused_step() -> void:
 	if _vm.ecl == null or _vm.on_overland:
 		return
+	# Main chat 226 (check 921, DOSBox: the ruins' armor at 6.64 3,1, GO UPSTAIRS, NO puts the party back on 3,2 by
+	# WRITE_MEM; a bump into 3,2's south wall then runs nothing in the original, ours ran 3,1's armor again): the
+	# walking loop redraws the view after every step attempt (GameLoop: ResolveMovement, DisplayMapView), and
+	# DisplayMapView reads the square's byte from where the party stands (Talonius' Curse and Pool v1.3 mapview.pas,
+	# read only), so the event after a refused step is the square's own, not one a script's move left behind.
+	_square_kept = false
+	_sync_position_to_vm(_facing)
 	_vm.clear_output()
 	_vm.walk_menu_next = true
 	_pic_drawn = true     # chat 163: a refused step too (the walking loop's pass)

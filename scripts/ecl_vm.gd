@@ -2011,7 +2011,11 @@ func _exec(ins: Dictionary) -> void:
 			if _wait_typing():
 				return
 			encounter_advances += 1
-			if read_byte(APPROACH_DISTANCE) > 0:
+			# The original's APPROACH shows the figure again only when it comes nearer (Talonius' Curse eclvm.pas
+			# EclApproach, read only): at distance 0 already it does nothing (check 909: the first owl bear room's
+			# figure starts at 0 against a wall and stays its START head portrait).
+			var approached := read_byte(APPROACH_DISTANCE) > 0
+			if approached:
 				write_byte(APPROACH_DISTANCE, read_byte(APPROACH_DISTANCE) - 1)
 			sprite_distance = read_byte(APPROACH_DISTANCE)
 			sprite_hidden = picture_up and sprite_distance > 0
@@ -2020,7 +2024,8 @@ func _exec(ins: Dictionary) -> void:
 			# it runs, so the figure that reaches the party here is a plain PIC if the cell is 255 now, whatever it
 			# was at the START (Talonius' Curse and Pool v1.3 eclmenu.pas DisplayMonster, read only). Ours kept
 			# START's head (a HEAD/BODY portrait).
-			sprite_head = read_byte(PICTURE_HEAD)
+			if approached:
+				sprite_head = read_byte(PICTURE_HEAD)
 			# Reaching the party it becomes their picture at once (chat 40, DOSBox: the Slums'
 			# orcs, 2:20 0x9E22 START at 1, ADVANCE, PRINT: the orc's picture with the text and
 			# under A BATTLE BEGINS...; ours drew the nearest figure frame, then the corridor).
@@ -2028,7 +2033,8 @@ func _exec(ins: Dictionary) -> void:
 				# Curse's PIC NOT FOUND (main chat 226, check 908; Talonius' Curse portrait.pas LoadAnimation, read
 				# only): a plain PIC (head 255) not on the current disk prints the line, waits for a key and draws
 				# nothing, so the figure stays (main.gd _pic_not_found).
-				if sprite_head == 255 and not on_overland and EclScript.rule("pic_own_disk") and pic_missing.is_valid() \
+				if approached and sprite_id >= 0 and sprite_head == 255 and not on_overland and EclScript.rule("pic_own_disk") \
+						and pic_missing.is_valid() \
 						and bool(pic_missing.call(sprite_picture)):
 					figure_kept = true
 					pic_pause = true
