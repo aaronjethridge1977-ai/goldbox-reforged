@@ -1316,6 +1316,26 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 143 (2026-12-08): Silver Blades stretch 7: the Gold Key's worms and the seven worms won
+
+- Lab `~/gbr/player_lab/p143/` (copied from p142, paths changed). **The Lead's (a) (board 17:14): KELVAN and DURGIN to
+  the back** by camp ALTER ORDER (Select a member, arrow keys, Place): GARRET, VALA, ALWYN, TOMAS, NESSA, KELVAN,
+  DURGIN (save `p2start/p143a_d1_order`). Combat placement follows the order: the front now takes the bites.
+- **The Gold Key's four worms (event 25, 2,12) won on try 2, none swallowed** (`HOLDBRUTES=1 BLK=66 r1fight.sh 2 12
+  worm 1 6`; try 1 lost TOMAS, swallowed). +10,020 XP each in the fight and **+50,000 each from the script** ("YOU
+  TAKE THE GOLD KEY" comes after the treasure screen). Saves `p143b_d1_goldkey`, `p143c_d1_rested`.
+- **The seven worms (event 30, 0,14) won on try 4, none swallowed** (tries 1-3 each lost one or two, swallowed:
+  DURGIN, ALWYN, GARRET: the back rank is no shelter against seven). +4,471 each, no treasure. Save
+  `p143e_d1_worm7won` (0,14, full HP, spells partly spent). The fleeing giants (event at 0,12, one time, flag
+  [4CAE] 1) stopped the first walk: a walking script must answer ATTACK FLEE LET THEM PASS (save `p143d_d1_w7near`
+  is after it).
+- **Taking treasure with full packs (*code*, the reconstruction's CannotCarryItem):** the take refuses silently at 16
+  items **or when the item's weight would pass the member's allowance + 1500**: the party's 16,774 platinum had every
+  member at the weight limit, so even a ring (weight 1) failed for GARRET with 14 items. **POOL the coins, take, then
+  SHARE**: what nobody can carry stays (179 platinum left). Dropped both Cute Yellow Canaries (10 gp) for room.
+- **The summoning room isn't needed later (*code*):** it sets ECL2 68's [4CA0] bit 2; no other block of ECL1-3 reads
+  [4CA0], and Sir Deric and Stiffbeard appear only in block 68. Its fight gives XP and the room's loot only.
+
 ## Player 142 (2026-12-08): Silver Blades stretch 7: the door guards, level 1's guards and the meeting room won; the worms and the summoning room set aside
 
 - Lab `~/gbr/player_lab/p142/` (copied from p141, paths changed). **The door guards (ECL2 66, 3,15) won on try 5 of
