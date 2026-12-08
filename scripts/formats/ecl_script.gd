@@ -155,6 +155,9 @@ static func press_text() -> String:
 ##   after it prints its hit line there (EclWho; check 870). Pool not seen: off.
 ## - damage_page_indent: a DAMAGE hit line that opens a new page keeps its two leading spaces (EclInflictDamage; check
 ##   874). Pool not seen: off.
+## - spell_searches_party: SPELL looks through every member's record bytes 0x1F..0x83 (slots 1-101) for the id, after
+##   any op; nobody: slot 255 and the last member's index (EclSpell; check 892). Pool's (chat 62): only the first
+##   member's, and after an ON_GOTO / ON_GOSUB slot 1 of member 0 without a look.
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))

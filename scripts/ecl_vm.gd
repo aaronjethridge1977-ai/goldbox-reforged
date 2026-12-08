@@ -1582,7 +1582,27 @@ func _exec(ins: Dictionary) -> void:
 			var id := _value(a[0])
 			var place := 1
 			var who := 0
-			if not (prev_op in ["ON_GOTO", "ON_GOSUB"]) and not party.is_empty():
+			if EclScript.rule("spell_searches_party"):
+				# Curse (main chat 225, check 892, DOSBox: the Shrine's altar door, 4.33 A72A, DETECT TRAP: NO DETECT
+				# TRAP SPELL IN PARTY, [6E7A] 5; Talonius' Curse EclSpell, read only): each member's record bytes
+				# 0x1F..0x83 (slots 1-101, past the 84 memorized into the fields after them) in party order; the first
+				# member holding the id answers its slot and party index. Nobody: slot 255, the last member's index
+				# (as is a find in slot 101).
+				var found := false
+				for i in party.size():
+					who = i
+					var m := party[i] as PartyMember
+					var d := RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
+					for slot in range(1, 102):
+						place = slot
+						if 0x1E + slot < d.size() and d[0x1E + slot] == id:
+							found = true
+							break
+					if found:
+						break
+				if not found or place > 100:
+					place = 255
+			elif not (prev_op in ["ON_GOTO", "ON_GOSUB"]) and not party.is_empty():
 				var d: PackedByteArray = (party[0] as PartyMember).to_record()
 				place = 255
 				for p in range(1, 0x53):
