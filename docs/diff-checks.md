@@ -172,6 +172,64 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 226: checks 913-919, 921 (Curse: the arena's tavern; the ruins' Red Plume, spirit, web funnel and suits of armor; the Cave's other random lines and SNEAK PAST); a refused step's square; the cell's save loads into the trial; Combat's 908 PIC NOT FOUND
+
+Lab `data/c226/` (`data/c225/cp226.py`). Made starts by `mkst.py <save dir> <new dir> <addr=value>...` (engine
+addresses, byte 1 + 2 x (a - 0x4900); README.txt in each): `sp/s`, `fn/s`, `rp2/s` (from `rq/s`), `cl/s` (from
+p105r1_cave_9_1). Each check's original side from a fresh load with the dice 11111111 (`ckorig.sh`), its work dir in
+brackets. Every save equal the original's byte for byte; frames equal but the mini-map, P78's SEARCH row and the
+pictures' animation phase.
+- **913 (Curse 4:35; none found)** [tav1]: ck26/startB, 736's route to the arena's tavern (14,6): MILK (MOO-JUICE),
+  WHO PAYS (End), tale 38; YES, ACCUSED v MONSTERS: MONSTERS (BANE IS MERCIFUL. THE ACCUSED ARE INNOCENT); HONEY MEAD,
+  tale 16, ACCUSED (THEY HAVE KILLED EACH OTHER); WINE, tale 10, PRISONERS v MONSTERS: MONSTERS, **CONGRATULATIONS, YOU
+  HAVE WON 1 PLATINUM**; GROG, NO: **DO YOU WANT TO STAY IN THE TAVERN? YES**; NOTHING, NO: DEADBEATS, back in 4.32 at
+  the sign. MATCH. (736 had GROG, RULES, ACCUSED lost, NOTHING, NO.)
+- **914 (Curse 6:64; none found)** [rp1]: `rq/s`, to 13,6: **A LONE RED PLUME** (event 5): WAIT, WAIT (HE MAKES A
+  GESTURE OF FRIENDSHIP), PARLAY: his tale, JOURNAL ENTRY 33, **DISAGREE: 'THEN I SHALL TRY MYSELF' ... DO YOU GO TO
+  INVESTIGATE? NO**; west and back (once only, [4AC2]). MATCH.
+- **915 (Curse 6:64; none found)** [rp2]: `rp2/s` ([4ABA] 129), the same to PARLAY, **REFUSE PAYMENT: FOLLOW ME. THANK
+  YOU FOR YOUR MAGNANAMOUS GESTURE**, the walk to 13,4, **BEWARE, A TRAP. THE RED PLUME SNARLS ... DO YOU CONTINUE?
+  NO**. MATCH. (With [4ABA] 128 AGREE goes on to the glowing spiders' fight.)
+- **916 (Curse 6:64; none found)** [sp1]: `sp/s` ([4ABA] 127), 5,3: the crushed thri-kreen, ENTER? YES: **THE SPIRIT
+  RAISES ITS ARMS. ROCKS AND TOMBSTONE WHIRL** (DAMAGE 192: 11 each, DURGIN saved), **IT FADES AWAY**, in at 4,2 W.
+  MATCH.
+- **917 (Curse 4:34; none found)** [cl1]: `cl/s` ([4A09] 66), SEARCH on, back and forth on 10,2-11,2 (75 turns): the
+  Cave's five other random lines, **CLASH OF WEAPONS, -- A.S.--, the rumble and SMALL ROCKS, the parchment (...IN THE
+  NORTHWEST...THE WAY OUT...), SEVERAL LARGE ANIMALS**. MATCH; ours' frame run timed out at frame 4 (scr.sh's 200 s),
+  so frames 1-6 again with `winl.sh` (520 s): equal but the mini-map and the SEARCH row.
+- **918 (Curse 4:34; none found)** [gs3]: `gs/s`, 895's keys, the beholder: **SNEAK PAST (IT WAS ACTUALLY A GAS
+  SPORE ... A SIGH OF RELIEF)**. MATCH.
+- **919 (Curse 6:64; none found)** [fn1]: `fn/s` ([4ACB] 1, [4AC3] 1: the webs' and the crushed thri-kreen's events
+  done), to 10,1: **YOU SEE A FUNNEL OF WEBS. 'THE SPIDERS WILL GUARD THEIR NEST FIERCELY.' DO YOU CONTINUE? NO** (back
+  to 9,1), and again. MATCH.
+- **The trial (Curse 4:35; game state and input; fixed; frames only, no check: the arena's fight follows)** [tri]:
+  check 902's original end save (the cell, 10,1 N) as slot G. The original's load goes **straight into the trial:
+  OYEZ, OYEZ ... HOW DO YOU PLEA? NOT GUILTY GUILTY**; ours showed the text under the walk menu (the load ended the
+  init but on the overland, main chat 191) and N went to the walking screen. Talonius' Curse GameLoop (read only)
+  calls the loaded init through wherever the save was made. **Fixed** (5e5f96ed, `save.load_init_waits`). After: NOT
+  GUILTY: SEND THEM TO THE ARENA, the walk in, the fanfare, **YOU ARE BEING ATTACKED BY GRYPHONS!**; GUILTY: YOUR FINE
+  IS 95 PERCENT OF YOUR MONEY AND 20 PERCENT OF ALL OTHER ITEMS, then **OGRES** (the fine's draws equal): texts and
+  monsters as the original's. Left (display; the Lead decides): the original draws all this over the load menu's
+  leftovers (no frame, the roster in the menu's layout, the clock among the menu's words; `tri/o0.png`-`o4.png`, a
+  second run `g1.png`, `g5.png`); ours draws the walking screen. The arena's fight (a party at 0-1 HP): to Combat.
+- **Combat 131's 908 (Curse 5:51; display and input; main path; fixed)**: the owl bear room's figure (B06B: head 49,
+  SPRITE_START 49, 2, 49, head 255, two ADVANCEs): the original's DisplayMonster reads the head cell at the ADVANCE
+  (255: a plain PIC) and Curse's LoadAnimation looks on the current disk only: PIC5 has no 49 (PIC4 has), so **PIC
+  NOT FOUND** in yellow, a key, nothing drawn. **Fixed** (5e5f96ed, `pic_own_disk`; the head at the ADVANCE for both
+  games: Pool v1.3's DisplayMonster reads it the same way). 908 on its own keys: all 3598 draws equal the original's
+  trace (`p908/trours.sh`, Combat's cmpnum.py against ob2131d); one difference left, NESSA's memorized spells (the
+  original one spell 47 fewer): to Combat, 908 stays held. A scan of every Curse PICTURE / figure with head 255 and its
+  set's PIC file (`p908`): no other case off the overland. The gate's 909 then showed ours pausing on an ADVANCE whose
+  figure was at distance 0 already (the first owl bear room's figure against a wall): the original's EclApproach
+  redraws only when the figure comes nearer, so at 0 it does nothing (head kept). **Fixed** (bc8069d2).
+- **921 (Curse 6:64; game state; main path; fixed)** [ar1]: `sp1/F` (916's end, [4ABA] 126), the two suits of armor
+  (3,1): YOUR KIND MAY NOT SEE THE QUEEN, GO UPSTAIRS: THE SUITS CROSS THEIR SPEARS, DO YOU CONTINUE? **NO** (the
+  script puts the party back on 3,2), a bump into the wall: the original runs nothing; ours ran 3,1's armor again (the
+  clock and the text differed). The original's walking loop redraws the view after every step attempt and the redraw
+  reads the square's byte where the party stands (Talonius' Curse and Pool v1.3 mapview.pas, read only). **Fixed**
+  (bc8069d2, `_event_after_refused_step`; both games). Then TAKE ARMOR: THE ARMOR CRUMBLES INTO RUSTY FLAKES ([4ABA]
+  124). MATCH; frames equal but the mini-map (the first original frame run's grabs were stale, a second run `ar1b`).
+
 ## Chat 225: checks 892-899, 901, 902 (Curse: the Shrine's altar door and sealed temple; the Cave's water, gas spore, elf's pouch and Olive's ending; the ruins' thri-kreen and the queen's court); Curse's SPELL, PICTURE 255, Blessed quarrels' plural and the square byte at a script's camp fixed
 
 Lab `data/c225/al1`, `ol1`, `cv1`, `gs1`, `gs2`, `ep1`, `bf1`, `ru1` (each mk.sh's work dir), made starts `gs/s`,
