@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 222: check 875 (Curse: Yulash, the way to Moander's pit); the party list's highlight during and after a script's hits fixed
+## Chat 222: checks 875-880 (Curse: Yulash's way to Moander's pit, barracks, looters; the Wizard's Tower's pool laboratory, scroll room and library, stairs); the party list's highlight during and after a script's hits fixed
 
 Lab `data/c222/ck261`, `hl/` (the highlight's tests). The coverage gaps (`pos/gaps220.txt`) list the map's raw info
 values; the event ON_GOTOs are **0-based** (value 0 the first target). Read that way **Hap (ECL5.49) has no gap**: its
@@ -187,6 +187,22 @@ encounter menu, 4A54's bits), 25 (the barracks), 29, 31 (sinkholes), 32-36 (weak
   DEMESNE. MATCH; frames equal but the mini-map. **The second look at the highlight:** the original keeps FAELAR (the
   last member hit) lit from the sinkhole through three more squares' scripts and moves (frames 2-12); ours before the
   fix lit DURGIN, the walking member, from frame 5 (`hl/875old`, old HEAD by `scrb.sh`).
+- **Check 876 (Curse 3:16; text; main path):** p101h3_barracks_rested (5,2 E), out to 6,2 and back: THIS IS THE
+  BARRACKS. THE ROOM IS ABOUT HALF FULL OF RESTING MEN. THEY POINT OUT A SPOT WHERE YOUR PARTY CAN REST. (25, ADEE;
+  4A03 = 1; no pause). MATCH.
+- **Check 877 (Curse 3:16; text; main path):** p101j_i_wands, 12,7, the locked door (PICK), 12,6: the looters (23, A992,
+  4A54 bit 64): THE PEOPLE ARE DRESSED IN RAGS. ADVANCE, A FILTHY GROUP ..., PARLAY NICE: THE LOOTERS TELL WHAT THEY
+  KNOW ... JOURNAL ENTRY 34 (4A45), THE LOOTERS ATTEMPT TO LEAVE. LET THEM GO (no theft). MATCH.
+- **Check 878 (Curse 5:51; game state; main path):** p97j2_j_owlbears_won, the stairs down at 14,1 (YES), the note NO,
+  level 2 to 14,11: YOU HAVE FOUND A MYSTICAL LABORATORY ... DO YOU GO FORWARD? YES, REACH INTO THE POOL? YES, TAKE IT?
+  YES (the egg, 4A65 = 1). MATCH.
+- **Check 879 (Curse 5:51; text; main path):** p97m2_l_wyverns_won (4,10 S), level 1: 3,6 the scroll room (20: THE
+  WALLS ARE COVERED WITH RACKS FOR SCROLL CASES ...), 7,6 the library (19: ... NONE RADIATE MAGIC.). MATCH.
+- **Check 880 (Curse 5:51; text; main path):** p97k2_k_l1 (0,12 W): the stairs up at 0,12 E (THE STAIRS LEAD UP HERE.
+  ... YES) to level 2's 9,12, then down at 9,12 W (YES) to 0,12; the spike trap already sprung in this save (4A04). MATCH.
+- **Left (no save beside it):** the bedroom (18, 10,10-10,11) lies behind event 14's squares (the second owl bear room,
+  a fight: a hand walk from p97j2 met it at 10,9); the spike trap's DAMAGE (9,12 down) likewise; Yulash's marauders
+  (13-16) are fights.
 - **Fixed (Curse, display; main path): the party list's highlight during and after a script's hits** (known-differences,
   chat 221's line; check 874's frames 10, 13-14 and 875's 5-12). Talonius' Curse (read only): EclInflictDamage pauses a
   full box before the hit and redraws the list (DisplayParty) after it; EclExit restores the walking member without a
