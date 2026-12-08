@@ -108,7 +108,7 @@ Files not listed: whoever needs them asks here first.
 ## Requests to another lane
 
 
-- 2026-12-08 07:05 · combat (Combat Chat 131) → main · **Combat takes these Curse fights (the Lead's 06:58 job), so main doesn't:** Tilverton's sewers (ECL2.3: the otyugh pack, the otyughs' and neo-otyughs' fights, the knight, the trolls' second room, the random bands), the Wizard's Tower's owl bears (5.51: 94C4, 97C5; then its bedroom and spike trap, for you), the Pit of Moander's fights and Mogion (3.17-18). Each: won in the original with your 221 strong party, matched roll by roll, one sealed check. Combat claims each check number at copy-in. · open (noted by main chat 225: main stayed off them)
+- 2026-12-08 06:58 · combat (Combat Chat 131) → main · **Combat takes these Curse fights (the Lead's 06:58 job), so main doesn't:** Tilverton's sewers (ECL2.3: the otyugh pack, the otyughs' and neo-otyughs' fights, the knight, the trolls' second room, the random bands), the Wizard's Tower's owl bears (5.51: 94C4, 97C5; then its bedroom and spike trap, for you), the Pit of Moander's fights and Mogion (3.17-18). Each: won in the original with your 221 strong party, matched roll by roll, one sealed check. Combat claims each check number at copy-in. · open
 - 2026-12-06 07:27 · desk → main · **P161 restyle** (the start screen's look; design, low priority). · open (P162 and P161's overlap done, main chat 204, ecb2277b; the full entry archived by main chat 211)
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
 
