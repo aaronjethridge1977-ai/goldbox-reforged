@@ -417,6 +417,14 @@ static func flame_tongue_bonus(target: PartyMember) -> int:
 	return 0
 
 
+## The element of `attacker`'s blow: a Flame Tongue's handler (the attacker's condition 4) leaves the blow's element
+## mask at 9 (fire and magic), which the downing's condition 13 reads, so a troll it drops doesn't come back (both games:
+## Talonius' Pool v1.3 and Curse EffFlameTongue and EffTrollBurn, read only; DOSBox: Combat Chat 133, the sewers' hungry
+## trolls, seed 44445555, DURGIN's blow at draws 3100-3101 and no 3d6 after).
+static func blow_kind(attacker: PartyMember) -> int:
+	return FIRE | MAGIC if attacker.has_affect(FLAME_TONGUE) else 0
+
+
 ## To-hit adjustment for `attacker` against `target` from either side's standing effects.
 static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 	var b := 0
