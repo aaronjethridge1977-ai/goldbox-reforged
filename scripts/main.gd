@@ -2227,6 +2227,13 @@ func load_original_save(letter: String) -> bool:
 				# 221, check 872: the Player's p96i1 kept GARRET's 9 from before the efreeti fight's coins; the
 				# original's load alone made it 6). Pool's load keeps the save's (main chat 164).
 				m.refresh_load_word()
+				# ... and then its class stats (RecalcClassStats: base THAC0, attacks, slots, saves, thief skills, the
+				# item mask), as the load's last step (Talonius' Curse saveload.pas, read only; the fight's start runs
+				# RecalcStats only, combatst.pas). DOSBox, Combat Chat 125 pat/: MATHEW (MU 10 under old fighter 9)
+				# saved with base THAC0 44 and 2 half-attacks fought with 48 and 3; ours parted at draw 382.
+				var lct := ClassTables.shared(_game_path)
+				if lct != null:
+					CurseTraining.recalc(m, lct, SpellTable.shared(_game_path), _game_path, _types)
 			loaded.append(m)
 	if loaded.is_empty():
 		return false
