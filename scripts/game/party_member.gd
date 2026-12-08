@@ -1469,7 +1469,14 @@ var npc := 0
 var script_team := 0
 
 
+## Thief skill k (0 climb ... 1 open locks ...). Curse (a game whose record differs from the engine's, RecordMap): the
+## record's own bytes (engine 0x77 + k, the game's 0xEA), which the original's PickLock and window reads use and which
+## RecalcThiefSkills fills with its item bonuses and the uninitialised extra (Talonius' Curse explore.pas PickLock,
+## classcal.pas, read only; ours keeps them as it does: training, READY, class change, the import). DOSBox, main chat
+## 224 (check 889, Yulash 1,11): DURGIN's record holds open locks 79, the tables 72; a d100 of 76 opened. Pool: the tables.
 func thief_skill(t: ClassTables, k: int) -> int:
+	if RecordMap.active() and raw.size() > 0x77 + k:
+		return raw[0x77 + k]
 	return t.thief_skill(k, level_in(6), race_id, stats[3])
 
 
