@@ -63,6 +63,7 @@
 	"no_blow_rounds": 15,
 	"add_replaces_timed": true,
 	"quick_bandage": true,
+	"share_spare_one": true,
 	"mirror_stands_up": true,
 	"cloud_clock_effect": 40,
 	"fire_shield_id": 85,

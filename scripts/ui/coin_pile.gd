@@ -51,10 +51,21 @@ static func pool(party: Array[PartyMember], pile: PackedInt32Array) -> PackedInt
 ##   goes stale after payments, 0x24CC3 raising it by every coin given) would pass his
 ##   ceiling (0x24CDD) takes the ceiling less his load instead, as a word: nothing at the ceiling, and from
 ##   an overloaded one the excess is taken away (his count wraps below 0); what he didn't take goes to the
-##   remainder. One whose part fit takes one more coin of the remainder if the whole remainder would fit.
+##   remainder. One whose part fit takes one more coin of the remainder if the whole remainder would fit (Curse:
+##   if one coin would; spare_test).
 ##   Then (0x25517) each kind's remainder goes, in party order and to anyone (NPCs too), as far as each
 ##   one's room (the ceiling less his load, a word: an overloaded one's room is huge) holds it; what is
 ##   left after everyone stays on the pile.
+## The weight a member whose part fit must have room for to take one more coin of the remainder: Pool's whole
+## remainder (Talonius' Pool v1.3 money.pas ShareMoney: CheckOverload(p, rem[i]), read only), Curse's one coin
+## (content/curse/game.json share_spare_one: Talonius' Curse money.pas ShareMoney, CheckOverload(p, 1), read only).
+## DOSBox, Combat Chat 128 (Dagger Falls' medusae, check 890): 300 of coin 3 among six, NESSA full at 25, then
+## FAELAR (load 2491 of 2500, 24 left over) took the 51st coin and ALWYN 23 in the second pass; ours gave FAELAR
+## none and ALWYN 24.
+static func spare_test(rest: int) -> int:
+	return 1 if GameData.game().get("share_spare_one", false) else rest
+
+
 static func share(party: Array[PartyMember], pile: PackedInt32Array) -> PackedInt32Array:
 	var n := 0
 	for m in party:
@@ -82,7 +93,7 @@ static func share(party: Array[PartyMember], pile: PackedInt32Array) -> PackedIn
 			else:
 				m.money[c] = (m.money[c] + int(each[c])) & 0xFFFF
 				m.raise_load(int(each[c]))
-				if rest[c] > 0 and ((m.load_word + int(rest[c])) & 0xFFFF) <= top:
+				if rest[c] > 0 and ((m.load_word + spare_test(int(rest[c]))) & 0xFFFF) <= top:
 					m.money[c] = (m.money[c] + 1) & 0xFFFF
 					m.raise_load(1)
 					rest[c] -= 1
@@ -119,7 +130,7 @@ static func _share_fixed(party: Array[PartyMember], pile: PackedInt32Array, n: i
 			var fit := mini(int(each[c]), maxi(m.max_load() - m.encumbrance(), 0))
 			m.money[c] += fit
 			rest[c] = int(rest[c]) + int(each[c]) - fit
-			if fit == int(each[c]) and rest[c] > 0 and m.encumbrance() + int(rest[c]) <= m.max_load():
+			if fit == int(each[c]) and rest[c] > 0 and m.encumbrance() + spare_test(int(rest[c])) <= m.max_load():
 				m.money[c] += 1
 				rest[c] -= 1
 		m.refresh_load_word()
