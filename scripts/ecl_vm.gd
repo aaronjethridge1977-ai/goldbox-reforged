@@ -217,6 +217,12 @@ var _blank_name := -1
 ## highlight (DOSBox: 3:0's farewell types with THRENDER GRONE lit while the script has SKULLCRUSHER picked).
 ## main.gd lights it during a typing wait and at the script's menus (chat 128); WHO, Home / End and the screens set it.
 var list_lit := -1
+## Curse (rule exit_keeps_list): the member the list still shows after EXIT put the walking member back without a
+## redraw (Talonius' Curse EclExit, read only; main chat 222, check 874, DOSBox: the tower's note leaves TOMAS, the
+## last hit, lit over the walking menu while ALWYN is the selection). -1: the list shows the selection. The walking
+## loop redraws the list only at Home / End and the other screens (explore.pas), so a move or a turn keeps it; any
+## other key clears it (main.gd), and the next script starts from it.
+var after_lit := -1
 
 ## Minutes the script moved the clock on (CLOCK); the game runs spell effects down by them.
 var minutes_passed := 0
@@ -287,6 +293,7 @@ func copy_from(src: EclVM) -> void:
 	place_back_at_rest = src.place_back_at_rest
 	sprite_hidden = src.sprite_hidden
 	list_lit = src.list_lit
+	after_lit = src.after_lit
 	_enc = src._enc.duplicate(true)
 	_enc_waited = src._enc_waited
 	print_chars = src.print_chars
@@ -395,6 +402,9 @@ func start(entry: int) -> State:
 	row24_left = WALK_MENU_LEFT if walk_menu_next else ""
 	walk_menu_next = false
 	list_lit = selected
+	if after_lit >= 0 and EclScript.rule("exit_keeps_list"):
+		list_lit = after_lit    # the list as the last script left it (main chat 222)
+	after_lit = -1
 	_runes_to_box = false
 	pc = entry_offset(entry)
 	stack.clear()
@@ -1136,7 +1146,7 @@ func _box_start() -> void:
 
 
 func _box_page(prompt: String) -> void:
-	_box_pages.append([_box_text(), prompt, _party_snap(), _box_white, _box_hits])
+	_box_pages.append([_box_text(), prompt, _party_snap(), _box_white, _box_hits] + _page_lit())
 	_box_rows = PackedStringArray([""])
 	_box_row = 0
 	_box_white = -1
@@ -1196,8 +1206,18 @@ func _party_snap() -> Array:
 	return s
 
 
+## Curse (damage_lights_current): a page keeps the member the list was lit on when it filled, so a full page waiting
+## for its key shows the list before the next hit's redraw (main chat 222, check 874's frame 10, DOSBox: the tower's
+## note, page one's FAELAR still lit while GARRET is loaded and waits to be hit; Talonius' Curse EclInflictDamage, read
+## only: the box's pause comes before the hit's DisplayParty). Page fields 5 ("killed" or "") and 6 (the lit member).
+func _page_lit() -> Array:
+	return ["", list_lit] if EclScript.rule("damage_lights_current") else []
+
+
 func _show_page(page: Array) -> void:
 	killed_page = page.size() > 5 and String(page[5]) == "killed"
+	if page.size() > 6:
+		list_lit = int(page[6])
 	text = page[0]
 	text_changed = true
 	white_from = int(page[3]) if page.size() > 3 else -1
@@ -1321,7 +1341,7 @@ func _damage(a: Array) -> void:
 		# fallen party's screen). Ours skipped both screens.
 		_damage_left = []
 		_press_queue = _box_pages
-		_press_queue.append([PARTY_KILLED, PRESS_TO_CONTINUE, _party_snap(), -1, 0, "killed"])
+		_press_queue.append([PARTY_KILLED, PRESS_TO_CONTINUE, _party_snap(), -1, 0, "killed"] + _page_lit().slice(1))
 		_box_pages = []
 		var first: Array = _press_queue.pop_front()
 		_show_page(first)
@@ -1333,7 +1353,7 @@ func _damage(a: Array) -> void:
 	# 0x709:0xBF5; chat 43, 5:3's boulders); full boxes before it wait the same way.
 	_damage_left = [text, _box_white]
 	_press_queue = _box_pages
-	_press_queue.append([text, PRESS_TO_CONTINUE, _party_snap(), _box_white, _box_hits])
+	_press_queue.append([text, PRESS_TO_CONTINUE, _party_snap(), _box_white, _box_hits] + _page_lit())
 	_box_pages = []
 	var page: Array = _press_queue.pop_front()
 	_show_page(page)
@@ -1511,7 +1531,10 @@ func _exec(ins: Dictionary) -> void:
 			# under the walking menu, so this wait is a menu's (P120 B: the game speed).
 			if _wait_typing(true):
 				return
+			var shown := list_lit
 			_restore_pick()
+			if EclScript.rule("exit_keeps_list") and shown >= 0 and shown < party.size() and shown != selected:
+				after_lit = shown    # EXIT puts the walking member back without redrawing the list (main chat 222)
 			state = State.DONE
 		"GOTO":
 			_jump(a[0])

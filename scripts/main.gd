@@ -1457,6 +1457,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		# A key on the walking menu: the member selected now is the player's own (GAME.OVR 0x40E3 keeps it
 		# in 0x4436; a script's LOAD_CHAR is undone from it at EXIT or PROGRAM: ecl_vm.gd, Combat Chat 18).
 		_vm.walk_selected = _vm.selected
+		if not (key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD] or event.is_action("ui_up") \
+				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")):
+			# Main chat 222 (Talonius' Curse explore.pas, read only): the walking loop redraws the party list for Home /
+			# End, the other screens and the first-member keys, not for a move or a turn (rule exit_keeps_list).
+			_vm.after_lit = -1
 		var walk_words := _walk_words()
 		if key in [KEY_COMMA, KEY_PERIOD] and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 			# Chat 122 (DOSBox, 5:3: ',' and '.' move the walking menu's lit word, wrapping; Enter and Space do nothing).
@@ -5260,6 +5265,8 @@ func _draw_screen() -> void:
 		# original keeps THRENDER GRONE lit while the script has PHINEAS picked (End there lights THRENDER GRONE: the
 		# pick wrapped round); ours lit PHINEAS.
 		lit = clampi(_vm.list_lit, 0, maxi(_party.size() - 1, 0))
+	elif _vm.after_lit >= 0 and _vm.after_lit < _party.size() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+		lit = _vm.after_lit    # Curse: the list as the script left it, until a redraw (rule exit_keeps_list, main chat 222)
 	if who_label != "":
 		lit = -1 if _list_sel < 0 else clampi(_list_sel, 0, maxi(_party.size() - 1, 0))   # -1: Escape un-lit him (chat 163)
 	# Main chat 197 (DOSBox, the Pit's ALIAS, check 725): PARLAY's menu follows a one-space prompt (Talonius' Curse eclvm.pas

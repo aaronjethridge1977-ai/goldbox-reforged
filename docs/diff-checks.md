@@ -172,6 +172,32 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 222: check 875 (Curse: Yulash, the way to Moander's pit); the party list's highlight during and after a script's hits fixed
+
+Lab `data/c222/ck261`, `hl/` (the highlight's tests). The coverage gaps (`pos/gaps220.txt`) list the map's raw info
+values; the event ON_GOTOs are **0-based** (value 0 the first target). Read that way **Hap (ECL5.49) has no gap**: its
+events are 4 the peasants, 6 the store, 8 the barn, 10 Akabar, 11 the temple of Sune, all covered by checks 761-772
+(chat 203); its unreached values (2 the exit, 3, 5, 7, 9) go to the do-nothing tail A7B6. Yulash's (ECL3.16, ON_GOTO at
+9AF7, 40 targets) real gaps: 9 and 10 (the checkpoint at 11,1-11,2), 13-16 (marauders: fights), 17-23 (the looters'
+encounter menu, 4A54's bits), 25 (the barracks), 29, 31 (sinkholes), 32-36 (weak walls), 38 (Moander's pit).
+- **Check 875 (Curse 3:16; display; main path):** p101j_i_wands (11,7 E), dice 11111111, north up column 11: at 11,3 the
+  sinkhole (31, 4A4E; B4D3 walks LOAD_CHAR over the party for the notice: nobody) THE GROUND SUDDENLY COLLAPSES ...
+  DAMAGE 2d6 on all six (8 each, two pages); 11,2 YOU SEE A CHECKPOINT MANNED BY RED PLUME GUARDS TO THE NORTH; 11,1
+  THE GUARDS WAVE YOU THROUGH.; 11,0 YOU SEE BEFORE THE PIT CREATED BY MOANDER ... STEP FORWARD TO ENTER THE DARK
+  DEMESNE. MATCH; frames equal but the mini-map. **The second look at the highlight:** the original keeps FAELAR (the
+  last member hit) lit from the sinkhole through three more squares' scripts and moves (frames 2-12); ours before the
+  fix lit DURGIN, the walking member, from frame 5 (`hl/875old`, old HEAD by `scrb.sh`).
+- **Fixed (Curse, display; main path): the party list's highlight during and after a script's hits** (known-differences,
+  chat 221's line; check 874's frames 10, 13-14 and 875's 5-12). Talonius' Curse (read only): EclInflictDamage pauses a
+  full box before the hit and redraws the list (DisplayParty) after it; EclExit restores the walking member without a
+  redraw; the walking loop (explore.pas) redraws the list only at Home / End, the other screens and the member keys, not
+  at a move or a turn. Ours: a DAMAGE page keeps the lit member as it stood when the page filled (`_page_lit`, under
+  `damage_lights_current`), and rule `exit_keeps_list` (content/curse/ecl.json) keeps the script's lit member after EXIT
+  (`EclVM.after_lit`) until a walking key other than a move, a turn, ',' or '.', and starts the next script's list from it.
+  **Reach:** an instrumented copy (a print at each of the three changed points) over the whole Curse list (172) and 875:
+  only 874 and 875 reach them, so no other Curse check's screens change; Curse 172/172 on it. Pool: off (its rebuild's
+  EclExit reads the same; not seen: board).
+
 ## Chat 221: checks 871-874 (Curse: the Cave of the Dracolich's clerics, mages and tunnel; Dracandros' tower's note); Curse's load recompute and the damage page's indent
 
 Starts from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab
