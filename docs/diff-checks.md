@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 227: checks 925-929, 931-936, 938-946 and frames-only 9058 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits. Curse 6:66: Tirsheya, the dying man, the sewer grate, the plaza, the margoyles, the opulent room, the graveyard and the temple's prompts; the temple's entrance scene); the trial's screen listed as the original's bug C16
+## Chat 227: checks 925-929, 931-936, 938-948 and frames-only 9058 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits. Curse 6:66: Tirsheya, the dying man, the sewer grate, the plaza, the margoyles, the opulent room, the graveyard and the temple's prompts; the temple's entrance scene); the trial's screen listed as the original's bug C16
 
 Lab `data/c227/` (`data/c226/cp227.py`). Made starts by `mkst.py` (README.txt in each): `qn/s` (sp1/F, 916's end,
 with [4ABA] 130), `dp/s` (ar1/F, 921's end, with [4AC5] 1: the stairs' DESPOILERS fight done), `kn/s` (rq/s with
@@ -236,6 +236,13 @@ number after the original's run).
   a step too few, so Y and N fell on the walking menu: **ours' N there is a lab key** (day / night, `LAB_KEYS`:
   debug builds and lab runs only) and set the clock to 08:00; the original ignores N. Not a game difference; a check
   whose keys press N at the walking menu would show it.
+- **947, 948 (Curse 6:66)** [pt1, pt2]: `pt/s` (t0 with [4AD0] 1; the patrols on), the plaza (RESCUE? NO), back and
+  forth on 8,10-9,10, SEARCH on: **A PATROL CONFRONTS YOU** (8,10; a rakshasa with it), ADVANCE twice, PARLAY: **NICE:
+  'YOU ARE IN MY DOMAIN. PAY ME A TITHE ...' YES** (ROB 1, 10): **'DO NOT LET US FIND YOU AGAIN.' THEY LEAVE**;
+  **HAUGHTY: 'AT LEAST YOU STAND UP FOR YOURSELVES. YOU ARE FREE TO GO FOR NOW.'** MATCH; frames: P78's SEARCH row.
+- **Left in 6.66:** fights: the margoyles and hell hounds at 3,14 (event 2) and the storehouse behind them, Tirsheya's
+  guards and Beyrha, the rescues (the dying man's cache after it, the plaza's rakshasa), the gamblers, PLAY DEAD YES,
+  the tithe's NO and ABUSIVE; a patrol without a rakshasa (TYPE A SINGLE WORD: TYRANTHRAXUS) not met under these dice.
 - **The trial's screen (Curse 4:35):** the Lead's (b) (board 11:06): the original's bug C16 in
   docs/original-bugs.md; its leftover look with ORIGINAL'S BUGS on is not built (one save meets it).
 - **Left in 6.64:** fights only: the stairs' DESPOILERS (1,2 with [4ABA] under 128), the grave's thri-kreen (event
