@@ -172,6 +172,49 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 230: checks 973, 975-977, 979, 980, 982-992 (Curse: the coverage sweep's gaps, the Pit's cache, Silk's pay, the overland's JOURNEY ON lists); Curse's walking Enter (fixed)
+
+Lab `data/c230/` (`data/c229/cp230.py`). **The coverage sweep (the Lead's (a)):** every Curse check (curse_list41, 267) played
+through ours twice: with the square log (`pos/run230.sh`, `pos/gaps230b.py`: chat 223's ON_GOTO reading plus each check's
+start square, SAVGAM 0x3201) and with ours' own script coverage (`--coverage=`, `pos/runcov230.sh`, one file per check;
+`pos/covrep230.py [block...]`: per block the PRINT / MENU lines no check ran, in runs; offsets + 0x9900). `classify230.py`
+follows each square gap's target and marks a reachable COMBAT. **Read:** every ON_GOTO gap was a fight (Yulash's
+marauders and looters, the Pit's bands and Mogion, 4.33's priests, 4.34's placed fights, 5.50's drow, 6.64's thri-kreen
+and spiders, 6.67's minions), a script move covered before (Silk's 15,8, the hooded woman's YES, the sinkholes 30 and 31),
+or one of the six taken below. 4.34's placed fights (events 1-14) set a [4A05] bit and fight; a second visit does
+nothing. **ECL1.82 is the title's attract demo** (the bonds' story, a demo fight, PROGRAM 3): no check, not the game's path.
+- **A difference (input; Curse main path), fixed: Curse's walking menu takes Enter as its lit word** (DOSBox twice, from
+  the Player's p103d4_ready): after a load AREA is lit (Enter opens the area map, Enter again closes it); after S the lit
+  word is SEARCH and each Enter toggles it (S Enter S ends with SEARCH on; the step then costs 10 minutes, not 1). Space
+  does nothing. Ours took Pool's rule (chat 122: Enter does nothing there). main.gd, game.json
+  `menus.walk_enter_takes_lit` (Curse); a16e846c. Curse list 269/269, fast 67/67.
+- **973 (Curse 3:18; game state; main path)** [cache]: p103d4_ready (the altar, 12,3 N), SEARCH on, 12,2-12,0: **YOU HAVE
+  FOUND A CACHE OF JEWELS AND GEMS!** (event 16, [6DCA] 1), the treasure (2475 experience each), EXIT, NO; **YOU HAVE ALSO
+  FOUND A MAP OF THE TEMPLE ... JOURNAL ENTRY 20**; away and back: nothing. MATCH after the fix (before it ours' S Enter S
+  ended with SEARCH off and no cache).
+- **975, 976 (Curse 5:50; game state; main path)** [silky, silkn]: made start `silk/s` (p96k1_k_lair_door, 7,11 W, with
+  [4A59], [4A60], [4A65] 1: Dracandros beaten, the egg taken, as the Player's p100t4h): 7,12 (Crimdrac's lair does nothing
+  once [4A60] is set), 6,15: **SILK STEPS OUT ... I WILL PAY YOU WELL FOR THE BLACK EGGS ... ARE YOU?** YES: the
+  treasure, EXIT, NO, then THEN TAKE CARE, ALWYN ...; NO: the farewell only. Both clear [4A64] and [4A65]; back on 6,15:
+  nothing. MATCH.
+- **977 (Curse 6:64)** [e664]: 915's end (13,5 S): over 13,4 (event 6: the box cleared, the view again) to 13,2 and back.
+  MATCH.
+- **979 (Curse 4:34)** [melee]: made start `melee/s` (ep/s with [4A08] 7): the door at 9,7 PICKed, the melee room (17, 18):
+  8,7 rolls nothing (35% a fight while [4A08] is under 8), then 7,7-5,7: nothing (the counter at 8). MATCH. (With
+  [4A08] 4, four rolls: dice 11111111-88888888 all met a fight.)
+- **980 (Curse 3:16)** [sink29]: p101j_i_wands (11,7 E), by column 10 to 8,2: **DURGIN NOTICES A POSSIBLE SINKHOLE ...**
+  (29, [4A37]); then Enter twice at the walking menu: the area map opens and closes. MATCH.
+- **982-992 (Curse 1:80 / 1:81; the overland; the Lead's (b))** [jasha, jdf, jess, jhap, jyul, jzk, jmd, jsd, jtw, jph,
+  jtil]: from each city's edge ([4A9B]: 0 Tilverton, 1 Shadowdale, 2 Ashabenford, 3 Dagger Falls, 6 Phlan, 7 Teshwave,
+  8 Essembra, 9 Hap, 10 Yulash, 12 Zhentil Keep, 13 Myth Drannor; `stj.sh`), JOURNEY ON's list (FROM HERE YOU MAY
+  JOURNEY TO), each destination's HOW WILL YOU GET TO ...? (TRAIL / WILDERNESS / BY BOAT, EXIT), back to the edge; camp
+  save on the map. The list opens on its first line each time. All MATCH; frames differ only in the marker's blink.
+- **Left (overland):** the Standing Stone's list with Myth Drannor (1.80 A6DD), BY BOAT / EXIT (A819) and 1.81's
+  WILDERNESS / EXIT (A4BF); the smaller towns' INN STORE BAR LEAVE (1.80 9F19, 1.81 9CD3) and 1.80's tavern (A486,
+  A4F0); 1.81's three-word edge menu (9AE2); the journeys' own events (1.80: Shadow Gap's inn, the Voonlar stragglers,
+  the Fire Knives, the centaurs, the note pinned to a chest, the bridge's old man; 1.81: the Voonlar army, the robes,
+  the slash near Yulash; the grey-robed man's last meetings). `pos/covrep230.py 1.80 1.81` lists them.
+
 ## Chat 229: checks 961-971 (Curse 6:69, the wilderness' ruins: the false doors, the conditional pairs both ways in cities 7 and 11, SEARCH's PATH OUT NO and YES, the note, the priest's LEAVE, the marked stone's treasure, the pinnace; Curse 6:67's step lines: the helm, the bonds, the confused band)
 
 Lab `data/c229/` (`data/c228/cp229.py`). **No difference found** (no code change): every save equal the original's
