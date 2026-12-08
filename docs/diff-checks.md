@@ -172,6 +172,44 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 227: checks 925-929, 931-936, 938 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits); the trial's screen listed as the original's bug C16
+
+Lab `data/c227/` (`data/c226/cp227.py`). Made starts by `mkst.py` (README.txt in each): `qn/s` (sp1/F, 916's end,
+with [4ABA] 130), `dp/s` (ar1/F, 921's end, with [4AC5] 1: the stairs' DESPOILERS fight done), `kn/s` (rq/s with
+[4AB8] 2: the next random band is the knights), `kn2/s` (kn/s with [4A28] 0), `in/s` (rq/s with [4AB8] 3). Each
+check's original side from a fresh load with the dice 11111111 (`ckorig.sh`), its work dir in brackets. **No
+difference found:** every save equal the original's byte for byte; every frame equal but the mini-map. Check 930 is
+Combat Chat 132's (taken while main's first knights run was in DOSBox: **`mk.sh auto`** now takes the next free
+number after the original's run).
+- **925 (Curse 6:64)** [qn1]: `qn/s`, 3,1: **THE QUEEN WILL SEE YOU, GO UPSTAIRS: THE ARMOR SEEMS TO BOW** (to 2,1 W);
+  1,2 **THE COURT GIVES GREETINGS**; 1,3 **MY HEART REJOICES**, the treasure (4700 XP), four items taken (the staff
+  sling left), **THERE IS STILL TREASURE LEFT? NO, ALAS, MY TIME IS SHORT**; back over 1,2 and 1,1 (once only). MATCH.
+  (Overlaps 901, which came in by the crushed thri-kreen's good branch and took one ring.)
+- **926 (Curse 6:64)** [dp1]: `dp/s` ([4ABA] 124), past the crumbled suits to 1,3: **THIS GLEN HAS BEEN CRUSHED BY
+  YOUR KIND ... WILL YOU? YES**: the treasure (1300 XP; PLATE MAIL, BRACERS taken), out to 5,2 W ([4ADB] 1);
+  **RUBBLE HAS BLOCKED THE ENTRANCE** on each turn at 5,2 (the on-move check, square byte 8), east. MATCH.
+- **927 (Curse 6:64)** [dp2]: the same to 1,3, **NO: 'THEN LIE WITH US!' THE TOWER BEGINS TO COLLAPSE** (DAMAGE 192,
+  8d8: 28 to four, FAELAR to 0; GARRET and TOMAS untouched), out to 5,2 W, RUBBLE. MATCH.
+- **928, 929 (Curse 6:64)** [fg1, fg2]: `rq/s` to 4,8: **A FIGURE APPEARS FROM THE SHADOWS. 'HAIL BONDED ONES!'**
+  WAIT: the rapid speech, JOURNAL ENTRY 56 (as 901's PARLAY); FLEE: straight back to the walk; back over 4,8 (once
+  only). MATCH.
+- **931-933 (Curse 6:64)** [kn1, kn2, kn3]: the third random band, **YOU SEE A GROUP OF KNIGHTS**: ADVANCE x3 (none
+  at distance 0), PARLAY: with [4A28] 1 the TILVERTON line is cleared at once by **'YOUR CAUSE IS JUST ... GOOD
+  LUCK!'** ([4ABC] 1); with [4A28] 0 the attitudes: **NICE** the same, **HAUGHTY 'YOU ARE OFFENSIVE. WE LEAVE YOU TO
+  YOUR FATE.'** MATCH.
+- **934 (Curse 6:64)** [in1]: the fourth band, **INSECTS APPEAR**, ADVANCE twice (INSECTS PREPARE, INSECTS WATCH
+  YOU), PARLAY, **WHO IS YOUR MASTER? TYRANTHRAXUS** typed. MATCH. (899 the same by WAIT.)
+- **935, 936 (Curse 6:64)** [ex1, ex2]: south off the map **HEADING TOWARD THE WILDERNESS. DO YOU CONTINUE? NO**;
+  to 15,12, east off the map **HEADING TOWARD MORE RUINS: PATH, WOODS, TURN BACK**: TURN BACK, then PATH (6.66 at
+  0,12 E, THE HELM OF DRAGONS REPORTS TYRANTHRAXUS TO THE NORTH); WOODS (6.66 at 0,6). MATCH.
+- **938 (Curse 6:64)** [ex3]: south, **YES**: ECL 80, **YOU ARE AT THE EDGE OF MYTH DRANNOR: ENTER CITY**: back at
+  2,15 E. MATCH. (937 is Combat Chat 132's.)
+- **The trial's screen (Curse 4:35):** the Lead's (b) (board 11:06): the original's bug C16 in
+  docs/original-bugs.md; its leftover look with ORIGINAL'S BUGS on is not built (one save meets it).
+- **Left in 6.64:** fights only: the stairs' DESPOILERS (1,2 with [4ABA] under 128), the grave's thri-kreen (event
+  4, a third of the steps; the skeleton's LOOT / REBURY after it), the spiders (7, 17-21; the bones' LOOT after 21),
+  the thri-kreen bands (14-16), the insects' wrong answer. The wilderness' JOURNEY ON list (ECL 80) not taken.
+
 ## Chat 226: checks 913-919, 921 (Curse: the arena's tavern; the ruins' Red Plume, spirit, web funnel and suits of armor; the Cave's other random lines and SNEAK PAST); a refused step's square; the cell's save loads into the trial; Combat's 908 PIC NOT FOUND
 
 Lab `data/c226/` (`data/c225/cp226.py`). Made starts by `mkst.py <save dir> <new dir> <addr=value>...` (engine
