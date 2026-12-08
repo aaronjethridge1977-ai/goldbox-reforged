@@ -1323,6 +1323,11 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Fireball aimed at an ettin whose burst caught two necromancers with none of ours inside; the hasted fighters reached
   the casters in round 2. Tries 1-4: 4 dead (round-1 Ice Storms and Lightning Bolts), two wipes and one win with two
   dead, **three of them partly our own Fireball** (below). Saves `p2start/p142b_d1_doorwon`, `p142c_d1_rested` (rested).
+- **Level 1's guards at (1,10) (6 fire giants, 3 BC wizards: the BC WIZARD is monster 66) won on try 5** (+19,832 XP
+  each; DURGIN and NESSA down, none dead): **the giants held first** (`HOLDBRUTES=1`: NESSA's three Hold Monsters on
+  them, then Ice Storm, `AREA="ICE STORM"`: fire giants shrug off Fireball), the clerics' Hold Person on the wizards.
+  Tries 1-4: three wipes and a win with KELVAN dead (reloaded: Raise Dead costs CON). Three Bracers (+6, 18,000) left
+  on the floor (every pack full). Saves `p2start/p142d_d1_guards`, `p142e_d1_rested2` (1,10, rested).
 - **Silver (seen):** **a camp Haste hastes the whole party** (effect 39 on all seven from one cast; `fx.py` lists a
   member's effects); fighters and clerics **can't READY a Wand of Paralyzation** (GARRET with a free hand, TOMAS: "NO"),
   NESSA can with her darts unreadied. **Unidentified items are named by their name bytes** (record bytes 47-49, the
