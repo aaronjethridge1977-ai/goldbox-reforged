@@ -337,7 +337,7 @@ func tick() -> void:
 			# 137's end (EffConfusedBerserk, removed): the side back from its power; a 0xB3 control byte back to 0.
 			f.team = int(f.berserk_team)
 			f.erase("berserk_team")
-			if fm.npc == 0xB3:
+			if fm.morale == 0xB3:
 				SpellCaster.set_control(fm, 0)
 	_cloud_time()
 	_killcloud_time()
@@ -369,7 +369,7 @@ func confusion_turn(i: int) -> bool:
 		_drop_affect(tm, SpecialAffects.CURSE_CONFUSED)
 		f.turned_undead = true
 		f.quick = true
-		if tm.npc <= 0x7F:
+		if tm.morale <= 0x7F:
 			SpellCaster.set_control(tm, 0xB3)
 		f.target = -1
 		if resists(tm, 142):
@@ -392,7 +392,11 @@ func confusion_turn(i: int) -> bool:
 			f["berserk_team"] = int(f.team)
 			_own_line(i, "%s GOES BERSERK" % tm.name)
 		f.quick = true
-		SpellCaster.set_control(tm, 0xB3 if tm.npc <= 0x7F or tm.npc == 0xB3 else 0xB2)
+		# The control byte is the record's +0x84: ours' morale holds it for a monster too (its npc stays 0), so a
+		# monster's 0xFF becomes 0xB2 and keeps its step roll after the berserk ends (Combat Chat 131: DOSBox, the Pit's
+		# giant slugs, seed 11111111, draw 691: the slug NESSA's Confusion had sent berserk rolled at OVR:0c4ba; ours,
+		# reading npc, left it 0 and stepped without the roll).
+		SpellCaster.set_control(tm, 0xB3 if tm.morale <= 0x7F or tm.morale == 0xB3 else 0xB2)
 		var others: Array[int] = []
 		for k in c.combatants.size():
 			if k != i and not c.combatants[k].down:

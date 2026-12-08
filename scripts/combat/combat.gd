@@ -1477,7 +1477,7 @@ func _after_fight_removals() -> void:
 				if int(a.effect) == id:
 					pm.affects.erase(a)
 					SpellCaster.ended(pm, a, PackedStringArray())
-					if (id == SpecialAffects.CURSE_BERSERK or id == 142) and pm.npc == 0xB3:
+					if (id == SpecialAffects.CURSE_BERSERK or id == 142) and pm.morale == 0xB3:
 						SpellCaster.set_control(pm, 0)
 					break
 
@@ -4083,6 +4083,32 @@ func _act_powers(i: int) -> void:
 			return
 		j = c.target
 		t = combatants[j]
+	if m.has_affect(0x100 + 86):
+		# Curse's acid spit (effect 86, a giant slug's; Combat Chat 131: Talonius' Curse magic.pas EffSpitAcidBreath,
+		# read only): a target pick as for spell 65, then d100; within 6 squares of the pick, 30 or under "SPITS ACID"
+		# for the spitter's max HP, half on a save vs breath, else "SPITS ACID AND MISSES"; the turn goes on at the
+		# pick. DOSBox (check 912's fight, seed 11111111, draws 70-75): a slug's second d8 pick, d100 21, the save's
+		# d20, then its d3 and blow; ours read 86 as Pool's level drain and drained three members.
+		c.target = -1
+		var reach86 := magic.spell_range(i, 65) if magic != null else -1
+		var found86 := find_target(i, false, reach86)
+		var r86 := roll(1, 100, "%s spits?" % m.name)
+		if not found86 or range_of(c, combatants[c.target]) >= 7:
+			return
+		j = c.target
+		t = combatants[j]
+		if r86 <= 30:
+			message.emit("%s SPITS ACID" % m.name)
+			var acid := m.hp_max
+			if _save(t.who, 3, 0):
+				acid /= 2
+			if acid > 0:
+				_routine_line(j, SpecialAffects.damage_words(t.who.name, acid, SpecialAffects.ACID))
+				hurt(j, acid, SpecialAffects.ACID)
+		else:
+			message.emit("%s SPITS ACID AND MISSES" % m.name)
+		if c.down or t.down:
+			return
 	if m.has_affect(SpecialAffects.CURSE_LIGHTNING) and round_no <= 4:
 		_throw_lightning(i)
 		return
