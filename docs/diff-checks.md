@@ -172,6 +172,52 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 229: checks 961-971 (Curse 6:69, the wilderness' ruins: the false doors, the conditional pairs both ways in cities 7 and 11, SEARCH's PATH OUT NO and YES, the note, the priest's LEAVE, the marked stone's treasure, the pinnace; Curse 6:67's step lines: the helm, the bonds, the confused band)
+
+Lab `data/c229/` (`data/c228/cp229.py`). **No difference found** (no code change): every save equal the original's
+byte for byte; every frame equal but the mini-map, the overland marker's blink (965) and, with SEARCH on, the place
+line's SEARCH one row up (Jeremy's P78 with the mini-map up: QoL, not a difference). **6.69's rule, from DOSBox:** a
+step from an event square at a wall of type 1, 3, 10, 13 or 15 (the wall ahead, `cgeo.sh walls`/`wallsall`, not
+mapdump's letters) runs the square's table (city 7: 0xA2A3 / 0xA2E3 / 0xA323; city 11: 0xA363 / 0xA3A3 / 0xA3E3):
+a value under 64 moves the party there (0xA223 / 0xA263), counted as a step by facing; 100 asks ABOUT TO LEAVE; 128
+and up is a FALSE DOOR (the party stays). [4A03] / [4A04] (the walk's counter) move with every step: north -1 / south
++1 on [4A03], east +1 / west -1 on [4A04]; a conditional pair takes its first square only when [4A03] equals the third
+table's value. `bfs69.py` (`bfs69c.py` with CITY=11) models it; it matched every walk. The deep pairs ([4A07], 0xA471)
+are in no table of either city: dead code. The step's roll: 10% (5% on squares of 64 and up), three times that with
+SEARCH on; half of the rolls are the search events while [4A06] is 8 or less (every save here: 8; after one band
+nothing more rolls), the other half a band; with SEARCH on and no roll, half the steps find PATH OUT. **Other dice**
+(`DICE=` in mk.sh: both sides) brought the random lines chat 228 couldn't meet under 11111111.
+- **961 (Curse 6:69)** [f1]: `city7`: 9,6 north -> 2,13; 2,11 north -> 5,10; 5,7 east -> 6,14; 8,14 south with
+  [4A03] 3 -> 3,4; 2,4 west: **YOU HAVE FOUND A FALSE DOOR**; 3,4 north with [4A03] 4 -> 8,14; back south. MATCH.
+- **962 (Curse 6:69)** [f2]: `city7`: to 5,5; 5,5 east with [4A03] 5 -> 8,5 (its other way, the false door, needs
+  [4A03] not 5 at 5,5: no walk gives it, the counter follows the rows there); 12,5 north -> 8,14; **8,14 south with
+  [4A03] 4 -> 12,5** (the pair's other way); 12,9 south -> 12,2; 9,2 south: **FALSE DOOR**; at 12,2 the step's roll:
+  **YOU FIND A NOTE ... RIVER PIRATES' TREASURE** ([4A24] 1); 14,2 north: **FALSE DOOR**. MATCH. (The FALSE DOOR line
+  shows later than the grab after the key in both games: 961's and 962's frames hold the walking screen there.)
+- **963 (Curse 6:69)** [pr1]: `city7p` ([4A24] 1), dice 22222222, SEARCH on: **YOU SPOT A PRIEST ARGUING WITH SOME
+  PIRATES ... ATTACK / LEAVE: LEAVE** ([4A24] back to 1); 6,8: **YOU LOCATE A PATH OUT ... NO**. MATCH.
+- **964 (Curse 6:69)** [tr69]: `city7t` ([4A24] 2), dice 22222222, SEARCH on: **YOU FIND THE AREA MARKED ON THE MAP
+  ...** ([4A24] 3), the treasure (3418 experience each; two MU scrolls), EXIT, THERE IS STILL TREASURE LEFT: NO; PATH
+  OUT: NO. MATCH.
+- **965 (Curse 6:69)** [po1]: `city7`, SEARCH on: PATH OUT at 6,8: **YES**: the overland map (YOU ARE AT THE EDGE OF
+  TESHWAVE). MATCH; frames 4, 5: the marker's blink.
+- **966 (Curse 6:69)** [pn1]: `city11`, dice 22222222, SEARCH on: **YOU FIND A SMALL PINNACE HIDDEN HERE ...**
+  ([4A25] 1). MATCH.
+- **967, 968 (Curse 6:69)** [c11a, c11b]: `city11`: city 11's conditional pair (6,5 west): with [4A03] 2 -> 15,8 (by
+  14,13 -> 2,13, 2,11 -> 15,10, 15,8 -> 6,5); with [4A03] 18 -> 5,5 (by 13,15 -> 0,0, 1,2 -> 12,2, 12,4 -> 3,4). MATCH.
+- **969 (Curse 6:67)** [bw1]: `ps/s`, dice 22222222: at 14,14 **THE BONDS ARE WIGGLING BENEATH THE SKIN ...** MATCH.
+- **970 (Curse 6:67)** [cf1]: `ps2/s` ([4ABD] 1), dice 33333333: at 15,14 a band: **THE MONSTERS LOOK CONFUSED AND
+  WANDER AWAY**. MATCH.
+- **971 (Curse 6:67)** [hm1]: `ps/s`, dice 77777777: at 14,14 **THE HELM OF DRAGONS SHOWS TYRANTHRAXUS ON THE SECOND
+  FLOOR, NORTHEAST CORNER**. MATCH.
+- **6.66's TYPE A SINGLE WORD is dead code:** both ways into the patrol (0x9AEE, 0x9B66) pass 0x9BC4, which writes 2
+  to [4A02] (the rakshasas) before 0x9C30 and 0x9CB5 test it for 0, so a patrol always has its rakshasa and PARLAY;
+  chat 227's "not met under these dice" can't be met. No check.
+- **Left in 6.69:** fights only: the bands (YOU SPOT MONSTERS), the priest's ATTACK and the map after it, the pirates
+  (PIRATES LEAP UPON YOU, the diggers and their treasure). **Left in 6.67:** event 20 (8,0) and the fights.
+  **All of Curse's ECL blocks (ECL1-6: 80-82, 1-4, 16-18, 21, 32-35, 37, 48-51, 53, 64, 66, 67, 69) are in
+  curse_all_ecl.txt; 6.69 was its last**: what main covers next is on the board (Requests, to Lead).
+
 ## Chat 228: checks 949-951, 954-957, 959, 960 (Curse 6:67, the temple, non-fight: the stairs, the rest, the storeroom, the doors that resist, the bedroom's NO, the kitchen; Curse 6:69, the wilderness' ruins: ABOUT TO LEAVE, the paired doors); the lab keys off under the editor
 
 Lab `data/c228/` (`data/c227/cp228.py`). **The lab keys (the Lead, 13:09):** ours' walking-screen test keys (N the
