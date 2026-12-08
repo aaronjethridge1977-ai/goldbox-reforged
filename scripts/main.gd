@@ -2216,6 +2216,12 @@ func load_original_save(letter: String) -> bool:
 		var m := PartyMember.load_files(saves.path_join(stem + ".SAV"), saves.path_join(stem + ".ITM"))
 		if m != null:
 			m.recalculate(_types)
+			if bool(GameData.game().get("load_recalcs_record", false)):
+				# Curse works each record out again as the game loads (saveload: RecalcStats; Talonius' Curse, read
+				# only): the load and movement (+0x1A5), THAC0, AC. An honest save can hold a stale movement (main chat
+				# 221, check 872: the Player's p96i1 kept GARRET's 9 from before the efreeti fight's coins; the
+				# original's load alone made it 6). Pool's load keeps the save's (main chat 164).
+				m.refresh_load_word()
 			loaded.append(m)
 	if loaded.is_empty():
 		return false

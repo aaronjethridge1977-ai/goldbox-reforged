@@ -1161,6 +1161,12 @@ func _box_line(line: String) -> void:
 	if _box_row > 5:
 		_box_page(PRESS_TO_CONTINUE)
 		fresh = true      # the box starts clear at its top row
+		if EclScript.rule("damage_page_indent"):
+			# Curse (EclInflictDamage, Talonius' Curse, read only; main chat 221, check 874, DOSBox: the tower's note):
+			# each hit line is two spaces and the text, printed from column 38, so the spaces wrap it onto a fresh row;
+			# a new page clears the box and starts at column 1, so the spaces print there and a 38-column line wraps
+			# its last word ("  GARRET IS HIT FOR 18 POINTS OF" / "DAMAGE.").
+			line = "  " + line
 	var parts := PrintWrap.lines(line, 38)
 	for i in parts.size():
 		# A new line always moves to the next row; its own wrapped rest only when the part

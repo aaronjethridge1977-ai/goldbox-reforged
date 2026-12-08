@@ -153,6 +153,8 @@ static func press_text() -> String:
 ##   read the member (SpecialReadZ1; check 869: Silk's mark). Pool's window has none of them.
 ## - who_keeps_cursor: WHO blanks the text box but leaves the printer's row where the text before it ended; a DAMAGE
 ##   after it prints its hit line there (EclWho; check 870). Pool not seen: off.
+## - damage_page_indent: a DAMAGE hit line that opens a new page keeps its two leading spaces (EclInflictDamage; check
+##   874). Pool not seen: off.
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))
