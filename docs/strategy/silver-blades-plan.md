@@ -327,7 +327,13 @@ eight BC veterans won; **the meeting room (5,9: 6 veterans, 5 driders, 4 necroma
 room (Sir Deric's mission), three losses, set aside.** XP: GARRET 1,259,228, DURGIN 548,498, KELVAN 952,454, ALWYN
 1,097,590, TOMAS 1,277,102, NESSA 1,261,770, VALA 2,046,296, SIR DERIC 604,386. Every pack is full (16): sell on the next
 town visit. Saves **`p2start/p141ak_d1_door`** (before the door guards) and **`p2start/p141ap_db_guardst`** (slot H: the
-Drider Base 6,8, after the guard station).
+Drider Base 6,8, after the guard station). **Player 142 (the Lead's plan, board 12:50):** the door guards won (camp
+Haste on the party, a Fireball aimed where its burst caught the casters and none of ours); level 1's guards at (1,10)
+won (6 fire giants and 3 BC wizards: the giants held first, Ice Storm); **the Drider Base's meeting room won** (Death
+Spell, then Fireball on the driders; Hold Person on the necromancers). **Set aside for the Lead (board 17:10): the Gold
+Key's four purple worms** (five wins, each with a fighter swallowed whole) **and the summoning room** (1,7: 4
+necromancers, 8 driders, 8 veterans; two losses). Saves `p2start/p142e_d1_rested2` (level 1, 1,10, rested) and
+`p142h_db_rested2` (the Drider Base 5,9, rested).
 
 ## In short
 

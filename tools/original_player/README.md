@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 142 (2026-12-08): Silver Blades stretch 7 continued: level 1's door guards won on the Lead's plan
+## Player 142 (2026-12-08): Silver Blades stretch 7: the door guards, level 1's guards and the meeting room won; the worms and the summoning room set aside
 
 - Lab `~/gbr/player_lab/p142/` (copied from p141, paths changed). **The door guards (ECL2 66, 3,15) won on try 5 of
   the Lead's six** (board 12:50), no deaths, +6,553 XP each: camp Haste on the party, Bless and Prayer, NESSA's
@@ -1328,6 +1328,20 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   them, then Ice Storm, `AREA="ICE STORM"`: fire giants shrug off Fireball), the clerics' Hold Person on the wizards.
   Tries 1-4: three wipes and a win with KELVAN dead (reloaded: Raise Dead costs CON). Three Bracers (+6, 18,000) left
   on the floor (every pack full). Saves `p2start/p142d_d1_guards`, `p142e_d1_rested2` (1,10, rested).
+- **The Gold Key's four purple worms (event 25, reached at 2,12): five tries, five wins, each with KELVAN or VALA
+  swallowed whole** (dead at once from full HP: *code*, the swallow on an attack roll of 75+); reloaded each time (a
+  Raise Dead costs CON). Tried: Hold Monsters first; fighters walking only to held worms (`hm=` in ctl, `turn.py
+  --heldmove`); round-1 restarts when a member is down before NESSA acts. **Set aside for the Lead** (board, 17:10),
+  with the seven worms (0,14) behind the same question.
+- **The Drider Base's meeting room (5,9) won** on try 2 of the Lead's plan, none dead (+4,611 XP each): `DS=DRIDER`
+  (NESSA's Death Spell on the driders first, then the Fireball on their cluster), the clerics' Hold Person on the
+  necromancers. **A patrol (3 BC necromancers, 5 hell hounds) caught the wounded party on its way off the treasure
+  screen** (won.sh's leave walked into it and pressed keys into the fight: ALWYN went down; stopped, fought with ctl,
+  won, none dead). The rest at (6,8) was broken by patrols three times (`restall.sh` reloads and retries). Saves
+  `p2start/p142g_db_meetwon`, `p142h_db_rested2` (5,9, rested).
+- **The summoning room (1,7: 4 BC necromancers, 8 driders, 8 BC veterans): two losses** (a wipe; the second down to
+  ALWYN and NESSA against 16), **set aside for the Lead.** It is entered from (1,8) going N (`LAST=N` in r1fight.sh:
+  tgo's own path met a LOCKED door whose PICK vanished after one failed try: "LOCKED. BASH EXIT").
 - **Silver (seen):** **a camp Haste hastes the whole party** (effect 39 on all seven from one cast; `fx.py` lists a
   member's effects); fighters and clerics **can't READY a Wand of Paralyzation** (GARRET with a free hand, TOMAS: "NO"),
   NESSA can with her darts unreadied. **Unidentified items are named by their name bytes** (record bytes 47-49, the
@@ -1344,8 +1358,12 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   `r1fight.sh` checks and reloads.
 - New: `r1fight.sh X Y TAG T N` (dfight with BLK default 66, camp Haste via BUFF, plan by `d1plan.py`, ctl with
   `R1=NESSA`: a foe's cast before NESSA's first cast, or her turn without CAST, exits 2 and restarts, up to `RMAX`;
-  `STOPAT=1` stops at the fight), `d1plan.py` (casters among brutes: Fireball's centre, holds, want), `vi.py MEMBER N`
-  (VIEW ITEMS with the light on row N), `fx.py`, `wands.py`.
+  `STOPAT=1` stops at the fight; `LAST=N` a last step by hand), `d1plan.py` (casters among brutes: Fireball's centre,
+  holds, want; `AREA=`, `HOLDBRUTES=1`, `DS=DRIDER`, `EXTRA=`), `vi.py MEMBER N` (VIEW ITEMS with the light on row N),
+  `fx.py`, `wands.py`. ctl.py prints the party's HP as it changes (`HP GA99 ... KE0*`: * down or held) and with `R1`
+  also restarts on a member down before NESSA acts. **`load.sh` now Enters only until CHOOSE A FUNCTION** (a fast
+  start took the second Enter as CREATE NEW CHARACTER, twice). **Python's output to a file is buffered: a fight log
+  stays empty until ctl ends**; read the live state with ps.py and the figures.
 
 ## Player 141 (2026-12-08): Silver Blades stretch 7: the Dungeon levels 6-2 won; level 1's door guards and the Drider Base's meeting room set aside
 
