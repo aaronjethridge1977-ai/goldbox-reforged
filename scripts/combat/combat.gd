@@ -3427,6 +3427,7 @@ func ai_act() -> bool:
 		# reach (lab, side chat 5: Darkstar's dart killed its kobold mid-volley, and the next
 		# dart's d17 target pick was missing).
 		if c.get("last_pass", false) and not _enemy_of(c, c.get("target", -1)):
+			c.guarding = false      # FinishRound again on initiative 0: the turn just ends (see the empty reach below)
 			return false
 		if not ran_out and not _enemy_of(c, c.get("target", -1)) and not find_target(active, true):
 			guard(active)
@@ -3470,6 +3471,13 @@ func ai_act() -> bool:
 					near.append(j)
 			if near.is_empty():
 				if c.get("last_pass", false):
+					# Curse: with nothing in reach the last pass ends the round once more (Talonius' Curse AiMoveAttack:
+					# the target hunt's step or FinishRound, read only); its guard set initiative 0, so this FinishRound
+					# only ends the turn (EndActions clears the guard): no guard strike follows. DOSBox: the Wizard's
+					# Tower wyverns (5.51 4,10), wy135c's keys, draw 213: the wyvern at 25,14, at its 20-pass end in
+					# round 1, made no strike on DURGIN stepping to 26,13 (ours struck). Pool v1.3 reads the same; Pool's
+					# loop has no last pass here (unseen there).
+					c.guarding = false
 					return false
 				if not find_target(active):
 					guard(active)
