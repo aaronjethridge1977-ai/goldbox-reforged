@@ -389,5 +389,6 @@ Each won in the original with main 221's strong party and matched draw for draw;
   Lead 09:40) and the other three random bands (the d3 picks one per interruption).
 - **The Wizard's Tower (5.51):** 909 the first owl bear room, 908 the level-2 room (PIC NOT FOUND).
 - **The Pit of Moander (3.17-3.18):** 910 the vegepygmies, 911 the shambling mounds, 912 the giant slugs (level 1); 920 the
-  slug door (Alias and Dragonbait's charge), 922 the giant slugs at 11,6, 923 the shambling mounds at 11,8 (level 2).
+  slug door (Alias and Dragonbait's charge), 922 the giant slugs at 11,6, 923 the shambling mounds at 11,8, 930 the
+  vegepygmies at 13,9 (NESSA berserk), 937 the shambling mounds at 15,11 (the last one gets away; level 2).
   **Waiting:** Mogion (lost on QUICK with this party; for main's next stronger save).
