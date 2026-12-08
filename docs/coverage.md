@@ -379,3 +379,15 @@ How a fight's turns run, beyond spells, items and powers (Combat Chat 7, each fr
 | "Enemies left" for the computer's spells and items | checked | yes | each side's figures in the fight counted as a round starts and ends (START.EXE 0xBA:0x23DB, DS:0x6814), not at the turn: a caster whose foes all fell earlier in the round still picks spells. 2:9's magic-users |
 | A fight's copies of a monster | checked | yes | every copy after the first holds the monster's items in reverse order (the original's copy; seen in DOSBox, 2:9's AIDES), which decides which priceless items reach the pile (no d10 after 8 monster items) and, with two readied weapons, which one a copy wields. 2:9's aides |
 
+
+## Curse fights matched roll by roll (the Lead's 2026-12-08 06:58 job)
+
+Each won in the original with main 221's strong party and matched draw for draw; one sealed check each (Combat Chats 131-132).
+- **Tilverton's sewers (ECL2.3):** 903 the Fire Knives' checkpoint, 904 the otyugh pack, 905 the otyughs' room, 906 the
+  Knight of Myth Drannor, 907 the Bonegrinder trolls, 924 a rest's interruption (the camp's assassins, then a random band:
+  the otyughs). **Not covered:** event 5's ATTACK (8 neo-otyughs, 12 otyughs: lost on QUICK on four seeds; optional, the
+  Lead 09:40) and the other three random bands (the d3 picks one per interruption).
+- **The Wizard's Tower (5.51):** 909 the first owl bear room, 908 the level-2 room (PIC NOT FOUND).
+- **The Pit of Moander (3.17-3.18):** 910 the vegepygmies, 911 the shambling mounds, 912 the giant slugs (level 1); 920 the
+  slug door (Alias and Dragonbait's charge), 922 the giant slugs at 11,6, 923 the shambling mounds at 11,8 (level 2).
+  **Waiting:** Mogion (lost on QUICK with this party; for main's next stronger save).
