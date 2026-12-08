@@ -59,6 +59,7 @@
 	"curse_magic_resistance": true,
 	"zero_hit_shown": true,
 	"single_volley": true,
+	"struck_attacks_reset": true,
 	"area_weigh_saves": true,
 	"no_blow_rounds": 15,
 	"add_replaces_timed": true,
