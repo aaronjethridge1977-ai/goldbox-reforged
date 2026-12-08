@@ -172,6 +172,36 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 221: checks 871-874 (Curse: the Cave of the Dracolich's clerics, mages and tunnel; Dracandros' tower's note); Curse's load recompute and the damage page's indent
+
+Starts from the Player's saves (`~/gbr/player_lab/.lab/player/saves/p2start/`), the dice 11111111, `mk.sh` (lab
+`data/c221/ck257`-`ck260`). The cave's events by square (ECL5.50's ON_GOTO at 9EF8, the event map `pos/ev/5.50.txt`):
+8,4 the clerics (A8ED), 12,11 the mages (AAB5), 7,12 Crimdrac (ABB6), 15,13 the tunnel (ADC9), 6,15 Silk's pay (AE29).
+- **Check 871 (Curse 5:50; text; main path):** p96g1_g_casks_done (7,2 N, Silk's mark 4A61 = 1), round to 7,4, the
+  locked door (PICK), 8,4: THIS ROOM IS FILLED WITH CLOYING INCENSE SMOKE ..., then 'MOVE ON SISTER ...' DO YOU RETREAT?
+  YES: back on 7,4. MATCH; frames equal but the mini-map.
+- **Check 872 (Curse 5:50; game state; main path):** p96i1_i_efreeti_won (13,15 E), round to 11,11, PICK, 12,11: MYSTIC
+  SYMBOLS ADORNE THE WALLS ..., 'YOU TREAD ON DANGEROUS GROUND SISTER ...' YES. **Found:** GARRET's movement (+0x1A5)
+  6 in the original, 9 in ours: the save holds 9 (stale: the efreeti fight's coins came after its recalc) and the
+  original's load alone makes it 6 (lab `mv/load0`: boot, camp, save). Curse's load runs RecalcStats (Talonius'
+  Curse saveload.pas, read only); ours kept the saved bytes (main chat 187's decision rested on "an honest save holds
+  no stale bytes": not so for the movement). **Fixed:** main.gd's saved-game load works the load, movement, THAC0 and
+  AC out again after recalculate (content/curse/game.json `load_recalcs_record`; Pool's load keeps the save's, main
+  chat 164). MATCH.
+- **Check 873 (Curse 5:50; text; main path):** p96i1_i_efreeti_won, N to 13,13, E to 15,13: AT YOUR APPROACH, THE ELVES
+  COLLAPSE THE TUNNEL. ... (4A66 = 1). MATCH.
+- **Check 874 (Curse 5:51; display; main path, a branch the Player didn't take):** p97j2_j_owlbears_won (14,2 E), N to
+  14,1, the stairs down (YES), at 14,6 the note: YES, WHO WILL READ THE NOTE? End x4 (Down doesn't move WHO's list)
+  NESSA (a magic-user 9: 45%, from the window's 0xC9 read added in chat 220, now seen), d100 over: THE PAPER THEN
+  EXPLODES, seven hits over two pages. MATCH. **Found (display):** the second page's first hit, "  GARRET IS HIT FOR 18
+  POINTS OF" / "DAMAGE.": each hit is two spaces and the text printed from column 38 (EclInflictDamage), and a new
+  page starts at column 1, so the spaces print. **Fixed:** rule `damage_page_indent` (Curse). Left (known-differences):
+  the party list's highlight (frames 10, 13-14).
+- **Seen, no check:** Crimdrac (7,12) from p96k1: DO YOU SURRENDER? YES, the walk, the ramp, the courtyard and
+  Dracandros' menu, as chat 195 saw (no camp save at that menu). Silk's pay (6,15) needs 4A60 = 1: no Player save holds it.
+- **The shared rule:** checks 741, 757, 773, 774, 815, 870 (Curse DAMAGE pages) filmed again after `damage_page_indent`
+  (lab `scr221.sh`, each work dir's `scr221.txt` beside chat 219's `scr219.txt`).
+
 ## Chat 220: checks 860-870 (Curse: Tilverton's sewers' remaining non-fight events; the Cave of the Dracolich, ECL5.50); Silk's mark, WHO's box and the picture after a treasure fixed
 
 Main's numbers jump to 860: Combat Chat 126 made a check 855 (ALTER PICS) while chat 219 named 855 main's next. Starts
