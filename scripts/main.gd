@@ -2231,8 +2231,16 @@ func load_original_save(letter: String) -> bool:
 				# item mask), as the load's last step (Talonius' Curse saveload.pas, read only; the fight's start runs
 				# RecalcStats only, combatst.pas). DOSBox, Combat Chat 125 pat/: MATHEW (MU 10 under old fighter 9)
 				# saved with base THAC0 44 and 2 half-attacks fought with 48 and 3; ours parted at draw 382.
+				# A level past the class tables (Curse's run to 12) makes the original read past their end; ours keeps the
+				# save's bytes then (checks 790, 791: a made-to-order paladin 25 and ranger 25, whose saves the original
+				# wrote with its own past-the-end slots 186/188/49 and base THAC0 43).
 				var lct := ClassTables.shared(_game_path)
-				if lct != null:
+				var in_table := lct != null
+				for c in 8:
+					var top := (lct.thac0_60[c] as Array).size() - 1 if lct != null else 0
+					if m.level_in(c) > top or CurseTraining.old_level(m, c) > top:
+						in_table = false
+				if in_table:
 					CurseTraining.recalc(m, lct, SpellTable.shared(_game_path), _game_path, _types)
 			loaded.append(m)
 	if loaded.is_empty():
