@@ -12,7 +12,8 @@ extends RefCounted
 ##   (GAME.OVR 0x5600-0x579B; found roll for roll in the lab, the Slums goblin patrol).
 ## - Experience: each defeated monster's worth (per hit point x hit points rolled + value),
 ##   plus the pile's money in gold (coins at their copper value / 200, a gem 250, a piece of
-##   jewellery 2200), plus 400 for each plus of every magic item. The total is split evenly
+##   jewellery 2200), plus 400 for each plus of the pile's magic items ahead of the last thrown weapon
+##   that landed (below). The total is split evenly
 ##   among the party members still standing (rounded down): 60 + 4 + 400 = 464, so 77 each
 ##   with six standing and 116 each with four, as the original showed.
 ## - Each standing member adds the share with their class's bonus or split
@@ -30,8 +31,10 @@ var fought := false          # monsters were defeated (otherwise a treasure find
 
 
 ## `script_money`: the event's TREASURE coins (copper..platinum, gems, jewellery).
+## `missiles`: how many of `script_items`' first items are thrown weapons that landed in the fight (main.gd puts
+## them at the pile's head, the last thrown first).
 static func gather(defeated: Array, script_money: Array, script_items: Array[GameItem],
-		monster_items := true) -> Spoils:
+		monster_items := true, missiles := 0) -> Spoils:
 	var s := Spoils.new()
 	for i in mini(script_money.size(), 7):
 		s.money[i] += int(script_money[i])
@@ -65,12 +68,17 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 			var c := it.copy()
 			c.name = it.name
 			theirs.push_front(c)
+	# Only the items ahead of the last thrown weapon that landed count (both games keep it as they throw, and the
+	# count stops there): with one thrown, just the defeated figures' items; the thrown ones and the event's TREASURE
+	# don't (Talonius' Pool v1.3 and Curse postcbt.pas DetermineLootExp, cbtacts.pas, read only; DOSBox, check 920:
+	# the Pit's slug door, 9218 not ours' 9618 with a thrown +1 weapon on the pile).
+	var counted := theirs.size() if missiles > 0 else theirs.size() + s.items.size()
 	theirs.append_array(s.items)
 	s.items = theirs
 	worth += s.money_worth()
-	for it in s.items:
-		if it.plus > 0:
-			worth += it.plus * ITEM_PLUS_XP
+	for k in counted:
+		if s.items[k].plus > 0:
+			worth += s.items[k].plus * ITEM_PLUS_XP
 	s.experience = worth
 	return s
 
