@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 140 (2026-12-07): Silver Blades stretch 6: the Dungeon, levels 10-8
+
+- Lab `~/gbr/player_lab/p140/` (copied from p139, paths changed). **The Dungeon's first block (ECL2 64 on GEO2 64) is
+  one 16x16 map with four "levels" side by side** (*code*, ECL2 64's on-move 0x8172 and its table at 0x9D50; *seen*):
+  level 10 is x 0-3, 9 is x 4-7, 8 is x 8-11, 7 is x 12-15; 0x4C87 holds the level shown. The stairs are a press into
+  the wall on a riddle square: (3,0) N -> (4,0) level 9; (4,0) S -> back; (7,15) S -> (8,15) level 8; (8,15) N -> back;
+  (11,0) N -> (15,7) level 7; (15,7) S -> back; (12,0) N -> ECL2 65; (15,7) E -> ECL2 68; (0,12-15) W -> Mine 10.
+  Each riddle image (events 8, 18, 28, 38) asks ANSWER / FIGHT; ANSWER, then type the words (`k.py Y O U R space ...`).
+  A wrong answer drops the party at the Well. No fold tables: `tgo.sh` with `BLK=64` walks a level.
+- New: `dfight.sh X Y TAG T N` (a Dungeon fight: reload H, `BUFF="ALWYN:RESIST_FIRE:GARRET ..."` camp casts, Bless,
+  Prayer, tgo to the square, Enter through texts and menus, a ppat plan or `PLAN=`), `pos.py` (x, y, facing, level
+  bytes). `ppat.py` takes `PRI` (kinds by priority: the first gets the Hold Monsters), `GUARD` (round-1 guards),
+  `HOLDP=1` (ALWYN's and TOMAS's Hold Person on the human casters), `DSK=DRIDER` (Death Spell's aim). `won.sh` takes
+  `TAKE="TOMAS:Plate_Mail+3 ..."` (heavy magic items by hand: takelight takes only weight 25 or less, and two wins left
+  Plate Mail +3 on the floor). `sel.py` walks the light down a spell list that doesn't show the row (NESSA's at
+  magic-user 12 scrolls: DEATH SPELL was off the screen and the cast never happened).
+- **Silver (seen):** a member hit before his turn has no CAST that round (ALWYN and NESSA under the driders' round-1
+  Lightning Bolts); Feeblemind (INT and WIS 3) stops a cleric's MEMORIZE and CAST outright, the cleric's Heal spell
+  doesn't lift it, the town temple's HEAL does (free; no message shows); the treasure of a random-table fight is
+  rolled again on a replay.
+
 ## Player 139 (2026-12-07): the memorize fault fixed; Silver Blades stretch 5: Mines 9-10
 
 - Lab `~/gbr/player_lab/p139/` (copied from p138, paths changed). **The memorize fault (asking for MAGIC MISSILE kept
