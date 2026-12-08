@@ -172,6 +172,70 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 225: checks 892-899, 901 (Curse: the Shrine's altar door and sealed temple; the Cave's water, gas spore, elf's pouch and Olive's ending; the ruins' thri-kreen and the queen's court); Curse's SPELL, PICTURE 255 and Blessed quarrels' plural fixed
+
+Lab `data/c225/al1`, `ol1`, `cv1`, `gs1`, `gs2`, `ep1`, `bf1`, `ru1` (each mk.sh's work dir), made starts `gs/s`,
+`ep/s`, `bf/s` (README.txt in each), `pos.py` (the original's square and facing from DOSBox memory, Curse DS:7229-722B:
+the Shrine shows no coordinates), `sw.sh` (keys one at a time with pos.py's square; STOP=1 stops at a screen that
+isn't the walk menu). Save cells in the made starts: engine addresses (the dis listing's), byte 1 + 2 x (a - 0x4900).
+- **Check 892 (Curse 4:33; text, game state; main path; fixed):** p105n4_cell (7,15 S): PICK, the next door's PICK
+  fails, BASH, SEARCH on, 5,15 YOU FIND A SECRET DOOR TO THE WEST, **2,15 YOU NOTICE A SMALL DOOR BELOW THE ALTAR.
+  DETECT TRAP: NO DETECT TRAP SPELL IN PARTY**; EXIT, away and back (the menu again without SEARCH: [4A08]), **OPEN
+  DOOR: A CLOUD OF GAS (DURGIN, TOMAS 15), 2675 XP each, TAKE ITEMS TAKE (Long Sword), EXIT, THERE IS STILL TREASURE
+  LEFT ... NO**. **DIFFERED** (ours: GARRET DETECTS A TRAP!, DISARM TRAP offered; [6E7A] 128 against 5): ours ran Pool's
+  SPELL (chat 62: after an ON_GOTO it answers slot 1 of member 0 without a look). Talonius' Curse EclSpell (read only)
+  looks through every member's record bytes 0x1F..0x83 (slots 1-101) in party order; nobody: slot 255 and the last
+  member's index. **Fixed** (5bb363ac, rule `spell_searches_party`). MATCH after; frames equal but P78's SEARCH row.
+- **Check 893 (Curse 4:34; text; main path):** p113w5_c_out (11,15 S, the Cave's exit, Dexam dead): N and back, then a
+  bump south: **OLIVE RUSKETTLE APPEARS JUST OUTSIDE THE DOOR ... OLIVE AND DIMSWART LEAVE, the rider (its page twice:
+  two PRESS menus in a row), NEW_ECL 81: AS YOU LEAVE, YOU SEE THAT CIVIL WAR IS ERUPTING, the edge of Zhentil Keep,
+  ENTER CITY: THE CITY IS SEALED**. (The ending's [6DD5] = 1 is the bump: stepping onto 11,15 doesn't run it.) MATCH;
+  frames equal but the overland marker's blink.
+- **Check 894 (Curse 4:34; text; main path):** p105r1_cave_9_1, SEARCH on: 11,2 **WATER TRICKLES DOWN THE SIDES OF THE
+  CAVE** (a plain square's random line: 4.34 A2D4, 15% a step, 45% searching). MATCH.
+- **Check 895 (Curse 4:34; display; main path; fixed):** `gs/s` (p105r1 with [4A09] = 63: the other six lines seen;
+  [4A01] = 4: no forces fights left), 112 keys to 15,4: **YOU NOTICE A BEHOLDER FLOATING ... SNEAK PAST ATTACK LEAVE,
+  ATTACK: the gas spore, 6d6 (DURGIN, NESSA 22)**. MATCH; **frame 6 differed (display):** after the hits the original
+  leaves the place line blank (the script's PICTURE 255 and CALL 0x2E10), ours drew "S 00:35". Talonius' Curse
+  EclPicture (read only): PICTURE 255 after a picture or a figure redraws the view itself and clears those two flags,
+  so the refresh after it finds only a move, turn, sky, load or the DAMAGE page's own mark. **Fixed** (c8dfda15, rule
+  `picture_off_clears_redraw`; `EclVM.ecl_gfx`, `dirty_kept`, `damage_seen`). A first version counted a treasure's
+  COMBAT as a picture: the before/after frames showed 741 (the elf's pouch) losing "13,1" from its place line after the
+  treasure; **DOSBox, 741's keys: "13,1 W 17:27"** (a second look: chat 206's 815, the same routine without the trap's
+  hits or a take, held "W 17:31"), so only a PICTURE or a figure counts now (the original's eclGraphics, spriteShown).
+  The instrumented run (`hl2/`, the Curse list on the final rule): 197/197 MATCH, 37 checks reach the changed path;
+  their frames before (5bb363ac) and after (`pic/`, ours only, a shot after every key): FRAMES_RESULT.
+- **Check 896 (Curse 4:34; text; main path):** `ep/s` (p105r1 with [4A09] = 127, [4A01] = 4: no random events), 36
+  keys to 13,1: the elf's remains, EXAMINE, the pouch: **POKE AT POUCH (THE POUCH MOVES ...), CAST FIND TRAP (nobody
+  has it: back to the menu; the same SPELL as 892), LEAVE** (the pouch reset). Curse's vertical menu moves by End /
+  Home (Down does nothing). MATCH; every frame equal.
+- **Check 897 (Curse 4:34; game state; main path):** `gs/s`, 895's keys, **LEAVE: back to the square before (15,3)**.
+  MATCH.
+- **Check 898 (Curse 4:33; text; main path):** `bf/s` (p105n4_cell with [4A09] = [4A0A] = 1: the Shrine's two one-time
+  priests' fights done, so their squares are passable), three locked doors (PICK, PICK, PICK fails, BASH) to **3,8: A
+  BLINDING FLASH ENVELOPES THE MAIN DOORS, the priest: I HAVE SEALED THE TEMPLE. THE HERETICS ARE TRAPPED!** MATCH;
+  every frame equal.
+- **Check 899 (Curse 6:64; text; main path):** p115e9_g0_in (2,15 E): 2,14 **INSECTS APPEAR, WAIT, WAIT (INSECTS
+  WATCH YOU: PARLAY offered), PARLAY: A THRI-KREEN ... 'WHO IS YOUR MASTER?' TYRANTHRAXUS: 'WE HAVE NO QUARREL WITH
+  HIM.' THEY LEAVE**; on to 2,11. MATCH; every frame equal.
+- **Check 901 (Curse 6:64; text; main path; fixed; 900 is Combat Chat 129's):** `rq/s` (p115e9_g0_in with [4AB8] =
+  10: the ruins' random bands done), to 4,8: **A FIGURE APPEARS FROM THE SHADOWS. 'HAIL BONDED ONES!' PARLAY: JOURNAL
+  ENTRY 56**; 5,3 **THE CRUSHED THRI-KREEN, ENTER THE BUILDING? YES: 'WELCOME WARRIORS. ENTER AND MEET OUR QUEEN.'**
+  (the save's [4ABA] 128: the good branch); 3,1 **TWO SUITS OF ARMOR ... THE QUEEN WILL SEE YOU. GO UPSTAIRS: THE ARMOR
+  SEEMS TO BOW**; 1,2 **THE COURT GIVES GREETINGS**; 1,3 **THE QUEEN: THESE ITEMS MAY HELP YOUR QUEST** (TREASURE 12, 8,
+  65: six random items), TAKE a ring, EXIT, NO, **'ALAS, MY TIME IS SHORT HERE'**. MATCH; **frame 13 differed (text):**
+  the items list's first line, the original "12 BLESSED QUARRELS", ours "12 BLESSEDS QUARREL": Curse's
+  PrintItemString (Talonius, read only) keeps Pool's rules but its missiles' clause also skips word 49 = 135 (Blessed),
+  as both skip Silver. **Fixed** (content/curse/game.json `missile_plural_skip`, `ItemNames.name_of`); every frame equal
+  after.
+- **Left:** 4.33: the hooded woman's NO (a fight after its text), the priests' fights (2, 3); 4.34: the other five
+  random lines (the same routine as 894), the melee room (17, 18: a fight or nothing), the placed fights; 6.64: past
+  2,11 the insects attack (a second band at 2,10: FLEE and PARLAY both fought under these dice), so 901 starts with
+  the bands done; the spiders' events (19-21) are fights; 4 (the thri-kreen digging: a fight or nothing), 5-7, 14-18 not walked.
+- **Pool's PICK (the Lead's 05:07):** ours' Pool reads thief skills from the tables, the original's PickLock from the
+  record. All 2,472 Pool thief records in the Player's saves (levels 1-7, two races, DEX 13-18; `pk/pk.gd`) hold
+  exactly the tables' skills: no difference to see.
+
 ## Chat 224: checks 885-889, 891 (Curse: Moander's pit level 2 and level 1's last menus; Yulash's looters, weak walls, Red Plumes); Curse's PICK reads the record's thief skills (fixed)
 
 Lab `data/c224/lv2a`-`lv2c`, `lv1a`, `yu1`, `yu1t`.
