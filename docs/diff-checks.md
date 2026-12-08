@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 224: checks 885-889 (Curse: Moander's pit level 2 and level 1's last menus; Yulash's looters and a weak wall); Curse's PICK reads the record's thief skills (fixed)
+## Chat 224: checks 885-889, 891 (Curse: Moander's pit level 2 and level 1's last menus; Yulash's looters, weak walls, Red Plumes); Curse's PICK reads the record's thief skills (fixed)
 
 Lab `data/c224/lv2a`-`lv2c`, `lv1a`, `yu1`, `yu1t`.
 - **Level 2 shares level 1's map** (GEO3 block 17; ECL3.18 loads none of its own), so `gaps223.txt`'s squares for
@@ -203,6 +203,14 @@ Lab `data/c224/lv2a`-`lv2c`, `lv1a`, `yu1`, `yu1t`.
   `PartyMember.thief_skill` reads the record's bytes (engine 0x77 + k) in Curse (RecordMap); Pool keeps the tables
   (its PickLock reads the record too, v1.3; not seen to differ). The draw logs (`yu1t/ours_draws.txt`,
   `orig_trace.txt`) agree to draw 19. MATCH after; frames mini-map only; the Curse list 187/187.
+- **Check 891 (Curse 3:16; game state; main path; 890 is Combat Chat 128's):** from 889's end (`yu1/F`, 1,13 W): 1,13
+  N PICK; **5,12 YOU'VE COME UPON A DESTROYED CHECKPOINT ... SMEARED IN BLOOD (12)**; **6,12 THESE RED PLUMES LOOK
+  SOMEWHAT SHIFTY AND DIRTY. COMBAT WAIT FLEE ADVANCE (37), WAIT: A RED PLUME GUARD GROWLS, 'NOBODY'S GOING TO MAKE US GO
+  BACK INTO THE PIT.' COMBAT WAIT FLEE PARLAY, WAIT (the same menu again), FLEE** (back to 5,12); 6,12 S PICK; 7,13 E's
+  PICK fails; a step away and back offers PICK again (MovePartyForward3D resets the lock options) and it opens; **8,14 A
+  WALL SUDDENLY CRUMBLES AND FALLS ON TOP OF YOU! (34: nobody noticed), 8 points to each of the six, two pages**. MATCH;
+  frames mini-map only. **Left in Yulash:** 17 (14,6 15,7), 22 (15,11), 36 (11,11): the looters' and weak walls'
+  routines again, 30-40 keys away; 18 (7,3) and 35 (9,0): no way in from the party's side; 13-16 the marauders (fights).
 
 ## Chat 223: checks 881-884 (Curse: Moander's pit, level 1: the vegepygmies, the shambling mounds, the giant slugs, Alias' remark); Pool's party list after a script's hits filmed (no change)
 
