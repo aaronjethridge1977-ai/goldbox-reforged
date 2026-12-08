@@ -4431,7 +4431,7 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 		pile.push_front(it)
 	pile.append_array(found)
 	found = pile
-	var spoils := Spoils.gather(defeated, coins, found, _vm.read_byte(0x6DE3) != 1)
+	var spoils := Spoils.gather(defeated, coins, found, _vm.read_byte(0x6DE3) != 1, field_items.size())
 	var hidden := _hirelings_take_shares(spoils)
 	var standing: Array = []
 	for m in _party:
