@@ -172,6 +172,36 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 223: checks 881-884 (Curse: Moander's pit, level 1: the vegepygmies, the shambling mounds, the giant slugs, Alias' remark); Pool's party list after a script's hits filmed (no change)
+
+Lab `data/c223/zk1`-`zk4`, `p25/`, `pos/gaps223.py`.
+- **Pool's party list after DAMAGE (the Lead's 20:16: film first):** check 25 (5:6's altar: DAMAGE 12 on all seven, two
+  pages) in the original, frames `p25/a3`, `a8`-`a11` and the list's row colours (`rowcol.py`): **ARN, the walking member,
+  stays lit** before the script, on both damage pages (the HP already lowered on page 2) and after EXIT; DIRTEN, the last
+  hit, is never lit. Ours on the same keys (`p25/ws*`): the same on all six frames (only the mini-map differs). So
+  Pool's original doesn't relight on each hit as Curse's does: `damage_lights_current` and `exit_keeps_list` stay
+  Curse's; no change.
+- **The coverage gaps, read 0-based (`pos/gaps223.py`, `gaps223.txt`):** a block's event ON_GOTOs are those on the
+  variable an `AND [C04F], 63|127` set within 12 instructions; value v goes to target v (0 the first); the target met
+  most often is the tail; an event is a value with another target. Positions of checks 869-880 added (`run220.sh`).
+  **ECL3.17 and 3.18 are Moander's pit, levels 1 and 2** (the post called them Zhentil Keep: that is ECL4.32-4.34).
+  Level 1's gaps were 7-15 and 18; its value 0 (9EA3) is the wandering roll, live only while 4A2D isn't 0.
+- **Check 881 (Curse 3:17; text; main path):** p101m1_m_alias (1,4 W), dice 11111111: 3,5 the bleeding cleric (2), 4,5
+  Alias mutters (17), the locked doors at 4,3 E and 6,3 S (PICK), **6,4: YOU COME UPON SOME VEGEPYGMIES ... COMBAT WAIT
+  FLEE (7, A6EC; 4A2D = 0 so not the attack), WAIT** (THE MONSTERS FLEE!, 4A00 = 1); 6,5 E PICK, **7,4: ALIAS SAYS, 'I
+  THINK THE ALTAR MUST BE ON THE LOWER LEVEL.' (18, AE5A; 4A2E 128, 4AEE = 1)**. MATCH; frames equal but the mini-map.
+- **Check 882 (Curse 3:17; game state; main path):** the same start to 4,5, then 4,7 W PICK: **3,7 the vegepygmies (8),
+  FLEE**: back on 4,7 facing W (9E89: the previous square); 4,9 A SLIGHT TANG OF LEMON ... DRAGONBAIT SMELLS FRESH AIR
+  (16); 4,9 W PICK: **3,9 the vegepygmies (9), WAIT**. MATCH.
+- **Check 883 (Curse 3:17; text; main path):** from 882's end (`zk2/F`, 3,9 W): 3,9 E PICK, 4,9 A STRONG LEMON SCENT
+  (16 again, 4A4C = 1), 5,9 S PICK: **5,10 SOME SHAMBLING MOUNDS ARE ATTEMPTING TO PUSH YOU BACK ... (10, A845), WAIT**;
+  5,11 S PICK, 6,12, 6,13. MATCH.
+- **Check 884 (Curse 3:17; text; main path):** from 883's end (`zk3/F`, 6,13 S): PICK, **6,14 GIANT SLUGS ARE CROSSING
+  YOUR PATH. ATTACK EVADE (14, A99A), EVADE**. MATCH.
+- **Left on level 1:** 11 (12,6 6,8) and 12 (6,1 7,1, behind 7,2's door: the pick failed under these dice), 13 (slugs,
+  the same code as 14), 15 (the last-ditch force: a fight, Player 105's). Level 2 (ECL3.18, 17 events) not started:
+  p101n2-p101s4 stand there.
+
 ## Chat 222: checks 875-880 (Curse: Yulash's way to Moander's pit, barracks, looters; the Wizard's Tower's pool laboratory, scroll room and library, stairs); the party list's highlight during and after a script's hits fixed
 
 Lab `data/c222/ck261`, `hl/` (the highlight's tests). The coverage gaps (`pos/gaps220.txt`) list the map's raw info
