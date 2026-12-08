@@ -1017,7 +1017,7 @@ func shoot(i: int, j: int) -> void:
 					message.emit("%s ATTACKS %s%s AND MISSES" % [am.name, tm.name, how])
 			else:
 				message.emit("%s ATTACKS %s%s HITTING FOR %d" % [am.name, tm.name, how, dmg])
-				_hurt(j, dmg)
+				_hurt(j, dmg, SpecialAffects.blow_kind(am))
 		if gone != null and types != null:
 			am.recalculate(types)
 	if volley and _spend_shot(am) != null and types != null:
@@ -2128,7 +2128,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			message.emit("%s %s %s%s AND MISSES" % [am.name, verb, tm.name, how])
 			continue
 		message.emit("%s %s %s%s HITTING FOR %d" % [am.name, verb, tm.name, how, dmg])
-		_hurt(j, dmg)
+		_hurt(j, dmg, SpecialAffects.blow_kind(am))
 		if not second:
 			# GAME.OVR 0x13EED counts hits per attack slot (DS:0x6822 + slot), from 0 at each attack
 			# call (0x13C14); the rake (0x161CD) asks for two hits of the first slot, the claws: the
