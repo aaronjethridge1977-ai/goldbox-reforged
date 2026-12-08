@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 227: checks 925-929, 931-936, 938 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits); the trial's screen listed as the original's bug C16
+## Chat 227: checks 925-929, 931-936, 938-946 and frames-only 9058 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits. Curse 6:66: Tirsheya, the dying man, the sewer grate, the plaza, the margoyles, the opulent room, the graveyard and the temple's prompts; the temple's entrance scene); the trial's screen listed as the original's bug C16
 
 Lab `data/c227/` (`data/c226/cp227.py`). Made starts by `mkst.py` (README.txt in each): `qn/s` (sp1/F, 916's end,
 with [4ABA] 130), `dp/s` (ar1/F, 921's end, with [4AC5] 1: the stairs' DESPOILERS fight done), `kn/s` (rq/s with
@@ -204,6 +204,38 @@ number after the original's run).
   0,12 E, THE HELM OF DRAGONS REPORTS TYRANTHRAXUS TO THE NORTH); WOODS (6.66 at 0,6). MATCH.
 - **938 (Curse 6:64)** [ex3]: south, **YES**: ECL 80, **YOU ARE AT THE EDGE OF MYTH DRANNOR: ENTER CITY**: back at
   2,15 E. MATCH. (937 is Combat Chat 132's.)
+- **939-941 (Curse 6:66)** [ts1, ts2, ts3]: `t0` (728's start, 0,12 E), Tirsheya (1,12): **WAIT, his tale (JOURNAL
+  ENTRY 5), YES: 'THEN COME WITH ME'** (the walk to 3,14 S), **THE ENTRANCE IS GUARDED. DO YOU ATTACK? NO: THE GUARDS
+  NOTICE YOU. DO YOU RUN? YES** (back to 0,12); **ATTACK: TIRSHEYA ... SPRINTS AWAY**; **FLEE**; each with 1,12 again
+  (once only). MATCH. Frames: the rakshasa's pipe smoke at another phase (animation); 939's frame 3 caught the
+  original mid-print (the walk ends 1.0 s after YES: `ts1/tm/`; settled, equal but the mini-map).
+- **942 (Curse 6:66)** [dm1]: `r6/s` (t0 with [4AB9] 10: the patrols done, [4AD0] 1), the dying man (3,7): **RESCUE?
+  NO, ATTACK? NO: THE HOUNDS LEAVE THE REMAINS**; 3,6 **NOTHING OF VALUE** (Left and Up swallowed by its PRESS); 3,5
+  (once only); the sewer grate (5,6): **A LONE MARGOYLE ... LET IT? YES: IT RUNS DOWN THROUGH THE SEWER; ENTER? NO**;
+  round and back, **ENTER? YES: THE DREAM-LIKE VOICE ... STILL CONTINUE? NO** (back to 5,7). MATCH.
+- **943 (Curse 6:66)** [dm2]: `r6b/s` (r6/s with [4AD3], [4AD4] 1), the grate: **LET IT? NO: YOU SLAUGHTER IT; ENTER?
+  YES; CONTINUE? YES**: ECL 67 at 15,15 W, **THE SEWER ENDS IN A DARKENED KITCHEN ... THE SEWER HAS COLLAPSED**. MATCH.
+  The margoyle's arm at another pose in 942's frame 8 and 943's frame 1: the original animates it (six grabs 0.4 s
+  apart, two poses: `dm2/anim/`).
+- **944 (Curse 6:66)** [pz1]: `r6b/s`, the plaza (9,10): **A SMALL CHILD OR HOBBIT ... RESCUE? NO: THE HOUND
+  EMERGES ... TROTS OFF**; the brush (11,11) **A FEW BLOODSTAINS**; 12,9 (once only); the margoyles (11,2): **ATTACK?
+  NO** (back to 12,2); again **YES: YOU SWIFTLY KILL THEM ... THE DOORWAY COLLAPSES** (DAMAGE 192, 3d10: 19 to DURGIN
+  and FAELAR), **A RAKSHASA ... PLAY DEAD? NO: HE TURNS ON HIS HEEL**; 9,2 (once only). MATCH; frames: the pipe smoke.
+- **945 (Curse 6:66)** [gy1]: `r6b/s`, west off the map at 0,12: **YOU ARE HEADING INTO THE GRAVEYARD. CONTINUE? NO**:
+  6.66's B0AD puts the party at [49F0], [49F1], which still hold the save's 14,13: **the original goes to 14,13 W**,
+  and so does ours. MATCH.
+- **946 (Curse 6:66)** [op1]: `r6b/s`, the opulent room (1,4): **SEVERAL MALE RAKSHASAS GAMBLING ... DO YOU FLEE?
+  YES** (back to 2,4); 1,4 and 1,3 (once only); north off the map at 2,0: **YOU ARE HEADING TOWARD A LARGE RUINED
+  TEMPLE. CONTINUE? NO** (back to 1,0); again, **YES: THE DREAM-LIKE VOICE ... STILL CONTINUE? NO**. MATCH.
+- **Frames only `chk9058` (Curse 6:66 -> 6:67; main path)** [tp1, `tp.sh`]: `r6b/s` to 2,0, the temple's prompts
+  (NO, then YES and the voice's NO), then YES, YES: **AS YOU ENTER, YOU HEAR A VOICE. 'FINALLY YOU HAVE COME ...'**,
+  the bonds' walk, **TYRANTHRAXUS MAKES A SPEECH (JOURNAL ENTRY 48)**, the artifacts into the pool, Nameless'
+  unmasking, the parchment's phrase, to **MINIONS OF TYRANTHRAXUS RUSH TO ATTACK YOU** (a fight: no end save). 20
+  frames (3 s after each key in the scene): equal but the mini-map and the pictures' animation (Tyranthraxus'
+  lightning, the pool's swirl and candles: each seen in both phases on both sides). The first run (`old_tp1_a`) had
+  a step too few, so Y and N fell on the walking menu: **ours' N there is a lab key** (day / night, `LAB_KEYS`:
+  debug builds and lab runs only) and set the clock to 08:00; the original ignores N. Not a game difference; a check
+  whose keys press N at the walking menu would show it.
 - **The trial's screen (Curse 4:35):** the Lead's (b) (board 11:06): the original's bug C16 in
   docs/original-bugs.md; its leftover look with ORIGINAL'S BUGS on is not built (one save meets it).
 - **Left in 6.64:** fights only: the stairs' DESPOILERS (1,2 with [4ABA] under 128), the grave's thri-kreen (event
