@@ -172,6 +172,38 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 224: checks 885-889 (Curse: Moander's pit level 2 and level 1's last menus; Yulash's looters and a weak wall); Curse's PICK reads the record's thief skills (fixed)
+
+Lab `data/c224/lv2a`-`lv2c`, `lv1a`, `yu1`, `yu1t`.
+- **Level 2 shares level 1's map** (GEO3 block 17; ECL3.18 loads none of its own), so `gaps223.txt`'s squares for
+  3.18 are right. Its west half (x 0-7) has no way in from the stairs (15,14) or the capture square (11,1): events 2-7's
+  west squares, 13's 0,13-2,14, 16's 4,9 are dead there. 16 (the jewel cache, SEARCH on, 12,0) is past Mogion's door.
+- **Check 885 (Curse 3:18; text; main path):** p101n2_level2 (15,14 S), dice 11111111: 15,15 PICK, **14,15 THE MANGLED
+  REMAINS OF A DEAD ZHENTRIM FIGHTER, EXAMINE CORPSE: JOURNAL ENTRY 46 (17)**; **12,15 ALIAS GRABS ALWYN'S HAND ...
+  TATOO? EVADE (13: no text left: the glances line is cleared at once)**; 14,14 PICK, **YOU COME UPON SOME VEGEPYGMIES
+  ... COMBAT WAIT FLEE PARLAY (2), WAIT**; back to **15,14: STAIRS GOING UP ... NO (1)**. MATCH; frames equal but
+  ours' clock, which stands on row 14 when x and y both have two digits (main chat 118's mini-map layout, QoL).
+- **Check 886 (Curse 3:18; text; main path):** p101p2_p_slug_won (12,10 N): **12,4 ALIAS SAYS, 'THIS IS IT, THE
+  ENTRANCE TO THE ALTAR OF MOGION.' YOU SMELL VIOLETS (15)**; 11,7 PICK, **11,6 GIANT SLUGS APPEAR. ATTACK EVADE (9),
+  EVADE**; 11,7 PICK, **11,8 SHAMBLING MOUNDS ATTEMPT TO GET AWAY. COMBAT WAIT FLEE ADVANCE (7), WAIT**. MATCH.
+- **Check 887 (Curse 3:18; game state; main path):** from 886's end (`lv2b/F`): **13,9 YOU SEE VEGEPYGMIES IN THE
+  DISTANCE (4), FLEE** (stays: nothing to flee back from at range); 15,10's PICK fails, BASH; **15,11 mounds (6),
+  FLEE**; **11,13 mounds (5), WAIT**. MATCH.
+- **Check 888 (Curse 3:17; game state; main path):** from 884's end (`zk4/F`, 6,14 S): 6,9's PICK fails, BASH; **6,8
+  SOME SHAMBLING MOUNDS ARE ATTEMPTING TO PUSH YOU BACK (11), FLEE** (back to 6,9); 7,4 Alias' remark (18); 7,2's PICK
+  opens this time; **7,1 the mounds (12), WAIT**. MATCH: level 1's events all walked but 13 (slugs, 14's code) and 15
+  (the KAHEE force: a fight).
+- **Check 889 (Curse 3:16; game state; main path):** p101k3_barracks_ready (5,2 E): 3,6 THE GUARDS WAVE YOU THROUGH;
+  **4,11 A FILTHY GROUP ... COMBAT WAIT FLEE PARLAY (21), PARLAY, NICE: THE LOOTERS TELL WHAT THEY KNOW ... JOURNAL ENTRY
+  34; THE LOOTERS ATTEMPT TO LEAVE. LET THEM GO**; **0,10 DURGIN NOTICES THAT THE WALLS ARE VERY WEAK (32)**; 1,10 and
+  1,11 PICK, 1,12's fails, BASH; **0,13 the looters (19), FLEE** (back to 1,13). **DIFFERED** (game state; main path):
+  ours failed 1,11's pick and drew five more d100. The original's PickLock reads the member's stored thiefSkills
+  (Talonius' Curse explore.pas, read only): DURGIN's record holds open locks 79 (RecalcThiefSkills' extra 7 over the
+  tables' 72), and the d100 of 76 opened; ours worked the skill out from the tables. **Fixed:**
+  `PartyMember.thief_skill` reads the record's bytes (engine 0x77 + k) in Curse (RecordMap); Pool keeps the tables
+  (its PickLock reads the record too, v1.3; not seen to differ). The draw logs (`yu1t/ours_draws.txt`,
+  `orig_trace.txt`) agree to draw 19. MATCH after; frames mini-map only; the Curse list 187/187.
+
 ## Chat 223: checks 881-884 (Curse: Moander's pit, level 1: the vegepygmies, the shambling mounds, the giant slugs, Alias' remark); Pool's party list after a script's hits filmed (no change)
 
 Lab `data/c223/zk1`-`zk4`, `p25/`, `pos/gaps223.py`.
