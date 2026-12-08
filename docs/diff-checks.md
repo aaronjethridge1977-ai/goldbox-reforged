@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 225: checks 892-899, 901 (Curse: the Shrine's altar door and sealed temple; the Cave's water, gas spore, elf's pouch and Olive's ending; the ruins' thri-kreen and the queen's court); Curse's SPELL, PICTURE 255 and Blessed quarrels' plural fixed
+## Chat 225: checks 892-899, 901, 902 (Curse: the Shrine's altar door and sealed temple; the Cave's water, gas spore, elf's pouch and Olive's ending; the ruins' thri-kreen and the queen's court); Curse's SPELL, PICTURE 255, Blessed quarrels' plural and the square byte at a script's camp fixed
 
 Lab `data/c225/al1`, `ol1`, `cv1`, `gs1`, `gs2`, `ep1`, `bf1`, `ru1` (each mk.sh's work dir), made starts `gs/s`,
 `ep/s`, `bf/s` (README.txt in each), `pos.py` (the original's square and facing from DOSBox memory, Curse DS:7229-722B:
@@ -198,13 +198,13 @@ isn't the walk menu). Save cells in the made starts: engine addresses (the dis l
   ATTACK: the gas spore, 6d6 (DURGIN, NESSA 22)**. MATCH; **frame 6 differed (display):** after the hits the original
   leaves the place line blank (the script's PICTURE 255 and CALL 0x2E10), ours drew "S 00:35". Talonius' Curse
   EclPicture (read only): PICTURE 255 after a picture or a figure redraws the view itself and clears those two flags,
-  so the refresh after it finds only a move, turn, sky, load or the DAMAGE page's own mark. **Fixed** (c8dfda15, rule
+  so the refresh after it finds only a move, turn, sky, load or the DAMAGE page's own mark. **Fixed** (5e0ebf8e, rule
   `picture_off_clears_redraw`; `EclVM.ecl_gfx`, `dirty_kept`, `damage_seen`). A first version counted a treasure's
   COMBAT as a picture: the before/after frames showed 741 (the elf's pouch) losing "13,1" from its place line after the
   treasure; **DOSBox, 741's keys: "13,1 W 17:27"** (a second look: chat 206's 815, the same routine without the trap's
   hits or a take, held "W 17:31"), so only a PICTURE or a figure counts now (the original's eclGraphics, spriteShown).
   The instrumented run (`hl2/`, the Curse list on the final rule): 197/197 MATCH, 37 checks reach the changed path;
-  their frames before (5bb363ac) and after (`pic/`, ours only, a shot after every key): FRAMES_RESULT.
+  their frames before (5bb363ac) and after (`pic/`, ours only, a shot after every key): every frame that differs is the camp scene's or a picture's animation caught at another phase (`pic/camp.py`, `cls.py`), apart from the fixes themselves: 901's item line (12 BLESSED QUARRELS) and 895's place line; 895's after-run timed out at frame 114, so 895 was played whole with `scrb.sh` on the fixed tree (frame 6: no place line, as the original).
 - **Check 896 (Curse 4:34; text; main path):** `ep/s` (p105r1 with [4A09] = 127, [4A01] = 4: no random events), 36
   keys to 13,1: the elf's remains, EXAMINE, the pouch: **POKE AT POUCH (THE POUCH MOVES ...), CAST FIND TRAP (nobody
   has it: back to the menu; the same SPELL as 892), LEAVE** (the pouch reset). Curse's vertical menu moves by End /
@@ -228,6 +228,11 @@ isn't the walk menu). Save cells in the made starts: engine addresses (the dis l
   PrintItemString (Talonius, read only) keeps Pool's rules but its missiles' clause also skips word 49 = 135 (Blessed),
   as both skip Silver. **Fixed** (content/curse/game.json `missile_plural_skip`, `ItemNames.name_of`); every frame equal
   after.
+- **Check 902 (Combat Chat 129's, held for main; game state; new area; fixed):** Zhentil Keep's court, the lost
+  troops' fight at 4.32's 1,1, then 4.35's init puts the party in the cell (10,1, WRITE_MEM, no refresh) and opens the
+  camp. The save's square byte (0xC04F): the original 147 (1,1's: 0x80 | 19), ours 131 (10,1's): ours' camp (and save)
+  synced the byte for the new square. Talonius' Curse NewEclDone (read only) reads it before the init; camp and save
+  never read it again. **Fixed** (5c92720f, game.json `camp_keeps_square`); MATCH.
 - **Left:** 4.33: the hooded woman's NO (a fight after its text), the priests' fights (2, 3); 4.34: the other five
   random lines (the same routine as 894), the melee room (17, 18: a fight or nothing), the placed fights; 6.64: past
   2,11 the insects attack (a second band at 2,10: FLEE and PARLAY both fought under these dice), so 901 starts with
