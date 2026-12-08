@@ -318,6 +318,7 @@ func _ready() -> void:
 			_party.append(m)
 	_vm.party = _party
 	_vm.open_ahead = _open_ahead
+	_vm.pic_missing = _pic_not_found
 	_vm.msg_log = _msg_log
 	_msg_log.where = _log_where
 	_vm.tables = ClassTables.shared(_game_path)
@@ -1221,6 +1222,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _lost and event is InputEventKey:
 		get_viewport().set_input_as_handled()
 		_back_to_start()
+		return
+	if _pic_missing and event is InputEventKey:
+		# The PIC NOT FOUND pause (_pic_not_found): the key ends it, then the script's DELAY runs.
+		get_viewport().set_input_as_handled()
+		_pic_missing = false
+		_vm.pic_pause = false
+		_vm.resume()
+		_after_vm()
+		_show()
 		return
 	if _mode != Mode.WALK and event is InputEventKey and (event as InputEventKey).keycode == KEY_F3 \
 			and not ((event as InputEventKey).shift_pressed or (event as InputEventKey).ctrl_pressed \
@@ -2380,8 +2390,13 @@ func load_original_save(letter: String) -> bool:
 	# (0x4BE6 = 0) runs its saved script's init, and ECL1's init is the whole overland: it falls into the edge's loop and
 	# waits at its menu (DOSBox: "YOU ARE AT THE EDGE OF VOONLAR ..." with ENTER CITY JOURNEY ON CAMP SEARCH AREA). That
 	# wait stays; elsewhere the load ends the init as before.
-	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0 \
-			and not _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.NEW_ECL]):
+	# Main chat 226: Curse's GameLoop runs the loaded init through wherever the save was made (CallEclScript(vmRun[5])
+	# after EclInit; Talonius' Curse eclvm, read only), so a save from 4.35's cell loads straight into the trial's
+	# NOT GUILTY / GUILTY (DOSBox, check 902's original end save, slot F; ours showed the text under the walk menu).
+	# content/curse/game.json "save" load_init_waits.
+	var init_waits := _overland_flag_game() and (_vm.mem[EclVM.VIEW_3D] == 0 \
+			or bool(GameData.game().get("save", {}).get("load_init_waits", false)))
+	if not (init_waits and not _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.NEW_ECL]):
 		_vm.state = EclVM.State.DONE
 	else:
 		_load_chain = true       # the original's "loaded a saved game" until that init returns (_enter_script)
@@ -3422,7 +3437,8 @@ func _type_ahead_go() -> void:
 			_typed.caret_column = _typed.text.length()
 			_show()
 		return
-	if _mode == Mode.WALK and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.MENU] and _door_options == "" \
+	if _mode == Mode.WALK and (_vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.MENU] or _pic_missing) \
+			and _door_options == "" \
 			and not (_shop.visible or _sheet.visible or _combat.visible or _treasure.visible or _camp.visible \
 			or _temple.visible or _party_menu.visible or _battle_begins):
 		_unhandled_input(ev)
@@ -3508,6 +3524,9 @@ func _after_vm() -> void:
 		_message.text = ""
 	match _vm.state:
 		EclVM.State.WAIT:
+			if _vm.pic_pause:
+				_pic_missing = true      # the PIC NOT FOUND pause: a key resumes the script (_unhandled_input)
+				return
 			if not _busy:
 				_busy = true
 				_hold_started = Time.get_ticks_msec()
@@ -4731,6 +4750,24 @@ func _arrival_square_event() -> void:
 		_vm.text = keep
 
 
+## Main chat 226 (Combat 131's check 908; Talonius' Curse portrait.pas LoadAnimation and eclmenu.pas DisplayMonster,
+## read only): Curse loads an arriving figure's PIC from the current disk's PIC<n>.DAX only (the disk is the script set,
+## 0x6E12's); a block that isn't there prints PIC not found in yellow on row 24 (DisplayAndPause), waits for a key and
+## draws nothing, so the figure stays in the view. ECL5.51 B071's owl bears (PIC 49 is in PIC4, not PIC5). Ours took the
+## block from any PIC file. The VM asks this at the SPRITE_ADVANCE (EclVM.pic_missing; content/curse/ecl.json
+## pic_own_disk), keeps the figure (figure_kept) and waits (pic_pause) until a key.
+var _pic_missing := false
+
+
+func _pic_not_found(id: int) -> bool:
+	var name := "PIC%d.DAX" % _vm_file
+	if not _dax_cache.has(name):
+		var p := _game_path.path_join(name)
+		_dax_cache[name] = DaxFile.open(p) if GameData.exists(p) else null
+	var dax: DaxFile = _dax_cache[name]
+	return not (dax != null and dax.blocks.has(id))
+
+
 ## Frames of sprite `id` (SPRIT files, preferring the current script's file number).
 func _sprite_frames(id: int) -> Array:
 	var key := "%d:%d" % [_vm_file, id]
@@ -5314,6 +5351,9 @@ func _draw_screen() -> void:
 		_screen.update()
 	elif note24:
 		_screen.text(0, 24, _row24_note, _row24_colour)
+		_screen.update()
+	elif _pic_missing:
+		_screen.text(0, 24, "PIC NOT FOUND".rpad(40), GameScreen.YELLOW)
 		_screen.update()
 	elif press24:
 		var prompt := String(_vm.menu[0]) if not _vm.menu.is_empty() else EclVM.PRESS_TO_CONTINUE

@@ -141,6 +141,10 @@ var menu_question := ""
 ## menu) and a Callable giving how many open squares lie ahead (0..2).
 var party: Array = []
 var open_ahead: Callable
+## Main chat 226: set by the game, true when PIC block `id` isn't in the current disk's PIC file (Curse's
+## pic_own_disk: the figure's arrival then pauses on PIC NOT FOUND instead of drawing; see SPRITE_ADVANCE).
+var pic_missing: Callable
+var pic_pause := false           # the PIC NOT FOUND pause: a WAIT that a key ends (main)
 var _menu_kind := ""             # "", "encounter", "parlay", "who" or "press" (a key to go on)
 const PRESS_TO_CONTINUE := "PRESS <ENTER>/<RETURN> TO CONTINUE"
 ## row24_left when a step's script runs: the walking menu the step left on row 24 (chat 117, DOSBox: 2:15's garden;
@@ -251,6 +255,7 @@ func fork(cov: ScriptCoverage) -> EclVM:
 	f.square_info = square_info
 	f.wall_info = wall_info
 	f.open_ahead = open_ahead
+	f.pic_missing = pic_missing
 	f.tables = tables
 	var copies: Array = []
 	for m in party:
@@ -2010,11 +2015,27 @@ func _exec(ins: Dictionary) -> void:
 				write_byte(APPROACH_DISTANCE, read_byte(APPROACH_DISTANCE) - 1)
 			sprite_distance = read_byte(APPROACH_DISTANCE)
 			sprite_hidden = picture_up and sprite_distance > 0
+			# Main chat 226 (Combat 131's check 908, the Wizard's Tower's owl bears, ECL5.51 B06B: WRITE_MEM 49, [6DE1],
+			# SPRITE_START 49, 2, 49, WRITE_MEM 255, [6DE1], two ADVANCEs): DisplayMonster reads the head cell when
+			# it runs, so the figure that reaches the party here is a plain PIC if the cell is 255 now, whatever it
+			# was at the START (Talonius' Curse and Pool v1.3 eclmenu.pas DisplayMonster, read only). Ours kept
+			# START's head (a HEAD/BODY portrait).
+			sprite_head = read_byte(PICTURE_HEAD)
 			# Reaching the party it becomes their picture at once (chat 40, DOSBox: the Slums'
 			# orcs, 2:20 0x9E22 START at 1, ADVANCE, PRINT: the orc's picture with the text and
 			# under A BATTLE BEGINS...; ours drew the nearest figure frame, then the corridor).
 			if sprite_distance == 0:
-				_arrived()
+				# Curse's PIC NOT FOUND (main chat 226, check 908; Talonius' Curse portrait.pas LoadAnimation, read
+				# only): a plain PIC (head 255) not on the current disk prints the line, waits for a key and draws
+				# nothing, so the figure stays (main.gd _pic_not_found).
+				if sprite_head == 255 and not on_overland and EclScript.rule("pic_own_disk") and pic_missing.is_valid() \
+						and bool(pic_missing.call(sprite_picture)):
+					figure_kept = true
+					pic_pause = true
+					state = State.WAIT
+					delay_chars = 0
+				else:
+					_arrived()
 		"SPRITE_OFF":
 			if _wait_typing():
 				return
