@@ -172,6 +172,50 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 228: checks 949-951, 954-957, 959, 960 (Curse 6:67, the temple, non-fight: the stairs, the rest, the storeroom, the doors that resist, the bedroom's NO, the kitchen; Curse 6:69, the wilderness' ruins: ABOUT TO LEAVE, the paired doors); the lab keys off under the editor
+
+Lab `data/c228/` (`data/c227/cp228.py`). **The lab keys (the Lead, 13:09):** ours' walking-screen test keys (N the
+clock, O, B, F4, F9, F12, G, Tab, Shift+M) answered in any debug build, so a stray N moved Jeremy's clock in the
+editor. Now (08726498) they answer with `--lab` or `GBR_LAB=1`, or in a debug build started from the command line
+(every lab launcher and check); never in a release build and never in a game the editor runs (its debugger attached:
+`EngineDebugger.is_active()`, true in a game run from the editor, false from the command line; tried both ways on
+4.7.2). No launcher changed. Gate: fast 66/66, the Curse list (curse_list39) 244/244.
+Made starts by `mkst.py` (README.txt in each): `ps/s` (dm2/F, 943's end in 6.67's kitchen, with [4A00] 1: after the
+entrance scene, the step's rolls on), `ps2/s` (ps/s with [4ABD] 1), `ps3/s` (ps/s with [4A07] 0: come in by the
+front), `city7` (city5 with [4A9B], [4A9C] 7). **6.67's map holds both floors** (the upper floor is its west and north
+part: the stairs 10,7 and 2,5 join them). Before the scene ([4A00] 0) the step's event 0 rolls nothing, so the walks
+there are free of bands. **No difference found:** every save equal the original's byte for byte; every frame equal but
+the mini-map, the campfire (950) and the overland marker's blink (959).
+- **949 (Curse 6:67)** [su1]: dm2/F, by 13,14-13,8 and 12,7 to 10,7 (event 23): **STAIRS LEAD UP HERE. DO YOU WANT
+  TO GO UP? NO**; 9,7 and back: **YES**: the upper floor at 2,5 N. MATCH.
+- **950 (Curse 6:67)** [rs1]: dm2/F, ENCAMP, REST, HOURS ADD, REST: **YOUR BANDS WILL NOT LET YOU REST** (on rest
+  [6DD2] 1, [6DD3] 100: the original leaves camp after 5 minutes); up x=13 to the storeroom (14,4, event 17): **RATS
+  SKITTER UNDER BAGS ... FOOD STOREROOM**; 13,4 and back (once only). MATCH; frames 1-3: the campfire.
+- **951 (Curse 6:67)** [sd1]: 949's end (2,5 N), 2,3 north (event 25, [4A00] 0): **THIS DOOR RESISTS ALL ATTEMPTS TO
+  BE OPENED**; back to 2,5 (event 24): **STAIRS LEAD DOWN HERE. DO YOU WANT TO DESCEND? NO**; 2,4 and back: **YES**
+  (10,7 S). MATCH.
+- **954 (Curse 6:67)** [bd1]: dm2/F, the office (12,12): THIS ROOM HAS BEEN CONVERTED TO AN OFFICE; the bedroom
+  (10,12): **DO YOU WANT TO LOOT THE ROOM? NO** (737 took YES); 9,12 and 10,12 again (once only). MATCH.
+- **955, 956 (Curse 6:67)** [fd1, wd1]: `ps/s`, by 13,10, 7,10 and 7,11-7,15 (the scene's squares quiet after it) to
+  the front door (6,15, event 1) south; from there by 6,11, 5,11 and 5,10 to 0,10 (event 6) west: **THIS DOOR RESISTS
+  ALL ATTEMPTS TO BE OPENED** both. MATCH. (Each walk stays under 16 steps on event 0: under 11111111 the first band
+  rolls at the 16th, 13,8 on the x=13 corridor.)
+- **957 (Curse 6:67)** [kt1]: `ps3/s`, 15,15 (event 13 quiet with [4A07] 0), the kitchen (13,14, event 12): **YOU
+  HAVE COME INTO THE KITCHEN. SLAVES DIVE UNDER TABLES ...**; 14,14 and 13,14 again (once only). MATCH.
+- **959 (Curse 6:69)** [lv1]: `city11` (Hillsfar's edge), SEARCH AREA: YOU HAVE FOUND AN EERIE BLOCK OF RUINS (11,14
+  E); west: **YOU ARE ABOUT TO LEAVE. DO YOU WANT TO? NO**; 14,13 north -> 2,13, 2,12, 2,13 south -> 14,13 (the
+  paired doors: the square's value indexes the city's table, engine 0xA363, at address - 0x9900 + 2 in the block); back to
+  11,14, west, **YES**: Hillsfar's edge (NEW_ECL 81). MATCH; frame 13: the overland marker's blink.
+- **960 (Curse 6:69)** [lv2]: `city7`: **YOU FOUND SOME RUINS** (6,10 E), west: ABOUT TO LEAVE, NO; north to 6,6, east
+  to 9,6; 9,6 north -> 2,13, 2,12, 2,13 south -> 9,6, 9,7. MATCH.
+- **Left in 6.67:** the step's random lines after the scene (THE HELM OF DRAGONS SHOWS TYRANTHRAXUS ..., 5%; THE BONDS
+  ARE WIGGLING ..., 5%) and THE MONSTERS LOOK CONFUSED AND WANDER AWAY ([4ABD] 1, the 6.66 rakshasa's PARLAY, then
+  half the bands): under 11111111 a band (a fight) came first in four walks (`ps/s`, `ps2/s`, after one and two
+  rests); event 20 (8,0: an empty line after an arrival with [C04B] 8); the fights.
+- **Left in 6.69:** the false doors (city 7: 9,2, 14,2, 2,4, and 5,5 unless [4A03] 5) and the conditional pairs (by
+  [4A03], the walk's counter), SEARCH's PATH OUT (random), the notes, the priest and the pirates (ATTACK / LEAVE), the
+  map and the pinnace ([4A24], [4A25]).
+
 ## Chat 227: checks 925-929, 931-936, 938-948 and frames-only 9058 (Curse 6:64: the queen's way and the tower's spirit; the shadowy figure's WAIT and FLEE; the knights' three talks; the insects' question by ADVANCE; the ruins' exits. Curse 6:66: Tirsheya, the dying man, the sewer grate, the plaza, the margoyles, the opulent room, the graveyard and the temple's prompts; the temple's entrance scene); the trial's screen listed as the original's bug C16
 
 Lab `data/c227/` (`data/c226/cp227.py`). Made starts by `mkst.py` (README.txt in each): `qn/s` (sp1/F, 916's end,
