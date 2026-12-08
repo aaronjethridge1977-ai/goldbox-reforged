@@ -2223,9 +2223,15 @@ func resolve_pending(i: int) -> bool:
 			return true
 		cell = plan.cell
 		picked = plan.picked
+		# The computer's turn casts the begun spell with it still marked as being cast (only a player's turn clears the
+		# mark first; the turn's end does it here), so a caster its own spell wounds "LOST A SPELL" and forgets another
+		# copy (Pool v1.3 and Curse combatai.pas, combat.pas, fxengine.pas, read only). DOSBox, check 923 (the Pit level
+		# 2's shambling mounds): FAELAR's begun Fireball caught him; his next spell list one shorter (d10, ours d11).
+		me.pending = p
 	me.resolving = true
 	cast(i, id, cell, picked)
 	me.resolving = false
+	me.pending = {}
 	return true
 
 

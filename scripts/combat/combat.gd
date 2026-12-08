@@ -1072,6 +1072,11 @@ func _banished(i: int, j: int, missile: GameItem, how: String = "") -> bool:
 ## the shot came from (null: the launcher's own, e.g. a sling's stone).
 func _spend_shot(am: PartyMember) -> GameItem:
 	var gone := am.use_shot()
+	# The ranged attack ends with the shooter's stats worked out again (Pool v1.3 and Curse cbtacts.pas, RecalcStats
+	# after the shot, read only): the lighter load can raise its movement mid-fight, which the morale tests' speeds read.
+	# DOSBox, check 923 (the Pit level 2's shambling mounds): FAELAR's arrows took him from 6 to 9 (the original's save
+	# after the fight); at draw 6357 a mound, speed 6, didn't run from a party now with a 9, where ours ran.
+	am.movement = am.cached_move()
 	if gone != null and types != null:
 		if (types.flags(gone.type) & 0x14) == 0x14:
 			var copy := gone.copy()
