@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 140 (2026-12-07): Silver Blades stretch 6: the Dungeon, levels 10-8
+## Player 140 (2026-12-07): Silver Blades stretch 6: the Dungeon, levels 10-7 (finished)
 
 - Lab `~/gbr/player_lab/p140/` (copied from p139, paths changed). **The Dungeon's first block (ECL2 64 on GEO2 64) is
   one 16x16 map with four "levels" side by side** (*code*, ECL2 64's on-move 0x8172 and its table at 0x9D50; *seen*):
@@ -1336,6 +1336,13 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Lightning Bolts); Feeblemind (INT and WIS 3) stops a cleric's MEMORIZE and CAST outright, the cleric's Heal spell
   doesn't lift it, the town temple's HEAL does (free; no message shows); the treasure of a random-table fight is
   rolled again on a replay.
+- Later: `here.sh LOG` (fight the encounter on screen now: Enter through a menu, ppat plan, ctl, cont.sh). **`won.sh`
+  doesn't FIX** (its camp keys save): KELVAN walked at 0 HP, unconscious, from the hulks to town; run `E F` after it.
+  `dfight.sh` can stop with "foes still standing" when ctl leaves the screen on GUARD DELAY QUIT: `cont.sh LOG` carries
+  the fight on. A `restall.sh` started from the MAGIC submenu (CAST MEMORIZE ...) can't memorize: start from the camp
+  menu. Lockpicks: `P` at "LOCKED. BASH PICK EXIT" until it opens (four or five tries). The cleric loadouts in
+  `missing.py` carry three Resist Fire each now (a slot frees only when its spell is cast: the torture room's Hold
+  Persons made the room).
 
 ## Player 139 (2026-12-07): the memorize fault fixed; Silver Blades stretch 5: Mines 9-10
 

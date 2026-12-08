@@ -289,7 +289,28 @@ unconscious only (0x4C7D bit 16 set; 0x4CD9 = 0: the hole, event 62 on (15,11)-(
 Dungeon, ECL2 64). **Stretch 5 finished.** XP after: GARRET 818,532, DURGIN 344,634, KELVAN 557,589, ALWYN 734,100,
 TOMAS 770,025, NESSA 754,023. The mirrors stay readied (shields carried): put the shields back where no gazer is
 expected. Last save **`p2start/p139z_m10_breach`** (slot H: Mine 10, 13,15, half 0, full HP; spells partly spent).
-Next: stretch 6 (the Dungeon).
+**Stretch 6, the Dungeon levels 10-7 (Player 140, *seen* and *code*: ECL2 64 on GEO2 64):** the first block is **one
+16x16 map with four levels side by side** (10: x 0-3, 9: x 4-7, 8: x 8-11, 7: x 12-15; 0x4C87 the level shown); the
+stairs are a press into the wall on the riddle squares: (3,0) N to 9, (7,15) S to 8, (11,0) N to 7, (12,0) N to ECL2 65
+(stretch 7); (15,7) E is ECL2 68 (the seven worms' side: don't press east there); (0,12-15) W is Mine 10. **The four
+riddles, answered** (+20,000 each): YOUR HEART (3,0), YOUR WORD (7,15), YOUR BREATH (11,0), RIVER (12,0). **The
+teleporters** (+30,000 each on first find): level 10's (3,6) to the Well's (8,14) and back; level 8's (8,11) to the
+Well's (1,8); the town by the Well's 1,1. Fights: **level 10:** six driders (2,13-14; five tries: their round-1
+Lightning Bolts kill a cleric before NESSA acts; won by Fireballs, the fighters charging), four driders and a medusa
+(0,6; first try), two medusae and two basilisks (1-3; first try), **the portal's six driders, two necromancers and a BC
+wizard (1-2,5-6; lost four, a fifth with a lab fault, then won at once with NESSA's Death Spell** after training her to magic-user 12: the
+"Dungeon 6" loot, three Bracers); **level 9:** the torture illusion (6-7,2-3: five driders, two necromancers, a medusa;
+won; **TOMAS was feebleminded**: no CAST or MEMORIZE, the cleric's Heal spell doesn't lift it, the town temple's HEAL
+does), its loot **Plate Mail +3 and Shield +3 (TOMAS, AC 0)**, a Composite Long Bow +2 (KELVAN); **five pyro-hydras**
+(4-5,9-10: Resist Fire on four, Hold Monsters, Ice Storms, Cones; won on the first try, twice); the gas trap's treasure
+(5,13; the trap went off unseen, small damage); **level 8:** a mage and six basilisks (8,10; ATTACK; the level's map);
+**level 7:** five umber hulks (12-13,13-14; first try), **the Brass Key** (12,15; the Amulet shows it; +25,000). The
+gyno-sphinx (12,6-7) left alone (optional; her tithe is 10% of the money). **Trained** (town hall, by level 8's
+teleporter): NESSA magic-user 12 (Death Spell learnt; on an earlier trip), GARRET fighter 12, DURGIN thief 12, ALWYN and
+TOMAS cleric 12; KELVAN not yet. XP after: GARRET 1,017,084, DURGIN 442,383, KELVAN 700,057, ALWYN 932,652, TOMAS
+967,907, NESSA 952,575. Reloads: 13 (eight lost fights, one lab fault, two round-1 restarts, two replays for floor loot). Last save
+**`p2start/p140zh_town_trained`** (slot H: town 7,7, rested, every caster memorized at the new levels). Next: stretch 7
+(ECL2 65 by level 8's teleporter and the stairs, or level 7's (12,0) north).
 
 ## In short
 
