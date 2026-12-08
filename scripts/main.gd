@@ -137,11 +137,13 @@ var _screen: GameScreen
 var _dev_view := false
 ## The walking screen's test keys (Player 17's request, chat 50): N the clock, O the wall slots, B a test fight,
 ## Shift+M the monsters' sheet, F4 the script dump, F9 a capture, F12 the developer view, G go to (and "ending"),
-## Tab the picture and map viewer. None is the original's; they answer only in a debug build (the editor: the lab,
-## the checks) or with --lab, never in a release build. --player-keys turns them off in a debug build too (the
-## lab's key sweep).
-static var lab_keys := "--lab" in OS.get_cmdline_user_args() \
-		or (OS.is_debug_build() and not "--player-keys" in OS.get_cmdline_user_args())
+## Tab the picture and map viewer. None is the original's; they answer only in lab runs: --lab or GBR_LAB=1, or a
+## debug build started from the command line (every lab launcher and check), never in a release build and never in
+## a game the editor runs (its debugger is attached: Jeremy plays there, and a stray N moved his clock; the Lead,
+## 2026-12-08 13:09). --player-keys turns them off in a lab run too (the lab's key sweep).
+static var lab_keys := "--lab" in OS.get_cmdline_user_args() or OS.get_environment("GBR_LAB") == "1" \
+		or (OS.is_debug_build() and not EngineDebugger.is_active()
+			and not "--player-keys" in OS.get_cmdline_user_args())
 const LAB_KEYS := [KEY_N, KEY_O, KEY_B, KEY_F4, KEY_F9, KEY_F12, KEY_G]
 var _view_img: Image
 var _arrival_held: Image = null    # the old area's view while a Curse arrival's init waits (main chat 194)
