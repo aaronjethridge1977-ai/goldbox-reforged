@@ -370,6 +370,9 @@ func start_round() -> void:
 		# dropped (not forgotten), and a wounded figure may cast again.
 		c["pending"] = {}
 		c["no_spells"] = false
+		# The sides as the round starts (both games' CountTeams, DS:0x6814): a figure that changes sides in the round (a
+		# berserk, a charm) is still counted on its old side till the round's end (CombatSpells._enemy_left).
+		c["round_team"] = int(c.team)
 		c["no_items"] = false      # combat byte +2 (Combat Chat 33: the cough clears it)
 		c.erase("kept_attacks")
 		c.erase("kept_moves")
