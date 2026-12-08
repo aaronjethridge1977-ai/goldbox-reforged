@@ -1316,6 +1316,34 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 141 (2026-12-08): Silver Blades stretch 7: the Dungeon, levels 6-3 (ECL2 65)
+
+- Lab `~/gbr/player_lab/p141/` (copied from p140, paths changed). **ECL2 65 on GEO2 65 is again one map with four
+  levels** (*code*: on-move 0x8107, table at 0x9DDD, x / y / level; *seen*): 6 is the bottom-left quarter, 5 the
+  bottom-right, 4 and 3 share the top half (3 = the east part and (5,6)'s corridor). Stairs (a press into the wall on
+  the riddle squares): (7,10) E -> (15,10) level 5; (15,10) W back; (8,15) S -> (4,4) level 4; (4,4) N back; (3,9) E
+  -> (5,6) level 3; (5,6) W back; (13,9) W -> ECL2 66; (1,10) S -> ECL2 64 (the arrival from 64's (12,0)). Riddles:
+  WATER (7,10), SILENCE (8,15), WIND (3,9), FIRE (13,9) (+20,000 each). The teleporter (6,3) (reached from level 4's
+  side only) <-> the Well's (14,8); the Well's (1,1) portal to town.
+- **ECL2 68 is the Drider Base, not the seven worms** (*code*: Sir Deric, Stiffbeard, the chained skeleton's chain
+  mail, the iron golem's password DREADLORD, the driders' barracks): Player 140's note on level 7's (15,7) E was wrong.
+  **The seven purple worms are ECL2 66's event 30 at (0,14)**, the only way to the crevasses' tunnel (event 31 at
+  (2,15), S -> ECL3 80); FLEE puts the party back.
+- New: `evg.py` (a GEO2 block's event numbers), `wf.sh TAG` (won.sh, then camp FIX until everyone is at full HP, then
+  save), `armory.sh` (65's armory: hulks then hydras), `totown65.sh` (level 3 to town by the teleporter), `inv3.py`
+  (items with plus, price, weight: the item names on screen carry no plus), `trade.py N TO` (an item to a member;
+  **the TRADE target is picked by Up/Down from where the light last was, and S selects: Enter is EXIT**). `tgo.sh`
+  picks locks (`P` at LOCKED) and takes 25 steps; `dfight.sh` takes `BLK`; its BUFF loop no longer clobbers the try
+  counter (`WON try TOMAS`).
+- **Silver (seen):** camp **FIX raises the dead** with a memorized Raise Dead (VALA after the mages' fight: CON 18 ->
+  17); a member killed is "dying" (st 5) at the fight's end and unconscious (st 4) after it; **an NPC can't SELL** in
+  a shop (VALA: READY DROP JOIN ID); **a member can't DROP while unconscious**; the training hall's magic-user pick
+  ("CHOOSE SPELL: LEARN") takes the lit spell on Enter: **a script that Enters through the hall's screens picks a
+  spell by itself** (NESSA learnt Shocking Grasp: reloaded, Globe of Invulnerability picked). `sell.py` sells every
+  unready match (KELVAN's two Composite Long Bows +2, his own included: a loss).
+- **Background fights need `timeout` on the Bash call** (the default ends them at 10 minutes, mid-fight: the hydras' fight
+  was carried on with `cont.sh`).
+
 ## Player 140 (2026-12-07): Silver Blades stretch 6: the Dungeon, levels 10-7 (finished)
 
 - Lab `~/gbr/player_lab/p140/` (copied from p139, paths changed). **The Dungeon's first block (ECL2 64 on GEO2 64) is
