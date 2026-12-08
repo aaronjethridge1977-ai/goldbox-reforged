@@ -292,7 +292,7 @@ expected. Last save **`p2start/p139z_m10_breach`** (slot H: Mine 10, 13,15, half
 **Stretch 6, the Dungeon levels 10-7 (Player 140, *seen* and *code*: ECL2 64 on GEO2 64):** the first block is **one
 16x16 map with four levels side by side** (10: x 0-3, 9: x 4-7, 8: x 8-11, 7: x 12-15; 0x4C87 the level shown); the
 stairs are a press into the wall on the riddle squares: (3,0) N to 9, (7,15) S to 8, (11,0) N to 7, (12,0) N to ECL2 65
-(stretch 7); (15,7) E is ECL2 68 (the seven worms' side: don't press east there); (0,12-15) W is Mine 10. **The four
+(stretch 7); (15,7) E is ECL2 68 (the Drider Base, Player 141's correction: not the seven worms, which are in ECL2 66); (0,12-15) W is Mine 10. **The four
 riddles, answered** (+20,000 each): YOUR HEART (3,0), YOUR WORD (7,15), YOUR BREATH (11,0), RIVER (12,0). **The
 teleporters** (+30,000 each on first find): level 10's (3,6) to the Well's (8,14) and back; level 8's (8,11) to the
 Well's (1,8); the town by the Well's 1,1. Fights: **level 10:** six driders (2,13-14; five tries: their round-1
@@ -311,6 +311,23 @@ TOMAS cleric 12; KELVAN not yet. XP after: GARRET 1,017,084, DURGIN 442,383, KEL
 967,907, NESSA 952,575. Reloads: 13 (eight lost fights, one lab fault, two round-1 restarts, two replays for floor loot). Last save
 **`p2start/p140zh_town_trained`** (slot H: town 7,7, rested, every caster memorized at the new levels). Next: stretch 7
 (ECL2 65 by level 8's teleporter and the stairs, or level 7's (12,0) north).
+**Stretch 7, the Dungeon levels 6-1 and the Drider Base (Player 141, *seen* and *code*: ECL2 65, 66, 68):** ECL2 65 is
+levels 6-3 side by side like 64; riddles WATER (7,10), SILENCE (8,15), WIND (3,9), FIRE (13,9: on to ECL2 66); level 4's
+teleporter (6,3) links to the Well's (14,8). **Won in 65:** hulks, medusae, medusae and ettins, the caged sphinx freed,
+driders and ettins, two fire-giant bands, **the Silver Key's six hydras** (Bracers AC 2 to NESSA, a Wand of Paralysis),
+mages and medusae, the armory (hulks, then hydras: Shield +4, Plate +3 to KELVAN, Long Sword +3, Flail +4 to TOMAS).
+**Trained** in town: KELVAN ranger 11, TOMAS cleric 13, NESSA magic-user 13 (Globe of Invulnerability). **ECL2 66 level 2
+won:** hulks, a patrol, **the blind mage (AGAINST; password NACACIA; his cache at 12,6: Quarterstaff +4, Darts +3,
+Scimitar +4, Staff Sling +3, a wand)**, the trap illusion, six hydras' treasure, five fire giants and three
+necromancers, the screaming image. **Set aside (Lead asked, board 11:21): level 1's door guards (3,15: 7 ettins, 3 BC
+necromancers, 2 BC wizards), nine losses**; they stand before the Gold Key's worms and the crevasses' tunnel (ECL3 80).
+**ECL2 68 is the Drider Base** (64 level 7's (15,7) E; not the worms): Sir Deric joined (Chain +3 from the chained
+skeleton, AC 0); the iron golem (10,7; WHO IS THY MASTER: DREADLORD; it asks every pass) killed; the guard station's
+eight BC veterans won; **the meeting room (5,9: 6 veterans, 5 driders, 4 necromancers), the only way to the summoning
+room (Sir Deric's mission), three losses, set aside.** XP: GARRET 1,259,228, DURGIN 548,498, KELVAN 952,454, ALWYN
+1,097,590, TOMAS 1,277,102, NESSA 1,261,770, VALA 2,046,296, SIR DERIC 604,386. Every pack is full (16): sell on the next
+town visit. Saves **`p2start/p141ak_d1_door`** (before the door guards) and **`p2start/p141ap_db_guardst`** (slot H: the
+Drider Base 6,8, after the guard station).
 
 ## In short
 

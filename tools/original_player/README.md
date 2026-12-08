@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 141 (2026-12-08): Silver Blades stretch 7: the Dungeon, levels 6-3 (ECL2 65)
+## Player 141 (2026-12-08): Silver Blades stretch 7: the Dungeon levels 6-2 won; level 1's door guards and the Drider Base's meeting room set aside
 
 - Lab `~/gbr/player_lab/p141/` (copied from p140, paths changed). **ECL2 65 on GEO2 65 is again one map with four
   levels** (*code*: on-move 0x8107, table at 0x9DDD, x / y / level; *seen*): 6 is the bottom-left quarter, 5 the
@@ -1342,7 +1342,31 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   spell by itself** (NESSA learnt Shocking Grasp: reloaded, Globe of Invulnerability picked). `sell.py` sells every
   unready match (KELVAN's two Composite Long Bows +2, his own included: a loss).
 - **Background fights need `timeout` on the Bash call** (the default ends them at 10 minutes, mid-fight: the hydras' fight
-  was carried on with `cont.sh`).
+  was carried on with `cont.sh`). **Wait for a fight job's FINISHED line, not its first "wiped"**: a job with tries
+  left kept reloading and walking while the Player drove the game by hand (two runs pressing keys into one DOSBox; a
+  try was lost and the hand walk typed into the camp menu). After a lost last try the game sits on the main menu:
+  reload before any walking script (one typed into CREATE CHARACTER; nothing saved).
+- **ECL2 66 (levels 2-1, *code* and *seen*):** arrival (0,7) level 2; (15,0) N -> (15,8) level 1 and back S; (0,7) E
+  -> 65. Level 2: five umber hulks (2-3,7), the blind mage (7-10,6: AGAINST, with the Amulet: journal 13, 52, the word
+  NACACIA, +5,000), his cache at (12,6) (NACACIA: Quarterstaff +4, Darts +3, Scimitar +4, Staff Sling +3, a wand), the
+  trap illusion (4,0: DURGIN disarms; scrolls), six hydras' "large treasure" (0-1,0-1: 1,000 platinum, minor items),
+  five fire giants and three necromancers (12-13,0-1), the screaming image (15,3: ATTACK IMAGE), random fire-giant
+  patrols; the hydra gate (12,7) and its seven hydras (0-1,2-3) left alone. **Level 1: the Gold Key's worms (2-3,11-12)
+  and the crevasses' tunnel (2,15) are reached only through the door guards at (3,15)** (event 26: 7 ettins, 3 BC
+  necromancers, 2 BC wizards), then more guards at (1,10) (6 fire giants, 3 mages) and the fleeing giants (1,8, LET
+  THEM PASS). **The guards: nine losses, set aside for the Lead** (board, 11:21).
+- **ECL2 68, the Drider Base (*code* and *seen*):** entry (7,15) from 64's level 7 (15,7) E; Sir Deric there (BE
+  FRIENDLY, YES: an NPC, AC 8, 70 HP; Chain Mail +3 from the chained skeleton (14,13) made him AC 0). **The iron golem
+  at (10,7) asks WHO IS THY MASTER every time the party passes** (DREADLORD lets it by; a script that Enters through it
+  starts the fight: one golem, killed by the +3 and +4 weapons). Monster 68 is the BC VETERAN: the guard station (6,8)
+  (eight of them) won. **The summoning room (1,7: Stiffbeard, Sir Deric's mission) is reached only through the meeting
+  room (5,9: 6 veterans, 5 driders, 4 necromancers): three losses, set aside.** The Well's (1,8) portal leads to 64's
+  level 8 (8,11) (*seen*): the short way to the Drider Base.
+- New (later): `NOR1=1` in dfight.sh plays on after a bad round 1 instead of restarting; `np.py` knows SIR DERIC (the
+  fight tools aimed at him as a foe: ATTACK ALLY); **ctl.py: a spell whose planned targets aren't in the game's aim
+  list now takes any live, unheld foe in it** (NESSA's Hold Monsters found none at the door guards and the spell was
+  dropped); `drop.py MEMBER N...` (drop on the treasure menu; a readied item is unreadied first); `from66.sh`, `tod3.sh`
+  (routes). `takelight.py` hangs when only an NPC has room (wf.sh timed out: leave and FIX by hand).
 
 ## Player 140 (2026-12-07): Silver Blades stretch 6: the Dungeon, levels 10-7 (finished)
 
