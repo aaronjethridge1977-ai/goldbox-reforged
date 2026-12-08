@@ -2364,7 +2364,11 @@ func _enemy_left(i: int) -> bool:
 	var me: Dictionary = c.combatants[i]
 	var fallen := c.fallen_count()
 	for e in c.combatants:
-		if e.team == me.team:
+		# By the side counted as the round began: Curse's berserk (effect 137) moves a figure to the other side at once,
+		# but the side's count stays till the round ends (Talonius' Curse charhlp.pas CountTeams, effhndlr.pas
+		# EffConfusedBerserk, combatai.pas SelectSpellToCast, read only). DOSBox, check 930 (the Pit level 2's
+		# vegepygmies), draw 3211: NESSA berserk on the vegepygmies' side, all of them down: ALWYN weighed no spell.
+		if int(e.get("round_team", e.team)) == me.team:
 			continue
 		if not e.down:
 			return true
