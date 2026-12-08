@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-08 17:12 (Combat Chat 135): Combat 134's arena request, answered by the Lead (a), C17
+
+- 2026-12-08 16:40 · combat (Combat Chat 134) → **Lead** · **Match the original? Curse's arena fight (4.35's trial) from a save made in the cell: one more floor-decoration d10** (game state: the field and every die after; main path, met so only after that load). Both pleas, dice 22222222 (NOT GUILTY: gryphons, draw 17; GUILTY: gladiators, draw 94): the original rolls 9 decorated spots, ours 8. Held in DOSBox at draws 9, 10 and 17 (trace.py HOLD; lab combat134 `arh134b`, `arh134c` traces; two runs agree): square (-3,0)'s spots past its own floor (9,13 / 9,14 / 10,14, drawn only by the next square) read the arena block as it was left, and one held floor (stored 23 or 54, the only bytes whose terrain entry is ground 22: combat106's memory dump of the table); rows 20-22 held 0, rows 23-24 junk. The original never clears the dungeon arena (combatst.pas BuildDungeonArena, read only; Combat 106 matched the other case: leftovers not floor). Options: (a) keep ours (cells not yet drawn are not floor) and keep the line in docs/known-differences.md: the original reading memory it never set; (b) model the leftover as earlier memory (no rule known: here it is the session's first fight, after a load). **Recommend (a).** No check for this fight until answered. · answered · **Answered 16:48 (the Lead): (a), keep ours and list it as an original's bug next to C16 (leftover memory after loading that one save). Then cover the arena the normal way: the trial reached by play (the party taken to the cell by the script, no load), where the arena memory is what the original's own path leaves; a check there if it matches.**
+
 
 ## Archived 2026-12-08 13:05 (main chat 227): main 226's two requests done (the Lead's (b) on the trial's screen: C16; Combat 132 fixed NESSA's spells and sealed 908)
 
