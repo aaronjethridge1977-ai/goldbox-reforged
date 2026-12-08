@@ -158,6 +158,9 @@ static func press_text() -> String:
 ## - spell_searches_party: SPELL looks through every member's record bytes 0x1F..0x83 (slots 1-101) for the id, after
 ##   any op; nobody: slot 255 and the last member's index (EclSpell; check 892). Pool's (chat 62): only the first
 ##   member's, and after an ON_GOTO / ON_GOSUB slot 1 of member 0 without a look.
+## - picture_off_clears_redraw: PICTURE 255 after a picture or figure clears their redraw flags (it redraws the view
+##   itself), so a refresh CALL after it leaves a DAMAGE-blanked place line blank (EclPicture; check 895); a COMBAT is no
+##   picture there (check 741). Pool not seen: off.
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))
