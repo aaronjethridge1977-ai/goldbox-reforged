@@ -2067,7 +2067,7 @@ func _save_original(letter: String) -> bool:
 		_party_menu.save_failed = true
 		return false
 	if not _vm.on_overland:
-		_sync_position_to_vm(_facing)
+		_sync_position_to_vm(_facing, true)
 	# The engine values the original writes into the image only at save time (GAME.OVR
 	# 0x1FE77-0x1FEFE) and reads back on load: the data set at 0x6E12 (its GEO and WALLDEF
 	# files) and the three wall-set slots at 0x4AFA-0x4AFC with their numbers 1-3 at
@@ -2982,13 +2982,19 @@ func _overland_place() -> String:
 	return "%d,%d %s %s" % [x, _vm.read_byte(EclVM.OVERLAND_Y), "NESW"[_facing], GameClock.text(_vm)]
 
 
-func _sync_position_to_vm(direction: int) -> void:
+func _sync_position_to_vm(direction: int, keep_square: bool = false) -> void:
 	var map: GeoMap = _maps[_map_index].map
 	_vm.write_byte(EclVM.PARTY_X, _pos.x)
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
 	var kept := _square_kept and _vm.read_byte(EclVM.PARTY_X) == _pos.x and _vm.read_byte(EclVM.PARTY_Y) == _pos.y
+	# Main chat 225 (check 902, Combat Chat 129, DOSBox: 4.35's init puts the party at 10,1 by WRITE_MEM after a lost
+	# fight at 4.32's 1,1, then the cell's camp: the save keeps 1,1's byte, 147; Talonius' Curse NewEclDone, read only,
+	# reads it before the init, and camp and save never read it again): with game.json camp_keeps_square a camp's or a
+	# save's sync leaves the byte as it is (keep_square).
+	if keep_square and GameData.game().get("camp_keeps_square", false):
+		kept = true
 	if not (_overland_flag_game() and _vm.mem[EclVM.VIEW_3D] == 0) and not kept:
 		_vm.write_byte(EclVM.SQUARE_INFO, 0 if _no_map else map.flag(_pos.x, _pos.y))
 	# Not the wall ahead (0xC04E, DS 0x6AB0): the original writes it only on a step, a turn, CALL
@@ -3914,7 +3920,7 @@ func _make_camp() -> void:
 		_status.text = "Can't make camp in the middle of an event; finish it first."
 		return
 	if _vm.ecl != null:
-		_sync_position_to_vm(_facing)
+		_sync_position_to_vm(_facing, true)
 		_vm.clear_output()
 		_vm.start(2)
 	for m in _party:
