@@ -1300,6 +1300,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			moved.pressed = true
 			event = moved
 			key = moved.keycode
+		if event is InputEventKey and key in [KEY_ENTER, KEY_KP_ENTER] and _door_options == "" \
+				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
+				and bool(GameData.game().get("menus", {}).get("walk_enter_takes_lit", false)):
+			# Main chat 230 (DOSBox twice, Curse's Pit level 2 from the Player's p103d4_ready): Curse's walking menu takes
+			# Enter as its lit word: after a load (AREA lit) Enter opens the area map and Enter again closes it; after S
+			# (SEARCH lit) each Enter toggles SEARCH. Space does nothing. Pool's Enter does nothing there (chat 122).
+			var words := _walk_words()
+			var lit := OS.find_keycode_from_string(String(words[EclVM.menu_lit(words.size())]))
+			var as_word := InputEventKey.new()
+			as_word.keycode = lit
+			as_word.physical_keycode = lit
+			as_word.pressed = true
+			event = as_word
+			key = lit
 		if not _vm.place_blank.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and (key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END] or event.is_action("ui_up") \
 				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")):
