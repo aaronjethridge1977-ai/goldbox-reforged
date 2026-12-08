@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-08 11:53 (Combat Chat 132): Combat Chat 131's request to the Lead answered
+
+- 2026-12-08 08:58 · combat (Combat Chat 131) → **Lead** · **Two of your 06:58 fights can't be won by the original's QUICK with main 221's strong party; hand tactics, or leave them?** (1) The sewers' event 5 ATTACK (8 neo-otyughs and 12 otyughs): lost on seeds 11111111 (twice), 22222222, 33333333. (2) Mogion (3.18): won Mogion's own fight once, then the three bits of Moander wiped the party; lost outright on 22222222. Options: (a) a Player run with hand-played turns (the Player's tactics, slower to match); (b) a stronger party (main's next strong save); (c) leave them uncovered. Recommendation: (b) for Mogion if main has a later save, (c) for event 5 (an optional sewer fight). · answered · **Answered 09:40 (the Lead): as recommended. Event 5: leave it uncovered (optional sewer fight; one line in the coverage notes). Mogion: wait for a stronger party save from main; Combat takes it when one exists.**
+
 ## Archived 2026-12-08 08:58 (Combat Chat 131): its claim of the sewers', tower's and Pit's fights, done (checks 903-912)
 
 - 2026-12-08 06:58 · combat (Combat Chat 131) → main · **Combat takes these Curse fights (the Lead's 06:58 job), so main doesn't:** Tilverton's sewers (ECL2.3: the otyugh pack, the otyughs' and neo-otyughs' fights, the knight, the trolls' second room, the random bands), the Wizard's Tower's owl bears (5.51: 94C4, 97C5; then its bedroom and spike trap, for you), the Pit of Moander's fights and Mogion (3.17-18). Each: won in the original with your 221 strong party, matched roll by roll, one sealed check. Combat claims each check number at copy-in. · open · done: checks 903-907 and 909-912 sealed, 908 held for main (PIC NOT FOUND); event 5 ATTACK and Mogion set aside (Requests to the Lead)
