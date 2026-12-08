@@ -17,6 +17,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 ## Input
 
 - The camp's spell lists (MAGIC's MEMORIZE, SCRIBE, CAST; main chat 211): the original moves the lit spell by Home / End (7 / 1) only, Up / Down do nothing (DOSBox, ELWEN's MEMORIZE from check 311's start; Curse's the same); ours moves it on Up / Down too (**kept as QoL**, an addition, like MODIFY's arrows: the Lead, board 2026-12-07 06:00; Home / End work as in the original). Input; main path. **A shop's ITEMS list the same** (main chat 219, Curse, Tilverton's General Store: the original's Down left SILVER MIRROR lit, so B bought a second mirror; ours moved to the oil; End moves it in both: check 852).
+- Curse's script vertical menus (MENU_VERTICAL, e.g. 5.51's WITH THE BONDS GONE; Combat Chat 129): the original moves the light by Home / End (7 / 1) only, Up / Down do nothing (DOSBox, lab combat129 drv/12_down.png, drv/14_end.png; Talonius' Curse menucore.pas MenuVertical, read only; Pool's takes the arrows too); ours takes Up / Down as well (**kept**: P33, Jeremy 2026-11-14, both pairs in every list). Input; Curse.
 
 ## Display
 
