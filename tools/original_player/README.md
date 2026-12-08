@@ -1316,6 +1316,32 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 142 (2026-12-08): Silver Blades stretch 7 continued: level 1's door guards won on the Lead's plan
+
+- Lab `~/gbr/player_lab/p142/` (copied from p141, paths changed). **The door guards (ECL2 66, 3,15) won on try 5 of
+  the Lead's six** (board 12:50), no deaths, +6,553 XP each: camp Haste on the party, Bless and Prayer, NESSA's
+  Fireball aimed at an ettin whose burst caught two necromancers with none of ours inside; the hasted fighters reached
+  the casters in round 2. Tries 1-4: 4 dead (round-1 Ice Storms and Lightning Bolts), two wipes and one win with two
+  dead, **three of them partly our own Fireball** (below). Saves `p2start/p142b_d1_doorwon`, `p142c_d1_rested` (rested).
+- **Silver (seen):** **a camp Haste hastes the whole party** (effect 39 on all seven from one cast; `fx.py` lists a
+  member's effects); fighters and clerics **can't READY a Wand of Paralyzation** (GARRET with a free hand, TOMAS: "NO"),
+  NESSA can with her darts unreadied. **Unidentified items are named by their name bytes** (record bytes 47-49, the
+  game's item-name fragments, read from the reconstruction): `wands.py` lists them; the Wands of Paralyzation (51, +9)
+  were GARRET's and TOMAS's (one now with NESSA), the Necklaces of Missiles ALWYN's and TOMAS's, Wands of Fireballs
+  KELVAN's and NESSA's, Wand of Lightning TOMAS's, Ice Storm DURGIN's and NESSA's. **The aim list is in range only**: at
+  the door the casters (9-10 squares off) are in Hold Person's list but not Fireball's (about 7).
+- **Lab faults fixed:** (1) ctl.py's fallback (Player 141: planned targets not in the aim list -> any foe in it) sent
+  NESSA's Fireball onto an ettin beside the party (DURGIN and ALWYN dead in try 4): **an area spell now goes only where
+  none of ours is inside (d2 <= 13 for Fireball and Ice Storm), centred for the most planned foes, else no cast**; Hold
+  Person's fallback skips non-persons. (2) `tgt.py`: after one TARGET the light doesn't restart on the actor, so Hold
+  Person's second and third picks failed and `hold.sh`'s E then asked ABORT SPELL (YES loses the spell: *code*): now it
+  walks NEXT to the same kind with TARGET shown. (3) `load.sh` sometimes types into CREATE CHARACTER on a slow start:
+  `r1fight.sh` checks and reloads.
+- New: `r1fight.sh X Y TAG T N` (dfight with BLK default 66, camp Haste via BUFF, plan by `d1plan.py`, ctl with
+  `R1=NESSA`: a foe's cast before NESSA's first cast, or her turn without CAST, exits 2 and restarts, up to `RMAX`;
+  `STOPAT=1` stops at the fight), `d1plan.py` (casters among brutes: Fireball's centre, holds, want), `vi.py MEMBER N`
+  (VIEW ITEMS with the light on row N), `fx.py`, `wands.py`.
+
 ## Player 141 (2026-12-08): Silver Blades stretch 7: the Dungeon levels 6-2 won; level 1's door guards and the Drider Base's meeting room set aside
 
 - Lab `~/gbr/player_lab/p141/` (copied from p140, paths changed). **ECL2 65 on GEO2 65 is again one map with four
