@@ -90,6 +90,13 @@ func name_of(it: GameItem) -> String:
 	# any word of type 0x49 / 0x1C (arrows, quarrels) unless word 49 is "Silver" (0xB1).
 	var type: int = it.raw[46]
 	var missile: bool = (type == 0x49 or type == 0x1C) and it.raw[49] != 0xB1
+	# Curse (main chat 225, check 901, DOSBox: the ruins' queen's gift, "12 BLESSED QUARRELS"; ours "12 BLESSEDS QUARREL";
+	# Talonius' Curse PrintItemString, read only): the missiles' clause also skips word 49 = 135 (content game.json
+	# missile_plural_skip: the words besides Silver).
+	if missile:
+		for w in GameData.game().get("missile_plural_skip", []):
+			if int(w) == it.raw[49]:
+				missile = false
 	for v in [3, 2, 1]:
 		if (shown >> (v - 1)) & 1 == 0:
 			continue
