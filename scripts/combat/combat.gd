@@ -4252,6 +4252,13 @@ func _act_powers(i: int) -> void:
 ## its reach, 6; one that is helpless is refused, the spell's effect being paralysis), then the cone from the breather
 ## through it (`rays`, `reach`: acid 1 and 6, fire 3 and 9); acid is held back when the cone holds anyone of its own
 ## side. Each figure in it saves vs breath for half of the breather's max HP, in turn, and the breather's turn ends.
+## When the breath's center line passes no figure, the original's side rays read its direction from a leftover stack
+## byte: 222 (0xDE) at the dracolich's breath (DOSBox sk139e, main 234's check 1047, held before draw 2961: the cone's
+## frame at DS:0xCAEC, its list empty, the line cut at (35,13)), which indexes past the side tables to the offsets (+4,+5)
+## and (+2,+9): both rays run off behind the aim, and TOMAS, ours' side ray's figure, was not breathed on.
+const BREATH_STALE_SIDES: Array = [Vector2i(4, 5), Vector2i(2, 9)]
+
+
 func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, kind: int, words: String) -> void:
 	var c: Dictionary = combatants[i]
 	var m: PartyMember = c.who
@@ -4271,7 +4278,7 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 		return
 	if CombatSpells.held(combatants[c.target].who):
 		return
-	var targets: Array[int] = magic.cone_targets(i, combatants[c.target].cell, rays, reach)
+	var targets: Array[int] = magic.cone_targets(i, combatants[c.target].cell, rays, reach, BREATH_STALE_SIDES)
 	if enemies_only:
 		for k in targets:
 			if not _enemy_of(c, k):
