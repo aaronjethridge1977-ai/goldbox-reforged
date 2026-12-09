@@ -172,6 +172,52 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 37 MATCH held; a new-game fix (ours ran the start square's event after the init)
+
+Lab `data/c237/` (`data/c236/cp237.py`). Main 231's `mog_strong` (every member QUICK, HP 250); each probed in DOSBox
+first; dice 11111111 unless said. Check numbers 1095, 1097, 1100, 1104, 1108, 1112 and 1123 are Combat's.
+- **1094 Curse's opening on a real new game** (DOSBox: PARTY CREATION, ADD from POOL (DURGIN), BEGIN ADVENTURING; the
+  original's save as `fs/ng0`, slot G): YOU AWAKEN IN A SMALL ROOM, the marked arm, 7,13 E, camp save. **Differed (game
+  state; Curse main path, the start; Pool's new game too): ours ran 7,13's event (ECL2.1 0x9B86's search entry) after the
+  init, leaving 0x6E7A = 128; the original 0.** The original's GameLoop (Talonius' Pool v1.3 and Curse, read only) runs
+  the block's init on a new game or a load and then the walking menu, no on-move and no square's event. **Fixed**
+  (scripts/main.gd `_new_game`: `_enter_script(..., true, false)`); MATCH, sealed; Pool's new game (395) still MATCHes.
+  The screens are equal but for the mini-map (QoL). 1091 (chat 236's made start) stays a made-state note.
+- **The royal carriage** (event 17 at 1,1, second meeting, [4A10] 3; from 2,1 W): **1096** THERE THEY ARE!, the guards'
+  fight, the red-robed men, SURRENDER? YES: jail, the thief, NEW_ECL 2: the guildmaster's CARE TO REST? YES; **1098**
+  SURRENDER? NO: a second fight, REINFORCEMENTS ARE COMING., YOU MOVE AWAY.
+- **A wanted party** ([4A06] 1): **1099** the street lines (B227's roll, B499 with [4A0F] 1-4 and past the ON_GOTO);
+  **1101** a locked door (3,7 E): THE DOOR IS LOCKED ... ROYAL GUARDS, A PATROL, SURRENDER? NO, the fight; **1102** /
+  **1103** the thief (event 16 at 7,7): ACCEPT? YES (to the guild, CARE TO REST? YES) / NO (THE THIEF SLIPS AWAY);
+  **1106** a street rest: A PATROL ARRIVES, the fight, REINFORCEMENTS; **1120** 'PSST. COMMERE.' (event 19).
+- **Rests and street lines:** **1105** a street rest (on-rest 9AEF, the area's 100%): YOUR REPOSE IS SUDDENLY
+  INTERRUPTED!, ROYAL GUARDS TELL YOU TO MOVE ALONG.; **1121** / **1122** the rumors ([4A0C] 0: the woman screaming in the
+  sewers, the green robes; [4A0C] 4: Gharri, the Knives getting bolder).
+- **The bar** (event 8 at 6,10; from 5,10 E): **1107** [4A09] 0, LEMONADE, the special customer YES, the purple sash,
+  INVESTIGATE? YES: the walk round the side, AN ORNATE KNIFE, JOURNAL ENTRY 17 (main path); **1109** the customer NO:
+  the brawl, TOSSED OUTSIDE, the sash, INVESTIGATE? NO; **1110** [4A09] 2: ASK ABOUT INJURIES, DRAGON'S BREATH kept down
+  (Random(100) 70), the tip; **1111** (dice 44444444: 80) the spray and the brawl; **1113** ([4A18] 4) WHISKEY and three
+  BASILISKs: THE PARTY PASSES OUT, the inn; **1124** LEMONADE: 'DRINK UP GENTLEMEN.' YES; **1118** the side door (7,11).
+- **From the real new game** (1094's end): **1114** the innkeeper (event 6: JOURNAL ENTRY 31) and the dreaming man (event
+  20: [4A0E] 1, YOU LEAVE) (main path).
+- **Tilverton's others:** **1115** the sage Filani (NO; YES, LIE; YES, EXIT); **1116** the Temple of Gond's accolyte;
+  **1117** the high priest NO, then YES: REMOVE CURSE, JOURNAL ENTRY 19; **1119** the Weaponers of Cormyr NO.
+- **The sewers (ECL2.3)**, from 853's / 864's / 905's starts: **1125** the north exit at 0,0 ([4A2A] 0): into the guild
+  at 10,15 N; **1126** / **1127** [4A2A] 1: THE WAY IS BLOCKED ... SEALED BY ORDER OF HIS MAJESTY ... EXIT TO THE
+  WILDERNESS? NO (10,14 N) / YES (the edge of Tilverton, ECL1.80); **1128** / **1129** the north edge's wraps (11,0 to
+  5,15; 9,0 to 2,15); **1130** the otyughs with the bargain made and no food ([4A0B] 1): RETREAT; **1131** after the
+  trade ([4A0B] 3): PASS THROUGH FREELY; **1132** / **1133** the wandering lines (SEARCH on, AFB3's Random(101) under 30,
+  ON_GOTO [4A30]) from [4A30] 1 (JOURNAL ENTRY 41's paper, the green robe, large feet, two red-robed assassins) and 5
+  (the remains with the sigils, the rats, the troll pieces: BURN); **1134** [4A30] 7, WATCH THE PIECES: THREE TROLLS, the
+  fight (406 XP each), treasure left. Its first run differed in the clock only (ours 20:00, the original 01:49): the
+  step list's N after the treasure's EXIT hit ours' lab-only day/night key on the walking menu (the original ignores it):
+  re-keyed without it, MATCH. A step list's N must answer a prompt, never land on the walking menu.
+- No difference but 1094's. The original's vertical script menus move by Home/End only (known differences): the
+  bar checks use End.
+- **Frames** (queues `q237a`-`q237d`, scr.sh; scrxl.sh for the fights): every frame equal but the mini-map and SEARCH a
+  row up (QoL layout), except 1102's frame 2 (the thief's picture, grabbed as it opens), 1130 / 1131's first frame (the
+  otyugh's animated picture caught at another frame: timing) and 1105 / 1106 / 1114 / 1125-1129 all equal.
+
 ## Chat 236: checks 1083-1091 (Curse: Tilverton's Thieves' Guild ECL2.2, the guildmaster and the wandering fights; Curse's opening); 8 MATCH and sealed, 1091 held; a LOAD_CHAR fix (the guild's thieves never joined the party in ours)
 
 Lab `data/c236/` (`data/c235/cp236.py`). Main 231's `mog_strong` (every member QUICK, HP 250), each probed in DOSBox first.
