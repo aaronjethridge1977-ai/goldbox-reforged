@@ -21,6 +21,7 @@
 	"item_spell_direct": true,
 	"spell_list_counts": true,
 	"clutter": false,
+	"placement_map_walls": true,
 	"aim_exit_casts": true,
 	"step_morale": true,
 	"step_cost_under": true,

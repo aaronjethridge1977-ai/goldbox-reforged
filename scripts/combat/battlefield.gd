@@ -438,6 +438,13 @@ func _own_side(x: int, y: int, side: int) -> int:
 func side(x: int, y: int, s: int) -> int:
 	if outdoors:
 		return OPEN
+	return map_side(x, y, s)
+
+
+## A side as the map's walls give it, outdoors too (Curse's placement on its overland field: Placement).
+func map_side(x: int, y: int, s: int) -> int:
+	if _map == null:
+		return OPEN
 	return _own_side(x, y, s) | _own_side(x + _DU[s], y + _DV[s], (s + 2) % 4)
 
 

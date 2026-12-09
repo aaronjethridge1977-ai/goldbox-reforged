@@ -182,5 +182,13 @@ func _place_one(facing: int, anchor: Vector2i, is_party: bool, half: int, free: 
 	return Vector2i(-1, -1)
 
 
+## A side of a team's square for the alternative anchors (and the party's spare line). Curse (game.json
+## "placement_map_walls") reads the map's walls on its overland field too: its placement runs once the fight's state
+## is set, so the overland shortcut never applies and the walls come from the map the party stands on; a square off
+## the 16 x 16 map is walled but east and west on the party's row (Talonius' Curse combatst.pas FindPlacement and
+## WallBetween, read only). Main chat 233's checks (DOSBox): Shadow Gap at 11,15 S, the beasts' square 11,17 is off
+## the map, every ring is refused and the sixth beast is left out (figure 12 tries 7 slots of the first square only).
 func _side_of(square: Vector2i, side: int) -> int:
+	if GameData.game().get("placement_map_walls", false):
+		return _field.map_side(_px + square.x, _py + square.y, side)
 	return _field.side(_px + square.x, _py + square.y, side)
