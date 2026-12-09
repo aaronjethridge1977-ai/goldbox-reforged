@@ -10,8 +10,7 @@ extends RefCounted
 ## from two tables in START.EXE's data segment (columns, then rows, 32 each) by the location number the script keeps in
 ## the cell `location`; hidden at first, shown at 0.30 s, then 0.50 s shown and 0.30 s hidden.
 
-static var _pic: Image = null
-static var _pic_key := ""
+static var _pics := {}
 static var _cols := PackedByteArray()
 static var _rows := PackedByteArray()
 static var _tables_for := ""
@@ -40,13 +39,27 @@ static func village_id() -> int:
 	return int(_cfg().get("village", -1))
 
 
-## The picture (304 x 120 for Curse), from BIGPIC<set> or, when that file lacks it, the first BIGPIC file that has it.
-static func picture(game_path: String, set_no: int) -> Image:
-	var key := "%s|%d" % [game_path, set_no]
-	if _pic != null and _pic_key == key:
-		return _pic
-	_pic = null
-	_pic_key = key
+## The first PICTURE id drawn as a full-screen picture (Curse 120: Talonius' Curse eclvm.pas EclPicture, read only: an
+## id of 120 or more loads BIGPIC<disk> and DisplayBigPic redraws the window frame, clearing rows 1-22, text and all;
+## main chat 231, DOSBox: the Standing Stones' TYRANTHRAXUS, PICTURE 123). -1: none.
+static func big_from() -> int:
+	return int(_cfg().get("big_from", -1))
+
+
+## True when PICTURE `id` is a full-screen picture (the overland's own included).
+static func is_big(id: int) -> bool:
+	return active() and big_from() >= 0 and id >= big_from() and id != 255
+
+
+## The picture `id` (the overland's when -1; 304 x 120 for Curse), from BIGPIC<set> or, when that file lacks it, the
+## first BIGPIC file that has it.
+static func picture(game_path: String, set_no: int, id := -1) -> Image:
+	if id < 0:
+		id = picture_id()
+	var key := "%s|%d|%d" % [game_path, set_no, id]
+	if _pics.has(key):
+		return _pics[key]
+	var found: Image = null
 	var stem := String(_cfg().get("file", "BIGPIC"))
 	var order := [set_no]
 	for n in range(1, 10):
@@ -57,13 +70,14 @@ static func picture(game_path: String, set_no: int) -> Image:
 		if not FileAccess.file_exists(path):
 			continue
 		var dax := DaxFile.open(path)
-		if dax != null and dax.blocks.has(picture_id()):
-			var p := EgaPicture.decode_any(dax.blocks[picture_id()])
+		if dax != null and dax.blocks.has(id):
+			var p := EgaPicture.decode_any(dax.blocks[id])
 			if p != null and not p.frames.is_empty():
-				_pic = p.frames[0].duplicate()
-				_pic.convert(Image.FORMAT_RGBA8)
+				found = p.frames[0].duplicate()
+				found.convert(Image.FORMAT_RGBA8)
 				break
-	return _pic
+	_pics[key] = found
+	return found
 
 
 ## The cursor's cell (8x8 units) for a place number; (-1, -1) when the tables can't be read.

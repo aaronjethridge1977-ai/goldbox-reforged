@@ -288,7 +288,7 @@ func _ready() -> void:
 	_automap.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_automap.gate = func() -> bool:
 		_automap.party_rows = _party.size()     # Combat: the mini-map stays below the party list
-		return _screen.visible and _mode == Mode.WALK and not _vm.on_overland and not _off_3d() and not (_shop.visible \
+		return _screen.visible and _mode == Mode.WALK and not _vm.on_overland and not _off_3d() and _big_pic() < 0 and not (_shop.visible \
 			or _sheet.visible or _combat.visible or _treasure.visible or _camp.visible \
 			or _temple.visible or _party_menu.visible or (_start_menu != null and _start_menu.visible) \
 			or (_ending != null and _ending.visible))
@@ -1356,6 +1356,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_show()
 			return
+		if _vm.state == EclVM.State.MENU and key == KEY_F2 and _curse_overland_block() \
+				and not ((event as InputEventKey).shift_pressed or (event as InputEventKey).ctrl_pressed \
+				or (event as InputEventKey).alt_pressed):
+			# Main chat 231: the quick save at Curse's overland menus (see _quick_save).
+			_quick_save()
+			get_viewport().set_input_as_handled()
+			return
 		if _vm.state == EclVM.State.MENU:
 			# A menu is open: only its choices count (digits, or an item's first letter
 			# as in the original when that letter is unique).
@@ -1893,7 +1900,9 @@ func _sync_shell() -> void:
 
 
 func _quick_save() -> void:
-	if _busy or _vm.state == EclVM.State.MENU or _vm.ecl == null:
+	# Main chat 231: on Curse's overland block a script menu is always up (the edge's, a town's); the original saves
+	# there through CAMP and its load runs the block's init back to that menu. Ours refused there.
+	if _busy or (_vm.state == EclVM.State.MENU and not _curse_overland_block()) or _vm.ecl == null:
 		_status.text = "Can't save in the middle of an event; finish it first."
 		_note_24("CAN'T SAVE NOW.")
 		return
@@ -1910,10 +1919,20 @@ func _quick_save() -> void:
 	_vm.mem[SPEED_CELL] = CampScreen.speed
 	_vm.hi.erase(SPEED_CELL)
 	_pics_to_mem()
+	var mem_now := _vm.mem
+	var hi_now := _vm.hi
+	if _curse_overland_block() and _vm.state == EclVM.State.MENU and _pass_mem.size() == 3 and _pass_mem[2] == _vm.moves:
+		_vm.mem = (_pass_mem[0] as PackedByteArray).duplicate()
+		_vm.hi = (_pass_mem[1] as Dictionary).duplicate()
+		_vm.mem[SPEED_CELL] = CampScreen.speed
+		_vm.hi.erase(SPEED_CELL)
+		_pics_to_mem()
 	cfg.set_value("script", "memory", _vm.mem)
 	cfg.set_value("qol", "speed", CampScreen.speed)
 	cfg.set_value("qol", "pics", _vm.mem[PICS_CELL])
 	cfg.set_value("script", "memory_hi", _vm.hi)
+	_vm.mem = mem_now
+	_vm.hi = hi_now
 	cfg.set_value("script", "overland", [_vm.on_overland, _vm.overland_band])
 	cfg.set_value("qol", "visited", _automap.to_save())
 	cfg.set_value("qol", "offers", PackedStringArray(_vm.shown_texts.keys()))
@@ -2553,6 +2572,11 @@ func _quick_load() -> void:
 	_rider_n = 1             # chat 120: the wilderness's rider as after an original load
 	_rider_at = []
 	_rider_away = false
+	if _curse_overland_block():
+		# Main chat 231: a quick save on Curse's overland (an edge's or a town's menu) loads as the original's own load
+		# there: the block's init runs back to that menu (see _load_original's init_waits). Ours showed the walking menu.
+		_vm.start(4)
+		_after_vm()
 	_show()
 
 
@@ -3759,6 +3783,10 @@ func _run_program() -> void:
 			EclVM.menu_first()
 			_dev_reseed([_party_menu._rng])
 		9:
+			# Main chat 231 (DOSBox: camp at Dagger Falls' edge, EXIT: the edge's menu again; check 996, the town's
+			# INN: its menu again; Talonius' Curse eclvm.pas GameLoop, read only: on the overland the walking menu
+			# returns at once and the loop runs the block's entries 1 and 2): ours left the walking menu up.
+			_camp_reruns = _curse_overland_block()
 			_vm.close_program()
 			_make_camp()
 		3:
@@ -3957,6 +3985,18 @@ func _item_list(list_id: int) -> Array[GameItem]:
 
 ## Encamp: the area's "on rest" script sets how often resting may be interrupted (zeroed on entering the area, not
 ## here: main chat 166).
+## PROGRAM 9's camp on Curse's overland block: closing it runs the block's entries again (_on_camp_closed).
+var _camp_reruns := false
+var _pass_mem := []    # [memory, memory_hi, the VM's moves]: the overland memory a camp's pass started from (_on_camp_closed)
+
+
+## Curse's overland script block (ECL1: its blocks are the overland's 80 / 81 and the title's demo 82; LOAD_AREA_MAP 127,
+## 127, 127; the original's interface OVERLAND or a village's): its edges and towns are script menus, never the walking
+## menu.
+func _curse_overland_block() -> bool:
+	return CurseOverland.active() and _vm_file == 1 and _vm.ecl != null
+
+
 func _make_camp() -> void:
 	if not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 		_status.text = "Can't make camp in the middle of an event; finish it first."
@@ -4044,6 +4084,27 @@ func _on_camp_closed() -> void:
 		_vm.sprite_id = -1
 	_cast_keeps_view = false
 	_rider_step()
+	if _camp_reruns and _vm.ecl != null and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+		# Curse's overland block (area map 127): the original's loop runs entries 1 and 2 after the camp (see
+		# _run_program's PROGRAM 9): the edge's or the town's menu comes back.
+		_camp_reruns = false
+		var mem_before := _vm.mem.duplicate()
+		var hi_before := _vm.hi.duplicate()
+		_vm.clear_output()
+		_vm.start(0)
+		_after_vm()
+		if _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+			# The loop's pass writes the square before entry 2 (0x49F0/1, as a band step; Talonius' Curse eclvm.pas
+			# GameLoop, read only; checks 1000, 1001: the Player's starts held 4 / 2 there, the original's save 3, its square).
+			_vm.write_byte(EclVM.PREVIOUS_X, _vm.read_byte(EclVM.PARTY_X))
+			_vm.write_byte(EclVM.PREVIOUS_Y, _vm.read_byte(EclVM.PARTY_Y))
+			_vm.clear_output()
+			_vm.start(1)
+			_after_vm()
+		# The original saves only in camp, before this pass (its CAMP's menu answer, 1.80's PATROL FOREST flag 0x4A13
+		# still set); its load runs the init and the pass again. F2 at the menu the pass leaves saves that memory.
+		_pass_mem = [mem_before, hi_before, _vm.moves]
+	_camp_reruns = false
 	_show()
 
 
@@ -5437,7 +5498,25 @@ func _overland_up() -> bool:
 			and not _camp.visible and not _combat.visible
 
 
+## Curse's full-screen picture other than the overland's (PICTURE 120 and up: ECL2.4's dream, PICTURE 120; the Standing
+## Stones' TYRANTHRAXUS, 123; main chat 231, DOSBox, check 993): drawn across the top as the overland's, whatever 0x4BE6
+## holds, until the next PICTURE. -1 when none is up.
+func _big_pic() -> int:
+	if not CurseOverland.is_big(_loaded_pic) or _loaded_pic == CurseOverland.picture_id() \
+			or _camp.visible or _combat.visible:
+		return -1
+	return _loaded_pic
+
+
 func _overland_draw() -> void:
+	var big := _big_pic()
+	if big >= 0:
+		if _ov_timer != null:
+			_ov_timer.stop()
+		_ov_menu_key = ""
+		_screen.overland_top(CurseOverland.picture(_game_path, _vm_file, big), Vector2i(-1, -1), false)
+		_screen.update()
+		return
 	if not _overland_up():
 		if _ov_timer != null:
 			_ov_timer.stop()

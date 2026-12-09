@@ -161,6 +161,9 @@ static func press_text() -> String:
 ## - picture_off_clears_redraw: PICTURE 255 after a picture or figure clears their redraw flags (it redraws the view
 ##   itself), so a refresh CALL after it leaves a DAMAGE-blanked place line blank (EclPicture; check 895); a COMBAT is no
 ##   picture there (check 741). Pool not seen: off.
+## - protection_wheel: 0x3C is the code wheel's question (EclProtection, CopyProtection: Random 26, 22, 3 and 6, then a
+##   typed character), not Pool's rune text; ours asks nothing (as Pool's wheel) and draws the four dice (check 1004:
+##   1.80's bridge).
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))

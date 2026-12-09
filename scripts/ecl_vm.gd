@@ -237,6 +237,7 @@ var _menu_dest := {}             # operand the menu choice is written to
 var _rng := RandomNumberGenerator.new()
 ## Dev only (--coverage=): records which instructions, branches and menu choices ran.
 var coverage: ScriptCoverage = null
+var moves := 0                   # main chat 231: counts start / choose / answer_input (the same pass: main's _pass_mem)
 var block_key := ""              # "file:block" of the loaded script, for coverage
 var _at := 0                     # offset of the instruction running now
 var _menu_at := -1               # offset of the instruction whose menu is open
@@ -397,6 +398,7 @@ func _arrival_load(bit: int) -> void:
 
 ## Runs an entry point to completion or until a menu.
 func start(entry: int) -> State:
+	moves += 1
 	running_entry = entry
 	step_fresh = step_next
 	step_next = false
@@ -545,6 +547,7 @@ var _input_dest := {}
 func answer_input(text: String) -> State:
 	if state != State.INPUT:
 		return state
+	moves += 1
 	# Chat 123 (DOSBox, 7:23's password): the original keeps spaces typed before or after the answer (" NOKNOK" and
 	# "NOKNOK " are wrong: the monster); ours stripped them and let the party through.
 	text = text.to_upper().left(input_max)
@@ -596,6 +599,7 @@ static func val_number(text: String) -> int:
 func choose(index: int) -> State:
 	if state != State.MENU:
 		return state
+	moves += 1
 	if not menu_vertical and anim_request_cell() >= 0:
 		write_var(anim_request_cell(), 0)
 	if coverage != null and _menu_kind != "who" and menu.size() > 1:
@@ -918,6 +922,13 @@ func _char_get(off: int, whole := false) -> int:
 			0x15: return m.stats[1]
 			0xC9: return m.level_in(5) + CurseTraining.old_level(m, 5) * CurseTraining.earlier(m)
 			0xD6: return m.raw[0x9E] if m.raw.size() > 0x9E else 0
+			0xE4:
+				# Main chat 231 (SpecialReadZ1: scriptFlags[0] and 1, the byte a flagged Hillsfar import sets,
+				# saveload.pas): 1.80's journeys pin a note to the first such member's chest (B2EB). Ours read a
+				# plain cell (0): no note ever.
+				var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+				var at := String(GameData.game().get("hillsfar", {}).get("script_flags_at", "0x192")).hex_to_int()
+				return g[at] & 1 if g.size() > at else 0
 	match off:
 		0x18: return m.stats[4]
 		# Not 0x72 (race): the original's window read (GAME.OVR 0x7C8F) has no case for it, so
@@ -2076,6 +2087,12 @@ func _exec(ins: Dictionary) -> void:
 				return
 			picture = _value(a[0])
 			picture_head = read_byte(PICTURE_HEAD)
+			if CurseOverland.is_big(picture):
+				# Main chat 231 (Talonius' Curse eclvm.pas EclPicture, portrait.pas DisplayBigPic, read only; DOSBox,
+				# check 993: the Standing Stones' TYRANTHRAXUS, PICTURE 123): a full-screen picture redraws the window
+				# frame, clearing the text box; ours kept the text, under no picture.
+				text = ""
+				text_changed = true
 			picture_up = picture != 255
 			gfx_shown = picture != 255
 			if picture != 255 and GameData.game().get("picture_drops_keys", false):
@@ -2323,19 +2340,24 @@ func _exec(ins: Dictionary) -> void:
 			_input_dest = a[1]
 			state = State.INPUT
 		"PRINT_RUNES":
-			# Rune text where the cursor is (see RUNE_BASE): two codes to a rune, not typed (no print_chars).
-			var runes := ""
-			for ch in _string(a[0]):
-				runes += char(RUNE_BASE + ch.unicode_at(0))
-			if _runes_to_box:
-				if not runes_shown:
-					rune_lines = [""]
-					runes_shown = true
-					view_blank = false
-				rune_lines[-1] += runes
+			if EclScript.rule("protection_wheel"):
+				# Curse's 0x3C is the code wheel (rule protection_wheel): no question (as Pool's wheel), its dice only.
+				for n in [26, 22, 3, 6]:
+					_ri(0, n - 1)
 			else:
-				text += runes
-				text_changed = true
+				# Rune text where the cursor is (see RUNE_BASE): two codes to a rune, not typed (no print_chars).
+				var runes := ""
+				for ch in _string(a[0]):
+					runes += char(RUNE_BASE + ch.unicode_at(0))
+				if _runes_to_box:
+					if not runes_shown:
+						rune_lines = [""]
+						runes_shown = true
+						view_blank = false
+					rune_lines[-1] += runes
+				else:
+					text += runes
+					text_changed = true
 		_:
 			_note("unhandled " + op)
 
