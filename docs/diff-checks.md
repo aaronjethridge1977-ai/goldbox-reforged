@@ -172,6 +172,41 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 235: checks 1051, 1053-1062, 1064-1082 (Curse: Tilverton's hideout ECL2.4 and Thieves' Guild ECL2.2); 27 MATCH and sealed; a field-decoration difference held for Combat (1051, 1060, 1077)
+
+Lab `data/c235/` (`data/c234/cp235.py`). Main 231's `mog_strong` (every member QUICK, HP 250; dice 11111111 unless named),
+starts from the Player's saves (p94j2_j1_door; p94a2_a2_inside and p92a5_g2_knives placed by `fs/place.sh` one step from
+an event square: SAVGAM 0x3201-0x3203 = x, y, facing), each probed in DOSBox first. **Read:** ECL2.4's events by the
+map's INFO (GEO2 block 4): 1 / 2 the checkpoints' remains (8,0 / 11,0), 4 the checkpoint (4,12), 6 its sighting (6,12),
+7 room 15, the leader (3,13), 8 the armoury (6,13 / 6,15), 9-20 the secret doors into the hidden passage (21), 22 the
+hospital, 23 the storeroom (SEARCH: the tables), 24 the torture room, 25 the blades, 26 the frozen Fire Knives, 27 the office
+(SEARCH: the desk), 28 the smoky hallway, 29 the bedroom, 30 the library, 31 the lab, 32 the bodies; 0: a d100 per step
+(10, 30 with SEARCH) for the next of [4A35]'s happenings (0-based after the ADD: quiet, quiet, patrol, Kybor's voice,
+patrol, the stuffed Azoun, patrol, the angry voice, patrol, the fop). ECL2.2 (GEO2 block 1, the guild x 8-15): 1 the
+guildmaster (9,3), 2 the treasure room, 3 the green marks (10,15), 4 the kennels (12,7), 5 the cages (15,7), 6 the guest
+book (11,2-3), 7 the halfling (11,7); 0: a d100 (10 / 30), then d99 < 50 the next of [4A2C]'s stages (the running
+thieves, the clang, the bodies, the wounded dogs, the woman in green), else a fight.
+- **ECL2.4 (hideout), all MATCH:** 1053 [fhosp] the hospital (journal 27), the storeroom, SEARCH and the tables; 1054
+  [feast] the hallway, the bedroom, the library (journal 29); 1055 [fblade] ENTER THE BLADES (the damage), the frozen room
+  INTERROGATE (journal 26); 1056 [fblade2] WAIT, KILL; 1057 [foff] SEARCH, the office, the desk (journal 9, the treasure);
+  1058 [flab]; 1059 [fbody]; 1061 [ftor] the torture room ATTACK (six Fire Knives, the man freed); 1062 [ftor2] LEAVE;
+  1064 [farm] the sighting, the armoury's box YES; 1065 [fsec] the secret doors without SEARCH (the elves' rolls) and
+  with it, through into the passage; 1066 [fwanp] the patrol (a fight); 1067-1071 [fwan0-8] the five texts.
+- **ECL2.2 (guild), all MATCH:** 1072 [gbook] the guest book; 1073 [ghalf] the halfling; 1074 [gcage] the cages; 1075
+  [gmark] the green marks; 1076 [gtres] the treasure room (placed inside: the door is KNOCK's); 1078 [gst0r] the running
+  thieves, REMAIN CALM; 1079-1082 [gst1-4] the clang, the bodies, the wounded dogs, the woman in green (dice 33333333).
+- **Held for Combat (game state, main path; Requests 09:08): the dungeon field's decoration d10s.** 1051 [fldr] room 15
+  (the leader, Fire Knives and a mage; Tilverton's ending, journals 54 and 53, the dream, the edge): ours draws 60, the
+  original 54 (draws 1-62 equal; ours' last square 3,15 is the likely extra). 1060 [fcp] the checkpoint (SURRENDER? NO):
+  the original 37, ours 36. 1077 [gkenn] the kennels: the original 41, ours 36. In both the original's extra draw is a
+  second chair roll after a table on a square's last spot. Ours on QUICK needs ~70 more waits than the original's 100 s
+  for 1051's 24 figures (`u!wait`).
+- **Frames:** every difference is the mini-map's layout (SEARCH a row up, P78; a two-digit place line's time a row up,
+  main chat 118). **Not checked:** the guildmaster's raid (the guild thieves join as allies under manual control:
+  MOVE/ATTACK prompts, a key per ally turn); the guild's random fights; the running thieves' FLEE (a stray Enter after it
+  left no original save); the alarm (2.4 AFD2). Coverage `pos/cov235.txt`: ECL2.2 42 -> 130 of 374, ECL2.4 65 -> 334
+  of 487.
+
 ## Chat 234: checks 1042-1050 (Curse's overland: the last fights on QUICK); 7 MATCH and sealed; a target-pick difference held for Combat
 
 Lab `data/c234/` (`data/c233/cp234.py`). Method as chat 233 (`fs/mkfs.sh`, main 231's `mog_strong`, every member QUICK,
