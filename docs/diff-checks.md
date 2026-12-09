@@ -172,6 +172,38 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 233: checks 1028, 1030-1032, 1034-1041 (Curse's overland fights on QUICK); 9 MATCH and sealed; a monster-count difference held for Combat
+
+Lab `data/c233/` (`data/c232/cp233.py`). **Method:** `fs/mkfs.sh` makes each start from the check's save with main 231's
+`mog_strong` party, every member's QUICK byte (+0x198) set so the fight runs itself in both games (MAGIC off), and
+`HP=250` where the plain party lost (the ettins wiped it on 11111111). Dice 11111111. `steps.py`'s `w!N` gives the
+original N seconds and ours 2N half-second waits for the fight. **Read (ECL1.80 / 1.81):** 1.80's Shadow Gap is
+[4C9D] 0, 2, 4 (Tilverton <-> Shadowdale, Tilverton -> Dagger Falls); Tilver's gap 1, 8; the ettins 6, 12; the
+lizardmen 5, 9 with the second travel word. 1.81's robes ATTACK (99A7) has no GOTO after its COMBAT: TALK's line
+follows the fight. Phlan's boat (975A): [4C8A] 0 is the buccaneers' fight (the first trip), 1 the pirates who flee.
+- **1030 [farm]** 1.81's army with [4A5A] 1 (989's start): MEET THEM, THE FIRST OFFICER ... SLAY THEM, the fight
+  (12; 6578 draws equal in the traces), EXIT, treasure left NO, THE REST OF THE ARMY ... ROUTS. MATCH.
+- **1031 [fet2]** 1.80's ettins, RESCUE (p127b5_df_edge, HP 250): the fight (4989 draws equal), no treasure, THE
+  FARMER'S FAMILY ... THANKS YOU. MATCH.
+- **1034 [fmte]** 1.81's path, PRETEND, MARCH ON TESHWAVE: YOU SWEEP DOWN ..., the troopers (12), THE FORCES TURN OUT TO
+  BE CLOSELY MATCHED. MATCH (frames by `scrl.sh`: win_curse.sh's 200 s ended ours mid-fight).
+- **1035 [fpir]** 1.81's first boat trip, Phlan -> Hillsfar (991's start): the buccaneers, THE CAPTAIN IS IMPRESSED.
+  MATCH. **1036 [fpat1]** Yulash -> Voonlar TRAIL with [4A5A] 1: the patrol, CONDEMNED TO DEATH, the fight. MATCH.
+  **1037 [ftat]** Hillsfar -> Yulash TRAIL with [4A5A] 0 (720's start): YOUR TATOO BETRAYS YOU, the fight. MATCH.
+  **1038 [frobt]** Hillsfar -> Yulash WILDERNESS: the green robed group, TALK. MATCH. **1039 [froba]** the same,
+  ATTACK: the fight, then TALK's line. MATCH. **1040 [ftil]** Tilverton -> Ashabenford: TILVER'S GAP, the flying
+  shapes, no treasure. MATCH.
+- **Difference (game state; Curse main path; held checks 1028, 1032, 1041; to Combat):** the original fields fewer
+  monsters than LOAD_MON loads in some overland fights, ours all of them, so the dice part at the first initiative
+  roll past the original's last figure: **1028 [fsg]** Shadow Gap's displacer beasts 5 of 6 (draw 2909; the
+  original's trace places figures 7-11 only), **1032 [fpatl]** ATTACK THE LEADERS' bugbears and worgs 17 of 20 (draw
+  2660), **1041 [fliz]** the lizardmen and crocodiles 14 of 20 (draw 2712). The ettins (6), the army, the troopers and
+  the buccaneers (12 each) field all in both. Talonius' Curse LOAD_MON loads every one (a 63 cap only): the drop is in
+  the fight's setup. Traces `fs/tr/`. docs/known-differences.md.
+- **Coverage** (`pos/cov233.txt`): ECL1.80 663 of 803 instructions run, ECL1.81 615 of 731. **Left:** 1.80's black
+  dragons, the fire knives as a patrol; 1.81's spilt drinks, the bugbears' rescue (ATTACK), MARCH ON DAGGER FALLS and
+  BEREFT (the path's 20, behind the count difference), the river pirates (a river trip), the fire knives as fighters.
+
 ## Chat 232: checks 1013-1026 (Curse's overland: Tilverton's gate and sewers, 1.81's inns and bars, 1.81's journey events); no difference
 
 Lab `data/c232/` (`data/c231/cp232.py`, its replace fixed to c231 -> c232). `ecl1_81.txt` (1.81 listed), `ecltab.py`
