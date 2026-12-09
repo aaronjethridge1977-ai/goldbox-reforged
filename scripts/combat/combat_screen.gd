@@ -38,6 +38,7 @@ var _last_rounds := 0          # rounds() after _leave: main adds them to the cl
 var _aiming := false          # AIM: choosing a target
 var _aim_list: Array[int] = []
 var _aim_index := 0
+var _reaim := -1              # the aim entry an aimed blow left from (-1: none), for the aim after it
 # CAST: "" (not casting), "choose" (the spell list) or "aim" (where it goes)
 var _casting := ""
 var _spell_list: Array[int] = []
@@ -1905,9 +1906,19 @@ func _after_player_action(what: String) -> void:
 		if _combatants[_selected].team == 0:
 			_on_message("YOUR TEAMMATE IS DOWN")
 	var c: Dictionary = _combatants[_selected]
+	var reaim := _reaim
+	_reaim = -1
 	if _combat.outcome() != 0 or what == "fled" or (c.moves <= 0 and c.attacks <= 0) \
 			or (what == "attacked" and c.attacks <= 0):
 		_advance()
+	elif what == "attacked" and reaim >= 0 and _aim_for == "attack":
+		# An aimed blow that leaves attacks (its target fell first) stays in AIM: the list is built again from the
+		# attacker and the aim stays on the same entry, now the figure after the fallen one (both games' aim loop:
+		# TARGET, then BuildAimTargets and a step of 0; Talonius' Pool v1.3 and Curse cbtacts.pas, read only). DOSBox
+		# (Combat Chat 137, 6.64's stairs, st137d 44444444, holds at draws 315 and 319): GARRET killed giant spider 10
+		# with two of three blows, the AIM menu came back, NEXT, TARGET struck thri-kreen 18 (d8; check 1033); ours went back to
+		# the MOVE menu.
+		_start_aim("attack", reaim)
 	elif paced():
 		_ensure_view(c.cell, 1)     # a step the player made: margin 1 (GAME.OVR 0x12F0D)
 		_refresh()
@@ -1927,7 +1938,7 @@ var _aim_for := "attack"      # attack or spell
 var _aim_cell := Vector2i.ZERO
 
 
-func _start_aim(purpose: String = "attack") -> void:
+func _start_aim(purpose: String = "attack", keep_index: int = -1) -> void:
 	var me: int = _combat.active
 	_aim_for = purpose
 	_aim_list = [me]
@@ -1980,6 +1991,8 @@ func _start_aim(purpose: String = "attack") -> void:
 			_aim_index = 0
 		elif not offensive:
 			_aim_list.assign([me] + friends + foes)
+	if keep_index >= 0:
+		_aim_index = keep_index if keep_index < _aim_list.size() else 0
 	# (A spell from an item starts on the user, with no SPELL: line: lab, Combat Chat 5, a
 	# Restoration scroll used in the Slums' orc fight.)
 	_show_aim()
@@ -2254,6 +2267,7 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 ## The active figure attacks figure j (TARGET in AIM, or YES at "ATTACK ALLY:").
 func _attack_aimed(j: int) -> void:
 	var me: int = _combat.active
+	_reaim = _aim_index if _aiming else -1
 	_aiming = false
 	_cmode = "menu"
 	_selected = me
