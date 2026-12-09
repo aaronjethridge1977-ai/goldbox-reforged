@@ -1469,14 +1469,21 @@ func finish() -> void:
 ## none): in party order, each id's first record, its end run (a charm's side; 137's and 142's control byte 0xB3 back
 ## to 0, as EffConfusedBerserk and EffFear do when removed).
 func _after_fight_removals() -> void:
-	var ids: Array = (GameData.game().get("after_fight_removed", {}) as Dictionary).get("ids", [])
-	if ids.is_empty():
-		return
 	var members: Array = []
 	for c in combatants:
 		if c.who is PartyMember and not c.who.is_monster:
 			members.append(c.who)
 	members.append_array(aside_members)
+	after_fight_removals(members)
+
+
+## The same for a list of members: also a treasure-only COMBAT's (main.gd), where the original's EclCombat runs PostCombat
+## and so DetermineCombatResults' loop too (Talonius' Curse eclvm.pas EclCombat, postcbt.pas, read only; Combat Chat 137:
+## Dracandros' courtyard, 5.51 A8D4 after A882, took FAELAR's second Stinking Cloud clock off, check 1029).
+static func after_fight_removals(members: Array) -> void:
+	var ids: Array = (GameData.game().get("after_fight_removed", {}) as Dictionary).get("ids", [])
+	if ids.is_empty():
+		return
 	for m in members:
 		var pm: PartyMember = m
 		for raw_id in ids:
