@@ -2076,6 +2076,8 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		# GAME.OVR 0x13DA8: a backstab (0x14D6F) strikes the target's record +0x112 less 2, its rear AC + 2
 		# (Combat Chat 26: p22a2 draw 4127, a thief's 10 at BRAM, rear AC 6, missed; ours had + 4 and hit).
 		ac = tm.rear_ac + 2
+		if GameData.game().get("backstab_curse", false):
+			ac = tm.rear_ac + 4      # Curse: the rear AC less 4 in the record's terms (IsBackstab's caller, RollAttacks)
 	var bonus := 0
 	if magic:
 		magic.reveal(am)
@@ -2382,10 +2384,17 @@ func _can_backstab(a: Dictionary, t: Dictionary) -> bool:
 	var am: PartyMember = a.who
 	if am.thief_level() <= 0:
 		return false
-	var body := _body_armour(am)
-	if body != null and body.type != LEATHER_ARMOUR:
+	# Curse (game.json backstab_curse; Talonius' Curse cbtacts.pas IsBackstab, read only; Pool v1.3's has the armour test):
+	# any armour, item type 97 as well, and not against a large figure (icon over 1). DOSBox: the Wizard's Tower stair
+	# guard (5.51 8,0), bu136a, draw 126: DURGIN in plate backstabbed the dark elf lord (d20 8 hit; ours struck from behind).
+	var curse := bool(GameData.game().get("backstab_curse", false))
+	if not curse:
+		var body := _body_armour(am)
+		if body != null and body.type != LEATHER_ARMOUR:
+			return false
+	if am.weapon != null and not am.weapon.type in BACKSTAB_WEAPONS and not (curse and am.weapon.type == 97):
 		return false
-	if am.weapon != null and not am.weapon.type in BACKSTAB_WEAPONS:
+	if curse and int(t.get("fp", 1)) > 1:
 		return false
 	return int(t.received) > 1 and face_dir(a, t) == int(t.dir)
 

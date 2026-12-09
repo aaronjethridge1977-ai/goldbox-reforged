@@ -39,6 +39,7 @@
 	"see_invisible_hits": true,
 	"curse_blink": true,
 	"ai_last_pass": true,
+	"backstab_curse": true,
 	"xp_bonus_paladin_ranger": true,
 	"menu_enter_lit": true,
 	"npc_cpic_icon": true,
