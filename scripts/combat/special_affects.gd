@@ -161,6 +161,7 @@ const CURSE_CONFUSED := OWN + 35       # (EffConfusion, condition 21: the turn's
 const CURSE_BERSERK := OWN + 137       # (EffConfusedBerserk) a confused figure's round on the other side; its
 										# power the side it had (combat_spells.gd tick)
 const CURSE_ENGULF := OWN + 57       # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
+const CURSE_HUG := OWN + 96          # (cbtacts.pas AttackHug) a first-kind hit with a d20 of 18+: HUGS, held
 const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
 const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
 										# where the spell allows a save, else half
