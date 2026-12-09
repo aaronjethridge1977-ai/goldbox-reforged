@@ -117,8 +117,8 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 6.64 | A16D | set | 67, 1 | THE SPIRIT APPEARS LAUGHING. IT FADES, REVEALING  / A RAKSHASA. |
 | 6.64 | A23C | set | 66, 4 | AS YOU STRIKE,  / IN THE DISTANCE YOU HEAR CURSING, THEN RUNNING FEET. /  SOME SPIDERS INVESTIGATE THE NOISE. |
 | 6.64 | A846 | set: **check 1052** (Combat 138) | 65, 6; 73, 1 |  |
-| 6.66 | 9EA4 | table: **check 1063, held** (Combat 138) |  | , 69,67, [4A02], 67] |
-| 6.66 | A361 | set: **check 1063, held** (Combat 138) | 67, 1; 68, 6; 69, 6 |  |
+| 6.66 | 9EA4 | table: **check 1063** (Combat 138; 0 differences in Combat 139) |  | , 69,67, [4A02], 67] |
+| 6.66 | A361 | set: **check 1063** (Combat 138; 0 differences in Combat 139) | 67, 1; 68, 6; 69, 6 |  |
 | 6.67 | ACDB | set | 69, 28; 71, 1; 72, 8 | BUT IT IS FAR FROM ENOUGH TO DEFEAT ME. FOR MY GREATER  / GLORY, LET YOUR LIVES BE FORFEIT!' |
 | 6.69 | 9E6A | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
 | 6.69 | A116 | set | 89, 8 | PIRATES LEAP UPON YOU. |
