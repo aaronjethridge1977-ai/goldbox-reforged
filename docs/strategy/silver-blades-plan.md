@@ -342,6 +342,37 @@ Drider Base was replayed** in this line: Sir Deric, the golem, the guard station
 **`p2start/p143p_db_rested`** (slot H: 68 (1,7), rested). Next: stretch 8 (the crevasses' tunnel, ECL2 66 (2,15) S
 -> ECL3 80) after a town visit (every pack full: 11 Bracers +4 to sell).
 
+**Player 144 (2026-12-09): town, then stretch 8's route.** The Drider Base to town (lab `db2town.sh`, *seen*): 68
+(7,15) **S** (not W: "YOU ARE ABOUT TO LEAVE THE COMPOUND", YES) -> 64 level 7 (15,7); S -> level 8 (11,0); the
+gateway (8,11) -> the Well (1,8); the Well's (1,1) portal -> town (3,0). Sold at the armoury: 5 Bracers +4, NESSA's
+spare Bracers AC 3 (+7), a plain plate, sword, crossbow (~38,000); quarrels discarded (worthless); SHAREd and banked.
+VALA's 4 Bracers +4, 2 Bracers +6 and Bracers +7 stay with her (an NPC can't sell). **Not ready to train:** NESSA
+(MU 13, 1,353,134 XP), DURGIN (fighter/thief 9/12, 586,654). ALWYN can't READY his spare Shield +3 (refused
+silently). Save `p2start/p144b_town_sold`.
+
+**Stretch 8, the Western Crevasses (ECL3 80; *code* the block's events, *book* Cluebook pp.37-39, coordinates [x,y]
+with x past 99 on the map's second page: `[4C6B]`=1).** Arrival from the Dungeon at **1 [88,90]**. Then east:
+**2** [93,88] a scream; **3** [127,88] the packet of documents (the clerk's letter, journal 69); **4** [144,82] tracks
+east (a ranger: KELVAN); **5 [132,77] a remorhaz** (one, swallows whole: kill it fast; Magic Missile, Fireball, the
+fighters; 10 gems, 3 jewellery, 4 magic items) in the smooth red corridor north; **6** [151,82] the tracks split;
+**7** [142,68] a closer scream; **8** [161,62] the captors went due east; **9** [158,56] the clerk screeching;
+**10 [146,50] the kidnappers: 5 BC Lords (monster 69) and 3 BC Wizards (66)**: won, the clerk joins (journal 44) and
+"leads" north and west. Her way: **11** [114,48] a pouch (60 gems, 4 jewellery; an *on-square* fight first per the
+code's TREASURE 60,4 + COMBAT), **15** [76,39], **16** [67,38], **17 [68,27] the teleporter**: she jumps in and is
+gone (the stretch table's "the clerk rescued"); following her (NEW_ECL 33) lands in the Well with gems and her note.
+Side rooms on the way (optional, XP): **12** [133,42] voices east -> **13 [143,36] 5 frost giants and 3 BC wizards**
+(ATTACK / EAVESDROP / LEAVE: eavesdrop first, they spot the party: ATTACK or FLEE); **14** [142,30] rubble. **The
+village's door:** back east past **19** [181,65] (bodies) to **20** [193,74] or [182,97]: **2 BC mages, 3 BC Lords,
+3 legionaries, 2 legion wizards** (the BC attack, 30 gems, 3 jewellery); **21 [200,79]: 3 frost giants and 9
+mastodons, then 3 BC Lords, 2 legionaries, 2 BC wizards, 1 legion wizard** (75 gems, 1 jewellery, 4 items); **22**
+[248,86] the teleporter to the Well's building 14 (the way home); **23 [248,87] the Frost Giant Village's door**
+(NEW_ECL 81: stretch 9). **18** [0,38] is the exit west to the Ruins (not needed). Wandering: BC wizards and lords,
+cloud and frost giants, griffons, sub-adult white dragons, worgs, mastodons; fleeing is pursued until an arch; no
+safe rest ("the more difficult the level, the less likely"). **Order:** buffs (Resist Cold as well as the usual), 1
+-> 5 (remorhaz) -> 10 (kidnappers) -> 11 -> 17 (the clerk's escape; don't follow: the Well), then east 19 -> 20 -> 21
+-> 22 (home to sell and train) -> 23. The walker: the area is an `LOAD_AREA_MAP 80` map, not a 16x16 GEO block:
+`tgo.sh` doesn't know it yet (the lab's first job in it).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
