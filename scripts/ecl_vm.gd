@@ -843,6 +843,11 @@ func _note_redraw(addr: int, value: int) -> void:
 			place_drawn = {"hide": mem[addr], "at": [mem[PARTY_X] & 15, mem[PARTY_Y] & 15, mem[PARTY_DIR] & 3]}
 			place_hold = true
 	elif addr in [PARTY_X, PARTY_Y, PARTY_DIR, SKY_OUTDOORS, SKY_INDOORS, BACKDROP_GROUND, BACKDROP_LINE]:
+		# Main chat 237 (DOSBox, check 1102: ECL2.1's thief, PICTURE 255 at 0xB09C, then C04B-C04D and THE MAN LEADS
+		# YOU ...): a redraw before a script's move drew the old square, which stays on screen through the text; ours
+		# took the move as drawn and showed the new square.
+		if addr in [PARTY_X, PARTY_Y, PARTY_DIR] and state == State.RUNNING and mem[addr] != value & 0xFF:
+			view_redrawn = false
 		draw_dirty = true
 		dirty_from_damage = false
 		dirty_kept = true
