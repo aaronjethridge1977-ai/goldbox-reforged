@@ -20,7 +20,7 @@ extends RefCounted
 ##   0x7D          no Charm, Sleep, Hold or poison, always saves against kind 0
 ##   0x6E          no cold damage      0x70  no fire damage      0x76  half cold damage
 ##   0x73          half damage from weapons that aren't blunt (item type field 7 not 128)
-##   0x77          only magic weapons hurt it (or monsters of 4+ levels: record 0x73)
+##   0x77          only magic weapons hurt it (or a race-0 attacker of 4+ levels: record 0x2E, 0x73)
 ##   0x40 / 0x41 / 0x42 / 0x46  a hit poisons: save vs kind 0 at +0 / +4 / +2 / -2 or
 ##                 "IS POISONED", "IS KILLED"
 ##   0x43          a hit paralyses for 2d8 rounds unless the target saves (kind 0)
@@ -232,6 +232,10 @@ static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 
 static func _raw(m: PartyMember, off: int) -> int:
 	return m.raw[off] if m.raw.size() > off else 0
+
+
+static func _signed(b: int) -> int:
+	return b - 256 if b > 127 else b
 
 
 static func _named(m: PartyMember, names: Array) -> bool:
@@ -509,8 +513,12 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 	if target.has_affect(0x74) and weapon != null and weapon.plus > 0:
 		dmg /= 2
 	if target.has_affect(0x77):
+		# The attacker's race byte (0x2E, signed: 0 a monster) and highest level (0x73, signed), not how it was loaded:
+		# a monster joined to the party (6.66's TIRSHEYA, a rakshasa of level 7) still hurts it (Talonius' Pool v1.3
+		# and Curse EffNeedMagic / EffNeedMagicWeapon, read only; DOSBox rk139a, held before draws 2340 and 2344:
+		# his two blows took margoyle 18 from 30 to 26 HP, ours 0; check 1063).
 		var magic_weapon := weapon != null and weapon.plus != 0
-		var strong_monster := attacker.is_monster and _raw(attacker, 0x73) >= 4
+		var strong_monster := _signed(_raw(attacker, 0x2E)) <= 0 and _signed(_raw(attacker, 0x73)) >= 4
 		if not magic_weapon and not strong_monster:
 			dmg = 0
 	if target.has_affect(0x7B):
