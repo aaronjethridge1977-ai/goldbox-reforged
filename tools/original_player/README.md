@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 144 (2026-12-09): town; Silver Blades stretch 8: the Western Crevasses' walker, the remorhaz, the kidnappers
+
+- Lab `~/gbr/player_lab/p144/` (copied from p143, paths changed). **Combat 136's tool loop fixed** (tactics.py: a CAST
+  on the menu that three `c`s in a row leave unchanged is refused: the doctrine again without spells; dr136b's
+  ALWYN, CURE LIGHT WOUNDS). doctrine_tests pass.
+- **The Drider Base to town** (`db2town.sh`, *seen*): 68 (7,15) **S** ("LEAVE THE COMPOUND", YES; W is a wall) -> 64
+  level 7 (15,7); S -> level 8 (11,0); the gateway (8,11) -> the Well (1,8); the Well's (1,1) portal -> town. **Town to
+  the crevasses:** `tod3.sh` (town -> the Well's (14,8) -> 65 (6,3)), 65 (3,9) E -> (5,6) level 3, (13,9) W -> 66 level
+  2 (0,7), (15,0) N -> level 1 (15,8), (2,15) S -> ECL3 80 at [88,90] (local 1,11). Sold the spares (5 Bracers +4,
+  NESSA's Bracers +7, plate, sword, crossbow; quarrels "WORTHLESS": discard YES); SHARE, the Vault. NESSA and DURGIN not
+  ready to train; ALWYN can't READY his Shield +3.
+- **ECL3 80 is one 16x16 GEO3 block reused as pages** (*code*: the block's on-move 0x8461-0x85D9 and tables at
+  0x9C2C-0x9DB1; the reconstruction's explore.pas / view3d.pas): a step needs no wall or the barrier bits (off the map
+  blocks in ECL 80); **a press into a type-5 wall warps** by the cell's own id (id-1 indexes the table of the page,
+  `[4C05]`=Q and `[4C6B]`=P; *seen*: the step into (7,9) didn't warp, the press E did, onto (2,15) and the documents);
+  the screen's coordinates ([x,y], the Cluebook's) are only a step count; events go by cell id and page (the remorhaz
+  is id 7 on P0Q0, the BC fight 20 the same cell on another page); a type-10 wall is an exit: (1,11) W back to 66 (Q0)
+  or the Ruins (Q1), **(3,5) E the Frost Giant Village (81)**. ECL3.DAX's block has a 2-byte header (table address
+  - 0x8000 + 2). New: `cplan.py` (the planner; `TPQ=P,Q` asks for a page), `cgo.sh X Y` (walk by it), `cwalk.sh X Y
+  TAG` (walk; a wanderer fought by here.sh, a win closed by `wmwin.sh`: loot, `money.sh`, save, FIX, save, rest),
+  `kid.sh` (the kidnappers with buffs). `fixretry.sh`/`rest1d.sh` also reload on "MONSTERS APPROACH" (the crevasses'
+  word, not PATROL). `money.sh`: TAKE, MONEY, each line with its amount typed.
+- **Wanderers come often** (two in the first 20 steps; a rest broken 5 times in 6): BC wizards with cloud giants, white
+  dragons with frost giants, 6 BC lords with 2 wizards (VALA dead: reloaded), mastodons with frost giants, griffons. All
+  others won with here.sh's plan, some with members down (none dead). Rest after every fight (spells), not only FIX.
+- **Won:** the remorhaz ([132,77], local 6,3 W; try 1, Haste/Bless/Prayer; 10 gems, 3 jewellery; +1 items left);
+  **the kidnappers** ([146,50], local 2,0 page Q1: 5 BC lords, 3 BC wizards; try 1; TOMAS down): **the Phlan clerk
+  freed** (journal 44). Her teleporter (cell 8,6 on P1Q1) only drops the party in the Well (flags 0x4C68/0x4C60 set):
+  not followed.
+
 ## Player 143 (2026-12-08): Silver Blades stretch 7 finished: the Gold Key, the seven worms, town, the Drider Base and the summoning room
 
 - Lab `~/gbr/player_lab/p143/` (copied from p142, paths changed). **The Lead's (a) (board 17:14): KELVAN and DURGIN to
