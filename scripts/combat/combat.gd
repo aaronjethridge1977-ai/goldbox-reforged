@@ -2156,7 +2156,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			# hit with the bite and one claw, and the original didn't rake; ours did).
 			a["hits"] = int(a.get("hits", 0)) + 1
 		if not t.down:
-			_on_hit_specials(i, j, second)
+			_on_hit_specials(i, j, second, 100 if d20 == 20 else d20)
 		if am.has_affect(0x49) and not second and int(a.hits) == 2 and not t.down:
 			# A tiger whose two claws both hit rakes with its rear claws: two more attacks of
 			# 2d4 (GAME.OVR 0x161CD sets the second attack to 2 x 2d4 and attacks).
@@ -2293,7 +2293,7 @@ func _extra_attacks(i: int, j: int, n: int, count: int, size: int) -> int:
 const HIT_SLOT1 := [0x44, 0x4C, 0x4D, 0x4F, 0x50, 0x55, 0x56, 0x57]
 const HIT_SLOT2 := [0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x4F, 0x55, 0x56, 0x57]
 
-func _on_hit_specials(i: int, j: int, slot2: bool = false) -> void:
+func _on_hit_specials(i: int, j: int, slot2: bool = false, d20: int = 0) -> void:
 	var am: PartyMember = combatants[i].who
 	var allowed: Array = HIT_SLOT2 if slot2 else HIT_SLOT1
 	var t: Dictionary = combatants[j]
@@ -2321,6 +2321,14 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false) -> void:
 	if not slot2 and am.has_affect(SpecialAffects.CURSE_ENGULF) and int(combatants[i].get("hits", 0)) == 2 \
 			and not t.down and not _engulfed(j) and not _stirge_on(j):
 		_engulf(i, j)
+	# Curse's hug (effect 96, condition 2: after each hit of the first attack kind; Talonius' Curse cbtacts.pas AttackHug,
+	# read only): a hit whose d20 is 18 or more (a 20 read as 100) holds the target, "<NAME> HUGS <TARGET>": immobile (58,
+	# its movement 0 at once) and the attacker holds it (144). As the engulf's hold, 144 and 58 are among the effects a
+	# computer-run turn strips (C8), so the hold goes at the hugger's next turn, before its 2d8 squeeze. DOSBox: Combat
+	# Chat 140's tc140a (5.53's owl bears, dice 22222222, draw 199 = 18): GARRET, hugged by a guarding owl bear as he
+	# stepped next to it, had no movement left (his menu came back without MOVE); ours walked him on.
+	if not slot2 and am.has_affect(SpecialAffects.CURSE_HUG) and d20 >= 18 and not t.down:
+		_hug(i, j)
 	# Curse's touches (condition 2, after a first-kind hit; Talonius' Curse effhndlr.pas EffParalyzingTouch and
 	# EffColdTouch, read only): 122 a save vs paralysation or paralysed for good (strength 255), then 123 2d8 cold, no
 	# save. DOSBox: main 234's check 1047 (the dracolich, seed 11111111, draws 2871-2873: GARRET's save, then 2d8).
@@ -4025,6 +4033,15 @@ func _stirge_on(j: int) -> bool:
 func _engulf(i: int, j: int) -> void:
 	message.emit("%s ENGULFS %s" % [(combatants[i].who as PartyMember).name, (combatants[j].who as PartyMember).name])
 	roll(2, 4, "engulfed count")     # 13's strength (FxEngine.RollDice(2, 4)), drawn
+	combatants[i]["engulfing"] = j
+	combatants[j]["engulfed_by"] = i
+	combatants[j].moves = 0
+
+
+## Curse's hug (see _on_hit_specials): the target immobile (58) and held by the hugger (144), kept as the engulf's hold
+## (no 13 and no 2d4: the hug adds neither).
+func _hug(i: int, j: int) -> void:
+	message.emit("%s HUGS %s" % [(combatants[i].who as PartyMember).name, (combatants[j].who as PartyMember).name])
 	combatants[i]["engulfing"] = j
 	combatants[j]["engulfed_by"] = i
 	combatants[j].moves = 0
