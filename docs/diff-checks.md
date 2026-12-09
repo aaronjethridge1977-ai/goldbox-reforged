@@ -172,6 +172,46 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 236: checks 1083-1091 (Curse: Tilverton's Thieves' Guild ECL2.2, the guildmaster and the wandering fights; Curse's opening); 8 MATCH and sealed, 1091 held; a LOAD_CHAR fix (the guild's thieves never joined the party in ours)
+
+Lab `data/c236/` (`data/c235/cp236.py`). Main 231's `mog_strong` (every member QUICK, HP 250), each probed in DOSBox first.
+- **1083 [graid] the guildmaster's raid** (the Player's p92h1_g1_fixed by `fs/mkfs.sh`, its own place 9,3 facing S; dice
+  11111111): Left, Up into 10,3 (event 1): his talk (four pages), the side door, 2 Fire Knives and 15 thieves; the script
+  (0x9D6B-0x9DB8) walks LOAD_CHAR up from figure 10 while [6C00] reads non-zero, setting 0x6C0C = 0x80 and 0x6BB8 = 178:
+  four of the thieves fight for the party, run by the computer (the original asks nothing for them: the MOVE/ATTACK line
+  is only shown as each moves; the party's QUICK members play themselves). CONTINUE BATTLE NO, 1179 XP each, treasure
+  left, THE GUILDMASTER GASPS ... JOURNAL ENTRY 4; then 10,3's wandering roll: A PARTY OF FIRE KNIVES SPOTS YOU, the fight
+  (730 XP each). **Differed (game state; Curse main path): ours read 0 at 0x100 for a selected creature, so the loop
+  stopped at once and no thief joined:** the original's Fire Knives pick a target by Random(10) (six members, four
+  thieves), ours Random(6), from draw 124 (traces `fs/tr/raid_{orig.txt,ours.log}`); ours' fight ran 13 rounds to the
+  original's 10, and its step roll then brought no fight. **Fixed** (scripts/ecl_vm.gd, `_char_get` 0x100: a loaded
+  creature reads 1; both games' window read gives 1 for an enabled figure, Talonius' Pool v1.3 and Curse read only):
+  all 5846 draws to CONTINUE BATTLE equal (`raid_ours2.log`), MATCH.
+- **The guild's wandering fights** (ECL2.2 0xA01E: a Random(101) per step, 10 or 30 with SEARCH; then a Random(100):
+  under 50 the next staged happening ([4A2C]), else ((d - 49) / 10) into a five-way ON_GOTO; 99 gives 5, past its end:
+  falls through to its first, A080). From `fs/gst1` (chat 235's: [4A2C] 1, 8,9 facing E), SEARCH on, one step (two for
+  1084); each seed found by its first two draws (Turbo Pascal's generator in Python): **1084** [gwas] 11111111, step 2: ASSASSINS LEAP
+  ON YOU. (5 Fire Knives, 2 mages); **1085** [gwdog] 10101010: YOU HEAR HOWLING FROM AHEAD. (the Fire Knives' dogs);
+  **1086** [gwmon] 1A1A1A1A: A STONE SHATTERS ... MONKEYS AND FIRE KNIVES ATTACK.; **1087** [gwmen] 77777777: YOU ARE
+  ATTACKED BY A MENAGERIE.; **1088** [gw99] 13131313 (d 99, the ON_GOTO's fall-through): A PARTY OF FIRE KNIVES SPOTS
+  YOU. Each won, N, Enter, E, N, SEARCH off. All MATCH at once.
+- **The guildmaster's opening** (`fs/gm0`: graid's start with [4A17] 0, [4A29] 1, placed at 10,3 facing W; event 1 is
+  his square, 9,3; 1083's talk came from the step handler, which runs the raid on any step once [4A17] is 1): **1089**
+  [gmyes] Up: BEFORE YOU STANDS A BURLY MAN ... CARE TO REST? YES: THE PARTY MAKES CAMP... (PROGRAM 9, [4A17] 1), EXIT;
+  **1090** [gmno] NO: the talk, the raid with the four thieves, his death and journal entry 4, the party left on 9,3.
+  Both MATCH.
+- **Held: 1091** [op1] Curse's opening from a made start (check 750's with [49F2] 0, so ECL2.1's init runs YOU AWAKEN IN
+  A SMALL ROOM ..., the marked arm): DIFFERS: the original keeps the init's placement (7,13 E) and leaves [49F2] 1, ours
+  keeps the saved square (1,7 W) and [49F2] 0 (Pool's load rule, chat 61); the two members' cached movement is the decided
+  Curse load rule (main chat 187); the original's extra CHRDATF5 is likely a leftover in its game folder. A real save always
+  holds its own block: only a new game's start reaches this. Not fixed; known-differences; the real new game's opening to
+  compare next.
+- **Frames** (`scrxl.sh`: scr.sh's 400 s run out in these fights): 1084-1088 every frame equal but the first (SEARCH a row
+  up: the mini-map's QoL layout) and the one grabbed as the fight opens (timing); 1083 frames 1-10 of 14 mini-map only
+  (the long window ends in the second fight); 1089 the camp fire; 1090 frames 1-5 mini-map only.
+- **Also:** 1049 (chat 234's) made reliable at the Lead's 11:36 note (250 more ours waits in the fight: it ran out of
+  keys in two of four runs); 3 of 3 MATCH, resealed.
+
 ## Chat 235: checks 1051, 1053-1062, 1064-1082 (Curse: Tilverton's hideout ECL2.4 and Thieves' Guild ECL2.2); 27 MATCH and sealed; a field-decoration difference held for Combat (1051, 1060, 1077)
 
 Lab `data/c235/` (`data/c234/cp235.py`). Main 231's `mog_strong` (every member QUICK, HP 250; dice 11111111 unless named),
