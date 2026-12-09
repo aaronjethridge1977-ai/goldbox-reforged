@@ -172,6 +172,50 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 231: checks 993-1002, 1004-1011 (Curse's overland: the Standing Stones, the small towns' inns and bars, the journeys' own events); five overland fixes; Mogion's stronger save
+
+Lab `data/c231/` (`data/c230/cp231.py`). **Mogion's stronger save** (the Lead's (a) with (b), for Combat and 6.64's
+stairs fight): `mog/mog.py` from `strong/df_strong`, max HP by the training rule and fuller spell lists (README "Chat 231").
+**Read (ECL1.80 / 1.81):** every journey runs the note (99EB: the first member whose window 0xE4 is set, RANDOM 99 <= 40,
+[4A9F] <= 2), then the bridge (9A92: every 7th journey, [4AA3]), then the route's event (B5AA by 4 x city + choice).
+**Dead code:** 1.80's BY BOAT / EXIT (A819) and 1.81's WILDERNESS / EXIT (A4BF): no route's travel type reaches them.
+Starts by `mkst.py` (`ss/sA sB sC`, `tw/df0 df1 shd0 ess0`, `jr/jA j5a j5b jv`; `jr/jn`: GARRET's record 0x192 |= 1).
+- **A difference (display; Curse main path), fixed: PICTURE 120 and up is the full-screen BIGPIC** (DOSBox, check 993
+  frames 2, 7, 12, 17, 22: TYRANTHRAXUS, 123; Talonius' Curse EclPicture: LoadBigPic, DisplayBigPic, the text cleared;
+  read only). Ours showed nothing. curse_overland.gd `is_big`, game.json `overland.big_from` 120; the QoL mini-map off
+  over it. Frames before / after on :91 (`pic/run2.sh`, 12 overland checks): only the marker's blink and the camp fire.
+- **A difference (input / display; Curse main path), fixed: after PROGRAM 9's camp (an edge's CAMP, a town's INN) the
+  original's loop runs the block's entries again** (DOSBox at Dagger Falls' edge; check 996 frame 4; GameLoop): the
+  edge's or town's menu comes back. Ours left the walking menu up. Between the two entries the loop writes the square to
+  0x49F0/1 (checks 1000, 1001: the Player's starts held 4 / 2, the original's save 3).
+- **The quick save at Curse's overland menus (QoL, made to fit the above):** F2 / F3 work there; the save keeps the
+  memory the camp's pass started from, as the original's camp save (its CAMP answer in [6E79], 1.80's PATROL FOREST
+  flag 0x4A13 still set); the load runs the init back to the menu. Without it 993 and the town checks differed in those
+  two cells.
+- **A difference (game state; new area, Hillsfar imports), fixed: the character window's 0xE4** (SpecialReadZ1:
+  scriptFlags bit 0, record 0x192, set only by a flagged Hillsfar import). Ours read 0: the note pinned to a chest never
+  came. Check 1011.
+- **A difference (input; Curse main path), decided before: the code wheel at the bridge** (9B6F, 0x3C: Curse's
+  EclProtection, not Pool's rune text). The original asks it (Align the espruar and dethek runes ...); ours asks nothing,
+  as for Pool's wheel (curse-changes.md, The code wheel), and draws its four dice (rule `protection_wheel`). Check 1004's
+  keys give the answer to the original only (`steps.py`'s `o!` tokens).
+- **993-995 (Curse 1.80; Standing Stones)** [ssA ssB ssC]: chk720's start (Hillsfar's edge) with the masters' flags made:
+  TRAIL; the grey-robed man; all three: TYRANTHRAXUS's reveal, JOURNEY ON with MYTH DRANNOR (A6DD); [4A59] 0: ATTACK, SEEK
+  RED; [4A5A] 0: THANK HIM, SEEK BLACK. MATCH.
+- **996-1002 (Curse 1.80; the small towns)** [twdf twdf0 twdf1 twshd twash twess twess0]: Dagger Falls (THE KEEN BLADE;
+  the barn while [4A5A] is 0; the surly patrons; the farmer), Shadowdale (THE OLD SKULL; the grey-robed man, JOURNAL 18),
+  Ashabenford (THE ASHABENFORD ARMS), Essembra (THE BRANCHING OAK; AKABAR; the tales): INN, camp, EXIT; BAR, drinks to
+  AFTER DRINKING THE NIGHT AWAY, RELAX's tales; LEAVE. MATCH after the fixes.
+- **1004 (Curse 1.80; journeys)** [jbr]: the bridge's old man (QUEST, FRUIT, the wheel, YOU MAY PASS), TYRANTHRAXUS, then
+  MYTH DRANNOR by WILDERNESS: the young woman with the purple sash (NACACIA), Myth Drannor's edge. MATCH.
+- **1005 [jett]** Dagger Falls to Shadowdale: the ettins, LEAVE. **1006, 1007 [jcena jcenr]** the Standing Stones to
+  Essembra: the centaurs, ACCEPT (JOURNAL 45) / REFUSE. **1008, 1009 [jliv1 jliv0]** Shadowdale to Ashabenford with
+  [4A9A] 1: the livery of Myth Drannor, the camp's invitation (JOURNAL 55) / THEY MELT INTO THE UNDERBRUSH. **1010
+  [jvoon]** Voonlar to Shadowdale by TRAIL with [4A84] 2: the stragglers. **1011 [jnote]** p127b5 with GARRET flagged,
+  dice 22222222: the note pinned to GARRET's chest, then the ettins. MATCH.
+- Not covered yet: Tilverton's ENTER (GUARDS BAR YOUR WAY) and SEARCH AREA (the sewers), the journeys' fights, the
+  Fire Knives.
+
 ## Chat 230: checks 973, 975-977, 979, 980, 982-992 (Curse: the coverage sweep's gaps, the Pit's cache, Silk's pay, the overland's JOURNEY ON lists); Curse's walking Enter (fixed)
 
 Lab `data/c230/` (`data/c229/cp230.py`). **The coverage sweep (the Lead's (a)):** every Curse check (curse_list41, 267) played
