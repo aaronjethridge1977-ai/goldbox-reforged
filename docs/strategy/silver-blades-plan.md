@@ -383,6 +383,13 @@ Monsters drop the party in 3-4 rounds. **Set aside for the Lead** (board). Save 
 H: (1,15) facing E, rested, the warp into the fight one press away). Left: fight 20, then 21 ([200,79]: frost giants and
 mastodons, then the BC force), the village door (3,5) E.
 
+**Player 145 played (2026-12-09):** Player 144's losses came from NESSA having no attack spell memorized (her free
+slots read 5 1 5 3 6 0); all spells learned (22 hours' rest), and the lab's spell picker now pages (the Globe sits on
+page 2). The Lead's pull-back can't be done here: the party starts in a closed pocket whose openings lie behind the
+foes. **Fight 20 in nine tries: three wins (tries 2, 7, 9), each with two or three dead** (VALA held and killed first
+in most; ALWYN or TOMAS among the dead each time), six losses. **Set aside for the Lead again** (board). Save
+**`p2start/p145b_80_memorized`** (slot H: (1,15) facing E, rested, all spells learned).
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost

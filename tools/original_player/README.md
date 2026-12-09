@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 145 (2026-12-09): the BC fight 20: won three times, never without deaths; set aside for the Lead again
+
+- Lab `~/gbr/player_lab/p145/` (copied from p144, paths changed); archive `player_lab/player145_lab.tar.gz`.
+- **Player 144's five losses had a cause on our side: NESSA had no attack spell in memory** (*seen*, the camp cast
+  list at `p144t`: Invisibility, Mirror Image, Stinking Cloud, Fire Shield, Cloud Kill, Death Spell, Globe; her
+  MEMORIZE screen read `MAGIC-USER SPELLS: 5 1 5 3 6 0` free). Every "cast failed: back out" was a spell not in
+  memory, not the aim list. **Check the casters' lists before a set fight** (camp: pick, M C). Learned: NESSA 5 Magic
+  Missile, Mirror Image, Haste, 3 Fireball, Lightning Bolt, 2 Ice Storm, Minor Globe, 3 Hold Monsters, 3 Cone of
+  Cold; ALWYN 2 Resist Cold, Hold Person, 2 Dispel Magic, Prayer, Cure Serious; TOMAS Resist Cold, Hold Person.
+- **Memorizing:** `memo.py` leaves the queue at "MEMORIZE THESE SPELLS? YES NO" when its last E lands there: answer Y.
+  **A queue doesn't survive a save and reload** (*seen*: queued, saved `p145a`, `rest1d.sh` reloaded H: nothing
+  learned): queue and REST in the same session (22 hours here, no wanderer). `memo.py MEMBER` alone prints the free
+  slots only from the camp menu.
+- **`sel.py` now follows NEXT** on a paged list: NESSA's full load runs to two pages (CAST NEXT EXIT) and the Globe
+  of Invulnerability on page 2 was never cast before (camp or fight). `globe.sh` (camp: NESSA's Globe on herself),
+  `c20g.sh` (c20.sh with `GLOBE=1`: the Globe cast last in camp, after Bless and Prayer). Checked: effect 57 on
+  NESSA in camp and at the fight's first menu (`tactics.figures(m)[i]['fx']`).
+- **No CAST on a caster's turn means a hit before it** (*code*, the reconstruction's combat.pas `CombatMenu`: Cast
+  only while `combatAddr^.castAllowed` is set; *seen* NESSA 58 to 12 HP, then no CAST). R1's "NESSA has no CAST"
+  restart is that case.
+- **The field has nowhere to hide** (the Lead's line-of-sight pull-back): the party starts in a closed diagonal pocket
+  (rows 11-14 at x 24-33 of the fight map); its only openings (row 10 x 35-38, row 15 x 34-35) are behind the foes.
+- **Fight 20, nine tries** (`c20g.sh 5 3 bc20 T N`, Haste, Bless, Prayer, R1 restarts): tries 1-6 without the Globe
+  (the sel fault): try 2 **won with VALA, TOMAS, KELVAN dead**, five wiped. Tries 7-9 with the Globe on NESSA
+  (no spell of hers failed after it; she ended each at 58/58): **try 7 won with VALA and ALWYN dead, try 9 won with
+  ALWYN, KELVAN, DURGIN dead**, try 8 lost. VALA is held first and killed in most tries. Reload rule: every one a
+  reload (a cleric among the dead). **Set aside for the Lead** (board, Requests).
+- Saves `p2start/p145a_80_memoq` (the queue, not learned), **`p145b_80_memorized`** (slot H: (1,15) facing E, rested,
+  all spells learned; one press E into fight 20).
+
 ## Player 144 (2026-12-09): town; Silver Blades stretch 8: the Western Crevasses' walker, the remorhaz, the kidnappers
 
 - Lab `~/gbr/player_lab/p144/` (copied from p143, paths changed). **Combat 136's tool loop fixed** (tactics.py: a CAST
