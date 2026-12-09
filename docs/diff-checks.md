@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 37 MATCH held; a new-game fix (ours ran the start square's event after the init)
+## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 33 MATCH held (sealed after the push); a new-game fix (ours ran the start square's event after the init)
 
 Lab `data/c237/` (`data/c236/cp237.py`). Main 231's `mog_strong` (every member QUICK, HP 250); each probed in DOSBox
 first; dice 11111111 unless said. Check numbers 1095, 1097, 1100, 1104, 1108, 1112 and 1123 are Combat's.
