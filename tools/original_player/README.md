@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 146 (2026-12-09): the BC fight 20 won with Hold Person; VALA raised
+
+- Lab `~/gbr/player_lab/p146/` (copied from p145, paths changed). Camp CAST lists checked first: ALWYN and TOMAS 4 Hold
+  Person each, NESSA 3 Hold Monsters, the Globe on page 2; ALWYN also 2 Heal, 2 Raise Dead.
+- **The Lead's (b): the clerics' Hold Person on the lords and legionaries** (foes 8-10 BC lords, 11-13 legionaries,
+  14-17 the wizards): `GLOBE=1 WALK=E ANS=A EXTRA=";NESSA=HOLD MONSTERS/FIREBALL/HOLD MONSTERS/HOLD MONSTERS/ICE
+  STORM/...;ALWYN=HOLD PERSON x4;TOMAS=HOLD PERSON x4;@HOLD PERSON=8,9,10,11,12,13;@HOLD MONSTER=11,12,13,8,9,10"`.
+  Six tries: **won 1 (ALWYN, DURGIN dead), 3 (nobody dead), 4 (VALA, TOMAS), 6 (GARRET, ALWYN); lost 2 and 5.** Four
+  wins in six against Player 145's three in nine.
+- **Try 3's clean win was lost by our closer:** `wmwin.sh` doesn't answer fight 20's after-event (ECL3 80 0x938D: "ONE OF
+  THE FIGHTERS IS BARELY CONSCIOUS", INTERROGATE HIM / LEAVE), so its save failed and `fixretry.sh` reloaded H.
+  **After fight 20 answer I** (journal entry 2: the fighter talks about his companions), then save. New `c20k.sh` (c20g
+  with a keep: a win with at most `MAXDEAD` dead, not both clerics, stops the run at the fight for a hand close).
+- **The Lead's (a): try 8 kept, won with VALA dead** (tries 7-8 with `MAXDEAD=2`; 7 wiped); ALWYN's Raise Dead in camp:
+  VALA 1/91 (was 100). A won fight with foes at "dying" stays on the menu: DONE, QUIT, CONTINUE BATTLE N ends it.
+- **Loot with full packs:** dropped DURGIN's Leather Armor +2 and Shield +3, GARRET's 20 Arrows +1, ALWYN's Shield +3 (he
+  can't ready it) for weight; took the four Bracers AC 6 (18,000 each) and 60 gems (DURGIN selected: the money goes to the
+  lit member); left plate, shields, swords and two mage scrolls (weight). **VALA (an NPC) holds 4 Bracers, Plate +2 and
+  more from before** (not this run): she can't trade or sell, so they're lost to the party when she leaves.
+- Saves `p2start/p146a_80_bc20won` (VALA dead), `p146b_80_raised`, `p146c_80_fixed`.
+
 ## Player 145 (2026-12-09): the BC fight 20: won three times, never without deaths; set aside for the Lead again
 
 - Lab `~/gbr/player_lab/p145/` (copied from p144, paths changed); archive `player_lab/player145_lab.tar.gz`.
