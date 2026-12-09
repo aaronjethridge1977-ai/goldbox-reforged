@@ -172,6 +172,39 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 232: checks 1013-1026 (Curse's overland: Tilverton's gate and sewers, 1.81's inns and bars, 1.81's journey events); no difference
+
+Lab `data/c232/` (`data/c231/cp232.py`, its replace fixed to c231 -> c232). `ecl1_81.txt` (1.81 listed), `ecltab.py`
+(a block's data bytes), `rdc.py` (a save's cells). **Read (ECL1.81):** a journey's event is `[9D09][4C9D]`, with
+[4C9D] = 4 x city + the list's line and [4C9E] = the travel menu's line (0 = its first word: BY BOAT, TRAIL or
+WILDERNESS by the route's type `[9CD1]`). **1.80 hands three journeys to 1.81 before its own events** ([4C9D] 7, 13, 18:
+Shadowdale -> Voonlar, Dagger Falls -> Teshwave, the Standing Stones -> Phlan); 1.81's init then runs the event at once
+([4BF2] 80 -> [7F80] 1). **[4C5A] 1 is the Zhentarim's enemy side:** the patrol, the Red Plumes and the army let a party
+with 0 pass ("NOTING THE SIGILS"), fight it with 1. Made starts by `mkst.py` (cells [4Axx] = the listing's [4Cxx]).
+- **1013 (1.80; Tilverton)** [twtil]: p94k2_k1_out with [4A59] 1: ENTER CITY: GUARDS BAR YOUR WAY; SEARCH AREA: the
+  sewers (NEW_ECL 3), their opening text; camp save there. MATCH.
+- **1014-1018 (1.81; the towns)** [twvon twvon0 twtesh twphl twhil]: Voonlar (THE BRIDLED STORM; with [4A5A] 0 the
+  sigils' best rooms), Teshwave (INN STORE BAR LEAVE; THE RUINS OF THE CRESTED WAVE; the burnt-out hulk), Phlan (THE
+  RADIANT POOL; the renovated tavern: the fourth drink wakes the party in the inn, camp), Hillsfar with [4A5A] 1 (THE
+  PLUMED HELM; the dockside bar): INN, camp, EXIT; four WHISKEYs (three tales, then the light purse: ROB); RELAX; LEAVE.
+  Teshwave and Phlan are made from Voonlar's edge ([4A9C] 7, 6). MATCH.
+- **1019, 1020 [jarmh jarmm]** Shadowdale -> Voonlar by TRAIL: the army of Voonlar, HIDE / (with [4A5A] 0) MEET THEM,
+  the officers, PASS. **1021 [jpath]** Dagger Falls -> Teshwave by WILDERNESS: the heavily used path, YES, the troopers
+  (JOURNAL 36), PRETEND TO BE MERCENAIES, SLIP AWAY TO WARN DAGGER FALLS: the keys to the city, back on 1.80 at Dagger
+  Falls' edge. **1022 [jpat]** Yulash -> Voonlar by TRAIL: the Zhentil patrol, the sigils. **1023 [jslash]** Yulash ->
+  Voonlar by WILDERNESS: the slash, YES, the pile of filth, NO. **1024 [jrp]** Hillsfar -> Yulash by TRAIL with [4A5A] 1:
+  the Red Plumes' war zone. **1025 [jcoast]** Phlan -> Zhentil Keep by WILDERNESS: the abandoned outpost. **1026 [jpir]**
+  Phlan -> Hillsfar BY BOAT with [4A8A] 1: the pirate craft that flees. All MATCH.
+- **Not a difference: the overland marker in ours' frames.** Ours' frames missed the marker in most journey frames (1021:
+  five in a row, at five 0.5 s offsets) where the original's showed it. Ours' place cell (23) and cursor cell (16, 3)
+  are the original's; a lab copy logged the blink toggling, and grabs of ours' X window (`import`, every 0.1 s) show it
+  blinking there. The frame tool's viewport capture (`shot=`) misses the blink, so a frame differing only in the
+  marker's cell is still animation.
+- **Left (fights only):** 1.80's Shadow Gap (displacer beasts, then JOURNAL 58), the ettins' RESCUE (the farmer's
+  thanks), the lizardmen, the fire knives; 1.81's army with [4A5A] 1, the bugbears and worgs (and the three other
+  WHAT DO YOU DO? lines), the river pirates / buccaneers (first trip), the Red Plumes spilling drinks, the robes'
+  ATTACK, the Red Plume tattoo, the fire knives as fighters. Dead code as before: 1.80 A819, 1.81 A4BF.
+
 ## Chat 231: checks 993-1002, 1004-1011 (Curse's overland: the Standing Stones, the small towns' inns and bars, the journeys' own events); five overland fixes; Mogion's stronger save
 
 Lab `data/c231/` (`data/c230/cp231.py`). **Mogion's stronger save** (the Lead's (a) with (b), for Combat and 6.64's
