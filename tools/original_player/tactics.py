@@ -1339,6 +1339,13 @@ class Tactics:
         if not self.reach.get(member):
             figs, party, foes = self._sides(p)
             nospell = "CAST" not in items
+            # Player 144 (Combat 136's dr136b: ALWYN's CAST of CURE LIGHT WOUNDS, 'c' 20 times on an unchanged screen
+            # stopped the run): CAST on the menu that three 'c's in a row left unchanged is refused: no spell this turn
+            last = getattr(p, "last_sig", None)
+            if not nospell and last and last[0] == "c" and getattr(p, "same", 0) >= 2 \
+                    and tuple(p.g.last["rows"].values()) == last[1]:
+                nospell = True
+                self.log("TACTICS %s: CAST refused (3 'c's, the screen unchanged): the doctrine without spells" % member)
             o = self._doctrine(member, p, figs, party, foes, nospell=nospell)
             if o["do"] == "cast":
                 self.cast[o["what"]] = self.cast.get(o["what"], 0) + 1
