@@ -1335,7 +1335,30 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   can't ready it) for weight; took the four Bracers AC 6 (18,000 each) and 60 gems (DURGIN selected: the money goes to the
   lit member); left plate, shields, swords and two mage scrolls (weight). **VALA (an NPC) holds 4 Bracers, Plate +2 and
   more from before** (not this run): she can't trade or sell, so they're lost to the party when she leaves.
-- Saves `p2start/p146a_80_bc20won` (VALA dead), `p146b_80_raised`, `p146c_80_fixed`.
+- **A rest relearns only what's still in memory:** spells cast are gone from the list (fight 20's Bless, Hold Persons,
+  Raise Dead). New `refill.py` reads each caster's camp CAST pages and queues what's missing from the full lists in it
+  (memo.py, YES); then REST by hand in the same sitting (camp R, D, A, R). `cwalk.sh` now closes a wanderer with
+  `wmfix.sh` (wmwin.sh without its rest1d) and stops (`WANDERER CLOSED: refill`). `mem.py` (the record's memorized bytes)
+  reads zeros in Silver Blades: not used.
+- **Fight 21 (cell 46 on P1Q0, local (13,14), ECL3 80 0x9632) is two fights back to back:** A, 9 mastodons and 3 frost
+  giants, its treasure 5,250 platinum (the party at its weight limit couldn't take even 100); then pages ("SOFT LAUGHTER
+  COMES FROM BEHIND YOU", the party turned W: `[C04D]` is the facing) and B: 3 BC lords, 2 legionaries, 2 BC wizards, a
+  legion wizard. **No camp between.** B's foes act first: casters hit before their turn have no CAST that round (*code*,
+  the reconstruction's cbtacts.pas: damage stops casting; `castAllowed` is `spellsAllowed`, set each round from the
+  stinking-cloud test). **It's a chokepoint:** the teleporter (cell 52 at (3,4): "A GLOWING GATEWAY", the Well's
+  building 14) and the village door (3,5) E lie beyond it; the only other way out is back to (1,11) W.
+- `c21.sh` (reload H at (13,13) facing S, buffs: Haste, Resist Cold on GARRET, VALA, KELVAN, Bless, Prayer, the Globe;
+  step S; `plan21.py A`, then the treasure left and pages, `plan21.py B`). New in ctl.py: `FOESTOP=0` (stop when every
+  free foe is held or dead), `kg=` (GUARD every turn), `PLANSTOP`, `CONTYES` (answer CONTINUE BATTLE Y while casts
+  remain), `DYNHEAL` (cures on the member missing most), HEAL aimed like the cures. `heal21.py`: the heal round (ALWYN's
+  Heals, Cure Criticals, NESSA's Minor Globe and Mirror Image; the rest guard). **A won fight's dying foes keep it on the
+  menu: CONTINUE BATTLE YES lets the party act on** (the heal round ran four rounds).
+- **Fight 21, five losses in a row, set aside for the Lead** (board, Requests 15:40): tries 1, 3, 5 wiped in B; try 2 won
+  with ALWYN and NESSA dead; try 4 wiped in A (mastodons adjacent: the Ice Storm's safe-centre rule sent it at a
+  cold-immune giant). TOMAS fought the mastodons and dropped in A in four of five (try 4 on: `stay=` for the casters).
+- Wanderers on the way (cwalk): 6 BC lords and 2 wizards (DURGIN dead: reloaded), mastodons twice (won).
+- Saves `p2start/p146a_80_bc20won` (VALA dead), `p146b_80_raised`, `p146c_80_fixed`, `p146d_80_rested`,
+  `p146e_80_memorized`, `p146f_80_rested2` ((9,5)), **`p146g_80_f21door`** (slot H: (13,13) facing S, rested, all spells).
 
 ## Player 145 (2026-12-09): the BC fight 20: won three times, never without deaths; set aside for the Lead again
 
