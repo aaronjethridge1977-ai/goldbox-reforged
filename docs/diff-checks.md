@@ -172,6 +172,37 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 234: checks 1042-1050 (Curse's overland: the last fights on QUICK); 7 MATCH and sealed; a target-pick difference held for Combat
+
+Lab `data/c234/` (`data/c233/cp234.py`). Method as chat 233 (`fs/mkfs.sh`, main 231's `mog_strong`, every member QUICK,
+HP 250; dice 11111111), each probed in DOSBox first (`pl.py do` with grabs: treasure left or not). **Read (ECL1.80 /
+1.81):** the event table 1.80 9CAA / 1.81 9D09 by [4C9D] = 4 x city + line (1.80's cities: 0 Tilverton, 1 Shadowdale,
+2 Ashabenford, 3 Dagger Falls, 4 the Standing Stones, 8 Essembra, 9 Hap; 1.81's: 5 Voonlar, 6 Phlan, 7 Teshwave,
+10 Yulash, 11 Hillsfar, 12 Zhentil Keep). 1.80's value 2 (the black dragons with [4CA2] 0, else the skeletal shape with
+[4C62] 0 and [4C60] 1) is Essembra <-> Hap (32, 36); value 11 (the fire knives as a patrol, TRAIL / the first word,
+[4C8E] <= 1) is Ashabenford <-> the Standing Stones (10, 16) and Hillsfar -> the Standing Stones (45: 1.81 hands it to
+1.80); 1.81's value 11 (as fighters) is the Standing Stones -> Hillsfar (18: 1.80 hands it to 1.81); 1.81's 6 / 7 (a
+river trip BY BOAT) is Teshwave <-> Zhentil Keep (31, 48). End in a journey list moves one line. A start with [4CA3] 6
+meets the bridge's old man first (set 0).
+- **1043 [ffkp]** Ashabenford -> the Standing Stones, TRAIL, [4A8E] 0: the fire knives as a patrol, treasure NO,
+  YOU ARE AT THE STANDING STONES. MATCH. **1044 [ffkf]** the Standing Stones (993's end) -> Hillsfar, TRAIL: as
+  fighters. MATCH. **1045 [fspl]** Hillsfar with [4A5A] 0: BAR, RELAX: the Red Plumes spill the drinks, NO, the fight,
+  the bar again, EXIT, LEAVE. MATCH. **1046 [frpi]** Teshwave -> Zhentil Keep BY BOAT: DOWNSTREAM, the river pirates,
+  THE CAPTAIN IS IMPRESSED. MATCH. **1048 [frpup]** Zhentil Keep -> Teshwave: UPSTREAM. MATCH (frame 7: the marker's
+  blink). **1049 [fresc]** the path, ATTACK: the bugbears and worgs to the troopers' rescue (24), BEREFT. **1050
+  [fmdf]** the path, MARCH ON DAGGER FALLS: the leaders' quarrel, the fight, BEREFT. Both MATCH on Combat 137's
+  placement fix (d78ebb9b; before it ours never left the fight in the keys' time).
+- **Difference (game state; Curse main path, the road to Hap; held checks 1042, 1047; to Combat):** at one turn of a
+  dragon the original picks a target twice in a row (OVR 0x172A8), ours once: **1042 [fdrg]** Essembra -> Hap, TRAIL,
+  [4AA2] 0: the three black dragons, draw 2776 (the original Random(3) = 1, Random(1) = 0, then a d20 at OVR 0x36328
+  ours never draws; ours the morale step's d100); **1047 [fskel]** Hap -> Essembra, TRAIL ([4AA2] 1, [4A62] 0,
+  [4AA3] 0): the skeletal shape (YOU HAVE DEPRIVED ME OF MY TUTOR; a dracolich), draw 2682 (Random(6) twice; after the
+  extra draw the two run on equal). Every draw before is equal; the XP (2509 for the dragons) too. Traces
+  `fs/tr/{drg,skel}_{orig.txt,ours.log}`.
+- **Coverage** (`pos/cov234.txt`; `/tmp/pos220/proj` brought up to main with Combat 137's fixes): ECL1.80 701 of 803
+  instructions run, ECL1.81 679 of 731. **Left: dead code only** (1.80 A819 BY BOAT / EXIT, 1.81 A4BF WILDERNESS /
+  EXIT): every text of the overland's two blocks has run in a check (1042 and 1047 still held).
+
 ## Chat 233: checks 1028, 1030-1032, 1034-1041 (Curse's overland fights on QUICK); 9 MATCH and sealed; a monster-count difference held for Combat
 
 Lab `data/c233/` (`data/c232/cp233.py`). **Method:** `fs/mkfs.sh` makes each start from the check's save with main 231's
