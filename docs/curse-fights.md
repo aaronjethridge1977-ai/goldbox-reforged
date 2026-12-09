@@ -2,7 +2,7 @@
 
 Combat Chat 135 (2026-12-08): every COMBAT in Curse's ECL1-6 (main's `all_curse.txt` disassembly, 0x9900-based addresses) against the sealed Curse checks that run it (each of the 292 sealed Curse checks played with `--coverage=`; lab combat135 `covrun.sh`, `cmap.py`). 199 COMBATs: 46 give a treasure only (CLEAR_MON, no monster); of the 153 fights, **36 are run by a check** and 117 are not. Below, the 117 by block: the address, the monsters (LOAD_MON's id, count) and the text before. Kind: *table* (monsters from memory: a random or level table), *choice* (after a question: met only on one answer), *set* (a fixed fight). Main path: set pieces first (the Lead's 16:48: one check each, Combat 131's method).
 
-Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 1003, which found the last-pass guard) and Mogion's altar (3.18 B05D and B14B in one run, check 1012), each with main 231's stronger party and the Player's tactics; marked in the table. 114 left.
+Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 1003, which found the last-pass guard) and Mogion's altar (3.18 B05D and B14B in one run, check 1012), each with main 231's stronger party and the Player's tactics; and the stair guard (5.51 A390, check 1027, which found Curse's backstab rule: any armour, rear AC +4); marked in the table. 113 left.
 
 | Block | COMBAT | Kind | Monsters | Text before |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 5.50 | ACCC | set | 60, 1 | 'FOOLISSSHNESSS WASSS ALWAYSSS IN A MORTAL'SSS  / HEART. PERHAPSSS YOU WILL RECONSSSIDER LATER.' |
 | 5.50 | ADBC | set | 52, 4; 49, 2 | THIS WAY IS GUARDED BY EFREETI AND DARK ELVES. |
 | 5.51 | 9DFC | set | 53, 14 | 'YOU ARE RIGHT DRACANDROS. THEY CONDEMN THEMSELVES.' |
-| 5.51 | A390 | set | 48, 1 | GUARDING THE STAIRS IS A BURLY DARK  / ELF IN PLATE AND SHIELD. HE RAISES HIS SHIELD AT YOUR  / APPROACH, REVEALING A SYMBOL OF PAIN. AS EVERYONE WRIT |
+| 5.51 | A390 | set: **check 1027** (Combat 136) | 48, 1 | GUARDING THE STAIRS IS A BURLY DARK  / ELF IN PLATE AND SHIELD. HE RAISES HIS SHIELD AT YOUR  / APPROACH, REVEALING A SYMBOL OF PAIN. AS EVERYONE WRIT |
 | 5.51 | A882 | set | 58, 1; 52, 6; 49, 4 | DRACANDROS IS DRAGGING A HEAVY BAG ACROSS  / THE COURTYARD. DROPPING THE BAG, HE SAYS, 'YOU HAVE DOGGED MY  / STEPS FOR TOO LONG. NOW YOU SHALL BE DES |
 | 5.51 | B189 | set: **check 1003** (Combat 136) | 54, 6 | YOU ARE ASSAULTED BY A REPTILIAN STENCH. YOU SEE  / MASSIVE CHAINS ATTACHED TO THE WALLS WITH HUGE, BUT  / EMPTY COLLARS. ACROSS THE ROOM YOU HEAR A D |
 | 5.51 | B3CE | set | 52, 1; 49, 4; 50, 1 | AN EFREET LEADS A BAND OF DARK ELVES AGAINST YOU. |
