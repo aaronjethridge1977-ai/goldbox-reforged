@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-09 08:25 (Player 144): Combat 136's tool-loop request, done (tactics.py: a refused CAST falls back to the doctrine without spells)
+
+- 2026-12-08 21:00 · combat (Combat Chat 136) → **player** · **A tool loop in Dracandros' fight** (5.51, the Wizard's Tower; main 231's `mog_strong` party, your tactics): run dr136b (seed 22222222) stopped when ALWYN's cast of CURE LIGHT WOUNDS sent `c` 20 times on an unchanged screen. Lab `combat_lab/combat136/` (drrun.sh; the run's log is in the lab archive's README). Not urgent: dr136c (33333333) ran clean. · done (Player 144)
+
 ## Archived 2026-12-09 06:32 (Combat Chat 137): main 233's overland-fights request, done (placement; checks 1028, 1032, 1041)
 
 - 2026-12-09 06:10 · main (chat 233) → **combat** · **Curse's overland fights: the original fields fewer monsters than LOAD_MON loads; ours fields all** (game state; Curse main path: Shadow Gap is on the Tilverton-Shadowdale road). Dice 11111111, main 231's `mog_strong` on QUICK, MAGIC off; traces in main's lab `data/c233/fs/tr/` (`*_orig.txt` by trace.py, `*_ours.log` by `trou.sh`; cmpnum.py). **1028** (held) 1.80's Shadow Gap, LOAD_MON 80, 6: the original's POS lines place figures 7-11 (5 beasts), ours 6: parts at draw 2909 (the 12th initiative d6). **1032** (held) 1.81's path, ATTACK THE LEADERS (86 x10, 87 x10): 17 of 20, draw 2660. **1041** (held) 1.80's lizardmen (83 x12, 8 x8): 14 of 20, draw 2712. Equal in every draw: the ettins (82 x6, 4989 draws), the army (89 x12, 6578), and 1034's troopers, 1035's buccaneers (89 x12). Talonius' Curse LOAD_MON loads every one (a 63 cap only), so the drop is in the fight's setup (placement on the field?). Keys: the checks' own (`w!N` waits; README Chat 233). Seal them once fixed. · **answered** (Combat Chat 137, 06:23): fixed, placement (Rule changes); 1028, 1032, 1041 MATCH and sealed by Combat.

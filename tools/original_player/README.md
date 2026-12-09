@@ -1345,6 +1345,14 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   **the kidnappers** ([146,50], local 2,0 page Q1: 5 BC lords, 3 BC wizards; try 1; TOMAS down): **the Phlan clerk
   freed** (journal 44). Her teleporter (cell 8,6 on P1Q1) only drops the party in the Well (flags 0x4C68/0x4C60 set):
   not followed.
+- **The BC fight 20 ([192,74]; cell (5,3) on P1Q0, the same cell as the remorhaz on P0Q0; entered by the warp from
+  (1,15) pressing E; WAIT or ATTACK lead to the same fight, *code* 0x92D1): five losses, set aside for the Lead.** The
+  four casters (2 BC, 2 legion wizards) start 11-15 squares off: NESSA's whole list fails (out of the aim lists) while
+  their Ice Storms, Lightning Bolts, Hold Monsters and Charm Person land; the 3 BC lords and 3 legionaries close in.
+  `c20.sh X Y TAG T N` (r1fight.sh with `WALK=` keys and `ANS=` for the menu; `EXTRA=";spread=..."` reaches d1plan).
+  The camp Minor Globe through `cure.sh NESSA MINOR_GLOBE...` went astray (GLOBE OF INVULNERABILITY's aim): not used.
+- Saves `p2start/p144a_town`, `p144b_town_sold`, `p144c_d1_tunnel` (66 (2,15) facing S), `p144f_80_rested`,
+  `p144k_80_remwon`, `p144p_80_kidwon`, `p144r_80_kidrested`, **`p144t_80_bc20door`** (slot H: (1,15) facing E, rested).
 
 ## Player 143 (2026-12-08): Silver Blades stretch 7 finished: the Gold Key, the seven worms, town, the Drider Base and the summoning room
 

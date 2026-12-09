@@ -373,6 +373,16 @@ safe rest ("the more difficult the level, the less likely"). **Order:** buffs (R
 -> 22 (home to sell and train) -> 23. The walker: the area is an `LOAD_AREA_MAP 80` map, not a 16x16 GEO block:
 `tgo.sh` doesn't know it yet (the lab's first job in it).
 
+**Player 144 played (2026-12-09):** the walker built (`cplan.py`, `cgo.sh`, `cwalk.sh`; README "Player 144"); the
+documents (3), **the remorhaz (5) won** (try 1, buffed), **the kidnappers (10) won** (try 1): **the clerk freed**
+(journal 44); her teleporter not followed (it only drops the party in the Well). Wanderers every few steps (one
+reload: VALA dead to 6 BC lords). **The BC fight 20 ([192,74], local (5,3) on page P1Q0, entered by the warp from
+(1,15) E): five losses** (one unbuffed; four with Haste, Bless, Prayer and round-1 restarts, two with the casters
+spread): the four casters start 11-15 squares off, out of our aim lists; their Ice Storms, Lightning Bolts and Hold
+Monsters drop the party in 3-4 rounds. **Set aside for the Lead** (board). Save **`p2start/p144t_80_bc20door`** (slot
+H: (1,15) facing E, rested, the warp into the fight one press away). Left: fight 20, then 21 ([200,79]: frost giants and
+mastodons, then the BC force), the village door (3,5) E.
+
 ## In short
 
 - **Party A imports whole but naked:** levels, XP, HP, ages and spell books carry; every item and coin is lost
