@@ -1316,6 +1316,29 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 147 (2026-12-09): fight 21 won with nobody dead
+
+- Lab `~/gbr/player_lab/p147/` (copied from p146, paths changed). **The closer's INTERROGATE answer:** `wmwin.sh` and
+  `wmfix.sh` answer fight 20's "INTERROGATE HIM / LEAVE" with I (the Lead's 15:45, first item).
+- **The Lead's (a) at fight 21:** `plan21.py` A: TOMAS guards (`kg=TOMAS`), `stay=ALWYN,NESSA`; ctl.py `ICECONE=1`
+  (c21.sh sets it): an Ice Storm or Fireball whose best centre covers no planned foe becomes a Cone of Cold. B: the
+  clerics' Hold Person and NESSA's Hold Monsters on the wizards first (they cast the Ice Storm and Lightning that wipe B).
+  TOMAS still drops in A in most tries (the mastodons reach him before his first turn: he starts A at 27-47 HP twice).
+- **The heal round didn't heal** (*seen*, tries 11-14): Heal and the Cures are touch spells, so on the AIM screen NEXT
+  lights only members in reach and TARGET shows only there (`tgt.py`: "panel shows 'GARRET', wanted 'DURGIN'"). Now:
+  heals try down the need list (`good[:6]`); `gather.py TO` walks a member up to 3 squares to TO and guards (heal21's
+  `gat=ALWYN`); a heal nobody is in reach for is put back and the caster guards that turn (up to 4 times).
+- Tries 11-15 wiped (11-14 in B, with 2-3 members down from A). **Try 16 (`MAXDEAD=2 ./c21.sh 15 8`) won with nobody
+  dead** (ALWYN, TOMAS, DURGIN unconscious; one BC wizard fled), finished by hand: ctl's Cone of Cold aim looped on a
+  "(USE CURSOR KEYS) TARGET" screen (E twice reaches AIM's EXIT, then ABORT SPELL YES; a cone from NESSA ran through
+  GARRET and DURGIN), then a hand ctl plan without area spells. 18,361 XP each.
+- **Loot at the weight limit:** the jewelry, then the 95 gems only by the 6th selected member (the treasure screen's
+  Down moves the taker; `loot.selected`); left: plate, shields, swords, a Ring +1, two mage scrolls (nobody could carry).
+- **Both clerics unconscious: FIX does nothing.** `rest1d.sh 1` (a day: each wakes at 1 HP), then FIX, refill, REST
+  (D A R: 1 day 17 hours), FIX again (DURGIN): full HP, every list full.
+- Saves `p2start/p147a_80_f21won`, `p147b_80_awake`, `p147c_80_fixed`, `p147d_80_rested`, **`p147e_80_ready`** (slot H,
+  past fight 21, full HP and spells).
+
 ## Player 146 (2026-12-09): the BC fight 20 won with Hold Person; VALA raised
 
 - Lab `~/gbr/player_lab/p146/` (copied from p145, paths changed). Camp CAST lists checked first: ALWYN and TOMAS 4 Hold
