@@ -977,10 +977,21 @@ func shoot(i: int, j: int) -> void:
 			return
 	var how := " (FROM BEHIND)" if behind else ""
 	var volley := _single_volley(am)       # Curse: a single item's attacks all roll, then it goes (below)
+	var first_shots := 0
 	while a.attacks > 0 and not t.down and am.shots_left() > 0:
 		a.attacks -= 1
 		a.ctr = maxi(int(a.get("ctr", 0)) - 1, 0)
-		var gone: GameItem = null if volley else _spend_shot(am)
+		# A shot runs the blows' attack loop (Pool v1.3 DoAttack, Curse cbtacts.pas RollAttacks; Talonius, read only):
+		# the second kind's attacks go first with their own dice (curDice[2], not the weapon's), and the missiles
+		# spent are the first kind's attacks only. DOSBox, 6.64's grave (gs138d draws 254, 1313): the rakshasa's
+		# first shot of each turn rolled d4 (its 1d4+1), the next ones the arrows' d6.
+		var second: bool = int(a.get("second", 0)) > 0
+		if second:
+			a.second -= 1
+			a.ctr2 = maxi(int(a.get("ctr2", 0)) - 1, 0)
+		else:
+			first_shots += 1
+		var gone: GameItem = null if volley or second else _spend_shot(am)
 		var need: int = am.thac0 - ac - bonus
 		need -= SpecialAffects.hit_bonus(am, tm)
 		need -= script_hit_mod(am)
@@ -994,7 +1005,7 @@ func shoot(i: int, j: int) -> void:
 		if not hit:
 			message.emit("%s ATTACKS %s%s AND MISSES" % [am.name, tm.name, how])
 		else:
-			var dice: Array = am.damage_large if tm.is_large() else am.damage
+			var dice: Array = am.base_damage_2 if second else (am.damage_large if tm.is_large() else am.damage)
 			var dmg := maxi(roll(dice[0], dice[1], "%s damage" % am.name) + int(dice[2]), 0)
 			var imaged: bool = magic != null and magic.image_die(tm)
 			var weapon: GameItem = gone if gone != null else am.readied_weapon(types)
@@ -1020,7 +1031,7 @@ func shoot(i: int, j: int) -> void:
 				_hurt(j, dmg, SpecialAffects.blow_kind(am))
 		if gone != null and types != null:
 			am.recalculate(types)
-	if volley and _spend_shot(am) != null and types != null:
+	if volley and first_shots > 0 and _spend_shot(am) != null and types != null:
 		am.recalculate(types)
 	if not am.missile_ready or am.shots_left() <= 0:
 		a.attacks = 0

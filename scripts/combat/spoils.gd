@@ -67,6 +67,14 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 			kept += 1
 			var c := it.copy()
 			c.name = it.name
+			if c.count != it.count:
+				# A stack spent in the fight goes on the pile with what is left (the record's byte 57 is stale: copy() reads
+				# raw), its cached name's number with it. DOSBox, 6.64's grave (gs138d): the rakshasa's 20 Arrows +3, four
+				# shot, lay as "16 Arrows (+3)"; ours put 20 on the pile.
+				c.count = it.count
+				var words := c.name.split(" ", false, 1)
+				if c.count > 1 and words.size() == 2 and words[0].is_valid_int():
+					c.name = "%d %s" % [c.count, words[1]]
 			theirs.push_front(c)
 	# Only the items ahead of the last thrown weapon that landed count (both games keep it as they throw, and the
 	# count stops there): with one thrown, just the defeated figures' items; the thrown ones and the event's TREASURE
