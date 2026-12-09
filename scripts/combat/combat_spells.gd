@@ -1244,7 +1244,10 @@ static func _cline_step(w: Dictionary) -> bool:
 
 
 ## The figures in the cone from figure i's cell through `aim` (see above), in the original's order.
-func cone_targets(i: int, aim: Vector2i, rays: int, reach: int) -> Array[int]:
+## `stale`: the side rays' two offsets [side A, side B] when no figure stands on the center line, where the original's
+## direction (CollectConeTargets' centerDir, set only at a figure found) is a leftover stack byte and indexes past the
+## side tables; empty: the center line's last step (unseen).
+func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = []) -> Array[int]:
 	var o: Vector2i = c.combatants[i].cell
 	var t := aim
 	var dirs: Array[int] = []
@@ -1284,11 +1287,19 @@ func cone_targets(i: int, aim: Vector2i, rays: int, reach: int) -> Array[int]:
 		if not found:
 			list.append(k)
 		center = int(w.step)
-	if center == 8:
-		center = dirs[dirs.size() - 1] if not dirs.is_empty() else 0
+	var off_a := Vector2i.ZERO
+	var off_b := Vector2i.ZERO
+	if center == 8 and stale.size() == 2:
+		off_a = stale[0]
+		off_b = stale[1]
+	else:
+		if center == 8:
+			center = dirs[dirs.size() - 1] if not dirs.is_empty() else 0
+		off_a = CONE_SIDE_A[center]
+		off_b = CONE_SIDE_B[center]
 	if rays > 1:
-		var side_a := t + CONE_SIDE_A[center]
-		var side_b := t + CONE_SIDE_B[center]
+		var side_a := t + off_a
+		var side_b := t + off_b
 		var ends := [side_b, side_a] if rays > 2 else [side_b]
 		for e in ends:
 			var s := _cline(o, Vector2i(clampi(e.x, 0, 49), clampi(e.y, 0, 24)))
