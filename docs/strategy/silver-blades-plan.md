@@ -333,7 +333,14 @@ won (6 fire giants and 3 BC wizards: the giants held first, Ice Storm); **the Dr
 Spell, then Fireball on the driders; Hold Person on the necromancers). **Set aside for the Lead (board 17:10): the Gold
 Key's four purple worms** (five wins, each with a fighter swallowed whole) **and the summoning room** (1,7: 4
 necromancers, 8 driders, 8 veterans; two losses). Saves `p2start/p142e_d1_rested2` (level 1, 1,10, rested) and
-`p142h_db_rested2` (the Drider Base 5,9, rested).
+`p142h_db_rested2` (the Drider Base 5,9, rested). **Player 143 (the Lead's 17:14 answer): stretch 7 finished.** KELVAN
+and DURGIN moved to the back (ALTER ORDER); **the Gold Key's four worms won** (try 2, none swallowed; +50,000 each from
+the key), **the seven worms (0,14) won** (try 4); town: coins banked, spares sold, **GARRET 13, ALWYN 13, TOMAS 14,
+KELVAN ranger 12** trained (DURGIN, NESSA not ready). p142h was a separate branch (before the door guards), so **the
+Drider Base was replayed** in this line: Sir Deric, the golem, the guard station (try 1), the meeting room (try 5),
+**the summoning room (try 2): Sir Deric's mission done** (*code*: its flag is read nowhere else). Save
+**`p2start/p143p_db_rested`** (slot H: 68 (1,7), rested). Next: stretch 8 (the crevasses' tunnel, ECL2 66 (2,15) S
+-> ECL3 80) after a town visit (every pack full: 11 Bracers +4 to sell).
 
 ## In short
 

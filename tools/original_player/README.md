@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 143 (2026-12-08): Silver Blades stretch 7: the Gold Key's worms and the seven worms won
+## Player 143 (2026-12-08): Silver Blades stretch 7 finished: the Gold Key, the seven worms, town, the Drider Base and the summoning room
 
 - Lab `~/gbr/player_lab/p143/` (copied from p142, paths changed). **The Lead's (a) (board 17:14): KELVAN and DURGIN to
   the back** by camp ALTER ORDER (Select a member, arrow keys, Place): GARRET, VALA, ALWYN, TOMAS, NESSA, KELVAN,
@@ -1335,6 +1335,29 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   SHARE**: what nobody can carry stays (179 platinum left). Dropped both Cute Yellow Canaries (10 gp) for room.
 - **The summoning room isn't needed later (*code*):** it sets ECL2 68's [4CA0] bit 2; no other block of ECL1-3 reads
   [4CA0], and Sir Deric and Stiffbeard appear only in block 68. Its fight gives XP and the room's loot only.
+- **Two branches:** `p142e_d1_rested2` (level 1) descends from `p141ak_d1_door`, saved **before** Player 141 entered
+  the Drider Base; `p142h_db_rested2` is the other branch (no door guards, no Gold Key). This line had no Sir Deric, so
+  **the Drider Base was replayed in it** (below). `p142h`/`p141ap` are dead ends now.
+- **Town (the Well's portal from 64):** the Vault (7,9) DEPOSIT then POOL (it now holds 79,392 platinum, 1,586 gems, 146
+  jewellery, 2,008 gold); **trained GARRET fighter 13, ALWYN cleric 13, TOMAS cleric 14, KELVAN ranger 12** (the hall:
+  TRAIN CHARACTER, PICK by Up/Down from the lit member, Enter, "X WILL BECOME", Y; a member not ready returns to the
+  menu silently: DURGIN, NESSA); sold 3 Bracers +4, 3 Shields, a Long Sword at the armoury (`sellall.sh` with
+  `--max`), the takings SHAREd and banked. `p143f_town_trained`, `p143g_town_rested`.
+- **The Drider Base, replayed:** the Well's (1,8) portal -> 64 level 8 (8,11) -> (11,0) N -> level 7 (15,7) -> E ->
+  68 (7,15): Sir Deric (BE FRIENDLY, YES); **the iron golem took an empty answer as wrong** (Enter at WHO IS THY
+  MASTER: the fight; won, melee only, `ctl.py want=9`); the skeleton's Chain Mail +3 to Sir Deric (READY: AC 0);
+  **the guard station (6,8) won on try 1** (`CAST=VETERAN r1fight.sh 6 8`); **the meeting room (5,9) won on try 5**
+  (`DS=DRIDER`; tries 1 and 3 lost, 2 and 4 won with a death); a patrol (3 necromancers, 6 hell hounds) at the camp
+  after it, won with four down; **the summoning room (1,8 N) won on try 2** (`DS=DRIDER LAST=N`; try 1 won with DURGIN
+  dead): +7,892 each; Sir Deric and Stiffbeard leave. Saves `p143h_db_deric`, `p143i_db_guardst`, `p143k_db_meetwon`,
+  `p143n_db_summwon`, `p143p_db_rested` (slot H: 68 (1,7), rested, full HP). XP: GARRET 1,372,407, DURGIN 586,654,
+  KELVAN 1,059,891, ALWYN 1,207,031, TOMAS 1,372,065, NESSA 1,353,134, VALA 2,159,475. Packs full again (11 Bracers +4).
+- **Silver (seen):** **an NPC has no TRADE** (Sir Deric's items menu: READY USE DROP HALVE JOIN): four Bracers +4 that
+  `takelight.py` gave him left with him (it now skips VALA and SIR DERIC). **A patrol interrupts FIX and REST in the
+  Drider Base often** (four times this run): save before FIX; `rest1d.sh` (rest N days, reload H on a patrol) wakes
+  the unconscious when no cleric is up, `fixretry.sh` (FIX, reload H on a patrol). **`r1fight.sh` prints WON while
+  the last round still runs** (NESSA was mid-cast): close the fight with the D/Q loop before `after.sh`.
+- Lab fixes: `tgo.sh` bashes a LOCKED door once the pick has failed (the summoning room's walk stopped at (2,8)).
 
 ## Player 142 (2026-12-08): Silver Blades stretch 7: the door guards, level 1's guards and the meeting room won; the worms and the summoning room set aside
 
