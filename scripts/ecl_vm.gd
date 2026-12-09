@@ -894,7 +894,11 @@ func _char_get(off: int, whole := false) -> int:
 			_char_not_found = false
 			return 0
 		if m == null:
-			return 0
+			# Main chat 236 (check 1083, Curse's guildmaster raid, ECL2.2 0x9D77): a creature LOAD_CHAR selected past the
+			# party is a loaded figure, enabled, so it reads 1 (both games' window read gives 1 for an enabled figure;
+			# DOSBox: the original's loop makes four of the 15 thieves allies, its Fire Knives then pick among 10).
+			# Ours read 0 there: the loop stopped at once and no thief fought for the party.
+			return 1 if selected_creature >= 0 else 0
 		return 1 if m.status == PartyMember.STATUS_OKAY else 0x80
 	if m == null:
 		return -1 if off >= 0x200 else 0
