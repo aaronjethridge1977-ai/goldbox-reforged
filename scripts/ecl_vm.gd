@@ -232,6 +232,11 @@ var after_lit := -1
 var minutes_passed := 0
 ## NPC_ADD requests waiting for the game: [monster id, morale].
 var npc_requests: Array = []
+## The game's join (main.gd _add_npcs), run at NPC_ADD itself (Combat Chat 138, check 1063, DOSBox rk138g: Curse's 6.66
+## dinner adds the rakshasa, then finds him by name with LOAD_CHAR and writes TIRSHEYA's name, NPC byte and side 0x80
+## before its COMBAT; the original's ADD_NPC joins him at once, so he fights on the party's side as the 7th; ours
+## joined him after the script stopped, past those writes, and fielded him with the monsters). Unset: the requests wait.
+var npc_adder: Callable
 
 var _menu_dest := {}             # operand the menu choice is written to
 var _rng := RandomNumberGenerator.new()
@@ -1502,6 +1507,9 @@ func _write(dest: Dictionary, value: int, offset: int = 0) -> void:
 
 func _write_string(dest: Dictionary, s: String) -> void:
 	var addr := int(dest.value)
+	if addr == CHAR_WINDOW and EclScript.rule("window_writes_name") and selected_member() != null:
+		selected_member().name = s     # Curse: the current member's name (rule window_writes_name)
+		return
 	for i in s.length():
 		write_byte(addr + i, s.unicode_at(i))
 	write_byte(addr + s.length(), 0)
@@ -1694,6 +1702,8 @@ func _exec(ins: Dictionary) -> void:
 				return
 			# The game loads the monster record as a party member (see EclVM.npc_requests).
 			npc_requests.append([_value(a[0]), _value(a[1])])
+			if npc_adder.is_valid():
+				npc_adder.call()
 			party_changed = true
 		"NPC_REMOVE":
 			# Curse's 0x3E DUMP (no Pool script has it): the current member leaves whatever the NPC flag; the one

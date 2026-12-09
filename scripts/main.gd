@@ -319,6 +319,7 @@ func _ready() -> void:
 			m.recalculate(_types)
 			_party.append(m)
 	_vm.party = _party
+	_vm.npc_adder = _add_npcs     # NPC_ADD joins at once (EclVM.npc_adder; Combat Chat 138)
 	_vm.open_ahead = _open_ahead
 	_vm.pic_missing = _pic_not_found
 	_vm.msg_log = _msg_log
