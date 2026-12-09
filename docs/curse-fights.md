@@ -2,7 +2,7 @@
 
 Combat Chat 135 (2026-12-08): every COMBAT in Curse's ECL1-6 (main's `all_curse.txt` disassembly, 0x9900-based addresses) against the sealed Curse checks that run it (each of the 292 sealed Curse checks played with `--coverage=`; lab combat135 `covrun.sh`, `cmap.py`). 199 COMBATs: 46 give a treasure only (CLEAR_MON, no monster); of the 153 fights, **36 are run by a check** and 117 are not. Below, the 117 by block: the address, the monsters (LOAD_MON's id, count) and the text before. Kind: *table* (monsters from memory: a random or level table), *choice* (after a question: met only on one answer), *set* (a fixed fight). Main path: set pieces first (the Lead's 16:48: one check each, Combat 131's method).
 
-Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 1003, which found the last-pass guard) and Mogion's altar (3.18 B05D and B14B in one run, check 1012), each with main 231's stronger party and the Player's tactics; and the stair guard (5.51 A390, check 1027, which found Curse's backstab rule: any armour, rear AC +4); Combat Chat 137 (2026-12-09) checks Dracandros in the courtyard (5.51 A882, check 1029, which found that a treasure-only COMBAT, A8D4, takes the fight's-end effects off again: a caster's second Stinking Cloud clock) and 6.64's stairs (DESPOILERS SHALL FIGHT DESPOILERS, the table COMBAT 9DB7 that check 972 runs too; check 1033, which found that an aimed blow whose target falls with attacks left stays in AIM); marked in the table. 112 left.
+Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 1003, which found the last-pass guard) and Mogion's altar (3.18 B05D and B14B in one run, check 1012), each with main 231's stronger party and the Player's tactics; and the stair guard (5.51 A390, check 1027, which found Curse's backstab rule: any armour, rear AC +4); Combat Chat 137 (2026-12-09) checks Dracandros in the courtyard (5.51 A882, check 1029, which found that a treasure-only COMBAT, A8D4, takes the fight's-end effects off again: a caster's second Stinking Cloud clock) and 6.64's stairs (DESPOILERS SHALL FIGHT DESPOILERS, the table COMBAT 9DB7 that check 972 runs too; check 1033, which found that an aimed blow whose target falls with attacks left stays in AIM); Combat Chat 138 (2026-12-09) checks 6.64's grave (the grave spiders and the rakshasa, A846, check 1052, which found that a shot spends the second attack kind first, with its own dice and no missile, and that a defeated figure's spent stack lies on the pile with what is left); marked in the table. 111 left.
 
 | Block | COMBAT | Kind | Monsters | Text before |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 6.64 | A10C | set | 66, 4 | ? /  YOU FIND YOURSELF STUCK FAST. |
 | 6.64 | A16D | set | 67, 1 | THE SPIRIT APPEARS LAUGHING. IT FADES, REVEALING  / A RAKSHASA. |
 | 6.64 | A23C | set | 66, 4 | AS YOU STRIKE,  / IN THE DISTANCE YOU HEAR CURSING, THEN RUNNING FEET. /  SOME SPIDERS INVESTIGATE THE NOISE. |
-| 6.64 | A846 | set | 65, 6; 73, 1 |  |
+| 6.64 | A846 | set: **check 1052** (Combat 138) | 65, 6; 73, 1 |  |
 | 6.66 | 9EA4 | table |  | , 69,67, [4A02], 67] |
 | 6.66 | A361 | set | 67, 1; 68, 6; 69, 6 |  |
 | 6.67 | ACDB | set | 69, 28; 71, 1; 72, 8 | BUT IT IS FAR FROM ENOUGH TO DEFEAT ME. FOR MY GREATER  / GLORY, LET YOUR LIVES BE FORFEIT!' |
