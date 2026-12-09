@@ -4175,6 +4175,7 @@ func _start_event_fight() -> void:
 		copy.recalculate(_types)
 		opponents.append(copy)
 	if _vm.monsters.is_empty() and opponents.is_empty():
+		Combat.after_fight_removals(_party)   # Curse: PostCombat's effect removals run here too (combat lane, Combat Chat 137)
 		_after_fight([], "THE PARTY HAS FOUND TREASURE!")
 		return
 	for m in _party:
