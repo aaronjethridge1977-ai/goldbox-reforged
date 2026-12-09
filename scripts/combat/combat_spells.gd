@@ -438,9 +438,11 @@ var clouds: Array = []            # {cells: Array[Vector2i], under: Array[int], 
 func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 	if c.curse_view():
 		c.view_scroll(cell, 255)     # SpellStinkingCloud / SpellCloudkill centre on the aim (magic.pas)
-	var cl := {"cells": [] as Array[Vector2i], "under": [], "rounds": maxi(lvl, 1)}
+	var cl := {"cells": [] as Array[Vector2i], "under": [], "rounds": maxi(lvl, 1), "ul": cell,
+			"exists": [false, false, false, false], "by": c.combatants[i].who}
 	var who: Array[int] = []
-	for d in CLOUD_STEPS:
+	for di in CLOUD_STEPS.size():
+		var d: Vector2i = CLOUD_STEPS[di]
 		var p: Vector2i = cell + d
 		if c.field == null or not c.field.in_bounds(p.x, p.y):
 			continue
@@ -453,6 +455,7 @@ func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 					t = int(o.under[k])
 		elif not c.field.walkable(p.x, p.y) and t != 39:
 			continue
+		cl.exists[di] = true
 		cl.cells.append(p)
 		cl.under.append(t)
 		var j := c.occupant(p)
@@ -490,15 +493,41 @@ func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 
 
 ## A figure in the cloud saves (GAME.OVR 0x2B9D1), unless already coughing or sick. `by`: the figure whose
-## turn it is (Protection from Evil against an evil caster).
-func cloud_save(j: int, by: PartyMember = null, stepping := false) -> void:
+## turn it is (Protection from Evil against an evil caster). `_stepping`: a step into the cloud (the figure's own turn).
+func cloud_save(j: int, by: PartyMember = null, _stepping := false) -> void:
 	var was := c.fx_subject
 	c.fx_subject = j        # its lines are its own (the add-effect's sparkles go on it)
-	if stepping:
-		_stepper = c.combatants[j].who
+	if SpecialAffects.curse_magic_resistance():
+		var m := _cloud_stand_in(c.combatants[j].cell)
+		_cloud_level = level_of(m, _resolving) if _resolving > 0 else _no_spell_level(m)
 	_cloud_save(j, by)
-	_stepper = null
+	_cloud_level = -2
 	c.fx_subject = was
+
+
+## Curse: the figure that stands in as the current character while a cloud's nausea or cough is added, whose caster
+## level sets magic resistance's chance (Talonius' Curse fxengine.pas ConsiderTerrainEffects and FindCreatureAtCell,
+## read only): the clouds oldest first, each tested with the direction table read one entry on (E, SE, S, then the
+## cell itself: the next table's first byte) against the flags the spell wrote in its own order (the cell, E, SE, S);
+## the first cloud matched gives its caster, none the party's first member. So a cloud with its S square on a wall
+## never finds the figure on its aimed corner (SE wall: the S square's; E wall: the SE square's). DOSBox (Combat Chat
+## 140): 5.53's main force of drow, dice 22222222, held at draw 170: NESSA's cloud at 27,14 (27,15 and 28,15 wall): the
+## drow fighter at 28,14 resisted at 43 (NESSA, magic-user 11: 50), the cleric at 27,14 at 73 (ALWYN, a cleric:
+## magic-user level 0, 105) and kept the spell it was casting.
+const CLOUD_FIND_STEPS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(0, 0)]
+
+
+func _cloud_stand_in(cell: Vector2i) -> PartyMember:
+	for o in clouds:
+		if not o.has("ul"):
+			continue
+		for k in 4:
+			if o.exists[k] and (o.ul as Vector2i) + CLOUD_FIND_STEPS[k] == cell:
+				return o.by
+	return c.combatants[0].who
+
+
+var _cloud_level := -2      # the stand-in's caster level while a cloud's effect is added (-2: none)
 
 
 func _cloud_save(j: int, by: PartyMember) -> void:
@@ -820,9 +849,7 @@ func resists(t: PartyMember, type: int, eff: int = 0) -> bool:
 	if curse_effect_check():
 		var e := type if type > 0 else eff
 		effect_check = (e - SpecialAffects.OWN if e >= SpecialAffects.OWN else e) & 0xFF
-	var caster := _resolving_caster
-	if _resolving <= 0 and _stepper != null and SpecialAffects.curse_magic_resistance():
-		caster = _no_spell_level(_stepper)
+	var caster := _resolving_caster if _cloud_level < -1 else _cloud_level
 	var out := SpecialAffects.blocks(t, type, func(): return c.roll(1, 100, "%s resists" % t.name),
 			table.level(_resolving) if _resolving > 0 else 0, caster)
 	if out:
@@ -831,12 +858,12 @@ func resists(t: PartyMember, type: int, eff: int = 0) -> bool:
 
 
 ## Curse's caster level with no spell being cast (GDVars.spellId 0 between spells): GetCasterLevel reads spell 0's class
-## from before the spell table (castClass 0, the cleric list), for the figure whose turn it is (Talonius' Curse
+## from before the spell table (castClass 0, the cleric list), for the current character (Talonius' Curse
 ## charhlp.pas GetCasterLevel, effhndlr.pas MagicResistance, read only): 6 with no cleric or magic-user levels (a
 ## paladin under 9, a ranger under 8), else the better of its cleric level and paladin level - 8, as a byte, so a
-## monster's -1 (255) cleric level makes magic resistance's chance wrap to 110. Used for the step into a Stinking Cloud,
-## where the stepper is the figure whose turn it is. DOSBox: Combat Chat 120, 5.53's drow rear guard (dice 0A0B0C0D,
-## draw 1332): a dark elf mage stepping in made sick resisted at 94 and walked on.
+## monster's -1 (255) cleric level makes magic resistance's chance wrap to 110. Used for a cloud's save on a step or at
+## a round's start, for the cloud's stand-in (_cloud_stand_in; Combat Chat 120 read it as the stepper). DOSBox: Combat
+## Chat 120, 5.53's drow rear guard (dice 0A0B0C0D, draw 1332): a dark elf mage stepping in resisted at 94.
 func _no_spell_level(m: PartyMember) -> int:
 	var lv: Array[int] = []
 	for k in 6:
@@ -844,9 +871,6 @@ func _no_spell_level(m: PartyMember) -> int:
 	if lv[0] == 0 and lv[5] == 0 and lv[3] < 9 and lv[4] < 8:
 		return 6
 	return maxi(lv[0], lv[3] - 8) & 0xFF
-
-
-var _stepper: PartyMember = null     # the figure stepping into a cloud (its own turn), for _no_spell_level
 
 
 ## Curse's effect check (content game.json "curse_effect_check"; Combat Chat 105: Talonius' Curse fxengine.pas
