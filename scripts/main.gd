@@ -5205,7 +5205,12 @@ func _show() -> void:
 	# info byte has bit 7 (indoors: 8:13's caves, New Phlan's buildings), 0x49FD elsewhere. The cell isn't the colour
 	# itself (DOSBox, New Phlan at 20:56 with 0x49FD = 8: a black sky; ours drew dark grey; 8:13 with 0x49FE = 8:
 	# black, ours cyan).
-	var sky_cell := EclVM.SKY_INDOORS if e.map.flag(_pos.x, _pos.y) & 0x80 else EclVM.SKY_OUTDOORS
+	# Main chat 237 (DOSBox, check 1102's frame 2): a square still on screen after a script's move (_stale_view) keeps
+	# its own sky (the street's, not the guild square's indoors).
+	var sky_at := _pos
+	if not _stale_view.is_empty() and _stale_at == [_pos, _facing, _map_index]:
+		sky_at = _stale_view[0]
+	var sky_cell := EclVM.SKY_INDOORS if e.map.flag(sky_at.x, sky_at.y) & 0x80 else EclVM.SKY_OUTDOORS
 	var sky_code := _vm.read_byte(sky_cell)
 	if _vm.place_drawn.has("sky") and _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing]:
 		# Chat 121: the sky as CALL 0x2C90 drew it, until the next redraw (see EclVM.place_drawn).
