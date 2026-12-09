@@ -2321,6 +2321,18 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false) -> void:
 	if not slot2 and am.has_affect(SpecialAffects.CURSE_ENGULF) and int(combatants[i].get("hits", 0)) == 2 \
 			and not t.down and not _engulfed(j) and not _stirge_on(j):
 		_engulf(i, j)
+	# Curse's touches (condition 2, after a first-kind hit; Talonius' Curse effhndlr.pas EffParalyzingTouch and
+	# EffColdTouch, read only): 122 a save vs paralysation or paralysed for good (strength 255), then 123 2d8 cold, no
+	# save. DOSBox: main 234's check 1047 (the dracolich, seed 11111111, draws 2871-2873: GARRET's save, then 2d8).
+	if not slot2 and am.has_affect(0x100 + 122) and not t.down:
+		if not _save(tm, 0, 0):
+			SpellCaster.add_affect(tm, SpecialAffects.PARALYZED, 0, 0, 255)
+			message.emit("%s IS PARALYZED" % tm.name)
+	if not slot2 and am.has_affect(0x100 + 123) and not t.down:
+		var cold := roll(2, 8, "%s cold touch" % am.name)
+		if cold > 0:
+			_routine_line(j, SpecialAffects.damage_words(tm.name, cold, SpecialAffects.COLD))
+			hurt(j, cold, SpecialAffects.COLD)
 	if _hit_has(am, allowed, 0x4C) and int(combatants[i].get("latched", -1)) < 0 and not t.down:
 		combatants[i]["latched"] = j        # a stirge latches on (0x4C)
 		combatants[i]["drink"] = 207 >> 4
@@ -4152,6 +4164,25 @@ func _act_powers(i: int) -> void:
 			message.emit("%s SPITS ACID AND MISSES" % m.name)
 		if c.down or t.down:
 			return
+	# Curse's breaths and the aimed paralysing gaze, in the original's order of condition 14 (90, 126, 128; each runs
+	# whatever the one before did; Talonius' Curse magic.pas EffBreatheAcid, EffAimedParalyzingGaze, EffBreatheFire,
+	# read only). DOSBox: main 234's check 1042 (1.80's black dragons, seed 11111111, draws 2775-2777): the dragon's
+	# turn pick, the breath's own pick (spell 61's reach, 6: one enemy), the save, and its turn ended; ours stepped.
+	var own_powers := false
+	if m.has_affect(0x100 + 90):
+		own_powers = true
+		_curse_breath(i, 0x100 + 90, 1, 6, true, SpecialAffects.ACID, "BREATHES ACID")
+	if m.has_affect(0x100 + 126) and not c.down:
+		own_powers = true
+		_curse_paralyzing_gaze(i)
+	if m.has_affect(0x100 + 128) and not c.down:
+		own_powers = true
+		_curse_breath(i, 0x100 + 128, 3, 9, false, SpecialAffects.FIRE, "BREATHES FIRE")
+	if own_powers:
+		j = int(c.get("target", -1))
+		if c.down or j < 0 or j >= combatants.size() or combatants[j].down:
+			return
+		t = combatants[j]
 	if m.has_affect(SpecialAffects.CURSE_LIGHTNING) and round_no <= 4:
 		_throw_lightning(i)
 		return
@@ -4207,6 +4238,75 @@ func _act_powers(i: int) -> void:
 		c.target = -1
 		if find_target(i):
 			_breathe(i, int(c.target))
+
+
+## Curse's dragon breath (effects 90 acid, 128 fire; Talonius' Curse magic.pas EffBreatheAcid and EffBreatheFire, read
+## only): the effect's strength is set to 3 in the first round and each breath spends one (none left: no breath; so a
+## dragon that can't breathe in the first round never does). The aim is spell 61's computer pick (a new target within
+## its reach, 6; one that is helpless is refused, the spell's effect being paralysis), then the cone from the breather
+## through it (`rays`, `reach`: acid 1 and 6, fire 3 and 9); acid is held back when the cone holds anyone of its own
+## side. Each figure in it saves vs breath for half of the breather's max HP, in turn, and the breather's turn ends.
+func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, kind: int, words: String) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	var rec: Dictionary = {}
+	for a in m.affects:
+		if int(a.effect) == id:
+			rec = a
+			break
+	if rec.is_empty() or magic == null:
+		return
+	if round_no <= 1:
+		rec.value = 3
+	if int(rec.value) <= 0:
+		return
+	c.target = -1
+	if not find_target(i, false, magic.spell_range(i, 61)):
+		return
+	if CombatSpells.held(combatants[c.target].who):
+		return
+	var targets: Array[int] = magic.cone_targets(i, combatants[c.target].cell, rays, reach)
+	if enemies_only:
+		for k in targets:
+			if not _enemy_of(c, k):
+				return
+	if targets.is_empty():
+		return
+	message.emit("%s %s" % [m.name, words])
+	for k in targets:
+		var tm: PartyMember = combatants[k].who
+		var dmg := m.hp_max
+		if _save(tm, 3, 0):
+			dmg /= 2
+		if dmg > 0:
+			_routine_line(k, SpecialAffects.damage_words(tm.name, dmg, kind))
+			hurt(k, dmg, kind)
+	rec.value = int(rec.value) - 1
+	c.moves = 0
+	c.attacks = 0
+
+
+## Curse's aimed paralysing gaze (effect 126, the dracolich's; Talonius' Curse magic.pas EffAimedParalyzingGaze, read
+## only): the target dropped, then spell 36's computer aim; a found target gets "GAZES...", and a failed save vs
+## paralysation paralyses it for 60 (strength 255). The turn goes on. Spell 36's entry seeks no enemy (byte 14 0:
+## cbtacts.pas SelectSpellTarget aims at the caster itself), so no target is found and the gaze never comes: it only
+## drops the target. DOSBox: main 234's check 1047 (the dracolich, seed 11111111, draws 2957-2961: its turn's pick, no
+## gaze nor save, then its blow).
+func _curse_paralyzing_gaze(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	if magic == null:
+		return
+	c.target = -1
+	if magic.table.field(36, 14) == 0:
+		return
+	if not find_target(i, false, magic.spell_range(i, 36)):
+		return
+	var tm: PartyMember = combatants[c.target].who
+	message.emit("%s GAZES..." % m.name)
+	if not _save(tm, 1, 0):
+		SpellCaster.add_affect(tm, SpecialAffects.PARALYZED, 0, 60, 255)
+		message.emit("%s IS PARALYZED" % tm.name)
 
 
 ## Tyranthraxus's breath (GAME.OVR 0x2A0F1; Combat Chat 4): its max HP (record 0x32) in
