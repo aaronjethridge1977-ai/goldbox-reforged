@@ -2578,7 +2578,13 @@ func find_target(i: int, unchecked := false, rng := -1) -> bool:
 			all.append(j)
 			if clear_line(c, combatants[j]).y == 1:
 				seen.append(j)
-	for blind in [false, true]:
+	for pass_two in [false, true]:
+		# Curse's aimed powers (`rng`: castTargets' forced new pick, AcquireTarget(range, 0, 1)) recount the same figures
+		# in sight on the second pass: the widening to every figure (distMode 1) comes only without forceNew (Talonius'
+		# Curse cbtacts AcquireTarget, read only). Combat Chat 138, DOSBox rk138g draws 2111-2113 (6.66's dinner, check
+		# 1063): a hell hound with no enemy in sight drew no pick for its breath, then its d100, then the turn's pick;
+		# ours picked blind for the breath.
+		var blind: bool = pass_two and rng < 0
 		var pool: Array[int] = (all if blind else seen).duplicate()
 		if pool.is_empty():
 			continue
