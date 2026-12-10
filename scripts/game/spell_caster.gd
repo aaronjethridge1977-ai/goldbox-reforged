@@ -234,7 +234,10 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 			# once per effect (power 5 -> 21). A slowed member's Slow ends instead (as combat's).
 			for t in targets.slice(0, maxi(lvl, 0)):
 				var m: PartyMember = t
-				if m.status == PartyMember.STATUS_DEAD:
+				# Curse (game.json "haste_reaches_dead"; Combat Chat 143's DOSBox film mb143a, main chat 241): a camp
+				# HASTE hastes and ages a dead member too (ALIAS dead: age 7 -> 8); Talonius' Curse HasteSlowLogic, read
+				# only, tests only the side. Pool skips the dead until checked there.
+				if m.status == PartyMember.STATUS_DEAD and not GameData.game().get("haste_reaches_dead", false):
 					continue
 				if m.has_affect(42):
 					remove_effect(m, 42)
