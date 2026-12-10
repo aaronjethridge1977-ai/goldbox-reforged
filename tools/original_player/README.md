@@ -1342,10 +1342,11 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   "MOVE VIEW" and "BATTLE BEGINS" as an interrupted rest; `here.sh` takes `plank.py B` when the foes are the BC.
 - **Won:** two white dragons (wanderer); **id 19 on try 1, nobody dead** (TOMAS unconscious); wanderers: remorhaz,
   castle guards once (TOMAS unconscious), more; lost (reloaded): the castle guards twice as wanderers.
-- **Id 33, the castle guards' set fight: 5 of 5 lost** (vfight with `plank.py B` x3; `plancg.py` Fireballs first; holds
-  first): the foes act first and close at once on the open ground east of the corridor mouth; BC lords and legionaires
-  take a member from 45 to 0 in a round, the wizards' Ice Storm, Lightning Bolt and Hold Monsters finish it. **Asked the
-  Lead (board).** Save **`p150h_82_at33`** (slot H: (14,6) facing E, P0, rested, all spells; E warps into 33).
+- **Id 33, the castle guards' set fight: 7 of 7 lost** (vfight with `plank.py B` x3; `plancg.py` Fireballs first; holds
+  first; tries 6-7 the Lead-request's (a) in part: `CGSTAY=` every member holds the west corner and strikes only what comes): the foes act first and close at once on the open ground east of the corridor mouth; BC lords and legionaires
+  take a member from 45 to 0 in a round, the wizards' Ice Storm, Lightning Bolt and Hold Monsters finish it (GARRET 99 -> 23 in one foe turn). **Asked the
+  Lead (board).** The field (`tactics.walls`): a closed diamond room, the party in its west corner, the foes' way in at
+  its north (28-33,10); no corridor to fall back into. Save **`p150h_82_at33`** (slot H: (14,6) facing E, P0, rested, all spells; E warps into 33).
 - **Readying, *seen* (town, TOMAS):** a readied MIRROR holds the shield hand: the shield won't ready while it is, nor the
   mirror while the shield is, **with no message** (polled every 30 ms for 4 s). P149's GARRET and KELVAN had mirrors
   readied. TOMAS now wears his shield (AC 0 -> -5).
