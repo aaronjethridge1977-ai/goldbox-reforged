@@ -1336,8 +1336,23 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Down moves the taker; `loot.selected`); left: plate, shields, swords, a Ring +1, two mage scrolls (nobody could carry).
 - **Both clerics unconscious: FIX does nothing.** `rest1d.sh 1` (a day: each wakes at 1 HP), then FIX, refill, REST
   (D A R: 1 day 17 hours), FIX again (DURGIN): full HP, every list full.
-- Saves `p2start/p147a_80_f21won`, `p147b_80_awake`, `p147c_80_fixed`, `p147d_80_rested`, **`p147e_80_ready`** (slot H,
-  past fight 21, full HP and spells).
+- **Home by the teleporter:** `cwalk.sh 3 4` from (13,14). Walks 1-2 met wanderers that killed members (6 BC lords and 2
+  wizards: GARRET, VALA dead; mastodons and giants: DURGIN): reloaded H. Walk 3 won a wanderer (2 frost giants, 5
+  griffons) cleanly, closed by `wmfix.sh`, **which saves to slot H** (`p147t3_w1f`): my loop's next reload took that save,
+  so walk 4 went on from it (NESSA's spent spells refilled in town). (3,4): "HERE STANDS A GLOWING GATEWAY", Y -> the Well
+  (GEO1 33) (7,14); `GEO=GEO1 BLK=33 tgo.sh 1 1` (the portal, Y) -> town (3,0).
+- **Town's cells** (*code*, `GEO=GEO1 BLK=16 mgeo.py` and ECL1 16's ON_GOTO at 0x852F, entry = cell id): the shop (14,6),
+  Marcus (14,11), the tavern (10,6), the temple (10,9), the hall (7,6), the Vault (7,9), the mayor's house (id 7, NW).
+- **The hall:** "ARE YOU PREPARED FOR ADVANCEMENT?" Y, the party menu: TRAIN CHARACTER, PICK starts on GARRET, Down to
+  the member, Enter; not ready returns silently. **Only VALA trained** (91 -> 94 HP; an Enter at DO YOU WISH TO TRAIN is
+  YES). Sold 10 unworn Bracers +6 (9,000 each: `sellall.sh MEMBER BRACERS`). The Vault: DEPOSIT, POOL: it holds
+  109,099 platinum, 1,803 gems, 153 jewellery, 2,011 gold; the party carries none.
+- **KELVAN is feebleminded** (*seen*, his sheet: INT 3 *, WIS 3 *; when, not seen: after fight 21's B, its wizards):
+  ALWYN's Dispel Magic and Heal (both cast, `refill.py` showed them spent) didn't cure it; the temple's list has no cure
+  for it (CURE BLINDNESS ... STONE TO FLESH).
+- Saves `p2start/p147a_80_f21won`, `p147b_80_awake`, `p147c_80_fixed`, `p147d_80_rested`, `p147e_80_ready`,
+  `p147f_33_well`, `p147g_town`, `p147h_town_hall`, `p147i_town_banked`, **`p147j_town_rested`** (slot H: town (7,8),
+  rested, all spells).
 
 ## Player 146 (2026-12-09): the BC fight 20 won with Hold Person; VALA raised
 
