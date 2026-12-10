@@ -4097,6 +4097,13 @@ func _on_camp_closed() -> void:
 		_event_image = null
 		_vm.sprite_id = -1
 	_cast_keeps_view = false
+	# Leaving camp clears the text box (Talonius' Curse camp.pas CampMainMenu and Pool's camp.pas: ClearMessageWindow at
+	# the end, read only; DOSBox, main chat 239, check 1179: Zhentil Keep's inn, YER ROOMS UPSTAIRS. then PROGRAM 9;
+	# after EXIT the original's box is empty, ours showed the inn's line again).
+	if _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+		_vm.text = ""
+		_vm.white_from = -1
+		_message.text = ""
 	_rider_step()
 	if _camp_reruns and _vm.ecl != null and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
 		# Curse's overland block (area map 127): the original's loop runs entries 1 and 2 after the camp (see
