@@ -276,8 +276,12 @@ var decided := false
 ## Lab (Combat Chat 25): with GBR_PLAYOUT=1 in the environment a fight whose enemies are all dead or
 ## gone plays out its round and asks CONTINUE BATTLE, as the original does, instead of ending at once
 ## (the QoL rule above): segment replays of the original's runs go on past such fights.
+## Combat Chat 142: the `playout` key sets it from a check's own keys (diffcheck runs no environment of its own): a check
+## that goes on past a fight whose last foe died mid-round (Dagger Falls' manor, chk_md: the original's otyugh killed
+## by GARRET, then TOMAS, FAELAR, DURGIN and NESSA still had their turns, 42 initiative d100s, before CONTINUE BATTLE).
+static var lab_playout_key := false
 static func lab_play_out() -> bool:
-	return OS.has_environment("GBR_PLAYOUT")
+	return lab_playout_key or OS.has_environment("GBR_PLAYOUT")
 
 
 ## No enemy left on the field alive: each is dead or got away.
