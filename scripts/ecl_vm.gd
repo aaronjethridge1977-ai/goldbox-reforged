@@ -1164,6 +1164,9 @@ var _damage_left := []
 ## Hit lines finished (the party's redraw after each, which blanks the place line) when a page was cut (chat 117,
 ## DOSBox: 2:9's bugbears, TAKE THE PUNCH: a page cut inside the first hit line keeps the place line and the HP).
 var _box_hits := 0
+## Main chat 241: the party list as the last hit's redraw left it ([hp, status, ac] each; set at a DAMAGE's start and
+## after each hit), which a page cut before the next hit shows (see _party_snap).
+var _drawn_snap: Array = []
 ## Chat 114 (DOSBox, 8:13's rocks): the original prints DAMAGE's hit lines in white under the script's green text,
 ## the printer's PRESS ANY KEY TO CONTINUE in colour 13, and its party redraw after a hit blanks the place line.
 ## white_from: the shown text's first white row (-1 none); damage_page: a page with hits is up.
@@ -1221,10 +1224,11 @@ func _box_start() -> void:
 	if _damage_left.size() == 2 and text == _damage_left[0]:
 		_box_white = int(_damage_left[1])
 	_box_hits = 0
+	_drawn_snap = _party_snap()
 
 
 func _box_page(prompt: String) -> void:
-	_box_pages.append([_box_text(), prompt, _party_snap(), _box_white, _box_hits] + _page_lit())
+	_box_pages.append([_box_text(), prompt, _drawn_snap if not _drawn_snap.is_empty() else _party_snap(), _box_white, _box_hits] + _page_lit())
 	_box_rows = PackedStringArray([""])
 	_box_row = 0
 	_box_white = -1
@@ -1277,10 +1281,15 @@ func _box_line(line: String) -> void:
 ## 87: page 1 RHIANNON and THRENDER GRONE hit, BROTHER SEAN still 10 and PHINEAS 4; ours showed every member's
 ## end HP on page 1). A page keeps the party's HP and status as they stood ([hp, status] each); the last page
 ## the end values. Shown by _show_page.
+## Main chat 241 (check 1197, DOSBox: Dagger Falls' manor, the gas spore's DAMAGE 192 on ALWYN, GARRET, NESSA, DURGIN, two
+## of them blind): and the AC, and a page keeps the list as the last hit's redraw left it (_drawn_snap): the original
+## rolls a member's save (Blindness' handler adds 4 to the shown AC) before printing his hit, so a page filled by NESSA's
+## line still shows DURGIN's AC 4; ours showed his 8 (Talonius' Curse EclDamage and EclInflictDamage, read only: the
+## save, then the pause, then the hit and DisplayParty).
 func _party_snap() -> Array:
 	var s := []
 	for m in party:
-		s.append([(m as PartyMember).hp, (m as PartyMember).status])
+		s.append([(m as PartyMember).hp, (m as PartyMember).status, (m as PartyMember).ac])
 	return s
 
 
@@ -1315,6 +1324,8 @@ func _show_page(page: Array) -> void:
 		for i in party.size():
 			(party[i] as PartyMember).hp = page[2][i][0]
 			(party[i] as PartyMember).status = page[2][i][1]
+			if (page[2][i] as Array).size() > 2:
+				(party[i] as PartyMember).ac = page[2][i][2]
 
 
 ## Main chat 238 (DOSBox, check 1150: ECL2.3's ceiling climb, AECB-AF7E, five PRINTs over seven rows): a PRINT whose
@@ -1391,6 +1402,7 @@ func _hurt(m: PartyMember, damage: int) -> void:
 	# the hedge, THRENDER GRONE in 4:2; ours kept 1), with 0 HP (0x22EA; chat 150: a member down with HP left too).
 	m.take_damage(damage)
 	_box_hits += 1
+	_drawn_snap = _party_snap()
 	if EclScript.rule("damage_lights_current") and selected >= 0:
 		# Curse: each hit redraws the party list on the current member (Talonius' Curse EclInflictDamage, DisplayParty
 		# (curChar), read only; main chat 199, check 741, DOSBox: the Cave's gas trap after a LOAD_CHAR walk past the
@@ -1479,6 +1491,7 @@ func _damage(a: Array) -> void:
 		_press_queue = _box_pages
 		_press_queue.append([PARTY_KILLED, PRESS_TO_CONTINUE, _party_snap(), -1, 0, "killed"] + _page_lit().slice(1))
 		_box_pages = []
+		_drawn_snap = []
 		var first: Array = _press_queue.pop_front()
 		_show_page(first)
 		_pause_for_menu({}, [first[1]])
@@ -1491,6 +1504,7 @@ func _damage(a: Array) -> void:
 	_press_queue = _box_pages
 	_press_queue.append([text, PRESS_TO_CONTINUE, _party_snap(), _box_white, _box_hits] + _page_lit())
 	_box_pages = []
+	_drawn_snap = []
 	var page: Array = _press_queue.pop_front()
 	_show_page(page)
 	_pause_for_menu({}, [page[1]])

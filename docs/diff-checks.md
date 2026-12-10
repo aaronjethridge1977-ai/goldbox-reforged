@@ -172,6 +172,54 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 241: checks 1194-1198 (Curse: Zhentil Keep's arena tavern ECL4.35, the streets' wandering patrols ECL4.32, Dagger Falls' manor ECL4.37's west rooms, guards, gas spore, stains, arrow trap); 5 MATCH; held 1192 (the trial: C17), 1193 (withdrawn); one fix: a DAMAGE page shows the party list as the last hit left it, AC too
+
+Lab `data/c241/`. Each probed in DOSBox first.
+- **1192** (4.35; held) `ct/f250` (check 902's end in the cell, `fs/mkfs.sh` HP=250 mog_strong): the trial, GUILTY: YOUR FINE
+  IS 95 PERCENT ... (ROB 1, 95, 50), the arena on QUICK (gladiators), ESCORTED BACK, the magistrate, NEW_ECL 32. **The fine
+  is equal** (every member's coins; members 4 and 5 lost the same items). The arena's fight parts by **C17** (the original's
+  leftover arena memory after a load in the cell, known-differences; ours' FAELAR shoots all 44 arrows), so held. Frame 1
+  differs too: loading a save made in the cell runs the trial before the view is built and the original prints OYEZ over
+  the load menu's leftovers; ours draws its view (display, new line in known-differences). Without the HP patch 902's end
+  party (two dead, the rest 1 HP) loses the arena: THE MONSTERS REJOICE, game over.
+- **1193** withdrawn: 1194's first run with the key name `Return`, which ours' replay doesn't read (it stopped at WHO
+  PAYS); held with its area saying so.
+- **1194** (4.35; text and input) `tv/s0` (ck26/startB with FAELAR's platinum, record 0x103, 0 and NESSA's 256): 913's route
+  to the tavern, GROG paid by NESSA (the high byte borrowed, 8A82), a bet paid by FAELAR: YOU CAN'T AFFORD IT. 'ANYONE
+  ELSE HAVE ANY MONEY?' YES, NESSA; MONSTERS 27 times: UNBELIEVABLE, THOSE RAGGED PRISONERS ACTUALLY WON (three times),
+  WON 2 PLATINUM (an ACCUSED fight); NOTHING, NO: DEADBEATS. MATCH, frames equal but the mini-map. **Curse's WHO list
+  moves with Home / End and wraps**; it starts on the walking view's member, or on the last pick after YOU CAN'T AFFORD IT.
+  **BANE HAS DECREED THE PRISONERS GUILTY (A157) is unreachable:** the pick menu writes 0 or 1 over the 25 / 50 the script
+  set first, so ACCUSED and PRISONERS both bet 0 (THE PRISONERS LOST), MONSTERS 75 or 51.
+- **1195** (4.32; text) ck26/startB, **DICE 33333333**: the streets' wandering patrol (on-move 9D98, 10% a step on an
+  ordinary square): mages ADVANCE, PARLAY SLY: ALRIGHT, GET OUT OF HERE; the locked door at 7,2 EXIT and a camp; the
+  halfling SNEAK UP; soldiers PARLAY MEEK: WE'LL LET YOU GO THIS TIME; priests PARLAY NICE: MAY THE BLESSINGS OF BANE GO
+  WITH YOU. MATCH, frames equal but the mini-map. REST in the streets was never interrupted (three days).
+- **1196** (4.37; text) `mn/s0` (check 890's end, 5,3 W), **DICE 22222222** (11111111 meets a wanderer at 4,4), SEARCH on:
+  four locked doors PICKed, the circular stairway at 0,2: UP? YES, DOWN? NO, DOWN? YES (a bump at 6,2 asks again), UP? NO;
+  the sitting room's search (a treasure: EXIT, NO), the foyer, the library: EVERY BOOK YOU TOUCH CRUMBLES INTO ASHES.
+  MATCH, frames equal but the mini-map and P78's SEARCH row.
+- **1197** (4.37; text) `mn/s1` (check 1174's end, 5,11 N, mog_strong), DICE 22222222: LOCAL GUARDS COWER BACK: LEAVE
+  (back to 5,12); 6,9's push-back once; A LARGE ROUND SHAPE: ATTACK, THE GAS SPORE EXPLODES (24 each, four members);
+  THIS ROOM IS COVERED WITH DARK RED STAINS. **Differed (display; both games by the code):** the explosion's first page
+  (ALWYN, GARRET, NESSA hit, PRESS ANY KEY) showed DURGIN's AC 8 in ours, 4 in the original (frame 5, then frame 6 after
+  his hit: 8 in both; ALWYN's 3 -> 7 likewise: both blind, and the save roll's Blindness handler adds 4 to the shown AC).
+  The original rolls each member's save, then prints his hit (the page's pause first), then redraws the list (Talonius'
+  Curse EclDamage, EclInflictDamage, read only), so a page shows the list as the last hit left it; ours' page snapshot
+  (chat 114: HP and status) was taken after DURGIN's save. **Fixed** (`ecl_vm.gd` `_drawn_snap`: a page keeps the list as
+  the last hit's redraw left it, AC too). MATCH, frames equal but the mini-map and the gas spore picture's animation
+  phase (its eyestalks; the original's a4 and a5 show the same phase, ours another).
+- **1198** (4.37; text) `mn/s2` (1197's end, 10,5 E), DICE 22222222: AN ARROW TRAP GOES OFF! (12,5), YOU FEEL VERY
+  STRANGE (12,6), to the foyer. MATCH.
+- **The pickpocket (4.32 A35F) is unreachable in the original:** its PARTY_CHECK [6BA5] (Curse's [7CA5]) is not a field
+  Curse's CHECK_PARTY answers (Talonius' Curse EclCheckParty, read only: the thief skills only as $A5..$AC), so the AND's 0
+  stays and every party gets A68E (SOME ZHENTIL KEEP GUARDS COME CRASHING OUT); check 1176's party has DURGIN, a fighter/
+  thief with pick pockets 77 (record 0xEA), and the original gave A68E (DOSBox). Ours writes nothing for that field too.
+  Chat 239's "no thief" was the wrong reason.
+- Coverage (`pos/cov241.txt`, with Combat's 1171-1174 now run): 4.32 456 -> 515 of 728, 4.35 164 -> 177 of 308 (the trial
+  waits on 1192), 4.37 143 -> 342 of 750. Left: 4.32's capture and the patrols' fights (fight-bound), 4.37's NE hub and
+  beholders (Combat's set pieces), the medusi, the drow items' fading (leaving with drow items), the dark shape.
+
 ## Chat 240: checks 1182, 1186-1190 (Curse: Zhentil Keep's Shrine ECL4.33: the secret door and the altar's trapped door, Olive, a patrol's PARLAY; ECL4.32's DO YOU WISH TO ENTER?; the Cave ECL4.34's pouch DROP AND LEAVE); 6 MATCH; two fixes: a script's write to the character window's spell bytes is a memorized slot (Curse's), and LOAD_CHAR's high bit lights nobody unless it dismisses
 
 Lab `data/c240/`. Each probed in DOSBox first. **The Shrine (4.33) runs on GEO4 block 32 (Zhentil Keep's map), not 33**
