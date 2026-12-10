@@ -172,6 +172,47 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 240: checks 1182, 1186-1190 (Curse: Zhentil Keep's Shrine ECL4.33: the secret door and the altar's trapped door, Olive, a patrol's PARLAY; ECL4.32's DO YOU WISH TO ENTER?; the Cave ECL4.34's pouch DROP AND LEAVE); 6 MATCH; two fixes: a script's write to the character window's spell bytes is a memorized slot (Curse's), and LOAD_CHAR's high bit lights nobody unless it dismisses
+
+Lab `data/c240/`. Each probed in DOSBox first. **The Shrine (4.33) runs on GEO4 block 32 (Zhentil Keep's map), not 33**
+(chat 239's `pos/ev/4.33.txt` is block 33's: the events are at `/tmp/wa4_32.txt`'s squares: 7,15 event 5 Dimswart's cell,
+7,14 and 10,11 event 4 Olive, 4,10 event 6 the hooded woman, 4,15 and 5,15 event 7 the secret door, 2,15 event 8 the
+altar's door). Starts: `hw/s0` (check 735's end, the cell 7,15 N, [4A01] 1, [4A0E] 0), `hw/s1` (5,10 W outside the
+hooded woman's room, saved in the original after picking out), `hw/s2` (s1 with TOMAS's RESIST FIRE made FIND TRAPS, file
+byte 0x69: no cleric had it and every slot was full), `hw/s3` (3,15 W, the secret door found), `hw/s4` (s1, [4A01] 0),
+`hw/t4` (4,7 W on the streets, [4AE3] 2: both priests' fights won), `hw/s5` (s3 with [4A02] 0).
+- **1182** (4.33; game state and display; Curse main path for a party with a thief) from `hw/s2`: SEARCH on, the doors
+  PICKed and BASHed to 5,15: YOU FIND A SECRET DOOR TO THE WEST. (A02D), the altar 2,15: DETECT TRAP (TOMAS DETECTS A
+  TRAP!), DISARM TRAP, DURGIN fails: A CLOUD OF GAS (15 each to DURGIN and TOMAS), the treasure, EXIT, NO. **Differed
+  (game state):** the original's TOMAS lost a HOLD PERSON, the slot after his FIND TRAPS (SPELL 22 answers the slot n,
+  A760 writes 0 at [6B20] + n; Talonius' Curse SpecialWriteZ1, read only: the window's 0x20..0x70 is memorized slot
+  offset - 0x1F); ours kept every spell (Pool's window layout, record byte offset - 8). **Fixed** (rule
+  `window_spell_slots`). **Differed (display):** at OPEN DOOR DISARM TRAP EXIT the original keeps GARRET lit; ours lit
+  TOMAS (A786 LOAD_CHAR [6E7A] + 128; Talonius' Curse EclLoadCharacter redraws the list only on a dismissal). **Fixed**
+  (rule `load_char_lights_on_dismiss`). MATCH, 13 frames equal but P78's SEARCH above the mini-map.
+- **1186** (4.33; text) `hw/s4`: the doors to 7,14: OLIVE SUDDENLY APPEARS ... JOURNAL ENTRY 51, OLIVE SMILES AND
+  DISAPPEARS. MATCH, frames equal.
+- **1187** (4.32; text and input) `hw/t4`: W to the temple front (YOU STAND BEFORE THE DARK TEMPLE OF BANE., cleared at
+  once), face S, forward: DO YOU WISH TO ENTER? NO (the step is cancelled: [6DC9] 255), again YES: the Shrine, A BLINDING
+  FLASH, the priest seals the temple. [6DD5] is Curse's LEAVE_MAP (Talonius' explore.pas MoveForward). MATCH, frames equal.
+  On the street the priests rush every time unless [4AE3] is 2 (both their fights won): an event on the way (B365) sets
+  it 0, so `hw/t4` is patched one square short.
+- **1188** (4.33; text) `hw/s0`, DICE 22222222 (the patrol's roll: only the first five steps in the Shrine roll, [4A0E]):
+  out of the cell, 7,13: YOU ARE FACE TO FACE WITH THE UNWASHED MINIONS OF BANE, PARLAY NICE: SORRY TO DISTURB YOU, THE
+  PRIESTS LEAVE. MATCH, frames equal but P78's SEARCH.
+- **1189** (4.34; text) `ep/s2` (check 896's start with TOMAS's first HOLD PERSON made FIND TRAPS, file byte 0x68), 896's
+  walk to 13,1: the elf's remains, EXAMINE, CAST FIND TRAP: TOMAS DISCOVERS A TRAP! (A0EF writes 0 at [6B00] + slot: an
+  empty memorized slot here, so no spell goes in either), DROP AND LEAVE: YOU DROP THE POUCH AND LEAVE. (A2B3). MATCH,
+  frames equal. Run alone on the gate's commit (not in curse_list56; nor is 1190).
+- **1190** (4.33; text) `hw/s5` (s3 with [4A02] 0): E to 4,15 (no SEARCH: nothing), SEARCH on, W and back: YOU FIND A
+  SECRET DOOR TO THE EAST. (A0D2). MATCH, frames equal but P78's SEARCH.
+- **Seen, no check:** the hooded woman (4,10, [4A01] 1, first visit): YES fades the party to 4.34: Dexam, Fzoul turned to
+  ash, the bond fades, the fight (as chk9049's frames; a fight: no end save). NO is a fight (Combat's). DURGIN's
+  DISARM never succeeded (dice 11111111, 22222222; A7FE YOU SUCCEEDED, 3 ops, not seen). A load then SEARCH then a step
+  onto 2,15 gave no menu once in the original; a step off and back did (not followed up).
+- Coverage (`pos/cov240.txt`, Combat's 1181 and 1185 with these): 4.32 446 -> 456 of 728, 4.33 331 -> 428 of 567, 4.34
+  272 -> 286 of 530.
+
 ## Chat 239: checks 1175-1180 (Curse: the Pit level 1's way out with Alias dead; Zhentil Keep ECL4.32's streets, west shops, inn, Olive twice, the legless soldier); 6 MATCH, sealed; two fixes: a shop's multiplied price wraps past 65535 with ORIGINAL'S BUGS on (C18); leaving camp clears the text box
 
 Lab `data/c239/`. Each probed in DOSBox first; dice 11111111. Zhentil Keep's starts: `zk/s0` (check 733's ck26/startB
