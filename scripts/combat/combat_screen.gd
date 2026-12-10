@@ -827,6 +827,7 @@ func _load_monsters() -> void:
 ## The whole party in order while a fight starts (its members who are down are placed too).
 var _place_order: Array = []
 var _down_cells: Array[Vector2i] = []   # the squares of members down as the fight starts, drawn as bodies
+var _down_at := {}                      # the same by member (Combat.aside_cells)
 var _start_cell := Vector2i(-1, -1)     # the party's first member's square (the view opens on it)
 
 
@@ -887,9 +888,11 @@ func _place() -> void:
 		for i in down:
 			TpDice.log.append("downcell %s %d,%d" % [home[i].name, party_cells[i].x, party_cells[i].y])
 	_down_cells.clear()
+	_down_at.clear()
 	for i in down:
 		if party_cells[i].x >= 0:
 			_down_cells.append(party_cells[i])
+			_down_at[home[i]] = party_cells[i]
 	_start_cell = party_cells[0] if not party_cells.is_empty() and not home.is_empty() else Vector2i(-1, -1)
 	# The creatures follow the party in the order they were loaded, whichever side each is on
 	# (the original's figure list: Combat Chat 32, main's tavern brawl, 3:0 0xA696: LOAD_CHAR 41-53
@@ -1011,6 +1014,7 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		if not fights:
 			_combat.aside.append([k, m.name])
 			_combat.aside_members.append(m)
+			_combat.aside_cells.append(_down_at.get(m, Vector2i(-1, -1)) if duel_party.is_empty() else Vector2i(-1, -1))
 	duel_party = []
 	_combat.quick_bandages = Combat.quick_bandages_on() and DisplayServer.get_name() != "headless" and not TpDice.on
 	_combat.smart_quick = SmartQuick.on() and DisplayServer.get_name() != "headless" and not TpDice.on

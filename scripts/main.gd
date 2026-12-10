@@ -4393,7 +4393,8 @@ func _on_event_fight_finished(result: int) -> void:
 		# CEDRIC dead from before: his effect 8 went 62680 -> 62674 over the 6 rounds; ours kept 62680).
 		var fielded := {}
 		for c in _combat._combatants:
-			fielded[c.who] = true
+			if not c.get("aside_body", false):     # (a body aimed at stays an aside member: Combat.claim_aside_body)
+				fielded[c.who] = true
 		var out: Array = []
 		for m in _party:
 			if not fielded.has(m):
