@@ -3,7 +3,7 @@ class_name LabHooks
 ## Methods 2). Owned by the side lane; main.gd keeps one call into it. Lab only.
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
-		"ending", "fxlog", "fxwatch", "origaim"]
+		"ending", "fxlog", "fxwatch", "origaim", "playout"]
 const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist="]
 
 
@@ -23,6 +23,9 @@ static func handle(main: Node, n: String) -> bool:
 	var combat = main._combat
 	if n == "origaim":                  # the original's AIM cycle whatever SETTINGS says (Combat Chat 64)
 		CombatScreen.lab_original_aim = true
+		return true
+	elif n == "playout":                # GBR_PLAYOUT as a key: every fight plays out its round (Combat Chat 142)
+		Combat.lab_playout_key = true
 		return true
 	elif n == "smartquick":             # SETTINGS' smarter QUICK tactics in the open fight
 		if combat._combat != null:
