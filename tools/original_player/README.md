@@ -1335,7 +1335,19 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   A then B); `kb.sh` (B alone from the screen). **`ALLY=names`** (env) in ctl.py, turn.py and foesleft.py: figures by
   name that are not foes; with it ctl backs out of an ATTACK ALLY move and guards, and a turn stuck three times guards.
 - King try 1 (from the screen, A won cleanly, B wiped: GARRET down before his first turn, Fireball never aimable with
-  the foes in contact); try 2 (Hold Monsters kept for B) **won both with TOMAS dead**: reloaded (a cleric).
+  the foes in contact); try 2 (Hold Monsters kept for B) **won both with TOMAS dead**: reloaded (a cleric); tries 3-4
+  wiped in B (KELVAN spent every turn on ATTACK ALLY: **giants are two-cell figures (fp 2)**, `turn.py` walked him into
+  a guard's second cell; now it walks and strikes by `tactics.cells`); **try 5 won both with nobody dead** (TOMAS
+  unconscious). The legion wizards save against most Hold Persons and Hold Monsters (the same three aimed at again).
+- **Loot at the weight limit:** B's 5 Bracers, darts, daggers, plate left (nobody could carry); the king's treasure:
+  POOL the party's 17,442 platinum first, then items (GARRET Long Sword +4: he's at 16 items, so the Shield +4 went to
+  KELVAN; DURGIN Plate +4 (sale) and Dagger +3; a Potion each to DURGIN, KELVAN, ALWYN), JEWELRY 75 and GEMS 483 (NESSA),
+  then new `takepp.py`: each member (not VALA) takes as much platinum as they can, found by halving (the game takes
+  nothing when it's too heavy): 1,210 left. `takelight.py` now skips unconscious takers. GARRET kept Banded +5 (the
+  same AC as Plate +4, 100 lighter).
+- **After the king (ECL3 81 0x99E4): "THE GUARDS ASK YOU WHICH DIRECTION": DUNGEON (west: NEW_ECL 80, the crevasses,
+  (3,5) facing W) or CASTLE (east: NEW_ECL 82).** My Enter loop took DUNGEON: the party is at the crevasses' village door,
+  the teleporter (3,4) beside it. Save `p149f_81_kingwon` (ECL3 80 (3,5)).
 
 ## Player 148 (2026-12-09/10): back to the crevasses; the Frost Giant Village: five guard fights won
 
