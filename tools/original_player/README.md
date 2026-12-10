@@ -1316,6 +1316,27 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 149 (2026-12-10): the Frost Giant Village: (9,15) won; the residence; the king's two fights
+
+- Lab `~/gbr/player_lab/p149/` (copied from p148, paths changed). **Long jobs run detached** (`setsid nohup ... &`,
+  polled by their log): a foreground call over 10 minutes is moved to the background and killed (rr.sh's first run).
+- **(9,15), 7 mastodons + 7 frost giants:** `WALK=S vfight.sh 1 5 g6`: try 1 won with ALWYN dead (reloaded), **try 2 won
+  with nobody dead** (both clerics unconscious). New `wake.sh TAG`: `rest1d.sh 1` (they wake at 1 HP), save, FIX, save,
+  `rr.sh 8`, save.
+- **The residence (12,14):** E E E from (9,15), N: TALK, ACCEPT (30,000 XP each): the woman walks the party to (2,15)
+  facing W, no fight on the way.
+- **The king (1,15):** TALK, AGREE TO HELP, then fight A at once: **the king's 3 frost giant guards fight on our side**
+  (the game asks ATTACK ALLY when a member walks or strikes into one) **and 10 fire giants**; A won, its treasure 20,000
+  platinum only (left: weight); a page, then fight B: **5 legionaires and 5 legion wizards, in contact from the start and
+  acting first** (Ice Storm, Lightning Bolt, Hold Monsters). No camp between.
+- New: `plank.py A|B` (A: NESSA's Ice Storms and Cones on the fire giants, cold-immune guards inside are harmless; her 3
+  Hold Monsters kept for B; B: Hold Monsters and both clerics' Hold Persons on the wizards first, fighters strike them
+  first); `king.sh T N` (c21.sh's frame: reload H at (2,15), Haste, Resist Cold x3, Bless, Prayer, the Globe, W, T, A,
+  A then B); `kb.sh` (B alone from the screen). **`ALLY=names`** (env) in ctl.py, turn.py and foesleft.py: figures by
+  name that are not foes; with it ctl backs out of an ATTACK ALLY move and guards, and a turn stuck three times guards.
+- King try 1 (from the screen, A won cleanly, B wiped: GARRET down before his first turn, Fireball never aimable with
+  the foes in contact); try 2 (Hold Monsters kept for B) **won both with TOMAS dead**: reloaded (a cleric).
+
 ## Player 148 (2026-12-09/10): back to the crevasses; the Frost Giant Village: five guard fights won
 
 - Lab `~/gbr/player_lab/p148/` (copied from p147, paths changed). The Lead's (a). **Town -> ECL3 80 (1,11)** in five
