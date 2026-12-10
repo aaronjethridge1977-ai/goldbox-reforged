@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 148 (2026-12-09/10): back to the crevasses and the Frost Giant Village's door; the village's script
+## Player 148 (2026-12-09/10): back to the crevasses; the Frost Giant Village: five guard fights won
 
 - Lab `~/gbr/player_lab/p148/` (copied from p147, paths changed). The Lead's (a). **Town -> ECL3 80 (1,11)** in five
   legs, no wanderer: `tod3.sh`; `BLK=65 tgo.sh 3 9`, `mv.py E` (level 3, 5,6); `BLK=65 tgo.sh 13 9`, `mv.py W` (66
@@ -1338,8 +1338,23 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   with 3 guards; then 3 + 5 BC lords? + 5 wizards: records 96, 97), his treasure (483 gems, 75 jewellery, items),
   60,000 XP each, free passage. Optional: dragons (ids 26-27), worgs (28), the dragons' treasure (29), remorhaz (36),
   mastodons (38). `cplan81.py` (cplan.py on GEO3 81, no warps). Lab `ecl3_81.txt`.
-- Saves `p2start/p148a_80_entry` ((1,11)), the walk's `p148d_N(x|r)`, **`p148e_80_villagedoor`** (slot H: (3,5) facing E,
-  rested, all spells).
+- **Stretch 9, five fights won, each on try 1 with nobody dead** (`vfight.sh A B TAG`: reload H, Haste and both
+  clerics' Bless and Prayer in camp, `WALK=` keys, BASH and ATTACK answered, `here.sh`; `vclose.sh TAG`: end the fight,
+  light loot, coins, save, **stop if the save fails**, FIX, save; `rr.sh` after each): the entrance's 10 frost giants
+  (0,8); the side doors' 10 at (4,8) and again at (8,8) (**the bash that breaks an ice door walks the party into the
+  next square and its fight starts at once**: FIX and buff on the square before, *seen*: the first (4,8) fight began
+  unbuffed with TOMAS at 14, reloaded); **4 mastodons + 4 frost giants** (9,10), **5 + 5** (9,13). Heavy treasure left
+  each time. A failed save inside `wmfix.sh` let its `fixretry.sh` reload the older H (the fight undone): hence `vclose`.
+- **The guard fights down the x=9 corridor are unavoidable** (`cplan81.py` with ids 9, 10, 12 avoided: no path to the
+  residences or the king): **(9,15) id 12: 7 mastodons + 7 frost giants is next**, then E along y=15 to (12,15), N into
+  **(12,14), the residence: TALK, ACCEPT** (30,000 XP; the walk to (2,15) facing W), W into (1,15): **the king, TALK,
+  AGREE TO HELP**: two fights (the BC's "fire giant dogs" with 3 of his guards, then the BC mages and fighters).
+- **KELVAN's feeblemind:** the strategy Inbox (Player 140, *code* temple.pas) says **the town temple's HEAL lifts it**;
+  Player 147 read the list as having no cure: try the temple's HEAL on the next town visit.
+- Saves `p2start/p148a_80_entry` ((1,11)), the walk's `p148d_N(x|r)`, `p148e_80_villagedoor` ((3,5) facing E, rested),
+  `p148g_81_rested`, `p148i_81_sidefx`, `p148l_81_g3f`, `p148m_81_rested88`, `p148o_81_g4f`, `p148p_81_rested910`,
+  **`p148r_81_g5f`** (slot H: (9,13) facing S, full HP, spells partly spent: `rr.sh` first). (`p148i_81_sidef` is stale:
+  a pre-fight state.)
 
 ## Player 147 (2026-12-09): fight 21 won with nobody dead
 
