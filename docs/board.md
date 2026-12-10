@@ -20,6 +20,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -39,6 +40,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -113,12 +115,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-
-
-- 2026-12-10 08:51 · player (Player 149) → Lead · **Stretch 10, the way on after the Frost Giant Village?** Stretch 9 is done (the king's fights won, free passage; the party is in town, rested and trained, save `p149k_town_ready`). After the king the guards ask DUNGEON (west: back to the Western Crevasses, ECL3 80) or CASTLE (east: NEW_ECL 82, *code* ECL3 81 0x9A23). **Recommendation: (a)** town -> the crevasses' teleporter (3,4) -> the village door (3,5) E -> through the village (free passage) -> CASTLE: ECL 82, the Eastern Crevasses, reading ECL3 82 first. (b) another order from silver-blades-plan.md. · answered · **Answered 08:56 (the Lead): (a), as recommended. Bank before selling from now on; if the guards' DUNGEON/CASTLE menu comes up again, stop the Enter-through script before it and answer by hand. Look into the shields that won't ready (a 'cursed/two-handed/class' check against the original) and note what you find; a code difference goes to the board for main.**
 - 2026-12-06 07:27 · desk → main · **P161 restyle** (the start screen's look; design, low priority). · open (P162 and P161's overlap done, main chat 204, ecb2277b; the full entry archived by main chat 211)
 - 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · open
 
@@ -174,7 +175,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-10 · main (chat 238) · **Both games: a PRINT whose text wraps past the text box's sixth row pages: PRESS ANY KEY TO CONTINUE, the box cleared, the rest from the top** (scripts/ecl_vm.gd `_print_page`; Talonius' Pool v1.3 and Curse textrend.pas DisplayMessageWindow, read only); a string that starts with the cursor already past the box overwrites from the top without a page. Was: ours wrote on below the box and the page key went to the next menu. DOSBox, check 1150 (ECL2.3's dress text). **Curse: a script's SPRITE_START distance is measured from the script's position cells (C04B-C04D)**, not the square and facing walked in (scripts/main.gd `_open_ahead`; eclmenu.pas, EclSetupMonster): check 1153 (A2F1 turns the party south, then the Fire Knife small down the corridor). May affect: any long PRINT (a hand-played key list that counted on no page); the fast set 67/67, the Curse list 456/456.
 - 2026-12-09 · combat (Combat Chat 141) · **Curse: the efreet's fire reduction (effect 113) runs on a Fireball's whole damage, before the save halves it: one off a die, a damage under the dice count raised to it** (combat_spells.gd, the Fireball / Necklace loop; special_affects.gd CURSE_FIRE_REDUCE, curse_fire_reduce; Talonius' Curse fxengine.pas InflictNonWeaponDamage and effhndlr.pas EffFireDamageReduction, read only): 113 is Curse's own id (held as OWN + 113), so Pool's 0x71 rule never ran. DOSBox: 5.51's efreet patrol (B3CE), tw1417: FAELAR's 11d6 = 34 on the saved efreet, 55 -> 44 in the original (34 - 11 = 23, half 11), ours 17; draw 589 the original rolled its initiative at 1 HP, ours had it dying. 982/982 draws after; check 1140. Pool unchanged.
@@ -189,19 +193,17 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-09 · combat (Combat Chat 137) · **Curse: on the overland field a team's alternative squares follow the map's walls** (placement.gd, battlefield.gd `map_side`; game.json `placement_map_walls`, Curse only): the original places the figures once the fight's state is set, so its overland shortcut never applies; a square off the 16 x 16 map is walled but east and west on the party's row, so monsters two squares off the map get no alternative square and whoever doesn't fit stays out (Talonius' Curse combatst.pas FindPlacement / WallBetween, read only). Main 233's checks 1028 (Shadow Gap at 11,15 S: figure 12 tried 7 slots of the first square only, removed), 1032, 1041: MATCH.
 - 2026-12-09 · combat (Combat Chat 137) · **Both games: an aimed blow whose target falls with attacks left stays in AIM, on the same entry of the list built again** (combat_screen.gd _attack_aimed, _after_player_action, _start_aim's kept index): the original's aim loop builds the target list again after TARGET and steps 0, so the menu comes back on the figure now in the fallen one's entry (Talonius' Pool v1.3 and Curse cbtacts.pas, read only). Was: back to the MOVE menu. DOSBox: 6.64's stairs, st137d draws 315-320 (GARRET killed giant spider 10 with two blows, NEXT, TARGET: thri-kreen 18); check 1033. May affect: any hand-played fight where a blow kills with attacks left.
 - 2026-12-09 · combat (Combat Chat 137) · **Curse: a treasure-only COMBAT takes the fight's-end effects off the party again** (combat.gd after_fight_removals, called from main.gd's treasure-only path, main's file, one line): the original's EclCombat runs PostCombat for a COMBAT with no monsters, and its DetermineCombatResults strips each member's first record of every after_fight_removed id (Talonius' Curse eclvm.pas, postcbt.pas, read only). DOSBox: Dracandros (5.51 A882, then TREASURE and COMBAT A8D4): FAELAR's second Stinking Cloud clock gone in the original's save; check 1029. May affect: any Curse script with a fight then a treasure COMBAT. Pool unchanged (no ids).
-- 2026-12-08 · combat (Combat Chat 136) · **Curse: a thief's backstab ignores armour, also takes item type 97, is refused against a large figure (icon over 1), and strikes the rear AC +4** (combat.gd _can_backstab and the stab's AC; content/curse/game.json `backstab_curse`, main's file: one line; Talonius' Curse cbtacts.pas IsBackstab and its caller, read only; Pool v1.3 keeps the leather test and rear AC +2). DOSBox: the Wizard's Tower stair guard (5.51 A390), bu136a draw 126: DURGIN in plate backstabbed the dark elf lord; all 271 draws equal now (check 1027; the old code: 60 differences). May affect: any Curse fight with a thief in metal armour or against a large figure. Pool unchanged.
-- 2026-12-08 · combat (Combat Chat 136) · **Curse: a computer figure at its 20-pass end with no enemy in reach ends its turn without a guard** (combat.gd ai_act, the last pass): the 21st pass guards (initiative 0), then still seeks a blow; with nothing in reach it ends the round again, and FinishRound on initiative 0 only ends the turn, clearing the guard (Talonius' Curse combatai.pas AiMoveAttack, FinishRound; charhlp.pas Guard, EndActions; read only). DOSBox: the Wizard's Tower wyverns (5.51 4,10), wy135c's keys: the wyvern at 25,14 made no strike on DURGIN stepping to 26,13 (draw 213); all 669 draws equal now (check 1003). May affect: any Curse fight where a stuck computer figure guarded at its 20-pass end and an enemy later stepped beside it. Pool unchanged (its loop has no last pass in ours; Pool v1.3 reads the same: unseen).
-- 2026-12-08 · main (chat 231) · **Curse: PICTURE 120 and up is the full-screen BIGPIC** (curse_overland.gd is_big, game.json overland.big_from 120; ecl_vm.gd PICTURE clears the text; main.gd _big_pic, the mini-map off over it; DOSBox, check 993: TYRANTHRAXUS). **Curse: a PROGRAM 9 camp on ECL1 runs entries 1 and 2 again when it closes**, writing the square (0x49F0/1) between them (main.gd _on_camp_closed; GameLoop): the edge's or town's menu comes back. **Curse: F2 / F3 at the overland's menus** (QoL): the save keeps the memory the camp's pass started from (EclVM.moves, main.gd _pass_mem), the load runs the init. **Curse: the character window's 0xE4** reads record 0x192 bit 0 (ecl_vm.gd). **Curse rule protection_wheel**: 0x3C is the code wheel; ours asks nothing and draws its four dice (ecl_vm.gd, content/curse/ecl.json).
-- 2026-12-08 · main (chat 230) · **Curse: Enter on the walking screen takes the lit word** (main.gd, game.json menus.walk_enter_takes_lit; DOSBox twice, Pit level 2): AREA is lit after a load (Enter opens the area map, Enter again closes it); after a word's letter that word stays lit (S then Enter turns SEARCH off again). Pool unchanged (Enter does nothing). **May affect:** any Curse keys in ours that press Enter at the walking menu (a lab key list, a bot); no sealed check changed (Curse list 269/269).
-- 2026-12-08 · combat (Combat Chat 133) · **Both games: a troll downed by a Flame Tongue's blow stays down** (special_affects.gd blow_kind; combat.gd's two blow `_hurt` calls): the Flame Tongue's handler leaves the blow's element at fire (mask 9), which the troll's down handler reads, so no 3d6 return (Talonius' Pool v1.3 and Curse EffFlameTongue, EffTrollBurn, read only). DOSBox: the sewers' hungry trolls, seed 44445555 draw 3102 (DURGIN's blow), check 958.
-
 
 ## Findings for everyone
+
 
 - 2026-12-10 · combat (Combat Chat 142) · **A check that goes on past a fight whose last foe dies mid-round needs the lab key `playout` in its keys** (after `magicat=`): the original runs the rest of that round (the members' turns, each pick an initiative d100) and asks CONTINUE BATTLE; ours ends at once (QoL), so every die after shifts. A check that ends with the fight doesn't notice. Check 1171 (Dagger Falls' manor) is the first to carry it.
 
 
+
+
 ## For the Test List
+
 
 
 
