@@ -227,6 +227,7 @@ var list_lit := -1
 ## loop redraws the list only at Home / End and the other screens (explore.pas), so a move or a turn keeps it; any
 ## other key clears it (main.gd), and the next script starts from it.
 var after_lit := -1
+var arrival_list := false   # a NEW_ECL's init keeps the leaving script's list; its EXIT doesn't (main chat 238)
 
 ## Minutes the script moved the clock on (CLOCK); the game runs spell effects down by them.
 var minutes_passed := 0
@@ -306,6 +307,7 @@ func copy_from(src: EclVM) -> void:
 	sprite_hidden = src.sprite_hidden
 	list_lit = src.list_lit
 	after_lit = src.after_lit
+	arrival_list = src.arrival_list
 	_enc = src._enc.duplicate(true)
 	_enc_waited = src._enc_waited
 	print_chars = src.print_chars
@@ -1665,8 +1667,11 @@ func _exec(ins: Dictionary) -> void:
 				return
 			var shown := list_lit
 			_restore_pick()
-			if EclScript.rule("exit_keeps_list") and shown >= 0 and shown < party.size() and shown != selected:
+			if EclScript.rule("exit_keeps_list") and shown >= 0 and shown < party.size() and shown != selected \
+					and not (arrival_list and running_entry == 4):
 				after_lit = shown    # EXIT puts the walking member back without redrawing the list (main chat 222)
+			if running_entry == 4:
+				arrival_list = false    # the arrival's end draws the list again (main chat 238, NewEclDone)
 			state = State.DONE
 		"GOTO":
 			_jump(a[0])

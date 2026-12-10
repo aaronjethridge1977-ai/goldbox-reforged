@@ -42,6 +42,7 @@ var _vm_file := 0           # ECL file number of the loaded script
 var _vm_block := -1         # ECL block id of the loaded script
 var _pending_move := -1     # direction of a move waiting on an on-move menu
 var _by_new_ecl := false    # the area change under way comes from a script's NEW_ECL
+var _arrive_by_script := false   # ... kept for _init_and_arrive (main chat 238: the list during the init)
 var _event_image: Image     # picture shown in the view by an event (null = 3D view)
 var _message: Label
 var _dax_cache := {}
@@ -4665,6 +4666,7 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 	# 0x49FD/E, differential check 5) or a menu. A new game or a load goes through the main
 	# loop (0x403E) instead: the init, then the adventure menu.
 	var from_step := arrive and (_pending_move >= 0 or _by_new_ecl)
+	_arrive_by_script = _by_new_ecl
 	_by_new_ecl = false
 	if arrive:
 		# The leaving script may have moved the party (CALL 0xC01E steps through the edge).
@@ -4751,6 +4753,15 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 		_arrival_held = _view_img
 		_arrival_calls = _vm.redraw_calls
 	_vm.begin_arrival()
+	if _arrive_by_script and arrive and not loading and not _vm.on_overland and EclScript.rule("exit_keeps_list") \
+			and _vm.list_lit >= 0 and _vm.list_lit < _party.size():
+		# Main chat 238 (DOSBox, check 1172: Yulash's 11,0 north into the Pit, FAELAR lit by the sinkhole's damage):
+		# the new block's init types its pages under the list as the leaving script left it; the original draws the
+		# list again only when the arrival is done (Talonius' Curse eclvm.pas NewEclDone, read only: the kept member
+		# back, DisplayParty). Ours lit the walking member from the first page.
+		_vm.after_lit = _vm.list_lit
+		_vm.arrival_list = true
+	_arrive_by_script = false
 	_vm.start(4)
 	if from_wild and not _vm.on_overland and not _vm.text_changed:
 		# Chat 119 (DOSBox, check 127's start: Phlan's east edge on the wilderness map, NORTH or SOUTH into 3:14 at
