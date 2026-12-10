@@ -29,7 +29,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 1.82 | 9B35 | set | 53, 2 |  |
 | 2.1 | A3C9 | set | 4, 10 | YOU GET INTO A BRAWL. |
 | 2.2 | 9DBC | table |  |  |
-| 2.2 | 9F9A | set | 1, 1; 5, 12 | YOUR ENTRY IS GREETED BY HUNGRY SNARLS.  A FIRE KNIFE  / RELEASES THE PACK. |
+| 2.2 | 9F9A | set: C17 (leftover arena memory, known-differences: main 235's held 1077; Combat 142's lab chk_dg again: mog_strong, 22222222, the original 32 decoration d10s, ours 37), not sealed | 1, 1; 5, 12 | YOUR ENTRY IS GREETED BY HUNGRY SNARLS.  A FIRE KNIFE  / RELEASES THE PACK. |
 | 2.2 | A0CF | set | 1, 3; 2, 5 | A PARTY OF FIRE KNIVES SPOTS YOU. / THEY CHARGE. |
 | 2.2 | A10D | set | 1, 5; 3, 2 | ASSASSINS LEAP ON YOU. |
 | 2.2 | A16C | set | 1, 3; 5, 12 | YOU HEAR HOWLING FROM AHEAD. / THE FIRE KNIVES RELEASE THEIR DOGS. |
@@ -84,7 +84,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.37 | AD43 | table |  | , 32,33, [6E7A], 33]  FIGHTERS AND MAGES. |
 | 4.37 | ADA7 | table |  | , 32,34, [6E79], 34]  FIGHTERS AND CLERICS! |
 | 5.49 | 9C03 | table |  | , 49,50, [4A19], 50,51, [4A1A], 51] |
-| 5.50 | 9B83 | set | 57, 15 |  |
+| 5.50 | 9B83 | set: **check 1154** (Combat 142) | 57, 15 | THE SALAMANDERS COME UP TO INVESTIGATE (7,2 facing N, a step forward: the before-move entry) |
 | 5.50 | A07B | set: **check 1144** (Combat 141) | 49, 3; 50, 1; 51, 1 |  |
 | 5.50 | A08F | set: **check 1143** (Combat 141) | 49, 3; 50, 1; 51, 1; 49, 4; 50, 1 |  |
 | 5.50 | A0A9 | set: **check 1145** (Combat 141) | 49, 4; 50, 1; 49, 2; 57, 4 |  |
@@ -96,7 +96,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 5.50 | ABAB | choice | 50, 12 | LEST WE BE FORCED TO RAISE OUR HANDS AGAINST YOU.' DO  / YOU RETREAT? |
 | 5.50 | ACCC | set: **check 1148** (Combat 141) | 60, 1 | 'FOOLISSSHNESSS WASSS ALWAYSSS IN A MORTAL'SSS  / HEART. PERHAPSSS YOU WILL RECONSSSIDER LATER.' |
 | 5.50 | ADBC | set: **check 1147** (Combat 141) | 52, 4; 49, 2 | THIS WAY IS GUARDED BY EFREETI AND DARK ELVES. |
-| 5.51 | 9DFC | set | 53, 14 | 'YOU ARE RIGHT DRACANDROS. THEY CONDEMN THEMSELVES.' |
+| 5.51 | 9DFC | set: no check (ATTACK DRAGONS or FLEE at Dracandros' roof menu, 9D52: fourteen black dragons, a loss for mog_strong, so no end save to compare; 9DFD loads them again while [6DC7] > 128) | 53, 14 | 'YOU ARE RIGHT DRACANDROS. THEY CONDEMN THEMSELVES.' |
 | 5.51 | A390 | set: **check 1027** (Combat 136) | 48, 1 | GUARDING THE STAIRS IS A BURLY DARK  / ELF IN PLATE AND SHIELD. HE RAISES HIS SHIELD AT YOUR  / APPROACH, REVEALING A SYMBOL OF PAIN. AS EVERYONE WRIT |
 | 5.51 | A882 | set: **check 1029** (Combat 137) | 58, 1; 52, 6; 49, 4 | DRACANDROS IS DRAGGING A HEAVY BAG ACROSS  / THE COURTYARD. DROPPING THE BAG, HE SAYS, 'YOU HAVE DOGGED MY  / STEPS FOR TOO LONG. NOW YOU SHALL BE DES |
 | 5.51 | B189 | set: **check 1003** (Combat 136) | 54, 6 | YOU ARE ASSAULTED BY A REPTILIAN STENCH. YOU SEE  / MASSIVE CHAINS ATTACHED TO THE WALLS WITH HUGE, BUT  / EMPTY COLLARS. ACROSS THE ROOM YOU HEAR A D |
