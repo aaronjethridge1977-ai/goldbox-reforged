@@ -1316,6 +1316,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 151 (2026-12-10): USE in the lab (wands, necklaces); the castle guards (id 33) won
+
+- Lab `~/gbr/player_lab/p151/` (copied from p150, paths changed). The Lead's 12:36 answer: wands with real turns.
+- **Who can ready a wand (*seen*, ECL3 82, VIEW ITEMS READY):** the ranger KELVAN and the thief DURGIN can, **once their
+  readied MIRROR is unreadied** (the mirror holds the free hand, Player 150); TOMAS (shield and flail) can't. So Player
+  142's "fighters can't ready a wand" was probably the mirror too (GARRET's was readied); not re-tested.
+- **USE in combat (*seen*):** the menu `MOVE VIEW AIM USE CAST QUICK DONE`; U opens the actor's items (READY USE DROP
+  HALVE JOIN EXIT, light on the first row); the light on a readied wand and U gives row 23 `ITEM:WAND` and the spells'
+  AIM row (NEXT PREV MANUAL TARGET CENTER EXIT). **The clerics' readied Necklaces are spell 64** (record bytes: 7
+  charges, spell 0x40): an item Fireball of 3, 5 or 7 d6 (*code*, the Silver Blades reconstruction's SpellFireball);
+  wands: Fireballs 47, Lightning 51, Paralyzation 61, Ice Storm 87, the byte before it the charges.
+- New `use.py NAME` (USE the first readied item holding NAME); **ctl.py: a plan entry `USE ITEM:SPELL`** (e.g.
+  `KELVAN=USE WAND:FIREBALL/...`) uses it and aims as SPELL (the area rules: no member inside, centred for the most
+  planned foes); an area use with no clear centre (2+ foes, no member within d2 13) melees that turn and keeps the
+  charge; a member with no CAST (hit before acting) moves its next USE entry up; a spent or missing item drops its
+  uses. `hold.sh` aims at `ITEM:` too. `cgfight.sh` appends `PLANX` (env); `planx_w.txt` the wand plan; `here.sh` uses
+  `plancg.py` + `planx_w.txt` for any BC band (the wanderers after id 47).
+- **Id 33 won** (try 10 overall; the wand plan's third: 1 the lab test, 6 dead foes; 2 lost with 4 foes left; **3 won,
+  nobody dead**, TOMAS unconscious): Haste, Bless, Prayer in camp; NESSA's Fireballs and Ice Storms; KELVAN's Wand of
+  Fireballs; DURGIN's Wand of Ice Storm; ALWYN and TOMAS two Hold Persons each, then their Necklaces; GARRET, VALA melee.
+  Saves `p2start/p151a_wands` (H at (14,6) with the wands readied), `p151b_33won`.
+
 ## Player 150 (2026-12-10): the Eastern Crevasses (ECL3 82) read and walked; the castle guards' set fight 5 of 5 lost
 
 - Lab `~/gbr/player_lab/p150/` (copied from p149, paths changed). The Lead's (a): town -> the archway (3,0) -> the Well
