@@ -4137,9 +4137,21 @@ func _open_ahead() -> int:
 	# while the wilderness view is up) it is 2, without looking at a map.
 	if _vm.read_var(0x49E6) == 0:
 		return 2
+	# Main chat 238 (DOSBox, check 1153: ECL2.3 0xA2F1 turns the party south (C04D 2), CALL 0x2E10, then SPRITE_START 1,
+	# 2, 1: the original draws the Fire Knife small down the southern corridor; ours measured from the square the party
+	# had walked in facing (west, a wall) and drew the picture). The original's script cells are the party's place
+	# (Talonius' Curse eclmenu.pas: a write sets partyPos at once; eclvm.pas EclSetupMonster measures MaxMonsterDist
+	# from partyPos; read only), so the distance is measured from them.
 	var map: GeoMap = _maps[_map_index].map
-	var field := Battlefield.build(map, _pos.x, _pos.y)
-	return Placement.encounter_distance(field, _pos.x, _pos.y, int(_facing), 2)
+	var x := _vm.read_byte(EclVM.PARTY_X)
+	var y := _vm.read_byte(EclVM.PARTY_Y)
+	var f := _vm.read_byte(EclVM.PARTY_DIR) & 3
+	if x >= GeoMap.SIZE or y >= GeoMap.SIZE:
+		x = _pos.x
+		y = _pos.y
+		f = int(_facing)
+	var field := Battlefield.build(map, x, y)
+	return Placement.encounter_distance(field, x, y, f, 2)
 
 
 ## Game time passes outside camp and combat: the clock moves and everyone's spell effects

@@ -291,6 +291,7 @@ func copy_from(src: EclVM) -> void:
 	menu_question = src.menu_question
 	_menu_kind = src._menu_kind
 	_press_queue = src._press_queue.duplicate(true)
+	_print_rest = src._print_rest.duplicate(true)
 	_blank_name = src._blank_name
 	picture_up = src.picture_up
 	gfx_shown = src.gfx_shown
@@ -625,6 +626,21 @@ func choose(index: int) -> State:
 			_show_page(page)
 			menu = [page[1]]
 			return state
+		if not _print_rest.is_empty():
+			# A PRINT's page (_print_page): the box cleared, the rest of the text from its top row, the script on.
+			text = _print_rest[0]
+			_seams = _print_rest[1]
+			_seams_text = text
+			_print_rest = []
+			print_chars = typed_chars(text)
+			text_changed = true
+			_menu_kind = ""
+			menu = []
+			state = State.RUNNING
+			_print_page("")      # a string longer than two boxes pages again
+			if state == State.MENU:
+				return state
+			return run()
 		damage_page = false
 		if killed_page:
 			killed_page = false
@@ -1281,6 +1297,63 @@ func _show_page(page: Array) -> void:
 		for i in party.size():
 			(party[i] as PartyMember).hp = page[2][i][0]
 			(party[i] as PartyMember).status = page[2][i][1]
+
+
+## Main chat 238 (DOSBox, check 1150: ECL2.3's ceiling climb, AECB-AF7E, five PRINTs over seven rows): a PRINT whose
+## string wraps past the box's sixth row with text still to come stops there: the printer shows PRESS ANY KEY TO
+## CONTINUE (light magenta, row 24), takes a key, clears the box and goes on with the rest from its top row (both games:
+## Talonius' Curse and Pool v1.3 textrend.pas DisplayMessageWindow, read only). Ours kept the whole text and showed its
+## last six rows, so the original's page key went to the script's next menu. A string that starts with the cursor
+## already past the box (the rows before it filled it) prints over the box from its top without a page: not paged here.
+## The rest waiting for the page's key (its text and seams).
+var _print_rest: Array = []
+
+
+## The rows of a text as the printer lays them out, its leading line breaks and trailing blanks cut (as main draws it).
+func _print_rows(s: String, seams: PackedInt32Array) -> PackedStringArray:
+	var rows := PrintWrap.lines(s, 38, seams)
+	while not rows.is_empty() and rows[rows.size() - 1].strip_edges() == "":
+		rows.remove_at(rows.size() - 1)
+	return rows
+
+
+## Rows put back into one text with a seam at each row's start, so the printer lays them out as they were: a row short
+## of 38 columns ends with a line break, a full one has already moved the cursor on.
+func _rows_text(rows: PackedStringArray) -> Array:
+	var s := ""
+	var seams := PackedInt32Array()
+	for i in rows.size():
+		if i > 0:
+			if rows[i - 1].length() < 38:
+				s += "\n"
+			seams.append(s.length())
+		s += rows[i]
+	return [s, seams]
+
+
+## After a PRINT (before: the text it was added to; "" for PRINT_CLEAR): pages the box if this string ran past it.
+func _print_page(before: String) -> void:
+	if text.begins_with("\n") or text.begins_with(" \n"):
+		return
+	var rows := _print_rows(text, seams_of(text))
+	if rows.size() <= 6:
+		return
+	if before != "":
+		var old := _print_rows(before, _seams.slice(0, _seams.size() - 1) if _seams.size() > 0 else PackedInt32Array())
+		var old_full := PrintWrap.lines(before, 38, _seams.slice(0, _seams.size() - 1) if _seams.size() > 0 else PackedInt32Array())
+		if old.size() > 6:
+			return
+		if old_full.size() > 6 or (old_full.size() == 6 and old_full[5].length() >= 38):
+			return      # the cursor was already past the box: the original prints over it from the top, no page
+	var page := _rows_text(rows.slice(0, 6))
+	var rest := _rows_text(rows.slice(6))
+	_print_rest = rest
+	text = page[0]
+	_seams = page[1]
+	_seams_text = text
+	_show_page([text, PRESS_ANY_KEY, _party_snap(), -1, 0] + _page_lit())
+	_pause_for_menu({}, [PRESS_ANY_KEY])
+	_menu_kind = "press"
 
 
 ## Damage from a script (traps, green slime, falling...), as the original applies it:
@@ -1952,12 +2025,14 @@ func _exec(ins: Dictionary) -> void:
 				if _seams_text != text:
 					_seams = PackedInt32Array()
 				_seams.append(text.length())
+			var before := text
 			text += _print_string(a[0])
 			_seams_text = text
 			print_chars += typed_chars(_print_string(a[0]))
 			typewriter = false
 			text_changed = true
 			_note_shown()
+			_print_page(before)
 		"PRINT_CLEAR":
 			if print_chars > 0 and running_entry != 2 and text.strip_edges() != "":
 				# The text printed since the script last stopped hasn't been seen: the original types it at game
@@ -1979,6 +2054,7 @@ func _exec(ins: Dictionary) -> void:
 			typewriter = false
 			text_changed = true
 			_note_shown()
+			_print_page("")
 		"PRINT_RETURN":
 			if _runes_to_box and runes_shown:
 				rune_lines.append("")
