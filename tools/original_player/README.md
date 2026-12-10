@@ -1316,6 +1316,42 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 150 (2026-12-10): the Eastern Crevasses (ECL3 82) read and walked; the castle guards' set fight 5 of 5 lost
+
+- Lab `~/gbr/player_lab/p150/` (copied from p149, paths changed). The Lead's (a): town -> the archway (3,0) -> the Well
+  (`GEO=GEO1 BLK=33 tgo.sh 7 14`, the portal, Y) -> ECL3 80 (3,4) -> S, E into the village (0,8): **"DO WISH TO GO THROUGH
+  THE VILLAGE?" YES goes straight to ECL 82** (*code* ECL3 81 0x9A44: NO goes back west) -> (1,11) facing E, P0.
+- **ECL3 82, the Eastern Crevasses** (*code*, lab `ecl3_82.txt`; GEO3 82 one 16x16 block; the on-step table 0x84F3 by
+  cell id, 0-based, id 0 = the wanderer roll): **a press into a type-5 wall warps** (index id-1; P=[4C6B]: P0 tables
+  0x9C4F/0x9C7A, P1 0x9CA5/0x9CD0, new P >= 128 rubble; X 0x9BF7, Y 0x9C23; *seen* (5,9) E -> (1,7)); (1,11) W (type 10)
+  back to 81; **(15,11), (15,12) E (type 9) the castle gates: DO YOU ENTER? -> NEW_ECL 96.** Set events: **19** (1,7) P0
+  a cloud giant, 9 frost giants + 5 mastodons; **33** (5,12) P0 the castle guards (COMBAT WAIT FLEE ADVANCE; FLEE puts the
+  party back at (14,6) and the next visit fights: "YOU HAVE DONE A FOOLISH THING"): 5 BC lords, 4 legionaires, 5 dread
+  guards, 3 legion wizards; **35** (1,14) P0 hydras with cloud giants and white dragons (ATTACK/FLEE); **47** (9,0) P1 three
+  red dragons, then **[4CBB]=255: every wanderer is the castle guards** until the spirit; **4** (1,1) P1 cloud giants and
+  white dragons, then three huge white dragons; **41** (10,15) P0 three red dragons; **52** (3,4), (15,14) Oswulf holding
+  them off: cloud giants and white dragons, then the BC (5+4+3+3); **49** (15,13) Oswulf's spirit (the staff, [4C86]=1:
+  set): his weapons and 50,000 XP. **8** (12,3) P0 the teleporter's 3 remorhaz (ATTACK/LEAVE) -> the Well (opens the
+  Well's (14,7) portal back, [4C62]=8). Wanderers 10-20% a step on id-0 cells, 20 quiet steps after a fight; 10% of them
+  the castle guards. Rest is interrupted often (2 of 3 here).
+- New `cplan82.py` (the warps) and **`dplan82.py X Y F P TX TY [TP]`** (fewest set fights, then fewest id-0 steps;
+  `done82.txt` lists won fights; `TRUNC=1 ABS=1` stops one press before a set fight): **from (1,11), 19, 33, 35, 47, 4,
+  41 and 52 are all unavoidable; ~240 id-0 steps.** `cgo82.sh`, `cwalk82.sh`, `drive82.sh` (cgo/cwalk/drive for 82: exit 7
+  a wanderer (an ATTACK page or a fight on screen), 8 one press before a set fight); `vrest.sh` (vclose, rr, save);
+  `prep.sh` (vfight's set-up alone); `plancg.py` and `cgfight.sh` (the castle guards). The rest scripts now see "ATTACK!",
+  "MOVE VIEW" and "BATTLE BEGINS" as an interrupted rest; `here.sh` takes `plank.py B` when the foes are the BC.
+- **Won:** two white dragons (wanderer); **id 19 on try 1, nobody dead** (TOMAS unconscious); wanderers: remorhaz,
+  castle guards once (TOMAS unconscious), more; lost (reloaded): the castle guards twice as wanderers.
+- **Id 33, the castle guards' set fight: 5 of 5 lost** (vfight with `plank.py B` x3; `plancg.py` Fireballs first; holds
+  first): the foes act first and close at once on the open ground east of the corridor mouth; BC lords and legionaires
+  take a member from 45 to 0 in a round, the wizards' Ice Storm, Lightning Bolt and Hold Monsters finish it. **Asked the
+  Lead (board).** Save **`p150h_82_at33`** (slot H: (14,6) facing E, P0, rested, all spells; E warps into 33).
+- **Readying, *seen* (town, TOMAS):** a readied MIRROR holds the shield hand: the shield won't ready while it is, nor the
+  mirror while the shield is, **with no message** (polled every 30 ms for 4 s). P149's GARRET and KELVAN had mirrors
+  readied. TOMAS now wears his shield (AC 0 -> -5).
+- Saves `p2start/p150a_town_shield`, `p150b_80_tele`, `p150c_82_entry`, `p150d_w1`(f), `p150e_82_at19`(r),
+  `p150f_19`(f, r), the walk's `p150g_N*`, **`p150h_82_at33`**.
+
 ## Player 149 (2026-12-10): the Frost Giant Village: (9,15) won; the residence; the king's two fights
 
 - Lab `~/gbr/player_lab/p149/` (copied from p148, paths changed). **Long jobs run detached** (`setsid nohup ... &`,
