@@ -158,6 +158,11 @@ static func press_text() -> String:
 ## - spell_searches_party: SPELL looks through every member's record bytes 0x1F..0x83 (slots 1-101) for the id, after
 ##   any op; nobody: slot 255 and the last member's index (EclSpell; check 892). Pool's (chat 62): only the first
 ##   member's, and after an ON_GOTO / ON_GOSUB slot 1 of member 0 without a look.
+## - window_spell_slots: a script's write to the character window's 0x20..0x70 sets memorized slot offset - 0x1F of
+##   the current member (SpecialWriteZ1; check 1182: the Shrine's altar door spends the slot after the FIND TRAPS
+##   SPELL found). Pool's (chat 62): record byte offset - 8.
+## - load_char_lights_on_dismiss: LOAD_CHAR's high bit lights the member in the list only when it dismisses one
+##   (EclLoadCharacter; check 1182). Pool's (chat 114) lights the member every time.
 ## - picture_off_clears_redraw: PICTURE 255 after a picture or figure clears their redraw flags (it redraws the view
 ##   itself), so a refresh CALL after it leaves a DAMAGE-blanked place line blank (EclPicture; check 895); a COMBAT is no
 ##   picture there (check 741). Pool not seen: off.

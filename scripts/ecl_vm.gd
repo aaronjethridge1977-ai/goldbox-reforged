@@ -1012,6 +1012,17 @@ func _char_set(off: int, v: int, whole := false) -> bool:
 		else:
 			m.money[i] = (m.money[i] & 0xFF) | (v << 8)
 		return true
+	if off >= 0x20 and off <= 0x70 and EclScript.rule("window_spell_slots"):
+		# Curse (main chat 240, check 1182, DOSBox: the Shrine's altar door, 4.33 A75C: SPELL finds TOMAS's FIND TRAPS
+		# in slot n, the script writes 0 at [6B20 + n] and his next HOLD PERSON is gone; Talonius' Curse SpecialWriteZ1,
+		# read only): the window's 0x20..0x70 is memorized slot offset - 0x1F (the game record's 84 slots), and the
+		# cell keeps the value too. Ours took Pool's layout (record byte offset - 8): nobody's spell went.
+		var g := RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
+		var pf := RecordMap.packed_field()
+		if not pf.is_empty() and off - 0x1F < int(pf[1]) and int(pf[0]) + off - 0x1F < g.size():
+			g[int(pf[0]) + off - 0x1F] = v & 0xFF
+			m.memorized_from_game(g)
+		return false
 	if off >= 0x20 and off <= 0x70:
 		# Chat 62, GAME.OVR 0x7F6C: the record's bytes 0x18..0x68 as they lie (offset - 8: the memorized
 		# spells, the spell book...), and the cell as well (0x8199 stores it first); a read is the plain
@@ -1105,9 +1116,11 @@ func _load_char(v: int) -> void:
 	if _blank_name >= 0 and _blank_name < party.size():
 		(party[_blank_name] as PartyMember).name = ""
 	_blank_name = -1
+	var dismissed := false
 	if v & 0x80 and _dismiss and selected_member() != null:
 		party.remove_at(selected)
 		party_changed = true
+		dismissed = true
 	_dismiss = false
 	var i := v & 0x7F
 	var k := i - party.size()
@@ -1127,7 +1140,10 @@ func _load_char(v: int) -> void:
 		# (0x100) gives 0 once (Talonius' Curse EclLoadCharacter, SpecialReadZ1, read only): ECL2 block 2's
 		# guildmaster fight walks LOAD_CHAR up the figures until it reads 0.
 		_char_not_found = true
-	if v & 0x80:
+	if v & 0x80 and (dismissed or not EclScript.rule("load_char_lights_on_dismiss")):
+		# Curse (rule load_char_lights_on_dismiss; main chat 240, check 1182, DOSBox: the Shrine's altar door, 4.33 A786
+		# LOAD_CHAR [6E7A] + 128 after TOMAS DETECTS A TRAP: GARRET stays lit; Talonius' Curse EclLoadCharacter, read
+		# only): the high bit redraws the list only when it dismisses the member. Pool's (chat 114) lights the member.
 		list_lit = selected
 
 
