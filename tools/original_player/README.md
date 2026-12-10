@@ -1316,6 +1316,31 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 148 (2026-12-09/10): back to the crevasses and the Frost Giant Village's door; the village's script
+
+- Lab `~/gbr/player_lab/p148/` (copied from p147, paths changed). The Lead's (a). **Town -> ECL3 80 (1,11)** in five
+  legs, no wanderer: `tod3.sh`; `BLK=65 tgo.sh 3 9`, `mv.py E` (level 3, 5,6); `BLK=65 tgo.sh 13 9`, `mv.py W` (66
+  level 2, 0,7); `BLK=66 tgo.sh 15 0`, `mv.py N` (level 1, 15,8); `BLK=66 tgo.sh 2 15`, `mv.py S`.
+- **The village door from (1,11) is 395 keys by `cplan.py`** (through four warps; the door is reached on P0Q0: **any
+  type-10 wall pressed facing E runs NEW_ECL 81**, *code* ECL3 80 0x84A0: `[C04D]`=1 there, W gives 66 or 32 by Q).
+- **The memorize queue isn't in a save** (*seen*: refill, save, a reload and a rest learnt nothing): new `rr.sh` refills
+  and rests in one sitting, reloading H and refilling again on each interrupted rest (6 tries; rests broke ~2 times
+  in 3). New `drive.sh X Y TAG ROUNDS`: `cwalk.sh` until ARRIVED; a closed wanderer -> save, `rr.sh`, save; a death ->
+  reload H (the last save) and walk on. **12 rounds, 00:11:** 11 wanderers, 3 deaths reloaded (white dragons with
+  frost giants: TOMAS; 6 BC lords and 2 wizards: a wipe; 3 BC wizards and 2 cloud giants: a wipe, won the other
+  time), the rest won (griffons and worgs, frost giants, mastodons).
+- **ECL3 81, the village (*code*, GEO3 81 one 16x16 block, `LOAD_AREA_MAP 81`; events by cell id, the on-step table at
+  0x8392 indexed by the id, 0-based):** arrival (0,8) facing E = id 1: **ten frost giant guards** (ATTACK or TALK, both
+  fight; free passage once [4CB7]=1); ids 2-3 (2,8),(3,8) boulders; id 4 (4,8) **ten more guards from the side doors**;
+  ice-blocked doors E (ids 3,4,6,7, BASH until it gives, boulders meanwhile); **id 34 (12,11),(14,11),(12,14),(14,14)
+  a residence with women and children: TALK, ACCEPT = 30,000 XP each and a walk to (2,15) facing W**; **id 39 (1,15)
+  the king: TALK, AGREE TO HELP** (ATTACK or REFUSE: 20 frost giants) -> two fights (10 monster-13 "fire giant dogs"
+  with 3 guards; then 3 + 5 BC lords? + 5 wizards: records 96, 97), his treasure (483 gems, 75 jewellery, items),
+  60,000 XP each, free passage. Optional: dragons (ids 26-27), worgs (28), the dragons' treasure (29), remorhaz (36),
+  mastodons (38). `cplan81.py` (cplan.py on GEO3 81, no warps). Lab `ecl3_81.txt`.
+- Saves `p2start/p148a_80_entry` ((1,11)), the walk's `p148d_N(x|r)`, **`p148e_80_villagedoor`** (slot H: (3,5) facing E,
+  rested, all spells).
+
 ## Player 147 (2026-12-09): fight 21 won with nobody dead
 
 - Lab `~/gbr/player_lab/p147/` (copied from p146, paths changed). **The closer's INTERROGATE answer:** `wmwin.sh` and
