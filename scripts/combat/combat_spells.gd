@@ -1681,6 +1681,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				var t: PartyMember = c.combatants[j].who
 				var hit := dmg
 				var sv := save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m)
+				# Curse's 113 (the efreeti) runs in condition 6 on the whole damage, before the save halves it
+				# (Talonius' Curse fxengine.pas InflictNonWeaponDamage, effhndlr.pas EffFireDamageReduction, read only;
+				# Combat Chat 141, 5.51's efreet patrol: FAELAR's 11d6 = 34, saved: 34 - 11 = 23, half 11; ours took 17).
+				if t.has_affect(SpecialAffects.CURSE_FIRE_REDUCE) and (kind_of(id) & SpecialAffects.FIRE) != 0:
+					hit = SpecialAffects.curse_fire_reduce(hit, dice)
 				if sv:
 					hit /= 2
 				_damage(i, id, j, hit, lvl, sv)

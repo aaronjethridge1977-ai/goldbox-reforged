@@ -165,6 +165,8 @@ const CURSE_HUG := OWN + 96          # (cbtacts.pas AttackHug) a first-kind hit 
 const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
 const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
 										# where the spell allows a save, else half
+const CURSE_FIRE_REDUCE := OWN + 113    # (EffFireDamageReduction, condition 6: before the save's halving) fire: one
+										# less a die, raised to the dice count when below it (combat_spells.gd Fireball)
 const CURSE_ABSORB_ELECTRIC := OWN + 84  # (EffAbsorbElectricity, condition 6) electricity: no damage, +8 HP (a d8
 										# drawn and dropped)
 const CURSE_IMMUNE_MAGIC := OWN + 129   # (EffImmuneMagic, conditions 6 and 9, last in both) a spell's damage (every
@@ -700,6 +702,17 @@ static func element_damage(target: PartyMember, element: int, dmg: int) -> int:
 		dmg /= 2
 	if (element & FIRE) and target.has_affect(0x5D):
 		dmg /= 2
+	return dmg
+
+
+## Curse's 113 (the efreeti; held as OWN + 113): each die takes one off the damage, a byte, and a damage below the
+## dice count is raised to it (Talonius' Curse effhndlr.pas EffFireDamageReduction, read only; Pool's 0x71 below leaves
+## a damage already under the count alone).
+static func curse_fire_reduce(dmg: int, dice: int) -> int:
+	for k in dice:
+		dmg = (dmg - 1) & 0xFF
+		if dmg < dice:
+			dmg = dice
 	return dmg
 
 
