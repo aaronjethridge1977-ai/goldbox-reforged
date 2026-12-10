@@ -1348,6 +1348,18 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 - **After the king (ECL3 81 0x99E4): "THE GUARDS ASK YOU WHICH DIRECTION": DUNGEON (west: NEW_ECL 80, the crevasses,
   (3,5) facing W) or CASTLE (east: NEW_ECL 82).** My Enter loop took DUNGEON: the party is at the crevasses' village door,
   the teleporter (3,4) beside it. Save `p149f_81_kingwon` (ECL3 80 (3,5)).
+- **Town by the teleporter** ((3,4) N, YES; the Well's `GEO=GEO1 BLK=33 tgo.sh 1 1`, YES): **the temple's HEAL on KELVAN
+  lifted the feeblemind** (temple (10,9): pick KELVAN, HEAL, the light on HEAL (sel.py doesn't see the light on that
+  short row: it sits on HEAL after one Down and one Up), H; no message: INT 13, WIS 14, HP 68 -> 92). **Trained:**
+  GARRET 14, VALA 15, ALWYN 14, NESSA 14, KELVAN 13, DURGIN 13 (thief), TOMAS 15 (after the wake: unconscious members
+  aren't offered). **Readying:** a weapon must be unreadied before another is readied (GARRET's Long Sword +4); GARRET's
+  and KELVAN's shields would not ready (not found why); sold the Long Sword +3, the Shields +3 and +4, Plate +4, Leather
+  +5. **The sale money stays in the shop's pool (6,529 platinum); the loaded party took 539 and the rest was lost on
+  leaving with NO** (`takepp.py` works there with `MENU="BUY VIEW"`). The Vault: DEPOSIT, POOL: it holds 125,091
+  platinum, 2,286 gems, 228 jewellery, 2,011 gold; the party carries 1,000 platinum. `wake.sh`: full HP and lists.
+- Saves `p2start/p149a`-`p149k`; **`p149k_town_ready`** (slot H: town (7,6), rested, all spells, trained).
+  **Way on: the Lead's call (board, Requests):** stretch 10 is through the village (free passage; the guards' CASTLE
+  answer goes east, NEW_ECL 82).
 
 ## Player 148 (2026-12-09/10): back to the crevasses; the Frost Giant Village: five guard fights won
 
