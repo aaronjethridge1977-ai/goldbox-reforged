@@ -1660,14 +1660,16 @@ static func drain_notes(drained: Dictionary, result: int) -> Array:
 ## What follows THE PARTY WINS / HAS FALLEN / HAS FLED (after any drain notes): an event fight won or lost goes
 ## straight on (the results, or main's THE END!); the rest wait for Esc or Enter.
 func _after_result() -> void:
-	if _event_fight and _result in [1, 2]:
+	if _event_fight and _result in [1, 2, 3]:
 		# Straight on to the results (the original's "Continue Battle?" is skipped). Paced,
 		# as the original: no line on row 24, the results ~0.1 s after the last line or the
 		# NO (Combat Chat 12, main's cold-open capture). A fight lost the same way: the last line, then main's THE END!
 		# (main chat 132, DOSBox at check 84's goblins with every member at 1 HP: no key, nothing on row 24; ours showed
-		# THE PARTY HAS FALLEN. and waited for a key).
+		# THE PARTY HAS FALLEN. and waited for a key). A fight the party fled too (Combat Chat 144, DOSBox, Mogion's
+		# altar with the members walking off the field: fl144b keys #547 BANDAGE -> #548 Enter at the results' PRESS
+		# <ENTER>, fl1445 #503 -> #504, fl1447 #518 -> #519; ours held THE PARTY HAS FLED. for a key).
 		await SafeWait.secs(self, 0.1 if paced() else 1.0)
-		if visible and _event_fight and _result in [1, 2]:
+		if visible and _event_fight and _result in [1, 2, 3]:
 			_leave()
 
 

@@ -70,6 +70,7 @@
 	"quick_bandage": true,
 	"share_spare_one": true,
 	"mirror_stands_up": true,
+	"fled_removes_fallen": true,
 	"cloud_clock_effect": 40,
 	"fire_shield_id": 85,
 	"cone_spells": {"_about": "Curse's cone spells: [rays, reach] (Combat Chat 93; Talonius' Curse magic.pas CollectConeTargets callers, read only; combat_spells.gd cone_targets). 84 Fear; 92 Cone of Cold, its reach -1: (level + 1) / 2, at least 1 (Combat Chat 94).", "84": [3, 6], "92": [2, -1]},

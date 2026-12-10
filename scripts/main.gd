@@ -4470,6 +4470,22 @@ func _on_event_fight_finished(result: int) -> void:
 		_fight_treasure = []
 		_fight_made = []
 		_fled = true
+		if bool(GameData.game().get("fled_removes_fallen", false)):
+			# Curse (Combat Chat 144, game.json fled_removes_fallen; Talonius' Curse postcbt.pas DetermineCombatResults, read
+			# only): a party that fled keeps the members who ran and removes the rest, the fallen on the field and those
+			# down before the fight. DOSBox fl144b (Mogion's altar, the members walking off the field): ALWYN, NESSA,
+			# ALIAS and DRAGONBAIT left down; the fight again after THE MONSTERS CATCH YOU had TOMAS, GARRET, DURGIN and
+			# FAELAR only (the Player's log line 1535, and 16 who-acts-next d100s at draws 7869-7884, not 20).
+			var ran := {}
+			for c in _combat._combatants:
+				if c.team == 0 and c.get("fled", false):
+					ran[c.who] = true
+			for m in _party.duplicate():
+				if not ran.has(m):
+					_party.erase(m)
+					_vm.party_changed = true
+			_vm.selected = clampi(_vm.selected, 0, maxi(_party.size() - 1, 0))
+			_vm.list_lit = _vm.selected
 		_after_fight([], "THE PARTY HAS FLED.")
 		return
 	# GAME.OVR 0x5A47: with ECL 0x6DE6 = 1 (only New Phlan's tavern brawl, 3:0 0xA76D) every player
