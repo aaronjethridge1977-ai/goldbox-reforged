@@ -1495,10 +1495,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		# A key on the walking menu: the member selected now is the player's own (GAME.OVR 0x40E3 keeps it
 		# in 0x4436; a script's LOAD_CHAR is undone from it at EXIT or PROGRAM: ecl_vm.gd, Combat Chat 18).
 		_vm.walk_selected = _vm.selected
-		if not (key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD] or event.is_action("ui_up") \
-				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")):
+		if not (key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD, KEY_A, KEY_S] \
+				or event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") \
+				or event.is_action("ui_right")):
 			# Main chat 222 (Talonius' Curse explore.pas, read only): the walking loop redraws the party list for Home /
-			# End, the other screens and the first-member keys, not for a move or a turn (rule exit_keeps_list).
+			# End, the other screens and the first-member keys, not for a move or a turn (rule exit_keeps_list). Main
+			# chat 238: nor for AREA or SEARCH (MapMainMenu; DOSBox, check 1165: FAELAR, lit by the sinkhole's damage,
+			# stays lit through AREA twice; ours lit DURGIN).
 			_vm.after_lit = -1
 		var walk_words := _walk_words()
 		if key in [KEY_COMMA, KEY_PERIOD] and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
@@ -1633,6 +1636,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_note_24_wait("NOT HERE")
 			else:
 				_area_view = not _area_view
+				if not _area_view:
+					# Main chat 238 (DOSBox twice, check 1165: Yulash's 11,0, YOU SEE BEFORE THE PIT with its picture,
+					# then Enter, AREA, AREA): closing the map draws the 3D view from the map, the script's picture
+					# gone and its text kept, as a turn does (P125). Ours brought the picture back.
+					_event_image = null
 		elif key == KEY_E:
 			_message.text = ""    # as VIEW's (chat 116)
 			_make_camp()

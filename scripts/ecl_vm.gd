@@ -1797,6 +1797,9 @@ func _exec(ins: Dictionary) -> void:
 				selected = clampi(selected - 1, 0, maxi(party.size() - 1, 0))
 				selected_creature = -1
 				walk_selected = selected
+				# ... and the party list is drawn again with that member lit (EclDump's DisplayParty; main chat 238,
+				# DOSBox check 1167: Alias leaves, the honeysuckle text shows FAELAR lit; ours kept DURGIN).
+				list_lit = selected
 				party_changed = true
 		"CALL":
 			match EclScript.call_key(int(a[0].value)):
