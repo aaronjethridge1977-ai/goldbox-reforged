@@ -172,6 +172,38 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 238: checks 1150-1153, 1155-1170 (Curse: the sewers ECL2.3's last gaps; Yulash ECL3.16, the Pit ECL3.17 and 3.18, the war-blasted Phlan ECL3.21); 20 MATCH (sealed after the push); two fixes: a PRINT that overflows the text box pages (PRESS ANY KEY TO CONTINUE), and a script's approach distance is measured from its own position cells
+
+Lab `data/c238/`. Main 231's `mog_strong` (QUICK, HP 250) where a fight comes; each probed in DOSBox first; dice
+11111111 unless said. 1154 is Combat's.
+- **1150 the ceiling climb** (event 18, ECL2.3 AD94, [4A27] 1) with NESSA unconscious (status 4 and `enabled` 0: the
+  original's WHO list reads `enabled`): THAT ONE IS TOO UNHEALTHY, ALWYN falls, TRY AGAIN? YES (the WHO list starts on
+  the last pick: End S), DURGIN retrieves the cloth. **Differed (text/input; Curse main path, the sewers; Pool too):** the
+  dress text runs past the box's sixth row; the original pages it (PRESS ANY KEY TO CONTINUE, clears the box, goes on),
+  ours wrote on and the page key went to the next menu. Talonius' textrend.pas DisplayMessageWindow (both games, read
+  only): a wrap past row 6 with text left pages; a string that starts with the cursor already past the box overwrites
+  from the top. **Fixed** (scripts/ecl_vm.gd `_print_page`); MATCH, frames equal (mini-map only).
+- **1151** the hidden chambers' first visit (A40B, [4A1F] 0) and TRAIN? NO.
+- **1152** made for the checkpoint's remains but ended a square short: kept as the wandering line [4A30] 0 -> 1 (AFB3,
+  B022); **1153** the remains (A2A2, [4A18] 1). **Differed (display; Curse, the sewers' checkpoint, off the main path):**
+  A2F1 turns the party south in the script cells, then SPRITE_START: the original measures the distance from the cells
+  (eclmenu.pas: a write sets partyPos; EclSetupMonster) and draws the Fire Knife small down the corridor; ours measured
+  from the facing walked in (a wall). **Fixed** (scripts/main.gd `_open_ahead`); MATCH, frames equal.
+- **1155** the otyughs' fight with the bargain made ([4A0B] 1) and the piles (ABA5).
+- **Yulash ECL3.16:** **1156** a rest at 2,5 (9BFA: HEY, NO SLEEPING HERE!); **1157** SNEAK PAST, the 35% pass (dice
+  33333333); **1158** the rest with the commander dead (A19F: the guards attack, QUICK); **1159** the looters (A94A, dice
+  44444444); **1160** marched to the commander (AEE1, a made start: [4A44] 0 at 4,5 W); **1165** north to the Pit (the
+  sinkhole, the checkpoint waves you through, NEW_ECL 17, the Pit's arrival, five pages).
+- **The Pit ECL3.17 / 3.18:** **1161** the bleeding cleric (9FCA); **1162-1164** Alias and Dragonbait at 1,4 (A2DC):
+  COMBAT, FLEE, PARLAY NICE (JOIN? NO); **1166** the way out before Moander (AFE1, pushed back); **1167** the way out with
+  Alias (9CB7, both NPC_REMOVE, NEW_ECL 81); **1168** the tattoo (A13D, TELL TRUTH).
+- **The war-blasted Phlan ECL3.21:** **1169**, **1170** the Red Plumes' stories with [4A28] 0 and 2, LEAVE (A394).
+- **No check (dead code):** ECL2.3 B514 (the alarm: nothing jumps there); ECL3.16 9EAE (the dream voice needs x 2; its
+  events are at x 3 and 11); ECL3.16 A755-A7AF (RISE UP needs encounter outcome 0, which reaction 2 alone gives; the
+  mounds' reactions are 0,1,1,1,0). **Set aside:** the bond of Fzoul (B553, a 10% roll; seven seeds missed); 3.18's YOU
+  LIE (A274, a roll of exactly 50); the level-2 Alias meeting A560-A9B0 (no level-2 start without Alias); 3.17 AE2D
+  (Dragonbait alone); 3.21's graffiti and the false-door paths; Combat's set pieces (docs/curse-fights.md).
+
 ## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 33 MATCH held (sealed after the push); two fixes: a new game (ours ran the start square's event after the init) and the view held through a script's move (frames)
 
 Lab `data/c237/` (`data/c236/cp237.py`). Main 231's `mog_strong` (every member QUICK, HP 250); each probed in DOSBox
