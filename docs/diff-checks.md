@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 238: checks 1150-1153, 1155-1170 (Curse: the sewers ECL2.3's last gaps; Yulash ECL3.16, the Pit ECL3.17 and 3.18, the war-blasted Phlan ECL3.21); 20 MATCH (sealed after the push); two fixes: a PRINT that overflows the text box pages (PRESS ANY KEY TO CONTINUE), and a script's approach distance is measured from its own position cells
+## Chat 238: checks 1150-1153, 1155-1170 (Curse: the sewers ECL2.3's last gaps; Yulash ECL3.16, the Pit ECL3.17 and 3.18, the war-blasted Phlan ECL3.21); 20 MATCH, sealed; five fixes: a PRINT that overflows the text box pages (PRESS ANY KEY TO CONTINUE); a script's approach distance is measured from its own position cells; closing the area map draws the 3D view; AREA and SEARCH keep the party list as a script left it; NPC_REMOVE lights the new current member (frames)
 
 Lab `data/c238/`. Main 231's `mog_strong` (QUICK, HP 250) where a fight comes; each probed in DOSBox first; dice
 11111111 unless said. 1154 is Combat's.
@@ -194,9 +194,21 @@ Lab `data/c238/`. Main 231's `mog_strong` (QUICK, HP 250) where a fight comes; e
   33333333); **1158** the rest with the commander dead (A19F: the guards attack, QUICK); **1159** the looters (A94A, dice
   44444444); **1160** marched to the commander (AEE1, a made start: [4A44] 0 at 4,5 W); **1165** north to the Pit (the
   sinkhole, the checkpoint waves you through, NEW_ECL 17, the Pit's arrival, five pages).
+  **1165's frame 7 differed twice (display; Curse main path, Yulash to the Pit):** after YOU SEE BEFORE THE PIT (its
+  picture), Enter, then AREA twice (Curse's walking Enter takes the lit word): the original draws the 3D view when the
+  map closes, ours brought the picture back; and the original keeps FAELAR lit (the sinkhole's damage lit him), ours
+  lit DURGIN. DOSBox a second time (`pv/`: Enter, AREA, AREA, grabbed between) and Talonius' Curse explore.pas
+  MapMainMenu (read only): AREA toggles the map and draws the 3D view; neither AREA nor SEARCH redraws the party list.
+  **Fixed** (scripts/main.gd: AREA's close drops the picture; `after_lit` kept for A and S); MATCH, frames equal.
 - **The Pit ECL3.17 / 3.18:** **1161** the bleeding cleric (9FCA); **1162-1164** Alias and Dragonbait at 1,4 (A2DC):
   COMBAT, FLEE, PARLAY NICE (JOIN? NO); **1166** the way out before Moander (AFE1, pushed back); **1167** the way out with
   Alias (9CB7, both NPC_REMOVE, NEW_ECL 81); **1168** the tattoo (A13D, TELL TRUTH).
+  **1167's frame 2 differed (display; Curse main path, the Pit's way out):** after Alias's NPC_REMOVE the original
+  lights FAELAR (the member before her, now current), ours kept DURGIN. Talonius' Curse eclvm.pas EclDump (read only):
+  DisplayParty after RemoveCreature. **Fixed** (scripts/ecl_vm.gd NPC_REMOVE sets `list_lit`); MATCH, frames equal.
+- **Frames** (q238a-c, rerun.sh): all twenty equal but for the mini-map's own layout (the place line or SEARCH a row
+  up beside it: 1168-1170). Coverage (`pos/cov238.txt`): ECL2.1 633 of 664, ECL2.3 595 of 708 (B514 left, dead),
+  ECL3.16 709 of 917, ECL3.17 535 of 793, ECL3.18 500 of 845, ECL3.21 161 of 339.
 - **The war-blasted Phlan ECL3.21:** **1169**, **1170** the Red Plumes' stories with [4A28] 0 and 2, LEAVE (A394).
 - **No check (dead code):** ECL2.3 B514 (the alarm: nothing jumps there); ECL3.16 9EAE (the dream voice needs x 2; its
   events are at x 3 and 11); ECL3.16 A755-A7AF (RISE UP needs encounter outcome 0, which reaction 2 alone gives; the
