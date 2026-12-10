@@ -66,11 +66,16 @@ const SCALE_DIV := {1: 16, 2: 8, 4: 4, 8: 2}
 const SCALE_MUL := {0x20: 2, 0x40: 4, 0x80: 8}
 
 
+## A multiplied price is worked out in 16 bits (the item's value is a word): one past 65535 wraps (docs/original-bugs.md
+## C18; DOSBox, main chat 239, check 1177: Zhentil Keep's magic shop, scale 0x40, lists the WAND OF MAGIC MISSILES, value
+## 20000, at 14464, not 80000; Talonius' Curse shop.pas lists and charges by the same product, read only). Fixed with
+## ORIGINAL'S BUGS off: the whole price.
 func list_price(it: GameItem) -> int:
 	if SCALE_DIV.has(price_scale):
 		return it.price / int(SCALE_DIV[price_scale])
 	if SCALE_MUL.has(price_scale):
-		return it.price * int(SCALE_MUL[price_scale])
+		var p: int = it.price * int(SCALE_MUL[price_scale])
+		return p & 0xFFFF if OriginalBugs.on() else p
 	return it.price
 
 
