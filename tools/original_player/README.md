@@ -1337,6 +1337,14 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   nobody dead**, TOMAS unconscious): Haste, Bless, Prayer in camp; NESSA's Fireballs and Ice Storms; KELVAN's Wand of
   Fireballs; DURGIN's Wand of Ice Storm; ALWYN and TOMAS two Hold Persons each, then their Necklaces; GARRET, VALA melee.
   Saves `p2start/p151a_wands` (H at (14,6) with the wands readied), `p151b_33won`.
+- **The walk on (`drive82.sh 15 13 p151d`):** wanderers won: remorhaz, cloud giants + 10 mastodons, two ancient dragons,
+  three BC bands; **lost three BC bands in a row** (unbuffed, in contact from the start: no clear centre for an area
+  item) until **`here.sh` gave a BC band NESSA's Haste, ALWYN's Prayer and Hold Monsters first** (`CGHOLD=1`): then won.
+  **The Fireball/Ice Storm area is "within 2" by a line walk from the centre** (*code*, the reconstruction's
+  BuildTargetList and WalkLine, range 2): ctl's "none of ours inside" test is now the 5x5 box (was d2 <= 13). Rests at
+  (2,8) broken six times running (rr.sh walks on unrested). VALA died to remorhaz once (reloaded).
+- **Id 35 (1,14), 4 white dragons + 5 cloud giants: won on try 1 in two rounds, nobody down** (Hold Monsters, the
+  necklaces and wands; `plan35x.txt`). Saves `p151e_at35` ((14,8) facing E), `p151f_35won`, `p151f_35wonr` (rested).
 
 ## Player 150 (2026-12-10): the Eastern Crevasses (ECL3 82) read and walked; the castle guards' set fight 5 of 5 lost
 
