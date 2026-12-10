@@ -2225,8 +2225,19 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 					_spell_cell = _combatants[_combat.active].cell
 					_finish_cast()
 					return
-				if GameData.game().get("aim_exit_casts", false) and not _spell_picks.is_empty():
-					_finish_cast()
+				if GameData.game().get("aim_exit_casts", false):
+					if not _spell_picks.is_empty():
+						_finish_cast()
+						return
+					# Curse, nobody picked: the spell isn't cast and ABORT SPELL? comes at once; NO starts the picking
+					# again with its full count (Talonius' Curse cbtacts.pas SelectCombatTargets, the pick loop's count
+					# set to 0, cast false; magic.pas, the cast loop's Abort Spell?; read only). Was Pool's rule here:
+					# the aim started over for the next pick (Combat Chat 143, DOSBox tq2: TOMAS's delayed HOLD PERSON
+					# with no target left, keys #156 EXIT -> #157 ABORT SPELL? YES).
+					_picks_left = _combat.magic.max_picks(_spell_id) if _combat.magic.aim_kind(_spell_id) == "pick" else 1
+					_asking_abort = true
+					_pick = 1
+					_refresh()
 					return
 				if _picks_left > 0:
 					_restart_pick_aim()
