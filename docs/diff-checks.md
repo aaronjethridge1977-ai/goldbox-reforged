@@ -172,6 +172,35 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 239: checks 1175-1180 (Curse: the Pit level 1's way out with Alias dead; Zhentil Keep ECL4.32's streets, west shops, inn, Olive twice, the legless soldier); 6 MATCH, sealed; two fixes: a shop's multiplied price wraps past 65535 with ORIGINAL'S BUGS on (C18); leaving camp clears the text box
+
+Lab `data/c239/`. Each probed in DOSBox first; dice 11111111. Zhentil Keep's starts: `zk/s0` (check 733's ck26/startB
+with [4AE5]-[4AE7] 0, as the city's edge leaves them: a fresh entry) and ck26/startB itself (the once-flags set).
+- **1175** (3.17 9D92; game state; Curse main path when Alias has died): check 1167's start with ALIAS dead (status
+  0x195 = 6, 0x196 = 0, HP 0x1A4 = 0) and [4A2E] 130: Alias leaves without a word, DRAGONBAIT PICKS UP THE BODY OF
+  ALIAS ... HILLSFAR, NEW_ECL 81. MATCH, frames equal.
+- **1176** (4.32; text; Curse main path) the streets' talk and sights, each once (events 21-38 from GEO4 block 32;
+  `map432.txt`), the legless soldier LET HIM GO, the Gorge and Grog's sign, no pickpocket (no thief: A68E). MATCH, 24
+  frames equal. **1180** the soldier KILL HIM (A89D). MATCH, frames equal.
+- **1177** (4.32; display; Curse main path) the inn NO, the weapon shop's menu, the magic shop's BUY list. **Differed
+  (display):** the magic shop (scale 0x40) lists the WAND OF MAGIC MISSILES (value 20000) at 14464; ours 80000. The
+  multiply is 16-bit (Talonius' Curse shop.pas, read only; a second DOSBox run `zk/g`). **Fixed** as an original's bug
+  (docs/original-bugs.md C18; `shop_screen.gd` `list_price`: wraps with ORIGINAL'S BUGS on). The charge wasn't seen: every
+  member carries 16 items or is over its load and no buy went through (`zk/h`-`zk/o`, even after a drop).
+- **1178** (4.32; text) Olive twice from check 735's route: NO (THE HARD WAY), then BACK AGAIN. COMING THIS TIME? NO
+  (B0D3), then nothing ([4A00] 2). MATCH, frames equal.
+- **1179** (4.32; display; Curse main path) the inn YES: YER ROOMS UPSTAIRS., the camp (PROGRAM 9), REST 8 hours, EXIT.
+  **Differed (display):** after the camp's EXIT the original's text box is empty; ours drew YER ROOMS UPSTAIRS. again.
+  Both games' CampMainMenu clear the message window at the end (Talonius' Curse and Pool camp.pas, read only). **Fixed**
+  (`main.gd` `_on_camp_closed`, both games); frames equal but the campfire's animation.
+- **Set aside:** 4.32 9B2D (DO YOU WISH TO ENTER?: [C04F] 5 with facing 2; stepping S into the temple's front 3,7 gave
+  PRIESTS OF BANE RUSH, not the question); the pickpocket (A35F, needs a thief); ECL3.18's capture, Mogion's lines and the
+  flights (all through Moander's fight: board question to Combat). Coverage (`pos/cov239.txt`): 3.17 566 -> 585 of 793,
+  4.32 281 -> 446 of 728; 4.33 331/567, 4.34 272/530 not yet worked.
+- **Lab:** a work dir's name must be new: `cp239.py` copies chat 223's `zk1`-`zk4`, and `ckorig.sh` adds to an existing
+  `startB` and `F` (1176's and 1177's first runs carried ALIAS and DRAGONBAIT's files from chat 223's `zk1`/`zk2`;
+  remade as `zk1` (moved first) and `zs2`). Curse's vertical lists move with Home / End (MenuVertical), not the arrows.
+
 ## Chat 238: checks 1150-1153, 1155-1170, 1172 (Curse: the sewers ECL2.3's last gaps; Yulash ECL3.16, the Pit ECL3.17 and 3.18, the war-blasted Phlan ECL3.21); 21 MATCH, sealed; six fixes: a PRINT that overflows the text box pages (PRESS ANY KEY TO CONTINUE); a script's approach distance is measured from its own position cells; closing the area map draws the 3D view; AREA and SEARCH keep the party list as a script left it; NPC_REMOVE lights the new current member; a NEW_ECL arrival's init keeps the list as the leaving script left it (frames)
 
 Lab `data/c238/`. Main 231's `mog_strong` (QUICK, HP 250) where a fight comes; each probed in DOSBox first; dice
