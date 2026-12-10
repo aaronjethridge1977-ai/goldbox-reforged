@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 33 MATCH held (sealed after the push); a new-game fix (ours ran the start square's event after the init)
+## Chat 237: checks 1094, 1096-1134 (Curse: the opening on a real new game; Tilverton ECL2.1's streets, bar, temple and patrols; the sewers ECL2.3's exits, edges, otyughs and wandering lines); 1094 sealed, 33 MATCH held (sealed after the push); two fixes: a new game (ours ran the start square's event after the init) and the view held through a script's move (frames)
 
 Lab `data/c237/` (`data/c236/cp237.py`). Main 231's `mog_strong` (every member QUICK, HP 250); each probed in DOSBox
 first; dice 11111111 unless said. Check numbers 1095, 1097, 1100, 1104, 1108, 1112 and 1123 are Combat's.
@@ -212,11 +212,16 @@ first; dice 11111111 unless said. Check numbers 1095, 1097, 1100, 1104, 1108, 11
   fight (406 XP each), treasure left. Its first run differed in the clock only (ours 20:00, the original 01:49): the
   step list's N after the treasure's EXIT hit ours' lab-only day/night key on the walking menu (the original ignores it):
   re-keyed without it, MATCH. A step list's N must answer a prompt, never land on the walking menu.
-- No difference but 1094's. The original's vertical script menus move by Home/End only (known differences): the
+- No other difference. The original's vertical script menus move by Home/End only (known differences): the
   bar checks use End.
-- **Frames** (queues `q237a`-`q237d`, scr.sh; scrxl.sh for the fights): every frame equal but the mini-map and SEARCH a
-  row up (QoL layout), except 1102's frame 2 (the thief's picture, grabbed as it opens), 1130 / 1131's first frame (the
-  otyugh's animated picture caught at another frame: timing) and 1105 / 1106 / 1114 / 1125-1129 all equal.
+- **Frames** (queues `q237a`-`q237e`, scr.sh; scrxl.sh for the fights): every frame equal but the mini-map and SEARCH a
+  row up (QoL layout; 1105, 1106, 1114, 1125-1129 all equal), except 1130 / 1131's first (the otyugh's animated picture
+  caught at another frame: timing) and **1102's frame 2: differed (display; Curse, the wanted party's thief, off the
+  main path):** ECL2.1 draws the view (PICTURE 255 at 0xB09C, after the thief's picture), then moves the party (C04B-C04D
+  to 8,0) and prints THE MAN LEADS YOU THROUGH HIDDEN PASSAGES ...: the original keeps the street (7,7 E, with its sky:
+  the same view as 1103's NO branch, frame 2), ours drew the new square. **Fixed** (scripts/ecl_vm.gd `_note_redraw`: a
+  script's move after its redraw cancels the redraw's claim, so main's `_stale_view` keeps the old square; scripts/main.gd:
+  that square keeps its own sky): all three frames equal but the mini-map.
 
 ## Chat 236: checks 1083-1091 (Curse: Tilverton's Thieves' Guild ECL2.2, the guildmaster and the wandering fights; Curse's opening); 8 MATCH and sealed, 1091 held; a LOAD_CHAR fix (the guild's thieves never joined the party in ours)
 
