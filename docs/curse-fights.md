@@ -71,7 +71,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.37 | 9F2E | set | 9, 7 | 'WELCOME, MY FRIENDS.  I AWAIT YOUR ARRIVAL.  / IN THE MEANWHILE, HAVE SOME FUN WITH MY PETS.' |
 | 4.37 | A0CB | set | 32, 3; 9, 4; 72, 1 | BEFORE YOU IS A HIGH PRIEST OF BANE.  |
 | 4.37 | A3E3 | set: **check 1171** (Combat 142, held until the `playout` key is pushed) | 39, 1; 37, 4; 35, 5 | A MEDUSA LOOKS UP FROM A GRISLY MEAL.  |
-| 4.37 | A651 | set | 40, 1 |  |
+| 4.37 | A651 | set: **check 1173** (Combat 142; from 1171's end: 6,9 entered seven times, ATTACK) | 40, 1 |  |
 | 4.37 | A726 | set | 67, 5 | THE GUARDS GET VERY STRANGE, WICKED  / SMILES ON THEIR SUDDENLY FURRY FACES. |
 | 4.37 | A85C | set | 43, 1 |  |
 | 4.37 | A928 | set | 40, 3 |  |
