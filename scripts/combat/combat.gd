@@ -132,29 +132,35 @@ func _init(battlefield: Battlefield, people: Array, seed_value: int = 0) -> void
 	else:
 		rng.randomize()
 	for c in combatants:
-		c["down"] = false
-		(c.who as PartyMember).refresh_load_word()     # the fight's setup (GAME.OVR 0xD8DA): the cached load
-		# The computer runs monsters, NPCs (0x6BB8 128+) and members a script set to 0x80.
-		c["quick"] = c.team == 1 or c.who.npc >= 128 or c.who.script_team == 0x80 or record_quick(c.who)
-		c["moves"] = 0
-		c["attacks"] = 0
-		c["acted"] = false
-		c["received"] = 0     # attacks received since its own turn (or last step)
-		c["second"] = 0       # of this round's attacks, how many are the second kind (used first)
-		c["ctr"] = 0          # the round's attack counters as the original keeps them (record +0x113 and +0x114:
-		c["ctr2"] = 0         # all, and the second kind): spent only by blows, not by a turn's end (see free_attacks)
-		c["guarding"] = false # guarding until its next turn
-		c["bleeding"] = 0     # points past 0 while dying
-		c["target"] = -1
-		c["pattern"] = 0      # the computer's movement pattern (see below)
-		c["turned"] = 0       # eighth-turns of those attacks, as the original counts them
-		c["fp"] = foot_size(c.who)
-		c["last_kind"] = 0    # damage type of the last blow taken (SpecialAffects.FIRE...)
-		c["regen_in"] = 0     # rounds until a troll starts regenerating (0x65)
-		c["revive_in"] = 0    # rounds until a downed troll gets up (0x64)
-		c["dies_in"] = 0      # rounds until a wild boar falls dead (0x63)
-		c["first_miss"] = false   # Tyranthraxus's one free miss used (0x59)
+		_setup_figure(c)
 	_setup_free_miss()
+
+
+## A figure's fight state as the fight starts (also a body claimed later: claim_aside_body).
+func _setup_figure(c: Dictionary, body := false) -> void:
+	c["down"] = false
+	if not body:
+		(c.who as PartyMember).refresh_load_word()     # the fight's setup (GAME.OVR 0xD8DA): the cached load
+	# The computer runs monsters, NPCs (0x6BB8 128+) and members a script set to 0x80.
+	c["quick"] = c.team == 1 or c.who.npc >= 128 or c.who.script_team == 0x80 or record_quick(c.who)
+	c["moves"] = 0
+	c["attacks"] = 0
+	c["acted"] = false
+	c["received"] = 0     # attacks received since its own turn (or last step)
+	c["second"] = 0       # of this round's attacks, how many are the second kind (used first)
+	c["ctr"] = 0          # the round's attack counters as the original keeps them (record +0x113 and +0x114:
+	c["ctr2"] = 0         # all, and the second kind): spent only by blows, not by a turn's end (see free_attacks)
+	c["guarding"] = false # guarding until its next turn
+	c["bleeding"] = 0     # points past 0 while dying
+	c["target"] = -1
+	c["pattern"] = 0      # the computer's movement pattern (see below)
+	c["turned"] = 0       # eighth-turns of those attacks, as the original counts them
+	c["fp"] = foot_size(c.who)
+	c["last_kind"] = 0    # damage type of the last blow taken (SpecialAffects.FIRE...)
+	c["regen_in"] = 0     # rounds until a troll starts regenerating (0x65)
+	c["revive_in"] = 0    # rounds until a downed troll gets up (0x64)
+	c["dies_in"] = 0      # rounds until a wild boar falls dead (0x63)
+	c["first_miss"] = false   # Tyranthraxus's one free miss used (0x59)
 
 
 func roll(count: int, size: int, why: String) -> int:
@@ -567,6 +573,38 @@ func _pick_next() -> int:
 ## seven d100s, two d6s, the target picks d1; Player 15's p15f6: DORN at 0 HP, 17 d6s and 18 d100s).
 var aside: Array = []
 var aside_members: Array = []     # their records (the end pass, finish)
+## Where each of aside_members lies as a body ((-1, -1): none, a duel's onlookers), and the ones claimed as figures
+## (claim_aside_body: aside index -> figure index).
+var aside_cells: Array = []
+var aside_claimed := {}
+
+
+## The original's fallen list starts with the members down as the fight starts: the placing puts each one disabled
+## (not in a duel) on its square, marks the ground a body and adds it to the list (both games' PlaceAllCreatures:
+## Talonius' Pool v1.3 and Curse combatst.pas, read only), so a spell's aim (ManualAimCursor, Pool's 0x157B9) and the
+## computer's cure (cure_target) find it as any body. Ours keeps them out of the figures; the one aimed at becomes a
+## figure here, down, and a figure flagged "aside_body" stays out of what ours runs for the aside ones elsewhere (the
+## who-acts-next order, the bleeding, the effects' clock, the fight's end passes). Combat Chat 144, DOSBox mg1434 keys
+## #747-749 (main 239's Mogion (c): ALWYN's CURE LIGHT WOUNDS by MANUAL on GARRET, down since the mounds).
+func aside_body_at(cell: Vector2i) -> int:
+	var found := -1
+	for n in aside_cells.size():
+		if aside_cells[n] == cell:
+			found = n
+	return found
+
+
+func claim_aside_body(n: int) -> int:
+	if aside_claimed.has(n):
+		return int(aside_claimed[n])
+	var f := {"who": aside_members[n], "team": 0, "cell": aside_cells[n], "icon": null, "dir": 0, "pic": -1}
+	_setup_figure(f, true)
+	f["down"] = true
+	f["aside_body"] = true
+	f["init"] = 0
+	combatants.append(f)
+	aside_claimed[n] = combatants.size() - 1
+	return combatants.size() - 1
 
 
 ## Who rolls the d100 above, in the original's figure order: the party in party order (the members
@@ -580,6 +618,8 @@ func _figure_order() -> Array:
 	var rest: Array = []
 	for i in combatants.size():
 		# (a party member fighting on the monsters' side keeps his party place: the party list, 0x5D96)
+		if combatants[i].get("aside_body", false):
+			continue     # rolls at its aside place
 		if combatants[i].who is PartyMember and not combatants[i].who.is_monster:
 			party.append(i)
 		else:
@@ -715,7 +755,7 @@ func second_for(m: PartyMember) -> int:
 func _bleed() -> void:
 	for c in combatants:
 		var m: PartyMember = c.who
-		if m.status == PartyMember.STATUS_DYING:
+		if m.status == PartyMember.STATUS_DYING and not c.get("aside_body", false):
 			c.bleeding += 1
 			if c.bleeding > 9:
 				m.status = PartyMember.STATUS_DEAD
@@ -744,7 +784,7 @@ func _count_enemy_health() -> void:
 func first_dying(team: int) -> int:
 	for i in combatants.size():
 		var c: Dictionary = combatants[i]
-		if c.team == team and (c.who as PartyMember).status == PartyMember.STATUS_DYING:
+		if c.team == team and (c.who as PartyMember).status == PartyMember.STATUS_DYING and not c.get("aside_body", false):
 			return i
 	return -1
 
@@ -1435,7 +1475,7 @@ func finish() -> void:
 	# 93's h5 save H: Curse's 0x19C read GARRET 0, DURGIN 1, ALWYN 1, TOMAS 0, NESSA 1, FAELAR 0 in the original, as
 	# ours' counters at the end; ours had kept the loaded record's).
 	for c in combatants:
-		if c.team == 0 and not c.who.is_monster and c.who.raw.size() > 0x114:
+		if c.team == 0 and not c.who.is_monster and c.who.raw.size() > 0x114 and not c.get("aside_body", false):
 			c.who.raw[0x113] = int(c.get("ctr", 0)) & 0xFF
 			c.who.raw[0x114] = int(c.get("ctr2", 0)) & 0xFF
 	for c in combatants:
@@ -1452,6 +1492,8 @@ func finish() -> void:
 			got_away = false
 	for c in combatants:
 		var m: PartyMember = c.who
+		if c.get("aside_body", false):
+			continue     # the aside pass below
 		if m.status == PartyMember.STATUS_DYING:
 			m.status = PartyMember.STATUS_UNCONSCIOUS
 		elif c.team == 0 and m.status == PartyMember.STATUS_RUNNING:
@@ -1471,7 +1513,7 @@ func finish() -> void:
 	# only for the figures with it set (0x1287F), and the hired NPC's SELL needs it (CharacterSheet).
 	var members: Array = aside_members.duplicate()
 	for c in combatants:
-		if c.team == 0 and c.who is PartyMember and not c.who.is_monster:
+		if c.team == 0 and c.who is PartyMember and not c.who.is_monster and not c.get("aside_body", false):
 			members.append(c.who)
 	for m in members:
 		if m.raw.size() > 0x10D:
@@ -1486,7 +1528,7 @@ func finish() -> void:
 func _after_fight_removals() -> void:
 	var members: Array = []
 	for c in combatants:
-		if c.who is PartyMember and not c.who.is_monster:
+		if c.who is PartyMember and not c.who.is_monster and not c.get("aside_body", false):
 			members.append(c.who)
 	members.append_array(aside_members)
 	after_fight_removals(members)
@@ -3821,9 +3863,12 @@ func body_at(cell: Vector2i) -> int:
 		return -1
 	for d in combatants.size():
 		var e: Dictionary = combatants[d]
-		if e.down and not e.get("fled", false) and not e.who.is_monster and e.cell == cell:
+		if e.down and not e.get("fled", false) and not e.who.is_monster and e.cell == cell \
+				and not e.get("aside_body", false):
 			return d
-	return -1
+	# (the bodies of the fight's start come first in the fallen list, so one fallen since on the square wins)
+	var n := aside_body_at(cell)
+	return claim_aside_body(n) if n >= 0 else -1
 
 
 ## Slow Poison's "back up" (Combat Chat 4): `_revive` with 1 hit point, for CombatSpells.

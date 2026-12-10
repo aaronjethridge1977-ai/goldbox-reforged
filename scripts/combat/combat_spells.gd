@@ -326,6 +326,8 @@ func tick() -> void:
 	var people: Array = []
 	var berserk: Array[int] = []
 	for k in c.combatants.size():
+		if c.combatants[k].get("aside_body", false):
+			continue     # its clock runs with the aside ones' (main.gd, after the fight)
 		people.append(c.combatants[k].who)
 		if (c.combatants[k].who as PartyMember).has_affect(SpecialAffects.CURSE_BERSERK):
 			berserk.append(k)
@@ -2457,6 +2459,12 @@ func cure_target(i: int) -> int:
 				best = j
 				low = w.hp
 			continue
+		# (the fallen list: the bodies of the fight's start first, Combat.aside_body_at; one not yet a figure is kept as
+		# -2 - its aside index and becomes one only if chosen)
+		for n in c.aside_cells.size():
+			if c.aside_cells[n] == cell and not c.aside_claimed.has(n) and (c.aside_members[n] as PartyMember).status in [
+					PartyMember.STATUS_UNCONSCIOUS, PartyMember.STATUS_DYING]:
+				body = -2 - n
 		for d in c.combatants.size():
 			var e: Dictionary = c.combatants[d]
 			if e.down and e.cell == cell and not e.who.is_monster and e.who.status in [
@@ -2466,9 +2474,9 @@ func cure_target(i: int) -> int:
 		print("   @%d cure_target %d best %d low %d body %d %s" % [TpDice.calls, i, best, low, body,
 				"" if body < 0 else "%s status %d hp %d surrendered %s" % [c.combatants[body].cell,
 				c.combatants[body].who.status, c.combatants[body].who.hp, c.combatants[body].get("surrendered", false)]])
-	if low < 8 or body < 0:
+	if low < 8 or body == -1:
 		return best
-	return body
+	return c.claim_aside_body(-2 - body) if body < -1 else body
 
 
 ## Where the computer would aim `id`: {cell, picked}, or {} if there is no use for it.
