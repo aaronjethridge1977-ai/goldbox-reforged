@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 245: checks 1258-1265 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2); 8 MATCH, sealed; no new difference, no code change
+## Chat 245: checks 1258-1267 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2); 10 MATCH, sealed; no new difference, no code change
 
 Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `pos/runcov245a.log`, `pos/cov245.txt`;
 `rank244.py`). Each probed in the lab's DOSBox first (pos.py, peek.py after every key); every save equal byte for byte.
@@ -188,6 +188,11 @@ Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `
   byte 63, 10,10): INTERESTED? NO: 'I TRAVEL RARELY ...'; YES: the tithe (ROB 1, 10, 10), the drow items fade, Shadowdale.
 - **1261** [fd1a] `dg53`: down a level, 15,7 to 14,7 facing W (a level-1 door whose node is 128): **YOU HAVE FOUND A FALSE
   DOOR**.
+- **1266, 1267** [as1a, al1a]: **the other two caves** (the cave's init picks [4C08] from [4C9B], which the overland copies
+  from [4C9C]: a start with save byte 0x339 = 2 or 3; the story counters [4C22] (0x245) and [4C23] (0x247) set 1), DICE
+  33333333 (found by `aptry.sh <seed> <start>`; 11111111 gave nothing in 24 steps, 22222222 monsters): `ap0` the dark pit,
+  the first step: **THE ASHEN REMAINS OF ANOTHER PARTY OF ADVENTURERS** (2508 XP; two MU scrolls, padded armor: a scroll
+  taken, LEFT ... NO); `ap1` the twisting cavern: **YOU FIND A MAKESHIFT ALTAR SPATTERED WITH FRESH BLOOD.**
 - **1262** [pe1a] 1184's start (`pe0`): 0,3's peasants LEAVE (back to 0,2); 1,1's TRY TO TALK FURTHER; camp, rest on 1,1
   (byte 132, event 4): **'PLEASE MOVE ON TO THE INN. YOU PUT US IN GRAVE DANGER.'** Ours' keys paced as 1250's (`playout`,
   20 waits a key, 60 after the rest's R). 5.49's map is GEO5 block 50 (as Hap's caves: LOAD_AREA_MAP 50).
@@ -206,8 +211,8 @@ Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `
   events only at 11,2 and 3,8.
 - Left, all fight-bound (Combat's): 5.49's AKABAR PRESSES FORWARD (a PARLAY with Akabar alive, then the patrol's fight) and
   the trade routes (after the efreet); 5.53's rest-interrupted monsters and the girl's fights; 6.64's THAT IS UNKNOWN. DIE!;
-  6.66's Tirsheya, the dying man's thanks, the rakshasa's WAIT. 5.53's ashen remains and altar need [4C08] 1 or 2 (another
-  cave: [4C9B] and a fresh init).
+  6.66's Tirsheya, the dying man's thanks, the rakshasa's WAIT. Frames: equal but the mini-map's own layout,
+  the overland marker's blink, a PIC's animation frame (1263's margoyle) and SEARCH above the time while the mini-map is up (P78).
 
 ## Chat 244: checks 1233-1250 (Curse: Myth Drannor's ruins ECL6.64, Hap's caves ECL5.50, leaving Hap ECL5.48, Zhentil Keep ECL4.32, Haptooth ECL5.49); 18 MATCH, sealed; two differences fixed (PICTURE 255's square byte; Combat 145's overland placement)
 
