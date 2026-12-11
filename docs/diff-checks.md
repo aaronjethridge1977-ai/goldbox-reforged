@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 242: checks 1203-1220 (Curse: the war-blasted sections ECL3.21, the ruins ECL6.69, leaving Hap ECL5.48, Dagger Falls' shop ECL4.37, the Wizard's Tower ECL5.51); 18 MATCH, sealed; no difference, no code change
+## Chat 242: checks 1203-1224 (Curse: the war-blasted sections ECL3.21, the ruins ECL6.69, leaving Hap ECL5.48, Dagger Falls' shop ECL4.37, the Wizard's Tower ECL5.51); 22 MATCH, sealed; no difference, no code change
 
 Lab `data/c242/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own
 layout and the overland marker's blink (1203 frames 4, 13; 1204 frame 3; 1211 frame 5).
@@ -189,7 +189,7 @@ layout and the overland marker's blink (1203 frames 4, 13; 1204 frame 3; 1211 fr
   MONSTERS; the plant bodies, A00F; the cultists).
 - **961 and 962 never reached a false door** (chat 229's note was wrong): their walks run a square off (the original stays
   on the walking screen at the grab, and so does ours; ours' coverage never ran 0x9AB4). **1207** [lv5] `city7`: by
-  `bfs69.py` to 2,4 W: **YOU HAVE FOUND A FALSE DOOR** (6.69 now 209 of 325: the rest are fights).
+  `bfs69.py` to 2,4 W: **YOU HAVE FOUND A FALSE DOOR** (6.69's rest are fights).
 - **Leaving Hap (5.49's gate 3,0 north, YES) runs ECL5.48:** **1208** [akf1] check 763's end (Akabar joined, [4A5E] 0):
   **AKABAR FROWNS AT YOU ... HE STAMPS OFF** (NPC_REMOVE). **1209** [akt1] the same with [4A5E] and [4A60] 1 (save bytes 0x2BD,
   0x2C1), WILDERNESS: **AKABAR SPEAKS, 'YOUR HELP WAS INVALUABLE TO ME ...' HE LEAVES**. **1210** [dkd1] check 1184's end
@@ -215,9 +215,15 @@ layout and the overland marker's blink (1203 frames 4, 13; 1204 frame 3; 1211 fr
 - **1217** [sp1] check 908's end (12,9 W): 9,12 W down to 0,12: **THE BOTTOM SET OF STAIRS GOES FLAT ... UPTHRUST SPIKES**
   (each 10; NESSA's line wraps). **1218** [sp2] the same with [4A03] 1 (byte 0x207): **YOU FIND THE HIDDEN BUTTON**.
 - **1219** [bed2] 908's end: 10,11 N: **A VERY ELEGANT BEDROOM ... LOOT? YES**: the treasure, EXIT, STILL TREASURE LEFT: NO.
-- Coverage (`pos/cov242.txt`; runcov first for 1135-1149, 1191, 1197, 1198, which had none): ECL3.21 194 of 339, ECL6.69
-  209 of 325, ECL5.48 65 of 77, ECL5.51 518 -> see cov242.txt. **Left in 5.51:** the way down at 7,15 (event 1: CAVES /
-  WILDERNESS / STAY; not reached from these floors without the Dracandros and stench squares), THAT ONE CANNOT ENTER / ISN'T HEALTHY ENOUGH (a dead or sleeping member), the Trial's win (the wizard's
+- **The tower's way out** (7,15 E, event 1, on the move handler, so it runs with Dracandros dead), from check 1137's start
+  (4,13 S, [4A60] 1), SEARCH off: **THIS IS THE WAY DOWN TO THE CAVES. HOWEVER, YOU ALSO NOTE A SECRET PASSAGE ... WHICH DO YOU
+  TAKE?** **1221** [wd1] STAY HERE (back to 7,14). **1222** [wd2] WILDERNESS, **DEPART** (5.48: the drow gear decays; the
+  overland). **1223** [wd3] **CAVES** (5.50 at 6,15: SILK STEPS OUT ... THE BLACK EGGS? NO). **1224** [wd4] WILDERNESS,
+  **VILLAGE** (Hap at 3,0). **1221's first run of the original wrote TOMAS a .FX** (36 bytes: DURGIN's four effect types 97,
+  26, 47, 6 with pointer bytes) though he has none; a second run (same keys, slot F cleared by slots.py) wrote none, as ours:
+  a one-off in the original's save; the check holds the second run (`old/orig1221_a` the first).
+- Coverage (`pos/cov242.txt`; runcov first for 1135-1149, 1191, 1197, 1198, which had none): ECL3.21 161 -> 194 of 339,
+  ECL6.69 205 -> 239 of 325, ECL5.48 34 -> 65 of 77, ECL5.51 341 -> 594 of 714, ECL4.37 342 -> 403 of 750. **Left in 5.51:** THAT ONE CANNOT ENTER / ISN'T HEALTHY ENOUGH (a dead or sleeping member), the Trial's win (the wizard's
   explosion: another seed), the fights.
 
 ## Chat 241: checks 1194-1198 (Curse: Zhentil Keep's arena tavern ECL4.35, the streets' wandering patrols ECL4.32, Dagger Falls' manor ECL4.37's west rooms, guards, gas spore, stains, arrow trap); 5 MATCH; held 1192 (the trial: C17), 1193 (withdrawn); one fix: a DAMAGE page shows the party list as the last hit left it, AC too
