@@ -172,6 +172,43 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 245: checks 1258-1265 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2); 8 MATCH, sealed; no new difference, no code change
+
+Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `pos/runcov245a.log`, `pos/cov245.txt`;
+`rank244.py`). Each probed in the lab's DOSBox first (pos.py, peek.py after every key); every save equal byte for byte.
+- **5.53's caves are a node graph with a virtual coordinate** (walk model `bfs553.py`, `wa553.txt`, the block's bytes
+  `ecl553.bin`): a wall 15 door sends the party to a node (x, y tables at 9537/956F) picked by the square's byte & 63 from
+  three tables per level ([4C07]; 95A7/95DF/9617 for level 0), the third choosing by the virtual y ([4C03]); every step,
+  a door's too, moves [4C03]/[4C04] by its facing. A wall 14 is the level's way: with [4C05] = [4C03] up (at level 0: YOU
+  ARE ABOUT TO LEAVE), else down a level. The model matched the original for 60 steps.
+- **1258** [xd1a] `dg53` (city53a, ALWYN with a Drow Long Sword): the start square's east door to the entrance node
+  (2,8), E: **YOU ARE ABOUT TO LEAVE** YES: **YOUR DARK ELF ITEMS FADE AWAY IN THE SUNLIGHT** (the sword gone), the edge of
+  Shadowdale. (Chat 244's try turned back and stopped one step short.)
+- **1259, 1260** [ts1a, ts2a] `dg53`: two levels down (61 keys; the wounded man at 9,8) to **TARSUS** (the square with
+  byte 63, 10,10): INTERESTED? NO: 'I TRAVEL RARELY ...'; YES: the tithe (ROB 1, 10, 10), the drow items fade, Shadowdale.
+- **1261** [fd1a] `dg53`: down a level, 15,7 to 14,7 facing W (a level-1 door whose node is 128): **YOU HAVE FOUND A FALSE
+  DOOR**.
+- **1262** [pe1a] 1184's start (`pe0`): 0,3's peasants LEAVE (back to 0,2); 1,1's TRY TO TALK FURTHER; camp, rest on 1,1
+  (byte 132, event 4): **'PLEASE MOVE ON TO THE INN. YOU PUT US IN GRAVE DANGER.'** Ours' keys paced as 1250's (`playout`,
+  20 waits a key, 60 after the rest's R). 5.49's map is GEO5 block 50 (as Hap's caves: LOAD_AREA_MAP 50).
+- **1263** [ch1a] `r6c` (r6b with [4CD5] 1, save byte 0x3AB): the walk northeast (`bfs666.py`, `wa666.txt`; the sewer
+  grate LET IT? YES, ENTER? NO), SEARCH on, 14,3 (event 6): **JUST AS THE DYING MAN DESCRIBED, YOU LOCATE A CACHE**; the
+  treasure (533 XP; a long sword, a girdle, gauntlets): the sword taken, THERE IS STILL TREASURE LEFT ... NO.
+- **1264** [sp1a] `rq/s`: 3,14 (event 1): AN ELFISH SPIRIT APPEARS ... ATTACK: **THE SPIRIT DISAPPEARS.**
+- **1265** [rt1a] 1078's start, DICE 33333333: THE RUNNING THIEVES, FLEE: **THEY GROWL LOUDLY AS YOU ESCAPE.**
+- **4.32's pickpocket (A35F-A68A) is unreachable in the original** (no work): the script's PARTY_CHECK passes 0x7CA5, and
+  Curse's routine (Talonius' Curse EclCheckParty, read only) reads thief skills only for operands 0x80A5-0x80AC, so it
+  writes nothing and [7F79] keeps the AND's 0: SOME ZHENTIL KEEP GUARDS COME CRASHING OUT always. Second look: check 1249's
+  party has DURGIN, a fighter/thief (record byte 0x75 = 14, skills at 0xEA-0xF1 nonzero), and the original printed CRASHING.
+  (Chat 244's "byte 0xA5 of 1 counts as none" read the wrong byte: 0xA5 is the script's zone address, not the record's.)
+  It is Curse's only PARTY_CHECK; ours ignores the address and agrees.
+- **3.16's A DREAM-LIKE VOICE (9EAE) is unreachable**: it needs x 2 on an event-3/9 square facing N; GEO3 block 16 has those
+  events only at 11,2 and 3,8.
+- Left, all fight-bound (Combat's): 5.49's AKABAR PRESSES FORWARD (a PARLAY with Akabar alive, then the patrol's fight) and
+  the trade routes (after the efreet); 5.53's rest-interrupted monsters and the girl's fights; 6.64's THAT IS UNKNOWN. DIE!;
+  6.66's Tirsheya, the dying man's thanks, the rakshasa's WAIT. 5.53's ashen remains and altar need [4C08] 1 or 2 (another
+  cave: [4C9B] and a fresh init).
+
 ## Chat 244: checks 1233-1250 (Curse: Myth Drannor's ruins ECL6.64, Hap's caves ECL5.50, leaving Hap ECL5.48, Zhentil Keep ECL4.32, Haptooth ECL5.49); 18 MATCH, sealed; two differences fixed (PICTURE 255's square byte; Combat 145's overland placement)
 
 Lab `data/c244/`. Coverage over 1227, 1229-1232 and Combat's 1199, 1201, 1202, 1226, 1228 (`pos/runcov244a.log`, `runcov244b.log`;
