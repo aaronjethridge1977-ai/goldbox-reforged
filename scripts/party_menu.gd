@@ -238,19 +238,23 @@ func _refresh() -> void:
 			_scr.text(0, 24, q, MAGENTA)
 			_scr.menu_line(24, _add_words(), q.length() + 1, EclVM.menu_lit(_add_words().size()))
 		"add":
-			for i in _add_count():
+			# P175 (Jeremy, 0.1.9: ADD > POOL's ~50 names ran over the frame and row 24): the list is a page of rows 2-22
+			# (21 names) with NEXT / PREV on row 24 while there is more (see _add_menu).
+			for i in range(_add_top, mini(_add_top + ADD_PAGE, _add_count())):
 				var shown: String = ("* " if i < _added.size() and _added[i] else "") + _add_name(i)
+				var row := 2 + i - _add_top
 				if i == _cursor and GameScreen.inverse_highlight():
-					_scr.text_inverse(1, 2 + i, shown, GameScreen.WHITE)
+					_scr.text_inverse(1, row, shown, GameScreen.WHITE)
 				else:
-					_scr.text(1, 2 + i, shown, GameScreen.WHITE if i == _cursor else int(_add_cfg().get("list_color", GameScreen.CYAN)))
-				_scr.list_line(2 + i, i)
+					_scr.text(1, row, shown, GameScreen.WHITE if i == _cursor else int(_add_cfg().get("list_color", GameScreen.CYAN)))
+				_scr.list_line(row, i)
 			_scr.list_chosen(_cursor)
 			if _row24 != "":
 				_scr.text(0, 24, _row24, _row24_color)
 			else:
 				_scr.text(0, 24, "ADD A CHARACTER:", MAGENTA)
-				_scr.menu_line(24, _add_cfg().get("list_menu", ["ADD", "EXIT"]), 17, _pick)
+				var words := _add_menu()
+				_scr.menu_line(24, words, 17, EclVM.menu_lit(words.size()))
 		"learn":
 			# The original (Player 3's still after ELWEN trained): "<NAME>'S" cyan and " SPELLS TO
 			# CHOOSE FROM" green on row 1, rope on row 2; from row 5 a level heading (magenta,
@@ -887,15 +891,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			if word != "":
 				_add_source(word)
 		"add":
-			if (up or down) and _add_count() > 0:
-				_cursor = (_cursor + (1 if down else -1) + _add_count()) % _add_count()
+			var words := _add_menu()
+			var lit: String = String(words[EclVM.menu_lit(words.size())]).strip_edges()
+			var page := ""
+			if key == KEY_PAGEDOWN or key == KEY_N or (enter and lit == "NEXT"):
+				page = "NEXT"
+			elif key == KEY_PAGEUP or key == KEY_P or (enter and lit == "PREV"):
+				page = "PREV"
+			if page != "":
+				if words.has(page):
+					# The word's letter lights it (DOSBox, Combat Chat 147, lab combat147/p175 k2: N, then the last page's
+					# ADD PREV EXIT with PREV lit; P back: NEXT lit).
+					if key in [KEY_N, KEY_P]:
+						_pick = words.find(page)
+					_add_page(page == "NEXT")
+			elif (up or down) and _add_count() > 0:
+				_add_line(down)
 				_refresh()
 			elif key == KEY_LEFT or key == KEY_RIGHT or key == KEY_COMMA or key == KEY_PERIOD:
-				_pick = 1 - EclVM.menu_lit(2)
+				EclVM.menu_step(words.size(), -1 if key in [KEY_LEFT, KEY_COMMA] else 1)
 				_refresh()
-			elif (key == KEY_A or (enter and EclVM.menu_lit(2) == 0)) and not _add_cfg().is_empty():
+			elif (key == KEY_A or (enter and lit == "ADD")) and not _add_cfg().is_empty():
 				_add_file(_cursor)
-			elif key == KEY_A or (enter and EclVM.menu_lit(2) == 0):
+			elif key == KEY_A or (enter and lit == "ADD"):
 				# Main chat 102 (DOSBox): the list stays open, the added one marked "* NAME" and still lit;
 				# ADD on an added one does nothing. Main chat 104 (DOSBox, GAME.OVR 0x1CB26-0x1CBF5; checks 395, 396,
 				# 399): a player character joins while fewer than six are in the party, an NPC while fewer than
@@ -909,8 +927,54 @@ func _unhandled_input(event: InputEvent) -> void:
 					_close_add()
 				else:
 					_refresh()
-			elif key == KEY_E or esc or (enter and EclVM.menu_lit(2) == 1):
+			elif key == KEY_E or esc or (enter and lit == "EXIT"):
 				_close_add()
+
+
+# --- ADD's page (P175) --------------------------------------------------------------------------
+# Both games' ADD list is their vertical menu over rows 2-22 (Talonius' Curse chargen.pas AddCharacterMenu and menucore.pas
+# MenuVertical (1, 2, 38, 22), Pool v1.3's the same; read only): 21 names a page; NEXT while names lie below the page, PREV
+# while the page isn't the first (Curse: ADD NEXT PREV EXIT; Pool: ADD EXIT NEXT PREV); NEXT / PREV (N, P, PgDn, PgUp) turn
+# a page keeping the light's row, the last page showing the list's last 21; Home / End move the light on the page and wrap
+# on it (and at the list's end), never turning the page.
+const ADD_PAGE := 21
+var _add_top := 0
+
+
+func _add_menu() -> Array:
+	var base: Array = _add_cfg().get("list_menu", ["ADD", "EXIT"])
+	var paging: Array = []
+	if _add_count() - ADD_PAGE > _add_top:
+		paging.append("NEXT")
+	if _add_top > 0:
+		paging.append("PREV")
+	if _add_cfg().is_empty():
+		return base + paging
+	return base.slice(0, base.size() - 1) + paging + [base[base.size() - 1]]
+
+
+func _add_line(down: bool) -> void:
+	var n := _add_count()
+	if down:
+		_cursor += 1
+		if _cursor > _add_top + ADD_PAGE - 1 or _cursor > n - 1:
+			_cursor = _add_top
+	else:
+		_cursor -= 1
+		if _cursor < _add_top:
+			_cursor = _add_top + ADD_PAGE - 1
+		if _cursor > n - 1:
+			_cursor = n - 1
+
+
+func _add_page(down: bool) -> void:
+	var at := _cursor - _add_top
+	if down:
+		_add_top = mini(_add_top + ADD_PAGE, maxi(_add_count() - ADD_PAGE, 0))
+	else:
+		_add_top = maxi(_add_top - ADD_PAGE, 0)
+	_cursor = clampi(_add_top + at, 0, maxi(_add_count() - 1, 0))
+	_refresh()
 
 
 ## The party's player characters (record 0x84 below 0x80; a hired NPC doesn't count: GAME.OVR 0x1CB5C).
@@ -993,6 +1057,7 @@ func _add_source(word: String) -> void:
 		_show_menu()
 		return
 	_cursor = 0
+	_add_top = 0
 	_pick = 0
 	_added = []
 	_added.resize(_files.size())
@@ -1201,6 +1266,7 @@ func _function(item: String) -> void:
 				_refresh()
 			elif not roster.is_empty():
 				_cursor = 0
+				_add_top = 0
 				_pick = 0
 				_added = []
 				_added.resize(roster.size())
