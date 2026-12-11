@@ -38,7 +38,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 2.2 | A2DF | choice | 2, 12 | YOU COME UPON SOME RUNNING THIEVES.  / WHAT DO YOU DO? / THE THIEVES LEAP INTO THE FRAY. |
 | 2.3 | A785 | choice | 10, 8; 9, 12 | EMBELLISHMENTS. A GLINT OF METAL COMES FROM ONE PILE.  / WHAT DO YOU DO? |
 | 2.3 | B2C4 | set: check 1134 (coverage, Combat 142) | 7, 3 | YOU DO? / THE PIECES EVENTUALLY COALESCE INTO THREE TROLLS.  |
-| 2.4 | 9BB2 | choice | 1, 7 | DO YOU SURRENDER? |
+| 2.4 | 9BB2 | choice: no check (Combat 148: lab combat148 chk_ck, the checkpoint at 4,12 from 1062's start; parts at the field's decoration, draw 16: the original reads the arena block's leftover byte 54 as floor; to the Lead) | 1, 7 | DO YOU SURRENDER? |
 | 2.4 | 9C8E | set | 1, 20; 3, 1 |  |
 | 2.4 | A3CD | choice: check 1061 (coverage, Combat 142) | 1, 6 | THE ASSASSINS ARE ENGROSSED IN THEIR TASK AND  / SEEM UNAWARE OF YOU. WHAT DO YOU DO? |
 | 2.4 | AEF1 | set: check 1066 (coverage, Combat 142) | 1, 6 | YOU ARE SPOTTED BY A FIRE KNIFE PATROL, WHO  / CHARGE IMMEDIATELY. |
@@ -67,7 +67,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.33 | A663 | table: **check 1202** (Combat 144: PARLAY HAUGHTY, DO YOU ATTACK? NO, WAIT, REINFORCEMENTS ARRIVE); **check 1185** (Combat 143; seed 22222222: the patrol roll at 2,12, THE PRIESTS APPROACH CAUTIOUSLY, COMBAT; after 9F2F, SPOTTED BY A PATROL at 2,13; found that Curse's EXIT at a multi-pick aim with nobody picked asks ABORT SPELL? at once) |  | , 32,34, [6E7A], 34,72, 1, 72] |
 | 4.34 | A538 | set | 41, 10; 39, 1; 40, 1 | THEY ATTACK! |
 | 4.34 | A740 | table: **check 1183** (Combat 143; from check 979's end, event 8 at 9,5: OGRES ATTACK!, A37D) |  |  |
-| 4.35 | 9CCD | table |  | , [6E7C], [6E7A]]  YOU ARE BEING ATTACKED BY  |
+| 4.35 | 9CCD | table: no check (Combat 147-148: the arena after the capture parts at the decoration, 2 d10s more in the original; probably the same leftover bytes as 2.4 9BB2) |  | , [6E7C], [6E7A]]  YOU ARE BEING ATTACKED BY  |
 | 4.37 | 9F2E | set: no check (Combat 146, mh146a: the party destroyed within seconds, mog_strong, from 1196's start by 1231's route) | 9, 7 | 'WELCOME, MY FRIENDS.  I AWAIT YOUR ARRIVAL.  / IN THE MEANWHILE, HAVE SOME FUN WITH MY PETS.' |
 | 4.37 | A0CB | set: no check (Combat 146, mh146b: the party destroyed within seconds; 1196's start with the pets' flag set) | 32, 3; 9, 4; 72, 1 | BEFORE YOU IS A HIGH PRIEST OF BANE.  |
 | 4.37 | A3E3 | set: **check 1171** (Combat 142, held until the `playout` key is pushed) | 39, 1; 37, 4; 35, 5 | A MEDUSA LOOKS UP FROM A GRISLY MEAL.  |
