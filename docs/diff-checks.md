@@ -219,6 +219,10 @@ Lab `data/c241/`. Each probed in DOSBox first.
 - Coverage (`pos/cov241.txt`, with Combat's 1171-1174 now run): 4.32 456 -> 515 of 728, 4.35 164 -> 177 of 308 (the trial
   waits on 1192), 4.37 143 -> 342 of 750. Left: 4.32's capture and the patrols' fights (fight-bound), 4.37's NE hub and
   beholders (Combat's set pieces), the medusi, the drow items' fading (leaving with drow items), the dark shape.
+- **Combat's chk_mb (lab combat143; Mogion with ALIAS dead), Combat's 14:07 request:** run on a lab copy of diffcheck
+  (`data/c241/dcmb/`, the check as 9001, held there). Before: 2 differences; after 6e061f59 (Curse: a camp HASTE reaches
+  dead members, `haste_reaches_dead`): ALIAS's age equal; left: his two effect-25 records (INVISIBLE in Curse, not Haste;
+  219 and 231 minutes, power 255), not from a camp party cast (tried: no change), back to Combat.
 
 ## Chat 240: checks 1182, 1186-1190 (Curse: Zhentil Keep's Shrine ECL4.33: the secret door and the altar's trapped door, Olive, a patrol's PARLAY; ECL4.32's DO YOU WISH TO ENTER?; the Cave ECL4.34's pouch DROP AND LEAVE); 6 MATCH; two fixes: a script's write to the character window's spell bytes is a memorized slot (Curse's), and LOAD_CHAR's high bit lights nobody unless it dismisses
 
