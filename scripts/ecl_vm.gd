@@ -2226,6 +2226,14 @@ func _exec(ins: Dictionary) -> void:
 				# frame, clearing the text box; ours kept the text, under no picture.
 				text = ""
 				text_changed = true
+			if picture == 255 and (gfx_shown or sprite_id >= 0) and read_byte(VIEW_3D) != 0 \
+					and square_info.is_valid():
+				# Main chat 244 (DOSBox, check 1236: ECL6.64's Princess Daemir, PICTURE 72, then FLEE moves the party
+				# back to 13,13 and PICTURE 255 redraws the view; the save has 13,13's byte, 0, and 13,14's wall
+				# ahead; Talonius' Curse DisplayMapView, read only, reads the square's event byte again in a 3D
+				# area): a PICTURE 255 that redraws reads the square's byte where the party stands now. With no
+				# picture up it draws nothing and the byte stays (check 744's red web).
+				write_byte(SQUARE_INFO, int(square_info.call(read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15)))
 			picture_up = picture != 255
 			gfx_shown = picture != 255
 			if picture != 255 and GameData.game().get("picture_drops_keys", false):
