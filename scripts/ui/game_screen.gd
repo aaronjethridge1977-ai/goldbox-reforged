@@ -407,12 +407,13 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 			v.resize(88, 88, Image.INTERPOLATE_NEAREST)
 		img.blit_rect(v, Rect2i(0, 0, 88, 88), Vector2i(24, 24))
 	party_list(party, selected)
-	if Automap.mini_shown and not wild and place.ends_with(" SEARCH"):
+	var mini := Automap.mini_up() and not wild
+	if mini and place.ends_with(" SEARCH"):
 		# P78 (Jeremy, 2026-11-17, low): the mini-map's window (cols 29-39) covers the place line's SEARCH; while it
 		# shows, SEARCH stands on the row above, left of the window.
 		place = place.left(place.length() - 7)
 		text(17, 14, "SEARCH", GREEN)
-	if Automap.mini_shown and not wild and 17 + place.length() > 29 and place.rfind(" ") > 0:
+	if mini and 17 + place.length() > 29 and place.rfind(" ") > 0:
 		# Main chat 118 (low, QoL): with x and y both two digits the line reaches col 29, under the window's rope; the
 		# time goes up to row 14 as SEARCH, ending at col 28 (SEARCH, when shown, ends at col 22).
 		var cut := place.rfind(" ")
