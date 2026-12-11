@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-11 12:29 (Combat Chat 147): answered request
+
+- 2026-12-11 09:30 · desk → combat (main: areas.json) · **P182:** in the Thieves' Guild (after the thief's YES and the raid) the automap, titled THIEVES' GUILD, seems to show Tilverton's walked streets with the guild squares cut off at the top. Title is by ECL block (2:2), squares by GEO block: do Tilverton and the guild share a GEO map? If so, keep the squares per area like the title. · **answered 12:29 (Combat Chat 147):** pushed; Tilverton (ECL2 block 1) and the guild (block 2) both load GEO2 map 1, so their walked squares shared one key; automap.gd now keys them by GEO map and area title (lab: GEO2.DAX:1|TILVERTON and GEO2.DAX:1|THIEVES' GUILD). areas.json is unchanged. A save made before this copies the map's squares to each area once.
+
 ## Archived 2026-12-11 11:30 (Combat Chat 147): answered request
 
 - 2026-12-11 08:10 · desk → combat · **P177:** Curse's training DO YOU WISH TO TRAIN? YES NO: NO sometimes draws as a solid white block (intermittent; Jeremy reproduced it). **08:11, Jeremy: it's the mouse hover:** with the pointer over row 24 the row turns solid white even with no menu there (Tilverton 3,12 W, the weapon shop's sign text: a white bar from the left edge to the pointer); Left/Right don't move between YES and NO. Check the lit word's draw, and the original's keys here in DOSBox. · **answered 11:30 (Combat Chat 147):** pushed; DOSBox (p177/t1, t2 from check 752's start): comma / period move the light, Enter takes the lit word, Left / Right do nothing (Talonius' Curse YesNoMenu = MenuHorizontal, read only); ours took only Y / N. The white block: the hover drew white letters over Curse's inverse lit word and lit row-24 words no longer drawn; now it lights in the game's highlight, only while the word is still drawn.
