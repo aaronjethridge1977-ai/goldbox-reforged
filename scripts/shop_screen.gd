@@ -194,12 +194,11 @@ func _refresh() -> void:
 	if _mode != "ask_leave":
 		for l in _note.text.split("\n"):
 			lines.append_array(PrintWrap.lines(l, 38))
-	var mini := Automap.mini_shown
-	Automap.mini_shown = false     # no mini-map over the shop: Curse's place line is whole (main chat 185)
+	Automap.mini_blocked = true     # no mini-map over the shop: Curse's place line is whole (main chat 185)
 	var flash := _flash != "" and _mode == "menu"     # row 24's message in place of the menu (APPRAISE's refusal)
 	_scr.draw_walk(OverlayLook.last_view, _party, _buyer, OverlayLook.shop_place, lines, [] if flash else menu,
 		false, false, EclVM.menu_lit(menu.size()))
-	Automap.mini_shown = mini
+	Automap.mini_blocked = false
 	if flash:
 		_scr.text(0, 24, _flash, GameScreen.GREEN)
 		_scr.update()
