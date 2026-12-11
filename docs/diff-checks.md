@@ -172,7 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 245: checks 1258-1269 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2, Tilverton's hideout ECL2.4, the Shrine ECL4.33); 12 MATCH, sealed; no new difference, no code change
+## Chat 245: checks 1258-1270 and 1272 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2, Tilverton's hideout ECL2.4, the Shrine ECL4.33; the Pool import's AC and limits, P179, P180); 14 MATCH, sealed; one difference found and fixed
+
+- **1270 (Curse 2:1, the training hall's ADD from POOL; P179; display and game state, new area: the import):** check 685's start and keys with
+  DURGIN.CHA's DEX poked from 13 to 17 (lab `data/c245/pd0`, `ac1a`). The original's party list shows DURGIN at AC 7 right after
+  ADD (frame `ac1a/a2.png`) and saves 0x19A = 53 (AC 7; 685: 50) with the thief skills' Dex share. Ours showed AC 10 (the record's
+  base) until the walking screen worked the record out; the save matched already. **Fixed** (`scripts/party_menu.gd`: a Pool import
+  runs `recalculate()` as a .GUY's does: Talonius' Curse LoadChar ends in RecalcStats); MATCH and every frame equal; 685 MATCH.
+- **1272 (Curse 2:1, P180: the import's race limits; game state, new area):** the same with DURGIN.CHA at INT 18, DEX 18, CHA 18
+  (lab `pd1`, `cl1a`): the original keeps INT 18 and clamps DEX to 17 and CHA to 16, a dwarf's limits (saved 0x12-0x1B). Ours the
+  same: MATCH, frames equal (no change).
 
 Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `pos/runcov245a.log`, `pos/cov245.txt`;
 `rank244.py`). Each probed in the lab's DOSBox first (pos.py, peek.py after every key); every save equal byte for byte.
