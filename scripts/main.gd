@@ -4214,6 +4214,14 @@ func _start_event_fight() -> void:
 	for m in _party:
 		m.recalculate(_types)
 	var map: GeoMap = _maps[_map_index].map
+	if _no_map and GameData.game().get("placement_map_walls", false):
+		# Main chat 244 (Combat Chat 145's request; DOSBox cen145a, check 1007's start: the centaurs at 7,15 E on the
+		# overland, 13-18 at 10,15, east of their square): after an overland load the original's map buffer is empty,
+		# and the placement's walls read it (Talonius' Curse WallBetween, GetBarrierType, read only: no wall, side open);
+		# ours read the map last decoded and refused the ring east. An empty map: every side on the map open.
+		var empty := PackedByteArray()
+		empty.resize(GeoMap.BLOCK_SIZE)
+		map = GeoMap.decode(empty)
 	# CALL 0x8000 / 0x8001: a duel; only the member WHO picked fights.
 	var fighters: Array[PartyMember] = _party
 	_duelist = null
