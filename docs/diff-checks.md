@@ -182,6 +182,11 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 - **1272 (Curse 2:1, P180: the import's race limits; game state, new area):** the same with DURGIN.CHA at INT 18, DEX 18, CHA 18
   (lab `pd1`, `cl1a`): the original keeps INT 18 and clamps DEX to 17 and CHA to 16, a dwarf's limits (saved 0x12-0x1B). Ours the
   same: MATCH, frames equal (no change).
+- **P178 and P176 (Jeremy's decisions, built after the films; QoL and text timing):** Esc on the walking screen opens SETTINGS
+  (BEEPS, VOLUME); script text types letter by letter at the game's rate (Curse speed x 3 ms, Pool x 10 ms), the prompt or
+  menu right after (ours' films `p176/u3`, `u4`: 1264's spirit types over 0.5 s, the menu at once; 677's street 0.67 s,
+  PRESS ENTER at once). Curse's typing holds are shorter than before (3 ms a letter, was 10). Found: at a picture event the
+  original blanks row 24 while the text types (known-differences, Curse; one film).
 
 Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `pos/runcov245a.log`, `pos/cov245.txt`;
 `rank244.py`). Each probed in the lab's DOSBox first (pos.py, peek.py after every key); every save equal byte for byte.
