@@ -614,13 +614,14 @@ func _lit_member() -> int:
 
 
 func _draw_walk() -> void:
-	Automap.mini_shown = _walk and Automap.mini_shown     # no mini-map over the camp: its place line is whole
 	if _walk:
 		_scr.draw_walk(OverlayLook.last_view, _party, _lit_member(), OverlayLook.last_place, PackedStringArray(), [],
 			OverlayLook.last_wild, OverlayLook.last_overland)
 	else:
 		var view: Image = _fire[_fire_frame] if not _fire.is_empty() else OverlayLook.last_view
+		Automap.mini_blocked = true     # no mini-map over the camp: its place line is whole
 		_scr.draw_walk(view, _party, _lit_member(), (place + " CAMPING").strip_edges(), PackedStringArray(), [])
+		Automap.mini_blocked = false
 		OverlayLook.camp_view = view
 		OverlayLook.camp_place = (place + " CAMPING").strip_edges()
 	if _plain_rope:
