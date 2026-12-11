@@ -3744,6 +3744,14 @@ func _afflict(j: int, effect: int, rounds: int, saved: bool, words: String) -> v
 
 
 func _battle_start_powers() -> void:
+	# Curse's condition 22 (below) runs over the whole party list, so the members kept off the field (down, dying or
+	# dead as the fight starts, a duel's onlookers) get effect 138's Invisible too, and keep it: no attack or end pass
+	# takes it off them. Combat Chat 145, DOSBox mb143a (main 239's Mogion (b), ALIAS dead with 138 in his .FX): after
+	# the two fights his .FX held 25/219 and 25/231 (one per fight, 12 minutes apart); ours none (chk_mb). Curse's
+	# AddEffect always appends (fxengine.pas), so a second fight adds a second record.
+	for m in aside_members:
+		if m.has_affect(SpecialAffects.CURSE_LASTING_INVISIBLE):
+			m.affects.append({"effect": 0x19, "spell": 0, "minutes": 255, "value": 255})
 	for i in combatants.size():
 		var c: Dictionary = combatants[i]
 		var m: PartyMember = c.who
