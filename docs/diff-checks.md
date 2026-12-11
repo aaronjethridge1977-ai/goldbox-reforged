@@ -172,6 +172,55 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 244: checks 1233-1250 (Curse: Myth Drannor's ruins ECL6.64, Hap's caves ECL5.50, leaving Hap ECL5.48, Zhentil Keep ECL4.32, Haptooth ECL5.49); 18 MATCH, sealed; two differences fixed (PICTURE 255's square byte; Combat 145's overland placement)
+
+Lab `data/c244/`. Coverage over 1227, 1229-1232 and Combat's 1199, 1201, 1202, 1226, 1228 (`pos/runcov244a.log`, `runcov244b.log`;
+`pos/cov244.txt`, blocks ranked by uncovered text runs: `pos/rank244.py`). Every save checked for the path (cells, grabs); frames
+equal but the mini-map's own layout and the salamanders' PIC animation frame (1238's first, 1239's eighth: the animation's
+timing).
+- **1233-1236** [dm1a-dm4a] `rq/s` (2,15 E, [4ABA] 128; walk model `bfs664.py`, `wa664.txt`) to 13,14 (event 3): **A SPIRIT
+  APPEARS ... PRINCESS DAEMIR.** ACCEPT: GO FORTH WITH MY BLESSING ([4ABA] 133, [4ABB] 2) and the swanmays' line (ALWYN);
+  REJECT: YOU PRESUME TOO MUCH! ... YOUR WEAPONS WILL TWIST IN YOUR HANDS ([4ABA] 118, [4ABB] 254); from `dm0` ([4ABA] 127):
+  YOU HAVE DESPOILED THE GLEN ... ACCEPT: YOU ARE FORGIVEN (128); FLEE (A27F: back to 13,13, PICTURE 255).
+- **Found and fixed (1236; game state; Curse new area; both games):** after FLEE the original's save has 13,13's square byte
+  (0xC04F = 0) with 13,14's wall ahead; ours kept 13,14's byte (3). A PICTURE 255 that redraws the view (a picture or a figure
+  up) reads the square's byte where the party now stands (Talonius' Curse DisplayMapView, read only, reads the event byte in a
+  3D area); with nothing up it draws nothing and the byte stays (744's red web RETREAT, as before). `ecl_vm.gd` PICTURE.
+- **1237** [rb1a] `silk/s` (7,11 W, [4A60] 1): the walk to 15,13 (AT YOUR APPROACH, THE ELVES COLLAPSE THE TUNNEL), 15,11 facing
+  E and a step: **THE WAY IS BLOCKED WITH RUBBLE** (the pre-move vector 9E6B: byte 144, facing E). Walk model `bfs550.py`.
+- **1238** [sl1a] 1154's start, DICE 44444444: the salamander pools, **PARLAY NICE: 'YOU COLD THINGS SHOULD LEAVE ...'**.
+- **1239** [sk1a] `sk0` (1154's start, ALWYN dead, [4A63] 6): PARLAY SLY ('WE HAVE NO LOVE FOR DARK ELVES'), the casks YES, WHO:
+  ALWYN (**THAT ONE IS NOT HEALTHY ENOUGH**, cleared by WHO at once in both), TOMAS (THE HEAT IS TOO INTENSE ... TRY AGAIN? YES;
+  the WHO's light stays on TOMAS), GARRET: **ALL THE CASKS HAVE BEEN EMPTIED**.
+- **1240-1242** [de1a-de3a] 1154's start to 14,7 (event 4): FOUR FEMALE DARK ELVES ... WILL YOU ACCOMPANY THEM? NO: **AS YOU
+  WISH ...**; ATTACK: **'PARANOID FOOLS!'**; YES (the escort's step), SILK ... WILL ALWYN STEP FORWARD? NO: **'THAT IS TOO BAD
+  ...' SHE LEAVES**.
+- **1243** [sm1a] `sm0` (1154's start, [4A61] 1), **DICE A2A2A2A2** (first draws 0, 1: a patrol, then the mark): 13,6 facing S:
+  **YOU HEAR A PATROL APPROACH FROM BEHIND YOU** (the party turns N), **A PARTY OF ELVES SPOTS YOU, BUT SEEING SILK'S MARK, THEY
+  MOVE AWAY**.
+- **1244** [sr1a] 1154's start, DICE A2A2A2A2: the patrol (THE PATROL WATCHES YOU), ADVANCE twice, PARLAY NICE: **'YOU ARE TOO
+  WEAK ...' DO YOU SURRENDER? YES: THEY TAKE MONEY AND ITEMS** (ROB 1, 50, 125: the same items and coins taken).
+- **1245-1247** [wl1a-wl3a] 1154's start, east through 15,5's door off the map: **THIS WILL TAKE YOU TO THE WILDERNESS** NO;
+  YES, VILLAGE (5.49); YES, BEYOND (5.48: AKABAR FROWNS AT YOU ... HE STAMPS OFF; the overland).
+- **1248** [dg1a] `dg0` (1154's start, ALWYN with a Drow Long Sword copied from `dk`): BEYOND: **AFTER A SHORT TIME IN THE
+  SUNLIGHT, YOUR DARK ELF WEAPONS AND ARMOR DECAY TO USELESSNESS**.
+- **1249** [pp1a] `pp0` (1191's start, mog_strong, moved to 13,6 S): 13,7 (event 30): **no pick-pocket skill counts** (NESSA's and
+  FAELAR's byte 0xA5 of 1): SOME ZHENTIL KEEP GUARDS COME CRASHING OUT ... THEY GLARE. The pickpocket scene (A35F-A68A) needs a
+  thief with the skill (Talonius' EclCheckParty, read only: 0xA5-0xAC are the thief skills); none in the lab's Curse saves.
+- **1250** [hp1a] `hp0` (1184's start, AKABAR BEL AKAS dead): camp, rest: A DARK ELF PATROL ARRIVES, PARLAY NICE: **'OFF THE STREET
+  PEASANT SCUM ...'** (A70E finds no living Akabar, so no AKABAR PRESSES FORWARD). Ours' keys are 1184's (`playout`, 20 waits a
+  key: the rest's pace) to its COMBAT, then PARLAY; frames not compared (ours' pacing differs from the grabs').
+- **Combat 145's centaurs (main path; game state; fixed, 86c70b53):** after an overland load the original's map buffer is empty
+  and its placement walls read it (Talonius' Curse WallBetween / GetBarrierType, read only: every side open); ours read the map last
+  decoded, so the second ring went north of the anchor (9,14), not east (10,15). Ours hands the fight an empty map when `_no_map`:
+  centaurs 13-18 on the original's cells (chk_cen as lab `cd/9244`, GBR_FIELDLOG); chk_cen still parts later (Combat's).
+- Coverage left in these blocks: 6.64's thri-kreen grave and spider fights, 6.66's (Tirsheya, the dying man, the rakshasa),
+  5.53's (Tarsus, the false door, the drow items at its exit, the ashen remains) and 3.18's Mogion fights (Combat's).
+  **6.66's YOU HAVE TIME TO YELL BUT A SINGLE WORD (9CC0-9D55, TYRANTHRAXUS) is unreachable:** the patrol's set-up writes [4A02] 2
+  (9BC4) before its menu, and PARLAY takes that path only with [4A02] 0. **5.53's exit with drow gear** (9E1C): `dg53` (city53a
+  with a Drow Long Sword) is ready; turning back at the entrance walks on (`old/xd1a_a`): the cave is a node graph ([4A07], [4A08]),
+  its way out still to find.
+
 ## Chat 243: Combat's check 1200 made steady; starts for Combat's 19:13 request; checks 1227, 1229-1232 (Curse: the Wizard's Tower ECL5.51, Dagger Falls' manor ECL4.37); 5 MATCH, sealed; no new difference, no code change
 
 Lab `data/c243/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own layout (44 frames).
