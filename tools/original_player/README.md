@@ -1345,6 +1345,29 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   The won meeting came on the way from (8,8) (`sarg2.sh`: the alcove (8,9) WAIT -> (8,10), then S S W S S S E; a
   first meeting there at (8,12) was lost). Saves `p153e_96in`,
   `p153g_96_88` ((8,8), not met), `p153h_sargwon(f)` ((8,15)).
+  **Correction to Player 152:** ECL3 96's monster 1 is the COCKATRICE (seen in the fight), not a basilisk; so in 97,
+  mon 1 = cockatrices, mon 0 most likely the basilisks.
+- **Resting at (8,15) (96):** the rest's text "MORE GUARDS OF THE DREADLORD HAVE AWAKENED FROM THE ICE AND TRACKED YOU
+  DOWN" (5 medusae, 5 storm giants) wasn't in `rr.sh`'s list, so a broken rest was taken as done (now added). That
+  wave, fought with three Hold Monsters on the giants first, was won with three dead (both clerics): reloaded.
+- **ECL3 97, the plan (*code*, `ecl3_97.txt`; `cplan97.py X Y F TX TY [avoid ids]` walls only, absolute NESW moves):**
+  on-step by cell id (0x8151, index = id). Each once (flags): **18 (14,8): 6 of mon 12 (giants), "THE GUARDIANS HERE
+  WERE WAITING FOR YOU. YOU ARE TAKEN BY SURPRISE!"; won: the amulet 'FOR THE BASILISKS' ([4CD3]=1)**; with it, **14
+  (1,2)/(3,2): "THE NUMEROUS CREATURES IN THIS ROOM SHY BACK"** (without it: 10 cockatrices + 6 basilisks, then FIGHT /
+  RETREAT waves of 6+6); **15 (2,2): the treasure and a fight** (the Scimitar +5). 19 (9,3), (8,4), (11,5), (10,6):
+  a patrol (6 of mon 9, 4 medusae, 4 cockatrices), then the letter: STEELEYE. **12 (4,2), 13 (0,2): ballista traps**
+  (6d6 each; the thief's detect, then LEAVE REMOVE SET IT OFF). 4 (11,1): 5 medusae, 4 cockatrices, 6 basilisks (a
+  frozen room). 9 (6,1): storm giants (PARLAY sells the false map). 27 (2,5) (and 24-26): a golem trio; **31 (0,14):
+  the iron golems (SPEAK, STEELEYE; the magic mouth's FOOL starts the fight).** 28 (3,8) the lever (NO), 30 (4,15)
+  the sign (RETREAT), 22 (15,15) Sargatha's corner (GIVE CHASE -> ECL 64), 7 (9,0) the ceiling.
+  **Route:** (15,0) S x8, W -> 18 (14,8); then `ENNNWWWWWNWWWWWWNNWNWS` -> (2,2) (19 at (11,5), 12 at (4,2), 14,
+  15); then `NESESSSEEEESSWNWSSWNNWWNWWWSSSSSSESWSESWS` -> (0,15) (14, 12 again, 27 at (2,5), 31 at (0,14)); avoids
+  7, 8, 22, 23, 28-30. The stairs up (0,15): "THIS STAIRWAY LEADS UP. DO YOU CONTINUE?" -> ECL 98.
+- **The rest that worked (96, (8,15)): only the memorizing time** (`rr2.sh`: camp REST takes the time the queue needs,
+  9:15 here, instead of `rr.sh`'s added day): through on the first try, after four broken day-long rests (*code*: 96's
+  and 97's rest rule from [4CF4], 2 now: [7ED3] = 20 + 5x). Saved `p153i_96rested`.
+- **The stairs (15,0):** nothing on arrival; a press E (into the edge) gives "YOU ARE AT A STAIRWAY HEADING UP. DO YOU
+  CONTINUE?" YES -> ECL 97 (15,0) facing W ("YOUR PUNY SKILLS ARE NO MATCH FOR MINE"): **`p153j_97in`**.
 
 ## Player 152 (2026-12-10/11): the teleporter (id 8) won; town (trained, sold, banked); the castle entrance (ECL3 96) read
 
