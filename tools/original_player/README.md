@@ -1316,6 +1316,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 152 (2026-12-10/11): the teleporter (id 8) won; town (trained, sold, banked); the castle entrance (ECL3 96) read
+
+- Lab `~/gbr/player_lab/p152/` (copied from p151, paths changed).
+- **The walk to the teleporter** (`FIGHTS=... drive82.sh 12 3 p152b 15`, from (6,5)): 12 rounds, about four hours, mostly
+  interrupted rests (rr.sh's six tries, about 30 minutes each time). Wanderers: the castle guards (dread guards and
+  legion wizards) twice, **each won with two members dead** (reloaded), remorhaz three times and 12-headed hydras: won.
+  **The drive doesn't stop at the teleporter's page**: cgo82's one-press-early stop missed it, and the page (ATTACK
+  LEAVE) is an "other prompt" (cwalk exit 1), so the drive reloaded H twice; killed, then `cgo82.sh 12 3` by hand
+  stopped on the page. **Id 8, three remorhaz: ATTACK, `here.sh`: won, nobody down** (1,160 XP each), then "HERE
+  STANDS A GLOWING GATEWAY. DO YOU ENTER?" YES -> the Well (ECL 33) (14,7) facing W.
+- **The Well's portals** (*code*, ECL1 33 0x8488: cell id - 9 indexes ECL 0x9DC7 and the page 0x9DD7): id 9 (1,1) town
+  (16), **id 10 (7,1) the Ruins (32)**, 11 (8,1) the HQ (34), 12 (14,1) 32, 13 (3,3) mine 52, 14 (12,3) the Sanctum (98),
+  15/16 (1,7)/(14,7) ECL3 80/82, 17-18 Dungeon 64/65, 19 66, 20 99, 21 (1,14) the castle (96), 22-24 80, 64, 34.
+  `tgo.sh 1 1` from (14,7) passes (7,1) first and took the Ruins: from (14,7) avoid the others
+  (`GEO=GEO1 BLK=33 tgo.sh 1 1 7,1 8,1 4,1 11,1 14,1 3,3 12,3`). **Id 21 (1,14) is the castle's portal** (page 6):
+  the next trip back skips the crevasses, once it is open.
+- **Town:** the Vault (7,9) DEPOSIT, POOL; the hall (7,6): **GARRET 14 -> 15, DURGIN (thief) 13 -> 14**; nobody else due
+  (the party menu's cursor stays where it was: TRAIN is three Downs from CREATE only the first time; `game.party()`
+  reads the levels). The shop (14,6): GARRET's Long Sword +4 sold (5,000; `takepp.py` left 0 in the shop's pool and
+  leaving asked nothing); missiles not out (KELVAN 30 Arrows +1, 20 Arrows), nothing bought; the Vault again. **Leaving
+  the Vault:** Enter at its page returns to the menu; E (GOOD DAY) then walk off at once (`tgo.sh 7 7`). FIX, rest.
+- **ECL3 96, the castle entrance** (*code*, lab `ecl3_96.txt`, `map96.py` (walls and ids), `cplan96.py`; Cluebook
+  pp.44-45): the party arrives at (0,7) facing E (or (0,8)). On-step by cell id (0x8296): **id 0: Sargatha** (20% a
+  step until met): SIGN WITHOUT READING robs the party and sends it to Dungeon 64 (never); READ explodes (4d6) and
+  fights; REFUSE or ATTACK fight 4 basilisks (mon 1), 4 storm giants (16), 6 medusae (33). **Ids 2/3, the row 6/9
+  alcoves:** entering one rotates the party (WAIT) to row 5/10 (no lever needed); **ids 4/5 rotate back only once
+  a lever (ids 6 top, 7 bottom) of the same column group is pulled**. Ids 8/9: (9,15) facing E <-> (13,0). **Id 10
+  (6,9) a gateway to the Well (ECL 33).** Traps 22-25 (pit 4d6, scimitars, the ceiling 6d6, spears): DISARM -> WHO:
+  the best thief's skill (PARTY_CHECK) against d100, 1,000 XP. Fights: 13 (15,10) giants and driders; 15 driders;
+  16 basilisks + medusae; 20 cloud giants; 21 officers; 26 priests; 27 the cloister (+treasure); 30, 31, 32 medusae and
+  basilisks; 14 spell ingredients (treasure, no fight); 12 the dwarf (HELP: journal 64); 17 the mad cleric (SPEAK:
+  journal 67). Rest interrupted: guards (medusae, + driders or storm giants). **The stairs up: (15,0) -> ECL 97.**
+  **`cplan96.py 0 7 1 15 0`: E along the corridor to (8,7), S, the alcove (8,9) -> (8,10), S to (7,15), E (9,15)
+  -> (13,0), E to (15,0): no set fight and no trap** (only Sargatha on the way); the Cluebook's 15 -> 16 -> 23.
+
 ## Player 151 (2026-12-10): USE in the lab (wands, necklaces); the castle guards (id 33) won; stretch 10 done (Oswulf)
 
 - Lab `~/gbr/player_lab/p151/` (copied from p150, paths changed). The Lead's 12:36 answer: wands with real turns.
