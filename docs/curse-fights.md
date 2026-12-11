@@ -7,7 +7,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | Block | COMBAT | Kind | Monsters | Text before |
 |---|---|---|---|---|
 | 1.80 | 9E31 | table |  | , [6E7B], [6E7A]] |
-| 1.80 | A357 | set | 89, 6 | A FARMER STANDS UP AND TELLS THEM OF YOUR DEFEAT OF  / THE ETTINS. THEY QUIET DOWN AND BECOME FRIENDLY. |
+| 1.80 | A357 | set: check 1226 (Combat 145: Dagger Falls' ale shop, DO YOU GO? NO) | 89, 6 | A FARMER STANDS UP AND TELLS THEM OF YOUR DEFEAT OF  / THE ETTINS. THEY QUIET DOWN AND BECOME FRIENDLY. |
 | 1.80 | AB28 | set: check 1028 (coverage, Combat 142) | 80, 6 | HOWEVER, ALL IS NOT WELL.  / INDISTINCT SHAPES CIRCLE THE BUILDING. A BATTLE IS  / INEVITABLE IF YOU ARE GOING TO GET SOME SLEEP. |
 | 1.80 | AC5F | set: check 1040 (coverage, Combat 142) | 81, 8 | THE MOUNTAINS RISE INTO AN IMPASSABLE WALL,  / BROKEN ONLY BY TILVER'S GAP. FLYING SHAPES SPIRAL  / DOWN FROM THE SNOWY PEAKS. |
 | 1.80 | ACE4 | set: check 1042 (coverage, Combat 142) | 53, 3 | SAILING ACROSS THE SKY ARE GREAT BLACK SHAPES.  / SUDDENLY, THEY SWEEP DOWN, REVEALED AS FEARSOME BLACK  / DRAGONS. |
@@ -15,7 +15,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 1.80 | AEF9 | set: check 1031 (coverage, Combat 142) | 82, 6 |  |
 | 1.80 | AFCF | set: check 1041 (coverage, Combat 142) | 83, 12; 8, 8 | LIZARDMEN RUSH FROM A SWAMPY SECTION OF THE RIVERBANK. |
 | 1.80 | B1E3 | set: check 1043 (coverage, Combat 142) | 89, 6 | YOU ARE AMBUSHED BY FIRE KNIVES DISGUISED AS  / A PATROL. |
-| 1.80 | B2E2 | set | 84, 12 | THEY ACCEPT YOUR REGRETS AND LEAVE. |
+| 1.80 | B2E2 | set: seen (Combat 145, cen145a: COMBAT at the centaurs, won); no check yet: ours places the second six centaurs on another square (request to main) | 84, 12 | THEY ACCEPT YOUR REGRETS AND LEAVE. |
 | 1.81 | A17A | choice: check 1045 (coverage, Combat 142) | 89, 6 | SOME RED PLUMES COME OVER AND SPILL YOUR DRINKS.  / THEY ORDER YOU TO CLEAN UP THE MESS. DO YOU? |
 | 1.81 | A8B0 | set: check 1030 (coverage, Combat 142) | 89, 12 | PENALTY FOR SPYING IS DEATH. SLAY THEM.' / THE ARMY CONTINUES ON PAST YOU. |
 | 1.81 | ABB0 | set: check 1049 (coverage, Combat 142) | 89, 4; 86, 10; 87, 10 | BUGBEARS AND WORGS COME TO THE RESCUE OF THE  / TROOPERS. |
@@ -23,10 +23,10 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 1.81 | ADDE | set: check 1034 (coverage, Combat 142) | 89, 12 | YOU SWEEP DOWN UPON THE ZHENTRIM FORCES AS THEY  / PREPARE TO MARCH ON DAGGER FALLS, AND A VAST MELEE  / ENSUES. |
 | 1.81 | AF4F | set: checks 1035, 1046, 1048 (coverage, Combat 142) | 89, 12 | , ANOTHER CRAFT COMES ALONG SIDE AND FORCES YOU ASHORE.  / BOARD AND ATTACK. |
 | 1.81 | B2A7 | set: check 1039 (coverage, Combat 142) | 89, 6 | THEY THROW OFF THEIR ROBES AND ATTACK. |
-| 1.81 | B3A4 | set | 80, 8 |  |
+| 1.81 | B3A4 | set: check 1228 (Combat 145: the filth pile, INVESTIGATE? YES twice) | 80, 8 |  |
 | 1.81 | B428 | set: check 1037 (coverage, Combat 142) | 89, 12 | ONE SNARLS, 'YOUR TATOO BETRAYS YOU AS A ZHENTRIM SPY.' |
 | 1.81 | B4C5 | set: check 1044 (coverage, Combat 142) | 89, 6 | YOU ARE AMBUSHED BY FIRE KNIVES DISGUISED AS  / FIGHTERS. |
-| 1.82 | 9B35 | set | 53, 2 |  |
+| 1.82 | 9B35 | set: the new game's opening fight (after the bonds' text, 9A95): needs a new-game start (Combat 145) | 53, 2 |  |
 | 2.1 | A3C9 | set: checks 1109, 1111 (coverage, Combat 142) | 4, 10 | YOU GET INTO A BRAWL. |
 | 2.2 | 9DBC | table: checks 1083, 1090 (coverage, Combat 142) |  |  |
 | 2.2 | 9F9A | set: C17 (leftover arena memory, known-differences: main 235's held 1077; Combat 142's lab chk_dg again: mog_strong, 22222222, the original 32 decoration d10s, ours 37), not sealed | 1, 1; 5, 12 | YOUR ENTRY IS GREETED BY HUNGRY SNARLS.  A FIRE KNIFE  / RELEASES THE PACK. |
