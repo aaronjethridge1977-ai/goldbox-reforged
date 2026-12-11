@@ -736,6 +736,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			# Esc does nothing at any of them (main chat 94 and 95, DOSBox at 3:11: DO YOU WISH TO TRAIN?, QUIT TO
 			# DOS, DROP <NAME> FOREVER?, ARE YOU SURE?; checks 319, 321).
 			var no := key == KEY_N
+			# Curse (game.json menus enter_takes_lit; Talonius' Curse menucore.pas YesNoMenu / MenuHorizontal, read only):
+			# comma and period move the light, Enter takes the lit word; the arrows still do nothing (P177, Combat Chat 147,
+			# DOSBox from check 752's start, lab combat147/p177: t1 comma YES lit, period NO, comma, Enter trained (seed
+			# ff75d31d -> b1f7a9db); t2 Left / Right left NO lit, Enter with NO: the menu, no dice; comma, Enter: LEVEL 9).
+			if bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)):
+				if key == KEY_COMMA or key == KEY_PERIOD:
+					EclVM.menu_step(YES_NO.size(), -1 if key == KEY_COMMA else 1)
+					_refresh()
+					return
+				if enter:
+					yes = EclVM.menu_lit(YES_NO.size()) == 0
+					no = not yes
 			if yes:
 				match _mode:
 					"confirm_train": _do_train()
