@@ -49,8 +49,8 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 3.18 | 9F0E | set: **check 1123** (Combat 140) | 25, 3; 30, 2 | SHAMBLING MOUNDS AND SLUGS ATTACK! |
 | 3.18 | 9FFF | table |  | , 17]  MOANDER FANATICS ATTACK! |
 | 3.18 | A548 | table |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
-| 3.18 | B05D | set: **check 1012** (Combat 136) | 25, 5; 24, 1; 17, 6 |  |
-| 3.18 | B14B | set: **check 1012** (Combat 136) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
+| 3.18 | B05D | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 25, 5; 24, 1; 17, 6 |  |
+| 3.18 | B14B | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
 | 3.21 | 9E6D | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
 | 3.21 | A00F | set | 25, 3 | YOU HEAR A MOANED CHANT. 'MOANDER...MOANDER.' / SUDDENLY, THE PLANT LIFE WHIPS ABOUT IN A FRENZY  / AND FORMS INTO HIDEOUS SHAPES THAT REACH FOR YOU. |
 | 3.21 | A16F | set | 26, 1 | HEAP. ONCE AGAIN, FLESH BEGINS TO CHANGE AND FLOW. THIS  / TIME, ONLY ONE PLANT THING IS FORMING, BUT IT IS VERY  / LARGE. |
@@ -64,7 +64,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.32 | B2EE | choice | 32, 13; 34, 8 | DO YOU DO SO? |
 | 4.32 | B4A0 | set: **check 1191** (Combat 143; from check 1180's end, one step N into the magistrate's office, STAY; LEAVE at the second wave) | 32, 15 | HEY YOU! GET OUTA THE MAGISTRATES OFFICE! / THE GUARDS ATTACK! |
 | 4.33 | 9F2F | table: **checks 1181, 1185** (Combat 143; from check 892's end, [4A0E] patched 0: event 2 at 2,11 on map 32, YOU ARE ATTACKED BY THE PRIESTS OF BANE) |  | , 34,32, [6E7A], 32,72, [6E7B], 72] |
-| 4.33 | A663 | table: **check 1185** (Combat 143; seed 22222222: the patrol roll at 2,12, THE PRIESTS APPROACH CAUTIOUSLY, COMBAT; after 9F2F, SPOTTED BY A PATROL at 2,13; found that Curse's EXIT at a multi-pick aim with nobody picked asks ABORT SPELL? at once) |  | , 32,34, [6E7A], 34,72, 1, 72] |
+| 4.33 | A663 | table: **check 1202** (Combat 144: PARLAY HAUGHTY, DO YOU ATTACK? NO, WAIT, REINFORCEMENTS ARRIVE); **check 1185** (Combat 143; seed 22222222: the patrol roll at 2,12, THE PRIESTS APPROACH CAUTIOUSLY, COMBAT; after 9F2F, SPOTTED BY A PATROL at 2,13; found that Curse's EXIT at a multi-pick aim with nobody picked asks ABORT SPELL? at once) |  | , 32,34, [6E7A], 34,72, 1, 72] |
 | 4.34 | A538 | set | 41, 10; 39, 1; 40, 1 | THEY ATTACK! |
 | 4.34 | A740 | table: **check 1183** (Combat 143; from check 979's end, event 8 at 9,5: OGRES ATTACK!, A37D) |  |  |
 | 4.35 | 9CCD | table |  | , [6E7C], [6E7A]]  YOU ARE BEING ATTACKED BY  |
