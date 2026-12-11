@@ -1640,11 +1640,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_note_24_wait("NOT HERE")
 			else:
 				_area_view = not _area_view
-				if not _area_view:
-					# Main chat 238 (DOSBox twice, check 1165: Yulash's 11,0, YOU SEE BEFORE THE PIT with its picture,
-					# then Enter, AREA, AREA): closing the map draws the 3D view from the map, the script's picture
-					# gone and its text kept, as a turn does (P125). Ours brought the picture back.
-					_event_image = null
+				# Main chat 238 (DOSBox twice, check 1165: Yulash's 11,0, YOU SEE BEFORE THE PIT with its picture,
+				# then Enter, AREA, AREA): closing the map draws the 3D view from the map, the script's picture
+				# gone and its text kept, as a turn does (P125). Ours brought the picture back. Opening it draws the
+				# map over the picture (main chat 246: the picture no longer up, see _draw_screen's view).
+				_event_image = null
 		elif key == KEY_E:
 			_message.text = ""    # as VIEW's (chat 116)
 			_make_camp()
@@ -5515,7 +5515,10 @@ func _draw_screen() -> void:
 		_menu_was_wild = wild_mode
 		selected = EclVM.menu_lit(_walk_words().size())   # chat 122: the shared highlight (DS:0x6B2B), not always AREA
 	var view := _view_img
-	if _area_view and not _vm.on_overland:
+	if _area_view and not _vm.on_overland and _event_image == null:
+		# Main chat 246 (DOSBox, check 1276: the Pit's 4,9 and 7,11 with the AREA map up, 3.17's PICTURE 18 before
+		# A SLIGHT TANG OF LEMON and YOU SMELL BRIMSTONE, frames a4 and a7; PICTURE 255 after the text brings the map
+		# back, a5 and a8): a script's picture draws over the AREA map. Ours kept the map.
 		view = _area_picture()
 	var place := _place_line()
 	var wild := _vm.on_overland and _event_image == null and not _area_view
