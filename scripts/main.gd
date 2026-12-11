@@ -2432,6 +2432,15 @@ func load_original_save(letter: String) -> bool:
 		_wall_slots_reset()
 	_pos = Vector2i(s[0x3201] & 15, s[0x3202] & 15)
 	_facing = ((s[0x3203] / 2) & 3) as DungeonView.Dir
+	# Combat Chat 146 (Curse): the loaded init's own place writes stay (Talonius' Curse eclvm GameLoop, read only:
+	# EclInit, CallEclScript(vmRun[5]), nothing put back). DOSBox wk3 (main 243's made start wk33, [4CE3] 0): 4.34's
+	# init sets 12,7 W and walks the corridor seven steps to 5,7; ours put the saved 5,7 back and walked to 14,7.
+	if bool(GameData.game().get("save", {}).get("load_init_waits", false)):
+		var vx := _vm.read_byte(EclVM.PARTY_X)
+		var vy := _vm.read_byte(EclVM.PARTY_Y)
+		if vx < GeoMap.SIZE and vy < GeoMap.SIZE:
+			_pos = Vector2i(vx, vy)
+			_facing = (_vm.read_byte(EclVM.PARTY_DIR) & 3) as DungeonView.Dir
 	_sync_position_to_vm(_facing)
 	if not _overland_tail.is_empty():
 		_vm.write_byte(EclVM.SQUARE_INFO, s[0x3205])     # as loaded (main chat 191, above)
