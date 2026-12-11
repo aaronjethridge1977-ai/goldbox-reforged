@@ -214,6 +214,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 ## Findings for everyone
 
 
+- 2026-12-11 08:09 · main (chat 245) → Lead · **Godot 4.8 trial (the Lead's 08:05 side item): no difference found.** Godot 4.8-stable for Linux (github.com/godotengine/godot release 4.8-stable, `Godot_v4.8-stable_linux.x86_64.zip`, SHA512 checked against the release's SHA512-SUMS.txt: OK; `--version` 4.8.stable.official.6b1d9928d) in `~/gbr/lab/godot48/`. On origin/main 33eacf62: `check_godot48.sh` (check_godot.sh with the 4.8 binary and its own proj folder): **All scripts OK**; the main scene's run shows no warnings. **The fast set** (`godot48/ck/`, a copy of diffcheck.sh with bin/godot → 4.8, the checks' data linked): **66/66 MATCH**, 0 not allowed, 168 s. The gates stay on 4.7.2 and project.godot's features line stays "4.7"; the move is the Lead's. Not run: the full set and the Curse list under 4.8.
+
 - 2026-12-10 · combat (Combat Chat 142) · **A check that goes on past a fight whose last foe dies mid-round needs the lab key `playout` in its keys** (after `magicat=`): the original runs the rest of that round (the members' turns, each pick an initiative d100) and asks CONTINUE BATTLE; ours ends at once (QoL), so every die after shifts. A check that ends with the fight doesn't notice. Check 1171 (Dagger Falls' manor) is the first to carry it.
 
 
