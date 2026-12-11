@@ -62,6 +62,11 @@ game starts with all off), so an old save or a replay never meets one switched o
 The Lead's go (13:45) on the recommendations: one TRAIN takes every level; (2b) independent of (2a); the switches in
 the save's .GBR, all off in a new game.
 
+- **Since 2026-12-11 (Jeremy, 16:45; main chat 246):** the switches are in the game's SETTINGS (P178's panel,
+  `scripts/ui/game_settings.gd`), under THIS GAME after BEEPS and VOLUME: one place for settings. Esc or K on the
+  walking screen opens it (K kept as a shortcut for now, to be retired later); the CONVENIENCES screen is gone. A new
+  game has **FULL EXPERIENCE KEPT on** (`Conveniences.new_game`), the other two off; a save's stored choice wins (the
+  companion now keeps every switch, off ones as false); lab runs still have all off.
 - **K on the walking screen** opens CONVENIENCES (`scripts/ui/conveniences_screen.gd`; K is no key on either game's
   walking screen). Three lines as SETTINGS draws them: AUTO IDENTIFY, FULL EXPERIENCE KEPT, LEVEL UP ANYWHERE; the lit
   one's help and the original's way under the rope; CHANGE EXIT. Up / Down / Home / End, C or Enter changes the lit
