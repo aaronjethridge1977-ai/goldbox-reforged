@@ -665,7 +665,7 @@ func _draw_original(field: Image) -> void:
 			var hit := ""
 			var at := rest.length()
 			for n in names:
-				var k := rest.find(n)
+				var k := _name_at(rest, n)
 				if k >= 0 and (k < at or (k == at and n.length() > hit.length())):
 					at = k
 					hit = n
@@ -1574,6 +1574,25 @@ func _show_messages() -> void:
 	if not is_inside_tree():
 		return   # P153: off the tree (F3's restart) nothing waiting on the lines goes on
 	messages_shown.emit()
+
+
+## Where the figure name `n` first stands as whole words in `s` (-1 if nowhere). The original builds a fight line from
+## pieces, each name in its own colour (Talonius' Pool v1.3 tests/tcbtlog.pas: a colour code before the name, GREEN
+## before "Hitting for ..."; read only), so a name is never found inside a word. P183 (Jeremy, Curse's Fire Knives):
+## a MAGE in the fight made ours light "MAGE" inside DAMAGE in yellow, on a row of its own ("DA" / "MAGE").
+static func _name_at(s: String, n: String) -> int:
+	var k := s.find(n)
+	while k >= 0:
+		var before_ok := k == 0 or not _is_word_char(s[k - 1])
+		var e := k + n.length()
+		if before_ok and (e >= s.length() or not _is_word_char(s[e])):
+			return k
+		k = s.find(n, k + 1)
+	return -1
+
+
+static func _is_word_char(c: String) -> bool:
+	return (c >= "A" and c <= "Z") or (c >= "a" and c <= "z") or (c >= "0" and c <= "9")
 
 
 func _on_message(text: String) -> void:
