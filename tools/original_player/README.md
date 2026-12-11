@@ -1364,6 +1364,10 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   `takepp.py`** (125 platinum left). GARRET readied both: **AC -3 -> -9**, THAC0 -2, movement 6. **Stretch 10 done.**
   Saves `p151h_at47`, `p151i_47won`(r), `p151k_at4`, `p151l_4won`(r), `p151n_at41`, `p151o_41won`(r), `p151q_at52`,
   `p151r_52won`(r), **`p151s_oswulf`** (slot H: (15,13) facing N, rested, HP not full).
+- **After the spirit, [4CBF]=255 sends wanderers to the normal table** (*code*, ECL3 82 0x8611: before the castle-guard
+  test), and **52's cells are flagged by [4CBA] bit 4** (0x9768; `done82.txt` now `52:-1`). The walk to the teleporter
+  (`FIGHTS=...,8:0 drive82.sh 12 3 p151u`): a remorhaz wanderer won; **stopped at the time cap** at (6,5), save
+  `p151u_1x` (slot H: FIXed, not rested).
 
 ## Player 150 (2026-12-10): the Eastern Crevasses (ECL3 82) read and walked; the castle guards' set fight 5 of 5 lost
 
