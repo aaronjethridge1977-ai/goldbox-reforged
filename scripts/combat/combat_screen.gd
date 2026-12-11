@@ -1459,7 +1459,7 @@ func _show_messages() -> void:
 						# The walk reaches the square first, then its burst and line.
 						_panel_msgs.erase(msg)
 						_refresh()
-						await _crackle_to(_combatants[k].cell)
+						await _crackle_to(_walk_square(k))
 						_panel_msgs.append(msg)
 					break
 			if _sparkle >= 0 and not _on_screen(_combatants[_sparkle].cell):
@@ -2462,13 +2462,28 @@ func _on_spell_cast(i: int, id: int, cell: Vector2i, targets: Array) -> void:
 func _bolt_order(hits: Array[int], who: String) -> Array[int]:
 	if not _bolt_on:
 		return hits
-	var order: Array = _combat.magic.bolt_path if not _bolt_started else [_crackle_at] + _bolt_walk
 	var out := hits.duplicate()
-	out.sort_custom(func(a: int, b: int) -> bool:
-		var ia := order.find(_combatants[a].cell)
-		var ib := order.find(_combatants[b].cell)
-		return (ia if ia >= 0 else 999) < (ib if ib >= 0 else 999))
+	out.sort_custom(func(a: int, b: int) -> bool: return _walk_index(a) < _walk_index(b))
 	return out
+
+
+## Where the bolt's walk still to come first reaches figure k: on any of its squares, as the hits (occupant) go; a
+## large figure's top-left square need not be on the walk (P189: three ettins, the middle one crossed on another of
+## its squares, its line matched to the third ettin: the bursts went 1, 3, 2). 999 when the walk misses it.
+func _walk_index(k: int) -> int:
+	var order: Array = _combat.magic.bolt_path if not _bolt_started else [_crackle_at] + _bolt_walk
+	var mine: Array[Vector2i] = _combat.cells(_combatants[k])
+	for n in order.size():
+		if order[n] in mine:
+			return n
+	return 999
+
+
+## The square of figure k the walk reaches first (its top-left square when the walk misses it).
+func _walk_square(k: int) -> Vector2i:
+	var order: Array = _combat.magic.bolt_path if not _bolt_started else [_crackle_at] + _bolt_walk
+	var n := _walk_index(k)
+	return order[n] if n < order.size() else _combatants[k].cell
 
 
 func _crackle_to(to: Vector2i) -> void:
