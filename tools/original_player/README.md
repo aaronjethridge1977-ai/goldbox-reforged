@@ -1368,6 +1368,22 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   and 97's rest rule from [4CF4], 2 now: [7ED3] = 20 + 5x). Saved `p153i_96rested`.
 - **The stairs (15,0):** nothing on arrival; a press E (into the edge) gives "YOU ARE AT A STAIRWAY HEADING UP. DO YOU
   CONTINUE?" YES -> ECL 97 (15,0) facing W ("YOUR PUNY SKILLS ARE NO MATCH FOR MINE"): **`p153j_97in`**.
+- **ECL3 97 walked (stretch 11 done):** (15,0) S x8 to (15,8) (`p153k_97_158`); camp Haste, Bless, Prayer, W: **id 18
+  (14,8), 6 cloud giants, won on try 1, nobody dead** (`f18.sh`, `plan97_18.txt`: NESSA's three Hold Monsters first);
+  the amulet flag [4CD3]=1 (`p153l_18won(f)`, rested `p153m_18rested`). **Id 19 (11,5), 5 driders, 4 medusae, 4
+  cockatrices: won on try 1, nobody dead** (`f19.sh`, `plan97_19.txt`; `p153o_19won(f)`). **Id 12 (4,2): "YOU HAVE
+  DETECTED A TRAP!" REMOVE, DURGIN: disabled.** Id 14 (3,2): the creatures shy back (the amulet). **Id 15 (2,2): Potions
+  +1 and +2, Bracers (AC 3, +7), Scimitar +5, Hammer +4, 130 gems, platinum** (no fight). **`takelight.py` takes only items
+  of weight <= 25: the Scimitar (40) and Hammer (50) were left and lost on leaving** (restored `p153q_97_32`, taken by
+  hand: POOL, `give2.py`, then `takepp.py GEMS` before `takepp.py`: the gems are worth more a pound; 16 gems and 255
+  platinum left, nobody could carry more). `wmfix.sh` now stops when magic items are left on the pile. **The Scimitar +5
+  won't ready for DURGIN** (fighter 9 / thief 14: the game leaves it NO) and KELVAN (his Scimitar +4 readied) is at his
+  weight limit, so the +5 rides in DURGIN's pack until town. TOMAS: Hammer +4, Bracers +7. Rested (`p153u_22_rested`).
+  **Id 27 (2,5): the golem trio, SPEAK, STEELEYE: "THE IRON GOLEMS FADE BACK INTO THE SHADOWS"** (no flag: they come
+  back each pass). **Id 31 (0,14): the magic mouth says FOOL; SPEAK, STEELEYE: "THE IRON GOLEMS MOVE ASIDE."** Then S
+  to **(0,15), the stairs up to the Sanctum: `p2start/p153z_97_stairs`** (slot H; full HP; NESSA one Hold Monsters
+  short of a full rest). The stairs prompt needs a press into the edge, as in 96 (not tried: stretch 12 next).
+  Movement: DURGIN and KELVAN carry ~3,800 platinum each (DURGIN movement 3).
 
 ## Player 152 (2026-12-10/11): the teleporter (id 8) won; town (trained, sold, banked); the castle entrance (ECL3 96) read
 
