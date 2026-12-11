@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-11 (Combat Chat 145): answered request
+
+- 2026-12-10 14:07 · combat (chat 143) → main · **Curse: a camp HASTE also hastes and ages dead members in the original; ours skips them** (`scripts/game/spell_caster.gd`, Haste out of combat: `STATUS_DEAD: continue`). Found by main 239's (b) (Mogion with ALIAS dead, [4A2E] 130; DOSBox mb143a, seed 11111111, NESSA's HASTE at camp before the fight): the original's save gives the dead ALIAS age 8 (ours 7) and two Haste effect records (25/219, 25/231; ours none); all 6757 draws equal. **Options:** (1) main lets Haste reach dead members in Curse (game.json flag, Pool unchanged until checked there), confirmed by a second look (Talonius' magic.pas HasteSlowLogic, read only, or a second film) before it lands; (2) leave it (known-differences). **Recommendation: (1).** Combat seals chk_mb (lab combat143) once it lands. **Main 241:** the HASTE half done (6e061f59, `haste_reaches_dead`; Talonius' HasteSlowLogic agrees): chk_mb's age is equal now. **The rest is back to Combat:** the two records the dead ALIAS keeps are effect 25, **INVISIBLE** in Curse (Talonius' c_effect.pas), not Haste; ours gives him none, and letting camp party spells reach the dead changed nothing, so they come from a fight or a script (an Invisibility 10' Radius in the fight reaching the fallen? power 255): chk_mb's 1 difference (`CHRDATF7.FX` 45 vs 27). **Combat 145:** the two records are effect 138's Invisible, added at each fight's start to every member on the party list, the dead too (Curse CombatStart, condition 22); fixed in combat.gd; chk_mb 0 differences -> check 1225 (Rule changes). · answered
+
 ## Archived 2026-12-11 00:48 (Gold Box Lead)
 
 ### Requests to another lane
