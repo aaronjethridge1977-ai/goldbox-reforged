@@ -52,24 +52,24 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 3.18 | B05D | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 25, 5; 24, 1; 17, 6 |  |
 | 3.18 | B14B | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
 | 3.21 | 9E6D | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
-| 3.21 | A00F | set | 25, 3 | YOU HEAR A MOANED CHANT. 'MOANDER...MOANDER.' / SUDDENLY, THE PLANT LIFE WHIPS ABOUT IN A FRENZY  / AND FORMS INTO HIDEOUS SHAPES THAT REACH FOR YOU. |
-| 3.21 | A16F | set | 26, 1 | HEAP. ONCE AGAIN, FLESH BEGINS TO CHANGE AND FLOW. THIS  / TIME, ONLY ONE PLANT THING IS FORMING, BUT IT IS VERY  / LARGE. |
-| 3.21 | A25A | set | 16, 8 | ZHENTIL KEEP. |
-| 3.21 | A2F6 | set | 19, 1; 20, 4 |  |
-| 3.21 | A369 | set | 16, 4; 17, 8 |  |
+| 3.21 | A00F | set: check 1254 (Combat 146: the ruins' second story roll, from 785's start with mog_strong) | 25, 3 | YOU HEAR A MOANED CHANT. 'MOANDER...MOANDER.' / SUDDENLY, THE PLANT LIFE WHIPS ABOUT IN A FRENZY  / AND FORMS INTO HIDEOUS SHAPES THAT REACH FOR YOU. |
+| 3.21 | A16F | set: check 1255 (Combat 146: the third story roll; 785's start with [4C26] 2, [4C06] 0) | 26, 1 | HEAP. ONCE AGAIN, FLESH BEGINS TO CHANGE AND FLOW. THIS  / TIME, ONLY ONE PLANT THING IS FORMING, BUT IT IS VERY  / LARGE. |
+| 3.21 | A25A | set: check 1256 (Combat 146: the Red Plumes' branch, first story roll, ATTACK; 788's start with [4C28] 0, [4C06] 0, mog_strong) | 16, 8 | ZHENTIL KEEP. |
+| 3.21 | A2F6 | set: check 1256 (Combat 146: the second story roll, the Zhentrim, ATTACK) | 19, 1; 20, 4 |  |
+| 3.21 | A369 | set: check 1257 (Combat 146: the third story roll; 788's start with [4C28] 2, [4C06] 0, mog_strong) | 16, 4; 17, 8 |  |
 | 4.32 | A0FA | table |  | , 33,32, [6E7C], 32] |
 | 4.32 | A270 | table |  | , 34,32, [6E7C], 32] |
 | 4.32 | A689 | set | 32, 10 | THE REST OF THE GUARDS DRAW THEIR WEAPONS AND ATTACK. /  YOU DRAW YOUR WEAPONS AND WADE INTO THE FRAY. |
-| 4.32 | B254 | set | 32, 8; 34, 5 |  |
-| 4.32 | B2EE | choice | 32, 13; 34, 8 | DO YOU DO SO? |
+| 4.32 | B254 | set: check 1251 (Combat 146: the temple front, main 243's st_tmpl) | 32, 8; 34, 5 |  |
+| 4.32 | B2EE | choice: check 1251 (Combat 146: DO YOU DO SO? NO) | 32, 13; 34, 8 | DO YOU DO SO? |
 | 4.32 | B4A0 | set: **check 1191** (Combat 143; from check 1180's end, one step N into the magistrate's office, STAY; LEAVE at the second wave) | 32, 15 | HEY YOU! GET OUTA THE MAGISTRATES OFFICE! / THE GUARDS ATTACK! |
 | 4.33 | 9F2F | table: **checks 1181, 1185** (Combat 143; from check 892's end, [4A0E] patched 0: event 2 at 2,11 on map 32, YOU ARE ATTACKED BY THE PRIESTS OF BANE) |  | , 34,32, [6E7A], 32,72, [6E7B], 72] |
 | 4.33 | A663 | table: **check 1202** (Combat 144: PARLAY HAUGHTY, DO YOU ATTACK? NO, WAIT, REINFORCEMENTS ARRIVE); **check 1185** (Combat 143; seed 22222222: the patrol roll at 2,12, THE PRIESTS APPROACH CAUTIOUSLY, COMBAT; after 9F2F, SPOTTED BY A PATROL at 2,13; found that Curse's EXIT at a multi-pick aim with nobody picked asks ABORT SPELL? at once) |  | , 32,34, [6E7A], 34,72, 1, 72] |
 | 4.34 | A538 | set | 41, 10; 39, 1; 40, 1 | THEY ATTACK! |
 | 4.34 | A740 | table: **check 1183** (Combat 143; from check 979's end, event 8 at 9,5: OGRES ATTACK!, A37D) |  |  |
 | 4.35 | 9CCD | table |  | , [6E7C], [6E7A]]  YOU ARE BEING ATTACKED BY  |
-| 4.37 | 9F2E | set | 9, 7 | 'WELCOME, MY FRIENDS.  I AWAIT YOUR ARRIVAL.  / IN THE MEANWHILE, HAVE SOME FUN WITH MY PETS.' |
-| 4.37 | A0CB | set | 32, 3; 9, 4; 72, 1 | BEFORE YOU IS A HIGH PRIEST OF BANE.  |
+| 4.37 | 9F2E | set: no check (Combat 146, mh146a: the party destroyed within seconds, mog_strong, from 1196's start by 1231's route) | 9, 7 | 'WELCOME, MY FRIENDS.  I AWAIT YOUR ARRIVAL.  / IN THE MEANWHILE, HAVE SOME FUN WITH MY PETS.' |
+| 4.37 | A0CB | set: no check (Combat 146, mh146b: the party destroyed within seconds; 1196's start with the pets' flag set) | 32, 3; 9, 4; 72, 1 | BEFORE YOU IS A HIGH PRIEST OF BANE.  |
 | 4.37 | A3E3 | set: **check 1171** (Combat 142, held until the `playout` key is pushed) | 39, 1; 37, 4; 35, 5 | A MEDUSA LOOKS UP FROM A GRISLY MEAL.  |
 | 4.37 | A651 | set: **check 1173** (Combat 142; from 1171's end: 6,9 entered seven times, ATTACK) | 40, 1 |  |
 | 4.37 | A726 | set: compared by hand (Combat 142, lab wf142b, from 1173's end, mog_strong, 22222222): the five "guards" are rakshasas, TOMAS turned on the party and killed GARRET last, THE MONSTERS REJOICE; all 3850 draws equal in ours, also a loss; no end save, so no check (11111111 lost too) | 67, 5 | THE GUARDS GET VERY STRANGE, WICKED  / SMILES ON THEIR SUDDENLY FURRY FACES. |
