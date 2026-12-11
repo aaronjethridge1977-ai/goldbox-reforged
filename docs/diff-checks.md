@@ -172,6 +172,54 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 242: checks 1203-1220 (Curse: the war-blasted sections ECL3.21, the ruins ECL6.69, leaving Hap ECL5.48, Dagger Falls' shop ECL4.37, the Wizard's Tower ECL5.51); 18 MATCH, sealed; no difference, no code change
+
+Lab `data/c242/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own
+layout and the overland marker's blink (1203 frames 4, 13; 1204 frame 3; 1211 frame 5).
+- **The Curse list 59 (503 = list 58) in one run: 503/503, EXIT 0** (4987 s, on 65fe2665): chat 241's gate cut at 326.
+- **ECL3.21's door rule, from the block:** a step at a wall of type 1, 8, 10, 12 or 15 on an event square runs the square's
+  table (Voonlar, [4A08] 0: 0xA44F / 0xA48A / 0xA4C5; Phlan, 1: 0xA500 / 0xA53B / 0xA576; the square's own x, y at 0xA3D9 /
+  0xA414): under 64 moves there, 100 asks ABOUT TO LEAVE, 128 and up is a FALSE DOOR (Voonlar's squares 3 (1,0) and 8 (2,5)).
+  The map is GEO3 block 21 (`wa321.txt`); `bfs321.py` (bfs69.py's model) matched the original key for key.
+- **1203** [lv1] `city5`: Voonlar's start 8,12, turned W: **YOU ARE ABOUT TO LEAVE. DO YOU WANT TO? NO**; again **YES**: the
+  overland. **1204** [lv2] `city6`: Phlan's start 4,13, turned E: ABOUT TO LEAVE, **YES**.
+- **1205** [lv3] `city5`: 22 steps through the doors to 1,0 N: **YOU HAVE FOUND A FALSE DOOR**.
+- **1206** [lv4] `city5`, dice 11111111: 53 steps back and forth on row 12: **YOU FIND GRAFFITI CRUDELY SCRAWLED, 'MOGION IS
+  NOT MOANDER'S CHOSEN ONE ...'** (9EAA; [4A26] 0 -> 1). ECL3.21 now 194 of 339: what is left are fights (YOU SPOT
+  MONSTERS; the plant bodies, A00F; the cultists).
+- **961 and 962 never reached a false door** (chat 229's note was wrong): their walks run a square off (the original stays
+  on the walking screen at the grab, and so does ours; ours' coverage never ran 0x9AB4). **1207** [lv5] `city7`: by
+  `bfs69.py` to 2,4 W: **YOU HAVE FOUND A FALSE DOOR** (6.69 now 209 of 325: the rest are fights).
+- **Leaving Hap (5.49's gate 3,0 north, YES) runs ECL5.48:** **1208** [akf1] check 763's end (Akabar joined, [4A5E] 0):
+  **AKABAR FROWNS AT YOU ... HE STAMPS OFF** (NPC_REMOVE). **1209** [akt1] the same with [4A5E] and [4A60] 1 (save bytes 0x2BD,
+  0x2C1), WILDERNESS: **AKABAR SPEAKS, 'YOUR HELP WAS INVALUABLE TO ME ...' HE LEAVES**. **1210** [dkd1] check 1184's end
+  (a dark elf patrol beaten: drow chain mail and long swords carried): Akabar frowns, then **AFTER A SHORT TIME IN THE
+  SUNLIGHT, YOUR DARK ELF WEAPONS AND ARMOR DECAY TO USELESSNESS** (items 94, 96, 97 destroyed). ECL5.48 now 65 of 77 (all its text).
+- **1211** [dfd1] (4.37) `city3d` with ALWYN's sling record replaced by a Drow Long Sword's (item 97, from 1184's save):
+  Dagger Falls' magic shop, EXIT, RETURN TO DAGGER FALLS: **AFTER A FEW HOURS OUT IN THE SUN, YOUR DROW ITEMS FADE TO
+  USELESSNESS** (9ADF).
+- **The Wizard's Tower (5.51, GEO5 block 51) is several floors on one map joined by stairs** (events 2-9: the facing at
+  0x9C81, up or down at 0x9C96, the landing at 0x9C6D / 0x9C77; the stairs ask when the party bumps the wall it faces; the
+  arrival square's event runs by the source stair: 2 the burly elf, 4 the toll, 6 the note, 8 the spikes). Walls: a side is
+  shut when either square's wall is set and neither has a door (`bfs551.py`, `wa551.txt`; mapdump's letters mislead here).
+- **1212** [tsp1] check 909's start (13,2 E): 9,5 E, THE STAIRS LEAD UP (5,4); 7,2: **TRIAL OF THE SPHERE**, YES, NESSA
+  enters (8,2); CONCENTRATE seven times (THE SPHERE MOVES TOWARD NESSA.IT IS NOW ONLY 41 FEET FROM NESSA: one page; toward
+  the opposing mage: two pages), **SURRENDER: SPOILS FOR THE VICTOR** (ROB 0, 40, 50), outside at 7,2.
+- **1213** [tsp2] the same to the end: **THE SPHERE REACHES NESSA, WHO IS SUCKED INTO THE SPHERE AND GONE FOREVER**
+  (NPC_REMOVE of a party member; the text stays over the walking menu).
+- **1214, 1215** [tly1, tln1] 909's start with [4A01] 0 (byte 0x203; the Player had passed it): down at 5,4 W: the dark elf's
+  toll, **WILL YOU PAY? YES**: ROB 1, 40, 125, HE TAKES SOME ITEMS (DELAY); **NO**: ANOTHER ILLUSION.
+- **1216** [nt1] check 908's start (14,2 E, the first owl bears beaten): 14,1 N down to 14,6: **'AVOIDING TOWER TRAPS'**, ALWYN
+  reads: THE PAPER THEN EXPLODES (each member hit; the full box's PRESS ANY KEY). A magic-user avoids it at 5 x [7CC9] %
+  (0x9CA0 by class), a thief at 5%. **1220** [nt2] dice 22222222, NESSA reads: **YOU AVOID READING AN EXPLOSIVE RUNE**.
+- **1217** [sp1] check 908's end (12,9 W): 9,12 W down to 0,12: **THE BOTTOM SET OF STAIRS GOES FLAT ... UPTHRUST SPIKES**
+  (each 10; NESSA's line wraps). **1218** [sp2] the same with [4A03] 1 (byte 0x207): **YOU FIND THE HIDDEN BUTTON**.
+- **1219** [bed2] 908's end: 10,11 N: **A VERY ELEGANT BEDROOM ... LOOT? YES**: the treasure, EXIT, STILL TREASURE LEFT: NO.
+- Coverage (`pos/cov242.txt`; runcov first for 1135-1149, 1191, 1197, 1198, which had none): ECL3.21 194 of 339, ECL6.69
+  209 of 325, ECL5.48 65 of 77, ECL5.51 518 -> see cov242.txt. **Left in 5.51:** the way down at 7,15 (event 1: CAVES /
+  WILDERNESS / STAY; not reached from these floors without the Dracandros and stench squares), THAT ONE CANNOT ENTER / ISN'T HEALTHY ENOUGH (a dead or sleeping member), the Trial's win (the wizard's
+  explosion: another seed), the fights.
+
 ## Chat 241: checks 1194-1198 (Curse: Zhentil Keep's arena tavern ECL4.35, the streets' wandering patrols ECL4.32, Dagger Falls' manor ECL4.37's west rooms, guards, gas spore, stains, arrow trap); 5 MATCH; held 1192 (the trial: C17), 1193 (withdrawn); one fix: a DAMAGE page shows the party list as the last hit left it, AC too
 
 Lab `data/c241/`. Each probed in DOSBox first.
