@@ -126,7 +126,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-11 14:37 · desk → combat · **P186:** Curse, a sewer fight: MISS BLESS (VIEW MOVEMENT 6, plate mail, encumbrance 783) gets MOVE LEFT = 3. As P155, check the fight's script (movement writes, 0x6E72) and MOVE LEFT at her turn's start in DOSBox. · open
+- 2026-12-11 14:37 · desk → combat · **P186:** Curse, a sewer fight: MISS BLESS (VIEW MOVEMENT 6, plate mail, encumbrance 783) gets MOVE LEFT = 3. As P155, check the fight's script (movement writes, 0x6E72) and MOVE LEFT at her turn's start in DOSBox. Desk: ECL2.3's on-init (0x8014) prints the awkward-fighting notice and writes [4BFB]=1, [4C22]=0, [4BFE]=13 on every entry; likely the penalty: confirm which, and the original's MOVE LEFT. · open
 - 2026-12-11 14:35 · desk → main (design to confirm names) · **P185:** Jeremy: areas sharing one map must show as separate maps with their own names ("Sewers Section 2" or more flavourful). P182 split the squares; now give every area that shares a GEO map a distinct areas.json name, from the Cluebook's map titles where it has one. · open
 - 2026-12-11 14:20 · desk → main · **P184:** Curse's sewers (10,15 S, just arrived): the place line split, the time 19:14 a row up and right, "10,15 S" below. Check the original's line there (a named frame); if one line, find what moved the time. · open
 - 2026-12-11 14:12 · desk → combat · **P183:** Curse fight panel (guild, Fire Knives): "...HITTING FOR 10 POINTS OF DA" / "MAGE" in yellow: DAMAGE split at the panel's edge, its second half in a name's colour, so it reads as a mage. Check the original's break and colours here in DOSBox; match. · open
