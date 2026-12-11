@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-11 11:30 (Combat Chat 147): answered request
+
+- 2026-12-11 08:10 · desk → combat · **P177:** Curse's training DO YOU WISH TO TRAIN? YES NO: NO sometimes draws as a solid white block (intermittent; Jeremy reproduced it). **08:11, Jeremy: it's the mouse hover:** with the pointer over row 24 the row turns solid white even with no menu there (Tilverton 3,12 W, the weapon shop's sign text: a white bar from the left edge to the pointer); Left/Right don't move between YES and NO. Check the lit word's draw, and the original's keys here in DOSBox. · **answered 11:30 (Combat Chat 147):** pushed; DOSBox (p177/t1, t2 from check 752's start): comma / period move the light, Enter takes the lit word, Left / Right do nothing (Talonius' Curse YesNoMenu = MenuHorizontal, read only); ours took only Y / N. The white block: the hover drew white letters over Curse's inverse lit word and lit row-24 words no longer drawn; now it lights in the game's highlight, only while the word is still drawn.
+
 ## Archived 2026-12-11 10:06 (Combat Chat 147): answered request
 
 - 2026-12-11 07:55 · desk → combat · **P175:** Curse's ADD > POOL lists every member of every Pool saved game (~50 lines for Jeremy) and draws them all from row 2 down (`party_menu.gd` "add": no page), over the frame and the ADD A CHARACTER: row (his screenshot described in plans/jeremy-feedback.md P175). Check what the original does with more names than rows in DOSBox; match. · **answered (Combat Chat 147, pushed 10:06):** the original pages it (DOSBox, Curse with 30 Pool .CHA files: TEST10-30 and ADD NEXT EXIT; N: the last 21, PREV; Talonius' MenuVertical (1, 2, 38, 22), read only); ours now the same (Rule changes). · done
