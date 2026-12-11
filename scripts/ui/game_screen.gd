@@ -287,7 +287,7 @@ func menu_line(row: int, items: Array, col: int = 0, selected: int = -1) -> void
 		else:
 			text(c, row, s.substr(0, 1), WHITE)
 			text(c + 1, row, s.substr(1), WHITE if i == selected else GREEN)
-		_menu_hits.append([row, c, c + s.length() - 1, s, s.substr(0, 1)])
+		_menu_hits.append([row, c, c + s.length() - 1, s, s.substr(0, 1), _word_pixels(row, c, s.length())])
 		c += s.length() + 1
 		i += 1
 
@@ -318,7 +318,7 @@ func menu_words(row: int, col: int, s: String, selected: int = -1) -> void:
 		else:
 			text(c, row, w.substr(0, 1), WHITE)
 			text(c + 1, row, w.substr(1), WHITE if i == selected else GREEN)
-		_menu_hits.append([row, c, c + w.length() - 1, w, w.substr(0, 1)])
+		_menu_hits.append([row, c, c + w.length() - 1, w, w.substr(0, 1), _word_pixels(row, c, w.length())])
 		at = end
 		i += 1
 
@@ -525,19 +525,38 @@ func update() -> void:
 	_show()
 
 
-## The picture with the menu word under the pointer lit (all white, as the highlighted item).
+## The picture with the menu word under the pointer lit as the highlighted item (white; Curse's in inverse). P177
+## (Jeremy, 0.1.9, Curse): white letters over Curse's inverse lit NO drew a solid white block, and a row redrawn with no
+## menu (Tilverton's weapon shop sign on row 24) still lit its old words: a word lights only while it is still drawn.
 func _show() -> void:
 	var shown := img
 	var hit := _hit_at(_hover)
-	if not hit.is_empty() and MouseInput.on():
+	if not hit.is_empty() and MouseInput.on() and _unlit != null and _word_still_drawn(hit):
 		shown = _unlit.duplicate()
 		var keep := img
 		img = shown
-		text(hit[1], hit[0], hit[3], WHITE)
+		if inverse_highlight():
+			text_inverse(hit[1], hit[0], hit[3], WHITE)
+		else:
+			text(hit[1], hit[0], hit[3], WHITE)
 		img = keep
 	elif _unlit != null:
 		shown = _unlit
 	texture = ImageTexture.create_from_image(shown)
+
+
+## The pixels of a menu word's cells as drawn (to tell whether it is still on the screen).
+func _word_pixels(row: int, col: int, n: int) -> PackedByteArray:
+	return _word_pixels_in(img, row, col, n)
+
+
+func _word_still_drawn(hit: Array) -> bool:
+	return hit.size() < 6 or _word_pixels_in(_unlit, hit[0], hit[1], String(hit[3]).length()) == hit[5]
+
+
+func _word_pixels_in(im: Image, row: int, col: int, n: int) -> PackedByteArray:
+	var r := Rect2i(col * 8, row * 8, n * 8, 8).intersection(Rect2i(0, 0, im.get_width(), im.get_height()))
+	return im.get_region(r).get_data() if r.size.x > 0 else PackedByteArray()
 
 
 ## Row 24's first menu word (the one a double click on a list line chooses).
