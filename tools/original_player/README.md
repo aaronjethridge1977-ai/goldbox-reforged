@@ -1316,6 +1316,32 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 154 (2026-12-11): the readiness check (trained in town by the Sanctum's gateway); the Sanctum (ECL3 98) and the Dreadlord's level (99) read
+
+- Lab `~/gbr/player_lab/p154/` (copied from p153, paths changed). New: `shot.py` (a screenshot), `litm.py` (the lit
+  party row), `litrow2.py` (lit text rows), `cplan98.py` (cplan97.py on GEO3 98), `ecl3_98.txt`, `ecl3_99.txt`, `map98.txt`.
+- **The readiness check (the plan's row 12, *code*: the rebuild's experience tables; caps: fighter, cleric, magic-user,
+  ranger 15):** GARRET F15, VALA F15, TOMAS C15 capped; **ALWYN C14 (1,898,747 > 1,575,001), NESSA MU14 (2,170,745 >
+  1,875,001), KELVAN R13 (1,804,608 > 1,625,001) due**; DURGIN F9 (dwarf limit)/T14. **The Scimitar +5 does ready for
+  DURGIN once his Long Sword is unreadied** (*seen*: the mirror and the sword fill both hands and the game refuses
+  silently, as Player 150 saw with shields): readied, damage 1d8+11. Movement: DURGIN 3 and KELVAN at their limit from
+  the platinum (banked below).
+- **The way to town (*code*, ECL3 98 0x986D; Cluebook p.49, 26):** the Sanctum's own gateway at **(12,11)** goes to the
+  Well (12,3) while [4C63] (the Well's dragon dead, 255) is set; the Well's portal 14 (12,3) comes back to (12,11).
+  From the stairs (0,15): `EEENNNEEEEESSS` (to (8,15)), `E` onto (9,15): **the lich's image (98 id 7): LET LICH ATTACK
+  FIRST** (the meteor storm is harmless, 5,000 XP, the image is gone); then `ENEEENNN` to (13,11), `W` onto the gateway.
+  No other event on the way (the ambient "THE COLD IS INTENSE" texts). The Well: `GEO=GEO1 BLK=33 tgo.sh 1 1 7,1 8,1 4,1
+  11,1 14,1 3,3 12,3`, the town portal (1,1) -> town (3,0).
+- **Town:** the hall (7,6): "ARE YOU PREPARED" Y; TRAIN CHARACTER (Down from the lit function; check with `litrow2.py`:
+  an Up from CREATE wraps to EXIT TO DOS), Enter, then PICK starts on the member lit before (`litm.py`), Down to the
+  member, Enter, Y. **ALWYN cleric 15 (74 -> 76 HP), NESSA magic-user 15 (learnt Delayed Blast Fireball; the page offered
+  Prot. Good, Shocking Grasp, Dispel Magic, the 10' protections, Charm Monsters, Remove/Bestow Curse, Disintegrate, Stone
+  to Flesh, Flesh to Stone, DBF, Power Word Stun), KELVAN ranger 14 (98 -> 100).** BEGIN ADVENTURING. The Vault (7,9):
+  DEPOSIT, POOL (KELVAN then movement 9, encumbrance 951). `p2start/p154c_town_trained` ((7,7)).
+  Rested (memorizing only, `rr2.sh`; `refill.py` now queues NESSA's Delayed Blast Fireball and a second Globe: one
+  Globe went in, the slots are full) -> `p154d_town_rested`. Back: the archway (3,0), the Well's (12,3) portal ->
+  **the Sanctum (12,11) facing E: `p2start/p154e_98_back`** (slot H; full HP and spells; everyone at the chart's level).
+
 ## Player 153 (2026-12-11): back to the castle gates; VALA's CON restored; the castle entrance (ECL3 96): Sargatha won
 
 - Lab `~/gbr/player_lab/p153/` (copied from p152, paths changed).
