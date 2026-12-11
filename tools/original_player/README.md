@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 151 (2026-12-10): USE in the lab (wands, necklaces); the castle guards (id 33) won
+## Player 151 (2026-12-10): USE in the lab (wands, necklaces); the castle guards (id 33) won; stretch 10 done (Oswulf)
 
 - Lab `~/gbr/player_lab/p151/` (copied from p150, paths changed). The Lead's 12:36 answer: wands with real turns.
 - **Who can ready a wand (*seen*, ECL3 82, VIEW ITEMS READY):** the ranger KELVAN and the thief DURGIN can, **once their
@@ -1345,6 +1345,25 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   (2,8) broken six times running (rr.sh walks on unrested). VALA died to remorhaz once (reloaded).
 - **Id 35 (1,14), 4 white dragons + 5 cloud giants: won on try 1 in two rounds, nobody down** (Hold Monsters, the
   necklaces and wands; `plan35x.txt`). Saves `p151e_at35` ((14,8) facing E), `p151f_35won`, `p151f_35wonr` (rested).
+- **Id 47 (9,0) P1, three ancient (red) dragons: won on try 1, nobody down** (camp Resist Fire on all seven by `prep.sh`'s
+  new `XBUFF="CASTER:SPELL_NAME@TARGET ..."`; Hold Monsters, Cones of Cold, Ice Storms, DURGIN's wand; `plan47.txt`).
+  After it every wanderer was the castle guards: **of about ten, 3 won**, the rest lost and reloaded (the drive's loop).
+  Faults fixed on the way: KELVAN's first Wand of Fireballs ran dry and vanished: **`use.py NAME+` readies a spare of the
+  same name in the combat item menu (R) and uses it** (`USE WAND+:FIREBALL`; *seen*: the swap and the use in one
+  turn); NESSA with no CAST uses her Wand of Paralyzation; **ctl.py acts only on a name panel read twice alike** (NESSA
+  meleed once: the panel lagged the turn change and turn.py read the new actor).
+- **Id 4 (1,1) P1: 5 white dragons + 4 cloud giants, then "HUGE WHITE DRAGONS CHARGE YOU!" (3 ancient dragons), no camp
+  between: both won on try 1, nobody down** (Resist Cold on three; Fireballs, wands, necklaces; `plan4.txt`).
+- **Id 41 (10,15), three ancient (red) dragons: won on try 1** (as 47; TOMAS unconscious).
+- **Id 52 (15,14) from (15,15) N: 3 white dragons + 5 cloud giants (they breathe before the first menu), then "THE BLACK
+  CIRCLE BREAK OFF THEIR ATTACK ON OSWULF AND CHARGE!" (the castle guards' band): both won on try 1, nobody dead**
+  (ALWYN unconscious): wave 2 by `plancg.py` (holds first) + `planx_w.txt` + NESSA's wand. "THE SINGLE MAN WHO WAS
+  FIGHTING BEFORE HAS DISAPPEARED."
+- **Oswulf's spirit (15,13), N from (15,14):** VALA knows him; the staff glows; **journal entry 56**; 571 XP each; **the
+  Silver Long Sword +5 and Silver Shield +5**: nobody could lift them (platinum): **POOL, give both to GARRET, then
+  `takepp.py`** (125 platinum left). GARRET readied both: **AC -3 -> -9**, THAC0 -2, movement 6. **Stretch 10 done.**
+  Saves `p151h_at47`, `p151i_47won`(r), `p151k_at4`, `p151l_4won`(r), `p151n_at41`, `p151o_41won`(r), `p151q_at52`,
+  `p151r_52won`(r), **`p151s_oswulf`** (slot H: (15,13) facing N, rested, HP not full).
 
 ## Player 150 (2026-12-10): the Eastern Crevasses (ECL3 82) read and walked; the castle guards' set fight 5 of 5 lost
 
