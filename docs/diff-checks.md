@@ -172,6 +172,36 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 243: Combat's check 1200 made steady; starts for Combat's 19:13 request; checks 1227, 1229-1231 (Curse: the Wizard's Tower ECL5.51, Dagger Falls' manor ECL4.37); 4 MATCH, sealed; no new difference, no code change
+
+Lab `data/c243/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own layout (34 frames).
+- **Check 1200's [7F79] (Combat 144's 18:59 request): no writer to fix.** [7F79] at 1200's end is 4.34's after-scene roll (89D4
+  RANDOM 99; under 15 is YOU ARE ATTACKED BY A BAND OF MINOTAURS AND PRIESTS). THE BOND OF FZOUL FADES sets ANIM_REQUEST
+  ([4CFF] 255 at 8365): while that page waits the original tints the picture with Random(256) pairs, as many as the wall time
+  allows (hw144a: a 240 s stall, 4.39 million draws in its trace; its last draw n=100 -> 59 = the save's byte), and ours tints on
+  its own generator (known-differences, Curse: listed by main 195). Two original runs from 1200's start (4 s and 15 s at that
+  page) leave it with seeds 0b993db3 / 16cf545d; reseeded 11111111 after its Enter, both save [7F79] 70 and 1200 MATCHES against
+  either (`data/c243/cd/1200`). Combat moves the keys and orig over and seals.
+- **Starts for Combat's 19:13 request** (`data/c243/starts243.txt`, each seen in the original): the bond's compulsion (4.33 8B41,
+  PARLAY at a patrol, RANDOM 99 < 10: 1202's start, reseed 10000018 at the menu); 4.34's YOU WAKE UP IN A CONFUSION OF VOICES is
+  **unreachable in play** (4.34 is entered only by 4.33's 8A22, which writes [4CE3] 1 at 8A1C just before): made start `wk33`
+  (1200's end, [4CE3] 0, [4BF2] 33, so the load runs the init); B254 / B2EE are 4.32's **temple-front fights** (event 5 at 1-3,7:
+  PRIESTS OF BANE RUSH, COMBAT 9954; won, REINFORCEMENTS ... DO YOU DO SO? NO, COMBAT 99EE), not street encounters: 735's start.
+- **1227** [nd4] `nd0` (1216's start, GARRET dead): WHO WILL READ THE NOTE? GARRET: **THAT ONE ISN'T HEALTHY ENOUGH** (the line is
+  cleared by WHO's prompt at once: nothing shows, in both), ALWYN reads; the explosion's pages, GARRET's turn a page with no line
+  and no draw.
+- **1229** [td4] `td0` (1212's start, GARRET dead): WHO WILL ENTER THE ROOM? GARRET: **THAT ONE CANNOT ENTER**, PRESS ENTER, WHO
+  again with the light still on GARRET; NESSA enters, CONCENTRATE to the end (gone).
+- **1230** [tw5] 1212's start, **DICE CCCCCCCC** (from `trial.py`, the Trial's rule fitted to 1229's rounds): CONCENTRATE four times
+  (29, 18, 7 feet): **AS THE SPHERE REACHES THE RED WIZARD ... EXPLOSION**, THE CHESTS LINING THE WALLS CONTAIN MANY VALUABLES, the
+  treasure left (EXIT, NO).
+- **1231** [sw2] `sw0` (1196's start with the stairway's three fights' flags set, DICE 22222222): the west stair to 6,2; 8,2's
+  locked door N PICKed, back onto 8,2 facing S and a step into the wall: the passage to 11,0 (the pre-move vector 815C); the **NE
+  circular stairway**: 12,0 UP? YES, UP four times to 15,0, DOWN? YES, DOWN three times to 12,0 (DOWN at 15,1 keeps the party at
+  15,1 and shows 14,2's menu, as the block says), UP? NO.
+- Coverage left: 5.51's ALIAS / DRACANDROS lines and the HELM OF DRAGONS (fight-bound), 4.37's fights (Combat's), 3.21's two fight
+  texts.
+
 ## Chat 242: checks 1203-1224 (Curse: the war-blasted sections ECL3.21, the ruins ECL6.69, leaving Hap ECL5.48, Dagger Falls' shop ECL4.37, the Wizard's Tower ECL5.51); 22 MATCH, sealed; no difference, no code change
 
 Lab `data/c242/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own
