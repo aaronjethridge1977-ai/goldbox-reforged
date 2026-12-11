@@ -1316,6 +1316,36 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 153 (2026-12-11): back to the castle gates; VALA's CON restored; the castle entrance (ECL3 96): Sargatha won
+
+- Lab `~/gbr/player_lab/p153/` (copied from p152, paths changed).
+- **The Lead's 06:06 rule in the drive:** `cwalk82.sh` keeps a won wanderer with one member dead (status 6, not VALA):
+  `wmfix.sh`, then **`raise.sh TAG`** (the living cleric holding RAISE DEAD casts it from camp; on a failed raise the
+  pre-fight H, kept in `hbak/`, is put back and the drive reloads). None was needed on this walk.
+- **A fault that threw away won wanderers (*seen*):** a fight whose foes are all at 0 HP can still sit on the combat
+  menu (or an open AIM); `after.sh` then took nothing, `save.sh` failed (SAVE FAILED in the cwalk log), and
+  `fixretry.sh`, which starts by reloading H, went back to before the fight. Player 152's "hours a stretch" was partly
+  this. `wmfix.sh` now ends the fight again (endfight, after) while the menu shows, and stops (exit 1) instead of FIXing
+  from a stale H when the save fails.
+- **The walk** (`drive82q.sh 15 11`, from (8,8) then (1,14)): six wanderer rounds won (the castle guards' bands among
+  them), nobody dead; rests broken at (5,14) and (12,8) (six tries each), fine elsewhere; **arrived (15,11) 08:58**.
+- **CON (Jeremy via the Lead, 07:52: no CON loss from Raise Dead is kept):** the audit found VALA only (18 -> 17 over
+  Player 141's and 146's raises; max HP 100 -> 91 at the second). **`confix.py NAME CON DHP`** edits slot H's record
+  (CON pair +0x18/+0x19, max HP +0x70, HP +0x1B5) with DOSBox stopped; then reload. VALA: CON 18/18, max HP 106 ->
+  **`p2start/p153d_gates_con`**. `raise.sh` now does the same after any raise (the pre-fight save's CON and max HP;
+  `raise_stats.txt` logs before and after).
+- **ECL3 96:** YES at the gates: "THE SPIRIT OF OSWULF BLESSES YOU", then (0,8) facing E (journal 29).
+  **Sargatha met on the first step** (1,8): SIGN / READ / REFUSE / ATTACK MEDUSA (a vertical SELECT). **The horde is
+  4 cockatrices, 4 storm giants, 6 medusae** (not basilisks). Lost five times (a wipe by gaze with four members'
+  mirrors unreadied; then with mirrors readied, wins with 2-4 dead or stoned): **the storm giants are the danger**
+  (a Lightning Bolt kills NESSA before she acts; then their melee). **Won with nobody dead when NESSA's first two casts
+  are Hold Monsters on the giants** and the fighters go for them (`plan96h.txt`, `sarg2.sh`); the cockatrices and
+  medusae fall to the necklaces and melee. Mirrors: GARRET, TOMAS, KELVAN, DURGIN readied theirs (GARRET's Silver
+  Shield +5 and TOMAS's shield off; KELVAN's and DURGIN's wands unreadied): `p153f_96_mirrors`.
+  The won meeting came on the way from (8,8) (`sarg2.sh`: the alcove (8,9) WAIT -> (8,10), then S S W S S S E; a
+  first meeting there at (8,12) was lost). Saves `p153e_96in`,
+  `p153g_96_88` ((8,8), not met), `p153h_sargwon(f)` ((8,15)).
+
 ## Player 152 (2026-12-10/11): the teleporter (id 8) won; town (trained, sold, banked); the castle entrance (ECL3 96) read
 
 - Lab `~/gbr/player_lab/p152/` (copied from p151, paths changed).
