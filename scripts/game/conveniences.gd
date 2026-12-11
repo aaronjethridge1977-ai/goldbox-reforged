@@ -1,7 +1,8 @@
 class_name Conveniences
 extends RefCounted
 ## The Conveniences (QoL; Jeremy, ideas Decisions 2026-12-05 07:47; built in main chat 201 to the recommendations in
-## docs/conveniences.md, the Lead's 13:45 go): three switches a saved game keeps, every one off in a new game.
+## docs/conveniences.md, the Lead's 13:45 go): three switches a saved game keeps. A new game has FULL EXPERIENCE KEPT
+## on, the other two off (Jeremy, 2026-12-11 16:45; was all off); a save's stored choice wins.
 ##   identify  AUTO IDENTIFY: an item taken from a treasure or bought shows its true name and bonus at once (record
 ##             byte 53 cleared, the name cached again, as the shop's paid ID does), cursed items too; free.
 ##   keep_xp   FULL EXPERIENCE KEPT: training doesn't cut the experience to one point short of the level after next,
@@ -9,17 +10,36 @@ extends RefCounted
 ##   anywhere  LEVEL UP ANYWHERE: on the walking screen a member whose experience reaches a level trains at once by
 ##             the game's own rules (hit points, spells, a magic-user's pick), no hall, no fee. Independent of
 ##             keep_xp: with it off the cut is as the hall's.
-## Kept in the save's companion (.GBR [qol] "conveniences") and in the quick save; a save without one, a new game and
-## every lab run (checks, regress, key replays: OriginalBugs.lab_run) have them all off. GBR_CONVENIENCES (a comma
-## list of the names above) sets them for a test run, lab or not.
+## Kept in the save's companion (.GBR [qol] "conveniences") and in the quick save; a save without one and every lab
+## run (checks, regress, key replays: OriginalBugs.lab_run) have them all off. GBR_CONVENIENCES (a comma list of the
+## names above) sets them for a test run, lab or not. Changed in the game's SETTINGS (Esc or K on the walking screen,
+## scripts/ui/game_settings.gd; the separate CONVENIENCES screen joined it, Jeremy 2026-12-11 16:45).
 
 const NAMES := ["identify", "keep_xp", "anywhere"]
+
+## Each switch's line in SETTINGS: its name, then its help (green) and the original's way (cyan).
+const ITEMS := [
+	["identify", "AUTO IDENTIFY", [
+		"AN ITEM TAKEN FROM A TREASURE OR BOUGHT SHOWS ITS TRUE NAME AND BONUS AT ONCE, CURSED ITEMS TOO. FREE.",
+		"THE ORIGINAL: 200 GP AT A SHOP'S ID."]],
+	["keep_xp", "FULL EXPERIENCE KEPT", [
+		"TRAINING KEEPS ALL THE EXPERIENCE; ONE TRAIN TAKES EVERY LEVEL IT REACHES, 1000 GP EACH. ON IN A NEW GAME.",
+		"THE ORIGINAL CUTS IT TO ONE POINT SHORT OF THE LEVEL AFTER NEXT."]],
+	["anywhere", "LEVEL UP ANYWHERE", [
+		"A LEVEL IS TRAINED AS SOON AS THE EXPERIENCE REACHES IT, ON THE WALKING SCREEN: NO HALL, NO FEE.",
+		"THE ORIGINAL TRAINS ONLY AT A HALL, FOR 1000 GP."]],
+]
 
 static var _on := {}
 
 
 static func reset() -> void:
 	_on = {}
+
+
+## A new game's switches: FULL EXPERIENCE KEPT on, the others off (Jeremy, 2026-12-11 16:45).
+static func new_game() -> void:
+	_on = {"keep_xp": true}
 
 
 static func on(name: String) -> bool:
@@ -47,12 +67,11 @@ static func anywhere() -> bool:
 	return on("anywhere")
 
 
-## For the save's companion: the switches that are on.
+## For the save's companion: every switch, on or off (an off one is kept as false, so a later default can't turn it on).
 static func to_save() -> Dictionary:
 	var out := {}
 	for n in NAMES:
-		if bool(_on.get(n, false)):
-			out[n] = true
+		out[n] = bool(_on.get(n, false))
 	return out
 
 
