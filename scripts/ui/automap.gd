@@ -75,6 +75,7 @@ var _g: GameScreen                 # the overlay: a transparent 320 x 200 pictur
 
 
 func _ready() -> void:
+	_live = self
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	enabled = load_enabled()
@@ -97,7 +98,6 @@ func _process(_delta: float) -> void:
 		full_open = false
 		# _draw doesn't run while hidden: the place line no longer makes room for the window (Combat Chat 58: the
 		# camp drew CAMPING above the time; DOSBox "E 17:04 CAMPING" on one row).
-		mini_shown = false
 
 
 ## Where the party is now; marks the square visited. `walls`: the 3D view's pictures when the view has just been
@@ -250,7 +250,37 @@ func from_save(d: Dictionary) -> void:
 
 
 var _shown := ""                   # what the overlay shows now: it is repainted only when this changes
-static var mini_shown := false     # P78: the mini-map's window is up (GameScreen.draw_walk moves SEARCH above it)
+## P78: GameScreen.draw_walk moves SEARCH (and a long line's time) above the mini-map's window while it is up.
+## P187 (Jeremy, Curse: "W 14:20 SEAR" with the window up in a Tilverton building): the walking screen asked a flag the
+## window's last repaint set, and the window repaints a frame after the walking screen is drawn: after a camp, a shop, a
+## picture or the full map the line was drawn for the window's old state and kept until the next step. mini_up() asks
+## the window's own test now. mini_blocked: a screen drawing the walking layout under its own (the shop, the temple,
+## the camp's menu) keeps the line whole.
+static var mini_blocked := false
+static var _live: Automap = null
+
+
+static func mini_up() -> bool:
+	if mini_blocked or _live == null or not is_instance_valid(_live):
+		return false
+	return _live._mini_fits()
+
+
+## Whether the mini-map's window is drawn now (or at this frame's repaint).
+func _mini_fits() -> bool:
+	if not (enabled and map != null and gate.is_valid() and bool(gate.call())):
+		return false
+	return mini_open and not full_open and _mini_top() <= 12
+
+
+## The window's top rope: under the last party row, row 10 at the highest.
+func _mini_top() -> int:
+	return maxi(4 + maxi(party_rows, 6), 10)
+
+
+func _exit_tree() -> void:
+	if _live == self:
+		_live = null
 
 
 func _draw() -> void:
@@ -263,7 +293,6 @@ func _draw() -> void:
 		return
 	_shown = what
 	_g.img.fill(Color(0, 0, 0, 0))
-	mini_shown = false
 	if enabled and map != null and visible:
 		if full_open:
 			_draw_full()
@@ -274,10 +303,9 @@ func _draw() -> void:
 
 ## The mini-map's window: cols 29-39, its top rope under the last party row, the bottom rope row 16.
 func _draw_mini() -> void:
-	var top := maxi(4 + maxi(party_rows, 6), 10)        # the first free row under the list
+	var top := _mini_top()        # the first free row under the list
 	if top > 12:
 		return
-	mini_shown = true
 	_rope_box(29, top, 39, 16)
 	var inner := Rect2i(30 * 8, (top + 1) * 8, 9 * 8, (15 - top) * 8)
 	_g.img.fill_rect(inner, Color.BLACK)
