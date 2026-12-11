@@ -1350,6 +1350,18 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   journal 67). Rest interrupted: guards (medusae, + driders or storm giants). **The stairs up: (15,0) -> ECL 97.**
   **`cplan96.py 0 7 1 15 0`: E along the corridor to (8,7), S, the alcove (8,9) -> (8,10), S to (7,15), E (9,15)
   -> (13,0), E to (15,0): no set fight and no trap** (only Sargatha on the way); the Cluebook's 15 -> 16 -> 23.
+- **ECL3 97, the middle level** (*code*, lab `ecl3_97.txt`; Cluebook pp.46-48): arrives at (15,0) facing W; **the
+  stairs up to the Sanctum (98) at (0,15)**. The golems (24-27, 31 in the Cluebook) ask SPEAK FLEE ATTACK; SPEAK, then
+  the word from `.lab` (the code compares one string; the magic mouth's word makes them attack). Traps (DETECT:
+  LEAVE REMOVE SET IT OFF; ceiling, floor, ballista 6d6); "DON'T PULL THIS LEVER": NO; "PROCEED NO FURTHER":
+  RETREAT; Sargatha's corner: WAIT, never GIVE CHASE (NEW_ECL 64). The storm giants' PARLAY sells a false map.
+- **Back to the castle gates** (the Well's (14,7) portal -> ECL3 82 (12,3) facing W, *code* 0x8200; `dplan82.py`:
+  119 id-0 steps to (15,11)): `drive82q.sh` (drive82.sh with `RRN=n` rest tries). **Rests in 82 fail most of the
+  time** (three tries at (0,15) and (8,8) broken again and again; a failed rr leaves its interrupting band on screen
+  for the next round), and **the castle guards' wanderer band (6 dread guards, 2 legion wizards) killed members in 5 of
+  7 meetings this run** (won each time, but a cleric or two dead: reloaded). `RRN=0` (FIX only) walked on with spent
+  spells and lost two members to cloud giants and mastodons: don't. Stopped at (8,8) (slot H = `p152l_88_ready`:
+  full HP and spells), 90 id-0 steps from the gates. Saves `p2start/p152a`-`p152m*`; `p152h_town_ready`.
 
 ## Player 151 (2026-12-10): USE in the lab (wands, necklaces); the castle guards (id 33) won; stretch 10 done (Oswulf)
 
