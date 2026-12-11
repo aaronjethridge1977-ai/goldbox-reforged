@@ -4213,6 +4213,15 @@ func _on_camp_closed() -> void:
 		# still set); its load runs the init and the pass again. F2 at the menu the pass leaves saves that memory.
 		_pass_mem = [mem_before, hi_before, _vm.moves]
 	_camp_reruns = false
+	if _arrival_pending and _vm.ecl != null and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]:
+		# Combat Chat 147: an arrival's init that ends in PROGRAM 9 goes on to the on-move and the square's event once the
+		# camp closes (Talonius' Curse eclvm.pas EclProgram 9 then EclExit, NewEclDone's entries 1 and 2, read only;
+		# DOSBox, lab rs147e keys #993-994: 4.35's init camps, EXIT, then the move entry's OYEZ). Ours stayed walking.
+		_arrival_pending = false
+		if not _arrival_event(_arrival_after_init):
+			_after_vm()
+		_show()
+		return
 	_show()
 
 
