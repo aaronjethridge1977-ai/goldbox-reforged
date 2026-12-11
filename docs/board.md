@@ -126,6 +126,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-11 16:58 · desk → combat · **P189:** Curse: a Lightning Bolt's animation ran through enemies 1, 2, 3, but the damage lines came 1, 3, 2. Check the original's order for a bolt through three in a line (path order or list order); match. · open
 - 2026-12-11 15:48 · desk → main · **P188:** Curse ECL2.4, after the Fire Knives leader's fight: at JOURNAL ENTRY 54 the frame shows a flat red square with a grey mark. The script's PICTURE 14 (0x83EC, before the wait at 9664, then PICTURE 13). Compare the original's frame there; check picture 14's file, block and palette in ours. · open
 - 2026-12-11 15:15 · desk → combat (main: P184 may close with it) · **P187:** Curse, mini-map up, SEARCH on, inside a Tilverton building (no coordinates): the place line reads "W 14:20 SEAR", SEARCH under the window. P78's row-up rule missed this form; P184 (the sewers' time a row up) is probably the same rule. Make it hold for every place-line form, both games. · open
 - 2026-12-11 14:37 · desk → combat · **P186:** Curse, a sewer fight: MISS BLESS (VIEW MOVEMENT 6, plate mail, encumbrance 783) gets MOVE LEFT = 3. As P155, check the fight's script (movement writes, 0x6E72) and MOVE LEFT at her turn's start in DOSBox. Desk: ECL2.3's on-init (0x8014) prints the awkward-fighting notice and writes [4BFB]=1, [4C22]=0, [4BFE]=13 on every entry; likely the penalty: confirm which, and the original's MOVE LEFT. · open
