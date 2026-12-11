@@ -112,6 +112,7 @@
 	"sheet_coin_col": 21, "_sheet_coin_col": "The camp sheet's coin list menu starts at column 21: Curse's viewchar.pas passes ' Select' with a leading space (DOSBox, main chat 198, lab ck94 frames 3, 5, 7).",
 	"camp_keeps_square": true, "_camp_keeps_square": "Making camp and saving leave the square's byte (0xC04F) as the last step, load, refresh or script switch left it (main chat 225, check 902: 4.35's init moves the party without a refresh; the save keeps 1,1's 147; Talonius' Curse NewEclDone, read only).",
 	"missile_plural_skip": [135], "_missile_plural_skip": "An arrow or quarrel stack whose word 49 is one of these gets its s on the first word by the other rules, as with Silver (0xB1): 12 BLESSED QUARRELS (Talonius' Curse PrintItemString, read only; main chat 225, check 901).",
+	"pic_load_blanks_bottom": true, "_pic_load_blanks_bottom": "Loading a PIC animation blanks row 24 until a menu draws there (EclVM PICTURE clears row24_left; main chat 246: Talonius' portrait.pas LoadAnimation, DOSBox at 6.64's elfish spirit and 2.4's PICTURE 13).",
 	"picture_drops_keys": true, "_picture_drops_keys": "A PICTURE that loads drops the keys typed ahead (EclVM.keys_dropped; main chat 198).",
 	"coin_menu": ["SELECT", "EXIT"], "_coin_menu": "The treasure's coin list: SELECT EXIT, the lit coin inverse (main chat 198, check 737; Talonius' Curse money.pas TakeMoneyMenu, read only; DOSBox: the temple's bedroom).",
 	"shop_place_line": true,
