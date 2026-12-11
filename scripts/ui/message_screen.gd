@@ -1,7 +1,7 @@
 class_name MessageScreen
 extends Control
-## P58, THE MESSAGE LOG's screen (QoL; Jeremy's Q43, 2026-11-28 07:28: the mockup as drawn). H or Esc on the walking
-## screen opens it (main.gd); the lines are MessageLog's (scripts/game/message_log.gd).
+## P58, THE MESSAGE LOG's screen (QoL; Jeremy's Q43, 2026-11-28 07:28: the mockup as drawn). H on the walking
+## screen opens it (main.gd; Esc too until P178 gave Esc to SETTINGS); the lines are MessageLog's (scripts/game/message_log.gd).
 ## The list (rope at row 16): the areas the party has had text in, newest first: the name, its newest line's time (the
 ## time today, else the day), how many lines; twelve to a page. The box under the rope shows the lit area's newest line.
 ## VIEW (V or Enter) opens the lit area; EXIT (E, Esc or H) goes back to walking. Up / Down / Home / End move the light.

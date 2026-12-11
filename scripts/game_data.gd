@@ -228,7 +228,7 @@ static func list_files(path: String, extension: String = "") -> PackedStringArra
 ## Pool's); another game's in [qol_<id>], and a switch it has never set reads Pool's (so a new game starts with the
 ## player's choices, and the lab's and the checks' settings files, which write [qol], serve every game). The display,
 ## the mouse, the sound, RECORD MY GAME and the save list's look are the player's, not a game's: kept in [qol] for all.
-const GLOBAL_SETTINGS := ["fullscreen", "fullscreen_scale", "mouse", "sound", "record_game", "savelist"]
+const GLOBAL_SETTINGS := ["fullscreen", "fullscreen_scale", "mouse", "sound", "volume", "record_game", "savelist"]
 
 
 ## The settings file's section that keeps switch `key` for the open game.

@@ -562,6 +562,7 @@ static func setting_value(id: String) -> int:
 		"monsters": return int(SmartQuick.monsters_on())
 		"fullscreen": return int(DisplayMode.load_on())
 		"sound": return int(Speaker.on())
+		"volume": return Speaker.level() - 1      # P178 (main chat 245): 1-10 as values 0-9
 		"mouse": return int(MouseInput.on())
 		"rememorize": return int(Rememorize.on())
 		"aimskip": return int(CombatScreen.skip_party_on())
@@ -591,6 +592,7 @@ static func change_setting(id: String) -> void:
 		"monsters": SmartQuick.save_monsters(not SmartQuick.monsters_on())
 		"fullscreen": DisplayMode.toggle(Engine.get_main_loop() as SceneTree)
 		"sound": Speaker.save_on(not Speaker.on())
+		"volume": Speaker.save_level(Speaker.level() % Speaker.VOLUME_STEPS + 1)
 		"mouse": MouseInput.save_on(not MouseInput.on())
 		"rememorize": Rememorize.save_on(not Rememorize.on())
 		"aimskip": CombatScreen.save_skip_party(not CombatScreen.skip_party_on())
