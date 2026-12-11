@@ -1316,6 +1316,30 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 155 (2026-12-11): Sargatha's ambush in the Sanctum (ECL3 98 (2,10)): five losses, to the Lead
+
+- Lab `~/gbr/player_lab/p155/` (copied from p154, paths changed). New: `sarg98.sh` (prep.sh with `$XBUFF`, then
+  here.sh with `plan98s.txt`; tries `$T0..$1`; logs `s98.log`, `f_s98_tN.log`). Player 154's newest save is
+  **`p154g_98_oswulf`** ((8,9), after the lightning door, the SILVER door and OSWULF; not (12,11) as the Lead's note
+  had it); its README route from (8,9) is wrong: **(8,9) S is a wall; `cplan98.py 8 9 2 2 10` gives `W S WWWWW`**.
+- **The ambush (*code*, 98 0x9701):** on the step onto (2,10), while [4CDC] bit 32 is clear: Sargatha (mon 93), 6
+  dread guards (73), 4 cockatrices (1), 4 Banite priests (71); won sets the bit. No talk, no choice; the only way to the
+  GOLD door (2,9). *code*, MON1SPC: dread guards and priests carry no special attack (effect 24, none); cockatrices
+  65 (flesh to stone); Sargatha 64 (poison), 58 (petrifying gaze).
+- **Five tries, five wipes** (`f_vf_sarg98_1.log`, `f_s98_t2..5.log`): the foes act first (members already hurt at
+  our first menu; both clerics often have no CAST, hit before their turn); the priests' Hold Person holds two or
+  three, and each held member dies to the next blow (helpless); ALWYN is down in round 1 in three of five. Sargatha
+  falls to the first necklace Fireball each time; 9-13 foes left at each wipe.
+  Try 1 the dread-guard default (`plancg.py`); 2-3 every caster on the priests first (`plan98s.txt`: Hold Monsters
+  x2, both clerics' Hold Person, Fireballs and wands on 19-22), Minor Globe on NESSA; try 2 stuck on NESSA's Delayed
+  Blast Fireball (**the cast asks BLAST DELAY IN SEGMENTS (1-50)?, which ctl.py doesn't answer**: dropped from the plan);
+  4-5 also **Protection from Evil on all seven** (camp; *code*, Silver Blades' EffProtEvil: +2 to saves and -2 to hit
+  against an evil attacker; read back: effect 8 on each, the Minor Globe 63 on NESSA): GARRET and NESSA held all the same.
+- **Saves:** `p155a_98_slotsfree` (spare Cure Light Wounds cast), **`p155b_98_pfe`** ((8,9), full HP and spells,
+  ALWYN PfE x4 and CLW x1, TOMAS PfE x3 and CLW x3; `refill.py`'s lists changed to match). Slot H = `p155b_98_pfe`.
+- **Not known:** what drops ALWYN in round 1 (69 -> 0 in one step: a hold and a blow, or a cockatrice's touch);
+  the drive's logs keep HP, not the combat text. A filmed try (frames) would say.
+
 ## Player 154 (2026-12-11): the readiness check (trained in town by the Sanctum's gateway); the Sanctum (ECL3 98) and the Dreadlord's level (99) read
 
 - Lab `~/gbr/player_lab/p154/` (copied from p153, paths changed). New: `shot.py` (a screenshot), `litm.py` (the lit
