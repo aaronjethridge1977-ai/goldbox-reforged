@@ -31,6 +31,11 @@ const BLOCK := 0x22D
 const NOTES := 0x3AD
 const TABLE := 0x55F
 const SETTINGS_KEY := "sound"
+## P178 (Jeremy, 2026-12-11, QoL): the sounds' loudness, 1-10; 5 is the level ours always had (VOLUME).
+const VOLUME_KEY := "volume"
+const VOLUME_STEPS := 10
+const VOLUME_DEFAULT := 5
+static var _level := -1        # the volume setting as read (-1: not yet)
 
 ## The game's sound ids (the wrapper's argument; DS:0x2618-0x262C hold 2-12), named from their
 ## callers in GAME.OVR.
@@ -127,6 +132,26 @@ static func save_on(value: bool) -> void:
 		_node._stop()
 
 
+## SETTINGS: VOLUME (P178), 1 (quiet) to 10; 5 by default.
+static func level() -> int:
+	if _level < 0:
+		var cf := ConfigFile.new()
+		_level = VOLUME_DEFAULT
+		if cf.load(GameData.SETTINGS_PATH) == OK:
+			_level = clampi(int(GameData.setting(cf, VOLUME_KEY, VOLUME_DEFAULT)), 1, VOLUME_STEPS)
+	return _level
+
+
+static func save_level(value: int) -> void:
+	_level = clampi(value, 1, VOLUME_STEPS)
+	var cf := ConfigFile.new()
+	cf.load(GameData.SETTINGS_PATH)
+	GameData.set_setting(cf, VOLUME_KEY, _level)
+	cf.save(GameData.SETTINGS_PATH)
+	if on():
+		play(STEP)          # a step's sound at the new loudness
+
+
 static func _instance() -> Speaker:
 	if _node != null and is_instance_valid(_node):
 		return _node
@@ -216,7 +241,8 @@ func _process(_delta: float) -> void:
 		var v := 0.0
 		if _div > 0:
 			_phase = fmod(_phase + (1193182.0 / _div) / MIX_HZ, 1.0)
-			v = VOLUME if _phase < 0.5 else -VOLUME
+			var a := VOLUME * level() / VOLUME_DEFAULT
+			v = a if _phase < 0.5 else -a
 		frames[k] = Vector2(v, v)
 	_playback.push_buffer(frames)
 
