@@ -1055,7 +1055,12 @@ func _add_member(e: Dictionary) -> PartyMember:
 		return e.member
 	match String(e.import):
 		"pool":
-			return PoolImport.member(e.path, party.size(), game_path)
+			# LoadChar's RecalcStats ends the import too: the AC counts Dexterity at once (main chat 245, P179, check
+			# 1270: DURGIN, DEX 17, AC 7 in the original's party list after ADD; ours showed the record's 10 till walking).
+			var pm := PoolImport.member(e.path, party.size(), game_path)
+			if pm != null and types != null:
+				pm.recalculate(types)
+			return pm
 		"":
 			# The original works the record out again as it loads (LoadChar; main chat 184, check 687: a .GUY's member
 			# kept its saved THAC0, AC and damage bytes without its readied items' share).
