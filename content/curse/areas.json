@@ -77,6 +77,11 @@
 			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
 			"confirmed": false
 		},
+		"5:48": {
+			"name": "Hap",
+			"source": "P185 (main chat 246): ECL5.48 runs at Hap's gate as the party leaves (YES, BEYOND; check 1208) on Hap's map (GEO5 block 50, loaded by 5.49 and 5.50), so it takes Hap's name; without an entry the map's own key (5:50) named it Cave of the Dracolich",
+			"confirmed": false
+		},
 		"5:49": {
 			"name": "Hap",
 			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
