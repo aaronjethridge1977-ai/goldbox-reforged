@@ -83,6 +83,12 @@ static func build(field: Battlefield, game_path: String, location: int, roll: Ca
 	var used := {}
 	for v in t:
 		used[v] = true
+	# The terrains a fight lays later count too: Cloudkill 28, Stinking Cloud 30, a body 31 (Talonius' Curse c_terr.pas,
+	# gdconsts.pas terrainInfo: cost 1, blocking 0; read only). Combat Chat 147, DOSBox (lab combat145 cen145a, the
+	# centaurs B2E2): NESSA's AIM NEXT x5 reached centaur 9 standing in FAELAR's cloud at 27,12 (keys #552-557); ours'
+	# cloud cells blocked the line and NEXT passed it by, her cloud fell on GARRET (a save drawn for another figure).
+	for v in [28, 30, 31]:
+		used[v] = true
 	for v in used:
 		var p := picture(v)
 		if _info(v, 0) != 255 and not p in walk:
