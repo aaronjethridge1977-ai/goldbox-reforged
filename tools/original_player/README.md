@@ -1341,6 +1341,37 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Rested (memorizing only, `rr2.sh`; `refill.py` now queues NESSA's Delayed Blast Fireball and a second Globe: one
   Globe went in, the slots are full) -> `p154d_town_rested`. Back: the archway (3,0), the Well's (12,3) portal ->
   **the Sanctum (12,11) facing E: `p2start/p154e_98_back`** (slot H; full HP and spells; everyone at the chart's level).
+- **ECL3 98, the Sanctum (*code*, `ecl3_98.txt`; Cluebook pp.49-51).** Arrival from 97 at (0,15) facing E (the floor's
+  warning, id 1); from the Well at (12,11). Step events by cell id (0x8217, index = id): **7 (9,15) the lich's image**
+  (LET LICH ATTACK FIRST; ATTACK teleports onto spikes + 6 medusae, then 4 or 6 iron golems); **11 (1-2,12-14) 8 storm
+  giants** (mon 16) waking (off the route); 12 (14,12) the Prison of Delight's gate (optional: DO NOTHING rests there;
+  TAKE LOOT or ATTACK: 6 iron golems + 6 driders, 8,000 platinum, 80 gems, 30 jewellery, 8 items); **13 (13,9) the
+  lightning door: BASH** (YES at "DO YOU STILL CONTINUE": an illusion; the basher gets 8,000 XP; PICK LOCKS costs 5d6
+  each try); 14 (14,7) / 15 (12,4) the two signs; **16 (7,1) the Golden Warrior** (mon 79 x1, dread guards 73 x6,
+  medusae 33 x4, Banite priests 71 x4; once); 17 (10,2) a trap (4d6 each; the thief); 18 (10,8) four iron statues
+  (LEAVE); **19 (8,9) the magic mouth: SPEAK, OSWULF** (10,000 XP); **20 (2,10) Sargatha's ambush** (Sargatha 93,
+  dread guards x6, mon 1 x4, priests x4; once); 24 (14,6) the warned room (4 iron golems, 6 of mon 1, 5 dread guards).
+  **The key doors:** 2 (12,0), 3 (2,9), 4 (6,1); each needs its own key and opens a gate the move handler (0x8168)
+  checks: (12,0) going W needs [4C06], (2,9) going N needs [4C07], (6,1) going W needs [4C05] and leads to **ECL 99**.
+  The door's text names its lock: "GOLD ... MEDUSA ... HYDRA'S MOUTH" takes BRASS (wrong: 8 medusae; [4C05]); "BRASS
+  ... OPEN PALM ... NEST OF SNAKES" takes SILVER (wrong: 5 iron golems; [4C06]); "SILVER ... HYDRA'S HEAD ... UMBER
+  HULK'S MANDIBLES" takes GOLD (wrong: 5 pyro-hydras; [4C07]); PICK LOCK hurts (4d6) and summons the same. The
+  gates say (12,0) is the SILVER door, (2,9) GOLD, (6,1) BRASS, as the Cluebook (13, 18, 20): **choose by the text
+  shown** and check it against this. All three keys are held ([4CDE]-[4CE0] 255).
+  **Route (`cplan98.py`, the only way):** (12,11) `ENN` -> 13 (13,9) BASH; `NNWNNNNNEEENNWWW` -> 15 (12,4), (12,0) the
+  SILVER door; `WSSSSSSSSSWWW` -> 19 (8,9) OSWULF; `SWWWWW` -> **20 (2,10) Sargatha's ambush**; `N` (2,9) the GOLD door;
+  `NNNEEEEEENNNNNW` -> **16 (7,1) the Golden Warrior**; `W` (6,1) the BRASS door; `W` -> ECL 99. Rests interrupted by
+  2-4 cloud giants (12), + driders (9) or storm giants (16): `rr2.sh`. The gateway (12,11) is the way out to rest in town.
+- **ECL3 99, the Dreadlord's rooms (*code*, `ecl3_99.txt`; the same map 98, its own events):** 21 (5,1): **six
+  16-headed hydras (mon 25)** on entry (once; facing E there goes back to 98). **Ids 1-5 ((2,4)): the Dreadlord**: the
+  texts, then the party is put at (2,4) facing W among **10 storm giants (16), 6 Banite priests (71), the Dreadlord
+  (28)**; **a fight not won starts again** (0x83E9: no fleeing out). After it, VALA's line about his hidden soul.
+  **23 (1,3): SEARCH finds the secret door north** (random a search); **6 (1,2): the Vault of the Soul**: EXPLORE
+  ROOM: **12 iron golems, 6 medusae**; won: the soul freed, the end ("A GATE BEGINS TO GLOW", 22 (0,0) to the Well).
+  The plan (Cluebook p.51): before the Dreadlord's door, Enlarge on the fighters, Haste, Bless, Prayer, a Globe of
+  Invulnerability on each magic-user; if they win the initiative and cast, back round a corner; else Fireballs and Ice
+  Storms on the giants (the plan: Hold Monsters on the giants first, the Silver Blades Inbox), Hold Person on the
+  priests, the fighters on him (spells and missiles barely touch him).
 
 ## Player 153 (2026-12-11): back to the castle gates; VALA's CON restored; the castle entrance (ECL3 96): Sargatha won
 
