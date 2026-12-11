@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 245: checks 1258-1267 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2); 10 MATCH, sealed; no new difference, no code change
+## Chat 245: checks 1258-1268 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2, Tilverton's hideout ECL2.4); 11 MATCH, sealed; no new difference, no code change
 
 Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `pos/runcov245a.log`, `pos/cov245.txt`;
 `rank244.py`). Each probed in the lab's DOSBox first (pos.py, peek.py after every key); every save equal byte for byte.
@@ -201,6 +201,9 @@ Lab `data/c245/`. Coverage over 1233-1250 and the new checks (`pos/rc245a.sh`, `
   treasure (533 XP; a long sword, a girdle, gauntlets): the sword taken, THERE IS STILL TREASURE LEFT ... NO.
 - **1264** [sp1a] `rq/s`: 3,14 (event 1): AN ELFISH SPIRIT APPEARS ... ATTACK: **THE SPIRIT DISAPPEARS.**
 - **1265** [rt1a] 1078's start, DICE 33333333: THE RUNNING THIEVES, FLEE: **THEY GROWL LOUDLY AS YOU ESCAPE.**
+- **1268** [fk1a] 713's start, DICE 22222222 (`fktry.sh <seed>`: 11111111 and 33333333 met a patrol on the way): in at 11,0,
+  west round the event squares (`bfs204.py`, `wa204.txt`, GEO2 block 4) to 8,0 (byte 129): **YOU SEE THE REMAINS OF A FIRE
+  KNIFE CHECKPOINT. ONLY FIRE KNIVES ARE AMONG THE BODIES.** (THE HIDEOUT IS STRANGELY QUIET on the way with 11111111.)
 - **4.32's pickpocket (A35F-A68A) is unreachable in the original** (no work): the script's PARTY_CHECK passes 0x7CA5, and
   Curse's routine (Talonius' Curse EclCheckParty, read only) reads thief skills only for operands 0x80A5-0x80AC, so it
   writes nothing and [7F79] keeps the AND's 0: SOME ZHENTIL KEEP GUARDS COME CRASHING OUT always. Second look: check 1249's
