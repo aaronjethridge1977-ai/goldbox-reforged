@@ -172,9 +172,9 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 243: Combat's check 1200 made steady; starts for Combat's 19:13 request; checks 1227, 1229-1231 (Curse: the Wizard's Tower ECL5.51, Dagger Falls' manor ECL4.37); 4 MATCH, sealed; no new difference, no code change
+## Chat 243: Combat's check 1200 made steady; starts for Combat's 19:13 request; checks 1227, 1229-1232 (Curse: the Wizard's Tower ECL5.51, Dagger Falls' manor ECL4.37); 5 MATCH, sealed; no new difference, no code change
 
-Lab `data/c243/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own layout (34 frames).
+Lab `data/c243/`. Each probed in DOSBox first; every save equal byte for byte; frames equal but the mini-map's own layout (44 frames).
 - **Check 1200's [7F79] (Combat 144's 18:59 request): no writer to fix.** [7F79] at 1200's end is 4.34's after-scene roll (89D4
   RANDOM 99; under 15 is YOU ARE ATTACKED BY A BAND OF MINOTAURS AND PRIESTS). THE BOND OF FZOUL FADES sets ANIM_REQUEST
   ([4CFF] 255 at 8365): while that page waits the original tints the picture with Random(256) pairs, as many as the wall time
@@ -199,6 +199,8 @@ Lab `data/c243/`. Each probed in DOSBox first; every save equal byte for byte; f
   locked door N PICKed, back onto 8,2 facing S and a step into the wall: the passage to 11,0 (the pre-move vector 815C); the **NE
   circular stairway**: 12,0 UP? YES, UP four times to 15,0, DOWN? YES, DOWN three times to 12,0 (DOWN at 15,1 keeps the party at
   15,1 and shows 14,2's menu, as the block says), UP? NO.
+- **1232** [sd1] `sd0` (1196's start with [4CF4] bit 2 cleared, DICE 22222222): 6,3, 7,3, 7,4, 6,4: **A DARK SHAPE SCUTTLES
+  THROUGH THE ARCHWAY AHEAD AND TO YOUR LEFT.** (event 18, 8809).
 - Coverage left: 5.51's ALIAS / DRACANDROS lines and the HELM OF DRAGONS (fight-bound), 4.37's fights (Combat's), 3.21's two fight
   texts.
 
