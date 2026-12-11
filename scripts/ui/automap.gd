@@ -103,6 +103,7 @@ func _process(_delta: float) -> void:
 ## Where the party is now; marks the square visited. `walls`: the 3D view's pictures when the view has just been
 ## drawn from here (its door and opening sides are recorded as seen), else null.
 func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: WallSet = null) -> void:
+	key = _area_key(key, name)
 	var from := pos
 	var same := map_key == key
 	if not same and map != null and visited.has(map_key) and _inside(from):
@@ -128,6 +129,21 @@ func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: 
 	if walls != null:
 		_record_view(m, key, at, dir, walls)
 	queue_redraw()
+
+
+## P182 (Jeremy, 0.1.9, Curse: the Thieves' Guild's map showed Tilverton's walked streets): two areas can draw one GEO
+## map (Curse's ECL2 blocks 1 and 2, Tilverton and the guild, both LOAD_AREA_MAP 1,2), so the walked squares are kept
+## per area as the title is: "<GEO file>:<block>|<area name>". A save from before keeps its squares under the GEO key
+## alone: the first area to use it takes a copy (the others sharing the map too), new steps go to each area's own.
+func _area_key(key: String, name: String) -> String:
+	if name == "":
+		return key
+	var k := "%s|%s" % [key, name]
+	if not visited.has(k) and visited.has(key):
+		visited[k] = (visited[key] as PackedByteArray).duplicate()
+		if seen_kinds.has(key):
+			seen_kinds[k] = (seen_kinds[key] as PackedByteArray).duplicate()
+	return k
 
 
 const KIND_DOOR := 1
