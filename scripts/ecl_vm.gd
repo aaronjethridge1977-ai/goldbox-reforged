@@ -2236,6 +2236,14 @@ func _exec(ins: Dictionary) -> void:
 				write_byte(SQUARE_INFO, int(square_info.call(read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15)))
 			picture_up = picture != 255
 			gfx_shown = picture != 255
+			if picture != 255 and picture_head == 255 and picture < 120 and picture != pic_loaded \
+					and GameData.game().get("pic_load_blanks_bottom", false):
+				# Curse (game.json pic_load_blanks_bottom): loading a PIC animation (no head, below 120, not the one already
+				# loaded) blanks row 24, so the walking menu a step left there (row24_left) goes until a menu draws there
+				# (Talonius' Curse portrait.pas LoadAnimation, read only: "Loading...Please Wait" while animations are on,
+				# then spaces; DOSBox, main chats 245 and 246: 6.64's elfish spirit, row 24 empty while its text types,
+				# lab data/c245/p176/o2; 2.4's PICTURE 13 after the Fire Knives, data/c246/p188/e0-e2). Ours kept the menu.
+				row24_left = ""
 			if picture != 255 and GameData.game().get("picture_drops_keys", false):
 				if picture_head != 255 or picture >= 120 or picture != pic_loaded:
 					keys_dropped = true
