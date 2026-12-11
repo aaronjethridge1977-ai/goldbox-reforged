@@ -156,7 +156,8 @@ var _automap: Automap               # QoL: mini-map (M) and full map (F) of visi
 var _quest_log: QuestLog
 var _quest_screen: QuestScreen       # combat lane: the quest log's screen (C11-4), made at the first Q
 var _msg_log := MessageLog.new()     # P58 (QoL): every script text and fight line, kept with the save
-var _msg_screen: MessageScreen       # its screen, made at the first H / Esc
+var _msg_screen: MessageScreen       # its screen, made at the first H
+var _settings_screen: GameSettings   # P178: SETTINGS in the game, made at the first Esc on the walking screen
 var _conv_screen: ConveniencesScreen  # the Conveniences' switches (main chat 201), made at the first K
 
 
@@ -1581,10 +1582,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			_automap.queue_redraw()
 			get_viewport().set_input_as_handled()
 			return
-		elif (key == KEY_H or key == KEY_ESCAPE) and _msg_log_keys(event as InputEventKey) and not _busy \
+		elif key == KEY_ESCAPE and _msg_log_keys(event as InputEventKey) and not _busy \
 				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and _door_options == "":
-			# P58 (QoL, Jeremy's Q43, 2026-11-28): H or Esc opens the message log. Neither is a key on the original's
-			# walking screen (main chat 162, DOSBox at 2:20: Esc left the screen as it was).
+			# P178 (QoL, Jeremy 2026-12-11 09:40): Esc opens SETTINGS in the game (sound and volume first). The original's
+			# walking screen takes no Esc (main chat 162 at Pool's 2:20; main chat 245, Curse: DOSBox, data/c245/p178).
+			if _settings_screen == null:
+				_settings_screen = GameSettings.new()
+				add_child(_settings_screen)
+			_settings_screen.open()
+			get_viewport().set_input_as_handled()
+			return
+		elif key == KEY_H and _msg_log_keys(event as InputEventKey) and not _busy \
+				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and _door_options == "":
+			# P58 (QoL, Jeremy's Q43, 2026-11-28): H opens the message log (Esc too until P178 gave Esc to SETTINGS).
 			if _msg_screen == null:
 				_msg_screen = MessageScreen.new()
 				add_child(_msg_screen)
@@ -3522,10 +3532,13 @@ const TEXT_SPEED := 4
 ## A script DELAY: the original waits game speed x 225 ms, no key (GAME.OVR 0x3465, opcode 0x3A,
 ## START.EXE 0x709:0xDBE). A Timer can't start at 0, hence the floor.
 func _script_delay() -> float:
-	# The original types a script's text at game speed x 10 ms a character (START.EXE 0x7782), then DELAY waits
-	# speed x 225 ms (0x709:0xDBE). Ours prints at once, so the text printed before this DELAY gets its typing
-	# time added: up as long as in the original (P104, main chat 107: Mendor's library's books, DOSBox).
+	# The original types a script's text at game speed x 10 ms a character (Pool: START.EXE 0x7782; Curse x 3 ms:
+	# Talonius' Curse textrend.pas, read only; game.json "typing_ms"), then DELAY waits speed x 225 ms (0x709:0xDBE).
+	# P176 (Jeremy, 2026-12-11, (a)): ours types the text printed before this wait letter by letter over its typing
+	# time, as the original (main chat 245, DOSBox frames: data/c245/p176), _typing; the rest of the wait as before
+	# (P104, main chat 107: Mendor's library's books, DOSBox).
 	var chars := _vm.delay_chars if _vm.state == EclVM.State.WAIT and not _vm._enc_waited else 0
+	var per := _char_seconds()
 	# P104 (Jeremy, 2026-11-23 07:33, QoL): the game speed never shortens a text's pause; text stays readable.
 	# A pause that holds a text up (its typing time, a DELAY after it, BOTH SIDES WAIT.) runs at TEXT_SPEED,
 	# whatever SETTINGS says; a DELAY with no text before it (a figure walking up) keeps the game speed.
@@ -3533,14 +3546,78 @@ func _script_delay() -> float:
 		# P120 B (Jeremy, 2026-11-26 10:42): before a menu, a question, an input or the walking menu the text stays up under
 		# it, so its typing time follows the game speed, as the original's (main chat 144, DOSBox at the ghouls, 44
 		# characters: speed 1 0.49 s, speed 4 1.1 s, speed 0 at once; ours had held speed 4's 1.36 s at every speed).
-		return maxf(CampScreen.speed * chars * 0.010, 0.001)
+		_start_typing(chars, CampScreen.speed * per)
+		return maxf(CampScreen.speed * chars * per, 0.001)
 	if _vm.typing_wait:      # a PRINT_CLEAR over a text not yet seen: its typing time only (no DELAY)
-		return maxf(TEXT_SPEED * chars * 0.010, 0.001)
+		_start_typing(chars, TEXT_SPEED * per)
+		return maxf(TEXT_SPEED * chars * per, 0.001)
 	if _vm.state == EclVM.State.WAIT and _vm._enc_waited:
-		return TEXT_SPEED * (0.225 + EclVM.typed_chars("BOTH SIDES WAIT.") * 0.010)
+		return TEXT_SPEED * (0.225 + EclVM.typed_chars("BOTH SIDES WAIT.") * per)
 	if chars > 0:
-		return TEXT_SPEED * (0.225 + chars * 0.010)
+		_start_typing(chars, TEXT_SPEED * per)
+		return TEXT_SPEED * (0.225 + chars * per)
 	return maxf(CampScreen.speed * 0.225, 0.001)
+
+
+## A typed character's time at game speed 1, in seconds: game.json "typing_ms" (Curse 3), else Pool's 10.
+func _char_seconds() -> float:
+	return float(GameData.game().get("typing_ms", 10)) / 1000.0
+
+
+## P176: the text box's last `n` typed characters (EclVM.typed_chars: all but spaces) appear one every `each` seconds
+## from now (_draw_screen hides those not yet due; _process redraws as each falls due).
+var _typing_n := 0
+var _typing_each := 0.0
+var _typing_time := 0.0          # game time since the typing began (the hold's Timer counts game time too)
+var _typing_shown := -1
+
+
+func _start_typing(n: int, each: float) -> void:
+	_typing_n = n if each > 0.0 else 0
+	_typing_each = each
+	_typing_time = 0.0
+	_typing_shown = -1
+
+
+## The typed characters still hidden (0 once the text is all up, or when the wait has ended early: a key, TEXT SKIP).
+func _typing_hidden() -> int:
+	if _typing_n <= 0:
+		return 0
+	if not _busy or _vm.state != EclVM.State.WAIT or _timer.is_stopped():
+		_typing_n = 0
+		return 0
+	var due := int(_typing_time / _typing_each) + 1
+	if due >= _typing_n:
+		_typing_n = 0
+		return 0
+	return _typing_n - due
+
+
+func _process(delta: float) -> void:
+	if _typing_n > 0:
+		_typing_time += delta
+		var h := _typing_hidden()
+		if h != _typing_shown:
+			_typing_shown = h
+			if _mode == Mode.WALK and not dev_no_draw and _screen != null and _screen.visible:
+				_draw_screen()
+
+
+## The wrapped lines with their last `hidden` typed characters blanked (the layout stays the whole text's, as the
+## original's printer wraps a word before typing it).
+static func _hide_typed(lines: PackedStringArray, hidden: int) -> PackedStringArray:
+	var out := lines.duplicate()
+	var i := out.size() - 1
+	while hidden > 0 and i >= 0:
+		var l: String = out[i]
+		var k := l.length()
+		while hidden > 0 and k > 0:
+			k -= 1
+			if l[k] != " ":
+				hidden -= 1
+		out[i] = l.left(k)
+		i -= 1
+	return out
 
 
 ## Shows what a script run produced and carries on with whatever it was waiting for.
@@ -3923,6 +4000,7 @@ func _maybe_level_up() -> void:
 			or _combat.visible or _treasure.visible or _camp.visible or _temple.visible or _party_menu.visible \
 			or (_start_menu != null and _start_menu.visible) or (_ending != null and _ending.visible) \
 			or (_conv_screen != null and _conv_screen.visible) or (_msg_screen != null and _msg_screen.visible) \
+			or (_settings_screen != null and _settings_screen.visible) \
 			or (_quest_screen != null and _quest_screen.visible):
 		return
 	var t := ClassTables.shared(_game_path)
@@ -5471,6 +5549,9 @@ func _draw_screen() -> void:
 				moved.append(p - cut)
 		seams = moved
 	var lines := PrintWrap.lines(shown, 38, seams)
+	var hidden := _typing_hidden()
+	if hidden > 0:
+		lines = _hide_typed(lines, hidden)      # P176: still typing
 	var white := -1
 	if not vertical.is_empty():
 		white = lines.size() + selected
