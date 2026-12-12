@@ -172,6 +172,35 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 248: checks 1280, 1281 (Curse: Tilverton's hideout ECL2.4's surrender, the cave ECL5.53's maiden refused); 2 MATCH, sealed; one difference found, not fixed (game state, new area: the Lead's ruling)
+
+- **Coverage brought up to date first:** 18 sealed Curse checks had no coverage run (1200, 1225, 1251-1257, 1270,
+  1272-1279; `pos/rc248a.sh`, then 1200 and 1225 by hand with `runcov230.sh`;
+  `/tmp/pos220/proj` refreshed by rsync); `pos/cov248.txt`. Now covered: 3.17 AE2D, 3.18's Mogion lines (AB8E, AFD5),
+  3.21 9F03, 4.32 B23F, 4.33 A237 and AD7C, 4.34 9922, 5.50 A6F1 and AEAD.
+- **1280 (Curse 2:4, the checkpoint's surrender; game state; main path for a party that gives up):** check 1060's start
+  (5,12 W, mog_strong), dice 11111111: W to the checkpoint, DO YOU SURRENDER? **YES**: YOU ARE BEING TAKEN TO THEIR LEADER
+  (9BD1: [4A21] 1, the party set at 2,12 by the script's writes to the position cells), YOU MEET THE LEADER ... JOURNAL
+  ENTRY 11, his fight on QUICK as 1051's (w!206), won, journals 54 and 53, the dream, the edge of Tilverton (lab
+  `su248a`). MATCH. Frames 1-3 equal but the mini-map; frame 4 is mid-fight (not comparable).
+- **1281 (Curse 5:53, the maiden refused; game state; new area):** Combat's 1097 (start, keys, dice 22222222) to WILL YOU
+  TAKE HER BACK? **NO**: ' I WILL TRY ON MY OWN. STILL THANK YOU FOR YOUR HELP. (A7C8), Enter, camp save in the cave
+  (lab `mn248a`: the original's keys at wait=2 each through the fight). MATCH. The original's page seen (`a1`); ours'
+  frames not taken (the fight is too slow in a windowed run).
+- **Found, not fixed (game state; new area): 3.18's YOU LIE! then LIE hangs the original.** At 12,15 (ALIAS GRABS ...
+  TATOO?) EVADE rolls RANDOM 99 and only 50 gives YOU LIE! (A206-A274); TELL TRUTH / LIE; LIE prints WE CAN'T STAY HERE.
+  GOODBYE., then A2D2-A320 looks for Alias and Dragonbait with LOAD_CHAR [6E79] but never raises [6E79], so it loops on
+  the first member for ever. The original (885's start, a reseed to 1FC71FC7 before EVADE; lab `ok248b`): after the
+  Enter the screen stays (frame k12), Up, Left, Enter and A change nothing, the square and clock stay (12,15 W 11:37;
+  second look: `m1`, `m2` and the script's loop). Ours: the VM's step limit stops the script (state ERROR), then the walk
+  goes on with Alias and Dragonbait still in the party (lab `li248a/win2.log`). No check possible (no save at the end).
+  To the Lead (Requests): keep ours as is, or remove the two as the script means.
+- **Looked at, left:** 4.33 A187 THE OFFER IS STILL OPEN (the hooded woman's second visit, [4A03] 1: both answers end
+  in a fight, YES as 1200, NO as 1201; Combat's, from 1201's end); 6.66 AC16 YOU GATHER THE VALUABLES (after the
+  margoyles' fight); 6.67 AB80 (the finale's bonds: Combat's set piece); 2.2 A2BC THE THIEVES LEAP INTO THE FRAY (the
+  guild's ATTACK: a fight); 2.4 AFD2 THE SHRILL ALARM (after a fled checkpoint fight, as 2.3 B514). Every other
+  uncovered run is in chat 246's and earlier lists (fight-bound, dead code, the random wilderness tables).
+
 ## Chat 247: checks 1278, 1279 (Curse: the Thieves' Guild ECL2.2 into the sewers ECL2.3, Yulash ECL3.16 into the Pit ECL3.17, both with the AREA map up); 2 MATCH; one difference found and fixed (display, main path)
 
 - **1278 (Curse 2:2 -> 2:3, the guild into the sewers with the AREA map up; display; main path with the map up):** check

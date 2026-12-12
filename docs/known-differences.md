@@ -30,6 +30,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 
 Kept apart from Pool's list: Curse is being built (main chat 182 on). Lines for differences found and not yet fixed.
 
+- Curse's Alias at 3.18 12,15 (main chat 248): EVADE, the 1-in-100 YOU LIE!, then LIE: the original prints WE CAN'T STAY HERE. GOODBYE. and hangs for good (the script's search for Alias and Dragonbait never moves to the next member; DOSBox `data/c248/ok248b`); ours' step limit stops the script and the game goes on with both still in the party. Game state; new area; the Lead's ruling asked (board).
 - The Pool import's records (main chat 183: the load-time work done, checked on Player 89's DOSBox import): the original's record holds two heap pointers (+0xF2 the effects list, +0x189 the next member) that ours writes as 0; the original never reads them back (LoadChar sets both anew). Files only, no game state; new area.
 - (Fixed, main chat 188: Curse's icon editor by its own look and SAVE <NAME>? over the icon page; the editor's three pages equal DOSBox's cell for cell. Not yet seen in DOSBox: the colour list with FACE, built from Talonius' Curse chargen.pas CustomizePortrait.)
 - (Fixed, main chat 217, check 845: Curse's REST menu, REST DAYS HOURS MINS ADD SUBTRACT EXIT with keys R D H M A S E and the lit word inverse; ours had Pool's INC DEC with DAYS on Y, so D was DEC. Input and display; Curse main path.)
