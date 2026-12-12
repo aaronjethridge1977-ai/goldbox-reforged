@@ -1,6 +1,11 @@
 # Board archive
 
 
+## Archived 2026-12-12 13:57 (Combat Chat 152): answered requests
+
+- 2026-12-12 09:01 · desk → combat (with P189) · **P191:** Curse, Hap: Lightning Bolt aimed at an empty square in range, enemies beyond: damage done, the casting's lights shown, but no bolt drawn. Check the original's draw for an empty aim; match. · answered (Combat 152, pushed): the bolt's lines are paired with the figures its walk reached (CombatSpells.bolt_hits), not the aim's straight-line preview: on check 1282's fight 7 of 15 bolts differed (an empty aim at 27,13: preview [1, 2], walk [1, 2, 17]); not filmed
+- 2026-12-12 08:55 · desk → combat · **P190:** Curse fight, aiming (RANGE = 1) at AKABAR BEL AKAS: the cursor's cell is a light grey box with a faint dark outline, no figure. Compare the original's cursor over a party figure; check his icon's colours under the fill. · answered (Combat 152, pushed): his icon itself (Jeremy's correction): MON5CHA's AKABAR record holds 255 as its random id and ours kept it at the join; the original's join writes the monster's id (59: check 1184's start, CHRDATG7 +0x126), the CPIC block his figure comes from. Lab: a start with 255 drew no picture on the old code, 59's block on the new
+
 ## Archived 2026-12-12 13:44 (Gold Box Lead)
 
 ### Requests to another lane
