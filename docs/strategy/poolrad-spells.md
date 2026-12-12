@@ -18,7 +18,8 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
 1. **Cleric spells and magic-user 3rd-level spells go off later in the round; a hit on the caster first loses them.**
    Cast them from a square no foe can reach this round. Magic-user 1st- and 2nd-level spells go off at once.
 2. **Bless cast in a fight skips every member a foe is touching.** Bless before the lines meet, or on the doorstep.
-3. **Prayer sits on the caster:** it reaches everyone within 6 squares in his sight and ends the moment he falls.
+3. **Prayer sits on the caster:** it reaches everyone within 6 squares in his sight; the code shows it outlasting his
+   fall (Combat to confirm in DOSBox). Keep him standing anyway: a fallen cleric casts nothing else.
 4. **Touch spells (Cure Light Wounds among them) need the caster beside the target.**
 5. **No ally inside an area spell, ever:** Sleep 3x3, Stinking Cloud 2x2 from the aim, Fireball radius 3, Lightning
    Bolt's bouncing line.
@@ -49,8 +50,11 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
    before the lines meet, or in camp on the square before the trigger. *code* (combat_spells.gd: "the caster's side,
    not those next to an enemy") + *book*
 3. **Prayer lives on the caster.** It goes on the caster only; every figure within 6 squares with a clear line to him
-   gets its effect (ours +1, theirs -1), and **it stops the moment he falls.** Keep the praying cleric standing, behind
-   the line, in sight of the fighters. *code* (combat_spells.gd `prayer()`, GAME.OVR 0x2B04A)
+   gets its effect (ours +1, theirs -1). **The code shows it outlasting his fall (Combat to confirm in DOSBox):** Prayer
+   isn't among the effects removed at 0 HP, and the aura test never checks the carrier's status. Our engine ends it when
+   he falls, which looks like ours alone. Keep the praying cleric standing anyway, behind the line, in sight of the
+   fighters. *code* (the aura: combat_spells.gd `prayer()`, GAME.OVR 0x2B04A; the fall: Pool rebuild v1.3, lookups.md
+   2026-12-12 11:20)
 4. **Touch spells need the caster beside the target:** Cure Light Wounds, Cause Light Wounds, Shocking Grasp, Burning
    Hands, Cause Blindness, Cause Disease, Bestow Curse. The attacks among them roll to hit like a blow (the fight's own
    to-hit penalty included). *code* (range 255 = touch; GAME.OVR 0x279AD, 0x2BBA1) + *seen* (poolrad.md section 4)

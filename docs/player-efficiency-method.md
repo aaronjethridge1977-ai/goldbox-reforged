@@ -5,7 +5,8 @@ before the Pools of Darkness run starts. Two halves: this file, the method (how 
 and asks), written by the Curse guide from the repo; and `docs/player-efficiency-evidence.md`, the Lead's timeline of the
 Silver Blades run and the lab scripts, written once Silver Blades is beaten. The recommendations (section 4) are ranked
 by the time they should save; the minutes come from the evidence file, so the ranking here is **provisional** until it
-lands. Jeremy decides; tooling goes to main or the Player.
+lands. **Two measures (the Lead, 2026-12-12 11:20): real minutes and usage**; usage is what limits the runs, so each
+item is ranked by both. Jeremy decides; tooling goes to main or the Player.
 
 Sources: `tools/original_player/README.md` (Players 140-158, the Silver Blades run), the board, the spell primers
 (`docs/strategy/*-spells.md`), `docs/playbook.md`, `docs/strategy/doctrine.md`, `player-capability.md`, `losses.md`,
@@ -76,7 +77,9 @@ primers' section 9 now holds those counters by foe. *seen* (Players 155-158)
 repeated g10's walk fault one chat later). *seen* (Players 147-158)
 
 **K. Waiting on an answer.** A stop after five losses waits for the Lead and sometimes Jeremy; the answer is often "ten
-more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 155-158)
+more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 155-158) **The Lead's change (2026-12-12):**
+before approving more tries, the Lead asks "what changes?", and answers "more of the same" only where the films show
+the losses were close and down to the dice.
 
 **Not a cost:** reading the area's ECL before entering (Player 154) saved tries at every Sanctum door; the films
 (Player 156) found the real causes (holds, friendly fire, the charm) in one look. Keep both.
@@ -87,6 +90,7 @@ more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 15
 |---|---|
 | Filling slots after a rest (A) | a loadout file per stretch, read by the rest script; the rest refuses to finish with an empty slot |
 | Choosing the buffs and when (C) | the door step: long buffs at the last rest square, short ones on the doorstep, the clock counted by the script |
+| The card's pre-fight check (A, C, G) | one script run before every door: every slot filled, buffs up at round 1 for the walk's minutes, the safety numbers from the primer |
 | Deciding a try failed (E) | one status function for every script, by the game's end-of-fight rule |
 | Getting through ambient texts (F) | one walker for every script that answers PRESS ENTER and stops only at a fight or a menu it doesn't know |
 | Area-spell safety (G) | the shapes from the primers in `ctl.py`, per game and per area kind (3D or wilderness) |
@@ -94,7 +98,7 @@ more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 15
 | The counters for a fight (I) | the plan file started from the primers' section 9 for the fight's foes |
 | Deciding to keep trying (D) | the stuck check: after two losses with one plan, change one named thing; the untried counters listed |
 
-## 4. Recommendations (provisional order: the minutes come from the evidence file)
+## 4. Recommendations (provisional order: the minutes and usage come from the evidence file)
 
 1. **A loadout file per stretch, and a rest that fills every slot** (A, B). One file lists each caster's spells for the
    stretch (from the strategy file and the primers); the rest script queues it, checks every slot is filled after the
@@ -104,20 +108,25 @@ more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 15
    killed the party (from the films), looks up the foes in the primer's section 9, and changes one thing. "N more tries"
    with an unchanged plan only where the losses are close and the cause is the dice. Stop for the Lead after three
    failed plan changes, not five losses. *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights.
-3. **The door step** (C). Long buffs at the last rest, SEARCH off for the walk, short buffs on the doorstep; the script
-   adds up the walk's minutes against each buff's duration (the primers' tables) and warns before the trigger. *Tooling.*
+3. **The door step and the door check** (A, C, G). Long buffs at the last rest, SEARCH off for the walk, short buffs on
+   the doorstep. The primer card's check becomes **one script run before every door** (the Lead): every slot filled
+   (A); each buff still up at round 1, the walk's minutes added against its duration from the primer's table (C); the
+   area-spell safety numbers (`FBSAFE` and the rest) for that game and area kind from its primer (G). It refuses or
+   warns before the trigger. One tool, three findings. *Tooling.*
 4. **One status function and one walker, shared by every drive script** (E, F, J). The end-of-fight rule per game
    (Silver Blades: dying at a won fight's end is unconscious); a walker that answers ambient texts. *Tooling.* Saves the
    thrown-away wins and the wasted tries, and the next copy can't regress.
 5. **Plans from the primers** (I). A plan file starts from the fight's foes in section 9 (the counters, the "don't"s, the
-   shapes); `FBSAFE` and the other safety numbers come from the primer of that game. *Tooling + method.*
+   shapes); the door check (3) holds its safety numbers to the primer. *Tooling + method.*
 6. **The gear check after every treasure** (H). *Tooling: `sheets.py` and the gear review after TAKE.*
-7. **One lab, run folders by date** (J), in place of a copy per chat. *Tooling: the Player.*
+7. **One lab, run folders by date** (J), in place of a copy per chat. It stays outside the repo, as now (game data,
+   saves). *Tooling: the Player.*
 
 ## 5. For the evidence file (what to measure)
 
-For the ranking, the Lead's timeline would ideally give, per item above: the minutes it cost in the Silver Blades run
-(real time, not game time), how often it happened, and which script did it. In particular:
+For the ranking, the Lead's timeline gives, per item above: the minutes it cost in the Silver Blades run (real time, not
+game time), **the usage it cost** (the Lead gives usage per fight, per rest and per chat), how often it happened, and
+which script did it. In particular:
 - time per rest and refill (A, B); how many rests;
 - the fights tried more than twice with one plan, and their total real time (D);
 - tries lost to the walk or to a misread result (E, F);
