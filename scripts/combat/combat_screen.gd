@@ -1472,6 +1472,11 @@ func _show_messages() -> void:
 					_bolt_on = false
 					_spell_hits.append(subj)
 			elif subj == -2:
+				if _bolt_on and not _bolt_started:
+					# The bolt's lines go with the figures its walk reached, not the aim's straight-line preview, whose
+					# squares the walk need not cross (P191: aimed at an empty square, the enemies beyond hit, no crackle
+					# drawn; a preview figure the walk missed also kept the crackle from running on to the walk's end).
+					_spell_hits = _combat.magic.bolt_hits.duplicate()
 				cands = _bolt_order(_spell_hits, who)
 			for k in cands:
 				# A fall line (GOES DOWN...) is the damage routine's words under the figure's own line, with no picture
