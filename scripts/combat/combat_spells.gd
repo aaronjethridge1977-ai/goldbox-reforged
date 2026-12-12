@@ -205,11 +205,11 @@ func _aura_10(tm: PartyMember, effect: int) -> bool:
 
 
 ## The first other figure, in combatant order, that carries `effect` and has `tm` within `reach` in sight (TriggerEffect's
-## aura effects: Silence 21 and Protection 45/46 at 1, Prayer 49 at 6), or -1. The carrier's own state isn't looked at
-## (both games' TriggerEffect walk the whole list): a fallen carrier's aura stays on its cell while the effect lasts, which
-## for Curse's Silence is never (its fall strips it: game.json down_strips) and for Prayer and Protection is till it runs
-## out (Combat Chat 152, the Lead's lookups 2026-12-12 10:20; ours skipped a fallen carrier). A figure that fled is off
-## the field.
+## aura effects: Silence 21 and Protection 45/46 at 1, Prayer 49 at 6), or -1. A fallen or fled carrier reaches no one:
+## going down takes its icon off the arena (size 0), and the range walk (BuildTargetList) starts from no cell for size 0
+## (both games' TriggerEffect, PutOutOfPlayWithStatus, GetIconTileDelta: Talonius' Pool v1.3 and Curse, read only).
+## Check 801 (3.16's mounds): ALWYN's Prayer after he fell gave NESSA +1 in ours (Combat Chat 152) and the end differed;
+## skipping him again matches (Combat Chat 153).
 func _aura_from(tm: PartyMember, effect: int, reach: int) -> int:
 	if c == null:
 		return -1
@@ -222,7 +222,7 @@ func _aura_from(tm: PartyMember, effect: int, reach: int) -> int:
 	var f: Dictionary = c.combatants[me]
 	for j in c.combatants.size():
 		var e: Dictionary = c.combatants[j]
-		if j == me or e.get("fled", false) or not (e.who as PartyMember).has_affect(effect):
+		if j == me or e.down or e.get("fled", false) or not (e.who as PartyMember).has_affect(effect):
 			continue
 		if c.range_of(e, f) <= reach and c.clear_line(e, f).y == 1:
 			return j
