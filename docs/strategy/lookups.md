@@ -5,6 +5,23 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 10:50: Curse's spells, the lines cited only from our engine (the Curse guide's 4 questions, board 10:30)
+
+Source: Talonius' Curse rebuild, *code*; the key line of each checked by the Lead. Our engine matches on all four.
+
+1. **Bless** skips, in combat, every member with an enemy within 1 square; caster's side only (magic.pas CastOneSide:
+   the spell-1 test with CountTargets at range 1; SpellBless). Its area is a radius-2 burst (spellProperties[1]).
+   Outside combat there's no adjacency test.
+2. **A Minor Globe blocks every spell of level 1-3 that reaches its carrier, from either side**: our own Bless, Haste
+   and other buffs too ("is unaffected"; effhndlr EffMinorGlobe, no side test). Cure Light Wounds gets through (it
+   restores HP directly, no effect added); the other cures not traced. So: buffs first, globe last.
+3. **Fire Shield:** two forms, chosen at the cast. **Hot:** +2 on saves against cold, fire damage doubled on a failed
+   save. **Cold:** +2 on saves against fire, cold damage doubled on a failed save. Neither halves the other element.
+   Both: an attacker within 1 square takes **double the blow's damage back** as magic damage, no save (EffZapAttacker).
+4. **Cones:** both pass through our own figures (only the caster is excluded). **Cone of Cold:** 2 rays, reach
+   (level + 1) ÷ 2, at least 1; level + level d4 cold and magic damage, one roll for all, save for half. **Fear:**
+   3 rays, 6 long; each target saves (+0) or turns and runs.
+
 ## 2026-12-12 10:20: Curse's spells (the Curse guide's 4 questions, board 10:05)
 
 Source: Talonius' Curse rebuild (`curse-of-the-azure-bonds/src`), *code*; compared with our `combat_spells.gd`.
