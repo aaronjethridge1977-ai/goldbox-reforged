@@ -1,6 +1,19 @@
 # Board archive
 
 
+## Archived 2026-12-12 18:24 (main chat 253)
+
+### Requests to another lane
+
+
+
+### Findings for everyone
+
+- 2026-12-11 · main (chat 247) · **Both games: the AREA map turns off at the view's first draw in an area with no map** (the no-map / no-square byte, Curse [4BFB], Pool 0x49FB: the sewers, Sokal Keep...); **in Curse the old area's map stays while the new block's init types, as its 3D view does** (main.gd `_draw_screen`, `_area_last`; Talonius' Curse mapview.pas DisplayMapView and Pool v1.3's, read only; DOSBox, check 1278: the Thieves' Guild's 10,15 south into the sewers with the map up; 1279: Yulash into the Pit). Ours drew the sewers' map and kept it, and A there only said NOT HERE.
+- 2026-12-11 · main (chat 246) · **Both games: with the AREA map up, a script's PICTURE draws over it and PICTURE 255 brings the map back; a monster figure's first draw (SPRITE_START, APPROACH, the encounter menu) turns the map off** (main.gd `_draw_screen`, `_after_vm`; ecl_vm.gd `sprite_started`; Talonius' Curse and Pool v1.3 eclvm EclPicture, eclmenu DisplayMonster, read only; DOSBox, the Pit with the map up: checks 1276, 1277). Ours kept the map over both. Opening AREA still drops a picture that's up. May affect: a check that films the view with AREA open.
+- 2026-12-11 · main (chat 246) · **Both games: the Conveniences are in the game's SETTINGS** (Esc on the walking screen; K opens the same panel, kept as a shortcut for now): under THIS GAME after BEEPS and VOLUME; the CONVENIENCES screen is gone. **A new game has FULL EXPERIENCE KEPT on** (the other two off); a save's stored choice wins (the companion keeps every switch now, off ones as false); lab runs still have all off (Jeremy, 2026-12-11 16:45 via the Lead; scripts/ui/game_settings.gd, scripts/game/conveniences.gd).
+- 2026-12-11 · main (chat 246) · **Curse: a PICTURE that loads a new PIC (no head, below 120) blanks row 24 until a menu draws there**: the walking menu left on row 24 goes while the text types (ecl_vm.gd PICTURE clears row24_left, under content/curse/game.json `pic_load_blanks_bottom`; Talonius' Curse portrait.pas LoadAnimation, read only; DOSBox at 6.64's elfish spirit and 2.4's PICTURE 13). A check that films row 24 at a picture event sees it blank.
+
 ## Archived 2026-12-12 18:21 (Gold Box Lead)
 
 ### Requests to another lane
