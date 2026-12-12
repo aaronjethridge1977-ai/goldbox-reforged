@@ -51,7 +51,11 @@ func to_record() -> PackedByteArray:
 	var rec := raw.duplicate()
 	if rec.size() < SIZE:
 		return rec
-	rec[52] = 1 if readied else 0
+	# The record's own readied byte stays while the item's state is the same: the original tests it for not 0 and
+	# writes back what it holds (Silver Blades: DOSBox, main chat 253, the Player's save E: VALA's readied armour and
+	# sword hold 128, saved again as 128; ours wrote 1).
+	if (rec[52] != 0) != readied:
+		rec[52] = 1 if readied else 0
 	rec[54] = 1 if cursed else 0
 	rec[57] = clampi(count, 0, 255)
 	return rec

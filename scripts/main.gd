@@ -258,7 +258,7 @@ func _ready() -> void:
 	_camp = CampScreen.new()
 	_camp.visible = false
 	_camp.closed.connect(_on_camp_closed)
-	_camp.save_requested.connect(_save_original)
+	_camp.save_requested.connect(_camp_save)
 	_camp.time_passed.connect(_on_camp_rested)
 	_camp.interrupted.connect(_on_rest_interrupted)
 	_camp.start_memorized.connect(_begin_adventure)
@@ -308,6 +308,13 @@ func _ready() -> void:
 	GameCopy.start(_game_path)
 	_types = ItemTypes.load_file(_game_path)
 	GameScreen.load_art(_game_path)
+	# Silver Blades keeps its text font in 8X8D5.DAX, block 201 as before (Talonius' Silver Blades textrend.pas
+	# LoadGameFont, read only; its 8X8D1 has no 201): content/<game>/game.json "font_file" (main chat 253).
+	var font_file := String(GameData.game().get("font_file", ""))
+	if font_file != "":
+		var fd := DaxFile.open(_game_path.path_join(font_file))
+		if fd != null and fd.blocks.has(201):
+			GameScreen._font = fd.blocks[201]
 	# The game speed the program starts with (content/<game>/game.json "start_speed"; Curse's 4, Pool's 1 as CampScreen
 	# has it: Talonius' Curse gameinit.pas InitializeGame, read only; main chat 170 saw GAME SPEED = 4).
 	CampScreen.speed = int(GameData.game().get("start_speed", CampScreen.speed))
@@ -2108,6 +2115,17 @@ func _pics_from(v: int) -> void:
 	CampScreen.show_portraits = v & 1 != 0
 
 
+## Camp's SAVE. Silver Blades counts its camp saves in a word (content/<game>/game.json "camp_save_counter", the cell:
+## the engine's 0x4A3C), one more before each save (Talonius' Silver Blades camp.pas, read only). The rebuild then asks
+## the rule book's question at 30 and starts again from 0; the GOG copy doesn't (DOSBox, main chat 253: the Player's
+## save E holds 394, saved again in camp as 395, no question asked), so ours only counts.
+func _camp_save(letter: String) -> bool:
+	var at := String(GameData.game().get("camp_save_counter", ""))
+	if at != "":
+		_vm.write_var(at.hex_to_int(), _vm.read_var(at.hex_to_int()) + 1)
+	return _save_original(letter)
+
+
 func _save_original(letter: String) -> bool:
 	if _vm.ecl == null and _starting_party:
 		# Before the adventure starts (lab, 2026-11-13): the original saves data set 3, an
@@ -2200,7 +2218,8 @@ func _save_original(letter: String) -> bool:
 	var ok := OriginalSave.write(_game_path, letter, _vm_file, mem, _vm.read_byte(EclVM.PARTY_X),
 		_vm.read_byte(EclVM.PARTY_Y), _vm.read_byte(EclVM.PARTY_DIR), _party, true, hi,
 		2 + _vm.overland_band if _vm.on_overland else 1, _vm.read_byte(EclVM.WALL_AHEAD),
-		_vm.read_byte(EclVM.SQUARE_INFO), wall_words, [_vm.prev_ifc, 2] if _off_3d() else [])
+		_vm.read_byte(EclVM.SQUARE_INFO), wall_words,
+		[_vm.prev_ifc, 2] if _off_3d() or bool(GameData.game().get("save", {}).get("prev_state_3d", false)) else [])
 	var qol := {"visited": _automap.to_save(), "offers": PackedStringArray(_vm.shown_texts.keys()),
 		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save(),
 		"conveniences": Conveniences.to_save()}

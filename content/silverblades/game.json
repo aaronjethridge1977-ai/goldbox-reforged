@@ -1,5 +1,5 @@
 {
-	"_about": "Secret of the Silver Blades (DOS): the game's description for the engine (main chat 252; docs/silver-blades-changes.md, 'Ours for Silver Blades'). Started with the script machine (item 1; ecl.json); the saves and party (item 2), the character rules (3) and the data files (4) follow, so lab_only keeps it off the launcher's list (content/library.json still lists it as not yet supported); the lab opens it with GBR_GAME=silverblades and --game-path. marker: SOUND.DAX (neither Pool's nor Curse's copies have it); marker_not: GEO4.DAX (Silver Blades has GEO1-3). program_arms: the PROGRAM numbers the game runs (Talonius' Silver Blades eclvm.pas EclProgram, read only: 0 the main menu, 9 camp; any other does nothing and the script goes on: ECL1.3's demo has PROGRAM 3; no PROGRAM 8, the game never ends, section 6 item 4). Not set: Pool's and Curse's every arm. cfg: BLADES.CFG's line 4 is the save folder (C:\\SAVE\\). save (main chat 252; Talonius' Silver Blades saveload.pas, read only; the shipped SAVGAMA.DAT and the Player's saves, 5,469 bytes): Curse's layout without the script bank (script_bytes 0), so the square at 0x1401, the interface states at 0x1406, the wall sets at 0x1408, the count at 0x1414, the names from 0x1415; the block is the cell 0x4BF2. camp_states as Curse's (not yet seen in a Silver Blades camp save). view_from_flag, load_init_waits (main chat 253; Talonius' Silver Blades saveload.pas LoadGame and eclvm.pas GameLoop, read only): as Curse's, the 3D view is the cell 0x4BE6 and the loaded block's init runs through; the block itself comes afresh from its ECL (no script bank to load). font_file: the text font's file, block 201 (8X8D5; Talonius' Silver Blades textrend.pas LoadGameFont, read only; the shipped 8X8D1 has no block 201).",
+	"_about": "Secret of the Silver Blades (DOS): the game's description for the engine (main chat 252; docs/silver-blades-changes.md, 'Ours for Silver Blades'). Started with the script machine (item 1; ecl.json); the saves and party (item 2), the character rules (3) and the data files (4) follow, so lab_only keeps it off the launcher's list (content/library.json still lists it as not yet supported); the lab opens it with GBR_GAME=silverblades and --game-path. marker: SOUND.DAX (neither Pool's nor Curse's copies have it); marker_not: GEO4.DAX (Silver Blades has GEO1-3). program_arms: the PROGRAM numbers the game runs (Talonius' Silver Blades eclvm.pas EclProgram, read only: 0 the main menu, 9 camp; any other does nothing and the script goes on: ECL1.3's demo has PROGRAM 3; no PROGRAM 8, the game never ends, section 6 item 4). Not set: Pool's and Curse's every arm. cfg: BLADES.CFG's line 4 is the save folder (C:\\SAVE\\). save (main chat 252; Talonius' Silver Blades saveload.pas, read only; the shipped SAVGAMA.DAT and the Player's saves, 5,469 bytes): Curse's layout without the script bank (script_bytes 0), so the square at 0x1401, the interface states at 0x1406, the wall sets at 0x1408, the count at 0x1414, the names from 0x1415; the block is the cell 0x4BF2. camp_states as Curse's (not yet seen in a Silver Blades camp save). view_from_flag, load_init_waits (main chat 253; Talonius' Silver Blades saveload.pas LoadGame and eclvm.pas GameLoop, read only): as Curse's, the 3D view is the cell 0x4BE6 and the loaded block's init runs through; the block itself comes afresh from its ECL (no script bank to load). font_file: the text font's file, block 201 (8X8D5; Talonius' Silver Blades textrend.pas LoadGameFont, read only; the shipped 8X8D1 has no block 201). racial_effects (main chat 253; Talonius' Silver Blades chargen.pas, read only; the Player's saves: DURGIN's .SFX holds 97, 26, 47): by the engine's race (record.json's values), in the order they are stored (creation adds each in front of the last): the dwarf 97, 26, 47; the elf 95; the gnome 97, 7, 48; the half-elf 18; the halfling 97. Without it ours took Pool's table and added 90 to a loaded dwarf. camp_save_counter: the word camp's SAVE counts up (Talonius' Silver Blades camp.pas, read only: the rebuild asks the rule book's question at 30 and starts again at 0; the GOG copy doesn't: DOSBox main 253, save E's 394 saved again in camp as 395, no question). save prev_state_3d (main chat 253; Talonius' Silver Blades saveload.pas and eclmenu.pas WriteGbvm, read only; DOSBox: save E, 2 and 2, saved again in camp as 2 and 2): the state before (0x1406) is the one the last load read from 0x1407, or the last script write to 0x4BE6 (none in Silver Blades' scripts), in the 3D view too; Curse's camp_states_3d left as written.",
 	"id": "silverblades",
 	"title": "SECRET OF THE SILVER BLADES",
 	"series": "Forgotten Realms",
@@ -9,6 +9,14 @@
 	"marker": "SOUND.DAX",
 	"marker_not": "GEO4.DAX",
 	"font_file": "8X8D5.DAX",
+	"camp_save_counter": "0x4A3C",
+	"racial_effects": {
+		"1": [97, 26, 47],
+		"2": [95],
+		"3": [97, 7, 48],
+		"4": [18],
+		"5": [97]
+	},
 	"program_arms": [
 		0,
 		9
@@ -24,6 +32,7 @@
 		"wall_sets": "0x1408",
 		"view_from_flag": true,
 		"load_init_waits": true,
+		"prev_state_3d": true,
 		"camp_states_3d": [
 			4,
 			2
