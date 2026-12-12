@@ -188,10 +188,36 @@ func _sees_invisible(am: PartyMember) -> bool:
 
 func _protected_from(tm: PartyMember, am: PartyMember) -> bool:
 	var al := _alignment(am)
-	if (tm.has_affect(EFFECT_PROT_EVIL) or tm.has_affect(EFFECT_PROT_EVIL_10)) and al in EVIL:
+	if (tm.has_affect(EFFECT_PROT_EVIL) or _aura_10(tm, EFFECT_PROT_EVIL_10)) and al in EVIL:
 		return true
-	if (tm.has_affect(EFFECT_PROT_GOOD) or tm.has_affect(EFFECT_PROT_GOOD_10)) and al in GOOD:
+	if (tm.has_affect(EFFECT_PROT_GOOD) or _aura_10(tm, EFFECT_PROT_GOOD_10)) and al in GOOD:
 		return true
+	return false
+
+
+## Protection from Evil / Good 10' radius (45, 46) as the original's TriggerEffect runs it (both games: Talonius' Pool
+## v1.3 and Curse fxengine.pas, read only): the figure's own, or in a fight any other figure's (either side) whose
+## target list of range 1 from its cell reaches this one (as Prayer's, range 6: `prayer`). Seen: DOSBox mf151h (3.18's
+## fanatics, the hold before draw 268): NESSA's save total DS:6FAC = 9 against Hold Person (d20 5, ring +3, two
+## targets -1, +2 from DRAGONBAIT's effect 45 beside her; GAME.OVR 0x36313); ours had 7 and held her.
+func _aura_10(tm: PartyMember, effect: int) -> bool:
+	if tm.has_affect(effect):
+		return true
+	if c == null:
+		return false
+	var me := -1
+	for j in c.combatants.size():
+		if c.combatants[j].who == tm:
+			me = j
+	if me < 0:
+		return false
+	var f: Dictionary = c.combatants[me]
+	for j in c.combatants.size():
+		var e: Dictionary = c.combatants[j]
+		if j == me or e.down or not (e.who as PartyMember).has_affect(effect):
+			continue
+		if c.range_of(e, f) <= 1 and c.clear_line(e, f).y == 1:
+			return true
 	return false
 
 
