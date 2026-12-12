@@ -60,6 +60,11 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    and every item count equal to the record's own (0x160). **Not yet:** entering the game from such a save (main.gd's
    loader: the block loaded afresh from its ECL), saving back, the .WHO files, VAULT.DAT, the party menu's ADD, the
    import; the items' kinds per game (item 4); no bundle in these saves to test the bundle path on.
+   **Main chat 253:** the loader (section 7, 1): ours enters New Verdigris from the Player's save E and ECL3.98 from
+   save H, the party, square, time and SEARCH as the original's; first DOSBox looks at a whole-party DAMAGE and a
+   one-member AWARD EXPERIENCE (section 7, 2-3): the same form. **Saving back** in camp matches the original's files
+   byte for byte (section 7, 4; four fixes). Gaps found: section 7, 5. **Left:** the .WHO files (ADD / REMOVE),
+   VAULT.DAT, the party menu's ADD FROM WHERE?, the Curse import, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
@@ -318,6 +323,59 @@ with `tools/original_player` under `OP_LAB=~/gbr/lab OP_DISPLAY=:99`); frames an
    end. In DOSBox Silver Blades' 128 records sit whole at DS:0x7524 and the 16 bytes after them are zero (two starts).
    **The table is not Curse's:** 55 records the same and in place, 7 moved, 66 not in Curse's file (section 1
    corrected). Ours loads ITEMS per game as data: Silver Blades' own file, 128 records.
+
+## 7. Ours against DOSBox (main chat 253, 2026-12-12 11:14-11:44)
+
+Main's lab as section 6 (frames in `data/c253/sb6/`); ours windowed on Xvfb :93 from a copy of the same folder
+(`sb6/sbwin.sh <checkout> <keys>`, `GBR_GAME=silverblades`). Ours' rolls not seeded to the original's: the forms are
+compared, not the numbers.
+
+1. **A save without the script bank loads** (*seen*, both): slot E (ECL1.16 at 14,7) in both at **14,7 N 11:28 SEARCH**,
+   the same seven members with the same AC and HP (the original's party menu and its screen after BEGIN ADVENTURING;
+   ours' screen, `ours/e1.png`); slot H (ECL3.98 at 2,9) likewise, 15:47. Ours: `load_original_save` reads the square and the
+   interface bytes from `OriginalSave.pos_at()`, takes the block from the cell 0x4BF2 and loads it afresh from its ECL
+   (game.json `view_from_flag`, `load_init_waits` as Curse's); the text font from 8X8D5 block 201 (game.json `font_file`).
+   The original's load ends at the party menu; ours' (from its start menu) goes straight to the walk screen, as for Curse.
+2. **A whole-party DAMAGE with saves** (*seen* + *code*): ECL3.98's four statues (10,8; READ, 0xAD63 DAMAGE 192, 4,
+   6: 0x80 + 0x40, each member rolls 4d6 and saves vs type 0, a save takes none). The original (`dm1_00427.png`,
+   `dm2_00307.png`): THE RUNES ERUPT INTO A FIERCE EXPLOSION., PRESS ENTER; then the hit members only, white, from row
+   18 (KELVAN 15, TOMAS 13, ALWYN 17: four saved), the HP of the hit members redrawn yellow, PRESS ENTER. Ours
+   (`ours/h3.png`, `h4.png`): the same text, rows, colours and pages (NESSA 11, TOMAS 9: other rolls). Second look:
+   the rebuild's EclDamage (Talonius' Silver Blades eclvm.pas, read only): the area form rolls per member, as ours'
+   rule damage_rolls_per_member. **Not yet seen:** the original prints KELVAN's 38-character line, then a blank row 19:
+   a line that fills the box leaves an empty row (ours' printer rule for Pool and Curse; not caught in ours' run).
+3. **AWARD EXPERIENCE, one member** (*seen*): ECL3.98's trap (10,2, SEARCH on: YOU HAVE FOUND A TRAP. DISARM, DURGIN,
+   THE TRAP IS DISARMED., then 0xAC79 GIVE_EXP 0, 1,000). The original (`aw2_00380.png`): CONGRATULATIONS DURGIN GAINS
+   EXPERIENCE! in light green, capitals (the font has no lower case), rows 17-18, no key asked: the menu is back by the
+   first grab (+0.38 s; the rebuild's PauseOnly is the game delay). DURGIN's VIEW: 939,915 (the save) -> **940,415**
+   (1,000 over two classes). Ours (`ours/t4.png`, `t5.png`, tpseed 11111111 for the trap's find and disarm): the same
+   text, colour, rows, DURGIN lit, the menu back at once. The whole-party form (mode 1: CONGRATULATIONS THE PARTY GAINS
+   EXPERIENCE!) is the same routine; not yet seen.
+4. **Saving back** (*seen* + *files*): the Player's saves E and H loaded in the original, ENCAMP, SAVE into slot A
+   (the lab's SAVE folder backed up and put back; the original's files in `sb6/origA/`, `origAH/`); ours the same
+   through its camp (`sb6/sbwin.sh`) and `tools/lab/sbload.gd load=E save=A`. **Byte for byte the same**: SAVGAMA.DAT
+   and every member's .SAV, .STF and .SFX, but for the item and effect pointers ours zeroes (the original rebuilds
+   them, as in Pool and Curse) and the leftover memory after the names' strings (an empty eighth slot's too). Fixed on
+   the way (*seen*, code change): the readied byte 52 kept as the record holds it (VALA's 128; ours wrote 1); Silver
+   Blades' racial effects (`racial_effects`: ours added Pool's 90 to DURGIN); the camp-save counter 0x4A3C counted
+   (E's 394 saved as 395; the rebuild's rule-book question at 30 is not in the GOG copy: no question at 395); 0x1406
+   the state the last load read (2), in the 3D view too (`save` `prev_state_3d`). The original's camp runs the
+   area's on-rest entry on the way in (ECL3.98 0x9977 sets 0x6DD2-0x6DD3, 96 and 30 at VETERAN): ours' camp too.
+5. **Gaps found (all display or input, new area; not fixed yet):**
+   - **The frame:** the original draws Silver Blades' own frame (blue and grey rules, gold-and-blue columns round the
+     view); ours draws Pool's rope (game.json has no `frame` for Silver Blades yet; Curse's comes from START.EXE's
+     glyph tables). Item 4.
+   - **The view's sky and floor:** the town's sky has clouds and the floor is grey cobbles (town and ECL3.98); ours
+     draws a flat sky colour and a brown floor. Item 4 (the pictures).
+   - **The place line:** the original prints `14,7 N 11:28 SEARCH` on row 15; ours with its mini-map up moves SEARCH a row
+     up (P78's QoL, Pool's and Curse's too: not Silver Blades' own).
+   - **MOVE (input):** the original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; the arrows there change the
+     current member, and only after MOVE do they step (the menu then EXIT; E leaves move mode) (Talonius' Silver Blades
+     explore.pas MapMainMenu, read only; seen: `mv.py` presses M before stepping). Ours walks on the arrows, no MOVE.
+     Put to the Lead (board): match it or keep ours' arrows.
+   - **The character sheet (VIEW):** Silver Blades' layout (STATUS:OKAY on the name's row, HIT POINTS, EXPERIENCE on the
+     right, the abilities in a box, ENCUMBRANCE, MOVEMENT, DAMAGE, the readied items; ITEMS EXIT) differs from ours'
+     Curse sheet. Item 3 or 4.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
