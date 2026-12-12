@@ -74,8 +74,8 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.37 | A651 | set: **check 1173** (Combat 142; from 1171's end: 6,9 entered seven times, ATTACK) | 40, 1 |  |
 | 4.37 | A726 | set: compared by hand (Combat 142, lab wf142b, from 1173's end, mog_strong, 22222222): the five "guards" are rakshasas, TOMAS turned on the party and killed GARRET last, THE MONSTERS REJOICE; all 3850 draws equal in ours, also a loss; no end save, so no check (11111111 lost too) | 67, 5 | THE GUARDS GET VERY STRANGE, WICKED  / SMILES ON THEIR SUDDENLY FURRY FACES. |
 | 4.37 | A85C | set: **check 1174** (Combat 142; from 1173's end, ATTACK) | 43, 1 |  |
-| 4.37 | A928 | set | 40, 3 |  |
-| 4.37 | AAB5 | set | 40, 15; 43, 10; 72, 10; 67, 8 |  |
+| 4.37 | A928 | set: no check (Combat 150: event 40 at 3,11, SEVERAL BEHOLDERS ... ATTACK, from 1174's original end save: DOSBox bh150b-d, seeds 11111111, 22222222, 33333333, the party destroyed each time) | 40, 3 |  |
+| 4.37 | AAB5 | set: not tried (Combat 150: 43 monsters, ten of them high priests (72); one high priest with pets destroyed mog_strong, Combat 146) | 40, 15; 43, 10; 72, 10; 67, 8 |  |
 | 4.37 | ABA2 | table: **check 1286** (Combat 150: 1171's start, dice 60329558, the ogres at 8,3; screened in ours, DOSBox og150a) |  | , 35]  OGRES! |
 | 4.37 | ABD3 | table: **check 1171** (Combat 142, held until the `playout` key is pushed) |  | , 9]  OTYUGHS! |
 | 4.37 | AC05 | table: **check 1289** (Combat 150: 1171's start, dice 86301838, the griffons at 12,3; DOSBox gr150b) |  | , 37]  GRIFFONS! |
