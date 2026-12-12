@@ -4485,7 +4485,7 @@ func _curse_bolt_hit(p: Vector2i, dmg: int, lvl: int, skip: int) -> bool:
 		if hit > 0:
 			message.emit(SpecialAffects.damage_words(t.name, hit, SpecialAffects.ELECTRIC))
 			hurt(k, hit, SpecialAffects.ELECTRIC | SpecialAffects.MAGIC)
-	return field != null and field.tile(p.x, p.y) > 0 and not field.walkable(p.x, p.y)
+	return field != null and field.tile(p.x, p.y) >= 0 and not field.walkable(p.x, p.y)
 
 
 ## The bolt's hit on one square (0x298D4): the figure standing there, if any, takes `dmg`
@@ -4505,16 +4505,20 @@ func _bolt_hit(p: Vector2i, dmg: int) -> bool:
 			hit = 0
 		if hit <= 0:
 			message.emit("%s IS UNAFFECTED" % t.who.name)
-			return field != null and field.tile(p.x, p.y) > 0 and not field.walkable(p.x, p.y)
+			return field != null and field.tile(p.x, p.y) >= 0 and not field.walkable(p.x, p.y)
 		message.emit(SpecialAffects.damage_words(t.who.name, hit, SpecialAffects.ELECTRIC | SpecialAffects.MAGIC))
 		hurt(k, hit, SpecialAffects.ELECTRIC | SpecialAffects.MAGIC)
-	return field != null and field.tile(p.x, p.y) > 0 and not field.walkable(p.x, p.y)
+	return field != null and field.tile(p.x, p.y) >= 0 and not field.walkable(p.x, p.y)
 
 
 ## The bolt's walk on from `aim` (0x29973): see _breathe. `from` is the caster's square.
 ## `hit(cell) -> bool` (the wall flag) replaces the breath's _bolt_hit for a spell's bolt; `first` is the
 ## routine's first-bounce flag (Lightning Bolt passes 1, the breath 0: 0x29B79): at the first wall, when the
 ## caster stands 8 steps or fewer from it, 8 more steps are spent.
+## The walk ends only on the void (the original's ground 0): ours' cells hold the picture, the original's the ground
+## (picture + 1: Talonius' Curse combatst.pas PlotCell, read only), so picture 0 (a wall corner) is ground 1, a wall the
+## bolt turns at; off the field (-1) is the void (Combat Chat 149, 5.50's mages' room ABAB, DOSBox mg149b held before
+## draw 305: (26,14) holds 1; ours ended the bolt there and the mage behind NESSA never saved).
 func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = Callable(),
 		first := false) -> void:
 	if from == aim:
@@ -4541,9 +4545,9 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 				var moved := _walk_step(w)
 				var fig := occupant(w.cur)
 				var ground: int = field.tile(w.cur.x, w.cur.y) if field != null else 1
-				if curse and ground > 0 and (field == null or field.walkable(w.cur.x, w.cur.y)):
+				if curse and ground >= 0 and (field == null or field.walkable(w.cur.x, w.cur.y)):
 					blocked = false
-				if not moved or (fig >= 0 and fig != last) or ground <= 0 \
+				if not moved or (fig >= 0 and fig != last) or ground < 0 \
 						or (field != null and not field.walkable(w.cur.x, w.cur.y)):
 					break
 				if int(w.steps) >= budget:
@@ -4551,7 +4555,7 @@ func _bolt(from: Vector2i, aim: Vector2i, reach: int, dmg: int, hit: Callable = 
 			var cur: Vector2i = w.cur
 			last = occupant(cur)
 			var ground2: int = field.tile(cur.x, cur.y) if field != null else 1
-			if ground2 <= 0:
+			if ground2 < 0:
 				budget = 0
 			if curse:
 				view_flight(seg_from, cur)     # LightningPath animates each stretch (CombatAnimateMovingIcon) before its hit

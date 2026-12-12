@@ -842,7 +842,7 @@ func _bolt_square(i: int, id: int, p: Vector2i, dmg: int, lvl: int) -> bool:
 		if sv:
 			hit /= 2
 		_damage(i, id, j, hit, lvl, sv)
-	return c.field != null and c.field.tile(p.x, p.y) > 0 and not c.field.walkable(p.x, p.y)
+	return c.field != null and c.field.tile(p.x, p.y) >= 0 and not c.field.walkable(p.x, p.y)
 
 
 ## Whether `t` throws off Sleep, Charm, Hold or poison (SpecialAffects.blocks). `eff`: the effect being added when
