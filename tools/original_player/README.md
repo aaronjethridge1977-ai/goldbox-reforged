@@ -1316,6 +1316,19 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 158 (2026-12-12): the Golden Warrior, ten more tries with the fixed count: no clean win; to Jeremy
+
+- Lab `~/gbr/player_lab/p158/` (copied from p157). The Lead's (1) (board, 02:52): `gw98.sh` with `plan98gw.txt`,
+  `xbuff_pfe.txt`, `DISPEL=ALWYN:4,TOMAS:2`, tries g17-g26 from slot H, then g27 by `gw98b.sh`; log `gw98.log`, films `film/gN`.
+- **Tries (count: only status 6+ dead):** g17, g18 lost; **g19 won, VALA dead** (GARRET, DURGIN st 4); g20 no fight;
+  **g21 won, VALA dead** (DURGIN st 4); g22-g24 lost; **g25 won, GARRET and VALA dead**; g26, g27 lost. **3 won, 7 lost, no clean
+  win.** Losses as before: the priests' Holds (6-12 HELD lines a film), the held slain (8-45 "HELPLESS" lines). In the
+  wins VALA falls every time, to the Golden Warrior (~20 a blow) and the dread guards (g21: 51 HP to 2 in one round).
+  Over Players 157-158, 20 fights: 7 won, 1 clean (g6).
+- **g20 no fight, as g10:** the walk stopped at (8,2) on "THE WALLS ARE NEARLY ICE FREE ..." with PRESS ENTER showing, so
+  the walk-on (which looks for MOVE AREA) never ran. `gw98b.sh` answers a PRESS ENTER first (g27 used it; reached the fight).
+- **State:** slot H unchanged (`p2start/p156g_98_rested`); DOSBox left at g27's lost fight (not saved). To Jeremy (board).
+
 ## Player 157 (2026-12-11/12): the Golden Warrior, the Lead's ten tries: one clean win (g6) reloaded by a miscount; to Jeremy
 
 - Lab `~/gbr/player_lab/p157/` (copied from p156). `gw98.sh` as P156 on the Lead's (1): `plan98gw.txt`, `xbuff_pfe.txt`,
