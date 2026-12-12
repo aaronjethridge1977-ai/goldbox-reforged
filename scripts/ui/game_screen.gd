@@ -60,13 +60,6 @@ static func load_art(game_path: String) -> void:
 		return
 	if dax.blocks.has(201):
 		_font = dax.blocks[201]
-	# Silver Blades keeps its text font in 8X8D5.DAX, block 201 as before (Talonius' Silver Blades textrend.pas
-	# LoadGameFont, read only; its 8X8D1 has no 201): content/<game>/game.json "font_file" (main chat 253).
-	var font_file := String(GameData.game().get("font_file", ""))
-	if font_file != "":
-		var fd := DaxFile.open(game_path.path_join(font_file))
-		if fd != null and fd.blocks.has(201):
-			_font = fd.blocks[201]
 	if dax.blocks.has(202):
 		var pic := EgaPicture.decode_any(dax.blocks[202])
 		if pic != null:
