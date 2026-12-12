@@ -540,10 +540,14 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		dmg = int(roll.call(3, 8))
 	if target.has_affect(0x75) and wtype == TYPE_HOLY_WATER and roll.is_valid():
 		dmg = int(roll.call(1, 6)) + 1
-	if target.has_affect(CURSE_RESIST_PIERCE) and weapon != null and types != null and types.field(weapon.type, 7) == 1:
+	var dw: GameItem = attacker.ammo if attacker.ammo != null else weapon
+	if target.has_affect(CURSE_RESIST_PIERCE) and dw != null and types != null and types.field(dw.type, 7) == 1:
+		# The item tested is FindDamagingWeapon's: a launcher's readied ammunition (arrows are class 0, so a bow's shot does
+		# full damage), a thrown weapon itself, else the readied weapon (check 930, the Pit's vegepygmies: ours had tested
+		# the bow, 9 differences).
 		# Curse's 85 (Talonius' Curse effhndlr.pas EffResistPiercing, read only: the weapon FindDamagingWeapon finds, a
 		# shot's missile or the readied weapon). DOSBox ma152a / ma151b (3.18's cultists, seed 22222222): DRAGONBAIT's
-		# arrow at draw 1970, d4 3, took SM VEGEPYGMY 14 from 15 to 14 HP (ours 11); held before draw 2390 it had 3.
+		# quarrel (a light crossbow) at draw 1970, d4 3, took SM VEGEPYGMY 14 from 15 to 14 HP (ours 11); held before 2390 it had 3.
 		dmg = 1
 	if target.has_affect(CURSE_WEAPON_RESIST):
 		# Curse's 60 before 81 in condition 5 (Talonius' Curse effhndlr.pas EffWeaponResistance, read only; Combat
