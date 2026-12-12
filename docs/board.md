@@ -146,7 +146,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-12 16:02 · desk → combat (with P195) · **P195 more:** Jeremy keeps seeing dark elves "nauseated" in Stinking Cloud but not helpless, even with a member next to them. By the rule (curse-changes.md: a failed save chokes and gags, helpless 2-5; a made save coughs, no casting or items that fight, AC 2 worse), both sightings look wrong (the coughing mage also cast). Check ours' cloud states on dark elves, MR included. · open
+- 2026-12-12 16:02 · desk → combat (with P195) · **P195 more:** Jeremy keeps seeing dark elves "nauseated" in Stinking Cloud but not helpless, even with a member next to them. By the rule (curse-changes.md: a failed save chokes and gags, helpless 2-5; a made save coughs, no casting or items that fight, AC 2 worse), both sightings look wrong (the coughing mage also cast). Check ours' cloud states on dark elves, MR included. Jeremy 16:02: maybe MR is rolled after the nausea line shows; a dark elf cleric stayed sick and died, fighters seem not to: check the order (MR, save, message) and any class difference. · open
 - 2026-12-12 15:29 · desk → combat · **P199:** Curse, the Wizard's Tower: efreeti take fire damage in ours; the original's shrug off Fireball (Player 97, strategy/curse.md). Check the efreet's fire immunity for every fire source against the rebuild and DOSBox. (Jeremy 15:33: Fireball, the very case the Player saw shrugged off.) · open
 
 
