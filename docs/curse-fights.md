@@ -91,9 +91,9 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 5.50 | A0F2 | set: **check 1149** (Combat 141) | 49, 3; 50, 1; 51, 1 | A PATROL SPOTS YOU AND ATTACKS. |
 | 5.50 | A865 | set: **check 1146** (Combat 141) | 56, 5; 49, 2 | SOME DARK ELVES ARE HERE, ATOP A MOUND OF FRESHLY  / TURNED EARTH. 'YOU HAVE VIOLATED OUR PRECINCT. YOUR  / LIFE IS FORFEIT.' STRANGE SHAPES RISE UP B |
 | 5.50 | A8DA | set: **check 1141** (Combat 141) | 49, 12 | YOU HAVE DISTURBED A BARRACKS FULL OF DARK ELVES  / WHO RISE UP IN ANGER. |
-| 5.50 | A9F2 | choice | 51, 12 | SHOULD HAVE NO QUARREL.' DO YOU RETREAT? |
+| 5.50 | A9F2 | choice: no check (Combat 149: event 8 at 8,4; [4E61] 0, so no question, the fight at once; DOSBox cl149a (11111111) and cl149b (22222222, a patrol first): the dark elf clerics destroyed mog_strong both times, from Combat 141's st_hc) | 51, 12 | SHOULD HAVE NO QUARREL.' DO YOU RETREAT? |
 | 5.50 | AA5D | set: **check 1142** (Combat 141) | 57, 3; 49, 3; 51, 1 | THE DOOR IS GUARDED BY A SALAMANDER LED PATROL. |
-| 5.50 | ABAB | choice | 50, 12 | LEST WE BE FORCED TO RAISE OUR HANDS AGAINST YOU.' DO  / YOU RETREAT? |
+| 5.50 | ABAB | choice: no check yet (Combat 149: event 11 at 12,11; [4E61] 0, the fight at once; DOSBox mg149a (11111111, st_hc) won with three down; lab chk_mg parts at draw 305: a dark elf mage's Lightning Bolt rolls two saves in the original (draws 304, 305), one in ours (NESSA at 28,14); to find, Combat 150) | 50, 12 | LEST WE BE FORCED TO RAISE OUR HANDS AGAINST YOU.' DO  / YOU RETREAT? |
 | 5.50 | ACCC | set: **check 1148** (Combat 141) | 60, 1 | 'FOOLISSSHNESSS WASSS ALWAYSSS IN A MORTAL'SSS  / HEART. PERHAPSSS YOU WILL RECONSSSIDER LATER.' |
 | 5.50 | ADBC | set: **check 1147** (Combat 141) | 52, 4; 49, 2 | THIS WAY IS GUARDED BY EFREETI AND DARK ELVES. |
 | 5.51 | 9DFC | set: no check (ATTACK DRAGONS or FLEE at Dracandros' roof menu, 9D52: fourteen black dragons, a loss for mog_strong, so no end save to compare; 9DFD loads them again while [6DC7] > 128) | 53, 14 | 'YOU ARE RIGHT DRACANDROS. THEY CONDEMN THEMSELVES.' |
