@@ -5,6 +5,21 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 16:56: The imported VALA and Pools' own Vala; Durgin in Pools (the Curse guide, board; Jeremy)
+
+Source: the Pools rebuild, *code*; VALA's byte read by the Lead from the Player's Silver Blades save.
+1. **Silver Blades' VALA can't be imported.** Her NPC byte (record offset 0xFF) is 0xB2 in the save; Pools' import lists
+   hide any file with it above 0x7F, and loading a whole Silver Blades game frees such members (saveload
+   LoadCharlist, LoadGame). So **no collision:** Pools' own Vala joins in block 37 and is the one removed at the cave's
+   end (FIND_NPC takes the first member named VALA *with* the NPC flag).
+2. **Party limits:** at most **six player characters**; NPCs only while the party is under eight (chargen's add loop;
+   AddCreatureToParty). No two-NPC limit. NPCs fight under computer control. Quirk: NPC_ADD with a full party of eight
+   adds nobody but flags the current member as an NPC: never have eight when Vala joins.
+3. **Durgin:** a dwarf fighter is capped at **9** in Pools (8 with Strength 17, 7 below; gdconsts raceCaps, charhlp
+   CanLevelUp), so he never gains another fighter level; his thief side is uncapped. A two-class character gets **half
+   of every award** (postcbt AwardExperience; the award command too), capped class or not. A new single-class character
+   starts with **1,500,001 XP** (chargen), about fighter 14 by the tables.
+
 ## 2026-12-12 15:24: Damage stops a monster's cast in all four games (the Curse guide, board 15:30)
 
 Read by the Lead in each rebuild (Pool at its v1.3 tag), *code*. **Yes in all four, for monsters and party alike:**
