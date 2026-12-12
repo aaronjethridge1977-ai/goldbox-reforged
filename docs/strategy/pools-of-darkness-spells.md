@@ -7,9 +7,18 @@ Pools of Darkness' own spell table (GAME.EXE, EXEPACK'd: the names at image 0xF2
 table at 0x1039A, the same layout as Silver Blades'), `pools-of-darkness.md` and what Silver Blades taught. **Nothing
 here has been seen in Pools of Darkness yet.** A rule carried from Silver Blades says so; check each in the first fights.
 
-**Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level. Imported or new,
-the party starts near level 14-16: every spell up to magic-user 7th and cleric 6th is in reach from the start, the 8th
-and 9th and cleric 7th later (Intelligence 16 and 18, Wisdom 18).
+**Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level.
+
+**Our party's casters at the import** (the Lead, 2026-12-12): GARRET, VALA, TOMAS, ALWYN and NESSA 15, KELVAN 14, DURGIN
+fighter 9 / thief 14.
+- **NESSA** (magic-user 15, Int 16): spell levels 1-7 now; **8th at magic-user 16** (Int 16 is enough); **never 9th**
+  (it needs Int 18).
+- **ALWYN** (cleric 15, Wis 17): levels 1-6 (6th needs Wis 17); **never 7th** (it needs Wis 18 and level 16).
+- **TOMAS** (cleric 15, Wis 16): levels 1-5 only (no 6th below Wis 17).
+- **KELVAN** (ranger 14): druid 1st-2nd and magic-user spells from 9 (how many levels at 14: **open**, his sheet will
+  show); druid 3rd at ranger 16.
+- **DURGIN** (thief 14): casts magic-user scrolls (a thief of 11+).
+*book* (Journal pp.2-3, 9) + `silver-blades-plan.md` section 4.
 
 ## The card (read it at every loadout review and every fight's door)
 
@@ -29,7 +38,8 @@ and 9th and cleric 7th later (Intelligence 16 and 18, Wisdom 18).
    walls), Meteor Swarm's path, Blade Barrier's ring, Death Spell and Power Word Kill's areas.
 6. **A held member dies to the next blow** (Silver Blades): hold or kill the holders first.
 7. **Know the passage:** most magic items, scrolls and wands among them, are destroyed going between the Realms and an
-   outer dimension. **Spend the scrolls before a passage, or store them with Elminster.**
+   outer dimension. **Spend the scrolls before a passage, or store them with Elminster, and copy the ones worth
+   copying first** (NESSA's scroll from the mayor still holds Stone to Flesh).
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** At this level the slots are many: 18 were empty at the Golden Warrior.
@@ -43,8 +53,10 @@ and 9th and cleric 7th later (Intelligence 16 and 18, Wisdom 18).
    them, and save every spell a later fight in there needs.
 7. **Who casts from where, who holds whom, where each area spell lands.**
 8. **Wands, necklaces and scrolls to the members who can't cast.**
-9. **The final fight forbids the party's magic:** fighters and missiles carry it; buffs cast before it may be all the
-   magic it gets (**open**).
+9. **The finale cuts the party's magic for the last fight only** (Gothmenes himself; the minions' and Xoham's fights
+   before it allow spells), and **answer NO to his offer**: NO brings fewer minions; YES leads to the lethal word (in
+   `.lab`). Whether buffs already on survive the cut, and whether it stops scrolls, wands and potions too: **open**
+   (section 7). Fighters and missiles carry that fight.
 10. **After two losses:** name each counter in section 9 not yet tried before calling the fight stuck.
 
 ---
@@ -94,7 +106,7 @@ Durations from the game's table (minutes).
 
 | Spell | Lasts | Notes |
 |---|---|---|
-| Haste (MU 3) | 3 + 1 a level | the caster's level of members; the Journal says each ages a year (**open** in the code); castable in camp in Silver Blades |
+| Haste (MU 3) | 3 + 1 a level | the caster's level of members; **probably no ageing** (*code*: the rebuild's Haste and Slow routine ages nobody, the Lead 2026-12-12; the Journal says a year); Combat to confirm; castable in camp in Silver Blades |
 | Bless (C 1) | 6 | before contact |
 | Prayer (C 3) | 1 a level | |
 | Blade Barrier (C 6) | 3 a level | a ring of blades, 8d8 to any who enter *book*: put it where they must come through |
@@ -112,7 +124,7 @@ Durations from the game's table (minutes).
 | **Power Word Stun / Blind / Kill** (MU 7 / 8 / 9) | one / one / about 120 HP of foes | **at once, no save**: Stun by current HP (Silver Blades: 30 or less 4d4 rounds, 60 2d4, 90 1d4, above 90 nothing); Blind strikes one blind; Kill slays foes worth about 120 HP *book* |
 | Otto's Irresistible Dance (MU 8) | one (touch) | its AC 4 worse and every save against magic failed: then the rest of the spells land *book* |
 | Mass Charm (MU 8), Charm Monster (MU 4), Charm Person (MU 1) | many / few / one | Bane minions can't be charmed |
-| Death Spell (MU 6) | an area | Silver Blades: no save, no magic resistance, 9 HD and up immune; whether it kills our own: open; Bane minions immune |
+| Death Spell (MU 6) | an area | **magic resistance and immunities stop it here** (*code*: the rebuild's SpellDeathSpell, the Lead 2026-12-12; unlike Silver Blades); no save; 9 HD and up immune (Silver Blades' table); whether it kills our own: open; Bane minions and Pets of Kalistes (85%) shrug it off |
 | Cloudkill (MU 5) | 3x3 | Silver Blades: 4 HD or less die, 7 HD and up untouched |
 | Confusion, Fear, Fumble (MU 4) | 2-16 / an area / one | Bane minions ignore fear |
 | Feeblemind (MU 5) | one | no spells; only Heal lifts it |
@@ -148,14 +160,29 @@ Durations from the game's table (minutes).
 
 ## 7. Open, for Combat's first look in DOSBox
 
-Haste's ageing; Prayer's reach and whether it ends with its caster; Silence's reach (Silver Blades' result likely holds);
-Hold Person's type test; Death Spell on our own; the durations the table leaves empty (Mind Blank, Protection from Fire);
-whether Fire Touch and Iron Skin can be learnt; which spells, if any, the final fight allows.
+For the rebuild's pass (Talonius' Pools of Darkness, read only) first, then DOSBox for what it can't answer: Haste's
+ageing (the code: probably none); Prayer's reach and whether it ends with its caster; Silence's reach; Hold Person's type
+test; Death Spell on our own; the durations the table leaves empty (Mind Blank, Protection from Fire); whether Fire
+Touch and Iron Skin can be learnt.
+
+**The finale's magic cut** (*code*, ECL1 block 75 read with `tools/ecl.py --pools`): after Elminster falls, Gothmenes
+offers his gem's word if the party will let him go. **NO** (0x9314): "ONLY A FEW" minions come, then the magic cut, then
+the fight with Gothmenes, 2 of monster 28 and 2 of monster 3 beside the 8 of monster 9. **YES** asks the word back:
+repeating it is a lethal trap (DAMAGE on the party); anything else brings the full force (3 of 28, 3 of 4). Each path
+sets three area values just before the fight ("YOU FEEL YOUR MAGIC POWERS SLIPPING AWAY!": [0002] 1, [0001] 8 or 6,
+[002F] 245 or 249) and clears them after the win; a loss replays the fight. **What those values stop (spells only, or
+items too) and whether effects already on stay: the rebuild's area-flag routine or DOSBox.**
 
 ## 8. Before every hard fight: the spell check
 
-The card's list. In this game, add: the passage (scrolls spent or stored), the areas with no REST, and the foes'
-magic resistance (section 9).
+The card's list. In this game, add: the passage (scrolls copied, spent or stored), the areas with no REST, and the
+foes' magic resistance (section 9).
+
+- **A member turned to stone isn't a death:** cure him (Stone to Flesh, a temple) and keep the win. *Jeremy* + the Lead
+  (2026-12-12)
+- **A story NPC acts on her own** (VALA in Silver Blades broke her own invisibility and couldn't be placed): if one joins
+  here, plan as if she is in contact from round 1; her death isn't a failure if she can be raised. *Jeremy*
+  (2026-12-12)
 
 ## 9. By foe
 
@@ -163,7 +190,7 @@ From the Journal's bestiary (pp.15-18) and the Cluebook as summarised in `pools-
 
 | Foe | Use | Don't |
 |---|---|---|
-| **Bane minions** (black: acid, cold, hold and slow spells; blue: lightning, **strikes against them return double**; red: fire, +2d6 fire a hit). All see invisible | Hold Monster, damage spells, missiles; **no melee on the blue ones**; Resist Fire against the red | charm, fear, poison, Death Spell and other death magic; invisibility |
+| **Bane minions** (black: acid, cold, hold and slow spells; blue: lightning, **strikes against them return double**; red: fire, +2d6 fire a hit). All see invisible | Hold Monster, damage spells, missiles; **no melee on the blue ones**; Resist Fire against the red | charm, fear, poison, Death Spell and other death magic (their immunities stop it: *code*); invisibility |
 | **Pets of Kalistes** (AC -1, MR 85%, poison bite at -2 or death, Death Spell and Disintegrate once a day, blink) | weapons and missiles; Neutralize Poison ready; Globe of Invulnerability against their spells | counting on spells (85% fail) |
 | Enormous spiders (save or die), gaze spiders (paralysis), stone spiders (petrify), electric spiders (lightning) | mirrors or silver shields against the gaze spiders; Stone to Flesh in hand | |
 | **Rakshasas** (Myth Drannor) | **blessed bolts kill them**; spells of 8th and 9th level; +3 weapons and better; Detect Magic shows the disguised | spells under 8th level; +1 and +2 weapons on the strong ones |
