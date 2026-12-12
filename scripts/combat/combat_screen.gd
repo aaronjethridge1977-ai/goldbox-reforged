@@ -3188,7 +3188,7 @@ func _refresh() -> void:
 	# Casting: the aim cursor and (QoL) the cells the spell will cover.
 	if _casting == "aim":
 		var cells: Array[Vector2i] = []
-		if _show_area and _combat.magic.aim_kind(_spell_id) == "area":
+		if _show_area and (_combat.magic.aim_kind(_spell_id) == "area" or not CombatSpells.cone_of(_spell_id).is_empty()):
 			cells = _combat.magic.preview_cells(_combat.active, _spell_id, _spell_cell)
 		var colour := area_colour(_combat.magic.table.name_of(_spell_id))
 		for p in cells:
