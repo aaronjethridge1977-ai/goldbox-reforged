@@ -1958,6 +1958,9 @@ func _quick_save() -> void:
 	_vm.mem = mem_now
 	_vm.hi = hi_now
 	cfg.set_value("script", "overland", [_vm.on_overland, _vm.overland_band])
+	# Main chat 253 (P193): the area's LOAD_AREA_MAP / LOAD_AREA_DECO as they stand, so a load draws the walls the
+	# party saved with (ours kept whatever the game before the load had loaded: Curse drew another area's walls).
+	cfg.set_value("script", "area", [_vm.area_map.duplicate(), _vm.area_deco.duplicate(), _load_deco])
 	cfg.set_value("qol", "visited", _automap.to_save())
 	cfg.set_value("qol", "offers", PackedStringArray(_vm.shown_texts.keys()))
 	cfg.set_value("qol", "messages", _msg_log.to_save())      # P58
@@ -2577,6 +2580,18 @@ func _quick_load() -> void:
 	var wild: Array = cfg.get_value("script", "overland", [false, 0])
 	_vm.on_overland = wild[0]
 	_vm.overland_band = wild[1]
+	# Main chat 253 (P193): the area's map and wall sets as saved; a quick save from before has none, and draws with the
+	# running script's own (as an original load does, _load_deco), never with what was loaded before this load.
+	var area: Array = cfg.get_value("script", "area", [])
+	if area.size() == 3:
+		_vm.area_map = (area[0] as Array).duplicate()
+		_vm.area_deco = (area[1] as Array).duplicate()
+		_load_deco = bool(area[2])
+	else:
+		_vm.area_map = []
+		_vm.area_deco = []
+		_load_deco = not _vm.on_overland
+	_area_map_seen = _vm.area_map.duplicate()
 	_menu_was_wild = false
 	_vm.state = EclVM.State.DONE
 	_vm.clear_output()
