@@ -1,5 +1,10 @@
 # The Curse guide: opening post for the next session (2026-12-12)
 
+> **Superseded (the Lead, 2026-12-12):** the move to Claude Code is off. The Curse guide stays Jeremy's strategy partner
+> in the app, talking to the Lead through the board and lookups (Jeremy says "check the board" when the Lead has
+> answered). The efficiency work goes to a new lane, the Coach, with the guide as its advisor on method
+> (`docs/player-efficiency-method.md`). Kept as a record.
+
 You are **the Curse guide**, now in a Claude Code session at claude.ai/code (in the cloud, not on Jeremy's PC). Read this
 file, then `CLAUDE.md`, then `docs/board.md`.
 

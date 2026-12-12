@@ -21,8 +21,10 @@ learning and memorizing: `silver-blades-plan.md` section 4.
 2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines
    meet. Mass Invisibility cast on the doorstep covers everyone, with no time limit.
 3. **Prayer and Silence are auras on their carrier.** Prayer sits on the caster: everyone within 6 squares of him gets
-   it. **Silence silences everyone of either side within 1 square of its carrier, the neighbours with no save:** cast
-   it on our own front fighter beside their casters, none of ours beside him; never in camp. Whether Prayer ends when
+   it. **Silence silences everyone of either side within 1 square of its carrier, the neighbours with no save; but a
+   made save cancels it on the carrier, and with it the aura.** So aim it at a foe caster standing beside other
+   casters: if he fails, he and his neighbours are silenced. Not on our own fighter (he saves it off; Curse is the
+   game where that works); never in camp. Whether Prayer ends when
    its caster falls is **open**: keep him standing.
 4. **The globes stop our spells too.** A Minor Globe (levels 1-3) or Globe of Invulnerability (1-4) cancels friendly
    buffs on its member: **buff first, globe last.** Ice Storm passes a Minor Globe; Delayed Blast Fireball passes both.
@@ -61,9 +63,12 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    time limit and covers everyone. *the Lead, 2026-12-12*
 3. **Prayer and Silence:** auras on their carrier, Prayer 6 squares (the effect sits on the caster: spell table area
    0), Silence 1 square, either side, no save for the neighbours; Silence out of combat silences the whole party.
-   *code* (the rebuild's EffPrayer and TriggerEffect; `docs/strategy/lookups.md` 2026-12-12, items 1-2; corrects this primer's first reading).
+   **A made save cancels Silence on its target** (the spell table's save entry), so the aura exists only when the
+   target fails: aim it at a foe caster among casters, never our own. *code* (the rebuild's EffPrayer and
+   TriggerEffect; `docs/strategy/lookups.md` 2026-12-12, items 1-2, and 12:15, the correction; corrects this primer's
+   first reading). Player 159's test fits: DURGIN saved it off every time (g31, g32).
    Film g21's "IS AFFECTED BY PRAYER" lines are the aura reaching each member. Whether Prayer ends when its caster
-   falls: **open**. Player 159 is confirming Silence in DOSBox.
+   falls: **open**.
 4. **Globes:** *code* (`silver-blades-plan.md` section 4).
 5. **Areas:** Fireball radius 3 (area byte 11), Ice Storm radius 2 (10), Cloudkill the 3x3 round its cell. *seen* +
    *code* (Player 132). Cloudkill: 4 HD or less die, 5 HD save at -4, 6 HD save, 7 HD and up untouched. Death Spell: no
@@ -117,7 +122,7 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Fear (MU 4) | its area flee | *book* |
 | Fumble (MU 4) | one | can't move or attack; on a save, slowed *book* |
 | Charm Monster (MU 4), Charm Person (MU 1), Charm Person or Mammal (druid 2) | | charm lasts 60 + 60 a level *code* (table) |
-| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | the carrier saves, the neighbours don't; they can't cast or use items and lose a spell being cast (*code*, lookups.md 2026-12-12; Player 159 confirming in DOSBox): **cast it on our own front fighter beside their casters**, none of ours beside him; never in camp |
+| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | a made save by the target cancels it; if he fails, his neighbours are silenced with no save: they can't cast or use items and lose a spell being cast (*code*, lookups.md 2026-12-12 and 12:15; Player 159's DURGIN saved it off): **aim it at a foe caster standing beside other casters**, never our own; never in camp |
 | Feeblemind (MU 5) | one | no spells; only Heal or the town temple's HEAL lifts it *seen* |
 | Sticks to Snakes (C 4) | one | no movement or casting *book* |
 | Faerie Fire (druid 1) | one | outlines the invisible, +2 to hit it *book* |
@@ -153,12 +158,12 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Item | The Journal | The game |
 |---|---|---|
 | Haste | castable before a fight | castable in camp (*seen*, Player 159, film g21); short (3 + 1 a level): cast on the doorstep |
-| Silence 15' | the target and everyone beside him | an aura: everyone within 1 square of the carrier, either side, no save for them (*code*; the Journal is right) |
+| Silence 15' | the target and everyone beside him | an aura: everyone within 1 square of the carrier, either side, no save for them; a made save cancels it on the target (*code*, lookups.md 12:15; the Journal is right on the reach) |
 | Hold Person | humans and the like | probably no type test (*code*: the rebuild's SpellHold has none); Combat to confirm |
 | Haste's ageing | a year a cast | open |
 | Ice Storm | 3-50 in the scan | 3d10 (Curse's code; 3-30 in silver-blades.md's reading) |
 
-For Combat (DOSBox): Silence (Player 159's test confirms the code), Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
+For Combat (DOSBox): Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
 Entangle in a 3D area.
 
 ## 8. Before every hard fight: the spell check
@@ -177,7 +182,7 @@ From `silver-blades-plan.md` section 4's table (*code*: the monster records MON1
 
 | Foe | Use | Don't |
 |---|---|---|
-| **Banite priests and clerics** (human, cleric 12, 72 HP; they open with Hold Person) | **hold them first** (Hold Person or Hold Monster); **Mass Invisibility on the doorstep** (invisible members can't be aimed at by their Holds); Silence once the test reports (section 4); Protection from Evil on the front (+2 saves against their Holds); Fireball, Ice Storm; kill whatever stands beside a held member | Death Spell, Cloudkill (12 HD) |
+| **Banite priests and clerics** (human, cleric 12, 72 HP; they open with Hold Person) | **hold them first** (Hold Person or Hold Monster); **Mass Invisibility on the doorstep** (invisible members can't be aimed at by their Holds); Silence aimed at a priest standing among the others (if he fails, his neighbours are silenced; rule 3); Protection from Evil on the front (+2 saves against their Holds); Fireball, Ice Storm; kill whatever stands beside a held member | Death Spell, Cloudkill (12 HD) |
 | Black Circle men, Dread Guards, Fire Knives (poison blades: save or die) | Hold Person; strike the held | melee with the unheld Fire Knives |
 | **BC lords, legionaires, legion wizards** (act first, close at once) | wands and necklaces from every non-caster; Haste, Prayer, Hold Monster in round 1; the wizards save against most holds: damage them | waiting a round |
 | **Red dragon hatchlings** (eight, three attacks) | Resist Fire on all first; Cloudkill or Death Spell on a clump; Fireball | blades alone |

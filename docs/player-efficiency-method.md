@@ -9,6 +9,13 @@ lands. **Two measures (the Lead, 2026-12-12 11:20): real minutes and usage**; us
 item is ranked by both. **Each fix is tested against the KPIs in section 5** (decided, ideas' Decisions, 2026-12-12).
 Jeremy decides; tooling goes to main or the Player.
 
+**Who carries it on (the Lead, 2026-12-12):** a new lane, **the Coach**, takes the efficiency work. It runs on the PC
+between Player runs: a readiness note before each run (`docs/player-ready.md`), a KPI report after it
+(`docs/player-kpi.md`), the evidence file, and the Player's shared tools (the ledger, loadout refill, door check,
+status test and walker). **This file is its starting brief.** The Curse guide stays its advisor on method: when the
+evidence lands the Coach posts "coach → guide", the guide finishes ranking recommendations 1 and 3-8 and answers
+"guide → coach", and the final list goes to Jeremy through the Lead.
+
 Sources: `tools/original_player/README.md` (Players 140-158, the Silver Blades run), the board, the spell primers
 (`docs/strategy/*-spells.md`), `docs/playbook.md`, `docs/strategy/doctrine.md`, `player-capability.md`, `losses.md`,
 `silver-blades.md` and its plan. A *seen* line names the Player run it comes from.

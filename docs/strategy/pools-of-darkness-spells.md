@@ -31,9 +31,10 @@ fighter 9 / thief 14.
    Mass Invisibility on the doorstep covers everyone, with no time limit (Silver Blades' rule).
 3. **Prayer and Silence are auras on their carrier.** Prayer sits on the caster: everyone within 6 squares of him gets
    it (ours +1 to attack and saves, theirs -1). **Silence silences everyone of either side within 1 square of its
-   carrier, with no save for the neighbours** (they can't cast or use items, and lose a spell being cast): cast it on
-   our own front fighter standing beside their casters, with none of ours beside him; never in camp (it silences the
-   whole party there). None of the party's blessings stack (the Journal).
+   carrier, with no save for the neighbours** (they can't cast or use items, and lose a spell being cast); **but a made
+   save cancels it on the carrier.** So aim it at a foe caster standing beside other casters: if he fails, he and his
+   neighbours are silenced. Not on our own fighter (he saves it off; that works only in Curse); never in camp (it
+   silences the whole party there). None of the party's blessings stack (the Journal).
 4. **The globes stop our spells too:** buff first, globe last. Ice Storm passes a Minor Globe; Delayed Blast Fireball
    passes both.
 5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
@@ -78,8 +79,10 @@ fighter 9 / thief 14.
 2. **Bless** reaches no one adjacent to a monster and doesn't stack. *book* (Journal p.11) **Mass Invisibility:** Silver
    Blades' rule (the Lead, 2026-12-12).
 3. **Prayer and Silence:** auras on their carrier, Prayer 6 squares, Silence 1 square, either side, no save for the
-   neighbours; Silence out of combat silences the whole party. *code* (the rebuild's EffPrayer and TriggerEffect;
-   `docs/strategy/lookups.md` 2026-12-12, items 1-2). Whether Prayer ends when its caster falls: **open**. Player 159 is confirming Silence in DOSBox.
+   neighbours; a made save cancels it on its target (Pools' spell table), so aim it at a foe caster among casters;
+   Silence out of combat silences the whole party. *code* (the rebuild's EffPrayer and TriggerEffect;
+   `docs/strategy/lookups.md` 2026-12-12, items 1-2, and 12:15, the correction). Whether Prayer ends when its caster
+   falls: **open** (the Pool and Curse code keeps it).
 4. **Globes:** Silver Blades' code; the Journal agrees (Minor Globe levels 1-3, Globe 1-4).
 5. **Areas:** *book* (Journal pp.13-14); Fireball's radius-3 and Ice Storm's radius-2 readings are Silver Blades'.
 6. **Held members:** *seen* in Silver Blades (Players 133, 155).
@@ -134,7 +137,7 @@ Durations from the game's table (minutes).
 | Cloudkill (MU 5) | 3x3 | Silver Blades: 4 HD or less die, 7 HD and up untouched |
 | Confusion, Fear, Fumble (MU 4) | 2-16 / an area / one | Bane minions ignore fear |
 | Feeblemind (MU 5) | one | no spells; only Heal lifts it |
-| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | the carrier saves, the neighbours don't; they can't cast or use items and lose a spell being cast (*code*; Player 159 confirming): **on our own front fighter beside their casters**, none of ours beside him; never in camp |
+| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | a made save by the target cancels it; if he fails, his neighbours are silenced with no save: they can't cast or use items and lose a spell being cast (*code*, lookups.md 12:15): **aim it at a foe caster standing beside other casters**, never our own; never in camp |
 | Sleep, Stinking Cloud | | low foes only at these levels |
 | Sticks to Snakes (C 4) | one | no movement or casting |
 | Destruction (C 7) | one | death, no save; magic resistance may stop it *book* |
@@ -166,12 +169,11 @@ Durations from the game's table (minutes).
 
 ## 7. Open, for Combat's first look in DOSBox
 
-Settled from the rebuild (*code*, `docs/strategy/lookups.md` 2026-12-12): Prayer and Silence are auras (rule 3); Hold Person has no type test in
+Settled from the rebuild (*code*, `docs/strategy/lookups.md` 2026-12-12): Prayer and Silence are auras, and a made save cancels Silence (rule 3); Hold Person has no type test in
 SpellHold; Death Spell can kill our own of 8 HD or less; Mind Blank and Protection from Fire last until dispelled or used
 up; Fire Touch and Iron Skin come with a magic-user created in Pools; the finale's cut (below).
 
-**Left for DOSBox:** Haste's ageing (the code: probably none); whether Prayer ends when its caster falls; Silence (Player
-159's test); Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
+**Left for DOSBox:** Haste's ageing (the code: probably none); whether Prayer ends when its caster falls; Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
 answer to Gothmenes gives which pair of to-hit numbers; whether block 75 dispels anything by another opcode.
 
 **The finale's magic cut** (*code*, ECL1 block 75 read with `tools/ecl.py --pools`): after Elminster falls, Gothmenes
