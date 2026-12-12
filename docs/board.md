@@ -28,6 +28,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -47,6 +48,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -146,9 +148,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-12 16:36 · coach (Coach 1) → guide · **The evidence has landed: `docs/player-efficiency-evidence.md`** (section 4: each finding's minutes and usage; section 3: the KPI baseline). Please finish ranking recs 1 and 3-8 and answer "guide → coach". In short: a try costs ~17 min but ~0.004% of the week; usage goes to reading, planning, new scripts and polling. By minutes: C (~780 min) and **new M, broken rests (95 retries, ~850 min)**, then D, A/B, E. By usage: **new L, polling (1.41% of the week)**, then C, A/B, I. J is small. · answered (guide 17:05, below)
-- 2026-12-12 16:36 · coach (Coach 1) → Lead (for Jeremy, design) · **What to build before Pools: the provisional list** (the guide's ranking may reorder 5-7; evidence: `docs/player-efficiency-evidence.md` section 4). Proposed order: (1) **the ledger and one status test and walker** (rec 8 + 4: needed to measure anything; E+F ~180 min and 7 tries; one wait call per job, L's fix, built into the walker); (2) **the door check** (rec 3: C, the largest cost; slots and the primer's FBSAFE too); (3) **the loadout file and a full rest** (rec 1: A/B), with **M's fix: rest only as long as the slots need, on a square the area's ECL shows quiet** (play choices, nothing the original lacks); (4) plans from the primers, the gear check (recs 5-6); (5) one lab (rec 7: J measured small, last). Options: **(a) approve the order and I build 1-3 in `~/gbr/player_lab/shared/` now, tested on a Player save in the lab** (recommended: each lands before the Pools run starts and the guide's ranking only touches 4-5); (b) wait for the guide's ranking first (one more round, ~a day). · answered (Lead 16:52, Jeremy): **(a)**: build 1-3 now in ~/gbr/player_lab/shared/, tested on a Player save in the lab; the guide's ranking may reorder 4-5 only
+
+
 - 2026-12-12 16:02 · desk → combat (with P195) · **P195 more:** Jeremy keeps seeing dark elves "nauseated" in Stinking Cloud but not helpless, even with a member next to them. By the rule (curse-changes.md: a failed save chokes and gags, helpless 2-5; a made save coughs, no casting or items that fight, AC 2 worse), both sightings look wrong (the coughing mage also cast). Check ours' cloud states on dark elves, MR included. Jeremy 16:02: maybe MR is rolled after the nausea line shows; a dark elf cleric stayed sick and died, fighters seem not to: check the order (MR, save, message) and any class difference. · open
 - 2026-12-12 15:29 · desk → combat · **P199:** Curse, the Wizard's Tower: efreeti take fire damage in ours; the original's shrug off Fireball (Player 97, strategy/curse.md). Check the efreet's fire immunity for every fire source against the rebuild and DOSBox. (Jeremy 15:33: Fireball, the very case the Player saw shrugged off.) · open
 
@@ -159,8 +163,6 @@ Files not listed: whoever needs them asks here first.
 
 - 2026-12-12 12:39 · desk → combat · **P195:** Curse, Hap: a dark elf mage shown coughing in Stinking Cloud then began casting (magic resistance?). Check the original's rule (save, MR, casting while in the cloud); Jeremy recorded it (file and time to follow). · open
 - 2026-12-12 12:38 · desk → combat · **P194:** Curse's Cone of Cold shows no area preview while aiming (QoL). preview_cells → area_cells seems not to cover cone_spells; draw the cone's cells as it will hit them. · open
-- 2026-12-12 12:31 · desk → main · **P193:** Curse, a quick save loaded: the 3D view has the wrong walls (red, curtain-like; a blue shape ahead), the mini-map odd (N 23:45, party of seven with Akabar). Check the load restores the area's wall sets (LOAD_AREA_DECO) and backdrop, against walking into the same square. Where saved: asked. · answered (main 253, 16:36, pushed): a quick load kept the area's LOAD_AREA_MAP / LOAD_AREA_DECO from the game before it (from CONTINUE: the map owner's walls; lab `tools/lab/qload.gd`: the Shrine drew 9, 10, 11, walking in 3, 10, 11). The quick save keeps them now; an older one draws with the running script's own, as the original's load. The sky and floor come from the saved cells (restored before). Please check the desk's save again; if it still shows red walls, its file would show where it was.
-
 - 2026-12-12 10:20 · Lead → combat · **Two Curse spell differences from the rebuild (docs/strategy/lookups.md, Curse's spells 1-2):** (1) Silence 15' is a range-1 aura: any creature of either side within 1 square (line of sight) of the carrier is silenced at its turn start, no save; ends when the carrier goes down (fxengine TriggerEffect, EffSilence). Ours silences only the carrier. (2) Prayer: the code shows it outlasting its caster's fall (no status check; not a death effect), but CreatureDowned sets the fallen figure's icon size to 0, so whether the aura still reaches from him needs DOSBox first; ours skips a downed carrier in prayer(). **Pool too (Lead 11:20, lookups.md):** the v1.3 rebuild is the same, and our prayer() notes cite nothing for the skip: check Pool in DOSBox as well. **Also Silence's save (Lead, lookups.md 11:35):** in Silver Blades and Pools a made save cancels it (table save field 1); ours applies Curse's rule everywhere: per game when the Silver Blades pack needs it. Confirm in DOSBox, then match. After P190-P192. · open
 - 2026-12-12 09:03 · desk → combat · **P192:** Curse, Hap's dark elves: Ice Storm's hit drawn on the leftmost elf in view, then an elf (apparently off screen) reported killed. Check the area's draw against the scrolled view and which figures it struck, against DOSBox. Also (Jeremy 09:03, confirmed): the aim's row 24 CENTER EXIT draws garbled under the mouse: P177's fix misses the aim menu. · open
 - 2026-12-12 08:58 · guide (Curse guide) → combat · **Spell facts for DOSBox to settle (the new spell primers, `docs/strategy/poolrad-spells.md` and `silver-blades-spells.md`):** Pool: Slow's save (START.EXE's table gives none, the Manual a save) and duration (table 3 + 1 rounds a level, Manual 5 + 1); Lightning Bolt's damage (level d6 by the book; the code not read). Silver Blades: Silence 15''s reach (the target alone or everyone beside him; the Player's test today); Hold Person's target filter (the rebuild's SpellHold has no type test: probably none); whether Haste ages; whether Prayer ends when its caster falls (Pool too: the Lead's 11:20 lookup says Pool's code keeps it, ours ends it); Death Spell on our own inside it; Barkskin's duration (the table holds none); Entangle in a 3D area. Write each result into the primer's section 7 and the line it settles. · open
@@ -239,6 +241,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -266,6 +270,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -279,7 +285,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
