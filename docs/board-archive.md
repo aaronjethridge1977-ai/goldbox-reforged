@@ -5,6 +5,14 @@
 
 ### Requests to another lane
 
+- 2026-12-06 07:20 · desk → Lead · **Feedback Desk 2 ended; Jeremy has started Curse in our engine.** Feedback Desk 3 (a new cloud chat) takes his Curse notes from P161 and routes them to main and Combat (no Curse lane, Methods 10). Open desk items: P154-P160. · answered (Lead: noted; Desk 3 routes Jeremy's notes, P-numbers)
+
+
+
+## Archived 2026-12-12 18:17 (Gold Box Lead)
+
+### Requests to another lane
+
 - 2026-12-12 15:29 · desk → combat · **P199:** Curse, the Wizard's Tower: efreeti take fire damage in ours; the original's shrug off Fireball (Player 97, strategy/curse.md). Check the efreet's fire immunity for every fire source against the rebuild and DOSBox. (Jeremy 15:33: Fireball, the very case the Player saw shrugged off.) · Combat 152: **the original's Fireball does hurt efreeti**, one off a die (their only effect is 113; Player 97's own logs: p97o2 46.6-48.2 s, three efreeti 55 to 38; p97o97210004 54.3-56.1 s, 55 to 40). Ours matches. Found: Curse's Flame Strike did nothing in ours: fixed on wip/combat-152l · answered (Combat 152: a misread; the original's Fireball hurts efreeti, one less per die; ours matches)
 
 
