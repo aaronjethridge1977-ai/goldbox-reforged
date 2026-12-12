@@ -1110,7 +1110,37 @@ func _npc_pic(m: PartyMember) -> Array:
 	for f in range(1, 10):
 		if _art.monster_icon(f, id) != null:
 			return [f, id]
-	return []
+	# A save made before ours' join wrote the monster's id (P190, Combat Chat 152: AKABAR joined with 255): the block of
+	# the MON<n>CHA record bearing its name (the id the original's join writes).
+	var named := _npc_block_by_name(m.name)
+	return [] if named.is_empty() else _npc_pic_at(named)
+
+
+func _npc_pic_at(fb: Array) -> Array:
+	return fb if _art.monster_icon(fb[0], fb[1]) != null else []
+
+
+var _npc_names := {}
+
+
+func _npc_block_by_name(name: String) -> Array:
+	if _npc_names.has(name):
+		return _npc_names[name]
+	var out: Array = []
+	for f in range(1, 10):
+		var path := _game_path.path_join("MON%dCHA.DAX" % f)
+		if not out.is_empty() or not GameData.exists(path):
+			continue
+		var cha := DaxFile.open(path)
+		if cha == null:
+			continue
+		for id in cha.ids():
+			var b: PackedByteArray = cha.blocks[id]
+			if b.size() > 16 and b[0] > 0 and b[0] < 16 and b.slice(1, 1 + b[0]).get_string_from_ascii() == name:
+				out = [f, id]
+				break
+	_npc_names[name] = out
+	return out
 
 
 ## The original's view rule (GAME.OVR 0x30F0E), see _box_off.
