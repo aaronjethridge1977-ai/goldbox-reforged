@@ -1340,6 +1340,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   everyone else at 16 items); left: Ring +1 (type 46), the priests' six Maces +2 and plain plate and shields, and
   20,000 platinum (~2,000 lb). Text: 'the ice ... still feels quite cold ... a hidden chamber nearby that holds his
   soul'. Saved at once at (2,4) 03:13: **`p161a_99_won`** (slot H).
+- **After:** ALWYN's two Heals (KELVAN, VALA), Cure Critical and Serious on DURGIN and GARRET; KELVAN's and DURGIN's
+  Mirrors readied again, the wands put away: `p161b_99_healed`. **Spells for the Vault by save edit** (as Player 160's;
+  `bak_memo161/`): NESSA's three Fireballs -> **Lightning Bolt** (4 in all: lightning slows iron golems, fire heals them),
+  Disintegrate -> **Death Spell** (medusae; golems cancel spells); `refill.py` to match; rest 22:30 unbroken
+  (`rr2.sh`, try 1; the second Globe never refills, as before): `p161c_99_vaultspells`.
+- **The Vault's way:** (2,4) `W` (1,4), `N` (1,3); LOOK found the secret door at once (event 23: SEARCH/LOOK, random).
+  ALWYN's Mirror readied in place of her Shield +5 (AC -8 -> -2), TOMAS's **Wand of Lightning** in place of his Shield
+  +4 (AC -2); GARRET and VALA keep their Silver Shields (the primer: a silver shield reflects the gaze too), KELVAN,
+  DURGIN, NESSA their Mirrors: **`p161d_99_vaultdoor`** ((1,3), slot H).
+- **The Vault (*code*, 0x84C1-0x85F4):** stepping N to (1,2) shows the Dreadlord's image, then **EXPLORE ROOM / LEAVE**
+  (E): 12 iron golems (17), 6 medusae (33). **The probe** (no buffs, `prepV_probe.out`): party x 26-29, y 11-14;
+  golems at x 17-25, y 5-10 (NW, 2-6 away); medusae 20 (22,6), 21 (23,6), 25 (22,5), 22 (18,6), 24 (18,5) behind them
+  and **23 (30,10) by our NE corner**.
+- **The plan (`planV.txt`, `vault.sh`, `prepV.sh`; buffs on (1,3): Haste, Bless x2, Prayer x2, Protection from Evil on
+  all, no Globe):** NESSA Death Spell on the medusae (21's knot), Ice Storm x2, Magic Missile x5 (one kills a 27-HP
+  medusa), Ice Storm, then Lightning Bolt x4 on golems; KELVAN Magic Missile x2 on medusae; TOMAS the Lightning wand
+  on golems (5); the fighters on medusa 23 first, then the golems (all wield +3 or better). `ctl.py` `NOGOLEM=1`: Magic
+  Missile, fire, Ice Storm, Cone of Cold, Death Spell never aimed at (or centred on) a golem; once only golems stand,
+  those spells are dropped from the plan.
+- **v1, v2 (the plan):** both won, neither clean: **v1 VALA and ALWYN dead** (ALWYN at AC -2 walked into the golems),
+  **v2 DURGIN dead** (59 max HP). The medusae fell in rounds 1-2 both times (Death Spell, Magic Missiles, Ice Storm);
+  the golems' blows did the killing.
+- **Stuck-rule change 1 (written before v3): shield the three weakest.** ALWYN's Shield +5 readied again in place of
+  her Mirror (AC -8; the medusae are gone by round 2: `p161e_99_vaultdoor2`, slot H); `stay=ALWYN,TOMAS,DURGIN` (they
+  strike only a golem that comes adjacent, else GUARD; the Lead's 07:05: DURGIN a step back); ALWYN casts Cure Critical,
+  Heal, Cure Critical, Heal, Cure Serious x4 on the member missing most (`DYNHEAL`). Sources: films v1/v2 (the deaths),
+  the Lead 07:05 (DURGIN back), Player 146's heal rounds. Plan `planV2.txt`.
+- **v3 WON, nobody down** (15:47; VALA 44, KELVAN 78, DURGIN 57, GARRET 83 HP): Death Spell and Ice Storm took the
+  medusae in round 1-2; TOMAS's five Lightning charges and NESSA's four Bolts on the golems; ALWYN's cures kept DURGIN
+  up (28 -> 6 -> 55). The 0-HP golems kept the fight open: every member DONE / QUIT until CONTINUE BATTLE, answered
+  NO. 25,703 XP each, no treasure. Texts: the gem shattered, the spirit freed, Oswulf's thanks, **'A GATE BEGINS TO
+  GLOW IN THE NORTHWEST CORNER'**. Saved at once at (1,2) 02:03: **`p161f_99_vaultwon`** (slot H). Not yet entered:
+  the gate (22 (0,0), to the Well).
+- **Tries this run:** the Dreadlord d9-d11 (change 4; d11 won), the Vault v1-v3 (v3 clean). No difference from the
+  original needing a code change.
 
 ## Player 160 (2026-12-12): the Dreadlord (ECL3 99 (2,4)), the Lead's plan
 
