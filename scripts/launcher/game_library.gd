@@ -61,7 +61,9 @@ static func supported_games() -> Array:
 		if not FileAccess.file_exists(p):
 			continue
 		var g = JSON.parse_string(FileAccess.get_file_as_string(p))
-		if g is Dictionary:
+		# A game still being built (game.json lab_only: Silver Blades, main chat 252) stays off the list; the lab opens
+		# it by GBR_GAME and content/library.json lists it as not yet supported.
+		if g is Dictionary and not bool(g.get("lab_only", false)):
 			g["id"] = String(g.get("id", id))
 			out.append(g)
 	return out

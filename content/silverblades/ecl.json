@@ -1,0 +1,70 @@
+{
+	"_about": "Secret of the Silver Blades' script memory (main chat 252; docs/silver-blades-changes.md section 4 and 'Ours for Silver Blades' item 1; Talonius' Silver Blades rebuild, eclmenu.pas GbvmZone and eclvm.pas, read only): Curse's banks, operand types and packed text unchanged, so Curse's moves serve as they are. ops: CLOCK's two operands as Curse. calls: Silver Blades' own keys for the refresh (0x2DCB) and the sound (0xB203), the step 0xC01E as Curse's (the only three keys its scripts use: files). divide_remainder as Curse. rules: Curse's carried over where section 4 reads 'as Curse' (each is Curse's ruling, not yet seen in Silver Blades' DOSBox), plus award_experience (0x41 made real: the vm's GIVE_EXP) and damage_rolls_per_member (DAMAGE's dice).",
+	"banks": [
+		{
+			"game": "0x4B00",
+			"engine": "0x4900",
+			"size": "0x400",
+			"what": "the flags (words)"
+		},
+		{
+			"game": "0x7C00",
+			"engine": "0x6B00",
+			"size": "0x400",
+			"what": "the character bank (words)"
+		},
+		{
+			"game": "0x7A00",
+			"engine": "0x9700",
+			"size": "0x200",
+			"what": "the third bank (words)"
+		},
+		{
+			"game": "0x8000",
+			"engine": "0x9900",
+			"size": "0x1E00",
+			"what": "the script (bytes)"
+		}
+	],
+	"ops": {
+		"0x34": [
+			"CLOCK",
+			2,
+			-1
+		]
+	},
+	"calls": {
+		"0x2DCB": "0x2C90",
+		"0xB203": "0xBA03"
+	},
+	"divide_remainder": "0x7F3F",
+	"rules": {
+		"refresh_reads_wall_ahead": true,
+		"figure_same_head_not_redrawn": true,
+		"pic_own_disk": true,
+		"encounter_figure_no_picture": true,
+		"return_exits": true,
+		"damage_full_on_save": true,
+		"damage_sets_no_redraw": true,
+		"item_saves_every": true,
+		"rob_item_chance_third": true,
+		"load_char_not_found": true,
+		"window_reads_race": true,
+		"who_keeps_cursor": true,
+		"spell_searches_party": true,
+		"window_spell_slots": true,
+		"load_char_lights_on_dismiss": true,
+		"picture_off_clears_redraw": true,
+		"damage_page_indent": true,
+		"window_reads_curse": true,
+		"window_writes_name": true,
+		"damage_lights_current": true,
+		"exit_keeps_list": true,
+		"script_bank_cleared": true,
+		"award_experience": true,
+		"_about_award_experience": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclAwardExperience, read only; files: 40 uses, ECL1.34, ECL2.49-66, ECL3.81-98): 0x41's first operand picks the whole party (not 0) or the current member (0), the second is a total (a word); each member's share is the total divided by its non-zero class levels (cleric to thief), added only while the member is in play (record 0x10D, the enabled byte); first 'Congratulations the party gains experience!' (or 'Congratulations <name> gains experience!') in the text box, cleared first, then a pause at the game speed (PauseOnly, as DELAY). Not yet seen in DOSBox. Pool and Curse decode 0x41 and only note it.",
+		"damage_rolls_per_member": true,
+		"_about_damage_rolls_per_member": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclDamage, read only): no roll before the branch: a member is picked first (not the whole party), then the whole party's form rolls once a member before its save, the single forms once, the volley once an attack before its target and d20. Curse rolls once for the whole party, first. Not yet seen in DOSBox."
+	},
+	"press_text": "PRESS BUTTON OR RETURN TO CONTINUE."
+}

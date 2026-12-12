@@ -20,7 +20,9 @@ extends RefCounted
 const SETTINGS_PATH := "user://settings.cfg"
 const DEFAULT_GAME := "poolrad"
 ## The names the game setting takes for each game (the lab's GBR_GAME says "pool").
-const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse", "coab": "curse"}
+## Silver Blades (main chat 252): lab only so far (content/silverblades/game.json lab_only).
+const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse", "coab": "curse",
+	"silverblades": "silverblades", "silver": "silverblades", "sotsb": "silverblades"}
 
 static var _game_id := ""
 static var _game := {}

@@ -695,7 +695,9 @@ func close_program() -> State:
 		return state
 	var was := program
 	program = -1
-	if was == 9 or was == 3:
+	# A number the game doesn't run (game.json program_arms: Silver Blades' 3, main chat 252) goes on with the script.
+	var arms = GameData.game().get("program_arms", null)
+	if (was == 9 or was == 3) and not (arms is Array and not float(was) in arms):
 		state = State.DONE
 		return state
 	state = State.RUNNING
@@ -1442,7 +1444,11 @@ func _damage(a: Array) -> void:
 		for i in count:
 			t += _ri(1, maxi(size, 1))
 		return t
-	var damage: int = roll.call()
+	# Silver Blades (rule damage_rolls_per_member; main chat 252, Talonius' Silver Blades eclvm.pas EclDamage, read only):
+	# no roll first: the member is picked, then each branch rolls, the whole party's once a member (before its save), the
+	# volley's once an attack before its target. Pool and Curse roll once here.
+	var per_member := EclScript.rule("damage_rolls_per_member")
+	var damage: int = 0 if per_member else roll.call()
 	_box_start()
 	# The original picks a random member right after the damage roll whenever 0x40 (the whole
 	# party) is off, whatever the form: one Random(party size) the volley form and the selected
@@ -1457,25 +1463,34 @@ func _damage(a: Array) -> void:
 		var full := (flags & 0x10) != 0 and EclScript.rule("damage_full_on_save")
 		if flags & 0x40:
 			for m in party.duplicate():
+				if per_member:
+					damage = roll.call()
 				if flags & 0x20 or not _save_roll(m, bonus, kind) or full:
 					_hurt(m, damage)
 		elif extra & 0x80:
+			if per_member:
+				damage = roll.call()
 			var m := selected_member()
 			if m != null and (kind == 0 or not _save_roll(m, bonus, kind - 1) or full):
 				_hurt(m, damage)
 		else:
+			if per_member:
+				damage = roll.call()
 			var m := picked
 			if m != null and (not _save_roll(m, bonus, kind) or full):
 				_hurt(m, damage)
 	else:
 		for i in flags:
+			if per_member:
+				damage = roll.call()
 			var m := _random_member()
 			if m == null:
 				break
 			var d := _ri(1, 20)
 			if d > 1 and (d == 20 or d + extra > 60 - m.ac):
 				_hurt(m, damage)
-			damage = roll.call()
+			if not per_member:
+				damage = roll.call()
 	var standing := false
 	for m in party:
 		if m.status == PartyMember.STATUS_OKAY:
@@ -1639,6 +1654,40 @@ func _jump(a: Dictionary) -> void:
 func _fail(message: String) -> void:
 	error = message
 	state = State.ERROR
+
+
+## Silver Blades' 0x41 AWARD EXPERIENCE (rule award_experience; main chat 252, Talonius' Silver Blades eclvm.pas
+## EclAwardExperience, read only): the first operand 0 the current member, else the whole party; the total (a word) is
+## divided by each member's non-zero class levels (cleric to thief, record 0x96..0x9C) and added while the member is in
+## play (0x10D). The message clears the text box first, then the game-speed pause (PauseOnly, as DELAY).
+func _award_experience(a: Array) -> void:
+	if _wait_typing():
+		return
+	var whole := _value(a[0]) != 0
+	var total := _value(a[1]) & 0xFFFF
+	var who: Array = party if whole else ([selected_member()] if selected_member() != null else [])
+	for m in who:
+		var pm := m as PartyMember
+		var classes := 0
+		for i in 7:
+			if pm.raw.size() > 0x96 + i and pm.raw[0x96 + i] > 0:
+				classes += 1
+		if classes > 0 and pm.raw.size() > 0x10D and pm.raw[0x10D] != 0:
+			pm.experience += total / classes
+	var msg := "Congratulations the party gains experience!" if whole or who.is_empty() \
+			else "Congratulations %s gains experience!" % (who[0] as PartyMember).name
+	if msg_log != null:
+		msg_log.script_text(msg, true)
+	text = msg
+	white_from = -1
+	print_chars = typed_chars(msg)
+	typewriter = false
+	text_changed = true
+	_note_shown()
+	_print_page("")
+	state = State.WAIT
+	delay_chars = print_chars
+	print_chars = 0
 
 
 func _note(message: String) -> void:
@@ -2459,7 +2508,10 @@ func _exec(ins: Dictionary) -> void:
 				return
 			_damage(a)
 		"GIVE_EXP":
-			_note("experience")
+			if EclScript.rule("award_experience"):
+				_award_experience(a)
+			else:
+				_note("experience")
 		"ROB":
 			_rob(a)
 		"PARLAY":
