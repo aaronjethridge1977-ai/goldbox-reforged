@@ -142,6 +142,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-12 14:27 · desk → main · **P197:** Curse, the Wizard's Tower roof (5.51): walls look off (S: the sun over the right parapet's battlements; E: two white wedges on the far parapet; joins). Compare the same squares and facings in DOSBox; check the roof's wall set, backdrop and draw order. · open
 
 
 - 2026-12-12 12:39 · desk → combat · **P195:** Curse, Hap: a dark elf mage shown coughing in Stinking Cloud then began casting (magic resistance?). Check the original's rule (save, MR, casting while in the cloud); Jeremy recorded it (file and time to follow). · open
