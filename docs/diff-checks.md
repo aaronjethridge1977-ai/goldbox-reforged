@@ -172,6 +172,14 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 250: no new checks; coverage unchanged; Silver Blades' changes from Curse researched (no engine code); no difference found
+
+- **Coverage:** no sealed Curse check without a coverage file (585 sealed, all in `curse_list71.txt`, all with
+  `pos/cov230/<n>.json`); `pos/rank250.txt` equals `rank249.txt`: nothing new to classify.
+- **The Lead's item (3), research only:** `docs/silver-blades-changes.md` (Talonius' Silver Blades and Curse rebuilds,
+  read only; Silver Blades' own files decoded by `tools/ecl.py`; the Player's *seen* notes). Lab `data/c250/sb/`.
+- `curse_list71.txt` not run (no code change; the PC at load 12-15).
+
 ## Chat 249: no new checks; coverage up to date; the Lead's ruling on 3.18's lie (keep ours); no difference found
 
 - **The Lead's ruling (board, 2026-12-12 01:14): (a)** on chat 248's 3.18 YOU LIE! then LIE (the original hangs): ours
