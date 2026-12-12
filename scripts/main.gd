@@ -3144,6 +3144,7 @@ func _follow_area_map() -> void:
 
 
 var _area_map_seen := []
+var _area_last: Image = null     # the AREA map as last drawn (held over a Curse arrival's init, main chat 247)
 
 
 ## The square's info byte for the VM's redraw (CALL 0x2C90). A LOAD_AREA_MAP takes effect at once in the original:
@@ -5525,7 +5526,19 @@ func _draw_screen() -> void:
 		# Main chat 246 (DOSBox, check 1276: the Pit's 4,9 and 7,11 with the AREA map up, 3.17's PICTURE 18 before
 		# A SLIGHT TANG OF LEMON and YOU SMELL BRIMSTONE, frames a4 and a7; PICTURE 255 after the text brings the map
 		# back, a5 and a8): a script's picture draws over the AREA map. Ours kept the map.
-		view = _area_picture()
+		if _arrival_held != null and _area_last != null:
+			# Main chat 247 (DOSBox, check 1278: the Thieves' Guild's 10,15 south into the sewers with the map up,
+			# frames a1, a2): the old area's map stays while the new block's init types, as its 3D view does.
+			view = _area_last
+		elif _vm.read_byte(NO_COORDINATES) != 0:
+			# Main chat 247 (DOSBox, check 1278, frames a3-a8: after the sewers' entry text, ECL2.3's init having set
+			# the no-map byte, the 3D view and no map; A then says NOT HERE): the view's next draw in an area with no
+			# AREA map turns the map off (Talonius' Curse mapview.pas DisplayMapView and Pool v1.3's, read only). Ours
+			# drew the sewers' map and kept it, with no way to close it there.
+			_area_view = false
+		else:
+			view = _area_picture()
+			_area_last = view
 	var place := _place_line()
 	var wild := _vm.on_overland and _event_image == null and not _area_view
 	if _vm.on_overland:
