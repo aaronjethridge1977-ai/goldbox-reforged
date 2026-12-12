@@ -1148,6 +1148,14 @@ func preview_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 			if c.field.in_bounds(p.x, p.y) and (c.field.walkable(p.x, p.y) or c.field.tile(p.x, p.y) in [CLOUD_GROUND, KILLCLOUD_GROUND]):
 				kc.append(p)
 		return kc
+	var cone := cone_of(id)
+	if cone.size() == 2:
+		# P194 (QoL): a cone's preview is the cells its lines cross, as the cast walks them (both cones take our own
+		# figures too).
+		var cc: Array[Vector2i] = []
+		var reach := int(cone[1]) if int(cone[1]) > 0 else maxi((level_of(c.combatants[i].who, id) + 1) >> 1, 1)
+		cone_targets(i, aim_point(i, id, cell, []), int(cone[0]), reach, [], cc)
+		return cc
 	if id != 34:
 		return area_cells(i, id, cell)
 	var out: Array[Vector2i] = []
@@ -1328,7 +1336,8 @@ static func _cline_step(w: Dictionary) -> bool:
 ## `stale`: the side rays' two offsets [side A, side B] when no figure stands on the center line, where the original's
 ## direction (CollectConeTargets' centerDir, set only at a figure found) is a leftover stack byte and indexes past the
 ## side tables; empty: the center line's last step (unseen).
-func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = []) -> Array[int]:
+## `cells`, when given, gets every cell the cone's lines cross (the aim preview, P194).
+func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [], cells = null) -> Array[int]:
 	var o: Vector2i = c.combatants[i].cell
 	var t := aim
 	var dirs: Array[int] = []
@@ -1357,6 +1366,8 @@ func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [
 	var center := 8
 	w = _cline(o, t)
 	while _cline_step(w):
+		if cells != null and not w.cur in cells:
+			cells.append(w.cur)
 		var k := c.occupant(w.cur)
 		if k < 0:
 			continue
@@ -1385,6 +1396,8 @@ func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [
 		for e in ends:
 			var s := _cline(o, Vector2i(clampi(e.x, 0, 49), clampi(e.y, 0, 24)))
 			while _cline_step(s):
+				if cells != null and not s.cur in cells:
+					cells.append(s.cur)
 				var k := c.occupant(s.cur)
 				if k >= 0 and not k in list:
 					list.append(k)
