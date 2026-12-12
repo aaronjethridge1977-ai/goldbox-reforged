@@ -1,0 +1,35 @@
+# Lookups: answers for the guide chats
+
+The guide chats run in the cloud and can't read the PC's `.lab/books` or Talonius' rebuilds (`~/gbr/refs/talonius/`,
+read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"** with numbered questions; the Lead answers
+here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
+DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
+
+## 2026-12-12: Pools of Darkness spell primer (the Curse guide's 7 questions)
+
+1. **Prayer** sits on the **caster** (Silver Blades' spell table: area 0) and works as an **aura**: every figure within 6
+   squares of him in combat gets it, ours +1 to attack and saves, theirs -1 (Pools effhndlr EffPrayer; fxengine
+   TriggerEffect, both games). Pool's rule holds in Silver Blades and Pools too. Whether it ends when he falls: open.
+2. **Silence 15'** is also an **aura** (fxengine TriggerEffect, both games: Silence, Protection from Evil/Good 10',
+   Prayer). The spell lands on its target with a save; in combat any creature of **either side within 1 square** of the
+   carrier can't cast or use items that round and loses a spell it is casting ("IS SILENCED"); **the neighbours get no
+   save.** Outside combat any carrier silences the whole party. Tactic: cast it on our own front fighter beside their
+   casters, with none of ours beside him; never in camp. (Player 159 confirming in DOSBox.)
+3. **Hold Person:** no creature-type test in SpellHold (both games); target selection not fully traced: Combat to
+   confirm.
+4. **Death Spell** has no side filter (Pools SpellDeathSpell): it can kill our own inside the area at 8 HD or less;
+   above 8 HD costs 162, more than the 160 maximum budget. Magic resistance and immunity bit 3 stop it in Pools.
+5. **A duration of 0 is a permanent effect** in both engines (fxengine AddEffect). Mind Blank and the druid's Protection
+   from Fire likely last until dispelled or used up. Protection from Fire: a ranger gets the druid's form, others Resist
+   Fire's. Mind Blank cancels charm, confusion, hold, feeblemind and fear.
+6. **Fire Touch, Iron Skin** (118, 119): a magic-user **created** in Pools with 5th-level slots knows them (chargen).
+   Fire Touch: 2d6 magic fire to the carrier's target in combat, save half. Iron Skin: AC and rear AC 4 better. Whether
+   an imported mage can learn them: open.
+7. **The finale's area values** (ECL address = field offset + 1 in the area bank; types.pas TGbvmBank0):
+   - **[0002] antiMagic**: blocks our CAST (combat.pas), the foes' casting (combatai.pas), **USE of any item** (scrolls,
+     wands, potions; viewchar.pas UseItemMenu), and camp casting and FIX outside combat.
+   - **[0001] monsterHitMod**: +8 or +6 to the foes' to-hit.
+   - **[002F] partyHitMod**: 245/249 = **-11 or -7** to ours. Both reset after combat (postcbt).
+   - **Buffs cast before survive** (nothing reads antiMagic to remove effects); worn magic items keep working.
+   - Open: whether block 75 dispels anything by another opcode; which answer (YES/NO) gives which pair of numbers;
+     DOSBox.
