@@ -880,6 +880,7 @@ var bolt_path: Array[Vector2i] = []
 ## The figures the last bolt reached, in walk order, each once: the screen pairs the bolt's lines with them (P191, Combat
 ## Chat 152: a bolt aimed at an empty square has no aimed targets, and ours drew no crackle).
 var bolt_hits: Array[int] = []
+var _bolt_damage := false   # _damage called from a bolt's square: its line is paired by the walk (screen)
 
 
 func _bolt_square(i: int, id: int, p: Vector2i, dmg: int, lvl: int) -> bool:
@@ -893,7 +894,9 @@ func _bolt_square(i: int, id: int, p: Vector2i, dmg: int, lvl: int) -> bool:
 		var sv := save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), c.combatants[i].who)
 		if sv:
 			hit /= 2
+		_bolt_damage = true
 		_damage(i, id, j, hit, lvl, sv)
+		_bolt_damage = false
 	return c.field != null and c.field.tile(p.x, p.y) >= 0 and not c.field.walkable(p.x, p.y)
 
 
@@ -2196,9 +2199,16 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
 	if t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE) and table.level(id) > 0 and table.level(id) < 4:
 		return                  # Curse's 63, last in condition 6 (EffMinorGlobe: NullifyAttack, as 129's: no line)
+	# A spell's own damage line goes with its figure exactly (P192, Combat Chat 152: Ice Storm on Hap's dark elves, one
+	# whose magic resistance left it no line; the screen, pairing the lines by name, drew the next DARK ELF's burst on
+	# that one and the fall on the wrong elf). A bolt's lines stay with its walk (the screen's own order).
+	var was := c.fx_subject
+	if was == -2 and not _bolt_damage:
+		c.fx_subject = j
 	if dmg <= 0:
 		if not curse_mr:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
+		c.fx_subject = was
 		return
 	if id == 4 or id == 20:
 		# A touch spell's damage is the damage routine's line, its words and its burst (START.EXE 0x2B8B from 0x2C3C7):
@@ -2210,6 +2220,7 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 			c.view_line(c.combatants[j])     # the damage line (fxengine.pas: PrintNameStringAnim)
 		var words := kind if kind != SpecialAffects.MAGIC or id == 15 or id == 65 else 0
 		c.message.emit(SpecialAffects.damage_words(t.name, dmg, words))
+	c.fx_subject = was
 	c.hurt(j, dmg, kind)
 
 
