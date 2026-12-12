@@ -172,6 +172,32 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 246: checks 1274-1277 (Curse: the Cave of the Dracolich ECL5.50's Silk, the Pit ECL3.17 with Dragonbait alone and with the AREA map up); 4 MATCH, sealed; two differences found and fixed (display, main path)
+
+- **1274 (Curse 5:50, Silk with no woman in the party; game state; main path variant):** check 869's start with ALWYN and
+  NESSA male (.SAV byte 0x119 = 0; lab `data/c246/nw0`, work dir `nw1`): the dark elves, YES, Silk, then IT IS TOO BAD YOU
+  HAVE NO WOMEN ... SHE LEAVES. (5.50 A6F1; [6BD6] reads the gender, check 869's rule), a step. MATCH.
+- **1275 (Curse 5:50, Silk pays for both; game state; main path):** check 975's start with [4A64] 1 too (save byte 0x2C9;
+  `hs1`, work dir `hs2`): I WILL PAY YOU WELL FOR THE DRAGON'S BLACK HEART AND BLACK EGGS (AEAD-AED1), YES, the treasure,
+  EXIT, NO, THEN TAKE CARE ...; back on 6,15: nothing. MATCH.
+- **1276 (Curse 3:17, Dragonbait alone; game state; main path when Alias has died):** check 726's start with ALIAS dead
+  (status 0x195 = 6, 0x196 = 0, HP 0x1A4 = 0) and [4A2E] 130 (`ab1`, work dir `ab2`): 3,5's cleric, Enter twice (the
+  second opens the AREA map: Curse's walking Enter takes the lit word), 4,9's lemon, 7,11: YOU SMELL BRIMSTONE.
+  DRAGONBAIT LOOKS DISTURBED ABOUT SOMETHING. (AE2D; B0A6 works [4A2E] out again from the records). MATCH. **Found
+  (display, main path; fixed):** with the AREA map up the original draws the script's PICTURE 18 over it at 4,9 and 7,11
+  (frames a4, a7) and the map again after PICTURE 255 (a5, a8); ours kept the map. Talonius' Curse eclvm.pas EclPicture
+  (and Pool v1.3's) leaves the map flag (read only). `main.gd` `_draw_screen`: the map only with no picture up; opening AREA
+  drops a picture that's up (as check 1165's closing).
+- **1277 (Curse 3:17, the slugs with the AREA map up; display; main path):** check 884's start (`sp2`, work dir `sp3`),
+  A (the map), the locked door, P (picked), 6,14: GIANT SLUGS ... ATTACK EVADE, EVADE. MATCH. **Found (display, main path;
+  fixed):** the original's figure turns the map off: the figure on the 3D view and the 3D view after (a3-a5), as
+  Talonius' DisplayMonster (Curse and Pool v1.3: SPRITE_START, APPROACH, the encounter menu; read only); ours kept the
+  map. `ecl_vm.gd` `sprite_started`, `main.gd` `_after_vm`. Second look for both: the reconstruction's routine.
+- **Looked at, left:** 2.3 B514 (THE PIERCING ALARM: only after fleeing a checkpoint fight, [6DC7] 1; Combat's); 6.69
+  9CD8 and 3.21 9CDF (the random wilderness fights' table); 1.80 A819 / 1.81 A4BF (dead code); 1.82 (the attract demo);
+  2.3's sewers refuse AREA (NOT HERE), so no figure-over-map check there. `/tmp/pos220/curse_all_ecl.txt` was gone after
+  the power cut: copied back from `data/c246/pos/`.
+
 ## Chat 245: checks 1258-1270 and 1272 (Curse: 5.53's caves, Haptooth ECL5.49, Myth Drannor ECL6.64 and ECL6.66, the Thieves' Guild ECL2.2, Tilverton's hideout ECL2.4, the Shrine ECL4.33; the Pool import's AC and limits, P179, P180); 14 MATCH, sealed; one difference found and fixed
 
 - **1270 (Curse 2:1, the training hall's ADD from POOL; P179; display and game state, new area: the import):** check 685's start and keys with
