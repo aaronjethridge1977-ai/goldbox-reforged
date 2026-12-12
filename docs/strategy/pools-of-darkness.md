@@ -361,6 +361,9 @@ ready **mirrors or silver shields** against gazes, missiles and spells against w
 
 ## 4. Pools-only rules
 
+**Spells: see `docs/strategy/pools-of-darkness-spells.md`** (the spell primer: the card, the rules, and section 9's
+counters by foe; 2026-12-12, before play).
+
 *book* unless marked; nothing here has been seen in play. Where a rule matches Silver Blades', it isn't repeated.
 
 **Limbo and the Pools**

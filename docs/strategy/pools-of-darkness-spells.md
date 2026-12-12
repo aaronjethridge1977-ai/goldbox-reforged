@@ -1,0 +1,180 @@
+# Pools of Darkness: the spell primer
+
+For the Player: what to cast before a fight, what is short, what lasts, what works only on members no foe is touching,
+and what beats each foe. Built as Pool's and Silver Blades' (`poolrad-spells.md`, `silver-blades-spells.md`) by the Curse
+guide, 2026-12-12, before the Player starts the game: from the Journal's spell chapter (PDF pages 11-14, `.lab/books`),
+Pools of Darkness' own spell table (GAME.EXE, EXEPACK'd: the names at image 0xF260 in 35-byte entries, the 16-byte
+table at 0x1039A, the same layout as Silver Blades'), `pools-of-darkness.md` and what Silver Blades taught. **Nothing
+here has been seen in Pools of Darkness yet.** A rule carried from Silver Blades says so; check each in the first fights.
+
+**Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level. Imported or new,
+the party starts near level 14-16: every spell up to magic-user 7th and cleric 6th is in reach from the start, the 8th
+and 9th and cleric 7th later (Intelligence 16 and 18, Wisdom 18).
+
+## The card (read it at every loadout review and every fight's door)
+
+**The rules** (section 1 has the sources)
+1. **Most spells go off later in the round, and a hit on the caster first loses them.** Cleric and druid spells and
+   magic-user spells of 3rd level and up: BEGINS CASTING, then the aim later in the round (Silver Blades: a member hit
+   before his turn gets no CAST that round). At once: magic-user 1st and 2nd level, Dimension Door, Globe of
+   Invulnerability, Delayed Blast Fireball, Power Word Stun, Mind Blank, Power Word Blind, Power Word Kill, and Heal.
+2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines meet;
+   Mass Invisibility on the doorstep covers everyone, with no time limit (Silver Blades' rule).
+3. **Prayer lands on the members it reaches** (Silver Blades' code; here **open**). None of the party's blessings stack:
+   a second Bless, Prayer or Protection does nothing (the Journal).
+4. **The globes stop our spells too:** buff first, globe last. Ice Storm passes a Minor Globe; Delayed Blast Fireball
+   passes both.
+5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
+   centred blast; outdoors a little smaller), Ice Storm, Cloudkill, Lightning Bolt's 8-square line (it bounces back off
+   walls), Meteor Swarm's path, Blade Barrier's ring, Death Spell and Power Word Kill's areas.
+6. **A held member dies to the next blow** (Silver Blades): hold or kill the holders first.
+7. **Know the passage:** most magic items, scrolls and wands among them, are destroyed going between the Realms and an
+   outer dimension. **Spend the scrolls before a passage, or store them with Elminster.**
+
+**The check** (section 8; section 9 for the foes)
+1. **Every spell slot filled?** At this level the slots are many: 18 were empty at the Golden Warrior.
+2. **What do the casters know but haven't memorized?** Books and scrolls against the fight ahead.
+3. **Which spell beats each foe here, and which fail?** Section 9: many foes here resist magic (Pets of Kalistes 85%,
+   rakshasas below 8th level, Bane minions against charm, fear, poison and death magic).
+4. **Long buffs in camp, short ones held for the pivotal round.** Haste is short: on the doorstep.
+5. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger (10 minutes a step with
+   SEARCH on). SEARCH off for the last approach; cast on the doorstep; globes last.
+6. **REST, not FIX, brings spells back** (FIX only heals here), and **some areas refuse REST and FIX**: memorize before
+   them, and save every spell a later fight in there needs.
+7. **Who casts from where, who holds whom, where each area spell lands.**
+8. **Wands, necklaces and scrolls to the members who can't cast.**
+9. **The final fight forbids the party's magic:** fighters and missiles carry it; buffs cast before it may be all the
+   magic it gets (**open**).
+10. **After two losses:** name each counter in section 9 not yet tried before calling the fight stuck.
+
+---
+
+## 1. The rules and their sources
+
+1. **Casting time:** the table's delay (byte 12) ÷ 3 is the caster's drop in initiative. 0 at once: magic-user 1st-2nd
+   (delay 1-2), Dimension Door, Globe of Invulnerability, Delayed Blast Fireball, Power Word Stun, Mind Blank, Power
+   Word Blind, Power Word Kill (1), Heal (0). 1: magic-user 3rd-5th, Otto's Irresistible Dance, the druid's, Energy
+   Drain, most cleric 1st-4th. 2: magic-user 6th, Mass Invisibility, Mass Charm, Prayer, Cure Serious and Critical
+   Wounds. 3: Bless, Curse, Resist Cold, Raise Dead, Slay Living, Harm, Blade Barrier, Meteor Swarm, Monster
+   Summoning, Destruction. *code* (the table) + *seen* in Silver
+   Blades (Player 132).
+2. **Bless** reaches no one adjacent to a monster and doesn't stack. *book* (Journal p.11) **Mass Invisibility:** Silver
+   Blades' rule (the Lead, 2026-12-12).
+3. **Prayer:** Silver Blades' code lands it on the members it reaches; whether it ends with its caster is open there
+   too. *book* (not cumulative).
+4. **Globes:** Silver Blades' code; the Journal agrees (Minor Globe levels 1-3, Globe 1-4).
+5. **Areas:** *book* (Journal pp.13-14); Fireball's radius-3 and Ice Storm's radius-2 readings are Silver Blades'.
+6. **Held members:** *seen* in Silver Blades (Players 133, 155).
+7. **The passage:** *code* (main chat 163, ECL1 block 18: every magical item type taken, but the vorpal long sword and the
+   Ring of Wizardry, and drow gear into the Web) + *book* (Manual p.10).
+
+## 2. Before the fight (in camp, on the doorstep)
+
+Durations from the game's table (minutes).
+
+| Spell | Class, level | Lasts | Notes |
+|---|---|---|---|
+| Strength | MU 2 | 60 a level (camp only) | |
+| Enlarge | MU 1 | 10 a level | stronger with the caster's level |
+| Resist Fire / Resist Cold | C 2 / C 1 | 10 a level | half damage, saves +3 *book*; Ice Storm ignores Resist Cold |
+| Protection from Fire (druid 3) | | the table holds no time | on the druid it soaks 12 HP a level of fire, then ends; on another member it's Resist Fire *book* |
+| Protection from Normal Missiles | MU 3 | 10 a level | |
+| Protection from Evil 10' (cleric) | C 4 | 10 a level | the long party buff against evil foes |
+| Protection from Evil | C 1 / MU 1 | 3 / 2 a level | +2 AC and saves against evil attackers |
+| Barkskin | druid 2 | 4 + 1 a level | AC 1 better |
+| Shield | MU 1, self | 5 a level | stops Magic Missile |
+| Mirror Image | MU 2, self | 2 a level | 1-4 images |
+| Invisibility, Invisibility 10', Mass Invisibility | MU 2 / 3 / 7 | until the member attacks or casts | -4 to melee against them, no ranged aim; **Bane minions see invisible** |
+| Mind Blank | MU 8 | the table holds no time (**open**) | against charm, feeblemind and other attacks on the will *book* |
+| Minor Globe / Globe of Invulnerability | MU 4 / 6, self | 1 a level | last (rule 4) |
+| Fire Shield | MU 4, self | 2 + 1 a level | attackers take double back |
+| Fire Touch, Iron Skin | MU 5 | 1 a level | in the table, not in the Journal: whether the party can learn them is **open** |
+
+## 3. At the pivotal moment
+
+| Spell | Lasts | Notes |
+|---|---|---|
+| Haste (MU 3) | 3 + 1 a level | the caster's level of members; the Journal says each ages a year (**open** in the code); castable in camp in Silver Blades |
+| Bless (C 1) | 6 | before contact |
+| Prayer (C 3) | 1 a level | |
+| Blade Barrier (C 6) | 3 a level | a ring of blades, 8d8 to any who enter *book*: put it where they must come through |
+| Spiritual Hammer (C 2) | 1 a level | |
+| Dispel Evil (C 5) | 1 a level | against summoned evil |
+| Slow (MU 3) | 3 + 1 a level | the caster's level of foes |
+
+## 4. Disablers
+
+| Spell | Takes | Rules |
+|---|---|---|
+| **Hold Monster** (MU 5) | up to 4 of any kind | Silver Blades: save -3 on one target, -1 on two: one target for the best odds |
+| Hold Person (C 2 / MU 3) | up to 3 / 4 | Silver Blades: probably no creature-type test |
+| Hold Animal (druid 3) | normal and giant animals only | *book* |
+| **Power Word Stun / Blind / Kill** (MU 7 / 8 / 9) | one / one / about 120 HP of foes | **at once, no save**: Stun by current HP (Silver Blades: 30 or less 4d4 rounds, 60 2d4, 90 1d4, above 90 nothing); Blind strikes one blind; Kill slays foes worth about 120 HP *book* |
+| Otto's Irresistible Dance (MU 8) | one (touch) | its AC 4 worse and every save against magic failed: then the rest of the spells land *book* |
+| Mass Charm (MU 8), Charm Monster (MU 4), Charm Person (MU 1) | many / few / one | Bane minions can't be charmed |
+| Death Spell (MU 6) | an area | Silver Blades: no save, no magic resistance, 9 HD and up immune; whether it kills our own: open; Bane minions immune |
+| Cloudkill (MU 5) | 3x3 | Silver Blades: 4 HD or less die, 7 HD and up untouched |
+| Confusion, Fear, Fumble (MU 4) | 2-16 / an area / one | Bane minions ignore fear |
+| Feeblemind (MU 5) | one | no spells; only Heal lifts it |
+| Silence 15' (C 2) | the target (the Journal: and all beside him) | Silver Blades' test decides the tactic (that primer, section 4) |
+| Sleep, Stinking Cloud | | low foes only at these levels |
+| Sticks to Snakes (C 4) | one | no movement or casting |
+| Destruction (C 7) | one | death, no save; magic resistance may stop it *book* |
+| Energy Drain (C 7) | one | drains levels *book* |
+
+## 5. Damage
+
+| Spell | Damage | Notes |
+|---|---|---|
+| Magic Missile (MU 1) | (level + 1) ÷ 2 missiles of d4+1, one target | at once; no save *code* (Combat 117) |
+| Fireball (MU 3) / Delayed Blast (MU 7) | level d6, save half | Delayed Blast passes both globes, at once |
+| Lightning Bolt (MU 3) | level d6, save half | 8 squares, bounces off walls |
+| Ice Storm (MU 4) | 3d10, no save | full damage through Resist Cold; passes a Minor Globe |
+| Cone of Cold (MU 5) | grows with level, save half | |
+| Meteor Swarm (MU 9) | 10-40 to anything in the path | four spheres *book* |
+| Flame Strike (C 5) | 6d8 on a failed save | *book* |
+| Disintegrate (MU 6), Flesh to Stone (MU 6) | one target, a save | magic resistance may stop them |
+| Harm (C 6) | leaves a living foe 1-4 HP | touch |
+| Slay Living (C 5), Destruction (C 7) | death (Slay Living: 2d8+1 on a save) | |
+
+## 6. Healing and the rest
+
+- Cure Light 1d8, Serious 2d8+1, Critical 3d8+3; **Heal** (at once) all but 1-4 HP and disease, blindness, feeblemind.
+- **Camp only** (the table): Slow Poison, Neutralize Poison (cleric and druid), Cure Disease, Raise Dead, Resurrection,
+  **Restoration**, Read Magic, Friends, Find Traps, Knock, Strength. Restoration and Resurrection (cleric 7th) restore
+  drained levels and the dead with full HP *book*.
+- **REST brings spells back; FIX only heals.** *book* (Card panel 6)
+- Monster Summoning (MU 9): one or two powerful creatures fight for the party until the battle ends *book*.
+
+## 7. Open, for Combat's first look in DOSBox
+
+Haste's ageing; Prayer's reach and whether it ends with its caster; Silence's reach (Silver Blades' result likely holds);
+Hold Person's type test; Death Spell on our own; the durations the table leaves empty (Mind Blank, Protection from Fire);
+whether Fire Touch and Iron Skin can be learnt; which spells, if any, the final fight allows.
+
+## 8. Before every hard fight: the spell check
+
+The card's list. In this game, add: the passage (scrolls spent or stored), the areas with no REST, and the foes'
+magic resistance (section 9).
+
+## 9. By foe
+
+From the Journal's bestiary (pp.15-18) and the Cluebook as summarised in `pools-of-darkness.md` section 3 (*book*).
+
+| Foe | Use | Don't |
+|---|---|---|
+| **Bane minions** (black: acid, cold, hold and slow spells; blue: lightning, **strikes against them return double**; red: fire, +2d6 fire a hit). All see invisible | Hold Monster, damage spells, missiles; **no melee on the blue ones**; Resist Fire against the red | charm, fear, poison, Death Spell and other death magic; invisibility |
+| **Pets of Kalistes** (AC -1, MR 85%, poison bite at -2 or death, Death Spell and Disintegrate once a day, blink) | weapons and missiles; Neutralize Poison ready; Globe of Invulnerability against their spells | counting on spells (85% fail) |
+| Enormous spiders (save or die), gaze spiders (paralysis), stone spiders (petrify), electric spiders (lightning) | mirrors or silver shields against the gaze spiders; Stone to Flesh in hand | |
+| **Rakshasas** (Myth Drannor) | **blessed bolts kill them**; spells of 8th and 9th level; +3 weapons and better; Detect Magic shows the disguised | spells under 8th level; +1 and +2 weapons on the strong ones |
+| **Large iron golems** (27 HD, poison breath) | weapons; lightning slows them | **fire heals them** |
+| Greater margoyles | magic weapons | plain weapons |
+| Giant cockatrices, medusae, basilisks | mirrors; Hold Monster; Cloudkill on the small | |
+| Walking trees | | confusion (immune) |
+| Drow (mages, priests, driders) | Globe of Invulnerability; Prayer and protections first (the Testing Ground's 4th trial); charge the casters; Death Spell on driders (Silver Blades) | Hold Person on driders |
+| The gelt (Manshoon's Tower) | invisible members are spared its gaze; Power Word Blind; Traned's silver shield turns it back | |
+| Manshoon | strike his book | missiles (immune) |
+| Red and black dragons, the dracolich, Thorne | Resist Fire (red); Hold Monster; Ice Storm and Cone of Cold on the red | fire on the red |
+| Undead (vampires, spectres, wraiths, the lich) | TURN; Restoration in hand; magic weapons | sleep, charm, hold on undead |
+| Tanetal (glabrezu) | weapons made from the arrow (the Cluebook) | |
+| **Gothmenes** (the finale) | fighters and missiles; whatever was cast before the fight (**open**) | the party's spells (Bane's power stops them) |
