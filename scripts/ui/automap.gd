@@ -105,8 +105,17 @@ func _process(_delta: float) -> void:
 func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: WallSet = null) -> void:
 	key = _area_key(key, name)
 	var from := pos
+	var same_area := _page_base(map_key) == key
+	if same_area and at != from and STEPS.find(at - from) < 0:
+		key = _page_for(key, at, true)        # a jump within the area (stairs, a script's move)
+	elif same_area:
+		key = map_key
+		if at != from:
+			_join_page(key, at)
+	else:
+		key = _page_for(key, at, false)
 	var same := map_key == key
-	if not same and map != null and visited.has(map_key) and _inside(from):
+	if not same_area and map != null and visited.has(map_key) and _inside(from):
 		# Leaving an area: a step off the map's edge is an exit used (a door mark on that side).
 		var out: Vector2i = from + STEPS[facing]
 		if not _inside(out) and map.wall(from.x, from.y, facing) == 0:
@@ -144,6 +153,66 @@ func _area_key(key: String, name: String) -> String:
 		if seen_kinds.has(key):
 			seen_kinds[k] = (seen_kinds[key] as PackedByteArray).duplicate()
 	return k
+
+
+## P197 / P185 (the desk, Curse's Wizard's Tower roof: the roof's map showed a walked square from another floor): one
+## GEO map can hold several places the party only reaches by a jump (the tower's floors and its roof share ECL5 block 51
+## and its map), so the walked squares go on pages: a move within the area that isn't one step goes to the page that
+## already holds the square it lands on, else to a new page ("<area key>~<n>", n from 2); entering the area takes the
+## page holding the square, else the first. A step always stays on its page. (Combat Chat 153, the Lead's 18:17.)
+const PAGE_MARK := "~"
+
+
+static func _page_base(k: String) -> String:
+	return k.get_slice(PAGE_MARK, 0)
+
+
+func _pages(base: String) -> Array[String]:
+	var out: Array[String] = []
+	if visited.has(base):
+		out.append(base)
+	for k in visited:
+		if String(k).begins_with(base + PAGE_MARK):
+			out.append(String(k))
+	return out
+
+
+func _page_for(base: String, at: Vector2i, jump: bool) -> String:
+	var n := 1
+	for k in _pages(base):
+		if _inside(at) and (visited[k] as PackedByteArray)[at.y * 16 + at.x] & 1 != 0:
+			return k
+		if k != base:
+			n = maxi(n, int(k.get_slice(PAGE_MARK, 1)))
+	if not jump or not _inside(at) or not visited.has(base):
+		return base
+	return "%s%s%d" % [base, PAGE_MARK, n + 1]
+
+
+## A step onto a square walked on another page of the area joins the two (a square has one set of walls, so it is the
+## same place: a short scripted move inside one floor doesn't leave its map split).
+func _join_page(key: String, at: Vector2i) -> void:
+	if not _inside(at):
+		return
+	for k in _pages(_page_base(key)):
+		if k == key or (visited[k] as PackedByteArray)[at.y * 16 + at.x] & 1 == 0:
+			continue
+		var a: PackedByteArray = visited[key]
+		var b: PackedByteArray = visited[k]
+		for i in 256:
+			a[i] |= b[i]
+		visited[key] = a
+		if seen_kinds.has(k):
+			if not seen_kinds.has(key):
+				seen_kinds[key] = (seen_kinds[k] as PackedByteArray).duplicate()
+			else:
+				var sa: PackedByteArray = seen_kinds[key]
+				var sb: PackedByteArray = seen_kinds[k]
+				for i in 256:
+					sa[i] |= sb[i]
+				seen_kinds[key] = sa
+			seen_kinds.erase(k)
+		visited.erase(k)
 
 
 const KIND_DOOR := 1
