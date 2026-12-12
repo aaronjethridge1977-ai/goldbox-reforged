@@ -321,6 +321,15 @@ func _end_round() -> void:
 	# the original's troll 21 HP at draw 2972 where ours' had 24.)
 	_count_enemy_health()
 	_regenerate()
+	# Spiritual Hammer's handler runs in the same pass, after the troll's (both games: Talonius' Pool v1.3 and Curse
+	# fxengine.pas, the round-end condition, read only): a figure still under the effect whose hammer is gone (thrown and
+	# lost) gets a new one, and its record is worked out again. Seen: DOSBox ma152a (3.18's cultists, seed 22222222): the
+	# cultist at (29,14) threw its hammer at TOMAS, 2 squares off, at draw 2322 (NESSA, the one beside it, still 66 of 66
+	# in the hold before draw 2390); next round, draw 2749, it picked from 4 in hammer reach (ours from 2 with its flail)
+	# and rolled a d4 for damage at 2751 (Combat Chat 152).
+	for f in combatants:
+		if (f.who as PartyMember).has_affect(SpellCaster.SPIRITUAL_HAMMER):
+			SpellCaster._hammer_on(f.who)
 	# A charm's handler runs at each round's end too (Curse: Talonius' Curse effhndlr.pas EffCharm, read only, every
 	# call but the removal sets the fight's one morale value to 100), so a charmed figure on the field leaves 100 for
 	# the next step roll (_step_morale; Pool has no step roll, so this reads nowhere there). Combat Chat 118.
