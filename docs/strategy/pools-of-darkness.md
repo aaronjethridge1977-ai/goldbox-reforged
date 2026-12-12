@@ -84,6 +84,11 @@ save marks her an NPC, and the import hides NPCs); Pools takes at most six playe
   saved: the antidote vial in Kalistes' Temple (69: a failed or skipped steal is a fight, the vial comes either way),
   the two drow ambushed in block 81 (otherwise four drow come), and Dave's Challenge's traps (39: a door that does 6d6 to
   go on, a chest that disintegrates unopened). **Keep Knock (magic-user 2) memorized on NESSA.**
+- **Seen at the import** (Player 163, 2026-12-12; Inbox): levels, XP, HP, abilities, effects and all 16 items each came
+  whole; **memorized spells come empty** (rest first: Phlan's square 12,12 held a long rest); every imported member
+  "knows" Fire Touch (a stray byte); **a cloak adds nothing under magic body armour in Pools** (Silver Blades cancelled
+  only a ring's), so the Cloaks of Displacement help only NESSA (bracers) or sit as spares; **Haste in camp ages every
+  target a year** (never cast it there). Nobody trains at the start (below the next level's XP).
 - **Never eight in the party when Pools' Vala joins** (block 37): NPC_ADD with a full party of eight adds nobody and
   turns the current member into an NPC. With six it can't happen; mind it if two more NPCs join first. *code*
   (lookups.md 16:56)

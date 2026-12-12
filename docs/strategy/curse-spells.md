@@ -177,7 +177,7 @@ From `curse.md` section 3 (*book*) and its Inbox (*seen*, *code*).
 | Otyughs | Stinking Cloud; Fireball; Prayer and hold the doorway | |
 | **Drow** (Hap's caves; 50% magic resistance) | Minor Globe on a fighter-caster who goes in with a sword; the best caster's spells (rule 6); charge once they've cast; a Swanmay may back away | Stinking Cloud on drow mages (they walk through) |
 | **Salamanders** | Resist Fire; fight at the doorway; the Frost Brand; PARLAY SLY at the pools (no fight) | |
-| **Efreeti** (the barn, Dracandros' guard) | **Stinking Cloud, then one blow each** on the helpless; Ice Storm | **Fireball** (they shrug it off) |
+| **Efreeti** (the barn, Dracandros' guard) | **Stinking Cloud, then one blow each** on the helpless; Ice Storm | nothing: **Fireball does hurt them**, one point less a die, half on a save (55 HP to 38-40; *seen* + *code*, Combat 152, curse.md Inbox; the older "shrug it off" was a misread) |
 | **Crimdrac** (the dracolich) | Magic Missile (surest), Fireball; spread out; Prayer and protections | other attack spells |
 | Black dragons | the Dragon Slayer (triple damage); the breath scroll; Haste, Enlarge | Invisibility (they see it) |
 | **Dracandros** | **one Ice Storm from within 9 squares** (through his Minor Globe; it killed him in one cast in Player 100's fight); the Dust of Disappearance and a Minor Globe on our side; Hold Monster and Stinking Cloud on his efreeti | blows (he stays invisible), Magic Missile (stopped), level 1-3 spells |

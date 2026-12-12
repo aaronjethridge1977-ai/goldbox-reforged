@@ -12,7 +12,8 @@ here has been seen in Pools of Darkness yet.** A rule carried from Silver Blades
 **Our party's casters** (decided: Jeremy, 2026-12-12; `pools-of-darkness.md` section 1): GARRET (fighter 15), KELVAN
 (ranger 14), NESSA (magic-user 15), TOMAS and ALWYN (clerics 15), and a new human fighter 14 made in Pools. DURGIN and
 VALA stay behind (Durgin's fighter cap; Silver Blades' NPCs can't be imported). No thief: **keep Knock on NESSA** for
-the one locked chest and Myth Drannor's wall (section 1 of the strategy file).
+the one locked chest and Myth Drannor's wall (section 1 of the strategy file). **The import leaves memorized spells empty:**
+rest before the first fight (*seen*, Player 163).
 - **NESSA** (magic-user 15, Int 16): spell levels 1-7 now; **8th at magic-user 16** (Int 16 is enough); **never 9th**
   (it needs Int 18).
 - **ALWYN** (cleric 15, Wis 17): levels 1-6 (6th needs Wis 17); **never 7th** (it needs Wis 18 and level 16).
@@ -60,7 +61,8 @@ the one locked chest and Myth Drannor's wall (section 1 of the strategy file).
    rakshasas below 8th level, Bane minions against charm, fear, poison and death magic). **And a foe sheet from the monster records before every set fight:** sees invisible, immunities (hold,
    fire, cold, lightning), magic resistance, save vs spell, HP, their spells (the Dreadlord's would have saved two
    tries: all three kinds see invisible; he can't be held, burned, frozen or shocked; the Lead 2026-12-12).
-4. **Long buffs in camp, short ones held for the pivotal round.** Haste is short: on the doorstep.
+4. **Long buffs in camp, short ones held for the pivotal round.** Haste is short: on the doorstep, and **never in camp:
+   in Pools it ages every target a year** (*seen*, Player 163).
 5. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger (10 minutes a step with
    SEARCH on). SEARCH off for the last approach; cast on the doorstep; globes last.
 6. **REST, not FIX, brings spells back** (FIX only heals here), and **some areas refuse REST and FIX**: memorize before
@@ -119,13 +121,13 @@ Durations from the game's table (minutes).
 | **Mind Blank** | MU 8 | **until dispelled** (a 0 duration is permanent: *code*) | cancels **charm, confusion, hold, feeblemind and fear** (*code*): against Bane minions' hold spells and the drow's |
 | Minor Globe / Globe of Invulnerability | MU 4 / 6, self | 1 a level | last (rule 4) |
 | Fire Shield | MU 4, self | 2 + 1 a level | attackers take double back |
-| Fire Touch, Iron Skin | MU 5 | 1 a level | not in the Journal; a magic-user **created** in Pools with 5th-level slots knows them (*code*); an imported one: **open**. Fire Touch: 2d6 magic fire on the carrier's target in a fight, save half; Iron Skin: AC and rear AC 4 better |
+| Fire Touch, Iron Skin | MU 5 | 1 a level | not in the Journal; a magic-user **created** in Pools with 5th-level slots knows them (*code*); an imported one shows it in the book (the import copies a stray byte into it; *seen*, Player 163): whether it casts is **open**. Fire Touch: 2d6 magic fire on the carrier's target in a fight, save half; Iron Skin: AC and rear AC 4 better |
 
 ## 3. At the pivotal moment
 
 | Spell | Lasts | Notes |
 |---|---|---|
-| Haste (MU 3) | 3 + 1 a level | the caster's level of members; **probably no ageing** (*code*: the rebuild's Haste and Slow routine ages nobody, the Lead 2026-12-12; the Journal says a year); Combat to confirm; castable in camp in Silver Blades |
+| Haste (MU 3) | 3 + 1 a level | the caster's level of members; **ages every target a year when cast in camp** (*seen*, Player 163, Phlan; reloaded; the Journal says a year, and the rebuild's Haste routine misled the first answer); in a fight: **open**. Never cast it in camp |
 | Bless (C 1) | 6 | before contact |
 | Prayer (C 3) | 1 a level | an aura from the caster, 6 squares (rule 3) |
 | Blade Barrier (C 6) | 3 a level | a ring of blades, 8d8 to any who enter *book*: put it where they must come through |
@@ -183,7 +185,7 @@ Settled from the rebuild (*code*, `docs/strategy/lookups.md` 2026-12-12): Prayer
 SpellHold; Death Spell can kill our own of 8 HD or less; Mind Blank and Protection from Fire last until dispelled or used
 up; Fire Touch and Iron Skin come with a magic-user created in Pools; the finale's cut (below).
 
-**Left for DOSBox:** Haste's ageing (the code: probably none); whether Prayer ends when its caster falls; Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
+**Left for DOSBox:** Haste's ageing in a fight (in camp it ages: seen); whether Prayer ends when its caster falls; Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
 answer to Gothmenes gives which pair of to-hit numbers; whether block 75 dispels anything by another opcode.
 
 **The finale's magic cut** (*code*, ECL1 block 75 read with `tools/ecl.py --pools`): after Elminster falls, Gothmenes
