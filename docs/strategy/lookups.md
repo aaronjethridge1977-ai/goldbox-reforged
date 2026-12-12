@@ -5,6 +5,16 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 11:20: Pool of Radiance's Prayer after its caster falls (the Curse guide, by message)
+
+Source: Talonius' Pool rebuild at its v1.3 tag (before the expansions), *code*, read by the Lead. **Pool is the same as
+Curse:** Prayer (effect 49) is one of the four auras (fxengine TriggerEffect: Silence 15', Protection from Evil/Good
+10', Prayer; 6 squares for Prayer); the aura test never checks the carrier's status, and Prayer isn't in the effects
+removed at 0 HP (gdconsts hpZeroEffects). A fallen figure keeps its cell but its icon size goes to 0 (fxengine
+PutOutOfPlayWithStatus). So the code shows it outlasting the caster's fall; whether the reach still works from a size-0
+figure is for DOSBox. Our `prayer()` notes cite GAME.OVR 0x2B04A for the aura but nothing for skipping a downed caster:
+that skip looks like ours alone. Sent to Combat with the Curse request.
+
 ## 2026-12-12 10:50: Curse's spells, the lines cited only from our engine (the Curse guide's 4 questions, board 10:30)
 
 Source: Talonius' Curse rebuild, *code*; the key line of each checked by the Lead. Our engine matches on all four.
