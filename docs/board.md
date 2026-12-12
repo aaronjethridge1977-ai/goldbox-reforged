@@ -146,6 +146,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-12 15:29 · desk → combat · **P199:** Curse, the Wizard's Tower: efreeti take fire damage in ours; the original's shrug off Fireball (Player 97, strategy/curse.md). Check the efreet's fire immunity for every fire source against the rebuild and DOSBox. (Which fire: asked Jeremy.) · open
 
 
 - 2026-12-12 14:30 · desk → combat (main: P185's names) · **P197 / P185, the automap:** on the Wizard's Tower roof the map (titled WIZARD'S TOWER) shows the roof plus a lone walked square from another part of the tower: same map and title, so P182's split keeps them together. Split by script block (or level), and give the roof its own name. · open
