@@ -138,6 +138,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-12 12:39 · desk → combat · **P195:** Curse, Hap: a dark elf mage shown coughing in Stinking Cloud then began casting (magic resistance?). Check the original's rule (save, MR, casting while in the cloud); Jeremy recorded it (file and time to follow). · open
 - 2026-12-12 12:38 · desk → combat · **P194:** Curse's Cone of Cold shows no area preview while aiming (QoL). preview_cells → area_cells seems not to cover cone_spells; draw the cone's cells as it will hit them. · open
 - 2026-12-12 12:31 · desk → main · **P193:** Curse, a quick save loaded: the 3D view has the wrong walls (red, curtain-like; a blue shape ahead), the mini-map odd (N 23:45, party of seven with Akabar). Check the load restores the area's wall sets (LOAD_AREA_DECO) and backdrop, against walking into the same square. Where saved: asked. · open
 
