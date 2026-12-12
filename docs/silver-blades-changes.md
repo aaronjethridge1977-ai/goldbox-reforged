@@ -64,7 +64,8 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    save H, the party, square, time and SEARCH as the original's; first DOSBox looks at a whole-party DAMAGE and a
    one-member AWARD EXPERIENCE (section 7, 2-3): the same form. **Saving back** in camp matches the original's files
    byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
-   7, 6. **Left:** VAULT.DAT, ADD's CURSE source with the Curse import, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
+   7, 6. **Left:** VAULT.DAT, ADD's CURSE source with the Curse import (the rule read in the rebuild's saveload.pas, the record converted
+   field by field from the .GUY's offsets, read only: section 3 has what's kept), a new game's start (ECL 17 on disk 2; 0x1406 then 0).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
