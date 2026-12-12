@@ -5,6 +5,28 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 10:20: Curse's spells (the Curse guide's 4 questions, board 10:05)
+
+Source: Talonius' Curse rebuild (`curse-of-the-azure-bonds/src`), *code*; compared with our `combat_spells.gd`.
+
+1. **Silence 15'** is the same as Silver Blades and Pools: the cast lands on one creature (or a radius-0 cell), and its
+   save can't stop it (saveResult 3; AddEffectWithMessage). It then works as a **range-1 aura**: any creature of either
+   side within 1 square, in line of sight, of the carrier is silenced at its turn start, with **no save** (fxengine
+   TriggerEffect; EffSilence clears casting and item use). It ends when the carrier goes down (Silence is a death
+   effect). Outside combat it is only checked at a combat turn start, so in practice it doesn't silence the party in
+   camp. **Ours differs:** no Silence aura (only the carrier is silenced). Sent to Combat.
+2. **Prayer** sits on the caster (area 0), 1 round a level, no save; a **6-square aura**, +1 to his side's attacks and
+   saves, -1 to the other side's (EffPrayer; TriggerEffect). **It does not end when the caster falls:** TriggerEffect
+   doesn't check the carrier's status and Prayer isn't a death effect. Unsettled: where a downed carrier's cell is.
+   **Ours differs:** `prayer()` skips a downed carrier. Sent to Combat.
+3. **Cloudkill:** a 3x3 cloud at the aimed cell, range 2, 1 round a caster level (SpellCloudkill). Level 0-4: poisoned
+   and killed, no save; level 5: saves at -4; level 6: saves at +0; level 7 and up, and creatures already disabled:
+   untouched (ConsiderTerrainEffects). Ours matches. **Flame Strike:** 6d8 fire, save for half, one target, range 6
+   (SpellFlameStrike).
+4. **Hold Person:** yes, a type and size test, in ApplyEffectToTargets (not SpellHold): type over 1 or size over 1 counts
+   as saved, Hold Monster exempt; save modifiers -2 (Hold Person) or -3 for one target, -1 for two, 0 for three or four.
+   **Ours matches exactly.**
+
 ## 2026-12-12: Pools of Darkness spell primer (the Curse guide's 7 questions)
 
 1. **Prayer** sits on the **caster** (Silver Blades' spell table: area 0) and works as an **aura**: every figure within 6
