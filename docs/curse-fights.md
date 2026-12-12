@@ -26,7 +26,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 1.81 | B3A4 | set: check 1228 (Combat 145: the filth pile, INVESTIGATE? YES twice) | 80, 8 |  |
 | 1.81 | B428 | set: check 1037 (coverage, Combat 142) | 89, 12 | ONE SNARLS, 'YOUR TATOO BETRAYS YOU AS A ZHENTRIM SPY.' |
 | 1.81 | B4C5 | set: check 1044 (coverage, Combat 142) | 89, 6 | YOU ARE AMBUSHED BY FIRE KNIVES DISGUISED AS  / FIGHTERS. |
-| 1.82 | 9B35 | set: the new game's opening fight (after the bonds' text, 9A95): needs a new-game start (Combat 145) | 53, 2 |  |
+| 1.82 | 9B35 | set: **the title's demo**, not a new game (Combat 150: ECL1 block 82's init: NPC_ADD 85, 88, 90, the bonds' text, this fight, more text, PROGRAM 3; a new game goes to 2.1, check 1094). Ours runs no demo (curse-changes.md, PROGRAM 3 open): no check; to the Lead (board) | 53, 2 |  |
 | 2.1 | A3C9 | set: checks 1109, 1111 (coverage, Combat 142) | 4, 10 | YOU GET INTO A BRAWL. |
 | 2.2 | 9DBC | table: checks 1083, 1090 (coverage, Combat 142) |  |  |
 | 2.2 | 9F9A | set: C17 (leftover arena memory, known-differences: main 235's held 1077; Combat 142's lab chk_dg again: mog_strong, 22222222, the original 32 decoration d10s, ours 37), not sealed | 1, 1; 5, 12 | YOUR ENTRY IS GREETED BY HUNGRY SNARLS.  A FIRE KNIFE  / RELEASES THE PACK. |
@@ -76,13 +76,13 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 4.37 | A85C | set: **check 1174** (Combat 142; from 1173's end, ATTACK) | 43, 1 |  |
 | 4.37 | A928 | set | 40, 3 |  |
 | 4.37 | AAB5 | set | 40, 15; 43, 10; 72, 10; 67, 8 |  |
-| 4.37 | ABA2 | table |  | , 35]  OGRES! |
+| 4.37 | ABA2 | table: **check 1286** (Combat 150: 1171's start, dice 60329558, the ogres at 8,3; screened in ours, DOSBox og150a) |  | , 35]  OGRES! |
 | 4.37 | ABD3 | table: **check 1171** (Combat 142, held until the `playout` key is pushed) |  | , 9]  OTYUGHS! |
-| 4.37 | AC05 | table |  | , 37]  GRIFFONS! |
+| 4.37 | AC05 | table: **check 1289** (Combat 150: 1171's start, dice 86301838, the griffons at 12,3; DOSBox gr150b) |  | , 37]  GRIFFONS! |
 | 4.37 | AC50 | table: **check 1171** (Combat 142, held until the `playout` key is pushed) |  | , 38]  MANTICORES! |
 | 4.37 | ACE0 | table: **check 1171** (Combat 142, held until the `playout` key is pushed) |  | , 32]  A BAND OF FIGHTERS.! |
-| 4.37 | AD43 | table |  | , 32,33, [6E7A], 33]  FIGHTERS AND MAGES. |
-| 4.37 | ADA7 | table |  | , 32,34, [6E79], 34]  FIGHTERS AND CLERICS! |
+| 4.37 | AD43 | table: **check 1287** (Combat 150: 1171's start, dice 37578492, at 9,3; DOSBox fm150a) |  | , 32,33, [6E7A], 33]  FIGHTERS AND MAGES. |
+| 4.37 | ADA7 | table: **check 1288** (Combat 150: 1171's start, dice 21849141, at 9,3, then MINOTAURS! at 10,3; `playout`: the original played out the round after the last minotaur fell; DOSBox fc150a) |  | , 32,34, [6E79], 34]  FIGHTERS AND CLERICS! |
 | 5.49 | 9C03 | table: **check 1184** (Combat 143; from check 761's end, a camp rest: A DARK ELF PATROL ARRIVES, COMBAT) |  | , 49,50, [4A19], 50,51, [4A1A], 51] |
 | 5.50 | 9B83 | set: **check 1154** (Combat 142) | 57, 15 | THE SALAMANDERS COME UP TO INVESTIGATE (7,2 facing N, a step forward: the before-move entry) |
 | 5.50 | A07B | set: **check 1144** (Combat 141) | 49, 3; 50, 1; 51, 1 |  |
