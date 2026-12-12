@@ -1147,7 +1147,10 @@ func _spend_shot(am: PartyMember) -> GameItem:
 	# after the fight); at draw 6357 a mound, speed 6, didn't run from a party now with a 9, where ours ran.
 	am.movement = am.cached_move()
 	if gone != null and types != null:
-		if (types.flags(gone.type) & 0x14) == 0x14:
+		# A thrown weapon lands on the field unless its special byte is 0x89 (both games' MakeAttack: Pool's Spiritual Hammer
+		# is simply gone; Curse's hammer has 0xA0 and lands, so the party may pick it up: DOSBox ma151b, GARRET's after
+		# 3.18's cultists; Combat Chat 152).
+		if (types.flags(gone.type) & 0x14) == 0x14 and not (gone.raw.size() > 62 and gone.raw[62] == 0x89):
 			var copy := gone.copy()
 			copy.name = gone.name
 			dropped.append(copy)

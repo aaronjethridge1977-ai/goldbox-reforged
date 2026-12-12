@@ -414,7 +414,9 @@ static func _hammer_add(m: PartyMember) -> void:
 	rec[49] = 0xF3
 	rec[50] = 1
 	rec[61] = 0x17
-	rec[62] = 0x89
+	# Its special byte: Pool's 0x89, Curse's 0xA0 (game.json hammer_special; Talonius' Curse EffSpiritualHammer, read only;
+	# DOSBox ma151b, 3.18's cultists: GARRET's hammer picked up after the fight held 0xA0; Combat Chat 152).
+	rec[62] = int(GameData.game().get("hammer_special", 0x89))
 	m.items.append(GameItem.from_record(rec))
 
 
