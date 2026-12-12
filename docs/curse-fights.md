@@ -6,7 +6,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 
 | Block | COMBAT | Kind | Monsters | Text before |
 |---|---|---|---|---|
-| 1.80 | 9E31 | table |  | , [6E7B], [6E7A]] |
+| 1.80 | 9E31 | table: **check 1293** (Combat 151: the Standing Stones' PATROL FOREST from check 1043's original end save, dice 44444444: index 3, ettins with treasure; DOSBox pf151a, won by QUICK; all 5659 draws equal) |  | , [6E7B], [6E7A]] |
 | 1.80 | A357 | set: check 1226 (Combat 145: Dagger Falls' ale shop, DO YOU GO? NO) | 89, 6 | A FARMER STANDS UP AND TELLS THEM OF YOUR DEFEAT OF  / THE ETTINS. THEY QUIET DOWN AND BECOME FRIENDLY. |
 | 1.80 | AB28 | set: check 1028 (coverage, Combat 142) | 80, 6 | HOWEVER, ALL IS NOT WELL.  / INDISTINCT SHAPES CIRCLE THE BUILDING. A BATTLE IS  / INEVITABLE IF YOU ARE GOING TO GET SOME SLEEP. |
 | 1.80 | AC5F | set: check 1040 (coverage, Combat 142) | 81, 8 | THE MOUNTAINS RISE INTO AN IMPASSABLE WALL,  / BROKEN ONLY BY TILVER'S GAP. FLYING SHAPES SPIRAL  / DOWN FROM THE SNOWY PEAKS. |
@@ -43,12 +43,12 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 2.4 | A3CD | choice: check 1061 (coverage, Combat 142) | 1, 6 | THE ASSASSINS ARE ENGROSSED IN THEIR TASK AND  / SEEM UNAWARE OF YOU. WHAT DO YOU DO? |
 | 2.4 | AEF1 | set: check 1066 (coverage, Combat 142) | 1, 6 | YOU ARE SPOTTED BY A FIRE KNIFE PATROL, WHO  / CHARGE IMMEDIATELY. |
 | 3.16 | A61D | set: **check 1283** (Combat 149: event 26 at 1,2-1,3, LET THEM GO, PARLAY SLY; a made start: 1157's original end save with [4A41] 0, [4A42] 0, [4A05] 50; won, DOSBox rp149g) | 16, 10; 16, 1 | YOU ARE OBVIOUSLY LOOTERS.  MY FORCES SHALL  / DEAL WITH YOU ACCORDINGLY. / THE RED PLUMES ATTACK. |
-| 3.16 | A8FD | table |  | , 20,19, 1, 19,21, [6E7A], 21]  A BAND OF ZHENTIL KEEP MARAUDERS JUMP YOU. |
-| 3.17 | AA8E | table |  | , 17]  MOANDER FANATICS ATTACK! |
+| 3.16 | A8FD | table (one-shot ambushes on events 13-16: 6,15; 1,8; 10,13, 10,14, 12,14; 14,3) (Combat 151: 1,8 from check 800's end, made HP 250; DOSBox mz151b (22222222, lost) found the Cause Disease order (Rule changes), all 4207 draws equal after the fix; mz151c (55555555) won, ours parts at draw 2949: FAELAR on QUICK picks a spell in ours, the original's weighs and does nothing (MAGIC: Alt-M reached only members already QUICK); no check yet, open) |  | , 20,19, 1, 19,21, [6E7A], 21]  A BAND OF ZHENTIL KEEP MARAUDERS JUMP YOU. |
+| 3.17 | AA8E | table: **check 1292** (Combat 151: check 1161's start, 0,0 E, camp and REST 1 day, dice 22222222: the rest interrupted, 4 cultists; DOSBox fa151a, won) |  | , 17]  MOANDER FANATICS ATTACK! |
 | 3.17 | ABDF | set | 17, 10; 28, 5; 25, 5 | YOU ARE ATTACKED BY A LARGE FORCE OF  / CULTISTS IN A LAST-DITCH EFFORT TO STOP YOU. / KAHEE-LEEEEE!!!!! |
 | 3.18 | 9F0E | set: **check 1123** (Combat 140) | 25, 3; 30, 2 | SHAMBLING MOUNDS AND SLUGS ATTACK! |
 | 3.18 | 9FFF | table: **check 1291** (Combat 151: the rest's interruption after Mogion's fight, [4C2D] 1; 1012's start patched, 12,4, REST, dice 22222222; DOSBox mf151b, won; found the Protection 10' aura, Rule changes; one draw parts on its die size, a cultist's "who to hit" d3 in the original, d1 in ours, same pick) |  | , 17]  MOANDER FANATICS ATTACK! |
-| 3.18 | A548 | table (a one-shot set fight, 8BBD via [4C0D]: YOU ARE ATTACKED BY CULTISTS OF MOANDER; no check yet) |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
+| 3.18 | A548 | table (a one-shot set fight on event 10's squares, 8BBD, [4C0D] 0: YOU ARE ATTACKED BY CULTISTS OF MOANDER; Combat 151: from 1012's start with [4C2D] 1, 12,4: E, the locked door at 13,4 BASHed to 14,4; DOSBox ma151b (22222222) won; ours parts at draw 2390 of 3022: in ROUND 5 ours gives TOMAS the turn at 2272 where the original gives DURGIN (its keys), and at 2390 the original runs a computer turn (d4, d7, d7, d2) where ours runs DURGIN's; ALWYN held in both; holds HOLD=2272 / 2390 didn't stop (ma151c, ma151d); no check yet, open) |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
 | 3.18 | B05D | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 25, 5; 24, 1; 17, 6 |  |
 | 3.18 | B14B | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
 | 3.21 | 9E6D | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
