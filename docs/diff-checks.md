@@ -1246,6 +1246,10 @@ isn't the walk menu). Save cells in the made starts: engine addresses (the dis l
   camp. The save's square byte (0xC04F): the original 147 (1,1's: 0x80 | 19), ours 131 (10,1's): ours' camp (and save)
   synced the byte for the new square. Talonius' Curse NewEclDone (read only) reads it before the init; camp and save
   never read it again. **Fixed** (5c92720f, game.json `camp_keeps_square`); MATCH.
+  **Retired 2026-12-12 (Combat Chat 150, the Lead's (a)):** its end (F2 after the camp's EXIT) is unreachable since
+  fe677f53 (the trial follows the camp as in the original) and every path past the trial meets C17's arena. SEALED is
+  now `RETIRED` in `~/gbr/checks/data/902`; its ground is covered by checks 1200-1202 and 1284 (4.32 / 4.33's fights),
+  1251 (the temple front) and Combat 129's MATCH up to the camp; the trial itself only by held 1192 (C17).
 - **Left:** 4.33: the hooded woman's NO (a fight after its text), the priests' fights (2, 3); 4.34: the other five
   random lines (the same routine as 894), the melee room (17, 18: a fight or nothing), the placed fights; 6.64: past
   2,11 the insects attack (a second band at 2,10: FLEE and PARLAY both fought under these dice), so 901 starts with
