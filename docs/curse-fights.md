@@ -38,7 +38,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 2.2 | A2DF | choice | 2, 12 | YOU COME UPON SOME RUNNING THIEVES.  / WHAT DO YOU DO? / THE THIEVES LEAP INTO THE FRAY. |
 | 2.3 | A785 | choice | 10, 8; 9, 12 | EMBELLISHMENTS. A GLINT OF METAL COMES FROM ONE PILE.  / WHAT DO YOU DO? |
 | 2.3 | B2C4 | set: check 1134 (coverage, Combat 142) | 7, 3 | YOU DO? / THE PIECES EVENTUALLY COALESCE INTO THREE TROLLS.  |
-| 2.4 | 9BB2 | choice: no check (Combat 148: lab combat148 chk_ck, the checkpoint at 4,12 from 1062's start; parts at the field's decoration, draw 16: the original reads the arena block's leftover byte 54 as floor; to the Lead) | 1, 7 | DO YOU SURRENDER? |
+| 2.4 | 9BB2 | choice: no check (Combat 148: lab combat148 chk_ck, the checkpoint at 4,12 from 1062's start; parts at the field's decoration, draw 16: the original reads the arena block's leftover byte 54 as floor; the Lead (a), 12-12: known difference, C17's family in known-differences; a check wants another seed) | 1, 7 | DO YOU SURRENDER? |
 | 2.4 | 9C8E | set | 1, 20; 3, 1 |  |
 | 2.4 | A3CD | choice: check 1061 (coverage, Combat 142) | 1, 6 | THE ASSASSINS ARE ENGROSSED IN THEIR TASK AND  / SEEM UNAWARE OF YOU. WHAT DO YOU DO? |
 | 2.4 | AEF1 | set: check 1066 (coverage, Combat 142) | 1, 6 | YOU ARE SPOTTED BY A FIRE KNIFE PATROL, WHO  / CHARGE IMMEDIATELY. |

@@ -2,7 +2,7 @@ class_name LabHooks
 ## The side lane's lab keys for main.gd's `--keys` replay (moved out of main.gd, decided 2026-11-14,
 ## Methods 2). Owned by the side lane; main.gd keeps one call into it. Lab only.
 
-const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
+const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightready", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
 		"ending", "fxlog", "fxwatch", "origaim", "playout"]
 const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist="]
 
@@ -66,6 +66,18 @@ static func handle(main: Node, n: String) -> bool:
 					and not combat._combatants[combat._combat.active].get("quick", false) and not combat._announcing \
 					and combat._flash == "" and combat._row24_msg == "" and not main._busy and not combat._asking_continue
 			steady = steady + 1 if up else 0
+			if steady >= 3:
+				break
+			await SafeWait.frame(main)
+		return true
+	elif n == "fightready":             # waits (up to 60 s) until the open fight reads a player's key, steady 3 frames
+		# Combat Chat 149: checks 1251 and 1271 lost their fights under load: a key reached ours while a computer
+		# turn still ran, went to the fight's type-ahead (_player_waits) and the menu it was meant for never had it.
+		# A check puts this before every key; no fight open, or a fight decided: no wait.
+		var t_end := Time.get_ticks_msec() + 60000
+		var steady := 0
+		while combat.visible and combat._combat != null and combat._result == 0 and Time.get_ticks_msec() < t_end:
+			steady = steady + 1 if combat._player_waits() and not main._busy else 0
 			if steady >= 3:
 				break
 			await SafeWait.frame(main)
