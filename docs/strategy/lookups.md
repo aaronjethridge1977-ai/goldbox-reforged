@@ -5,6 +5,26 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 11:45: Silence's best carrier in Silver Blades and Pools (the Curse guide, board; Jeremy's point)
+
+Source: the Silver Blades and Pools rebuilds, *code*; the save table checked by the Lead (Silver Blades gdconsts saveTbl).
+1. **Save vs spell** (save type 4) in both games, **no modifier**; natural 1 fails, 20 saves; otherwise d20 + the
+   target's save bonus must reach its save number (fxengine RollSavingThrow). A made save cancels it ("is
+   unaffected"). Pools: a dancing creature (Otto's) always rolls 1, so **Otto's Dance then Silence never fails the save**.
+2. **Monsters' saves are stored in their record**, not recomputed, and match the class tables. Silver Blades' last
+   fight, vs spell (lower saves better): **Dreadlord 6** (fails 25%), **storm giant 7** (30%), **Banite priest 11
+   (50%)**. A fighter 13 would be 8.
+3. **Magic resistance** can stop it on the target even after a failed save (CheckSpellResistance when the effect is
+   added); the **neighbours get neither a save nor a resistance roll** (TriggerEffect, EffSilence).
+4. **Our engine differs from both games:** it treats Silence's save as Curse's (rolled, can't cancel) and silences only
+   the carrier (no aura; the file header lists "Silence's own area and save" as not done). With Combat's request.
+5. **Placement in the Dreadlord fight:** not in the script (no positioning; the text says giants and humans wait along
+   each wall).
+
+**So:** Jeremy's rule holds: pick the target likeliest to fail **among those standing beside their casters**. In the
+Dreadlord's fight the priests themselves are the weakest savers (50%), so aim at **a priest touching other priests**; a
+giant beside them is a worse target (30%). In general a low-level guard or minion beside the casters beats the caster.
+
 ## 2026-12-12 12:15: CORRECTION, Silence's save differs by game (the Lead)
 
 The spell tables (the rebuilds' gdconsts): **Silver Blades and Pools: a made save CANCELS Silence** (Silver Blades'
