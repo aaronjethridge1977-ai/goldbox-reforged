@@ -41,6 +41,26 @@ static func items_extension() -> String:
 	return String(_table.get("items", "ITM"))
 
 
+## The game's item record size (Pool's and Curse's 63; Silver Blades' 67: GameItem.list_from).
+static func item_size() -> int:
+	_load()
+	return int(_table.get("item_size", GameItem.SIZE))
+
+
+## A field whose numbers differ (record.json "values": [what, engine offset, game offset, {game: engine}]; Silver Blades'
+## races, main chat 252): `v` read from the game (to_engine) or written back (not to_engine).
+static func _renumber(out: PackedByteArray, at: int, table: Dictionary, to_engine_side: bool) -> void:
+	if at >= out.size():
+		return
+	for k in table:
+		if to_engine_side and int(k) == out[at]:
+			out[at] = int(table[k])
+			return
+		if not to_engine_side and int(table[k]) == out[at]:
+			out[at] = int(k)
+			return
+
+
 ## The extension of the game's effects file beside a record (Pool's SPC; Curse's FX, the same 9-byte records).
 static func effects_extension() -> String:
 	_load()
@@ -78,6 +98,8 @@ static func to_engine(d: PackedByteArray) -> PackedByteArray:
 		for i in n:
 			if g + i < d.size() and e + i < ENGINE_SIZE:
 				out[e + i] = d[g + i]
+	for v in _table.get("values", []):
+		_renumber(out, String(v[1]).hex_to_int(), v[3], true)
 	return out
 
 
@@ -104,6 +126,8 @@ static func from_engine(d: PackedByteArray, raw: PackedByteArray, packed: Array 
 		for i in n:
 			if e + i < d.size() and g + i < out.size():
 				out[g + i] = d[e + i]
+	for v in _table.get("values", []):
+		_renumber(out, String(v[2]).hex_to_int(), v[3], false)
 	return out
 
 

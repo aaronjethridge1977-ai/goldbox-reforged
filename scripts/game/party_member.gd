@@ -333,7 +333,7 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 			m.memorized.append((d[i] & 0x7F) + LEARNING if d[i] & 0x80 else d[i])
 	m.spell_slots = [[d[0xB2], d[0xB3], d[0xB4]], [d[0xB5], d[0xB6], d[0xB7]]]
 	if not item_data.is_empty():
-		m.items = GameItem.list_from(item_data)
+		m.items = GameItem.list_from(item_data, RecordMap.item_size())
 	m.thac0 = 60 - m.base_thac0_60
 	m.ac = 60 - m.base_ac_60
 	m.rear_ac = m.ac + 2

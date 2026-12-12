@@ -45,6 +45,16 @@ static func cell_address(k: int) -> int:
 const NAMES_AT := 0x3209
 
 
+## The script bytes a save holds (game.json "save" "script_bytes"; Pool's and Curse's 0x1E00; Silver Blades' none: it
+## loads the block afresh, main chat 252, Talonius' Silver Blades saveload.pas, read only) and where the square follows.
+static func script_bytes() -> int:
+	return GameData.save_offset("script_bytes", SCRIPT_BYTES)
+
+
+static func pos_at() -> int:
+	return SCRIPT_AT + script_bytes()
+
+
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
 		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = []) -> bool:
@@ -63,32 +73,33 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 		var a := cell_address(k)
 		s[1 + 2 * k] = mem[a] if a < mem.size() else 0
 		s[2 + 2 * k] = int(hi.get(a, 0)) & 0xFF
-	for i in SCRIPT_BYTES:
+	var pos := pos_at()
+	for i in script_bytes():
 		var a := EclScript.BASE + i
 		s[SCRIPT_AT + i] = mem[a] if a < mem.size() else 0
 	# The party's size in the engine's own memory (lab: dropping one, the original's re-save
 	# of our save changed only this word, 6 to 5).
 	s[1 + 2 * (0x400 + PARTY_SIZE_AT - 0x6B00)] = party.size()
-	s[POS_AT] = x
-	s[POS_AT + 1] = y
-	s[POS_AT + 2] = (facing & 3) * 2
-	s[POS_AT + 3] = ahead & 0xFF
-	s[POS_AT + 4] = square & 0xFF
+	s[pos] = x
+	s[pos + 1] = y
+	s[pos + 2] = (facing & 3) * 2
+	s[pos + 3] = ahead & 0xFF
+	s[pos + 4] = square & 0xFF
 	if walls_at >= 0:
 		# The state before the camp (4 the 3D view, 3 the overland, as after the last area change; after a load the
 		# original has the saved one there until the next: its LOAD overwrites the byte unread) and the camp's (2).
 		if states.size() != 2:
 			states = GameData.game().get("save", {}).get("camp_states_3d" if view == 1 else "camp_states_overland", [2, 2])
-		s[POS_AT + 5] = int(states[0])
-		s[POS_AT + 6] = int(states[1])
+		s[pos + 5] = int(states[0])
+		s[pos + 6] = int(states[1])
 		for i in 3:
 			s.encode_u16(walls_at + 4 * i, int(walls[i]) & 0xFFFF if walls.size() == 6 else 0xFFFF)
 			s.encode_u16(walls_at + 4 * i + 2, int(walls[3 + i]) & 0xFFFF if walls.size() == 6 else 0xFFFF)
 		s[names_at - 1] = party.size()
 	else:
-		s[POS_AT + 5] = view
-		s[POS_AT + 6] = 2 if started else 0
-		s[POS_AT + 7] = party.size()
+		s[pos + 5] = view
+		s[pos + 6] = 2 if started else 0
+		s[pos + 7] = party.size()
 	for k in mini(party.size(), 8):
 		var stem := "CHRDAT%s%d" % [letter, k + 1]
 		s[names_at + k * 41] = stem.length()
@@ -136,13 +147,19 @@ static func _write_character(stem: String, m: PartyMember, ext: String = "SAV") 
 	for o in range(0x104, 0x108):
 		d[o] = 0
 	var itm := PackedByteArray()
+	var count := 0
+	var stride := RecordMap.item_size()
 	for it in m.items:
 		var r := (it as GameItem).to_record()
 		if r.size() < GameItem.SIZE:
 			continue
 		for o in range(42, 46):
 			r[o] = 0
-		itm.append_array(r.slice(0, GameItem.SIZE))
+		r = r.slice(0, GameItem.SIZE)
+		r.resize(stride)    # Silver Blades' 67: the bundle pointer, 0 (main chat 252)
+		itm.append_array(r)
+		itm.append_array((it as GameItem).get_meta(GameItem.BUNDLE_META, PackedByteArray()))
+		count += 1
 	var spc := PackedByteArray()
 	for a in m.affects:
 		var r := PackedByteArray()
@@ -152,7 +169,7 @@ static func _write_character(stem: String, m: PartyMember, ext: String = "SAV") 
 		r[3] = int(a.get("value", 0)) & 255
 		r[4] = end_flag(a)
 		spc.append_array(r)
-	d[0xC7] = mini(itm.size() / GameItem.SIZE, 255)
+	d[0xC7] = mini(count, 255)
 	# Another game's record (Curse's 422 bytes): the engine's fields written over the record the member was loaded with
 	# (RecordMap.from_engine), the items and effects under the game's extensions (.SWG, .FX: the same records).
 	if RecordMap.active():

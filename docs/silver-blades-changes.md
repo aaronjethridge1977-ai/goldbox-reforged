@@ -50,6 +50,16 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    67-byte item record (a bundle's chain); the party menu's ADD FROM WHERE? with SECRET and CURSE only, CURSE listing
    Curse's 422-byte .GUY files; **the Curse import** (abilities, levels and XP kept; items, money, memorized spells and
    effects dropped; races renumbered; some known spells cleared; the ranger's and paladin's effects added).
+   **Main chat 252, the first part:** `content/silverblades/record.json` (63 fields from the rebuild's TCharRecord,
+   offsets worked out by the lab's `data/c252/sbrec/offs.py`, 439 bytes as the shipped files; the races renumbered by a
+   new `values` entry in RecordMap), the items' 67-byte stride with a bundle's contents kept after it
+   (`GameItem.list_from`, written back by `OriginalSave`), `.STF` / `.SFX`, the save without the script bank
+   (game.json save `script_bytes` 0: the square at 0x1401, the names from 0x1415, the block from the cell 0x4BF2), the
+   save folder from BLADES.CFG's line 4. `sbcheck.gd` reads all ten of the Player's saves (`sbroot/SAVE`, A-J): each
+   slot's set, block and square, and every member's name, race, class, alignment, HP, XP and levels as the bytes say,
+   and every item count equal to the record's own (0x160). **Not yet:** entering the game from such a save (main.gd's
+   loader: the block loaded afresh from its ECL), saving back, the .WHO files, VAULT.DAT, the party menu's ADD, the
+   import; the items' kinds per game (item 4); no bundle in these saves to test the bundle path on.
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
