@@ -64,8 +64,9 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    save H, the party, square, time and SEARCH as the original's; first DOSBox looks at a whole-party DAMAGE and a
    one-member AWARD EXPERIENCE (section 7, 2-3): the same form. **Saving back** in camp matches the original's files
    byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
-   7, 6. **Main chat 254:** MOVE as the original's (section 8; the Lead's ruling: match). **Left:** VAULT.DAT, ADD's CURSE source with the Curse import (the rule read in the rebuild's saveload.pas, the record converted
-   field by field from the .GUY's offsets, read only: section 3 has what's kept), a new game's start (ECL 17 on disk 2; 0x1406 then 0).
+   7, 6. **Main chat 254:** MOVE as the original's (section 8; the Lead's ruling: match); **the Curse import**
+   (section 9: `CurseImport.member`, the conversion as the original's; the load's class rules are item 3; the party
+   menu's arm is Combat's). **Left:** VAULT.DAT, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
@@ -404,6 +405,31 @@ first member; ',' and '.' nothing. **M**: row 24 becomes EXIT (white), the party
 same keys on the same frames (`mv254/ours/s06-s24.png`, the place line `mv254/ours_place.png`: 14,7 N, W, 13,7 W
 11:38, E, then unchanged through Home and S). Ours' own M (the mini-map, a QoL) works only in move mode, where the
 original has no M.
+
+## 9. The Curse import (main chat 254, 2026-12-12 18:47-19:00)
+
+**The original** (DOSBox, main's lab, a fresh start: ADD CHARACTER TO PARTY, CURSE, party A's six .GUY files ALWYN,
+DURGIN, FAELAR, GARRET, NESSA, TOMAS; SAVE CURRENT GAME J; files in `data/c254/imp254/orig/`, the lab's SAVE folder
+put back after): the list as section 6 (ZZF7 and ZZHI not listed); after the sixth the list closes; the party list
+shows AC 10 (no items) and HP 64 49 42 90 50 49; six 439-byte CHRDATJ<n>.SAV and **no** .STF or .SFX (no items, no
+racial effects: DURGIN the dwarf has none). A paladin and a ranger made in the lab from GARRET's file (`imp254/ZZPAL.GUY`,
+`ZZRNG.GUY`, `orig2/`): .SFX with one record each, effect 8 (Protection from Evil) and 105 (the ranger's damage bonus),
+no time, power 255; the paladin's Cure Disease byte 0x6D = 1. Second look: the rebuild's LoadChar (Talonius' Silver
+Blades saveload.pas, read only) reads the same rule.
+**Ours** (`scripts/game/curse_import.gd` `CurseImport.member(path, place)`, `content/silverblades/curse_import.json`:
+the copy table from the two records' layouts, the seven known spells cleared, the races renumbered, Strength cut to the
+Players Handbook's racial maximum, the class effects; lab `tools/lab/sbimport.gd`, `imp254/cmp.py`): the converted
+record equals the original's saved one in every byte the import copies; after the load's work (ours' recalculate:
+THAC0, AC, damage, movement; the record's THAC0 / AC cache refreshed as the original's, not kept as a save's)
+**GARRET, FAELAR, TOMAS and both lab files' effects are byte for byte the original's** (but the memory pointers).
+game.json's party_add lists CURSE; ADD on it needs the party menu's arm (Combat's file; asked on the board).
+**Gaps (new area, the character rules, item 3):** the original's every character load ends with its class rules
+(RecalcStats, RecalcClassStats: Silver Blades' own tables), which ours doesn't have yet: DURGIN's saves (Curse's 14 10
+10 12 11 -> 10 7 5 9 6) and thief skills (116 118 121 116 102 76 134 0 -> 70 72 75 70 56 30 88 40); spells per day
+(ALWYN's third cleric level 4 -> 3, NESSA's magic-user 8 8 6 -> 4 4 3); a paladin's and a ranger's known spells and
+spells per day at level 9; the class mask worked out from the class. **Open (item 4):** which bytes Silver Blades draws
+as the portrait: Curse's portrait (0x13F-0x140) lands at 0x151-0x152, and ours' record.json maps the engine's portrait to
+0x153 (the rebuild's name there; Curse's icon bytes land there); the Player's KELVAN has 5, 1 at 0x153.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
