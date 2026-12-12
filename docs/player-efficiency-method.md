@@ -1,0 +1,127 @@
+# The Player's efficiency review: the method side (draft)
+
+Jeremy's question (2026-12-12, through the Lead): **how can the Player play faster without playing worse?** To be settled
+before the Pools of Darkness run starts. Two halves: this file, the method (how the Player prepares, plans, tries, saves
+and asks), written by the Curse guide from the repo; and `docs/player-efficiency-evidence.md`, the Lead's timeline of the
+Silver Blades run and the lab scripts, written once Silver Blades is beaten. The recommendations (section 4) are ranked
+by the time they should save; the minutes come from the evidence file, so the ranking here is **provisional** until it
+lands. Jeremy decides; tooling goes to main or the Player.
+
+Sources: `tools/original_player/README.md` (Players 140-158, the Silver Blades run), the board, the spell primers
+(`docs/strategy/*-spells.md`), `docs/playbook.md`, `docs/strategy/doctrine.md`, `player-capability.md`, `losses.md`,
+`silver-blades.md` and its plan. A *seen* line names the Player run it comes from.
+
+## 1. How a Player chat works now
+
+1. **Set-up:** each chat copies the last chat's lab (`~/gbr/player_lab/pNNN/`, "copied from pNNN-1, paths changed"),
+   reads the board and the last README entry, and loads slot H.
+2. **Reading ahead:** the area's ECL is read with the tools (`ecl3_98.txt`, `map98.txt`, `cplan98.py` for routes) and
+   the strategy file's section for the stretch. This is where the good plans come from (Player 154's Sanctum reading).
+3. **Preparing:** a rest script (`rr2.sh`: refill, rest) with `refill.py`'s per-member spell lists; buffs by `prep.sh`
+   with `$XBUFF`; gear checked by `sheets.py` when someone thinks to.
+4. **The fight:** a per-fight drive script (`sarg98d.sh`, `gw98.sh`, `cgfight.sh`) walks from the save, buffs, fights by
+   `ctl.py` with a hand-written plan file (`plan98f.txt`, `plan98gw.txt`), films it (`film.py`), and loops over tries
+   (`$T0..$1`), each try reloading slot H.
+5. **Judging a try:** the drive reads statuses from the save (`st [6-9]` = dead) and counts wins and losses.
+6. **Stopping:** after about five losses the Player stops and writes to the Lead (the stuck rule); the Lead or Jeremy
+   answers with a plan change or more tries; the next chat runs them.
+
+## 2. What costs time (findings, each with its source)
+
+**A. Slots empty after every rest.** About 19 slots come up empty after each rest because `refill.py`'s lists lag behind
+the party's spells, and filling them by hand took about 20 minutes (the Lead, from the logs). Player 155 changed the
+lists by hand to match a new plan; Player 154 added two spells by hand. The lists are per member, written once, and
+nothing checks that every slot is filled before a door. *seen* (Players 154, 155) + the Lead
+
+**B. A queue wiped by a slip.** `memo.py` clears a caster's queue that is already waiting, so one wrong call means
+redoing that caster's whole list. (The Lead, from the logs.)
+
+**C. Buffs that expire before round 1.** The Golden Warrior tries cast their buffs about 150 game minutes before the
+fight; at the door every short buff had gone. With SEARCH on a step costs 10 minutes, so a 15-step walk spends 150.
+Nothing in the drive scripts compares a buff's duration with the walk. *seen* (the Lead; the primers' card now says it)
+
+**D. The same plan, tried again and again.** The Golden Warrior: 25 fights over Players 156-158 with the same plan
+files and the same opening, 1 clean win; the Lead's "ten more tries" ran twice. A replay with the same idle keys didn't
+repeat the clean win (the dice don't follow the keys), so repeating the plan only samples the dice. The same shape at
+Sargatha (Player 155: five identical-plan losses, then a plan change won on try 10 of Player 156). *seen* (Players
+155-158)
+
+**E. Wins thrown away by misreading the result.** Two clean wins were reloaded as losses: Sargatha's d5 (status 4,
+unconscious, read as dead) and the Golden Warrior's g6 (status 5, dying, which the game turns to unconscious when the
+party wins). Each drive script carries its own status test (`st [5-9]` in one, `[6-9]` in another). *seen* (Players 156,
+157)
+
+**F. Tries lost to the walk.** Two Golden Warrior tries (g10, g20) never reached the fight: an ambient text on the way
+("THE WALLS ARE NEARLY ICE FREE") stopped the walk with PRESS ENTER showing, and the walk-on looked for another screen.
+Each drive script has its own walk and its own fix (`sarg98d.sh` for (4,10), `gw98b.sh` for (8,2)). *seen* (Players
+156-158)
+
+**G. Friendly fire from a wrong safety rule.** `ctl.py`'s `FBSAFE` kept no member within 2 of a Fireball's centre, but
+Fireball and Delayed Blast reach 3 in 3D areas: two tries burned our own (d2, d3). The primers now carry the shapes; the
+tool's constant didn't. *seen* + *code* (Player 156)
+
+**H. Gear missed and found late.** DURGIN's Girdle of Giant Strength and the king's Plate +4 (sold) were put back by save
+edit at the Sanctum (AC 2 to -1, damage 1d8+11 to 1d8+16); the Scimitar +5 sat unreadied until Player 154 saw the two
+hands were full. The gear review (playbook: at each town step and whenever an item is found) isn't run by a tool after
+each treasure. *seen* (Players 154, 156)
+
+**I. Plans written from scratch for each set fight.** Every set fight got a new plan file and drive script
+(`plan98s`, `plan98f`, `plan98h`, `plan98gw`; `sarg98.sh`, `sarg98d.sh`, `gw98.sh`, `gw98b.sh`), with the counters
+chosen by hand after the first losses (the priests' Holds were the killer at both Sanctum fights, and the counters,
+Hold Person on the priests, Protection from Evil, Dispel, Silence, Mass Invisibility, came one loss at a time). The
+primers' section 9 now holds those counters by foe. *seen* (Players 155-158)
+
+**J. Set-up per chat.** Every chat copies the lab and fixes paths; the scripts multiply (`cplan97.py`, `cplan98.py`;
+`sarg98.sh`, `sarg98d.sh`). A small cost a chat, but it compounds, and each copy can drift from the last fix (g20
+repeated g10's walk fault one chat later). *seen* (Players 147-158)
+
+**K. Waiting on an answer.** A stop after five losses waits for the Lead and sometimes Jeremy; the answer is often "ten
+more tries" or a plan tweak, which the next chat runs. *seen* (board, Players 155-158)
+
+**Not a cost:** reading the area's ECL before entering (Player 154) saved tries at every Sanctum door; the films
+(Player 156) found the real causes (holds, friendly fire, the charm) in one look. Keep both.
+
+## 3. What a rule or checklist would make quick
+
+| By hand now | As a rule or a check |
+|---|---|
+| Filling slots after a rest (A) | a loadout file per stretch, read by the rest script; the rest refuses to finish with an empty slot |
+| Choosing the buffs and when (C) | the door step: long buffs at the last rest square, short ones on the doorstep, the clock counted by the script |
+| Deciding a try failed (E) | one status function for every script, by the game's end-of-fight rule |
+| Getting through ambient texts (F) | one walker for every script that answers PRESS ENTER and stops only at a fight or a menu it doesn't know |
+| Area-spell safety (G) | the shapes from the primers in `ctl.py`, per game and per area kind (3D or wilderness) |
+| Gear after a treasure (H) | `sheets.py` and the gear review run after every TAKE, printing what should be readied or traded |
+| The counters for a fight (I) | the plan file started from the primers' section 9 for the fight's foes |
+| Deciding to keep trying (D) | the stuck check: after two losses with one plan, change one named thing; the untried counters listed |
+
+## 4. Recommendations (provisional order: the minutes come from the evidence file)
+
+1. **A loadout file per stretch, and a rest that fills every slot** (A, B). One file lists each caster's spells for the
+   stretch (from the strategy file and the primers); the rest script queues it, checks every slot is filled after the
+   rest, and never wipes a waiting queue (append, or confirm first). *Tooling: the Player.* Saves ~20 minutes a rest
+   (the Lead's figure) and the redo after a slip.
+2. **Change the plan after two losses, not ten** (D, I, K). After two losses with one plan, the Player names what
+   killed the party (from the films), looks up the foes in the primer's section 9, and changes one thing. "N more tries"
+   with an unchanged plan only where the losses are close and the cause is the dice. Stop for the Lead after three
+   failed plan changes, not five losses. *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights.
+3. **The door step** (C). Long buffs at the last rest, SEARCH off for the walk, short buffs on the doorstep; the script
+   adds up the walk's minutes against each buff's duration (the primers' tables) and warns before the trigger. *Tooling.*
+4. **One status function and one walker, shared by every drive script** (E, F, J). The end-of-fight rule per game
+   (Silver Blades: dying at a won fight's end is unconscious); a walker that answers ambient texts. *Tooling.* Saves the
+   thrown-away wins and the wasted tries, and the next copy can't regress.
+5. **Plans from the primers** (I). A plan file starts from the fight's foes in section 9 (the counters, the "don't"s, the
+   shapes); `FBSAFE` and the other safety numbers come from the primer of that game. *Tooling + method.*
+6. **The gear check after every treasure** (H). *Tooling: `sheets.py` and the gear review after TAKE.*
+7. **One lab, run folders by date** (J), in place of a copy per chat. *Tooling: the Player.*
+
+## 5. For the evidence file (what to measure)
+
+For the ranking, the Lead's timeline would ideally give, per item above: the minutes it cost in the Silver Blades run
+(real time, not game time), how often it happened, and which script did it. In particular:
+- time per rest and refill (A, B); how many rests;
+- the fights tried more than twice with one plan, and their total real time (D);
+- tries lost to the walk or to a misread result (E, F);
+- time from a stop to the answer and the next try (K);
+- the per-chat set-up time (J).
+
+Questions that need the PC go to the Lead as board lookups.
