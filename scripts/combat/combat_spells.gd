@@ -606,17 +606,22 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 	if save(t, 0, 0, by):
 		# A made save (GAME.OVR 0x2BAA1) adds effect 0x1E, "starts to cough", for a round: see cough() (Combat
 		# Chat 33; the message seen in the original).
-		c.message.emit("%s STARTS TO COUGH" % t.name)
+		# The add-effect routine tests the resistances first and prints "IS UNAFFECTED" instead of the effect's words when
+		# they block it (both games' AddEffectWithMessage: Talonius' Pool v1.3 and Curse fxengine.pas, read only). P195
+		# (Combat Chat 152): a drow mage resisted, ours still printed STARTS TO COUGH (the coughing then cast).
 		if resists(t, -1, EFFECT_COUGH):
+			c.message.emit("%s IS UNAFFECTED" % t.name)
 			return
+		c.message.emit("%s STARTS TO COUGH" % t.name)
 		# Power 0xFF for both (GAME.OVR 0x2BAFD; seen in the spell matrix, Combat Chat 42): Dispel Magic passes them over.
 		SpellCaster.add_affect(t, EFFECT_COUGH, 34, 1, 0xFF)
 		cough(j)
 		return
 	var sick := c.roll(1, 4, "nausea") + 1
-	c.message.emit("%s CHOKES AND GAGS FROM NAUSEA" % t.name)
 	if resists(t, -1, EFFECT_HELPLESS):
+		c.message.emit("%s IS UNAFFECTED" % t.name)
 		return
+	c.message.emit("%s CHOKES AND GAGS FROM NAUSEA" % t.name)
 	SpellCaster.add_affect(t, EFFECT_HELPLESS, 34, sick, 0xFF)
 	# ... and runs the effect's handler at once (0x2BB30: 0x2AEEA with 0x1F), the held figure's turn end
 	# (0xFF9A -> 0xBA:0x2637): guard and spell gone, and no turn left this round (Combat Chat 34: the Slums
