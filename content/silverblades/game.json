@@ -1,0 +1,12 @@
+{
+	"_about": "Secret of the Silver Blades (DOS): the game's description for the engine (main chat 252; docs/silver-blades-changes.md, 'Ours for Silver Blades'). Started with the script machine (item 1; ecl.json); the saves and party (item 2), the character rules (3) and the data files (4) follow, so lab_only keeps it off the launcher's list (content/library.json still lists it as not yet supported); the lab opens it with GBR_GAME=silverblades and --game-path. marker: SOUND.DAX (neither Pool's nor Curse's copies have it); marker_not: GEO4.DAX (Silver Blades has GEO1-3). program_arms: the PROGRAM numbers the game runs (Talonius' Silver Blades eclvm.pas EclProgram, read only: 0 the main menu, 9 camp; any other does nothing and the script goes on: ECL1.3's demo has PROGRAM 3; no PROGRAM 8, the game never ends, section 6 item 4). Not set: Pool's and Curse's every arm.",
+	"id": "silverblades",
+	"title": "SECRET OF THE SILVER BLADES",
+	"series": "Forgotten Realms",
+	"year": 1990,
+	"lab_only": true,
+	"folder": "Secret of the Silver Blades",
+	"marker": "SOUND.DAX",
+	"marker_not": "GEO4.DAX",
+	"program_arms": [0, 9]
+}

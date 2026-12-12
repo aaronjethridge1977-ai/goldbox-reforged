@@ -1,5 +1,5 @@
 {
-	"_about": "Pool of Radiance (DOS): the game's description for the engine (main chat 181, scripts/game_data.gd). folder: where the game's files sit beside the project; marker: a file every copy has. start_exe: the offsets (in START.EXE's data segment, hex) of the tables the engine reads from it, by reader; the data segment is found by its anchor (the race names, a byte pattern every copy has) less the anchor's offset.",
+	"_about": "Pool of Radiance (DOS): the game's description for the engine (main chat 181, scripts/game_data.gd). folder: where the game's files sit beside the project; marker: a file every copy has; marker_not: a file no copy has (SOUND.DAX: a Silver Blades folder has GEO1.DAX too; main chat 252). start_exe: the offsets (in START.EXE's data segment, hex) of the tables the engine reads from it, by reader; the data segment is found by its anchor (the race names, a byte pattern every copy has) less the anchor's offset.",
 	"id": "poolrad",
 	"title": "POOL OF RADIANCE",
 	"series": "Forgotten Realms",
@@ -8,6 +8,7 @@
 	"known_copies": {"4c28d37e6d94930e865dd59b528f4cfc 2ac38b4b35a33dafd375b76957463804": "GOG 1.3"},
 	"folder": "Pool of Radiance/POOLRAD",
 	"marker": "GEO1.DAX",
+	"marker_not": "SOUND.DAX",
 	"new_game": {"set": 3, "block": 0, "x": 11, "y": 9, "facing": 2},
 	"cfg": {"file": "POOL.CFG", "save_line": 4},
 	"save": {"party_names": "0x3209"},

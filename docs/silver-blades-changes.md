@@ -31,6 +31,19 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    0x7D19, Charisma, max HP, the class levels; the status read's 1-7 code); 0x4CFD and 0x4CFF's new meanings (the
    status line's x and facing offset, no longer "game won" and the animation request); LOAD MONSTER's difficulty
    scaling; DAMAGE rolling per member; the vault arm of COMBAT (0x4CFC).
+   **Main chat 252 (started on Jeremy's go, 2026-12-12 07:05):** `content/silverblades/` (game.json, lab only: off
+   the launcher, `GBR_GAME=silverblades`; ecl.json: Curse's banks, CLOCK and DIVIDE, the keys 0x2DCB and 0xB203,
+   Curse's script rules carried over, the code wheel's off); **0x41 AWARD EXPERIENCE real** (rule award_experience);
+   **PROGRAM** runs only 0 and 9 (game.json program_arms; 3 goes on); **DAMAGE's dice** (rule
+   damage_rolls_per_member: the member picked first, a roll per member in the whole-party form, per attack before its
+   target in the volley). `tools/lab/sbcheck.gd`: all 22 blocks of ECL1-3 decode with no error (GIVE_EXP x40, CALL
+   0x2C90 x144, 0xBA03 x6, 0xC01E x2, PROGRAM 0 and 3 once each); a made AWARD over a made party gives 60,000 as
+   60,000 / 30,000 (two classes) / 0 (out of play) and 1,000 to the current two-class member as 500; a made 1d100
+   whole-party DAMAGE hits each member differently (Curse: the same). *Code* only: **not yet seen in DOSBox** (needs
+   item 2 to load a party). Left in item 1: the character window's new cells and the status read (they read the
+   record: with item 2), 0x4CFD-0x4CFF's new meanings, LOAD MONSTER's scaling (with item 4's monster records), the
+   vault arm, the refresh's clearing of the monster flags, the award's text colour (light green) and case (the font,
+   item 4).
 2. **Saves and the party** (section 3): the 439-byte record (`content/silverblades/record.json`, as Curse's
    `record.json`: every field from 0x1E on moves); the saved game without the script bank (5,469 bytes; Curse 13,149);
    the character files renamed (.WHO, .STF, .SFX; a saved game's CHRDAT<x><n>.SAV keeps its name); VAULT.DAT; the

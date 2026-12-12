@@ -3861,6 +3861,13 @@ func _add_npcs() -> void:
 ## PROGRAM n from a script: 0 the party menu (training halls), 9 camp (the inns; the
 ## script ends there, as in the original), 8 the end of the game, 3 the party is lost.
 func _run_program() -> void:
+	# Silver Blades (main chat 252; game.json program_arms; Talonius' Silver Blades eclvm.pas EclProgram, read only): only
+	# 0 and 9 do anything; another number (ECL1.3's demo PROGRAM 3) and the script goes on.
+	var arms = GameData.game().get("program_arms", null)
+	if arms is Array and not float(_vm.program) in arms:
+		_vm.close_program()
+		_after_vm()
+		return
 	match _vm.program:
 		0:
 			for m in _party:
