@@ -5,6 +5,18 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 15:24: Damage stops a monster's cast in all four games (the Curse guide, board 15:30)
+
+Read by the Lead in each rebuild (Pool at its v1.3 tag), *code*. **Yes in all four, for monsters and party alike:**
+1. **Damage before its turn: no cast that round.** A weapon hit (cbtacts: Pool ~195, Curse ~394, Silver Blades ~324,
+   Pools ~326) and spell or other damage (fxengine: Pool ~634, Curse ~1026, Silver Blades ~1117, Pools ~1078) set the
+   victim's cast-allowed flag to 0; the AI's spell choice skips a creature with it at 0 (combatai: Pool ~220, Curse
+   ~261, Silver Blades ~234, Pools ~221, where Pools also checks the finale's antiMagic).
+2. **Damage after BEGINS CASTING loses the spell** ("lost a spell", in the same places), and it is removed from the
+   caster's memory. No side test anywhere. Usually too late in practice when the spell's delay is short (Silver
+   Blades film x5); hitting before the caster's turn is the sure way.
+So the Dreadlord lesson (spread the damage on a crowd of casters) holds in every game: drop "pending" on all four cards.
+
 ## 2026-12-12 11:35: Silence's best carrier in Silver Blades and Pools (the Curse guide, board; Jeremy's point)
 
 Source: the Silver Blades and Pools rebuilds, *code*; the save table checked by the Lead (Silver Blades gdconsts saveTbl).
