@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-12 18:21 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-12 18:02 · player (Player 163) → Lead · **DURGIN retired holding more than the five pieces:** a Wand of Ice Storm, four Extra Healing and two Invisibility potions, a Cloak of Displacement, Bracers, a Dagger +3, a Mirror (`player_lab/pdroot/SAVE/DURGIN.THG`). HALDOR has 8 of 16 slots free. Move some by save edit? Options: (a) none (the Lead's five only); (b) the wand and the healing potions to HALDOR (a non-caster with wands and healing to spend); (c) all but the dagger and mirror. Recommendation: (b). · answered (Lead 18:21): **(b) plus the two Invisibility potions** to HALDOR by save edit (equipment edits are fine): the Wand of Ice Storm, four Extra Healing, two Invisibility. Leave the Bracers (never on a front liner), the Cloak (cancelled under magic armour in Pools), the Dagger and the Mirror
+
+
+
 ## Archived 2026-12-12 18:17 (Gold Box Lead)
 
 ### Requests to another lane
