@@ -3957,6 +3957,15 @@ func _went_down(j: int) -> void:
 	for a in tm.affects:
 		if int(a.effect) == SpellCaster.SPIRITUAL_HAMMER and strips.has(SpellCaster.SPIRITUAL_HAMMER):
 			SpellCaster.ended(tm, a, PackedStringArray())    # Curse: the removal runs the handler, the hammer goes
+	if strips.has(SpecialAffects.CURSE_BERSERK) and tm.has_affect(SpecialAffects.CURSE_BERSERK):
+		# Curse's 137 stripped by the fall runs its end too (RemoveEffect with onRemove: EffConfusedBerserk): the side
+		# back, a control byte of 0xB3 back to 0, as the round's tick and the fight's end do (Combat Chat 152: check
+		# 974, DURGIN berserk then down kept 0xB3 after the fight; the original 0).
+		if t.has("berserk_team"):
+			t.team = int(t.berserk_team)
+			t.erase("berserk_team")
+		if tm.morale == 0xB3:
+			SpellCaster.set_control(tm, 0)
 	tm.affects = tm.affects.filter(func(a): return not strips.has(int(a.effect)))
 	# A fall spends the figure's turn: its initiative (fight record +0x108 byte 3 = 0) and what is left of its moves
 	# and blows, so a wild boar that fights on (below) gets nothing back this round (main chat 137's throne room,
