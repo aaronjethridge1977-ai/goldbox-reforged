@@ -10,6 +10,25 @@
 	"marker_not": "GEO4.DAX",
 	"font_file": "8X8D5.DAX",
 	"camp_save_counter": "0x4A3C",
+	"char_file": {
+		"_about": "As Curse's (main chat 253; Talonius' Silver Blades saveload.pas SaveChar, DeleteCharacterFiles, read only): REMOVE writes <NAME>.WHO with its items (.STF) and effects (.SFX); the overwrite question and the new name as Curse's.",
+		"ext": "WHO", "overwrite": "OVERWRITE %s?", "new_name": "NEW FILE NAME:", "name_column": 16, "name_length": 8
+	},
+	"party_add": {
+		"_about": "ADD FROM WHERE? (main chat 253; Talonius' Silver Blades chargen.pas AddCharacterMenu and saveload.pas LoadCharlist, read only): SECRET lists the save folder's .WHO files of 439 bytes (the NPC byte at 0xFF; no saved game's CHRDAT files, unlike Curse's list); CURSE lists .GUY files of 422 bytes (the NPC byte at 0x84; DOSBox main 251) and imports them by Silver Blades' rules: not built yet (Ours for Silver Blades, item 2), so the source is left out until it is. Refusals as Curse's; place_at the order number, 0x155 in Silver Blades' record.",
+		"prompt": "ADD FROM WHERE?",
+		"sources": [
+			{"word": "SECRET", "scan": [{"ext": "WHO", "size": 439, "npc": "0xFF"}]}
+		],
+		"exit": "EXIT",
+		"list_color": 10,
+		"list_menu": ["ADD ", "EXIT"],
+		"max_rangers": 3, "place_at": "0x155",
+		"pause_per_speed": 0.1,
+		"refuse_paladin": "PALADINS DO NOT JOIN WITH EVIL SCUM",
+		"refuse_rangers": "TOO MANY RANGERS IN PARTY",
+		"refuse_evil": "%s WILL TOLERATE NO EVIL!"
+	},
 	"racial_effects": {
 		"1": [97, 26, 47],
 		"2": [95],

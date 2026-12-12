@@ -63,8 +63,8 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    **Main chat 253:** the loader (section 7, 1): ours enters New Verdigris from the Player's save E and ECL3.98 from
    save H, the party, square, time and SEARCH as the original's; first DOSBox looks at a whole-party DAMAGE and a
    one-member AWARD EXPERIENCE (section 7, 2-3): the same form. **Saving back** in camp matches the original's files
-   byte for byte (section 7, 4; four fixes). Gaps found: section 7, 5. **Left:** the .WHO files (ADD / REMOVE),
-   VAULT.DAT, the party menu's ADD FROM WHERE?, the Curse import, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
+   byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
+   7, 6. **Left:** VAULT.DAT, the party menu's ADD FROM WHERE?, the Curse import, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
@@ -361,7 +361,14 @@ compared, not the numbers.
    (E's 394 saved as 395; the rebuild's rule-book question at 30 is not in the GOG copy: no question at 395); 0x1406
    the state the last load read (2), in the 3D view too (`save` `prev_state_3d`). The original's camp runs the
    area's on-rest entry on the way in (ECL3.98 0x9977 sets 0x6DD2-0x6DD3, 96 and 30 at VETERAN): ours' camp too.
-5. **Gaps found (all display or input, new area; not fixed yet):**
+5. **REMOVE and ADD SECRET** (*seen*): slot A (before the adventure: both open at the party menu). The original's
+   REMOVE asks PICK CHARACTER SELECT EXIT, then writes <NAME>.WHO (439 bytes) with .STF and .SFX when the member has
+   items and effects, no question when no file of that name exists; ADD CHARACTER TO PARTY asks ADD FROM WHERE? SECRET
+   CURSE EXIT; SECRET lists the .WHO files (row 2, ADD A CHARACTER: ADD EXIT); adding leaves the files (a game's save
+   deletes them). Ours (game.json `char_file` WHO, `party_add` SECRET; `sb6/ours/p2-p7.png`): REMOVE writes GARRET.WHO,
+   **the same 439 bytes** as the original's REMOVE of GARRET but for the next-member pointer (0x19D-0x1A0, memory);
+   ADD SECRET lists and adds him. Ours offers no CURSE yet (the import, item 2) and asks no PICK CHARACTER (below).
+6. **Gaps found (all display or input, new area; not fixed yet):**
    - **The frame:** the original draws Silver Blades' own frame (blue and grey rules, gold-and-blue columns round the
      view); ours draws Pool's rope (game.json has no `frame` for Silver Blades yet; Curse's comes from START.EXE's
      glyph tables). Item 4.
@@ -373,6 +380,9 @@ compared, not the numbers.
      current member, and only after MOVE do they step (the menu then EXIT; E leaves move mode) (Talonius' Silver Blades
      explore.pas MapMainMenu, read only; seen: `mv.py` presses M before stepping). Ours walks on the arrows, no MOVE.
      Put to the Lead (board): match it or keep ours' arrows.
+   - **The party menu:** Silver Blades boxes the function list and lights a whole line; REMOVE asks PICK CHARACTER
+     SELECT EXIT (Talonius' Silver Blades viewchar.pas, read only; Curse has no such question); ours draws Pool's and
+     Curse's list (first letters lit) and removes the current member at once. Combat's file (party_menu.gd).
    - **The character sheet (VIEW):** Silver Blades' layout (STATUS:OKAY on the name's row, HIT POINTS, EXPERIENCE on the
      right, the abilities in a box, ENCUMBRANCE, MOVEMENT, DAMAGE, the readied items; ITEMS EXIT) differs from ours'
      Curse sheet. Item 3 or 4.
