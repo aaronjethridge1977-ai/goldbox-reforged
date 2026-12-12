@@ -17,10 +17,11 @@
 		"ext": "WHO", "overwrite": "OVERWRITE %s?", "new_name": "NEW FILE NAME:", "name_column": 16, "name_length": 8
 	},
 	"party_add": {
-		"_about": "ADD FROM WHERE? (main chat 253; Talonius' Silver Blades chargen.pas AddCharacterMenu and saveload.pas LoadCharlist, read only): SECRET lists the save folder's .WHO files of 439 bytes (the NPC byte at 0xFF; no saved game's CHRDAT files, unlike Curse's list); CURSE lists .GUY files of 422 bytes (the NPC byte at 0x84; DOSBox main 251) and imports them by Silver Blades' rules: not built yet (Ours for Silver Blades, item 2), so the source is left out until it is. Refusals as Curse's; place_at the order number, 0x155 in Silver Blades' record.",
+		"_about": "ADD FROM WHERE? (main chat 253; Talonius' Silver Blades chargen.pas AddCharacterMenu and saveload.pas LoadCharlist, read only): SECRET lists the save folder's .WHO files of 439 bytes (the NPC byte at 0xFF; no saved game's CHRDAT files, unlike Curse's list); CURSE lists .GUY files of 422 bytes (the NPC byte at 0x84 over 0x7F skipped; DOSBox main 251: ZZF7 and ZZHI not listed) and imports them by Silver Blades' rules (main chat 254: scripts/game/curse_import.gd, content/silverblades/curse_import.json; the party menu's arm for it (import curse) is Combat's, asked on the board: until it is in, ADD on the list does nothing). Refusals as Curse's; place_at the order number, 0x155 in Silver Blades' record.",
 		"prompt": "ADD FROM WHERE?",
 		"sources": [
-			{"word": "SECRET", "scan": [{"ext": "WHO", "size": 439, "npc": "0xFF"}]}
+			{"word": "SECRET", "scan": [{"ext": "WHO", "size": 439, "npc": "0xFF"}]},
+			{"word": "CURSE", "import": "curse", "scan": [{"ext": "GUY", "size": 422, "npc": "0x84"}]}
 		],
 		"exit": "EXIT",
 		"list_color": 10,
