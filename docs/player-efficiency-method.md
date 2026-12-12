@@ -105,11 +105,18 @@ the losses were close and down to the dice.
    stretch (from the strategy file and the primers); the rest script queues it, checks every slot is filled after the
    rest, and never wipes a waiting queue (append, or confirm first). *Tooling: the Player.* Saves ~20 minutes a rest
    (the Lead's figure) and the redo after a slip. **Moves:** KPI 4 (misses at the door), KPI 3 (minutes per rest).
-2. **Change the plan after two losses, not ten** (D, I, K). After two losses with one plan, the Player names what killed
-   the party (from the films), looks up the foes in the primer's section 9, and changes one thing. "N more tries" with
-   an unchanged plan only where the losses are close and the cause is the dice. Stop for the Lead after three failed
-   plan changes, not five losses. *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights.
-   **Moves:** KPI 1 (tries per fight won), KPI 2 (usage per fight won).
+2. **Change the plan after two losses, not ten** (D, I, K). **Decided as a trial** (Jeremy, 2026-12-12 11:50: "let's
+   try it and see what we get"; ideas' Decisions; passed to Player 159). The rule:
+   - After **two** losses with one plan, change **one named thing**: a different spell, opening, position, item or
+     timing. Write it down before the try, citing the primer row or film frame it comes from. Reordering moves doesn't
+     count as a change.
+   - **Dice exception:** where the films show both losses were close (the foe nearly dead, one unlucky save), the same
+     plan may run **at most twice more**, recorded in the ledger.
+   - **Stop for the Lead after three failed plan changes** (was five losses). The Lead asks "what changes?" before
+     approving more tries (K).
+   *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights. **Moves:** KPI 1 (tries per fight won),
+   KPI 2 (usage per fight won). **The trial's test:** KPIs 1 and 2 against the Silver Blades baseline, with KPI 6
+   holding.
 3. **The door step and the door check** (A, C, G). Long buffs at the last rest, SEARCH off for the walk, short buffs on
    the doorstep. The primer card's check becomes **one script run before every door** (the Lead): every slot filled (A);
    each buff still up at round 1, the walk's minutes added against its duration from the primer's table (C); the
@@ -155,7 +162,7 @@ fight and per rest, never by totals (Pools' fights are harder).
 | Recommendation | KPIs it should move |
 |---|---|
 | 1. Loadout file and full rest | 4, 3 |
-| 2. Change the plan after two losses | 1, 2 |
+| 2. Change the plan after two losses (decided, trial) | 1, 2 (KPI 6 holding) |
 | 3. The door step and the door check | 4, 1 |
 | 4. One status function and one walker | 5, 3 |
 | 5. Plans from the primers | 1, 2, 6 |
