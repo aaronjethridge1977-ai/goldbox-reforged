@@ -16,8 +16,10 @@ Source: Talonius' Curse rebuild (`curse-of-the-azure-bonds/src`), *code*; compar
    effect). Outside combat it is only checked at a combat turn start, so in practice it doesn't silence the party in
    camp. **Ours differs:** no Silence aura (only the carrier is silenced). Sent to Combat.
 2. **Prayer** sits on the caster (area 0), 1 round a level, no save; a **6-square aura**, +1 to his side's attacks and
-   saves, -1 to the other side's (EffPrayer; TriggerEffect). **It does not end when the caster falls:** TriggerEffect
-   doesn't check the carrier's status and Prayer isn't a death effect. Unsettled: where a downed carrier's cell is.
+   saves, -1 to the other side's (EffPrayer; TriggerEffect). **The code shows it outlasting the caster's fall:**
+   TriggerEffect doesn't check the carrier's status and Prayer (effect 49) isn't a death effect. Unsettled (the Lead's own
+   reading): CreatureDowned keeps a fallen figure's cell but sets its icon size to 0; whether the 6-square reach still
+   works from a size-0 figure is for Combat's DOSBox check.
    **Ours differs:** `prayer()` skips a downed carrier. Sent to Combat.
 3. **Cloudkill:** a 3x3 cloud at the aimed cell, range 2, 1 round a caster level (SpellCloudkill). Level 0-4: poisoned
    and killed, no save; level 5: saves at -4; level 6: saves at +0; level 7 and up, and creatures already disabled:
