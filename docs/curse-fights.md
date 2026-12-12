@@ -35,8 +35,8 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 2.2 | A16C | set: check 1085 (coverage, Combat 142) | 1, 3; 5, 12 | YOU HEAR HOWLING FROM AHEAD. / THE FIRE KNIVES RELEASE THEIR DOGS. |
 | 2.2 | A1DF | set: check 1086 (coverage, Combat 142) | 1, 2; 6, 12; 3, 2 | A STONE SHATTERS AGAINST THE WALL NEAR YOUR HEAD.  / MONKEYS AND FIRE KNIVES ATTACK. |
 | 2.2 | A225 | set: check 1087 (coverage, Combat 142) | 1, 3; 5, 9; 6, 9 | YOU ARE ATTACKED BY A MENAGERIE. |
-| 2.2 | A2DF | choice | 2, 12 | YOU COME UPON SOME RUNNING THIEVES.  / WHAT DO YOU DO? / THE THIEVES LEAP INTO THE FRAY. |
-| 2.3 | A785 | choice | 10, 8; 9, 12 | EMBELLISHMENTS. A GLINT OF METAL COMES FROM ONE PILE.  / WHAT DO YOU DO? |
+| 2.2 | A2DF | choice: no check yet (Combat 149: the story chain's first wandering line, [4A2C] 0; DOSBox th149a, 22222222, from 1084's start with [4A2C] 0, won on QUICK; lab chk_th parts at draw 191: the original's QUICK ALWYN picks no spell (an aim) where ours draws three spell picks; to find, Combat 150) | 2, 12 | YOU COME UPON SOME RUNNING THIEVES.  / WHAT DO YOU DO? / THE THIEVES LEAP INTO THE FRAY. |
+| 2.3 | A785 | choice: no check (Combat 149: event 5 at 8,10, the on-search table; the Player tool finds no route there from 1134's start) | 10, 8; 9, 12 | EMBELLISHMENTS. A GLINT OF METAL COMES FROM ONE PILE.  / WHAT DO YOU DO? |
 | 2.3 | B2C4 | set: check 1134 (coverage, Combat 142) | 7, 3 | YOU DO? / THE PIECES EVENTUALLY COALESCE INTO THREE TROLLS.  |
 | 2.4 | 9BB2 | choice: no check (Combat 148: lab combat148 chk_ck, the checkpoint at 4,12 from 1062's start; parts at the field's decoration, draw 16: the original reads the arena block's leftover byte 54 as floor; the Lead (a), 12-12: known difference, C17's family in known-differences; Combat 149: no seed avoids it, (9,13) is also an outer spot tested before any die) | 1, 7 | DO YOU SURRENDER? |
 | 2.4 | 9C8E | set | 1, 20; 3, 1 |  |
