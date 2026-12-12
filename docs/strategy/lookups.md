@@ -5,6 +5,15 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
+## 2026-12-12 12:15: CORRECTION, Silence's save differs by game (the Lead)
+
+The spell tables (the rebuilds' gdconsts): **Silver Blades and Pools: a made save CANCELS Silence** (Silver Blades'
+saveEffect 1; Pools' saveResult 1). **Curse: the save can't stop it** (saveResult 3; lookups 10:20, item 1). The aura on
+the neighbours (no save for them) is the same in all three. So **in Silver Blades and Pools don't cast it on our own
+fighter** (he shrugs it off: why DURGIN never carried it in Player 159's g31/g32); aim it at a foe caster standing
+beside other casters: if he fails, everyone within 1 square of him is silenced. In Curse, our own fighter is the sure
+carrier, as written. Corrects the Silence lines of 10:20 and the Pools answers (item 2).
+
 ## 2026-12-12 11:20: Pool of Radiance's Prayer after its caster falls (the Curse guide, by message)
 
 Source: Talonius' Pool rebuild at its v1.3 tag (before the expansions), *code*, read by the Lead. **Pool is the same as
