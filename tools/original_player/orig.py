@@ -138,10 +138,16 @@ GAMES = {
                            coins=0x14B, ncoins=3, fx=0x143, cl=0x151, mu=0x156, fi=(0x153, 0x154, 0x155), fp=0x131,
                            lvhi=0x130, race=0xAD, thac0=0x1F1, ac=0x1F2, att=0x1F4, dice=(0x1F6, 0x1F8, 0x1FA),
                            load=0x1E1, mvbase=0x137, str=0x11, strx=0x1C, xp=0x172, itm=".THG", fxf=".EFX"),
-                  fight=dict(figs=None, cells=None, arena=None, tcount=None, tlist=None, aimed=None,
-                             ground=None, loot=None, nspells=126, spell_stride=35, range_div=4, clouds=None),
-                  # (Player 163: the 126 spell names, 35 bytes each (String[34]), at image 0xF260 in GAME.EXE; the fight's
-                  # addresses are found at the first fight)
+                  # Player 164: the fight's cells, found in Pools' GAME.OVR by Player 131's instruction forms
+                  # (p131/scanovr.py): les di,[0xA6E0] 132 times with mov al,[0xA6E4] 17 (Silver 0x86CE 132 / 18):
+                  # arenaPtr, then the target count and list; les di,[di+0xA583] 6 (the creatures table, 1-based),
+                  # 349 bytes before the arena as in Silver; the cells read by shl di,2 / mov al,[di+0x9EF1..0x9EF4]
+                  # (x of figure 1 at 0x9EF5); the ground table shl di,2 / mov al,[di+0x3EBA] 8 (Silver 0x1A9E 8);
+                  # the loot les di,[0xA7CA] 16 (Silver 0x87C8 15; arena + 0xEA: Pools' money pool is longer). The order
+                  # is the Pools rebuild's GDVars (read only); clouds: terrain 29 (Stinking Cloud), 28 (Cloudkill)
+                  # (its C_Terr). The 126 spell names, 35 bytes each (String[34]), at image 0xF260 in GAME.EXE.
+                  fight=dict(figs=0xA583, cells=0x9EF5, arena=0xA6E0, tcount=0xA6E4, tlist=0xA6E5, aimed=None,
+                             ground=0x3EBA, loot=0xA7CA, nspells=126, spell_stride=35, range_div=4, clouds=(29, 28)),
                   list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
