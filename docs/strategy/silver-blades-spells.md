@@ -20,8 +20,10 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    Dimension Door, Globe of Invulnerability, Delayed Blast Fireball, Power Word Stun, and the cleric's Heal.
 2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines
    meet. Mass Invisibility cast on the doorstep covers everyone, with no time limit.
-3. **Prayer lands on the members it reaches, not on the caster** (unlike Pool's). Whether it ends when the caster
-   falls is **open**: keep him standing as a caution.
+3. **Prayer and Silence are auras on their carrier.** Prayer sits on the caster: everyone within 6 squares of him gets
+   it. **Silence silences everyone of either side within 1 square of its carrier, the neighbours with no save:** cast
+   it on our own front fighter beside their casters, none of ours beside him; never in camp. Whether Prayer ends when
+   its caster falls is **open**: keep him standing.
 4. **The globes stop our spells too.** A Minor Globe (levels 1-3) or Globe of Invulnerability (1-4) cancels friendly
    buffs on its member: **buff first, globe last.** Ice Storm passes a Minor Globe; Delayed Blast Fireball passes both.
 5. **No ally inside an area spell:** Fireball radius 3, Ice Storm radius 2, Cloudkill 3x3 (members of 7 HD and more
@@ -57,10 +59,11 @@ learning and memorizing: `silver-blades-plan.md` section 4.
 2. **Bless** doesn't reach a member adjacent to a monster when cast. *book* (Journal p.21) + *code* (Pool's and Curse's
    handler). **Mass Invisibility** in a fight skips anyone with a foe beside them; cast before a known fight it has no
    time limit and covers everyone. *the Lead, 2026-12-12*
-3. **Prayer:** in Silver Blades it goes through the normal spell-target code, the caster's side and level stored in
-   the effect, and lands on each member it reaches. *code* (the rebuild's SpellPrayer, the Lead 2026-12-12) + *seen*
-   (Player 159's film g21: "VALA / DURGIN / NESSA / ALWYN IS AFFECTED BY PRAYER"). Whether it ends when the caster
-   falls: **open**. (Pool and Curse put it on the caster: their primers.)
+3. **Prayer and Silence:** auras on their carrier, Prayer 6 squares (the effect sits on the caster: spell table area
+   0), Silence 1 square, either side, no save for the neighbours; Silence out of combat silences the whole party.
+   *code* (the rebuild's EffPrayer and TriggerEffect; `docs/strategy/lookups.md` 2026-12-12, items 1-2; corrects this primer's first reading).
+   Film g21's "IS AFFECTED BY PRAYER" lines are the aura reaching each member. Whether Prayer ends when its caster
+   falls: **open**. Player 159 is confirming Silence in DOSBox.
 4. **Globes:** *code* (`silver-blades-plan.md` section 4).
 5. **Areas:** Fireball radius 3 (area byte 11), Ice Storm radius 2 (10), Cloudkill the 3x3 round its cell. *seen* +
    *code* (Player 132). Cloudkill: 4 HD or less die, 5 HD save at -4, 6 HD save, 7 HD and up untouched. Death Spell: no
@@ -94,7 +97,7 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 |---|---|---|
 | Haste (MU 3) | 3 + 1 a level | the caster's level of members; whether it ages a year here (the Journal says so) is **open** |
 | Bless (C 1) | 6 | before contact (rule 2) |
-| Prayer (C 3) | 1 a level | on the members it reaches (rule 3); keep the caster up as a caution |
+| Prayer (C 3) | 1 a level | an aura from the caster, 6 squares (rule 3); keep him up |
 | Spiritual Hammer (C 2) | 1 a level | a magic weapon at range |
 | Dispel Evil (C 5) | 1 a level | AC 7 better against summoned evil; a hit dispels the summoned one unless it saves *book* |
 | Slow (MU 3) | 3 + 1 a level | the caster's level of foes; cancels their Haste |
@@ -114,7 +117,7 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Fear (MU 4) | its area flee | *book* |
 | Fumble (MU 4) | one | can't move or attack; on a save, slowed *book* |
 | Charm Monster (MU 4), Charm Person (MU 1), Charm Person or Mammal (druid 2) | | charm lasts 60 + 60 a level *code* (table) |
-| **Silence 15'** (C 2) | the target (the Journal adds those beside him) | **open until Player 159's test (try g30: TOMAS's Silence on KELVAN beside the foe) reports.** Then: if the Journal is right, cast it on our own fighter standing beside their casters; if the code is right, on each enemy caster, a save each |
+| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | the carrier saves, the neighbours don't; they can't cast or use items and lose a spell being cast (*code*, lookups.md 2026-12-12; Player 159 confirming in DOSBox): **cast it on our own front fighter beside their casters**, none of ours beside him; never in camp |
 | Feeblemind (MU 5) | one | no spells; only Heal or the town temple's HEAL lifts it *seen* |
 | Sticks to Snakes (C 4) | one | no movement or casting *book* |
 | Faerie Fire (druid 1) | one | outlines the invisible, +2 to hit it *book* |
@@ -150,12 +153,12 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Item | The Journal | The game |
 |---|---|---|
 | Haste | castable before a fight | castable in camp (*seen*, Player 159, film g21); short (3 + 1 a level): cast on the doorstep |
-| Silence 15' | the target and everyone beside him | the target only (Pool's code; Silver Blades: the Player's test) |
+| Silence 15' | the target and everyone beside him | an aura: everyone within 1 square of the carrier, either side, no save for them (*code*; the Journal is right) |
 | Hold Person | humans and the like | probably no type test (*code*: the rebuild's SpellHold has none); Combat to confirm |
 | Haste's ageing | a year a cast | open |
 | Ice Storm | 3-50 in the scan | 3d10 (Curse's code; 3-30 in silver-blades.md's reading) |
 
-For Combat (DOSBox): Silence's reach (Player 159's test), Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
+For Combat (DOSBox): Silence (Player 159's test confirms the code), Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
 Entangle in a 3D area.
 
 ## 8. Before every hard fight: the spell check

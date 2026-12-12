@@ -29,8 +29,11 @@ fighter 9 / thief 14.
    Invulnerability, Delayed Blast Fireball, Power Word Stun, Mind Blank, Power Word Blind, Power Word Kill, and Heal.
 2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines meet;
    Mass Invisibility on the doorstep covers everyone, with no time limit (Silver Blades' rule).
-3. **Prayer lands on the members it reaches** (Silver Blades' code; here **open**). None of the party's blessings stack:
-   a second Bless, Prayer or Protection does nothing (the Journal).
+3. **Prayer and Silence are auras on their carrier.** Prayer sits on the caster: everyone within 6 squares of him gets
+   it (ours +1 to attack and saves, theirs -1). **Silence silences everyone of either side within 1 square of its
+   carrier, with no save for the neighbours** (they can't cast or use items, and lose a spell being cast): cast it on
+   our own front fighter standing beside their casters, with none of ours beside him; never in camp (it silences the
+   whole party there). None of the party's blessings stack (the Journal).
 4. **The globes stop our spells too:** buff first, globe last. Ice Storm passes a Minor Globe; Delayed Blast Fireball
    passes both.
 5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
@@ -53,10 +56,12 @@ fighter 9 / thief 14.
    them, and save every spell a later fight in there needs.
 7. **Who casts from where, who holds whom, where each area spell lands.**
 8. **Wands, necklaces and scrolls to the members who can't cast.**
-9. **The finale cuts the party's magic for the last fight only** (Gothmenes himself; the minions' and Xoham's fights
-   before it allow spells), and **answer NO to his offer**: NO brings fewer minions; YES leads to the lethal word (in
-   `.lab`). Whether buffs already on survive the cut, and whether it stops scrolls, wands and potions too: **open**
-   (section 7). Fighters and missiles carry that fight.
+9. **The finale's last fight (Gothmenes) blocks all casting and all item use, ours and theirs: scrolls, wands and
+   potions too, and camp casting and FIX.** Buffs cast before it survive, and worn magic items keep working: **buff
+   everything you can and drink what you need before it**, and arm the fighters and archers. Our to-hit falls by 7 and
+   theirs rises by 6, or ours by 11 and theirs by 8. **Answer NO to his offer**: NO brings fewer minions and the milder
+   numbers (by the script's order); YES leads to the lethal word (in `.lab`). The fights before it (the minions,
+   Xoham) allow spells.
 10. **After two losses:** name each counter in section 9 not yet tried before calling the fight stuck.
 
 ---
@@ -72,8 +77,9 @@ fighter 9 / thief 14.
    Blades (Player 132).
 2. **Bless** reaches no one adjacent to a monster and doesn't stack. *book* (Journal p.11) **Mass Invisibility:** Silver
    Blades' rule (the Lead, 2026-12-12).
-3. **Prayer:** Silver Blades' code lands it on the members it reaches; whether it ends with its caster is open there
-   too. *book* (not cumulative).
+3. **Prayer and Silence:** auras on their carrier, Prayer 6 squares, Silence 1 square, either side, no save for the
+   neighbours; Silence out of combat silences the whole party. *code* (the rebuild's EffPrayer and TriggerEffect;
+   `docs/strategy/lookups.md` 2026-12-12, items 1-2). Whether Prayer ends when its caster falls: **open**. Player 159 is confirming Silence in DOSBox.
 4. **Globes:** Silver Blades' code; the Journal agrees (Minor Globe levels 1-3, Globe 1-4).
 5. **Areas:** *book* (Journal pp.13-14); Fireball's radius-3 and Ice Storm's radius-2 readings are Silver Blades'.
 6. **Held members:** *seen* in Silver Blades (Players 133, 155).
@@ -89,7 +95,7 @@ Durations from the game's table (minutes).
 | Strength | MU 2 | 60 a level (camp only) | |
 | Enlarge | MU 1 | 10 a level | stronger with the caster's level |
 | Resist Fire / Resist Cold | C 2 / C 1 | 10 a level | half damage, saves +3 *book*; Ice Storm ignores Resist Cold |
-| Protection from Fire (druid 3) | | the table holds no time | on the druid it soaks 12 HP a level of fire, then ends; on another member it's Resist Fire *book* |
+| Protection from Fire (druid 3) | | **until used up or dispelled** (a 0 duration is permanent: *code*) | a ranger gets the druid's form: it soaks 12 HP a level of fire, then ends; others get Resist Fire's *code* + *book* |
 | Protection from Normal Missiles | MU 3 | 10 a level | |
 | Protection from Evil 10' (cleric) | C 4 | 10 a level | the long party buff against evil foes |
 | Protection from Evil | C 1 / MU 1 | 3 / 2 a level | +2 AC and saves against evil attackers |
@@ -97,10 +103,10 @@ Durations from the game's table (minutes).
 | Shield | MU 1, self | 5 a level | stops Magic Missile |
 | Mirror Image | MU 2, self | 2 a level | 1-4 images |
 | Invisibility, Invisibility 10', Mass Invisibility | MU 2 / 3 / 7 | until the member attacks or casts | -4 to melee against them, no ranged aim; **Bane minions see invisible** |
-| Mind Blank | MU 8 | the table holds no time (**open**) | against charm, feeblemind and other attacks on the will *book* |
+| **Mind Blank** | MU 8 | **until dispelled** (a 0 duration is permanent: *code*) | cancels **charm, confusion, hold, feeblemind and fear** (*code*): against Bane minions' hold spells and the drow's |
 | Minor Globe / Globe of Invulnerability | MU 4 / 6, self | 1 a level | last (rule 4) |
 | Fire Shield | MU 4, self | 2 + 1 a level | attackers take double back |
-| Fire Touch, Iron Skin | MU 5 | 1 a level | in the table, not in the Journal: whether the party can learn them is **open** |
+| Fire Touch, Iron Skin | MU 5 | 1 a level | not in the Journal; a magic-user **created** in Pools with 5th-level slots knows them (*code*); an imported one: **open**. Fire Touch: 2d6 magic fire on the carrier's target in a fight, save half; Iron Skin: AC and rear AC 4 better |
 
 ## 3. At the pivotal moment
 
@@ -108,7 +114,7 @@ Durations from the game's table (minutes).
 |---|---|---|
 | Haste (MU 3) | 3 + 1 a level | the caster's level of members; **probably no ageing** (*code*: the rebuild's Haste and Slow routine ages nobody, the Lead 2026-12-12; the Journal says a year); Combat to confirm; castable in camp in Silver Blades |
 | Bless (C 1) | 6 | before contact |
-| Prayer (C 3) | 1 a level | |
+| Prayer (C 3) | 1 a level | an aura from the caster, 6 squares (rule 3) |
 | Blade Barrier (C 6) | 3 a level | a ring of blades, 8d8 to any who enter *book*: put it where they must come through |
 | Spiritual Hammer (C 2) | 1 a level | |
 | Dispel Evil (C 5) | 1 a level | against summoned evil |
@@ -119,16 +125,16 @@ Durations from the game's table (minutes).
 | Spell | Takes | Rules |
 |---|---|---|
 | **Hold Monster** (MU 5) | up to 4 of any kind | Silver Blades: save -3 on one target, -1 on two: one target for the best odds |
-| Hold Person (C 2 / MU 3) | up to 3 / 4 | Silver Blades: probably no creature-type test |
+| Hold Person (C 2 / MU 3) | up to 3 / 4 | no creature-type test in SpellHold (*code*); target selection not fully traced: Combat to confirm |
 | Hold Animal (druid 3) | normal and giant animals only | *book* |
 | **Power Word Stun / Blind / Kill** (MU 7 / 8 / 9) | one / one / about 120 HP of foes | **at once, no save**: Stun by current HP (Silver Blades: 30 or less 4d4 rounds, 60 2d4, 90 1d4, above 90 nothing); Blind strikes one blind; Kill slays foes worth about 120 HP *book* |
 | Otto's Irresistible Dance (MU 8) | one (touch) | its AC 4 worse and every save against magic failed: then the rest of the spells land *book* |
 | Mass Charm (MU 8), Charm Monster (MU 4), Charm Person (MU 1) | many / few / one | Bane minions can't be charmed |
-| Death Spell (MU 6) | an area | **magic resistance and immunities stop it here** (*code*: the rebuild's SpellDeathSpell, the Lead 2026-12-12; unlike Silver Blades); no save; 9 HD and up immune (Silver Blades' table); whether it kills our own: open; Bane minions and Pets of Kalistes (85%) shrug it off |
+| Death Spell (MU 6) | an area | **magic resistance and immunities stop it here** (*code*, unlike Silver Blades); no save; **it can kill our own of 8 HD or less inside it** (no side filter); above 8 HD a target costs 162, more than the 160 budget, so 9 HD and up are safe (*code*); Bane minions and Pets of Kalistes shrug it off |
 | Cloudkill (MU 5) | 3x3 | Silver Blades: 4 HD or less die, 7 HD and up untouched |
 | Confusion, Fear, Fumble (MU 4) | 2-16 / an area / one | Bane minions ignore fear |
 | Feeblemind (MU 5) | one | no spells; only Heal lifts it |
-| Silence 15' (C 2) | the target (the Journal: and all beside him) | Silver Blades' test decides the tactic (that primer, section 4) |
+| **Silence 15'** (C 2) | an aura: everyone within 1 square of the carrier, either side | the carrier saves, the neighbours don't; they can't cast or use items and lose a spell being cast (*code*; Player 159 confirming): **on our own front fighter beside their casters**, none of ours beside him; never in camp |
 | Sleep, Stinking Cloud | | low foes only at these levels |
 | Sticks to Snakes (C 4) | one | no movement or casting |
 | Destruction (C 7) | one | death, no save; magic resistance may stop it *book* |
@@ -160,18 +166,23 @@ Durations from the game's table (minutes).
 
 ## 7. Open, for Combat's first look in DOSBox
 
-For the rebuild's pass (Talonius' Pools of Darkness, read only) first, then DOSBox for what it can't answer: Haste's
-ageing (the code: probably none); Prayer's reach and whether it ends with its caster; Silence's reach; Hold Person's type
-test; Death Spell on our own; the durations the table leaves empty (Mind Blank, Protection from Fire); whether Fire
-Touch and Iron Skin can be learnt.
+Settled from the rebuild (*code*, `docs/strategy/lookups.md` 2026-12-12): Prayer and Silence are auras (rule 3); Hold Person has no type test in
+SpellHold; Death Spell can kill our own of 8 HD or less; Mind Blank and Protection from Fire last until dispelled or used
+up; Fire Touch and Iron Skin come with a magic-user created in Pools; the finale's cut (below).
+
+**Left for DOSBox:** Haste's ageing (the code: probably none); whether Prayer ends when its caster falls; Silence (Player
+159's test); Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
+answer to Gothmenes gives which pair of to-hit numbers; whether block 75 dispels anything by another opcode.
 
 **The finale's magic cut** (*code*, ECL1 block 75 read with `tools/ecl.py --pools`): after Elminster falls, Gothmenes
 offers his gem's word if the party will let him go. **NO** (0x9314): "ONLY A FEW" minions come, then the magic cut, then
 the fight with Gothmenes, 2 of monster 28 and 2 of monster 3 beside the 8 of monster 9. **YES** asks the word back:
 repeating it is a lethal trap (DAMAGE on the party); anything else brings the full force (3 of 28, 3 of 4). Each path
 sets three area values just before the fight ("YOU FEEL YOUR MAGIC POWERS SLIPPING AWAY!": [0002] 1, [0001] 8 or 6,
-[002F] 245 or 249) and clears them after the win; a loss replays the fight. **What those values stop (spells only, or
-items too) and whether effects already on stay: the rebuild's area-flag routine or DOSBox.**
+[002F] 245 or 249) and clears them after the win; a loss replays the fight. NO's path (0x9314) writes 6 and 249, the
+other 8 and 245. **What they stop** (*code*, `docs/strategy/lookups.md` 2026-12-12, item 7): [0002] is the anti-magic flag: no CAST for us or the
+foes, no USE of any item (scrolls, wands, potions), no camp casting or FIX; [0001] is the foes' to-hit (+8 or +6);
+[002F] ours (249 is -7, 245 is -11). **Buffs cast before survive; worn magic items keep working.**
 
 ## 8. Before every hard fight: the spell check
 
@@ -204,4 +215,4 @@ From the Journal's bestiary (pp.15-18) and the Cluebook as summarised in `pools-
 | Red and black dragons, the dracolich, Thorne | Resist Fire (red); Hold Monster; Ice Storm and Cone of Cold on the red | fire on the red |
 | Undead (vampires, spectres, wraiths, the lich) | TURN; Restoration in hand; magic weapons | sleep, charm, hold on undead |
 | Tanetal (glabrezu) | weapons made from the arrow (the Cluebook) | |
-| **Gothmenes** (the finale) | fighters and missiles; whatever was cast before the fight (**open**) | the party's spells (Bane's power stops them) |
+| **Gothmenes** (the finale) | **every buff and potion before the fight** (they survive; worn items keep working); fighters and missiles; NO to his offer | any spell, scroll, wand or potion during it (blocked for both sides) |
