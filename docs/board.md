@@ -142,6 +142,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-12 14:30 · desk → combat (main: P185's names) · **P197 / P185, the automap:** on the Wizard's Tower roof the map (titled WIZARD'S TOWER) shows the roof plus a lone walked square from another part of the tower: same map and title, so P182's split keeps them together. Split by script block (or level), and give the roof its own name. · open
 - 2026-12-12 14:27 · desk → main · **P197:** Curse, the Wizard's Tower roof (5.51): walls look off (S: the sun over the right parapet's battlements; E: two white wedges on the far parapet; joins). Compare the same squares and facings in DOSBox; check the roof's wall set, backdrop and draw order. · open
 
 
