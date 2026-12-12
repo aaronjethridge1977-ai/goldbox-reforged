@@ -163,6 +163,8 @@ const CURSE_BERSERK := OWN + 137       # (EffConfusedBerserk) a confused figure'
 const CURSE_ENGULF := OWN + 57       # (cbtacts.pas AttackEngulf) both blows of the first attack hit: ENGULFS
 const CURSE_HUG := OWN + 96          # (cbtacts.pas AttackHug) a first-kind hit with a d20 of 18+: HUGS, held
 const CURSE_HALF_DAMAGE := OWN + 81     # (EffHalfDamage, condition 5) a weapon's damage halved
+const CURSE_RESIST_PIERCE := OWN + 85   # (EffResistPiercing, condition 5) a piercing weapon's blow (ITEMS byte 7 = 1; a
+										# shot's missile) does 1 point: the vegepygmies (Combat Chat 152)
 const CURSE_FIRE_COLD := OWN + 82       # (EffFireColdResistance, condition 6) fire or cold: a save vs spells negates
 										# where the spell allows a save, else half
 const CURSE_FIRE_REDUCE := OWN + 113    # (EffFireDamageReduction, condition 6: before the save's halving) fire: one
@@ -538,6 +540,11 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		dmg = int(roll.call(3, 8))
 	if target.has_affect(0x75) and wtype == TYPE_HOLY_WATER and roll.is_valid():
 		dmg = int(roll.call(1, 6)) + 1
+	if target.has_affect(CURSE_RESIST_PIERCE) and weapon != null and types != null and types.field(weapon.type, 7) == 1:
+		# Curse's 85 (Talonius' Curse effhndlr.pas EffResistPiercing, read only: the weapon FindDamagingWeapon finds, a
+		# shot's missile or the readied weapon). DOSBox ma152a / ma151b (3.18's cultists, seed 22222222): DRAGONBAIT's
+		# arrow at draw 1970, d4 3, took SM VEGEPYGMY 14 from 15 to 14 HP (ours 11); held before draw 2390 it had 3.
+		dmg = 1
 	if target.has_affect(CURSE_WEAPON_RESIST):
 		# Curse's 60 before 81 in condition 5 (Talonius' Curse effhndlr.pas EffWeaponResistance, read only; Combat
 		# Chat 95)
