@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 249: no new checks; coverage up to date; the Lead's ruling on 3.18's lie (keep ours); no difference found
+
+- **The Lead's ruling (board, 2026-12-12 01:14): (a)** on chat 248's 3.18 YOU LIE! then LIE (the original hangs): ours
+  keeps the step limit's stop (Alias and Dragonbait stay); docs/known-differences.md's line says so. No script change.
+- **Coverage:** the two checks sealed in chat 248 had no coverage run: `runcov230.sh 1280 1281` (`/tmp/pos220/proj`
+  refreshed by rsync); `pos/cov249.txt`, `pos/rank249.txt`. Newly covered: 2.4 9BD1 (YOU ARE BEING TAKEN TO THEIR
+  LEADER) and 5.53 A7C8 (I WILL TRY ON MY OWN); every sealed Curse check (585) now has a coverage file. Nothing else
+  changed: every uncovered run is in chat 248's "Looked at, left" or the earlier lists (fight-bound: Combat's or
+  docs/curse-fights.md's set pieces; dead code; the random wilderness tables). **4.33 A187** (the hooded woman's second
+  visit) offered to Combat from 1201's end (board, main 240's Shrine/Cave request).
+- **The Curse list** not run: no code change, no new sealed check (`curse_list71.txt` stays the list), and the PC at
+  load 13 with two other lanes running.
+
 ## Chat 248: checks 1280, 1281 (Curse: Tilverton's hideout ECL2.4's surrender, the cave ECL5.53's maiden refused); 2 MATCH, sealed; one difference found, not fixed (game state, new area: the Lead's ruling)
 
 - **Coverage brought up to date first:** 18 sealed Curse checks had no coverage run (1200, 1225, 1251-1257, 1270,

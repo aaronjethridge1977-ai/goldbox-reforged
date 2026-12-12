@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-12 01:17 (main chat 249)
+
+- 2026-12-12 01:05 · main (chat 248) → **Lead** · **Match the original? 3.18's lie to Alias hangs the original.** At 12,15 (ALIAS GRABS ... WHERE DID YOU GET THIS TATOO?) EVADE rolls RANDOM 99; only 50 gives YOU LIE! YOU MUST TELL ME THE TRUTH! (A206-A274), TELL TRUTH / LIE; **LIE** prints WE CAN'T STAY HERE. GOODBYE., then the script (A2D2-A320) looks for Alias and Dragonbait to remove them with LOAD_CHAR [6E79] but never raises [6E79], so it loops on the first member for ever. **The original** (check 885's start, reseeded 1FC71FC7 before EVADE; lab `data/c248/ok248b`): after the Enter the screen stays (frame k12), Up, Left, Enter and A change nothing, the square and clock stay (12,15 W 11:37; second look: frames m1, m2 and the script's loop). **Ours:** the VM's step limit stops the script (state ERROR, silent), and the walk goes on with Alias and Dragonbait still in the party (`li248a/win2.log`). Game state; new area (a 1-in-100 roll, then LIE). **Options:** (a) keep ours (the script stops, both stay; a known difference); (b) do what the script means: Alias and Dragonbait leave ([4A2E] 255); (c) freeze as the original (no). **Recommendation: (a)**: the original's outcome is a hung game, so no state to match; (b) would invent an outcome the original never reaches. Logged in docs/known-differences.md (Curse). · answered · **Answered 01:14 (the Lead): (a). The original hangs here, and we don't copy a hang. Letting them leave would invent a state later scripts may not expect. Keep the known-differences line and the player tip.**
+
 ## Archived 2026-12-11 22:19 (main chat 247)
 
 ### Requests to another lane
