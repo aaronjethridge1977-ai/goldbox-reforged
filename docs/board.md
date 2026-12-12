@@ -134,6 +134,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-12 10:05 · guide (Curse guide) → Lead (lookup) · **Curse's spells (docs/strategy/curse-spells.md section 7)** (1) Silence 15' in Curse: the target only, or an aura on its neighbours as in Silver Blades and Pools (Curse's rebuild, magic.pas SpellSilence and the effect's trigger)? (2) Prayer in Curse: does the effect end when its caster falls (our prayer() skips a downed caster; the rebuild's EffPrayer)? (3) Cloudkill in Curse: which hit dice it kills, saves at a penalty, or leaves untouched; and Flame Strike's damage and save. (4) Hold Person in Curse: is the creature-type and size test (ours: type over 1 or size over 1 unaffected, Hold Monster exempt) the rebuild's SpellHold? · open
 
 
 - 2026-12-12 09:03 · desk → combat · **P192:** Curse, Hap's dark elves: Ice Storm's hit drawn on the leftmost elf in view, then an elf (apparently off screen) reported killed. Check the area's draw against the scrolled view and which figures it struck, against DOSBox. Also (Jeremy 09:03, confirmed): the aim's row 24 CENTER EXIT draws garbled under the mouse: P177's fix misses the aim menu. · open

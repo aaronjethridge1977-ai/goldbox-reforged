@@ -428,6 +428,9 @@ Invisibility or the Dust, just before the trigger (Card p.2). Haste ages each me
 
 ## 4. Curse-only rules
 
+**Spells: see `docs/strategy/curse-spells.md`** (the spell primer: the card, the rules, and section 9's counters by
+foe; 2026-12-12).
+
 *book* unless marked; nothing here has been seen in play.
 
 **The bonds and the map**
