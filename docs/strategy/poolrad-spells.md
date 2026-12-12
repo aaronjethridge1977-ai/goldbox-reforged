@@ -26,7 +26,7 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
 6. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
    casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
    untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
-   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** Empty slots lose fights (Silver Blades, 2026-12-12: 18 empty).

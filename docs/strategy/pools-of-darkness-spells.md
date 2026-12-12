@@ -9,8 +9,9 @@ here has been seen in Pools of Darkness yet.** A rule carried from Silver Blades
 
 **Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level.
 
-**Our party's casters at the import** (the Lead, 2026-12-12): GARRET, VALA, TOMAS, ALWYN and NESSA 15, KELVAN 14, DURGIN
-fighter 9 / thief 14.
+**Our party's casters at the import** (the Lead, 2026-12-12): GARRET, TOMAS, ALWYN and NESSA 15, KELVAN 14, DURGIN
+fighter 9 / thief 14 (capped at fighter 9 in Pools; half of every award). **VALA stays behind:** Silver Blades' NPCs can't be
+imported (lookups.md 2026-12-12 16:56); Pools' own Vala joins in Vala vs. Vaasa.
 - **NESSA** (magic-user 15, Int 16): spell levels 1-7 now; **8th at magic-user 16** (Int 16 is enough); **never 9th**
   (it needs Int 18).
 - **ALWYN** (cleric 15, Wis 17): levels 1-6 (6th needs Wis 17); **never 7th** (it needs Wis 18 and level 16).
@@ -34,9 +35,9 @@ fighter 9 / thief 14.
    carrier, with no save for the neighbours** (they can't cast or use items, and lose a spell being cast); **but a made
    save cancels it on the carrier.** So aim it at a foe caster standing beside other casters: if he fails, he and his
    neighbours are silenced. Not on our own fighter (he saves it off; that works only in Curse); never in camp (it
-   silences the whole party there). **The best carrier is often not a caster** (Jeremy, 2026-12-12; *pending the
-   Lead's lookup*): pick the foe beside their casters likeliest to fail his save and least likely to move, as in
-   `silver-blades-spells.md` rule 3. None of the party's blessings stack (the Journal).
+   silences the whole party there). **The best carrier is often not a caster** (Jeremy, 2026-12-12; checked,
+   lookups.md 11:35: save vs spell, no modifier; magic resistance counts on the target only): pick the foe beside their casters likeliest to fail his save and least likely to move, as in
+   `silver-blades-spells.md` rule 3. **Otto's Irresistible Dance first: a dancer always rolls 1, so Silence on him never fails.** None of the party's blessings stack (the Journal).
 4. **The globes stop our spells too:** buff first, globe last. Ice Storm passes a Minor Globe; Delayed Blast Fireball
    passes both.
 5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
@@ -49,7 +50,7 @@ fighter 9 / thief 14.
 8. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
    casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
    untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
-   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** At this level the slots are many: 18 were empty at the Golden Warrior.

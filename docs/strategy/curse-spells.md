@@ -36,7 +36,7 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
 8. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
    casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
    untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
-   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** And what do the casters know but haven't memorized?
