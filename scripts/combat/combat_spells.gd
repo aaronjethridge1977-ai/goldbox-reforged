@@ -378,13 +378,29 @@ func haste_mark(m: PartyMember) -> void:
 func tick() -> void:
 	var people: Array = []
 	var berserk: Array[int] = []
+	var feared: Array[int] = []
+	var fear_id := int(GameData.game().get("fear_effect", -1))
 	for k in c.combatants.size():
 		if c.combatants[k].get("aside_body", false):
 			continue     # its clock runs with the aside ones' (main.gd, after the fight)
 		people.append(c.combatants[k].who)
 		if (c.combatants[k].who as PartyMember).has_affect(SpecialAffects.CURSE_BERSERK):
 			berserk.append(k)
+		if fear_id > 0 and (c.combatants[k].who as PartyMember).has_affect(fear_id):
+			feared.append(k)
 	SpellCaster.pass_time(people, 1)
+	for k in feared:
+		# Curse's effect 142 (Fear, a confusion's RUNS AWAY) ends (content game.json fear_effect; Talonius' Curse
+		# effhndlr.pas EffFear, removed, read only): a control byte of 0xB3 back to 0 with quick fight off, and the
+		# figure no longer forced to flee. (Combat Chat 152, 3.16 A8FD: FAELAR, run away and then confused, kept 0xB3
+		# after 142 ended and picked a spell at draw 2949; the original drew the weighing's d7 and picked none.)
+		var f: Dictionary = c.combatants[k]
+		var fm: PartyMember = f.who
+		if not fm.has_affect(fear_id):
+			if fm.morale == 0xB3:
+				SpellCaster.set_control(fm, 0)
+				f.quick = false
+			f.turned_undead = false
 	for k in berserk:
 		var f: Dictionary = c.combatants[k]
 		var fm: PartyMember = f.who
@@ -1864,8 +1880,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		84:         # Curse's Fear (Talonius' Curse magic.pas SpellFear and effhndlr.pas EffFear, read only; Combat Chat 93,
 			# h5's draw 815): the cone's figures (cone_spells: 3 rays, 6 long) in order, each a save vs spells: failed,
 			# effect 142 for the spell's time, "RUNS IN TERROR", forced to flee (the turned flag), quick, a player
-			# character's control byte 0xB3 if under 0x80, its target dropped; made, "IS UNAFFECTED". (EffFear's end,
-			# control and quick back to 0, is not run yet.)
+			# character's control byte 0xB3 if under 0x80, its target dropped; made, "IS UNAFFECTED". (EffFear's end:
+			# tick.)
 			for j in targets:
 				var tm: PartyMember = c.combatants[j].who
 				if not save(tm, 4, 0, m):
