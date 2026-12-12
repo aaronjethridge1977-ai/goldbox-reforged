@@ -10,7 +10,8 @@ that ours runs Curse. Sources, each line tagged:
   rules) and spot-checked the lines marked *files*.
 - *files*: Silver Blades' own game files (the GOG copy, read only), decoded with our tools (`tools/ecl.py`: all 22
   script blocks of ECL1-3 decode with no errors, loaded at 0x8000) or measured (file sizes, strings).
-- *seen*: the Player lane's DOSBox notes (`docs/strategy/silver-blades.md` Inbox, `silver-blades-plan.md`).
+- *seen*: the Player lane's DOSBox notes (`docs/strategy/silver-blades.md` Inbox, `silver-blades-plan.md`) and main
+  chat 251's six checks (section 6).
 - **open**: not yet checked; nothing here is checked in DOSBox unless it says *seen*.
 
 Lab: `~/gbr/lab/data/c250/sb/` (`rcmp250.py`, `rcmp250.tsv`: the two rebuilds compared routine by routine, as main chat
@@ -46,7 +47,7 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    with fixed disks for some ids; the text font from 8X8D5; 32 dungeon combat tiles, no RANDCOM, no overland files;
    SOUND.DAX; the mouse and joystick (input: QoL already in ours).
 5. **Combat** (section 5, last part; Combat's lane): the mirror and gaze rule, the new 6th- and 7th-level spells, the
-   ready rules' messages (one open question from the Player's *seen* note).
+   ready rules' messages (the Player's *seen* note answered: the hands text flashes for about 0.1 s; section 6).
 
 ## 1. Data files and formats
 
@@ -65,8 +66,9 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
   ship: **no overland map** (*files*; the books' one valley).
 - **New:** SOUND.DAX (the sound driver and the music) (*code*, SndLoad; *files*); BLADES.CFG for CURSE.CFG, with the
   joystick's calibration (*code*).
-- **Unchanged:** COMSPR, SKY, TITLE, CPIC, CHEAD and CBODY, the ITEMS file (16-byte base items; 128 of them, Curse
-  129) (*code*, GameInit; *files*: ITEMS 2,050 bytes in both: **open**, the count).
+- **Unchanged:** COMSPR, SKY, TITLE, CPIC, CHEAD and CBODY. **ITEMS** keeps its form (a 2-byte header, 128 base
+  items of 16 bytes; 2,050 bytes in both) but **not its contents**: 66 of the 128 records are not in Curse's file
+  (*files*; section 6, item 6: both games load 128; Curse's table has room for 129).
 
 ## 2. The character record
 
@@ -108,9 +110,9 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
   saves, thief skills, alignment, the icon; the race renumbered (a half-orc becomes "monster"); base Strength capped
   at the race and sex's maximum; seven known spells cleared (spell ids 36, 56, 63, 90, 96, 98, 100); rangers get their
   damage effect, paladins Cure Disease and Protection from Evil. Dropped: items (.STF is read only for Silver Blades'
-  own saves), money, memorized spells, effects (it looks for .SFX; Curse wrote .FX). **Open** (the rebuild's own
-  doubts): the list skips a file whose byte 0x84 is above 0x7F (Pool's NPC byte, not Curse's 0xF7: in a Curse file
-  it falls among the known spells), and the readied-item pointers come over raw with no items.
+  own saves), money, memorized spells, effects (it looks for .SFX; Curse wrote .FX). **Seen (main 251, section 6
+  item 2):** the list skips a file whose byte 0x84 is above 0x7F (Pool's NPC byte, not Curse's 0xF7: in a Curse file
+  it falls among the known spells); the readied-item pointers do **not** come over (all zero in memory).
 - **New characters** start at 200,000 XP (100,000 and 66,667 for two and three classes) and train silently; no
   money but a thief's 2d6 gold (*code*, CharGen; *seen*, Player 131: ranger 8 at 200,000; no coin lines).
 
@@ -126,7 +128,8 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
   distance 0x7EC1, the move lock 0x7EC9, the temple 0x7EE2, the party size 0x7F3E, the shop 0x7F6C).
 - **Changed meaning:** 0x4CFD (Curse: game won) is the x the status line prints (255: the real one), 0x4CFE its y;
   0x4CFF (Curse: the animation request) an offset to the facing shown. **New:** 0x4BE9 (a third picture-set flag),
-  0x4C38 (an "area view" flag that holds off redraws and camp's EXIT; **open** what it is), 0x4CF4 the difficulty,
+  0x4C38 (a flag that holds off redraws and camp's EXIT; set only by a script, and no Silver Blades script does:
+  always 0, section 6 item 3), 0x4CF4 the difficulty,
   0x4CF5 no XP award, 0x4CFC open the vault (*code*).
 - **0x41 AWARD EXPERIENCE** (new, two operands: the whole party or the current member, and a total): "... gains
   experience" and a pause; each member's share divided by its classes (*code*, eclvm). *Files*: 40 uses (ECL1.34,
@@ -157,8 +160,8 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
   (Curse 0xB200), 0xC01E the step as Curse; 0x6803 and 0xC018 as Curse (unused in the scripts). Curse's duel keys and
   its fight-alone routine (the mirror duel) are gone.
 - **PROGRAM** (*code*): 0 the main menu, 9 camp (EXIT after it only when 0x4C38 is clear); Curse's 8 (the win) and 3
-  are gone. *Files*: the scripts use 0 (ECL1.16) and 3 (ECL1.3, the demo): 3 does nothing here. **Open**: how the
-  game ends without PROGRAM 8.
+  are gone. *Files*: the scripts use 0 (ECL1.16) and 3 (ECL1.3, the demo): 3 does nothing here. Without PROGRAM 8
+  **the game never ends**: the Vault of the Soul's win sets [4CD9] and play goes on (section 6 item 4).
 - **Menus:** both menu opcodes reset the remembered choice; the vertical menu's command line reads "Select"; PARLAY
   and the encounter menu as Curse; the flee test uses each member's worked-out movement halved (*code*).
 - **As Curse** (*code*): EXIT, GOTO, GOSUB, COMPARE, the arithmetic, RANDOM, SAVE, APPROACH, the inputs, PRINT, RETURN
@@ -173,10 +176,10 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
 **Readying, shields and mirrors**
 - The ready rules are Curse's (hands over 2, a slot taken, the class) and so are the messages: "Your hands are full!",
   "already using ...", "Wrong Class" (*code*, ViewChar; *files*: the hands text is in Silver Blades' GAME.OVR).
-- **Open (the Player's request, 2026-12-10):** Player 150 saw **no** message when a shield wouldn't ready beside a
-  readied mirror (*seen*, the screen polled 30 ms for 4 s). The code prints one, for game speed x 100 ms; a shield and
-  a mirror may share a slot ("already using"), and the hands text is held back for a QUICK member in a fight. To check
-  in DOSBox at game speed 9 before Silver Blades' sheet is built.
+- **Answered (the Player's request, 2026-12-10; main 251):** Player 150 saw **no** message when a shield wouldn't
+  ready beside a readied mirror (*seen*, the screen polled 30 ms for 4 s). The original prints YOUR HANDS ARE FULL!
+  on row 24, but only for about 0.1 s even at game speed 9 (*seen*, three runs; at speed 4 too short to catch):
+  section 6 item 1. (The hands text is held back for a QUICK member in a fight, *code*.)
 - **Gazes and mirrors:** Curse reflects a petrifying gaze when the target has a readied item named Mirror (*code*,
   magic); Silver Blades when the target has an effect the readied mirror gives (the effect is a bare marker) (*code*,
   effhndlr; *seen*, Player 133: only a readied mirror works, carrying it does nothing). Silver Shield +5 reflects too
@@ -225,7 +228,8 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
 - Identify **100 gp** (Curse 200); selling at half value, only arrows and quarrels divided by 20 (Curse: every stack)
   (*code*).
 - The vault: VIEW, TAKE, POOL, EXIT; DROP becomes DEPOSIT inside (*code*). **No platinum-to-gem exchange in the
-  engine** (*code*): the book's 100 platinum for a gem (Manual p.10) is either in a script or not there: **open**.
+  engine** (*code*): the book's 100 platinum for a gem (Manual p.10) is **the vault's script** (ECL1.16 TRADE;
+  *seen*: 150 platinum buys 1 gem and costs 150; section 6 item 5).
 - Gems are appraised and sold or kept, as Curse (*seen*, Player 131: SELL pays the appraised value); the Well's toll
   works on the gem counts (section 4).
 
@@ -243,14 +247,54 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
   140).
 - Raise Dead costs a point of Constitution (*seen*, Player 153).
 
-## 6. To check in DOSBox first (when the work starts)
+## 6. Checked in DOSBox (main chat 251, 2026-12-12 01:45-02:05)
 
-1. The shield beside a readied mirror at game speed 9 (the Player's request): which message, if any.
-2. A Curse .GUY through the import: the byte 0x84 skip, the readied-item pointers, the sheet after.
-3. Writing 0x4BE6 (the 3D-view flag) from a script, and 0x4C38's role.
-4. How the game ends (no PROGRAM 8).
-5. The vault's platinum-to-gem exchange (a script, or the book's error).
-6. The ITEMS file's base-item count (128 against Curse's 129, the files the same size).
+Main's lab, display :99, its own copy of the GOG folder (`~/gbr/lab/sbroot`, the Player's saves copied in; driven
+with `tools/original_player` under `OP_LAB=~/gbr/lab OP_DISPLAY=:99`); frames and scripts in the lab's
+`data/c251/sb6/`. Each answer had a second look (another run, or the bytes behind the screen).
+
+1. **The shield beside a readied mirror: YOUR HANDS ARE FULL! is printed** (*seen*). TOMAS (slot E/H party: MIRROR
+   and FLAIL readied, SHIELD not), READY on the shield: at game speed 9 row 24 reads YOUR HANDS ARE FULL! in the
+   first grab after the key (+0.15, +0.17, +0.21 s; frames `c1s9_00151.png`, `c1s9b_*`, `c1s9c_*`) and is back to
+   the item menu by the next (+0.24 to +0.32 s): three runs. At speed 4 (the Player's) three runs, a grab every
+   50-100 ms, never caught: the message is there but shorter than the poll. **Player 150's "no message" is a flash.**
+   Ours holds the message (a display / text-timing difference to keep or not when Silver Blades' sheet is built).
+2. **The Curse import** (*seen*; `.GUY` copies of ALWYN's with only the name and byte 0x84 changed): ADD CHARACTER,
+   CURSE lists ZZLO (0x84 = 0x00) and ZZ7F (0x7F), **leaves out ZZHI (0x80) and ZZF7 (0xF7)** (two lists; a member
+   already in the party is left out too), so the skip is real: a Curse character whose byte 0x84 (among its known
+   spells) has the top bit set can't be imported. **The readied-item pointers do not come over:** the .GUY holds
+   non-zero pointers at 0x14D-0x15C; in memory the imported record's items pointer (0x161) and all thirteen readied
+   slots (0x165-0x198) are zero, for both ZZLO and ZZ7F. The sheet: AC 10, encumbrance 0, damage 1D2+1 (bare hands),
+   no weapon or armour line, only EXIT (no ITEMS); race 6 (human), class 0, HP 64/64 as the file.
+3. **0x4BE6 and 0x4C38** (*files* + *seen*): **no Silver Blades script names either** (all 22 blocks: ECL1 3, 16,
+   32-34; ECL2 17, 48-52, 64-66, 68; ECL3 80-82, 96-99); every save (C-J; maps 16, 32, 33, 34, 98) and the live town
+   hold 0x4BE6 = 1, 0x4C38 = 0; AREA leaves both as they are (it draws the area map in the view window). In the code
+   (Talonius' Silver Blades, read only) 0x4BE6 = 0 is the overland interface (the map cursor) and a script WRITE to it
+   switches the interface; 0x4C38 is only ever set by a script. Poked to 0 in memory, then camp and EXIT: the
+   original draws the overland frame (one wide window, no party list), empty (no overland map ships); back to 1 the
+   3D view and the list return; twice. So both are module features: Silver Blades itself never leaves the 3D view.
+4. **How the game ends** (*files* + *code*, no play): **it doesn't**. No PROGRAM 8 and no end screen: the Vault of the
+   Soul's fight (ECL3.99 0x85E6-0x85F4, 12 iron golems and 6 medusae) won sets [4CD9] 1 and [4CDD] bit 2 (0x8600-
+   0x8612), the two spirits' text, the cold gone, a gate in the NW corner (0x88B4, back to the Well's block 33). On
+   leaving the town by either of two exits [4CD9] 1 becomes 255 (ECL1.16 0x84F7, 0x9A25); the Well (ECL1.33 0x8E3C -> 0x99B7) gives the
+   closing words once (BRAVE WARRIORS, YOU HAVE DEFEATED THE DREADLORD ... ELMINSTER'S CHRONICLES; [4C5F] bit 4), then
+   THE WELL HAS NOTHING FURTHER FOR YOU. Play goes on; [4CD9] changes many town events (21 reads in ECL1.16, more in
+   ECL2.49-52, 64, 66 and ECL3.96-99). Ours: nothing to add to the engine (the scripts carry it).
+5. **The vault's platinum-to-gem exchange is a script** (*files* + *seen*): ECL1.16's vault menu DEPOSIT / WITHDRAW /
+   TRADE / EXIT (0x8D41); TRADE (0x8D86-0x8F94) pools every member's platinum (0x7CC3) into [7BAE], keeping each
+   member's share in [7BC2+], prints 'WE WILL GIVE YOU 1 GEM FOR EVERY 100 PLATINUM YOU GIVE US.' and YOU CAN TRADE n
+   (the pool rounded down to the hundred), takes a number (under 100 made 100; over the pool refused), gives
+   amount div 100 gems as a treasure (TREASURE then COMBAT, with [4CF5] 255: no XP for them), takes **the whole amount
+   entered** from the pool and hands the rest back member by member in order. Seen at the Vault (7,9), slot E (2,095
+   platinum: VALA 1,095, DURGIN 1,000): TRADE 200 -> GEMS 2, prompt 1,800; TRADE 150 -> **GEMS 1**, prompt 1,700, and
+   [7BAE] = 1,745 in memory (VALA's 1,095 and DURGIN's 650 in [7BC2+]): **150 bought one gem and cost 150** (the odd
+   50 lost; the script's rule). The book's line is right; the engine needs nothing new.
+6. **ITEMS** (*files* + *seen*): both games' ITEMS are 2,050 bytes = a 2-byte header (0x0076 in both) and **128
+   records** of 16. Curse's table is 129 entries and Silver Blades' 128, and both code reads ask for 129 records: the
+   file ends one short, so the last of Curse's entries is never filled and Silver Blades' read stops at the file's
+   end. In DOSBox Silver Blades' 128 records sit whole at DS:0x7524 and the 16 bytes after them are zero (two starts).
+   **The table is not Curse's:** 55 records the same and in place, 7 moved, 66 not in Curse's file (section 1
+   corrected). Ours loads ITEMS per game as data: Silver Blades' own file, 128 records.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 

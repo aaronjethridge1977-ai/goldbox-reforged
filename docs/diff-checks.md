@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 251: no new checks; coverage unchanged; Silver Blades' six DOSBox checks done (no engine code); no difference needing a fix
+
+- **Coverage:** 585 sealed Curse checks, all with `pos/cov230/<n>.json`; `pos/rank251.txt` equals `rank250.txt`.
+- **The Lead's item (Silver Blades, research only):** `docs/silver-blades-changes.md` section 6, each *seen* with its
+  frame or bytes and a second look, in main's lab on :99 with its own copy (`~/gbr/lab/sbroot`; `data/c251/sb6/`):
+  (1) the shield beside a mirror prints YOUR HANDS ARE FULL! for about 0.1 s at speed 9 (Player 150's "no message" is
+  a flash); (2) the Curse import skips a .GUY whose byte 0x84 is 0x80 or more, and the readied pointers don't come
+  over; (3) no script names 0x4BE6 or 0x4C38 (always 1 and 0); (4) the game never ends (the Vault of the Soul's win
+  sets [4CD9]; the Well's closing words; code only); (5) the vault's platinum-to-gem trade is ECL1.16's script (150
+  platinum buys 1 gem and costs 150); (6) ITEMS: 128 records in both games, but Silver Blades' table is its own.
+- `curse_list71.txt` not run (no code change; the PC at load 12-13).
+
 ## Chat 250: no new checks; coverage unchanged; Silver Blades' changes from Curse researched (no engine code); no difference found
 
 - **Coverage:** no sealed Curse check without a coverage file (585 sealed, all in `curse_list71.txt`, all with
