@@ -172,6 +172,25 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 247: checks 1278, 1279 (Curse: the Thieves' Guild ECL2.2 into the sewers ECL2.3, Yulash ECL3.16 into the Pit ECL3.17, both with the AREA map up); 2 MATCH; one difference found and fixed (display, main path)
+
+- **1278 (Curse 2:2 -> 2:3, the guild into the sewers with the AREA map up; display; main path with the map up):** check
+  1078's start (8,9 E), dice 22222222 (11111111 meets the guild's wandering dogs at 10,13); A, the walk to 10,13, the locked
+  door PICKed, 10,15 (THE GREEN SLIMY MARKS), a step south: the sewers at 0,0 S, ECL2.3's init sets [4BFB] 1 (no map) and
+  types YOU ARE ENTERING THE FOUL SMELLING ...; Enter, a turn, a step (lab `data/c247/sw247b`). MATCH. **Found (display;
+  fixed):** the original keeps the guild's map (and its place line) while the entry text types (frames a1, a2), then draws
+  the 3D view with no map (a3-a8; A there says NOT HERE); ours drew the sewers' map at once and kept it, with no way to
+  close it there. Talonius' Curse mapview.pas DisplayMapView (and Pool v1.3's): the view's draw turns the map off where the
+  area has none (read only). Second look: the reconstruction's routine and frames a3-a8. `main.gd` `_draw_screen`: with the
+  no-map byte set the map goes; while a Curse arrival holds the old view (`_arrival_held`) the old map stays (`_area_last`).
+  Frames with the fix (`sw247c`): all equal but the time a row up (the mini-map's own layout, P184).
+- **1279 (Curse 3:16 -> 3:17, Yulash into the Pit with the AREA map up; display; main path with the map up):** check 1172's
+  walk with A first (`yp247a`): YOU SEE BEFORE THE PIT's picture over the map, NEW_ECL 17, the arrival's five pages. MATCH;
+  the original draws the Pit's map during the pages (a4-a10); ours with the fix the same (`yp247b`: mini-map only).
+- **Looked at, left:** the guild entered from the sewers keeps [4BFB] 1 (the original: no square on the place line, A says
+  NOT HERE; ours the same); a wanted party's thief (1102's start) in Tilverton with no square: A refused, no map; a PICTURE
+  with a head (DisplayPortrait) is ours' `_event_image`, under chat 246's fix. Coverage (`pos/rank244.py`) as chat 246's.
+
 ## Chat 246: checks 1274-1277 (Curse: the Cave of the Dracolich ECL5.50's Silk, the Pit ECL3.17 with Dragonbait alone and with the AREA map up); 4 MATCH, sealed; two differences found and fixed (display, main path)
 
 - **1274 (Curse 5:50, Silk with no woman in the party; game state; main path variant):** check 869's start with ALWYN and
