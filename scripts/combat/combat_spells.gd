@@ -44,7 +44,7 @@ extends RefCounted
 ##   ("AGES", handler 0x27).
 ## Lightning Bolt walks the breath's bolt and bounces off walls (Combat Chat 36); Stinking Cloud's
 ## cloud (Combat Chat 34); Spiritual Hammer makes its hammer item (Combat Chat 38). Not yet: Charm Person lasting beyond the fight,
-## Blink, Silence's own area and save.
+## Blink.
 
 const EFFECT_BLESS := 1
 const EFFECT_CURSE := 2
@@ -201,24 +201,32 @@ func _protected_from(tm: PartyMember, am: PartyMember) -> bool:
 ## fanatics, the hold before draw 268): NESSA's save total DS:6FAC = 9 against Hold Person (d20 5, ring +3, two
 ## targets -1, +2 from DRAGONBAIT's effect 45 beside her; GAME.OVR 0x36313); ours had 7 and held her.
 func _aura_10(tm: PartyMember, effect: int) -> bool:
-	if tm.has_affect(effect):
-		return true
+	return tm.has_affect(effect) or _aura_from(tm, effect, 1) >= 0
+
+
+## The first other figure, in combatant order, that carries `effect` and has `tm` within `reach` in sight (TriggerEffect's
+## aura effects: Silence 21 and Protection 45/46 at 1, Prayer 49 at 6), or -1. The carrier's own state isn't looked at
+## (both games' TriggerEffect walk the whole list): a fallen carrier's aura stays on its cell while the effect lasts, which
+## for Curse's Silence is never (its fall strips it: game.json down_strips) and for Prayer and Protection is till it runs
+## out (Combat Chat 152, the Lead's lookups 2026-12-12 10:20; ours skipped a fallen carrier). A figure that fled is off
+## the field.
+func _aura_from(tm: PartyMember, effect: int, reach: int) -> int:
 	if c == null:
-		return false
+		return -1
 	var me := -1
 	for j in c.combatants.size():
 		if c.combatants[j].who == tm:
 			me = j
 	if me < 0:
-		return false
+		return -1
 	var f: Dictionary = c.combatants[me]
 	for j in c.combatants.size():
 		var e: Dictionary = c.combatants[j]
-		if j == me or e.down or not (e.who as PartyMember).has_affect(effect):
+		if j == me or e.get("fled", false) or not (e.who as PartyMember).has_affect(effect):
 			continue
-		if c.range_of(e, f) <= 1 and c.clear_line(e, f).y == 1:
-			return true
-	return false
+		if c.range_of(e, f) <= reach and c.clear_line(e, f).y == 1:
+			return j
+	return -1
 
 
 ## AC as spells leave it (Shield: no worse than 3).
@@ -239,6 +247,25 @@ func armour(tm: PartyMember, ac: int) -> int:
 	if tm.has_affect(SpecialAffects.CURSE_FAERIE_FIRE):
 		ac = ac - 2 if ac > 2 else 0
 	return ac
+
+
+## Silence at a figure's action start (both games' TriggerEffect for 21, first of the action-start handlers, before the
+## cough: Talonius' Pool v1.3 and Curse fxengine.pas and effhndlr.pas EffSilence, read only): its own, or a figure's
+## within 1 in sight (either side, no save: Silence 15' works as an aura round its carrier). "IS SILENCED" while it may
+## still use an item this round, then no spell and no item for the rest of the round; a spell it is casting goes on.
+## (Combat Chat 152, the Lead's lookups 2026-12-12 10:20: ours silenced the carrier alone, and only as it cast.)
+func silence_turn(j: int) -> void:
+	var cb: Dictionary = c.combatants[j]
+	var m: PartyMember = cb.who
+	if not m.has_affect(EFFECT_SILENCED) and _aura_from(m, EFFECT_SILENCED, 1) < 0:
+		return
+	if not cb.get("no_items", false):
+		var was := c.fx_subject
+		c.fx_subject = -1
+		c.message.emit("%s IS SILENCED" % m.name)
+		c.fx_subject = was
+	cb.no_spells = true
+	cb.no_items = true
 
 
 ## Effect 0x1E's handler (GAME.OVR 0xF6C0), run as Stinking Cloud's save is made (0x2AEEA) and at the
@@ -836,20 +863,14 @@ static func racial_save_bonus(m: PartyMember, kind: int) -> int:
 func prayer(m: PartyMember) -> int:
 	if m.has_affect(EFFECT_PRAYER):
 		return 1
-	var me := -1
-	for j in c.combatants.size():
-		if c.combatants[j].who == m:
-			me = j
-	if me < 0:
+	var j := _aura_from(m, EFFECT_PRAYER, 6)
+	if j < 0:
 		return 0
-	for j in c.combatants.size():
-		var e: Dictionary = c.combatants[j]
-		if j == me or e.down or not (e.who as PartyMember).has_affect(EFFECT_PRAYER):
-			continue
-		var f: Dictionary = c.combatants[me]
-		if c.range_of(e, f) <= 6 and c.clear_line(e, f).y == 1:
-			return 1 if e.team == f.team else -1
-	return 0
+	var me := -1
+	for k in c.combatants.size():
+		if c.combatants[k].who == m:
+			me = k
+	return 1 if c.combatants[j].team == c.combatants[me].team else -1
 
 
 ## Lightning Bolt's hit on one square (GAME.OVR 0x298D4 with the spell's save, type 4): the figure there,
