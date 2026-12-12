@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 156 (2026-12-11): Sargatha's ambush filmed; fire reaches 3 in 3D areas; DURGIN's missed gear by save edit
+## Player 156 (2026-12-11): Sargatha's ambush won (filmed; fire reaches 3 in 3D areas; DURGIN's missed gear by save edit); the GOLD door; the Golden Warrior, five tries, to the Lead
 
 - Lab `~/gbr/player_lab/p156/` (copied from p155). New: `sarg98d.sh` (tries `$T0..$1` from slot H: the film, `prep.sh`
   with `$XBUFF` and the walk `W S WWWWW`, **walking on when an ambient text at (4,10) stops `mv.py` short** (it did:
@@ -1350,6 +1350,16 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Sheet: **AC 2 -> -1, STR 23, THAC0 2, damage 1D8+11 -> 1D8+16, movement 9**. The king's Shield +4 is in TOMAS's
   pack (the Mirror holds his shield hand; GARRET's Silver Shield +5 likewise); NESSA wears the best Bracers (AC 2).
   Saves: `p156b_98_gear` (edited, unreadied), **`p156c_98_ready`** (readied; slot H).
+- **The GOLD door (2,9)** (*code*, 98 0x87C3/0x9A12: with all three keys the menu is GOLD SILVER BRASS PICK LOCK EXIT and
+  the first opens this door): `N`, Enter, Y, SELECT (GARRET lit), **G**: "THE HYDRA GROWLS AS THE DOOR SLIDES OPEN" ([4C07]
+  1): `p2start/p156e_98_golddoor`. FIX (full HP) `p156f_98_fixed`; `rr2.sh` (refill, rest: first try unbroken)
+  **`p2start/p156g_98_rested`** ((2,9), full; **slot H**).
+- **The Golden Warrior (7,1)** (event 16, 98 0x91CC: straight COMBAT, no talk; the same layout as Sargatha's: leader 8,
+  dread guards 9-14, medusae 15-18, Banite priests 19-22). New `gw98.sh` (sarg98d.sh for `NNNEEEEEENNNNNW`; walks on by
+  `cplan98.py` when a text stops the walk); `plan98gw.txt` (plan98f + Hold Person on the dread guards). **The Mirrors
+  work: the medusae turn to stone by their own gaze.** Five tries (`gw98.log`, films `film/g1-g5`): g1-g3 lost (the
+  priests' Holds, held members slain), **g4 won with DURGIN dead and VALA dying, g5 won with GARRET, VALA and DURGIN
+  dead: both reloaded** (Jeremy, 19:25: no deaths kept). To the Lead (board).
 
 ## Player 155 (2026-12-11): Sargatha's ambush in the Sanctum (ECL3 98 (2,10)): five losses, to the Lead
 
