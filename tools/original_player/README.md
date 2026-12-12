@@ -1316,6 +1316,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 156 (2026-12-11): Sargatha's ambush filmed; fire reaches 3 in 3D areas; DURGIN's missed gear by save edit
+
+- Lab `~/gbr/player_lab/p156/` (copied from p155). New: `sarg98d.sh` (tries `$T0..$1` from slot H: the film, `prep.sh`
+  with `$XBUFF` and the walk `W S WWWWW`, **walking on when an ambient text at (4,10) stops `mv.py` short** (it did:
+  "THE FLOORS HAVE BECOME DAMP"), then `here.sh` with `$PF`; a win counts only when the film saw the battle begin;
+  **status 4 at 0 HP is unconscious, kept**: only 5+ counts as a loss), `film.py` (the screen's text and the party each
+  change, a frame each; restarted by the loop when `prep.sh` restarts Xvfb, numbering on), `filmev.py` (a film's
+  combat lines), `gearfix.py` (below), `sheets.py` (every member's sheet and readied items). `ctl.py`: `DISPEL=ALWYN:4,TOMAS:2`
+  (Dispel Magic on a held **or charmed** member, effect 11, first), the BLAST DELAY prompt answered 1, **`FBSAFE=R`**
+  (no member within R, box, of a Fireball/Ice Storm centre; default 2).
+- **What the films show** (`film/d2`-`d6`, `s98.log`): the priests' Hold Person holds 2-3 at once and each held member
+  is slain by the next blow; **NESSA's Delayed Blast Fireball (d2) and Fireball (d3), aimed with nobody within 2 of the
+  centre, hit our own** (VALA 69, KELVAN, NESSA, TOMAS 34; GARRET, VALA, KELVAN, TOMAS); **Sargatha casts Charm Person**
+  (d3: "GARRET IS CHARMED"; he then slew held VALA).
+- **The rules behind it** (*code*, Talonius' Silver Blades, read only; *book*, Cluebook p.49-50): no surprise is set
+  (initiative 1d6 + DEX adjustment each round, ties random); Hold Person picks up to 3 targets (save 0 at 3, -1 at 2,
+  -2 at 1); Protection from Evil +2 against an evil caster, Prayer +1/-1, protection rings and cloaks, the dwarves' CON
+  bonus count; Bless and WIS don't; the hold lasts 4 + caster level rounds; **no Remove Paralysis: Dispel Magic only**
+  (50% + 5% per level above the holder's, first target); **Fireball and Delayed Blast Fireball reach 3 squares in 3D
+  areas (2 outdoors)**; the room's only ways in are (3,10) onto (2,10) and the GOLD door (opens from inside).
+- **Tries:** d2 lost (the DBF); d3 lost (the Fireball, the charm); d4 lost (no fire; the holds); **d5 (no fire,
+  `plan98f.txt`) won, DURGIN unconscious at 0 HP: reloaded by my misreading of status 4 as dead (lost)**; d6 (fire with
+  `FBSAFE=3`, `plan98h.txt`) lost: the foes are in contact all fight, so no centre was ever safe.
+  d7 (`plan98f`) won with DURGIN dead (status 6: reloaded); d8, d9 lost; **d10 (`plan98f`) won, nobody dead**
+  (DURGIN unconscious; the fight ends with the foes dying, CONTINUE BATTLE answered; [4CDC] bit 32 set; the pile, plate
+  +3, long swords +3, shields +2 x6, left: nobody gains). ALWYN's Cure Serious on DURGIN: **`p2start/p156d_98_sargwon`** ((2,10)).
+- **Save edits (Jeremy 19:35 through the Lead: missed equipment), records copied from the game's own ITEM*.DAX**
+  (`gearfix.py <save> <member> <index>=ITEMn.DAX:block:record`: the 63-byte record + 4 zero bytes, the runtime pointer
+  bytes kept, put in unreadied, then READY in the game): DURGIN's **Girdle of Giant Strength** (ITEM1.DAX block 41
+  record 0: the Inner Sanctum's list, ECL1.34 0x996E) in place of his spare Long Sword +2 (16 items, the limit), the
+  king's **Plate Mail +4** (ITEM3.DAX block 80 record 2: ECL3.81's list; he had sold it) in place of his Plate +1.
+  Sheet: **AC 2 -> -1, STR 23, THAC0 2, damage 1D8+11 -> 1D8+16, movement 9**. The king's Shield +4 is in TOMAS's
+  pack (the Mirror holds his shield hand; GARRET's Silver Shield +5 likewise); NESSA wears the best Bracers (AC 2).
+  Saves: `p156b_98_gear` (edited, unreadied), **`p156c_98_ready`** (readied; slot H).
+
 ## Player 155 (2026-12-11): Sargatha's ambush in the Sanctum (ECL3 98 (2,10)): five losses, to the Lead
 
 - Lab `~/gbr/player_lab/p155/` (copied from p154, paths changed). New: `sarg98.sh` (prep.sh with `$XBUFF`, then
