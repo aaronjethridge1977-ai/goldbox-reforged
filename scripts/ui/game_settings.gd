@@ -2,20 +2,23 @@ class_name GameSettings
 extends Control
 ## P178 (Jeremy, 2026-12-11 09:40, QoL): SETTINGS inside the game. Esc on the walking screen opens it (main.gd; the
 ## original's walking screen takes no Esc: main chat 245, DOSBox; the message log keeps H); K opens it too (the
-## Conveniences' old key, kept as a shortcut for now: Jeremy, 2026-12-11 16:45). Two groups, one list:
-##   the start menu's SETTINGS entries named in ITEMS (content/features.json), sound first;
-##   under THIS GAME, the Conveniences' three switches (scripts/game/conveniences.gd), kept with each saved game
-##   (they had their own screen on K until Jeremy's 16:45: one place for settings).
+## Conveniences' old key, kept as a shortcut for now: Jeremy, 2026-12-11 16:45).
+## P198 (Jeremy, 2026-12-12 14:55, through the Lead): one SETTINGS screen holding every option. Two groups, one list:
+##   every start menu SETTINGS entry (content/features.json), sound and volume first, then the rest in that file's
+##   order; each takes effect as it changes (the automap when the screen closes: main.gd);
+##   under THIS GAME, on its own page, the Conveniences' three switches (scripts/game/conveniences.gd), kept with each
+##   saved game (they had their own screen on K until Jeremy's 16:45).
 ## Drawn as the start menu's SETTINGS: one line an item (hot letter white, name green, value cyan; the lit line all
-## white), the lit item's help in the box under the rope, CHANGE EXIT. Up / Down / Home / End move the light; C, Space
-## or Enter changes the lit item (the next value), Left / Right step VOLUME down / up; an item's hot letter lights and
-## changes it; E, Esc or K go back to walking.
+## white), twelve to a page (rows 4-15), the lit item's help in the box under the rope, CHANGE EXIT with NEXT and PREV
+## when they'd move. Up / Down / Home / End move the light (the page follows); C, Space or Enter changes the lit item
+## (the next value), Left / Right step VOLUME down / up; N and P page when the menu shows them; an item's hot letter on
+## the page shown lights and changes it; E, Esc or K go back to walking.
 
 signal closed
 
-## The start menu's SETTINGS items offered in the game (the others are read as a game starts).
-const ITEMS := ["sound", "volume"]
-const CONV_TITLE_GAP := 1      # blank rows between the two groups (the THIS GAME title sits in the last)
+## The start menu's SETTINGS items put first (the rest follow in content/features.json's order).
+const FIRST := ["sound", "volume"]
+const PER_PAGE := 12           # rows 4-15, above the box's rope (the start menu's SETTINGS_PER_PAGE)
 
 var _scr: GameScreen
 var _sel := 0
@@ -39,9 +42,14 @@ func open() -> void:
 ## Every line, in order: {"setting": f} for a start-menu entry, {"conv": i} for a Convenience (Conveniences.ITEMS[i]).
 func _lines() -> Array:
 	var out: Array = []
+	var rest: Array = []
 	for f in FeatureText.settings():
-		if String(f.setting) in ITEMS:
+		if String(f.setting) in FIRST:
 			out.append({"setting": f})
+		else:
+			rest.append({"setting": f})
+	out.sort_custom(func(a, b): return FIRST.find(String(a.setting.setting)) < FIRST.find(String(b.setting.setting)))
+	out.append_array(rest)
 	for i in Conveniences.ITEMS.size():
 		out.append({"conv": i})
 	return out
@@ -62,13 +70,55 @@ func _value(line: Dictionary) -> String:
 	return String(vals[v]) if v < vals.size() else str(v)
 
 
-## The screen row of line `i`: the settings from row 4, the Conveniences after a gap holding THIS GAME.
-func _row(lines: Array, i: int) -> int:
-	var n_set := 0
+func _settings_count(lines: Array) -> int:
+	var n := 0
 	for l in lines:
 		if l.has("setting"):
-			n_set += 1
-	return 4 + i + (CONV_TITLE_GAP + 1 if i >= n_set else 0)
+			n += 1
+	return n
+
+
+## The page line `i` is on: the settings twelve to a page, THIS GAME on the page after them.
+func _page(lines: Array, i: int) -> int:
+	var n := _settings_count(lines)
+	if i < n:
+		return i / PER_PAGE
+	return (n + PER_PAGE - 1) / PER_PAGE
+
+
+func _pages(lines: Array) -> int:
+	return _page(lines, lines.size() - 1) + 1 if not lines.is_empty() else 1
+
+
+## The screen row of line `i`: a settings page from row 4; THIS GAME's title on row 4, its switches from row 6.
+func _row(lines: Array, i: int) -> int:
+	var n := _settings_count(lines)
+	if i < n:
+		return 4 + i % PER_PAGE
+	return 4 + 1 + CONV_GAP + (i - n)
+
+
+const CONV_GAP := 1      # blank rows between THIS GAME's title and its switches
+
+
+## The lines on the page `page`, as indices.
+func _on_page(lines: Array, page: int) -> Array:
+	var out: Array = []
+	for i in lines.size():
+		if _page(lines, i) == page:
+			out.append(i)
+	return out
+
+
+func _menu(lines: Array) -> Array:
+	var page := _page(lines, _sel)
+	var items: Array = FeatureText.menu("settings").duplicate()
+	var at := maxi(items.find("EXIT"), 0)
+	if page > 0:
+		items.insert(at, "PREV")
+	if page + 1 < _pages(lines):
+		items.insert(at, "NEXT")
+	return items
 
 
 func _draw() -> void:
@@ -86,15 +136,16 @@ func _draw() -> void:
 	g.text(2, 2, "SETTINGS", GameScreen.WHITE)
 	var lines := _lines()
 	_sel = clampi(_sel, 0, maxi(lines.size() - 1, 0))
+	var shown := _on_page(lines, _page(lines, _sel)) if not lines.is_empty() else []
 	var title_done := false
-	for i in lines.size():
+	for i in shown:
 		var line: Dictionary = lines[i]
 		var row := _row(lines, i)
 		if line.has("conv") and not title_done:
-			g.text(2, row - 1, "THIS GAME", GameScreen.CYAN)
+			g.text(2, 4, "THIS GAME", GameScreen.CYAN)
 			title_done = true
 		var label := _label(line)
-		var lit := i == _sel
+		var lit: bool = i == _sel
 		g.text(4, row, label.substr(0, 1), GameScreen.WHITE)
 		g.text(5, row, label.substr(1), GameScreen.WHITE if lit else GameScreen.GREEN)
 		g.text(26, row, _value(line), GameScreen.WHITE if lit else GameScreen.CYAN)
@@ -115,7 +166,7 @@ func _draw() -> void:
 			for i in box.size():
 				if String(box[i][0]) != "":
 					g.text(1, 17 + i, box[i][0], box[i][1])
-	g.menu_line(24, FeatureText.menu("settings"))
+	g.menu_line(24, _menu(lines))
 	g.update()
 
 
@@ -147,6 +198,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var line: Dictionary = lines[_sel]
 	var letter := OS.get_keycode_string(key).to_upper() if key != KEY_NONE else ""
+	var page := _page(lines, _sel)
 	if event.is_action("ui_up"):
 		_sel = (_sel + lines.size() - 1) % lines.size()
 	elif event.is_action("ui_down"):
@@ -162,8 +214,13 @@ func _input(event: InputEvent) -> void:
 			_change(line)
 	elif event.is_action("ui_accept") or key == KEY_C or key == KEY_SPACE:
 		_change(line)
+	elif key == KEY_N and "NEXT" in _menu(lines):
+		_sel = _on_page(lines, page + 1)[0]
+	elif key == KEY_P and "PREV" in _menu(lines):
+		_sel = _on_page(lines, page - 1)[0]
 	else:
-		for i in lines.size():
+		# A hot letter picks among the page shown (N and P page when the menu has them), as the start menu's SETTINGS.
+		for i in _on_page(lines, page):
 			if letter.length() == 1 and _label(lines[i]).begins_with(letter):
 				_sel = i
 				_change(lines[i])

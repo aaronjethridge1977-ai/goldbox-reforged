@@ -5355,7 +5355,12 @@ func _layout() -> void:
 func _open_settings() -> void:
 	if _settings_screen == null:
 		_settings_screen = GameSettings.new()
-		_settings_screen.closed.connect(func() -> void: _show())
+		# P198 (main chat 253): every SETTINGS entry is here now; the automap's switch is read as a game starts, so read
+		# it again on the way back (the others are read where they're used).
+		_settings_screen.closed.connect(func() -> void:
+			_automap.enabled = Automap.load_enabled()
+			_automap.queue_redraw()
+			_show())
 		add_child(_settings_screen)
 	_settings_screen.open()
 
