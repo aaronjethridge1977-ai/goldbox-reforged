@@ -1316,6 +1316,53 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 162 (2026-12-12): the gate and the ending: Silver Blades done
+
+- Lab `~/gbr/player_lab/p162/` (copied from p161). Film `film/end/` (`e.txt`, frames; shots `gate.png`, `mayor1.png`,
+  `temple.png`). Sheets at the end: `final_sheets.txt`.
+- **Before the gate:** TOMAS's Shield +4 readied in place of the Wand of Lightning (`ready.py TOMAS '#4' '#7'`, AC -7);
+  TOMAS's two Cure Critical and three Cure Serious, ALWYN's two Cure Serious and Cure Light (VALA 44 -> 79, GARRET 83 ->
+  105, KELVAN 78 -> 99): `p162a_99_healed`; `rr2.sh` (refill and the memorizing rest, unbroken, try 1), ALWYN's Heal on
+  VALA (103/106): **`p162b_99_ready`** ((1,2)).
+- **The ending's script (*code*):** the Vault's win (ECL3 99 0x8612) sets **[4CD9] = 1, the game won**, before the gem
+  texts. The gate (0,0) (0x88B4, picture 95): Y sets [4C62] = 12 and loads ECL 33 (the Well). The Well's town portal
+  ((1,1)) leads to New Verdigris (3,0). In town (ECL1 16) every building checks [4CD9]: the mayor's house (cell id 7,
+  0x8FA8 -> 0x9121, once: [4C10]) gives the last speech; the tavern, the shops, the temple, the hall and the houses
+  give the celebration texts below. **No end screen, no credits, no export prompt:** after the mayor's speech the game
+  goes on in town (ECL1 16 0x9AF1: back to walking). The training hall and the temple are closed from now on (their
+  keepers 'out dancing').
+- **Played (film `film/end`):** (1,2) `W` (0,2), `N` (0,1), `N` (0,0): **'HERE STANDS A GLOWING GATEWAY. DO YOU
+  ENTER?'** Y -> the Well (12,12) (`p162c_33_well`). `GEO=GEO1 BLK=33 tgo.sh 1 1` (the (7,1) portal's YES/NO answered
+  NO on the way, then avoided) -> (1,1) 'A PORTAL RISES BEFORE YOU. DO YOU STEP INTO IT?' Y -> town (3,0). `W` to
+  (2,0), the mayor's house: **'YOU HAVE DONE ALL WE WISHED THAT YOU WOULD. YOU WILL BE HEROES HERE FOREVER. JOIN THE
+  CELEBRATIONS. STAY IN TOWN FOR AS LONG AS YOU'D LIKE. THE PEOPLE WILL CELEBRATE UNTIL YOU LEAVE FOR YOUR NEXT
+  ADVENTURE.'** (picture 80; Enter -> walking): `p162d_16_mayor`. No wanderer anywhere on the way.
+- **The town's won-state texts** (seen unless marked *code*): the street (5,6): 'TOWNSMEN RUSH UP, SHAKE YOUR HAND AND
+  SHOUT FOR JOY.'; the tavern (10,6): 'A WILD PARTY IS GOING ON. DRINKS POUR FREELY.' then 'YOU AWAKE WITH AN ACHING
+  HEAD IN THE MAYOR'S HOUSE.' (the party is put at (3,3)); the temple (10,9): 'THE BUILDING IS EMPTY. THE PRIESTS AND
+  MOST OF THE TOWNSMEN ARE OUT DANCING IN THE STREET.'; the same line with THE SHOP KEEPER (shop, Vault/trader), THE
+  TRAINING MASTER (the hall), THE FAMILY (houses, the old man's) (*code*, 0x9A4D). The game offers no save of its own:
+  **saved in camp, slot H: `p162e_16_ending`** (town (10,9), 21:31; the final state).
+- **The final party** (`p162e_16_ending`; readied gear; XP after the Vault):
+
+  | Member | Class, level | HP | AC | XP | Readied |
+  |---|---|---|---|---|---|
+  | VALA | human fighter 15 | 103/106 | -8 | 2,558,574 | Silver Long Sword +3, Chain Mail +3, Silver Shield +3, Cloak of Displacement +2 |
+  | KELVAN | human ranger 14 | 99/100 | -4 | 1,880,599 | Scimitar +4, Plate Mail +5, Gauntlets of Ogre Power, Cloak of Displacement, Eyes of Charming, Mirror, 30 Arrows +1 |
+  | DURGIN | dwarf fighter/thief 9/14 | 57/59 | -3 | 961,605 | Scimitar +5, Plate Mail +4, Girdle of Giant Strength, Cloak of Displacement, Periapt of Health, Stone of Good Luck, Mirror |
+  | GARRET | human fighter 15 | 105/108 | -9 | 2,239,424 | Silver Long Sword +5, Banded Mail +5, Silver Shield +5, Girdle of Giant Strength, Boots of Speed, Ring of Fire Resistance, Cloak of Displacement |
+  | NESSA | human magic-user 15 | 60/60 | -3 | 2,290,810 | Bracers AC 2, Ring of Protection +3, Ring of Wizardry, Cloak of Displacement, Wand of Paralyzation, Mirror |
+  | TOMAS | human cleric 15 | 60/61 | -7 | 2,011,685 | Flail +4, Plate Mail +3, Shield +4, Ring of Invisibility, Cloak of Displacement |
+  | ALWYN | human cleric 15 | 76/76 | -8 | 2,018,812 | Mace +4, Plate Mail +3, Shield +5, Cloak of Displacement |
+
+  Carried (not readied): wands of Fireballs (KELVAN, NESSA), Ice Storm (DURGIN, NESSA x2), Lightning and Paralyzation
+  (TOMAS); Extra Healing potions (KELVAN 2, DURGIN 4, GARRET 1, ALWYN 1), Speed and Giant Strength potions (GARRET,
+  ALWYN), Invisibility (DURGIN 2), the Elixir of Youth (KELVAN), Necklace of Missiles (ALWYN), Scroll of Protection
+  from Dragon Breath (NESSA), the Dreadlord's Ring +3 (NESSA) and Cloak +2 (TOMAS), scrolls, spare Bracers. Every
+  pack at 16 items. (A ninth file, SIR DERIC, is in the save folder, not in the party.)
+- **Tries this run:** none (no fight). No difference from the original needing a code change. **Silver Blades done**
+  (the Lead's stop: Pools not started).
+
 ## Player 161 (2026-12-12): the Dreadlord, the Lead's change 4 (spread the damage)
 
 - Lab `~/gbr/player_lab/p161/` (copied from p160).
