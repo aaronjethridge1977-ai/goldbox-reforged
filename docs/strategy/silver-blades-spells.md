@@ -18,15 +18,15 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    spells of 3rd level and up, and the druid's: BEGINS CASTING, then the aim later in the round. **A member hit before
    his turn gets no CAST at all that round.** Cast from the back row, early. At once: magic-user 1st and 2nd level,
    Dimension Door, Globe of Invulnerability, Delayed Blast Fireball, Power Word Stun, and the cleric's Heal.
-2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Cast before the lines meet,
-   or on the doorstep.
-3. **Prayer sits on the caster** (Pool's rule; Silver Blades' code **open**): keep him standing and in sight of the
-   fighters.
+2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines
+   meet. Mass Invisibility cast on the doorstep covers everyone, with no time limit.
+3. **Prayer lands on the members it reaches, not on the caster** (unlike Pool's). Whether it ends when the caster
+   falls is **open**: keep him standing as a caution.
 4. **The globes stop our spells too.** A Minor Globe (levels 1-3) or Globe of Invulnerability (1-4) cancels friendly
    buffs on its member: **buff first, globe last.** Ice Storm passes a Minor Globe; Delayed Blast Fireball passes both.
 5. **No ally inside an area spell:** Fireball radius 3, Ice Storm radius 2, Cloudkill 3x3 (members of 7 HD and more
-   stand in it unharmed), Lightning Bolt's line (it bounces back off walls, the caster too). **Death Spell kills our
-   own of 8 HD or less inside it.**
+   stand in it unharmed), Lightning Bolt's line (it bounces back off walls, the caster too). **Death Spell may kill
+   our own of 8 HD or less inside it** (**open**: the Journal says opponents; the code not checked for allies).
 6. **A held member dies to the next blow.** The Banite priests open with Hold Person: hold or kill the priests first,
    and whatever stands beside a held member; reload when round 1 leaves one held beside a foe.
 
@@ -35,8 +35,8 @@ learning and memorizing: `silver-blades-plan.md` section 4.
 2. **What do the casters know but haven't memorized?** Read each book and scroll against the fight ahead
    (2026-12-12: Mass Invisibility, Silence and Disintegrate were known and unused). A scroll casts with no level check.
 3. **Which spell beats each foe here, and which fail?** Section 9.
-4. **Long buffs in camp, short ones held for the pivotal round** (sections 2 and 3). **Haste can't be cast in camp
-   here.**
+4. **Long buffs in camp, short ones held for the pivotal round** (sections 2 and 3). **Haste is castable in camp but
+   short (3 + 1 a level): cast it on the doorstep.**
 5. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger: a step is 1 minute, 10
    with SEARCH on (2026-12-12: 15 steps with SEARCH on to the Golden Warrior, and every buff had run out). **SEARCH off
    for the last approach; cast on the doorstep; the globes last.**
@@ -57,17 +57,21 @@ learning and memorizing: `silver-blades-plan.md` section 4.
 2. **Bless** doesn't reach a member adjacent to a monster when cast. *book* (Journal p.21) + *code* (Pool's and Curse's
    handler). **Mass Invisibility** in a fight skips anyone with a foe beside them; cast before a known fight it has no
    time limit and covers everyone. *the Lead, 2026-12-12*
-3. **Prayer:** Pool's and Curse's code put it on the caster with a 6-square reach in sight. Silver Blades' **open**.
+3. **Prayer:** in Silver Blades it goes through the normal spell-target code, the caster's side and level stored in
+   the effect, and lands on each member it reaches. *code* (the rebuild's SpellPrayer, the Lead 2026-12-12) + *seen*
+   (Player 159's film g21: "VALA / DURGIN / NESSA / ALWYN IS AFFECTED BY PRAYER"). Whether it ends when the caster
+   falls: **open**. (Pool and Curse put it on the caster: their primers.)
 4. **Globes:** *code* (`silver-blades-plan.md` section 4).
 5. **Areas:** Fireball radius 3 (area byte 11), Ice Storm radius 2 (10), Cloudkill the 3x3 round its cell. *seen* +
    *code* (Player 132). Cloudkill: 4 HD or less die, 5 HD save at -4, 6 HD save, 7 HD and up untouched. Death Spell: no
-   save, no magic resistance, 8-160 hit-dice points, 9 HD and up immune, our own of 8 HD or less inside it die. *code*
+   save, no magic resistance, 8-160 hit-dice points, 9 HD and up immune. *code* Whether it kills our own of 8 HD or
+   less inside it: **open** (the plan's reading; the Journal says opponents).
 6. **Held members:** *seen* (Players 133, 155).
 
 ## 2. Before the fight (in camp, on the doorstep)
 
-Durations from the game's table (minutes). Haste is marked "camp and fight" in the table, but **the game refused it in
-camp** (*seen*, Player 134): cast it in round 1.
+Durations from the game's table (minutes). **Haste is castable in camp** (*seen*, Player 159, film g21, frames
+0067-0070: NESSA CASTS HASTE, NESSA and ALWYN ARE HASTENED); it is short (3 + 1 a level): cast it on the doorstep.
 
 | Spell | Class, level | Lasts | Notes |
 |---|---|---|---|
@@ -90,7 +94,7 @@ camp** (*seen*, Player 134): cast it in round 1.
 |---|---|---|
 | Haste (MU 3) | 3 + 1 a level | the caster's level of members; whether it ages a year here (the Journal says so) is **open** |
 | Bless (C 1) | 6 | before contact (rule 2) |
-| Prayer (C 3) | 1 a level | keep the caster up (rule 3) |
+| Prayer (C 3) | 1 a level | on the members it reaches (rule 3); keep the caster up as a caution |
 | Spiritual Hammer (C 2) | 1 a level | a magic weapon at range |
 | Dispel Evil (C 5) | 1 a level | AC 7 better against summoned evil; a hit dispels the summoned one unless it saves *book* |
 | Slow (MU 3) | 3 + 1 a level | the caster's level of foes; cancels their Haste |
@@ -100,7 +104,7 @@ camp** (*seen*, Player 134): cast it in round 1.
 | Spell | Takes | Rules |
 |---|---|---|
 | **Hold Monster** (MU 5) | up to 4 creatures of any kind | save -3 on one, -1 on two, 0 on three or four: **one target for the best odds**; the red dragons and storm giants fall to it *code* + *seen* |
-| Hold Person (C 2 / MU 3) | up to 3 / 4 | the same save modifiers; **which foes it takes is open:** the plan reads non-humans as immune, Player 133 read no race test (it works on the Black Circle's men, Banite priests, Dread Guards, Fire Knives either way) |
+| Hold Person (C 2 / MU 3) | up to 3 / 4 | the same save modifiers; **probably no creature-type test** (*code*: the rebuild's SpellHold has none, as Player 133 read; the plan read non-humans as immune); target selection might still filter: Combat to confirm. It works on the Black Circle's men, Banite priests, Dread Guards and Fire Knives either way |
 | Sleep (MU 1) | 4d4 hit dice | nothing of 5 HD or more *book* |
 | Stinking Cloud (MU 2) | the 2x2 from the aim | a short range: mind our own *book* |
 | Cloudkill (MU 5) | 3x3 | rule 5 |
@@ -110,7 +114,7 @@ camp** (*seen*, Player 134): cast it in round 1.
 | Fear (MU 4) | its area flee | *book* |
 | Fumble (MU 4) | one | can't move or attack; on a save, slowed *book* |
 | Charm Monster (MU 4), Charm Person (MU 1), Charm Person or Mammal (druid 2) | | charm lasts 60 + 60 a level *code* (table) |
-| **Silence 15'** (C 2) | the target (the Journal adds those beside him) | **open: the Player's DOSBox test of 2026-12-12 decides**; either way it stops a caster |
+| **Silence 15'** (C 2) | the target (the Journal adds those beside him) | **open until Player 159's test (try g30: TOMAS's Silence on KELVAN beside the foe) reports.** Then: if the Journal is right, cast it on our own fighter standing beside their casters; if the code is right, on each enemy caster, a save each |
 | Feeblemind (MU 5) | one | no spells; only Heal or the town temple's HEAL lifts it *seen* |
 | Sticks to Snakes (C 4) | one | no movement or casting *book* |
 | Faerie Fire (druid 1) | one | outlines the invisible, +2 to hit it *book* |
@@ -145,13 +149,13 @@ camp** (*seen*, Player 134): cast it in round 1.
 
 | Item | The Journal | The game |
 |---|---|---|
-| Haste | castable before a fight | refused in camp (*seen*) |
+| Haste | castable before a fight | castable in camp (*seen*, Player 159, film g21); short (3 + 1 a level): cast on the doorstep |
 | Silence 15' | the target and everyone beside him | the target only (Pool's code; Silver Blades: the Player's test) |
-| Hold Person | humans and the like | open (see section 4) |
+| Hold Person | humans and the like | probably no type test (*code*: the rebuild's SpellHold has none); Combat to confirm |
 | Haste's ageing | a year a cast | open |
 | Ice Storm | 3-50 in the scan | 3d10 (Curse's code; 3-30 in silver-blades.md's reading) |
 
-For Combat (DOSBox): Silence's reach, Hold Person's race test, Haste's ageing, Prayer's reach, Barkskin's time,
+For Combat (DOSBox): Silence's reach (Player 159's test), Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
 Entangle in a 3D area.
 
 ## 8. Before every hard fight: the spell check
@@ -161,13 +165,16 @@ long buffs in camp and short ones held; the clock from the casting to round 1 (S
 is 10 minutes with it on); who casts from where and who goes first if the foes act first; area spells clear of our own;
 wands and necklaces to the non-casters; after two losses, the untried counters named.
 
+**A story NPC acts on her own:** VALA breaks her own invisibility and can't be told where to stand: plan as if she is in
+contact from round 1. Her death isn't a failure if she can be raised. *Jeremy* (2026-12-12)
+
 ## 9. By foe
 
 From `silver-blades-plan.md` section 4's table (*code*: the monster records MON1CHA/MON1SPC) and the Player's fights.
 
 | Foe | Use | Don't |
 |---|---|---|
-| **Banite priests and clerics** (human; they open with Hold Person) | **hold them first** (Hold Person or Hold Monster); Protection from Evil on the front (+2 saves against their Holds); Fireball, Ice Storm; kill whatever stands beside a held member | Death Spell, Cloudkill (12 HD) |
+| **Banite priests and clerics** (human, cleric 12, 72 HP; they open with Hold Person) | **hold them first** (Hold Person or Hold Monster); **Mass Invisibility on the doorstep** (invisible members can't be aimed at by their Holds); Silence once the test reports (section 4); Protection from Evil on the front (+2 saves against their Holds); Fireball, Ice Storm; kill whatever stands beside a held member | Death Spell, Cloudkill (12 HD) |
 | Black Circle men, Dread Guards, Fire Knives (poison blades: save or die) | Hold Person; strike the held | melee with the unheld Fire Knives |
 | **BC lords, legionaires, legion wizards** (act first, close at once) | wands and necklaces from every non-caster; Haste, Prayer, Hold Monster in round 1; the wizards save against most holds: damage them | waiting a round |
 | **Red dragon hatchlings** (eight, three attacks) | Resist Fire on all first; Cloudkill or Death Spell on a clump; Fireball | blades alone |
@@ -182,7 +189,7 @@ From `silver-blades-plan.md` section 4's table (*code*: the monster records MON1
 | Umber hulks | Hold Monster; damage | Death Spell |
 | Lizard men, the Lizard King and his snakes | Cloudkill, Sleep, Death Spell; Fireball and Ice Storm on the snakes before they close; Neutralize Poison memorized | |
 | **The Dreadlord** (18 HD, 135 HP) | Globe of Invulnerability on every magic-user before the door (stops all his spells but Hold Monster); **Magic Missile**; Disintegrate or Flesh to Stone (scrolls); Feeblemind; Harm; weapons, backstab | fire, cold, lightning, sleep, charm, fear, hold, poison, Death Spell, Slay Living, Stinking Cloud |
-| The Golden Warrior's band (Dread Guards, medusae, Banite priests) | Hold Person on the priests and Dread Guards; mirrors; on the Warrior Hold Monster unless his record proves him human (**open**) | |
+| The Golden Warrior's band (the Warrior: fighter 15, 120 HP; dread guards: fighters 13, 78 HP; Banite priests: clerics 12, 72 HP; medusae 6) | Hold Monster takes the Warrior either way; Hold Person too if it has no type test (section 4); Hold Person on the priests and Dread Guards; mirrors | |
 | Sargatha's horde (cockatrices, storm giants, medusae, Banite priests, dread guards) | Hold Monster on the storm giants first; the priests' Holds next | |
 
 A foe not listed: read its record (creature type, size, hit dice, immunities) as Pool's primer section 9.1 does, once
