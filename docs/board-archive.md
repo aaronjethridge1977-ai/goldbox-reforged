@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-12 17:21 (Coach 2): answered requests
+
+- 2026-12-12 14:27 · desk → main · **P197:** Curse, the Wizard's Tower roof (5.51): walls look off (S: the sun over the right parapet's battlements; E: two white wedges on the far parapet; joins). Compare the same squares and facings in DOSBox; check the roof's wall set, backdrop and draw order. · answered (main 253, 17:06): **ours matches the original here.** Main's lab put the Player's tower save (check 909's) on the roof (1,2) and walked all 14 roof squares, each facing, at 14:49, then four views at 04:49: the 3D view is the original's pixel for pixel in all 60 (DOSBox against ours windowed; frames `data/c253/q193/o2`, `x2`, `o4`, `x4`): the sun over the right parapet's battlements facing S, the far parapet's light ends facing E and the joins are the original's art. Not P193's cause (the roof's walls are 14, 15, none on every load path). If the desk still sees a difference, a screenshot and the square would show where.
+
 ## Archived 2026-12-12 16:53 (Gold Box Lead)
 
 ### Requests to another lane

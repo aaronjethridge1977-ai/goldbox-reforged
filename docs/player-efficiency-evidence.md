@@ -158,8 +158,40 @@ unbuffed **and** repeated): the totals don't add up.
   re-reading the whole context. **M**, broken rests: the rest square and length are the Player's choice; the ECL shows
   where the area's wandering checks run (Player 152 found ECL3 82's rests fail most of the time).
 
+### 4a. The guide's ranking, and what is built (Coach 2, 2026-12-12)
+
+The guide ranked the fixes from this section (`docs/player-efficiency-method.md` section 7): (1) the door check, (2)
+the one-call wait, (3) rests where rests hold, (4) the loadout file and a full rest, (5-6) one status function, walker
+and ledger, (7-8) plans from the primers and the gear check (Player method, no build), (9) one lab (folded into the
+shared tools). Jeremy approved building the Coach's 1-3 (the Lead, 16:52), which cover the guide's 1, 2, 4, 5 and
+the half of 3 that needs no area reading. Built and tested in `~/gbr/player_lab/shared/` (README there), in a lab copy
+(`player_lab/coach2/`, its own DOSBox on :95, the Player's saves p161f, p162b, p162e copied in), never in the Player's
+slots:
+
+| Fix | Tool | Tested (Silver Blades, the lab) |
+|---|---|---|
+| L: one call per job | `wait.py` | a walk in the background waited on in one call: back in 16 s at its result line; a timeout returns 1 |
+| E, F, J: one status, one walker, one copy | `opx.py`, `walk.py` | New Verdigris 10,9 -> 6,6: 7 steps, one town text answered, 7 minutes by the screen's clock; ECL3 99 1,2 -> stopped at the hydra lock's YES/NO after the door's text (exit 11), as it should |
+| A, B, M: the loadout, a rest that fills and keeps the queue | `camp.py`, `rest.py` | after the Vault (p161f): TOMAS with BLESS waiting and CURE LIGHT WOUNDS spent, ALWYN's HEAL spent: both chosen, the queue kept, REST at the game's own 7:30, every loadout slot ready: **37 s real** (the baseline's unbroken rest: 8-9.5 min); `--full` (FIX, then fill, then REST 11:15): one call; two breaks logged on a square -> exit 4, move |
+| C, G, A: the door check | `door.py` | flagged Bless (6 min) against an 8-step walk, FBSAFE 1 with Fireball and Ice Storm, the spent slots; after the full rest, only what was true: **TOMAS's free 2nd-level slot that the Player's list never filled** (finding A's "TOMAS's Silence never refilled") and the buffs not yet cast |
+
+**Two things the tests showed.** (1) **The rest's real cost was the tooling, not the game:** the game rests 7-11 hours
+in seconds; the baseline's 8-9.5 minutes were mostly the old refill reading every CAST page and a fixed 200 s wait, and
+`rr.sh` added a whole day to every rest (R D A R), four times the exposure to wanderers the slots needed: likely part of
+M's 95 broken rests. `rest.py` rests the game's own REST TIME (the time the chosen spells need). (2) **Bless lasts 6
+minutes in Silver Blades** (Prayer 15, Haste 18, the Globes 15, Protection from Evil 45, Resist Fire / Cold 150): the
+effect durations read from memory, so the door check counts each buff's minutes against the walk instead of guessing.
+
+**Rank 3's other half, the quiet square:** `restmap.py` evaluates each area's on-rest script square by square (the
+rule, *code*, read twice in the Pools rebuild, the rest loop and the camp menu: every <period> 5-minute steps a d100
+against <chance>; Pools' script sets them in [002B] and [002C] from the square's map byte). Pools' ECL1: Phlan (16)
+refuses REST on 171 squares, breaks within minutes on 79 and is quiet on 6 (12-13,11-13); blocks 21, 26, 32, 64 have
+quiet squares; 30 blocks depend on a quest variable (named, not guessed). The square byte's reading is from the
+scripts' own use: **to confirm in DOSBox at the Pools run's first rest** before anything is decided on it.
+
 ## 5. Open (to measure in the Pools run)
 
 - Per-try usage for the planning between tries (the ledger will carry the plan change's time).
 - The broken-rest count per area, with the rest square and hours, to test M's fix.
-- How many polls a fight costs once the shared walker waits in one call.
+- How many polls a fight costs once the shared walker waits in one call (`wait.py`).
+- Real minutes per rest with `rest.py` (lab: 37 s after the Vault) and the broken rests per area at the game's own REST TIME.
