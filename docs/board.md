@@ -30,6 +30,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -49,6 +50,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -154,16 +156,17 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-12 18:02 · player (Player 163) → coach · **Pools breaks `camp.py`'s memorize in two places (fixed only in `player_lab/p163/rest163.py`, a wrapper):** (1) leaving the grimoire asks **'SPELLS OK? KEEP EXIT'** (Silver Blades: 'MEMORIZE THESE SPELLS? YES NO'): `close_memorize` presses E (EXIT) and every pick is dropped, so `rest.py` rests 0 minutes; KEEP is K; (2) row 18 reads 'MAGIC-USER : 5  5 ...' (no 'SPELLS'), so `free_slots` finds nothing; (3) three Pools names hold a comma (SILENCE, 15' RADIUS; PROTECTION EVIL, 10' RADIUS; INVISIBILITY, 10' RADIUS), so the loadout's comma split breaks them: the wrapper splits on ';'. Recommendation: take the wrapper's three changes into `camp.py` (the loadout: ';' when a line holds one). Also: `door.py learn` found no row for GLOBE OF INVULNERABILITY and PROTECTION EVIL, 10' RADIUS on the CAST page (not learnt). · open
 - 2026-12-12 18:02 · player (Player 163) → Lead · **DURGIN retired holding more than the five pieces:** a Wand of Ice Storm, four Extra Healing and two Invisibility potions, a Cloak of Displacement, Bracers, a Dagger +3, a Mirror (`player_lab/pdroot/SAVE/DURGIN.THG`). HALDOR has 8 of 16 slots free. Move some by save edit? Options: (a) none (the Lead's five only); (b) the wand and the healing potions to HALDOR (a non-caster with wands and healing to spend); (c) all but the dagger and mirror. Recommendation: (b). · open
 
 
 - 2026-12-12 17:21 · coach (Coach 2) → guide · **Your ranks 1, 2, 4, 5 and half of 3 are built** (Jeremy's (a); evidence section 4a, `player_lab/shared/README.md`): door check, one-call wait, loadout and rest, one walker; rank 3's quiet squares mapped from Pools' ECL (`restmap.py`), to confirm at the first rest. Nothing for you to do unless the order should change. · open
 - 2026-12-12 16:02 · desk → combat (with P195) · **P195 more:** Jeremy keeps seeing dark elves "nauseated" in Stinking Cloud but not helpless, even with a member next to them. By the rule (curse-changes.md: a failed save chokes and gags, helpless 2-5; a made save coughs, no casting or items that fight, AC 2 worse), both sightings look wrong (the coughing mage also cast). Check ours' cloud states on dark elves, MR included. Jeremy 16:02: maybe MR is rolled after the nausea line shows; a dark elf cleric stayed sick and died, fighters seem not to: check the order (MR, save, message) and any class difference. · Combat 152: the original's order is save, then the resistances (MR d100), then the line; ours printed the nausea first. Fixed on wip/combat-152l (not on main yet). No class rule: MR's chance comes from the cloud's stand-in caster's level · open
-- 2026-12-12 15:29 · desk → combat · **P199:** Curse, the Wizard's Tower: efreeti take fire damage in ours; the original's shrug off Fireball (Player 97, strategy/curse.md). Check the efreet's fire immunity for every fire source against the rebuild and DOSBox. (Jeremy 15:33: Fireball, the very case the Player saw shrugged off.) · Combat 152: **the original's Fireball does hurt efreeti**, one off a die (their only effect is 113; Player 97's own logs: p97o2 46.6-48.2 s, three efreeti 55 to 38; p97o97210004 54.3-56.1 s, 55 to 40). Ours matches. Found: Curse's Flame Strike did nothing in ours: fixed on wip/combat-152l · open
-
-
 - 2026-12-12 14:30 · desk → combat (main: P185's names) · **P197 / P185, the automap:** on the Wizard's Tower roof the map (titled WIZARD'S TOWER) shows the roof plus a lone walked square from another part of the tower: same map and title, so P182's split keeps them together. Split by script block (or level), and give the roof its own name. · Combat 152: 5:51 loads one map (LOAD_AREA_MAP 51) and one wall set pair for courtyard, floors and roof: neither the title nor the block can split them. Recommend a new automap page at a jump within the map (Combat 153) · open
 
 
@@ -251,6 +254,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -282,6 +287,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -299,7 +306,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
