@@ -42,9 +42,9 @@ Nothing in the drive scripts compares a buff's duration with the walk. *seen* (t
 
 **D. The same plan, tried again and again.** The Golden Warrior: 25 fights over Players 156-158 with the same plan
 files and the same opening, 1 clean win; the Lead's "ten more tries" ran twice. A replay with the same idle keys didn't
-repeat the clean win (the dice don't follow the keys), so repeating the plan only samples the dice. The same shape at
-Sargatha (Player 155: five identical-plan losses, then a plan change won on try 10 of Player 156). *seen* (Players
-155-158)
+repeat the clean win (the dice don't follow the keys), so repeating the plan only samples the dice. Sargatha shows the
+other side: five losses with one plan (Player 155), then a real change (no fire, `plan98f`) won at its first try (d5,
+thrown away by the misread in E) and again at d10. *seen* (Players 155-158)
 
 **E. Wins thrown away by misreading the result.** Two clean wins were reloaded as losses: Sargatha's d5 (status 4,
 unconscious, read as dead) and the Golden Warrior's g6 (status 5, dying, which the game turns to unconscious when the
