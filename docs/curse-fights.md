@@ -47,8 +47,8 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 3.17 | AA8E | table |  | , 17]  MOANDER FANATICS ATTACK! |
 | 3.17 | ABDF | set | 17, 10; 28, 5; 25, 5 | YOU ARE ATTACKED BY A LARGE FORCE OF  / CULTISTS IN A LAST-DITCH EFFORT TO STOP YOU. / KAHEE-LEEEEE!!!!! |
 | 3.18 | 9F0E | set: **check 1123** (Combat 140) | 25, 3; 30, 2 | SHAMBLING MOUNDS AND SLUGS ATTACK! |
-| 3.18 | 9FFF | table |  | , 17]  MOANDER FANATICS ATTACK! |
-| 3.18 | A548 | table |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
+| 3.18 | 9FFF | table: **check 1291** (Combat 151: the rest's interruption after Mogion's fight, [4C2D] 1; 1012's start patched, 12,4, REST, dice 22222222; DOSBox mf151b, won; found the Protection 10' aura, Rule changes; one draw parts on its die size, a cultist's "who to hit" d3 in the original, d1 in ours, same pick) |  | , 17]  MOANDER FANATICS ATTACK! |
+| 3.18 | A548 | table (a one-shot set fight, 8BBD via [4C0D]: YOU ARE ATTACKED BY CULTISTS OF MOANDER; no check yet) |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
 | 3.18 | B05D | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 25, 5; 24, 1; 17, 6 |  |
 | 3.18 | B14B | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
 | 3.21 | 9E6D | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
