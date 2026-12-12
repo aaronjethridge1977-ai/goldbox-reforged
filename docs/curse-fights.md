@@ -51,21 +51,21 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 3.18 | A548 | table (a one-shot set fight on event 10's squares, 8BBD, [4C0D] 0: YOU ARE ATTACKED BY CULTISTS OF MOANDER; Combat 151: from 1012's start with [4C2D] 1, 12,4: E, the locked door at 13,4 BASHed to 14,4; DOSBox ma151b (22222222) won; ours parts at draw 2390 of 3022: in ROUND 5 ours gives TOMAS the turn at 2272 where the original gives DURGIN (its keys), and at 2390 the original runs a computer turn (d4, d7, d7, d2) where ours runs DURGIN's; ALWYN held in both; holds HOLD=2272 / 2390 didn't stop (ma151c, ma151d); no check yet, open) |  | , 17,27, [6E7A], 27,28, [6E7B], 28] |
 | 3.18 | B05D | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 25, 5; 24, 1; 17, 6 |  |
 | 3.18 | B14B | set: **check 1012** (Combat 136); **1199** (Combat 144: Alias alive, a body cured) | 26, 3 | THE THREE PSUEDOPODS OF MOANDER THAT HAD MADE  / IT ACROSS SUDDENLY SPROUT HUNDREDS OF MOUTHS, ALL  / SCREAMING, 'YOU HAVE KILLED ME!' / THE OOZING MO |
-| 3.21 | 9E6D | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
+| 3.21 | 9E6D | table: **check 1294** (Combat 151: Voonlar's war-blasted section, check 1206's original end save (8,12 W), camp and REST, dice 22222222: YOU SPOT MONSTERS, vegepygmies; DOSBox r21151a, won) |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
 | 3.21 | A00F | set: check 1254 (Combat 146: the ruins' second story roll, from 785's start with mog_strong) | 25, 3 | YOU HEAR A MOANED CHANT. 'MOANDER...MOANDER.' / SUDDENLY, THE PLANT LIFE WHIPS ABOUT IN A FRENZY  / AND FORMS INTO HIDEOUS SHAPES THAT REACH FOR YOU. |
 | 3.21 | A16F | set: check 1255 (Combat 146: the third story roll; 785's start with [4C26] 2, [4C06] 0) | 26, 1 | HEAP. ONCE AGAIN, FLESH BEGINS TO CHANGE AND FLOW. THIS  / TIME, ONLY ONE PLANT THING IS FORMING, BUT IT IS VERY  / LARGE. |
 | 3.21 | A25A | set: check 1256 (Combat 146: the Red Plumes' branch, first story roll, ATTACK; 788's start with [4C28] 0, [4C06] 0, mog_strong) | 16, 8 | ZHENTIL KEEP. |
 | 3.21 | A2F6 | set: check 1256 (Combat 146: the second story roll, the Zhentrim, ATTACK) | 19, 1; 20, 4 |  |
 | 3.21 | A369 | set: check 1257 (Combat 146: the third story roll; 788's start with [4C28] 2, [4C06] 0, mog_strong) | 16, 4; 17, 8 |  |
-| 4.32 | A0FA | table |  | , 33,32, [6E7C], 32] |
-| 4.32 | A270 | table |  | , 34,32, [6E7C], 32] |
-| 4.32 | A689 | set | 32, 10 | THE REST OF THE GUARDS DRAW THEIR WEAPONS AND ATTACK. /  YOU DRAW YOUR WEAPONS AND WADE INTO THE FRAY. |
+| 4.32 | A0FA | table: **check 1297** (Combat 151: the streets from check 1195's start, dice 33333333, Left, Up, Right, Up, Up: YOU SEE MAGES AND SOLDIERS, COMBAT; DOSBox zk151a, won) |  | , 33,32, [6E7C], 32] |
+| 4.32 | A270 | table: **check 1298** (Combat 151: the streets from check 1195's start, dice 77777777, Left, Up, Right, Up, Up, Down, Up: SOME PRIESTS OF BANE APPROACH, COMBAT; DOSBox zp151a, won) |  | , 34,32, [6E7C], 32] |
+| 4.32 | A689 | set: unreachable in the original (the pickpocket scene: PARTY_CHECK [7CA5] answers nothing, diff-checks "4.32's pickpocket"; Combat 151) | 32, 10 | THE REST OF THE GUARDS DRAW THEIR WEAPONS AND ATTACK. /  YOU DRAW YOUR WEAPONS AND WADE INTO THE FRAY. |
 | 4.32 | B254 | set: check 1251 (Combat 146: the temple front, main 243's st_tmpl) | 32, 8; 34, 5 |  |
 | 4.32 | B2EE | choice: check 1251 (Combat 146: DO YOU DO SO? NO) | 32, 13; 34, 8 | DO YOU DO SO? |
 | 4.32 | B4A0 | set: **check 1191** (Combat 143; from check 1180's end, one step N into the magistrate's office, STAY; LEAVE at the second wave) | 32, 15 | HEY YOU! GET OUTA THE MAGISTRATES OFFICE! / THE GUARDS ATTACK! |
 | 4.33 | 9F2F | table: **checks 1181, 1185** (Combat 143; from check 892's end, [4A0E] patched 0: event 2 at 2,11 on map 32, YOU ARE ATTACKED BY THE PRIESTS OF BANE) |  | , 34,32, [6E7A], 32,72, [6E7B], 72] |
 | 4.33 | A663 | table: **check 1202** (Combat 144: PARLAY HAUGHTY, DO YOU ATTACK? NO, WAIT, REINFORCEMENTS ARRIVE); **check 1185** (Combat 143; seed 22222222: the patrol roll at 2,12, THE PRIESTS APPROACH CAUTIOUSLY, COMBAT; after 9F2F, SPOTTED BY A PATROL at 2,13; found that Curse's EXIT at a multi-pick aim with nobody picked asks ABORT SPELL? at once) |  | , 32,34, [6E7A], 34,72, 1, 72] |
-| 4.34 | A538 | set | 41, 10; 39, 1; 40, 1 | THEY ATTACK! |
+| 4.34 | A538 | set: seen (Combat 151: check 1183's end, made: [4C05] bit 1, HP 250; walk to 2,11: DEXAM, the medusa, THEY ATTACK!; DOSBox dx151e, 22222222: lost to the beholder; ours equal on all 1371 draws it reached); no check (a loss) | 41, 10; 39, 1; 40, 1 | THEY ATTACK! |
 | 4.34 | A740 | table: **check 1183** (Combat 143; from check 979's end, event 8 at 9,5: OGRES ATTACK!, A37D) |  |  |
 | 4.35 | 9CCD | table: no check (Combat 147-148: the arena after the capture parts at the decoration, 2 d10s more in the original; probably the same leftover bytes as 2.4 9BB2) |  | , [6E7C], [6E7A]]  YOU ARE BEING ATTACKED BY  |
 | 4.37 | 9F2E | set: no check (Combat 146, mh146a: the party destroyed within seconds, mog_strong, from 1196's start by 1231's route) | 9, 7 | 'WELCOME, MY FRIENDS.  I AWAIT YOUR ARRIVAL.  / IN THE MEANWHILE, HAVE SOME FUN WITH MY PETS.' |
@@ -104,7 +104,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 5.51 | B413 | set: **check 1138** (Combat 141) | 50, 1; 57, 3 | A SULFEROUS SMELL ASSAULTS YOU AS YOU MEET SALAMANDERS. |
 | 5.51 | B45A | set: **check 1137** (Combat 141) | 51, 1; 49, 2 | A PARTY OF DARK ELVES APPROACHES. |
 | 5.51 | B4A9 | set: **check 1139** (Combat 141) | 49, 3; 50, 1 | AN ARMORED CONTINGENT OF DARK ELVES CHARGES. |
-| 5.53 | A277 | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
+| 5.53 | A277 | table: **check 1295** (Combat 151: the twisting cavern, check 1108's original end save (2,2 N), camp and REST, dice 22222222: YOU SPOT MONSTERS, two dark elves; DOSBox r53151a, won) |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
 | 5.53 | A4CC | set: **check 1093** (Combat 140) | 49, 4; 50, 1; 51, 1 | THEY ATTACK. |
 | 5.53 | A569 | set: **check 1095** (Combat 140) | 49, 6; 50, 1; 51, 1 | WHO ARE DRAGGING ALONG A YOUNG WOMAN. THEY ATTACK  / IMMEDIATELY. |
 | 5.53 | A639 | choice: **check 1097** (Combat 140) | 53, 2 | A LOVELY MAIDEN IS BEING MENACED BY FIERCE BLACK  / DRAGONS. DO YOU WANT TO SAVE HER? |
@@ -119,7 +119,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 6.64 | A846 | set: **check 1052** (Combat 138) | 65, 6; 73, 1 |  |
 | 6.66 | 9EA4 | table: **check 1063** (Combat 138; 0 differences in Combat 139) |  | , 69,67, [4A02], 67] |
 | 6.66 | A361 | set: **check 1063** (Combat 138; 0 differences in Combat 139) | 67, 1; 68, 6; 69, 6 |  |
-| 6.67 | ACDB | set | 69, 28; 71, 1; 72, 8 | BUT IT IS FAR FROM ENOUGH TO DEFEAT ME. FOR MY GREATER  / GLORY, LET YOUR LIVES BE FORFEIT!' |
-| 6.69 | 9E6A | table |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
+| 6.67 | ACDB | set: the finale (Tyranthraxus, after the bonds' compulsion 9280); not tried (Combat 151: needs a finale-ready start) | 69, 28; 71, 1; 72, 8 | BUT IT IS FAR FROM ENOUGH TO DEFEAT ME. FOR MY GREATER  / GLORY, LET YOUR LIVES BE FORFEIT!' |
+| 6.69 | 9E6A | table: **check 1296** (Combat 151: the ruins, check 1207's original end save (2,4 N), camp and REST, dice 22222222: YOU SPOT MONSTERS, a priest and four hell hounds; DOSBox r69151a, won) |  | , [6E7B], [6E7A],[6E7D], [6E7E], [6E7D]] |
 | 6.69 | A116 | set: **check 1136** (Combat 141) | 89, 8 | PIRATES LEAP UPON YOU. |
 | 6.69 | A1AB | set: **check 1135** (Combat 141) | 89, 8 | SOME PIRATES ARE BUSILY DIGGING HERE. SUDDENLY,  / ONE SHOUTS, 'HOLD IT MATES. WE BEEN SPOTTED. KEEL HAUL  / EM.' THE PIRATES RUSH FORWARD. |
