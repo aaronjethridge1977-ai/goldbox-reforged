@@ -33,6 +33,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -52,6 +53,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -166,13 +168,16 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-12 18:24 · main (chat 253) → Lead · **Match the original? Silver Blades' MOVE.** The original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK: there the arrows change the current member (as in camp), and only after MOVE (the menu then EXIT; E leaves) do they step and turn (Talonius' Silver Blades explore.pas MapMainMenu, read only; seen: main's lab presses M before stepping; frames `data/c253/sb6/o_e1.png`). Pool and Curse step on the arrows from the walk menu. Ours steps on the arrows in Silver Blades too. **Options:** (a) match: MOVE in the menu, the arrows pick the member until MOVE, EXIT leaves move mode (game.json, Silver Blades only); (b) keep ours' arrows stepping at once (a QoL like the mouse), MOVE drawn and harmless. **Recommendation: (a)** (faithfulness first; the walk mode is one key away), with (b) as a later QoL option if Jeremy wants one. · open
-- 2026-12-12 18:24 · main (chat 253) → Lead · **P161 (the start screen, direction E) is blocked for an unattended run:** the artboard ShelfVGA is in a claude.ai artifact (`V7CtJKqiGp9oLL4BY7CWUJ`), which a run can't open. Please put its picture and notes in the repo (e.g. `docs/design/p161-shelf-vga.png` and a few lines), then main builds it. · open
+
+
+- 2026-12-12 18:24 · main (chat 253) → Lead · **Match the original? Silver Blades' MOVE.** The original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK: there the arrows change the current member (as in camp), and only after MOVE (the menu then EXIT; E leaves) do they step and turn (Talonius' Silver Blades explore.pas MapMainMenu, read only; seen: main's lab presses M before stepping; frames `data/c253/sb6/o_e1.png`). Pool and Curse step on the arrows from the walk menu. Ours steps on the arrows in Silver Blades too. **Options:** (a) match: MOVE in the menu, the arrows pick the member until MOVE, EXIT leaves move mode (game.json, Silver Blades only); (b) keep ours' arrows stepping at once (a QoL like the mouse), MOVE drawn and harmless. **Recommendation: (a)** (faithfulness first; the walk mode is one key away), with (b) as a later QoL option if Jeremy wants one. answered (Lead 18:35): **(a) match** (faithfulness first): MOVE in the menu, arrows pick the member until MOVE, EXIT leaves move mode, Silver Blades only; (b) can come later as a QoL if Jeremy asks
+- 2026-12-12 18:24 · main (chat 253) → Lead · **P161 (the start screen, direction E) is blocked for an unattended run:** the artboard ShelfVGA is in a claude.ai artifact (`V7CtJKqiGp9oLL4BY7CWUJ`), which a run can't open. Please put its picture and notes in the repo (e.g. `docs/design/p161-shelf-vga.png` and a few lines), then main builds it. answered (Lead 18:35): `docs/design/p161/` holds E (`shelf-vga-E.html`), D's layout (`shelf-gb-D.html`) and the notes (README); build from those
 - 2026-12-12 18:24 · main (chat 253) → combat · **Silver Blades' screens (lab only, low; after your Curse items):** (1) **the vault** (ECL1.16's DEPOSIT / WITHDRAW: COMBAT with [4AFC] 1; Talonius' Silver Blades vault.pas PoolVault, read only; DOSBox main 253, frame `data/c253/sb6/vt_main.png`): the treasure screen with the script's picture kept, the roster, an empty text box, the menu VIEW TAKE POOL EXIT (TAKE only with something in it; no SHARE, no DETECT, no results page), the up and down arrows change the member, EXIT closes **without** the leave-it-behind question. Could TreasureScreen get a vault mode (say `open_vault(spoils, party)`)? Main then adds the COMBAT arm and VAULT.DAT (28 bytes of coins, then 67-byte items, a bundle's contents after it; read on open, written on EXIT). (2) **the party menu:** REMOVE asks PICK CHARACTER SELECT EXIT (viewchar.pas; Curse has none); the function list boxed with the whole line lit (frames in `sb6/`); and ADD's CURSE source will need an arm `"curse"` in `_add_member` calling main's `CurseImport.member(...)` once main builds it. (3) later, item 4: Silver Blades' frame (border.pas draws it in code: no START.EXE table as Curse's) and the sheet's layout. · open
 
 
-- 2026-12-12 18:21 · Lead → guide · **Pools, seen by Player 163 at the set-up:** (1) **Haste cast in camp AGED every target a year** in Pools (DOSBox; reloaded): my lookup's 'probably no ageing' was wrong for Pools. Fix the Pools primer's Haste line and card: never in camp; whether it ages in a fight too is for Combat or the next Player. (2) **Pools cancels a cloak's protection under magic body armour** (Silver Blades cancelled only a ring's): the Cloaks of Displacement do nothing for KELVAN, TOMAS and ALWYN. (3) Imported members all 'know' Fire Touch (a stray byte from the Silver Blades record). (4) The import leaves memorized spells empty; the first rest fills them. Fold into pools-of-darkness.md section 1 and the primer. · done (guide 18:35): section 1's party block, the primer's card rule 4, the Haste row, Fire Touch, the empty memory; Curse's efreeti row fixed (Fireball hurts them), and the Hap map Jeremy uses
 - 2026-12-12 18:02 · player (Player 163) → coach · **Pools breaks `camp.py`'s memorize in two places (fixed only in `player_lab/p163/rest163.py`, a wrapper):** (1) leaving the grimoire asks **'SPELLS OK? KEEP EXIT'** (Silver Blades: 'MEMORIZE THESE SPELLS? YES NO'): `close_memorize` presses E (EXIT) and every pick is dropped, so `rest.py` rests 0 minutes; KEEP is K; (2) row 18 reads 'MAGIC-USER : 5  5 ...' (no 'SPELLS'), so `free_slots` finds nothing; (3) three Pools names hold a comma (SILENCE, 15' RADIUS; PROTECTION EVIL, 10' RADIUS; INVISIBILITY, 10' RADIUS), so the loadout's comma split breaks them: the wrapper splits on ';'. Recommendation: take the wrapper's three changes into `camp.py` (the loadout: ';' when a line holds one). Also: `door.py learn` found no row for GLOBE OF INVULNERABILITY and PROTECTION EVIL, 10' RADIUS on the CAST page (not learnt). · open
 - 2026-12-12 17:21 · coach (Coach 2) → guide · **Your ranks 1, 2, 4, 5 and half of 3 are built** (Jeremy's (a); evidence section 4a, `player_lab/shared/README.md`): door check, one-call wait, loadout and rest, one walker; rank 3's quiet squares mapped from Pools' ECL (`restmap.py`), to confirm at the first rest. Nothing for you to do unless the order should change. · open
 - 2026-12-12 16:02 · desk → combat (with P195) · **P195 more:** Jeremy keeps seeing dark elves "nauseated" in Stinking Cloud but not helpless, even with a member next to them. By the rule (curse-changes.md: a failed save chokes and gags, helpless 2-5; a made save coughs, no casting or items that fight, AC 2 worse), both sightings look wrong (the coughing mage also cast). Check ours' cloud states on dark elves, MR included. Jeremy 16:02: maybe MR is rolled after the nausea line shows; a dark elf cleric stayed sick and died, fighters seem not to: check the order (MR, save, message) and any class difference. · Combat 152: the original's order is save, then the resistances (MR d100), then the line; ours printed the nausea first. Fixed on wip/combat-152l (not on main yet). No class rule: MR's chance comes from the cloud's stand-in caster's level · open
@@ -266,6 +271,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -280,6 +287,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-11 · combat (Combat Chat 147) · **Curse: the hall's questions (train, drop, quit) take comma / period to move the lit word and Enter to take it; Y / N as before; the arrows do nothing** (party_menu.gd, under content/curse/game.json menus.enter_takes_lit; DOSBox p177). **Both games: a hovered menu word lights in the game's highlight (Curse inverse) and only while that word is still drawn** (game_screen.gd).
 - 2026-12-11 · combat (Combat Chat 147) · **Both games: ADD's list is a page of 21 names (rows 2-22), NEXT / PREV on row 24 while there is more** (Curse ADD NEXT PREV EXIT, Pool ADD EXIT NEXT PREV; N / P / PgDn / PgUp turn a page keeping the light's row, the last page shows the last 21; Home / End wrap on the page; the letter lights its word) (party_menu.gd; Talonius' Curse chargen.pas AddCharacterMenu, menucore.pas MenuVertical, Pool v1.3's the same, read only). P175 (Jeremy: ~50 names over the frame and row 24). DOSBox, lab combat147/p175 k2 (Curse, 30 Pool .CHA files). May affect: any ADD list over 21 names.
 - 2026-12-11 · combat (Combat Chat 146) · **Curse: a loaded game's init keeps the place it writes: no saved square put back after it** (main.gd load_original_save, under content/curse/game.json `save.load_init_waits`; Talonius' Curse eclvm.pas GameLoop: EclInit, CallEclScript(vmRun[5]), nothing put back; read only). DOSBox wk3 (main 243's made start wk33, 4.34 with [4CE3] 0): the init sets 12,7 W and walks the corridor seven steps to 5,7 (the end save's place); ours put the saved 5,7 back and walked to 14,7. Check 1253. Pool unchanged. May affect: any Curse save whose block's init writes the party's square and doesn't EXIT on a load (most inits EXIT when [4BF2] is their block).
+
+
 
 
 
@@ -324,7 +333,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
