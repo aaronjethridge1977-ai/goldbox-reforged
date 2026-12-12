@@ -46,12 +46,18 @@ fighter 9 / thief 14.
 7. **Know the passage:** most magic items, scrolls and wands among them, are destroyed going between the Realms and an
    outer dimension. **Spend the scrolls before a passage, or store them with Elminster, and copy the ones worth
    copying first** (NESSA's scroll from the mayor still holds Stone to Flesh).
+8. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
+   casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
+   untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** At this level the slots are many: 18 were empty at the Golden Warrior.
 2. **What do the casters know but haven't memorized?** Books and scrolls against the fight ahead.
 3. **Which spell beats each foe here, and which fail?** Section 9: many foes here resist magic (Pets of Kalistes 85%,
-   rakshasas below 8th level, Bane minions against charm, fear, poison and death magic).
+   rakshasas below 8th level, Bane minions against charm, fear, poison and death magic). **And a foe sheet from the monster records before every set fight:** sees invisible, immunities (hold,
+   fire, cold, lightning), magic resistance, save vs spell, HP, their spells (the Dreadlord's would have saved two
+   tries: all three kinds see invisible; he can't be held, burned, frozen or shocked; the Lead 2026-12-12).
 4. **Long buffs in camp, short ones held for the pivotal round.** Haste is short: on the doorstep.
 5. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger (10 minutes a step with
    SEARCH on). SEARCH off for the last approach; cast on the doorstep; globes last.

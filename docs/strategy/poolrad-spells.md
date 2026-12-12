@@ -14,7 +14,7 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
 
 ## The card (read it at every loadout review and every fight's door)
 
-**The five rules** (section 1 has the sources)
+**The rules** (section 1 has the sources)
 1. **Cleric spells and magic-user 3rd-level spells go off later in the round; a hit on the caster first loses them.**
    Cast them from a square no foe can reach this round. Magic-user 1st- and 2nd-level spells go off at once.
 2. **Bless cast in a fight skips every member a foe is touching.** Bless before the lines meet, or on the doorstep.
@@ -23,11 +23,17 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
 4. **Touch spells (Cure Light Wounds among them) need the caster beside the target.**
 5. **No ally inside an area spell, ever:** Sleep 3x3, Stinking Cloud 2x2 from the aim, Fireball radius 3, Lightning
    Bolt's bouncing line.
+6. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
+   casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
+   untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** Empty slots lose fights (Silver Blades, 2026-12-12: 18 empty).
 2. **What do the casters know but haven't memorized?** Read each book and scroll against the fight ahead.
-3. **Which spell beats each foe here, and which fail?** Section 9.2; a foe not listed, section 9.1's tests.
+3. **Which spell beats each foe here, and which fail?** Section 9.2; a foe not listed, section 9.1's tests. **And a foe sheet from the monster records before every set fight:** sees invisible, immunities (hold,
+   fire, cold, lightning), magic resistance, save vs spell, HP, their spells (the Dreadlord's would have saved two
+   tries: all three kinds see invisible; he can't be held, burned, frozen or shocked; the Lead 2026-12-12).
 4. **Long buffs in camp, short ones held for the pivotal round** (sections 2 and 3).
 5. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger: a step is 1 minute, 10
    with SEARCH on (Silver Blades: 15 steps with SEARCH on to the Golden Warrior and every buff had run out). **SEARCH

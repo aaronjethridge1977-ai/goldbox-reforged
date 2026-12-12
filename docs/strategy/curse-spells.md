@@ -33,10 +33,16 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
 6. **Magic resistance falls with the caster's level** (Curse's rule): cast your best caster's spells at drow and
    Tyranthraxus; and **a magic-resistant foe with no cleric levels walks through a Stinking Cloud** (drow mages).
 7. **A human magic-user can't cast in body armour in a fight** (in camp he can); paladins cast cleric spells in armour.
+8. **A foe hurt before his turn can't cast that round** (the same rule as ours in rule 1). Against a crowd of
+   casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
+   untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
+   *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). *Checked for Silver Blades; for this game, pending the Lead's lookup.*
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** And what do the casters know but haven't memorized?
-2. **Which spell beats each foe here, and which fail?** Section 9.
+2. **Which spell beats each foe here, and which fail?** Section 9. **And a foe sheet from the monster records before every set fight:** sees invisible, immunities (hold,
+   fire, cold, lightning), magic resistance, save vs spell, HP, their spells (the Dreadlord's would have saved two
+   tries: all three kinds see invisible; he can't be held, burned, frozen or shocked; the Lead 2026-12-12).
 3. **Long buffs in camp, short ones held for the pivotal round.** **Haste ages nobody in Curse** (the card's warning is
    wrong for the game): use it in every hard fight.
 4. **Will the buffs still be up at round 1?** Count the clock from the casting to the trigger (10 minutes a step with
