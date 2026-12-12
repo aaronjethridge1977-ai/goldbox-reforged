@@ -2061,6 +2061,21 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 						gone = true
 				if gone:
 					c.message.emit("%s IS AFFECTED" % t.name)
+		74 when SpellTable.named_count() > 56:
+			# Curse's Flame Strike (Talonius' Curse magic.pas SpellFlameStrike and ResolveSpell, fxengine.pas
+			# InflictNonWeaponDamage, read only; Combat Chat 152, P199): one 6d8 drawn before the targets, fire (element
+			# 9); each target saves, then the damage routine's condition 6 (an efreet's 113: one off a die, 6 dice) on
+			# the whole damage, then the save halves it. Ours did nothing for it (the generic effect path). Not filmed.
+			var dmg := c.roll(6, 8, "flame strike damage")
+			for j in targets:
+				var t: PartyMember = c.combatants[j].who
+				var hit := dmg
+				var sv := table.field(id, 8) != 0 and save(t, table.field(id, 9), element_save_bonus(t, kind_of(id)), m)
+				if t.has_affect(SpecialAffects.CURSE_FIRE_REDUCE):
+					hit = SpecialAffects.curse_fire_reduce(hit, 6)
+				if sv:
+					hit = 0 if table.field(id, 8) == 1 else hit / 2
+				_damage(i, id, j, hit, 6, sv)
 		_:
 			_effects(i, id, targets, dur, lvl, saved)
 
@@ -2293,6 +2308,8 @@ static func kind_of(id: int) -> int:
 	match id:
 		9, 47, NECKLACE:
 			return SpecialAffects.FIRE
+		74 when SpellTable.named_count() > 56:
+			return SpecialAffects.FIRE      # Curse's Flame Strike (element 9)
 		20, 51, 60:
 			return SpecialAffects.ELECTRIC
 		87, 92:     # Curse's Ice Storm, Cone of Cold (element 10)
