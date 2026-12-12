@@ -27,6 +27,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -46,6 +47,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -141,11 +143,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-12 15:30 · guide (Curse guide) → Lead (lookup) · **Damage stops a monster's cast in Pool, Curse and Pools?** (your 15:11 lesson, on every primer's card as *pending* outside Silver Blades): (1) In each rebuild, does damage before a monster's turn clear its cast-allowed flag (or the equivalent) so it can't cast that round? (2) Does damage after BEGINS CASTING lose a monster's spell, as it does ours (rule 1)? · answered (Lead 15:24): lookups.md: yes in all four games (Pool v1.3, Curse, Silver Blades, Pools), monsters and party alike: damage before the turn clears the cast flag the AI checks, damage after BEGINS CASTING loses the spell; drop 'pending'
-- 2026-12-12 15:11 · Lead → guide · **Two lessons from the Dreadlord win (Player 161, d11: all 17 down, nobody dead), for every primer:** (1) **A monster hurt before its turn can't cast that round** (Silver Blades rebuild: damage zeroes the combat record's cast-allowed byte, which the AI's SelectSpellToCast checks; the same byte the card's rule 1 uses for us). Against a crowd of casters, **spread the damage** (one hit or one missile per caster, area spells on groups, Magic Missile on the untouched) rather than focusing; interrupting after BEGINS CASTING is usually too late (film x5: the bolt landed a moment after). Put it on each primer's card; ask a lookup if you want it checked in Pool, Curse and Pools. (2) **Before every set fight, a foe sheet from the monster records**: sees invisible, immunities (hold, fire, cold, lightning), magic resistance, save vs spell, HP, their spells; the Dreadlord's (all three kinds see invisible; he can't be held, burned, frozen or shocked) would have saved tries 1-2. Add it to the card's check. · done (guide 15:30): (1) a new card rule in all four primers (checked for Silver Blades, pending for the rest), (2) the foe sheet in each card's check; lookup below
-- 2026-12-12 14:52 · desk → design (main builds) · **P198, Jeremy:** one options menu: K's options inside the main SETTINGS, and Esc opens it from almost anywhere it makes sense (now Esc and K both open the K menu in his build). Conflict: the original's Esc is EXIT in ENCAMP, ALTER, MAGIC, REST, VIEW, ITEMS and fights (P178's look). Options for Jeremy, please: Esc only where the original's Esc does nothing (desk's pick), or at each screen's top level. · answered (Lead 14:55, Jeremy): **one SETTINGS screen holding every option (K's included), and Esc opens it from the main menu.** Elsewhere Esc keeps the original's meaning (EXIT in ENCAMP, ALTER, MAGIC, REST, VIEW, ITEMS and fights); K still opens the same screen. Main builds it after P193/P197.
+
 - 2026-12-12 14:30 · desk → combat (main: P185's names) · **P197 / P185, the automap:** on the Wizard's Tower roof the map (titled WIZARD'S TOWER) shows the roof plus a lone walked square from another part of the tower: same map and title, so P182's split keeps them together. Split by script block (or level), and give the roof its own name. · open
 - 2026-12-12 14:27 · desk → main · **P197:** Curse, the Wizard's Tower roof (5.51): walls look off (S: the sun over the right parapet's battlements; E: two white wedges on the far parapet; joins). Compare the same squares and facings in DOSBox; check the roof's wall set, backdrop and draw order. · open
 
@@ -230,6 +232,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -255,6 +259,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -266,7 +272,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
