@@ -106,7 +106,7 @@ the losses were close and down to the dice.
 | The counters for a fight (I) | the plan file started from the primers' section 9 for the fight's foes |
 | Deciding to keep trying (D) | the stuck check: after two losses with one plan, change one named thing; the untried counters listed |
 
-## 4. Recommendations (provisional order: the minutes and usage come from the evidence file)
+## 4. Recommendations (the findings' list; **the final order is section 7**)
 
 1. **A loadout file per stretch, and a rest that fills every slot** (A, B). One file lists each caster's spells for the
    stretch (from the strategy file and the primers); the rest script queues it, checks every slot is filled after the
@@ -177,7 +177,7 @@ fight and per rest, never by totals (Pools' fights are harder).
 | 7. One lab, run folders by date | 3, 2 |
 | 8. The fight ledger | measures all six |
 
-## 6. For the evidence file (what to measure)
+## 6. For the evidence file (what to measure; answered in `docs/player-efficiency-evidence.md`)
 
 For the ranking, the Lead's timeline gives, per item above: the minutes it cost in the Silver Blades run (real time, not
 game time), **the usage it cost** (the Lead gives usage per fight, per rest and per chat), how often it happened, and
@@ -189,3 +189,29 @@ which script did it, in the ledger's form (section 5). In particular:
 - the per-chat set-up time (J).
 
 Questions that need the PC go to the Lead as board lookups.
+
+## 7. The final ranking (the guide, 2026-12-12, from the Coach's evidence)
+
+The evidence (`docs/player-efficiency-evidence.md`, Coach 1) splits the costs in two: **tries cost real time but almost
+no usage** (a try: median 17 minutes, 0.004% of the week; the Player waits while DOSBox plays), and **usage goes to
+reading, planning, new scripts and polling**. So the order weighs both: a fix ranks high when it saves hours *or*
+usage and costs little to build. Recommendation 2 (the stuck rule) is decided and on trial, so it's left out of the
+order. Two findings the logs added become recommendations 9 and 10.
+
+| Rank | Recommendation | Findings | Minutes (SB) | Usage (SB) | KPIs | Why here |
+|---|---|---|---|---|---|---|
+| 1 | **3. The door step and the door check** (one script before every door: slots, buff clock, safety numbers) | C, A, G | ~780 + ~185 + ~36 | ~0.81 + ~0.27% | 4, 1, 3 | The largest on both scales: 45 tries went in with every buff expired, and 4 of 5 fights won once fixed. The check also catches A's empty slots at the door. |
+| 2 | **9 (new). Wait for a job in one call** (an `until` loop with a timeout, up to 10 minutes, in place of `sleep; cat` every minute and a half) | L | 0 | **1.41%** | 2 | The largest single usage item (680 polls, 8% of the run's usage), no game cost, a few lines in the shared tools. Cheapest fix on the list. |
+| 3 | **10 (new). Rest where rests hold** (the rest script picks the square and length from the area's ECL wandering checks; a failed rest is logged by area and square; after two breaks in one place, move) | M | **~850** | ~0.1% | 3 | The largest real-time item (95 broken-rest retries, ~14 hours), mostly in ECL3 82 and 96. Needs the Coach to read each area's rest checks once. |
+| 4 | **1. A loadout file per stretch, and a rest that fills every slot** | A, B | ~185 | ~0.27% | 4, 3 | Fills the slots the door check (1) tests; the hand refills cost 35-61 minutes each. Build with 1. |
+| 5 | **4. One status function and one walker, shared** | E, F | ~150 + 32 | ~0.17% | 5, 3 | Four wins thrown away by misreads, three walks lost; and the drift between copies (J) is what made one walk fault repeat. The ledger (8) hangs off these scripts. |
+| 6 | **8. The fight ledger** | (all) | n/a | n/a | measures all six | Not a saving itself, but no fix can be tested without it: build with 5, before the Pools run. |
+| 7 | **5. Plans from the primers, with the foe sheet** | I | ~110 (three fights) | ~0.23% | 1, 2 | The reading and planning before a set fight's first try (the Dreadlord: 66 minutes); the primers' section 9 and the foe sheet (the Lead's 15:11 lesson) cut it. Mostly method, little tooling. |
+| 8 | **6. The gear check after every treasure** | H | ~90 | ~0.15% | 1, 6 | Three misses, each fixed by save edit; small. |
+| 9 | **7. One lab, run folders by date** | J | ~17 in all | 0.62% in all, 0.013% a chat | 3 | Small as measured; its real cost is drift between copies, which 5 already fixes. Do it with 5, or drop it. |
+
+**In short, for Jeremy:** before the Pools run, build the door check with the loadout file (ranks 1 and 4), the one-call
+wait (2), the shared status, walker and ledger (5 and 6); have the Coach map the rest checks for the areas ahead (3).
+Plans from the primers and the gear check are method the Player can start at once. **The test:** the KPI report after
+each Pools run, per fight and per rest against the baseline (`docs/player-kpi.md`), with KPI 6 holding.
+
