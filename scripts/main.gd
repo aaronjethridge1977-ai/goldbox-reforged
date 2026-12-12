@@ -112,6 +112,10 @@ var _temple: TempleScreen
 var _party_menu: PartyMenu
 const SEARCH_FLAG := 0x6DCA       # 1 while searching (SEARCH, LOOK); the scripts test it
 var _searching := false
+## Silver Blades' move mode (main chat 254; _walk_menu_words): set by MOVE, cleared by its EXIT and a loaded game (the game
+## loop zeroes it once, before its walking loop; a NEW_ECL, a fight and a script's menu keep it: Talonius' Silver Blades
+## eclvm.pas GameLoop, EclCombat, read only).
+var _move_mode := false
 var _door_options := ""            # the LOCKED. menu while it is open ("BPKE" letters offered)
 var _door_side := -1
 var _door_rng := RandomNumberGenerator.new()
@@ -1512,7 +1516,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			# stays lit through AREA twice; ours lit DURGIN).
 			_vm.after_lit = -1
 		var walk_words := _walk_words()
-		if key in [KEY_COMMA, KEY_PERIOD] and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
+		if key in [KEY_COMMA, KEY_PERIOD] and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
+				and not _move_game():
 			# Chat 122 (DOSBox, 5:3: ',' and '.' move the walking menu's lit word, wrapping; Enter and Space do nothing).
 			EclVM.menu_step(walk_words.size(), -1 if key == KEY_COMMA else 1)
 			get_viewport().set_input_as_handled()
@@ -1522,6 +1527,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			var w := walk_words.find(OS.get_keycode_string(key).to_upper().left(1)) if OS.get_keycode_string(key).length() == 1 else -1
 			if w >= 0:
 				EclVM.menu_hl = w      # chat 122: a word taken by its letter stays lit (0x2CF4B; DOSBox: after SEARCH, SEARCH)
+		if _move_game() and event is InputEventKey and _door_options == "" and not _vm.on_overland \
+				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and _move_menu_key(event as InputEventKey, key):
+			get_viewport().set_input_as_handled()
+			_show()
+			return
 		if (key == KEY_HOME or key == KEY_END) and not _party.is_empty():
 			# Home/End move the selected character up and down the party (lab, chat 11).
 			_vm.selected = posmod(clampi(_vm.selected, 0, _party.size() - 1) + (1 if key == KEY_END else -1), _party.size())
@@ -1684,9 +1694,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				EclVM.menu_first()
 				for m in _party:
 					m.recalculate(_types)
-				var menu: Array = ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
-				if _vm.on_overland:
-					menu.erase("AREA")
+				var menu: Array = _walk_menu_words()
 				_camp.spells = SpellTable.shared(_game_path)
 				_sync_shell()
 				# HAS NO SPELLS MEMORIZED redraws only the place line: a picture or figure stays (chat 116, DOSBox
@@ -2288,6 +2296,7 @@ func load_original_save(letter: String) -> bool:
 	var min_size := 0x3300 - (OriginalSave.SCRIPT_BYTES - OriginalSave.script_bytes())
 	_menu_was_wild = false
 	CurseTraining.victory_start = false   # and by a load
+	_move_mode = false     # main chat 254: as the original's load (the game loop zeroes move mode)
 	if s.size() >= min_size:
 		_record_start("slot", letter)
 	if s.size() < min_size:
@@ -2566,6 +2575,7 @@ func _quick_load() -> void:
 	_facing = int(cfg.get_value("place", "facing", 0)) as DungeonView.Dir
 	_vm_file = cfg.get_value("script", "file", 0)
 	_vm_block = cfg.get_value("script", "block", -1)
+	_move_mode = false     # main chat 254: a load starts on the walking menu (Silver Blades' game loop)
 	var ecl := DaxFile.open(_game_path.path_join("ECL%d.DAX" % _vm_file))
 	if ecl != null and ecl.blocks.has(_vm_block):
 		_vm.load_script(ecl.blocks[_vm_block], "%d:%d" % [_vm_file, _vm_block])
@@ -5528,7 +5538,64 @@ func _show() -> void:
 ## The adventure screen as the original shows it.
 ## The walking menu's words' letters (chat 122: the wilderness's menu has no AREA).
 func _walk_words() -> Array:
-	return ["C", "V", "E", "S", "L"] if _vm.on_overland else ["A", "C", "V", "E", "S", "L"]
+	var letters: Array = []
+	for w in _walk_menu_words():
+		letters.append(String(w).left(1))
+	return letters
+
+
+## The walking menu's words. Silver Blades (game.json move_mode; main chat 254, the Lead's ruling 2026-12-12 18:35: match
+## the original; Talonius' Silver Blades explore.pas MapMainMenu, read only): MOVE AREA CAST VIEW ENCAMP SEARCH LOOK, and
+## in move mode (after MOVE) only EXIT.
+func _walk_menu_words() -> Array:
+	if _move_game():
+		return ["EXIT"] if _move_mode else ["MOVE", "AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
+	return ["CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"] if _vm.on_overland else ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
+
+
+func _move_game() -> bool:
+	return bool(GameData.game().get("move_mode", false))
+
+
+## Silver Blades' walking menu keys (main chat 254; Talonius' Silver Blades explore.pas MapMainMenu, menucore.pas
+## MenuHorizontal and viewchar.pas SelectPrevNextChar, read only). True when the key is taken here; false lets the
+## walking screen's own handling go on (in move mode the arrows' steps and turns; ours' own keys in both).
+## The menu: Left / Right move the lit word (the menu routine keeps them for a menu of more than one word), Up the
+## member above (from the first, the last), Down the one below (from the last, the first), any other extended key the
+## first member; M enters move mode. ',' and '.' are no keys (Pool's and Curse's move the lit word).
+## Move mode (EXIT only): Up a step, Down turn round, Left / Right turn; E (or Enter, its lit word) leaves; other letters
+## and extended keys do nothing. M there is ours' mini-map (QoL: no key in the original's move mode).
+func _move_menu_key(event: InputEventKey, key: int) -> bool:
+	if _move_mode:
+		if key == KEY_E:
+			_move_mode = false
+			return true
+		if event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right"):
+			return false
+		return key in [KEY_A, KEY_C, KEY_V, KEY_S, KEY_L, KEY_HOME, KEY_END, KEY_COMMA, KEY_PERIOD] \
+				or key in WALK_FIRST_MEMBER_KEYS
+	if key == KEY_M and not event.alt_pressed and not event.shift_pressed:
+		_move_mode = true     # the menu routine's ClearBottomLine: row 24 only, the text box kept
+		return true
+	if key in [KEY_COMMA, KEY_PERIOD]:
+		return true
+	if event.is_action("ui_left") or event.is_action("ui_right"):
+		EclVM.menu_step(_walk_words().size(), -1 if event.is_action("ui_left") else 1)
+		return true
+	if _party.is_empty():
+		return false
+	var at := clampi(_vm.selected, 0, _party.size() - 1)
+	if event.is_action("ui_up"):
+		at = posmod(at - 1, _party.size())
+	elif event.is_action("ui_down"):
+		at = (at + 1) % _party.size()
+	elif key in [KEY_HOME, KEY_END] or key in WALK_FIRST_MEMBER_KEYS:
+		at = 0
+	else:
+		return false
+	_vm.selected = at
+	_vm.walk_selected = at
+	return true
 
 
 ## Chat 122 (GAME.OVR 0x3761-0x37DF; DOSBox, 7:23's wrong password): the whole-party-killed screen after a DAMAGE, one
@@ -5556,7 +5623,7 @@ func _draw_screen() -> void:
 		_draw_rejoice()
 		return
 	var body := _message.text
-	var menu: Array = ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
+	var menu: Array = _walk_menu_words()
 	var selected := 0
 	var vertical: Array = []
 	var who_label := ""
@@ -5718,9 +5785,7 @@ func _draw_screen() -> void:
 		# (DOSBox 8:13's roof: it stays while BEFORE YOU RECOVER, KOBOLDS ARRIVE. types, until A BATTLE BEGINS...)
 		if _vm.row24_left == EclVM.WALK_MENU_LEFT:
 			# chat 117: the walking menu a step left there, as drawn (AREA lit), not clickable while the script runs
-			var words := ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
-			if _vm.on_overland:
-				words.erase("AREA")      # chat 119: the wilderness's (DOSBox, Phlan's east edge)
+			var words := _walk_menu_words()      # chat 119: the wilderness's has no AREA (DOSBox, Phlan's east edge)
 			_screen.menu_line(24, words, 0, 0)
 			_screen.forget_menu(24)
 		else:
@@ -5990,6 +6055,7 @@ func dev_restore(s: Dictionary) -> bool:
 	_walls_for = -1
 	_vm_file = int(s.file)
 	_vm_block = int(s.block)
+	_move_mode = false
 	_vm.copy_from(s.vm)
 	var members: Array[PartyMember] = []
 	for m in s.party:
