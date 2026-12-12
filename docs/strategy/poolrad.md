@@ -696,6 +696,9 @@ ALWYN, TOMAS C6; NESSA MU6. No Genheeris (the Lead, 2026-12-02 07:58)):
 
 (Jeremy, 2026-11-20: a starting point.)
 
+**Spells: see `docs/strategy/poolrad-spells.md`** (the spell primer: the card, the rules, and section 9's counters by
+foe; the Lead and Jeremy, 2026-12-12).
+
 **Resting**
 - **Rest only at the inn** in these places, where camps were interrupted 4-5 times and members died: Sokal Keep (the
   whole keep, section 3);
