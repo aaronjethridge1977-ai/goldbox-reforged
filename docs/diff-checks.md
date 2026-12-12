@@ -183,7 +183,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 - **Gate** (e39a2f31, rebased over Combat 151): the fast set 74/74 (390 s); `curse_list73.txt` (every sealed Curse
   check, 602) **602/602** (7226 s, load 12-15). A first run on 4eb6632f stopped when Combat pushed scripts/.
 - **Coverage:** 1271, 1282-1290 covered (`pos/cov230/`); `pos/rank252.txt` has no new line (fewer gaps in ECL4.37,
-  3.16, 4.33, 1.80, 2.3; 2.2 gone). 1291-1298 (sealed during the run): coverage started at the run's end.
+  3.16, 4.33, 1.80, 2.3; 2.2 gone); 1291-1298 (sealed during the run) covered too: still no new line (3.18, 4.32,
+  5.53, 1.80, 3.17 better; 3.21 and 6.69 gone). All 602 sealed Curse checks covered.
 
 ## Chat 251: no new checks; coverage unchanged; Silver Blades' six DOSBox checks done (no engine code); no difference needing a fix
 
