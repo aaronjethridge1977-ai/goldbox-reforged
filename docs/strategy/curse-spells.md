@@ -6,7 +6,9 @@ and what beats each foe. Built as the other games' (`poolrad-spells.md`, `silver
 names at image 0xD3C8 and the 16-byte table at 0xE3CC), our engine's Curse spell code (`scripts/combat/combat_spells.gd`,
 whose notes cite Talonius' Curse rebuild, read only, and DOSBox checks), `curse.md` (its sections 1, 3 and 4 summarise
 the Manual pp.18-24 and the Cluebook, and its Inbox holds what the lanes have seen) and the rules the other primers
-settled. Where the book and the code disagree, the code wins.
+settled. **Where the book and the code disagree, the original's code wins** (Talonius' rebuild through the Lead's
+lookups, START.EXE's table). Our engine's code is a copy and can differ: where it does, the line says so and names the
+board request. A *code* line cited only from our engine's notes is marked "(ours)" until a lookup confirms it.
 
 **Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level. Caster levels
 for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a level.
@@ -17,7 +19,11 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
 1. **Cleric spells and magic-user spells of 3rd level and up go off later in the round; a hit on the caster first
    loses them.** Cast them from a square no foe can reach this round. At once: magic-user 1st and 2nd, Dimension Door.
 2. **Bless cast in a fight skips every member a foe is touching.** Bless before the lines meet, or on the doorstep.
-3. **Prayer sits on the caster:** everyone within 6 squares in his sight gets it, and it ends when he falls.
+3. **Prayer and Silence are auras on their carrier.** Prayer: everyone within 6 squares of the caster (ours +1, theirs
+   -1), and **it doesn't end when he falls**. Silence: everyone of either side within 1 square of its carrier is
+   silenced, no save for them; it ends when the carrier goes down. **Cast Silence on our own fighter beside their
+   casters, with none of our casters beside him.** (Our engine differs on both until Combat's fixes: board, the Lead
+   10:20.)
 4. **A Minor Globe stops spells of levels 1-3, ours too:** buff first, globe last. Ice Storm (4th) passes it.
 5. **No ally inside an area spell:** Sleep 3x3, Stinking Cloud 2x2 from the aim, Fireball radius 3, **Lightning Bolt's
    7-square line** (it bounces off walls and hits the caster too), Ice Storm, Cloudkill, Cone of Cold and Fear's cones.
@@ -45,10 +51,13 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
    Door delay 1-2 (at once); magic-user 3rd-5th and the druid's 1; Cure Light Wounds, Hold Person, Protection from Evil,
    Dispel Magic 1; Prayer, Cure Serious and Critical, the 4th- and 5th-level cleric spells 2; Bless, Curse, Resist Cold,
    Cure Blindness, Raise Dead, Slay Living 3. *code* (the table; `combat.gd` delay_cast)
-2. **Bless:** *code* (`combat_spells.gd`: "the caster's side, not those next to an enemy").
-3. **Prayer:** *code* (`combat_spells.gd` prayer(): the caster's effect reaches every figure within 6 squares with a
-   clear line to a standing caster).
-4. **The globe:** *code* (`special_affects.gd`: spells of levels 1-3 blocked on the Minor Globe's carrier) + *seen*
+2. **Bless:** *code* (ours: `combat_spells.gd`, "the caster's side, not those next to an enemy"; the rebuild asked, board 10:30) + *book* (Silver Blades' and Pools' Journals say the same).
+3. **Prayer and Silence:** *code* (the rebuild's EffPrayer, TriggerEffect and EffSilence; `lookups.md` 2026-12-12 10:20, items 1-2):
+   Prayer sits on the caster (area 0), 1 round a level, a 6-square aura that a downed caster still carries; Silence's
+   cast lands on one creature (its save can't stop it), then silences anyone within 1 square in sight at their turn
+   start, with no save, until the carrier goes down; outside combat it is only checked at a combat turn's start.
+   **Ours differs:** `prayer()` skips a downed caster and has no Silence aura (sent to Combat, board 10:20).
+4. **The globe:** *code* (ours: `special_affects.gd`, spells of levels 1-3 blocked on the Minor Globe's carrier; the rebuild asked) + *seen*
    (Player 97: Ice Storm reached Dracandros through his).
 5. **Areas:** Pool's shapes (`poolrad-spells.md` rule 5); Lightning Bolt walks 7 squares in Curse (*code*, Combat Chat
    102); Cone of Cold 2 rays, reach (level + 1) ÷ 2; Fear 3 rays, 6 long (*code*, game.json cone_spells).
@@ -83,7 +92,7 @@ Durations from the game's table (minutes).
 |---|---|---|
 | **Haste** (MU 3) | 3 + 1 a level | the caster's level of members; **ages nobody in Curse** (*code* + *seen*) |
 | Bless (C 1) | 6 | before contact (rule 2) |
-| Prayer (C 3) | 1 a level | keep the caster standing (rule 3) |
+| Prayer (C 3) | 1 a level | an aura from the caster, 6 squares; it outlasts his fall (rule 3) |
 | Spiritual Hammer (C 2) | 1 a level | a magic weapon at range |
 | Dispel Evil (C 5) | 1 a level | against summoned evil |
 | Slow (MU 3) | 3 + 1 a level | the caster's level of foes; cancels their Haste; shambling mounds |
@@ -93,7 +102,7 @@ Durations from the game's table (minutes).
 | Spell | Takes | Rules |
 |---|---|---|
 | **Hold Monster** (MU 5) | up to 4 of any kind | save -3 on one target, -1 on two: **one target for the best odds** *code* |
-| Hold Person (C 2 / MU 3) | up to 3 / 4 | **persons only in Curse:** a creature type over 1 or a size over 1 is unaffected (*code*, unlike Hold Monster); same save modifiers |
+| Hold Person (C 2 / MU 3) | up to 3 / 4 | **persons only in Curse:** a creature type over 1 or a size over 1 counts as saved, Hold Monster exempt; save -2 (Hold Person) or -3 on one target, -1 on two (*code*: the rebuild's ApplyEffectToTargets, `lookups.md` 2026-12-12 10:20; ours matches) |
 | Sleep (MU 1) | 4d4 hit dice, 3x3 | nothing of 5 HD and up |
 | Stinking Cloud (MU 2) | 2x2 from the aim | rule 6: drow mages walk through it |
 | **Confusion** (MU 4) | 2d8 in its area, a save each | lasts 2 + 1 a level; each confused turn: 10% flee, 50% lost, 20% attack the nearest (often their own), 20% act normally *seen* |
@@ -103,7 +112,7 @@ Durations from the game's table (minutes).
 | Charm Monster (MU 4) | 2d4 budget by hit dice | **a lone target is never taken** (the last pick saves with no roll): use it on groups *code* |
 | Charm Person (MU 1) | one person | until it breaks |
 | Feeblemind (MU 5) | one | no spells |
-| Silence 15' (C 2) | the target, and as an aura its neighbours in Silver Blades and Pools | Curse's reach: **open** (lookup) |
+| **Silence 15'** (C 2) | its carrier, then everyone within 1 square, either side | no save for the neighbours; they can't cast or use items; ends when the carrier goes down: **on our own fighter beside their casters**, none of our casters beside him (*code*, `lookups.md` 2026-12-12 10:20; ours lacks the aura until Combat's fix) |
 | Faerie Fire (druid 1) | one | +2 to hit it; outlines the invisible; a lone target never taken (as Charm Monster) |
 | **Entangle** (druid 1) | an area | **does nothing in a 3D-view area** (towns, dungeons): wilderness fights only *seen* |
 
@@ -116,8 +125,8 @@ Durations from the game's table (minutes).
 | Lightning Bolt (MU 3) | level d6, save half | 7 squares, bounces: the caster too |
 | **Ice Storm** (MU 4) | 3d10 each, no save | cold and magic; passes a Minor Globe *code* |
 | Cone of Cold (MU 5) | level + level d4, save half | a cone *code* |
-| Cloudkill (MU 5) | kills the weak in its cloud | *book* |
-| Flame Strike (C 5) | fire on one target | *book* |
+| **Cloudkill** (MU 5) | a 3x3 cloud, range 2, 1 round a level | level 0-4 killed, no save; level 5 saves at -4; level 6 saves; 7 and up, and the already disabled, untouched (*code*, `lookups.md` 2026-12-12 10:20; ours matches) |
+| Flame Strike (C 5) | 6d8 fire, save for half | one target, range 6 (*code*, `lookups.md` 2026-12-12 10:20) |
 | **Slay Living** (C 5) | slain on a failed save; 2d8+1 on a made one | magic resistance first *code* |
 | Poison (C 4) | a save or death | *code* |
 
@@ -131,13 +140,19 @@ Durations from the game's table (minutes).
 
 ## 7. Open
 
-For a lookup (the rebuild): Silence's reach in Curse (Silver Blades' and Pools' are auras); whether Prayer ends when its
-caster falls in Curse as in our code; Cloudkill's and Flame Strike's numbers in Curse.
+Answered (`lookups.md` 2026-12-12 10:20): Silence, Prayer, Cloudkill, Flame Strike, Hold Person. Our engine's two differences (no
+Silence aura; Prayer ending with its caster) are with Combat (board, the Lead 10:20).
+
+Asked as a lookup (board 10:30): Bless's adjacency test in Curse's rebuild; the Minor Globe cancelling friendly spells of
+levels 1-3 in Curse; Fire Shield's doubling and Fear's and Cone of Cold's cones (cited from our engine's notes).
 
 ## 8. Before every hard fight
 
-The card's list, and: a stoned member isn't a death (cure him, keep the win); a story NPC acts on her own (Akabar, Alias,
-Dragonbait, Dimswart, Olive): plan as if each is in contact from round 1. *Jeremy* (2026-12-12)
+The card's list, and:
+- **A stoned member isn't a death:** cure him, keep the win. *Jeremy* (2026-12-12)
+- **A story NPC acts on her own** (Akabar, Alias, Dragonbait, Dimswart, Olive): plan as if each is in contact from round
+  1. **Her death isn't a failure if she can be raised; restore her CON if her HP becomes a problem.** Elves can't be
+  raised. *Jeremy* (2026-12-12) + *book* (Manual pp.4, 9)
 
 ## 9. By foe
 
@@ -156,7 +171,7 @@ From `curse.md` section 3 (*book*) and its Inbox (*seen*, *code*).
 | Wyverns | Protection from Evil on the front, Bless, Prayer, Haste; Neutralize Poison memorized | QUICK |
 | **Shambling mounds** | **Magic Missile**; Slow; the Wand of Defoliation; Enlarged fighters | **lightning** (it grows them); most spells; weapons do half |
 | Mogion and the bits of Moander | a barrage first (Fireball); Hold Monster, Confusion, Slow on the bits; Slay Living and Poison; the Wand of Defoliation | |
-| **Bane's priests** | **hit or hold them first** (their Hold Person leaves a member helpless); Protection from Evil 10' | |
+| **Bane's priests** | **hit or hold them first** (their Hold Person leaves a member helpless); **Silence on our own fighter beside them, none of our casters beside him** (rule 3); Protection from Evil 10' | |
 | **Dexam** (the beholder) | Haste and Enlarge before; Fireball or swords on the minotaurs; the fighters swarm him; a backstab | **any spell on him** (immune) |
 | Manticores | close in; Protection from Normal Missiles | |
 | **Rakshasas** | **rush one or two with fighters**; the Blessed Bolts kill one outright; members under a Minor Globe hold their ground | the party's spells (immune) |
