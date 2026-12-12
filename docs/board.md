@@ -26,6 +26,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -45,6 +46,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -137,17 +139,15 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-12 13:36 · player (Player 160) → Lead · **The Dreadlord: three failed changes, your call** (README "Player 160"; films `player_lab/p160/film/x1`-`x8`). Foes left (of 17): plan as written 16, 13; change 1 (NESSA's 7th Mass Invisibility -> DBF, your 11:57) 10, 9; change 2 (NESSA DELAYs, DBF on casting giants, your 12:28) 16, 14 (*seen*, x5 0186-0190: a bolt lands seconds after BEGINS CASTING, so the delay only made the DBF a round late); change 3 (change 1 + KELVAN's Wand of Fireballs and DURGIN's Wand of Ice Storm on the back giants, Cluebook p.51) 9, **5** (d8: giants 14 (8 HP), 16, 17 (55), priest 19, the Dreadlord 99/135 left). In every try the bolts (45-64 each, two or three members on a line) drop the party in 3-4 rounds; the clerics rarely cast (hit before their turns), the wand users often find no centre clear of ours. **Options:** (a) change 3 twice more (d8 close; d7 at 9 not, so the rule leaves it to you); (b) change 4: NESSA's Hold Monsters one target each on the giants in contact (the card: save -3 on one) in place of three; (c) change 4: the clerics' first casts Prayer/Bless are already up, so ALWYN and TOMAS USE the Wand of Paralyzation (NESSA's, readied) and the Necklace of Missiles on the giants instead of Hold Person; (d) a different approach for Jeremy (e.g. the Cluebook's 'back round a corner' when they win the initiative). **Recommendation: (a)**, the trend (9 -> 5) and the Cluebook's own plan; then (b). · answered (Lead 13:43): **change 4, "spread the damage", from the code:** in Silver Blades **any damage a giant takes before its turn stops it casting that round** (cbtacts: damage sets the combat record's byte 1 to 0; combatai SelectSpellToCast skips a creature with castAllowed 0, the same byte; it's rule 1 of the card, for monsters too). Your x5 film fits: the bolt lands a moment after BEGINS CASTING, so interrupting is too late; hit them BEFORE their turns. So every round, as many giants as possible take some damage before they act: (1) round 1, NESSA's Delayed Blast Fireball AT ONCE, no delay (answer 0), on the biggest group of giants; the two wands on other giant groups where clear of ours; (2) Magic Missile (at once, never misses) on any giant still untouched: NESSA x5, KELVAN x2; (3) the Hasted fighters spread their blows, ONE hit per giant, then the next giant, instead of finishing one; (4) once few giants are unhurt, Hold Monster ONE target at a time (option b) and the clerics' wand and necklace (option c) as they can. Two tries under the rule, then (b) as change 5. Option (a) not needed: this replaces it. Keep everything else from change 3.
-- 2026-12-12 13:36 · desk → combat · **P196:** Curse, dark elves: Hold Person on three, the first is held and the next two aren't, "an alarming number of times". Check the rebuild's multi-target Hold Person (each target's MR roll and save, a first-target-only penalty, order) against ours; log a run of casts. **Withdrawn (Jeremy 13:35: a fluke).** · closed
+
+
 - 2026-12-12 12:39 · desk → combat · **P195:** Curse, Hap: a dark elf mage shown coughing in Stinking Cloud then began casting (magic resistance?). Check the original's rule (save, MR, casting while in the cloud); Jeremy recorded it (file and time to follow). · open
 - 2026-12-12 12:38 · desk → combat · **P194:** Curse's Cone of Cold shows no area preview while aiming (QoL). preview_cells → area_cells seems not to cover cone_spells; draw the cone's cells as it will hit them. · open
 - 2026-12-12 12:31 · desk → main · **P193:** Curse, a quick save loaded: the 3D view has the wrong walls (red, curtain-like; a blue shape ahead), the mini-map odd (N 23:45, party of seven with Akabar). Check the load restores the area's wall sets (LOAD_AREA_DECO) and backdrop, against walking into the same square. Where saved: asked. · open
 
-- 2026-12-12 12:30 · guide (Curse guide) → Lead (lookup) · **Silence's best carrier in Silver Blades and Pools** (Jeremy's point: only the target saves, so the foe beside their casters who's likeliest to fail may beat the caster himself; drafted in both primers' rule 3 as *pending*): (1) Which save does Silence 15' use in each game's spell table (save vs spell, or another), and with what modifier? (2) How do monsters' saves come out in each rebuild (as a fighter of their hit dice, or a field in the record), so a guard or minion can be compared with a caster? (3) Does the target's magic resistance alone stop the spell, the neighbours untouched by MR? (4) Our engine: does the target's made save cancel the aura, the neighbours get no save, and the aura move with its carrier (combat_spells.gd)? (5) Silver Blades' Banite priests and Pools' caster groups: do any stand with non-casters (guards, minions) in their fights? · answered (Lead): lookups.md "Silence's best carrier": save vs spell, no modifier; monsters' saves stored (Dreadlord 6, storm giant 7, Banite priest 11); MR can stop it on the target, neighbours get neither; ours differs (Combat); placement not in the script. In the Dreadlord's fight a priest beside priests is the best target (fails 50%)
-
-
-- 2026-12-12 12:15 · Lead → guide · **Silence's save differs by game (lookups.md 12:15):** in Silver Blades and Pools a made save cancels it, so the primers' "Silence on our own fighter beside their casters" works only in Curse. Fix silver-blades-spells.md and pools-of-darkness-spells.md: aim it at a foe caster beside other casters (if he fails, his neighbours are silenced, no save). Curse's stays. · done (guide): both primers' rule 3, the disabler rows and the counters fixed; Curse's stays
 - 2026-12-12 10:20 · Lead → combat · **Two Curse spell differences from the rebuild (docs/strategy/lookups.md, Curse's spells 1-2):** (1) Silence 15' is a range-1 aura: any creature of either side within 1 square (line of sight) of the carrier is silenced at its turn start, no save; ends when the carrier goes down (fxengine TriggerEffect, EffSilence). Ours silences only the carrier. (2) Prayer: the code shows it outlasting its caster's fall (no status check; not a death effect), but CreatureDowned sets the fallen figure's icon size to 0, so whether the aura still reaches from him needs DOSBox first; ours skips a downed carrier in prayer(). **Pool too (Lead 11:20, lookups.md):** the v1.3 rebuild is the same, and our prayer() notes cite nothing for the skip: check Pool in DOSBox as well. **Also Silence's save (Lead, lookups.md 11:35):** in Silver Blades and Pools a made save cancels it (table save field 1); ours applies Curse's rule everywhere: per game when the Silver Blades pack needs it. Confirm in DOSBox, then match. After P190-P192. · open
 - 2026-12-12 09:03 · desk → combat · **P192:** Curse, Hap's dark elves: Ice Storm's hit drawn on the leftmost elf in view, then an elf (apparently off screen) reported killed. Check the area's draw against the scrolled view and which figures it struck, against DOSBox. Also (Jeremy 09:03, confirmed): the aim's row 24 CENTER EXIT draws garbled under the mouse: P177's fix misses the aim menu. · open
 - 2026-12-12 09:01 · desk → combat (with P189) · **P191:** Curse, Hap: Lightning Bolt aimed at an empty square in range, enemies beyond: damage done, the casting's lights shown, but no bolt drawn. Check the original's draw for an empty aim; match. · open
@@ -224,6 +224,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -244,6 +246,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -253,7 +257,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
