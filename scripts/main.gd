@@ -2260,11 +2260,15 @@ func load_original_save(letter: String) -> bool:
 	var saves := GameData.save_folder(_game_path)     # the game's save folder (main chat 204, P165: GOG's Curse C:\SAVE\)
 	var path := saves.path_join("SAVGAM%s.DAT" % letter.to_upper())
 	var s := GameData.read_bytes(path)
+	# Silver Blades' save holds no script bank (game.json "save" script_bytes 0; main chat 253): everything after the
+	# cells comes 0x1E00 bytes earlier, the square at OriginalSave.pos_at() (0x1401) and the interface bytes after it.
+	var pos_at := OriginalSave.pos_at()
+	var min_size := 0x3300 - (OriginalSave.SCRIPT_BYTES - OriginalSave.script_bytes())
 	_menu_was_wild = false
 	CurseTraining.victory_start = false   # and by a load
-	if s.size() >= 0x3300:
+	if s.size() >= min_size:
 		_record_start("slot", letter)
-	if s.size() < 0x3300:
+	if s.size() < min_size:
 		_status.text = "No saved game %s." % letter.to_upper()
 		return false
 	var set_no := s[0]
@@ -2314,10 +2318,16 @@ func load_original_save(letter: String) -> bool:
 	# A game saved before the adventure started (an empty script image, as the original writes
 	# it from the starting party menu) goes back to that menu with its party.
 	var started := false
-	for b in s.slice(0x1401, 0x1401 + 0x1E00):
+	for b in s.slice(OriginalSave.SCRIPT_AT, OriginalSave.SCRIPT_AT + OriginalSave.script_bytes()):
 		if b != 0:
 			started = true
 			break
+	# Silver Blades (Talonius' Silver Blades eclvm.pas GameLoop, read only): the block is the cell 0x4BF2 (the engine's
+	# 0x49F2), 0 before the adventure starts (the game then begins at ECL 17 on disk 2).
+	var no_image := OriginalSave.script_bytes() == 0
+	var saved_block := s[1 + 2 * (0x49F2 - 0x4900)]
+	if no_image:
+		started = saved_block != 0
 	# Our additions from the companion file (CompanionSave): none, or a stale one, gives an
 	# empty map.
 	var extra := CompanionSave.read(_game_path, letter)
@@ -2332,7 +2342,9 @@ func load_original_save(letter: String) -> bool:
 		_status.text = "Loaded saved game %s." % letter.to_upper()
 		return true
 	# The area is the block whose script the saved image matches best (SaveSlots.area_block).
-	var block_id := SaveSlots.area_block(_game_path, s)
+	var block_id := saved_block if no_image else SaveSlots.area_block(_game_path, s)
+	if not ecl.blocks.has(block_id):
+		block_id = -1
 	if block_id < 0:
 		_status.text = "Saved game %s: its area wasn't found." % letter.to_upper()
 		return false
@@ -2371,7 +2383,7 @@ func load_original_save(letter: String) -> bool:
 	# map was up before (chat 29, Player 3: New Phlan's).
 	# Curse keeps its interface state at 0x3206 (its 3D view is the flag 0x4BE6, the engine's 0x49E6; Talonius' Curse
 	# saveload.pas, read only): content/curse/game.json "save" view_from_flag (main chat 181).
-	var view_3d: bool = s[0x3206] < 2
+	var view_3d: bool = s[pos_at + 5] < 2
 	if bool(GameData.game().get("save", {}).get("view_from_flag", false)):
 		view_3d = _vm.mem[EclVM.VIEW_3D] != 0
 	if view_3d:
@@ -2384,7 +2396,7 @@ func load_original_save(letter: String) -> bool:
 				_walls_for = -1
 				break
 	# The saved wall ahead (0x3204), as the original reads it back before the init (chat 61).
-	_vm.write_byte(EclVM.WALL_AHEAD, s[0x3204])
+	_vm.write_byte(EclVM.WALL_AHEAD, s[pos_at + 3])
 	# Main chat 191 (check 704; Talonius' Curse saveload LoadGame, read only): on the overland map nothing loads a map or
 	# wall sets, so the original saves again the square's byte (0x3205) and the wall sets (the tail's six words) it
 	# loaded: DOSBox, the Player's p113v3_voonlar_full loaded, ENTER CITY, LEAVE, CAMP SAVE: 0x93 and 3/1, 8/2, none,
@@ -2393,7 +2405,7 @@ func load_original_save(letter: String) -> bool:
 	_load_chain = false
 	# The interface state (EclVM.ifc_state): LoadGame keeps the saved one as the state before (0x3207), the game loop
 	# sets the overland's or the 3D view's by the cell (Talonius' Curse saveload, eclvm GameLoop, read only).
-	_vm.prev_ifc = s[0x3207]
+	_vm.prev_ifc = s[pos_at + 6]
 	_vm.ifc_state = 4 if view_3d else 3
 	var walls_at := GameData.save_offset("wall_sets", -1)
 	_no_map = false
@@ -2411,18 +2423,21 @@ func load_original_save(letter: String) -> bool:
 		for i in 6:
 			_overland_tail.append(s.decode_u16(walls_at + 4 * (i % 3) + (2 if i >= 3 else 0)))
 	# The saved square, so the init sees it (_enter_script writes _pos and _facing to the VM).
-	_pos = Vector2i(s[0x3201] & 15, s[0x3202] & 15)
-	_facing = ((s[0x3203] / 2) & 3) as DungeonView.Dir
+	_pos = Vector2i(s[pos_at] & 15, s[pos_at + 1] & 15)
+	_facing = ((s[pos_at + 2] / 2) & 3) as DungeonView.Dir
 	# The area's init runs from the saved image with the saved flags, and what it writes stays
 	# (the original: LOAD sets 0x49F8, the main loop skips the block load, runs the area entry
 	# 0x7689 and the init, and puts nothing back; lab, chat 24: 7:26's init zeroes 0x4A1E and
 	# the original's save after a load and two steps has 0). Only the square goes back.
-	var code_len := EclScript.decode(ecl.blocks[block_id]).code.size()
-	_enter_script(set_no, block_id, true, false, true, s.slice(0x1401, 0x1401 + code_len))
+	# Silver Blades loads the block afresh from its ECL (LoadEclScript, then EclInit keeping 0x4C00-0x4C1F and
+	# 0x7F79-0x7F82 for a loaded save: Talonius' Silver Blades eclmenu.pas, read only).
+	var code_len := 0 if no_image else EclScript.decode(ecl.blocks[block_id]).code.size()
+	_enter_script(set_no, block_id, true, false, true,
+			PackedByteArray() if no_image else s.slice(OriginalSave.SCRIPT_AT, OriginalSave.SCRIPT_AT + code_len))
 	# The rest of the image (0x1E00 bytes in all) as saved: what longer scripts left past this one's
 	# end, which the original loads back and saves again (lab, chat 25: 7:26's save, 856 bytes).
-	for i in range(code_len, OriginalSave.SCRIPT_BYTES):
-		_vm.mem[EclScript.BASE + i] = s[0x1401 + i]
+	for i in range(code_len, OriginalSave.script_bytes()):
+		_vm.mem[EclScript.BASE + i] = s[OriginalSave.SCRIPT_AT + i]
 	# The view is the save's (0x3206), whatever the init's LOAD_AREA_MAP loads: the original sets the
 	# wilderness view (DS:0x49FA 2-4) only in the arrival routine, from the block number (GAME.OVR 0x3F4C:
 	# 25, 26, 27), which a load doesn't run (the main loop 0x403E). Chat 70, Player 33's p20a3_s11k: saved
@@ -2433,8 +2448,8 @@ func load_original_save(letter: String) -> bool:
 		_vm.on_overland = false
 	if _vm.on_overland:
 		_wall_slots_reset()
-	_pos = Vector2i(s[0x3201] & 15, s[0x3202] & 15)
-	_facing = ((s[0x3203] / 2) & 3) as DungeonView.Dir
+	_pos = Vector2i(s[pos_at] & 15, s[pos_at + 1] & 15)
+	_facing = ((s[pos_at + 2] / 2) & 3) as DungeonView.Dir
 	# Combat Chat 146 (Curse): the loaded init's own place writes stay (Talonius' Curse eclvm GameLoop, read only:
 	# EclInit, CallEclScript(vmRun[5]), nothing put back). DOSBox wk3 (main 243's made start wk33, [4CE3] 0): 4.34's
 	# init sets 12,7 W and walks the corridor seven steps to 5,7; ours put the saved 5,7 back and walked to 14,7.
@@ -2446,7 +2461,7 @@ func load_original_save(letter: String) -> bool:
 			_facing = (_vm.read_byte(EclVM.PARTY_DIR) & 3) as DungeonView.Dir
 	_sync_position_to_vm(_facing)
 	if not _overland_tail.is_empty():
-		_vm.write_byte(EclVM.SQUARE_INFO, s[0x3205])     # as loaded (main chat 191, above)
+		_vm.write_byte(EclVM.SQUARE_INFO, s[pos_at + 4])     # as loaded (main chat 191, above)
 	# Main chat 191 (Curse's overland; Talonius' Curse eclvm GameLoop, read only): a game saved on the overland map
 	# (0x4BE6 = 0) runs its saved script's init, and ECL1's init is the whole overland: it falls into the edge's loop and
 	# waits at its menu (DOSBox: "YOU ARE AT THE EDGE OF VOONLAR ..." with ENTER CITY JOURNEY ON CAMP SEARCH AREA). That
