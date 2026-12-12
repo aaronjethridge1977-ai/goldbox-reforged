@@ -9,16 +9,17 @@ here has been seen in Pools of Darkness yet.** A rule carried from Silver Blades
 
 **Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level.
 
-**Our party's casters at the import** (the Lead, 2026-12-12): GARRET, TOMAS, ALWYN and NESSA 15, KELVAN 14, DURGIN
-fighter 9 / thief 14 (capped at fighter 9 in Pools; half of every award). **VALA stays behind:** Silver Blades' NPCs can't be
-imported (lookups.md 2026-12-12 16:56); Pools' own Vala joins in Vala vs. Vaasa.
+**Our party's casters** (decided: Jeremy, 2026-12-12; `pools-of-darkness.md` section 1): GARRET (fighter 15), KELVAN
+(ranger 14), NESSA (magic-user 15), TOMAS and ALWYN (clerics 15), and a new human fighter 14 made in Pools. DURGIN and
+VALA stay behind (Durgin's fighter cap; Silver Blades' NPCs can't be imported). No thief: **keep Knock on NESSA** for
+the one locked chest and Myth Drannor's wall (section 1 of the strategy file).
 - **NESSA** (magic-user 15, Int 16): spell levels 1-7 now; **8th at magic-user 16** (Int 16 is enough); **never 9th**
   (it needs Int 18).
 - **ALWYN** (cleric 15, Wis 17): levels 1-6 (6th needs Wis 17); **never 7th** (it needs Wis 18 and level 16).
 - **TOMAS** (cleric 15, Wis 16): levels 1-5 only (no 6th below Wis 17).
 - **KELVAN** (ranger 14): druid 1st-2nd and magic-user spells from 9 (how many levels at 14: **open**, his sheet will
   show); druid 3rd at ranger 16.
-- **DURGIN** (thief 14): casts magic-user scrolls (a thief of 11+).
+- **Scrolls:** with DURGIN gone, only NESSA, KELVAN (magic-user spells from ranger 9) and the clerics (cleric scrolls) read them.
 *book* (Journal pp.2-3, 9) + `silver-blades-plan.md` section 4.
 
 ## The card (read it at every loadout review and every fight's door)

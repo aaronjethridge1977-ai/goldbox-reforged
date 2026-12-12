@@ -70,6 +70,24 @@ party's own members and spells cast are re-memorized on REST. *players*
 
 ## 1. The party
 
+**Our party (decided: Jeremy, 2026-12-12; ideas' Decisions):** GARRET (fighter 15), KELVAN (ranger 14), NESSA
+(magic-user 15), TOMAS and ALWYN (clerics 15), imported from Silver Blades (Player 162's final save), and **a new human
+fighter made in Pools** (1,500,001 XP: fighter 14) carrying DURGIN's Scimitar +5, Plate Mail +4, Girdle of Giant
+Strength, Periapt of Health and Stone of Good Luck. **Why:** DURGIN, a dwarf, is capped at fighter 9 in Pools (8 with
+Strength 17, 7 below) and a two-class character gets half of every award; Silver Blades' VALA can't be imported (her
+save marks her an NPC, and the import hides NPCs); Pools takes at most six player characters. *code* (lookups.md
+2026-12-12 16:56)
+- **No thief, and none needed** (*code*, the Curse guide 2026-12-12, Pools' ECL1 scripts with tools/ecl.py --pools: every
+  use of a thief's skills). Every locked door offers FORCE or BASH and KNOCK besides PICK (blocks 21, 22, 33, 64, 66);
+  the one locked chest (block 68, the Iron Medallion) opens with **Knock** (it asks only when a member has Knock
+  memorized); Myth Drannor's wall (66) takes Knock, BASH, or a climber with **Dexterity 17+**. What a thief would have
+  saved: the antidote vial in Kalistes' Temple (69: a failed or skipped steal is a fight, the vial comes either way),
+  the two drow ambushed in block 81 (otherwise four drow come), and Dave's Challenge's traps (39: a door that does 6d6 to
+  go on, a chest that disintegrates unopened). **Keep Knock (magic-user 2) memorized on NESSA.**
+- **Never eight in the party when Pools' Vala joins** (block 37): NPC_ADD with a full party of eight adds nobody and
+  turns the current member into an NPC. With six it can't happen; mind it if two more NPCs join first. *code*
+  (lookups.md 16:56)
+
 **Allowed races and classes** *book* (Journal pp.1-2, 48): Silver Blades', unchanged.
 
 | Race | Single classes | Multi-classes |
