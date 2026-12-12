@@ -502,6 +502,8 @@ func next_turn() -> int:
 			continue
 		if curse_view():
 			view_turn_start(c)
+		if magic:
+			magic.silence_turn(active)     # first of the action-start handlers (Silence's aura too)
 		if magic and (c.who as PartyMember).has_affect(CombatSpells.EFFECT_COUGH):
 			magic.cough(active)      # its turn start's handlers (category 15, GAME.OVR 0x9AA3)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
@@ -3918,6 +3920,18 @@ const DOWN_STRIPS := [0x07, 0x0B, 0x1E, 0x1F, 0x20, 0x33, 0x34, 0x35, 0x36, 0x3A
 		0x89, 0x4A, 0x4B]
 
 
+## The effects a fall strips: Pool's DOWN_STRIPS, or the game's own list (game.json down_strips, Curse's ids taken
+## through effects_own).
+func _down_strips() -> Array:
+	var d = GameData.game().get("down_strips", null)
+	if not d is Dictionary:
+		return DOWN_STRIPS
+	var out := []
+	for e in (d as Dictionary).get("ids", []):
+		out.append(SpecialAffects.own_id(int(e)))
+	return out
+
+
 ## What happens as a figure goes down (0x12DE7 / 0xED1B: the strip, then category 13).
 func _went_down(j: int) -> void:
 	var t: Dictionary = combatants[j]
@@ -3936,7 +3950,11 @@ func _went_down(j: int) -> void:
 			# fight: the Manual's training ends with CON + 1 (main chat 148, DOSBox: check 578, Player 56's ghouls
 			# with CEDRIC training and knocked down by DORN and ARN: CON 18 -> 19, the training gone).
 			SpellCaster.ended(tm, a, PackedStringArray())
-	tm.affects = tm.affects.filter(func(a): return not DOWN_STRIPS.has(int(a.effect)))
+	var strips := _down_strips()
+	for a in tm.affects:
+		if int(a.effect) == SpellCaster.SPIRITUAL_HAMMER and strips.has(SpellCaster.SPIRITUAL_HAMMER):
+			SpellCaster.ended(tm, a, PackedStringArray())    # Curse: the removal runs the handler, the hammer goes
+	tm.affects = tm.affects.filter(func(a): return not strips.has(int(a.effect)))
 	# A fall spends the figure's turn: its initiative (fight record +0x108 byte 3 = 0) and what is left of its moves
 	# and blows, so a wild boar that fights on (below) gets nothing back this round (main chat 137's throne room,
 	# DOSBox: wave 2's revived boar at 5 of 18 HP had initiative 0 at draw 26946, ours 5 and the round's turn; wave
