@@ -1316,6 +1316,58 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 159 (2026-12-12): the Golden Warrior won clean (g32): the buffs had always run out on the walk; the BRASS door
+
+- Lab `~/gbr/player_lab/p159/` (copied from p158). New: `items.py` (a save's items per member, or ITEM*/MON1ITM.DAX
+  records, named from the item-name fragments), `figs.py` (the combat figures with cells, HP and effect ids),
+  `probe98.sh` (the set-up to the fight's first menu, no buffs: placement), `prep2.sh` (the set-up with the buffs cast at
+  (8,1), one step before the fight), `gw98c.sh` / `gw98d.sh` (gw98b with prep2; d: VALA dead alone counts as a win),
+  `plan98s.txt` (plan98gw + TOMAS's Silence on DURGIN), `xbuff_mi.txt` (xbuff_pfe + NESSA's Mass Invisibility last),
+  `silwatch.py` (logs every figure gaining effect 21, Silence, with a heartbeat), `lit.py`; `ctl.py` aims Silence at a member.
+- **The cause of 27 lost or bloody tries (the Lead's find, 07:27):** Silver Blades' spell durations are game minutes, and
+  each step on the walk cost 10 (SEARCH on). The buffs were cast at (2,9) at 15:47 and the fight began at (7,1) at 18:17
+  (film g27's status line): Haste (18), Prayer and the Minor Globe (15), Protection from Evil (45) had all run out, so
+  **every try from g1 to g29 fought unbuffed**. Second look: g28's film, cast at (8,1) at 18:07, fight at 18:17, every
+  member's effect list at the first menu 5-10 entries (the no-buff probe: none). Sargatha's ambush (`prep.sh`: 7 steps,
+  70 minutes) fought unbuffed the same way.
+- **Gear (Jeremy's yes, 07:05, through the Lead):** GARRET's Silver Shield +5 and TOMAS's Shield +4 readied (each Mirror
+  unreadied first). **Rings of protection would add nothing:** every member wears magic body armour, and the code zeroes
+  the ring part under magic body armour and counts only the best ring (*code*: charhlp RecalcStats / AddItemArmorAdjust).
+  Silver Blades' item files hold no Cloak of Protection; the **Cloak of Displacement +2** adds to AC and stacks (GARRET's
+  and NESSA's already did), so a copy (ITEM1.DAX block 20 record 0, `gearfix.py`) went to VALA, KELVAN, DURGIN, TOMAS and
+  ALWYN over dead weight (spare Bracers AC 6, KELVAN's Arrows +2 (he has no bow), DURGIN's spare Dagger +2, a spare
+  Bracers, ALWYN's Dart +2): `p159a_98_cloaks` -> readied `p159a_98_shields`.
+- **Order** (Lead's (c)): camp ALTER ORDER, GARRET moved down three: **VALA, KELVAN, DURGIN, GARRET, NESSA, TOMAS, ALWYN**
+  (`p159b_98_order`). The probe at the fight's first menu: slot 4 (26,11) and slot 2 (27,12) stand beside the Golden
+  Warrior (26,12), slot 1 (28,13) beside two dread guards, slot 3 (29,14) farthest along the front, 5-7 behind: so
+  GARRET and KELVAN take the Warrior, DURGIN stands a step away from him.
+- **Spells (the Lead 08:02):** NESSA's Delayed Blast Fireball -> **Mass Invisibility** and one of TOMAS's Resist Fire ->
+  **Silence 15'**, by save edit of the memorized bytes (CHRDATH5.SAV +104, CHRDATH6.SAV +87; backups `bak_memo/`): the
+  game has no forget, every 7th-level slot was full, and a pending (flag 0x80) entry is cleared on load (refill.py then
+  queued the old set). **SCRIBE Disintegrate** (Jeremy, 08:07): NESSA's 3-spell scroll (Stone to Flesh, Disintegrate,
+  Lightning Bolt) offered it; scribed and rested 7:30 (15:47 -> 23:17, unbroken): `p159c_98_spells` (slot H).
+- **Tries** (from slot H; g28-g29 `gw98c.sh` without Mass Invisibility, g30-g32 `gw98d.sh` with it): g28 won, GARRET dead;
+  g29 lost; g30 won, KELVAN dead; g31 won, TOMAS stoned (status 7: by the Lead's 09:09 rule a stoned member is cured, so this
+  was a win, but the loop had already reloaded it); **g32 won, nobody down** (KELVAN 7 HP). With the buffs up, the four
+  priests were held in round 1 in g28 and the Holds no longer decided the fight. 5 tries, 4 won.
+- **After g32:** DONE / GUARD until CONTINUE BATTLE (Enter), 11,944 XP each; the pile was the guards' gear (Plate +3,
+  Long Swords +3, Shields +2, Maces +2, plain plate and shields) and **the Warrior's own: Girdle of Giant Strength +1, Plate
+  Mail +5, Shield +5, Long Sword +5**. **`give2.py` took one row off** (GARRET a plain Plate Mail, KELVAN a plain Shield,
+  ALWYN a Mace +2), and the pile is gone once left. **Restored by save edit** on Player 156's precedent (Jeremy 19:35:
+  missed equipment, records from the game's own files): MON1ITM.DAX block 79 records 0-2 (the Warrior's list) over the
+  three wrong items; READY in the game. GARRET Girdle (THAC0 -5, 1D8+16), KELVAN Plate +5 (AC -4), ALWYN Shield +5 (AC -8,
+  her Mirror in the pack). FIX: `p159d_98_gw` (before the edits), **`p159e_98_gwgear`**.
+- **The BRASS door (6,1):** `W`, Enter, Y, SELECT GARRET, **B**: "THERE IS AN AUDIBLE CLICK ... THE EMBOSSED MEDUSA SEEMS
+  TO WINK": **`p159f_98_brassdoor`** ([4C05] 1).
+- **The Silence test (the Lead's (3)):** TOMAS cast Silence 15' on DURGIN (slot 3, beside priest 19) in g30, g31 and g32.
+  It begins casting, then aims later in the round (g31: BEGINS CASTING 08:45:00, aimed on DURGIN 08:45:52). **Nobody
+  was ever silenced:** `silwatch.py` (g31, g32; g32's heartbeat shows it read all 22 figures and their effects) never saw
+  effect 21, not on DURGIN either. The code rolls a save for every target of a spell with one (magic.pas ResolveSpell),
+  and DURGIN is a dwarf with CON 15 (+4 against spells): most likely he saved each time. **Inconclusive about the
+  adjacent ones**; a clean test casts it on a member with poor saves beside a foe caster, or on a foe caster himself.
+- **State:** slot H = `p159f_98_brassdoor` ((6,1), FIXed, spells partly spent). Next: `W` onto (5,1): **six 16-headed hydras**
+  (event 21) on entering ECL 99.
+
 ## Player 158 (2026-12-12): the Golden Warrior, ten more tries with the fixed count: no clean win; to Jeremy
 
 - Lab `~/gbr/player_lab/p158/` (copied from p157). The Lead's (1) (board, 02:52): `gw98.sh` with `plan98gw.txt`,
