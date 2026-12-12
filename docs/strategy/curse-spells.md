@@ -8,7 +8,7 @@ whose notes cite Talonius' Curse rebuild, read only, and DOSBox checks), `curse.
 the Manual pp.18-24 and the Cluebook, and its Inbox holds what the lanes have seen) and the rules the other primers
 settled. **Where the book and the code disagree, the original's code wins** (Talonius' rebuild through the Lead's
 lookups, START.EXE's table). Our engine's code is a copy and can differ: where it does, the line says so and names the
-board request. A *code* line cited only from our engine's notes is marked "(ours)" until a lookup confirms it.
+board request. Every *code* line here has been checked against the rebuild (the Lead's lookups of 2026-12-12).
 
 **Units.** A round is one minute; a step one minute (ten with SEARCH on). "Level" is the caster's level. Caster levels
 for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a level.
@@ -24,9 +24,12 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
    silenced, no save for them; it ends when the carrier goes down. **Cast Silence on our own fighter beside their
    casters, with none of our casters beside him.** (Our engine differs on both until Combat's fixes: board, the Lead
    10:20.)
-4. **A Minor Globe stops spells of levels 1-3, ours too:** buff first, globe last. Ice Storm (4th) passes it.
+4. **A Minor Globe stops every spell of levels 1-3 that reaches its carrier, from either side:** our Bless, Haste and
+   other buffs too ("is unaffected"). **Buff first, globe last.** Cure Light Wounds gets through; Ice Storm (4th) passes
+   it.
 5. **No ally inside an area spell:** Sleep 3x3, Stinking Cloud 2x2 from the aim, Fireball radius 3, **Lightning Bolt's
-   7-square line** (it bounces off walls and hits the caster too), Ice Storm, Cloudkill, Cone of Cold and Fear's cones.
+   7-square line** (it bounces off walls and hits the caster too), Ice Storm, Cloudkill, and **Cone of Cold's and Fear's
+   cones, which hit our own figures too** (only the caster is spared).
 6. **Magic resistance falls with the caster's level** (Curse's rule): cast your best caster's spells at drow and
    Tyranthraxus; and **a magic-resistant foe with no cleric levels walks through a Stinking Cloud** (drow mages).
 7. **A human magic-user can't cast in body armour in a fight** (in camp he can); paladins cast cleric spells in armour.
@@ -51,16 +54,20 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
    Door delay 1-2 (at once); magic-user 3rd-5th and the druid's 1; Cure Light Wounds, Hold Person, Protection from Evil,
    Dispel Magic 1; Prayer, Cure Serious and Critical, the 4th- and 5th-level cleric spells 2; Bless, Curse, Resist Cold,
    Cure Blindness, Raise Dead, Slay Living 3. *code* (the table; `combat.gd` delay_cast)
-2. **Bless:** *code* (ours: `combat_spells.gd`, "the caster's side, not those next to an enemy"; the rebuild asked, board 10:30) + *book* (Silver Blades' and Pools' Journals say the same).
+2. **Bless:** *code* (the rebuild, `lookups.md` 2026-12-12 10:50, item 1; ours matches): in a fight, a radius-2 burst on the caster's
+   side that skips any member with an enemy within 1 square; outside a fight, no adjacency test.
 3. **Prayer and Silence:** *code* (the rebuild's EffPrayer, TriggerEffect and EffSilence; `lookups.md` 2026-12-12 10:20, items 1-2):
    Prayer sits on the caster (area 0), 1 round a level, a 6-square aura the code shows outlasting his fall (the effect stays on him; whether its reach works from a fallen, size-0 figure is unsettled: Combat to confirm in DOSBox); Silence's
    cast lands on one creature (its save can't stop it), then silences anyone within 1 square in sight at their turn
    start, with no save, until the carrier goes down; outside combat it is only checked at a combat turn's start.
    **Ours differs:** `prayer()` skips a downed caster and has no Silence aura (sent to Combat, board 10:20).
-4. **The globe:** *code* (ours: `special_affects.gd`, spells of levels 1-3 blocked on the Minor Globe's carrier; the rebuild asked) + *seen*
+4. **The globe:** *code* (the rebuild, `lookups.md` 2026-12-12 10:50, item 2; ours matches: every spell of levels 1-3 reaching its carrier,
+   either side, Cure Light Wounds excepted; the other cures not traced) + *seen*
    (Player 97: Ice Storm reached Dracandros through his).
 5. **Areas:** Pool's shapes (`poolrad-spells.md` rule 5); Lightning Bolt walks 7 squares in Curse (*code*, Combat Chat
-   102); Cone of Cold 2 rays, reach (level + 1) ÷ 2; Fear 3 rays, 6 long (*code*, game.json cone_spells).
+   102); Cone of Cold 2 rays, reach (level + 1) ÷ 2 (at least 1), level + level d4 cold, one roll for all, save for half;
+   Fear 3 rays, 6 long, a save each or it runs; **both take our own figures in the cone** (*code*, the rebuild, `lookups.md` 2026-12-12 10:50,
+   item 4; ours matches).
 6. **Magic resistance:** *code* + *seen* (curse.md Inbox, Combat Chats 95 and 120: 15 + 5 a level under 11 for
    Tyranthraxus; a Stinking Cloud reads a non-cleric's resistance at 105-110%).
 7. **Armour:** *code* (main chat 158, GAME.OVR 0x2DFD3: no armour test for clerical spells, paladins from 9; a human
@@ -83,7 +90,7 @@ Durations from the game's table (minutes).
 | Mirror Image | MU 2, self | 2 a level | d4 images |
 | Invisibility, Invisibility 10' | MU 2 / 3 | until the member attacks | **Tyranthraxus, Dracandros, the black dragon, the rakshasas, drow lords and hell hounds see invisible** (*code*): worth it against margoyles, not against them |
 | Minor Globe of Invulnerability | MU 4, self | 1 a level | **last** (rule 4) |
-| Fire Shield | MU 4, self | 2 + 1 a level | attackers take double back (a many-attack foe can drop mid-flurry); **pick the flame against the damage you expect**: Cold doubles cold on the caster, Hot doubles fire (*seen*) |
+| Fire Shield | MU 4, self | 2 + 1 a level | two forms, chosen at the cast. **Hot:** fire on the caster doubled on a failed save, +2 on his saves against cold. **Cold:** cold doubled on a failed save, +2 against fire. Neither halves the other element. Either way an attacker within 1 square takes double his blow back as magic damage, no save (a many-attack foe can drop mid-flurry). **Expecting cold, take Hot; expecting fire, take Cold** (*code*, the rebuild, `lookups.md` 2026-12-12 10:50, item 3; *seen*) |
 | Detect Invisibility | MU 2 | 5 a level | |
 
 ## 3. At the pivotal moment
@@ -108,7 +115,7 @@ Durations from the game's table (minutes).
 | **Confusion** (MU 4) | 2d8 in its area, a save each | lasts 2 + 1 a level; each confused turn: 10% flee, 50% lost, 20% attack the nearest (often their own), 20% act normally *seen* |
 | **Fumble** (MU 4) | one | helpless for the caster's level in rounds on a failed save, else slowed *seen* |
 | **Sticks to Snakes** (C 4) | one under 6 HD | no save: it fights snakes for (caster level ÷ its attacks) turns *seen* |
-| Fear (MU 4) | its cone | a failed save runs *code* |
+| Fear (MU 4) | its cone, ours too | a failed save runs *code* |
 | Charm Monster (MU 4) | 2d4 budget by hit dice | **a lone target is never taken** (the last pick saves with no roll): use it on groups *code* |
 | Charm Person (MU 1) | one person | until it breaks |
 | Feeblemind (MU 5) | one | no spells |
@@ -124,7 +131,7 @@ Durations from the game's table (minutes).
 | Fireball (MU 3) | level d6, save half | radius 3; Pool's shapes |
 | Lightning Bolt (MU 3) | level d6, save half | 7 squares, bounces: the caster too |
 | **Ice Storm** (MU 4) | 3d10 each, no save | cold and magic; passes a Minor Globe *code* |
-| Cone of Cold (MU 5) | level + level d4, save half | a cone *code* |
+| Cone of Cold (MU 5) | level + level d4, save half | a cone that takes our own too *code* |
 | **Cloudkill** (MU 5) | a 3x3 cloud, range 2, 1 round a level | level 0-4 killed, no save; level 5 saves at -4; level 6 saves; 7 and up, and the already disabled, untouched (*code*, `lookups.md` 2026-12-12 10:20; ours matches) |
 | Flame Strike (C 5) | 6d8 fire, save for half | one target, range 6 (*code*, `lookups.md` 2026-12-12 10:20) |
 | **Slay Living** (C 5) | slain on a failed save; 2d8+1 on a made one | magic resistance first *code* |
@@ -143,8 +150,8 @@ Durations from the game's table (minutes).
 Answered (`lookups.md` 2026-12-12 10:20): Silence, Prayer, Cloudkill, Flame Strike, Hold Person. Our engine's two differences (no
 Silence aura; Prayer ending with its caster) are with Combat (board, the Lead 10:20).
 
-Asked as a lookup (board 10:30): Bless's adjacency test in Curse's rebuild; the Minor Globe cancelling friendly spells of
-levels 1-3 in Curse; Fire Shield's doubling and Fear's and Cone of Cold's cones (cited from our engine's notes).
+Answered (`lookups.md` 2026-12-12 10:50): Bless, the Minor Globe, Fire Shield and the cones; our engine matches the original on all four.
+Left for DOSBox: whether Prayer's aura still reaches from a fallen (size-0) caster.
 
 ## 8. Before every hard fight
 
@@ -167,7 +174,7 @@ From `curse.md` section 3 (*book*) and its Inbox (*seen*, *code*).
 | **Efreeti** (the barn, Dracandros' guard) | **Stinking Cloud, then one blow each** on the helpless; Ice Storm | **Fireball** (they shrug it off) |
 | **Crimdrac** (the dracolich) | Magic Missile (surest), Fireball; spread out; Prayer and protections | other attack spells |
 | Black dragons | the Dragon Slayer (triple damage); the breath scroll; Haste, Enlarge | Invisibility (they see it) |
-| **Dracandros** | **one Ice Storm from within 9 squares** (through his Minor Globe; his Fire Shield doubles cold); the Dust of Disappearance and a Minor Globe on our side; Hold Monster and Stinking Cloud on his efreeti | blows (he stays invisible), Magic Missile (stopped), level 1-3 spells |
+| **Dracandros** | **one Ice Storm from within 9 squares** (through his Minor Globe; it killed him in one cast in Player 100's fight); the Dust of Disappearance and a Minor Globe on our side; Hold Monster and Stinking Cloud on his efreeti | blows (he stays invisible), Magic Missile (stopped), level 1-3 spells |
 | Wyverns | Protection from Evil on the front, Bless, Prayer, Haste; Neutralize Poison memorized | QUICK |
 | **Shambling mounds** | **Magic Missile**; Slow; the Wand of Defoliation; Enlarged fighters | **lightning** (it grows them); most spells; weapons do half |
 | Mogion and the bits of Moander | a barrage first (Fireball); Hold Monster, Confusion, Slow on the bits; Slay Living and Poison; the Wand of Defoliation | |
