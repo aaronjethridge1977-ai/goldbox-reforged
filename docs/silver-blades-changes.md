@@ -64,7 +64,7 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    save H, the party, square, time and SEARCH as the original's; first DOSBox looks at a whole-party DAMAGE and a
    one-member AWARD EXPERIENCE (section 7, 2-3): the same form. **Saving back** in camp matches the original's files
    byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
-   7, 6. **Left:** VAULT.DAT, ADD's CURSE source with the Curse import (the rule read in the rebuild's saveload.pas, the record converted
+   7, 6. **Main chat 254:** MOVE as the original's (section 8; the Lead's ruling: match). **Left:** VAULT.DAT, ADD's CURSE source with the Curse import (the rule read in the rebuild's saveload.pas, the record converted
    field by field from the .GUY's offsets, read only: section 3 has what's kept), a new game's start (ECL 17 on disk 2; 0x1406 then 0).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
@@ -380,13 +380,30 @@ compared, not the numbers.
    - **MOVE (input):** the original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; the arrows there change the
      current member, and only after MOVE do they step (the menu then EXIT; E leaves move mode) (Talonius' Silver Blades
      explore.pas MapMainMenu, read only; seen: `mv.py` presses M before stepping). Ours walks on the arrows, no MOVE.
-     Put to the Lead (board): match it or keep ours' arrows.
+     Put to the Lead (board): match it or keep ours' arrows. **Fixed, main chat 254** (the Lead 18:35: match): see item 8.
    - **The party menu:** Silver Blades boxes the function list and lights a whole line; REMOVE asks PICK CHARACTER
      SELECT EXIT (Talonius' Silver Blades viewchar.pas, read only; Curse has no such question); ours draws Pool's and
      Curse's list (first letters lit) and removes the current member at once. Combat's file (party_menu.gd).
    - **The character sheet (VIEW):** Silver Blades' layout (STATUS:OKAY on the name's row, HIT POINTS, EXPERIENCE on the
      right, the abilities in a box, ENCUMBRANCE, MOVEMENT, DAMAGE, the readied items; ITEMS EXIT) differs from ours'
      Curse sheet. Item 3 or 4.
+
+## 8. MOVE (main chat 254, 2026-12-12 18:38-18:46)
+
+**The original** (DOSBox, main's lab, save E at 14,7 N; frames `data/c254/mv254/o_<key>.png`, `o2_<key>.png`; the
+second look: Talonius' Silver Blades explore.pas MapMainMenu, menucore.pas MenuHorizontal, viewchar.pas
+SelectPrevNextChar, read only, which read the same): the walking menu MOVE AREA CAST VIEW ENCAMP SEARCH LOOK, MOVE lit
+after a load; **Left / Right** move the lit word, wrapping (Right Right: CAST; Left x3 from there: LOOK); **Up** lights
+the member above (from GARRET: DURGIN), **Down** the one below (from DURGIN: GARRET); **Home** and **End** light the
+first member; ',' and '.' nothing. **M**: row 24 becomes EXIT (white), the party and text as they were; then Left turns
+(14,7 W), Up steps (13,7 W, 11:28 -> 11:38), Down turns round (E); Home and S do nothing (SEARCH stays); **E** or
+**Enter** gives the menu back with MOVE lit (the accelerator set the menu's choice to MOVE). Move mode is the game's
+(GDVars.moveMode): only a loaded game clears it (the game loop, once before its walking loop); a NEW_ECL, a fight
+(EclCombat keeps it) and a script's menu keep it (*code*; not yet seen across a block change).
+**Ours** (game.json `move_mode`, `menus.walk_enter_takes_lit`; main.gd `_walk_menu_words`, `_move_menu_key`): the
+same keys on the same frames (`mv254/ours/s06-s24.png`, the place line `mv254/ours_place.png`: 14,7 N, W, 13,7 W
+11:38, E, then unchanged through Home and S). Ours' own M (the mini-map, a QoL) works only in move mode, where the
+original has no M.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
