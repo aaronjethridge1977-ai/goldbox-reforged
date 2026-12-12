@@ -1,0 +1,404 @@
+{
+	"_about": "Secret of the Silver Blades' character record (CHRDAT<x><n>.SAV and .WHO, 439 bytes; items in .STF, 67 bytes each: Curse's 63 and a 4-byte pointer chaining a scroll bundle's contents, which follow the bundle in the file) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 252; scripts/game/record_map.gd). fields as Curse's record.json: [what, the engine's offset, the game's offset, length], the game's from Talonius' Silver Blades TCharRecord (types.pas, read only; the offsets worked out by the lab's data/c252/sbrec/offs.py, size 439 as the shipped CHRDATA1.SAV). Gone from Curse's: the turn-undead level, the creature type, the after-effects byte, the combat icon pair. values: a field whose numbers differ, [what, engine, game, {game: engine}]: the races renumbered (gdconsts raceNames: elf 1, half-elf 2, dwarf 3, gnome 4, halfling 5, human 6, monster 7; the engine's Pool numbers). Not moved yet: memorized spells past 21, spell slots 4-7 and the two lists between the cleric's (0x132) and the magic-user's (0x147), Cure Disease's uses (0x6D), the former class (0x101), target flags (0x15E), magic resistance (0x1A5), the ninth thief byte (0xF2).",
+	"size": 439,
+	"items": "STF",
+	"item_size": 67,
+	"effects": "SFX",
+	"fields": [
+		[
+			"name",
+			"0x0",
+			"0x0",
+			16
+		],
+		[
+			"base THAC0",
+			"0x2D",
+			"0x6A",
+			1
+		],
+		[
+			"race",
+			"0x2E",
+			"0x6B",
+			1
+		],
+		[
+			"class",
+			"0x2F",
+			"0x6C",
+			1
+		],
+		[
+			"age",
+			"0x30",
+			"0x6E",
+			2
+		],
+		[
+			"max HP",
+			"0x32",
+			"0x70",
+			1
+		],
+		[
+			"spells known 1-36",
+			"0x33",
+			"0x71",
+			35
+		],
+		[
+			"spells known 38-56",
+			"0x57",
+			"0x95",
+			20
+		],
+		[
+			"attack level",
+			"0x6B",
+			"0xE6",
+			1
+		],
+		[
+			"icon size",
+			"0x6C",
+			"0xE7",
+			1
+		],
+		[
+			"saves",
+			"0x6D",
+			"0xE8",
+			5
+		],
+		[
+			"movement",
+			"0x72",
+			"0xED",
+			1
+		],
+		[
+			"highest level",
+			"0x73",
+			"0xEE",
+			1
+		],
+		[
+			"drained levels",
+			"0x74",
+			"0xF0",
+			1
+		],
+		[
+			"drained HP",
+			"0x75",
+			"0xF1",
+			1
+		],
+		[
+			"thief skills",
+			"0x77",
+			"0xF3",
+			8
+		],
+		[
+			"npc",
+			"0x84",
+			"0xFF",
+			1
+		],
+		[
+			"modified",
+			"0x85",
+			"0x100",
+			1
+		],
+		[
+			"coins",
+			"0x88",
+			"0x103",
+			14
+		],
+		[
+			"class levels",
+			"0x96",
+			"0x111",
+			7
+		],
+		[
+			"gender",
+			"0x9E",
+			"0x11F",
+			1
+		],
+		[
+			"alignment",
+			"0xA0",
+			"0x120",
+			1
+		],
+		[
+			"attacks",
+			"0xA1",
+			"0x121",
+			2
+		],
+		[
+			"unarmed rolls",
+			"0xA3",
+			"0x123",
+			2
+		],
+		[
+			"unarmed dice",
+			"0xA5",
+			"0x125",
+			2
+		],
+		[
+			"unarmed mod",
+			"0xA7",
+			"0x127",
+			2
+		],
+		[
+			"base AC",
+			"0xA9",
+			"0x129",
+			1
+		],
+		[
+			"use strength",
+			"0xAA",
+			"0x12A",
+			1
+		],
+		[
+			"random id",
+			"0xAB",
+			"0x12B",
+			1
+		],
+		[
+			"XP",
+			"0xAC",
+			"0x12C",
+			4
+		],
+		[
+			"class mask",
+			"0xB0",
+			"0x130",
+			1
+		],
+		[
+			"rolled HP",
+			"0xB1",
+			"0x131",
+			1
+		],
+		[
+			"xp award",
+			"0xB8",
+			"0x14E",
+			2
+		],
+		[
+			"xp per HP",
+			"0xBA",
+			"0x150",
+			1
+		],
+		[
+			"portrait",
+			"0xBB",
+			"0x153",
+			2
+		],
+		[
+			"icon size 2",
+			"0xC0",
+			"0x156",
+			1
+		],
+		[
+			"icon colours",
+			"0xC1",
+			"0x157",
+			6
+		],
+		[
+			"cleric spells per day 1-3",
+			"0xB2",
+			"0x132",
+			3
+		],
+		[
+			"magic-user spells per day 1-3",
+			"0xB5",
+			"0x147",
+			3
+		],
+		[
+			"items",
+			"0xC7",
+			"0x160",
+			1
+		],
+		[
+			"hands",
+			"0x100",
+			"0x199",
+			1
+		],
+		[
+			"save bonus",
+			"0x101",
+			"0x19A",
+			1
+		],
+		[
+			"load",
+			"0x102",
+			"0x19B",
+			2
+		],
+		[
+			"status",
+			"0x10C",
+			"0x1A6",
+			1
+		],
+		[
+			"enabled",
+			"0x10D",
+			"0x1A7",
+			1
+		],
+		[
+			"hostile",
+			"0x10E",
+			"0x1A8",
+			1
+		],
+		[
+			"quickfight",
+			"0x10F",
+			"0x1A9",
+			1
+		],
+		[
+			"THAC0",
+			"0x110",
+			"0x1AA",
+			1
+		],
+		[
+			"AC",
+			"0x111",
+			"0x1AB",
+			2
+		],
+		[
+			"cur attacks",
+			"0x113",
+			"0x1AD",
+			2
+		],
+		[
+			"cur rolls",
+			"0x115",
+			"0x1AF",
+			2
+		],
+		[
+			"cur dice",
+			"0x117",
+			"0x1B1",
+			2
+		],
+		[
+			"cur mod",
+			"0x119",
+			"0x1B3",
+			2
+		],
+		[
+			"HP",
+			"0x11B",
+			"0x1B5",
+			1
+		],
+		[
+			"cur movement",
+			"0x11C",
+			"0x1B6",
+			1
+		],
+		[
+			"STR",
+			"0x10",
+			"0x11",
+			1
+		],
+		[
+			"INT",
+			"0x11",
+			"0x13",
+			1
+		],
+		[
+			"WIS",
+			"0x12",
+			"0x15",
+			1
+		],
+		[
+			"DEX",
+			"0x13",
+			"0x17",
+			1
+		],
+		[
+			"CON",
+			"0x14",
+			"0x19",
+			1
+		],
+		[
+			"CHA",
+			"0x15",
+			"0x1B",
+			1
+		],
+		[
+			"exceptional STR",
+			"0x16",
+			"0x1C",
+			1
+		],
+		[
+			"memorized spells (Pool's 21 of Silver Blades' 75)",
+			"0x17",
+			"0x1E",
+			21,
+			75
+		]
+	],
+	"values": [
+		[
+			"race",
+			"0x2E",
+			"0x6B",
+			{
+				"1": 2,
+				"2": 4,
+				"3": 1,
+				"4": 3,
+				"5": 5,
+				"6": 7,
+				"7": 0
+			}
+		]
+	]
+}

@@ -57,11 +57,24 @@ func to_record() -> PackedByteArray:
 	return rec
 
 
-## All records in a block or file, in stored order.
-static func list_from(data: PackedByteArray) -> Array[GameItem]:
+## All records in a block or file, in stored order. stride: the game's item record (Pool's and Curse's 63; Silver
+## Blades' 67, RecordMap.item_size: the 63 and a pointer to a scroll bundle's contents, which follow a bundle, kind 73
+## 'I', its count at byte 57, in the file: kept whole as the item's BUNDLE_META and written back after it; main chat 252,
+## Talonius' Silver Blades saveload.pas, read only).
+const BUNDLE_META := &"bundle"
+
+
+static func list_from(data: PackedByteArray, stride: int = SIZE) -> Array[GameItem]:
 	var out: Array[GameItem] = []
-	for i in range(0, data.size() - SIZE + 1, SIZE):
-		out.append(from_record(data.slice(i, i + SIZE)))
+	var i := 0
+	while i + stride <= data.size():
+		var it := from_record(data.slice(i, i + SIZE))
+		i += stride
+		if stride > SIZE and data[i - stride + 0x2E] == 73:
+			var n := data[i - stride + 57] * stride
+			it.set_meta(BUNDLE_META, data.slice(i, mini(i + n, data.size())))
+			i += n
+		out.append(it)
 	return out
 
 
