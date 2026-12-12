@@ -72,20 +72,27 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 	if not e.exists:
 		return e
 	var s := FileAccess.get_file_as_bytes(path)
-	if s.size() < 0x3300:
+	if s.size() < GameData.save_offset("size", OriginalSave.SIZE) - 0x60:
 		return _bad(e, "too short (%d bytes)" % s.size())
 	e.saved_at = FileAccess.get_modified_time(path)
 	var started := false
-	for b in s.slice(OriginalSave.SCRIPT_AT, OriginalSave.SCRIPT_AT + OriginalSave.SCRIPT_BYTES):
+	for b in s.slice(OriginalSave.SCRIPT_AT, OriginalSave.SCRIPT_AT + OriginalSave.script_bytes()):
 		if b != 0:
 			started = true
 			break
-	e.started = started
 	e.set = s[0]
-	e.block = area_block(game_path, s) if started else -1
-	e.x = s[OriginalSave.POS_AT]
-	e.y = s[OriginalSave.POS_AT + 1]
-	e.facing = (s[OriginalSave.POS_AT + 2] / 2) & 3
+	if OriginalSave.script_bytes() == 0:
+		# Silver Blades (main chat 252): no script in the save; the block is the cell the inits test (0x4BF2, the
+		# engine's 0x49F2).
+		started = true
+		e.block = s[1 + 2 * (0x49F2 - 0x4900)]
+	else:
+		e.block = area_block(game_path, s) if started else -1
+	e.started = started
+	var pos := OriginalSave.pos_at()
+	e.x = s[pos]
+	e.y = s[pos + 1]
+	e.facing = (s[pos + 2] / 2) & 3
 	var cell := func(a: int) -> int: return s[1 + 2 * (a - 0x4900)]
 	_clock(e, [cell.call(0x49C6), cell.call(0x49C7), cell.call(0x49C8), cell.call(0x49C9), cell.call(0x49CA),
 		cell.call(0x49CB), s[1 + 2 * (0x49CC - 0x4900)] | (s[2 + 2 * (0x49CC - 0x4900)] << 8)])

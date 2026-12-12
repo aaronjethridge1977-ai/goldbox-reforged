@@ -5,6 +5,8 @@ extends SceneTree
 ##    (0x41), CALL (as the engine knows the key) and PROGRAM.
 ## 3. Runs a made DAMAGE on the whole party (0xE0: no save) of 1d100: Silver Blades rolls once a member (rule
 ##    damage_rolls_per_member), so the hits differ; Curse's single roll gives every member the same.
+## 4. Reads every saved game in the game's save folder (item 2: the record map, the 67-byte items, the save without
+##    the script bank): the slot's place and party, then each member's record moved into the engine's with its items.
 ## 2. Runs a made block (0x41 on the whole party, then on the current member) over a made party and prints each
 ##    member's experience and the text, against Talonius' Silver Blades EclAwardExperience (read only).
 
@@ -53,6 +55,7 @@ func _init() -> void:
 		print("  %-14s x%-3d first %s" % [k, uses[k][0], uses[k][1]])
 	_award()
 	_damage()
+	_saves(path)
 	quit()
 
 
@@ -117,3 +120,38 @@ func _damage() -> void:
 	for m in party:
 		hits.append(200 - m.hp)
 	print("damage (rule %s): %s" % [EclScript.rule("damage_rolls_per_member"), str(hits)])
+
+
+func _saves(path: String) -> void:
+	print("save folder ", GameData.save_folder(path), "  record %d bytes, items .%s %d bytes" % [RecordMap.game_size(),
+		RecordMap.items_extension(), RecordMap.item_size()])
+	for letter in "ABCDEFGHIJ":
+		var e := SaveSlots.read_game(path, letter)
+		if not e.exists:
+			continue
+		if not e.get("ok", false):
+			print(letter, " bad: ", e.get("why", ""))
+			continue
+		print("%s: set %d block %d at %d,%d %s; %s" % [letter, e.set, e.block, e.x, e.y, e.facing_text, e.area])
+		var s := FileAccess.get_file_as_bytes(e.path)
+		var names_at := GameData.save_offset("party_names", OriginalSave.NAMES_AT)
+		for k in s[names_at - 1]:
+			var o := names_at + k * 41
+			var stem := GameData.save_folder(path).path_join(s.slice(o + 1, o + 1 + s[o]).get_string_from_ascii())
+			var rec := GameData.read_bytes(stem + ".SAV")
+			var m := PartyMember.from_bytes(RecordMap.to_engine(rec), GameData.read_bytes(stem + "." + RecordMap.items_extension()))
+			if m == null:
+				print("  ", stem, " no record")
+				continue
+			var lv := []
+			for i in 8:
+				lv.append(m.raw[0x96 + i])
+			var items := []
+			for it in m.items:
+				var b: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+				items.append("%d%s%s" % [it.type, "+%d" % it.plus if it.plus else "", " [bundle %d]" % (b.size() / 67) if b.size() else ""])
+			print("  %-15s %-8s %-9s %-12s HP %d/%d XP %d lv %s AC %d %s; items %d (game count %d): %s" % [m.name, m.race,
+				m.char_class, m.alignment, m.hp, m.hp_max, m.experience, str(lv), m.ac, m.status_name(), m.items.size(),
+				rec[0x160], " ".join(items)])
+		if letter != "A" and letter != "E":
+			continue
