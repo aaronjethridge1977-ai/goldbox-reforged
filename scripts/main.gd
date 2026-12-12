@@ -3639,6 +3639,12 @@ func _after_vm() -> void:
 		# PRINT_CLEAR "" clears the box, as between the stops of Rolf's tour.
 		_message.text = _vm.text
 		_vm.text_changed = false
+	if _vm.sprite_started:
+		# Main chat 246 (DOSBox, check 1277: the Pit's 6,14 with the AREA map up, the giant slugs' SPRITE_START, then
+		# EVADE: the figure on the 3D view and the 3D view after, frames a3-a5; Talonius' Curse eclmenu.pas DisplayMonster
+		# and Pool v1.3's the same, read only): a monster figure's first draw turns the AREA map off. Ours kept the map.
+		_vm.sprite_started = false
+		_area_view = false
 	if _vm.picture >= 0:
 		# ALTER PICS' PORTRAITS doesn't hide an event's picture (main chat 106, DOSBox: 3:8's clerk shows her portrait
 		# with it off and on; its flag DS:0x49F5 is read only by the VIEW page, GAME.OVR 0x21530, for the member's

@@ -111,6 +111,7 @@ var picture_up := false
 var keys_dropped := false
 var pic_loaded := -1
 var figure_kept := false          # Curse: the figure at distance 0 stays a figure (main's DELAY end too)
+var sprite_started := false       # a SPRITE_START ran: main closes the AREA map (taken and cleared by main)
 var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
 ## Monsters loaded for the next COMBAT: [[monster id, count, picture id], ...].
@@ -2129,6 +2130,7 @@ func _exec(ins: Dictionary) -> void:
 				return
 			# A figure walks up: sprite id, starting distance, the portrait it ends on.
 			sprite_id = _value(a[0])
+			sprite_started = true
 			gfx_shown = true
 			ecl_gfx = true
 			draw_dirty = true
@@ -2418,6 +2420,7 @@ func _exec(ins: Dictionary) -> void:
 			# The monsters' figure stands at that distance (it becomes their picture
 			# when they reach the party).
 			sprite_id = _value(a[0])
+			sprite_started = true
 			gfx_shown = true
 			ecl_gfx = true
 			draw_dirty = true
