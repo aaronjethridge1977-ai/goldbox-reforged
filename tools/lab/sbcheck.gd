@@ -71,12 +71,12 @@ func _member(name: String, levels: Dictionary, enabled: int) -> PartyMember:
 
 func _award() -> void:
 	var party: Array = [_member("ANNA", {2: 5}, 1), _member("BRAN", {2: 4, 5: 4}, 1), _member("CORA", {0: 6}, 0)]
-	# Five entry GOTOs to 0x8014 (the game's script address), then 0x41 [1] [60000], 0x41 [0] [1000], EXIT.
+	# Five entry GOTOs to 0x8014 (the game's script address), then 0x41 1, 60000, 0x41 0, 1000 (type 2, the word, as ECL1.34's B2B5), EXIT.
 	var code := PackedByteArray()
 	for i in 5:
-		code.append_array([0x01, 0x01, 0x14, 0x80])
-	code.append_array([0x41, 0x00, 0x01, 0x04, 0x60, 0xEA, 0x00, 0x00])
-	code.append_array([0x41, 0x00, 0x00, 0x04, 0xE8, 0x03, 0x00, 0x00])
+		code.append_array([0x01, 0x02, 0x14, 0x80])
+	code.append_array([0x41, 0x00, 0x01, 0x02, 0x60, 0xEA])
+	code.append_array([0x41, 0x00, 0x00, 0x02, 0xE8, 0x03])
 	code.append(0x00)
 	var vm := EclVM.new()
 	vm.party = party
@@ -105,7 +105,7 @@ func _damage() -> void:
 		party.append(m)
 	var code := PackedByteArray()
 	for i in 5:
-		code.append_array([0x01, 0x01, 0x14, 0x80])
+		code.append_array([0x01, 0x02, 0x14, 0x80])
 	code.append_array([0x2E, 0x00, 0xE0, 0x00, 0x01, 0x00, 100, 0x00, 0x00, 0x00, 0x00])
 	code.append(0x00)
 	var vm := EclVM.new()
