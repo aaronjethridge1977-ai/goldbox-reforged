@@ -117,6 +117,12 @@ class Game:
 
     def rows(self, im=None):
         im = im or _lab.screen()
+        if orig.GAME_NAME == "pools" and not getattr(Game, "_font_set", False):
+            # Player 163: Pools draws its own 8x8 glyphs (8X8D0.DAX block 201: glyph n at 8n, n = the character's
+            # code & 0x3F, as Pool's); the lab builds $OP_LAB/font_pools.json from it (game data: never in the repo)
+            _lab.FONT.clear()
+            _lab.FONT.update(json.load(open(os.path.join(orig.LAB, "font_pools.json"))))
+            Game._font_set = True
         rows = {r: _lab.text(im, r) for r in range(25)}
         if orig.GAME_NAME != "pool":
             # Player 90: Curse draws row 24's prompt ("PRESS <ENTER>/<RETURN> TO CONTINUE"), a menu's lit item

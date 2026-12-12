@@ -114,10 +114,39 @@ GAMES = {
                               ground=0x1A9E, loot=0x87C8, nspells=117, spell_stride=35, range_div=4,
                               clouds=(29, 27)),
                    list_row0=1),
+    # Player 163: Pools of Darkness (GOG 1.1; START.BAT runs STARTUP.EXE, then CONTROL.EXE, which runs GAME.EXE:
+    # the game is GAME.EXE, EXEPACKed, unpacked by the lab's unexepack.py to $OP_LAB/re/pools_game.img). NextRand at
+    # image 0x9836 (Silver Blades' bytes with RandSeed DS:0x7DD8); the data segment 0x09E7 (System init at image
+    # 0x8250: mov dx,09E7 / mov ds,dx / mov [7DD2],es, PrefixSeg 6 below RandSeed as Silver Blades'). The record is
+    # the .SAV's 510 bytes; offsets counted from the rebuild's record (read only) and checked on the party's bytes in
+    # DOSBox (README, Player 163); the DS addresses found in DOSBox the same way as Silver Blades'.
+    "pools": dict(dir=os.path.join(LAB, "pdroot"), saves=os.path.join(LAB, "pdroot", "SAVE"),
+                  conf="pd.conf", img="pools_game.img",
+                  code="a1d87d8b1eda7d8bc82ef726", code_off=0x9836, ds_seg=0x9E7, seed=0x7DD8,
+                  # Found in DOSBox (the party imported, then walking in Phlan): the party's list DS:0x9CF2 (KELVAN's
+                  # record, next at +0x1E3), the selected member DS:0x9CEE (before it, as Silver Blades'); the square
+                  # and facing DS:0xA9F3 (3, 6, 6 = W; 4 after a turn Left); the script id DS:0xC580 (16 in Phlan;
+                  # found by the script loader's two constant stores, 4 and 16, in GAME.OVR); the scripts' global bank
+                  # is BYTES, not words: the far pointer DS:0x87F8 (the rebuild's VM bank record, 22 bytes before the
+                  # demo flag DS:0x880E that GetKey tests), a script address A is byte A - 1 (main's decoded ECL1 16:
+                  # [0011] the speed 3 at byte 0x10, [0016] the area script 16 at byte 0x15); the 3D map's id is
+                  # address 0x13 (16 in Phlan, GEO1 block 16)
+                  ecl=0x87F8, ecl_base=1, ecl_stride=1, party=0x9CF2, selected=0x9CEE, pos=0xA9F3, block=0xC580,
+                  geo=0x13,
+                  rec=dict(size=0x1FE, hp=0x1FC, hpmax=0xB2, levels=0x151, status=0x1ED, next=0x1E3, items=0x1A7,
+                           memorized=0x1E, nmemorized=141, known=0xB3, drained=0x15F, abil=0x11, abil_step=2,
+                           coins=0x14B, ncoins=3, fx=0x143, cl=0x151, mu=0x156, fi=(0x153, 0x154, 0x155), fp=0x131,
+                           lvhi=0x130, race=0xAD, thac0=0x1F1, ac=0x1F2, att=0x1F4, dice=(0x1F6, 0x1F8, 0x1FA),
+                           load=0x1E1, mvbase=0x137, str=0x11, strx=0x1C, xp=0x172, itm=".THG", fxf=".EFX"),
+                  fight=dict(figs=None, cells=None, arena=None, tcount=None, tlist=None, aimed=None,
+                             ground=None, loot=None, nspells=126, spell_stride=35, range_div=4, clouds=None),
+                  # (Player 163: the 126 spell names, 35 bytes each (String[34]), at image 0xF260 in GAME.EXE; the fight's
+                  # addresses are found at the first fight)
+                  list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool, curse or silver)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse, silver or pools)" % GAME_NAME)
 G = GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives
@@ -268,8 +297,9 @@ class Mem:
         """ECL memory 0x4900-0x4CFF (words in the far buffer [DS:0x49D2]; the low byte is the value); Curse's
         0x4B00-0x4EFF in [DS:0x4FB2]."""
         s, o = self.farptr(G["ecl"])
-        raw = self.far(s, (o + (a - G["ecl_base"]) * 2) & 0xFFFF, 2 * n)
-        return bytes(raw[0::2])
+        k = G.get("ecl_stride", 2)        # Player 163: Pools' bank is bytes
+        raw = self.far(s, (o + (a - G["ecl_base"]) * k) & 0xFFFF, k * n)
+        return bytes(raw[0::k])
 
     def seed(self):
         return struct.unpack("<I", self.ds(G["seed"], 4))[0]

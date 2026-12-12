@@ -1316,6 +1316,61 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 163 (2026-12-12): Pools of Darkness set up; the party imported and made; ready in Phlan
+
+- Lab `~/gbr/player_lab/p163/` (new: only the Pools tools, below). The game: `player_lab/pdroot/` (copied from
+  `/mnt/d/.../Pools of Darkness`, never written there), `pd.conf` (sb.conf's settings, START.BAT), `OP_GAME=pools`.
+  Silver Blades' final save (slot H, `p2start/p162e_16_ending`) copied to `pdroot/SECRET/SAVE` (POOL4.CFG's import
+  folder `C:\SECRET\SAVE\`). Pools' saves: `SAVE/SAVGAM<x>.PTY`, `VAULT<x>.DAT`, `CHRDAT<x><n>.SAV` (510 bytes),
+  `.THG` (items, 63 bytes each), `.EFX` (effects, 9 bytes each); a removed member is `<NAME>.PC/.THG/.EFX`.
+  Slot A is GOG's ready-made party (left alone); ours is slot H. Kept: `.lab/player/saves/pools/p163*`.
+- **orig.py's `pools` entry** (the Coach's blocker): the game is GAME.EXE (EXEPACKed; `re/pools_game.img`), NextRand
+  image 0x9836, RandSeed DS:0x7DD8, data segment 0x09E7; the party DS:0x9CF2, selected DS:0x9CEE, square DS:0xA9F3,
+  script id DS:0xC580, the scripts' byte bank at the far pointer DS:0x87F8 (address A = byte A - 1; map id 0x13);
+  the record's offsets from the rebuild's record (read only), checked on all six in DOSBox (HP, levels, XP, AC,
+  THAC0, abilities, items, effects). Key hooks (`hooks.py`): GetKey 0x670:0x187, its reads 0x670:0x19B / 0x1E6,
+  the input poll 0x670:0x277, Crt's BIOS read 0x741:0x319, the demo flag DS:0x880E. **Pools' own font:**
+  `game.py` reads `$OP_LAB/font_pools.json` (built from 8X8D0.DAX block 201; lab only). The spell names: 126 at
+  image 0xF260, 35 bytes each. The fight's addresses are not mapped yet (the first fight).
+- **Tools that work on Pools:** shared `opx.py`, `walk.py` (Phlan: 6 and 16 steps, arrived), `wait.py`, `door.py`
+  (check, learn), `restmap.py`; `rest.py` through `p163/rest163.py` (two Pools differences, patched there only:
+  the grimoire closes with **'SPELLS OK? KEEP EXIT'**, not Silver Blades' YES/NO, so the shared camp exits and drops
+  every pick; row 18 reads 'MAGIC-USER : 5 5 ...'; and three spell names hold commas, so the loadout uses `;`):
+  request to the Coach. Player tools: `k.py`, `ready.py`, `sel.py` (light a menu row), `boot.py H` (title, LOAD,
+  POOLS, the slot, the code question answered with any word: GOG's copy takes it), `save.sh NAME`, `keep.sh`,
+  `sheets.py`, `items.py`. Silver Blades' drive scripts (cwalk, drl99, ctl.py's fight) are not ported: no fight yet.
+- **The import (LOAD SAVED GAME, SECRET, H):** six members came: VALA hidden (an NPC); SIR DERIC's file not in
+  the party. DURGIN removed (`SAVE/DURGIN.PC`, his 16 items there).
+  **HALDOR** made: human male fighter, lawful good, rolled 15 times for STR 18/98, INT 14, WIS 18, DEX 18, CON 18,
+  CHA 17, 120 HP, level 14 at 1,500,001 XP; his kit: Long Sword +3, Plate Mail +3, Shield +2, Composite Long Bow +2,
+  50 Arrows +2, 200 platinum. **Save edit** (the Lead's): DURGIN's Scimitar +5, Plate Mail +4, Girdle of Giant
+  Strength, Periapt of Health, Stone of Good Luck into HALDOR.THG (his Long Sword +3 and Plate Mail +3 dropped);
+  in the game the Girdle, Periapt and Stone re-readied (only then the effects 76 and 78 come): STR 23, AC -8,
+  THAC0 -2, damage 1d8+16.
+- **The sheets against Player 162's table:** levels, XP, HP, abilities (current and base), Strength and its
+  percentile, the effect lists and all 16 items each: **the same**. Changed:
+  1. **AC** KELVAN -4 -> -2, TOMAS -7 -> -5, ALWYN -8 -> -6 (DURGIN -3 -> -1); GARRET -9, NESSA -3 the same.
+     *code* (both rebuilds, read only): magic body armour cancels a ring's protection in Silver Blades, a ring's
+     **and a cloak's** in Pools: the Cloak of Displacement's 2 is lost under magic armour.
+  2. **Memorized spells cleared** (Pools' import copies the record's first 30 bytes, then the rest from 0x69 on:
+     the memorized list isn't among them; *seen* + *code*). The first rest fills them.
+  3. **Every imported member knows FIRE TOUCH** (known spell 118; *seen* in NESSA's 5th-level grimoire): the import
+     copies Silver Blades' 117 known bytes and the byte after them (its attack level) into Pools' 118 (*code*).
+  4. ALWYN knows Blade Barrier (cleric 6th; Pools' new spell). TOMAS (WIS 16) has no 6th-level slots; NESSA (INT
+     16): slots 5 5 5 5 10 2 1, so no 8th or 9th level ever at INT 16.
+  5. Items keep their identification bits: many show unidentified names ('SCIMITAR', 'WAND', 'POTION', 'RING');
+     their pluses work (the sheets). Coins: the party had none (VALA's 1,095 platinum stays with her).
+- **Phlan:** the code question (Journal page 9) took any word; Rolf's tour (YES); walking at (3,6) 00:18. The
+  training hall (7,2): **nobody can train** (every pick returns to the menu: below the next level's XP).
+  The first rest at **(12,12): 705 minutes, unbroken** (restmap's quiet square confirmed), every loadout slot
+  filled (`p163/phlan.loadout`). Pools' buff ids learnt in camp (`shared/effects_pools.json`): Bless 1 (6 min),
+  Prayer 49 (15), Protection from Evil 8 (45), Resist Fire 20 (150), Haste 39 (18), Mirror Image 28 (30), Fire
+  Shield 50 + 112 (17), Minor Globe 63 (15), Barkskin 13 (11): Silver Blades' ids. **Haste aged everyone a year**
+  (the book's rule, *seen*); no ability lost, but the slot was reloaded (`boot.py H`) to undo it.
+  Globe and Protection from Evil 10' radius not learnt (their rows weren't on the CAST page).
+- **Final save: slot H = `pools/p163c_phlan_rested`** (Phlan (12,12), 12:39 day 1, in camp, all HP, every slot full).
+  No fight, no difference needing a code change.
+
 ## Player 162 (2026-12-12): the gate and the ending: Silver Blades done
 
 - Lab `~/gbr/player_lab/p162/` (copied from p161). Film `film/end/` (`e.txt`, frames; shots `gate.png`, `mayor1.png`,

@@ -58,6 +58,18 @@ HOOKS = {
                    pollflag=0x67E9,
                    readcall=(0x6EF, 0x2A3, 0xB79, 0x30C),
                    pollread=(0x6EF, 0x258, 0xB79, 0x30C), pollread_enter=False),
+    # Player 163, Pools of Darkness (re/pools_game.img: GAME.EXE unpacked): Silver Blades' key routine, three bytes
+    # shorter (sub sp,0x0C in its short form): GetKey image 0x6887 = 0x670:0x187 (its 0x13 test, three far calls to
+    # 0x670:0x187), the waiting key's ReadKey at 0x670:0x19B, the blocking ReadKey at 0x670:0x1E6 (after the demo
+    # flag's test, DS:0x880E); Crt's KeyPressed 0x741:0x2FB, ReadKey 0x741:0x30D, its int 16h at 0x741:0x319; the
+    # input poll 0x670:0x277 (image 0x6977: Silver Blades' bytes, its mouse and joystick flags DS:0xC60C / 0xC5C4)
+    "pools": dict(getkey=(0x670, 0x187, bytes.fromhex("5589e583ec0c")),        # push bp / mov bp,sp / sub sp,0x0c
+                  after=None,
+                  keypressed=(0x670, 0x277, bytes.fromhex("5589e583ec04")),     # the input poll
+                  biosread=(0x741, 0x319, bytes.fromhex("32e4cd160ac0")),       # xor ah,ah / int 16h / or al,al
+                  pollflag=0x880E,
+                  readcall=(0x670, 0x1E6, 0x741, 0x30D),
+                  pollread=(0x670, 0x19B, 0x741, 0x30D), pollread_enter=False),
 }
 H = HOOKS[orig.GAME_NAME]
 GETKEY, KEYPRESSED = H["getkey"], H["keypressed"]
