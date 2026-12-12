@@ -24,7 +24,12 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    it. **Silence silences everyone of either side within 1 square of its carrier, the neighbours with no save; but a
    made save cancels it on the carrier, and with it the aura.** So aim it at a foe caster standing beside other
    casters: if he fails, he and his neighbours are silenced. Not on our own fighter (he saves it off; Curse is the
-   game where that works); never in camp. Whether Prayer ends when
+   game where that works); never in camp. **The best carrier is often not a caster** (Jeremy, 2026-12-12; *pending
+   the Lead's lookup*): only the target saves, so pick the foe beside their casters who is likeliest to fail (a guard,
+   a minion, a low-level caster: magic-users save best against spells, then clerics, then fighters and low-HD
+   monsters; magic resistance counts on him alone) and least likely to walk away (the aura moves with him: a held
+   foe, a guard on his post or another caster beats a fighter about to charge, who may carry it onto our clerics).
+   Prayer's -1 helps the roll. Whether Prayer ends when
    its caster falls is **open**: keep him standing.
 4. **The globes stop our spells too.** A Minor Globe (levels 1-3) or Globe of Invulnerability (1-4) cancels friendly
    buffs on its member: **buff first, globe last.** Ice Storm passes a Minor Globe; Delayed Blast Fireball passes both.

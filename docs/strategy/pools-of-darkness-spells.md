@@ -34,7 +34,9 @@ fighter 9 / thief 14.
    carrier, with no save for the neighbours** (they can't cast or use items, and lose a spell being cast); **but a made
    save cancels it on the carrier.** So aim it at a foe caster standing beside other casters: if he fails, he and his
    neighbours are silenced. Not on our own fighter (he saves it off; that works only in Curse); never in camp (it
-   silences the whole party there). None of the party's blessings stack (the Journal).
+   silences the whole party there). **The best carrier is often not a caster** (Jeremy, 2026-12-12; *pending the
+   Lead's lookup*): pick the foe beside their casters likeliest to fail his save and least likely to move, as in
+   `silver-blades-spells.md` rule 3. None of the party's blessings stack (the Journal).
 4. **The globes stop our spells too:** buff first, globe last. Ice Storm passes a Minor Globe; Delayed Blast Fireball
    passes both.
 5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
