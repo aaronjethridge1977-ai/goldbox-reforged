@@ -1316,6 +1316,66 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 160 (2026-12-12): the Dreadlord (ECL3 99 (2,4)), the Lead's plan
+
+- Lab `~/gbr/player_lab/p160/` (copied from p159). New: `memedit.py` (a save's memorized spell bytes: index = record
+  offset - 30, as `mem.py`), `bg.sh` (detach a job and write its real pid: `setsid` forks, so `$!` was the wrong pid and
+  two `rr2.sh` loops ran at once until killed), `prep99d.sh` (reload H at (5,1), SEARCH off, `SWSSW` to the doorstep
+  (3,4), buffs there unless `$NOBUFF`, the step `W`, to the fight's first menu), `drl99.sh` (tries from slot H: film
+  `film/xN`, prep99d, here.sh with `plan99d.txt`; a win leaves the game at the fight's end to be saved at once),
+  `xbuff_drl.txt`; `ctl.py`: `SILFOE=1` aims Silence 15' at the foe caster (`SILNAMES`, default PRIEST,DREADLORD) with
+  the most foe casters within 1 square and fewest of ours (the Lead 12:10, 11:35: a priest touching other priests).
+- **Spells by save edit** (the Lead 12:10; the game has no forget): NESSA Death Spell -> **Disintegrate**, both Cloudkills
+  -> **Hold Monster** (7), TOMAS one Resist Fire -> **Silence 15'** (`p160a_99_memoedit`). `refill.py`'s lists to
+  match; **TOMAS's Silence left out of them: camp's CAST list never shows it**, so refill would queue a second one.
+  Rests (`rr2.sh`): 11:30 unbroken; HP topped up by cures and a second rest (once broken by MORE GUARDS, retried):
+  **`p160d_99_full`** ((5,1), full HP, every slot but NESSA's second Globe; slot H).
+- **The probe** (no buffs, `prep_probe99.out`): party at x 26-31, y 11-15; storm giants 8-17 in contact on the west
+  (8 (26,12), 9 (27,13), 11 (28,14), 13 (29,15), 17 (26,14), 16 (25,13), 10 (25,11), 15 (24,12), 12 (24,10),
+  14 (23,10)); Banite priests 18 (22,10), 20 (23,12), 21 (22,11), 22 (21,10), 23 (22,12) behind them, 19 (27,15)
+  beside our south end; the Dreadlord 24 (23,13). The foes act first: five members hurt at the first menu.
+  **Priest 21 touches four priests** (18, 20, 22, 23): the Silence target.
+- **d1, d2 (the plan as written: buffs on (3,4), Mass Invisibility last; NESSA Hold Monster x7, TOMAS Silence then Hold
+  Person, ALWYN Hold Person; `DISPEL=ALWYN:4,TOMAS:2`):** both lost (16 and 13 foes left). Film x2: the priests'
+  Holds ("IS HELD" ~8 times in the first rounds), "SLAYS HELPLESS", Slay Living, the giants' and the Dreadlord's
+  Lightning Bolts; TOMAS never got Silence off (held or hit first). **The Lead (11:54, MON1CHA): all three kinds see
+  invisible**: Mass Invisibility did nothing.
+- **Stuck-rule change 1 (written before d3):** NESSA's 7th-level slot **Mass Invisibility -> Delayed Blast Fireball**,
+  cast first in round 1 (it goes off at once, passes globes; 15 + 15d6, half on a save; the Lead 11:57 (Jeremy's idea)
+  and 11:59 from the rebuild's SpellDelayedBlastFireball), on the priests' group (centre on 21 (22,11): radius 3 covers
+  priests 18, 20-23, giants 10, 12, 14, 15, 16; GARRET at (26,11) is 4 away), clear of ours by 3 (`FBSAFE=3`); the
+  doorstep's Mass Invisibility cast dropped. Source: the Lead's 11:54 records (see invisible) and film x2 (the priests'
+  Holds decide it).
+- **d3, d4 (change 1):** both lost (10 and 9 foes left). The DBF works (`BLAST DELAY` answered 0; film x3/x4: priests
+  take 75-82, two dying, giants 37-75, "BANITE PRIEST LOST A SPELL"), but **the giants' Lightning Bolts decide it**
+  (film x4: GARRET 62, KELVAN 57, ALWYN 55 + 27, TOMAS 27 + 45 (killed), DURGIN 46 (killed); held VALA and NESSA slain).
+  Not close: change 2. No item in the party gives electricity immunity (`items.py` on `p160e_99_dbf`).
+- **Stuck-rule change 2 (written before d5):** **NESSA DELAYs her first turn**, then casts the Delayed Blast Fireball,
+  so it lands on giants that have begun casting (any damage after "BEGINS CASTING" removes the spell from the giant's
+  book: the Lead 12:28, cbtacts 'lost a spell' -> RemoveSpell; film x4 shows "BANITE PRIEST LOST A SPELL" from the
+  blast). `ctl.py`: `dly=NESSA` (DONE, DELAY once). Everything else as change 1.
+- **d5, d6 (change 2):** both lost (16 and 14 left): worse. Film x5: a giant's bolt lands within seconds of its
+  "BEGINS CASTING" (frames 0186 -> 0190), and NESSA's delayed turn came only in the next round, after VALA (57, 64),
+  KELVAN (59, down) and DURGIN had taken the bolts. Change 2 dropped.
+- **Stuck-rule change 3 (written before d7; the last before the Lead):** change 1's plan plus **the party's wands on
+  the giants beyond our line**: KELVAN's Wand of Fireballs (5) and DURGIN's Wand of Ice Storm (6), readied in camp in
+  place of their Mirrors (no medusae in this fight), used from round 1 instead of melee and KELVAN's Magic Missiles,
+  each aimed clear of ours by 3. Sources: the Cluebook p.51 ("Fireballs and Ice Storms on the giants") and the Lead
+  12:28 (area damage interrupts every casting giant it touches, even on a made save). Save **`p160f_99_wands`** (slot H).
+- **d7, d8 (change 3):** both lost: **d7 9 left, d8 5 left** (the closest: giants 14 (8 HP), 16 (78), 17 (55),
+  priest 19 (40), the Dreadlord 99/135; 7 giants and 5 priests dead). d8: NESSA DBF, Hold Monster x7, Disintegrate,
+  Magic Missile x4; KELVAN's wand twice, DURGIN's once; TOMAS Silence on priest 21 (3 priests beside him; whether it
+  held isn't in the film); ALWYN one Hold Person. **The clerics hardly cast** (hit before their turns: no CAST, so they
+  meleed) and the wand users often melee'd for want of a centre clear of ours.
+- **Tries: 8, all lost; foes left 16, 13 (plan), 10, 9 (change 1), 16, 14 (change 2), 9, 5 (change 3).** Three failed
+  changes: **stopped for the Lead** (board Requests). The giants' Lightning Bolts decide every try (45-64 a bolt, two
+  or three members on one line).
+- **State:** slot H = **`p160f_99_wands`** (ECL3 99 (5,1), full, every slot but NESSA's second Globe; NESSA's 7th =
+  Delayed Blast Fireball; KELVAN's and DURGIN's wands readied, their Mirrors not: re-ready the Mirrors before the
+  Vault's medusae). Earlier: `p160d_99_full` (Mass Invisibility in the 7th, Mirrors readied). DOSBox left at d8's
+  lost fight (not saved).
+
+
 ## Player 159 (2026-12-12): the Golden Warrior won (g32, nobody down): the buffs had always run out on the walk; the BRASS door; the hydras; before the Dreadlord
 
 - Lab `~/gbr/player_lab/p159/` (copied from p158). New: `items.py` (a save's items per member, or ITEM*/MON1ITM.DAX
