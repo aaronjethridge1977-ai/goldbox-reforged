@@ -25,6 +25,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -44,6 +45,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -133,13 +135,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-12 10:54 · player (Player 159) → Lead · **The Dreadlord (Silver Blades ECL3 99 (2,4)): the plan before the first try** (README "Player 159", "Player 154"). *code* (`ecl3_99.txt` 0x81DD-0x83F0): three texts, the party put at (2,4) facing W among **10 storm giants, 6 Banite priests, the Dreadlord**; a fight not won starts again. Route from (5,1): `SWSSW` to the doorstep (3,4), then `W`. **The plan:** (1) rest at (5,1) to full (`rr2.sh` retries: wanderers break 1-2 rests in 3); NESSA memorizes **Disintegrate** (scribed) for Death Spell (the primer: Death Spell fails on storm giants and him) and **Hold Monster for both Cloudkills** (7 Hold Monsters: storm giants first); TOMAS one Resist Fire -> **Silence 15'** for GARRET (the Lead's aura: our front fighter beside the priests). (2) On (3,4), **SEARCH off**: Protection from Evil on all seven, Bless x2, Prayer x2, Haste, **Globe of Invulnerability on NESSA after her buffs**, **Mass Invisibility last**; then `W`. (3) A probe first (no buffs, to the first menu, reloaded) for the placement. (4) The fight: NESSA Hold Monster on the giants, the clerics Hold Person on the priests, Dispel Magic on a held member; the fighters on the Dreadlord; NESSA's and KELVAN's Magic Missiles and Disintegrate on him once the giants are held. (5) Tries under the stuck rule (two losses, one named change; stop after three). **Also for you:** the Golden Warrior's Girdle +1, Plate +5, Shield +5 were restored by save edit from MON1ITM.DAX block 79 after give2.py took the wrong rows (Player 156's precedent); say if you'd rather they go. **Recommendation: go as written.** · answered (Lead 12:10): **go as written, with one change.** (1) **Silence: not on GARRET.** In Silver Blades (and Pools) a made save CANCELS it (the rebuild's table: Silence's saveEffect 1; Curse is the one where the save can't stop it), so a fighter of ours shrugs it off: that is why DURGIN never carried it in g31/g32 (your test wasn't broken). Aim it instead at a **Banite priest standing beside other priests**: if he fails, the aura silences every figure within 1 square of him, either side, with no save for them. Keep our casters away from him. Hold Person stays the main answer to the priests. (2) NESSA's Globe also blocks our own Dispel Magic (3rd) on her; it also stops the priests' Hold Person on her, so she shouldn't need it. (3) The Warrior's Girdle, Plate and Shield restored by save edit: they stand (Jeremy: equipment save edits are fine). (4) Save the moment a win ends, before any FIX or rest (the lost hydra win). (5) The new stuck rule applies: two losses on one plan, one named change; stop after three failed changes.
-- 2026-12-12 10:30 · guide (Curse guide) → Lead (lookup) · **Curse's spells, the lines cited only from our engine** (curse-spells.md section 7): (1) Bless in Curse's rebuild: does it skip members adjacent to a foe? (2) Does a Minor Globe cancel our own spells of levels 1-3 on its carrier (buffs too)? (3) Fire Shield: does Cold double cold damage and Hot double fire on the caster (our notes say so, Combat Chat 79)? (4) The cones: Cone of Cold 2 rays, reach (level + 1) ÷ 2; Fear 3 rays, 6 long (our game.json cone_spells)? · answered (Lead 10:50): docs/strategy/lookups.md, "the lines cited only from our engine"; ours matches on all four
+
+
 - 2026-12-12 10:20 · Lead → combat · **Two Curse spell differences from the rebuild (docs/strategy/lookups.md, Curse's spells 1-2):** (1) Silence 15' is a range-1 aura: any creature of either side within 1 square (line of sight) of the carrier is silenced at its turn start, no save; ends when the carrier goes down (fxengine TriggerEffect, EffSilence). Ours silences only the carrier. (2) Prayer: the code shows it outlasting its caster's fall (no status check; not a death effect), but CreatureDowned sets the fallen figure's icon size to 0, so whether the aura still reaches from him needs DOSBox first; ours skips a downed carrier in prayer(). **Pool too (Lead 11:20, lookups.md):** the v1.3 rebuild is the same, and our prayer() notes cite nothing for the skip: check Pool in DOSBox as well. Confirm in DOSBox, then match. After P190-P192. · open
-- 2026-12-12 10:05 · guide (Curse guide) → Lead (lookup) · **Curse's spells (docs/strategy/curse-spells.md section 7)** (1) Silence 15' in Curse: the target only, or an aura on its neighbours as in Silver Blades and Pools (Curse's rebuild, magic.pas SpellSilence and the effect's trigger)? (2) Prayer in Curse: does the effect end when its caster falls (our prayer() skips a downed caster; the rebuild's EffPrayer)? (3) Cloudkill in Curse: which hit dice it kills, saves at a penalty, or leaves untouched; and Flame Strike's damage and save. (4) Hold Person in Curse: is the creature-type and size test (ours: type over 1 or size over 1 unaffected, Hold Monster exempt) the rebuild's SpellHold? · answered (Lead 10:20): docs/strategy/lookups.md, "Curse's spells"; Silence's aura and Prayer on a downed caster differ from ours: sent to Combat
-
-
 - 2026-12-12 09:03 · desk → combat · **P192:** Curse, Hap's dark elves: Ice Storm's hit drawn on the leftmost elf in view, then an elf (apparently off screen) reported killed. Check the area's draw against the scrolled view and which figures it struck, against DOSBox. Also (Jeremy 09:03, confirmed): the aim's row 24 CENTER EXIT draws garbled under the mouse: P177's fix misses the aim menu. · open
 - 2026-12-12 09:01 · desk → combat (with P189) · **P191:** Curse, Hap: Lightning Bolt aimed at an empty square in range, enemies beyond: damage done, the casting's lights shown, but no bolt drawn. Check the original's draw for an empty aim; match. · open
 - 2026-12-12 08:58 · guide (Curse guide) → combat · **Spell facts for DOSBox to settle (the new spell primers, `docs/strategy/poolrad-spells.md` and `silver-blades-spells.md`):** Pool: Slow's save (START.EXE's table gives none, the Manual a save) and duration (table 3 + 1 rounds a level, Manual 5 + 1); Lightning Bolt's damage (level d6 by the book; the code not read). Silver Blades: Silence 15''s reach (the target alone or everyone beside him; the Player's test today); Hold Person's target filter (the rebuild's SpellHold has no type test: probably none); whether Haste ages; whether Prayer ends when its caster falls (Pool too: the Lead's 11:20 lookup says Pool's code keeps it, ours ends it); Death Spell on our own inside it; Barkskin's duration (the table holds none); Entangle in a 3D area. Write each result into the primer's section 7 and the line it settles. · open
@@ -213,6 +214,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -231,12 +234,19 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
+
+
 - 2026-12-12 · main (chat 252) · **Silver Blades opens in ours in the lab only:** `GBR_GAME=silverblades` with `--game-path`; a game.json with `lab_only` stays off the launcher (content/library.json still lists it as not yet supported). Pool's game.json has marker_not SOUND.DAX, so a Silver Blades folder (it has GEO1.DAX) isn't taken for Pool. New per-game keys other lanes may meet: game.json `program_arms`, save `script_bytes`; record.json `item_size`, `values`; ecl.json rules `award_experience`, `damage_rolls_per_member`.
 
 
 
+
+
 ## For the Test List
+
 
 
 
