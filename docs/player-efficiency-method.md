@@ -6,7 +6,8 @@ and asks), written by the Curse guide from the repo; and `docs/player-efficiency
 Silver Blades run and the lab scripts, written once Silver Blades is beaten. The recommendations (section 4) are ranked
 by the time they should save; the minutes come from the evidence file, so the ranking here is **provisional** until it
 lands. **Two measures (the Lead, 2026-12-12 11:20): real minutes and usage**; usage is what limits the runs, so each
-item is ranked by both. Jeremy decides; tooling goes to main or the Player.
+item is ranked by both. **Each fix is tested against the KPIs in section 5** (decided, ideas' Decisions, 2026-12-12).
+Jeremy decides; tooling goes to main or the Player.
 
 Sources: `tools/original_player/README.md` (Players 140-158, the Silver Blades run), the board, the spell primers
 (`docs/strategy/*-spells.md`), `docs/playbook.md`, `docs/strategy/doctrine.md`, `player-capability.md`, `losses.md`,
@@ -103,30 +104,70 @@ the losses were close and down to the dice.
 1. **A loadout file per stretch, and a rest that fills every slot** (A, B). One file lists each caster's spells for the
    stretch (from the strategy file and the primers); the rest script queues it, checks every slot is filled after the
    rest, and never wipes a waiting queue (append, or confirm first). *Tooling: the Player.* Saves ~20 minutes a rest
-   (the Lead's figure) and the redo after a slip.
-2. **Change the plan after two losses, not ten** (D, I, K). After two losses with one plan, the Player names what
-   killed the party (from the films), looks up the foes in the primer's section 9, and changes one thing. "N more tries"
-   with an unchanged plan only where the losses are close and the cause is the dice. Stop for the Lead after three
-   failed plan changes, not five losses. *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights.
+   (the Lead's figure) and the redo after a slip. **Moves:** KPI 4 (misses at the door), KPI 3 (minutes per rest).
+2. **Change the plan after two losses, not ten** (D, I, K). After two losses with one plan, the Player names what killed
+   the party (from the films), looks up the foes in the primer's section 9, and changes one thing. "N more tries" with
+   an unchanged plan only where the losses are close and the cause is the dice. Stop for the Lead after three failed
+   plan changes, not five losses. *Method: the Lead and Jeremy.* Saves most of the Golden Warrior's 25 fights.
+   **Moves:** KPI 1 (tries per fight won), KPI 2 (usage per fight won).
 3. **The door step and the door check** (A, C, G). Long buffs at the last rest, SEARCH off for the walk, short buffs on
-   the doorstep. The primer card's check becomes **one script run before every door** (the Lead): every slot filled
-   (A); each buff still up at round 1, the walk's minutes added against its duration from the primer's table (C); the
+   the doorstep. The primer card's check becomes **one script run before every door** (the Lead): every slot filled (A);
+   each buff still up at round 1, the walk's minutes added against its duration from the primer's table (C); the
    area-spell safety numbers (`FBSAFE` and the rest) for that game and area kind from its primer (G). It refuses or
-   warns before the trigger. One tool, three findings. *Tooling.*
+   warns before the trigger. One tool, three findings. *Tooling.* **Moves:** KPI 4 (misses at the door), KPI 1.
 4. **One status function and one walker, shared by every drive script** (E, F, J). The end-of-fight rule per game
    (Silver Blades: dying at a won fight's end is unconscious); a walker that answers ambient texts. *Tooling.* Saves the
-   thrown-away wins and the wasted tries, and the next copy can't regress.
-5. **Plans from the primers** (I). A plan file starts from the fight's foes in section 9 (the counters, the "don't"s, the
-   shapes); the door check (3) holds its safety numbers to the primer. *Tooling + method.*
-6. **The gear check after every treasure** (H). *Tooling: `sheets.py` and the gear review after TAKE.*
+   thrown-away wins and the wasted tries, and the next copy can't regress. **Moves:** KPI 5 (tries wasted by tooling),
+   KPI 3.
+5. **Plans from the primers** (I). A plan file starts from the fight's foes in section 9 (the counters, the "don't"s,
+   the shapes); the door check (3) holds its safety numbers to the primer. *Tooling + method.* **Moves:** KPI 1, KPI 2;
+   KPI 6 for the safety numbers (no friendly fire).
+6. **The gear check after every treasure** (H). *Tooling: `sheets.py` and the gear review after TAKE.* **Moves:** KPI 1
+   (fights won with the right gear), KPI 6.
 7. **One lab, run folders by date** (J), in place of a copy per chat. It stays outside the repo, as now (game data,
-   saves). *Tooling: the Player.*
+   saves). *Tooling: the Player.* **Moves:** KPI 3 (set-up minutes per chat), KPI 2.
+8. **The fight ledger** (all findings; built before the Pools run with the other fixes). Every shared drive script
+   writes one line per try; a small script computes the KPIs (section 5). Without it no fix can be tested. *Tooling:
+   with recommendation 4 (the shared scripts).* **Moves:** none itself; it measures all six.
 
-## 5. For the evidence file (what to measure)
+## 5. KPIs (decided: Jeremy asked for KPIs to test against; the Lead, 2026-12-12 11:35, ideas' Decisions)
+
+| # | KPI | What it measures | Target |
+|---|---|---|---|
+| 1 | Tries per set fight won | planning | down; baseline the Golden Warrior's 25 |
+| 2 | Usage per set fight won | cost | down |
+| 3 | Real minutes per rest, and per fight won | speed | down |
+| 4 | Misses at the door: empty slots, or buffs expired by round 1 | preparation | **0** |
+| 5 | Tries wasted by tooling: misread results, failed walks | tooling | **0** |
+| 6 | Quality held: no deaths kept, no CON loss, no rule broken | playing no worse | **must not slip** |
+
+**How they're measured: the fight ledger** (recommendation 8). Every shared drive script writes one line per try:
+date and time, fight, try number, plan id, result, real minutes. Usage comes from the run logs. A small script reads the
+ledger and the logs and prints the six KPIs, per fight, per rest and per chat. The door check (recommendation 3) logs
+its misses for KPI 4; the shared status function and walker (recommendation 4) log a misread or a failed walk for KPI 5.
+
+**Baseline:** the Lead rebuilds Silver Blades' numbers from its logs once it's beaten, in
+`docs/player-efficiency-evidence.md`, in the same form as the ledger. **Comparing:** Pools against Silver Blades per
+fight and per rest, never by totals (Pools' fights are harder).
+
+**Each recommendation and its KPIs** (a fix passes when its KPIs move and KPI 6 holds):
+
+| Recommendation | KPIs it should move |
+|---|---|
+| 1. Loadout file and full rest | 4, 3 |
+| 2. Change the plan after two losses | 1, 2 |
+| 3. The door step and the door check | 4, 1 |
+| 4. One status function and one walker | 5, 3 |
+| 5. Plans from the primers | 1, 2, 6 |
+| 6. The gear check after every treasure | 1, 6 |
+| 7. One lab, run folders by date | 3, 2 |
+| 8. The fight ledger | measures all six |
+
+## 6. For the evidence file (what to measure)
 
 For the ranking, the Lead's timeline gives, per item above: the minutes it cost in the Silver Blades run (real time, not
 game time), **the usage it cost** (the Lead gives usage per fight, per rest and per chat), how often it happened, and
-which script did it. In particular:
+which script did it, in the ledger's form (section 5). In particular:
 - time per rest and refill (A, B); how many rests;
 - the fights tried more than twice with one plan, and their total real time (D);
 - tries lost to the walk or to a misread result (E, F);
