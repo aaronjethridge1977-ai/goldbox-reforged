@@ -26,7 +26,7 @@ Since then: Combat Chat 136 (2026-12-08) checks the wyverns (5.51 B189, check 10
 | 1.81 | B3A4 | set: check 1228 (Combat 145: the filth pile, INVESTIGATE? YES twice) | 80, 8 |  |
 | 1.81 | B428 | set: check 1037 (coverage, Combat 142) | 89, 12 | ONE SNARLS, 'YOUR TATOO BETRAYS YOU AS A ZHENTRIM SPY.' |
 | 1.81 | B4C5 | set: check 1044 (coverage, Combat 142) | 89, 6 | YOU ARE AMBUSHED BY FIRE KNIVES DISGUISED AS  / FIGHTERS. |
-| 1.82 | 9B35 | set: **the title's demo**, not a new game (Combat 150: ECL1 block 82's init: NPC_ADD 85, 88, 90, the bonds' text, this fight, more text, PROGRAM 3; a new game goes to 2.1, check 1094). Ours runs no demo (curse-changes.md, PROGRAM 3 open): no check; to the Lead (board) | 53, 2 |  |
+| 1.82 | 9B35 | set: **the title's demo**, not a new game (Combat 150: ECL1 block 82's init: NPC_ADD 85, 88, 90, the bonds' text, this fight, more text, PROGRAM 3; a new game goes to 2.1, check 1094). Ours runs no demo (curse-changes.md, PROGRAM 3 open): no check; the Lead (2026-12-12 04:30): leave it out, a line in known-differences | 53, 2 |  |
 | 2.1 | A3C9 | set: checks 1109, 1111 (coverage, Combat 142) | 4, 10 | YOU GET INTO A BRAWL. |
 | 2.2 | 9DBC | table: checks 1083, 1090 (coverage, Combat 142) |  |  |
 | 2.2 | 9F9A | set: C17 (leftover arena memory, known-differences: main 235's held 1077; Combat 142's lab chk_dg again: mog_strong, 22222222, the original 32 decoration d10s, ours 37), not sealed | 1, 1; 5, 12 | YOUR ENTRY IS GREETED BY HUNGRY SNARLS.  A FIRE KNIFE  / RELEASES THE PACK. |
