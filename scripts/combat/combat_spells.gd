@@ -1490,8 +1490,11 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == 61:
 		for j in targets:
 			saved[j] = table.field(id, 8) == 1 and save(c.combatants[j].who, table.field(id, 9), 0, m)
-	var dur := SpellTable.special_duration(id, func(n, d): return c.roll(n, d, "duration"), true)
-	if dur < 0:
+	# Cause Disease (40) goes to _effects, which rolls its 1d6 x 10 for each target after the save and the touch roll
+	# (ResolveSpell's CalcSpellDuration: see ROLL_DURATION).
+	var dur := ROLL_DURATION if id == 40 else \
+			SpellTable.special_duration(id, func(n, d): return c.roll(n, d, "duration"), true)
+	if dur < 0 and dur != ROLL_DURATION:
 		dur = table.duration_for(id, lvl)
 	# Curse's Cure Serious Wounds (game.json cure_serious_id 58; Pool's 58 is Keoghtom's Ointment) takes Cure Light
 	# Wounds' branch with its own dice.
@@ -1997,6 +2000,13 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			_effects(i, id, targets, dur, lvl, saved)
 
 
+## A `dur` that says roll it for each target: ResolveSpell (both games: Talonius' Pool v1.3 and Curse magic.pas, read
+## only) rolls the save, then a touch spell's to-hit, then CalcSpellDuration as it adds the effect, for every target,
+## saved or not. Seen: DOSBox mz151b (3.16's marauders, draws 2273-2275): a ZHENTRIM CLERIC's Cause Disease on GARRET,
+## the d20 at OVR:36328 (the save), the d20 at OVR:36285 (the touch), the d6 at OVR:2EE5F; ours rolled the d6 first.
+const ROLL_DURATION := -2
+
+
 ## `saved`: saves already rolled (figure -> saved), else each target rolls its save here.
 func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictionary = {}) -> void:
 	var m: PartyMember = c.combatants[i].who
@@ -2016,13 +2026,16 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 		# patrol, draw 1416).
 		if table.field(id, 2) == 255 and not _touch_roll(i, j):
 			was_saved = true
+		var d := dur
+		if dur == ROLL_DURATION and effect > 0:
+			d = SpellTable.special_duration(id, func(n, s): return c.roll(n, s, "duration"), true)
 		# The add-effect routine's resistances run saved or not (GAME.OVR 0x2C540).
 		var blocked := effect > 0 and resists(t, effect)
 		if was_saved or blocked:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
 			continue
 		if effect > 0:
-			_add_spell_effect(t, effect, id, dur, lvl)
+			_add_spell_effect(t, effect, id, d, lvl)
 			if effect == SpellCaster.SPIRITUAL_HAMMER:
 				SpellCaster._hammer_on(t)      # its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81)
 		if words != "":
