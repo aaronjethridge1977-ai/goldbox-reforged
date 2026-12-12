@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 252: no new checks; Silver Blades items 1 and 2 begun in ours (lab only); the Curse list 602/602
+
+- **Silver Blades (Jeremy's go, 07:05):** `content/silverblades/` (lab only, `GBR_GAME=silverblades`): the script
+  machine's content (ecl.json), AWARD EXPERIENCE real, PROGRAM's arms, DAMAGE's dice; the 439-byte record, the 67-byte
+  items, the save without the script bank. *Code* (Talonius' Silver Blades, read only) and the shipped and Player's
+  files (`tools/lab/sbcheck.gd`); nothing of it yet seen against Silver Blades' DOSBox (no check: ours can't enter a
+  Silver Blades game yet). `docs/silver-blades-changes.md`, "Ours for Silver Blades" items 1 and 2.
+- **Pool's game.json marker_not SOUND.DAX** (a Silver Blades folder has GEO1.DAX, Pool's marker).
+- **Gate** (e39a2f31, rebased over Combat 151): the fast set 74/74 (390 s); `curse_list73.txt` (every sealed Curse
+  check, 602) **602/602** (7226 s, load 12-15). A first run on 4eb6632f stopped when Combat pushed scripts/.
+- **Coverage:** 1271, 1282-1290 covered (`pos/cov230/`); `pos/rank252.txt` has no new line (fewer gaps in ECL4.37,
+  3.16, 4.33, 1.80, 2.3; 2.2 gone). 1291-1298 (sealed during the run): coverage started at the run's end.
+
 ## Chat 251: no new checks; coverage unchanged; Silver Blades' six DOSBox checks done (no engine code); no difference needing a fix
 
 - **Coverage:** 585 sealed Curse checks, all with `pos/cov230/<n>.json`; `pos/rank251.txt` equals `rank250.txt`.
