@@ -172,6 +172,28 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 253: no new checks; P193 (Curse quick load's walls) fixed; P197 (the roof) matches; P198 (one SETTINGS) built; Silver Blades item 2 (lab only); the Curse list 602/602 (twice)
+
+- **P193 (desk):** a quick load kept LOAD_AREA_MAP / LOAD_AREA_DECO and the load flag from the game before it: from the
+  start menu's CONTINUE Curse drew the map owner's wall sets (*seen*, lab `tools/lab/qload.gd`: the Shrine, ECL4.33 on
+  GEO4's map 32, drew 9, 10, 11; walking in and the original's load, check 810: 3, 10, 11), after another area that
+  area's. The quick save keeps them now; an older one draws with the running script's own, as an original load does.
+  No check covers it (every Curse check starts from GEO2:1's quick save and loads an original save).
+- **P197 (desk): the Wizard's Tower roof matches** (*seen*, no code change): check 909's original save put on the roof
+  (GEO5 map 51, 1,2; the clock 14:49, then 04:49), all 14 roof squares at each facing in DOSBox and in ours windowed: the
+  3D view is the original's pixel for pixel in all 60 (`data/c253/q193/route.py`, `cmpview.py`; frames `o2`, `x2`, `o4`,
+  `x4`). No check sealed (a frame comparison, no state).
+- **P198 (Jeremy's decision, QoL):** the game's SETTINGS holds every option (paged as the start menu's); a QoL screen,
+  nothing of the original's to compare; seen in ours (`data/c253/q193/set2/`).
+- **Silver Blades item 2 (lab only):** the original's saves E and H load in ours (no script bank: the block from
+  0x4BF2 - 0x200, the square from 0x1401); a camp save writes the original's bytes (the readied byte, the racial
+  effects, the camp-save counter, 0x1406); REMOVE writes <NAME>.WHO, ADD lists SECRET's. Seen against DOSBox, frames
+  in `data/c253/sb6/`: `docs/silver-blades-changes.md` section 7. No sealed check (Silver Blades has no check set yet).
+- **Gates:** P193 with Silver Blades item 2 on cd646b21: the fast set 66/66 (216 s), `curse_list73.txt` (all 602 sealed
+  Curse checks) **602/602** (6385 s, load 15); pushed as d676428a. P198 on 4ac20f24: 66/66 (163 s), **602/602** (6278 s,
+  load 10-15). Runs on f3f13cd4, 281b1a3c, bc1db2f0 and e0c1fb7c were stopped (a new fix, or Combat pushing scripts/).
+- **Coverage:** no new sealed Curse checks; all 602 covered; no new rank line.
+
 ## Chat 252: no new checks; Silver Blades items 1 and 2 begun in ours (lab only); the Curse list 602/602
 
 - **Silver Blades (Jeremy's go, 07:05):** `content/silverblades/` (lab only, `GBR_GAME=silverblades`): the script
