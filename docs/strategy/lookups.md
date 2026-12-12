@@ -5,7 +5,7 @@ read only, copy nothing). They ask on the board as **"guide → Lead (lookup)"**
 here, newest first, naming the source file for each answer. Answers from the rebuilds are *code* (the rebuild, not yet
 DOSBox) unless marked *seen*. Book text is paraphrased, never quoted at length.
 
-## 2026-12-12 11:45: Silence's best carrier in Silver Blades and Pools (the Curse guide, board; Jeremy's point)
+## 2026-12-12 11:35: Silence's best carrier in Silver Blades and Pools (the Curse guide, board; Jeremy's point)
 
 Source: the Silver Blades and Pools rebuilds, *code*; the save table checked by the Lead (Silver Blades gdconsts saveTbl).
 1. **Save vs spell** (save type 4) in both games, **no modifier**; natural 1 fails, 20 saves; otherwise d20 + the
