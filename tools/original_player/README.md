@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 159 (2026-12-12): the Golden Warrior won clean (g32): the buffs had always run out on the walk; the BRASS door
+## Player 159 (2026-12-12): the Golden Warrior won (g32, nobody down): the buffs had always run out on the walk; the BRASS door; the hydras; before the Dreadlord
 
 - Lab `~/gbr/player_lab/p159/` (copied from p158). New: `items.py` (a save's items per member, or ITEM*/MON1ITM.DAX
   records, named from the item-name fragments), `figs.py` (the combat figures with cells, HP and effect ids),
@@ -1365,8 +1365,26 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   effect 21, not on DURGIN either. The code rolls a save for every target of a spell with one (magic.pas ResolveSpell),
   and DURGIN is a dwarf with CON 15 (+4 against spells): most likely he saved each time. **Inconclusive about the
   adjacent ones**; a clean test casts it on a member with poor saves beside a foe caster, or on a foe caster himself.
-- **State:** slot H = `p159f_98_brassdoor` ((6,1), FIXed, spells partly spent). Next: `W` onto (5,1): **six 16-headed hydras**
-  (event 21) on entering ECL 99.
+  **The Lead (09:40, from the rebuild's fxengine TriggerEffect):** Silence 15' is an aura: the effect sits on its target
+  only, and in combat silences any creature within 1 square of the carrier, with no save for the neighbours. So the
+  watcher was right to look only at the carrier: DURGIN never carried it (his own save).
+- **Every slot filled** (the primer's check): after `rr2.sh` the MEMORIZE screens showed **19 empty slots** (NESSA 4th 1,
+  5th 2; TOMAS 1st-3rd and 5th 1 each; ALWYN 1st-4th 1 each, 5th 2; KELVAN druid 1+2, magic-user 2+1). `refill.py`'s
+  lists now fill them (NESSA Ice Storm 3, Hold Monsters 5, Mass Invisibility for Delayed Blast Fireball; the clerics a
+  Bless, a Hold Person, a Prayer each, TOMAS a second Raise Dead, ALWYN a fourth Cure Serious and two Cure Critical;
+  KELVAN Entangle 2, Barkskin 2, Magic Missile 2, Invisibility). `memo.py` clears a queue left over (one call per member:
+  `fillmemo.sh`). Rests at (6,1) are broken by "MORE GUARDS OF THE DREADLORD" (1-2 tries in 3); `rr2.sh 8` reloads and
+  retries: **`p159g_99_rested`** ((6,1), every slot full; slot H for the hydras).
+- **The hydras (ECL3 99 (5,1), event 21: "THE LARGEST HYDRA", six 16-headed hydras, 72 HP each, straight COMBAT):**
+  `hy99.sh` (`prep99.sh`: buffs at (6,1), Haste, Bless x2, Prayer x2, NESSA's Mass Invisibility last, **SEARCH off** so
+  the step costs a minute and Bless holds; `plan99h.txt`: NESSA Hold Monster x5 then Cone of Cold, Ice Storm, Magic
+  Missile; the rest melee). **h1 won** (DURGIN, TOMAS unconscious; 8,028 XP each), but **FIX rested 8 hours and "MORE
+  GUARDS" (4 cloud, 4 storm giants) broke in** with two members down: fought (`plan99w.txt`), **wiped**: the win was
+  not saved. **h2 won, nobody down** (5,734 XP each): saved at once **`p159h_99_hydras`**; then cures from camp without a
+  rest (ALWYN Heal on VALA, TOMAS Cure Critical and Cure Serious): **`p159i_99_healed`** ((5,1), ECL 99; slot H).
+  Lesson: **after a won fight here, heal by spells and save before FIX or any rest.**
+- **State:** slot H = `p159i_99_healed` (ECL3 99 (5,1), facing W; spells partly spent). Stopped before the Dreadlord as
+  the post says; the plan is on the board (Requests, to Lead).
 
 ## Player 158 (2026-12-12): the Golden Warrior, ten more tries with the fixed count: no clean win; to Jeremy
 
