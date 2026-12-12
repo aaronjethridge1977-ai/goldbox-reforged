@@ -1316,6 +1316,22 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 157 (2026-12-11/12): the Golden Warrior, the Lead's ten tries: one clean win (g6) reloaded by a miscount; to Jeremy
+
+- Lab `~/gbr/player_lab/p157/` (copied from p156). `gw98.sh` as P156 on the Lead's (1): `plan98gw.txt`, `xbuff_pfe.txt`,
+  `DISPEL=ALWYN:4,TOMAS:2`, tries g6-g16 from slot H (`p2start/p156g_98_rested`); log `gw98.log`, films `film/gN`.
+- **Tries:** g6 won (VALA st 5 dying, DURGIN st 4); g7 won, VALA dead (TOMAS dying); g8, g9 lost (holds); **g10 no fight**
+  (the walk stopped by the ambient text at (8,2) "THE WALLS ARE NEARLY ICE FREE", the walk-on didn't reach (7,1)); g11 won,
+  VALA, DURGIN dead; g12-g14 lost; g15 won, VALA, DURGIN, TOMAS dead; g16 (the tenth fight) lost. Losses as before: the
+  priests' Holds 2-3 at once, the held slain ("SLAYS HELPLESS"). In the wins the Golden Warrior (AC -10, 120 HP, ~20 a
+  blow) drops the front line late, and a dying member bleeds to death within a few rounds (g11: VALA down 00:58, dead by 01:01).
+- **The count was wrong: status 5 at a won fight's end is not a death.** *code* (Talonius' Silver Blades, read only:
+  the after-battle results turn a dying member unconscious when the party wins; in combat a dying one dies past 9 below
+  0) and *seen* (this README, line ~1998: "dying (st 5) at the fight's end and unconscious (st 4) after it"). So **g6 was
+  a clean win**, reloaded by `gw98.sh`'s `st [5-9]`. Fixed to `st [6-9]` in `gw98.sh` and `sarg98d.sh`. A replay of try 6
+  (same idle keys) **did not repeat it** (02:43: DURGIN dead): the dice aren't set by the idle keys alone.
+- **State:** DOSBox (`player_lab/run/dosbox.pid`) left in the replay's fight end (not saved); slot H unchanged. To Jeremy (board).
+
 ## Player 156 (2026-12-11): Sargatha's ambush won (filmed; fire reaches 3 in 3D areas; DURGIN's missed gear by save edit); the GOLD door; the Golden Warrior, five tries, to the Lead
 
 - Lab `~/gbr/player_lab/p156/` (copied from p155). New: `sarg98d.sh` (tries `$T0..$1` from slot H: the film, `prep.sh`
