@@ -1316,6 +1316,31 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 161 (2026-12-12): the Dreadlord, the Lead's change 4 (spread the damage)
+
+- Lab `~/gbr/player_lab/p161/` (copied from p160).
+- **Stuck-rule change 4 (written before d9; the Lead 13:44, from the rebuild: damage before a giant's turn zeroes the
+  byte that lets it cast that round):** change 3's plan, plus every damage source spread over giants untouched this
+  round. `ctl.py` `SPREADDMG=1`: a new round is a member's turn coming round again; foes' HP is snapshotted then, and a
+  live, free giant whose HP hasn't dropped since is *untouched*. Magic Missiles aim at untouched giants first (NESSA's
+  after her Disintegrate, KELVAN's); the wands' centre counts untouched giants; KELVAN with no safe centre casts Magic
+  Missile (`MMS=KELVAN:2`) instead of meleeing; a striking member hits an adjacent untouched giant (the most HP) before
+  the plan's want (the Dreadlord), so a Hasted fighter's second blow goes to another giant once the first has hit.
+  NESSA's DBF at once on priest 21's group (10, 12, 14, 15, 16: the biggest giant group clear of ours), then her Hold
+  Monsters as before (up to three targets: the Lead names single-target Holds as change 5). Plan `plan99d3.txt`.
+- `here.sh` runs `ctl.py` twice in a fight, so the round state is kept in `spd_state.json` (cleared per try by
+  `drl99.sh`); `ctl.py` presses Escape on an aim cursor left open (d10 hung there).
+- **d9 lost** (10 left; wiped in round 3: the DBF went on priest 23, 21 not in the aim list; NESSA held in round 2).
+  **d10 no fair try** (TOMAS killed in the giants' opening volley, before any of ours acted; then the tool hung on an
+  open aim cursor; 17 left). **d11 WON, nobody dead** (14:36; KELVAN and DURGIN unconscious, status 4; VALA 21, GARRET
+  32, TOMAS 39 HP): round 1 DBF, Silence on priest 21, both wands, GARRET's two blows on two giants; by round 3 only
+  giants 15 and 17 were untouched when their turns came; NESSA's Holds from round 2. The last foes held: CONTINUE
+  BATTLE answered NO. 42,524 XP each. Film `film/x11`.
+- **The pile:** the Dreadlord's Ring +3 (type 59) to NESSA, Cloak +2 (type 58) to TOMAS (the only two packs with room:
+  everyone else at 16 items); left: Ring +1 (type 46), the priests' six Maces +2 and plain plate and shields, and
+  20,000 platinum (~2,000 lb). Text: 'the ice ... still feels quite cold ... a hidden chamber nearby that holds his
+  soul'. Saved at once at (2,4) 03:13: **`p161a_99_won`** (slot H).
+
 ## Player 160 (2026-12-12): the Dreadlord (ECL3 99 (2,4)), the Lead's plan
 
 - Lab `~/gbr/player_lab/p160/` (copied from p159). New: `memedit.py` (a save's memorized spell bytes: index = record
