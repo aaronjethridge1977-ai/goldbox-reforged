@@ -64,6 +64,7 @@
 	"struck_attacks_reset": true,
 	"area_weigh_saves": true,
 	"no_blow_rounds": 15,
+	"down_strips": {"_about": "The effects a figure loses as it falls (KillCreature -> RemoveEffectsHp0; Talonius' Curse fxengine.pas and gdconsts.pas deathEffects, read only; Combat Chat 152), Curse's own ids (those in effects_own become 0x100 + id). Pool's list is combat.gd DOWN_STRIPS. Curse's adds Silence (21: its range-1 aura ends with its carrier) and Spiritual Hammer (23: its hammer goes, the effect's end), among others.", "ids": [7, 11, 13, 21, 23, 30, 31, 32, 51, 52, 53, 58, 59, 95, 98, 136, 137, 139, 144]},
 	"add_replaces_timed": true,
 	"haste_reaches_dead": true,
 	"_haste_reaches_dead": "Main chat 241 on Combat Chat 143's request (DOSBox mb143a, seed 11111111: check 1012's start with ALIAS dead, NESSA's camp HASTE before Mogion's fight; the save gives the dead ALIAS age 8, ours 7; Talonius' Curse magic.pas HasteSlowLogic, read only, tests only the side): a camp HASTE reaches dead members, who take a target slot and age. Pool skips them (spell_caster.gd) until checked in DOSBox.",
