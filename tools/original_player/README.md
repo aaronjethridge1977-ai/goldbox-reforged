@@ -1316,6 +1316,43 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 165 (2026-12-12/13): Thar done: Bostell freed, Ruoln evaded, Kimarr killed, Sasha pleased
+
+- Lab `~/gbr/player_lab/p165/` (p164's tools; ledger `p165.csv`, 11 rows). Slot H as kept by Player 164 was the hall
+  **before** FIX (HALDOR 0/120 status 4, 00:12); FIX at once gave 05:17, all full (`p165a_fixed`).
+- **The keep's events** (`evmap.py`: the GEO info byte & 63 per square; ECL1 block 22's ON_GOTO at 0x84B0 maps id to
+  routine): 6 Ruoln (7,11) **EVADE** (code: REFUSE and KILL fight him as a grand mage with giants; AGREE takes him
+  along); 10 Bostell (5,10): 6 ogres, then **BREAK CHAINS**; 16 Kimarr's wrath (6,4): 3 hill giants, 2 fire giants,
+  a cloud giant shaman and mage; 9 drow reception (7,7): ATTACK and GREET both fight, LEAVE steps back; 18 drow round
+  the corner (10,3): forced; 19 Quil's door (11,6): listening (YES or NO) wakes the patrol squares (id 3), one patrol at
+  (10,6); 22 (13,3): a note teleports to (11,6) and marks the intrusion; 20 Kimarr (9,5).
+- **The only way into (9,5)** is from (9,6) (`reach.py`: the walls), through (10,3) and (11,6). The note at (13,3) and a
+  YES to 'retreat?' both make Kimarr 'unhappy': the fight starts at once **without Bostell and the army**. With Bostell
+  freed and the army ([00C1] 0), **4 Phlan warriors** fight with us. Then 'GO WITH QUIL?' YES: Sasha pleased; the
+  keep is safe; Quil leaves the party at the entrance (the next 'ENTER?' re-enters it).
+- **Fights** (all won, no death): ogres (melee); the wrath (Silence on the shaman, Hold Monsters held 2); the drow
+  reception (try 1 reloaded: Silence x2 and MM resisted, both clerics held; try 2: **Cone of Cold x4**); the drow corner
+  (try 1 reloaded: three held, NESSA silenced, a Dispel misaimed; try 2: **Delayed Blast Fireball at once** on the
+  champion's cluster killed 4 before they cast, Dispel freed three); a patrol; **Kimarr**: 5 fire giant mages, 6 cloud
+  giant mages, a **blue** dragon (80 HP; the Cluebook says black): Globe, Mirror Image, Prot Evil 10', Bless, Prayer
+  in camp; DBF on the cloud mages (the dragon too: 80 to 16), fighters on the mages beside them, Cone, Flame Strike.
+  KELVAN fell to 0 twice (bandaged, status 4, kept), ALWYN once. Loot: three Mage Scrolls (Meteor Swarm / Read Magic /
+  Detect Invisibility; Minor Globe / Prot Good 10' / Stone to Flesh; Cone of Cold / Hold Monsters / Burning Hands), a
+  ring, a Ring of Protection +1; dropped TOMAS's Bracers AC 7, three spare Mirrors, a spare Ring of Protection +1.
+- **New lab scripts:** `foes.py ID..` (a Pools foe sheet from MON1CHA.DAX with the party record's offsets: HP, levels,
+  **memorized spells**; AC/THAC0 aren't on disk), `evmap.py`, `reach.py X Y [special] [avoid x,y ..]`, `campcast.py
+  CASTER SPELL [TARGET]` (camp MAGIC CAST; TARGET only the caster himself: `camp.select` fails on the WHOM list),
+  `ft.sh [WANT] [WANT2]` (a melee turn with the follow-on attacks), **`aimto.py X Y`** (MANUAL starts on the aim's
+  current target, not the caster: it steps until a party member is under the cursor, then walks to X Y and TARGETs),
+  `pick.py` (the densest foe), `drowloop.sh`, `finalloop.sh`. `fight1.sh` fixed (two-word names miscounted the foes
+  left; MOVE/ATTACK continues). `ALLY=PHLANARIAN` keeps turn.py off our allies.
+- **Not done:** the Lead's 20:18 (1) items back by save edit: their bytes weren't logged by Player 164 (Short Sword +2
+  and Hammer +1 are below what everyone wields; the scroll and the type 75 item need their bytes). HALDOR's wand could
+  not be USEd in a fight (the item list answered no key: open).
+- **rest163.py** says 'broken' in the keep too while REST and FIX ran to the end (the Coach request covers it).
+- **Final save: slot H = `pools/p165q_thar_done_rested`** (Taydome's Keep (7,15), 15:51, camp, all full, every slot).
+  No difference needing a code change.
+
 ## Player 164 (2026-12-12): Phlan done, the fight addresses, three fights won; Taydome's Keep's hall
 
 - Lab `~/gbr/player_lab/p164/` (p163's tools, plus the fight scripts below). Ledger `p164/p164.csv` (three rows).
