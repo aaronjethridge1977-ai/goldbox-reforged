@@ -321,6 +321,9 @@ func _refresh() -> void:
 						_scr.text(0, 24, _row24, _row24_color)
 					else:
 						_scr.text(0, 24, "CHOOSE A FUNCTION", MAGENTA)
+				"pick":
+					_scr.text(0, 24, "PICK CHARACTER", MAGENTA)
+					_scr.menu_line(24, PICK_MENU, 15, EclVM.menu_lit(PICK_MENU.size()))
 				"confirm_drop":
 					var q := "DROP %s FOREVER?" % _who().name
 					_scr.text(0, 24, q, PROMPT)
@@ -728,6 +731,33 @@ func _unhandled_input(event: InputEvent) -> void:
 						EclVM.menu_hl = maxi(letters.split(" ").find(String(it).left(1)), 0)
 					_function(it)
 					return
+		"pick":
+			if up or down or key in [KEY_KP_7, KEY_KP_1]:
+				_pick_member(-1 if up or key == KEY_KP_7 else 1)
+				return
+			if key == KEY_COMMA or key == KEY_PERIOD or key == KEY_LEFT or key == KEY_RIGHT:
+				EclVM.menu_step(PICK_MENU.size(), -1 if key in [KEY_COMMA, KEY_LEFT] else 1)
+				_refresh()
+				return
+			var word := ""
+			if enter:
+				word = PICK_MENU[EclVM.menu_lit(PICK_MENU.size())]
+			elif key == KEY_S:
+				word = "SELECT"
+			elif key == KEY_E or esc:
+				word = "EXIT"
+			if word == "SELECT":
+				var item := _picking
+				_picking = ""
+				_mode = "menu"
+				_picked = true
+				_function(item)
+				_picked = false
+				if _mode == "menu":
+					_refresh()
+			elif word == "EXIT":
+				_picking = ""
+				_show_menu()
 		"confirm_train", "confirm_drop", "confirm_drop2", "quit", "quit_unsaved":
 			# The hall's questions take only Y and N: Enter and Left / Right do nothing, the
 			# light stays on NO (main chat 89, DOSBox at 3:11: DO YOU WISH TO TRAIN?, QUIT TO DOS; check 289;
@@ -1240,7 +1270,27 @@ static func _is_evil(m: PartyMember) -> bool:
 	return m.raw.size() > 0xA0 and (m.raw[0xA0] + 1) % 3 == 0
 
 
+## Silver Blades' PICK CHARACTER (game.json party_menu "pick_character": the functions that ask it; Talonius' Silver
+## Blades viewchar.pas PickCharacter and chargen.pas, read only; DOSBox main chat 255, lab data/c255/sbl255/tr/pick*.png):
+## row 24 "PICK CHARACTER" (magenta) SELECT EXIT, SELECT lit; the arrow keys (and Home / End) change the lit member;
+## SELECT runs the function on him, EXIT or Esc goes back to the menu. Main chat 253's and 256's request.
+var _picking := ""     # the function waiting for PICK CHARACTER's SELECT
+var _picked := false   # PICK CHARACTER answered: _function runs the function itself
+const PICK_MENU := ["SELECT", "EXIT"]
+
+
+func _asks_pick(item: String) -> bool:
+	return not _picked and item in (_menu_cfg().get("pick_character", []) as Array) and not party.is_empty()
+
+
 func _function(item: String) -> void:
+	if _asks_pick(item):
+		_picking = item
+		_mode = "pick"
+		EclVM.menu_hl = 0
+		_refresh()
+		return
+	_picked = false
 	if item != "" and item == String(_menu_cfg().get("change_class", "")):
 		_change_class()
 		return
