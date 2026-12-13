@@ -126,3 +126,72 @@ replay is the PC lab's timed one, `tools/lab/treplay.sh`).
    stays honest. Jeremy's standing decisions don't forbid it: no death is kept either way.
 
 Open: the 15:43 fight's draws (request to the Lead: the timed replay on the PC).
+
+## Does the Player drop a lost fight too late? (Jeremy asked, 10:26)
+
+Jeremy's question: does the Player play fights less efficiently, because it can't tell soon enough when to drop one?
+Measured on the same 19 Dracandros tries, from the TURNSTATE line the Player's tool writes at every member's menu (each
+figure's HP and status) and the seed on every line: when the first member went down (HP 0 or worse, or a status
+other than OKAY), and the draws and log minutes before and after it.
+
+| | |
+|---|---|
+| Lost tries | 18 (31,241 draws, **47 min of fighting** in the logs) |
+| A member down before the end | 16 of 18; **in round 1 or 2 in 11** |
+| Draws after the first member fell | **~18,900: 61% of all the losing draws** |
+| Fighting after the first fall | **~24 min** over the 18 losses (0 to 4 min a try) |
+| The two "wins with a death" (P97) | 3,245 and 2,373 draws after the first fall: played to the end, then thrown away by the death rule |
+| The Players' whole time at Dracandros (97-100) | ~238 min of run time, 19 tries: **~12.5 min a try, of which ~2.6 the fight** |
+| Jeremy | 4 restarts in 11 min (~2.5 min each, the walk to the fight included), each dropped in round 1 **before anyone fell**; then one fight to the win |
+
+Per try (draws; the first fall's round and draw; what came after):
+
+| try | draws | first down | after it |
+|---|---|---|---|
+| 97 o1 | 2,210 | r1, draw 201 | 2,009 |
+| 97 o2 | 4,326 | r3, draw 1,081 | 3,245 (beat him, a death) |
+| 97 21-2 | 2,185 | r2, draw 610 | 1,575 |
+| 97 21-3 | 3,014 | r2, draw 641 | 2,373 (beat him, a death) |
+| 97 21-4 | 3,151 | r3, draw 704 | 2,447 |
+| 98 a1 | 465 | r1, draw 401 | 64 |
+| 98 a2 | 964 | r1, draw 102 | 862 |
+| 98 a3 | 1,581 | r3, draw 817 | 764 |
+| 98 a4 | 939 | r2, draw 765 | 174 |
+| 98 a5 | 1,251 | r1, draw 255 | 996 |
+| 99 a1 | 613 | r2, draw 401 | 212 |
+| 99 a2 | 1,326 | r3, draw 1,235 | 91 |
+| 99 a3 | 951 | (none) | |
+| 99 a4 | 1,776 | r4, draw 1,577 | 199 |
+| 99 a5 | 2,647 | r2, draw 747 | 1,900 |
+| 100 a1 | 935 | r1, draw 166 | 769 |
+| 100 a2 | 1,167 | (none) | |
+| 100 t3 | 1,740 | r2, draw 477 | 1,263 |
+| 100 t4 | 3,103 | (none: **won**) | |
+
+**Findings**
+
+1. **Yes, the Player plays on after a fight is lost.** Most of its losing dice (61%) were rolled after a member was
+   already down, and in 11 of 18 losses that happened in round 1 or 2. Under the no-deaths rule a fallen member is
+   often the loss itself: twice the Player fought on for 2,000-3,000 more draws, won, and lost the try to a death
+   anyway. (A member at 0 isn't always dead in Curse, so playing on isn't always wrong; the tool's line can't tell
+   dying from dead.)
+2. **Jeremy drops earlier still: on the opening alone.** He restarted four times in round 1 before anyone fell,
+   apparently on the order of turns. The Player has no rule for that: every try is played and counted.
+3. **But in Curse the fight itself is the small part of a try.** Dropping at the first fall would have saved about 24
+   of the ~238 minutes (about 10%). A try cost ~12.5 minutes and its fight ~2.6: **the rest is the round trip
+   between tries** (reload, the walk to the door, buffs, the turn reports and the Player reading them, the plan
+   change). Jeremy's restart round trip was ~2.5 minutes. **So the larger saving is a cheap restart, not only an
+   earlier drop.**
+4. **Silver Blades should be checked the same way.** Its median try was 17 real minutes (evidence 2a), with tries
+   per fight won at a median of 10. The Silver Blades lab archives aren't in `.lab` for me to read; the Coach has the
+   run logs and `hours.py`, and can split each try into fight and round trip.
+
+**Recommendations for the Lead (nothing decided; Jeremy decides method questions through you)**
+
+- **A drop rule:** end a try at once when a member falls (or a plan's round-1 condition fails: a key caster
+  disrupted, a key spell lost, the wrong side first), reload with a new seed, and count it as a **restart**, apart
+  from tries, so KPI 1 stays honest. In DOSBox a new seed is needed or round 1 replays as before.
+- **A cheap restart:** a save at the fight's door, buffed and ready, so a restart is load plus a few keys (Jeremy's
+  is about 2.5 minutes, the walk included). The Coach could time the Player's reload-to-round-1 now and set a target.
+- **For the Coach:** the same measure on Silver Blades' set fights (draws or minutes after the first fall, and fight
+  against round-trip minutes per try), and a KPI for restarts.
