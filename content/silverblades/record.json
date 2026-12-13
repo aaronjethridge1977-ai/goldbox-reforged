@@ -1,5 +1,5 @@
 {
-	"_about": "Secret of the Silver Blades' character record (CHRDAT<x><n>.SAV and .WHO, 439 bytes; items in .STF, 67 bytes each: Curse's 63 and a 4-byte pointer chaining a scroll bundle's contents, which follow the bundle in the file) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 252; scripts/game/record_map.gd). fields as Curse's record.json: [what, the engine's offset, the game's offset, length], the game's from Talonius' Silver Blades TCharRecord (types.pas, read only; the offsets worked out by the lab's data/c252/sbrec/offs.py, size 439 as the shipped CHRDATA1.SAV). Gone from Curse's: the turn-undead level, the creature type, the after-effects byte, the combat icon pair. values: a field whose numbers differ, [what, engine, game, {game: engine}]: the races renumbered (gdconsts raceNames: elf 1, half-elf 2, dwarf 3, gnome 4, halfling 5, human 6, monster 7; the engine's Pool numbers). Not moved yet: memorized spells past 21, spell slots 4-7 and the two lists between the cleric's (0x132) and the magic-user's (0x147), Cure Disease's uses (0x6D), the former class (0x101), target flags (0x15E), magic resistance (0x1A5), the ninth thief byte (0xF2).",
+	"_about": "Secret of the Silver Blades' character record (CHRDAT<x><n>.SAV and .WHO, 439 bytes; items in .STF, 67 bytes each: Curse's 63 and a 4-byte pointer chaining a scroll bundle's contents, which follow the bundle in the file) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 252; scripts/game/record_map.gd). fields as Curse's record.json: [what, the engine's offset, the game's offset, length], the game's from Talonius' Silver Blades TCharRecord (types.pas, read only; the offsets worked out by the lab's data/c252/sbrec/offs.py, size 439 as the shipped CHRDATA1.SAV). The combat icon's head and body at 0x153 (no portrait: Silver Blades' sheet draws none; main chat 257: the creator's SetDefaultIcon writes them, DOSBox ZZF.WHO 5, 24; the rebuild names them portraitHead / portraitBody). Gone from Curse's: the turn-undead level, the creature type, the after-effects byte, the combat icon pair. values: a field whose numbers differ, [what, engine, game, {game: engine}]: the races renumbered (gdconsts raceNames: elf 1, half-elf 2, dwarf 3, gnome 4, halfling 5, human 6, monster 7; the engine's Pool numbers). Not moved yet: memorized spells past 21, spell slots 4-7 and the two lists between the cleric's (0x132) and the magic-user's (0x147), Cure Disease's uses (0x6D), the former class (0x101), target flags (0x15E), magic resistance (0x1A5), the ninth thief byte (0xF2).",
 	"size": 439,
 	"items": "STF",
 	"item_size": 67,
@@ -210,8 +210,8 @@
 			1
 		],
 		[
-			"portrait",
-			"0xBB",
+			"icon",
+			"0xBD",
 			"0x153",
 			2
 		],
