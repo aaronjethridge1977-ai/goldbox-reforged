@@ -20,8 +20,9 @@ static func cfg() -> Dictionary:
 	return c if c is Dictionary else {}
 
 
+## Curse's creation, or a later game's built on it (Silver Blades: SilverCreation, main chat 257).
 static func active() -> bool:
-	return String(cfg().get("rules", "")) == "curse"
+	return String(cfg().get("rules", "")) in ["curse", "silverblades"]
 
 
 ## Whether the creator asks for a portrait (HEAD BODY KEEP): Pool's does, Curse's has none.
@@ -48,6 +49,8 @@ static func start_record(rules: CreationRules, race: int, sex: int, c: int, alig
 ## game record (PartyMember.GAME_RECORD_META).
 static func roll(rules: CreationRules, d0: PackedByteArray, t: ClassTables, spells: SpellTable, types: ItemTypes,
 		rng: RandomNumberGenerator, game_path: String) -> PartyMember:
+	if SilverCreation.active():
+		return SilverCreation.roll(rules, d0, t, types, rng, game_path)
 	if t == null:
 		t = ClassTables.load_from(game_path)
 	var d := d0.duplicate()
