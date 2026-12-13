@@ -489,7 +489,7 @@ and by `CurseTraining.recalc` when the game has class_rules. Pool's and Curse's 
   saves 10 7 5 9 6 and thief skills 70 72 75 70 56 30 88 40, ALWYN's third cleric level 3, NESSA's magic-user 4 4 3, the
   paladin's and ranger's slots, saves, class mask and known spells (the paladin cleric 1-8, the ranger magic-user 9-21 and
   druid 77-80).
-- **The Player's saves A-J** (63 members; lab `data/c255/sbl255/`, `imp254/proj/sbrecalc.gd`, `sbl255/cmp.py`): 62
+- **The Player's saves A-J** (63 members; lab `data/c255/sbl255/`, `sbl255/sbrecalc.gd`, `sbl255/cmp.py`): 62
   unchanged; save B's ALWYN (Wisdom 17, saved with a stale 3 third-level slots) becomes 4. **Seen in DOSBox:** the original
   loads B and saves it as J with 4 at 0x134 and every other byte of the six as before (`sbl255/origBJ/`; the second look:
   saves C, D, F hold 4 with the same Wisdom; the lab's SAVE folder put back, `diff -r` clean). No item file changed.
