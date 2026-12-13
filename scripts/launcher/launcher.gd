@@ -2,27 +2,42 @@ class_name Launcher
 extends Control
 ## The game library, GBR's first screen (docs/launcher.md, Jeremy's decision 2026-12-02 11:10; his answers 11:50:
 ## going back restarts the program, the library shows even with one game found, a wrong version opens with a warning).
-## Step 1 (main chat 183): the list (GameLibrary.entries: every supported game and the other Gold Box titles), its
-## columns Title, Series, Year, Status, Last played; a click on a column's header sorts by it (again: the other way);
-## the filter box keeps the rows whose title or series holds its text; the arrows choose, Enter or a double click opens
-## a playable game (open_requested; the opening itself is step 2). Not-found and unsupported rows are dimmed.
+## P161 (Jeremy 2026-12-12, direction E: docs/design/p161/shelf-vga-E.html and README; main chat 254): a shelf in the
+## Gold Box menus' look: a gold bevelled top bar (GOLD BOX REFORGED, the sort, the version); **your games** (found in
+## the player's folders) as large cards, each with its title picture from the player's own copy (GameLibrary.art_for:
+## nothing shipped), its name and "year · state"; **the rest of the Gold Box** as small text cards (title, series,
+## year); the menu line at the bottom with the hot keys lit: PLAY (Enter, or a double click on a card), LOAD and NEW
+## PARTY (both open the game's own start menu, which offers them), SORT (your games first, by year, by title, last
+## played), SETTINGS (the folders and pictures, step 3), EXIT (Esc). The arrows move between your games' cards.
 
 signal open_requested(id: String, path: String)
 
-const COLUMNS := ["title", "series", "year", "status", "last_played"]
-const HEADERS := ["Title", "Series", "Year", "Status", "Last played"]
 const DIM := Color(0.5, 0.5, 0.5)
+const GOLD := Color("ffd75e")
+const BEVEL_LIGHT := Color("e8c66a")
+const BEVEL_DARK := Color("6b4a12")
+const LIT_LIGHT := Color("fff1a8")
+const LIT_DARK := Color("b8860b")
+const INK := Color("f3ead2")
+## The sorts SORT steps through: [label, GameLibrary column, descending].
+const SORTS := [["your games first", "status", false], ["by year", "year", false], ["by title", "title", false],
+	["last played", "last_played", true]]
+const COLUMNS := ["title", "series", "year", "status", "last_played"]
 
 var rows: Array = []
-var sort_column := "title"
+var sort_column := "status"
 var sort_descending := false
 var settings_path := GameData.SETTINGS_PATH
 
-var _tree: Tree
-var _art: TextureRect
+var _sort_index := 0
 var _art_cache := {}         # id -> Image (null: none)
-var _filter: LineEdit
 var _note: Label
+var _sort_label: Label
+var _mine_grid: GridContainer
+var _rest_grid: GridContainer
+var _mine: Array = []        # your games' rows as shown
+var _cards: Array = []       # their card panels
+var _chosen := -1            # the card lit
 var _opening := false       # a game is opening (P162): no second open
 
 
@@ -51,9 +66,6 @@ func open_game(id: String, path: String) -> void:
 		_note.text = "OPENING %s..." % String(GameData.game().get("title", id)).to_upper()
 	if is_inside_tree():
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		if _tree != null:
-			_tree.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_tree.release_focus()
 		await get_tree().process_frame
 		await get_tree().process_frame
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -77,61 +89,111 @@ func _ready() -> void:
 		get_window().title = "%s %s" % [ProjectSettings.get_setting("application/config/name"), version]
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
-	bg.color = Color(0.05, 0.05, 0.08)
+	bg.color = Color("070a1c")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = 24
-	box.offset_top = 16
-	box.offset_right = -24
-	box.offset_bottom = -16
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		box.set("offset_" + ["left", "top", "right", "bottom"][side], 18 if side < 2 else -18)
+	box.add_theme_constant_override("separation", 12)
 	add_child(box)
-	var title := Label.new()
-	title.text = "GOLD BOX REFORGED"
-	title.add_theme_font_size_override("font_size", 28)
-	box.add_child(title)
-	var bar := HBoxContainer.new()
-	box.add_child(bar)
-	_filter = LineEdit.new()
-	_filter.placeholder_text = "Filter: title or series"
-	_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_filter.text_changed.connect(func(_t: String) -> void: refresh())
-	bar.add_child(_filter)
-	var settings := Button.new()
-	settings.text = "Settings"
-	settings.pressed.connect(open_settings)
-	bar.add_child(settings)
-	_tree = Tree.new()
-	_tree.columns = COLUMNS.size()
-	_tree.column_titles_visible = true
-	_tree.hide_root = true
-	_tree.select_mode = Tree.SELECT_ROW
-	_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for i in HEADERS.size():
-		_tree.set_column_title(i, HEADERS[i])
-		_tree.set_column_expand(i, i < 2)
-		_tree.set_column_custom_minimum_width(i, [260, 140, 56, 170, 150][i])
-	_tree.column_title_clicked.connect(_on_header)
-	_tree.item_activated.connect(_on_activated)
-	_tree.item_selected.connect(_show_art)
-	_tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var middle := HBoxContainer.new()
-	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(middle)
-	middle.add_child(_tree)
-	# Step 4: the chosen game's picture (its own title art, or the player's picture), 320x200 drawn at 1.25x.
-	_art = TextureRect.new()
-	_art.custom_minimum_size = Vector2(400, 250)
-	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	middle.add_child(_art)
-	_note = Label.new()
-	_note.text = "Enter or a double click opens a playable game. Click a column's title to sort by it."
+	# The top bar: the name, the sort, the version.
+	var top := _bevel_panel(Color("1c1030"))
+	box.add_child(top)
+	var tb := HBoxContainer.new()
+	tb.add_theme_constant_override("separation", 24)
+	top.add_child(tb)
+	var name := _label("GOLD BOX REFORGED", 30, GOLD)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tb.add_child(name)
+	_sort_label = _label("", 20, Color("8fd8ff"))
+	tb.add_child(_sort_label)
+	tb.add_child(_label(version, 20, Color("9aa6d8")))
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var shelf := VBoxContainer.new()
+	shelf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shelf.add_theme_constant_override("separation", 12)
+	scroll.add_child(shelf)
+	shelf.add_child(_label("Your games", 24, GOLD))
+	_mine_grid = GridContainer.new()
+	_mine_grid.columns = 4
+	_mine_grid.add_theme_constant_override("h_separation", 16)
+	_mine_grid.add_theme_constant_override("v_separation", 16)
+	shelf.add_child(_mine_grid)
+	shelf.add_child(_label("The rest of the Gold Box", 22, Color("b4b9d8")))
+	_rest_grid = GridContainer.new()
+	_rest_grid.columns = 4
+	_rest_grid.add_theme_constant_override("h_separation", 10)
+	_rest_grid.add_theme_constant_override("v_separation", 10)
+	shelf.add_child(_rest_grid)
+	_note = _label("", 18, Color("9aa6d8"))
 	box.add_child(_note)
+	# The menu line, in the games' own style: the hot letters lit, each word a button for the mouse.
+	var menu := _bevel_panel(Color("3a1414"))
+	box.add_child(menu)
+	var mb := HBoxContainer.new()
+	mb.add_theme_constant_override("separation", 26)
+	menu.add_child(mb)
+	mb.add_child(_label("Choose a game:", 24, GOLD))
+	for w in [["Play", 0, KEY_P], ["Load", 0, KEY_L], ["New party", 0, KEY_N], ["Sort", 1, KEY_O], ["Settings", 0, KEY_S],
+			["Exit", 0, KEY_E]]:
+		mb.add_child(_menu_word(String(w[0]), int(w[1]), int(w[2])))
 	load_rows()
+
+
+## A panel with the gold bevel (light top and left, dark bottom and right) round `fill`.
+func _bevel_panel(fill: Color, light := BEVEL_LIGHT, dark := BEVEL_DARK, width := 4) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fill
+	sb.set_border_width_all(width)
+	sb.border_color = dark
+	sb.border_blend = false
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	p.set_meta("light", light)
+	p.draw.connect(func() -> void:     # the light edges over the dark (a bevel StyleBoxFlat can't draw alone)
+		var s := p.size
+		p.draw_rect(Rect2(0, 0, s.x, width), p.get_meta("light"))
+		p.draw_rect(Rect2(0, 0, width, s.y), p.get_meta("light")))
+	return p
+
+
+func _label(text: String, size: int, colour: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", colour)
+	l.add_theme_color_override("font_shadow_color", Color.BLACK)
+	l.add_theme_constant_override("shadow_offset_x", 2)
+	l.add_theme_constant_override("shadow_offset_y", 2)
+	return l
+
+
+## A menu word: its hot letter gold, a click presses its key.
+func _menu_word(word: String, hot: int, key: int) -> Control:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.autowrap_mode = TextServer.AUTOWRAP_OFF
+	r.scroll_active = false
+	r.add_theme_font_size_override("normal_font_size", 24)
+	r.add_theme_color_override("default_color", INK)
+	r.text = "%s[color=#ffd75e]%s[/color]%s" % [word.left(hot), word[hot], word.substr(hot + 1)]
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	r.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	r.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+				and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_menu_key(key))
+	return r
 
 
 ## Reads the list again (content, the folders, the settings).
@@ -141,103 +203,179 @@ func load_rows() -> void:
 	_select_first_playable()
 
 
-## The rows shown: filtered, sorted.
+## Your games: those found in the player's folders (playable, another version, or found and not yet supported).
+static func is_mine(r: Dictionary) -> bool:
+	return String(r.status) in [GameLibrary.PLAYABLE, GameLibrary.WRONG_VERSION, GameLibrary.FOUND_UNSUPPORTED]
+
+
+## The rows shown, sorted.
 func shown_rows() -> Array:
-	return GameLibrary.sorted_rows(GameLibrary.filtered(rows, _filter.text if _filter != null else ""), sort_column,
-		sort_descending)
+	return GameLibrary.sorted_rows(rows, sort_column, sort_descending)
 
 
 func refresh() -> void:
-	if _tree == null:
+	if _mine_grid == null:
 		return
 	var chosen := _chosen_id()
-	_tree.clear()
-	var root := _tree.create_item()
+	_sort_label.text = "Sort: %s" % String(SORTS[_sort_index][0])
+	for g in [_mine_grid, _rest_grid]:
+		for c in g.get_children():
+			g.remove_child(c)
+			c.queue_free()
+	_mine = []
+	_cards = []
 	for r in shown_rows():
-		var it := _tree.create_item(root)
-		it.set_metadata(0, r)
-		var cells := [String(r.title), String(r.series), str(r.year) if int(r.year) > 0 else "", String(r.status),
-			_when(int(r.last_played))]
-		for i in cells.size():
-			it.set_text(i, cells[i])
-			if r.status != GameLibrary.PLAYABLE and r.status != GameLibrary.WRONG_VERSION:
-				it.set_custom_color(i, DIM)
-		if r.path != "":
-			it.set_tooltip_text(0, String(r.path))
-		if String(r.id) == chosen:
-			it.select(0)
-	for i in HEADERS.size():
-		var mark := ""
-		if COLUMNS[i] == sort_column:
-			mark = " v" if sort_descending else " ^"
-		_tree.set_column_title(i, HEADERS[i] + mark)
+		if is_mine(r):
+			_mine.append(r)
+			var card := _big_card(r, _mine.size() - 1)
+			_cards.append(card)
+			_mine_grid.add_child(card)
+		else:
+			_rest_grid.add_child(_small_card(r))
+	_chosen = -1
+	for i in _mine.size():
+		if String(_mine[i].id) == chosen:
+			_choose(i)
 
 
-static func _when(t: int) -> String:
-	if t <= 0:
-		return ""
-	var local := t + int(Time.get_time_zone_from_system().get("bias", 0)) * 60     # the player's own clock
-	return Time.get_datetime_string_from_unix_time(local, true).substr(0, 16)
-
-
-func _show_art() -> void:
-	var it := _tree.get_selected()
-	if it == null or _art == null:
-		return
-	var r: Dictionary = it.get_metadata(0)
+## A large card: the title picture (the player's own copy), the name, "year · state".
+func _big_card(r: Dictionary, index: int) -> PanelContainer:
+	var card := _bevel_panel(Color("141a3c"))
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(v)
+	var art := TextureRect.new()
+	art.custom_minimum_size = Vector2(240, 150)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if not _art_cache.has(r.id):
 		_art_cache[r.id] = GameLibrary.art_for(r, settings_path)
 	var im = _art_cache[r.id]
-	_art.texture = ImageTexture.create_from_image(im) if im != null else null
+	if im != null:
+		art.texture = ImageTexture.create_from_image(im)
+	v.add_child(art)
+	var t := _label(String(r.title).capitalize(), 22, INK)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(t)
+	var playable := String(r.status) == GameLibrary.PLAYABLE
+	var state := "Playable" if playable else ("Another version" if String(r.status) == GameLibrary.WRONG_VERSION \
+			else "Found · Coming soon")
+	var s := _label("%s%s" % [(str(r.year) + " · ") if int(r.year) > 0 else "", state], 18,
+			Color("7de07d") if playable else Color("f0b45a"))
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(s)
+	if String(r.path) != "":
+		card.tooltip_text = String(r.path)
+	card.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed \
+				and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_choose(index)
+			if (e as InputEventMouseButton).double_click:
+				_on_activated())
+	return card
+
+
+## A small text card: a game the player doesn't have (title, series, year).
+func _small_card(r: Dictionary) -> PanelContainer:
+	var card := _bevel_panel(Color("0f1430"), Color("4a5590"), Color("161c40"), 2)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	card.add_child(v)
+	var t := _label(String(r.title).capitalize(), 16, Color("c8c0a0"))
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(t)
+	v.add_child(_label("%s · %s" % [String(r.series), str(r.year)] if int(r.year) > 0 else String(r.series), 16,
+			Color("9aa6d8")))
+	return card
+
+
+## Lights card `i` (the lit card's bevel brighter, as the mockup's).
+func _choose(i: int) -> void:
+	if i < 0 or i >= _cards.size():
+		return
+	_chosen = i
+	for k in _cards.size():
+		var c: PanelContainer = _cards[k]
+		var sb := c.get_theme_stylebox("panel") as StyleBoxFlat
+		sb.border_color = LIT_DARK if k == i else BEVEL_DARK
+		c.set_meta("light", LIT_LIGHT if k == i else BEVEL_LIGHT)
+		c.queue_redraw()
+	var r: Dictionary = _mine[i]
+	_note.text = "%s: %s." % [String(r.title).capitalize(), String(r.status).to_lower()] if String(r.status) != GameLibrary.PLAYABLE \
+			else "%s. Enter or P plays it." % String(r.title).capitalize()
 
 
 func _chosen_id() -> String:
-	var it := _tree.get_selected() if _tree != null else null
-	return String(it.get_metadata(0).id) if it != null else ""
+	return String(_mine[_chosen].id) if _chosen >= 0 and _chosen < _mine.size() else ""
 
 
 func _select_first_playable() -> void:
-	var root := _tree.get_root()
-	if root == null:
-		return
-	var first := root.get_first_child()
-	var it := first
-	while it != null:
-		if String(it.get_metadata(0).status) in [GameLibrary.PLAYABLE, GameLibrary.WRONG_VERSION]:
-			it.select(0)
-			_show_art()
-			_tree.scroll_to_item(it)
-			_tree.grab_focus()
+	for i in _mine.size():
+		if String(_mine[i].status) in [GameLibrary.PLAYABLE, GameLibrary.WRONG_VERSION]:
+			_choose(i)
 			return
-		it = it.get_next()
-	if first != null:
-		first.select(0)
-	_tree.grab_focus()
-
-
-func _on_header(column: int, _button: int) -> void:
-	var c: String = COLUMNS[column]
-	if c == sort_column:
-		sort_descending = not sort_descending
+	if not _mine.is_empty():
+		_choose(0)
 	else:
-		sort_column = c
-		sort_descending = c == "last_played"     # the latest played first
-	refresh()
+		_note.text = "No Gold Box game found yet: Settings (S) names your folders."
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _opening or not (event is InputEventKey) or not event.pressed:
+		return
+	var k := (event as InputEventKey).keycode
+	var cols := _mine_grid.columns if _mine_grid != null else 4
+	if k in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN] and not _cards.is_empty():
+		var step := {KEY_LEFT: -1, KEY_RIGHT: 1, KEY_UP: -cols, KEY_DOWN: cols}[k] as int
+		_choose(clampi(maxi(_chosen, 0) + step, 0, _cards.size() - 1))
+	elif k in [KEY_ENTER, KEY_KP_ENTER]:
+		_on_activated()
+	elif k == KEY_ESCAPE:
+		_menu_key(KEY_E)
+	else:
+		_menu_key(k)
+		if not k in [KEY_P, KEY_L, KEY_N, KEY_O, KEY_S, KEY_E]:
+			return
+	get_viewport().set_input_as_handled()
+
+
+## The menu line's words by their keys.
+func _menu_key(key: int) -> void:
+	if _opening:
+		return
+	match key:
+		KEY_P, KEY_L, KEY_N:
+			_on_activated()      # LOAD and NEW PARTY: the game's own start menu offers both
+		KEY_O:
+			_sort_index = (_sort_index + 1) % SORTS.size()
+			sort_column = String(SORTS[_sort_index][1])
+			sort_descending = bool(SORTS[_sort_index][2])
+			refresh()
+			if _chosen < 0:
+				_select_first_playable()
+		KEY_S:
+			open_settings()
+		KEY_E:
+			get_tree().quit()
 
 
 func _on_activated() -> void:
-	if _opening:
+	if _opening or _chosen < 0 or _chosen >= _mine.size():
 		return
-	var it := _tree.get_selected()
-	if it == null:
-		return
-	var r: Dictionary = it.get_metadata(0)
+	var r: Dictionary = _mine[_chosen]
 	if r.status == GameLibrary.PLAYABLE:
 		open_requested.emit(String(r.id), String(r.path))
 	elif r.status == GameLibrary.WRONG_VERSION:
 		_warn_version(r)
 	else:
-		_note.text = "%s: %s." % [String(r.title), String(r.status).to_lower()]
+		_note.text = "%s: %s." % [String(r.title).capitalize(), String(r.status).to_lower()]
 
 
 # --- Settings (step 3): the library folder and each supported game's own folder ------------------------------------
