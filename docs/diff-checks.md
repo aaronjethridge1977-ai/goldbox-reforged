@@ -182,7 +182,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
 - **The XP bonus at Wisdom 15**: seen in a fight (the red-robed assassins, brought by the rest handler once [4A2C] was set at
   its game address 0x4C2C): TOMAS (15) +10%, ALWYN (14) none; ours the same. **The Ring of Wizardry**: the original's saved
   5th-level slots doubled (NESSA, saves E and H); ours the same. **A scroll bundle in scribing time**: REST TIME 09:15 in
-  the original, ours now 555 minutes (it counted none).
+  the original, ours now 555 minutes (it counted none); **scribing from it**: the original's .STF after the rest equals
+  ours' (but the memory pointers). Silver Blades' scrolls are told by kind (39, 40, 73), not Pool's ITEMS slots.
 - Coverage: 1308-1311 run (`pos/rank257.txt`): ECL6.66 489 -> 515 of 606; no new lines. The Curse list stays
   `curse_list76.txt` (611).
 

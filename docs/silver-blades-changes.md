@@ -627,8 +627,16 @@ ours' class rules give the same bytes.
 count 3, its three scrolls after it in the .STF); SCRIBE lists the bundle's spells and refuses known ones ("You
 already know that spell", gone at the redraw); DISINTEGRATE and DELAYED BLAST FIREBALL marked: REST TIME 00:09:15 =
 6 h + (6 + 7) x 15. Saved in camp (the marks kept; the camp clears them on entering and leaving): ours' scribe_pending
-now reads a bundle's scrolls: 555 minutes (`cr/scrt.gd`, `cr/bund/`). Not yet: the SCRIBE list's bundle spells and
-spending from a bundle (known differences).
+now reads a bundle's scrolls: 555 minutes (`cr/scrt.gd`, `cr/bund/`). **Spending** (code change; magic.pas
+RemoveSpellFromScroll, gametime.pas CheckScribeDone, read only): scribe_next takes the bundle's first marked spell and
+empties it from the first scroll holding it, whose count word (byte 47: 102 three spells, 100 one; game.json
+`scroll_count`) drops, the scroll leaving the bundle below 100 and a bundle of one becoming that scroll. Silver Blades
+tells a scroll by its kind (`scroll_types` 39, 40, 73: its ITEMS gives scrolls slot 10, so ours never took its single
+scrolls for scrolls); `knows` / `learn_spell` read its 117 known bytes from 0x71. **Seen:** the bundle save loaded,
+the two spells marked again (the camp clears marks on entering and leaving), rested 22:50 -> 08:05, saved (`cr/bund2/`):
+NESSA's .STF equals ours' after the same two scribes (`cr/scrn.gd`) but for the memory pointers; both spells known. A
+made case (`bund/made_J5.STF`, six marks) empties two scrolls in ours: the bundle drops to 2, then becomes its last
+scroll (code only). Not yet: the SCRIBE list's bundle spells (Combat's screen; known differences).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
