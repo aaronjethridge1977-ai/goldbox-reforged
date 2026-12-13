@@ -165,22 +165,44 @@ Gold Box terms in brackets; the game file has the facts.
 
 ## Part VI. Keeping this document right
 
+**What triggers a change** (Jeremy, 2026-12-13 18:01)
+
+*At once:*
+1. A loss report answers **"we didn't ask the right question"** (Part III, 1): the questions change.
+2. **A fact in the system layer proves wrong** (a lookup, a check in the original, a behaviour going the other way,
+   such as the casters' sight): fixed at once.
+3. **Jeremy plays a fight differently, or corrects us.**
+4. **The blind test's results:** each question the fresh session misread is reworded.
+
+*From patterns:*
+5. **The same question answered wrong in two fights:** it is unclear; reword it.
+6. **A fight no named strategy fits:** a new strategy (Part IV).
+7. **A strategy tried three times and failed each time:** revise its "fits" or drop it.
+
+*On a schedule:*
+8. **A review after each stretch of play, or weekly,** whichever comes first: the casebook's new cases and the
+   reports' "wrong question" lines read together; changes proposed in one batch.
+9. **A new game in a family** checks its system layer for differences; **a new family** gets its own system layer,
+   and the core's portability is tested there.
+
+**Who notices** (between sessions no guide is running, so each lane has a part)
+- **The Player:** every planned fight's report carries the estimate written before the first turn and the strategy
+  used; every loss report names its Part III answer (which question was missing or wrong, or which fact).
+- **The Coach:** tallies those answers and the strategy per fight in the KPI report (wrong questions by number,
+  strategies by won and lost, tries per hard fight, first-turn restarts).
+- **The Lead:** puts each trigger 1-4, and each pattern 5-7 from the Coach's tally, on the board as a request to the
+  guide; calls review 8.
+- **The guide:** drafts the change.
+- **Jeremy:** approves it; it goes in the change log below with the fights that prompted it.
+- **What goes where:** one fight's lesson goes to **the casebook**, never here; what to look at and how to decide,
+  here; how a family of games does it, the system layer; one game's facts, the game layer.
+
 **Assessed by**
 - **The blind test** (first): a fresh session gets the breach's field, without the answer, and writes the estimate;
   graded question by question against Part V. Then the Player replays the breach with this method.
-- **Every planned fight's report:** the estimate written before the first turn, and afterwards a line per question
-  (right or wrong, why); a loss names its answer from Part III.
+- **The reports and the Coach's tally** above.
 - **The numbers:** tries per hard fight (most won on the first or second), first-turn restarts, losses we may not take,
   fights where the estimate changed the position and not only the spells.
-
-**Updated when**
-- one fight's lesson: **the casebook**, never here;
-- **a change here** when a question was missing (Part III, 1), the same question is answered wrong in two fights, a
-  fight turns on something no principle names, or Jeremy plays one differently; the guide drafts, Jeremy approves,
-  logged below with the fights that prompted it;
-- **a review after every stretch** (or weekly): the casebook's new cases and the reports together, changes in one batch;
-- **what goes where:** what to look at and how to decide, here; how a family of games does it, the system layer; one
-  game's facts, the game layer.
 
 **Changes**
 - 2026-12-13 draft 1 (`docs/strategy/thinking.md`): Jeremy's frame, the breach.
@@ -189,3 +211,4 @@ Gold Box terms in brackets; the game file has the facts.
   (C10); guidelines and branches (Part II.6); "did we ask the right questions?" first (Part III); the strategies named
   and grouped (Part IV); the worked example corrected (Prayer in camp, the surrender luck, the cleric's wrong key, the
   casters' self-protection once out of sight).
+- 2026-12-13 18:01: Part VI's triggers and who notices them (Jeremy: "ideal").
