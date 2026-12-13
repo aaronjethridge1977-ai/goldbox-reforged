@@ -159,8 +159,8 @@ them).
 
 ## R. Reading the fight (moved to `thinking.md`, 2026-12-13)
 
-Jeremy's way of reading a fight is now **`docs/strategy/thinking.md`, the commander's estimate**: read it before every
-planned fight and when stuck. These ids stay so the core's citations resolve; each points to its question there.
+Jeremy's way of reading a fight is now **`docs/core/principles.md`, Part II, the commander's estimate**: read it before every
+planned fight and when stuck. These ids stay so the core's citations resolve; each points to its question there ("thinking.md" below means that file).
 
 - **R1 The whole board first:** thinking.md questions 2-3. *Jeremy*
 - **R2 Count the fronts; never fight a war on two fronts:** question 3. *Jeremy*
@@ -172,6 +172,11 @@ planned fight and when stuck. These ids stay so the core's citations resolve; ea
 - **R7 Enemy casters first, with area spells:** question 6. *Jeremy*
 - **R8 Keep everyone alive and end it** (P10; enemies surrender: don't chase): question 6. *Jeremy*
 - **R9 The round-1 condition and the restart:** question 6; P6. *Jeremy*
+
+**The strategies' home is now `docs/core/principles.md` Part IV** (named, explained, grown over time; the means in
+`docs/core/gold-box.md`). S1-S7 below stay so the core's citations resolve: S1 wall and burn, S2 silence the casters,
+S3 hold and cut, S4 steel, S5 head first, S6 hold the door, S7 no fight; Part IV adds the fighting withdrawal, the
+funnel, the killing ground, defeat in detail, first strike unseen and speed at a cost.
 
 ## S. Strategies: pick one from the foe sheet
 
@@ -211,7 +216,7 @@ report names the strategy used, so the trial shows which earn their place.
   the party into Pools' Steading), a reply, a WAIT, invisibility past it. Read the script's menus (playbook Inbox,
   Player 72) before planning a fight. **Condition:** the script's answer.
 
-**Choosing:** not a lookup. Question 5 of `thinking.md` compares two or three options (a position plus a way of
+**Choosing:** not a lookup. Question 5 of the estimate (`docs/core/principles.md`) compares two or three options (a position plus a way of
 fighting) on what wins; these strategies are the menu it draws on. (The fixed order of choice, on trial from 15:49,
 was dropped at 16:54: a table is brute force again.)
 
