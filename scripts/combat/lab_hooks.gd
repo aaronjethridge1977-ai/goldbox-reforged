@@ -3,7 +3,7 @@ class_name LabHooks
 ## Methods 2). Owned by the side lane; main.gd keeps one call into it. Lab only.
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightready", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
-		"ending", "fxlog", "fxwatch", "origaim", "playout"]
+		"ending", "fxlog", "fxwatch", "origaim", "playout", "aimwhy"]
 const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist=", "hover="]
 
 
@@ -30,6 +30,14 @@ static func handle(main: Node, n: String) -> bool:
 	elif n == "smartquick":             # SETTINGS' smarter QUICK tactics in the open fight
 		if combat._combat != null:
 			combat._combat.smart_quick = true
+	elif n == "aimwhy":                 # prints why the open aim offers no TARGET (Combat Chat 153)
+		var who: int = combat._combat.occupant(combat._aim_cell)
+		var me: int = combat._combat.active
+		var m: PartyMember = combat._combatants[me].who
+		print("   AIMWHY me %s at %s aim %s who %d why '%s' attacks %s ranged %s rm %s shoot '%s'" % [m.name, combat._combatants[me].cell,
+				combat._aim_cell, who, combat._aim_why(who) if who >= 0 else "-", combat._combatants[me].attacks, m.weapon_ranged,
+				m.weapon_ranged_melee, combat._combat.why_not_shoot(me, who) if who >= 0 else "-"])
+		return true
 	elif n.begins_with("hover="):       # hover=<col>:<row>: the pointer over that text cell of the fight's screen (P192, Combat Chat 153)
 		var a := n.trim_prefix("hover=").split(":")
 		var g = combat._scr
