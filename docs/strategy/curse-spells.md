@@ -20,7 +20,7 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
    loses them.** Cast them from a square no foe can reach this round. At once: magic-user 1st and 2nd, Dimension Door.
 2. **Bless cast in a fight skips every member a foe is touching.** Bless before the lines meet, or on the doorstep.
 3. **Prayer and Silence are auras on their carrier.** Prayer: everyone within 6 squares of the caster (ours +1, theirs
-   -1); **the code shows it outlasting his fall** (Combat to confirm in DOSBox). Silence: everyone of either side within 1 square of its carrier is
+   -1); **it reaches no one while he's down** (Combat 152-153: a fallen figure has arena size 0, so its aura reaches no one; board, 2026-12-12). Silence: everyone of either side within 1 square of its carrier is
    silenced, no save for them; it ends when the carrier goes down. **Cast Silence on our own fighter beside their
    casters, with none of our casters beside him.** (Our engine differs on both until Combat's fixes: board, the Lead
    10:20.)
@@ -63,7 +63,7 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
 2. **Bless:** *code* (the rebuild, `lookups.md` 2026-12-12 10:50, item 1; ours matches): in a fight, a radius-2 burst on the caster's
    side that skips any member with an enemy within 1 square; outside a fight, no adjacency test.
 3. **Prayer and Silence:** *code* (the rebuild's EffPrayer, TriggerEffect and EffSilence; `lookups.md` 2026-12-12 10:20, items 1-2):
-   Prayer sits on the caster (area 0), 1 round a level, a 6-square aura the code shows outlasting his fall (the effect stays on him; whether its reach works from a fallen, size-0 figure is unsettled: Combat to confirm in DOSBox); Silence's
+   Prayer sits on the caster (area 0), 1 round a level, a 6-square aura that stays on him when he falls but reaches no one while he's down (Combat 152-153: a fallen figure has arena size 0, so its aura reaches no one; board, 2026-12-12); Silence's
    cast lands on one creature (its save can't stop it), then silences anyone within 1 square in sight at their turn
    start, with no save, until the carrier goes down; outside combat it is only checked at a combat turn's start.
    **Ours differs:** `prayer()` skips a downed caster and has no Silence aura (sent to Combat, board 10:20).
@@ -105,7 +105,7 @@ Durations from the game's table (minutes).
 |---|---|---|
 | **Haste** (MU 3) | 3 + 1 a level | the caster's level of members; **ages nobody in Curse** (*code* + *seen*) |
 | Bless (C 1) | 6 | before contact (rule 2) |
-| Prayer (C 3) | 1 a level | an aura from the caster, 6 squares; the code shows it outlasting his fall, Combat to confirm (rule 3) |
+| Prayer (C 3) | 1 a level | an aura from the caster, 6 squares; reaches no one while he's down (rule 3) |
 | Spiritual Hammer (C 2) | 1 a level | a magic weapon at range |
 | Dispel Evil (C 5) | 1 a level | against summoned evil |
 | Slow (MU 3) | 3 + 1 a level | the caster's level of foes; cancels their Haste; shambling mounds |
@@ -157,7 +157,7 @@ Answered (`lookups.md` 2026-12-12 10:20): Silence, Prayer, Cloudkill, Flame Stri
 Silence aura; Prayer ending with its caster) are with Combat (board, the Lead 10:20).
 
 Answered (`lookups.md` 2026-12-12 10:50): Bless, the Minor Globe, Fire Shield and the cones; our engine matches the original on all four.
-Left for DOSBox: whether Prayer's aura still reaches from a fallen (size-0) caster.
+Settled: Prayer's aura reaches no one from a fallen (size-0) caster (Combat 152-153: a fallen figure has arena size 0, so its aura reaches no one; board, 2026-12-12).
 
 ## 8. Before every hard fight
 

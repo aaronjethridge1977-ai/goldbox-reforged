@@ -29,8 +29,8 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    a minion, a low-level caster: magic-users save best against spells, then clerics, then fighters and low-HD
    monsters; magic resistance counts on him alone) and least likely to walk away (the aura moves with him: a held
    foe, a guard on his post or another caster beats a fighter about to charge, who may carry it onto our clerics).
-   Prayer's -1 helps the roll. In the Dreadlord's fight, a priest touching other priests was the best target. Whether Prayer ends when
-   its caster falls is **open**: keep him standing.
+   Prayer's -1 helps the roll. In the Dreadlord's fight, a priest touching other priests was the best target. A fallen caster's Prayer
+   reaches no one (Combat 152-153): keep him standing.
 4. **The globes stop our spells too.** A Minor Globe (levels 1-3) or Globe of Invulnerability (1-4) cancels friendly
    buffs on its member: **buff first, globe last.** Ice Storm passes a Minor Globe; Delayed Blast Fireball passes both.
 5. **No ally inside an area spell:** Fireball radius 3, Ice Storm radius 2, Cloudkill 3x3 (members of 7 HD and more
@@ -79,8 +79,7 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    target fails: aim it at a foe caster among casters, never our own. *code* (the rebuild's EffPrayer and
    TriggerEffect; `docs/strategy/lookups.md` 2026-12-12, items 1-2, and 12:15, the correction; corrects this primer's
    first reading). Player 159's test fits: DURGIN saved it off every time (g31, g32).
-   Film g21's "IS AFFECTED BY PRAYER" lines are the aura reaching each member. Whether Prayer ends when its caster
-   falls: **open**.
+   Film g21's "IS AFFECTED BY PRAYER" lines are the aura reaching each member. A fallen caster's Prayer reaches no one (Combat 152-153: a fallen figure has arena size 0).
 4. **Globes:** *code* (`silver-blades-plan.md` section 4).
 5. **Areas:** Fireball radius 3 (area byte 11), Ice Storm radius 2 (10), Cloudkill the 3x3 round its cell. *seen* +
    *code* (Player 132). Cloudkill: 4 HD or less die, 5 HD save at -4, 6 HD save, 7 HD and up untouched. Death Spell: no
@@ -175,7 +174,7 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Haste's ageing | a year a cast | open |
 | Ice Storm | 3-50 in the scan | 3d10 (Curse's code; 3-30 in silver-blades.md's reading) |
 
-For Combat (DOSBox): Hold Person's target filter, Haste's ageing, whether Prayer ends with its caster, Death Spell on allies, Barkskin's time,
+For Combat (DOSBox): Hold Person's target filter, Haste's ageing, Death Spell on allies, Barkskin's time,
 Entangle in a 3D area.
 
 ## 8. Before every hard fight: the spell check

@@ -93,8 +93,7 @@ rest before the first fight (*seen*, Player 163).
 3. **Prayer and Silence:** auras on their carrier, Prayer 6 squares, Silence 1 square, either side, no save for the
    neighbours; a made save cancels it on its target (Pools' spell table), so aim it at a foe caster among casters;
    Silence out of combat silences the whole party. *code* (the rebuild's EffPrayer and TriggerEffect;
-   `docs/strategy/lookups.md` 2026-12-12, items 1-2, and 12:15, the correction). Whether Prayer ends when its caster
-   falls: **open** (the Pool and Curse code keeps it).
+   `docs/strategy/lookups.md` 2026-12-12, items 1-2, and 12:15, the correction). A fallen caster's Prayer reaches no one (Combat 152-153: a fallen figure has arena size 0).
 4. **Globes:** Silver Blades' code; the Journal agrees (Minor Globe levels 1-3, Globe 1-4).
 5. **Areas:** *book* (Journal pp.13-14); Fireball's radius-3 and Ice Storm's radius-2 readings are Silver Blades'.
 6. **Held members:** *seen* in Silver Blades (Players 133, 155).
@@ -185,7 +184,7 @@ Settled from the rebuild (*code*, `docs/strategy/lookups.md` 2026-12-12): Prayer
 SpellHold; Death Spell can kill our own of 8 HD or less; Mind Blank and Protection from Fire last until dispelled or used
 up; Fire Touch and Iron Skin come with a magic-user created in Pools; the finale's cut (below).
 
-**Left for DOSBox:** Haste's ageing in a fight (in camp it ages: seen); whether Prayer ends when its caster falls; Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
+**Left for DOSBox:** Haste's ageing in a fight (in camp it ages: seen); Hold Person's target selection; whether an imported magic-user can learn Fire Touch and Iron Skin; which
 answer to Gothmenes gives which pair of to-hit numbers; whether block 75 dispels anything by another opcode.
 
 **The finale's magic cut** (*code*, ECL1 block 75 read with `tools/ecl.py --pools`): after Elminster falls, Gothmenes
