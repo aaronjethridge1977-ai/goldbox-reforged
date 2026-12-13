@@ -2510,6 +2510,12 @@ func _exec(ins: Dictionary) -> void:
 				var n := mini(maxi(_value(a[1]), 1), 63 - monsters_loaded)
 				monsters_loaded += n
 				monsters.append([_value(a[0]), n, _value(a[2])])
+				# Silver Blades' difficulty level at the load (game.json difficulty cell; main chat 256, Talonius' Silver
+				# Blades eclvm.pas EclLoadMonster, read only): the row's fourth value; the fight scales a hostile
+				# monster's hit points by (level + 2) div 4 when it is 0-4.
+				var dc := String(GameData.game().get("difficulty", {}).get("cell", ""))
+				if dc != "":
+					monsters[-1].append(read_var(dc.hex_to_int()))
 				PartyMember.draw_colours(_value(a[0]))   # the record loads now in the original
 				for i in n:
 					if monster_teams.size() < 63:
