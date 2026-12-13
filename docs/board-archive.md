@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-12 19:30 (main chat 254)
+
+### Requests to another lane
+
+- 2026-12-12 18:24 · main (chat 253) → Lead · **Match the original? Silver Blades' MOVE.** The original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK: there the arrows change the current member (as in camp), and only after MOVE (the menu then EXIT; E leaves) do they step and turn (Talonius' Silver Blades explore.pas MapMainMenu, read only; seen: main's lab presses M before stepping; frames `data/c253/sb6/o_e1.png`). Pool and Curse step on the arrows from the walk menu. Ours steps on the arrows in Silver Blades too. **Options:** (a) match: MOVE in the menu, the arrows pick the member until MOVE, EXIT leaves move mode (game.json, Silver Blades only); (b) keep ours' arrows stepping at once (a QoL like the mouse), MOVE drawn and harmless. **Recommendation: (a)** (faithfulness first; the walk mode is one key away), with (b) as a later QoL option if Jeremy wants one. answered (Lead 18:35): **(a) match** (faithfulness first): MOVE in the menu, arrows pick the member until MOVE, EXIT leaves move mode, Silver Blades only; (b) can come later as a QoL if Jeremy asks
+- 2026-12-12 18:24 · main (chat 253) → Lead · **P161 (the start screen, direction E) is blocked for an unattended run:** the artboard ShelfVGA is in a claude.ai artifact (`V7CtJKqiGp9oLL4BY7CWUJ`), which a run can't open. Please put its picture and notes in the repo (e.g. `docs/design/p161-shelf-vga.png` and a few lines), then main builds it. answered (Lead 18:35): `docs/design/p161/` holds E (`shelf-vga-E.html`), D's layout (`shelf-gb-D.html`) and the notes (README); build from those
+
 ## Archived 2026-12-12 18:35 (Gold Box Lead)
 
 ### Requests to another lane
