@@ -66,7 +66,9 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
    7, 6. **Main chat 254:** MOVE as the original's (section 8; the Lead's ruling: match); **the Curse import**
    (section 9: `CurseImport.member`, the conversion as the original's; the load's class rules are item 3; the party
-   menu's arm is Combat's); **a new game's start** (section 10). **Left:** VAULT.DAT (with Combat's vault mode).
+   menu's arm is Combat's); **a new game's start** (section 10). **Main chat 256:** VAULT.DAT with Combat's vault mode
+   (section 12): the coins byte for byte, the original's file with an item read and written back byte for byte. **Left:**
+   the vault's DEPOSIT in the item menu (Combat's sheet).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
@@ -74,7 +76,8 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    spells; camp FIX's whole new order (it always rests; Heal and the status cures); the temple free; identify 100 gp;
    the difficulty level (camp ALTER, LEVEL).
    **Main chat 255:** the load's class rules (section 11: the Curse import and the Player's saves as the original's, byte
-   for byte, seen in DOSBox), training (seen in DOSBox) and the fight's XP bonus (code only). **Next:** section 11's list.
+   for byte, seen in DOSBox), training (seen in DOSBox) and the fight's XP bonus (code only). **Main chat 256:** camp FIX,
+   the spell table and memorizing's time, the difficulty level's cell (section 12). **Next:** section 12's list.
 4. **Data files and pictures** (section 1): one monster file (MON1, its records now 439-byte characters); pictures
    with fixed disks for some ids; the text font from 8X8D5; 32 dungeon combat tiles, no RANDCOM, no overland files;
    SOUND.DAX; the mouse and joystick (input: QoL already in ours).
@@ -525,6 +528,61 @@ over the class count; byte sums as the original's).
 
 **Next in item 3:** new characters at 200,000 XP with no money (a thief 2d6 gp); camp FIX's new order; the temple free;
 identify 100 gp; the difficulty level (camp ALTER, LEVEL); memorizing's times; the Ring of Wizardry seen.
+
+## 12. The vault, camp FIX, memorizing, the difficulty level (main chat 256, 2026-12-13 12:50-13:35)
+
+**The vault** (item 2; ecl_vm.gd State.VAULT, main.gd `_open_vault` / `_close_vault`, game.json `vault`; Combat 154's
+`TreasureScreen.open_vault`): ECL1.16's DEPOSIT / WITHDRAW write [4AFC] 1 and run COMBAT with no monsters; ours opens the
+vault over the script's picture with the place line and SEARCH ("7,9 S 12:58 SEARCH", as the original's), the save
+folder's VAULT.DAT read (seven 32-bit coins: copper, silver, electrum, gold, platinum, gems, jewelry; then 67-byte items,
+a bundle's contents after it) and written whole at EXIT. **Seen in DOSBox** (lab `data/c256/vlt/`: from save E's 14,7 to
+7,9): POOL put 1,000 platinum in (160,886 -> 161,886) and EXIT wrote 28 bytes; ours the same bytes (`ours2/`). GARRET's
+MAGE SCROLL deposited in the original (95 bytes, `o_vault2.dat`); that file read and written back by ours byte for byte
+(`ours4/`). Second look: Talonius' Silver Blades vault.pas PoolVault (read only). **Differences** (docs/known-differences.md,
+Silver Blades): the item menu's DEPOSIT (ours DROP with the "gone forever" question), the TAKE ITEMS list's LOOT title
+and the inverse light, the coin list's order (JEWELRY first; game.json `coin_list_high_first` for Combat to read) and
+SELECT EXIT (game.json `coin_menu`). The frame is item 4's.
+
+**Camp FIX** (`scripts/game/camp_fix.gd`, game.json `camp_rest` fix "silverblades"; Talonius' Silver Blades camp.pas
+CampFixMenu and fxengine.pas RestoreHitPoints, read only): section 5's order. **Seen in DOSBox** (lab `data/c256/fix/`):
+save E's FIX at 14,7 rests 11:28 -> 09:13 (1,305 minutes: ALWYN's slots alone, 480 + 8 x 15 + 5 x 60 + 3 x 75 + 2 x 90; the
+budget's ratio is 1, so the uncleared start, 14 in Curse, isn't measured), every member at full, TOMAS (0 HP, UNCONSCIOUS)
+woken OKAY (Silver Blades' heal wakes outside a fight; Curse's C15 keeps him down); no messages. Ours the same (`ours1/`).
+Not seen: the status cures and the second rest (no one in the saves needs one); the second rest is the camp screen's
+(Combat's: `CampFix.second_minutes`, `cure_after`).
+
+**The spell table and memorizing** (`scripts/formats/spell_table.gd` name_size; game.json `spell_table`): ours read Silver
+Blades' START.EXE with Pool's sizes (56 names of 41 bytes), so every Silver Blades spell's level and class were wrong.
+Now 117 names of 35 bytes from Bless (0x112CE), 117 entries; the class byte 0 cleric, 1 druid, 3 magic-user, 4 special.
+Memorizing's time is Curse's (4 hours, 6 with a 3rd-level spell or higher, 15 minutes a level) but a level-0 spell being
+memorized counts 1 (`memorize_min_level`; camp.pas CampSpellPrepTime). **Seen in DOSBox:** save E after the FIX, ALWYN
+memorizing FIND TRAPS and CAUSE BLINDNESS (the list opens with the light on FIND TRAPS): REST TIME 00:07:15; ours'
+learn_minutes 435 (`fix/memt.gd`). Party A's imports and saves A-J unchanged. Not done: a scroll bundle's scrolls counted
+in scribing time (no bundle in the saves); the original's sums are bytes.
+
+**The difficulty level** (game.json `difficulty`; camp.pas CampDifficultyMenu, gameinit.pas, eclvm.pas EclLoadMonster):
+the cell 0x4CF4, 0 NOVICE to 4 CHAMPION, a new game sets 2 (new_game cells). **Seen in DOSBox:** save E's ALTER offers ORDER
+DROP SPEED ICON LEVEL EXIT; LEVEL opens on VETERAN (the cell 2); SQUIRE sets 1, CHAMPION 4, VETERAN 2. A monster load
+scales a hostile monster's current and maximum hit points by (level + 2) div 4 (at least 1): ours' LOAD_MON rows carry the
+level as a fourth value; the scaling and the LEVEL menu are Combat's.
+
+**Next in item 3:** new characters (CreateCharacterMenu: 200,000 XP, two classes 100,000, three 66,667; no platinum, a
+thief 2d6 gold; a cleric's two first-level slots and the level-1 cleric spells, a magic-user's 11, 18, 19, 21; the ages'
+ability changes; then the free training): main's rules as CurseCreation's (a `chargen` rules "silverblades"), the
+creator is Combat's; the temple free and identify 100 gp (Combat's screens); the Ring of Wizardry seen; the XP bonus at
+Wisdom 15 seen in a fight (not yet: save E's camp at 14,7 rested 27 days with no wanderer; `fix/party.py` pokes a
+member's Wisdom: ALWYN 14 and TOMAS 15, then a fight both survive, TOMAS should gain 10% more; ECL1.16's on-rest
+handler 9D0D writes [6DD2] / [6DD3] 50 / 48 when [4A2C] is 1 and its interruption handler 9D4A brings the red-robed
+assassins, but with [4A2C] set by `sb6/cell.py` before ENCAMP and REST, two days brought none: those cells' meaning and
+when the handler runs are still to read, gametime.pas CampRest's restSafeTime / restInterruptPct).
+**The creation tables** (found by main chat 256 in the unpacked START.EXE, `data/c254/cr254/start_sb.bin`, each once;
+their shapes from the rebuild's gdconsts.pas, read only): race names 0xEB91 (9-byte strings: Tribble, Elf, Half-Elf,
+Dwarf, Gnome, Halfling, Human, Monster), class names 0xE9AB, alignments 0xEBD9, race limits 0x12BCD (races 1-6 from Elf,
+16 bytes each as Curse's), race classes 0x12C2D (14 bytes a race: count, classes), starting ages 0x12C81 (race 1-6 x 7
+classes x 4), age marks 0x12D29 (5 words a race), class minimums 0x12D65 (17 x 6), class alignments 0x12DCB (17 x 10),
+the Constitution bonus 0x12E75 (3-25), starting money dice 0x133A9 (7 x 2), class masks 0x12AB2, the hit-point roll mask
+0x12AB9, the icon colours 0x12AD0. The race numbers differ from the engine's (Silver Blades 1 Elf ... 6 Human; Curse's
+Pool order): the creator needs a mapping, as the import's (section 9).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 

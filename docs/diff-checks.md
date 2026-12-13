@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 256: no new checks; Silver Blades' vault, camp FIX, memorizing and the difficulty cell match (lab only)
+
+- **Silver Blades' vault** (item 2; ecl_vm.gd State.VAULT, main.gd `_open_vault` / `_close_vault`): VAULT.DAT's coins
+  after POOL byte for byte as the original's; the original's file with a deposited scroll read and written back byte for
+  byte. **Camp FIX** (camp_fix.gd fix "silverblades"): save E's FIX rests 1,305 minutes, heals all and wakes TOMAS as the
+  original. **Its own spell table** (spell_table.gd name_size; ours had read it with Pool's sizes) and memorizing's time
+  (435 minutes for ALWYN's two picks, the original's REST TIME). **The difficulty level's cell** (0x4CF4, a new game 2;
+  LOAD_MON rows carry it). docs/silver-blades-changes.md section 12; the screens' differences to Combat.
+- Coverage: Combat's newly sealed 1302-1307 run (`data/c256/pos/cov230/`); `rank256.txt` against `rank255.txt`: only
+  rises (ECL6.66 454 -> 489, ECL6.64 573 -> 575, ECL5.49 off the list), no new lines. **`curse_list76.txt` (611: 1302-1307
+  added).**
+
 ## Chat 255: no new checks; P185's roof name; Silver Blades item 3's class rules and training match (lab only)
 
 - **P185 / P197 (Curse, QoL):** areas.json `parts` name a rectangle of a map; Curse 5:51's roof (x 0-3, y 0-3) is
