@@ -56,10 +56,13 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
    before the lines meet, or in camp on the square before the trigger. *code* (combat_spells.gd: "the caster's side,
    not those next to an enemy") + *book*
 3. **Prayer lives on the caster.** It goes on the caster only; every figure within 6 squares with a clear line to him
-   gets its effect (ours +1, theirs -1). **While he's down it reaches no one:** Prayer isn't removed at 0 HP, but a fallen figure has
-   size 0 on the field, so the aura test finds nobody (Combat 152-153: a fallen figure has arena size 0, so its aura reaches no one; board, 2026-12-12). Keep the praying cleric standing anyway, behind the line, in sight of the
-   fighters. *code* (the aura: combat_spells.gd `prayer()`, GAME.OVR 0x2B04A; the fall: Pool rebuild v1.3, lookups.md
-   2026-12-12 11:20)
+   gets its effect (ours +1, theirs -1). **It stays on him when he falls but reaches no one while he is down:** Prayer
+   isn't among the effects removed at 0 HP, but a fallen figure is taken off the battle map (its size set to 0), and
+   the aura's range walk starts from his square, so it finds none. Back on his feet in the same fight, his Prayer
+   reaches again. Keep the praying cleric standing, behind the line, in sight of the fighters. *code* + *seen* (the
+   aura: combat_spells.gd `prayer()`, GAME.OVR 0x2B04A; the fall: Pool rebuild v1.3 and Curse's PutOutOfPlayWithStatus;
+   seen in Curse: check 801, a fallen ALWYN's Prayer gave NESSA nothing at draw 4184 in the original's trace, Combat
+   Chat 153; Combat 154)
 4. **Touch spells need the caster beside the target:** Cure Light Wounds, Cause Light Wounds, Shocking Grasp, Burning
    Hands, Cause Blindness, Cause Disease, Bestow Curse. The attacks among them roll to hit like a blow (the fight's own
    to-hit penalty included). *code* (range 255 = touch; GAME.OVR 0x279AD, 0x2BBA1) + *seen* (poolrad.md section 4)
@@ -122,7 +125,7 @@ Helpless foes (asleep, held, choking) die to any one blow. *code* (doctrine M7)
 |---|---|---|
 | Magic Missile (MU 1) | **the original: (level ÷ 2)d4 + level ÷ 2, all on one target** | level 1: nothing at all; 2-3: d4+1; 4-5: 2d4+2; 6: 3d4+3; no save; goes off at once; Shield stops it *code* (original's bug #1; ours with the bugs off: (level+1)÷2 missiles) |
 | Fireball (MU 3) | level d6, save for half | radius 3 (dx²+dy² ≤ 10); the book's indoor/outdoor sizes are not the code's; burns trolls down for good *code* |
-| Lightning Bolt (MU 3) | level d6 *book*, save for half | 8 squares' worth from the aim, bouncing off walls; anyone on the path, the caster too *code* + *seen* |
+| Lightning Bolt (MU 3) | level d6, one roll for everyone it hits, save for half *code* + *seen* (Combat Chat 36's lb1; Combat 154) | 8 squares' worth from the aim, bouncing off walls; anyone on the path, the caster too *code* + *seen* |
 | Burning Hands (MU 1) | the caster's level, no save | touch *code* |
 | Shocking Grasp (MU 1) | 1d8 + level | touch, rolls to hit *code* |
 | Cause Light Wounds (C 1) | 1d8 | touch, rolls to hit *code* |
@@ -152,7 +155,7 @@ Helpless foes (asleep, held, choking) die to any one blow. *code* (doctrine M7)
 | Curse | enemies not in melee | every enemy in the area (no adjacency test) |
 | Fireball | 2-square radius outdoors, 5 indoors | radius 3 by dx²+dy² ≤ 10 |
 | Stinking Cloud | helpless 2-5 turns | helpless d4+1 rounds |
-| Slow | lasts 5 + 1 rounds a level; a save | the table: 3 + 1 rounds a level, no save field (to confirm in a fight) |
+| Slow | lasts 5 + 1 rounds a level; a save | the table: 3 + 1 rounds a level; **no save**: the spell code rolls a save only for a spell whose table entry has one, and Slow's has none; only a resistance can stop it (an elf's or half-elf's d100, a monster's magic resistance, as for any effect) *code* (ours and the v1.3 rebuild agree, Combat 154; not yet filmed) |
 | Dispel Magic | every spell in the area | the first figure only |
 
 ## 8. Before every hard fight: the spell check
