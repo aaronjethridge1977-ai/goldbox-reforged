@@ -1316,6 +1316,62 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 166 (2026-12-13; the Lead's tracker: player_167): Vala's four items; the breach not won; the party trained
+
+- Lab `~/gbr/player_lab/p166/` (p165's tools; ledger `p166.csv`, 48 rows). Done: a Zhent patrol on the overland; **Vala
+  joined** (the Silver Shield +4 to HALDOR); **all four talismans** ([01AD]=15): the Worldstone (hill giants), the
+  Crucible (6 fire elementals), the Oakroot (SEARCH; 5 earth elementals), the Lindenwood (7 wraiths, 17 skeletons, a
+  lich: DBF to 66, then TURN); wandering spectres x3 (TURN), the (5,3) ambush (5 Vaasan warriors, 3 drow wizards).
+- **Vala's cave, ECL1 block 37** (ON_GOTO 0x82BF; `evmap.py`): 1 (1,8) giants 'Silver Lady?' YES; 2 (3,8) and (9,8)
+  giants: without Vala, **BLUFF** passes whenever CHA > a 0-17 roll (0x9AA4: CHA 18 always passes); 3 (2,5-6) Vala's
+  office; 4 (9,0) the Worldstone; 10 (4,12) the coffins (facing W from (5,12)); 12 (11,4) the Crucible, reached through
+  (10,2); 14 (6,14) the Oakroot (SEARCH); 9 (14-15,7-9) **the breach** (0x8C73): the four items, then 12 Vaasan warriors
+  (fighter 18, 123 HP, THAC0 4) and 7 Vaasan mages (MU 11, 44 HP, Minor Globe); 19 (1,11) vampires; 11 (5,3),(6,5)
+  Vaasans and drow. Rest is quiet on ids 3, 25 ((1,5),(3,5),(1,6),(3,6)) and 26 ((8-9,5-6), (0-1,13-14)). The exit is (0,8) facing W.
+- **Leaving the cave before the breach is safe** (code, 0x8206-0x827F, 0x8C97, 0x9161): Vala 'stays and takes care of
+  the Vaasans' ([01AA]=1, she leaves the party); at the breach she 'rushes to your side' (NPC_ADD) and the quest goes on.
+- **Training (the Lead's 12:04 order):** Limbo's TRAIN can't be reached from the Realms (Cluebook p.15: Limbo only from
+  an outer dimension); Taydome's hall is abandoned (ECL1 22 0x8EE5). **The Hill Giant Steading** (overland (8-9,2),
+  ECL1 block 21): TALK at the gate (the giants let 'mercenaries' in); the barracks at **(5,8), id 33** ('ALL MANNER
+  OF MERCENARIES...': YES; 0x9CA6, PROGRAM 0 opens the party menu with TRAIN CHARACTER; free). On the way in: (7,13)
+  hill giants' insult (NO still fights: 10 hill giants), (7,9) the ogre-ettin brawl (DUCK: the 8 ettins attack). Two
+  visits (the first visit's repeat picks hit the wrong name: the pick cursor starts on the current name; `train.py` now
+  reads the white name off the screen): **NESSA magic-user 16** (learned Mind Blank), **GARRET fighter 17, TOMAS
+  cleric 17, ALWYN cleric 17, HALDOR fighter 15, KELVAN ranger 15**; every name cyan at the end.
+- **The ability edit (Jeremy's 11:40):** `maxabil.py` (CHRDATH1-6.SAV; backup `p166/bak_abil/`): every base below 18
+  to 18 (a girdle-raised current kept), fighter classes' exceptional STR 100 (male) / 50 (female). The game
+  recalculated AC (DEX) and THAC0 (STR) at once (KELVAN -8, GARRET -13, NESSA -7, TOMAS -9, ALWYN -11, HALDOR -10);
+  **max HP was not recalculated from CON** (only the new levels' HP came in at training). Meteor Swarm shows on SCRIBE
+  but scribing does nothing at MU 15 or 16 (the scroll is kept).
+- **The breach: not won; stopped by the stuck rule** (ledger rows 'vaasan breach'). Tries 1-4 lost (DBF on one mage
+  group, the other group's Fireballs and Lightning killed a cleric; Haste aged 4 members in try 4: reloaded, no age
+  kept); try 5: 2 restarts (cast misfires); **try 6**: restart 1 (DBF killed 1 SE mage; a Lightning Bolt killed ALWYN),
+  restart 2 (NW warriors reached us in round 1; NESSA hit, no CAST: **her DBF scroll by USE still worked**), then the
+  training, restart 3 (KELVAN's **Eyes of Charming charmed an NW mage** (effect 11); Hold Person: both saved;
+  Lightning Bolts killed both clerics in round 1), **restart 4** (the wall-and-burn plan: two **Blade Barriers** killed
+  2 warriors and hurt 2; **two DBFs killed 5 of the 7 mages by round 2**; round 1's check held, lowest 31; in round 3
+  the 8 warriors left killed TOMAS and ALWYN). Slot H is the buffed door save.
+- **Seen this run:** some spells open their **AIM on the caster's next action**, not at once (Cone of Cold, Blade
+  Barrier, once a Cure Critical and a Destruction; DBF, Heal and the clerics' Hold Person aimed at once; not settled
+  which rule decides), so a hit in between loses them (Talonius' Pools: any damage clears castAllowed for the round, cbtacts.pas, fxengine.pas; item USE needs only
+  itemUseAllowed). **Blade Barrier: a 2x2 with the aim at its top-left.** Cures are touch: NEXT/PREV cycle only foes
+  and the caster; reach a member with MANUAL and the cursor keys. BANDAGE shows for a member beside a dying one. Haste
+  ages its targets a year in a fight too. Scrolls and wands must be READY (a free hand) before USE; KELVAN (ranger 14)
+  couldn't ready a mage scroll. Drow wizards shrugged off a Cone of Cold (magic resistance); Slay Living on Vaasan
+  warriors: saved twice (21 damage each). Hold Person (clerics, multi-target) held 3 of 5 warriors in the ambush; a held
+  warrior died to one blow.
+- **Tools:** `cw.sh SPELL [X Y]` (combat CAST: waits for the spell list, lights the spell across pages; aims only if
+  an AIM opens), `holdall.sh`/`tgt.sh` (target every matching foe in an open multi-target AIM), `drive.sh` (fighters'
+  turns until a caster or a fall), `loot.py` (the treasure list), `grim.py NAME` (a grimoire's pages and free slots),
+  **`fill2.py NAME 'SPELL; ...'`** (queues and answers **KEEP**: Pools asks 'SPELLS OK? KEEP EXIT' and
+  `camp.close_memorize` answers EXIT there, which **drops the queue**), **`cc2.py CASTER SPELL [TARGET]`** (camp cast on
+  another member: reads the lit name off the screen; campcast's `camp.select` doesn't work on the WHOM list),
+  `train.py N`, `maxabil.py`. Camp REST shows 00:00:00 and does nothing when nothing is queued; **FIX** heals and
+  re-memorizes in one go.
+- **Not done:** the Lead's 20:18 (1) Player 164's items by save edit (their bytes weren't logged). **No code-change
+  difference** (no comparison with our engine this run). Save: slot H = `pools/p166r_breach_door_trained_buffed`
+  ((13,8), camp buffs cast, all full).
+
 ## Player 165 (2026-12-12/13): Thar done: Bostell freed, Ruoln evaded, Kimarr killed, Sasha pleased
 
 - Lab `~/gbr/player_lab/p165/` (p164's tools; ledger `p165.csv`, 11 rows). Slot H as kept by Player 164 was the hall
