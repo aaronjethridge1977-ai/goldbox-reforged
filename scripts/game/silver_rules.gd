@@ -281,3 +281,142 @@ static func _thief(m: PartyMember, g: PackedByteArray, act: int, game_path: Stri
 				var d := rules.ds_byte(ts + tl * 8 + races * 8 + (dex - int(dx[0])) * 5 + k)
 				v += d - 256 if d > 127 else d
 		m.raw[0x77 + k] = v & 0xFF
+
+
+## TRAIN CHARACTER by Silver Blades' rules (Talonius' Silver Blades chargen.pas TrainingMenu and RollFirstLevelHp, read
+## only; main chat 255): free; a class at its race's cap (class_rules caps: [race (the engine's numbers), class, ability
+## (0 STR, 1 INT), lowest level, highest level, lowest score, highest score]) trains no more; every class whose next level
+## the experience reaches is ready, and the experience drops to "the level after next's, less 1" where it reaches that;
+## the pass for the dearest class (its cost read at the last class's level, as Curse's) adds that class but keeps the
+## others (Curse: that class alone). As PartyMember.training_plan: {"error": text} or {"classes": [...]}.
+static func plan(m: PartyMember, t: ClassTables, hall_mask: int, cut := true) -> Dictionary:
+	if m.status != PartyMember.STATUS_OKAY:
+		return {"error": "WE ONLY TRAIN CONSCIOUS PEOPLE"}
+	var bits := ClassTables.CLASS_MASKS
+	var n := t.classes
+	var mask_a := 0
+	var mask_b := 0
+	var best_xp := 0
+	var cur := 0
+	for c in n:
+		if m.level_in(c) <= 0:
+			continue
+		mask_b |= bits[c]
+		cur = m.level_in(c)
+		if _capped(m, c, cur):
+			continue
+		var need := t.needed(c, cur + 1)
+		if need > 0 and need <= m.experience:
+			mask_a |= bits[c]
+			var after := t.needed(c, cur + 2)
+			if after > 0 and m.experience >= after and after > best_xp:
+				best_xp = after - 1
+	var best_next := 0
+	var best_class := -1
+	for c in n:
+		if bits[c] & mask_a and t.needed(c, cur + 1) > best_next:
+			best_next = t.needed(c, cur + 1)
+			best_class = c
+	if best_next > 0:
+		mask_a |= bits[best_class]
+		var after := t.needed(best_class, cur + 2)
+		if after > 0 and m.experience >= after and after > best_xp:
+			best_xp = after - 1
+	if best_xp > 0 and cut:
+		m.experience = best_xp
+	if mask_b & hall_mask == 0:
+		return {"error": "WE DON'T TRAIN THAT CLASS HERE"}
+	if mask_a & hall_mask == 0:
+		return {"error": "NOT ENOUGH EXPERIENCE"}
+	var classes: Array[int] = []
+	for c in n:
+		if m.level_in(c) > 0 and bits[c] & mask_a & hall_mask:
+			classes.append(c)
+	return {"classes": classes}
+
+
+static func _capped(m: PartyMember, c: int, level: int) -> bool:
+	for cap in cfg().get("caps", []):
+		if int(cap[0]) == m.race_id and int(cap[1]) == c and level >= int(cap[3]) and level <= int(cap[4]):
+			var score: int = m.stats[0] if int(cap[2]) == 0 else m.stats[1]
+			if score >= int(cap[5]) and score <= int(cap[6]):
+				return true
+	return false
+
+
+## Trains `classes`: each a level (a drained level paid back each), the class rules again, an earlier ranger's or
+## paladin's effect given back, then the hit points when the highest level is above the level at the change: for each
+## trained class below its fixed level (class_rules fixed_hp_level_at) the better of two rolls of its dice (one die past
+## level 1, first_dice_at's at level 1; hit_die_at's sides) and its dice times the Constitution bonus, else the class's
+## fixed gain (fixed_hp) in place of the sum so far; both over the class count, the hit points at least 1, the sums kept
+## to a byte as the original's. True when a new magic-user level or a ranger past 8 picks a spell.
+static func train(m: PartyMember, t: ClassTables, classes: Array[int], rng: RandomNumberGenerator,
+		types: ItemTypes = null) -> bool:
+	m.freeze_cache()
+	var n := t.classes
+	var old_mu := m.level_in(5)
+	var count := 0
+	for c in n:
+		if m.level_in(c) > 0:
+			count += 1
+			if c in classes:
+				m.set_level(c, m.level_in(c) + 1)
+				if m.raw[0x74] > 0:
+					m.raw[0x75] -= m.raw[0x75] / m.raw[0x74]
+					m.raw[0x74] -= 1
+	recalc(m, t, types)
+	if earlier(m, n):
+		for pair in [[4, 105], [3, 8]]:
+			if old_level(m, pair[0]) > 0 and not m.affects.any(func(a): return int(a.effect) == int(pair[1])):
+				SpecialAffects.add_records(m, PackedByteArray([int(pair[1]), 0, 0, 255, 0, 0, 0, 0, 0]))
+	var g := _g(m)
+	var at := _hex("level_at_change_at", -1)
+	var change: int = g[at] if at >= 0 and at < g.size() else 0
+	if m.raw[0x73] > change:
+		_roll_hp(m, t, classes, maxi(count, 1), rng)
+	return m.level_in(5) > old_mu or m.level_in(4) > 8
+
+
+static func _table(key: String, c: int, t: ClassTables, default: int) -> int:
+	var at := _hex(key, -1)
+	if at < 0:
+		return default
+	var rules := CreationRules.new()
+	if not rules.load_ds(t.game_path):
+		return default
+	return rules.ds_byte(at + c)
+
+
+## ConHpBonus: the table's bonus, and for a fighter, paladin or ranger class the extra (fighter_con).
+static func con_bonus(m: PartyMember, t: ClassTables, c: int) -> int:
+	var con: int = m.stats[4]
+	var b := int(t.con_hp[clampi(con, 0, t.con_hp.size() - 1)]) if not t.con_hp.is_empty() else 0
+	if c in [2, 3, 4]:
+		b += PoolImport.range_value(cfg().get("fighter_con", []), con)
+	return b
+
+
+static func _roll_hp(m: PartyMember, t: ClassTables, classes: Array[int], count: int, rng: RandomNumberGenerator) -> void:
+	var hp := 0
+	var con := 0
+	var fixed: Array = cfg().get("fixed_hp", [])
+	for c in t.classes:
+		if m.level_in(c) <= 0 or not c in classes:
+			continue
+		if m.level_in(c) < _table("fixed_hp_level_at", c, t, 255):
+			var dice := 1 if m.level_in(c) > 1 else _table("first_dice_at", c, t, 1)
+			var sides := _table("hit_die_at", c, t, 8)
+			var r1 := CurseTraining._roll(dice, sides, rng)
+			var r2 := CurseTraining._roll(dice, sides, rng)
+			hp = (hp + maxi(r1, r2)) & 0xFF
+			con = (con + dice * con_bonus(m, t, c)) & 0xFF
+		elif c < fixed.size():
+			hp = int(fixed[c])
+	hp = maxi(hp / count, 1)
+	con = con / count
+	m.hp_rolled = (m.hp_rolled + hp) & 0xFF
+	var lost := m.hp_max - m.hp
+	m.hp_max = (m.hp_max + hp + con) & 0xFF
+	m.hp = m.hp_max - lost
+	m.raw[0x32] = m.hp_max & 0xFF
+	m.raw[0xB1] = m.hp_rolled & 0xFF

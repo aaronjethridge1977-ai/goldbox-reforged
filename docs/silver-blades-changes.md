@@ -73,6 +73,8 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    XP with no money (a thief 2d6 gp); the XP bonus at 16 but clerics' Wisdom at 15; the Ring of Wizardry on 5th-level
    spells; camp FIX's whole new order (it always rests; Heal and the status cures); the temple free; identify 100 gp;
    the difficulty level (camp ALTER, LEVEL).
+   **Main chat 255:** the load's class rules (section 11: the Curse import and the Player's saves as the original's, byte
+   for byte, seen in DOSBox), training (seen in DOSBox) and the fight's XP bonus (code only). **Next:** section 11's list.
 4. **Data files and pictures** (section 1): one monster file (MON1, its records now 439-byte characters); pictures
    with fixed disks for some ids; the text font from 8X8D5; 32 dungeon combat tiles, no RANDCOM, no overland files;
    SOUND.DAX; the mouse and joystick (input: QoL already in ours).
@@ -472,6 +474,57 @@ that loads no area map had the next redraw enter the shown map's block over its 
 to New Verdigris): `_new_game` now keeps the shown map as the block's (Pool's and Curse's start blocks load their own).
 **Gap (display, new area, item 4):** PICTURE 119 is a full-width picture in the original; ours draws an empty view with
 the party list and a place line (8,8 N) under it (ours' full-width pictures are Curse's overland's, CurseOverland).
+
+## 11. Item 3, the character rules (main chat 255, 2026-12-13 08:20-09:10)
+
+**The load's class rules** (Silver Blades' RecalcClassStats, run by every character load and by ADD; Talonius' Silver
+Blades classcal.pas and saveload.pas LoadChar, read only): `scripts/game/silver_rules.gd` from the tables of section 9
+(`ClassTables._load_rules`, game.json `class_rules`: the shapes and START.EXE offsets, the record's offsets, the spell
+list's list and level from the 16-byte entries at 0x122CD after the 117 names of 35 bytes at 0x112CE). Run by
+`CurseImport.member` (with a game path), by the loader for a Silver Blades save (main.gd; the save's THAC0 and movement
+cache kept as chat 253's loader: the load word moved 0x1AA in 24 of 63 members, while the original's own load kept B's),
+and by `CurseTraining.recalc` when the game has class_rules. Pool's and Curse's paths don't read it.
+- **Measured** (`tools/lab/sbimport.gd`, lab `data/c255/imp254/run.sh`, `cmp.py`, `cmp2.py`): party A's six imports and the
+  lab paladin and ranger equal the original's saves after ADD, CURSE **byte for byte** (but the memory pointers): DURGIN's
+  saves 10 7 5 9 6 and thief skills 70 72 75 70 56 30 88 40, ALWYN's third cleric level 3, NESSA's magic-user 4 4 3, the
+  paladin's and ranger's slots, saves, class mask and known spells (the paladin cleric 1-8, the ranger magic-user 9-21 and
+  druid 77-80).
+- **The Player's saves A-J** (63 members; lab `data/c255/sbl255/`, `imp254/proj/sbrecalc.gd`, `sbl255/cmp.py`): 62
+  unchanged; save B's ALWYN (Wisdom 17, saved with a stale 3 third-level slots) becomes 4. **Seen in DOSBox:** the original
+  loads B and saves it as J with 4 at 0x134 and every other byte of the six as before (`sbl255/origBJ/`; the second look:
+  saves C, D, F hold 4 with the same Wisdom; the lab's SAVE folder put back, `diff -r` clean). No item file changed.
+- **The saves' odd row** (*code* and *seen*): after the class loop the original takes the last class (the thief) once more
+  at its earlier level; a thief who never changed class has earlier level 0, and row 0 of the 1-based table is the
+  magic-user's level 18 (10 7 5 9 6). Every Silver Blades thief so saves at least that well; DURGIN's bytes show it.
+  Ours matches (asked on the board: list it in docs/original-bugs.md as fixed by default, or keep it).
+- The poison save's Constitution change only with a readied special-6 item (no race test, unlike Curse's), added as
+  the original's; the 19+ bonus as Curse's. The Ring of Wizardry doubles the 5th-level magic-user slots.
+
+**The fight's XP bonus** (*code* only; Talonius' Silver Blades postcbt.pas AwardExperience): a cleric's 10% at Wisdom 15
+(Curse 16), paladins and rangers as Curse's (game.json `xp_bonus_cleric_over` 14, `xp_bonus_paladin_ranger`). Not seen:
+every cleric in the Player's saves has Wisdom 16 or 17, and save H's square (ECL3.98) gives no fight on a rest (a made
+Wisdom 15 TOMAS was tried, `sbl255/`); ours' Silver Blades fights wait for Combat.
+
+**Training** (`SilverRules.plan` / `train`, by PartyMember's training_plan and train when the game has class_rules;
+Talonius' Silver Blades chargen.pas TrainingMenu and RollFirstLevelHp, read only): free (no 1,000 gp); every class whose
+next level the experience reaches trains at once (Curse: the dearest only), the experience cut to one under the level
+after next as Curse's (the dearest-class pass reads the last class's level, as Curse's); the race caps in game.json
+class_rules `caps` (dwarf fighter 9 / 8 at STR 17 / 7 below, dwarf cleric 8 on; elf fighter 7 / 6 / 5, magic-user 11 /
+10 at INT 17 / 9 below, cleric 7 on; gnome fighter 6 / 5 below STR 18, cleric 7 on; half-elf cleric 5, fighter and
+ranger 8 / 7 / 6, magic-user 8 / 7 / 6; halfling fighter 6 / 5 / 4; humans none); levels to 18; then the class rules,
+an earlier ranger's or paladin's effect given back, the spell pick for a new magic-user level or a ranger past 8, and
+the hit points (each trained class below its fixed level, START.EXE 0x12AC9: the better of two rolls of its dice, 0xE7D0
+dice at level 1 and 0xE7D7 sides, and its dice times the Constitution bonus; else its fixed gain in place of the sum;
+over the class count; byte sums as the original's).
+- **Seen in DOSBox** (lab `data/c255/sbl255/tr/`: save E made with DURGIN, dwarf fighter 8 / thief 13, STR 18/00, XP
+  3,000,000, `made_E7.SAV`; New Verdigris' hall at 7,6, mask 127): DURGIN WILL BECOME: A LEVEL 9 FIGHTER AND A LEVEL 14
+  THIEF (`become.png`); after YES and SAVE J the record equals ours' trained one byte for byte (XP 1,750,000, levels,
+  thief skills 110 97 100 99 93 40 89 65, HP 32/59, rolled 44, no coins taken) but the attack level (0xE6: the original's
+  load made it 8 from the made fighter level, ours' loader keeps the save's 9; an honest save holds the same). Second
+  look: the rebuild's TrainingMenu. The lab's SAVE folder put back (`diff -r` clean).
+
+**Next in item 3:** new characters at 200,000 XP with no money (a thief 2d6 gp); camp FIX's new order; the temple free;
+identify 100 gp; the difficulty level (camp ALTER, LEVEL); memorizing's times; the Ring of Wizardry seen.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
