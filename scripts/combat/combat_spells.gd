@@ -855,6 +855,9 @@ func save(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 ## trap (DAMAGE 192,1,12,0,3): blind DURGIN's AC 8 on the damage page and the next, 4 on the treasure screen (main
 ## chat 199's frames a8, a9, a11). In a fight the original recomputes the defender before each attack, so ours
 ## keeps those AC changes in armour() there.
+## Prayer (effect 49) is on the same list in both games (EffPrayer: +1 to a carrier on the prayer's side; outside a
+## fight only the carrier's own effect runs, no aura). Combat Chat 155, DOSBox tt11111111 (6.66's doorway, DAMAGE
+## 192,3,10,0,1, draws 7-12): blind ALWYN with Prayer rolled 12 against 9 and was not hurt (12 - 4 + 1); ours hurt him.
 static func ecl_save_handlers(m: PartyMember) -> int:
 	var d := 0
 	if m.has_affect(EFFECT_SHIELD):
@@ -866,6 +869,8 @@ static func ecl_save_handlers(m: PartyMember) -> int:
 		d -= 4
 	if m.has_affect(EFFECT_BESTOW_CURSE):
 		d -= 4
+	if m.has_affect(EFFECT_PRAYER):
+		d += 1
 	return d
 
 
