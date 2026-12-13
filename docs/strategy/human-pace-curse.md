@@ -78,3 +78,51 @@ in slot B is the one loaded this morning).
 4. **Keep RECORD MY GAME on** in Jeremy's play of later games: it's the only clean human timing we get.
 
 Open: the 2026-12-13 08:21 session was still open when read; Jeremy's Curse after the tower isn't measured yet.
+
+## Dracandros: dice drawn, Jeremy against the Player (Jeremy asked, 09:49)
+
+Dracandros at 5:51 (4,13): him, six efreeti, four drow. The biggest set battle both have fought.
+
+**How counted.** *The Player* (the original): every line of its run log carries the original's random seed (Turbo
+Pascal's generator, seed x 134775813 + 1); the draws in a fight are the generator's steps from the seed at "fight 1
+begins" to the last seed before the treasure screen or the run's end (counted in C from the logs in
+`.lab/player97-100_lab.tar.gz`). Exact. *Jeremy* (ours, 0.1.9 b72b633): his recordings replayed headless on that
+commit with two lab prints (the fight's Godot RNG state at its start and at each key; not committed), the draws
+counted as PCG32 steps between states. Exact while the replay keeps step; a key-by-key replay holds through round 1,
+and his last, long session parts in round 2 (the replay notes say a key replay parts on typed-ahead keys; the exact
+replay is the PC lab's timed one, `tools/lab/treplay.sh`).
+
+**The Player: 19 tries, about 34,300 draws.**
+
+| Player | tries (draws each) | result |
+|---|---|---|
+| 97 | 2,210; 4,326; 2,185; 3,014; 3,151 | all counted lost: two of them **beat Dracandros with a member dead** (4,326 and 3,014 draws, played to the end) |
+| 98 | 465; 964; 1,581; 939; 1,251 | lost |
+| 99 | 613; 1,326; 951; 1,776; 2,647 | lost |
+| 100 | 935; 1,167; 1,740; **3,103** | the last **won, nobody down** (11 rounds) |
+
+**Jeremy: five loads of slot E at the door (4,10), 15:32-15:43, then the fight he kept.**
+
+| session | draws | how it ended |
+|---|---|---|
+| 15:32 | 325 | Alt-F4 in round 1 (SHAZAM coughing in a Stinking Cloud) |
+| 15:38 | 54 | Alt-F4 after the first turn (CHOP MCHACK first, guarding) |
+| 15:40 | 72 | Alt-F4 after two turns (SHAZAM casting, KILLEMGOOD guarding) |
+| 15:42 | 54 | Alt-F4 after the first turn (MISS BLESS first) |
+| 15:43 | not counted yet (the replay parts in round 2) | won; 36 minutes to his next save |
+
+**What it shows**
+
+1. **Jeremy throws a bad opening away in seconds; the Player plays every try to the end.** His four restarts cost
+   about 500 draws and 11 minutes in all, each judged on round 1 (it looks like the order of turns: who acts first).
+   The Player's 18 lost tries averaged about 1,700 draws, and two ran past 3,000 to a win that the death rule then
+   threw away. A Silver Blades try costs a median of 17 real minutes (evidence 2a); a reload at round 1 costs one or
+   two.
+2. **A restart in the Player's lab would replay the same opening.** Its runs set the original's seed per try (seed
+   10010001-10010004 for Player 100), so round 1 only changes with the seed. A "fail fast" rule needs a new seed per
+   restart, which the tools already take.
+3. **For the method (the Lead's, not decided):** a restart rule (judge round 1 against the plan's opening: who acts
+   first, a caster disrupted, a key spell lost; restart at once on a miss), counted separately from tries so KPI 1
+   stays honest. Jeremy's standing decisions don't forbid it: no death is kept either way.
+
+Open: the 15:43 fight's draws (request to the Lead: the timed replay on the PC).
