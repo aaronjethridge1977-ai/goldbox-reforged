@@ -3785,6 +3785,10 @@ func _after_vm() -> void:
 			_temple.open(_party, _vm.selected)   # opens on the selected member (combat lane, Combat Chat 7)
 			_dev_reseed([_temple._rng])
 			return
+		EclVM.State.VAULT:
+			_place_left = []
+			_open_vault()
+			return
 		EclVM.State.COMBAT:
 			_start_event_fight()
 			return
@@ -4769,7 +4773,66 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 	_treasure.open(spoils, _party, won_text, share, hidden)
 
 
+## Silver Blades' vault (main chat 255; Talonius' Silver Blades vault.pas PoolVault, read only): the save folder's vault
+## file (game.json vault file) read into the spoils, seven 32-bit coin totals then the 67-byte items (a bundle's contents
+## after it), none when there's no file; Combat's vault screen over the script's picture; written back whole at EXIT.
+var _vault_spoils: Spoils = null
+
+
+func _vault_path() -> String:
+	return GameData.save_folder(_game_path).path_join(String(GameData.game().get("vault", {}).get("file", "VAULT.DAT")))
+
+
+func _open_vault() -> void:
+	var sp := Spoils.new()
+	var d := GameData.read_bytes(_vault_path()) if GameData.exists(_vault_path()) else PackedByteArray()
+	if d.size() >= 28:
+		for k in 7:
+			sp.money[k] = d.decode_s32(k * 4)
+		sp.items = GameItem.list_from(d.slice(28), RecordMap.item_size())
+		for it in sp.items:
+			it.name = ItemNames.shared(_game_path).name_of(it)
+	_vault_spoils = sp
+	for m in _party:
+		m.recalculate(_types)
+	_treasure.picture = _event_image if _event_image != null else _event_picture(255, 1)
+	_sync_shell()
+	# The place line with SEARCH as the shops' (DOSBox main chat 256: "7,9 S 12:58 SEARCH" under the vault's picture).
+	_treasure.open_vault(sp, _party, _place_line() + (" SEARCH" if _searching else ""))
+
+
+func _close_vault() -> void:
+	var sp := _vault_spoils
+	_vault_spoils = null
+	var out := PackedByteArray()
+	out.resize(28)
+	for k in 7:
+		out.encode_s32(k * 4, sp.money[k])
+	var stride := RecordMap.item_size()
+	for it in sp.items:
+		var r := it.to_record().slice(0, GameItem.SIZE)
+		r.resize(stride)
+		out.append_array(r)
+		out.append_array(it.get_meta(GameItem.BUNDLE_META, PackedByteArray()))
+	var f := FileAccess.open(GameData.real_path(_vault_path()), FileAccess.WRITE)
+	if f != null:
+		f.store_buffer(out)
+		f.close()
+	for m in _party:
+		m.recalculate(_types)
+	if _treasure._who >= 0 and _treasure._who < _party.size():
+		_vm.selected = _treasure._who
+		_vm.list_lit = _vm.selected
+	_message.text = ""
+	_vm.close_vault()
+	_after_vm()
+	_show()
+
+
 func _on_treasure_closed() -> void:
+	if _vault_spoils != null:
+		_close_vault()
+		return
 	for m in _party:
 		m.recalculate(_types)
 	_fight_treasure = []
