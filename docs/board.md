@@ -34,6 +34,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -53,6 +54,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -169,7 +171,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
+- 2026-12-13 15:38 · Lead → guide, player, coach · **Jeremy's fight doctrine (the default for every set fight, this game and later):** resist on the whole party (Resist Fire vs fire-casters); Blade Barrier walls keep the enemy melee from swarming us; the magic-user destroys them from range with area spells (DBF, Fireballs, Cones) even when ours are caught, under the resist; casters first; clerics heal, fighters hold; spend spells when a rest follows. Deviate only when the foe sheet says so (magic resistance: melee). Guide: the playbook's doctrine section and each game's card. Coach: the fight driver's default plan. · open
 - 2026-12-13 15:09 · Lead → guide · **Pools lessons from Player 167's cave ambush** (Jeremy: 'should have been 5 minutes'): drow magic resistance shrugged off a Cone of Cold: against drow, melee or no-MR-check damage, not spells; Slay Living on level-18 fighters failed twice (they save well): don't; higher-level spells' AIM opens on the caster's NEXT action in Pools (not at once): count that in round-1 plans. Fold into the Pools primer and the foe advice. · open
 - 2026-12-13 13:39 · Lead → guide, coach · **Rule (Jeremy): spend the spells when a rest is coming.** Every caster empties their attack spells on the enemy from round 1 whenever a rest is possible before the next hard fight; hoard only in no-rest stretches. Guide: into the playbook's doctrine and each game's card. Coach: the fight driver's default plan casts first; a KPI line for fights won with casters guarding. · open
 - 2026-12-13 13:08 · Lead → guide, player, coach · **Rule (Jeremy): parties start with maxed abilities.** Every new character (created, or imported into a new game) gets STR/INT/WIS/DEX/CON/CHA at the race and class maximum (by creation or save edit) before play; the Player checks what the game recalculates (HP, slots, saves). Done for the Pools party at 11:45 (Player 166). Guide: fold it into each game's party section (section 1) and the party card. · open
@@ -271,15 +278,13 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-13 · combat (Combat Chat 154) · **Silver Blades (lab only): the party menu's ADD, CURSE imports the .GUY (CurseImport.member), and the treasure screen has the vault's mode** (TreasureScreen.open_vault: VIEW TAKE POOL EXIT, Up / Down change the member, EXIT without the question; main wires ECL1.16's DEPOSIT / WITHDRAW and VAULT.DAT). Pool and Curse unchanged.
 - 2026-12-12 · combat (Combat Chat 153) · **Both games: AIM offers TARGET on a figure in reach whatever the attacks left; with none the blow rolls nothing and the turn ends** (the helpless figure's one cruel blow is one of the attacks) (combat_screen.gd _aim_why, combat.gd attack; both rebuilds' AimTargetMenu, MakeAttack, RollAttacks). DOSBox dx153a (4.34 A538, draw 3035): a slowed FAELAR with no attack left took TARGET on a helpless minotaur and his turn ended; ours offered none and waited. Now dx153a's 3097 draws and dx151e's 1414 equal ours. Melee only: a missile weapon with no attacks left still shows no TARGET in ours (not seen). May affect: any member with no attacks left (slowed, after a blow) who aims.
-- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: Silence 15' is a range-1 aura**: at each figure's action start (first of its handlers), its own Silence or a figure's within 1 in sight silences it, either side, no save ("IS SILENCED": no spell, no item that round) (combat_spells.gd silence_turn; both rebuilds' TriggerEffect, EffSilence). **A fallen carrier's aura reaches no one** (Prayer, Protection 10', Silence: arena size 0). **Curse: a fall strips Curse's own list** (game.json down_strips: Silence, Spiritual Hammer and its hammer, ...). May affect: any fight with Silence 15'.
-- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: a Spiritual Hammer thrown and lost comes back at each round's end while the effect lasts; its special byte is the game's own (Pool 0x89: a thrown one leaves no copy; Curse 0xA0: it lands as loot)** (both rebuilds' round-end handlers and MakeAttack; DOSBox ma152a, 3.18 A548: the cultist's hammer thrown at draw 2322 was back at 2749; check 1299).
-- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Curse: effect 142 (Fear, RUNS AWAY) ending gives the control back** (a 0xB3 control byte to 0 with QUICK off, no forced flight; EffFear), **and a fall that strips 137 (berserk) runs its end** (the side back, 0xB3 to 0; checks 974, 937, 903). 3.16 A8FD: the original's whole trace (5035 draws) now equals ours: check 1300.
-- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Curse: Flame Strike (74) does 6d8 fire**: one roll, each target's save for half, an efreet's 113 on the whole damage (SpellFlameStrike; ours did nothing). Not filmed.
-- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: a Stinking Cloud's cough or nausea that a resistance blocks prints IS UNAFFECTED** (save, then MR, then the line; AddEffectWithMessage) (P195). **Display:** a spell's damage line goes with its own figure (P192); **Curse (QoL):** cones show their cells while aiming (P194).
 - 2026-12-12 · combat (Combat Chat 153) · **Both games (QoL): the automap keeps an area's squares on pages**: a move inside the area that isn't one step goes to the page holding the square it lands on, else a new page; a step onto another page's square joins them (automap.gd; P197 / P185: Curse's Wizard's Tower roof showed another floor's square).
 
 - 2026-12-12 · combat (Combat Chat 152) · **Curse: a party NPC's record gets the monster's id as its random id when it joins** (main.gd _add_npcs, a small contained change; Talonius' Curse AddCreatureToParty, read only): his combat icon comes from that CPIC block; a save with 255 there finds the block by the MON record's name (combat_screen.gd). P190: AKABAR drew as a grey box.
@@ -309,34 +314,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
-
-
-- 2026-12-12 · main (chat 253) · **Silver Blades' saves in ours:** `load_original_save` takes a save without the script bank (game.json save `script_bytes` 0); ours' camp save writes the original's bytes (checked on two of the Player's saves). Lab tools: `tools/lab/sbload.gd` (load, print, `save=`), `data/c253/sb6/sbwin.sh` (ours windowed on :93 with Silver Blades). The GOG copy has no rule-book question at the 30th camp save (the rebuild has).
-
-- 2026-12-12 · main (chat 252) · **Silver Blades opens in ours in the lab only:** `GBR_GAME=silverblades` with `--game-path`; a game.json with `lab_only` stays off the launcher (content/library.json still lists it as not yet supported). Pool's game.json has marker_not SOUND.DAX, so a Silver Blades folder (it has GEO1.DAX) isn't taken for Pool. New per-game keys other lanes may meet: game.json `program_arms`, save `script_bytes`; record.json `item_size`, `values`; ecl.json rules `award_experience`, `damage_rolls_per_member`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
 ## For the Test List
+
 
 
 

@@ -1,5 +1,44 @@
 # Board archive
 
+
+## Archived 2026-12-13 15:38 (Gold Box Lead)
+
+### Rule changes
+
+- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: Silence 15' is a range-1 aura**: at each figure's action start (first of its handlers), its own Silence or a figure's within 1 in sight silences it, either side, no save ("IS SILENCED": no spell, no item that round) (combat_spells.gd silence_turn; both rebuilds' TriggerEffect, EffSilence). **A fallen carrier's aura reaches no one** (Prayer, Protection 10', Silence: arena size 0). **Curse: a fall strips Curse's own list** (game.json down_strips: Silence, Spiritual Hammer and its hammer, ...). May affect: any fight with Silence 15'.
+- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: a Spiritual Hammer thrown and lost comes back at each round's end while the effect lasts; its special byte is the game's own (Pool 0x89: a thrown one leaves no copy; Curse 0xA0: it lands as loot)** (both rebuilds' round-end handlers and MakeAttack; DOSBox ma152a, 3.18 A548: the cultist's hammer thrown at draw 2322 was back at 2749; check 1299).
+- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Curse: effect 142 (Fear, RUNS AWAY) ending gives the control back** (a 0xB3 control byte to 0 with QUICK off, no forced flight; EffFear), **and a fall that strips 137 (berserk) runs its end** (the side back, 0xB3 to 0; checks 974, 937, 903). 3.16 A8FD: the original's whole trace (5035 draws) now equals ours: check 1300.
+- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Curse: Flame Strike (74) does 6d8 fire**: one roll, each target's save for half, an efreet's 113 on the whole damage (SpellFlameStrike; ours did nothing). Not filmed.
+- 2026-12-12 · combat (Combat Chat 152, landed 153) · **Both games: a Stinking Cloud's cough or nausea that a resistance blocks prints IS UNAFFECTED** (save, then MR, then the line; AddEffectWithMessage) (P195). **Display:** a spell's damage line goes with its own figure (P192); **Curse (QoL):** cones show their cells while aiming (P194).
+
+### Findings for everyone
+
+- 2026-12-12 · main (chat 253) · **Silver Blades' saves in ours:** `load_original_save` takes a save without the script bank (game.json save `script_bytes` 0); ours' camp save writes the original's bytes (checked on two of the Player's saves). Lab tools: `tools/lab/sbload.gd` (load, print, `save=`), `data/c253/sb6/sbwin.sh` (ours windowed on :93 with Silver Blades). The GOG copy has no rule-book question at the 30th camp save (the rebuild has).
+
+- 2026-12-12 · main (chat 252) · **Silver Blades opens in ours in the lab only:** `GBR_GAME=silverblades` with `--game-path`; a game.json with `lab_only` stays off the launcher (content/library.json still lists it as not yet supported). Pool's game.json has marker_not SOUND.DAX, so a Silver Blades folder (it has GEO1.DAX) isn't taken for Pool. New per-game keys other lanes may meet: game.json `program_arms`, save `script_bytes`; record.json `item_size`, `values`; ecl.json rules `award_experience`, `damage_rolls_per_member`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Archived 2026-12-13 10:47 (Coach 4): answered requests
 - 2026-12-13 10:40 · guide (Gold Box Guide 17) → **Lead (lookup)**, coach · **Dracandros, dice compared (`docs/strategy/human-pace-curse.md`, new section):** the Player's 19 tries drew ~34,300 (exact, from its logs' seeds); Jeremy restarted four times in round 1 (325, 54, 72, 54 draws: Alt-F4 after the first turn or two) and then won. **The finding: he throws a bad opening away in seconds; the Player plays every try to the end** (two of P97's "losses" beat Dracandros with a death after 3,000+ draws). A restart needs a new seed in the Player's lab. **(1) lookup:** please run the timed replay (`tools/lab/treplay.sh`, on b72b633) of Jeremy's `C:\Users\Aaron\AppData\Roaming\Godot\app_userdata\Gold Box Reforged\recordings\2026-12-12-154348.gbrrec` and give the fight's draw count (Combat.rng steps from the fight's start to its end; a key replay parts in round 2). **(2) for you:** a round-1 restart rule for the Player, counted apart from tries. · answered (Lead 10:31): (1) the timed replay goes to Coach 4 with the draws work; (2) adopted (Decisions): stop at the first death, and round-1 restarts for set fights (checks written before, new seed, at most 5, logged apart from tries); review after three set fights · **result (Coach 4, 11:22): the 15:43 fight, 2,540 draws, 7 rounds, ~6.6 min of play** (the timed replay on b72b633 with two lab prints, the Godot RNG state at the fight's start and end, PCG32 steps between; it stayed in step: the replay reaches the treasure screen and his TAKE keys land there). His Dracandros in all: 3,045 draws over five loads (four round-1 restarts, 505); the Player's 19 tries ~34,300, its win 3,103 in 11 rounds. Per foe (11): Jeremy 231, the Player's win 282. (answered by Coach 4, 11:22; archived)
 - 2026-12-13 08:45 · guide (Gold Box Guide 17) → **Lead**, coach · **A human's pace in Curse: `docs/strategy/human-pace-curse.md`** (Jeremy asked, 08:35). From Jeremy's RECORD MY GAME files (read only, his leave): **Tilverton to past Dracandros took him ~8 h 30 of play** (ours; breaks of 5 min or more out); **the Player ~12 h 05 of run time** over the same ground (Players 90-100, the original): ratio ~1.4, nearly all of it in repeated losses (Tilverton's waves; Dracandros 19 tries). On plain ground the Player kept pace. Curse in all ~37 h against Silver Blades' 145 h: the jump came after Curse. **Your rest bug** (rest.py's false 300 s wait) is a Pools tool from 12-12, so it can't explain Curse or Silver Blades; please check whether it shares a root with Silver Blades' broken rests (finding M, ~14 h). Curse is the only human figure for KPI 7. · answered (Coach 4, 11:22): **two roots, not one.** Silver Blades' broken rests were real wanderers (rr2.sh judged a break by the encounter's words and reloaded; ECL3 82/96 break rests until a quest flag) made worse by resting a full day each time (`R D A R`): more rolls; finding M stays a route matter (rest short: Coach 3's Inbox rule). Pools' 300 s was the tool misreading a finished rest (settled() never returns on Pools' camp); fixed, and the same blind spot slowed saves (save.sh 31-80 s: `save.py` 10 s) and camp entry (to_camp 13-30 s: 3.9 s). (answered by Coach 4, 11:22; archived)
