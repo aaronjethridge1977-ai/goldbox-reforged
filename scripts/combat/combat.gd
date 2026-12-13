@@ -395,6 +395,16 @@ func start_round() -> void:
 		c["no_items"] = false      # combat byte +2 (Combat Chat 33: the cough clears it)
 		c.erase("kept_attacks")
 		c.erase("kept_moves")
+	# Curse (game.json "haste_ages_in_fight"): the round's start runs Haste's handler for every creature in the list, the
+	# fallen and the dead too, before its enabled test (Talonius' Curse CombatMain and BeginRound, read only): a dead
+	# member hasted in camp ages in the fight (DOSBox mb143a, check 1225: ALIAS 7 -> 8; Combat Chat 155).
+	if magic and GameData.game().get("haste_ages_in_fight", false):
+		for c in combatants:
+			if c.down and (c.who as PartyMember).has_affect(CombatSpells.EFFECT_HASTE):
+				magic.haste_mark(c.who)
+		for m in aside_members:
+			if (m as PartyMember).has_affect(CombatSpells.EFFECT_HASTE):
+				magic.haste_mark(m)
 	for i in combatants.size():
 		var c: Dictionary = combatants[i]
 		if c.down:

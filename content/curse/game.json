@@ -70,6 +70,8 @@
 	"add_replaces_timed": true,
 	"haste_reaches_dead": true,
 	"_haste_reaches_dead": "Main chat 241 on Combat Chat 143's request (DOSBox mb143a, seed 11111111: check 1012's start with ALIAS dead, NESSA's camp HASTE before Mogion's fight; the save gives the dead ALIAS age 8, ours 7; Talonius' Curse magic.pas HasteSlowLogic, read only, tests only the side): a camp HASTE reaches dead members, who take a target slot and age. Pool skips them (spell_caster.gd) until checked in DOSBox.",
+	"haste_ages_in_fight": true,
+	"_haste_ages_in_fight": "Combat Chat 155 (DOSBox bs44444444, 6.66's brush, every member one year younger than ours; Talonius' Curse AddEffect and EffHasted, read only): a camp HASTE ages nobody (adding the effect runs no handler); the fight's handler ages each hasted figure once (BeginRound). Pool ages at the cast (chat 84, check 236).",
 	"quick_bandage": true,
 	"share_spare_one": true,
 	"mirror_stands_up": true,
