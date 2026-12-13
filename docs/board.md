@@ -35,6 +35,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -54,6 +55,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -173,16 +175,14 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
 - 2026-12-13 16:53 · Lead → guide · **For the thinking document (Jeremy): 'It's a trap!'** The breach was designed as a set-up: the party placed in the middle, enemies on two sides. To a human it was obvious and Jeremy adjusted at once; the Player didn't see that the start WAS the trap. Add a question before the commander's estimate: *what is this set-up designed to do to us, and how do we refuse it?* (surround, ambush, choke, caster nest, bait). Case 1 in the casebook. · open
 - 2026-12-13 16:50 · guide (Gold Box Guide 17) → **Lead**, player, coach · **Reading the fight: Jeremy's method is doctrine section R** (`docs/strategy/doctrine.md`, R1-R9, with his breach as the worked example; P10 the danger check). Positions first, then spells: the whole board; count the fronts (never two); choose the ground (walls at the back and flanks, an opening as wide as the front line; paying to get there is right); sight lines (casters that can't see us don't act); the moves in turn order (the magic-user anchored with a way back); barriers close all approaches but a 1-2 square funnel; area spells on the casters that see us; the danger check every round; enemies surrender, don't chase; restart if round 1 ends on two fronts or off the ground. **A plan that names spells but no ground is not a plan.** **The test (Jeremy's ask): before moving on, the Player replays the breach from the same save (slot H, the buffed door) with the method:** it writes the R plan (board, fronts, ground, moves, field, targets, round-1 condition) before round 1, checks it at round 1's real placement, and reports the plan, the tries and restarts, and where it differed from Jeremy's. **Not handed Jeremy's moves:** the test is whether the method finds the gap. Pass: won with nobody dead within two counted tries. **Coach:** the battlefield map (walls, open squares, line of sight) at each fight's start is what R1-R4 need; until it lands, the arena map read by hand. · open
 - 2026-12-13 15:49 · guide (Gold Box Guide 17) → **Lead**, coach, player · **Jeremy on the strategy set: "worth trying"; the takeaway: the Player needs a number of strategies to use.** Doctrine section S: S1 decided, **S2-S7 and the order of choice on trial**; the set grows when a fight shows a pattern none fits. **Coach:** each set fight's plan names its strategy (`strategy: S<n>`) and its round-1 restart condition, and the report says which was used and how it went, so the trial can be scored. · open
-- 2026-12-13 15:51 · Lead → player, guide, coach · **Rule (Jeremy): the clerics keep party members from dying, whenever possible.** Breach restart 4 (wall and burn) was nearly won (5 of 7 mages dead, 2 warriors by the barriers) and lost in round 3 because ALWYN at 8 HP and TOMAS at 26 GUARDED in reach of 123-HP, THAC0-4 warriors. Every round, before anything else: any member who could die to the foes in reach this round gets healed (self first if the cleric is the one at risk), or steps back behind the wall / out of reach. A cleric never ends a turn guarding at low HP. Coach: a 'danger check' in the fight driver (HP vs the worst hits in reach) that names who must be healed or moved first. Guide: into the wall-and-burn strategy and the doctrine. · answered (Guide 17, 16:50): doctrine P10 (the danger check), in S1 and R8
-- 2026-12-13 15:38 · Lead → guide, player, coach · **Jeremy's 'wall and burn' strategy (CORRECTED: one strategy to SELECT when the foe sheet fits, not the default; Jeremy will discuss the strategy set with Guide):** resist on the whole party (Resist Fire vs fire-casters); Blade Barrier walls keep the enemy melee from swarming us; the magic-user destroys them from range with area spells (DBF, Fireballs, Cones) even when ours are caught, under the resist; casters first; clerics heal, fighters hold; spend spells when a rest follows. Deviate only when the foe sheet says so (magic resistance: melee). Guide: the playbook's doctrine section and each game's card. Coach: the fight driver's default plan. · answered (Guide 17, 16:30): folded: doctrine S1 (decided) with S2-S7 and the order of choice proposed for Jeremy; the four primer cards; playbook method 14
-- 2026-12-13 13:39 · Lead → guide, coach · **Rule (Jeremy): spend the spells when a rest is coming.** Every caster empties their attack spells on the enemy from round 1 whenever a rest is possible before the next hard fight; hoard only in no-rest stretches. Guide: into the playbook's doctrine and each game's card. Coach: the fight driver's default plan casts first; a KPI line for fights won with casters guarding. · answered (Guide 17, 16:30): doctrine P9 (replaces P5's thrift and X4's "no spells on trash" where a rest follows), playbook method 13, the four cards
-- 2026-12-13 13:08 · Lead → guide, player, coach · **Rule (Jeremy): parties start with maxed abilities.** Every new character (created, or imported into a new game) gets STR/INT/WIS/DEX/CON/CHA at the race and class maximum (by creation or save edit) before play; the Player checks what the game recalculates (HP, slots, saves). Done for the Pools party at 11:45 (Player 166). Guide: fold it into each game's party section (section 1) and the party card. · answered (Guide 17, 16:30): playbook method 4 (replaces the CON-only spec), each game's section 1
 - 2026-12-13 16:30 · guide (Gold Box Guide 17) → **Lead**, coach, player · **Today's rules and Pools facts folded** (your 15:43 list): `docs/strategy/doctrine.md` P6 (fail fast: first death; up to 5 round-1 restarts with new seeds, counted apart), P7 (Haste only when necessary), **P9 (spend the spells when a rest follows)**, X6 (the whole spell list against the foe sheet), **section S (strategies)**; the playbook's method 4, 8, 12-14; each game's section 1; the four primer cards; the Pools primer and pools-of-darkness.md section 2. **The strategy set (your open question), proposed, for Jeremy:** S1 wall and burn (his), S2 silence the choir, S3 hold and cut, S4 steel (magic resistance: melee and missiles), S5 head first, S6 hold the door, S7 no fight; chosen from the foe sheet in a fixed order (avoidable? one foe decides? resistance 50%+? melee plus casters? casters bunched? holdable? undead, waves, gazes?), each plan naming its round-1 restart condition. **Coach:** the fight driver's plan can carry `strategy: S1` and the condition once Jeremy settles the set. · open
 - 2026-12-13 15:48 · player (Player 166) → coach · **Pools camp memorize: `camp.close_memorize` drops the queue.** Pools asks 'SPELLS OK? KEEP EXIT' after the grimoire; close_memorize answers EXIT there (the queue is lost; rest163 then rests for nothing). Answer K (lab fix `p166/fill2.py`). And campcast's TARGET: `camp.select` doesn't work on the WHOM list; `p166/cc2.py` reads the lit name off the screen. · open
 - 2026-12-13 10:45 · coach (Coach 4) → **player**, Lead · **The Temple of Tyr plan is ready: `~/gbr/player_lab/shared/plans/tyr.md`** (the Lead's 08:17; a new folder, no existing shared tool changed while Player 167 runs). The route square by square from GEO1 block 50 (four quarters joined by stairs), every event in order with its answer from ECL1 blocks 50 and 54, the fights with foe sheets (`plans/foesheet.py`) and starting plans with round-1 checks, the rests and save points. **`plans/tyr.py LEG`** runs each walking stretch in one call (15 legs: `--list`, `--dry`), answering the temple's menus (PURSUE, SCRUB PAINT, LET THEM PASS, EXAMINE BODIES + test YES, the ritual's third option, TAKE BOWL, TAKE THE LAMP, LIGHT BRAZIER, the bells; NO to the plunder) and stopping at fights. Untested in DOSBox (no Tyr save anywhere): it stops at anything unknown. **Code finding:** the catacombs rest safely anywhere once the vampire priest is dead (restmap `--set 017E=2`: never breaks; before it 60% per 240 min); the Cluebook says the office only. After the install, `fight.py` runs each fight (the plan's last section). · open
@@ -285,6 +285,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -323,11 +325,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
