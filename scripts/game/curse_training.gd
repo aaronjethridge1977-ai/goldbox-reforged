@@ -33,7 +33,8 @@ static func active() -> bool:
 
 
 static func _cc_hex(key: String, default: int) -> int:
-	var v = GameData.game().get("class_change", {}).get(key, "")
+	# A game with its own class rules names its record's offsets there (Silver Blades, main chat 255).
+	var v = GameData.game().get("class_rules", {}).get(key, GameData.game().get("class_change", {}).get(key, ""))
 	return String(v).hex_to_int() if String(v) != "" else default
 
 
@@ -247,6 +248,9 @@ static func con_bonus(m: PartyMember, t: ClassTables) -> int:
 
 ## RecalcClassStats with its spell slots, saves, thief skills and item mask.
 static func recalc(m: PartyMember, t: ClassTables, spells: SpellTable, game_path: String, types: ItemTypes = null) -> void:
+	if SilverRules.active():
+		SilverRules.recalc(m, t, types)
+		return
 	var g := _g(m).duplicate()
 	var act := earlier(m)
 	var best := 0

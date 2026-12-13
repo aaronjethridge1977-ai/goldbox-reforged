@@ -19,7 +19,7 @@ func _init() -> void:
 		var f := FileAccess.open(out.path_join("%d.rec" % n), FileAccess.WRITE)
 		f.store_buffer(rec)
 		f.close()
-		var m := CurseImport.member(a[i], n - 1)
+		var m := CurseImport.member(a[i], n - 1, game_path)
 		if m == null:
 			print(a[i], ": not read")
 			continue

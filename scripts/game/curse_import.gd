@@ -118,7 +118,7 @@ static func class_effects(rec: PackedByteArray) -> PackedByteArray:
 ## A Curse character file as a member of the game, its game record kept (PartyMember.GAME_RECORD_META); null when it
 ## can't be read. No items (Curse's .SWG is not read) and no racial effects; the class effects, then any effects file
 ## of the game's kind beside it under the file's own name.
-static func member(guy_path: String, place: int) -> PartyMember:
+static func member(guy_path: String, place: int, game_path: String = "") -> PartyMember:
 	var guy := GameData.read_bytes(guy_path)
 	var rec := convert_record(guy, place)
 	if rec.is_empty():
@@ -139,4 +139,8 @@ static func member(guy_path: String, place: int) -> PartyMember:
 		SpecialAffects.add_records(m, GameData.read_bytes(guy_path.get_basename() + "." + fx))
 	m.raise_highest()
 	m.refresh_load_word()
+	# ... and the load ends with the game's class rules (Talonius' Silver Blades saveload.pas LoadChar: RecalcStats, then
+	# RecalcClassStats; read only; main chat 255: DURGIN's saves and thief skills, ALWYN's and NESSA's slots).
+	if game_path != "" and SilverRules.active():
+		SilverRules.recalc(m, ClassTables.shared(game_path))
 	return m
