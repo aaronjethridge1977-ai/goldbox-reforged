@@ -597,11 +597,20 @@ func _new_game() -> void:
 	_vm.write_byte(EclVM.PARTY_X, int(start.get("x", NEW_GAME_PLACE.x)))
 	_vm.write_byte(EclVM.PARTY_Y, int(start.get("y", NEW_GAME_PLACE.y)))
 	_vm.write_byte(EclVM.PARTY_DIR, int(start.get("facing", NEW_GAME_PLACE.z)))
+	# Cells the game's start sets (game.json new_game "cells"; Silver Blades' difficulty, VETERAN: main chat 254).
+	var cells: Dictionary = start.get("cells", {})
+	for c in cells:
+		_vm.write_byte(String(c).hex_to_int(), int(cells[c]))
 	# Main chat 237 (DOSBox, Curse's real new game: PARTY CREATION, ADD from POOL, BEGIN ADVENTURING, the two opening
 	# texts, camp save): the start goes through the main loop, which runs the block's init and then the walking menu,
 	# no on-move and no square's event (Talonius' Pool v1.3 and Curse eclvm.pas GameLoop, read only). Ours ran 7,13's
 	# event after the init (ECL2.1 0x9B86's bit mask: 0x6E7A 128, the original's 0).
 	_enter_script(int(start.get("set", 3)), int(start.get("block", 0)), true, false)
+	# Main chat 254: a start block that loads no area map (Silver Blades' ECL2.17: four texts, then NEW_ECL 16) runs
+	# with the map shown as its own; else the next redraw (_ensure_area_script) entered the map's block over its first
+	# PRESS menu (ours went straight to New Verdigris; DOSBox: the four texts first, data/c254/ng254). Pool's and Curse's
+	# start blocks load their maps, so this is already so for them.
+	_vm_map = _map_index
 
 
 ## Pool's start, when the game's description gives none.
