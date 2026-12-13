@@ -1316,6 +1316,48 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 164 (2026-12-12): Phlan done, the fight addresses, three fights won; Taydome's Keep's hall
+
+- Lab `~/gbr/player_lab/p164/` (p163's tools, plus the fight scripts below). Ledger `p164/p164.csv` (three rows).
+- **HALDOR's extras by save edit** (the Lead's (b)): DURGIN.THG's Wand of Ice Storm, four Extra Healing, two
+  Invisibility appended to `CHRDATH6.THG` (63 bytes each; the far `next` pointers chained, the last 0) and the item
+  count `CHRDATH6.SAV` +0x1A6 = 15; loaded clean (`items.py`). Backup `p164/bak/`. Save `pools/p164a_haldor_kit`.
+- **Fight addresses** (orig.py's `pools` entry): found in GAME.OVR by Player 131's forms (`p131/scanovr.py`): arena
+  0xA6E0, figures 0xA583, cells 0x9EF5, ground 0x3EBA, loot 0xA7CA, clouds 29/28 (the rebuild's GDVars and C_Terr,
+  read only). **Seen** in three fights: names, HP, AC, cells, status, effects, aim list; the loot read. The creature
+  table runs on into an earlier fight's records with status 9: skip them. Ground table not checked yet.
+- **Phlan** (east block 16; the exit west is (0,7) facing W -> west (14,7)): the fortune teller (west 3,3:
+  5 platinum, HALDOR paid) 'SEEK OUT THE POOL TO THE NORTH'; the council chamber (east 5,8) empty at the start.
+  **Kuto's Gate (west 0,4): Sasha's escort YES** -> three Cleric Scrolls, **each Restoration, Resurrection,
+  Restoration** (TOMAS two, HALDOR one; every pack was full: TOMAS dropped his spare Cloak +2 and Bracers AC 6,
+  useless under magic armour in Pools). Then Bane's hand takes Phlan; Elminster (Journal 15) throws the party back to
+  the overland, the **Crater of Hulburg**.
+- **The overland** (ECL1 block 17, `p164/ecl1_17.txt`): position = script bytes [0025] x, [0026] y (`ovgo.py`).
+  The place grid is 38 x 15 bytes from ECL address **0x99B2** (the listing's 0x99B0 + 2: checked at Taydome's);
+  1 open, 3 mountains ('SNOW BLOCKS THE PASSES'), 4 water ('NO BOAT'); 11-30 places (bf - 10: 1 Verdigris, 2 the
+  stockade = **Taydome's Keep at (19-20, 1)**, 3 the Steading, 4 Vala's cave, 5 Zhentil Keep, 6 Phlan's crater,
+  7 Melvaunt (Tyr), 8 Sulasspryn, 9 Thentia, 10 Hulburg, ... 14 Mulmaster, 15 Myth Drannor, 16 the red tower);
+  31-38 the minis (farmyard, huts, small keep, wayhouse, large farmhouse, stockade, village, crossroads). REST works
+  on open ground (period 96 / 15%; 144 / 10% before day 14).
+- **Fights:** (1) 8 wights and a vampire thief W of Hulburg: **TOMAS TURN destroyed five**; won clean, the thief fled
+  ('CONTINUE BATTLE? NO'); Short Sword +2 left. (2) 8 bulettes at (22,1): **NESSA's Hold Monsters held six**, the
+  held killed first; won clean. (3) **Taydome's Keep's hall** (ATTACK: the one answer that leaves the gate unlocked,
+  *code*): 2 cloud giant shamans, 2 ogre shamans, 4 cloud giants, 5 ogres. DBF on the west group, Magic Missile x3
+  on shaman 7, kill the shamans; **the shamans held TOMAS and HALDOR; HALDOR fell to 0 while held** (bandaged:
+  status 4, kept), ALWYN's Dispel freed TOMAS. Won; 2 jewellery taken; a Hammer +1, an unknown 2,000 item (type 75)
+  and a mage scroll (Prot. Normal Missiles, Prot. Evil 10', Fire Shield) left (no slots). FIX healed all (5 hours).
+- **Driving a Pools fight** (lab scripts): `fs.py` (figures, HELD), `actor.sh`, `turn.py` (melee; ported: GUARD ends a
+  stuck turn), `cast.py SPELL` (from the CAST list), `mm.sh SPELL NAME [HP]` (aim by the panel's name and HP),
+  `aimfree.py` (NEXT past HELPLESS targets), `fight1.sh` (a loop), `waitme.sh`. **The aim:** NEXT cycles foes only;
+  an ally (Dispel on a held member) needs MANUAL and the cursor keys; TARGET on a foe out of reach is refused (the
+  aim stays). Hold Monsters takes four TARGETs. The panel shows '(HELPLESS)' on held foes. The fight ends with
+  'CONTINUE BATTLE? YES NO' (NO). Move mode's menu is just EXIT; arrows move only after M.
+- **rest.py on the overland:** FIX and REST worked, but `watch()` never sees Pools' overland camp as 'camp' (it times
+  out, logs 'broken', and counts a break on the stale square 0,4): use `--state` with a fresh file (Coach request).
+- **Final save: slot H = `pools/p164g_thar_hall_won`** (Taydome's Keep (7,15), 05:17 after FIX, in camp; all
+  HP full; NESSA without Magic Missile and DBF, ALWYN one Dispel and one Prayer down). No difference needing a code
+  change.
+
 ## Player 163 (2026-12-12): Pools of Darkness set up; the party imported and made; ready in Phlan
 
 - Lab `~/gbr/player_lab/p163/` (new: only the Pools tools, below). The game: `player_lab/pdroot/` (copied from
