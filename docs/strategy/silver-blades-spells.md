@@ -179,12 +179,16 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 |---|---|---|
 | Haste | castable before a fight | castable in camp (*seen*, Player 159, film g21); short (3 + 1 a level): cast on the doorstep |
 | Silence 15' | the target and everyone beside him | an aura: everyone within 1 square of the carrier, either side, no save for them; a made save cancels it on the target (*code*, lookups.md 12:15; the Journal is right on the reach) |
-| Hold Person | humans and the like | probably no type test (*code*: the rebuild's SpellHold has none); Combat to confirm |
-| Haste's ageing | a year a cast | open |
+| Hold Person | humans and the like | **a race test:** a target whose race is 0 or 7 ("monster") saves at once; elves, half-elves, dwarves, gnomes, halflings and humans (1-6) can be held (*code*, Combat 156: Talonius' Silver Blades magic.pas ApplyEffectToTargets for spells 23 and 49; not filmed). Hold Monster has no such test |
+| Haste's ageing | a year a cast | **a year at the cast, camp or fight, once for each Haste** (*code*, Combat 156: HasteSlowLogic runs the Haste's handler on each target at once, and EffHasted marks its effect so it ages only the first time; not filmed). Curse differs: a camp Haste ages nobody, the fight ages at a round's start (Combat 155, *seen*) |
 | Ice Storm | 3-50 in the scan | 3d10 (Curse's code; 3-30 in silver-blades.md's reading) |
+| Entangle | holds | **does nothing** in this game (*code*, Combat 156: the rebuild's SpellEntangle is empty) |
+| Death Spell | the foes in the area | **no side test:** 4d20 x 2 points spent on the area's figures in list order (1, 2, 8, 16 or 20 by level; 162 above level 8), our own too if the area reaches them (*code*, Combat 156: SpellDeathSpell) |
+| Prayer, its caster down | | reaches no one while he is down (his area's size set to 0: PutOutOfPlayWithStatus, *code*, as Pool and Curse) |
 
-For Combat (DOSBox): Hold Person's target filter, Haste's ageing, Death Spell on allies, Barkskin's time,
-Entangle in a 3D area.
+For Combat (DOSBox): the lines above are read from the code (Combat 156), none filmed. Still open: Barkskin's time
+(the spell table's druid entry for effect 13 reads 0 + 0 a level, which the effect engine takes for permanent; which
+spell number it is wasn't settled: check before using).
 
 ## 8. Before every hard fight: the spell check
 
