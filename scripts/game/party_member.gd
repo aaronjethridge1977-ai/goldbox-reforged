@@ -532,9 +532,18 @@ func knows(id: int) -> bool:
 		# Curse's spells past the engine's 56 (its 4th and 5th levels: 58-100) are known in the game record's own list
 		# (record.json "spells known": 100 bytes from 0x79; main chat 205).
 		var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
-		var at := 0x79 + id - 1
-		return id <= 100 and at < g.size() and g[at] != 0
+		var kl := _known_list()
+		var at := kl.x + id - 1
+		return id <= kl.y and at < g.size() and g[at] != 0
 	return id > 0 and spell_book[id - 1] != 0
+
+
+## The game record's known-spell bytes: Curse's 100 from 0x79; Silver Blades' 117 from class_rules known_at (main
+## chat 257).
+static func _known_list() -> Vector2i:
+	if SilverRules.active():
+		return Vector2i(SilverRules._hex("known_at", 0x71), int(SilverRules.cfg().get("spell_count", 117)))
+	return Vector2i(0x79, 100)
 
 
 ## The highest spell level a caster can hold slots at: 3 (Pool), 5 in a game whose record keeps five (Curse's
@@ -582,6 +591,11 @@ const READ_MAGIC := 18
 ## 0x17831, the rest's copying 0x247EE, SCRIBE's list 0x184BE): other items' bytes 60-62 hold other
 ## things (Player 18: LIRA's Cloak, byte 62 = 0x85, made ours offer 4:15 at the inn; the original 0:00).
 static func is_scroll(it: GameItem) -> bool:
+	# Silver Blades tells a scroll by its kind (game.json scroll_types: 39, 40 and a bundle's 73; Talonius' Silver Blades
+	# magic.pas ItemReadable, read only; main chat 257): its ITEMS file gives scrolls slot 10, not Pool's and Curse's 11-13.
+	var kinds: Array = GameData.game().get("scroll_types", [])
+	if not kinds.is_empty():
+		return float(it.type) in kinds
 	var t: ItemTypes = CharacterSheet.types
 	if t == null:
 		return true
@@ -614,7 +628,18 @@ func scribe_pending() -> Array[int]:
 ## Copies the first marked scroll spell into the book and spends it from the scroll
 ## (spend_scroll_spell). Returns the spell id (0 if none was marked).
 func scribe_next() -> int:
-	for it in items:
+	for it in items.duplicate():
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		if it.type == 73 and not inner.is_empty():
+			var stride := RecordMap.item_size()
+			for o in range(0, inner.size() - stride + 1, stride):
+				for k in [60, 61, 62]:
+					if inner[o + k] > 0x80:
+						var bid: int = inner[o + k] & 0x7F
+						learn_spell(bid)
+						spend_bundle_spell(it, bid)
+						return bid
+			continue
 		if not is_scroll(it):
 			continue
 		for k in [60, 61, 62]:
@@ -641,11 +666,50 @@ func spend_scroll_spell(it: GameItem, id: int) -> void:
 	if slot == 0:
 		return
 	it.raw[slot] = 0
-	it.raw[48] = (it.raw[48] + 255) & 0xFF
-	if it.raw[48] < 210:
+	var sc := _scroll_count()
+	it.raw[sc.x] = (it.raw[sc.x] + 255) & 0xFF
+	if it.raw[sc.x] < sc.y:
 		items.erase(it)
 	else:
 		it.name = ""           # named again from its words (ItemNames): one spell fewer
+
+
+## The scroll's spell-count name word and the least value a scroll keeps: Pool's and Curse's word 2 (byte 48, 210);
+## Silver Blades' word 1 (byte 47, 100: game.json scroll_count; main chat 257, Talonius' Silver Blades magic.pas
+## RemoveSpellFromScroll, read only).
+static func _scroll_count() -> Vector2i:
+	var sc: Dictionary = GameData.game().get("scroll_count", {})
+	return Vector2i(int(sc.get("at", 48)), int(sc.get("least", 210)))
+
+
+## A Silver Blades bundle gives up a spell (magic.pas RemoveSpellFromScroll, read only): the first of its scrolls holding
+## the spell (marked or not) loses its last slot holding it and counts one down (scroll_count); a scroll below the least
+## leaves the bundle, whose count (byte 57) drops; a bundle left with one scroll becomes that scroll.
+func spend_bundle_spell(it: GameItem, id: int) -> void:
+	var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+	var stride := RecordMap.item_size()
+	var sc := _scroll_count()
+	for o in range(0, inner.size() - stride + 1, stride):
+		var slot := 0
+		for k in [60, 61, 62]:
+			if inner[o + k] & 0x7F == id:
+				slot = k
+		if slot == 0:
+			continue
+		inner[o + slot] = 0
+		inner[o + sc.x] = (inner[o + sc.x] + 255) & 0xFF
+		if inner[o + sc.x] < sc.y:
+			inner = inner.slice(0, o) + inner.slice(o + stride)
+			it.raw[57] = maxi(it.raw[57] - 1, 0)
+			it.count = it.raw[57]
+		if inner.size() <= stride and inner.size() >= GameItem.SIZE:
+			# One scroll left: it takes the bundle's place.
+			var one := GameItem.from_record(inner.slice(0, GameItem.SIZE))
+			items[items.find(it)] = one
+			return
+		it.set_meta(GameItem.BUNDLE_META, inner)
+		it.name = ""
+		return
 
 
 ## SCRIBE's list (lab, chat 22, save J's Darkstar with a scroll from the treasure): every
@@ -1736,8 +1800,9 @@ func learn_spell(id: int) -> void:
 		spell_book[id - 1] = 1
 		return
 	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray()).duplicate()
-	var at := 0x79 + id - 1
-	if id <= 100 and at < g.size():
+	var kl := _known_list()
+	var at := kl.x + id - 1
+	if id <= kl.y and at < g.size():
 		g[at] = 1
 		set_meta(GAME_RECORD_META, g)
 
