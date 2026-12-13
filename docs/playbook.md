@@ -72,7 +72,7 @@ built per game, in this order: the next step needs the one before.
    no rest is possible (doctrine P9).
 14. **Before every set fight: the whole spell list against the foe sheet, and a strategy chosen from it** (*Jeremy*,
    2026-12-13): each caster's known spells, not the last loadout (Blade Barrier sat unused all day in Pools); the
-   strategy from doctrine section S (S1 "wall and burn" is Jeremy's; the rest are proposed). **Haste only when
+   strategy from doctrine section S (S1 "wall and burn" is Jeremy's; S2-S7 on trial, 2026-12-13 15:49: the Player needs a number of strategies). **Haste only when
    absolutely necessary** (in Pools it ages every target a year).
 
 ## 1. Making the party

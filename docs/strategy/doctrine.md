@@ -157,7 +157,10 @@ them).
 A set fight's plan names **one strategy, chosen from the foe sheet** (the monster records: numbers and kinds, their
 spells, magic resistance, immunities, saves, what they see), says which sheet lines chose it, and states **the
 round-1 condition** that, missed, means a restart (P6). Strategies are selected, never a default (*Jeremy*,
-2026-12-13 15:38). **S1 is decided; S2-S7 and the order of choice are the guide's proposal, for Jeremy.**
+2026-12-13 15:38). **S1 is decided. S2-S7 and the order of choice are on trial** (*Jeremy*, 2026-12-13 15:49: "worth trying"; **the
+takeaway: the Player needs a number of strategies to use**, so the set grows: a new one is added when a fight shows
+a pattern none of these fits, with its fit, its steps and its round-1 condition). Each won or lost set fight's
+report names the strategy used, so the trial shows which earn their place.
 
 - **S1 Wall and burn** (*Jeremy*, 2026-12-13): **fits** many melee foes plus enemy casters, little magic resistance.
   (1) Resist on the whole party (Resist Fire against fire-casters). (2) Blade Barrier walls keep their melee from
@@ -165,28 +168,28 @@ round-1 condition** that, missed, means a restart (P6). Strategies are selected,
   (Delayed Blast Fireball, Fireballs, Cones), ours caught under the resist if need be. (4) Enemy casters first.
   (5) Clerics heal; fighters hold the front. **Round-1 condition:** the walls up where their melee must come through,
   and the first area spell begun.
-- **S2 Silence the choir** (proposed): **fits** enemy casters standing together (three or more within 1 square of one
+- **S2 Silence the choir** (trial): **fits** enemy casters standing together (three or more within 1 square of one
   foe), few melee. Silence on the foe beside them likeliest to fail his save (Otto's Dance first where known: a dancer
   rolls 1), then blows and missiles on the silenced. Sources: the primers' rule 3 (*code*, lookups.md 2026-12-12).
   **Round-1 condition:** Silence landed (the carrier failed).
-- **S3 Hold and cut** (proposed): **fits** a few strong humanoids or monsters with no hold immunity and low magic
+- **S3 Hold and cut** (trial): **fits** a few strong humanoids or monsters with no hold immunity and low magic
   resistance (Pools' Vaasan warriors). Hold Person (humanoids) or Hold Monster first, then the fighters kill the
   held (a held figure dies to one blow: P1). **Round-1 condition:** most of the dangerous held.
-- **S4 Steel** (proposed): **fits** high magic resistance or spell immunity (drow, Pets of Kalistes 85%, Bane minions
+- **S4 Steel** (trial): **fits** high magic resistance or spell immunity (drow, Pets of Kalistes 85%, Bane minions
   against death and charm; Gothmenes' no-magic fight). Buff in camp and at the door (Bless, Prayer, Resist),
   fighters and missiles carry the fight; spells only at foes without the resistance. **Round-1 condition:** the line formed, buffs up.
-- **S5 Head first** (proposed): **fits** one foe whose fall decides the fight (a boss, a gaze, the source of most of
+- **S5 Head first** (trial): **fits** one foe whose fall decides the fight (a boss, a gaze, the source of most of
   the damage: the medusa beside Dexam, Dracandros behind his globe). Every round-1 action that can reach him goes at
   him; the rest by the strategy that fits the guard. **Round-1 condition:** he is down, held or disabled; if not,
   restart (Jeremy restarted Dracandros four times in round 1).
-- **S6 Hold the door** (proposed): **fits** undead hordes, waves, save-or-die gazes or breath. Fight at a choke where
+- **S6 Hold the door** (trial): **fits** undead hordes, waves, save-or-die gazes or breath. Fight at a choke where
   few reach us, the best savers in front (playbook Inbox, Player 97), mirrors against gazes, clerics TURN; area spells
   into the choke. **Round-1 condition:** the line at the choke, nobody outside it.
-- **S7 No fight** (proposed): **fits** any fight the script lets the party avoid: a parley or bluff (Charisma 18 bluffs
+- **S7 No fight** (trial): **fits** any fight the script lets the party avoid: a parley or bluff (Charisma 18 bluffs
   the party into Pools' Steading), a reply, a WAIT, invisibility past it. Read the script's menus (playbook Inbox,
   Player 72) before planning a fight. **Condition:** the script's answer.
 
-**Choosing (proposed): read the foe sheet in this order, first match wins, a second strategy for what's left.**
+**Choosing (trial): read the foe sheet in this order, first match wins, a second strategy for what's left.**
 1. Can the script avoid it at no cost to the route? **S7.**
 2. Does one foe decide the fight? **S5** against him, then 3-6 for the rest.
 3. Magic resistance about 50% or more, or immunity to the spells planned? **S4** (spells only at the rest).

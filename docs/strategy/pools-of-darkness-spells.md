@@ -62,7 +62,7 @@ rest before the first fight (*seen*, Player 163).
   melee grinds. Hoard only where no rest is possible before the next hard fight.
 - **Before every set fight, every caster's whole spell list against the foe sheet**, not the last fight's loadout, and
   **one strategy chosen from the sheet** (doctrine section S: S1 "wall and burn" for many melee foes plus casters with
-  little magic resistance; the others proposed).
+  little magic resistance; S2-S7 on trial).
 - **Fail fast:** a try stops at the first death; up to 5 round-1 restarts a set fight, each with a new seed.
 - **Haste only when absolutely necessary:** in Pools it ages every target a year (in camp: *seen*; in a fight: open).
 
