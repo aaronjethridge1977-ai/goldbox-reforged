@@ -481,7 +481,7 @@ the party list and a place line (8,8 N) under it (ours' full-width pictures are 
 Blades classcal.pas and saveload.pas LoadChar, read only): `scripts/game/silver_rules.gd` from the tables of section 9
 (`ClassTables._load_rules`, game.json `class_rules`: the shapes and START.EXE offsets, the record's offsets, the spell
 list's list and level from the 16-byte entries at 0x122CD after the 117 names of 35 bytes at 0x112CE). Run by
-`CurseImport.member` (with a game path), by the loader for a Silver Blades save (main.gd; the save's THAC0 and movement
+`CurseImport.member` (with a game path, else the folder ClassTables' shared tables came from: Combat 154's ADD arm), by the loader for a Silver Blades save (main.gd; the save's THAC0 and movement
 cache kept as chat 253's loader: the load word moved 0x1AA in 24 of 63 members, while the original's own load kept B's),
 and by `CurseTraining.recalc` when the game has class_rules. Pool's and Curse's paths don't read it.
 - **Measured** (`tools/lab/sbimport.gd`, lab `data/c255/imp254/run.sh`, `cmp.py`, `cmp2.py`): party A's six imports and the
