@@ -45,6 +45,10 @@ var game_path := ""      # the game the tables came from
 var slot_gain := []      # [class][level 2..12] -> the five spell levels' slots gained at that level (index 0, 1 empty)
 var con_caps := []       # [class] the level at which the Constitution bonus and hit dice stop
 var con_hp := []         # [constitution 0..25] the Constitution hit-point bonus (3..25 from the table)
+## A game whose class tables have their own shapes (game.json "class_rules"; Silver Blades: 7 classes, levels to 18,
+## seven spell levels; main chat 255): the class count and the item mask's bit by class, read with the tables.
+var classes := CLASS_COUNT
+var class_flags := []
 
 static var _shared: ClassTables = null
 static var _shared_path := ""
@@ -94,6 +98,9 @@ static func load_from(game_path: String) -> ClassTables:
 		for c in CLASS_COUNT:
 			t.first_dice[c] = image[dice + c]
 			t.hit_die[c] = image[dice + 8 + c]
+	if not (GameData.game().get("class_rules", {}) as Dictionary).is_empty():
+		_load_rules(t, game_path)
+		return t
 	if String(GameData.game().get("training", {}).get("rules", "")) == "curse":
 		_load_wide(t, game_path)
 		return t
@@ -176,6 +183,71 @@ static func _load_wide(t: ClassTables, game_path: String) -> void:
 		var b := rules.ds_byte(hp + v - 3) if hp >= 0 else 0
 		t.con_hp.append(b - 256 if b > 127 else b)
 	t.wide = true
+
+
+## A game's tables in the shapes its game.json "class_rules" gives (main chat 255; Silver Blades' START.EXE, the unpacked
+## image's offsets, docs/silver-blades-changes.md section 9's "Item 3's tables"): `classes` classes; experience at
+## exp_at, exp_stride bytes a class: exp_levels 32-bit totals (levels 2 on), then the spell slots gained at each of those
+## levels, slot_levels a level; THAC0 (60 - THAC0) at thac0_at, thac0_levels a class from level 0; saves at saves_at,
+## saves_levels rows of five a class from level 1; class_flags_at the item mask's bits; con_hp_at the Constitution
+## hit-point bonus for 3-25.
+static func _load_rules(t: ClassTables, game_path: String) -> void:
+	var cr: Dictionary = GameData.game().get("class_rules", {})
+	var rules := CreationRules.new()
+	if not rules.load_ds(game_path):
+		return
+	var hx := func(k: String) -> int: return String(cr.get(k, "")).hex_to_int() if String(cr.get(k, "")) != "" else -1
+	t.classes = int(cr.get("classes", CLASS_COUNT))
+	var ex: int = hx.call("exp_at")
+	var stride := int(cr.get("exp_stride", 0))
+	var n := int(cr.get("exp_levels", 0))
+	var sl := int(cr.get("slot_levels", 0))
+	var th: int = hx.call("thac0_at")
+	var th_n := int(cr.get("thac0_levels", 0))
+	var sv: int = hx.call("saves_at")
+	var sv_n := int(cr.get("saves_levels", 0))
+	var fl: int = hx.call("class_flags_at")
+	var hp: int = hx.call("con_hp_at")
+	if ex < 0 or th < 0 or sv < 0:
+		return
+	var word := func(off: int) -> int:
+		var v := rules.ds_word(off) | (rules.ds_word(off + 2) << 16)
+		return v - 0x100000000 if v >= 0x80000000 else v
+	t.exp_needed = []
+	t.slot_gain = []
+	t.thac0_60 = []
+	t.saves = []
+	t.class_flags = []
+	t.con_caps = []
+	for c in t.classes:
+		var p := ex + c * stride
+		var e := [0, 0]
+		var g := [[], []]
+		for k in n:
+			e.append(word.call(p + k * 4))
+			var row := []
+			for j in sl:
+				row.append(rules.ds_byte(p + n * 4 + k * sl + j))
+			g.append(row)
+		t.exp_needed.append(e)
+		t.slot_gain.append(g)
+		var trow := []
+		for lvl in th_n:
+			trow.append(rules.ds_byte(th + c * th_n + lvl))
+		t.thac0_60.append(trow)
+		var sr := [PackedInt32Array([20, 20, 20, 20, 20])]
+		for lvl in sv_n:
+			var q := sv + (c * sv_n + lvl) * 5
+			sr.append(PackedInt32Array([rules.ds_byte(q), rules.ds_byte(q + 1), rules.ds_byte(q + 2), rules.ds_byte(q + 3), rules.ds_byte(q + 4)]))
+		t.saves.append(sr)
+		t.class_flags.append(rules.ds_byte(fl + c) if fl >= 0 else 0)
+		t.con_caps.append(255)
+	t.con_hp = [0, 0, 0]
+	for v in range(3, 26):
+		var b := rules.ds_byte(hp + v - 3) if hp >= 0 else 0
+		t.con_hp.append(b - 256 if b > 127 else b)
+	t.wide = true
+	t.ok = true
 
 
 ## Experience needed to reach `level` in class `c` (-1 if the class can't reach it).
