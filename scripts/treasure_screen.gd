@@ -68,6 +68,12 @@ var _flash_id := 0
 const REFUSAL_TIME := 1.5   # P71: the least time a refusal (OVERLOADED) stays on row 24, at any SPEED
 var _scr: GameScreen
 var _sheet: CharacterSheet
+## Silver Blades' vault (main chat 253's request; Talonius' Silver Blades vault.pas PoolVault, read only; DOSBox main 253,
+## frames data/c253/sb6/vt_main.png, vt1_00184.png): this screen opened by open_vault, the script's picture kept, the roster
+## and the place line, an empty text box, VIEW TAKE POOL EXIT (TAKE only with something in it; no SHARE, no DETECT, no
+## results page); Up and Down change the member; EXIT closes without the leave-it-behind question.
+var _vault := false
+var _place := ""
 
 # The bot and main look at these (kept from the old screen).
 var _page: int:
@@ -85,6 +91,8 @@ func _init() -> void:
 
 func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: int,
 		hides := PackedStringArray()) -> void:
+	_vault = false
+	_place = ""
 	_spoils = spoils
 	_party = party
 	_who = 0
@@ -114,6 +122,15 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 	_refresh()
 
 
+## The vault (above): main reads VAULT.DAT into `spoils` and writes it back from them when `closed` comes. `place`: the
+## walk screen's place line, drawn under the picture as the original's vault keeps it.
+func open_vault(spoils: Spoils, party: Array[PartyMember], place := "") -> void:
+	open(spoils, party, "", 0)
+	_vault = true
+	_place = place
+	_show_treasure()
+
+
 ## The treasure menu (lab, Combat Chat 4): after Tyranthraxus's fight and the frogs', with
 ## nothing to take, the original showed VIEW POOL EXIT; with money, VIEW TAKE POOL SHARE EXIT.
 ## (TAKE with items only, SHARE only with money: assumed from those two.)
@@ -122,6 +139,9 @@ func _menu() -> Array:
 	if _spoils == null or _spoils.has_treasure():
 		items.append("TAKE")
 	items.append("POOL")
+	if _vault:
+		items.append("EXIT")
+		return items
 	if _spoils == null or _spoils.has_money():
 		items.append("SHARE")
 	if _detect_id() > 0:
@@ -327,7 +347,7 @@ func _open_items() -> void:
 
 
 func _walk(menu: Array, lines: PackedStringArray, label: String = "") -> void:
-	_scr.draw_walk(picture, _party, _who, "", lines, [], false, false, 0)
+	_scr.draw_walk(picture, _party, _who, _place, lines, [], false, false, 0)
 	if _mode in ["menu", "take"]:
 		_scr.party_clickable(_party.size(), _who)
 	if label != "":
@@ -498,7 +518,7 @@ func _view() -> void:
 
 
 func _exit() -> void:
-	if _spoils.has_treasure():
+	if _spoils.has_treasure() and not _vault:
 		_mode = "ask_exit"
 		_pick = 0
 		_refresh()
@@ -604,7 +624,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick = (_pick + (1 if key == KEY_RIGHT else -1) + items.size()) % items.size()
 		_refresh()
 		return
-	elif _mode in ["menu", "take"] and key in [KEY_UP, KEY_DOWN]:
+	elif _mode in ["menu", "take"] and key in [KEY_UP, KEY_DOWN] and not _vault:
 		# Up and Down do nothing at this horizontal menu: only Home / End (keypad 7 / 1) step the member (their scan codes,
 		# 0x48 / 0x50, are H / P, and the letters test the extended flag; main chat 161, DOSBox after check 100's kobolds:
 		# End, Down, Down kept BRAM lit; the Lead, 2026-11-28, match the original). Lists keep P33's Up / Down.
