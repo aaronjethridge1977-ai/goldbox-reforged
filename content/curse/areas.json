@@ -95,7 +95,10 @@
 		"5:51": {
 			"name": "Wizard's Tower",
 			"source": "docs/strategy/curse-xp-route.md (its headings by ECL block; the Cluebook's names)",
-			"confirmed": false
+			"confirmed": false,
+			"parts": [
+				{"name": "Wizard's Tower Roof", "rect": [0, 0, 3, 3], "source": "P197 / P185 (main chat 255): the roof is GEO5 block 51's walled part around 3,1, where ECL5.51 (9B2B) puts the party 'ON THE ROOF OF THE TOWER'; x 0-3, y 0-3"}
+			]
 		},
 		"5:53": {
 			"name": "Hap Wilderness",
