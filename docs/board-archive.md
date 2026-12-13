@@ -1,6 +1,16 @@
 # Board archive
 
 
+## Archived 2026-12-13 00:13 (Combat Chat 153): Combat 146-151's Rule changes
+
+### Rule changes
+
+- 2026-12-11 · combat (Combat Chat 148) · **Both games (QoL): the place line makes room for the mini-map by the window's own test, so SEARCH (and a long line's time) stands above the window at once after a camp, a shop, a picture or the full map** (automap.gd mini_up, game_screen.gd; the camp, shop and temple screens keep their line whole; P187: "W 14:20 SEAR"; lab combat148 p187o / p187b). Was: the window's state from its last repaint, a frame late.
+- 2026-12-11 · combat (Combat Chat 148) · **Both games: the fight panel colours a figure's name only where it stands as whole words** (combat_screen.gd _name_at; P183: a MAGE lit inside DAMAGE as "DA" / "MAGE"; the original prints each piece with its own colour, Talonius' Pool v1.3 tests/tcbtlog.pas, read only).
+- 2026-12-11 · combat (Combat Chat 147) · **Curse: the hall's questions (train, drop, quit) take comma / period to move the lit word and Enter to take it; Y / N as before; the arrows do nothing** (party_menu.gd, under content/curse/game.json menus.enter_takes_lit; DOSBox p177). **Both games: a hovered menu word lights in the game's highlight (Curse inverse) and only while that word is still drawn** (game_screen.gd).
+- 2026-12-11 · combat (Combat Chat 147) · **Both games: ADD's list is a page of 21 names (rows 2-22), NEXT / PREV on row 24 while there is more** (Curse ADD NEXT PREV EXIT, Pool ADD EXIT NEXT PREV; N / P / PgDn / PgUp turn a page keeping the light's row, the last page shows the last 21; Home / End wrap on the page; the letter lights its word) (party_menu.gd; Talonius' Curse chargen.pas AddCharacterMenu, menucore.pas MenuVertical, Pool v1.3's the same, read only). P175 (Jeremy: ~50 names over the frame and row 24). DOSBox, lab combat147/p175 k2 (Curse, 30 Pool .CHA files). May affect: any ADD list over 21 names.
+- 2026-12-11 · combat (Combat Chat 146) · **Curse: a loaded game's init keeps the place it writes: no saved square put back after it** (main.gd load_original_save, under content/curse/game.json `save.load_init_waits`; Talonius' Curse eclvm.pas GameLoop: EclInit, CallEclScript(vmRun[5]), nothing put back; read only). DOSBox wk3 (main 243's made start wk33, 4.34 with [4CE3] 0): the init sets 12,7 W and walks the corridor seven steps to 5,7 (the end save's place); ours put the saved 5,7 back and walked to 14,7. Check 1253. Pool unchanged. May affect: any Curse save whose block's init writes the party's square and doesn't EXIT on a load (most inits EXIT when [4BF2] is their block).
+
 ## Archived 2026-12-12 21:25 (Combat Chat 153): answered requests
 
 ### Requests to another lane
