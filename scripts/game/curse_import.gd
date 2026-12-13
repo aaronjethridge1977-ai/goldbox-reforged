@@ -141,6 +141,8 @@ static func member(guy_path: String, place: int, game_path: String = "") -> Part
 	m.refresh_load_word()
 	# ... and the load ends with the game's class rules (Talonius' Silver Blades saveload.pas LoadChar: RecalcStats, then
 	# RecalcClassStats; read only; main chat 255: DURGIN's saves and thief skills, ALWYN's and NESSA's slots).
+	if game_path == "":
+		game_path = ClassTables.shared_path()     # the party menu's ADD passes none: the game the tables came from
 	if game_path != "" and SilverRules.active():
 		SilverRules.recalc(m, ClassTables.shared(game_path))
 	return m
