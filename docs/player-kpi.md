@@ -16,6 +16,81 @@ of the weekly window.
 | 5 Tries wasted by tooling | 10 in the Sanctum (11 in the run) | 0 |
 | 6 Quality held | held (no death or CON loss kept) | must not slip |
 
+## Player 166 (log 167; Pools: Vala's cave, the talismans, the Steading, the breach; Coach 5, 2026-12-13 17:10)
+
+Ledger `player_lab/p166/p166.csv` (48 rows, 15 fights); run log 167 (07:50-15:54, **1.93% of the week**, 779
+Bash calls: 0.0025% a call); hours by `hours.py 167` (Coach 5's binning: a call is its most expensive script's kind).
+
+| KPI (per fight won) | baseline (SB) | Players 164 / 165 | Player 166 |
+|---|---|---|---|
+| 1 Fights to the kept win | 10 | 1 / 1 | 1 (14 fights won first try); the breach **not won** (4 tries, 6 restarts, 34 min of restarts) |
+| 2 Usage per fight won (span) | 0.31% | 0.19% / 0.11% | 0.01% median; the cave ambush 0.18% (one fight = 9% of the run) |
+| 3 Real minutes per fight won (span) | 227 | 34 / 41 | 11.5 median; the ambush 33 |
+| 4 Misses at the door | 45 | 1 / 4 | 0 (kpi.py) |
+| 5 Tries wasted by tooling | 10 | 0 / 0 | 0 |
+| 6 Quality held | held | held | held (no death kept; GARRET unconscious, bandaged) |
+
+**KPI 7, run-hours per stretch:** Players 163-166 on Pools: 0.7 + 1.7 + 4.1 + 8.7 h. Player 166's 8.7 h covered Vala's
+cave, the four talismans, the Steading's training and the breach (not won); no `page:N` rows in the ledger, so no
+hours per Cluebook page yet (proposed again: `ledger.py start LEDGER page:N` at each new page).
+
+**Where the 484 min went** (hours.py 167; minutes (calls)): the model 49 (10%); fights 175 (246); walking 134 (67);
+rest/camp 46 (44); screen/keys 44 (252); boot/save/reload 25 (35); the rest under 10. **Seconds per game action:
+median 11, 90th percentile 90** (652 calls; the worst: drive.sh rounds and walks of 375-547 s). The Lead's two
+questions: **ledger/kpi's 22 min** were fights (`ledger.py start ...; ./drive.sh` in one call was binned by its first
+script); **'other' 38 min** were the Player's own fight drivers (drive.sh 48, cw.sh 17, holdall.sh 9 min) that hours.py
+didn't know. Both fixed in hours.py.
+
+**Why it was slow (found in the lab, not guessed):** Pools' input wait list (`waits_pools.json`) is empty, so every
+`opx.settle()` on a Pools screen ran to its 20 s timeout: walk.py's one settle a step was 20-34 s of every step. On top,
+k.py slept 0.4 s a key and 0.8 s after, the Player's scripts added `w1`-`w5` waits, and cw.sh polled k.py in loops.
+Every Pools menu, list, text box, camp screen, aim and member's fight menu waits at **one polled site, OVR:3a78f**;
+the fix (opx: send a key when the game waits, return when it waits again with the screen still) needs no persistent
+driver (a process starts in 0.3 s).
+
+### Stopwatch (the Lead's note 7: the suite, before and after the input-layer change)
+
+`player_lab/coach5/stopwatch.py` on one fixed save (lab slot J: Player 166's H at the breach door; cast, rest and save
+from slot G, his p166n at (1,13), where rests hold), each rep from a fresh boot, every tool as the Player calls it (a
+new process a call); medians of 5 reps; the before and after suites ran side by side on the same PC (Player 168 live), the fight benches after. **From now on no
+shared-tool change lands if this suite is slower.**
+
+| action (one call as the Player makes it) | before: median (n) | after: median (n) | faster |
+|---|---|---|---|
+| walk, seconds a step (walk.py, three legs of 5, 9 and 4 squares) | 23.1 (15) | 0.8 (15) | x29 |
+| save (save.py) | 8.5 (5) | 2.1 (5) | x4 |
+| cast one spell in camp (campcast.py, NESSA's Minor Globe) | 13.8 (5) | 4.2 (5) | x3 |
+| memorize + rest (rest.py on the loadout: the spell re-memorized) | 7.9 (5) | 2.5 (4) | x3 |
+| boot a save to the walking screen | 70.3 (10) | 28.5 (15) | x2.5 |
+| ready / put away one item (before: the Player's k.py calls, 4 calls; after: loadout.py, two steps checked in memory) | 12.5 (5) | 8.7 (5) | x1.4 |
+| a member's fight turn, the foes' moves between included (fight.py; the breach) | 8.1 (4) | 7.0 (5) | x1.2 |
+| the same, the tool's own time a turn (to its last key taken; new in fight.py's stop line) | - | 1.8 (3) | - |
+
+A fight turn is mostly the game's own animation (19 foes moving between our members); the tool's share is now ~2 s a
+turn. One key costs ~0.4 s (was 1.2 s in k.py plus the scripts' waits). The breach fight kills a member in round 1
+too often for a clean fight bench (the floor and first-death stops): n is small there.
+
+Train: not in the suite (train.py is new; run once in the lab at the Steading's barracks: 8 s for three members, GARRET trained a level, NESSA stopped at her spell choice). Targets: an action under 3 s (met by
+cast, rest, save, a walking step, an item step), a trash fight under 5 min (see the case study).
+
+### Case study: the cave ambush (log 167, 14:25-14:58; Jeremy: "the perfect example of what we have to tighten up")
+
+5 Vaasan warriors adjacent and 3 drow wizards, surprise at (5,3); won clean in **33 min, 70 tool calls, 0.18% of the
+week**. The time: **tools 29.8 min, the model 3.9 min** (2-8 s between calls). By tool: drive.sh 12 calls 8.9 min (44 s
+each), cw.sh 13 casts 7.8 min (36 s each), holdall.sh 4 calls 7.0 min (105 s each), NEXT-cycling loops of k.py 6 calls
+3.3 min, the rest k.py looks and fs.py reads. **Minutes lost to timers:** about 25 of the 29.8 (each cast's ~30 s of
+fixed waits and timeouts against ~5 s of game; each holdall round's ~90 s). **Minutes lost to wasted actions:** about
+4: Slay Living twice on warriors who saved (2 casts, ~1.5 min), a Cone of Cold into the drow (magic resistance: the
+foe sheet says so, ~1 min), a stray `m Right` moving NESSA out of line (~1 min to undo), writing holdall.sh mid-fight
+(1.7 min). **With the fixed tools and the defaults:** a cast or aimed spell ~5 s (seen: Fireball at a group 5 s), a
+member's melee turn ~2 s, whole rounds in one fight.py call stopping only at decisions (about 8 calls for this fight
+instead of 70), casters first and no spell into resistance (the foe sheet in the plan): **about 8 calls x (15 s tools +
+15 s model) = 4-5 min**, the target.
+
+**Changes staged (coach3/shared_next, installed before Player 169 by the keeper):** the input layer (opx.press/ready,
+k.py shared), terrain.py (the battlefield, the fronts, sight, the danger check), loadout.py, train.py, fight.py (map,
+danger stop, casters first, real paths, the area aim seen working), hours.py, campcast's TARGET (Player 166's 15:48).
+
 ## Players 164-165 (Pools: Hulburg, Thar, Taydome's Keep; Coach 3, 2026-12-13 08:10)
 
 Ledgers `player_lab/p165/p164.csv`, `p165.csv`; run logs 165-166 (log N is Player N-1); hours by `hours.py` (new,
