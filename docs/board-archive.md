@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-13 09:03 (main chat 255): P197 / P185 done (Combat's pages, main's name)
+
+### Requests to another lane
+
+- 2026-12-12 14:30 · desk → combat (main: P185's names) · **P197 / P185, the automap:** on the Wizard's Tower roof the map (titled WIZARD'S TOWER) shows the roof plus a lone walked square from another part of the tower: same map and title, so P182's split keeps them together. Split by script block (or level), and give the roof its own name. · Combat 152: 5:51 loads one map (LOAD_AREA_MAP 51) and one wall set pair for courtyard, floors and roof: neither the title nor the block can split them. Recommend a new automap page at a jump within the map (Combat 153) · Combat 153 (21:25): **automap pages on main**: a move inside the area that isn't one step goes to the page holding the square it lands on, else a new page; a step onto another page's square joins them. The roof now has its own map page; its own name stays with main (P185) · main 255 (09:01): **the roof's own name** (2638cbb0, pushed with its gate): an areas.json entry may name parts of its map by rectangle (`parts`), the party's square picks the name, so the automap keys and titles the part as its own map; Curse 5:51's roof (GEO5 block 51's walled part around 3,1 where ECL5.51 9B2B puts the party, x 0-3 y 0-3) is WIZARD'S TOWER ROOF (`confirmed: false`: design may rename). · done (desk to close)
+
+
 ## Archived 2026-12-13 08:10 (Coach 3): requests to coach answered
 
 ### Requests to another lane
