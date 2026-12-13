@@ -151,6 +151,65 @@ them).
   before the next hard fight, **every caster empties his attack spells on the enemy from round 1**: no casters on
   GUARD, no melee grinds while a spell is left. Hoard only where no rest is possible (Pools' areas that refuse REST,
   a wave fight's later waves). This replaces P5's thrift and X4's "trash fights take no spells" wherever a rest follows.
+- **P10 The danger check, every round before anything else** (*Jeremy*, 2026-12-13 15:51, through the Lead): any
+  member who could die to the foes in reach this round is healed first (a cleric at risk heals himself first) or steps
+  back out of reach; **a cleric never ends a turn on GUARD at low HP.** The clerics keep members from dying whenever
+  possible. (The breach's restart 4, wall and burn, was nearly won and lost in round 3: ALWYN at 8 HP and TOMAS at 26
+  guarded in reach of 123-HP, THAC0-4 warriors.)
+
+## R. Reading the fight: the method before every hard fight
+
+*Jeremy* (2026-12-13 16:33, through the Lead), from his win at Pools' Vaasan breach on his second try, where the
+Player lost six tries over two hours fighting where it stood: **"Up to now, we've been brute forcing it."** The
+Player planned spells; Jeremy planned **positions first, then spells**. This is his way of reading a fight, written as
+a procedure: run it at the door of every hard fight (from the arena map and the foe sheet) and again at round 1
+before anyone moves (from the real placement), and write the answer into the plan. It needs the battlefield map (walls,
+open squares, line of sight) that the Coach is building; until it exists, read the walls from the arena's map.
+
+**Order: the board, the fronts, the ground, the sight lines, the moves, the field, the targets, the end. Each step's
+answer goes in the plan.**
+
+- **R1 The whole board first.** Before the first move: every figure on both sides, grouped (melee, casters, missile
+  users, and where each group stands); the walls, gaps, doors and corridors; who acts first. Nothing is decided from
+  the figure next to the active member. *Jeremy*
+- **R2 Count the fronts.** A front is a direction from which a group of foes can reach us within two rounds. **One
+  front is the goal; never fight a war on two fronts.** Surrounded, or two groups closing from two sides: R3 is not
+  optional. *Jeremy*
+- **R3 Choose the ground.** Look for the place within our moves where walls cover the back and flanks and **an opening
+  no wider than our front line** (one square a fighter) is the only way to us: a gap in a wall, a corridor, a corner.
+  Weigh each candidate by: fronts left (one), the opening's width against our fighters, which enemy casters can still
+  see it (R4), the moves to reach it and what it costs on the way. **Paying to get there is right:** a member knocked
+  out falling back is cheaper than a fight on two fronts (Jeremy's cleric at the breach). No such ground: make one
+  front with the field (R6) and kill or disable the other side first. *Jeremy*
+- **R4 Sight lines.** A caster or archer who can't see us doesn't act. Prefer ground that hides us from part of the
+  enemy (at the breach the southern casters never moved or cast: half the enemy out of the fight by where we stood),
+  and check that our own casters can see their targets from it. *Jeremy* + *seen* (his breach)
+- **R5 The moves, in turn order.** Each member falls back to his place as his turn comes: fighters to the opening,
+  clerics behind them, **the magic-user anchored where walls and his AC protect him, with a way to fall back.** Whoever
+  acts before reaching the ground casts only what doesn't cost the move (or moves first). *Jeremy*
+- **R6 Shape the field.** Close every approach but one with walls we make (Blade Barrier: the computer won't step in;
+  clouds), and **leave a deliberate funnel one or two squares wide into our fighters**; the fighters hold its mouth.
+  The barriers also shred whoever is caught in them. *Jeremy*
+- **R7 Targets: the enemy casters first, with area spells**, the group that can see us before the group that can't;
+  then whatever comes through the funnel. *Jeremy* (P1, S1)
+- **R8 Keep everyone alive and end it.** Every round, before anything else, the danger check (P10). Enemies surrender
+  or flee after enough losses: **you needn't kill them all**; don't chase out of the ground. *Jeremy*
+- **R9 The round-1 condition, and the restart.** Restart (P6) when round 1 ends with us still on two fronts, off the
+  chosen ground, or with the opening's key spell lost; not after the losses come.
+
+**What the plan says** (written before round 1, checked again at round 1): the board (R1) in a few lines; the fronts
+and the ground chosen, with why (R2-R4); each member's move and first action in turn order (R5); the barriers and the
+funnel (R6); the first targets (R7); the strategy from section S that the spells follow; the round-1 condition (R9).
+**A plan that names spells but no ground is not a plan.**
+
+**Worked example: Jeremy at the Vaasan breach** (Pools, try 2, nobody dead; the foe sheet in pools-of-darkness.md
+section 3). R1: surrounded, warriors NW and SE with mages behind each. R2: two fronts, unacceptable. R3: a 4-square gap
+in the wall behind us, the width of our front: fall back to it, each member on his turn (a cleric knocked out on the
+way). R5: the magic-user at the wall's north corner, fallback open; Delayed Blast on the north group. R6: the other
+cleric back; Blade Barrier north of the magic-user; the fighters back; a second Delayed Blast north (their casters dead);
+a second Blade Barrier east of the magic-user shredded the warriors on him; the barriers left a 2-square funnel, and
+the enemy ran through it into our fighters. R4: the southern casters couldn't see us and never acted. R8: heal the
+wounded; enough killed, the rest surrendered, casters too.
 
 ## S. Strategies: pick one from the foe sheet
 
@@ -166,7 +225,8 @@ report names the strategy used, so the trial shows which earn their place.
   (1) Resist on the whole party (Resist Fire against fire-casters). (2) Blade Barrier walls keep their melee from
   swarming us (the computer won't step into one). (3) The magic-user destroys them from range with area spells
   (Delayed Blast Fireball, Fireballs, Cones), ours caught under the resist if need be. (4) Enemy casters first.
-  (5) Clerics heal; fighters hold the front. **Round-1 condition:** the walls up where their melee must come through,
+  (5) Clerics heal (P10); fighters hold the front. **The ground first** (section R): the walls and the funnel need a
+  place with one front. **Round-1 condition:** the walls up where their melee must come through,
   and the first area spell begun.
 - **S2 Silence the choir** (trial): **fits** enemy casters standing together (three or more within 1 square of one
   foe), few melee. Silence on the foe beside them likeliest to fail his save (Otto's Dance first where known: a dancer
@@ -188,6 +248,8 @@ report names the strategy used, so the trial shows which earn their place.
 - **S7 No fight** (trial): **fits** any fight the script lets the party avoid: a parley or bluff (Charisma 18 bluffs
   the party into Pools' Steading), a reply, a WAIT, invisibility past it. Read the script's menus (playbook Inbox,
   Player 72) before planning a fight. **Condition:** the script's answer.
+
+**Section R comes first**: the ground and the moves, then the strategy for the spells.
 
 **Choosing (trial): read the foe sheet in this order, first match wins, a second strategy for what's left.**
 1. Can the script avoid it at no cost to the route? **S7.**

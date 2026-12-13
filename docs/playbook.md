@@ -74,6 +74,10 @@ built per game, in this order: the next step needs the one before.
    2026-12-13): each caster's known spells, not the last loadout (Blade Barrier sat unused all day in Pools); the
    strategy from doctrine section S (S1 "wall and burn" is Jeremy's; S2-S7 on trial, 2026-12-13 15:49: the Player needs a number of strategies). **Haste only when
    absolutely necessary** (in Pools it ages every target a year).
+15. **Read the fight before the spells: positions first** (*Jeremy*, 2026-12-13 16:33): before every hard fight, and again
+   at round 1, the whole board, the fronts (never two), the ground (walls at the back and flanks, an opening as wide
+   as the front line), the sight lines, the moves in turn order, the barriers and the funnel, the casters first, and the
+   danger check every round (doctrine sections R and P10). "Up to now, we've been brute forcing it."
 
 ## 1. Making the party
 
