@@ -729,7 +729,14 @@ func cancel_learning() -> void:
 func learn_minutes(table: SpellTable) -> int:
 	var total := 0
 	var top := 0
-	for id in learning_spells() + scribe_pending():
+	# Silver Blades counts a level-0 spell being memorized as level 1 (game.json spell_table memorize_min_level; main
+	# chat 256, Talonius' Silver Blades camp.pas CampSpellPrepTime, read only); scribing doesn't.
+	var least := int(GameData.game().get("spell_table", {}).get("memorize_min_level", 0))
+	for id in learning_spells():
+		var lv := maxi(table.level(id), least)
+		total += lv
+		top = maxi(top, lv)
+	for id in scribe_pending():
 		total += table.level(id)
 		top = maxi(top, table.level(id))
 	if total == 0:
@@ -741,7 +748,10 @@ func learn_minutes(table: SpellTable) -> int:
 ## 15 minutes a spell level come after them (learn_minutes is the whole).
 func learn_study_hours(table: SpellTable) -> int:
 	var top := 0
-	for id in learning_spells() + scribe_pending():
+	var least := int(GameData.game().get("spell_table", {}).get("memorize_min_level", 0))
+	for id in learning_spells():
+		top = maxi(top, maxi(table.level(id), least))
+	for id in scribe_pending():
 		top = maxi(top, table.level(id))
 	if top == 0:
 		return 0

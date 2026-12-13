@@ -77,10 +77,12 @@ static func load_from(game_path: String) -> SpellTable:
 	t.named = named_count()
 	t.class_map = GameData.game().get("spell_table", {}).get("classes", [])
 	var count := int(GameData.game().get("spell_table", {}).get("count", COUNT))
+	# Silver Blades' names are 35 bytes (game.json spell_table name_size; main chat 256), Pool's and Curse's 41.
+	var size := int(GameData.game().get("spell_table", {}).get("name_size", NAME_SIZE))
 	for i in t.named:
-		var p := at + i * NAME_SIZE
-		t.names.append(image.slice(p + 1, p + 1 + mini(image[p], NAME_SIZE - 1)).get_string_from_ascii())
-	var base := at + t.named * NAME_SIZE
+		var p := at + i * size
+		t.names.append(image.slice(p + 1, p + 1 + mini(image[p], size - 1)).get_string_from_ascii())
+	var base := at + t.named * size
 	for i in count:
 		t.entries.append(image.slice(base + i * ENTRY_SIZE, base + (i + 1) * ENTRY_SIZE))
 	for i in range(t.named + 1, count + 1):
