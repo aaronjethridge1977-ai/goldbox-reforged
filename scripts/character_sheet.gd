@@ -76,6 +76,12 @@ const MESSAGE_TIME := 0.7       # lab: a message stays about 0.7 s
 const MAX_ITEMS := 16
 const ID_PRICE := 200           # lab: "FOR 200 GOLD PIECES I'LL IDENTIFY YOUR BANDED MAIL"
 
+
+## The shop's ID price: Pool's and Curse's 200; Silver Blades' 100 (game.json id_price; Talonius' Silver Blades viewchar.pas
+## IdentifyItem, read only: "For 100 gold pieces I'll identify your ...", the purse then the pile paying 100; not filmed).
+static func id_price() -> int:
+	return int(GameData.game().get("id_price", ID_PRICE))
+
 var _people: Array[PartyMember] = []
 var _index := 0
 var _title := ""
@@ -1815,7 +1821,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_pick = 1
 			elif choice == "ID":
 				_pending = "id"
-				_question = "FOR %d GOLD PIECES I'LL IDENTIFY YOUR %s" % [ID_PRICE, item_label(it).to_upper()]
+				_question = "FOR %d GOLD PIECES I'LL IDENTIFY YOUR %s" % [id_price(), item_label(it).to_upper()]
 				_mode = "confirm"
 				_pick = 1
 			elif choice == "USE" and in_combat:
@@ -1933,9 +1939,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					# GAME.OVR 0x2300B-0x23088: the purse pays if it is worth 200 gold (rounded, 0x238F8), else the
 					# shop's pile if it is, else NOT ENOUGH MONEY (main chat 144, DOSBox check 565: check 152's start,
 					# POOL, ARN's purse empty: the ID went through, the pile 200 gold less).
-					var paid := m.pay_gold_in_shop(ID_PRICE)
-					if not paid and in_shop and shop_pile.size() >= 5 and CoinPile.gold_of(shop_pile) >= ID_PRICE:
-						shop_pile = CoinPile.set_gold(shop_pile, CoinPile.gold_of(shop_pile) - ID_PRICE)
+					var paid := m.pay_gold_in_shop(id_price())
+					if not paid and in_shop and shop_pile.size() >= 5 and CoinPile.gold_of(shop_pile) >= id_price():
+						shop_pile = CoinPile.set_gold(shop_pile, CoinPile.gold_of(shop_pile) - id_price())
 						paid = true
 					if not paid:
 						_mode = "id_reply"
