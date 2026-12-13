@@ -2161,7 +2161,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		magic.reveal(am)
 		ac = magic.armour(tm, ac)
 		bonus = magic.hit_bonus(am, tm)
-		if CombatSpells.held(tm):
+		if CombatSpells.held(tm) and a.attacks > 0:     # the slaying blow is one of its attacks (RollAttacks)
 			a.attacks = 0
 			a.ctr = 0
 			a.ctr2 = 0

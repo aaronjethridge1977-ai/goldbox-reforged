@@ -2122,7 +2122,11 @@ func _aim_why(j: int) -> String:
 		return why
 	if not _combat.touching(_combatants[me], _combatants[j]):
 		return "OUT OF RANGE"
-	return "" if _combatants[me].attacks > 0 else "NO ATTACKS LEFT"
+	# TARGET is offered whatever the attacks left (both games' AimTargetMenu: in reach and another figure); with none
+	# the blow rolls nothing and the turn ends (MakeAttack's attack count test, then EndActions; Talonius' Pool v1.3
+	# and Curse cbtacts.pas, read only). Combat Chat 153, DOSBox dx153a (4.34 A538, draw 3035): a slowed FAELAR with
+	# no attack this round was offered TARGET on a helpless minotaur and his turn ended; ours offered none.
+	return ""
 
 
 ## Why a spell's aim can't TARGET where it is ("" if it can): a figure walked to with NEXT / PREV by the in-sight
