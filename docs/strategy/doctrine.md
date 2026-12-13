@@ -19,12 +19,21 @@ that only one game needs moves there, its id kept as a pointer so the core's cit
 - **P4 Every member's turn counts:** nobody idle while a foe that deserves his spell or blow stands. *Jeremy*
 - **P5 Spend in proportion to the threat:** weapons on the weak, spells on the dangerous, consumables on what spells
   can't cover; a won fight that cost the next fight's spells is a loss deferred. *Jeremy* (2026-12-01 19:34, 20:01)
+  **Where a rest follows, P9 replaces this** (Jeremy, 2026-12-13): P5's thrift is for stretches with no rest before the
+  next hard fight.
 - **P6 Reload is a tactic:** save at a hard fight's door with spells whole; reload the moment a try is clearly lost (a
   death, a drain, the opening failed). *Jeremy* (playbook "Reload is a tactic"; poolrad Inbox 2026-12-01 19:28)
   A reloaded death is a loss, not a stop; stop for review after five losses at one fight, or at a death that would
   stand. *Jeremy* (Decisions 2026-12-03 11:55)
+  **Fail fast** (*Jeremy*, 2026-12-13, through the Lead): **stop a try at the first death**; a set fight allows **up to 5
+  round-1 restarts, each with a new seed** (the same seed replays the same round 1 in DOSBox), counted apart from tries.
+  Restart when round 1 misses the plan's opening condition (the strategy's, section S). Why: Jeremy drops a bad
+  opening in seconds; at Dracandros the Player played 61% of its losing dice after a member was down
+  (`human-pace-curse.md`).
 - **P7 Haste ages (Pool; moved):** where Haste ages its targets, Haste only where the game's file says. The rule and
   each game's line: poolrad.md section 4 ("Rules moved from the doctrine"); Curse's Haste ages nobody (curse.md section 4).
+  **Haste only when absolutely necessary** (*Jeremy*, 2026-12-13): in Pools of Darkness it ages every target a year
+  (*seen* in camp, Player 163; in a fight: open).
 - **P8 No timer wins (Jeremy, 2026-12-04 13:10):** a fight ended by the original's 15 rounds without a blow (Curse cbtacts MakeAttack / combat.pas EndOfRound) is never a tactic and never counts as a win, even if the game scores it won (Player 120: Tyranthraxus untouched, the ending ran).
 
 ## Layer 1: combat in Gold Box AD&D (1st edition as the engine plays it)
@@ -138,6 +147,53 @@ them).
   thri-kreen). *book*
 - **E12 Talk first** (intelligent bands, patrols): PARLAY, then ABUSIVE scares off the nasty ones, NICE passes the
   neutral; some bands have words or answers that avoid the fight (each game's file). *book*
+- **P9 Spend the spells when a rest is coming** (*Jeremy*, 2026-12-13 13:39, through the Lead): when a rest is possible
+  before the next hard fight, **every caster empties his attack spells on the enemy from round 1**: no casters on
+  GUARD, no melee grinds while a spell is left. Hoard only where no rest is possible (Pools' areas that refuse REST,
+  a wave fight's later waves). This replaces P5's thrift and X4's "trash fights take no spells" wherever a rest follows.
+
+## S. Strategies: pick one from the foe sheet
+
+A set fight's plan names **one strategy, chosen from the foe sheet** (the monster records: numbers and kinds, their
+spells, magic resistance, immunities, saves, what they see), says which sheet lines chose it, and states **the
+round-1 condition** that, missed, means a restart (P6). Strategies are selected, never a default (*Jeremy*,
+2026-12-13 15:38). **S1 is decided; S2-S7 and the order of choice are the guide's proposal, for Jeremy.**
+
+- **S1 Wall and burn** (*Jeremy*, 2026-12-13): **fits** many melee foes plus enemy casters, little magic resistance.
+  (1) Resist on the whole party (Resist Fire against fire-casters). (2) Blade Barrier walls keep their melee from
+  swarming us (the computer won't step into one). (3) The magic-user destroys them from range with area spells
+  (Delayed Blast Fireball, Fireballs, Cones), ours caught under the resist if need be. (4) Enemy casters first.
+  (5) Clerics heal; fighters hold the front. **Round-1 condition:** the walls up where their melee must come through,
+  and the first area spell begun.
+- **S2 Silence the choir** (proposed): **fits** enemy casters standing together (three or more within 1 square of one
+  foe), few melee. Silence on the foe beside them likeliest to fail his save (Otto's Dance first where known: a dancer
+  rolls 1), then blows and missiles on the silenced. Sources: the primers' rule 3 (*code*, lookups.md 2026-12-12).
+  **Round-1 condition:** Silence landed (the carrier failed).
+- **S3 Hold and cut** (proposed): **fits** a few strong humanoids or monsters with no hold immunity and low magic
+  resistance (Pools' Vaasan warriors). Hold Person (humanoids) or Hold Monster first, then the fighters kill the
+  held (a held figure dies to one blow: P1). **Round-1 condition:** most of the dangerous held.
+- **S4 Steel** (proposed): **fits** high magic resistance or spell immunity (drow, Pets of Kalistes 85%, Bane minions
+  against death and charm; Gothmenes' no-magic fight). Buff in camp and at the door (Bless, Prayer, Resist),
+  fighters and missiles carry the fight; spells only at foes without the resistance. **Round-1 condition:** the line formed, buffs up.
+- **S5 Head first** (proposed): **fits** one foe whose fall decides the fight (a boss, a gaze, the source of most of
+  the damage: the medusa beside Dexam, Dracandros behind his globe). Every round-1 action that can reach him goes at
+  him; the rest by the strategy that fits the guard. **Round-1 condition:** he is down, held or disabled; if not,
+  restart (Jeremy restarted Dracandros four times in round 1).
+- **S6 Hold the door** (proposed): **fits** undead hordes, waves, save-or-die gazes or breath. Fight at a choke where
+  few reach us, the best savers in front (playbook Inbox, Player 97), mirrors against gazes, clerics TURN; area spells
+  into the choke. **Round-1 condition:** the line at the choke, nobody outside it.
+- **S7 No fight** (proposed): **fits** any fight the script lets the party avoid: a parley or bluff (Charisma 18 bluffs
+  the party into Pools' Steading), a reply, a WAIT, invisibility past it. Read the script's menus (playbook Inbox,
+  Player 72) before planning a fight. **Condition:** the script's answer.
+
+**Choosing (proposed): read the foe sheet in this order, first match wins, a second strategy for what's left.**
+1. Can the script avoid it at no cost to the route? **S7.**
+2. Does one foe decide the fight? **S5** against him, then 3-6 for the rest.
+3. Magic resistance about 50% or more, or immunity to the spells planned? **S4** (spells only at the rest).
+4. Many melee foes plus casters, little resistance? **S1.**
+5. Casters bunched, few melee? **S2.**
+6. A few strong figures that can be held? **S3.**
+7. Undead, waves, gazes or breath? **S6.**
 
 ## Expedition (before and between fights)
 
@@ -153,6 +209,9 @@ them).
   2026-12-06) + *code* (Talonius' Pool v1.3, read only: the arena places the foes at the encounter's current distance,
   0-2, each approach takes one off); **to check in the original** (DOSBox: the same encounter fought at once and after
   WAIT; Player 135 has it open).
+- **X6 Review every caster's whole spell list before every set fight** (*Jeremy*, 2026-12-13, through the Lead):
+  each caster's **known spells**, not the last fight's loadout, against the foe sheet; memorize for the strategy
+  chosen (section S). Blade Barrier sat unused all day in Pools because nobody did.
 - **X5 Consumables per trip:** each stretch carries the Lead's budget; the endgame's consumables are kept for it. The
   budgets live in each game's file and the stretch's plan (Pool's party A: poolrad.md section 4; Silver Blades:
   `silver-blades-plan.md`). *Jeremy* (Gold Box Guide 13) + the Lead (2026-12-01 20:01)

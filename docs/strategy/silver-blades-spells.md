@@ -44,6 +44,15 @@ learning and memorizing: `silver-blades-plan.md` section 4.
    *code* (the Silver Blades rebuild: damage clears the cast-allowed byte the monsters' spell choice checks) + *seen*
    (Player 161, the Dreadlord, d11: all 17 down, nobody dead; the Lead 2026-12-12 15:11)
 
+**Jeremy's standing rules** (2026-12-13, through the Lead; doctrine P6, P9, X6 and section S)
+- **Spend the spells when a rest follows:** every caster empties his attack spells from round 1; no casters on GUARD, no
+  melee grinds. Hoard only where no rest is possible before the next hard fight.
+- **Before every set fight, every caster's whole spell list against the foe sheet**, not the last fight's loadout, and
+  **one strategy chosen from the sheet** (doctrine section S: S1 "wall and burn" for many melee foes plus casters with
+  little magic resistance; the others proposed).
+- **Fail fast:** a try stops at the first death; up to 5 round-1 restarts a set fight, each with a new seed.
+- **Haste only when absolutely necessary:** whether Silver Blades' Haste ages is open (guide → combat, 2026-12-12).
+
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** (2026-12-12: the party went in with 18 empty.)
 2. **What do the casters know but haven't memorized?** Read each book and scroll against the fight ahead

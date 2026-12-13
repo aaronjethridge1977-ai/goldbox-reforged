@@ -38,6 +38,15 @@ for each spell level: `curse.md` section 2a. Curse's halls cost 1,000 gold a lev
    untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
    *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
 
+**Jeremy's standing rules** (2026-12-13, through the Lead; doctrine P6, P9, X6 and section S)
+- **Spend the spells when a rest follows:** every caster empties his attack spells from round 1; no casters on GUARD, no
+  melee grinds. Hoard only where no rest is possible before the next hard fight.
+- **Before every set fight, every caster's whole spell list against the foe sheet**, not the last fight's loadout, and
+  **one strategy chosen from the sheet** (doctrine section S: S1 "wall and burn" for many melee foes plus casters with
+  little magic resistance; the others proposed).
+- **Fail fast:** a try stops at the first death; up to 5 round-1 restarts a set fight, each with a new seed.
+- **Haste only when absolutely necessary:** Curse's Haste ages nobody (curse.md section 4), but it stays a pivotal-round spell.
+
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** And what do the casters know but haven't memorized?
 2. **Which spell beats each foe here, and which fail?** Section 9. **And a foe sheet from the monster records before every set fight:** sees invisible, immunities (hold,

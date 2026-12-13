@@ -77,6 +77,12 @@ pp.5-8). *book* (Pool's list: to compare when its sources are set beside these.)
 
 ## 1. The party
 
+**Jeremy's standing rules for every party (2026-12-13, through the Lead; the playbook's method 4, 8, 12-14):** all six
+abilities at the race and class maximum from the start (creation or save edit; check what the game recalculates);
+train at every hall until it says "not enough experience" (nobody leaves purple); spend the spells when a rest
+follows; the whole spell list against the foe sheet and a strategy chosen (doctrine S) before every set fight; fail
+fast (first death; up to 5 round-1 restarts with new seeds); Haste only when absolutely necessary.
+
 **Allowed races and classes** *book* (Manual pp.4, 23)
 
 | Race | Single classes | Multi-classes |

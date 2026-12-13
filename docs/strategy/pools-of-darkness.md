@@ -70,6 +70,15 @@ party's own members and spells cast are re-memorized on REST. *players*
 
 ## 1. The party
 
+**Jeremy's standing rules for every party (2026-12-13, through the Lead; the playbook's method 4, 8, 12-14):** all six
+abilities at the race and class maximum from the start (creation or save edit; check what the game recalculates);
+train at every hall until it says "not enough experience" (nobody leaves purple); spend the spells when a rest
+follows; the whole spell list against the foe sheet and a strategy chosen (doctrine S) before every set fight; fail
+fast (first death; up to 5 round-1 restarts with new seeds); Haste only when absolutely necessary.
+**Done for this party:** the maxed abilities at 11:45 (Player 166). **Where to train** (*seen*, the Lead 2026-12-13):
+**Limbo's TRAIN can't be reached from the Realms; the Hill Giant Steading's hall trains free.** Charisma 18 (now
+every member's maximum where the class allows) bluffs the party into the Steading without the giants' fight.
+
 **Our party (decided: Jeremy, 2026-12-12; ideas' Decisions):** GARRET (fighter 15), KELVAN (ranger 14), NESSA
 (magic-user 15), TOMAS and ALWYN (clerics 15), imported from Silver Blades (Player 162's final save), and **a new human
 fighter made in Pools** (1,500,001 XP: fighter 14) carrying DURGIN's Scimitar +5, Plate Mail +4, Girdle of Giant
@@ -283,11 +292,11 @@ passwords in `.lab`)
    dimension (section 4). The huntsman's answer is PHLAN or NO ONE; the farmhouse's bodies (1) spare a surprise; save
    the crossroad's storekeeper for his +3 gear and potions of speed.
 3. **Thar** (pp.18-19): Ruoln is Kimarr; Bostell (9) helps in the last fight; please Sasha at 20.
-4. **Vala** (p.20): tell the hill giants you are there for the "Silver Lady"; take Vala along or the giants fight.
+4. **Vala** (p.20): tell the hill giants you are there for the "Silver Lady"; take Vala along or the giants fight. **Leaving Vala's cave doesn't fail the quest** (the Lead, 2026-12-13, from Players 166-167); the Vaasan warriors fall to Hold Person and one blow each (primer section 9).
 5. **Tyr** (pp.21-22): chase the guard at once; erase the hand after the vampire priest (a blessing); leave the plunder
    at 9 (the curse); don't kill Laurellin or Brimwulf; the ritual's third option (Journal entry 11) means fewer
    elementals.
-6. **The Steading** (pp.23-24): bluff in as mercenaries; train free at 6; Kardal's tip (beat the cloud giants at 10)
+6. **The Steading** (pp.23-24): bluff in as mercenaries (**Charisma 18 bluffs the party in without the giants' fight** (the Lead, 2026-12-13, from Players 166-167)); train free at 6 (**the training for this stretch: Limbo's can't be reached from the Realms**); Kardal's tip (beat the cloud giants at 10)
    opens the inner steading; buy or sell at the store (23) or lose money. **The Fire Giant Cave** (pp.25-26): never
    wear Ungleow's ring; throw the skull's ring down the endless corridor.
 7. **The Aerie** (pp.27-28): a key in each nest; burning the dragon bodies (14) stops a new dracolich but draws dragons.

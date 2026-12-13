@@ -31,7 +31,10 @@ built per game, in this order: the next step needs the one before.
 3. **Chart it:** every treasure and reward with its XP, by area (`strategy/poolrad-treasure-xp.md`); what's hidden and
    how it's found (Pool: 15 finds with SEARCH on; answers such as OPEN, HAUGHTY); the random bands' XP and loot (the
    hunting list, `strategy/poolrad-hunting.md`: they grow with PARTY_STRENGTH and rarely pay). *code*
-4. **The party spec** (*Jeremy*, 2026-11-28 19:48, 2026-11-29 09:52): CON 15+ and maximum first-level HP, by MODIFY,
+4. **The party spec** (*Jeremy*, 2026-12-13 13:08, through the Lead; **replaces the CON-only spec below**): **every
+   party starts with all six abilities at the race and class maximum** (by creation or a save edit), checked from the
+   saved records, and the Player checks what the game recalculates (HP, slots, saves). Done for Pools' party at 11:45
+   (Player 166). Earlier spec, kept for the record: (*Jeremy*, 2026-11-28 19:48, 2026-11-29 09:52): CON 15+ and maximum first-level HP, by MODIFY,
    nothing else (this is the exception to "don't inflate" in section 1: HP is what parties run short of); checked from
    the saved records. Multi-class members run at about half the experience and HP of the single-classes in the early
    tiers: plan the front line on single-classes.
@@ -47,6 +50,9 @@ built per game, in this order: the next step needs the one before.
 8. **When a fight keeps being lost, in this order:** is the party at the marker's floor? Is anything left behind (the
    save against the chart; the gear and spell plans, steps 10-11: is everyone wearing the plan's best and memorizing the plan's spells)? Are the tools right (Pool: clouds that never expired, a rest that left the slots empty)?
    Only then the tactics, with Jeremy's review of the films. *seen* (party A, 2026-11-29)
+   **Fail fast** (*Jeremy*, 2026-12-13): a try stops at the first death; a set fight allows up to 5 round-1 restarts,
+   each with a new seed, counted apart from tries (doctrine P6). **Change the plan after two losses**, and stop for the
+   Lead after three failed changes (the trial stuck rule).
 9. **Experience comes from treasure, then fights, then (a little) bands** (section 6): bands only to close a small gap.
 10. **The equipment plan, at the start of every game** (*Jeremy*, 2026-12-04 21:15): list every item the game holds (its
    fixed treasure, shop stocks and rewards, from the item records and scripts; walkthroughs fill gaps) and plan who wears
@@ -59,6 +65,15 @@ built per game, in this order: the next step needs the one before.
    (scrolls to find or buy, and where), what to memorize for each tier and each hard fight, and what each one does to
    the game's known foes. Learned in Curse: neither magic-user knew Cloudkill, which kills or forces a save on every
    foe of level 6 or less and can't touch a party of level 7 or more.
+12. **Train first, and keep training** (*Jeremy*, 2026-12-13): at every hall, train until it says "not enough
+   experience"; **nobody leaves a hall with a purple name** (ready to train).
+13. **Spend the spells when a rest is coming** (*Jeremy*, 2026-12-13): every caster empties his attack spells from
+   round 1 when a rest is possible before the next hard fight; no casters on GUARD, no melee grinds; hoard only where
+   no rest is possible (doctrine P9).
+14. **Before every set fight: the whole spell list against the foe sheet, and a strategy chosen from it** (*Jeremy*,
+   2026-12-13): each caster's known spells, not the last loadout (Blade Barrier sat unused all day in Pools); the
+   strategy from doctrine section S (S1 "wall and burn" is Jeremy's; the rest are proposed). **Haste only when
+   absolutely necessary** (in Pools it ages every target a year).
 
 ## 1. Making the party
 

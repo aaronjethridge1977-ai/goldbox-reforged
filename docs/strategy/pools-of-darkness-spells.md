@@ -30,6 +30,8 @@ rest before the first fight (*seen*, Player 163).
    magic-user spells of 3rd level and up: BEGINS CASTING, then the aim later in the round (Silver Blades: a member hit
    before his turn gets no CAST that round). At once: magic-user 1st and 2nd level, Dimension Door, Globe of
    Invulnerability, Delayed Blast Fireball, Power Word Stun, Mind Blank, Power Word Blind, Power Word Kill, and Heal.
+   **Seen in Pools: a higher-level spell's aim opens on the caster's next action, not at once** (the Lead, 2026-12-13, from Players 166-167): count
+   that delay in every round-1 plan (aim where the foes will be, and expect the caster to be a target meanwhile).
 2. **Bless, and Mass Invisibility cast in a fight, skip every member a foe is touching.** Bless before the lines meet;
    Mass Invisibility on the doorstep covers everyone, with no time limit (Silver Blades' rule).
 3. **Prayer and Silence are auras on their carrier.** Prayer sits on the caster: everyone within 6 squares of him gets
@@ -44,7 +46,8 @@ rest before the first fight (*seen*, Player 163).
    passes both.
 5. **No ally inside an area spell:** Fireball (indoors only the three squares in each screen corner are safe from a
    centred blast; outdoors a little smaller), Ice Storm, Cloudkill, Lightning Bolt's 8-square line (it bounces back off
-   walls), Meteor Swarm's path, Blade Barrier's ring, Death Spell and Power Word Kill's areas.
+   walls), Meteor Swarm's path, Blade Barrier's ring, Death Spell and Power Word Kill's areas. **Cone of Cold starts at
+   the caster** and passes through our own figures: keep allies off its lines (the Lead, 2026-12-13, from Players 166-167) + *code* (lookups.md).
 6. **A held member dies to the next blow** (Silver Blades): hold or kill the holders first.
 7. **Know the passage:** most magic items, scrolls and wands among them, are destroyed going between the Realms and an
    outer dimension. **Spend the scrolls before a passage, or store them with Elminster, and copy the ones worth
@@ -53,6 +56,15 @@ rest before the first fight (*seen*, Player 163).
    casters, **spread the damage:** one hit or one missile per caster, area spells on the groups, Magic Missile on the
    untouched, rather than killing them one at a time. Hitting a caster after BEGINS CASTING is usually too late.
    *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
+
+**Jeremy's standing rules** (2026-12-13, through the Lead; doctrine P6, P9, X6 and section S)
+- **Spend the spells when a rest follows:** every caster empties his attack spells from round 1; no casters on GUARD, no
+  melee grinds. Hoard only where no rest is possible before the next hard fight.
+- **Before every set fight, every caster's whole spell list against the foe sheet**, not the last fight's loadout, and
+  **one strategy chosen from the sheet** (doctrine section S: S1 "wall and burn" for many melee foes plus casters with
+  little magic resistance; the others proposed).
+- **Fail fast:** a try stops at the first death; up to 5 round-1 restarts a set fight, each with a new seed.
+- **Haste only when absolutely necessary:** in Pools it ages every target a year (in camp: *seen*; in a fight: open).
 
 **The check** (section 8; section 9 for the foes)
 1. **Every spell slot filled?** At this level the slots are many: 18 were empty at the Golden Warrior.
@@ -109,7 +121,7 @@ Durations from the game's table (minutes).
 | Strength | MU 2 | 60 a level (camp only) | |
 | Enlarge | MU 1 | 10 a level | stronger with the caster's level |
 | Resist Fire / Resist Cold | C 2 / C 1 | 10 a level | half damage, saves +3 *book*; Ice Storm ignores Resist Cold |
-| Protection from Fire (druid 3) | | **until used up or dispelled** (a 0 duration is permanent: *code*) | a ranger gets the druid's form: it soaks 12 HP a level of fire, then ends; others get Resist Fire's *code* + *book* |
+| Protection from Fire (druid 3) | | **until used up or dispelled** (a 0 duration is permanent: *code*) | a ranger gets the druid's form: it soaks 12 HP a level of fire, then ends; others get Resist Fire's *code* + *book*; **Protection from Fire and Resist Fire don't stack**; the soak works only on a ranger (the Lead, 2026-12-13, from Players 166-167) |
 | Protection from Normal Missiles | MU 3 | 10 a level | |
 | Protection from Evil 10' (cleric) | C 4 | 10 a level | the long party buff against evil foes |
 | Protection from Evil | C 1 / MU 1 | 3 / 2 a level | +2 AC and saves against evil attackers |
@@ -129,7 +141,7 @@ Durations from the game's table (minutes).
 | Haste (MU 3) | 3 + 1 a level | the caster's level of members; **ages every target a year when cast in camp** (*seen*, Player 163, Phlan; reloaded; the Journal says a year, and the rebuild's Haste routine misled the first answer); in a fight: **open**. Never cast it in camp |
 | Bless (C 1) | 6 | before contact |
 | Prayer (C 3) | 1 a level | an aura from the caster, 6 squares (rule 3) |
-| Blade Barrier (C 6) | 3 a level | a ring of blades, 8d8 to any who enter *book*: put it where they must come through |
+| Blade Barrier (C 6) | 3 a level | **4 squares; 8d8 a turn to any figure inside; a made save avoids it; the computer won't step into it** (the Lead, 2026-12-13, from Players 166-167): **best as a wall** across the way their melee must come (doctrine S1, "wall and burn"); not an attack on a crowd already in contact |
 | Spiritual Hammer (C 2) | 1 a level | |
 | Dispel Evil (C 5) | 1 a level | against summoned evil |
 | Slow (MU 3) | 3 + 1 a level | the caster's level of foes |
@@ -139,7 +151,7 @@ Durations from the game's table (minutes).
 | Spell | Takes | Rules |
 |---|---|---|
 | **Hold Monster** (MU 5) | up to 4 of any kind | Silver Blades: save -3 on one target, -1 on two: one target for the best odds |
-| Hold Person (C 2 / MU 3) | up to 3 / 4 | no creature-type test in SpellHold (*code*); target selection not fully traced: Combat to confirm |
+| Hold Person (C 2 / MU 3) | up to 3 / 4 | no creature-type test in SpellHold (*code*); target selection not fully traced: Combat to confirm; **works on the Vaasan warriors**, and a held one dies to one blow (the Lead, 2026-12-13, from Players 166-167) |
 | Hold Animal (druid 3) | normal and giant animals only | *book* |
 | **Power Word Stun / Blind / Kill** (MU 7 / 8 / 9) | one / one / about 120 HP of foes | **at once, no save**: Stun by current HP (Silver Blades: 30 or less 4d4 rounds, 60 2d4, 90 1d4, above 90 nothing); Blind strikes one blind; Kill slays foes worth about 120 HP *book* |
 | Otto's Irresistible Dance (MU 8) | one (touch) | its AC 4 worse and every save against magic failed: then the rest of the spells land *book* |
@@ -162,12 +174,12 @@ Durations from the game's table (minutes).
 | Fireball (MU 3) / Delayed Blast (MU 7) | level d6, save half | Delayed Blast passes both globes, at once |
 | Lightning Bolt (MU 3) | level d6, save half | 8 squares, bounces off walls |
 | Ice Storm (MU 4) | 3d10, no save | full damage through Resist Cold; passes a Minor Globe |
-| Cone of Cold (MU 5) | grows with level, save half | |
+| Cone of Cold (MU 5) | grows with level, save half | **starts at the caster** (keep allies off its lines); **drow magic resistance shrugged it off** (the Lead, 2026-12-13, from Players 166-167) |
 | Meteor Swarm (MU 9) | 10-40 to anything in the path | four spheres *book* |
 | Flame Strike (C 5) | 6d8 on a failed save | *book* |
 | Disintegrate (MU 6), Flesh to Stone (MU 6) | one target, a save | magic resistance may stop them |
 | Harm (C 6) | leaves a living foe 1-4 HP | touch |
-| Slay Living (C 5), Destruction (C 7) | death (Slay Living: 2d8+1 on a save) | |
+| Slay Living (C 5), Destruction (C 7) | death (Slay Living: 2d8+1 on a save) | **Slay Living failed twice on level-18 fighters** (they save well): not on high-level fighters (the Lead, 2026-12-13, from Players 166-167) |
 
 ## 6. Healing and the rest
 
@@ -222,7 +234,9 @@ From the Journal's bestiary (pp.15-18) and the Cluebook as summarised in `pools-
 | Greater margoyles | magic weapons | plain weapons |
 | Giant cockatrices, medusae, basilisks | mirrors; Hold Monster; Cloudkill on the small | |
 | Walking trees | | confusion (immune) |
-| Drow (mages, priests, driders) | Globe of Invulnerability; Prayer and protections first (the Testing Ground's 4th trial); charge the casters; Death Spell on driders (Silver Blades) | Hold Person on driders |
+| Drow (mages, priests, driders) | **melee and missiles** (doctrine S4, "steel": their magic resistance shrugged off a Cone of Cold (the Lead, 2026-12-13, from Players 166-167)); Globe of Invulnerability; Prayer and protections first (the Testing Ground's 4th trial); charge the casters; Death Spell on driders (Silver Blades) | Hold Person on driders; **damage spells that check magic resistance** |
+| **Vaasan warriors** (Vala vs. Vaasa) | **Hold Person, then one blow each** (doctrine S3) (the Lead, 2026-12-13, from Players 166-167) | |
+| **High-level fighters** (level 18) | holds, blows, area damage | **Slay Living** (failed twice: they save well) (the Lead, 2026-12-13, from Players 166-167) |
 | The gelt (Manshoon's Tower) | invisible members are spared its gaze; Power Word Blind; Traned's silver shield turns it back | |
 | Manshoon | strike his book | missiles (immune) |
 | Red and black dragons, the dracolich, Thorne | Resist Fire (red); Hold Monster; Ice Storm and Cone of Cold on the red | fire on the red |

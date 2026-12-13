@@ -9,6 +9,12 @@ Lead folds them in daily.
 
 ## 1. The party
 
+**Jeremy's standing rules for every party (2026-12-13, through the Lead; the playbook's method 4, 8, 12-14):** all six
+abilities at the race and class maximum from the start (creation or save edit; check what the game recalculates);
+train at every hall until it says "not enough experience" (nobody leaves purple); spend the spells when a rest
+follows; the whole spell list against the foe sheet and a strategy chosen (doctrine S) before every set fight; fail
+fast (first death; up to 5 round-1 restarts with new seeds); Haste only when absolutely necessary.
+
 - **The guide's example party** (Jeremy, 2026-11-20): human fighter, dwarf fighter/thief, two human clerics, elf
   fighter/magic-user, human magic-user (guide section 1).
 - **The comparison party** the Player lane uses for the Stage 1 match: ARN (fighter), BRAM (fighter), CEDRIC (cleric),
