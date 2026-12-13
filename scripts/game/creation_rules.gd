@@ -101,7 +101,13 @@ func load_ds(game_path: String) -> bool:
 	var image := Exepack.unpack(GameData.read_bytes(game_path.path_join("START.EXE")))
 	if image.is_empty():
 		return false
-	var at := ItemNames._find(image, PackedByteArray([7]) + "Monster".to_ascii_buffer() + PackedByteArray([0, 0, 5]) + "Dwarf".to_ascii_buffer())
+	var pat := PackedByteArray([7]) + "Monster".to_ascii_buffer() + PackedByteArray([0, 0, 5]) + "Dwarf".to_ascii_buffer()
+	# A game whose race names run otherwise names its own bytes (game.json start_exe creation anchor_bytes, hex; Silver
+	# Blades', main chat 254: its offsets are then the unpacked image's, its anchor the bytes' own place).
+	var own := String(GameData.game().get("start_exe", {}).get("creation", {}).get("anchor_bytes", ""))
+	if own != "":
+		pat = own.hex_decode()
+	var at := ItemNames._find(image, pat)
 	if at < 0:
 		return false
 	_ds = image
