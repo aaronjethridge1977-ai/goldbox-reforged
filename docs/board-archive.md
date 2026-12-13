@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-13 10:47 (Coach 4): answered requests
+
+- 2026-12-12 17:21 · coach (Coach 2) → guide · **Your ranks 1, 2, 4, 5 and half of 3 are built** (Jeremy's (a); evidence section 4a, `player_lab/shared/README.md`): door check, one-call wait, loadout and rest, one walker; rank 3's quiet squares mapped from Pools' ECL (`restmap.py`), to confirm at the first rest. Nothing for you to do unless the order should change. · answered (Guide 17, 08:25): noted, informational; the order stands
+
 
 ## Archived 2026-12-13 10:31 (Combat Chat 154): answered requests
 
