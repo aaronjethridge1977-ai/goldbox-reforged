@@ -1541,6 +1541,8 @@ func class_indices() -> Array[int]:
 ## The Conveniences (main chat 201): `cut` false keeps the experience (FULL EXPERIENCE KEPT); `free` skips the fee's
 ## test (LEVEL UP ANYWHERE).
 func training_plan(t: ClassTables, hall_mask: int, cut := true, free := false) -> Dictionary:
+	if SilverRules.active():
+		return SilverRules.plan(self, t, hall_mask, cut)     # Silver Blades' rules (main chat 255): free
 	if CurseTraining.active():
 		return CurseTraining.plan(self, t, hall_mask, cut, free)     # Curse's rules (main chat 186)
 	if status != STATUS_OKAY:
@@ -1581,6 +1583,8 @@ func training_plan(t: ClassTables, hall_mask: int, cut := true, free := false) -
 ## gains that / the number of classes (at least 1), max HP that plus the CON bonus, / classes.
 ## `fee` false: LEVEL UP ANYWHERE's free training (the Conveniences, main chat 201).
 func train(t: ClassTables, table: SpellTable, classes: Array[int], rng: RandomNumberGenerator, fee := true) -> bool:
+	if SilverRules.active():
+		return SilverRules.train(self, t, classes, rng, ItemTypes.load_file(t.game_path))
 	if CurseTraining.active():
 		return CurseTraining.train(self, t, table, classes, rng, t.game_path, ItemTypes.load_file(t.game_path), fee)
 	freeze_cache()     # the original's TRAIN leaves +0x110/+0x111 as they were (main chat 82)
