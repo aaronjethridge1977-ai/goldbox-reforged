@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 255: no new checks; P185's roof name; Silver Blades item 3's class rules and training match (lab only)
+
+- **P185 / P197 (Curse, QoL):** areas.json `parts` name a rectangle of a map; Curse 5:51's roof (x 0-3, y 0-3) is
+  WIZARD'S TOWER ROOF, its own automap map and title (2638cbb0).
+- **Silver Blades' load-time class rules** (scripts/game/silver_rules.gd; game.json class_rules): party A's six Curse
+  imports and a lab paladin and ranger byte for byte as the original's saves after ADD CURSE; the Player's saves A-J (63
+  members) unchanged but save B's ALWYN, whose stale slots the original's own load also redoes (DOSBox: B loaded, saved
+  as J). **Training** as the original's (DOSBox: a made dwarf fighter 8 / thief 13 trains both classes at once, record
+  byte for byte). The fight's XP bonus at a cleric's Wisdom 15: code only. docs/silver-blades-changes.md section 11.
+- Coverage: 1299, 1300 and Combat's newly sealed 1301 run (`data/c255/pos/cov230/`); `rank255.txt` against
+  `rank254.txt`: only rises (ECL3.18 537 -> 560, ECL3.16 736 -> 757 instructions), no new lines. **`curse_list75.txt`
+  (605: 1301 added).**
+
 ## Chat 254: no new checks; Silver Blades' MOVE, the Curse import, a new game's start and the backdrop match (lab only); P161 built
 
 - **Silver Blades' MOVE (the Lead's ruling, match):** the walking menu MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; Left /
