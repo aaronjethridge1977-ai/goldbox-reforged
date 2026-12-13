@@ -4,6 +4,22 @@ The Coach writes one before each Player run, newest first: the slots, the plan a
 buffs timed for the walk, the gear. The Player reads it at the run's start; the tools are in
 `~/gbr/player_lab/shared/` (README there).
 
+## Before Player 168 (Pools; Coach 3, 2026-12-13 08:10)
+
+**The tools (if `player_lab/coach3/install.sh` has run: the board's Coach line says so).** Call the shared `rest.py`
+directly, no wrapper: Player 163's three Pools fixes are in `camp.py` (a loadout line with a ';' splits on ';'; KEEP
+on leaving the grimoire; Pools' free-slot line), and `rest.py` no longer waits 300 s and reports 'broken' after every
+Pools FIX and REST (each rest call: ~20-40 s instead of ~325). A `rests.json` from Players 164-165 holds false breaks:
+start a fresh `--state` file. `rest.py --reload SLOT` now boots Pools. `door.py learn` finds spells past the CAST
+page's first screen; Pools ids added: GLOBE OF INVULNERABILITY 57, PROTECTION EVIL, 10' RADIUS 45 (on the caster
+only: `door.py check` should name the caster's buff, not each member's).
+
+**Rests (*code*, to confirm):** a rest shorter than the area's check period makes no roll (`restmap.py ECL1.DAX
+<block> --set VAR=VAL` with the save's quest values: `opx.g().mem.ecl(0xVAR, 1)`). Overland: under 480 min; the Keep
+before [0123] = 1: under 450 min. When the queue needs longer, two shorter rests. Note it in the ledger's rest row.
+
+**KPI 7:** at each new Cluebook page, `ledger.py start LEDGER page:N`, so the hours split by page.
+
 ## Before the first Pools of Darkness run (Coach 2, 2026-12-12 17:20)
 
 **Blocker first:** `tools/original_player/orig.py` has no Pools of Darkness entry (GAMES: pool, curse, silver). The
