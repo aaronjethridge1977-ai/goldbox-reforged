@@ -4,7 +4,7 @@ class_name LabHooks
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightready", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
 		"ending", "fxlog", "fxwatch", "origaim", "playout"]
-const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist="]
+const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist=", "hover="]
 
 
 ## Whether `n` is one of these keys.
@@ -30,6 +30,13 @@ static func handle(main: Node, n: String) -> bool:
 	elif n == "smartquick":             # SETTINGS' smarter QUICK tactics in the open fight
 		if combat._combat != null:
 			combat._combat.smart_quick = true
+	elif n.begins_with("hover="):       # hover=<col>:<row>: the pointer over that text cell of the fight's screen (P192, Combat Chat 153)
+		var a := n.trim_prefix("hover=").split(":")
+		var g = combat._scr
+		g._hover = Vector2i(int(a[0]), int(a[1]))
+		g._show()
+		print("   HOVER %s hit %s words %s mouse %s" % [g._hover, g._hit_at(g._hover).slice(0, 4), g._menu_hits.map(func(h): return h[3]), MouseInput.on()])
+		return true
 	elif n.begins_with("magicat="):     # magicat=<draw>: MAGIC ON at the first computer turn from that draw on (Combat Chat 25)
 		Combat.magic_at_draws.append(int(n.trim_prefix("magicat=")))     # queued in draw order (Combat Chat 26)
 		return true
