@@ -1147,6 +1147,9 @@ func _add_member(e: Dictionary) -> PartyMember:
 			return m
 		"hillsfar":
 			return HillsfarImport.member(e.path, party.size(), game_path, tables, spells, types, _rng)
+		"curse":
+			# Silver Blades' ADD, CURSE (main chat 254: CurseImport works the THAC0 and AC out itself, as DOSBox's import did).
+			return CurseImport.member(e.path, party.size())
 	return null
 
 
