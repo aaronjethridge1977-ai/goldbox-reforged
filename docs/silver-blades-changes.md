@@ -66,7 +66,7 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    byte for byte (section 7, 4; four fixes). REMOVE and ADD SECRET with .WHO files (section 7, 5). Gaps found: section
    7, 6. **Main chat 254:** MOVE as the original's (section 8; the Lead's ruling: match); **the Curse import**
    (section 9: `CurseImport.member`, the conversion as the original's; the load's class rules are item 3; the party
-   menu's arm is Combat's). **Left:** VAULT.DAT, a new game's start (ECL 17 on disk 2; 0x1406 then 0).
+   menu's arm is Combat's); **a new game's start** (section 10). **Left:** VAULT.DAT (with Combat's vault mode).
 3. **The character rules** (section 5): seven spell levels (cleric 6, magic-user 6 and 7, the ranger's druid spells);
    75 memorized slots; the XP table to level 18 (humans' caps 15 and thieves' 18 by the table's end) and the new
    cleric caps (dwarf 8, elf and gnome 7); training free and every eligible class at once; new characters at 200,000
@@ -430,6 +430,21 @@ game.json's party_add lists CURSE; ADD on it needs the party menu's arm (Combat'
 spells per day at level 9; the class mask worked out from the class. **Open (item 4):** which bytes Silver Blades draws
 as the portrait: Curse's portrait (0x13F-0x140) lands at 0x151-0x152, and ours' record.json maps the engine's portrait to
 0x153 (the rebuild's name there; Curse's icon bytes land there); the Player's KELVAN has 5, 1 at 0x153.
+
+## 10. A new game's start (main chat 254, 2026-12-12 18:59-19:06)
+
+**The original** (DOSBox, main's lab, a fresh start, ADD CURSE ALWYN, BEGIN ADVENTURING; frames `data/c254/ng254/ng*_*.png`):
+PICTURE 119 (the valley) across the whole top, the party list hidden, then ECL2.17's four texts, each with PRESS
+<ENTER>/<RETURN> TO CONTINUE (the script's PRESS BUTTON OR RETURN TO CONTINUE., as Curse's), then New Verdigris (ECL1.16) at
+**3,3 S 00:00** with Priam's 'GREETINGS, ... (`ng5_*.png`). A fresh party's SAVE J (`imp254/orig/SAVGAMJ.DAT`): disk 1,
+block 0, 7,13 facing north, the difficulty cell 2 (VETERAN). Second look: Talonius' Silver Blades eclvm.pas GameLoop
+(no block in the cell: block 17, disk 2) and gameinit.pas InitializeGame (7,13 north, difficulty 2), read only.
+**Ours** (game.json `new_game`: ECL2 block 17 at 7,13 N, `cells` 0x4AF4 = 2): the same four texts on the same rows, then
+3,3 S 00:00 and Priam's pages (`ng254/ours/n5-n9.png`, `cmp_n5.png`). **Fixed on the way (code change):** a start block
+that loads no area map had the next redraw enter the shown map's block over its first PRESS menu (ours went straight
+to New Verdigris): `_new_game` now keeps the shown map as the block's (Pool's and Curse's start blocks load their own).
+**Gap (display, new area, item 4):** PICTURE 119 is a full-width picture in the original; ours draws an empty view with
+the party list and a place line (8,8 N) under it (ours' full-width pictures are Curse's overland's, CurseOverland).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
