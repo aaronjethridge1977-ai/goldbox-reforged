@@ -4207,6 +4207,7 @@ func _make_camp() -> void:
 		m.cancel_learning()
 	_camp.spells = SpellTable.shared(_game_path)
 	_camp.place = _place_line()
+	_camp.vm = _vm     # Silver Blades' ALTER LEVEL reads and writes the difficulty cell (Combat 156)
 	# The camp opens on the member selected on the walking screen and hands its choice back
 	# (one selection in the original; lab, chat 22: End x4, ENCAMP, MAGIC, SCRIBE answered for
 	# DARKSTAR).

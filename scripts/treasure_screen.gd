@@ -426,11 +426,16 @@ func _step_loot(step: int) -> void:
 	_cursor = c
 
 
+## The coin kinds the pile holds, in the list's order: copper first; Silver Blades' from JEWELRY down (game.json
+## coin_list_high_first: its take list puts each coin before the last; Talonius' Silver Blades money.pas TakeMoneyMenu,
+## read only; DOSBox main chat 256, the vault at New Verdigris 7,9: data/c256/vlt/o_take.png).
 func _coin_kinds() -> Array:
 	var out := []
 	for c in 7:
 		if _spoils.money[c] > 0:
 			out.append(c)
+	if GameData.game().get("coin_list_high_first", false):
+		out.reverse()
 	return out
 
 
@@ -515,6 +520,8 @@ func _view() -> void:
 	# P97 (main chat 106, DOSBox): TRADE TO? from here keeps the treasure's picture, no place line.
 	_sheet.own_look = true
 	_sheet.own_view = picture
+	if _vault:
+		_sheet.vault_pile = _spoils     # Silver Blades: DEPOSIT for DROP, onto this pile (CharacterSheet.vault_pile)
 
 
 func _exit() -> void:
