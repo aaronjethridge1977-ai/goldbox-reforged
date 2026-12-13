@@ -190,7 +190,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   14,7 N, 14,7 W and 13,7 W (0 pixels differ; `data/c254/sky254/`). Display, new area.
 - **P161 (desk, low):** the start screen as direction E's shelf (docs/launcher.md); a QoL screen, nothing to compare;
   seen in ours (`data/c254/p161/shot2c.png`).
-- **Gates:** MOVE on 5843c5b4, the import on 1285e76f, the new game on ba58e3f1, the backdrop on c8c7555a: the fast set 66/66 or 154/154 each (143-559 s); the Curse list stopped each time for the next item. **On 04b87515 (all of them with P161):** the fast set 154/154 (582 s), `curse_list73.txt` (all 602 sealed Curse checks) **602/602** (6707 s, load 21 falling to 7).
+- **Gates:** MOVE on 5843c5b4, the import on 1285e76f, the new game on ba58e3f1, the backdrop on c8c7555a: the fast set 66/66 or 154/154 each (143-559 s); the Curse list stopped each time for the next item. **On 04b87515 (all of them with P161):** the fast set 154/154 (582 s), `curse_list73.txt` (all 602 sealed Curse checks) **602/602** (6707 s, load 21 falling to 7). Combat 153 pushed scripts/ meanwhile: **rebased (0c69888e) and run again:** the fast set 154/154 (390 s), the Curse list **602/602** (6438 s), and Combat's two newly sealed Curse checks 1299 and 1300 **2/2** (279 s; `curse_list74.txt` = list 73 plus these, 604).
 - **Coverage:** no new sealed Curse checks (602, all covered); `pos/rank254.txt` equals rank252.
 
 ## Chat 253: no new checks; P193 (Curse quick load's walls) fixed; P197 (the roof) matches; P198 (one SETTINGS) built; Silver Blades item 2 (lab only); the Curse list 602/602 (twice)
