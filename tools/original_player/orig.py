@@ -146,6 +146,9 @@ GAMES = {
                   # the loot les di,[0xA7CA] 16 (Silver 0x87C8 15; arena + 0xEA: Pools' money pool is longer). The order
                   # is the Pools rebuild's GDVars (read only); clouds: terrain 29 (Stinking Cloud), 28 (Cloudkill)
                   # (its C_Terr). The 126 spell names, 35 bytes each (String[34]), at image 0xF260 in GAME.EXE.
+                  # Seen in DOSBox (the first fight, 8 wights and a vampire thief W of Hulburg): the six members and nine
+                  # foes with names, HP, AC and cells, the aim count 15, the loot's Short Sword +2 read at 0xA7CA; the
+                  # table runs on into an earlier fight's records (status 9: skip them). The ground table not yet checked.
                   fight=dict(figs=0xA583, cells=0x9EF5, arena=0xA6E0, tcount=0xA6E4, tlist=0xA6E5, aimed=None,
                              ground=0x3EBA, loot=0xA7CA, nspells=126, spell_stride=35, range_div=4, clouds=(29, 28)),
                   list_row0=1),
