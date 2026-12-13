@@ -172,6 +172,27 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 254: no new checks; Silver Blades' MOVE, the Curse import, a new game's start and the backdrop match (lab only); P161 built
+
+- **Silver Blades' MOVE (the Lead's ruling, match):** the walking menu MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; Left /
+  Right the lit word, Up / Down the member (wrapping), Home / End the first; MOVE gives EXIT, where the arrows step and
+  turn until E. *Seen* (DOSBox, save E; frames `data/c254/mv254/o_*.png`, a second run `o2_*.png`; Talonius' Silver
+  Blades MapMainMenu, read only): ours the same, key for key (`mv254/ours/`). Input, new area.
+- **The Curse import:** ADD's CURSE source and `CurseImport.member` (content/silverblades/curse_import.json): six
+  Curse GUYs added in DOSBox and saved, the same in ours: every copied byte equal; GARRET, FAELAR, TOMAS byte for byte
+  after load; the paladin's and ranger's .SFX effects (8, 105) and cure disease equal (`data/c254/imp254/`). Left
+  for item 3 (the character rules, load-time): DURGIN's saves and thief skills, ALWYN's cleric and NESSA's
+  magic-user spell slots. Game state, new area.
+- **A new game's start:** ECL2.17 at 7,13 N, VETERAN; its four texts, then New Verdigris 3,3 S 00:00 (DOSBox frames
+  `data/c254/ng254/ng*_*.png`; ours `ng254/ours/`); fixed ours skipping ECL2.17's PRESS menus. Text timing and game
+  state, new area. Left: PICTURE 119 drawn full width in the original (display, item 4).
+- **The 3D view's backdrop:** SKY 250-252 and START.EXE's sky colours: ours' 88x88 view equals the original's at
+  14,7 N, 14,7 W and 13,7 W (0 pixels differ; `data/c254/sky254/`). Display, new area.
+- **P161 (desk, low):** the start screen as direction E's shelf (docs/launcher.md); a QoL screen, nothing to compare;
+  seen in ours (`data/c254/p161/shot2c.png`).
+- **Gates:** GATE_LINE
+- **Coverage:** no new sealed Curse checks (602, all covered); `pos/rank254.txt` equals rank252.
+
 ## Chat 253: no new checks; P193 (Curse quick load's walls) fixed; P197 (the roof) matches; P198 (one SETTINGS) built; Silver Blades item 2 (lab only); the Curse list 602/602 (twice)
 
 - **P193 (desk):** a quick load kept LOAD_AREA_MAP / LOAD_AREA_DECO and the load flag from the game before it: from the

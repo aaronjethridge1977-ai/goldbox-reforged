@@ -440,6 +440,24 @@ spells per day at level 9; the class mask worked out from the class. **Open (ite
 as the portrait: Curse's portrait (0x13F-0x140) lands at 0x151-0x152, and ours' record.json maps the engine's portrait to
 0x153 (the rebuild's name there; Curse's icon bytes land there); the Player's KELVAN has 5, 1 at 0x153.
 
+**Item 3's tables in START.EXE** (main chat 254, 19:40; the unpacked image `data/c254/cr254/start_sb.bin`, image
+offsets, which are the data-segment offsets game.json's start_exe uses for Silver Blades; found by Curse's tables'
+bytes, `cr254/tfind.py`; the shapes from Talonius' Silver Blades classcal.pas and gdconsts.pas, read only; seven classes,
+no monk): **THAC0** (as 60 - THAC0) 0x12A2C, 7 classes x levels 0-18 (19 bytes; the fighter's 39 40 40 42 ... 57); the 8
+bytes after it (0, 2, 16, 8, 64, 64, 1, 4) are likely the class bits (not checked); **thief skills** 0x12AD6, levels 1-18 x 8 (level 18: 130 99 99 99
+99 55 100 85), then 6 race rows in Silver Blades' race order (elf, half-elf, dwarf, gnome, halfling, half-orc; signed),
+then Dexterity 9-19 x 5 (signed; ends 0x12BCD); **Constitution hit points** 0x12E75 (Curse's 23 bytes, equal);
+**experience and spells per day** 0x12E8C, a 187-byte block a class: 17 levels' (2-18) 32-bit XP, then 17 x 7 spell
+levels' slots gained (ends 0x133A9; the druid's all -1); **gold** 0x133A9 (as Curse's start); **saves** 0x133B7, 7 classes x
+levels 1-18 x 5 (ends 0x1362D; the magic-user's level 18: 10 7 5 9 6). Curse's 0x4174 class minimums at 0x12D65 and
+alignments at 0x12DCB are equal. **The rules the load runs** (classcal.pas, read only): the best THAC0 over the current
+classes; saves the lowest over the current classes, then the last class's earlier level, the Constitution bonus to
+the first save (19+; with a dwarf's or halfling's ring-type item, 4-18 too); thief skills from base + race (0 when the race
+takes it below 0) + Dexterity for the first five; cleric slots summed over levels 2..level with Wisdom's bonus spells and
+levels 6 and 7 cleared below 17 and 18; magic-user levels 6 and 7 cleared below Intelligence 12 and 14; attacks 3 / 4 at
+fighter and paladin 7 / 13, ranger 8 / 15; the class bits from current and earlier classes. Next: ClassTables reading
+these shapes (game.json training / class_change sizes), then DURGIN, ALWYN and NESSA against section 9's bytes.
+
 ## 10. A new game's start (main chat 254, 2026-12-12 18:59-19:06)
 
 **The original** (DOSBox, main's lab, a fresh start, ADD CURSE ALWYN, BEGIN ADVENTURING; frames `data/c254/ng254/ng*_*.png`):
