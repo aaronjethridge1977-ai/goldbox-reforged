@@ -903,14 +903,15 @@ func experience_worth() -> int:
 ## for the three-class ones (9, 15), whatever their level limits. Returns what was added. Curse (game.json
 ## xp_bonus_paladin_ranger) adds the paladin's with STR and WIS over 15 and the ranger's with STR, INT and WIS over 15
 ## (Talonius' Curse postcbt.pas AwardExperience, read only; seen: Combat Chat 115's check 790, MATHEW and MARK 14 short
-## of the original's 140 share + 10%).
+## of the original's 140 share + 10%). Silver Blades (game.json xp_bonus_cleric_over 14; main chat 255, Talonius' Silver
+## Blades postcbt.pas AwardExperience, read only) gives the cleric's at Wisdom 15.
 func gain_experience(share: int) -> int:
 	var st := stats
 	var add := share
 	var pr := bool(GameData.game().get("xp_bonus_paladin_ranger", false))
 	match class_id:
 		0:
-			if st[2] > 15: add += share / 10
+			if st[2] > int(GameData.game().get("xp_bonus_cleric_over", 15)): add += share / 10
 		2:
 			if st[0] > 15: add += share / 10
 		3:
