@@ -22,7 +22,9 @@
 	"backdrop": {"_about": "As Curse's (main chat 254; Talonius' Silver Blades view3d.pas DrawBackdrop and gameinit.pas, read only: SKY 250-252 loaded and drawn as Curse's): SKY.DAX's north sky, sun and horizon (the band and the cobbled ground); colour 13 clear.", "file": "SKY", "north": 250, "sun": 251, "horizon": 252},
 	"move_mode": true,
 	"new_game": {"set": 2, "block": 17, "x": 7, "y": 13, "facing": 0, "cells": {"0x4AF4": 2, "0x4CF4": 2}},
-	"menus": {"walk_enter_takes_lit": true},
+	"menus": {"walk_enter_takes_lit": true, "inverse_highlight": true, "_inverse_highlight": "The lit menu word and the lit list line inverse, as Curse's (DOSBox main chat 256: data/c256/fix/o_camp.png camp SAVE, vlt/o_items.png READY and the lit item, vlt/cmp_items.png TAKE: ITEMS; Combat 156)."},
+	"camp_picture": 59, "camp_menu_label": false, "alter_menu": ["ORDER", "DROP", "SPEED", "ICON", "LEVEL", "EXIT"], "_camp_picture": "The camp: PIC block 59 (its PIC4.DAX) for the campfire, and the camp and ALTER menus on row 24 from column 0 with no CAMP: or ALTER: label; ALTER's words with LEVEL for PICS (camp.pas CampAlterMenu, CampDifficultyMenu) (Talonius' Silver Blades charhlp.pas DisplayNoncombatInterface, camp.pas CampMainMenu's MenuHorizontal with no title, read only; DOSBox main chat 256, data/c256/fix/cmp_fix.png and o_camp.png; Combat 156).",
+	"loot": {"_about": "The treasure's item list as Curse's: no LOOT title, 22 lines from row 1, the lit line inverse (DOSBox main chat 256, the vault at New Verdigris 7,9: data/c256/vlt/cmp_items.png; Combat 156).", "title": "", "first_row": 1, "rows": 22},
 	"char_file": {
 		"_about": "As Curse's (main chat 253; Talonius' Silver Blades saveload.pas SaveChar, DeleteCharacterFiles, read only): REMOVE writes <NAME>.WHO with its items (.STF) and effects (.SFX); the overwrite question and the new name as Curse's.",
 		"ext": "WHO", "overwrite": "OVERWRITE %s?", "new_name": "NEW FILE NAME:", "name_column": 16, "name_length": 8
