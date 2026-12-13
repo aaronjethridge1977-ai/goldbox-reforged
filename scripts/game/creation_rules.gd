@@ -92,7 +92,7 @@ func _load(game_path: String) -> void:
 	DS_HEADS = table.heads
 	if not load_ds(game_path):
 		return
-	ok = _byte(DS_CLASS_LISTS + _list_size()) == 3   # dwarves: three classes
+	ok = _byte(DS_CLASS_LISTS + table_race(1) * _list_size()) == 3   # dwarves: three classes
 
 
 ## START.EXE's data segment alone (found by the race names at the game's "anchor"), for a table read without the
@@ -139,7 +139,20 @@ func _pstring(off: int) -> String:
 
 
 func race_name(race: int) -> String:
-	return _pstring(DS_RACE_NAMES + race * 10)
+	return _pstring(DS_RACE_NAMES + table_race(race) * int(CurseCreation.cfg().get("race_name_size", 10)))
+
+
+## The tables' row for one of the engine's races (Pool's numbers): the same in Pool and Curse; Silver Blades numbers its
+## races otherwise (elf 1 ... human 6: game.json chargen race_tables, main chat 257), its tables' offsets set so that row
+## 0 is the one before its first race.
+static func table_race(race: int) -> int:
+	var m = CurseCreation.cfg().get("race_tables", null)
+	return int(m.get(str(race), race)) if m is Dictionary else race
+
+
+## The races the creator offers, in its list's order (the engine's numbers; Silver Blades': chargen races).
+static func race_choices() -> Array:
+	return CurseCreation.cfg().get("races", RACE_CHOICES)
 
 
 func class_name_of(c: int) -> String:
@@ -148,7 +161,7 @@ func class_name_of(c: int) -> String:
 
 func classes_for(race: int) -> Array[int]:
 	var out: Array[int] = []
-	var at := DS_CLASS_LISTS + race * _list_size()
+	var at := DS_CLASS_LISTS + table_race(race) * _list_size()
 	for i in _byte(at):
 		out.append(_byte(at + 1 + i))
 	return out
@@ -227,7 +240,7 @@ func start_record(race: int, sex: int, c: int, alignment: int, rng: RandomNumber
 	d[0xA0] = alignment
 	# Age, once.
 	var ac := MULTI_AGE_CLASS.get(c, c) as int
-	var e := DS_AGE + race * 28 + ac * 4
+	var e := DS_AGE + table_race(race) * 28 + ac * 4
 	var age := _word(e)
 	if c >= 8:
 		age += _byte(e + 2) * _byte(e + 3)
@@ -248,6 +261,7 @@ func roll(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 ## for a fighter (Curse: a fighter, paladin or ranger, game.json chargen exceptional_classes).
 func roll_abilities(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 	var race := d[0x2E]
+	var tr := table_race(race)
 	var sex := d[0x9E] & 1
 	var c := d[0x2F]
 	var age := d.decode_u16(0x30)
@@ -266,7 +280,7 @@ func roll_abilities(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 			var r: int = dice(rng, 3, 6) + plus + adjust
 			best = maxi(best, r)
 		for m in 4:
-			var mark := _word(DS_AGE_MARKS + race * 10 + m * 2)
+			var mark := _word(DS_AGE_MARKS + tr * 10 + m * 2)
 			# Wisdom's first adjustment is the young one: -1 at or below the race's first mark
 			# (GAME.OVR 0x1B011, JB; every other adjustment applies past its mark, JAE; main
 			# chat 100: ours took it past the mark, so a young character kept 1 too many and
@@ -276,18 +290,18 @@ func roll_abilities(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 		var lo: int
 		var hi: int
 		if i == 0:
-			lo = _byte(DS_LIMITS + race * 16 + sex)
-			hi = _byte(DS_LIMITS + race * 16 + 2 + sex)
+			lo = _byte(DS_LIMITS + tr * 16 + sex)
+			hi = _byte(DS_LIMITS + tr * 16 + 2 + sex)
 		else:
-			lo = _byte(DS_LIMITS + race * 16 + 6 + (i - 1) * 2)
-			hi = _byte(DS_LIMITS + race * 16 + 7 + (i - 1) * 2)
+			lo = _byte(DS_LIMITS + tr * 16 + 6 + (i - 1) * 2)
+			hi = _byte(DS_LIMITS + tr * 16 + 7 + (i - 1) * 2)
 		best = clampi(best, lo, hi) if hi >= lo else maxi(best, lo)
 		best = maxi(best, _byte(DS_CLASS_MIN + c * 6 + i))
 		if i == 2 and best < 13 and c >= 8 and c <= 12:
 			best = 13
 		d[0x10 + i] = best
 		if i == 0 and best == 18 and strong:
-			d[0x16] = mini(_between(rng, 1, 100), _byte(DS_LIMITS + race * 16 + 4 + sex))
+			d[0x16] = mini(_between(rng, 1, 100), _byte(DS_LIMITS + tr * 16 + 4 + sex))
 
 
 ## Pool's spells, gold and hit points after the abilities.
@@ -360,7 +374,7 @@ func npc_join(d: PackedByteArray, rng: RandomNumberGenerator) -> void:
 ## What MODIFY allows for ability i (0 STR .. 5 CHA): the race's limits (STR by sex) and
 ## the class's minimum.
 func ability_range(d: PackedByteArray, i: int) -> Vector2i:
-	var race := d[0x2E]
+	var race := table_race(d[0x2E])
 	var sex := d[0x9E] & 1
 	var lo: int
 	var hi: int
@@ -376,7 +390,7 @@ func ability_range(d: PackedByteArray, i: int) -> Vector2i:
 
 ## The best 18/xx the race and sex allow (0: none).
 func exceptional_max(d: PackedByteArray) -> int:
-	return _byte(DS_LIMITS + d[0x2E] * 16 + 4 + (d[0x9E] & 1))
+	return _byte(DS_LIMITS + table_race(d[0x2E]) * 16 + 4 + (d[0x9E] & 1))
 
 
 ## The most level-1 hit points the classes and CON allow (lab: a dwarf fighter, CON 14, 1-10).

@@ -108,6 +108,16 @@ static func recalc(m: PartyMember, t: ClassTables, types: ItemTypes = null) -> v
 		m.set_meta(PartyMember.GAME_RECORD_META, g)
 
 
+## The attack level (the record's 0xE6; charhlp.pas RecalcStats, read only): the highest current fighter, ranger or
+## paladin level while one is held (or an earlier fighter level once active), else 1. Set by the creation (DOSBox, main
+## chat 257: a new human fighter at level 8 saves 8, a dwarf fighter / thief at 7 / 8 saves 7); not by the class rules a
+## load runs: the original's ADD CURSE keeps GARRET's 9 at fighter level 10 (save J).
+static func attack_level(m: PartyMember, act: int) -> int:
+	if m.level_in(2) > 0 or m.level_in(3) > 0 or m.level_in(4) > 0 or (act and old_level(m, 2) > 0):
+		return maxi(m.level_in(2), maxi(m.level_in(4), m.level_in(3)))
+	return 1
+
+
 static func _gain(t: ClassTables, c: int, level: int, k: int) -> int:
 	if c >= t.slot_gain.size() or level >= (t.slot_gain[c] as Array).size():
 		return 0
