@@ -172,6 +172,20 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 257: no new checks; Silver Blades' new characters, the XP bonus, the Ring of Wizardry and scroll bundles (lab only)
+
+- **Silver Blades' CREATE NEW CHARACTER rules** (silver_creation.gd through CurseCreation; game.json chargen
+  "silverblades"): a human fighter, a dwarf fighter / thief and a half-elf cleric / fighter / magic-user created in the
+  original (DOSBox, lab `data/c257/cr`); every record field the dice don't decide equal to ours' (docs/silver-blades-changes.md
+  section 13). Found and fixed on the way: the creator's racial-effect order, SetDefaultIcon's parts (record.json 0x153 is
+  the icon, not a portrait), the attack level.
+- **The XP bonus at Wisdom 15**: seen in a fight (the red-robed assassins, brought by the rest handler once [4A2C] was set at
+  its game address 0x4C2C): TOMAS (15) +10%, ALWYN (14) none; ours the same. **The Ring of Wizardry**: the original's saved
+  5th-level slots doubled (NESSA, saves E and H); ours the same. **A scroll bundle in scribing time**: REST TIME 09:15 in
+  the original, ours now 555 minutes (it counted none).
+- Coverage: 1308-1311 run (`pos/rank257.txt`): ECL6.66 489 -> 515 of 606; no new lines. The Curse list stays
+  `curse_list76.txt` (611).
+
 ## Chat 256: no new checks; Silver Blades' vault, camp FIX, memorizing and the difficulty cell match (lab only)
 
 - **Silver Blades' vault** (item 2; ecl_vm.gd State.VAULT, main.gd `_open_vault` / `_close_vault`): VAULT.DAT's coins
