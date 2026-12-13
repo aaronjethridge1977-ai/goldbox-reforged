@@ -2341,13 +2341,18 @@ func load_original_save(letter: String) -> bool:
 				# save's bytes then (checks 790, 791: a made-to-order paladin 25 and ranger 25, whose saves the original
 				# wrote with its own past-the-end slots 186/188/49 and base THAC0 43).
 				var lct := ClassTables.shared(_game_path)
-				var in_table := lct != null
-				for c in 8:
+				var in_table := lct != null and not lct.thac0_60.is_empty()
+				for c in (lct.thac0_60.size() if in_table else 0):
 					var top := (lct.thac0_60[c] as Array).size() - 1 if lct != null else 0
 					if m.level_in(c) > top or CurseTraining.old_level(m, c) > top:
 						in_table = false
 				if in_table:
 					CurseTraining.recalc(m, lct, SpellTable.shared(_game_path), _game_path, _types)
+			elif SilverRules.active():
+				# Silver Blades' load ends with its class rules too (saveload.pas LoadChar; main chat 255, DOSBox: the
+				# Player's save B loaded and saved again made ALWYN's third-level cleric slots 4 from the save's stale 3,
+				# Wisdom 17; ours keeps the save's THAC0 and movement cache, as main chat 253's loader).
+				SilverRules.recalc(m, ClassTables.shared(_game_path), _types)
 			loaded.append(m)
 	if loaded.is_empty():
 		return false
