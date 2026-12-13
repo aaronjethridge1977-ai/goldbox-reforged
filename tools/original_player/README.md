@@ -1316,6 +1316,35 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 167 (2026-12-13; the Lead's tracker: player_168): the breach won without a death (try 7); Jeremy's save carried on; NESSA magic-user 17
+
+- Lab `~/gbr/player_lab/p167/` (p166's tools; ledger `p167.csv`). **The breach, try 7 from slot H** (no plan on the
+  board yet: (a)+(b) of Player 166's request; S1 wall and burn + S3 hold and cut). Restart 1 (seed 48227d02): TOMAS
+  (no Resist Fire of his own) fell 53 -> 0 in round 2's enemy phase. **Restart 2 (seed bca7123a) won, nobody down**: DBF on
+  (22,7) (the NW mages and their warriors' line in one radius) killed 2 NW mages, the third at 6; ALWYN's Heals kept
+  TOMAS (7) and KELVAN (41) up; Magic Missile finished the NW mage; DBF #2 (33,19) left the SE mages at 8; **a Fireball
+  on (34,19) killed the three 8-HP mages** (all 7 mages dead by round 4); TOMAS's Hold Person x3 and NESSA's Hold
+  Monsters x3 held all 7 warriors left; one blow each. +121,797 XP each, +1,000 for the event. Kept
+  `pools/p167a_breach_won`. **Then the Lead's 16:49: Jeremy won it too (2 tries); play goes on from his save**
+  (`jeremy_breach_won_rested`, slot J's files renamed to H).
+- **A save moved to another slot letter:** `SAVGAM<x>.PTY` names its members' files (`CHRDATJ1`..): renamed files
+  alone don't load (LOAD returns to the menu). Change the six names in the PTY to the new letter (lab copy only).
+  A stale `CHRDATH7` (Vala's file) was moved aside to `p167/stale_h7/`.
+- **Aims (seen):** a spell's AIM menu cycles the caster in NEXT: `aim2.py X Y` NEXTs to a party member, then MANUAL
+  from that known square to X Y (aimto.py's probe fails when the aim starts on a far foe). **Blade Barrier and touch
+  spells refuse TARGET out of reach** (only EXIT shows): the barrier reached 3 squares from ALWYN, not 4. Hold Person,
+  Heal, DBF, Fireball and Hold Monsters aimed at once or on the next action, as before (not settled what decides).
+  `tgt.sh` targets held figures too: give it the unheld foes' HP ('HITPOINTS \(123\|72\) ').
+- **On the way:** purple worms in Vala's cave (8,8) (5, 68 HP: `fight.py` with NESSA's Hold Monsters and Flame
+  Strikes, won, nobody hurt badly); undead twice on the overland at (25,2) and (12,2) (8 giant skeletons, 4 spectres:
+  TURN, Fireball; turned spectres count as gone for fight.py's 'no foes left'). Minis seen west of Vala's cave: a large
+  farmhouse (20,2), a small stockade (14,2) (not entered).
+- **Training:** NESSA purple after the breach: the Steading's barracks (5,8): **magic-user 17**, learned **Power Word
+  Blind** (8th: Mass Charm, Otto's Dance, Power Word Blind offered). Every name cyan. Save `pools/p167b_nessa17_steading`.
+- Tools: `memo2.py` (each member's memorized spells; high bit = cast), `newseed.py` (a fresh RandSeed: a new seed for
+  a restart), `enter.sh` (slot H -> new seed -> into the breach), `aim2.py`, `names.py` (the party list's colours:
+  purple can train).
+
 ## Player 166 (2026-12-13; the Lead's tracker: player_167): Vala's four items; the breach not won; the party trained
 
 - Lab `~/gbr/player_lab/p166/` (p165's tools; ledger `p166.csv`, 48 rows). Done: a Zhent patrol on the overland; **Vala
