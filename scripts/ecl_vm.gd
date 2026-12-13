@@ -57,7 +57,7 @@ const VIEW_3D := 0x49E6         # 1 on entering an area; the bands' scripts clea
 ## AREA, ECL1 0x82FF: 0x4BE6 = 1, then "YOU ENTER THE PIT." over the overland picture). -1: the screen follows the cell.
 var view_held := -1
 
-enum State { IDLE, RUNNING, MENU, WAIT, SHOP, COMBAT, DONE, NEW_ECL, ERROR, TEMPLE, PROGRAM, INPUT }
+enum State { IDLE, RUNNING, MENU, WAIT, SHOP, COMBAT, DONE, NEW_ECL, ERROR, TEMPLE, PROGRAM, INPUT, VAULT }
 
 var mem := PackedByteArray()
 ## The high bytes of the 16-bit cells (see is_cell), by address; only those not 0. `mem` holds
@@ -699,6 +699,14 @@ func close_program() -> State:
 	var arms = GameData.game().get("program_arms", null)
 	if (was == 9 or was == 3) and not (arms is Array and not float(was) in arms):
 		state = State.DONE
+		return state
+	state = State.RUNNING
+	return run()
+
+
+## Continues after the vault closes (Silver Blades).
+func close_vault() -> State:
+	if state != State.VAULT:
 		return state
 	state = State.RUNNING
 	return run()
@@ -2427,7 +2435,13 @@ func _exec(ins: Dictionary) -> void:
 			# the place line still blank; ours showed it again during the text).
 			place_blank = []
 			row24_left = ""       # the fight's screen redraws row 24
-			if read_byte(TEMPLE_FLAG) == 1:
+			# Silver Blades' first arm (game.json vault cell; main chat 255, Talonius' Silver Blades eclvm.pas EclCombat,
+			# read only): with no monsters and no duel, the vault cell set opens the vault (cleared first).
+			var vc := String(GameData.game().get("vault", {}).get("cell", "")).hex_to_int() if String(GameData.game().get("vault", {}).get("cell", "")) != "" else -1
+			if vc >= 0 and monsters.is_empty() and duel == 0 and read_byte(vc) == 1:
+				write_byte(vc, 0)
+				state = State.VAULT
+			elif read_byte(TEMPLE_FLAG) == 1:
 				state = State.TEMPLE
 			elif read_byte(SHOP_FLAG) == 1:
 				# Shops reuse the after-combat treasure screen: pause and let the caller
