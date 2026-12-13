@@ -61,6 +61,11 @@ static func shared(game_path: String) -> ClassTables:
 	return _shared
 
 
+## The game folder the shared tables were last read from ("" before any).
+static func shared_path() -> String:
+	return _shared_path
+
+
 static func load_from(game_path: String) -> ClassTables:
 	var t := ClassTables.new()
 	t.game_path = game_path
