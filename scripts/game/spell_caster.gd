@@ -251,6 +251,12 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				# 0x10) ages nobody and the new record keeps its plain power (chat 84, check 236,
 				# DOSBox: ARN hasted [39, 8, 21], a second HASTE of 8 minutes: [39, 8, 21] and
 				# [39, 8, 5], his age unchanged; check 235: a shorter old one goes, he ages).
+				# Curse (game.json "haste_ages_in_fight"): adding the effect runs no handler (Talonius' Curse AddEffect,
+				# read only), so the camp's Haste ages nobody; the fight's handler does (BeginRound, condition 18: ours's
+				# haste_mark). DOSBox bs44444444 (Combat Chat 155): NESSA's camp HASTE ran out on the long walk to 6.66's
+				# brush and nobody aged; with the fight soon after (tb11111111, rm11111111) everyone did.
+				if GameData.game().get("haste_ages_in_fight", false):
+					continue
 				for a in m.affects:
 					if int(a.effect) == table.effect(id):
 						if int(a.value) & 0x10 == 0:
