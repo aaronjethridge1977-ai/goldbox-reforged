@@ -788,6 +788,8 @@ func _load_monsters() -> void:
 			if first == null:
 				continue
 			first.recalculate(_types)
+			if row.size() > 3:
+				level_hp(first, int(row[3]))
 			var base_morale := first.morale
 			for i in int(row[1]):
 				if _monsters.size() >= 63:   # the original's limit
@@ -820,6 +822,23 @@ func _load_monsters() -> void:
 		# men's fight opened centred on THRENDER, killed by the barrels before it; ours was a row higher).
 		_centre_on(_start_cell)
 	_refresh()
+
+
+## Silver Blades' difficulty (game.json difficulty; LOAD_MON's row carries the level at the load): a hostile monster's
+## current and maximum hit points x (level + 2) div 4, kept to a byte, both 1 if either comes to 0; a level outside
+## 0-4 changes nothing (Talonius' Silver Blades eclvm.pas EclLoadMonster, read only: the game record's hostile byte
+## 0x1A8 = 1; the copies take the scaled record). Main chat 256's request.
+static func level_hp(m: PartyMember, level: int) -> void:
+	if level < 0 or level > 4 or not m.has_meta(PartyMember.GAME_RECORD_META):
+		return
+	var game_raw: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META)
+	if game_raw.size() <= 0x1A8 or game_raw[0x1A8] != 1:
+		return
+	m.hp = (m.hp * (level + 2) / 4) & 0xFF
+	m.hp_max = (m.hp_max * (level + 2) / 4) & 0xFF
+	if m.hp == 0 or m.hp_max == 0:
+		m.hp = 1
+		m.hp_max = 1
 
 
 # --- Placement --------------------------------------------------------------------------

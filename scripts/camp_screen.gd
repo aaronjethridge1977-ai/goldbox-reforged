@@ -82,6 +82,20 @@ const CAMP_MENU := ["SAVE", "VIEW", "MAGIC", "REST", "ALTER", "EXIT"]
 const CAMP_MENU_FIX := ["SAVE", "VIEW", "MAGIC", "REST", "ALTER", "FIX", "EXIT"]
 const MAGIC_MENU := ["CAST", "MEMORIZE", "SCRIBE", "DISPLAY", "REST", "EXIT"]
 const ALTER_MENU := ["ORDER", "DROP", "SPEED", "ICON", "PICS", "EXIT"]
+## The script machine (main sets it before open): Silver Blades' ALTER LEVEL reads and writes its difficulty cell.
+var vm: EclVM = null
+
+
+## ALTER's words: Pool's and Curse's ALTER_MENU; Silver Blades' ORDER DROP SPEED ICON LEVEL EXIT (game.json alter_menu;
+## Talonius' Silver Blades camp.pas CampAlterMenu, read only; DOSBox main chat 256, data/c256/fix/o_level.png).
+static func _alter_items() -> Array:
+	return GameData.game().get("alter_menu", ALTER_MENU)
+
+
+## The difficulty cell (game.json difficulty.cell), -1 without one.
+func _difficulty_cell() -> int:
+	var dc := String(GameData.game().get("difficulty", {}).get("cell", ""))
+	return dc.hex_to_int() if dc != "" and vm != null else -1
 const SAVE_LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 ## The rest menu: [text, column, hot letter's place in the text].
 ## Pool's; a game's own comes from game.json camp_rest.menu, [text, column, hot letter's place, role] (_rest_table).
@@ -337,12 +351,21 @@ func _build() -> void:
 	add_child(bg)
 	_scr = GameScreen.new()
 	add_child(_scr)
-	var dax := DaxFile.open(GameData.find_game_path().path_join("PIC1.DAX"))
-	if dax != null and dax.blocks.has(29):
-		_fire = EgaPicture.xor_frames(dax.blocks[29])
-		var pic := EgaPicture.decode_animated(dax.blocks[29])
-		if pic != null:
-			_fire_delays = pic.delays
+	# The campfire: PIC1.DAX's block 29 in Pool and Curse; Silver Blades' block 59 of its PIC file (game.json
+	# camp_picture; Talonius' Silver Blades charhlp.pas DisplayNoncombatInterface, read only; its PIC4.DAX holds it;
+	# DOSBox main chat 256, data/c256/fix/cmp_fix.png). The first PIC<n>.DAX holding the block.
+	var fire_block := int(GameData.game().get("camp_picture", 29))
+	for n in range(1, 10):
+		var path := GameData.find_game_path().path_join("PIC%d.DAX" % n)
+		if not FileAccess.file_exists(path):
+			continue
+		var dax := DaxFile.open(path)
+		if dax != null and dax.blocks.has(fire_block):
+			_fire = EgaPicture.xor_frames(dax.blocks[fire_block])
+			var pic := EgaPicture.decode_animated(dax.blocks[fire_block])
+			if pic != null:
+				_fire_delays = pic.delays
+			break
 	_timer = Timer.new()
 	_timer.wait_time = REST_TICK
 	_timer.timeout.connect(_tick)
@@ -462,6 +485,7 @@ static func _has_fix() -> bool:
 
 
 var _fixing := false       # the rest under way is a FIX
+var _fix_second := false   # Silver Blades: the FIX's second rest (CampFix.second_minutes) is under way
 var _fix_pool := 0         # the cures rolled so far
 var _fix_slots := 0        # first-level cleric slots of the healers (rolled after the rest)
 
@@ -526,6 +550,12 @@ func _fix_curse() -> void:
 			if m.status == PartyMember.STATUS_OKAY:
 				most = maxi(most, m.learn_minutes(spells))
 	if most <= 0:
+		if CampFix.silver():     # no rest is an uninterrupted one: the heal, the second rest and the lines follow
+			_fixing = true
+			_rest_back = "camp"
+			_to_rest = 0
+			_stop_rest()
+			return
 		_fix_heal()
 		return
 	_fixing = true
@@ -631,7 +661,10 @@ func _draw_walk() -> void:
 		"walk":
 			_scr.menu_line(24, _walk_menu, 0, EclVM.menu_lit(_walk_menu.size()))
 		"camp":
-			_labelled("CAMP:", _camp_menu(), 5 if _has_fix() else 6)
+			if GameData.game().get("camp_menu_label", true):
+				_labelled("CAMP:", _camp_menu(), 5 if _has_fix() else 6)
+			else:
+				_scr.menu_line(24, _camp_menu(), 0, EclVM.menu_lit(_camp_menu().size()))     # Silver Blades: no label
 		"save":
 			_scr.text(0, 24, "SAVE WHICH GAME:", MAGENTA)
 			_scr.menu_line(24, SAVE_LETTERS, 17, -1)
@@ -653,7 +686,15 @@ func _draw_walk() -> void:
 		"whom", "shown":
 			_labelled("CAST SPELL ON WHOM", ["SELECT", "EXIT"], 19)
 		"alter":
-			_labelled("ALTER:", ALTER_MENU, 7)
+			if GameData.game().get("camp_menu_label", true):
+				_labelled("ALTER:", _alter_items(), 7)
+			else:
+				_scr.menu_line(24, _alter_items(), 0, EclVM.menu_lit(_alter_items().size()))
+		"level":
+			# ALTER LEVEL: the difficulty's words from column 0, no title, the cell's level lit (camp.pas
+			# CampDifficultyMenu, read only; DOSBox main chat 256, data/c256/fix/o_level.png: VETERAN lit).
+			var words: Array = GameData.game().get("difficulty", {}).get("menu", [])
+			_scr.menu_line(24, words, 0, EclVM.menu_lit(words.size()))
 		"order":
 			_labelled("PARTY ORDER:", ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"], 13)
 		"drop":
@@ -1019,7 +1060,7 @@ func _magic_menu() -> void:
 
 func _alter_menu() -> void:
 	_ordering = -1
-	_to_menu("alter", ALTER_MENU)
+	_to_menu("alter", _alter_items())
 
 
 var _rest_back := "camp"   # the menu REST was chosen from (lab: MAGIC's REST ends on MAGIC's menu)
@@ -1084,13 +1125,52 @@ func _start_rest() -> void:
 func _stop_rest() -> void:
 	_resting = false
 	_timer.stop()
+	var second := false
 	if _fixing:
 		_fixing = false
 		if _to_rest <= 0:
-			_fix_heal()
+			if _fix_second:
+				CampFix.cure_after(_party, _fix_plan, _sel)
+			else:
+				_fix_heal()
+				second = CampFix.silver()
+		_fix_second = false
 	if minutes_passed > 0:
 		time_passed.emit(minutes_passed)
 		minutes_passed = 0
+	# Silver Blades: after the first rest's heal, a second rest for the status cures the slots add, then the cures
+	# once more (both run with no rest needed: CampRest of nothing is not interrupted; Talonius' Silver Blades camp.pas
+	# CampFixMenu, read only; main chat 256's request).
+	if second:
+		var minutes := int(_fix_plan.get("second", 0))     # CampFix._sb_heal counted it (second_minutes)
+		if minutes > 0:
+			_fixing = true
+			_fix_second = true
+			_rest_back = "camp"
+			_to_rest = (minutes + 4) / 5
+			_start_rest()
+			return
+		CampFix.cure_after(_party, _fix_plan, _sel)
+	if CampFix.silver() and not _fix_plan.is_empty() and not (_fix_plan.get("lines", []) as Array).is_empty():
+		_fix_said()
+		return
+	_back_from_rest()
+
+
+## Silver Blades' FIX: each cure's line as PrintCreatureMessage shows it (the name cyan, the words green under it, a
+## PauseOnly: game speed x 100 ms, at speed 4's pace: P104), keys kept as a spell's text keeps them; then the camp menu.
+func _fix_said() -> void:
+	var lines: Array = _fix_plan.lines.duplicate()
+	_fix_plan.lines = []
+	_mode = "fix_said"
+	for l in lines:
+		_say(String(l))
+		_refresh()
+		await SafeWait.secs(self, TEXT_SPEED * 0.1 + 0.001)
+		if not visible or _mode != "fix_said":
+			return
+	_lines = []
+	_held_key.clear()
 	_back_from_rest()
 
 
@@ -1771,7 +1851,8 @@ func _items() -> Array:
 		"confirm", "drop", "ask", "quit", "abort": return YES_NO
 		"flame": return FLAME_MENU
 		"whom": return ["SELECT", "EXIT"]
-		"alter": return ALTER_MENU
+		"alter": return _alter_items()
+		"level": return GameData.game().get("difficulty", {}).get("menu", [])
 		"order": return ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"]
 		"speed": return _speed_menu()
 		"pics": return _pics_items().map(func(w: String) -> String: return w.split(" ")[0])
@@ -1845,7 +1926,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not (event as InputEventKey).echo:
 			_interrupt_keys.add(event as InputEventKey)
 		return
-	if _mode in ["shown", "casting", "flame_said"] or _none_left:
+	if _mode in ["shown", "casting", "flame_said", "fix_said"] or _none_left:
 		# A spell's text waits with no key read (GAME.OVR 0x2A41B: game speed x 225 ms): a key typed meanwhile stays
 		# buffered and the spell list after it takes the last one (main chat 126, DOSBox: check 173's start, CAST on
 		# ARN, E typed during ARN / IS PROTECTED: the list took EXIT; ours dropped it).
@@ -2016,6 +2097,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Esc is EXIT where the menu has one; at a YES NO question it does nothing (main chat 95, DOSBox at 3:0: DROP
 		# FROM PARTY?, QUIT TO DOS, LOSE IT?, MEMORIZE THESE SPELLS?; checks 322-324).
 		choice = "EXIT" if "EXIT" in items else ""
+		if _mode == "level":     # ALTER LEVEL: Esc leaves the level as it was (camp.pas CampDifficultyMenu)
+			_alter_menu()
+			return
 		if _mode == "save":
 			# Chat 88 (DOSBox): Esc at SAVE WHICH GAME saves nothing, then asks QUIT TO DOS with NO lit,
 			# as after a save; NO comes back to the camp menu with VIEW lit.
@@ -2214,8 +2298,15 @@ func _act(choice: String) -> void:
 				"PICS":
 					_pick = 0            # lab: MONSTERS lit, not carried over
 					_to_menu("pics", _pics_items().map(func(w: String) -> String: return w.split(" ")[0]))
+				"LEVEL":
+					var cell := _difficulty_cell()
+					if cell >= 0:
+						_pick = clampi(vm.read_var(cell) & 0xFF, 0, 4)
+						EclVM.menu_hl = _pick
+						_mode = "level"
+						_refresh()
 				"EXIT":
-					_pick = ALTER_MENU.size() - 1
+					_pick = _alter_items().size() - 1
 					_show_menu()
 		"order":
 			match choice:
@@ -2255,6 +2346,17 @@ func _act(choice: String) -> void:
 					_alter_menu()
 					return
 			_show_speed()
+		"level":
+			# A level's letter or Enter writes the cell; Esc leaves it (camp.pas CampDifficultyMenu, read only). ALTER
+			# again, the shared light where the level menu left it (as PICS' EXIT).
+			var words: Array = GameData.game().get("difficulty", {}).get("menu", [])
+			var lv := words.find(choice)
+			if lv >= 0 and _difficulty_cell() >= 0:
+				vm.write_var(_difficulty_cell(), lv)
+			if lv >= 0:
+				_alter_menu()
+				return
+			_refresh()
 		"pics":
 			match choice:
 				"MONSTERS", "PICS": show_monsters = not show_monsters

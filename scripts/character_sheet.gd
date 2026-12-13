@@ -118,6 +118,12 @@ var shop_pile := PackedInt32Array()
 ## GAME.OVR 0x21FDE): the training hall's party menu (mode 0) leaves it out (main chat 143, DOSBox: check 96's
 ## start, 3:11's hall, VIEW, ITEMS: READY TRADE DROP HALVE JOIN EXIT). Set after open(); open() clears it.
 var no_use := false
+## Silver Blades' vault (main chat 256's request; Talonius' Silver Blades viewchar.pas ViewCharMenu, UseItemMenu and
+## DropMoneyMenu, money.pas DropMoney, read only; DOSBox main 256, data/c256/vlt/o_items.png, o_dep.png): the vault's
+## pile while its VIEW is open. DEPOSIT stands for DROP on VIEW (money) and in the item menu (READY TRADE DEPOSIT HALVE
+## JOIN EXIT); a deposited item goes to the end of the pile after "YOUR <ITEM> WILL BE LEFT IN THE VAULT" (yellow,
+## row 21, PauseOnly; no question), deposited money onto the pile. Set after open(); open() clears it.
+var vault_pile: Spoils = null
 var camp_look := false   # opened from the camp: CAST SPELL ON WHOM and TRADE TO? show the camp's picture
 ## Opened from a screen with its own picture (the treasure): the party picks (TRADE TO?, TRADE WITH
 ## WHOM?) show it with this place line (main chat 106, P97: DOSBox, the treasure's VIEW, TRADE: the
@@ -167,6 +173,7 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	no_use = false
 	shop_pile_platinum = 0
 	shop_pile = PackedInt32Array()
+	vault_pile = null
 	# Curse's sheet has no portrait (viewchar.pas DisplayChar; game.json chargen "portraits" false; main chat 200, DOSBox,
 	# check 752: the hall's VIEW drew none, ours drew the head and body).
 	portrait = with_portrait and CurseCreation.portraits()
@@ -240,6 +247,8 @@ func _build() -> void:
 			_end_id_reply()
 		elif _mode == "item_uses":
 			_after_uses()
+		elif _mode == "deposit_note":
+			_deposit_item()
 		elif _mode == "scroll_said":
 			_next_said()
 		elif _mode == "pal_said":
@@ -785,7 +794,7 @@ func _view_menu() -> Array:
 	if money and not in_combat and not _npc_barred(m):
 		items.append("TRADE")
 	if money:
-		items.append("DROP")
+		items.append("DEPOSIT" if vault_pile != null else "DROP")
 	# Curse's paladin: HEAL and CURE before EXIT (viewchar.pas ViewCharMenu; main chat 200).
 	if _paladin_can(m, "heal"):
 		items.append("HEAL")
@@ -822,7 +831,8 @@ func _item_menu() -> Array:
 	var sell: Array = [] if _npc_barred(m) else ["SELL"]
 	if in_shop:
 		return ["READY"] + trade + ["DROP"] + (["HALVE"] if room else []) + ["JOIN"] + sell + ["ID", "EXIT"]
-	return ["READY"] + use + trade + ["DROP"] + (["HALVE"] if room else []) + ["JOIN", "EXIT"]
+	return ["READY"] + use + trade + ["DEPOSIT" if vault_pile != null else "DROP"] + (["HALVE"] if room else []) \
+			+ ["JOIN", "EXIT"]
 
 
 func _current_menu() -> Array:
@@ -914,6 +924,11 @@ func _refresh() -> void:
 			_t(1, 19, "OOPS!", GameScreen.GREEN)
 		"scroll_whom", "use_whom":
 			_draw_whom("CAST SPELL ON WHOM", camp_look)
+		"deposit_note":
+			_draw_items(m, false)
+			var dq := PrintWrap.lines(_question, 38)
+			for i in dq.size():
+				_t(1, 21 + i, dq[i], GameScreen.YELLOW)
 		"item_uses":
 			_draw_item_box(m)
 			if _use_it != null:
@@ -964,7 +979,8 @@ func _refresh() -> void:
 			_menu(TreasureScreen.coin_menu(), int(GameData.game().get("sheet_coin_col", 20)))
 		"amount":
 			_draw_page(m)
-			var q := "HOW MUCH %s WILL YOU %s?" % [COIN_NAMES[_coin], "TRADE" if _pending == "coin_trade" else "DROP"]
+			var q := "HOW MUCH %s WILL YOU %s?" % [COIN_NAMES[_coin], "TRADE" if _pending == "coin_trade" \
+					else ("DEPOSIT" if vault_pile != null else "DROP")]
 			_t(0, 24, q, GameScreen.GREEN)
 			_t(q.length() + 1, 24, _amount, GameScreen.WHITE)
 	if _message != "":
@@ -1013,6 +1029,17 @@ func _identify(it: GameItem) -> void:
 
 
 var _held_key := KeyBurst.new()   # the keys typed during ID's answer, USES AN ITEM or a result line
+
+
+## The vault's DEPOSIT after its line: the item to the end of the pile (Silver Blades' UseItemMenu, read only).
+func _deposit_item() -> void:
+	var m := _who()
+	var it := _item()
+	if m != null and it != null and vault_pile != null:
+		m.items.erase(it)
+		vault_pile.items.append(it)
+	_mode = "items"
+	_after_change()
 
 
 func _end_id_reply() -> void:
@@ -1531,7 +1558,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return     # Ctrl / Alt and a letter: no menu letter (KeyBurst.menu_key; main chat 129, DOSBox)
 		event = dk
 	get_viewport().set_input_as_handled()
-	if _mode in ["id_reply", "item_uses", "scroll_said", "pal_said", "scroll_oops"]:
+	if _mode in ["id_reply", "item_uses", "scroll_said", "pal_said", "scroll_oops", "deposit_note"]:
 		# ID's answer waits with no key read (GAME.OVR 0x23138): a key typed meanwhile stays buffered and the item
 		# menu after it takes the last one (main chat 126, DOSBox at speed 4: check 152's start, ID, then Y and E typed
 		# during IT LOOKS LIKE SOME SORT OF BROAD SWORD: the item menu took EXIT; ours ended the answer on the key).
@@ -1616,7 +1643,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_pick = 0
 					if _target < 0:
 						_target = _target_kept
-				"DROP":
+				"DROP", "DEPOSIT":
 					_pending = "coin_drop"
 					_coin_cursor = 0
 					_mode = "coin"
@@ -1829,6 +1856,15 @@ func _unhandled_input(event: InputEvent) -> void:
 					_question = "YOUR %s WILL BE GONE FOREVER" % item_label(it).to_upper()
 					_mode = "confirm"
 					_pick = 1
+			elif choice == "DEPOSIT":
+				if it.readied:
+					_say("MUST BE UNREADIED")
+				else:
+					_question = "YOUR %s WILL BE LEFT IN THE VAULT" % item_label(it).to_upper()
+					_held_key.clear()
+					_mode = "deposit_note"
+					if _timer != null:
+						_timer.start(CampScreen.TEXT_SPEED * 0.1)     # PauseOnly: game speed x 100 ms
 			elif choice == "HALVE":
 				_say(_halve(m, it))
 			elif choice == "JOIN":
@@ -1963,6 +1999,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					m.money[_coin] -= n
 					m.lower_load(n)     # a DROP (GAME.OVR 0x2568A)
+					if vault_pile != null:
+						vault_pile.money[_coin] += n     # Silver Blades' DropMoney in the vault: onto the pile
 				_coin_cursor = 0
 				# Back to the coin list while money is left, else to VIEW (main chat 86, checks 257-258:
 				# DOSBox, a TRADE and a DROP of ARN's only gem: VIEW:ITEMS EXIT).
