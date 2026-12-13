@@ -64,6 +64,10 @@ question is never "what would Jeremy do?" but "what will win this battle?"**
   ground, and don't count on it to win.
 - **C16 Fail fast, restart cheap, keep the next option ready.** Stop a try at the first loss we may not take; restart
   when the opening misses its aim; before the second try, know what the third will be.
+- **C17 Set pieces are designed: it's a trap.** A scripted fight, a guarded room, a boss: someone built it to do
+  something to us (a pincer, an ambush, a bait, ground that favors them). Ask what the set-up is designed to do to
+  us, and refuse it; and **look for the way out the designer left**, which is usually in the same set-up. Wandering
+  bands aren't designed one by one: this is for set pieces. (The Lead, 2026-12-13 18:02.)
 
 ## Part II. The commander's estimate: before every planned fight
 
@@ -71,11 +75,14 @@ Run it at the door of a planned fight from the map and the foe sheet, and check 
 where everyone really stands. Each question gets a short answer, **decided, not listed**. Write the answers into the
 plan.
 
+Read the set-up (question 2's first line) at the door, before question 0: the formation should follow from it.
+
 0. **Set the fight up.** The formation (it decides who stands where when the fight opens: the strong in front, the
    caster at the back, the best savers in front against deadly effects); where the fight starts (begin a scripted
    fight where we stand ready); resources full; protections cast so they are still up when it begins.
 1. **What wins this battle?** (C1)
-2. **The enemy.** Who can kill us, how, and from where (the real threats, not the numbers); how many turns until
+2. **The set-up and the enemy.** First, for a set piece: **what is this set-up designed to do to us, how do we
+   refuse it, and what way out did the designer leave?** (C17). Then: who can kill us, how, and from where (the real threats, not the numbers); how many turns until
    contact; **their likely plan** if we stand here or there (C6: who will see us); what fails against them (C14).
 3. **The ground.** The fronts (C3); obstacles, gaps, corners, choke points (C4, C5); who can see whom (C6); ground we
    can make (walls, barriers, clouds).
@@ -157,6 +164,7 @@ Gold Box terms in brackets; the game file has the facts.
 | 0. Set up | Formation reshuffled: fighters first, the magic-user last. Both clerics cast an aura of protection [Prayer] in camp just before. |
 | 1. What wins | Kill them all from good ground. (They broke and surrendered; that was luck, not the plan: C15.) |
 | 2. The enemy | 12 heavy warriors in two blocks, northwest and southeast, casters behind each; the warriors reach us in turn 1; the casters that see us throw area attacks [Fireball, Lightning Bolt]. |
+| 2. The set-up | **The trap was the start itself:** the party placed in the middle, a block of warriors on each side with casters behind (a pincer). **Refused** by not fighting there; **the way out the designer left:** the gap in the wall behind us (C17). |
 | 3. The ground | Surrounded: two fronts, unacceptable (C3). Behind us a 4-place gap in the wall, the width of our front line (C5); from it the southern casters can't see us (C6). |
 | 4. Our forces | Two big area attacks [Delayed Blast Fireball], two damaging walls [Blade Barrier]; the magic-user's armour hard to hit. A fair spell list; the one thing reached for and missing: a full heal [Heal]. |
 | 5. Options | Fight where we stand (two fronts: the Player's six losses were this one option six times), or fall back to the gap (one front). |
@@ -212,3 +220,4 @@ Gold Box terms in brackets; the game file has the facts.
   and grouped (Part IV); the worked example corrected (Prayer in camp, the surrender luck, the cleric's wrong key, the
   casters' self-protection once out of sight).
 - 2026-12-13 18:01: Part VI's triggers and who notices them (Jeremy: "ideal").
+- 2026-12-13 18:03: C17, "it's a trap" (the Lead's suggestion, Jeremy approved), the first line of question 2; the breach's set-up row.
