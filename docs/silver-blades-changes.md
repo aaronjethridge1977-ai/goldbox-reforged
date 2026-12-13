@@ -77,7 +77,9 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    the difficulty level (camp ALTER, LEVEL).
    **Main chat 255:** the load's class rules (section 11: the Curse import and the Player's saves as the original's, byte
    for byte, seen in DOSBox), training (seen in DOSBox) and the fight's XP bonus (code only). **Main chat 256:** camp FIX,
-   the spell table and memorizing's time, the difficulty level's cell (section 12). **Next:** section 12's list.
+   the spell table and memorizing's time, the difficulty level's cell (section 12). **Main chat 257:** new characters'
+   rules, the XP bonus at Wisdom 15 and the Ring of Wizardry seen, a bundle's scrolls in scribing time (section 13).
+   **Left:** the screens (Combat's: the creator's race order, LEVEL, the SCRIBE list's bundles, the temple's prices).
 4. **Data files and pictures** (section 1): one monster file (MON1, its records now 439-byte characters); pictures
    with fixed disks for some ids; the text font from 8X8D5; 32 dungeon combat tiles, no RANDCOM, no overland files;
    SOUND.DAX; the mouse and joystick (input: QoL already in ours).
@@ -583,6 +585,50 @@ classes x 4), age marks 0x12D29 (5 words a race), class minimums 0x12D65 (17 x 6
 the Constitution bonus 0x12E75 (3-25), starting money dice 0x133A9 (7 x 2), class masks 0x12AB2, the hit-point roll mask
 0x12AB9, the icon colours 0x12AD0. The race numbers differ from the engine's (Silver Blades 1 Elf ... 6 Human; Curse's
 Pool order): the creator needs a mapping, as the import's (section 9).
+
+## 13. New characters, the XP bonus, the Ring of Wizardry, scroll bundles (main chat 257, 2026-12-13 17:37-18:25)
+
+**CREATE NEW CHARACTER's rules** (`scripts/game/silver_creation.gd`, reached through CurseCreation when game.json
+`chargen` rules is "silverblades"; Talonius' Silver Blades chargen.pas CreateCharacterMenu, RollFirstLevelHp and
+TrainingMenu's new-character pass, read only): the experience 200,000 (two classes 100,000; three, and the magic-user /
+thief, 66,667); no platinum and no gold dice, a thief class 2d6 gold; a cleric knows every first-level cleric spell (the
+spell list's), a magic-user 11, 18, 19 and 21 and, when a training pass leaves it at level 6, 7, 8 or 9, that level's
+list (`auto_spells`; levels 2-5 and 10+ learn nothing); ages, abilities and limits from START.EXE by Silver Blades' race
+numbers (CreationRules.table_race with `race_tables`; the tables' offsets one row before race 1; race names 9 bytes; the
+record keeps the engine's race, the save renumbers it); a multi-class's age the most its class could roll; the first
+level's hit points by SilverRules (every class, over the class count), then the free training (SilverRules.plan with no
+experience cut, every ready class a level a pass, the hit points each level); the racial effects in the creator's
+order (`racial_order`: a dwarf 47, 26, 97; a load keeps the file's); SetDefaultIcon's head and body (`default_icon`:
+male medium 5, small 0, female 9 / 7; the body by the first class held of cleric 23, ranger 1, paladin and fighter 24,
+magic-user 29, else 5); the attack level (0xE6) as RecalcStats (the highest fighter, ranger or paladin level, else 1;
+set by the creation only: the original's ADD CURSE keeps GARRET's 9 at fighter level 10, save J). The racial ability
+adjustments never apply in the original (the race loop's counter is left at 6, the human), as Pool's bug 20; ours fixes
+it with ORIGINAL'S BUGS off as Pool's and Curse's. record.json: 0x153-0x154 are the combat icon's head and body (no
+portrait: Silver Blades' sheet draws none; the guess of section 9 dropped), so chargen portraits false.
+**Seen in DOSBox** (lab `data/c257/cr`): the original's race list (ELF HALF-ELF DWARF GNOME HALFLING HUMAN); a human
+fighter (ZZF: level 8, 200,000), a dwarf fighter / thief (ZZD: 7 / 8, 100,000, age 60, 10 gold) and a half-elf cleric /
+fighter / magic-user (ZZH: 5 / 6 / 6, 66,667, age 48) created and saved (.WHO, .SFX); against ours' rolls (`cr/run.sh`,
+`sbcr.gd`, `dump.py`) every field the dice don't decide is equal: XP, levels, highest level, saves (the thief's row-0
+bug too: 10 7 5 9 6), base THAC0, attack level, class mask, attacks, thief skills (same Dexterity), known spells (ZZH's
+34, the level-6 list among them), the cleric slots with the same Wisdom (5 4 1), the magic-user's (4 2 2), icon size,
+order number 10, the icon colours, the .SFX's order (but the list pointers, which ours zeroes as for every save).
+Abilities, hit points, the random icon id and the coins follow the dice. Saves A-J through the loader unchanged
+(`sbl257out` = `sbl256out`), the Curse import's six still SAME.
+**The XP bonus at Wisdom 15** (*seen*, no change): with [4A2C] set through game address 0x4C2C (the lab's `cell.py`
+takes Silver Blades' game addresses, base 0x4B00: chat 256 had poked 0x4A2C, outside the flags, so no rest was ever
+interrupted), ENCAMP runs ECL1.16's 9D0D (restSafeTime 50 ticks, 48%: zone1 0x5A4 / 0x5A6, the ECL's 0x6DD2 / 0x6DD3);
+save E after FIX with ALWYN's Wisdom 14 and TOMAS's 15: the rest was interrupted at 21:43, RED ROBED ASSASSINS, won:
+2,990 each; TOMAS 3,289, ALWYN 2,990 (GARRET, VALA and NESSA 3,289 too; KELVAN, ranger with Wisdom 14, 2,990). Ours'
+gain_experience gives the same (xp_bonus_cleric_over 14).
+**The Ring of Wizardry** (*seen* in the original's own saves, no change): save E's and H's NESSA carry a readied item
+of special 0x81; the original's saved magic-user slots read 8 at 5th level (MU 14) and 10 (MU 15), double the table's;
+ours' class rules give the same bytes.
+**Scroll bundles in scribing time** (code change): JOIN on NESSA's mage scrolls made a BUNDLE OF 3 SCROLLS (kind 73,
+count 3, its three scrolls after it in the .STF); SCRIBE lists the bundle's spells and refuses known ones ("You
+already know that spell", gone at the redraw); DISINTEGRATE and DELAYED BLAST FIREBALL marked: REST TIME 00:09:15 =
+6 h + (6 + 7) x 15. Saved in camp (the marks kept; the camp clears them on entering and leaving): ours' scribe_pending
+now reads a bundle's scrolls: 555 minutes (`cr/scrt.gd`, `cr/bund/`). Not yet: the SCRIBE list's bundle spells and
+spending from a bundle (known differences).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
