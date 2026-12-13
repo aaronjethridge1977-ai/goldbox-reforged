@@ -10,6 +10,14 @@ This note says how it fits the engine as it stands and asks three questions (end
   *Not found* (dimmed) or *Wrong version* (found, but its key file's fingerprint isn't one we know). Sort by any column
   (click the header), a filter box (any text in title or series). Mouse: click selects, double-click opens; keys:
   arrows and Enter (Home / End / Page keys as the game menus).
+- **The shelf (P161, direction E; main chat 254; mockup docs/design/p161/shelf-vga-E.html)** replaces the table as
+  the first screen: a bevelled top bar (GOLD BOX REFORGED, the sort, the version); **Your games** as big cards (the
+  title picture, title, year and status: Playable, Another version, or Found · Coming soon for a title found but not
+  yet supported, Silver Blades by its marker in content/library.json); **The rest of the Gold Box** as small cards
+  (title, series, year); a line naming the chosen game; and the bottom menu as the games' own: *Choose a game: Play
+  Load New party Sort Settings Exit*, by its lit letter or the mouse. Arrows move between cards, Enter plays, Esc
+  exits; Sort (O) cycles your games first / by year / by title / last played. Load and New party open the game's own
+  start menu for now; Settings is still the folder dialog below (P198's SETTINGS screen to come).
 - **Every supported game is listed even when not found**, and the other Gold Box titles as *not yet supported* (title,
   series, year from content; no files needed). The list is content: one `content/<game>/game.json` per supported game
   (as now), and one `content/library.json` for the titles not yet supported.
