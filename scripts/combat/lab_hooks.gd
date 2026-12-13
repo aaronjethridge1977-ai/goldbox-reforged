@@ -4,7 +4,7 @@ class_name LabHooks
 
 const KEYS := ["smartquick", "smartmonsters", "fightend", "fightmenu", "fightready", "fightaim", "partyhp", "monsters", "outcome", "who", "temple",
 		"ending", "fxlog", "fxwatch", "origaim", "playout", "aimwhy"]
-const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist=", "hover="]
+const PREFIXES := ["magicat=", "order=", "memorize=", "stage=", "hp=", "foehp=", "poison=", "handcast=", "handflee=", "controlat=", "grabs=", "speed=", "arena=", "stagedist=", "hover=", "vault="]
 
 
 ## Whether `n` is one of these keys.
@@ -44,6 +44,12 @@ static func handle(main: Node, n: String) -> bool:
 		g._hover = Vector2i(int(a[0]), int(a[1]))
 		g._show()
 		print("   HOVER %s hit %s words %s mouse %s" % [g._hover, g._hit_at(g._hover).slice(0, 4), g._menu_hits.map(func(h): return h[3]), MouseInput.on()])
+		return true
+	elif n.begins_with("vault="):       # vault=<gold>: Silver Blades' vault opened with that much gold (main 253's request; Combat Chat 154)
+		var sp := Spoils.new()
+		sp.money[3] = int(n.trim_prefix("vault="))
+		main._treasure.picture = main._event_picture(255, 1)
+		main._treasure.open_vault(sp, main._party, main._place_line())
 		return true
 	elif n.begins_with("magicat="):     # magicat=<draw>: MAGIC ON at the first computer turn from that draw on (Combat Chat 25)
 		Combat.magic_at_draws.append(int(n.trim_prefix("magicat=")))     # queued in draw order (Combat Chat 26)
