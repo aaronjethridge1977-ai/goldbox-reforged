@@ -589,9 +589,20 @@ static func is_scroll(it: GameItem) -> bool:
 	return s >= 11 and s <= 13
 
 
+## The spells marked for scribing: each scroll's, and each scroll's of a Silver Blades bundle (kind 73; its scrolls kept
+## whole in the item's GameItem.BUNDLE_META: camp.pas CampSpellPrepTime counts every sub-record's marks, read only; DOSBox,
+## main chat 257: NESSA's BUNDLE OF 3 SCROLLS with DISINTEGRATE and DELAYED BLAST FIREBALL marked, REST TIME 00:09:15).
 func scribe_pending() -> Array[int]:
 	var out: Array[int] = []
 	for it in items:
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		if it.type == 73 and not inner.is_empty():
+			var stride := RecordMap.item_size()
+			for o in range(0, inner.size() - stride + 1, stride):
+				for k in [60, 61, 62]:
+					if inner[o + k] > 0x80:
+						out.append(inner[o + k] & 0x7F)
+			continue
 		if not is_scroll(it):
 			continue
 		for k in [60, 61, 62]:
