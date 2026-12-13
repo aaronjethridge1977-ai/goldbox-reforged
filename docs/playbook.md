@@ -77,7 +77,8 @@ built per game, in this order: the next step needs the one before.
 15. **Read the fight before the spells: positions first** (*Jeremy*, 2026-12-13 16:33): before every hard fight, and again
    at round 1, the whole board, the fronts (never two), the ground (walls at the back and flanks, an opening as wide
    as the front line), the sight lines, the moves in turn order, the barriers and the funnel, the casters first, and the
-   danger check every round (doctrine sections R and P10). "Up to now, we've been brute forcing it."
+   danger check every round. **The method is `strategy/thinking.md`, the commander's estimate** (read before every
+   planned fight and when stuck); doctrine P10 the danger check. "Up to now, we've been brute forcing it."
 
 ## 1. Making the party
 
