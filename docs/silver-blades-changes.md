@@ -373,9 +373,18 @@ compared, not the numbers.
 6. **Gaps found (all display or input, new area; not fixed yet):**
    - **The frame:** the original draws Silver Blades' own frame (blue and grey rules, gold-and-blue columns round the
      view); ours draws Pool's rope (game.json has no `frame` for Silver Blades yet; Curse's comes from START.EXE's
-     glyph tables). Item 4.
+     glyph tables). Item 4. Main chat 254 (read for Combat, whose file GameScreen is; Talonius' Silver Blades border.pas and
+     sym8x8.pas, read only): no glyph table: fixed symbols from 8X8D<disk> block 202 (symbol 256 its first frame): the bar
+     311 across every rule and frame row (joints too), a vertical run 308 at its top end, 309 between, 310 at its bottom
+     end (the window's sides, the view's rule at column 16, rows 1-15); the view's inner box 315 across rows 2 and 14
+     (columns 2-14), its sides 312, 313, 314 (rows 3, 4-12, 13); the walking screen draws the sides and bottom and the
+     rule at row 16 over a window frame (top and bottom rows the bar); colour 13 clear.
    - **The view's sky and floor:** the town's sky has clouds and the floor is grey cobbles (town and ECL3.98); ours
-     draws a flat sky colour and a brown floor. Item 4 (the pictures).
+     draws a flat sky colour and a brown floor. Item 4 (the pictures). **Fixed, main chat 254:** Silver Blades' backdrop is Curse's (SKY.DAX 250-252;
+     Talonius' Silver Blades view3d.pas DrawBackdrop, read only): game.json `backdrop`, and START.EXE's sky colours (Curse's
+     16 values, at image offset 0xE8C8; the data segment found by `start_exe creation anchor_bytes`, CreationRules.load_ds,
+     as Silver Blades' race names run Elf first). Ours' 88x88 view at save E's 14,7 N, 14,7 W and 13,7 W against the
+     original's frames (`data/c254/mv254/o_Right.png`, `o2_Left.png`, `o2_Up.png`; ours `data/c254/sky254/ours/`): 0 pixels differ.
    - **The place line:** the original prints `14,7 N 11:28 SEARCH` on row 15; ours with its mini-map up moves SEARCH a row
      up (P78's QoL, Pool's and Curse's too: not Silver Blades' own).
    - **MOVE (input):** the original's walk menu is MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; the arrows there change the

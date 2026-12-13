@@ -10,6 +10,8 @@
 	"marker_not": "GEO4.DAX",
 	"font_file": "8X8D5.DAX",
 	"camp_save_counter": "0x4A3C",
+	"start_exe": {"_about": "START.EXE's data (main chat 254): the race names run Elf first, so the data segment is found by anchor_bytes (\\x07Monster, then \\x0bLawful Good; hex) and every offset here is the unpacked image's (the anchor at its own place, 0xEBD0). view sky_colours: the 3D view's sky colours by the sky cell, Curse's 16 values (found in the image by them).", "creation": {"anchor_bytes": "074D6F6E73746572000B4C617766756C20476F6F64", "anchor": "0xEBD0"}, "view": {"sky_colours": "0xE8C8"}},
+	"backdrop": {"_about": "As Curse's (main chat 254; Talonius' Silver Blades view3d.pas DrawBackdrop and gameinit.pas, read only: SKY 250-252 loaded and drawn as Curse's): SKY.DAX's north sky, sun and horizon (the band and the cobbled ground); colour 13 clear.", "file": "SKY", "north": 250, "sun": 251, "horizon": 252},
 	"move_mode": true,
 	"new_game": {"set": 2, "block": 17, "x": 7, "y": 13, "facing": 0, "cells": {"0x4AF4": 2}},
 	"menus": {"walk_enter_takes_lit": true},
