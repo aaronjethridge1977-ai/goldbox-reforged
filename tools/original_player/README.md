@@ -1316,6 +1316,51 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 171 (2026-12-14; the Lead's tracker: player_172): stretch 9 done: Manshoon driven off, nobody lost
+
+- Lab `~/gbr/player_lab/p171/` (p170's scripts; ledger `p171.csv`; estimates `est_*.txt`; `tower.loadout` = realm.loadout
+  with the clerics' level-20/21 slots filled: they had 10 empty slots each). Archive `player_lab/player171_lab.tar.gz`.
+- **Overland (ECL1 block 17):** REALM from Limbo lands at (10,3). The place grid (rows of 38 bytes, block offset 0x19B0,
+  row 0 at 0x1BEA after Ungleow): **file byte = address - 0x7FFE + x** (P168's (6,0) for the Aerie fits). Place 15 =
+  0x830B 'OUTSIDE THE CITY OF ZHENTIL KEEP' -> NEW_ECL 19, at **(0,4)** (also (0-1,4), (0-2,5)); (9,3) is a farmyard.
+  A wanderer at (3,3): 8 giant skeletons + 4 spectres (DBF x2, TURN x2: nobody touched; 8 gems).
+- **Zhentil Keep, ECL1 block 19** (ids by `[002D]&63`): 1 (7-8,15) the gate: PAY 50 platinum / BLUFF (a stat vs 15-17)
+  / ATTACK / **GROVEL (passes, no roll)**; 12 (15,14) **Mabril** (YES: journal 36, 23; [00F7]=1); then from (14,9) step N
+  to (14,8) and **walk into the north wall** (on-move: x14 y8, facing N, [00F7]=1): 'YOU PASS THROUGH THE WALL' -> the
+  tower at (0,15). 4 (3,10) the office: 10 gems (one member pays), then 5 (3,9) the training hall (TRAIN / CHANGE
+  CLASSES menu; `train.py` works). 18 (11-12,14-15) the tavern: **the safe rest** (on-rest: no wanderers on id 18 unless
+  the alarm is up). 21 (2,14) the Mace +4 for 10 gems; 17 (3,15) the wounded man (Lamp of Vigilance, a drow fight: not
+  taken); 2/3 (6,14)/(9,14) drow barracks (avoid); 9 (7-8,8) the wagon gate. HALDOR carried 227 gems.
+- **Manshoon's Tower, ECL1 block 48 (+ block 49's events)**: one 16x16 plan reused for every level ([00A1] = level,
+  0-3 then 4 = the palatial chamber); wall types 3/4/5 are doors/teleports, 8 stairs down, 9 stairs up (walk.py needs
+  `--special 10` here: its default treats type 5 as a warp). Exits to the city: (15,15) and (0,15) facing S (stairs
+  down at y 15). The route used: the front court (secret way) -> **the north gate alarm** (4-6,10-11: one set fight,
+  8 warriors + 2 swordsmen + 2 champions + 2 red mages) -> through (5,10) N to (5,8) -> stairs **(8,8) facing W** ->
+  L1 at (15,5): **fanatics (15,2)** (11: rogues, Zhentil mages, Banite clerics; LEAP BACK OUT? only bounces you) and
+  **Zhentil guards (14,3)/(13,3)** (14) -> teleport **(13,0) N** -> L1 centre (5,2) -> (8,8) up -> L2 at (15,11): **the
+  dragon ambush** row 9 (4 black, 4 green, 1 red, both sides) and **the adjutant (13,7)** (beholder MR 255 + 2 fire
+  giants, 3 ettins, 2 salamanders; treasure: a ring, 10 bolts +4, 10 darts +4) -> teleport **(13,6) N** -> L2 centre:
+  **the gelt** (ids 24-26 at (8,3-7), (3-7,9)): on its first gaze square 'WILL NESSA UTTER THE POWER WORD?' YES: blinded
+  ([0161]=1), no damage -> (8,8) up -> L3 at (6,0): W to (5,0), **N across the map edge to (5,15)**, the lower chamber
+  (the diagram; the necklace (5,14) springs the crystal trap: skipped) -> **(5,13) facing N, stairs up** -> (2,14) the
+  palatial chamber: **SHOOT** (needs an item of type 22-27 in the party: KELVAN's Fine Long Bow, type 26): the book
+  burns, Manshoon flees, [0162]=255, the roof collapses (upper floors fill with debris from now on).
+- **The way in by the main gate** (block 49; met on the way OUT to train): the tax (12,14-15): RESIST, NO to 6 a head,
+  then **offer more than 3 a head** (19 for six: 'AGREED'; 18 or less: the guards fight); paying also marks the
+  questioning passed. The liches (10,12-14): **RESIST four times** unmasks 10 Zhentil mages (one fight, then pass);
+  ALLOW lets them find the Horn and attack (8 + 2 liches). The questioning (13,12), not met: 'entered before?' must
+  equal the entry count (1st visit NO, then 1, 2), and facing W 'a gift from Thorne?' YES with the Horn.
+- **Wanderers in the tower** ('SERVANTS OF MANSHOON', 7 kinds, each once): rogues + mages; brutes (otyughs, ettins);
+  dark lords + warriors; **the caster nest (2 Banite clerics + 6 red mages, 1-4 squares round the party): two round-1
+  restarts, then avoided by a new seed** (try 1: KELVAN dead in round 1 from full HP with nobody else hurt; try 2: Hold
+  missed both clerics, TOMAS 7/73). The shaft squares (31-34) gather 'evil forces' (a 14-foe pincer at (8,2)).
+- Fights (ledger `p171.csv`, estimates `est_*.txt`): 13 won; fanatics try 1 lost (KELVAN dead in round 2 after 86 in
+  round 1; terrain had flagged him: Part III, the danger line read but no order answered it); try 2 won with KELVAN
+  unconscious (Mirror Image, Barkskin, PfE first; bandaged). Trained GARRET fighter 21, ALWYN cleric 21 (Zhentil Keep).
+- For the Coach: walk.py's default `--special 5,10` blocks Pools' type-5 doors; `loot.py` names are garbage in Pools and
+  the treasure chain past 40 items wasn't paged (block 49's 2 treasure items after the 10 mages' gear were left);
+  `ledger.py add --left 0` writes won_clean even when a member died (fixed by hand).
+
 ## Player 170 (2026-12-14; the Lead's tracker: player_171): Thorne dead, the Horn of Doom, nobody lost; trained in Limbo; gear back
 
 - Lab `~/gbr/player_lab/p170/` (p169's scripts; ledger `p170.csv`; estimates `est_*.txt`, one per set fight, written
