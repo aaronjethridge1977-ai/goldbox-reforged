@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 176 (2026-12-14; the Lead's tracker: player_177): Cynthia's favours, Storm, Dennia, Kalistes' Land's sites
+## Player 176 (2026-12-14; the Lead's tracker: player_177): Cynthia's favours, Storm, Dennia, the Testing Grounds' trial passed
 
 - Lab `~/gbr/player_lab/p176/` (p175's; ledger `p176.csv`). New: `ovplan.py X0 Y0 X1 Y1` (block 80's overland path
   as ovgo.py keys, from the terrain table at b80 8B45: rows of 38, **base 0x7FFE**; 0 = lava, 5 = mountain; 11+ =
@@ -1339,9 +1339,26 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   money shared; DIG DEEPER declined. **No blunt weapon for the clerics.** Site 2's tumbleweb (5,9): a second Scale
   Mail +4: **TOMAS and ALWYN now Scale Mail +4, AC -2**.
 - Site 2: (0,1) the thief's text (needed first), (1,4) Dennia's spiders (won), **Dennia: YES** ([0215]=1); the stash
-  (6,1) (bows, crossbow, missiles +3: left). Leaving site 2 now takes the party to the Testing Grounds (81).
-- Fights: 5 won clean (overland stone/giant/phase spiders; pets of Kalistes (driders, spiders); three spider fights in
-  the sites), 1 lost (above). Ledger `p176.csv`.
+  (6,1) (bows, crossbow, missiles +3: left). Leaving site 2 west from (0,8) took the party to the Testing Grounds (81)
+  at (5,15) with Dennia ([01F5]=2: a companion flag, not an NPC).
+- **Blocks 81/82 mapped** by a helper from the listings: `player_lab/p176/tg_notes.md` (arrivals, every tag, the
+  trial, the altar, Daris and the Ward, the Parlor, Arta and Storm, rests, exits). The trial's squares and the 192
+  rooms are safe rests (info bit 6); bit-7 squares raise spider packs (until the test is passed: [01FF]=1).
+- **The trial:** the odd east wall (8,14) YES YES (one-way to (9,14)); HALDOR breaks the wall (10,14); PUSH FORWARD
+  (11,11); **10 driders at (11,7)** (the map's info 214; the notes' (10,7)): DBF r1, over in one round; **4 drow
+  champions + 4 wizards at (8,4)**, a fixed placement with TOMAS inside the west knot: **try 1 lost** (Hold Monsters
+  failed on the drow twice; GARRET and KELVAN held by the drow, then killed outright by melee; Part III: question 2,
+  the hold-and-kill was the threat, not the fireballs); **try 2 won clean** (in camp: Protection from Evil x4, Prayer,
+  Bless; r1: TOMAS SILENCE centred on himself (wizards G, H, I and champions B, C, D inside), ALWYN Hold Person on the
+  wizard outside, NESSA Haste on HALDOR; HEAL x2 when NESSA fell to 18). Its pile: **Drow Chain +3 x8, Drow Long
+  Sword +3 x8** (KELVAN: Chain +3, AC -2). The riddle (7,4) **BANE**; the heat (4,6) YES YES (13 each); the elf
+  (4,12) **IGNORE**; **(6,14) the test passed** ([01FC]=1, [01FF]=1): six Daggers +3 (item 115; one each), Dennia's
+  amulet.
+- castat.py after a multi-target Hold Monsters again answered the open picks first (Coach note (s)): `k.py e` closed
+  them, then `aimto.py X Y` aimed the pending Silence.
+- Fights: 9 won clean (overland stone/giant/phase spiders; pets of Kalistes; three spider packs in the sites; 81's
+  three spider packs; the driders; the mages on try 2), 2 lost (the discovered fight at site 0; the mages try 1).
+  Ledger `p176.csv`. **Save: slot H = `pools/p176r_test_passed`** (81 (6,14), rested, healed, full).
 
 ## Player 175 (2026-12-14; the Lead's tracker: player_176): Limbo, the drow gear for the Web, into Kalistes' Land (83)
 
