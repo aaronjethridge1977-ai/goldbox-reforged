@@ -75,8 +75,12 @@ var _plan: Array[int] = []
 ## EXIT and SAVE. QUIT TO DOS's YES with a party and the flag clear asks the question first.
 var _saved := false
 var _cursor := 0
-## Silver Blades' function list (game.json party_menu "vertical"): the lit line, from 0 as the menu opens.
+## Silver Blades' function list (game.json party_menu "vertical"): the lit line, from 0 as the menu opens; it keeps its row
+## through the menu's own work, LOAD SAVED GAME too (Talonius' Silver Blades chargen.pas MainMenu: the one index passed to
+## every MenuVertical, read only; DOSBox main chat 260, data/c260/st260/op/pm0.png: after LOAD from row 3 of CREATE ADD
+## LOAD EXIT, row 3 of the party's list, MODIFY CHARACTER, lit; Combat Chat 170). `_fn_kept`: the hall reopened after a load.
 var _fn := 0
+var _fn_kept := false
 # ADD's list: which waiting characters were added while it is open (shown "* NAME"; main chat 102).
 var _added: Array[bool] = []
 var _list: Array[int] = []
@@ -117,7 +121,9 @@ func open(members: Array[PartyMember], mask: int) -> void:
 		_build()
 	_note.text = ""
 	_saved = false
-	_fn = 0
+	if not _fn_kept:
+		_fn = 0
+	_fn_kept = false
 	visible = true
 	_show_menu()
 
@@ -902,6 +908,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			for l in _load_letters():
 				if String(l).unicode_at(0) == key:
+					_fn_kept = true
 					load_requested.emit(l)
 					return
 		"save":

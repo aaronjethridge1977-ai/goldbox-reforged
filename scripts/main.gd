@@ -4797,7 +4797,9 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 	_duelist = null
 	for m in _party:
 		m.recalculate(_types)
-	_treasure.picture = _event_picture(255, 1)     # the chest (lab: PIC block 1)
+	# The chest (lab: PIC block 1); Silver Blades' hoard, PIC 60 (game.json loot picture; Talonius' Silver Blades charhlp.pas
+	# DisplayNoncombatInterface, read only; DOSBox main chat 260, data/c260/st260/op/o09.png; Combat Chat 170).
+	_treasure.picture = _event_picture(255, int(GameData.game().get("loot", {}).get("picture", 1)))
 	_sync_shell()
 	_msg_log.fight_line(won_text)       # P58: the results page's lines
 	_msg_log.fight_line("EACH CHARACTER RECEIVES %d EXPERIENCE POINTS." % share)
