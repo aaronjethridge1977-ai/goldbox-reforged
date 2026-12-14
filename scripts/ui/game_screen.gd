@@ -298,6 +298,16 @@ func tile(col: int, row: int, index: int) -> void:
 				img.set_pixel(col * 8 + x, row * 8 + y, c)
 
 
+## A fixed frame's plain upright at a cell whatever its neighbours (Silver Blades' VIEW page: border.pas
+## DrawCharViewFrame draws column 19 before the rule across row 16, which leaves the cell above it a plain upright).
+func fixed_side(col: int, row: int) -> void:
+	var index := int(_fixed.get("side", -1))
+	if index < 0 or index >= _tiles.size():
+		return
+	img.fill_rect(Rect2i(col * 8, row * 8, 8, 8), EGA[0])
+	img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), Vector2i(col * 8, row * 8))
+
+
 ## The fixed frame's symbol for a cell (see _fixed), drawn over black.
 func _fixed_put(cell: Vector2i) -> void:
 	var k: Array = _fixed_cells[cell]

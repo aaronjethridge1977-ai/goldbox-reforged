@@ -387,6 +387,9 @@ func _readied_in(m: PartyMember, slot: int) -> GameItem:
 func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 	# VIEW's page works the cached THAC0 and AC (+0x110/+0x111) out again (GAME.OVR 0x2165C; main chat 82).
 	m.refresh_cache()
+	if String(GameData.game().get("sheet", {}).get("layout", "")) == "boxed":
+		_draw_boxed_page(m)
+		return
 	var W := GameScreen.WHITE
 	var G := GameScreen.GREEN
 	var show_portrait := portrait and not m.is_monster and game_path != ""
@@ -467,6 +470,93 @@ func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 		_t(30, 22, SmartQuick.ORDER_NAMES[clampi(m.quick_order, 0, 4)], G)
 
 
+## Silver Blades' VIEW page (game.json sheet "layout" "boxed"; Talonius' Silver Blades viewchar.pas DisplayChar,
+## PrintStat, PrintMoney, PrintCombatStats, border.pas DrawCharViewFrame, charhlp.pas PrintHitPoints, PrintArmorClass,
+## Int32Str, read only; DOSBox main chat 258, lab data/c258/tmp258/tf/view_garret.png, view_pooled.png): rules across
+## rows 8, 16 and 20 and an upright at column 19 (rows 9-19); STATUS on the name's row, HIT POINTS cur/max beside the
+## age, the experience with commas centred under EXPERIENCE:, the abilities in the box's left half and the coins in its
+## right (copper first, counts to column 37), AC / THAC0 / DAMAGE and ENCUMBRANCE / MOVEMENT right-aligned below, the
+## readied weapon and armour on rows 21-22.
+func _draw_boxed_page(m: PartyMember) -> void:
+	var W := GameScreen.WHITE
+	var G := GameScreen.GREEN
+	_frame()
+	for r in [8, 16, 20]:
+		for c in 40:
+			_scr.tile(c, r, 22)
+	for r in range(9, 20):
+		if r != 16:
+			_scr.tile(19, r, 21)
+	_scr.fixed_side(19, 15)
+	_t(1, 1, m.name, GameScreen.CYAN)
+	_t(20, 1, "STATUS:", W)
+	_t(27, 1, m.status_name(), G)
+	_t(1, 3, m.gender, W)
+	_t(8, 3, "%d YEARS" % m.age, W)
+	_t(20, 3, "HIT POINTS", W)
+	var hp := str(m.hp)
+	_t(31, 3, hp, GameScreen.YELLOW if m.hp < m.hp_max else G)
+	_t(31 + hp.length(), 3, "/%d" % m.hp_max, G)
+	_t(1, 4, m.alignment, W)
+	_t(20, 4, m.race, W)
+	_t(1, 5, m.char_class.replace("MAGE", "MAGIC-USER"), W)
+	var levels := PackedStringArray()
+	for c in m.class_indices():
+		levels.append(str(m.level_in(c)))
+	_t(1, 7, "LEVEL", W)
+	_t(7, 7, "/".join(levels) if not levels.is_empty() else "0", W)
+	_t(24, 6, "EXPERIENCE:", W)
+	var xp := _with_commas(m.experience)
+	_t(20 + (20 - xp.length()) / 2, 7, xp, G)
+	var names := ["STR", "INT", "WIS", "DEX", "CON", "CHA"]
+	for i in 6:
+		_t(1, 9 + i, names[i], G)
+		_t(6 if m.stats[i] < 10 else 5, 9 + i, str(m.stats[i]), G)
+		if i == 0 and m.stats[0] == 18 and m.strength_exceptional > 0:
+			_t(7, 9, "(%02d)" % (m.strength_exceptional % 100), G)
+	var row := 9
+	for k in 7:
+		if m.money[k] > 0 and row <= 15:
+			var n := str(m.money[k])
+			_t(20, row, COIN_NAMES[k], G)
+			_t(38 - n.length(), row, n, G)
+			row += 1
+	_t(1, 17, "ARMOR CLASS", W)
+	# PrintArmorClass's column comes from DisplayChar's colour table: 16 for AC 10 and up or -1 to -9, 17 for 9 to 0, 15
+	# beyond (the value is green).
+	var ac_col := 15
+	if m.ac >= 10 or (m.ac <= -1 and m.ac >= -9):
+		ac_col = 16
+	elif m.ac >= 0:
+		ac_col = 17
+	_t(ac_col, 17, str(m.ac), G)
+	_t(20, 17, "ENCUMBRANCE", W)
+	_t(33, 17, str(_enc.get(m, m.encumbrance())).lpad(5), G)
+	_t(1, 18, "THAC0", W)
+	_t(16, 18, str(m.thac0).lpad(2), G)
+	_t(20, 18, "MOVEMENT", W)
+	_t(35, 18, str(_move.get(m, m.movement)).lpad(3), G)
+	_t(1, 19, "DAMAGE", W)
+	_t(11, 19, PartyMember.dice_text(m.damage).to_upper().lpad(7), G)
+	var detect := PartyMember.party_detects_magic(_people)
+	var weapon := _readied_in(m, ItemTypes.SLOT_WEAPON)
+	if weapon != null:
+		_t(1, 21, ("* " if detect and weapon.detect_magic_marks() else "") + item_label(weapon).to_upper(), G)
+	var armor := _readied_in(m, ItemTypes.SLOT_ARMOR)
+	if armor != null:
+		_t(1, 22, ("* " if detect and armor.detect_magic_marks() else "") + item_label(armor).to_upper(), G)
+
+
+## 433321 -> "433,321" (charhlp.pas Int32Str).
+static func _with_commas(v: int) -> String:
+	var d := str(absi(v))
+	var out := ""
+	while d.length() > 3:
+		out = "," + d.right(3) + out
+		d = d.left(-3)
+	return ("-" if v < 0 else "") + d + out
+
+
 func _heading(m: PartyMember, what: String) -> void:
 	_t(1, 1, m.name + "'S", GameScreen.CYAN)
 	_t(m.name.length() + 4, 1, what, GameScreen.GREEN)
@@ -486,7 +576,9 @@ func _draw_item_box(m: PartyMember) -> void:
 
 
 func _draw_items(m: PartyMember, cursor_lit: bool, last_row := 99) -> void:
-	_frame(2)
+	# Silver Blades' list frame has no rope under the title (border.pas DrawListFrame; game.json menus list_title_rope;
+	# DOSBox main chat 258, lab data/c258/tmp258/tf/items_garret.png).
+	_frame(2 if bool(GameData.game().get("menus", {}).get("list_title_rope", true)) else -1)
 	_heading(m, "ITEMS")
 	_t(1, 3, "READY", GameScreen.WHITE)
 	_t(7, 3, "ITEM", GameScreen.WHITE)
