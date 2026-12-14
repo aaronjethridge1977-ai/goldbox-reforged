@@ -765,7 +765,11 @@ Main's lab as section 6; frames and scripts in the lab's `data/c260/st260/` (REA
    chosen with Right / Left and Enter (the light kept between the two menus, as the rebuild's horizChoice), YOU OVERHEAR A
    CONVERSATION ... JOURNAL ENTRY 6: the text box, row 24 and the view the same pixels at every frame (`cmpA/w*`, `p9`-`p22`,
    after the fix below). The second drink's conversation hangs on a roll (A420: over 74 stops them): the original gave
-   entry 8, ours rolled the stop (dice not seeded).
+   entry 8, ours rolled the stop (dice not seeded). **The Hall of Training** (7,6: ARE YOU PREPARED FOR ADVANCEMENT?, YES,
+   the training party menu, PICK CHARACTER) and **the vault** (7,9: WE WILL STORE ITEMS ..., DEPOSIT WITHDRAW TRADE EXIT by
+   Enter, the vault's VIEW TAKE POOL EXIT) the same whole frames (`cmpA/h12`-`h14`, `v14`). **The Temple of Gond** (10,9:
+   MAY WE HEAL YOUR PAIN?, YES): the original keeps the place line "10,9 S 00:15" on row 15 at HEAL VIEW POOL APPRAISE
+   EXIT; ours blanks it (`cmpA/g16.png`; Combat's temple screen, on the board).
 3. **A script's horizontal menu: Enter and the arrows** (*seen*, code change): at the teleporter's YES NO the original
    took Enter for the lit YES; a second run: Right lit NO, comma did nothing, 4 lit YES, 6 NO, Enter with NO stayed
    (`op/t*`). Talonius' Silver Blades menucore.pas MenuHorizontal (read only): Enter takes the lit word; with two words or
