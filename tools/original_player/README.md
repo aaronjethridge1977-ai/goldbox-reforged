@@ -7871,3 +7871,20 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   Silence at E (28,14), melee: **won clean**. [020C]=2. Taken: +3 items types 70 (HALDOR), 8 (GARRET), 15 (KELVAN);
   drow gear, short bows +1, arrows +1 left. The battle ended at "CONTINUE BATTLE? NO" with foes dying (fight.py
   printed "no foes left" at the combat menu). Save `p180_torturer`.
+- **Storm's items can't be taken:** his ITEMS menu is READY USE DROP HALVE JOIN (no TRADE; the view menu ITEMS EXIT).
+  He wears Plate +3 (type 36), Helm +3 (41), Battle Axe +3, Light Crossbow +2; they leave with him.
+- **The way to the eggs steps on one mazy-room square only:** torture-room door (11,8) -> (8,8) -> (8,5) -> (6,5) ->
+  **(5,5)** (the first tag-20 step: "your amulets fade in power", text only) -> (5,6) -> (3,6) -> egg (2,6).
+  `walk.py X Y --avoid "7,8 5,5 6,6 6,10 5,11 8,11"` up to (6,5). Rested first at tag 4 (save `p180_rest2`).
+- **Kalistes (DESTROY at (2,6): 250 XP, "no egg remains whole", then the fight), six tries, none won:** 21 foes in
+  three knots: NW line on row 7 (wizards 19,7 20,7 23,7; champions 21,7 22,7; pets 15-18,6-7), east by us (Kalistes
+  32-33,13-14; champions 32,11 33,12; wizards 33,11 34,12 36,14; pet 37,13), south row 18 (pets 26-29,18; wizards 30,18
+  34,18; champions 31-33,18); ours at the usual block (HALDOR 28,13, GARRET 27,12, KELVAN 29,14, TOMAS 26,11, ALWYN
+  30,13, NESSA 29,12, STORM 31,14). Buffs at (3,6): RF x6, Globe + Mirror Image + Mind Blank (NESSA), Mind Blank
+  (TOMAS), PfE 10' x2, PfE x4, Prayer; save `p180_eggdoor`. Every try lost 150-400 HP in round 1 to the casters'
+  area spells: try 1 STORM dead (NW DBF killed 3); try 2 DBF on the east knot did no damage, KELVAN and ALWYN dying;
+  try 3 ALWYN 1 HP; try 4 **PWK killed Kalistes in round 1** (no rout), ALWYN dead; try 5 three members under 25%;
+  try 6 ALWYN dead (TOMAS's Silence REFUSED: E had moved). 4 round-1 restarts + 2 losses: **stopped, to the Lead**
+  (board Requests). Rules read in Talonius' rebuild (read only): see the Pools Inbox (*code* lines).
+- **Save: slot H = `pools/p180_eggdoor`** (84 (3,6), rested, fully buffed, spells full but the buffs). Other saves:
+  `p180_rest`, `p180_tdoor`, `p180_torturer`, `p180_rest2`.
