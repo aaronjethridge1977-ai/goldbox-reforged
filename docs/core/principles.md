@@ -108,6 +108,14 @@ positions, which foes first, what the set-up is designed to do), and bring those
 its source tag (*players* or *book*). Facts from outside are weighed, not obeyed; our own *seen* facts outrank them.
 Riddle answers, passwords and code words found that way stay in `.lab`, never in the repo.
 
+**Red flag: lost in round 1, whatever the plan (Jeremy, 2026-12-14, Kalistes).** If every plan loses in round 1,
+before our side can act on it, the answer is not a better round-1 plan: **it is something we are supposed to do before
+round 1.** Look at everything before the first initiative roll: how the fight is triggered (the event's options; a
+surprise flag; another way in), what the game handed out for it (the Cluebook's "needed to defeat" items, keys,
+amulets, NPCs), the camp buffs that carry into the fight (invisibility, protections), where we stand when it starts,
+and whether this is the right time to fight it at all. A designed fight is meant to be won; one that can't be won from
+its first round is telling us the preparation is wrong.
+
 Then ask, in this order:
 1. **Did we ask the right questions?** Was something decisive outside every question? Then the questions change (Part
    VI), and this fight is answered with the new one.
