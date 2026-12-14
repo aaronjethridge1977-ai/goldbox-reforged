@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 260: no new checks; Silver Blades' script menus (Enter, the arrows, the member keys), PARTY_CHECK seen (lab only)
+
+- **A script's horizontal menu** (main.gd `_menu_arrows_light`, game.json menus `enter_takes_lit`, `arrows_light`): at
+  Priam's teleporter (ECL1.16 3,0 E, DO YOU STEP THROUGH? YES NO, from save A) the original took Enter for the lit YES,
+  Right / 6 lit NO, Left / 4 YES, comma nothing, Enter on NO stayed; Down / Up stepped the lit member (Up from the first:
+  the last), End and Home lit the first (DOSBox, lab `data/c260/st260`, two runs each). Ours ignored Enter and the arrows
+  and had Pool's member keys there; now the same.
+- **PARTY_CHECK's race key seen** (a made save in ECL3.96: THE DWARF REALIZES ... with the dwarf, not without, in both).
+- **The opening from save A** to the Well: the text box and view match frame for frame; the treasure screen's
+  differences are Combat's (board, main 15:41 entry (11)).
+- Coverage: no new sealed Curse check (rank260 = rank259). Gate on 520cc74a: see the board's Main line.
+
 ## Chat 259: no new checks; Silver Blades' place line (the script's square) and PARTY_CHECK's keys (lab only)
 
 - **The place line's script square and facing** (main.gd `_shown_square`, `_shown_facing`, game.json `status_cells`): the

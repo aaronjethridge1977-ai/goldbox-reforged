@@ -759,7 +759,13 @@ Main's lab as section 6; frames and scripts in the lab's `data/c260/st260/` (REA
    pages to the Well (`cmpA/o11`-`o27`, `o40`). Differences (Combat's treasure screen, on the board and in
    known-differences): the results page's order and rows (the original: the experience on rows 5 and 7, the treasure line
    on row 10; ours: the treasure line on row 3 first), the menu's picture (the original a hoard; ours a monster's), and
-   Enter on the menu's lit word (the original opened VIEW; ours nothing).
+   Enter on the menu's lit word (the original opened VIEW; ours nothing). **Then the town** (`town.sh`, `ours_town.sh`):
+   out of the house, the signs (PRIVATE RESIDENCE at 8,3; HALL OF TRAINING at 7,7; THE MINOTAUR AND MERMAID PUB at 10,7,
+   the text kept through MOVE's EXIT and the walking menu), into the pub (10,6): HAVE A DRINK RELAX LEAVE and BEER ... WHISKEY
+   chosen with Right / Left and Enter (the light kept between the two menus, as the rebuild's horizChoice), YOU OVERHEAR A
+   CONVERSATION ... JOURNAL ENTRY 6: the text box, row 24 and the view the same pixels at every frame (`cmpA/w*`, `p9`-`p22`,
+   after the fix below). The second drink's conversation hangs on a roll (A420: over 74 stops them): the original gave
+   entry 8, ours rolled the stop (dice not seeded).
 3. **A script's horizontal menu: Enter and the arrows** (*seen*, code change): at the teleporter's YES NO the original
    took Enter for the lit YES; a second run: Right lit NO, comma did nothing, 4 lit YES, 6 NO, Enter with NO stayed
    (`op/t*`). Talonius' Silver Blades menucore.pas MenuHorizontal (read only): Enter takes the lit word; with two words or
