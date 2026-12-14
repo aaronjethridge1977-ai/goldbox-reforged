@@ -372,7 +372,14 @@ static func coins_held(m: PartyMember) -> Array[int]:
 	for i in range(6, -1, -1):
 		if m.money[i] > 0:
 			out.append(i)
+	if _boxed():
+		out.reverse()     # Silver Blades lists copper first (viewchar.pas PrintMoney, DropMoneyMenu)
 	return out
+
+
+## Silver Blades' boxed VIEW page (game.json sheet "layout").
+static func _boxed() -> bool:
+	return String(GameData.game().get("sheet", {}).get("layout", "")) == "boxed"
 
 
 func _readied_in(m: PartyMember, slot: int) -> GameItem:
@@ -387,8 +394,8 @@ func _readied_in(m: PartyMember, slot: int) -> GameItem:
 func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 	# VIEW's page works the cached THAC0 and AC (+0x110/+0x111) out again (GAME.OVR 0x2165C; main chat 82).
 	m.refresh_cache()
-	if String(GameData.game().get("sheet", {}).get("layout", "")) == "boxed":
-		_draw_boxed_page(m)
+	if _boxed():
+		_draw_boxed_page(m, coin_lit)
 		return
 	var W := GameScreen.WHITE
 	var G := GameScreen.GREEN
@@ -477,7 +484,7 @@ func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 ## age, the experience with commas centred under EXPERIENCE:, the abilities in the box's left half and the coins in its
 ## right (copper first, counts to column 37), AC / THAC0 / DAMAGE and ENCUMBRANCE / MOVEMENT right-aligned below, the
 ## readied weapon and armour on rows 21-22.
-func _draw_boxed_page(m: PartyMember) -> void:
+func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	var W := GameScreen.WHITE
 	var G := GameScreen.GREEN
 	_frame()
@@ -514,13 +521,17 @@ func _draw_boxed_page(m: PartyMember) -> void:
 		_t(6 if m.stats[i] < 10 else 5, 9 + i, str(m.stats[i]), G)
 		if i == 0 and m.stats[0] == 18 and m.strength_exceptional > 0:
 			_t(7, 9, "(%02d)" % (m.strength_exceptional % 100), G)
-	var row := 9
-	for k in 7:
-		if m.money[k] > 0 and row <= 15:
-			var n := str(m.money[k])
-			_t(20, row, COIN_NAMES[k], G)
-			_t(38 - n.length(), row, n, G)
-			row += 1
+	# DROP / TRADE's coin pick (DropMoneyMenu): the same lines, 18 wide from column 20, as a vertical menu, the lit one
+	# inverse (not filmed in Silver Blades; Curse's lit coin is inverse, DOSBox main chat 198).
+	var held := coins_held(m)
+	for k in mini(held.size(), 7):
+		var n := str(m.money[held[k]])
+		var line: String = String(COIN_NAMES[held[k]]).rpad(18 - n.length()) + n
+		if k == coin_lit:
+			_t(20, 9 + k, line, W)
+			_scr.text_inverse(20, 9 + k, line)
+		else:
+			_t(20, 9 + k, line, G)
 	_t(1, 17, "ARMOR CLASS", W)
 	# PrintArmorClass's column comes from DisplayChar's colour table: 16 for AC 10 and up or -1 to -9, 17 for 9 to 0, 15
 	# beyond (the value is green).
@@ -2058,6 +2069,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_after_change()
 		"coin":
 			var held := coins_held(m)
+			# Silver Blades' coin pick is a vertical menu: Up / Down move it too (menucore.pas MenuVertical).
+			if _boxed() and key in [KEY_UP, KEY_DOWN]:
+				key = KEY_HOME if key == KEY_UP else KEY_END
 			if key == KEY_HOME and not held.is_empty():
 				_coin_cursor = (_coin_cursor - 1 + held.size()) % held.size()
 			elif key == KEY_END and not held.is_empty():
