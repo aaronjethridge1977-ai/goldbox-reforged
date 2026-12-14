@@ -211,7 +211,14 @@ static func draw_colours(id: int) -> void:
 
 
 ## A monster: block `id` of MON<file_no>CHA.DAX, with its items from MON<file_no>ITM.DAX.
+## Main chat 258 (Talonius' Silver Blades saveload.pas, read only; the shipped files: MON1 only, 439-byte records, the
+## items 63 bytes): a game.json "monster_file" is the one file whatever the disk (Silver Blades: 1; ours took
+## MON<disk>, so a fight on disks 2-3 had no monsters), and "monster_item_size" its items' size (Silver Blades' saves
+## hold 67-byte items, its MON1ITM Curse's 63: ours read them at 67, a BC VETERAN's four items as garbage).
 static func load_monster(game_path: String, file_no: int, id: int) -> PartyMember:
+	var fixed := int(GameData.game().get("monster_file", 0))
+	if fixed > 0:
+		file_no = fixed
 	var cha := DaxFile.open(game_path.path_join("MON%dCHA.DAX" % file_no))
 	if cha == null or not cha.blocks.has(id):
 		return null
@@ -229,7 +236,7 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 		# SHAMBLING MOUND 4, a BIT O' MOANDER 8, where MON3CHA 24-26 hold 60, 65 and 140 at Curse's 0x78/0x1A4).
 		game_raw = block.slice(0, RecordMap.game_size())
 		block = RecordMap.to_engine(block)
-	var m := from_bytes(block, item_data)
+	var m := from_bytes(block, item_data, int(GameData.game().get("monster_item_size", 0)))
 	if m and not game_raw.is_empty():
 		m.set_meta(GAME_RECORD_META, game_raw)
 		m.memorized_from_game(game_raw)
@@ -275,7 +282,7 @@ static func load_monster(game_path: String, file_no: int, id: int) -> PartyMembe
 	return m
 
 
-static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyMember:
+static func from_bytes(d: PackedByteArray, item_data: PackedByteArray, item_stride := 0) -> PartyMember:
 	if d.size() < 285:
 		return null
 	var m := PartyMember.new()
@@ -333,7 +340,7 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray) -> PartyM
 			m.memorized.append((d[i] & 0x7F) + LEARNING if d[i] & 0x80 else d[i])
 	m.spell_slots = [[d[0xB2], d[0xB3], d[0xB4]], [d[0xB5], d[0xB6], d[0xB7]]]
 	if not item_data.is_empty():
-		m.items = GameItem.list_from(item_data, RecordMap.item_size())
+		m.items = GameItem.list_from(item_data, item_stride if item_stride > 0 else RecordMap.item_size())
 	m.thac0 = 60 - m.base_thac0_60
 	m.ac = 60 - m.base_ac_60
 	m.rear_ac = m.ac + 2
