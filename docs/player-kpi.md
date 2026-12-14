@@ -16,6 +16,34 @@ of the weekly window.
 | 5 Tries wasted by tooling | 10 in the Sanctum (11 in the run) | 0 |
 | 6 Quality held | held (no death or CON loss kept) | must not slip |
 
+## The training gate and the gauge's first firings (Coach 9, 2026-12-14)
+
+**The training gate** (the Lead's 17:15, Jeremy's top item; staged in `player_lab/coach3/shared_next`, README "Coach 9"):
+`lvwait.py` (also `train.py --check`) prints each member's levels waiting from the game's own XP tables (read from the
+lab's unpacked GAME.EXE at run time); `digest.py` prints it first (save H); `fight.py` prints `UNTRAINED: N levels
+waiting (...)` or `TRAINED: no level waiting` at every call. Cost: 35 ms alone, 0.3 ms a fight.py call, ~5 ms in the
+digest; about 60 tokens a fight.py call. Slot H (the Kalistes save, 17:20): **14 levels waiting over six members**
+(TOMAS and ALWYN +3), and the hall gives one level a member a visit and cuts the XP to one below the next level
+(*code*, the Pools rebuild's TrainingMenu; Player 183 read the same): **1,204,618 XP** thrown away if they train now.
+
+**The gauge** (Coach 7; installed for Player 178 = log 179). Turns and the share of a run's cost units after the
+context passes 150k:
+
+| log | turns | after 150k | share | gauge fired | turns from the firing to the end |
+|---|---|---|---|---|---|
+| 174-178 | 174-252 | 60-170 | 40-78% | (not installed) | |
+| 179 | 208 | 52 | 34% | turn 188 (171k), 32 turns late | 20 |
+| 180 | 205 | 72 | 45% | turn 184 (188k), 51 turns late | 21 |
+| 181-182 | 126, 46 | 0 | 0% | (under 150k) | |
+| 183 | 87 | 16 | 23% | no (the investigation ended first) | |
+
+Once seen, the Player wrapped in 20-21 turns (the aim ~15). It is seen late because the Player's calls in between were
+its own copies (`fightx.py`, `k.py`, `buff.sh`: no gauge) or shared tools piped through `| grep`, `| sed -n`, `| tail`,
+`>/dev/null`, which drop the one line. **Fix staged: `gauge.py --hook`** for a PostToolUse hook in the lane settings
+(the Lead's file): it reads the session transcript and adds the line as context after every tool call past 150k,
+whatever the command printed (32 ms a call; only when LEAD_LANE is player). Expected: the firing at ~150k instead of
+171-188k, ~30-50 fewer turns past the line a long run (~10-25% of its units).
+
 ## The scripted wrap-up and the start-up digest, measured on Players 174-178 (Coach 8, 2026-12-14)
 
 Staged in `player_lab/coach3/shared_next` (README "Coach 8"; install.sh lists them); not yet used in a Player run.
