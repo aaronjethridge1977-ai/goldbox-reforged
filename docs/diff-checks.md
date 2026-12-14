@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 259: no new checks; Silver Blades' place line (the script's square) and PARTY_CHECK's keys (lab only)
+
+- **The place line's script square and facing** (main.gd `_shown_square`, `_shown_facing`, game.json `status_cells`): the
+  original prints the cells 0x4CFD / 0x4CFE unless 0x4CFD is 255, turns the facing by 0x4CFF, and keeps the square with
+  0x4BFB set; save G in ECL1.32 showed "43,36 E 18:23" where ours showed "E 18:23" (DOSBox, lab `data/c259/st259`, and
+  save E with the cells poked: 12,34 S, 7,34 E). Ours now the same text in all three.
+- **PARTY_CHECK's Silver Blades keys** (ecl_vm.gd `_party_check_silver`): race, Charisma, thief skills, movement, class
+  levels; code only (no save reaches a script with them).
+- Coverage: no new sealed Curse check (rank259 = rank258). Gate on 7eb52431: see the board's Main line.
+
 ## Chat 258: no new checks; Silver Blades' fixed-disk pictures, HUMAN CHANGE CLASSES, monsters from MON1, the window's cells (lab only)
 
 - **PIC pictures from their fixed disks** (main.gd `_pic_disk`, game.json `pic_disks`): a figure walking up with PIC 6 on
