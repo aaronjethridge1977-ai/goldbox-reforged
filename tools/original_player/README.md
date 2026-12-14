@@ -7751,3 +7751,14 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
 - **Shest (the Ward):** record 7 (PET OF KALISTES, 59 HP) + 5 enormous spiders. TOMAS Silence centred one square
   east of him (himself outside); **Power Word Kill did not kill him (59 HP)**; Flame Strikes + melee did in round 2; won
   clean, [01F7]=1. Save slot H = `p177_ward` (81 (7,8)).
+- **Leaving 81:** walk.py routed through (12,10) ("two armed drow", NO steps back and re-asks: it blocks the way out
+  of the trial side): YES with no thief = 2 drow sorcerors (36) + 2 sorceresses (39) in contact; Silence + melee, won.
+  Pile: two type-59 rings +1 (TOMAS, ALWYN). The gate (15,7) east: "Leave the Testing Grounds?" YES -> overland (13,7).
+- **The overland's cliffs (block 80):** ovplan.py's route east from (13,7) hit "THE CLIFF FACE IS TOO STEEP" at
+  (19,5) (terrain 7 -> 2, and 6 -> 2 at (20,1) -> (20,2)): **the way east is row 1** ((17,1) to (32,1): terrain 6/7,
+  a ridge) to the Parlor's site (33,1), then (33,2) (34,3) (35,4) (36,5) to site 4 (37,6). With the Ward a drow patrol
+  "sensing the Ward, do not attack"; pets of Kalistes still do (FLEE failed; 2 pets won with Silence + DBF).
+- **Camp FIX heals** (the clerics' cures, then rest.py refills): rest.py alone left HP short.
+- **Site 4:** a random fight at (8,0): 2 champions, 2 wizards, 6 priestesses mixed into our line, no buffs: NESSA
+  held before her first cast: **restart** (ledger r1), reloaded at the door, buffed in camp, walked in again (no fight).
+  **(3,1) trapdoor: Elfin Chain +4** (TOMAS: AC -3), then 8 giant spiders, won.
