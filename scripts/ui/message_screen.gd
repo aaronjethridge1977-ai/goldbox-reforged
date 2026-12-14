@@ -6,7 +6,8 @@ extends Control
 ## time today, else the day), how many lines; twelve to a page. The box under the rope shows the lit area's newest line.
 ## VIEW (V or Enter) opens the lit area; EXIT (E, Esc or H) goes back to walking. Up / Down / Home / End move the light.
 ## VIEW on an area: its lines newest first, each with its time in cyan; script text green, fight lines yellow; NEXT /
-## PREV page to older and newer lines; EXIT (E or Esc) back to the list.
+## PREV page to older and newer lines; EXIT (E or Esc) back to the list, H closes the log. P202: H at a fight's command
+## menu opens it too, straight to the fight's area's lines (main.gd _fight_log_key).
 
 signal closed
 
@@ -25,7 +26,8 @@ var _pages: Array = []       # VIEW's pages: each a list of entries
 var _page := 0
 
 
-func open(log: MessageLog) -> void:
+## `fight`: opened from a fight (P202): straight to the newest area's lines (the fight's), page 1.
+func open(log: MessageLog, fight := false) -> void:
 	ShopScreen._fill(self, 0)
 	if _screen == null:
 		var bg := ColorRect.new()
@@ -41,6 +43,10 @@ func open(log: MessageLog) -> void:
 	_today = int(w[1])
 	_sel = 0                 # the newest area
 	_page_view = false
+	if fight and not _areas.is_empty():
+		_build_pages()
+		_page_view = not _pages.is_empty()
+		_page = 0
 	visible = true
 	_draw()
 
@@ -166,7 +172,9 @@ func _input(event: InputEvent) -> void:
 		return
 	var key := (event as InputEventKey).keycode
 	if _page_view:
-		if key in [KEY_ESCAPE, KEY_E]:
+		if key == KEY_H:
+			_close()          # H opened the log: H closes it from either view (P202)
+		elif key in [KEY_ESCAPE, KEY_E]:
 			_page_view = false
 			_draw()
 		elif key in [KEY_N, KEY_PAGEDOWN] and "NEXT" in _menu():
