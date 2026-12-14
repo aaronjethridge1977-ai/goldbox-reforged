@@ -100,7 +100,15 @@ Read the set-up (question 2's first line) at the door, before question 0: the fo
 
 ## Part III. When stuck: after a loss
 
-Ask, in this order:
+**Start by looking it up (Jeremy, 2026-12-14).** These games are extremely well known, and all kinds of information
+is online: walkthroughs (GameBanshee, GameFAQs), the Cluebook and hint books, forum threads, players' notes. That is
+what a stuck human does first. After the first loss in a set fight (and before writing the estimate for a fight the
+stretch table or the Cluebook flags as hard), search the web for the fight by name, read what players advise (buffs,
+positions, which foes first, what the set-up is designed to do), and bring those facts into the estimate, each with
+its source tag (*players* or *book*). Facts from outside are weighed, not obeyed; our own *seen* facts outrank them.
+Riddle answers, passwords and code words found that way stay in `.lab`, never in the repo.
+
+Then ask, in this order:
 1. **Did we ask the right questions?** Was something decisive outside every question? Then the questions change (Part
    VI), and this fight is answered with the new one.
 2. **Which fact did we have wrong?** A misread rule costs every try until it is found. Check the record against the
