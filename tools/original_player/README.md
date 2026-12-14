@@ -1316,6 +1316,41 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 170 (2026-12-14; the Lead's tracker: player_171): Thorne dead, the Horn of Doom, nobody lost; trained in Limbo; gear back
+
+- Lab `~/gbr/player_lab/p170/` (p169's scripts; ledger `p170.csv`; estimates `est_*.txt`, one per set fight, written
+  before round 1). New: `retrieve.py "IDX:N ..."` (Elminster's STORAGE: TAKE the first N stored items to member IDX, in
+  store.py's deposit order), `dragons.loadout` (Resist Fire in the clerics' level-2 slots, Cone of Cold for Hold Monsters).
+- **Thorne's Cave, ECL1 block 34** (`coach4/ecl/b34.txt`; ids by square: an `amap.py`-style listing in the run's notes):
+  the arrival plays at once (LOAD_MON 26 x2: **2 red dragons**, 88 HP). Ids (0-based ON_GOTO): 2 (9,12) the prisoners
+  (YES, YES, YES: Raizel joins, 500 XP); 1 (4,13) the captives' belongings (**two Plate Mail +2, not +4 as the book's
+  list**; Banded +4, Elfin Chain +4, Light Crossbow +4, Short Swords +3/+2, Sling +4, Bolts/Arrows +4, Long Sword, Club);
+  7 (15,12) a red dragon at its hoard (ATTACK: it is surprised; Bracers AC 2, Silver Shield +3, Long Sword +4, Mace +4,
+  Flail +4, a Ring (+0, effect 61: fire resistance?), Necklace of Missiles, Arrows +4); 6 (9,6)/(8,7) the old man
+  (Helm +4, Trident +4); 3 (15,8) the first horn; 12 (6,4) the second; 28 (5,1) **2 green + 2 red** (a fight every
+  route to Thorne crosses); 17 (2,5)/(2,6) **3 red**; 18 (3-4,7) **Thorne (110 HP) + 7 red** (YES to his question);
+  19 (3-4,9) his hoard (money); 30 (0,13) the gate to Limbo. Avoid 22 (6,9) and 23 (13,1) (3 and 4 red), 13 (7,14) after
+  the second horn (16 dragons: YES leaves quietly), 41 (1,12) umber hulks, 21 (13,10) purple worms; 27 (13,6) and 32 (1,9)
+  are money vaults that set the detour flag [0151] (then 5 dragons at 10 (6,2)). **Rest only on id 39** ((0-1,0-2),
+  (10,9), (10,10)) until Thorne is dead, then anywhere (the on-rest script).
+- **Wanderers (8265):** the first comes after 25 steps on a 6% roll (8 rogues); **after that every id-0 step once 25
+  steps have passed brings a red + a green dragon, no roll, until four have come ([009F]=4)**: a reload replays them.
+  The last one was met on purpose: paced 22 steps on the rest squares (1,1)-(1,2), buffed, then stepped onto (2,3).
+- **Round 1 of the arrival: NESSA and KELVAN had no CAST in their menu** (TOMAS cast Prayer); from round 2 on, everyone.
+- **Fights (ledger p170.csv; estimates before round 1):** the arrival (bare-handed fighters, AC 6: DBF r2, Cone; nobody
+  down), 8 rogues, the hoard dragon, three dragon wanderers (one round-1 restart when surprised; one restart when my
+  rest.py ran into a fight walk.py had stopped at; one round-1 restart: NESSA down), the gathered 4 (DBF on the knot,
+  all saved; a second DBF), the waiting 3 (guard in place, DBF on their line), **Thorne: Resist Fire on all seven,
+  Protection from Evil on four, Fire Shield (cold) on NESSA, from (4,6); DBF r1 on 4 dragons, r2 on 3, Dispel Magic on a
+  charmed KELVAN, the fighters on Thorne, Heal on TOMAS by hand, a third DBF on the west pair. Nobody down.** Raizel
+  took her share and left; the Horn of Doom (journal 34; Elminster: journal 47).
+- **Limbo after an outer dimension:** the menu has no STORAGE ([00A2]=1); MOVE ON: REALMS, THORNE, STAY. REALMS warns,
+  destroys every plus item from the outer dimension (the Thorne loot went), then offers the stored gear: STORAGE, TAKE.
+  Trained in Limbo (HALDOR 19, KELVAN 18, TOMAS 21, ALWYN 20, NESSA 19: learned **Power Word Stun**); GARRET stays 20.
+- For the Coach: fight.py's HARM@NAME and touch cures still miss; `cast.py HARM` for TOMAS found no row (memo2.py's
+  'Harm' on fighters is a misread byte); rest.py run straight after a walk.py that stopped at a fight pressed keys
+  into the fight (check walk's exit before resting).
+
 ## Player 169 (2026-12-13/14; the Lead's tracker: player_170): the Aerie done, nobody lost; trained in Limbo; gear stored before Thorne
 
 - Lab `~/gbr/player_lab/p169/` (p168's scripts; ledger `p169.csv`; estimates `est_*.txt`). New: `amap.py` (the area's
