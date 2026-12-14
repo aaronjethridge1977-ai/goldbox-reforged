@@ -7795,3 +7795,20 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   and TOMAS, PfE, Prayer, ALWYN's PfE 10' radius first. DBF at (22,10) (6 foes, none of ours), a second DBF, Silence,
   Hold Person/Monsters, melee: won clean (KELVAN 27/110 low). **[0209]=1**, journal 80; the trap door declined.
   Pile: Cloak +1, Flail +1, Banded Mail +3, a potion, rings +1 (taken); bracers and drow swords left.
+- **fightx.py** (lab p178, wraps fight.py): `SPELL@AT:X,Y` aims at a square (the MANUAL cursor), and a delayed spell's
+  intent is kept across calls in `pending.json`, so a Silence cast this turn lands where planned when its aim opens on
+  a later turn (seen twice: both Silences on their squares, rnd82e and rnd82f). `rm pending.json` at each new fight.
+- **82's random priest pack comes often** (six times this run: (3,14) x3, (0,7), (6,9), (11,8)): 5 won, 1 lost (no
+  buffs). The loss and the round-1 restart (rnd82c, GARRET down while TOMAS's Silence was still pending) both had no
+  PfE on the fighters. The camp at the kitchen and the corridors has no REST or FIX: cures by hand (campcast).
+- `rest.py parlor.loadout` (PfE x4 per cleric) said "no free slot": the extra CLW stay memorized; rest.py doesn't drop
+  spells to make room.
+- **The mirror (13,6), YES: [020A]=1**, journal 2; **the throne (7,8) facing N: the key, [0207]=1.** Scrolls (5,10):
+  two type-39 scrolls (NESSA) and a potion.
+- Ledger `p178.csv`: 7 won clean (guard room, kitchen, 5 random packs), 1 lost (rnd82a, no buffs, reloaded), 1 round-1
+  restart (rnd82c). **Save: slot H = `pools/p178_key`** (GEO 82 (7,8), the key taken, spells partly spent, PfE about
+  30 left on the fighters). Other saves: `p178_guard_rested3` (the guard room, rested), `p178_arta`.
+- **Next:** walk to the guard room (2,14), rest (rest.py web.loadout) and FIX; then PfE x4 + Prayer and the weapons
+  room (13,2: 6 driders + 4 x 100), tag 4 (13-15,13-15: 4+4 priests, then its safe rest), then the keyed stairs (13,3)
+  to GEO 84 (driders at (15,4)); the pens, the torturer; map the mazy room before stepping in; Storm's items off him
+  before Kalistes.
