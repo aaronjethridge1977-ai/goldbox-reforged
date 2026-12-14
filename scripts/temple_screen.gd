@@ -58,6 +58,14 @@ const FEEBLEMIND := 68
 ## CURES with its EXIT line when the game gives none.
 var cures: Array = CURES
 var _exit_row := true
+## Silver Blades' temple (game.json temple "free"; Talonius' Silver Blades temple.pas HealMenu and its cures, read only;
+## DOSBox, main chat 258, lab data/c258/temple258): no prices and no questions, Enter (or H) on a cure works it at once
+## and the list stays; the rebuild prints its line ("<NAME>" / "IS HEALED") with a pause, but the original's frames 142-184
+## ms after the Enter show none (asked of main, Combat 158's 01:10 (c)): ours draws none, the bot's note has it.
+var _free := false
+## ... and its menu a plain horizontal one (game.json temple "plain_menu"; MenuHorizontal): Enter takes the lit word,
+## Left / Right move the light, Up / Down (scan codes H / P with the extended flag) step the member, Home / End nothing.
+var _plain_menu := false
 
 var _party: Array[PartyMember] = []
 var _who := 0
@@ -120,6 +128,8 @@ func open(party: Array[PartyMember], who: int = 0) -> void:
 	var tc: Dictionary = GameData.game().get("temple", {})
 	cures = tc.get("cures", CURES)
 	_exit_row = bool(tc.get("exit_row", true))
+	_free = bool(tc.get("free", false))
+	_plain_menu = bool(tc.get("plain_menu", false))
 	_cure = 0
 	_mode = "menu"
 	# Main chat 194 (DOSBox, check 719: Hillsfar's TEMPLE from the village menu opens with APPRAISE lit, the fourth
@@ -463,6 +473,161 @@ func _pay() -> void:
 	_refresh()
 
 
+## Silver Blades' cures (Talonius' Silver Blades temple.pas, read only): free, no question; each says its line (the
+## bot's note; the screen shows none: see `_free`). Returns the line.
+const SILVER_DISEASES := [0x1F, 0x22, 0x2B, 0x2C]     # its diseaseFx: CURE DISEASE and HEAL lift these four
+
+func free_cure() -> String:
+	var m := _party[_who]
+	var name: String = cures[_cure][0]
+	var said := ""
+	match name:
+		"CURE BLINDNESS":
+			said = "IS NOT BLIND"
+			if m.has_affect(BLIND):
+				_drop_affects(m, [BLIND])
+				said = "CAN SEE!"
+		"CURE DISEASE":
+			said = "IS NOT DISEASED"
+			if _drop_affects(m, SILVER_DISEASES):
+				said = "IS CURED"
+				m.refresh_cache()     # RecalcAbility(Strength)
+		"CURE LIGHT WOUNDS", "CURE SERIOUS WOUNDS", "CURE CRITICAL WOUNDS", "HEAL":
+			said = _free_wounds(m, name)
+		"NEUTRALIZE POISON":
+			said = "IS NOT POISONED"
+			if m.has_affect(SpellCaster.POISONED):
+				if m.hp == 0:
+					m.hp = 1
+				_drop_affects(m, [SpellCaster.POISONED, SpellCaster.SLOWED_POISON, SpellCaster.POISON_TICK])
+				m.status = PartyMember.STATUS_OKAY
+				said = "IS NO LONGER POISONED"
+		"RAISE DEAD":
+			said = _free_raise(m)
+		"REMOVE CURSE":
+			said = "IS NOT CURSED"
+			var cursed := m.has_affect(0x24)
+			for it in m.items:
+				cursed = cursed or it.cursed
+			if cursed:
+				# The spell (magic.pas SpellRemoveCurse): Bestow Curse's effect, else the first cursed item's curse.
+				if not _drop_affects(m, [0x24]):
+					for it in m.items:
+						if it.cursed:
+							it.cursed = false
+							break
+				said = "REJOICES.  THE CURSE HAS BEEN LIFTED!"
+		"STONE TO FLESH":
+			said = "IS NOT PETRIFIED"
+			if m.status == SpecialAffects.STONED:
+				m.status = PartyMember.STATUS_OKAY
+				m.hp = 1
+				said = "IS TURNED TO FLESH"
+	_note.text = "%s %s" % [m.name, said]
+	_lines = []
+	_mode = "list"
+	_refresh()
+	return said
+
+
+## Removes every effect in `ids`; true when there was one.
+func _drop_affects(m: PartyMember, ids: Array) -> bool:
+	var keep: Array = []
+	for a in m.affects:
+		if not int(a.effect) in ids:
+			keep.append(a)
+	var had := keep.size() != m.affects.size()
+	m.affects = keep
+	return had
+
+
+## temple.pas CureWounds 1-4: nothing for the dead, the stoned or the gone, nor at full HP; HEAL lifts Blind,
+## Feeblemind and the diseases first and lands at the maximum less a d4 (as Curse's: original-bugs C3).
+func _free_wounds(m: PartyMember, name: String) -> String:
+	var said := "IS HEALED"
+	var can := m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED, PartyMember.STATUS_UNCONSCIOUS,
+		PartyMember.STATUS_DYING]
+	if m.status == PartyMember.STATUS_DEAD:
+		said = "MUST BE RAISED FROM DEAD"
+	elif m.status == SpecialAffects.STONED:
+		said = "CAN ONLY BE HEALED BY A STONEMASON"
+	elif not can:
+		said = "IS NOT HERE"
+	var fully := m.hp == m.hp_max
+	if fully:
+		said = "HAS NO NEED OF HEALING"
+	var to := -1
+	match name:
+		"CURE LIGHT WOUNDS":
+			if not fully:
+				to = m.hp + _d8(1)
+		"CURE SERIOUS WOUNDS":
+			if not fully:
+				to = m.hp + _d8(2) + 1
+		"CURE CRITICAL WOUNDS":
+			if not fully:
+				to = m.hp + _d8(3) + 3
+		"HEAL":
+			if not fully:
+				var d := (TpDice.random(4, "cure") + 1) if TpDice.on else _rng.randi_range(1, 4)
+				to = maxi(m.hp_max - d, 0)
+				if not OriginalBugs.on():
+					to = maxi(to, m.hp)
+			var cured := _drop_affects(m, [BLIND, FEEBLEMIND] + SILVER_DISEASES)
+			if not fully and cured:
+				said = "IS FULLY HEALED"
+			m.refresh_cache()     # RecalcAbility(Intelligence, Wisdom)
+	if to >= 0 and can:
+		m.hp = mini(to, m.hp_max)
+		if m.status in [PartyMember.STATUS_UNCONSCIOUS, PartyMember.STATUS_DYING]:
+			m.status = PartyMember.STATUS_OKAY     # out of a fight the fallen get up (RestoreHitPoints)
+			if m.raw.size() > 0x10D:
+				m.raw[0x10D] = 1
+	return said
+
+
+## temple.pas RaiseDead: not for the living, nor an elf; HP 1, poison lifted, a point of Constitution lost, and from
+## Constitution 14 the HP above the rolled ones divided by the Constitution bonus over the class levels (fighters,
+## paladins and rangers (CON - 14) a level, the rest 2 above 15 else 1) come off the maximum below 17 or for a fighter.
+func _free_raise(m: PartyMember) -> String:
+	if m.status != PartyMember.STATUS_DEAD:
+		return "IS NOT DEAD YET"
+	if m.race_id == PartyMember.RACE_ELF:
+		return "CANNOT BE RAISED"
+	_drop_affects(m, [SpellCaster.POISONED])
+	m.hp = 1
+	m.status = PartyMember.STATUS_OKAY
+	if m.raw.size() > 0x10D:
+		m.raw[0x10D] = 1
+	if m.stats[4] > 0:
+		m.stats[4] -= 1
+	if m.raw.size() > 0x14:
+		m.raw[0x14] = m.stats[4]
+	var con: int = m.stats[4]
+	if con >= 14:
+		var cut := (m.hp_max - m.hp_rolled) & 0xFF if m.hp_max > m.hp_rolled else 0
+		var w := 0
+		for c in 8:
+			var lv := m.level_in(c)
+			if lv <= 0:
+				continue
+			if c in [2, 3, 4]:
+				w += (con - 14) * lv
+			elif con > 15:
+				w += lv * 2
+			else:
+				w += lv
+			w &= 0xFF
+		if w > 0:
+			cut = cut / w
+		if con < 17 or m.level_in(2) > 0:
+			m.hp_max = (m.hp_max - cut) & 0xFF
+			if m.raw.size() > 0x32:
+				m.raw[0x32] = m.hp_max
+		m.refresh_cache()
+	return "IS RESSURECTED"
+
+
 ## n d8 from the game's dice, as GAME.OVR 0x49AB / 0x49F7 / 0x4A45 draw them after the payment
 ## (main's 3:0 temple ready check: the original's d8 at 0x49B0, draw 20).
 func _d8(n: int) -> int:
@@ -602,6 +767,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	# The original moves through lists and the party with Home and End (keypad 7 and 1).
 	var up := key in [KEY_HOME, KEY_KP_7, KEY_UP]
 	var down := key in [KEY_END, KEY_KP_1, KEY_DOWN]
+	if _mode == "menu" and _plain_menu and key in [KEY_HOME, KEY_KP_7, KEY_END, KEY_KP_1]:
+		return     # Silver Blades: Home / End are G / O with the extended flag, no word of the menu
+	if _mode == "menu" and _plain_menu and key in [KEY_UP, KEY_DOWN]:
+		_who = (_who + (1 if key == KEY_DOWN else -1) + _party.size()) % _party.size()
+		_refresh()
+		return
 	if _mode == "menu" and key in [KEY_UP, KEY_DOWN]:
 		# Up and Down do nothing at this horizontal menu: only Home / End (keypad 7 / 1) step the member (their scan codes,
 		# 0x48 / 0x50, are H / P, and the letters test the extended flag; main chat 161, DOSBox after check 100's kobolds:
@@ -634,7 +805,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Curse's temple menu is a plain horizontal menu that takes Enter for its lit word (Talonius' Curse temple.pas, read
 	# only; DOSBox, main chat 194, check 719: Enter on Hillsfar's lit APPRAISE opens it): game.json menus enter_takes_lit.
 	var enter_lit := _mode == "menu" and key in [KEY_ENTER, KEY_KP_ENTER] \
-			and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false))
+			and (_plain_menu or bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)))
+	if _plain_menu and _mode == "menu" and key in [KEY_LEFT, KEY_RIGHT]:
+		EclVM.menu_step(items.size(), -1 if key == KEY_LEFT else 1)
+		_refresh()
+		return
 	if not enter_lit and ((_mode in ["menu", "anyway", "pay", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT,
 			KEY_RIGHT]) or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT])):
 		return
@@ -741,7 +916,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_close()
 		"list":
-			if choice == "HEAL":
+			if choice == "HEAL" and _free and _cure < cures.size():
+				free_cure()
+			elif choice == "HEAL":
 				_ask()
 			else:
 				_mode = "menu"
