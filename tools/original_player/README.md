@@ -1316,7 +1316,7 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
-## Player 169 (2026-12-13/14; the Lead's tracker: player_170): the Aerie's nests
+## Player 169 (2026-12-13/14; the Lead's tracker: player_170): the Aerie done, nobody lost; trained in Limbo; gear stored before Thorne
 
 - Lab `~/gbr/player_lab/p169/` (p168's scripts; ledger `p169.csv`; estimates `est_*.txt`). New: `amap.py` (the area's
   walls, doors and event ids as text), `rt.py X0 Y0 X1 Y1 ["x,y ..."]` (walk.py's route, printed with each square's id;
@@ -1356,8 +1356,18 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   cut him down in round 1; the dracoliches (80 HP; Charm Person: ALWYN charmed, TOMAS's Dispel Magic freed her) took a
   DBF and the fighters; **Power Word Kill did nothing to a 25-HP dracolich**. Nobody down. Money shared (1,000
   platinum, 400 gems, 16 jewellery). Mind Blank camp-cast on NESSA took (effect 123, 1,440 minutes).
-- **Training put off:** GARRET, TOMAS and ALWYN purple after the dracolich; the Steading is a round trip through the
-  hall (count 8: 11 dragons): board request to the Lead; the party went on through the gate (7,0).
+- **The gate (7,0) leads to Limbo** (ECL1 block 18; facing W on (7,0), YES): the first arrival plays Elminster's island
+  and his gifts (2 rings, Darts +4 x2, Sling +4: left, packs full), then **HEAL TRAIN STORAGE REST MOVE ON**: TRAIN
+  (the party menu: `train.py` works there): HALDOR fighter 18, GARRET fighter 20, TOMAS cleric 20, ALWYN cleric 19,
+  every name cyan; REST is a camp rest (rest.py). MOVE ON: AERIE, THORNE, REALM, STAY.
+- **The passage to Thorne destroys magic items** (*seen*, a test from save H, then reloaded; block 18 0x96D6:
+  TAKE_ITEMS for item types 0-74 unless [00A2]=1, which only an arrival from an outer dimension sets): every item with
+  a plus went (armour, weapons, potions, scrolls, wands, rings +N, the Stone, the Eyes, the girdles); **kept**: rings
+  without a plus (type 46), NESSA's Ring type 65 (+10), ALWYN's Cloak type 75, Mirrors, the Fine Long Bow. Thorne's
+  first screen: 'THRUST THROUGH THE DIMENSIONAL DOOR, YOU FIND YOURSELF IN THE MIDST OF DRAGONS... WE ATTACK ON THE
+  THIRD BLAST OF THE HORN!' and a fight at once (2 red dragons; ECL1 block 34). **Everything magic is now in
+  Elminster's storage** (`p169/store.py`: STORAGE, VIEW, ITEMS, READY off, DEPOSIT, item by item; 88 items in the
+  storage chain at DS:A7CA); saved `pools/p169zg_limbo_stored` (slot H, Limbo, camp, rested).
 - **For the Coach:** a DBF/Fireball aim at a square the caster can't see shows only '(USE CURSOR KEYS) EXIT' (no
   TARGET): `@group` should pick a centre the caster sees; fight.py's touch cures still miss (cured by hand: MOVE next to
   the member, CAST HEAL, MANUAL, the arrow, TARGET).
