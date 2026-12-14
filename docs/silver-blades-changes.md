@@ -44,6 +44,11 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    record: with item 2), 0x4CFD-0x4CFF's new meanings, LOAD MONSTER's scaling (with item 4's monster records), the
    vault arm, the refresh's clearing of the monster flags, the award's text colour (light green) and case (the font,
    item 4).
+   **Main chat 259** (section 15): **the place line's script square and facing** (0x4CFD-0x4CFF; and 0x4BFB no longer
+   hides the square: seen, save G in ECL1.32); **PARTY_CHECK's own keys** (code, and a made script over save E's party;
+   no save reaches a script that uses them); the refresh's monster flags need nothing in ours; the award's colour and
+   case were seen in main 253 (section 7, 3). **Left in item 1:** none (the vault arm was main 256's; LOAD MONSTER's
+   scaling Combat 156's).
 2. **Saves and the party** (section 3): the 439-byte record (`content/silverblades/record.json`, as Curse's
    `record.json`: every field from 0x1E on moves); the saved game without the script bank (5,469 bytes; Curse 13,149);
    the character files renamed (.WHO, .STF, .SFX; a saved game's CHRDAT<x><n>.SAV keeps its name); VAULT.DAT; the
@@ -168,7 +173,7 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
   3D-view flag 0x4BE6, the previous script 0x4BF2, no automap 0x4BFB, the training mask 0x7EA8, the approach
   distance 0x7EC1, the move lock 0x7EC9, the temple 0x7EE2, the party size 0x7F3E, the shop 0x7F6C).
 - **Changed meaning:** 0x4CFD (Curse: game won) is the x the status line prints (255: the real one), 0x4CFE its y;
-  0x4CFF (Curse: the animation request) an offset to the facing shown. **New:** 0x4BE9 (a third picture-set flag),
+  0x4CFF (Curse: the animation request) an offset to the facing shown (*seen*, main 259: section 15). **New:** 0x4BE9 (a third picture-set flag),
   0x4C38 (a flag that holds off redraws and camp's EXIT; set only by a script, and no Silver Blades script does:
   always 0, section 6 item 3), 0x4CF4 the difficulty,
   0x4CF5 no XP award, 0x4CFC open the vault (*code*).
@@ -188,7 +193,8 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
 - **LOAD FILES / PIECES:** 127 as 255 (no set) in every slot; with 0x4BE7 and 0x4BE8 both set, 0x4BE9 picks the
   third slot (*code*). *Files*: ECL1.3's init writes 0x4BE7 and 0x4BE8.
 - **CHECK PARTY**: its key bias is 0x7C00 (Curse 0x7FFF), new keys Charisma, race, the class levels (*code*). *Files*:
-  13 uses: **open** which keys they give.
+  13 uses (main 259, `data/c259/pc259/pcheck.gd`): the race 3 (dwarf) in ECL2.49-51, 2.64, 3.96 (THE DWARF NOTICES), the
+  thief's find traps 0x7CA7 in 2.49, 2.64, 3.96-98, the ranger level in 3.80 and 3.82 (section 15).
 - **SPELL** searches the memorized slots 0-74 from 0 (Curse 1-101 over its 84) (*code*); *files*: four uses (spells 41
   and 46).
 - **DESTROY ITEMS, ROB:** an item is unreadied before it goes (*code*).
@@ -197,7 +203,7 @@ The machine is Curse's with one opcode more; most handlers are rewritten in the 
   gives 1-7 (ok, gone, dead, dying, unconscious, fled, stone; 0 after a failed LOAD CHAR); a write of 1 revives, the
   others do nothing (*code*). *Files*: the Well's gem toll (ECL1.33 0x9B62-0x9CB1, THE WELL REQUESTS GEMS) adds up
   every member's 0x7CC5, takes 100 and writes the rest back: **gems as currency live in the scripts, not the engine**.
-- **CALL** (*code* + *files*): 0x2DCB the refresh (Curse 0x2E10; it also clears the monster flags), 0xB203 the sound
+- **CALL** (*code* + *files*): 0x2DCB the refresh (Curse 0x2E10; it also clears the monster flags: section 15), 0xB203 the sound
   (Curse 0xB200), 0xC01E the step as Curse; 0x6803 and 0xC018 as Curse (unused in the scripts). Curse's duel keys and
   its fight-alone routine (the mirror duel) are gone.
 - **PROGRAM** (*code*): 0 the main menu, 9 camp (EXIT after it only when 0x4C38 is clear); Curse's 8 (the win) and 3
@@ -696,6 +702,40 @@ becomes a JEWELRY item.
 **Item 4, what is left:** the text font is in (main 253); the pictures' disks, MON1 now. Left: DUNGCOM's 32 combat tiles
 and no RANDCOM (Combat's combat_art.gd), SOUND.DAX (the music and sounds: not started), the monsters' colours and the
 rest of LoadCreatureData's differences from Curse's (no RecalcClassStats at the load; Combat's fight).
+
+## 15. The place line's script square, PARTY_CHECK's keys (main chat 259, 2026-12-14 01:04-01:40)
+
+**The place line** (`main.gd _shown_square / _shown_facing / _status_cells_hide_map`, game.json `status_cells`; Talonius'
+Silver Blades charhlp.pas PrintPositionAndTime and mapview.pas DisplayMapView, read only): the square printed is the
+script cells' (0x4CFD's low byte, 0x4CFE) unless 0x4CFD is 255; the facing is moved on by 0x4CFF, twice over in the 3D
+view, among N NE E SE S SW W NW; **the no-map byte 0x4BFB doesn't hide the square** (Pool's and Curse's line drop it). The
+scripts that use them (`winuse.gd`): ECL1.32 (its init picks the shown square from a table, its steps turn the facing),
+ECL2.48-51 and 3.80-82 (their own coordinates 0-99 on maps that loop, saved in 0x4A6C / 0x4A6D), and every other block's
+init sets 0x4CFD to 255. With the script's square up, the view's next script redraw turns the AREA map off; AREA turns it
+on and turns keep it. *Seen* (`data/c259/st259/`, README.txt): save E with the cells poked 12, 34, 1 and a right turn,
+"12,34 S"; with 7 and 3 after another, "7,34 E"; AREA's map up with 0x4CFD at 7, still up after a turn ("7,34 S"); save
+G (ECL1.32 at 2,12 E, 0x4BFB 1): **"43,36 E 18:23"**, ours before "E 18:23"; ours after all three the same (`oursG/`,
+`oursE/`, `oursE2/`). Ours' place line wraps "43,36 S 18:23" onto two rows beside the small box at the right (Curse's
+box; the original has none: Combat's screen, asked on the board).
+
+**PARTY_CHECK** (`EclVM._party_check_silver`, rule party_check_silver; Talonius' Silver Blades eclvm.pas EclCheckParty,
+read only): the key is a window cell; Charisma 0x19, the thief skills 0xA5-0xAC, movement 0x9F: least, most, mean; the
+race 0x72 a found flag for a member of race N in Silver Blades' numbers (3 the dwarf), least and most 255 and 0, the
+mean left; the class levels 0xC9-0xD0 with the second operand as a floor, compared as signed bytes against 255 and 0 (so
+the least stays 255; an active earlier class's level when higher); the effect search writes 0, 0, 0 and the flag; any
+other key nothing. Ours ran Pool's two keys only, so ECL2.49-51's trapdoors never said THE DWARF NOTICES and 3.80's
+ranger level stayed unset. *Code* only, with a made script over save E's party (`data/c259/pc259/pcrun.gd`: DURGIN found
+for race 3, Charisma 13 / 18 / 14, KELVAN's ranger 13); no save reaches ECL2.49-51, 2.64, 3.80-82 or 3.96 (from save H,
+3.98 -> 3.97 -> 3.96 past fights).
+
+**The refresh's monster flags** (CALL 0x2DCB clears DisplayMonster's two flags when it redraws): the next approach
+draws the figure and the close-up afresh instead of keeping a head portrait already up. Ours keeps no such flags and
+always draws them afresh: nothing to change.
+
+**For Combat** (Combat 158's 01:10 request): `data/c259/st259/tc/` the temple's cure line (at game speed 9: the name in
+light cyan on row 18, IS HEALED / IS NOT BLIND / HAS NO NEED OF HEALING in light green on row 19, cleared after the game
+delay; at speed 4 gone before the first grab); `mem/` NESSA's MEMORIZE pages (1st-5th level, every slot full) and USE of
+her scrolls in camp (nothing happens: their spells don't list in camp).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
