@@ -7762,3 +7762,18 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
 - **Site 4:** a random fight at (8,0): 2 champions, 2 wizards, 6 priestesses mixed into our line, no buffs: NESSA
   held before her first cast: **restart** (ledger r1), reloaded at the door, buffed in camp, walked in again (no fight).
   **(3,1) trapdoor: Elfin Chain +4** (TOMAS: AC -3), then 8 giant spiders, won.
+- **The Parlor (82), not yet done:** with the Ward, TRY TO ENTER at site 5 (1,4) -> the foyer (7,15) ("the Ward keeps
+  you safe"). **Site 5's map has no REST** (camp menu without REST): rest on the overland at (33,2), one step south of
+  the site. **Lost twice to the Parlor's random fight on the way to the guard room** (3 drow priests (35) + 3 priestesses
+  (38): six Hold Person casters **placed in contact**, at (6,11) and (4,11)): no Protection from Evil up (the first time
+  none cast; the second time cast on the overland and **gone by the fight**, ~25 game minutes and a site-5 spider
+  fight later); fighters held then cut down (GARRET 129 -> 0 in one turn, once dead), NESSA held. Silence centred on a
+  figure was cast (castat ok) and still the holds came. Both reloaded. **Next:** cast PfE x4 + Prayer **in the foyer**
+  (camp works there) and walk the 9 steps to the guard room (3,14) at once; at a priest pack, round 1: Silence on the
+  knot that holds most of them, Prayer, dispel a held fighter the same round.
+- castat.py: an empty square is refused (aim at a figure: `aimto.py X Y`); twice ALWYN's castat printed "no aim (cast
+  at once?)" with no spell cast (his menu had CAST); once castat left the aim open and fight.py then aimed it as the
+  plan's pending HASTE ("aim HASTE foe"); an open aim followed by `k.py e` asks ABORT SPELL (YES).
+- Ledger `p177.csv`: 7 won clean (altar, Daris, Shest, the 81 ambush, pets, the trapdoor's spiders, two site-5 spider
+  packs), 1 round-1 restart (site 4's drow casters), 2 lost (the Parlor's priest packs). **Save: slot H =
+  `pools/p177_parlor_ov`** (overland (33,2), rested, full; no buffs up).
