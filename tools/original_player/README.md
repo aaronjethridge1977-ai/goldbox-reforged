@@ -1316,6 +1316,35 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 169 (2026-12-13/14; the Lead's tracker: player_170): the Aerie's nests
+
+- Lab `~/gbr/player_lab/p169/` (p168's scripts; ledger `p169.csv`; estimates `est_*.txt`). New: `amap.py` (the area's
+  walls, doors and event ids as text), `rt.py X0 Y0 X1 Y1 ["x,y ..."]` (walk.py's route, printed with each square's id;
+  `SP=5`: Pools' hidden doors (wall 5 with a door bit) blocked, type-10 doors open), `blast.py [SPELL] [--dry] [--at=X,Y]`
+  (an area spell at the centre with the most live, unheld foes within dist2 10 and none of ours within dist2 13; casts and
+  aims with aim2.py), `drive.py "FIGHT.PY PLAN" "NAME=BLAST/BLAST/STOP"` (turn by turn: fight.py for the others, blast.py
+  or a stop for the named), `go.sh` (reload H, new seed, camp buffs from BUFFS), `fx.py` (each member's effects).
+- **The Aerie, ECL1 block 33** (`coach4/ecl/b33.txt`; event ids by square: `amap.py`): ids 1-4 are the four quarters
+  (1 NW white, 2 NE black, 3 SE green, 4 SW blue) and 0 the middle: **every step on ids 0-5 counts; after 25, each step
+  has ~6% of a wandering pack: 1-6 dragons of that quarter's colour** (0x82E9). Rest only on ids 20/21 (and (5,11)):
+  (5,12), (2,12)-(3,13), (1,2)-(3,3), (12,5)-(13,6). Hidden doors (ids 22/32: the search text names the wall) link the
+  SE quarter; the middle hall (id 6 squares around (7-8,7-8)) plays a count: 1 the duel (**WATCH**: journal 54; ATTACK
+  starts 15 dragons), 4 six dragons, 5 a dying dragon (MAKE IT TALK: journal 70), 8 eleven dragons, 11 one.
+  Nests: **11 (4,14) blue** (5 blue; blue steel key), **10 (4,1) white** (9 Zhentil mages + 3 white; silver key),
+  **13 (11,1) black** (YES: 6 black; black iron key), **14 (11,15) green** (6 green; copper key). Others: 30 (0,6) the
+  imprisoned green (ATTACK: 1 green), 19 (0,1) 3 white, 16 (5,4) Modthryth's 8 snakes, 26 (15,6) 11 followers,
+  15 (10-11,4) the corpse pit (burning: 500 XP and 11 dragons), 31 (11,10) the skeletons' sword, 23-25 caches (search).
+  The four-lock door 12 (7-8,2): USE KEYS with all four; 9 (7-8,1): Modthryth and two dracoliches; 17 (7,0) the gate.
+- **Fights (ledger p169.csv):** the blue nest (a surround: 2 dragons each side): try 1 Hold Monsters first: held 1 of 8
+  targets, KELVAN dead round 2; **try 2 won clean: DBF first** (18d6+18 kills an 80-HP dragon on a failed save, 40 on a
+  save), east knot then west, ALWYN walked to GARRET and Healed. Wanderers (5 blue, no buffs up): two round-1 losses
+  (DBF on 4-5, most saved; five full-HP breaths = 3 down): reloaded and walked again. The imprisoned green and the
+  3 whites: easy. **The white nest: 9 Zhentil mages in three knots (one on each side) + 3 white**: Hold Person on the
+  near mages, DBF on each knot (mages die even on a save), Heal, Dispel Magic on a charmed HALDOR; nobody down.
+- **For the Coach:** a DBF/Fireball aim at a square the caster can't see shows only '(USE CURSOR KEYS) EXIT' (no
+  TARGET): `@group` should pick a centre the caster sees; fight.py's touch cures still miss (cured by hand: MOVE next to
+  the member, CAST HEAL, MANUAL, the arrow, TARGET).
+
 ## Player 168 (2026-12-13; the Lead's tracker: player_169): the Fire Giant Cave done, nobody lost; NESSA magic-user 18
 
 - Lab `~/gbr/player_lab/p168/` (p167's scripts; the shared k.py, campcast.py, save.py (save.sh wraps it), loadout.py,
