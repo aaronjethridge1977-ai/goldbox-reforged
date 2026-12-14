@@ -7923,3 +7923,20 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   square, champions 13 + 14); round 2: 4 storms, NESSA disintegrated. Loss.
 - A random fight (6 driders) at 84 (3,5) on a lab walk; reloaded away (not a try).
 - Save: slot H = `pools/p180_eggdoor` (restored: Jeremy's line-up). To the Lead: Requests 16:58.
+
+## Player 183 (2026-12-14; Jeremy's (d) through the Lead's 17:05): can we leave Kalistes and come back? (investigation)
+
+- Lab `~/gbr/player_lab/p183/`: `all/bN.txt` = every Pools ECL block disassembled (`tools/ecl.py dis pdroot/ECL1.DAX N
+  --pools`; Pool's opcode table gives errors on Pools blocks). Block 82 = the Parlor's script (GEO 82 and 84); block 84
+  = its text block only; 80 = Kalistes' Land overland; 83 = its sites and the arrival pool; 81 = the Testing Grounds;
+  18 = Limbo; 17 = the Realms overland; 64 = Dark Phlan / the Iron Wall; 65/74 = the Palace with / without Gothmenes.
+- **Character record (Pools, CHRDATHn.SAV, 510 bytes):** class levels 0x151-0x157 (C D F P R M T), experience
+  LongInt at 0x172 (the rebuild's TCharRecord). **THG items:** 63-byte records, name String[40] at 0, type at 46, plus
+  at 50, equipped at 52. XP for a level past 11 = xp[11] + (L-11) x increment (C 675001/225000, F 750001/250000,
+  R 650000/325000, M 375001/375000).
+- **Training (rebuild chargen TrainingMenu, mode 0):** one level a training; XP is cut to the level after it - 1 (the
+  excess is lost). Player 175's Limbo save shows it (every member at threshold - 1). At slot H all six are past that cap.
+- Nothing played; slot H unchanged (`pools/p180_eggdoor`).
+- **Answers** (to the Lead, board Requests 17:17; the full text):
+
+open
