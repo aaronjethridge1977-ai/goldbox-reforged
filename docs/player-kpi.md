@@ -16,6 +16,44 @@ of the weekly window.
 | 5 Tries wasted by tooling | 10 in the Sanctum (11 in the run) | 0 |
 | 6 Quality held | held (no death or CON loss kept) | must not slip |
 
+## Players 167-177: usage per run and stretch, the start-up and wrap-up, route.py (Coach 7, 2026-12-14)
+
+`usage.py 168-178 --activity` and Coach 7's lab scripts `player_lab/coach5/phases.py` and `admin.py` (read only).
+Log N is Player N-1; log 178 (Player 177) was live, not counted.
+
+| stretch | logs (Players) | turns | units | units / 100 turns | wall h |
+|---|---|---|---|---|---|
+| 9, Zhentil Keep | 172 (171) | 335 | 18.5 | 5.5 | 1.2 |
+| 10, the Descent, 68, 69 to HANDS | 173-175 (172-174) | 927 | 50.6 | 5.5 | 4.5 |
+| 11 so far: Limbo, 69, 83, Cynthia, 81 | 176-177 (175-176) | 426 | 19.1 | 4.5 | 1.9 |
+
+**Cost a turn** fell 20%: 5.7 units / 100 turns over logs 168-173, 4.6 over 174-177 (mean context 200k to 125k; the
+Lead's read confirmed). Per Cluebook page: still no `page:N` rows in the ledgers (asked again).
+
+**Where the runs overrun: after 150k, not in the wrap-up.** A run can't see its own context. Logs 174-177 crossed
+150k at turns 79, 138, 103 and 171 and went on **60-170 more turns, 40-78% of each run's cost**; about half of those
+turns were still game calls (finishing "to the next clean point"). The wrap-up itself is small: after the last game
+call 2-4 turns; wrap-type turns anywhere in a run (board, README, Inbox lines, git, chat-log, opening post, archive)
+**10-29 turns, 0.7-1.5 units, 4-12% of a run**. Start-up: 5-9 turns before the first game call, **0.21-0.34 units
+(2-4%)**; the opening context is ~26k fixed (harness and post) plus 10-20k of reading (the first board grep ~4.3k
+tokens, notes files 4-6k), carried by every later turn. **A strict wrap at 150k** (the same turns re-run in a fresh
+run from ~65k, start-up and wrap 0.8 units added) would have saved ~5.3 of 39.8 units over logs 174-177 (**~13%**;
+-1% to 25% a run). **Built: the context gauge** (`gauge.py`, staged: k.py, walk.py, fight.py and route.py print
+`CONTEXT 152k (the wrap line 150k): finish this fight, save in a safe place, wrap up` past the line, in a Player
+run only; 1-3 ms a call). **Proposed (not built): a scripted wrap-up** (one script: the Now line replaced, the README
+paragraph and Inbox lines from files, check_board, commit, push, WIP; ~10-29 wrap turns to ~6: ~0.5 units, ~5% a
+run) and a **start-up digest** (one call printing the Player's Now line, its requests and the last README paragraph
+instead of the board grep: ~3k tokens a turn less, ~2% of the reads).
+
+**route.py in a Player run (stretch runner step 2):** Player 175 (log 176) ran 7 routes (13 calls with reading and
+retries) and 1 walk.py call: **walking fell to 10% of turns and 9% of cost** against 19% / 19% over logs 168-175 (~16
+turns, ~0.7 units, ~9% of that run). Players 176 and 177 (logs 177-178): no route, 41 and 22 walk.py calls (81, the
+Testing Grounds, new ground mapped as it was walked; walk share 35% / 25%). Route.py pays on known ground only.
+Note (w) (a walk's menu stop before its KEYS answer) fixed and staged. **Step 3 (a random-fight policy): not now.**
+Random fights were 7% of turns and cost over logs 168-178 (0-25% a run); a policy saving half of them is ~3%, below
+the gauge (~13%) and the scripted wrap-up (~5%). Revisit if random fights pass 15% over three runs. The local-model
+candidates (item 4): not measured, so not taken up.
+
 ## Players 167-172 (logs 168-173; Pools: the Fire Giant Cave, the Aerie, Thorne, Zhentil Keep, the Descent; Coach 6, 2026-12-14)
 
 Ledgers `player_lab/p167..p172/*.csv`; `kpi.py`, `hours.py 168-173`, and new `usage.py` (the Lead's 08:06 and 08:14
