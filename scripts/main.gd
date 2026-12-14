@@ -1418,6 +1418,21 @@ func _unhandled_input(event: InputEvent) -> void:
 				# YES NO, YES lit): Right lit NO, comma left it, 4 YES, 6 NO, Enter with NO lit stayed (data/c260/st260).
 				if key not in [KEY_COMMA, KEY_PERIOD]:
 					EclVM.menu_step(_vm.menu.size(), -1 if key in [KEY_LEFT, KEY_4, KEY_KP_4] else 1)
+			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
+					and key in MENU_FIRST_MEMBER_KEYS + [KEY_HOME, KEY_END]:
+				# Main chat 260, Silver Blades (Talonius' Silver Blades eclmenu.pas MenuHorizontalCharacterSelect and
+				# viewchar.pas SelectPrevNextChar, read only): an extended key the menu hands back moves the lit member: Up
+				# the one before (the first: the last), Down the next (the last: the first), any other the first. DOSBox at
+				# the teleporter (3,0 E): Down lit DURGIN, Down ALWYN, End GARRET, Home GARRET (data/c260/st260/op/u_*).
+				# Pool's rule below is the other way round (Home / End step, the arrows light the first).
+				var at := clampi(_vm.selected, 0, _party.size() - 1)
+				if key == KEY_UP:
+					_vm.selected = posmod(at - 1, _party.size())
+				elif key == KEY_DOWN:
+					_vm.selected = posmod(at + 1, _party.size())
+				else:
+					_vm.selected = 0
+				_vm.list_lit = _vm.selected
 			elif not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
 					and key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1]:
 				# Chat 123 (GAME.OVR 0x8B57: a script's horizontal menu hands the extended keys to the walking screen's
