@@ -5162,12 +5162,22 @@ var _pic_missing := false
 
 
 func _pic_not_found(id: int) -> bool:
-	var name := "PIC%d.DAX" % _vm_file
+	var name := "PIC%d.DAX" % _pic_disk(id)
 	if not _dax_cache.has(name):
 		var p := _game_path.path_join(name)
 		_dax_cache[name] = DaxFile.open(p) if GameData.exists(p) else null
 	var dax: DaxFile = _dax_cache[name]
 	return not (dax != null and dax.blocks.has(id))
+
+
+## The disk a PIC picture comes from: the script's own, or the game's fixed one for that id (content/<game>/game.json
+## pic_disks). Main chat 258 (Talonius' Silver Blades portrait.pas LoadAnimation, read only; DOSBox, save C at ECL1.33's
+## 5,5 with the small red dragons' flag cleared: the figure walks up and PIC4's dragon is drawn, no PIC not found, frame 0
+## pixel for pixel, lab data/c258/pic258/o1, o2): Silver Blades loads PIC 6, 59, 60, 66, 69, 71 and 89 from PIC4 and
+## 1, 17, 27 and 77 from PIC5 whatever the disk; ours' PIC not found test looked in PIC<disk> only and stopped there.
+func _pic_disk(id: int) -> int:
+	var fixed: Dictionary = GameData.game().get("pic_disks", {})
+	return int(fixed.get(str(id), _vm_file))
 
 
 ## Frames of sprite `id` (SPRIT files, preferring the current script's file number).
@@ -5357,9 +5367,10 @@ func _picture_menu_animates() -> bool:
 
 ## First frame of picture block `id` from PREFIX<n>.DAX, preferring the current script's file.
 func _find_picture(prefix: String, id: int) -> Image:
-	var order := [_vm_file]
+	var first := _pic_disk(id) if prefix == "PIC" else _vm_file
+	var order := [first]
 	for n in range(1, 9):
-		if n != _vm_file:
+		if n != first:
 			order.append(n)
 	for n in order:
 		var name := "%s%d.DAX" % [prefix, n]
