@@ -7736,3 +7736,18 @@ Lab: `p22/` (seg14.plan, seg15.plan, seg15b.plan, seg16.plan, `*.seg.out`, `*.cm
 `band3.cpdiff.txt`, `kobold_caves.cpdiff.txt`, `readme_section.md`), saves `p2start/p21b6_library2`, `p22a1_s14a`, `p22a2_s14e`, `p22a4_s14g`, `p22a5_kovel`,
 `p22b1_band3`, `p22b2_band3`, `p22c2_s16b`, `p22c3_s16e`, `p22c4_s16f`, `p22c5_s16i`, `p22c7_s16j` (and `.lab/player/saves/p22*`); runs
 p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
+
+## Player 177 (2026-12-14; the run after Player 176): the altar, Daris' guards, the Ward
+
+- Lab `~/gbr/player_lab/p177/` (p176's; ledger `p177.csv`; estimates `est_altar81.txt`, `est_daris.txt`, `est_shest.txt`).
+- **The altar (8,9), HELP:** 4 drow priests (record 35 is DROW PRIEST: Hold Person, Silence x2), 5 gaze spiders, 5
+  driders, **placed in contact** (priests on our front). Camp PfE x4 + Prayer; r1 NESSA DBF@group (all 5 driders and
+  3 spiders dead), TOMAS Silence at (26,12) on three priests; won clean in 2 rounds. Dennia leaves with Hern ([01F5]=0).
+  Pile: Bracers (type 50, +6) x4, **Elfin Chain +3 x2** (type 61), **Chain Mail +4** (type 34), Long Sword +3, bows +1.
+  NESSA readied Bracers.
+- **Daris' guards (7,8):** 8 driders, 4 giant spiders, 6 priests, mixed into our line; TOMAS Silence at (32,13) on
+  four priests, NESSA DBF@group; won clean. Item 234 is type 46 (val 1500, TOMAS). The Ward's question: NO steps
+  back (rested at (8,10): info 192 = safe), then YES.
+- **Shest (the Ward):** record 7 (PET OF KALISTES, 59 HP) + 5 enormous spiders. TOMAS Silence centred one square
+  east of him (himself outside); **Power Word Kill did not kill him (59 HP)**; Flame Strikes + melee did in round 2; won
+  clean, [01F7]=1. Save slot H = `p177_ward` (81 (7,8)).
