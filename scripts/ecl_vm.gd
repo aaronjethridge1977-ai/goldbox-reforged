@@ -904,6 +904,14 @@ func write_var(addr: int, value: int) -> void:
 # ---------------------------------------------------------------- character window
 
 const _COIN_AT := {0xBB: 0, 0xBD: 2, 0xBF: 1, 0xC1: 3, 0xC3: 4}   # offset -> money index
+## Silver Blades' (rule window_reads_silver; main chat 258, Talonius' Silver Blades eclmenu.pas SpecialReadZ1 and
+## SpecialWriteZ1, read only): silver at 0xBD and electrum at 0xBF (no script uses either), and the gems at 0xC5, which
+## the Well's toll reads and writes (ECL1.33 B462).
+const _COIN_AT_SILVER := {0xBB: 0, 0xBD: 1, 0xBF: 2, 0xC1: 3, 0xC3: 4, 0xC5: 5}
+
+
+func _coins_at() -> Dictionary:
+	return _COIN_AT_SILVER if EclScript.rule("window_reads_silver") else _COIN_AT
 
 
 ## The parley bonus for a charisma (window field 0x2CF); below 3 the original leaves it unset.
@@ -945,9 +953,9 @@ func _char_get(off: int, whole := false) -> int:
 		if selected == _blank_name:
 			return 0
 		return m.name.unicode_at(off) if off < m.name.length() else 0
-	if off >= 0xBB and off <= 0xC4:
+	if off >= 0xBB and off <= (0xC6 if EclScript.rule("window_reads_silver") else 0xC4):
 		var base := off - ((off - 0xBB) & 1)
-		var coins: int = m.money[_COIN_AT[base]]
+		var coins: int = m.money[_coins_at()[base]]
 		# A script's read (whole) gets the coins as a word (GAME.OVR 0x7D26-0x7D8A); the byte
 		# after each is a plain cell there. The engine's byte reads keep the two halves.
 		if whole:
@@ -955,6 +963,24 @@ func _char_get(off: int, whole := false) -> int:
 		return coins & 0xFF if off == base else (coins >> 8) & 0xFF
 	if off >= 0xA5 and off <= 0xAC:
 		return m.thief_skill(tables, off - 0xA5) if tables != null else 0
+	if EclScript.rule("window_reads_silver"):
+		# Silver Blades' window reads (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1, read only): its
+		# scripts read Charisma (ECL2.49-51), the race in Silver Blades' own numbers (PARTY_CHECK 6B72: 2.49-51, 2.64,
+		# 3.96), max HP and current HP (2.52 copies one into the other), the ranger level (3.80, 3.82); ours read plain
+		# cells there. A class level adds the earlier one once active, as Curse's 0xC9.
+		var lv := {0xC9: 5, 0xCA: 0, 0xCB: 6, 0xCC: 2, 0xCF: 3, 0xD0: 4}
+		if lv.has(off):
+			var c: int = lv[off]
+			return m.level_in(c) + SilverRules.old_level(m, c) * SilverRules.earlier(m, 7)
+		match off:
+			0x19: return m.stats[5] if m.stats.size() > 5 else 0
+			0x72:
+				var g := SilverRules._g(m)
+				var at := SilverRules._hex("race_at", -1)
+				return g[at] if at >= 0 and at < g.size() else 0
+			0x76: return m.hp_max
+			0xA0: return m.raw[0x73] if m.raw.size() > 0x73 else 0
+			0x119: return m.hp
 	if off == 0x72 and EclScript.rule("window_reads_race"):
 		return m.race_id      # Curse (rule window_reads_race; Pool's window has no case for it, below)
 	if EclScript.rule("window_reads_curse"):
@@ -1009,9 +1035,12 @@ func _char_set(off: int, v: int, whole := false) -> bool:
 		elif v == 0x87:
 			m.status = SpecialAffects.STONED
 		return true
-	if off >= 0xBB and off <= 0xC4:
+	if off == 0x119 and EclScript.rule("window_reads_silver"):
+		m.hp = v      # Silver Blades' SpecialWriteZ1: the current hit points (ECL2.52 writes max HP there)
+		return true
+	if off >= 0xBB and off <= (0xC6 if EclScript.rule("window_reads_silver") else 0xC4):
 		var base := off - ((off - 0xBB) & 1)
-		var i: int = _COIN_AT[base]
+		var i: int = _coins_at()[base]
 		if whole:
 			# A script's write stores the word (GAME.OVR 0x7FB3-0x8017); the byte after is a cell.
 			if off != base:
