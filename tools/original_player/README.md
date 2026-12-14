@@ -1328,7 +1328,40 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   (1,8) facing W (id 20): both safe rests; **(8,13), Silk's square's only exit, is id 4 and sets [009A]=0 again**, so
   the safe flag doesn't carry. From the save the patrol came at (6,14) every time, with three seeds (the second id-37
   step after (2,13)).
-- (in progress; see the end of the run)
+- **The patrol (68, ledger `patrol68_walk`):** three lost tries (unbuffed; then buffed but our casters silenced or held
+  in round 1, GARRET carried off the map, status 3), one walk-round restart; **won on try 4 from a camp door at (5,13)**
+  (the last id-0 square before it): Bless, Prayer, PfE 10' x2, Minor Globe + Mirror on NESSA, Resist Fire on all, then
+  step on: DBF on the knot, Silence on the champion's square, Hold Person, Flame Strike, Cone, Ice Storm, fighters
+  guarding round 1. ALWYN dying, bandaged by the end rule (status 4). Then Silk's square: rest.
+- **(7,9) 'hidden guards ambush'** (id 6, [0262]&4; 4 sorcerors, 3 driders, 2 sorceresses, 2 priestesses in a line on
+  the two rows straight N of our front): try 1 lost (HALDOR 135 -> dying in round 2; Silences late); **try 2 won clean:
+  NESSA's DBF centred (25,11) on the line itself, KELVAN and HALDOR inside with Resist Fire (5 of 11 died at once)**.
+  The squad room in 69 placed its 12 the same way and fell to the same plan.
+- **(9,6) the temple, ATTACK:** 8 drow in one knot 11-14 squares off: DBF r1, won clean (only a drow long sword, chain,
+  arrows; not taken: packs full). The lightning doors (ids 33-35: by facing) and the pit (Silk's warning: no fall).
+- **68's teleports by hand, never walk.py** (ids 24-31; most add 'A MISSILE STRIKES THE PARTY'): walk.py looped through
+  them for 2.5 game hours (NESSA dead, two at 2-3 HP: reloaded). The way: (3,1) E onto (4,1) -> (8,2), W (7,2), W onto
+  (6,2) -> (9,1), no missile either; then E along row 1.
+- **The iron golem (10,1) facing E** (no medallion): its gas before our first turn left the **same HP** with three seeds
+  (43/65/52/38/19/0: NESSA dying): TOMAS bandaged her, ALWYN Healed herself, the fighters cut its 120 HP in two rounds
+  before it acted again. No rest or FIX on the runes and golem squares (camp has no REST): cure by camp casts.
+- **The Fire of Night (13,1) destroyed** with the vials ([0260] 19 -> 23). Then back to **(1,8) facing W (id 20: 'IT
+  SEEMS SAFE TO REST HERE', [009A]=1)** to rest before the temple, and (15,1) LOOK, E, YES: **69 at (0,0)**.
+- **Kalistes' Temple (69):** row 0 and x 14 to (14,3) (no wanderer), the **squad room (14,2) ATTACK** (6 priests +
+  6 priestesses in a line N of our front): Silence on both ends (ALWYN's went off a turn later: `aimq.py`), DBF (25,11)
+  (6 dead), won clean (6 cloaks, drow chain: not taken). **Rested there** ([00A2]=1). Traned can still rejoin:
+  [018F]=0, [0270]=0.
+- Ledger `p173.csv`: 5 won (patrol, ambush, temple, golem, squad room), 4 lost tries (patrol x3, ambush x1), 2 restarts.
+  Estimates `est_patrol68c/d/e.txt`, `est_ambush79.txt`, `est_temple96.txt`, `est_squad.txt`.
+- **Save: slot H = `pools/p173s_end`**: 69 (14,2), the squad room, rested, all spells. No member lost.
+- For the Coach: (1) `cast.py` after `k.py c` (and fight.py's own cast at times) returns with no aim when the spell
+  goes off later in the round: Silence's AIM then opens during another member's turn and fight.py aims it 'foe -> foe'
+  (`aimq.py X Y` aims it where planned); (2) a cleric's menu without CAST at her turn was a drow priestess's Silence on
+  her square: moving 2 squares out gave CAST back the same turn; (3) fight.py stops at every call while a member is held
+  and no dispel is planned (`dispel=NOBODY:9` lets it go on); (4) fight.py's FIREBALL/CONE 'no target -> foe' fallback
+  aims at a foe next to us (try 1's back line burnt); (5) walk.py loops through 68's teleports (above); (6) after a fight
+  whose foes are all at 0 HP the game still runs the round: GUARD the rest, then NO to CONTINUE BATTLE.
+
 
 ## Player 172 (2026-12-14; the Lead's tracker: player_173): the tower's way down, the Descent (ECL1 35) mapped and its west half played
 
