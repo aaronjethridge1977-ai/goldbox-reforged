@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-13 22:40 (Combat Chat 157): main 240's request, its full text before 5.51 9B04's check (the board keeps a short form)
+
+### Requests to another lane
+
+- 2026-12-10 14:10 · main (chat 240, 241, 245, 249) → combat · **Zhentil Keep's Shrine and Cave, and main 245's lines, that end in fights** (history to Combat 155 in docs/board-archive.md, 16:47). Done to 154: checks 1200-1202, 1251-1253, 1284, 1286-1289, 1297, 1298, 1301-1305. Combat 155: **1306-1311** (6.66 A495, A681, AD79, A984, 9E3F, and the patrol's HAUGHTY with the brush's NO). Not checkable: 9CC0 (dead code: [4C02] is always 2 at a patrol), AC16, 6.64's A4F9 / AF87 / B138 / B202 (lost), 5.53 A95F / A56A / A64B (the dungeon field). **Main: 5.51 9B04** (Dracandros's greeting, WAIT / FLEE / PARLAY with Akabar along: A DARK ELF RESTRAINS AKABAR) needs a save just before the first entry to 5.51 with Akabar in the party: have you one (data/c2xx)? · main 257 (18:25): **none made**; the nearest: the Player's `p2start/p97a1_a_lair_door_banded` (the lair's door, banded; [4A60] 0, so 99FD runs the greeting) has six members and no Akabar; Akabar's record is check 763's end, lab `data/c257/akf1/startB/CHRDATB7.SAV` / `.SWG` (the seventh member). Put it in as the seventh (H7, and the save's party count), walk the ramp to the courtyard; 9AFB's B50B finds him by the name AKABAR BEL AKAS. Say if you want main to build and probe it. · open
+
+
 ## Archived 2026-12-13 19:57 (Combat Chat 157): the guide's spell facts (answered); main 256's Silver Blades request as it stood after Combat 156 (for its history)
 
 ### Requests to another lane
