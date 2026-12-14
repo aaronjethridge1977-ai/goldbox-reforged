@@ -1356,6 +1356,19 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   Coach:** the stairs' YES/NO ('STAIRS GO DOWN HERE...', 'STAIRS HERE LEAD DOWNWARD...') is not in its table (answered
   by hand: `p167/stairs.sh`); after the bells the leg walks back onto the ropes and loops (STEP AWAY x3); the braziers
   leg runs past a 590 s timeout (resume `--from`).
+- **KELVAN ranger 16** at the barracks (`p167h`). **The Hill Giant Steading (stretch 6)**, on an event map of ECL block
+  21 (ids 0-based): **Kardal's tip only when the tavern (9,8) is entered facing E**; REST is refused on most squares
+  (camp shows SAVE VIEW MAGIC ALTER EXIT): it held in the claimed private room (3,12) (4 evil knights, 6 swordsmen
+  first), on the cloud giants' square (9,10) after they died, and at (12,1); not at the tavern, the barracks (5,8),
+  (6,8) or the vault (12,0). The shaman's way is a forced chain: the gate (7,8) N, Kardal's RESCUE (6,4) (Journal 49),
+  the rear guard (3,6) (CHALLENGE by GARRET: 7 ogres, an ogre mage), (5,0) (7 hill giants, 7 ettins, 5 ogre shamans:
+  DBF x2, Cone, Prayer), the dragons (11,1) (black + white), **the shaman (13,1)** (with 10 hill giants, 6 ogre magi, 4
+  ogres; his 4d6 opener took 14 from each; DBF x2, Cone x2, Prayer, Hold Person on him; 43 turns, nobody down). Vault
+  (13,0) KNOCK: jewellery 16, gems 40, 300 platinum taken; a Scimitar +3, a Ring (type 46, 1,000) and a cleric scroll
+  left (packs full). `walk.py` in the Steading needs `--special 99`. Then **trained: GARRET fighter 18, TOMAS and ALWYN
+  cleric 18, HALDOR fighter 16**; every name cyan (the selected name shows white: move the selection to see its
+  colour); rested on (9,10). Saves `p167h`-`p167q` (**`p167q_trained_rested`**: the next run's start, slot H). Not
+  done: the Fire Giant Cave (door (15,0) N); NESSA's Ring +4 (with ALWYN); the minis (20,2) and (14,2).
 - Tools: `memo2.py` (each member's memorized spells; high bit = cast), `newseed.py` (a fresh RandSeed: a new seed for
   a restart), `enter.sh` (slot H -> new seed -> into the breach), `aim2.py`, `names.py` (the party list's colours:
   purple can train).
