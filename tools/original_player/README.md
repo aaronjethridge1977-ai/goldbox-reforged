@@ -7831,3 +7831,12 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   question 2's threat (eight Flame Strikes before the Silences) had no answer. **Try 2 with Resist Fire on all six**
   (+ PfE x4 + Prayer): won clean (GARRET -7). [0204]=216. Taken: darts +2 x2 and item type 48 (NESSA), type 41 +2
   (GARRET); armour type 35 +2 (350 lb) and the drow gear left. Rested there (safe): save `p179_tag4`.
+- **The keyed stairs (13,3):** "try the door" YES (the key works), "take the stairs" YES: GEO 84 (13,4), "a room
+  filled with gold and gems": **6 driders, 3 drow champions (37, 81 HP), 3 drow wizards (40, 77 HP)**, the champions
+  and driders against our line, the wizards and a champion in a knot at the east end (34-35,13-14). DBF x2 on the
+  knot, Silence x2 at figures (27,13), (29,13), melee: won with nobody down, but **the wizards' spells took NESSA to
+  3/65, TOMAS 13, ALWYN 28** (RF on all). [020B]=4. Taken: four +3 items (types 21, 6, 20, 13; unidentified);
+  drow +3 gear, short bows +2, bows +1 left. Heal x6 in camp; save `p179_b84`.
+- **Back up to rest:** step (13,3) and back onto (13,4): "go back upstairs?" YES = 82 (13,3). A pack at (14,12) with
+  no Silence: Hold Monsters x2 + Flame Strike x4 + melee won; STORM held then down to 0 (BANDAGE at a member's
+  menu: unconscious, kept). Rested at tag 4 (14,13): save `p179_rest84` (all full).
