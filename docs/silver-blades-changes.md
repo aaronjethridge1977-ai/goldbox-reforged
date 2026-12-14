@@ -786,6 +786,38 @@ Main's lab as section 6; frames and scripts in the lab's `data/c260/st260/` (REA
    here. Now the same under `arrows_light` (`ot3/`: DURGIN, ALWYN, GARRET, GARRET, FAELAR, NESSA). Down from the last is
    the rebuild's (not seen).
 
+## 17. The armoury, Marcus' house, leaving the town, the ruins' first squares (main chat 261, 2026-12-14 09:10-09:45)
+
+Main's lab as section 6; frames and scripts in the lab's `data/c261/st261/` (README.txt) and `data/c261/st260/op/` (the
+original's `a*`, `r*`).
+
+1. **The rest of New Verdigris' first events** (*seen*; the original `st260/town.sh` from save A with `PFX=a`, ours
+   `st261/ours_town_seed.sh` (sbwin with `--seed`), the same 54 keys, `st261/keysM.txt`): along row 7 to the
+   VERDIGRIS ARMOURY sign (14,7, event 9: ECL1.16 AC36), north into the armoury (14,6, event 1: WELCOME TO MY RATHER
+   BARREN SHOP ... YES NO; YES: BUY VIEW POOL APPRAISE EXIT; EXIT: THE MONSTERS MUST TREMBLE ..., then YOU LEAVE THE
+   BUILDING at 14,7); round to RESIDENCE OF MARCUS THE WIZARD (13,11, event 14: ACB0) and his door (14,11, event 2: A
+   FIGHTER ANSWERS THE DOOR ... TRINKETS? YES NO; YES: the shop; EXIT: IF THERE IS NOTHING ELSE ...; YOU LEAVE THE
+   BUILDING at 13,11). **Every frame the same pixels** (`st261/pdiff.py`: 8-pixel text rows, ours' mini-map box left
+   out) but the two shop screens' place line (fixed, item 2) and the mini-map's time on row 14 (item 4).
+2. **The shop's and temple's place line** (*seen* three times; fixed by Combat Chat 170, 49067b38, the same change main
+   261 had made and dropped on its rebase): the original keeps the place line on row
+   15 at the armoury (14,6 N 00:18, `op/a19`), Marcus' shop (14,11 E 00:26, `op/a35`) and the Temple of Gond (10,9 S
+   00:15, main 260's `op/g16`); Talonius' Silver Blades charhlp.pas DisplayNoncombatInterface, SHOP_TEMPLE, calls
+   PrintPositionAndTime (read only). Ours blanked it: **game.json `shop_place_line`** (Curse's switch, main.gd
+   `_shop_look`). After (main 261's copy of the switch): the shop frames and chat 260's temple walk (`oursG/g1`-`g16`)
+   the same pixels.
+3. **Leaving the town** (*seen*): the town's only way out is the door in the east edge at 15,8 (GEO1 block 16: its
+   east wall has a door; every other edge square is walled). A step east there: the on-move script (9DBF, 0x6DD5 = 1)
+   prints YOU ARE LEAVING THE TOWN. DO YOU CONTINUE? YES NO; Enter (YES) runs NEW_ECL 32: the ruins with the place line
+   0,15 E 00:33 (the script's square; the map square is 11,2) and the view of a wall. The same in ours. **Into the
+   ruins** (`PFX=r`, `st261/keysR.txt`): left, two steps north (0,14, 0,13), right, two east (1,13, 2,13), about, back
+   west to 0,13 and a step into the wall: the same pixels at every frame.
+4. **Not differences:** the townsmen's line (TOWNSMEN WALK BY AND SHOUT ENCOURAGEMENT.) is event 0's roll (ECL1.16
+   9E71: ten steps counted in 0x4A05, then RANDOM 99 under 5, so 5% a step): ours rolled it twice without a seed, the
+   original not in two walks; ours with `--seed=3` doesn't. The time on row 14 when the place line is longer than the
+   mini-map leaves room for (12,10 S 00:23) is the mini-map's own layout (QoL, P78; known-differences, "The place line's
+   width").
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

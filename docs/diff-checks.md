@@ -172,6 +172,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 261: no new checks; the message log in a fight (P202), Silver Blades' town's last events (lab only)
+
+- **P202 (QoL, Jeremy's desk item):** H opens the message log in a fight at the player's keys (the menu, DONE's, MOVE,
+  the aim: no H in the original there; Talonius' four rebuilds' combat code read for it), straight to the fight's
+  lines; a cast's line carries the spell ("DARK ELF MAGE CASTS A SPELL: LIGHTNING BOLT"). Not in a lab run or replay,
+  so no check's frames change. Filmed from check 1312's start (lab `data/c261/p202/`, `GBR_LOG_KEYS=1`).
+- **Silver Blades (lab only):** the shop's and temple's place line seen in three screens (game.json `shop_place_line`, Combat 170's);
+  the armoury, Marcus' house, leaving the town at 15,8 E and the ruins' first squares: the same frames in both games
+  (docs/silver-blades-changes.md section 17).
+- Coverage: no new sealed Curse check (rank261 = rank260). Gate: see the board's Main line.
+
 ## Chat 260: no new checks; Silver Blades' script menus (Enter, the arrows, the member keys), PARTY_CHECK seen (lab only)
 
 - **A script's horizontal menu** (main.gd `_menu_arrows_light`, game.json menus `enter_takes_lit`, `arrows_light`): at
