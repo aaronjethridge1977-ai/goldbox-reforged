@@ -60,9 +60,12 @@ var cures: Array = CURES
 var _exit_row := true
 ## Silver Blades' temple (game.json temple "free"; Talonius' Silver Blades temple.pas HealMenu and its cures, read only;
 ## DOSBox, main chat 258, lab data/c258/temple258): no prices and no questions, Enter (or H) on a cure works it at once
-## and the list stays; the rebuild prints its line ("<NAME>" / "IS HEALED") with a pause, but the original's frames 142-184
-## ms after the Enter show none (asked of main, Combat 158's 01:10 (c)): ours draws none, the bot's note has it.
+## and the list stays. Each cure says its line (PrintCreatureMessage): the name light cyan on row 18, the words light green
+## on row 19, cleared after the game speed's pause (PauseOnly); DOSBox main chat 259, lab data/c259/st259/tc: at game
+## speed 9 "ALWYN" / "IS HEALED", "IS NOT BLIND", "HAS NO NEED OF HEALING", gone a moment later; at speed 4 gone before
+## the first grab (0.12 s), so main 258's frames showed none.
 var _free := false
+var _said_id := 0
 ## ... and its menu a plain horizontal one (game.json temple "plain_menu"; MenuHorizontal): Enter takes the lit word,
 ## Left / Right move the light, Up / Down (scan codes H / P with the extended flag) step the member, Home / End nothing.
 var _plain_menu := false
@@ -205,10 +208,12 @@ func _refresh() -> void:
 		_scr.text(1, 1, "%s, HOW CAN WE HELP YOU?" % m.name, GameScreen.WHITE)
 	for i in _rows():
 		var label: String = cures[i][0] if i < cures.size() else "EXIT"
-		if i == _cure and _mode == "list" and GameScreen.inverse_highlight():
+		# While a Silver Blades cure's line shows, the list has no lit line (the menu has returned; DOSBox main 259, tc/clw9_00117).
+		var lit_line := i == _cure and _mode == "list" and _lines.is_empty() if _free else i == _cure and _mode == "list"
+		if lit_line and GameScreen.inverse_highlight():
 			_scr.text_inverse(2, 4 + i, label)       # Curse: the lit line in inverse (DOSBox)
 		else:
-			_scr.text(2, 4 + i, label, GameScreen.WHITE if i == _cure and _mode == "list" else GameScreen.GREEN)
+			_scr.text(2, 4 + i, label, GameScreen.WHITE if lit_line else GameScreen.GREEN)
 	for i in mini(_lines.size(), 6):
 		_scr.text(1, 17 + i, _lines[i][0], _lines[i][1])
 	match _mode:
@@ -524,10 +529,30 @@ func free_cure() -> String:
 				m.hp = 1
 				said = "IS TURNED TO FLESH"
 	_note.text = "%s %s" % [m.name, said]
-	_lines = []
 	_mode = "list"
-	_refresh()
+	_say_cure(m, _cured_first + [said])
+	_cured_first = []
 	return said
+
+
+## HEAL's "IS CURED" first when it lifted something (temple.pas CureWounds 4).
+var _cured_first: Array = []
+
+
+## The cure's lines one after another, each held for PauseOnly (game speed x 100 ms), then the box cleared.
+func _say_cure(m: PartyMember, words: Array) -> void:
+	_said_id += 1
+	var id := _said_id
+	for w in words:
+		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [w, GameScreen.GREEN]]
+		_refresh()
+		if not is_inside_tree():
+			return
+		await SafeWait.secs(self, CampScreen.TEXT_SPEED * 0.1)
+		if id != _said_id:
+			return
+	_lines = []
+	_refresh()
 
 
 ## Removes every effect in `ids`; true when there was one.
@@ -574,6 +599,8 @@ func _free_wounds(m: PartyMember, name: String) -> String:
 				if not OriginalBugs.on():
 					to = maxi(to, m.hp)
 			var cured := _drop_affects(m, [BLIND, FEEBLEMIND] + SILVER_DISEASES)
+			if cured:
+				_cured_first = ["IS CURED"]
 			if not fully and cured:
 				said = "IS FULLY HEALED"
 			m.refresh_cache()     # RecalcAbility(Intelligence, Wisdom)
