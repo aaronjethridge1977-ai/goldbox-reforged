@@ -38,6 +38,17 @@ static func _layout() -> Dictionary:
 static func _rows() -> int:
 	return int(_layout().get("rows", PAGE))
 const ASK_MENU := ["YES", "NO"]
+## main's results line for a treasure found without a fight (main.gd _after_fight's caller).
+const FOUND_TEXT := "THE PARTY HAS FOUND TREASURE!"
+
+
+## Silver Blades' treasure menus (game.json loot plain_menu; Talonius' Silver Blades postcbt.pas LootMenu / LootTakeMenu,
+## menucore.pas MenuHorizontal, viewchar.pas SelectPrevNextChar, read only): Enter takes the lit word, Left / Right and
+## 4 / 6 move the light (wrapping), Up / Down the previous / next member (wrapping); any other extended key lights the
+## first member (Pool's Del = SHARE, F10 = DETECT, Home / End aren't keys there); comma and period are no keys. DOSBox
+## main chat 260 (data/c260/st260/op/o09.png, o10.png): Enter on the lit VIEW opened the sheet.
+static func _plain() -> bool:
+	return bool(_layout().get("plain_menu", false))
 
 ## The chest picture main sets before opening (88 x 88).
 var picture: Image
@@ -244,9 +255,18 @@ func _draw_mode() -> void:
 			_page_frame()
 			# The original (main's cold-open capture, chat 38): green, a blank row between the
 			# lines; PRESS <ENTER> white.
-			_scr.text(1, 3, _won_text, GameScreen.GREEN)
+			var found_row := int(_layout().get("found_row", 0))
+			if found_row <= 0 or _won_text != FOUND_TEXT:
+				_scr.text(1, 3, _won_text, GameScreen.GREEN)
 			_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 			_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
+			if found_row > 0:
+				# Silver Blades (game.json loot found_row; Talonius' Silver Blades postcbt.pas PostCombatSummary, read
+				# only): the won line on row 3 only after a fight, and the treasure's own line on row 10 every time, the
+				# pile's money or items: FOUND TREASURE! or FOUND NO TREASURE! (DOSBox main chat 260, ECL1.16's
+				# TREASURE from save A: data/c260/st260/op/o08b.png, the XP on rows 5 and 7, the treasure on row 10).
+				var none := _spoils != null and not _spoils.has_treasure()
+				_scr.text(1, found_row, "THE PARTY HAS FOUND %sTREASURE!" % ("NO " if none else ""), GameScreen.GREEN)
 			_press_line()
 			_scr.update()
 		"menu":
@@ -565,6 +585,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key in [KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE, KEY_SPACE]:
 			# The menu comes with nothing to take too (the original's VIEW POOL EXIT; lab,
 			# Combat Chat 4: 4:21's frogs, Tyranthraxus; main's closing-scene request).
+			# Silver Blades (game.json loot menu_only_with_treasure; Talonius' Silver Blades postcbt.pas PostCombat,
+			# read only; code only, not filmed): with nothing on the pile the results page is the end.
+			if bool(_layout().get("menu_only_with_treasure", false)) and _spoils != null and not _spoils.has_treasure():
+				_close()
+				return
 			_show_treasure()
 		return
 	if _mode == "amount":
@@ -596,6 +621,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		"coins": items = coin_menu()
 		"ask_exit": items = ASK_MENU
 	var choice := ""
+	if _plain() and _mode in ["menu", "take"] and not _vault:
+		# Silver Blades' keys (_plain): Enter as the lit word's letter; the rest change the light or the member.
+		if key in [KEY_ENTER, KEY_KP_ENTER]:
+			key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
+		elif key in [KEY_LEFT, KEY_RIGHT]:
+			if items.size() > 1:
+				_pick = posmod(EclVM.menu_lit(items.size()) + (1 if key == KEY_RIGHT else -1), items.size())
+				_refresh()
+			return
+		elif key in [KEY_UP, KEY_DOWN, KEY_KP_8, KEY_KP_2]:
+			_who = posmod(_who + (1 if key in [KEY_DOWN, KEY_KP_2] else -1), maxi(_party.size(), 1))
+			_refresh()
+			return
+		elif key in [KEY_COMMA, KEY_PERIOD]:
+			return
+		elif _mode == "take" and key == KEY_PAGEUP:
+			key = KEY_I         # its scan code 0x49 read as the letter, as Pool's
+		elif key in [KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN, KEY_INSERT, KEY_DELETE, KEY_5, KEY_KP_5] \
+				or (key >= KEY_F1 and key <= KEY_F12):
+			_who = 0
+			_refresh()
+			return
 	# The treasure's menu (VIEW TAKE POOL ... EXIT) and THERE IS STILL TREASURE LEFT's YES NO take only their
 	# letters: Enter and Left / Right do nothing (main chat 89, DOSBox at 3:14's rugs, check 290; Q24
 	# extended, as the temple's).
