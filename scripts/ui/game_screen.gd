@@ -37,6 +37,13 @@ static var _frame_inner := 0
 const FRAME_FIELDS := {"top": 0, "hrule": 40, "bottom": 80, "inn_top": 118, "inn_bot": 131, "left": 146, "vrule": 170,
 	"right": 187, "inn_left": 209, "inn_right": 222, "cb_left": 237, "cb_mid": 260, "cb_right": 283}
 const FRAME_SIZE := 306
+## A game whose frame is a few fixed symbols (Silver Blades: game.json "frame" "fixed"; main chat 254; Talonius' Silver
+## Blades border.pas, read only): every cell across (rules, joints, corners) the bar; a cell down the top end when a
+## cell across is above it, the bottom end when one is below, else the plain upright; the view's inner box its own four
+## (across, top end, upright, bottom end). Each is a block 202 frame (symbol - 256). Empty: not this kind.
+static var _fixed := {}
+## The fixed frame's cells drawn since clear(): cell -> [across, inner].
+var _fixed_cells := {}
 
 var img: Image
 ## Mouse (MouseInput): each menu word drawn since the last clear(): [row, first col, last col, text, hot letter].
@@ -68,6 +75,11 @@ static func load_art(game_path: String) -> void:
 				t.convert(Image.FORMAT_RGBA8)
 				_tiles.append(t)
 	var fc: Dictionary = GameData.game().get("frame", {})
+	if fc.has("fixed"):
+		for k in fc.fixed:
+			if not String(k).begins_with("_"):
+				_fixed[k] = int(fc.fixed[k]) - 256
+		_clear_colour_13()
 	if fc.has("ds"):
 		var rules := CreationRules.new()
 		if rules.load_ds(game_path):
@@ -76,12 +88,16 @@ static func load_art(game_path: String) -> void:
 				_frame.append(rules.ds_byte(at + i))
 			_frame_outer = int(fc.get("outer", 0))
 			_frame_inner = int(fc.get("inner", 0))
-			# Colour 13 is the symbols' clear colour (Load8x8Set): what was under the cell shows through.
-			for t in _tiles:
-				for y in t.get_height():
-					for x in t.get_width():
-						if t.get_pixel(x, y).is_equal_approx(EGA[13]):
-							t.set_pixel(x, y, Color(0, 0, 0, 0))
+			_clear_colour_13()
+
+
+## Colour 13 is the symbols' clear colour (Load8x8Set): what was under the cell shows through.
+static func _clear_colour_13() -> void:
+	for t in _tiles:
+		for y in t.get_height():
+			for x in t.get_width():
+				if t.get_pixel(x, y).is_equal_approx(EGA[13]):
+					t.set_pixel(x, y, Color(0, 0, 0, 0))
 
 
 func _init() -> void:
@@ -144,6 +160,7 @@ static func glyph(c: int) -> int:
 
 func clear() -> void:
 	img.fill(EGA[0])
+	_fixed_cells.clear()
 	_menu_hits.clear()
 	_list_rows.clear()
 	_list_chosen = -1
@@ -232,6 +249,15 @@ var _drawing_inner := false      # frame_main is drawing the view's inner box
 
 
 func tile(col: int, row: int, index: int) -> void:
+	if not _fixed.is_empty() and not combat_frame and not transparent_tiles and index >= 20 and index <= 22:
+		var cell := Vector2i(col, row)
+		_fixed_cells[cell] = [index != 21, _drawing_inner]
+		_fixed_put(cell)
+		# A cell across changes the ends of the uprights above and below it.
+		for d in [Vector2i(0, -1), Vector2i(0, 1)]:
+			if _fixed_cells.has(cell + d) and not _fixed_cells[cell + d][0]:
+				_fixed_put(cell + d)
+		return
 	if not _frame.is_empty() and index >= 20 and index <= 22:
 		index = _frame_tile(col, row, index)
 	if index < 0 or index >= _tiles.size():
@@ -270,6 +296,22 @@ func tile(col: int, row: int, index: int) -> void:
 			if drawn and col * 8 + x >= 0 and row * 8 + y >= 0 \
 					and col * 8 + x < img.get_width() and row * 8 + y < img.get_height():
 				img.set_pixel(col * 8 + x, row * 8 + y, c)
+
+
+## The fixed frame's symbol for a cell (see _fixed), drawn over black.
+func _fixed_put(cell: Vector2i) -> void:
+	var k: Array = _fixed_cells[cell]
+	var pre := "inner_" if k[1] else ""
+	var key := "bar"
+	if not k[0]:
+		var above: Array = _fixed_cells.get(cell + Vector2i(0, -1), [false, false])
+		var below: Array = _fixed_cells.get(cell + Vector2i(0, 1), [false, false])
+		key = "top" if above[0] else ("end" if below[0] else "side")
+	var index := int(_fixed.get(pre + key, -1))
+	if index < 0 or index >= _tiles.size():
+		return
+	img.fill_rect(Rect2i(cell * 8, Vector2i(8, 8)), EGA[0])
+	img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), cell * 8)
 
 
 ## A menu line: each item's first letter white, the rest green; the highlighted item
