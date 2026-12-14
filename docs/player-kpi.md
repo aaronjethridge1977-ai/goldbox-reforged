@@ -56,6 +56,18 @@ opening B ~ 48k and a fresh start's cost W ~ 2M cache-read tokens, the cheapest 
 read or wait counted to the activity of the call before it; a fight random when its ledger name says wander, patrol,
 overland or ambush): **walking 19%, resting / loadout / saving 16%, random fights 7%: 42% of turns and of cost**; set
 fights 28%, thinking, reading and admin 27%. At the ~40% line: step 2 (a walk-only route runner) is worth building.
+**Built and staged: `route.py`** (a route file of walk legs, overland keys, planned keys, checks, rests and saves, run in
+one call, stopping at the first step not as planned): in the lab 3 walk legs (20 squares), a save and a check in one
+call, 22.7 s, against 5 calls and their screen reads by hand. Step 3 (a random-fight policy) waits for step 2's
+measure in a Player run.
+
+**Stopwatch after the install (item 2), and Coach 6's staged tools against it** (`stopwatch.py`, 5 reps each, the two
+suites side by side on labs coach5 :93 and coach3 :95, Player 173 live; medians): the installed tools equal Coach 5's
+'after' (boot 75.7 s here against 28.5: three DOSBoxes at once). Staged against installed: boot 75.9 / 75.7, camp cast
+4.6 / 4.4, rest 2.5 / 2.6, save 2.2 / 2.2, a walking step 0.9 / 0.9, the breach's approach 6.8 / 8.9, a fight turn
+11.2 (n 2) / 7.9 (n 3; the dice: the breach stops at the floor or the danger check after 1-2 turns). **The item job
+read 10.0 / 8.8**: loadout.py's new fight check waited for the screen (0.3 s); made a bare input wait, then **12
+alternating pairs on one lab: 4.29 / 4.28 s (median)**. No item slower; the staged tools may install.
 
 ## Player 166 (log 167; Pools: Vala's cave, the talismans, the Steading, the breach; Coach 5, 2026-12-13 17:10)
 
