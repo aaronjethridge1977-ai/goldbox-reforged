@@ -7976,3 +7976,25 @@ open
   (a second trade in the same session gave GARRET's Mace +3 to STORM, whose items can't be traded back: reloaded and
   redone with one trade per session). Unidentified items show only their base name: `kit.py` reads the true one.
 - **Memorized at the door:** TOMAS Heal x3, Cure Critical x4, Cure Serious x8, Blade Barrier x2, Flame Strike x3, Prayer x3, Silence x2, Hold Person x4, Restoration x3, Harm, Slay Living; ALWYN **Heal x5**, Cure Critical x4, Cure Serious x8, Blade Barrier x1, Flame Strike x3, Prayer x5, Silence x2, Destruction; NESSA DBF x3, Meteor Swarm, PWK, PW Blind, Hold Monsters x4, Cone of Cold x4, Disintegrate, Death Spell, Ice Storm x2, Fireball x2, Haste (+ scrolls: PWK, DBF, Monster Summoning; Hold Monsters, Fire Touch, Iron Skin); KELVAN Entangle x2, Barkskin.
+
+## Player 185 (2026-12-14; the Lead's 18:32 route: Limbo training, then Kalistes on Jeremy's lessons)
+
+- Lab `~/gbr/player_lab/p185/` (p184's; ledger `p185.csv`). New: `cl.sh` (after-fight screens), `ovto.sh X Y`
+  (overland from the current square: ovplan + ovgo), `xpset.py KEEP` (Jeremy's training rule: keep slot H, set each
+  member's XP, CHRDATHn.SAV 0x172, back to `xp_pre.txt`).
+- **The way out (84 (3,6) -> Limbo):** basement stairs (13,4) YES, the upper floor to the foyer (7,15), MOVE, face S, a
+  step: "LEAVE THE PARLOR?" YES = overland (34,1) (save `p185_ov_out`); `ovto.sh 4 13` (row 1 west, then SW) = site 0,
+  "A RUINED TEMPLE" YES = 83 (7,9) (save `p185_site0`, `kit_before_gate.txt`); walk 8,4 (avoid 6,6 7,6 9,6): "THE BLACK
+  POOL ... RETURN YOU TO LIMBO" YES; **STORM: "BUT WHAT ABOUT MY SISTER? ... DO YOU STILL WANT TO LEAVE?" YES = "STORM
+  STAYS BEHIND"** (as b83 9805 reads; board Requests 18:34); "TRAVELING BACK THROUGH THE GATE" -> Elminster: HEAL TRAIN
+  REST MOVE ON (no STORAGE).
+- Fights on the way (ledger): basement driders x6 (Hold Monsters + melee, won clean x2), the priest pack x2 (Hold
+  Monsters, Hold Person, Flame Strike; won clean), overland pets (Hold Monsters + Flame Strikes; won clean x3).
+  **Lost and reloaded twice:** overland drow priestesses at range 11 (one Fireball, then the fighters walked in: GARRET
+  held and killed), 8 stone spiders in melee (GARRET ran ahead alone: petrified). Pets "in the distance": FLEE fails.
+- **Training (Jeremy's rule: train, save, XP back by save edit, train again):** three visits; **HALDOR F20 -> 22, GARRET
+  F22 -> 24, KELVAN R19 -> 21, TOMAS C22 -> 25, ALWYN C22 -> 25, NESSA MU20 -> 22; XP unchanged** (pre = post, `xp_pre.txt`,
+  `xp_post.txt`); a member exactly at a level's threshold isn't cut. NESSA learnt **Dispel Magic** and **Protection from
+  Evil, 10' Radius**. The spell list's cursor: Up/Down (NEXT stops at the end); the hall's lit-name reader doesn't see
+  that list (read it from a screenshot). Saves `p185_lv1`, `p185_lv2`, `p185_lv3` (trained, before the XP edit),
+  **`p185_trained`** (Limbo, all trained, XP restored).
