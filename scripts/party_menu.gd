@@ -186,6 +186,11 @@ func _can_change_class(m: PartyMember) -> bool:
 	var cc := _menu_cfg()
 	if m == null or String(cc.get("change_class", "")) == "":
 		return false
+	# Silver Blades shows it whenever training is open (game.json party_menu "change_class_always"; Talonius' Silver
+	# Blades chargen.pas MainMenu, read only: the hall's train mask or free training; DOSBox main chat 258, lab
+	# data/c258/cc258/o/menu_00234.png): PICK CHARACTER chooses the member, ChangeClass then says who doesn't qualify.
+	if bool(cc.get("change_class_always", false)):
+		return true
 	var raw: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 	var race_at := String(cc.get("race_at", "0")).hex_to_int()
 	var old_at := String(cc.get("old_levels_at", "0")).hex_to_int()
