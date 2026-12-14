@@ -7888,3 +7888,17 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   (board Requests). Rules read in Talonius' rebuild (read only): see the Pools Inbox (*code* lines).
 - **Save: slot H = `pools/p180_eggdoor`** (84 (3,6), rested, fully buffed, spells full but the buffs). Other saves:
   `p180_rest`, `p180_tdoor`, `p180_torturer`, `p180_rest2`.
+
+## Player 181 (2026-12-14; the run after Player 180): Kalistes, five round-1 restarts
+
+- Lab `~/gbr/player_lab/p181/` (p180's; ledger `p181.csv`). No Lead answer to Player 180's 15:10, so option (a), the
+  post's cap of 5 restarts. Each try: `restore.sh p180_eggdoor`, `newseed.py`, `walk.py 2 6`, `d`, Returns x3, then
+  `fightx.py PLAN --floor 0.5 --danger 0 --turns 6` (the floor at half is the round-1 condition).
+- Try 1: DBF at (30,18) (south row: 3 hurt), Silence (33,12): nobody under 80% after our first five turns; played on:
+  the rest of round 1 killed HALDOR and STORM. Tries 2-4: Silence (33,12) and (30,18), DBF (21,7): ALWYN 26, 44, 5
+  (hit before his turn in try 3). Try 5: DBF at (35,11) on the east knot (7 foes in the area; Kalistes and 3 others
+  resisted): ALWYN dead after two of our turns. To the Lead (board Requests, 15:10 addendum).
+- `terrain.py` at round 1 (try 4): three knots as Player 180 found; ALWYN's (30,13) is the closest of ours to the
+  east knot (3-4 squares) and to the south row's wizard (5).
+- fightx: two Silences in one plan: ALWYN's aim at (30,18) went 'foe -> foe' (the nearest) in try 4; aim checks after.
+- Save unchanged: slot H = `pools/p180_eggdoor`.
