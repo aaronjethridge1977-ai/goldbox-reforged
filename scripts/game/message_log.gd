@@ -54,6 +54,12 @@ func fight_line(s: String) -> void:
 	_open = false
 	if t == "" or t.begins_with("ROUND "):
 		return
+	if t.begins_with("SPELL: ") and not entries.is_empty() and String(entries[-1].k) == FIGHT:
+		var last := String(entries[-1].x)
+		if last.ends_with(" CASTS A SPELL") or (last.contains(" USES ") and not last.contains(": ")):
+			# P202: a cast's two lines as one ("KOBOLD CASTS A SPELL: SLEEP"), so the log says who cast what.
+			entries[-1].x = last + ": " + t.substr(7)
+			return
 	_add(FIGHT, t)
 
 
