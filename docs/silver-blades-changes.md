@@ -79,10 +79,14 @@ table in `content/silverblades/` (or a branch keyed by the game), Curse's and Po
    for byte, seen in DOSBox), training (seen in DOSBox) and the fight's XP bonus (code only). **Main chat 256:** camp FIX,
    the spell table and memorizing's time, the difficulty level's cell (section 12). **Main chat 257:** new characters'
    rules, the XP bonus at Wisdom 15 and the Ring of Wizardry seen, a bundle's scrolls in scribing time (section 13).
-   **Left:** the screens (Combat's: the creator's race order, LEVEL, the SCRIBE list's bundles, the temple's prices).
+   **Main chat 258:** HUMAN CHANGE CLASSES' rules (section 14; seen, byte for byte). **Left:** the screens (Combat's: the
+   creator's race order, LEVEL, the SCRIBE list's bundles, the temple (frames in section 14), the change-class menu item).
 4. **Data files and pictures** (section 1): one monster file (MON1, its records now 439-byte characters); pictures
    with fixed disks for some ids; the text font from 8X8D5; 32 dungeon combat tiles, no RANDCOM, no overland files;
    SOUND.DAX; the mouse and joystick (input: QoL already in ours).
+   **Main chat 258** (section 14): the PIC pictures' fixed disks; monsters from MON1 on every disk, their items 63
+   bytes. Item 1's left: the character window's Silver Blades cells done (section 14). **Left:** DUNGCOM's 32 tiles and no
+   RANDCOM (Combat's), SOUND.DAX.
 5. **Combat** (section 5, last part; Combat's lane): the mirror and gaze rule, the new 6th- and 7th-level spells, the
    ready rules' messages (the Player's *seen* note answered: the hands text flashes for about 0.1 s; section 6).
 
@@ -637,6 +641,58 @@ the two spells marked again (the camp clears marks on entering and leaving), res
 NESSA's .STF equals ours' after the same two scribes (`cr/scrn.gd`) but for the memory pointers; both spells known. A
 made case (`bund/made_J5.STF`, six marks) empties two scrolls in ours: the bundle drops to 2, then becomes its last
 scroll (code only). Not yet: the SCRIBE list's bundle spells (Combat's screen; known differences).
+
+## 14. Pictures by fixed disk, HUMAN CHANGE CLASSES, monsters from MON1, the window's cells, the temple (main chat 258, 2026-12-13 21:52-22:45)
+
+**PIC pictures from their fixed disks** (`main.gd _pic_disk`, game.json `pic_disks`; Talonius' Silver Blades portrait.pas
+LoadAnimation, read only): PIC 6, 59, 60, 66, 69, 71 and 89 load from PIC4 and 1, 17, 27 and 77 from PIC5 whatever the
+disk (each of these ids is only in that file; SPRIT always from SPRIT1). Ours' walk-up test (Curse's PIC not found,
+`pic_own_disk`) looked in PIC<disk> only, so a figure walking up with one of them stopped on PIC NOT FOUND: 33
+SPRITE_STARTs at a distance in ECL1-3 (lab `data/c258/pic258/picuse.txt`). *Seen*: save C with ECL1.33's small red dragons'
+flag cleared (0x4C5E bit 128), from 5,4 facing south onto 5,5: the original's figure walks up, LOADING...PLEASE WAIT,
+then PIC4's dragon, frame 0 pixel for pixel (`pic258/o2/rd_00870.png`; at distance 0 too, `o1/rd_00795.png`); ours before
+PIC NOT FOUND (`oursA0/a4.png`), after the same frame (`oursA1/a4.png`, 0 pixels different).
+
+**HUMAN CHANGE CLASSES' rules** (`scripts/game/class_change.gd` with game.json `class_change`; Talonius' Silver Blades
+classcal.pas ChangeClass and chargen.pas MainMenu, read only): Curse's change over Silver Blades' record: a human (race
+6) with no earlier level (0x118, 7 bytes), else "<NAME> doesn't qualify." (red, a flash); the new class's requisites
+above 16, the current one's above 14, its alignment; experience 0, attacks 2, the old level kept, the level at the change
+(0xEF) the highest level, highest 1; the 28 slot bytes and 75 memorized cleared; a new magic-user knows 11, 12, 18, 21
+(the creator's are 11, 18, 19, 21); then RecalcClassStats, slots, saves and **RecalcThiefSkills for every class** (a
+non-thief reads the thief table's level 0, the eight bytes before level 1's row: 7 16 6 2 3 9 11 0 at Dexterity 14;
+`SilverRules.change_thief`); uncursed items the new mask can't use unreadied; the paladin's Protection from Evil and the
+ranger's damage taken off and the new class's added (*code* only: no human in the saves qualifies for either). The menu
+item shows whenever training is open (chargen.pas: trainMask or free training), PICK CHARACTER first, the list headed
+PICK NEW CLASS with SELECT EXIT. *Seen* (save E, New Verdigris' Hall of Training, `data/c258/cc258/o/`): GARRET no list;
+TOMAS (cleric 14, STR 18) offered FIGHTER, NESSA (magic-user 14, WIS 18) CLERIC; saved after both changes, **both records
+equal ours' byte for byte** (`cc258/sbcc.gd`); the .STF and .SFX differ only in the original's memory pointers, NESSA's
+two unusable items unreadied in both. The menu item in ours is Combat's (party_menu.gd): asked on the board.
+
+**Monsters from MON1** (`PartyMember.load_monster`, game.json `monster_file` 1 and `monster_item_size` 63; Talonius'
+Silver Blades saveload.pas LoadCreatureData, read only: `'1'` whatever the disk, the items moved 63 bytes each): ours
+opened MON<disk>, so on disks 2-3 every LOAD_MON found nothing, and read MON1ITM at the saves' 67 (a BC VETERAN's items
+as garbage). *Seen*: save H with Sargatha's flag cleared (0x4CDC bit 32), 2,10 on disk 3: the original's fight has her
+DREAD GUARDs at HITPOINTS 78 with a LONG SWORD (`data/c258/mon258/o_fight_*.png`); ours now loads MON1 73 at 78 HP with
+plate +3, long sword +3, shield +2 (`mon258/monload.gd`).
+
+**The character window's own cells** (`ecl_vm.gd`, rule `window_reads_silver`; Talonius' Silver Blades eclmenu.pas
+SpecialReadZ1 / SpecialWriteZ1, read only): ours read plain cells for Silver Blades' gems 0xC5 (read and written: the
+Well's toll, ECL1.33 B462), Charisma 0x19 (ECL2.49-51), the race 0x72 in its own numbers (PARTY_CHECK: 2.49-51, 2.64,
+3.96), max HP 0x76 and current HP 0x119 (read and written: 2.52 heals by copying one into the other), the ranger level
+0xD0 (3.80, 3.82), the highest level 0xA0 and the other class levels; silver 0xBD and electrum 0xBF the other way round
+from Pool's (no script uses them). *Seen* (`data/c258/well258/`): save C with GARRET's gems at 100 (the original: his
+record in memory, `setgems.py`; ours: a patched copy, `pre/`) and the Well's question cells set (0x4A63 255, 0x4A64 1),
+onto the Well, YES: the original gives the clue (BRASS FOLLOWS GOLD FOLLOWS SILVER IN THE CASTLE.) and leaves GARRET 4
+gems, the rest none; ours before NOT ENOUGH GEMS. (`before/`), now the clue and GARRET's GEMS 4 (`ours2/v1.png`).
+
+**The temple's screens** (for Combat; frames `data/c258/temple258/`, its README): HEAL VIEW POOL APPRAISE EXIT (TAKE and
+SHARE only after POOL); HEAL's ten cures, no prices, one Enter cures with no text (DURGIN 31 -> 34); APPRAISE :   GEMS
+JEWELRY EXIT, a gem 25 GP and a jewel 5245 GP, YOU CAN : SELL KEEP; a sold gem pays in platinum (25 GP = 5); a kept jewel
+becomes a JEWELRY item.
+
+**Item 4, what is left:** the text font is in (main 253); the pictures' disks, MON1 now. Left: DUNGCOM's 32 combat tiles
+and no RANDCOM (Combat's combat_art.gd), SOUND.DAX (the music and sounds: not started), the monsters' colours and the
+rest of LoadCreatureData's differences from Curse's (no RecalcClassStats at the load; Combat's fight).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
