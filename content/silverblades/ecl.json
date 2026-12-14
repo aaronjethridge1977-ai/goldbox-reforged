@@ -56,7 +56,7 @@
 		"load_char_lights_on_dismiss": true,
 		"picture_off_clears_redraw": true,
 		"damage_page_indent": true,
-		"window_reads_curse": true, "window_reads_silver": true, "_window_reads_silver": "Silver Blades' window (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1 / SpecialWriteZ1, read only): Charisma 0x19, the race 0x72 in its own numbers, max HP 0x76, the highest level 0xA0, the gems 0xC5 (read and written: the Well's toll), the class levels 0xC9-0xD0, current HP 0x119 (read and written), the status 0x100 as a code (1 okay, 2 gone, 3 dead, 4 dying, 5 unconscious, 6 fled, 7 stone; a write of 1 revives, others nothing); silver 0xBD, electrum 0xBF.",
+		"window_reads_curse": true, "window_reads_silver": true, "party_check_silver": true, "_party_check_silver": "PARTY_CHECK by Silver Blades' keys (main chat 259; Talonius' Silver Blades eclvm.pas EclCheckParty, read only; EclVM._party_check_silver): Charisma, the race (found flag), the thief skills, the movement, the class levels with a floor; ours ran Pool's two keys only, so ECL2.49-51's THE DWARF NOTICES never came.", "_window_reads_silver": "Silver Blades' window (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1 / SpecialWriteZ1, read only): Charisma 0x19, the race 0x72 in its own numbers, max HP 0x76, the highest level 0xA0, the gems 0xC5 (read and written: the Well's toll), the class levels 0xC9-0xD0, current HP 0x119 (read and written), the status 0x100 as a code (1 okay, 2 gone, 3 dead, 4 dying, 5 unconscious, 6 fled, 7 stone; a write of 1 revives, others nothing); silver 0xBD, electrum 0xBF.",
 		"window_writes_name": true,
 		"damage_lights_current": true,
 		"exit_keeps_list": true,

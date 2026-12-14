@@ -1613,6 +1613,9 @@ func _rob(a: Array) -> void:
 ## (record +0x79, find / remove traps) and [6C1B] (record +0x11C, movement); any other
 ## writes nothing.
 func _party_check(a: Array) -> void:
+	if EclScript.rule("party_check_silver"):
+		_party_check_silver(a)
+		return
 	if int(a[0].type) == 0x00:
 		# PARTY_CHECK 0, <effect>, ..., dest: is anyone under that spell effect (19, the
 		# traps scripts test it before their thief-skill rolls)? 1 or 0 in the last operand.
@@ -1644,6 +1647,71 @@ func _party_check(a: Array) -> void:
 	_write(a[3], hi)
 	_write(a[4], total / maxi(party.size(), 1))
 	_write(a[5], 0)
+
+
+## Silver Blades' PARTY_CHECK (rule party_check_silver; main chat 259, Talonius' Silver Blades eclvm.pas EclCheckParty,
+## read only): the key is a character-window cell (0x6B00 + the field; a type-0 operand is the effect search) and the
+## second operand an effect id, a race or a level floor. Into a, b, c, d it writes the least, the most, the mean and a
+## found flag, every member counted: 0x19 Charisma, 0xA5-0xAC the thief skills, 0x9F the movement; 0x72 (the race)
+## finds a member of race `effect` in Silver Blades' numbers (3 dwarf: ECL2.49-51's trapdoors, THE DWARF NOTICES), a
+## and b 255 and 0, c left as it is (the original's unset stack byte); 0xC9-0xD0 a class level (an active earlier
+## class's level instead when higher) at or over the floor for the least and most, as signed bytes against 255 and 0,
+## so the least stays 255 (ECL3.80 and 3.82 keep the ranger's most); the effect search writes 0, 0, 0 and the flag. Any
+## other key writes nothing.
+func _party_check_silver(a: Array) -> void:
+	var key := int(a[0].value) - CHAR_WINDOW if int(a[0].type) == 0x01 else _value(a[0])
+	var arg := _value(a[1]) & 0xFF
+	if key == 0:
+		var found := 0
+		for m in party:
+			if (m as PartyMember).has_affect(arg):
+				found = 1
+				break
+		_write(a[2], 0)
+		_write(a[3], 0)
+		_write(a[4], 0)
+		_write(a[5], found)
+		return
+	var lv := {0xC9: 5, 0xCA: 0, 0xCB: 6, 0xCC: 2, 0xCF: 3, 0xD0: 4}
+	if key != 0x19 and key != 0x72 and key != 0x9F and not (key >= 0xA5 and key <= 0xAC) and not lv.has(key):
+		return
+	var keep := selected
+	var lo := 255
+	var hi := 0
+	var total := 0
+	var found := 0
+	for i in party.size():
+		selected = i
+		var m := party[i] as PartyMember
+		if key == 0x72:
+			if _char_get(0x72) & 0xFF == arg:
+				found = 1
+				break
+			continue
+		var v := 0
+		if lv.has(key):
+			var c: int = lv[key]
+			v = m.level_in(c)
+			if SilverRules.old_level(m, c) > v and SilverRules.earlier(m, 7) != 0:
+				v = SilverRules.old_level(m, c)
+			total += v
+			var sv := v if v < 128 else v - 256
+			if sv >= (arg if arg < 128 else arg - 256):
+				if sv < (lo if lo < 128 else lo - 256):
+					lo = v & 0xFF
+				if sv > (hi if hi < 128 else hi - 256):
+					hi = v & 0xFF
+			continue
+		v = (m.cached_move() if key == 0x9F else _char_get(key)) & 0xFF
+		lo = mini(lo, v)
+		hi = maxi(hi, v)
+		total += v
+	selected = keep
+	_write(a[2], lo)
+	_write(a[3], hi)
+	if key != 0x72:
+		_write(a[4], (total / party.size()) & 0xFF if party.size() > 0 else 0)
+	_write(a[5], found)
 
 
 func _value(a: Dictionary) -> int:
