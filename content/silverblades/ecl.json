@@ -56,7 +56,7 @@
 		"load_char_lights_on_dismiss": true,
 		"picture_off_clears_redraw": true,
 		"damage_page_indent": true,
-		"window_reads_curse": true,
+		"window_reads_curse": true, "window_reads_silver": true, "_window_reads_silver": "Silver Blades' window (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1 / SpecialWriteZ1, read only): Charisma 0x19, the race 0x72 in its own numbers, max HP 0x76, the highest level 0xA0, the gems 0xC5 (read and written: the Well's toll), the class levels 0xC9-0xD0, current HP 0x119 (read and written); silver 0xBD, electrum 0xBF.",
 		"window_writes_name": true,
 		"damage_lights_current": true,
 		"exit_keeps_list": true,
