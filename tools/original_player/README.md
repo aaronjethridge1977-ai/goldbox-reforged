@@ -1316,6 +1316,37 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 172 (2026-12-14; the Lead's tracker: player_173): the tower's way down, the Descent (ECL1 35) mapped and its west half played
+
+- Lab `~/gbr/player_lab/p172/` (p171's scripts; ledger `p172.csv`; estimates `est_*.txt`). New: `step.py DIRS` (turn and
+  step, Return through texts, stops at a question or a fight), `tmap.py` (the map with each W/N wall's **type** digit and
+  the ids), `restore.sh KEPT` (a kept save back into slot H and boot), `descent_notes.md` (block 35 by square, from the
+  ECL and GEO1 block 35: every event, the rest rules, the wanderers, the exits, addresses).
+- **The way down from the tower (block 48 0x82B7):** a stairs-down wall (type 8) leads to the Descent only when **[0011]
+  = 3**; [0011] is not the live facing (it read 0 whatever the party faced) but the facing the scripts set, so on L4 the
+  (2,14) stairs are plain stairs (to L3 (5,13)). The Descent's stairs are **(3,8)'s west wall (type 8)**, reached
+  from the centre through the inner room's doors (the map is shared by every level; only the ground floor tried): walking from (4,8) W onto (3,8) and pressing forward
+  facing W gave 'THE PATH DESCENDS TO THE DEPTHS' (done from the ground floor). Level by level down: L4 (2,14) S -> L3
+  (5,13); L3 (5,15) S across the edge to (5,0), E to (6,0), E wall -> L2 centre (8,8); **(5,2)->(5,3) S is a type-4
+  teleport out of the centre** (L2 -> (13,6), L1 -> (13,0)); L2 (15,11) E -> L1 centre (8,8); L1 (13,0) N -> centre
+  (5,2) -> back out -> (15,5) E -> the ground's centre (8,8) -> (4,8) through the inner room (a set fight there, below).
+  The roof's debris hits one member for 4-8 a step on L3/L4.
+- **The tower's ground-floor inner room (4,8)** held 3 swordsmen, 7 Banite clerics, 2 drow priests, a drow sorceress
+  (not in Player 171's notes): DBF on the knot, Silence x2, fighters on the adjacent clerics; won clean. Its treasure
+  ends with the book's row 22 (Darts, Light Crossbow, Clerical Scroll, Trident, Dagger, Elfin Chain): not taken (all full).
+- **The Descent (ECL1 35):** arrival (0,2) facing E; doors are wall type 10 (walk.py `--special 99`). Played: the wagon
+  room (wave 1: 9 drow priests; wave 2: 7 enormous, 4 giant, 5 phase spiders; **no third wave after a clean wave 2**,
+  0x8942); the coach (4,5): **GET IN always succeeds, SLIP BY always fails** (b41 0x81BB: RANDOM 2 against the menu
+  index); GET IN -> PARLEY -> the hall: AGREE to the ransom (10 gems, 100 platinum, 583 XP each, a light crossbow,
+  drow chain, drow long sword) and out at (4,11). **The west part is closed off by the drow legions** (7 priests,
+  5 priestesses, 2 sorcerors, 1 sorceress): from (2,9)/(2,10) E through the door you surprise them (b41 0x84D4).
+  **Traned** (her room (1-2,9-10), the 3rd step): an NPC ally the party can't steer: she walked into the legions'
+  knot and died (try 1, reloaded); fought them first without her, then took her (YES).
+- Rest: the dark wells ((2,0), (3,0), (2,6), (11,11), (13,12), (7,15)) and prison cells are safe; camp FIX heals.
+- For the Coach: fight.py's DBF@group sometimes logs 'no target: exit the aim' yet the fight goes on as if cast
+  (both times most foes died); a Heal aimed at a square two figures share lands on the top one (move the other off first);
+  my own Return loop chose ATTACK at the coach's ATTACK/PARLEY menu (the default): read the menu before Return.
+
 ## Player 171 (2026-12-14; the Lead's tracker: player_172): stretch 9 done: Manshoon driven off, nobody lost
 
 - Lab `~/gbr/player_lab/p171/` (p170's scripts; ledger `p171.csv`; estimates `est_*.txt`; `tower.loadout` = realm.loadout
