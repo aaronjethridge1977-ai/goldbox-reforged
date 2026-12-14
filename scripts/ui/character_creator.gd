@@ -64,7 +64,7 @@ func _show_list(stage: String) -> void:
 	_items = []
 	match stage:
 		"race":
-			for r in CreationRules.RACE_CHOICES:
+			for r in CreationRules.race_choices():
 				_items.append([_rules.race_name(r), r])
 		"sex":
 			_items = [["MALE", 0], ["FEMALE", 1]]

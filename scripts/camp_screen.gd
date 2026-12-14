@@ -103,7 +103,7 @@ const REST_MENU := [["REST", 0, 0], ["DAYS", 7, 2], ["HOURS", 12, 0], ["MINS", 1
 	["INC", 25, 0], ["DEC", 29, 0], ["EXIT", 35, 0]]
 const YES_NO := ["YES", "NO"]
 const FLAME_MENU := ["HOT", "COLD"]     # Curse's Fire Shield in camp (_flame_ask)
-const LEVEL_WORDS := ["1ST LEVEL", "2ND LEVEL", "3RD LEVEL", "4TH LEVEL", "5TH LEVEL"]
+const LEVEL_WORDS := CharacterSheet.LEVEL_WORDS     # to 9TH: Silver Blades has 7th-level spells (Combat 158)
 const LIST_TOP := 5
 const DISPLAY_PAGE := 17              # DISPLAY's rows 5-21
 ## The effects DISPLAY names by their spell (GAME.OVR 0x1888D-0x188E6) and the ones it names itself (0x18979-0x18ACB).
@@ -204,7 +204,7 @@ func _pics_items() -> Array:
 	return ["MONSTERS " + ("ON " if show_monsters else "OFF "),
 		"PORTRAITS " + ("ON " if show_portraits else "OFF "), "EXIT"]
 var _icon_editor: IconEditor
-var _scrolls: Array = []          # SCRIBE list: [item, record byte, spell id]
+var _scrolls: Array = []          # SCRIBE list: PartyMember.scribable's rows
 var _learn_timer := {}             # member -> steps until its next spell is memorized
 ## START MEMORIZED (QoL, Jeremy's P12): at BEGIN ADVENTURING each caster with free slots gets
 ## MEMORIZE's page; what's picked is memorized at once, with no rest and no time passing.
@@ -789,6 +789,8 @@ func _draw_list() -> void:
 		ropes = [0, 2, 16, 23]
 	if _list_kind == "memorize" and _mode == "list" and not bool(GameData.game().get("menus", {}).get("memorize_title_rope", true)):
 		ropes.erase(2)     # Curse's memorize frame: no rope under the title (main chat 185, DOSBox; Talonius' DrawMemorizeFrame)
+	elif not (_list_kind == "memorize" and _mode == "list") and not bool(GameData.game().get("menus", {}).get("list_title_rope", true)):
+		ropes.erase(2)     # Silver Blades' list frame: none either (Combat 158, DOSBox o_scr2; Talonius' DrawListFrame)
 	_page_frame(ropes)
 	var book := GameData.word("spells_book", "SPELLS IN SPELL BOOK")     # Curse: IN GRIMOIRE (main chat 185, DOSBox)
 	var title: String = {"memorize": book, "cast": "SPELLS IN MEMORY",
@@ -817,7 +819,12 @@ func _draw_list() -> void:
 			else:
 				_scr.text(2 if _mode in ["pending", "confirm"] else 3, r, row[0], GameScreen.WHITE if lit else GameScreen.GREEN)
 			if _mode == "list" and _list_kind == "scribe" and row.size() > 2 and _marked(int(row[2])):
-				_scr.text(2, r, "*", GameScreen.WHITE if lit else GameScreen.GREEN)
+				if lit and GameScreen.inverse_highlight():
+					# The mark is the line's own (" *" before the name), lit with it (DOSBox main 257 o_scr5: NESSA's
+					# lit *DELAYED BLAST FIREBALL; both rebuilds' AddScrollSpellLine, read only; Combat 158).
+					_scr.text_inverse(2, r, "*" + String(row[0]))
+				else:
+					_scr.text(2, r, "*", GameScreen.WHITE if lit else GameScreen.GREEN)
 	if _mode == "list" and _list_kind == "memorize":
 		_scr.text(1, 18, m.name, GameScreen.CYAN)
 		_scr.text(1, 19, "CAN MEMORIZE:", GameScreen.GREEN)
@@ -1432,7 +1439,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 		for k in ids.size():
 			var l := spells.level(ids[k])
 			if l != lv:
-				_list.append([LEVEL_WORDS[clampi(l - 1, 0, 4)], 0])
+				_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
 				lv = l
 			_list.append([spells.name_of(ids[k]), ids[k], k])
 		_top = 0
@@ -1455,7 +1462,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 		for id in up:
 			var l := spells.level(id)
 			if l != last:
-				_list.append([LEVEL_WORDS[clampi(l - 1, 0, 4)], 0])
+				_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
 				last = l
 			_list.append([spells.name_of(id), id])
 		_top = 0
@@ -1484,7 +1491,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 	var levels := by_level.keys()
 	levels.sort()
 	for l in levels:
-		_list.append([LEVEL_WORDS[clampi(l - 1, 0, 4)], 0])
+		_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
 		by_level[l].sort()       # lab: the spells in memory by spell number, cleric first
 		for id in by_level[l]:
 			_list.append([mark + spells.name_of(id), id])
@@ -1608,12 +1615,11 @@ func _choose() -> void:
 		# for a moment (lab, chat 22; GAME.OVR 0x1838D): already known, already marked, or a
 		# level the magic-user can't learn yet.
 		var row: Array = _scrolls[_list[_cursor][2]]
-		var it: GameItem = row[0]
-		var why := m.scribe_refusal(spells, it, row[1])
+		var why := m.scribe_refusal(spells, row)
 		if why != "":
 			_note_24(why)
 		else:
-			it.raw[row[1]] |= 0x80
+			PartyMember.mark_scroll(row)
 			_note.text = "%s WILL BE SCRIBED" % spells.name_of(id).to_upper()
 		_refresh()
 	elif _list_kind == "cast":
@@ -1783,8 +1789,7 @@ func _note_24(text: String) -> void:
 
 ## Whether the scroll spell at this place in _scrolls is marked for SCRIBE.
 func _marked(k: int) -> bool:
-	var row: Array = _scrolls[k]
-	return (row[0] as GameItem).raw[row[1]] > 0x80
+	return PartyMember.scroll_byte(_scrolls[k]) > 0x80
 
 
 ## "<NAME>" / message for a moment, the menu as it was (lab: HAS NO SPELLS MEMORIZED).
