@@ -112,7 +112,7 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Shield | MU 1, self | 5 a level | stops Magic Missile |
 | Mirror Image | MU 2, self | 2 a level | 1-4 images |
 | Invisibility, Invisibility 10', **Mass Invisibility** | MU 2 / 3 / 7 | until the member attacks or casts | the 10' version takes members adjacent to the caster; Mass Invisibility everyone (rule 2); -4 to melee against them and no ranged aim *book*; some monsters see invisible |
-| Barkskin | druid 2 | **open** (the table holds no time) | AC -1 *book* |
+| Barkskin | druid 2 | **permanent** until dispelled (*code*, Combat 157: the table's 0 + 0 a level is the effect engine's "no end"; section 7) | AC -1 *book*; in the code -1 to the attacker's roll and +1 to the wearer's saves (not against element bit 3) |
 | Minor Globe / Globe of Invulnerability | MU 4 / 6, self | 1 a level | **last** (rule 4) |
 | Fire Shield | MU 4, self | 2 + 1 a level | attackers take double back; attuned to fire or cold *book* |
 
@@ -186,9 +186,9 @@ Durations from the game's table (minutes). **Haste is castable in camp** (*seen*
 | Death Spell | the foes in the area | **no side test:** 4d20 x 2 points spent on the area's figures in list order (1, 2, 8, 16 or 20 by level; 162 above level 8), our own too if the area reaches them (*code*, Combat 156: SpellDeathSpell) |
 | Prayer, its caster down | | reaches no one while he is down (his area's size set to 0: PutOutOfPlayWithStatus, *code*, as Pool and Curse) |
 
-For Combat (DOSBox): the lines above are read from the code (Combat 156), none filmed. Still open: Barkskin's time
-(the spell table's druid entry for effect 13 reads 0 + 0 a level, which the effect engine takes for permanent; which
-spell number it is wasn't settled: check before using).
+| Barkskin's time | | **permanent: it lasts until dispelled** (*code*, Combat 157: spell 90, the druid's level 2, its table entry 0 + 0 a level, effect 13; AddEffect takes 0 minutes for no end, the clock (TimeOutEffects) passes over it, and 13 is not among the effects a fall to 0 hit points removes; not filmed). Cast it once and it stays, through rests and fights |
+
+For Combat (DOSBox): the lines above are read from the code (Combat 156-157), none filmed.
 
 ## 8. Before every hard fight: the spell check
 
