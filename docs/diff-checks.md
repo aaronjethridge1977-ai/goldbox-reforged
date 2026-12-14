@@ -185,7 +185,8 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   GUARDs at 78 HP with a long sword, ours' MON1 73 the same (lab `data/c258/mon258`).
 - **The character window's Silver Blades cells** (ecl_vm.gd, rule `window_reads_silver`): the Well's gem toll with 104
   gems said NOT ENOUGH GEMS. in ours; the original takes 100 and gives the clue (save C, lab `data/c258/well258`); ours now
-  the same, GARRET left 4 as the original.
+  the same, GARRET left 4 as the original. The status 0x100 as Silver Blades' code and its revive (ECL2.52's heal): code
+  only.
 - Coverage: no Curse check without its cov file; `pos/rank258.txt` equal to rank257. The gate: `gate258.sh` (worktree
   `wta`), the fast set, then `curse_list77.txt` (615: list 76 plus 1308-1311).
 

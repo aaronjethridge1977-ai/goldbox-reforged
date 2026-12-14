@@ -680,7 +680,10 @@ SpecialReadZ1 / SpecialWriteZ1, read only): ours read plain cells for Silver Bla
 Well's toll, ECL1.33 B462), Charisma 0x19 (ECL2.49-51), the race 0x72 in its own numbers (PARTY_CHECK: 2.49-51, 2.64,
 3.96), max HP 0x76 and current HP 0x119 (read and written: 2.52 heals by copying one into the other), the ranger level
 0xD0 (3.80, 3.82), the highest level 0xA0 and the other class levels; silver 0xBD and electrum 0xBF the other way round
-from Pool's (no script uses them). *Seen* (`data/c258/well258/`): save C with GARRET's gems at 100 (the original: his
+from Pool's (no script uses them); the status 0x100 as a code (1 okay, 2 gone, 3 dead, 4 dying, 5 unconscious, 6 fled, 7
+stone; Pool's and Curse's 1 or 0x80) and a write of 1 a revive (any other value nothing): ECL2.52 A41D, the dwarf by
+Tyr once 0x4A86 is set, heals and revives every member whose code AND 127 isn't 0; ours left the fallen out (*code* only:
+no save reaches ECL2.52). *Seen* (`data/c258/well258/`): save C with GARRET's gems at 100 (the original: his
 record in memory, `setgems.py`; ours: a patched copy, `pre/`) and the Well's question cells set (0x4A63 255, 0x4A64 1),
 onto the Well, YES: the original gives the clue (BRASS FOLLOWS GOLD FOLLOWS SILVER IN THE CASTLE.) and leaves GARRET 4
 gems, the rest none; ours before NOT ENOUGH GEMS. (`before/`), now the clue and GARRET's GEMS 4 (`ours2/v1.png`).
