@@ -1220,6 +1220,36 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_reload_quick = true
 		get_tree().reload_current_scene()
+		return
+	if event is InputEventKey and event.pressed and (event as InputEventKey).keycode == KEY_H \
+			and _fight_log_key(event as InputEventKey):
+		# P202 (QoL, Jeremy 2026-12-14, through the desk): H opens the message log in a fight too, wherever the fight
+		# waits for the player's key (its menu, DONE's, MOVE, the aim): no word of those menus starts with H in Pool,
+		# Curse or Silver Blades and the original takes no H there (MOVE drops any letter: Talonius' Curse combat.pas
+		# MoveMenu, read only). Straight to the fight's area's lines, newest first; H closes it, Esc / E go back.
+		get_viewport().set_input_as_handled()
+		if _msg_screen == null:
+			_msg_screen = MessageScreen.new()
+			add_child(_msg_screen)
+		move_child(_msg_screen, -1)
+		_msg_screen.open(_msg_log, true)
+
+
+## P202: H in a fight opens the log only while the fight waits for the player's key (its menu, DONE's, MOVE, the aim), with no
+## line, note, question, sheet or result on the screen; never in a lab run or a replay (_msg_log_keys).
+func _fight_log_key(ev: InputEventKey) -> bool:
+	if _combat == null or not _combat.visible or not _msg_log_keys(ev) or (_msg_screen != null and _msg_screen.visible):
+		return false
+	if _combat.get("_combat") == null or int(_combat.get("_result")) != 0 or String(_combat.get("_flash")) != "" \
+			or bool(_combat.get("_bare")) or not String(_combat.get("_cmode")) in ["menu", "done", "move", "aim", "manual"]:
+		return false
+	var sh = _combat.get("_sheet")
+	if sh != null and (sh as Control).visible:
+		return false
+	for q in ["_asking_continue", "_asking_ally", "_asking_abort", "_asking_flame", "_asking_flame_abort", "_asking_flee"]:
+		if bool(_combat.get(q)):
+			return false
+	return bool(_combat.call("_player_waits"))
 
 
 ## The quick load restarts the scene first when anything but the plain walking screen is up.
@@ -4521,7 +4551,23 @@ func _log_fight_lines() -> void:
 		return
 	c.message.connect(func(t: String) -> void:
 		if not bool(_combat.get("_muted")):
-			_msg_log.fight_line(t))
+			_msg_log.fight_line(t + _log_cast_name(t)))
+	if (c as Object).has_signal("log_note"):
+		# P202: lines for the log only, never shown on the fight's screen (a save made or failed: Combat's to emit).
+		c.log_note.connect(func(t: String) -> void: _msg_log.fight_line(t))
+
+
+## P202: a player's announced cast (CASTS A SPELL / USES AN ITEM before the aim; no SPELL: line follows it) carries the
+## spell's name in the log ("... CASTS A SPELL: SLEEP"); a computer's cast gets it from its SPELL: line (MessageLog).
+func _log_cast_name(t: String) -> String:
+	if not (t.ends_with(" CASTS A SPELL") or t.ends_with(" USES AN ITEM")) or not bool(_combat.get("_announcing")):
+		return ""
+	var c = _combat.get("_combat")
+	var magic = c.get("magic") if c != null else null
+	if magic == null:
+		return ""
+	var n := String(magic.table.name_of(int(_combat.get("_spell_id"))))
+	return ": " + n if n != "" else ""
 
 
 ## P58: the area, day number and minute of the day for a new message log line.
