@@ -556,12 +556,16 @@ static func _known_list() -> Vector2i:
 ## The highest spell level a caster can hold slots at: 3 (Pool), 5 in a game whose record keeps five (Curse's
 ## training slot_levels; main chat 205: P169's film, TOMAS's CAN MEMORIZE 6 6 3 2 1).
 func top_level() -> int:
+	var ss: Dictionary = GameData.game().get("spell_slots", {})
+	if not ss.is_empty():
+		return int(ss.get("levels", 3))
 	var n := int(GameData.game().get("training", {}).get("slot_levels", 3))
 	return n if n > 3 and get_meta(GAME_RECORD_META, PackedByteArray()).size() >= 0x12D + 15 else 3
 
 
 ## Spell slots of `spell_class` (0 cleric, 1 magic-user) at `level`: levels 1-3 the engine's, 4-5 the game record's
-## (Curse's three lists of five from 0x12D: cleric, druid, magic-user; class_change spell_slots_at).
+## (Curse's three lists of five from 0x12D: cleric, druid, magic-user; class_change spell_slots_at); Silver Blades' 4-7
+## from its four lists of seven at 0x132, the magic-user's the fourth (game.json spell_slots).
 func slots(spell_class: int, level: int) -> int:
 	if spell_class < 0 or spell_class > 1 or level < 1:
 		return 0
@@ -571,6 +575,10 @@ func slots(spell_class: int, level: int) -> int:
 		return 0
 	var g: PackedByteArray = get_meta(GAME_RECORD_META, PackedByteArray())
 	var at := 0x12D + (0 if spell_class == 0 else 10) + level - 1
+	var ss: Dictionary = GameData.game().get("spell_slots", {})
+	if not ss.is_empty():
+		# Silver Blades: its own lists (game.json spell_slots; Combat 158, NESSA's record in main 257's bundle save).
+		at = String(ss.at).hex_to_int() + int(ss.lists[spell_class]) * int(ss.list_size) + level - 1
 	return g[at] if at < g.size() else 0
 
 
@@ -733,6 +741,21 @@ func scribable(table: SpellTable) -> Array:
 	for it in items:
 		if it.raw.size() < 63 or not is_scroll(it) or (it.raw[53] != 0 and not reading):
 			continue
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		if it.type == 73 and not inner.is_empty():
+			# A Silver Blades bundle: each of its scrolls in turn, read as a scroll of its own (magic.pas
+			# AddAllScrollSpells, AddScrollSpells; Talonius' Silver Blades, read only): the row's byte is the
+			# scroll's spell byte inside the bundle's records, flagged by a fourth entry.
+			var stride := RecordMap.item_size()
+			for o in range(0, inner.size() - stride + 1, stride):
+				if inner[o + 53] != 0 and not reading:
+					continue
+				for k in [60, 61, 62]:
+					var bid: int = inner[o + k] & 0x7F
+					if bid == 0 or bid > SpellTable.named_count() or table.spell_class(bid) != SpellTable.MAGE:
+						continue
+					out.append([it, o + k, bid, true])
+			continue
 		for k in [60, 61, 62]:
 			var id: int = it.raw[k] & 0x7F
 			if id == 0 or id > SpellTable.named_count() or table.spell_class(id) != SpellTable.MAGE:
@@ -741,13 +764,36 @@ func scribable(table: SpellTable) -> Array:
 	return out
 
 
+## A SCRIBE row's spell byte (scribable): the scroll's, or a bundle's scroll's.
+static func scroll_byte(row: Array) -> int:
+	var it: GameItem = row[0]
+	if row.size() > 3:
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		return inner[row[1]] if row[1] < inner.size() else 0
+	return it.raw[row[1]]
+
+
+## Marks a SCRIBE row's spell to be scribed while resting (bit 7 of its byte).
+static func mark_scroll(row: Array) -> void:
+	var it: GameItem = row[0]
+	if row.size() > 3:
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		if row[1] < inner.size():
+			inner[row[1]] |= 0x80
+			it.set_meta(GameItem.BUNDLE_META, inner)
+		return
+	it.raw[row[1]] |= 0x80
+
+
 ## Why SCRIBE refuses a spell on the list ("" if it can be marked): the original's messages.
-func scribe_refusal(table: SpellTable, it: GameItem, k: int) -> String:
-	var id: int = it.raw[k] & 0x7F
+func scribe_refusal(table: SpellTable, row: Array) -> String:
+	var b := scroll_byte(row)
+	var id: int = b & 0x7F
 	if knows(id):
 		return "YOU ALREADY KNOW THAT SPELL"
-	if it.raw[k] > 0x80:
-		return "YOU ARE ALREADY SCIBING THAT SPELL"     # sic, the original's spelling
+	if b > 0x80:
+		# Sic, Pool's and Curse's spelling; Silver Blades' GAME.OVR spells it right (game.json words).
+		return GameData.word("already_scribing", "YOU ARE ALREADY SCIBING THAT SPELL")
 	var lvl := table.level(id)
 	# A slot at the spell's level (Curse's 4th and 5th too: Talonius' Curse camp.pas, spellSlots[class, level] > 0;
 	# read only; main chat 206, beside P174).
@@ -761,6 +807,15 @@ func cancel_scribing() -> void:
 	for it in items:
 		if not is_scroll(it):
 			continue
+		var inner: PackedByteArray = it.get_meta(GameItem.BUNDLE_META, PackedByteArray())
+		if it.type == 73 and not inner.is_empty():
+			# A bundle's scrolls too (camp.pas ResetScribe; Talonius' Silver Blades, read only).
+			var stride := RecordMap.item_size()
+			for o in range(0, inner.size() - stride + 1, stride):
+				for k in [60, 61, 62]:
+					if inner[o + k] > 0x80:
+						inner[o + k] &= 0x7F
+			it.set_meta(GameItem.BUNDLE_META, inner)
 		for k in [60, 61, 62]:
 			if it.raw.size() > k and it.raw[k] > 0x80:
 				it.raw[k] &= 0x7F
