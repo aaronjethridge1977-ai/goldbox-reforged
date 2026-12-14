@@ -1316,6 +1316,42 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 175 (2026-12-14; the Lead's tracker: player_176): Limbo, the drow gear for the Web, into Kalistes' Land (83)
+
+- Lab `~/gbr/player_lab/p175/` (p174's scripts; ledger `p175.csv`; estimates `est_weapons.txt`, `est_patrol1.txt`;
+  `web.loadout` = tower + the clerics' new 5th/7th slots + NESSA's Stone to Flesh and Meteor Swarm). New:
+  `store_spare.py` (Elminster's DEPOSIT of unreadied plus items only), `take.py "IDX:TYPE+PLUS ..." [--storage]` (take
+  from a treasure pile or Elminster's storage by type and plus read from memory, DS:A7CA; the list pages at 22 rows:
+  NEXT, then Down), `web_notes.md` (blocks 83/85/80 mapped by a helper: sites, tags, Cynthia, rests).
+- **Block 18 is Limbo, not the Web** (the post's name): the portal (8,4) of 69 leads to Elminster (HEAL TRAIN STORAGE
+  REST MOVE ON); MOVE ON offers DROW TEMPLE, KALISTES LAND, REALM. **Kalistes' Land is block 83** (sites on one 10x10
+  map), the overland block 80. Trained in Limbo (all six; NESSA learnt a spell, Dispel Magic meant).
+- **The crossing to 83 keeps only types 60, 62, 63, 65, 73** (b18 9798: TAKE_ITEMS on the rest): drow chain (62) and
+  drow long swords (63) survive, as NESSA's Ring +10 (65) and plain items. **The party had no drow gear** (Players
+  172-174 left it: packs full). So: spare items deposited (`store_spare.py`), **DROW TEMPLE from Limbo** (no item loss
+  that way), **the weapons room (3,10) again: the alarm fight** (2 champions, 6 priestesses, 2 driders): DBF at
+  (23,12) r1 (6 in the area, none of ours), Hold Person x2; HALDOR/KELVAN held a round; **won clean**. Pile: Drow Chain
+  +3 x2, Drow Long Sword +3 x2, many +1s. HALDOR and GARRET: sword +3, chain +3; KELVAN sword +1, chain +1; TOMAS and
+  ALWYN chain +1 (no blunt weapon survives: the clerics go bare-handed). NESSA: no armour (bracers stored).
+- **Limbo's camp memorizes magic-user spells only up to 5th level**: NESSA's (MU 20) MEMORIZE pages end at 5TH LEVEL
+  in Limbo ("MAGIC-USER : 0 0 0 0 0", 5 columns), and rest.py reports DBF and Globe "not in the grimoire"; **in 69's
+  camp the same save lists 6th-9th** (DBF queued, 9 columns). Her record's known-spell bytes didn't change (save diff
+  p174s_end/p175d). So the high spells are refilled outside Limbo: the squad room (14,2) rest, twice, every slot ready.
+- **A fourth 69 patrol** (11,4) on the way back to the portal: priests in contact, stone/gaze spiders behind. Hold
+  Person x2, Silence at (28,13) (only our fighters inside), Hold Monsters on the spiders; NESSA to 5/65 and silenced in
+  round 1 (HEAL from TOMAS); **won clean**, nobody stoned.
+- **storage.py deposit also stores drow gear** (its keep: types 65, 73, 75+): taken back with `take.py --storage` (same
+  indices both times: 66, 72, 79, 83, 87) and readied with `loadout.py --items`.
+- **Kalistes' Land: arrived at site 0's pool (8,4)**; the Eyes of Kalistes: "DID YOU HAVE HELP?" YES, **SILK** ->
+  **Cynthia, friendly** (journal 44): favours: spiders from the Cavern of Fireflies (6,1), drow prisoners (CAPTURE the
+  patrol at (4,4)), a third later. Items checked after: all drow gear and the Ring +10 came through.
+- route.py: 10-18 squares a walk in 6-11 s, 2-3 s for 1-2 squares (walk.py's own speed: it calls it); a walk
+  that ends at a question stops the route (exit 11) even when the next line answers it: resume with --from.
+- castat.py "SILENCE" cast the pending Hold Person picks of the previous member first (t1.sh left TOMAS's picks open):
+  check the screen before castat.
+- Ledger `p175.csv`: 2 won clean, no losses, no restarts. **Save: slot H = `pools/p175h_web_arrival`** (83 site 0 at
+  the pool (8,4), after Cynthia, rested, full spells). Other saves: p175a-g (Limbo, the weapons room, the squad room).
+
 ## Player 174 (2026-12-14; the Lead's tracker: player_175): Kalistes' Temple (69): the altar, the antidote, the oracle, the statue chamber, HANDS
 
 - Lab `~/gbr/player_lab/p174/` (p173's scripts; ledger `p174.csv`; estimates `est_altar.txt`, `est_statue.txt`).
