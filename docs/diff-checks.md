@@ -172,6 +172,23 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 258: no new checks; Silver Blades' fixed-disk pictures, HUMAN CHANGE CLASSES, monsters from MON1, the window's cells (lab only)
+
+- **PIC pictures from their fixed disks** (main.gd `_pic_disk`, game.json `pic_disks`): a figure walking up with PIC 6 on
+  disk 1 (ECL1.33's small red dragons, save C, the flag cleared) stopped on PIC NOT FOUND in ours; the original draws PIC4's
+  dragon (DOSBox, lab `data/c258/pic258`, two runs); ours now the same frame, 0 pixels different.
+- **HUMAN CHANGE CLASSES' rules** (class_change.gd, game.json `class_change`): TOMAS to fighter and NESSA to cleric in the
+  original's Hall of Training (save E); the saved records equal ours' byte for byte after the thief-skill fix (lab
+  `data/c258/cc258`). The menu item is Combat's.
+- **Monsters from MON1** (PartyMember.load_monster, game.json `monster_file`, `monster_item_size`): on disks 2-3 ours found
+  no monsters, and read MON1ITM's 63-byte items at 67; the original's Sargatha fight on disk 3 (save H) shows the DREAD
+  GUARDs at 78 HP with a long sword, ours' MON1 73 the same (lab `data/c258/mon258`).
+- **The character window's Silver Blades cells** (ecl_vm.gd, rule `window_reads_silver`): the Well's gem toll with 104
+  gems said NOT ENOUGH GEMS. in ours; the original takes 100 and gives the clue (save C, lab `data/c258/well258`); ours now
+  the same, GARRET left 4 as the original.
+- Coverage: no Curse check without its cov file; `pos/rank258.txt` equal to rank257. The gate: `gate258.sh` (worktree
+  `wta`), the fast set, then `curse_list77.txt` (615: list 76 plus 1308-1311).
+
 ## Chat 257: no new checks; Silver Blades' new characters, the XP bonus, the Ring of Wizardry and scroll bundles (lab only)
 
 - **Silver Blades' CREATE NEW CHARACTER rules** (silver_creation.gd through CurseCreation; game.json chargen
