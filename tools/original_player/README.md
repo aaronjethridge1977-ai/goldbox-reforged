@@ -1316,6 +1316,37 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 174 (2026-12-14; the Lead's tracker: player_175): Kalistes' Temple (69): the altar, the antidote, the oracle, the statue chamber, HANDS
+
+- Lab `~/gbr/player_lab/p174/` (p173's scripts; ledger `p174.csv`; estimates `est_altar.txt`, `est_statue.txt`).
+  `t1.sh` now passes `--ally TRANED` (without it fight.py struck her: see below); `castat.py`/`aimq.py` carry ally TRANED.
+- **The altar (3,2) facing W**, camp-buffed at (4,2): SAVE THE SLAVE yes; 2 champions, 6 priestesses, a drider placed
+  against our west side; **NESSA's DBF (25,12) r1 killed 6 of 9**; KELVAN held r2 (dispelled); won clean. **Traned
+  untied the slave: ASK HER TO JOIN yes ([0270]=1), the disguise yes ([027A]=3).** Her sheet: F4/T15.
+- **The antidote (3,5) facing W: Traned (T15) stole it, no fight** ([0274]=1). The weapons (3,10) skipped (drow gear,
+  packs full).
+- **The squad room re-arms its rest on re-entry**: b69 926A writes [00A2]=1 on (13,1)/(14,2) before testing [0272]&8,
+  so after (14,3) clears it, stepping back in makes it safe again with no fight (rested there twice).
+- **69's id-0 patrols ignore the disguise** ("THE GUARDS ARE NOT FOOLED"): 4 priests, 4 electric, 2 stone, 1 gaze
+  spider, mixed in with us; three in this run (won 3, lost 1 try). **A stone/gaze spider petrified HALDOR** (no
+  Stone to Flesh on hand: reloaded); after that NESSA's Hold Monsters / Magic Missile went on the stone and gaze spiders
+  first. A priest's Silence on ALWYN's person moved with her (no CAST 3 squares away); NESSA dying once, bandaged (4).
+  The id-11 Pet of Kalistes at (5,3) twice: NO, "slip away" worked both times.
+- **The slaves (12,13) facing E, the antidote given: [0275]=1.** The purse (6,10) facing N (answered by the disguise).
+  **The oracle (9,10) facing N: [0277]=1.** The priests' map (8,2) yes (150 XP).
+- **The statue chamber from (8,7) N** (buffed there: RF x6, PfE 10' x2, Globe + Mirror, Bless, Prayer): **we're placed
+  in the middle, a caster knot W (x18-22) and E (x31-35), one Pet N**. Round-1 restart once (tool: GARRET struck Traned:
+  t1.sh lacked --ally). Try 1: ALWYN Silence (33,12) east, TOMAS Hold Person, **NESSA DBF (20,12) west**, Cone east,
+  fighters to the Pets (59 HP, steel only): **won clean**. Then the Winnowing: the slaves escape, **Traned steps through
+  ([018F]=5)**, **HANDS: [0278]=1, 500 XP**.
+- Ledger `p174.csv`: 5 won (altar, three patrols, statue), 1 lost try (the petrification), 1 restart.
+- **Save: slot H = `pools/p174s_end`**: 69 (8,6) in the statue chamber after HANDS, not rested (KELVAN 33/108, ALWYN
+  41/88); five names purple (training due; no hall here). Next: the portal (8,4) to the Web (18).
+- For the Coach: (1) `aimq.py` at an empty square fails (no TARGET): aim at a figure's square; (2) a multi-target Hold
+  Person's later picks by `aimq.py` left the cursor in MANUAL (USE CURSOR KEYS): EXIT twice ends it; (3) CURE CRITICAL
+  WOUNDS@self by fight.py showed no HP change twice (TOMAS, ALWYN) while HEAL@self worked; (4) the shared tools have no
+  ally default for an NPC who joins mid-run: every fight.py call needs `--ally NAME`.
+
 ## Player 173 (2026-12-14; the Lead's tracker: player_174): Silk's level (68) north to the Fire of Night; into Kalistes' Temple (69)
 
 - Lab `~/gbr/player_lab/p173/` (p172's scripts; ledger `p173.csv`; estimates `est_*.txt`). New: `gv.py ADDR...` (script
