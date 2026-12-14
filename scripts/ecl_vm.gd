@@ -910,6 +910,11 @@ const _COIN_AT := {0xBB: 0, 0xBD: 2, 0xBF: 1, 0xC1: 3, 0xC3: 4}   # offset -> mo
 const _COIN_AT_SILVER := {0xBB: 0, 0xBD: 1, 0xBF: 2, 0xC1: 3, 0xC3: 4, 0xC5: 5}
 
 
+## Silver Blades' status codes in the window (0x100) by ours' status.
+const _SILVER_STATUS := {PartyMember.STATUS_OKAY: 1, SpecialAffects.GONE: 2, PartyMember.STATUS_DEAD: 3,
+		PartyMember.STATUS_DYING: 4, PartyMember.STATUS_UNCONSCIOUS: 5, PartyMember.STATUS_RUNNING: 6, SpecialAffects.STONED: 7}
+
+
 func _coins_at() -> Dictionary:
 	return _COIN_AT_SILVER if EclScript.rule("window_reads_silver") else _COIN_AT
 
@@ -946,6 +951,11 @@ func _char_get(off: int, whole := false) -> int:
 			# DOSBox: the original's loop makes four of the 15 thieves allies, its Fire Knives then pick among 10).
 			# Ours read 0 there: the loop stopped at once and no thief fought for the party.
 			return 1 if selected_creature >= 0 else 0
+		if EclScript.rule("window_reads_silver"):
+			# Silver Blades (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1, read only): the status as a
+			# code, 1 okay, 2 gone, 3 dead, 4 dying, 5 unconscious, 6 fled, 7 stone (0 any other). ECL2.52 A41D's heal
+			# (the dwarf by Tyr) takes every member whose code AND 127 isn't 0: ours' 0x80 left the fallen out.
+			return int(_SILVER_STATUS.get(m.status, 0))
 		return 1 if m.status == PartyMember.STATUS_OKAY else 0x80
 	if m == null:
 		return -1 if off >= 0x200 else 0
@@ -1026,6 +1036,12 @@ func _char_set(off: int, v: int, whole := false) -> bool:
 	if off == 0:
 		if v == 0:
 			_blank_name = selected
+		return true
+	if off == 0x100 and EclScript.rule("window_reads_silver"):
+		# Silver Blades' SpecialWriteZ1 (main chat 258, read only): 1 makes the member okay and in play (ECL2.52's heal
+		# revives the fallen); any other value does nothing (no dismissal, no stone).
+		if v == 1:
+			m.status = PartyMember.STATUS_OKAY
 		return true
 	if off == 0x100:
 		# GAME.OVR 0x803F: 0 dismisses; 0x87 turns the member to stone (the trap door in
