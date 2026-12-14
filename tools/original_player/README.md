@@ -1342,6 +1342,18 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   5 priestesses, 2 sorcerors, 1 sorceress): from (2,9)/(2,10) E through the door you surprise them (b41 0x84D4).
   **Traned** (her room (1-2,9-10), the 3rd step): an NPC ally the party can't steer: she walked into the legions'
   knot and died (try 1, reloaded); fought them first without her, then took her (YES).
+- **The east half:** from the legions' room the only ways east/south cross **the barracks (8,13)/(10,12)** and then a
+  ladder with a **footfall** square ((10,15) or (14,6): it arms the shackles' umber hulks). Barracks: entering shows
+  'THEY SEEM EMPTY'; **camp there, then LOOK**: 5 sorcerors + 3 sorceresses placed among the party (try 1, no
+  protections: restarted at round 2; try 2 with Resist Fire on six and Globe of Invulnerability on NESSA: won, Traned
+  bandaged). **The pens (12,9-11)** are on the only way to the SE: entering from (12,12) N with Traned, YES to her
+  disguise: 6 sorceresses + 2 champions among us (same protections; won, ALWYN bandaged; the champions fled); she comes
+  back poisoned and asks 'LET HER GO?': NO keeps her (Neutralize Poison), so she can be **lost healthy at the king
+  pillar (0,13)**: [018F] stays 0, the condition for her to rejoin in Kalistes' Temple (block 69). The way to the
+  68 exit: (13,13) ladder S to (13,15), E to (15,15), the ladder E **across the map edge to (0,15)**, N past the pillar,
+  (3,14), and **the shackles (4,14)** (both (4,14) and (4,15) are entered through doorways): 7 umber hulks + 27 carrion
+  crawlers; DBF x2 on the packed mass, Prayer, Flame Strike, fighters guarding: won clean. A wanderer (ogres and Zhentil
+  mages) at (14,13). `temple_notes.md` (lab): blocks 68, 69, 71 from the code, unwalked.
 - Rest: the dark wells ((2,0), (3,0), (2,6), (11,11), (13,12), (7,15)) and prison cells are safe; camp FIX heals.
 - For the Coach: fight.py's DBF@group sometimes logs 'no target: exit the aim' yet the fight goes on as if cast
   (both times most foes died); a Heal aimed at a square two figures share lands on the top one (move the other off first);
