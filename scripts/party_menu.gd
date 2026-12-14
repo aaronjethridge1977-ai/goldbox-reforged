@@ -75,6 +75,8 @@ var _plan: Array[int] = []
 ## EXIT and SAVE. QUIT TO DOS's YES with a party and the flag clear asks the question first.
 var _saved := false
 var _cursor := 0
+## Silver Blades' function list (game.json party_menu "vertical"): the lit line, from 0 as the menu opens.
+var _fn := 0
 # ADD's list: which waiting characters were added while it is open (shown "* NAME"; main chat 102).
 var _added: Array[bool] = []
 var _list: Array[int] = []
@@ -115,6 +117,7 @@ func open(members: Array[PartyMember], mask: int) -> void:
 		_build()
 	_note.text = ""
 	_saved = false
+	_fn = 0
 	visible = true
 	_show_menu()
 
@@ -165,6 +168,15 @@ func _with_import(items: Array) -> Array:
 ## A game's own party menu (content/<game>/game.json "party_menu"; Curse, main chat 184).
 func _menu_cfg() -> Dictionary:
 	return GameData.game().get("party_menu", {})
+
+
+## Silver Blades' function list is a vertical menu (game.json party_menu "vertical"; Talonius' Silver Blades chargen.pas
+## MainMenu and menucore.pas MenuVertical, read only; DOSBox main chat 255, lab data/c256/sbl255/tr/tr1_00136.png): the
+## functions green from row 12 at its column, the lit line inverse, CHOOSE A FUNCTION then SELECT (lit) on row 24.
+## Up / Down move the lit line (wrapping), Enter or S runs it; no letter picks a function and Home / End move no member
+## (the list drops them: PICK CHARACTER chooses the member). Empty: Pool's and Curse's letters.
+func _vertical() -> Dictionary:
+	return _menu_cfg().get("vertical", {})
 
 
 ## Curse's HUMAN CHANGE CLASSES (Talonius' Curse chargen.pas MainMenu, read only; DOSBox, lab data/c184/guy: shown with
@@ -310,11 +322,28 @@ func _refresh() -> void:
 		_:
 			_draw_party()
 			var items := _items()
+			var vert := _vertical()
+			_fn = clampi(_fn, 0, maxi(items.size() - 1, 0))
 			for i in items.size():
-				_scr.menu_line(12 + i, [items[i]], 2, -1)
+				if vert.is_empty():
+					_scr.menu_line(12 + i, [items[i]], 2, -1)
+					continue
+				var vc := int(vert.get("col", 9))
+				if _mode == "menu" and _row24 == "" and i == _fn:
+					_scr.text_inverse(vc, 12 + i, items[i], GameScreen.WHITE)
+				else:
+					_scr.text(vc, 12 + i, items[i], GameScreen.GREEN)
+				if _mode == "menu":
+					_scr.list_line(12 + i, i)
+			if not vert.is_empty() and _mode == "menu":
+				_scr.list_chosen(_fn)
 			match _mode:
 				"menu":
-					if _row24 != "" and _row24_bg >= 0:
+					if not vert.is_empty() and _row24 == "":
+						var q := String(vert.get("prompt", "CHOOSE A FUNCTION"))
+						_scr.text(0, 24, q, MAGENTA)
+						_scr.menu_line(24, VERTICAL_MENU, q.length() + 1, 0)
+					elif _row24 != "" and _row24_bg >= 0:
 						_scr.text_inverse(0, 24, _row24, _row24_bg)
 						_scr.text(0, 24, _row24, _row24_color)
 					elif _row24 != "":
@@ -715,6 +744,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			# The hall's menu moves the lit member on Home / End and on 7 / 1 (GAME.OVR 0x2CC8C makes the digits the
 			# keypad's keys, 0x2CF60); Up / Down, 8 and 2 do nothing (Combat Chat 57, DOSBox at 3:11, check 103's
 			# start; main chat 123's request). It wraps both ways.
+			if not _vertical().is_empty():
+				var fns := _items()
+				if fns.is_empty():
+					return
+				if key in [KEY_UP, KEY_KP_8, KEY_DOWN, KEY_KP_2]:
+					_fn = posmod(_fn + (-1 if key in [KEY_UP, KEY_KP_8] else 1), fns.size())
+					_refresh()
+				elif enter or key == KEY_S:
+					var fit := String(fns[clampi(_fn, 0, fns.size() - 1)])
+					if not fit.left(1) in ["E", "S"]:
+						_saved = false
+					_function(fit)
+				return
 			var m_up := key in [KEY_HOME, KEY_KP_7, KEY_7]
 			if m_up or key in [KEY_END, KEY_KP_1, KEY_1]:
 				_pick_member(-1 if m_up else 1)
@@ -1277,6 +1319,7 @@ static func _is_evil(m: PartyMember) -> bool:
 var _picking := ""     # the function waiting for PICK CHARACTER's SELECT
 var _picked := false   # PICK CHARACTER answered: _function runs the function itself
 const PICK_MENU := ["SELECT", "EXIT"]
+const VERTICAL_MENU := ["SELECT "]     # the header's trailing space lit too (DOSBox tr1_00136: column 24)
 
 
 func _asks_pick(item: String) -> bool:
