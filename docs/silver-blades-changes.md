@@ -737,6 +737,45 @@ light cyan on row 18, IS HEALED / IS NOT BLIND / HAS NO NEED OF HEALING in light
 delay; at speed 4 gone before the first grab); `mem/` NESSA's MEMORIZE pages (1st-5th level, every slot full) and USE of
 her scrolls in camp (nothing happens: their spells don't list in camp).
 
+## 16. PARTY_CHECK seen, the opening in both games, the script menus' keys (main chat 260, 2026-12-14 03:40-04:10)
+
+Main's lab as section 6; frames and scripts in the lab's `data/c260/st260/` (README.txt).
+
+1. **PARTY_CHECK's race key, seen** (*seen*, both directions): a made save, the Player's save H with the block cell
+   (0x4BF2, the save's byte 0x1E5) set to 96 and the square to 2,7 N (`st260/SAVGAMH_96.DAT`; ECL3 is H's own set). The
+   original loads it in ECL3.96 at 2,7 N 15:47 (the cell 0x4BF2 = 96); MOVE, Up to the alcove at 2,6 (event 2: AS YOU
+   ENTER THIS ALCOVE ... WAIT FLEE), WAIT: THE SHAKING ALMOST KNOCKS YOU FROM YOUR FEET, BUT THEN QUICKLY SUBSIDES. **THE
+   DWARF REALIZES THAT THE ALCOVE HAS ROTATED.** (rows 17-20), the party at 2,5 S (`o3.png`). Second look, the other
+   way: DURGIN's race byte (record 0x6B) made human (`CHRDATH4_human.SAV`): the shaking text alone (`o4_nodwarf.png`).
+   Ours (`sb6/sbwin.sh` with the same files): the same lines, square and facing both times (`ours/a2.png`,
+   `ours_nd/a2.png`). The lab's SAVE put back (`diff -r` with `st260/savebak`). The thief-skill key (3.96's traps,
+   B347) rolls against the party's best: not compared.
+2. **The opening from save A** (*seen*; the original `op/o*.png`, ours `oursA*/`; `pair.py` puts them side by side in
+   `cmpA/`): ECL2.17's texts and Priam's pages (section 10), then **ECL1.16's TREASURE**: EACH CHARACTER RECEIVES 2500
+   EXPERIENCE POINTS. and THE PARTY HAS FOUND TREASURE! (both); the original's twelve items (MAGE SCROLL 3 SPELLS, 30
+   ARROWS +1 ... PLATE MAIL +1) and GEMS 20; Priam's three last pages; MOVE, out of the house (3,5) and back (3,4):
+   WELCOME BACK ... and journal entry 47; up to the north room's teleporter (3,0 E, DO YOU STEP THROUGH? YES NO);
+   Enter: the Well's domain at 1,1 S. **The text box and the view match pixel for pixel** at every frame from Priam's
+   pages to the Well (`cmpA/o11`-`o27`, `o40`). Differences (Combat's treasure screen, on the board and in
+   known-differences): the results page's order and rows (the original: the experience on rows 5 and 7, the treasure line
+   on row 10; ours: the treasure line on row 3 first), the menu's picture (the original a hoard; ours a monster's), and
+   Enter on the menu's lit word (the original opened VIEW; ours nothing).
+3. **A script's horizontal menu: Enter and the arrows** (*seen*, code change): at the teleporter's YES NO the original
+   took Enter for the lit YES; a second run: Right lit NO, comma did nothing, 4 lit YES, 6 NO, Enter with NO stayed
+   (`op/t*`). Talonius' Silver Blades menucore.pas MenuHorizontal (read only): Enter takes the lit word; with two words or
+   more Left / Right and 4 / 6 move the light, wrapping; comma and period are no keys. Ours took neither: **game.json
+   menus `enter_takes_lit`, `arrows_light`** (main.gd `_menu_arrows_light`). After: ours Right NO, comma NO, Left YES,
+   Right NO, Enter stayed (`ot2/rows.png`); Enter on YES to the Well (`ot1/`). The screens that read enter_takes_lit (the
+   shop, temple, sheet, the party menu's YES NO) take Enter on their lit word now in Silver Blades too (the rebuild's
+   rule; not filmed).
+   **The member keys** (*seen*, code change): the menu hands any other extended key back and the script's menu
+   (eclmenu.pas MenuHorizontalCharacterSelect, viewchar.pas SelectPrevNextChar, read only) moves the lit member: Up the
+   one before (from the first: the last), Down the next (from the last: the first), any other key the first. DOSBox at
+   the teleporter: Down DURGIN, Down ALWYN, End GARRET, Home GARRET (`op/u_*`); another run, Up FAELAR, Up NESSA, Down
+   FAELAR (`op/v_*`). Pool's rule is the other way round (Home / End step, the arrows light the first), and ours had it
+   here. Now the same under `arrows_light` (`ot3/`: DURGIN, ALWYN, GARRET, GARRET, FAELAR, NESSA). Down from the last is
+   the rebuild's (not seen).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
