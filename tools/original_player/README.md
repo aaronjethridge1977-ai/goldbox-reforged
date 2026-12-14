@@ -1316,6 +1316,20 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 173 (2026-12-14; the Lead's tracker: player_174): Silk's level (68) north to the Fire of Night; into Kalistes' Temple (69)
+
+- Lab `~/gbr/player_lab/p173/` (p172's scripts; ledger `p173.csv`; estimates `est_*.txt`). New: `gv.py ADDR...` (script
+  variables, hex), `castat.py SPELL X Y` (the member whose turn it is casts at a square with fight.py's own CAST and
+  MANUAL cursor), `aimq.py X Y` (aim a pending AIM), `buff.sh "WHO|SPELL|TARGET" ...` (camp casts, back to walking),
+  `t1.sh PLAN` (one fight.py turn, then whose turn is next).
+- **68's patrols from the code (b68 0x8480):** a patrol comes only on id-37 steps, only while [009A] isn't 1 and
+  [0264] <= 4; the step counter [009B] counts to 12 first, then 16% a step; each patrol adds 2 to [0264] (so about three
+  in all) and **a won fight resets [009B] to 0** (12 free corridor steps). [009A]=1 only on Silk's square (id 3) and
+  (1,8) facing W (id 20): both safe rests; **(8,13), Silk's square's only exit, is id 4 and sets [009A]=0 again**, so
+  the safe flag doesn't carry. From the save the patrol came at (6,14) every time, with three seeds (the second id-37
+  step after (2,13)).
+- (in progress; see the end of the run)
+
 ## Player 172 (2026-12-14; the Lead's tracker: player_173): the tower's way down, the Descent (ECL1 35) mapped and its west half played
 
 - Lab `~/gbr/player_lab/p172/` (p171's scripts; ledger `p172.csv`; estimates `est_*.txt`). New: `step.py DIRS` (turn and
