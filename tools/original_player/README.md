@@ -7777,3 +7777,21 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
 - Ledger `p177.csv`: 7 won clean (altar, Daris, Shest, the 81 ambush, pets, the trapdoor's spiders, two site-5 spider
   packs), 1 round-1 restart (site 4's drow casters), 2 lost (the Parlor's priest packs). **Save: slot H =
   `pools/p177_parlor_ov`** (overland (33,2), rested, full; no buffs up).
+
+## Player 178 (2026-12-14; the run after Player 177): the Parlor's guard room, Arta
+
+- Lab `~/gbr/player_lab/p178/` (p177's; ledger `p178.csv`; estimates `est_guard82.txt`, `est_kitchen.txt`; `ally.txt` = STORM).
+- **Foyer (7,15):** camp PfE x4 + Prayer there, walked 13 steps to (3,14) with no fight. **Guard room (tag 3):** 4 priests
+  + 4 priestesses mixed into our line; Silence x2 + Hold Monsters + melee, won clean; rest there is safe (rest.py ok).
+- **The random 3+3 priest pack at (3,14) right after a rest** (twice in a row: the same seed from the same rest): lost
+  once with no buffs (HALDOR, GARRET down, NESSA held in round 1: **effect 52 = held**), reloaded; won clean with PfE
+  + Prayer cast before stepping out. **Rule: in 82, PfE + Prayer before every walk, not only at a planned door.**
+- **Delayed spells:** Silence (both clerics), Dispel and Heal often don't aim at once: the turn passes and the aim comes
+  up later in the round, on another member's turn. castat.py then prints "no aim (cast at once?)" (Player 177's (z1)),
+  and **fight.py's next call aims the pending spell itself at the nearest foe ("aim SILENCE foe -> foe"; a pending HEAL
+  went to a foe; a pending DBF after castat's REFUSED hit HALDOR and KELVAN for 45 each)**. Also seen: NESSA's Hold
+  Monsters multi-target aim left open, so castat moved its cursor (Player 175's (s)).
+- **Kitchen (2,1), RESCUE:** 4 pets (2x2 figures), 6 sorcerors (75 HP), 2 gaze spiders, mixed in. Mind Blank on NESSA
+  and TOMAS, PfE, Prayer, ALWYN's PfE 10' radius first. DBF at (22,10) (6 foes, none of ours), a second DBF, Silence,
+  Hold Person/Monsters, melee: won clean (KELVAN 27/110 low). **[0209]=1**, journal 80; the trap door declined.
+  Pile: Cloak +1, Flail +1, Banded Mail +3, a potion, rings +1 (taken); bracers and drow swords left.
