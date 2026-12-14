@@ -1341,6 +1341,21 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   farmhouse (20,2), a small stockade (14,2) (not entered).
 - **Training:** NESSA purple after the breach: the Steading's barracks (5,8): **magic-user 17**, learned **Power Word
   Blind** (8th: Mass Charm, Otto's Dance, Power Word Blind offered). Every name cyan. Save `pools/p167b_nessa17_steading`.
+- **The Temple of Tyr (stretch 5), done on Coach 4's plan** (`shared/plans/tyr.md`, `tyr.py` legs; ledger rows 'tyr'):
+  Priam's YES at Melvaunt (overland (20,5): the place grid in ECL1 block 17 at file offset 0x19B0, real x = grid x - 2);
+  no rest at the entrance (camp has no REST/FIX on the ground floor: as the plan says); camp buffs; door save.
+  **Fight 1** restart 1 was my own error (a Prayer's aim keys went into ALWYN's delayed Hold Person: TOMAS held);
+  restart 2: NESSA's DBF at (32,13) in the surprise round killed the vampire cleric, a black mage and 3 swordsmen;
+  `fight.py` finished it (16 turns). Office (9,4): FIX heals only; **REST re-memorizes** (FIX doesn't). Altar: SCRUB
+  PAINT, the blessing. Brimwulf's test, the ritual's third option ('THE RITUAL IS SUCCESSFULLY PERFORMED'), one earth
+  and one fire elemental (`fight.py`, no damage), the Lamp, the armoury (6 items: Elfin Chain +3, Helm +3, Quarter
+  Staff +4, a Wand (type 51, +1, 3,200), Two-Handed Sword +3, Hammer +4; packs nearly full: Helm to KELVAN (worn: AC -9),
+  Wand to TOMAS, Hammer to ALWYN), the vault (5 neo-otyughs: **DBF's TARGET refused inside the vault** (no line);
+  Hold Monsters and melee; the ghost's Ring +4 (protection, type 59) to ALWYN, for NESSA: open), four braziers, the
+  bells once, the relics (Priam stays), leave. Saves `p167c`-`p167g` (`p167g_tyr_freed`). **tyr.py notes for the
+  Coach:** the stairs' YES/NO ('STAIRS GO DOWN HERE...', 'STAIRS HERE LEAD DOWNWARD...') is not in its table (answered
+  by hand: `p167/stairs.sh`); after the bells the leg walks back onto the ropes and loops (STEP AWAY x3); the braziers
+  leg runs past a 590 s timeout (resume `--from`).
 - Tools: `memo2.py` (each member's memorized spells; high bit = cast), `newseed.py` (a fresh RandSeed: a new seed for
   a restart), `enter.sh` (slot H -> new seed -> into the breach), `aim2.py`, `names.py` (the party list's colours:
   purple can train).
