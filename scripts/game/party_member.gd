@@ -1334,7 +1334,13 @@ func recalculate(types: ItemTypes) -> void:
 		damage[2] += weapon.plus + ammo_plus
 		damage_large[2] += weapon.plus + ammo_plus
 		var hit_plus := weapon.plus + ammo_plus
-		if race_id == RACE_ELF and t in ELF_WEAPONS:
+		if race_id == RACE_ELF and t in ELF_WEAPONS and not GameData.game().has("weapon_hit_bonus"):
+			hit_plus += 1
+		elif float(t) in GameData.game().get("weapon_hit_bonus", {}).get("types", []):     # JSON's numbers are floats
+			# Silver Blades: +1 to hit with its swords and bows (types 18, 19, 22-26) for every race (game.json
+			# weapon_hit_bonus; Talonius' Silver Blades charhlp.pas WeaponAdjust, read only: no race test, where Pool's and
+			# Curse's give it to elves only; DOSBox main 258's lab data/c258/tmp258/tf/view_garret.png: GARRET, a human
+			# fighter 9 with 18/00 and a long sword (type 18), THAC0 6; Combat 159).
 			hit_plus += 1
 		hit_60 += hit_plus
 	thac0 = 60 - hit_60
