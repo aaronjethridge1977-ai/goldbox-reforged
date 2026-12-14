@@ -1354,8 +1354,23 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   (3,14), and **the shackles (4,14)** (both (4,14) and (4,15) are entered through doorways): 7 umber hulks + 27 carrion
   crawlers; DBF x2 on the packed mass, Prayer, Flame Strike, fighters guarding: won clean. A wanderer (ogres and Zhentil
   mages) at (14,13). `temple_notes.md` (lab): blocks 68, 69, 71 from the code, unwalked.
+- **Silk's level, ECL1 68** (arrival (7,15) N; `temple_notes.md` has blocks 68/69/71 from the code): Silk at (7,13)
+  (reached (8,14), (9,14), (9,13), (9,12), (8,12), (8,13), W): APPROACH, YES: she joins; her square is a safe rest. The
+  guard station (12,13): 4 sorcerors, 3 driders, 2 sorceresses, 2 priestesses among the party (try 1 lost to Hold
+  Person on the fighters; **try 2: Silence aimed on the sorcerors' own square with our fighters inside**: won clean).
+  (12,13) E runs **ECL 71 on the same map** (the prison): guards (14,12) (ATTACK: the keys), the cell (10,11) (the
+  swanmays freed, Silk's gifts: 2 scrolls, 3 drow long swords, drow chain: not taken, all full; Silk leaves, [025E]=3,
+  her amulet), the lab (14,5) (ATTACK: 3 Pets of Kalistes, 2 stone spiders, 4 sorcerors: won clean; Liil), **the vials
+  (14,9)** (Essence of Pure Light, [0260]=1). 71 has no safe rest (every rest brings a patrol): rest at Silk's square.
+  The chest (3,14) for the iron medallion: every member failed PICK LOCK (no thief; KNOCK not memorized).
+- **Where it stops: the corridor patrols of 68** (id-37 squares; 5 sorcerors, 2 champions, a drider, 4 sorceresses):
+  met twice walking from (3,14) toward (15,1): try 1 at (1,11) at range (restarted at NESSA 7/64), try 2 placed among
+  us at (5,12) (a round-1 restart). **HALDOR had his 2 Javelins readied instead of his Scimitar** (when it happened is
+  not known; after the lab): fight.py looped on 'HALDOR strikes' with no TARGET in his aim. Fixed in camp before the
+  end save. **Save: slot H = `pools/p172s_end`**: (2,14) on 68, after the lab and the vials, Silk gone, spells partly
+  spent (rest at Silk's square (7,13) first).
 - Rest: the dark wells ((2,0), (3,0), (2,6), (11,11), (13,12), (7,15)) and prison cells are safe; camp FIX heals.
-- For the Coach: fight.py's DBF@group sometimes logs 'no target: exit the aim' yet the fight goes on as if cast
+- For the Coach: fight.py loops on a member's melee when no weapon is readied (no TARGET in the aim: HALDOR, above); cast.py after a k.py `c` sometimes lost the turn (TOMAS twice): open the list and read it first; fight.py's DBF@group sometimes logs 'no target: exit the aim' yet the fight goes on as if cast
   (both times most foes died); a Heal aimed at a square two figures share lands on the top one (move the other off first);
   my own Return loop chose ATTACK at the coach's ATTACK/PARLEY menu (the default): read the menu before Return.
 
