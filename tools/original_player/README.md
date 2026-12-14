@@ -1316,6 +1316,33 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 176 (2026-12-14; the Lead's tracker: player_177): Cynthia's favours, Storm, Dennia, Kalistes' Land's sites
+
+- Lab `~/gbr/player_lab/p176/` (p175's; ledger `p176.csv`). New: `ovplan.py X0 Y0 X1 Y1` (block 80's overland path
+  as ovgo.py keys, from the terrain table at b80 8B45: rows of 38, **base 0x7FFE**; 0 = lava, 5 = mountain; 11+ =
+  sites and gates). **The overland's sites** (terrain 30-36 = site 0-6): site 0 (3-4,13), **1 (19,3)**, 2 (13,11),
+  3 (23,10), 4 (37,6), 5 (33,1), 6 (5,5); the Testing Grounds gate (13-14,7); the closed structure (34,1).
+- **Cynthia's favours:** the cave (6,1): YES, YES, the pile's item (type 4 +3) taken = [0221]|16; **a random patrol's
+  CAPTURE counts as the (4,4) patrol** (same event 8AC9): 7 damage each, [0221]|32. At the pool she gives the hints
+  and asks to be killed: **BEHEAD** -> [021D]=1, [0216]=0 (the hard fight tables off).
+- **Lost once (reloaded):** with the favours done but not yet saved, a random "discovered" fight at site 0 (9,0) on
+  the hard table: 3 drow champions, 4 wizards, a priestess **mixed into our line**; DBF r1 killed a wizard and the
+  priestess, but **GARRET 122 -> 0 in one foe turn** (a wizard's death spell; inferred). Part III: question 2 (who
+  can kill us, how): the wizards could kill a full-HP fighter in one turn; Hold/Silence on every wizard in reach
+  came second to the area spell. **Lesson: save after each favour** (the try cost both favours).
+- **Rest in block 80 depends on the square:** on a site square [01E6]=0 -> 100% interrupted and no REST in the
+  camp menu; one step onto plain terrain and rest.py rested (585 min, every slot).
+- **save.sh leaves the camp menu open**: a Return after it opens SAVE WHICH GAME (Escape there asks QUIT TO DOS:
+  NO). After save.sh: `k.py Escape n`, then walk.
+- **Storm** at site 1 (5,6): GREET, YES (journal 35; Arta is in the Parlor (82) / larder (84)). Site 1's guardshack
+  (0,1) BASH: Scale Mail +4, Bolts +3, Arrows +3; the dirt (2,9) DIG: **Trident +3** (KELVAN, for his Sword +1),
+  money shared; DIG DEEPER declined. **No blunt weapon for the clerics.** Site 2's tumbleweb (5,9): a second Scale
+  Mail +4: **TOMAS and ALWYN now Scale Mail +4, AC -2**.
+- Site 2: (0,1) the thief's text (needed first), (1,4) Dennia's spiders (won), **Dennia: YES** ([0215]=1); the stash
+  (6,1) (bows, crossbow, missiles +3: left). Leaving site 2 now takes the party to the Testing Grounds (81).
+- Fights: 5 won clean (overland stone/giant/phase spiders; pets of Kalistes (driders, spiders); three spider fights in
+  the sites), 1 lost (above). Ledger `p176.csv`.
+
 ## Player 175 (2026-12-14; the Lead's tracker: player_176): Limbo, the drow gear for the Web, into Kalistes' Land (83)
 
 - Lab `~/gbr/player_lab/p175/` (p174's scripts; ledger `p175.csv`; estimates `est_weapons.txt`, `est_patrol1.txt`;
