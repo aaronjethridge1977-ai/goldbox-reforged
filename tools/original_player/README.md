@@ -7902,3 +7902,24 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   east knot (3-4 squares) and to the south row's wizard (5).
 - fightx: two Silences in one plan: ALWYN's aim at (30,18) went 'foe -> foe' (the nearest) in try 4; aim checks after.
 - Save unchanged: slot H = `pools/p180_eggdoor`.
+
+## Player 182 (2026-12-14; the Lead's 16:35 ruling on Kalistes): five tries, four plans, not won
+
+- Lab `~/gbr/player_lab/p182/` (p181's; ledger `p182.csv`; estimate `est_kalistes2.txt`). `retry.sh` (DOOR=save):
+  door save, new seed, walk, DESTROY, the three PRESS screens. New lab tools: `cover.py X0 X1 Y0 Y1` (each square:
+  how many foes of the NW/S/E knots see it), `storm.py "OTHERS" X,Y,R` (the best Ice Storm score that catches a square,
+  by the AI rule from the rebuild; walls ignored), `watch.py SECONDS` (logs every new text line of the screen's right
+  panel: **the foes' turns, spell by spell**; run it in the background during a fightx call).
+- What the foes do (watch logs, tries 2-5): round 1 brings ~6 Ice Storms on the block's middle (14-27 each), 3-4
+  Disintegrates (pets; NESSA "unaffected" twice, then "disintegrates" in try 5), Confusion from champions, the pets'
+  poison bite (move 17; "STORM IS POISONED, IS KILLED"), Kalistes' two-handed sword +4 (18-21).
+- Tries: (1) hug: TOMAS Silence (33,12), ALWYN Silence (30,18), NESSA DBF (19,7) (NW: one champion dead, 3 hurt),
+  fighters MELEE (GARRET's nearest went to the NW wizard): ALWYN 7, KELVAN 27, STORM 30. (2) the pocket: GARRET
+  MV:31,11, DBF (36,13) (47 to a champion): ALWYN 3, then KELVAN, ALWYN down, STORM dead. (3) Hold Monsters at the
+  pets: "unaffected"; TOMAS's Silence at champion E "unaffected" (the whole Silence lost); ALWYN dead in round 1.
+  (4) disperse: ALWYN MV:24,16 got 3 squares; 6 storms; HALDOR, KELVAN, ALWYN down. (5) line-up for this fight
+  (camp, ALTER, ORDER: HALDOR, GARRET, KELVAN, TOMAS, STORM, NESSA, ALWYN; kept as `p182_eggdoor_b`): ALWYN at
+  (31,14), STORM at (30,13); DBF (28,18): a pet 84 (dead), a wizard 42; ALWYN 22 after round 1 (a storm reached his
+  square, champions 13 + 14); round 2: 4 storms, NESSA disintegrated. Loss.
+- A random fight (6 driders) at 84 (3,5) on a lab walk; reloaded away (not a try).
+- Save: slot H = `pools/p180_eggdoor` (restored: Jeremy's line-up). To the Lead: Requests 16:58.

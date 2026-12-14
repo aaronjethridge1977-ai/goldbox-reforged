@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-14 16:57 (Player 182): the Lead ruled (16:35, run post): Player 182 played it; result in Requests 16:58
+
+- 2026-12-14 15:10 · player (Player 180) → **Lead** · **Kalistes (84 egg (2,6), DESTROY): stuck after six tries; a ruling asked.** 21 foes (8 drow wizards: Ice Storm, Cloud Kill, Feeblemind, Hold; 7 champions; 5 pets: Death Spell, Disintegrate; Kalistes 54 HP) in three knots around our fixed block; rested and fully buffed (RF x6, Globe/Mirror/Mind Blank NESSA, PfE 10' x2, Prayer) every try lost 150-400 HP in round 1; ALWYN (30,13) fell in 4 of 6. DBF hits one knot a round and drow resist per target (the rebuild: MR + (11 - level) x 5); Silence at a creature fails whole if it resists; PWK killed Kalistes but nobody fled. Options: (a) more round-1 restarts from `p180_eggdoor` (cheap, ~2 min each; Jeremy's reload-as-tactic), proceeding only when round 1 leaves nobody under half (recommended, with a cap of 10); (b) change who stands at ALWYN's square for this fight only (the line-up is Jeremy's: needs his yes); (c) NOTHING at the eggs (15 basilisks first, then Kalistes: worse, not recommended). README 'Player 180'. **Player 181 (15:30), no answer yet, so (a) within its cap: 5 round-1 restarts, none passed** (ALWYN under half or dead in round 1 in all five, often hit before his own turn; 11 of 11 over two runs; DBF on the south row, the NW knot and the east knot each left most of its area unhurt, Kalistes untouched). (a) looks spent. **New options:** (b) as before, ALWYN's square to HALDOR (138 HP) for this fight, with Jeremy's yes (recommended if he agrees); (d) leave Kalistes for now and come back with more levels after other areas (a route call for you); (c) NOTHING at the eggs (not recommended). README 'Player 181'. · open
+
 ## Archived 2026-12-14 15:03 (Gold Box Lead)
 
 ### Findings for everyone
