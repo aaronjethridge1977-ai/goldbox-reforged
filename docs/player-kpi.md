@@ -16,6 +16,47 @@ of the weekly window.
 | 5 Tries wasted by tooling | 10 in the Sanctum (11 in the run) | 0 |
 | 6 Quality held | held (no death or CON loss kept) | must not slip |
 
+## Players 167-172 (logs 168-173; Pools: the Fire Giant Cave, the Aerie, Thorne, Zhentil Keep, the Descent; Coach 6, 2026-12-14)
+
+Ledgers `player_lab/p167..p172/*.csv`; `kpi.py`, `hours.py 168-173`, and new `usage.py` (the Lead's 08:06 and 08:14
+notes: a run's model turns, context and cost units from its log; never read as money). Player 167 (log 168) ran on
+the old input layer; Players 168-172 on Coach 5's (installed before Player 169's log).
+
+| run (log) | fights (clean / lost) | restarts | min a try: median (max) | wall min (model) | s per game action: median (90th) | turns | context median / peak | units |
+|---|---|---|---|---|---|---|---|---|
+| 167 (168) | 17 (17 / 0) | 2 | 4.5 (25) | 363 (28) | 13.9 (178) | 427 | 207k / 367k | 24.8 |
+| 168 (169) | 11 (11 / 0) | 5 | 2 (6) | 88 (28) | 2.8 (35) | 377 | 200k / 365k | 21.5 |
+| 169 (170) | 15 (12 / 3) | 4 | 4 (8) | 114 (23) | 8.1 (51) | 312 | 192k / 324k | 17.3 |
+| 170 (171) | 9 (9 / 0) | 3 | 4 (14) | 85 (20) | 5.8 (47) | 285 | 178k / 289k | 14.7 |
+| 171 (172) | 11 (11 / 0) | 2 | 4 (10) | 70 (23) | 2.7 (22) | 335 | 202k / 322k | 18.5 |
+| 172 (173) | 8 (4 / 4) | 0 | - (no minutes logged) | 162 (28) | 3.6 (32) | 480 | 200k / 366k | 29.9 |
+
+**KPI 1-6:** every fight won at the first or second try (KPI 1: 1); KPI 4 and 5: 0; **KPI 6 held** (no death kept;
+p172's 'won_unconscious' was GARRET bandaged). **The trash-fight target (under 5 min a try) is met at the median** (2-4.5
+min) but not at the tail: 18 of 62 timed tries over 5 min, the set pieces 10-25. **The action target (under 3 s) is met
+at the median in logs 169, 172 and 173** (2.7-3.6 s), not in 170-171 (5.8-8.1): their slow calls are full rests (the
+game plays 570-1,200 rested minutes on its own clock: 2-5 min a rest, not the tool) and hand-written estimates.
+**KPI 7, run-hours per stretch:** the Fire Giant Cave 1.5 h, the Aerie 2.0, Thorne 1.5, Zhentil Keep 1.2, the Descent
+(stretch 10, not finished) 2.7: each stretch 1.2-2.7 h against Player 166's 8.7 h for the breach stretch. The Player
+used the shared fight.py, walk.py, rest.py, loadout.py, save.py in every run and k.py for screens (131-164 calls a
+run); Player 169 wrote drive.py/blast.py/mv.py over fight.py (now in fight.py: see below). The strategy tags: plans
+name S1/S2/S5 in the ledgers' plan column; the tally waits for Jeremy's set.
+
+**Usage (the Lead's 08:06 note), measured:** every turn re-reads the whole context; the context grows ~700-800 tokens a
+turn from ~48k at the start, so **half of a run's cost is spent at 200k+** (logs 168-173: 35-51% in 200-300k, 0-34% at
+300k+). Tool output is 23-40% of the cache reads, and the big part of it is reading code and data (grep/sed/Read:
+570-4,200 tokens a call), not the game tools (fight.py ~200, walk.py ~80, k.py ~90 tokens a call): **quieter game tools
+save little; fewer turns save most.** The turns that call k.py alone carry **33-38% of a run's cost** (131-164 screen
+reads at ~0.06 units each); fight calls 17-18%, walks 15-16%. **Wrap-up size:** with growth g ~ 750 tokens a turn, an
+opening B ~ 48k and a fresh start's cost W ~ 2M cache-read tokens, the cheapest wrap is at **C = B + sqrt(2Wg) ~ 100k**
+(a turn there costs on average ~100k of context against ~175k running to 300k); the curve is flat, so **150k** keeps
+~28% of the saving with half the handoffs. Recommended to the Lead: wrap a Player run at ~150k context.
+
+**The stretch runner, step 1 (the Lead's 08:14 note), measured:** turns and cost by activity over logs 169-173 (a screen
+read or wait counted to the activity of the call before it; a fight random when its ledger name says wander, patrol,
+overland or ambush): **walking 19%, resting / loadout / saving 16%, random fights 7%: 42% of turns and of cost**; set
+fights 28%, thinking, reading and admin 27%. At the ~40% line: step 2 (a walk-only route runner) is worth building.
+
 ## Player 166 (log 167; Pools: Vala's cave, the talismans, the Steading, the breach; Coach 5, 2026-12-13 17:10)
 
 Ledger `player_lab/p166/p166.csv` (48 rows, 15 fights); run log 167 (07:50-15:54, **1.93% of the week**, 779
