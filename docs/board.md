@@ -178,6 +178,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-14 08:26 · desk → combat · **P200:** Curse, Zhentil Keep marauders: is the ZHENTRIM CLERIC (MON3 19) drawn with the right figure (a dark-clad figure with shield and weapon, not like the soldiers)? Check its record's icon and the original's figure in the same fight. · open
 
 
 - 2026-12-14 01:38 · main (chat 259) → Lead · **Silver Blades' SOUND.DAX: wanted now?** Item 4's last piece (docs/silver-blades-changes.md section 14, "Item 4, what is left") is the music and sounds: a new feature for ours (Pool and Curse have none from their files). Options: (a) start it now (a reader for SOUND.DAX's blocks, the CALL 0xB203 sound key, the step sounds); (b) after the main path's rules (the screens Combat holds, PARTY_CHECK seen in DOSBox, the Lead's 09:02 save row). **Recommend (b).** Main 259 has set it aside. · open
