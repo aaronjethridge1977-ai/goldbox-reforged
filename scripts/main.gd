@@ -154,6 +154,7 @@ var _view_img: Image
 var _arrival_held: Image = null    # the old area's view while a Curse arrival's init waits (main chat 194)
 var _arrival_calls := 0             # EclVM.redraw_calls when it was kept
 var _area_view := false            # AREA: the overhead map in the view window
+var _area_on_at := []               # [EclVM.redraw_calls, _map_index] when AREA last turned the map on (_status_cells)
 var _automap: Automap               # QoL: mini-map (M) and full map (F) of visited squares
 
 
@@ -1666,6 +1667,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_note_24_wait("NOT HERE")
 			else:
 				_area_view = not _area_view
+				_area_on_at = [_vm.redraw_calls, _map_index]
 				# Main chat 238 (DOSBox twice, check 1165: Yulash's 11,0, YOU SEE BEFORE THE PIT with its picture,
 				# then Enter, AREA, AREA): closing the map draws the 3D view from the map, the script's picture
 				# gone and its text kept, as a turn does (P125). Ours brought the picture back. Opening it draws the
@@ -5771,6 +5773,8 @@ func _draw_screen() -> void:
 			# AREA map turns the map off (Talonius' Curse mapview.pas DisplayMapView and Pool v1.3's, read only). Ours
 			# drew the sewers' map and kept it, with no way to close it there.
 			_area_view = false
+		elif _status_cells_hide_map():
+			_area_view = false
 		else:
 			view = _area_picture()
 			_area_last = view
@@ -6174,14 +6178,14 @@ func _place_line() -> String:
 		return String(_place_left[0])     # chat 119: into the wilderness too (3:14 15,4 E: "15,4 E 00:10" over the city)
 	if _vm.on_overland:
 		return _overland_place()
-	var hide := _vm.read_byte(NO_COORDINATES) != 0
+	var hide: bool = _vm.read_byte(NO_COORDINATES) != 0 and not bool(_status_cells().get("no_hide", false))
 	if not _stale_view.is_empty() and not _stale_line_done and _stale_at == [_pos, _facing, _map_index]:
 		# The square the original still shows (see _stale_view).
 		var sp: Vector2i = _stale_view[0]
 		var sf := int(_stale_view[1])
 		if hide:
-			return "%s %s" % ["NESW"[sf], GameClock.text(_vm)]
-		return "%d,%d %s %s" % [sp.x, sp.y, "NESW"[sf], GameClock.text(_vm)]
+			return "%s %s" % [_shown_facing(sf), GameClock.text(_vm)]
+		return "%s %s %s" % [_shown_square(sp), _shown_facing(sf), GameClock.text(_vm)]
 	if not _place_left.is_empty():
 		# The line as it stood when the step left the last area's map (see _place_left).
 		if _place_left[1] == [_pos, _facing, _map_index] and _vm.place_drawn.is_empty():
@@ -6192,15 +6196,57 @@ func _place_line() -> String:
 		# The line as CALL 0x2C90 drew it, until the party turns or steps (EclVM.place_drawn; main chat 109), its
 		# time too (chat 121).
 		if _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing]:
-			hide = int(_vm.place_drawn["hide"]) != 0
+			hide = int(_vm.place_drawn["hide"]) != 0 and not bool(_status_cells().get("no_hide", false))
 			clock = String(_vm.place_drawn.get("time", clock))
 		else:
 			_vm.place_drawn = {}
 	if hide:
 		# Where an area's script sets 0x49FB (Valjevo's castle, the pyramid, the graveyard,
 		# Sokal Keep...) the original shows no square (START.EXE 0x35A6, lab chat 6).
-		return "%s %s" % ["NESW"[_facing], clock]
-	return "%d,%d %s %s" % [_pos.x, _pos.y, "NESW"[_facing], clock]
+		return "%s %s" % [_shown_facing(_facing), clock]
+	return "%s %s %s" % [_shown_square(_pos), _shown_facing(_facing), clock]
+
+
+## Silver Blades (game.json "status_cells", main chat 259; Talonius' Silver Blades charhlp.pas PrintPositionAndTime and
+## types.pas statusX / facingOffset, read only): the place line prints the script cell x's low byte and the cell y for
+## the square unless x is 255 (the party's own), and the facing moved on by the cell facing (twice over in the 3D view,
+## among the eight names N NE E SE S SW W NW). Scripts keep their own coordinates there (ECL3.80 and 3.82 count 0-99 on
+## a map that loops, ECL2.49-51 and the others; ECL1.32 turns the facing). DOSBox (save E, New Verdigris 14,7 N, cells
+## 0x4CFD-0x4CFF poked 12, 34, 1, then a right turn): "12,34 S"; 7 and 3 after another: "7,34 E"; save G (ECL1.32 at
+## 2,12 E, its init's table gives 43,36): "43,36 E 18:23". "no_hide": the square shows with the no-map byte 0x4BFB set
+## too (Pool hides it, Curse's NO_AUTOMAP too; Silver Blades' line has no such test: save G has it set and shows 43,36;
+## ours showed "E 18:23"). Pool and Curse: the party's square and facing.
+func _status_cells() -> Dictionary:
+	return GameData.game().get("status_cells", {})
+
+
+## Silver Blades: with the script's own square on the place line, the view's next redraw (a new block's, a script's
+## refresh) turns the AREA map off (Talonius' Silver Blades mapview.pas DisplayMapView, read only); AREA still turns it
+## on, and turns and steps keep it (DOSBox, save E with 0x4CFD at 7: the map up after A and after a turn).
+func _status_cells_hide_map() -> bool:
+	var sc := _status_cells()
+	if sc.is_empty() or _vm.read_var(String(sc["x"]).hex_to_int()) == 255:
+		return false
+	return _area_on_at != [_vm.redraw_calls, _map_index]
+
+
+func _shown_square(at: Vector2i) -> String:
+	var sc := _status_cells()
+	if not sc.is_empty() and _vm.read_var(String(sc["x"]).hex_to_int()) != 255:
+		return "%d,%d" % [_vm.read_var(String(sc["x"]).hex_to_int()) & 0xFF, _vm.read_var(String(sc["y"]).hex_to_int()) & 0xFF]
+	return "%d,%d" % [at.x, at.y]
+
+
+func _shown_facing(f: int) -> String:
+	var sc := _status_cells()
+	if sc.is_empty():
+		return "NESW"[f]
+	var off := _vm.read_var(String(sc["facing"]).hex_to_int())
+	var ix := (off * 2 + f * 2) if _vm.read_var(0x49E6) != 0 else (f * 2 + off)
+	ix &= 0xFF
+	if ix >= 8:
+		ix -= 8
+	return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][ix % 8]
 
 
 ## A rest in camp is done: the clock moves on (the camp has already run the effects).
