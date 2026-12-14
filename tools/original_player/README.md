@@ -1356,6 +1356,28 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   the slots sat in ALWYN's grimoire until its timeout; the first DOSBox memory read after a battle once failed
   ('START.EXE's code not found': the next call worked).
 - Saves `p168a`-`p168p` (`pools/p168p_trained_scribed`: the Steading (9,10), rested, NESSA 18, slot H).
+- **Back through the cave** (wanderers: 6 iron golems, 80 HP, THAC0 7, 14,550 XP each, killed by melee in 29 turns;
+  7 salamanders; 5 umber hulks held): out by the tunnel (0,1) pushing W, YES: 'THE TUNNEL IS SEALED', overland (7,1).
+- **The Aerie on the overland:** ECL1 block 17's place grid (rows of 38 bytes at block offset 0x19B0, row 0 swapped
+  for the one at 0x1BEA once Ungleow is dead ([0134] bit 0)) puts place 29 (0x8B39: NEW_ECL 33) at **(6,0)**, one step
+  NW of the tunnel. A second visit asks 'THERE IS A CAVE IN THE MOUNTAINSIDE. DO YOU ENTER?' (step away and back:
+  `ovgo.py "DR UL"`).
+- **The Aerie's gate (ECL1 block 33 init 0x805B, once: [0142] bit 0): 1 white, 3 green, 1 blue, 3 black dragons**
+  in one knot 6-16 squares NW down a diagonal corridor. **Won on restart 5, nobody down** (ledger rows 'Aerie gate';
+  estimate `est_aerie_gate.txt`). Restarts: 1, the DBF killed 4 but fight.py's default MELEE walked five members
+  into the knot (2 dead); 2, everyone GUARDed, DBF killed 5, the white (outside the radius) and the blue breathed
+  NESSA dead; 3, DBF killed 2, breaths and claws: 3 dead by round 2; 4, **'hold the door'** in the dead-end pocket
+  behind the y=15 gap (29-30,15) (`mv.py`, new: moves the member whose turn it is to a square): the dragons never
+  came to the door, they breathed through it and along the diagonal from 6-20 squares. **What won (5):** the restart-2
+  plan plus **Globe of Invulnerability on NESSA** (camp-cast at the door: their Lightning Bolt and Stinking Clouds
+  are 3rd level): everyone GUARD, NESSA DBF on the knot (most left at 3-40 HP), then Hold Monsters on the four
+  nearest (the aim opened on her next action; finished by hand: NEXT cycles foes and NESSA; TARGET x4), KELVAN pulled
+  back (`mv.py`) and Healed by ALWYN (touch: MANUAL, cursor Up, TARGET), then the fighters cut the held. Saves
+  `p168v_aerie_door`, `p168w_aerie_door_buffed`, `p168x_aerie_gate_won` (inside, (8,15)).
+- **For the Coach (the gate):** fight.py's default after a member's list (MELEE: walk toward the nearest foe) is what
+  lost restart 1: against breathers a plan needs every member's orders to the end (a 'hold' default would help); its
+  touch cures (`CURE CRITICAL WOUNDS@GARRET`) found no target twice; when its floor stop lands with an AIM open the
+  next call doesn't finish the aim.
 
 ## Player 167 (2026-12-13; the Lead's tracker: player_168): the breach won without a death (try 7); Jeremy's save carried on; NESSA magic-user 17
 
