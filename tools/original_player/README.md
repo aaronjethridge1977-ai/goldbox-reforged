@@ -7840,3 +7840,17 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
 - **Back up to rest:** step (13,3) and back onto (13,4): "go back upstairs?" YES = 82 (13,3). A pack at (14,12) with
   no Silence: Hold Monsters x2 + Flame Strike x4 + melee won; STORM held then down to 0 (BANDAGE at a member's
   menu: unconscious, kept). Rested at tag 4 (14,13): save `p179_rest84` (all full).
+- **The female pen (7,1 from 8,1; Arta's "help them"):** 4 priests, **4 drow wizards**, 2 driders, mixed in. Try 1
+  (Silence x2 at H (25,12) and E (28,14), both ok; DBF; Hold Monsters at F (24,10)): the wizards first took NESSA
+  to 22/65 and held ALWYN, then GARRET 124 -> 0 in one round: lost, reloaded (no door save: the walk again). Part III:
+  question 4: Globe, Mirror Image and PfE 10' radius unused. **Try 2: door save, Globe of Invulnerability (NESSA),
+  PfE 10' radius (both clerics), Prayer: won with nobody down, NESSA untouched.** "They agree to await Kalistes'
+  death." Save `p179_pens`. Then a pack at 84 (12,4) (one Silence + Hold Monsters + Flame Strike): won clean.
+- **All 82/84 set pieces and packs place the foes on the same squares around the party's fixed spots** (the
+  weapons room, tag 4, the stairs, the pens and the packs): one plan's aims carry to the next.
+- Ledger `p179.csv`: 11 won clean, 1 won with STORM dead (reloaded), 2 lost (tag 4, the pen; both won on the next
+  try), 1 round-1 restart. **Save: slot H = `pools/p179_84b`** (84 (12,4); Silence x1 (TOMAS), DBF x2, HM x1, Heal
+  x4 left; PfE and RF partly up). Other saves: `p179_pens`, `p179_pens_door`, `p179_rest84b` (tag 4 rested, buffed).
+- **Next:** the torturer (12,9 from 13,9 via the door at (13,10)/(13,11); estimate `est_torturer.txt`; 32 and 39
+  unread): rest first (tag 4 via the stairs (13,4)) or go with one Silence; then map the mazy room, Storm's items,
+  the eggs (DESTROY) and Kalistes.

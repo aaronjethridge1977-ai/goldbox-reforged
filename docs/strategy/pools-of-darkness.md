@@ -632,3 +632,7 @@ Entries 24 and 46 carry the same chant; 46 also has the way out. *book*
 - (Pools) **A pack placed in a row or knot: two Silences centred on figures one square apart along it silence all six; let the cleric whose own square is in the area cast second** (*seen*, Player 178, rnd82d-f)
 - (Pools) **Silence, Dispel and Heal are often delayed: the aim opens on a later turn; plan the square before, not at the aim** (*seen*, Player 178; lab fightx.py keeps the aim's target)
 - (Pools) **The kitchen (RESCUE Arta): DBF centred on the far sorceror knot (6 foes, none of ours) then Silence on the pets; Mind Blank on NESSA and a cleric first** (*seen*, Player 178, won without losses)
+- (Pools) **Resist Fire on all six before an 82/84 priest set piece: the Flame Strikes before the Silences took GARRET 129 -> 0 in round 1 without it; with it, won clean** (*seen*, Player 179, the Parlor's tag 4)
+- (Pools) **Against drow wizards (the 84 pens, the stair foot): Globe of Invulnerability on the magic-user and PfE 10' radius on both clerics first, and a save at the door; without them NESSA fell to 3-22 HP and a fighter went down; with them nobody fell** (*seen*, Player 179)
+- (Pools) **Silence aimed at an empty square, or at a figure that fell before the delayed aim opened, is REFUSED and lost: aim at a standing figure** (*seen*, Player 179, fightx AT)
+- (Pools) **Every 82/84 set piece and pack places its foes on the same squares around the party's fixed spots: plan the aims from one and reuse them** (*seen*, Player 179: weapons room, tag 4, stairs, pens, packs)
