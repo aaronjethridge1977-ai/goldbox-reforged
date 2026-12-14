@@ -1316,6 +1316,47 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
 `trace_before_p23.py`, `archive.sh`), saves `p2start/p22c8_kobold_caves`, `p23a2_s17a`, `p23a3_s17door` (and
 `.lab/player/saves/p23*`); runs p23a1-a7, p23b1; archive `player23_lab.tar.gz`.
 
+## Player 168 (2026-12-13; the Lead's tracker: player_169): the Fire Giant Cave done, nobody lost; NESSA magic-user 18
+
+- Lab `~/gbr/player_lab/p168/` (p167's scripts; the shared k.py, campcast.py, save.py (save.sh wraps it), loadout.py,
+  train.py, terrain.py, fight.py; ledger `p168.csv`; estimates `est_*.txt`, one per planned fight, written before round 1).
+- **NESSA's Ring +4** (ALWYN's) worn: AC -7 -> -8; her spare Ring +3 went to ALWYN. `loadout.py` picks the *first*
+  RING that fits a step: with two rings of one name, unready the old one and trade it before readying the new.
+- **The cave's door in the Steading:** stand on (15,0) in move mode (the 'EXIT' bottom line: Pools' move mode; arrows
+  turn and move only there, at 'MOVE AREA ...' they move the menu light) and push north: 'THE DOOR LEADS TO A CAVE'.
+  Leaving: on (3,15) push south ('DO YOU WANT TO LEAVE THE CAVE?'). **Door events fire on the push from the square,
+  not on stepping onto it.**
+- **The cave, ECL1 block 32** (search vector 0x8235, ON_GOTO 0-based by the square's id; `coach4/ecl/b32.txt`): id 4
+  (5,12) the bribe (20 gems, 200 platinum and the cursed RING: left); 5 (7,15) the skull vanishes; 6 (8,15),(11,15)
+  the endless corridor: the 12th entry of an id-6 square shows the skull: YES, YES, THROW IT AWAY ([0132] bit 0);
+  16 (13,12) 10 fire giants; 7 (9,12) two hill giants: DEMAND, YES (Journal 86), 9 (3,7) the peephole (Journal 66),
+  10 (3,6) 'DO YOU HELP THEM?' **NO, then leave by (4,8) southwards: the cave-in kills them, 250 XP, no damage**
+  (YES costs the party the rockfall); 13 (10,4) loc 11 (7 fire giants, 6 assassins; Ungleow leaves); 20 (11,1) the
+  ambush: **come in from (11,3) north through (11,2): 'FIRE GIANTS FALL AWAY... SURPRISED'**; 21 (12,3) is the
+  ambush from behind (only before 20 fired); 14 (2,3) the envoy: YES, DEMAND MORE MONEY ('follow me': no guard fight);
+  15 (2,5),(0,5) Ungleow (SIT DOWN gives Journal 53; NO to Manshoon: the fight); 22 (0,4) the dragons warned; 29 (0,2)
+  the dragons (1 green, 2 red); 25 (0,0),(0,1) the tunnel out (facing W; it seals behind). **Rests hold on ids 34-35+**
+  (the on-rest script: below 34 a rest is always broken): (6-7,12-13), (7-8,1-2), (12-14,1-2), (2,4).
+- **Fights (ledger p168.csv; every planned one with its estimate before round 1):** the 10 giants (S3 in the
+  corridor; 31 turns, nobody hurt: fire giants need a 20 against AC -10); loc 11 (S3, Hold Person on the assassins,
+  Fireballs on them: the giants are fire-proof); the ambush (surprise; Hold Monsters on the shamans and elementals: no
+  damage taken); **Ungleow: restart 1** (HALDOR 126 -> 0 in round 1's foe phase, not held: the 5 shamans stand in
+  contact when the fight opens), **restart 2 won** (new seed, Protection from Evil on the front three: the shamans held
+  and cut first, Ungleow held then killed, DBF + Fireballs on the assassins); the dragons (Hold Monsters x2; a red
+  breath took the back rank to 20-35). Two wandering spider packs. No member lost.
+- **Ungleow's treasure:** 1,000 platinum, 50 gems (SHARE), Javelins +4 (HALDOR), Fine Long Bow (KELVAN), Cloak +3
+  (type 75, ALWYN's pack), a Ring (type 46, 1,000: NESSA's pack); trident and two-handed sword left. Dropped for room:
+  HALDOR's 10 darts, ALWYN's dart, KELVAN's spare helm (VIEW -> ITEMS -> DROP works from the treasure screen).
+- **Trained** at the barracks (5,8): HALDOR, GARRET, KELVAN, TOMAS one level each; **NESSA magic-user 18**: learned
+  **Power Word Kill**; scribed **Meteor Swarm** and **Stone to Flesh** from her scrolls (**a scribe queue is lost if
+  the party leaves camp before resting**: scribe and REST in one camp). Every name cyan.
+- **For the Coach:** `fight.py FIREBALL@group` aimed (30,15) with ALWYN at (27,14) (dist2 10, inside its own AREA
+  rule) and burned him 82 -> 25 (wandering spiders, (12,2)); the danger check (exit 22) stops for fighters at 97% HP
+  against fire giants that need a 20 (the record dice, not the hit chance); `rest.py` on a loadout that doesn't match
+  the slots sat in ALWYN's grimoire until its timeout; the first DOSBox memory read after a battle once failed
+  ('START.EXE's code not found': the next call worked).
+- Saves `p168a`-`p168p` (`pools/p168p_trained_scribed`: the Steading (9,10), rested, NESSA 18, slot H).
+
 ## Player 167 (2026-12-13; the Lead's tracker: player_168): the breach won without a death (try 7); Jeremy's save carried on; NESSA magic-user 17
 
 - Lab `~/gbr/player_lab/p167/` (p166's tools; ledger `p167.csv`). **The breach, try 7 from slot H** (no plan on the
