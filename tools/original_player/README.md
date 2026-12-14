@@ -1341,6 +1341,15 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   (DBF on 4-5, most saved; five full-HP breaths = 3 down): reloaded and walked again. The imprisoned green and the
   3 whites: easy. **The white nest: 9 Zhentil mages in three knots (one on each side) + 3 white**: Hold Person on the
   near mages, DBF on each knot (mages die even on a save), Heal, Dispel Magic on a charmed HALDOR; nobody down.
+- **The rest of the nests** (all four keys, nobody lost): Modthryth's 11 followers at (15,6) stood in one knot 12
+  squares off: one DBF killed all 11. The black nest: one DBF killed 5 of 6. **The hall's 4th entry** (2 white,
+  2 green, 2 black around us; restarts 1-2 lost both clerics in round 1 to the south pair's breaths): won on restart 3
+  with buffs from the door square (10,7), the fighters cutting the near ones and a DBF on the west four. **The hall's
+  count goes up once per entry after a step south on an id-6 square** (0x81C9 clears [00A2] when [0032]=4): walk the
+  hall east-west or north, never south, and count 8 (11 dragons) never comes. **The green nest**: 4 green start 15-20
+  squares off in a diagonal corridor and fly in within round 1; try 1 lost the back three, standing together, to their
+  cloud breaths; **try 2 won clean: DBF at range, the clerics moved apart (mv.py) in round 1, a second DBF** on the two
+  that came in. SE quarter: search (LOOK) at (12,9) and (13,11) for the hidden east doors; (13,9) is a rest room.
 - **For the Coach:** a DBF/Fireball aim at a square the caster can't see shows only '(USE CURSOR KEYS) EXIT' (no
   TARGET): `@group` should pick a centre the caster sees; fight.py's touch cures still miss (cured by hand: MOVE next to
   the member, CAST HEAL, MANUAL, the arrow, TARGET).
