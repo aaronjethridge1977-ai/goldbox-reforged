@@ -1410,6 +1410,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				# 1 is End (the next line), 7 Home (the line above, wrapping); 2-6, 8, 9 and 0 do nothing. Ours took
 				# a digit as the item's number (STRIDE / DISGUISE / SNEAK at once), not the original's key (Q24).
 				_list_sel = posmod(clampi(_list_sel, 0, _vm.menu.size() - 1) + (1 if key == KEY_1 else -1), _vm.menu.size())
+			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and _vm.menu.size() > 1 \
+					and key in [KEY_LEFT, KEY_RIGHT, KEY_4, KEY_6, KEY_KP_4, KEY_KP_6, KEY_COMMA, KEY_PERIOD]:
+				# Main chat 260, Silver Blades (game.json menus arrows_light; Talonius' Silver Blades menucore.pas
+				# MenuHorizontal, read only): with two or more words Left / Right and 4 / 6 move the light, wrapping, and
+				# comma and period do nothing. DOSBox, save A to Priam's teleporter (ECL1.16 3,0 E, DO YOU STEP THROUGH?
+				# YES NO, YES lit): Right lit NO, comma left it, 4 YES, 6 NO, Enter with NO lit stayed (data/c260/st260).
+				if key not in [KEY_COMMA, KEY_PERIOD]:
+					EclVM.menu_step(_vm.menu.size(), -1 if key in [KEY_LEFT, KEY_4, KEY_KP_4] else 1)
 			elif not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
 					and key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1, KEY_7, KEY_1]:
 				# Chat 123 (GAME.OVR 0x8B57: a script's horizontal menu hands the extended keys to the walking screen's
@@ -4189,6 +4197,11 @@ var _pass_mem := []    # [memory, memory_hi, the VM's moves]: the overland memor
 ## Curse's overland script block (ECL1: its blocks are the overland's 80 / 81 and the title's demo 82; LOAD_AREA_MAP 127,
 ## 127, 127; the original's interface OVERLAND or a village's): its edges and towns are script menus, never the walking
 ## menu.
+## Silver Blades' horizontal menus (game.json menus arrows_light; main chat 260): the arrows and 4 / 6 move the light.
+func _menu_arrows_light() -> bool:
+	return bool(GameData.game().get("menus", {}).get("arrows_light", false))
+
+
 func _curse_overland_block() -> bool:
 	return CurseOverland.active() and _vm_file == 1 and _vm.ecl != null
 
