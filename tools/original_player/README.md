@@ -7812,3 +7812,22 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
   room (13,2: 6 driders + 4 x 100), tag 4 (13-15,13-15: 4+4 priests, then its safe rest), then the keyed stairs (13,3)
   to GEO 84 (driders at (15,4)); the pens, the torturer; map the mazy room before stepping in; Storm's items off him
   before Kalistes.
+
+## Player 179 (2026-12-14; the run after Player 178): the weapons room and tag 4
+
+- Lab `~/gbr/player_lab/p179/` (p178's; ledger `p179.csv`; estimates `est_weapons82.txt`, `est_tag4.txt`, `est_rnd82a.txt`).
+  fight.py's Coach 8 fix is staged but not installed: lab `fightx.py` used throughout.
+- **The random pack without Silence** (the p178 save had none memorized): Hold Person failed on the drow, GARRET,
+  KELVAN, ALWYN held, **STORM killed**: reloaded (rnd82a). A new seed: Hold Monsters + Flame Strike x2 + melee won.
+- **fightx `SILENCE@AT:X,Y` must be a figure's square:** at an empty square the aim is REFUSED and the spell lost
+  (rnd82d try 1, both Silences; a round-1 restart). Aim at a foe whose 3x3 covers the knot.
+- **The weapons room (13,2)** is entered from (12,2) through the door east (walk.py 13 2; k.py Up didn't pass it):
+  6 driders (36 HP) + 4 **stone spiders** (monster 100, 24 HP), placed mixed into our line (the same squares as the
+  random pack's and tag 4's set-up). DBF@group at (31,11) killed the 4 spiders and a drider in round 1; won clean.
+  [0205]&1 set. Taken: Elfin Chain +4 (GARRET), Light Crossbow +3 and bolts +3 x2 (KELVAN); 6 Composite Long Bows +1
+  and arrows +1 left.
+- **Tag 4 (13,14 from 12,14):** 4 priests + 4 priestesses, the same placement every try. Try 1 (Silence x2 at
+  figures B (28,13), E (26,11), both ok): **GARRET 129 -> 0 in round 1**, then STORM dying: lost, reloaded. Part III:
+  question 2's threat (eight Flame Strikes before the Silences) had no answer. **Try 2 with Resist Fire on all six**
+  (+ PfE x4 + Prayer): won clean (GARRET -7). [0204]=216. Taken: darts +2 x2 and item type 48 (NESSA), type 41 +2
+  (GARRET); armour type 35 +2 (350 lb) and the drow gear left. Rested there (safe): save `p179_tag4`.
