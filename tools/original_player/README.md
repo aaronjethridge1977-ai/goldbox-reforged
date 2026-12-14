@@ -7854,3 +7854,20 @@ p22a1-a5, p22b1-b2, p22c1-c8; `p22/archive.sh`.
 - **Next:** the torturer (12,9 from 13,9 via the door at (13,10)/(13,11); estimate `est_torturer.txt`; 32 and 39
   unread): rest first (tag 4 via the stairs (13,4)) or go with one Silence; then map the mazy room, Storm's items,
   the eggs (DESTROY) and Kalistes.
+
+## Player 180 (2026-12-14; the run after Player 179): the torturer
+
+- Lab `~/gbr/player_lab/p180/` (p179's; ledger `p180.csv`; estimate `est_torturer.txt` with the round-1 read).
+- Rested at tag 4 (82 (14,13)): `rest.py web.loadout --full` (RF x3 per cleric = the six); save `p180_rest`. Walk
+  82 (13,2) -> `down84.sh` -> 84 (13,9): no packs either way.
+- **The torturer (12,9 from 13,9):** monster 32 = **OGRE** (22 HP), 39 = **DROW SORCERESS** x6 (75 HP, cleric 9 /
+  MU 11: Cloud Kill, Ice Storm, Minor Globe, Lightning Bolt, Fireball). Placed mixed into our line as every 82/84 set
+  piece: D/G/H west at (25,11), (25,12), (24,11) next to TOMAS (26,11); C/E/F on a diagonal (27,13), (28,14), (29,15)
+  among HALDOR, KELVAN, ALWYN. Buffs at the door: RF x6, Globe + (Mirror Image) on NESSA, PfE 10' x2, Prayer, PfE x4.
+  Try 1 (Silence at H (24,11) ok, Hold Monsters x2 on sorceresses: no hold, drow resistance): the west three, untouched,
+  took five of us 30-60 each over two rounds; **ALWYN dead**: reloaded. Part III Q4/Q6: the west knot was not hit,
+  and the round-1 condition (ALWYN 81 -> 25 before his cast) fired and was played on. **Try 2 (new seed): DBF at
+  (22,11)** (the fight.py fireball area r^2 <= 10 takes all three west sorceresses and leaves TOMAS at (26,11) out),
+  Silence at E (28,14), melee: **won clean**. [020C]=2. Taken: +3 items types 70 (HALDOR), 8 (GARRET), 15 (KELVAN);
+  drow gear, short bows +1, arrows +1 left. The battle ended at "CONTINUE BATTLE? NO" with foes dying (fight.py
+  printed "no foes left" at the combat menu). Save `p180_torturer`.
