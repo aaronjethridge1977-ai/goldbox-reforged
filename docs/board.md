@@ -178,6 +178,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-14 08:29 · desk → combat · **P201:** Curse marauders: a ZHENTRIM MAGE (MON3 21) shrugged off Fireball and Magic Missile. A Minor Globe (or Shield)? Check his spells, that ours shows the cast and the blocked spell as the original does (DOSBox). · open
 - 2026-12-14 08:26 · desk → combat · **P200:** Curse, Zhentil Keep marauders: is the ZHENTRIM CLERIC (MON3 19) drawn with the right figure (a dark-clad figure with shield and weapon, not like the soldiers)? Check its record's icon and the original's figure in the same fight. · open
 
 
