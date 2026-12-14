@@ -16,6 +16,36 @@ of the weekly window.
 | 5 Tries wasted by tooling | 10 in the Sanctum (11 in the run) | 0 |
 | 6 Quality held | held (no death or CON loss kept) | must not slip |
 
+## The scripted wrap-up and the start-up digest, measured on Players 174-178 (Coach 8, 2026-12-14)
+
+Staged in `player_lab/coach3/shared_next` (README "Coach 8"; install.sh lists them); not yet used in a Player run.
+
+| log (Player) | turns | units | wrap-type turns, units | start-up board/README reads |
+|---|---|---|---|---|
+| 175 (174) | 198 | 7.6 | 18, 0.91 (12%) | 23k chars |
+| 176 (175) | 174 | 8.2 | 14, 0.82 (10%) | 21k |
+| 177 (176) | 252 | 10.9 | 20, 1.09 (10%) | 38k |
+| 178 (177) | 198 | 8.0 | 15, 0.73 (9%) | 24k |
+| 179 (178, live) | - | - | - | 29k |
+
+**`wrap.py`** (one file written, one call: the Now line, Requests, replies, archive, README, Inbox, check_board,
+commit of its own files only, lab tar, opening post to `Claude outputs/`, chat-log, push with a rebase retry, WIP;
+`--wip` for an item's push): the wrap-type turns go from 14-20 to ~6 (the file, the call, a check; ~2 a WIP item).
+At their measured cost (0.049-0.059 units a turn) that is **0.44-0.76 units a run, 5.5-8% (mean ~0.57, ~6.6%)**.
+The wrap call itself: 1-2 s on the lab's bare clones. Player 177's wrap also wrote its opening post to the wrong
+folder (the keeper waited 30 min): wrap.py writes it to `Claude outputs/` always. **check_godot** takes ~3.5 min
+(timed 12:34-12:38) and the Player's pushes are docs only: wrap.py skips it unless the push touches Godot files
+(asked of the Lead, Requests): ~3.5 min of wall and 2-3 polling turns a run.
+**`digest.py`** (the Now line, requests to the player since its last run in full and older ones as heads, its own
+open requests head and end, the last README section): ~8.5k chars against 21-38k read in turns 1-8 by the
+opening board grep and README reads; ~3-7k tokens less carried by every later turn (~0.7-1.5M cache-read tokens a
+run, ~2-4% of the reads).
+**Also staged (tool notes):** save.py leaves camp after the save (x): 3.4-4.3 s against 4.8-5.6 s for save.py plus
+the Player's `k.py Escape n`, one call fewer and no Escape at the camp menu; storage.py keeps drow types 60, 62, 63
+and takes `--unreadied` (u); fight.py keeps a delayed spell's target across calls and stops (exit 26) at an
+unplanned aim of a spell of ours (z2: log 178's 11:32:46, NESSA's Haste, cast at HALDOR a call earlier, was aimed
+at a foe); a shared castat.py (s, z1).
+
 ## Players 167-177: usage per run and stretch, the start-up and wrap-up, route.py (Coach 7, 2026-12-14)
 
 `usage.py 168-178 --activity` and Coach 7's lab scripts `player_lab/coach5/phases.py` and `admin.py` (read only).
