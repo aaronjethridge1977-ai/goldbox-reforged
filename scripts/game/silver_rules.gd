@@ -268,7 +268,14 @@ static func _saves(m: PartyMember, t: ClassTables) -> void:
 
 ## The thief skills: base at the thief level (current, plus earlier once active), the race's row (race_at, Silver
 ## Blades' numbering; a negative one that would take the skill below 0 gives 0) and, for the first five, Dexterity's.
-static func _thief(m: PartyMember, g: PackedByteArray, act: int, game_path: String) -> void:
+## HUMAN CHANGE CLASSES' own RecalcThiefSkills (main chat 258; Talonius' Silver Blades classcal.pas ChangeClass, read
+## only): run for every class, so a non-thief reads the thief table's level 0, the eight bytes before level 1's row
+## (DOSBox, lab data/c258/cc258: TOMAS to fighter and NESSA to cleric, Dexterity 14, saved 7 16 6 2 3 9 11 0).
+static func change_thief(m: PartyMember, t: ClassTables) -> void:
+	_thief(m, _g(m), earlier(m, t.classes), t.game_path, true)
+
+
+static func _thief(m: PartyMember, g: PackedByteArray, act: int, game_path: String, from_zero := false) -> void:
 	var rules := CreationRules.new()
 	var ts := _hex("thief_at", -1)
 	if ts < 0 or not rules.load_ds(game_path):
@@ -276,7 +283,7 @@ static func _thief(m: PartyMember, g: PackedByteArray, act: int, game_path: Stri
 	var tl := int(cfg().get("thief_levels", 18))
 	var races := int(cfg().get("thief_races", 6))
 	var dx: Array = cfg().get("thief_dex", [9, 19])
-	var lvl := clampi(m.level_in(6) + old_level(m, 6) * act, 1, tl)
+	var lvl := clampi(m.level_in(6) + old_level(m, 6) * act, 0 if from_zero else 1, tl)
 	var ra_at := _hex("race_at", -1)
 	var race: int = clampi(g[ra_at] if ra_at >= 0 and ra_at < g.size() else races, 1, races)
 	var dex := clampi(m.stats[3], int(dx[0]), int(dx[1]))

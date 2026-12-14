@@ -15,6 +15,14 @@ extends RefCounted
 ## new mask can't use unreadied unless cursed.
 ##
 ## The game's own tables and record offsets come from content (game.json "class_change", start_exe "creation").
+##
+## Silver Blades (main chat 258; Talonius' Silver Blades classcal.pas ChangeClass and chargen.pas MainMenu, read only;
+## DOSBox, lab data/c258/cc258): the same rules over its own record (class_change "human": the race byte's human, and
+## old_levels_size earlier levels: anyone else, or a human who changed before, gets "<NAME> DOESN'T QUALIFY.", as
+## an empty list), its 28 spell slot bytes and 75 memorized, its own class rules after (SilverRules.recalc: THAC0,
+## attacks, slots and known spells, saves, the class mask, unreadying; the thief skills for any class, SilverRules
+## change_thief), and its class effects: the
+## paladin's Protection from Evil and the ranger's damage taken off, the new class's added (class_effects).
 
 
 static func _cfg() -> Dictionary:
@@ -59,6 +67,13 @@ static func choices(m: PartyMember, game_path: String) -> Array[int]:
 			cur_ok = false
 	if not cur_ok:
 		return out
+	if _cfg().has("human"):
+		if raw[_hex("race_at", 0x74)] != int(_cfg().human):
+			return out
+		var old := _hex("old_levels_at", 0x111)
+		for i in int(_cfg().get("old_levels_size", 8)):
+			if raw[old + i] != 0:
+				return out
 	var alignment := raw[_hex("alignment_at", 0x11B)]
 	for i in rules.ds_byte(lists + race * stride):
 		var c := rules.ds_byte(lists + race * stride + 1 + i)
@@ -118,9 +133,27 @@ static func apply(m: PartyMember, new_class: int, game_path: String, tables: Cla
 	m.memorized.clear()
 	m.learn_hours = 0
 	if new_class == 5:
+		var known_at := _hex("known_at", -1)
 		for id in _cfg().get("mage_spells", []):
 			if int(id) - 1 < m.spell_book.size():
 				m.spell_book[int(id) - 1] = 1
+			if known_at >= 0 and known_at + int(id) - 1 < g.size():
+				g[known_at + int(id) - 1] = 1
+	if SilverRules.active():
+		m.set_meta(PartyMember.GAME_RECORD_META, g)
+		SilverRules.recalc(m, ClassTables.shared(game_path), types)
+		SilverRules.change_thief(m, ClassTables.shared(game_path))
+		var fx: Dictionary = _cfg().get("class_effects", {})
+		if not fx.is_empty():
+			var gone: Array = fx.get("removed", [])
+			for e in gone:
+				for i in m.affects.size():
+					if int(m.affects[i].effect) == int(e):
+						m.affects.remove_at(i)
+						break
+			for e in fx.get(str(new_class), []):
+				m.affects.append({"effect": int(e), "spell": 0, "minutes": 0, "value": 0xFF, "end": 0})
+		return
 	var rules := CreationRules.new()
 	if _cfg().has("thac0_at") and rules.load_ds(game_path):
 		_recalc(m, rules, spells)
