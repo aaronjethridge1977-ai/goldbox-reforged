@@ -495,6 +495,7 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 		if r != 16:
 			_scr.tile(19, r, 21)
 	_scr.fixed_side(19, 15)
+	_scr.fixed_side(19, 17)
 	_t(1, 1, m.name, GameScreen.CYAN)
 	_t(20, 1, "STATUS:", W)
 	_t(27, 1, m.status_name(), G)

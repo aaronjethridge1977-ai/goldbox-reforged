@@ -299,7 +299,7 @@ func tile(col: int, row: int, index: int) -> void:
 
 
 ## A fixed frame's plain upright at a cell whatever its neighbours (Silver Blades' VIEW page: border.pas
-## DrawCharViewFrame draws column 19 before the rule across row 16, which leaves the cell above it a plain upright).
+## DrawCharViewFrame draws column 19 before the rule across row 16, which leaves the cells above and below it plain).
 func fixed_side(col: int, row: int) -> void:
 	var index := int(_fixed.get("side", -1))
 	if index < 0 or index >= _tiles.size():

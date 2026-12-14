@@ -826,9 +826,14 @@ func _draw_list() -> void:
 				else:
 					_scr.text(2, r, "*", GameScreen.WHITE if lit else GameScreen.GREEN)
 	if _mode == "list" and _list_kind == "memorize":
-		_scr.text(1, 18, m.name, GameScreen.CYAN)
-		_scr.text(1, 19, "CAN MEMORIZE:", GameScreen.GREEN)
-		var r := 20
+		# Silver Blades' DisplaySpellSlots (game.json menus memorize_counts_row 18; Talonius' Silver Blades camp.pas,
+		# read only; DOSBox main chat 259, lab data/c259/st259/mem/mem1.png): the counts from row 18, no CAN MEMORIZE:
+		# (the name its PrintCreatureMessage puts on row 18 is written over by the list's label).
+		var r := int(GameData.game().get("menus", {}).get("memorize_counts_row", 0))
+		if r == 0:
+			_scr.text(1, 18, m.name, GameScreen.CYAN)
+			_scr.text(1, 19, "CAN MEMORIZE:", GameScreen.GREEN)
+			r = 20
 		for c in 2:
 			var counts := PackedStringArray()
 			var any := false
