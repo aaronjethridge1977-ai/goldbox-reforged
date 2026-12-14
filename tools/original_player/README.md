@@ -1345,11 +1345,19 @@ Lab: `p23/` (seg17.plan, seg18.plan, `*.seg.out`, `*.cmpdraws.txt`, `band1.cpdif
   squares off: one DBF killed all 11. The black nest: one DBF killed 5 of 6. **The hall's 4th entry** (2 white,
   2 green, 2 black around us; restarts 1-2 lost both clerics in round 1 to the south pair's breaths): won on restart 3
   with buffs from the door square (10,7), the fighters cutting the near ones and a DBF on the west four. **The hall's
-  count goes up once per entry after a step south on an id-6 square** (0x81C9 clears [00A2] when [0032]=4): walk the
-  hall east-west or north, never south, and count 8 (11 dragons) never comes. **The green nest**: 4 green start 15-20
+  count ([0143], read from memory: 5 after the dying dragon) goes up on every step onto an id-6 square from another
+  square** ([00A2] was 0 again one step later): the hall's ring (7-8,6), (6,7), (9,7), (6,8), (9,8), (7-8,9) can't be
+  crossed north-south without two entries, so **count 8 (11 dragons) comes on the next round trip south and back**. **The green nest**: 4 green start 15-20
   squares off in a diagonal corridor and fly in within round 1; try 1 lost the back three, standing together, to their
   cloud breaths; **try 2 won clean: DBF at range, the clerics moved apart (mv.py) in round 1, a second DBF** on the two
   that came in. SE quarter: search (LOOK) at (12,9) and (13,11) for the hidden east doors; (13,9) is a rest room.
+- **Modthryth and the dracoliches** (id 9, behind the four-lock door at (8,2): USE KEYS): Modthryth is a BLACK MAGE
+  (57 HP; Death Spell, Feeblemind, Cloud Kill, Ice Storm, Lightning Bolt) standing next to our front: KELVAN and GARRET
+  cut him down in round 1; the dracoliches (80 HP; Charm Person: ALWYN charmed, TOMAS's Dispel Magic freed her) took a
+  DBF and the fighters; **Power Word Kill did nothing to a 25-HP dracolich**. Nobody down. Money shared (1,000
+  platinum, 400 gems, 16 jewellery). Mind Blank camp-cast on NESSA took (effect 123, 1,440 minutes).
+- **Training put off:** GARRET, TOMAS and ALWYN purple after the dracolich; the Steading is a round trip through the
+  hall (count 8: 11 dragons): board request to the Lead; the party went on through the gate (7,0).
 - **For the Coach:** a DBF/Fireball aim at a square the caster can't see shows only '(USE CURSOR KEYS) EXIT' (no
   TARGET): `@group` should pick a centre the caster sees; fight.py's touch cures still miss (cured by hand: MOVE next to
   the member, CAST HEAL, MANUAL, the arrow, TARGET).
