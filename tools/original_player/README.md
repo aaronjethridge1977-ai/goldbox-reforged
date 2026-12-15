@@ -8115,3 +8115,13 @@ open
 - **Found (*seen*): the saves bytes don't hold an edit.** In `p193_cured` (written by the game) 0x132-0x136 were already the
   real values: the game recomputes saving throws from class and level on load, so the edited pass ran on real saves
   (why Bits o' Moander still stoned three). hpMax and spellResistance did hold.
+
+- **Then on real stats, out of the Web (stretch 11's end):** 84 (13,4) stairs YES -> 82; PfE x4 in camp; walk.py 7 15;
+  MOVE, face S, a step: "LEAVE THE PARLOR?" YES = site 5; MOVE = overland (34,1); `ovto.sh 4 13`: spiders in the
+  distance at (25,1): **FLEE worked** ("YOU SLIP BY"); two Pets of Kalistes at (21,1): ATTACK, won clean in 16 turns
+  (`est_pets193.txt`, fight log `fpets1.log`: NESSA Hold Monsters x2, Slay Living from both clerics, melee on the held);
+  site 0 YES = 83 (7,9), saved `p193_site0`; walk.py 8 4 --avoid "6,6 7,6 9,6": the Black Pool YES -> Elminster
+  ("THE CRYSTAL RING! THIS IS WELL, INDEED!", journal 82). **Storm was not in the party at Limbo and nothing asked.**
+  TRAIN (train.py --names HALDOR,GARRET): HALDOR F23, GARRET F25; `opx._light('BEGIN ADVENTURING')` + Return back to
+  Elminster's menu; REST = camp; rest.py kal.loadout --full; **saved `pools/p193_limbo_ring` = slot H**. Film
+  `p193/film_out_a.mp4` (554 s; restore.sh's boot ends a running film: start the film after the boot).
