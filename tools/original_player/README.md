@@ -8055,3 +8055,18 @@ open
   row 18): he takes (28,17) instead.
 - Difficulty: byte 0x26 of SAVGAM?.PTY (1-5, Novice..Champion; scales monster HP by (L+1)/4): 3 in every lab save and
   in Jeremy's GOG saves.
+
+## Player 189 (2026-12-14; the Lead's 22:02-22:47 notes): the Kalistes film; Power Word Kill; 14 tries, held
+
+- Lab `~/gbr/player_lab/p189/` (ledger `p189.csv`; estimate `est_kalistes4.txt`, "Player 189"). **Films:**
+  `filmrec.py OUT.mp4 SECONDS [FPS]` grabs the screen with XGetImage (keys._xgrab) and pipes it to ffmpeg (libx264);
+  **ffmpeg's own x11grab reads a stale Xvfb frame here (and fails on the pointer without `-draw_mouse 0`): don't use it.**
+  `FILM=film_kN.mp4 [FILMT=s]` on `kloop8.sh` starts the recorder after the door save loads (retry.sh restarts Xvfb, which
+  kills a recorder started before it). `kill -INT $(cat film.pid)` ends it; wait a few seconds for the file to close.
+- `MKPLAN=mkplan9.py` on `kloop8.sh`: Jeremy's line plus NESSA's **Power Word Kill** on Kalistes (#7) in round 1 and in
+  every later call until one lands (`aim PWK ->` in the k log). **fightx.py:** PWK aims only KALISTES, else a PET OF
+  KALISTES, and only with TARGET on row 24 (k60: '#7' is no name and fell back to a champion; k62: a pet out of reach).
+  An aborted spell keeps the caster's turn (NESSA went on to DBF).
+- **kloop8.sh queues NEUTRALIZE POISON on a poison death: it is camp-only (the Lead's 22:46, rebuild whenCast 0)**, so the
+  call stalls: drop it in the next plan (a poisoned member is out for the fight, cured in camp).
+- cause.py names a storm by the last actor on the screen: "X attacks" there is often an Ice Storm resolving.
