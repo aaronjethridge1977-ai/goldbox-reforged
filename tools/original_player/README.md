@@ -8533,3 +8533,20 @@ open
   Hold Person x3, PWK, Magic Missile, fighters: **won, nobody down** (ALWYN 43/96 worst). [0251] = 14 (bit 8).
   Pile: +2 banded, slings, flails, bracers (AC 6), staves, cloaks, robes; 9 darts +2 to NESSA (no weapon readied).
   Film `films/p205_fountain.mp4`. Save `p205_fountain` (slot H, (1,8) W).
+- **Leaving the fountain room fires the formed circle, any exit** (block 67 9013: [00A1] = 1 and [024F] bit 32 clear;
+  seen from (1,8) E into (2,8) and from (1,8) N into (1,7)); the room's other sides ((1,9) E, (0,8) N) are walls. So the
+  fountain and the circle are one stretch: rest before the fountain. (0,9) event 5 ("THE CLERICS LEFT A FEW THINGS
+  BEHIND", [024F] bit 64): boots +2 (GARRET), a cleric scroll (TOMAS), 3 jewelry; mace +2, sling, staff left.
+- **Block 67's rest wanderers come in a fixed order** (8407: [00A7] counts 0-7, each entry from tables 9923/9929/992F;
+  a new seed doesn't change the band): 1st a greater otyugh, a great margoyle, 4 otyughs (melee, easy); 2nd a
+  swordsman, a Bit o' Moander and **4 Moander cultists** (Hold Person, Cause Critical: lost twice inside the fountain
+  room, KELVAN held then cut down, NESSA Cause-ed, ALWYN killed at 2 and 11 before his own cure). Their band is next
+  ([00A7] = 1 at `p205_fount2`).
+- **The circle won** (est_circle): from `p205_fount2` (HP full after the otyughs' broken rest; NESSA without Globe,
+  PWK, Mirror Image), camp at (1,8): Minor Globe, Bless; door save `p205_circledoor`; (1,8) N. The nest at (18-24,5-8),
+  ours at (26-29,13-14): Silence 15' x2 on the mages (TOMAS, ALWYN), Entangle, **DBF x2** (NESSA) killed all six
+  mages, the elementals and champions; Hold Person / Monsters on the rest. **Won, nobody down** (GARRET 20/138 after
+  walking back past the elementals, Shal 16/104 ran in alone). Film `films/p205_circle.mp4`. Save `p205_circle`.
+- fight.py: a cure cast at a member that walked off left the aim open ('no target'): aimed by hand (the cursor
+  starts at the caster's view centre; arrows, T). The fighters walk into the foes by default (GARRET took 3 free
+  blows walking back).
