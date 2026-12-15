@@ -8037,3 +8037,21 @@ open
   with no CAST (hit before his turn: the game's rule) walks to his square instead of guarding in the block.
 - The grid of the battle room: `~/gbr/player_lab/kal_grid.txt` (terrain.py's window x12-41, y3-22).
 - The second egg square (2,10) gives the same battlefield as (2,6).
+
+## Player 188 (2026-12-14; the Lead's 20:59-21:55 notes, Jeremy's line): Kalistes, 23 tries, not won
+
+- Lab `~/gbr/player_lab/p188/` (ledger `p188.csv`; estimate `est_kalistes4.txt`, "Player 188"). **Jeremy's line:**
+  `LOOP=kloop8.sh KT=270 TAG=... ./kmany.sh N 1` (one try a call, `timeout 285`): `kloop8.sh N` loads the door, new
+  seed, DESTROY, then up to 20 fightx calls, each plan rebuilt by `mkplan8.py N CALL stN.txt` from the watch log (south
+  wizards #20 #17 alive -> clerics Slay Living; then Blade Barrier at (29,14) and (32,14); heals on dying or under-half
+  members first; NESSA DBF north (21,7) until #15 #18 #21 are dead, east (34,12) when the north is refused, then Meteor
+  Swarm). `C0=K ./kloop8.sh N` resumes try N at call K. Number new tries from 50 (rw1-21 hold Player 187's logs).
+  "The party has been destroyed" is caught (rwN.log's "FOR THE PARTY").
+- **fightx.py additions:** `MVA:x,y|x2,y2` walks to the first reachable square, then strikes; `HOLD` strikes an adjacent
+  foe, else guards (the line holds); `SELFHEAL=TOMAS,ALWYN`: a cleric under half at his own turn (with CAST) heals himself
+  first. **A plan's strategy= text must not hold ';'** (the plan splits on it: every later call died at once in k1).
+- `cause.py N [N...]`: round 1 from a watch log: every HP loss of ours with its source and square, and who hadn't moved.
+- Jeremy's line: KELVAN's (33,17) is sealed once NESSA (32,16) and ALWYN (32,17) stand (walls (33,16), (34,17); foes on
+  row 18): he takes (28,17) instead.
+- Difficulty: byte 0x26 of SAVGAM?.PTY (1-5, Novice..Champion; scales monster HP by (L+1)/4): 3 in every lab save and
+  in Jeremy's GOG saves.
