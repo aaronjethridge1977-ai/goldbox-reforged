@@ -8419,3 +8419,22 @@ open
   Spells left: TOMAS Heal 1, CSW 1, Prayer 4, Blade Barrier 4, Slay Living 5, Hold Person 1; ALWYN Silence 2, CSW 2,
   Blade Barrier 3, Slay Living 6, no Heal, no Prayer; NESSA Fireball, Meteor Swarm 2, Death Spell, Cloud Kill,
   Stinking Cloud 2, Confusion, Slow, Hold Person 1, Power Word Kill/Blind; KELVAN Magic Missile, Entangle.
+
+## Player 202 (2026-12-15): rest set aside, the shrine won by turning
+
+- Lab `~/gbr/player_lab/p202` (p201 without films or logs; ledger `p202.csv`; symlinks kept). Films `p202/films/p202_a..d.mp4`.
+- **Rest first, tried at (5,12), (5,11), (5,10): every rest broke at 00:35-00:37 into the rest.** At (5,12): a bit + 2
+  walking trees (won clean), then a bit + 4 Moander cultists (Silence @group at (30,13) on their row; won clean;
+  `p202_rest2`). **The installed fight.py skipped the first foe in the roster (the bit)**: Coach 12's staged copy
+  (`../coach3/shared_next/fight.py`) used from then on. Then three caster nests placed touching the party's N side,
+  all lost: Banite cleric + 7 Black Mages (one Silence, a save each; NESSA dying, reloaded), F K assassin + 6 Red Mages
+  (**fight.py's `@AT:X,Y` aims on empty squares behind the mages were refused** ("no target"); ALWYN and SHAL dead),
+  Black Mages again (`@group` aims worked, ALWYN hit before her Silence; KELVAN and ALWYN dead). Three losses in a row:
+  rest set aside (estimates `est_rest2.txt`, `est_rest3.txt`, `est_mages2.txt`).
+- **The shrine (event 32, (6,12)) from `p202_rest2`:** camp CLW x9, PfE x4, Mirror Image NESSA/KELVAN, Barkskin, Bless;
+  `p202_shrinedoor`; E. **4 vampires, 3 wraiths, 4 wights, 2 vampire clerics** (foesheet: all drainers) in three
+  knots (5 on us, 4 NW, 4 SE). **TOMAS's and ALWYN's TURN in round 1 ended the fight**: wraiths and wights destroyed
+  (status 8), the vampires and clerics fled (status 3); "CONTINUE BATTLE?" NO; "CORPSES ARE FROZEN IN DEATH". Won clean.
+- **The sanctum (7,12): "OPEN THEM?" YES: "IMPALED BY LIGHT, EVIL SHADES WAIL AND PERISH"** (the fled vampires):
+  10,266 XP each and the pile: +4 chain (34), +4 shield (37), +4 ring mail (32), +4 helm (41). Took the helm (TOMAS:
+  no helm) and the shield (ALWYN: none); the armours don't beat the party's plate/banded: left. Save `p202_shrine`.
