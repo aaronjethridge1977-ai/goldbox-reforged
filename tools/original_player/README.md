@@ -8125,3 +8125,31 @@ open
   TRAIN (train.py --names HALDOR,GARRET): HALDOR F23, GARRET F25; `opx._light('BEGIN ADVENTURING')` + Return back to
   Elminster's menu; REST = camp; rest.py kal.loadout --full; **saved `pools/p193_limbo_ring` = slot H**. Film
   `p193/film_out_a.mp4` (554 s; restore.sh's boot ends a running film: start the film after the boot).
+
+## Player 194 (2026-12-15; stretch 12 begun: out of Limbo into Myth Drannor)
+
+- Lab `~/gbr/player_lab/p194/` (p193's, no films; ledger `p194.csv`). Route **`p194/route12.md`** (Cluebook pp.49-56,
+  pdf pages 27-29; the map read at 150 dpi). New: `stash.py` (a pile or Elminster's storage with true names),
+  `md.loadout` (Detect Magic x2 per cleric, Stone to Flesh x2). **`take.py` fixed**: the storage/pile list's last page
+  shows the final 22 items (overlapping the page before), so an item there was taken one row off (HALDOR got a
+  Scimitar +4 and Boots instead of a Helm and a Ring); the row is now `k - (len - 22)` on the last page.
+- **Limbo -> REALMS destroys every plus item carried** (*seen*, b18 86DE GOSUB 96D6): the Web's pickups and whatever
+  Realms gear went in readied. Drow chain and swords survived (their types are kept). Elminster's storage (stored by
+  Players 169-175: 91 items) comes back at "YE MAY PICK UP WHAT YE HAVE STORED": retaken with `take.py --storage`,
+  readied with `loadout.py --items`. AC: HALDOR -17, TOMAS -12, KELVAN -11, GARRET -10, ALWYN -5, NESSA -2. The camp
+  can't drop a memorized spell: cast Bless twice per cleric in camp to free two 1st slots for Detect Magic.
+- **The Realms overland's site table** (*code*, ECL1 block 17, rows at 0x99B0 + 38y, value - 10 = 0-based index into
+  81AF's ON_GOTO): **Myth Drannor 0x19 at (0-1,13-14)**, **the Red Tower 0x1A at (5,10) and (5,11)** ("YOU REGARD AN
+  OMINOUS SCENE", journal 99, "DO YOU ENTER?": NO for now), 0x1F a hut village at (3,9). Arrival from Limbo: (1,6).
+- **Wandering, (4,11): 8 evil knights + 8 evil champions** (TALK = fight): won, nobody lost; 4 fled. NESSA started
+  beside the west knot and fell to 1 HP: TOMAS's first two HEALs on her did nothing (cast, aimed at her square; she
+  was hit between), the third worked; Hold Person landed on about half the knights. Loot: Helms +1 x3 taken.
+- **Myth Drannor (ECL 66):** Nacacia at the glen: YES = XP, then **Blessed Bolts x4, Bolts +4, Light Crossbow +4 at
+  once** (not at the end as the Cluebook says) and she joins (NACACIA AC -1, 90 HP); the party enters at (15,4).
+  Block 66's tags (`evmap.py`; handler = the tag's 0-based entry of 8B2B's ON_GOTO): 2 the "elf" at (10,7) (DETECT
+  MAGIC / APPROACH / CHARGE), 3 spectres x6 + the grave (3,10), 4 dragged (13,6), 5 rakshasas x8 + 3 + 3 (8-9,4), 6
+  archery stash (15,9), 7 rakshasas x5 + 1 over the knights (14,1-2), 8 the "knight" in the alcove (4,6), 9 the
+  drained knight (7,15)/(9,15): 5 + 3 + 1 + 5, 11 ambush (1,3) and 10 (14,14), 12 Nacacia's sobs (2,9): STAND HER UP,
+  13 Banites: 7 rakshasas + 9 (3,14), 15 the Maharajah (5,1): DISPEL EVIL / SMASH GLOBES / ATTACK (smash = 750 XP, no
+  fight), 17 rest rooms (2-3,0-1) and (6-9,11-13). **Saved `pools/p194_md_in` = slot H** at (14,3) (the "narrow
+  passage, single file" prompt toward tag 7 answered NO). Film `p194/film_md_a.mp4`. Stopped at the context line.
