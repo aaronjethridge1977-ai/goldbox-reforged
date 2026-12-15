@@ -8095,3 +8095,10 @@ open
   start (34,13). Cause open.
 - **Kalistes parked** (Jeremy's policy, the Lead's 07:30): `player_lab/kalistes_handoff.md` (copy in p191) gathers
   saves, ledgers, films, findings and next steps for a Hard Fights lane.
+
+- **The edited pass (Player 192, the Lead's 07:32):** `cheat.py SRC DST` copies kept save SRC to DST and sets members
+  1-6's hpMax (0xB2) and hpCur (508) to 255, saves[0..4] (0x132-0x136) to 2, spellResistance (491) to 255, writing the
+  originals to `cheat_orig_DST.json` (offsets: the rebuild's TCharRecord, read only; CheckSpellResistance: chance =
+  resist + (11 - caster level) x 5). `CHEAT=1` on mkplan11.py: fighters MELEE, 'hurt' = under 60 HP. Door
+  `p192_cheatdoor`; result `p192_cheat_ring` (the Ring, three stoned). **Bits o' Moander's hit turns to stone through
+  saves of 2.** After the last foe, 'CONTINUE BATTLE? YES' keeps the round open: a cleric can still heal (NESSA 1 -> 253).
