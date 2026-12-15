@@ -8391,3 +8391,31 @@ open
   the shrine is spent. **(7,12) (event 33, the sanctum behind the idol, its only door W to (6,12)): "OPEN THEM?" YES:
   the treasure (the Cluebook's +4 helm, ring mail, shield, chain).** Level 8's stair walls: (2,10) W (up by the facing
   rule) and (11,10) E (down).
+
+## Player 201 (2026-12-15): level 8's way west to the shrine
+
+- Lab `~/gbr/player_lab/p201` (p200 without films or logs; ledger `p201.csv`; symlinks kept). Film `films/p201_a.mp4`.
+- **Level 8's route west is forced:** from the army's room (10,10) the only way to (5,12) (the shrine), (3,11) (the
+  sortie) and (2,10) (the stair) is S to (10,11), E (12,11), S **(12,13) room 8**, S (12,14), W **(10,14) event 22**,
+  W (8,14), then N (8,10), W, S (5,12). Player 200's `--avoid` list (12,12 12,13 10,13 10,14 8,14 ...) gives NO ROUTE.
+- **Room 8 (event 13, (12-13,13)): sets [022D] = 6 and NEW_ECL 76** (script 76's "AN EVIL CLERIC LECTURES HIS TROOPS",
+  ATTACK / GO / LISTEN; LISTEN up to 3 times, the third "WHO'S THERE?" fights; GO sets [022D] = 5: back in 70, "YOU LEAVE
+  QUIETLY", a RANDOM 8 against [017A], else "YET SOMEHOW THEY HEAR YOU!" and the fight; a quiet exit moves the party
+  back a square, the event spent). **GO was heard both times** (seeds differ). The fight: 8 swordsmen (68), 4 evil
+  knights (99), 2 Banite clerics (60), the swordsmen's row touching ours, a wall behind us (as level 2's 14 for
+  Player 198). Try 1 (Hold Person x2: both saved; melee drifted east): ALWYN dead in round 2. **Try 2 won**
+  (`p201_8door`: TOMAS CSW and Heals in camp, KELVAN Mirror Image; NESSA's **Delayed Blast @group: fight.py put it at
+  (28,16), no member within 2: the 4 knights and a cleric died**; TOMAS Silence on a cleric, ALWYN Prayer, KELVAN
+  Entangle; melee): TOMAS unconscious (status 4, not dead), healed after. 10,233 XP each. Loot common: left.
+- **Event 22 at (10,13)/(10,14) ("MORE MOANDER BERSERKERS!", script 70 8EE4)** fires when [0173] bit 2 is set (room 12's
+  cultists, Player 199; read 0x43): 2 bits o' Moander + 5 Moander cultists, the cultists' knot W of us at (24-25,10-12),
+  one among us. Try 1: TOMAS dead (his plan ran out and fight.py's melee walked him to the cultists). **Try 2 won clean**
+  (`p201_22door`: Silence at (24,11) covered the knot (KELVAN at (26,11) outside), Prayer, Hold Person, Cone of Cold,
+  fighters on the cultist among us, every caster GUARD after the spells; ALWYN Heal on TOMAS at 4). 6,395 XP.
+- (8,14): a fight with 3 walking trees + a bit, no text (the drow, event 36, are spent: [0172] bit 32 set on level 3):
+  won clean, 4,412 XP.
+- Saves: `p201_8door`, `p201_8`, `p201_22door`, `p201_22`, **`p201_shrinedoor` (slot H: (5,12) facing N)**.
+  Party: TOMAS 81, HALDOR 145, GARRET 73/138, KELVAN 95, ALWYN 92, NESSA 45/67, SHAL 53/104; 12 levels waiting.
+  Spells left: TOMAS Heal 1, CSW 1, Prayer 4, Blade Barrier 4, Slay Living 5, Hold Person 1; ALWYN Silence 2, CSW 2,
+  Blade Barrier 3, Slay Living 6, no Heal, no Prayer; NESSA Fireball, Meteor Swarm 2, Death Spell, Cloud Kill,
+  Stinking Cloud 2, Confusion, Slow, Hold Person 1, Power Word Kill/Blind; KELVAN Magic Missile, Entangle.
