@@ -8595,3 +8595,27 @@ open
   spent). Next: rest at (11,15), then Marcus (event 3).
 - Ledger `p206.csv`: 5 fights won (one a reload for Shal's death), 4 round-1 restarts (the Red Wizards' manufactory), 3
   rests at 0% squares. No code-change difference.
+
+## Player 207 (2026-12-15): Marcus won
+
+- Lab `~/gbr/player_lab/p207` (p206 without films or logs; ledger `p207.csv`; `castat.py` patched for Coach 13's
+  fight.py: `hold=''`, `walk=False`). Script listings `ecl67.txt`, `ecl77.txt` (tools/ecl.py dis --pools).
+- Walked (9,13) -> (11,15) through (10,14) (event 8: the Black Mages' return needs [009B] = 1; it was 0) and rested
+  full (`p207_rested1`). Event 31 ((3,12), (3,14), (1,12)) is past the ON_GOTO's 31 entries: it falls into 8362
+  (Shal's low-HP line), harmless. Event 21 with bit 32 set and [009C] = 0: "TORN BEASTS", harmless.
+- **Marcus** (est_marcus): event 3 = 85DF: [0251] = 255 -> [022D] = 3 -> NEW_ECL 77, ON_GOSUB 3 = 835C: four COMBATs
+  in a row, no question, no rest: (1) 5 spectres + a banshee; (2) 4 Minions of Bane, a Bit, 2 Banite clerics, a
+  cultist; (3) 4 Evil Champions, 3 Fire Knife assassins, 2 Red Mages, a cultist (treasure); (4) Marcus (cleric 13:
+  Energy Drain, Flesh to Stone, Harm), 2 Black Mages, 3 minions (treasure). Losing or fleeing any -> 8706.
+  Camp at (2,13): Globe, Prayer, Protection from Evil 10', Bless; door save `p207_mdoor`; (2,13) W.
+- Try 1: won, but GARRET died in wave 4 (entered at 43/138 between two minions) and Marcus drained KELVAN: reloaded.
+- **Try 2 won with nobody down** (film `films/p207_marcus_t2.mp4`): wave 1 TOMAS + ALWYN TURN (all 5 spectres fled;
+  CONTINUE BATTLE? NO ends it as won); wave 2 DBF @AT:34,12 (both Banites dead), Silence + Hold Person, Hold Monsters
+  held the Bit; wave 3 DBF @AT:20,12 and @AT:32,19 (both knots, 10 foes), Silence on each Red Mage; Shal ran into the
+  south knot (1 HP): held the foes round her, TOMAS walked to her and Healed her in the CONTINUE BATTLE? YES round;
+  wave 4 DBF @AT:20,12 (west mage + minion dead, Marcus 32), Hold Person the near mage, ALWYN Heal GARRET 35 -> 137,
+  melee. **[0250] = 1: "SHAL AND PETRA MEET", 1,500 XP; "GO TO THE TEMPLE WITHOUT DELAY".** Taken: Ring +3 (NESSA,
+  type 59: Ring of Wizardry?), the two type-66 "Darts" worth 1,500 (TOMAS; the Elixir of Youth?), Mace +4 (ALWYN),
+  Cloak +1 (GARRET). **Slot H = `p207_marcus`** (level 11 (1,13) S; spells mostly spent; KELVAN 87, NESSA 51).
+- fight.py's touch Heal found no target three times (a diagonal neighbour; Shal as target): castat.py worked (board,
+  to the Coach). No code-change difference. Next: the Vessel (event 7 at (13,9), 895F -> NEW_ECL 75).
