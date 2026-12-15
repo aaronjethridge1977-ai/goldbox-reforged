@@ -8084,3 +8084,14 @@ open
   1 (28,13), 2 (27,12), 3 (29,14), 4 (30,13), 5 (29,12), 6 (31,14).
 - Saves: `p190_fbdoor` (5 Fireballs, 4th Mind Blank memorized), `p190_mbdoor` (+ Mind Blank on KELVAN),
   `p190_orderdoor` (+ the order) = slot H.
+
+## Player 192 (2026-12-15; the Lead's 07:18 (b), then 07:30: Kalistes parked)
+
+- `mkplan11.py` (the south line of Players 188-189 with NESSA's PWK from her start (29,12), then walk (32,16) + Mirror
+  Image, DBF north, Fireballs on GROUP, one Meteor Swarm, one Heal each and Stone to Flesh kept); `t3.sh N`: one filmed
+  try, closes the film (`kill -INT` the recorder; t.sh/t2.sh relied on the next try's Xvfb restart, so a try's own film
+  was unreadable, 'moov atom not found', until then). 5 tries k95-k99 (`p191/p191.csv`), not won.
+- **PWK on a Kalistes who has moved did nothing** (k95 k96 k98, films; TARGET shown, T pressed); it slew her only at her
+  start (34,13). Cause open.
+- **Kalistes parked** (Jeremy's policy, the Lead's 07:30): `player_lab/kalistes_handoff.md` (copy in p191) gathers
+  saves, ledgers, films, findings and next steps for a Hard Fights lane.
