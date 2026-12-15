@@ -8619,3 +8619,22 @@ open
   Cloak +1 (GARRET). **Slot H = `p207_marcus`** (level 11 (1,13) S; spells mostly spent; KELVAN 87, NESSA 51).
 - fight.py's touch Heal found no target three times (a diagonal neighbour; Shal as target): castat.py worked (board,
   to the Coach). No code-change difference. Next: the Vessel (event 7 at (13,9), 895F -> NEW_ECL 75).
+
+## Player 208 (2026-12-15): the Vessel, Limbo, into Moander
+
+- Lab `~/gbr/player_lab/p208` (p207 without films or logs; ledger `p208.csv`). Listings `ecl75.txt`, `ecl18.txt`.
+- **The tower's clock** (*code*, block 67 on move 0x8119-0x813D, table 0x9935 = 13, 23, 31, 36, 40, 43; [00AE] the steps
+  since Marcus (zeroed at 77's 0x85BE), [00AD] the shudders): at those step counts THE TOWER SHUDDERS, then at the sixth
+  it crumbles (DAMAGE to all). **No rest clock**: resting doesn't count; after Marcus the rest handler sets [002B] = 1
+  (breaks at once). Seen: no shudder by step 15 (the increment after GOSUB 0x9854 seems gated by its last compare);
+  19 steps (1,14) -> (11,11) temple (journal 56) -> (13,9) the Vessel: no fight on the way.
+- **The Vessel (block 75)**: no fight. 'JUMP ON, YOU FOOLS!' JUMP / WAIT (three WAITs: the tower falls on you); JUMP
+  -> Shal joins, the tower falls, the ichor ebbs -> **Limbo (block 18)**: Shal's thanks, **the vorpal long sword**
+  (type 73, shows LONG SWORD +3; HALDOR readied it), Shal leaves. Elminster: HEAL TRAIN STORAGE REST MOVE ON.
+- Trained in Limbo (all; NESSA learnt Monster Summoning), rested full (NESSA's 6th-9th all memorized here: not
+  Player 175's 5th-level limit), `moander.loadout` (+1 DBF slot, +PWB, the clerics +1 Heal).
+- **Moander costs the kit** (*code*, b18 0x874D -> 0x96D6): from the Realms side ([00A2] = 0) the gate takes every
+  item with a plus except types 65 and 73. So **all 60 magic items deposited** with Elminster (`storage.py deposit`;
+  back with `storage.py take "0:13 1:10 2:10 3:9 4:10 5:8"`, lab `stored_limbo.txt`). Kept: the vorpal sword, NESSA's
+  Ring +10 (type 65; the Ring +3 type 59 from Marcus is not the Ring of Wizardry: stored). Saves `p208_limbo`
+  (before the rest), `p208_stored` (camp, rested, stored).
