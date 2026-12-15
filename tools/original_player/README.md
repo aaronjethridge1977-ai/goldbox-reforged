@@ -8153,3 +8153,33 @@ open
   13 Banites: 7 rakshasas + 9 (3,14), 15 the Maharajah (5,1): DISPEL EVIL / SMASH GLOBES / ATTACK (smash = 750 XP, no
   fight), 17 rest rooms (2-3,0-1) and (6-9,11-13). **Saved `pools/p194_md_in` = slot H** at (14,3) (the "narrow
   passage, single file" prompt toward tag 7 answered NO). Film `p194/film_md_a.mp4`. Stopped at the context line.
+
+## Player 195 (2026-12-15; Myth Drannor begun on the edited branch, then switched to Jeremy's own Kalistes win)
+
+- Lab `~/gbr/player_lab/p195/` (p194's, no films or logs; ledger `p195.csv`). `player_lab/kalistes_handoff.md` gets
+  **Jeremy's solution** (the Lead's 08:43: fighters charge Kalistes, dead in round 2; Hold Person/Monsters on the
+  wizards and champions; kill the pet at the back; Blade Barriers so one foe at a time comes from W and S; DBF on the
+  south group; then the rest; 47,700 XP each) and the 08:14 note.
+- **The edited branch in Myth Drannor (before the switch):** tag 7 (14,1-2) rakshasas x5 + a rukh won clean (Meteor
+  Swarm on the line, melee); tag 6 (15,9) SEARCH: blessed bolts x4, Bolts +4 (KELVAN), Composite Long Bow +3 and Arrows
+  +4 (GARRET), Light Crossbow +3 (HALDOR); wandering dracolisks x4 + basilisks x3 at (6,15) won clean (Slay Living x2,
+  DBF, melee; nobody stoned); **tag 9 (7-9,15): 5 rakshasas + 3 rukhs + a rajah against us with 5 Myth Knights on our
+  side** (ATTACK ALLY refused: `--ally "NACACIA,MYTH KNIGHT"`): try 1 met on the walk unrested (no Meteor Swarm left:
+  fight.py dropped the item silently) and lost the clerics to 4-8 HP in two rounds of Fireball/Lightning/Ice Storm:
+  reloaded; try 2 rested, Globe on NESSA, Prayer + Bless from camp, one Meteor Swarm on the knot clear of the knights:
+  won clean. Tag 5 (8-9,4): **we start mixed into 8 rakshasas with 3 rukhs behind** (no area spell possible): the
+  clerics fell to 4/8 HP in round 1; dropped for the Lead's 08:59 switch. Branch backup `pools/p195_md_rest2` (rested
+  at 17 (7,12), tags 6, 7, 9 done).
+- **Switched to Jeremy's slot J** (`pools/jeremy_J_pastkalistes_1215_0859`, the Lead's 08:59). **Renaming the J files
+  to H didn't load** (LOAD WHICH GAME: H returned to the main menu with no party); copied as J and booted J: fine.
+  FIX healed everyone; saved `p195_j_healed`. **Jeremy's party against the edited pass (`p193_pastkalistes`):** the
+  same levels (HALDOR F22, GARRET F24 waiting 1 each; KELVAN R21, TOMAS C25, ALWYN C25, NESSA MU22); XP HALDOR, KELVAN,
+  ALWYN +64,949 each, GARRET, TOMAS, NESSA -14,361 each (Jeremy's share went to all six; the edited pass had STORM as a
+  seventh); **no STORM**; order HALDOR GARRET KELVAN TOMAS ALWYN NESSA; kit (`p195/kit_jeremy.txt`): drow chain and
+  swords readied, Elfin Chain +4 on both clerics, Bracers AC 4 x5, Ring of Wizardry on NESSA, Mirrors x3, a vault of
+  5,745 bytes (ours 3,414).
+- **Out of the Web on Jeremy's party:** rested at 84 (2,6) (`kal.loadout`), stairs, the parlor, the overland: three
+  drow patrols caught us (FLEE refused): 2 priestesses, 3 priests, 2 sorcerors, each won clean with Hold Person /
+  Hold Monsters then melee (GARRET held once: Dispel); the loot left (plus items die at Limbo; coins shared); spiders:
+  FLEE worked. Site 0 (`p195_j_site0`), the Black Pool, Elminster: the Crystal Ring (journal 82); TRAIN: HALDOR F23,
+  GARRET F25. **Saved `pools/p195_j_limbo_ring` = slot H** (Elminster's menu).
