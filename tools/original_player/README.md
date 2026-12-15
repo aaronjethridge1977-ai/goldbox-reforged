@@ -8550,3 +8550,7 @@ open
 - fight.py: a cure cast at a member that walked off left the aim open ('no target'): aimed by hand (the cursor
   starts at the caster's view centre; arrows, T). The fighters walk into the foes by default (GARRET took 3 free
   blows walking back).
+- Rested at (5,9) after the circle (0%, unbroken): all full. **Slot H = `p205_rested2`** (level 10 (5,9); [0251] = 14,
+  [024F] = 120, [00A7] = 1: the cultist band is the next wanderer). Left for Marcus: bits 1, 16, 32, 64, 128.
+- Ledger `p205.csv`: the fountain won; the circle 2 restarts then won; rests: 1 at (5,9) ok, 3 broken inside the
+  fountain room (2 lost to the cultist band, reloads), 1 at (5,9) ok. No code-change difference.
