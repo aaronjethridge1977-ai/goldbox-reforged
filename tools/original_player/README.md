@@ -8521,3 +8521,15 @@ open
   8 at worst, healed to 22; ALWYN 37). [0251] = 6, [00AF] = 1. fight.py's danger stop needed `--danger 0` for NESSA's PWK
   at 8 HP (the last mage). Film `films/p204_loft1.mp4`. **Slot H = `p204_loft1`** (level 10 (1,5) N; hurt: ALWYN 37,
   NESSA 22, TOMAS 62, SHAL 66, HALDOR 108).
+
+## Player 205 (2026-12-15): rested at (5,9); the fountain won
+
+- Lab `~/gbr/player_lab/p205` (p204 without films or logs; ledger `p205.csv`; symlinks kept).
+- **Rest at a 0% square:** level 10 (5,9) ([00AA] = 27 on the step), `rest.py tower.loadout --full`: 600 min unbroken,
+  all full (the loadout over-asks: 'no free slot' lines only). Save `p205_rested`.
+- **The fountain (event 16, block 67 8F8E):** reached (5,9) -> (2,7) -> (2,8) S (a blank EXIT prompt on (2,8): Return;
+  no circle) -> turn W (`k.py M Right`) -> (1,8). No question: 2 Bits o' Moander + 3 Black Mages + 2 Banite clerics.
+  Camp at (2,8): NESSA Globe of Invulnerability + Mirror Image, ALWYN Bless; door save `p205_fountdoor`. Hold Monsters,
+  Hold Person x3, PWK, Magic Missile, fighters: **won, nobody down** (ALWYN 43/96 worst). [0251] = 14 (bit 8).
+  Pile: +2 banded, slings, flails, bracers (AC 6), staves, cloaks, robes; 9 darts +2 to NESSA (no weapon readied).
+  Film `films/p205_fountain.mp4`. Save `p205_fountain` (slot H, (1,8) W).
