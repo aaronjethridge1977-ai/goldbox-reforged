@@ -8315,3 +8315,30 @@ open
   of Protection from Evil: Shal, readied), Two-Handed Sword +4 and 2 Javelins +2 (HALDOR). `p198_15`.
 - Saves: `p198_l1` (level 1 at (4,10)), `p198_l2`, `p198_l4`, `p198_l4b`, `p198_l5`, `p198_15door`, `p198_15` (slot H).
   Ledger `p198/p198.csv`; films `p198/film_a..c.mp4`.
+
+## Player 199 (2026-12-15): level 6's way up, level 7's troops, the Pincer
+
+- Lab `~/gbr/player_lab/p199` (p198 without films or logs; ledger `p199.csv`; symlinks kept).
+- **Level 6's up stair is (10,0) facing W** ("THE PATH GOES UP") -> level 7 (10,5) facing W. Not the closet (9,0)
+  (event 24: "A CLOSET", no stair in any wall). (11,1) S is a ramp down ("YOU GO DOWN A RAMP": same block, 71).
+  The only way to (10,0) is through **room 12 (11,4)** (walk.py `--avoid 11,4`: NO ROUTE): "YOU WALK RIGHT INTO SOME
+  SHAMBLING BRUTES": 3 Bits o' Moander, then at once a wave of 4 rogues + 6 Moander cultists (casters, 72 HP) in a knot
+  behind the rogues. Try 1 (Silence x2, NESSA had no Hold Monsters left): NESSA dead. Try 2 (camp buffs at (10,4):
+  Mirror Image and PfE on NESSA, Bless; Silence x2 + **Delayed Blast at (23,11)**): the blast killed 5 cultists and 3
+  rogues, but ALWYN (56 HP after the bits) died. **Try 3: won clean** (ALWYN and NESSA guard in the bits fight; then
+  the blast first, Silence at (25,11) and (27,11)). Loot (+2 banded, +3 tridents, +2 elfin chain...) left. Stairs and
+  stair events have no GEO event number (script 70 checks square and facing).
+- **Level 7 room 7 (1,7): the same 14 waiting troops as level 2** (walk.py routes through it; LEAVE was detected).
+  They stand in a block E of us: **NESSA's Delayed Blast at (31,12) (no member inside) + ALWYN Prayer + Hold Person**
+  breaks them. Try 1 (no buffs): TOMAS dead in round 2. Try 2 (camp heals, Bless, Mirror Image from (0,7); ATTACK): all
+  14 dead but TOMAS dead (struck before his turn: **no CAST once hit**, he couldn't heal himself). **Try 3: party order
+  changed in camp (ALTER, ORDER: TOMAS first, so placing slot 4's exposed corner (28,14) is KELVAN's): won clean**
+  (ALWYN Heal on KELVAN at 25). Loot (+2/+3 common) left.
+- **The Pincer (16/17): won clean as the Cluebook says.** (5,9) E -> (6,9): "WIZARDS COMING... OTHERS BEHIND": TAUNT
+  ("YOU INSULT THE GROUP TO THE WEST"), then at once N into (6,8): "A CLOSET. WAIT HERE?" YES: "WITHIN MOMENTS A BATTLE
+  RAGES!", "THE NOISES FADE AWAY". **The loot was not found:** SEARCH at (5-7,9) gives "YOU RIFLE THEM TO FIND NOTHING"
+  (also after a save and reload). Script 70 (ECL1 block 70, `tools/ecl.py dis ... 70 --pools`, read only): the bodies'
+  loot (9168 "FIND LOOT!", TREASURE at 9181) needs bit 32 of [0173] clear, and both the closet wait (91BA) and the
+  WAIT/fight path (9091) set it first: **the Cluebook's Mage scroll and Wand of Ice Storms can't be had after the
+  duck** (as far as this reading goes). The original's data; our engine runs the same script.
+- Saves: `p199_12door`, `p199_12`, `p199_l7`, `p199_7door`, `p199_7door2`, `p199_7`, `p199_pincer_door`, `p199_17`.
