@@ -8554,3 +8554,26 @@ open
   [024F] = 120, [00A7] = 1: the cultist band is the next wanderer). Left for Marcus: bits 1, 16, 32, 64, 128.
 - Ledger `p205.csv`: the fountain won; the circle 2 restarts then won; rests: 1 at (5,9) ok, 3 broken inside the
   fountain room (2 lost to the cultist band, reloads), 1 at (5,9) ok. No code-change difference.
+
+## Player 206 (2026-12-15): bits 1, 128, 32; level 11
+
+- Lab `~/gbr/player_lab/p206` (p205 without films or logs; ledger `p206.csv`; symlinks kept).
+- **Event numbers:** block 67's ON_GOTO at 82FF takes [00AA] 0-based: event 10 is 8B2A ("CULTISTS CHARGE!", no
+  question), event 9 (15,2) is 8AA2 (the vines question, then falls into 8B2A). Both set [0251] bit 1 before COMBAT.
+- **Bit 1:** `walk.py 10 2` from (11,2) routed through (10,1) (event 10) and started the fight with no buffs and no door
+  save (lesson: always `--avoid` the event square when walking up to it). 1 Bit + 2 swordsmen + 4 cultists + 2 walking
+  trees, scattered among us: DBF @AT on the far knot (cultist + Bit), Hold Monsters, Hold Person x2, Cone of Cold,
+  melee: **won, nobody down** (ALWYN 21/96). [0251] = 15. Pile: +2 banded, +3 tridents, +2 long swords, +1 shields
+  (left: members full). Rested at level 9 (2,0) (0%). Save `p206_vines`.
+- **The cultist wanderer** ([00A7] = 1) came walking, on the first step off (2,0): 4 cultists in a row beside us, the
+  Bit, a swordsman. Silence @AT on two cultists each side (none of our casters inside), Hold Monsters held the Bit at
+  the second cast: won, but **Shal died** (ran in) and TOMAS 2/81 (the swordsman and the Bit): reloaded `p206_vines`
+  (new seed; it hasn't come since).
+- **Up to level 11:** level 9 (11,2) W -> level 10 (10,7); level 10 (11,9) W "THE PATH GOES UP" -> level 11 (10,15).
+- **Bit 128, the diagram:** (13,15) E -> (14,15): the bit is set with the first text; ATTACK / LISTEN / MOVE: MOVE (no
+  fight). Event 12 ((15,14-15), circling it) is the cleric's line: not needed.
+- **Bit 32, the Black Circle's manufactory** (est_bcman): camp at (9,15) (Globe of Invulnerability, Bless; door save
+  `p206_bcdoor`), (9,15) W -> (8,15), ATTACK: 3 Black Mages placed beside our fighters, 2 Bits behind. Silence x2 @AT
+  (TOMAS on (27,13), ALWYN on (25,11)), Hold Monsters, melee: two mages dead in round 1; **won, nobody down** (KELVAN
+  100/114). [0251] = 175. Pile: bracers AC 4 (x2), cloaks +1, staves +2, darts +2 (left). Film `films/p206_bcman.mp4`.
+  Rested at (11,15) (0%): save `p206_rested1`.
