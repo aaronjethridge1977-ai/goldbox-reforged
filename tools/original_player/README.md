@@ -8499,3 +8499,13 @@ open
   full HP, every slot full. After a load [00A8] is 0 (60%) until the party steps: step onto the square, then rest.
 - Saves: `p204_shrine` ((6,12)), **`p204_rested` = slot H** (level 8 (0,10), rested, full).
 - Not tried: the caster nests (no break came). [00A5] still 159.
+- **Up (block 67, "THE WIZARD GATE SLAMS BEHIND YOU"):** level 8 (2,10) W -> level 9 (1,0) W (`p204_l9`). Upper tower map
+  67: level 9 = rows 0-4, level 10 = rows 5-9, level 11 = rows 10-15; stairs are wall type 2: level 9 (11,2) W up ->
+  level 10 (10,7) W ((10,7) E down). Block 67's rest: event 27 squares 0% ((2,0) beside the arrival; (5,9), (11,15)),
+  else 10-30% (period 96), none while [0250] is set.
+- **The Red Wizards' code word (Cluebook upper 5-6; script 67, read then played):** the order matters: event 11 (the
+  antechamber, (12,7) from (12,8) N: "WAIT HERE?" YES, "SAY 'RED.'") **before** event 24 ((13,7), "YOU SURPRISE 2 RED
+  WIZARDS": the fight sets [00B0] = 1); a later step on event 11 sets [00B0] = 2 and the lofts' door (event 4, (14,7))
+  no longer asks. Then (14,7): RAP YES, type RED: block 77 8758, the covens destroy each other, treasure, [0251] bit 2
+  (the Red Wizards disrupted), [00B0] = 3. The 2 wizards: Hold Monsters, Hold Person x2, Magic Missile: won clean.
+  Saves `p204_reddoor`, `p204_rapdoor`, `p204_coven` (slot H, (14,7) E). Film `films/p204_red24.mp4`.
