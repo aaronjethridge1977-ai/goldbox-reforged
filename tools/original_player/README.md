@@ -8270,3 +8270,20 @@ open
   +4 weapon (type 4) readied: no weapon needed). `p197_shal`.
 - **Seen:** fight.py's "no foes left" can stop with the fight still on (foes dying, status 5): GUARD round to the
   CONTINUE BATTLE prompt; an "ATTACK ALLY?" prompt came up on the way (answered NO).
+
+- **The way up from level 0: (9,0) facing W** ("THE PATH GOES UP. GO ON?"; YES: level 1 (7,10)). Stairs are walls of
+  type 2 in block 70: (9,0) W and (10,0) W, (1,0) E, (6,0) W, (13,0) E, (1,4) E, (2,4) W, (10,4) W, (13,4) E, (4,10) W,
+  (7,10) E. Script 70 (on move) keeps the level in [017A] and the arrival squares in tables (read from the block with
+  its 2-byte head): up from level 0 (7,10), 1 (13,0), 2 (1,4), 3 (1,0), 4 (13,4), 5 (1,0) of block 71 (levels 6 on).
+  Levels in block 70: 0 = x 9-15 y 8-15 and row 0; 1 = x 0-8 y 8-15; 2 = x 8-15 y 0-3; 3 = x 0-7 y 4-7; 4 = x 0-7
+  y 0-3; 5 = x 8-15 y 4-7 (the Cluebook's maps at the same coordinates).
+- Shal is an NPC (no TRADE: JOIN instead); the Cluebook: she "recovers her armor and a dagger". She **threw the Dagger
+  +4** in the next fight (it was in the pile; passed by) and her Long Sword came unreadied: check her after fights.
+- Level 1 wanderers: 5 otyughs + a greater (won clean, melee and missiles); at the portico a Bit o' Moander and 2
+  walking trees broke the rest (Hold Monsters on the Bit: won clean). walk.py 7,10 -> 4,12 crossed the Open Hand
+  mosaic (2,11): "BANE'S JOY UPON YOU" (3-7 damage each): `--avoid "2,11"`.
+- **The tower's rest-break encounter: F K assassin (75 HP) + 6 Red Mages (56 HP) placed among the party** (at the
+  closet (4,12) on level 1, and at closet 9 on level 0 after one clean rest there). Try 1 (Hold Person/Hold Monsters on
+  the mages: one held; fireballs: KELVAN, ALWYN, SHAL dying by round 3); try 2 (`est_mages.txt`: Silence 15' on both
+  mage knots): **the assassin killed TOMAS (81 HP) on turn 2** before he cast. Both reloaded to `p197_shal`.
+  Ledger `p197/p197.csv`; films `p197/film_a..c.mp4`.
