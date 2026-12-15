@@ -8586,3 +8586,12 @@ open
   Banite + Bit), Silence @AT on each mage, Hold Monsters on the Bits, fighters held in line in round 1 (Coach 13's
   `--hold all`), then let go: Shal 89/104 worst. [0251] = 191. Film `films/p206_redman.mp4`. Rested at (11,15): save
   `p206_rested2`.
+- **Bit 64, the cult** (est_cult20; event 20, (9,13) from (9,14) N, the bit set on entry): camp at (9,14) (Globe,
+  Mirror Image, Prayer, Bless; door save `p206_cultdoor`). 10 cultists + a Banite: five in a line against us, six in a
+  knot at (31-35,10-14): **DBF @AT:33,12 killed all six**; Hold Person x4 and melee on the line. ALWYN and Shal fell
+  (dying; unconscious at the end); fight.py won't cure with no foe standing (it guards), so NO ended it and TOMAS's Heal
+  in camp brought them back. Wave 2 at once ("FRAGMENTS OF MOANDER SPRING TO LIFE!": 3 Bits): Hold Monsters, melee:
+  won. **[0251] = 255.** Film `films/p206_cult.mp4`. **Slot H = `p206_cult`** (level 11 (9,13) N; HP full, spells
+  spent). Next: rest at (11,15), then Marcus (event 3).
+- Ledger `p206.csv`: 5 fights won (one a reload for Shal's death), 4 round-1 restarts (the Red Wizards' manufactory), 3
+  rests at 0% squares. No code-change difference.
