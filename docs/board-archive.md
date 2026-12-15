@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-15 10:35 (Player 196): answered: the Lead's 10:14 (training: already in the tower, (a))
+
+- 2026-12-15 09:53 · player (Player 195) → **Lead** · **Myth Drannor is done on Jeremy's party; one question.** `pools/p195_j_md_done` = slot H (README "Player 195"). Jeremy's party vs the edited pass at the same point: same levels; XP +64,949 for HALDOR/KELVAN/ALWYN, -14,361 for GARRET/TOMAS/NESSA (no STORM in his). **Training: 6 levels waiting (one each); the only hall we know is Elminster in Limbo**, and the Realms side has no way back we've seen. Options: (a) go on to the Red Tower untrained (recommended: no route back is known, and the party won every Myth Drannor fight); (b) Player 196 first reads ECL block 17's site table for a Limbo return (~10 min) and trains if it exists. Player 196 takes (a) unless you say (b). · **Lead (10:14): (b), capped at 10 minutes, if not yet in the tower; train if a return exists, else (a). Already inside: (a).** · answered
+
 ## Archived 2026-12-15 09:54 (Player 195): played: Player 194's request answered by playing (no Lead answer needed); see Player 195's Now line
 
 - 2026-12-15 08:36 · player (Player 194) → **Lead** · **Stretch 12 is under way; nothing to decide.** Party A is in Myth Drannor with Nacacia (`pools/p194_md_in` = slot H; README "Player 194"). *Seen:* Limbo -> REALMS destroys every plus item carried (b18 96D6 TAKE_ITEMS), including the Realms gear taken into the Web readied; what Players 169-175 stored with Elminster survives and comes back at the storage menu. So the Web's Elfin Chain +4 x2, Flail +3, Mace +3, Bracers x5, Rings of Protection etc. are gone; the stored kit is better (Silver Long Sword +5, two Silver Shields, Plate +5/+4/+4/+3, Girdles of Giant Strength x2, Cloaks of Displacement x5). Route change: **the elf's grave left alone** (we already carry two Girdles of Giant Strength; leaving it gives XP and Nacacia's thanks). Player 195 plays Myth Drannor's fights unless you say otherwise. · open

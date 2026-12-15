@@ -8219,3 +8219,33 @@ open
   through Myth Drannor's "narrow passage" prompts (YES, text, out of move mode). Ledger `p195/p195.csv`.
 - **Seen:** the "EXIT" bottom row on the walking screen is MOVE mode (arrows step; `e` leaves it); Return at a YES/NO
   answers YES (the grave), so a key loop must stop at YES NO.
+
+## Player 196 (2026-12-15): into the Red Tower on Jeremy's party
+
+- Lab `~/gbr/player_lab/p196` (p195 without films or logs; ledger `p196.csv`). The Lead's 10:14: we were inside, so
+  untrained (8 levels waiting: TOMAS and ALWYN +2).
+- **Realms overland:** Myth Drannor's square (1,13) gives a camp **without REST or FIX**; one step east (2,13) has both
+  (after a wandering fight there: 10 pyro snakes, FLEE refused, two Ice Storms: won clean). Rested (`md.loadout`).
+  (2,13) -> R R UR U = (5,11): journal 99, "DO YOU ENTER?" YES: the garden (4,15) facing N. Saved `p196_tower_door`.
+- **The tower is map block 70 of GEO1** (script 70). Level 1 (the garden and hall) matches the Cluebook's level 1 at the
+  same coordinates. Garden (4,13): **6 walking trees** (the "animated bushes" text on the way in): Hold Monsters x2,
+  Prayer, melee: won clean (7,000 XP each).
+- **Main gate portico (2,13)** ("webs drop upon you"): 8 enormous + 5 electric + 12 giant spiders and 2 Banite clerics
+  (60 HP) all round the party (`est_portico.txt`). Try 1 (no buffs; NESSA's Delayed Blast first): NESSA dead.
+  Try 2 (Mind Blank x3, PfE x3, Mirror Image, Bless, Prayer from camp at (4,13); Fireball first): TOMAS dead (81 HP gone
+  in one round). Try 3 (the same buffs plus Fire Shield HOT on NESSA; Hold Monsters x2 first: only one spider held):
+  won, ALWYN unconscious (status 4: healed in camp). Loot: +2 banded/flails/staff slings, left. **REST works at (2,13).**
+  Saves `p196_portico_door`, `p196_portico`, `p196_portico_rest`.
+- Hall (2,11), the Chamber of the Open Hand: "Marcus is busy. Report to me, unworthy minions!" **LIE**, then "Wait?"
+  **NO**: nothing more. Closet (4,12): Phlan's warriors (TALK: they search the dungeon, we the tower; YES = 4 join for
+  the next fight). (5,12): 6 neo + 4 greater otyughs + 3 great margoyles: Delayed Blast, Fireball: won clean
+  (`p196_oty`). (6,11): 9 spiders: won clean.
+- **Stairs are in the walls:** (4,10) facing W "THE PATH GOES UP"; (7,10) facing E "THE PATH GOES DOWN" -> level 0 at
+  (9,0) (`p196_down_door` at (7,10)). **opx.area() still says block 70 on level 0, and block 70's walls there are
+  another level's: walk.py and reach.py find no route; step by hand** (`p196/st.sh KEYS`: move-mode keys with the place
+  and text after each). Level 0 so far: (9,0) N to (9,15), W (8,15), N blocked at (8,14); x 9 runs N from (9,14) to (9,8);
+  (8,8) W = the blocked gate, a voice (journal 32, "Phlan needs your help"), "SEALED" beyond; (9,10) E = closet 9 (10,10).
+  **Saved `pools/p196_closet9` = slot H** there (no rest since the portico: Mind Blank, Fire Shield, Hold Monsters x2,
+  Delayed Blast, Fireballs, Ice Storms, heals spent). Ledger `p196/p196.csv`; films `p196/film_a..d.mp4`.
+- **Seen:** `rest.py --reload` that boots the game kills the film (Xvfb restarts) and once left the game at the intro:
+  restore by hand. Fire Shield in camp asks FLAME TYPE: HOT COLD and stalls `buff.sh` until answered.
