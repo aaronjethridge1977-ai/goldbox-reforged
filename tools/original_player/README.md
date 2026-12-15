@@ -8509,3 +8509,15 @@ open
   no longer asks. Then (14,7): RAP YES, type RED: block 77 8758, the covens destroy each other, treasure, [0251] bit 2
   (the Red Wizards disrupted), [00B0] = 3. The 2 wizards: Hold Monsters, Hold Person x2, Magic Missile: won clean.
   Saves `p204_reddoor`, `p204_rapdoor`, `p204_coven` (slot H, (14,7) E). Film `films/p204_red24.mp4`.
+- **Marcus needs [0251] = 255** (event 3, (0-1,13), (2,14-15): else the spectral servant names the next undone bit, block 77).
+  Bits: 1 event 10 (9 (10,1), "CULTISTS CHARGE!"); 2 the Red Wizards (done); **4 any Black Circle loft (event 15: set on
+  entry, before the fight)**; 8 the fountain (event 16, (1,8): 2 bits + 3 Black Mages + 2 of 81); 16 event 19 (11 (7,11),
+  (8,12), the Red Wizards' manufactory); 32 event 21 (11 (7,14), (8,15), the Black Circle's manufactory); 64 event 20
+  (11 (9,13), the cult); 128 event 22 (11 (14,14-15), the diagram: set on entry). Event 17 ((1,7), (2,8), the formed
+  circle: 7 mages less one per loft fought + 8 others) fires only when entered through a type-1 wall: (2,7) S (2,8) W
+  (1,8) reaches the fountain without it.
+- **The loft (1,5) from (1,6) N:** no "ATTACK THEM?" (not the sleeping loft): a Dark Lord + 4 Black Mages in a row
+  touching ours. Hold Monsters, Hold Person, Magic Missile, Stinking Cloud, PWK on the last: **won, nobody down** (NESSA
+  8 at worst, healed to 22; ALWYN 37). [0251] = 6, [00AF] = 1. fight.py's danger stop needed `--danger 0` for NESSA's PWK
+  at 8 HP (the last mage). Film `films/p204_loft1.mp4`. **Slot H = `p204_loft1`** (level 10 (1,5) N; hurt: ALWYN 37,
+  NESSA 22, TOMAS 62, SHAL 66, HALDOR 108).
