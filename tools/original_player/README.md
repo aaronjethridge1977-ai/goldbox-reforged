@@ -8342,3 +8342,14 @@ open
   WAIT/fight path (9091) set it first: **the Cluebook's Mage scroll and Wand of Ice Storms can't be had after the
   duck** (as far as this reading goes). The original's data; our engine runs the same script.
 - Saves: `p199_12door`, `p199_12`, `p199_l7`, `p199_7door`, `p199_7door2`, `p199_7`, `p199_pincer_door`, `p199_17`.
+
+- **The otyugh sentries (level 7, 18/19; script 70, read only):** stepping on (10,9) (event 29) prints "OTYUGH SENTRIES
+  DIVE INTO THE MAZE OF ARCHES" and starts the chase. Each step onto an arch square (event 4: (10-12,6-8), (11-12,9))
+  checks the step against an expected kind that alternates (the first expected after the dive: through an arch, as far
+  as the code reads); right: a count goes up, at 4 "YOU CATCH THE OTYUGHS!" (2 + 6 otyughs; won, the army at 19 is
+  surprised); wrong: "YOU HEAR THE OTYUGHS TAKE A STEP, THEN STOP." (no key), the fourth wrong: "THE OTYUGHS ESCAPED!"
+  (no key). (9,9) and (12,5) (event 31) end the chase as escaped on one level value only. walk.py crossed the maze
+  blind and the chase was over (no text in the maze afterwards): replayed from `p199_17`. Planned route from (10,9):
+  E through the arch to (11,9), N (open) to (11,8), E through the arch to (12,8), N (open) to (12,7); a "TAKE A STEP"
+  text means the expected kind was the other: switch.
+- Saves (more): `p199_maze` (the blind crossing, chase lost: don't use), `p199_sentry_door` (slot H, (9,9) facing E).
