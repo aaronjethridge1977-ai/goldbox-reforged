@@ -147,10 +147,13 @@ them).
   thri-kreen). *book*
 - **E12 Talk first** (intelligent bands, patrols): PARLAY, then ABUSIVE scares off the nasty ones, NICE passes the
   neutral; some bands have words or answers that avoid the fight (each game's file). *book*
-- **P9 Spend the spells when a rest is coming** (*Jeremy*, 2026-12-13 13:39, through the Lead): when a rest is possible
-  before the next hard fight, **every caster empties his attack spells on the enemy from round 1**: no casters on
-  GUARD, no melee grinds while a spell is left. Hoard only where no rest is possible (Pools' areas that refuse REST,
-  a wave fight's later waves). This replaces P5's thrift and X4's "trash fights take no spells" wherever a rest follows.
+- **P9 Every spell a set fight needs is available at its start** (*Jeremy*, 2026-12-15 17:28, restating 2026-12-13
+  13:39): the test is the set fight, not the fight in front of us. **Spend freely before it** (a random band right
+  before a set fight may take every spell) **provided they can be memorized again before the set fight.** So: every
+  caster empties his attack spells from round 1 when a rest and memorizing fit between this fight and the next set
+  fight; no casters on GUARD, no melee grinds while a spell is left. Hoard only what the next set fight needs and
+  can't be got back (no rest possible: Pools' areas that refuse REST, a wave fight's later waves). This replaces P5's
+  thrift and X4's "trash fights take no spells".
 - **P10 The danger check, every round before anything else** (*Jeremy*, 2026-12-13 15:51, through the Lead): any
   member who could die to the foes in reach this round is healed first (a cleric at risk heals himself first) or steps
   back out of reach; **a cleric never ends a turn on GUARD at low HP.** The clerics keep members from dying whenever

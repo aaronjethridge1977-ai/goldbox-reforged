@@ -55,8 +55,9 @@ question is never "what would Jeremy do?" but "what will win this battle?"**
   many rather than killing one at a time, and keep our own casters unhurt until they act.
 - **C11 Nobody dies.** Every turn, before anything else: who could die to the foes that can reach him this turn? Heal
   him or move him out of reach. A healer at risk heals himself first.
-- **C12 Spend when resupply is coming.** When the party can recover before the next hard fight, every caster spends
-  his attack magic from the first turn; hoard only when no recovery is possible.
+- **C12 Everything the next hard fight needs is there when it starts.** Judge spending by the next hard fight, not the
+  fight in front of us: spend freely now (every caster's attack magic from the first turn) when the party can recover
+  before that fight; hold back only what it needs and can't be recovered in time. (Jeremy, 2026-12-15.)
 - **C13 Every turn counts.** Nobody idle while a foe that deserves his spell or blow stands.
 - **C14 Know the enemy before choosing.** What it resists, what it is immune to, how it saves, what it sees, what it
   can do. Information is cheaper than a lost try.
@@ -237,3 +238,4 @@ Gold Box terms in brackets; the game file has the facts.
   casters' self-protection once out of sight).
 - 2026-12-13 18:01: Part VI's triggers and who notices them (Jeremy: "ideal").
 - 2026-12-13 18:03: C17, "it's a trap" (the Lead's suggestion, Jeremy approved), the first line of question 2; the breach's set-up row.
+- 2026-12-15: C12 restated (Jeremy 17:28): the next hard fight has everything it needs at its start; spend freely before it when recovery fits.

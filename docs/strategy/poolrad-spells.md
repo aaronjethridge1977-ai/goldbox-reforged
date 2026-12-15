@@ -29,8 +29,9 @@ it; a potion's at 12. *code* (START.EXE spell table bytes 4-5; game clock; poolr
    *seen* + *code* in Silver Blades (Player 161, the Dreadlord; the Lead 2026-12-12 15:11). Holds in all four games for monsters and party alike; a hit after BEGINS CASTING loses the spell and wipes it from memory (*code*, lookups.md 2026-12-12 15:24).
 
 **Jeremy's standing rules** (2026-12-13, through the Lead; doctrine P6, P9, X6 and section S)
-- **Spend the spells when a rest follows:** every caster empties his attack spells from round 1; no casters on GUARD, no
-  melee grinds. Hoard only where no rest is possible before the next hard fight.
+- **Every spell a set fight needs is available at its start** (2026-12-15): spend freely before it (every caster's
+  attack spells from round 1, no casters on GUARD) when a rest and memorizing fit in between; hoard only what it
+  needs and can't be got back.
 - **Before every set fight, every caster's whole spell list against the foe sheet**, not the last fight's loadout, and
   **one strategy chosen from the sheet** (doctrine section S: S1 "wall and burn" for many melee foes plus casters with
   little magic resistance; S2-S7 on trial).

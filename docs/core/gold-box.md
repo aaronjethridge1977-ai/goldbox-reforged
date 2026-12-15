@@ -43,7 +43,8 @@ differs, its line says so and its own file has the detail. It says how this fami
 - **No PC deaths kept** (reload); an NPC who can be raised may die; a stoned member isn't a death.
 - **No CON loss;** equipment save edits are fine; the Manual of Bodily Health stays unread.
 - **Maxed abilities** at the start (creation or save edit); **train until the hall says "not enough experience"**.
-- **Spend the spells when a rest follows;** hoard only where none is possible.
+- **Every spell a set fight needs is available at its start;** spend freely before it if a rest and memorizing fit in
+  between (doctrine P9, 2026-12-15).
 - **Before every set fight, every caster's whole spell list against the foe sheet**, and the estimate
   (`principles.md` Part II).
 - **The danger check every round** (C11); a cleric never ends a turn on GUARD at low HP.

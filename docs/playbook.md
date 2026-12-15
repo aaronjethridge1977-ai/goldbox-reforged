@@ -67,9 +67,9 @@ built per game, in this order: the next step needs the one before.
    foe of level 6 or less and can't touch a party of level 7 or more.
 12. **Train first, and keep training** (*Jeremy*, 2026-12-13): at every hall, train until it says "not enough
    experience"; **nobody leaves a hall with a purple name** (ready to train).
-13. **Spend the spells when a rest is coming** (*Jeremy*, 2026-12-13): every caster empties his attack spells from
-   round 1 when a rest is possible before the next hard fight; no casters on GUARD, no melee grinds; hoard only where
-   no rest is possible (doctrine P9).
+13. **Every spell a set fight needs is available at its start** (*Jeremy*, 2026-12-15, restating 2026-12-13): spend
+   freely before it, every caster's attack spells from round 1, when a rest and memorizing fit in between; no casters
+   on GUARD, no melee grinds; hoard only what the set fight needs and can't be got back (doctrine P9).
 14. **Before every set fight: the whole spell list against the foe sheet, and a strategy chosen from it** (*Jeremy*,
    2026-12-13): each caster's known spells, not the last loadout (Blade Barrier sat unused all day in Pools); the
    strategy from doctrine section S (S1 "wall and burn" is Jeremy's; S2-S7 on trial, 2026-12-13 15:49: the Player needs a number of strategies). **Haste only when
