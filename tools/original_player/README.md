@@ -8287,3 +8287,31 @@ open
   the mages: one held; fireballs: KELVAN, ALWYN, SHAL dying by round 3); try 2 (`est_mages.txt`: Silence 15' on both
   mage knots): **the assassin killed TOMAS (81 HP) on turn 2** before he cast. Both reloaded to `p197_shal`.
   Ledger `p197/p197.csv`; films `p197/film_a..c.mp4`.
+
+## Player 198 (2026-12-15): up the Red Tower to level 6
+
+- Lab `~/gbr/player_lab/p198` (p197 without films or logs; ledger `p198.csv`; symlinks kept). `cross.sh X`: step
+  forward in MOVE mode answering texts until x >= X (room 15).
+- **No rest:** `p197_shal` had spells full and HP near full, so the rest-break encounter (assassin + 6 Red Mages) was
+  not invited. It comes on a rest only.
+- **The stairs (each "THE PATH GOES UP. GO ON?" YES; arrival "YOU ARRIVE ON LEVEL n"):** level 0: walk to (9,15), face
+  S, one step over the map's edge to (9,0) (an empty EXIT box), then `m`, face W, step: level 1 (7,10). Level 1:
+  (4,10) W -> level 2 (13,0). Level 2: (10,0) W by row 1 (`--avoid "11,2 12,2 13,2"`) -> level 3 (1,4) ((1,4) E is
+  down). Level 3: (2,4) W -> level 4 (1,0). Level 4: (6,0) W -> level 5 (13,4). Level 5: step S through (13,4)'s door
+  by hand (walk.py: NO ROUTE), then (10,4) W (`--avoid "13,6 13,7 14,7"`, room 8 not met) -> level 6 (1,0) (block 71).
+- **Pools leaves MOVE mode after an event's EXIT box:** arrows do nothing until `m`.
+- Level 1 (6,10): 5 otyughs + a greater on arrival again: won clean (Hold Monsters on the greater, melee). Shal had
+  thrown her Dagger +4: HALDOR took it (she won't throw it again).
+- **Level 2 (13,2): "14 ENEMY WARRIORS WAIT HERE" (Cluebook 7):** 8 swordsmen, 4 evil knights, 2 Banite clerics in a
+  line next to us (no area spell). Try 1 unbuffed: ALWYN held, Shal 22/104 in round 1: restarted. Try 2 with camp
+  buffs at (13,1) (Bless, Prayer, Mirror Image, PfE on 4, Mind Blank x3; Shal's Mind Blank and PfE didn't land):
+  3 swordsmen and a knight down by round 3, but Shal held then dying, HALDOR dead in round 4: reloaded. The swordsmen
+  do ~70 a round to the front. **Skipped:** it is met only on entering room 7's squares; row 1 goes round it.
+- Level 3 (5,5): drow spies (Cluebook 13): TALK, journal 100, "TELL THEM OF SHAL?" NO, "LET US WITHDRAW" YES.
+- **Level 4 (1,3): a Dark Lord + 7 swordsmen placed among us:** ALWYN Prayer first, then Hold Person x3 and Hold
+  Monsters: won clean (4,900 XP each). Shal took Long Sword +3, Shield +1, Helm +1 (readied; the +2 sword kept).
+- **Level 6, room 15 (the Room of Eternal Night, (4-6,1-3), in by (3,2) E):** texts, then WAIT / SPEAK / MOVE:
+  MOVE, and each step "THE COLD IS BITING" (2 HP each a step): crossed to (7,2): a Ring (type 46, the Cluebook's Ring
+  of Protection from Evil: Shal, readied), Two-Handed Sword +4 and 2 Javelins +2 (HALDOR). `p198_15`.
+- Saves: `p198_l1` (level 1 at (4,10)), `p198_l2`, `p198_l4`, `p198_l4b`, `p198_l5`, `p198_15door`, `p198_15` (slot H).
+  Ledger `p198/p198.csv`; films `p198/film_a..c.mp4`.
