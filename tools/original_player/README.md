@@ -8353,3 +8353,26 @@ open
   E through the arch to (11,9), N (open) to (11,8), E through the arch to (12,8), N (open) to (12,7); a "TAKE A STEP"
   text means the expected kind was the other: switch.
 - Saves (more): `p199_maze` (the blind crossing, chase lost: don't use), `p199_sentry_door` (slot H, (9,9) facing E).
+
+## Player 200 (2026-12-15): the sentries' chase can't be won; level 7's way up
+
+- Lab `~/gbr/player_lab/p200` (p199 without films or logs; ledger `p200.csv`; symlinks kept). New: `ev.py ADDR...`
+  (reads Pools ECL variables, hex, read only), `txt.py` (the text rows and the square), `chase.py` (the chase's BFS).
+- **The otyugh sentries (18) can't be caught** (script 70 read with `tools/ecl.py dis ... 70 --pools`; the IF and
+  COMPARE semantics checked in `bc`'s Pools sibling `pools-of-darkness/src/eclvm.pas`, read only; the counters read in
+  DOSBox with `ev.py A0 A1 16F 174` after every step). On an arch square (event 4) the step's kind is the wall type
+  in the facing direction (arch 1, open 0); right kind: the count [016F] goes up and the expected kind [00A1] flips;
+  **the catch test (count = 4) runs only on a right step while [00A1] = 1, and when it doesn't catch it falls through
+  to the miss ([0174] + 1, "TAKE A STEP, THEN STOP")**. The dive (event 29, (10,9) entered facing E) sets [00A1] = 1
+  with the count at 0, so the test always sees an odd count (1, 3, 5): never 4. A second dive would need (10,9)
+  entered facing E again, i.e. from (9,9), and (9,9) entered facing W is the escape (event 31), from the N it needs
+  (9,8), which only (9,9) reaches. Seen: dive, E (11,9): count 1, miss 1, "TAKE A STEP" (a right step); N S N N E:
+  no second dive at (10,9) from the N, miss 3; (9,9) facing W: "THE OTYUGHS ESCAPED!". `chase.py` (both readings of
+  the kind, with and without counting before the dive): NO CATCH. **The Cluebook's "arch, then not" can't work in
+  this data.** What it costs: at the army (19) only "YOU SURPRISE THEM" (needs the catch, [00A0] = 1); escaped or
+  never chased are the same. **So skip the chase**; the original's data, our engine will run the same script.
+- **Level 7's way up is (11,5) facing W** ("THE PATH GOES UP") -> level 8 (11,10) facing W. (10,5) facing E (the
+  other side of the same wall) says "THE PATH GOES DOWN". Up or down follows the facing at a type-2 wall (W up, E
+  down; level 6's (10,0) W up). **(11,5) is in a pocket reached only through the arch maze: (12,6) N to (12,5), W.**
+  So the maze must be crossed (the dive fires; the escape is harmless). Level 8's stair walls: (2,10) W, (11,10) E.
+- Saves: `p200_l7up` ((10,5) facing E, before the chase), `p200_l7stair` ((11,5) facing W, after the crossing).
