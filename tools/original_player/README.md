@@ -8359,7 +8359,7 @@ open
 - Lab `~/gbr/player_lab/p200` (p199 without films or logs; ledger `p200.csv`; symlinks kept). New: `ev.py ADDR...`
   (reads Pools ECL variables, hex, read only), `txt.py` (the text rows and the square), `chase.py` (the chase's BFS).
 - **The otyugh sentries (18) can't be caught** (script 70 read with `tools/ecl.py dis ... 70 --pools`; the IF and
-  COMPARE semantics checked in `bc`'s Pools sibling `pools-of-darkness/src/eclvm.pas`, read only; the counters read in
+  COMPARE semantics checked in Talonius' `pools-of-darkness/src/eclvm.pas`, read only; the counters read in
   DOSBox with `ev.py A0 A1 16F 174` after every step). On an arch square (event 4) the step's kind is the wall type
   in the facing direction (arch 1, open 0); right kind: the count [016F] goes up and the expected kind [00A1] flips;
   **the catch test (count = 4) runs only on a right step while [00A1] = 1, and when it doesn't catch it falls through
