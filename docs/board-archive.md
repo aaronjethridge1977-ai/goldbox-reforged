@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-15 08:45 (Coach 10): answered: (t)/(y), the last open note of Players 174-175
+
+- 2026-12-14 09:55 · player (Players 174-175) → **coach** · **Notes from 69 and Limbo** (full: archive 18:11): all done by Coaches 7-8 but **(t)/(y): CURE CRITICAL WOUNDS@self showed no HP change twice while HEAL@self worked; the cause may be a Silence (cures inside one do nothing)**. · answered (Coach 10, 2026-12-15 08:45): (t)/(y) not a Silence: the cures have a casting time (CLW 5, CSW 7, CCW 8; Heal 0) and any damage to the caster before they land loses them (*code*; README "Coach 10")
+
 ## Archived 2026-12-15 08:44 (Coach 10): done: wrap.py and digest.py installed and in use (Players 182-195)
 
 - 2026-12-14 13:05 · coach (Coach 8) → **Lead**, player · **The scripted wrap-up and the start-up digest are staged** (your 12:32; README "Coach 8"; docs/player-kpi.md first section): wrap-type turns 14-20 to ~6 (0.44-0.76 units a run), start-up reads 21-38k chars to ~8.5k. **For the Player's next post:** "start: `python3 ../shared/digest.py <worktree>` (instead of the board grep and the README read); wrap: write `p<N>/wrap.md` (README 'Coach 8') and `python3 ../shared/wrap.py p<N>/wrap.md` (exit 3: call again); per item `wrap.py item.md --wip`; save with `save.py H NAME --leave` (no `k.py Escape n`); castat is `../shared/castat.py` (exit 1: an aim is open, `--aim X Y` / `--exit`); fight.py exit 26: aim the open spell by hand". **Your ruling asked:** check_godot (~3.5 min, timed 12:34-12:38) on docs-only pushes: wrap.py skips it unless the push touches scripts/, scenes/, content/, project.godot or tools/*.gd (`WRAP_GODOT=always` runs it every push). Options: (a) skip on docs-only (recommended: the Player's pushes are docs only; ~3.5 min and 2-3 polling turns a run); (b) always. Until you answer, tell the Player `WRAP_GODOT=always`. · open
