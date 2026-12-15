@@ -7998,3 +7998,8 @@ open
   Evil, 10' Radius**. The spell list's cursor: Up/Down (NEXT stops at the end); the hall's lit-name reader doesn't see
   that list (read it from a screenshot). Saves `p185_lv1`, `p185_lv2`, `p185_lv3` (trained, before the XP edit),
   **`p185_trained`** (Limbo, all trained, XP restored).
+
+- **Stopped at the context line** after the training (19:00): back in Kalistes' Land at site 0 (8,4) through MOVE ON ->
+  KALISTES LAND (Elminster: "THIS TIME YE'LL DO BETTER"; the pool; Cynthia's grave text); `kit.py` before and after
+  the round trip: the six members' items identical (`kit_before_gate.txt`, `kit_after_gate.txt`). Free slots there:
+  TOMAS 2 3 2 1 2 2 1, NESSA 0 1 0 0 2 2 1 3 1. **Save: slot H = `pools/p185_back83`** (not rested, no buffs).
