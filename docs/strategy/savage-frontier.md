@@ -51,6 +51,13 @@ Slow, Dispel Magic. Cleric 5th: Cure Critical, Dispel Evil, Flame Strike, Raise 
 **No Delayed Blast Fireball, no Blade Barrier.** Rangers get some druid and magic-user spells at high level. In
 Gateway, magic-users and clerics stop at level 6, so 3rd-level spells at most. *book*
 
+**The working party** (*Jeremy*, 2026-12-15 17:37, his gut; **not decided** until the budget is firm and the checks
+below are done): **paladin, fighter, two clerics, two magic-users, all human; the magic-users' race open** (human or
+elf with Int 18: the same top level; the elf's traits in this engine and whether an elf can be raised still to check).
+To test it against: (a) the firm XP budget; (b) whether either game needs a thief (every PICK, trap and thief-only
+path in the scripts, as was done for Pools); (c) the NPCs who can join and the share of XP they take; (d) the hardest
+set fights' foe sheets and the late spell lists.
+
 ## 2. The fights (first pass, from the scripts)
 
 Read with `tools/ecl.py` (Gateway: Curse's command table, every block without an error; Treasures: Pools' table, a few
