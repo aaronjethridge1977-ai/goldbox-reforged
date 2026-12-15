@@ -8249,3 +8249,24 @@ open
   Delayed Blast, Fireballs, Ice Storms, heals spent). Ledger `p196/p196.csv`; films `p196/film_a..d.mp4`.
 - **Seen:** `rest.py --reload` that boots the game kills the film (Xvfb restarts) and once left the game at the intro:
   restore by hand. Fire Shield in camp asks FLAME TYPE: HOT COLD and stalls `buff.sh` until answered.
+
+## Player 197 (2026-12-15): room 10's guards and Shal
+
+- Lab `~/gbr/player_lab/p197` (p196 without films or logs; ledger `p197.csv`; `k.py` and `campcast.py` are symlinks to
+  shared: a plain copy breaks their import; `kit.py`/`train.py` now link to shared too).
+- **Closet 9 (10,10) has REST:** rested full there (`md.loadout`; `p197_rested`).
+- **Level 0's map is block 70 after all:** the game's memory holds GEO1 block 70 byte for byte (only the 2-byte head
+  differs) and its walls match the screen on level 0: x 9-15, y 8-15 of block 70 is level 0 (x 0-8 is level 1).
+  `amap.py` draws it (events: 6 the blocked gate (8,8), 7 closet 9 (10,10), 9 Shal's cell (10,9), 10 at (10,8) and
+  (11,10), 8 the guard room (11-13,8-9)+(13,10)). The Cluebook's level 0 is the same plan. walk.py's failure is
+  elsewhere (not chased).
+- (10,11): "THEY DON'T SEE YOU." Room 10's way in: (12,11) N to (12,10), E through the door: **8 swordsmen (68 HP),
+  2 evil knights (99), a Banite cleric (60), 4 margoyles** east of us (`est_guards.txt`). Buffs from camp at (12,11)
+  (Mind Blank x3, PfE x3, Mirror Image, Fire Shield HOT, Bless, Prayer). Try 1: Hold Person x4, Fireball, Ice Storm:
+  won, but the cleric held ALWYN, TOMAS meleed to 8 HP and **was found dead after CONTINUE BATTLE (status 6; the cause
+  not seen)**: reloaded. Try 2 (ALWYN's second Hold on the cleric, TOMAS guards after his holds): **won clean**. Flail
+  +4 to ALWYN, a Long Sword +2 kept by HALDOR. `p197_guards`.
+- **Shal (10,9)** from (11,9) W: "YOU MEET SHAL!", take her to the top? YES: she joins (AC -3, 104 HP, plate +4 and a
+  +4 weapon (type 4) readied: no weapon needed). `p197_shal`.
+- **Seen:** fight.py's "no foes left" can stop with the fight still on (foes dying, status 5): GUARD round to the
+  CONTINUE BATTLE prompt; an "ATTACK ALLY?" prompt came up on the way (answered NO).
