@@ -8070,3 +8070,17 @@ open
 - **kloop8.sh queues NEUTRALIZE POISON on a poison death: it is camp-only (the Lead's 22:46, rebuild whenCast 0)**, so the
   call stalls: drop it in the next plan (a poisoned member is out for the fight, cured in camp).
 - cause.py names a storm by the last actor on the screen: "X attacks" there is often an Ice Storm resolving.
+
+## Player 190 (2026-12-14/15; the Lead's 22:50-23:08 notes from Jeremy): the north plan, 25 tries, not won
+
+- Lab `~/gbr/player_lab/p190/` (ledger `p190.csv`; estimate `est_kalistes4.txt`, "Player 190"). `mkplan10.py` (variants by
+  `NV=A..F`: A PWK first, B Mirror Image first, C/D NESSA walks then PWK, E/F PWK from her start square with the clerics
+  spread to (26,10)/(20,10); F keeps KELVAN back at (25,12)); `kloop10.sh` (kloop8 without Neutralize; NESSA poisoned =
+  restart; door `${DOOR:-p190_orderdoor}`); `t.sh N V` / `t2.sh N V` one filmed try and a one-line report.
+- **Power Word Kill's range is the caster's level div 4** (rebuild CalcSpellRange: spell 125): 5 squares for NESSA.
+- **Mirror Image cast in camp is spent with no effect** (seen twice: effect 28 absent in camp and in the fight).
+- **Camp ALTER ORDER** by keys: `k.py e a o` (PARTY ORDER), Down to the member, `s` (SELECT), Up/Down, `p` (PLACE), `e`
+  `e`; the cursor's row shows only on a screenshot (`k.py - --shot F.png`). The fight's start block follows the order:
+  1 (28,13), 2 (27,12), 3 (29,14), 4 (30,13), 5 (29,12), 6 (31,14).
+- Saves: `p190_fbdoor` (5 Fireballs, 4th Mind Blank memorized), `p190_mbdoor` (+ Mind Blank on KELVAN),
+  `p190_orderdoor` (+ the order) = slot H.
