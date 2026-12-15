@@ -8023,3 +8023,17 @@ open
   REST (the camp menu without it): short 2 Hold Person each cleric, 1 Hold Monsters, 1 Magic Missile at the door.
 - **Kalistes: 6 tries + 2 round-1 restarts, not won** (board Requests 19:50 has the findings). Save: slot H =
   `pools/p186_buffdoor`.
+
+## Player 187 (2026-12-14; the Lead's 20:00-20:32 notes from Jeremy): Kalistes, 21 tries, not won
+
+- Lab `~/gbr/player_lab/p187/` (p186's; ledger `p187.csv`; estimate `est_kalistes4.txt`; plans `plan_j*.txt`).
+  **`kmany.sh N K [PLAN= TAG= NCSQ=]`** runs K full tries from try N (door save, new seed, DESTROY, rwatch, the plan, then
+  the round-2+ plan in `kloop.sh` until a win, a Raise-Dead death or 3 down; a poison death plays on with Neutralize
+  Poison first: `poisoned.py rwN.log`), one ledger line each. Mind: "the fight is over" also means "the party has been
+  destroyed" (fix the ledger line by hand).
+- **fightx.py additions:** cures (HEAL/CURE/NEUTRALIZE/SLOW POISON@NAME) aim at a down member (the shared touch()
+  drops members at 0 HP: "no target"); an area spell whose aim opens with no intent is aborted (was 'foe -> foe', the
+  nearest foe, next to us); `WALK:x,y+SPELL@spec` walks then casts in the same turn; `NCSQ='TOMAS=24,10;...'`: a member
+  with no CAST (hit before his turn: the game's rule) walks to his square instead of guarding in the block.
+- The grid of the battle room: `~/gbr/player_lab/kal_grid.txt` (terrain.py's window x12-41, y3-22).
+- The second egg square (2,10) gives the same battlefield as (2,6).
