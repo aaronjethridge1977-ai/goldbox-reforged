@@ -8638,3 +8638,14 @@ open
   back with `storage.py take "0:13 1:10 2:10 3:9 4:10 5:8"`, lab `stored_limbo.txt`). Kept: the vorpal sword, NESSA's
   Ring +10 (type 65; the Ring +3 type 59 from Marcus is not the Ring of Wizardry: stored). Saves `p208_limbo`
   (before the rest), `p208_stored` (camp, rested, stored).
+- **Into Moander** (b18 MOVE ON -> MOANDER -> NEW_ECL 52): every kept item survived. Arrival: the depression (7,10)
+  of block 52 (a map holding all the minis; (7,10) event 10 = the gate back to Limbo); (7,9) "CLIMB OUT?" YES ->
+  **block 51, Moander's overland** (38x15; table at 0x8B23, rows of 38; 0 = nothing to walk on; 31-38 sites, [0224]
+  = value - 30): **31 (15,13) the great wound (Aeghwaet), 32 (29,7) the lips (mouth), 33 (4,2) the wall of flesh
+  (cult), 34 (32,8) the tear duct (brain), 35 (12,4) the depression, 36 (34,13) the hair (priestess), 37 (27,11) the
+  ear (hermit), 38 (21,3) a deep wound**. Lab `ovplan51.py`, `ovto51.sh X Y` (Player 176's planner for block 51).
+- Wandering band on the way to the Ear, (19,4): 5 Bits o' Moander (63, 63, 63, 72, 81). The party bare-handed but
+  HALDOR. Hold Monsters held 2; HALDOR (MELEE) walked alone to the unheld one; four Bits died (Cone of Cold) but the
+  large Bit's poison killed HALDOR: **reload `p208_stored`** (the reload rule: a fighter, short replay). Not saved over.
+  Lesson: no member alone into Bits; keep the party a block, hold first, then strike held ones.
+- No code-change difference. Next (Player 209): reload, the Ear first (the hermit's +4 gear, training, rest).
