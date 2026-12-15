@@ -8102,3 +8102,16 @@ open
   resist + (11 - caster level) x 5). `CHEAT=1` on mkplan11.py: fighters MELEE, 'hurt' = under 60 HP. Door
   `p192_cheatdoor`; result `p192_cheat_ring` (the Ring, three stoned). **Bits o' Moander's hit turns to stone through
   saves of 2.** After the last foe, 'CONTINUE BATTLE? YES' keeps the round open: a cleric can still heal (NESSA 1 -> 253).
+
+## Player 193 (2026-12-15; the edited pass's end, no Lead answer to Player 192's 07:48: its recommendation)
+
+- **The three cured in place, no temple:** from `p192_cheat_ring` (84 (2,6)), NESSA's one Stone to Flesh on ALWYN in camp,
+  one rest on the square (no encounter; `cure.loadout`: NESSA STONE TO FLESH x2), then KELVAN and HALDOR (each HP 0 -> 1,
+  status 0). Filmed `p193/film_cure_a.mp4`, screens `p193/rw_cure.log`. Kept `p193_cured` (edited stats still on).
+- **`p193/uncheat.py SRC DST ORIG_JSON`** undoes cheat.py: hpMax (0xB2), saves (0x132-0x136), spellResistance (491) put
+  back from the json; hpCur kept, capped at the real max. Checked after boot in memory: every member's hpMax and saves
+  equal `p191/cheat_orig_p192_cheatdoor.json`, spellResistance 0, status 0. Rested (`kal.loadout --full`), full HP;
+  saved **`pools/p193_pastkalistes` = slot H** (ledger `p193/p193.csv`: 'assisted (edited pass)').
+- **Found (*seen*): the saves bytes don't hold an edit.** In `p193_cured` (written by the game) 0x132-0x136 were already the
+  real values: the game recomputes saving throws from class and level on load, so the edited pass ran on real saves
+  (why Bits o' Moander still stoned three). hpMax and spellResistance did hold.
