@@ -8456,3 +8456,31 @@ open
   (level 8 (3,11) facing W). **fight.py `@AT:X,Y` is refused on an empty square behind foes** ((25,11), (29,11), (25,13):
   "no target"); on a foe's square it works ((26,11), (21,7)).
 - Ledger `p202/p202.csv` (9 fights: 4 won, 5 lost). Films `p202/films/p202_a..h.mp4`.
+
+## Player 203 (2026-12-15): the level 8 rest set aside (five lost breaks); the wanderer table read
+
+- Lab `~/gbr/player_lab/p203` (p202 without films or logs; ledger `p203.csv`; symlinks kept). No films (only rest breaks).
+- **The pocket:** walked (3,11) -> (2,11); KELVAN cured in camp 3 -> 28 (TOMAS CCW, ALWYN CSW; KELVAN's own CLW wasn't
+  memorized). `p203_pocket`. **Then five rests, five breaks, five losses** (every rest broke at the first check):
+  1 (2,11) FIX + REST, 00:42 into REST: assassin + 6 Red Mages, ALWYN dead r1; 2 the same, new seed: Banite cleric + 7
+  Black Mages, ALWYN dead r2 (FIX had spent the clerics' combat spells: no Hold Person, no Silence); 3 (3,10) a short
+  rest of fight spells only (`stage1.loadout`; the waiting queue is memorized first, so it didn't help): Red Mages,
+  TOMAS dead r1; 4 FIX + REST: Black Mages, TOMAS dead r1 (3 mages down); 5 party reordered (ALTER ORDER: HALDOR,
+  GARRET, TOMAS, KELVAN, ALWYN, NESSA: the fighters on the two squares the nest touches): Red Mages, ALWYN dead r1
+  from 96/96, nobody else hurt, 3 mages dead (Disintegrate). Reload rule (a cleric's death): every one reloaded.
+- **Level 8's rest (script 70, block 70; read, then seen):** on rest sets period 96 (5-minute steps: a roll every
+  8 hours of resting) and the chance from 9862[[00A8]] (60; [002C] = 60 read in memory); a forced break (period 1,
+  99%) when SHAL's [05FD] <= 50 ('HURT, SHAL MURMURS A SECRET': her journal entry 84). The rest loop (gametime.pas in
+  the Pools of Darkness rebuild, read only) counts steps in a global that only a break or the program's start clears,
+  and memorizes one spell at a time per caster (3 x level steps, plus a wait every 12th step): a full refill is ~30 h,
+  so several rolls. **Seen: all 10 rests of Players 202-203 broke at the first roll** (60% each by the table: to look at).
+- **The wanderers (on rest interrupted, 854F):** RANDOM 7 over a table of 7 kinds, each **used once** (mask [00A5],
+  bit 2^i; all used -> cleared): 0 enormous spider + 8 giant spiders; 1 bit + 3 walking trees; 2 bit + 2 walking trees;
+  3 greater otyugh + 5 otyughs; 4 dark lord + 7 swordsmen; 5 F K assassin + 6 Red Mages; 6 Banite cleric + 7 Black
+  Mages. **`p203_pocket` has [00A5] = 159: kinds 0-4 used, so every break here is one of the two caster nests** until
+  each is won once (seen: [00A5] 159 -> 191 at a Red Mage break). Both are placed in among us (mages on four of our
+  squares) and act first; Disintegrate kills a full-HP cleric in round 1 (three of five).
+- **Slot H = `p203_order`** (level 8 (2,11) facing W, the pocket; reordered; KELVAN 28/114, spells nearly gone).
+  Question to the Lead (board Requests 15:17): go up unrested, keep trying the nests, or accept one Raise Dead.
+- Tools: `restmap.py` read block 71 for level 8 (its key is `1:71:70`; the rest script is block 70's). opx prints 'a poll
+  at OVR:00037 ... taken as a wait (add it to INPUT_SITES?)' after every boot.
