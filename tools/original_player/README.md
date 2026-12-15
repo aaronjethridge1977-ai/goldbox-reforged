@@ -8183,3 +8183,20 @@ open
   Hold Monsters then melee (GARRET held once: Dispel); the loot left (plus items die at Limbo; coins shared); spiders:
   FLEE worked. Site 0 (`p195_j_site0`), the Black Pool, Elminster: the Crystal Ring (journal 82); TRAIN: HALDOR F23,
   GARRET F25. **Saved `pools/p195_j_limbo_ring` = slot H** (Elminster's menu).
+
+- **Limbo -> REALMS on Jeremy's party** (as Player 194 saw): the plus items carried destroyed; Elminster's storage (91
+  items, the same kit) retaken with `take.py "IDX:TYPE+PLUS ..." --storage` (the spec first: `--storage` first is read as
+  a spec) and readied with `loadout.py --items` from Elminster's REST camp: AC HALDOR -17, GARRET -11, KELVAN -10, TOMAS
+  -9, ALWYN -5, NESSA -2 (`p195/kit_j_taken.txt`). The Realms overland is ECL block 17 (area() reads (1,18)): ovplan.py
+  is block 80's only: `ovgo.py "D D D D D D D"` from (1,6) to Myth Drannor (1,13). Rested on the overland (Bless x2 per
+  cleric cast first to free slots for Detect Magic). Nacacia: YES; Blessed Bolts x4, Bolts +4, Light Crossbow +4 to KELVAN.
+  Saved `p195_j_md_in` (15,4).
+- **Myth Drannor on Jeremy's party:** tag 7 won clean (Meteor Swarm, Prayer; ALWYN held: Dispel); tag 6 SEARCH (the
+  same stash); rest at 17 (7,12); tag 9 from (6,15) east with Globe on NESSA, Prayer, Bless from camp: one Meteor Swarm
+  on the knot, Heal x2, won clean. **(6,15) holds a dracolisk ambush** (4 dracolisks + 3 basilisks; met three times on
+  both branches, also at (4,13)): Death Spell, Slay Living x4, DBF: won clean each time, nobody stoned.
+- **Tag 5 (8,4)** (8 rakshasas in a row adjacent to ours, 3 rukhs behind, 3 Myth Knights at the east end; the same from
+  the south and as the walker reached it): try 1 unbuffed: **Hold Person on GARRET and KELVAN, both slain held**
+  (GARRET dead): reloaded. **Try 2: Mind Blank x3 on the fighters, PfE on each cleric, Globe on NESSA, Prayer, Bless,
+  all from camp at (8,5): won clean** (PWK a rukh, melee; ALWYN held once: Dispel). Tag 2 (10,7): DETECT MAGIC -> a
+  rajah -> ATTACK: won in 3 turns. Saves `p195_j_md5`, `p195_j_md2`, `p195_j_rest3` (rested at 17).
