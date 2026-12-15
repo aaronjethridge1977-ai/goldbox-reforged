@@ -8577,3 +8577,12 @@ open
   (TOMAS on (27,13), ALWYN on (25,11)), Hold Monsters, melee: two mages dead in round 1; **won, nobody down** (KELVAN
   100/114). [0251] = 175. Pile: bracers AC 4 (x2), cloaks +1, staves +2, darts +2 (left). Film `films/p206_bcman.mp4`.
   Rested at (11,15) (0%): save `p206_rested1`.
+- **Bit 16, the Red Wizards' manufactory** (est_redman; event 19, block 67 911C, the bit set on entry): reached only
+  from (8,11) (S into (8,12) or W into (7,11); the way runs (9,15) W, (8,14), (7,14), (6,14), up column 5, row 10 E).
+  2 Bits (81 HP, 4x 4d8, move 12), 2 Red Mages (Disintegrate), a Banite (Slay Living). **Three round-1 restarts**:
+  from (8,12) NESSA (at the west edge, (25,11)) killed twice in round 1 (a Bit runs round to her) and ALWYN once (96 HP
+  in one blow: a kill spell); from (7,11) TOMAS (AC -13) killed in round 1 by a spell. **Won clean** from (7,11) with
+  Prayer cast in camp before the door save (25 min; `p206_reddoor2`), new seed: NESSA DBF @AT the east knot (mage +
+  Banite + Bit), Silence @AT on each mage, Hold Monsters on the Bits, fighters held in line in round 1 (Coach 13's
+  `--hold all`), then let go: Shal 89/104 worst. [0251] = 191. Film `films/p206_redman.mp4`. Rested at (11,15): save
+  `p206_rested2`.
