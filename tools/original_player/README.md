@@ -8438,3 +8438,21 @@ open
 - **The sanctum (7,12): "OPEN THEM?" YES: "IMPALED BY LIGHT, EVIL SHADES WAIL AND PERISH"** (the fled vampires):
   10,266 XP each and the pile: +4 chain (34), +4 shield (37), +4 ring mail (32), +4 helm (41). Took the helm (TOMAS:
   no helm) and the shield (ALWYN: none); the armours don't beat the party's plate/banded: left. Save `p202_shrine`.
+- **The sortie (event 15 at (4,11)/(3,12), script 70 8C17): Shal's bluff isn't offered in this state.** 8C17: [0171]
+  (32 on level 8) = [0178] exits; then `COMPARE [0178], 31` / IF_GE: with [0178] = 255 it falls to [022D] = 7 and
+  NEW_ECL 76, which shows nothing (seen at (4,11) facing N: no text). The guards' text and the bluff (-> "YOU HURRY
+  PAST", NEW_ECL 67) need [0178] <= 31, which 837B / 8322 / 83F2 set when Shal has left once. The on-move code (81FB:
+  event 15 with [0032] = 1) prints "AHEAD YOU HEAR MANY TROOPS MUSTERING. GO ON?" (YES goes on, NO steps back).
+  **The stair (2,10) is in a pocket (2,10)-(3,10)-(2,11) whose only way in is (3,11), the gate (event 16, 8D03):**
+  so the gate fight is forced. `walk.py 4 11` from (5,12) goes round by (3,12) and N into (3,11) (17 steps the other way:
+  `--avoid "3,12 3,11 4,11"` to (4,12), then N).
+- **The gate fight ("EVIL MAGES LEAP UP!", from (4,11) stepping W): 6 great margoyles (54 HP, 4 attacks to 1d10/2d8),
+  4 Moander cultists (clerics 9: Hold Person, Blade Barrier), 3 evil champions (83), 3 Red Mages (56; Disintegrate,
+  Fireball x2)** (foesheet 98 84 91 83). The same placement every try from (4,11): a NW knot of 8 at (19-23,6-7),
+  8 among us (mage at (26,13) touching HALDOR). Tries (`p202_gatedoor`, `est_gate.txt`): 1 Silence @group (21,7),
+  Meteor + Fireball @group (21,9), ALWYN dead r3; 2 Meteor `@AT:21,7` never aimed, TOMAS dead r1; 3 HALDOR (147 HP)
+  dead r1 (the near mage's Disintegrate, most likely); **4 won**: Prayer, HALDOR killed the near mage, Meteor/Fireball
+  @group, holds, MM; KELVAN unconscious (cured). Loot (+6 bracers, +4 scale, +1 helm) left. **Slot H = `p202_gate`**
+  (level 8 (3,11) facing W). **fight.py `@AT:X,Y` is refused on an empty square behind foes** ((25,11), (29,11), (25,13):
+  "no target"); on a foe's square it works ((26,11), (21,7)).
+- Ledger `p202/p202.csv` (9 fights: 4 won, 5 lost). Films `p202/films/p202_a..h.mp4`.
