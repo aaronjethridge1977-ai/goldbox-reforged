@@ -8200,3 +8200,22 @@ open
   (GARRET dead): reloaded. **Try 2: Mind Blank x3 on the fighters, PfE on each cleric, Globe on NESSA, Prayer, Bless,
   all from camp at (8,5): won clean** (PWK a rukh, melee; ALWYN held once: Dispel). Tag 2 (10,7): DETECT MAGIC -> a
   rajah -> ATTACK: won in 3 turns. Saves `p195_j_md5`, `p195_j_md2`, `p195_j_rest3` (rested at 17).
+
+- **Then (Jeremy's party):** tag 13 (3,14), reached by the walker's route: 7 rakshasas + 9 Banite clerics in a knot
+  clear of us: Silence at both Banite clusters (`AT:x,y`), Meteor Swarm, Hold Person: won clean (`est_tag13.txt`); the
+  pile only +2 banded/flails/sling staffs (left). Dracolisks + basilisks at (6,15), (4,13), (0,11), (1,14): won clean
+  each time (5 in all). Tag 8 (4,6) from (3,6) east: DETECT MAGIC -> a rajah: won. Tag 12 (2,9): STAND HER UP. Tag 3
+  (3,10): TURN x2 (spectres fled or destroyed), **the grave left** (XP, Nacacia's thanks; a stray Return had robbed it
+  once: reloaded). Tag 10 (14,14) ambush: 7 medusae + 4 basilisks with 4 Myth Knights on our side: won clean (Mind
+  Blank etc. from camp at (13,14)). Tag 11 (1,3): 7 giant + 5 enormous spiders, knights with us: won clean.
+- **The NW block (rest room 2-3,0-1 and the Maharajah) is shut by the door at (4,4) facing N** (walk.py: NO ROUTE;
+  'THE DOOR WILL NOT BUDGE': KNOCK BASH CLIMB OVER NOTHING): BASH, HALDOR (Girdle of Giant Strength): opened. Walking
+  back out, walk.py still sees it shut: step it by hand (MOVE, face S, Up). Rested at (2,1).
+- **Tag 15 (5,1): SMASH GLOBES** (750 XP; "the form of Tyranthraxus falls ... disintegrates") **is followed by a fight**:
+  "RAKSHASAS RUSH TO DEFEND": the Maharajah (117 HP) + 3 rukhs + 2 rajahs + 7 rakshasas in three groups W, E, S of us.
+  Meteor Swarm on the east group, PWK a rajah, Heal, melee: won clean. Nacacia at the gate: a chest (Bolts +4, Light
+  Crossbow +3, Arrows +4, Elfin Chain +4 taken; the Fine Long Bow +2 left); she leaves the party. **Saved
+  `pools/p195_j_md_done` = slot H** on the overland at Myth Drannor (1,13). `p195/nwalk.sh X Y [walk options]`: walk.py
+  through Myth Drannor's "narrow passage" prompts (YES, text, out of move mode). Ledger `p195/p195.csv`.
+- **Seen:** the "EXIT" bottom row on the walking screen is MOVE mode (arrows step; `e` leaves it); Return at a YES/NO
+  answers YES (the grave), so a key loop must stop at YES NO.
