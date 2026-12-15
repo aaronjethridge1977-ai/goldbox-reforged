@@ -8003,3 +8003,23 @@ open
   KALISTES LAND (Elminster: "THIS TIME YE'LL DO BETTER"; the pool; Cynthia's grave text); `kit.py` before and after
   the round trip: the six members' items identical (`kit_before_gate.txt`, `kit_after_gate.txt`). Free slots there:
   TOMAS 2 3 2 1 2 2 1, NESSA 0 1 0 0 2 2 1 3 1. **Save: slot H = `pools/p185_back83`** (not rested, no buffs).
+
+## Player 186 (2026-12-14; the Lead's 18:32 route steps 3-4, the Lead's 19:15-19:36 notes from Jeremy): Kalistes at the new levels
+
+- Lab `~/gbr/player_lab/p186/` (p185's; ledger `p186.csv`; estimate `est_kalistes3.txt`). New: `kal.loadout`, `r1try.sh
+  PLAN` (door save, new seed, DESTROY, the plan with `--r1 $R1`), **fightx.py**: a refused AT: aim now falls to the group
+  aim (was the nearest foe: our own DBF hit four of ours); **SLAY LIVING@#N / @NAME walks the cleric until within 3 of
+  the figure and casts in the same turn** (CAST stays on the menu after a move: rwatch 19:30:56).
+- **The way back (site 0 -> the egg door):** walk.py 7 9 in 83, face S, step, YES (leave): overland (4,13); one step U =
+  (4,12) plain: rest there. Overland east: **cliffs (terrain 2) at (20,3)-(20,4) block the UR steps ovplan takes from
+  (19,5)**: go U to (19,3) (the stockade site: NO), UL (18,2), then row 1 east, DR to (33,2) (rest). **Site 5 is the
+  village at (33,1)** (YES = its map, block 83 script 85); the Parlor's wall is at (1,4) inside it: TRY TO ENTER ->
+  foyer 82 (7,15); `down84.sh`; walk.py 3 6. (34,1) is the Parlor's outer wall (no opening). FLEE from wanderers "in
+  the distance" worked 5 times out of 5 (pets, spiders, a drow patrol).
+- **Save edit** (the Lead's 19:15-19:18): CHRDATH4/5.SAV memorized bytes 155-160 / 156-161 (CCW x4, FS x2) -> 76
+  (Slay Living); CHRDATH6.SAV 168 (PWK) -> 124 (Meteor Swarm); the high bit (used) kept; rested after.
+- Wanderers: 11 drow casters in 83 (lost, reloaded with a new seed), 3 giant spiders, 4 phase spiders (Hold Monsters +
+  melee), the 6-priest pack in 84 (Hold Person / Hold Monsters + melee), 6 phase spiders: won clean. 84 (3,6) has no
+  REST (the camp menu without it): short 2 Hold Person each cleric, 1 Hold Monsters, 1 Magic Missile at the door.
+- **Kalistes: 6 tries + 2 round-1 restarts, not won** (board Requests 19:50 has the findings). Save: slot H =
+  `pools/p186_buffdoor`.
