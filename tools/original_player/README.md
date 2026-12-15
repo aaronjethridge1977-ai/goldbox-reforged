@@ -8484,3 +8484,18 @@ open
   Question to the Lead (board Requests 15:17): go up unrested, keep trying the nests, or accept one Raise Dead.
 - Tools: `restmap.py` read block 71 for level 8 (its key is `1:71:70`; the rest script is block 70's). opx prints 'a poll
   at OVR:00037 ... taken as a wait (add it to INPUT_SITES?)' after every boot.
+
+## Player 204 (2026-12-15): level 8 rested unbroken in the closet (the rest chance is per square)
+
+- Lab `~/gbr/player_lab/p204` (p203 without films or logs; ledger `p204.csv`; symlinks kept).
+- **The Lead's first question (is the break table only the pocket's?), read and then seen:** the whole Red Tower is
+  script 70 (levels 0-5 on map 70, 6-8 on map 71). Its on-step code sets [00A8] = the square's event byte & 63, and
+  the rest reads its chance from a 40-byte table by [00A8] (our ecl.py listing names it 9862; the bytes as read from
+  the DAX sit two lower: event e's chance is byte e+2 there). The wanderer kinds and their mask [00A5] are
+  tower-wide. Per event: 0 (plain floor) 60%, 15 70%, 16 (3,11) 20%, **30 (a closet; its step text can say "IT SEEMS
+  SAFE TO REST IN.") 4%**, 9, 10 and 25 0%, the shrine (32) and (7,12) (33) 100% (period 1: REST refused, nothing
+  happens). **Seen:** at (6,12) [00A8] = 32, [002C] = 100, rest refused; at **(0,10) facing N (map 71 event 30: "A
+  CLOSET.")** [00A8] = 30, [002C] = 4, period 96: `rest.py tower.loadout --full` rested a whole night unbroken: all at
+  full HP, every slot full. After a load [00A8] is 0 (60%) until the party steps: step onto the square, then rest.
+- Saves: `p204_shrine` ((6,12)), **`p204_rested` = slot H** (level 8 (0,10), rested, full).
+- Not tried: the caster nests (no break came). [00A5] still 159.
