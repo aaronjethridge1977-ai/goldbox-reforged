@@ -8376,3 +8376,18 @@ open
   down; level 6's (10,0) W up). **(11,5) is in a pocket reached only through the arch maze: (12,6) N to (12,5), W.**
   So the maze must be crossed (the dive fires; the escape is harmless). Level 8's stair walls: (2,10) W, (11,10) E.
 - Saves: `p200_l7up` ((10,5) facing E, before the chase), `p200_l7stair` ((11,5) facing W, after the crossing).
+
+- **Level 8 (11,10) facing W after the stair. The otyugh army (19, event 34 at (10,10), script 70 951D), the square
+  next to the arrival:** 16 otyughs (36 HP) + 2 neo otyughs (54) + 2 greater otyughs (63) + 2 dark lords (102), in two
+  bands of 11 (a W diagonal, a SE row), not surprised. Camp Bless at (11,10); `p200_armydoor`. Round 1: NESSA's
+  **Delayed Blast at (20,12) killed 7 of the W band**, KELVAN's Entangle (refused at (32,18), went to the W band's
+  rest), ALWYN Prayer; TOMAS's **Slay Living is a touch spell: fight.py walked him into the SE band** (no harm; plan
+  holds, not touch spells, for the far foes). Round 2: Hold Monsters on a greater otyugh, Hold Person on a dark lord,
+  Cone of Cold on the knot; round 3 melee: **won clean in 3 calls**. Loot (+3 plate mail x2, +3 long swords x2, +1
+  helms x2) left. Saves: `p200_armydoor`, `p200_19` (slot H, (10,10) facing W).
+- **The shrine (20/21) for the next run** (script 70 9325-94CC, read only): (6,12) is event 32 ("YOU ARE DRAWN TO AN
+  EVIL VISAGE"): each member is tested; if none resists, "ENTHRALLED" and the party is surprised; if one does, a
+  warning: either way a fight with 4 + 3 + 4 + 2 undead (monsters 62, 54, 55, 63). Won: "CORPSES ARE FROZEN" and
+  the shrine is spent. **(7,12) (event 33, the sanctum behind the idol, its only door W to (6,12)): "OPEN THEM?" YES:
+  the treasure (the Cluebook's +4 helm, ring mail, shield, chain).** Level 8's stair walls: (2,10) W (up by the facing
+  rule) and (11,10) E (down).
