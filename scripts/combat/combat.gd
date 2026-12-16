@@ -1322,6 +1322,17 @@ func choose_weapon(i: int) -> void:
 	# attacked this round yet (record +0x108 byte 8, set by the attack 0x13C01) takes the new count. So one hasted
 	# in the middle of a round gets the doubled blows at its next computer turn (main chat 98's throne room with
 	# MAGIC on, seed 39600002 draw 2002: DORN, hasted by LIRA in round 1, struck twice; ours once).
+	recount_attacks(i)
+
+
+## The attack count worked out again in the middle of a turn: after the computer's weapon choice (above), and after a
+## player's VIEW or USE in a fight (CombatScreen._after_sheet; both rebuilds call it there: Talonius' Pool v1.3 combat.pas
+## SetCurAttacksX2 and Curse combat.pas RecalcAttacksLeft after ViewCharMenu / UseItemMenu, read only). P207 (Jeremy,
+## Curse): a Dart of Hornets Nest (type 100, half-attacks 28) readied from VIEW kept the round's count of the weapon
+## before it (one blow), so it was thrown once and gone; the original throws it 14 times (Combat 108's DOSBox, check 706).
+func recount_attacks(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
 	if magic and m.has_affect(CombatSpells.EFFECT_HASTE):
 		magic.haste_mark(m)
 	if not c.get("struck", false):
