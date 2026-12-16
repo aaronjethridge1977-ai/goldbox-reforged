@@ -306,17 +306,43 @@ identified scroll he can cast, scribed into the book (the scroll is used up; Rea
 Memorizing takes 4 hours plus 15 minutes a spell level, 6 hours when a 3rd-level spell is among them. Clerics have
 their whole list.
 
-**The picks at the hall** (MISSILE TOE / SNOOZELEAF), from the fights in 2d:
+**Every scroll in Gateway** (*code*: the item lists ITEM2-6 and the monsters' MON*ITM, the spell numbers Pool's, which
+Gateway keeps: Ascore's door casts 31 = Knock, and every scroll's price is 450 a spell level a spell, so the levels
+fit. Prices in gold; a shop's stock doesn't run out):
 
-| Training to | MISSILE TOE | SNOOZELEAF | Why |
+| Scroll | Spells on it | Where | Price |
 |---|---|---|---|
-| 3 | Stinking Cloud | Stinking Cloud | the middle game's crowd stopper (owlbears, Kraken guards, griffons) |
-| 4 | Knock | Mirror Image | Knock for Ascore's room 3 and stuck doors; the image keeps a back-rank caster alive |
-| 5 | Fireball | Fireball | two Fireballs from the arena on (both reach 5 about there); Hold Person is the clerics' (Jeremy, 09:53) |
-| 6 | Dispel Magic | Slow | Dispel against enemy buffs; Slow on the griffons, giants and dragons Hold Person can't take |
+| Magic-user, 1st | Charm Person, Protection from Evil, Magic Missile | Neverwinter's magic shop (F) | 1,350 |
+| Magic-user, 2nd | **Invisibility, Knock, Stinking Cloud** | Neverwinter's magic shop (F) | 2,700 |
+| Magic-user, 3rd | **Dispel Magic, Haste, Lightning Bolt** | Neverwinter's magic shop (F) | 4,050 |
+| Magic-user, mixed | Sleep, Magic Missile, **Stinking Cloud** | the Kraken complex under Yartar (E), searching the storage room of scrolls | free |
+| Cleric, 1st | Bless, Curse, Protection from Evil | Silverymoon's magic shop (C) | 1,350 |
+| Cleric, 2nd | Hold Person, Resist Fire, Snake Charm | Silverymoon's magic shop (C) | 2,700 |
+| Cleric, 3rd | Cause Blindness, Prayer, Dispel Magic | Silverymoon's magic shop (C) | 4,050 |
+| Cleric | Cure Light Wounds x2 | Ascore (T), the trapped chest | free |
+| Cleric | Cure Disease x2 | Ascore (T) | free |
 
-Scrolls fill the rest (Charm Person, Shield, Lightning Bolt, Haste for the finale only): buy and scribe them at
-Silverymoon's and Neverwinter's magic shops when gold allows.
+No monster carries a scroll. Random treasure can hold more. A magic-user scribes a spell only once he can cast its
+level (2nd-level spells from magic-user 3, 3rd from 5); each spell scribed or cast leaves the scroll. Clerics already
+have their whole list: their scrolls are extra casts (USE), worth buying only with spare gold.
+
+**The magic-users' plan: train for what no scroll sells, scribe the rest** (Fireball, Slow, Mirror Image and Ray of
+Enfeeblement are on no scroll; Stinking Cloud, Knock, Dispel Magic and Haste are):
+
+| When | MISSILE TOE | SNOOZELEAF |
+|---|---|---|
+| Training to 3 (about Everlund) | **pick Stinking Cloud** | **pick Mirror Image** |
+| The Kraken complex (E), the free scroll | | **scribe Stinking Cloud** |
+| Neverwinter (F): buy the 2nd-level scroll (2,700) | **scribe Knock** (Ascore's room 3, stuck doors) | scribe Invisibility (optional) |
+| Training to 4 | pick Mirror Image | pick Ray of Enfeeblement (fire giants, the finale's ettins) |
+| Training to 5 (about the Kraken HQ and Loudwater) | **pick Fireball** | **pick Fireball** |
+| Neverwinter: buy two 3rd-level scrolls (4,050 each) once both are 5 | **scribe Dispel Magic, Haste** (Haste only when absolutely necessary) | **scribe Dispel Magic** |
+| Training to 6 | pick Slow | pick Slow |
+
+So by the arena both carry Stinking Cloud and Fireball, one Knock; by the Star Mounts both Dispel Magic and Slow,
+Haste in one book for the finale. Lightning Bolt is left on the scroll (the finale's mounds; our own lines). Gold
+first goes to armour and missiles (2a); the scrolls cost 2,700 at Neverwinter and 8,100 on the second visit. Cleric
+scrolls: a 2nd-level one (Hold Person) before the arena if gold allows.
 
 **The hard fights and the spells for them** (working rules from Curse's card, `curse-spells.md`, until Gateway's own
 behaviour is seen: Gateway's engine is a different studio's build of the Gold Box, so each rule is checked the first
