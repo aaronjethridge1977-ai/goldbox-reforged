@@ -342,7 +342,8 @@ once scribed), and **the hall picks go to spells no scroll sells**, the most use
 | Neverwinter again: the 3rd-level scroll twice (8,100) | scribe Dispel Magic, Haste, Lightning Bolt | scribe Dispel Magic, Haste, Lightning Bolt |
 | Training to 6 | pick Slow | pick Slow |
 
-**If gold runs short:** the 3rd-level scroll first (Dispel Magic, Haste), then the 2nd-level one (Knock matters only for
+**If gold runs short:** once both are 5, the 3rd-level scroll first (Dispel Magic, Haste: it can't be scribed before),
+then the 2nd-level one (Knock matters only for
 Ascore's room 3 and Treasures' locked cavern doors: 18/00 breaks most doors, Jeremy 10:02), then the 1st-level one;
 one copy before two. The 2nd-level scrolls' spare Stinking Clouds stay on them for a cast each. Missile Toe's Ray of
 Enfeeblement waits for Treasures' picks.
