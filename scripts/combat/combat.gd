@@ -4306,6 +4306,18 @@ func _act_powers(i: int) -> void:
 		if j < 0 or j >= combatants.size() or combatants[j].down:
 			return
 		t = combatants[j]
+	for b in [[SpecialAffects.SB_OWN + 83, 7, SpecialAffects.COLD, "BREATHES COLD"],
+			[SpecialAffects.SB_OWN + 104, 9, SpecialAffects.FIRE, "BREATHES FIRE"]]:
+		# Silver Blades' dragon breaths (its own 83 cold, 104 fire; condition 14 after the gaze; Talonius' Silver Blades
+		# magic.pas EffDragonBreath, read only): Curse's breath (three rays, 7 or 9 cells, the breather's max HP, half on a
+		# save vs breath, three a fight, the turn ended), but held back when anyone in the cone is of its own side, fire too,
+		# and the damage lines name no element. DOSBox (Combat 174, main 263's save C, the red hatchlings; lab
+		# combat174/sb/h1.log 6.28-7.68, frames h1_6-h1_12): RED HATCHLING / BREATHES FIRE, then TOMAS / TAKES 5 POINTS /
+		# OF DAMAGE, ALWYN 2, GARRET 2 and 5, TOMAS 5 and 5 (a figure in two rays hit twice).
+		if m.has_affect(int(b[0])) and not c.down and c.moves > 0:
+			_curse_breath(i, int(b[0]), 3, int(b[1]), true, int(b[2]), String(b[3]), false)
+			if c.moves <= 0 and c.attacks <= 0:
+				return
 	if m.has_affect(0x100 + 131):
 		# Curse's hell hound (effect 131; Combat Chat 92: Talonius' Curse magic.pas EffBreatheFireAdjacent, read only;
 		# not yet seen in DOSBox): a target pick as for spell 65, then d100: over 50 nothing; else a target beside it
@@ -4445,7 +4457,8 @@ func _act_powers(i: int) -> void:
 const BREATH_STALE_SIDES: Array = [Vector2i(4, 5), Vector2i(2, 9)]
 
 
-func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, kind: int, words: String) -> void:
+func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, kind: int, words: String,
+		element_words := true) -> void:
 	var c: Dictionary = combatants[i]
 	var m: PartyMember = c.who
 	var rec: Dictionary = {}
@@ -4478,7 +4491,7 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 		if _save(tm, 3, 0):
 			dmg /= 2
 		if dmg > 0:
-			_routine_line(k, SpecialAffects.damage_words(tm.name, dmg, kind))
+			_routine_line(k, SpecialAffects.damage_words(tm.name, dmg, kind if element_words else 0))
 			hurt(k, dmg, kind)
 	rec.value = int(rec.value) - 1
 	c.moves = 0
