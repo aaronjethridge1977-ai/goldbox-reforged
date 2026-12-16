@@ -73,5 +73,10 @@ change while the party fights on QUICK):
 - **83 / 104, the dragons' breath** (combat.gd `_curse_breath` with Silver Blades' differences): RED HATCHLING /
   BREATHES FIRE, then one line per figure in the cone, TAKES n POINTS / OF DAMAGE with no element words (h1.log
   6.28-7.68); held back when anyone of its own side is in the cone.
+- **63, Minor Globe of Invulnerability** (game.json effects_own; SpecialAffects.minor_globe): ours read it as Pool's 63
+  (a null handler), so it blocked nothing; now spells of levels 1-3 and BC NECROMANCER / IS PROTECTED (save J, c1.log
+  10.96).
+- **(CASTING)** on the panel's status row for a figure with a begun spell (game.json panel_casting; charhlp.pas
+  CombatPrintCreatureInfo): save J's necromancer, c1.log 6.62-7.92.
 - Not built: the gaze's flown picture (COMSPR 18), 93 (the fire giant's fire immunity), 73 (immune to breath: no
   breath reaches a dragon while breaths are enemies-only), the headquarters' fights (save J).
