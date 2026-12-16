@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 218 (2026-12-15): Aeghwaet's fight 2 (the Bits) won from (11,10), nobody down
+## Player 218 (2026-12-15): Aeghwaet's fights 2 (the Bits, from (11,10)) and 3 (red mages) won, nobody down
 
 - Lab `~/gbr/player_lab/p218` (p217 without logs or films; ledger `p218.csv`; estimate `est_bits_p218.txt`; log
   `fight_p218_bits.log`; films `p218/films/`; `enter11.sh SAVE FILM`: restore, new seed, film, step N into (11,10)).
@@ -8758,6 +8758,15 @@ open
   in targets, so ours inside the area are safe); slowed, the Bits hardly struck (GARRET 144 -> 66 over the fight); blows
   and Magic Missiles killed B, D, A, E, F; Ice Storms missed (they had moved); large C walked round the S wall and the
   fighters (MELEE) cut it. **`p218_fight2_won`** (11,10).
+- Rest on the overland (16,12): try 1 broken by 6 Bits (NESSA without Slow: the rest had not relearnt it); KELVAN
+  118 -> 0 in one round: reloaded `p218_fight2_won`, walked out again ((12,15) step S, Aeghwaet's YES, the wound's
+  NO), `p218_ov1612`; `rest.py ear.loadout --full --reload H --tries 2`: ok but short (NESSA's SLOW 'no free slot': a
+  third Fireball held the 3rd-level slot). `p218_rested`.
+- **Fight 3 (8 red mages 56 + 4 earth elementals 72) at (6,11), from (7,11) facing W** (`p218_door3`, buffed
+  `p218_door3b`: NESSA Mirror Image + Shield + Minor Globe, TOMAS Prayer; `est_f3_p218.txt`): the mages stand in our
+  front (A, B, D adjacent), the elementals behind them. **Won in try 1, nobody down** (ALWYN 100 -> 53): blows on the
+  adjacent mages, TOMAS/ALWYN Hold Person on mages, **NESSA's Ice Storm @AT:24,11 (12 to each in the knot), then
+  Fireball @AT:24,11 killed the rest** (neither red mages nor earth elementals resist fire). `p218_fight3_won` (6,11).
 
 ## Player 217 (2026-12-15): Aeghwaet found; his wound's fight 1 (8 Bane minions) won in try 2; fight 2 (Bits) lost twice
 
