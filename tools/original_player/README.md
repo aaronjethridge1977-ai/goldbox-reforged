@@ -8745,6 +8745,40 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 228 (2026-12-16): through the labyrinth; Arcam's defenders, the medusae, the chamber and two beholders won
+
+- Lab `~/gbr/player_lab/p228` (p227 without logs). New: `reach2.py X Y [TX TY] ["x,y ..."]` (like reach36.py, but
+  the map's edges wrap through doors too; prints the route; avoid list). Estimates `est_def_p228.txt`,
+  `est_chamber_p228.txt`; logs `fight_p228_def.log`, `_medu`, `_ch`, `_amb`, `_r`, `_sk`.
+- **The labyrinth door is (11,4) S** (wall type 4, a door), not (12,4) (type 7: nothing; *seen*). From (11,4):
+  'THIS DOOR LEADS INTO THE LABYRINTH. GO ON?' YES -> (11,5) (82A9: from x 11 no teleport; from (14,9) S it puts you
+  at (12,8)). walk.py to (12,8) (4 steps, `--special ""`), `m`, face N, Up into the type-1 wall: **id 54 -> (14,9)
+  'YOU'RE OUT OF THE LABYRINTH!'** No chant needed. `p228_arcamside`.
+- **Arcam's side is one line** (reach2.py): (14,9) -> (15,8) -> **(15,7) the defenders** -> (15,3) **the medusae** ->
+  (15,1) (rest, id 24: chance 0) / (14,0) N wraps to **(14,15) the chamber** -> (14,14) the ambush (random table) or
+  (13,15) -> (13,14) the skulking beholder -> (13,13) -> (12,13) the duel. Nothing south is reachable otherwise.
+- **Beholders** (*seen*, 5 fought): Harm, Slay Living, Magic Missile (KELVAN, NESSA), Disintegrate and Power Word
+  Kill did nothing or were saved; **melee kills them** (75 HP: three members next to it take ~45 a round). Their
+  Fear ray sends a member running alone (TOMAS ran next to one and was disintegrated: reload). In the (15,3) fight
+  NESSA lost ~40 a round and her CAST (the Banite cleric's work, not the rays: Cause Serious is 2d8+1 once a round,
+  rebuild's AttackEyeRays).
+- **(15,7) the defenders** (beholder 75, 2 great margoyles 54, 2 ettins 45, 4 medusae 27; everyone adjacent at the
+  start): restart 1 (ALWYN disintegrated in round 1 with spells at the beholder); then ALWYN/TOMAS/KELVAN melee on
+  the beholder (it is 2x2 and touches them), NESSA Hold Monsters on the medusae, DBF: **won, nobody down** (5,840
+  XP). 'ARCAM HAS GOTTEN AWAY!'; [019F] 1 after it (so (15,3) is always 'ORGANIZED': + a Banite cleric).
+  `p228_defwon`.
+- **(15,3)** (3 live medusae, the Banite cleric 60, a beholder 2 squares off): try 1 lost (GARRET gone, NESSA
+  silenced and at 10); a Haste restart (the aim found no target); try 2: NESSA PW Kill at the cleric (no effect, he
+  fled), fighters MV next to the beholder then melee: **won, nobody down** (3,797). Plain gear left.
+  `p228_meduwon`; **rested at (15,1)** unbroken (`p228_rested`).
+- **The chamber** ((14,15), 4 spectres, 2 vampire thieves, a beholder): both clerics TURN (all six fled), HALDOR MV
+  beside the beholder, KELVAN melee: **won in try 1, nobody down** (2,733). `p228_chamberwon`.
+- (14,14)'s ambush (a beholder, 10 carrion crawlers, a snake; stepped on by mistake: from (14,15) N is (14,14), the
+  way back is S): crawlers killed, then TOMAS feared off and disintegrated: reloaded, rested again (`p228_rested2`).
+- (13,15): a wandering band (2 medusae, 2 dracolisks, a beholder): **won, nobody down** (3,567). **(13,14) the
+  skulking beholder: won in try 1, nobody down** (2,400): 'FAR OFF, ARCAM'S UGLY ORB DRIFTS INTO AN ARCHWAY',
+  [019F] 0, [01A4] 39. **Slot H = `p228_skulkwon`** ((13,14) facing N).
+
 ## Player 227 (2026-12-16): the Chancellor's hall won (mercenaries, then the lich at once), nobody down; trained in Mulmaster
 
 - Lab `~/gbr/player_lab/p227` (p226 without logs or films). Estimate `est_hall_p227.txt`; logs `fight_p227_merc.log`,
