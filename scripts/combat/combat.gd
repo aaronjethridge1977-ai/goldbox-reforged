@@ -47,6 +47,9 @@ extends RefCounted
 ## CombatSpells (helpless figures lose their turns; attacks on them slay).
 
 signal message(text: String)
+## P205: a free attack on a mover begins (`done` false) or is over (true): the screen shows the attacker's panel and pose
+## for its lines, then the mover's again (both rebuilds' free attack, see combat_screen _panel_for). Display only.
+signal free_blow(by: int, mover: int, done: bool)
 
 const DIRS := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
@@ -2002,7 +2005,9 @@ func free_attacks(i: int, to: Vector2i) -> void:
 				e.ctr = 1
 				e.ctr2 = e.second
 		var moves: int = e.moves
+		free_blow.emit(j, i, false)
 		attack(j, i, true)
+		free_blow.emit(j, i, true)
 		e.moves = moves        # a free attack doesn't cost the attacker its movement
 		if raised:
 			e.attacks = 0      # its turn stays over (or still to come with none, as before)

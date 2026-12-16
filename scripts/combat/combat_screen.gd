@@ -132,6 +132,8 @@ var _kept_items := []
 var _kept_lit := 0
 var _cast_announced := false
 const CAST_MARK := "\u0001CAST"
+const BLOW_MARK := "\u0001BLOW"     # P205: a free blow begins (its attacker in _pending_subj)
+const BACK_MARK := "\u0001BACK"     # P205: the free blow is over (the mover in _pending_subj)
 var _draining := false
 var _muted := false
 ## P16 step 3: computer turns step by step (lab: the view's corner read from the battlefield
@@ -152,6 +154,11 @@ var _muted := false
 ## and other thrown weapons as COMSPR's two-frame stone and axe.
 signal flight_done
 var _posed := -1
+## P205: the figure whose panel shows while its free blow's lines are up (-1: the selected figure's). Both games' free
+## attack is the ordinary attack routine: the attacker's panel drawn, the attacker turned to strike, Delay(100), its
+## lines; after it the mover's panel again if the mover still stands (Talonius' Pool v1.3 MoveOpportunityAttacks /
+## CombatAttack and Curse AttacksOfOpportunity / MakeAttack, cbtacts.pas, read only).
+var _panel_for := -1
 var _turn_cleared := false   # Curse: a figure's turn began and no line has come since (the panel cleared)
 var _message_count := 0   # every message so far (_messages keeps only the last six)
 var _flying := false
@@ -608,8 +615,12 @@ func _draw_original(field: Image) -> void:
 	f.convert(Image.FORMAT_RGBA8)
 	g.img.blit_rect(f, Rect2i(0, 0, mini(f.get_width(), 168), mini(f.get_height(), 168)), Vector2i(8, 8))
 	g.click_zone(Rect2i(8, 8, VIEW_CELLS * CELL, VIEW_CELLS * CELL), _field_click)
+	var state := ""           # the panel's status line (DEAD, (HELPLESS)) and its row, drawn with the lines below
+	var state_row := 0
 	if not _combatants.is_empty() and not _bare and not _opening:
-		var e: Dictionary = _combatants[_selected]
+		# A free attacker's panel while its blow's lines show (_panel_for), else the selected figure's.
+		var sel: int = _panel_for if _panel_for >= 0 and _panel_for < _combatants.size() else _selected
+		var e: Dictionary = _combatants[sel]
 		var m: PartyMember = e.who
 		# A kept panel keeps its name's colour too (DOSBox chk1 at speed 6, Combat Chat 66: the charmed KOBOLD's
 		# name yellow under IS CHARMED; ours turned it cyan with the side it changed to).
@@ -618,7 +629,7 @@ func _draw_original(field: Image) -> void:
 		# A figure that surrenders (GAME.OVR 0xBE31: 0xB0:0x57 makes it UNCONSCIOUS with 0 HP, off the field) is not
 		# drawn again: its own turn's panel keeps the HP it began with and no status line under "SURRENDERS"
 		# (Jeremy's P105; DOSBox prayer_kob5, Combat Chat 48).
-		var gave_up: bool = e.get("surrendered", false) and _turn_weapon_of == _selected
+		var gave_up: bool = e.get("surrendered", false) and _turn_weapon_of == sel
 		var hp_shown: int = int(e.get("surrender_hp", m.hp)) if gave_up else m.hp
 		if _panel_kept:
 			hp_shown = _kept_hp      # the panel isn't drawn again (DOSBox fb_kob1: HITPOINTS 3 under its fall)
@@ -626,7 +637,7 @@ func _draw_original(field: Image) -> void:
 		g.text(33, 3, str(hp_shown), GameScreen.YELLOW if hp_shown < m.hp_max else GameScreen.GREEN)
 		g.text(23, 5, "AC %d" % m.ac, GameScreen.GREEN)
 		var wn := _weapon_text(m)
-		if paced() and _turn_weapon_of == _selected and e.get("quick", false):
+		if paced() and _turn_weapon_of == sel and e.get("quick", false):
 			# A computer-run turn's panel is drawn once as the turn starts: the original keeps
 			# "5 DARTS" under a volley's lines and "2 DARTS" while the last two fly (main's
 			# cold-open capture, rounds 2 and 3).
@@ -643,9 +654,8 @@ func _draw_original(field: Image) -> void:
 		# START.EXE 0x16A0: a blank row under the weapon (or AC), then in white a figure out of the fight's status
 		# (+0x10D clear: the table DS:0x1047) or, standing, "(Helpless)" under any of effects 0x33, 0x34, 0x35,
 		# 0x1F (DS:0x286B: snake charm, hold, sleep, helpless). Jeremy's play (2026-11-21) and p41g1's video.
-		var state := _kept_state if _panel_kept else _panel_state(e, gave_up)
-		if state != "":
-			g.text(23, last_row + 2, state, GameScreen.WHITE)
+		state = _kept_state if _panel_kept else _panel_state(e, gave_up)
+		state_row = last_row + 2
 	# The last action, as the original prints it from row 10: each name on its own line
 	# (party light cyan, monsters yellow), the rest green, 16 to a line.
 	var names := {}
@@ -692,6 +702,12 @@ func _draw_original(field: Image) -> void:
 			lines.append([hit.left(16), GameScreen.RED if red and at == 0 else names[hit]])
 			red = false
 			rest = rest.substr(at + hit.length()).strip_edges()
+	# Under a weapon on two rows the status falls on row 10, the lines' first: each line clears rows 10-21 before it is
+	# written (both games' message window: Talonius' Pool v1.3 and Curse charhlp.pas PrintCreatureMessage, ClearBox(23,
+	# row, 38, 21), read only), so the status goes while lines show (P212, Jeremy's Curse 2026-12-16 12:41 recording
+	# played again: CHOP MCHACK's LONG SWORD +3 / FROST BRAND, DEAD drawn over PHASE SPIDER and over CHOP).
+	if state != "" and (state_row < 10 or lines.is_empty() or _casting == "choose"):
+		g.text(23, state_row, state, GameScreen.WHITE)
 	if _casting != "choose":
 		for i in mini(lines.size(), 12):
 			g.text(23, 10 + i, lines[i][0], lines[i][1])
@@ -1067,6 +1083,14 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 	CharacterSheet.anti_magic = anti_magic
 	_combat.surprise_flags = _surprise
 	_combat.message.connect(_on_combat_message)
+	_combat.free_blow.connect(func(by: int, mover: int, done: bool) -> void:
+		if paced() and not _muted:
+			_pending_msgs.append(BACK_MARK if done else BLOW_MARK)
+			_pending_subj.append(mover if done else by)
+			if not _draining:
+				_draining = true
+				_show_messages.call_deferred())
+	_panel_for = -1
 	_combat.magic_note.connect(func(t: String) -> void: _say(t))
 	# A computer-run figure with no weapon readied at its turn's start that readies one: the panel drawn again with it
 	# (DOSBox, Combat Chat 65: fb_kob1 at speed 6, each kobold's first turn: KOBOLD HITPOINTS 3 AC 7, then SHORT SWORD
@@ -1343,6 +1367,23 @@ func _show_messages() -> void:
 			await SafeWait.secs(self, message_hold())
 			_row24_msg = ""
 			_refresh()
+			continue
+		if msg == BLOW_MARK:
+			if subj >= 0 and subj < _combatants.size():
+				_panel_for = subj
+				_panel_kept = false
+				_panel_msgs.clear()
+				_posed = subj
+				_refresh()
+				await SafeWait.secs(self, 0.1)     # the attack routine's Delay(100) after the pose
+			continue
+		if msg == BACK_MARK:
+			if subj >= 0 and subj < _combatants.size() and not _combatants[subj].down:
+				# The mover's panel drawn again (the panel box cleared: the blow's lines go).
+				_panel_for = -1
+				_panel_msgs.clear()
+				_posed = -1
+				_refresh()
 			continue
 		if who != "":
 			_shown_by[who] = true
@@ -1797,6 +1838,7 @@ func _advance() -> void:
 			_after_result()
 		return
 	_selected = i
+	_panel_for = -1
 	_panel_kept = false
 	_cmode = "menu"
 	_aiming = false
