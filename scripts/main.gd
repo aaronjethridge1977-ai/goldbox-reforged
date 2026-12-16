@@ -2818,7 +2818,10 @@ func _locked_door(direction: int) -> void:
 	if _vm.read_byte(DOOR_TRY_KNOCK) != 0 and (any_class.call(5) if kind == 3 else _knock_caster() != null):
 		options += "K"
 	if options == "":
-		map.set_door(_pos.x, _pos.y, direction, 0)
+		# Pool makes the side a plain wall; Curse and Silver Blades leave it a door (game.json door_none_keeps; main
+		# chat 263: their ChangeBarrierImpassable returns at once), so after a step the menu comes back.
+		if not bool(GameData.game().get("door_none_keeps", false)):
+			map.set_door(_pos.x, _pos.y, direction, 0)
 		_event_after_refused_step()
 		return
 	_door_options = options + "E"
