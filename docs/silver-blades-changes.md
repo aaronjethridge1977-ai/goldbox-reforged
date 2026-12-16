@@ -899,8 +899,9 @@ back at the end: `SAVE_SAME` every run); ours `st262/ours_tele.sh`, `st262/sbwin
    3D view**: the figure's head was the same as the mages' earlier picture, and Curse's rule (a figure with the same
    head isn't drawn again while a picture is up) held, but Silver Blades' refresh CALL clears the picture's flags as it
    redraws (Talonius' Silver Blades eclvm.pas EclCall, read only; Curse's keeps them, check 716). **ecl.json rule
-   `refresh_clears_picture`** (ecl_vm.gd). After: d1-d23 the same pixels (`oursD2/`); d24 the fight (Combat's: the
-   frame's rope, the ground and the right pane differ, `cmpD_d24.png`; the board).
+   `refresh_clears_picture`** (ecl_vm.gd). After: d1-d23 the same pixels (`oursD2/`); d24 the fight: before Combat Chat 173's
+   fight screen the frame, ground and right pane differed (`cmpD_d24.png`); after it (`oursD3/`, `cmpD3_d24.png`)
+   only the dice (ours' swashbuckler struck first).
 2. **The headquarters' papers** (*seen*, item 3 (b)): **save offsets checked** on save J: a cell is a word, its low
    byte at 1 + 2 x (address - 0x4B00) (the block cell 0x4BF2 at 0x1E5, section 16; J: [4C56] 96, [4C59] 32, [4C61]
    128, the key [4C5C] 255, block 34, 10,6 N). The made save `SAVGAMJ_office.DAT` (J with [4C56] bit 64, [4C59] bit
