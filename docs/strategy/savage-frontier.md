@@ -159,6 +159,72 @@ still out of reach without wandering fights). Training raises one level and cuts
 surplus over its caps mostly doesn't carry. **All estimates** until the DOSBox look and the
 room-by-room Treasures reading.
 
+## 2a. The party (Jeremy, 2026-12-16 07:27-07:37; for the Player)
+
+**Decided by Jeremy:** paladin, fighter, two clerics, two magic-users; a **male human paladin leads** (so Treasures'
+companion is Siulajia); the **magic-users are elves**; the **clerics are women**; **Krevish comes along** ("take him
+and see how it goes"). Names are the guide's.
+
+| # | Name | Race, sex | Class | Alignment | Notes |
+|---|---|---|---|---|---|
+| 1 | SIR CUMFERENCE | human male | paladin | lawful good | leads; front rank; the first down Geildarr's Keep's stairs in Treasures |
+| 2 | HAL BERD | human male | fighter | lawful good | front rank; bow for the back-row turns |
+| 3 | AMBER LANCE | human female | cleric | lawful good | second rank; the healer |
+| 4 | ANNA THEMA | human female | cleric | neutral good | second rank; turning, Hold Person, Silence |
+| 5 | MISSILE TOE | elf male | magic-user | chaotic good | back rank |
+| 6 | SNOOZELEAF | elf female | magic-user | chaotic good | back rank |
+| NPC | Krevish | human, fighter 2 (*code*: MON2CHA 60) | | lawful neutral | back rank, bow, plenty of arrows; never in our own area spells |
+
+- **Abilities:** every score at the race's top that MODIFY CHARACTER allows (Jeremy's rule), before the first step out
+  of the inn. Humans 18 in all; **paladin and fighter Strength 18/00 if Gateway's MODIFY takes a percentile** (the
+  Journal's table shows 18/18 for humans: **check in the game first**; else the highest it takes). Elves: Int 18 (the
+  Treasures magic-user 11 needs it), Dex 19, Con 18, Str 18, Wis 18, Cha 18 or the elf's top. The paladin's Cha 17 and
+  Wis 13 come with the maximum.
+- **HP:** the full hit die for every level plus Constitution (paladin and fighter +4 a level at Con 18, the others +2).
+  Levels are what the game gives for the 3,000 starting XP.
+- **Spells:** if Gateway lets the magic-users choose (**check: only Treasures' manual describes CHOOSE SPELL**): Sleep,
+  Magic Missile, Charm Person, Shield. **Both memorize Sleep** (the Cluebook: the early game's most important spell,
+  both casters), the second slot Magic Missile. Clerics: Cure Light Wounds x2, Bless, Protection from Evil while
+  first level only; Hold Person from cleric 3.
+- **Marching order:** SIR CUMFERENCE, HAL BERD, AMBER LANCE, ANNA THEMA, MISSILE TOE, SNOOZELEAF, Krevish in the back
+  rank. Keep the paladin first for all of Treasures' Geildarr's Keep.
+- **First buys in Yartar (the armory, event 4):** in this order as the money lasts: the paladin's and fighter's best
+  body armour and shields, long swords; long bows and arrows for the paladin, the fighter and Krevish (Krevish: **plenty**
+  of arrows, he charges when he runs out); the clerics' armour, shields and maces, slings and bullets; the magic-users'
+  darts (the Cluebook: archers need arrows and magic-users darts, the arena especially) and staves. Sell the bandits'
+  gear after the first fight.
+- **House rules:** the series ones (no PC deaths kept; Con lost to raising restored; gear save edits allowed; maxed
+  abilities; train until the hall says not enough experience; every spell a set fight needs at its start; fail fast,
+  up to 5 round-1 restarts; Haste only when necessary; Bracers never on front liners). **New here:** take Krevish and
+  keep him unless he spoils set fights (then ask the Lead; dropped, he doesn't come back). Accept Erek, Jagaerda and
+  Muthtur when offered; **refuse Brinshaar and Rishpal** (the Cluebook: both betray the party). In Treasures, keep
+  Siulajia once she joins and give the pair the blessing if they announce it (an abandoned lover does badly all game).
+- **The Lead's three open points don't change the choice:** what the import drops costs only gear; whether Gateway
+  banks XP past its caps changes only how much Treasures' first training cuts; the Int and Wis for 4th-5th-level
+  spells are maxed anyway.
+
+## 2b. The first stretch: Yartar and Nesme (Cluebook A and B; numbers are the Cluebook's map events)
+
+1. **Yartar, the Inn of the Glowing Gem (2), where the game starts:** create the six, MODIFY to the maxima, memorize,
+   save. Buy at the armory (4). Explore the town: the boat rentals (13) open only after some of it is seen.
+2. **The bandits and Krevish (the first fight):** a man beset by bandits; help him. **Both magic-users' Sleep on the
+   bandits**, each placed to catch as many as possible and none of ours (3x3). Take their coins and gear. Accept
+   Krevish; follow him to his Captain and **accept the job** (refusing means fighting Krakens to get out). Krevish
+   offers again: accept; his house (21) takes him back if missed.
+3. **Train at Yartar's hall (5)** whenever anyone (Krevish too) has the XP. The Waterbaron (8) and the guard post (6)
+   give background. Rent a boat to Nesme (boats are safe: wanderers rarely attack on rivers; the deposit comes back).
+4. **Nesme:** rest at the inn or any off-street place inside the walls. Up to five bands of barbarians in the streets;
+   lizard men ambush at the stock pens (13) if searched. **Trolls** in the ruins outside the palisade (the guard
+   stations, 14): 100 gold a troll at the town hall (2); trolls get up again unless finished: keep hitting the fallen
+   ones and use fire where there is any. Train back in Yartar when levels are due, or at the next hall.
+5. **The Banite temple (7, the pest-banisher's shop):** walk in SEARCH mode to find it. Pick the lock or bash the door,
+   then the secret door in the north wall the same way (no thief: the fighter and paladin bash). Inside: lizard men and
+   orcs at the entrance (18), orcs and Banite clerics (17), then the evil cleric. **A set fight: the estimate first**
+   (`docs/core/principles.md` Part II): enemy clerics cast Hold Person: strike them every round (C10), Sleep on the
+   orcs, Hold Person back on the clerics once ours reach cleric 3. Save at the door.
+6. **Stop and report** when the Banite cleric is beaten (the clue to Silverymoon): levels, gold, XP each, Krevish's
+   conduct, every set fight's tries. The guide checks the route on from Silverymoon before the Player goes on.
+
 ## 3. Next
 
 1. ~~Clean the rows~~ (Guide 18, above). Left: Treasures room by room (its event squares), its pile fields, the
