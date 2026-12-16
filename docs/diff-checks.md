@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 262: no new checks; the library's opening veil (P203), Silver Blades' ruins door and vertical menu (lab only)
+
+- **P203 (Jeremy's desk item):** the library dims under a veil while a game opens, OPENING <TITLE>... large in the
+  centre, a busy cursor (launcher.gd `_show_opening`). Not in a lab run, check or replay.
+- **Silver Blades (lab only), two fixes:** the place line keeps the script's square as the refresh drew it (EclVM
+  `place_drawn` "status"; ECL1.32's zone door: "3,15 E" with the new view); a script's vertical menu shows SELECT lit
+  on row 24 (game.json `menus.vertical_select`; the Well's WHAT DO YOU DO?). Both games' frames the same after
+  (docs/silver-blades-changes.md section 18). Pool and Curse unchanged (no status cells, no switch).
+- Coverage: skipped this run (the Lead's budget for Silver Blades). Gate: see the board's Main line.
+
 ## Chat 261: no new checks; the message log in a fight (P202), Silver Blades' town's last events (lab only)
 
 - **P202 (QoL, Jeremy's desk item):** H opens the message log in a fight at the player's keys (the menu, DONE's, MOVE,

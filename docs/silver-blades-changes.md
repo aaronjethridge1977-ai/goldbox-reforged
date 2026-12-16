@@ -818,6 +818,70 @@ original's `a*`, `r*`).
    mini-map leaves room for (12,10 S 00:23) is the mini-map's own layout (QoL, P78; known-differences, "The place line's
    width").
 
+## 18. The ruins' zone door, the Well's first squares, the stretch's fights, a test build (main chat 262, 2026-12-16 08:00-08:50)
+
+Main's lab as section 6; frames and scripts in the lab's `data/c262/st262/` (README.txt). The original from save A as
+`st262/town.sh` (the townsmen's 5% roll answered with an extra Enter, the lab's SAVE put back at the end) and
+`st262/well.sh` (from Priam's teleporter); ours `st262/ours_town_seed.sh` / `ours_tele.sh` (seed 3, Xvfb :92).
+
+1. **The ruins' arrival room and its door** (*seen*, code change): the room is the map's 11-14, 0-2 (the block's map
+   is shut: the ruins are eleven zones the step script switches, 0x4A4B, each with its own square offsets in the
+   status cells 0x4AFD-0x4AFF). Walk B (`keysB.txt`): north, east through the door at 13,1 to 14,1, south to 14,2
+   (event 29), a step east through the door picture there: the party is put at 10,3 in zone 4. **The original keeps
+   "3,15 E" on the place line with the new view (`op/b62`) and shows "4,15 N" at the next turn**: ECL1.32's step
+   script moves the party, CALLs the refresh (9F2A) with the status cells still on the old square, and adds the step
+   to them only after (A0A5-A0F6); the refresh's PrintPositionAndTime runs at the CALL (Talonius' Silver Blades
+   eclvm.pas EclCall, read only). Ours read the cells live: **EclVM.place_drawn holds them as the CALL drew them**
+   (main.gd `_status_var`); after, b1-b69 the same pixels. Walk C (`keysC.txt`): on through zone 4, 5,15 to 7,15 and
+   south to 7,17: the same pixels (c52-c69). b70-b72: the original's ROCKS FALL FROM THE SHATTERED WALLS (each step
+   RANDOM 99 under 6, then under 30 one of four texts in turn, else a wandering fight: A2F6-A547), not a difference.
+2. **The Well's first squares** (*seen*, code change): from Priam's teleporter (YES), YOU'VE ENTERED THE DOMAIN OF
+   THE WELL OF KNOWLEDGE. YOU HEAR THE CLASH OF ARMS. at 1,1 S; east along row 1 to 4,1: the party turned north,
+   PRIESTS AND THIEVES COME POURING OUT OF THE ALLEYWAY ..., then south, MAGES AND SOLDIERS COME CHARGING UP FROM THE
+   SOUTH ..., then ECL1.33's MENU_VERTICAL (A0CC) WHAT DO YOU DO? ATTACK MAGES / ATTACK PRIESTS / ATTACK BOTH / DUCK.
+   **The original shows SELECT lit on row 24; ours left the row empty** (Pool's rule, lab chat 13). Talonius' Silver
+   Blades eclmenu.pas EclVerticalMenu passes 'Select' as the menu's bottom word: **game.json `menus.vertical_select`**
+   (main.gd `_draw_screen`; S takes the lit line as Enter, the rebuild's, not seen; the row isn't clickable in ours,
+   the list's lines are). The lit line under Up / Down / Left / Right the same; after, w1-w18 the same pixels
+   (`op/w*`, `oursW2/`). The choice leads to the faction fights (item 3); not taken here.
+3. **The stretch's fights** (*files*, `st262/fights.py` over the ECL dumps; monster names from MON1CHA; [cell] = set at
+   run time). For Combat to check against DOSBox, in the order the main path meets them. **Saves that reach them**:
+   the Player has no Silver Blades films; the lab's (and the Player's, the same files but H) saves: **A/B** Priam's
+   house (the opening, then the Well by the teleporter: `st260/tele.sh`), **C** the Well 6,6 W (near the hatchlings),
+   **D/E** the town 14,7 N, **F** the town 10,8 S, **G** the ruins (script square 43,36 E), **I/J** the headquarters
+   (ECL1.34: 14,13 S and 10,6 N). Marcus' fight has no save near it (it needs the Well done: a made save, section 16's
+   way, or the Player's run).
+   - *The Well (ECL1.33)*: the faction ambush at 4,1 (above), by the choice: A153 (THE MAGES ...) SWASHBUCKLER x5,
+     BANITE PRIEST x2; A1C3 (THE PRIESTS ...) BC VETERAN x5, BC NECROMANCER x2; A260 both sides (x4, x4, x2, x2); A2F5,
+     A33E the survivors (after YOU WATCH AS THE IMPLACABLE ENEMIES CRASH INTO EACH OTHER!); 9CEC BLACK CIRCLE TROOPS and 9D69 BANITES (wandering, counts from cells); A3DC SMALL RED
+     DRAGONS (RED HATCHLING x8), A430 SUB-ADULT RED DRAGONS (RED DRAGON x3), **A5A6 THE TREMENDOUS WYRM (ANCIENT
+     DRAGON x1: the Well's goal)**.
+   - *The town (ECL1.16)*, after the Well: 9D91 RED ROBED ASSASSINS DROP UPON YOU (FIRE KNIFE x5), 9FAF the Black
+     Circle's monsters against the town (TOWNSMAN x6 with two cell sets), A22A MORE GUARDS (BC LORD x7), **AF30 Marcus'
+     house: COCKATRICE x3, FIRE GIANT x3, MEDUSA x2** (after the trap), AFC9 the assassins' room (FIRE KNIFE x6).
+   - *The ruins (ECL1.32)*: A531 the wandering fight (two cell sets), A744 THE VILLAINS JUMP YOU! (the clerk: BC
+     TROOPER x3, WARLOCK x2, VETERAN x3, NECROMANCER x2), A970 A DRAGON AND GIANTS GUARD A SMALL TREASURE (RED DRAGON,
+     HILL GIANT x2), **AA57 HE'S WAITING FOR YOU! (ANCIENT DRAGON: the Amulet)**, AB77 the catafalque, AC17 'KILL THE
+     DESECRATORS!' (ROGUE x3, SWASHBUCKLER x2, BANITE CLERIC x2, PRIEST x2), AD9E THE INSANE PRELATE (SWASHBUCKLER x4,
+     OGRE x3, BANITE CLERIC x2), B055 the mine's guard (MINOTAUR, BC VETERAN, NECROMANCER from cells).
+   - *The headquarters (ECL1.34)*: 9A52 / 9C64 MONSTERS ATTACK! (NEO OTYUGH x3 and a cell set), 9DC5 the captain,
+     9E76 the administration building, 9F29 / 9F51 the warm key's door, A189 the officer's letter, **A458 THE COMMANDER
+     SHOUTS (BC LORD, TROOPER x4, VETERAN x3, NECROMANCER x2; the report: the papers)**, A4DD the armoury, ABB9 / ACEB
+     MAGES AND SOLDIERS, B017 / B05B YOU CHARGE (TROOPER x4, WIZARD), B186 THE HATCHLINGS, **B280 THE INNER SANCTUM
+     (VETERAN x4, NECROMANCER x3, LORD x4, WIZARD x2)**. The COMBATs with no LOAD_MON before them take a shared set
+     (a GOSUB or the zone's table).
+4. **A test build limited to the stretch** (plan, not built): (a) **the card**: `game_library.gd supported_games` skips
+   `lab_only` games; a test export (its own preset with a feature tag, e.g. `sb_test`) lists Silver Blades with the
+   card's state "test: to the Mines' entrance"; release builds unchanged. Silver Blades' known copy keys in game.json
+   (as Pool's and Curse's) so the card isn't WRONG VERSION. (b) **The stop**: an allow-list in game.json
+   (`test_stop`: the ECL sets the stretch uses: ECL2.17 the opening, ECL1.16 the town, 1.33 the Well, 1.32 the ruins,
+   1.34 the headquarters) checked at NEW_ECL in the test build only: any other set (the Mines' NEW_ECL 48 at B0FC
+   after DO YOU GO INTO THE MINE?, the ice door's 80, the Well's other gates) shows a note "This test build ends
+   here: the Mines come next" and leaves the party where it stood (the script's EXIT). (c) **Before it goes to
+   Jeremy**: Combat's pass over item 3's fights (the Well's dragons and Marcus first), the treasure screen's known
+   differences (section 16), a walk of the Well to its dragon and of Marcus' house (both need saves past the Well),
+   and the HQ's papers in both games. About a day of main's work for (a) and (b) with a smoke run.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
