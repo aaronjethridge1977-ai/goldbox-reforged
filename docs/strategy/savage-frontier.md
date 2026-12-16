@@ -184,8 +184,8 @@ and see how it goes"). Names are the guide's.
   Levels are what the game gives for the 3,000 starting XP.
 - **Spells:** the magic-users **don't choose at creation** (*seen*, Player 237): the book comes with Detect Magic,
   Enlarge, Magic Missile, Read Magic, Sleep. **Both memorize Sleep** (the Cluebook: the early game's most important spell,
-  both casters), the second slot Magic Missile. Clerics: Cure Light Wounds x2, Bless, Protection from Evil while
-  first level only; Hold Person from cleric 3.
+  both casters), the second slot Magic Missile. Clerics: Cure Light Wounds x2, Bless, Protection from Evil at cleric 2; **Hold Person from cleric 3** (3,001 XP: the
+  start's 3,000 plus the first fight; with Wis 18 a cleric 3 has three 2nd-level slots, so 3 Hold Persons each).
 - **Marching order:** SIR CUMFERENCE, HAL BERD, AMBER LANCE, ANNA THEMA, MISSILE TOE, SNOOZELEAF, Krevish in the back
   rank. Keep the paladin first for all of Treasures' Geildarr's Keep.
 - **First buys in Yartar (the armory, event 4):** in this order as the money lasts: the paladin's and fighter's best
@@ -221,7 +221,7 @@ and see how it goes"). Names are the guide's.
    then the secret door in the north wall the same way (no thief: the fighter and paladin bash). Inside: lizard men and
    orcs at the entrance (18), orcs and Banite clerics (17), then the evil cleric. **A set fight: the estimate first**
    (`docs/core/principles.md` Part II): enemy clerics cast Hold Person: strike them every round (C10), Sleep on the
-   orcs, Hold Person back on the clerics once ours reach cleric 3. Save at the door.
+   orcs, Hold Person back on the clerics (ours reach cleric 3 at 3,001 XP: **train at Yartar's hall after the bandits**, so both clerics carry Hold Person into Nesme). Save at the door.
 6. **Stop and report** when the Banite cleric is beaten (the clue to Silverymoon): levels, gold, XP each, Krevish's
    conduct, every set fight's tries. The guide checks the route on from Silverymoon before the Player goes on.
 
@@ -312,8 +312,8 @@ their whole list.
 |---|---|---|---|
 | 3 | Stinking Cloud | Stinking Cloud | the middle game's crowd stopper (owlbears, Kraken guards, griffons) |
 | 4 | Knock | Mirror Image | Knock for Ascore's room 3 and stuck doors; the image keeps a back-rank caster alive |
-| 5 | Fireball | Hold Person | Fireball for the arena's crowds; Hold Person on Zhentil fighters and commanders |
-| 6 | Dispel Magic | Fireball | two Fireballs for the Star Mounts and the finale; Dispel against enemy buffs |
+| 5 | Fireball | Fireball | two Fireballs from the arena on (both reach 5 about there); Hold Person is the clerics' (Jeremy, 09:53) |
+| 6 | Dispel Magic | Slow | Dispel against enemy buffs; Slow on the griffons, giants and dragons Hold Person can't take |
 
 Scrolls fill the rest (Charm Person, Shield, Lightning Bolt, Haste for the finale only): buy and scribe them at
 Silverymoon's and Neverwinter's magic shops when gold allows.
