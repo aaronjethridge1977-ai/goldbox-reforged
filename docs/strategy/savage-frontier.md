@@ -334,16 +334,18 @@ once scribed), and **the hall picks go to spells no scroll sells**, the most use
 
 | When | MISSILE TOE | SNOOZELEAF |
 |---|---|---|
-| Training to 3 (about Everlund) | pick Mirror Image | pick Mirror Image |
+| Training to 3 (about Everlund) | **pick Stinking Cloud** (Jeremy, 10:02: it matters more than Knock; both carry it from the start of the middle game) | pick Mirror Image |
 | The Kraken complex (E), the free scroll | | scribe Stinking Cloud (and nothing else: Sleep and Magic Missile are known) |
-| Neverwinter (F): buy the 1st- and 2nd-level scrolls twice (8,100) | scribe Charm Person, Protection from Evil, Invisibility, Knock, Stinking Cloud | scribe Charm Person, Protection from Evil, Invisibility, Knock |
-| Training to 4 | pick Ray of Enfeeblement | pick Ray of Enfeeblement |
+| Neverwinter (F): buy the 1st- and 2nd-level scrolls twice (8,100) | scribe Charm Person, Protection from Evil, Invisibility, Knock | scribe Charm Person, Protection from Evil, Invisibility, Knock |
+| Training to 4 | pick Mirror Image | pick Ray of Enfeeblement |
 | Training to 5 (about the Kraken HQ and Loudwater) | pick Fireball | pick Fireball |
 | Neverwinter again: the 3rd-level scroll twice (8,100) | scribe Dispel Magic, Haste, Lightning Bolt | scribe Dispel Magic, Haste, Lightning Bolt |
 | Training to 6 | pick Slow | pick Slow |
 
-**If gold runs short:** the Knock and Stinking Cloud scroll first, then the 3rd-level one, then the 1st-level one;
-one copy before two. The spare 2nd-level spell (Snoozeleaf's Stinking Cloud copy) stays on its scroll for a cast.
+**If gold runs short:** the 3rd-level scroll first (Dispel Magic, Haste), then the 2nd-level one (Knock matters only for
+Ascore's room 3 and Treasures' locked cavern doors: 18/00 breaks most doors, Jeremy 10:02), then the 1st-level one;
+one copy before two. The 2nd-level scrolls' spare Stinking Clouds stay on them for a cast each. Missile Toe's Ray of
+Enfeeblement waits for Treasures' picks.
 Spells **known** are not spells **memorized**: the loadout for each fight still follows the fight (Haste only when
 absolutely necessary; Lightning Bolt never near our own line or the finale's mounds).
 
