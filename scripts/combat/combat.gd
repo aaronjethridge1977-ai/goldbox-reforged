@@ -3864,6 +3864,7 @@ func _battle_start_powers() -> void:
 				_afflict(j, SpecialAffects.PARALYZED, roll(1, 4, "fear rounds"), saved, "IS PARALYZED WITH FEAR")
 		if m.has_affect(0x48):
 			_hide(i)
+		_ring_invisible(m)
 
 
 func _side_size(team: int) -> int:
@@ -3889,6 +3890,17 @@ func _round_start_powers() -> void:
 		var m: PartyMember = c.who
 		if m.has_affect(0x48):
 			_hide(i)
+		_ring_invisible(m)
+
+
+## The Ring of Invisibility (effect 56, lent while the ring is readied; P214): as a fight starts and at each round's
+## change, after the hiding thief, its bearer becomes Invisible (25) for a minute, strength 12, no dice and no line; an
+## attack ends it as any Invisible, until the next round (both games: Talonius' Pool v1.3 EffRingInvis under COMBAT_START
+## and ROUND_END, Curse EffRenewInvisibility under conditions 8 and 19, read only). Ours had no rule for 56: the ring did
+## nothing.
+func _ring_invisible(m: PartyMember) -> void:
+	if m.has_affect(SpecialAffects.RING_INVISIBLE):
+		SpellCaster.add_affect(m, CombatSpells.EFFECT_INVISIBLE, 0, 1, 12)
 
 
 ## A troll's regeneration (0x62, GAME.OVR 0x1135B: +3 HP up to its most), at the round's end.

@@ -85,6 +85,7 @@ extends RefCounted
 ## Categories (when each type runs) are the lists of the dispatcher at GAME.OVR 0x2B1E4.
 
 const POISONED := 0x37
+const RING_INVISIBLE := 0x38     # the Ring of Invisibility (both games: renews Invisible each round; P214)
 const PARALYZED := 0x34
 const SLEEP := 0x35
 const CHARM := 0x0B
