@@ -10003,3 +10003,22 @@ open
 - **Training (3,3):** the hall's list shows trainable members in magenta. **Hal: fighter 3 (28 -> 40 HP); Krevish:
   fighter 3 (15 -> 25 HP)**; 1,000 gp each, Sir paid. Magic-users at 4,676 (5,001 for 3), Sir paladin 2 at 4,676.
   **Save I = `gw245_trained`** (Silverymoon's hall (3,3), 14:04).
+- **To Everlund:** Moonbridge Boat Rentals (10,7) (sign (9,7)), 25 gold, WHO PAYS (pick Sir; the cursor starts on
+  Krevish). River page: Silverymoon's boat puts the party at (6,2); (6,4) S into (6,5) is blocked: **(6,4) W (5,4), S
+  (5,5), E: 'ENTER EVERLUND?'** YES, the 20 gp deposit back, at Everlund (8,11). Each river step was ~12 hours.
+- **Everlund = ECL3 block 5** (`gw245/ecl3_5.txt`, `tools/ecl.py dis --pools ECL3.DAX 5`; event = info & 127, 118 and
+  up are the specials). Inn (6-7,9-10) (sign (8,9)), 1 pp; town hall (5,4): journal #12 (the council member);
+  **the stable (0,6), owlbears (0,7)**; the secret way S (0,8)/(0,9) (the ramp); **the whip man and 2 owlbears
+  (1,13)/(2,14)**; **Amanitas (5,13)** (chained, an owlbear each side, two men); gnolls (0,0), (13,8), (2,9); the old
+  city's undead (12,0), (15,0), (6,1), (14,5).
+- **Owlbears (0,7), the cluebook's D9** (door save slot J `gw245_stabledoor`): 3 owlbears (28 HP, AC 5, one square
+  each) came at the front's corner (28,12-13) over two rounds. Anna's Bless, both magic-users' Magic Missile on one
+  (16 -> 9), Hal finished it; then the front attacked by HP (`hit.sh OWLBEAR`: the lowest reachable, else GUARD).
+  **Won, nobody below 19 (Amber 19/28), 262 XP each, 3 gems** (taken, not appraised). The owlbears rarely hit AC -1.
+- **Now: slot J = `gw245_ramp`** (Everlund (0,9), the top of the ramp, ~11:2x; Amber 19/28, the rest full; both
+  magic-users' MM spent, Sleep left; Anna's Bless spent). XP ~4,949 each (magic-users 3 at 5,001: the next fight).
+  Old slots in `p245/saves/all_before`. DOSBox :97 pid 741252. No code-change difference.
+- **Next:** rest (a non-public place: the ramp or the stable) to get MM and Bless back; the whip man and 2 owlbears
+  (1,13)/(2,14) (Hold Person the man: he's human); then **Amanitas (5,13)**: Hold Person the two men, MM/front on the
+  owlbears (the cluebook: the front charges the owlbears to keep them together); appraise the 3 gems; train the
+  magic-users at Silverymoon (or the nearest hall) with Stinking Cloud / Mirror Image (2f).
