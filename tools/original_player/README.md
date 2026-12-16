@@ -8745,6 +8745,64 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 226 (2026-12-16): the Cave of the Beholder
+
+- Lab `~/gbr/player_lab/p226` (p225 without logs or films; ledger `p226.csv`). Listings `ecl36.txt` (the cave),
+  `ecl42.txt` (the Chancellor's and the captives' texts, called with [022D] and returning to 36); `tab36.py ADDR..`
+  (block 36's data bytes); `st36.py` (the cave's state vars).
+- **Block 36, read before walking** (*code*). The step handler (8371) runs id = [002D] & 63 through a 39-way ON_GOTO;
+  ids 50-54 run only on a plain move ([0032] 1): **50 (0,3) and 51 (14,5) 'THIS WAY LEADS TO THE SURFACE'** (YES:
+  block 17 at (35,11) and (31,13), and [019C] / [019D] set: block 17's terrain 27 (35,11) 'A TUNNEL LEADING FAR
+  UNDERGROUND' and 28 (31,13) 'STAIRS' then lead back in, to (14,5) and (0,3)); 52 (6,9) -> (1,7), 53 (1,7) -> (6,9),
+  54 (12,8) -> (14,9) (id 23 there: 'YOU'RE OUT OF THE LABYRINTH!'); a move with [0032] 4 facing S: 'THIS DOOR LEADS
+  INTO THE LABYRINTH' (-> (12,8)). Squares by id (`amap.py`'s info): 1 (5,4) (15,12) the hall of victory text; 2 the
+  mercenary squares (a fight once [01A7] = 1); 3 (2,7-8) (13,10-12) overhearing the Chancellor (journal; then the
+  teams ATTACK / WAIT / HIDE); 4 (11,10) (4,15) Arcam's envoy (AGREE / REFUSE / FIGHT: the bag is 5 fire elementals +
+  a red mage); 5 (2,11) (1,14) and 26 (5,10) the escaping captives (block 42: FOLLOW leads to an exit); 6 (10,1) (12,11)
+  (14,11) the Hall of the Dead (6 giant skeletons, 4 giant zombies, 4 spectres, a death tyrant); 7/8 the undead ambush
+  (set off at 7, foiled at 8: 3-5 banshees + spectres + 2 vampire thieves); 12 (10,11) (15,13) (13,14) a skulking
+  beholder; **13 (8,11): NEW_ECL 38** (the Sentinel Halls); 15 (14,14) an ambush; 17 the troops mustering; **22 (3-6,6)
+  (3,7) (3,8) the Chancellor's hall** (journal 39; block 42: with every mission done ([019E] 31, Thorne [0152],
+  Manshoon [0162], Marcus [0250] all set: so on this save) **'YOU WORRY US. YOUR TASK IS TO DIE!'** -> [01A7] 1 and
+  **the mercenaries at once**: 2 teams (the count is 2 + the missions not done: 0) of rogues, dark warriors, master
+  thieves + 3 dark lords, at most 14 each; won: 50% 'AS YOUR FOES REGROUP, YOU MAY MANEUVER', else **'THE CHANCELLOR
+  COVERS ARCAM'S RETREAT!'** (also id 25 (5,8)): **a lich (104 HP: Meteor Swarm, Power Word Kill, Otto's, DBF x2), 2
+  iron golems, 5 great margoyles, 6 margoyles** + treasure; 21/24/28 storerooms, 27 barracks, 29 cells, **30 (10,13) the
+  dying captive** (journal 18, a treasure), 31 Arcam's undead (vampires, wraiths, vampire clerics; once a row), 32
+  (6,0) (7,2) the spectres' lair (6 spectres, 3 wights, a lich), **33 the labyrinth** (counts steps in [00AA]: at 20
+  'A DISTANT CHANT', journal 46; at 45 the id-10 squares offer BANE MINIONS FOLLOW (they lead out) / ATTACK (4+2+2
+  minions)), 34 (15,7) Arcam's defenders (a beholder, 2 great margoyles, 2 ettins, 4 medusae), 35 (15,3) 4 medusae (+ a
+  Banite cleric when 'ORGANIZED') + a beholder, 36 Arcam's chamber (4 spectres (+ 2 vampire thieves) + a beholder), **37
+  (12,13) 'ARCAM MEETS YOU IN A DUEL TO THE DEATH!'** (a death tyrant + the elder orb: Mass Charm, PW Blind, DBF,
+  Flesh to Stone, Disintegrate), 38 (11,14-15) Arcam's treasure trove.
+- **Rest** (on rest, 8159): the interruption chance is 60, but by the square's id 21 -> 5, **24 -> 0**, 28 -> 18, 29 ->
+  8, **30 -> 0**, 32 -> 100, 15 -> 10, 33 -> 12; 0 once Arcam is dead or every random set is used. **Rest on an id-24
+  square ((15,1), (6,12), (0,13)) or (10,13).** Resting with [019F] 2 (set when Arcam's defenders or the duel are
+  met) sets it 1: 'ORGANIZED RESISTANCE!' (the medusa line's Banite cleric; the Cluebook's 'the less the party has
+  rested since 8').
+- **The beholder's eye rays** (*code*, Pools rebuild cbtacts AttackEyeRays, read only): up to 4 a round at its
+  target, by distance: <= 2 disintegrate (save), 3 flesh to stone, 4 death ray, 5 Cause Serious Wounds, then Fear,
+  Slow, Sleep at any range; **no attack roll, so Mirror Image doesn't stop them**; it re-targets after each ray.
+  Members more than 5 squares off see only the three spells: kill beholders from range (Magic Missile, DBF), or close
+  with one fighter, not a crowd.
+- **The chant** (Journal 46, OCR of the Adventurer's Journal p.20): in: *Left step, Right step, Step step, Left
+  left*; out: *Right step, Right step, Step step step*.
+- **Plan:** (1) out by the tunnel (0,3) at once (3 squares from the ladder) to block 17 (35,11), Mulmaster (33,11):
+  the clerk's bribe -> the training hall (4 levels), the inn (rest, full); back by the tunnel (35,11) (-> (14,5)).
+  (2) Rest spots: id 24 squares. (3) The Chancellor's hall (id 22) -> the mercenaries (2 teams) and maybe the lich at
+  once: plan both before entering. (4) The labyrinth by the chant to Arcam's antechamber; Arcam's defenders and the
+  duel. (5) The Sentinel Halls (block 38) after Arcam.
+- **Walked** (*seen*): (0,0)'s E side is wall type 10, and so are 170 wall sides of this map (its arches): **walk.py
+  here needs `--special ""`** (with the default it finds no route). `reach36.py X Y ["SPECIALS"]` maps what is
+  reachable. **The tunnel (0,3) is entered only from (0,4)**, and (0-2,4) only through (2,5)-(2,6) (id 17, the troops'
+  text): a route avoiding the hall's id-22 squares exists (walk.py --avoid "3,6 4,6 5,6 6,6 3,7 3,8" found one).
+  Walked to the storeroom (1,3) (id 21: rest chance 5), 5 steps, no hit. **Slot H = `p226_store`** ((1,3) facing S;
+  not rested yet: HP as `p225_cave`). Ended at the Lead's context line.
+- Next: rest at (1,3) (`rest.py arena.loadout --full`; NESSA's 9th-level slot by hand), then walk.py to (0,4) with
+  the avoid list above and `--special ""`, step N onto (0,3): 'THIS WAY LEADS TO THE SURFACE' YES -> (35,11); Mulmaster
+  (33,11) W; the clerk's bribe (YES: the hall at once, PROGRAM 0), `train.py`; the inn; back by (35,11).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 225 (2026-12-16): out of Moander's realm to Mulmaster
 
 - Lab `~/gbr/player_lab/p225` (p224 without logs or films; ledger `p225.csv`). Listings `ecl17.txt`, `ecl38.txt`
