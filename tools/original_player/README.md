@@ -9904,3 +9904,32 @@ open
   leather, the ring (Amber; unidentified). DOSBox :97, **pid 585056**. **Next:** sell it all at the Palisade Weaponry
   (13,8)/(14,8), have the ring appraised/identified if a shop offers it, count gold against 1,000 a level; then the
   Lead's 12:11 checkpoint (edit only the shortfall, logged). No code-change difference.
+
+## Player 243 (2026-12-16): the loot sold, a +2 ring found, both clerics to 3 from legit gold (no fee edit)
+
+- Lab `~/gbr/player_lab/p243/gw243` (gw242's tools). New: `sellloop.py N KEEP,KEEP` (at a SELL offer: accept, SELL
+  the next row, print each offer; answers NO at a KEEP item). Saves in `p243/saves/`.
+- **The Palisade Weaponry, Nesme** (sign (13,8), shop (14,8) facing E; open at 01:30): BUY ITEMS VIEW POOL APP EXIT;
+  in ITEMS: SELL, ID (200 gp). Mundane prices: banded 45, long sword 7, mace 5, shield 5 (7 in Yartar), leather 2,
+  staff sling 2, hammer 0. **Unidentified magic looks plain until a shop prices it** (*seen*): the temple's CHAIN MAIL
+  fetched **1,750** and a MACE **750** (both sold before I saw the price: magic, unknown pluses; gone). The RING: 15,000
+  offered; ID 200 gp: **+2 RING OF PROT.** Kept (on Snoozeleaf, AC 6 -> 4): selling it stays open if gold runs short.
+  Lesson: before SELL, read every offer; an offer far above the item's kind means magic: answer NO and ID it first.
+- **Coin after the sales:** pool 611 pp + 561 gp + 65 sp (~3,620 gp). **Training (Yartar's hall (3,9)) takes
+  platinum** (*seen*: Amber and Anna, 200 pp each, trained to cleric 3 with no WHO PAYS; HP 28 and 26). Due by XP
+  (3,761-3,792 each): only the clerics (cleric 3 at 3,001; paladin 3 at 5,501, fighter 4,001 (Krevish 3,729), magic-user
+  5,001). **The Lead's 12:11 checkpoint: no edit needed.** The hall asks WHO PAYS 1000 GP for Krevish before checking
+  his XP; nothing is taken.
+- **Street barbarians (0,8), band 1 of 5** (4 barbarians, 11 HP, AC 7, hammers; 12 squares off): Sleep aimed at 12
+  squares did nothing (out of reach: the AIM returned to the nearest foe; ABORT SPELL? NO, then YES keeps it);
+  Missile Toe's Sleep at ~5 squares: nobody asleep; Snoozeleaf's at (30,15) on the 3x3 knot: all asleep (**sleepers.sh
+  missed the (ASLEEP) panel line: read the AIM panel**). Sir and Hal walked in (keypad diagonals) and finished them.
+  **Won, nobody hurt, 29 XP each, 35 gp.** Krevish took his share.
+- **The boat back**: the payer is the selected member (Sir); the river reverse route from Nesme (9,4): S, W, W, S, W,
+  S, S, W, S, S, S, 'ENTER YARTAR?' YES; no wanderers; 20 gp back. Yartar: the inn (1,9) (sign (1,8)) 1 pp, rest;
+  the weapon shop (3,6). Camping in the street: 'GUARDS TELL YOU TO MOVE ALONG'.
+- **Spells:** Amber Hold Person x3; Anna Hold Person x2 + Silence 15' radius (cleric 3, WIS 18: 0 + 3 2nd-level slots
+  shown free; 1st-level unchanged). In MEMORIZE the cursor skips headings; NEXT pages; exit asks MEMORIZE THESE
+  SPELLS? (NO discards a wrong pick).
+- **Saves:** A = `gw243_sold` (Nesme (13,8), after the sales); **B = `gw243_trained`** (Yartar inn (1,9), 08:01,
+  clerics 3, everyone full).
