@@ -8745,6 +8745,28 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 219 (2026-12-15): Aeghwaet's fight 4 (blue minions) won in try 2, nobody down; his reward taken
+
+- Lab `~/gbr/player_lab/p219` (p218 without logs or films; ledger `p219.csv`; estimate `est_f4_p219.txt`; log
+  `fight_p219_f4.log`; films `p219/films/p219_f4_t1..2`). `fight218.py` (NOMELEE=MINION) carried over.
+- **The rules that decided it** (*code*, Pools of Darkness' rebuild, read only): **the blue's breath** (magic.pas
+  EffBreatheLightning) does **the blue's max HP (45; half on a save: the 22 seen)** along a path from its target that
+  bounces off walls, **at most 3 times a fight per blue**; **casting time**: a spell whose table castTime div 3 is 0
+  goes off at once (Magic Missile, Delayed Blast Fireball, Mirror Image, Stinking Cloud, the Power Words); others
+  begin casting and are delayed in the round (Hold Monsters, Cone of Cold, Fireball, Ice Storm, Slow: 1; Blade
+  Barrier, Meteor Swarm: 3), lost if the caster is hit meanwhile. Power Word Blind (<= 100 HP of targets, no save)
+  only gives -4 to hit, AC and saves: it doesn't stop a breath.
+- Try 1 (from `p218_door4b`, the same placement as Player 218's): NESSA's Hold Monsters first: delayed, the breaths
+  came first, none held; KELVAN's MM killed D; by round 3 ALWYN 8, TOMAS 18, KELVAN 29: reloaded.
+- **Try 2 won, nobody down**: **NESSA's Delayed Blast Fireball @AT:30,14** first (instant; A, B and elemental E;
+  ALWYN 3 squares off) killed A and B; KELVAN's and NESSA's Magic Missiles killed D and C; the fighters (no blows on a
+  blue) and KELVAN cut the elementals; the clerics cured (ALWYN 100 -> 11 at the end). 4,631 XP each, no treasure.
+  **`p219_fight4_won`** (10,15).
+- **Aeghwaet's reward** (12,8): 'A SMALL REWARD': four potions (two val 80, two val 2,000: the Extra Healings and
+  the Elixirs of Youth, unidentified; taken by HALDOR, ALWYN, GARRET, TOMAS), then **the two vials** ([023B] = 1: the
+  heart's wall takes 'USE POTIONS', ecl52 9B2B) and his healing services (a temple's menu; not used).
+  **`p219_reward`** (12,8).
+
 ## Player 218 (2026-12-15): Aeghwaet's fights 2 (Bits) and 3 (red mages) won, nobody down; fight 4 (blue minions) lost twice
 
 - Lab `~/gbr/player_lab/p218` (p217 without logs or films; ledger `p218.csv`; estimate `est_bits_p218.txt`; log
