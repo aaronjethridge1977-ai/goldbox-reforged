@@ -251,6 +251,46 @@ one-time fights of each area (the lab's `gw_groups.json`); each gets its estimat
 | T Ascore | the statuettes' doors; room 3 needs **Knock** (2c) | ~78,000 | Ascorean mummies and skeletons (4,800) | clerics TURN |
 | T Ascore's final complex | Vaalgamon | ~81,500 | mounds and ettins (32,000), trolls and ettins (11,800), Vaalgamon with 4 commanders, 4 Kraken mages, 8 mounds (157,000) | the last fights: everything spent |
 
+## 2e. The NPCs' shares and the firm budget for the chosen party (Guide 18)
+
+**Who joins and for how long** (*book*: both Cluebooks' NPC notes):
+
+| Game | NPC | With the party | Policy |
+|---|---|---|---|
+| Gateway | Krevish | Yartar to the end | taken (Jeremy) |
+| | Erek | Silverymoon's wilds until Amanitas is free (Everlund) | accept |
+| | Brinshaar | the Hosttower's dungeon; betrays the party | **refuse** |
+| | Jagaerda | Gundarlun; leaves at the mainland | accept |
+| | Rishpal | from Loudwater; Vaalgamon's spy | **refuse** |
+| | Muthtur | the arena's cells to Loudwater | accept |
+| Treasures | Siulajia | from Geildarr's Keep; the paladin's companion | keep all game |
+| | Jagaerda, Ougo, the dwarves (Gauhok), Redleg | for their stretches | accept |
+| | Flint | offered at Redleg's cell | **refuse** (the Cluebook: alone he avoids a large battle) |
+
+So Gateway runs at 7 shares, 8 in the Erek, Jagaerda and Muthtur stretches (a small part of its XP). Treasures runs at
+7 (six and Siulajia), 8 at times. **Siulajia's regard:** the Cluebook says a lead who hangs back in fights or is cruel
+to the helpless may not win her, and a lover dropped or lost hurts the lead's fighting for the rest of the game: **the
+paladin fights in the front rank.**
+
+**Levels at the checkpoints** (one-time monster XP at 7 shares, 2d's figures; the class tables are the books'; random
+bands and piles come on top):
+
+| Point | XP a member | Paladin | Fighter | Clerics | Magic-users |
+|---|---|---|---|---|---|
+| Gateway, the arena's door | ~35,000 | 5 | 6 (at 35,001) | 6 (the cap) | 5 |
+| Gateway, the Star Mounts | ~52,000 | 6 | 6 | 6 | 6 (the cap) |
+| Gateway, Vaalgamon's door | ~81,500 | 6 | 7 | 6 | 6 |
+| Gateway's end (the finale, the piles) | ~123,000 | 7 (8 at 175,001) | 7 (8 at 125,001: **just short**) | 6 | 6 |
+| Treasures' first training | | 7, no cut | 7 or 8, no cut | 7, cut to 110,000 (~13,000 lost) | 7, cut to 90,000 (~33,000 lost) |
+| Treasures' end, GIVE_EXP x1 | +233,000-307,000 | 9 (350,001) | 9 (250,001) | 9 (225,001) | 10 (11 only at the top of the range) |
+| Treasures' end, GIVE_EXP x1,000 | +~270,000 more | 9, 10 only at the top (700,001) | 10 (500,001) | **10, the cap** | **11, the cap** |
+
+**What the budget says about the party:** nothing to change. The casters hit Gateway's caps early (clerics by the arena,
+magic-users by the Star Mounts) and lose a little at Treasures' first training; the paladin and fighter carry every
+point. If the 75s are thousands, the casters reach Treasures' caps and the paladin and fighter stay one or two levels short; if not,
+everyone ends a level or two below the caps. **One practical rule either way:** train as soon as any level is due, and
+in Treasures train straight after each 75 award (a lump that covers two levels loses the excess at the hall).
+
 ## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
 
 **No path in either game needs a thief.** Every lock, trap and climb the scripts hold, and the locked doors in
@@ -281,9 +321,8 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 1. ~~Clean the rows~~ (Guide 18, above). Left: Treasures room by room (its event squares), its pile fields, the
    GIVE_EXP unit in DOSBox.
 2. ~~The thief check~~ (2c: no thief needed; Knock before Ascore and Waterdeep's caverns). ~~Gateway's route~~ (2d).
-3. The NPCs who join and their shares (whether to keep Krevish in Gateway is Jeremy's call: one share in seven).
-4. The XP budget, firm: each class and race at each finale.
-5. The late-game spell lists, game by game, against the hardest fights' foe sheets.
-6. Two or three candidate parties, judged at both finales; Jeremy decides.
-7. For the chosen party, the estimate (core principles Part II) with each member's role for every set fight that can
+3. ~~The NPCs and the firm budget~~ (2e).
+4. The late-game spell lists, game by game, against the hardest fights' foe sheets.
+5. ~~Candidate parties~~ (Jeremy chose, 2a).
+6. For the chosen party, the estimate (core principles Part II) with each member's role for every set fight that can
    stop us.
