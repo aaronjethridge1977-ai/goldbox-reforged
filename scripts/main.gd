@@ -5981,6 +5981,10 @@ func _draw_screen() -> void:
 			var words := _walk_menu_words()      # chat 119: the wilderness's has no AREA (DOSBox, Phlan's east edge)
 			_screen.menu_line(24, words, 0, 0)
 			_screen.forget_menu(24)
+		elif _vm.row24_left == EclVM.ENC_MENU_LEFT:
+			# P211: the encounter menu as chosen, while THE MONSTERS FLEE. types (not clickable)
+			_screen.menu_line(24, _vm.row24_words, 0, _vm.row24_lit)
+			_screen.forget_menu(24)
 		else:
 			_screen.text(0, 24, _vm.row24_left, GameScreen.WHITE)
 		_screen.update()

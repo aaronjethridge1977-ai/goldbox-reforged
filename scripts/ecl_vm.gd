@@ -151,6 +151,8 @@ const PRESS_TO_CONTINUE := "PRESS <ENTER>/<RETURN> TO CONTINUE"
 ## row24_left when a step's script runs: the walking menu the step left on row 24 (chat 117, DOSBox: 2:15's garden;
 ## the original types the square's text and waits its DELAY over AREA CAST VIEW ENCAMP SEARCH LOOK, AREA lit).
 const WALK_MENU_LEFT := "\u0001WALK"
+## row24_left while an encounter menu's own line types after its choice (P211): row24_words, row24_lit lit.
+const ENC_MENU_LEFT := "\u0001ENC"
 ## The ops that wait for the text printed before them to type (see _exec).
 const WAITS_FOR_TEXT := ["MENU_HORIZONTAL", "MENU_VERTICAL", "WHO", "ENCOUNTER_MENU", "PARLAY", "INPUT_NUMBER", "INPUT_STRING"]
 var _enc := {}                   # the ENCOUNTER_MENU's operands while it is open
@@ -301,6 +303,8 @@ func copy_from(src: EclVM) -> void:
 	figure_kept = src.figure_kept
 	white_from = src.white_from
 	row24_left = src.row24_left
+	row24_words = src.row24_words.duplicate()
+	row24_lit = src.row24_lit
 	damage_page = src.damage_page
 	killed_page = src.killed_page
 	place_blank = src.place_blank.duplicate()
@@ -617,10 +621,17 @@ func choose(index: int) -> State:
 			c = 4      # PARLAY sits where ADVANCE would be
 		coverage.branch(block_key, _menu_at, "c%d" % c)
 	if _menu_kind == "encounter":
+		var enc_words := menu.duplicate()
 		menu = []
 		_menu_kind = ""
 		if not _encounter_choice(index):
 			return state      # the menu is shown again (both sides wait, or they close in)
+		if _carry_chars > 0:
+			# P211 (main chat 263, DOSBox at 6.64's Red Plume; Talonius' Curse EclEncounterMenu clears the bottom line
+			# after its loop): the menu stays on row 24, its choice lit, while THE MONSTERS FLEE. types (see resume).
+			row24_left = ENC_MENU_LEFT
+			row24_words = enc_words
+			row24_lit = index
 		state = State.RUNNING
 		return run()
 	if _menu_kind == "press":
@@ -764,6 +775,8 @@ func resume() -> State:
 	# (P132, main chat 149, DOSBox: 4:21's elf scroll keeps its runes under "...THE LAST PART IS EATEN AWAY." and its
 	# PRESS <ENTER>; since chat 117 the typing wait before that press cleared them, the view black or the picture).
 	_keep_runes = typing_wait
+	if typing_wait and row24_left == ENC_MENU_LEFT:
+		row24_left = ""      # the encounter menu's line has typed: the original clears row 24 (P211)
 	typing_wait = false
 	menu_wait = false
 	state = State.RUNNING
@@ -1254,6 +1267,9 @@ var step_fresh := false
 ## its key (GAME.OVR 0x37CD draws it, nothing clears it); a vertical menu after it leaves row 24 alone, a horizontal
 ## menu, a question or the walking menu redraws it. The row as left ("" when redrawn).
 var row24_left := ""
+## The words and the lit one for row24_left = ENC_MENU_LEFT.
+var row24_words: Array = []
+var row24_lit := 0
 ## The pages still to show after the one on screen (a "press" menu's next texts).
 var _press_queue: Array = []
 
