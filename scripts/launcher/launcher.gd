@@ -62,13 +62,33 @@ func open_game(id: String, path: String) -> void:
 	# P162 (main chat 204, Jeremy): the game's loading (every picture and map, a few seconds in a debug build) froze the
 	# library with no sign the double click took. Say so at once, take no more clicks, and draw that before the load.
 	_opening = true
+	var opening := "OPENING %s..." % String(GameData.game().get("title", id)).to_upper()
 	if _note != null:
-		_note.text = "OPENING %s..." % String(GameData.game().get("title", id)).to_upper()
+		_note.text = opening
 	if is_inside_tree():
 		mouse_filter = Control.MOUSE_FILTER_STOP
+		_show_opening(opening)
 		await get_tree().process_frame
 		await get_tree().process_frame
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+## P203 (Jeremy 2026-12-14, main chat 262): the small note alone didn't show the pick took, so players kept clicking.
+## While the game loads the whole library dims under a veil that takes every click, OPENING <TITLE>... stands large in
+## the centre, and the cursor is the busy one.
+func _show_opening(text: String) -> void:
+	var veil := ColorRect.new()
+	veil.name = "OpeningVeil"
+	veil.color = Color(0.0, 0.0, 0.0, 0.7)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	veil.mouse_default_cursor_shape = Control.CURSOR_BUSY
+	var l := _label(text, 48, GOLD)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	veil.add_child(l)
+	add_child(veil)
 
 
 ## Back to the library from a game (Jeremy's answer 1 (a)): the program starts again with no game chosen, so nothing
