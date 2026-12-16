@@ -885,6 +885,61 @@ Main's lab as section 6; frames and scripts in the lab's `data/c262/st262/` (REA
    differences (section 16), a walk of the Well to its dragon and of Marcus' house (both need saves past the Well),
    and the HQ's papers in both games. About a day of main's work for (a) and (b) with a smoke run.
 
+## 19. The Well's DUCK, the headquarters' papers, Marcus' house, the test build (main chat 263, 2026-12-16 12:35-13:35)
+
+Main's lab as section 6; frames and scripts in the lab's `data/c263/st263/` (README.txt). The original as
+`st262/well.sh` and `st263/orig.sh` (`SAVE=<letter>`, `MADE=<file>` copied over that slot first, the lab's SAVE put
+back at the end: `SAVE_SAME` every run); ours `st262/ours_tele.sh`, `st262/sbwin_seed.sh`, `st263/sbwin_made.sh`
+(seed 3).
+
+1. **The Well's DUCK** (*seen*, code change; item 3 (a)): from `w_used`'s WHAT DO YOU DO? (4,1), Down x3 and Enter
+   (DUCK): YOU WATCH AS THE IMPLACABLE ENEMIES CRASH INTO EACH OTHER! (8965 CALL 0x2DCB first), then RANDOM 99: THE
+   PRIESTS HAVE DEFEATED THE MAGES! THEY TURN AND ATTACK YOU! (89B1 SPRITE_START 71, 0, 71) and the fight (A2F5:
+   SWASHBUCKLER x3, BANITE PRIEST). **The original shows the priest's picture with that text (`op/d23`); ours kept the
+   3D view**: the figure's head was the same as the mages' earlier picture, and Curse's rule (a figure with the same
+   head isn't drawn again while a picture is up) held, but Silver Blades' refresh CALL clears the picture's flags as it
+   redraws (Talonius' Silver Blades eclvm.pas EclCall, read only; Curse's keeps them, check 716). **ecl.json rule
+   `refresh_clears_picture`** (ecl_vm.gd). After: d1-d23 the same pixels (`oursD2/`); d24 the fight (Combat's: the
+   frame's rope, the ground and the right pane differ, `cmpD_d24.png`; the board).
+2. **The headquarters' papers** (*seen*, item 3 (b)): **save offsets checked** on save J: a cell is a word, its low
+   byte at 1 + 2 x (address - 0x4B00) (the block cell 0x4BF2 at 0x1E5, section 16; J: [4C56] 96, [4C59] 32, [4C61]
+   128, the key [4C5C] 255, block 34, 10,6 N). The made save `SAVGAMJ_office.DAT` (J with [4C56] bit 64, [4C59] bit
+   32, [4C61] bit 128 and [4C5C] cleared): m, Up onto the desk's square (10,5, event 21, ECL1.34 8925 = A225): ON THE
+   DESK YOU FIND A REPORT ... JOURNAL ENTRY 16 ... JOURNAL ENTRY 45. / YOU ALSO FIND A LARGE KEY. / A PORTAL STANDS AT
+   THE OTHER END OF THE ROOM.; then right, Up to 11,5. **Every frame the same pixels** (`op/p1-p7`, `oursP/`).
+3. **Marcus' house** (*seen*, code change): **save F reaches it** (town 10,8 S, [4C4D] 128, [4C2E] 0: section 18's
+   "no save near it" was wrong; the door asks only [4C4D] not 0 and the trap room [4CD9] 0). Walk M (`origM.log`):
+   EESSSE to the sign (13,11) and the door (14,11, event 2): A FIGHTER ANSWERS ... TRINKETS? YES NO; N: 'IF THERE IS
+   NOTHING ELSE ...' WHAT DO YOU DO? LEAVE STAY; S: MORE GUARDS RUSH OUT ... DO YOU LEAVE? YES NO; N: the guards' fight
+   (8922 = A222: BC LORD x7). **The original lights the first word of each script menu (LEAVE, then YES) after a
+   letter took the other one; ours kept the letter's word lit** (Pool's and Curse's shared light). Talonius' Silver
+   Blades eclvm.pas EclHMenu sets it to the first word (read only): **game.json `menus.script_menu_first`**
+   (ecl_vm.gd). After: m1-m14 the same but rows 14-15 (the mini-map's time, known-differences "The place line's
+   width") and m7 (the original rolled the townsmen's 5%); chat 261's town walk (a1-a54) and chat 260's pub (p1-p23)
+   still the same pixels. Walk K, the made save `SAVGAMF_marcus.DAT` (F with [4C2E] bit 1: the guards beaten): to the
+   door, east into the house (15,11), north to 15,10 (event 15, 943C): AS YOU ENTER, A SYMBOL BLAZES BENEATH YOUR
+   FEET., the damage pages (PRESS ANY KEY TO CONTINUE on the first), A DARK MAGE IS RECLINING ..., 'KNOW THAT I AM
+   MARCUS OF THE INNER CIRCLE ...', MONSTERS SUDDENLY APPEAR ..., the fight (COCKATRICE x3, FIRE GIANT x3, MEDUSA x2):
+   **the same pixels but the dice** (the damage numbers and the HP column) and the mini-map rows.
+4. **Saves past the Well**: the wyrm's death sets [4C63] 255 (ECL1.33 8CF2 = A5F2), then the Well's pages and, with
+   [4CD9] 0, the town's after-Well state from [4C54], [4C5F], [4C67]; not made yet (the next piece: a made save at the
+   Well's goal square with [4C63] 255 and those cells, or the Player's run).
+5. **The test build** (item 4 (a) and (b), built on the Lead's go, 2026-12-16 11:01): **(a)** `GameData.test_build()`:
+   an export with the feature tag `test_build` (export_presets.cfg's **"Windows Test"** preset; `PRESET="Windows Test"
+   tools/build/windows_test.sh ...`) or the lab's `GBR_TEST_BUILD=1`. A lab-only game with a game.json `test` entry is
+   listed: Silver Blades' card reads "1990 · Test · to the Mines' entrance" (library.json's row skipped by its alias
+   "silver"); no title art yet (game.json has no `title_art`: the title screen isn't checked against the original).
+   Its GOG copy key is in `known_copies`. A release export is unchanged (its pack has no `_custom_features`; the test
+   pack's says test_build). **(b)** `test.blocks` [17, 16, 33, 32, 34] (the opening, the town, the Well, the ruins, the
+   headquarters; block ids are unique across Silver Blades' ECL files, and a NEW_ECL's set cell needn't name the
+   block's file: the teleporter writes set 2 for the Well's block 33, in ECL1): any other NEW_ECL (the Mines' 48 at
+   ECL1.32 97FC, the ice door's 80, the Well's other gates) doesn't load; the script stops, the party stays, the text
+   box says THIS TEST BUILD ENDS HERE: THE MINES COME NEXT. (main.gd). **Smoke** (`tb1/`, `tb2/`, `card/`): the
+   teleporter 16 -> 33 passes under the flag; a copy with 33 off the list stops there (3,0 E, the note,
+   `tb2/s1.png`); the library's card with the flag and without (`card/cards.png`); opening Silver Blades from the test
+   library comes to its start menu (`card/open1.png`). Not seen: the Mines' own NEW_ECL (no save reaches the
+   mineshaft: [4C4D] 255 from the headquarters sends it straight to DO YOU GO INTO THE MINE?, 9774).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
