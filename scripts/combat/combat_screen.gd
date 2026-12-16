@@ -545,7 +545,14 @@ static var dev_seed := 0
 ## TARGET CENTER EXIT; DONE: [GUARD] DELAY QUIT [BANDAGE] SPEED EXIT (GUARD not with a
 ## missile weapon, BANDAGE only with someone dying; GUARD says GUARDING a moment).
 ## VIEW, USE and CAST open the character sheet (CharacterSheet.open_combat).
-var _cmode := "menu"     # menu, move, done, aim, manual
+var _cmode := "menu":     # menu, move, done, aim, manual
+	set(v):
+		_cmode = v
+		# Silver Blades lights the fight menu's first word each time it comes back (Talonius' Silver Blades combat.pas
+		# CombatTurn: horizChoice := 1 before each CombatMenu, read only; DOSBox Combat 173 op/b11, b14: DURGIN's and
+		# ALWYN's menus MOVE lit after NESSA's QUICK). Pool and Curse keep the shared light.
+		if v == "menu" and _fight_menu_lights():
+			EclVM.menu_hl = 0
 ## The lit word of a horizontal menu is the one every horizontal menu shares (GAME.OVR 0x2CC8C's DS:0x6B2B,
 ## EclVM.menu_hl; main chat 122): a fight's menus light the word the walking menu, a script's menu or the sheet
 ## left lit (DOSBox, Combat Chat 55: SEARCH taken on the walking menu, the fight's first menu lit QUICK, its 5th word).
@@ -586,7 +593,8 @@ func _draw_original(field: Image) -> void:
 		return
 	var g := _scr
 	g.combat_frame = true            # Curse's own combat frame glyphs (GameScreen._frame_tile; main chat 184)
-	g.img.fill(GameScreen.EGA[8])   # the original's combat screen is dark grey throughout
+	# The original's combat screen is dark grey throughout (its palette swaps black and grey); Silver Blades' black.
+	g.img.fill(GameScreen.EGA[8] if CombatArt.swaps() else GameScreen.EGA[0])
 	for c in 40:
 		g.tile(c, 0, 22)
 		g.tile(c, 22, 22)
@@ -2722,7 +2730,22 @@ func _yes_no(event: InputEvent, key: Key) -> int:
 	return -1
 
 
+## Silver Blades' fight menu (game.json menus arrows_light): Left / Right and 4 / 6 move the light, wrapping; comma
+## and period are no keys (Talonius' Silver Blades menucore.pas MenuHorizontal, read only; main chat 260 for its script
+## menus). The light starts on the first word (_cmode's setter).
+static func _fight_menu_lights() -> bool:
+	return bool(GameData.game().get("menus", {}).get("arrows_light", false))
+
+
 func _menu_choice(event: InputEvent, key: Key, items: Array) -> String:
+	if _fight_menu_lights() and _cmode != "manual" and not items.is_empty():
+		if key in [KEY_LEFT, KEY_RIGHT, KEY_4, KEY_6, KEY_KP_4, KEY_KP_6]:
+			if items.size() > 1:
+				EclVM.menu_step(items.size(), -1 if key in [KEY_LEFT, KEY_4, KEY_KP_4] else 1)
+				_refresh()
+			return ""
+		if key == KEY_COMMA or key == KEY_PERIOD:
+			return ""
 	if (key == KEY_COMMA or key == KEY_PERIOD) and not items.is_empty():
 		# ',' and '.' move the shared highlight left and right, wrapping (0x2CE93 / 0x2CEB7; main chat 122).
 		EclVM.menu_step(items.size(), -1 if key == KEY_COMMA else 1)

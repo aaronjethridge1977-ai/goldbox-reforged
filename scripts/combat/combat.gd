@@ -2898,7 +2898,9 @@ const TURN_VALUES := [
 ## class is active (combat.pas: classLevels[cleric] + oldClassLevels[cleric] x EarlierClassActive); its quick
 ## figures turn on an earlier cleric level above the level at the change (combatai.pas TurnUndeadAi): `quick`.
 static func turn_level(m: PartyMember, quick := false) -> int:
-	if m == null or m.is_monster:
+	# Silver Blades has no turning (Talonius' Silver Blades combat.pas CombatMenu: no Turn; usedTurnUndead only zeroed,
+	# combatai none, read only; DOSBox Combat 173 op/b14: cleric ALWYN's menu MOVE VIEW AIM QUICK DONE): game.json.
+	if m == null or m.is_monster or not GameData.game().get("turn_undead", true):
 		return 0
 	var lv := m.level_in(0)
 	if GameData.game().get("turn_earlier_cleric", false):
