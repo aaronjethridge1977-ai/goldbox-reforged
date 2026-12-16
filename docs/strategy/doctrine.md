@@ -178,7 +178,7 @@ planned fight and when stuck. These ids stay so the core's citations resolve; ea
 
 **The strategies' home is now `docs/core/principles.md` Part IV** (named, explained, grown over time; the means in
 `docs/core/gold-box.md`). S1-S7 below stay so the core's citations resolve: S1 wall and burn, S2 silence the casters,
-S3 hold and cut, S4 steel, S5 head first, S6 hold the door, S7 no fight; Part IV adds the fighting withdrawal, the
+S3 hold and cut, S4 steel, S5 head first, S6 hold the door, S7 no fight, S8 fall back out of sight; Part IV adds the fighting withdrawal, the
 funnel, the killing ground, defeat in detail, first strike unseen and speed at a cost.
 
 ## S. Strategies: pick one from the foe sheet
@@ -218,6 +218,16 @@ report names the strategy used, so the trial shows which earn their place.
 - **S7 No fight** (trial): **fits** any fight the script lets the party avoid: a parley or bluff (Charisma 18 bluffs
   the party into Pools' Steading), a reply, a WAIT, invisibility past it. Read the script's menus (playbook Inbox,
   Player 72) before planning a fight. **Condition:** the script's answer.
+- **S8 Fall back out of sight** (*Jeremy*, 2026-12-15; the breach 13 Dec and Moander's cult entrance 15 Dec): **fits** a
+  start in a pocket, corner or pincer the designer chose, enemy casters who can see us, and walls or a gap near. **How:**
+  on the first turn everyone who can moves behind the walls, out of the casters' line of sight; those who can't get
+  clear this turn DELAY. Then strike what comes into view (DBF into a group), free held members with Dispel Magic, heal
+  the low, step out of any blade square. *Code* (Pools rebuild, read only): every enemy spell needs a clear line from
+  caster to target or square; Blade Barrier's range is only 3 squares and Hold Person's 6, so distance alone also
+  stops them; the AI never steps into a blade square. **Condition:** nobody in the casters' sight at the end of
+  round 1. **Rule:** when the estimate's set-up says the start is a trap of position, the first try must leave that
+  position; rearranging inside it doesn't count. After 3 losses on the same ground the next plan changes the ground,
+  not the opening.
 
 **Choosing:** not a lookup. Question 5 of the estimate (`docs/core/principles.md`) compares two or three options (a position plus a way of
 fighting) on what wins; these strategies are the menu it draws on. (The fixed order of choice, on trial from 15:49,
