@@ -58,3 +58,20 @@ AF30 (ECL1.16, after the trap): COCKATRICE x3 (effect 65), FIRE GIANT x3 (93: im
 4. **The medusa's bite (64)**: poison, PoisonTarget at +0 (Pool's 0x40 the same, to confirm the texts).
 5. **Seen in DOSBox** before building past the plan: a gaze, a reflection with a readied mirror, a touch; a save at
    Marcus' door from main 263.
+
+## 4. Built (Combat Chat 174, 2026-12-16), each seen in DOSBox first
+
+From main 263's saves (F at Marcus' door, C before the hatchlings; lab combat174/sb, its watch.py logging every panel
+change while the party fights on QUICK):
+
+- **58, the medusa's gaze** (combat.gd `_sb_gaze`): with the turn's other condition-14 powers, a target picked as spell
+  61's, an enemy only; MEDUSA / GAZES... on its own panel, then the view on the target and TOMAS / IS TURNED TO / STONE
+  (frames m1_1, m1_2); a saved gaze prints nothing more (m1.log 10.27, 13.91). The reflection (59 on the gazer, 72 on
+  the target: REFLECTS IT!) is built from the rebuild but not seen: what lends 72 (the mirror's record) is still open.
+- **65, the cockatrice's touch** (combat.gd `_on_hit_specials`): any hit's target saves vs petrification or IS TURNED
+  TO STONE under the cockatrice's panel (m1_6).
+- **83 / 104, the dragons' breath** (combat.gd `_curse_breath` with Silver Blades' differences): RED HATCHLING /
+  BREATHES FIRE, then one line per figure in the cone, TAKES n POINTS / OF DAMAGE with no element words (h1.log
+  6.28-7.68); held back when anyone of its own side is in the cone.
+- Not built: the gaze's flown picture (COMSPR 18), 93 (the fire giant's fire immunity), 73 (immune to breath: no
+  breath reaches a dragon while breaths are enemies-only), the headquarters' fights (save J).
