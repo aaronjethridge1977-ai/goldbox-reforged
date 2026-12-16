@@ -3803,6 +3803,14 @@ func _after_vm() -> void:
 		# Show the text once the walk arrives.
 		_held_message = _message.text
 		_message.text = ""
+	if _vm.state == EclVM.State.NEW_ECL:
+		if GameData.test_stops(_vm.new_ecl):
+			# A test build's end (GameData.test_stops; main chat 263): a NEW_ECL out of the tested stretch (Silver
+			# Blades: the Mines, the ice door, the Well's other gates) doesn't load; the script stops there and the
+			# party stays where it stood, with the note in the text box.
+			_vm.state = EclVM.State.DONE
+			_vm.new_ecl = -1
+			_message.text = String(GameData.game().get("test", {}).get("end", "THIS TEST BUILD ENDS HERE."))
 	match _vm.state:
 		EclVM.State.WAIT:
 			if _vm.pic_pause:

@@ -31,6 +31,9 @@ REF=${1:?usage: windows_test.sh <commit> <version> [<out dir>]}
 V=${2:?usage: windows_test.sh <commit> <version> [<out dir>]}
 OUT=${3:-/mnt/d/ai_projects/goldbox-reforged/builds/windows-$V}
 GODOT=${GODOT:-$HOME/gbr/lab/godot/Godot_v4.7.2-stable_linux.x86_64}
+# PRESET="Windows Test" (main chat 263): the test export, feature tag test_build (GameData.test_build): Silver Blades
+# listed and stopped at the Mines' entrance (docs/silver-blades-changes.md section 18 item 4). Default the release preset.
+PRESET=${PRESET:-Windows Desktop}
 TPL=$HOME/.local/share/godot/export_templates/4.7.2.stable
 GAME=${SMOKE_GAME:-$HOME/gbr/checks/data/game}
 START=${SMOKE_START:-$HOME/gbr/checks/data/22/start}
@@ -88,7 +91,7 @@ echo "version: $V (file version $FV)"
 
 # 3. Import and export.
 (cd "$T/src" && timeout 300 "$GODOT" --headless --path . --import > "$T/import.log" 2>&1) || true
-timeout 600 "$GODOT" --headless --verbose --path "$T/src" --export-release "Windows Desktop" "$T/out/GoldBoxReforged.exe" \
+timeout 600 "$GODOT" --headless --verbose --path "$T/src" --export-release "$PRESET" "$T/out/GoldBoxReforged.exe" \
 	> "$T/export.log" 2>&1 || true
 [ -s "$T/out/GoldBoxReforged.exe" ] || { tail -20 "$T/export.log"; fail "no .exe exported"; }
 sed 's/\x1b\[[0-9;]*m//g' "$T/export.log" | grep -o 'Storing File: .*' | sed 's/ *$//' > "$T/pck-list.txt" || true
@@ -102,7 +105,7 @@ grep -aqF "$V" "$T/out/GoldBoxReforged.exe" || fail "version $V not found in the
 echo "pck: $n files, only ours"
 
 # 4. The smoke test on the same pack.
-timeout 600 "$GODOT" --headless --path "$T/src" --export-pack "Windows Desktop" "$T/smoke/smoke_runner.pck" > "$T/pack.log" 2>&1 || true
+timeout 600 "$GODOT" --headless --path "$T/src" --export-pack "$PRESET" "$T/smoke/smoke_runner.pck" > "$T/pack.log" 2>&1 || true
 [ -s "$T/smoke/smoke_runner.pck" ] || fail "no smoke pack exported"
 cp "$TPL/linux_release.x86_64" "$T/smoke/smoke_runner" && chmod +x "$T/smoke/smoke_runner"
 R="$T/smoke/smoke_runner"
