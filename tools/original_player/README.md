@@ -8745,6 +8745,33 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 233 (2026-12-16): the dragons lost twice more, the legion twice: five losses in a row, stopped for the Lead
+
+- Lab `~/gbr/player_lab/p233` (p232 without logs). New: `dragstart.sh` (restore `p232_dragbuff`, new seed, onto the
+  dragons, horn, the fight's first menu), `legstart.sh` (the same for the legion: walk to (6,5), E, talisman).
+  `avoid65.txt` now has (5,7) too. Estimates `est_dragons_p233.txt`, `est_legion_p233.txt`; logs `fight_p233_drag`,
+  `_drag2`, `_leg`, `_leg2`, `_leg3`.
+- **The dragons and the legion are optional** (*code*, ecl65 8F6E-9121): their shared win (9107) sets only [009D] 1
+  (one rest rule) and [0258] 2 (the voices); no TREASURE; the inner palace (9348) tests [0098] (a wall ahead) only.
+  XP only. (5,7) once seen is fought on any later step there or move on it ('FLY FORWARD'); the legion square the
+  same (a turn on it in MOVE mode opened 'CHARGE' with no surprise and [001B] 100).
+- **The dragons, tries 2 and 3** (every member held, as the post said; horn checked: [002E] 2, [001B] 40): the
+  surprise gives about two of our rounds; NESSA's DBFs killed 3 each (6 of 16); then one foes' round took ~60 from
+  most members: try 2 both clerics dead in round 2 (they guarded at their round-2 turns: one long call hid it), try 3
+  ALWYN's Heal lost to a hit, GARRET dying, then HALDOR dead (101 -> 0 in one round).
+- **The legion** (ALWYN's talisman: 'BRANDISHES', [001B] 40): 5 Pets of Kalistes 59, 6 x 54, 5 x 45, 8 casters 36,
+  **scattered all round the field** (x 16-38, y 5-20), not one knot: each DBF took 1-3. Try 1 (all held): the casters'
+  Cone of Cold / Ice Storm (~65 a hit; NESSA's Globe doesn't stop 5th level) took both clerics to 13 and NESSA dead in
+  round 3. Try 2 (fighters MELEE, the casters by MV: no path; MELEE took the nearest Pets): TOMAS 89 -> 10, NESSA's DBF
+  lost to a hit before her turn, 20 of 24 still up: stopped.
+- Part III (all four): question 5 (moves: who acts first): the foes' casters and breaths come before our casters and
+  spoil their casts (4 casts lost in 3 fights); question 3 (the ground): a surrounding scattered ring has no knot for
+  area spells. The party has 5 levels untrained (HALDOR, ALWYN, GARRET, TOMAS, NESSA +1); the breach (87D9) leads
+  back to Dark Phlan, but Limbo's trainer means re-entering Bane's Land, which destroys plussed items (Player 230).
+- **Stopped at five losses in a row: the Lead's ruling asked on the board** (skip the optional fights and go to
+  Mahasvad at (5,0), or a new plan). Slot H = `p232_dragbuff` again (unchanged).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 232 (2026-12-16): through the wall into the palace's antechamber; Sasha's rakshasas and a stewards' band won, nobody down; the dragons lost once
 
 - Lab `~/gbr/player_lab/p232` (p231 without logs). New: `ids65.py` (event squares by id), `rt65.py` (a route with
