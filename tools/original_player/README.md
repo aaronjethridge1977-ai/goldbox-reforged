@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 237 (2026-12-16): the finale's first fight lost four more times with Resist Cold on all six; the stuck rule: set aside for Jeremy
+## Player 237 (2026-12-16): Pools' finale lost four more times with Resist Cold on all six (stuck rule: set aside for Jeremy); Gateway started: the party made and maxed, the tools' entry begun
 
 - Lab `~/gbr/player_lab/p237` (p236 without logs). New: `est_finale1_p237.txt`, `plan1.txt`, `plan3.txt`; logs
   `fight_p237_f1..f4.log`, `fs1..4.log` (finstart's output). **Kept: `p237_clock77e`** ((6,0) E, clock 77/77, unbuffed)
@@ -8768,7 +8768,25 @@ open
   most of ours acted. Part III: question 4 (our tools: nothing stops the lightning, and the soft members can't take
   two breaths) and the fact (the party is 5 levels untrained). **Stuck rule applied** (Lead 08:07): set aside, the
   fight's state for Jeremy on the board (Requests, to design); best door save `p237_buffed`.
-- **A difference that needed a code change: no** (no comparison with ours).
+- **Gateway to the Savage Frontier started** (08:42-09:09; lab `~/gbr/player_lab/gw237`, game `gwroot`, `gw.conf`;
+  `OP_GAME=gateway`). Boots straight to GATEWAY V1.2 PLAY/DEMO, then the start menu; **no copy protection asked**
+  up to the first walk. `orig.py`'s new entry: NextRand/seed/data segment from the Lead's prep (seen: the seed
+  runs), **the party's list DS:0x77C4** (next at +0x189), **the selected member DS:0x77C0**, **the square DS:0x8500**
+  (x, y, facing 0/2/4/6), **the record = Curse's 422 bytes** (name, STR 18 and 100 at +0x11/+0x1D, max HP +0x78, HP
+  +0x1A4, XP +0x127, AC +0x124: checked). **The font is Pools' glyph for glyph** (8X8D1.DAX block 201):
+  `$OP_LAB/font_gateway.json`, read by game.py for gateway. **Not mapped yet:** hooks.py (GetKey and the input
+  sites: opx/walk/fight need them), the script id and bank, the 3D map's id, the fight's tables. By hand meanwhile:
+  `gw237/g.py KEYS... wait=S` (keys.py names; prints the OCR rows, lowercase = lit) and `gw237/maxst.py` (MODIFY:
+  ADD on each row until it stops; Down to the next; ends on the HP row: a Down from there goes into the name).
+- **The party (savage-frontier.md 2a), created and maxed with MODIFY** (the start menu shows MODIFY only once the
+  six are in the party): SIR CUMFERENCE paladin 28 HP, HAL BERD fighter 28, AMBER LANCE and ANNA THEMA clerics 20,
+  MISSILE TOE and SNOOZELEAF magic-users 12; all level 2 at 3,000 XP, AC 6. **(1) MODIFY takes STR 18/00 for a human
+  paladin and fighter** (ADD steps the percentile one at a time from 18/01 to 18/00; *seen*). Female elf STR stops
+  at 16, Dex 19, the rest 18. **(2) Magic-users don't choose spells**: no screen at creation; the grimoire holds
+  Detect Magic, Enlarge, Magic Missile, Read Magic, Sleep (no Charm Person, no Shield; *seen*). Memorized: both
+  magic-users Sleep + Magic Missile, both clerics Bless, Cure Light Wounds x2, Protection from Evil (4 slots at Wis
+  18); rested 5 hours at the Inn (0,10). **Kept: `gateway/gw237_created`, `gateway/gw237_memorized`** (slot A in
+  `gwroot/SAVE`; the kept copies in `.lab/player/saves/gateway/`).
 
 ## Player 236 (2026-12-16): the bell's test is facing; the clock's deadline path; the finale's first fight lost three times; Resist Cold memorized, Mahasvad won again
 
