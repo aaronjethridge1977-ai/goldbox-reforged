@@ -8745,6 +8745,45 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 220 (2026-12-16): the priestess saved in try 4, nobody down; the amphora cast into the throat; the heart's wall is in the deep wound
+
+- Lab `~/gbr/player_lab/p220` (p219 without logs or films; ledger `p220.csv`; estimate `est_pr_p220.txt`; logs
+  `fight_p220_pr.log`, `fight_p220_ov*.log`; films `p220/films/p220_pr_t1..4`, `p220_ov*`; `enterp.sh DOOR FILM`:
+  restore, new seed, film, step N onto (2,14), YES; `st.py`: square and [00A0] [00A4] [0224] [0234]).
+- **Why Player 219's walk raised no event:** the squares do fire on a plain step (by hand, k.py `M` then arrows), but
+  each handler needs the other's flag: **id 30 (pursuit, (4,12) (3,15)) needs [00A0] = 0, id 18 (scream, (2,14) (5,13))
+  needs [00A0] = 255**; each flips it and adds 1 to [00A4]; with [00A4] = 3 either asks DO YOU SAVE HER. From (1,15):
+  (3,15) pursuit, (2,14) scream, (3,15) pursuit, then (2,14) the question (four steps between them). Player 219's
+  walk started on (2,14)/(3,15) in an order that met a scream first with [00A0] = 0 (silent exit) and its reads came
+  after a reload. Exits in block 52 take the facing ([0011]: the hair leaves stepping S on (1,15), the mouth E on (15,7)).
+- **The priestess fight** (9 Moander cultists 72 HP, cleric 9 + 3 fire elementals 72, large): the same placement every
+  try: ours in rows 13-14 at (26-29,13-14) against a wall, cultists D E F adjacent on row 12, four more on row 11,
+  G (30,12) and H (23,12) on the ends, elementals A (25,12-13), C (24,12-13), B (29,12-13).
+  Try 1: NESSA's DBF @AT:25,10 + blows killed 7 cultists in round 1; elemental B (next to NESSA at 29,14) killed
+  her in round 2. Try 2 (same): round 2 NESSA, KELVAN and TOMAS had **no CAST** in their menus. **The rule**
+  (*code*, Pools rebuild cbtacts.pas: any damage clears castAllowed until the round ends; BeginRound sets it again):
+  **a member hit before his turn cannot cast that round** (and a delayed spell is lost). Try 3: **party order NESSA
+  6th** (camp ALTER ORDER; placement follows the order: slot 6 stands at (27,14), no foe adjacent): she still fell in
+  round 3 to the casters (G at (30,12) never touched; Blade Barrier ticks, likely). **Try 4 won, nobody down**
+  (NESSA 69/69): round 1 NESSA DBF @AT:25,10, **KELVAN Magic Missile @AT:30,12 on G** (every cultist damaged in round 1:
+  damage cancels their delayed casts), blows on D/E/F; 6 dead in round 1, the rest by MM and blows. 750 XP; 9 Banded
+  +2 and 9 Trident +3 left (the party is over its weight allowance and better armed). **`p220_priestess_won`** (2,14).
+  The party order stays **NESSA 6th, KELVAN 5th**.
+- **The amphora** (5,14): YES, [0234] = 0xD1 (bit 128). `p220_amphora`. Out of the hair ((1,15) facing S), overland
+  to the mouth (29,7) with no encounter, (15,7) W to **(10,7): DO YOU CAST THE AMPHORA INTO IT? YES**: 500 XP, [023F]
+  bit 1, blown out to (29,7). No REST in the mouth (camp SAVE VIEW MAGIC ALTER EXIT): rested at overland (30,7)
+  (`p220_rested`; once broken, and DOSBox/Xvfb :97 restarted during the reload: restored, rested unbroken 555 min).
+- **The heart's wall is not in the mouth**: the mouth is a closed 2x6 corridor ending in the throat. The wall
+  squares (8-10,5) (id 29) and (12,4-5) (id 22) share a pocket of block 52's map with one exit, **(8,0) leaving N**:
+  region 8 (or 9) by the on-move table: **the deep wound, overland (21,3)**. The wall also needs ECL [0032] <> 0
+  (an engine variable: not known yet).
+- Overland toward (21,3): **2 black Bane minions at (27,7)** (flee failed): Magic Missiles, won in try 1, nobody down
+  (`p220_ovmin_won`, (27,7)). **4 Bits at (23,5)** (flee failed): NESSA's Slow @AT:40,13 on the near pair; the far Bit
+  B came 9 squares in round 1 and killed NESSA (61 HP) before her second turn: reloaded. **Slot H = `p220_ovmin_won`**
+  (overland (27,7), HP 8 below full, NESSA 2 and KELVAN 2 Magic Missiles spent).
+- No code-change difference (no comparison with ours). Inbox: pools-of-darkness.md (a hit member can't cast; party
+  order sets placement).
+
 ## Player 219 (2026-12-15): Aeghwaet's fight 4 (blue minions) won in try 2, nobody down; his reward; to the priestess
 
 - Lab `~/gbr/player_lab/p219` (p218 without logs or films; ledger `p219.csv`; estimate `est_f4_p219.txt`; log
