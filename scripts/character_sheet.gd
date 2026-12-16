@@ -210,7 +210,7 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 ## spells page on grey, to choose a spell).
 func open_combat(people: Array[PartyMember], index: int, what: String, pick: int) -> void:
 	in_combat = true
-	grey = what != "view"
+	grey = what != "view" and CombatArt.swaps()     # Silver Blades' fights have no grey (no combat palette)
 	open(people, "COMBAT", index, false, pick)
 	if what == "use":
 		_mode = "items"

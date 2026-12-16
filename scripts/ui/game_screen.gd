@@ -216,7 +216,7 @@ func text_inverse(col: int, row: int, s: String, color: int = WHITE) -> void:
 	# The letters are colour 0 (Talonius' Curse menucore.pas DisplayOption: RenderChar ink 0 on the highlight paper, read
 	# only), which Curse's combat screen shows as its dark grey: DOSBox, main's frames of Dexam's, the high priest's
 	# circle's and the temple door's first menus (lab c199 ck97 a3, ck103 a5, ck121 a17; Combat Chat 111); ours drew black.
-	text(col, row, s, 8 if combat_frame else 0)
+	text(col, row, s, 8 if combat_frame and CombatArt.swaps() else 0)
 
 
 func text_px(x: int, y: int, s: String, color: int = WHITE) -> void:
@@ -249,7 +249,8 @@ var _drawing_inner := false      # frame_main is drawing the view's inner box
 
 
 func tile(col: int, row: int, index: int) -> void:
-	if not _fixed.is_empty() and not combat_frame and not transparent_tiles and index >= 20 and index <= 22:
+	# A fight's frame too (Silver Blades' border.pas DrawCombatFrame: the same symbols; Combat 173, the Well's ambush).
+	if not _fixed.is_empty() and (combat_frame or not transparent_tiles) and index >= 20 and index <= 22:
 		var cell := Vector2i(col, row)
 		_fixed_cells[cell] = [index != 21, _drawing_inner]
 		_fixed_put(cell)

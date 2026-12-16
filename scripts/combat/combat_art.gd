@@ -14,6 +14,10 @@ extends RefCounted
 ##   low nibble replaces the colour itself and the high nibble its bright twin (+8).
 
 const COMBAT_SWAP := {0: 8, 8: 0}
+## Silver Blades has no combat palette (Talonius' Silver Blades cbtmap.pas SetCombatPalette / SetNoncombatPalette
+## empty, read only; DOSBox Combat 173, the Well's ambush: the field's floor grey, the panel black): game.json
+## "combat_palette_swap" false. Read once per fight (load_set).
+static var _swap := true
 const BASE_COLOURS := [1, 2, 3, 4, 6, 7]
 
 var tiles: Array[Image] = []
@@ -24,6 +28,7 @@ var _cache := {}
 static func load_set(game_path: String, outdoors: bool = false) -> CombatArt:
 	var art := CombatArt.new()
 	art._game_path = game_path
+	_swap = swaps()
 	var dax := DaxFile.open(game_path.path_join("WILDCOM.DAX" if outdoors else "DUNGCOM.DAX"))
 	if dax and dax.blocks.has(1):
 		for px in _frames(dax.blocks[1]):
@@ -35,6 +40,11 @@ static func load_set(game_path: String, outdoors: bool = false) -> CombatArt:
 		for px in _frames(rnd.blocks[1]):
 			art.tiles.append(_to_image(px, 24, 24, false))
 	return art
+
+
+## Whether this game's fights swap colours 0 and 8 (Pool and Curse do, Silver Blades doesn't).
+static func swaps() -> bool:
+	return bool(GameData.game().get("combat_palette_swap", true))
 
 
 func tile(t: int) -> Image:
@@ -73,7 +83,7 @@ func monster_icon(file_no: int, id: int, attack: bool = false) -> Image:
 		var b: PackedByteArray = dax.blocks[block]
 		var frames := _frames(b)
 		if not frames.is_empty():
-			img = _to_image(frames[0], b.decode_u16(2) * 8, b.decode_u16(0), true)
+			img = _to_image(frames[0], b.decode_u16(2) * 8, b.decode_u16(0), true, true)
 	_cache[key] = img
 	return img
 
@@ -121,7 +131,7 @@ func record_icon(d: PackedByteArray, attack: bool = false) -> Image:
 		for i in px.size():
 			if px[i] != 0:
 				px[i] = remap[px[i]]
-		img = _to_image(px, w, h, true)
+		img = _to_image(px, w, h, true, true)
 	return img
 
 
@@ -170,7 +180,10 @@ static func _frames(block: PackedByteArray) -> Array[PackedByteArray]:
 
 ## Colour indices to an image in the combat palette (0 and 8 swapped).
 ## With `transparent`, colour 0 is see-through instead.
-static func _to_image(px: PackedByteArray, w: int, h: int, transparent: bool) -> Image:
+## `icon`: a monster's or character's icon, whose colour 8 Silver Blades draws black (Talonius' Silver Blades
+## maptiles.pas LoadIconAnim and saveload.pas LoadCharIconAnim: RemapPic 8 to 0 after the mask is made, read only;
+## DOSBox Combat 173 op/a10: the necromancers' and the party's outlines black). With the swap, 8 is black already.
+static func _to_image(px: PackedByteArray, w: int, h: int, transparent: bool, icon: bool = false) -> Image:
 	var rgb := EgaPicture.PALETTE_RGB
 	var data := PackedByteArray()
 	data.resize(w * h * 4)
@@ -179,7 +192,10 @@ static func _to_image(px: PackedByteArray, w: int, h: int, transparent: bool) ->
 		var a := 255
 		if transparent and c == 0:
 			a = 0
-		c = COMBAT_SWAP.get(c, c)
+		if _swap:
+			c = COMBAT_SWAP.get(c, c)
+		elif icon and c == 8:
+			c = 0
 		data[i * 4] = rgb[c * 3]
 		data[i * 4 + 1] = rgb[c * 3 + 1]
 		data[i * 4 + 2] = rgb[c * 3 + 2]
