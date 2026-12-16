@@ -8745,6 +8745,42 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 232 (2026-12-16): through the wall into the palace's antechamber; Sasha's rakshasas and a stewards' band won, nobody down; the dragons lost once
+
+- Lab `~/gbr/player_lab/p232` (p231 without logs). New: `ids65.py` (event squares by id), `rt65.py` (a route with
+  avoid list, squares printed), `map65.txt`, `palace.loadout` (NESSA's palace set: DBF x5, Meteor x4, MI x2...),
+  `avoid65.txt`. Estimates `est_band_p232.txt`, `est_sasha_p232.txt`, `est_dragons_p232.txt`; logs `fight_p232_band`,
+  `_sasha`, `_stew`, `_drag`.
+- **Dark Phlan had a 6th random band**: (0,12) at the inn's way back, 6 Bane minion casters: one DBF, won. The band
+  test (64: 871C, COMPARE [0099],5 IF_GT EXIT) still fires at [0099] 5; at 6 none came in 26 steps. Rested at the
+  inn twice (`p232_inn2`). (14,12) E reaches (0,12) by `m` Right Right Up Up (walk.py finds no route over the wrap).
+- **Block 65 ids** (*code*, [002D]&63 into 8836's ON_GOTO, from 0; `ids65.py`): 0 Sasha (4,4) (9,9) (10,9) (15,9)
+  (9,10) (10,10), first one only; 1 quiet halls; 2 the stewards' table (a step chance, 45 falling by 5; also every
+  broken rest: 876C); 3 voices (4,2) (2,4); 4 dragons (5,7); 5 legion (7,5); 6 (8-10,4) (3,8) (4,9) (3,10): 1 in 6 a
+  stewards' fight; 7 **beholders' lair** (9,0) (10,1) (then the remains' treasure); 8 empty chamber (1-2,8)
+  (0-2,9) (0-1,10): resting there brings two set fights; 9 secret door (3,0) (4,0) (0,3) (0,4); 10 inner palace
+  (5,0) (0,5) (8,7) (7,8): only facing a wall (wallAhead [0032] not 0), Elminster = Mahasvad; **11 (9,7) (8,8) (7,9):
+  NEW_ECL 74 at once: avoid**. From (0,0) every way to the dragons/legion crosses (4,4) (Sasha).
+- **What the objects do** (*code* + Talonius' Pools VM, read only: zone 0's 0x2D is the surprise mask, 0x1A the
+  morale break %): SEARCH on + LOOK opens the objects menu (first time: who bears what; here ALWYN talisman, TOMAS horn
+  and ring, not worn). On the dragons' square after 'THEY WAIT', USE HORN -> 'REEL IN TERROR': **[002E] 2 (the
+  monsters surprised) and [001B] 40 (they may break at 40% lost)**, seen in memory; the fight still comes. The legion:
+  the TALISMAN the same. Stepping off resets it (then 'FLY FORWARD', no surprise). Sasha: [002E] 1 = the party surprised.
+- **Sasha** ((4,4); TELL HER? NO, NO: [01CD] 77; YES betrays the refuge and costs Mahasvad's XP): 2 Rakshasa Mah
+  (117), 7 Rajahs (60), scattered round us. Try 1 lost (TOMAS dead in round 2: the knot took ~65 each a round).
+  **Try 2 won, nobody down**: Resist Fire x4 and Prot Evil 10' added; HALDOR + GARRET walked out east (MV) to split
+  the knot, KELVAN west; NESSA 3 Meteors + PWK + PWB (spells under 8th don't touch them); Heals. Loot: Two-Handed
+  Sword, 2 Javelins, Hammer (2,000-2,500 each: magic, unidentified; on HALDOR), 10 Arrows, jewels/gems (SHARE).
+  `p232_sashawon`.
+- **A broken rest** at (4,4): stewards' band (4 Bane fighters 54, 3 casters 36, a dracolich): DBF on the caster knot,
+  ALWYN held a round, NESSA to 16 (Heals): **won, nobody down** (`p232_stew1`). Rested full (`p232_rested1`).
+- **The dragons, try 1 lost**: buffed at (5,6) (`p232_dragbuff`, slot H: Globe, MI, Mind Blank x3, Resist Fire x4,
+  Prot Evil x2, KELVAN MI), the horn's surprise worked; 4 red, 5 dracoliches, 5 black, 2 blue in a circle; NESSA's 2
+  DBF killed 4 and hurt 4; but **KELVAN's MELEE walked him out to (24,13): the breaths killed him** (reload: Raise Dead
+  costs CON). Part III: the estimate's hold was broken by MELEE items in the plan (MELEE ends --hold); the circle's
+  breaths reach any member who stands apart. Next try: no MELEE items (all hold), Heals from round 2.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 231 (2026-12-16): the escort, the last band and the Iron Wall won, nobody down; the wall in ruins
 
 - Lab `~/gbr/player_lab/p231` (p230 without logs). Estimate `est_wall_p231.txt`; logs `fight_p231_esc.log`, `_band`,
