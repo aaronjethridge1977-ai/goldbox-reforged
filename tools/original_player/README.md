@@ -10071,3 +10071,43 @@ open
   not identified. DOSBox :97 pid 741252. No code-change difference.
 - **Next:** savage-frontier.md 2d row E: Yartar's Kraken complex (the cell: 2c's grating; the captain; the squid
   tank: melee and spells only, ranged can't reach the submerged). Sir's paladin 3 when the money comes (1,000).
+
+## Player 247 (2026-12-16): the Kraken complex under Yartar won (captain and squid tank, nobody dead); Sir paladin 3, Hal fighter 4, both clerics 4
+
+- Lab `~/gbr/player_lab/p247/gw247` (gw246's tools + `keep.sh SLOT NAME`: copies a save slot to `p247/saves/NAME_SLOT`);
+  estimates in `gw247/README.md`; listing `ecl2_2.txt` (the complex, ECL2 block 2); map `kraken_map.txt`.
+- **The way in** (*code* ECL2 block 1 0x84E3 -> 0x8665, then *seen*): Yartar's on-move handler, when the party steps
+  out of the town ([7ED5] set) with [4C21] = 1 and [4C22] = 0, plays the wagon, the sheep and the many hands and loads
+  the complex (NEW_ECL 2). Walked W from the gate (0,8): journal #22, the cell at (13,15) N. Coming in by boat doesn't
+  trigger it; leaving does.
+- **The complex** (block 2; event = info & 127): 5 (11,15) the grating (Snoozeleaf, DEX 19, climbed first try);
+  9 (7,14) scroll room (search on): MU scroll (Sleep, MM, Stinking Cloud); 4 (13,2) storage (search on): a dagger;
+  7 (9,0) maps: journal #7; 115 (10,12) lizard men; 125 (10,3) lizard men at the door; **124 (10,4) the captain**;
+  116-123 side rooms and 126/127 (12,1)/(8,1): random Krakens/frogs; 10 on corridor squares: a step counter, then
+  10% (25% searching) 'KRAKENS ATTACK!'. Resting before the captain falls: a band every 6-8 h (four came).
+- **Fights, all won, nobody dead:** lizard men (10,12) 6 x 13 HP: MT's Sleep MANUAL on (27,11) (five of six), the front
+  (106 XP each, 258 gp); wanderers x4 (spies 12 HP + lizard men, 54/64/28/115 XP); the door's lizard men (10,3): two
+  Sleeps on squares among our men (106); **the captain** (10,4): KRAKEN CAPTAIN 32 HP + 9 spies in a knot 6 squares
+  off: two Sleeps (MANUAL (33,18), (31,18)), both MMs on the captain, Mirror Image when a spy reached the casters (134
+  XP; plate mail: Hal AC -2; search: **journal #53**, the Brazen Pennant's ocean schedule, **+2 long sword (Sir)**,
+  **9 gems**). **The squid tank** (YES to the staircase at (10,4) after the captain; the catwalk breaks; no fire spell
+  was lost): 4 GIANT SQUID, 40 HP each; MMs and the front (on QUICK) killed all four in 4 rounds; Krevish 3/25. Out by a
+  trap door at Yartar's Three Rivers Festhall (13,2). Kraken spies again in the street (8,12): two Sleeps, 115 XP.
+- **Sleep's square, counted live:** MANUAL starts the cursor on the first aim target; read the members' squares off the
+  screenshot to fix the columns (24-25 px a square), then count. The 3x3 kept off our members every time.
+- **Fights end** at 'CONTINUE BATTLE: YES no' once the last foe falls (qa.sh's Escape): NO, then the XP page.
+- **Money and training (Yartar's hall (3,9), 1,000 gp each; WHO PAYS: one member must hold it):** Sir paladin 3 (42 HP);
+  gems sold at Frydhazes' (500, 500, 500, 100, 50, 10, 10, 10: ~1,680); POOL at the armory (3,6) gathers coins, TAKE
+  gives them to the selected member. **Hal fighter 4 (51 HP), Amber cleric 4, Anna cleric 4** (Silence filled the new
+  2nd-level slot). Krevish fighter 3, 7,176 (4 at 8,001). Everyone else 8,371 XP. MUs 3 (4 at 10,001).
+- **Scribing** (*seen*): the MU scroll's Stinking Cloud traded to Snoozeleaf: MAGIC, SCRIBE, mark it, EXIT, SCRIBE THESE
+  SPELLS? YES, then REST (4:30): the scroll drops to 2 spells, the spell is in her book.
+- **Amanitas' ring:** no member carries it: camp shows 'THE PARTY HAS ACQUIRED THE... RING OF REVERSAL' (a party item);
+  nothing to identify. Snoozeleaf's ring is a +2 Ring of Protection (readied). MT's and SL's quarter staffs were
+  unreadied: readied.
+- **Now: slot C = `gw247_yartar`** (Yartar inn (1,9), everyone full, spells memorized; MT holds ~30 pp). Slots: A
+  `gw247_kraken`, B `gw247_trained`, E `gw247_cell`, F `gw247_lizdoor`, G `gw247_rested`, H `gw247_store`, I
+  `gw247_leaderdoor`, J `gw247_captain`, D `gw246_yartar` (copies in `p247/saves/`). DOSBox :97 pid 741252.
+  No code-change difference.
+- **Next:** 2d row F, Neverwinter (the gardens; 3 Zhentil fighters and 3 manticores: spread the back rank). Snoozeleaf
+  memorizes Stinking Cloud or Mirror Image per fight.
