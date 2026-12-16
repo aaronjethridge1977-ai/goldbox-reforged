@@ -9987,3 +9987,19 @@ open
 - **Next:** heal (FIX), appraise the jewelry (Miresk's or Vilriel's shop), the bandits (10,1) (estimate first),
   train Krevish (fighter 4,001: he's past it) and check the others (~4,580 XP each; magic-users at 5,001), then
   Everlund for Amanitas (Erek's journal #28).
+
+## Player 245 (2026-12-16): Silverymoon's bandits, the jewel, Hal and Krevish trained
+
+- Lab `~/gbr/player_lab/p245/gw245` (gw244's tools); estimates in `gw245/README.md`; saves in `p245/saves/` (all ten
+  old slots copied to `all_before` first). Healed with camp FIX at (7,1) (08:06 -> 23:51).
+- **Bandits (10,1), event 120** (door save slot H `gw245_banditdoor`): 5 bandits (8 HP, AC 5, long swords) around the
+  table, one walked to Sir. **Snoozeleaf's Sleep (MANUAL) on (21,7) slept the other four** (the AIM panel lists
+  `(ASLEEP)`); Missile Toe's MM and Sir killed the awake one; the party closed with numeric-pad diagonals (`KP_Home`
+  moves up-left; `m` then a key into a sleeper attacks) and finished the sleepers. Won, nobody hurt, **11 XP each**;
+  the pool held only long swords, leather, daggers and 57 sp (left: the take rule). CONTINUE BATTLE? came up with
+  every bandit at 0: NO. Krevish and Erek took and hid their shares, as usual.
+- **Appraisal:** Miresk's (1,15) is the magic shop ('MAGIC ITEMS FOR SALE!'), BUY then APP: **the troll jewel valued
+  1,261 gp, sold** (Sir 284 -> 536 pp).
+- **Training (3,3):** the hall's list shows trainable members in magenta. **Hal: fighter 3 (28 -> 40 HP); Krevish:
+  fighter 3 (15 -> 25 HP)**; 1,000 gp each, Sir paid. Magic-users at 4,676 (5,001 for 3), Sir paladin 2 at 4,676.
+  **Save I = `gw245_trained`** (Silverymoon's hall (3,3), 14:04).
