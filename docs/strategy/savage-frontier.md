@@ -225,6 +225,32 @@ and see how it goes"). Names are the guide's.
 6. **Stop and report** when the Banite cleric is beaten (the clue to Silverymoon): levels, gold, XP each, Krevish's
    conduct, every set fight's tries. The guide checks the route on from Silverymoon before the Player goes on.
 
+## 2d. Gateway's route after Nesme (Cluebook order: rising difficulty, Jeremy's rule; *book* and *code*)
+
+XP a member is the one-time monster XP up to that area's start, shared by 7 (six and Krevish), plus the 3,000 start;
+random bands, piles and the trophies add to it. **Gateway's XP comes late:** half of it is in the arena, the Star
+Mounts and the finale, so the hard middle fights are met at modest levels. The set fights listed are the largest
+one-time fights of each area (the lab's `gw_groups.json`); each gets its estimate at the door (2b's method).
+
+| Area (Cluebook) | The job | XP a member at the start | Set fights that can stop the party | Before going in |
+|---|---|---|---|---|
+| C Silverymoon | the festival, the Banite's ally, Erek (accept him) | ~4,000 | 2 trolls (2,000) | fire or finish fallen trolls |
+| D Everlund | free Amanitas from the hidden dungeon | ~4,500 | owlbears with Zhentil fighters (2,100 each, three of them) | Sleep won't hold owlbears: Magic Missile, the front pair |
+| E Yartar's Kraken complex | the cell (2c: the grating), the captain, the squid tank | ~5,700 | 4 giant squid (5,400: ranged weapons can't reach the submerged) | melee and spells only in the tank |
+| F Neverwinter | the gardens; the magic shop | ~7,200 | 3 Zhentil fighters and 3 manticores (4,300) | the manticores' tail spikes: spread the back rank |
+| G Port Llast, the Gallant Prince | the haunted ship | ~8,200 | ghouls, skeletons, zombies and 2 Hosttower mages (6,000) | elves resist ghoul paralysis (Pool's engine; unconfirmed here), the humans don't: clerics TURN first |
+| H Luskan | the pirates' sailors | ~9,600 | scrags (2,300 each) | scrags regenerate like trolls |
+| I Hosttower's dungeon | the statuette of the East; **refuse Brinshaar** | ~12,300 | 7 owlbears and 3 Hosttower mages (12,400), again with 2 mages (9,900) | the mages first; Stinking Cloud on the owlbears if learnt |
+| J Tuern, K Gundarlun, L Purple Rocks | the islands; Jagaerda (leaves at the mainland) | ~19,300 | 2 fire giants (8,200); Kraken guards with otyughs (4,100) | fire giants hit hard: Sleep can't touch them |
+| M Kraken HQ | the island fortress | ~23,600 | 8 Kraken guards and 8 otyughs (11,000) | the Cluebook's alarm: raised, it brings more fights |
+| N Secomber, O Loudwater | **refuse Rishpal** (Vaalgamon's spy) | ~26,600 | Zhentil fighters with a manticore (2,900) | |
+| P Llorkh | the medusa in the old castle; **every member buys a mirror first** and READYs it against her | ~29,200 | 2 griffons and 3 Zhentil fighters (12,300, three rooms) | **no shop or inn in Llorkh until rested, memorized and saved**: business there drops the party into the arena |
+| Q The arena beneath Llorkh | three fights with no rest (ogres, hell hounds, griffons), the cells (Muthtur joins; free the ogres first, then the hell hound: freed after the hound, the ogres attack), the griffon battle, the commander (Rishpal dies here) | ~35,400 | the three in a row (26,300); 8 griffons (44,800) | **plenty of arrows and darts**; Sleep the ogres; Fireball or Stinking Cloud for the other two |
+| R The Star Mounts | Ceptienne's aerie, the statuette of the South | ~52,100 | 2 black dragons (22,800 and 17,700); Ceptienne, a hooded medusa and harpies (16,500) | mirrors READY again; acid breath: spread out |
+| S Sundabar | the four trophies, the stone golem | ~72,300 | 3 griffons (16,800); the stone golem (9,000) | |
+| T Ascore | the statuettes' doors; room 3 needs **Knock** (2c) | ~78,000 | Ascorean mummies and skeletons (4,800) | clerics TURN |
+| T Ascore's final complex | Vaalgamon | ~81,500 | mounds and ettins (32,000), trolls and ettins (11,800), Vaalgamon with 4 commanders, 4 Kraken mages, 8 mounds (157,000) | the last fights: everything spent |
+
 ## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
 
 **No path in either game needs a thief.** Every lock, trap and climb the scripts hold, and the locked doors in
@@ -254,7 +280,7 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 
 1. ~~Clean the rows~~ (Guide 18, above). Left: Treasures room by room (its event squares), its pile fields, the
    GIVE_EXP unit in DOSBox.
-2. ~~The thief check~~ (2c: no thief needed; Knock before Ascore and Waterdeep's caverns).
+2. ~~The thief check~~ (2c: no thief needed; Knock before Ascore and Waterdeep's caverns). ~~Gateway's route~~ (2d).
 3. The NPCs who join and their shares (whether to keep Krevish in Gateway is Jeremy's call: one share in seven).
 4. The XP budget, firm: each class and race at each finale.
 5. The late-game spell lists, game by game, against the hardest fights' foe sheets.
