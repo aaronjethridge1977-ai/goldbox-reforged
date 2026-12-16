@@ -5,6 +5,8 @@
 	"series": "Forgotten Realms",
 	"year": 1990,
 	"lab_only": true,
+	"test": {"card": "to the Mines' entrance", "blocks": [17, 16, 33, 32, 34], "end": "THIS TEST BUILD ENDS HERE: THE MINES COME NEXT.", "_about": "A test build (GameData.test_build: an export with the feature tag test_build, or GBR_TEST_BUILD=1) lists the game with this card state and stops a NEW_ECL to any script block not in blocks (the opening 17, the town 16, the Well 33, the ruins 32, the headquarters 34; block ids are unique across the ECL files): the Mines' NEW_ECL 48 (ECL1.32 97FC), the ice door's 80, the Well's other gates (docs/silver-blades-changes.md section 18 item 4; the Lead's go 2026-12-16 11:01; main chat 263)."},
+	"known_copies": {"42a071097af9891eedcfcd46851cb6c9 b6795a4a5c9250c4bb5d78e77306c798": "GOG"},
 	"folder": "Secret of the Silver Blades",
 	"marker": "SOUND.DAX",
 	"marker_not": "GEO4.DAX",

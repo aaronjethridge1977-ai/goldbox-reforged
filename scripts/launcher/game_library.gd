@@ -35,10 +35,14 @@ static func entries(settings_path: String = GameData.SETTINGS_PATH) -> Array:
 			status = PLAYABLE if known.is_empty() or known.has(GameCopy.copy_key(path)) else WRONG_VERSION
 		out.append({"id": g.id, "title": String(g.get("title", g.id)), "series": String(g.get("series", "")),
 			"year": int(g.get("year", 0)), "status": status, "path": path,
-			"last_played": int(config.get_value("launcher", "last_" + String(g.id), 0)), "supported": true})
+			"last_played": int(config.get_value("launcher", "last_" + String(g.id), 0)), "supported": true,
+			"test": String(g.get("test", {}).get("card", "")) if GameData.test_build() else ""})
 	var lib = JSON.parse_string(FileAccess.get_file_as_string("res://content/library.json"))
 	if lib is Dictionary:
+		var listed := out.map(func(e: Dictionary) -> String: return String(e.id))
 		for t in lib.get("titles", []):
+			if String(GameData.GAME_ALIASES.get(String(t.id), String(t.id))) in listed:
+				continue    # a test build lists a lab-only game as supported (main chat 263): not twice
 			var found := ""
 			if t.has("marker"):
 				found = find_folder(t, config)
@@ -62,8 +66,9 @@ static func supported_games() -> Array:
 			continue
 		var g = JSON.parse_string(FileAccess.get_file_as_string(p))
 		# A game still being built (game.json lab_only: Silver Blades, main chat 252) stays off the list; the lab opens
-		# it by GBR_GAME and content/library.json lists it as not yet supported.
-		if g is Dictionary and not bool(g.get("lab_only", false)):
+		# it by GBR_GAME and content/library.json lists it as not yet supported. A test build lists it when its game.json
+		# has a "test" entry (GameData.test_build; main chat 263).
+		if g is Dictionary and (not bool(g.get("lab_only", false)) or (GameData.test_build() and g.has("test"))):
 			g["id"] = String(g.get("id", id))
 			out.append(g)
 	return out
