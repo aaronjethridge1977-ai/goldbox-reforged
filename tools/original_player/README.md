@@ -8767,6 +8767,25 @@ open
   didn't kill him (0 HP, unconscious). Took 2 Cloaks +1 (ALWYN, TOMAS: no AC change over magic armour), a mage scroll
   and Darts +2 (NESSA), Leather +3 and Arrows +3 (KELVAN). `p215_patrol_won`. Healed, **rested full** (bits.loadout,
   270 min, unbroken): **`p215_rested`** at (8,3).
+- **Bane minions at (18,5)** (2, flee failed): DBF x3 and KELVAN's Magic Missiles, won, nobody down
+  (`p215_minions_won`). **A second human patrol at (26,10)** (5 dark warriors 80 + 2 black mages 57, in two knots NW and
+  E with us between: the two-front set-up): DBF on the E knot (its mage dead; the warriors spread before it went off),
+  ALWYN 98 -> 25 from the NW mage (healed), Hold Monsters + Hold Person held two warriors, DBF on the NW knot killed its
+  mage, the fighters cut: **won, nobody down** (`p215_patrol2_won`; a mage scroll taken). Rested full at (26,10)
+  (`p215_rested2`). Entered the Ear (27,11) -> (15,5) ('GO AWAY! I WANT NONE OF YOUR SCHEMES!': the entry text).
+- **On Jeremy's branch the Ear is fresh** (ECL var 0x238 = 0x0C: neither Bits event (bits 128, 64) nor the hermit (16)
+  done); walk.py's only way to the hermit (14,2) crosses both (13,4) and (15,2). `p215_ear` at (15,5).
+- **The Ear's Bits at (13,4), won in try 1, nobody down or stoned** (`est_bits134_p215.txt`, film
+  `films/p215_bits134_t1.mp4`; NESSA Mirror Image + Shield, TOMAS Prayer in camp): the placement differs from Player
+  213's: B adjacent NW, the large D behind it, A and C at the SE end (32-35,18-19) beyond the row-15 neck. Plan S1 (the
+  funnel, Jeremy 21:28): barriers across the SE neck (TOMAS @AT:30,15, ALWYN @AT:28,15). **Round 1: GARRET, HALDOR,
+  KELVAN's Magic Missile and NESSA's Cone killed B and the large D**; C reached (30,15) by NESSA before the barriers
+  opened; **neither barrier ever landed** (no BLADE line after; casting time: the fight was over first, not a finding).
+  Cone + Ice Storm @31,18 + blows killed C and A. **`p215_bits134_won` = slot H** (13,4); HP 150 53 141 56 58 116.
+  6 levels wait (TRAIN at the hermit).
+- Next: (15,2)'s Bits (rest at (13,4) first if the square allows; Mirror Image + Shield on NESSA), then the hermit.
+- No code-change difference. Lesson (Inbox): kill the adjacent Bits pair in round 1 with blows + Cone; the far pair
+  needs a round to close.
 
 ## Player 214 (2026-12-15): on Jeremy's save; the cult's (2,7) band and the ritual won on real stats
 
