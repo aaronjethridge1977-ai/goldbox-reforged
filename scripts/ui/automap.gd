@@ -107,13 +107,30 @@ func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: 
 	var from := pos
 	var same_area := _page_base(map_key) == key
 	if same_area and at != from and STEPS.find(at - from) < 0:
-		key = _page_for(key, at, true)        # a jump within the area (stairs, a script's move)
+		if _lone(map_key, from):
+			# P215: a page holding nothing but the square jumped from (an arrival a script moves on at once) opens no
+			# page of its own: the jump stays on it, or goes to the page holding its square.
+			var held := _page_for(key, at, false)
+			key = held if _holds(held, at) else map_key
+		else:
+			key = _page_for(key, at, true)        # a jump within the area (stairs, a script's move)
 	elif same_area:
 		key = map_key
 		if at != from:
 			_join_page(key, at)
 	else:
 		key = _page_for(key, at, false)
+		if _lone(key, at):
+			# P215 (Jeremy, Curse's Burial Glen: back from the ruins the map showed one square): an arrival onto a page
+			# that holds only that square joins the page holding a walked square beside it (a save from before keeps
+			# such a split: the glen's first page held its arrival square alone, its walked streets went on ~2).
+			for st in STEPS:
+				var n: Vector2i = at + st
+				var other := _page_for(key, n, false)
+				if other != key and _holds(other, n):
+					_join_page(other, at)
+					key = other
+					break
 	var same := map_key == key
 	if not same_area and map != null and visited.has(map_key) and _inside(from):
 		# Leaving an area: a step off the map's edge is an exit used (a door mark on that side).
@@ -187,6 +204,21 @@ func _page_for(base: String, at: Vector2i, jump: bool) -> String:
 	if not jump or not _inside(at) or not visited.has(base):
 		return base
 	return "%s%s%d" % [base, PAGE_MARK, n + 1]
+
+
+func _holds(k: String, at: Vector2i) -> bool:
+	return _inside(at) and visited.has(k) and (visited[k] as PackedByteArray)[at.y * 16 + at.x] & 1 != 0
+
+
+## Whether page `k` holds the square `at` and nothing else.
+func _lone(k: String, at: Vector2i) -> bool:
+	if not _holds(k, at):
+		return false
+	var b: PackedByteArray = visited[k]
+	for i in 256:
+		if i != at.y * 16 + at.x and b[i] & 1 != 0:
+			return false
+	return true
 
 
 ## A step onto a square walked on another page of the area joins the two (a square has one set of walls, so it is the
