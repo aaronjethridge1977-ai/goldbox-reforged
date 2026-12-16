@@ -9825,3 +9825,43 @@ open
   crosses the bridge (7,8): allow it), train both clerics to 3 (Hold Person), magic-users memorize Sleep (CAST the
   Magic Missile away or rest), rent the boat again, the river route above (fight ankhegs from range with the bows
   ready; keep the casters back), Nesme.
+
+## Player 241 (2026-12-16): no gold to train; the boat to Nesme; two barbarian fights won; the trolls lost and reloaded
+
+- Lab `~/gbr/player_lab/p241/gw241` (gw240's tools, paths fixed). New: `ecl2_3.txt` (Nesme, ECL2 block 3:
+  `tools/ecl.py dis --pools ECL2.DAX 3`), `avoid.txt`; save copies in `p241/saves/` (gw241_nesme G, _barb H,
+  _inn I, _shop J).
+- **Training is blocked by money** (*seen*): Yartar's hall is event 9 at **(3,9)** (the sign is event 8 at (3,8));
+  TRAIN asks WHO PAYS 1000 GP; nobody has it: the party holds ~94 pp + change (~480 gp in all). Clerics still due 3.
+  Hall menu: Up/Down pick the member at PICK CHARACTER; Home/End do nothing there.
+- **The boat** as Player 240 wrote; the payer is the selected member (in the area menu, Up/Down change it; select
+  'move' to walk again). No bank fight this trip. Nesme: arrive at the boat sign (3,12); 20 gp back.
+- **Nesme's events** (*code*, ECL2 block 3; the square's event = info & 127, ON_GOTO 0-based): town hall plate 2,
+  **Alaraun (12,4)** (journal #14; pays 100 a troll killed: [4C08] x 100), temple of Waukeen (10,8)/(11,8), priestess
+  (10,9), street 6 (**barbarians 2% a step, 5% at night, at most 5 bands**), tavern (8,7), **inn sign (14,7), inn
+  (14,5)-(15,6): rest for 1 pp** (camp on the street: 'MOVE ALONG', no rest), weapon shop (13,8)/(14,8), **pest shop
+  sign (10,7), shop (10,6)**, secret passage north found by searching at **(10,5)** (97), anteroom (10,4) (28),
+  **lizard men and orcs (10,3)** (125), books (8,4), murals (8,2), **'room isn't empty' (7,1)** (124), **the familiar
+  face (9,1)** (126, treasure after), tiny room (10,0) journal #34; fixed **barbarians (5,5)** (121); kraken spies
+  (10,11); frogs (6,9)/(7,11)/(8,15); bandits (4,2); lizard men at the stock pens (1,4); **trolls: every ruins
+  square (127), 10% a step (25% at night), 1-2 trolls, at most 3 bands**; the ruins gate is north, **(11,1) -> (11,0)**;
+  the guard (12,2) talks and sends you back.
+- **walk.py loops** when the goal square's event pushes the party back (Alaraun (12,4), the guard (12,2)): it re-entered
+  ~40 times and burned ~10 game hours. Walk to the square before, then step in by hand.
+- **Barbarians (5,5)** (4, 11 HP, AC 7; adjacent at the start): estimate: Sleep the knot before anyone swings. All
+  delayed; Snoozeleaf's Sleep on the middle one (26,12) slept all four ((ASLEEP) on the aim panel; ft.py's status
+  byte stays 0); fighters and clerics killed the sleepers. **Won, nobody hurt, 29 XP each, 35 gp.** A long bow can't
+  shoot an adjacent foe (no TARGET at RANGE 1): fighters back on sword and shield. Save H.
+- **Street barbarians (9,7)** (3, 14 squares off): guarded until they closed; Missile Toe's Sleep at range 6 slept two;
+  Krevish's bow wore the third down. Won, nobody hurt, 22 XP each, 26 gp. ABORT SPELL? YES skips the turn and keeps the
+  spell (Snoozeleaf still had Sleep after).
+- **Trolls (13,1)** (2, 36 HP, AC 4, adjacent at once): estimate: Bless, the four in front, MM, finish the fallen.
+  **Lost:** Hal 28 -> 0 in one round, Anna 20 -> 6 -> 0 (stepping away drew a free attack), Sir 28 -> 11; our
+  hits on AC 4 mostly missed; one troll 36 -> 7 regenerated to 10. **Part III: a wrong fact** (two trolls out-hit
+  our level-2 front by far; Bless and two Magic Missiles don't change it). Also my error: Missile Toe's cast list
+  starts on its last row; 'Up Up' wrapped to Sleep (lost on a troll): read the lit (lower-case) row before Return.
+  Reloaded I. **Trolls wait for levels (and gold for them).**
+- **Now:** Nesme, the pest shop (10,6), slot **J = `gw241_shop`** (07:39; everyone full; both magic-users Magic
+  Missile + Sleep, clerics Bless, CLW x2, Prot. from Evil). DOSBox on :97, **pid 534486** (restarted by the reload).
+  XP ~3,255 each. **Next:** the temple: SEARCH at (10,5) for the passage north, the estimate in this README before
+  (10,3), rest at the inn (14,5) between the temple's fights; stop and report after the familiar face (9,1).
