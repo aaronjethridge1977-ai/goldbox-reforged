@@ -8745,6 +8745,29 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 215 (2026-12-15): the belongings, the captives freed, out of the cult; a patrol won; rested on the overland
+
+- Lab `~/gbr/player_lab/p215` (p214 without logs or films; ledger `p215.csv`; `pile.py` lists a treasure pile;
+  `ov_ear.sh` steps the overland toward the Ear (27,11), FLEE on every encounter; estimate `est_patrol_p215.txt`; log
+  `fight_p215_patrol.log`).
+- **The belongings pile doesn't come back** on `p214_belongings` (SEARCH, LOOK, off and on: nothing; *code*: b52 9537
+  TREASURE, COMBAT, then 0x234 bit 16 set: the pile is gone once its screen closes). From **`p214_ritual_won`** (6,7)
+  walked onto (8,7) again: took Helm +2 (HALDOR, AC -6 -> -7), Shield +2 (KELVAN; his plain shield off, -6 -> -8),
+  Boots +2 (NESSA, 0 -> -2), Long Sword +3 (ALWYN, spare), Ring Mail +2 (TOMAS, spare). Healed in camp (ALWYN Heal on
+  GARRET, Cure Serious x3 on HALDOR). `p215_claimed`.
+- **The captives (6,3)**: walk.py by (7,6), (7,5), (6,4); YES: cut free, 500 XP, no fight. `p215_freed`.
+- **Out**: the exit is (0,3) (event id 3), stepping **W** from it (M, Left, Up): DO YOU WANT TO LEAVE? YES; the overland
+  (block 51) at (4,2) by the wall of flesh (DO YOU ENTER? NO). `p215_out`. **No REST at (4,2)** (camp SAVE VIEW MAGIC
+  ALTER EXIT) **but REST and FIX at (8,3)** after the patrol.
+- **Overland toward the Ear**: FLEE failed three times in four (Bane minions at (5,2) and (15,5), Bits at (10,5);
+  reloaded `p215_out` with new seeds), then a **human patrol at (8,3) (5 cultists 72 + 2 black mages 57): won, nobody
+  dead**: Fireball @16,3 on their row (2 dead, 2 at 5), KELVAN cut the two, the fighters closed, Magic Missiles; Cone
+  of Cold's aim found no target at range (lost). **TOMAS fell in a cultist's Blade Barrier** (I read the BLADE line a
+  call late); bandaged by GARRET (CONTINUE BATTLE? YES; the others DELAY; B with GARRET next to him); the round's tick
+  didn't kill him (0 HP, unconscious). Took 2 Cloaks +1 (ALWYN, TOMAS: no AC change over magic armour), a mage scroll
+  and Darts +2 (NESSA), Leather +3 and Arrows +3 (KELVAN). `p215_patrol_won`. Healed, **rested full** (bits.loadout,
+  270 min, unbroken): **`p215_rested`** at (8,3).
+
 ## Player 214 (2026-12-15): on Jeremy's save; the cult's (2,7) band and the ritual won on real stats
 
 - Lab `~/gbr/player_lab/p214` (p213 without logs or films; ledger `p214.csv`; estimates `est_band27_p214.txt`,
