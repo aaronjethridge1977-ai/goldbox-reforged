@@ -8780,6 +8780,17 @@ open
   989A-98B5): 1: 2 black dragons; 2: 4 purple worms + 4 displacer beasts; 3: 3 salamanders + 7 pyro snakes; 4: 4
   ettins + 5 ogres; 5: a greater otyugh + 4 carrion crawlers; a lost round repeats; then a beholder offers Arcam's
   interview: YES -> block 36 (the cave); NO -> an elder orb + 5 swordsmen and the city closed.
+- **In Mulmaster** (`est_arena_p225.txt`): gate guards MOVE ON; the inn (13,5), 10 platinum, `rest.py arena.loadout
+  --full`: unbroken (`p225_inn`; the clerics' 5th level was full, 2 7th-level slots each left free). **The Justicar
+  (5,4): CONFESS -> 2 rounds, teleported straight in.** Round 1, 2 black dragons: NESSA's Hold Monsters held one, her
+  turn then had no CAST (a breath/cloud: fight.py stuck 5 turns; END by hand), the rest by melee: won. Round 2 at once,
+  4 purple worms + 4 displacer beasts: Hold Monsters (delayed), Prayer, Cone of Cold x2, cures (a delayed cure by
+  `aimq.py`), fighters holding the line: **won, nobody down, nobody swallowed** (`fight_p225_ar1/ar2.log`). The
+  beholder's 'INTERVIEW WITH ARCAM?' YES: 'HE LEADS YOU DOWN INTO THE EARTH' -> block 36 (0,0) facing E, 'THE LADDER
+  ... IS DRAWN UP'. **Slot H = `p225_cave`** (block 36 (0,0); HP 156 68 143 87 120 50; NESSA spent Hold Monsters x2,
+  Cone of Cold x2, MM x3; the clerics a Prayer and three cures). **4 levels wait** (HALDOR, ALWYN, GARRET, TOMAS):
+  Mulmaster's hall is behind the drawn ladder (the cave's tunnel to the overland, Cluebook item 3, may be the way back).
+- **A difference that needed a code change: no** (no comparison with ours).
 - **Mulmaster** (Cluebook pp.63-64, PDF p.34): the inn (13) to rest; the training hall (10) through the clerk's 100
   platinum bribe (14); the shop (12) ranged weapons +2; the chant (15) is the labyrinth's route (Journal 46); obey the
   guards (2) and the First Justicar (6) (the alarm and offences add arena rounds); the arena (4), then Arcam's
