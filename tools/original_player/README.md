@@ -10045,3 +10045,29 @@ open
   ('the crucial item'); **Erek leaves with him for Secomber**; 'Yartar should be your first destination: the
   Kraken have a base there' (text in `gw246/amanitas.txt`). FIX: full. **Slot C = `gw246_amanitas`** (5,13).
 - Everlund has no training hall (ECL3 block 5); Yartar's hall (2b, event 5) is on the way (ECL3 block 6 is Neverwinter).
+- **Everlund to Yartar by boat** (Moonbridge-style rental at Everlund (9,11), 25 gold; the overland font is green:
+  `learn.py` taught g.py its glyphs; `gw246/rv.sh DIR...` steps the river and answers ABANDON THE BOAT? NO):
+  Everlund (6,5) W (5,5), N (5,4), E (6,4), N (6,3), N (6,2) (Silverymoon's square, no prompt), W (5,2) [ankhegs
+  x2: Missile Toe's Sleep on the square between them slept both; won, 116 XP each; Anna's CLW x2 on Krevish from the
+  travel menu's CAST], W (4,2), S (4,3), W (3,3), W (2,3), N (2,2), W (1,2), W (0,2), W -> next page (15,2), W (14,2)
+  [ankhegs again: FLED, 'YOU'VE GOTTEN AWAY'], W to (11,2), S (11,3), W to (7,3), S (7,4), S (7,5), S (7,6), W (6,6),
+  then Player 243's route: S, S, W, S, S, S: 'ENTER YARTAR?' YES, 20 back, at Yartar (9,4). Each step 10 min or 12 h.
+- **Yartar:** Frydhazes' Shop of Unusual Items (7,13) (sign (8,13)) appraises (APP, then GEMS/JEWELRY, SELL each):
+  **7 gems sold for 100, 500, 100, 50, 100, 10, 50; the jewel 399** (1,309 gp). **Kraken spies** (wandering, the
+  street (8,10)): 8 spies (12 HP, AC 4) + a captain (32): Amber's Hold Person (one HELD), Snoozeleaf's Sleep (MANUAL
+  on (27,11)), Anna's Hold Person on 3 (`gw246/multi.sh FOE K`: after each TARGET the cursor returns to the first
+  entry; NEXT also cycles our own members: I once targeted Sir, then ESCAPE ended the list; he wasn't held); the
+  front killed the 8; two spies and the captain sat behind a wall: QUICK on the front made them path round; the
+  captain fled (won, nobody dead, Krevish 5/25; **76 XP each**, mundane gear). Hold Person aborted twice more (no foe
+  in range when it fired).
+- **Training at Yartar's hall (3,9):** **Missile Toe magic-user 3 (12 -> 18 HP), learned Stinking Cloud; Snoozeleaf
+  magic-user 3 (12 -> 18), Mirror Image** (2f); Sir paid 2,000 gp. Sir (paladin 2, 5,997 XP) is due paladin 3 but the
+  party holds ~840 gp. New 2nd-level spells: the MEMORIZE list shows them only after a rest; MAGIC, MEMORIZE (the
+  grimoire), `m` on the spell, EXIT, MEMORIZE THESE SPELLS? YES, then REST. Inn (1,9): 1 pp (WHO PAYS: the cursor
+  wraps). Camp FIX: full.
+- **Now: slot D = `gw246_yartar`** (Yartar inn (1,9), everyone full, both magic-users at 3 with MM, Sleep and
+  Stinking Cloud / Mirror Image memorized; clerics full). Slots: A `gw246_whipwon`, B `gw246_amandoor`, C
+  `gw246_amanitas`, D `gw246_yartar` (copies in `p246/saves/`, old slots in `all_before`). The ring from Amanitas is
+  not identified. DOSBox :97 pid 741252. No code-change difference.
+- **Next:** savage-frontier.md 2d row E: Yartar's Kraken complex (the cell: 2c's grating; the captain; the squid
+  tank: melee and spells only, ranged can't reach the submerged). Sir's paladin 3 when the money comes (1,000).
