@@ -56,6 +56,24 @@ static func game() -> Dictionary:
 	return _game
 
 
+## A test build (docs/silver-blades-changes.md section 18 item 4; the Lead's go, 2026-12-16 11:01): an export with the
+## feature tag "test_build" (its own preset), or the lab's GBR_TEST_BUILD=1. It lists a lab-only game that has a
+## "test" entry in its game.json (Silver Blades, to the Mines' entrance) and stops it where the stretch ends.
+static func test_build() -> bool:
+	return OS.has_feature("test_build") or OS.get_environment("GBR_TEST_BUILD") == "1"
+
+
+## In a test build, whether a NEW_ECL to `block` leaves the game's tested stretch (game.json "test" -> "blocks": the
+## script blocks it may enter; Silver Blades' block ids are unique across its ECL files, and a NEW_ECL's set cell
+## needn't name the file the block is in: the teleporter writes set 2 for the Well, block 33 in ECL1); never outside a
+## test build or for a game without the list.
+static func test_stops(block: int) -> bool:
+	if not test_build():
+		return false
+	var blocks: Array = game().get("test", {}).get("blocks", [])
+	return not blocks.is_empty() and not blocks.has(float(block)) and not blocks.has(block)
+
+
 ## A content file of the loaded game: res://content/<id>/<file>.
 static func content_file(file: String) -> String:
 	return "res://content/%s/%s" % [game_id(), file]

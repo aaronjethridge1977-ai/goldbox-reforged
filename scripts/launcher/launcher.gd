@@ -286,6 +286,8 @@ func _big_card(r: Dictionary, index: int) -> PanelContainer:
 	var playable := String(r.status) == GameLibrary.PLAYABLE
 	var state := "Playable" if playable else ("Another version" if String(r.status) == GameLibrary.WRONG_VERSION \
 			else "Found · Coming soon")
+	if playable and String(r.get("test", "")) != "":
+		state = "Test · " + String(r.test)     # a test build's game (GameData.test_build; main chat 263)
 	var s := _label("%s%s" % [(str(r.year) + " · ") if int(r.year) > 0 else "", state], 18,
 			Color("7de07d") if playable else Color("f0b45a"))
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
