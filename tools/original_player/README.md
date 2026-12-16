@@ -8745,6 +8745,30 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 224 (2026-12-16): the kit fixed (why Tanetal took no damage); the Talisman won in try 1, nobody down
+
+- Lab `~/gbr/player_lab/p224` (p223 without logs or films; ledger `p224.csv`; estimate `est_tanband_p224.txt`; log
+  `fight_p224_tal.log`).
+- **Why Tanetal took no damage** (*code*, MON1SPC.DAX record 14 read with the Pools rebuild's effect ids, read only;
+  *seen*): Tanetal (fake) is **immune to weapons under +2** (effect 125), fire, cold, electricity, fear and gaze, and
+  sees invisible; **ALWYN was striking with a plain Mace +0** (and TOMAS a Flail +2, nothing on large iron golems: hit
+  only by +3 or better, effect 60). Fire elementals: weapons under +2 and fire. **Bits of Moander: half damage from cut
+  and crush weapons**, fire, electricity, fear, deadly poison -2. HALDOR was at move 3 by weight (the shaft's weapons).
+  **The kit** (camp, `itm.py`, one trade per call): HALDOR's **Hammer +4 to ALWYN, Hammer +3 to TOMAS**, readied;
+  dropped ALWYN's Mace +0, plain Shield and Banded Mail +2, TOMAS's Flail +2 and two Ring Mails, HALDOR's Scale Mail +4,
+  Leather +4 and a spare Light Crossbow +3, KELVAN's plain Shield and Leather +3: **everyone move 9** (plate). NESSA's
+  pack is full (16): the Dagger +4 stays with HALDOR. `p224_kit`.
+- **The Talisman's square (5,12) is walled on the W**: (4,12) E doesn't move. It opens from (5,11) going S (or (6,12)
+  W): from (4,12) W, W, N, N ((2,10): slime, the potion repels it), E, E, E, S to (5,11) (`p224_talisdoor2`), S.
+  The heartbeat swept us from (13,7) to (9,0) on the way; no random hit.
+- **The Talisman fight, try 1 won, nobody down** (buffed at (4,12): NESSA Mirror Image + Shield, KELVAN Mirror Image,
+  TOMAS Prayer, `p224_talisdoorb`): ours at (25-28,11-12), the band in a line along row 18-19, 7-17 squares SE:
+  **Tanetal, 4 Bits, 2 cultists seen** (no golems, 2 of the 5 cultists: the load counts may be cut). Bit B came 7
+  squares to GARRET in round 1. NESSA Slow @AT:37,18 (delayed), MM and Hold Person on cultists, Cone of Cold on Bits;
+  **Tanetal fell to KELVAN's MM, ALWYN's Hammer +4 and HALDOR's sword** (8/45 after round 2: the kit was the answer).
+  GARRET held, then 2/144 (ALWYN's Dispel freed him; TOMAS's Heal by touch). 20,016 XP; treasure Banded Mail and
+  Tridents (left). **'YOU PICK UP THE TALISMAN OF BANE AND REJOICE!'** 200 XP, [0245] 1. `p224_talisman` (5,12).
+
 ## Player 223 (2026-12-16): the unguent; the Watcher's tea and hunt; the wall shocked; the fork fails after it: Tanetal's band lost twice
 
 - Lab `~/gbr/player_lab/p223` (p222 without logs or films; ledger `p223.csv`; estimates `est_rnd_p223.txt`,
