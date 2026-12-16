@@ -2423,14 +2423,7 @@ func _after_blow(i: int, shown_before: int, weapon: GameItem) -> void:
 		weapon = now
 	if _combat.touching(c, _combatants[t]) or weapon == null or _types == null:
 		return
-	var f := _types.flags(weapon.type)
-	var frames: Array = []
-	if weapon.type == 9 or f & (ItemTypes.FLAG_ARROWS | ItemTypes.FLAG_QUARRELS):
-		frames = ["arrow"]
-	elif f & ItemTypes.FLAG_LAUNCHER:
-		frames = [8, 136]
-	elif f & ItemTypes.FLAG_THROWN:
-		frames = [3, 131]
+	var frames := missile_frames(weapon.type, _types.flags(weapon.type))
 	if not frames.is_empty():
 		# GAME.OVR 0x14EAB: id 6 as the missile flies, played out; at its end id 12, and the wait
 		# set again at once (0x15065), which silences the speaker: id 12 is never heard. Curse's by the item's
@@ -2568,6 +2561,36 @@ func _crackle_to(to: Vector2i) -> void:
 ## facing W) (was: only the dirs with a step west).
 static func _mirrored(dir: int) -> bool:
 	return dir > 3
+
+
+## P206: a missile's picture by its item type, as the original picks it (Talonius' Pool v1.3 cbtacts.pas RangedAttackAnim,
+## Curse cbtacts.pas AnimateMissile, read only; the COMSPR blocks in the original's order: 0-2 the arrow's facings, 3 the
+## axe, 4 the flask, 7 the rock, 8 the sling stone). A bow or crossbow shoots its arrow or quarrel (straight); a thrown
+## item by its type: straight (Pool 9, 21, 28, 31, 73; Curse adds 100, its magic dart), spinning (2, 7, 20), the flask
+## (85, 86), the sling stone (Pool 47; Curse 47, 98, 101), else the rock; a sling (a launcher without ammunition) the
+## sling stone. Was: by the flags alone, so a dart (flags 0x1A: the 0x08 bit) flew as the sling stone in both games
+## (Jeremy, P206, Dexam's fight) and a spear spun; the lab film behind _arrow saw Darkstar's dart fly as the arrow.
+const MISSILE_PICTURES := {"straight": [9, 21, 28, 31, 73], "spin": [2, 7, 20], "flask": [85, 86], "stone": [47]}
+
+static func missile_frames(type: int, f: int) -> Array:
+	if f & (ItemTypes.FLAG_ARROWS | ItemTypes.FLAG_QUARRELS):
+		return ["arrow"]
+	if f & ItemTypes.FLAG_THROWN or type == 9:
+		var pics: Dictionary = GameData.game().get("missile_pictures", MISSILE_PICTURES)
+		var kind := ""
+		for k in ["straight", "spin", "flask", "stone"]:
+			for v in pics.get(k, []):
+				if int(v) == type:     # game.json's numbers are floats
+					kind = k
+		match kind:
+			"straight": return ["arrow"]
+			"spin": return [3, 131]
+			"flask": return [4, 132]
+			"stone": return [8, 136]
+		return [7, 135]
+	if f & ItemTypes.FLAG_LAUNCHER:
+		return [8, 136]
+	return []
 
 
 ## The arrow sprite for a flight from a to b, mirrored for the left diagonals (lab: Darkstar's
