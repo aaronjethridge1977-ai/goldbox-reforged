@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 218 (2026-12-15): Aeghwaet's fights 2 (the Bits, from (11,10)) and 3 (red mages) won, nobody down
+## Player 218 (2026-12-15): Aeghwaet's fights 2 (Bits) and 3 (red mages) won, nobody down; fight 4 (blue minions) lost twice
 
 - Lab `~/gbr/player_lab/p218` (p217 without logs or films; ledger `p218.csv`; estimate `est_bits_p218.txt`; log
   `fight_p218_bits.log`; films `p218/films/`; `enter11.sh SAVE FILM`: restore, new seed, film, step N into (11,10)).
@@ -8767,6 +8767,23 @@ open
   front (A, B, D adjacent), the elementals behind them. **Won in try 1, nobody down** (ALWYN 100 -> 53): blows on the
   adjacent mages, TOMAS/ALWYN Hold Person on mages, **NESSA's Ice Storm @AT:24,11 (12 to each in the knot), then
   Fireball @AT:24,11 killed the rest** (neither red mages nor earth elementals resist fire). `p218_fight3_won` (6,11).
+- Rested again at (16,12) (`out_rest.sh SAVE`: out by (12,15) to (16,12) and save; `p218_ov1612b`; rest ok, NESSA's
+  Slow back): `p218_rested2`. **Fight 4 at (10,15)** (the only square left), from (9,15) facing E (`p218_door4`,
+  buffed `p218_door4b`; `est_f4_p218.txt`; films `p218_f4_t1..2`): blues D (26,10-11), C (27,11-12) on GARRET,
+  HALDOR, ALWYN; A, B (28-29,13-14); elementals behind. **Lab copy `fight218.py`** (NOMELEE=MINION: nobody strikes
+  a foe whose name holds it; END instead of GUARD).
+- **What the blues do** (*seen*, the film read with tesseract; *code*, Pools of Darkness' rebuild, effhndlr
+  EffZapAttacker): **MINION OF BANE BREATHES LIGHTNING**, 22 a member hit, the bolt crossing several of us and
+  bouncing (round 1: NESSA 69 -> 25, KELVAN 118 -> 74, HALDOR, ALWYN -44); **a damager within 1 square of a blue is
+  zapped for double the damage** (distance < 2: melee or a spell from next to it; ranged Magic Missiles are safe: one
+  did 42). Slow lands on them ('IS SLOWED').
+- Try 1 (Slow, Blade Barriers on both blue pairs, MM): round 2 HALDOR, NESSA, KELVAN down; the barriers killed none.
+  Try 2 (DBF @AT:30,14 first): NESSA hit before her turn (cast lost), KELVAN's MM killed D, round 2 KELVAN 51 -> 0.
+  Both reloaded. **Slot H = `p218_door4`** ((9,15) facing E, unbuffed, full HP and spells).
+- Next (Player 219): the breath is the killer, at once and on everyone: options: spread out at once (out of shared
+  lines; the bolt bounces off the S wall), Minor Globe doesn't stop breath; kill the blues from range in round 1
+  (NESSA's MM 42 = nearly one), Hold Monsters on the blues (they save?), heal NESSA before her second round; the
+  rebuild's monster data or the cluebook may say what stops the breath. No code-change difference.
 
 ## Player 217 (2026-12-15): Aeghwaet found; his wound's fight 1 (8 Bane minions) won in try 2; fight 2 (Bits) lost twice
 
