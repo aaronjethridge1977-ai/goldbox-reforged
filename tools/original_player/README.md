@@ -8745,6 +8745,31 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 237 (2026-12-16): the finale's first fight lost four more times with Resist Cold on all six; the stuck rule: set aside for Jeremy
+
+- Lab `~/gbr/player_lab/p237` (p236 without logs). New: `est_finale1_p237.txt`, `plan1.txt`, `plan3.txt`; logs
+  `fight_p237_f1..f4.log`, `fs1..4.log` (finstart's output). **Kept: `p237_clock77e`** ((6,0) E, clock 77/77, unbuffed)
+  and **`p237_buffed`** (slot H: the same, buffed; finstart.sh restores it: one W step = the deadline).
+- **Buffs in camp** (buff.sh): Resist Cold on all six (TOMAS x4, ALWYN x2: effect 10 on each), Prot Evil on NESSA
+  TOMAS ALWYN HALDOR, Prayer (TOMAS), NESSA Mirror Image / Minor Globe / Fire Shield HOT (`FLAME TYPE: HOT COLD`, by
+  hand: campcast doesn't answer it), KELVAN Barkskin. **NESSA's Shield is not in her camp CAST list** (memorized as
+  id 127, 'Shield' in memo2b): skipped. All lasted to the fight (Prayer 27 at its start).
+- **What the breath is** (*code*, Talonius' Pools, read only): the dracolich's breath is the white-dragon effect: a
+  cone (3 rays, reach 7) for **its own maximum HP (80)**, cold; a save halves; Resist Cold (effect 10) halves cold
+  again and adds 3 to the save; 3 breaths a fight. A **lightning breath** (the blue-dragon effect: a 9-square path
+  for the breather's max HP, element 4) also stands in the field (P236's 'minions strike from range, lightning'):
+  nothing of ours resists it. **A breath is refused when any non-foe of the breather stands in its cone.**
+- **COUNTERMAND** (*code* 75 87D0-8834): the ring bearer [0303] (TOMAS) is damaged to 1-16 HP whatever his HP; a
+  random(25) against [0416] chooses 'many' (5/4/11/9) or 'somewhat' (7/5/13/9).
+- **Four tries lost** (08:29-08:38; with Player 236's three, 7 in 46 minutes): (1) 'somewhat', TOMAS (1 HP) dead
+  before his turn, the rest at 35-60% after one foes' turn; (2) 'many', hold the line: KELVAN 122 -> dead in round 1;
+  (3) 'many', S2 close in (the fighters' MELEE into the mass so the cones hold the foes' own): NESSA 70 -> dead in
+  round 1; (4) the same: ALWYN, GARRET, TOMAS, KELVAN down in round 1. Every loss was in the foes' first turns, before
+  most of ours acted. Part III: question 4 (our tools: nothing stops the lightning, and the soft members can't take
+  two breaths) and the fact (the party is 5 levels untrained). **Stuck rule applied** (Lead 08:07): set aside, the
+  fight's state for Jeremy on the board (Requests, to design); best door save `p237_buffed`.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 236 (2026-12-16): the bell's test is facing; the clock's deadline path; the finale's first fight lost three times; Resist Cold memorized, Mahasvad won again
 
 - Lab `~/gbr/player_lab/p236` (p235 without logs). New: `es_route2.py` (fewest N/W steps onto id<10), `pace.py` (E/W
