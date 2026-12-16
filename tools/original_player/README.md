@@ -8745,6 +8745,21 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 216 (2026-12-15): the Ear's (15,2) Bits won in try 1, nobody down
+
+- Lab `~/gbr/player_lab/p216` (p215 without logs or films; ledger `p216.csv`; estimate `est_bits152_p216.txt`; log
+  `fight_p216_bits152.log`; film `films/p216_bits152_t1.mp4`).
+- From `p215_bits134_won`: rested full at (13,4) (`bits.loadout --full`, 615 min, unbroken; 'short' only for slots the
+  loadout overfills): `p216_rested`. walk.py's way to (15,2) is N W N N N E E E S: the step before is **(15,1)**
+  (entered facing S): `p216_door152`; NESSA Mirror Image + Shield, TOMAS Prayer in camp: `p216_door152b`.
+- **(15,2)'s Bits, won in try 1, nobody down or stoned** (S1 + focus): the same placement as Player 213's: A adjacent S
+  of HALDOR/GARRET, C behind it SE, B and the large D NW in line down the diagonal corridor toward NESSA (25,11).
+  Round 1: GARRET, HALDOR and KELVAN's Magic Missile killed A; **NESSA's Cone of Cold @AT:22,8 down the NW diagonal**
+  (B and D in line, none of ours in it; a cone at A would have crossed ALWYN) left B at 1 and D at 2; TOMAS's barrier
+  @AT:24,9 and ALWYN's @AT:30,15 (landed at 24-25,9-10 and 27-28,13-14, by nobody of ours). Round 2-3: Magic Missiles
+  finished B and D; C stayed behind the barrier: Ice Storm and a Magic Missile killed it. 8,799 XP each, no treasure.
+  **`p216_bits152_won`** (15,2).
+
 ## Player 215 (2026-12-15): the belongings, the captives freed, out of the cult; a patrol won; rested on the overland
 
 - Lab `~/gbr/player_lab/p215` (p214 without logs or films; ledger `p215.csv`; `pile.py` lists a treasure pile;
