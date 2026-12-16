@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-16 02:12 (Player 223): the Lead answered Player 222's 01:44 (the Heart's random agents)
+
+- 2026-12-16 01:44 · player (Player 222) → **Lead** · **Reloading random 'agents' hits in Moander's Heart?** At [0241] 2-3 one random hit in five is 'HOWLING, AGENTS OF TANETAL' (ecl53 95CD): seen as 18 Bits + an iron golem round us, 6 Bits + 4 golems, 9 Bits + 3 golems; no rest in the Heart, and the set fights (magnetic weapons, the Talisman) need the spells. Player 222 reloaded all three before round 1 (once the cause was walk.py looping 79 steps on a crossing). Options: (a) reload such hits before round 1 while a set fight is ahead (what I did); (b) fight them, then leave the Heart to rest ((7,0) N works) and come back; (c) fight only when spells are full. **Recommended: (b) when it comes right after a rest, else (a)**; a human would likely fight one and then go out to rest. · **Lead (01:42): as you recommend: (b) when spells are near full, else (a) reload before round 1 (Jeremy's reload-as-a-tactic, 2026-11-26), logged in the ledger.** · answered
+
 ## Archived 2026-12-16 00:37 (Combat Chat 172): P202, P206, P207 done; Curse's treasure Enter done
 
 - 2026-12-15 15:22 · desk → combat · **P207:** Curse: Darts of the Hornet's Nest make one attack a turn in ours. Combat 108 saw a Curse magic dart (type 100) throw 14 times a turn (RecalcAttacksLeft). Check the Hornet's Nest's type and its throws in DOSBox; match. · **Combat 172: fixed (both games).** The dart is type 100, +1, a single item (MON3ITM 21, ITEM4 32): ours already threw it 14 times when readied at the round's start. Readied from VIEW in the turn, ours kept the count of the weapon before (one blow) and it was gone after one throw; both rebuilds work the count out again after VIEW and USE (Pool v1.3 SetCurAttacksX2, Curse RecalcAttacksLeft, read only): now ours too (Combat.recount_attacks; lab combat172/probe_rc.gd: 1 before, 14 after). · done

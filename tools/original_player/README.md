@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 223 (2026-12-16): the unguent; the Watcher's tea (the shock told); the wall shocked; the Watcher's hunt for Tanetal
+## Player 223 (2026-12-16): the unguent; the Watcher's tea and hunt; the wall shocked; the fork fails after it: Tanetal's band lost twice
 
 - Lab `~/gbr/player_lab/p223` (p222 without logs or films; ledger `p223.csv`; estimates `est_rnd_p223.txt`,
   `est_tanband_p223.txt`; logs `fight_p223_rnd.log`, `fight_p223_tanband.log`).
@@ -8780,6 +8780,23 @@ open
   ([0244] 1). Swept to (13,8) right after the fight above, the band attacked: Tanetal and three cultists died to the
   DBF and blows, but the elementals and golems pressed the front and **GARRET died**: reloaded `p223_back` (the reload
   rule). By the Lead's ruling this one should have been reloaded before round 1 (spells no longer full).
+- **The crossing at (12,3) once used** (*code*, ecl53 8A8F; *seen*): it keeps the last crossing's x in [0017]; walking
+  W from (13,3) onto it again landed (12,3) and W went no further (treated as the artery). Way W instead: (13,3) S to
+  (13,8), W along row 8 ((8,8) jumps to (7,8)), N (6,7)..(6,5), W row 5 (passing the shaft: NO), S column 2 to (2,12).
+  The shock square doesn't ask again at [0241] 4 (ecl53 850F).
+- **Hiding from the band** (*code*, ecl55 8B0E): NO to the fork gives LAUGH ALONG / ATTACK / TRY TO HIDE; without
+  ATTACK the band passes by only with [024C] bit 32 and [0241] <= 2 (then a 1-in-3 roll): at [0241] 4 every answer fights.
+- **The band again at (7,10)** (swept there from (2,7), spells full: ruling (b); `est_tanband2_p223.txt`,
+  `fight_p223_tanband2.log`): DBF @AT:34,12 killed three cultists in round 1 (Tanetal had already moved to (28,13));
+  Slow @AT:28,13; **Tanetal stayed 45/45 through KELVAN's MM and three of ALWYN's blows** (not known why: images,
+  or no damage to him); ALWYN beside Tanetal and two elementals fell 100 -> 28, his own HEAL was lost (hit before his
+  turn: no CAST), then dead. Reloaded (a cleric's death), at the CONTEXT line. **Slot H = `p223_back`** ((13,0) in the
+  Heart, rested, full; [0241] 4, [0242] 4, [024C] 0xF6, [0244] 0, [0245] 0).
+- Next: the Talisman (5,12) by the row-8 way (approach (4,12) facing E); random band hits now fight every time:
+  plan for one (ALWYN out of the front row, cures before he drops under half, Tanetal held or left to the fighters),
+  or reload before round 1 when spells are short. Then the hunt (ids 32-38 in order, from (15,4)).
+- **A difference that needed a code change: no** (no comparison with ours). Inbox: pools-of-darkness.md (the fork
+  after the shock; the crossing's memory).
 
 ## Player 222 (2026-12-16): the shaft's 4 weapons; Tanetal's band won (a fake); the Watcher's cornucopia; the magnetic weapons won
 
