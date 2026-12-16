@@ -10022,3 +10022,26 @@ open
   (1,13)/(2,14) (Hold Person the man: he's human); then **Amanitas (5,13)**: Hold Person the two men, MM/front on the
   owlbears (the cluebook: the front charges the owlbears to keep them together); appraise the 3 gems; train the
   magic-users at Silverymoon (or the nearest hall) with Stinking Cloud / Mirror Image (2f).
+
+## Player 246 (2026-12-16): Everlund's whip man, Amanitas freed
+
+- Lab `~/gbr/player_lab/p246/gw246` (gw245's tools + `hit2.sh FOE1 FOE2`: tries FOE1's targets then FOE2's before
+  GUARD); estimates in `gw246/README.md`; saves in `p246/saves/` (all ten slots copied to `all_before` first).
+  Rested with camp FIX on the ramp (0,9) (11:22 -> 03:07): heals and re-memorizes.
+- **The whip man (1,13), event 122:** walk.py to (1,12) routed (0,13) E onto (1,13) and the fight began (no WARN, no
+  door save). Foes: ZHENTIL FIGHTER (34 HP, AC 2, long bow) + 2 owlbears, 8-10 squares E. MMs did 2-3 each; Anna's
+  Bless is aimed (MANUAL, cursor onto a member, TARGET). An owlbear hugged Anna on the front line's end (26 -> 3);
+  Erek and Krevish ran at the Zhentil and killed him; the front killed both owlbears. **Won, nobody dead, 216 XP
+  each, 2 gems, 76 gp** (non-magic plate, shields, bows, arrows left). Slot A = `gw246_whipwon`.
+- **Hold Person in Gateway** (*seen*): a delayed cast; the aim comes when it fires, and with no foe in range the aim
+  has no TARGET (Escape asks ABORT SPELL?: YES loses the spell and the turn). From 7-9 squares it was out of range
+  twice; from 5 squares (Anna) the aim came at once. It takes several targets (TARGET again; EXIT ends the list).
+  A HELD foe shows `(HELD)` on the AIM panel (sleepers.sh), not in the status byte; a held Zhentil died to one blow.
+  Escape during MOVE cancels the moves already made (Amber stayed put): end a move with Return.
+- **Amanitas (5,13), event 121** (door save slot B `gw246_amandoor` at (3,13)): 2 Zhentil fighters + 2 owlbears,
+  same layout. Anna's Hold Person on both men from 5 squares: one HELD (Sir killed it), her last on the other: HELD
+  (Sir killed it); Sir and Hal charged; an owlbear hugged Krevish to 0 (Amber BANDAGEd him: menu `b` when adjacent);
+  **won, nobody dead, 609 XP each, 2 gems + 1 jewelry + 175 gp.** Amanitas: journal #29; he gives a plain ring
+  ('the crucial item'); **Erek leaves with him for Secomber**; 'Yartar should be your first destination: the
+  Kraken have a base there' (text in `gw246/amanitas.txt`). FIX: full. **Slot C = `gw246_amanitas`** (5,13).
+- Everlund has no training hall (ECL3 block 5); Yartar's hall (2b, event 5) is on the way (ECL3 block 6 is Neverwinter).
