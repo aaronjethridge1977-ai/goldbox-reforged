@@ -194,6 +194,12 @@ const CURSE_HOT_SHIELD := OWN + 50     # (EffFireVulnerable, conditions 12 and 2
 const CURSE_COLD_SHIELD := OWN + 54    # (EffColdVulnerable, conditions 12 and 20) its cold flames: the reverse
 const CURSE_LASTING_INVISIBLE := OWN + 138  # (EffLastingInvisibility, condition 22: the fight's start, every figure)
 										# Invisible (0x19) for 255 minutes (combat.gd _battle_start_powers)
+## Silver Blades' own ids (game.json effects_own base 0x200; Talonius' Silver Blades effhndlr.pas, read only; Combat 174):
+const SB_OWN := 0x200
+const SB_GAZE := SB_OWN + 58           # (EffPetrifyingGaze, condition 14) the medusa's aimed gaze (combat.gd _sb_gaze)
+const SB_REFLECTABLE := SB_OWN + 59    # (condition-less marker) a gaze a mirror's 72 turns back
+const SB_TOUCH := SB_OWN + 65          # (EffFleshToStone, conditions 2 and 3) a hit's target saves vs petrification or
+										# IS TURNED TO STONE (the cockatrice; combat.gd _on_hit_specials)
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
 										# ZAPPED for twice the blow's damage, from magic (combat.gd _zap)
 										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
