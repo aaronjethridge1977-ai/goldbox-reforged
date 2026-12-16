@@ -9790,3 +9790,38 @@ open
   C SE, B and D NW; A and B killed (Ice Storm @28,14, Cone), the large D reached NESSA (25,11): dead (poison). Reloaded.
   Next: Mirror Image on NESSA in camp, Cone on the NW pair first, a fighter between her and the NW door.
 - No code-change difference.
+
+## Player 240 (2026-12-16): the boat, the river map, two ankheg fights, Krevish lost and reloaded; back in Yartar to train
+
+- Lab `~/gbr/player_lab/p240/gw240` (gw239's tools, paths fixed; sel.py now sees row 10, Krevish). New: `turn.sh
+  [KEYS]` (whose turn, the menu, every figure's HP and cell), `aimat.sh NAME HP` (in an aim: NEXT until NAME with
+  that HP, then TARGET), `row.sh KEYS` (the river map a key at a time, stops at any text); listings
+  `ecl2_1.txt` (Yartar) and `ecl6_21.txt` (the overland, ECL6 block 21).
+- **My misread, corrected late:** the party was created at level 2 with 3,000 XP (Player 237), so after the bandits
+  the **clerics (3,012) were already due cleric 3** (3,001); I read '12 XP' as level 1 and skipped training. Krevish:
+  fighter 2, 3,017 (3 at 4,001). Now 3,186 each: **clerics due 3; Missile Toe / Snoozeleaf (MU 3 at 5,001) not.**
+- **The boat** (*code* ECL2 block 1 8F30, then *seen*): rentals = event 23 at **(9,3)** (the sign 22 at (9,4)); open
+  when [4C21]/[4C22]/[4C20] allow (open after the mission). 25 gp (5 pp checked) from the member WHO PAYS: the
+  selected one; Krevish (15 silver) can't. Back at Yartar: 'HERE'S YOUR 20 GOLD PIECE DEPOSIT' (so 5 gp a trip).
+- **The river map** (*code* ECL6 block 21, *seen*): a 16x16 page (4C24 = 22); square info & 127: **10 = river** (the
+  boat's way), 0/2-5 'abandon the boat?', 6 mountains, **115 + n = a town** (n: 1 Llorkh, 2 Loudwater, 3 Secomber,
+  5 Sundabar, 6 Everlund, 7 Silverymoon, **8 Nesme**, 9 Yartar, 10 Neverwinter, 11 Port Llast, 12 Luskan). **Yartar
+  (5,12), Nesme (9,4)**; the way: N N N (5,8), E, N N (6,6), E, N (7,5), E E (9,5), N. Up = forward, Left/Right
+  turn; ~12 hours a river square. From any square: 'exit' gives the area menu (ENCAMP, FIX).
+- **Wanderers on the bank** (8166, *seen* twice, (5,8) and (9,5)): 'YOU STOP ... ATTACKED BY ANHKEGS' (1-3, monster 6;
+  16 HP, AC 2; one bite took Anna 20 -> 3, another 20 -> 6). **FLEE fails 35%** (9473: RANDOM 100 < 35). Fight 1 (3,
+  failed to flee): won, nobody dead, Anna 3 HP; **174 XP each**; FIX in camp heals and re-memorizes. Save **E =
+  `gw240_ankheg1`** (5,8). Fight 2 (2 ankhegs at (9,5)): they stayed 6-7 squares off across the water; Hal's long
+  bow (unready sword and shield, ready bow and arrows: 2 shots, RANGE 6) killed one; the other killed **Krevish**
+  (status 6 = dead): **reloaded E** (an ally's death, the replay 4 squares).
+- **Gateway's fight menu, seen:** move/attack by MOVE then arrows; **diagonals are the keypad (kp7/kp9/kp1/kp3)**;
+  a straight step 1 point, a diagonal 2 (6 a turn in splint); trees block squares and sight (aims list only what's
+  seen); **Escape out of MOVE undoes the move.** **Krevish's turn opens his bow's AIM at once** (it says ABORT
+  SPELL? on Escape: YES skips him). A delayed member comes back at once if last. The clerics' CAST list starts on its
+  last row: count the Ups (or read the lit row). A MAGIC MISSILE aimed at a foe out of sight/reach is lost on Escape.
+  When the last foe dies: 'CONTINUE BATTLE?' NO.
+- **Now:** Yartar (9,4) in camp, slot **F = `gw240_yartar`** (day 2, 05:29; everyone full, Krevish alive; 3,186 XP).
+  DOSBox on :97 (pid in `$OP_LAB/run`, restarted this run). **Next:** walk to the hall (3,8) (walk.py's only way
+  crosses the bridge (7,8): allow it), train both clerics to 3 (Hold Person), magic-users memorize Sleep (CAST the
+  Magic Missile away or rest), rent the boat again, the river route above (fight ankhegs from range with the bows
+  ready; keep the casters back), Nesme.
