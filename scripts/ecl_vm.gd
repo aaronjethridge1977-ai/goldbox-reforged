@@ -770,9 +770,14 @@ func resume() -> State:
 	return run()
 
 
+## Typed characters a resumed script starts with (see run): an encounter menu's own line (P211, _encounter_choice).
+var _carry_chars := 0
+
+
 func run(max_steps: int = 20000) -> State:
 	var steps := 0
-	print_chars = 0
+	print_chars = _carry_chars
+	_carry_chars = 0
 	redraw_pending = false
 	if runes_closing and not _keep_runes:
 		runes_closing = false
@@ -2742,8 +2747,8 @@ func _test(op: String) -> bool:
 #               anything else is a fight
 #   reaction 1: COMBAT fights; WAIT: "BOTH SIDES WAIT."; FLEE gets away; ADVANCE comes a
 #               square closer; PARLAY closes in, then talks
-#   reaction 2: the monsters flee ("THE MONSTERS FLEE."), unless COMBAT and they are
-#               faster than the party's fastest (then a fight)
+#   reaction 2: the monsters flee ("THE MONSTERS FLEE."), unless COMBAT and the party's
+#               fastest is at least their speed (then a fight; Talonius' Curse EclEncounterMenu)
 #   reaction 3: COMBAT fights; WAIT/ADVANCE close in ("BOTH SIDES WAIT." when there);
 #               FLEE gets away; PARLAY closes in, then talks
 #   reaction 4: COMBAT fights; FLEE gets away; anything else closes in, then talks
@@ -2860,6 +2865,11 @@ func _encounter_choice(choice: int) -> bool:
 			else:
 				outcome = 0
 				_say("THE MONSTERS FLEE.")
+				# P211 (main chat 263; Talonius' Curse eclvm.pas EclEncounterMenu, read only: the menu turns the
+				# typing delay on and the line types in the text window): the line has its typing time, so the
+				# script's next PRINT_CLEAR or EXIT waits for it (6.64's Red Plume, COMBAT at a distance: 9ACF's
+				# PRINT_CLEAR "" wiped it at once in ours).
+				_carry_chars = typed_chars("THE MONSTERS FLEE.")
 		3:
 			match choice:
 				0: outcome = 1
