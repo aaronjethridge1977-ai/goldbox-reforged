@@ -172,7 +172,7 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
-## Chat 263: no new checks; a locked door with nothing to offer (Curse, Silver Blades), three Silver Blades fixes and its test build (lab only)
+## Chat 263: no new checks; a locked door with nothing to offer (Curse, Silver Blades), the Red Plume's THE MONSTERS FLEE. (P211); three Silver Blades fixes and its test build (lab only)
 
 - **The desk's Shrine of Bane door (Curse 4:33):** Jeremy's recording (2026-12-15 13:08, his build ecf4f04) shows his
   Ups at 0,11 N, a plain wall (wall 2, door bits 0: no menu in the original either); at 1,11 N ours shows LOCKED. BASH
@@ -183,6 +183,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   `menus.script_menu_first`: Marcus' door); the test build to the Mines' entrance (`GameData.test_build`, game.json
   `test`, the "Windows Test" export preset). Pool and Curse unchanged (switches off). docs/silver-blades-changes.md
   section 19.
+- **P210 (Curse 1:80, the Standing Stones): no difference.** The original's PICTURE 120 and up redraws the whole window
+  (Talonius' Curse DisplayBigPic: DrawWindowFrame's ClearBox 1,1-38,22), so TYRANTHRAXUS shows over an empty box after
+  the paragraph has typed: chat 231's DOSBox frame `data/c231/ssA/a2.png` (check 993) equals ours' `w2.png`.
+- **P211 (Curse 6:64, the lone Red Plume at 13,6), fixed (display; Curse main path):** COMBAT at a distance under
+  reaction 2 with the party slower than the plume (speed 15) gives THE MONSTERS FLEE. The rule was right (the
+  reconstruction's EclEncounterMenu: a fight only when the party's fastest is at least their speed; ours' comment said
+  it backwards, now fixed); but the line had no typing time, so 9ACF's PRINT_CLEAR wiped it in the same frame. The
+  encounter menu types its lines (typingDelayOn): now the script resumes with the line's typed characters
+  (EclVM `_carry_chars`). Ours' films (`--write-movie`, 30 fps; lab `data/c263/p211`): before, no frame shows it;
+  after, frames 1291-1295 type it, then the box clears. Not yet filmed in DOSBox (the lab's DOSBox was another
+  lane's at the time).
 - Coverage: every sealed Curse check had its coverage file; rank263 = rank261. Gate: see the board's Main line.
 
 ## Chat 262: no new checks; the library's opening veil (P203), Silver Blades' ruins door and vertical menu (lab only)
