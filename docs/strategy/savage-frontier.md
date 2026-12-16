@@ -176,14 +176,14 @@ and see how it goes"). Names are the guide's.
 | NPC | Krevish | human, fighter 2 (*code*: MON2CHA 60) | | lawful neutral | back rank, bow, plenty of arrows; never in our own area spells |
 
 - **Abilities:** every score at the race's top that MODIFY CHARACTER allows (Jeremy's rule), before the first step out
-  of the inn. Humans 18 in all; **paladin and fighter Strength 18/00 if Gateway's MODIFY takes a percentile** (the
-  Journal's table shows 18/18 for humans: **check in the game first**; else the highest it takes). Elves: Int 18 (the
+  of the inn. Humans 18 in all; **paladin and fighter Strength 18/00** (*seen*, Player 237: MODIFY steps the
+  percentile to 18/00; a female elf's Strength tops at 16). Elves: Int 18 (the
   Treasures magic-user 11 needs it), Dex 19, Con 18, Str 18, Wis 18, Cha 18 or the elf's top. The paladin's Cha 17 and
   Wis 13 come with the maximum.
 - **HP:** the full hit die for every level plus Constitution (paladin and fighter +4 a level at Con 18, the others +2).
   Levels are what the game gives for the 3,000 starting XP.
-- **Spells:** if Gateway lets the magic-users choose (**check: only Treasures' manual describes CHOOSE SPELL**): Sleep,
-  Magic Missile, Charm Person, Shield. **Both memorize Sleep** (the Cluebook: the early game's most important spell,
+- **Spells:** the magic-users **don't choose at creation** (*seen*, Player 237): the book comes with Detect Magic,
+  Enlarge, Magic Missile, Read Magic, Sleep. **Both memorize Sleep** (the Cluebook: the early game's most important spell,
   both casters), the second slot Magic Missile. Clerics: Cure Light Wounds x2, Bless, Protection from Evil while
   first level only; Hold Person from cleric 3.
 - **Marching order:** SIR CUMFERENCE, HAL BERD, AMBER LANCE, ANNA THEMA, MISSILE TOE, SNOOZELEAF, Krevish in the back
@@ -225,11 +225,36 @@ and see how it goes"). Names are the guide's.
 6. **Stop and report** when the Banite cleric is beaten (the clue to Silverymoon): levels, gold, XP each, Krevish's
    conduct, every set fight's tries. The guide checks the route on from Silverymoon before the Player goes on.
 
+## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
+
+**No path in either game needs a thief.** Every lock, trap and climb the scripts hold, and the locked doors in
+Gateway's maps:
+
+| Where | What | Without a thief |
+|---|---|---|
+| Gateway, the engine's locked doors (map door kind 2) | 1-11 door sides an area (Tuern 11, Star Mounts 7) | BASH (the 18/00 fighter and paladin) or KNOCK |
+| Gateway, map door kind 3 (Kraken complex 2 sides, Llorkh 2, the arena 1) | meaning not read (Pool's PICK only clears a flag at kind 3) | carry KNOCK to be safe |
+| Gateway E, the Kraken cell's grating (2.2 0x8780) | the way out of the cell: one member climbs | a Dexterity roll, d20 under DEX (+4 with one record flag): an elf at DEX 19 fails 1 in 20; a fall costs 2 HP and can be tried again |
+| Gateway I, the Hosttower's trap room (3.9) | a magical lock, then a search finds the trap door | anyone; no roll on class |
+| Gateway Q, the arena's keys (5.17 0x8FDD) | grab the guard's keys | anyone; no roll (the Cluebook's "thief or highest Dex" is advice) |
+| Gateway T, Ascore's room 3 (6.20 0x8511) | BASH and PICK do nothing: **only KNOCK opens it** (the mage, Bracers AC 4; the ettin's room is the other way to the mirror-maps doors) | **a magic-user with Knock** |
+| Gateway T, the trapped chest (6.20 0x8663) | DISARM rolls d100 against a record skill; BASH sets the trap off | the trap's damage (party-wide, small); the chest opens either way |
+| Treasures F, the caverns' doors (1.22 0x82D7) | stuck doors: BASH (3 in 10 a try, repeatable); locked ones: PICK (thief skill), KNOCK or DISPEL MAGIC | **KNOCK or DISPEL MAGIC** for the locked ones |
+| Treasures F, the caverns' west door trap (1.22 0x8D57) | found only by a thief's roll | not found: walk into it |
+| Treasures Y3, Icewolf's chest (1.37 0x8EFE) | DISARM always gasses the party (a scripted capture, then the dwarves' rescue); BASH opens it | BASH, or take the capture story |
+| Treasures, other boxes and chests (1.38's box, the 1.37 reward chest) | open on choice, no roll | anyone |
+
+**What it means for the party:** a magic-user learns **Knock** before Ascore (Gateway) and before Waterdeep's caverns
+(Treasures; or Dispel Magic, which both clerics and magic-users will have by then). Stinking Cloud stays the first
+2nd-level spell for both; Knock comes after it on one of them. How a Gateway magic-user gains spells (a pick at the
+hall, as in Curse, or scrolls from the magic shops) the Player sees at the first training. Two traps go off on us
+(small damage). Nothing else is lost.
+
 ## 3. Next
 
 1. ~~Clean the rows~~ (Guide 18, above). Left: Treasures room by room (its event squares), its pile fields, the
    GIVE_EXP unit in DOSBox.
-2. The thief check: every PICK, trap and thief-only path in both scripts.
+2. ~~The thief check~~ (2c: no thief needed; Knock before Ascore and Waterdeep's caverns).
 3. The NPCs who join and their shares (whether to keep Krevish in Gateway is Jeremy's call: one share in seven).
 4. The XP budget, firm: each class and race at each finale.
 5. The late-game spell lists, game by game, against the hardest fights' foe sheets.
