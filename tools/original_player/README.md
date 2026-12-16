@@ -8745,6 +8745,20 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 218 (2026-12-15): Aeghwaet's fight 2 (the Bits) won from (11,10), nobody down
+
+- Lab `~/gbr/player_lab/p218` (p217 without logs or films; ledger `p218.csv`; estimate `est_bits_p218.txt`; log
+  `fight_p218_bits.log`; films `p218/films/`; `enter11.sh SAVE FILM`: restore, new seed, film, step N into (11,10)).
+- **Fight 2 from another square** (the order is by count, so (11,10) gives the Bits too): walk.py from (9,15) to
+  (11,11) (avoiding the other fight squares), `p218_door11` (facing N), buffed `p218_door11b` (NESSA Mirror Image +
+  Shield, TOMAS Prayer). The ground: a NW-SE diagonal corridor; only large A and B touch our front row (GARRET,
+  HALDOR, ALWYN at (26-28,13)); at (10,15) four large ones pressed two members.
+- Restart (r0, counted apart): GARRET 144 -> 0 in round 1 before NESSA's turn (A and B on him). **Try 1 won, nobody
+  down: NESSA's SLOW @AT:25,11 first** (*code*: Slow has no save and keeps only the foes' side, up to the caster's level
+  in targets, so ours inside the area are safe); slowed, the Bits hardly struck (GARRET 144 -> 66 over the fight); blows
+  and Magic Missiles killed B, D, A, E, F; Ice Storms missed (they had moved); large C walked round the S wall and the
+  fighters (MELEE) cut it. **`p218_fight2_won`** (11,10).
+
 ## Player 217 (2026-12-15): Aeghwaet found; his wound's fight 1 (8 Bane minions) won in try 2; fight 2 (Bits) lost twice
 
 - Lab `~/gbr/player_lab/p217` (p216 without logs or films; ledger `p217.csv`; estimates `est_min8_p217.txt`,
