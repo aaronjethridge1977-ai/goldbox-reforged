@@ -221,12 +221,13 @@ static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	for a in m.affects:
 		held[int(a.effect)] = int(held.get(int(a.effect), 0)) + 1
 	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
+	var base := own_base()
 	for o in range(0, data.size() - 8, 9):
 		var type := data[o]
 		if type == 0:
 			continue
 		if float(type) in own:      # JSON numbers are floats
-			type = OWN + type       # a game's own meaning of the id (game.json effects_own; Combat Chat 91)
+			type = base + type      # a game's own meaning of the id (game.json effects_own; Combat Chat 91)
 		if int(held.get(type, 0)) > 0:
 			held[type] = int(held[type]) - 1
 			continue
@@ -362,7 +363,13 @@ static func giant_strength_refused(m: PartyMember) -> void:
 ## Curse spell's effect from the spell table, as the records' in add_records).
 static func own_id(effect: int) -> int:
 	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
-	return OWN + effect if effect > 0 and float(effect) in own else effect
+	return own_base() + effect if effect > 0 and float(effect) in own else effect
+
+
+## Where a game's own ids are held: OWN (Curse's, whose rules the engine runs as OWN + id) unless game.json
+## effects_own "base" says otherwise (Silver Blades: 0x200, so none of Curse's own rules runs for its ids; Combat 173).
+static func own_base() -> int:
+	return int((GameData.game().get("effects_own", {}) as Dictionary).get("base", OWN))
 
 
 ## Magic resistance (Combat Chat 4; GAME.OVR 0x11570, types 0x69 at 50 and 0x6A at 15, first in
