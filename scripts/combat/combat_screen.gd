@@ -3125,6 +3125,11 @@ func _panel_state(e: Dictionary, gave_up: bool) -> String:
 		return PANEL_STATUS[clampi(m.status, 0, PANEL_STATUS.size() - 1)]
 	if CombatSpells.held(m):
 		return "(HELPLESS)"
+	if GameData.game().get("panel_casting", false) and not (e.get("pending", {}) as Dictionary).is_empty():
+		# Silver Blades: a figure with a spell begun (Talonius' Silver Blades charhlp.pas CombatPrintCreatureInfo, read
+		# only; DOSBox, Combat 174, main 263's save J: BC NECROMANCER's panel "(CASTING)" under 5 DARTS as it CASTS A
+		# SPELL, lab combat174/sb/c1.log 6.62-7.92).
+		return "(CASTING)"
 	return ""
 
 

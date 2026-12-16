@@ -318,7 +318,7 @@ static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: 
 		return true
 	if type == POISONED and (m.has_affect(0x6F) or m.has_affect(0x7D)):
 		return true
-	if spell_level > 0 and spell_level < 4 and m.has_affect(CURSE_MINOR_GLOBE):
+	if spell_level > 0 and spell_level < 4 and minor_globe(m):
 		return true
 	return m.has_affect(CURSE_IMMUNE_MAGIC)
 
@@ -364,6 +364,12 @@ static func giant_strength_refused(m: PartyMember) -> void:
 		if int(a.effect) in Strength.TYPES and int(a.value) < 0x80:
 			return
 	Strength.set_to(m, Vector2i(rec[0x10], rec[0x1D]))
+
+
+## Minor Globe of Invulnerability's effect: Curse's own 63, and Silver Blades' (its own 63 too: EffMinorGlobe, Talonius'
+## Silver Blades effhndlr.pas, read only; Combat 174). Pool's 63 is a null handler.
+static func minor_globe(m: PartyMember) -> bool:
+	return m.has_affect(CURSE_MINOR_GLOBE) or m.has_affect(SB_OWN + 63)
 
 
 ## A game's own meaning of an effect id (game.json effects_own: Curse's): OWN + id, else the id (Combat Chat 94: a
