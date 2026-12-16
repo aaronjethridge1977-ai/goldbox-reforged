@@ -1554,8 +1554,11 @@ func _show_messages() -> void:
 							print("SKULL %d at %s subj %d last %d" % [k, _combatants[k].cell, subj, _last_hurt])
 						break
 		_refresh()
-		if msg.ends_with(" CREATES A NOXIOUS CLOUD") and not _combat.cloud_shows.is_empty():
-			# GAME.OVR 0x28EEC-0x28F04: the line up, then the view centred on the aim and drawn with the cloud.
+		if (msg.ends_with(" CREATES A NOXIOUS CLOUD") or msg.ends_with(" CREATES A POISONOUS CLOUD")) \
+				and not _combat.cloud_shows.is_empty():
+			# GAME.OVR 0x28EEC-0x28F04: the line up, then the view centred on the aim and drawn with the cloud. Curse's
+			# Cloudkill the same (Talonius' Curse magic.pas SpellCloudkill, read only): P208, ours never showed its cloud
+			# (its squares kept their old ground: only Stinking Cloud's line took its show off the list).
 			var cs: Dictionary = _combat.cloud_shows.pop_front()
 			_ensure_view(cs.aim, -1)
 			_refresh()
