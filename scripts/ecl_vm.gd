@@ -2447,6 +2447,12 @@ func _exec(ins: Dictionary) -> void:
 			# shows PRESS <ENTER>/<RETURN> TO CONTINUE for its script's PRESS BUTTON OR RETURN TO CONTINUE.).
 			if items.size() == 1 and items[0] == EclScript.press_text():
 				items[0] = PRESS_TO_CONTINUE
+			# Silver Blades lights a script menu's first word whatever the last menu left lit (game.json
+			# menus.script_menu_first; main chat 263, DOSBox twice at Marcus' door, save F: after NO and STAY taken
+			# by their letters, LEAVE STAY opened on LEAVE and DO YOU LEAVE? on YES; ours kept the letter's word, as
+			# Pool and Curse do. Talonius' Silver Blades eclvm.pas EclHMenu, read only).
+			if bool(GameData.game().get("menus", {}).get("script_menu_first", false)):
+				menu_hl = 0
 			_pause_for_menu(a[0], items)
 		"MENU_VERTICAL":
 			var title := _string(a[1])
