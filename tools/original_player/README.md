@@ -8776,7 +8776,16 @@ open
   bribe YES (100 platinum) only talks: **the hall is id 18 at (6,0)** (8A14, [0032] 0, no bribe flag checked):
   walk.py there opens the menu. `train.py`: HALDOR 27, ALWYN 29, GARRET 29, TOMAS 29 (`p227_trained`). The inn
   (13,5), 10 platinum, rest: full; the clerics' 3 new 7th-level slots: TOMAS Restoration, Resurrection, Destruction;
-  ALWYN Restoration x2, Destruction (fill2.py, rested again). **Slot H = `p227_inn`** ((13,5) Mulmaster, full).
+  ALWYN Restoration x2, Destruction (fill2.py, rested again). `p227_inn` ((13,5) Mulmaster, full).
+- **Back in**: Mulmaster's W gate (0,3) W, 'ABOUT TO LEAVE' YES -> (32,11); `ovto17.sh 35 11`, 'A TUNNEL...' YES ->
+  block 36 (14,5) facing W ('YOU RETURN TO THE CAVES OF ARCAM'; the clock jumps 12 hours) (`p227_cave2`). Reachable
+  from there (`reach36.py 14 5 ""`): the north undead area (ids 6, 7/8, 31, 32) and the labyrinth only; Arcam's side
+  ((15,3), (15,7), (14,9)) is not.
+- **The labyrinth's way through** (*code*, walls read, not walked yet): (12,4) S is wall type 4 (bar open): 'THIS DOOR
+  LEADS INTO THE LABYRINTH. GO ON?' (81FE, facing S, [009D] 4) -> (12,8). **(12,8)'s N side is wall type 1** (bar
+  closed): walking into it (`m`, face N, Up) is id 54 (8361) -> **(14,9)**, id 23 'YOU'RE OUT OF THE LABYRINTH!', on
+  Arcam's side. If that works the chant isn't needed (it may be the way for a party arriving elsewhere: check).
+  **Slot H = `p227_labdoor`** ((12,4) facing W, full, trained). Ended at the context line.
 - **A difference that needed a code change: no** (no comparison with ours).
 
 ## Player 226 (2026-12-16): the Cave of the Beholder
