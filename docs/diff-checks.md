@@ -172,6 +172,19 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 263: no new checks; a locked door with nothing to offer (Curse, Silver Blades), three Silver Blades fixes and its test build (lab only)
+
+- **The desk's Shrine of Bane door (Curse 4:33):** Jeremy's recording (2026-12-15 13:08, his build ecf4f04) shows his
+  Ups at 0,11 N, a plain wall (wall 2, door bits 0: no menu in the original either); at 1,11 N ours shows LOCKED. BASH
+  PICK EXIT. On the way: Curse's and Silver Blades' ChangeBarrierImpassable returns at once, so a locked door with
+  nothing left to offer stays a door (game.json `door_none_keeps`; Pool's clears it, as ours did for all).
+- **Silver Blades (lab only):** the refresh CALL clears the picture's flags (ecl.json `refresh_clears_picture`: the
+  Well's DUCK shows the priest); a script's horizontal menu opens on its first word (game.json
+  `menus.script_menu_first`: Marcus' door); the test build to the Mines' entrance (`GameData.test_build`, game.json
+  `test`, the "Windows Test" export preset). Pool and Curse unchanged (switches off). docs/silver-blades-changes.md
+  section 19.
+- Coverage: every sealed Curse check had its coverage file; rank263 = rank261. Gate: see the board's Main line.
+
 ## Chat 262: no new checks; the library's opening veil (P203), Silver Blades' ruins door and vertical menu (lab only)
 
 - **P203 (Jeremy's desk item):** the library dims under a veil while a game opens, OPENING <TITLE>... large in the
