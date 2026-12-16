@@ -2095,6 +2095,13 @@ func _exec(ins: Dictionary) -> void:
 					if not place_hold or draw_dirty:
 						place_drawn = {"hide": read_byte(0x49FB), "at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15,
 							read_byte(PARTY_DIR) & 3], "time": GameClock.text(self), "sky": [read_byte(0x49FD), read_byte(0x49FE)]}
+						# Silver Blades: the script's own square and facing on the line as they stand now (main chat 262,
+						# DOSBox: ECL1.32's step through the door at 14,2 E moves the party, calls this with 0x4AFD at 3,
+						# then adds the step: "3,15 E" until the next turn shows "4,15 N"; main.gd _place_line).
+						var sc: Dictionary = GameData.game().get("status_cells", {})
+						if not sc.is_empty():
+							place_drawn["status"] = [read_var(String(sc["x"]).hex_to_int()),
+								read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
 						place_hold = false
 					draw_dirty = false
 					dirty_from_damage = false

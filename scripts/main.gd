@@ -1890,6 +1890,7 @@ var _stale_line_done := false   # the place line already shows the real square (
 ## ("4,0 N 10:56") through the arrival's on-move menu (THE PLAZA AHEAD ..., after the choice too) until a step, a turn
 ## or a walking-menu word redraws it (SEARCH shows 4,15 N 10:56 SEARCH). [text, [square, facing, map]]; [] none.
 var _place_left := []
+var _status_held := []          # the status cells as the refresh drew them, while _place_line runs (main chat 262)
 var _place_left_text := ""       # the line taken as the step leaves the map (_after_vm's NEW_ECL)
 
 
@@ -6274,13 +6275,18 @@ func _place_line() -> String:
 		if _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing]:
 			hide = int(_vm.place_drawn["hide"]) != 0 and not bool(_status_cells().get("no_hide", false))
 			clock = String(_vm.place_drawn.get("time", clock))
+			_status_held = _vm.place_drawn.get("status", [])
 		else:
 			_vm.place_drawn = {}
+	var line: String
 	if hide:
 		# Where an area's script sets 0x49FB (Valjevo's castle, the pyramid, the graveyard,
 		# Sokal Keep...) the original shows no square (START.EXE 0x35A6, lab chat 6).
-		return "%s %s" % [_shown_facing(_facing), clock]
-	return "%s %s %s" % [_shown_square(_pos), _shown_facing(_facing), clock]
+		line = "%s %s" % [_shown_facing(_facing), clock]
+	else:
+		line = "%s %s %s" % [_shown_square(_pos), _shown_facing(_facing), clock]
+	_status_held = []
+	return line
 
 
 ## Silver Blades (game.json "status_cells", main chat 259; Talonius' Silver Blades charhlp.pas PrintPositionAndTime and
@@ -6296,6 +6302,14 @@ func _status_cells() -> Dictionary:
 	return GameData.game().get("status_cells", {})
 
 
+## A status cell (0: x, 1: y, 2: facing) as the place line shows it: as the last refresh CALL drew it while that line
+## stands (EclVM.place_drawn "status", main chat 262), else as it is now.
+func _status_var(i: int) -> int:
+	if _status_held.size() == 3:
+		return int(_status_held[i])
+	return _vm.read_var(String(_status_cells()[["x", "y", "facing"][i]]).hex_to_int())
+
+
 ## Silver Blades: with the script's own square on the place line, the view's next redraw (a new block's, a script's
 ## refresh) turns the AREA map off (Talonius' Silver Blades mapview.pas DisplayMapView, read only); AREA still turns it
 ## on, and turns and steps keep it (DOSBox, save E with 0x4CFD at 7: the map up after A and after a turn).
@@ -6308,8 +6322,8 @@ func _status_cells_hide_map() -> bool:
 
 func _shown_square(at: Vector2i) -> String:
 	var sc := _status_cells()
-	if not sc.is_empty() and _vm.read_var(String(sc["x"]).hex_to_int()) != 255:
-		return "%d,%d" % [_vm.read_var(String(sc["x"]).hex_to_int()) & 0xFF, _vm.read_var(String(sc["y"]).hex_to_int()) & 0xFF]
+	if not sc.is_empty() and _status_var(0) != 255:
+		return "%d,%d" % [_status_var(0) & 0xFF, _status_var(1) & 0xFF]
 	return "%d,%d" % [at.x, at.y]
 
 
@@ -6317,7 +6331,7 @@ func _shown_facing(f: int) -> String:
 	var sc := _status_cells()
 	if sc.is_empty():
 		return "NESW"[f]
-	var off := _vm.read_var(String(sc["facing"]).hex_to_int())
+	var off := _status_var(2)
 	var ix := (off * 2 + f * 2) if _vm.read_var(0x49E6) != 0 else (f * 2 + off)
 	ix &= 0xFF
 	if ix >= 8:
