@@ -67,7 +67,7 @@ change while the party fights on QUICK):
 - **58, the medusa's gaze** (combat.gd `_sb_gaze`): with the turn's other condition-14 powers, a target picked as spell
   61's, an enemy only; MEDUSA / GAZES... on its own panel, then the view on the target and TOMAS / IS TURNED TO / STONE
   (frames m1_1, m1_2); a saved gaze prints nothing more (m1.log 10.27, 13.91). The reflection (59 on the gazer, 72 on
-  the target: REFLECTS IT!) is built from the rebuild but not seen: what lends 72 (the mirror's record) is still open.
+  the target: REFLECTS IT!) is built from the rebuild but not seen (what lends 72: this section's last item).
 - **65, the cockatrice's touch** (combat.gd `_on_hit_specials`): any hit's target saves vs petrification or IS TURNED
   TO STONE under the cockatrice's panel (m1_6).
 - **83 / 104, the dragons' breath** (combat.gd `_curse_breath` with Silver Blades' differences): RED HATCHLING /
@@ -80,3 +80,7 @@ change while the party fights on QUICK):
   CombatPrintCreatureInfo): save J's necromancer, c1.log 6.62-7.92.
 - Not built: the gaze's flown picture (COMSPR 18), 93 (the fire giant's fire immunity), 73 (immune to breath: no
   breath reaches a dragon while breaths are enemies-only), the headquarters' fights (save J).
+- **What lends 72** (found at the run's end, read only): the Mirror (ITEM1.DAX blocks 16 and 99; type 48) and Silver
+  Shield +5 (ITEM3.DAX block 81; type 37, plus 5) both hold byte 61 = 72, byte 62 = 128 (kind 0: readying runs 72's
+  handler). So the shield reflects by the same effect. **Ours can't yet:** Silver Blades has no `curse_item_codes`,
+  so byte 62 = 128 runs Pool's code 0x80, not "grant byte 61"; the reflection needs that first (then seen in DOSBox).
