@@ -152,10 +152,29 @@ GAMES = {
                   fight=dict(figs=0xA583, cells=0x9EF5, arena=0xA6E0, tcount=0xA6E4, tlist=0xA6E5, aimed=None,
                              ground=0x3EBA, loot=0xA7CA, nspells=126, spell_stride=35, range_div=4, clouds=(29, 28)),
                   list_row0=1),
+    # Player 237: Gateway to the Savage Frontier (GO.BAT runs GAME.EXE, EXEPACKed, unpacked by the lab's
+    # unexepack.py to $OP_LAB/re/gateway_game.img; the Lead's prep, $OP_LAB/gateway_prep.md): NextRand at image
+    # 0x463D (Silver Blades' bytes with RandSeed DS:0x5458), the data segment 0x04C7 (System init at image 0x3430,
+    # PrefixSeg 0x5452). No reconstruction exists for this engine: the rest is found in DOSBox (README, Player 237).
+    "gateway": dict(dir=os.path.join(LAB, "gwroot"), saves=os.path.join(LAB, "gwroot", "SAVE"),
+                    conf="gw.conf", img="gateway_game.img",
+                    code="a158548b1e5a548bc82ef726", code_off=0x463D, ds_seg=0x4C7, seed=0x5458,
+                    # Player 237 (DOSBox, the new party at the start menu): the party's list DS:0x77C4 (SIR
+                    # CUMFERENCE's record, next at +0x189 as Curse's, the six walked in order), the selected member
+                    # DS:0x77C0 (MISSILE TOE, the last modified), the only far pointers to the records in DS. The
+                    # record is Curse's 422 bytes, field for field as far as checked (the .SAV and memory: name, STR
+                    # 18 and 100 at +0x11/+0x1D, max HP +0x78, HP +0x1A4, XP 3,000 at +0x127, AC 10 as 50 at +0x124)
+                    # the square and facing DS:0x8500 (x, y, facing 0/2/4/6 = N/E/S/W as Curse's: (1,10) E -> 2 after a
+                    # turn; (0,10) after a step W; no other copy of the square changed, so no word bank as Curse's).
+                    # Not found yet: the script id, the scripts' bank, the 3D map's id, the fight's tables.
+                    party=0x77C4, selected=0x77C0, pos=0x8500,
+                    list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool, curse, silver or pools)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools or gateway)" % GAME_NAME)
+if GAME_NAME == "gateway":                 # Player 237: Curse's record until a field differs
+    GAMES["gateway"].setdefault("rec", dict(GAMES["curse"]["rec"]))
 G = GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives
