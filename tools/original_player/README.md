@@ -8745,6 +8745,42 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 223 (2026-12-16): the unguent; the Watcher's tea (the shock told); the wall shocked; the Watcher's hunt for Tanetal
+
+- Lab `~/gbr/player_lab/p223` (p222 without logs or films; ledger `p223.csv`; estimates `est_rnd_p223.txt`,
+  `est_tanband_p223.txt`; logs `fight_p223_rnd.log`, `fight_p223_tanband.log`).
+- **The unguent** (from `p222_magnet`, step.py `EEEEE`, then E, E, E, E one at a time): (9,3) quiet ([024B] bit 4),
+  (10,3), (11,3), then **E onto (12,3) landed (15,3)**: 'BITS OF MOANDER RECOIL... DO YOU TAKE IT?' YES: 'IT'S THE
+  UNGUENT THE WATCHER NEEDS!', a **Dagger +4** (val 2,000) taken; [024A] 0xEF (bit 64 set after the treasure screen).
+  `p223_unguent`.
+- **The Watcher's spots** (*code*, ecl53 8C60): the spot's bit (table 9D5A) in [024D] marks it used (0x11 = ids 26
+  and 30 used); a spot fires only while [024C] bit 4 is clear. **Stage 3** at id 29 (9,4), entered from (10,4): tea,
+  the unguent handed over, the magnetic weapons rubbed: 'AN ELECTRIC SHOCK... WHAT A SURPRISE FOR TANETAL IF YOU DID
+  THAT INSIDE THE LEFT VENTRICLE' ([024B] bit 8, [0242] 4, [024D] 0x19). `p223_tea`.
+- **The wall shock** (ecl53 850F; id 2 (13,7), and id 44 (12,8) entered E): needs [0241] >= 3 and [024B] bit 8:
+  'TANETAL HAS NOT YET SEEN YOU. DO YOU SHOCK THE WALL MEMBRANE...?' YES: 'SPARKS FLY! THE CHAMBER SQUIRMS AND
+  CONSTRICTS!', a LUB sweep to (9,0), XP, **[0241] 4**. (save.py's keys answered the YES: save only from the walk
+  menu.) `p223_shock`.
+- **Stage 4** at id 27 (10,10), entered from (10,9): 'YOU NEED ONLY FIND THE TALISMAN NOW.' 'FORGET THE TALISMAN...
+  I'VE SET A TRAP IN THE RIGHT VENTRICLE... HELP ME FIND HIM AND CHASE HIM THERE.' **YES** ([0244] stays 0;
+  NO sets it 1): 'YOU FAN OUT, LOOKING FOR TANETAL.' [024C] bit 4 set (0xF6): the Talisman (5,12, ecl53 88DB)
+  is open and the Watcher's spots are done. `p223_help`. **The hunt** (*code*, ecl53 9170): with [0241] 4 the first
+  step onto id 32 (15,4) starts it ([0241] 5); then ids 33 (15,15), 34 (12,15), 35 (12,12), 36 (9,12), 37 (9,15),
+  38 (2,15) in that order (a chase square out of order: 'YOU LOST HIM', back to [0241] 4); at 38 a YES_NO, then a
+  DUB sweep to ecl55 8EBD (likely the right ventricle's fight).
+- Out by (7,0) N (a random 'agents' hit at (10,7) first, spells short: reloaded before round 1, ruling (a)),
+  rested on the overland (`magnet.loadout`, 615 min unbroken; NESSA one Slow again): `p223_rested`; back by (21,3),
+  (8,5) CUT THROUGH: `p223_back` ((13,0), full).
+- **A random hit at (12,5), won in try 1, nobody down** (ruling (b), spells full): 1 iron golem, 6 fire elementals,
+  3 large iron golems, 1 cultist. HALDOR killed the cultist in round 1, NESSA's Slow @AT:29,12 on the near knot,
+  blows on the elementals, Heals by touch on NESSA (10/69 once) and GARRET; **the magnetic weapons cut the three
+  large golems in about two rounds**.
+- **The fork stops working after the shock** (*code*, ecl55 9889/8ABA; *seen*): a band hit asks 'DO YOU USE THE
+  TUNING FORK?'; with [0241] < 4 Tanetal unravels, at [0241] >= 4 'NOTHING HAPPENS THIS TIME' and the band attacks
+  ([0244] 1). Swept to (13,8) right after the fight above, the band attacked: Tanetal and three cultists died to the
+  DBF and blows, but the elementals and golems pressed the front and **GARRET died**: reloaded `p223_back` (the reload
+  rule). By the Lead's ruling this one should have been reloaded before round 1 (spells no longer full).
+
 ## Player 222 (2026-12-16): the shaft's 4 weapons; Tanetal's band won (a fake); the Watcher's cornucopia; the magnetic weapons won
 
 - Lab `~/gbr/player_lab/p222` (p221 without logs or films; ledger `p222.csv`; estimates `est_tan_p222.txt`,
