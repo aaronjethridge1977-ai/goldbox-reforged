@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 216 (2026-12-15): the Ear's (15,2) Bits won in try 1, nobody down
+## Player 216 (2026-12-15): the Ear's (15,2) Bits won in try 1, nobody down; the hermit's armour and six levels
 
 - Lab `~/gbr/player_lab/p216` (p215 without logs or films; ledger `p216.csv`; estimate `est_bits152_p216.txt`; log
   `fight_p216_bits152.log`; film `films/p216_bits152_t1.mp4`).
@@ -8759,6 +8759,21 @@ open
   @AT:24,9 and ALWYN's @AT:30,15 (landed at 24-25,9-10 and 27-28,13-14, by nobody of ours). Round 2-3: Magic Missiles
   finished B and D; C stayed behind the barrier: Ice Storm and a Magic Missile killed it. 8,799 XP each, no treasure.
   **`p216_bits152_won`** (15,2).
+- **The hermit (14,2)**: TALK ('GO AWAY, I SAID!'): XP, his story (journal 58: an army went into Moander for his heart
+  and vanished); 'THIS BIT OF ARMOR. DO YOU WANT IT?' YES: 1,333 XP each and a pile of six (`pile.py` by type + plus,
+  the TAKE list by name, in the same order): Long Sword +3 (GARRET), **Shield +3 and Plate Mail +2 (ALWYN: AC -3 ->
+  -7**, `ready.py ALWYN #1 #3 #7 #8`; his banded +2 and plain shield carried, movement 6), Leather +4 (HALDOR), Ring
+  Mail +4 (TOMAS), Trident +4 (KELVAN). 'BEFORE ENTERING THE HEART, TALK TO AEGHWAET. HE LIVES WEST OF HERE.'
+  **TRAIN? YES** opens the hall's menu: `train.py --max 6` trained five levels and stopped at **NESSA's spell choice**
+  (fight's lit-row reader saw nothing there: a screenshot showed the light; picked **Iron Skin**), a second call trained
+  KELVAN (ranger 23): **no level waits**. BEGIN ADVENTURING by `opx._light`, Enter, Enter at EXIT.
+- Rested at (14,2) (REST allowed). NESSA's new 9th-level slot: **rest.py didn't fill METEOR SWARM** from `ear.loadout`
+  (bits.loadout + METEOR SWARM; the slot stayed free, no 'not known' line); memorized by hand
+  (`camp.open_memorize`, `_light_and_memorize`, `close_memorize`) and rested again: ready. For the Coach: rest.py's
+  fill skips a spell past an earlier 'no free slot' at a higher level? Not chased. **`p216_hermit_trained` = slot H**
+  (14,2), HP 153 100 144 85 69 118, full.
+- Next: Aeghwaet, west of the hermit; then the Heart.
+- No code-change difference. Lesson (Inbox): a cone down the corridor's diagonal at the far pair.
 
 ## Player 215 (2026-12-15): the belongings, the captives freed, out of the cult; a patrol won; rested on the overland
 
