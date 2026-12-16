@@ -8745,6 +8745,31 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 238 (2026-12-16): Gateway's hooks (the int 16h vector), script id, bank and map id; opx and walk.py run on Yartar
+
+- Lab `~/gbr/player_lab/p238` (`gw238/`: gw237's g.py, learn.py, maxst.py, cells.py, snap.py; `asm/i16.s`, the hook's
+  source, assembled with GNU as `.code16`). DOSBox on :97 (pid 324809, `run/dosbox.pid`) left in Yartar at (3,7)
+  facing N, before the armory's door; **no new save** (slot A = `gw237_memorized`, the Inn).
+- **Gateway's key routine is in an overlay** (*code*, GAME.OVR = Turbo Pascal 6 overlays, 'FBOV'): GetKey at OVR
+  0x540BB (Pools' form with stack checking: push bp / mov bp,sp / mov ax,0x0C / call StackCheck / sub sp,0x0C; its
+  0x13 test at 0x54125; demo flag DS:0x5D8C; mouse flags DS:0xA1B0 / 0xA166). It takes keys by its **own int 16h**
+  (OVR 0x54338 ah=0, 0x54341 ah=1), not Crt's. The key wait 0x53E9B loops on the poll 0x53DCD; the input poll
+  0x54208 (Pools' 0x670:0x277); poll-then-GetKey 0x542CA. Overlay code moves and is reloaded, so **hooks.py hooks the
+  int 16h vector** (stub at 0x30:0x16, old vector at 0x30:0xF0): ah=1 counts a poll, ah=0 BIN/READS and the key;
+  each call records the int's return and four far returns up the BP chain (0x30:0xD0); the site is the first return
+  outside the key unit's segment; a poll from the key wait's loop (segment offset 0x120) is a GetKey wait ('key').
+- **orig.py:** script id **DS:0x9E86** (the loader's constant stores: OVR 0x4832 `c6 06 86 9e 52` = block 82,
+  0x4839 = 1, 0x1DAF0 = 99); the bank **Curse's form**: words at the far pointer DS:0x5D68 from 0x4B00 (then 2 KB,
+  1 KB and the block's code at DS:0x5D74: ECL2 block 1's bytes from the third, seen); map id the bank's 0x4BC5 = 1
+  (GEO2 block 1 in memory). `fight` = Nones until the first fight (the tools import). Yartar = ECL2 / GEO2 block 1.
+- **Checked live:** `waits_gateway.json` OVR:452e6 = the menu poll (camp and walking screen; its lit item blinks, so
+  it must be listed: an unlisted site never holds still for UNKNOWN_HOLD); `opx.press` 0.3-0.6 s a key; `walk.py`
+  arrived 3 times (the inn's door is wall type 5: **`--special 10`** on Gateway, as Pools). 
+- **Yartar's squares** (GEO plane 3 events, seen): the inn (0,9)-(1,10) (its door N of (0,10)); the Tired Traveller's
+  sign (1,7) N, the tavern (1,6) (FIGHT / LEAVE: L backs out); **the armory's sign (3,7), the shop (3,6) N of it**
+  ('ARE YOU INTERESTED IN WEAPONRY?' YES NO). Signs and shops are event squares: walk with `--avoid` on the others.
+  Up = a step, Left/Right turn.
+
 ## Player 237 (2026-12-16): Pools' finale lost four more times with Resist Cold on all six (stuck rule: set aside for Jeremy); Gateway started: the party made and maxed, the tools' entry begun
 
 - Lab `~/gbr/player_lab/p237` (p236 without logs). New: `est_finale1_p237.txt`, `plan1.txt`, `plan3.txt`; logs
