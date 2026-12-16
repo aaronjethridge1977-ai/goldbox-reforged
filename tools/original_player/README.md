@@ -8745,6 +8745,45 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 231 (2026-12-16): the escort, the last band and the Iron Wall won, nobody down; the wall in ruins
+
+- Lab `~/gbr/player_lab/p231` (p230 without logs). Estimate `est_wall_p231.txt`; logs `fight_p231_esc.log`, `_band`,
+  `_wall`; listing `ecl65.txt` (block 65). ECL vars: `python3 ev.py 0020 01B9` (orig.Mem().ecl).
+- **The way to the wall** (*code* 86B2, ids from 0): every route to the W doors (x 0, rows 4/5/8/11/12) crosses an
+  **id-5** square ((1,4) (1,5) (2,11) (2,12): 88EA, Gothmenes' escort, once, [01BC] & 4) or an **id-7** one ((2,6)
+  (2,10): the tree park, [01B9] & 8). Correction to Player 230: **id 9 (9,6) is the vampires and the town treasury**
+  (8AB9), **id 10 (8,1) is 'MINIONS BEING INSTRUCTED'** (8BBC: 92, 8 x4, 9 x2, 10). Random bands: [0098] steps
+  (from 20, 10%), [0099] bands (**5 now: no more**); group tables 9D97..9DCE (group 7 = escort, 8 = the horn's).
+- **The escort** ((3,12) W onto (2,12); NESSA Globe + MI + Mind Blank, KELVAN MI in camp; `p231_escbuff`): 6 casters
+  36, 3 x 45, 2 x 54, all east of us. **NESSA's first DBF killed all 11** (TOMAS Prayer, ALWYN Hold Person, the
+  fighters on the dying): **won, nobody down** (9,000 XP). All at 0 HP but 'dying' keeps CONTINUE BATTLE coming:
+  **NO ends it as won**. `p231_escwon`.
+- Walking back a band at (3,12) (spells short: reloaded, `newseed.py`); rested at the inn ((12,11) YES, `rest.py
+  web.loadout --full`); then **the 5th band at (11,11)** with spells full: 7 wights, 4 spectres, 2 giant skeletons;
+  both clerics TURN, one DBF: **won**; **GARRET drained F29 -> F28: ALWYN's Restoration in camp at once restored him**
+  (no reload: the reload rule's 'covered at once'). Rested again (`p231_inn3`).
+- **The wall**: walk.py to (0,12), `m` Up wraps to (15,12) facing W (`p231_walldoor`); buffs NESSA Globe + MI, Mind
+  Blank on HALDOR and GARRET (NESSA's from the escort still stood), KELVAN MI (`p231_wallbuff`); `m` Up: the wall's
+  menu; `u` USE HORN OF DOOM, Gothmenes' speech, the fight (careful: extra Returns go into the fight's menus).
+  **16 minions east of us; NESSA's first DBF killed all 10 casters**; the 4 fighters (move 30) hit hard (HALDOR 159 ->
+  69 in a round, KELVAN to 25): TOMAS Heal, melee: **won, nobody down** (13,000 XP). 'DO YOU SOUND THE HORN?' YES,
+  **6** (`k.py 6`, Return) -> the wall shatters, 1,000 XP, **[01BB] 255**; 'GO THROUGH?' answered NO for now.
+  **Slot H = `p231_wallwon`** ((14,12) facing W; HALDOR 158, GARRET 123, TOMAS 67, KELVAN 25, NESSA 43; NESSA used
+  Globe, MI, 2 Mind Blank, 2 DBF, Meteor). The inn is reachable (no bands left): rest before going through.
+- **Block 65 read** (`ecl65.txt`; *code*): first entry (with [01D0] not 255) 'IN THE ANTECHAMBER OF THE PALACE OF
+  GOTHMENES, SILENCE REIGNS'; the wall's YES goes to 65 only with the Crystal Ring ([0208] 1), else 74. Step handler
+  8836, ids from 0: 0 8861 Sasha and Phlanerians ('TELL HER?' either way: 2 rakshasa 73 + 7 x 72, treasure), 1 8ACD
+  quiet halls / whispers, 2 8B34 'STEWARDS OF THE EVIL ONE' (a table fight), 3 8C26 voices in the horn (Xoham,
+  Mahasvad: story), 4 8F6E **dragons crouch in a circle** (26 x4, 77 x5, 30 x5, 29 x2; 'REEL IN TERROR' with an object
+  of power?), 5 9049 **a legion of minions** (7 x5, 10 x6, 9 x5, 8 x8 = 24; 'DISMAYED' branch), 6 9122 **beholders'
+  lair** (98 x6, 74 x6, 31 x4, 98 x5), 7 913F remains + treasure, 8 91ED empty chamber (rest: 102 x8, 74 x6, 103 x5,
+  7 x3; then 74 x2, 104 x10, 103 x4, 102 x8), 9 9302 a secret door, 10 9348 the inner palace: 'ELMINSTER' appears:
+  ALLOW / DECLINE / FIGHT (**FIGHT: it is Mahasvad the rakshasa**, 1 x 73, then NEW_ECL 74), 11 95DD; the objects
+  menu (talisman, horn, ring: USE). Gothmenes' return (8129..) and the Elminster trade: DO IT? / TRADE? NO -> 75.
+  Not read in full: what the 'REEL IN TERROR' / 'DISMAYED' branches test (read before those squares).
+- Not done: the town treasury (optional, skipped: vampires drain).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 230 (2026-12-16): Limbo (KELVAN trained, the kit stored); Bane's Land: the arrival won, rested at the inn
 
 - Lab `~/gbr/player_lab/p230` (p229 without logs). Listing `ecl64.txt` (Dark Phlan, `tools/ecl.py dis ... 64 --pools`),
