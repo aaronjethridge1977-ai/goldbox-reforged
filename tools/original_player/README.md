@@ -8745,6 +8745,37 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 236 (2026-12-16): the bell's test is facing; the clock's deadline path; the finale's first fight lost three times; Resist Cold memorized, Mahasvad won again
+
+- Lab `~/gbr/player_lab/p236` (p235 without logs). New: `es_route2.py` (fewest N/W steps onto id<10), `pace.py` (E/W
+  pacing that runs the clock), `finstart.sh` (restore `p236_buffed`, new seed, the deadline step, the grab, COUNTERMAND
+  YES, to the fight's first menu), `restrc.sh` (restore `p234_mahdoor`, Blesses cast away, rest for Resist Cold x4 each),
+  `memo2b.py` (memorized spells outside a fight), `st.py`, `finale.loadout`. Estimates `est_finale1_p236.txt`,
+  `est_mah_p236.txt`; logs `fight_p236_f1*.log`, `fight_p236_mah.log`.
+- **The bell's defenders' test** (73 8A8D, *code*, Talonius' Pools VM read only): [0011] reads the facing / 2 in a
+  dungeon (N0 E1 S2 W3): E and S exit; **any N or W step onto an id<10 square calls them** (*seen*: (5,0)->(4,0) W
+  fought; Player 235's 'not' was wrong). The best walk to the pool has 8 such steps (es_route2.py). **No REST in block
+  73's camp** (SAVE VIEW MAGIC ALTER EXIT) and block 74's rests always break: no re-memorizing after Mahasvad.
+- **The deadline path** (*code* 65 80B4-8695, 73 83F9-8484, 75 8025/859A): at the clock's end Gothmenes transports the
+  party to (8,8) facing E with [0254]=1 (dead at 6, one a step); E to (9,8), turn S, press forward: the grab as usual
+  (TOMAS; GO ON? NO; RING YES), then NEW_ECL 75 straight to 85DD (the trade offer skipped; the same three fights).
+  Pacing E/W (5,0)-(6,0) runs the 77 strikes with no fight (~5 min). Chosen over the 8 bell fights (route choice).
+- **The finale's first fight lost three times** (07:52-08:02; Part III: question 5, the targets, wrong): COUNTERMAND
+  leaves TOMAS at 8-11 HP; 'somewhat' (7 dracoliches, 5 bits, 13 minions, 9 pets) or 'many' (5/4/11/9). Try 1 TOMAS
+  killed before his turn; try 2 wiped in round 3 (ALWYN's Heal found no target; DBF no clear spot once they closed);
+  try 3 KELVAN dead and TOMAS 89 -> 4 in one foes' turn without contact. **The dracoliches' breath (cold) does it**:
+  DBF, Meteor, Cone, TURN did nothing to them; NESSA (Fire Shield HOT, Minor Globe) never touched. DBF does kill
+  minions and pets (3 + 2 a cast).
+- **The fix in hand: Resist Cold** (cleric 1st level, in Pools' list). From `p234_mahdoor`: Blesses cast away, rested
+  690 min (one rest broken by a band of banshees and liches: reloaded with a new seed), **Mahasvad won again** (fighters
+  in melee, nobody down), into block 73. **Kept: `p236_rc73`** (slot H: (5,0) N, block 73, clock 1/77, Resist Cold x4
+  per cleric, Heal 6+4, DBF x5, Meteor x4). Also kept: `p236_clock77`, `p236_buffed` (the old memorization).
+- **Next try's plan**: pace.py 77; camp: Resist Cold on all six, Prayer, Prot Evil x4, NESSA Mirror/Shield/Fire Shield
+  HOT/Minor Globe, Barkskin; deadline; finstart's grab; round 1 TOMAS HEAL@TOMAS, NESSA DBF on the minions; fighters
+  melee the dracoliches when they close. Lead's stuck rule (08:07): about 10 tries or an hour of losses, then the best
+  door save for Jeremy and on to Gateway.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 235 (2026-12-16): block 73 listed (the clock, the Crystal, the finale); healed in camp; the bell's defenders lost once
 
 - Lab `~/gbr/player_lab/p235` (p234 without logs). New: `ecl73.txt`, `ecl74.txt`, `ids73.py` (every square id),
