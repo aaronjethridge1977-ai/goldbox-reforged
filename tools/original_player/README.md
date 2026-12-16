@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 229 (2026-12-16): Arcam's trove; the Sentinel Halls' dragon and spider alarms won
+## Player 229 (2026-12-16): Arcam's trove; the Sentinel Halls won (dragons, spiders, the hand); into Limbo
 
 - Lab `~/gbr/player_lab/p229` (p228 without logs). Estimates `est_dragons_p229.txt`, `est_spiders_p229.txt`; logs
   `fight_p229_drag.log` (lost), `_drag2`, `_spid`. k.py is `../shared/k.py` (the lab's copy has no opx beside it).
@@ -8773,6 +8773,21 @@ open
   Minor Globe + Mirror Image, KELVAN Mind Blank before): NESSA had the first turn: DBF, Meteor, DBF, Meteor:
   **won in try 1, nobody down** (no treasure). `p229_spidwon`. Rested at (13,11): one minion band (reloaded), then
   six passes and [00A4] 4: unbroken. `p229_rested2` (full).
+- **The hand** ((15,11) E wraps to (0,11) 'A GIANT BLACK HAND'; (1,11) E onto (2,11), then Up into its E side; NESSA
+  Globe + Mirror Image + Mind Blank before; estimate `est_hand_p229.txt`): 6 walking trees, 2 Bits o' Moander. NESSA
+  DBF + Meteor took the trees; the Bits put TOMAS unconscious (0, alive) and KELVAN to 31 (MV back, `--danger 0`):
+  **won in try 1, nobody dead** (no treasure); TOMAS cured in camp. [01A5] 196, [01A2] 1. `p229_handwon`.
+- **Into the Pool**: (2,11) E through the open hand -> (3,11); S, E to (4,12); Up into its E side (type 1): 'A POOL OF
+  DARKNESS IS REVEALED BEFORE YOU! DO YOU ENTER?' (`p229_pooldoor`) YES -> **block 18, Elminster's camp in Limbo**:
+  'YE, I THINK, ARE PREPARED FOR THE FINAL ENGAGEMENT! I URGE YE THROUGH THE GATE AHEAD, TO THE DARK DIMENSION!'
+  Menu HEAL TRAIN STORAGE REST MOVE ON (Return picks HEAL). TRAIN: KELVAN to ranger 25 (`../shared/train.py`);
+  the hall's BEGIN ADVENTURING is 2 below REMOVE CHARACTER. **save.sh can't save on Elminster's menu** (no walk
+  menu): **Slot H = `p229_pooldoor`** ((4,12) facing E, full HP, NESSA's Globe/MI/Mind Blank used; KELVAN untrained).
+  Ended at the context line.
+- Not done: the dying captive (10,13) (out and back in by the tunnel (14,5)). Block 18 (585 lines, `ecl18.txt`)
+  is not read past the arrival: Elminster's items 'DO NOT TAKE THESE TO THE OUTER DIMENSIONS' (TREASURE 153, 146 x2,
+  233, 237 on a first visit) and 'ITEMS FROM THE OUTER DIMENSION WILL BE DESTROYED': read before MOVE ON.
+- **A difference that needed a code change: no** (no comparison with ours).
 
 ## Player 228 (2026-12-16): through the labyrinth; Arcam's defenders, the medusae, the chamber and two beholders won
 
