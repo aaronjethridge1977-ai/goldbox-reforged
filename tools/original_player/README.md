@@ -8721,3 +8721,26 @@ open
   barrier + ticks and two were held: lost. Best so far: 8.
 - No code-change difference. Notes for Coach: fight.py's delayed BLADE BARRIER @AT fallback 'foe' landed on empty
   squares (try 5); KELVAN 'guards' in a blade square (no step-out rule).
+
+## Player 212 (2026-12-15): Jeremy's three filmed tries at the cult's entrance, all lost; Protection from Evil can't be carried in
+
+- Lab `~/gbr/player_lab/p212` (p211 without logs; ledger `p212.csv`; estimate and every try `est_cult_p212.txt`; logs
+  `fight_p212_t1..3.log`; `t1turn.sh` takes the log name from `FLOG`). Films (one per try, copied to
+  `/mnt/d/ai_projects/goldbox-reforged/.lab/for-jeremy/`): `p212/films/p212_cult_t1.mp4` .. `t3.mp4`.
+- **Protection from Evil:** the clerics' Detect Magic and Neutralize Poison slots were cast off in camp (no unmemorise
+  in the game or rest.py), then rested (`pfe.loadout`): PROTECTION FROM EVIL x2 and PROTECTION EVIL, 10' RADIUS x2
+  each. Rebuild (read only): cleric PfE lasts 3 rounds/level, the 10' one 10 rounds/level, **both single-target in
+  camp**; +2 saves and -2 to an evil attacker's roll. All eight cast at (5,3), one step from the entry (door save
+  `p212_door`): **every one is gone right after the first YES at the wall of flesh** (seen in try 1's fight, then a
+  replay with fx.py at each prompt). Nothing between the wall and the fight allows a camp: option (a)'s buff can't be
+  carried in (in the fight: castTime 4 and 7).
+- **Tries** (no PfE): **1** try 8's plan (ALWYN's barrier on I/E, DBF west, TOMAS out, KELVAN out r2 through one blade
+  step 48->6, Healed): GARRET held in the blades, the round-end tick killed him. **2** ALWYN's round-1 barrier on C
+  (28,13) instead (C G K M: C and G dead in round 1); a Fireball at (22,13) cleared DBF's four west survivors; HALDOR
+  (40) MV:26,15 walked the diagonal into the blade at (28,13) and fell. **3** as 2; one pocket barrier only (KELVAN out
+  free); the west survivors walked up and ALWYN was held beside one; a third cultist barrier at a round's end killed
+  KELVAN (12) and dropped GARRET (39). 11 losses in all: stopped at `p212_door` (slot H) for the Lead's edited pass.
+- **Seen:** a Blade Barrier must be aimed at a figure: (28,13) refused once its cultist had died ('no TARGET there'),
+  and the spell was lost; Dispel Magic @member aims 'no target' (lost, twice). **fight.py MV:X,Y's path counts blade
+  squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
+- No code-change difference.
