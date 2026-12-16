@@ -8745,6 +8745,28 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 225 (2026-12-16): out of Moander's realm to Mulmaster
+
+- Lab `~/gbr/player_lab/p225` (p224 without logs or films; ledger `p225.csv`). Listings `ecl17.txt`, `ecl38.txt`
+  (`tools/ecl.py dis ... --pools`); `ovplan17.py` / `ovto17.sh X Y` (block 17's planner).
+- **The way out** (*code*, read before walking): block 51 has no exit; the way back is the gate in the depression.
+  (1) The Ear: face E at (15,5) and step, DO YOU WANT TO LEAVE? YES -> block 51 (27,11). (2) `ovto51.sh 12 4`: the
+  depression (site 35) -> block 52's depression; (7,10) 'DO YOU STEP THROUGH THE GATE?' YES (b52 883E) -> **Limbo**
+  (block 18). (3) Elminster: arriving from 52 with [0245] 1 plays 'THE TALISMAN OF BANE!' (8FBE, Journal 41, [00E9] |=
+  4). MOVE ON -> **REALMS** (85EA; from the outer side the menu is REALMS / MOANDER / STAY): the warning, YES ->
+  **every item with a plus but types 65 and 73 is taken** (96D6, the same loop as going in: the hermit's and the
+  shaft's gear is lost; the vorpal sword and NESSA's Ring +10 stay); 'YE MAY PICK UP WHAT YE HAVE STORED' YES ->
+  storage (`storage.py take "0:13 1:10 2:10 3:9 4:10 5:8"`, the Realms kit from Player 208). Then the menu
+  [02EF] DOWN ROPE / [030D] MOANDER / STAY (926D for [0099] 3): **DOWN ROPE** -> block 17 at (5,12) (the rope at the
+  red tower's ruins). (4) Block 17: **the move script refuses only 3 (snow) and 4 (no boat)** (9848-98B2), so the
+  5s and 6s of the south shore are walkable (Player 208 read 5 as a wall): (5,12) along rows 11-13 to **Mulmaster
+  (29-31,11), place 24 -> 879F, NEW_ECL 26**, avoiding the minis 33 (21,12) and 36 (28,12). Planned keys:
+  `R R R R UR R R R R R R R R DR R DR R R R R R R R UR U`.
+- **Mulmaster** (Cluebook pp.63-64, PDF p.34): the inn (13) to rest; the training hall (10) through the clerk's 100
+  platinum bribe (14); the shop (12) ranged weapons +2; the chant (15) is the labyrinth's route (Journal 46); obey the
+  guards (2) and the First Justicar (6) (the alarm and offences add arena rounds); the arena (4), then Arcam's
+  interview -> the Cave of the Beholder.
+
 ## Player 224 (2026-12-16): the kit fixed (why Tanetal took no damage); the Talisman won in try 1, nobody down (the hunt's end); trained at the hermit
 
 - Lab `~/gbr/player_lab/p224` (p223 without logs or films; ledger `p224.csv`; estimate `est_tanband_p224.txt`; log
