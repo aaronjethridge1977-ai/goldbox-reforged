@@ -8745,6 +8745,15 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 222 (2026-12-16): the shaft's 4 weapons; Tanetal's band won in try 1, nobody down (a fake); the cornucopia
+
+- Lab `~/gbr/player_lab/p222` (p221 without logs or films; ledger `p222.csv`; estimate `est_tan_p222.txt`; log
+  `fight_p222_tan.log`; `hunt.sh N`: walk.py back and forth (3,4) <-> (5,7) by the shaft until something stops it;
+  `tt.sh N`: one fight.py call with `plan_tan.txt`, LEFT carried).
+- From `p221_tools`: `walk.py 4 5 --avoid "5,12"` (27 steps, no hit): **the shaft (4,5)**: YES x4, each 200 XP and a
+  treasure screen (TAKE: Hammer +3, 10 Arrows +3, 2 Light Crossbows +3, all to HALDOR), then NO: 'MOANDER'S HEART HAS
+  QUICKENED.' **[0243] = 14** (LUB every 14 steps), [0241] = 2. `p222_weapons` (4,5).
+
 ## Player 221 (2026-12-16): the deep wound reached (the Bits slipped), the heart's wall cut: into Moander's Heart
 
 - Lab `~/gbr/player_lab/p221` (p220 without logs or films; ledger `p221.csv`; `ecl53.txt`: block 53 (the Heart)
