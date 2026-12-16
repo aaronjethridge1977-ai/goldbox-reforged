@@ -8745,14 +8745,48 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 222 (2026-12-16): the shaft's 4 weapons; Tanetal's band won in try 1, nobody down (a fake); the cornucopia
+## Player 222 (2026-12-16): the shaft's 4 weapons; Tanetal's band won (a fake); the Watcher's cornucopia; the magnetic weapons won
 
-- Lab `~/gbr/player_lab/p222` (p221 without logs or films; ledger `p222.csv`; estimate `est_tan_p222.txt`; log
-  `fight_p222_tan.log`; `hunt.sh N`: walk.py back and forth (3,4) <-> (5,7) by the shaft until something stops it;
-  `tt.sh N`: one fight.py call with `plan_tan.txt`, LEFT carried).
-- From `p221_tools`: `walk.py 4 5 --avoid "5,12"` (27 steps, no hit): **the shaft (4,5)**: YES x4, each 200 XP and a
-  treasure screen (TAKE: Hammer +3, 10 Arrows +3, 2 Light Crossbows +3, all to HALDOR), then NO: 'MOANDER'S HEART HAS
-  QUICKENED.' **[0243] = 14** (LUB every 14 steps), [0241] = 2. `p222_weapons` (4,5).
+- Lab `~/gbr/player_lab/p222` (p221 without logs or films; ledger `p222.csv`; estimates `est_tan_p222.txt`,
+  `est_mag_p222.txt`; logs `fight_p222_tan.log`, `fight_p222_mag.log`; `hunt.sh N` walks (3,4) <-> (5,7) until a stop;
+  `tt.sh N` one fight.py call with `plan_tan.txt` (LEFT carried; HOLD=, FLOG=); **`xroute.py X0 Y0 X1 Y1 [AVOID..]`**: a
+  route in the Heart that models the crossings; drive it with `step.py DIRS`; `magnet.loadout`).
+- **The shaft (4,5)** (walk.py from `p221_tools`, no hit): YES x4, each 200 XP and a TAKE (Hammer +3, 10 Arrows +3,
+  2 Light Crossbows +3, all to HALDOR), NO: 'MOANDER'S HEART HAS QUICKENED.' [0243] 14, [0241] 2. `p222_weapons`.
+- **The cornucopia is carried into fights** (*code*, ecl53 9C25: with [024E] bit 2 every Heart fight adds 1/5/2 to
+  engine vars [0001]/[001C]/[002F], as the slime did): so the band came first, the cornucopia after.
+- **Tanetal's band, try 1 won, nobody down** (met at (5,6) on `hunt.sh`; ATTACK; open ground, the knot 7-16 squares
+  SE): NESSA DBF @AT:32,19 (Tanetal and cultists K, L dead in round 1), DBF @AT:36,21 (M, N); fighters held and cut
+  the elementals as they came; **NESSA's Slow @AT:29,12 on the three golems** once they reached us; heals by touch
+  (the cleric steps beside the member). 28,096 XP; 'TANETAL'S BODY DECAYS INTO BITS OF MOANDER. A FAKE!' [024C] 114
+  (bit 32 set after that text). Tool losses: HASTE@HALDOR and CONE OF COLD@GROUP aimed 'no target' and were spent
+  (Coach: friendly area spells @member and cones @group in Pools). `p222_tan_won`.
+- Random hits at [0241] 2-3 (*code*, tables 9D3C-9D55 by [0241], 10% a step on id-0 squares): 0 agents (a fight),
+  1 Tanetal's band, 7 'you wonder why', 4 nothing. **Agents were 18 Bits + an iron golem, then 6 Bits + 4 golems,
+  then 9 Bits + 3 golems: each reloaded before round 1** (spells kept for the set fights; the Lead's ruling asked).
+- **The Watcher** (cornucopia at (8,0) YES, then the id-30 spot (7,4) entered from another id: [0246] = 1, ecl53
+  83E8): 'YOU PLACE IT BEFORE HER... DO YOU HELP?' YES: XP, **heartbeat 80**, the **tuning fork** ([023E] 1),
+  [0241] 3, [0242] 3. `p222_watcher`. **With the fork, Tanetal's band is no fight**: 'DO YOU USE THE TUNING FORK?' YES:
+  'TANETAL UNRAVELS INTO BITS... REVEALING FAKES' (seen twice).
+- **The unguent's way** (*code*, ecl53 8A8F/8BF1): crossings id 24 (E-W: (2,3) (8,8) (12,3) (14,3)) jump x by 3
+  (x > 10) or 1 when entered E/W; id 25 ((6,3) (10,3) (10,8)) jump y by 1 when entered N/S; entered the other way you
+  stand in the artery. **The unguent: [0242] 3 and a step E from (11,3) onto (12,3) (lands x 15)**; (11,3) is reached
+  only from (10,3) going E, and (10,3) only from **(9,3), the magnetic weapons**. walk.py doesn't model the jumps
+  (it looped 79 steps on (8,8)): use xroute.py + step.py.
+- **Leaving and re-entering the Heart works**: an artery end at the map edge (wall type 3) pushed outward ((7,0) N):
+  'ARE YOU SURE YOU WANT TO LEAVE THE HEART?' YES: overland (20,3). Rested there (`p222_rested`; NESSA's ready
+  Fireballs kept her 3rd-level slots: one Slow). (21,3) YES, (8,1)..(8,5) by k.py `M Up`, **CUT THROUGH** (no potion
+  needed again: [023B] 1, [023F] bit 2): in at (13,0), every flag kept. `p222_back`; by hand to (8,3): `p222_magdoorb`
+  (NESSA Minor Globe, Mirror Image, Shield; KELVAN Mirror Image).
+- **The magnetic weapons (9,3), try 1 won, nobody down**: 'IRON GOLEMS SPRING FROM THE WALLS... THE GOLEMS ARE
+  MAGNETIC!', the fork (no effect), 9 damage each prying the weapons loose; **6 iron golems 80 (2 x 4d10) + 4 large
+  120** in a 4-wide corridor E of us. NESSA Slow @AT:30,12 then Haste @AT:25,12; fighters held, then walked to melee;
+  TOMAS healed HALDOR (55) by touch. Ice Storm showed no damage on golems. 32,816 XP, Scale Mail (HALDOR),
+  'YOUR WEAPONS ARE NOW MAGNETIC' ([024B] 5), swept by the artery to (3,3). **Slot H = `p222_magnet`** ((3,3) facing W,
+  HP 76-135 of full, NESSA's Slow, Haste, Shield, 1 Mirror Image, Minor Globe and Ice Storm spent).
+- Next: the unguent ((9,3) -> (10,3) E -> (11,3) E -> (12,3) E, at [0242] 3: 'BITS OF MOANDER RECOIL... DO YOU TAKE
+  IT?' YES), then the Watcher's tea spot (stage 3), the wall shock, the Talisman (5,12).
+- No code-change difference (no comparison with ours). Inbox: pools-of-darkness.md (the fork; crossings; golems).
 
 ## Player 221 (2026-12-16): the deep wound reached (the Bits slipped), the heart's wall cut: into Moander's Heart
 
