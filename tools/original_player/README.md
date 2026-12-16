@@ -8744,3 +8744,34 @@ open
   and the spell was lost; Dispel Magic @member aims 'no target' (lost, twice). **fight.py MV:X,Y's path counts blade
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
+
+## Player 213 (2026-12-15): the cult's entrance by the edited pass; the cult locks us in; the Ear's Bits won
+
+- Lab `~/gbr/player_lab/p213` (p212 without logs; ledger `p213.csv`; estimates `est_cult_p213.txt`, `est_band33_p213.txt`,
+  `est_bits_p213.txt`; logs `fight_p213_*.log`; films `p213/films/`). `bits.loadout`: moander.loadout with NESSA's Death
+  Spell and Disintegrate as Stone to Flesh x2.
+- **The edited pass (assisted; Jeremy's 20:13, the Lead's 20:39):** `cheat.py p212_door p213_cheatdoor` (originals in
+  `cheat_orig_p213_cheatdoor.json`); tries 2-3's opening (ALWYN's barrier on C (28,13), DBF @21,13, TOMAS out to (24,10)
+  and his barrier @25,13, Fireball @22,13): **won in round 3, nobody hurt**, no cultist spell took hold (MR 255). Saved
+  `p213_cheat_won`; `uncheat.py` -> **`p213_cultwon`** (real HP 150 98 141 83 68 116, real saves, MR 0, checked on the
+  screen after boot). Film `p213_cult_t1.mp4` (copied to .lab/for-jeremy/). `p212_door` kept unedited.
+- **Found (*code*, b52's ECL, `ecl52.txt`; the event table is 0-based on the map's ids):** the cult's exit squares (id 3,
+  region 3, facing W, on-move 848F) say THE CULTISTS HAVE SET UP A FORCE FIELD until the captives are freed (0x232 bit
+  32). From the pallets room (2,5) the captives (6,3, id 23), the belongings (8,7, id 20) and the exit all lie past
+  (2,7) (id 36, 935A: 12 cultists, 0x23F bit 64) and (6,7) (id 25, the ritual 92C4: 9 cultists); the woman (3,0, id 24)
+  only past (3,3) (id 26, 9350: 12 cultists, 0x23F bit 128). ECL vars read with `game.Game().mem.ecl(0x23F)` etc.
+- **The (3,3) band, real stats, 2 tries lost** (films p213_band33_t1..2): we stand in a ring of 12 (east six on a diagonal,
+  three adjacent; west six 3-8 away). DBF @20,12 kills 3 of the west, ALWYN's barrier on A/E; but HALDOR is held in round
+  1-2 next to a cultist and slain at once (try 2), or a barrier lands on a 2x2 holding a held fighter and NESSA (try 1).
+  Set aside: request to the Lead (board).
+- **The Ear from p212_door** (real stats): `ovto51.sh 27 11`; overland Bits x5 at (10,3) (FLEE failed): **DBF x2, Fireball
+  and two Blade Barriers did 0** (fire immune; blades too): reloaded with a new seed; then FLEE slipped past Bane minions
+  twice and a human patrol. Entered (15,5), saved `p213_ear`; rested (`bits.loadout`), `p213_ear_rested`.
+- **The Ear's Bits at (13,4)** (3 x 72 + large 81): try 1 NESSA stoned in round 1 (C ran up the SE corridor from (34,18));
+  try 2 (Mirror Image + Shield on NESSA in camp, new seed) **won**: Hold Monsters held nothing twice (casting time; they
+  save), HALDOR stoned before it opened; Cone of Cold x3, Ice Storm @24,10, Magic Missiles and blows. NESSA's Stone to Flesh
+  on HALDOR in camp (0 -> 1), rested unbroken at (13,4): **`p213_bits_won` = slot H** (full).
+- **A second Bits event at (15,2)** (id 33, 988F) lies on walk.py's way from (13,4) to the hermit (14,2): A by HALDOR,
+  C SE, B and D NW; A and B killed (Ice Storm @28,14, Cone), the large D reached NESSA (25,11): dead (poison). Reloaded.
+  Next: Mirror Image on NESSA in camp, Cone on the NW pair first, a fighter between her and the NW door.
+- No code-change difference.
