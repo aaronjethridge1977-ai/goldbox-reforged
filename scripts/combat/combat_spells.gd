@@ -994,7 +994,7 @@ func _cond9_cancels(t: PartyMember, spell_level: int) -> bool:
 		out = true
 	if t.has_affect(0x7C) and c.roll(1, 100, "%s resists" % t.name) <= 30 and mind:
 		out = true
-	if not out and spell_level > 0 and spell_level < 4 and t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE):
+	if not out and spell_level > 0 and spell_level < 4 and SpecialAffects.minor_globe(t):
 		out = true
 	if not out and e != 0 and t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
 		out = true
@@ -2257,7 +2257,7 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 		return                  # Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
 	if image_takes_it(t, id):
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
-	if t.has_affect(SpecialAffects.CURSE_MINOR_GLOBE) and table.level(id) > 0 and table.level(id) < 4:
+	if SpecialAffects.minor_globe(t) and table.level(id) > 0 and table.level(id) < 4:
 		return                  # Curse's 63, last in condition 6 (EffMinorGlobe: NullifyAttack, as 129's: no line)
 	# A spell's own damage line goes with its figure exactly (P192, Combat Chat 152: Ice Storm on Hap's dark elves, one
 	# whose magic resistance left it no line; the screen, pairing the lines by name, drew the next DARK ELF's burst on
