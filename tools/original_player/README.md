@@ -8745,6 +8745,23 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 221 (2026-12-16): the deep wound reached (the Bits slipped), the heart's wall cut: into Moander's Heart
+
+- Lab `~/gbr/player_lab/p221` (p220 without logs or films; ledger `p221.csv`; `ecl53.txt`: block 53 (the Heart)
+  by `tools/ecl.py dis ECL1.DAX 53 --pools`).
+- From `p220_ovmin_won`: `rest.py ear.loadout --full --reload H --tries 2`: unbroken, 270 min, 'short' only for the
+  clerics' slots the loadout overfills (as Player 220's): `p221_rested` (overland (27,7)). `ov_to.sh 21 3`: the 4 Bits
+  met again at (23,5): **FLEE: YOU SLIP BY!**; (21,3) 'A WOUND CUTS DEEP INTO MOANDER'S SIDE. DO YOU ENTER?' YES:
+  region 8 at (8,0) facing S (`p221_wound`).
+- **The heart's wall** by hand (k.py `M`, `Up`): (8,1)..(8,4) nothing; **(8,5): 'YOU FEEL THE TREMENDOUS BEATING OF
+  MOANDER'S HEART THROUGH THE TISSUE WALLS. WHAT DO YOU DO?' USE POTIONS / CUT THROUGH / NOTHING** at once, no SEARCH
+  needed. **[0032] reads 0 both before and after** the handler ran (9ADB exits on [0032] = 0): [0032] is set only while
+  a step's event runs (a moved-this-step flag, likely), so a read between steps can't see it. NOTHING, back to (8,4)
+  facing S: `p221_walldoor` (rested, full). Then (8,5): USE POTIONS ('IT SEEMS TO WEAKEN. DO YOU CUT THROUGH?') YES:
+  'YOU CUT THROUGH.' -> block 53: **'AS YOU SWIM INTO MOANDER'S HEART, SLIMY ORGANISMS CLING TO YOU. YOU CAN BARELY
+  MOVE.'** ([0241] = 0: no ward yet; the Watcher's potions set it to 1, ecl53 8D3E). At (2,15) facing N:
+  **`p221_heart`** (slot H). [0243] = 60, [024B] = 1, [023C] = 2.
+
 ## Player 220 (2026-12-16): the priestess saved in try 4, nobody down; the amphora cast into the throat; the heart's wall is in the deep wound
 
 - Lab `~/gbr/player_lab/p220` (p219 without logs or films; ledger `p220.csv`; estimate `est_pr_p220.txt`; logs
