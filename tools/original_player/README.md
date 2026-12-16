@@ -8761,6 +8761,33 @@ open
   'YOU CUT THROUGH.' -> block 53: **'AS YOU SWIM INTO MOANDER'S HEART, SLIMY ORGANISMS CLING TO YOU. YOU CAN BARELY
   MOVE.'** ([0241] = 0: no ward yet; the Watcher's potions set it to 1, ecl53 8D3E). At (2,15) facing N:
   **`p221_heart`** (slot H). [0243] = 60, [024B] = 1, [023C] = 2.
+- **The Heart's script** (*code*, `ecl53.txt`, `ecl55.txt` = block 55, the Heart's texts and Tanetal's menu; read by a
+  helper, checked in play where noted): a step runs id = [002D] & 63 through ON_GOTO 8428 (id 24/25 crossings move
+  you; 26-30 the Watcher's spots; 5 (4,5) the shaft and blade; 9 (11,1) the tools; 7 (8,0) the cornucopia; 8 (5,12)
+  the Talisman's fight; 3 (9,3) the magnetic weapons; 2/44 (13,7) the left ventricle's wall; 32-38 a chase). The
+  **heartbeat**: [009B] counts steps, DUB at [0243]/2, LUB at [0243] (60; the shaft sets 14, the Watcher's spell 80):
+  you're swept only standing on a LUB (ids 10-18) or DUB (20-23) artery on that step. **The first four random hits
+  are story events** (*seen*: 'the remains of the army' [024A] 32, 'you scrape off slime' 4, the Watcher's 'go check
+  the left ventricle' [024C] 16, 'two soldiers asleep' 1); then **the Watcher at a spot** (*seen*, (1,13), id 26):
+  journal 16, 'DO YOU ADMINISTER THE POTIONS?' YES: **[0241] = 1, the slime falls away** (`p221_clean`).
+  **The tools at (11,1)** YES ([024A] 173): `p221_tools` (walk.py from (1,13), 34 steps).
+- **Tanetal's band** (a random hit, outcome 1, at [0241] 1): 'TANETAL AND HIS MINIONS STRIDE INTO VIEW... LAUGH ALONG
+  / ATTACK / TRY TO HIDE' (55: 8B0E): with [024C] bit 32 clear every answer fights (ATTACK sets [0244] = 1). TANETAL
+  45 HP (a fake? 55 8C57 'unravels into bits' later), 6 fire elementals 72, 3 large iron golems 120, 4 cultists 72
+  (table row 0). **Try 1** (at (2,7), a diagonal corridor; `est_tan1_p221.txt`, `fight_p221_tan1.log`): NESSA's cones
+  had no line (boxed behind HALDOR); DBF @AT:24,9 and Hold Person on the cultists, blows on the elementals: all but the
+  golems dead with nobody hurt. The golems stayed idle behind walls; **chased by the fighters one at a time they
+  struck ~45 a round: KELVAN unconscious (st 4), GARRET dying (st 5) and dead before a cure reached him** (my order:
+  HALDOR finished the golem first). Won, then reloaded (death). After the win: [0244] 1, [024C] 80 (bit 64; 32 not yet
+  seen: read before the treasure screen). **Try 2** (new seed, met at (4,14) on the walk to the shaft; open ground, the
+  band W of us in one knot; `est_tan2_p221.txt`, `fight_p221_tan2.log`): Cone of Cold x2, Ice Storm, MM, Hold Person:
+  two elementals hurt, one killed, the knot pressed in; TOMAS walked into the front to cure ALWYN (8/85): **left
+  unfinished at the CONTEXT line** (01:04). **Slot H = `p221_tools`** ((11,1) facing E, full, rested; restore with
+  `./restore.sh p221_tools`).
+- Next: the band (it seems to come at the first random hit after the tools; winning it is step F: [024C] bit 32 for
+  the Watcher's later stages); then the shaft (4,5) (4 weapons; the 5th stings), the cornucopia, the Watcher, the
+  magnetic weapons, the unguent, the wall shock, the Talisman (5,12).
+- No code-change difference (no comparison with ours). Inbox: pools-of-darkness.md (the golems; the story hits).
 
 ## Player 220 (2026-12-16): the priestess saved in try 4, nobody down; the amphora cast into the throat; the heart's wall is in the deep wound
 
