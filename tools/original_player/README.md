@@ -8699,3 +8699,25 @@ open
   TOMAS 83 -> 8 -> dead while the fighters walked out west: reload.
 - Six levels wait (one each): the hermit in the Ear trains.
 - No code-change difference. Context ran out after try 2.
+
+## Player 211 (2026-12-15): the cult's entrance, tries 3-8 lost; the Blade Barrier rules; party order sets the pocket
+
+- Lab `~/gbr/player_lab/p211` (p210 without logs; ledger `p211.csv`; `t1turn.sh N` = one fight.py call that keeps the
+  plan's LEFT in `plan_t3.txt`). Estimate and every try: `p211/est_cult_entry.txt`; logs `fight_cult3..8.log`.
+- **Rules read in Talonius' Pools rebuild (read only):** Blade Barrier = a 2x2 (the aimed square, E, SE, S), 8d8 at the
+  cast (save for none), then **8d8 with no save at every round's end and on every step into a blade square**, for
+  caster level x3 rounds; **Dispel Magic clears only Stinking Cloud / Cloudkill, not blades**; Globe / Minor Globe stop
+  levels up to 4 / 3 (not a 6th-level barrier; they do stop Hold Person). **The AI aims an area spell at the square
+  scoring +1 per foe affected and -10 per one of its own side.** Prayer: +1 on our saves, -1 on theirs; Protection from
+  Evil: +2 on saves against an evil caster. Hold Person is the AI's top priority (7).
+- **Seen:** a held member struck once is slain (GARRET 141 -> 0, try 5); a member damaged by blades this round has **no
+  CAST** (TOMAS, try 7); the round-end tick is real (~36 each a round). **The YES path's pocket follows party order**
+  (slot 1 (27,12), 2 (26,12), 3 (28,12), 4 (26,11), 5 (25,11), 6 (27,11), walls N and E; slot 6 is boxed in); the
+  cultists' two barriers land on 26-28,11-12 in round 1 every time; only slot 5 stays clear. ALTER ORDER now HALDOR
+  ALWYN GARRET TOMAS NESSA KELVAN: **slot H = `p211_ordered`** (overland (7,9), full; NESSA on the clear square).
+- **Tries:** 3 (YES; holds) and 4, 6 (YES + Jeremy's barrier: ALWYN's at (25,13) halves the row; TOMAS's lost) restarts;
+  5 (NO, corridor): no barrier on us, but three held at once and a held GARRET slain; 7 (ordered): round 1 good, ALWYN
+  held + slain r2; 8 (ordered, TOMAS out west in r1: untouched): 7 cultists down by r2, then the pocket's fighters ate
+  barrier + ticks and two were held: lost. Best so far: 8.
+- No code-change difference. Notes for Coach: fight.py's delayed BLADE BARRIER @AT fallback 'foe' landed on empty
+  squares (try 5); KELVAN 'guards' in a blade square (no step-out rule).
