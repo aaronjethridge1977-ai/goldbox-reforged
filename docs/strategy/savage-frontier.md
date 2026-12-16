@@ -299,7 +299,7 @@ Fire, Slow Poison, Snake Charm, Spiritual Hammer. 3rd: Cure and Cause Blindness,
 Prayer, Remove and Bestow Curse. Magic-user 1st: Burning Hands, Charm Person, Detect Magic, Enlarge, Reduce, Friends,
 Magic Missile, Protection from Evil and from Good, Read Magic, Shield, Shocking Grasp, Sleep. 2nd: Detect
 Invisibility, Invisibility, Knock, Mirror Image, Ray of Enfeeblement, Stinking Cloud, Strength. 3rd: Blink, Dispel
-Magic, Fireball, Haste, Hold Person, Lightning Bolt, Protection from Evil and from Normal Missiles, Slow, and others.
+Magic, Fireball, Haste, Hold Person, Lightning Bolt and more (the scan cuts the rest of the list).
 
 **How a magic-user gains spells** (*book*, the Journal): **one spell of his choice at each training**, plus any
 identified scroll he can cast, scribed into the book (the scroll is used up; Read Magic or a shop identifies it).
