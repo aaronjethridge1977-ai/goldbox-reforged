@@ -8745,6 +8745,47 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 230 (2026-12-16): Limbo (KELVAN trained, the kit stored); Bane's Land: the arrival won, rested at the inn
+
+- Lab `~/gbr/player_lab/p230` (p229 without logs). Listing `ecl64.txt` (Dark Phlan, `tools/ecl.py dis ... 64 --pools`),
+  `tabb.py` (tab36.py for any block: `B=64 python3 tabb.py ADDR..`); estimate `est_arrival_p230.txt`; log
+  `fight_p230_arr.log`.
+- **Block 18 read** (*code*): from block 38 ([00E7] 38) the menu is HEAL TRAIN STORAGE REST MOVE ON; MOVE ON offers
+  ARCAM'S CAVE / BANE'S LAND / REALM / STAY (926D, [0099] 4: [009B] 64). BANE'S LAND: 'FOR THE REALMS, MAY THY SKILL
+  PREVAIL!', 'THY ITEMS MAY BE DESTROYED... CAN BE LEFT SAFELY IN STORAGE', YES -> **96D6: every item with a plus of
+  types 0-74 but 65 and 73 is destroyed** (Pools rebuild EclDestroyItems: plus <> 0; the drow types 60/62/63 are
+  spared only for 83, Kalistes' Land) -> NEW_ECL 64. Elminster's 5 items are a first visit's only (none now).
+- **In Limbo**: (4,12) Up, YES; Return picks HEAL (`e` backs out); TRAIN: KELVAN ranger 25 (BEGIN ADVENTURING is
+  5 Downs from TRAIN CHARACTER). **STORAGE: `storage.py deposit`: 66 items** (take-back spec `storage.py take "0:13
+  1:10 2:14 3:10 4:10 5:9"`; ours follow the pool's 53 older items, so take back with `stake.py` as Player 225). Kept:
+  HALDOR's vorpal sword (type 73), NESSA's Ring +10 (65) and Cloak +3 (type 75), plain shields, rings, mirrors.
+  The older pool is scrolls, potions, wands (magic): nothing plain worth taking. **REST opens a camp with SAVE:
+  save.sh works there** (`p230_limbo`, `p230_ready`); rest.py: **Limbo memorizes only to 5th level** (6th+ already
+  queued were filled). NESSA Globe + Mirror Image, KELVAN Mirror Image cast in camp (`p230_buffed`): they lasted
+  through the gate (clock unchanged).
+- **Bane's Land = Dark Phlan (block 64)**, arrival (13,0) facing W: 'SASHA BEING TORMENTED BY DROW', then at once 3
+  drow priestesses (60 HP, MR 66, Hold Person x2) + a drow sorceress (75, MR 72), ~12 squares off. HALDOR and GARRET
+  guarded (fight.py's danger stop: walking alone); **NESSA's one Delayed Blast killed all four: won, nobody hurt**
+  (6,233 XP each). Treasure: drow chain +3 (HALDOR), +1 x3 (GARRET, KELVAN, TOMAS), drow long sword +3 (GARRET), +1
+  (KELVAN; spares with HALDOR, ALWYN), composite short bow +4 + arrows +4/+3 (KELVAN), short bow +1 + arrows (GARRET),
+  quarter staff +4 (ALWYN: TOMAS's shield blocks it), cloak +2 (ALWYN), darts +4 (NESSA): AC -3 to 6. `p230_arrwon`.
+- **Block 64's map** (*code*, `amap.py`): [0011] is the facing (0 N .. 3 W). The step handler (8675) runs id = [002D] &
+  63: **1 = column 14, the Iron Wall, only facing W** (so from x 0 through a W door (rows 4, 5, 8, 11, 12) wrapping
+  to (15,y), then W onto (14,y)); 23 (13,0) the gate back to Limbo (facing E); 2 (13,11) the inn ('DO YOU WISH TO
+  REST' YES; A FIGHT x2 / INFORMATION: journal 22, 60), **3 (14,11-13) (13,12-13): rests unbroken** (the rest chance is
+  0 on ids 2 and 3, else 100); 22 (11,2) 'A TIDE OF MONSTERS' (moves you; LISTEN: journal 76, no fight); 10 (8,1)
+  vampires (5+3+2+3) + **the town treasury** (300/200/7 coins, 13 items); the gown (drow 4+2+1), Cadorna, the temple
+  (Gothmenes' wedding: rescue Sasha = Cadorna + 5+8+9, 6,000 XP), Gragnak; random bands every 20 steps (10%, 5 at most).
+- **The Iron Wall** (81EF/8296): USE HORN OF DOOM -> Gothmenes' speech, **16 Minions of Bane at once** (9D25 group 8:
+  10 casters 36 HP (Cone of Cold, Hold Monsters, Ice Storm), 3 x 45 HP, 3 x 54 HP fighters, MR 0); won -> 'HOW MANY
+  TIMES DO YOU BLOW THE HORN?' = [0020] (**6** in memory now; check at the wall) -> 1,000 XP, the wall in ruins -> YES
+  -> NEW_ECL 65 (the Crystal Ring held, [0208] 1) else 74. A wrong count: 'THE WALL REMAINS UNTOUCHED'.
+- **Rested at the inn** ((12,11) facing E after the innkeeper's YES; rest.py unbroken, NESSA full: Globe, DBF x5,
+  Meteor x4, MI x3). **Slot H = `p230_inn`**. Ended at the context line.
+- Next: the Iron Wall's minion fight (estimate first: Globe + Mirror Image on NESSA, Prayer, DBF/Meteor on the
+  casters' knot); optional before it: the town treasury (vampires) for gear.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 229 (2026-12-16): Arcam's trove; the Sentinel Halls won (dragons, spiders, the hand); into Limbo
 
 - Lab `~/gbr/player_lab/p229` (p228 without logs). Estimates `est_dragons_p229.txt`, `est_spiders_p229.txt`; logs
