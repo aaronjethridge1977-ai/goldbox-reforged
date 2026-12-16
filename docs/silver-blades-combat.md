@@ -1,0 +1,60 @@
+# Silver Blades: fights (Combat's lane)
+
+Silver Blades is lab only (docs/silver-blades-changes.md is main's record of the game; this file is the fights').
+Sources: Talonius' Silver Blades reconstruction (read only: rules and formats, nothing copied) and DOSBox frames.
+
+## 1. The first stretch's fights, checked (Combat Chat 173, 2026-12-16)
+
+Main 262's list (docs/silver-blades-changes.md section 18 item 3), in the main path's order.
+
+- **The Well's faction ambush, 4,1 (ECL1.33), ATTACK MAGES** (BC VETERAN x5, BC NECROMANCER x2; the priests watch).
+  The original from save A by main's `st262/well.sh` (keys enter, left, up, up, up, enter); ours by `ours_tele.sh`
+  the same. Frames in the lab, combat173/op/a10 (the first) and b11-b20 (six QUICKs), ours oursC/, oursQ2/.
+  **Fixed (commit 33de8c4d):** no combat palette (black panel, grey floor), monster and party icons' colour 8 black,
+  the fight's frame from the fixed symbols, no TURN, the menu's light on MOVE each time, Left / Right / 4 / 6 and
+  Enter at the menus. After: the field's pixels equal but for the turn order's box and two facings (the dice: in the
+  original a soldier acted first and turned the figure it struck).
+  **Open:** a QUICK member's begun spell (FAELAR's Minor Globe) showed "SPELL: MINOR GLOBE OF INVULNERABILITY" in the
+  panel, not SPELL:<name> on row 23 (oursQ2/b28); not seen in the original yet; may be every game's (a begun spell's
+  resolve path), to look at in Pool first.
+- **The hatchlings (A3DC: SMALL RED DRAGONS, RED HATCHLING x8) and the sub-adults (RED DRAGON x3)**: not reachable
+  from save C. Event 25 (5,5, 10,5, 5,10, 10,10 in GEO1 block 33's third plane) runs the hatchlings, event 26 (6,6,
+  9,6, 6,9, 7,9, 9,9) the sub-adults; each exits when its done bit is set ([4C5E] bit 7, [4C5F] bit 0). From C,
+  stepping onto 5,5 and back onto 6,6 printed nothing (op/d5, e5): C's party has fought both (bits not read). Needs a
+  save from before them.
+- **The Tremendous Wyrm, Marcus' house, the headquarters**: wait for main 263's saves.
+
+## 2. Effects: Silver Blades numbers its own (plan, not built)
+
+Ours reads a Silver Blades monster's MON1SPC effects as Pool's ids (Curse has `effects_own`; Silver Blades has none).
+The two reconstructions' handler tables compared by name (lab combat173/eff_cmp.txt): **95 of 123 slots differ from
+Curse's**, most from 58 up. The ids MON1's monsters carry (lab combat173/mon1_effects.txt): 6, 24 (38 monsters: the
+humans, the dragons), 37, 56, 58, 59, 60, 64, 65, 66, 67, 70, 73, 79, 80, 81, 83, 86, 88, 90, 92, 93, 96, 98, 99, 103,
+104. Today in ours, for example: MEDUSA's 58 is Pool's stirge latch (it never moves) and 59 a troll's regeneration
+wait; COCKATRICE's 65 a poison at +4. Effect 24 (38 monsters) is See Invisible in all three (Silver Blades' handler is
+EffNone, but effhndlr.pas tests SEE_INVISIBLE = 24): the same, so a name comparison alone over-counts.
+
+**Step 1 (every Silver Blades fight):** game.json `effects_own` for Silver Blades listing every id whose meaning
+differs from Pool's, picked id by id against ours' Pool rules (eff_cmp.txt is the starting list, not the answer), so
+no Pool rule runs for them; then each id the stretch's monsters carry built as Silver Blades' own, one at a time,
+each seen in DOSBox where a fight offers it.
+
+## 3. Marcus' house: the gaze and petrify rule (plan for that fight)
+
+AF30 (ECL1.16, after the trap): COCKATRICE x3 (effect 65), FIRE GIANT x3 (93: immune to fire), MEDUSA x2 (64, 59,
+58). What it needs, from Talonius' Silver Blades effhndlr.pas (read only):
+
+1. **The medusa's gaze (58)**: a target picked as spell 61's (the cast-target routine), an enemy only; the line
+   "<NAME> GAZES...", COMSPR picture 18 flown to the target (4 steps, 45 ms); a failed save vs petrification (+0):
+   "<TARGET> IS TURNED TO STONE" (Pool's text is "IS STONED"), status petrified. When it runs in the turn: to find
+   (the effect's category in the turn's loop).
+2. **The reflection (59 on the gazer, 72 on the target)**: when the gazer has 59 and the target has 72, "<TARGET>
+   REFLECTS IT!", the picture flown back, and the gazer saves instead. Effect 72 is a bare marker that a **readied**
+   mirror gives (viewchar.pas ToggleItemEffect: an item whose special kind is 0 runs its effect's handler when readied
+   and unreadied; Player 133 saw carrying it do nothing). To find: the mirror's item record (its special byte) and
+   whether Silver Shield +5 gives the same 72 (main's open line in silver-blades-changes.md).
+3. **The cockatrice's touch (65)**: after its hit, its target ("other") saves vs petrification (+0) or "IS TURNED TO
+   STONE".
+4. **The medusa's bite (64)**: poison, PoisonTarget at +0 (Pool's 0x40 the same, to confirm the texts).
+5. **Seen in DOSBox** before building past the plan: a gaze, a reflection with a readied mirror, a touch; a save at
+   Marcus' door from main 263.
