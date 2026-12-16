@@ -8745,6 +8745,31 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 214 (2026-12-15): on Jeremy's save; the cult's (2,7) band and the ritual won on real stats
+
+- Lab `~/gbr/player_lab/p214` (p213 without logs or films; ledger `p214.csv`; estimates `est_band27_p214.txt`,
+  `est_ritual_p214.txt`; logs `fight_p214_*.log`; films `p214/films/`). `ft1.sh PLAN [TURNS]`: terrain.py's rows, then
+  fight.py (--hold all --danger 0).
+- **Switched to Jeremy's save** (the Lead's 21:03): `pools/jeremy_J_cultwon_1215_2103` (his cult entrance win by hand,
+  real stats, nobody dead). Slot H backed up as `pools/p214_slotH_backup`, the old slot J as `pools/p214_oldJ_backup`;
+  the old J files removed from pdroot/SAVE first (it had EFX files for members 2-4 that Jeremy's J lacks), his copied as
+  J and booted J; saved to H as `p214_jeremy_cult` (the pallets room (2,5)). HP 138 98 137 83 68 115 (GARRET full, not
+  17). `p213_cultwon` kept as the edited branch's backup only.
+- **The cult has no REST or FIX** (camp menu SAVE VIEW MAGIC ALTER EXIT): the party goes on with Jeremy's memorized set
+  (rest.py: 'no free slot', 'rested 0 min'); healed between fights with the clerics' Cure Serious and Heal in camp.
+- **(2,7), 12 cultists** (`p214_door27` at (1,7); NESSA Mirror Image, Shield, Globe of Invulnerability in camp, TOMAS
+  Protection Evil 10'): the same ring as (3,3): a corridor 4 wide (y11-14, walls whole from x15 to x46), east six on a
+  diagonal, west six 2-6 away. **S8 doesn't fit** (no wall in reach). Try 1 lost (NESSA dead, 3 held); try 2 won the
+  field but **KELVAN dead: the cultists' Blade Barriers did it** (ALWYN, TOMAS, NESSA dying in their squares; KELVAN
+  walked into one to bandage NESSA; HALDOR 30 -> 0 at the round's end); reloaded. **Try 3 won, nobody down**: DBF
+  @20,12 on the west six, ALWYN's barrier @28,12 on the east knot, holds and cut the held, members stepped out of the
+  cultists' 5-cell barrier before its tick; one fled. `p214_band27_won`.
+- **The ritual (6,7), 9 cultists** (`p214_door67` at (5,7); NESSA Mirror Image + Minor Globe): the same east knot
+  beside us, four in a row at y7 NW. **Won in 2 rounds, nobody down**: DBF @21,7 killed all four, GARRET cut a held
+  one, ALWYN's barrier @28,13 and the fighters the rest (HALDOR and GARRET walked into our own barrier at the end:
+  97, 66). Took the altar's 4 magic items (types 6+4, 29+4, 40+1, 30+4), coins shared; banded +2 and tridents +3 left.
+  **`p214_ritual_won` = slot H** (at (6,7)).
+
 ## Player 213 (2026-12-15): the cult's entrance by the edited pass; the cult locks us in; the Ear's Bits won
 
 - Lab `~/gbr/player_lab/p213` (p212 without logs; ledger `p213.csv`; estimates `est_cult_p213.txt`, `est_band33_p213.txt`,
