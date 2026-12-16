@@ -1513,9 +1513,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				# Up/Down too (P33, Jeremy 2026-11-14: both pairs in every list).
 				if key in [KEY_HOME, KEY_END, KEY_UP, KEY_DOWN]:
 					_list_sel = posmod(clampi(_list_sel, 0, _vm.menu.size() - 1) + (1 if key in [KEY_END, KEY_DOWN] else -1), _vm.menu.size())
-				elif event.is_action("ui_accept") or key == KEY_ESCAPE:
+				elif event.is_action("ui_accept") or key == KEY_ESCAPE \
+						or (key == KEY_S and String(GameData.game().get("menus", {}).get("vertical_select", "")) != ""):
 					# Chat 123 (DOSBox, 1:18's plaza with a real Escape: End then Escape took DISGUISE, 0x4A35 = 1):
-					# Escape takes the lit line as Enter does; ours did nothing.
+					# Escape takes the lit line as Enter does; ours did nothing. Silver Blades: S, SELECT's key (main
+					# chat 262; the rebuild's MenuHorizontal, not seen).
 					choice = clampi(_list_sel, 0, _vm.menu.size() - 1)
 			elif key in [KEY_COMMA, KEY_PERIOD]:
 				# Chat 122 (GAME.OVR 0x2CE93 / 0x2CEB7): ',' and '.' move the highlight left and right, wrapping; with
@@ -5894,10 +5896,18 @@ func _draw_screen() -> void:
 	if hidden > 0:
 		lines = _hide_typed(lines, hidden)      # P176: still typing
 	var white := -1
+	var vertical_word := ""
 	if not vertical.is_empty():
 		white = lines.size() + selected
 		for it in vertical:
 			lines.append(String(it))
+		# Silver Blades (game.json menus.vertical_select, main chat 262; DOSBox ECL1.33's WHAT DO YOU DO? at the Well's
+		# 4,1: SELECT lit on row 24; Talonius' Silver Blades eclmenu.pas EclVerticalMenu passes 'Select' to
+		# MenuVertical, read only). Pool's row stays empty (lab, chat 13).
+		vertical_word = String(GameData.game().get("menus", {}).get("vertical_select", ""))
+		if vertical_word != "":
+			menu = [vertical_word]
+			selected = 0
 	OverlayLook.last_view = view
 	OverlayLook.last_wild = wild
 	OverlayLook.last_overland = _vm.on_overland
@@ -5920,6 +5930,8 @@ func _draw_screen() -> void:
 	# EclParlay, read only; Pool's the same, seen in DOSBox main chat 198, 4:21's dead elf): game.json parlay_col, both 1.
 	_screen.menu_col = int(GameData.game().get("parlay_col", 0)) if _vm._menu_kind == "parlay" else 0
 	_screen.draw_walk(view, _party, lit, place, lines, menu, wild, _vm.on_overland, selected if not _busy and _door_options == "" else -1, white)
+	if vertical_word != "" and not menu.is_empty():
+		_screen.forget_menu(24)     # the list's lines take the clicks; SELECT is the keys' (S, Enter)
 	_overland_draw()
 	if _vm.white_from >= 0 and vertical.is_empty() and _message.text.begins_with(body):
 		# Chat 114 (DOSBox, 8:13's rocks): DAMAGE's hit lines are white under the script's green text. Rows as the
@@ -5949,7 +5961,7 @@ func _draw_screen() -> void:
 		# GAME.OVR 0x37CD, colour 15; the printer's own PRESS ANY KEY TO CONTINUE is colour 13 (chat 114, DOSBox: 8:13's rocks)
 		_screen.text(0, 24, prompt, 13 if prompt == EclVM.PRESS_ANY_KEY else GameScreen.WHITE)
 		_screen.update()
-	if not press24 and not note24 and _vm.row24_left != "" and (not vertical.is_empty() or (menu.is_empty() \
+	if not press24 and not note24 and _vm.row24_left != "" and ((not vertical.is_empty() and vertical_word == "") or (menu.is_empty() \
 			and who_label == "" and _vm.state not in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR, EclVM.State.INPUT, EclVM.State.MENU])):
 		# chat 114: DAMAGE's prompt left there (5:4's kitchen); chat 116: also while the script goes on with no menu
 		# (DOSBox 8:13's roof: it stays while BEFORE YOU RECOVER, KOBOLDS ARRIVE. types, until A BATTLE BEGINS...)
