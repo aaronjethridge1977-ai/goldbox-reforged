@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 219 (2026-12-15): Aeghwaet's fight 4 (blue minions) won in try 2, nobody down; his reward taken
+## Player 219 (2026-12-15): Aeghwaet's fight 4 (blue minions) won in try 2, nobody down; his reward; to the priestess
 
 - Lab `~/gbr/player_lab/p219` (p218 without logs or films; ledger `p219.csv`; estimate `est_f4_p219.txt`; log
   `fight_p219_f4.log`; films `p219/films/p219_f4_t1..2`). `fight218.py` (NOMELEE=MINION) carried over.
@@ -8766,6 +8766,27 @@ open
   the Elixirs of Youth, unidentified; taken by HALDOR, ALWYN, GARRET, TOMAS), then **the two vials** ([023B] = 1: the
   heart's wall takes 'USE POTIONS', ecl52 9B2B) and his healing services (a temple's menu; not used).
   **`p219_reward`** (12,8).
+- Out by (12,15) to the overland (16,12) (`p219_ov1612`), rested full (`p219_rested`). **Where the Heart's way is**
+  (*code*, `ecl52.txt`; block 51's terrain table 8B23): overland terrain 30+N enters block 52's region N at the
+  table 9C36/9C41/9C4C: **2 = Moander's mouth (29,7) -> (15,7)**, 3 the cult (4,2), 4 the tear duct (32,8), 5 the
+  depression (12,4), **6 the forest of Moander's hair (34,13) -> (1,15): the priestess**, 7 the Ear (27,11), 8 the
+  deep wound (21,3). Block 52's step events (id = info & 63): **18 (2,14), (5,13) and 30 (4,12), (3,15)** alternate
+  scream / pursuit ([00A0] 0 <-> 255, [00A4] counts); at [00A4] = 3 'MOANDER CULTISTS ARE FORCING THE PRIESTESS
+  TOWARD ELEMENTALS. DO YOU SAVE HER?' YES: 9 cultists (mon 84) + 3 elementals (43), then 750 XP, her story,
+  [0234] bit 64; **19 (5,14) the amphora** (after her). **21 (10,6-7) the throat**: with the amphora 'DO YOU CAST
+  THE AMPHORA INTO IT?' YES: 500 XP, [023F] bit 1 (slows the heart), blown out of the mouth; without it you get stuck.
+  **29 (8-10,5) and 22 (12,4-5): the heart's wall**: USE POTIONS (needs [023B], Aeghwaet's vials), CUT THROUGH:
+  block 53.
+- Toward the hair: **6 Bits at (26,12)** (flee failed): NESSA's Delayed Blast @group did **nothing** (all five
+  unhurt; fire), a Bit held NESSA (TOMAS's DISPEL MAGIC freed her: `dispel=TOMAS:2` worked), GARRET and NESSA died
+  in the press: reloaded `p219_rested` with a new seed. Second walk: **5 umber hulks at (31,12)** (flee failed): won
+  in try 1, nobody hurt (DBF x2 + Fireball + Ice Storm on the knot as it came, MM). `p219_ovhulks_won`, rested there
+  (`p219_rested3`), on to (34,13): 'A WOMAN'S SCREAM... DO YOU ENTER?' YES: **`p219_hair` = slot H** ((1,15) in the
+  hair, rested, full).
+- Open: walking (3,15), (2,14), (3,15) raised no text and left [00A0] = [00A4] = 0 (read with `mem.ecl`); the walker
+  may step through without the event, or the reading is wrong: Player 220 steps by hand (k.py) and reads the screen.
+- No code-change difference (no comparison with ours this run). Inbox: pools-of-darkness.md (instant spells, the
+  blue breath, Bits and fire).
 
 ## Player 218 (2026-12-15): Aeghwaet's fights 2 (Bits) and 3 (red mages) won, nobody down; fight 4 (blue minions) lost twice
 
