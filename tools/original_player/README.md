@@ -9933,3 +9933,28 @@ open
   SPELLS? (NO discards a wrong pick).
 - **Saves:** A = `gw243_sold` (Nesme (13,8), after the sales); **B = `gw243_trained`** (Yartar inn (1,9), 08:01,
   clerics 3, everyone full).
+- **Krevish died to ankhegs on the river** (Nesme (9,5), after 'ENTER NESME?' NO: 1 ankheg; it stayed 3-5 squares off
+  behind trees, out of most members' sight; Krevish (an NPC: he acts on his own; our turn never comes) went close and
+  was killed (status 6)): **reloaded B** per the reload rule. The aim list shows only foes the member can see.
+- **The river past Nesme** (*seen*): from Nesme (9,4) N to (9,3), E (10,3), (11,3), N (11,2), E to (15,2), E off the
+  page to the next page's (0,2). That page (info & 63): **Silverymoon 58 at (7,2)**, Everlund 57 at (6,5), Sundabar 56
+  at (15,4); the way (0,2) E (2,2), S (2,3), E (4,3), N (4,2), E to (7,2): 'ENTER SILVERYMOON?' YES, the deposit back.
+- **Ankhegs on the way** (3 stops: (2,2), (5,2), and in camp at (5,2)): FLEE worked twice, failed once (35%). The
+  fight (3 ankhegs, 16 HP, AC 2): Missile Toe's Sleep at the empty cell (30,9) between two of them did take (they
+  showed status 5 then 6: helpless, then dead); Sleep's MANUAL cursor on an empty cell can be cast with TARGET shown,
+  but Return there once fell back to the AIM list (cast it on the next try). The third bit Amber 28 -> 5 in one bite;
+  fighters miss AC 2 a lot. **Won, nobody dead** (~174 XP each); CLW and FIX after. Don't camp on the river: a
+  wanderer came at 04:21 (fled).
+- **Silverymoon** (ECL2 block 4, `p243/gw243/ecl2_4.txt`; event = info & 63, ON_GOTO 0-based): inn of the Downstream
+  Run **(13-15,5)/(14-15,6)** (sign (14,7)), 1 pp, rest by DAYS/ADD; hall of training sign (3,2), hall (3,3)/(8,1);
+  Miresk's magic shop sign (2,14), shop (1,15); Vault of the Sages (8,13), the librarian (8,14) (talks only after
+  [4C32] is set: 'AMANITAS ... DISAPPEARED'); the vault (event 7) locked until the same flag; Hall of Mielikki sign
+  (12,13) ('N MORE DAYS UNTIL THE FESTIVAL'), priestess (12,12); the glade (5,6)/(10,13)/(15,14) on festival days;
+  the warehouse room (7,1): the shouting man chained = **Erek** (journal #28); bandits sorting loot (a fight); the
+  bedroom of a fight (9,14). **Broadhand's forge (14,14) opens only on festival days** (every seventh day; otherwise
+  (13,14) 'DESERTED'): DISCUSS FESTIVAL -> 'SENT FROM NESME' -> 'I WAS AFRAID YOU'D NEVER COME' -> his back room
+  **(15,13), journal #33**, no fight. ('JUST CURIOUS' sends you away.)
+- **Now:** slot **C = `gw243_broadhand`** (Silverymoon (15,13), festival day, 02:29; everyone full; clerics 3, the rest
+  2; XP ~3,960 each). Coin: Sir ~208 pp + 571 gp + 65 sp. Old slot C copied to `p243/saves/slotC_before`. DOSBox :97,
+  **pid 741252** (restarted for the reload). No code-change difference. **Next:** read journal #33 (the forge's back
+  room), the librarian (8,14) and the warehouses (Erek, the bandits), accept Erek; the trolls (2,000) per 2d.
