@@ -26,6 +26,7 @@
 	"step_morale": true,
 	"step_cost_under": true,
 	"step_dearer_refused": true,
+	"door_none_keeps": true, "_door_none_keeps": "A locked door with nothing left to offer (BASH, PICK, KNOCK all gone: a wizard-locked door after a weak member's BASH, no thief, no Knock) stays a door: the original's ChangeBarrierImpassable returns at once (Talonius' Curse explore.pas, read only; Pool's clears the side's door bits, as ours did). After a step the menu comes back (main chat 263, from the desk's Shrine of Bane report; not seen in DOSBox).",
 	"arrival_view_after_init": true,
 	"deco_from_script": true,
 	"approach_sectors": true,
