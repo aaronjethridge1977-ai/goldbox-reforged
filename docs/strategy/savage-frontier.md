@@ -291,6 +291,51 @@ point. If the 75s are thousands, the casters reach Treasures' caps and the palad
 everyone ends a level or two below the caps. **One practical rule either way:** train as soon as any level is due, and
 in Treasures train straight after each 75 award (a lump that covers two levels loses the excess at the hall).
 
+## 2f. Gateway's spells: the lists, the picks, the hard fights (Guide 18)
+
+**The lists** (*book*: the Journal's spell tables; Gateway stops at 3rd level). Cleric 1st: Bless, Curse, Cure and
+Cause Light Wounds, Detect Magic, Protection from Evil and from Good, Resist Cold. 2nd: Find Traps, Hold Person, Resist
+Fire, Slow Poison, Snake Charm, Spiritual Hammer. 3rd: Cure and Cause Blindness, Cure and Cause Disease, Dispel Magic,
+Prayer, Remove and Bestow Curse. Magic-user 1st: Burning Hands, Charm Person, Detect Magic, Enlarge, Reduce, Friends,
+Magic Missile, Protection from Evil and from Good, Read Magic, Shield, Shocking Grasp, Sleep. 2nd: Detect
+Invisibility, Invisibility, Knock, Mirror Image, Ray of Enfeeblement, Stinking Cloud, Strength. 3rd: Blink, Dispel
+Magic, Fireball, Haste, Hold Person, Lightning Bolt, Protection from Evil and from Normal Missiles, Slow, and others.
+
+**How a magic-user gains spells** (*book*, the Journal): **one spell of his choice at each training**, plus any
+identified scroll he can cast, scribed into the book (the scroll is used up; Read Magic or a shop identifies it).
+Memorizing takes 4 hours plus 15 minutes a spell level, 6 hours when a 3rd-level spell is among them. Clerics have
+their whole list.
+
+**The picks at the hall** (MISSILE TOE / SNOOZELEAF), from the fights in 2d:
+
+| Training to | MISSILE TOE | SNOOZELEAF | Why |
+|---|---|---|---|
+| 3 | Stinking Cloud | Stinking Cloud | the middle game's crowd stopper (owlbears, Kraken guards, griffons) |
+| 4 | Knock | Mirror Image | Knock for Ascore's room 3 and stuck doors; the image keeps a back-rank caster alive |
+| 5 | Fireball | Hold Person | Fireball for the arena's crowds; Hold Person on Zhentil fighters and commanders |
+| 6 | Dispel Magic | Fireball | two Fireballs for the Star Mounts and the finale; Dispel against enemy buffs |
+
+Scrolls fill the rest (Charm Person, Shield, Lightning Bolt, Haste for the finale only): buy and scribe them at
+Silverymoon's and Neverwinter's magic shops when gold allows.
+
+**The hard fights and the spells for them** (working rules from Curse's card, `curse-spells.md`, until Gateway's own
+behaviour is seen: Gateway's engine is a different studio's build of the Gold Box, so each rule is checked the first
+time it matters):
+
+| Fight | Foes | Spells |
+|---|---|---|
+| Owlbears (Everlund, the Hosttower) | big, too many hit dice for Sleep | Stinking Cloud on the pack; Bless; the mages first (C10) |
+| Trolls and scrags (Silverymoon, Nesme, Luskan) | get up again | finish the fallen; Burning Hands and Fireball are fire |
+| Giant squid (the Kraken tank) | submerged: no missiles | Magic Missile and melee |
+| The Gallant Prince's undead | ghouls paralyse | clerics TURN first; Protection from Evil on the front pair |
+| Fire giants (Tuern) | 11 dice, hard hitters | Hold Person can't take them (not human); Stinking Cloud, Ray of Enfeeblement, Magic Missile |
+| The arena's three (no rest) | ogres, hell hounds, griffons | Sleep the ogres; Stinking Cloud and Fireball on the other two (the Cluebook); arrows and darts for the rest |
+| The 8 griffons | flying, many | Fireball, Stinking Cloud; the freed ogres and hound in front |
+| Black dragons (the Star Mounts) | acid breath, a line | spread out; Fireball, Magic Missile; Bless and Prayer |
+| Ceptienne with a hooded medusa | gaze turns to stone; Ceptienne casts | mirrors READY; Magic Missile on Ceptienne before her turn; Hold Person can't take the medusa |
+| Kraken mages and Zhentil commanders (the finale) | casters with a guard | hit every caster before its turn (Curse's card rule 8: one hit each, not one at a time); Hold Person on the commanders; Stinking Cloud |
+| Shambling mounds (the finale, 8 at once) | AD&D's mounds shrug off fire and grow on lightning (check the record before relying on it) | Hold Person can't take them; melee with Bless and Prayer; no Lightning Bolt until checked |
+
 ## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
 
 **No path in either game needs a thief.** Every lock, trap and climb the scripts hold, and the locked doors in
@@ -322,7 +367,7 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
    GIVE_EXP unit in DOSBox.
 2. ~~The thief check~~ (2c: no thief needed; Knock before Ascore and Waterdeep's caverns). ~~Gateway's route~~ (2d).
 3. ~~The NPCs and the firm budget~~ (2e).
-4. The late-game spell lists, game by game, against the hardest fights' foe sheets.
+4. ~~Gateway's spells~~ (2f). Treasures' late lists (4th and 5th level) against its hardest fights: before Treasures.
 5. ~~Candidate parties~~ (Jeremy chose, 2a).
 6. For the chosen party, the estimate (core principles Part II) with each member's role for every set fight that can
    stop us.
