@@ -8745,7 +8745,7 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
-## Player 239 (2026-12-16): Gateway's armory: the party armed (2a's list, 412 gp), saved `gw239_bought`
+## Player 239 (2026-12-16): Gateway's armory, the fight tables found and checked, the bandits beaten, Krevish and the Captain's job taken
 
 - Lab `~/gbr/player_lab/p239` (`gw239/`: gw238's tools; new **`shop.py`** (sel / items / back / buy N PAGE ROW
   [COUNT] / trade FROM IDX TO) and **`sel.py`** (the party list's selected name is drawn **white**, the others cyan:
@@ -8760,6 +8760,26 @@ open
   (ready), quarter staff. AC: the four in front -1, the magic-users 6. Saved from camp in slot B; copied to
   `.lab/player/saves/gateway/gw239_bought/` (CHRDATB*.SAV/.SWG/.FX, SAVGAMB.DAT; the camp's save also writes .SWG
   files, 126-315 bytes: the items).
+- **Yartar's events** (`gw239/mapdump.py`: the map and its event numbers; *code*: ECL2 block 1's ON_GOTO [4C02]
+  indexes by the event number, `tools/ecl.py dis` reads Gateway's ECL with the default table): **39 = the thugs and
+  Krevish** at (4,0), (11,2), (2,12), (11,12); 38 the bridge (7,7)-(7,8); 14 the Waterbaron (10,7)-(10,8) **pushes the
+  party back to (9,7): walk.py loops on it** (avoid 9,7 9,8 10,7 10,8); 36 'residential area', 37 nothing.
+- **The fight tables** (orig.py `gateway` fight, *code* then *seen*): by p131/scanovr.py on GAME.OVR: arena 0x814E (132),
+  count 0x8152, list 0x8153, figures 0x7FF0, cells 0x7962, ground 0x31AC, loot 0x8248; spells 100 x 41 bytes (Curse's
+  form). **Seen** (`gw239/ft.py`): our 6 + Krevish + 5 BANDITs (8 HP), names, HP, cells right; dying = status 5;
+  **asleep = effect 53** (Sleep's record byte); the loot pointer set after the fight. The aim cursor x,y is DS:0xA1C7.
+  Not right yet: the record's memorized spells (Curse's offset reads zeros), LEVELS/KIT (record 422 < Curse's reads),
+  terrain.py's ground ids (Curse's 27 = barrier floods the map with 'BLADE BARRIER' lines).
+- **fight.py on Gateway:** runs with `--party "SIR CUMFERENCE,..."` (its default is Pool's party A: without it every turn
+  'stuck'); `--ally KREVISH`. Gateway's member menu has two rows (MOVE AIM USE CAST/GUARD QUICK / DELAY VIEW SPEED END):
+  **magic-users have no GUARD** (END ends the turn). SLEEP@group aimed (22,11) for the knot at (20,12) (wasted:
+  Sleep's reach seen >= 7; its record 3 + 4 a level): aim by hand (MANUAL, cursor DS:0xA1C7) until fixed. Melee
+  with MELEE items worked; casters with darts guard unless planned.
+- **The bandits** (estimate before: Sleep both, Bless, hold; restart if a member falls first): one try, nobody hurt.
+  Missile Toe's Sleep at (20,12) slept 3 (one was already down to Krevish's arrows), the front killed the sleepers, the
+  darts the last. 12 XP each, 65 silver taken; their gear (leather, daggers, long swords) left (take rule). Krevish
+  takes and hides his share. **Krevish accepted twice and the Nesme mission accepted** (2b). Saves: slot C =
+  before the fight (12,12); **slot D = `.lab/player/saves/gateway/gw239_krevish`** (14,13 in camp, Krevish in the party).
 
 ## Player 238 (2026-12-16): Gateway's hooks (the int 16h vector), script id, bank and map id; opx and walk.py run on Yartar
 

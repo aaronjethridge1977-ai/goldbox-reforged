@@ -171,9 +171,16 @@ GAMES = {
                     # bank Curse's form: words at the far pointer DS:0x5D68 from 0x4B00 (the first of four: 2 KB,
                     # 2 KB, 1 KB, then the block's code at DS:0x5D74, ECL2 block 1's bytes from its third, seen); the
                     # 3D map's id the bank's 0x4BC5 (1 in Yartar: GEO2 block 1 in memory, seen).
-                    # Not found yet: the fight's tables (None until the first fight: the tools import).
-                    fight=dict(figs=None, cells=None, arena=None, tcount=None, tlist=None, aimed=None, ground=None,
-                               loot=None, nspells=None, spell_stride=None),
+                    # Player 239: the fight's tables, found in GAME.OVR by Player 131's instruction forms
+                    # (p131/scanovr.py): les di,[0x814E] 132 times with mov al,[0x8152] 16 (Silver 0x86CE 132 / 18):
+                    # arenaPtr, then the target count and list; les di,[di+0x7FF0] 8 (the creatures table, 1-based;
+                    # Silver 0x8571 8); the cells read by shl di,2 / mov al,[di+0x795E/F, 0x7961] 12/12/8 (x of figure
+                    # 1 at 0x7962: 0x68E below the figures, as Curse's and Silver's); the ground table shl di,2 / mov
+                    # al,[di+0x31AC] 8 (Silver 0x1A9E 8); the loot les di,[0x8248] 15 (arena + 0xFA, as Curse's and
+                    # Silver's). The spells: 100 names of 41 bytes from 'Bless' at image 0x7FDA (Curse's form, empty
+                    # slots included), the 16-byte range records after them. Clouds Curse's (unchecked).
+                    fight=dict(figs=0x7FF0, cells=0x7962, arena=0x814E, tcount=0x8152, tlist=0x8153, aimed=None,
+                               ground=0x31AC, loot=0x8248, nspells=100, clouds=(28, 30)),
                     ecl=0x5D68, ecl_base=0x4B00, block=0x9E86, geo=0x4BC5,
                     party=0x77C4, selected=0x77C0, pos=0x8500,
                     list_row0=1),
