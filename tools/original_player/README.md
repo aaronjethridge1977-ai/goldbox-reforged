@@ -8745,6 +8745,35 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 229 (2026-12-16): Arcam's trove; the Sentinel Halls' dragon and spider alarms won
+
+- Lab `~/gbr/player_lab/p229` (p228 without logs). Estimates `est_dragons_p229.txt`, `est_spiders_p229.txt`; logs
+  `fight_p229_drag.log` (lost), `_drag2`, `_spid`. k.py is `../shared/k.py` (the lab's copy has no opx beside it).
+- **Arcam's trove** ((11,14), id 38; walk.py from (13,13) by (13,14), (12,14)): potion, Eyes of Charming, Scimitar
+  +4, Cloak +3 (take.py: KELVAN, NESSA, GARRET, NESSA) and 5 jewellery (SHARE). Escape twice on the treasure screen
+  leaves it ('WANT TO GO BACK AND CLAIM IT?' YES). `p229_trove`.
+- **(11,13) W is a link to (7,13)** (and (7,13) E back to (11,13); *seen*): the middle region (rows 9-13, x 7-15, and
+  (0-2,10-12) through (15,11) E) is reached that way from Arcam's side. **The dying captive (10,13) is not**: its
+  doors lead to the west region (the cells, (6,12) and (0,13) rest squares, the cave entrance (14,5)): only by
+  going out and back in by the tunnel. Not done.
+- **Correction to Player 226's rest reading** (*code* 815F-81BC, *seen*): Arcam's death ([01A4] 255) only changes
+  [002B] (96 -> 150); the chance is 0 only when [01A6] = 255. A rest at (7,13) was broken by 2 ettins, 6 basilisks
+  and a dracolisk (reloaded: spells short). **Rested at (15,1) (id 24) unbroken.** `p229_rested`.
+- **The Sentinel Halls (block 38) are block 36's middle region** (LOAD_FILES 36: the same map), entered at (8,11)
+  from (7,11) E; block 38's step handler (81CF) reads the same squares' ids: **2 (9,10-12) the dragon alarm** (Thorne
+  dead, [019B] & 128 not set), **3 (13,10-12) the spider alarm** ([0208] 1, [01A5] & 128), 5 (2,11) the hand (Bane's
+  talisman [0245] 1: 6 walking trees + 2 Bits o' Moander, then [01A2] 1), 7 (4,12) walking into its type-1 wall: 'A
+  POOL OF DARKNESS IS REVEALED BEFORE YOU! DO YOU ENTER?' -> block 18; (8,11) into its type-10 wall: back to 36. Rest
+  breaks are Bane's minions (3 mages: Cone, Hold Monsters, Ice Storm; 2+2 fighters) or 'THEY PASS BY'; [00A4] counts
+  them (+0/1 a pass, +1 a fight) and past 3 the rests are quiet.
+- **The dragon alarm** (4 white 56, 3 blue 80, 1 red 88; around the party at once): try 1 lost (NESSA 40 down before
+  her turn, lost her cast to a hit, then died: reloaded). Try 2 with NESSA's Globe of Invulnerability + Mirror Image,
+  Resist Fire on TOMAS: NESSA DBF x2 first, fighters melee: **won, nobody down** (no treasure). `p229_dragwon`.
+- **The spider alarm** (6 enormous spiders, 8 pyro snakes, 7 phase spiders, 2 Pets of Kalistes; NESSA Mind Blank +
+  Minor Globe + Mirror Image, KELVAN Mind Blank before): NESSA had the first turn: DBF, Meteor, DBF, Meteor:
+  **won in try 1, nobody down** (no treasure). `p229_spidwon`. Rested at (13,11): one minion band (reloaded), then
+  six passes and [00A4] 4: unbroken. `p229_rested2` (full).
+
 ## Player 228 (2026-12-16): through the labyrinth; Arcam's defenders, the medusae, the chamber and two beholders won
 
 - Lab `~/gbr/player_lab/p228` (p227 without logs). New: `reach2.py X Y [TX TY] ["x,y ..."]` (like reach36.py, but
