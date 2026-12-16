@@ -106,6 +106,11 @@ var key_queue: Array = []
 var typed := KeyBurst.new()
 ## The poll's Alt-M (or 2) line: "MAGIC ON" / "MAGIC OFF" (the original's 0xBA:0x1693 note, from 0xBBD7 / 0xBBED).
 signal magic_note(text: String)
+## P202 (QoL, main chat 261): a line for the message log only, never drawn (the original prints no save): each saving
+## throw made or failed, "FAELAR SAVES VS SPELL" / "FAELAR FAILS TO SAVE VS BREATH" (main.gd _log_fight_lines).
+signal log_note(text: String)
+## The save kinds' words for log_note (the record's five saves, 0-4).
+const SAVE_WORDS := ["POISON", "PETRIFICATION", "WAND", "BREATH", "SPELL"]
 ## The computer's choice readied an item on figure i (the screen draws the turn's panel again; Combat Chat 65).
 signal weapon_readied(i: int)
 ## Whose line a message is, for the screen's sparkles (Combat Chat 52, Jeremy's troll and cloud): the figure an effect
@@ -2458,7 +2463,15 @@ func _save(m: PartyMember, kind: int, bonus: int) -> bool:
 	if magic:
 		return magic.save(m, kind, bonus, null)
 	var d := roll(1, 20, "%s saves" % m.name)
-	return d != 1 and (d == 20 or d + bonus + m.item_save + SpecialAffects.save_bonus(m, kind) >= (m.saves[kind] if kind < m.saves.size() else 20))
+	var made := d != 1 and (d == 20 or d + bonus + m.item_save + SpecialAffects.save_bonus(m, kind) >= (m.saves[kind] if kind < m.saves.size() else 20))
+	note_save(m, kind, made)
+	return made
+
+
+## P202: the log's line for a save (log_note); no draw, nothing on the screen.
+func note_save(m: PartyMember, kind: int, made: bool) -> void:
+	var w: String = SAVE_WORDS[kind] if kind >= 0 and kind < SAVE_WORDS.size() else "MAGIC"
+	log_note.emit("%s %s VS %s" % [m.name, "SAVES" if made else "FAILS TO SAVE", w])
 
 
 ## Level drain as GAME.OVR does it (overlay 0x10D7D): LevelDrain.drain (the record keeps

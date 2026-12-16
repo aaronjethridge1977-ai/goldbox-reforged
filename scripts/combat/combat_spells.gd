@@ -826,6 +826,12 @@ func _cloud_time() -> void:
 ## Saving throw for `m` against save type `kind` (0..4), with `bonus`; `caster` for
 ## Protection from Evil/Good.
 func save(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
+	var made := _save_roll(m, kind, bonus, caster)
+	c.note_save(m, kind, made)     # P202: the message log's line only
+	return made
+
+
+func _save_roll(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> bool:
 	var d := c.roll(1, 20, "%s saves" % m.name)
 	if d == 1:
 		return false
