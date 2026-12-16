@@ -326,23 +326,32 @@ No monster carries a scroll. Random treasure can hold more. A magic-user scribes
 level (2nd-level spells from magic-user 3, 3rd from 5); each spell scribed or cast leaves the scroll. Clerics already
 have their whole list: their scrolls are extra casts (USE), worth buying only with spare gold.
 
-**The magic-users' plan: train for what no scroll sells, scribe the rest** (Fireball, Slow, Mirror Image and Ray of
-Enfeeblement are on no scroll; Stinking Cloud, Knock, Dispel Magic and Haste are):
+**Standing rule (Jeremy, 2026-12-16 10:01): get each magic-user every spell in the game.** It may not be possible;
+it is the ideal. So **every scroll spell goes into both books** (buy each shop scroll twice: a scroll spell is gone
+once scribed), and **the hall picks go to spells no scroll sells**, the most useful first, the same for both.
+
+**The magic-users' plan:**
 
 | When | MISSILE TOE | SNOOZELEAF |
 |---|---|---|
-| Training to 3 (about Everlund) | **pick Stinking Cloud** | **pick Mirror Image** |
-| The Kraken complex (E), the free scroll | | **scribe Stinking Cloud** |
-| Neverwinter (F): buy the 2nd-level scroll (2,700) | **scribe Knock** (Ascore's room 3, stuck doors) | scribe Invisibility (optional) |
-| Training to 4 | pick Mirror Image | pick Ray of Enfeeblement (fire giants, the finale's ettins) |
-| Training to 5 (about the Kraken HQ and Loudwater) | **pick Fireball** | **pick Fireball** |
-| Neverwinter: buy two 3rd-level scrolls (4,050 each) once both are 5 | **scribe Dispel Magic, Haste** (Haste only when absolutely necessary) | **scribe Dispel Magic** |
+| Training to 3 (about Everlund) | pick Mirror Image | pick Mirror Image |
+| The Kraken complex (E), the free scroll | | scribe Stinking Cloud (and nothing else: Sleep and Magic Missile are known) |
+| Neverwinter (F): buy the 1st- and 2nd-level scrolls twice (8,100) | scribe Charm Person, Protection from Evil, Invisibility, Knock, Stinking Cloud | scribe Charm Person, Protection from Evil, Invisibility, Knock |
+| Training to 4 | pick Ray of Enfeeblement | pick Ray of Enfeeblement |
+| Training to 5 (about the Kraken HQ and Loudwater) | pick Fireball | pick Fireball |
+| Neverwinter again: the 3rd-level scroll twice (8,100) | scribe Dispel Magic, Haste, Lightning Bolt | scribe Dispel Magic, Haste, Lightning Bolt |
 | Training to 6 | pick Slow | pick Slow |
 
-So by the arena both carry Stinking Cloud and Fireball, one Knock; by the Star Mounts both Dispel Magic and Slow,
-Haste in one book for the finale. Lightning Bolt is left on the scroll (the finale's mounds; our own lines). Gold
-first goes to armour and missiles (2a); the scrolls cost 2,700 at Neverwinter and 8,100 on the second visit. Cleric
-scrolls: a 2nd-level one (Hold Person) before the arena if gold allows.
+**If gold runs short:** the Knock and Stinking Cloud scroll first, then the 3rd-level one, then the 1st-level one;
+one copy before two. The spare 2nd-level spell (Snoozeleaf's Stinking Cloud copy) stays on its scroll for a cast.
+Spells **known** are not spells **memorized**: the loadout for each fight still follows the fight (Haste only when
+absolutely necessary; Lightning Bolt never near our own line or the finale's mounds).
+
+**Still missing at Gateway's end** (no scroll, no pick left): Burning Hands, Reduce, Friends, Shield, Shocking Grasp,
+Detect Invisibility, Strength, Blink, Hold Person, Invisibility 10', Protection from Evil 10', Protection from Normal
+Missiles, and the rest of the 3rd level. **Treasures:** its hall picks (magic-user 7-11) and its magic shops
+(Waterdeep, Orlumbor, Neverwinter, Mirabar: stock not read yet) take them on, then 4th and 5th level; its one scroll in
+a pile (Freezefire's Lair) holds only spells above 5th.
 
 **The hard fights and the spells for them** (working rules from Curse's card, `curse-spells.md`, until Gateway's own
 behaviour is seen: Gateway's engine is a different studio's build of the Gold Box, so each rule is checked the first
