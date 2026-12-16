@@ -9958,3 +9958,32 @@ open
   2; XP ~3,960 each). Coin: Sir ~208 pp + 571 gp + 65 sp. Old slot C copied to `p243/saves/slotC_before`. DOSBox :97,
   **pid 741252** (restarted for the reload). No code-change difference. **Next:** read journal #33 (the forge's back
   room), the librarian (8,14) and the warehouses (Erek, the bandits), accept Erek; the trolls (2,000) per 2d.
+
+## Player 244 (2026-12-16): Silverymoon's hidden rooms: orcs and the two trolls won, nobody hurt; Erek joins
+
+- Lab `~/gbr/player_lab/p244/gw244` (gw243's tools); estimates in `gw244/README.md`; saves in `p244/saves/` (old
+  slots D, E, F, G copied to `slotX_before` first). Journal text: `/mnt/d/ai_projects/goldbox-reforged/.lab/books/
+  Gateway to the Savage Frontier/Journal.txt` (#33 Broadhand: Amanitas at the Vault of the Sages; don't say we're Banites).
+- **Silverymoon's events** (ECL2 block 4; the map's `info & 63` is the event; 56-63 are the 120-127 specials):
+  librarian (8,14) event 26 ('OH DEAR ... AMANITAS ... DISAPPEARED', journal #16; [4C32] = 0 is the case that talks,
+  set later by the Card, which also opens the vault); the bloody bedroom (9,14) event 32, journal #15 ('ENWNWN ... knock
+  on hidden door to the right'); **the secret door (2,0) facing E: LOCKED, BASH opened it at once** (event 13 at
+  (3,0), the dark corridor); **(5,0) event 122: 5 orcs** (4 HP, AC 6); (8,0) event 121: **the trolls**; **(7,1)
+  event 39: Erek** (from (8,1) facing W: LOCKED, BASH, then the text; ACCEPT HIM: NPC 62, AC 3, 24 HP); event 120
+  (10,1) the bandits ([4C0B]), not done yet. Erek's event exits if [4C21] is set; the trolls' event exits once Erek is
+  freed ([4C28]): **do the trolls first** or their 2,000 XP is lost.
+- **Orcs (5,0):** Snoozeleaf's Sleep (MANUAL, cursor on the knot) slept 3 of 5 **and Anna** (in the 3x3, next to them:
+  the AIM panel showed ANNA THEMA (ASLEEP)); melee finished them; 17 XP each, 9 pp; CONTINUE BATTLE? NO when only
+  sleepers are left. Rested in the corridor (4 h 15) to get the spells back.
+- **Trolls (8,0), the cluebook's 22** (2 trolls, 36 HP, AC 4, 2x2 each; door save slot E `gw244_trolldoor`): they
+  came to us; front column x=28 (Sir, Hal, Anna), Amber's Bless, both magic-users' MM and then darts on the same
+  troll, everyone on troll B first. **A troll didn't regenerate while standing** (22 -> 13 -> 7 held over rounds;
+  +3 once, 5 -> 8); each fell at 0 (status 4/5); **Hal stepped onto the first fallen one's square, Amber onto the
+  second's**; CONTINUE BATTLE? NO with both down: **won, 603 XP each, 69 pp + 1 jewelry** (not appraised yet). Sir
+  28 -> 18, Hal 22, Anna 21; nobody down. Combat keys: `m` + arrows moves, the next arrow into a foe attacks; Return
+  ends the move and keeps the square (Escape undoes it); `d` delays.
+- **Saves:** D = `gw244_corridor` (3,0), E = `gw244_trolldoor` (7,0), F = `gw244_trolls` (8,0, after the win),
+  **G = `gw244_erek`** (7,1, Erek in the party, 08:06). DOSBox :97 pid 741252 (still running). No code-change difference.
+- **Next:** heal (FIX), appraise the jewelry (Miresk's or Vilriel's shop), the bandits (10,1) (estimate first),
+  train Krevish (fighter 4,001: he's past it) and check the others (~4,580 XP each; magic-users at 5,001), then
+  Everlund for Amanitas (Erek's journal #28).
