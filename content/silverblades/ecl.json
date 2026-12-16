@@ -41,6 +41,8 @@
 	"rules": {
 		"refresh_reads_wall_ahead": true,
 		"figure_same_head_not_redrawn": true,
+		"refresh_clears_picture": true,
+		"_about_refresh_clears_picture": "Main chat 263 (DOSBox, the Well's DUCK, ECL1.33 8965-89B1; Talonius' Silver Blades eclvm.pas EclCall, read only): the refresh CALL clears the picture flags when it redraws, so a figure at distance 0 after it draws its picture even with the last head (Curse's keeps them).",
 		"pic_own_disk": true,
 		"encounter_figure_no_picture": true,
 		"return_exits": true,
