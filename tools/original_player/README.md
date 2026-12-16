@@ -9865,3 +9865,42 @@ open
   Missile + Sleep, clerics Bless, CLW x2, Prot. from Evil). DOSBox on :97, **pid 534486** (restarted by the reload).
   XP ~3,255 each. **Next:** the temple: SEARCH at (10,5) for the passage north, the estimate in this README before
   (10,3), rest at the inn (14,5) between the temple's fights; stop and report after the familiar face (9,1).
+
+## Player 242 (2026-12-16): the Banite temple won, three set fights, nobody lost; the clue (journal #31)
+
+- Lab `~/gbr/player_lab/p242/gw242` (gw241's tools). New: `nextturn.sh` (whose turn + menu), `melee.sh any` (AIM,
+  TARGET the first awake foe at RANGE = 1, else the first sleeper; skips party names: a first version hit ATTACK ALLY
+  and was answered NO), `step.sh` (one turn: casters END, the rest melee.sh), `aimawake.sh NAME`, `sleepers.sh`
+  (AIM list with (ASLEEP)). Estimates in `gw242/README.md` (written before each door). Saves in `p242/saves/`.
+- **The passage** (*seen*): SEARCH mode, at (10,5) facing N: a few turns/bumps, then 'KREVISH HAS FOUND A SECRET
+  PASSAGE TO THE NORTH' (*code*: ECL2 block 3, 98AD: each member rolls on search, events 97-100). LOCKED: BASH by the
+  selected member (Sir; in the area menu Down from Krevish wraps to Sir): 'THE SECRET DOOR GIVES WAY' -> anteroom (10,4).
+- **Saves:** Gateway has 10 slots (A-J), all used: old A and B copied to `p242/saves/slotA_before`, `slotB_before`.
+  A = `gw242_door3` (8,1), **B = `gw242_face`** (10,0, after the temple). Gateway has no load in camp: `orig.py stop`,
+  `start`, Return, PLAY, LOAD SAVED GAME (Down Down Return), letter, BEGIN ADVENTURING (Down x5 from MODIFY), ~60 s.
+- **(10,3) lizard men and orcs** (2 lizard men 13 HP AC 5, 3 orcs 4 HP, adjacent at once). Estimate: Sleep the knot.
+  Snoozeleaf's Sleep on a lizard man: 4 of 5 asleep, none of ours (Sleep doesn't touch the party); Missile Toe's MM on
+  the awake orc. **Won in 2 rounds, nobody hurt, 45 XP each, 86 gp + 6 pp.** One try.
+- **Resting inside the temple works** (*seen*: camp at (7,1), 4:15, no 'MOVE ALONG', no wanderer); the inn (14,5) too
+  (1 pp, from the selected member).
+- **(7,1) 'this room isn't empty'** (2 orcs, 2 Banite clerics 8 HP, 7-9 squares off in a 3x2 knot). One Sleep on the
+  second ORC in the NEXT list (the knot's middle) slept all four; the front walked over; Krevish's bow killed one cleric.
+  **Won, nobody hurt, 44 XP each, 86 gp + 4 pp.** One try.
+- **(9,1) the familiar face** (11 foes: 4 lizard men along our front, 3 Banite clerics, 4 orcs behind; no leader figure:
+  the cleric dies in the text after). **Aiming an area spell at a cell: AIM, MANUAL, the cursor starts on the nearest
+  foe; arrows move it; the panel names what's under it; read the screenshot** (cells ~24 px). Sleep at (28,14) (6
+  foes) then (31,14) (4): 9-10 of 11 asleep, ours untouched. Fighters missed AC 5 often; ~4 rounds. **Won: first try
+  Hal -3; the replay (below) nobody hurt; 369 XP each, 300 gp + 7 pp, a RING, 20+ armour/weapons.** Then 'WITH HIS
+  DYING BREATH, THE BANITE CLERIC SETS FIRE...' journal **#31** (the clue); (10,0) journal #34.
+- **The replay** (the Lead's 12:11 note: sell everything): the first win left the mundane items; reloaded A (door,
+  8,1) and won again to take them all: Sir 13 items (encumbrance 2,733, movement still 6), Hal 8, Amber 8 + the ring.
+  The first two fights' items were left (before the note).
+- **Krevish's conduct:** 'KREVISH TAKES AND HIDES HIS SHARE' after every fight (3 of 3); he shot well (one cleric).
+- **Grade (2b items 5-6, questions):** passage by SEARCH (yes, Krevish), bash (Sir, first try); estimates written before
+  each door (3); Sleep the knots (worked every time: 4/4, 4/4, ~10/11); C10 strike the clerics (they slept: killed first
+  in (7,1)); Hold Person back: not available (clerics level 2). Tries: 1, 1, 1 (+1 replay for the loot). Nothing lost.
+- **Now:** slot **B = `gw242_face`** (10,0), 20:5x, everyone full (Sleep, MM spent by one magic-user each: rest first); XP ~3,761 each (Sir); Sir holds 34 pp +
+  534 gp (party coin ~ 870 gp + others' change); unsold: ~5 banded, chain, ~10 long swords, shields, maces, slings,
+  leather, the ring (Amber; unidentified). DOSBox :97, **pid 585056**. **Next:** sell it all at the Palisade Weaponry
+  (13,8)/(14,8), have the ring appraised/identified if a shop offers it, count gold against 1,000 a level; then the
+  Lead's 12:11 checkpoint (edit only the shortfall, logged). No code-change difference.
