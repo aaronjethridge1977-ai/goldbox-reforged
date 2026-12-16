@@ -2410,6 +2410,12 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false, d20: int = 0) -> void
 				t.down = true
 				message.emit("%s IS KILLED" % tm.name)
 				_went_down(j)
+	if am.has_affect(SpecialAffects.SB_TOUCH) and not t.down:
+		# Silver Blades' cockatrice (its own 65, conditions 2 and 3: any hit; Talonius' Silver Blades effhndlr.pas
+		# EffFleshToStone, read only): the target saves vs petrification (+0) or IS TURNED TO STONE. DOSBox (Combat 174,
+		# Marcus' pets, combat174/sb/op/m1_6): COCKATRICE's panel, GARRET / IS TURNED TO / STONE.
+		if not _save(tm, 1, 0):
+			stone(j, "IS TURNED TO STONE")
 	if _hit_has(am, allowed, 0x4D) and int(combatants[i].get("gripping", -1)) < 0 and not t.down \
 			and tm.stats[0] < 19:
 		# A giant mantis grips anyone with STR under 19 ("IS HELD FAST", GAME.OVR 0x10590).
@@ -4052,12 +4058,12 @@ func _went_down(j: int) -> void:
 
 
 ## Turns `j` to stone (status 7), as the original's kill routine (0xECB3) does.
-func stone(j: int) -> void:
+func stone(j: int, words := "IS STONED") -> void:
 	var t: Dictionary = combatants[j]
 	var tm: PartyMember = t.who
 	if tm.status in [PartyMember.STATUS_DEAD, SpecialAffects.STONED, SpecialAffects.GONE]:
 		return
-	message.emit("%s IS STONED" % tm.name)
+	message.emit("%s %s" % [tm.name, words])
 	tm.status = SpecialAffects.STONED
 	tm.hp = 0
 	t.down = true
@@ -4292,6 +4298,14 @@ func _act_powers(i: int) -> void:
 			stone(victim)
 		if c.down:
 			return
+	if m.has_affect(SpecialAffects.SB_GAZE):
+		_sb_gaze(i)
+		if c.down:
+			return
+		j = int(c.get("target", -1))
+		if j < 0 or j >= combatants.size() or combatants[j].down:
+			return
+		t = combatants[j]
 	if m.has_affect(0x100 + 131):
 		# Curse's hell hound (effect 131; Combat Chat 92: Talonius' Curse magic.pas EffBreatheFireAdjacent, read only;
 		# not yet seen in DOSBox): a target pick as for spell 65, then d100: over 50 nothing; else a target beside it
@@ -4469,6 +4483,32 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 	rec.value = int(rec.value) - 1
 	c.moves = 0
 	c.attacks = 0
+
+
+## Silver Blades' petrifying gaze (its own 58; Talonius' Silver Blades effhndlr.pas EffPetrifyingGaze, read only), run
+## with the turn's other condition-14 powers: a target picked as spell 61's, an enemy only, else nothing; "GAZES...";
+## when the gazer holds 59 and the target 72 (a readied mirror's marker) "REFLECTS IT!" and the gazer is the one who
+## saves; a failed save vs petrification (+0) "IS TURNED TO STONE". DOSBox (Combat 174, main 263's save F, Marcus'
+## pets; lab combat174/sb/op/m1_1, m1_2): MEDUSA / GAZES... on its own panel, then TOMAS / IS TURNED TO / STONE on the
+## view moved to him; a gaze saved against prints nothing more (m1.log 10.27, 13.91). The flown picture (COMSPR 18) not
+## drawn yet.
+func _sb_gaze(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	c.target = -1
+	var rng := magic.spell_range(i, 61) if magic != null else -1
+	if not find_target(i, false, rng) or not _enemy_of(c, int(c.target)):
+		c.target = -1
+		return
+	var j: int = c.target
+	var t: Dictionary = combatants[j]
+	message.emit("%s GAZES..." % m.name)
+	var victim := j
+	if m.has_affect(SpecialAffects.SB_REFLECTABLE) and (t.who as PartyMember).has_affect(SpecialAffects.own_id(72)):
+		message.emit("%s REFLECTS IT!" % t.who.name)
+		victim = i
+	if not _save(combatants[victim].who, 1, 0):
+		stone(victim, "IS TURNED TO STONE")
 
 
 ## Curse's aimed paralysing gaze (effect 126, the dracolich's; Talonius' Curse magic.pas EffAimedParalyzingGaze, read
