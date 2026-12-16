@@ -8777,7 +8777,17 @@ open
   way back is S): crawlers killed, then TOMAS feared off and disintegrated: reloaded, rested again (`p228_rested2`).
 - (13,15): a wandering band (2 medusae, 2 dracolisks, a beholder): **won, nobody down** (3,567). **(13,14) the
   skulking beholder: won in try 1, nobody down** (2,400): 'FAR OFF, ARCAM'S UGLY ORB DRIFTS INTO AN ARCHWAY',
-  [019F] 0, [01A4] 39. **Slot H = `p228_skulkwon`** ((13,14) facing N).
+  [019F] 0, [01A4] 39 (`p228_skulkwon`).
+- **The duel** ((13,13) W onto (12,13); estimate `est_duel_p228.txt`; NESSA's Mind Blank on HALDOR, GARRET, KELVAN
+  before): the death tyrant next to ALWYN, the elder orb (75) next to GARRET. Both clerics TURN (the tyrant fled,
+  st 3), HALDOR and KELVAN MV beside the orb, melee: **won in try 1, nobody down** (3,000 XP). Keep answering YES to
+  CONTINUE BATTLE until the orb is dead; with only the turned tyrant left, NO still counts as won. **[01A4] 255: Arcam
+  is dead**, 'THE TYRANT'S GREAT EYE GAZES ON HIS OWN RUIN.' **Slot H = `p228_arcamdead`** ((13,13) facing W).
+  Ended at the context line.
+- Next: Arcam's treasure trove (11,14) / (11,15) (id 38: 'ARCAM'S TREASURE TROVE!'); the dying captive (10,13) (id 30,
+  journal 18, a treasure: not reachable from this side by reach2.py: check); rest (chance 0 now Arcam is dead); then
+  the Sentinel Halls (block 38, id 13 at (8,11)) or out.
+- **A difference that needed a code change: no** (no comparison with ours).
 
 ## Player 227 (2026-12-16): the Chancellor's hall won (mercenaries, then the lich at once), nobody down; trained in Mulmaster
 
