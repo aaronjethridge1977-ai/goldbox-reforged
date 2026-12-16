@@ -8745,6 +8745,40 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 227 (2026-12-16): the Chancellor's hall won (mercenaries, then the lich at once), nobody down; trained in Mulmaster
+
+- Lab `~/gbr/player_lab/p227` (p226 without logs or films). Estimate `est_hall_p227.txt`; logs `fight_p227_merc.log`,
+  `fight_p227_lich.log`.
+- **Rested at (1,3)** (rest.py: unbroken; NESSA's 9th-level slots were already full: nothing by hand).
+- **The hall can't be avoided** (*code* and *seen*): Player 226's avoid route doesn't exist. (0-2,4) and the tunnel
+  open only from (2,6), and (2,6) only from (3,6) (id 22) or (2,7) (id 3), which is reached only from (3,8) (id 22)
+  ((2,9) opens N only). Walked into (3,4) W and (3,5) W in the game: walls (type 5).
+- **Keys** (*seen*): in Pools the arrows turn and step only in MOVE mode (`m`, bar 'EXIT'); on the walk menu they do
+  nothing (walk.py presses M first). `e` on the walk menu is ENCAMP; Return is MOVE. **LOOK (`l`) re-runs the square's
+  event with [0032] 0.** The tunnel (0,3) fires only when you walk into its W side (wall type 1): the on-move handler
+  copies [0032] (the wall type walked into, set only during the step) into [009D] and needs 1 (`m`, face W, Up at
+  (0,3)); stepping N onto (0,3) does nothing.
+- **The hall** (from (4,5) S onto (4,6); `p227_hallgate`, buffed NESSA Mirror Image + Shield, KELVAN Mirror Image):
+  'YOU WITNESS A SPECTACLE', journal 39, 'OUR HEROES OF THE ARENA. WE HAVE A TASK FOR YOU', then the fight at once.
+  **27 men** (2 rogues 47 HP, 10 dark warriors 80, 12 master thieves 79, 3 dark lords 102) in rows 13-16 against our
+  knot in rows 11-12, adjacent. NESSA 2 Fireballs (the first took the 27 to 30-31 HP each and killed 6) and 2 Ice
+  Storms, KELVAN MM, the clerics' Prayer + Hold Person, the fighters holding the line: **won, nobody down** (NESSA
+  48/70). Treasure plain gear (left). **Then 'THE CHANCELLOR COVERS ARCAM'S RETREAT!' at once** (the 50%): lich 104,
+  2 iron golems 80, 5 great margoyles 54, 6 margoyles 27, adjacent again. ALWYN's Cure Critical took NESSA over 60 (PW
+  Kill) first; **NESSA's Delayed Blast on the lich's square killed the lich and most margoyles in one cast**;
+  fighters on the golems: **won, nobody down** (ALWYN 27/102 at worst, Healed). 14,632 XP each; GARRET took the
+  Quarter Staff, Long Sword, Cloak (block 36's item ids 48, 156, 154: unidentified). 'ARCAM HAS FLED TO THE SOUTH!'
+  [01A7] 2, [019B] 1: the hall is quiet now. `p227_hallwon` (4,7).
+- Treasure screens (*seen*): **Down on VIEW TAKE POOL SHARE EXIT selects the next member** (End does nothing); T on
+  the list is refused silently for HALDOR (load).
+- **Out and trained**: (0,3) W 'THIS WAY LEADS TO THE SURFACE' YES -> block 17 (35,11) ('DO YOU ENTER?' NO);
+  `ovto17.sh 33 11`: Mulmaster (MOVE ON at the gate). The clerk is id 17 at (7,1) entered facing W (from (8,1));
+  bribe YES (100 platinum) only talks: **the hall is id 18 at (6,0)** (8A14, [0032] 0, no bribe flag checked):
+  walk.py there opens the menu. `train.py`: HALDOR 27, ALWYN 29, GARRET 29, TOMAS 29 (`p227_trained`). The inn
+  (13,5), 10 platinum, rest: full; the clerics' 3 new 7th-level slots: TOMAS Restoration, Resurrection, Destruction;
+  ALWYN Restoration x2, Destruction (fill2.py, rested again). **Slot H = `p227_inn`** ((13,5) Mulmaster, full).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 226 (2026-12-16): the Cave of the Beholder
 
 - Lab `~/gbr/player_lab/p226` (p225 without logs or films; ledger `p226.csv`). Listings `ecl36.txt` (the cave),
