@@ -1061,6 +1061,12 @@ func shoot(i: int, j: int) -> void:
 			a.ctr2 = maxi(int(a.get("ctr2", 0)) - 1, 0)
 		else:
 			first_shots += 1
+		# The shot's item for its target's weapon tests (banish, weapon resistance, magic weapons only): the readied arrows or
+		# quarrels (the stack, whatever its count), a thrown weapon itself, else the launcher (a sling): both rebuilds'
+		# FindDamagingWeapon / FindDamagingRangedWeapon (Talonius' Pool v1.3 and Curse, read only). Ours took the launcher
+		# for every shot but a stack's last (use_shot returns the item only when it is gone): P213, the queen's Blessed
+		# Crossbow Bolts (type 28, word 135, 8 in the stack) didn't banish the rakshasa and hurt it as the Crossbow +5.
+		var shot_item: GameItem = am.ammo
 		var gone: GameItem = null if volley or second else _spend_shot(am)
 		var need: int = am.thac0 - ac - bonus
 		need -= SpecialAffects.hit_bonus(am, tm)
@@ -1078,7 +1084,7 @@ func shoot(i: int, j: int) -> void:
 			var dice: Array = am.base_damage_2 if second else (am.damage_large if tm.is_large() else am.damage)
 			var dmg := maxi(roll(dice[0], dice[1], "%s damage" % am.name) + int(dice[2]), 0)
 			var imaged: bool = magic != null and magic.image_die(tm)
-			var weapon: GameItem = gone if gone != null else am.readied_weapon(types)
+			var weapon: GameItem = gone if gone != null else (shot_item if shot_item != null else am.readied_weapon(types))
 			if _banished(i, j, weapon, how):
 				if gone != null and types != null:
 					am.recalculate(types)
