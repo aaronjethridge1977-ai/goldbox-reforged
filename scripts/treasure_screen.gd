@@ -649,6 +649,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	# TAKE: MONEY ITEMS EXIT the same, but Right (scan code 0x4D, the letter M) is MONEY; the LOOT list (ITEMS: TAKE
 	# EXIT) takes Enter for its lit word, and Left / Right don't move its light (main chat 90, DOSBox at 8:27 after
 	# check 100's kobolds, check 299).
+	# Curse (game.json loot enter_takes_lit): Enter at VIEW TAKE POOL ... and at TAKE: takes the lit word, as its letter
+	# (Talonius' Curse postcbt.pas LootMenu / LootTakeMenu, menucore.pas MenuHorizontal, read only; DOSBox main chat 261,
+	# check 1076's start: Enter on the lit VIEW opened the sheet, data/c261/ctr/t4.png, t7.png; on TAKE's lit ITEMS the
+	# list, t10.png). Left / Right, comma / period and the rest as Pool's (scan codes as letters).
+	if _mode in ["menu", "take"] and key in [KEY_ENTER, KEY_KP_ENTER] and not _vault and not items.is_empty() \
+			and bool(_layout().get("enter_takes_lit", false)):
+		key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
 	if _mode in ["menu", "ask_exit", "take"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT] \
 			or (_mode == "items" and key in [KEY_LEFT, KEY_RIGHT]):
 		if _mode == "take" and key == KEY_RIGHT:
