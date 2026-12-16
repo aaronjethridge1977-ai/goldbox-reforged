@@ -166,7 +166,15 @@ GAMES = {
                     # 18 and 100 at +0x11/+0x1D, max HP +0x78, HP +0x1A4, XP 3,000 at +0x127, AC 10 as 50 at +0x124)
                     # the square and facing DS:0x8500 (x, y, facing 0/2/4/6 = N/E/S/W as Curse's: (1,10) E -> 2 after a
                     # turn; (0,10) after a step W; no other copy of the square changed, so no word bank as Curse's).
-                    # Not found yet: the script id, the scripts' bank, the 3D map's id, the fight's tables.
+                    # Player 238: the script id DS:0x9E86 (the loader's constant stores, GAME.OVR 0x4832 'c6 06 86 9e
+                    # 52', 0x4839 '... 01', 0x1DAF0 '... 63': blocks 82, 1, 99 of ECL2/ECL5; 1 in Yartar); the scripts'
+                    # bank Curse's form: words at the far pointer DS:0x5D68 from 0x4B00 (the first of four: 2 KB,
+                    # 2 KB, 1 KB, then the block's code at DS:0x5D74, ECL2 block 1's bytes from its third, seen); the
+                    # 3D map's id the bank's 0x4BC5 (1 in Yartar: GEO2 block 1 in memory, seen).
+                    # Not found yet: the fight's tables (None until the first fight: the tools import).
+                    fight=dict(figs=None, cells=None, arena=None, tcount=None, tlist=None, aimed=None, ground=None,
+                               loot=None, nspells=None, spell_stride=None),
+                    ecl=0x5D68, ecl_base=0x4B00, block=0x9E86, geo=0x4BC5,
                     party=0x77C4, selected=0x77C0, pos=0x8500,
                     list_row0=1),
 }

@@ -70,9 +70,29 @@ HOOKS = {
                   pollflag=0x880E,
                   readcall=(0x670, 0x1E6, 0x741, 0x30D),
                   pollread=(0x670, 0x19B, 0x741, 0x30D), pollread_enter=False),
+    # Player 238, Gateway to the Savage Frontier (re/gateway_game.img: GAME.EXE unpacked; GAME.OVR, Turbo Pascal 6
+    # overlays, FBOV): the key routine is not in the root but in an overlay (GAME.OVR 0x540BB, push bp / mov bp,sp /
+    # mov ax,0x0C / call StackCheck / sub sp,0x0C; its 0x13 test at 0x54125; the demo flag DS:0x5D8C, then key 0;
+    # the mouse flags DS:0xA1B0 / 0xA166), and it takes keys by its own BIOS calls, not Crt's: the key wait
+    # (0x53E9B) loops on the input poll (0x53DCD), which asks int 16h ah=1 (0x54341) and reads by ah=0 (0x54338).
+    # Overlay code moves and is reloaded from GAME.OVR, so a patch there would not last: the hook sits on the int 16h
+    # vector instead (the stub chains to the old handler, kept at 0x30:0xF0). ah=1/0x11 counts a poll; ah=0/0x10
+    # counts BIN before and READS after (the key in KEY). Every call records the int's return (CS:IP) and the four
+    # far returns up the BP chain (0x30:0xD0..0xE3); Keys.read takes as the poll's site the first return outside the
+    # int's own segment (the key unit's caller: the screen). Every wait is a poll (no GetKey enter/leave).
+    "gateway": dict(int16=bytes.fromhex(
+        "1e505356be30008ede80fc01741180fc11740c80fc00741080fc10740beb2fff060a00e83100eb26fe061000e828005e5b581f9c2e"
+        "ff1ef0001e50b830008ed85850a20800fe060900581fca02005e5b581f2eff2ef00089e3368b770a8936d000368b770c8936d20089"
+        "eb368b77028936d400368b77048936d600368b1f368b77028936d800368b77048936da00368b1f368b77028936dc00368b77048936"
+        "de00368b1f368b77028936e000368b77048936e200c3"), demoflag=0x5D8C),
 }
 H = HOOKS[orig.GAME_NAME]
-GETKEY, KEYPRESSED = H["getkey"], H["keypressed"]
+INT16 = H.get("int16")
+GETKEY, KEYPRESSED = H.get("getkey"), H.get("keypressed")
+# Gateway: the key wait's return from its poll (GAME.OVR 0x53EAD), as an offset in the key unit's segment (the int
+# 16h poll's return, IP 0x5BA, is GAME.OVR 0x54347: the segment starts at 0x53D8D)
+KEYWAIT = 0x120
+CHAIN, OLD16 = 0xD0, 0xF0       # Gateway: the int's return and four frames' far returns; the old int 16h vector
 
 
 def _jmp(off, seg):
@@ -169,6 +189,8 @@ def _expected(load):
 
 
 def installed(mem):
+    if INT16:
+        return struct.unpack("<HH", mem.lin(0x58, 4)) == (CODE, SEG)
     s, o, code0 = GETKEY
     return mem.lin((mem.load_seg + s) * 16 + o, 1) == b"\xEA"
 
@@ -176,6 +198,13 @@ def installed(mem):
 def install(mem):
     if installed(mem):
         return False
+    if INT16:                   # Player 238, Gateway: the int 16h vector -> the stub, the old vector kept
+        assert mem.lin(0x300, 0x100) == bytes(0x100), "vectors C0-FF in use"
+        assert CODE + len(INT16) <= CHAIN
+        mem.wlin(SEG * 16 + OLD16, mem.lin(0x58, 4))
+        mem.wlin(SEG * 16 + CODE, INT16)
+        mem.wlin(0x58, struct.pack("<HH", CODE, SEG))
+        return True
     for s, o, code0 in _expected(mem.load_seg):
         cur = mem.lin((mem.load_seg + s) * 16 + o, len(code0))
         assert cur == code0, "unexpected code at %x:%x: %s" % (s, o, cur.hex())
@@ -200,6 +229,17 @@ class Keys:
         key = b[KEY]
         polls, pip, pcs = struct.unpack_from("<3H", b, POLLS)
         bip, bcs = struct.unpack_from("<2H", b, BCALLER)
+        if INT16:               # Gateway: the poll's site, the first far return outside the int's own segment
+            ch = struct.unpack("<10H", self.mem.lin(SEG * 16 + CHAIN, 20))
+            pcs, pip = ch[3], ch[2]
+            for i in range(2, 10, 2):
+                if ch[i + 1] != ch[1]:
+                    pcs, pip = ch[i + 1], ch[i]
+                    break
+            bcs, bip = pcs, pip
+            if ch[3] == ch[1] and ch[2] == KEYWAIT:     # the poll's caller is the key wait's loop: GetKey waits
+                return {"enter": 1, "leave": 0, "waiting": True, "caller": (pcs, pip), "key": key, "polls": polls,
+                        "pcaller": (pcs, pip), "reads": b[READS], "bioswait": False, "bcaller": (bcs, bip)}
         return {"enter": enter, "leave": leave, "waiting": enter != leave, "caller": (ccs, cip),
                 "key": key, "polls": polls, "pcaller": (pcs, pip), "reads": b[READS],
                 "bioswait": "biosread" in H and b[BIN] != b[READS], "bcaller": (bcs, bip)}
