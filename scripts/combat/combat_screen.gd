@@ -2774,6 +2774,7 @@ var _use_items: Array[GameItem] = []    # kept for the developer layout (empty)
 ## USE: the items page on grey (READY lit); USE there on a readied item that casts a spell
 ## (potion, wand, scroll...) aims it as CAST does, spending the item's charge.
 func _start_use() -> void:
+	_recount_after_sheet = true
 	_sheet.open_combat(_party_view(), _active_index(), "use", 0)
 	_sheet.no_use = _no_items_now()
 
@@ -2808,10 +2809,17 @@ func _active_index() -> int:
 	return 0
 
 
+## VIEW or USE opened the sheet: its close works out the member's attack count again (Combat.recount_attacks; P207).
+var _recount_after_sheet := false
+
 func _after_sheet() -> void:
 	if _combat != null:
 		for c in _combatants:
 			(c.who as PartyMember).recalculate(_types)
+		if _recount_after_sheet and _combat.active >= 0 and _combat.active < _combatants.size() \
+				and not _combatants[_combat.active].get("down", false):
+			_combat.recount_attacks(_combat.active)
+	_recount_after_sheet = false
 	_refresh()
 
 
@@ -3770,6 +3778,7 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 				_move_start = {"cell": mc.cell, "moves": mc.moves, "dir": mc.dir}
 			_refresh()
 		"VIEW":
+			_recount_after_sheet = true
 			_sheet.open_combat(_party_view(), 0, "view", _pick)
 			_sheet.no_use = _no_items_now()
 		"AIM":
