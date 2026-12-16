@@ -8745,6 +8745,42 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 217 (2026-12-15): Aeghwaet found; his wound's fight 1 (8 Bane minions) won in try 2; fight 2 (Bits) lost twice
+
+- Lab `~/gbr/player_lab/p217` (p216 without logs or films; ledger `p217.csv`; estimates `est_min8_p217.txt`,
+  `est_bits_p217.txt`; logs `fight_p217_*.log`; films `p217/films/` (min8 t1-t2, bits t1-t2)). Fixed in the lab copy:
+  the `*.sh` called a lab `k.py`/`campcast.py` that no longer import (now `../shared/`); `ov_to.sh X Y [avoid]`: the
+  overland walk with FLEE (ov_ear.sh with a target).
+- **Where Aeghwaet is** (*code*, `ecl52.txt`, `ecl51.txt`): block 52 holds the Ear, the cult and the wounds as regions
+  ([0x224]); overland terrain 31 at **(15,13)** ('A GREAT WOUND...') enters **region 1**. Aeghwaet is the young man at
+  **(12,12)** (id 11, 8BF0): YES = 200 XP each and 0x232 bit 128. **He asks for four fights, in a fixed order by the
+  count done (0x233), not by square**: squares (6,11), (11,10), (10,15), (14,13) (ids 14-17, one-shot by bit in 0x239);
+  monster tables 9C1E..: **1) 6 black Minions of Bane (mon 8, 36 HP, casters) + 2 red (mon 10, 54)**; **2) 4 large
+  Bits 81 + 2 Bits 63**; **3) 8 Red Mages + 4 Earth Elementals**; **4) 4 blue Minions (mon 9, 45: return double damage
+  to strikers; no melee) + 3 Earth Elementals**. 150 XP each a fight. When 0x239 = 30, (12,8) gives his reward (the
+  potions for the Heart). Leaving region 1 meanwhile: 'DON'T LEAVE!... ARE YOU TRULY LEAVING?' YES leaves, no loss.
+  **No REST or FIX in the wound** (camp SAVE VIEW MAGIC ALTER EXIT), nor on the overland site square (15,13): **rest at
+  (16,12)** (one step UR), worked unbroken (585 min).
+- Overland from the Ear (`p217_earout`): FLEE failed; 6 Bits at (20,11) stoned/killed NESSA and KELVAN (reloaded, new
+  seed); then 4 Bane minions at (19,11): DBF killed two, ALWYN dying (bandaged by KELVAN: BANDAGE showed in his menu
+  though not adjacent), two fled: won (`p217_ovmin_won`), rested there (`p217_ovrested`). `p217_aeghwaet` at (12,12).
+- **Fight 1 (14,13), from (14,12) facing S** (`p217_door1b`: NESSA Mirror Image + Shield, ALWYN Prot. Evil 10',
+  TOMAS Prayer): we start in a corner pocket (walls N), six blacks in a row adjacent S of the front row, the reds
+  behind. Try 1: **Slay Living does nothing (minions ignore death magic)**; ALWYN fell in round 1, everyone else
+  -70 to -99 (their spells and breath): restarted (the round-1 rule). **Try 2 won, nobody down**: blows on the row,
+  **NESSA's DBF @AT:29,16 behind the row** (killed the two blacks at 28-29,13; the reds are fire-immune: 0),
+  TOMAS's Blade Barrier @AT:24,13 on the W end, Hold Monsters held a red, the fighters cut it; ALWYN healed himself
+  (Heal) at 10. **`p217_fight1_won`** (14,13).
+- **Fight 2 (10,15), from (9,15) facing E** (`p217_door2b`: Mirror Image + Shield, Prayer): a band with a wall S;
+  ours at (23-27,11-13), the Bits all E in one knot, large B and A adjacent to HALDOR and ALWYN. **Cone of Cold has no
+  line** (NESSA at 25,13 boxed behind ALWYN and HALDOR: `@group` exits the aim, the spell kept), Ice Storm hits one
+  or two. Try 1: KELVAN (MELEE) walked into the knot, 118 -> dead in one round; try 2 (all holding): **ALWYN 100 ->
+  dead in round 1** (four large Bits on him). Both reloaded. **Slot H = `p217_door2`** ((9,15), unbuffed, full).
+- Next (Player 218): fight 2 needs a different opening: a member off ALWYN's square before the press (he is the
+  corner of the line), or fight 2 from another square (the order is fixed, the ground isn't: (11,10) or (6,11)), Hold
+  Monsters on the adjacent pair first, cones once a line opens. Then fights 3-4 (no melee on the blue minions).
+- No code-change difference (no comparison with ours this run).
+
 ## Player 216 (2026-12-15): the Ear's (15,2) Bits won in try 1, nobody down; the hermit's armour and six levels
 
 - Lab `~/gbr/player_lab/p216` (p215 without logs or films; ledger `p216.csv`; estimate `est_bits152_p216.txt`; log
