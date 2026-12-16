@@ -849,7 +849,10 @@ Main's lab as section 6; frames and scripts in the lab's `data/c262/st262/` (REA
    the Player has no Silver Blades films; the lab's (and the Player's, the same files but H) saves: **A/B** Priam's
    house (the opening, then the Well by the teleporter: `st260/tele.sh`), **C** the Well 6,6 W (near the hatchlings),
    **D/E** the town 14,7 N, **F** the town 10,8 S, **G** the ruins (script square 43,36 E), **I/J** the headquarters
-   (ECL1.34: 14,13 S and 10,6 N). Marcus' fight has no save near it (it needs the Well done: a made save, section 16's
+   (ECL1.34: 14,13 S and 10,6 N; **J is past the commander's office**: north onto the desk's square 10,5 (event
+   21, A225: the report, JOURNAL ENTRY 16, the map 45, the large key) and east into the commander's half (event 22)
+   print nothing in either game, the same pixels, `op/h1-h4`, `oursH/`; the papers need a save from before it).
+   Marcus' fight has no save near it (it needs the Well done: a made save, section 16's
    way, or the Player's run).
    - *The Well (ECL1.33)*: the faction ambush at 4,1 (above), by the choice: A153 (THE MAGES ...) SWASHBUCKLER x5,
      BANITE PRIEST x2; A1C3 (THE PRIESTS ...) BC VETERAN x5, BC NECROMANCER x2; A260 both sides (x4, x4, x2, x2); A2F5,
