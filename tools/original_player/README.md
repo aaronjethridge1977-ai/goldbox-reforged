@@ -8745,6 +8745,22 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 239 (2026-12-16): Gateway's armory: the party armed (2a's list, 412 gp), saved `gw239_bought`
+
+- Lab `~/gbr/player_lab/p239` (`gw239/`: gw238's tools; new **`shop.py`** (sel / items / back / buy N PAGE ROW
+  [COUNT] / trade FROM IDX TO) and **`sel.py`** (the party list's selected name is drawn **white**, the others cyan:
+  the only reliable way to know who is selected; Up/Down **wrap**, and the selection moves after TRADE and VIEW)).
+- **Gateway's shop** (*seen*, Yartar's armory (3,6)): YES to WEAPONRY gives BUY / ITEMS / VIEW / POOL / APP / EXIT; the
+  buyer is whoever is selected, money is each member's own until POOL (then TAKE / SHARE; leaving with money pooled
+  asks to go back). Each member started with 175 gp (35 pp). Three pages (NEXT): page 3 holds the swords, bows, 10
+  ARROWS 1, the armour (best: SPLINT MAIL 80; no banded or plate), SHIELD 15, SLING 1 (no bullets sold). Prices:
+  long sword 15, long bow 60, composite long bow 100, mace 8, 4 DARTS 1, quarter staff 1. JOIN merges stacks.
+- **Bought (412 gp; 478 left, shared):** paladin and fighter: splint, shield, long sword (ready), long bow, arrows
+  (paladin 30, the fighter 90: 60 are Krevish's); clerics: splint, shield, mace (ready), sling; magic-users: 20 darts
+  (ready), quarter staff. AC: the four in front -1, the magic-users 6. Saved from camp in slot B; copied to
+  `.lab/player/saves/gateway/gw239_bought/` (CHRDATB*.SAV/.SWG/.FX, SAVGAMB.DAT; the camp's save also writes .SWG
+  files, 126-315 bytes: the items).
+
 ## Player 238 (2026-12-16): Gateway's hooks (the int 16h vector), script id, bank and map id; opx and walk.py run on Yartar
 
 - Lab `~/gbr/player_lab/p238` (`gw238/`: gw237's g.py, learn.py, maxst.py, cells.py, snap.py; `asm/i16.s`, the hook's
