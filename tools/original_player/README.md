@@ -8745,6 +8745,49 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 224 (2026-12-16): the kit fixed (why Tanetal took no damage); the Talisman won in try 1, nobody down (the hunt's end); trained at the hermit
+
+- Lab `~/gbr/player_lab/p224` (p223 without logs or films; ledger `p224.csv`; estimate `est_tanband_p224.txt`; log
+  `fight_p224_tal.log`).
+- **Why Tanetal took no damage** (*code*, MON1SPC.DAX record 14 read with the Pools rebuild's effect ids, read only;
+  *seen*): Tanetal (fake) is **immune to weapons under +2** (effect 125), fire, cold, electricity, fear and gaze, and
+  sees invisible; **ALWYN was striking with a plain Mace +0** (and TOMAS a Flail +2, nothing on large iron golems: hit
+  only by +3 or better, effect 60). Fire elementals: weapons under +2 and fire. **Bits of Moander: half damage from cut
+  and crush weapons**, fire, electricity, fear, deadly poison -2. HALDOR was at move 3 by weight (the shaft's weapons).
+  **The kit** (camp, `itm.py`, one trade per call): HALDOR's **Hammer +4 to ALWYN, Hammer +3 to TOMAS**, readied;
+  dropped ALWYN's Mace +0, plain Shield and Banded Mail +2, TOMAS's Flail +2 and two Ring Mails, HALDOR's Scale Mail +4,
+  Leather +4 and a spare Light Crossbow +3, KELVAN's plain Shield and Leather +3: **everyone move 9** (plate). NESSA's
+  pack is full (16): the Dagger +4 stays with HALDOR. `p224_kit`.
+- **The Talisman's square (5,12) is walled on the W**: (4,12) E doesn't move. It opens from (5,11) going S (or (6,12)
+  W): from (4,12) W, W, N, N ((2,10): slime, the potion repels it), E, E, E, S to (5,11) (`p224_talisdoor2`), S.
+  The heartbeat swept us from (13,7) to (9,0) on the way; no random hit.
+- **The Talisman fight, try 1 won, nobody down** (buffed at (4,12): NESSA Mirror Image + Shield, KELVAN Mirror Image,
+  TOMAS Prayer, `p224_talisdoorb`): ours at (25-28,11-12), the band in a line along row 18-19, 7-17 squares SE:
+  **Tanetal, 4 Bits, 2 cultists seen** (no golems, 2 of the 5 cultists: the load counts may be cut). Bit B came 7
+  squares to GARRET in round 1. NESSA Slow @AT:37,18 (delayed), MM and Hold Person on cultists, Cone of Cold on Bits;
+  **Tanetal fell to KELVAN's MM, ALWYN's Hammer +4 and HALDOR's sword** (8/45 after round 2: the kit was the answer).
+  GARRET held, then 2/144 (ALWYN's Dispel freed him; TOMAS's Heal by touch). 20,016 XP; treasure Banded Mail and
+  Tridents (left). **'YOU PICK UP THE TALISMAN OF BANE AND REJOICE!'** 200 XP, [0245] 1. `p224_talisman` (5,12).
+- **The Talisman fight was the hunt's end** (*code*, ecl53 88F8 writes [0240] 26 and calls block 55, whose entry 26
+  (9483) is the hunt's ending: 'TANETAL HUFFS AND STAGGERS... THE BITS DISINTEGRATE... HE STABS HER IN THE BACK...
+  HIS MINIONS BOIL OUT... THEY ATTACK'; step.py showed only the last page). **With [0245] 1 the chase (9170) exits at
+  once, the Heart's random hits (92F8) and the per-step band (98F3) stop**, and the rest handler (829E) changes: the
+  post's item 4 (ids 32-38) is closed by the code. Stretch 13's aim (Tanetal dead, the Talisman) is met.
+- Out by (7,0) N: the first try met 6 Bits on the overland with spells short: reloaded before round 1 (ruling (a));
+  saved at (7,0) (`p224_exit`), a new seed, out with no hit. Rested on the overland (`p224_rested`); back by (21,3)
+  (8,1)..(8,5) CUT THROUGH (`p224_back`). Lab `hgo.sh X Y [AVOID]`: walk in the Heart one step at a time, re-planned
+  by xroute.py after each (the heartbeat sweeps mid-route); `outtry.sh`: from `p224_exit`, a new seed and out.
+- **Trained at the Ear's hermit**: out again (`p224_exit2`, no hit), `ov_ear.sh` to (27,11), YES: the hermit greets
+  at once ('WOULD YOU LIKE TO TRAIN?' YES: the hall's menu). `train.py` trained all 10 waiting levels (one call; NESSA's
+  spell choice: **Mass Charm**); `--check`: no level waiting. BEGIN ADVENTURING, (15,5) in the Ear (`p224_trained`).
+  Rested there (REST allowed); NESSA's new 9th-level slot was again left free by rest.py: Meteor Swarm memorized by hand
+  (`camp.open_memorize`, `_light_and_memorize`, `close_memorize`), rested again: full. **Slot H = `p224_rested2`**
+  ((15,5) in the Ear facing W, full; HP 156 102 147 87 120 70).
+- Next: stretch 14 (Mulmaster and the Cave of the Beholder, Cluebook pp.63-68): first how the party leaves Moander's
+  realm (block 51's script has no exit text: read how Player 208 came in through the Vessel and Limbo).
+- **A difference that needed a code change: no** (no comparison with ours). Inbox: pools-of-darkness.md (the Heart's
+  immunities; the Talisman is the hunt's end), playbook (read immunities before blaming the dice).
+
 ## Player 223 (2026-12-16): the unguent; the Watcher's tea and hunt; the wall shocked; the fork fails after it: Tanetal's band lost twice
 
 - Lab `~/gbr/player_lab/p223` (p222 without logs or films; ledger `p223.csv`; estimates `est_rnd_p223.txt`,
