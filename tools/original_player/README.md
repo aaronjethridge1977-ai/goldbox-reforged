@@ -8675,3 +8675,27 @@ open
   ones, Silence 15', DBF; then the woman (event 25? 9180: scimitar +4, scale mail +4), the belongings (94FD: Boots of
   Speed, shield +2, ring mail +2, helm +2, long sword +3). Rest only in the Ear, the heart's entrance, Aeghwaet's.
 - No code-change difference.
+
+## Player 210 (2026-12-15): plain armour by save edit; a patrol won; the cult's entrance lost twice
+
+- Lab `~/gbr/player_lab/p210` (p209 without logs; ledger `p210.csv`). Coach 14's fight.py installed (shared).
+- **Gear edit** (the Lead's 19:17; Jeremy's 2026-12-11 rule): `p210/plain_edit.py`: plain **Plate Mail** and **Shield**
+  (the game's own ITEM0.DAX block 1 definitions 40 and 43, copied whole as a shop copy does, readied) appended to
+  HALDOR, GARRET, TOMAS, KELVAN, ALWYN's .THG (the loader reads 63-byte records to the end of the file; .SAV +0x1A6
+  raised); `plain_weapons.py`: plain Long Sword (GARRET, KELVAN), Mace (TOMAS, ALWYN), Quarter Staff (NESSA) (defs 28,
+  16, 24; the Lead named armour; weapons added under the same rule, nobody held one). In the game: AC 6 -> **-2**, move 6,
+  KIT ready; **the gate kept them** (Limbo -> Moander). Saves `p210_plain`, `p210_armed`, `p210_moander` (the depression).
+- **Overland (8,4): a human patrol** (WAIT failed; TALK never works here: best CHA x 3 - 105 against d100, b51 8442):
+  4 Dark Lords (102) + Banite cleric + Red Mage: **won clean** (DBF, Fireball, Hold Person x4; 6,916 XP each). Pile: 4
+  Plate Mail +3, 4 Helm +1, 4 Long Sword +3, Banded +2, Flail +2, Bracers (+6), Quarter Staff +2, 2 mage scrolls (3
+  spells each), Elixir of Youth. Readied: **AC -6** HALDOR GARRET TOMAS KELVAN (plate +3, move 9), ALWYN -3 (banded +2,
+  move 12), NESSA 0 (bracers); the plain plate and swords dropped (shields kept). NESSA's staff +2 refused (hands: a
+  mirror readied). Rested on the overland (7,9): **slot H = `p210_ov_rested`** (full, 4 squares from the cult).
+- **The cult's entrance** (`est_cult_entry.txt`; b52 818E: NO -> 824A at once; YES -> dragged to the pallets, RESIST
+  YES -> the same 824A, 13 x mon 84): **try 1 (NO)**: the 13 stand mixed among us in a diagonal corridor; Prayer + Holds
+  held 1, GARRET -69 in a round, KELVAN held: restart. **Try 2 (YES)**: we are a knot on the north wall, 7 in a row right
+  below us, 6 in a diagonal line west; **NESSA's DBF killed all six of the west line**; ALWYN held in round 1 and a
+  cultist **Blade Barrier on 5 of our 6 squares** (terrain.py: 26-28,11-12, 'NOT 2x2'): HALDOR -89, NESSA 68 -> 5,
+  TOMAS 83 -> 8 -> dead while the fighters walked out west: reload.
+- Six levels wait (one each): the hermit in the Ear trains.
+- No code-change difference. Context ran out after try 2.

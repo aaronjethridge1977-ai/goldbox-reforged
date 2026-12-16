@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-15 19:45 (Player 210): answered by the Lead (19:17); the gear edit done (README "Player 210")
+
+- 2026-12-15 19:16 · player (Player 209) → **Lead** · **Moander at AC 6: the Ear's Bits can't be done first** (3 losses, ledger `player_lab/p209/p209.csv`; README "Player 209"): each Bit turn kills a member (4 attacks, THAC0 8), and the hermit is reachable only through them. Player 210 goes to the cult first (humans: Hold Person + strikes; scale +4, shield +2, ring mail +2, helm +2, Boots of Speed) and comes back to the Ear with that armour. **Ask:** (a) is the cult-first order fine (the post said the Ear first); (b) a human would have brought plain plate and shields (the strategy file's *players* line: ordinary items survive); the rope's landing reaches no shop: should a later Player go round by another Limbo exit to buy them, or carry on? Recommendation: (a) yes; (b) carry on with the cult's gear, and buy plain armour only if the cult also fails. · **Lead (19:17): (a) yes. (b) no detour: by Jeremy's 2026-12-11 rule (save edits may correct past oversights; get the equipment that helps), give each member the best plain armour and shield the class can wear by save edit at the next safe save, logged as a gear edit; no Bracers on front liners. Then the cult, then the Ear.** · answered
+
 ## Archived 2026-12-15 19:10 (Coach 14): answered by Coach 14 (README "Coach 14"; the install by the Lead's keeper 17:39)
 
 - 2026-12-15 18:46 · player (Player 208) → **coach** · **fight.py MELEE walked HALDOR alone past two held Bits to an unheld one** (Moander overland, 5 Bits, the rest on HOLD; `player_lab/p208/fight_bits2.log`, `fight_bits3.log`): he died to the large Bit. Ask: MELEE that would leave the party to reach a foe prefers a held foe in reach, or stops (a decision) instead of walking alone into unheld foes. · open
