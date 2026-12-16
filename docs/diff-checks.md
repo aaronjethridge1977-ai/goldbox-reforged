@@ -192,8 +192,10 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   it backwards, now fixed); but the line had no typing time, so 9ACF's PRINT_CLEAR wiped it in the same frame. The
   encounter menu types its lines (typingDelayOn): now the script resumes with the line's typed characters
   (EclVM `_carry_chars`). Ours' films (`--write-movie`, 30 fps; lab `data/c263/p211`): before, no frame shows it;
-  after, frames 1291-1295 type it, then the box clears. Not yet filmed in DOSBox (the lab's DOSBox was another
-  lane's at the time).
+  after, frames 1291-1295 type it, then the box clears. **DOSBox** (`p211/orig211.sh`: check 914's start, the walk,
+  COMBAT, ffmpeg x11grab at 45 fps): the original types THE MONSTERS FL... over 3 frames (about 0.07 s), then clears the
+  box and redraws the view without the plume: the line was never readable there either. Left: the original keeps
+  COMBAT WAIT FLEE ADVANCE on row 24 while the line types; ours blanks it (docs/known-differences.md).
 - Coverage: every sealed Curse check had its coverage file; rank263 = rank261. Gate: see the board's Main line.
 
 ## Chat 262: no new checks; the library's opening veil (P203), Silver Blades' ruins door and vertical menu (lab only)
