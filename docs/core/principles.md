@@ -83,7 +83,7 @@ Read the set-up (question 2's first line) at the door, before question 0: the fo
    fight where we stand ready); resources full; protections cast so they are still up when it begins.
 1. **What wins this battle?** (C1)
 2. **The set-up and the enemy.** First, for a set piece: **what is this set-up designed to do to us, how do we
-   refuse it, and what way out did the designer leave?** (C17). Then: who can kill us, how, and from where (the real threats, not the numbers); how many turns until
+   refuse it, and what way out did the designer leave?** (C17). **If the trap is the position itself (a pocket, a corner, a pincer), refusing it means leaving that ground on the first turn; a better arrangement inside it is not a refusal. After three losses on the same ground, the next plan changes the ground** (the breach, 13 Dec; Moander's cult entrance, 15 Dec: eleven losses in the pocket, then won by falling back out of the casters' sight). Then: who can kill us, how, and from where (the real threats, not the numbers); how many turns until
    contact; **their likely plan** if we stand here or there (C6: who will see us); what fails against them (C14).
 3. **The ground.** The fronts (C3); obstacles, gaps, corners, choke points (C4, C5); who can see whom (C6); ground we
    can make (walls, barriers, clouds).
