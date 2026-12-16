@@ -8649,3 +8649,29 @@ open
   large Bit's poison killed HALDOR: **reload `p208_stored`** (the reload rule: a fighter, short replay). Not saved over.
   Lesson: no member alone into Bits; keep the party a block, hold first, then strike held ones.
 - No code-change difference. Next (Player 209): reload, the Ear first (the hermit's +4 gear, training, rest).
+
+## Player 209 (2026-12-15): Moander bare-handed; the Ear's Bits set aside; the cult next
+
+- Lab `~/gbr/player_lab/p209` (p208 without logs; ledger `p209.csv`, page row 58). Cluebook pp.58-59 read.
+- Moander again from `p208_stored`: two wandering bands of **Minions of Bane** on the overland (flee failed both times):
+  (18,4) 6 minions (45-54): **won clean** (DBF x2, Fireball, Power Word Kill; they keep their range and strike 22-45 a
+  blow from afar); (21,11) 3 caster minions (36): won clean. Fire works on them. **Cone of Cold and Ice Storm did
+  nothing in these calls; not a resistance finding**: fight.py's Cone @MINION aim (Coach 14 fixed the Cone wedge, 19:10).
+- **The Ear (block 52)**: entering it from the overland (27,11) puts the party at (15,5) facing W; the hermit (event 7,
+  ECL 98EB: TALK -> XP, journal 58, the armour, then TRAIN at the Ear's init 838D) sits at (14,2), reachable **only through
+  (13,4)** (event 32 -> 9885: BITS OF MOANDER BREAK AWAY, 3 Bits (72) + a large one (81), **the same fixed placement
+  each time**: B next to the party, D 2 squares NW, A and C 6-8 squares SE). Rested there (`p209_ear`, slot kept, camp
+  at (15,5)). Leave: face E at (15,5) and step (DO YOU WANT TO LEAVE? YES).
+- **Lost three times** (`est_bits_ear.txt`): a Bit's turn kills a member at AC 6 (KELVAN 116 + ALWYN 98 in one round;
+  ALWYN 98; GARRET 141 in one turn), and a far Bit charges and strikes before NESSA's turn in round 1. foesheet: Bit
+  4 attacks 4d6, THAC0 8, AC 0, HD 16 (large 4d8, HD 18): Death Spell and PWK don't reach them. Hold held only the
+  adjacent one.
+- **No shop from the rope**: Limbo's DOWN ROPE lands at (5,12) of block 17; Phlan is still "CRATER OF PHLAN" (8334, no
+  entry), and the Moonsea (4) and impassable squares (5) cut the south shore from Zhentil Keep, the Steading and
+  Mulmaster (block 17 grid, rows at 0x99B0). Plain armour (it survives the gate) isn't reachable this way.
+- A third band, 6 minions at (17,10), killed TOMAS (AC 6 again): reload. **Slot H = `p208_stored`** (Limbo).
+- **The cult next** (Player 210): the entrance's 13 cultists (b52 818E: YES/NO both fight; MOANDER CULTIST: cleric 9,
+  AC 10, 72 HP, melee 1d2, spells Hold Person, Cause Critical, Poison, Blade Barrier): Hold Person + strikes on held
+  ones, Silence 15', DBF; then the woman (event 25? 9180: scimitar +4, scale mail +4), the belongings (94FD: Boots of
+  Speed, shield +2, ring mail +2, helm +2, long sword +3). Rest only in the Ear, the heart's entrance, Aeghwaet's.
+- No code-change difference.
