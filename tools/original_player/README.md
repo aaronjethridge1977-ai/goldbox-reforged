@@ -8745,6 +8745,35 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 234 (2026-12-16): the stewards' band won; the legion lost (the one try); Mahasvad won, nobody down; into block 74
+
+- Lab `~/gbr/player_lab/p234` (p233 without logs). New: `reach65.py` (every square a route reaches, with an avoid
+  list). Estimates `est_stew_p234.txt`, `est_legion_p234.txt`, `est_mahasvad_p234.txt`; logs `fight_p234_stew`,
+  `_leg`, `_mah`. Saves kept: `p234_rested` ((5,6), full), `p234_legbuff`, **`p234_mahdoor`** ((6,0) facing W,
+  rested and buffed, before NEW_ECL 74), **`p234_ecl74`** (slot H: (5,0) N in block 74, the clock running).
+- **Skipped by the Lead** (06:38, 06:45): the dragons (5,7) and the legion (7,5), optional (XP only), after five
+  losses; the beholders' lair (9,0)/(10,1) given one try through the legion.
+- **The lair can't be reached without a set fight** (*code*, walk.py's map, every square tried): the east and south
+  half is reached only through the legion's (7,5) (the door from (6,5)) or the dragons' (5,7) square; the first step
+  on either shows the text only, any later forward press starts the fight. The lair's TREASURE (91D2): 20 platinum,
+  3 gems, 2 jewellery, 8 items (ids 163, 165, 228, 140, 95, 110 x3).
+- **A broken rest at (5,6)**: 9 Bane minions in a line against us (6 x 45, 2 casters 36, one 54). DBF on the back
+  knot killed the casters; Hold Monsters, Heals; NESSA fell to 0 (bandaged by GARRET: CONTINUE BATTLE? YES, then
+  BANDAGE): **won, nobody dead**. Rested again (975 min).
+- **The legion, the one try: lost** (HALDOR dead, ALWYN dying). Four knots of six round us (N, E, S, W; each a Pet and
+  two 36-HP casters); S8: no cover from more than one knot, Blade Barrier's reach 3 too short. Round 1 the foes didn't
+  act; NESSA's DBF took 4 of the E knot. TOMAS's two Silences went onto foe figures (the game offers only figures),
+  ALWYN's had a casting time; **Silence 15' moves with its target: a silenced foe walked next to NESSA and she had no
+  CAST in round 3** (*seen* once); one foes' round took HALDOR 126 -> 0. Part III: question 4 (our tools) wrong.
+- **Mahasvad** ((5,0) id 10, 9348): the square's script tests the wall picture ahead ([0032]), and turning doesn't
+  run it: **face N (the secret-door picture, type 5) and press forward**: the game runs the move and square scripts on
+  every forward press, even into a wall (*code*, Talonius' Pools main loop, read only; seen). ELMINSTER: FIGHT.
+  NESSA's Meteor Swarm (casting time) landed with him next to us: ours took ~40-85 each (or his Cone); the fighters
+  finished him (117 HP) in three rounds: **won, nobody down**. GIVE_EXP, then NEW_ECL 74: Gothmenes winds the
+  **Tantalus Clock** ('in about an hour') and leaves; Xoham the beholder stays.
+- fight.py: a member with no GUARD in her menu (NESSA, round 3 with Mahasvad) loops 'guards'; END (`e`) by hand.
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 233 (2026-12-16): the dragons lost twice more, the legion twice: five losses in a row, stopped for the Lead
 
 - Lab `~/gbr/player_lab/p233` (p232 without logs). New: `dragstart.sh` (restore `p232_dragbuff`, new seed, onto the
