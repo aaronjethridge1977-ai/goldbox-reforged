@@ -8762,6 +8762,24 @@ open
   5s and 6s of the south shore are walkable (Player 208 read 5 as a wall): (5,12) along rows 11-13 to **Mulmaster
   (29-31,11), place 24 -> 879F, NEW_ECL 26**, avoiding the minis 33 (21,12) and 36 (28,12). Planned keys:
   `R R R R UR R R R R R R R R DR R DR R R R R R R R UR U`.
+- **Walked** (`p225_dep` the depression; `p225_realm` (5,12) of block 17; `p225_mulgate`; `p225_inn`): on block 51 a
+  failed FLEE at (18,10) met 3 Minions of Bane (casters, 36 HP): Ice Storm + MM, won, nobody down. The gate, Journal
+  41, REALMS: the outer items went as the code says (AC 5-6). **The storage pool holds 31 + 22 older items ahead of
+  ours** (Jeremy's save's): Player 208's take spec takes from the top and would have taken the wrong ones; ours were
+  items 54-113 in deposit order. Lab `stake.py IDX START N` (moves the light by NEXT pages of 22, then Down: **the last
+  page shows the last 22**, so a START in it needs its own count: NESSA's first try took 5 older items, put back by
+  `sdep.py`/DEPOSIT and hers taken). Readied in camp (`loadout.py --items`): HALDOR's Silver Long Sword +5 (the vorpal
+  sword put away), everyone's plate/shields/cloaks/rings: AC -17 to -5. **Block 17's grid is at 0x99B0, not 0x99B2**
+  (*seen*: (29,11) said 'NO BOAT'; Player 164's +2 put every square 2 east): Mulmaster is (31-33,11), reached from
+  (31,12) N; the 5s and 6s walked (23,13) (*seen*). A band of undead and one other slipped by FLEE.
+- **Mulmaster's script** (block 26; event ids by square: `amap.py`): 13 the gate guards (MOVE ON; ATTACK raises the
+  alarm), 14/15 the guard rooms (the alarm), 16 the First Justicar ((5,4), (1,12)): **CONFESS = 2 arena rounds**
+  ([00A6] 2; 'you again' after a refusal: 3; after slain troops: 5), 20 the one-armed warrior: RANDOM 2 + 1 rounds
+  (0-2 + 1, +1 with [00A1] bit 1: the rebuild's RANDOM is 0..n), 10 the inn (13,5) (rest unbroken: the rest handler
+  zeroes the chance on ids 10 and 26), 7/17 the training hall and its clerk, 12 the shop. **The arena's rounds** (table
+  989A-98B5): 1: 2 black dragons; 2: 4 purple worms + 4 displacer beasts; 3: 3 salamanders + 7 pyro snakes; 4: 4
+  ettins + 5 ogres; 5: a greater otyugh + 4 carrion crawlers; a lost round repeats; then a beholder offers Arcam's
+  interview: YES -> block 36 (the cave); NO -> an elder orb + 5 swordsmen and the city closed.
 - **Mulmaster** (Cluebook pp.63-64, PDF p.34): the inn (13) to rest; the training hall (10) through the clerk's 100
   platinum bribe (14); the shop (12) ranged weapons +2; the chant (15) is the labyrinth's route (Journal 46); obey the
   guards (2) and the First Justicar (6) (the alarm and offences add arena rounds); the arena (4), then Arcam's
