@@ -8745,6 +8745,30 @@ open
   squares as open** (an equal-cost route took HALDOR into one): board, to the Coach.
 - No code-change difference.
 
+## Player 235 (2026-12-16): block 73 listed (the clock, the Crystal, the finale); healed in camp; the bell's defenders lost once
+
+- Lab `~/gbr/player_lab/p235` (p234 without logs). New: `ecl73.txt`, `ecl74.txt`, `ids73.py` (every square id),
+  `es_route.py` (a route that never steps W/N onto an id<10 square), `heal_loop.sh` (small cures on the most wounded),
+  `est_band73_p235.txt`, log `fight_p235_band.log`. **Kept: `p235_healed`** (slot H: (5,0) block 73, everyone at full
+  HP, the 9 Heals and every attack spell kept; clock 1 of 77).
+- **Block 74's init ends in NEW_ECL 73: the inner palace is block 73** (geo 65's map). *code*: the per-step script
+  (85F0) strikes the clock every second step ([01CE] up to [01CD] = 77, so ~150 steps); casting in camp doesn't move it
+  (*seen*: 1/77 before and after 25 cures). At the limit: NEW_ECL 65 with [01D0]=255, Gothmenes returns.
+- **The Crystal** (*code* 73 80E1-8484): on a pool-edge square (id 13: (9,8) (10,8) (8,9) (8,10) (11,10) (10,11))
+  facing the pool, YES, WHO = the ring bearer ([0303] = TOMAS); 'TUG AT A POCKET, GO ON?' NO, then 'PUT ON THE RING?'
+  YES: he grabs it ([01CF] is 0): 500 XP, the clock set to 6 more strikes. Any other hand takes the pool's damage.
+- **The finale** (*code* 65 80B4-8488, 75 85DD-97A5): Gothmenes offers Elminster for the Crystal: NO twice; block 75:
+  COUNTERMAND YES (the holder drops to 1-16 HP; most rolls drive back 'many': 5 dracoliches, 4 bits, 11 minions, 9
+  pets, else 7/5/13/9; NO: 11/9/13/7); then Xoham (2 x id 95, id 94, 4 beholders, 3 if anyone is down); then
+  Gothmenes' offer of the word: **answer NO** (YES ends in death or a harder fight); his fight with our magic stopped
+  (Gothmenes, 2 x id 28, 8 minions, 2 bits). **No rest between the three.** Without the Crystal at the deadline the
+  party is sent to the pool with ~4 steps to grab it ([0254]).
+- **The bell's defenders** (73 8A8D: 5 minions 45 HP + 2 dracoliches): stepping W onto an id<10 square brought them
+  twice ((7,3)->(6,3) on a strike step, (5,0)->(4,0) not); a N step (7,1)->(7,0) didn't. The test ([0011] not 1 or 2)
+  isn't understood: open. Fought once: NESSA's DBF killed the 5 minions; **Meteor Swarm and Cone of Cold did nothing to
+  the dracoliches** (80/80 after both); their breath took NESSA 70 -> dead at 9 squares: reloaded (loss 1).
+- **A difference that needed a code change: no** (no comparison with ours).
+
 ## Player 234 (2026-12-16): the stewards' band won; the legion lost (the one try); Mahasvad won, nobody down; into block 74
 
 - Lab `~/gbr/player_lab/p234` (p233 without logs). New: `reach65.py` (every square a route reaches, with an avoid
