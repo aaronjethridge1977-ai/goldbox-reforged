@@ -2116,6 +2116,13 @@ func _exec(ins: Dictionary) -> void:
 					# the party back a square and calls this; the original shows the 3D view
 					# (the door), ours kept the priest's portrait (P44, Jeremy 2026-11-14).
 					picture = 255
+					# Silver Blades' refresh also clears the picture's flags when it redraws (a picture up means it
+					# does), so the next figure at distance 0 draws its picture whatever the last head was (main chat
+					# 263, DOSBox: the Well's DUCK, ECL1.33 8965 CALL then SPRITE_START 71, 0, 71: the priest's
+					# picture with THE PRIESTS HAVE DEFEATED THE MAGES!; ours kept the view. Talonius' Silver Blades
+					# eclvm.pas EclCall, read only; Curse's keeps them: check 716).
+					if EclScript.rule("refresh_clears_picture"):
+						picture_up = false
 				0x2C4E, 0x2C51, 0xC003, 0xC009:
 					# Around the bands' loops that rewrite wilderness tiles (7:26's land recovering
 					# after the pyramid, 0xAD66..0xAE89 with 0xC003/0xC009 a row at a time; 8:27's
