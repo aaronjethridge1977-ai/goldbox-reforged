@@ -8768,7 +8768,13 @@ open
   beside us, four in a row at y7 NW. **Won in 2 rounds, nobody down**: DBF @21,7 killed all four, GARRET cut a held
   one, ALWYN's barrier @28,13 and the fighters the rest (HALDOR and GARRET walked into our own barrier at the end:
   97, 66). Took the altar's 4 magic items (types 6+4, 29+4, 40+1, 30+4), coins shared; banded +2 and tridents +3 left.
-  **`p214_ritual_won` = slot H** (at (6,7)).
+  **`p214_ritual_won` ** (at (6,7)).
+- **The belongings (8,7)**: a pile of 15 unidentified items (types 18+3, 41+2, 32+2, 37+2, 45+2 and mundane ones):
+  left on the square for now (the context ran out); claim the magic ones next run. **`p214_belongings` = slot H** (8,7),
+  HP 97 94 66 83 68 115, no rest possible. Next: the captives (6,3) via (6,6), (7,6), the door (7,5), (6,4); the exit
+  (force field until they are freed); the woman at (3,0) past the (3,3) band optional; then the hermit (TALK, YES, TRAIN).
+- Lessons: in the cult the cultists' Blade Barriers kill, not their holds (DBF first on the far group; every member out
+  of a B square at his turn; fight.py's MELEE/MV walked members into barriers: Coach 15 fixes it). No code-change difference.
 
 ## Player 213 (2026-12-15): the cult's entrance by the edited pass; the cult locks us in; the Ear's Bits won
 
