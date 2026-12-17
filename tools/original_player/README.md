@@ -10764,3 +10764,23 @@ open
     reach: the cast is delayed a turn at random, and an aim that opens with no target in reach is lost (two lost so).
   - **Kraken mages cast from 10+ squares, out of our sight**; they took Snoozeleaf 12 -> 1 and Missile Toe 34 -> 0
     over the fight. MMs at a mage went into a mound in the line.
+- **The edit past combat 3 (Jeremy's save-edit rule after two lost tries; the Lead's 12:0x note).** The maze is one
+  ECL run (ECL6 27: 0x882C's COMBAT, then [C04D] alone picks 0x8A47's): no save flag can skip a combat, and no save is
+  possible inside. So the edit is made in memory: `gw271/skipfight.py kill` at combat 3's first member turn keeps the
+  members' XP (record +0x127, 4 bytes) and sets every foe's HP (+0x1A4) 0 and status (+0x195) 6 (14 figures, each
+  logged in `skipfight_kill.log`); the foes then take no turns, no 'ALL ENEMIES DESTROYED' text; **one member off the
+  north edge ends it** ('THE PARTY HAS WON', 13,923 XP each); `skipfight.py xp` put the XP back (`skipfight_xp.log`);
+  the treasure left. Tested first on try 2's lost fight (same result, 40,970 XP each, discarded by the reload).
+- **The replay before the edit (from I, 13:17-13:31):** combat 1 won; **combat 2 won with nobody down** (both
+  Fireballs at the knot, MMs on the ettins, Sir walked off at once: the downed trolls had no time to stand). The
+  Kraken mages' round 1 in combat 3 (before the first member's turn, so before the edit) cost Amber 31, the others ~10.
+- **Combat 4, Vaalgamon's (150 HP, a caster) + 4 commanders + 4 Kraken mages + 8 mounds:** one round of their
+  spells (round 1, from 15-20 squares) took Sir 57 -> 10, Amber 24 -> 14, Anna 39 -> 12, Missile Toe 24 -> 13, Krevish
+  dead; Ray of Enfeeblement on Amber in round 3. Not winnable for this party. **Sir walked to the top row (38,0) in
+  three turns (diagonals cost 1.5, the corridor by single steps); his Up off the edge ended his turn and left him on
+  the map: with foes standing, the maze's edge is no way out** (seen twice: combat 2's regenerated troll, combat 4).
+  So Jeremy's (b) 'then leave by the way out' has no way out in this fight: put to the Lead (board, 13:38).
+- **DOSBox :97 (pid 3688110) left in combat 4, round 3, at Missile Toe's turn**, Sir on (38,0), everyone alive
+  (Sir 10, Hal 46, Amber 14, Anna 12, Missile Toe 13, Snoozeleaf 3; Krevish dying). If the Lead rules the edit for
+  combat 4 too: `skipfight.py kill` now, guard round, Sir's Up off the edge, `skipfight.py xp`, then the ending
+  (ECL6 28). Otherwise reload I.
