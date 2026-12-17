@@ -1604,6 +1604,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	var curse_kind: String = str(GameData.game().get("camp_spells", {}).get(str(id), ""))
 	var critical := curse_kind == "cure_critical"
 	serious = serious or critical
+	if id == int((GameData.game().get("feeblemind", {}) as Dictionary).get("spell", -1)):
+		feeblemind(i, id, targets, dur, lvl)
+		return
 	if id == int(GameData.game().get("fire_shield_id", -1)):
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
@@ -2114,6 +2117,69 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				_damage(i, id, j, hit, 6, sv)
 		_:
 			_effects(i, id, targets, dur, lvl, saved)
+
+
+## Silver Blades' Feeblemind (game.json feeblemind; Talonius' Silver Blades magic.pas SpellFeeblemind, effhndlr.pas
+## EffFeeblemind, read only): its one target's spell save is shifted by class while it rolls (the save value: clerics,
+## cleric-fighters, cleric-thieves 1 easier; rangers 1 harder at level 8, 2 above; paladins 4 harder from 9; magic-users,
+## fighter-mages, fighter-mage-thieves, mage-thieves 4 harder for a human, else 2; cleric-fighter-mages, cleric-rangers,
+## cleric-mages 2 harder); every other class (fighters, thieves, the monsters') isn't touched: no save. Failing, the
+## effect (68) is added and its handler makes Intelligence and Wisdom 3, "IS MADE STUPID", no casting this round and a
+## begun spell lost; otherwise "IS UNAFFECTED". The cleric arm leaves the original's "applies" flag unset (stack
+## garbage): taken as applying, as seen (seed 101, draw 666: TOMAS's save rolled). Seen: Combat 177, the commander's
+## fight from save J at seed 404 (lab combat177/f404b.log, draw 659): KELVAN, ranger 13, spell save 13, d20 13 fails;
+## his record's Intelligence 13 -> 3, Wisdom 14 -> 3. Ours before: any target saved at its own value, a failure added
+## Pool's 0x44 (a hit that paralyses).
+const FEEBLE_CLERIC := [0, 8, 12]
+const FEEBLE_MAGE := [5, 13, 15, 16]
+const FEEBLE_PLUS2 := [9, 10, 11]
+func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
+	if targets.is_empty():
+		return
+	var m: PartyMember = c.combatants[i].who
+	var j: int = targets[0]
+	var t: PartyMember = c.combatants[j].who
+	var top := 0
+	for k in 8:
+		top = maxi(top, t.level_in(k))
+	var shift := 0
+	var hit := true
+	if t.class_id in FEEBLE_CLERIC:
+		shift = -1
+	elif t.class_id == 4:
+		shift = 1 if top == 8 else (2 if top >= 9 else 0)
+	elif t.class_id == 3:
+		shift = 4 if top >= 9 else 0
+	elif t.class_id in FEEBLE_MAGE:
+		shift = 4 if t.race_id == int(GameData.game().get("human_race", 6)) else 2
+	elif t.class_id in FEEBLE_PLUS2:
+		shift = 2
+	else:
+		hit = false
+	var effect: int = int(GameData.game().feeblemind.get("effect", 68))
+	if hit:
+		var kind: int = table.field(id, 9)
+		var was: int = t.saves[kind] if kind < t.saves.size() else 20
+		if kind < t.saves.size():
+			t.saves[kind] = was + shift
+		var made := save(t, kind, 0, m)
+		if kind < t.saves.size():
+			t.saves[kind] = was
+		if not made and not resists(t, effect):
+			_add_spell_effect(t, effect, id, dur, lvl)
+	if not t.has_affect(effect):
+		c.message.emit("%s IS UNAFFECTED" % t.name)
+		return
+	if t.stats.size() > 2:
+		t.stats[1] = 3
+		t.stats[2] = 3
+	c.message.emit("%s IS MADE STUPID" % t.name)
+	var tc: Dictionary = c.combatants[j]
+	tc.no_spells = true
+	if not tc.get("pending", {}).is_empty():
+		c.message.emit("%s LOST A SPELL" % t.name)
+		t.forget(int(tc.pending.id))
+		tc.pending = {}
 
 
 ## A `dur` that says roll it for each target: ResolveSpell (both games: Talonius' Pool v1.3 and Curse magic.pas, read

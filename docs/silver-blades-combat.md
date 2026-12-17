@@ -201,3 +201,19 @@ change while the party fights on QUICK):
   in every save; chargen gives it to each new ranger). **Built:** effects_own 105, type_flags_at 0x15D, SB_GIANT_SLAYING
   (hit_bonus +1, the condition-10 6d6 drawn, weapon_damage 6d6 + Strength), SB_RANGER. Headless (proj/k105.gd): 34 and
   39 against the FIRE GIANT, the MEDUSA 21; KELVAN without 0x69.
+- **The headquarters' fights: Feeblemind (93), seen and built.** The HQ's monsters (ECL1 block 34: MON1 65 BC
+  NECROMANCER, 66 BC WIZARD, 67 BC TROOPER, 68 BC VETERAN, 69 BC LORD; 37 NEO OTYUGH at 5%) carry no effect beyond 24;
+  their spells are Curse's ids, and ours had no case for the necromancer's **Feeblemind (93)** or the wizard's
+  **Disintegrate (111)**. Feeblemind: the commander's fight from save J looped over dice seeds (lab combat177/runj.sh,
+  the seed set after the boot; the original draws no dice while it waits, so a seed replays draw for draw): **seed 404,
+  draw 659** (f404a.log, f404b.log, f404.log, three runs alike): KELVAN (ranger 13, spell save 13) rolls 13 and fails
+  (a ranger above 8 needs 2 more: magic.pas SpellFeeblemind); his record's Intelligence 13 -> 3 and Wisdom 14 -> 3 (the
+  current bytes +0x13 / +0x15). Seed 101, draw 666: TOMAS (cleric) rolls a save. The message flashes too fast to film at
+  this speed; its words are GAME.OVR's at 0x12E74 ("is made stupid", then "lost a spell"). **Ours before:** every
+  target saved at its own value and a failure added raw 68, which ours runs as Pool's 0x44 (the member's hits paralyse).
+  **Built:** CombatSpells.feeblemind (game.json feeblemind): the one target, the class shifts (fighters, thieves and
+  monsters: IS UNAFFECTED, no save), IS MADE STUPID, Intelligence and Wisdom 3, no casting this round, a begun spell
+  lost; Pool's 0x44 hit rule skipped for Silver Blades' 68 (kept raw: camp_fix.gd's Heal reads it). Ours (lab
+  sb/oursf1, oursf2, keys_j): GARRET IS UNAFFECTED; KELVAN IS MADE STUPID. **Open:** Disintegrate (111: save vs spell
+  or DISINTEGRATES, dead; the wizard is in the inner sanctum's fights, AB6E / ACCF / B009, not reached yet); the camp's
+  Heal doesn't give Intelligence and Wisdom back in ours (main's camp_fix.gd; request on the board).
