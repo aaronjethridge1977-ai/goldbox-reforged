@@ -184,12 +184,37 @@ GAMES = {
                     ecl=0x5D68, ecl_base=0x4B00, block=0x9E86, geo=0x4BC5,
                     party=0x77C4, selected=0x77C0, pos=0x8500,
                     list_row0=1),
+    # Player 285: Treasures of the Savage Frontier (START.BAT runs STARTUP, then CONTROL, which runs GAME.EXE,
+    # EXEPACKed, unpacked by the lab's unexepack.py to $OP_LAB/re/treasures_game.img; the Lead's prep,
+    # $OP_LAB/gateway_prep.md): NextRand at image 0xBDA9 (Silver Blades' bytes with RandSeed DS:0x708E), the data
+    # segment 0x0C3E (System init at image 0xA770, PrefixSeg 0x7088). Its engine is Pools' rather than Gateway's: the
+    # saves are Pools' 510-byte records with .THG/.EFX (the folder's CHRDATA files read with Pools' offsets: HP = max HP,
+    # levels, STR and percentile at +0x11/+0x1C), the spell table Pools' byte for byte (126 names of 35 bytes at image
+    # 0x10A40, the ranges after them), the font Pools' (8X8D0.DAX block 201, the same bytes: font_treasures.json is
+    # font_pools.json). The DS addresses carried from Pools by the code that uses them (lab p285/ts285/xmatch.py: each
+    # use of the address in Pools' GAME.EXE/GAME.OVR, its opcode and a 44-byte window matched in Treasures' and the
+    # address there voted; Gateway's addresses carried the same way agree): the party 0x930C (66 votes), selected 0x9308
+    # (446), the square 0xA0C2 (19), the script id 0xBC76 (10), the scripts' byte bank 0x7E10 (176; 22 below the demo
+    # flag 0x7E26, as Pools'), the arena 0x9D24 (119), its target count 0x9D28 (20), the creatures 0x9BC6 (38), the
+    # cells 0x9534.. (17; x of figure 1 at 0x9538, 0x68E below the figures), the ground table 0x43F8 (16), the loot
+    # 0x9E0E (40; arena + 0xEA as Pools'). To be seen in DOSBox at the first walk and fight (README, Player 285).
+    "treasures": dict(dir=os.path.join(LAB, "tsroot"), saves=os.path.join(LAB, "tsroot", "SAVE"),
+                      conf="ts.conf", img="treasures_game.img",
+                      code="a18e708b1e90708bc82ef726", code_off=0xBDA9, ds_seg=0xC3E, seed=0x708E,
+                      ecl=0x7E10, ecl_base=1, ecl_stride=1, party=0x930C, selected=0x9308, pos=0xA0C2,
+                      block=0xBC76, geo=0x13,
+                      fight=dict(figs=0x9BC6, cells=0x9538, arena=0x9D24, tcount=0x9D28, tlist=0x9D29, aimed=None,
+                                 ground=0x43F8, loot=0x9E0E, nspells=126, spell_stride=35, range_div=4,
+                                 clouds=(29, 28)),       # Pools' (unchecked)
+                      list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools or gateway)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools, gateway or treasures)" % GAME_NAME)
 if GAME_NAME == "gateway":                 # Player 237: Curse's record until a field differs
     GAMES["gateway"].setdefault("rec", dict(GAMES["curse"]["rec"]))
+if GAME_NAME == "treasures":               # Player 285: Pools' record (the saves' 510 bytes)
+    GAMES["treasures"].setdefault("rec", dict(GAMES["pools"]["rec"]))
 G = GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives

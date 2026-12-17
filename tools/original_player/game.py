@@ -46,6 +46,20 @@ def _geofile(block):
     return _GEO.get(block, 0)
 
 
+def _backdrop(im):
+    """Player 285 (Treasures): its menus and sheets sit on a red stone backdrop inside a brown frame, which lab.text's
+    rule (any pixel brighter than 60) reads as ink: those pixels (green and blue under 40; or red > green > blue with
+    blue under 110 and red under 200) go black. The text's colours (white, green, cyan, yellow, magenta) are kept."""
+    im = im.convert("RGB").copy()
+    px = im.load()
+    for y in range(im.size[1]):
+        for x in range(im.size[0]):
+            r, g, b = px[x, y]
+            if (g < 40 and b < 40) or (r > g > b and b < 110 and r < 200):
+                px[x, y] = (0, 0, 0)
+    return im
+
+
 class Timeout(Exception):
     pass
 
@@ -117,13 +131,18 @@ class Game:
 
     def rows(self, im=None):
         im = im or _lab.screen()
-        if orig.GAME_NAME in ("pools", "gateway") and not getattr(Game, "_font_set", False):
+        if orig.GAME_NAME in ("pools", "gateway", "treasures") and not getattr(Game, "_font_set", False):
             # Player 163: Pools draws its own 8x8 glyphs (8X8D0.DAX block 201: glyph n at 8n, n = the character's
             # code & 0x3F, as Pool's); the lab builds $OP_LAB/font_pools.json from it (game data: never in the repo)
             _lab.FONT.clear()
             # Player 237: Gateway's 8X8D1.DAX block 201 holds the same 62 glyphs: font_gateway.json, built the same way
+            # Player 285: Treasures draws its text in a font of its own (upright, serifs; not 8X8D0 block 201, which is
+            # Pools' byte for byte, nor anywhere in GAME.EXE/OVR as plain bits): font_treasures.json is built from
+            # screenshots with known text (lab p285/ts285/mkfont.py), read after _backdrop below
             _lab.FONT.update(json.load(open(os.path.join(orig.LAB, "font_%s.json" % orig.GAME_NAME))))
             Game._font_set = True
+        if orig.GAME_NAME == "treasures":
+            im = _backdrop(im)
         rows = {r: _lab.text(im, r) for r in range(25)}
         if orig.GAME_NAME != "pool":
             # Player 90: Curse draws row 24's prompt ("PRESS <ENTER>/<RETURN> TO CONTINUE"), a menu's lit item
