@@ -10386,3 +10386,15 @@ open
   armory (2,14); **no trainer** (Hal and Krevish a level each waiting). Slot A = **`gw258_secomber`** (inn, full).
 - fight.py faults to coach (board): Space opens AIM at a member's menu; a member left in MOVE mode; `--quick` undone by
   the next call; PRAYER's aim exited (lost). No code-change difference this run.
+
+## Player 259 (2026-12-17): Secomber (Amanitas, the house fight), by boat to Loudwater, the street ambushes
+
+- Lab `~/gbr/player_lab/p259/gw259` (gw258's tools; detail in its README '# Player 259'). Saves kept in `p259/saves`.
+- **walk.py finds NO ROUTE in Secomber and Loudwater**; `mv.py DIRS` (steps by letters) and `tw.py X Y` (a BFS with
+  walk.py's wall/door rule) step these towns. The walk menu needs MOVE ('m') first, else Left/Right move the menu light.
+- Secomber: journal #48 (3,13); **Amanitas (7,13): 'the long way to the east ... the road around the great desert,
+  through Llorkh'**; the house fight (6,15): 4 gnolls, won on QUICK. **The boat (4,13), 25 gp (20 back)**: page 25
+  (12,14) IN BOAT; `ovgo.py X Y --boat` (river squares); ankhegs twice on the banks; Loudwater at page 26 (5,11).
+- **Loudwater (ECL3 block 15): no training hall** (halls: Yartar, Silverymoon, Neverwinter, Luskan, a town past
+  Llorkh): Hal and Krevish wait. The bridge force (22 Zhentil fighters + 5 manticores) shrinks by **six one-time
+  street ambushes** (4-5 Zhentil + a manticore each); the bridge fight then Rishpal (refuse).
