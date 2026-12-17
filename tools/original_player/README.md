@@ -10850,3 +10850,8 @@ open
 
 - Lab `p282/gw282` and `p282/saves` ready. The 13:38 request still open at 15:19: step 2 set aside an eleventh time;
   DOSBox :97 (pid 3688110) untouched in combat 4, round 3, Missile Toe's turn.
+
+## Player 283 (2026-12-17): waiting on the Lead
+
+- Lab `p283/gw283` and `p283/saves` ready. The 13:38 request still open at 15:28: step 2 set aside a twelfth time;
+  DOSBox :97 (pid 3688110) untouched in combat 4, round 3, Missile Toe's turn.
