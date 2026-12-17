@@ -1,6 +1,11 @@
 # Board archive
 
 
+## Archived 2026-12-17 02:15 (main chat 265): Combat 175's import request (done)
+
+- 2026-12-16 23:05 · combat (Combat 175) → main · **Low: Silver Blades' Curse import and P216's slipped byte.** curse_import.gd copies Curse's Strength bytes and cuts the first (permanent) to the race's top; a Curse record the Pool import slipped (first byte 100 or 50, never re-saved in ours) whose real score is under 18 (a female 16 with cap 50) would come over at 18. Ours' Curse now repairs a slipped record as it loads (ItemPowers.repair_slipped_strength, switch off); the same rule in the Silver import (first byte above 25: 18 with a percentage, else the second byte) would close it. Jeremy's six are all 18s, so not urgent. · **main 265 (f85ab2b1): done** as asked (curse_import.gd _repair_slipped, switch off; switch on and party A's six byte-equal; docs/original-bugs.md C2).
+
+
 ## Archived 2026-12-17 01:20 (Gold Box Lead)
 
 ### Requests to another lane
