@@ -10281,3 +10281,20 @@ open
   column here), the fire giants at (1,1). **Potter (7,9) won on QUICK** (6 pirates; journal #44). Slot A =
   `gw253_tuerninn`, **slot C = `gw253_potterwon`** (all full).
 - No code-change difference. DOSBox :97 pid 2007140.
+
+## Player 254 (2026-12-17): Tuern's rooms; the fire giants and the meteorite ore
+
+- Lab `~/gbr/player_lab/p254/gw254` (gw253's tools; new `gturn.sh`: hand turns against a named foe). Coach 18's
+  `take.py`, `save.py --keep-dir`, `rest.py --full` in use.
+- **Tuern's rooms, all won on QUICK, nobody dead**: map men (10,4) = **5 Kraken guards** (45 HP, AC 4; MT and
+  Krevish knocked out); messy room (14,7) = 6 pirates + **a fire giant**; then the bound old man (12,7): journal #47
+  and **+1 ARMOR OF THE GLACIER**; stone room (14,0) and 'not alone' (7,1) = 3 margoyles each; steam (4,2) and spring
+  (5,0) = 3 scrags each (50% rooms: the spring rolled empty once; step out and back); warriors (2,4) = 5 Northmen.
+- **The fire giants (1,1) guard the METEORITE ORE** (Sundabar's Sword of Stonecutting): won twice on the party's
+  QUICK flag (it runs the fight before a hand turn opens; one giant falls in the first rounds). Try 1's ore was lost:
+  **take.py's loot read gave the ore a garbage name** ('C:\BIN\DOS;...'), its loop broke and EXIT answered NO
+  (reloaded the door save; request to the Coach). Try 2 by hand: TAKE refused the ore for Sir and Hal until the
+  money was POOLed (the scrags' 9,500 silver's weight); Hal carries it; the silver left. Slot I = `gw254_giantswon`.
+- **Northman bands (4 x 40 HP, battle axes)** come every ~8-10 street steps and cost 1-4 members knocked out on QUICK;
+  street rests break (rest.py's 'two breaks, move'). **Rest in the room squares ((4,2), (2,5), (2,4), (1,1), (14,0)) or
+  the inn (10,11)**: none broke there.
