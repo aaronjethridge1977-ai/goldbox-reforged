@@ -10704,3 +10704,32 @@ open
 - A wandering band of skeletons came while resting at (11,15) (not a safe square); safe squares are values >= 107 except
   121 (the mirror rooms' (6,7) is one). Saves: H = `gw269_mirrors`, `gw269_chest`, `gw269_gate`, **`gw269_rested`
   ((6,7), full)**. DOSBox :97 left there. No code-change difference this run.
+
+## Player 270 (2026-12-17): Central Ascore's finale, combats 1-2 won, combat 3 left live
+
+- Lab `~/gbr/player_lab/p270/gw270` (gw269's tools); saves in `p270/saves`: H `gw269_rested`, **I `gw270_ordered`**
+  ((6,7), full, geared: Hal the +2 Battle Axe readied and the +2 Long Bow, Krevish Sir's +2 Long Sword; marching
+  order Sir, Hal, Krevish, Amber, Anna, Missile Toe, Snoozeleaf: slot 3 starts in the corridor's exposed corner).
+  Jeremy's ruling (b) (through the Lead, 11:0x).
+- **Charges** (item record byte +60, the Pools/Pool layout `charges`): Wand of Defoliation **89**, Wand of Ice Storm
+  15, Necklace of Missiles 3 (not seen counting down in the game).
+- **The maze combats ([7EC6] = 99): killing every foe doesn't end them.** 'ALL ENEMIES DESTROYED. CONTINUE THROUGH
+  THE MAZE OFF ANY MAP EDGE.'; the members keep their turns; **one member stepping off an edge ends the fight**
+  ('THE PARTY HAS WON', the XP). **The north edge (top row) is [C04D] = 0, the way on** (seen: combat 1 left north,
+  then ECL 0x84BA's 'MY, SUCH BRAVE WARRIORS' text, the [C04D]=0 branch; twice). Combat 3's other edges go back
+  (2/3 -> combat 2 again, ECL 0x899B). No walking screen between combats: no save possible.
+- fight.py guards every turn once no foe stands, so the walk out needs the lab copy `gw270/fight270.py` (MV:/OFF:/STOP
+  played with no foes; OFF:Up steps off; idle limit 40 rounds). A path's diagonal past a wall corner is refused by the
+  game (Sir stuck 5 turns at (29,13)): give a waypoint. fight.py stalls on 'ALL ENEMIES DESTROYED (MORE)': Enter it.
+- Combat 1 (10 goblins): melee, 24 XP. Combat 2 (4 trolls, 4 ettins): two Fireballs killed 3 trolls at once; first try
+  **Amber Lance (slot 3, the corner (30,23)) went down and couldn't be cured** (status 5; NEXT never offers her, a
+  MANUAL aim on her square is refused): reload I, Krevish moved to slot 3. Second try won (2,366 XP each); Krevish
+  died (an NPC). A downed troll regenerates and fights again while you walk out.
+- **Wands in a fight:** USE works only on a readied wand, and a wand readies only with the hands free (unready the
+  quarter staff and a readied scroll first). Ice Storm's aim is refused at ~13 squares, taken at ~4; **its area is wider
+  than 3x3**: aimed at (31,21) it hit Sir and Hal on row 23 (about 20 each). Defoliation: no TARGET offered on mounds
+  from Snoozeleaf's corner (34,24) (line of sight past the corridor wall, likely).
+- **Combat 3 (live in DOSBox :97, stopped at Sir's turn under the HP floor):** killed 2 commanders, 1 mound; left: 2
+  commanders (60/56), 1 Kraken mage (19), 7 mounds (27/49/49/17/49/49/49). Ours: Sir 21/73, Hal 63/86, Amber 55,
+  Anna 43, Missile Toe 26, Snoozeleaf 32; spent: both Fireballs, both Stinking Clouds, all 4 Hold Person, all MMs,
+  both Prayers, cures partly. The party holds the bottom corridor (30-34, 23-24); the foes come one or two at a time.
