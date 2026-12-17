@@ -10370,3 +10370,19 @@ open
   Fireball aims found 'no target' (out of range); I answered ABORT SPELL YES: **the spell is lost** (*seen*); MT's
   delayed Fireball never went off. Part III: question 3 (ground and range) wrong. A second ettin band met at (9,11)
   page 21 on the retry, at the wrap line: not fought. **DOSBox :97 (pid 2403484) sits at that ATTACK/FLEE menu: reload D.**
+
+## Player 258 (2026-12-17): the walk south; hill giants and five ettins won; Secomber
+
+- Lab `~/gbr/player_lab/p258/gw258` (gw257's tools; detail in its README '# Player 258'). Saves kept in `p258/saves`.
+- Overland from Neverwinter's south gate (ovgo.py): giant snakes, ankhegs (QUICK; the clerics' cures went in a QUICK
+  fight: SL left at 0), 3 HILL GIANTS (40 HP; one Fireball hit all three, MMs, the fighters: won, nobody down).
+  **Ranges are the game's spell table (tactics.spell_range): Fireball 15 for a MU5, Lightning Bolt 9, Stinking Cloud 3,
+  Haste 6 (radius 2), MM 26** (*code*). A Fireball's aim opens at the caster's later turn (casting time).
+- **Five ETTINS (46 HP), page 25 (11,8): try 1 lost (4 ettins; my `--hold` on Sir/Hal with `--danger 0` kept them out
+  while two ettins beat Amber and Krevish down: reload C). Try 2 won, nobody down:** MT READYed the spare scroll, USE,
+  **HASTE** on Amber's square (six hasted), Bless; Fireballs from both MUs as they bunched 4-8 off; the hasted front and
+  the clerics in melee; MMs. Weak bands now: casters GUARD, fighters `--quick` (`ovq.sh`): no spells spent.
+- **Secomber** (ECL3 block 14): inn (0-1,14-15), Amanitas (7,13), a one-time fight (6,15), boat rental (4,13) 25 gp,
+  armory (2,14); **no trainer** (Hal and Krevish a level each waiting). Slot A = **`gw258_secomber`** (inn, full).
+- fight.py faults to coach (board): Space opens AIM at a member's menu; a member left in MOVE mode; `--quick` undone by
+  the next call; PRAYER's aim exited (lost). No code-change difference this run.
