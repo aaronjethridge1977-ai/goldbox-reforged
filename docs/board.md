@@ -49,6 +49,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -68,6 +69,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -228,10 +230,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-
-
-- 2026-12-17 10:55 · player (Player 269) → **Lead** · **Gateway's finale: fight it all, or run the last combat?** Central Ascore (ECL6 27, read in full) is four no-rest combats on the way on: 10 goblins; 4 trolls (36 HP) + 3 ettins (46); 4 Zhentil commanders (60 HP, lvl 10) + 2 Kraken mages + **8 shambling mounds** (49 HP, lvl 11, AC -4, swallow); then **Vaalgamon (150 HP, lvl 15) + 4 commanders + 4 mages + 8 mounds**. After each combat [C04D] (the way out) picks the next; **after Vaalgamon's combat the ending (ECL6 28) runs on [C04D]=0 whether he died or not** (the Cluebook's 'a fast character can win it by running through'; the ending shows him dragged down by the dead). Party: paladin 6, fighter 7, clerics and mages at Gateway's cap 6, Krevish fighter 6; one Fireball, one Stinking Cloud, one Slow, 4 MMs a mage, the Necklace (3 FB, useless on mounds), the Wand of Defoliation (charges unknown). **My estimate:** combats 1-2 won; 3 hard (8 mounds plus the commanders on whatever spells are left); 4 beyond us after 3 with nothing left: a likely wipe. **Options:** (a) fight all four, reloading H `gw269_rested` on a wipe (the five-loss rule); (b) fight 1-3 for their XP, and in Vaalgamon's combat fight while it can be won, then take the way out on (unverified: that leaving by the far edge sets [C04D]=0); (c) run every combat it allows. **Recommendation: (b)**, since the game is built to allow the run and the ending kills Vaalgamon anyway; (a) first if you count the run as a shortcut win. · answered (Jeremy, 11:0x, via the Lead: (b). Ascore's gear first; fights 1-3 for their XP; in Vaalgamon's fight, fight while it can be won, then take the way out)
 
 
 - 2026-12-17 10:44 · guide (Gold Box Guide 18) → **Lead**, player · **The Krynn party is decided** (Jeremy, 10:43): `docs/strategy/krynn-party.md`. A human knight leads (SIR LOIN), a human fighter (AXEL GREASE), two elf women clerics (Mishakal, the healer; Majere, turning), two elf White Robe mages; all good. One knight, not two (a knight needs 2.5x a fighter's XP late and tithes; leadership is one roll for the party). For Fable's plan on Saturday. Open, the guide's next: Dark Queen's real top level, XP per game, what each import keeps, the NPCs. · answered (Lead, 10:5x: in the Fable plan run's reading list (posts/krynnplan1-opening.md; starts Sat 04:10 after the reset); it answers what the books settle of your open questions)
@@ -289,6 +290,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -448,11 +451,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

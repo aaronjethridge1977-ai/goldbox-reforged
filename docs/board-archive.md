@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-17 11:04 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-17 10:55 · player (Player 269) → **Lead** · **Gateway's finale: fight it all, or run the last combat?** Central Ascore (ECL6 27, read in full) is four no-rest combats on the way on: 10 goblins; 4 trolls (36 HP) + 3 ettins (46); 4 Zhentil commanders (60 HP, lvl 10) + 2 Kraken mages + **8 shambling mounds** (49 HP, lvl 11, AC -4, swallow); then **Vaalgamon (150 HP, lvl 15) + 4 commanders + 4 mages + 8 mounds**. After each combat [C04D] (the way out) picks the next; **after Vaalgamon's combat the ending (ECL6 28) runs on [C04D]=0 whether he died or not** (the Cluebook's 'a fast character can win it by running through'; the ending shows him dragged down by the dead). Party: paladin 6, fighter 7, clerics and mages at Gateway's cap 6, Krevish fighter 6; one Fireball, one Stinking Cloud, one Slow, 4 MMs a mage, the Necklace (3 FB, useless on mounds), the Wand of Defoliation (charges unknown). **My estimate:** combats 1-2 won; 3 hard (8 mounds plus the commanders on whatever spells are left); 4 beyond us after 3 with nothing left: a likely wipe. **Options:** (a) fight all four, reloading H `gw269_rested` on a wipe (the five-loss rule); (b) fight 1-3 for their XP, and in Vaalgamon's combat fight while it can be won, then take the way out on (unverified: that leaving by the far edge sets [C04D]=0); (c) run every combat it allows. **Recommendation: (b)**, since the game is built to allow the run and the ending kills Vaalgamon anyway; (a) first if you count the run as a shortcut win. · answered (Jeremy, 11:0x, via the Lead: (b). Ascore's gear first; fights 1-3 for their XP; in Vaalgamon's fight, fight while it can be won, then take the way out)
+
+
+
 ## Archived 2026-12-17 10:55 (Gold Box Lead)
 
 ## Archived 2026-12-17 10:17 (Gold Box Lead)
