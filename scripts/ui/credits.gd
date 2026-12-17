@@ -101,6 +101,13 @@ static func _frame(g: GameScreen, f: Array) -> void:
 		g.tile(x2, r, 21)
 	for p in [Vector2i(x1, y1), Vector2i(x2, y1), Vector2i(x1, y2), Vector2i(x2, y2)]:
 		g.tile(p.x, p.y, 20)
+	# P217 (main chat 266; Talonius' Silver Blades border.pas DrawCreditsFrame, read only: the end symbols are worked out
+	# and not used; DOSBox, lab data/c266/st266/title2/credits_o.png): game.json credits.plain_sides draws the uprights
+	# plain next to the rope, with no end pieces.
+	if bool(GameData.game().get("credits", {}).get("plain_sides", false)):
+		for r in range(y1 + 1, y2):
+			g.fixed_side(x1, r)
+			g.fixed_side(x2, r)
 
 
 static func _find(d: PackedByteArray, what: PackedByteArray, from: int) -> int:
