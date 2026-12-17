@@ -11068,3 +11068,9 @@ open
   (`p288/saves/ts288_event6_J`, 8,10 E, full HP and spells).
 - *seen*: a delayed area spell planned `@group` can come down on the party when the group has moved into the line:
   plan the slow caster's Fireball `@AT:` the far end, and only the fast caster's `@group`.
+- **Fight 8, the efreet's chamber** (walk to 8,8 by 9,10, 9,9, 8,9): "SILKEN TAPESTRIES ... GUARDS STAND BY THE FAR
+  WALL. EFREET HOVER BEFORE A BEAUTIFUL WOMAN WITH LONG DARK HAIR--WHO DISAPPEARS IN A PUFF OF SMOKE." 4 Lordsmen,
+  2 efreeti (50 HP), all in our line at the start (no room for a Fireball). Hold Person, Prayer, Magic Missiles at
+  the efreeti, melee: won in 43 turns, none down (Sir 57/73), **1,207 XP each**; 4 gems, 16 platinum (chain, swords,
+  shields, 4 short bows, 74 arrows left). FIX, REST to 12:45. **Saved in camp, slot A** (over the imported party,
+  kept in `p285/saves/ts285_imported_A`; `p288/saves/ts288_event8_A`, 8,8 N).
