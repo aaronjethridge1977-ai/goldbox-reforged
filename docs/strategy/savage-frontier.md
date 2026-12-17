@@ -429,3 +429,7 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 5. ~~Candidate parties~~ (Jeremy chose, 2a).
 6. For the chosen party, the estimate (core principles Part II) with each member's role for every set fight that can
    stop us.
+
+## Inbox
+
+- *seen* (Player 285, 2026-12-17, the original's import, Gateway slot A after the ending -> Treasures): Treasures' import is LOAD SAVED GAME -> GATEWAY -> the slot. It keeps levels, XP, HP, ability scores, status (an unconscious member stays unconscious), platinum, gems and jewellery and every item of five members, but **drops gold** (Treasures keeps platinum, gems, jewellery only), **unreadies every item** (AC 6 for all until readied again) and **dropped 4 of the magic-user's 12 items** (a wand, an elven long sword, two cleric scrolls; the 12-item member was the only one over 11): spend gold and hand round must-keep items before leaving Gateway. NPCs (Krevish) don't come.
