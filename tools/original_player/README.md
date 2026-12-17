@@ -10617,3 +10617,34 @@ open
   **G = `gw266_r121won`** ((10,6), rested, full). Next: 120 (7,7: 2 hellhounds, 2 medusas: mirrors READY,
   `readyc.py mirror`), 116 (7,11: 2 ogres, 2 harpies), then Ceptienne (3,8).
 - DOSBox :97 pid 3204067 left at (10,6) on the walk screen. No code-change difference this run.
+## Player 267 (2026-12-17): the aerie cleared (rooms 120, 116, Ceptienne), the statuette of the South; Sundabar, trained
+
+- Lab `~/gbr/player_lab/p267/gw267` (gw266's tools); saves in `p267/saves`. Estimates in the lab README, each written
+  before its fight.
+- **Room 120 (7,7)** (2 hell hounds, 2 hooded medusas; mirrors READY by `readyc.py mirror`): all four stood bunched at
+  (19-21,12-13); two Fireballs (AT:20,12, AT:20,13) in round 1 left 3 dying, one MM finished. Nobody hit.
+- **Room 116 (7,11)**: 2 ogres, 2 harpies (0x8C0B: LOAD_MON 26, 2 and 84, 2; fight.py's roster shows a third harpy
+  at (0,0), as it shows a second Ceptienne and a fifth ettin there: a record off the field). Fireball AT:33,18
+  on the ogres, 4 MMs on the harpies; won, Amber 53/55.
+- **Room 125 (3,8), Ceptienne**: the path from (6,10) has **three locked doors** ((6,8) W, (5,10) W, (4,8) W): BASH
+  (`b` at 'LOCKED. BASH EXIT') opened each first time. **The foes start among the party** (medusa (26,12),
+  Ceptienne (26,13), a harpy next to Sir): no Fireball. Amber's Hold Person held Ceptienne; Hal struck her held; MMs
+  finished; Anna 48/49. Take: 90 platinum, 6 gems, 4 jewelry, Bracers, Dagger +1, **Wand of Defoliation, Necklace of
+  Missiles** (all on Snoozeleaf; Bracers unidentified, not readied). The statuette of the South (0x91B3 text).
+- **Sundabar (47,4) is across the river** (ovplan's edges: no foot path from (38,19)). **Everlund (38,5) is 22 steps
+  on foot** ((38,19) W to (34,19), N to (34,13), E to (38,13), N); Everlund's River Rauvin Rentals (9,11), 25 gold
+  (20 back), put the boat at page 23 (6,5); `ovgo.py 47 5 --boat` (9 river steps), then N: 'ENTER SUNDABAR' YES, at
+  Sundabar (3,10) (North Branch Boat Rentals' door).
+- **Random fights on the way:** ettins twice (4-5, 46 HP each, slow to close; FLEE failed both times once, worked
+  once), giant snakes and ettins interrupting a rest at page 23 (6,12) (FLEE worked), ankhegs on the river bank (2,
+  won). **Krevish died to the first ettins** (he walked in alone; reloaded G at the aerie, the replay short); the
+  second band was won with all alive. In that fight Sir, Amber and Missile Toe lost 32, 30 and 18 in one round while
+  Snoozeleaf's Fireball (cast round 1 at AT:20,8, casting time) was pending: **not explained** (ettin blows, or the
+  delayed Fireball landing on the party: fight_ettins2.log 09:38-09:39 shows no aim line for it). Rest at the inn.
+- **Sundabar's Hall of Training** (ECL5 19 0x8C81; event 20 at (4,8), (3,9); the plate 19 at (3,8)): Sir P6, Hal F7,
+  Krevish F6; **Missile Toe and Snoozeleaf MU6, each picked Slow** (2f's 'training to 6'; the list's 3rd level shows
+  Blink, Hold Person, Invisibility 10', PfE 10', PfG 10', PfNM, Slow: the cursor is moved by Down, screenshot to
+  check, LEARN). **The clerics (C6, 74,951 and 72,721 XP) are refused** ('the hall answered nothing') though
+  lvwait counts +1 each: Gateway's cap looks like 6 for clerics (the magic-users' XP is pinned at 60,000).
+- Saves: `gw267_r120won`, `gw267_r116won`, `gw267_cept`, `gw267_cept2` (shields back), `gw267_everlund` (inn),
+  **`gw267_trained` = G** (Sundabar (3,8), full). No code-change difference this run.
