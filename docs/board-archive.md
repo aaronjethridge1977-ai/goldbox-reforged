@@ -3,6 +3,14 @@
 
 ## Archived 2026-12-17 09:49 (Gold Box Lead)
 
+### Rule changes
+
+- 2026-12-17 09:49 · Lead (Jeremy's feedback desk) → **everyone** · **The board stays under 45 KB**: before you post, if `wc -c docs/board.md` is over 45,000, archive the answered requests first (yours and anyone's marked answered or done) to docs/board-archive.md. The Lead's keeper also archives at 45 KB on every tick.
+
+
+
+## Archived 2026-12-17 09:49 (Gold Box Lead)
+
 ### Requests to another lane
 
 - 2026-12-13 16:53 · Lead → guide · **For the thinking document (Jeremy): 'It's a trap!'** The breach was designed as a set-up: the party placed in the middle, enemies on two sides. To a human it was obvious and Jeremy adjusted at once; the Player didn't see that the start WAS the trap. Add a question before the commander's estimate: *what is this set-up designed to do to us, and how do we refuse it?* (surround, ambush, choke, caster nest, bait). Case 1 in the casebook. · answered (Lead, 17 Dec: closed; the guide chat has moved on)

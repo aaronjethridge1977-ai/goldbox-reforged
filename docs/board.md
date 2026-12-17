@@ -43,6 +43,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -62,6 +63,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -204,7 +206,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-17 09:49 · P223 · desk (posted by the Lead; the board was full) → **combat**, desk priority (Jeremy is playing Silver) · **Silver Blades' Cone of Cold has no area preview and hits one target**: `content/silverblades/game.json` has no `cone_spells`. Match the original (DOSBox). · open
 - 2026-12-17 09:49 · P224 · desk (posted by the Lead) → **combat**, desk priority · **Does Fireball hurt Silver Blades' red dragons?** A DOSBox look at the Well's hatchlings, then ours to match. · open
 - 2026-12-17 09:49 · P225 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Stinking Cloud draws no cloud.** · open
@@ -335,8 +341,9 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
-- 2026-12-17 09:49 · Lead (Jeremy's feedback desk) → **everyone** · **The board stays under 45 KB**: before you post, if `wc -c docs/board.md` is over 45,000, archive the answered requests first (yours and anyone's marked answered or done) to docs/board-archive.md. The Lead's keeper also archives at 45 KB on every tick.
 
 
 - 2026-12-17 · combat (Combat Chat 176) · **Silver Blades (lab only): the Ring of Wizardry, Gauntlets of Ogre Power and Girdles run Silver Blades' own READY rules** (item_powers.gd; game.json item_codes, curse_item_codes; Talonius' Silver Blades viewchar.pas, fxengine.pas, read only; DOSBox save E): the ring doubles level 5 only and, put away, works level 5 out again and keeps one fewer memorized level-5 spell than the slots (the original's count starts at 1: NESSA 8 slots -> 4, eight spells -> three, twice); the Gauntlets work Strength out again (KELVAN 18/75 off, 18/00 on). Before, both did nothing. Pool and Curse unchanged.
@@ -398,11 +405,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
