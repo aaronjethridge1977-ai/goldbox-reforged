@@ -59,8 +59,11 @@ static func game() -> Dictionary:
 ## A test build (docs/silver-blades-changes.md section 18 item 4; the Lead's go, 2026-12-16 11:01): an export with the
 ## feature tag "test_build" (its own preset), or the lab's GBR_TEST_BUILD=1. It lists a lab-only game that has a
 ## "test" entry in its game.json (Silver Blades, to the Mines' entrance) and stops it where the stretch ends.
+## Also a debug run with no GBR_GAME (Jeremy's, from the project after a pull: the Lead, 2026-12-16 18:25, Jeremy's
+## ruling); the lab's runs name their game, and a release export is never a debug build.
 static func test_build() -> bool:
-	return OS.has_feature("test_build") or OS.get_environment("GBR_TEST_BUILD") == "1"
+	return OS.has_feature("test_build") or OS.get_environment("GBR_TEST_BUILD") == "1" \
+			or (OS.is_debug_build() and OS.get_environment("GBR_GAME") == "")
 
 
 ## In a test build, whether a NEW_ECL to `block` leaves the game's tested stretch (game.json "test" -> "blocks": the

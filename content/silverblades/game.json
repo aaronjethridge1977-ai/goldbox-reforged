@@ -70,7 +70,7 @@
 		"prompt": "ADD FROM WHERE?",
 		"sources": [
 			{"word": "SECRET", "scan": [{"ext": "WHO", "size": 439, "npc": "0xFF"}]},
-			{"word": "CURSE", "import": "curse", "scan": [{"ext": "GUY", "size": 422, "npc": "0x84"}]}
+			{"word": "CURSE", "import": "curse", "also_game": "curse", "_also": "An addition for the test build (main chat 263; the Lead 2026-12-16 18:25): the original lists only .GUY files in its own folder; ours also lists Curse's own save folder and its saved games' members (CHRDAT?n.SAV, 422 bytes: the .GUY's record), as Curse's POOL lists Pool's.", "scan": [{"ext": "GUY", "size": 422, "npc": "0x84"}, {"ext": "SAV", "size": 422, "npc": "0x84", "note": "FROM SAVED GAME "}]}
 		],
 		"exit": "EXIT",
 		"list_color": 10,
