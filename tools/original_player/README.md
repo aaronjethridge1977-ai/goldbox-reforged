@@ -11051,3 +11051,20 @@ open
   slot I** (`p288/saves/ts288_event21_I`, 4,1 W, full HP and spells).
 - *seen*: fight_ts can't aim a cure left open from an earlier call (it stops); by hand: NEXT cycles only foes and the
   caster, so NEXT to the caster, MANUAL, one arrow to the friend, TARGET.
+- **Fight 6, the courtyard, before the efreet** (the walk to 8,8 crossed 8,10: walk.py with `--avoid` the
+  courtyard says NO ROUTE, the only way to 8,8 and 8,13 runs through it; the Cluebook's condition, "attack here
+  only after the party has helped the dwarves eliminate the Lordsmen and Zhentil fighters from the rest of the
+  city", was met). "A NUMBER OF MEN AND MONSTERS ARE MILLING ABOUT THE COURTYARD ... SEEM TO HESITATE", then
+  "ONE MAN YELLS, 'ATTACK! KILL THE INVADERS!'": 6 Lordsmen, 6 Zhentil fighters, 4 griffons, 3 ettins.
+  **Try 1 lost the opening:** MISSILE TOE's Fireball (delayed, `@group`) found its group gone when the aim opened,
+  and fight_ts's "another target" fallback centred it on a Lordsman inside our line: the whole party burnt
+  (SNOOZELEAF 32 -> 5, ANNA 49 -> 22), and AMBER, hit that round, had no CAST. **Reloaded I** (DOSBox pid
+  **4132035**; Journal page 12, the 5th word after RUNNING AWAY = FROM). **Try 2:** MISSILE TOE's
+  `FIREBALL@AT:32,14` (the far end), SNOOZELEAF's at the group, Hold Person, Prayer, the fighters GUARD in round 1:
+  the party near full after 42 turns, one ettin left. HAL then fell (3/86, then 0, dying, status 5); **AMBER
+  BANDAGED him** (her menu shows BANDAGE when a member is dying): UNCONSCIOUS, not dead. Won, **2,126 XP each**;
+  89 platinum taken (banded, chain, shields, swords, a short bow, 70 arrows left). Sir's text after: "WE'D BEST
+  REST HERE ... WE HAVEN'T DEFEATED LORD GEILDARR YET". FIX, REST to 05:08 unbroken. **Saved in camp, slot J**
+  (`p288/saves/ts288_event6_J`, 8,10 E, full HP and spells).
+- *seen*: a delayed area spell planned `@group` can come down on the party when the group has moved into the line:
+  plan the slow caster's Fireball `@AT:` the far end, and only the fast caster's `@group`.
