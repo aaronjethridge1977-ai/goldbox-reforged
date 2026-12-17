@@ -197,6 +197,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-17 09:03 · desk → main · **P222:** Silver Blades' SPELLS IN MEMORY lists each copy on its own line (Curse: HOLD PERSON (3)). The original's way? DOSBox. · open
 - 2026-12-17 08:58 · desk → main · **P220:** Silver Blades' walking menu: its letters don't work (only M seen in DOSBox; check the rest). **P221:** the canary shows as "Footman's" (another game's name table; START.EXE has CUTE YELLOW CANARY). · open
 - 2026-12-17 08:52 · desk → combat · **P219:** Silver Blades' shop list opens one item down (MIRROR first, PREV offered); PREV shows all 15 on one page (CANARY first), then no NEXT. Should open at item 1 with no PREV. · open
 - 2026-12-17 08:44 · desk → main (content) + combat (automap) · **P218:** Silver Blades' automap: UNNAMED AREA, a stray square apart from the party's. content/silverblades/ has no areas.json or wall_marks.json (Curse's P171/P172); check the per-area squares (P182/P215) for it too. · open
