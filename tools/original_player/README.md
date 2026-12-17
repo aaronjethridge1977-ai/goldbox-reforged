@@ -10196,3 +10196,22 @@ open
 - **Next:** sell the gems and jewelry (the lodge at (4,1): YES at 'ARE YOU INTERESTED IN WEAPONRY?'), pool the coins
   on one member, back to Neverwinter's hall for Snoozeleaf (Ray of Enfeeblement); then Luskan's pirates and scrags (2d H).
 
+
+## Player 251 (2026-12-16): gems sold, Sir paladin 4 and Snoozeleaf magic-user 4; Luskan
+
+- Lab `~/gbr/player_lab/p251/gw251` (gw250's tools; `go.py DIRS`: steps by compass in MOVE mode).
+- **Walking needs MOVE mode** (*seen*): on the walking screen the arrows move the menu's lit word (move AREA CAST ...);
+  `m` (or Return on MOVE) opens 'MOVE (USE ARROW KEYS)', then Up steps. walk.py enters it itself.
+- **The Red Dragon Trading Lodge** (Luskan (4,1) from (3,1) E): YES, then the shop menu BUY ITEMS VIEW POOL APP EXIT;
+  the active member is the white name (Up/Down); APP lists gems and jewelry, each appraised then SELL or KEEP.
+  Sold 9 gems (50, 500, 100, 10, 100, 50, 100, 50, 50 = 1,010 gp) and 2 jewelry (2,403, 1,787): **5,200 gp,
+  paid as platinum** (Sir 14 -> 1,053 pp). Escape leaves the shop. Darts: 4 to Missile Toe, 4 to Snoozeleaf (ITEMS, TRADE).
+- **Overland Luskan to Neverwinter** (*seen*): Luskan's (15,15) S puts the party at (2,1) (river crossing); (2,1) E
+  is blocked; S along x 2 to (2,6) ((2,7) is Port Llast: NO), E (3,6), S (3,7), E (4,7), S S (4,9), S: ENTER
+  NEVERWINTER? YES: in by the north gate (7,0). 12 h a square on the clock.
+- **Training (Neverwinter's hall (6,11))**: **Sir paladin 4 (12,001 XP; 42 -> 49 HP)**, due since Player 247's
+  XP and not on the list; **Snoozeleaf magic-user 4 (18 -> 23 HP), Ray of Enfeeblement**. WHO PAYS: the cursor starts
+  on the trainee; Sir paid 2,000 (720 pp left). The clerics at 12,943 are 58 XP short of cleric 5 (13,001).
+- The Neverwinter Inn's WHO PAYS takes the active member (Snoozeleaf: 'YOU DON'T HAVE ENOUGH MONEY', pushed out to
+  (12,6)): make the payer active first. Snoozeleaf's new slots: Magic Missile, Stinking Cloud. Slot I = `gw251_trained`
+  (the inn (13,6), 15:59, all full).
