@@ -35,7 +35,9 @@ static func load_set(game_path: String, outdoors: bool = false) -> CombatArt:
 			art.tiles.append(_to_image(px, 24, 24, false))
 	# RANDCOM.DAX's six pictures (clutter, see Battlefield.CLUTTER) follow at 34.
 	art.tiles.resize(maxi(art.tiles.size(), 34))
-	var rnd := DaxFile.open(game_path.path_join("RANDCOM.DAX"))
+	# Silver Blades has no RANDCOM.DAX (main 265: ours logged "cannot read" in every fight): look before opening.
+	var rnd_path := game_path.path_join("RANDCOM.DAX")
+	var rnd := DaxFile.open(rnd_path) if GameData.exists(rnd_path) else null
 	if rnd and rnd.blocks.has(1):
 		for px in _frames(rnd.blocks[1]):
 			art.tiles.append(_to_image(px, 24, 24, false))
