@@ -10959,3 +10959,24 @@ open
   its own means (no temple open in Llorkh until Geildarr dies). **Edited live:** her record (0x7A0E:0008) +493 (the
   status) 4 -> 0: STATUS OKAY on her sheet. Rested again to 16:15. **Saved in camp, slot C**, kept as
   `p286/saves/ts286_memorized_C` (CHRDATC6.SAV byte 493 = 0).
+- **Llorkh (A), the map:** the Cluebook's Llorkh map (PDF page 5, right half) uses the game's coordinates (room 15
+  holds the start 10,7; 17's tavern door is 14,1; 18's inn 12,1), but the GEO block's event ids are not the
+  Cluebook's numbers (the id 22 square, 7,12, is a plaque). `ts286/drawmap.py` prints the block's walls and event ids;
+  `ts286/stepmap_ts.py 16 ../tsroot/ECL1.DAX 16 --game pools` runs stepmap.py with the map block given (restmap's
+  geo_of finds none: the script loads the map by variable): only 6 step squares may fight; the town's fights sit
+  behind building doors. walk.py works on Treasures with `--special ""`.
+- **The fight's tables checked (the first fight, 17's tavern, 14,1):** orig.py 'treasures' fight= reads right: the
+  figures' list (party, then the foes: 6 LORDSMAN 32 HP, 2 GRIFFON 32 HP; Zhentil fighters came in later), their
+  squares as on screen, HP, status, HELD. **fight.py needs one change for Treasures:** the panel's name (row 1, from
+  column 22) has no trailing '?' glyph as in Pools, so `panel()` read '' and every turn stopped "stuck: the same turn
+  five times". `ts286/fight_ts.py` (a wrapper patching `panel()` to `r[1][22:].strip(' ?')`) plays whole fights:
+  Stinking Cloud and Fireball aimed at the group, Hold Person, melee, the win seen. Asked of the Coach (board).
+- **Fights:** (1) **17, the tavern** (14,1): Lordsmen and griffons, then Zhentil fighters; Fireball, Stinking Cloud,
+  Hold Person, melee: won, none down (Hal 72/86); loot mundane (chain, long swords, shields, short bows, 106 arrows:
+  left, the bowmen have plenty), 46 platinum taken. Camp, REST, FIX: full. Saved slot E (`p286/saves/ts286_tavern_E`).
+  (2) **3, the opening in the wall** (9,14): the same plan, 36 turns, won, none down (Hal 44/86); 92 arrows left, 31
+  platinum taken. FIX, REST. **Saved in camp, slot F** (`p286/saves/ts286_event3_F`, 9,14 E, 07:51, full HP and spells).
+  No new wait site met (opx printed none).
+- **Next:** the griffon fights 11 (2,8) and 22 (1,1); then the ettins 9 (5,9), 4 (14,15), 5 (12,12); the harpies 12
+  (0,6); the driders 14 (5,5), 19 (8,0), 21 (4,1); the efreet 8 (8,8), 7 (8,13); the courtyard 6 (8,10-11) last, the
+  paladin first down the stairs.
