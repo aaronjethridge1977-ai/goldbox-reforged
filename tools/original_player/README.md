@@ -10538,3 +10538,24 @@ open
   hand: Coach 21's fix); a cleric with a casting-time spell pending has no CAST; MAGIC MISSILE at a foe out of reach
   'no target: exit the aim', the aim left open; NPC Krevish walks on his own under --hold.
 - No code-change difference this run.
+## Player 265 (2026-12-17): HELP BIRD tries 7-8; spells swapped at the inn; the snakes beaten by Jeremy's plan
+
+- Lab `~/gbr/player_lab/p265/gw265` (gw264's tools); Coach 21's tools installed (07:33). The Lead (07:36): two more
+  tries, then train; then Jeremy's plan (07:5x) and rule (08:0x): if his plan loses twice, edit the save past the
+  fight (the event's own flag, no XP or treasure; bytes recorded) and play on to Sundabar, no training first.
+- **Try 7** (from E, the held line, fight_bird7.log): lost. Krevish (NPC) walks alone to the snakes and dies every
+  try; MMs took one mound down; a **mound swallows** a member ('SWALLOWING' on its panel; Sir 59 -> 12, Hal 58 -> 25,
+  13-25 a round); a swallowed member's strike in fight.py 'does nothing' (AIM, TARGET by hand works: fight.py fault);
+  Amber held by a snake, 49 -> dead. A Fireball or MM aim exited for 'no target' spends the spell.
+- **Records** (memory, Curse's layout): GIANT SNAKE HD 4, 20 HP, AC 5, THAC0 15, 1 attack 1d3, poison, holds;
+  SHAMBLING MOUND HD 11, 49 HP, AC -4, THAC0 10, 2 attacks 2d8, swallows. XP not read.
+- **Spells swapped** at Loudwater's inn (C): camp CAST 'LOSE IT? YES', then MEMORIZE's queue NO (lab `swap.py`).
+  Clerics: Hold Person x2 and PfE -> Slow Poison x2, CLW; mages: Sleep -> MM. Rested; out by the west gate (0,9)
+  (the inn's (0,8)-(1,8) is closed: tw.py NO ROUTE to the edge squares); ettins twice on the way, FLEE both.
+  **E = `gw265_star`** ((38,19), full, the new spells; kept in p265/saves).
+- **Try 8 (Jeremy's plan, fight_bird8.log)**: no foe in Missile Toe's AIM at the start (only ours listed): moved him
+  to (25,11); Snoozeleaf's AIM saw a snake at 14: Fireball 10; Missile Toe's FIREBALL@group killed it; MMs the other
+  two: **all three snakes dead, nobody of ours hurt.** Krevish died alone (NPC, his own walk). The mounds stayed by
+  (16-17,2-3); fighters and clerics went in: Sir swallowed, mound E killed, **Sir dead**, mound D 41 left. Counted
+  as Jeremy's plan's first loss (a fighter's death; the fight's replay is short).
+- **DOSBox :97 left in try 8's fight** (Sir dead): reload E. No code-change difference this run.
