@@ -10404,3 +10404,19 @@ open
   the tavern's two doors are the only way between the river's sides short of the bridge fight). fight.py fault: Hold
   Person's second aim (exit 11, TARGET picked by hand). **Save A = `gw259_amb4`** (Woodlands Inn, full). Left: the
   ambushes (4,13), (10,13), the bridge fight, Rishpal (refuse). No code-change difference.
+
+## Player 260 (2026-12-17): Loudwater's last ambushes, the bridge's 26 manticores, mirrors
+
+- Lab `~/gbr/player_lab/p260/gw260` (gw259's tools; detail in its README '# Player 260'). Saves kept in `p260/saves`.
+- **Ambushes (10,13) and (4,13) won, nobody down** (all six done). (10,13): bunched at range, two Fireballs round 1.
+  (4,13): **the band starts among us** (no Fireball with ours within 2): both clerics' HOLD PERSON first, MMs on the
+  manticore, the fighters QUICK. Hold Person's aim reopens for up to 4 targets; NEXT cycles only foes in reach; EXIT
+  after the picks keeps them (no ABORT asked). A random 2 ghouls + 2 zombies: Anna's TURN destroyed all four.
+- **The bridge (4,9): 26 MANTICORES, an original bug** (ECL3 15): the six ambushes count 25 guards and 6 manticores
+  against a force of 22 + 5; 27 - 31 wraps (Vaalgamon stays) and 5 - 6 = 255 manticores, capped at the foe slots. Seen
+  twice from slot C; not fought (reloaded C). The bridge is optional (the Llorkh gate only prints a hesitation).
+  Skipping the 5-guard ambush (6,1) would have left 2 guards, Vaalgamon riding off. Rishpal never offered.
+- **Mirrors** (Enalin's shop (13,10), 25 gp): six bought; **the NPC Krevish has no gold and the TRADE list skips him**.
+  A pack full of take.py's arrow bundles refuses a BUY silently: JOIN first (`mirrors.py buy` does). **A mirror takes
+  a hand** (refused beside a two-handed staff): READY them at the medusa's door only. The Lead's 04:45: small coins
+  dropped (only Krevish had any; movement 3 -> 12). **Save D = `gw260_mirrors`** (the shop, full).
