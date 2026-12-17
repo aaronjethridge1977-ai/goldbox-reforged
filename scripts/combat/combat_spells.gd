@@ -229,6 +229,12 @@ func _aura_from(tm: PartyMember, effect: int, reach: int) -> int:
 	return -1
 
 
+## Whether a struck figure's Boots of Speed raise its AC (Silver Blades only: game.json speed_effect).
+func speed_armour(tm: PartyMember) -> bool:
+	var speed := int(GameData.game().get("speed_effect", -1))
+	return speed >= 0 and tm.has_affect(SpecialAffects.own_id(speed))
+
+
 ## AC as spells leave it (Shield: no worse than 3).
 func armour(tm: PartyMember, ac: int) -> int:
 	if tm.has_affect(EFFECT_COUGH):
@@ -236,6 +242,13 @@ func armour(tm: PartyMember, ac: int) -> int:
 		# again and makes its rear AC 2 worse (AC 10 at most, 0xF71D) and its AC the same (0xF744).
 		ac = mini(tm.rear_ac + 2, 10)
 	else:
+		# Silver Blades' Boots of Speed (game.json speed_effect 74, its own id), a condition-11 handler: the struck figure's
+		# record is worked out again, then both its ACs 2 better (Talonius' Silver Blades cbtacts.pas RollAttacks,
+		# effhndlr.pas EffBootsOfSpeed, read only). Seen (Combat 177, DOSBox, Marcus' pets with save E's party, lab
+		# combat177/m1.log): GARRET's record +0x1AB / +0x1AC 0x3F / 0x3D -> 0x41 / 0x3F before each roll at him; draw 176, a
+		# MEDUSA's d20 of 16 (to-hit 47, 63 hits AC -3) AND MISSES.
+		if speed_armour(tm):
+			ac -= 2
 		if tm.has_affect(EFFECT_BLIND):
 			ac += 4
 		if tm.has_affect(EFFECT_SHIELD):
