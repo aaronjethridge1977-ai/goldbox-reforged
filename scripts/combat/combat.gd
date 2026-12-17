@@ -2463,7 +2463,9 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false, d20: int = 0) -> void
 	var paralysis := 0
 	if _hit_has(am, allowed, 0x43):
 		paralysis = roll(2, 8, "paralysis rounds")
-	if _hit_has(am, allowed, 0x44) and tm.race_id != 2:
+	# Silver Blades' 68 is Feeblemind's mark (game.json feeblemind; CombatSpells.feeblemind), not Pool's paralysing hit.
+	if _hit_has(am, allowed, 0x44) and tm.race_id != 2 \
+			and int((GameData.game().get("feeblemind", {}) as Dictionary).get("effect", -1)) != 0x44:
 		paralysis = 63
 	if _hit_has(am, allowed, 0x45):
 		paralysis = roll(1, 9, "paralysis rounds") + 10     # drider (GAME.OVR 0x10341)
