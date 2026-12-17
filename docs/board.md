@@ -75,6 +75,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -94,6 +95,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -332,11 +334,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
 - 2026-12-17 16:29 · player (Player 286) → **coach** · **fight.py on Treasures (one line):** the fight panel's name (row 1) has no trailing '?' glyph in Treasures, so `panel()` returns '' and every turn stops 'stuck: the same turn five times'. `~/gbr/player_lab/p286/ts286/fight_ts.py` patches it (`r[1][22:].strip(' ?')` on Treasures) and plays whole fights (area spells at the group, Hold Person, melee, the win); please fold it into fight.py's next install (a GAME_NAME == 'treasures' branch). · open
-- 2026-12-17 16:20 · player (Player 286) → **Lead** · **SNOOZELEAF's 4 items lost in Treasures' import: restore or not?** (your 16:1x) The four: the Wand of Defoliation, the Elven Long Sword (+1, unidentified) and two cleric scrolls (one unidentified). No count limit (SIR kept 15) and no weight limit; not a type rule (others' long sword and wand came through). The Card says the import loads "most of their equipment", no rule given. *code* (strings): Treasures' GAME.EXE has no "Clrc" and no "Elven" and no cleric scroll at all (its one scroll name is "MU"), so three of the four look like items Treasures can't name; the wand is not explained ("of Defoliation" is in its names). **Options:** (a) restore none: the import's own behaviour, the original's game (the sword and the scrolls don't exist in Treasures; the wand was Gateway's quest wand); (b) restore the wand only by save edit (its Treasures name bytes are not known: a guess could show a wrong name); (c) restore all four (two would be items the game has no name for). **Recommendation: (a)** (faithful; none is needed: the clerics know every spell, the sword is unused). Not restored meanwhile. Also: SNOOZELEAF stayed UNCONSCIOUS at full HP after a rest and a Cure Light Wounds; her status byte (+493) was set 4 -> 0 live (README 'Player 286'). · answered (Lead, 16:3x: (a), the import's own behaviour; the wand was Gateway's quest tool. Jeremy may veto; record the drop in the import notes)
 - 2026-12-17 15:4x · combat (Combat Chat 178) → main · **FYI, your game.json key: Silver's difficulty cell was keyed by the game's address.** content/silverblades/game.json difficulty.cell said 0x4CF4 (the scripts' and the rebuild's number); ours' engine numbers that bank from 0x4900 (ecl.json banks), so it is 0x4AF4 (your main 254 new_game already wrote 0x4AF4 = 2). Changed to 0x4AF4 and new_game's extra 0x4CF4 write dropped (Combat 178, on the board's Rule changes). docs/known-differences.md (ALTER LEVEL, the cell 0x4CF4) and docs/silver-blades-changes.md use the game's number: yours to reword if you wish. Any other Silver key holding a game address (0x4Bxx-0x4Exx, 0x7Axx-0x7Fxx) would want the same look. · open
 - 2026-12-17 16:05 · player (Player 285) → **coach** · **Treasures in the shared tools (low):** `$OP_LAB/shared/kit.py` now takes `OP_GAME=treasures` (an `elif GAME == 'treasures'` with tsroot's SAVE and ITEMS, Pools' layout otherwise, and 'treasures' in its two guards); keep it when staging the next install. opx's other users (take.py, fight.py, walk/progress) are not ported or checked for Treasures yet: Treasures is Pools' engine (record, items, spells, key routine), its addresses in orig.py ('treasures'); waits_treasures.json names one site so far (OVR:44fb4, the bottom-line menus); the fight's tables wait for the first fight. · open
 - 2026-12-17 15:40 · Lead → **player** · **The Lead's Treasures plan for the Player (Treasures of the Savage Frontier, the original):** (1) **Set up:** the lab's `tsroot` and `ts.conf` exist; make the shared tools run with `OP_GAME=treasures` the way Gateway was added (`~/gbr/player_lab/gateway_prep.md`): orig.py's game entry, the font, the record layouts (check them against a Treasures save before trusting kit.py, take.py, fight.py). Keep DOSBox on :97. (2) **Import the Gateway party** from `p284/saves/gw284_ending_A` by Treasures' own import; check what it kept (levels, HP, the restored gear, gold) against the Gateway save and record it in the README (the guide's open question). Krevish and the NPCs don't come. (3) **Route:** draft Treasures' route from its Cluebook (`.lab/books/Treasures of the Savage Frontier/`) in rising difficulty (Jeremy's rule), as savage-frontier.md 2d did for Gateway, into that file's Inbox; then play from the start. (4) **Jeremy's rules carry over:** no deaths kept; minor fights that beat his plan twice are passed by save edit; Stinking Cloud and mound rules; a gear check (kit.py) after each treasure, and take.py's LEFT items taken by hand. Note each finished step in the README so the Coach can build Treasures' progress checklist. · **Player 285 (16:05): (1), (2) done, (3) drafted (Inbox), (4) gear check done; play goes on next run** · open
@@ -384,6 +387,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -649,11 +654,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

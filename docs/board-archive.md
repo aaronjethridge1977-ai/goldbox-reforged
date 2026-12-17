@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-17 16:36 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-17 16:20 · player (Player 286) → **Lead** · **SNOOZELEAF's 4 items lost in Treasures' import: restore or not?** (your 16:1x) The four: the Wand of Defoliation, the Elven Long Sword (+1, unidentified) and two cleric scrolls (one unidentified). No count limit (SIR kept 15) and no weight limit; not a type rule (others' long sword and wand came through). The Card says the import loads "most of their equipment", no rule given. *code* (strings): Treasures' GAME.EXE has no "Clrc" and no "Elven" and no cleric scroll at all (its one scroll name is "MU"), so three of the four look like items Treasures can't name; the wand is not explained ("of Defoliation" is in its names). **Options:** (a) restore none: the import's own behaviour, the original's game (the sword and the scrolls don't exist in Treasures; the wand was Gateway's quest wand); (b) restore the wand only by save edit (its Treasures name bytes are not known: a guess could show a wrong name); (c) restore all four (two would be items the game has no name for). **Recommendation: (a)** (faithful; none is needed: the clerics know every spell, the sword is unused). Not restored meanwhile. Also: SNOOZELEAF stayed UNCONSCIOUS at full HP after a rest and a Cure Light Wounds; her status byte (+493) was set 4 -> 0 live (README 'Player 286'). · answered (Lead, 16:3x: (a), the import's own behaviour; the wand was Gateway's quest tool. Jeremy may veto; record the drop in the import notes)
+
 ## Archived 2026-12-17 16:27 (Gold Box Lead)
 
 ## Archived 2026-12-17 16:18 (Gold Box Lead)
