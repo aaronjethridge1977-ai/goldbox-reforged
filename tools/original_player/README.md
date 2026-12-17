@@ -10316,3 +10316,9 @@ open
 - **The Purple Rocks' four rooms, all won on QUICK, nobody dead**: beach (12,10) 3 scrags; guards (10-11,6-8) Kraken
   guards (journal #36); lighthouse (14-15,4-5) 5 men; old fortress (6-8,11-14) Kraken guards, 757 XP each, four
   knocked out (journal #49). The leader (12,14): journal #40. Rest squares: the rooms (specials 124-127) only.
+- **The Kraken island (block 13, *code*)**: bands by zone (zone 2's KRAKEN GUARDS ring the alarm); the alarm (the
+  ondbey guards on ATTACK, the doorway guards, zone-2 guards, the chest fight) starts a clock that moves the pearl
+  chest's procession through specials 121-127; **with no alarm it waits at 121 (0-1,13) and 124 (3,10-12)**. Rest
+  only on special squares (110+) and in the old fortress (after its scrags). Won on QUICK: 2 scrags (2,1), 3 scrags
+  (3,3), margoyles twice in zone 2 (218 and 262 XP each; three knocked out). The walker's only way south is the
+  Krakens' front door (11,7). Saves: H = `gw255_oldfort` (full, rested), J = `gw255_zone2` (6,6; three knocked out).
