@@ -10304,3 +10304,15 @@ open
   magic-user 5 (both **Fireball**, 2f), Amber and Anna cleric 6. train.py trains one member a call here (then
   'refused: HUMAN CHANGE CLASSES'). **Jagaerda rescued** ((8,2) secret passage W, (7,2) bash N): she joins; the king's
   **+1 SHIELD** and journal #55 (the Purple Rocks). Slot D = `gw254_jagaerda`.
+
+## Player 255 (2026-12-17): the Purple Rocks
+
+- Lab `~/gbr/player_lab/p255/gw255` (gw254's tools; new `evlist.py`: the current map's event squares by info & 127,
+  without mapdump.py's x shift). Every Gateway ECL block disassembled to `p255/ecl/` (coach/tools/ecl.py `--pools`).
+- **The route (*code*, ECL4 block 11 at 0x873C)**: Gundarlun's ship (09:00-09:29, 150 gp after one LEAVE; either
+  destination) goes to **ECL4 block 12, the Purple Rocks**, while flag [4C27] bit 2 (the pearl chest, the statuette
+  of the West) is unset: a kraken wrecks the ship, three days on a raft, ashore at (13,13). Block 12's boat (9,7)
+  goes to **block 13, the Kraken HQ island** (the pearl chest carried by slaves; Jagaerda parts there).
+- **The Purple Rocks' four rooms, all won on QUICK, nobody dead**: beach (12,10) 3 scrags; guards (10-11,6-8) Kraken
+  guards (journal #36); lighthouse (14-15,4-5) 5 men; old fortress (6-8,11-14) Kraken guards, 757 XP each, four
+  knocked out (journal #49). The leader (12,14): journal #40. Rest squares: the rooms (specials 124-127) only.
