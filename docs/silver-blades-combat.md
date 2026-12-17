@@ -242,5 +242,9 @@ change while the party fights on QUICK):
   - *P226 Cure Critical Wounds*: ours ran Pool's item power 71 (nothing healed). The original (save J in camp; ALWYN,
     71 poked in, on GARRET at 40): d8s 1, 7, 7, 40 -> 58. **Built:** camp_spells 58, 67, 71 and cure_serious_id as
     Curse's (camp and fight). Raise Dead (75) and Remove Curse (43, 89) not added: unchecked.
-  - *P225 Stinking Cloud's picture* (open): ours lays Pool's cloud ground (38, RANDCOM.DAX's picture; Silver has no
-    RANDCOM); Silver's SpellStinkingCloud writes arena tile 29 (its DungCom set). P224 (Fireball and red dragons) open.
+  - *P225 Stinking Cloud's picture*: ours laid Pool's cloud ground (38, RANDCOM.DAX's picture; Silver has no RANDCOM),
+    drawn as nothing; Cloudkill (36) and a fallen member (39) the same. Silver's (gdconsts.pas terrainInfo: a cell's
+    picture is its number less one; SpellStinkingCloud cell 29, SpellCloudkill 27, cbtmap.pas a fallen member 30;
+    cells 26-30 walkable and seen through). The original's frame (save J, NESSA's cloud: op/stinkb_after1.png): the
+    green 2 x 2 of picture 28. **Built:** game.json arena_pictures (cloud 28, killcloud 26, body 29, walkable 25-29).
+    P224 (Fireball and red dragons) open.
