@@ -156,3 +156,10 @@ change while the party fights on QUICK):
   = 24 (175's n1.log 4.64, s1). Ours kept 12; now game.json speed_effect (PartyMember.movement_at). Not built: the
   boots' AC +2 (EffBootsOfSpeed; the sheet's AC -3 both ways; in n1.log GARRET's first panel shows AC -5, then -3: open)
   and a slowed bearer with an odd movement (the original halves first).
+- **For the next run (read only, not built, not seen): the kind-0 items' fight rules.** 74 (Boots of Speed): cbtacts.pas
+  runs RecalcStats on the defender and then its condition-11 effects before each attack roll, and EffBootsOfSpeed adds 2
+  to both armour classes (better): the bearer is 2 harder to hit; the panel then shows the raised AC until the next
+  RecalcStats (175's n1.log 4.64: GARRET's AC -5, later -3). 75 (Giant Slaying; the handler is EffHolyWater): the
+  attacker's condition 10: against a target with targetFlags bit 0, the damage becomes 6d6 + the Strength bonus and the
+  attack roll +1. 78 (Stone of Good Luck): condition 12 in RollSavingThrow, +1 to the roll. Each wants a dice trace in
+  DOSBox (save E's GARRET for 74, DURGIN for 78) before a build.
