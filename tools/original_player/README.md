@@ -10980,3 +10980,22 @@ open
 - **Next:** the griffon fights 11 (2,8) and 22 (1,1); then the ettins 9 (5,9), 4 (14,15), 5 (12,12); the harpies 12
   (0,6); the driders 14 (5,5), 19 (8,0), 21 (4,1); the efreet 8 (8,8), 7 (8,13); the courtyard 6 (8,10-11) last, the
   paladin first down the stairs.
+
+## Player 287 (2026-12-17): Treasures, Llorkh (A) fights 11 on
+
+- Lab `~/gbr/player_lab/p287/ts287` (p286's tools, paths moved), saves in `p287/saves`. New: `ts287/quickall.py T`
+  (presses QUICK at each turn menu until the fight ends; prints each turn's panel). The Lead (16:3x): SNOOZELEAF's 4
+  lost items, **(a) restore none** (the import's own behaviour); nothing edited.
+- **Fight 11 (the Cluebook's 11; the walk to 2,8 shows the tavern sign "MY HORSE'S HOME"; the fight's square is 1,8,
+  one step W):** "AN OUTNUMBERED GROUP OF DWARVES BATTLES A FORCE OF MEN AND GRIFFONS", HELP DWARVES. 10 dwarf
+  fighters (38 HP) fight with the party (fight.py counts them members: plan them by name, `DWARF FIGHTER=MELEE`; the
+  plan's `...=MELEE` is not a fight.py form: 'no such member'); foes Lordsmen, Zhentil fighters, griffons. Fireball and
+  Stinking Cloud at the group; then MELEE stalled (Hal and Sir "moved toward ZHENTIL FIGHTER, no foe in reach" every
+  round, not moving: the path's first step refused). Finished by QUICK; the last fighter fled (CONTINUE BATTLE: NO).
+  Won, none down, 730 XP each; took the +1 Dagger and 37 platinum (mundane armour, swords, 16 arrows left). Journal
+  entry 5. **QUICK re-readied HAL's +2 Battle Axe** (two-handed: shield off, AC -3 -> -1): `ts287/ready_hal.py`
+  (NO the axe, YES Icewind, YES +1 Shield) put it back. *seen*: QUICK swaps a fighter's weapon; re-ready after.
+- **Resting on 1,8 is not safe:** the rest broke at 11:31, "GUARDS ATTACK!" (6 Zhentil fighters, a griffon). Spells
+  only part back (no Fireball, no Hold Person); Prayer, melee, Spiritual Hammer: won, none down (Sir 50/73), 802 XP
+  each, 66 platinum (mundane left). FIX, REST to 21:13 unbroken. **Saved in camp, slot G**
+  (`p287/saves/ts287_event11_G`, 1,8 W, full HP and spells).
