@@ -10606,3 +10606,14 @@ open
 - **Sundabar's golem checks nothing:** ECL5 block 19 0x8FD1-0x908F (the fountain's stone face, 'GIVE STATUES' or
   'KEEP STATUES'): KEEP -> LOAD_MON 85, COMBAT, WRITE_MEM 1, [4C99]; no FIND_ITEM, no flag test on the sword or
   [4C35]. The sword's stone bonus is the item's own (ITEM3 17:0, +3, codes FA F9 A4).
+- **Ceptienne's aerie** (ECL5 block 18, aarakocra YES from (38,18)): lands at (15,2) (event 3, a safe rest). Events
+  (0x81E1/0x8214): fights 113-124 (mon 26 ogres, 35 hellhounds, 37 medusa, 42 griffons, 84 harpies, 47 black
+  dragons at 118 (14,7)), **125 (3,8) Ceptienne** (37 + 2 x 84 + 87; then the statuette of the South: [4C27] |= 8,
+  [4C40] = 1), 126 (2,1) two more dragons (optional). Rest is safe on event 3 and on any square of event 100+
+  (0x8342), so a cleared fight square is a rest spot. Ceptienne's room is reached only through 121 (10,6), 120 (7,7)
+  and 116 (7,11) (`aroute.py`: no route avoiding them). (4,3) is a locked door: BASH opened it first time.
+  Clerics' Slow Poison swapped for Spiritual Hammer (loadout_aerie.txt). **Room 121 won** (3 ogres, 3 hellhounds;
+  Fireball on the ogre pair, MMs on the hounds; Sir 56/59, nobody down; +52 gold, 3 gems), rested on (10,6).
+  **G = `gw266_r121won`** ((10,6), rested, full). Next: 120 (7,7: 2 hellhounds, 2 medusas: mirrors READY,
+  `readyc.py mirror`), 116 (7,11: 2 ogres, 2 harpies), then Ceptienne (3,8).
+- DOSBox :97 pid 3204067 left at (10,6) on the walk screen. No code-change difference this run.
