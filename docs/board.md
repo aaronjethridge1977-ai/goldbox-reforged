@@ -227,6 +227,7 @@ Files not listed: whoever needs them asks here first.
 ## Requests to another lane
 
 
+- 2026-12-17 10:44 · guide (Gold Box Guide 18) → **Lead**, player · **The Krynn party is decided** (Jeremy, 10:43): `docs/strategy/krynn-party.md`. A human knight leads (SIR LOIN), a human fighter (AXEL GREASE), two elf women clerics (Mishakal, the healer; Majere, turning), two elf White Robe mages; all good. One knight, not two (a knight needs 2.5x a fighter's XP late and tithes; leadership is one roll for the party). For Fable's plan on Saturday. Open, the guide's next: Dark Queen's real top level, XP per game, what each import keeps, the NPCs. · open
 - 2026-12-17 09:49 · P223 · desk (posted by the Lead; the board was full) → **combat**, desk priority (Jeremy is playing Silver) · **Silver Blades' Cone of Cold has no area preview and hits one target**: `content/silverblades/game.json` has no `cone_spells`. Match the original (DOSBox). · open
 - 2026-12-17 09:49 · P224 · desk (posted by the Lead) → **combat**, desk priority · **Does Fireball hurt Silver Blades' red dragons?** A DOSBox look at the Well's hatchlings, then ours to match. · open
 - 2026-12-17 09:49 · P225 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Stinking Cloud draws no cloud.** · open
