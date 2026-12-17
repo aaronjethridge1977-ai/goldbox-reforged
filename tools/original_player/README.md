@@ -10653,3 +10653,27 @@ open
   0x8EF3 .. PROGRAM 3) -> the **stone golem** (60 HP; mon 85): Prayer, Bless; Magic Missile does hurt it (60 -> 47
   with Krevish's blows); Hal finished it in round 2. Anna 40/49; 1,278 XP each, no treasure. **G = `gw267_golem`**
   (12,9). DOSBox :97 pid 3260957. No code-change difference this run.
+
+## Player 268 (2026-12-17): Sundabar's way out, Ascore entered, the ettin
+
+- Lab `~/gbr/player_lab/p268/gw268` (gw267's tools); saves in `p268/saves`; Ascore's listing `ecl6_20.txt` there.
+- **Khumonne Inn** (ECL5 19): the sign at (1,10) (0x878A), the door N at (1,9): 'REST FOR 1 PLATINUM?' (0x882F).
+  Snoozeleaf's Bracers (+6, type 77, AC 4; uncursed by memory) READY with his +2 ring: AC 4 -> -2. The Wand of
+  Defoliation stays with Snoozeleaf. Mages at MU6 now hold MM x4, Mirror Image, Stinking Cloud, Fireball, Slow.
+- **Sundabar's way out**: the east gate (15,9) is fused (0x9122); the other is the **north-east gate (15,2)** (event
+  121, 0x9506), up the street x = 13: (13,4) the chasm warning, **(13,3) the chasm ambush** (0x9852: 3 Zhentil
+  fighters (34 HP) + 3 ogres (21 HP); won, Hal 80/86), (15,2) **the gate fight** (2 Zhentil fighters, 2 hell hounds,
+  2 harpies; they start among the party: Hold Person + MMs, won, Anna 37/49). East from (15,2): overland (48,4).
+- **Ascore's cliff (overland (61,1), value 119; ECL6 21 0x8489)**: enter not facing W, and [4BC9] (the hour) must be
+  7..18 **after the step's +12 h** (CLOCK 12,3 on this square): step in from 19:00-06:59 (from 07:37 it says 'in the
+  darkness'; from 19:37 it offers Ascore). Ascore is ECL6 block 20, entered at (0,7) E.
+- **Ascore (ECL6 20)**: the mirror rooms 123 (4-5,9), 124 (4-5,6), 125 (6,7-8) (mummies 91 + skeletons 90 each; after
+  all three a pit and a bag: 600 pp, item 30); 120 (0,0) the ettin (item 32, the note); 9 (8,13) the mummies' chest;
+  room 3's door (1,12) S: BASH and PICK print 'NOTHING HAPPENS', only KNOCK (spell 31): **skipped, no Knock in either
+  grimoire** (its prize, Bracers AC 4, is matched by Snoozeleaf's); 121 (1,0) the fire room; 117 the gate (9,7-8)
+  facing E: 5 x mon 27, then unlocked; 107 (12,15) facing E -> Central Ascore (ECL 27). Safe rest: values >= 107
+  except 121.
+- **The ettin won** (46 HP; 4 MMs and melee, nobody hit): +4 gems, +2 Battle Axe and one item take.py couldn't name.
+- Saves: `gw268_inn`, `gw268_ready` (H, Sundabar inn), `gw268_gate`, `gw268_out`, `gw268_cliff` (I: overland (60,1),
+  07:37), `gw268_ascore`, **`gw268_ettin` (J, Ascore (0,0))**. DOSBox :97 left at Ascore (0,0). No code-change
+  difference this run.
