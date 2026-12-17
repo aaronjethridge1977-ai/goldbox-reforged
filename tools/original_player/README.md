@@ -10879,3 +10879,9 @@ open
   `ending/33_snoozeleaf_view.png`)**: a bandaged member stays unconscious through the ending's heal.
 - **Saved in slot A** (every slot was in use; A's old content is kept as `p263/saves/gw263_light`): kept as
   `p284/saves/gw284_ending_A`. DOSBox :97 (pid 3688110) left there, in walk mode.
+
+## Player 285 (2026-12-17): waiting on the Lead's Treasures plan
+
+- Lab `p285/gw285` and `p285/saves` ready (copied from p284; `gw284_ending_A` included). The Lead's Treasures plan
+  for the Player not posted at 15:40: step 2 (the import of the Gateway party) set aside. DOSBox :97 (pid 3688110)
+  untouched, in walk mode at (1,10) after Gateway's ending.
