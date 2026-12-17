@@ -10322,3 +10322,21 @@ open
   only on special squares (110+) and in the old fortress (after its scrags). Won on QUICK: 2 scrags (2,1), 3 scrags
   (3,3), margoyles twice in zone 2 (218 and 262 XP each; three knocked out). The walker's only way south is the
   Krakens' front door (11,7). Saves: H = `gw255_oldfort` (full, rested), J = `gw255_zone2` (6,6; three knocked out).
+
+## Player 256 (2026-12-17): the pearl chest won; the statuette of the West
+
+- Lab `~/gbr/player_lab/p256/gw256` (gw255's tools). From J (`gw255_zone2`): walk.py to (2,9) (special 125, inert,
+  restable), rested full; slot J = `gw256_chestdoor`.
+- **The chest square (special 124, (3,10-12); *code* ECL4 block 13 at 0x94AD, raw bytes 0x94BD past the disassembler)**:
+  the slaves' text, **the alarm rung by the chest itself**, then 0C(FF,1,FF), LOAD_MONSTER 0x47 x1 and 0x4D x8, COMBAT:
+  **8 KRAKEN GUARDS and a MARGOYLE** (*seen*).
+- **Original's quirk (*seen*, three times and twice the other way):** loaded fresh from a save, with no fight since
+  the load, the chest square plays the alarm, then **no fight**: 'THE PARTY HAS FOUND TREASURE! NO TREASURE FOUND.',
+  then the statuette of the West ([4C27] bit 2 set). One fight in the session first (the moving wall, special 113,
+  (5,8)) and the same square gives the fight. Not taken free (no shortcut wins); put to the Lead (board).
+- **Chest fight won, nobody dead** (Fireball, Hold Person x2, the rest QUICK; Amber knocked out in round 1, Sir 3/59,
+  Krevish dying then stable). Rested at (2,9); slot I = `gw256_chestwon`.
+- Two wipes on the way (the boat-route test from F): after a failed FLEE ('unable to escape'), the fight began with
+  the party still on QUICK from the last fight and the game played it (once by my Return, once with fight.py started
+  at that screen). fight.py's MAGIC MISSILE and STINKING CLOUD aims on Gateway: 'no target', the spell wasted (Fireball
+  and Hold Person aim fine). Both to the Coach (board).
