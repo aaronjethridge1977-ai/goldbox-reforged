@@ -40,6 +40,11 @@ const CREDITS_SECS := 10.0
 # TITLE.DAX block 4 over it at 0,88 with sound 13 for 10 s, the credits 10 s; Talonius' Curse intro.pas Introduction,
 # read only): game.json "intro" gives each game's times (logo_secs, title_secs, credits_secs) and the pictures shown
 # after the title ({"block", "x", "y", "secs", "sound"}), each drawn over the screen at once; Pool's as before.
+# P217 (main chat 266; DOSBox from a fresh boot, lab data/c266/st266/title2: Silver Blades' TITLE.DAX blocks 1 and 2
+# the same pixels as ours' decode, block 3 at 16,40 and block 4 at 40,40 on a fresh block 2, 0 pixels apart; Talonius'
+# Silver Blades intro.pas Introduction, read only): "title_block" is the intro's own title (the bare painting) where
+# game.json "title_art" (the title with its logo) is what the start screen shows after the intro and the launcher's
+# picture; a picture's "base" block is drawn first, so it goes over that block, not over the picture before it.
 var _pic_i := -1
 var _dax: DaxFile
 
@@ -128,7 +133,8 @@ func _start_title() -> void:
 	_stage = "title"
 	_hold_t = 0.0
 	_pic_i = -1
-	_wipe_in(_title_pic)
+	var bare := _title_block(_dax, int(_intro_cfg().get("title_block", 0))) if _intro and _intro_cfg().has("title_block") else null
+	_wipe_in(bare if bare != null else _title_pic)
 
 
 ## After the title: the next of game.json's intro pictures, else the original's credits.
@@ -143,8 +149,11 @@ func _after_title() -> void:
 	_hold_t = 0.0
 	_wipe_t = -1.0
 	var block := _title_block(_dax, int(p.get("block", 0)))
+	var base := _title_block(_dax, int(p.base)) if p.has("base") else null
+	if base != null and _wipe_src != null:
+		base.convert(_wipe_src.get_format())
 	if _wipe_src != null:
-		var comp := _wipe_src.duplicate() as Image
+		var comp := (base if base != null else _wipe_src.duplicate()) as Image
 		if block != null:
 			block.convert(comp.get_format())
 			comp.blit_rect(block, Rect2i(Vector2i.ZERO, block.get_size()), Vector2i(int(p.get("x", 0)), int(p.get("y", 0))))
