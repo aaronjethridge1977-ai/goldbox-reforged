@@ -234,7 +234,9 @@ static func _learn(m: PartyMember, g: PackedByteArray, lists: Array, which: Arra
 
 ## The saves: each the lowest over the classes held; then the last class's (the thief's) at its earlier level when its
 ## current level is above it, which for an earlier level 0 is the row before the thief's table (the magic-user's level
-## 18): the original's bytes (DURGIN, a dwarf fighter / thief, 10 7 5 9 6). The poison save takes the Constitution
+## 18): the original's bytes (DURGIN, a dwarf fighter / thief, 10 7 5 9 6), with ORIGINAL'S BUGS on (every lab run);
+## off (the default; the Lead, board 2026-12-17 06:30; docs/original-bugs.md S1) a thief who never changed class takes
+## only the thief's own table, no row before it. The poison save takes the Constitution
 ## bonus with a readied item of special 6 (the first readied special the search finds; no race test) and for 19+.
 static func _saves(m: PartyMember, t: ClassTables) -> void:
 	var item6 := false
@@ -249,7 +251,7 @@ static func _saves(m: PartyMember, t: ClassTables) -> void:
 	if m.level_in(last) > lb:
 		if lb > 0:
 			after = t.saves_at(last, lb)
-		elif last > 0:
+		elif last > 0 and OriginalBugs.on():
 			after = (t.saves[last - 1] as Array).back()
 	var con: int = m.stats[4]
 	var s := PackedInt32Array([20, 20, 20, 20, 20])
