@@ -1380,7 +1380,15 @@ func movement_at(w: int) -> int:
 		by_load = 6
 	elif over > 0x200:
 		by_load = 9
-	return mini(_armor_move, by_load)
+	var mv := mini(_armor_move, by_load)
+	# Silver Blades' Boots of Speed (game.json speed_effect 74, its own id): the movement doubled while the bearer has it
+	# (Talonius' Silver Blades charhlp.pas RecalcMovement, read only: after the armour, the load, Haste and Slow; Combat
+	# 176, DOSBox save E: GARRET's MOVEMENT 12 with the boots off, 24 on, frames lab combat176/op g2, g3). Not built: a
+	# slowed bearer with an odd movement (the original halves before it doubles; ours' fight halves the doubled one).
+	var speed := int(GameData.game().get("speed_effect", -1))
+	if speed >= 0 and has_affect(SpecialAffects.own_id(speed)):
+		mv *= 2
+	return mv
 
 
 ## recalculate()'s last part: a record loaded with a cache unlike ours' values keeps it.
