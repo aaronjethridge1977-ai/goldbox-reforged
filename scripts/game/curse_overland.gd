@@ -41,14 +41,17 @@ static func village_id() -> int:
 
 ## The first PICTURE id drawn as a full-screen picture (Curse 120: Talonius' Curse eclvm.pas EclPicture, read only: an
 ## id of 120 or more loads BIGPIC<disk> and DisplayBigPic redraws the window frame, clearing rows 1-22, text and all;
-## main chat 231, DOSBox: the Standing Stones' TYRANTHRAXUS, PICTURE 123). -1: none.
+## main chat 231, DOSBox: the Standing Stones' TYRANTHRAXUS, PICTURE 123). -1: none. A game with no overland names it in
+## game.json big_pictures.from (Silver Blades 112: Talonius' Silver Blades eclvm.pas EclPicture, read only; main chat
+## 264, DOSBox, save G: the Mines' DO YOU GO INTO THE MINE? under PICTURE 113 across the top).
 static func big_from() -> int:
-	return int(_cfg().get("big_from", -1))
+	var f := int(_cfg().get("big_from", -1))
+	return f if f >= 0 else int(GameData.game().get("big_pictures", {}).get("from", -1))
 
 
 ## True when PICTURE `id` is a full-screen picture (the overland's own included).
 static func is_big(id: int) -> bool:
-	return active() and big_from() >= 0 and id >= big_from() and id != 255
+	return big_from() >= 0 and id >= big_from() and id != 255
 
 
 ## The picture `id` (the overland's when -1; 304 x 120 for Curse), from BIGPIC<set> or, when that file lacks it, the
