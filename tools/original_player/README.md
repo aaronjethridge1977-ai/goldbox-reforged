@@ -11009,3 +11009,10 @@ open
   stop; she cured herself). Won, none down, **1,540 XP each**; mundane only, 73 platinum. fight.py on the dwarves: a
   dwarf with a battle axe "can't strike: the key did nothing"; `--quick 'DWARF FIGHTER'` lets the game play them.
   FIX, REST to 19:49. **Saved slot I** (`p287/saves/ts287_event9_I`, 6,8 E).
+- **Fight 4, the ettins' armoury** (walk to 14,15 shows 'WE HAVE TO CLEAR THIS AREA' at 11,15; the fight is at 13,13):
+  ettins and Zhentil fighters. Fireball x2, Prayer, Hold Person, melee: won, none down (Hal 43/86), **1,572 XP
+  each**; mundane only, 75 platinum. REST to 04:15 unbroken. **Saved slot J** (`p287/saves/ts287_event4_J`, 13,13 E).
+- **Fight 5, the strange party** (walk to 12,12 stops at 13,12: an ettin, 2 driders, Zhentil fighters "moving
+  quietly towards the door"; ATTACK): dwarves came in on our side mid-fight. Fireball x2, Prayer, melee: won (the last
+  fled), none down, **1,362 XP each**; 2 gems and 53 platinum taken; 2 composite long bows, 14 arrows, mundane left.
+  REST to 11:23. **Saved slot E** (over p286's tavern save, which stays in `p286/saves`; `p287/saves/ts287_event5_E`, 13,12 W).
