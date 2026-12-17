@@ -100,9 +100,16 @@ static var party_casts := false
 static var party_planner: Callable
 
 
+var _body_ground := 39   # a fallen party member's ground picture (Pool's 0x1F; Battlefield.picture)
+
+
 func _init(combat: Combat, spells: SpellTable) -> void:
 	c = combat
 	table = spells
+	# The clouds' pictures by game (P225: Silver Blades' are DUNGCOM's; Battlefield.picture).
+	CLOUD_GROUND = Battlefield.picture("cloud", 38)
+	KILLCLOUD_GROUND = Battlefield.picture("killcloud", 36)
+	_body_ground = Battlefield.picture("body", 39)
 
 
 # --- Effects in the fight -------------------------------------------------------------------
@@ -514,7 +521,7 @@ func _drop_affect(m: PartyMember, effect: int) -> void:
 # figure, after category 0x13) and after each step into it (0xA4ED, 0xB6E2), unless it already has effect 0x1E,
 # 0x1F, 0x20, 0x6F or 0x7D: failed, nausea (0x1F) d4+1 rounds; made, effect 0x1E, the cough.
 const CLOUD_STEPS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]
-const CLOUD_GROUND := 38          # ground 0x1E's picture
+static var CLOUD_GROUND := 38     # ground 0x1E's picture (Silver Blades: game.json arena_pictures, set in _init)
 const CLOUD_SPARED := [0x1E, 0x1F, 0x20, 0x6F, 0x7D]
 var clouds: Array = []            # {cells: Array[Vector2i], under: Array[int], rounds: int}
 
@@ -537,7 +544,7 @@ func _lay_cloud(i: int, cell: Vector2i, lvl: int) -> void:
 				var k: int = (o.cells as Array).find(p)
 				if k >= 0:
 					t = int(o.under[k])
-		elif not c.field.walkable(p.x, p.y) and t != 39:
+		elif not c.field.walkable(p.x, p.y) and t != _body_ground:
 			continue
 		cl.exists[di] = true
 		cl.cells.append(p)
@@ -684,7 +691,7 @@ func cloud_round() -> void:
 # 129, 111, 133 or 125 or is turned. Not yet: Dispel Magic on a Cloudkill (magic.pas 1749).
 const KILLCLOUD_STEPS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0),
 		Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
-const KILLCLOUD_GROUND := 36       # terrain 28's picture
+static var KILLCLOUD_GROUND := 36  # terrain 28's picture (as CLOUD_GROUND)
 var killclouds: Array = []        # {cells: Array[Vector2i], under: Array[int], rounds: int}
 
 
@@ -1218,7 +1225,7 @@ func preview_cells(i: int, id: int, cell: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for d in CLOUD_STEPS:
 		var p: Vector2i = cell + d
-		if c.field.in_bounds(p.x, p.y) and (c.field.walkable(p.x, p.y) or c.field.tile(p.x, p.y) in [CLOUD_GROUND, 39]):
+		if c.field.in_bounds(p.x, p.y) and (c.field.walkable(p.x, p.y) or c.field.tile(p.x, p.y) in [CLOUD_GROUND, _body_ground]):
 			out.append(p)
 	return out
 

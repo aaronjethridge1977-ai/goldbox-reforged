@@ -21,9 +21,8 @@ signal ally_attacked
 
 const VIEW_CELLS := 7
 const CELL := 24
-## RANDCOM's pictures 0x26 (ground 0x1E) and 0x27 (ground 0x1F, a fallen party member), P40.
-const CLOUD_TILE := 38
-const BODY_TILE := 39
+## RANDCOM's pictures 0x26 (ground 0x1E) and 0x27 (ground 0x1F, a fallen party member), P40; Silver Blades' are
+## DUNGCOM's (game.json arena_pictures, P225): CombatSpells.CLOUD_GROUND and Battlefield.picture("body").
 const SCALE := 3
 
 var _field: Battlefield
@@ -3333,11 +3332,11 @@ func _refresh() -> void:
 	# sixth picture, a body in its own colours; not when the ground is 0x1E), takes the figure
 	# off the map, and puts the ground back when it gets up (0x3188C). Monsters leave nothing.
 	# 0x1F is walkable and see-through (the ground table, DS:0x2744), so only the picture changes.
-	var body := _art.tile(BODY_TILE)
+	var body := _art.tile(Battlefield.picture("body", 39))
 	for i in _combatants.size():
 		var e: Dictionary = _combatants[i]
 		if body == null or not e.get("down", false) or e.get("fled", false) or not _party.has(e.who) \
-				or _lingering.has(i) or _skulls.has(i) or _field.tile(e.cell.x, e.cell.y) == CLOUD_TILE:
+				or _lingering.has(i) or _skulls.has(i) or _field.tile(e.cell.x, e.cell.y) == CombatSpells.CLOUD_GROUND:
 			continue
 		var at: Vector2i = (e.cell - _view) * CELL
 		if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
@@ -3345,7 +3344,7 @@ func _refresh() -> void:
 	# A member down as the fight starts lies on its square in the formation too (main chat 122, DOSBox 7:23: THRENDER,
 	# killed by the barrels before the lizard men's fight, drawn at 27,13); not a figure, it takes no square.
 	for cell in _down_cells:
-		if body == null or _field.tile(cell.x, cell.y) == CLOUD_TILE:
+		if body == null or _field.tile(cell.x, cell.y) == CombatSpells.CLOUD_GROUND:
 			continue
 		var at: Vector2i = (cell - _view) * CELL
 		if at.x >= 0 and at.y >= 0 and at.x < size and at.y < size:
