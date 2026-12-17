@@ -110,4 +110,10 @@ change while the party fights on QUICK):
   the lines kept through the flights, the gazer's panel held as it gazed (ours drew HITPOINTS 0 and STONED from
   GAZES... on). Ours' film on the same save (ours4): the same layout. Its one jump of ~2 s (frames z021-z022, a stone
   line and the next gaze missing while the log has them in order) is most likely x11grab dropping frames on the loaded PC (not confirmed: a second film would tell).
-- **Open:** 93 (the fire giant), 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
+- **93, the fire giant's fire immunity** (EffImmuneFire: a fire attack nullified; fxengine.pas InflictNonWeaponDamage
+  prints nothing for no damage, as Curse's): seen in DOSBox (the same made save, NESSA's Fireball aimed at a FIRE GIANT:
+  COCKATRICE, GARRET, MEDUSA, COCKATRICE, KELVAN, DURGIN each TAKES n POINTS OF DAMAGE FROM FIRE, no line for the giant,
+  its panel HITPOINTS 54 throughout and after; s2.log 0.27-5.25, frames s2_1-s2_11). Built: SpecialAffects.SB_IMMUNE_FIRE
+  beside Pool's 0x70, game.json damage_none_silent (Pool's IS UNAFFECTED not printed). Ours: headless only (t/fire93.gd).
+  Also seen: a caster hit before its turn has no CAST on its menu (NESSA, r1.log 1.05), as ours (GAME.OVR 0x9F46).
+- **Open:** 93 seen in ours' fight, 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
