@@ -10647,4 +10647,9 @@ open
   check, LEARN). **The clerics (C6, 74,951 and 72,721 XP) are refused** ('the hall answered nothing') though
   lvwait counts +1 each: Gateway's cap looks like 6 for clerics (the magic-users' XP is pinned at 60,000).
 - Saves: `gw267_r120won`, `gw267_r116won`, `gw267_cept`, `gw267_cept2` (shields back), `gw267_everlund` (inn),
-  **`gw267_trained` = G** (Sundabar (3,8), full). No code-change difference this run.
+  `gw267_trained` (Sundabar (3,8), full).
+- **Sundabar's fountain** (event 21 at (12,9); ECL5 19 0x8CC8, needs [4C27] = 15): the two [4C27] = 15 events on the
+  way ran first ((6,10) 'monsters up there?', (8,10) the illusion army, 0x91DF). KEEP STATUES (GIVE ends the game:
+  0x8EF3 .. PROGRAM 3) -> the **stone golem** (60 HP; mon 85): Prayer, Bless; Magic Missile does hurt it (60 -> 47
+  with Krevish's blows); Hal finished it in round 2. Anna 40/49; 1,278 XP each, no treasure. **G = `gw267_golem`**
+  (12,9). DOSBox :97 pid 3260957. No code-change difference this run.
