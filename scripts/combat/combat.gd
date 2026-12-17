@@ -2228,6 +2228,8 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			a.ctr2 = maxi(int(a.get("ctr2", 0)) - 1, 0)
 		var need: int = am.thac0 - ac - bonus - SpecialAffects.hit_bonus(am, tm) - script_hit_mod(am)
 		var d20 := roll(1, 20, "%s to hit %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
+		if d20 > 1 and am.has_affect(SpecialAffects.SB_GIANT_SLAYING) and SpecialAffects.giant_slain(tm):
+			roll(6, 6, "%s giant slaying (condition 10, replaced)" % am.name)     # Silver Blades' 75: drawn, then set again
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
 		if d20 > 1 and blinked(j):
 			free_miss = true
