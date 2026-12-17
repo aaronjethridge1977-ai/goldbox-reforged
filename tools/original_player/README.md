@@ -10298,3 +10298,9 @@ open
 - **Northman bands (4 x 40 HP, battle axes)** come every ~8-10 street steps and cost 1-4 members knocked out on QUICK;
   street rests break (rest.py's 'two breaks, move'). **Rest in the room squares ((4,2), (2,5), (2,4), (1,1), (14,0)) or
   the inn (10,11)**: none broke there.
+- **Tuern finished**: garbage (1,6) 3 otyughs; spears (0,8) **3 salamanders**; odour (1,12) 3 otyughs; fire (2,15) **2
+  efreeti**: all QUICK, nobody dead (a street band killed Hal once: reloaded). Ships: 07:30-08:39 (code).
+- **Gundarlun** (ECL4 block 11): Gundbarg (13,10). **The Hall of Training at (9,6)**: Sir paladin 5, MT and SL
+  magic-user 5 (both **Fireball**, 2f), Amber and Anna cleric 6. train.py trains one member a call here (then
+  'refused: HUMAN CHANGE CLASSES'). **Jagaerda rescued** ((8,2) secret passage W, (7,2) bash N): she joins; the king's
+  **+1 SHIELD** and journal #55 (the Purple Rocks). Slot D = `gw254_jagaerda`.
