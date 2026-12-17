@@ -10510,3 +10510,31 @@ open
   14**, Sir 30/59, Hal 48/76; ettins 46/46/10/18/46. **Stopped there (context)**: DOSBox :97 sits in that fight.
 - fight.py 'UNTRAINED: 8 levels waiting' (Sir +1, Amber +1, Anna +1, Missile Toe +2, Snoozeleaf +2, Krevish +1).
 - No code-change difference this run.
+
+## Player 264 (2026-12-17): the 5 ettins won, Loudwater's inn, five losses at the Star Mounts' bird fight
+
+- Lab `~/gbr/player_lab/p264/gw264` (gw263's tools). Coach 21's staged tools were **not installed** in `shared/`
+  (Coach 20's ran; its MOVE/ATTACK stall below is one Coach 21 fixed).
+- **The 5 ettins at (40,21), finished from Player 263's live fight**: won, nobody dead (clerics MELEE, fighters
+  QUICK; Anna pulled back at 13 HP); Krevish unconscious (status 4, not dying), cured to 1 by `campcast.py` after.
+  1,729 XP each.
+- **Overland rests at (39-40,20-21) never finish**: ettins twice, giant snakes twice in about a day of game time (FLEE
+  worked three times of four; the fourth, 6 giant snakes, won). `rest.py`'s square record keys every overland square
+  as `4,5` (Gateway's DS pos), so it says MOVE after two breaks anywhere: `--stay` used. `--reload` rebooted DOSBox
+  and died on an X error once (booted by hand). **Rested at Loudwater's Woodlands Inn** ((40,26) step E, ENTER
+  LOUDWATER YES; the gate unguarded; tw.py 1 8): full. Saves: **C `gw264_inn`** (inn, full), **D `gw264_ov40_26`**,
+  **E `gw264_star`** ((38,19), full, before the Star Mounts; ettins fled on the way), B `gw264_snakes` (old).
+- **The Star Mounts (38,18): HELP BIRD = 3 GIANT SNAKES (20 HP) + 2 SHAMBLING MOUNDS (49 HP, AC -4)**, foes ~10 squares
+  off (ECL6 21 0x91DA). After the fight the aarakocra fly the party to the aerie (NEW_ECL 18) or the party may decline
+  and come back ([4C41] = 1 keeps them there): a rest fits between. **Five losses from E**: (1) fighters QUICK, Sir
+  alone into the mounds: dying; (2) held line, my hand aim of what I took for a Bless was Snoozeleaf's Fireball: it hit
+  Anna and both mages, Krevish then dying; (3) a hand cast lit FIREBALL (the menu's remembered pick), not MAGIC MISSILE;
+  (4) five members QUICK: snakes dead, mounds 44/46, Anna dying (penned by trees, MV found no path); (5) Sir and Hal
+  QUICK on the snakes: **Hal 76 -> dying in five turns (poison)**; (6) held line with Fireball/MMs at the snakes: the
+  game fell to its title menu mid-fight (DOSBox not restarted; after two 'no target: exit the aim' on Snoozeleaf's
+  MAGIC MISSILE). Asked the Lead (board).
+- **fight.py faults seen** (Coach 20's tools): `.fight_quick.json` carries QUICK past a reload into a new fight (Sir
+  and Hal QUICK with no --quick); a walk leaves the member in MOVE/ATTACK with moves left (the call hangs; Escape, G by
+  hand: Coach 21's fix); a cleric with a casting-time spell pending has no CAST; MAGIC MISSILE at a foe out of reach
+  'no target: exit the aim', the aim left open; NPC Krevish walks on his own under --hold.
+- No code-change difference this run.
