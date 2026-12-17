@@ -326,6 +326,7 @@ func _ready() -> void:
 	CharacterSheet.types = _types
 	CharacterSheet.spells = SpellTable.shared(_game_path)
 	CharacterSheet.game_path = _game_path
+	GameItem.names_path = _game_path   # P221
 	for i in range(1, 7):
 		var m := PartyMember.load_files(_game_path.path_join("CHRDATA%d.SAV" % i), _game_path.path_join("CHRDATA%d.ITM" % i))
 		if m != null:
