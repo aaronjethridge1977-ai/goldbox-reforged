@@ -78,9 +78,36 @@ change while the party fights on QUICK):
   10.96).
 - **(CASTING)** on the panel's status row for a figure with a begun spell (game.json panel_casting; charhlp.pas
   CombatPrintCreatureInfo): save J's necromancer, c1.log 6.62-7.92.
-- Not built: the gaze's flown picture (COMSPR 18), 93 (the fire giant's fire immunity), 73 (immune to breath: no
-  breath reaches a dragon while breaths are enemies-only), the headquarters' fights (save J).
+- Not built: 93 (the fire giant's fire immunity), 73 (immune to breath: no breath reaches a dragon while breaths are
+  enemies-only), the headquarters' fights (save J).
 - **What lends 72** (found at the run's end, read only): the Mirror (ITEM1.DAX blocks 16 and 99; type 48) and Silver
   Shield +5 (ITEM3.DAX block 81; type 37, plus 5) both hold byte 61 = 72, byte 62 = 128 (kind 0: readying runs 72's
-  handler). So the shield reflects by the same effect. **Ours can't yet:** Silver Blades has no `curse_item_codes`,
-  so byte 62 = 128 runs Pool's code 0x80, not "grant byte 61"; the reflection needs that first (then seen in DOSBox).
+  handler). So the shield reflects by the same effect.
+
+## 5. Combat Chat 175 (2026-12-16): the reflection seen and built
+
+- **Kind 0 was already a grant in ours; the ids were wrong.** Pool's item code 0x80 and Curse's grant are the same
+  constant in ours (ItemPowers.CURSE_EFFECT), so a readied Mirror already gave effect 72 (174's "ours can't yet" was a
+  misread). But 72 then ran Pool's 0x48 (the thief's 95% invisibility each round), and Boots of Speed 74, the Giant
+  Slaying swords 75 and the Periapt 76 the stirge's rules (0x4C latches on a hit). Now 72, 74, 75, 76, 78 are Silver
+  Blades' own (game.json effects_own); 56, 61, 89 (the rings, the cloak) are Pool's and Curse's rules too. Kind-0 items
+  in ITEM1-3 (lab combat175/kinds.py): Mirror 72, Silver Shield +5 72, Cloak of Displacement 89, Ring of Invisibility 56,
+  Ring of Fire Resistance 61, Boots of Speed 74, Giant Slaying 75, Periapt of Health 76, Stone of Good Luck 78; kinds 1
+  (Ring of Wizardry), 3 (Gauntlets of Ogre Power), 5 (Girdle) keep Pool's codes in ours (not compared).
+- **The grant, seen in the original's own saves:** every readied kind-0 item has its record (id, 0 minutes, 255, end 1) in
+  the .SFX (saves E and H: 72, 74, 76, 78, 61, 56, 89); save G's carried, unreadied Mirrors none.
+- **REFLECTS IT!, seen in DOSBox** (a lab-made save F: save F's game file with Marcus' guards beaten, save E's six
+  character files over F's slots, all with readied Mirrors; combat175/sb/orig.sh FROM_E=1): MEDUSA / GAZES... /
+  NESSA / REFLECTS IT! (the medusa saves), GARRET / REFLECTS IT! then MEDUSA / IS TURNED TO / STONE (n1.log
+  1.85-6.11, both medusas; frames n1_1-n1_6); a third run filmed (filmp/q.mkv; q1.log 2.21-2.52): the gaze's picture,
+  a small green spark, flies medusa -> KELVAN after GAZES... (f018-f019) and back after KELVAN / REFLECTS IT! (f022-f023),
+  the lines kept up through both flights; IS TURNED TO STONE under the medusa's panel still HITPOINTS 27, no status
+  (f026).
+- **The picture is COMSPR 5** (the spell's spark): the gaze flies icon 18, and the start-up loads COMSPR blocks 0-11
+  into icons 13-24 (gameinit.pas, read only; 174's "COMSPR 18" was the icon slot); 4 steps with 45 ms after each (the
+  spark's 30 ms is ours' 240 px/s, so 160).
+- **Ours** (combat.gd `flown`, combat_screen.gd FLY_MARK): the picture flown both ways, REFLECTS IT! under GAZES...,
+  the lines kept through the flights, the gazer's panel held as it gazed (ours drew HITPOINTS 0 and STONED from
+  GAZES... on). Ours' film on the same save (ours4): the same layout. Its one jump of ~2 s (frames z021-z022, a stone
+  line and the next gaze missing while the log has them in order) is most likely x11grab dropping frames on the loaded PC (not confirmed: a second film would tell).
+- **Open:** 93 (the fire giant), 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
