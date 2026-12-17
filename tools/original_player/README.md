@@ -10917,5 +10917,17 @@ open
   `p285/saves/ts285_imported_A`.
 - **The start:** BEGIN ADVENTURING asks the Journal word (page 10, 2nd word after INITIATIVE: the answer stays in
   .lab); the opening's 9 text pages kept in `ts285/intro/` (png + text: Amanitas' summons to Milzorr's fortress). Walk
-  mode at 10,7 N 00:00 (ECL1 block 16). **DOSBox :97 (pid 3993541)** left there. Next: ready the gear (kit.py) and
-  wake SNOOZELEAF, the route (step 3), then play.
+  mode at 10,7 N 00:00 (ECL1 block 16).
+- **Also lost in the import: the memorized spells** (Gateway's save: clerics 13, magic-users 8; Treasures: none);
+  **the spellbooks kept exactly** (clerics 23 spells, MISSILE TOE 12, SNOOZELEAF 13).
+- **Step 4, the gear check:** `$OP_LAB/shared/kit.py` takes `OP_GAME=treasures` (Pools' layout, tsroot's SAVE and
+  ITEMS: 8 of 128 rows differ from Pools'): every weapon and shield unreadied at first. `ts285/readyset.py`
+  (Player 266's tool, PLAN = the set readied in Gateway's ending save) readied it by the game's READY; **the original
+  refused HAL's +2 Battle Axe** (readied in Gateway), so his +1 Sword of Icewind Dale (`ready_hal.py`). AC now -4 /
+  -3 / -1 / -1 / 2 / -2; `kit.py --live`: ready. `waits_treasures.json`: OVR:44fb4, the bottom-line menus.
+- **The route (step 3), a draft from the Cluebook** (by a sub-agent reading it whole; checked against 2d's form):
+  savage-frontier.md's Inbox, with the must-not-miss list and three calls for the Lead or the Guide.
+- **Saved in camp, slot B** (the gear readied, nothing memorized, SNOOZELEAF still unconscious; FIX did not wake her):
+  kept as `p285/saves/ts285_readied_B`. **DOSBox :97 (pid 3993541)** left in camp at 10,7 N. Next: memorize (the
+  Guide's spells; Gateway's last lists meanwhile) and rest (does it wake SNOOZELEAF? else Cure Light Wounds), then
+  Llorkh (A).
