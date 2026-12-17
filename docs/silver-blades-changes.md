@@ -949,6 +949,45 @@ back at the end: `SAVE_SAME` every run); ours `st262/ours_tele.sh`, `st262/sbwin
    the six joined, BEGIN, the memorize pages, the opening, Priam (journal 37, the treasure), out of his house and
    back (journal 47), the walk to the teleporter at 3,0 E (`o6`-`o11`). Steps and known gaps on the board (19:21).
 
+## 20. The Well's wyrm, the Well after it, the Mines' question, the opening's picture (main chat 264, 2026-12-16 20:15-21:10)
+
+Frames and scripts in the lab's `data/c264/st264/` (README.txt). **The original on a private lab** (`data/c264/olab`,
+Xvfb :91, its own copy of sbroot: `st264/orig.sh`, `oboot.sh`), so main needn't wait for the shared :99. Ours
+`st263/sbwin_made.sh`, the film `st264/sbmov_made.sh`.
+
+1. **The wyrm** (*seen*, code change; item 3 (a)): save C reaches it (6,6 S: m, Up, Left, Up onto 7,7, event 27, A449;
+   the goal is the four squares 7-8, 7-8). YOU HAVE REACHED THE WELL OF KNOWLEDGE. (PIC 87), SPRITE_START 6, 0, 6, WITH
+   ITS BODY CIRCLING THE WELL ..., 'PUNY CREATURES ...', THE TREMENDOUS WYRM ATTACKS! and the fight: the same texts and
+   frames but the picture: **the original turns PIC 6's eight frames at each PRESS** (20 grabs, a cycle of about 2 s);
+   **ours held frame 1**. Cause: the walking loop sets the picture-turn flag after every step, before the square's
+   event (Talonius' Pool v1.3, Curse and Silver Blades eclvm.pas GameLoop, read only); ours set it only for a refused
+   step or a script's move (main chat 163's `_pic_drawn`): **main.gd `_step_into` sets it** (all three games). After:
+   ours' film turns the frames. The fight itself is Combat's (ANCIENT DRAGON; the party in save C is weak: DURGIN 2 HP,
+   NESSA 0).
+2. **Past the Well** (*seen*): saves E-J already hold [4C63] 255 (the wyrm dead; section 19 item 4's "not made" was
+   wrong). A made save at the goal, `SAVGAMC_well.DAT` (save C with [4C63] 255): 7,7 runs A73C (the town's after-Well
+   cells), then THE WELL REQUESTS GEMS. DO YOU GIVE IT SOME? YES, NOT ENOUGH GEMS., A POWERFUL FORCE PUSHES YOU OUT OF
+   THE WELL AREA. (6,7 E): **the same pixels** but ours' mini-map window. Not seen: the wyrm's death pages (A5F8-A738:
+   journal 25; a won fight needed).
+3. **The Mines' question** (*seen*, code change; item 3 (b)): save G (zone 8, 43,36 E) is one step from it: Up, ECL1.32
+   B082 **PICTURE 113**, DO YOU GO INTO THE MINE? YES NO. **The original draws BIGPIC1's 113 (the shaft) across the
+   top; ours an empty picture frame.** Silver Blades' EclPicture takes 112 and up as a full-screen picture (Curse 120;
+   Talonius' Silver Blades eclvm.pas, read only): **game.json `big_pictures.from` 112** (CurseOverland.is_big reads it
+   when a game has no overland; Curse's overland settings stay off). After: the same pixels. NO, then north and east
+   to 44,35: the same pixels but rows 14-15 (the place line's wrap, known differences). The ruins' step dice
+   (A RED SHAPE FLIES BY OVERHEAD!, MONSTERS ATTACK) rolled in ours by seed, none in the original's run: dice.
+4. **The opening** (*seen*, fixed by item 3): BEGIN ADVENTURING from save A: ECL2.17's four pages under **PICTURE 119**
+   (BIGPIC2, the glacier): before, ours showed an empty frame on pages 1-4; after, pages 1-9 (to the treasure) the
+   same pixels. **This is the first thing Jeremy's Silver test build shows.** The stretch's other big pictures: ECL1.32
+   AEEF 113 (the mine's first visit; no save reaches it) and ECL1.34 B085 112 (below).
+5. **The headquarters' pool** (*seen*): event 40 (B060) covers 12-15, 12-15; save I stands at 14,13 S with [4C59] 43
+   (the pool done: THE HATCHLINGS ATTACK! at once, the same in both). The made save `SAVGAMI_pool.DAT` ([4C59] 40, the
+   first visit): m, Down, Up: PICTURE 112 (BIGPIC1) with YOU STEP INTO A LARGE POOL ..., THE POOL IS FULL OF RED
+   DRAGON HATCHLINGS! GO FORWARD RETREAT, Enter: SPRITE_START 6 and THE HATCHLINGS ATTACK!, the fight (RED HATCHLING
+   x8): **the same pixels** but the picture's animation frame, rows 14-15 (the place line's wrap) and the fight's
+   dice (who acts first). (With [4C59] 42, a state play can't reach, the original draws the hatchling over the big
+   picture without its frame or the party list; not a difference to build.)
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

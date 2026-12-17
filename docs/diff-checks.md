@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 264: no new checks; a plain step lets a picture's frames turn (all games); Silver Blades' big pictures from 112 (lab only)
+
+- **A plain step sets the picture-turn flag** (all three games; *seen* in Silver Blades, the rule in Talonius' Pool
+  v1.3, Curse and Silver Blades eclvm.pas GameLoop, read only): the walking loop sets it after every step, before the
+  square's event; ours set it only for a refused step or a script's move (chat 163's `_pic_drawn`), so a picture a
+  plain step's event drew held its first frame at PRESS and the other menus that turn frames. DOSBox, Silver Blades
+  save C, the Well's wyrm (PIC 6): the original turns its eight frames; ours now too (main.gd `_step_into`). Gate: the
+  fast set and the Curse list.
+- **Silver Blades (lab only): PICTURE 112 and up is a full-screen BIGPIC** (Curse 120): game.json `big_pictures.from`;
+  the opening's glacier (119) and the Mines' shaft (113) the same pixels as DOSBox. docs/silver-blades-changes.md
+  section 20.
+
 ## Chat 263: no new checks; a locked door with nothing to offer (Curse, Silver Blades), the Red Plume's THE MONSTERS FLEE. (P211); three Silver Blades fixes and its test build (lab only)
 
 - **The desk's Shrine of Bane door (Curse 4:33):** Jeremy's recording (2026-12-15 13:08, his build ecf4f04) shows his
