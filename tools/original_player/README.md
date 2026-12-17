@@ -10166,3 +10166,23 @@ open
   inn first). XP 11,140 each (Krevish 9,698). DOSBox :97 pid 741252. No code-change difference.
 - **Next:** 450+ gp for Snoozeleaf's training (Ray of Enfeeblement, 2f), then the route on from Neverwinter (2d);
   the scrolls need 8,100.
+
+## Player 250 (2026-12-16): Port Llast, the Gallant Prince cleared, nobody dead
+
+- Lab `~/gbr/player_lab/p250/gw250` (gw249's tools); estimates and notes in `gw250/README.md`; listings `ecl3_7.txt`
+  (Port Llast and the ship, ECL3 block 7), `ecl4_8.txt` (Luskan).
+- **The way** (*code* ECL3 block 6 0x8218, *seen*): Neverwinter's exit puts the party at overland (4,11), or **(4,9)
+  when it leaves facing N (the north gate (7,0))**: N of the Neverwinter river ('THE WATER IS TOO DEEP.' on 10/1
+  squares). (4,9) N N W to (3,7), W: ENTER PORT LLAST? (2,7). 12 h a square; no wanderers met.
+- **Port Llast** (ECL3 block 7): town (11-15,10-15), the ship (0-11,11-15). Harbormaster (11,10): **journal #13**;
+  the ship's door (12,13) facing W; inn rest squares (13-14,14-15) 1 pp; streets: stirges 7% (at most 2 bands; 26 XP);
+  ship squares: UNDEAD ATTACK 7% a step (at most 5). KAS door (2,13) facing W: type KAS. Secret passage (0,12) N
+  (found by Sir; LOCKED: BASH opened it).
+- **Set fights** (*code*, the LOAD_MON bytes the disassembler skips, names from MON3CHA): (7,13) 6 skeletal fighters +
+  4 zombies: **184 XP each**; the captain's cabin (1,13) 4 owlbears: **399 XP + 4 gems**; the secret room (0,11) 6
+  ghouls, 2 skeletal fighters, 2 zombies, 2 Hosttower mages: **1,032 XP + 5 gems, 2 jewelry, 8 darts; journal #23**.
+  **Nobody down** (Krevish 34 -> 3 in the last). Each from a door save (`door.py check ... --fight NAME --keep`).
+- **Seen:** the clerics on QUICK TURN undead in Gateway: in two fights the skeletons, zombies and ghouls were
+  destroyed or fled before the magic-users' first turn. Stinking Cloud out of range offers only MANUAL CENTER EXIT;
+  **ABORT SPELL? YES loses the spell but keeps the turn** (P249 noted the turn lost: not here). A member's 16-item
+  pack takes nothing more silently (Sir: dropped 8 leather armours and shields to take the darts).
