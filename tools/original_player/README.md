@@ -11016,3 +11016,13 @@ open
   quietly towards the door"; ATTACK): dwarves came in on our side mid-fight. Fireball x2, Prayer, melee: won (the last
   fled), none down, **1,362 XP each**; 2 gems and 53 platinum taken; 2 composite long bows, 14 arrows, mundane left.
   REST to 11:23. **Saved slot E** (over p286's tavern save, which stays in `p286/saves`; `p287/saves/ts287_event5_E`, 13,12 W).
+- **Fight 12, the harpies** (walk to 0,6: "NO SOONER DO YOU OPEN THE DOOR THAN A GROUP OF HIDEOUS, WINGED CREATURES FLY
+  TOWARDS YOU"): Stinking Cloud, Fireball, melee: won in 9 turns, none down, only **95 XP each**, no treasure (the
+  room walked after: empty). REST to 18:45. **Saved slot F** (`p287/saves/ts287_event12_F`, 1,6 N).
+- **Fight 14, Bane's temple** (walk to 5,5): Banites (22 HP, clerics) and 2 driders; dwarves and Zhentil fighters come
+  in. **Try 1 lost the opening:** Fireball, Stinking Cloud, Prayer; the Banites held ANNA and SNOOZELEAF; HAL (86) and
+  SNOOZELEAF (32) down by turn 8 (dying, status 4-5). **Reloaded F** (DOSBox killed by pid and restarted, now **pid
+  4064914**; title: P, Escape; LOAD SAVED GAME -> TREASURES -> F; BEGIN ADVENTURING asks a Journal word: page 20, the
+  7th word after SLOW POISON = DURATION). **Try 2:** Fireball x2 at the group, Hold Person x2 at the Banites, melee,
+  `--quick 'DWARF FIGHTER'`: won in 20 turns, none down (Hal 66/86), 880 XP each; 2 gems, 82 platinum taken (flails,
+  helms, banded, 2 composite long bows left). REST to 02:05. **Saved slot G** (`p287/saves/ts287_event14_G`, 5,5 E).
