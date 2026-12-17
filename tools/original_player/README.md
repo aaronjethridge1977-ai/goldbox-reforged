@@ -10111,3 +10111,34 @@ open
   No code-change difference.
 - **Next:** 2d row F, Neverwinter (the gardens; 3 Zhentil fighters and 3 manticores: spread the back rank). Snoozeleaf
   memorizes Stinking Cloud or Mirror Image per fight.
+
+## Player 248 (2026-12-16): to Neverwinter on foot; journal #17, the garden man's arrows; the NE garden cleared, nobody dead
+
+- Lab `~/gbr/player_lab/p248/gw248` (gw247's tools + `easy.sh FOE [N]`: ATTACK an easy band, qa.sh turns to the XP
+  page); notes and estimates in `gw248/README.md`; listing `ecl3_6.txt` (Neverwinter, ECL3 block 6).
+- **The way** (*code* ECL6 block 21, the overland GEO6 pages 20-27, then *seen*): the overland is walkable on foot;
+  terrain (info & 127) 6 mountains, 1 and 10 water (boat only), the rest land; 115 + n a town. Page 21 lies W of 22
+  (Neverwinter (4,10), Port Llast (2,7), Luskan (1,1) on page 21; Yartar (5,12) on 22). Neverwinter's river doesn't
+  reach Yartar's. **Route:** Yartar's gate (0,8) W puts the party on page 22 (4,12); W x5 to page 21 (15,12); W to
+  (5,12), N (5,11), W (4,11), N: 'ENTER NEVERWINTER?' YES; in at (7,15). 12 h a square; no wanderers met.
+- **Neverwinter** (event = info & 127): 23 (5,7) Lord Nasher: **journal #17**; 27 (6,13) the garden society man:
+  **20 +1 arrows** (Sir holds them; once); 25 (6,11) training hall; 31 (6,0) the River's Heart (magic shop); 14
+  (12,4-6) the Neverwinter Inn (1 pp); 2 = street squares: STIRGE ATTACK (3% a step, at most 3 bands; 46/52/32 XP).
+- **The gardens** (*code* 849D; ECL bytes the disassembler skips: CLEAR_MON, LOAD_MON, COMBAT): event-1 squares, 8% a
+  step; three gardens, a counter each (W [4C7A], NE [4C7B], SE [4C7C]); counter < 2: 60% 2 manticores (monster 36),
+  else 2 displacer beasts (34); counter 2: 2 displacer beasts + a ZHENTIL FIGHTER (monster 4); then that garden is
+  quiet. Entries (*code*, the wall bytes: the outside face is the plaque (2), the inside a door (5)): NE (13,3) E,
+  **W (2,3) N, SE (12,14) S**.
+- **NE garden, all won, nobody dead:** 2 displacer beasts (26 HP, AC 2): 195 XP each; 2 manticores (30 HP; one spike
+  volley took Missile Toe 18 -> 6 at 10 squares): 304 + 515 gp; the third broke a camp FIX in the garden (FLEE failed):
+  2 displacer beasts + Zhentil fighter (34 HP): 243 + 86 gp (his plate, shield, long bow, long sword: not magic, left).
+  The front on QUICK killed all; Magic Missiles and Snoozeleaf's Mirror Image. FIX after: all full.
+- **Seen:** the cast menu's cursor starts on the last spell (read the lowercase row before `c`); ABORT SPELL? YES in an
+  aim cost Snoozeleaf's turn and her Magic Missile; in a combat move, Return keeps the move, Escape undoes it.
+- **Now: slot B = `gw248_neclear`** (NE garden (13,2), all full, spells memorized: each MU Magic Missile + Sleep, MT
+  Stinking Cloud, SL Mirror Image). A = `gw248_nwgarden` (6,13), C `gw247_yartar` kept. Copies in `p248/saves/`.
+  About 9,240 XP each (+872 this run; Krevish ~8,048: **fighter 4 due**; MUs 4 at 10,001). ~650 gp + MT's pp.
+  No training hall visit yet. DOSBox :97 pid 741252 (the party in the NE garden (15,3), out of combat).
+  No code-change difference.
+- **Next:** the W garden ((2,3) N) and the SE garden ((12,14) S): 3 fights each, a FIX between; then train at (6,11)
+  (Krevish now; MUs at 10,001), the River's Heart's prices (darts; the scrolls when gold allows: 2f).
