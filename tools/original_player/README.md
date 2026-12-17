@@ -10241,3 +10241,19 @@ open
   (8,3); (8,2) is N through the door.
 - door.py's estimate check matches the fight's name as written (`--fight scragsW` misses a line titled 'scrags W').
 - XP 15,723 each. Sir 317 pp + 1,192 gp. **Save B = `gw252_luskandone`** (Luskan (8,2), all full).
+- **The Hosttower** (2d I; ECL3 block 9): Luskan (0,10) N, N again facing N: in at (9,11). Specials (*code*) and
+  the way: the lab README's 'Hosttower' line. The SW quarter is ringed by **one-way doors** (S from (10,8) is one):
+  the way on from it is the trap room (6,15) -> (1,4) (the magical lock and trap door: no roll seen); from the NW
+  quarter `droute.py X Y 14 0` (lab) gives the way east (walk.py's doors plus the locked kind-3 ones: BASH).
+  Won on QUICK, nobody dead: random undead bands (turned), **owlwall (7,12)** 5 owlbears, **rattle (8,14)**,
+  **Brinshaar's owlbears (3,1)**: 5 owlbears; Brinshaar unchained (journal #30) and **refused**; **trash (5,2)**
+  skeletal fighters + ghouls; **dark (8,6)** ghouls + zombies; **cats (8,4)** 3 displacer beasts; **roar (10,1)**
+  3 manticores (772 gold); **black cat (13,12)** displacer beast + 2 Zhentil fighters; **lion (14,10)** manticore +
+  2 Zhentil fighters.
+- **The statuette (14,0): lost twice on QUICK.** 3 Zhentil fighters, a Hosttower mage, Brinshaar, 2 manticores; the
+  mage's **Lightning Bolt comes before our first turn** and drops two members; QUICK then loses. Needs round 1 by
+  hand (Hold Person the mage and Brinshaar, Stinking Cloud the knot). **Save E = `gw252_statuettedoor`** ((14,1),
+  bash N; all full). Slot H = `gw252_roarwon` (10,1). XP ~19,400 each (Sir; MUs near 20,001 for 5).
+- Times in the lab notes after 22:07 were first written from memory; corrected to 'P252' only (the run's rule:
+  times from `date`).
+- No code-change difference. DOSBox :97 pid 741252.
