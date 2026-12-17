@@ -2266,7 +2266,9 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	if was == -2 and not _bolt_damage:
 		c.fx_subject = j
 	if dmg <= 0:
-		if not curse_mr:
+		# Curse and Silver Blades print nothing for no damage (their InflictNonWeaponDamage returns first; Talonius' rebuilds,
+		# read only; DOSBox, Combat 175: NESSA's Fireball on a fire giant, its 93, no line, lab combat175/sb/s2.log).
+		if not curse_mr and not bool(GameData.game().get("damage_none_silent", false)):
 			c.message.emit("%s IS UNAFFECTED" % t.name)
 		c.fx_subject = was
 		return

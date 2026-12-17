@@ -198,6 +198,8 @@ const CURSE_LASTING_INVISIBLE := OWN + 138  # (EffLastingInvisibility, condition
 const SB_OWN := 0x200
 const SB_GAZE := SB_OWN + 58           # (EffPetrifyingGaze, condition 14) the medusa's aimed gaze (combat.gd _sb_gaze)
 const SB_REFLECTABLE := SB_OWN + 59    # (condition-less marker) a gaze a mirror's 72 turns back
+const SB_IMMUNE_FIRE := SB_OWN + 93    # (EffImmuneFire, condition 6) a fire attack's damage nullified, no line (the fire
+										# giant; element_damage; DOSBox, Combat 175: a Fireball on one, lab combat175/sb/s2.log)
 const SB_TOUCH := SB_OWN + 65          # (EffFleshToStone, conditions 2 and 3) a hit's target saves vs petrification or
 										# IS TURNED TO STONE (the cockatrice; combat.gd _on_hit_specials)
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
@@ -719,7 +721,7 @@ static func disease_expires(m: PartyMember, a: Dictionary, out: PackedStringArra
 
 ## Spell damage of an element (FIRE, COLD, ELECTRIC...) after the target's standing effects.
 static func element_damage(target: PartyMember, element: int, dmg: int) -> int:
-	if (element & FIRE) and target.has_affect(0x70):
+	if (element & FIRE) and (target.has_affect(0x70) or target.has_affect(SB_IMMUNE_FIRE)):
 		return 0
 	if (element & COLD) and target.has_affect(0x6E):
 		return 0
