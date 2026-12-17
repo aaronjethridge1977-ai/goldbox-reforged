@@ -495,6 +495,7 @@ func next_turn() -> int:
 			continue
 		var c: Dictionary = combatants[active]
 		(c.who as PartyMember).refresh_load_word()     # each figure's turn (0x99FD: 0x9A8A)
+		c.erase("speed_ac")      # its record worked out again: Boots of Speed's raised AC off the panel (CombatSpells.armour)
 		if lab_watch_effects:
 			_lab_fx_watch("turn")
 		if c.down:
@@ -1040,6 +1041,9 @@ func shoot(i: int, j: int) -> void:
 		magic.reveal(am)
 		ac = magic.armour(tm, (tm.rear_ac if behind else tm.ac)) - penalty
 		bonus = magic.hit_bonus(am, tm)
+		if magic.speed_armour(tm):
+			t["speed_ac"] = true
+		a.erase("speed_ac")
 		# A helpless target (asleep, held, ...) is slain by the shot, no dice: the attack routine
 		# (GAME.OVR 0x13C01) tests it first (0xBA:0xB73) for missiles as for blows, after the flight
 		# (0x14EAB); one missile is counted (DS:0x6E2D, spent at 0x141EF) and both attack slots
@@ -2209,6 +2213,9 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			message.emit("%s SLAYS HELPLESS %s WITH ONE CRUEL BLOW" % [am.name, tm.name])
 			_hurt(j, tm.hp + 5)
 			return
+	if magic and magic.speed_armour(tm):
+		t["speed_ac"] = true
+	a.erase("speed_ac")          # the attacker's record is worked out again after its attack (MakeAttack)
 	var how := " (FROM BEHIND)" if behind and not stab else ""
 	var verb := "BACKSTABS" if stab else "ATTACKS"
 	a["hits"] = 0     # the slot hit counts start at each attack call (GAME.OVR 0x13C14)

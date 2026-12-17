@@ -637,7 +637,9 @@ func _draw_original(field: Image) -> void:
 			hp_shown = _kept_hp      # the panel isn't drawn again (DOSBox fb_kob1: HITPOINTS 3 under its fall)
 		g.text(23, 3, "HITPOINTS", GameScreen.GREEN)
 		g.text(33, 3, str(hp_shown), GameScreen.YELLOW if hp_shown < m.hp_max else GameScreen.GREEN)
-		g.text(23, 5, "AC %d" % m.ac, GameScreen.GREEN)
+		# Boots of Speed's AC stays in the record from a blow at the bearer until it is worked out again (its turn, its
+		# own attack): the panel shows it (Combat 175's s2.log 4.64: GARRET AC -5, his sheet's -3).
+		g.text(23, 5, "AC %d" % (m.ac - (2 if e.get("speed_ac", false) else 0)), GameScreen.GREEN)
 		var wn := _weapon_text(m)
 		if paced() and _turn_weapon_of == sel and e.get("quick", false):
 			# A computer-run turn's panel is drawn once as the turn starts: the original keeps
