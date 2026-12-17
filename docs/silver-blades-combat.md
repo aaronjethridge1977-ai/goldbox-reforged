@@ -114,6 +114,8 @@ change while the party fights on QUICK):
   prints nothing for no damage, as Curse's): seen in DOSBox (the same made save, NESSA's Fireball aimed at a FIRE GIANT:
   COCKATRICE, GARRET, MEDUSA, COCKATRICE, KELVAN, DURGIN each TAKES n POINTS OF DAMAGE FROM FIRE, no line for the giant,
   its panel HITPOINTS 54 throughout and after; s2.log 0.27-5.25, frames s2_1-s2_11). Built: SpecialAffects.SB_IMMUNE_FIRE
-  beside Pool's 0x70, game.json damage_none_silent (Pool's IS UNAFFECTED not printed). Ours: headless only (t/fire93.gd).
+  beside Pool's 0x70, game.json damage_none_silent (Pool's IS UNAFFECTED not printed). Ours on the same save (sb/ours5, planfight
+  nessa_fb.plan): NESSA's Fireball aimed at a FIRE GIANT at 25,12: MEDUSA, GARRET, COCKATRICE, NESSA, DURGIN TAKE ... FROM
+  FIRE, no line for the giant.
   Also seen: a caster hit before its turn has no CAST on its menu (NESSA, r1.log 1.05), as ours (GAME.OVR 0x9F46).
-- **Open:** 93 seen in ours' fight, 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
+- **Open:** 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
