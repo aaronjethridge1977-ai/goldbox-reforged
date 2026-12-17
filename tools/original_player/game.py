@@ -144,6 +144,21 @@ class Game:
         if orig.GAME_NAME == "treasures":
             im = _backdrop(im)
         rows = {r: _lab.text(im, r) for r in range(25)}
+        if orig.GAME_NAME == "treasures":
+            # Player 285: Treasures' text box (the story's lines under the picture) is off the 8-pixel grid: its lines
+            # start at y = 138 + 9k (seen on the opening's pages, up to 5 lines). Line k is read there and stands as
+            # row 17 + k when it reads better (more known glyphs) than the grid's row.
+            def score(s):
+                return sum(ch.isalnum() for ch in s) - 2 * s.count("?")
+            for k in range(6):
+                y = 138 + 9 * k
+                if y + 8 > im.size[1] or 17 + k > 23:
+                    break
+                strip = im.copy()
+                strip.paste(im.crop((0, y, im.size[0], y + 8)), (0, (17 + k) * 8))
+                t = _lab.text(strip, 17 + k)
+                if score(t) > score(rows[17 + k]):
+                    rows[17 + k] = t
         if orig.GAME_NAME != "pool":
             # Player 90: Curse draws row 24's prompt ("PRESS <ENTER>/<RETURN> TO CONTINUE"), a menu's lit item
             # ("CAMP: SAVE VIEW ...": SAVE) and a list's lit line (MEMORIZE's spells) in inverse video, black on

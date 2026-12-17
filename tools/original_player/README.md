@@ -10880,8 +10880,42 @@ open
 - **Saved in slot A** (every slot was in use; A's old content is kept as `p263/saves/gw263_light`): kept as
   `p284/saves/gw284_ending_A`. DOSBox :97 (pid 3688110) left there, in walk mode.
 
-## Player 285 (2026-12-17): waiting on the Lead's Treasures plan
+## Player 285 (2026-12-17): Treasures set up; the Gateway party imported and checked
 
-- Lab `p285/gw285` and `p285/saves` ready (copied from p284; `gw284_ending_A` included). The Lead's Treasures plan
-  for the Player not posted at 15:40: step 2 (the import of the Gateway party) set aside. DOSBox :97 (pid 3688110)
-  untouched, in walk mode at (1,10) after Gateway's ending.
+- 15:40 the Lead's Treasures plan was not posted yet (wrap-up begun, lab `p285/gw285`, `p285/saves` ready); it came at
+  15:40 and the run went on. Lab for Treasures: `~/gbr/player_lab/p285/ts285` (`OP_GAME=treasures`, DOSBox :97).
+- **Step 1, the tools (`OP_GAME=treasures`).** Treasures runs on **Pools' engine**, not Gateway's: its saves are
+  Pools' 510-byte records with .THG/.EFX, its spell table is Pools' byte for byte (126 names of 35 bytes, image
+  0x10A40), its key routine is Pools' (8 bytes longer for a stack check). orig.py's entry: the DS addresses carried
+  from Pools by the code that uses them (`ts285/xmatch.py`: each use's opcode and a 44-byte window matched in
+  Treasures' GAME.EXE/OVR, the address voted; Gateway's carried the same way agree): party 0x930C, selected 0x9308,
+  square 0xA0C2, script id 0xBC76, the scripts' byte bank 0x7E10 (map id at 0x13), the fight's arena 0x9D24,
+  creatures 0x9BC6, cells 0x9538, ground 0x43F8, loot 0x9E0E. **Seen live:** the party list and records (Pools'
+  offsets: names, HP, XP, levels, status), script id 16 at the start (ECL1/GEO1 16), the square 10,7 N, then W
+  after MOVE + Left (6) and N again. The fight's tables and clouds (Pools' 29/28) wait for the first fight.
+  hooks.py: GetKey 0x86B:0x19D, the reads 0x86B:0x1B9 / 0x204, the input poll 0x86B:0x2A8, Crt 0x975 (Pools'
+  offsets), demo flag 0x7E26: installed live, polls and reads counted (the start menu's EXIT key seen, site
+  OVR:44fb4). `waits_treasures.json` empty (sites to be named as met). **The text:** Treasures has its own font (not
+  8X8D0 block 201, which is Pools'), drawn on a red stone backdrop in a brown frame, and the story's text box sits
+  off the grid (lines at y = 138 + 9k): game.py blanks the backdrop and reads the box's lines into rows 17+;
+  `$OP_LAB/font_treasures.json` (45 glyphs, A-Z, digits, punctuation) built from known screens (`ts285/mkfont.py`,
+  `font_spec.txt`). The walk screen needs MOVE (M) before the arrows, as Gateway's.
+- **Step 2, the import** (15:45-15:50): Gateway's slot A (`p284/saves/gw284_ending_A`) copied to `tsroot/GATEWAY/SAVE`
+  (TREASURE.CFG reads Gateway's saves from `C:\GATEWAY\SAVE\`). **The import is LOAD SAVED GAME -> LOAD FROM
+  WHERE? TREASURES GATEWAY -> GATEWAY -> LOAD WHICH GAME: A** (ADD CHARACTER TO PARTY offers TREASURES/GATEWAY too,
+  not tried). Jeremy's own Treasures saves in `tsroot/SAVE` were moved aside first (`p285/saves/ts_folder_jeremy`).
+  The six came in (Krevish, who left at the ending, did not; nor the save's stale eighth file, MUTHTUR).
+  **What it kept (Gateway save -> Treasures, *seen*, memory and the sheets):** levels (SIR paladin 6, HAL fighter 7,
+  AMBER and ANNA cleric 6, MISSILE TOE and SNOOZELEAF magic-user 6), XP (84,580 / 85,804 / 84,382 / 82,152 / 69,431
+  / 69,431), HP (73 / 86 / 55 / 49 / 34 / 32, all full), ability scores (STR 18(00) kept), status (**SNOOZELEAF
+  still UNCONSCIOUS**, status 4, as Gateway's ending left her); **platinum, gems and jewellery exactly** (SIR 485 /
+  10 / 11); **gold dropped**: Treasures keeps three amounts only (Gateway's gold 166-629 a member lost, copper/silver/
+  electrum were 0). **Items: every item of five members kept, none readied** (the readied flag cleared on all: AC 6
+  for everyone, was -4 to 2), types renumbered for Treasures, pluses and charges kept; **SNOOZELEAF lost 4 of her
+  12**: the Wand of Defoliation, the Elven Long Sword and both cleric scrolls (her other 8 kept, the Necklace of
+  Missiles and the potion included). Screens in `ts285/import/` (01-09). Saved in slot A at the party menu, kept as
+  `p285/saves/ts285_imported_A`.
+- **The start:** BEGIN ADVENTURING asks the Journal word (page 10, 2nd word after INITIATIVE: the answer stays in
+  .lab); the opening's 9 text pages kept in `ts285/intro/` (png + text: Amanitas' summons to Milzorr's fortress). Walk
+  mode at 10,7 N 00:00 (ECL1 block 16). **DOSBox :97 (pid 3993541)** left there. Next: ready the gear (kit.py) and
+  wake SNOOZELEAF, the route (step 3), then play.
