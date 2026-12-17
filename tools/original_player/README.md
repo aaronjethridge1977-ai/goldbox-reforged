@@ -10815,3 +10815,9 @@ open
 - Lab `~/gbr/player_lab/p276/gw276` (gw275 copied, paths changed) and `p276/saves`. The Lead's answer to the 13:38
   request was still open at 14:21 (the Lead away; the keeper started this run), so step 2 was set aside a fifth time:
   **DOSBox :97 (pid 3688110) still waits in combat 4, round 3, at Missile Toe's turn** (process alive; not touched).
+
+## Player 277 (2026-12-17): waiting on the Lead
+
+- Lab `~/gbr/player_lab/p277/gw277` (gw276 copied, paths changed) and `p277/saves`. The Lead's answer to the 13:38
+  request was still open at 14:30 (the Lead away; the keeper started this run), so step 2 was set aside a sixth time:
+  **DOSBox :97 (pid 3688110) still waits in combat 4, round 3, at Missile Toe's turn** (process alive; not touched).
