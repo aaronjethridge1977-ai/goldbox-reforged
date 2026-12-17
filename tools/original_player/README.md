@@ -10348,3 +10348,25 @@ open
   held: 'THREE FIGURES IN DARK CLOAKS ...', a fight. The way to the inn (12,4-6) and the hall (6,11) crosses (7,5);
   the street refuses rest. Party at (1,2), slot G = `gw256_nwgate`. Next: the dark cloaks, the inn, training (Hal and
   Krevish wait a level), the River's Heart's 3rd-level scroll twice.
+
+## Player 257 (2026-12-17): the dark cloaks won; training; the 3rd-level scrolls scribed; ettins on the way south
+
+- Lab `~/gbr/player_lab/p257/gw257` (gw256's tools; detail in its README '# Player 257'). Saves kept in `p257/saves`.
+- **The dark cloaks (Neverwinter (1,1), ECL3 block 6 0x95C3):** walk.py stepped onto the square and **the game played
+  the whole fight on QUICK** (the party still on QUICK from the stirges): won, nobody dead (MT unconscious), 700 XP
+  each. The three are **fighters** (plate, long swords, long bows), not the casters the estimate guessed.
+- Inn (13,6), 1 platinum: slot F = `gw257_inn`. **Training hall (6,11):** Hal F6 (train.py), Krevish F5 by hand:
+  WHO PAYS silently refuses a member short of 1,000 GP (MT had 307); **Hal holds the gold**. Slot E = `gw257_trained`.
+- **The River's Heart (6,0):** 35 gems sold through APP (~10,770 gp, mostly 500s). **Three** 3rd-level scrolls bought
+  (the shop's member cursor isn't the lit portrait: Amber bought one from the pool by mistake); **both MUs scribed
+  Dispel Magic, Haste, Lightning Bolt**; MT keeps the spare scroll. **Scribing marks are lost if camp is left before
+  the rest** (the street refuses rest): mark and REST in the same camp at the inn (8:15). 1st/2nd-level scrolls not
+  bought (~2,100 gp left). Slot D = **`gw257_scribed`** (inn, full, 14:13 game).
+- **The overland south (2d row N, Secomber/Loudwater):** no river way from Yartar's water; on foot. `ovplan.py`: GEO6
+  pages 21-26 as one grid (layout from ECL6 block 21 0x893D: 21-24 a row; 25 under 22-23 at x+20, 26 under 23-24 at
+  x+36; terrain 1/10 water and 6 mountains refused, 115+n towns): **Secomber page 25 (12,14), Loudwater page 26
+  (5,10); 47 squares from Neverwinter's south gate** ((7,15) S -> overland (4,11)). `ovgo.py X Y` steps it.
+- **Six ETTINS (46 HP each) on page 25 (11,2): lost, Amber killed -> reload D.** The band began ~17 squares off: the
+  Fireball aims found 'no target' (out of range); I answered ABORT SPELL YES: **the spell is lost** (*seen*); MT's
+  delayed Fireball never went off. Part III: question 3 (ground and range) wrong. A second ettin band met at (9,11)
+  page 21 on the retry, at the wrap line: not fought. **DOSBox :97 (pid 2403484) sits at that ATTACK/FLEE menu: reload D.**
