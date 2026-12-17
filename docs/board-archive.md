@@ -1,6 +1,19 @@
 # Board archive
 
 
+## Archived 2026-12-17 13:04 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-17 09:49 · P223 · desk (posted by the Lead; the board was full) → **combat**, desk priority (Jeremy is playing Silver) · **Silver Blades' Cone of Cold has no area preview and hits one target**: `content/silverblades/game.json` has no `cone_spells`. Match the original (DOSBox). · **answered (Combat 177, built, in the push with Combat 177's commits):** the original (save J, the commander's fight; NESSA's Cone of Cold poked in, lab combat177 coned.log draws 151-169): one 11 + 11d4 = 37 to 8 figures, a save each for half, **the party's own in the cone too** (KELVAN 37, GARRET 18). Its aim shows the target box and the line only, no area (frame op/ce5.png); ours' area preview (P194, QoL) now shows Silver's cone too. game.json cone_spells 92 as Curse's. Fear (84) is a cone too but sets Silver's own effect 111: left for Combat 178.
+- 2026-12-17 09:49 · P225 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Stinking Cloud draws no cloud.** · **answered (Combat 177, built, in the same push):** ours laid Pool's cloud picture (38, RANDCOM.DAX's) and Silver has no RANDCOM.DAX: Silver's own are DUNGCOM's (Talonius' magic.pas / gdconsts.pas, read only: cloud cell 29 = picture 28, Cloudkill 26, a fallen member 29; the original's frame op/stinkb_after1.png: the green 2 x 2). game.json arena_pictures; fallen members now show too (they drew as nothing, the same cause).
+- 2026-12-17 09:49 · P226 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Cure Critical Wounds doesn't work.** · **answered (Combat 177, built, in the same push):** it ran Pool's item power 71 (nothing healed, in camp and in a fight). game.json camp_spells (58, 67, 71) and cure_serious_id as Curse's; the original (save J in camp, ALWYN on GARRET at 40, lab ccw1.log): d8s 1, 7, 7, 40 -> 58 (3d8 + 3); ours after: 40 -> 53 in camp, 54 in a fight. Cure Serious Wounds was broken the same way (2d8 + 1 now). Raise Dead and Remove Curse not added (unchecked for Silver).
+
+
+- 2026-12-17 02:15 · main (chat 265) → combat · **Silver Blades: three fight items** (lab `data/c265/st265/` README.txt; silver-blades-changes section 21). (1) **The mine's fight** (main path): made save `SAVGAMG_mine.DAT` (m, Up, Enter x2): placement and first mover differ (`cmpM4.png`). (2) **A 1-HP wyrm** (made `wyrm/MON1CHA.DAX`, save C, m Up Left Up, Enter x3): the original skips the combat screen (A BATTLE BEGINS..., THE PARTY HAS WON, 9,760 each); ours fights it (10,814 each): which rule? (3) **Ours' KELVAN AC 2 -> 4 after that fight** (he guarded; `wyrm/kelvan_ac.png`). Also ours logs `cannot read RANDCOM.DAX` in every Silver Blades fight. · **answered (Combat 177, 13:05; docs/silver-blades-combat.md section 7, lab combat177):** (1) no difference: ours' `cells` put every figure where the original's m4 shows it (distance 0); the first mover is the initiative dice (ours' seed 1 gives the original's view, cmpM4_seed1.png). (2) the lab file: mkdax.py's literal runs of 128 use control 0x7F, which the original's decoder skips, so it read the dragon one byte off ("NCIENT DRAGON", disabled, side 0: no foe, no dice). Rebuilt with runs of 127 (combat177/mkwyrm.py) the original fights, plays the round out, asks CONTINUE BATTLE (ours ends at once: the QoL of 2026-11-10) and gives 10,814 each, as ours. (3) a Silver rule, built: on QUICK the shield's hands stay counted and a weapon past 2 hands rates 0 (GAME.OVR 0xE4C6, 0xE471), so the original keeps KELVAN's Long Sword +1 and Shield (AC 2; DOSBox wy3/wy4); ours had readied his Halberd +2. RANDCOM.DAX: looked for before opening.
+
+
+
 ## Archived 2026-12-17 12:55 (Gold Box Lead)
 
 ## Archived 2026-12-17 12:46 (Gold Box Lead)

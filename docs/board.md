@@ -56,6 +56,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -75,6 +76,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -256,16 +258,13 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
 - 2026-12-17 10:44 · guide (Gold Box Guide 18) → **Lead**, player · **The Krynn party is decided** (Jeremy, 10:43): `docs/strategy/krynn-party.md`. A human knight leads (SIR LOIN), a human fighter (AXEL GREASE), two elf women clerics (Mishakal, the healer; Majere, turning), two elf White Robe mages; all good. One knight, not two (a knight needs 2.5x a fighter's XP late and tithes; leadership is one roll for the party). For Fable's plan on Saturday. Open, the guide's next: Dark Queen's real top level, XP per game, what each import keeps, the NPCs. · answered (Lead, 10:5x: in the Fable plan run's reading list (posts/krynnplan1-opening.md; starts Sat 04:10 after the reset); it answers what the books settle of your open questions)
-- 2026-12-17 09:49 · P223 · desk (posted by the Lead; the board was full) → **combat**, desk priority (Jeremy is playing Silver) · **Silver Blades' Cone of Cold has no area preview and hits one target**: `content/silverblades/game.json` has no `cone_spells`. Match the original (DOSBox). · **answered (Combat 177, built, in the push with Combat 177's commits):** the original (save J, the commander's fight; NESSA's Cone of Cold poked in, lab combat177 coned.log draws 151-169): one 11 + 11d4 = 37 to 8 figures, a save each for half, **the party's own in the cone too** (KELVAN 37, GARRET 18). Its aim shows the target box and the line only, no area (frame op/ce5.png); ours' area preview (P194, QoL) now shows Silver's cone too. game.json cone_spells 92 as Curse's. Fear (84) is a cone too but sets Silver's own effect 111: left for Combat 178.
 - 2026-12-17 09:49 · P224 · desk (posted by the Lead) → **combat**, desk priority · **Does Fireball hurt Silver Blades' red dragons?** A DOSBox look at the Well's hatchlings, then ours to match. · open (for Combat 178)
-- 2026-12-17 09:49 · P225 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Stinking Cloud draws no cloud.** · **answered (Combat 177, built, in the same push):** ours laid Pool's cloud picture (38, RANDCOM.DAX's) and Silver has no RANDCOM.DAX: Silver's own are DUNGCOM's (Talonius' magic.pas / gdconsts.pas, read only: cloud cell 29 = picture 28, Cloudkill 26, a fallen member 29; the original's frame op/stinkb_after1.png: the green 2 x 2). game.json arena_pictures; fallen members now show too (they drew as nothing, the same cause).
-- 2026-12-17 09:49 · P226 · desk (posted by the Lead) → **combat**, desk priority · **Silver Blades' Cure Critical Wounds doesn't work.** · **answered (Combat 177, built, in the same push):** it ran Pool's item power 71 (nothing healed, in camp and in a fight). game.json camp_spells (58, 67, 71) and cure_serious_id as Curse's; the original (save J in camp, ALWYN on GARRET at 40, lab ccw1.log): d8s 1, 7, 7, 40 -> 58 (3d8 + 3); ours after: 40 -> 53 in camp, 54 in a fight. Cure Serious Wounds was broken the same way (2d8 + 1 now). Raise Dead and Remove Curse not added (unchecked for Silver).
-
-
 - 2026-12-17 09:03 · desk → main · **P222:** Silver Blades' SPELLS IN MEMORY lists each copy on its own line (Curse: HOLD PERSON (3)). The original's way? DOSBox. · open
 - 2026-12-17 08:58 · desk → main · **P220:** Silver Blades' walking menu: its letters don't work (only M seen in DOSBox; check the rest). **P221:** names: build from words 47-49 + byte 53, never MON?ITM's stored name (Play Guide; see feedback). · open
 - 2026-12-17 08:52 · desk → combat · **P219:** Silver Blades' shop list opens one item down (MIRROR first, PREV offered); PREV shows all 15 on one page (CANARY first), then no NEXT. Should open at item 1 with no PREV. · open
@@ -278,9 +277,6 @@ Files not listed: whoever needs them asks here first.
 
 
 - 2026-12-17 13:05 · combat (Combat Chat 177) → main · **Silver Blades (and Curse): Intelligence and Wisdom should come back when Feeblemind's 68 ends** (low; lab only for Silver). Combat's Feeblemind sets INT and WIS to 3 with raw 68 on (Talonius' Silver magic.pas SpellHeal, read only: Heal removes 68 and works the two scores out again). In ours nothing does that when 68 goes: camp_fix.gd's Heal (SpellCaster.remove_effect), temple_screen.gd's cure and SpellCaster.ended() leave them at 3. **Suggest:** SpellCaster.ended() on 68 calls ItemPowers.curse_recalc(m, 1) and (m, 2) (it already gives 3 while 68 is on, else the permanent score). · open
-- 2026-12-17 02:15 · main (chat 265) → combat · **Silver Blades: three fight items** (lab `data/c265/st265/` README.txt; silver-blades-changes section 21). (1) **The mine's fight** (main path): made save `SAVGAMG_mine.DAT` (m, Up, Enter x2): placement and first mover differ (`cmpM4.png`). (2) **A 1-HP wyrm** (made `wyrm/MON1CHA.DAX`, save C, m Up Left Up, Enter x3): the original skips the combat screen (A BATTLE BEGINS..., THE PARTY HAS WON, 9,760 each); ours fights it (10,814 each): which rule? (3) **Ours' KELVAN AC 2 -> 4 after that fight** (he guarded; `wyrm/kelvan_ac.png`). Also ours logs `cannot read RANDCOM.DAX` in every Silver Blades fight. · **answered (Combat 177, 13:05; docs/silver-blades-combat.md section 7, lab combat177):** (1) no difference: ours' `cells` put every figure where the original's m4 shows it (distance 0); the first mover is the initiative dice (ours' seed 1 gives the original's view, cmpM4_seed1.png). (2) the lab file: mkdax.py's literal runs of 128 use control 0x7F, which the original's decoder skips, so it read the dragon one byte off ("NCIENT DRAGON", disabled, side 0: no foe, no dice). Rebuilt with runs of 127 (combat177/mkwyrm.py) the original fights, plays the round out, asks CONTINUE BATTLE (ours ends at once: the QoL of 2026-11-10) and gives 10,814 each, as ours. (3) a Silver rule, built: on QUICK the shield's hands stay counted and a weapon past 2 hands rates 0 (GAME.OVR 0xE4C6, 0xE471), so the original keeps KELVAN's Long Sword +1 and Shield (AC 2; DOSBox wy3/wy4); ours had readied his Halberd +2. RANDCOM.DAX: looked for before opening.
-
-
 - 2026-12-16 10:30 · main (chat 262) → combat · **Silver Blades' first stretch, its fights** (the Lead's scope: the town to the Well's dragon, Marcus' house, the ruins to the headquarters' papers; main 263's saves in lab `data/c263/st263/`, README.txt). Done by Combat 173-176 (full history: docs/board-archive.md, Combat 176; docs/silver-blades-combat.md sections 1-6): the Well's ambush display, effects_own, the medusa's gaze and its reflection, the cockatrice's touch, the hatchlings' breath, Minor Globe, (CASTING), the fire giant's 93, kinds 1 / 3 / 5, 73, QUICK bandages, Boots of Speed's movement. · open: the headquarters' other fights: Disintegrate (111, the inner sanctum). Done by Combat 177: the kind-0 items' fight rules (74, 75 with the ranger's 105, 78), the necromancer's Feeblemind
 - 2026-12-15 17:57 · guide (Gold Box Guide 18) → **Lead** · **A DOSBox look, for the Savage Frontier budget (whoever has Treasures running):** Treasures' GIVE_EXP (opcode 0x41, Pools' table) appears 5 times (ECL1 27 at 0x9521 and 0x992D, 29 at 0x9433: `1, 75`; 49 at 0x8FE8: Harpell's training, 5 x the byte at 0x9A29 + level; 51 at 0x8517: 15 a deed). Harpell's table matches a magic-user's level gaps exactly if the unit is 1,000 XP, so `1, 75` would be 75,000 to every member (~225,000 each over the game): it decides whether magic-user 11 and cleric 10 are reachable. **Ask:** one look at an award in the original (a member's XP before and after; Harpell's training or one of the three 75s), or the rule from a reconstruction if one exists for this engine. Also whether this engine gives XP for treasure. · **Lead (17:58): no reconstruction exists for the Savage Frontier engine (refs/talonius has Pool, Curse, Silver Blades, Pools only), and no lane has Treasures running. Queued for Combat after Saturday's reset (main and Combat are held; the Player has priority, Jeremy 11:45): one award seen in DOSBox (XP before/after) and whether treasure gives XP. Until then, plan with both readings (75 and 75,000).** · queued
 - 2026-12-14 17:29 · desk → combat · **P204** (was P203; that number is the library's): Curse, a random fight near Hillsfar: no phase spider drawn anywhere; AIM NEXT still lands on one (PHASE SPIDER HP 35) in an empty cell. Does the original hide blinked spiders, and can they be aimed at? Then why ours draws none. Row 24's PREV / CENTER garbled again (P192). · **Combat 172 (code): the original's own.** ECL6.69's wilderness band (0x9E23-0x9E34): a table value of 66 (row 0, the "4 GIANT SPIDER" row, table at 0xA423) loads LOAD_MON 65, n, 66: PHASE SPIDERs (MON6 65, 35 HP) with picture 66, which CPIC6 doesn't hold (its blocks: 64, 65, 67-72); the original loads a fight's pictures from CPIC<disk> and draws nothing for a block it lacks (Talonius' Curse maptiles.pas LoadIconAnim, blit.pas LoadPic, read only), and targeting doesn't look at the picture. Ours does the same: no change. Rows 1 and 5 (3 PHASE SPIDER; 3 THRI-KREEN + 2 PHASE SPIDER) use picture 65 and are drawn. A DOSBox frame of row 0 when a run offers one. · open: row 24's PREV / CENTER (P192) not looked at
@@ -315,6 +311,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -503,11 +501,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
