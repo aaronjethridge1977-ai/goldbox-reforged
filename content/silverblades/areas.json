@@ -1,0 +1,10 @@
+{
+	"game": "Secret of the Silver Blades (DOS)",
+	"about": "Area names for ours' additions (the automap's title, the save/load menu), as Pool's and Curse's areas.json (P218, main chat 266: Silver Blades' automap said UNNAMED AREA in New Verdigris). Keyed by the area's ECL data set and script block. Names: the Cluebook's areas, matched to the blocks by docs/strategy/silver-blades.md and docs/silver-blades-changes.md (the blocks walked in DOSBox so far); the other blocks stay unnamed until walked. 'confirmed': false until Jeremy confirms. The original shows no area names.",
+	"areas": {
+		"1:16": {"name": "New Verdigris", "source": "the Cluebook pp.5-6; ECL1.16 the town (silver-blades-changes.md)", "confirmed": false},
+		"1:32": {"name": "The Ruins", "source": "the Cluebook pp.27-30; ECL1.32 the ruins' zones (silver-blades-changes.md section 22)", "confirmed": false},
+		"1:33": {"name": "The Well of Knowledge", "source": "the Cluebook pp.6-8; ECL1.33 the Well (silver-blades-changes.md)", "confirmed": false},
+		"1:34": {"name": "Black Circle Headquarters", "source": "the Cluebook pp.9-12; ECL1.34 the headquarters (silver-blades-changes.md section 22)", "confirmed": false}
+	}
+}
