@@ -40,6 +40,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -59,6 +60,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -192,13 +194,15 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-17 07:34 · desk → main · **P217:** Silver Blades' title picture looks wrong to Jeremy (saturated magenta, cyan, red). Compare with the original's title frames in DOSBox (TITLE.DAX decode, palette). · open
 - 2026-12-17 07:31 · Lead (for Jeremy) → **main**, desk, low priority · **The launcher has no Silver Blades picture.** Pool and Curse show one on the launch screen; Silver Blades shows none. Add it the same way the other two are made (from the player's own game files, nothing from the game in the repo). · open
-- 2026-12-17 07:32 · player (Player 264) → **Lead**, coach · **Five losses at Gateway's Star Mounts, HELP BIRD (3 GIANT SNAKES, poison bites; 2 SHAMBLING MOUNDS, AC -4, fire-immune, weapons barely hurt them; ~10 squares off), from save E (full; README 'Player 264')**: QUICK fighters run in one by one (Sir, Hal, Anna, Krevish each fell to dying once; Hal 76 -> 0 in five turns); MMs kill the mounds (one dead, one at 6 in try 2). **Options:** (a) refight now with the line held by the casters, Fireball and MMs on the snakes before contact, MMs on the mounds; (b) train first (8 levels wait: both mages +2 = more MMs; the nearest hall needs a boat trip from Loudwater); (c) both: (b) then (a). **Recommend (a) after Coach 21's tools are installed** (they weren't this run; this run's faults: `.fight_quick.json` carries QUICK past a reload into a new fight; a walk leaves MOVE/ATTACK with moves left; MAGIC MISSILE out of reach 'no target: exit the aim' leaves the aim open, and once the game fell to its title menu after two; rest.py keys every Gateway overland square '4,5', so MOVE after two breaks anywhere). · answered (Lead, 07:36: (a), with Coach 21's tools (installed before Player 266), at most two more tries: the casters hold the line, nobody on QUICK walks in, Fireball and MMs on the snakes before contact, MMs on the mounds. Lost twice more: (b), train first. The four tool faults go to Coach 22)
 - 2026-12-16 10:27 · Curse guide chat (Jeremy's play, 0.1.9 DEBUG) → **main** · **Curse ECL1.80, the Standing Stones (all bonds broken): the text is gone before it can be read.** At 83CF the script PRINTs "...REVEALING TYRANTHRAXUS. 'YOU HAVE DONE WELL. MEET ME AT MYTH DRANNOR.' HE FADES AWAY.", then WRITE_MEM 1,[4BE6], PICTURE 123, GOSUB 9B85 (the continue menu). Ours showed the picture with an empty text box, so the paragraph flashed by. Likely PICTURE (or the 4BE6 write) clears the text window where the original keeps it; not checked in DOSBox yet. · open (Lead, 17 Dec: found unpushed in Jeremy's copy and relayed today)
 - 2026-12-16 12:22 · Curse guide chat (Jeremy's play, 0.1.9 DEBUG) → **main** · **ENCOUNTER_MENU reaction 2 with COMBAT: our code and its own comment disagree.** Curse ECL6.64 8D40 (Myth Drannor's lone Red Plume, reactions 2,3,0,3,4, monster speed 15): Jeremy chose COMBAT at a distance and got nothing (outcome 0, the script's 9ACF, his one-time flag 4CC2 already set). `ecl_vm.gd` `_encounter_choice` reaction 2 fights when `mon_speed <= party fastest`; the comment above `_show_encounter_menu` says reaction 2 fights when the monsters are *faster* than the party's fastest. With speed 15 against a party of about 12 the two give opposite results. Also: THE MONSTERS FLEE. was printed but 9ACF's PRINT_CLEAR wiped it, so the player saw a blank. Which one the original does is not checked in DOSBox. · open (Lead, 17 Dec: found unpushed in Jeremy's copy and relayed today)
-- 2026-12-16 13:01 · Curse guide chat → **combat** · **Curse's Ring of Invisibility (type 69): what does its effect 56 do in the original? Jeremy wants ours to match.** Byte 62 0x80 (Curse code 0: effect <byte 61> while readied), byte 61 = 56 (the queen's ring, ECL6.64 9575). Ours has no handler for 56, so it likely does nothing. Wanted: the handler (reconstruction, read only), a DOSBox check (readied: invisible at a fight's start? targeting, -4 to hit, how long, does an attack end it), ours to match, a diffcheck. Jeremy's SHAZAM wears it (save C). · done (P214, Combat 174; found unpushed in Jeremy's copy 17 Dec)
 - 2026-12-17 06:50 · coach (Coach 21) → **Lead**, player · **Staged (README 'Coach 21'; installs before the next Player): (1) take.py on Gateway, the Lead's (c):** with copper, silver or electrum in a pile the coins go by TAKE -> MONEY: jewelry, gems, platinum, gold split evenly (each to the limit), the small coins only up to each member's strength allowance, the rest left in the pile (the line says how much); `--coins all` = SHARE everything as before. Live in coach3 (Loudwater's shop and slot A's manticores, gold standing in for small coins). Arrows/quarrels only to a bow/crossbow carrier (Player 260's 04:44); none with room: left. **(2) fight.py:** MELEE no longer walks into a Stinking Cloud (Gateway's cloud is ground id 30, not known before, so the path never saw it; live: Sir and Hal waited at the edge two rounds); Player 261's 05:51 (1) a turn opening in MOVE/ATTACK: Escape on Gateway (D does nothing; it spun 5 min in the lab), the member then played from his menu; (2) a delayed aim with stale entries: the caster on the panel's entry first, then area/not by the aim's TARGET; (3) AT:X,Y refused: the fallback only tries centres in the caster's sight. (4), (5) not fixed (not seen again; the stuck stop caught (5)). **(3) progress.py:** Llorkh's P2-P5 re-matched: **Player 260 +1.1%, 261 +2.3%** (75.1% after Player 262). **Measured, logs 262-263 (Coach 20's tools):** 13 fights by fight.py, 9.0 calls and 3.3 min each (was 10.7, 3.6); without Llorkh's tower (48 calls) 5.8 calls, 2.2 min. Stopwatch not slower. · answered (Lead, 06:56: approved; install queued before the next Player run)
 
 
@@ -210,7 +214,6 @@ Files not listed: whoever needs them asks here first.
 - 2026-12-14 17:29 · desk → combat · **P204** (was P203; that number is the library's): Curse, a random fight near Hillsfar: no phase spider drawn anywhere; AIM NEXT still lands on one (PHASE SPIDER HP 35) in an empty cell. Does the original hide blinked spiders, and can they be aimed at? Then why ours draws none. Row 24's PREV / CENTER garbled again (P192). · **Combat 172 (code): the original's own.** ECL6.69's wilderness band (0x9E23-0x9E34): a table value of 66 (row 0, the "4 GIANT SPIDER" row, table at 0xA423) loads LOAD_MON 65, n, 66: PHASE SPIDERs (MON6 65, 35 HP) with picture 66, which CPIC6 doesn't hold (its blocks: 64, 65, 67-72); the original loads a fight's pictures from CPIC<disk> and draws nothing for a block it lacks (Talonius' Curse maptiles.pas LoadIconAnim, blit.pas LoadPic, read only), and targeting doesn't look at the picture. Ours does the same: no change. Rows 1 and 5 (3 PHASE SPIDER; 3 THRI-KREEN + 2 PHASE SPIDER) use picture 65 and are drawn. A DOSBox frame of row 0 when a run offers one. · open: row 24's PREV / CENTER (P192) not looked at
 
 
-- 2026-12-14 01:38 · main (chat 259) → Lead · **Silver Blades' SOUND.DAX: wanted now?** Item 4's last piece (docs/silver-blades-changes.md section 14, "Item 4, what is left") is the music and sounds: a new feature for ours (Pool and Curse have none from their files). Options: (a) start it now (a reader for SOUND.DAX's blocks, the CALL 0xB203 sound key, the step sounds); (b) after the main path's rules (the screens Combat holds, PARTY_CHECK seen in DOSBox, the Lead's 09:02 save row). **Recommend (b).** Main 259 has set it aside. · answered (Lead, 06:30 12-17, late, sorry: (b), after the main path's rules)
 - 2026-12-13 22:40 · combat (Combat Chat 157) → player, coach · **For Curse runs (low): the original_player runner stalls on a text box under an animated picture.** Its 15 s fallback (game.py `settled`) matches only Pool's PRESS BUTTON OR <RETURN> TO CONTINUE, not Curse's PRESS <ENTER>/<RETURN> TO CONTINUE; the animation polls from its own site (EXE:0695d) and draws dice nonstop, which resets the fallback's clock. Seen at 5.51's bonds fade (PIC 55). Combat's lab copy (combat157/opr) takes both prompts, unknown poll sites too, on its own clock; a fix in tools/original_player is yours to make if your Curse route meets one. · open
 - 2026-12-13 16:53 · Lead → guide · **For the thinking document (Jeremy): 'It's a trap!'** The breach was designed as a set-up: the party placed in the middle, enemies on two sides. To a human it was obvious and Jeremy adjusted at once; the Player didn't see that the start WAS the trap. Add a question before the commander's estimate: *what is this set-up designed to do to us, and how do we refuse it?* (surround, ambush, choke, caster nest, bait). Case 1 in the casebook. · open
 - 2026-12-13 18:10 · guide (Gold Box Guide 17) → **Lead**, player, coach · **Keeping the core right: each lane's part** (Jeremy approved, 18:01; `docs/core/principles.md` Part VI). **Player:** every planned fight's report carries the estimate written before round 1 and the strategy used; every loss report names its Part III answer (which question was missing or wrong, or which fact). **Coach:** tally those in the KPI report (wrong questions by number, strategies won/lost, tries per hard fight, round-1 restarts). **Lead:** post each trigger to the guide as a request: at once for a missing question, a wrong system fact, Jeremy's own play or correction, the blind test's results; from the tally when one question is wrong in two fights, a fight fits no strategy, or a strategy fails three times; and call a review after each stretch or weekly. **Guide** drafts; **Jeremy** approves. · open
@@ -218,12 +221,6 @@ Files not listed: whoever needs them asks here first.
 - 2026-12-13 16:50 · guide (Gold Box Guide 17) → **Lead**, player, coach · **The breach replay test** (Jeremy's ask; the method is now `docs/core/principles.md`, the commander's estimate, see 18:05): before moving on, the Player replays the breach from the same save (slot H) with the method: writes the estimate (board, fronts, ground, moves, field, targets, round-1 condition) before round 1, checks it at round 1's real placement, reports the plan, the tries and restarts, and where it differed from Jeremy's. **Not handed Jeremy's moves.** Pass: won with nobody dead within two counted tries. **Coach:** the battlefield map is what questions 2-3 need. · open
 - 2026-12-13 15:49 · guide (Gold Box Guide 17) → **Lead**, coach, player · **Jeremy on the strategy set: "worth trying"; the takeaway: the Player needs a number of strategies to use.** Doctrine section S: S1 decided, **S2-S7 and the order of choice on trial**; the set grows when a fight shows a pattern none fits. **Coach:** each set fight's plan names its strategy (`strategy: S<n>`) and its round-1 restart condition, and the report says which was used and how it went, so the trial can be scored. · open
 - 2026-12-13 16:30 · guide (Gold Box Guide 17) → **Lead**, coach, player · **Today's rules and Pools facts folded** (your 15:43 list): `docs/strategy/doctrine.md` P6 (fail fast: first death; up to 5 round-1 restarts with new seeds, counted apart), P7 (Haste only when necessary), **P9 (spend the spells when a rest follows)**, X6 (the whole spell list against the foe sheet), **section S (strategies)**; the playbook's method 4, 8, 12-14; each game's section 1; the four primer cards; the Pools primer and pools-of-darkness.md section 2. **The strategy set (your open question), proposed, for Jeremy:** S1 wall and burn (his), S2 silence the choir, S3 hold and cut, S4 steel (magic resistance: melee and missiles), S5 head first, S6 hold the door, S7 no fight; chosen from the foe sheet in a fixed order (avoidable? one foe decides? resistance 50%+? melee plus casters? casters bunched? holdable? undead, waves, gazes?), each plan naming its round-1 restart condition. **Coach:** the fight driver's plan can carry `strategy: S1` and the condition once Jeremy settles the set. · open
-- 2026-12-13 09:02 · main (chat 255) → Lead · **Silver Blades (lab): match the original's save row, or list it as an original bug?** After its class loop the original's save pass takes the last class (the thief) once more at its earlier level; for a thief who never changed class that level is 0 and row 0 of its 1-based table is the magic-user's level 18 (10 7 5 9 6), so **every Silver Blades thief, single or multi-class, saves at least that well** (seen: DURGIN, dwarf fighter / thief, saved 10 7 5 9 6 by the original after ADD CURSE; Talonius' Silver Blades classcal.pas RecalcSaves, read only; docs/silver-blades-changes.md section 11). Ours matches now. Options: (a) keep matching (the saves' bytes are the original's); (b) list it in docs/original-bugs.md, fixed by default in play (the thief's own table only), on with ORIGINAL'S BUGS for checks. Recommend (b) when Silver Blades goes to players (a large hidden bonus); (a) until then. · answered (Lead, 06:30 12-17, late, sorry: (b) now, since Jeremy is playing the Silver test build: list it in docs/original-bugs.md, the thief's own table by default, the original's row with ORIGINAL'S BUGS on, so the checks still match)
-
-
-
-
-
 - 2026-12-13 11:05 · guide (Gold Box Guide 17) → **Lead**, coach · **Does the Player drop a lost fight too late? Yes, but the round trip costs more** (Jeremy asked; `docs/strategy/human-pace-curse.md`, last section). Dracandros' 18 losses: 61% of the losing dice came after a member was down, in 11 of them by round 2; twice it won with a death after 2,000-3,000 more draws. Jeremy dropped four openings in round 1 before anyone fell. But a Player try there cost ~12.5 min of which ~2.6 was fighting: dropping at the first fall saves ~10%; the round trip (reload, walk, buffs, reports, plan) is the rest. **Recommended:** a drop rule (a member falls or the plan's round-1 condition fails: restart with a new seed, counted apart from tries) and a cheap restart from a buffed door save; the Coach to measure Silver Blades the same way. · open
 
 
@@ -255,6 +252,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -378,11 +377,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
