@@ -195,3 +195,40 @@ scripts' own use: **to confirm in DOSBox at the Pools run's first rest** before 
 - The broken-rest count per area, with the rest square and hours, to test M's fix.
 - How many polls a fight costs once the shared walker waits in one call (`wait.py`).
 - Real minutes per rest with `rest.py` (lab: 37 s after the Vault) and the broken rests per area at the game's own REST TIME.
+
+## 6. The usage split (Coach 22, 2026-12-17 18:4x; the Lead's 07:14 note, Jeremy's ask)
+
+Measured with `player_lab/coach3/shared_next/usesplit.py` (lanes 24 and 48; README 'Coach 22'). Weekly points are
+the 7d window's 1 % steps (every lane log's rate_limit_event), each shared by token weight among the lanes' turns
+since the step before; the Lead's own and the cloud chats' turns aren't in the logs, so the lanes carry them.
+Token weights fitted to 108 Opus 5.5 result lines (median error 0.8 %).
+
+**The Lead's first cut, checked (24 h to 18:44):** Player **51 %** (Lead: 53), Combat **25 %** (19), main **15 %**
+(17), Coach **10 %** (11); the Player **0.44 weekly points an hour** (the same; 0.51 over 48 h). Gateway: **93.1 % in
+13.7 weekly points over the last 8 days = 6.8 % a weekly point** (3.3 %/h; `progress.py gateway --usage`).
+**The hand steps (g.py, kx.py, k8.py, k.py, turn.sh, Treasures' rows.py) are 25 % of the Player's usage (29 % of its
+turns), not 64 %:** a key turn is cheap (little output); fights and reading carry larger turns.
+
+| lane (48 h: 35.2 points) | kind | share of lane | weekly pts | up (Fable 5.2, ~2x a token) | down (local model, RTX 3060 12 GB) |
+|---|---|---|---|---|---|
+| Player 60 %, 42 h, 0.51 pts/h | menus/keys | 39 % | 8.4 | no | **hand keys 25 % (5.3 pts)**: runs of 4+ keys ~half; a scripted macro first (no model), then Haiku (below); a 7-8B local model can follow menus but misreads refusals (the READY blockers): risk medium |
+| | fights | 15 % | 3.3 | no (fight.py decides) | no: the plan is the decision |
+| | reading (logs, waits, code) | 19 % | 4.0 | no | waits and log tails: a local digest of a long log (fight.log, walk.log) to 5 lines: ~1 pt; risk low (the Player re-reads on doubt) |
+| | wrap-up | 13 % | 2.8 | no | the chat-log and board drafts: risk high (facts and frames); keep |
+| | walking | 8 % | 1.6 | no | no (walk.py) |
+| Combat 20 %, 29 h, 0.23 pts/h | reading (code, rebuild, films) | 52 % | 3.5 | **yes, trial**: the difference hunts (a root cause in the rebuild): worth it only if Fable needs half the turns; risk: 2x usage if not | grep/sed digests: low gain |
+| | checks, labs | 18 % | 1.2 | no | check output digests (diffcheck, regress): ~0.3 pt, risk low |
+| | wrap-up | 14 % | 0.9 | no | no |
+| main 13 %, 30 h, 0.16 pts/h | reading | 49 % | 2.4 | trial with Combat's (desk root causes) | no |
+| | wrap-up | 23 % | 1.1 | no | no |
+| Coach 7 %, 5.5 h | all | | 2.4 | no | no |
+
+**The Haiku pilot (coach3, Gateway, READY; `coach3/c22/hk.py`):** two tasks, both done right and checked on screen
+(A: ready Sir Cumference's long bow, which needs his shield and +2 sword un-readied first; B: restore them, then read
+Hal Berd's YES rows, picking him with a key it was not told). Haiku 5.5: 27 turns, 41 s and 47 s, reports exact; it
+stopped at the step cap as told (cap 25 < the task's 38 keys; given 15 more, it finished). Opus doing A by hand: 11
+turns, ~50 s. **Usage at the Player's context (~150k):** Opus by hand ~0.35 units a task (11 turns at ~0.03); delegated:
+two Opus turns (the goal, the one-line reply) ~0.08 + Haiku's ~0.04 (its turns at 5-25k context, priced at 1/5 of Opus:
+the ratio this run's result line will check) = **~0.12, a third.** A one- or two-key step costs more delegated than done.
+**Worth it for runs of 4+ keys: ~11 % of the Player's usage, ~7 % saved (~0.6 weekly points a day).** Before the
+Player uses it: a whitelist per task kind, the cap set from the task, and the Player checks the end screen itself.
