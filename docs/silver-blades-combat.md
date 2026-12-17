@@ -151,3 +151,8 @@ change while the party fights on QUICK):
   DYING). Now game.json quick_bandage as Curse's: ours on the same save (lab combat176/sb/ours1, seed 1): DURGIN, then
   ALWYN, IS BANDAGED by the next member to act. The rest of the fight's lines as the original's kinds (delayed casts,
   (CASTING), Lightning Bolt, Minor Globe's IS PROTECTED, Slow's IS SLOWED, GUARDING).
+- **Boots of Speed (74), the movement:** RecalcMovement doubles it for 74 after the armour, the load, Haste and Slow.
+  DOSBox (save E, GARRET): MOVEMENT 12 with the boots off, 24 on (frames lab combat176/op g2, g3); in a fight MOVE LEFT
+  = 24 (175's n1.log 4.64, s1). Ours kept 12; now game.json speed_effect (PartyMember.movement_at). Not built: the
+  boots' AC +2 (EffBootsOfSpeed; the sheet's AC -3 both ways; in n1.log GARRET's first panel shows AC -5, then -3: open)
+  and a slowed bearer with an odd movement (the original halves first).
