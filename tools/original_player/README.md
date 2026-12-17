@@ -10398,3 +10398,9 @@ open
 - **Loudwater (ECL3 block 15): no training hall** (halls: Yartar, Silverymoon, Neverwinter, Luskan, a town past
   Llorkh): Hal and Krevish wait. The bridge force (22 Zhentil fighters + 5 manticores) shrinks by **six one-time
   street ambushes** (4-5 Zhentil + a manticore each); the bridge fight then Rishpal (refuse).
+- **Four street ambushes won, nobody down** (6,6), (6,1), (12,3), (12,9): 4-5 ZHENTIL FIGHTERS (34 HP) and a
+  MANTICORE (30) stand bunched 5-8 off: **both MUs' Fireballs in round 1 decide it** (Bless, Hold Person, MMs on the
+  manticore, the fighters QUICK); a rest at the Woodlands Inn (1,8) between ambushes (`west.sh`, `inn.sh`, `east.sh`:
+  the tavern's two doors are the only way between the river's sides short of the bridge fight). fight.py fault: Hold
+  Person's second aim (exit 11, TARGET picked by hand). **Save A = `gw259_amb4`** (Woodlands Inn, full). Left: the
+  ambushes (4,13), (10,13), the bridge fight, Rishpal (refuse). No code-change difference.
