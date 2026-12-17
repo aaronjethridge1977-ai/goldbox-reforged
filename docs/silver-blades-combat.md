@@ -163,3 +163,20 @@ change while the party fights on QUICK):
   attacker's condition 10: against a target with targetFlags bit 0, the damage becomes 6d6 + the Strength bonus and the
   attack roll +1. 78 (Stone of Good Luck): condition 12 in RollSavingThrow, +1 to the roll. Each wants a dice trace in
   DOSBox (save E's GARRET for 74, DURGIN for 78) before a build.
+
+## 7. Combat Chat 177 (2026-12-17): the kind-0 items' fight rules, each with a dice trace
+
+- **The dice trace for Silver Blades** (lab combat177/strace.py): START.EXE's Random patched in DOSBox's memory as the
+  lab's trace.py does for Pool and Curse (Silver Blades holds Curse's bytes at image 0xD2B2, 0x4C before NextRand); each
+  draw logged with its GAME.OVR caller (the attack d20 at 0x36E40), beside the fight's lines and the watched members'
+  record bytes +0x1A9..+0x1AE. A private lab for the original (combat177/olab, Xvfb :87, its own sbroot copy).
+- **74, Boots of Speed's AC when struck: seen and built.** Marcus' pets (save F with save E's party, FROM_E; lab
+  combat177/m1.log): before every roll at GARRET his record's AC bytes +0x1AB / +0x1AC go 0x3F / 0x3D -> 0x41 / 0x3F (AC
+  -3 / rear -1 -> -5 / -3), back at his own turn. **Draw 176:** a MEDUSA (MON1CHA 33, to-hit 47 = THAC0 13; the area's
+  monster THAC0 modifier 0) rolls 16 at GARRET: 63 would hit AC -3, 65 is needed against -5: AND MISSES. The rebuild
+  (cbtacts.pas RollAttacks, effhndlr.pas EffBootsOfSpeed, read only) works the struck figure out again and runs its
+  condition-11 effects before each roll, so the +2 holds for every attack and isn't cumulative. **Ours before:** AC -3.
+  **Built:** CombatSpells.armour (both ACs 2 better, before Shield's cap); the panel shows the raised AC from a blow at the
+  bearer until its own turn or attack (Combat 175's s2.log 4.64: GARRET AC -5). Ours on the same fight (lab sb/ours1):
+  plays through, MEDUSA ATTACKS GARRET AND MISSES. Headless (proj/boots74.gd): GARRET -3 / -1 -> -5 / -3, the boots off
+  -3. Pool and Curse unchanged (no speed_effect).
