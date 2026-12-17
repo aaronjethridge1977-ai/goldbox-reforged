@@ -10999,3 +10999,13 @@ open
   only part back (no Fireball, no Hold Person); Prayer, melee, Spiritual Hammer: won, none down (Sir 50/73), 802 XP
   each, 66 platinum (mundane left). FIX, REST to 21:13 unbroken. **Saved in camp, slot G**
   (`p287/saves/ts287_event11_G`, 1,8 W, full HP and spells).
+- **Fight 22, the old tower** (walk to 1,1): Lordsmen and griffons. Fireball, Hold Person on Lordsmen, melee: won, none
+  down (Anna 41/49), 467 XP each; mundane gear and 110 arrows left, 24 platinum. The rest there broke at 02:57,
+  "GUARDS ATTACK!" (Zhentil fighters): won, none down, 458 XP each, 44 platinum. REST to 10:39 unbroken. **Saved slot
+  H** (`p287/saves/ts287_event22_H`, 1,1 W).
+- **Fight 9, the run-down tavern** (the walk to 5,9 stops at 6,8): "SEVERAL ETTINS AND LORD'S MEN HAVE BACKED UP A
+  GROUP OF DWARVES", HELP DWARVES. 2 ettins (58 HP), 5 Lordsmen, Zhentil fighters, 8 dwarf allies. Fireball x2 at the
+  group, Prayer, Hold Person, Magic Missiles at the ettins, melee. **ANNA fell to 6/49 next to an ettin** (the floor
+  stop; she cured herself). Won, none down, **1,540 XP each**; mundane only, 73 platinum. fight.py on the dwarves: a
+  dwarf with a battle axe "can't strike: the key did nothing"; `--quick 'DWARF FIGHTER'` lets the game play them.
+  FIX, REST to 19:49. **Saved slot I** (`p287/saves/ts287_event9_I`, 6,8 E).
