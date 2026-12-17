@@ -40,6 +40,11 @@ extends RefCounted
 ##   6 (CON + 1, CHA - 1) and 8 on CON (+ 1 under 18): the same recalculation, Constitution's with the hit points
 ##       (_curse_con; Combat Chat 107, seen in DOSBox). 11 (thief skills) and code 2 also work the thief skills
 ##       out again (_curse_thief; Combat Chat 107, seen in DOSBox). No Boulder test.
+##
+## Silver Blades (game.json "item_codes"; Combat 176, Talonius' Silver Blades viewchar.pas, fxengine.pas, read only)
+## reads Curse's codes but READY runs only 0, 1, 3, 5, 9: 3 (Gauntlets of Ogre Power) works Strength out again with
+## 18/00, 5 as Curse's; its effect 113 is STR 21; 1 (the Ring of Wizardry) is level 5's (curse_wizardry). Seen in
+## DOSBox (save E: KELVAN, permanent 18/75, the Gauntlets off 18(75) THAC0 2 DAMAGE 1D8+7, on 18(00) 1 1D8+10).
 
 const LENDS := [0x81, 0x85, 0x88, 0x8A]
 const GAUNTLETS := 0x83
@@ -65,13 +70,23 @@ static func handler(it: GameItem) -> int:
 	var p := power(it)
 	if p == 0 or not curse_codes():
 		return p
+	var kinds: Array = _codes().get("kinds", [])
+	if not kinds.is_empty() and not float(p & 0x7F) in kinds:
+		return 0
 	match p & 0x7F:
 		0: return CURSE_EFFECT
 		4: return ALIGNED
 		9: return HAMMER
 		1: return CURSE_WIZARDRY
 		2, 5, 6, 8, 10, 11, 12, 13: return CURSE_ABILITY
+		3: return CURSE_ABILITY if not kinds.is_empty() else 0    # Silver Blades' Gauntlets; Curse runs no 3
 	return 0
+
+
+## Silver Blades' item codes (game.json "item_codes"; Combat 176): the kinds READY runs and its own Strength and Ring
+## of Wizardry rules. {} for Curse (its own rules).
+static func _codes() -> Dictionary:
+	return GameData.game().get("item_codes", {})
 
 
 ## Does readied `it` lend an effect from its slot (Pool's 0x81, 0x85, 0x88, 0x8A)?
@@ -181,7 +196,7 @@ static func _drop_gauntlets(m: PartyMember) -> void:
 static func _curse_abilities(it: GameItem) -> Array:
 	match power(it) & 0x7F:
 		2, 10: return [3]
-		5: return [0]
+		3, 5: return [0]
 		12: return [1]
 		13: return [0, 1]
 		6: return [4, 5]
@@ -204,6 +219,7 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 	var override := -1
 	var b := 0
 	var e := 0
+	var str1800: Array = _codes().get("strength_1800", [])
 	for it in m.items:
 		if not it.readied or power(it) <= 0x80:
 			continue
@@ -211,7 +227,10 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 		var par: int = it.raw[61]
 		match k:
 			0:
-				if code == 5 and par <= 6:
+				if float(code) in str1800:
+					b = 18
+					e = 100
+				elif code == 5 and par <= 6:
 					b = 18 if par == 0 else 18 + par
 					if par == 0:
 						e = 100
@@ -254,11 +273,13 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 			# The strength effects as Curse's records hold them (a save's .FX). Open: ours' own Curse casts of Strength,
 			# Enlarge and Giant Strength still keep Pool's power byte (Strength.add), so a READY under one of them may
 			# read it differently from the original (Combat Chat 106; not seen yet).
-			for t in [Strength.STRENGTH, 146, Strength.ENLARGE]:
+			# Silver Blades: its effect 113 is STR 21 where Curse's 146 is a strength effect (game.json item_codes).
+			var e21 := int(_codes().get("strength_21_effect", -1))
+			for t in [Strength.STRENGTH, 146 if e21 < 0 else e21, Strength.ENLARGE]:
 				var a := _first_affect(m, t)
 				if a.is_empty():
 					continue
-				var v := _curse_strength(int(a.value))
+				var v := Vector2i(21, 0) if t == e21 else _curse_strength(int(a.value))
 				b = v.x
 				e = v.y
 				if t == Strength.STRENGTH and val <= 18 and exc < 100:
@@ -266,7 +287,7 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 					if b > 18:
 						var fighter := false
 						for c in [2, 3, 4]:
-							fighter = fighter or m.level_in(c) > 0 or rec[0x111 + c] > 0
+							fighter = fighter or m.level_in(c) > 0 or CurseTraining.old_level(m, c) > 0
 						if fighter:
 							e = mini(m.strength_exceptional + (b - 18) * 10, 100)
 						b = 18
@@ -422,30 +443,52 @@ static func _curse_strength(v: int) -> Vector2i:
 
 ## Curse's Ring of Wizardry (Talonius' Curse viewchar.pas ToggleItemEffect, code 1, read only; Combat Chat 106): see
 ## the header. The slots live in the game record (magic-user list at 0x137, five levels) and the engine's first three.
+##
+## Silver Blades (game.json item_codes; Talonius' Silver Blades viewchar.pas ToggleItemEffect, read only; Combat 176):
+## readying doubles level 5 only (wizardry_doubles); unreadying works level 5 alone out again (wizardry_recount: the
+## class table's gains to the magic-user level) and drops the memorized level-5 spells past it, its count starting at
+## 1 (wizardry_count_from: the rebuild leaves it unset). Seen in DOSBox (save E, NESSA, magic-user 14 with the ring, 8
+## level-5 slots): off 4 (two memorized kept); on 8; eight memorized and off, three kept, twice (lab combat176/op r4,
+## r5). Spells still being memorized stay (six pending with four slots all learnt on REST). Its magic-user slots are
+## the record's fourth list of seven (game.json spell_slots).
 static func curse_wizardry(m: PartyMember, readying: bool) -> void:
 	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
-	if rec.size() <= 0x13B:
+	var at := 0x137
+	var levels := 5
+	var ss: Dictionary = GameData.game().get("spell_slots", {})
+	if not ss.is_empty():
+		at = String(ss.at).hex_to_int() + int(ss.lists[1]) * int(ss.list_size)
+		levels = int(ss.levels)
+	if rec.size() <= at + levels - 1:
 		return
+	var codes := _codes()
+	var doubles: Array = (codes.get("wizardry_doubles", [1, 2, 3]) as Array).map(func(v): return int(v))
+	var recount: Array = (codes.get("wizardry_recount", [1, 2, 3, 4, 5]) as Array).map(func(v): return int(v))
 	var mu := []
-	for k in 5:
-		mu.append(int(rec[0x137 + k]))
+	for k in levels:
+		mu.append(int(rec[at + k]))
 	if readying:
-		for k in 3:
-			mu[k] += mu[k]
+		for l in doubles:
+			mu[l - 1] += mu[l - 1]
 	else:
 		var lvl := CurseTraining.earlier(m) * CurseTraining.old_level(m, 5) + m.level_in(5)
 		var t := ClassTables.shared(GameData.find_game_path())
-		mu = [1, 0, 0, 0, 0]
+		for l in recount:
+			mu[l - 1] = 1 if l == 1 else 0
 		for j in range(2, lvl + 1):
 			if j < t.slot_gain[5].size():
 				var row: Array = t.slot_gain[5][j]
-				for k in mini(5, row.size()):
-					mu[k] += int(row[k])
+				for l in recount:
+					if l - 1 < row.size():
+						mu[l - 1] += int(row[l - 1])
 		var table := CharacterSheet.spells
 		if table != null:
 			# The record's order is `memorized` from the end (PartyMember.memorized_from_game). A spell still being
 			# memorized isn't counted and stays (its byte carries 0x80; DOSBox: PHILIPPE's five pending Sleeps kept).
-			var seen := [0, 0, 0, 0, 0, 0]
+			var from := int(codes.get("wizardry_count_from", 0))
+			var seen := []
+			seen.resize(levels + 1)
+			seen.fill(from)
 			for i in range(m.memorized.size() - 1, -1, -1):
 				if m.memorized[i] >= PartyMember.LEARNING:
 					continue
@@ -453,13 +496,13 @@ static func curse_wizardry(m: PartyMember, readying: bool) -> void:
 				if table.spell_class(id) != SpellTable.MAGE:
 					continue
 				var l := table.level(id)
-				if l < 1 or l > 5:
+				if not l in recount:
 					continue
 				seen[l] += 1
 				if seen[l] > mu[l - 1]:
 					m.memorized.remove_at(i)
-	for k in 5:
-		rec[0x137 + k] = mu[k] & 0xFF
+	for k in levels:
+		rec[at + k] = mu[k] & 0xFF
 	m.set_meta(PartyMember.GAME_RECORD_META, rec)
 	m.spell_slots[1] = mu.slice(0, 3)
 	for k in 3:

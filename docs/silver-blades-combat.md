@@ -124,4 +124,19 @@ change while the party fights on QUICK):
   by byte 61, 1-6 -> 19-24), 9 (the hammer); no other kind. Ours runs Pool's codes for them: 0x83 (Pool's Gauntlets,
   18/00: likely the same), 0x85 (a lent effect 5: a Girdle gives no Strength), 0x81 (a lent effect 0: the Ring of
   Wizardry does nothing). Each wants a DOSBox look (save E's NESSA wears a Ring of Wizardry readied) before a build.
-- **Open:** 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
+- **Open:** 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original (done: section 6).
+
+## 6. Combat Chat 176 (2026-12-17): kinds 1, 3, 5 seen and built
+
+- **Seen in DOSBox** (save E booted on :99, camp; frames lab combat176/op): **NESSA** (magic-user 14, Ring of Wizardry
+  readied, record 0x147 5 5 5 4 8 2 1, two Cloud Kills): MEMORIZE's MAGIC-USER SPELLS 0 0 3 1 6 1 1 (e3); the ring off,
+  0 0 3 1 2 1 1 (e9: level 5 worked out again, 4, both kept); on, 6 again. Six Cone of Cold memorized, the ring off with
+  them pending: all six learnt on REST (CAST: CLOUD KILL (2), CONE OF COLD (6), r3); on, off: **three kept** (CLOUD
+  KILL (2), CONE OF COLD, r4); memorized back to eight, on, off: three again (r5). The rebuild's count starts unset;
+  the original's starts at 1. **KELVAN** (permanent 18/75, Gauntlets of Ogre Power readied): STR 18(00) * THAC0 1
+  1D8+10 (k1); the Gauntlets off 18(75) THAC0 2 1D8+7 (k2); on 18(00) 1 1D8+10 (k3). No Girdle in the saves: kind 5
+  is Curse's (seen in Combat 106).
+- **Ours before:** Pool's codes; the ring and the Gauntlets did nothing (NESSA 8 slots and eight spells kept, KELVAN
+  18/00 off). **Built** (game.json item_codes; ItemPowers handler, curse_recalc, curse_wizardry): Curse's codes with
+  Silver Blades' kinds (0, 1, 3, 5, 9), kind 3 18/00, effect 113 STR 21 (not seen), the ring's level 5 with the count
+  from 1. Headless (lab combat176/t/kinds.gd): the same numbers as each frame above.
