@@ -940,6 +940,14 @@ back at the end: `SAVE_SAME` every run); ours `st262/ours_tele.sh`, `st262/sbwin
    `tb2/s1.png`); the library's card with the flag and without (`card/cards.png`); opening Silver Blades from the test
    library comes to its start menu (`card/open1.png`). Not seen: the Mines' own NEW_ECL (no save reaches the
    mineshaft: [4C4D] 255 from the headquarters sends it straight to DO YOU GO INTO THE MINE?, 9774).
+6. **For Jeremy tonight** (the Lead, 2026-12-16 18:25, Jeremy's ruling; 72ec6b01): `test_build()` is also on in a
+   **debug run with no GBR_GAME** (Jeremy runs the project after a pull; the lab's runs always name their game; a
+   release export is never a debug build). **ADD, CURSE** also lists Curse's own save folder (game.json `also_game`)
+   and its saved games' members (`CHRDAT?n.SAV`, 422 bytes, the .GUY's record), FROM SAVED GAME <letter>, as Curse's
+   POOL lists Pool's: an addition (the original lists only .GUY files in its own folder). **Smoke** (lab `st263/jt`:
+   a debug run with no GBR_GAME, his two folders copied): the card, PARTY CREATION, ADD, CURSE (save A's six first),
+   the six joined, BEGIN, the memorize pages, the opening, Priam (journal 37, the treasure), out of his house and
+   back (journal 47), the walk to the teleporter at 3,0 E (`o6`-`o11`). Steps and known gaps on the board (19:21).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
