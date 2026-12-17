@@ -118,4 +118,10 @@ change while the party fights on QUICK):
   nessa_fb.plan): NESSA's Fireball aimed at a FIRE GIANT at 25,12: MEDUSA, GARRET, COCKATRICE, NESSA, DURGIN TAKE ... FROM
   FIRE, no line for the giant.
   Also seen: a caster hit before its turn has no CAST on its menu (NESSA, r1.log 1.05), as ours (GAME.OVR 0x9F46).
+- **Kinds 1 / 3 / 5, read only (for the next run; not built, not seen):** Silver Blades' ToggleItemEffect (viewchar.pas)
+  runs kind 1 (the Ring of Wizardry: doubles the level-5 magic-user slots readied; works them out again and drops the
+  extra level-5 spells unreadied), kinds 3 and 5 (RecalcAbility on Strength: kind 3 the Gauntlets 18/00, kind 5 a Girdle
+  by byte 61, 1-6 -> 19-24), 9 (the hammer); no other kind. Ours runs Pool's codes for them: 0x83 (Pool's Gauntlets,
+  18/00: likely the same), 0x85 (a lent effect 5: a Girdle gives no Strength), 0x81 (a lent effect 0: the Ring of
+  Wizardry does nothing). Each wants a DOSBox look (save E's NESSA wears a Ring of Wizardry readied) before a build.
 - **Open:** 73, the headquarters' fights (save J), kinds 1 / 3 / 5 against the original.
