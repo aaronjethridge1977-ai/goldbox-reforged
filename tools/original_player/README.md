@@ -10257,3 +10257,23 @@ open
 - Times in the lab notes after 22:07 were first written from memory; corrected to 'P252' only (the run's rule:
   times from `date`).
 - No code-change difference. DOSBox :97 pid 741252.
+
+## Player 253 (2026-12-16): the statuette won by hand; Hal fighter 5; on Tuern
+
+- Lab `~/gbr/player_lab/p253/gw253` (gw252's tools; new `hturn.sh` hand turns, `takemoney.sh` coins only,
+  `band.sh` a random band on QUICK with the coins taken).
+- **The statuette (Hosttower (14,0)) won by hand, try 1, no restart, nobody down.** The party's QUICK flag did not
+  run round 1 (Hal's menu came first). Krevish (NPC, QUICK) killed the Hosttower mage before it cast; Amber's Hold
+  Person held Brinshaar; Anna's Hold Person (its aim opens a turn later: a casting time) took a fighter; Magic
+  Missiles and the front did the rest; Hal stepped into held Brinshaar (MOVE, then the diagonal key) and killed him.
+  MT's Stinking Cloud was refused from the back rank (no line past our front): lost on EXIT. ~900 XP each; 772 gold,
+  9 pp, 1 jewelry; **the Statuette of the East**. Brinshaar dead, so no meeting at the way out. **Slot I =
+  `gw253_statuettewon`.** Part III: P252's 'the bolt comes before our first turn' was one roll, not the rule.
+- Gateway combat keys (*seen*): Escape in MOVE mode undoes the move; a held foe is struck by stepping into it;
+  diagonals are the keypad keys (kp7 etc.).
+- XP 20,326 each (MUs 18,216 / 18,743): **Hal trained to fighter 5** at Neverwinter (51 -> 62 HP; Sir paid). The
+  hall's menu cursor starts on DROP CHARACTER: the lit line is the lower-case one; check it before Return.
+- The 2d I owlbear rooms (3,10), (6,9) skipped: XP is past row J's ~19,300.
+- **Tuern:** Luskan's Brazen Pennant (0,3) sails at 07:30-08:29 (100 gp, two days); the street refuses camping
+  ('guards tell you to move along'): rest at the inn (15,13), 1 pp. Slot J = `gw253_luskaninn` (07:39).
+- No code-change difference.
