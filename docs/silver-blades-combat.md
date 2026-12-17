@@ -248,3 +248,25 @@ change while the party fights on QUICK):
     cells 26-30 walkable and seen through). The original's frame (save J, NESSA's cloud: op/stinkb_after1.png): the
     green 2 x 2 of picture 28. **Built:** game.json arena_pictures (cloud 28, killcloud 26, body 29, walkable 25-29).
     P224 (Fireball and red dragons) open.
+
+## 8. Combat Chat 178 (2026-12-17): P224, Fireball and the red dragons; the difficulty cell
+
+- **P224, does Fireball hurt Silver's red dragons? Yes, in the original and in ours: no change to the spell.** The
+  RED HATCHLING (MON1 4; the RED DRAGON 5 and ANCIENT DRAGON 6 alike) carries 104 (breath), 24 and 73 (immune to
+  breath), not 93 (the fire giant's fire immunity). Talonius' Silver magic.pas SpellFireball resolves with element 9
+  (fire and magic); effhndlr.pas EffImmuneBreath cancels element 0x20 only (read only). DOSBox (lab combat178/fb.sh:
+  main 263's SAVGAMC_hatch, save J's NESSA in save C's slot 5, Fireball 47 poked into her slots; combat177's olab on
+  :87): run a, frame op/fba_t.png NESSA TAKES 16 POINTS OF DAMAGE FROM FIRE under SPELL:FIREBALL, op/fba_r1.png ALWYN
+  TAKES 16 and the blast's hatchlings gone; fba_cl.log 14.49-16.75: five RED HATCHLINGs 11/11 -> 0/11, status 6
+  (dead), between the party's own fire lines (the tracer had failed to start in that run, so its damage figures
+  aren't the game's dice; the rule is). Ours (lab ours3, plan fb.plan): RED HATCHLING TAKES 32 POINTS OF DAMAGE FROM
+  FIRE, IS KILLED, the party in the blast too.
+- **The difficulty cell: every hostile Silver monster came in at half its hit points (main path).** Ours read the
+  level at ours' cell 0x4CF4 (game.json difficulty.cell, from the rebuild's `cell[$4CF4]`), 0 in every save, so
+  (0 + 2) div 4 halved them. The rebuild numbers the zone's word cells from 0x4B00 (types.pas: `cell: array[$4B00..
+  $4EFF] of Word`), so its 0x4CF4 is the zone's word 0x1F4, the `difficulty` field at byte 0x3E8: ours' cell 0x4AF4
+  (ours numbers the words from 0x4900; main 254's new_game already wrote 0x4AF4 = 2). Saves C, C_hatch, E and J all
+  hold 2 there and 0 at ours' 0x4CF4. DOSBox: save C's RED HATCHLINGs 11/11 (fba_cl.log) and save J's BC TROOPERs
+  46/46 and BC LORD 78/78 (combat177 coned_cl.log): the records' own HP (level 2: x1); ours before 5 and 23.
+  **Fixed:** difficulty.cell 0x4AF4; new_game no longer writes 0x4CF4. Ours now (ours2): the hatchlings HP 11. The
+  camp's ALTER LEVEL reads the same key, so it now opens on the save's level.
