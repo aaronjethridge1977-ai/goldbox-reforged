@@ -3044,6 +3044,11 @@ func _step_into(next: Vector2i) -> void:
 		_write_wall_ahead()   # GAME.OVR 0x16E71: the new square's wall
 		_vm.clear_output()
 		_vm.walk_menu_next = true   # chat 117: the walking menu stays on row 24 while the square's text types
+		# Main chat 264 (DOSBox, Silver Blades save C, ECL1.33's wyrm at 7,7: the original turns PIC 6's frames at
+		# each PRESS, ours held the first): the walking loop sets the flag after every step, a plain one too, before
+		# the square's event (Talonius' Pool v1.3, Curse and Silver Blades eclvm.pas GameLoop, read only); ours set it
+		# only for a refused step or a script's move.
+		_pic_drawn = true
 		_vm.start(1)
 		_after_vm()
 
