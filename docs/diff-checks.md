@@ -172,6 +172,17 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 265: no new checks; Silver Blades' Curse import repairs a slipped Strength (switch off); the mine's first visit, the headquarters' door and the wyrm's death pages seen (lab only)
+
+- **Silver Blades' Curse import** (Combat 175's request; P216's rule, docs/original-bugs.md C2): with ORIGINAL'S BUGS
+  off a slipped permanent Strength (100 / 50) is put back (18 with a percentage, else the current byte up to 18)
+  before the cut to the race's top (`curse_import.gd`); switch on as the original; party A's six import byte-equal
+  (lab `imp254/run.sh`). Gate: the fast set and the Curse list.
+- **Seen, no difference to fix** (docs/silver-blades-changes.md section 21): the mine's first visit (PICTURE 113 and
+  its pages), zone 8's door picture to the headquarters and back (a refused step into it; the ECL block's tables
+  read at the listing's address + 2), the wyrm's death pages (a lab-made 1-HP wyrm in both games). Fight items to
+  Combat.
+
 ## Chat 264: no new checks; a plain step lets a picture's frames turn (all games); Silver Blades' big pictures from 112 (lab only)
 
 - **A plain step sets the picture-turn flag** (all three games; *seen* in Silver Blades, the rule in Talonius' Pool

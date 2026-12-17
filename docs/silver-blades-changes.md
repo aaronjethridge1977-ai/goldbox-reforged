@@ -991,6 +991,37 @@ Xvfb :91, its own copy of sbroot: `st264/orig.sh`, `oboot.sh`), so main needn't 
    dice (who acts first). (With [4C59] 42, a state play can't reach, the original draws the hatchling over the big
    picture without its frame or the party list; not a difference to build.)
 
+## 21. The mine's first visit, the headquarters' door both ways, the wyrm's death pages (main chat 265, 2026-12-17 01:30-02:40)
+
+Frames and scripts in the lab's `data/c265/st265/` (README.txt); the original on the private lab olab (:91).
+
+1. **The mine's first visit** (*seen*, item 3 (b)): `SAVGAMG_mine.DAT` (save G with [4C4F] 133 -> 132: bit 1 clear,
+   [4C4D] 128 kept): m, Up: ECL1.32 AEEF **PICTURE 113**, YOU HAVE FOUND THE ENTRANCE TO THE MINE! A HUGE WHEEL ...,
+   then SPRITE_START 69 and THE MINE IS GUARDED BY BLACK CIRCLE DEVOTEES., then the fight (THEY ATTACK! is drawn under
+   the fight's start in both). **The same pixels** but the mini-map and the place line's wrap (known differences). The
+   fight's placement and first mover differ: Combat's (Requests).
+2. **Zone 8's door to the headquarters, both ways** (*seen*, item 3 (b)): the ruins' step script (9A1C) reads its
+   tables at the listing's address **+ 2** (the ECL block's two-byte header: a first read at the listing's own address
+   pointed at square 17, 14,15, where nothing happens in either game). Zone 8's only 255 is square 15 (0,2) facing 2
+   (south), whose south wall is a door picture (type 7): **a refused step into it** runs NEW_ECL 34 with [4A4C] 1, the
+   headquarters at 8,0 S. The headquarters' square 1 (8,0, a door north) sends the party back with [4A4C] 1 + 9:
+   zone 8 at 0,2 N. Made save `SAVGAMG_hq.DAT` (save G, the party at 0,1 S: bytes 0x1401-0x1405 are x, y, facing x 2,
+   the wall ahead and the square's byte): Up, Up -> 8,0 S; Left, Left, Up -> 0,2 N (30,47 N), Up (30,45 N): **the
+   same blocks, squares and pixels** but the mini-map, the place line's wrap and row 24 (the lab's quick-save note).
+   The test build's list ([17, 16, 33, 32, 34]) holds both blocks: the round trip stays inside it.
+3. **The wyrm's death pages** (*seen*, item 3 (a)): a lab-made MON1CHA.DAX in both games' copies (the ANCIENT DRAGON
+   at 1 HP; `st265/wyrm/mkdax.py`), save C, m Up Left Up, the three pages, the fight, NO to the treasure question:
+   A5F8 THE TREMENDOUS REPTILE LIES DEAD AT YOUR FEET! ..., THE WELL PLACES THE KNOWLEDGE ..., ... JOURNAL ENTRY 25.,
+   then A73C's THE WELL REQUESTS GEMS. (NO), A POWERFUL FORCE PUSHES YOU OUT ... (6,7 E): **the same texts and
+   pixels** but what the fight left (HP, AC, the clock), PIC 87's animation frame and the mini-map. Not a test of the
+   fight: in the original the 1-HP wyrm never reached the combat screen (A BATTLE BEGINS..., then THE PARTY HAS WON,
+   9,760 XP each), ours fought it (GARRET killed it; 10,814 each), and ours' KELVAN came out at AC 4 (2 before; he
+   guarded). All three are with Combat (Requests).
+4. **Combat 175's request** (code change, game state, switch off only): Silver Blades' Curse import puts a slipped
+   permanent Strength (the Pool import's 100 / 50) back before the cut to the race's top, as Curse's
+   ItemPowers.repair_slipped_strength (docs/original-bugs.md C2): `curse_import.gd` _repair_slipped. Switch on, and
+   party A's six (`imp254/run.sh`: 439 SAME x 6), as the original.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
