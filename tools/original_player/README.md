@@ -10217,3 +10217,12 @@ open
 - The Neverwinter Inn's WHO PAYS takes the active member (Snoozeleaf: 'YOU DON'T HAVE ENOUGH MONEY', pushed out to
   (12,6)): make the payer active first. Snoozeleaf's new slots: Magic Missile, Stinking Cloud. Slot I = `gw251_cleric5`
   (the inn (13,6), 00:16, all full; earlier copies `gw251_sold`, `gw251_trained`, `gw251_ready` in p251/saves/).
+- **Back to Luskan**: north gate (7,0) N to (4,9); N N W (3,7), N (3,6) (goblins: 12 XP, silver and maces left), W
+  (2,6), N x5 (2,1), W: ENTER LUSKAN? In at (15,15).
+- **Luskan, not yet fought.** Estimate for the mansion (5,12) (event 117: 3-5 pirates, RANDOM 2 + 3, + 2 margoyles,
+  P250's reading) in the lab README; the door gate passed (`door.py check loadout.txt --fight mansion --estimate
+  README.md --keep F`; LEVELS/KIT UNCHECKED on Gateway). **Save F = `mansion_door` (`gw251_mansion`): Luskan (5,11),
+  the mansion is S**; MT 21/23, all spells ready. `loadout.txt` holds the casters' spells.
+- XP 13,059 each (Krevish less). Sir ~317 pp. No code-change difference. DOSBox :97 pid 741252.
+- **Next:** the mansion (S from (5,11)), the lodge (9,12), the fortress (7,9), the warehouse scrags (0,0) and (8,2)
+  (no route found to (8,2) from the gate: look for its way in).
