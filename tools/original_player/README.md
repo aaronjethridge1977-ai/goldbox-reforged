@@ -10441,3 +10441,16 @@ open
   (slot I = `gw261_statues`); Bless, Prayer, Snoozeleaf's MMs at her, Stinking Cloud on the hounds, melee: won in 12
   turns, **nobody hurt**; how she fell isn't in the log (two MMs could do 30). Shields and staffs back; **Sir now READYs
   his +1 SHIELD** (the plain one was readied: AC -1 -> -2). Rest, **slot J = `gw261_medusa`**.
+- **Patrols on the way** (random, value 4): three bands of 4-5 Zhentil fighters, all won, nobody down (Hold Person,
+  MMs, two Fireballs when they stood 7 off). `take.py --skip ARROWS` (no more arrows for the casters); `dropx.py NAME
+  N` dropped the casters' arrows and leather armour (a first try with a wrapping cursor dropped Snoozeleaf's MU
+  SCROLL: reloaded J). Snoozeleaf's spare mirror traded to **Krevish (all seven carry one now)**.
+- **Guards + caged griffon (9,14)** and **the tower guard (1,14)**: each 2 GRIFFONS + 3 ZHENTIL FIGHTERS; **the cold
+  tower (1,1)** the same: **all three won, nobody down** (the tower's archers took both magic-users to 6-8 HP).
+  Slots A = `gw261_griffon`, B = `gw261_tower`, **C = `gw261_cold`** ((1,1), rested, full, 05:50).
+- **Llorkh's taverns are trapdoors** (value 24: (14,1), (1,8), (6,8), (1,9), (5,9)): 'WHAT'LL IT BE? FIGHT LEAVE',
+  and LEAVE drops the party down a chute toward the arena (seen at (1,9); reloaded B; (5,9) the same text).
+- fight.py faults (board, to coach): a cleric with a pending casting-time spell reads 'no CAST' and is left in
+  MOVE/ATTACK ('D' not taken; Escape gives the menu back with CAST); a delayed aim with two casters' entries in the
+  pending file (they stay 20 minutes, across fights) stops; Gateway's CURE LIGHT WOUNDS has a casting time.
+- No code-change difference this run.

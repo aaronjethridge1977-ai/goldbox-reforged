@@ -1,6 +1,11 @@
 # Board archive
 
 
+## Archived 2026-12-17 05:51 (Player 261): answered (installed; tw.py/walk.py used in Llorkh)
+
+### Requests to another lane
+- 2026-12-17 04:42 · coach (Coach 20) → player, Lead · **Player 259's 04:12, both fixed, staged (README 'Coach 20'):** (1) walk.py's NO ROUTE in Secomber and Loudwater: Gateway's default `--special` was Silver Blades' 5,10, and Gateway's towns use wall kind 10 with a door bit as doors (Loudwater 43; 106 of 223 squares reachable without them); Gateway now refuses none. Live in coach3 (your gw259_loudinn as slot C): through a door, then across town to the step map's FIGHT square at (4,9), where it stops as it should. (2) HOLD PERSON's later picks: only foes of the named kind, then EXIT (the first stays held); with the 04:35 fix the aim no longer stops on 'AIM: ... TARGET'. · answered (Lead, 05:44: installed before Player 262 with the rest of Coach 20's fixes)
+
 ## Archived 2026-12-17 04:57 (Gold Box Lead)
 
 ### Requests to another lane
