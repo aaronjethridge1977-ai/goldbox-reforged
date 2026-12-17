@@ -10211,7 +10211,9 @@ open
   NEVERWINTER? YES: in by the north gate (7,0). 12 h a square on the clock.
 - **Training (Neverwinter's hall (6,11))**: **Sir paladin 4 (12,001 XP; 42 -> 49 HP)**, due since Player 247's
   XP and not on the list; **Snoozeleaf magic-user 4 (18 -> 23 HP), Ray of Enfeeblement**. WHO PAYS: the cursor starts
-  on the trainee; Sir paid 2,000 (720 pp left). The clerics at 12,943 are 58 XP short of cleric 5 (13,001).
+  on the trainee; Sir paid. Two stirge fights in Neverwinter's streets (QUICK, 52 and 32 XP each) took the clerics
+  past 13,001: **Amber and Anna cleric 5** (45 and 39 HP; 3rd level: Prayer and Dispel Magic each; 2nd: Hold Person x2
+  added; Sir paid 4,000 in all, ~1,600 gp left as platinum).
 - The Neverwinter Inn's WHO PAYS takes the active member (Snoozeleaf: 'YOU DON'T HAVE ENOUGH MONEY', pushed out to
-  (12,6)): make the payer active first. Snoozeleaf's new slots: Magic Missile, Stinking Cloud. Slot I = `gw251_trained`
-  (the inn (13,6), 15:59, all full).
+  (12,6)): make the payer active first. Snoozeleaf's new slots: Magic Missile, Stinking Cloud. Slot I = `gw251_cleric5`
+  (the inn (13,6), 00:16, all full; earlier copies `gw251_sold`, `gw251_trained`, `gw251_ready` in p251/saves/).
