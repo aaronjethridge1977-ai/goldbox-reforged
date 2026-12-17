@@ -372,7 +372,7 @@ time it matters):
 | Black dragons (the Star Mounts) | acid breath, a line | spread out; Fireball, Magic Missile; Bless and Prayer |
 | Ceptienne with a hooded medusa | gaze turns to stone; Ceptienne casts | mirrors READY; Magic Missile on Ceptienne before her turn; Hold Person can't take the medusa |
 | Kraken mages and Zhentil commanders (the finale) | casters with a guard | hit every caster before its turn (Curse's card rule 8: one hit each, not one at a time); Hold Person on the commanders; Stinking Cloud |
-| Shambling mounds (the finale, 8 at once) | AD&D's mounds shrug off fire and grow on lightning (check the record before relying on it) | Hold Person can't take them; melee with Bless and Prayer; no Lightning Bolt until checked |
+| Shambling mounds (the finale, 8 at once) | AD&D's mounds shrug off fire and grow on lightning (check the record before relying on it) | **Stinking Cloud first** (*Jeremy*, 2026-12-17: it has worked on them before): a mound that fails its save is helpless and dies to one hit, so cloud it (none of ours inside), then the fighters strike. Then Magic Missiles, Ice Storm (the wand), melee with Bless and Prayer, one mound at a time. Hold Person can't take them; no Fireball (immune) and no Lightning Bolt. Record (*seen*, Player 265): HD 11, 49 HP, AC -4, THAC0 10, 2 x 2d8, **swallows** a member in reach (13-25 a round until it dies) |
 
 ## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
 
