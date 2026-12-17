@@ -11074,3 +11074,17 @@ open
   the efreeti, melee: won in 43 turns, none down (Sir 57/73), **1,207 XP each**; 4 gems, 16 platinum (chain, swords,
   shields, 4 short bows, 74 arrows left). FIX, REST to 12:45. **Saved in camp, slot A** (over the imported party,
   kept in `p285/saves/ts285_imported_A`; `p288/saves/ts288_event8_A`, 8,8 N).
+- **Fight 7, Geildarr's image** (walk to 8,13: "YOU ... COME FACE TO FACE WITH LORD GEILDARR HIMSELF!"; the script has
+  SIR swing at once, "WHO VANISHES INTO THIN AIR"; the next step, any way: "LEERING EFREET AND DRIDERS NOW ADVANCE"):
+  2 efreeti (50 HP, 2x2 figures), 2 drider casters, all next to us. **Try 1:** Amber's turn came first and was
+  spent guarding (a look with `--turns 1`); HAL at 16/86 kept striking and **died** (status 6, no BANDAGE in the
+  menus). **Reloaded A** (DOSBox **pid 4149438**; Journal page 17, the 3rd word after PURPLE WORMS = ENORMOUS: the
+  OCR reads "cranes", Pools' journal has the same line). **Try 2:** AMBER Prayer first, Spiritual Hammer and Magic
+  Missiles at the driders, melee; the driders' spells hit the whole party (Amber 55 -> 30 -> 18), an efreeti took
+  AMBER to 2; Magic Missiles and melee on the wounded efreeti, Anna's cure on Amber: won, none down, **1,569 XP
+  each**; 6 gems, 10 platinum (2 composite long bows, 12 arrows left). SIR: "IF THAT WAS HIS ILLUSION HE CAN'T BE
+  FAR FROM HERE!" FIX, REST to 21:28, FIX. **Saved in camp, slot B** (over `ts285_readied_B`, kept in p285-288;
+  `p288/saves/ts288_event7_B`, 8,13 N, full HP and spells).
+- *seen*: in this engine FIX relearns the cures it casts (time passes; REST asks 00:00 after).
+- Llorkh's city is done: fights 17, 3, 11, 22, 9, 4, 5, 12, 14, 19 (Players 286-287), 21, 6, 8, 7 (Player 288);
+  no death kept; reloads: 14, 21, 6, 7. Next: Cluebook 'Falling in Love' (page 4) before the stairs; the Keep.
