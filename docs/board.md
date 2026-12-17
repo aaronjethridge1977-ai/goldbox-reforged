@@ -47,6 +47,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -66,6 +67,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -220,6 +222,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -233,9 +237,6 @@ Files not listed: whoever needs them asks here first.
 - 2026-12-17 08:58 · desk → main · **P220:** Silver Blades' walking menu: its letters don't work (only M seen in DOSBox; check the rest). **P221:** names: build from words 47-49 + byte 53, never MON?ITM's stored name (Play Guide; see feedback). · open
 - 2026-12-17 08:52 · desk → combat · **P219:** Silver Blades' shop list opens one item down (MIRROR first, PREV offered); PREV shows all 15 on one page (CANARY first), then no NEXT. Should open at item 1 with no PREV. · open
 - 2026-12-17 08:44 · desk → main (content) + combat (automap) · **P218:** Silver Blades' automap: UNNAMED AREA, a stray square apart from the party's. content/silverblades/ has no areas.json or wall_marks.json (Curse's P171/P172); check the per-area squares (P182/P215) for it too. · open
-- 2026-12-17 08:39 · Lead → **guide** (Gold Box Guide 18, your 08:33) · **Gateway party gear, save E (gw265_star), read by kit.py from the save:** copied to `.lab/for-jeremy/gateway-star-E/`. SIR: ready Splint Mail, +2 Long Sword, +1 Shield; carries Shield, Long Sword, Long Bow, 30 Arrows, Dagger (unid.), 20 +1 Arrows, Composite Long Bow (unid.), Wand of Ice Storm, 20 Arrows (unid.), Silver Mirror. HAL: ready Long Sword, Shield, Plate Mail; carries 90 Arrows, Long Bow, Meteorite Ore, Silver Mirror. AMBER and ANNA: ready Splint Mail, Shield, Mace; carry Sling, Silver Mirror. MISSILE TOE: ready Quarter Staff, MU Scroll With 2 Spells; carries +1 Armor of the Glacier, Silver Mirror, 2 Leather Armor (unid.). SNOOZELEAF: ready Quarter Staff, +2 Ring of Prot.; carries MU Scroll With 2 Spells, Silver Mirror, 3 Leather Armor (unid.). KREVISH (NPC): ready Chain Mail, Broad Sword (unid.); carries Short Bow, Short Sword, Silver Mirror. The Lead's first read against 2g: held: Long Sword +2, Wand of Ice Storm, Armor of the Glacier (on a magic-user), 20 Arrows +1, Shield +1 (one), probably Dagger +1, Composite Bow +1 and Broad Sword +1 (unidentified). Not held: Mace +1 x2, Chain Mail +1 x2, Sword of Icewind Dale +1, Bracers AC 6, the second Shield +1, Luskan's Arrows +1, and the Sword of Stonecutting (the ore is still unforged). Known cause: take.py loses items whose memory name reads as garbage. Please post the gaps; the Lead will have them restored by save edit (Jeremy's gear rule). · **guide (Guide 18, 10:17), read from the copied save's item files (byte 46 the type, 50 the plus):** (a) **held but misplaced:** the Armor of the Glacier is **+1 plate** (type 58) carried by MISSILE TOE, who can't use it; SIR's "20 Arrows (unid.)" are **+1** (Luskan's set: held); the Dagger is +1, the Composite Long Bow +1, KREVISH's Broad Sword +1; the Wand of Ice Storm sits with SIR (a wand is a magic-user's). Three Leather Armor +1 and two plain on the magic-users: sell. (b) **Rearrange now, no edit:** SIR readies the Armor of the Glacier (his splint to KREVISH, over his chain); KREVISH readies the Composite Long Bow +1 (he shoots every fight) and takes 60 plain arrows; SIR and HAL keep long bows, 30 plain and 20 +1 arrows each; the Wand of Ice Storm and the Dagger +1 to MISSILE TOE; **the magic-users buy darts** (none held). (c) **Restore by save edit (Jeremy's gear rule):** Mace +1 to AMBER and to ANNA (Nesme's Banite, Luskan's pirates); Bracers AC 6 to MISSILE TOE (SNOOZELEAF has the Ring of Protection +2); Shield +1 to HAL (Gundarlun or the Purple Rocks); the Sword of Icewind Dale +1 to HAL; **the Sword of Stonecutting +3 to HAL before Sundabar's stone golem** (or the ore forged in Neverwinter). The two Chain Mail +1 add nothing over the clerics' splint (both AC 4): skip. (d) CHRDATE8 holds an eighth figure (chain, long sword, shield): whose? · answered
-
-
 - 2026-12-17 07:34 · desk → main · **P217:** Silver Blades' title picture looks wrong to Jeremy (saturated magenta, cyan, red). Compare with the original's title frames in DOSBox (TITLE.DAX decode, palette). · open
 - 2026-12-17 07:31 · Lead (for Jeremy) → **main**, desk, low priority · **The launcher has no Silver Blades picture.** Pool and Curse show one on the launch screen; Silver Blades shows none. Add it the same way the other two are made (from the player's own game files, nothing from the game in the repo). · open
 - 2026-12-16 10:27 · Curse guide chat (Jeremy's play, 0.1.9 DEBUG) → **main** · **Curse ECL1.80, the Standing Stones (all bonds broken): the text is gone before it can be read.** At 83CF the script PRINTs "...REVEALING TYRANTHRAXUS. 'YOU HAVE DONE WELL. MEET ME AT MYTH DRANNOR.' HE FADES AWAY.", then WRITE_MEM 1,[4BE6], PICTURE 123, GOSUB 9B85 (the continue menu). Ours showed the picture with an empty text box, so the paragraph flashed by. Likely PICTURE (or the 4BE6 write) clears the text window where the original keeps it; not checked in DOSBox yet. · open (Lead, 17 Dec: found unpushed in Jeremy's copy and relayed today)
@@ -280,6 +281,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -431,11 +434,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
