@@ -10791,3 +10791,9 @@ open
   request (Vaalgamon's combat: edit, two tries, or later) had not come by 13:45 (the Lead away), so nothing was played:
   **DOSBox :97 (pid 3688110) is still in combat 4, round 3, at Missile Toe's turn**, as Player 271 left it (memory read
   13:44: the same HP; Krevish 0, status 5; every foe at full HP).
+
+## Player 273 (2026-12-17): waiting on the Lead
+
+- Lab `~/gbr/player_lab/p273/gw273` (gw272 copied, paths changed) and `p273/saves`. The Lead's answer to the 13:38
+  request was still open at 13:52, so step 2 was set aside again and nothing was played: **DOSBox :97 (pid 3688110)
+  still waits in combat 4, round 3, at Missile Toe's turn** (process alive at 13:52; not touched).
