@@ -195,6 +195,7 @@ static func _curse_abilities(it: GameItem) -> Array:
 ## (STR 0, INT 1, WIS 2, DEX 3, CHA 5) from the game record's permanent score (byte 0x10 + 2k; exceptional STR 0x1D),
 ## the readied items with a code above 0 and the effects; the current score (and exceptional STR) set to it.
 static func curse_recalc(m: PartyMember, k: int) -> void:
+	_repair_permanent_strength(m)
 	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 	if rec.size() <= 0x118 or k < 0 or k > 5:
 		return
@@ -293,6 +294,37 @@ static func curse_recalc(m: PartyMember, k: int) -> void:
 		m.raw[0x10 + k] = m.stats[k]
 	if CharacterSheet.types != null:
 		m.recalculate(CharacterSheet.types)
+
+
+## P216 (Jeremy's (b), through the Lead 2026-12-16 20:21; docs/original-bugs.md C2): the Pool import writes the race's and
+## sex's percentile cap (100 a male human, 50 a female) into the permanent Strength byte (+0x10) and keeps the real score
+## in the current one (+0x11) and the real percentage in both percentage bytes (+0x1C, +0x1D) (Talonius' Curse saveload.pas,
+## read only); the next Strength recalculation (a Strength item readied or put away, a Strength spell) then makes the
+## member STR 100 or 50 for good (DOSBox, Combat 174: CHOP MCHACK, save E, 18/00 -> 100 on the Girdle's READY, still 100
+## unreadied; lab combat174/p216). With ORIGINAL'S BUGS off ours gives the record its score back: a permanent byte above
+## 25 (no score is) becomes 18 when the record holds a percentage (only an 18 has one), else the current byte when that is
+## 18 or less (a slipped record not yet hit); a record already hit (the current byte above 25 too, CHOP's in Jeremy's
+## save F) then has its current Strength worked out again from it. A slipped record with no percentage and its current byte
+## above 18 is left (its score can't be known). Runs as a member's files load and before every recalculation.
+static func repair_slipped_strength(m: PartyMember) -> void:
+	if m == null or not curse_codes() or OriginalBugs.on():
+		return
+	if _repair_permanent_strength(m) and m.stats.size() > 0 and m.stats[0] > 25:
+		curse_recalc(m, 0)
+
+
+static func _repair_permanent_strength(m: PartyMember) -> bool:
+	if not curse_codes() or OriginalBugs.on():
+		return false
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if rec.size() <= 0x1D or rec[0x10] <= 25:
+		return false
+	var real := 18 if rec[0x1D] > 0 else (int(rec[0x11]) if rec[0x11] <= 18 else -1)
+	if real < 3:
+		return false
+	rec[0x10] = real
+	m.set_meta(PartyMember.GAME_RECORD_META, rec)
+	return true
 
 
 ## Curse's Constitution (RecalcAbility's CON branch, Combat Chat 107): the maximum hit points are worked out again from the
