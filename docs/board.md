@@ -72,6 +72,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -91,6 +92,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -189,6 +191,8 @@ Files not listed: whoever needs them asks here first.
 - Coach: **Coach 21 ended** (2026-12-17 06:27 - 06:53, unattended, labs coach3 :95 (Gateway, DOSBox left on; slots A garden, C gw259_loudinn, D gw260_mirrors (Loudwater's shop), F gw257_inn) and coach5 :93). **Staged in `coach3/shared_next`** (pre_player installs; README 'Coach 21'): take.py's coins on Gateway (the Lead's (c): small coins only to each member's allowance, `--coins all` = SHARE) and arrows only to bow users; fight.py: no MELEE walk into a Stinking Cloud (Gateway's cloud id 30), MOVE/ATTACK left by Escape on Gateway, one pending spell a caster, the AT fallback in sight; progress.py's Llorkh steps. Measured logs 262-263: 9.0 calls, 3.3 min a fight.py fight (was 10.7, 3.6). Open: Pools' (j) loot names, (q) walk.py through block 68's teleports, CALL [0001]; measure Players 263-264.
 - Player: **Player 285 ended: Treasures set up, the Gateway party imported and checked, the gear readied** (2026-12-17 15:39 - 16:05, unattended). The Lead's plan (15:40): (1) the tools take `OP_GAME=treasures` (Treasures runs on **Pools' engine**: record, spells, key routine; DS addresses carried from Pools by code matching and seen live; its own font and text box read: README 'Player 285'); (2) **the import** (LOAD SAVED GAME -> GATEWAY -> A) keeps levels, XP, HP, scores, status, platinum/gems/jewellery, the spellbooks and items, but **drops gold, unreadies every item, clears memorized spells, and lost 4 of SNOOZELEAF's 12 items** (Inbox); (3) the route drafted from the Cluebook (savage-frontier.md Inbox, three calls for the Lead/Guide); (4) gear readied (kit.py ported: ready; the original refused HAL's +2 Battle Axe). Saves kept: `p285/saves/ts285_imported_A`, `ts285_readied_B` (camp, 10,7 N); Jeremy's Treasures saves moved to `p285/saves/ts_folder_jeremy`. **DOSBox :97 pid 3993541** (Treasures) in camp; Gateway's DOSBox stopped. No difference needing a code change. Next: memorize and rest (SNOOZELEAF still unconscious), then Llorkh (A) (`~/gbr/player_lab/p285/player286-opening.md`, rewritten 16:05).
 - Main: **chat 266 ended** (2026-12-17 06:54 - 15:21, unattended). **Desk:** P217 (Silver intro, title, credits; 0 px), P221 (item names from their words, all games), P222 (spell counts, 0 px), P218 (Silver areas.json, four blocks; wall_marks.json, 95 pictures checked against the door bits) pushed; P220 not reproduced (steps asked). **Lead:** the Silver save row (b) pushed (original-bugs S1); the launcher's Silver picture (title_art); the two Curse relays were P210/P211. **Seen, the same:** the headquarters' other exit and zone 10's door; the ruins' zone doors, 12 specials and 400 doors. **Combat 177's Feeblemind request built on `wip/main-266-feeble`**, not pushed (fast set 967 checks): main 267 gates it. To Combat: camp Up/Down (Requests 09:35). Gates: 8ebdff1f fast 66/66 + Curse 616/616 (8165 s); 708c9d20 fast 66/66 + Curse 616/616 (7165 s). Lab archive lab266; **chat 267's REF: 2026-12-17 06:54:48**. Background: none.
+
+
 
 
 
@@ -501,6 +505,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -623,11 +629,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
