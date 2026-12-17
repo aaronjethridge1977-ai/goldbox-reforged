@@ -10276,4 +10276,8 @@ open
 - The 2d I owlbear rooms (3,10), (6,9) skipped: XP is past row J's ~19,300.
 - **Tuern:** Luskan's Brazen Pennant (0,3) sails at 07:30-08:29 (100 gp, two days); the street refuses camping
   ('guards tell you to move along'): rest at the inn (15,13), 1 pp. Slot J = `gw253_luskaninn` (07:39).
-- No code-change difference.
+- **Tuern** (ECL4 block 10): Uttersea; the king (15,15): journal #38; inn (10,11), 1 pp; the gate to the wilds (9,8).
+  Thirteen one-time rooms (*code*; squares from `walk.load_map` info & 127: the lab's mapdump.py grid is shifted by a
+  column here), the fire giants at (1,1). **Potter (7,9) won on QUICK** (6 pirates; journal #44). Slot A =
+  `gw253_tuerninn`, **slot C = `gw253_potterwon`** (all full).
+- No code-change difference. DOSBox :97 pid 2007140.
