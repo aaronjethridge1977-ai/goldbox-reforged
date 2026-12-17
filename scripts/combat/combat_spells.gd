@@ -856,6 +856,7 @@ func _save_roll(m: PartyMember, kind: int, bonus: int, caster: PartyMember) -> b
 	if m.has_affect(EFFECT_SHIELD):
 		d += 1
 	d += prayer(m)
+	d += luck_save(m)
 	if caster != null and _protected_from(m, caster):
 		d += 2
 	d += racial_save_bonus(m, kind)
@@ -890,7 +891,18 @@ static func ecl_save_handlers(m: PartyMember) -> int:
 		d -= 4
 	if m.has_affect(EFFECT_PRAYER):
 		d += 1
+	d += luck_save(m)
 	return d
+
+
+## Silver Blades' Stone of Good Luck (game.json luck_effect 78, its own id; EffSaveBonus, condition 12): +1 to a save's
+## roll after the d20 (not on a 1 or 20), in a fight or out (Talonius' Silver Blades fxengine.pas RollSavingThrow,
+## effhndlr.pas, read only). Seen (Combat 177, DOSBox, the commander's fight from save J with save E's DURGIN; the save
+## total DS:0x87D2 after the condition-12 effects, lab combat177/j2.log): DURGIN 7 -> 8 and, under a -2 spell, 16 -> 15;
+## the others the d20 plus the modifier; save J's own DURGIN (no Stone, j3.log) 10 -> 8, 13 -> 13.
+static func luck_save(m: PartyMember) -> int:
+	var luck := int(GameData.game().get("luck_effect", -1))
+	return 1 if luck >= 0 and m.has_affect(SpecialAffects.own_id(luck)) else 0
 
 
 ## Save bonus from standing effects (SpecialAffects: racial CON bonuses, undead that

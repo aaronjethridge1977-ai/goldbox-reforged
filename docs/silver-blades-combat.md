@@ -180,3 +180,11 @@ change while the party fights on QUICK):
   bearer until its own turn or attack (Combat 175's s2.log 4.64: GARRET AC -5). Ours on the same fight (lab sb/ours1):
   plays through, MEDUSA ATTACKS GARRET AND MISSES. Headless (proj/boots74.gd): GARRET -3 / -1 -> -5 / -3, the boots off
   -3. Pool and Curse unchanged (no speed_effect).
+- **78, the Stone of Good Luck: seen and built.** The trace now also holds the game one draw ahead of the reader and
+  records, for a save's d20 (GAME.OVR 0x36F34, RollSavingThrow: total at DS:0x87D2 after the condition-12 effects, type
+  0x87E7; its result byte 0x87E8 is set to 1 at entry, so it is only good when the next draw isn't a save), the saving
+  creature (the far pointer in RollSavingThrow's frame). The commander's fight from save J with save E's DURGIN (Stone
+  readied) over J's (lab combat177/j2.log): DURGIN 7 -> 8 (modifier 0) and 16 -> 15 (a -2 spell), his save bonus +0x19A
+  0; GARRET, KELVAN, TOMAS, ALWYN the d20 plus the modifier; NESSA +2 (her save bonus). Control, save J's own DURGIN
+  (j3.log): 10 -> 8, 13 -> 13. **Ours before:** no +1. **Built:** CombatSpells.luck_save (game.json luck_effect), in a
+  fight's save and the ECL's (ecl_save_handlers). Not built: the camp's Reduce (spell_caster.gd, Pool's own rule).
