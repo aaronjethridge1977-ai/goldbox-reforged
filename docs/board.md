@@ -45,6 +45,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -64,6 +65,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -135,6 +137,8 @@ Files not listed: whoever needs them asks here first.
 - Coach: **Coach 21 ended** (2026-12-17 06:27 - 06:53, unattended, labs coach3 :95 (Gateway, DOSBox left on; slots A garden, C gw259_loudinn, D gw260_mirrors (Loudwater's shop), F gw257_inn) and coach5 :93). **Staged in `coach3/shared_next`** (pre_player installs; README 'Coach 21'): take.py's coins on Gateway (the Lead's (c): small coins only to each member's allowance, `--coins all` = SHARE) and arrows only to bow users; fight.py: no MELEE walk into a Stinking Cloud (Gateway's cloud id 30), MOVE/ATTACK left by Escape on Gateway, one pending spell a caster, the AT fallback in sight; progress.py's Llorkh steps. Measured logs 262-263: 9.0 calls, 3.3 min a fight.py fight (was 10.7, 3.6). Open: Pools' (j) loot names, (q) walk.py through block 68's teleports, CALL [0001]; measure Players 263-264.
 - Player: **Player 267: the aerie cleared (rooms 120, 116, Ceptienne: nobody down), the statuette of the South, Wand of Defoliation, Necklace of Missiles; Everlund's boat to Sundabar; trained (mages MU6 + Slow; clerics refused at C6); the fountain: KEEP, the stone golem won** (2026-12-17 09:10 - 09:5x, unattended). No code-change difference. **DOSBox :97 pid 3260957 at Sundabar (12,9): G = `gw267_golem`**. **Next: Ascore (T), 2d's next row** (`~/gbr/player_lab/p267/player268-opening.md`).
 - Main: **chat 265 ended** (2026-12-17 01:22 - 06:26, unattended). No desk → main items; the Lead's two Silver Blades items still unanswered; coverage nothing to run. **Combat 175's request done** (d89ab452): Silver Blades' Curse import puts a slipped Strength back before its race cut (ORIGINAL'S BUGS off). **Silver Blades (lab), seen in DOSBox, the same pixels:** the mine's first visit (PICTURE 113), zone 8's door to the headquarters and back, the wyrm's death pages (a lab-made 1-HP wyrm); three fight items to Combat (Requests, 02:15). docs/silver-blades-changes.md section 21. Gate on 46559195 (rebased onto Combat 176): fast 66/66 + Curse 616/616 (6837 s). Lab archive lab265; **chat 266's REF: 2026-12-17 01:22:16**. Background: none.
+
+
 
 
 
@@ -349,6 +353,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -415,11 +421,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
