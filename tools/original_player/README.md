@@ -10584,3 +10584,25 @@ open
   byte 0x283: 00 -> 01** (0x284 stays 00); nothing else changed, no XP, no items. Kept as `p266/saves/gw266_birdedit`
   (slot E's names), installed in slot E. Checked: the step N now gives 'THE AARAKOCRA ARE HERE ... CARRY YOUR PARTY TO
   THE MOUNTAINTOPS? YES NO' (0x9069). Journal entry #50's text is skipped with the fight.
+- **The skipped gear restored by save edit** (the Lead and Jeremy, 08:5x; savage-frontier.md 2g), lab
+  `gearedit.py` then `gearedit2.py`, both print every change. Records are the game's own 63-byte item records, found by
+  their name codes (+47..49, shown 49, 48, 47; the 21-byte name table at image 0x67C1 of gateway_game.img: 0x17 Mace,
+  0x37 Chain, 0x90 of Icewind Dale, 0x4F Bracers, 0xDD AC 6, 0xA2 +1): **Mace +1** ITEM2 36:1 and ITEM4 21:0 (Amber,
+  Anna), **Chain Mail +1** ITEM2 36:2 and MON2ITM 76:4 (Amber, Anna, in place of Splint: AC equal, base 0xB7 vs 0xB8
+  with the +1; lighter), **Sword of Icewind Dale +1** ITEM4 18:0 (Hal, for his Long Sword), **Shield +1** ITEM4 29:0
+  (Hal, for his Shield), **Bracers AC 6** ITEM3 38:0 (Missile Toe), **Sword of Stonecutting +3** ITEM3 17:0 (Sir),
+  **+1 Armor of the Glacier** (Plate +1, type 0x3A) moved from Missile Toe to Sir in place of his Splint (Sir gains 2
+  AC, Hal 1), the **Wand of Ice Storm** moved from Sir to Missile Toe (a fighter can't READY or USE it), the 5
+  Leather Armors dropped (3 were +1, unidentified), Hal's **Meteorite Ore** removed and **SAVGAME 0x26B ([4C35],
+  the craftsman's flag) 00 -> FF** (sword collected: ECL3 6 0x8889 says 'NOTHING FOR YOU'; 0x889F FIND_ITEM 70 takes
+  the ore). New items in unreadied (+52 = 0), the replaced record's next pointer kept, the list's last 00 00 00 00
+  (the loader follows it), the count at .SAV 0x14C; then +53 bit 0 cleared (the 'unidentified' bit the source
+  records carried: Icewind 41->40, chains 01->00, maces 05->04 and 41->40, bracers 05->04). READY in the game
+  (`readyset.py`); 210 platinum from the clerics to Sir (coin.py; their load past the allowance). **AC: Sir -2 -> -4,
+  Hal -2 -> -3, clerics -1 (unchanged, move 6 -> 12), Missile Toe 6 -> 2.** kit.py: ready, no one slowed. Not
+  added: Luskan's Arrows +1 (Sir's '20 Arrows', unidentified, are +1 already: plus byte 1), the Composite Bow +1 and
+  Dagger +1 (Sir has both, unidentified). Saves: `gw266_gear` (edited), `gw266_gearready` (readied, saved),
+  `gw266_gear2` (identified, wand moved), **`gw266_gear3` = slot E** (coins moved; at the Star Mounts' foot).
+- **Sundabar's golem checks nothing:** ECL5 block 19 0x8FD1-0x908F (the fountain's stone face, 'GIVE STATUES' or
+  'KEEP STATUES'): KEEP -> LOAD_MON 85, COMBAT, WRITE_MEM 1, [4C99]; no FIND_ITEM, no flag test on the sword or
+  [4C35]. The sword's stone bonus is the item's own (ITEM3 17:0, +3, codes FA F9 A4).
