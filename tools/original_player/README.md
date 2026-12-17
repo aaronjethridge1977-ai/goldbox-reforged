@@ -10733,3 +10733,34 @@ open
   commanders (60/56), 1 Kraken mage (19), 7 mounds (27/49/49/17/49/49/49). Ours: Sir 21/73, Hal 63/86, Amber 55,
   Anna 43, Missile Toe 26, Snoozeleaf 32; spent: both Fireballs, both Stinking Clouds, all 4 Hold Person, all MMs,
   both Prayers, cures partly. The party holds the bottom corridor (30-34, 23-24); the foes come one or two at a time.
+
+## Player 271 (2026-12-17): combat 3 lost twice; the finale's edit
+
+- Lab `~/gbr/player_lab/p271/gw271` (gw270's tools; new: `storm.sh DX DY` Missile Toe's Ice Storm by MANUAL from his
+  own square, `hitc.sh NAME` strike NAME by AIM/NEXT/TARGET, `rnd.sh N` fighters strike, the rest guard). DOSBox :97's
+  pid was 3433774, not the board's 3496725 (Player 270's last reload restarted it).
+- **Try 1 (Player 270's live fight) lost:** Missile Toe 0 (unconscious), Sir 2/73. The two 60-HP commanders never lost
+  a point: fight.py's melee picked the mounds (lowest HP) every turn.
+- **Try 2 (reload I, 12:12-13:10):** combat 1 (goblins, 20 XP each) and combat 2 (2,958 XP each) won again; combat 2
+  cost both Fireballs and most MMs, and a regenerated troll took Snoozeleaf to 0 (dying). Combat 3 lost: Sir and Hal
+  dying (status 5), Missile Toe unconscious; left 2 commanders (60/36), 2 Kraken mages (19/19, never reached), 6
+  mounds. Killed: 2 commanders, 2 mounds.
+- **Seen (the original, Gateway):**
+  - **BANDAGE** (combat menu, shown only while a member is dying) works from two squares away (Missile Toe at
+    (33,24) on Snoozeleaf at (31,24)): status 5 -> 4 (unconscious, safe). Player 270's "not curable" Amber was this case.
+  - **A paladin's HEAL** (VIEW -> HEAL on the after-fight treasure screen, once a day): Snoozeleaf 0 -> 12. The only
+    healing between the maze's combats.
+  - **The maze's edge ends a fight only with every foe down:** a member's step off the top row while a troll stood
+    (regenerated) just ended his turn; with every foe down (dying ones too) it ended the fight ('THE PARTY HAS WON').
+    Downed trolls stand up again within ~3 rounds while the party walks out.
+  - **Wand of Defoliation does nothing to a shambling mound:** its aim reaches about 2 squares (TARGET only at
+    (32,22), (33,23), (33,24), (34,24) from (34,24)); aimed at (32,22), next to a 17-HP mound: 17 after.
+  - **Ice Storm (wand):** reach about 6-7 squares (from (31,24): (30,18) and (29,19) taken; (29,18), (30,17) refused;
+    'exit' only). Area: from (30,20) it hit (31,21), (29,21) and (30,22) but not Sir at (31,23); from (29,19) it hit
+    (28,18) and (27,18) but not (31,21). About 8-14 a mound (49 HP: four storms each). Readying it: unready the staff
+    and the scroll first, in the item list (free in a turn).
+  - **Necklace of Missiles:** one missile, one target (a commander 60 -> 38, nothing beside it); reach ~10.
+  - **Hold Person on a commander, then one blow: dead** (Sir, 60 HP -> killed). Cast it only on a commander already in
+    reach: the cast is delayed a turn at random, and an aim that opens with no target in reach is lost (two lost so).
+  - **Kraken mages cast from 10+ squares, out of our sight**; they took Snoozeleaf 12 -> 1 and Missile Toe 34 -> 0
+    over the fight. MMs at a mage went into a mound in the line.
