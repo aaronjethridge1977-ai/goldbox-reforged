@@ -60,6 +60,16 @@ static func build(map: GeoMap, px: int, py: int) -> Battlefield:
 ## ground 0x1E and 0x1F (pictures 0x26, 0x27: tiles 38 and 39, cost 1, see-through): 0x1F is a
 ## fallen party member's square (P40).
 const WALKABLE := [4, 8, 10, 12, 14, 16, 22, 23, 34, 35, 36, 37, 38, 39]
+## Silver Blades has no RANDCOM.DAX: its cloud, Cloudkill and body pictures are DUNGCOM's (game.json arena_pictures;
+## Talonius' Silver Blades gdconsts.pas terrainInfo, magic.pas SpellStinkingCloud / SpellCloudkill, cbtmap.pas, read
+## only: a cell holds a terrain number whose picture is one less; cells 26-30, pictures 25-29, cost 1, see-through).
+## `walkable` adds those pictures to WALKABLE (P225, Combat 177).
+var walk_more: Array = ((GameData.game().get("arena_pictures", {}) as Dictionary).get("walkable", []) as Array).map(func(v): return int(v))
+
+
+## The game's picture for `key` (cloud, killcloud, body), Pool's `pool` when game.json has none.
+static func picture(key: String, pool: int) -> int:
+	return int((GameData.game().get("arena_pictures", {}) as Dictionary).get(key, pool))
 
 ## Clutter (GAME.OVR 0x0C5D2, read in side chat 2): when a fight starts, every bare floor cell
 ## (x 0..49, then y 0..24) rolls d100: 98 pebbles, 99 two stones, 100 a d100 of 1 and then
@@ -388,7 +398,7 @@ func _wild_scatter(roll: Callable) -> void:
 func walkable(x: int, y: int) -> bool:
 	if outdoors:
 		return tile(x, y) in wild_walk
-	return tile(x, y) in WALKABLE
+	return tile(x, y) in WALKABLE or (not walk_more.is_empty() and tile(x, y) in walk_more)
 
 
 ## The line walk's test (0x2FF74: the ground's sight byte): as walkable but outdoors, where
