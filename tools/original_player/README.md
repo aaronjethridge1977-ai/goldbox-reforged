@@ -10677,3 +10677,20 @@ open
 - Saves: `gw268_inn`, `gw268_ready` (H, Sundabar inn), `gw268_gate`, `gw268_out`, `gw268_cliff` (I: overland (60,1),
   07:37), `gw268_ascore`, **`gw268_ettin` (J, Ascore (0,0))**. DOSBox :97 left at Ascore (0,0). No code-change
   difference this run.
+
+## Player 269 (2026-12-17): Ascore's mirror rooms, the mummies' chest, the spiders' gate
+
+- Lab `~/gbr/player_lab/p269/gw269` (gw268's tools); saves in `p269/saves`. **Gateway has save slots A-J only**
+  (`save.sh k` answers the QUIT TO DOS prompt with nothing saved).
+- (2,6) facing E is a locked wall door (the engine's 'LOCKED. BASH EXIT', not an event): BASH opened it into the mirror
+  hall (3,6), the stone face's welcome.
+- **The mirror rooms** (the fights go in order, whichever room first: 2 mummies + 5 skeletons, 3 + 3, 1 + 5): all won,
+  nobody hurt (TURN destroys the lot more often than not; Anna's alone took all six of the second). The next step
+  after the third: the pit (one member 2-4 HP) and the bag (515 gold, ELVEN LONG SWORD, one item take.py can't name).
+- (8,14), the dark room: 2 mummies (TURN, won).
+- **The mummies' chest (8,13)**: BASH only hurts a member (no treasure); DISARM asks 'WHO' ([7D00] is a fit-member
+  flag, not thief-only): Sir (paladin, DEX 18) disarmed it first try: **'THE PARTY HAS FOUND TREASURE! EACH CHARACTER
+  RECEIVES 914 EXPERIENCE POINTS'** (XP for treasure on this engine; screen text, Player 269 10:38), then 2 jewelry,
+  a LONG BOW, 15 ARROWS and another unnamed item.
+- **The gate (9,7) facing E** fights when [4C27] = 15 (it was): 5 x mon 27 = **GIANT SPIDER** (MON6CHA record: HP 22,
+  level 4, one bite): two Fireballs and MMs, won in one round, nobody hit. Left 15 leather armour and shields.
