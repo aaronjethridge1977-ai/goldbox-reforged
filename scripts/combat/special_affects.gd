@@ -205,6 +205,13 @@ const SB_IMMUNE_BREATH := SB_OWN + 73  # (EffImmuneBreath, condition 6) a breath
 										# its cone are the breather's foes, so only a charmed dragon meets one)
 const SB_TOUCH := SB_OWN + 65          # (EffFleshToStone, conditions 2 and 3) a hit's target saves vs petrification or
 										# IS TURNED TO STONE (the cockatrice; combat.gd _on_hit_specials)
+const SB_GIANT_SLAYING := SB_OWN + 75  # (EffHolyWater, conditions 10 and 4) against a target with record byte 0x15E bit 0
+										# (the giants): +1 to hit and the blow's damage 6d6 + Strength in place of the
+										# weapon's (combat.gd attack, weapon_damage; Combat 177, DOSBox draws 249-264)
+const SB_RANGER := SB_OWN + 105        # (EffRangerDamageBonus, condition 4, after 75) a blow from next to a target whose
+										# creature type flags (0x15D) have bit 3: + the ranger level; a ranger's record
+										# holds it (chargen class_effects). Before Combat 177 ours ran Pool's 0x69 for it
+										# (magic resistance 50%).
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
 										# ZAPPED for twice the blow's damage, from magic (combat.gd _zap)
 										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
@@ -246,6 +253,12 @@ static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 		# Byte 4, the end-handler flag (GAME.OVR 0x2AF70), is kept for the save written back (main chat 152).
 		m.affects.append({"effect": type, "spell": 0, "minutes": data.decode_u16(o + 1), "value": data[o + 3],
 				"end": data[o + 4]})
+
+
+## Silver Blades' Giant Slaying target: its record's byte 0x15E (targetFlags) bit 0 (MON1CHA: the six giants).
+static func giant_slain(target: PartyMember) -> bool:
+	var rec: PackedByteArray = target.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	return rec.size() > 0x15E and (rec[0x15E] & 1) != 0
 
 
 static func _raw(m: PartyMember, off: int) -> int:
@@ -462,6 +475,8 @@ static func blow_kind(attacker: PartyMember) -> int:
 ## To-hit adjustment for `attacker` against `target` from either side's standing effects.
 static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 	var b := 0
+	if attacker.has_affect(SB_GIANT_SLAYING) and giant_slain(target):
+		b += 1      # Silver Blades' 75 in condition 10 (its 6d6 there is drawn and thrown away: combat.gd attack)
 	if attacker.has_affect(FLAME_TONGUE):
 		b += flame_tongue_bonus(target)
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
@@ -519,6 +534,13 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		# Curse's 76 (Talonius' Curse effhndlr.pas EffBaneWeapon, read only; DOSBox: Combat Chat 117's cv117f, Hap's lava
 		# tube, seed 22222222: GARRET's blow at draws 900-901, d12 12, took the salamander 42 -> 18, ours 21)
 		dmg += 3
+	if attacker.has_affect(SB_GIANT_SLAYING) and giant_slain(target) and roll.is_valid():
+		# Silver Blades' 75 in condition 4 (Talonius' Silver Blades fxengine.pas, effhndlr.pas EffHolyWater, read only):
+		# the damage is set again, 6d6 + Strength. Seen: Combat 177's g5.log, draws 249-264: KELVAN's d20, 6d6 (the
+		# condition-10 copy, thrown away), the sword's 3d6, 6d6 = 20; + 6 + his ranger level 13: HITTING FOR 39.
+		dmg = int(roll.call(6, 6)) + attacker.strength_damage_bonus()
+	if attacker.has_affect(SB_RANGER) and not ranged and (type_flags(target) & 8) != 0:
+		dmg += attacker.level_in(4)     # Silver Blades' 105, after 75 (g4.log: 3d6 13 + 8 + 13 = 34 against a FIRE GIANT)
 	if attacker.has_affect(CURSE_RANGER) and (type_flags(target) & 8) != 0:
 		dmg += attacker.level_in(4)     # Curse's 134, last of the attacker's condition 4, before the target's 5
 	if target.has_affect(0x78) and ranged and wtype == TYPE_BOULDER and roll.is_valid() \
