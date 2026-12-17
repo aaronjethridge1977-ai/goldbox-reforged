@@ -10226,3 +10226,18 @@ open
 - XP 13,059 each (Krevish less). Sir ~317 pp. No code-change difference. DOSBox :97 pid 741252.
 - **Next:** the mansion (S from (5,11)), the lodge (9,12), the fortress (7,9), the warehouse scrags (0,0) and (8,2)
   (no route found to (8,2) from the gate: look for its way in).
+
+## Player 252 (2026-12-16): Luskan's five set fights won, nobody dead
+
+- Lab `~/gbr/player_lab/p252/gw252` (gw251's tools; new `fix.sh`: camp, FIX, wait for the camp menu).
+- **The party was left on QUICK** (since P250's Glint): each Luskan set fight ran itself from round 1 and won.
+  **Mansion (5,12)**: 5 pirates (22 HP, AC 5) + 2 margoyles (27 HP, AC 2); **normal weapons hit margoyles** (*seen*);
+  498 XP each + 66 (treasure); the velvet 'harp' = a **composite long bow**; camp text: **the Ring of Reversal**.
+  **Lodge (9,12)**: 414 XP; the jewelled case = **wand of ice storm**. **Fortress (7,9)**: the leather case =
+  **20 fine arrows**. **Warehouse (0,0)** and **(8,2)**: 2 scrags each (33 HP, AC 2): both fell, CONTINUE BATTLE NO
+  = won (325 XP each, 429 gold each; 3,941 silver left). Casters and Krevish went to 0 (unconscious, status 4) in the
+  pirate fights; FIX in camp after each brought all back. Nobody dead, no reload.
+- **The way to (8,2)** (*seen*; walk.py says NO ROUTE: it takes these doors as shut): (9,5) E N E N W W S W N to
+  (8,3); (8,2) is N through the door.
+- door.py's estimate check matches the fight's name as written (`--fight scragsW` misses a line titled 'scrags W').
+- XP 15,723 each. Sir 317 pp + 1,192 gp. **Save B = `gw252_luskandone`** (Luskan (8,2), all full).
