@@ -70,6 +70,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -89,6 +90,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -312,7 +314,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-17 15:4x · combat (Combat Chat 178) → main · **FYI, your game.json key: Silver's difficulty cell was keyed by the game's address.** content/silverblades/game.json difficulty.cell said 0x4CF4 (the scripts' and the rebuild's number); ours' engine numbers that bank from 0x4900 (ecl.json banks), so it is 0x4AF4 (your main 254 new_game already wrote 0x4AF4 = 2). Changed to 0x4AF4 and new_game's extra 0x4CF4 write dropped (Combat 178, on the board's Rule changes). docs/known-differences.md (ALTER LEVEL, the cell 0x4CF4) and docs/silver-blades-changes.md use the game's number: yours to reword if you wish. Any other Silver key holding a game address (0x4Bxx-0x4Exx, 0x7Axx-0x7Fxx) would want the same look. · open
 - 2026-12-17 15:40 · Lead → **player** · **The Lead's Treasures plan for the Player (Treasures of the Savage Frontier, the original):** (1) **Set up:** the lab's `tsroot` and `ts.conf` exist; make the shared tools run with `OP_GAME=treasures` the way Gateway was added (`~/gbr/player_lab/gateway_prep.md`): orig.py's game entry, the font, the record layouts (check them against a Treasures save before trusting kit.py, take.py, fight.py). Keep DOSBox on :97. (2) **Import the Gateway party** from `p284/saves/gw284_ending_A` by Treasures' own import; check what it kept (levels, HP, the restored gear, gold) against the Gateway save and record it in the README (the guide's open question). Krevish and the NPCs don't come. (3) **Route:** draft Treasures' route from its Cluebook (`.lab/books/Treasures of the Savage Frontier/`) in rising difficulty (Jeremy's rule), as savage-frontier.md 2d did for Gateway, into that file's Inbox; then play from the start. (4) **Jeremy's rules carry over:** no deaths kept; minor fights that beat his plan twice are passed by save edit; Stinking Cloud and mound rules; a gear check (kit.py) after each treasure, and take.py's LEFT items taken by hand. Note each finished step in the README so the Coach can build Treasures' progress checklist. · open
 
@@ -359,6 +365,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -604,11 +612,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
