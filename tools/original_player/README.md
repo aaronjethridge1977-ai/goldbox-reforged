@@ -10931,3 +10931,31 @@ open
   kept as `p285/saves/ts285_readied_B`. **DOSBox :97 (pid 3993541)** left in camp at 10,7 N. Next: memorize (the
   Guide's spells; Gateway's last lists meanwhile) and rest (does it wake SNOOZELEAF? else Cure Light Wounds), then
   Llorkh (A).
+
+## Player 286 (2026-12-17): Treasures, spells memorized, SNOOZELEAF awake; Llorkh (A)
+
+- Lab `~/gbr/player_lab/p286/ts286` (p285's tools, paths moved), saves in `p286/saves`. New hand tools:
+  `ts286/mem.py SPELL...` (on the MEMORIZE screen: the cursor is the white row, listed spells green; moves to each
+  spell by name across NEXT/PREV and presses M, printing the slots left), `ts286/itemdump.py <dir> <.SWG|.THG>` (each
+  item's name, type, plus, ready, weight and bytes +42..+62).
+- **The Lead's question (16:1x), SNOOZELEAF's 4 lost items** (Gateway slot A, items 7, 10, 11, 12 of 12): the Wand of
+  Defoliation (Gateway type 79, +2, 89 in +60), a Clrc Scroll (type 62, unidentified, +60 = 39), the Elven Long Sword
+  (type 36, +1, unidentified), a Clrc Scroll (type 62, +1, +60 = 3). **No count or weight limit:** SIR kept all 15
+  (weight far over hers), and her lost items sit between kept ones. **Not a type rule either:** a long sword (36) and
+  a wand (79: MISSILE TOE's Wand of Ice Storm) came through for others. The books: the Quick Reference Card says the
+  import loads "most of their equipment" (no rule given); the Manual and Journal say nothing more. **What the files
+  show (*code*, strings only):** Treasures' GAME.EXE holds no "Clrc" and no "Elven" (Gateway's holds both), and its
+  only scroll name is "MU" (no cleric scrolls in Treasures); it has "of Defoliation" among the imported specials'
+  names (with "of Icewind Dale", "of the Glacier", "of Stonecutting"), so the wand's loss is not explained. Likely: the
+  import drops items Treasures can't name (inference, not read in the code). Put to the Lead on the board (restore or
+  not); not restored.
+- **Memorized** (Gateway's lists by need: no Treasures picks posted): MISSILE TOE and SNOOZELEAF Magic Missile x3,
+  Sleep, Stinking Cloud x2, Fireball x2 (4/2/2); AMBER Bless x2, Cure Light Wounds x3, Hold Person x3, Spiritual
+  Hammer x2, Dispel Magic, Prayer x2; ANNA Bless, CLW x4, Hold Person x2, Silence 15', Spiritual Hammer x2, Dispel
+  Magic x2, Prayer (5/5/3). The MEMORIZE screen's EXIT drops the choices (KEEP keeps them); leaving camp keeps them.
+  Rested 12 hours (00:00 -> 12:00), all memorized.
+- **SNOOZELEAF stayed UNCONSCIOUS** at 32/32 after the rest and after AMBER's Cure Light Wounds (*seen*: the spell is
+  used, the status stays: healing at full HP doesn't lift it). Gateway's ending left a state the game can't clear by
+  its own means (no temple open in Llorkh until Geildarr dies). **Edited live:** her record (0x7A0E:0008) +493 (the
+  status) 4 -> 0: STATUS OKAY on her sheet. Rested again to 16:15. **Saved in camp, slot C**, kept as
+  `p286/saves/ts286_memorized_C` (CHRDATC6.SAV byte 493 = 0).
