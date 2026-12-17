@@ -1022,6 +1022,55 @@ Frames and scripts in the lab's `data/c265/st265/` (README.txt); the original on
    ItemPowers.repair_slipped_strength (docs/original-bugs.md C2): `curse_import.gd` _repair_slipped. Switch on, and
    party A's six (`imp254/run.sh`: 439 SAME x 6), as the original.
 
+## 22. The save row, the title, the headquarters' other exit, the ruins' zone doors (main chat 266, 2026-12-17 06:54-)
+
+Frames and scripts in the lab's `data/c266/st266/` (README.txt); the original on the private lab olab (:91).
+
+1. **The save row** (*code*, the Lead's (b), 06:30): with ORIGINAL'S BUGS off a thief who never changed class takes
+   only the thief's own table (`silver_rules.gd` _saves; docs/original-bugs.md S1); on (every lab run), the original's
+   row before the table, the magic-user's level 18. DURGIN: on 10 7 5 9 6, off 10 10 10 12 11 (`st266/saverow.gd`).
+2. **P217, the title** (*seen*, code change, display): the original's logo and painting (TITLE.DAX blocks 1, 2) are
+   the same pixels as ours' decode, so the colours were the original's; ours lacked the rest of the sequence: block 3
+   at 16,40, then block 2 again with block 4 at 40,40 (0 pixels apart; Talonius' Silver Blades intro.pas, read only).
+   game.json `title_art` (block 2 + block 4: the start screen after the intro and the launcher's picture) and `intro`
+   (`title_block`, a picture's `base`; start_menu.gd). Then the credits screen from Silver Blades' GAME.OVR
+   (game.json `credits`; its frame's uprights plain, `plain_sides`, credits.gd), 0 pixels apart once drawn. Not
+   yet: the title music and the version line with PLAY DEMO after the credits (known-differences).
+3. **The headquarters' other exit and zone 10's door back in** (*seen*, item 3 (a)): a made save from the original's
+   own save in the headquarters (`SAVGAMJ_hqorig.DAT`; changing the save's block byte alone leaves the old block's
+   map). From 15,8 E a step east leaves the map (0x6DD5 = 1, ECL1.34 9A6B, square 45): [4C4C] 2 + 9 = entry 11,
+   **zone 10 at 1,2 E** (38,56 E; the post's "zone 8 at 4,13" is entry 9) with [4C4D] 255; Left, Left, Up into 1,2's
+   west door picture (square 40, zone 10's 255: 9FF2 -> A03F) -> the headquarters at 15,8 W. **The same blocks,
+   squares and pixels** but the mini-map and the place line's wrap (`cmpX/`). Without [4C4D] 255 the door prints THE
+   DOOR IS BLOCKED. in both (item 4's specials).
+4. **The ruins' zone doors, a sweep** (*seen*, item 3 (b)): every door of ECL1.32's step script (9A1C: the zone's
+   table, 64 squares, read at the listing's address + 2; a door is a square whose wall on the table's facing is a door
+   picture, 7 or 8): 414 (zone, door) pairs, 12 of them specials (255). In both games from save G: per door the zone,
+   the square, the facing and the wall ahead set, the random counters held ([4A1B] 200, [4A12] 0, [4A07] 0, [4AFF] 0),
+   Up; the original by its own party bytes (DS:89D7-89DB, the save's 0x1401-0x1405: the ECL cells C04B-C04F are
+   copies the engine overwrites), ours by `at=` and `mem=`. **The 12 specials: the same** (block, zone, square,
+   facing, and the texts A WALL OF ICE BLOCKS THE DOOR., THE DOOR IS COVERED WITH FROST., THE DOOR IS BLOCKED.).
+   **The other 402 doors:** 2 left out (both land on zone 10's 1,1: BLACK CIRCLE TROOPS DRAG A SCREAMING WOMAN ...,
+   RESCUE HER / LEAVE, a fight either way: Combat's), **400 the same in both** (`cmp_sweep.py sweep_r.txt oursR/win.log`: compared 400, same 400: the new zone [4A4B], square and facing,
+   and any text). The drift seen before the counters were held (the townsmen's 230-step count, a rock fall in the
+   unstable passage, ours' lab key `n`) is the runs' own, not a difference. No code change.
+5. **P222, the spell lists** (*seen*, code change, display): the original lists a repeated spell once with its count
+   (DOSBox: STINKING CLOUD (2), FIREBALL (3), ICE STORM (2), HOLD MONSTERS (2)); game.json `spell_list_counts`, ours
+   0 pixels apart (`op/p_cast.png`, `oursP/`). Side finding, to Combat: in camp menus the original's Up/Down move to
+   the previous/next member (wrapping); ours keeps Pool's Home/End.
+6. **P221, item names** (*code*, code change, text): Silver Blades' DAX records cache stale names (ITEM1.DAX block
+   16's canary, words 0 0 105, caches "Footman's"; MON1ITM block 71 "...DUPLICATE PATH"); the original always builds
+   the name from the words. GameItem now names every record from its words when it is read (`canary.gd`, Jeremy's
+   save B: SOOTHY Q's last item CUTE YELLOW CANARY).
+7. **P220, the walking menu's letters** (*seen*): not reproduced. V, E, A, C, S, L work on the full menu in both; after
+   M (menu EXIT) both take only E (frames `op/Lv1`, `op/Lm1-3`, `op/Le1-3`; ours `oursC/`).
+8. **P218, the automap's names** (*code*, first part): content/silverblades/areas.json names ECL1.16, 1.32, 1.33 and
+   1.34 from the Cluebook (unconfirmed); content/silverblades/wall_marks.json sorts all 95 pictures of WALLDEF1-3 by
+   eye (`allwalls266.gd`, `aw/walls1-3.png`), then checked against the maps' door bits (`doorbits.gd`): three
+   openings by eye are on no passable side (2:1's tunnel, 3:3's ice tunnel, 2:6's dark panel) and became walls. The
+   mini-map marks New Verdigris' doors at 3,4 (`oursC/k2.png`). Open: the other blocks' names, the ruins' zones as
+   their own maps (Combat).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
