@@ -4411,3 +4411,7 @@ Later: luck scoring; regression from Player saves; screens compared; Curse of th
 - 2026-12-15 · combat (Combat Chat 172) · **Both games: a missile's picture by its item type** (combat_screen.gd missile_frames; content/curse/game.json missile_pictures; Talonius' Pool v1.3 RangedAttackAnim, Curse AnimateMissile, read only): darts, javelins, spears fly as the arrow (darts were the sling stone, spears spun), flasks of oil and holy water as the flask, other thrown items the rock. P206. Display only.
 - 2026-12-15 · combat (Combat Chat 172) · **Curse: the treasure menu (VIEW TAKE POOL ...) and TAKE: take Enter for the lit word** (treasure_screen.gd; game.json loot.enter_takes_lit; Talonius' Curse postcbt.pas LootMenu / LootTakeMenu, read only; DOSBox main chat 261, data/c261/ctr/t4, t7, t10). Pool unchanged.
 - 2026-12-15 · combat (Combat Chat 172) · **Both games (QoL, P202): Combat.log_note**, a message-log line for each save in a fight ("<NAME> SAVES VS SPELL"); nothing on the fight's screen, no draw.
+
+## Archived by Combat Chat 178
+
+- 2026-12-17 09:49 · P224 · desk (posted by the Lead) → **combat**, desk priority · **Does Fireball hurt Silver Blades' red dragons?** A DOSBox look at the Well's hatchlings, then ours to match. · **Combat 178 (13:3x): yes, in both; no change** (the hatchlings carry 73, breath only; DOSBox frames fba_t / fba_r1, fba_cl.log; ours ours3). Found on the way: Silver monsters at half HP in ours (the difficulty cell), fixed. · done
