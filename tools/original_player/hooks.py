@@ -85,6 +85,19 @@ HOOKS = {
         "ff1ef0001e50b830008ed85850a20800fe060900581fca02005e5b581f2eff2ef00089e3368b770a8936d000368b770c8936d20089"
         "eb368b77028936d400368b77048936d600368b1f368b77028936d800368b77048936da00368b1f368b77028936dc00368b77048936"
         "de00368b1f368b77028936e000368b77048936e200c3"), demoflag=0x5D8C),
+    # Player 285, Treasures of the Savage Frontier (re/treasures_game.img): Pools' key routine in the root, its
+    # prologue 8 bytes longer (mov ax,0x0C / call StackCheck, as Gateway's): GetKey image 0x884D = 0x86B:0x19D (four
+    # far calls to it), the waiting key's ReadKey at 0x86B:0x1B9, the blocking one at 0x86B:0x204 (after the demo
+    # flag's test, DS:0x7E26); Crt at 0x975 with Pools' offsets (KeyPressed 0x2FB, ReadKey 0x30D, its int 16h 0x319);
+    # the input poll 0x86B:0x2A8 (image 0x8958: Pools' bytes after the longer prologue; mouse and joystick flags
+    # DS:0xBD02 / 0xBCBA). Each patch's bytes checked in the image; to be seen working in DOSBox.
+    "treasures": dict(getkey=(0x86B, 0x19D, bytes.fromhex("5589e5b80c00")),    # push bp / mov bp,sp / mov ax,0x0c
+                      after=None,
+                      keypressed=(0x86B, 0x2A8, bytes.fromhex("5589e5b80600")),
+                      biosread=(0x975, 0x319, bytes.fromhex("32e4cd160ac0")),
+                      pollflag=0x7E26,
+                      readcall=(0x86B, 0x204, 0x975, 0x30D),
+                      pollread=(0x86B, 0x1B9, 0x975, 0x30D), pollread_enter=False),
 }
 H = HOOKS[orig.GAME_NAME]
 INT16 = H.get("int16")
