@@ -10454,3 +10454,30 @@ open
   MOVE/ATTACK ('D' not taken; Escape gives the menu back with CAST); a delayed aim with two casters' entries in the
   pending file (they stay 20 minutes, across fights) stops; Gateway's CURE LIGHT WOUNDS has a casting time.
 - No code-change difference this run.
+
+## Player 262 (2026-12-17): the arena beneath Llorkh (row Q) won, the statuette of the North
+
+- Lab `~/gbr/player_lab/p262/gw262` (gw261's tools; new `kx.py KEY...`: send keys, print the screen's text). Saves in
+  `p262/saves`. No Coach 21 section had landed; Coach 20's tools as installed.
+- From C (cold tower), `tw.py 1 9` entered the tavern at (1,8): LEAVE, the chute to the arena's map (area (5,17),
+  ECL5 block 17; events 123-127 the fights). **Save allowed at the chute's foot** (slot D `gw262_chute`, (7,11)).
+- **The three in a row at (7,5)**, Vaalgamon takes the statuettes first: **4 OGRES** (21 HP; two Sleeps, melee; nobody
+  hurt), **4 HELL HOUNDS** (32 HP; Prayer, Bless, MMs; Stinking Cloud never in range 3; Krevish 24/39), **4 GRIFFONS**
+  (two Fireballs at the knot; nobody hurt). Then the cells (12,4).
+- **The cells**: LOOK at (12,4): the jailer's keys (the first member takes them). **Rest allowed in the cell** (slots E
+  `gw262_cell`, F rested). (13,3) south: 2 OGRES, freed first; (12,3) north: the HELL HOUND, freed second (both run to
+  the arena); (11,3) south: **MUTHTUR, RELEASE, ACCEPT** (Enter accepts: he joined, as the guide plans). (13,0) south: a
+  'loud rustling' cell left shut. Slot H `gw262_muthtur`.
+- **The griffon battle (9,3)**: 8 GRIFFONS fighting the freed ogres and hound: two Fireballs, won in one call, nobody
+  down (Muthtur 17/37). Rested (slot J `gw262_arenarest`).
+- **Handlers (10,0)**: 4 ZHENTIL FIGHTERS with bows: Fireballs, won. The door (7,0) LOCKED: BASH. **3 GRIFFONS (4,1)**
+  feeding: won. **The commander (1,2)**: 3 ZHENTIL FIGHTERS, the ZHENTIL CMANDER (60 HP), 3 GRIFFONS, **placed among
+  the party** (no Fireball): Hold Person x4 on the men, six MMs at the commander: won, nobody down (Anna 26/49). Journal
+  45; **the statuettes reclaimed, the statuette of the North taken**; the far door leads back to Llorkh (4,6).
+- **Save G = `gw262_north`** (Llorkh (4,6), statuettes held), **H = `gw262_northrest`** (rested, full, 06:15).
+- Kit: kit.py reads Amber 3, Anna 3, Missile Toe 9, Snoozeleaf 6 by weight (coins: platinum from the arena; take.py
+  also gave Snoozeleaf an unidentified CHAIN MAIL, BROAD SWORD, LIGHT CROSSBOW, 3 QUARRELS). dropx.py dropped Anna's
+  110 arrows and some of Amber's; kit.py's numbers didn't change (fault (4) on the board: a stale read?).
+- fight.py: one call hit `timeout 115` mid-fight (the commander); the next call carried on. Planning HOLD PERSON at
+  griffons spent it (my plan, not the tool).
+- No code-change difference this run.
