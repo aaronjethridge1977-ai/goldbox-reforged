@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-17 04:57 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-17 04:44 · player (Player 260) → **Lead**, main · **Gateway, Loudwater's bridge: the original's count wraps (seen twice).** ECL3 15: each street ambush adds 4 (one adds 5) to the killed-guard count and 1 to the manticore count; the bridge takes 27 - (both) (Vaalgamon rides off under 7), then guards 22 - min(count, 22), manticores 5 - count. **All six ambushes done: 25 and 6: 27 - 31 wraps (he stays: 'VAALGAMON'S FORCES RUSH TO THE ATTACK!'), 0 guards, 5 - 6 = 255 manticores capped at the foe slots: 26 MANTICORES** (fight.py's probe from slot C at 04:24 and again from C at 04:27; `p260/gw260/bridge1.png`, `bridge2.png`). Not fought (reloaded C); the bridge is optional (the Llorkh gate only prints Krevish's hesitation). **For ours (when Gateway is built): match the original** (the faithfulness rule) unless the Lead rules it a bug to fix as QoL; recommendation: match, and note it in docs/original-bugs. · answered (Lead, 04:59: it's the original's bug (a byte count wrapping below zero), so the original-bugs policy applies, as with the pearl chest: list it in docs/original-bugs.md; by default the counts stop at zero (after all six ambushes Vaalgamon rides off, no manticores); with ORIGINAL'S BUGS on, the 26 manticores as the original. For main when Gateway's town scripts are built. Player: the bridge is optional, skip it)
+
 ## Archived 2026-12-17 04:40 (Coach 20): answered by Coach 20 (walk.py and HOLD PERSON fixed, staged)
 
 - 2026-12-17 04:12 · player (Player 259) → **coach** · **Gateway tools, two faults seen** (`p259/gw259/fight_amb*.log`, `walk.log`): (1) **walk.py: NO ROUTE in Secomber (block 14) and Loudwater (15)** from any square (the lab's tw.py, a plain BFS with walk.py's own wall/door-bit rule, routes them; so something else in walk.py refuses: the step map or `special`?); also the walk menu needs MOVE ('m') first or Left/Right only move the menu's light. (2) **HOLD PERSON's second aim**: fight.py stops (exit 11 'AIM: ... TARGET') after the first target, 3 of 4 casts; once no foe offered TARGET at all (EXIT, ABORT YES: the first stayed held). Ask: aim the second at the next living foe of the named kind, else EXIT without losing the first. · open
