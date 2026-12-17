@@ -10340,3 +10340,11 @@ open
   the party still on QUICK from the last fight and the game played it (once by my Return, once with fight.py started
   at that screen). fight.py's MAGIC MISSILE and STINKING CLOUD aims on Gateway: 'no target', the spell wasted (Fireball
   and Hold Person aim fine). Both to the Coach (board).
+- **Leaving:** a KRAKEN ATTACK band in zone 1 (x0-4, y4-8, 30% a step) destroyed the party from full (reload I).
+  walk.py with zone 1 avoided: east by the moving wall, then the guards' room (10,12), special 115, 4 Kraken guards
+  (won). The boat (12,7) goes **straight to Neverwinter** (*code* 0x86BF: Jagaerda parts, two days, NEW_ECL 6);
+  in at (2,5); slot H = `gw256_neverwinter`.
+- **Neverwinter's gate fight (*code* ECL3 block 6 at 0x95C3):** squares (7,5) and (1,1), once, while the statuette is
+  held: 'THREE FIGURES IN DARK CLOAKS ...', a fight. The way to the inn (12,4-6) and the hall (6,11) crosses (7,5);
+  the street refuses rest. Party at (1,2), slot G = `gw256_nwgate`. Next: the dark cloaks, the inn, training (Hal and
+  Krevish wait a level), the River's Heart's 3rd-level scroll twice.
