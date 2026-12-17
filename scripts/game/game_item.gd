@@ -17,6 +17,11 @@ extends RefCounted
 const SIZE := 63
 
 var name := ""
+## The game folder whose name words build an item's shown name (main.gd sets it; ItemNames.name_of). The original
+## never shows a record's cached text (START.EXE 0x1210; Talonius' Silver Blades charhlp.pas PrintItemString, read only),
+## and Silver Blades' DAX records cache stale text: ITEM1.DAX block 16's canary (words 0 0 105, CUTE YELLOW CANARY)
+## caches "Footman's", MON1ITM block 71's item "...DUPLICATE PATH" (P221, main chat 266). Unset (tools): the cached text.
+static var names_path := ""
 var type := 0
 var plus := 0
 var readied := false
@@ -43,6 +48,10 @@ static func from_record(rec: PackedByteArray) -> GameItem:
 	it.weight = rec.decode_u16(55)
 	it.count = rec[57]
 	it.price = rec.decode_u16(58)
+	if names_path != "" and rec.size() >= SIZE:
+		var built := ItemNames.shared(names_path).name_of(it).strip_edges()
+		if built != "" and not built.is_valid_int():
+			it.name = built
 	return it
 
 
