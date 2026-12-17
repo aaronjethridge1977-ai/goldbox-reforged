@@ -10186,3 +10186,13 @@ open
   destroyed or fled before the magic-users' first turn. Stinking Cloud out of range offers only MANUAL CENTER EXIT;
   **ABORT SPELL? YES loses the spell but keeps the turn** (P249 noted the turn lost: not here). A member's 16-item
   pack takes nothing more silently (Sir: dropped 8 leather armours and shields to take the darts).
+- **Luskan** (ECL4 block 8, *code*): overland from Port Llast (3,7) N x5, W (2,2), N (2,1) (a river crossing), W:
+  ENTER LUSKAN? In at (15,15). The Red Dragon Trading Lodge (weapons) at (4,1) from (3,1) E. Fights: the pirate
+  scenes (mansion (5,12), lodge (9,12), fortress (7,9); 4-5 pirates + 2 margoyles each), the warehouse (8,2), (0,0)
+  (2 scrags each), OTYUGHS ATTACK on streets. Inn of the Northern Passage 1 pp. The Brazen Pennant to Tuern: 100 gp.
+- **Now: slot H = `gw250_luskan`** (Luskan (3,1), all full, spells memorized). G `gw250_ship`, C `gw250_innfix`;
+  copies in `p250/saves/`. XP ~12,780 each. Gold: Sir 336 gp + 14 pp, **9 gems + 2 jewelry** (Sir), Missile Toe
+  29 pp; 8 darts (Sir: give 4 to each magic-user). DOSBox :97 pid 741252. No code-change difference.
+- **Next:** sell the gems and jewelry (the lodge at (4,1): YES at 'ARE YOU INTERESTED IN WEAPONRY?'), pool the coins
+  on one member, back to Neverwinter's hall for Snoozeleaf (Ray of Enfeeblement); then Luskan's pirates and scrags (2d H).
+
