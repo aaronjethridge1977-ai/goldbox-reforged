@@ -10694,3 +10694,13 @@ open
   a LONG BOW, 15 ARROWS and another unnamed item.
 - **The gate (9,7) facing E** fights when [4C27] = 15 (it was): 5 x mon 27 = **GIANT SPIDER** (MON6CHA record: HP 22,
   level 4, one bite): two Fireballs and MMs, won in one round, nobody hit. Left 15 leather armour and shields.
+- **Central Ascore (ECL6 block 27)**: list it with `tools/ecl.py dis` **without `--pools`** (with it the decoder stops
+  at 1,317 of 4,838 bytes). (12,15) facing E: the voice, then 'NO REST BETWEEN EACH COMBAT' and GO BACK / MOVE AHEAD;
+  GO BACK returns to Ascore (11,15). The way on is four combats on area maps 27-30, the next picked by [C04D] after each
+  (0 = on): 10 goblins (0x84A7) -> 4 trolls + 3 ettins (0x868E) -> 4 Zhentil commanders (60 HP) + 2 Kraken mages + 8
+  shambling mounds (0x882C) -> Vaalgamon (150 HP, level 15; loaded while [4CA0]=0) + 4 + 4 + 8 (0x8A47) -> the ending
+  (ECL6 28) on [C04D]=0, whether Vaalgamon died or not. Side branches hold 30 goblins, 1 goblin, 3 mounds + 3 ettins,
+  1 mage + 3 commanders. Put to the Lead before MOVE AHEAD (board, 10:55).
+- A wandering band of skeletons came while resting at (11,15) (not a safe square); safe squares are values >= 107 except
+  121 (the mirror rooms' (6,7) is one). Saves: H = `gw269_mirrors`, `gw269_chest`, `gw269_gate`, **`gw269_rested`
+  ((6,7), full)**. DOSBox :97 left there. No code-change difference this run.
