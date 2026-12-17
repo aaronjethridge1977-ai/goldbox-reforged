@@ -11088,3 +11088,20 @@ open
 - *seen*: in this engine FIX relearns the cures it casts (time passes; REST asks 00:00 after).
 - Llorkh's city is done: fights 17, 3, 11, 22, 9, 4, 5, 12, 14, 19 (Players 286-287), 21, 6, 8, 7 (Player 288);
   no death kept; reloads: 14, 21, 6, 7. Next: Cluebook 'Falling in Love' (page 4) before the stairs; the Keep.
+- **Tool fixes (the Lead's note, Jeremy 17:4x: "If a tool needs fixing, we can spend some usage on fixing it"):**
+  (1) **The side byte:** the Pools/Treasures record holds the figure's side at +0x1EF (two after status; 0 the
+  party's, 1 the hostiles'; the layout read in the Pools rebuild's record, read only), now `orig.py` rec `side` and
+  `tactics.figures()` `side`. **Checked live** (slot H, fight 21's start): the party and 6 dwarves 0; 4 Zhentil
+  fighters, 3 Lordsmen, 3 driders 1. `fight.py`'s `foes()` drops figures on the party's side: the dwarf allies
+  were foes to it (MELEE walked toward them, Player 287's stall). (2) **`more_targets()` only after a spell of
+  several targets:** after an area spell (`@group`, `@AT:`, or an AREA spell) an aim still open is another
+  caster's delayed spell; it went to NEXT's first foe (the courtyard's burn); now the main loop's `aim()` gives it
+  its own caster's target. Live: Snoozeleaf's `@group` and Missile Toe's `@AT:23,12` opened back to back, each to
+  its own square. (3) **A touch spell's target kept in `.fight_pending.json`** (cures have a casting time in
+  Treasures; the next call stopped 'no target in the plan'). Lab copy `p288/ts288/fight.py` (fight_ts imports it
+  first); installed in `shared/fight.py` (the old one `shared/fight.py.bak_p288`). Not fixed: when two casters
+  have the same touch spell pending, `aim()` takes the last intent (Anna's cure aimed from Amber's square: 'no
+  target'); the aim's NEXT ring names its caster (the only member in it), a way to tell them apart.
+- **The stopping point:** slot B restored after the test (DOSBox **pid 4161277**, 8,13 N 22:08, full; on the walk
+  screen; Journal page 7, the 8th word after CHARACTER CLASSES = MUST). `ts288/menu_to.py ROW`: the title menus drop
+  keys sent in a burst: one Down a call, checked, then Return (LOAD SAVED GAME 14, BEGIN ADVENTURING 19).

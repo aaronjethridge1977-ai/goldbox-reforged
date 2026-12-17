@@ -69,7 +69,9 @@ def figures(mem):
                     # gear.py's sheet_thac0 / sheet_ac), attacks x2 (+0xA1) and damage dice (+0xA3, +0xA5, +0xA7: a
                     # monster's own; a character's are bare hands, its weapon is estimated)
                     "thac0": 60 - r[R["thac0"]], "ac": 60 - r[R["ac"]], "att2": r[R["att"]],
-                    "dice": tuple(r[i] for i in R["dice"])})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
+                    "dice": tuple(r[i] for i in R["dice"]),
+                    # Player 288: the side byte where the layout has it (Pools, Treasures): allies fight on side 0
+                    "side": r[R["side"]] if "side" in R else None})   # Player 62: race (+0x2E, 0 a monster: Sleep's level-5 price)   # Player 35: the footprint (record +0x6C, ours' combat.gd)   # Player 33: cleric and magic-user levels (record +0x96, +0x9B)
     return out
 
 

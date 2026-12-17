@@ -137,7 +137,10 @@ GAMES = {
                            memorized=0x1E, nmemorized=141, known=0xB3, drained=0x15F, abil=0x11, abil_step=2,
                            coins=0x14B, ncoins=3, fx=0x143, cl=0x151, mu=0x156, fi=(0x153, 0x154, 0x155), fp=0x131,
                            lvhi=0x130, race=0xAD, thac0=0x1F1, ac=0x1F2, att=0x1F4, dice=(0x1F6, 0x1F8, 0x1FA),
-                           load=0x1E1, mvbase=0x137, str=0x11, strx=0x1C, xp=0x172, itm=".THG", fxf=".EFX"),
+                           load=0x1E1, mvbase=0x137, str=0x11, strx=0x1C, xp=0x172, itm=".THG", fxf=".EFX",
+                           # Player 288: the figure's side in a fight (0 the party's, 1 the hostiles'), two
+                           # after status (format from the Pools rebuild's record, read only; checked live in Treasures)
+                           side=0x1EF),
                   # Player 164: the fight's cells, found in Pools' GAME.OVR by Player 131's instruction forms
                   # (p131/scanovr.py): les di,[0xA6E0] 132 times with mov al,[0xA6E4] 17 (Silver 0x86CE 132 / 18):
                   # arenaPtr, then the target count and list; les di,[di+0xA583] 6 (the creatures table, 1-based),
