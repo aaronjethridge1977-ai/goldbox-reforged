@@ -10425,3 +10425,19 @@ open
   medusa?), (9,14) guards + a caged griffon, (1,14) and (1,1) the towers' guards; random Zhentil patrols in the streets.
   A patrol of 6 Zhentil fighters with long bows (7,9): won, nobody down. Camp rest in the street worked. **Save F =
   `gw260_llorkh2`** ((7,9), full). No code-change difference this run.
+
+## Player 261 (2026-12-17): Llorkh's castle, the hellhounds and the medusa
+
+- Lab `~/gbr/player_lab/p261/gw261` (gw260's tools; tw.py now walks past a statue's text in MOVE mode; `readyc.py
+  mirror|back` READYs the mirrors, shields and staffs off, and back). Saves in `p261/saves`. Coach 20's tools were
+  already installed (shared = shared_next).
+- **Coins (the Lead's 05:00):** no copper, silver or electrum left on anyone; the sheets read MOVEMENT 6 (armour) or 12
+  (Sir 1359, Hal 1365, ...). kit.py's first read said "move 3, allowance + 1500" for all seven; its later reads agree with
+  the sheets (Snoozeleaf alone 6 by weight: take.py's 3 leather armours and 88 arrows).
+- **Hellhounds (13,8)**: the castle door (13,5) is LOCKED (one BASH opened it). 3 HELL HOUNDS (32 HP) start beside the
+  front: Prayer, Bless, MMs, melee: won, Amber -4. fight.py stuck once (Anna's strike repeated five times at a hound
+  next to her: GUARD for that turn freed it). Rest, **slot H = `gw261_hounds`**.
+- **The medusa (12,14)**: 3 more HELL HOUNDS and a HOODED MEDUSA (30 HP), 5-8 squares off. Mirrors READY at (12,13)
+  (slot I = `gw261_statues`); Bless, Prayer, Snoozeleaf's MMs at her, Stinking Cloud on the hounds, melee: won in 12
+  turns, **nobody hurt**; how she fell isn't in the log (two MMs could do 30). Shields and staffs back; **Sir now READYs
+  his +1 SHIELD** (the plain one was readied: AC -1 -> -2). Rest, **slot J = `gw261_medusa`**.
