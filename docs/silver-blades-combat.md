@@ -188,3 +188,16 @@ change while the party fights on QUICK):
   0; GARRET, KELVAN, TOMAS, ALWYN the d20 plus the modifier; NESSA +2 (her save bonus). Control, save J's own DURGIN
   (j3.log): 10 -> 8, 13 -> 13. **Ours before:** no +1. **Built:** CombatSpells.luck_save (game.json luck_effect), in a
   fight's save and the ECL's (ecl_save_handlers). Not built: the camp's Reduce (spell_caster.gd, Pool's own rule).
+- **75, Giant Slaying, and 105, the ranger's bonus: seen and built.** No save holds a Giant Slaying sword: a lab file
+  (combat177/made/CHRDATE6.STF: save E's KELVAN, ranger 13, his Scimitar's slot holding ITEM1.DAX block 99's Two-Handed
+  Sword of Giant Slaying, his Mirror and Eyes put away) and the sword READIed in the game (VIEW, ITEMS: the effect is
+  attached there; readied in the file alone it isn't). Marcus' pets (lab combat177/g5.log, draws 249-264): KELVAN's d20,
+  6d6 (condition 10, then replaced), the sword's 3d6 against a large target, 6d6 = 20 (condition 4: 6d6 + Strength 6
+  replaces the damage), + his ranger level 13: **HITTING FOR 39**. Control without the effect (g4.log, draws 311-314):
+  3d6 13 + 8 + 13 = **34**. GAME.OVR's handler at 0x13162 is the rebuild's EffHolyWater (targetFlags +0x15E bit 0; MON1CHA's
+  six giants), TriggerEffectsWithCondition runs 75 at 10 and at 4 and the ranger's 105 after it (fxengine.pas,
+  effhndlr.pas EffRangerDamageBonus: distance 1, creatureTypeFlags +0x15D bit 3; read only). **Ours before:** 75 did
+  nothing, and **a Silver Blades ranger's 105 ran Pool's 0x69: 50% magic resistance, no bonus against giants** (KELVAN
+  in every save; chargen gives it to each new ranger). **Built:** effects_own 105, type_flags_at 0x15D, SB_GIANT_SLAYING
+  (hit_bonus +1, the condition-10 6d6 drawn, weapon_damage 6d6 + Strength), SB_RANGER. Headless (proj/k105.gd): 34 and
+  39 against the FIRE GIANT, the MEDUSA 21; KELVAN without 0x69.
