@@ -11035,3 +11035,19 @@ open
   **Next:** the drider room 21 (4,1); the efreet 8 (8,8) and 7 (8,13: Geildarr's image; any swing sets off the alarm
   and efreet with driders); the courtyard 6 (8,10-11) last, then the stairs (the paladin first). The driders hit
   hard (Hal 86 -> 6 in fight 19): both Fireballs in round 1, clerics ready to cure the front.
+
+## Player 288 (2026-12-17): Treasures, Llorkh (A) fights 21 on
+
+- Lab `~/gbr/player_lab/p288/ts288` (p287's tools, paths moved), saves in `p288/saves`.
+- **Fight 21, the drider room** (walk to 4,1: "SEVERAL LORD'S MEN ARE LOOKING UP AT THE CEILING. THEY DRAW THEIR
+  SWORDS AND ATTACK!"): 3 Lordsmen, 3 driders (36 HP, composite long bows); dwarves and Zhentil fighters join on
+  our side. **Try 1 lost:** MISSILE TOE's Fireball found no target when its aim opened (wasted); a drider took SIR
+  50 -> 12 in one turn; HAL walked to 25,12 at 25/86 and died there (the last drider shooting from 23,11). **Reloaded
+  H** (DOSBox restarted, **pid 4113032**; the Journal word this time: page 20, the 2nd word after SLOW POISON = A;
+  the journal's line: "Slow Poison revives a poisoned person for the duration of the spell"). **Try 2**, same plan
+  (Fireball x2 at the group, Hold Person on the Lordsmen, Prayer, melee, `--quick 'DWARF FIGHTER'`), `--floor 0.5`:
+  won in 21 turns, none down (HAL 10/86 at the end), **863 XP each**; 3 gems, 27 platinum taken (3 composite long
+  bows, 3 short bows, 79 arrows, chain, swords, shields left). FIX, REST to 19:03 unbroken, FIX. **Saved in camp,
+  slot I** (`p288/saves/ts288_event21_I`, 4,1 W, full HP and spells).
+- *seen*: fight_ts can't aim a cure left open from an earlier call (it stops); by hand: NEXT cycles only foes and the
+  caster, so NEXT to the caster, MANUAL, one arrow to the friend, TARGET.
