@@ -2130,6 +2130,10 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 ## fight from save J at seed 404 (lab combat177/f404b.log, draw 659): KELVAN, ranger 13, spell save 13, d20 13 fails;
 ## his record's Intelligence 13 -> 3, Wisdom 14 -> 3. Ours before: any target saved at its own value, a failure added
 ## Pool's 0x44 (a hit that paralyses).
+## Curse's (game.json feeblemind rules "curse"; Talonius' Curse magic.pas SpellFeeblemind, effhndlr.pas EffFeeblemind,
+## read only): every class rolls, the save value 1 easier for a cleric (class 0), 4 harder for a magic-user (5), 2 harder
+## for any other; failing, its own 68 makes Intelligence and Wisdom 7, "IS STUPID", no casting, a begun spell lost; no
+## line when it saves. Ours before: a plain save and the effect alone.
 const FEEBLE_CLERIC := [0, 8, 12]
 const FEEBLE_MAGE := [5, 13, 15, 16]
 const FEEBLE_PLUS2 := [9, 10, 11]
@@ -2142,9 +2146,13 @@ func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
 	var top := 0
 	for k in 8:
 		top = maxi(top, t.level_in(k))
+	var fm: Dictionary = GameData.game().get("feeblemind", {})
+	var curse := str(fm.get("rules", "silver")) == "curse"
 	var shift := 0
 	var hit := true
-	if t.class_id in FEEBLE_CLERIC:
+	if curse:
+		shift = -1 if t.class_id == 0 else (4 if t.class_id == 5 else 2)
+	elif t.class_id in FEEBLE_CLERIC:
 		shift = -1
 	elif t.class_id == 4:
 		shift = 1 if top == 8 else (2 if top >= 9 else 0)
@@ -2156,7 +2164,7 @@ func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
 		shift = 2
 	else:
 		hit = false
-	var effect: int = int(GameData.game().feeblemind.get("effect", 68))
+	var effect: int = int(fm.get("effect", SpecialAffects.own_id(table.effect(id))))
 	if hit:
 		var kind: int = table.field(id, 9)
 		var was: int = t.saves[kind] if kind < t.saves.size() else 20
@@ -2168,12 +2176,14 @@ func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
 		if not made and not resists(t, effect):
 			_add_spell_effect(t, effect, id, dur, lvl)
 	if not t.has_affect(effect):
-		c.message.emit("%s IS UNAFFECTED" % t.name)
+		if not curse:
+			c.message.emit("%s IS UNAFFECTED" % t.name)
 		return
+	var score := int(fm.get("score", 3))
 	if t.stats.size() > 2:
-		t.stats[1] = 3
-		t.stats[2] = 3
-	c.message.emit("%s IS MADE STUPID" % t.name)
+		t.stats[1] = score
+		t.stats[2] = score
+	c.message.emit("%s %s" % [t.name, str(fm.get("words", "IS MADE STUPID"))])
 	var tc: Dictionary = c.combatants[j]
 	tc.no_spells = true
 	if not tc.get("pending", {}).is_empty():
