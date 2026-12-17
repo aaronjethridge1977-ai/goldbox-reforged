@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 266: no new checks; item names from their words (all games); Silver Blades' save row switch, title, credits, spell counts, area names and wall marks; 400 ruins doors seen the same (lab only)
+
+- **Every item's name from its words** (P221; all games): `GameItem.from_record` names a record from its words 47-49
+  and byte 53 (ItemNames, the game folder from main.gd) and keeps the cached text only when they build nothing, as the
+  original never shows the cached text. Silver Blades' DAX records cache stale names (the canary's "Footman's").
+  Gate: the fast set and the Curse list.
+- **Silver Blades (lab only):** the save row with ORIGINAL'S BUGS off (docs/original-bugs.md S1); the introduction's
+  order and the credits screen (P217, 0 px); spell lists with counts (P222, 0 px); areas.json and wall_marks.json
+  (P218). The ruins' zone doors: 12 specials and 400 doors the same in both (silver-blades-changes.md section 22).
+
 ## Chat 265: no new checks; Silver Blades' Curse import repairs a slipped Strength (switch off); the mine's first visit, the headquarters' door and the wyrm's death pages seen (lab only)
 
 - **Silver Blades' Curse import** (Combat 175's request; P216's rule, docs/original-bugs.md C2): with ORIGINAL'S BUGS
