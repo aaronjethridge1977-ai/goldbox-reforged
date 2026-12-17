@@ -10481,3 +10481,32 @@ open
 - fight.py: one call hit `timeout 115` mid-fight (the commander); the next call carried on. Planning HOLD PERSON at
   griffons spent it (my plan, not the tool).
 - No code-change difference this run.
+
+## Player 263 (2026-12-17): weight, out of Llorkh, Muthtur leaves at Loudwater, ettins on the way to the Star Mounts
+
+- Lab `~/gbr/player_lab/p263/gw263` (gw262's tools). New: `money.py` (each member's coins, encumbrance, movement from
+  the sheets), `coin.py FROM TO COIN AMOUNT` (VIEW, TRADE of coins), **`ovplan.py` now reads the overland's closed
+  edges** (GEO6 page byte 770 + square, 2 bits a side, N E S W from the low bits; 0 = closed; the old one kept as
+  `ovplan_p262.py`). No Coach 21 section had landed; Coach 20's tools.
+- **Weight** (sheets, not kit.py's first read): Anna's 110 arrows weigh 440 (dropped: move 3 -> 6, splint mail's cap),
+  Amber's 104 arrows dropped (3 -> 6), Missile Toe's 200 platinum and 250 gold, Snoozeleaf's 50 platinum moved on;
+  Snoozeleaf's unidentified CHAIN MAIL, LIGHT CROSSBOW, 3 QUARRELS dropped, the BROAD SWORD to Krevish. **Krevish's
+  allowance is 200** (STR), not room for coins, and **an NPC's sheet has no TRADE** (ITEMS DROP EXIT): his 250 pp and
+  350 gp stay (move 9) for his own training fee. Slot A = `gw263_light` (Llorkh (4,6), full, weights fixed).
+- **Llorkh's way out is the west side (0,10)**: step W -> overland page 26 (13,11) = global (49,27). Two street
+  patrols (6 and 4 ZHENTIL FIGHTERS): won, nobody down (Hold Person, Fireball). tw.py walked into the trapdoor tavern
+  (1,8) once: reloaded A; `--avoid "14,1 1,8 6,8 1,9 5,9 ..."` after.
+- **No land way north from Llorkh except through Loudwater** (*code* + *seen*): the ford (42,26) is closed to the north
+  (edge bytes); Loudwater's exit facing W puts the party at (40,26), north of the river (ECL3 15 0x81D2). **Muthtur
+  leaves at Loudwater's gate** ('HALF-ORCS AREN'T WELCOME', CONTINUE / GO BACK; ECL6 21 0x8FC3): the guide's 2e has
+  him 'the arena's cells to Loudwater', so not reloaded. Loudwater's tavern (4,6) LEAVE asks WHICH EXIT: WEST; the
+  west gate (0,9), step W.
+- With the edges, **Sundabar (47,4) has no land path from (40,21) nor from the Star Mounts' square**: the Star Mounts
+  first (5 squares off). The Star Mounts' square is (38,18) (value 115: the aarakocra, or the giant snake and the bird
+  first: HELP BIRD; ECL6 21 0x905E), reached from (38,19).
+- **3 ETTINS at (40,21)**: won, nobody down (Fireball, MMs). Rest interrupted at (40,21) by **5 ETTINS** (46 HP each):
+  the casters had only Stinking Clouds left (the earlier rest never finished). **Sir's WAND OF ICE STORM can't be
+  readied in a fight** (sword and shield in hand: READY and USE do nothing). **Krevish down (0 HP, status 4) at turn
+  14**, Sir 30/59, Hal 48/76; ettins 46/46/10/18/46. **Stopped there (context)**: DOSBox :97 sits in that fight.
+- fight.py 'UNTRAINED: 8 levels waiting' (Sir +1, Amber +1, Anna +1, Missile Toe +2, Snoozeleaf +2, Krevish +1).
+- No code-change difference this run.
