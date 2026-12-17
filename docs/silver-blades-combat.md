@@ -217,3 +217,19 @@ change while the party fights on QUICK):
   sb/oursf1, oursf2, keys_j): GARRET IS UNAFFECTED; KELVAN IS MADE STUPID. **Open:** Disintegrate (111: save vs spell
   or DISINTEGRATES, dead; the wizard is in the inner sanctum's fights, AB6E / ACCF / B009, not reached yet); the camp's
   Heal doesn't give Intelligence and Wisdom back in ours (main's camp_fix.gd; request on the board).
+- **Main 265's fight items** (board 2026-12-17 02:15; lab combat177 sb/oursm*, sb/oursw*, wy*.log, cl*.log):
+  - *The mine's fight* (SAVGAMG_mine): no difference. Ours' cells (`cells` key: distance 0, SPRITE_START 69,2 cut to 1
+    open square then two SPRITE_ADVANCEs) put every figure where the original's frame m4 shows it; only the first mover
+    differs, and that is the initiative dice: ours' seed 1 gives the original's view with GARRET boxed (cmpM4_seed1.png).
+  - *The 1-HP wyrm*: the lab file, not a rule. main's mkdax.py wrote literal runs of 128 bytes (control 0x7F); the
+    original's DAX decoder does nothing on 0x7F (Talonius' DecompressDax; seen: clist.py read the record one byte
+    off, "NCIENT DRAGON", status 0, enabled 0, side 0, so no foe and the fight ended before round 1, no dice drawn).
+    Rebuilt with runs of 127 (combat177/mkwyrm.py), the original fights: GARRET hits (d20 18, d12 1), the round plays
+    out, CONTINUE BATTLE, then 10,814 XP each, as ours. Ours ending at once when every foe is dead is the QoL of
+    2026-11-10 (Combat.outcome).
+  - *KELVAN's AC 2 -> 4*: a Silver Blades rule. On QUICK the computer rates its weapons with the shield's hands still
+    counted and rates 0 a weapon past 2 hands in all (GAME.OVR 0xE4C6 takes off only the readied weapon's hands from
+    record +0x199; 0xE471 cmp ax,3 / jl); Pool and Curse take the shield off too and allow 3. Ours had readied KELVAN's
+    Halberd +2 and put his Shield away. The original (DOSBox, wy3/wy4: KELVAN on QUICK) kept the Long Sword +1 and
+    AC 2. **Built:** game.json ai_weapon_hands (limit 2, shield_counts) in Combat._rate / choose_weapon; ours now AC 2.
+  - *RANDCOM.DAX*: Silver Blades has none; CombatArt.load_set looks before opening (no "cannot read" line).

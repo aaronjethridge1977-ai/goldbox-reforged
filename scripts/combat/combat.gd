@@ -1222,8 +1222,10 @@ func _rate(m: PartyMember, it: GameItem, hands_left: int = 0) -> int:
 	if types.hands(it.type) <= 1:
 		r += 3
 	# 0xBF22: 0 when the hands held by other readied items (record 0x100 less the readied weapon's and
-	# shield's) and the weapon's own would pass 3.
-	if hands_left + types.hands(it.type) > 3:
+	# shield's) and the weapon's own would pass 3. Silver Blades (game.json ai_weapon_hands): the shield's hands
+	# stay counted (choose_weapon) and 3 is already too many, so a shield-bearer rates a two-handed weapon 0
+	# (GAME.OVR 0xE471: cmp ax,3; jl; 0xE4C6 takes off only the weapon's hands from record +0x199; Combat 177).
+	if hands_left + types.hands(it.type) > int(_ai_hands().get("limit", 3)):
 		return 0
 	# 0xBF3E: an aligned sword (byte 62 0x84) that doesn't answer to the bearer (byte 61's low nibble against
 	# record 0xA0) rates 0; 0xBF5F: so does an item whose byte 61 is 0x53 (main chat 97: the throne room's LIRA
@@ -1233,6 +1235,12 @@ func _rate(m: PartyMember, it: GameItem, hands_left: int = 0) -> int:
 	if it.raw.size() > 61 and it.raw[61] == 0x53:
 		return 0
 	return r & 0xFF                 # the original keeps the rating in a byte
+
+
+## The computer's weapon rating's hands rule (game.json ai_weapon_hands): limit, the most hands the weapon and the
+## other readied items may hold (Pool and Curse 3, Silver Blades 2), and shield_counts (the shield's hands stay in).
+static func _ai_hands() -> Dictionary:
+	return GameData.game().get("ai_weapon_hands", {}) as Dictionary
 
 
 func choose_weapon(i: int) -> void:
@@ -1250,7 +1258,7 @@ func choose_weapon(i: int) -> void:
 	var other_hands := hands_used(m)
 	if m.weapon != null:
 		other_hands -= types.hands(m.weapon.type)
-	if m.shield != null:
+	if m.shield != null and not _ai_hands().get("shield_counts", false):
 		other_hands -= types.hands(m.shield.type)
 	for it in m.items:
 		if not types.has(it.type) or types.slot(it.type) != ItemTypes.SLOT_WEAPON:
