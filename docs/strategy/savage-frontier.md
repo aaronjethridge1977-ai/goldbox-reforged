@@ -374,6 +374,26 @@ time it matters):
 | Kraken mages and Zhentil commanders (the finale) | casters with a guard | hit every caster before its turn (Curse's card rule 8: one hit each, not one at a time); Hold Person on the commanders; Stinking Cloud |
 | Shambling mounds (the finale, 8 at once) | AD&D's mounds shrug off fire and grow on lightning (check the record before relying on it) | **Stinking Cloud first** (*Jeremy*, 2026-12-17: it has worked on them before): a mound that fails its save is helpless and dies to one hit, so cloud it (none of ours inside), then the fighters strike. Then Magic Missiles, Ice Storm (the wand), melee with Bless and Prayer, one mound at a time. Hold Person can't take them; no Fireball (immune) and no Lightning Bolt. Record (*seen*, Player 265): HD 11, 49 HP, AC -4, THAC0 10, 2 x 2d8, **swallows** a member in reach (13-25 a round until it dies) |
 
+## 2g. Gateway's magic items: where each is won (Guide 18, *book*: the Cluebook's magic-item list; for the gear check)
+
+| Area | Item | How |
+|---|---|---|
+| B Nesme | Mace +1, Chain Mail +1 | the Banite cleric |
+| E Kraken complex | **Long Sword +2** (the one stolen at the start), Dagger +1, the magic-user scroll | the Kraken commander; the storeroom; the library |
+| F Neverwinter | Arrows +1 x20 | the Master of the Indoor Gardens |
+| F Neverwinter (from J's ore) | **Sword of Stonecutting +3** (double damage on stone: Sundabar's golem) | meteorite ore found in Tuern, made by Neverwinter's craftsman |
+| H Luskan | Sword of Icewind Dale +1 (double on fire creatures), Wand of Ice Storm (3), Arrows +1, Mace +1, Composite Bow +1 | taken from the pirates |
+| I Hosttower | Bracers AC 6 | the Hosttower wizard, with the statuette of the East |
+| J Tuern | **Armor of the Glacier** (fire damage halved) | the old knight Kestutis, saved from pirates |
+| K Gundarlun | Shield +1 | Jagaerda returned to the castle |
+| L Purple Rocks | Shield +1 | the scrags north of the Kraken HQ |
+| Q Under Llorkh | Broad Sword +1, Chain Mail +1 | the Zhentil commanders |
+| R Star Mounts | **Wand of Defoliation** (the shambling mounds' bane), Necklace of Missiles (3 Fireballs), Dagger +1 | after Ceptienne |
+| T Ascore | Elven Long Sword (+2 v. undead), Bow +2 and Arrows +2, Dwarven Battle Axe +2, Broad Sword +1, Crossbow and Quarrels +1, Chain Mail +1, Bracers AC 4 | the mirror room's pit; the mummies' chest; the ettin; the commanders; room 3's mage |
+
+**Shops with magic:** Silverymoon's (C) and Neverwinter's (F) sell arrows +1 in tens (120 a ten) besides the scrolls
+(2f), and a few +1 weapons, potions and a wand (*code*, ITEM2 35, ITEM3 37).
+
 ## 2c. The thief check (Guide 18, both games' scripts and maps; *code*)
 
 **No path in either game needs a thief.** Every lock, trap and climb the scripts hold, and the locked doors in
