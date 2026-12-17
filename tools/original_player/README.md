@@ -10784,3 +10784,10 @@ open
   (Sir 10, Hal 46, Amber 14, Anna 12, Missile Toe 13, Snoozeleaf 3; Krevish dying). If the Lead rules the edit for
   combat 4 too: `skipfight.py kill` now, guard round, Sir's Up off the edge, `skipfight.py xp`, then the ending
   (ECL6 28). Otherwise reload I.
+
+## Player 272 (2026-12-17): waiting on the Lead
+
+- Lab `~/gbr/player_lab/p272/gw272` (gw271 copied, paths changed) and `p272/saves`. The Lead's answer to the 13:38
+  request (Vaalgamon's combat: edit, two tries, or later) had not come by 13:45 (the Lead away), so nothing was played:
+  **DOSBox :97 (pid 3688110) is still in combat 4, round 3, at Missile Toe's turn**, as Player 271 left it (memory read
+  13:44: the same HP; Krevish 0, status 5; every foe at full HP).
