@@ -1,0 +1,16 @@
+{
+	"game": "Secret of the Silver Blades (DOS)",
+	"about": "The automap's door marks (P218, main chat 266; as Curse's: P118's rule, P172): what each wall picture shows in the 3D view. Keyed 'file:block' (WALLDEF<file>.DAX block), one letter per wall in the block's order: D a door (or a gate, a portcullis, an ice door, a door's outline in the wall), A an archway or opening (a tunnel, stairs, an open gate, a gap in a hedge, a low heap of rubble or ice), W a wall or scenery (torches, windows, fences, counters, shelves, a hearth; the blank last walls). Sorted by eye from every picture of Silver Blades' WALLDEF1-3 drawn alone (lab data/c266/st266 allwalls266.gd, aw/walls1-3.png); not yet checked against the maps' door bits.",
+	"walls": {
+		"1:7": "AAWWWDDDWW",
+		"1:10": "DAAWWWAWAD",
+		"1:19": "AWWDW",
+		"1:21": "AWWDDWDWDWDWDDW",
+		"2:1": "AAADWWWWDA",
+		"2:6": "DWAWW",
+		"2:9": "AWWDD",
+		"2:15": "AWWDDWDWDW",
+		"3:3": "WWWDAAWDDAWWWWW",
+		"3:13": "ADWWWDDAWW"
+	}
+}
