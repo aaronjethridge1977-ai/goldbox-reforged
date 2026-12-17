@@ -10142,3 +10142,27 @@ open
   No code-change difference.
 - **Next:** the W garden ((2,3) N) and the SE garden ((12,14) S): 3 fights each, a FIX between; then train at (6,11)
   (Krevish now; MUs at 10,001), the River's Heart's prices (darts; the scrolls when gold allows: 2f).
+
+## Player 249 (2026-12-16): the W and SE gardens cleared, nobody dead; Krevish fighter 4, Missile Toe magic-user 4
+
+- Lab `~/gbr/player_lab/p249/gw249` (gw248's tools); estimates and notes in `gw249/README.md`; saves in `p249/saves/`.
+- **W garden** (Zemaitis, from (2,3) N; paced (2,2)-(4,2)): manticores 304 XP + 515 gp (Missile Toe 18 -> 9 from
+  spikes; moved 3 squares W out of line and not hit again); manticores again (broke a camp FIX in the garden; Krevish
+  25 -> 9 from spikes) 304 + 515; the third came during the next FIX: FLEE worked; after a rest, 2 displacer beasts +
+  Zhentil fighter 243 + 86 gp. **SE garden** (from (12,14) S; paced (12,15)-(13,15)): displacer beasts, manticores
+  304 + 515, beasts + Zhentil 243 + 86. Each fight: both MUs' Magic Missiles on one foe, the front on QUICK. Nobody down.
+- **Resting in Neverwinter** (*code* ECL3.6 83D6, *seen*): street squares 'GUARDS TELL YOU TO MOVE ALONG' (no rest);
+  the Warm Water Way inn (event 13) 'YOUR REST IS RUDELY INTERRUPTED!' (a fight); garden squares rest but the garden's
+  fight cuts in. **The Neverwinter Inn ((12-13,4-6), 1 pp) rests: FIX there.**
+- **Training (6,11)** (*seen*): TRAIN CHARACTER, Return: PICK CHARACTER (Up/Down; Home/End do nothing), Return:
+  WHO PAYS 1000 GP (a payer short of 1,000 is refused silently: the prompt stays), WILL BECOME, YES; a magic-user then
+  picks a spell. `shared/train.py` misreads Gateway's hall (reports 'refused: HUMAN CHANGE CLASSES' at WHO PAYS).
+  **Krevish fighter 4 (19 -> 29 HP); Missile Toe magic-user 4, picked Mirror Image (2f)**. **Snoozeleaf not trained:
+  no member holds 1,000 gp** (Sir 336 gp + 14 pp, Missile Toe 30 pp + 1 gp). In the walking menu, Up/Down selects
+  the member (VIEW shows them).
+- **The River's Heart (6,0)**: Dart of Hornets' Nest 1,000; MU scrolls 4,050 / 2,700 / 1,350; 10 +1 arrows 120;
+  +1 battle axe 2,500. No plain darts (and none of the 8,100 for 2f's scrolls).
+- **Now: slot B = `gw249_trained`** (River's Heart (6,1), 11:23; MUs' Magic Missiles spent, Sir 36/42: FIX at the
+  inn first). XP 11,140 each (Krevish 9,698). DOSBox :97 pid 741252. No code-change difference.
+- **Next:** 450+ gp for Snoozeleaf's training (Ray of Enfeeblement, 2f), then the route on from Neverwinter (2d);
+  the scrolls need 8,100.
