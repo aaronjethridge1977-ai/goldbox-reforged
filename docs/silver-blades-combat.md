@@ -145,3 +145,9 @@ change while the party fights on QUICK):
   goes only when everyone in its cone is the breather's foe, so a dragon meets one only charmed onto the party's side;
   no save offers that, so it is built from the code: in Silver Blades' breath a target with 73, or with 93 under fire,
   takes nothing and has no line, after its save (dice unchanged). Ours before: the full damage.
+- **QUICK bandages (the commander's fight, save J):** the original's computer-run party member first bandages the first
+  dying member, its turn ended (combatai.pas AiMoveAttack; DOSBox, Combat 174's c1.log 14.78: DURGIN down dying, TOMAS /
+  DURGIN / IS BANDAGED), as Curse's; ours kept Pool's rule (QUICK never bandages; ours6 let DURGIN bleed, YOUR TEAMMATE IS
+  DYING). Now game.json quick_bandage as Curse's: ours on the same save (lab combat176/sb/ours1, seed 1): DURGIN, then
+  ALWYN, IS BANDAGED by the next member to act. The rest of the fight's lines as the original's kinds (delayed casts,
+  (CASTING), Lightning Bolt, Minor Globe's IS PROTECTED, Slow's IS SLOWED, GUARDING).
