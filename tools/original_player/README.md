@@ -10855,3 +10855,27 @@ open
 
 - Lab `p283/gw283` and `p283/saves` ready. The 13:38 request still open at 15:28: step 2 set aside a twelfth time;
   DOSBox :97 (pid 3688110) untouched in combat 4, round 3, Missile Toe's turn.
+
+## Player 284 (2026-12-17): Vaalgamon's combat edited past; Gateway's ending recorded
+
+- Lab `~/gbr/player_lab/p284/gw284`. **Jeremy's (a), 15:29 through the Lead:** edit past combat 4 as combat 3, then
+  record the ending. Done on DOSBox :97 (pid 3688110) from Player 271's round 3, 15:31-15:36.
+- **The edit** (`skipfight_kill_c4.log`, every byte): `skipfight.py kill` at Missile Toe's turn: 17 foes (Vaalgamon
+  150, 4 commanders 60, 4 Kraken mages 19, 8 mounds 49) HP +0x1A4 -> 0, status +0x195 -> 6; members' XP kept.
+  Missile Toe then BANDAGEd Krevish (dying 5 -> unconscious 4). **Seen: after Sir's first step off the edge
+  Vaalgamon's HP read 1 (status still 6), Hal 46 -> 39 and Snoozeleaf 3 -> 0 (dying): something still hit in that
+  round, and the edge step did not end the fight** (the source not seen: regeneration, or a spell he had begun).
+  `vzero.py` set his HP 0 again (logged; it rewrote the other 16 with their own values); Hal BANDAGEd Snoozeleaf; Sir's
+  next Up off the edge ended it (Sir 10 -> 1 in that round). Award 33,440 XP to each of the five standing;
+  `skipfight.py xp` put it back (`skipfight_xp_c4.log`). Treasure left (EXIT, 'THERE IS STILL TREASURE LEFT', NO).
+- **The ending (ECL6 28), 26 text screens, each kept as `p284/gw284/ending/NN.png` + `NN.txt` (06-30):** the party
+  leaves the building; the dead drag Vaalgamon and his men under; armies close in from every side; Amanitas appears
+  (half-formed), says Krevish was a Lords' Alliance agent; 'the party is again made whole'; Sir Cumference sets the
+  four statuettes upside down in the altar and the Ring of Reversal on top; the light calls the monsters, which
+  destroy the leaderless Zhentarim armies; the party escapes to the cliffs and returns to Yartar to cheers; 'VICTORY
+  IS SWEET...'. Then (ECL) Krevish leaves the party and `NEW_ECL 1`: walk mode at (1,10) N 21:32, the game goes on.
+  No XP from the ending (XP the same before and after).
+- **Seen: 'made whole' set every HP to full but left Snoozeleaf's status UNCONSCIOUS (32/32 on her sheet,
+  `ending/33_snoozeleaf_view.png`)**: a bandaged member stays unconscious through the ending's heal.
+- **Saved in slot A** (every slot was in use; A's old content is kept as `p263/saves/gw263_light`): kept as
+  `p284/saves/gw284_ending_A`. DOSBox :97 (pid 3688110) left there, in walk mode.
