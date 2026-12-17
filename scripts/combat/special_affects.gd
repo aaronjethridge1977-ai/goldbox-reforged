@@ -200,6 +200,9 @@ const SB_GAZE := SB_OWN + 58           # (EffPetrifyingGaze, condition 14) the m
 const SB_REFLECTABLE := SB_OWN + 59    # (condition-less marker) a gaze a mirror's 72 turns back
 const SB_IMMUNE_FIRE := SB_OWN + 93    # (EffImmuneFire, condition 6) a fire attack's damage nullified, no line (the fire
 										# giant; element_damage; DOSBox, Combat 175: a Fireball on one, lab combat175/sb/s2.log)
+const SB_IMMUNE_BREATH := SB_OWN + 73  # (EffImmuneBreath, condition 6) a breath's damage nullified, no line (the dragons;
+										# combat.gd _curse_breath; Combat 176, code only: a breath goes only where all in
+										# its cone are the breather's foes, so only a charmed dragon meets one)
 const SB_TOUCH := SB_OWN + 65          # (EffFleshToStone, conditions 2 and 3) a hit's target saves vs petrification or
 										# IS TURNED TO STONE (the cockatrice; combat.gd _on_hit_specials)
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS

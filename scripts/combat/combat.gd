@@ -4494,6 +4494,12 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 		var dmg := m.hp_max
 		if _save(tm, 3, 0):
 			dmg /= 2
+		if not element_words and (tm.has_affect(SpecialAffects.SB_IMMUNE_BREATH)
+				or (kind & SpecialAffects.FIRE and tm.has_affect(SpecialAffects.SB_IMMUNE_FIRE))):
+			# Silver Blades' breath (its mask 0x21 fire, 0x22 cold: the breath bit 0x20 and the element's) after the save:
+			# a dragon's 73 and a fire giant's 93 (fire) bring it to nothing, and no line (Talonius' Silver Blades magic.pas
+			# EffDragonBreath, effhndlr.pas EffImmuneBreath, EffImmuneFire, read only; Combat 176, code only).
+			dmg = 0
 		if dmg > 0:
 			_routine_line(k, SpecialAffects.damage_words(tm.name, dmg, kind if element_words else 0))
 			hurt(k, dmg, kind)
