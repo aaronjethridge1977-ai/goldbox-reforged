@@ -11026,3 +11026,12 @@ open
   7th word after SLOW POISON = DURATION). **Try 2:** Fireball x2 at the group, Hold Person x2 at the Banites, melee,
   `--quick 'DWARF FIGHTER'`: won in 20 turns, none down (Hal 66/86), 880 XP each; 2 gems, 82 platinum taken (flails,
   helms, banded, 2 composite long bows left). REST to 02:05. **Saved slot G** (`p287/saves/ts287_event14_G`, 5,5 E).
+- **Fight 19, the dark room** (walk to 8,0: "THIS ROOM IS VERY DARK, BUT YOU CAN HEAR SOMETHING MOVING TOWARDS YOU"): 3
+  driders. Fireball x2, Prayer, then Magic Missiles at the driders; **HAL fell to 6/86** (two floor stops; both
+  clerics' Cure Light Wounds on him); won, none down, 745 XP each; 3 gems, 15 platinum (3 composite long bows, 19
+  arrows left). FIX, REST to 10:36, FIX. **Saved in camp, slot H** (`p287/saves/ts287_event19_H`, 8,0 W, full HP;
+  REST asks 00:00 after, nothing to memorize). HAL's sword and shield checked readied. **DOSBox :97 pid 4064914.**
+- Llorkh so far: fights 17, 3 (Player 286), 11, 22, 9, 4, 5, 12, 14, 19 won; no member died; one reload (14).
+  **Next:** the drider room 21 (4,1); the efreet 8 (8,8) and 7 (8,13: Geildarr's image; any swing sets off the alarm
+  and efreet with driders); the courtyard 6 (8,10-11) last, then the stairs (the paladin first). The driders hit
+  hard (Hal 86 -> 6 in fight 19): both Fireballs in round 1, clerics ready to cure the front.
