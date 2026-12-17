@@ -180,6 +180,7 @@ static func load_files(sav_path: String, itm_path: String) -> PartyMember:
 	var spc_path := GameData.real_path(sav_path.get_basename() + "." + RecordMap.effects_extension())
 	if m != null and FileAccess.file_exists(spc_path):
 		SpecialAffects.add_records(m, FileAccess.get_file_as_bytes(spc_path))
+	ItemPowers.repair_slipped_strength(m)    # P216: the Pool import's slipped Strength byte (ORIGINAL'S BUGS off)
 	return m
 
 
