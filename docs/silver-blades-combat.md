@@ -262,10 +262,11 @@ change while the party fights on QUICK):
   aren't the game's dice; the rule is). Ours (lab ours3, plan fb.plan): RED HATCHLING TAKES 32 POINTS OF DAMAGE FROM
   FIRE, IS KILLED, the party in the blast too.
 - **The difficulty cell: every hostile Silver monster came in at half its hit points (main path).** Ours read the
-  level at ours' cell 0x4CF4 (game.json difficulty.cell, from the rebuild's `cell[$4CF4]`), 0 in every save, so
-  (0 + 2) div 4 halved them. The rebuild numbers the zone's word cells from 0x4B00 (types.pas: `cell: array[$4B00..
-  $4EFF] of Word`), so its 0x4CF4 is the zone's word 0x1F4, the `difficulty` field at byte 0x3E8: ours' cell 0x4AF4
-  (ours numbers the words from 0x4900; main 254's new_game already wrote 0x4AF4 = 2). Saves C, C_hatch, E and J all
+  level at engine cell 0x4CF4 (game.json difficulty.cell), 0 in every save, so (0 + 2) div 4 halved them. 0x4CF4 is
+  the game's own address (the scripts' and the rebuild's: its zone 0 is 0x4B00-0x4EFF, eclmenu.pas GbvmZone), the
+  zone's word 0x1F4 (`difficulty`, byte 0x3E8); ours' engine numbers that bank from 0x4900 (content/silverblades/
+  ecl.json banks: game 0x4B00 -> engine 0x4900), so the key wants engine 0x4AF4 (main 254's new_game already wrote
+  0x4AF4 = 2). Saves C, C_hatch, E and J all
   hold 2 there and 0 at ours' 0x4CF4. DOSBox: save C's RED HATCHLINGs 11/11 (fba_cl.log) and save J's BC TROOPERs
   46/46 and BC LORD 78/78 (combat177 coned_cl.log): the records' own HP (level 2: x1); ours before 5 and 23.
   **Fixed:** difficulty.cell 0x4AF4; new_game no longer writes 0x4CF4. Ours now (ours2): the hatchlings HP 11. The
