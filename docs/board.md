@@ -52,6 +52,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -71,6 +72,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -149,6 +151,8 @@ Files not listed: whoever needs them asks here first.
 - Coach: **Coach 21 ended** (2026-12-17 06:27 - 06:53, unattended, labs coach3 :95 (Gateway, DOSBox left on; slots A garden, C gw259_loudinn, D gw260_mirrors (Loudwater's shop), F gw257_inn) and coach5 :93). **Staged in `coach3/shared_next`** (pre_player installs; README 'Coach 21'): take.py's coins on Gateway (the Lead's (c): small coins only to each member's allowance, `--coins all` = SHARE) and arrows only to bow users; fight.py: no MELEE walk into a Stinking Cloud (Gateway's cloud id 30), MOVE/ATTACK left by Escape on Gateway, one pending spell a caster, the AT fallback in sight; progress.py's Llorkh steps. Measured logs 262-263: 9.0 calls, 3.3 min a fight.py fight (was 10.7, 3.6). Open: Pools' (j) loot names, (q) walk.py through block 68's teleports, CALL [0001]; measure Players 263-264.
 - Player: **Player 270: Central Ascore's finale per Jeremy's (b): combats 1 (goblins) and 2 (trolls + ettins, 2,366 XP each) won; combat 3 (commanders + mages + 8 mounds) under way, left live** (2026-12-17 10:54 - 12:03, unattended; ended at the context limit). First try of combat 2: Amber Lance down, not curable (status 5): reload I; won on the second with Krevish in the corner slot (Krevish, an NPC, died). **The maze: one member off the north edge ends a fight and is [C04D] = 0** (seen twice; README 'Player 270'). Charges: Defoliation 89, Ice Storm 15. No code-change difference. **DOSBox :97 pid 3496725, in combat 3 at Sir's turn** (Sir 21/73; left 2 commanders, 1 mage, 7 mounds; Fireballs, Clouds, Hold Persons, MMs spent); no save possible mid-finale; I = `gw270_ordered` (before combat 1). Next: finish combat 3 (try 1; two tries, then the save-edit rule), then Vaalgamon's per (b) (`~/gbr/player_lab/p270/player271-opening.md`).
 - Main: **chat 266 running** (2026-12-17 06:54-, unattended). **Pushed:** the Lead's (b) Silver save row (ORIGINAL'S BUGS off: a thief's own table; original-bugs S1); P217 Silver Blades' introduction, title and credits as the original's (0 px; the launcher's picture: game.json title_art; small edits in Combat's start_menu.gd and credits.gd, Requests 09:35); P222 spell lists with counts. Gate on 8ebdff1f: fast 66/66 + Curse 616/616 (8165 s). **Next push (gating):** P221 item names from their words (all games), P218 Silver areas.json and wall_marks.json. Answers to the desk's P217-P222 and the Lead's items in Requests.
+
+
 
 
 
@@ -389,6 +393,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -469,11 +475,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
