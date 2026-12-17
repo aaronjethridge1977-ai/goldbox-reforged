@@ -10559,3 +10559,28 @@ open
   (16-17,2-3); fighters and clerics went in: Sir swallowed, mound E killed, **Sir dead**, mound D 41 left. Counted
   as Jeremy's plan's first loss (a fighter's death; the fight's replay is short).
 - **DOSBox :97 left in try 8's fight** (Sir dead): reload E. No code-change difference this run.
+
+## Player 266 (2026-12-17): HELP BIRD try 9 (Jeremy's plan, second try) lost; passed by save edit; the gear restored
+
+- Lab `~/gbr/player_lab/p266/gw266` (gw265's tools); saves in `p266/saves`. Slot E's square: the walk screen shows
+  `2,3` on overland page 26 (`ovgo.py`'s global (38,19)); one step N (`ovgo.py 38 18 --max 1`) is the event.
+- **Try 9 (fight_bird9.log, 08:2x-08:4x):** placement differed from try 8: the mounds started at (19,8)/(18,6) and
+  reached our line in round 2, before the snakes. Missile Toe's Fireball (@group) caught one snake (2 HP); Snoozeleaf
+  saw nothing from (27,14), (25,13) or (25,11) and found the snakes and mounds from (27,12) (by hand: MOVE, keys,
+  **Enter** keeps the move; Gateway's **Escape in MOVE puts the member back** where his turn began); his Fireball
+  (@AT:20,4) killed one and left one at 3; MMs finished it. Mound D killed by 4 MMs and Sir. Mound E: **Stinking
+  Cloud has a short range** (about 3 squares; refused at 6, the spell spent); the second cloud landed on it from 3
+  squares (it struck nothing for ~3 rounds after, no status shown); the fighters missed AC -4 about 3 swings in 4.
+  It then held Hal ('(IMMOBILE)' on his panel; strikes only by AIM, TARGET) for ~11 a round; the clerics' CLWs (1d8)
+  could not keep up (Anna's ran out; Amber couldn't reach touch in time), **Hal dead**, mound E at 19. Krevish (NPC)
+  died by his own walk again. **Sir's Wand of Ice Storm** won't READY or USE for him (a fighter; wands are
+  magic-user items): give it to a mage.
+- Loss (Part III): question 2/3 wrong: the mounds can arrive first (placement varies), and our damage on AC -4 was
+  too low for a grab of ~11 a round; the fact missing: Stinking Cloud's range.
+- **Jeremy's rule (two losses on his plan): the save edited past the fight.** ECL6 block 21: 0x905E `COMPARE [4C41],
+  0` -> the snake text (0x910D) while 0; 0x91F5 `WRITE_MEM 1, [4C41]` right after the COMBAT (no XP or treasure
+  call between). Gateway's save keeps the script bank 0x4B00-0x4EFF as 16-bit words from SAVGAME byte 1 (read in
+  DOSBox: the bank at DS:0x5D68 matched the file at byte 1 but for 7 fight-time cells), so **[4C41] = SAVGAME.DAT
+  byte 0x283: 00 -> 01** (0x284 stays 00); nothing else changed, no XP, no items. Kept as `p266/saves/gw266_birdedit`
+  (slot E's names), installed in slot E. Checked: the step N now gives 'THE AARAKOCRA ARE HERE ... CARRY YOUR PARTY TO
+  THE MOUNTAINTOPS? YES NO' (0x9069). Journal entry #50's text is skipped with the fight.
