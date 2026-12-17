@@ -475,6 +475,14 @@ static func ended(m: PartyMember, a: Dictionary, out: PackedStringArray) -> void
 	if pal is Dictionary and not pal.is_empty() and int(a.effect) == int(pal.get("recently_cured", 141)):
 		CharacterSheet.set_cure_uses(m, maxi(CharacterSheet.paladin_levels(m) - 1, 0) / 5 + 1)
 		return
+	# Feeblemind's mark (game.json "feeblemind": Curse's 68, held as 0x100 + 68 by effects_own; Silver Blades' 68 raw):
+	# its end works Intelligence and Wisdom out again from the record, as Heal does in the original (Talonius' Silver
+	# Blades magic.pas SpellHeal, read only; Combat 177's request, main chat 266). Pool has no "feeblemind": untouched.
+	var fbm = GameData.game().get("feeblemind", {})
+	if fbm is Dictionary and not fbm.is_empty() and (int(a.effect) & 0xFF) == int(fbm.get("effect", 68)):
+		ItemPowers.curse_recalc(m, 1)
+		ItemPowers.curse_recalc(m, 2)
+		return
 	match int(a.effect):
 		Strength.ENLARGE, Strength.STRENGTH:
 			Strength.ended(m, a)
