@@ -1688,7 +1688,9 @@ func _show_messages() -> void:
 		_row24_msg = ""
 		if _hit_pic != pic_before and not (subj <= Combat.ROUTINE_SUBJECT):
 			_hit_pic = pic_before     # the spell's own picture again for its later lines
-		if _pending_msgs.is_empty() or not _continues(_pending_msgs[0]):
+		# A gaze's flight keeps the lines up: GAZES... while its picture flies, and with REFLECTS IT! while it flies back
+		# (DOSBox, Combat 175: lab combat175/sb/filmp/q f018-f023).
+		if _pending_msgs.is_empty() or (_pending_msgs[0] != FLY_MARK and not _continues(_pending_msgs[0])):
 			_panel_msgs.clear()
 			_skulls.clear()
 		_refresh()
