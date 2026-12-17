@@ -976,6 +976,9 @@ Xvfb :91, its own copy of sbroot: `st264/orig.sh`, `oboot.sh`), so main needn't 
    when a game has no overland; Curse's overland settings stay off). After: the same pixels. NO, then north and east
    to 44,35: the same pixels but rows 14-15 (the place line's wrap, known differences). The ruins' step dice
    (A RED SHAPE FLIES BY OVERHEAD!, MONSTERS ATTACK) rolled in ours by seed, none in the original's run: dice.
+   **The test build's stop seen** (section 19 item 5's open line): ours with `GBR_TEST_BUILD=1` from save G, m, Up, Y:
+   NEW_ECL 48 doesn't load; THIS TEST BUILD ENDS HERE: THE MINES COME NEXT. under the shaft, the party kept at 44,36 E
+   (lab `st264/oursT/t1.png`).
 4. **The opening** (*seen*, fixed by item 3): BEGIN ADVENTURING from save A: ECL2.17's four pages under **PICTURE 119**
    (BIGPIC2, the glacier): before, ours showed an empty frame on pages 1-4; after, pages 1-9 (to the treasure) the
    same pixels. **This is the first thing Jeremy's Silver test build shows.** The stretch's other big pictures: ECL1.32
