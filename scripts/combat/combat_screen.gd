@@ -134,6 +134,7 @@ var _cast_announced := false
 const CAST_MARK := "\u0001CAST"
 const BLOW_MARK := "\u0001BLOW"     # P205: a free blow begins (its attacker in _pending_subj)
 const BACK_MARK := "\u0001BACK"     # P205: the free blow is over (the mover in _pending_subj)
+const FLY_MARK := "\u0001FLY"       # Silver Blades' gaze: a picture flown (its figures and pace in _fly_queue)
 var _draining := false
 var _muted := false
 ## P16 step 3: computer turns step by step (lab: the view's corner read from the battlefield
@@ -163,6 +164,7 @@ var _turn_cleared := false   # Curse: a figure's turn began and no line has come
 var _message_count := 0   # every message so far (_messages keeps only the last six)
 var _flying := false
 var _flight := {}          # {img: Image, at: Vector2i} while a missile is drawn
+var _fly_queue: Array = []    # Silver Blades' gaze flights waiting for their FLY_MARK: [from, to, ms]
 var _spell_flight := {}
 var _cast_sound := 0         # the sound of the spell whose CASTS / USES line is still to show
 var _hold_seq: Array = []    # Hold Person's targets as taken, last aimed first: [name, cell, flown to before its line]
@@ -1090,6 +1092,24 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 			if not _draining:
 				_draining = true
 				_show_messages.call_deferred())
+	_combat.flown.connect(func(from: int, to: int, ms: int) -> void:
+		if paced() and not _muted:
+			if from == _selected and not _panel_kept and from < _combatants.size():
+				# The gazer's panel isn't drawn again through its turn's lines: a gaze turned back on it shows its HP as it
+				# gazed and no status under IS TURNED TO STONE (DOSBox, Combat 175: MEDUSA / HITPOINTS 9 / AC 5 from GAZES...
+				# to the stone line and after, lab combat175/sb/n1.log 5.94-6.27; ours drew HITPOINTS 0 and STONED from
+				# GAZES... on, the turn's end state).
+				_kept_state = _panel_state(_combatants[from], false)
+				_kept_hp = (_combatants[from].who as PartyMember).hp
+				_kept_team = int(_combatants[from].team)
+				_panel_kept = true
+			_pending_msgs.append(FLY_MARK)
+			_pending_subj.append(from)
+			_fly_queue.append([from, to, ms])
+			if not _draining:
+				_draining = true
+				_show_messages.call_deferred())
+	_fly_queue.clear()
 	_panel_for = -1
 	_combat.magic_note.connect(func(t: String) -> void: _say(t))
 	# A computer-run figure with no weapon readied at its turn's start that readies one: the panel drawn again with it
@@ -1296,7 +1316,10 @@ func _effect_line(msg: String) -> bool:
 
 ## A message that goes under the last one instead of replacing it.
 func _continues(msg: String) -> bool:
-	return not _panel_msgs.is_empty() and _falls_line(msg)
+	# Silver Blades' REFLECTS IT! goes on row 12 under the gaze's GAZES... (row 10), the lines kept (Talonius' Silver
+	# Blades effhndlr.pas EffPetrifyingGaze, read only; DOSBox, Combat 175: MEDUSA / GAZES... / GARRET / REFLECTS IT!,
+	# lab combat175/sb/op/n1_3; ours had cleared GAZES...).
+	return not _panel_msgs.is_empty() and (_falls_line(msg) or msg.ends_with(" REFLECTS IT!"))
 
 
 ## A figure's fall (GOES DOWN, IS KILLED...).
@@ -1376,6 +1399,17 @@ func _show_messages() -> void:
 				_posed = subj
 				_refresh()
 				await SafeWait.secs(self, 0.1)     # the attack routine's Delay(100) after the pose
+			continue
+		if msg == FLY_MARK:
+			# Silver Blades' gaze (Combat Chat 175; Talonius' Silver Blades effhndlr.pas EffPetrifyingGaze, read only): its
+			# picture, the rebuild's icon 18 (COMSPR 5 / 133, the spell's spark), flown with 4 steps and a wait of `ms` after
+			# each; the spark's 30 ms is ours' 240 px/s, so the gaze's 45 ms 160.
+			var f: Array = _fly_queue.pop_front() if not _fly_queue.is_empty() else []
+			if f.size() == 3 and int(f[0]) < _combatants.size() and int(f[1]) < _combatants.size():
+				_refresh()
+				_fly(_combatants[f[0]].cell, _combatants[f[1]].cell, [5, 133], 240.0 * 30.0 / float(f[2]))
+				await flight_done
+				_refresh()
 			continue
 		if msg == BACK_MARK:
 			if subj >= 0 and subj < _combatants.size() and not _combatants[subj].down:

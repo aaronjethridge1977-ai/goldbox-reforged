@@ -50,6 +50,10 @@ signal message(text: String)
 ## P205: a free attack on a mover begins (`done` false) or is over (true): the screen shows the attacker's panel and pose
 ## for its lines, then the mover's again (both rebuilds' free attack, see combat_screen _panel_for). Display only.
 signal free_blow(by: int, mover: int, done: bool)
+## Silver Blades' gaze: its picture flown from figure `from` to `to`, `ms` the wait after each step (the rebuild's
+## CombatAnimateMovingIcon with icon 18, which its start-up loads from COMSPR block 5: the spell's spark picture; Combat
+## Chat 175). Display only.
+signal flown(from: int, to: int, ms: int)
 
 const DIRS := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
@@ -4503,8 +4507,10 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 ## when the gazer holds 59 and the target 72 (a readied mirror's marker) "REFLECTS IT!" and the gazer is the one who
 ## saves; a failed save vs petrification (+0) "IS TURNED TO STONE". DOSBox (Combat 174, main 263's save F, Marcus'
 ## pets; lab combat174/sb/op/m1_1, m1_2): MEDUSA / GAZES... on its own panel, then TOMAS / IS TURNED TO / STONE on the
-## view moved to him; a gaze saved against prints nothing more (m1.log 10.27, 13.91). The flown picture (COMSPR 18) not
-## drawn yet.
+## view moved to him; a gaze saved against prints nothing more (m1.log 10.27, 13.91). The gaze's picture flies to the
+## target after GAZES..., and back after REFLECTS IT! (`flown`). Reflection seen in DOSBox (Combat 175, a lab-made save F
+## with save E's readied Mirrors; lab combat175/sb/n1.log, op/n1_1-n1_6): MEDUSA / GAZES... / GARRET / REFLECTS IT!
+## under the medusa's panel, then MEDUSA / IS TURNED TO / STONE.
 func _sb_gaze(i: int) -> void:
 	var c: Dictionary = combatants[i]
 	var m: PartyMember = c.who
@@ -4516,9 +4522,11 @@ func _sb_gaze(i: int) -> void:
 	var j: int = c.target
 	var t: Dictionary = combatants[j]
 	message.emit("%s GAZES..." % m.name)
+	flown.emit(i, j, 45)
 	var victim := j
 	if m.has_affect(SpecialAffects.SB_REFLECTABLE) and (t.who as PartyMember).has_affect(SpecialAffects.own_id(72)):
 		message.emit("%s REFLECTS IT!" % t.who.name)
+		flown.emit(j, i, 45)
 		victim = i
 	if not _save(combatants[victim].who, 1, 0):
 		stone(victim, "IS TURNED TO STONE")
