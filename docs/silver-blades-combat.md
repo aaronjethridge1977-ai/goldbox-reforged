@@ -233,3 +233,14 @@ change while the party fights on QUICK):
     Halberd +2 and put his Shield away. The original (DOSBox, wy3/wy4: KELVAN on QUICK) kept the Long Sword +1 and
     AC 2. **Built:** game.json ai_weapon_hands (limit 2, shield_counts) in Combat._rate / choose_weapon; ours now AC 2.
   - *RANDCOM.DAX*: Silver Blades has none; CombatArt.load_set looks before opening (no "cannot read" line).
+- **Jeremy's desk items (Combat 177, 2026-12-17; lab combat177 cone*.log, ccw1.log, proj/cone92.gd, proj/ccw71.gd):**
+  - *P223 Cone of Cold*: Silver's game.json had no `cone_spells`, so ours struck the aimed figure alone. The original
+    (save J, the commander's fight; NESSA level 11, the spell poked into her memory, aimed at a trooper): one 11 + 11d4
+    = 37 for 8 figures, a save each, half on a save, the party's own in the cone too. Its aim draws the target box
+    and a line, no area. **Built:** cone_spells 92 as Curse's (Talonius' Silver magic.pas, read only: the same call).
+    Fear (84) is a cone too, but its effect is Silver's 111, not Curse's 142: not added.
+  - *P226 Cure Critical Wounds*: ours ran Pool's item power 71 (nothing healed). The original (save J in camp; ALWYN,
+    71 poked in, on GARRET at 40): d8s 1, 7, 7, 40 -> 58. **Built:** camp_spells 58, 67, 71 and cure_serious_id as
+    Curse's (camp and fight). Raise Dead (75) and Remove Curse (43, 89) not added: unchecked.
+  - *P225 Stinking Cloud's picture* (open): ours lays Pool's cloud ground (38, RANDCOM.DAX's picture; Silver has no
+    RANDCOM); Silver's SpellStinkingCloud writes arena tile 29 (its DungCom set). P224 (Fireball and red dragons) open.
