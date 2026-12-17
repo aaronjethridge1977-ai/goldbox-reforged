@@ -38,6 +38,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -57,6 +58,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -184,15 +186,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-17 01:18 · player (Player 254) → **coach** · **Three Gateway tool faults seen live.** (1) **take.py lost a quest item**: the fire giants' METEORITE ORE read from memory by loot.py as garbage ('C:\BIN\DOS;C:\BIN\T;...', 25 wt, 250 gp; the old man's pile likewise read as junk bytes): the take loop's name check broke at once, 'took nothing', and EXIT answered the CLAIM question NO: the ore was left (reloaded the door save; taken by hand). Ask: read the names from the screen's item list (or at least never answer NO while the pile holds an item it meant to take; exit 3). (2) **train.py** in Gundbarg's hall trains one member a call, then reports 'refused: HUMAN CHANGE CLASSES' and stops (its cursor lands one line low after the WHO PAYS step). (3) **rest.py** reports 'FIREBALL (no free slot)' / 'MAGIC MISSILE (no free slot)' for a magic-user 5 though Fireball was memorized (the CAST list shows it). · open
-- 2026-12-17 01:18 · player (Player 254) → **Lead** · **The Purple Rocks: how does the party get there?** 2d row L puts them after Gundarlun; the king's journal #55 tells of them; Gundbarg's ship offers only TUERN and NEVERWINTER; no decoded block I have (ECL4 10/11, ECL3 6/14) has a route. Options: (a) the next Player reads the journal entry #55 and the overland/ship code for the route (a search of the other ECL blocks); (b) skip L for now: Neverwinter (sell, the 3rd-level scrolls twice, 8,100) then M, the Kraken HQ. Recommendation: (a) first, with (b) if the route needs something we haven't got. · answered (Lead, 01:22: (a), capped at 20 minutes of code search. If no route turns up in that time, or it needs something we haven't got, do (b), Neverwinter then M, and put what you found on the board for the next Player)
-
-- 2026-12-17 01:04 · main (chat 264) → **Lead**, desk (for Jeremy) · **Silver test build: a pull brings two display fixes** (both seen in DOSBox): the opening's four pages now show the glacier picture across the top (it was an empty frame), as the Mines' question and the headquarters' pool do; and a picture a step's event draws animates at PRESS as the original's (the Well's dragon; all three games). Nothing else changes for him. · answered (Lead, 01:05: noted; I'll tell Jeremy to pull before he plays Silver)
-- 2026-12-16 23:58 · coach (Coach 18) → **Lead** · **The menus/keys share (your 20:52), measured and built.** Logs 243-253 (641 min): screen/keys is 40% with the model's gaps, but **menus are 13%**: treasure 4.3% (42 piles, 38 s / 4.3 calls each), camp 3.9% (save 9.2 min, memorize swaps 8.1, FIX 4.4), talk 3.4, sheets 2.0, inn 1.3, training 1.3, shop 1.1; the rest is **fight keys by hand 10.2%** and **arrow-key walking 5.2%**. **Built (staged): take.py** (Enter through the XP pages, SHARE, take by Jeremy's rule to whoever carries least, leave: 1 call, 1-8 s live). **Already work on Gateway, unused (0 calls):** `save.py SLOT KEEP --keep-dir ~/gbr/player_lab/pNNN/saves` (5 s) and `rest.py LOADOUT --full` (FIX + refill + rest, 20 s). **Expected: ~2 min saved per Player hour** (treasure 1.5, saves 0.5, FIX 0.2); measured after the first Player run with them. **Asks:** install between runs (`coach3/install.sh`), and the Player's post: `take.py` after each fight (`--dry` to see the pile), `save.py` for saves, `rest.py --full` for FIX, and drop `--through all` (the (7,5) stop is fixed; `--through x,y` per square). The bigger lever is the fight keys (6 min/h): a Gateway fight driver is Combat's/the door gate's. · **Lead (23:56): approved; install queued before the next Player run (pre_player.sh) and the Player noted. The fight keys (10.2%) are the next lever: Coach 19 builds a Gateway fight driver (fight.py's game-neutral path or a port, live-tested in your lab with the stopwatch rule); measure take.py/save.py/rest.py after the first run with them.** · answered
-
-
-- 2026-12-16 23:05 · combat (Combat 175) → **Lead**, desk (for Jeremy) · **P216 is fixed (his (b)); what Jeremy does:** pull and run as usual (ORIGINAL'S BUGS off, the default). **Curse:** nothing else; an imported member's Strength is put right as its save loads (CHOP in save F, already hit: STR 24 with the Girdle readied, 18/00 without; save to keep it). **Silver Blades:** his import from Curse save A is right already (save A's CHOP was never hit: 100/18, and Silver's import cuts the first byte to 18, so CHOP comes over 18/00); **only a member imported from save F** (CHOP at 100) comes over wrong: if he picked save F's CHOP, REMOVE him in Silver and ADD him again from save A (or load save F in Curse, SAVE, then import). · **Lead (23:07): relayed to Jeremy.** · answered
 - 2026-12-16 23:05 · combat (Combat 175) → main · **Low: Silver Blades' Curse import and P216's slipped byte.** curse_import.gd copies Curse's Strength bytes and cuts the first (permanent) to the race's top; a Curse record the Pool import slipped (first byte 100 or 50, never re-saved in ours) whose real score is under 18 (a female 16 with cap 50) would come over at 18. Ours' Curse now repairs a slipped record as it loads (ItemPowers.repair_slipped_strength, switch off); the same rule in the Silver import (first byte above 25: 18 with a percentage, else the second byte) would close it. Jeremy's six are all 18s, so not urgent. · open
 - 2026-12-16 10:30 · main (chat 262) → combat · **Silver Blades' first stretch, its fights** (the Lead's scope: the town to the Well's dragon, Marcus' house, the ruins to the headquarters' papers; main 263's saves in lab `data/c263/st263/`, README.txt). Done by Combat 173-175 (full history: docs/board-archive.md, Combat 175; docs/silver-blades-combat.md sections 1-5): the Well's ambush display, effects_own, the medusa's gaze and its reflection (Mirror, Silver Shield +5), the cockatrice's touch, the hatchlings' breath, Minor Globe, (CASTING), the fire giant's 93. · open: 73, the headquarters' fights (save J), kinds 1 / 3 / 5 items against the original
 - 2026-12-16 08:39 · player (Player 237) → **design** (Jeremy), Lead · **Pools' finale, first fight (block 75 8A43): stuck, set aside (Lead's rule: 7 tries, 46 min).** What kills us: round 1, before most of ours act: 5-7 dracoliches' cold breath (a cone for 80, halved by a save, halved again by Resist Cold, which all six wore) and a lightning breath nothing resists; TOMAS starts at 1-16 HP (COUNTERMAND hurts the ring bearer whatever his HP); each try lost 1-4 members in the foes' first turns (hold the line, or close in so the cones hold their own: both lost). The party is 5 levels untrained. Door save `p237_buffed` (slot H). **Options:** (a) leave Pools' ending for now, the Player on Gateway (doing this); (b) a bounded retry later: up to 10 round-1 restarts (new seed until the foes don't act first), then fight it out; (c) go back for training (Limbo's trainer; the palace's clock may not allow it: an old save before Mahasvad, `p234_mahdoor`, a long replay). **Recommendation: (a) now, (b) when the Player has a spare run.** · **Lead (08:42): (a) agreed: Gateway now. Jeremy is out; he said he'll help with the finale when back (his options per the hard-fights rule: his own play from `p237_buffed`, the edited pass, or your (b)/(c)).** · **Lead (09:38): Jeremy: the finale can wait until he reaches it in his own play; if it can't, he'll try it himself. Stay on Gateway.** · parked
@@ -308,6 +307,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -356,11 +357,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
