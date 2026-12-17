@@ -140,3 +140,8 @@ change while the party fights on QUICK):
   18/00 off). **Built** (game.json item_codes; ItemPowers handler, curse_recalc, curse_wizardry): Curse's codes with
   Silver Blades' kinds (0, 1, 3, 5, 9), kind 3 18/00, effect 113 STR 21 (not seen), the ring's level 5 with the count
   from 1. Headless (lab combat176/t/kinds.gd): the same numbers as each frame above.
+- **73, immune to breath (code only, not seen):** EffImmuneBreath nullifies an attack whose mask has the breath bit
+  (0x20; the dragons' breaths 0x21 fire, 0x22 cold, the fire breathers' 67 and 80 0x21). The dragon breath (magic.pas)
+  goes only when everyone in its cone is the breather's foe, so a dragon meets one only charmed onto the party's side;
+  no save offers that, so it is built from the code: in Silver Blades' breath a target with 73, or with 93 under fire,
+  takes nothing and has no line, after its save (dice unchanged). Ours before: the full damage.
