@@ -2140,7 +2140,6 @@ const FEEBLE_PLUS2 := [9, 10, 11]
 func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
 	if targets.is_empty():
 		return
-	var m: PartyMember = c.combatants[i].who
 	var j: int = targets[0]
 	var t: PartyMember = c.combatants[j].who
 	var top := 0
@@ -2166,15 +2165,16 @@ func feeblemind(i: int, id: int, targets: Array, dur: int, lvl: int) -> void:
 		hit = false
 	var effect: int = int(fm.get("effect", SpecialAffects.own_id(table.effect(id))))
 	if hit:
+		# Both handlers resolve the spell as any other (ResolveSpell: the save, the duration rolled saved or not,
+		# "IS UNAFFECTED" on a save) with the save value shifted meanwhile (_effects; Combat 177: check 909, NESSA's
+		# Feeblemind on QUICK, lost the original's dice when ours skipped the duration roll on a save).
 		var kind: int = table.field(id, 9)
 		var was: int = t.saves[kind] if kind < t.saves.size() else 20
 		if kind < t.saves.size():
 			t.saves[kind] = was + shift
-		var made := save(t, kind, 0, m)
+		_effects(i, id, [j], dur, lvl)
 		if kind < t.saves.size():
 			t.saves[kind] = was
-		if not made and not resists(t, effect):
-			_add_spell_effect(t, effect, id, dur, lvl)
 	if not t.has_affect(effect):
 		if not curse:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
