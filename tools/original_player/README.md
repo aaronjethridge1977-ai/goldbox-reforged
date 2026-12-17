@@ -10420,3 +10420,8 @@ open
   A pack full of take.py's arrow bundles refuses a BUY silently: JOIN first (`mirrors.py buy` does). **A mirror takes
   a hand** (refused beside a two-handed staff): READY them at the medusa's door only. The Lead's 04:45: small coins
   dropped (only Krevish had any; movement 3 -> 12). **Save D = `gw260_mirrors`** (the shop, full).
+- **Llorkh** (ECL5 16; overland (50,27)): Geildarr's keep (8,10) turns the party out; the castle's inside is reached
+  only through the hellhounds' room (13,8); one-time fights there and at (12,14) (the growl behind the statues: the
+  medusa?), (9,14) guards + a caged griffon, (1,14) and (1,1) the towers' guards; random Zhentil patrols in the streets.
+  A patrol of 6 Zhentil fighters with long bows (7,9): won, nobody down. Camp rest in the street worked. **Save F =
+  `gw260_llorkh2`** ((7,9), full). No code-change difference this run.
