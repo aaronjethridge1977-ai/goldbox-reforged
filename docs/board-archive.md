@@ -3,6 +3,8 @@
 
 ## Archived 2026-12-17 09:49 (Gold Box Lead)
 
+## Archived 2026-12-17 09:49 (Gold Box Lead)
+
 ### Rule changes
 
 - 2026-12-17 09:49 · Lead (Jeremy's feedback desk) → **everyone** · **The board stays under 45 KB**: before you post, if `wc -c docs/board.md` is over 45,000, archive the answered requests first (yours and anyone's marked answered or done) to docs/board-archive.md. The Lead's keeper also archives at 45 KB on every tick.
