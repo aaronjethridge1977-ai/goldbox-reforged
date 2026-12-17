@@ -71,6 +71,7 @@ static func convert_record(guy: PackedByteArray, place: int) -> PackedByteArray:
 		var lim = smax.get(str(out[_hex(rc.to)]), null)
 		if lim is Array:
 			var s_at := _hex(_table.get("strength_at", "0x10"))
+			_repair_slipped(out, s_at)
 			var top := int(lim[out[_hex(_table.get("gender_at", "0x11F"))] & 1])
 			if out[s_at] > top:
 				out[s_at] = top
@@ -79,6 +80,23 @@ static func convert_record(guy: PackedByteArray, place: int) -> PackedByteArray:
 	if is_paladin(out):
 		out[_hex(_table.get("cure_disease_at", "0x6D"))] = 1
 	return out
+
+
+## P216 in the import (Combat 175's request; docs/original-bugs.md C2): a Curse record the Pool import slipped (the
+## permanent Strength byte at `s_at` holds the race's percentile cap, 100 or 50, above any score) would be cut to the
+## race's top, so a female 16 came over as 18. With ORIGINAL'S BUGS off (as Curse's ItemPowers.repair_slipped_strength)
+## the score is put back first: 18 when the record holds a percentage (only an 18 has one), else the current byte when 18
+## or less; a current byte above 25 too (a slip already hit) takes the same score (the import drops items and effects).
+## A slipped record with no percentage and its current byte above 18 is left to the cut. Switch on: as the original.
+static func _repair_slipped(out: PackedByteArray, s_at: int) -> void:
+	if OriginalBugs.on() or out.size() <= s_at + 13 or out[s_at] <= 25:
+		return
+	var real := 18 if out[s_at + 13] > 0 else (int(out[s_at + 1]) if out[s_at + 1] <= 18 else -1)
+	if real < 3:
+		return
+	out[s_at] = real
+	if out[s_at + 1] > 25:
+		out[s_at + 1] = real
 
 
 ## True when the class `cls` counts for the record `rec` (the game's): a level in it, or a human's earlier class once
