@@ -92,6 +92,45 @@ Learned on the way: the screen is **not redrawn** when a save's patched first st
 line kept 14,5 S while memory said 8,4 W): memory is the truth for position and area. The code word was not asked
 on most boots in this lab.
 
+## Haiku hand-offs: menu runs of 4+ keys (Coach 23, 2026-12-17; Jeremy approved 19:1x)
+
+A run of menu keys costs the Player one Opus turn every one or two keys. Hand it to a **Haiku sub-agent** driving
+`shared/hk.py` (whitelisted keys, a key cap, unsafe keys refused per screen, every key logged, an unknown screen or a
+fight = stop). Coach 22's pilot and Coach 23's Treasures tests: 4 of 4 doable tasks right, checked on screen, 2 stops
+where they should be (an unknown screen; a weapon the game wouldn't ready); about 20-27k Haiku tokens and 15-40 s a
+task, roughly a third of the Player's own usage for a 10+ key run.
+
+**Hand off when all three hold:** (1) a known screen at the start (explore, camp, character sheet, items list) and no
+fight or encounter on; (2) 4 or more keys; (3) a fixed goal the screen shows when it's met (a row reads YES, a member's
+items list holds X). Keep by hand: 1-3 keys, fights, aims, shops, saves, anything a wrong key can lose (DROP, SAVE,
+QUIT), and anything that needs judging on the way.
+
+**Kinds** (the letters the sub-agent may press; navigation keys always): `ready` (v i r e x y n: VIEW, ITEMS, READY,
+ENCAMP/EXIT), `trade` (adds t), `view` (look only). hk.py also refuses, per screen: Escape at Pools'/Treasures' camp
+menu (it asks QUIT TO DOS), arrows on the explore screen (they walk), SAVE at camp, 'y' at a QUIT prompt.
+
+**Steps:**
+1. `hk.py --reset CAP KIND` in your lab's environment (CAP about twice the keys you expect; at most 40).
+2. The Agent tool, `model: haiku`, `subagent_type: general-purpose`, foreground, with the brief below (fill the three
+   lines in angle brackets; the fixed rules come from `hk.py --rules`, so the brief stays short).
+3. On DONE: check the goal yourself on one screen read (don't trust the report alone); `hk.py --log` if the count looks
+   off. On STOPPED: read its one-line why and take over by hand from the screen it names.
+
+**The brief (paste, fill the three bracketed lines):**
+
+```
+You press keys in a DOS game for me through one tool. The command (call it HK below; use it exactly, in Bash, with a timeout of 100000 ms):
+OP_GAME=<game> OP_LAB=<your lab> OP_DISPLAY=<:97> python3 /home/aaron/gbr/player_lab/shared/hk.py
+First run `HK --rules` and follow them.
+Goal: <what the screen shows when it's done, e.g. in SIR CUMFERENCE's items list, LONG SWORD reads YES and +3 SWORD OF STONECUTTING reads NO (the shield stays YES); then back to the camp menu with SIR CUMFERENCE lit>.
+Start: <the screen now, e.g. the camp menu, SIR CUMFERENCE lit>.
+```
+
+Learned in the tests (Treasures): in an items list the light starts on the first item and Up from there wraps to the
+last; a caster's sheet reads ITEMS SPELLS TRADE DROP; the game silently refuses to ready a second weapon (unready the
+first, 'r' on its YES row). Boot of a Treasures lab: the title's menu has no CHOOSE A FUNCTION (opx.boot presses Enter
+into CREATE NEW CHARACTER): LOAD SAVED GAME, T (TREASURES), the letter, BEGIN ADVENTURING, then the Journal word.
+
 ## How the Player knows the original waits for a key
 
 All keyboard input goes through two routines (found in the unpacked START.EXE, `re/start.img`):
