@@ -6,6 +6,13 @@ fight's record:** at the door read the foes' records and the field (card 16) and
 below; where the field differs, keep the plan's idea, move the aim squares. Tags: *code* (the game's data or
 the Curse reconstruction, read only), *book* (Cluebook), *seen* (our play), **estimate**, **open**.
 
+**Strategist 2, 2026-12-18 07:2x:** every plan that ruled out an area spell rechecked on the blast's squares (card 3):
+safe Fireball aims found for the ettin room (1a), Legson's (1b, Jeremy's (23,11)), the ranch house (1c) and
+Triboar's east knot (2); the Kraken base's two aims confirmed (3); the Way Inn's field wasn't recorded (4: at the
+door). Section 0's door checks: camp buffs carry into the fight (answered), USE stays on the menu after a hit (half
+answered), Silence's reach still open; Treasures' casting delays from our logs. Strategist 1's clouds in 1a were out
+of reach. Each change is marked in place.
+
 ## 0. The shape these fights share, and the answer to it
 
 **The shape.** Hosttower sorceresses (MU8, 20 HP, AC 4: Lightning Bolt, Fireball, 2 Stinking Clouds) and Banites (C5,
@@ -30,10 +37,18 @@ or held first); falling back through a gap (jammed at Triboar).
    Prayer 1 a level (8), Bless 6. **Prayer last**, then the step in.
    *Door check:* at round 1 the record dump shows each member's fx: PfE (8) on all, Prayer's effect on AMBER. If
    Prayer is missing, the camp cast didn't carry over: AMBER casts it in round 1 instead, and say so on the board.
+   **Answered (Strategist 2, 2026-12-18, *seen*):** camp buffs do carry into the fight. Harpell's mansion (Player
+   312): before the doorstep casts every member's fx was [] (SIR [8, 131, 10, 74]); after AMBER's Prayer and ANNA's
+   Bless at (10,5), then INVESTIGATE, round 1's dump shows **49 and 1 on all seven** (`p312/harpell_foes.txt` against
+   `harpell_foes2.txt`; AMBER's PRAYER count down one, ANNA's BLESS down one). So Prayer shows on every member, not
+   on its caster only; keep AMBER standing anyway (whether it ends with her: **open**). The won fight is one
+   observation; a second (any fight with doorstep buffs) confirms which of 49 and 1 is Prayer.
 2. **Silence 15' on the casters' squares, not holds, as the clerics' round-1 action** (*seen*, Legson's: silenced
    Banites read 'SPELL ABORTED'). Aim at a square (AT:x,y) whose 3x3 holds the most casters; two clerics, two
    centres. *Door check:* after the Silence goes off, dump the foes: the ones with a silence effect show its
    reach (the radius is **open**: Legson's try 3 suggests a Banite one square from the centre still cast).
+   *Still open after Player 312* (2026-12-18): at Harpell's ANNA lost CAST to the mage's round-1 Ice Storm and never
+   cast it. Until it's measured, plan Silence as a 3x3 and keep every member 2+ squares (dx or dy) off its centre.
 3. **What goes off at once, first** (card: round 1 favours instant): Magic Missile (5 missiles at MU9, about 17
    damage: a hit before a caster's turn costs it CAST), Stinking Cloud (2x2, range 3: helpless casters cast
    nothing), the fighters' blows on any caster in reach, **the wands and the Necklace by hand** (USE: Wand of
@@ -41,9 +56,29 @@ or held first); falling back through a gap (jammed at Triboar).
    items for fights the card's spells can't win: each fight in sections 1-4 has lost twice or more, so they
    qualify. *Door check (once, any fight):* whether a member hit before his turn can still USE a wand (CAST is
    lost; USE is **open**). If he can, the wands are the round-1 opener that can't be lost.
-4. **Delayed area spells from round 2,** or in round 1 only at a knot 4+ squares from every member (Fireball
-   reaches 3 indoors, card 3). **Two Fireballs on the same knot**, not one on each: the sorceresses saved all six
-   single Fireballs at the Way Inn (13-16 each, 20 HP): two kill them even when both are saved.
+   *Half answered (Strategist 2, 2026-12-18, *seen*):* **USE stays on the menu** of a member hit before his turn.
+   Harpell's round 1 (`p312/harpell_scr.log` 07:17:07-07:17:16): the Hosttower mage's ICE STORM hit six of ours
+   (ANNA 66 -> 49, MISSILE TOE 50 -> 33, SNOOZELEAF 47 -> 30); at her turn (07:17:14) ANNA's menu read "MOVE AIM
+   USE GUARD QUICK": no CAST, USE there (MISSILE TOE also had no CAST, `harpell.log`). Whether the wand then fires: still
+   **open** (nobody tried): the first fight where a member loses CAST with a wand in hand, USE it and report.
+4. **Area spells: draw the blast, then search every aim** (card 3, Jeremy 2026-12-18). Fireball takes every
+   square with dx²+dy² ≤ 10 from the aim indoors. Search all the squares, **empty ones and the knot's far side
+   included**, for the aim that holds the most casters and none of ours; only if there is none, wait for round 2.
+   Tool: `~/gbr/strat_lab/fbaim.py <the map .out with its TERRAIN block> <caster letters> 10 <MU digits>` lists
+   them best first and flags aims with no straight line (a wall between). Every field in sections 1-3 had one
+   (below): "the knots are in contact" was never a reason by itself. **Two Fireballs on the same knot**, not one
+   on each, when its sorceresses must die: they saved all six single Fireballs at the Way Inn (13-16 each, 20 HP);
+   two kill them even when both are saved. Fireball is delayed: from round 1 on, **no member steps into the
+   blast's squares** until it has gone off (each plan lists them). Whether the blast passes through walls: **open**
+   (the tool counts by distance only).
+
+**Casting delays in Treasures** (Strategist 2, 2026-12-18; replaces the Curse table this section leaned on; *seen*
+through the fight tool's logs, `player_lab/p290-p312/*.log`, which print "casting time: its aim opens at a later
+turn" for a delayed cast): **delayed:** Hold Person, Fireball, Spiritual Hammer, Prayer, Bless, Ice Storm, Hold
+Monsters, Silence 15' (each logged so at least once; not every cast of them prints the line, why is **open**).
+**Never logged as delayed:** Magic Missile (224 casts) and Stinking Cloud (64): instant, as the plans assume.
+Dispel Magic (6) and the cures (24): no line either, so probably instant (**open**). Bless is delayed too: cast it
+at the door, never in round 1.
 
 **Memorization for a caster fight** (rest at an inn first; clerics slots 5/5/4/3, MUs 4/3/3/2/1, from the party
 sheet `p311/party_sheet.txt`):
@@ -51,6 +86,8 @@ sheet `p311/party_sheet.txt`):
 - ANNA: PfE x3, CLW x2; Silence x3, Hold Person x2; Prayer, Dispel Magic x3; Cure Serious x2, Neutralize Poison.
 - MISSILE TOE: Magic Missile x3, PfE; Stinking Cloud x3; by the fight (Fireball, Hold Person, Dispel Magic); Ice
   Storm x2; Hold Monsters. SNOOZELEAF: the same, Cone of Cold for Hold Monsters.
+  *Strategist 2 (2026-12-18):* every field in sections 1-3 has a safe Fireball aim (layer 4), so the MUs' 3rd level
+  is **Fireball x2 + Dispel** in each of them (Fireball x3 for Triboar's two knots), not Hold Person.
 - Dispel Magic frees a held member (ANNA freed two at Legson's, *seen*): a held member next to a Kraken master is
   freed before anything else that turn.
 
@@ -71,22 +108,33 @@ come first; the colour is tried for only when it costs nothing (the Lead's call:
 
 The Lucky Paper mission needs **every** Kraken site cleared (*book*: Harpell's reward, a Ring of Fire Resistance and
 a Wand of Lightning, comes then), and Luskan needs every mission: the ranches are on the main path, not minor.
-The Lead's 06:5x answer stands (Legson's had its one (a)+(b) try; no more set fights until Jeremy or the Lead says);
-these plans are for that go. **Order: the ettin room, then Legson's, then the ranch house, then the Big Star barn,
-then Harpell's** (the clearest fields first; the ettin room's clouds and silences are the cheapest test of layers 1-3).
+**Released (the Lead, 2026-12-18 07:3x: Legson's and the ranch house yes, the ettin room first).** **Order: the
+ettin room, then Legson's, then the ranch house, then the Big Star barn** (the clearest fields first; the ettin room
+is the cheapest test of layers 1-4). **Harpell's mansion is won** (Player 312, 07:18, none down: a fresh planner's
+plan with doorstep Prayer and Bless; `p312/plan_harpell.md`).
 
 ### 1a. The ettin room (byte 33: (2,9)/(4,9)/(3,10); 2 ettins 58 HP, 2 KMs, 4 sorceresses)
 1. **Deadliest:** the 4 sorceresses (two bolts in round 1 killed SIULAJIA, 77 HP, *seen*); then the ettins (large: no
    Hold Person; Hold Monsters works).
-2. **Start:** keep it (ours rows 13-14, the sorceresses in one back row (23-27,11), two rows off: in Stinking Cloud's
-   range, too close for a Fireball). *Door check:* the four sorceresses' squares.
+   **Field** (`p310/ettinroom_map.out`, the same squares as Legson's for ours: AMBER (26,13), SIR (27,13), HAL (28,13),
+   ANNA (29,13), SIULAJIA (27,14), MISSILE TOE (28,14), SNOOZELEAF (29,14)): sorceresses H (23,11), G (24,11), E
+   (25,11), F (27,11); ettins A (25,12)-(25,13), B (26,11)-(26,12) (two squares each); KMs C (27,12), D (28,12); a wall
+   along row 10 and at (28-29,11).
+2. **Start:** keep it. *Door check:* run `fbaim.py` on the field; if it matches, the squares below stand.
 3. **Doorstep:** layer 1 (PfE all, Bless, Prayer last). Memorization as section 0, MUs' 3rd level: Fireball x2, Dispel.
-4. **Round 1:** MISSILE TOE **Stinking Cloud AT (24,11)** (takes (24-25,11-12): two sorceresses); SNOOZELEAF
-   **Stinking Cloud AT (26,11)** (the other two); both instant, AIM first (card 7), move one square in if out of
-   range. ANNA **Silence AT (24,11)**, AMBER **Silence AT (26,11)** (the same two pairs: a sorceress that saves
-   against the cloud is still silenced). Fighters: the KMs in reach; nobody steps into a cloud square.
-5. **Rounds 2+:** Magic Missiles at any sorceress not helpless or silenced; MISSILE TOE's Hold Monsters at both
-   ettins + the KMs; the fighters kill the helpless (one blow) and the held; cures at half HP.
+4. **Round 1** (*corrected by Strategist 2, 2026-12-18*: Strategist 1's clouds AT (24,11) and (26,11) were out of
+   reach: from (28,14) a cloud reaches (27,11) but not (26,11), from (29,14) (28,11), *seen* at Legson's tries 1-2;
+   both fit dx²+dy² ≤ 10 from the caster. And a Fireball fits, card 3):
+   - SNOOZELEAF: **Fireball AT (23,11)** (H, G, E and both ettins; our nearest, AMBER, is d² 13 off: outside).
+   - MISSILE TOE: **Stinking Cloud AT (27,11)** (instant; F, KMs C and D; (28,11) is wall).
+   - ANNA: **Silence AT (24,11)** (H, G, E: the Fireball's three if it comes late or they save); AMBER: **Silence AT
+     (27,11)** (F; AMBER and SIR are 2 rows below its centre).
+   - SIR, HAL: the KM or ettin in reach; SIULAJIA GUARD where she stands.
+   - **Keep out of the blast until it goes off:** (21-25,13), (22-24,14) and rows 11-12 west of x=27: nobody steps there
+     (AMBER stays at (26,13) even if ettin A at (25,13) tempts her).
+5. **Rounds 2+:** MISSILE TOE **Fireball AT (23,11)** again if H, G or E stands (two kill a 20-HP sorceress even on
+   saves); Magic Missiles at F if free; MISSILE TOE's Hold Monsters at the ettins from round 3; the fighters kill
+   the helpless (one blow) and the held; cures at half HP.
 6. **Card:** 1-4 yes; 5 yes (clouds, MMs); 6 Hold Monsters on the ettins; 7 AIM; 8 yes; 9 stand (no pocket); 10 yes;
    11 wands kept unless round 1 misses; 12 strategy "cloud-and-silence" (doctrine S: interrupt the casters).
 7. **Round-1 condition:** at the end of round 1, 3 of 4 sorceresses helpless, silenced or dead; none of ours dead.
@@ -98,26 +146,30 @@ row; Banite F (24,12) and E (29,12) at the ends of the front row; KMs D (25,12),
 spy (30,12). Ours: AMBER (26,13), SIR (27,13), HAL (28,13), ANNA (29,13); SIULAJIA (27,14), MISSILE TOE (28,14),
 SNOOZELEAF (29,14). A wall above row 10.
 1. **Deadliest:** the 6 Banites (24 Hold Persons; a held member dies to one KM blow, *seen* 5 times).
-2. **Start:** keep it (no other entry known). The KMs are in contact: no Fireball (it reaches 3).
+2. **Start:** keep it (no other entry known). ~~The KMs are in contact: no Fireball~~ (*corrected, Strategist 2,
+   2026-12-18, Jeremy's catch*: a Fireball **AT (23,11)**, an empty square, takes Banites J, H, G, F and KMs D, B and
+   none of ours; `fbaim.py` on `legson_map.out` finds no better aim with a line).
 3. **Doorstep:** layer 1, **PfE on all seven** (the KMs' -2 matters as much as the saves). What failed in try 3 was
-   one Banite hold before the Silence: the +3 saves are what's new.
-4. **Round 1** (all instant or Silence; no holds):
+   one Banite hold before the Silence: the +3 saves are what's new. MUs' 3rd level: Fireball x2, Dispel.
+4. **Round 1** (rewritten by Strategist 2: one Fireball, one cloud, two Silences, a blow: each of the six Banites is
+   met by two of them):
+   - SNOOZELEAF: **Fireball AT (23,11)** (J, H, G, F; KMs D, B; our nearest, AMBER, d² 13).
+   - MISSILE TOE: **Stinking Cloud AT (27,11)** (instant; I, KMs A and C, and (28,11) where the spy stood in tries
+     1-2; seen in reach from (28,14) in try 1).
+   - ANNA: **Silence AT (25,11)** (J, H, G, F, D, B: the Fireball's knot, for those who save or cast first);
+     AMBER: **Silence AT (28,11)** (I, E, A, C; AMBER, SIR, HAL and ANNA are all 2 rows below its centre).
    - HAL: strike **E (29,12)** (beside him and ANNA; 22 HP: a hit costs its cast).
-   - MISSILE TOE: **Hold Monsters at J, H, G, I** (the back row; in try 2 it held three of four, *seen*
-     `p311/defeat_legson.md`; delayed, but he stands in the back row where no blow reaches him in round 1).
-   - SNOOZELEAF: **Stinking Cloud AT (26,11)** (G, I and KMs B, A; instant; range 3 from (29,14): AIM first, one
-     step west if it's out).
-   - ANNA: **Silence AT (26,11)**; AMBER: **Silence AT (24,12)** (J, H, F; AMBER at (26,13) is outside it).
-   - SIULAJIA: to (25,13) and strike **F (24,12)**. If the NPC can't be steered, leave her: she screens the MUs
-     where she stands.
-   - SIR: strike a KM beside him (A (27,12) first: it stands in the cloud and coughs, AC worse).
-   - Each Banite is now met by two of: a hold, a cloud, a Silence, a blow; none of them needs our side to act first.
-5. **Rounds 2+:** a held member beside a KM is freed first (Dispel: ANNA, AMBER, then the MUs' Dispel); Magic
-   Missiles at any Banite still casting (not helpless, not silenced: the dump says which); then Hold Person (both
-   clerics, 3 targets) at the KMs; the fighters kill the helpless and the held.
-6. **Card:** 1-4 yes; 5 yes (blows, clouds, silences); 6 holds wait for the KMs, after the Banites are stopped; 7
-   AIM both clouds, SNOOZELEAF moves in; 8 yes; 9 stand; 10 yes (the inn after); 11 wands in round 2 if 2+ Banites
-   are still free; 12 "cloud-and-silence"; 17: this is a 7th try: **the Lead's go first** (board).
+   - SIR: strike **A (27,12)** (in the cloud: it coughs, AC worse).
+   - SIULAJIA: **GUARD at (27,14)** (Strategist 1 sent her to (25,13): that square is inside the blast, d² 8).
+   - **Keep out until the Fireball has gone off:** (21-25,13), (22-24,14), and anything west of x=27 in rows 11-12.
+5. **Rounds 2+:** a held member beside a KM is freed first (Dispel: ANNA, AMBER, then the MUs' Dispel); MISSILE TOE
+   **Fireball AT (23,11)** again if J, H, G or F stands (two kill a 22-HP Banite even on saves: 9d6 halved twice,
+   about 31); Magic Missiles at any Banite still casting (not helpless, not silenced: the dump says which); then
+   Hold Person (both clerics, 3 targets) at the KMs; the fighters kill the helpless and the held.
+6. **Card:** 1-4 yes (3: the aim found by the blast's squares); 5 yes (Fireball, cloud, Silences, a blow); 6 holds
+   wait for the KMs, after the Banites are stopped; 7 AIM the cloud; 8 AIM the Fireball (line from (29,14) checked by
+   the tool, the game's AIM decides); 9 stand; 10 yes (the inn after); 11 wands in round 2 if 2+ Banites are still
+   free; 12 "burn-the-back, silence-the-rest"; 17: a 7th try, released by the Lead (07:3x).
 7. **Round-1 condition:** at the end of round 1, 4 of 6 Banites helpless, silenced, held or dead, and no more than
    one of ours held. Missed: reload.
 
@@ -128,24 +180,36 @@ back, about (31,14) and (32,14) (*door check*: their squares; the report gives b
 1. **Deadliest:** the 2 sorceresses (one bolt along our line: SNOOZELEAF dead, HAL 35, SIR 16, *seen*), then the
    2 Banites.
 2. **Start:** keep the clean front (13,11); not (14,10) (mixed in: the Banites' holds and the KMs together).
-3. **Doorstep:** layer 1. MUs' 3rd level: Hold Person x2, Dispel (no Fireball: the knots are in contact).
-4. **Round 1:**
-   - ANNA: **Silence AT (31,14)** (both sorceresses, the Banite (30,14), a KM: one Silence, three casters).
-   - AMBER: **Silence AT (27,14)** (the other Banite; our row 12 is outside its 3x3).
-   - MISSILE TOE: **Magic Missile at the sorceress nearer him**; SNOOZELEAF: **Magic Missile at the same one**
-     if she's still up, else the other (two MMs kill one: 20 HP).
-   - Fighters: the KMs in reach; SIULAJIA at (29,12) on (30,13).
-5. **Rounds 2+:** the Wand of MM (SNOOZELEAF) on a free sorceress; MISSILE TOE's Hold Person (4 targets) at the
-   free casters, then at KMs; Dispel the held; clerics' holds at the KMs; kill the held.
-6. **Card:** as 1b; 12 "silence-the-back-row".
+3. **Doorstep:** layer 1. MUs' 3rd level: Fireball x2, Dispel (*corrected, Strategist 2, 2026-12-18*: Strategist 1
+   wrote "no Fireball: the knots are in contact"; the blast's squares say otherwise).
+4. **Round 1** (Strategist 2: the blast worked out on the squares above, walls not recorded: *door check*, run
+   `fbaim.py` on the fight's TERRAIN block, and use its best aim with a line if the field differs):
+   - MISSILE TOE: **Fireball AT (31,15)** if it is floor (both sorceresses, Banite (30,14), the spy, KMs (28,14),
+     (29,13), (30,13); our nearest, SIULAJIA (29,12), d² 13), else **AT (32,14)** (both sorceresses, the Banite, the
+     spy, KMs (29,13), (30,13); SIULAJIA d² 13).
+   - SNOOZELEAF: **Magic Missile at sorceress (31,14)** (instant: a hit before her turn costs her the bolt that killed
+     him in try 2).
+   - AMBER: **Silence AT (31,14)** (both sorceresses, the Banite (30,14), a KM; AMBER and SIULAJIA are 2+ off).
+   - ANNA: **Silence AT (27,14)** (the other Banite; our row 12 is outside its 3x3).
+   - Fighters: the KMs in reach, from where they stand. **Keep out until the Fireball has gone off:** for (31,15),
+     (30-32,12), (29-33,13) and row 14 from x=28; for (32,14), (31-33,11), (30-34,12), (29-35,13). SIULAJIA stays at
+     (29,12).
+5. **Rounds 2+:** SNOOZELEAF **Fireball at the same aim** if a sorceress stands; the Wand of MM (SNOOZELEAF) on a
+   free sorceress; Dispel the held; clerics' holds at the KMs and the Banite (27,14); kill the held.
+6. **Card:** as 1b; 12 "burn-the-back-row".
 7. **Round-1 condition:** both sorceresses silenced, held or dead by the end of round 1; nobody dead. Missed: reload.
 
 ### 1d. The Big Star barn (byte 124, (3,1); 4 KMs, a spy, 4 sorceresses, 2 Banites) and Harpell's mansion
-Fields not seen yet. **Big Star barn:** the ettin room's plan (1a) if the sorceresses stand within 3 of our line;
-if they stand 4+ off in one knot, two Fireballs on that knot in round 1 (both MUs, the same centre) and the
-clerics' Silences on the Banites. Write the plan at the door from the field (fight-plan.md's planner).
-**Harpell's mansion** (byte 17, (10,4)/(10,5): 2 margoyles, 2 Banites, a spy): a Silence on the Banites' square,
-MMs on the Banites, magic weapons on the margoyles (they need +1 or better); an ordinary fight with layer 1.
+Field not seen yet. **Big Star barn** (Strategist 2, 2026-12-18): at the door run `fbaim.py` on the field (casters:
+the 4 sorceresses and 2 Banites); take its best aim with a line for SNOOZELEAF's round-1 Fireball and the same aim
+for MISSILE TOE's in round 2; MISSILE TOE's round 1 is a Stinking Cloud on the nearest caster pair within dx²+dy² ≤
+10 of him (the reach seen at Legson's), the clerics' Silences on the casters the Fireball misses (3x3, every member
+2+ off the centre). Write the plan at the door from the field (fight-plan.md's planner), and list the blast's squares
+nobody steps into.
+**Harpell's mansion: won** (Player 312, 2026-12-18 07:18; `p312/plan_harpell.md`, fresh planner): doorstep Prayer +
+Bless (both seen on all seven at round 1), MMs on a Banite and the mage, the fighters on the Banite in reach, holds
+from round 2, Hold Monsters on the margoyles. The mage (MU8, 30 HP) opened with **Ice Storm on our back rows** (six
+of ours, 17 each; ANNA and MISSILE TOE lost CAST): a Hosttower **mage** is an area caster like the sorceresses.
 
 ---
 
@@ -162,24 +226,28 @@ ANNA (25,12), HAL (26,12), SIR (27,12), AMBER (28,12); a wall row y=10 with a 2-
 2. **Start:** keep it, the fall-back jammed (try 2). *Door check first (one look, reload after):* the event is
    entered from (1,6) facing S; if the walls allow entering (1,7) from another side, look at that field: the ranch
    house's two entries gave two different fields (*seen*). Take the one with the fewest casters within 6 of us.
-3. **Doorstep:** layer 1. MUs' 3rd level: Fireball x3 (the west knot is a Fireball target); MISSILE TOE keeps Hold
-   Monsters (a drider).
-4. **Round 1:**
-   - ANNA: **Silence AT (28,14)** (sorceress 18, drider 16, and KM 8, KM 10, lord 14 around them).
-   - AMBER: **Silence AT (30,14)** (sorceress 20; AMBER at (28,12) and SIR are 2 rows off, outside).
-   - MISSILE TOE: **Fireball AT (20,13)** (all seven of the west knot inside 3; our nearest, ANNA and SNOOZELEAF,
-     are 5 off). SNOOZELEAF: **Fireball AT (20,13) too** (two on one knot: the sorceresses die even on two saves).
-     If layer 3's door check found that USE works after a hit, SNOOZELEAF's Necklace of Missiles at (20,13) instead.
-   - SIR and HAL: **KM 8 (27,13)** (in reach of both; it fell first in try 1: if the Lead keeps the colour, blue
-     comes free). SIULAJIA stays at (27,11), between the MUs and the gap.
-5. **Rounds 2+:** Magic Missiles and the Wand of MM at any sorceress or drider still casting; the clerics' Hold
-   Person at the lords (3 targets; a held lord dies to one blow); MISSILE TOE's Hold Monsters at a drider (no Hold
-   Person on them); a third Fireball only at a knot 4+ off; Cone of Cold (SNOOZELEAF) at the west knot as it closes,
-   if no member is in the cone.
-6. **Card:** 1-4 yes; 5 Silences on the east casters, Fireballs on the west; 6 holds on the lords from round 2; 7
-   no clouds (the west is out of range, the east in contact); 8 AIM for each Fireball; 9 the start kept, the other
-   entry looked at; 10 yes; 11 the Necklace and wands qualify (two losses); 12 "silence-near, burn-far"; 13 no Haste,
-   no Lightning Bolt (bounces).
+3. **Doorstep:** layer 1. MUs' 3rd level: Fireball x3; MISSILE TOE keeps Hold Monsters (a drider).
+4. **Round 1** (*rewritten by Strategist 2, 2026-12-18*: the east knot in contact has a safe aim too. `fbaim.py` on
+   `p308/wb1.out`: **AT (28,16)** takes sorceresses 18 and 20, drider 16, KMs 8 and 10 and lord 14, our nearest d²
+   16; (28,16) is floor and in line from both MUs. The west knot: **AT (20,13)** takes all seven, our nearest d² 26):
+   - SNOOZELEAF: **Fireball AT (20,13)** (the west knot, all seven).
+   - MISSILE TOE: **Stinking Cloud AT (27,14)** (instant: sorceress 18 and drider 16 helpless or coughing; (27,14)
+     is the same offset from (26,11) as (27,11) from (28,14), seen in reach at Legson's).
+   - ANNA: **Silence AT (29,14)** (drider 16, sorceress 20, KM 10, lord 14; our row 12 is 2 rows off).
+   - AMBER: **Silence AT (20,12)** if AIM reaches it (sorceresses 19 and 21 and three more), else **AT (30,14)**.
+   - SIR and HAL: **KM 8 (27,13)** from row 12 (in reach of both; it fell first in try 1: if the Lead keeps the
+     colour, blue comes free). SIULAJIA stays at (27,11), between the MUs and the gap.
+   - **Keep out:** nobody steps into rows 13-16 between x=25 and x=31 (the east blast's squares) or west of x=24
+     (the west blast's) until both Fireballs have gone off.
+5. **Rounds 2+:** MISSILE TOE **Fireball AT (28,16)** (the east knot, its casters that stand); SNOOZELEAF's second
+   **Fireball AT (20,13)** if a west sorceress stands, else at (28,16); a third only at an aim `fbaim.py` lists for
+   the field as it stands then. Magic Missiles and the Wand of MM at any sorceress or drider still casting; the
+   clerics' Hold Person at the lords (3 targets; a held lord dies to one blow); MISSILE TOE's Hold Monsters at a
+   drider (no Hold Person on them); Cone of Cold (SNOOZELEAF) at the west knot as it closes, if no member is in it.
+6. **Card:** 1-4 yes (3: both aims from the blast's squares); 5 the cloud and Silences on the east casters, the
+   Fireball on the west; 6 holds on the lords from round 2; 7 AIM the cloud; 8 AIM each Fireball; 9 the start
+   kept, the other entry looked at; 10 yes; 11 the Necklace and wands qualify (two losses); 12 "cloud-near,
+   burn-both"; 13 no Haste, no Lightning Bolt (bounces).
 7. **Round-1 condition:** none of ours dead at the end of round 1, at least one Fireball on the west knot and one
    Silence on the east casters. Missed: reload. Two more losses with this plan: Jeremy plays it (the save is the
    door save above), or wait for Minor Globe (section 0).
@@ -203,9 +271,12 @@ the start), KMs (21,6), (24,7), 4 cockatrices (20-23,7), spies. **East:** sorcer
 4. **Round 1:**
    - ANNA: **Silence AT (32,11)** (Q and O both inside; 4 from her).
    - AMBER: **Silence AT (22,6)** (P, a KM, three cockatrices).
-   - MISSILE TOE: **Fireball AT (21,7)** (the west knot; our nearest, SIULAJIA, is 4 off).
-   - SNOOZELEAF: **Fireball AT (34,12)** (the east knot; ANNA is 6 off). One per knot here: the sorceresses are
-     silenced, the Fireballs are for the cockatrices (23 HP: a failed save kills).
+   - MISSILE TOE: **Fireball AT (21,6)** (the west knot: P, R, both KMs, the 4 cockatrices, a spy; our nearest d²
+     29; *Strategist 2, 2026-12-18*: `fbaim.py` on the report's field confirms the knot and moves the aim one row up
+     from (21,7), d² 20, for the same nine).
+   - SNOOZELEAF: **Fireball AT (34,12)** (the east knot: Q, O, both KMs, the 4 cockatrices, a spy; our nearest d²
+     40; confirmed). One per knot here: the sorceresses are silenced, the Fireballs are for the cockatrices (23 HP: a
+     failed save kills); each MU's second Fireball goes on the same aim in round 2 if a sorceress there stands.
    - SIR: to ANNA's east side (between her and the east cockatrices) and GUARD; HAL: GUARD beside SNOOZELEAF;
      SIULAJIA: GUARD at the west end. Fighters take the cockatrices' touches (THAC0 15 against SIR's AC -8).
 5. **Rounds 2+:** Stinking Cloud on cockatrices in contact (2x2, aim on their side so no member is inside); MISSILE
@@ -235,8 +306,11 @@ All six sorceresses see every member at the start.
 4. **Round 1:**
    - ANNA and AMBER: **Silence on the two densest sorceress squares** (one per knot, or both on the knot with
      three sorceresses adjacent: read their squares in the dump; aim each at a square whose 3x3 holds 2-3).
-   - MISSILE TOE and SNOOZELEAF: **both Fireball the same knot** (the one the Silences don't cover; centre 4+ from
-     our nearest member, card 3), so its three sorceresses die even on saves.
+   - MISSILE TOE and SNOOZELEAF: **both Fireball the same knot** (the one the Silences don't cover), so its three
+     sorceresses die even on saves. *Strategist 2, 2026-12-18:* the field's squares weren't recorded (README gives
+     only the knots' boxes): at the door run `fbaim.py` on the TERRAIN block and take its best aim with a line for
+     each knot (try 1 used (21,7) and (34,12), the Kraken base's aims: check them, don't assume); not "4+ from our
+     nearest member" but "no member within dx²+dy² ≤ 10" (card 3).
    - Fighters: GUARD beside the MUs and the clerics (the margoyles and otyughs come to us).
    - If layer 3's door check found that USE works after a hit: SNOOZELEAF opens with the Necklace at that knot
      and keeps his Fireball for round 2.
