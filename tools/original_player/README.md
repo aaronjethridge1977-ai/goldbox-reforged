@@ -12032,3 +12032,20 @@ open
 - Treasures' cleric 4th level has **PROTECTION EVIL, 10' RADIUS** (AMBER's grimoire). Inn rest at Longsaddle
   re-memorizes but heals nothing; FIX then heals all (13:56).
 - Slot **F `ts312_rested_F`** (the inn (8,7), full HP, clerics PfE x3 each per the Strategist's section 0).
+- **The ettin room (byte 33) won, none down,** first try, the Strategist's 1a changed at the door (`p312/plan_ettin_door.md`):
+  approach (4,10), step N to (4,9) (the route; (4,9) only from (4,10) or (3,9)). Doorstep at (4,10): PfE x6 (SIR has
+  his own), Bless, Prayer: **all three on every member at round 1** (fx 8, 49, 1). The sorceresses stood (23,11),
+  (24,11), (25,11), (27,11), the plan's cloud squares out of reach (the aim counts 4), so **two Fireballs AT (22,11)**
+  (empty; Jeremy's 07:21 rule: dx²+dy² ≤ 10 misses ours): one went off (a sorceress dead, two at 6 HP; SN's was
+  lost: a Lightning Bolt hit him first), ANNA's Silence fell back to (25,11) (fx 21 on the sorceress there), MMs and
+  blows did the rest. Loot: gems 4, 94 platinum, 4 Bracers (unidentified, AC 4), **2 lucky papers of Neverwinter**
+  (HAL; they join on taking); room made by dropping AMBER's and ANNA's darts and two plain daggers, HAL's spare helm.
+  Then three ranch hands: 'watch out for the pit under the north floor' (the trap door (3,8), 8 ettins).
+- **Legson's ranch (byte 31) won, none down** (7th try; 6 losses before), the Strategist's 1b with Jeremy's 07:21
+  (`p312/plan_legson_door.md`): **(12,0) is the trigger square itself** (walk.py from the inn started the fight there
+  unbuffed: reloaded); buffs at (12,1), slot J, step N. Round 1: **both Fireballs AT (23,11) went off: 4 Banites and
+  2 KMs dead**; AMBER held (Silence AT (28,11) fell back to (27,11)); ANNA's Dispel freed her; MMs killed the last two
+  Banites; holds and blows the rest. 196 platinum (the +1 arms left: no room). Legson: the cellar (10,1) holds
+  harpies ('girl-birds').
+- Slots: G `ettin_door`, H `ettin_won` (inn), I `rested2` (inn), J `legson_door` (12,1, buffed), **B `legson_won`**
+  (the inn, full, 09:56).
