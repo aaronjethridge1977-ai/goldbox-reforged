@@ -12146,6 +12146,41 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 318 (2026-12-18): Treasures, MISSILE TOE MU 10 (Minor Globe); the vault; to the Way Inn's 13
+
+- Lab `~/gbr/player_lab/p318/ts318` (p317's tools, sed). New: `p318/dep.py ROW AMOUNT` (the vault's deposit, or a
+  TAKE's 'HOW MUCH' prompt), `p318/litg.py TEXT` (Down until the lit row, rows 4-22, header skipped, contains TEXT,
+  spaces normalized; **it stops on no match: read the printed row before READY/LEARN** (one miss unreadied AMBER's
+  HELM +2, put back)). Fight logs `p318/wi/*.log`, `*_scr.log`.
+- **Trained at Yartar's hall (3,9)** (`train.py`, no names: it trains everyone due): **MISSILE TOE MU 10, learned
+  MINOR GLOBE OF INVULNERABILITY**; **HAL fighter 9, AMBER and ANNA cleric 9** (also due). The spell choice list:
+  NEXT (N) pages; the light starts on the last row; Up/Down move it. MU 10 adds a 2nd- and a 5th-level slot (not a
+  4th: the globe needs a 4th slot, so it replaces an ICE STORM at the door). Memorized: MT STINKING CLOUD + HOLD
+  MONSTERS; AMBER PfE, HOLD PERSON, FLAME STRIKE; ANNA PfE, HOLD PERSON, CURE CRITICAL WOUNDS.
+- **The vault (9,5): POOL moves every member's coins, gems and jewellery into the vault's pile (not the NPC's)**; the
+  pile then read JEWELRY 50, GEMS 143, PLATINUM 16,993 (after my deposits). SIR took 1,000 back (training, inns).
+  Movement after: SIR 24 (boots), HAL/AMBER/ANNA 9, MT and SNOOZELEAF 12. **SIULAJIA stays at 3** (1,044 platinum,
+  maps, 74 arrows): an NPC can't deposit ('IS AN NPC') and her items menu has no TRADE/DROP.
+- **Kit:** AMBER READY the **SQUID SHIELD** (her SHIELD +1 unreadied first; a second shield is refused in silence):
+  AC -6 -> -7. HAL's +1 SHIELD won't READY beside the two-handed SWORD OF STALKING +4. Unidentified: SIULAJIA's HELM
+  and FLAIL, HAL's 10 ARROWS.
+- **Yartar to the Way Inn** (all overland, slot D at Yartar's inn first): Yartar (11,0) N; `ovstep.py 24,15`; Right
+  (S), Up twice over the bridge; `ovstep.py 17,38`; Up, ENTER DAGGERFORD Y; `walk.py 8 15 --special=`; S; `ovstep.py
+  21,43`: ENTER THE WAY INN Y. Wanderers: 6 ogres (won); 4 otyughs + 5 neo-otyughs (2 Fireballs, won; SIR 35/92);
+  **5 ogres + 2 ogre mages + 3 ogre shamans: lost** (below), reloaded D; on the second walk 2 wraiths, 2 wights, 5
+  ghouls (AMBER's TURN and two Fireballs: won, no damage) and 2 otyughs + 3 neo-otyughs (won).
+- **The ogre shamans (cleric 5, 41 HP, AC -1):** two Fireballs (outdoors) killed the mages and the ogres at the aims
+  but **SNOOZELEAF's at (37,23) left the ogres at (38,23) and (39,23) untouched** (outdoor reach under 2 here?
+  *open*), and the shamans lived (27/41). The fighters on MELEE ran ahead; **a shaman held AMBER, then HAL, and
+  one blow each took them from 61 and 96 HP to 0 (status 5, dying)**. fight.py's ANNA `dispel=` left a DISPEL aim open
+  for the next call (stop: 'an aim for DISPEL MAGIC with no target'; Escape, ABORT SPELL Y), and its cure at the
+  dying was dropped ('no target', the Coach's open P290 (2)). Reloaded D. *Next time:* the casters die before the
+  fighters leave the line (fighters GUARD; Fireballs and Ice Storm on the shamans; Hold Monsters on them).
+- Slots: D `ts318_trained_rested_D` (Yartar inn (1,9), trained, memorized, rested), E `ts318_wayinn_E` (the Way
+  Inn's grounds (0,3)), **F `ts318_wi13_rested_F`** (upstairs, room 11 (14,13), by the east stairs, FIXed, rested
+  8 h, full spells). DOSBox :97 pid 162779 (F). Journal word for D's load: page 17, word 4 after ROCK REPTILES =
+  LIZARDS. Differences needing code: none.
+
 ## Player 317 (2026-12-18): Treasures, Yartar's Kraken base won, none down (try 3); the Squid Shield
 
 - Lab `~/gbr/player_lab/p317/ts317` (p316's tools, sed; `one.sh` logs to `p317/kb/kb.log`). Plan by a fresh planner:
