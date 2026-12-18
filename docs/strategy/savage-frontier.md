@@ -484,9 +484,9 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 | Shield +1 (2) | SIR, HAL | SIR, HAL |
 | Chain Mail +1 (3 in the game) | AMBER, ANNA (2) | AMBER, ANNA |
 | Mace +1 (2) | AMBER, ANNA | AMBER, ANNA |
-| Dagger +1 (3) | SIR (unnamed), SNOOZELEAF (2) | SIR (both now) |
+| Dagger +1 (3 in the game) | SIR (unnamed), SNOOZELEAF: 2 of 3 | SIR (both now) |
 | Broad Sword +1 (2) | KREVISH (1; stays in Gateway) | none |
-| Elven Long Sword (+2 v. undead) | SNOOZELEAF (carried, a mage) | gone (not in the import) |
+| Elven Long Sword (+2 v. undead) | SNOOZELEAF (carried, a mage) | not in the party now (left in the import or sold: unread) |
 | Bracers AC 6 / AC 4 | MISSILE TOE / SNOOZELEAF | the same |
 | Wand of Ice Storm | MISSILE TOE | MISSILE TOE (charges unread) |
 | Wand of Defoliation | SNOOZELEAF | not by name (a 'Wand' +1 on SNOOZELEAF) |
