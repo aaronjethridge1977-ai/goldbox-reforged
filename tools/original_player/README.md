@@ -11472,6 +11472,23 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 302 (2026-12-18): Treasures, Daggerford (H): event 3, the castle
+
+- Lab `~/gbr/player_lab/p302/ts302` (p301's tools; fight.py = the shared one, no Coach fixes since: `scrlog.py` in
+  the background each fight).
+- **Event 3 (11,14):** the fight starts on arrival (walk.py stops 'menu' in the fight). foedump: 3 HTOWER SORCSS
+  (20 HP, AC 4, MU 8: Lightning, Fireball, Slow, Charm Monsters, Stinking Cloud x2) and 2 HOSTTOWER MAGES (30 HP),
+  **mixed in among us** (terrain.py: every member reachable, no area spell possible). Plan interrupt-casters: MMs at
+  them, both clerics' HOLD PERSON, fighters strike the casters beside them. A sorceress's **Lightning Bolt** (its
+  first turn) hit SIULAJIA, SIR, HAL 34 each **and killed all three sorceresses**; the two mages held and killed.
+  **Won, none down** (SIULAJIA 18/69). `p302/ev3_scr.log`.
+- **Loot:** 5 BRACERS (AC 4; to SNOOZELEAF, SIR, HAL, AMBER, ANNA for sale: SNOOZELEAF already wears AC 4), 3 DAGGER
+  +2 and 2 plain (AMBER, ANNA), 50 DARTS (SNOOZELEAF), 4 Lucky Papers (2 Yartar, 2 Daggerford; MISSILE TOE), 5 robes
+  left. takename.py needs the list's full name ('50 DARTS', '1 LUCKY PAPER OF YARTAR'), and says NOT TAKEN on a
+  stacked take (lootls.py shows it taken). After the pile an empty room screen with only EXIT: E.
+- FIX, REST 7:30 unbroken at (11,14). **Slot J** `ts302_ev3_rested_J` (11,14, 05:20, full; the old J in
+  `saves/ts_old_J`).
+
 ## Player 301 (2026-12-18): Treasures, the Smuggler's Dock (G) geared; to Daggerford (H)
 
 - Lab `~/gbr/player_lab/p301/ts301` (p300's tools; fight.py = the shared one, no Coach fixes since).
