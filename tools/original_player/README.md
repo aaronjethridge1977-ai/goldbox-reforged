@@ -12064,3 +12064,22 @@ open
   **J `longsaddle_done`** (the inn, full, 00:27). Longsaddle is clear but for the Big Star barn.
 - Doorstep routine that held in all seven fights (*seen*): at the square before the trigger, `campcast.py` PfE x6
   (SIR is a paladin), Bless, Prayer last, SAVE, one step: fx 8, 49, 1 on all seven at round 1.
+- **To the Tower of Twilight (block 49):** Longsaddle's west edge (0,6) is a wall; out by the gate (walk.py to (5,15)
+  went out and looped on the overland at global (9,14): 12 hours); `OVCOST=safe ovstep.py 5,11` (ovt.py towns' **'#19' at
+  global (5,11) is the Tower**); one encounter on the way (5 ettins + an orc chief: Fireballs @group, won, 55 platinum);
+  'A TOWER RISING OUT OF A SMALL LAKE': CROSS THE BRIDGE -> (14,7) W. Rest on the island (no wanderers).
+- **The island's water isn't in the wall map** (*code*, ECL1 49 0x83AF): a square's byte (& 127) below 13 marks its
+  water sides, **N 1, E 2, S 4, W 8** (the table at 0x9A25 by facing); 13 is the bridge end (W walks on, E leaves);
+  walk.py routes into the water ('NO PROGRESS'): step by hand. Dry path to the **trap door (10,8)** (event 14, facing
+  W): (14,7) W, W to (12,7), S to (12,8), W, W; OPEN TRAP DOOR -> the maze at (9,8) (the stairs, 15). Script squares:
+  59 (4,6) the old woman (TALK), 60 (7,10) the banshee, 61 (10,4) spiders by the tower, **62 (5,10) the webs**
+  (approach (5,11), N; HACK THROUGH), **63 (8,6) the iron golem** (from (8,5), S), 17 (6,7) a staircase up (CLIMB/STAY;
+  walk.py stops there: STAY). Listing: `p312/notes/ecl49.txt`.
+- **The webs won, none down** (8 electric spiders, 24 HP; `p312/plan_webs.md`): the doorstep buffs, then **Fireball AT
+  (24,10)** (empty; 6 spiders in the blast, AMBER at 13 out): SN's was lost to a hit, MT's killed all six; the
+  fighters the two in contact. **The spiders' arcs hit hard and far:** SIULAJIA 77 -> 17 in one round from row 14,
+  AMBER 21/69, SN 11/47 at the end. Rest + FIX in the maze's south half after.
+- MT re-memorized: 3rd level Lightning Bolt x3 (the golem: Fireball heals it); SN: Lightning Bolt, Fireball x2.
+- Slots: A `tower_island` (14,7), B `maze_entry` (9,8), C `webs_door` (5,11, buffed), D `webs_won`, **E `tower_maze`**
+  ((6,7) in the maze, camp, full, 07:19). DOSBox :97 now pid 129989 (the reloads restart it). Haiku: 0 hand-offs (the
+  runs were memorize/drop/save, outside hk.py's kinds). Differences needing code: none.
