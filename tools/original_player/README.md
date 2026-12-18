@@ -11146,3 +11146,26 @@ open
   Magic Missiles at Cortarra (21 -> 12), Hold Person cast at her; in turn 3 **MISSILE TOE went 34 -> 0, status 7,
   next to a cockatrice at 30,14 (petrified, by the look: read from the record, not checked on his sheet)**. Stopped there
   (the run's context end): DOSBox is mid-fight on try 2; **the next run reloads H**.
+
+## Player 290 (2026-12-17): Treasures, Cortarra beaten; Siulajia joins
+
+- Lab `~/gbr/player_lab/p290/ts290` (p289's tools, paths moved); `ts290/fight.py` is now the installed
+  `shared/fight.py` (Coach 22's: p288's side byte, QUICK's fight signature, Treasures' panel name). It stops at a charm
+  (exit 20, 'held or charmed'); the party list is read from the game, so a charmed member drops out of it: never MELEE
+  while a member is charmed. New: `ts290/sel.py [ROW]` (the selected member's party row, 4-10, by its white name; with
+  ROW, Down/Up there: for CAST on the walk menu and camp's MAGIC), `ts290/cur.py [ROW]` (the white cursor row of a
+  spell or item list; with ROW, moves there, no Return).
+- Reload of H at 19:23 (DOSBox restarted; Journal 13, 2nd word after TIPS ON MAGIC = CLERICS; Journal 14, 8th word
+  after MAGICAL TREASURES = MONSTERS). *seen*: **Cortarra's area (event 3) rolls a wanderer almost every walk**:
+  four of four walks from 12,5 to 12,1 met Lordsmen (2-4) with two drider casters (at 13,2, 12,3, 11,2).
+  Won three; **in one AMBER died (status 6 = dead; 5 = dying)** from full HP in a round while the driders lived:
+  **reloaded slot I** (`ts290_rested_I`, 12,5, rested). The driders are the danger: Magic Missiles at them, Hold
+  Person on the Lordsmen; a Fireball only where they stand 3+ squares off our line (`FIREBALL@AT:23,11` once);
+  `STINKING CLOUD@group` when they're closer.
+- **Cortarra, try 3: won, none down** (32 turns). Dispel by ANNA on the walk menu: Escape out of the scene's CAST
+  first, `sel.py 7`, `c`, `cur.py 13`, `c`, Return, Escape. Round 1: SNOOZELEAF's and MISSILE TOE's Magic Missiles
+  (21 -> 2) and ANNA's Hold Person (held); SIR and AMBER on the two cockatrices in contact; MISSILE TOE (out of
+  missiles, two cockatrices next to him) `FIREBALL@AT:35,12` on the east knot. Loot: wand, bracers, 10 darts, dagger
+  taken by hand (`take.py` took nothing here: it read Treasures' gems and platinum as silver and copper, shared them
+  and called everyone full; to coach), 6 gems and 24 platinum shared. **Siulajia accepted** (69 HP; she bows to
+  SIR CUMFERENCE). FIX, REST at 12,5. **Saved slot J** (`p290/saves/ts290_cortarra_J`, 12,5, full).
