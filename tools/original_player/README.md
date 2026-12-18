@@ -11498,6 +11498,14 @@ open
   43 platinum, 30 darts, 10 arrows, **2 Lucky Papers (Longsaddle, Daggerford)** (AMBER). With the coins gone TAKE
   opens the items list straight away (takename.py, which presses I, finds nothing: lit1.py ROW, then T; the selected
   member is the one last selected). FIX, REST 7:30, **slot G** `ts304_ev3_rested_G`. `p304/ev3_scr.log`.
+- **5, the entry (8,6):** 3 GREAT MARGOYLEs (54 HP, AC 0, 2 x d10), 3 MARGOYLEs, 2 NEO OTYUGHs in the storeroom's
+  knot (7+ west; no casters, no persons). Both FIREBALL@AT:20,12, then both @AT:21,13, PRAYER, BLESS, fighters
+  `--hold`: won, none down; no treasure. FIX, REST 8:00 at (8,6), **slot H** `ts304_ev5_rested_H`.
+- **6, the hallway (13,7):** 2 KRAKEN MASTERs (47 HP, AC 1), 2 HOSTTOWER MAGEs, 2 NEO OTYUGHs, 3 MARGOYLEs in a knot
+  6+ east. Both FIREBALL@AT:34,13 in round 1 left 3 foes at 4-13 HP; MMs finished them. Won, no damage taken. Loot:
+  38 platinum, 20 darts (MISSILE TOE). **4 Lucky Papers (2 Yartar, 2 Daggerford) left by mistake**: lootls.py
+  lists them at 15-18, below the rows I read; duplicates of papers held (no reload). Read lootls.py's whole line
+  before EXIT. FIX, REST at (11,4), **slot I** `ts304_ev6_rested_I`.
 
 ## Player 303 (2026-12-18): Treasures, Daggerford (H): the Duke's castle won; the escapers caught
 
