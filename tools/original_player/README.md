@@ -11471,3 +11471,38 @@ open
   wounded: HAL 24, ANNA 16, SNOOZELEAF 28, SIULAJIA 33; spells near empty; saved by a stray Return at camp). **DOSBox :97
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
+
+## Player 297 (2026-12-17/18): Treasures, Leilon (E): rooms 1, 2, 4, 5 cleared; the spiders (6) cost SNOOZELEAF, reloaded
+
+- Lab `~/gbr/player_lab/p297/ts297` (p296's tools; fight.py = the shared one, unchanged). New: `takeT.py` (takename.py
+  that presses T, not I: on Treasures' loot menu VIEW TAKE POOL the take goes straight to the items once no coins
+  are left). Throwaway helpers in /tmp (item list from memory, select a member by loot.selected).
+- **Recovery:** walked first from (15,12) (terrain 4) to (12,15) (terrain 8, 0%) in 6 steps, no fight; FIX, REST
+  11:30 unbroken; **slot C** `ts297_rested_C`. Then to Leilon (dwarves' Crossroads text at (11,17); one wandering band:
+  7 rock reptiles, 4 orc chiefs, an ogre mage: MM at the mage, Fireballs, Prayer; won, 13 HP lost; 34 platinum).
+  **Slot A** was overwritten by stray Returns at camp (Return = SAVE; the default slot is A): now `ts297_reptiles_A`
+  (p296's ogres_A is in p296/saves).
+- **Leilon's rests (ECL1 block 20, on rest 0x805B):** a square whose event byte & 63 is **2** (the homes) or (12,13)
+  breaks the rest 99% ('THE OWNER OF THIS TINY HOME RETURNS'); **every other square, the streets included, never
+  breaks** (period 0). The Inn of the High Road (0x8AEC) charges 1 platinum facing W; not needed. Event bytes by
+  square (drawmap, GEO block 20): 61 (13,15) = Cluebook 1, 62 (14,12) = 2, 33 (12,13) = the tiny home, 58 (6,13)/(7,14)
+  = 4, 59 (4,13) = 5, 60 (4,8) = 6, 57 (11,7) = 8, 17 (14,7) = 7, 10 (9,7) = 9, 18 (12,5) = 10, 15 (7,0) = 11,
+  19 (3,3) = 12, 63 (14,4) = 13. walk.py with `--special ""`.
+- **Room 2 (14,12):** 3 'Waterdeep guards' (the disguised Zhentil, persons, 35 HP), 2 hill giants, a cyclopskin, in
+  contact: Hold Person x2 on the guards, Stinking Cloud on the giants: won, 7 HP lost; 114 platinum, 2 Shield +1 (the
+  clerics now AC -4). **Room 1 (13,15):** 3 bulettes (41 HP, AC -2, 3d12): MMs, hammers, melee: won in 12 turns.
+  **Room 4 (6,13):** 2 hell hounds, 2 cyclopskin: Stinking Cloud, MMs: won. FIX, rest; **slot E** `ts297_room4_E`
+  (6,13, full). **Room 5 (4,13):** 2 wights, 2 spectres in contact: both clerics TURN round 1: won in 5 turns, no
+  drain; the **Potion** (Spell Enhancement per the Cluebook) to SNOOZELEAF.
+- **Room 6 (4,8), the spiders:** 4 giant spiders (24 HP) and the **electric spider** (24 HP, fx 91) at (25,11) with a
+  clear line to the back row. Two Stinking Clouds (SNOOZELEAF's aim at 25,11 refused at 4 squares, fell back to
+  28,11), MMs: three spiders helpless/dead, then **SNOOZELEAF (29,14, 41/41, no spider next to him) died** in one
+  enemy round. fight.py logs no enemy texts, so the hit wasn't seen: most likely the electric spider's lightning
+  (the Cluebook's warning). Reload rule (a magic-user) -> **reloaded slot E**; Room 5 has to be redone (cheap).
+- Next try of room 6 (card rule 15/17: first loss): **the electric spider first** (both MUs' MMs at ELECTRIC in
+  round 1), the back row out of its line, and watch each enemy turn's text by hand (`fight_ts.py ... --turns 3`).
+- **SIR CUMFERENCE's 1,000 platinum went to SIULAJIA by mistake** (TRADE TO's light isn't loot.selected): she is an
+  NPC (no TRADE on her sheet), now load 2,467 of 1,000 (move 3; an effect holds her at 12): POOL at Boryth & Plum's
+  (11, at 7,0) and re-take by SIR/AMBER. A rest right after FIX may not run (REST TIME 00:00): check MAGIC.
+- **DOSBox :97 pid 59226, in slot E** (Leilon 6,13, 21:39; Journal word page 14 = the PDF's page 8, 'ABOUT').
+  Haiku: 1 hand-off (AMBER's helm: a right stop, the two helms read alike unidentified). Differences needing code: none.
