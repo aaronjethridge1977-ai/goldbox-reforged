@@ -12145,3 +12145,23 @@ open
   too): MU 10 is likely 250,001, about 9,000 short.
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
+
+## Player 315 (2026-12-18): Treasures, Malchor's gifts identified; to Triboar
+
+- Lab `~/gbr/player_lab/p315/ts315` (p314's tools, sed). New: `ts315/idm.sh M ROW...` (from a shop's menu: VIEW ITEMS
+  of member row M, ID each row), `ts315/sellm.sh ROW...` (on an ITEMS list in a shop: SELL each row, descending).
+- **Longsaddle has an ID shop:** the Shield of Righteousness, **stand on (6,6)** (`walk.py 6 6 --special=`; arrives
+  facing W; sign at (7,6); ECL1 25 byte 13, SHOP 1): 'INTERESTED IN WEAPONRY?' Y: BUY VIEW POOL APPRAISE; VIEW, ITEMS:
+  READY TRADE DROP JOIN SELL **ID (20 platinum)**. In the items list **D is DROP** ('LOSE IT?': answer N), **I is ID**.
+  ID failed silently (nothing renamed) for a member with no platinum: **POOL first**, then ID draws on the pool.
+- **Malchor's gifts:** the Wand is a **Wand of Lightning** (moved HAL -> SNOOZELEAF; bounces: card 13), the Ring a
+  **Ring of Fire Resistance** (readied on SNOOZELEAF with her +2 Ring of Protection: two rings). Also identified and
+  readied on SNOOZELEAF: **Cloak of Protection +1** (AC -2 -> -3). The readied unknowns were already magic: HAL Plate +1
+  and Helm +2, AMBER and ANNA Plate +1 and Helm +2, SIR Helm +2, SIR's BOOTS = **Boots of Speed**. MISSILE TOE's BOOTS stay
+  'BOOTS' after ID (plain). HAL's +1 Shield won't ready beside the Sword of Stalking +4.
+- **Sold** (the piles' carried spares): 14 Bracers AC 6 (1,200 platinum each), Helms +1/+2, Plate +1, Long Swords +1/+2,
+  Short Swords +1/+3, Daggers +2, HAL's +2 Battle Axe (2,500). **Carrying limit:** TAKE from the shop pool refuses an
+  amount over the member's load in silence (HAL took 100, then refused 200; the clerics and SNOOZELEAF refused 300-500).
+  Taken: MISSILE TOE 133 gems, 50 jewellery, 550 platinum; SIULAJIA 1,000; HAL 100. **11,501 platinum left** in the pool
+  (nobody can carry it without slowing; training is 200 a level).
+- Slot **E** `ts315_shop_ided_E` (Longsaddle (7,6), 07:27).
