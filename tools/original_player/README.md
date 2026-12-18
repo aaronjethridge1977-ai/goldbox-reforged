@@ -11485,6 +11485,15 @@ open
   first (8 + 16: dead before its turn); Stinking Cloud at (25,11) (MISSILE TOE's; SNOOZELEAF's at 27,11 found no
   target and aborted); fighters and hammers the rest. The electric spider never acted, so last run's killer is still
   unseen. No treasure. Rest 7:15 at (4,8); **slot G** `ts298_room6_G`.
+- **Room 8 (11,7), griffons** (4 x 32 HP, AC 3, 3 attacks, in contact): MISSILE TOE's Stinking Cloud at (27,11)
+  (2 helpless, slain), MMs, melee: won, SIR -9, HAL -2. No treasure. **Room 7 (14,7):** Armaani, 10 platinum:
+  Journal entry 32.
+- **The shop (7,0):** POOL took 7,177 platinum, 96 gems, 50 jewelry from the six PCs, **not SIULAJIA's** (an NPC's
+  coins stay hers; the shop sells only sundries, so her 1,000 platinum can't be spent usefully either: she stays at
+  move 3; a drop asked of the Lead). **A TAKE past the member's carrying cap is refused silently** (AMBER's 1,700:
+  nothing taken; 1,000 went). Shared by room for move 12 (kit.live_loads: allowance + 512 - load): SIR 2,750 + gems
+  and jewelry, HAL 1,900 (6 by plate anyway), AMBER 500, ANNA 450, MISSILE TOE 1,000, SNOOZELEAF 577: all move 12.
+  Rest 7:15 at (7,1); **slot H** `ts298_shop_H`.
 
 ## Player 297 (2026-12-17/18): Treasures, Leilon (E): rooms 1, 2, 4, 5 cleared; the spiders (6) cost SNOOZELEAF, reloaded
 
