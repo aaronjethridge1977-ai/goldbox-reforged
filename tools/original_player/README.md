@@ -11472,6 +11472,25 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 304 (2026-12-18): Treasures, the Way Inn (I)
+
+- Lab `~/gbr/player_lab/p304/ts304` (p303's tools; fight.py = the shared one, no Coach fixes since: `scrlog.py` per
+  fight, logs `p304/*_scr.log`).
+- **Daggerford's south exit: (8,15) facing S** (event byte 9; drawmap shows a wall between (8,15) and (9,15) that
+  isn't there: walk.py stepped it) lands on the **south bank, global (17,40)** (page 56 (1,12)). On it: two dwarves
+  ('LISTEN': the Fallen Kingdom's hall north of Daggerford; 'TO THE WEST IS THE FIRST, TO THE EAST IS THE LAST, AND
+  ALL EIGHT LIE BETWEEN'). `OVCOST=safe ovstep.py 21,43`: 7 steps, no encounter, ENTER THE WAY INN? YES: (0,3) E.
+  **Slot E** `ts304_wayinn_E` (the grounds' door save).
+- **The Way Inn's squares** (drawmap's event bytes match the Cluebook's map here): 2 the storeroom (12,2) = 58, 1 the
+  shop (13,2), 4 the saddlery (3,2), 3 the barracks (4,4)/(11,4) = 60, 5 the entry (7,6)/(8,6) = 63, 6 the hallway
+  (2,7)/(13,7) = 59, stairs up (6,5)/(9,5), upstairs (6,13)/(9,13); 11 (14,13) = 57, 12 (4,15)/(11,15) = 61,
+  13 (7,15)/(8,15) = 62. Rows 9-12 impassable.
+- **2, the storeroom (12,2):** 3 HOSTTOWER MAGEs (30 HP, MU 8), 2 ZHENTIL LORDs, 2 NEO OTYUGHs (54 HP, AC 0,
+  2 x 2d6) in a knot 7+ squares west of our diagonal. Plan hold-and-area: both FIREBALL@AT:19,12 (the knot's centre,
+  ours 7 away): the mages 30 -> 17 -> dead before any spell; the clerics' holds on the lords. Won, none down.
+  `p304/ev2_scr.log`. The shopkeeper (1) freed by it. Loot: darts only taken (bracers, plate, helms, two-handers:
+  spares). FIX, REST 7:15 unbroken there, **slot F** `ts304_ev2_rested_F`.
+
 ## Player 303 (2026-12-18): Treasures, Daggerford (H): the Duke's castle won; the escapers caught
 
 - Lab `~/gbr/player_lab/p303/ts303` (p302's tools; fight.py = the shared one, no Coach fixes: `scrlog.py` per
