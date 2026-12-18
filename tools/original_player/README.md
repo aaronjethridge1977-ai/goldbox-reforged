@@ -11502,6 +11502,16 @@ open
   helms, two-handers, long swords, robes, 6 duplicate papers. The items list pages at 22 rows (N = NEXT). At camp:
   **SIR CUMFERENCE and SIULAJIA announce their love: ACCEPT** (savage-frontier.md 201). FIX, REST to 00:50, **slot B**
   `ts305_ev11_rested_B` (14,13).
+- **Coz Coldrain's shop (1, (13,2))**: BUY VIEW POOL APPRAISE EXIT, sells firepots; no reward text yet (likely after
+  Redbeard). SIR's slowness is coins (3,539 of his 4,495 load; HAL 2,440): no bank here; training will spend them.
+- **Out of the Way Inn:** at (0,3) facing W, **M first, then Up** (the explore menu takes no arrows until MOVE; walk.py
+  presses M) -> overland (20,43). The Way Inn is south of the River Shining: `ovstep.py 17,40`, N into Daggerford
+  (ENTER YES lands at (8,15)), walk to (6,1), M, face N, Up -> the north bank (17,38).
+- **Yartar not reached:** ovfoot finds no foot path to (17,17) (its terrain byte 33; (16,17) 92); `ovstep.py 17,18`
+  (20 steps, 8 hours each, no encounter) and N gives **'THE WATER IS TOO DEEP!'**: Yartar sits where rivers meet
+  (river 10 at (16,18), (18-23,17)); every side is river on foot. Next run: the Cluebook's Yartar page for its gate (a
+  ford, a bridge from the west (16,17), or a boat), or Triboar (13,17) first. **Slot C** `ts305_yartar_south_C`
+  (overland (17,18), camp).
 - *Tools:* fight.py's STINKING CLOUD@TOWER with no TOWER foe left loops at the aim ('aim STINKING CLOUD foe -> foe'
   every 2 s until the timeout): Escape, ABORT SPELL Y. `--hold` fighters strike any foe next to them (no MELEE@NAME),
   so a set first strike needs a probe stop.
