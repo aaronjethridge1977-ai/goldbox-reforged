@@ -11344,3 +11344,19 @@ open
   No treasure screen after any. Left: 12,10 (Cluebook 10, ghouls and wights), then the reward (cloak of protection
   +2) and the greenhags (6, 7). **Saved slot J** (`p293/saves/ts293_undead_J`, 13,9, 06:40, full HP, spells all but
   the turns; no rest inside the quarter until it is cleared). DOSBox :97 pid 22701 in camp there.
+
+## Player 294 (2026-12-17): Treasures, Loudwater (C) finished
+
+- Lab `~/gbr/player_lab/p294/ts294` (p293's tools, paths moved; `fight.py` = the installed shared one, unchanged).
+- **Loudwater's undead quarter was already clear:** 12,10 (Cluebook 10) is empty (Player 293's 13,9 fight was
+  room 10). Walking the quarter's squares (13,10, 14,10, 15,11, 15,12, 14,12, 15,9, 15,8, 14,8, 13,8) brought, back
+  at **14,10 S (07:02), the townsfolk: 'YOU'VE LAID TO REST THE CURSED UNDEAD SOULS OF LOUDWATER!'**: the treasure
+  screen holds a **Cloak +2** (MISSILE TOE; *seen*: **it stacks with Bracers AC 6 and a Ring of Protection +2: AC 0
+  -> -2**) and 1 jewellery (SIR). MISSILE TOE's Silver Mirror dropped (the cloak's 10 units over his limit); kit.py: no
+  one slowed. Careful: Return on the treasure menu (VIEW TAKE POOL SHARE EXIT) is VIEW.
+- **No camping in Loudwater's streets** ('PLEASE DON'T CAMP IN THE STREET. USE THE WOODLANDS INN'), even when cleared.
+  **The Woodlands Inn (Cluebook 17): walk.py 1 3** (from 1,4, N): 'REST FOR 1 PLATINUM?' Y -> camp; rested 07:29 ->
+  11:59. **Saves A..J only** (no K): slot A reused (`p294/saves/ts294_reward_A`, Loudwater 1,3, rested; the old A
+  is in `p294/saves/ts285_imported_A`).
+- Haiku: 1 hand-off (ready MISSILE TOE's cloak, cap 16): stopped at the cap 3 Downs short (an items list of 12 rows);
+  finished by hand. Cap at the row count + 6 for an items list.
