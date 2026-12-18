@@ -12095,3 +12095,18 @@ open
   of Stalking +4 took it in ~4 rounds (8-9 a blow); its blows: AMBER 69 -> 23 in one round, SIR 92 -> 43; AMBER's
   self-cure. No treasure. Flag ECL [02C5] = 1 after. FIX + REST in the chamber, no wanderers. Slots: F `golem_door`
   ((8,5), buffed), **G `golem_won`** ((8,6), full).
+- **The attendant mage (Malchor):** the little man is (8,8) entered facing E (ECL1 49 0x8968: needs the golem's
+  [02C5] and the spiders' [02C4] flags). The dark chamber (7,7) first ('COMPLETE BLACKNESS'). YES, WHO WISHES TO ENTER:
+  MISSILE TOE, YES to 500 platinum: **the stipend is taken from the chosen MU's own purse** (refused at first: SIR traded
+  500 platinum to MT from his sheet: TRADE, the member, SELECT, PLATINUM, 500). 'SEVERAL DAYS PASS'; MT **gains
+  experience** and a **Black Crystal Ring** ('ALWAYS WEAR THE RING'; it lies in the pile: HAL took it, then traded to
+  MT, readied beside his Ring of Prot. +2). **In the next fight the ring came unready** (fight.py's READY CHANGED;
+  readied by hand again, `readyset.py --save` after). MT: level 9, **228,070 XP after Malchor: Yartar's hall says no
+  level due** (MU 10 is above 228,070 here): Minor Globe waits for more XP.
+- Out: the staircase (6,7) CLIMB -> (5,7) on the island; the dry path by hand (`p313/hstep.py SSSSSEEEEEEENNNNENEE`
+  from (4,7)) to the bridge (14,7), E -> overland global (6,11). To Yartar: `ovstep.py 17,16` is blocked at (15,14) E;
+  `ovstep.py 16,17` (16 steps round), Up: ENTER YARTAR? Y -> (0,8). **(15,13)-(15,14) on the overland is an encounter
+  ground:** 3 fights (7 otyughs; 6 ogres, 3 ogre magi, an ettin; 7 ogres, 4 ogre magi) won none down (58 + 63
+  platinum), then a FIX broken twice by more: fled twice (got away). Yartar's inn (1,9), FIX, REST.
+- Slots: H `malchor_trained` ((7,6) in the tower), I `road_otyughs`, **J `yartar_inn`** ((1,9), full, 09:24). The party
+  stands at (3,8) by the hall, out of camp. DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
