@@ -11472,6 +11472,24 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 300 (2026-12-18): Treasures, the caverns (F): the spider queen beaten
+
+- Lab `~/gbr/player_lab/p300/ts300` (p299's tools; fight.py = the shared one, no Coach fixes since). `g.py` prints
+  nothing this run (use `rows.py`, the game.py reader). `scrlog.py` caught no foes' turn text in the queen's fight
+  (only our menus): card rule 15 still needs the Coach's fight.py log (board, Player 297's (1)).
+- **The spider queen (event 8, (2,3)):** walk.py from (2,12) to (2,3): 'GREAT SPIDER WEBS ... EIGHT-LEGGED SOLDIERS';
+  the fight opens mixed in: **13 giant spiders (24 HP, AC 4, fighter 5) and the SPIDER QUEEN (41 HP, AC 1, fighter 9)**,
+  5 of the spiders arriving behind us in round 1. No Fireball (ours inside 3 squares everywhere). Stinking Clouds on
+  knots clear of us (SNOOZELEAF's at (23,12) was out of range: the tool's fallback (26,13) helpless 2; MISSILE TOE's
+  at (30,11), (29,11)), MMs at the queen, hammers, melee. **Won; SNOOZELEAF and SIULAJIA died of poison** (41 -> 0 and
+  69 -> 0 in one bite each, status 6). Loot: the **SWORD** (unidentified; to HAL BERD: SIR CUMFERENCE was slowed by
+  weight), 2 gems, 26 platinum.
+- **Neutralize Poison raises a poison death in Treasures** (the Cluebook's 'on all those who go down'): in camp right
+  after the fight, AMBER's on SNOOZELEAF and ANNA's on SIULAJIA: each **0 HP status 6 -> 1 HP status 0**
+  (campcast.py's check). fight.py can't aim a cure at a dead member ('no target ... dropped'), so it's a camp cast.
+  Not a death kept (the game's own cure), so no reload.
+- FIX, REST 8:45 at (2,3) unbroken (REST TIME 0). **Slot A** `p300/saves/ts300_queen_rested_A` (2,3, 07:27, full).
+
 ## Player 299 (2026-12-18): Treasures, Leilon (E) finished; at Waterdeep's door
 
 - Lab `~/gbr/player_lab/p299/ts299` (p298's tools; fight.py = the shared one, unchanged). `sel.py` now reads party rows
