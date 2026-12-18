@@ -11501,6 +11501,25 @@ open
   (6,9 area, camp, full).
 - **Overland G -> Daggerford:** `OVCOST=safe ovstep.py 17,39`: 9 steps, all terrain 8, no encounter; ENTER
   DAGGERFORD? YES: 'FORDING THE BROAD SHALLOWS OF THE RIVER SHINING' at Daggerford (6,1) S.
+- **Daggerford (H), GEO 1 block 39** (drawmap event bytes: 59 (12,13) and (9,15), 60 (11,14), 61 (0,0) the fire giant
+  base, 62 (5,7), 63 (5,9); Cluebook squares: the castle gate (11) (5,8), the HQ (13) about (7,9), the Duke (14)
+  (7,6), the fire giant way in (9) (5,2), the temple (4) (15,10), the inn (5) (14,6)).
+- **Event 2 at (12,13) facing S** ('AS YOU OPEN THIS DOOR YOU FIND A GROUP OF ENEMIES'): foedump: 2 ZHENTIL LORDS
+  (87 HP, AC -3, THAC0 6, d10+5), 2 HOSTTOWER MAGES (30 HP, MU 8: Fireball, Lightning, Hold Person, Ice Storm,
+  Stinking Cloud), 2 MARGOYLES (27 HP), all in a 4x2 knot 6-7 squares off; ours in a diagonal corridor. Plan
+  `p301/plan2.txt` (hold-and-area): MISSILE TOE's MM at a mage, SNOOZELEAF's FIREBALL at (33,18) (the mage took 36:
+  both mages dead before they cast), both clerics' HOLD PERSON @ZHENTIL, fighters `--hold` in round 1; then the held
+  lords killed, a second Hold, MMs: **won, AMBER -2, none else hurt.** `scrlog.py` log `p301/ev2_scr.log`.
+- **Loot** (memory names; the screen shows them unidentified): 2 PLATE MAIL +1, 2 HELM +2, 2 BRACERS (+4 in memory),
+  2 TWO-HANDED SWORD +2, 2 robes, 2 daggers, 20 darts, **6 Lucky Papers (3 Yartar, 3 Daggerford)**, 80 platinum.
+  Taken: HAL a plate mail and a helm (readied; the old plate dropped), SIR a helm (readied), MISSILE TOE the
+  bracers (readied, AC 6 bracers off) and the six papers, SNOOZELEAF the darts. kit.py: HAL at move 3 with 3,000
+  platinum: `tradepp.sh` (fixed for this lab: `ts301`, `rows.py`) 560 to MISSILE TOE, SIR 50 to ANNA: ready.
+  `readyset.py --save` (the old baseline's READY CHANGED after the fight was only the IDs' renames: no restore).
+- REST 7:15 at (12,13) unbroken; **slot I** `ts301_dagger_ev2_rested_I` (12,13, 17:31, full). **DOSBox :97 pid 65545,
+  in camp there.** *Tools:* `ts301/lit1.py` reads rows 1-21 but takes the ITEMS screen's white 'READY ITEM' header
+  (row 3) as the light: use it on shop and pile lists only, cur.py on a member's items. Haiku: 0 hand-offs (each run
+  needed a lit-row check). Differences needing code: none.
 
 ## Player 300 (2026-12-18): Treasures, the caverns (F) finished; the Smuggler's Dock (G), trained
 
