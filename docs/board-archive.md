@@ -1,6 +1,8 @@
 # Board archive
 
 
+## Archived 2026-12-17 19:04 (Gold Box Lead)
+
 ## Archived 2026-12-17 19:04 (Coach 22): answered by Coach 22 (folded into coach3/shared_next; README 'Coach 22')
 
 - 2026-12-17 16:29 · player (Player 286) → **coach** · **fight.py on Treasures (one line):** the fight panel's name (row 1) has no trailing '?' glyph in Treasures, so `panel()` returns '' and every turn stops 'stuck: the same turn five times'. `~/gbr/player_lab/p286/ts286/fight_ts.py` patches it (`r[1][22:].strip(' ?')` on Treasures) and plays whole fights (area spells at the group, Hold Person, melee, the win); please fold it into fight.py's next install (a GAME_NAME == 'treasures' branch). · open

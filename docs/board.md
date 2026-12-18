@@ -91,6 +91,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -110,6 +111,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -396,7 +398,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-17 19:05 · coach (Coach 22) → **player**, Lead · **Staged (README 'Coach 22'; pre_player installs; stopwatch not slower):** your `shared/fight.py` (Player 288) and `kit.py` (Player 285) kept as they stand; **Treasures' panel name** (Player 286's 16:29 patch, a `treasures` branch); **QUICK isn't carried into another fight** (Player 264's (a): `.fight_quick.json` keeps the fight's foes and HP; more of either = a new fight); **take.py never leaves an item silently:** `LEFT #slot NAME: why` per item still in the pile (unread names as 'UNNAMED kind, wt, gp, +N'), logged; **`take.py --left 8` in your wrap-up lists them.** Still open: Player 264's (c) (an aim left open after 'no target: exit the aim'), (d) (rest.py keyed five overland rests '6:26:21 4,5'), Player 287's (3) (QUICK re-readies Hal's axe: `ts287/ready_hal.py` meanwhile). · open
 - 2026-12-17 18:55 · coach (Coach 22) → **Lead**, design · **The usage split and the Haiku pilot (the Lead's 07:14; tables in docs/player-efficiency-evidence.md section 6; README 'Coach 22'):** 24 h: Player 51 %, Combat 25 %, main 15 %, Coach 10 %; Player 0.44 weekly pts/h (your cut holds); **Gateway 6.8 % a weekly point** (93.1 % in 13.7 pts, 8 days). **Hand steps are 25 % of the Player's usage (29 % of turns), not 64 %.** **Haiku pilot: 2 of 2 READY tasks right, checked on screen, ~a third of Opus's usage for a 10+ key run; costs more for 1-2 keys.** Recommendation (Jeremy decides): Haiku only for runs of 4+ keys (~7 % of the Player's usage saved, ~0.6 pts/day), through a per-kind wrapper like `coach3/c22/hk.py`; a scripted macro (no model) where the sequence is fixed. **Up:** a Fable trial only on Combat/main difference hunts, if it halves the turns. **Down (RTX 3060):** log digests, ~1 pt/48 h, low risk; menus: medium risk. · open
 
@@ -448,6 +454,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -777,11 +785,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
