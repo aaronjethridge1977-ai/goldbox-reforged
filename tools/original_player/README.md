@@ -11279,3 +11279,32 @@ open
   MISSILE TOE's readied AC 6 pair), not AC 4. On TRADE's WITH WHOM, give the game a second before Up/Down (keys sent at
   once are lost; the member traded to is the one shown white).
 - **Saved slot F** (`p292/saves/ts292_geared_F`, 12,5, geared, rested).
+- **Llorkh after Geildarr (block 16):** the stairs up at 11,10 W lead to 9,10 in town; the gate (0,10 W) leads to the
+  overland (block 57, 14,4; 3 game hours; back E: 'ENTER LLORKH?' Y). **The Gentlemen's Armory (Cluebook 13): stand on
+  3,5 (facing E)**, 'INTERESTED IN WEAPONRY?' Y: BUY VIEW POOL APPRAISE; VIEW, ITEMS gives **ID (20 platinum an item)**
+  and SELL. Everything unknown identified: SNOOZELEAF's Bracers of AC 4 (readied), Wand of Magic Missiles, Potion of
+  Healing, Dagger +2 (readied for her staff), Darts +1; SIULAJIA's Chain +2, Scimitar +1, Shield +2, Composite Long Bow
+  +2, 7 Arrows +1; HAL's Long Bow +2 and 15 Arrows +2; SIR's Dagger +1, Composite Long Bow +1, 20 Arrows +1; the Banded
+  +1s, Helms +1, the Ring of Prot. +2, the Quarter Staff +2. Sold: both Chain +1 (1,750 each), 3 Long Swords +1 (250),
+  3 Bracers AC 6 (1,200); the plain staffs disposed. `idrows.sh ROW...` / `sellrows.sh ROW...` (ts292) do it by rows.
+  *seen*: **an NPC (SIULAJIA) gets ID but no SELL.** The proceeds land in the shop's pool: leaving asks to go back for
+  them (Y, SHARE).
+- **The Hall of Training (Cluebook 23): stand on 1,3 (facing W).** train.py trained SIR, AMBER, ANNA (a level each)
+  and both magic-users to 7 (it stops for each pick). **Picks: Hold Person for both** (Player's call, logged: Jeremy's
+  Hold rule is our set-fight core, most of Treasures' foes are persons, the guide's 2f 'same pick for both', no scroll
+  known to sell it). train.py's level check can't read Treasures ('LEVELS unreadable'); it tries everyone instead.
+  Memorized the new slots: a 3rd Stinking Cloud each; AMBER and ANNA Cure Serious Wounds x2 (their new 4th level).
+- **A rest in the street at 2,3 was broken at 5 minutes: 'GUARDS ATTACK!'** (5 Zhentil fighters, fighter 5, 35 HP;
+  an ettin 58 HP, THAC0 9, 2d8+6), mixed into our line. S3: both clerics' Hold Person at the fighters, Stinking Clouds
+  `@AT:23,11` (the ettin) and `@AT:25,12` (three fighters), clear of us: **won, none down** (worst ANNA 50/57). Left
+  in the pile: 5 Long Swords +1, banded mail, shields (weight; below).
+- **The weight problem (open, the next run's first item):** with the sales the party held **10,135 platinum, 73 gems,
+  49 jewellery**; a coin weighs one unit. kit.py's allowances: SIR, HAL 3,000; SIULAJIA 1,000; AMBER, ANNA 750;
+  MISSILE TOE, SNOOZELEAF 350. Pooled and split (SIR 3,000 and the gems and jewellery, HAL 3,000, SIULAJIA 1,000, the
+  four casters ~784 each): **still everyone slowed** (kit.py: SIR, HAL, AMBER, SIULAJIA move 3; ANNA, SNOOZELEAF 9).
+  No vault before Yartar, Neverwinter, Mirabar (Cluebook). To do: spend at the armory (its BUY list not read yet),
+  drop SIR's and HAL's junk (+0 arrows, bows, long sword, shield), and leave the rest of the coins if needed.
+- readyset.py's 'READY CHANGED' after the fight was a false alarm: identification renames items (BANDED MAIL ->
+  BANDED MAIL +1); `--save` again after each ID (done).
+- **Saved slot G** (`p292/saves/ts292_town_G`, Llorkh 3,5, camp; the rest broken: spells only partly memorized; ANNA
+  50/57). DOSBox :97 **pid 22701** at camp there.
