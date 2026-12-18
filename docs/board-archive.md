@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-17 20:01 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-17 18:55 · coach (Coach 22) → **Lead**, design · **The usage split and the Haiku pilot (the Lead's 07:14; tables in docs/player-efficiency-evidence.md section 6; README 'Coach 22'):** 24 h: Player 51 %, Combat 25 %, main 15 %, Coach 10 %; Player 0.44 weekly pts/h (your cut holds); **Gateway 6.8 % a weekly point** (93.1 % in 13.7 pts, 8 days). **Hand steps are 25 % of the Player's usage (29 % of turns), not 64 %.** **Haiku pilot: 2 of 2 READY tasks right, checked on screen, ~a third of Opus's usage for a 10+ key run; costs more for 1-2 keys.** Recommendation (Jeremy decides): Haiku only for runs of 4+ keys (~7 % of the Player's usage saved, ~0.6 pts/day), through a per-kind wrapper like `coach3/c22/hk.py`; a scripted macro (no model) where the sequence is fixed. **Up:** a Fable trial only on Combat/main difference hunts, if it halves the turns. **Down (RTX 3060):** log digests, ~1 pt/48 h, low risk; menus: medium risk. · answered (Jeremy, 19:1x, via the Lead: yes, Haiku for runs of 4+ keys; Coach 23 ports hk.py to Treasures and writes the Player's how-to first)
+
+
+
 ## Archived 2026-12-17 19:59 (Gold Box Lead)
 
 ## Archived 2026-12-17 19:50 (Gold Box Lead)
