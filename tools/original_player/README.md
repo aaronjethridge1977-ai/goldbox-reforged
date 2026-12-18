@@ -11494,6 +11494,16 @@ open
   nothing taken; 1,000 went). Shared by room for move 12 (kit.live_loads: allowance + 512 - load): SIR 2,750 + gems
   and jewelry, HAL 1,900 (6 by plate anyway), AMBER 500, ANNA 450, MISSILE TOE 1,000, SNOOZELEAF 577: all move 12.
   Rest 7:15 at (7,1); **slot H** `ts298_shop_H`.
+- **The tavern (9, 9,7):** the soldier's dinner (YES), drugged, woke in the barn at (11,4) (Journal 28, 30): gear
+  and coins kept. **The barn (10, 12,5):** the tricks menu SICK / LAUGH / FIRE: SICK; 6 'Waterdeep guards' and 3
+  cyclopskin rush in, all in contact: Stinking Clouds (23,13), (27,13), (25,13), Hold Person x2 on the guards,
+  MMs: won, HAL -11. Pile: 6 Long Sword +1, 6 Shield +1, banded mail, morning stars: **left** (every member already
+  has a Shield +1 or better, no sword upgrade, and no member has room without slowing). FIX, rest 5:30; **slot I**
+  `ts298_barn_I`.
+- **Event 13 (14,4): an ambush**, mixed in: 3 guards, 2 hill giants (52 HP, 2d8+6), 2 cyclopskin, 2 hell hounds.
+  SIR's sword and MMs on the hounds; Holds on the guards; SNOOZELEAF's cloud at (28,12); giants by melee: won, none
+  down (ANNA to 31, cured). 116 platinum (HAL); the same arms left. FIX, rest 8:00; **slot J** `ts298_event13_J`.
+  Stinking Cloud's aim reaches 3 (the game's count: long side + half the short): 4 found no target twice.
 
 ## Player 297 (2026-12-17/18): Treasures, Leilon (E): rooms 1, 2, 4, 5 cleared; the spiders (6) cost SNOOZELEAF, reloaded
 
