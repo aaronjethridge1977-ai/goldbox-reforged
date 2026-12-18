@@ -28,16 +28,17 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
    clear of the blast, then Fireball what follows through the gap. Spread out, never bunched. The fight tool
    doesn't move the party: plan this by hand.
 10. **Spend the spells:** with a rest before the next hard fight, every caster empties attack spells from round 1.
-11. **Use every item:** wands, necklaces, scrolls, potions. Identify finds and ready the best gear before a set fight.
+11. **Gear:** identify finds and ready the best before a set fight; keep charged items (wands, necklaces) for fights
+    the card's spells can't win (Jeremy: Geildarr needed none).
 12. **Name the strategy** (doctrine.md section S) in the plan, with its round-1 condition; missed, restart.
 13. **Haste only when stuck,** as a named change (it ages). No Lightning Bolt where it can bounce onto us.
 14. **No deaths kept** (reload). **We don't stay stuck:** a minor fight that beats the plan twice is passed by save
     edit (done flag only, no XP or treasure, bytes recorded); a major one goes to the Lead with the field, the
     foes' records and the plan tried, and Jeremy may play it.
+15. **Investigate before retrying:** after a loss, record what actually hit us (each enemy turn's text) before the
+    next try. Don't guess the cause.
 16. **Read the foes' records at the fight's start** (class, level, HP, AC, attacks, spells: the lab's memory dump),
     and name the deadliest by them before round 1.
 17. **Two losses, stop and report** (Jeremy, 2026-12-17: "avoid getting stuck on something so minor again"): after
     the 2nd loss of any fight, no 3rd try of the same plan. Post the field, the foes' records, each enemy turn's text
     and the card's checklist to the Lead, who answers at once. A new plan from the card, or the save edit if minor.
-15. **Investigate before retrying:** after a loss, record what actually hit us (each enemy turn's text) before the
-    next try. Don't guess the cause.
