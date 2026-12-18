@@ -11912,3 +11912,33 @@ open
   (11, at 7,0) and re-take by SIR/AMBER. A rest right after FIX may not run (REST TIME 00:00): check MAGIC.
 - **DOSBox :97 pid 59226, in slot E** (Leilon 6,13, 21:39; Journal word page 14 = the PDF's page 8, 'ABOUT').
   Haiku: 1 hand-off (AMBER's helm: a right stop, the two helms read alike unidentified). Differences needing code: none.
+
+## Player 308 (2026-12-18): Treasures, Triboar (K): the hideout; the Waterbaron lost twice
+
+- Lab `~/gbr/player_lab/p308/ts308` (p307's tools; shared fight.py unchanged). New: `p308/litn.py [NAME]` (the lit
+  row 1-22 and its text; with NAME, Down until it); `p308/tk.py M NAME` (on VIEW TAKE POOL with no coins left, TAKE
+  opens the ITEMS list at once, so takename.py's 'I' misses: select M, T, litn NAME, T). The ITEMS list pages with
+  NEXT/PREV: Down doesn't cross pages (takename.py found nothing on page 2). Inn rest: WHO WILL PAY? takes the lit
+  member: move the light to one with platinum first (else 'DOESN'T HAVE ENOUGH MONEY' and back out a square).
+- **Yartar to Triboar:** west gate (0,7)/(0,8) facing W, 'THE GUARDS SALUTE', overland at (16,17) global; W twice
+  by hand (ovstep.py said no path; each step 8 hours) to ENTER TRIBOAR? Y; 'BE YOU FROM YARTAR?' **N**. In (15,9) W.
+- **Triboar (ECL1 block 24):** the event ON_GOTO at 0x8704 (byte 0-38), bytes >= 39 go to 0x8788 (byte - 123):
+  123 the Waterbaron's crystal battle (1,7); 124 ogres (3,4)/(4,4); 125 harpies (1,4)/(1,5) (Boots of Speed);
+  126 offal heap (0,1)/(2,1)/(0,2) (neo-otyughs, carrion crawlers; no treasure: skipped); 127 the portal's Krakens
+  (4,0). 96-99 secret passages (sub at 0x9FDA): **(5,0) W into the hideout** (the walled block x0-4, y0-9; byte 3),
+  (15,2) S. Finding: per member, SEARCH on: a dwarf 66%, elf/gnome 33%, else the byte at 0x053E (~1%): **LOOK with
+  SEARCH on, ~50 tries** (10 minutes each). 33 (15,3) the office note (Journal 53, SEARCH on); 30/31 the Dead Baron's
+  tavern (9,2): an axe test, then members fail a CON roll and are robbed: avoid; 20 (12,0)? the spies' door, password
+  NORTHWATERS. Inn (6,10) (sign (6,9)), 1 platinum. Leaving before the Lord Protector (index 25, (12,3)) takes the
+  Waterbaron to him.
+- **Won, none down:** the portal (4,0): 2 Kraken masters, 4 spies, a Banite (MM on the Banite, Fireball, holds);
+  the ogre room (4,4): 4 ogre mages (Lightning Bolt), 2 ogres, a Kraken master (MM + Fireball on their row);
+  the harpies (1,5): 8 harpies + 2 Hosttower mages: two Fireballs ended it in one round, none charmed. Boots (Speed)
+  on SIR (AC -8 in the fight's record), 20 darts to SNOOZELEAF (now SLOW by weight, move 9: fix), 2 bracers to ANNA,
+  3 Lucky Papers to MISSILE TOE. Inn rest, FIX, **slot I** `ts308_harpies_rested_I` (the inn, rested).
+- **The Waterbaron (1,7): lost twice, with the Lead** (`p308/wb_report.md`; board Requests 06:00). Split start:
+  the east knot in contact, the west 4-6 off, 6 Lightning Bolt casters (4 sorceresses, 2 driders). Try 1: KM 8 fell
+  first (the crystal right), bolts killed AMBER by round 2. Try 2 (fall back through the north gap (24-25,10)):
+  jammed, and bolts reached (30,8) behind the wall. Reloaded I both times.
+- Slots: G `ts308_triboar_gate_G` (Triboar's gate (15,9)), H `ts308_passage_H` (5,0), I. **DOSBox :97 pid 107164,
+  slot I loaded (the inn).** Haiku: 0 hand-offs. Differences needing code: none.
