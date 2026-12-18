@@ -11472,6 +11472,30 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 299 (2026-12-18): Treasures, Leilon (E) finished; at Waterdeep's door
+
+- Lab `~/gbr/player_lab/p299/ts299` (p298's tools; fight.py = the shared one, unchanged). `sel.py` now reads party rows
+  4-10 (seven members). `ovfoot.py`: **`OVCOST=safe`** routes by the encounter chance of each square's terrain (the
+  0x9CF3 table, Player 296) instead of road-first; `ovstep.py` uses it.
+- **Why walk.py stalled at (14,4):** the barn's rooms (11-15, 4-6) are a closed pocket on the map (no door to the town);
+  **the way out is the hidden stairway at (15,6), facing E** (a kind-5 wall with no door bit, so walk.py's route
+  refuses it): 'YOU CLIMB THE ANCIENT STONE STAIRS ... INTO A SMALL ROOM', the hidden door closes behind, and the
+  party stands at **(4,3)**: **event 12** (3,3) is text only ('THIS DESERTED FARMHOUSE SITS DIRECTLY ABOVE THE HIDDEN
+  CHAMBERS'); no fight. From there the town is open again.
+- **SIULAJIA's platinum (the Lead's (a), 00:42):** DROP 955 (1,695 -> 740); move 12 (kit.py --live: ready).
+  **Slot B** `ts299_leilon_done_B` (3,3, full).
+- **Leilon's gate is (10,15), facing S** ('YOU PASS THROUGH THE TIME-WORN GATES OF LEILON ... THE HIGH ROAD'): the
+  overland at page 53 (5,9) = global (2,23). Each overland step there advanced the clock 8 hours.
+- **First try south (ovfoot's road-first route, through terrain 7 = 40%): two wanderers in two squares.** (1) 3 neo-otyughs,
+  6 otyughs, 4 cockatrices: Fireballs on the knot round 1, MMs and hammers on the cockatrices (they fly in fast), melee:
+  won, none down, no treasure. (2) At (2,25): **4 ogre mages (Lightning Bolt, Stinking Cloud, MM), 4 fire giant mages
+  (2 Fireballs, Fire Shield, MMs), 2 cloud giant shamans (cleric 7, 6d6 blows)**, spells half spent: round 1 out of
+  range for Ice Storm (8) and Silence (12) from 11-14 squares; **four Lightning Bolts in round 1** (SIULAJIA -33, AMBER
+  -21), then the shaman's blows and MMs: **SIULAJIA died**. Reload rule -> **reloaded slot B** (card rule 15: the foes'
+  spell names logged by scrlog.py, `p299/giants.log`; their damage lines weren't caught).
+- **Second try: `OVCOST=safe ovstep.py 10,34`**: 19 steps, all terrain 8 but one (5), **no encounter**; (10,34) is
+  next to Waterdeep's entry (10,35). REST TIME 00:00 (full). **Slot C** `ts299_waterdeep_door_C` (camp, 01:44).
+
 ## Player 298 (2026-12-18): Treasures, Leilon (E): rooms 5 and 6 won
 
 - Lab `~/gbr/player_lab/p298/ts298` (p297's tools; fight.py = the shared one, unchanged). New: **`scrlog.py LOG
