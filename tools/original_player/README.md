@@ -11970,3 +11970,28 @@ open
   `--save` run; the set now matches. Inn rest (SIULAJIA pays: WHO WILL PAY? lit on her), **slot A**
   `ts309_market_rested_A` (the inn (8,7), 11:35, rested). Slot J `ts309_longsaddle_gate_J` (the gate (5,15), 01:55).
 - DOSBox :97 (pid 107164) has the game at the inn's camp (slot A's state). Haiku: 0 hand-offs. Differences needing code: none.
+
+## Player 310 (2026-12-18): Treasures, Longsaddle (L): five losses in a row, to the Lead
+
+- Lab `~/gbr/player_lab/p310/ts310` (p309's tools; shared fight.py unchanged; scrlog.py ran in each fight). Notes and
+  every fight's foes, plans, outputs and screen logs in `p310/` (`ranch_report.txt`: the field and each enemy turn).
+- **Player 309's map labels were one off.** Longsaddle's ON_GOTO at 0x8168 is 0-based on the event byte, and sub 0x930F
+  reads the done flag at [019E + byte - 30]: byte 29 (4,5) is the hell hounds (gone after the market), **30 (14,10)/(13,11)
+  the ranch house** (0x8DBA: 6 KMs, a Luskan spy (118), 2 Banites (7), 2 sorceresses (114); flag [019E]), **31 (13,0)
+  Legson's ranch** (0x8EEE: 4 KMs, 6 Banites, a Kraken spy (115); flag [019F]), 32 (2,2)/(1,3) the bound rancher,
+  **33 (2,9)/(4,9)/(3,10) the ettin room** (0x910C: 2 ettins, 2 KMs, 4 sorceresses), 34 (3,13)/(4,14) the dead krakens.
+  Monster 7 is the BANITE (C5, 22 HP, AC 3: 4 Hold Persons, Flame Strike, Bestow Curse x2, Protection from Good).
+- **The ranch house:** the entry square sets the field: from (14,10) the party starts mixed among the foes; from (13,11)
+  a clean front (ours rows 11-12, foes 13-14, the sorceresses at the back). Lost twice: (1) a Banite's Hold Person held
+  HAL and AMBER, the KMs killed HAL (a held member dies to one blow); (2) round 1, before either magic-user's turn, a
+  sorceress's Lightning Bolt ran down our line and bounced: SNOOZELEAF 47 (dead), HAL ~35, SIR 16.
+- **Legson's ranch:** lost twice: (1) three Banite Hold Persons in round 1 held five of us; KMs killed AMBER and ANNA
+  'WITH ONE CRUEL BLOW'; (2) SNOOZELEAF's Stinking Cloud, AMBER's Prayer, MT's Hold Monsters at 4 Banites and **ANNA's
+  Silence 15' at (25,11): the silenced Banites' Hold Persons read 'SPELL ABORTED'** (3 Banites down, 1 held by round 2),
+  but the holds cast before it went off held 4 of us; ANNA's 2 Dispels freed two; AMBER held again and killed (round 3).
+- **The ettin room** (by mistake: walk.py's route to (3,8) went over (4,9), Treasures has no step map so no warning):
+  two sorceresses' Lightning Bolts in round 1 killed SIULAJIA (77 HP) and left AMBER 11/69.
+- Card 17 (two losses) at the ranch house and Legson's, and five losses in a row: the fields, the foes and the enemy
+  turns went to the Lead (board, Requests, 06:4x). The game is back at slot A (the inn, 11:35). No difference from the
+  original needing code. Journal words: OCR misses some headings (FIRE SHIELD, LLORKH): a wrong word brings a new
+  question, no harm. Haiku: 0 hand-offs.
