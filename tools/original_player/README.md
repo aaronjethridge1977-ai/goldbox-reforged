@@ -11360,3 +11360,11 @@ open
   is in `p294/saves/ts285_imported_A`).
 - Haiku: 1 hand-off (ready MISSILE TOE's cloak, cap 16): stopped at the cap 3 Downs short (an items list of 12 rows);
   finished by hand. Cap at the row count + 6 for an items list.
+- **The Cluebook's Loudwater map read by square** (PDF page 7): 5 Krakens 1,10 (the secret door W of 0,10); 6 the
+  young woman 4,9; 7 the greenhags 4,10; 8 Krakens 10,5; 14 harpies 15,2; 16 pirates and Banites 7,3; 13 Enalin 13,5.
+- **The greenhags (6, 7):** at 4,9 'GO WITH HER / DON'T GET INVOLVED': D (she slaps SIR, goes S); walk.py 4 10: three
+  GREENHAGs (40 HP, AC -2, THAC0 9, two attacks 1d2+12, Ray of Enfeeblement x3 each), in contact at the start. Plan
+  (S3 with Stinking Cloud for the Hold, which hags aren't open to): both magic-users' STINKING CLOUD@group (27,13: the
+  three hags' 2x2), then Magic Missiles; ANNA Prayer; the rest MELEE. **Won first try, none down** (HAL 59/86, AMBER
+  34/61; no ray seen). Loot: a Ring (unidentified, SIR), 12 platinum (HAL took 10; 2 left: weight). SIULAJIA's
+  apology text follows. Inn: FIX, rest to 06:48. **Saved slot B** (`p294/saves/ts294_hags_B`, before the night rest).
