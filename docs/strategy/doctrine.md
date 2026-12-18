@@ -202,7 +202,7 @@ report names the strategy used, so the trial shows which earn their place.
   foe), few melee. Silence on the foe beside them likeliest to fail his save (Otto's Dance first where known: a dancer
   rolls 1), then blows and missiles on the silenced. Sources: the primers' rule 3 (*code*, lookups.md 2026-12-12).
   **Round-1 condition:** Silence landed (the carrier failed).
-- **S3 Hold and cut** (trial; *Jeremy*, 2026-12-17: **every Hold goes at the deadliest foes, round after round, until they are held**; only then elsewhere): **fits** a few strong humanoids or monsters with no hold immunity and low magic
+- **S3 Hold and cut** (trial; *Jeremy*, 2026-12-17: **every Hold uses all its targets and always includes each deadliest foe still free (two free: both + 1 other; one free: it + 2 others), round after round, until they are held; then mop up**): **fits** a few strong humanoids or monsters with no hold immunity and low magic
   resistance (Pools' Vaasan warriors). Hold Person (humanoids) or Hold Monster first, then the fighters kill the
   held (a held figure dies to one blow: P1). **Round-1 condition:** most of the dangerous held.
 - **S4 Steel** (trial): **fits** high magic resistance or spell immunity (drow, Pets of Kalistes 85%, Bane minions
