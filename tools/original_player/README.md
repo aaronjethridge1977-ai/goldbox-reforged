@@ -11472,6 +11472,40 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 305 (2026-12-18): Treasures, the Way Inn (I) upstairs
+
+- Lab `~/gbr/player_lab/p305/ts305` (p304's tools; shared fight.py unchanged since Coach 23: `scrlog.py` per fight,
+  logs `p305/*_scr.log`). `ts305/reload.sh LETTER` restarts DOSBox :97 and loads a slot up to the Journal word (type it,
+  Enter).
+- **Upstairs the only way east is through 13** ((7,15)/(8,15)): walk.py's route from 12 west to (11,15) crosses it and
+  starts the fight. The other way: down the west stairs (6,13), across the ground floor, up the east stairs (9,5) to
+  (9,13); then `walk.py ... --avoid "7,15 8,15 7,14 8,14 7,13 8,13"`.
+- **13 (7,15), Redbeard's room: lost twice, set aside for the Lead (card 17; board Requests).** 17 foes in two knots:
+  west (20-24,6-8) 3 HTOWER SORCSS (20 HP, Lightning Bolt, Fireball, 2 Stinking Cloud), 2 GREAT MARGOYLEs, 3 NEO
+  OTYUGHs; east (32-36,10-13) 3 sorceresses, 2 great margoyles, 3 otyughs, a ZHENTIL LORD (87 HP). Ours in the corridor
+  between (23-28,11-14), every member in the six sorceresses' sight. Try 1 (FIREBALL@AT:21,7 and @AT:34,12, holds on
+  the sorceresses, fighters --hold): the sorceresses' bolts came before our MUs' turns (SNOOZELEAF 35 before his first
+  turn, lost his cast; HAL 28; ANNA 31 + 15; then 13 + 27 + 13 in one bolt); the Fireballs did 13-16 (all six saved);
+  **great margoyles took no Fireball damage**; one sorceress held; HAL and ANNA died in round 3. Try 2 (three Fireballs
+  each at the knots, both clerics' holds first): five bolts in round 1 (14, 32, 24, 12, 28) before either MU's turn,
+  both MUs lost CAST, no hold took, AMBER killed at round 1's end. `p305/ev13_scr.log`, `ev13b_scr.log`,
+  `plan_ev13*.txt`.
+- **12 east (11,15): quiet** (as the other ends of 3 and 6). **Slot A** `ts305_east12_A`.
+- **11 (14,13), the alliance meeting:** mixed in: 3 KRAKEN MASTERs (47 HP), 3 ZHENTIL LORDs (87 HP), 2 sorceresses, 2
+  HOSTTOWER MAGEs. A probe stop (`x=STOP`) gave MISSILE TOE the first turn: MAGIC MISSILE@KRAKEN (the first strike on
+  a Kraken master). Then MMs at the sorceresses, SNOOZELEAF's STINKING CLOUD@AT:28,12, both clerics' HOLD
+  PERSON@TOWER: all four casters down by round 3; the lords and Krakens by melee. Won, none down; 4,498 XP each.
+  **Still a GREEN crystal** ('WE ALREADY HAVE ONE ... ATTACK A DIFFERENT OPPONENT FIRST'): the first foe to *fall* was
+  a held Hosttower mage (SIR, 04:03:05), so the colour is the first foe to fall, not the first struck (the Cluebook's
+  Secomber line; Player 303's reading corrected in the Inbox). Loot: 2 gems, 177 platinum (HAL), 4 Bracers +4 and 2
+  Daggers +2 (ANNA, 16 items: full; HAL 2), 37 darts, **a Lucky Paper of Orlumbor** (new; MISSILE TOE); left: plate,
+  helms, two-handers, long swords, robes, 6 duplicate papers. The items list pages at 22 rows (N = NEXT). At camp:
+  **SIR CUMFERENCE and SIULAJIA announce their love: ACCEPT** (savage-frontier.md 201). FIX, REST to 00:50, **slot B**
+  `ts305_ev11_rested_B` (14,13).
+- *Tools:* fight.py's STINKING CLOUD@TOWER with no TOWER foe left loops at the aim ('aim STINKING CLOUD foe -> foe'
+  every 2 s until the timeout): Escape, ABORT SPELL Y. `--hold` fighters strike any foe next to them (no MELEE@NAME),
+  so a set first strike needs a probe stop.
+
 ## Player 304 (2026-12-18): Treasures, the Way Inn (I)
 
 - Lab `~/gbr/player_lab/p304/ts304` (p303's tools; fight.py = the shared one, no Coach fixes since: `scrlog.py` per
