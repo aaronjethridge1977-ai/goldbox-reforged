@@ -250,3 +250,162 @@ All six sorceresses see every member at the start.
 needs; it comes with the MUs' next training. Mintarn, Orlumbor and Farr Windward are reachable from the Smuggler's
 Dock without Neverwinter (*book*, the route draft), so the order can carry the party to level 10 first: the
 Lead's call (Requests), since leaving Mintarn or Orlumbor costs Siulajia to the pirates until Luskan.
+
+---
+
+## 5. The Tower of Twilight (M, optional, beside Longsaddle): the early road to Minor Globe
+
+**Why it's here:** Malchor Harpell trains **one** magic-user for 500 platinum once the maze is cleared (*book*), and
+the script's award is exactly a level's experience from level 6 up (*code*, savage-frontier.md section 2: 115,000 at
+level 9). So one MU can reach 10 now, train at a hall, and **pick Minor Globe** before the Way Inn's 13 and
+Neverwinter. The other MU picks it at his own 10th. Not needed for the game (*book*): **the Lead's call** (Requests);
+my recommendation: yes, right after Longsaddle, MISSILE TOE first (he casts the round-1 holds the globe protects).
+*Check first:* each MU's XP (the character sheet): if both are near 10 anyway, the Tower is only an XP stop.
+
+**Its fights** (*book*; records at the door): the maze's **electric spiders** (event 6, choose HACK: retreating
+gives them surprise) and an **iron golem** (one of the two the party must clear); a banshee behind an illusory
+wall (4); at the tower's foot an old woman (9): **TALK**, never shake her (spectres attack with surprise).
+- **Electric spiders:** kill them first with Magic Missiles before their turn (Leilon's 24 HP spider dropped a
+  full-HP MU in one enemy round, *seen* Player 297/298); keep the MUs out of their line; Neutralize Poison ready.
+- **The iron golem:** magic weapons +3 or better (SIR's Sword of Stonecutting +3; the Sword of Stalking +4,
+  two-handed: shield off first); **no Fireball** (it heals it, the route draft); the book's Lightning Bolt (slows it)
+  from a member with no one behind the golem's line (bounces); the others stand clear while the fighters hit it.
+  Hold and charm don't take golems. Doorstep: Bless, Prayer.
+- **The banshee and spectres:** the clerics TURN first (level-8 clerics ended Loudwater's and Secomber's undead,
+  *seen*); the banshee's wail: unknown in this engine (**open**: read its record at the door).
+
+---
+
+## 6. The route ahead: plans from the Cluebook (no records yet)
+
+These fights haven't been seen. Each plan is the Cluebook's text (*book*, paraphrased) and the kinds met so far;
+**at the door** the Player reads the records and the field and has a fresh planner fit the plan to them
+(fight-plan.md), with this section as its starting point. Order: the route draft's (savage-frontier.md Inbox, Player
+285), Neverwinter first (the pirates take Siulajia when the party leaves Mintarn or Orlumbor). Two tools join on
+the way: **scrolls go off at once** (*book*, the Fireshear page: "spells cast from scrolls take effect immediately"),
+so a scroll's Hold or Fireball is a round-1 action no initiative can beat; the magic shops are **Orlumbor's,
+Neverwinter's and Mirabar's** (*book*, the shop list): buy every Hold Person / Hold Monsters / Charm Monsters scroll
+Mirabar has, and Neverwinter's potion of speed. And **Minor Globe on both MUs** (section 0, section 5).
+**Foes' answers** (*book*, the monster pages): fire giants, efreet, fire giant mages, hell hounds: no Fireball (cold,
+Ice Storm, Hold Monsters; Lightning Bolt for efreet); margoyles: magic weapons, Ice Storm (great margoyles took no
+Fireball damage, *seen*); manticores throw tail spikes first (casters out of sight until ready, then area spells);
+kamfults hold and squeeze (Stinking Cloud, Hold Monsters); bulettes: Fireball, Lightning; iron golem: +3 weapons,
+Lightning Bolt slows it, Fireball heals it, nothing else works; stone golem: +2 weapons (the Sword of Stonecutting
+doubles), it casts Slow (Dispel); cyclopskin: Stinking Cloud, Hold Monsters; ice hounds: Fireball (cold does
+nothing); yeti take 1.5x from Fireball; vampire, spectres: TURN, Fireball or Lightning (cold does nothing).
+
+### 6a. Neverwinter (Q)
+In: submit to the search; rent a boat and hide it to skip later searches; free the ambassadors before exploring
+(a second arrest exiles the party to Farr Windward); stay away from Lord Nasher's house (22) until then; **don't talk
+to the Fat Man** (26: the cheer gives the Krakens surprise).
+- **12-13, the Kraken stronghold's cell (manticores, Zhentil fighters; required).** Manticores' spikes come first:
+  the MUs and clerics start the fight out of the manticores' sight if the field allows (card 9), else behind the
+  fighters; round 1: Ice Storm or Fireball at the manticores (4+ off), the clerics' Hold Person at the fighters
+  (persons, 3 targets); Stinking Cloud on whatever reaches the line.
+- **15, a mage training fire giants.** Magic Missile at the mage before his turn (instant); MISSILE TOE's Hold
+  Monsters at the giants (the book: hold and charm monster, cold); SNOOZELEAF's Cone of Cold, both Ice Storms and the
+  wand at the giants; no Fireball. Resist Fire on the front line at the door (the mage's Fireball).
+- **25, the main Kraken base: a crystal battle** (KMs, Zhentil captains, sorceresses, manticores). The section 0
+  shape plus spikes: layer 1 at the door; Silence on the sorceresses' squares; two Fireballs on the farther knot
+  (manticores and sorceresses together); the clerics' holds on the captains from round 2. **The colour:** the party
+  has only green so far; if a KM (blue) or a Zhentil (red) is the fighters' natural first kill, take it, never at the
+  cost of the casters (section 0).
+
+### 6b. Mintarn (N)
+In: accept Jagaerda (17: "an excellent fighter"). Clear Southclaw Fort, then the five warehouses (11-15). No rest in
+the Fort until it's cleared; the wharf's disguised Zhentil bands (up to 5) until the warehouses are cleared.
+**Memorize for giants:** MUs Ice Storm x2 each (plus the wand), MISSILE TOE Hold Monsters, SNOOZELEAF Cone of Cold,
+Stinking Cloud x3 (cyclopskin), one Hold Person (lords, Hosttower mages), one Fireball (mages and lords only);
+clerics: Resist Fire on every member at the door (fire giant mages' Fireballs: half damage, +3 save; *code*, Curse
+effect 20; 10 rounds a level), Silence for the mages' knots, Hold Person.
+- **11, 14, 19 (fire giants, fire giant mages, a Hosttower mage, a giant skeleton, neo-otyughs, cyclopskin, a KM):**
+  round 1 Magic Missiles at the casters (Hosttower mage first: 20 HP, a person; then the fire giant mages: Fireball
+  doesn't hurt them, *seen*), Hold Monsters at the giants, Stinking Cloud on cyclopskin in contact; Ice Storms on
+  the giants' knot from round 2.
+- **12 (fire giants, cyclopskin, disguised Zhentil lords):** clouds on cyclopskin, Hold Person on the lords (a held
+  lord dies to one blow), Hold Monsters on the giants.
+- **13 (lords, Hosttower mages, a fire giant mage, an efreet):** Silence on the mages' squares; MMs at a mage; the
+  efreet: Ice Storm, Cone, swords (no Fireball).
+- **15, the HQ: a crystal battle with reinforcements** (KMs, Zhentil captains, sorceresses behind cyclopskin; more of
+  each in later rounds). Don't empty the spells in round 1: the section 0 opening (Silences on the sorceresses,
+  clouds on the cyclopskin wall), then **one Fireball per MU kept for each wave** (wave sorceresses arrive bunched).
+- **20, the Fort's point (two efreet, neo-otyughs, hill giants):** Hold Monsters at the hill giants; Ice Storms and
+  Cone at the efreet. Its loot (a composite long bow, two sets of magic arrows) is for Fireshear's beholder: keep it.
+- **Leaving:** the pirates take Siulajia (SIR fights worse until Luskan): see the Lead's order question.
+
+### 6c. Orlumbor (O)
+Buy the Smuggler's Dock's tunnel map first. **2, the Talos temple: a crystal battle** (all three branches and hell
+hounds): layer 1 **plus Resist Fire on every member** (hell hound breath); Silence on the casters; cold on the
+hounds (Ice Storm, Cone); holds on the KMs and lords from round 2. **3, 9, 10, 18 (bulettes; kamfults and vilstraks;
+bulettes join in rounds 2 and 4):** spend slowly: Stinking Cloud and Hold Monsters on kamfults, Fireball on the
+bulettes as they surface, a spell kept for each reinforcement round. The shop: MU scrolls (Slow, Blink, Stinking
+Cloud; Fear, MM x2), a cleric scroll with Heal, a wand of ice storm: buy the MM scroll and the wand.
+
+### 6d. Farr Windward (P)
+Accept Ougo (1). **2** only if Orlumbor's temple wasn't won: a section 0 caster fight (KMs, spies, mages,
+sorceresses). **6 and 11 (Orlumbor guards and greater margoyles):** magic weapons on the margoyles (the Sword of
+Stonecutting), Ice Storm (not Fireball), Hold Person on the guards; the brand fight (whichever comes second) is
+needed for Ougo's plan. **15:** with the brand, the guards let the party by.
+
+### 6e. Port Llast (R) and the sea tour (S): optional, but two prizes
+**Take the sea tour first** (Port Llast 11, 9 AM-4 PM): it shrinks the Kraken HQ (20) to one spy, whose desk holds
+the **ring of electrical immunity** (lightning: the sorceresses' bolts) if he's killed before he calls for help:
+MMs at him in round 1. The tour's pirate battle comes in waves (pirates, Luskan fighters, then Hosttower mages):
+spells kept for the mages; go to the bridge at once (2) and turn back. **19, the iron golem(s):** +3 weapons
+(SIR's Stonecutting; the Sword of Stalking +4), the scroll Lightning Bolt (instant) and MISSILE TOE's book one to
+slow it, no Fireball; finish fast: a second golem comes from behind. **21, a black-robed spy with Slay Living:**
+hit him every round (Magic Missile each round, instant). **3, the spider queen** (her electric allies attack first:
+start spread, Neutralize Poison ready); **2, spectres:** answer "not afraid"; **22:** spiders and cockatrices, more
+from behind in round 2: back to a wall.
+
+### 6f. Luskan (T), first and second visit
+**Never BASH the Hosttower gate (7).** **20 (stone golems, guards, mages):** the Sword of Stonecutting on the golems
+(doubles), Dispel for their Slows, Silence on the mages. **21, Siulajia's rescue (margoyles, Luskan guards and
+captains, Banites):** the Longsaddle shape again: layer 1, Silence on the Banites first, holds on the captains, magic
+weapons on the margoyles. **16, the strong guard force before Jagaerda (second visit):** Hold Person (3 targets) on
+the guards' front, Fireballs on the rear knot. **13, Jagaerda:** gives any crystal still missing (section 0;
+*check* her line in DOSBox).
+
+### 6g. Ruathym (U)
+**Sneak in; never bash the auditorium door (17).** **The book's hint (16): don't let Redleg join** at his cell:
+alone he reaches the docks and the pier battle (7: guards, captains, spies, mages, reinforced three times) never
+comes. Whether to take that hint is the Lead's call (the route draft has it open). **15, two Luskan captains at
+Redleg's cell (required):** Hold Person, then blows. **11, the mansion (optional; the Bloodaxe and the Redshield,
+must-not-miss):** spectres, wraiths, wights from front and behind: back to a wall, both clerics TURN in round 1.
+**2, 12:** pirates and witch doctors with the first attack: a doorstep Prayer.
+
+### 6h. Mirabar (V)
+Check the CROWN (nine missions); **buy the Hold Monsters / Charm Monsters / Hold Person scrolls and the Cone of Cold
+scroll** (shop 8). **14, the Council (required), the biggest caster fight:** KMs and sorceresses, then more, then
+Zhentil lords and more sorceresses; Mirabar's dwarves fight for us. Round 1: **the scroll holds** (instant) on the
+sorceress knot nearest us, Silences on the next, Minor Globes on both MUs from the door; one Fireball per MU kept
+per wave. **29, four black-robed spies (high-level clerics, Slay Living):** hit every one every round: MMs, the
+Wand of MM, arrows, scroll spells; Silence on their square in round 1. **12 (mages and a Banite with a boat):**
+attack at once (sneaking off gives them surprise).
+
+### 6i. The Firemines (X) and Fireshear (W): two-stage fights, no rest between
+**Firemines first** (the shops reopen). **X6 (yeti, ice hounds, yeti chiefs; then the grand yeti):** stage A with
+as few spells as possible (Fireball the yeti: 1.5x; ice hounds: Fireball, cold does nothing; the scrolls); stage B:
+everything on the grand yeti's escort, **not on him** (magic resistance), then the fighters on him. Some members
+flee for a while (fear): **open** whether Remove Fear exists here. **W15, the beholder (stage A: ice hounds and yeti
+chiefs; stage B: the beholder with yeti and hounds):** spells bounce off it: Hold/Charm Monsters on the lesser foes
+to build a "living wall", **bows** (Mintarn's composite bow +2 and arrows +2/+3, HAL's bow +2, SIR's composite +1)
+until it's hurt, then everyone hits it in one round; clerics carry Dispel x3 (its Slow and Fear). Check the scrolls
+before sailing to the Ice Peak.
+
+### 6j. The Ice Peak (Y 1-4) and the finale
+**Aurilssbaarg (1):** never Rolsk's office (11); tell the Northmen the truth (they become allies). **Bjorn's Hold
+(2):** destroy both black-robed bands before they meet; **3** (spies and mages resting; masters and spies join in
+rounds 1 and 3): Charm and Hold first, back to a wall; **4** (a big band raising a fire elemental): Silence and holds
+on the casters at once. **Leaving Bjorn's Hold is no return** (shop, save). **Icewolf (3):** a new save slot; bash the
+chest's top (5), never pick it; train and heal before Bleak Sky (14: no return); rest fully at 15. **Freezefire's Lair
+(4):** cloud giants (1-3: Hold Monsters, Charm; the shamans cast: MMs at them); **the vampire (7):** TURN, Fireball or
+Lightning; the coffin's scroll (2 Restorations, a Resurrection) is for the finale; white gorgimeras (12): Hold
+Monsters and Fireball, members without cold resistance out of the breath; a stone cure ready (the Mirabar rod of
+stone to flesh). **The finale (14), two halves:** (1) black-robed men at the dragon and more from the tunnel behind,
+dwarves with us: **Charm Person / Charm Monsters on the strongest enemy casters first, then Hold Monster**, Minor
+Globes and layer 1 at the door; one survivor wins it; heal before the half ends. (2) **Freezefire, a very ancient
+white dragon** (cold breath, spells, magic resistance; cold does nothing): the party **spread out and away from the
+dwarves** (the breath goes where it hits most: let it take the dwarves), Resist Cold on every member at the door of
+the half if the game allows a camp between (**open**), then close in and hit. Fireball and Magic Missile for the
+spells that get through; Haste here is worth its year (card 13).
