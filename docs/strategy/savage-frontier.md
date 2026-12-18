@@ -470,3 +470,28 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 - *seen* (Player 289, 2026-12-17, Treasures' Geildarr's Keep): with the foes in contact two rows deep, a Fireball centred three squares off our line catches the whole knot (the black-caped man's seven); Cortarra charms a member and her cockatrices petrify whoever stands next to them (a magic-user lost in turn 3): plan her fight to kill Cortarra and the adjacent cockatrices first and keep the magic-users off the cockatrices' squares; Dispel Magic cast at the twins (CAST, lower-case c on the walk menu) unmasks her.
 - *seen* (Player 290, 2026-12-17, Treasures, Geildarr part 1 at 15,4; README 'Player 290'): the two Hosttower mages' area spell lands in round 1 (~20-30 to each member it catches) and the two Kraken masters kill a member from full HP in one round (three times in five tries); falling back through the north gap (24-25,10) bunched five members in the small room beyond, and one mage's spell caught all five before any of ours: fall back only after the mages are held or dead, or spread out beyond the gap.
 - *seen* (Coach 23, coach3 lab, 2026-12-17): Treasures won't ready ANNA THEMA's (cleric) SLING even with her mace and shield unreadied: 'r' leaves the row NO, no message (cause not read; no sling stones in her pack).
+- *book* + *seen* (Coach 23, 2026-12-17, for Jeremy, the Lead's 07:14 note): **Gateway's magic gear, who has it.** Where and how: 2g (the Cluebook's Magic Items, PDF pages 30-31; ECL treasure blocks not read: the book's list matched every item found). Held: read from Player 284's ending save `gw284_ending_A` (item records' plus byte) and Player 290's `ts290_siulajia_C` (Treasures now). **Unnamed magic** (the plus byte says magic, the name doesn't): SIR's Composite Long Bow (+1), 20 Arrows (+1), Dagger (+1); HAL's Long Bow (+2) and 15 Arrows (+2) (the Cluebook's Bow +2 and Arrows +2 from Ascore's mummies), still unreadied in Treasures.
+
+| Item (2g) | Party at Gateway's end | In Treasures now |
+|---|---|---|
+| Sword of Stonecutting +3 | SIR (readied) | SIR |
+| Armor of the Glacier | SIR (worn) | SIR |
+| Sword of Icewind Dale +1 | HAL (not readied: axe in hand) | HAL (readied) |
+| Dwarven Battle Axe +2 | HAL (readied) | HAL (not readied) |
+| Bow +2, Arrows +2 | HAL (unnamed, not readied) | HAL (unnamed) |
+| Composite Bow +1 | SIR (unnamed) | SIR (unnamed) |
+| Arrows +1 (2 sets) | SIR: 20 named, 20 unnamed | SIR |
+| Shield +1 (2) | SIR, HAL | SIR, HAL |
+| Chain Mail +1 (3 in the game) | AMBER, ANNA (2) | AMBER, ANNA |
+| Mace +1 (2) | AMBER, ANNA | AMBER, ANNA |
+| Dagger +1 (3) | SIR (unnamed), SNOOZELEAF (2) | SIR (both now) |
+| Broad Sword +1 (2) | KREVISH (1; stays in Gateway) | none |
+| Elven Long Sword (+2 v. undead) | SNOOZELEAF (carried, a mage) | gone (not in the import) |
+| Bracers AC 6 / AC 4 | MISSILE TOE / SNOOZELEAF | the same |
+| Wand of Ice Storm | MISSILE TOE | MISSILE TOE (charges unread) |
+| Wand of Defoliation | SNOOZELEAF | not by name (a 'Wand' +1 on SNOOZELEAF) |
+| Necklace of Missiles | SNOOZELEAF | SNOOZELEAF |
+| MU scroll, clerical scrolls | MISSILE TOE, SNOOZELEAF | MU scrolls only |
+| **Long Sword +2** (the stolen one, the Kraken commander) | **nobody** (SIR's and MUTHTUR's long swords are +0) | - |
+| **Crossbow and Quarrels +1** (Ascore's commanders) | **nobody** | - |
+| Statuettes, Ring of Reversal, Card of Counting | quest items, given up at the end | - |
