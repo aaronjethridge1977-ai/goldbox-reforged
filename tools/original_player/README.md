@@ -12049,3 +12049,18 @@ open
   harpies ('girl-birds').
 - Slots: G `ettin_door`, H `ettin_won` (inn), I `rested2` (inn), J `legson_door` (12,1, buffed), **B `legson_won`**
   (the inn, full, 09:56).
+- **The ranch house (byte 30) won, none down** (3rd try; 2 losses before): from (13,11) (approach (13,10), S; 'business
+  here?' YES). The Strategist's 1c + **two Fireballs AT (33,14)** (empty; both sorceresses and a Banite dead in round 1).
+  2 gems, 151 platinum. Slot D `ranch_won`.
+- **The Big Star barn (byte 124, (3,1)) lost twice: card 17, `p312/defeat_bigstar.md`** (save in
+  `.lab\for-jeremy\treasures-bigstar\`). A diagonal, mixed room (no Fireball square misses ours); try 1 (cloud +
+  Silences): SIR held, killed by the KMs beside him; try 2 (a fresh planner: MMs on both Banites): SNOOZELEAF bolted to
+  1, held, slain. (3,1) is reached only from (2,1) (its N side is a dead end at (3,0)).
+- **Legson's cellar (10,1) won** (4 harpies; approach (11,1), W; my own plan, MMs); **the trap door (15,12) won, none
+  touched** (5 cockatrices, 5 harpies; a fresh planner's clouds AT (28,13), (26,13) in round 1; approach (15,11), S):
+  Jasper freed; **the ettins' pit (3,8) won, none down** (7 ettins; approach (3,9), N; planner: SN Fireball AT (33,19)
+  on the far four, MT's Hold Monsters held none (the round-1 condition missed; played on, a deviation), MMs and blows).
+  70 platinum. No temple needed. Slots: E `cellar_door`, F `cellar_won`, G `trapdoor_door`, H `trap_won`, I `pit_door`,
+  **J `longsaddle_done`** (the inn, full, 00:27). Longsaddle is clear but for the Big Star barn.
+- Doorstep routine that held in all seven fights (*seen*): at the square before the trigger, `campcast.py` PfE x6
+  (SIR is a paladin), Bless, Prayer last, SAVE, one step: fx 8, 49, 1 on all seven at round 1.
