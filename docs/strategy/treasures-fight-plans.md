@@ -146,3 +146,107 @@ if they stand 4+ off in one knot, two Fireballs on that knot in round 1 (both MU
 clerics' Silences on the Banites. Write the plan at the door from the field (fight-plan.md's planner).
 **Harpell's mansion** (byte 17, (10,4)/(10,5): 2 margoyles, 2 Banites, a spy): a Silence on the Banites' square,
 MMs on the Banites, magic weapons on the margoyles (they need +1 or better); an ordinary fight with layer 1.
+
+---
+
+## 2. Triboar (K): the Waterbaron's crystal battle (K11, square (1,7), ECL1 24 byte 123; 2 losses)
+
+Main path (the Yartar-Triboar mission). Door save: slot I `p308/saves/ts308_harpies_rested_I` (the inn, rested).
+Field (`p308/wb_report.md`): ours in a diagonal band, SNOOZELEAF (25,11), MISSILE TOE (26,11), SIULAJIA (27,11),
+ANNA (25,12), HAL (26,12), SIR (27,12), AMBER (28,12); a wall row y=10 with a 2-square gap at x=24-25.
+**East knot in contact:** KM 8 (27,13), KM 10 (28,13), lord 12 (26,13), lord 14 (29,13), drider 16 (28,14), sorceress
+18 (27,14), sorceress 20 (30,14). **West knot 4-6 off:** KM 9 (20,12), KM 11 (21,13), lord 13 (19,11), lord 15
+(22,14), drider 17 (22,15), sorceress 19 (19,12), sorceress 21 (20,13).
+1. **Deadliest:** the 6 bolt casters (4 sorceresses 20 HP; 2 driders 36 HP, MU8: Lightning Bolt, Ice Storm, Fire
+   Shield); then the 4 Zhentil lords (87 HP, AC -3, THAC0 6, 1d10+5: they finish what the bolts start).
+2. **Start:** keep it, the fall-back jammed (try 2). *Door check first (one look, reload after):* the event is
+   entered from (1,6) facing S; if the walls allow entering (1,7) from another side, look at that field: the ranch
+   house's two entries gave two different fields (*seen*). Take the one with the fewest casters within 6 of us.
+3. **Doorstep:** layer 1. MUs' 3rd level: Fireball x3 (the west knot is a Fireball target); MISSILE TOE keeps Hold
+   Monsters (a drider).
+4. **Round 1:**
+   - ANNA: **Silence AT (28,14)** (sorceress 18, drider 16, and KM 8, KM 10, lord 14 around them).
+   - AMBER: **Silence AT (30,14)** (sorceress 20; AMBER at (28,12) and SIR are 2 rows off, outside).
+   - MISSILE TOE: **Fireball AT (20,13)** (all seven of the west knot inside 3; our nearest, ANNA and SNOOZELEAF,
+     are 5 off). SNOOZELEAF: **Fireball AT (20,13) too** (two on one knot: the sorceresses die even on two saves).
+     If layer 3's door check found that USE works after a hit, SNOOZELEAF's Necklace of Missiles at (20,13) instead.
+   - SIR and HAL: **KM 8 (27,13)** (in reach of both; it fell first in try 1: if the Lead keeps the colour, blue
+     comes free). SIULAJIA stays at (27,11), between the MUs and the gap.
+5. **Rounds 2+:** Magic Missiles and the Wand of MM at any sorceress or drider still casting; the clerics' Hold
+   Person at the lords (3 targets; a held lord dies to one blow); MISSILE TOE's Hold Monsters at a drider (no Hold
+   Person on them); a third Fireball only at a knot 4+ off; Cone of Cold (SNOOZELEAF) at the west knot as it closes,
+   if no member is in the cone.
+6. **Card:** 1-4 yes; 5 Silences on the east casters, Fireballs on the west; 6 holds on the lords from round 2; 7
+   no clouds (the west is out of range, the east in contact); 8 AIM for each Fireball; 9 the start kept, the other
+   entry looked at; 10 yes; 11 the Necklace and wands qualify (two losses); 12 "silence-near, burn-far"; 13 no Haste,
+   no Lightning Bolt (bounces).
+7. **Round-1 condition:** none of ours dead at the end of round 1, at least one Fireball on the west knot and one
+   Silence on the east casters. Missed: reload. Two more losses with this plan: Jeremy plays it (the save is the
+   door save above), or wait for Minor Globe (section 0).
+
+---
+
+## 3. Yartar (J): the Kraken base (J4, (14,15), ECL1 23 byte 126; 2 losses)
+
+The book gives it as Yartar's Kraken headquarters (the Squid Shield +2 is on the must-not-miss list); the mission
+itself ends with the Waterbaron (section 2): play it after Triboar. Door save: slot F `p307/saves/ts307_spies_rested_F`.
+Field (`p307/kbase_report.md`): ours SIULAJIA (23,11), AMBER (25,11), MISSILE TOE (24,12), SIR (26,12), SNOOZELEAF
+(25,13), HAL (27,13), ANNA (28,14), in a diagonal corridor. **West:** sorceresses P (22,6), R (19,6) (R out of sight at
+the start), KMs (21,6), (24,7), 4 cockatrices (20-23,7), spies. **East:** sorceresses Q (32,10), O (33,11), KMs (34,12),
+(35,13), 4 cockatrices (32-35,11-14).
+1. **Deadliest:** the 4 sorceresses (bolts that bounce in the diagonal corridors: 27-54 a member); then the 8
+   cockatrices (they cross the room in round 1; one touch turned ANNA to stone, *seen*).
+2. **Start:** keep it (Player 307 found no square out of all sight within one move); the soft members end round 1
+   behind a fighter (see 4).
+3. **Doorstep:** layer 1. MUs' 2nd level: Stinking Cloud x3 (cockatrices in contact: a helpless one dies to one blow);
+   3rd: Fireball x2, Dispel. MISSILE TOE keeps Hold Monsters (cockatrices are monsters).
+4. **Round 1:**
+   - ANNA: **Silence AT (32,11)** (Q and O both inside; 4 from her).
+   - AMBER: **Silence AT (22,6)** (P, a KM, three cockatrices).
+   - MISSILE TOE: **Fireball AT (21,7)** (the west knot; our nearest, SIULAJIA, is 4 off).
+   - SNOOZELEAF: **Fireball AT (34,12)** (the east knot; ANNA is 6 off). One per knot here: the sorceresses are
+     silenced, the Fireballs are for the cockatrices (23 HP: a failed save kills).
+   - SIR: to ANNA's east side (between her and the east cockatrices) and GUARD; HAL: GUARD beside SNOOZELEAF;
+     SIULAJIA: GUARD at the west end. Fighters take the cockatrices' touches (THAC0 15 against SIR's AC -8).
+5. **Rounds 2+:** Stinking Cloud on cockatrices in contact (2x2, aim on their side so no member is inside); MISSILE
+   TOE's Hold Monsters at 4 cockatrices; Magic Missiles at R when she comes into sight and at any sorceress not
+   silenced; fighters kill the helpless and held first. A stoned member: finish the fight, then the Lead (no stone
+   cure known in Treasures' lists to 5th level: **open**; reload is the rule for a death, ask for stone).
+6. **Card:** 1-4 yes; 5 Silences and Fireballs at the casters' knots; 6 Hold Monsters on cockatrices; 7 clouds from
+   round 2 with AIM; 8 yes; 9 stand, fighters screen; 10 yes; 11 the Wand of Ice Storm on a cockatrice group if two
+   or more reach the line; 12 "silence-and-burn"; 13 no Lightning Bolt (diagonal corridors bounce).
+7. **Round-1 condition:** none of ours dead or stoned at the end of round 1, both Silences landed or Q, O and P down.
+   Missed: reload.
+
+---
+
+## 4. The Way Inn (I): 13, Redbeard's room ((7,15)/(8,15); 2 losses)
+
+Main path: it finishes the Daggerford-Way Inn mission, and Neverwinter won't let the party in before it (*book*).
+Field (README 'Player 305'): ours in the corridor between two knots (23-28,11-14). **West (20-24,6-8):** 3 sorceresses,
+2 great margoyles, 3 neo-otyughs. **East (32-36,10-13):** 3 sorceresses, 2 great margoyles, 3 otyughs, a Zhentil lord.
+All six sorceresses see every member at the start.
+1. **Deadliest:** the 6 sorceresses: five bolts in round 1 before either MU acted (try 2, *seen*); all six saved the
+   single Fireballs (13-16 each, 20 HP). Great margoyles take no Fireball damage.
+2. **Start:** this is the hardest of the four: six casters in sight, both knots out of cloud and blow reach.
+   *Door check first:* enter by the other square ((8,15) if (7,15) was used, and from the east side by the stairs
+   (9,5) -> (9,13), README 'Player 305') and compare the fields; take the one with fewer sorceresses in sight.
+3. **Doorstep:** layer 1. MUs' 3rd level: Fireball x3.
+4. **Round 1:**
+   - ANNA and AMBER: **Silence on the two densest sorceress squares** (one per knot, or both on the knot with
+     three sorceresses adjacent: read their squares in the dump; aim each at a square whose 3x3 holds 2-3).
+   - MISSILE TOE and SNOOZELEAF: **both Fireball the same knot** (the one the Silences don't cover; centre 4+ from
+     our nearest member, card 3), so its three sorceresses die even on saves.
+   - Fighters: GUARD beside the MUs and the clerics (the margoyles and otyughs come to us).
+   - If layer 3's door check found that USE works after a hit: SNOOZELEAF opens with the Necklace at that knot
+     and keeps his Fireball for round 2.
+5. **Rounds 2+:** the second knot gets the two Fireballs if its Silence missed; MMs and the Wand of MM at any free
+   sorceress; then the margoyles with magic weapons (immune to Fireball; Hold Monsters, MISSILE TOE); the clerics'
+   holds at the lord.
+6. **Card:** as section 2; 12 "silence-one, burn-the-other".
+7. **Round-1 condition:** none of ours dead and at least four sorceresses silenced or dead by the end of round 2
+   (round 1 alone is too much to ask here). Missed: reload.
+**If this loses twice more: wait for Minor Globe.** The fix the card names (a globe on each MU) is what this fight
+needs; it comes with the MUs' next training. Mintarn, Orlumbor and Farr Windward are reachable from the Smuggler's
+Dock without Neverwinter (*book*, the route draft), so the order can carry the party to level 10 first: the
+Lead's call (Requests), since leaving Mintarn or Orlumbor costs Siulajia to the pirates until Luskan.
