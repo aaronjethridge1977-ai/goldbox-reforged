@@ -12146,6 +12146,32 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 319 (2026-12-18): Treasures, the Way Inn's 13 (Redbeard) won, none down (try 3)
+
+- Lab `~/gbr/player_lab/p319/ts319` (p318's tools, sed). New: `p319/litrow.py` (the lit row 1-22 of a list, header
+  not skipped: litg.py and tk.py read rows 4-22 only, so a pile's rows 1-3 need Down/Up by hand). Logs `p319/wi/`
+  (`scout_*.txt` the field and records, `try3.log`, `try3_scr.log`); the plan `p319/plan_ev13.md` (fresh planner).
+- **Door check from the east: a different field.** Walk to (9,15) (`walk.py 9 15 --avoid "7,15 8,15 7,14 8,14 7,13
+  8,13"`, from (9,13) by (9,14)), facing W, `M` then Up onto (8,15). **All 17 foes start west of the party** (ours
+  26-31,11-14; north knot 19-23,6-7 with three sorceresses in one row (20-22,6); south 17-22,10-14 with three more and
+  the lord): one front, not Player 305's two. The same field on the real try (start positions are fixed per entry).
+- **Doorstep:** at room 11 MT camp CAST ICE STORM 'LOSE IT?' Y, MEMORIZE: the queue shows the lost spell (SPELLS OK?
+  KEEP EXIT): EXIT opens the grimoire with the free slot, MINOR GLOBE chosen, KEEP; rest 7 h. At (9,15): PfE x7
+  (camp CAST, CAST SPELL ON WHOM: sel.py ROW, S), Bless, Prayer, the globe last. Slots G (door, unbuffed), H (globe
+  rested at 11), I (buffed at (9,15)).
+- **Round 1 (by hand, USE: the wands go off at once):** SNOOZELEAF's Wand of Magic Missiles at K (22,14) (5);
+  **MISSILE TOE's Wand of Ice Storm at (21,7): 20 to every figure of the north knot, all three sorceresses dead**
+  (`aimat.py X Y` on the USE aim). AMBER, HAL, SIULAJIA guard; SIR MELEE killed K. One bolt from the south knot: ANNA
+  33, SNOOZELEAF 13, it bounced and killed its own sorceress M (33); MT lost 13 that round with the globe up (source
+  not caught by scrlog: *open*). Round 2: the second Ice Storm charge at (18,9) left O at 3 (17: **Ice Storm's area is
+  small**: from (18,9) it reached (17,10) and one otyugh at (20,8) only; from (21,7) it caught (19-23,6-7)); then the
+  driver: Hold Person held the lord, MMs and melee. **Won, none down** (7,709 XP each). Wand of Magic Missiles at 12
+  squares: no TARGET offered (out of range); in range at 7.
+- **Loot:** BRACERS (+4), DAGGER (+2), ROBE (unidentified), HELM, TWO-HANDED SWORD (+2), 15 gems, 106 platinum,
+  6 lucky papers (Longsaddle, Yartar, Daggerford: they join). Left: Plate Mail +1 (450), 5 more daggers +2, 5
+  robes, 6 bracers +4, 60 darts (duplicates of what we took; weight). A second pile after Redbeard's text: 9 gems and
+  BRACERS (taken). **Redbeard freed: Journal 49.** FIX, rest 12 h: **slot J `ts319_e13won_rested_J`** ((8,15)).
+
 ## Player 318 (2026-12-18): Treasures, MISSILE TOE MU 10 (Minor Globe); the vault; to the Way Inn's 13
 
 - Lab `~/gbr/player_lab/p318/ts318` (p317's tools, sed). New: `p318/dep.py ROW AMOUNT` (the vault's deposit, or a
