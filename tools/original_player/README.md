@@ -12146,6 +12146,35 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 322 (2026-12-18): Treasures, Nasher's reward; to Mintarn; Southclaw Fort's fire giants (55) won
+
+- Lab `~/gbr/player_lab/p322/ts322` (p321's tools, sed). Mintarn's ECL listing `p322/notes/ecl26.txt`; field and
+  records `p322/f55/` (plan `f55/plan.md`, fresh planner); `p322/krow.py ROW KEY` / `rrow.py ROW..` (move a list's
+  white light to a row, press a key / R).
+- **Lord Nasher is map event 30 at (5,7)** (Neverwinter's ON_GOTO list index = the map's event byte & 63, 0-based:
+  so the south dock is event 46 at (1,14), not 47). Reward: a **Rod of Cold** (8 charges; SNOOZELEAF) and 8 gems.
+  Neverwinter's River's Heart (6,0): potion of speed 90, scrolls 300-600, ID 20 a item. **A shop's stock never runs
+  out and the light stays put: each B buys the same row again** (I bought one 600 cleric scroll three times). An
+  NPC (SIULAJIA) can't buy, pay into a pool or trade, but she paid the 200 ship fare when picked at WHO WILL PAY.
+  Southdock Exports (4,13) sells the ticket; the ship leaves (1,14) at 07:00 for Orlumbor or Mintarn. No camping in
+  Neverwinter's streets (guards); the Fat Man's back room (8,2) rests.
+- **`readyset.py --restore` broke the readies in Treasures**: after a fight READY CHANGED listed name-only changes
+  (HELM +2 -> HELM) that weren't real; the restore then readied the plain HELM/PLATE MAIL/BRACERS in place of the
+  magic ones (ANNA AC -6 -> 4, MT -2 -> 2). Fixed by hand. In Treasures, check the ACs and skip the restore.
+- **Mintarn (block 26):** map events 54-63 are the set fights (second ON_GOTO, byte & 127 - 118): 54 (13,13) 2
+  efreet, 4 neo-otyughs, 3 hill giants (the Fort's point); 55 (11,12) 4 fire giants, 3 cyclopskin, 2 fire giant
+  mages, a KM; 56 (11,11) 6 neo-otyughs, 2 otyughs; 57 (8,11) Jagaerda (accepted); 58 (8,8) 3 fire giants, giant
+  skeleton, 3 FGMs, Hosttower mage; 59 (7,7) 2 fire giants, 2 cyclopskin, 3 Zhentil lords; 60 (4,8) efreet, 3 lords,
+  3 Hosttower mages, a FGM; 61 (0,8) the HQ waves; 62 (2,11) 3 fire giants, 4 neo-otyughs, 2 FGMs; 63 (3,12) the
+  pier's hill giants. **Rest rule (on rest, 0x8050):** indoor squares rest safely except the Fort's (byte 132) and
+  the fight squares 246-249, which always call wanderers until the Fort is cleared ([01AD]); the guardhouse (12,8)
+  and the inn (6,3) rest. A rest in the Fort brought the hill giant/otyugh band again (reloaded).
+- **Fire giants (55) won, none down** (slots B door, C buffed, D won): MMs at both FGMs, AMBER's Silence (35,13)
+  held their Fireballs all fight (both still x2 at the end); MT's Hold Monsters held one giant, two Ice Storms at
+  (32,12); fighters struck what came. ANNA was hit to 22 before her Silence. Lucky papers of Orlumbor and Mintarn, 18
+  gems, 119 platinum. Wanderers won: Krakens in Neverwinter's gardens (3,3), the Fort's hill giants and otyughs (9,11)
+  (4 Fireballs), Waterdeep guards at (9,9). Slot E `ts322_guard_rested_E` (12,8), rested.
+
 ## Player 321 (2026-12-18): Treasures, Neverwinter: both ambassadors freed; the Kraken base (25) won; slot E
 
 - Lab `~/gbr/player_lab/p321/ts321` (p320's tools, sed). Fields and foes per fight: `p321/f13` (the cell), `f15` (the
