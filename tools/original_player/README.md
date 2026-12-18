@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 322 (2026-12-18): Treasures, Nasher's reward; to Mintarn; Southclaw Fort's fire giants (55) won
+## Player 322 (2026-12-18): Treasures, Nasher's reward; Mintarn cleared: the Fort, the warehouses, the HQ; the Tyrant's reward; slot I
 
 - Lab `~/gbr/player_lab/p322/ts322` (p321's tools, sed). Mintarn's ECL listing `p322/notes/ecl26.txt`; field and
   records `p322/f55/` (plan `f55/plan.md`, fresh planner); `p322/krow.py ROW KEY` / `rrow.py ROW..` (move a list's
@@ -12185,6 +12185,17 @@ open
   starts touching ours; AMBER at the line's corner (26,13) took a fire giant and two lords. Hold Monsters missed the
   giant beside her; ANNA couldn't reach her (own figures and the cloud in the way). Slot H `ts322_wh59_won_H` (7,7),
   rested. A cleared warehouse square (byte >= 250) rests safely.
+- **Warehouse 60 (4,8) won** (`f60/`; door I, buffed J, won A): SIR was zapped to 0 (alive) striking a fire giant
+  mage after its SPELL:FIRE SHIELD: fight.py's MELEE/HOLD still picks a Fire Shielded foe (coach request on the
+  board). **The pier (63, (3,12)) won** (B door, C won); **62 (2,11) won** (D door, E buffed, F won; SIULAJIA ran in
+  and went to 0, alive).
+- **The HQ (61, (0,8)) won, none dead** (`f61/`; G door, H buffed): three waves (foe records st 11-13). Fireballs at
+  explicit squares checked by hand (`AT:32,17`, then `AT:36,12` for the last wave of 3 sorceresses and 2 captains),
+  not `@group` (it keeps ours only 2 squares off, the blast reaches d2<=10). A Kraken master 'smashes a crystal' in
+  round 1; with a sorceress the first kill the party gets a green Hosttower crystal and 'we already have one... attack
+  a different opponent first'. The map of the Kraken-Zhentil plot takes the party to the Tyrant at once: 200 XP each,
+  the Tyrant's Trident +3 (all seven PCs full or too heavy: only JAGAERDA, the NPC, could TAKE it) and 100 platinum
+  (left behind). Healed, slot I `ts322_tyrant_reward_I` (11,5) in the castle, 18:13.
 
 ## Player 321 (2026-12-18): Treasures, Neverwinter: both ambassadors freed; the Kraken base (25) won; slot E
 
