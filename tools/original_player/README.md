@@ -11472,6 +11472,35 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 306 (2026-12-18): Treasures, into Yartar (J); trained; the vault
+
+- Lab `~/gbr/player_lab/p306/ts306` (p305's tools, sed'd). Yartar's ECL listing `p306/ecl1_23.txt` (`tools/ecl.py dis
+  --pools tsroot/ECL1.DAX 23`): the event table is the ON_GOTO at 0x82C8, **list index = the map's event number**.
+- **Yartar's way in: from the north road.** Yartar (17,17) has no open side of its own; its neighbours open onto it from
+  (17,16) S (the road), (16,17) E (from Triboar's side) and the river (18,17) W. From the Daggerford side: `ovstep.py
+  24,17`, Up twice over **the Dessarin bridge (24,16)** to (24,15), `ovstep.py 17,16`, Left (face S), Up: 'ENTER
+  YARTAR?' Y; the guard: 'DON'T YOU RECOGNIZE THE HEROES OF ASCORE?' -> Yartar (11,0) S. Overland walk ~16 squares;
+  wanderers this time: 3 bulettes (23,18), 12 pirates + a Luskan captain on the bridge, a wraith/4 wights/5 ghouls at
+  (23,15): all won (ANNA knocked to 0 by the bulettes, status 4, FIX healed; AMBER's TURN ended the undead in round 1).
+  Pirates' pile: Plate Mail +1, Long Sword +2, Shield +1, Helm +1 (HAL), Boots (MISSILE TOE, unidentified), 5 gems, 36
+  platinum (HAL); left: leather, scimitars, belts.
+- **Yartar's squares:** training hall **(3,9)** (sign (3,8)); **the vault (9,5)** (brass plate (9,6), face N, Up):
+  VIEW (TAKE) POOL MONEY ITEMS EXIT; MONEY on a selected member = deposit (HOW MUCH ... DEPOSIT?), ITEMS -> DEPOSIT;
+  the inn **(1,9)** (sign (1,8)): 1 platinum, then camp (REST). Armory sign event 10 (3,7); Tired Traveller 8.
+- **Trained** (200 platinum a level, SIR paid): **SIR paladin 8, MISSILE TOE learned HOLD MONSTERS, SNOOZELEAF CONE OF
+  COLD, SIULAJIA fighter 9.** *Tool:* `lit1.py ROW` stops on the white header row 3 of item/spell lists; on the spell
+  list's last page nothing is lit until a Down: **read the lit row's text before LEARN** (a first try learned IRON SKIN
+  by mistake; reloaded C and redid the walk). `p306/lit4.py` reads rows 4-22 only; `p306/selm.py ROW` selects a member
+  (Up/Down until his name is white).
+- **Deposited** in the Vault of Yartar: SIR 2,279 and HAL 1,976 platinum (500 each kept), ANNA 213, MISSILE TOE 883,
+  SNOOZELEAF 80; ANNA's three unidentified Bracers, a plain Shield, and a plain **HELM**: a mistake: swapping that HELM
+  for her HELM +1 took her AC from -5 to -4, so the "plain" helm is better (unidentified magic): **take it back from the
+  vault and READY it**. kit.py --live: nobody slowed by weight now (SIR's move 3 was coins; "now 3 (an effect)" clears
+  after the vault).
+- Rested at the inn (9 h, to 07:47), **memorized nothing new** (MISSILE TOE's and SNOOZELEAF's 5th-level slots empty).
+  **Slot D** `p306/saves/ts306_yartar_inn_D` (Yartar inn (1,9), camp). DOSBox :97 pid 96810 there. Haiku: 0 hand-offs.
+  Differences needing code: none.
+
 ## Player 305 (2026-12-18): Treasures, the Way Inn (I) upstairs
 
 - Lab `~/gbr/player_lab/p305/ts305` (p304's tools; shared fight.py unchanged since Coach 23: `scrlog.py` per fight,
