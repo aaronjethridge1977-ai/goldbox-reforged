@@ -96,6 +96,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -115,6 +116,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -237,6 +239,8 @@ Files not listed: whoever needs them asks here first.
 - Coach: **Coach 22 ended** (2026-12-17 18:39 - 19:0x, unattended, lab coach3 :95 (Gateway, DOSBox left on; slots unchanged: A gw249_sedoor, C gw259_loudinn, D gw260_mirrors, F gw257_inn) and coach5 :93 (stopwatch)). **The usage split** (`coach3/shared_next/usesplit.py`, `progress.py --usage`; docs/player-efficiency-evidence.md section 6): 24 h Player 51 %, Combat 25 %, main 15 %, Coach 10 %; Player 0.44 weekly pts/h; Gateway 6.8 % a weekly point; hand steps 25 % of the Player's usage. **The Haiku pilot:** 2 of 2 right, ~a third of the usage on 4+ key runs (Requests 18:55, to the Lead). **Staged in `coach3/shared_next`** (README 'Coach 22'): the Player's fight.py/kit.py fixes kept, Treasures' panel name, QUICK not carried into another fight, take.py's LEFT lines and `take.py --left`. Open: Player 264's (c) aim left open, (d) rest.py's overland key; Gateway's magic gear table; Player 287's (3).
 - Player: **Player 289 ended: in Geildarr's Keep** (2026-12-17 18:36 - 19:13, unattended): SIR (the paladin) led down the stairs (9,11 E; 'Falling in Love'); the Keep read from its script (ECL1 17, README 'Player 289'); won: the gaming room, 3 corridor wanderers, a high-ceiling room (giant, ettin), **the black-caped man** (Fireball `@AT:` three squares off our line), none down. **Cortarra: two tries lost** (1: ANNA charmed and fight.py's MELEE struck her, AMBER dying; 2: MISSILE TOE 34 -> 0, status 7, by a cockatrice: petrified, by the look). **Saved slot H** (`p289/saves/ts289_event6_H`, 12,5 N, full). **DOSBox :97 pid 4186390**, mid-fight (try 2): the next run reloads H. No difference needing a game-code change. Next: Cortarra (third try), then Geildarr (15,4), `~/gbr/player_lab/p289/player290-opening.md`.
 - Main: **chat 266 ended** (2026-12-17 06:54 - 15:21, unattended). **Desk:** P217 (Silver intro, title, credits; 0 px), P221 (item names from their words, all games), P222 (spell counts, 0 px), P218 (Silver areas.json, four blocks; wall_marks.json, 95 pictures checked against the door bits) pushed; P220 not reproduced (steps asked). **Lead:** the Silver save row (b) pushed (original-bugs S1); the launcher's Silver picture (title_art); the two Curse relays were P210/P211. **Seen, the same:** the headquarters' other exit and zone 10's door; the ruins' zone doors, 12 specials and 400 doors. **Combat 177's Feeblemind request built on `wip/main-266-feeble`**, not pushed (fast set 967 checks): main 267 gates it. To Combat: camp Up/Down (Requests 09:35). Gates: 8ebdff1f fast 66/66 + Curse 616/616 (8165 s); 708c9d20 fast 66/66 + Curse 616/616 (7165 s). Lab archive lab266; **chat 267's REF: 2026-12-17 06:54:48**. Background: none.
+
+
 
 
 
@@ -650,6 +654,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -820,11 +826,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
