@@ -12146,6 +12146,42 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 320 (2026-12-18): Treasures, the Way Inn to Neverwinter (Q) overland; in, the first arrest used; slot H at the inn
+
+- Lab `~/gbr/player_lab/p320/ts320` (p319's tools, sed). Logs `p320/wi/w1..w21.log` (+ `_scr.log`); notes and the
+  Journal words met `p320/notes.md`. No set fight played this run: the whole run was the road.
+- **Route walked:** the Way Inn (0,3) W, M, Up; `ovstep.py 17,40`; Up, ENTER DAGGERFORD Y; `walk.py 6 1`; M, Right
+  (N), Up -> (17,38); `ovstep.py 24,17`; Up twice over the Dessarin bridge -> (24,15); west. **Two route traps:**
+  (21,22) 'a very old tunnel ... DO YOU ENTER?' (NO); **(5,11) a tower in a small lake ('CROSS THE BRIDGE / GO BACK')
+  sits on ovfoot's route**: GO BACK, then (6,10), (5,10), (4,10). **(2,10)-(0,10) are terrain 5 (40%) and met two drider
+  nests** (9-11 driders with 11 electric spiders, reloaded twice): the north detour (3,9) (3,8) (2,8) (1,8) (0,8) (-1,8)
+  (-1,9) (-1,10) is low-rate; then `ovstep.py -2,15`: ENTER NEVERWINTER Y, ADVANCE (the search), in at (7,0).
+- **Wanderers (21 fights, 16 won):** spectres + giant zombies; **ogres + ogre mages + ogre shamans (four times)**; hill
+  giants + ettins (+ cyclopskin, + ogre mages); cloud giants + cyclopskin; vampires + rats (twice: **ANNA, then
+  SNOOZELEAF, level-drained: reloaded**); ghouls + vampire; spiders and electric spiders (three times); **driders** (MU 8:
+  Ice Storm, Lightning, Stinking Cloud, **Fire Shield already up at the start, fx 112 once cast**); kampfults; harpies +
+  ettins. The shape that won every time: **round 1 by hand, MT's Wand of Ice Storm at the casters' knot (instant, ~16-20
+  to every figure; area about dx²+dy² <= 5), SNOOZELEAF's Fireball on the same knot; fighters `--hold`; Hold Monsters on
+  what's left; melee only after the casters are down.**
+- **Losses (reloaded):** electric spiders + queen during a FIX at (24,23): SIR and SNOOZELEAF dead (the spiders' shocks
+  reach the back rank; SIR walked in). **An ogre mage's Stinking Cloud on our packed start made SIR and MT helpless;
+  giants beat SIR down** (the casters weren't dead by round 2). **SIR died striking a drider** (Fire Shield; my mop-up
+  call dropped `--hold`). Vampire drains (above).
+- **Resting overland is the problem:** a REST or FIX on the road or terrain 2-5 was broken almost every time (wanderers
+  every 2-3 hours of rest); it held at (17,28) (road, twice) and **(11,12) (terrain 8)**; broke at (24,23) (terrain 3),
+  (15,14), (7,12), (-1,10), (-1,9). An interrupted rest's encounter after a reload came at the same clock minute with a
+  different monster group. **In Neverwinter: 'YOU PREPARE TO ENCAMP IN THE STREET' calls the guards: that was the first
+  arrest** (the Cluebook's 'the first time they escape'; the party lands at (11,11)); **the second means exile to Farr
+  Windward: never encamp in Neverwinter's streets.** The Inn of the Warm Water Way (19): (14,6) facing E, Up: 'REST
+  FOR 1 PLATINUM?' Y gives camp.
+- **Kit:** **the Wand of Ice Storm is used up** (11 charges at slot J; gone from MT's items at slot H). SNOOZELEAF's
+  **Wand of Lightning (20 charges) is readied in place of the Wand of Magic Missiles (17)**: one wand readied at a time.
+  Taken: ~1,000 platinum, 2 gems.
+- **Slot H `p320/saves/ts320_nwinn_H`**: Neverwinter, the Inn of the Warm Water Way (15,6), FIXed, rested 12 h, full
+  spells. DOSBox :97 pid 180144 (H, in the inn's camp). The Neverwinter map is the Cluebook PDF page 21 (the OCR text
+  has the keys only): 12 secret door (about (13,12)), 13 the cell's manticores + Zhentil fighters (about (15,13)),
+  14 Wimeg (about (15,15)), 15 the mage and fire giants (about (15,11)), 11 the gardens door (about (12,14)).
+
 ## Player 319 (2026-12-18): Treasures, the Way Inn's 13 (Redbeard) won, none down (try 3)
 
 - Lab `~/gbr/player_lab/p319/ts319` (p318's tools, sed). New: `p319/litrow.py` (the lit row 1-22 of a list, header
