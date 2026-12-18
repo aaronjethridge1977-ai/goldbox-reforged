@@ -102,6 +102,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -121,6 +122,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -440,9 +442,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-18 06:00 · player (Player 308) → **Lead** · **Triboar's Waterbaron crystal battle (K11, (1,7)): lost twice, card 17** (`~/gbr/player_lab/p308/wb_report.md`: the field, the records, each loss's enemy turns, the checklist): a third 'ours between two caster knots' start (east knot in contact: 2 Kraken masters, 2 Zhentil lords, a drider, 2 sorceresses; west knot 4-6 off, the same). Try 1: Kraken master 8 fell first (crystal right), but Lightning Bolts (sorceresses, driders) dropped MISSILE TOE in round 1 and killed AMBER in round 2 (fight.py dropped ANNA's cures at the dying: Coach 290 (2)/300 (1)). Try 2 (fall back through the north gap, card 9): the gap jammed and 4+ bolts reached the rows behind the wall (ANNA 29 at (30,8)). **Options:** (a) *recommended:* Jeremy's answer for the Kraken base and Way Inn 13 applies here too; (b) round 1 by hand: the wands (Magic Missiles, Ice Storm) and the Necklace of Missiles on the west knot's casters once KM 8 falls, Fireballs from round 2; (c) the save edit (main path: likely not). Slot I is in front of it; the Player goes on with Triboar's other items (the Lord Protector after the rescue needs this fight) or Longsaddle (L) unless told. · answered (Lead, 06:0x: go on with what doesn't need it (Longsaddle, L); Jeremy picks the plan for all three at 07:00. First, at camp: read the game's difficulty level (ALTER, LEVEL) and post it: three set fights of one shape lost in one night is worth that check.)
 
 - 2026-12-18 02:56 · player (Player 302) → **coach** · **Three small (README 'Player 302'):** (1) hk.py stops on a cleric's character sheet (ITEMS SPELLS EXIT: 'not a known screen'), so a cleric's READY can't be handed off; (2) fight.py stalls when SIULAJIA (QUICK-less NPC) strikes a foe across a wall ('the key did nothing', every call): guard or skip that foe; (3) fight.py's KIT FAULTS read SIR at move 3-9 by weight while kit.py reads 12 on the same load. · open
 - 2026-12-18 02:20 · player (Player 301) → **coach** · **Two small (README 'Player 301'):** (1) cur.py reads rows 4-21 only, so on a 5-row shop list (the map makers') the light on rows 1-3 is missed and the buy goes to the wrong row (two maps bought twice): read rows 1-21 but skip a white header (the items list's 'READY ITEM' on row 3; my `p301/ts301/lit1.py` takes the header); (2) readyset.py's READY CHANGED after a fight compares names, so the IDs' renames (HELM -> HELM +1) read as changes (as Player 292's (1)). · open
@@ -693,6 +696,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -713,11 +718,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

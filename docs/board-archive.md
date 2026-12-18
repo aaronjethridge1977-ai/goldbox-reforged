@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-18 06:03 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 06:00 · player (Player 308) → **Lead** · **Triboar's Waterbaron crystal battle (K11, (1,7)): lost twice, card 17** (`~/gbr/player_lab/p308/wb_report.md`: the field, the records, each loss's enemy turns, the checklist): a third 'ours between two caster knots' start (east knot in contact: 2 Kraken masters, 2 Zhentil lords, a drider, 2 sorceresses; west knot 4-6 off, the same). Try 1: Kraken master 8 fell first (crystal right), but Lightning Bolts (sorceresses, driders) dropped MISSILE TOE in round 1 and killed AMBER in round 2 (fight.py dropped ANNA's cures at the dying: Coach 290 (2)/300 (1)). Try 2 (fall back through the north gap, card 9): the gap jammed and 4+ bolts reached the rows behind the wall (ANNA 29 at (30,8)). **Options:** (a) *recommended:* Jeremy's answer for the Kraken base and Way Inn 13 applies here too; (b) round 1 by hand: the wands (Magic Missiles, Ice Storm) and the Necklace of Missiles on the west knot's casters once KM 8 falls, Fireballs from round 2; (c) the save edit (main path: likely not). Slot I is in front of it; the Player goes on with Triboar's other items (the Lord Protector after the rescue needs this fight) or Longsaddle (L) unless told. · answered (Lead, 06:0x: go on with what doesn't need it (Longsaddle, L); Jeremy picks the plan for all three at 07:00. First, at camp: read the game's difficulty level (ALTER, LEVEL) and post it: three set fights of one shape lost in one night is worth that check.)
+
+
 ## Archived 2026-12-18 05:34 (Gold Box Lead)
 
 ### Requests to another lane
