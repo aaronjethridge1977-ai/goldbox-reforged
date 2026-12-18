@@ -11432,3 +11432,42 @@ open
   last row), NEXT x2, T.
 - FIX, rested; **slot J** (`p295/saves/ts295_secomber_done_J`, Secomber 13,15, 01:14, full). **DOSBox :97 pid
   45022.** Haiku: 0 hand-offs (no 4+ key menu run with a fixed goal came up). Differences needing code: none.
+
+## Player 296 (2026-12-17): Treasures, Secomber -> toward Leilon (E) overland; not there yet
+
+- Lab `~/gbr/player_lab/p296/ts296` (p295's tools; fight.py = the installed shared one). **New:** `ovt.py` (Treasures'
+  overland as one grid: GEO1 pages 51-57, origins by the pages' 2-square overlaps: 51 (-14,0), 52 (0,0), 53 (-3,14),
+  54 (11,14), 55 (2,28), 56 (16,28), 57 (30,28); `ovt.py towns` reads the town table in ECL1 block 51 (0x9B3A page,
+  0x9B50 x, 0x9B66 y; names by the ON_GOSUB at 0x8D8B, table index = list index + 2): **Leilon page 53 (4,8) = global
+  (1,22)**, Secomber (27,35), Daggerford (17,39), Yartar (17,17), Triboar (13,17), Neverwinter (-2,15), Port Llast
+  (-4,12), Luskan (-5,6), Mirabar (6,2), Longsaddle (10,11), Way Inn (21,43), Waterdeep's entry (index 8, 55 (8,7) =
+  (10,35))); `ovfoot.py A B` (foot route: road = terrain 9 costs 1, else 3; the sea and rivers refused; edges = page byte
+  770 + square, 2 bits a side N E S W, any page's copy open counts); `ovstep.py X,Y [--max N]` (walks it: M first on the
+  menu, turn with Left/Right, Up steps; Return on texts; stops on any other screen).
+- **The map's shape:** the Dessarin (rivers at x 17-19, y 16-35) splits the land: Secomber/Daggerford's side and
+  Leilon/Waterdeep's side meet only at **the Dessarin bridge, global (24,16)** (an all-closed square; Up from (24,17)
+  crosses: 13,2 then 13,1 of page 54). Secomber's boat (River Shining Boat Rentals, **4,10 facing N**, 5 platinum) goes
+  downstream only to Daggerford; from the boat, a blocked Up toward land asks HIDE YOUR BOAT ... ON FOOT? Y.
+- **Overland encounter chance by terrain** (ECL1 51, the table at 0x9CF3 indexed by the square's terrain & 15; the rest
+  check at 0x80C4 uses it every 12 x 10 minutes): 0: 23%, 1: 27, **2: 8, 3: 0**, 4: 15, 5: 40, 6: 15, 7: 40, **8: 0**,
+  9: 65 (the step check at 0x82E5 is gated, a road walk saw ~1 fight in 10 squares), 10 (river): 2. **Rest only on a
+  terrain 3 or 8 square** (e.g. (12,15), 8, on the route); my rests at (15,12-13), terrain 4, were broken five times.
+- Done: AMBER's Helm readied (AC -3); **no crystal in anyone's items, but the camp screen says 'THE PARTY HAS ACQUIRED THE
+  GREEN CRYSTAL'** (the Secomber battle's crystal is a party flag, not an item; Lucky Papers: READY then USE, per the
+  Cluebook; USE on an unreadied paper does nothing). `readyset.py --save`.
+- Route walked: boat W one square, hid it, on foot by road N (25,35) -> (17,31) -> (17,22) -> (24,17), the bridge,
+  W to (15,14). Texts: Rabgar the sage (Journal entry 4), dwarves (rumour: something due east of the bridge), dwarves
+  near (11,17) (the Neverwinter river; 'the Crossroads').
+- **Wandering fights, all won with none down:** wraith/wights/ghouls (ANNA's TURN, round 1); 3 fire giants (4 Ice Storms,
+  melee); 6 cyclopskin + 2 cloud giants (4 Fireballs; MISSILE TOE 8/45); otyughs x2 (melee); vampire + 10 giant rats
+  (TURN failed, MMs and melee: no drain); ogre band (6 ogres, 3 ogre mages, ettin) x2 (the mages charm: ANNA's Dispel
+  freed SIULAJIA and MISSILE TOE; SNOOZELEAF 8/41 from a mage's spell); 6 hill giants, 2 ogre mages, 2 cyclopskin (melee
+  and Bless; spells were gone: the interrupted rests gave back only 1st-2nd level). **The third ogre band (begun during
+  FIX, the party hurt and spell-less) killed SNOOZELEAF:** the ettin walked round to the back line (30,14) while the
+  fighters met the ogres (*seen*: card rule 15). Reload rule -> **reloaded slot A**.
+- Charged items in a fight: SNOOZELEAF's Wand of Magic Missiles must be READY before USE (an unready one does
+  nothing); its aim list offers foes out of range without TARGET; abort asks ABORT SPELL (Y).
+- Slots: **B** `ts296_bridge_B` (15,13, after the cloud giants, FIX done, spells low); **A** `ts296_ogres_A` (15,12,
+  wounded: HAL 24, ANNA 16, SNOOZELEAF 28, SIULAJIA 33; spells near empty; saved by a stray Return at camp). **DOSBox :97
+  pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
+  Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
