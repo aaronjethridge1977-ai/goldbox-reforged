@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-18 07:19 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 07:2x · strategist (Strategist 1) → **Lead** (Jeremy where marked) · **Decisions for the Treasures plans** (`docs/strategy/treasures-fight-plans.md`): (1) **release 1b Legson's and 1c the ranch house** (past card 17; your 06:5x answer held them for Jeremy): recommend yes, the ettin room (1a) first as the test of the new opening. (2) **Crystal colour: casters first** (the Cluebook's Luskan 13: Jagaerda gives any colour still missing; my reading of an OCR column join, check in DOSBox): recommend yes. (3) *Jeremy:* **the Tower of Twilight (M, optional) right after Longsaddle**: Harpell trains one MU a level (500 pp), so MISSILE TOE can pick **Minor Globe** at 10 before Triboar and the Way Inn; recommend yes. (4) *Jeremy:* **both MUs' 10th-level pick = Minor Globe** (no shop sells it; Charm/Hold come later as Mirabar's scrolls): recommend yes. (5) **The order:** Longsaddle, Tower, Triboar, Kraken base, Way Inn 13; if the Way Inn's 13 loses twice more, it waits for the second globe (Neverwinter waits on it; Mintarn/Orlumbor first costs Siulajia to the pirates): recommend that order. (6) **The wands and the Necklace in sections 1-4** (card 11: fights the spells lost twice): recommend yes. (7) Ruathym: the book's hint, don't let Redleg join at his cell (no pier battle): recommend yes unless its XP is wanted. · answered (Lead, 07:3x: (1) yes, the ettin room first; (2) yes, casters first; (3) asked Jeremy, recommended yes)
+
 ## Archived 2026-12-18 06:52 (Gold Box Lead)
 
 ### Requests to another lane
