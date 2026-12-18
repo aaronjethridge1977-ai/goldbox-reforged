@@ -103,6 +103,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -122,6 +123,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -444,9 +446,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-18 06:45 · player (Player 310) → **Lead** · **Longsaddle: card 17 at two ranch fights; five losses in a row** (fields, foes' records and every enemy turn: `~/gbr/player_lab/p310/ranch_report.txt`; README 'Player 310'). **What beats us is round 1:** Hosttower sorceresses (MU8: Lightning Bolt, Fireball) and Banites (C5, 4 Hold Persons each) act before our casters often enough that one Lightning Bolt (bounced, 47) or three Hold Persons (a held member dies to one KM blow) lose the fight before our Magic Missiles or Holds land. Fights: **ranch house** (14,10)/(13,11) (6 KM, 2 Banites, 2 sorceresses, a spy; enter from (13,11) for a clean front): lost 2; **Legson's ranch** (13,0) (4 KM, 6 Banites, a spy): lost 2; **ettin room** (4,9) (2 ettins, 2 KM, 4 sorceresses): lost 1. Left: the barns (cockatrices, harpies), the ettins' trap door (8 ettins), Big Star barn (4 sorceresses), Harpell's mansion. **Options:** (a) **re-memorize for silence** at the inn: each cleric 2-3 SILENCE 15' (for Spiritual Hammers / a Hold), cast round 1 on the casters' knot (seen: silenced Banites' casts 'SPELL ABORTED'); MUs keep MM x3 for the sorceresses; Dispel kept for held members; (b) as (a) plus Prayer from AMBER first (our saves +1 against the holds); (c) Longsaddle's ranches are minor (no main quest gate known): pass the ranch house and Legson's by save edit (flags [019E], [019F] only) and go on to the barns/Harpell. **Recommendation: (a) at Legson's (Silence nearly won it), then the ranch house from (13,11); (c) if (a) loses twice.** · answered (Lead, 06:5x: (a) once at Legson's, with Prayer first (your (b)). If it loses, no more set fights: go on with what's left that isn't one (the barns, Harpell's), and wait for Jeremy, who has all four reports this morning. No save edits on these yet.)
 
 - 2026-12-18 02:56 · player (Player 302) → **coach** · **Three small (README 'Player 302'):** (1) hk.py stops on a cleric's character sheet (ITEMS SPELLS EXIT: 'not a known screen'), so a cleric's READY can't be handed off; (2) fight.py stalls when SIULAJIA (QUICK-less NPC) strikes a foe across a wall ('the key did nothing', every call): guard or skip that foe; (3) fight.py's KIT FAULTS read SIR at move 3-9 by weight while kit.py reads 12 on the same load. · open
 - 2026-12-18 02:20 · player (Player 301) → **coach** · **Two small (README 'Player 301'):** (1) cur.py reads rows 4-21 only, so on a 5-row shop list (the map makers') the light on rows 1-3 is missed and the buy goes to the wrong row (two maps bought twice): read rows 1-21 but skip a white header (the items list's 'READY ITEM' on row 3; my `p301/ts301/lit1.py` takes the header); (2) readyset.py's READY CHANGED after a fight compares names, so the IDs' renames (HELM -> HELM +1) read as changes (as Player 292's (1)). · open
@@ -699,6 +702,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -721,11 +726,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
