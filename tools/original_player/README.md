@@ -11308,3 +11308,24 @@ open
   BANDED MAIL +1); `--save` again after each ID (done).
 - **Saved slot G** (`p292/saves/ts292_town_G`, Llorkh 3,5, camp; the rest broken: spells only partly memorized; ANNA
   50/57). DOSBox :97 **pid 22701** at camp there.
+
+## Player 293 (2026-12-17): Treasures, the weight, then Loudwater
+
+- Lab `~/gbr/player_lab/p293/ts293` (p292's tools, paths moved; `fight.py` = the installed shared one). New:
+  `loads.py [-v]` (each member's load, allowance, items' weight x quantity and the coins-and-gems part),
+  `droprows.sh ROW...` (DROP each row on an ITEMS list, bottom first), `takeplat.sh N` (in a shop with the TAKE coin
+  list open: Escape, the next member down, TAKE N platinum).
+- **The weight, solved at the armory (3,5).** Its BUY list is plain gear only (shield 3 .. plate 80, composite long
+  bow 25 platinum): no upgrade to buy. *seen*: **kit.py's rule holds on Treasures: a member moves at full speed up to
+  allowance + 512** (allowances: SIR, HAL 3,000; SIULAJIA 1,000; AMBER, ANNA, MISSILE TOE 750; SNOOZELEAF 350).
+  Dropped: SIULAJIA's plain bow, Long Sword +1 and 191 of her 255 arrows (64 + 39 readied kept); HAL's plain bow,
+  110 plain arrows, Long Sword +1; SIR's shield, long sword, long bow, 50 plain arrows; AMBER's two plain Banded Mail;
+  both clerics' slings. HAL's 'HELM' was unidentified: **ID'd as Helm +1** (kept, readied). Then the shop's POOL
+  (it takes gems and jewellery too; an NPC's VIEW DROP of coins in a shop lands in the pool), and each member TAKEs
+  up to allowance + 502: SIR 49 jewellery, 73 gems, 2,835; HAL 2,657; AMBER 762; ANNA 592; MISSILE TOE 1,086;
+  SNOOZELEAF 665; SIULAJIA keeps 692. **826 platinum left in the pool** (answered N to 'go back for your money').
+  kit.py --live: **KIT ready, no one slowed.** Any new loot slows someone: kit.py after each take.
+- **The Inn of the Lucky Caravan (Cluebook 10): walk.py 4 9 stops at 3,9 N, 'REST FOR 1 PLATINUM?' Y** -> camp.
+  Rested 8:30, FIX (all full). Both magic-users have a 4th-level slot and no 4th-level spell (their scrolls: Sleep,
+  Magic Missile). `readyset.py --save`. **Saved slot H** (`p293/saves/ts293_inn_H`, Llorkh 3,9, full, memorized).
+  *seen*: from 2,5 facing the armory's door, Up did nothing (3 tries, 10 minutes each); walk.py 3 5 went in.
