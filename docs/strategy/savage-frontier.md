@@ -495,3 +495,5 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
 | **Long Sword +2** (the stolen one, the Kraken commander) | **nobody** (SIR's and MUTHTUR's long swords are +0) | - |
 | **Crossbow and Quarrels +1** (Ascore's commanders) | **nobody** | - |
 | Statuettes, Ring of Reversal, Card of Counting | quest items, given up at the end | - |
+
+- *seen* (Player 291, Treasures, Geildarr part 1 at Llorkh's keep, 15,4): the two Kraken masters fall to Hold Person: both clerics' Holds at both Krakens in round 1 held both (and a mage with the spare target); a held Kraken dies to a blow. Part 2 (Geildarr and 13 Lordsmen) follows at once with no rest: keep a Magic Missile for Geildarr (25 HP, AC 8) and a Stinking Cloud for the Lordsmen at the front.

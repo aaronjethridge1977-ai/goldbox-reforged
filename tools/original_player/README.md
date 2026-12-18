@@ -11227,3 +11227,39 @@ open
   *seen*: **the Kraken masters kill a member from full in a round** (HAL, ANNA, SNOOZELEAF); the Hosttower mages'
   area spell lands in round 1 (~20-30 each); the captains do little. DOSBox :97 (**pid 19746**) is mid-fight on
   try 5: **the next run reloads C**.
+
+## Player 291 (2026-12-17): Treasures, Geildarr beaten (parts 1 and 2, first try each, none down)
+
+- Lab `~/gbr/player_lab/p291/ts291` (p290's tools, paths moved; `shared/fight.py` unchanged: Coach 23's staged one has
+  no cure-at-dying fix yet). New: `foedump.py` (each figure's HP, AC, THAC0, attacks, dice, levels, memorized spells,
+  effects: read only), `foeraw.py N` (a record's raw bytes), `takename.py NAME:M ...` (take by the lit row's name on
+  the ITEMS screen; M the party position from 0), `lootls.py` (the pile and each member's last items), `shoot.sh WORD`
+  (a bow carrier's AIM, NEXT to WORD, TARGET: fight.py's MELEE stalls with a bow), floop.sh takes `FLOOR=`.
+- Reload of C at 20:2x (DOSBox restarted, **pid 22701**; Journal 23, 3rd word after LIGHTNING BOLT = MAGICAL).
+  *code*/*seen*: **walk.py needs `--special=` on Treasures** (its default '5,10' blocks every route here: NO ROUTE;
+  SPECIAL has no 'treasures' entry).
+- Bless and Prayer by AMBER at 15,3; **saved slot E** (`p291/saves/ts291_buffed_E`, 15,3, buffed, one step from 15,4).
+- **Part 1, try 1 (of the Lead's two): won, none down** (S3 Hold and cut, Jeremy's Hold rule). Foe records at the
+  start (foedump): Kraken master fighter 8, AC 1, THAC0 12, 47 HP, one 1d8+2 attack, STR 17, saves 10-13, no spells,
+  effect 130; Hosttower mage magic-user 8, AC 5, 30 HP, one each of Magic Missile, Sleep, Friends, Mirror Image, Ray of
+  Enfeeblement, Stinking Cloud, Fireball, Hold Person, Lightning Bolt, Fumble, Ice Storm (effect 129); Zhentil captain
+  fighter 8, AC 0, 58 HP, 2 attacks; giant skeleton 36 HP. Round 1: AMBER's and ANNA's Hold Person `@KRAKEN` (both
+  Krakens held and one mage), SNOOZELEAF's `STINKING CLOUD@group`, MISSILE TOE's Magic Missiles at the mages. Then
+  Holds at the free mage and the captains, fighters on the held Krakens (both killed by blows), Siulajia's arrows by
+  hand. Worst: MISSILE TOE 15/34, SNOOZELEAF 13/32. The Krakens' killing blows (Jeremy's 21:0x) were not seen this
+  time (held in round 1): the cause stays open; the records show nothing that kills from full in a round.
+- Loot (part 1, by hand): 2 Bracers AC 4 (MISSILE TOE, SNOOZELEAF), 17 darts (MISSILE TOE), Banded Mail +1 (AMBER,
+  ANNA), Long Sword +1 x5 (HAL, SIULAJIA, ANNA, AMBER, MISSILE TOE), Helm +1 x3 (ANNA, MISSILE TOE, SIULAJIA); by
+  mistake HAL took a plain helm, a shield and a long bow, SIULAJIA a shield, AMBER a plain helm (junk: drop in camp).
+  *seen*: **on Treasures' TAKE screens End and Home do nothing; Down/Up move the selected member (TAKE menu) and the
+  light (ITEMS list)**, and the memory pile's order is not the screen's after a take: take.py's 'took nothing' (Player
+  290) is likely this (to coach). Gems 3, platinum 59 shared.
+- **Part 2 follows at once, no rest** (Geildarr's guards pile in): Lord Geildarr (magic-user 5, 25 HP, AC 8: Fireball,
+  Stinking Cloud, Magic Missile x2, Strength, Shield, Protection from Good) at 18,11, 13 Lordsmen (fighter 4, 32 HP),
+  Jarbarkas and 3 dwarf fighters on our side. **S5 Head first: won, none down** (Geildarr down in round 1 by
+  SNOOZELEAF's Magic Missile and the allies; Stinking Clouds `@AT:26,13` and `@AT:28,13` on the east Lordsmen, two held
+  helpless). Loot: Darts +1 (SNOOZELEAF), Ring +2 and Quarter Staff +2 (MISSILE TOE), 172 arrows (SIULAJIA), gems 2,
+  platinum 94 shared. Texts: journal entries 10 and 11 (Amanitas' note); **Jarbarkas wasn't offered: he leaves**.
+- Camp at 12,5: FIX (all full), REST 9:30 undisturbed. **Saved slot D** (`p291/saves/ts291_geildarr_D`, 12,5, rested).
+  Not done: identify the finds (Jeremy 21:4x: in town), ready the Banded Mail +1 / Helms +1 / the Ring, drop the junk;
+  SIULAJIA's KIT fault 'no ammo readied' (the arrows taken are a new stack: ready them).
