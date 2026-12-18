@@ -12174,6 +12174,17 @@ open
   (32,12); fighters struck what came. ANNA was hit to 22 before her Silence. Lucky papers of Orlumbor and Mintarn, 18
   gems, 119 platinum. Wanderers won: Krakens in Neverwinter's gardens (3,3), the Fort's hill giants and otyughs (9,11)
   (4 Fireballs), Waterdeep guards at (9,9). Slot E `ts322_guard_rested_E` (12,8), rested.
+- **Southclaw Fort cleared, none down:** otyughs (56, `f56/`: two Fireballs at (33,13), 2 rounds); the point (54,
+  `f54/`: 2 efreeti, 4 neo-otyughs, 3 hill giants in a line against ours: Hold Monsters on the efreeti, Ice Storms at
+  (22,14), melee); ANNA found the composite long bow and 2 x 10 arrows (350 XP each). Wharf bands (5 Waterdeep guards)
+  met three times, one Fireball each.
+- **Warehouse 58 (8,8) won, none down** (`f58/`; door D, buffed E): SIR and HAL closed on the fire giant mages at
+  once, MMs at a mage and the Hosttower mage in round 1, Silences at (25,7) and (21,6), Hold Monsters, two Ice Storms
+  at (22,8). Lucky papers of Neverwinter and Mintarn (AMBER: MT and SIR are full and TAKE does nothing for them).
+- **Warehouse 59 (7,7) won; AMBER fell to 0 (unconscious, status 4, alive; healed by FIX)** (`f59/`): the fight
+  starts touching ours; AMBER at the line's corner (26,13) took a fire giant and two lords. Hold Monsters missed the
+  giant beside her; ANNA couldn't reach her (own figures and the cloud in the way). Slot H `ts322_wh59_won_H` (7,7),
+  rested. A cleared warehouse square (byte >= 250) rests safely.
 
 ## Player 321 (2026-12-18): Treasures, Neverwinter: both ambassadors freed; the Kraken base (25) won; slot E
 
