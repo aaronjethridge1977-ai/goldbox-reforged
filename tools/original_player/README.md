@@ -11506,6 +11506,23 @@ open
   HAVE UNIFORMS FROM WATERDEEP... BUT THEIR WEAPONS ALL BEAR THE STAMP OF A FORGE IN ZHENTIL KEEP!'
 - **Two patrols during FIX at (10,1):** 2 hell hounds + 2 WATERDEEP GUARDS (35 HP) each; Hold on the guards, melee;
   won, none down. Back through the portal to (2,11): FIX, REST 8:45. **Slot C** `ts300_patrols_rested_C` (2,11, full).
+- **Event 14 (13,1), the barracks:** 'SEVERAL FIGHTERS ARE LOUNGING ...': **an otyugh, 4 Waterdeep guards; 4 hell
+  hounds join in round 2** (st 11 at the start). Holds on the guards, Stinking Clouds (MISSILE TOE's (26,10);
+  SNOOZELEAF's fell back to (28,12)), MMs and hammers on the hounds: won, none down. Loot: 4 Lucky Papers of Waterdeep.
+- **Patrols: five more than the Cluebook's three.** Each FIX in the Zhentil rooms ((10,1), (13,1) x3) and one walk
+  drew 2-3 hell hounds and 2-5 guards (one band: 5 guards + a hound, beaten by two Fireballs at range). **Rest after
+  the portal only back at (2,11)** until the captain is dead. **Slot D** `ts300_barracks_won_D` (13,1, not rested),
+  **slot E** `ts300_captain_door_rested_E` (2,11, full).
+- **Event 15 (12,0), the captain's office:** **ZHENTIL CAPTAIN (58 HP), 2 ZHENTIL LORDS (87 HP, AC -3, fighter 12,
+  THAC0 6, d10+5), 2 hell hounds.** Card rule 6: every HOLD PERSON at `@ZHENTIL` (all three). Round 1 held and killed
+  the captain; the lords held one by one (ANNA's 2nd, AMBER's 3rd), each killed held; won, none down. Loot: 3 Lucky
+  Papers of Waterdeep, Yartar, Daggerford, Leilon; 1 gem, 75 platinum; plain arms left. 'SIR CUMFERENCE EXAMINES THE
+  DESK ... JOURNAL ENTRY 62'; 'EVERYONE IN THE PARTY REJOICES ON COMPLETING THIS PART OF THE MISSION' (the second
+  Lucky Paper mission). Coins moved to HAL BERD (kit clean); FIX, REST 5:30 there unbroken. **Slot F**
+  `ts300_captain_won_F` (12,0, full).
+- *Tools:* takename.py reports 'NOT TAKEN' for a second Lucky Paper of one town (they stack: the count doesn't
+  rise), though it was taken. `p300/tradepp.sh FROM ROW N` trades N platinum in camp (the TRADE TO light read from
+  the screen's white row). The first ENCAMP key after walk.py ends does nothing (press it twice).
 
 ## Player 299 (2026-12-18): Treasures, Leilon (E) finished; at Waterdeep's door
 
