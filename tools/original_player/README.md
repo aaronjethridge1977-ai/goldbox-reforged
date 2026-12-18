@@ -11105,3 +11105,28 @@ open
 - **The stopping point:** slot B restored after the test (DOSBox **pid 4161277**, 8,13 N 22:08, full; on the walk
   screen; Journal page 7, the 8th word after CHARACTER CLASSES = MUST). `ts288/menu_to.py ROW`: the title menus drop
   keys sent in a burst: one Down a call, checked, then Return (LOAD SAVED GAME 14, BEGIN ADVENTURING 19).
+
+## Player 289 (2026-12-17): Treasures, Geildarr's Keep
+
+- Lab `~/gbr/player_lab/p289/ts289` (p288's tools, paths moved), saves in `p289/saves`. New: `ts289/floop.sh "PLAN" [N]`
+  (fight_ts.py; when it stops 'stuck' on a dwarf ally's turn, Q by hand and on with the LEFT plan: `--quick 'DWARF
+  FIGHTER'` didn't take in the Keep's corridor fights), `ts289/loot.sh` (after a won fight: the items and coins listed;
+  `loot.sh share` SHAREs the coins and leaves the items).
+- **Read 'Falling in Love'** (Cluebook page 4): whoever leads down the Keep's stairs is the one; a man: Siulajia, a
+  woman: Jarbarkas. **SIR CUMFERENCE (the paladin) led** (already first in the order). *seen*: in Treasures the walk
+  screen takes arrow keys only after MOVE (M); the stairs are at **9,11 facing E** (the courtyard), "YOU DESCEND A
+  LONG STAIRWAY ..."; the Keep starts at 11,11 E (map block 17, ECL1 block 17).
+- **The Keep from its script** (ECL1 17, read only; the square's event byte & 63 as drawmap.py prints it):
+  food storage (4: 13-15,13 and 13-15,15; 50% a step, 4-6 carrion crawlers, at most 3 times), barracks (58: 11,7
+  11,9 11,12 11,14; 50%: 1-2 driders, 2-4 Lordsmen, at most 3 times), the gaming room (55: 13,10-11; once: 2 hill
+  giants, 3 Zhentil fighters), the high-ceiling rooms (56: 13,7 13,9, entered facing E; 50%, once: 1-2 hill giants,
+  1-2 ettins), the black-caped man (57: 11,5 12,5; once: ettin, hill giant, drider, 4 Lordsmen), Cortarra (63: 11,1;
+  a detect or Dispel cast there unmasks her), Geildarr (62: 15,4; two parts), the stairs up (6: 11,10-11 facing W).
+  Corridors (2) and Cortarra's area (3) roll wanderers (rest interrupted there: rest in a cleared room, byte > 8).
+- **Fights:** the gaming room won (none hurt; Hold Person on the Zhentil fighters, Magic Missiles on the giants;
+  133 platinum); three corridor wanderers at 12,10 (Lordsmen and Zhentil fighters, two dwarf allies; Fireballs
+  `@AT:` the far end and `@group`, then Stinking Clouds held; none hurt; 80 platinum); the high-ceiling room at 13,7
+  (a hill giant and an ettin; HAL 69/86; 60 platinum); 13,9, the food storage (13,13) and the barracks (11,12) were
+  empty on their roll. Only plate, chain, shields, swords, short bows and arrows left. **Saves:** C (`ts289_keep_C`,
+  11,11, on arrival), D (`ts289_gaming_D`, 12,10), E (`ts289_event4_E`), F (`ts289_wander_F`, 13,10), G
+  (`ts289_event5_G`, 13,7, full HP and spells).
