@@ -11472,6 +11472,36 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 303 (2026-12-18): Treasures, Daggerford (H): the Duke's castle won; the escapers caught
+
+- Lab `~/gbr/player_lab/p303/ts303` (p302's tools; fight.py = the shared one, no Coach fixes: `scrlog.py` per
+  fight, logs `p303/*_scr.log`). New: `sel6.py M` selects member M on a treasure's TAKE menu (loot.selected).
+- **The castle's squares** (drawmap's event byte; the Cluebook's map is offset): a wandering patrol met us at (6,8)
+  on the way to (6,7); **room 12 = (6,7)** ('men and monsters resting', attack on entry); **room 13 (the HQ) =
+  (6,9)**; **room 14 (the Duke) = (7,6)**: Journal 51, no fight. Rooms 12 and 13 count as rooms: rest at (6,7)
+  unbroken twice (8:30 and 10:15).
+- **Patrol (6,8):** 4 ZHENTIL LORDs (87 HP, AC -3, THAC0 6), 2 fighters, 3 cyclopskin, mixed in among us. Both
+  clerics' HOLD PERSON@LORD held 3 lords; Stinking Clouds on the cyclopskin; won, none down. After it the camp
+  screen reads 'THE PARTY HAS ACQUIRED THE... GREEN CRYSTAL' (it stays on the camp screen).
+- **Room 12:** 2 HTOWER SORCSS (one hidden behind a wall at (27,10)), lord, 2 great margoyles, 3 cyclopskin in a
+  knot 6+ squares off. Both magic-users' FIREBALL@group on the knot: both sorceresses dead before casting; second
+  Fireballs finished it. Won, none down. Loot: 1 gem, 52 platinum, 10 darts.
+- **Room 13 (HQ):** 2 sorceresses, 2 lords, 3 Kraken masters, 2 great margoyles; **three records (a lord, a Kraken
+  master, a sorceress) start at status 13 and walk in from the south-east about round 3** (a second wave). Round 1:
+  both FIREBALL@AT:22,15 (the casters' corner, our nearest member 4 away): both sorceresses and a Kraken master dead
+  before any spell; holds on the lords; the wave's sorceress: MISSILE TOE's Magic Missile, then Fireball@AT:32,20.
+  Won, none down (SIR 46/81 lowest). **The crystal is green again**: ANNA: 'WE ALREADY HAVE ONE OF THESE HOSTTOWER
+  CRYSTALS... PERHAPS WE SHOULD ATTACK A DIFFERENT OPPONENT FIRST' (the colour = the faction struck first: we hit the
+  sorceresses first). Journal 54 (the men). Loot: 3 gems, 177 platinum, 10 darts.
+- **The escapers:** walk.py from (6,9) straight to the west exit **(0,7)** (14 game minutes): 'A SMALL PARTY OF
+  ZHENTARIM FIGHTERS TRY TO SLIP UNNOTICED INTO THE WILDERNESS': 5 Zhentil fighters, a captain. Won, none down;
+  62 platinum; HAL reads their message (Way Inn next).
+- FIX, REST at (6,7), **slot C** `ts303_room12_rested_C` (6,7, after room 12, full), **slot D**
+  `ts303_castle_done_D` (6,7, 05:05, full: Daggerford done).
+- *Tools:* HAL stalled too on a strike across a wall (as SIULAJIA, Player 302's (2)): Escape, G, `--quick`;
+  takename.py needs the unidentified screen name ('HELM', not 'HELM +2'); the two Helms +2 taken were spares (SIR
+  and HAL already wore +2: lootls shows the plus). Haiku: 1 hand-off (the helms; stopped right: unidentified names).
+
 ## Player 302 (2026-12-18): Treasures, Daggerford (H): event 3, the castle
 
 - Lab `~/gbr/player_lab/p302/ts302` (p301's tools; fight.py = the shared one, no Coach fixes since: `scrlog.py` in
