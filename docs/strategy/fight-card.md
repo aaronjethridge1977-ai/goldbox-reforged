@@ -11,7 +11,9 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
    the round. **A caster hit before his turn loses CAST that round; a hit while casting loses the spell.** True for
    them and for us.
 3. **Area spells:** Fireball reaches **3 squares from the centre indoors, 2 outdoors**; Stinking Cloud is the 2x2
-   from the aim (the aim, right, below, below-right), range about 3; Sleep 3x3. **No ally inside, ever.**
+   from the aim (the aim, right, below, below-right), range about 3; Sleep 3x3. **No ally inside, ever:** that
+   means work out the blast's squares (Fireball: every square with dx²+dy² ≤ 10 from the aim) and find the aim square,
+   often an empty one, that catches the foes and misses ours; not "no Fireball when foes are near" (Jeremy, 2026-12-18).
 4. **Hold Person (cleric) takes up to 3 persons** (save -2 on one, -1 on two, 0 on three); persons of one square
    only (no undead, giants, large). A held or helpless foe dies to one blow.
 
