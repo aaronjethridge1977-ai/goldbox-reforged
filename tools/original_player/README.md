@@ -11329,3 +11329,18 @@ open
   Rested 8:30, FIX (all full). Both magic-users have a 4th-level slot and no 4th-level spell (their scrolls: Sleep,
   Magic Missile). `readyset.py --save`. **Saved slot H** (`p293/saves/ts293_inn_H`, Llorkh 3,9, full, memorized).
   *seen*: from 2,5 facing the armory's door, Up did nothing (3 tries, 10 minutes each); walk.py 3 5 went in.
+- **Llorkh -> Loudwater: by boat.** Downstream Boat Rentals (Cluebook 2): from 2,15 face E, step onto 3,15: 'RENT A
+  BOAT FOR 5 PLATINUM ... LEAVE THE CITY?' Y -> the overland in a boat at 15,3 W. On the overland Left/Right turn and
+  Up steps (5 game hours a square by boat). At 12,3 the river ends westward: 'HIDE YOUR BOAT HERE AND TRAVEL ON FOOT?'
+  Y; on foot W along the road (9-18 hours a square); at 7,3 W, a step: **'ENTER LOUDWATER?' Y -> Loudwater 15,4 W**
+  (the east gate; the guards warn of the undead in the southeast). *seen*: SEARCH on overland costs time: turn it off.
+  **Saved slot I** (`p293/saves/ts293_loudwater_I`, Loudwater 15,4, 06:05, full).
+- **Loudwater (block 18).** Enalin's shop (Cluebook 13) is 13,5 (from 13,4 S): flasks, mirror, robe, cloak, boots,
+  belt only; walk.py routes through it ('DO YOU NEED SUPPLIES?' N pushes back): `--avoid 13,5` and target 13,7.
+  The undead quarter: 13,7 -> E 14,7 (the arch: 'WHEN THE LAST BOUGH'S BEEN TAKEN...') -> S 14,8 (the mausoleums
+  text). Fights (each from `foedump.py`, plan S6, both clerics TURN in round 1): 14,9 six ghouls (ANNA's turn ended
+  it); **15,10 (Cluebook 12)** 3 ghouls, 4 wights; **14,11 (11)** 4 ghouls, 4 wights, 2 wraiths; **13,9** 4 ghouls,
+  4 wights. **All won, none hurt, no Fireball needed:** level-7 clerics' TURN destroys or routs most of them.
+  No treasure screen after any. Left: 12,10 (Cluebook 10, ghouls and wights), then the reward (cloak of protection
+  +2) and the greenhags (6, 7). **Saved slot J** (`p293/saves/ts293_undead_J`, 13,9, 06:40, full HP, spells all but
+  the turns; no rest inside the quarter until it is cleared). DOSBox :97 pid 22701 in camp there.
