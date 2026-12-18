@@ -11489,6 +11489,25 @@ open
 - FIX, REST 7:30 unbroken at (11,14). **Slot J** `ts302_ev3_rested_J` (11,14, 05:20, full; the old J in
   `saves/ts_old_J`).
 
+- **Street patrols: seven, not the Cluebook's three.** Each FIX or REST in the streets near (7,12) drew one ('BLACK-
+  CLOAKED GUARDS ROUND A CORNER', 'SEVERAL GUARDS IN BLACK CLOAKS ... TROLL-FACED VAGRANTS'): 5-8 ZHENTIL FIGHTERS
+  (35 HP, AC 3, THAC0 15, fighter 5) with 0-2 captains (58 HP) and 0-2 lords (87 HP, AC -3, THAC0 6), always the same
+  knot NW of our diagonal line. All seven won, none down: **Fireball at (24,9)/(26,9)** (4 from our nearest member,
+  covers the knot), **Ice Storm at (26,10) reaches 2 squares** (hit (24,11); none of ours at 3), Stinking Clouds on
+  the 2x2s, then melee (they need 19-21 to hit our AC -4 to -6; the lords hurt: AMBER -13, ANNA -32). Only coins
+  taken (Long Swords +1, plate, shields left: sale weight); 2 more HELM +2 to AMBER and ANNA (readied by hand; their
+  Helm +1 off). **Rest in the room at (11,14)** (12:30 unbroken), not the street. FIX, REST: **slot A**
+  `ts302_patrols_rested_A` (11,14, full; `readyset.py --save` there).
+- **The castle:** walk.py to the gate (5,8) (one more patrol at (6,11), won), REST 4:30 there unbroken, **slot B**
+  `ts302_castle_gate_B` (5,8 E, 04:19, full: **the castle's door save**). Into the castle: the explore keys did
+  nothing until M (the menu turns to EXIT only inside), then Up: (6,8), (7,8). drawmap here (event byte & 63): 62
+  (6,7), 34 (7,7), 22 (7,6), 32 (8,6), 63 (6,9); walked to (7,7): no event. **Stopped there at the context ceiling**
+  (full HP and spells, not saved: reload B). Room 12 is next, then 13 (the HQ) and the run to a town exit.
+- *Tools:* hk.py stops on a cleric's sheet (ITEMS SPELLS EXIT: 'not a known screen'); fight.py stalls on SIULAJIA
+  striking a foe across a wall ('the key did nothing'; Escape, G by hand, then `--quick SIULAJIA`); the game's QUICK
+  then readied her bow (`readyset.py --restore` put it back); fight.py's KIT FAULTS read SIR at move 3-9 by weight
+  while kit.py reads 12. Haiku: 1 hand-off (the helms; stopped right, done by hand). Differences needing code: none.
+
 ## Player 301 (2026-12-18): Treasures, the Smuggler's Dock (G) geared; to Daggerford (H)
 
 - Lab `~/gbr/player_lab/p301/ts301` (p300's tools; fight.py = the shared one, no Coach fixes since).
