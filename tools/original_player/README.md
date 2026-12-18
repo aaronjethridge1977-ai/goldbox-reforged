@@ -12083,3 +12083,15 @@ open
 - Slots: A `tower_island` (14,7), B `maze_entry` (9,8), C `webs_door` (5,11, buffed), D `webs_won`, **E `tower_maze`**
   ((6,7) in the maze, camp, full, 07:19). DOSBox :97 now pid 129989 (the reloads restart it). Haiku: 0 hand-offs (the
   runs were memorize/drop/save, outside hk.py's kinds). Differences needing code: none.
+
+## Player 313 (2026-12-18): Treasures, the Tower of Twilight: the iron golem
+
+- Lab `~/gbr/player_lab/p313/ts313` (p312's tools, sed). **The iron golem (8,6) won, none down,** first try, from a
+  fresh planner's plan (`p313/plan_golem.md`; field `golem_map.out`, record `golem_foes.txt`: **LG IRON GOLEM 120 HP,
+  AC 0, THAC0 5, 4d10**, a 2x2 figure at (27,13)). (8,6) is walled off from (8,5) on the drawn map but walk.py goes in
+  (a door: `walk.py 8 6 --special=`; a bare Up key did nothing). Doorstep at (8,5): Bless, Prayer only (a golem
+  isn't evil: no PfE). Steel only (S4): no Lightning Bolt (a walled pocket one square past it: the bolt bounces back
+  through our line), MUs and ANNA moved out of reach, SIULAJIA guarded. SIR's Sword of Stonecutting +3 and HAL's Sword
+  of Stalking +4 took it in ~4 rounds (8-9 a blow); its blows: AMBER 69 -> 23 in one round, SIR 92 -> 43; AMBER's
+  self-cure. No treasure. Flag ECL [02C5] = 1 after. FIX + REST in the chamber, no wanderers. Slots: F `golem_door`
+  ((8,5), buffed), **G `golem_won`** ((8,6), full).
