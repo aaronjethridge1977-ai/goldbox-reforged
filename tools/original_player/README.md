@@ -12017,3 +12017,18 @@ open
   (SCRIBE: MT's scroll Dispel, Lightning Bolt; SN's Sleep, Magic Missile). `p311/party_sheet.txt` for the planners.
 - Slots: B `ts311_silence_B` (inn, Silence memorized), C `barn_won`, D `rested` (inn, full), **E `harpell_door`**
   (9,5, outside Harpell's, full, 00:28). DOSBox :97 pid 116026. Haiku: 0 hand-offs. Differences needing code: none.
+
+## Player 312 (2026-12-18): Treasures, Longsaddle: Harpell's mansion won; the Strategist's plans
+
+- Lab `~/gbr/player_lab/p312/ts312` (p311's tools, sed). **Harpell's mansion (byte 17) won, none down**, first try,
+  from a fresh planner's plan (`p312/plan_harpell.md`; field `harpell_map.out`, foes `harpell_foes.txt`: 2 great
+  margoyles 54 HP, 2 Banites C5 (Hold Person x4, Flame Strike), a Luskan spy, a **Hosttower mage MU8** (Fireball,
+  Lightning, Hold Person: the Cluebook doesn't name him), all adjacent to our line at round 1). Slot E reloaded,
+  AMBER Prayer + ANNA Bless in camp at (9,5) (`campcast.py`), one step, INVESTIGATE: **both showed at round 1**
+  (fx 49 and 1 on every member, *seen*). Round 1: every member lost 17 HP (a Fireball, likely the mage's; the 1 s
+  screen log missed the line) and MT and ANNA lost CAST; the fighters killed Banite C and a margoyle, SN's MM and
+  HAL's blows the mage in round 2; AMBER's and ANNA's holds took the other Banite and the spy. Loot: 55 platinum,
+  Bracers +4, Short Sword +3, Cloak +1 (SN), Leather +1 (AMBER), Flail +1 (SIULAJIA); a 2nd Flail +1 left (no room).
+- Treasures' cleric 4th level has **PROTECTION EVIL, 10' RADIUS** (AMBER's grimoire). Inn rest at Longsaddle
+  re-memorizes but heals nothing; FIX then heals all (13:56).
+- Slot **F `ts312_rested_F`** (the inn (8,7), full HP, clerics PfE x3 each per the Strategist's section 0).
