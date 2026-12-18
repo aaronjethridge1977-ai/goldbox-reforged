@@ -30,6 +30,17 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 - **Range and sight:** the aim list shows only targets in range; every spell needs a clear line (walls block, not
   figures). AIM before casting.
 
+## A veteran's habits (before the door)
+- **Save before every set fight,** in its own slot.
+- **Read the start before round 1.** In sight of several enemy casters, or between two knots: change the start
+  (fall back, card 9), or protect the casters before the door. Retrying the same start is not a plan.
+- **Doorstep buffs against casters:** Minor Globe of Invulnerability on each magic-user (self; blocks 1st-3rd-level
+  spells: Lightning Bolt, Fireball, Hold Person), Prayer and Bless, Protection from Evil; resist spells against
+  breath. Cast last thing before the trigger (count the steps).
+- **Silence 15'** on a knot of enemy casters stops their spells (they save; aim at the one likeliest to fail).
+- **Round 1 favours what goes off at once** (Magic Missile, Stinking Cloud, wands, the Necklace) over delayed casts
+  when enemy casters can act before ours.
+
 ## Jeremy's rules
 5. **Interrupt the casters.** Enemy casters are round 1's first target: Stinking Cloud, Magic Missiles, arrows,
    from members out of reach, as early as possible, to break their spells.
@@ -45,7 +56,8 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 10. **Spend the spells:** with a rest before the next hard fight, every caster empties attack spells from round 1.
 11. **Gear:** identify finds and ready the best before a set fight; keep charged items (wands, necklaces) for fights
     the card's spells can't win (Jeremy: Geildarr needed none).
-12. **Name the strategy** (doctrine.md section S) in the plan, with its round-1 condition; missed, restart.
+12. **Every set fight gets a written plan from a fresh planner** (`docs/strategy/fight-plan.md`): name the strategy
+    (doctrine.md section S) and its round-1 condition; missed, restart.
 13. **Haste only when stuck,** as a named change (it ages). No Lightning Bolt where it can bounce onto us.
 14. **No deaths kept** (reload). **We don't stay stuck:** a minor fight that beats the plan twice is passed by save
     edit (done flag only, no XP or treasure, bytes recorded); a major one goes to the Lead with the field, the
