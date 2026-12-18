@@ -11394,3 +11394,41 @@ open
   8,14, 07:21, in camp): **the new slots are not memorized yet**: the next run rests at the Woodlands Inn (1,3) and
   memorizes (MUs: ICE STORM x2; clerics: their new slots), then Secomber (D).
 - Haiku: 1 hand-off, 0 right (the cap). Differences from the original needing code: none.
+
+## Player 295 (2026-12-17): Treasures, Secomber (D) finished
+
+- Lab `~/gbr/player_lab/p295/ts295` (p294's tools; `fight.py` = the installed shared one). New: `ts295/river.py N
+  [PREF]` (boat steps on the overland map: tries the directions in PREF, answers NO to HIDE YOUR BOAT, stops on any
+  other text).
+- **Memorized** at the Woodlands Inn (1,3): magic-users ICE STORM x2 and a 3rd FIREBALL; clerics PRAYER (3rd) and
+  CURE SERIOUS WOUNDS (4th). With `mem.py` the camp's member is chosen with Up/Down before M. Rested 07:47 -> 16:32;
+  **slot F** (`p295/saves/ts295_memorized_F`). SIR's Ring identified at the weaponry (11,15, 20 platinum): **Ring of
+  Cold Resistance**, readied.
+- **Loudwater -> Secomber by boat:** the Unicorn Run boat shop is **3,14** (not the Cluebook's square): 5 platinum ->
+  overland 7,4 IN BOAT. On the boat Left/Right turn, Up moves one square (**5 hours a square**); a blocked move still
+  costs 5 hours and asks HIDE YOUR BOAT (NO). Route: W, S (6,5), W to 1,6, S (1,7), the next map: W, S, W to 11,8, N
+  -> 'ENTER SECOMBER?' (11,7) -> Secomber 4,11. Camping in Secomber's street works; **slot G** (`ts295_secomber_G`).
+- **Secomber's events by square** (drawmap): 62 at 1,13 (Cluebook 3), 61 at 6,14 (2), 14 at 7,10 (4, Amanitas),
+  63 at 13,15 (1, the crystal battle).
+- **Room 3 (1,13):** 3 otyughs (36 HP, AC 3, two 1d8) and 2 ogres (22 HP, 1d10+6). S1: both magic-users' Ice Storm
+  then Fireball @group, fighters GUARD two turns: won, none down (ANNA 46/66). 2 platinum. **Slot H** (`ts295_ogres_H`).
+- **Room 2 (6,14):** 4 ghouls and 2 wraiths in contact at the start: AMBER's TURN destroyed all six in round 1. No
+  treasure.
+- **Room 4 (7,10):** Amanitas gives the **Crown of Amanitas**: not an item but a **CROWN** entry on the camp menu (it
+  repeats his orders: the ambassadors at the Tavern of the Rutting Buck in Leilon). **Slot I** (`ts295_crown_I`).
+- **Room 1 (13,15), the crystal battle:** 4 hill giants (52 HP, 2d8+6), 4 Hosttower sorceresses (20 HP, MU 8:
+  Fireball, Lightning, Stinking Cloud, Charm), 4 Kraken masters (47), 4 Zhentil captains (58) in two knots (north
+  19-23,6-9 and east 32-36,11-14), the party between them. S1 with rule 5: MISSILE TOE Fireball@AT:21,7, SNOOZELEAF
+  Fireball@AT:34,13 (the sorceresses inside both), AMBER's Holds at the Krakens, ANNA Prayer and Holds, fighters GUARD
+  in round 1; then Ice Storms, Magic Missiles, melee. **Won first try, none down** (low: AMBER 16/69, MISSILE TOE
+  16/45); the last sorceress **charmed SIULAJIA**: ANNA's Dispel freed her (fight.py's `dispel=ANNA THEMA:2`). The
+  fight tool's 100 s per call (floop.sh) cut the first call mid-fight; the rest by later calls. After the north knot
+  closed on SIR, no more area spells (the tool keeps 2 squares clear; the card says 3 indoors).
+- Loot: 3 **Lucky Papers of Leilon** (SNOOZELEAF; they stack x3), 8 gems (AMBER), a Helm (+1 by memory) taken by AMBER
+  **not yet readied**; left: 328 platinum (takeplat.sh didn't take on this pile), 4 Plate Mail, Banded Mail +1 x4,
+  Long Sword +1 x8, Helm +1 x7, Bracers AC 4 x4, Daggers +2 x4, robes, bows. **No crystal seen in the pile** (the
+  Cluebook: the first foe to fall drops it): a text after the pile was passed unread; check the items at the next
+  camp. `takename.py` steps down only 40 rows: the papers (rows 51-53) were taken by ITEMS, Up (wraps to the page's
+  last row), NEXT x2, T.
+- FIX, rested; **slot J** (`p295/saves/ts295_secomber_done_J`, Secomber 13,15, 01:14, full). **DOSBox :97 pid
+  45022.** Haiku: 0 hand-offs (no 4+ key menu run with a fixed goal came up). Differences needing code: none.
