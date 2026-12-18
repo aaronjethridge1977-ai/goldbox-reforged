@@ -11506,6 +11506,17 @@ open
   38 platinum, 20 darts (MISSILE TOE). **4 Lucky Papers (2 Yartar, 2 Daggerford) left by mistake**: lootls.py
   lists them at 15-18, below the rows I read; duplicates of papers held (no reload). Read lootls.py's whole line
   before EXIT. FIX, REST at (11,4), **slot I** `ts304_ev6_rested_I`.
+- (4,4) and (2,7) (the other ends of 3 and 6): quiet, done. **Upstairs:** the stairs at (6,5) ('A NARROW SPIRAL
+  STAIRCASE ... CLIMB IT?' Y; walk.py's route to (4,4) crossed it: N, then walk on) land at (6,13).
+- **12 west (4,15)** ('THIS SMALL ROOM IS PACKED WITH MEN AND MONSTERS ... ATTACK!'): adjacent from the start, ours
+  rows 11-12, theirs 13-14: a KRAKEN MASTER, 2 GREAT MARGOYLEs, 2 MARGOYLEs, 2 HOSTTOWER MAGEs behind the front.
+  Plan disable-first: STINKING CLOUD@AT:28,13 and @AT:26,13 (the 2x2s cover all seven, ours above them), both
+  clerics' HOLD PERSON@HOSTTOWER (both mages held before they cast), melee. Won, none down (HAL 58/99 lowest). Loot
+  25 platinum, 10 darts; **lootls.py's garbled entries (' M > &') are unidentified Lucky Papers** (2 more left).
+  FIX, REST at (4,15), **slot J** `ts304_ev12w_rested_J` (the resume save). **Ended there at the context ceiling.**
+- *Tools:* fight.py's KIT FAULTS read SIR at move 3 and the MUs at 9 by weight while kit.py reads 12 (Player 302's
+  (3)); `--danger 0` was needed in every fight here (the check stops at 66/81). Haiku: 0 hand-offs (no 4+ key menu
+  run with a fixed goal: the takes needed a lit-row check). Differences needing code: none.
 
 ## Player 303 (2026-12-18): Treasures, Daggerford (H): the Duke's castle won; the escapers caught
 
