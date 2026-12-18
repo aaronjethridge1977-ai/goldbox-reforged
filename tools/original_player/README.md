@@ -12146,6 +12146,36 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 323 (2026-12-18): Treasures, the NPCs' items moved; Mintarn to Orlumbor; the magic shop; slot F at the Talos temple's door
+
+- Lab `~/gbr/player_lab/p323/ts323` (p322's tools, sed). Orlumbor's ECL listing `p323/notes/ecl27.txt`; `p323/npcedit.py`
+  (moves 63-byte THG records between members: the far `next` pointers chained, the last 0; `.SAV` +0x1A6 = the count).
+- **The NPCs' items:** JAGAERDA held the Tyrant's Trident +3 and **SIULAJIA held the party's maps** (Tunnels of Orlumbor
+  x2, firedock map x2, Luskan High Captains, treasure map, Farms of Longsaddle): TAKE had put them on her when the members
+  were full. An NPC's ITEMS list has no TRADE. In camp: four Silver Mirrors (ANNA keeps one), ANNA's Robe and MISSILE TOE's
+  plain Boots dropped; then by save edit (the Lead's 18:16) the Trident to HAL, Tunnels to SIR, firedock map to AMBER,
+  Luskan High Captains to ANNA, treasure map to MISSILE TOE (loaded clean; slot B `ts323_npcedit_B`, backup `p323/bak/`).
+  SIULAJIA's duplicates and her +2 kit left with her.
+- **Mintarn's dock is event 6 at (7,0)** (GEO1 block 26's event byte & 63; ships 05:00-07:59): ORLUMBOR (75 pp after the
+  Tyrant), the pirates take SIULAJIA ('SIR desperately calls out the name of his lost love'), STAY/LEAVE: LEAVE. JAGAERDA
+  stays for Orlumbor. Arrive at Orlumbor's dock (13,11) at 05:00.
+- **Orlumbor (GEO1/ECL1 block 27):** first list index = byte & 127 when < 33: 6 dock (13,11), 7-8 the Brazen Pennant (11,11)-(11,12), 11 the inn (9,13), 15 House of
+  Arms, 17 Sword Coast Traders, **19 magic shop (4,5)**, 21 Temple of Gond, 23 castle (Wrighttson), 28 Farr Windward office,
+  31 the way to Farr Windward; second list (byte - 250): 0 ogres (5,11), 1 bulettes (3-4,0-1), 2 ropers/kamfults (1-2,3-5),
+  3 kamfults (1-2,11-12), 4 the rubble room's bulettes (7-8,14-15), **5 the Talos temple (10,15)**, entered by the secret
+  door west of (11,15) (walk.py's route goes that way with `--special=`). Bytes 224 are secret passages (search). The Map
+  Maker isn't on this map; the party already holds Tunnels of Orlumbor.
+- **The magic shop (4,5):** Giant Strength 280, Extra Healing 160, **Wand of Ice Storm 4,000**, cleric scroll 720, mage
+  scrolls 360/480. APPRAISE sells gems one at a time (S, then G): 107 gems = **14,145 platinum**. Sold ANNA's Bracers x2,
+  Dagger, Composite Long Bow; HAL's Bracers and Two-Handed Sword; three spare Helms (500 each). Bought **two Wands of Ice
+  Storm** (SNOOZELEAF, MISSILE TOE), a Potion of Giant Strength (by mistake: krow.py read the funds row as the light;
+  litrow.py + Down is right on this 6-row list), the cleric scroll and both mage scrolls (MISSILE TOE, SIR), 2 Extra
+  Healing (HAL). Coins weigh one each: each member took up to allowance + 512 (`loads.py`), **3,129 platinum left**.
+  Lucky papers of one town JOIN when moved to one member (frees slots).
+- **Slot F** `p323/saves/ts323_temple_door_F` ((11,15) facing S, 09:51; spells as rested in Mintarn, none cast). The
+  temple is one step W. Not done: the Talos temple crystal battle (foedump at the start, a fresh planner, Resist Fire on
+  everyone first); the rubble room's bulettes (7-8,14-15). DOSBox :97 pid 202193. No difference needing code.
+
 ## Player 322 (2026-12-18): Treasures, Nasher's reward; Mintarn cleared: the Fort, the warehouses, the HQ; the Tyrant's reward; slot I
 
 - Lab `~/gbr/player_lab/p322/ts322` (p321's tools, sed). Mintarn's ECL listing `p322/notes/ecl26.txt`; field and
