@@ -198,6 +198,7 @@ report names the strategy used, so the trial shows which earn their place.
   (5) Clerics heal (P10); fighters hold the front. **The ground first** (`thinking.md` question 3): the walls and the funnel need a
   place with one front. **Round-1 condition:** the walls up where their melee must come through,
   and the first area spell begun.
+- **Interrupt the casters** (*Jeremy*, 2026-12-17): enemy casters don't act first: initiative interleaves, and their Fireballs and Holds are delayed casts that a hit before or during the cast breaks. Round 1: Stinking Cloud, Magic Missiles and arrows on the enemy casters, from members out of reach, as early as possible.
 - **S2 Silence the choir** (trial): **fits** enemy casters standing together (three or more within 1 square of one
   foe), few melee. Silence on the foe beside them likeliest to fail his save (Otto's Dance first where known: a dancer
   rolls 1), then blows and missiles on the silenced. Sources: the primers' rule 3 (*code*, lookups.md 2026-12-12).
