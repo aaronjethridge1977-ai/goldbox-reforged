@@ -12146,6 +12146,35 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 321 (2026-12-18): Treasures, Neverwinter: both ambassadors freed; the Kraken base (25) won; slot E
+
+- Lab `~/gbr/player_lab/p321/ts321` (p320's tools, sed). Fields and foes per fight: `p321/f13` (the cell), `f15` (the
+  fire giants, read only), `f24` (the Kraken base); plans `p321/plan_cell13.md`, `plan_base25.md` (fresh planners);
+  ECL listing of Neverwinter `p321/notes/ecl28.txt` (block 28); `p321/saferoute.py X Y` (the route with fewest risky squares).
+- **The arrest is a dice roll on every street step, not (only) a camp:** Neverwinter's street squares (event 1, ECL1 28
+  0x896B -> 0xAEA7) roll RANDOM 49 each step and call the guards on a 5 **until both ambassadors are free** ([01BD] = 2);
+  with the first arrest used, any roll exiles to Farr Windward (it happened once this run at (7,12): reloaded). ~14
+  street squares from the cell to the tavern = ~25% risk a trip. Rest: indoor squares (map byte & 128, e.g. the
+  stronghold, the tavern (8,2)) are safe; garden squares (byte 129-132) always interrupt a rest (0x80B2).
+- **The cell (13) won, none hurt, 2 rounds** (plan_cell13): MT's Fireball (34,20) and SNOOZELEAF's (35,21) killed all
+  8 manticores; AMBER's Hold Person held one Zhentil Lord, SNOOZELEAF's Stinking Cloud the other; the fighters killed
+  both. 2,218 XP each; 68 platinum, 2 Helms +2, lucky papers (Neverwinter, Luskan) taken; plate and two-handers left.
+  **Wimeg** (14, (15,15)) freed: Journal 59. Slot A `ts321_wimeg_A` (later `_rested`).
+- **walk.py has no Treasures step map**: it walked into room 15 (the mage + 5 fire giants + **5 fire giant mages, MU7,
+  Fireball x2 each** + a Hosttower mage MU8) at (15,11), and into the Kraken base at (10,1), with no warning. 15 read
+  (`f15/`) and reloaded: not fought (route with `--avoid "15,11 15,10"`). It is optional; it waits for a planner.
+- **The gardens' ambassador was Wimeg** (Cluebook 11 and 12-14 are one place: the cell is the gardens' back). Gardens
+  wanderers (manticores + hell hounds, 1 in 9 a step) met three times, all won by Fireball + MMs.
+- **The Kraken base (25): the Fat Man's tavern (8,1), LOOK AROUND (don't TALK), (9,1) E to (10,1): the fight starts
+  intermingled** (3 KMs, 3 Zhentil fighters, 3 manticores, 5 Hosttower sorceresses MU8). Saves: B `tavern_fixed` (8,2),
+  C `base25_door` ((9,1) camp), D `base25_buffed` (Prot. Evil x7, Bless, Prayer, MT's Minor Globe). **Won, none down**
+  (AMBER fell to 19/72, cured): SIR and HAL struck first, AMBER's Silence on the far knot (32,19) ((34,19) refused),
+  then fight.py with the fighters HOLDing. 3,725 XP each; 5 gems, 132 platinum, 2 Bracers +4 (HAL, ANNA; unidentified
+  use) taken; 3 more Bracers +4, daggers +2, long swords +1, banded +1 left. A sorceress smashed a crystal.
+- **Froal** (24, (10,0)) freed. **Slot E `p321/saves/ts321_froal_E`**: (10,0), camp, after the base, not rested (most
+  spells spent). Next: Lord Nasher (22) for the reward; 15 (fire giants) with a planner if taken at all.
+- Journal words this run (`p321/notes.md`): p7 CHARACTER CLASSES w8 = MUST; p13 TIPS ON MAGIC w2 = CLERICS.
+
 ## Player 320 (2026-12-18): Treasures, the Way Inn to Neverwinter (Q) overland; in, the first arrest used; slot H at the inn
 
 - Lab `~/gbr/player_lab/p320/ts320` (p319's tools, sed). Logs `p320/wi/w1..w21.log` (+ `_scr.log`); notes and the
