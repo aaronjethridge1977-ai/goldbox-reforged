@@ -11495,7 +11495,19 @@ open
   Mail +1 (**AMBER and ANNA took and wear one: AC -6, movement 9**, plate's own limit as HAL's; their Banded +1 in
   the vault), 4 two-handed swords +2, short swords +1, leather +1, 5 unidentified Lucky Papers (left). FIX, REST at
   the inn, **slot F** `ts307_spies_rested_F`.
+- **The Kraken base (14,15) (J 4): lost twice, set aside for the Lead (card 17; board Requests; the field, records,
+  each enemy turn and the checklist in `p307/kbase_report.md`).** 8 COCKATRICEs (23 HP, stone touch), 4 KRAKEN MASTERs,
+  2 spies, 4 HTOWER SORCSS (Lightning Bolt) in two knots west (19-24,6-7) and east (32-36,10-14), ours between in a
+  diagonal corridor, every member in their sight (the Way Inn's 13 again). Try 1 (MM + Fireball + holds): two bolts in
+  round 1 before our casters (bounces: 27+27), ANNA dead. Try 2 (both MUs MM@SORCSS first): two sorceresses killed (one
+  'LOST A SPELL'), the third's bolt still first; the cockatrices reach the line in round 1: **ANNA to stone (status 7)**.
+  Reloaded F both times. Logs `p307/kb*.out`, `kbase*_scr.log`.
+- **Yartar's exits** (ECL1 23 at 0x81FA): byte 5 facing S (8,15), 36 facing N (10,0), 22 facing E (15,5), **21 facing
+  W (0,7)/(0,8): toward Triboar** (not yet taken). Journal words this run: page 10, 7th after INITIATIVE = INTO; page 7,
+  8th after CHARACTER CLASSES = MUST (the OCR'd `Adventurers Journal.txt` in /mnt/d/.../.lab/books/Treasures...).
 - Haiku: 1 hand-off (the clerics' armour): ANNA right, a right stop on AMBER's cleric sheet (Player 302's (1)).
+- **DOSBox :97 pid 102226, slot F loaded, walked to Yartar's west gate (0,7) (not saved).** Ended at the context line.
+  Differences needing code: none.
 
 ## Player 306 (2026-12-18): Treasures, into Yartar (J); trained; the vault
 
