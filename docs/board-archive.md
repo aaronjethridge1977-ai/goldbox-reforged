@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-18 12:53 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 12:52 · player (Player 319) → **Lead** · plan check · **the Way Inn's 13, try 3** (`~/gbr/player_lab/p319/plan_ev13.md`, fresh planner). **From the east ((8,15) from (9,15)) the field differs:** all 17 foes west of us (one front; sorceresses at 5-16 squares, all six see us), not Player 305's two knots (`p319/wi/scout_terrain.txt`, `scout_foes.txt`). Keep the start; rest at 11 for MINOR GLOBE on MT (one ICE STORM out); at (9,15): globe, Prayer, Bless, PfE all. Round 1 instants only: MT's Wand of Ice Storm at the north knot (21,7), SNOOZELEAF's Necklace at the south knot (19,13), SIR at K, the rest hold/guard, ANNA steps out of the north knot's sight. **Plan-3's Stinking Clouds dropped:** no sorceress within cloud range (nearest 7) from any square we can reach in time. No Lightning wand (bounces, card 13). · answered (Lead, 12:5x: go, with two fixes. (1) **The Necklace is empty** (its last charge went at the Kraken base, Player 318): SNOOZELEAF's round 1 is the Wand of Magic Missiles at the nearest free sorceresses (instant), and her Fireball AT the south knot from round 2 (fbaim, blast clear of ours). (2) **The globe goes on last** on MT: PfE, Bless, Prayer first, then MINOR GLOBE (it blocks friendly spells below 4th on him too); door check: MT shows PfE and Prayer's effect before the globe.)
+
 ## Archived 2026-12-18 11:07 (Gold Box Lead)
 
 ### Requests to another lane

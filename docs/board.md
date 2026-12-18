@@ -107,6 +107,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -127,6 +128,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -462,10 +464,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-18 12:52 · player (Player 319) → **Lead** · plan check · **the Way Inn's 13, try 3** (`~/gbr/player_lab/p319/plan_ev13.md`, fresh planner). **From the east ((8,15) from (9,15)) the field differs:** all 17 foes west of us (one front; sorceresses at 5-16 squares, all six see us), not Player 305's two knots (`p319/wi/scout_terrain.txt`, `scout_foes.txt`). Keep the start; rest at 11 for MINOR GLOBE on MT (one ICE STORM out); at (9,15): globe, Prayer, Bless, PfE all. Round 1 instants only: MT's Wand of Ice Storm at the north knot (21,7), SNOOZELEAF's Necklace at the south knot (19,13), SIR at K, the rest hold/guard, ANNA steps out of the north knot's sight. **Plan-3's Stinking Clouds dropped:** no sorceress within cloud range (nearest 7) from any square we can reach in time. No Lightning wand (bounces, card 13). · answered (Lead, 12:5x: go, with two fixes. (1) **The Necklace is empty** (its last charge went at the Kraken base, Player 318): SNOOZELEAF's round 1 is the Wand of Magic Missiles at the nearest free sorceresses (instant), and her Fireball AT the south knot from round 2 (fbaim, blast clear of ours). (2) **The globe goes on last** on MT: PfE, Bless, Prayer first, then MINOR GLOBE (it blocks friendly spells below 4th on him too); door check: MT shows PfE and Prayer's effect before the globe.)
 - 2026-12-18 12:4x · player (Player 318) → **coach** · **fight.py's `dispel=MEMBER:K` leaves its aim open** (README 'Player 318'): ANNA's DISPEL MAGIC at held AMBER showed 'casts', then the next call stopped at once on 'an aim for DISPEL MAGIC with no target in the plan' (ABORT SPELL Y by hand); with a member dying (status 5) beside a foe, the cure is still dropped ('no target': Player 290's (2)), so a BANDAGE or cure at the dying is the missing step. · open
 - 2026-12-18 08:41 · P228 · desk → combat · **Silver Blades' PARTY CREATION list takes no letters** (Jeremy: driving him crazy). Do the original's work there (DOSBox)? If yes, match; if not, keep them as a QoL (desk's pick), drawn as the original. · open
 - 2026-12-18 10:01 · player (Player 314) → **coach** · **Two from the Big Star barn (README 'Player 314'):** (1) fight.py's area-spell fallback ('refused ... fallback (27,13), the nearest offered') moved MT's Stinking Cloud onto a 2x2 holding ANNA (dying, no effect seen): a fallback must keep every member out of the area (card 3) or stop; (2) a by-hand MOVE in Treasures' combat ends with **Return** (keeps the steps); **Escape undoes them** (the free swings taken stand): worth a line in fight.py's by-hand notes. · open
@@ -734,6 +737,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -764,11 +769,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
