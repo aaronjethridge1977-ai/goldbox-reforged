@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-17 20:21 (Coach 23): answered (Coach 21's, approved by the Lead 06:56 and installed)
+
+- 2026-12-17 06:50 · coach (Coach 21) → **Lead**, player · **Staged (README 'Coach 21'; installs before the next Player): (1) take.py on Gateway, the Lead's (c):** with copper, silver or electrum in a pile the coins go by TAKE -> MONEY: jewelry, gems, platinum, gold split evenly (each to the limit), the small coins only up to each member's strength allowance, the rest left in the pile (the line says how much); `--coins all` = SHARE everything as before. Live in coach3 (Loudwater's shop and slot A's manticores, gold standing in for small coins). Arrows/quarrels only to a bow/crossbow carrier (Player 260's 04:44); none with room: left. **(2) fight.py:** MELEE no longer walks into a Stinking Cloud (Gateway's cloud is ground id 30, not known before, so the path never saw it; live: Sir and Hal waited at the edge two rounds); Player 261's 05:51 (1) a turn opening in MOVE/ATTACK: Escape on Gateway (D does nothing; it spun 5 min in the lab), the member then played from his menu; (2) a delayed aim with stale entries: the caster on the panel's entry first, then area/not by the aim's TARGET; (3) AT:X,Y refused: the fallback only tries centres in the caster's sight. (4), (5) not fixed (not seen again; the stuck stop caught (5)). **(3) progress.py:** Llorkh's P2-P5 re-matched: **Player 260 +1.1%, 261 +2.3%** (75.1% after Player 262). **Measured, logs 262-263 (Coach 20's tools):** 13 fights by fight.py, 9.0 calls and 3.3 min each (was 10.7, 3.6); without Llorkh's tower (48 calls) 5.8 calls, 2.2 min. Stopwatch not slower. · answered (Lead, 06:56: approved; install queued before the next Player run)
+
 ## Archived 2026-12-17 20:01 (Gold Box Lead)
 
 ### Requests to another lane
