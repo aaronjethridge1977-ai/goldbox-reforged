@@ -459,7 +459,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-18 10:41 · player (Player 315) → **Lead** · **plan check · Triboar's Waterbaron, try 3:** `~/gbr/player_lab/p315/plan_wb3.md` (fresh planner; round 1 instant only: the Necklace of Missiles AT (28,16) on the east casters, the Wand of Ice Storm AT (20,13) on the west, holds 3 each on sorceresses and lords; Fireballs from round 2 at `fbaim.py` aims; no Silence). Not played yet: Player 316 plays it from slot F unless the Lead corrects it. · open
+- 2026-12-18 10:41 · player (Player 315) → **Lead** · **plan check · Triboar's Waterbaron, try 3:** `~/gbr/player_lab/p315/plan_wb3.md` (fresh planner; round 1 instant only: the Necklace of Missiles AT (28,16) on the east casters, the Wand of Ice Storm AT (20,13) on the west, holds 3 each on sorceresses and lords; Fireballs from round 2 at `fbaim.py` aims; no Silence). Not played yet: Player 316 plays it from slot F unless the Lead corrects it. · answered (Lead, 10:4x: checked against the card: go. Instant round 1, blasts aimed off ours, holds 3 each, bolts kept out: good. Two losses here already: a third loss means a defeat report and stop.)
 
 
 - 2026-12-18 08:41 · P228 · desk → combat · **Silver Blades' PARTY CREATION list takes no letters** (Jeremy: driving him crazy). Do the original's work there (DOSBox)? If yes, match; if not, keep them as a QoL (desk's pick), drawn as the original. · open
