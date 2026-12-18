@@ -11995,3 +11995,25 @@ open
   turns went to the Lead (board, Requests, 06:4x). The game is back at slot A (the inn, 11:35). No difference from the
   original needing code. Journal words: OCR misses some headings (FIRE SHIELD, LLORKH): a wrong word brings a new
   question, no harm. Haiku: 0 hand-offs.
+
+## Player 311 (2026-12-18): Treasures, Longsaddle: Legson's 3rd loss, the barn won, defeat reports
+
+- Lab `~/gbr/player_lab/p311/ts311` (p310's tools). Clerics' swap in camp: CAST a spell at the inn camp drops it at once
+  (no 'LOSE IT?' here), then MEMORIZE shows the dropped spells queued: EXIT clears the queue and opens the grimoire,
+  `mem.py` picks, K keeps; REST at the inn (WHO WILL PAY: the light starts on the selected member, Down to SIULAJIA, S).
+- **Legson's ranch, the Lead's (a)+(b), lost** (AMBER Silence x2, ANNA x3 for the Hammers): a Banite Hold Person went off
+  before ANNA's Silence at (25,11) (SIR held, dropped); round 2 two more Hold Persons, no 'SPELL ABORTED': HAL, MT held,
+  AMBER, ANNA dropped. Report: `p311/defeat_legson.md` (3 losses), `p311/defeat_ranchhouse.md` (2); save in
+  `.lab\for-jeremy\treasures-legson\`.
+- **Longsaddle's barn gates** (ECL 0x93E2, *code*): idx = byte - 122; the barn checks [019E + 4 - idx]: the barn (1,15)
+  waits for the dead krakens' room (34), the ettins' trap door (3,8) for the ettin room (33), the Big Star barn (3,1) for
+  the bound rancher (32), Legson's cellar (10,1) for Legson's (31), the trap door (15,12) for the ranch house (30).
+  Harpell's mansion is byte **17** (10,4)/(10,5) (0x86B4, flag [019D]; INVESTIGATE/LEAVE first); 16 (9,4)/(9,5) is
+  only its outside text.
+- **The barn (1,15) won, none down** (6 cockatrices, 4 harpies, 2 griffons; no treasure): MT Stinking Cloud (28,13),
+  SN (26,13) (SN at (25,11) can't reach (28,13): 3 squares, the aim counts 4), AMBER Prayer, fighters on the helpless.
+  The first try lost AMBER to stone (the unclouded cockatrice at (28,13)); Longsaddle has no temple: reload.
+- The bound rancher (2,2) freed (Big Star barn open). **No Minor Globe** in either magic-user's book or scrolls
+  (SCRIBE: MT's scroll Dispel, Lightning Bolt; SN's Sleep, Magic Missile). `p311/party_sheet.txt` for the planners.
+- Slots: B `ts311_silence_B` (inn, Silence memorized), C `barn_won`, D `rested` (inn, full), **E `harpell_door`**
+  (9,5, outside Harpell's, full, 00:28). DOSBox :97 pid 116026. Haiku: 0 hand-offs. Differences needing code: none.
