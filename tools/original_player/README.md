@@ -11169,3 +11169,19 @@ open
   taken by hand (`take.py` took nothing here: it read Treasures' gems and platinum as silver and copper, shared them
   and called everyone full; to coach), 6 gems and 24 platinum shared. **Siulajia accepted** (69 HP; she bows to
   SIR CUMFERENCE). FIX, REST at 12,5. **Saved slot J** (`p290/saves/ts290_cortarra_J`, 12,5, full).
+- **Geildarr, part 1 (15,4): five tries lost, the stop rule (board: five losses, ask the Lead).** Saved **slot C**
+  first (`p290/saves/ts290_siulajia_C`, 12,5, full, Siulajia with 100 arrows readied; C's old `ts289_keep_C` kept).
+  The field (the same each try): ours on rows 11-12 (x 25-28), the foes in contact on rows 13-14: a giant skeleton
+  (27,13), 3 Zhentil captains (58 HP; 26,13 28,13 29,13), 2 Hosttower mages (30 HP; 28,14 29,14), 2 Kraken masters
+  (47 HP; 26,14 30,14). The north wall (row 10) has a gap at 24-25,10 to a small room (22-24,8, 22-25,9).
+  Try 1: `STINKING CLOUD@group` (27,13, one mage in it), missiles at the mages; the mages' area spell ~20 to everyone;
+  HAL 66 -> 0 (dead) next to a Kraken. Try 2: `STINKING CLOUD@AT:28,13`; one mage down; MISSILE TOE dying, then
+  ANNA dying; the cures were dropped ('no target': fight.py doesn't take a dying member as a cure target). Try 3:
+  missiles and both Holds at the mages (one held): ANNA 49 -> 0 (dead) next to the Kraken at 25,13. Try 4: ANNA's
+  Hold at the Krakens (not seen to land), both mages down by round 2, SNOOZELEAF dead. Try 5 (**Jeremy's plan**,
+  through the Lead: fall back through the gap, Fireball the south side from 4+ squares): HAL, SNOOZELEAF, MISSILE
+  TOE, ANNA, Siulajia and SIR got through (AMBER boxed in at 28,12: a wall north, members west); **the five in the
+  small room took ~30 each from one mage's area spell** before any of ours: SNOOZELEAF dying, MISSILE TOE 1.
+  *seen*: **the Kraken masters kill a member from full in a round** (HAL, ANNA, SNOOZELEAF); the Hosttower mages'
+  area spell lands in round 1 (~20-30 each); the captains do little. DOSBox :97 (**pid 19746**) is mid-fight on
+  try 5: **the next run reloads C**.
