@@ -11368,3 +11368,29 @@ open
   three hags' 2x2), then Magic Missiles; ANNA Prayer; the rest MELEE. **Won first try, none down** (HAL 59/86, AMBER
   34/61; no ray seen). Loot: a Ring (unidentified, SIR), 12 platinum (HAL took 10; 2 left: weight). SIULAJIA's
   apology text follows. Inn: FIX, rest to 06:48. **Saved slot B** (`p294/saves/ts294_hags_B`, before the night rest).
+- **Room 5 (1,10 -> W 0,10, SEARCH on):** 5 Kraken spies (20 HP, AC 3) and a Kraken master (47, fighter 8). Holds at
+  the master and the spies, Magic Missiles: won, none hurt. The map becomes Journal entry ?83; **SNOOZELEAF finds the
+  secret door W** ('LEADS OUTSIDE THE CITY WALL'). Loot left: +1 short swords, leather +1, Long Sword +1, Banded Mail
+  +1, 13 platinum (no one has room; none beats our gear).
+- **Room 8 (10,5):** 6 spies and the master at 6+ squares. Both magic-users' Fireball@group x2 (delayed casts: the
+  tool keeps them over calls), the fighters GUARD two turns, AMBER's Hold at the master: won, none hurt. **The orders:
+  Journal entry ?21.** Same loot left. ANNA's Holds were spent in room 5: the tool stops 'no HOLD PERSON' (plan by
+  what's left). Inn: rest to 16:24, **saved slot C** (`ts294_krakens_C`).
+- **Room 14 (15,2), the harpies:** 4 harpies (15 HP, AC 4): Magic Missiles and melee, 8 turns, ANNA 47/57; no treasure.
+- **Room 16 (7,3), pirates and Banites:** 6 pirates (40 HP, AC 7, fighter 6) and 2 Banites (cleric 5: Hold Person x4,
+  Flame Strike, Cause Serious). Magic Missiles at the Banites first (both down before a Hold of theirs landed), both
+  clerics' Holds at the Banites + pirates, melee: won, none down. 2 gems and 7 platinum to SIR (his last room); Flail
+  +1, plain gear, 7 'BELT's (unidentified), 65 platinum left. A camp scene: SIULAJIA and SIR talk. readyset --restore
+  (SIULAJIA's arrows now 23). Inn: FIX, rest; **saved slot D** (`ts294_loudwater_D`, 1,3, 22:54).
+- **Levels (VIEW):** clerics 115,854, magic-users 95,854 XP: an 8th level each waiting (cleric 110,000, magic-user
+  90,000); HAL 118,086, SIR (paladin) 119,200, SIULAJIA 208,028 not yet. **The Hall of Training (Cluebook 2) is 8,15**
+  (walk.py 8 15: 'WOULD YOU LIKE TO TRAIN?' Y; 200 platinum a level). train.py trains; at 'SPELLS TO CHOOSE' NEXT
+  leaves the light on the last row (BESTOW CURSE): **cur.py finds no light there ('cursor None'), so don't use it; Up
+  x3 from the last row = ICE STORM, check by a screenshot, then L.** The first try taught MISSILE TOE BESTOW CURSE:
+  **reloaded D** (DOSBox restarted, now **pid 45022**; title P, Escape, menu_to.py 14, T, D, menu_to.py 19; the
+  Journal asked page 10, the 7th word after INITIATIVE = INTO). Second try: AMBER, ANNA cleric 8; **MISSILE TOE and
+  SNOOZELEAF magic-user 8, both learned ICE STORM** (decided in the lane: the first 4th-level spell, area damage for
+  Secomber's crystal battle; MISSILE TOE keeps the wand). **Saved slot E** (`p294/saves/ts294_trained_E`, Loudwater
+  8,14, 07:21, in camp): **the new slots are not memorized yet**: the next run rests at the Woodlands Inn (1,3) and
+  memorizes (MUs: ICE STORM x2; clerics: their new slots), then Secomber (D).
+- Haiku: 1 hand-off, 0 right (the cap). Differences from the original needing code: none.
