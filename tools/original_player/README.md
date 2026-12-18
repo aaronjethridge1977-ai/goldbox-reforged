@@ -11496,6 +11496,23 @@ open
 - **Second try: `OVCOST=safe ovstep.py 10,34`**: 19 steps, all terrain 8 but one (5), **no encounter**; (10,34) is
   next to Waterdeep's entry (10,35). REST TIME 00:00 (full). **Slot C** `ts299_waterdeep_door_C` (camp, 01:44).
 
+- **Waterdeep (10,35):** Journal 16; Fell Hatchet (YES to the letter question); chained to the anchor, the sirines and
+  sea elves (Journal 34): **the caverns (F), GEO 1 block 22, start (0,15)**; gear and coins kept. Slot **D**
+  `ts299_caverns_D`. Event bytes (drawmap, info & 63): **63 (1,15) = Cluebook 2** (Mandoul's gateway: CONTINUE),
+  **61 (2,3) = 8** (the spider queen), **60 (9,4) = 9** (the wizard-locked portal), 57 (10,1), 58 (12,0), 59 (13,1) =
+  most likely 12/15/14 (the Zhentil side), 62 (0-1,12) = 3/4 (the rubble).
+- **Fights in the caverns, all won, none down:** Mandoul's 2 stone guardians (21 HP; MMs, melee; 207 XP each);
+  otyughs x2, carrion crawlers x2, a giant slug at (10,9) (MMs at the crawlers, `want=`; 865 XP); a pit trap on the
+  way to (14,15) (SIULAJIA -2); otyugh and 2 carrion crawlers at (2,12) (324 XP). No treasure in any.
+- **The clerics' swap for the spider queen** (the Cluebook: someone will be poisoned): no free slot, so each cleric
+  CAST one Cure Serious in camp (HAL, ANNA), then MEMORIZE: the grimoire pages with N (NEXT), `cur.py 12` to NEUTRALIZE
+  POISON, M, Escape-free EXIT shows 'SPELLS TO MEMORIZE', K (KEEP). *Caution:* an M or N pressed while the light sits on
+  another spell queues that one (I got CURE SERIOUS twice: EXIT at 'SPELLS OK?' drops the queue). Rest at (14,15)
+  7:00 unbroken (the Cluebook's bottom corridor); FIX; **slot E** `ts299_caverns_rested_E` (both clerics now carry
+  NEUTRALIZE POISON x1, CURE SERIOUS x2). **Slot F** `ts299_crawlers_F` (2,12, 18:00; 2 MMs spent since E).
+- **DOSBox :97 pid 65545, in the game at (2,12)** (Journal word: page 14, 8th word after MAGICAL TREASURES = MONSTERS).
+  Haiku: 0 hand-offs (the spell swap needed judging). Differences needing code: none.
+
 ## Player 298 (2026-12-18): Treasures, Leilon (E): rooms 5 and 6 won
 
 - Lab `~/gbr/player_lab/p298/ts298` (p297's tools; fight.py = the shared one, unchanged). New: **`scrlog.py LOG

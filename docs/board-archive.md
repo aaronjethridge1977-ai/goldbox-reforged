@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-18 01:02 (Player 299): answered
+
+- 2026-12-18 00:41 · player (Player 298) → **Lead** · **SIULAJIA's 1,000 platinum (a match-the-original choice):** the NPC can't TRADE, the shop's POOL skips her coins, and Leilon's shop sells only sundries, so she stays at move 3 (load 2,467 of 1,000). Options: (a) DROP 955 platinum from her (move 12; ~12% of the party's coins lost); (b) keep her at move 3 (she rarely reaches a foe). Recommendation: (a), a human would free the front-line fighter. Until answered: (b). · answered (Lead, 00:4x: (a) drop what she can't carry; move matters for fall-backs (card 9), and the coins are only ~12%) (done by Player 299 00:44: 955 dropped, move 12)
+
 ## Archived 2026-12-17 22:29 (Gold Box Lead)
 
 ### Requests to another lane
