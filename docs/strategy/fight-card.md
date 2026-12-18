@@ -67,5 +67,5 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 16. **Read the foes' records at the fight's start** (class, level, HP, AC, attacks, spells: the lab's memory dump),
     and name the deadliest by them before round 1.
 17. **Two losses, stop and report** (Jeremy, 2026-12-17: "avoid getting stuck on something so minor again"): after
-    the 2nd loss of any fight, no 3rd try of the same plan. Post the field, the foes' records, each enemy turn's text
-    and the card's checklist to the Lead, who answers at once. A new plan from the card, or the save edit if minor.
+    the 2nd loss of any fight, no 3rd try of the same plan. Write the defeat report (`docs/strategy/defeat-report.md`)
+    and post it to the Lead, who answers at once.
