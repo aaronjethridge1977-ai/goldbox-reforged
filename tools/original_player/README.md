@@ -11490,6 +11490,14 @@ open
   ours 7 away): the mages 30 -> 17 -> dead before any spell; the clerics' holds on the lords. Won, none down.
   `p304/ev2_scr.log`. The shopkeeper (1) freed by it. Loot: darts only taken (bracers, plate, helms, two-handers:
   spares). FIX, REST 7:15 unbroken there, **slot F** `ts304_ev2_rested_F`.
+- **3, the barracks (11,4):** the fight opens mixed in (every member reachable): 3 HTOWER SORCSS (20 HP), a ZHENTIL
+  CAPTAIN (58 HP), 3 NEO OTYUGHs. Plan interrupt-casters: MMs at the sorceresses (one dead in round 1), the clerics'
+  holds on them. **A sorceress's Lightning Bolt bounced: SNOOZELEAF 15 + 30 = 41 -> dying** (status 5), and a second
+  bolt AMBER 26 + 26 (69 -> 17); the second bolt's caster took 13 of her own. SIR (next to her) BANDAGEd SNOOZELEAF
+  by hand (a STOP item; B on his menu): status 4, alive. Won; no death; FIX raised SNOOZELEAF to full. Loot: 4 gems,
+  43 platinum, 30 darts, 10 arrows, **2 Lucky Papers (Longsaddle, Daggerford)** (AMBER). With the coins gone TAKE
+  opens the items list straight away (takename.py, which presses I, finds nothing: lit1.py ROW, then T; the selected
+  member is the one last selected). FIX, REST 7:30, **slot G** `ts304_ev3_rested_G`. `p304/ev3_scr.log`.
 
 ## Player 303 (2026-12-18): Treasures, Daggerford (H): the Duke's castle won; the escapers caught
 
