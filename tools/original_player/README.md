@@ -11489,6 +11489,23 @@ open
   (campcast.py's check). fight.py can't aim a cure at a dead member ('no target ... dropped'), so it's a camp cast.
   Not a death kept (the game's own cure), so no reload.
 - FIX, REST 8:45 at (2,3) unbroken (REST TIME 0). **Slot A** `p300/saves/ts300_queen_rested_A` (2,3, 07:27, full).
+- **Wanderers after the queen:** ghouls x2-3 + a wight, three times ((6,2), (8,7), (2,11)): one cleric's TURN in round
+  1 ended each (fight.py: `--hold all` lets them come; else 'DANGER: MELEE would walk him alone'). 4 otyughs at (9,4):
+  Stinking Cloud on 3, MMs, melee; won. *fight.py:* the fighters spent ~10 turns 'moved toward OTYUGH, no foe in reach'
+  while one otyugh stood where only ANNA could reach it.
+- **The wizard-locked portal (9,4) facing N:** 'THE DOOR BEFORE YOU IS EITHER STUCK OR LOCKED FAST.' BASH PICK DISPELL:
+  **DISPELL** put the party through to (9,3) (no caster asked). *Note:* right after the otyugh fight at (9,4) the turn
+  keys did nothing until a step off and back (walk.py 8 4, then 9 4).
+- **Camp at (2,11):** 'SIULAJIA WHISPERS SOMETHING TO SIR CUMFERENCE ... TURNS AWAY SADLY', then 'THE PARTY HAS
+  ACQUIRED THE... GREEN CRYSTAL' (shown again at the next camp there); no item in any member's THG file: a flag.
+  Rest there 8:45 unbroken twice. **Slot B** `ts300_portal_rested_B` (2,11, full).
+- **Event 12 (10,1):** 'HELL HOUNDS WITH GAPING JAWS LEAP': **6 hell hounds (32 HP) and 2 ZHENTIL CAPTAINS (58 HP,
+  fighter 8)**. No Fireball (fire). HOLD PERSON (ANNA, AMBER) on the captains, ICE STORM at (24,10) (the captains and
+  two hounds, ours 4+ away) and `@group` (26,9), MMs, melee: won, none down. Loot: **2 LUCKY PAPERS OF WATERDEEP**
+  (AMBER, ANNA), 2 gems, 14 platinum; guards' plate, banded, shields, long swords, bows left. AMBER: 'THESE WARRIORS
+  HAVE UNIFORMS FROM WATERDEEP... BUT THEIR WEAPONS ALL BEAR THE STAMP OF A FORGE IN ZHENTIL KEEP!'
+- **Two patrols during FIX at (10,1):** 2 hell hounds + 2 WATERDEEP GUARDS (35 HP) each; Hold on the guards, melee;
+  won, none down. Back through the portal to (2,11): FIX, REST 8:45. **Slot C** `ts300_patrols_rested_C` (2,11, full).
 
 ## Player 299 (2026-12-18): Treasures, Leilon (E) finished; at Waterdeep's door
 
