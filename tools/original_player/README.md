@@ -12110,3 +12110,38 @@ open
   platinum), then a FIX broken twice by more: fled twice (got away). Yartar's inn (1,9), FIX, REST.
 - Slots: H `malchor_trained` ((7,6) in the tower), I `road_otyughs`, **J `yartar_inn`** ((1,9), full, 09:24). The party
   stands at (3,8) by the hall, out of camp. DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
+
+## Player 314 (2026-12-18): Treasures, the Big Star barn won; Longsaddle clear
+
+- Lab `~/gbr/player_lab/p314/ts314` (p313's tools, sed). **Yartar to Longsaddle, no encounter:** Yartar's west gate (0,8)
+  W ('THE GUARDS SALUTE') -> overland (16,17); `ovfoot` finds no path from (16,17), so one step W by hand (Up) to (15,17),
+  then `OVCOST=safe ovstep.py 10,11`: 11 steps (8 hours each) via (14,16), (13,15), (12,14), (11,12) to ENTER LONGSADDLE? Y
+  -> (5,15). The (15,13)-(15,14) encounter ground is off this route. Inn (8,7): WHO WILL PAY? MT is broke after Malchor:
+  `p314/lit4.py 10` (SIULAJIA), S. **Camping at the inn shows 'THE PARTY HAS ACQUIRED THE GREEN CRYSTAL'** each time.
+- **Memorized (memory, `camp.memory`), not party_sheet.txt:** MT MM 3, Sleep, Stinking Cloud 3, **Lightning Bolt 3 (no
+  Fireball)**, Ice Storm 2, Hold Monsters; SN MM 3, Sleep, SC 3, Fireball 2, LB, Ice Storm 2, Cone; AMBER Bless, CLW, PfE 3,
+  Hold 3, Silence 2, Dispel 2, Prayer 2, CSW 2, NP; ANNA CLW 2, PfE 3, Hold 2, Silence 3, Dispel 3, Prayer, CSW 2, NP.
+- **The Big Star barn (3,1): won, none dead** (3rd try; the 1st two Player 312's, card 17 report `p312/defeat_bigstar.md`).
+  A fresh planner (`p314/plan_bigstar3.md`): **two sure blows on each Banite in round 1**. Field identical to p312's
+  (`p314/bigstar_map.out`, `bigstar_foes.txt`). Doorstep at (2,1): PfE x6 (AMBER 3, ANNA 3), Bless, Prayer: fx 8, 1, 49 on
+  all seven. Round 1: SIULAJIA MV 23,10; MT MM at K (22 -> 5); HAL struck G (20 -> 7); AMBER struck J (22 -> 13); **SIR by
+  hand W, NW, N to (24,10) (one free swing, 11) and struck K dead**; ANNA struck F; SN MM killed J. A sorceress's Lightning
+  Bolt hit ANNA, SIR and its own side (killed sorceress I, a Kraken master). **Round-1 condition met** (both Banites dead,
+  none of ours held). Then: a sorceress Fireball (HAL 34, AMBER 17); MT and SN lost CAST; SN **USEd the Wand of MM from
+  VIEW > ITEMS** (READY it there first, then USE; a combat turn) and killed G; AMBER's Hold AT (30,14) took H + 2 KMs (none
+  seen held after); MT MM killed F, SN MM killed H. ANNA (10 HP) stepping out took two free swings: 0, dying; **SN BANDAGEd
+  her** (BANDAGE on the menu while a member is dying; adjacent). **HAL was charmed** (fx 11, side 1; Charm Person by a
+  sorceress, unseen): he struck SN twice (16, 15: dying). MT's Hold Monsters on HAL (fx 52), SIULAJIA moved and BANDAGEd SN,
+  **AMBER's Dispel Magic (begins casting without an aim; the aim comes when it goes off) on HAL: charm and hold gone**,
+  then CONTINUE BATTLE? NO: won. 4,691 XP each. Logs: `bigstar.log`, `bigstar_scr.log`.
+- **Keys (by hand in combat):** M, then the arrows / Home PgUp End PgDn (diagonals); a step into a foe strikes it.
+  **Return ends the move and keeps it; Escape undoes the steps** (the free swings stand): ANNA's first retreat was lost
+  that way. After moving, CAST may still show (SN) or not (ANNA): read the menu.
+- **The fight tool's area fallback** put MT's Stinking Cloud at (27,13) (2x2 over ANNA, dying: no effect seen) after
+  (28,13) was refused at 4 squares (Requests: coach).
+- **Loot:** 4 gems, 148 platinum (MT); the pile's gear left (16 items each; the kinds we have). **Then Malchor appears
+  (Journal 64): 'PLEASE ACCEPT THESE GIFTS'** a pouch: a **Wand** (HAL) and a **Ring** (SN: dropped her 70 plain darts
+  for the slot; TRADE to a 16-item member fails silently). Both unidentified. MT **241,007 XP** (Malchor's thanks gave XP
+  too): MU 10 is likely 250,001, about 9,000 short.
+- Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
+  `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
