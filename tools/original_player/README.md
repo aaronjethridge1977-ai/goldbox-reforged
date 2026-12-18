@@ -11127,6 +11127,22 @@ open
   133 platinum); three corridor wanderers at 12,10 (Lordsmen and Zhentil fighters, two dwarf allies; Fireballs
   `@AT:` the far end and `@group`, then Stinking Clouds held; none hurt; 80 platinum); the high-ceiling room at 13,7
   (a hill giant and an ettin; HAL 69/86; 60 platinum); 13,9, the food storage (13,13) and the barracks (11,12) were
-  empty on their roll. Only plate, chain, shields, swords, short bows and arrows left. **Saves:** C (`ts289_keep_C`,
+  empty on their roll. Only banded, chain, shields, swords, short bows and arrows left. **Saves:** C (`ts289_keep_C`,
   11,11, on arrival), D (`ts289_gaming_D`, 12,10), E (`ts289_event4_E`), F (`ts289_wander_F`, 13,10), G
   (`ts289_event5_G`, 13,7, full HP and spells).
+- **The black-caped man** (11-12,5; walk.py's route to the north rooms runs through it): ettin, hill giant, drider
+  caster, 4 Lordsmen, all in contact; MISSILE TOE's `FIREBALL@AT:27,10` (three squares off our line) and
+  SNOOZELEAF's `@group` caught all seven: won in 10 turns, none down (SIR 37/73, AMBER 33/55); 1 gem, 81 platinum
+  (chain, swords, shields, bows, a composite long bow, 87 arrows left). FIX, REST to 06:00. **Saved slot H**
+  (`p289/saves/ts289_event6_H`, 12,5 N, full HP and spells).
+- **Cortarra** (walk to 12,1: the twins scene, ATTACK / LEAVE / CAST at 11,1). *seen*: CAST here is lower-case `c`
+  on the walk menu with the caster selected (Down moves the white name); ANNA's **Dispel Magic** unmasked her ("THE
+  WOMAN ON THE RIGHT BEGINS TO CHANGE"). Her fight: Cortarra (caster, 21 HP), 4 cockatrices (23 HP), 3 Lordsmen at
+  the start, 3 more Lordsmen later; 3 dwarf allies. West knot (Cortarra, 2 cockatrices, a Lordsman) in contact; east
+  knot (2 cockatrices, 2 Lordsmen) at 33-35,12-13. **Try 1 lost:** ANNA charmed (Cortarra's spell); **fight.py's
+  MELEE then struck her** (HAL and SIR: a charmed member has the hostile side byte, so `foes()` takes her; the
+  plan can't name her: 'no such member'), AMBER down (dying). **Reloaded H** (DOSBox restarted, **pid 4186390**;
+  Journal page 21, the 3rd word after INVISIBILITY TO ANIMALS = TARGET; run/dosbox.pid written by hand). **Try 2:**
+  Magic Missiles at Cortarra (21 -> 12), Hold Person cast at her; in turn 3 **MISSILE TOE went 34 -> 0, status 7,
+  next to a cockatrice at 30,14 (petrified, by the look: read from the record, not checked on his sheet)**. Stopped there
+  (the run's context end): DOSBox is mid-fight on try 2; **the next run reloads H**.
