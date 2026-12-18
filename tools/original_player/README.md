@@ -12165,3 +12165,16 @@ open
   Taken: MISSILE TOE 133 gems, 50 jewellery, 550 platinum; SIULAJIA 1,000; HAL 100. **11,501 platinum left** in the pool
   (nobody can carry it without slowing; training is 200 a level).
 - Slot **E** `ts315_shop_ided_E` (Longsaddle (7,6), 07:27).
+- **Longsaddle to Triboar:** walk.py to (5,14), turn S (Down), Up onto (5,15), Up again: overland (block 52, (10,12)).
+  (The gate is byte 38 = leave facing S; walk.py arriving on (5,15) facing S did not leave.) `OVCOST=safe ovstep.py
+  13,17`: 8 steps, no encounter, ENTER TRIBOAR? Y, 'BE YOU FROM YARTAR?' N; in at (8,0); `walk.py 6 10` to the inn.
+- **Changing memorized spells (no forget):** camp MAGIC, CAST, the spell: one that can't be cast in camp asks 'CAN'T BE
+  CAST HERE... LOSE IT?' Y; a cure, Bless, Prayer or Neutralize Poison is cast (CAST SPELL ON WHOM: Escape cancels
+  it, the spell kept). Then `loadout.py --spells FILE` chose the new ones (its 'NOT ... (no free slot)' lines are the
+  spells cast away: harmless), and the inn rest memorized them. **Careful:** after a cast the light stays on the list
+  and a second C casts the lit spell; Escape at SAVE WHICH GAME saved to slot E (the last one used).
+- **The Waterbaron, try 3 planned, not played** (the run's context ran out): a fresh planner's `p315/plan_wb3.md`
+  (round 1 instant only: SN USEs the Necklace of Missiles AT (28,16), MT the Wand of Ice Storm AT (20,13); clerics hold
+  3 each; Fireballs from round 2 at `fbaim.py` aims). Memorized for it and rested: **slot F** `ts315_wb3_memorized_F`
+  (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
+  darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
