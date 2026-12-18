@@ -12146,6 +12146,36 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 317 (2026-12-18): Treasures, Yartar's Kraken base won, none down (try 3); the Squid Shield
+
+- Lab `~/gbr/player_lab/p317/ts317` (p316's tools, sed; `one.sh` logs to `p317/kb/kb.log`). Plan by a fresh planner:
+  `p317/plan_kb3.md` (party sheet `p317/party_now.md`; the scout's live dump `p317/kb/scout_dump.txt`).
+- **Triboar to Yartar:** walk.py to Triboar's east gate (15,9), one step E. **The first time after the Waterbaron's
+  rescue the gate guards stop the party: 'THE BLOODY WATERBARON HIMSELF!'**, the Lord Protector (Journal 73), the
+  Waterbaron leaves for Yartar; the party stands at (12,3). Gate again: overland (14,17); `OVCOST=safe ovstep.py 16,17`
+  (2 steps), Up: ENTER YARTAR? Y -> (0,8). Inn (1,9).
+- **The Kraken base's trigger is (14,15), entered from (13,15) facing E** (Yartar's map: the 3-area (14-15,13-15) opens
+  only there). **walk.py to (14,13) or (14,14) walks through it** (my scout fight started that way; reloaded A).
+- Door (13,15): PfE x6, Bless, **Mirror Image on both MUs (camp-castable: fx 28, 18 left)**, Prayer last; slot B.
+  SIULAJIA's bow won't READY beside her scimitar and shield (refused silently); she kept her melee kit.
+- **The fight (`p317/kb/kb3_scr.log`, dumps `kb/kb3_r1.txt`):** AMBER first: Hold Person held sorceress P. ANNA moved
+  off the corner (28,14) by hand (**a diagonal step costs 2 of her 3 moves**; she ended at (26,13)) and **still had CAST
+  after the move** (her Hold was out of range 6: guarded). SN's **Necklace (last charge) AT (34,12)**: O 20 -> 2, Q 20 -> 11,
+  three cockatrices to 5, KMs hit. MT's **Ice Storm wand AT (21,6): killed both west sorceresses (P held, R)** and left two
+  cockatrices at 3. **No bolt reached us.** Round 2: MT MM killed Q, SN MM killed O; blows by hand (M, then the arrow /
+  Home / PgUp / End / Next key; Up into a foe attacks) killed the four cockatrices that closed in (SIU two, SIR one, HAL
+  one); holds (AMBER twice, ANNA's pending aim taken by fight.py) held both KMs left and a spy; blows finished them.
+  **'CONTINUE BATTLE? YES NO' with every foe dead: N ended it.** 3,794 XP each. Damage taken: AMBER 4.
+- Loot: ANNA 4 gems; 100 platinum and a jewel refused by weight (left); left the arms and armour (Daggers +2, Bracers AC 6,
+  robes, Banded +1, Long/Short Swords +1, Leather +1, shields, helms). Texts: 'THIS IS THE KRAKEN BASE IN YARTAR!'.
+- **The Waterbaron's reward: Yartar's event 18 at (10,7)** (walk.py 10 7; the brass plate is 17 at (9,7)): 'NOT ONLY HAVE
+  YOU AVERTED WAR...' (Journal 71), **SQUID SHIELD (+2)**: SIR's and ANNA's TAKE refused in silence (load), **AMBER took
+  it** (`takename.py "SQUID SHIELD:2"`): not yet readied (AMBER or SIR: by load).
+- **MISSILE TOE ~251,405 XP: MU 10 due; not yet trained** (Yartar's hall (3,9); MINOR GLOBE). SNOOZELEAF shows MOVEMENT 3
+  on her sheet (encumbrance 1,810, 1,567 platinum): a kit fault to fix (vault or trade).
+- Slots: A `ts317_yartar_inn_A`, B `ts317_kb3_door_B` (13,15, buffed), **C `ts317_kb_won_rested_C`** (Yartar inn (1,9),
+  rested, FIXed, full). DOSBox :97 pid 155856 (C). Differences needing code: none.
+
 ## Player 316 (2026-12-18): Treasures, Triboar's Waterbaron won, none down (try 4; try 3 won with two dead, reloaded)
 
 - Lab `~/gbr/player_lab/p316/ts316` (p315's tools, sed). New: **`ts316/aimat.py X Y [CASTER]`**: with a combat aim open
