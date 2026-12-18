@@ -11472,6 +11472,36 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 301 (2026-12-18): Treasures, the Smuggler's Dock (G) geared; to Daggerford (H)
+
+- Lab `~/gbr/player_lab/p301/ts301` (p300's tools; fight.py = the shared one, no Coach fixes since).
+- **The Lead's CON check (01:52):** SNOOZELEAF's and SIULAJIA's ability bytes (CHRDAT .SAV 0x10-0x1B, current/max
+  pairs STR INT WIS DEX CON CHA) are the same before the queen (`ts299_crawlers_F`) and after (`ts300_dock_trained_G`):
+  CON 18 and 17. Neutralize Poison's raise cost no CON; nothing to restore.
+- **Route on (the route draft):** Daggerford (H) by land, then the Way Inn (I); Neverwinter (Q) needs both; the ships
+  to Mintarn/Orlumbor (G's docks 5 and 6, from 5:00 to 7:00) later, after Q (pirates take SIULAJIA on leaving them).
+- **G's squares (Cluebook number = the square):** the map makers (7) (5,9), Ahbadi the Armorer (8) (6,9), the hall
+  (10) (10,9), the hooded figure (11) (12,10, asks again each pass: NO), Miss Salinia's inn (13) sign (14,9), rest
+  (14,10); **the land gate (16) is (15,9) facing E**: 'THE GATE TO THE EAST LEADS TO THE OPEN WILDERNESS SOUTH OF
+  WATERDEEP' (M, turn E, Up: the turn keys need M first after a text); the overland at page 55 (9,7) = global (11,35),
+  a square with no edge bits (ovfoot.py finds no path from it: step S by hand to (11,36) first).
+- **The map makers (7):** FARMS OF LONGSADDLE 256, LUSKAN HIGH CAPTAINS 400, TREASURE MAP 800, FIREDOCK MAP 200,
+  TUNNELS OF ORLUMBOR 40: all five bought. *They are items in the buyer's pack, and the buyer was the lit member:*
+  SIULAJIA (an NPC: no TRADE, no SELL), paid from her own 740 platinum first, then the pool. **cur.py reads rows 4-21
+  only**: on this 5-row list it read the wrong row and I bought FIREDOCK and TUNNELS twice (240 lost; read the lit
+  row on rows 1-3 by hand). If the maps must be with a PC when SIULAJIA leaves at Mintarn/Orlumbor, buy again there.
+- **IDs at Ahbadi's (20 platinum each; VIEW, ITEMS, ID):** HAL's SWORD = **SWORD OF STALKING +4** (type 16, weight
+  100: **two-handed: the game refuses READY while the shield is readied**, silently; likely why HAL's +2 Battle Axe
+  was refused in Player 285); AMBER's MACE +1 (as named), 2 HELM +1, SHIELD +1; ANNA's two shields: one SHIELD +1,
+  one plain; MISSILE TOE's AC 6 BRACERS (as named), CLOAK OF PROT. +2; SNOOZELEAF's POTION = **POTION OF SPELL
+  ENHANCING**. HAL now SWORD OF STALKING +4, no shield: THAC0 10 -> 7, damage 2d4+10, AC -4 -> -2.
+- **Coins:** the map makers' SHARE gave everyone ~870 and slowed AMBER, ANNA, SNOOZELEAF; at Ahbadi's POOL, then TAKE
+  (the type list: JEWELRY, GEMS, PLATINUM; S, the amount, Return): SIR all jewelry and gems and 2,749 platinum, HAL
+  3,000 (move 6 by plate anyway), MISSILE TOE 129. kit.py: ready, no one slowed. **Slot H** `ts301_dock_geared_H`
+  (6,9 area, camp, full).
+- **Overland G -> Daggerford:** `OVCOST=safe ovstep.py 17,39`: 9 steps, all terrain 8, no encounter; ENTER
+  DAGGERFORD? YES: 'FORDING THE BROAD SHALLOWS OF THE RIVER SHINING' at Daggerford (6,1) S.
+
 ## Player 300 (2026-12-18): Treasures, the caverns (F) finished; the Smuggler's Dock (G), trained
 
 - Lab `~/gbr/player_lab/p300/ts300` (p299's tools; fight.py = the shared one, no Coach fixes since). `g.py` prints
