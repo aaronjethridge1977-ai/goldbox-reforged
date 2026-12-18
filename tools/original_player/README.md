@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 316 (2026-12-18): Treasures, the Waterbaron's try 3: won with two dead, reloaded (card 17)
+## Player 316 (2026-12-18): Treasures, Triboar's Waterbaron won, none down (try 4; try 3 won with two dead, reloaded)
 
 - Lab `~/gbr/player_lab/p316/ts316` (p315's tools, sed). New: **`ts316/aimat.py X Y [CASTER]`**: with a combat aim open
   (an item's USE or a spell's AIM), walks the MANUAL cursor to (X,Y) and TARGETs it (fight.py's cursor_to with Treasures'
@@ -12163,8 +12163,23 @@ open
   killed MT (21 HP). Won (10,707 XP each) but reloaded (a magic-user's death). To the Lead (board, 11:01).
 - fight.py notes (for the Coach's list, not posted separately: the same as open requests): a dying member's cure is dropped
   (290 (2) / 300 (1)); a magic-user with no CAST guards though BANDAGE is on his menu; MELEE takes a Fire-Shielded foe.
-- Slots: G `ts316_wb3_readied_G` (Triboar inn, readied), **H `ts316_wb3_buffed_H`** ((1,6), buffed door). DOSBox :97 pid
-  150702 (H loaded). Differences needing code: none.
+- **Try 4 (the Lead's 11:02: (a) with three fixes): won, none down** (`p316/plan_wb4.md`, logs `p316/wb/wb4_scr.log`).
+  One turn at a time with **`ts316/one.sh "MEMBER=ITEM" ...`** (fight_ts.py with every other member STOP; prints our HP,
+  the live foes and their fx). Round 1: ANNA held lord E (SIR killed him), SN's Necklace AT (28,16) (K down, M 10,
+  drider I 26), AMBER's Hold took M, MT's wand AT (20,13) (L, N 20 -> 8): **no bolt reached us all fight**. Round 2: SN
+  MM killed L, MT MM N; ANNA's and AMBER's holds took lords F, G, H. Round 3: MT's **Hold Monsters held drider I**,
+  ANNA held the three KMs; drider J began a cast and **SN's MM (17) made it lose the spell**. Then **blows by hand on
+  held foes only** (M, then End/Home/Next...; one blow each), MMs from range finished the two Fire-Shielded driders.
+  6,004 XP each. fight.py's `HOLD` item did nothing in Treasures (the turn stayed open): blows by hand instead.
+- **Loot:** 6 gems (MT), 246 platinum (SIR), 10 Arrows +1 (HAL), **five Lucky Papers** (Longsaddle x2, Neverwinter,
+  Yartar x2: MT took one, then **refused at 16 items** (the item limit; papers stack into one row when the town matches);
+  HAL the rest). takename.py can't reach the pile's 3rd page (40 Downs, no wrap): page with N and take by hand. Left:
+  4 Bracers AC 6, 4 Daggers +2, 4 Two-Handed Swords +2, Plate +1, Helms +2, Banded +1, Long Swords +1, bows, robes.
+- After the treasure the texts ran on (missed: the screen log was stopped; keep it running through the texts); the
+  save shows the done flags set (SAVGAM.PTY 0x129, 0x18F, 0x194 = 1: p308's [012A], [0190], [0195]).
+- Inn (6,10): REST (to 02:19), FIX: all full. Slots: G `ts316_wb3_readied_G` (inn, readied), H `ts316_wb3_buffed_H`
+  ((1,6), buffed door), I `ts316_wb_won_I` ((1,7) after the win), **J `ts316_wb_won_rested_J`** (inn, rested, full).
+  DOSBox :97 pid 150702 (J). Differences needing code: none.
 
 ## Player 315 (2026-12-18): Treasures, Malchor's gifts identified; to Triboar
 
