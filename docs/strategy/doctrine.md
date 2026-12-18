@@ -1,5 +1,7 @@
 # The Player's fight doctrine
 
+**Read `docs/strategy/fight-card.md` first** (Jeremy's fight rules on one page; it wins over anything here).
+
 How to fight, in layers (Jeremy 2026-12-01 20:44 through the Lead: generic combat first, then enemy types, then each
 game and each set battle). The decision core (`tools/original_player/doctrine.py`) reads layers 0-2 every round and
 cites a rule id for each choice (the field file and the turn report print it); a set battle's supplement is read at its

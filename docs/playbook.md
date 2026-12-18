@@ -1,5 +1,7 @@
 # Gold Box Players' Guide
 
+**Read `docs/strategy/fight-card.md` first** (Jeremy's fight rules on one page; it wins over anything here).
+
 Tactics for SSI's Gold Box games, in the order you meet them as you play. Pool of Radiance's route, hard fights and
 treasure are in `docs/strategy/poolrad.md`. Rewritten by Gold Box Guide 1 (2026-11-20) with Jeremy, section by
 section. New lessons go in the Inbox at the end; the Lead folds them in daily.
