@@ -15,6 +15,21 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 4. **Hold Person (cleric) takes up to 3 persons** (save -2 on one, -1 on two, 0 on three); persons of one square
    only (no undead, giants, large). A held or helpless foe dies to one blow.
 
+## How spells work (any Gold Box game; the game's spell primer has the numbers)
+- **Casting time:** most magic-user 1st-2nd-level spells go off at once; cleric spells and bigger magic-user spells
+  BEGIN CASTING and go off later in the round. Cast those from a square no foe can reach this round.
+- **Saves:** area damage spells (Fireball, Lightning, Cone) do half on a save; Hold, Charm, Sleep, Stinking Cloud do
+  nothing or less on a save. The fewer targets a Hold takes, the harder each one's save.
+- **Who a spell can't touch:** Hold Person and Charm Person: persons only (no undead, giants, large monsters: Hold
+  and Charm Monster for those). Sleep: low-level foes only. Stinking Cloud: nothing that doesn't breathe (undead).
+  Magic resistance can stop any spell outright: read it in the records.
+- **Charm turns a foe into an ally for the fight;** a charmed caster's spells then hit his own side.
+- **Buffs:** Bless skips members a foe is touching (cast before contact); Prayer lives on its caster (keep him up);
+  short buffs cast in camp run out before a fight that is many steps away (count the steps, SEARCH off).
+- **Touch spells** (cures) need the caster beside the target. A held or helpless member dies to one blow too.
+- **Range and sight:** the aim list shows only targets in range; every spell needs a clear line (walls block, not
+  figures). AIM before casting.
+
 ## Jeremy's rules
 5. **Interrupt the casters.** Enemy casters are round 1's first target: Stinking Cloud, Magic Missiles, arrows,
    from members out of reach, as early as possible, to break their spells.
