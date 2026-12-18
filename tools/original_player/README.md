@@ -11263,3 +11263,19 @@ open
 - Camp at 12,5: FIX (all full), REST 9:30 undisturbed. **Saved slot D** (`p291/saves/ts291_geildarr_D`, 12,5, rested).
   Not done: identify the finds (Jeremy 21:4x: in town), ready the Banded Mail +1 / Helms +1 / the Ring, drop the junk;
   SIULAJIA's KIT fault 'no ammo readied' (the arrows taken are a new stack: ready them).
+
+## Player 292 (2026-12-17): Treasures, after Llorkh
+
+- Lab `~/gbr/player_lab/p292/ts292` (p291's tools, paths moved). `fight.py` is now the installed shared one (Coach 23's
+  charmed member and ally turn). The lab's old `readyset.py` (a by-name READY tool) is renamed `readyset_p285.py`, so
+  fight.py's `import readyset` finds the shared one (`--save` / `--check` / `--restore`). `cur.py` now skips row 3
+  ('READY ITEM' is white too, so it read the cursor as row 3).
+- **Gear at camp (12,5), slot D:** AMBER and ANNA Banded Mail +1 (their Chain +1 kept to sell); Helm +1 on ANNA,
+  SIULAJIA, HAL; SIULAJIA's 39 arrows readied; MISSILE TOE the Ring +2 and the Quarter Staff +2. Dropped: HAL's plain
+  helm, shield and long bow, SIULAJIA's plain shield, AMBER's plain helm. AC: AMBER -1 -> -2, ANNA -1 -> -3,
+  HAL -3 -> -4, MISSILE TOE 2 -> 0, SIULAJIA -3 -> -4. kit.py: KIT ready. `readyset.py --save` done.
+  *seen*: **a plain Helm gives no AC on Treasures** (HAL stayed -3 with it readied; a Helm +1 gives 1); **a magic-user
+  can't ready a helm** (no message, the row stays NO). The two Bracers found at the Keep are AC 6 (plus byte 4, as
+  MISSILE TOE's readied AC 6 pair), not AC 4. On TRADE's WITH WHOM, give the game a second before Up/Down (keys sent at
+  once are lost; the member traded to is the one shown white).
+- **Saved slot F** (`p292/saves/ts292_geared_F`, 12,5, geared, rested).
