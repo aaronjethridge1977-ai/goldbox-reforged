@@ -228,6 +228,9 @@ report names the strategy used, so the trial shows which earn their place.
   round 1. **Rule:** when the estimate's set-up says the start is a trap of position, the first try must leave that
   position; rearranging inside it doesn't count. After 3 losses on the same ground the next plan changes the ground,
   not the opening.
+  **The order** (*Jeremy*, 2026-12-17, Treasures' Geildarr part 1): the front line DELAYs until the back line is out of the way;
+  after the fall-back the magic-users DELAY until the front line is clear of the blast, then Fireball the foes
+  following through the gap (indoors the blast reaches 3 squares). The fight tool doesn't move the party: the Player plans the fall-back by hand.
 
 **Choosing:** not a lookup. Question 5 of the estimate (`docs/core/principles.md`) compares two or three options (a position plus a way of
 fighting) on what wins; these strategies are the menu it draws on. (The fixed order of choice, on trial from 15:49,
