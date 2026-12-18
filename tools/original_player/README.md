@@ -105,7 +105,7 @@ fight or encounter on; (2) 4 or more keys; (3) a fixed goal the screen shows whe
 items list holds X). Keep by hand: 1-3 keys, fights, aims, shops, saves, anything a wrong key can lose (DROP, SAVE,
 QUIT), and anything that needs judging on the way.
 
-**Kinds** (the letters the sub-agent may press; navigation keys always): `ready` (v i r e x y n: VIEW, ITEMS, READY,
+**Kinds** (the letters the sub-agent may press; navigation keys always): `ready` (v i r e y n: VIEW, ITEMS, READY,
 ENCAMP/EXIT), `trade` (adds t), `view` (look only). hk.py also refuses, per screen: Escape at Pools'/Treasures' camp
 menu (it asks QUIT TO DOS), arrows on the explore screen (they walk), SAVE at camp, 'y' at a QUIT prompt.
 
@@ -115,6 +115,9 @@ menu (it asks QUIT TO DOS), arrows on the explore screen (they walk), SAVE at ca
    lines in angle brackets; the fixed rules come from `hk.py --rules`, so the brief stays short).
 3. On DONE: check the goal yourself on one screen read (don't trust the report alone); `hk.py --log` if the count looks
    off. On STOPPED: read its one-line why and take over by hand from the screen it names.
+
+**No model at all where the sequence is fixed:** `readyset.py --save` after a gear check, and `readyset.py --restore`
+when fight.py's 'the fight is won' says READY CHANGED (the game's QUICK readies its own pick): 15 s, no turns.
 
 **The brief (paste, fill the three bracketed lines):**
 
