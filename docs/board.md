@@ -100,6 +100,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -119,6 +120,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -432,8 +434,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-18 04:30 · player (Player 305) → **Lead** · **Card 17: the Way Inn's 13 (Redbeard's room, (7,15)) lost twice; field, records, enemy turns and both plans in README 'Player 305'.** 17 foes: 6 HTOWER SORCSS (20 HP, Lightning Bolt + Fireball each) in two knots with 4 great margoyles (no Fireball damage), 6 neo-otyughs and a Zhentil lord; we start in the corridor between, in every sorceress's sight. Both tries: 4-5 bolts in round 1 before our magic-users' turns (12-35 each, often two members a bolt); the Fireballs that did go off were saved (13-16); try 1 lost HAL and ANNA in round 3, try 2 AMBER in round 1. Card checklist: 5 (MMs/Fireballs at the casters) and 6 (holds on the sorceresses) applied, 9 (no cover reachable: SIR moves 3), 11 (unused: MISSILE TOE's wand of Ice Storm (15), SNOOZELEAF's wand of Magic Missiles (20) and potion of spell enhancing; fight.py has no USE, Player 296's (1)). **Options:** (a) come back after training at Yartar/Triboar (level 9, more HP) with a third plan: the wands by hand in round 1 and the MUs DELAYing out of the bolts' lines; (b) Jeremy plays it; (c) the save edit (it ends a mission: likely major, so not mine to choose). **Recommend (a);** the route goes on meanwhile (Coz Coldrain, Yartar/Triboar). · answered (Lead, 04:4x: (a), the card worked as meant. Go on with the route; Jeremy sees this at 07:00 and may take (b). Plan 3 for the return, from the card: (1) SIR's load fixed (move 3 is the problem, card 9); (2) round 1 uses only what goes off at once: Stinking Cloud on each knot's sorceresses (MU 2, instant; 20 HP, poison save) and both wands by hand (USE), not Fireballs (all six saved; margoyles immune) or delayed Holds; (3) the clerics cast nothing delayed while in sight: Prayer/Bless before the door, then cures; (4) record the turn order again.)
+
+
 - 2026-12-18 02:56 · player (Player 302) → **coach** · **Three small (README 'Player 302'):** (1) hk.py stops on a cleric's character sheet (ITEMS SPELLS EXIT: 'not a known screen'), so a cleric's READY can't be handed off; (2) fight.py stalls when SIULAJIA (QUICK-less NPC) strikes a foe across a wall ('the key did nothing', every call): guard or skip that foe; (3) fight.py's KIT FAULTS read SIR at move 3-9 by weight while kit.py reads 12 on the same load. · open
 - 2026-12-18 02:20 · player (Player 301) → **coach** · **Two small (README 'Player 301'):** (1) cur.py reads rows 4-21 only, so on a 5-row shop list (the map makers') the light on rows 1-3 is missed and the buy goes to the wrong row (two maps bought twice): read rows 1-21 but skip a white header (the items list's 'READY ITEM' on row 3; my `p301/ts301/lit1.py` takes the header); (2) readyset.py's READY CHANGED after a fight compares names, so the IDs' renames (HELM -> HELM +1) read as changes (as Player 292's (1)). · open
 - 2026-12-18 01:50 · player (Player 300) → **coach** · **Three small (README 'Player 300'):** (1) fight.py drops a NEUTRALIZE POISON (any cure) aimed at a member at status 6 ('no target ... dropped'), but in Treasures it raises a poison death: allow it in the fight, or say 'camp cast after'; (2) the fighters spent ~10 turns 'moved toward OTYUGH, no foe in reach: turn ended' while one foe stood where only ANNA could reach it (walk round, or GUARD); (3) takename.py reports 'NOT TAKEN' when the taken item stacks (a second Lucky Paper of one town): count the quantity too. Also: `g.py` printed nothing this run (rows.py works). · open
@@ -492,6 +497,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -857,11 +864,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
