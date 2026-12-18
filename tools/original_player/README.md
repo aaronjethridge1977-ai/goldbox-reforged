@@ -11472,6 +11472,31 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 307 (2026-12-18): Treasures, Yartar (J): spells, gear, the spies, the Kraken base
+
+- Lab `~/gbr/player_lab/p307/ts307` (p306's tools; shared fight.py unchanged since Coach 23: `scrlog.py` per fight).
+  `p307/lit4.py ROW` now moves the light to ROW (rows 4-22, skips the header); `p307/lootall.py` = lootls.py with
+  every member's whole item list (name and plus from memory: unidentified items' plus shows there).
+- **MEMORIZE at camp: 'SPELLS OK? KEEP EXIT': K keeps, EXIT throws the picks away** (the first try was lost so);
+  then REST (MAGIC's REST) learns them. MISSILE TOE has HOLD MONSTERS, SNOOZELEAF CONE OF COLD in memory.
+- The vault: ANNA's plain HELM taken back and READY (it is a Helm +2: AC -5 again); her Helm +1 deposited.
+  **No identify in Yartar:** Frydhazes' shop (7,13) and the armory (3,6) offer BUY VIEW POOL APPRAISE only.
+- **Yartar's event bytes:** the ON_GOTO at 0x82C8 takes the square's byte 0-46 as the list index; bytes 122-127 go
+  to the second ON_GOTO (byte - 122): 122 = Triboar's agents (drawmap 58: (0,2), (13,4), (0,12), (15,12)), 126 = the
+  Kraken base (drawmap 62: (14,15)), 127 = the robed figures (drawmap 63: (11,14)). Byte 46 (14,6) with SEARCH on:
+  the note, **Journal 46**. Frydhazes' sign 23 (8,13), the shop 24 (7,13); shop 1 = the armory 11 (3,6).
+  **Slot E** `ts307_note46_E` (14,6).
+- **The robed figures (11,14)** (walk.py's route to (14,14) crosses it): 2 KRAKEN SPYs (20 HP), 4 ZHENTIL LORDs
+  (87 HP, THAC0 6, d10+5), in contact on a diagonal corridor, we surprise them. Plan disable-first: STINKING CLOUD
+  @AT:26,13 and @AT:28,13 (the six squares, ours above), both clerics' HOLD PERSON@ZHENTIL, MMs. Four down by turn
+  60; two lords left where fight.py's fighters found 'no foe in reach' (dead foes' squares read as blocked?); a
+  hold, AMBER's blows and **ANNA walked in by hand** (MOVE, keypad 3 twice: the second is the attack) finished it.
+  Won, none down, 3,005 XP each. Pile: 4 Helm +2 (everyone but SIULAJIA already wears one: she took one), 4 Plate
+  Mail +1 (**AMBER and ANNA took and wear one: AC -6, movement 9**, plate's own limit as HAL's; their Banded +1 in
+  the vault), 4 two-handed swords +2, short swords +1, leather +1, 5 unidentified Lucky Papers (left). FIX, REST at
+  the inn, **slot F** `ts307_spies_rested_F`.
+- Haiku: 1 hand-off (the clerics' armour): ANNA right, a right stop on AMBER's cleric sheet (Player 302's (1)).
+
 ## Player 306 (2026-12-18): Treasures, into Yartar (J); trained; the vault
 
 - Lab `~/gbr/player_lab/p306/ts306` (p305's tools, sed'd). Yartar's ECL listing `p306/ecl1_23.txt` (`tools/ecl.py dis
