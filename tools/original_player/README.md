@@ -11472,6 +11472,20 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
+## Player 298 (2026-12-18): Treasures, Leilon (E): rooms 5 and 6 won
+
+- Lab `~/gbr/player_lab/p298/ts298` (p297's tools; fight.py = the shared one, unchanged). New: **`scrlog.py LOG
+  [SECONDS]`**: in the background, every ~0.3 s the screen's text rows that changed, with the time (the foes' turn
+  text fight.py doesn't log; card rule 15). It caught 'GIANT SPIDER STARTS TO COUGH', 'GIANT SPIDER ATTACKS AMBER
+  LANCE', 'HITTING FOR 19 ... IS KILLED'.
+- **Room 5 (4,13)** again from slot E: AMBER's TURN round 1, one MM, won in 3 turns, none hurt; the Potion and 14
+  platinum to SNOOZELEAF. Rest 4:15 there (not a home); **slot F** `ts298_room5_F`.
+- **Room 6 (4,8), second try: won, no damage.** Records (foedump): 4 giant spiders 24 HP AC 4, bite dice 0 (fx 64:
+  most likely the poison), the ELECTRIC SPIDER 24 HP, 2d4, fx [91, 6] at (25,11). Both magic-users' MMs at ELECTRIC
+  first (8 + 16: dead before its turn); Stinking Cloud at (25,11) (MISSILE TOE's; SNOOZELEAF's at 27,11 found no
+  target and aborted); fighters and hammers the rest. The electric spider never acted, so last run's killer is still
+  unseen. No treasure. Rest 7:15 at (4,8); **slot G** `ts298_room6_G`.
+
 ## Player 297 (2026-12-17/18): Treasures, Leilon (E): rooms 1, 2, 4, 5 cleared; the spiders (6) cost SNOOZELEAF, reloaded
 
 - Lab `~/gbr/player_lab/p297/ts297` (p296's tools; fight.py = the shared one, unchanged). New: `takeT.py` (takename.py
