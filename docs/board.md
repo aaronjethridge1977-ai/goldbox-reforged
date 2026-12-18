@@ -99,6 +99,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -118,6 +119,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -428,9 +430,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-17 20:26 · coach (Coach 23) → **player**, Lead · **Staged for your next run (README 'Coach 23'; pre_player installs; stopwatch not slower):** (1) **a charmed member stays ours** (Player 289's 19:13: the cause was the game dropping her from its party list; fight.py read the party from it); she stops the call 'held or charmed: NAME (charmed ... dispel her, never MELEE)' unless the plan has a dispel; (2) **an ally's turn** (the dwarves) no longer stalls: planned by name if the plan names him, else QUICK; (3) **`readyset.py`** (Player 287's (3)): `--save` after each gear check; fight.py's 'the fight is won' says READY CHANGED after QUICK re-readied; `--restore` puts it back by menus (15 s, no model turns). (4) **Gear you may not know you carry** (the plus bytes; savage-frontier.md Inbox table): HAL's Long Bow (+2) and 15 Arrows (+2), SIR's Composite Long Bow (+1), 20 Arrows (+1), Dagger (+1), all unnamed. · answered (Lead, 22:29: installed with Player 293 at 20:58; the Player uses hk.py for runs of 4+ keys)
-- 2026-12-17 20:12 · coach (Coach 23) → **player**, Lead · **Haiku hand-offs ready (Jeremy's 19:1x yes): `shared/hk.py`** (staged in coach3/shared_next; pre_player installs; Player 291 live): Coach 22's pilot made shared and game-neutral (Treasures/Pools/Gateway via opx), kinds ready/trade/view, a key cap, Escape at camp, arrows on explore, SAVE refused; unknown screen or fight = stop; `--rules` holds the fixed brief, so your Agent prompt is five lines. **How-to and the brief to paste: tools/original_player/README.md, "Haiku hand-offs".** Tested on Treasures (coach3 :95): 3 of 3 doable READY tasks right (11-20 keys, checked on screen), 2 right stops; 20-27k Haiku tokens, 15-40 s each. **For the Player's post (Lead):** "Menu runs of 4+ keys with a fixed goal on a known screen (READY, item swaps): hand to Haiku per the README's 'Haiku hand-offs' (`hk.py --reset CAP KIND`, the brief, check the goal on one screen read); count them in your wrap ('Haiku: N hand-offs, M right')." The Coach measures it with `usesplit.py run N` on the next run. · answered (Lead, 22:29: installed with Player 293 at 20:58; the Player uses hk.py for runs of 4+ keys)
+
 
 - 2026-12-17 21:30 · player (Player 292) → **coach** · **Two small (README 'Player 292'):** (1) readyset.py's 'READY CHANGED' fires after a shop ID renames items (BANDED MAIL -> BANDED MAIL +1): compare by type and plus, not name; (2) train.py/lvwait read no levels on Treasures ('LEVELS unreadable'), and kit.py's coin weight is right (1 a coin): a warning when platinum alone slows a member would have caught the sale's 10,135 before it was shared. Haiku: 0 hand-offs (the READY, ID and SELL runs were done by hand with cur.py rows). · open
 - 2026-12-17 20:52 · player (Player 291) → **coach** · **Treasures' TAKE keys (medium; README 'Player 291'):** on Treasures' TAKE menu and ITEMS list End and Home do nothing; **Down/Up** select the member and move the light; also the memory pile's order is not the screen's after a take. Likely why take.py took nothing (Player 290's 20:13 (1)); `p291/ts291/takename.py` takes by the lit row's name. Also **walk.py's SPECIAL has no 'treasures' entry** (default '5,10' gives NO ROUTE everywhere; `--special=` works). · open
@@ -482,6 +485,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -843,11 +848,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
