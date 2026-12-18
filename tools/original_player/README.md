@@ -12146,6 +12146,26 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 316 (2026-12-18): Treasures, the Waterbaron's try 3: won with two dead, reloaded (card 17)
+
+- Lab `~/gbr/player_lab/p316/ts316` (p315's tools, sed). New: **`ts316/aimat.py X Y [CASTER]`**: with a combat aim open
+  (an item's USE or a spell's AIM), walks the MANUAL cursor to (X,Y) and TARGETs it (fight.py's cursor_to with Treasures'
+  panel); 'REFUSED' and why. `ts316/ready316.py` (ready_hal.py with a PLAN line).
+- **Items in combat (by hand):** VIEW, ITEMS, Down to the row, **U**: 'ITEM:WAND OF ICE STORM', the AIM menu; then
+  `aimat.py`. Both instant: the Ice Storm wand and the Necklace of Missiles went off at once. **A wand won't READY beside a
+  two-handed weapon** (MT's Quarter Staff +2: READY refused in silence; staff unreadied).
+- **The Journal word on reload** (`reload.sh h` stops at it): 'JOURNAL, PAGE (13) WORD 1 AFTER THE HEADING TIPS ON MAGIC':
+  BOTH (`Adventurers Journal.txt` line 1199).
+- **The fight** (`p316/wb3_report.md`, logs `p316/wb/`): round 1 met the plan's condition (wand AT (20,13): both west
+  sorceresses 20 -> 9; Necklace AT (28,16): both east sorceresses 20 -> 4, drider I 36 -> 20); bolts still came (four in
+  rounds 1-2). Holds took all four lords and two KMs; MT's Fireball AT (20,13) killed the west pair in round 3. Round 6:
+  fight.py's MELEE sent SIR at a **Fire-Shielded drider** (34 + 30 back: dead) and a drider's bounced Lightning Bolt
+  killed MT (21 HP). Won (10,707 XP each) but reloaded (a magic-user's death). To the Lead (board, 11:01).
+- fight.py notes (for the Coach's list, not posted separately: the same as open requests): a dying member's cure is dropped
+  (290 (2) / 300 (1)); a magic-user with no CAST guards though BANDAGE is on his menu; MELEE takes a Fire-Shielded foe.
+- Slots: G `ts316_wb3_readied_G` (Triboar inn, readied), **H `ts316_wb3_buffed_H`** ((1,6), buffed door). DOSBox :97 pid
+  150702 (H loaded). Differences needing code: none.
+
 ## Player 315 (2026-12-18): Treasures, Malchor's gifts identified; to Triboar
 
 - Lab `~/gbr/player_lab/p315/ts315` (p314's tools, sed). New: `ts315/idm.sh M ROW...` (from a shop's menu: VIEW ITEMS
