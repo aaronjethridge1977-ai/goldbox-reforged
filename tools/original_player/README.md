@@ -11472,7 +11472,7 @@ open
   pid 55028, in slot A at 15,12** (Journal word: page 4 = the PDF's page 3, 4th word after TOWER OF TWILIGHT = EASTERN).
   Haiku: 0 hand-offs (menu runs were 1-3 keys or needed judging). Differences needing code: none.
 
-## Player 300 (2026-12-18): Treasures, the caverns (F): the spider queen beaten
+## Player 300 (2026-12-18): Treasures, the caverns (F) finished; the Smuggler's Dock (G), trained
 
 - Lab `~/gbr/player_lab/p300/ts300` (p299's tools; fight.py = the shared one, no Coach fixes since). `g.py` prints
   nothing this run (use `rows.py`, the game.py reader). `scrlog.py` caught no foes' turn text in the queen's fight
@@ -11522,7 +11522,16 @@ open
   `ts300_captain_won_F` (12,0, full).
 - *Tools:* takename.py reports 'NOT TAKEN' for a second Lucky Paper of one town (they stack: the count doesn't
   rise), though it was taken. `p300/tradepp.sh FROM ROW N` trades N platinum in camp (the TRADE TO light read from
-  the screen's white row). The first ENCAMP key after walk.py ends does nothing (press it twice).
+  the screen's white row). After walk.py ends the first ENCAMP key sometimes does nothing, sometimes works (read the screen before a second E: a second E in camp is EXIT).
+- **Event 16 (15,0): the rope ladder** (YES): 'FRESH AIR!', 'WE MADE IT OUT OF THE CAVERNS!', 'THE PARTY GAINS
+  EXPERIENCE!'; the party stands at **(15,6) S in the Smuggler's Dock (G), GEO 1 block 21** ('A COBBLED STREET IN A
+  TINY VILLAGE BY THE SEA').
+- **G, event 11 (12,10):** the hooded figure; YES, 10 platinum: 'THE DOOR BESIDE WHICH YOU STAND LEADS TO A HIDDEN
+  TEMPLE' and the answer **MASK**. **The Hall of Training (10,9)** ('WOULD YOU LIKE TO TRAIN?' Y): train.py trained
+  **HAL BERD fighter 8** (200 platinum); the rest have no level due. menu_to.py 21 = BEGIN ADVENTURING.
+- **Slot G** `ts300_dock_trained_G` (10,10, 22:20, camp, full). **DOSBox :97 pid 65545, in camp there.** Haiku: 0
+  hand-offs (each menu run was 1-3 keys or needed a lit-row check). The old man (11, (0,0)) not met: off the route.
+  Differences needing code: none.
 
 ## Player 299 (2026-12-18): Treasures, Leilon (E) finished; at Waterdeep's door
 
