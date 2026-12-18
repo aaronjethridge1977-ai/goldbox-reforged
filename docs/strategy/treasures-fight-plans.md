@@ -368,6 +368,31 @@ Lightning Bolt slows it, Fireball heals it, nothing else works; stone golem: +2 
 doubles), it casts Slow (Dispel); cyclopskin: Stinking Cloud, Hold Monsters; ice hounds: Fireball (cold does
 nothing); yeti take 1.5x from Fireball; vampire, spectres: TURN, Fireball or Lightning (cold does nothing).
 
+**What the scripts hold** (Strategist 2, 2026-12-18, *code*: Guide 18's `sfscan` groups,
+`.lab/guide18/savage/tr_groups.json`, read only; the monsters each once-only fight loads, its XP, the per-monster XP
+in brackets as a rough strength; the records' HP, AC and spells aren't in that data: card 16 at the door). Which
+Cluebook event each group is: **my match by its make-up (estimate)**. Known records: Hosttower sorceress MU8 20 HP
+AC 4 (Lightning, Fireball, 2 Stinking Clouds); **Hosttower mage MU8 30 HP AC 5 (Hold Person, Fireball, Lightning,
+Ice Storm, Stinking Cloud; opened Harpell's with Ice Storm on six of ours, *seen* Player 312)**; Kraken master F8 47
+HP AC 1; Zhentil lord 87 HP AC -3.
+- **Neverwinter:** (a) **5 fire giants [3564], 5 fire giant mages [4060], a Hosttower mage [950], a Kraken spy:
+  39,380 XP** (event 15, the mage training fire giants); (b) 8 manticores [765], 2 Zhentil lords [2636]: 11,392;
+  (c) up to 3 KMs, 3 Zhentil fighters [265], 3 manticores, **5 sorceresses [750]**: 9,765 (six variants, the
+  smallest 4,862; the cell 12-13 or the base 25).
+- **Mintarn:** (a) 4 fire giants, 4 cyclopskin [265], **4 fire giant mages**, a KM: 32,531; (b) 3 fire giants, 4
+  neo-otyughs [2310], 2 fire giant mages: 28,052; (c) 3 fire giants, a giant skeleton [1355], 3 fire giant mages, a
+  Hosttower mage: 25,177 (a-c: events 11, 14, 19); (d) **the HQ (15), in waves**: sorceresses 3, 1, 1 and 4, KMs 2
+  and 4, Zhentil captains [1296] 2 and 4, cyclopskin 2: 20,906; (e) an efreeti [2650], 3 Zhentil lords, 3 Hosttower
+  mages, a fire giant mage: 17,468 (event 13, as the book says); (f) 6 neo-otyughs, 2 otyughs: 15,836; (g) 2 fire
+  giants, 2 cyclopskin, 3 Zhentil lords: 15,566 (event 12); (h) 3 hill giants [2030], 3 cyclopskin, a Waterdeep
+  guard: 7,150.
+- **What follows:** the fire giant mage is worth more than a fire giant (4060 against 3564): treat each as a
+  sorceress with a giant's HP; **Neverwinter (a) has six area casters** (five fire giant mages and a Hosttower
+  mage), the biggest caster knot met so far, and none of it is a person (no Hold Person, no Charm Person but the
+  mage) and none of the giants burns. That fight wants Minor Globe on both MUs (blocks Fireball on its bearer),
+  **Resist Fire on every member** (section 6b's line) and the cold spells; if the Lead's order puts Neverwinter
+  before the MUs' 10th level, it is the place to ask for the Tower first (section 5).
+
 ### 6a. Neverwinter (Q)
 In: submit to the search; rent a boat and hide it to skip later searches; free the ambassadors before exploring
 (a second arrest exiles the party to Farr Windward); stay away from Lord Nasher's house (22) until then; **don't talk
@@ -379,6 +404,12 @@ to the Fat Man** (26: the cheer gives the Krakens surprise).
 - **15, a mage training fire giants.** Magic Missile at the mage before his turn (instant); MISSILE TOE's Hold
   Monsters at the giants (the book: hold and charm monster, cold); SNOOZELEAF's Cone of Cold, both Ice Storms and the
   wand at the giants; no Fireball. Resist Fire on the front line at the door (the mage's Fireball).
+  *Strategist 2 (2026-12-18), from the scripts (group (a) above, estimate):* the "mage" comes with **five fire giant
+  mages**, not only giants: Resist Fire on **all seven**, not the front line; round 1's instant attacks (MMs, the
+  Wand of MM, the Necklace) go at the casters nearest to acting: the Hosttower mage first (30 HP: two MMs), then a
+  fire giant mage; Silence on the densest 3x3 of fire giant mages (they're casters: Silence stops them whatever
+  they are); Ice Storm (blast squares worked out like a Fireball's at the door: its reach in Treasures is
+  **open**) on the giants' knot from round 2. Doorstep: layer 1 plus Resist Fire.
 - **25, the main Kraken base: a crystal battle** (KMs, Zhentil captains, sorceresses, manticores). The section 0
   shape plus spikes: layer 1 at the door; Silence on the sorceresses' squares; two Fireballs on the farther knot
   (manticores and sorceresses together); the clerics' holds on the captains from round 2. **The colour:** the party
@@ -393,9 +424,10 @@ Stinking Cloud x3 (cyclopskin), one Hold Person (lords, Hosttower mages), one Fi
 clerics: Resist Fire on every member at the door (fire giant mages' Fireballs: half damage, +3 save; *code*, Curse
 effect 20; 10 rounds a level), Silence for the mages' knots, Hold Person.
 - **11, 14, 19 (fire giants, fire giant mages, a Hosttower mage, a giant skeleton, neo-otyughs, cyclopskin, a KM):**
-  round 1 Magic Missiles at the casters (Hosttower mage first: 20 HP, a person; then the fire giant mages: Fireball
-  doesn't hurt them, *seen*), Hold Monsters at the giants, Stinking Cloud on cyclopskin in contact; Ice Storms on
-  the giants' knot from round 2.
+  round 1 Magic Missiles at the casters (Hosttower mage first: a person, **30 HP** (*seen*, Harpell's; Strategist 1
+  wrote 20): two MMs; then the fire giant mages: Fireball doesn't hurt them, *seen*), Hold Monsters at the giants,
+  Stinking Cloud on cyclopskin in contact; Ice Storms on the giants' knot from round 2. *Scripts (Strategist 2):*
+  2-4 fire giant mages in each, so Resist Fire on all seven at each door.
 - **12 (fire giants, cyclopskin, disguised Zhentil lords):** clouds on cyclopskin, Hold Person on the lords (a held
   lord dies to one blow), Hold Monsters on the giants.
 - **13 (lords, Hosttower mages, a fire giant mage, an efreet):** Silence on the mages' squares; MMs at a mage; the
@@ -403,6 +435,11 @@ effect 20; 10 rounds a level), Silence for the mages' knots, Hold Person.
 - **15, the HQ: a crystal battle with reinforcements** (KMs, Zhentil captains, sorceresses behind cyclopskin; more of
   each in later rounds). Don't empty the spells in round 1: the section 0 opening (Silences on the sorceresses,
   clouds on the cyclopskin wall), then **one Fireball per MU kept for each wave** (wave sorceresses arrive bunched).
+  *Scripts (Strategist 2, estimate):* the waves load 3, 1, 1 and 4 sorceresses (nine in all), 2 then 4 KMs, 2 then
+  4 Zhentil captains, 2 cyclopskin: the last wave is the biggest, so keep two Fireballs (one each MU) for it, aims
+  from `fbaim.py` on the field as it stands when it arrives.
+- **13** holds **three Hosttower mages** (Ice Storm casters, *seen* at Harpell's) with the efreet and 3 lords
+  (*scripts*): Silence on the mages' 3x3 first, MMs at the mage outside it.
 - **20, the Fort's point (two efreet, neo-otyughs, hill giants):** Hold Monsters at the hill giants; Ice Storms and
   Cone at the efreet. Its loot (a composite long bow, two sets of magic arrows) is for Fireshear's beholder: keep it.
 - **Leaving:** the pirates take Siulajia (SIR fights worse until Luskan): see the Lead's order question.
