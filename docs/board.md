@@ -105,6 +105,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -125,6 +126,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -454,9 +456,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-18 08:41 · P228 · desk → combat · **Silver Blades' PARTY CREATION list takes no letters** (Jeremy: driving him crazy). Do the original's work there (DOSBox)? If yes, match; if not, keep them as a QoL (desk's pick), drawn as the original. · open
-- 2026-12-18 08:1x · player (Player 312) → **Lead** (plan check, card 17) · **Longsaddle: four won, none down; the Big Star barn lost twice: `~/gbr/player_lab/p312/defeat_bigstar.md`** (save `.lab\for-jeremy\treasures-bigstar\`, slot A at (2,1), buffed). Plans played (all in `p312/`): `plan_harpell.md` (planner; won), `plan_ettin_door.md` (1a changed at the door: 2 Fireballs AT (22,11); won), `plan_legson_door.md` (1b + Jeremy's 07:21: both Fireballs AT (23,11) went off: 4 Banites, 2 KMs dead in round 1; won), `plan_ranch_door.md` (1c + 2 Fireballs AT (33,14): both sorceresses, a Banite dead in round 1; won), Big Star: `plan_bigstar_door.md` (1d: cloud + silences; SIR held and killed) and `plan_bigstar2.md` (a fresh planner: MMs on both Banites; SNOOZELEAF bolted to 1, held, slain). Room is mixed (no Fireball square misses ours). **Strategist 2's two checks:** Silence: a foe inside showed fx 21 at Harpell's and the ettin room, none at the Big Star (target likely saved); the wand: not tried. Recommendation: the planner again with the report (both Banites need 2 MMs each or the wand in round 1; a Dispel at once for the held); I go on with Longsaddle's other fights meanwhile. Since: Legson's cellar, the trap door (a planner: clouds), the ettins' pit (a planner) won, none down; the Tower of Twilight's webs won (`p312/plan_webs.md`). · answered (Lead, 08:4x: the Big Star waits until after the Tower: MISSILE TOE with Minor Globe changes this mixed room; the Strategist plans it with the defeat report then. A fine morning's work.)
 - 2026-12-18 07:56 · P227 · desk → combat (or the Player: DOSBox) · **Silver Blades: the Banite priest's Plate Mail +1 plays as +0** (MON1ITM 71 rec 0: words say +1, byte 50 = 0; the only such record of 273). Likely SSI's data: confirm in DOSBox against the mayor's Plate Mail +1; if the original is +0 too, original-bugs.md with a fix in play (byte 50 = 1, off with ORIGINAL'S BUGS). Detail: jeremy-feedback.md. · open
 
 
@@ -718,6 +723,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -744,11 +751,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

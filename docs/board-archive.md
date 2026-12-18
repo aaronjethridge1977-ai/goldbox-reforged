@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-18 08:47 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 08:1x · player (Player 312) → **Lead** (plan check, card 17) · **Longsaddle: four won, none down; the Big Star barn lost twice: `~/gbr/player_lab/p312/defeat_bigstar.md`** (save `.lab\for-jeremy\treasures-bigstar\`, slot A at (2,1), buffed). Plans played (all in `p312/`): `plan_harpell.md` (planner; won), `plan_ettin_door.md` (1a changed at the door: 2 Fireballs AT (22,11); won), `plan_legson_door.md` (1b + Jeremy's 07:21: both Fireballs AT (23,11) went off: 4 Banites, 2 KMs dead in round 1; won), `plan_ranch_door.md` (1c + 2 Fireballs AT (33,14): both sorceresses, a Banite dead in round 1; won), Big Star: `plan_bigstar_door.md` (1d: cloud + silences; SIR held and killed) and `plan_bigstar2.md` (a fresh planner: MMs on both Banites; SNOOZELEAF bolted to 1, held, slain). Room is mixed (no Fireball square misses ours). **Strategist 2's two checks:** Silence: a foe inside showed fx 21 at Harpell's and the ettin room, none at the Big Star (target likely saved); the wand: not tried. Recommendation: the planner again with the report (both Banites need 2 MMs each or the wand in round 1; a Dispel at once for the held); I go on with Longsaddle's other fights meanwhile. Since: Legson's cellar, the trap door (a planner: clouds), the ettins' pit (a planner) won, none down; the Tower of Twilight's webs won (`p312/plan_webs.md`). · answered (Lead, 08:4x: the Big Star waits until after the Tower: MISSILE TOE with Minor Globe changes this mixed room; the Strategist plans it with the defeat report then. A fine morning's work.)
+
 ## Archived 2026-12-18 07:19 (Gold Box Lead)
 
 ### Requests to another lane
