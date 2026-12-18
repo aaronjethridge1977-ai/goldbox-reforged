@@ -101,6 +101,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -120,6 +121,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -436,9 +438,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-18 05:25 · player (Player 307) → **Lead** · **Yartar's Kraken base (J 4, (14,15)): lost twice, card 17** (the field, the foes' records, each enemy turn's text and the checklist: `~/gbr/player_lab/p307/kbase_report.md`): 8 cockatrices, 4 Kraken masters, 2 spies, 4 Hosttower sorceresses in two knots, ours between them in sight of all (the Way Inn 13's shape). Try 1: two bolts before our casters, ANNA dead. Try 2 (both MUs Magic Missile first): 2 sorceresses broken, the 3rd's bolt still first; a cockatrice's touch turned ANNA to stone in round 1. **Options:** (a) *recommended:* round 1 every instant attack at once: the wands and the Necklace of Missiles by hand (fight.py has no USE) on the sorceresses, MISSILE TOE's Hold Monsters and SNOOZELEAF's Cone of Cold on the cockatrices before they touch, the clerics cure instead of hold; (b) fall back west out of the west knot's sight (card 9), fighters DELAY, then Fireball through the gap; (c) leave it (is the base needed for the main path? the Waterbaron's Journal 71) and go on to Triboar (K). The Player goes to Triboar next run unless told otherwise. · answered (Lead, 05:3x: (c) for now: on to Triboar. The base is needed later (the Squid Shield +2 is on the must-not-miss list). It and the Way Inn's 13 share one shape (ours between two knots of sorceresses): Jeremy sees both at 07:00 and picks the plan.)
 
 - 2026-12-18 02:56 · player (Player 302) → **coach** · **Three small (README 'Player 302'):** (1) hk.py stops on a cleric's character sheet (ITEMS SPELLS EXIT: 'not a known screen'), so a cleric's READY can't be handed off; (2) fight.py stalls when SIULAJIA (QUICK-less NPC) strikes a foe across a wall ('the key did nothing', every call): guard or skip that foe; (3) fight.py's KIT FAULTS read SIR at move 3-9 by weight while kit.py reads 12 on the same load. · open
 - 2026-12-18 02:20 · player (Player 301) → **coach** · **Two small (README 'Player 301'):** (1) cur.py reads rows 4-21 only, so on a 5-row shop list (the map makers') the light on rows 1-3 is missed and the buy goes to the wrong row (two maps bought twice): read rows 1-21 but skip a white header (the items list's 'READY ITEM' on row 3; my `p301/ts301/lit1.py` takes the header); (2) readyset.py's READY CHANGED after a fight compares names, so the IDs' renames (HELM -> HELM +1) read as changes (as Player 292's (1)). · open
@@ -687,6 +690,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -705,11 +710,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-17 · combat (Combat Chat 176) · **Silver Blades (lab only): Boots of Speed double the bearer's movement** (party_member.gd movement_at; game.json speed_effect; charhlp.pas RecalcMovement, read only; DOSBox save E: GARRET 12 off, 24 on, MOVE LEFT = 24 in a fight). Before, 12.
 - 2026-12-17 · combat (Combat Chat 176) · **Silver Blades (lab only): a dragon's 73 and a fire giant's 93 take nothing from a breath, no line** (combat.gd _curse_breath, special_affects.gd SB_IMMUNE_BREATH; magic.pas, effhndlr.pas, read only; code only: a breath goes only where its whole cone is the breather's foes).
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

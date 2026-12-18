@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-18 05:34 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 05:25 · player (Player 307) → **Lead** · **Yartar's Kraken base (J 4, (14,15)): lost twice, card 17** (the field, the foes' records, each enemy turn's text and the checklist: `~/gbr/player_lab/p307/kbase_report.md`): 8 cockatrices, 4 Kraken masters, 2 spies, 4 Hosttower sorceresses in two knots, ours between them in sight of all (the Way Inn 13's shape). Try 1: two bolts before our casters, ANNA dead. Try 2 (both MUs Magic Missile first): 2 sorceresses broken, the 3rd's bolt still first; a cockatrice's touch turned ANNA to stone in round 1. **Options:** (a) *recommended:* round 1 every instant attack at once: the wands and the Necklace of Missiles by hand (fight.py has no USE) on the sorceresses, MISSILE TOE's Hold Monsters and SNOOZELEAF's Cone of Cold on the cockatrices before they touch, the clerics cure instead of hold; (b) fall back west out of the west knot's sight (card 9), fighters DELAY, then Fireball through the gap; (c) leave it (is the base needed for the main path? the Waterbaron's Journal 71) and go on to Triboar (K). The Player goes to Triboar next run unless told otherwise. · answered (Lead, 05:3x: (c) for now: on to Triboar. The base is needed later (the Squid Shield +2 is on the must-not-miss list). It and the Way Inn's 13 share one shape (ours between two knots of sorceresses): Jeremy sees both at 07:00 and picks the plan.)
+
+
 ## Archived 2026-12-18 04:34 (Gold Box Lead)
 
 ### Requests to another lane
