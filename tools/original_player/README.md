@@ -11942,3 +11942,31 @@ open
   jammed, and bolts reached (30,8) behind the wall. Reloaded I both times.
 - Slots: G `ts308_triboar_gate_G` (Triboar's gate (15,9)), H `ts308_passage_H` (5,0), I. **DOSBox :97 pid 107164,
   slot I loaded (the inn).** Haiku: 0 hand-offs. Differences needing code: none.
+
+## Player 309 (2026-12-18): Treasures, the difficulty level; Longsaddle (L): the market won
+
+- Lab `~/gbr/player_lab/p309/ts309` (p308's tools; shared fight.py unchanged). Notes in `p309/notes/`: `ecl25.txt`
+  (Longsaddle's ECL, block 25), `longsaddle_map.txt` (walls, event bytes, raw bytes).
+- **The difficulty level (the Lead's ask): VETERAN.** ALTER, LEVEL lists NOVICE SQUIRE VETERAN ADEPT CHAMPION with no
+  mark; the party file `SAVGAM?.PTY` byte 38 holds it (1 NOVICE .. 5 CHAMPION; a 0-based copy elsewhere in memory);
+  each pick seen live; 3 in all 90 saves in p309/saves. Left at VETERAN.
+- **Kit:** SNOOZELEAF carried 140 darts (5 encumbrance each: 957, movement 9; kit.py said 12, Coach 302 (3)): HALVE,
+  drop 70 (TRADE failed silently: MISSILE TOE and SIR hold 16 items, the list's limit, no message): 607, movement 12.
+- **Triboar to Longsaddle:** Triboar's west gate (0,10) W; `OVCOST=safe ovstep.py 10,11`: 7 steps (8 hours each, no
+  encounter) to ENTER LONGSADDLE? YES: (5,15) N.
+- **Longsaddle (ECL1 block 25):** event bytes 0-35 by the ON_GOTO at 0x8168, 122-127 by the one at 0x81E3 (byte - 122):
+  122 (1,15) the barn (cockatrices, harpies, griffons: monsters 49, 9, 8); 123 (3,8) the ettins' trap door (8 ettins);
+  124 (3,1) the Big Star barn (4 KM, a spy, 4 sorceresses 114, 2 of 7); 125 (10,1) Legson's cellar (9 harpies);
+  126 (15,12) the trap door (5 of 49, 5 harpies); 127 (7,12) **the market** (4 Kraken masters, a Kraken spy; only
+  06:00-14:59; its flag [019C] is set before ATTACK/FLEE: fleeing loses it). Index 28 (3,7) hell hounds (only before
+  the market); 29 (4,5) ranch house (6 KM, 118, 2 of 7, 2 sorceresses); 30 (14,10)/(13,11) Legson's ranch (4 KM, 6 of 7,
+  a spy); 32 (2,2)/(1,3) the ettin room (2 ettins, 2 KM, 4 sorceresses); 16 (9,4)/(9,5) Harpell's mansion (2 margoyles 98,
+  2 of 7, 118, 16); 31 (13,0) the bound rancher; 11 (8,7) the inn (1 platinum; REST anywhere else is refused).
+  **Every ranch fight waits for the market** (sub 0x930F: before it, 'WELCOMED BY ITS OWNER'); each barn waits for its ranch.
+- **The market won, none down** (Hold Person on the masters, Magic Missiles at the spy; 15 turns): 52 platinum, 2 Lucky
+  Papers of Longsaddle (AMBER), 2 Long Swords +1 and a Short Sword +1 (ANNA, to sell); LEFT: 4 Banded Mail +1, Leather +1,
+  2 Long Swords +1, plain shields and helms (no room: most members at 16 items). Journal 35.
+- readyset.py's 'READY CHANGED' after the fight was a stale set (saved 02:50, before Player 308's Boots and plate):
+  `--save` run; the set now matches. Inn rest (SIULAJIA pays: WHO WILL PAY? lit on her), **slot A**
+  `ts309_market_rested_A` (the inn (8,7), 11:35, rested). Slot J `ts309_longsaddle_gate_J` (the gate (5,15), 01:55).
+- DOSBox :97 (pid 107164) has the game at the inn's camp (slot A's state). Haiku: 0 hand-offs. Differences needing code: none.
