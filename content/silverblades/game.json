@@ -108,6 +108,7 @@
 		"4": [18],
 		"5": [97]
 	},
+	"automap_stitch": {"GEO1.DAX:32": {}}, "_automap_stitch": "P232 (Jeremy 2026-12-19: one stitched RUINS map; Combat 179): the ruins fold onto GEO1 block 32 (its doors jump across the block while the place line moves one square, main 266's sweep), so the automap keeps the walked squares by the place line's square (status_cells) and draws them there (automap.gd).",
 	"status_cells": {"x": "0x4AFD", "y": "0x4AFE", "facing": "0x4AFF", "no_hide": true}, "_status_cells": "The place line's square and facing from script cells (main chat 259; Talonius' Silver Blades charhlp.pas PrintPositionAndTime, read only; main.gd _shown_square / _shown_facing): the game's 0x4CFD (255: the party's own square), 0x4CFE, 0x4CFF (Curse's game-won and picture-tint cells). DOSBox: save E with the cells poked, 12,34 S and 7,34 E; save G (ECL1.32) 43,36 E. no_hide: the square shows with 0x4BFB set (Silver Blades' line has no such test; Pool and Curse hide it).",
 	"program_arms": [
 		0,

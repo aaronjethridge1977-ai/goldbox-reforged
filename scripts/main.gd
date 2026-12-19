@@ -298,6 +298,12 @@ func _ready() -> void:
 			or _sheet.visible or _combat.visible or _treasure.visible or _camp.visible \
 			or _temple.visible or _party_menu.visible or (_start_menu != null and _start_menu.visible) \
 			or (_ending != null and _ending.visible))
+	# P232 (Combat 179): the automap's stitched areas (game.json automap_stitch) read the zone cell and the place line's
+	# cells; `settled`: only while no script runs (else -1).
+	_automap.read_cell = func(addr: int, settled: bool) -> int:
+		if settled and (_busy or not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE]):
+			return -1
+		return _vm.read_var(addr)
 	add_child(_automap)
 	_game_path = GameData.find_game_path()
 	if _game_path == "":
