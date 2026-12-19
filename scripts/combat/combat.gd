@@ -2255,7 +2255,9 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		t["speed_ac"] = true
 	a.erase("speed_ac")          # the attacker's record is worked out again after its attack (MakeAttack)
 	var how := " (FROM BEHIND)" if behind and not stab else ""
-	var verb := "BACKSTABS" if stab else "ATTACKS"
+	# The backstab's word has its dashes in all three games (GAME.OVR's "-Backstabs-" in Pool's, Curse's and Silver's;
+	# seen in Silver Blades' DOSBox, Combat Chat 181: "DURGIN / -BACKSTABS- / BC TROOPER / HITTING FOR 64").
+	var verb := "-BACKSTABS-" if stab else "ATTACKS"
 	a["hits"] = 0     # the slot hit counts start at each attack call (GAME.OVR 0x13C14)
 	while a.attacks > 0 and not t.down:
 		a.attacks -= 1
@@ -2594,11 +2596,30 @@ func _can_backstab(a: Dictionary, t: Dictionary) -> bool:
 		var body := _body_armour(am)
 		if body != null and body.type != LEATHER_ARMOUR:
 			return false
-	if am.weapon != null and not am.weapon.type in BACKSTAB_WEAPONS and not (curse and am.weapon.type == 97):
+	# Silver Blades (game.json backstab_weapons, backstab_adjacent; Talonius' Silver Blades cbtacts.pas IsBackstab, read
+	# only): its own item types (none, 3, 4, 17-19) and the backstabber adjacent; as Curse's otherwise. DOSBox (Combat
+	# Chat 181, save J's commander fight, a BC TROOPER's facing and flank count poked): DURGIN in plate mail with a long
+	# sword (type 18) -BACKSTABS- twice (64, 48).
+	var own: Array = GameData.game().get("backstab_weapons", [])
+	if am.weapon != null and not own.is_empty():
+		if not own.any(func(x): return int(x) == am.weapon.type):
+			return false
+	elif am.weapon != null and not am.weapon.type in BACKSTAB_WEAPONS and not (curse and am.weapon.type == 97):
 		return false
 	if curse and int(t.get("fp", 1)) > 1:
 		return false
+	if GameData.game().get("backstab_adjacent", false) and _pair_range(a, t) >= 2:
+		return false
 	return int(t.received) > 1 and face_dir(a, t) == int(t.dir)
+
+
+## The least range in squares between two combatants' cells (the original's CalcDistance).
+func _pair_range(a: Dictionary, b: Dictionary) -> int:
+	var best := 1 << 30
+	for p in cells(a):
+		for q in cells(b):
+			best = mini(best, range_between(p, q))
+	return best
 
 
 ## The readied item in the body-armour slot (START.EXE 0x1847 sets record +0xD4 in list order: the last).
