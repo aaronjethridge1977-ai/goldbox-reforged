@@ -59,6 +59,8 @@
 	"struck_attacks_reset": "lower",
 	"curse_caster_level": "silver",
 	"add_replaces_timed": "raise",
+	"curse_enlarge": "silver",
+	"enlarge_words": "IS ENLARGED",
 	"backstab_curse": true,
 	"backstab_weapons": [3, 4, 17, 18, 19],
 	"backstab_adjacent": true,

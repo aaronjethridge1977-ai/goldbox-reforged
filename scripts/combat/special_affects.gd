@@ -343,15 +343,25 @@ static func blocks(m: PartyMember, type: int, roll_d100: Callable, spell_level: 
 
 ## Curse's Enlarge (content game.json "curse_enlarge"; Talonius' Curse magic.pas SpellEnlarge and fxengine.pas
 ## AdjustForNewStrength, read only; Combat Chat 94): the new Strength from the caster's level (1-6: 18 with 0, 1, 51,
-## 76, 91, 100 percent; 7-11: 19, 20, 21, 22, 22; 12 or more: 18/00), else Pool's `v`.
+## 76, 91, 100 percent; 7-11: 19, 20, 21, 22, 22; 12 or more: 18/00), else Pool's `v`. Silver Blades (curse_enlarge
+## "silver"; Combat Chat 181, seen: NESSA's mage level poked to 12 at save J's commander fight, her Enlarge on herself
+## left effect 12 with strength byte 123, i.e. 23; magic.pas SpellEnlarge's last case): any other level (12 or more,
+## or 0) gives 23.
 static func enlarge_target(lvl: int, v: Vector2i) -> Vector2i:
-	if not GameData.game().get("curse_enlarge", false):
+	var mode = GameData.game().get("curse_enlarge", false)
+	if not mode:
 		return v
 	if lvl >= 1 and lvl <= 6:
 		return Vector2i(18, [0, 1, 51, 76, 91, 100][lvl - 1])
 	if lvl >= 7 and lvl <= 11:
 		return Vector2i([19, 20, 21, 22, 22][lvl - 7], 0)
-	return Vector2i(18, 0)
+	return Vector2i(23, 0) if str(mode) == "silver" else Vector2i(18, 0)
+
+
+## Enlarge's line (game.json enlarge_words; Pool's and Curse's IS STRONGER, Silver's IS ENLARGED: Combat Chat 181,
+## c181scen.log row 148; Silver's AddEffectWithMessage with the effect's name).
+static func enlarge_words(id: int) -> String:
+	return str(GameData.game().get("enlarge_words", "IS STRONGER")) if id == 12 else "IS STRONGER"
 
 
 ## Does Curse's Enlarge do nothing on `m` ("IS UNAFFECTED")? (Also Strength's and Giant Strength's test, Combat Chat 98:
