@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: the rubble room's bulettes won, none down
+## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: all five set fights won, none down; to Farr Windward, Ougo joined
 
 - Lab `~/gbr/player_lab/p325/ts325` (p324's tools, sed); `ts325/rl.sh LETTER`: one reload, prints the Journal heading
   and word asked and the answer from any `p3*/notes.md` (UNKNOWN: reload again). Fight folders `p325/f1` (wanderers),
@@ -12191,6 +12191,20 @@ open
   Image, Prayer, Bless; slot C buffed; the start was identical). **Won in round 2, no damage:** Fireballs AT:31,11 and
   AT:32,12 killed 6 of 7 in round 1 (ours at d2 >= 18); Silences; MMs on the last shaman. 1,552 XP each, 48 pp left.
   **All five tunnel flags set; slot D `ts325_tunnels_done_D` (5,11), 10:58.**
+- **The way to Farr Windward (ECL1 27, `p325/ecl/ecl1_27.txt` 8330):** step W onto (0,1) (the sign 'TO FARR WINDWARD,
+  PROCEED AT YOUR OWN RISK', event 31), then **step W again from (0,1)** (MOVE, Up): [002D]=159 and facing 3 load ECL
+  47; three days' walk, then Farr Windward's map at (15,1). Event 28 at (3,3) (the office) is already done ([01DC]).
+  Orlumbor's slot E `ts325_before_farr_E` is at (1,1).
+- **Farr Windward (ECL1 47, `p325/ecl/ecl1_47.txt`; event index = byte & 127, the fight list = (byte & 127) - 124):**
+  7 the Farrther Inn's sign (7,5), 8 its desk (8,5) facing E: 'WHO WILL PAY?' opens on the last member (OUGO, no money:
+  'doesn't have enough', pushed back): **Up x7 to SIR, then S**; after paying, a camp REST at (8,5) held 8.5 h. 22
+  **Ougo's house (7,13): ACCEPT** (NPC_ADD 122; he joins as the 8th, cleric 8). Fights: F2 (11,1) (5,4) (8,9) (4,13) the
+  robed men and sorceress (skipped: [01E3] set, the temple won); **F3 (9,4) (door (8,4) E) and F4 (5,8) (door (4,8)
+  E): 8 great margoyles + 4 city guards each; the first gives the spies' files, the second the brand** ([01E5]=1, then
+  Haalbok); F5 (12-14,0-1) a broken floor and 5 of monster 1. A wandering ogre band (4 ogres, 2 shamans, 3 ogre mages)
+  met at (13,3) held SIR, ANNA and SNOOZELEAF with Hold Person in round 1; ANNA fell dying beside free ogres: reloaded E.
+  Slots F `ts325_ougo_F` (7,13), G `ts325_farr_rested_G` (8,5) rested, **H `ts325_office_door_H` (8,4)** the door to F3:
+  scouted (`p325/f8/context.md`, `foes_scout.txt`, `terrain_scout.txt`); not yet played.
 
 ## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
 
