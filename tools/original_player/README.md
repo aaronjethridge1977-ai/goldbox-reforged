@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 326 (2026-12-18): Treasures, Farr Windward: the secret office (F3) won, none down
+## Player 326 (2026-12-18): Treasures, Farr Windward F3, F4, Ougo's plan, the Port Llast pirates: all won, none down
 
 - Lab `~/gbr/player_lab/p326/ts326` (p325's tools, sed); fight folder `p326/f1` (`plan.md` try 1, `try1.md` what
   happened, `plan2.md` the re-plan, both by fresh planners). New: `ts326/lit4.py ROW` (the lit item row, skipping the
@@ -12179,6 +12179,23 @@ open
   (15,1): days of corridor, out at Orlumbor (0,1) (slot J `ts326_farr_exit_J` at (15,1)). The tunnels back (43 steps)
   met nothing. **(11,3) the castle: Ougo springs to life and brands Tulgar Wrighttson (journal 43); 'Farr Windward
   shall be a free town'; the party gains experience.** Slot A `ts326_castle_done_A` (11,4).
+- **6e Port Llast:** the Orlumbor ship to Neverwinter (05:00-07:59 sailings, 175 pp; Jagaerda leaves at the mainland
+  trip), overland to Port Llast; the tour desk (event 17, 09:00-16:00, 50 pp) -> 'STAY WITH THE SHIP' -> the bridge
+  (7,8): YES rights the ship (slot C `ts326_portllast_C` (15,7)). On the ship a camp REST starts the boarding (ECL1 29
+  0x80A0 -> 0x81FC). Notes: `p326/f4/context.md`.
+- **The pirate boarding (`p326/f4`):** three waves on a timer (22 pirates now; captains + 2 sorceresses in round 2;
+  8 Hosttower mages in round 3). **Try 1 lost** (`f4/try1.md`): fight.py spent the delayed self-casts (Minor Globe,
+  Mirror Image, Prayer) without effect, and HAL (no HOLD) walked out of the pocket into the mages' sight: Ice Storms and
+  Lightning put HAL and ANNA down. **Try 2 won, none down** (fresh planner `f4/plan2.md`; slot E buffed): the pocket
+  (25-28,11-12) held at its 3-square mouth (HAL, SIR, ANNA) until every pirate and captain was dead; **the 10 casters
+  stayed idle behind the walls the whole time while none of ours was in their sight.** Then `f4/sight2.py` (squares no
+  caster sees, and the aims that hit most): the two mages stepped by hand to unseen squares ((25,9), (25,10), then
+  (22,9), (23,8)) and cast Fireball AT:19,10 x2 (fight.py's aim fell back to (18,10): no LOS to 19,10), AT:20,12, and
+  a wand on the last. **When every foe is dead the game asks 'CONTINUE BATTLE? YES NO' each round: NO ends it.** 7,988
+  XP each; 22 gems, 172 pp (pirate gear left). Slot D `ts326_pirates_won_D` (bridge).
+- **Home:** the ship counts 25 steps on deck ([01CA]); then 'a cheering crowd' (journal 56), out at (4,13) (tours
+  cancelled). **The First Captain's house (15,12)** (event 26, needs the win): 18 gems and a plate mail (TAKE refused
+  it; left). Slot E `ts326_llast_reward_E` (14,12) 14:08.
 
 ## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: all five set fights won, none down; to Farr Windward, Ougo joined
 
