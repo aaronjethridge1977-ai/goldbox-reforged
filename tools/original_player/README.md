@@ -12872,6 +12872,24 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 342 (2026-12-19): Treasures, Bjorn's Hold door room lost twice (card 17): defeat report to the Lead
+
+- Lab `~/gbr/player_lab/p342` (p341's, sed); `p342/buff.sh` (the door's buffs in one call: PfE x8, Mirror + Globe on MT/SN,
+  Prayer, Bless; campcast says MISSED for the self spells, fx.py shows them on). Fight folder `p342/f2` (try2.md, fight.log, run*.out).
+- **Party order sets the start squares** (*seen*): ENCAMP ALTER ORDER, light a member, SELECT, Up/Down moves him, PLACE. Slots 1-6
+  land on (27,13) (28,13) (26,13) (29,13) (28,14) (29,14) here; HAL and SIR as 5-6 start one step from the gap. Slot G
+  `ts342_door_order_G` (p342/saves): at (7,11), reordered, unbuffed.
+- **Dispel Magic is an area** (*seen*): aimed at the empty (28,14) it freed ANNA (held) and stripped her PfE and Bless and MT's Mirror
+  at (29,13); HAL at (29,15) stayed held.
+- **SN's Wand of Ice Storm** (instant) did 12-18 a figure at (24,10) against the Necklace's last charge's 7.
+- **Try 2** (`p342/plan_blackrobes2.md`): 3 starts; start 1 (a mage's Hold Monsters held ANNA + HAL first) and start 2 (Slay
+  Living killed MT) missed round 1 and restarted; start 3 met it, SN's Fireball killed the 4 mages in round 2, then a south
+  spy's **Slay Living killed HAL on the gap**: loss 2. Played on to learn: the north all dead, 3 masters + 1 spy of the arrivals
+  dead; SIULAJIA died in the gap; spy 11's Hold Person held SIR, a master killed him. fight.py's MAGIC MISSILE@SPY took
+  the helpless north spies, not the casting south ones. Fireball AT (27,17) was refused (bodies inside) and fell back to (28,19)/(32,18).
+- **Defeat report** `p342/defeat_doorroom.md`; saves in `.lab\for-jeremy\treasures-bjorn-doorroom\` (G and F). A skip would be the
+  2nd in a row (W15): posted to the Lead, play stopped.
+
 ## Player 341 (2026-12-19): Treasures, Aurilssbaarg done; Bjorn's Hold reached and listed; its door room lost once
 
 - Lab `~/gbr/player_lab/p341` (p340's, sed). ECL1 36 listed: `p341/ecl/ecl1_36_pools.txt`, `ecl36_sum.txt`, `bjorn_map.txt`,

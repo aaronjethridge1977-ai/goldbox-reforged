@@ -104,3 +104,4 @@ time	run	game	event	area	detail	usage7d
 2026-12-19T13:46:49-05:00	p340	treasures	start	Y Ice Peak	by the Fireshear dock's ship (free passage), arrived (2,15) N; slot I ts340_icepeak_arrive_I	8
 2026-12-19T13:59:31-05:00	p341	treasures	won	Aurilssbaarg sorceress+7 ice hounds	1st try, none down; planner p341/plan_sorceress.md	9
 2026-12-19T14:20:01-05:00	p341	treasures	lost	Bjorn's Hold door room (black-robes 1)	try 1: ANNA down after fight.py walked her into the masters; reload F	9
+2026-12-19T14:53:56-05:00	p342	treasures	lost	bjorn door room	try 2 (loss 2 of 2): north won, HAL slain by Slay Living; defeat report p342/defeat_doorroom.md	9
