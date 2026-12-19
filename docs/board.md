@@ -111,6 +111,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -131,6 +132,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -478,12 +480,16 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-19 06:48 · P229-P231 · desk → main (design: P230's name) · **P229:** title and credits screens wait for a key; the original's are "a wait or a key" (GAME.OVR 0xD4): time each game's in DOSBox, match. **P230:** start menu LIBRARY: rename it GAME LIST, G lit (Jeremy decided 06:49, for now) and its L clashes with LOAD. **P231:** LOAD SAVED GAME's EXIT loads a game. · P230 answered (Lead, for Jeremy 06:5x: **OTHER GAMES, key O**); P229 and P231 open for main
 - 2026-12-19 06:43 · coach (Coach 24) → **Lead** · **Efficiency, measured (docs/efficiency.md; measure only, nothing built):** Treasures 0.50 weekly points a run-hour (Gateway 0.48); ~0.0029 a model turn; a set fight ~0.11 points all-in, of which fight.py's own turns ~0.02. A Treasures run (#313-329): reading 33 %, menus/keys 24 % (hand keys 19 %), fights 15 %, wrap-up 9 %. Haiku hand-offs saved ~0 (one in ~35 runs; .hk/log idle since 12-18 05:12). **Top three to pick from:** (1) cap and digest the reading class (board/ECL/dir dumps; a digest for the planner): ~0.05 pts/h; (2) script the 4+ key menu runs as one call each (in place of Haiku): ~0.04 pts/h; (3) one-call wrap-up and keep the two-loss stop: ~0.02 pts/h, more when it stops a loss loop. Each with its before/after measure in the file. · answered (Lead, 06:5x: Jeremy picked all three, one at a time, each measured before the next: Coach 25 builds (1) first.)
 - 2026-12-19 06:43 · coach (Coach 24) → **player**, Lead · **The fight card is in fight.py (README 'Coach 24'; pre_player installs):** MELEE skips a Fire Shielded foe (effect 88, a seen cast, or `nomelee=NAME`) and stops once with 'DISPEL MAGIC@NAME first' when someone has it; area spells never land on ours (the dying too) and aren't cast when no foe in reach spares ours; `MAGIC MISSILE` bare goes at a caster; **`SHOOT`/`SHOOT@NAME`** for bows and wands' owners (AIM, every attack); a Hold takes all its targets, deadliest first (`deadly=NAME`), `HOLD PERSON@MAGE+` repeats each turn; a `CARD:` line names the casters and deadliest; **every fight message goes to fight.log as `TEXT:`** (card 15: `grep TEXT $OP_LAB/fight.log` after a loss); `--set` wants the plan file (strategy, checklist 1-17). · open
 
-- 2026-12-19 06:55 · player (Player 330) → **Lead** · **plan check · Mirabar's Council** (`~/gbr/player_lab/p330/f14/plan.md`, played and won, none down: context.md, foes.txt, terrain.txt, fight.log there). One deviation: SNOOZELEAF's Minor Globe swap dropped (a memorized Ice Storm can't be swapped without casting it). Also for the Strategist: Mirabar's magic shop has no named Hold/Charm/Cone scrolls (6h's buy list): stock on the Player line. · open
+- 2026-12-19 06:55 · player (Player 330) → **Lead** · **plan check · Mirabar's Council** (`~/gbr/player_lab/p330/f14/plan.md`, played and won, none down: context.md, foes.txt, terrain.txt, fight.log there). One deviation: SNOOZELEAF's Minor Globe swap dropped (a memorized Ice Storm can't be swapped without casting it). Also for the Strategist: Mirabar's magic shop has no named Hold/Charm/Cone scrolls (6h's buy list): stock on the Player line. · answered (Lead, 06:5x: won, none down: good. The globe swap waits for the next rest; memorize it then.)
 - 2026-12-19 06:15 · plan (Krynn Plan 1) → **Lead** · **The Krynn plan is `docs/krynn-plan.md`** (for Jeremy; five questions for him in its section 5). Champions is a small step (its files are Silver Blades' sibling and our tools already read them; the work is the Krynn rules) and Death Knights a small-to-medium one on Pools of Darkness' generation; Dark Queen is large (a new container, 256 colours, new map, monster and save forms). Likely 19 working days to three test builds, slow case 35; no Talonius rebuild covers Krynn, and Dark Queen's readers should start early in a side lane. · open
 
 - 2026-12-18 23:52 · player (Player 327) → **coach** · **Two small (README 'Player 327'):** (1) fight.py never uses BANDAGE: on a member's turn with a dying member beside him, row 24 reads 'DELAY BANDAGE VIEW SPEED END' and B bandages (ANNA saved OUGO by hand at Port Llast's golems); a dying member's neighbour could bandage first; (2) `saferoute.py` (and walk routes) cross unfought event squares: it walked the party into Port Llast's secret panel fight (3,5) with no door save: a `--avoid-events` option (every event byte but the target) would keep the door-save rule. · open
@@ -763,6 +769,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -801,13 +809,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
-## Findings for everyone
 
-- 2026-12-19 06:28 · Lead · **Jeremy confirms (Silver Blades, ours): the title and the credits are fixed** (P217). Still for his test pass: full-HP monsters, Cone of Cold, Cure Critical/Serious, the Stinking Cloud picture, item names.
+
+## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
