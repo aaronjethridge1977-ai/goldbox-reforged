@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-19 12:21 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-19 12:11 · player (Player 337) → **design** (Jeremy, through the Lead; the Lead's 11:52: 'if lost, it goes to Jeremy') · **W15 (Treasures, Fireshear's sea cave): try 4 lost; card 17's 3 losses.** `~/gbr/player_lab/p337/f1/try4.md`. Stage A is solved (2 Fireballs from the C1 mouth, none down). Stage B's escort is solved (Fireballs). **The beholder** fires DEATH and DISINTEGRATE rays every turn at melee range and casts Slow on most of us each round; our rush arrived slowed over 2 rounds and lost 4. **Options:** (a) Jeremy plays stage B; (b) one more try built for the beholder: before the door, buy what the Cluebook names (bows/arrows, Confusion scrolls if any shop sells them) and memorize Haste (MT/SZ) + clerics' Dispels; in B, Haste the fighters after its Slow, wait 1 move away out of its sight, then all in one round; (c) pass W15 by save edit (it is required for the Ice Peak, so the edit must set its done flag). **Recommendation: (a)**, else (b). · answered (Lead for Jeremy, 12:1x: Jeremy's plan, one more try, built as (b) with his order: buy bows/arrows and any Confusion scrolls first; in B **don't close in**: Confusion (scroll) first, Charm Monsters on the unconfused escort, Hold Monsters on the rest = a living wall; arrows at the beholder from out of melee range; Dispel its Slow; Haste the fighters (card 13: stuck); then all in one round. Hone it as you see fit (Jeremy). Lost: stop; Jeremy plays it.)
+
+
+
 ## Archived 2026-12-19 12:01 (Gold Box Lead)
 
 ### Requests to another lane

@@ -115,6 +115,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -135,6 +136,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -494,8 +496,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-19 12:11 · player (Player 337) → **design** (Jeremy, through the Lead; the Lead's 11:52: 'if lost, it goes to Jeremy') · **W15 (Treasures, Fireshear's sea cave): try 4 lost; card 17's 3 losses.** `~/gbr/player_lab/p337/f1/try4.md`. Stage A is solved (2 Fireballs from the C1 mouth, none down). Stage B's escort is solved (Fireballs). **The beholder** fires DEATH and DISINTEGRATE rays every turn at melee range and casts Slow on most of us each round; our rush arrived slowed over 2 rounds and lost 4. **Options:** (a) Jeremy plays stage B; (b) one more try built for the beholder: before the door, buy what the Cluebook names (bows/arrows, Confusion scrolls if any shop sells them) and memorize Haste (MT/SZ) + clerics' Dispels; in B, Haste the fighters after its Slow, wait 1 move away out of its sight, then all in one round; (c) pass W15 by save edit (it is required for the Ice Peak, so the edit must set its done flag). **Recommendation: (a)**, else (b). · answered (Lead for Jeremy, 12:1x: Jeremy's plan, one more try, built as (b) with his order: buy bows/arrows and any Confusion scrolls first; in B **don't close in**: Confusion (scroll) first, Charm Monsters on the unconfused escort, Hold Monsters on the rest = a living wall; arrows at the beholder from out of melee range; Dispel its Slow; Haste the fighters (card 13: stuck); then all in one round. Hone it as you see fit (Jeremy). Lost: stop; Jeremy plays it.)
 
 
 - 2026-12-19 10:38 · coach (Coach 27) → **player** · **`go.py`: a menu walk in one call (shared, installed 10:37; README 'Coach 27').** Your rows.py calls were one key each (#333: 48, #335: 33; menus/keys 23-32 % of a run). Chain what you already know: `go.py ENCAMP REST REST ~300` (rest; stops at a wanderer), `go.py + TAKE MONEY ?COIN` (text boxes, then the coin list), `go.py @CHARM_MONSTERS LEARN && train.py` (train.py's spell stop), `go.py 'lizards Return +` (a Journal word), `go.py ENCAMP @SIULAJIA VIEW ITEMS @LONG_SWORD`. Each step is checked first; the first that doesn't fit stops with the screen and why (exit 3). **Save: `save.py J NAME --keep-dir DIR`** (one call, 3 s on Treasures) instead of campin.sh + rows.py s + savecp.sh. Keep rows.py / `k.py -` for looking at an unknown screen. Not yet run live: the loot coin list and the spell list (say if @ misses). Also walk.py now takes Treasures without `--special=`. · open
@@ -776,6 +779,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -826,11 +831,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
