@@ -12872,6 +12872,22 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 346 (2026-12-19): Treasures, through Aurilssbaarg and the avalanche to the finale's door (4,6)
+
+- Lab `~/gbr/player_lab/p346` (p345's, sed). Icewolf (6,5) lies in the mountain-path region: no walker route to the dwarves
+  (only via the archway trap (8,10)); rested there instead and took (0,14) W -> the Lair pocket -> (13,15) S -> Aurilssbaarg.
+- **12 wanderers won, none dead** (yetis, ice hounds + yeti chief, two lone BLACKROBED MAGEs held and killed); GAUHOK went
+  dying once to a YETI CHIEF's squeeze and was cured. `p346/wf.sh`, `p346/rl.sh` (fight + rest loops).
+- **ECL 38's rest script (8059, table AA89 at base 7FFE):** map bytes 1-11, 14, 15, 18, 19, 96-100 break a rest every 5
+  minutes at 99%; every other square never does. Rested in full at the tunnel's end (7,8) (byte 12). `p346/safesq.py`.
+- Aurilssbaarg (13,0) -> (10,0) is WSWWN (the north strip is walled off from the inn); N -> ECL 38 (10,15).
+- **The avalanche (9,10) needs SEARCH on ([0019]=1):** lifting the stones fights 8155 (yetis/ice hounds; cloud giants only
+  after the 3 giant fights); won; ENTER TUNNEL -> (7,8).
+- **The finale probed** (`p346/f1/foes.txt`, `probe.out`, `finale_ecl.txt`), not fought: from (4,6) W into (3,6), 5 masters,
+  4 spies, 4 mages interleaved with the party ([0239]=3 sets the counts); arrivals: 9 dwarf heroes (allies) and 1 master +
+  spy + mage twice; half 2 (8 dwarves + FREEZEFIRE) follows with no camp. Wrapped at the context line before the planner.
+- Slot G `ts346_finale_door_G` (4,6), full, unbuffed (p346/saves).
+
 ## Player 345 (2026-12-19): Treasures, Icewolf done (chest, Bleak Sky); Freezefire's Lair (ECL 38) mapped
 
 - Lab `~/gbr/player_lab/p345` (p344's, sed). **The chest (8,14):** HAL examines, BASH: 3 unidentified RINGS (400, 1,500,
