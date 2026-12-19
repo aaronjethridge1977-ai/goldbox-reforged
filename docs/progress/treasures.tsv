@@ -67,3 +67,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-19T03:01:16-05:00	p329	treasures	won	luskan	(8,3) 2 guards, Redleg left; room 126 (7,3) 10 guards, none down	99
 2026-12-19T03:02:31-05:00	p329	treasures	won	luskan	Jagaerda freed (7,4), journal 72, ACCEPT: she joined	99
 2026-12-19T03:16:12-05:00	p329	treasures	won	luskan	room 125 (11,3): Fireball on the far knot, 4 wand charges incl. wave 2's mages, none down	99
+2026-12-19T06:10:59-05:00	p330	treasures	done	T Luskan	second visit done; east to Mirabar	0
+2026-12-19T06:25:16-05:00	p330	treasures	start	V Mirabar	west gate (0,11)	1
+2026-12-19T06:29:41-05:00	p330	treasures	won	V Mirabar	overland (13,4): 4 wraiths, 6 wights, 7 ghouls; two TURNs, none down	1
+2026-12-19T06:29:41-05:00	p330	treasures	lost	V Mirabar	overland (1,3): 5 Zhentil lords, 5 Kraken masters, 2 black-robed spies: SIULAJIA killed by Slay Living; reload	1
+2026-12-19T06:29:41-05:00	p330	treasures	reload	V Mirabar	slot A, rest, the band didn't come again	1
+2026-12-19T06:55:01-05:00	p330	treasures	won	V Mirabar	the Council (7,10): 15 KM, 12 sorceresses + two waves; 3 Ice Storm wand charges, Fireball on wave 2; none down	2
