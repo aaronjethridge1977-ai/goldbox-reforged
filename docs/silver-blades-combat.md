@@ -315,3 +315,47 @@ Lab combat179 (README); the original combat177/olab, frames in combat177/op/.
   SpellRemoveCurse takes Bestow Curse off as Curse's, but for the first cursed item it clears the item's curse byte
   where Curse's unreadies it (then the item's effect handler on removal and the six scores worked out again, "HAS AN
   ITEM UN-CURSED"). Each to be seen in DOSBox before the keys go in (camp_spells; Curse's handlers keyed apart).
+
+## 10. Combat Chat 180 (2026-12-19): Fear, Raise Dead, Remove Curse, Disintegrate
+
+Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180*, logs combat177/c180*.log.
+
+- **Why 179's Fear tries showed no CAST:** a member struck before its turn loses CAST for that round (cbtacts.pas: any
+  damage clears the combat record's spellsAllowed; combat.pas CombatMenu offers CAST only with a memorized spell and
+  that byte set). A cleric's list doesn't show a poked magic-user spell (ALWYN's list without FEAR, fear2_b.out).
+- **Fear (84), seen and built:** save J's commander fight, 84 poked into NESSA's slots (combat180/fear3.sh, then by
+  hand): cast at once, aimed at a BC TROOPER; seven figures in the cone, each a d20 save vs spells (c180fearc.log draws
+  146-152), six "FLEES IN TERROR" (KELVAN, BC NECROMANCER, two BC TROOPERs, GARRET, BC VETERAN; the tracer's rows at
+  106.82-108.97); no duration die (level x 1 = 11). **Built:** game.json cone_spells 84 [3, 6], fear_effect 623 (111
+  held as Silver's own: Pool's 0x6F is a Hold and poison immunity; effects_own ids + 111), fear_words FLEES IN TERROR;
+  the 84 handler reads both, and its line goes through _own_line (AddEffectWithMessage's PrintNameStringAnim with the
+  effect flag, both games). Ours (proj/fear84.gd): the cone's figures, effect 623 for 11, FLEES IN TERROR.
+- **Remove Curse: 179's reading corrected.** Silver's item record's curseFlag is byte 0x34, the same byte as equipped
+  (types.pas variants 6 and 10), so SpellRemoveCurse unreadies the first cursed item exactly as Curse's. **Raise
+  Dead** differs from Curse's only in what it takes off: poison alone (Silver's effect 32 is Dispel Evil's touch, not
+  Animate Dead; no effect lock). Seen (save J in camp, ALWYN's own memorized spells; combat180/rpoke.py): GARRET poked
+  dead (record 422 = 6, 423 = 0, HP 0): OKAY, enabled, CON 16 -> 15, HP 1 of 74 from 93 (record bytes; his sheet
+  op/c180r18: STATUS OKAY, HIT POINTS 1/74, CON 15); KELVAN's Gauntlets of Ogre Power (effect 0x83) poked cursed
+  (+0x36): +0x34 1 -> 0, +0x36 kept, Strength 18/00 -> 18/75 (his sheet op/c180r16 STR 18(75), items op/c180r17 NO).
+  **Built:** camp_spells 75, 43, 89 and raise_dead_removes [55] (spell_caster.gd _curse_raise_dead; Curse's default
+  [32, 55]). Ours (proj/rd75.gd): GARRET OKAY, CON 15, HP 1/74, 32 kept; KELVAN's Gauntlets unreadied, cursed, 18/75.
+- **Disintegrate (111), seen and built:** the same fight, 111 poked into NESSA's slots (DISINTEGRATE (4) on the list's
+  second page): NESSA BEGINS CASTING, her turn ends, and the aim comes when it goes off; a BC TROOPER's d20 8 fails
+  (c180disa.log draw 120), "BC TROOPER / DISINTEGRATES", the creature list's status 6, enabled 0, HP 0. By the code
+  (magic.pas SpellDisintegrate, fxengine.pas TriggerEffectsWithCondition 9 and CheckSpellResistance): magic
+  resistance never stops it (the pending damage is set and the element mask lacks 8, so it leaves before its d100); a
+  half-elf's 18 and an elf's 95 draw their d100 (they cancel only a Sleep or Charm being added: a stale effect id);
+  Mirror Image (28) may take it; Minor Globe stops levels 1-3 only; a made save prints nothing. **Built:** game.json
+  disintegrate_id 111, CombatSpells.disintegrate. Ours before: the spell table's effect, IS UNAFFECTED. Not seen: the
+  inner sanctum's BC WIZARD casting it (main 265's fights AB6E / ACCF / B009).
+- **Feeblemind's IS UNAFFECTED twice: still unseen.** Two tries with 93 poked into NESSA's slots: ALWYN (d20 4,
+  c180fba.log draw 144) and KELVAN (a natural 1, draw 286, though his spell save was poked to 1) both failed: INT and WIS
+  3 (record +0x13 / +0x15), the second look at the stupid case; a third run (KELVAN's save poked to 0) lost NESSA before
+  her CAST came. A natural 1 always fails a save, a 20 always makes it (fxengine.pas RollSavingThrow; ours the same).
+  Ours prints the line twice on a made save already (ResolveSpell's, then SpellFeeblemind's).
+- **Silver's DecorateCell (curse_decorate), read only, not built:** the routine is Curse's line for line, but its cells
+  26 and 27 are pictures 25 and 26 at movement cost 1 in Silver's terrain table (Curse's: 34 at cost 2 and 35), and
+  off the map the event byte is 0 for ECL 0 or 80 (Curse's 0 or 10; view3d.pas GetMapEvent). Only GEO2 block 48 has
+  squares with the 0x40 bit (six: 10,2 13,2 7,4 7,10 14,12 14,14; combat180/proj/geo40.gd), none in GEO1 or GEO3, so
+  the first stretch never decorates: keys (curse_decorate, the two pictures, cost 1, the off-map ECL ids) wait for a
+  save at block 48 to see it.
