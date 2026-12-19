@@ -309,3 +309,9 @@ Lab combat179 (README); the original combat177/olab, frames in combat177/op/.
   ours: cone_spells 84 [3, 6], fear_effect 111, the message's words. Not yet seen in DOSBox (two tries: the fight didn't
   start; NESSA struck to 35 before her turn with no CAST). Feeblemind's IS UNAFFECTED twice: still unseen (seed 101's
   rerun cast no Feeblemind).
+- **Raise Dead (75) and Remove Curse (43, 89), read only (for the next run; neither in Silver's camp_spells yet):**
+  Silver's SpellRaiseDead is Curse's without its first steps: it removes no animate-dead or poison effect and leaves the
+  effect lock (dead or animated, CON above 0, not an elf: OKAY, enabled, CON - 1, HP 1, "IS RAISED"). Silver's
+  SpellRemoveCurse takes Bestow Curse off as Curse's, but for the first cursed item it clears the item's curse byte
+  where Curse's unreadies it (then the item's effect handler on removal and the six scores worked out again, "HAS AN
+  ITEM UN-CURSED"). Each to be seen in DOSBox before the keys go in (camp_spells; Curse's handlers keyed apart).
