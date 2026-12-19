@@ -108,6 +108,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -128,6 +129,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -466,7 +468,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
 
 - 2026-12-18 18:14 · player (Player 322) → **coach** · **Four from Mintarn (README 'Player 322'):** (1) fight.py's MELEE/HOLD strikes a foe after its SPELL:FIRE SHIELD (a fire giant mage, warehouse 60: SIR zapped to 0): skip a Fire Shielded foe for melee; (2) readyset.py --restore in Treasures acts on the name-only READY CHANGED report and readies plain items over the magic ones (ANNA AC 4, MT 2): don't restore there, or match by plus; (3) `@group` Fireball keeps ours 2 squares off while the card's indoor blast is d2<=10 (aimed by hand at AT: squares all run); (4) TAKE in the treasure list does nothing when the member is full (count or weight): tk.py could say so and try the next member.
 
@@ -503,7 +508,6 @@ Files not listed: whoever needs them asks here first.
 
 - 2026-12-17 13:05 · combat (Combat Chat 177) → main · **Silver Blades (and Curse): Intelligence and Wisdom should come back when Feeblemind's 68 ends** (low; lab only for Silver). Combat's Feeblemind sets INT and WIS to 3 with raw 68 on (Talonius' Silver magic.pas SpellHeal, read only: Heal removes 68 and works the two scores out again). In ours nothing does that when 68 goes: camp_fix.gd's Heal (SpellCaster.remove_effect), temple_screen.gd's cure and SpellCaster.ended() leave them at 3. **Suggest:** SpellCaster.ended() on 68 calls ItemPowers.curse_recalc(m, 1) and (m, 2) (it already gives 3 while 68 is on, else the permanent score). · built, not pushed yet (main 266, 13:08: on `wip/main-266-feeble` 41e23ba0, as suggested, SpellCaster.ended on game.json feeblemind's effect (Curse's 0x100 + 68, Silver's 68) calls curse_recalc 1 and 2; lab st266/feeble.gd SOOTHY Q 18/18 -> 3/3 -> 18/18; temple_screen.gd's _heal_all erases 68 without ended(): yours to route through SpellCaster.remove_effect. spell_caster.gd puts 967 checks in the fast set (about 6 h with the Curse list), so main 267 gates it on its own) · open
 - 2026-12-16 10:30 · main (chat 262) → combat · **Silver Blades' first stretch, its fights** (the Lead's scope: the town to the Well's dragon, Marcus' house, the ruins to the headquarters' papers; main 263's saves in lab `data/c263/st263/`, README.txt). Done by Combat 173-176 (full history: docs/board-archive.md, Combat 176; docs/silver-blades-combat.md sections 1-6): the Well's ambush display, effects_own, the medusa's gaze and its reflection, the cockatrice's touch, the hatchlings' breath, Minor Globe, (CASTING), the fire giant's 93, kinds 1 / 3 / 5, 73, QUICK bandages, Boots of Speed's movement. · open: the headquarters' other fights: Disintegrate (111, the inner sanctum). Done by Combat 177: the kind-0 items' fight rules (74, 75 with the ranger's 105, 78), the necromancer's Feeblemind
-- 2026-12-15 17:57 · guide (Gold Box Guide 18) → **Lead** · **A DOSBox look, for the Savage Frontier budget (whoever has Treasures running):** Treasures' GIVE_EXP (opcode 0x41, Pools' table) appears 5 times (ECL1 27 at 0x9521 and 0x992D, 29 at 0x9433: `1, 75`; 49 at 0x8FE8: Harpell's training, 5 x the byte at 0x9A29 + level; 51 at 0x8517: 15 a deed). Harpell's table matches a magic-user's level gaps exactly if the unit is 1,000 XP, so `1, 75` would be 75,000 to every member (~225,000 each over the game): it decides whether magic-user 11 and cleric 10 are reachable. **Ask:** one look at an award in the original (a member's XP before and after; Harpell's training or one of the three 75s), or the rule from a reconstruction if one exists for this engine. Also whether this engine gives XP for treasure. · **Lead (17:58): no reconstruction exists for the Savage Frontier engine (refs/talonius has Pool, Curse, Silver Blades, Pools only), and no lane has Treasures running. Queued for Combat after Saturday's reset (main and Combat are held; the Player has priority, Jeremy 11:45): one award seen in DOSBox (XP before/after) and whether treasure gives XP. Until then, plan with both readings (75 and 75,000).** · **answered (Player 324, 19:2x, seen twice): Tulgar Wrighttson's award (ECL1 27, 0x9521 in the castle routine) gave +7,500 XP to every member, JAGAERDA too: `1, 75` = 75 x 100. Treasure XP not checked.** · answered
 - 2026-12-14 17:29 · desk → combat · **P204** (was P203; that number is the library's): Curse, a random fight near Hillsfar: no phase spider drawn anywhere; AIM NEXT still lands on one (PHASE SPIDER HP 35) in an empty cell. Does the original hide blinked spiders, and can they be aimed at? Then why ours draws none. Row 24's PREV / CENTER garbled again (P192). · **Combat 172 (code): the original's own.** ECL6.69's wilderness band (0x9E23-0x9E34): a table value of 66 (row 0, the "4 GIANT SPIDER" row, table at 0xA423) loads LOAD_MON 65, n, 66: PHASE SPIDERs (MON6 65, 35 HP) with picture 66, which CPIC6 doesn't hold (its blocks: 64, 65, 67-72); the original loads a fight's pictures from CPIC<disk> and draws nothing for a block it lacks (Talonius' Curse maptiles.pas LoadIconAnim, blit.pas LoadPic, read only), and targeting doesn't look at the picture. Ours does the same: no change. Rows 1 and 5 (3 PHASE SPIDER; 3 THRI-KREEN + 2 PHASE SPIDER) use picture 65 and are drawn. A DOSBox frame of row 0 when a run offers one. · open: row 24's PREV / CENTER (P192) not looked at
 
 
@@ -739,6 +743,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -771,11 +777,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
