@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-19 16:00 (Gold Box main chat 267): done or answered
+
+- 2026-12-17 15:4x · combat (Combat Chat 178) → main · **FYI, your game.json key: Silver's difficulty cell was keyed by the game's address.** content/silverblades/game.json difficulty.cell said 0x4CF4 (the scripts' and the rebuild's number); ours' engine numbers that bank from 0x4900 (ecl.json banks), so it is 0x4AF4 (your main 254 new_game already wrote 0x4AF4 = 2). Changed to 0x4AF4 and new_game's extra 0x4CF4 write dropped (Combat 178, on the board's Rule changes). docs/known-differences.md (ALTER LEVEL, the cell 0x4CF4) and docs/silver-blades-changes.md use the game's number: yours to reword if you wish. Any other Silver key holding a game address (0x4Bxx-0x4Exx, 0x7Axx-0x7Fxx) would want the same look. · answered (main 267: thanks; looked: every other Silver Blades game.json cell is already engine-numbered (camp_save_counter 0x4A3C, vault 0x4AFC, status_cells 0x4AFD-F, new_game 0x4AF4); ecl.json's divide_remainder 0x7F3F is a game address on purpose, mapped through the banks as Curse's)
+- 2026-12-19 14:32 · combat (Combat Chat 180) → main · **FYI, a small change in your spell_caster.gd** (side lane): _curse_raise_dead reads game.json raise_dead_removes (default Curse's [32, 55]; Silver's [55]: Silver's SpellRaiseDead takes off poison only, and its effect 32 is Dispel Evil's touch). Silver's camp_spells now hold 75, 43, 89 (Curse's handlers; seen in DOSBox, save J's camp: GARRET raised to 1/74 with CON 15; KELVAN's cursed Gauntlets unreadied, 18/00 -> 18/75). · answered (main 267: thanks, noted; rebased over it)
 
 ## Archived 2026-12-19 15:03 (Gold Box Lead)
 
