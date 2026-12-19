@@ -271,3 +271,41 @@ change while the party fights on QUICK):
   46/46 and BC LORD 78/78 (combat177 coned_cl.log): the records' own HP (level 2: x1); ours before 5 and 23.
   **Fixed:** difficulty.cell 0x4AF4; new_game no longer writes 0x4CF4. Ours now (ours2): the hatchlings HP 11. The
   camp's ALTER LEVEL reads the same key, so it now opens on the save's level.
+
+## 9. Combat Chat 179 (2026-12-19): the desk's Silver screens; the queue's Silver keys
+
+Lab combat179 (README); the original combat177/olab, frames in combat177/op/.
+
+- **The camp's menus (main 266's request): Up / Down light the previous / next member, wrapping** (camp, MAGIC, ALTER,
+  ORDER's SELECT; 8 / 2 the same; Left / Right and 4 / 6 move the menu's light; Enter takes the lit word; Home, End,
+  PgUp, PgDn and the other extended keys light the first member; at ORDER's PLACE Up / Down move the member, wrapping,
+  Home nothing). Talonius' Silver viewchar.pas SelectPrevNextChar, camp.pas (read only); DOSBox save J's camp, 26 keys
+  (op/cv1-26) and ORDER (op/co1-11); ours the same member lit at every step. **Built:** game.json menus
+  camp_member_arrows (camp_screen.gd). Pool and Curse keep Home / End.
+- **P219, the shop's BUY list:** the original lists from row 1 with no SHOP title, the first item lit (inverse, the
+  line 38 wide with the price at its end), all on one page, ITEMS: BUY EXIT; every BUY opens on the first; Esc from
+  the list leaves the shared light; Left / Right move the light in the list and at the shop's menu, Up / Down there
+  step the buyer, Home / End nothing (op/sp_*, sq_*, sr_*, ss1-9; shop.pas, read only). **Built:** game.json shop
+  (first_row 1, rows 22, opens_at 0, width 38, esc_keeps_lit) and arrows at the shop under menus arrows_light
+  (shop_screen.gd); ours every frame 0 px from the original's.
+- **P227, the Banite priest's PLATE MAIL +1 plays as +0 in the original too** (SSI's data: MON1ITM 71 record 0, byte
+  50 = 0). Jeremy's save B: CHOP MCHACK with the priest's AC -4 MOVEMENT 6 (op/pl6.png), the mayor's -5 and 9 (pl2,
+  and pl8 after the swap back). Ours the same (0 px). The fix in play is main's (game_item.gd reads byte 50): Requests.
+- **P228, PARTY CREATION's list takes no letters in the original** (op/pc_*: a, i, e, c, l did nothing; chargen.pas
+  MenuVertical with only Select): a QoL question for Jeremy (board).
+- **P232, the ruins on one stitched map** (Jeremy's (a)): the ruins fold onto GEO1 block 32, whose doors jump across
+  the block while the place line moves one square (main 266's sweep), so a zone has no single offset. The automap keeps
+  the ruins' walked squares by the place line's square (game.json automap_stitch; automap.gd, main.gd's read_cell hook):
+  a step or a door's jump moves one square the way the party went; the cells, read while no script runs, set it. Ours
+  (sb/map8): 43,36 .. through zone 10's door .. 47,35 drawn as one corridor. Squares walked in the ruins before this
+  build don't show on the stitched map (they were kept by the map's square).
+- **Silver has no clutter roll** (combatst.pas, read only: DecorateCell, no sprinkle; combat177/coned.log: 169 draws in
+  the whole commander fight). **Built:** game.json clutter false. **Open:** curse_decorate (DecorateCell is Curse's
+  routine by the reconstruction; the original's early draws d3, d7, d11 at GAME.OVR 34f79-3504f not yet placed).
+- **The game-address scan:** no Silver game.json key holds a game address now (difficulty, vault, status cells and the
+  camp's save counter are engine numbers; ecl.json divide_remainder 0x7F3F goes through to_engine).
+- **Fear (84), read only:** Silver's SpellFear is Curse's (3 rays, 6 long; save vs spell; failed: effect 111 "flees in
+  terror", flight, quick, 0xB3, target dropped; made: IS UNAFFECTED); effect 111's handler is Curse's 142 EffFear. For
+  ours: cone_spells 84 [3, 6], fear_effect 111, the message's words. Not yet seen in DOSBox (two tries: the fight didn't
+  start; NESSA struck to 35 before her turn with no CAST). Feeblemind's IS UNAFFECTED twice: still unseen (seed 101's
+  rerun cast no Feeblemind).
