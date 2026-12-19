@@ -12146,6 +12146,29 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 332 (2026-12-19): Treasures, Mirabar: the purple worms and the miners' battle won, none down
+
+- Lab `~/gbr/player_lab/p332/ts332` (p331's tools, sed); fight folders `p332/f1` (purple worms), `f2` (miners' battle):
+  context.md, foes.txt, terrain.txt, plan.md (a fresh planner each), fight.log, scr.log.
+- **Dig Inn** (7,12) from (7,13) N (or (7,11) from (6,11) E): YES; WHO WILL PAY? showed once and S (SELECT) paid; the
+  second time YES went straight to camp. Camp FIX, REST: all full.
+- Row 0 wanderers twice ((8,0) and (9,0)): FLEE got away both times.
+- **(13,0) the purple worms** (door (12,0), slot C; buffed slot D): 3 PURPLE WORMs (68 HP, AC 6, THAC0 8, 2d12; 2x2),
+  2 DWARF FIGHTERs ours; the same start squares as the boat fight. **Their first strike killed ANNA on try 1** (73 HP to
+  0, status 6, before any turn of ours; the screen log missed the text): reload D. Try 2 (fight.py started at once, so the
+  first strike is in fight.log: one miss, HAL -6): SNOOZELEAF's **Stinking Cloud @ (28,12) made two worms helpless**
+  ('CHOKES AND GAGS'), one blow each; MT's Magic Missile and HAL finished the third. Won, none down; 6 gems, 187 XP.
+  **Second visit to (13,0): item 128 = TWO-HANDED SWORD +3** (150 XP), now GAUHOK's (readied over the Battle Axe +3).
+- **(1,0) the miners' battle** (door (2,0), slot H; buffed slot I): JOIN; 2 ETTINs (58 HP, AC 2), 4 OGRE MAGEs (MU5:
+  Lightning, Stinking Cloud), 4 OGRE SHAMANs (cl5, Hold Person x2), 12 HUMAN MINERs ours; no first strike. Doorstep PfE x8,
+  Minor Globe (MT), Mirror Images, Bless, Prayer. **Two Ice Storm wand charges @ (23,12) (MT, SNOOZELEAF) hit all 8
+  ogres** (41 -> 17 -> 4; ours at d² >= 10), MT's Fireball @ (22,12) (delayed; castat.py then fight.py's next call aimed
+  it) finished them; fighters on the ettins. No enemy spell went off. Won, none down; 100 pp, 6 gems; 6 plain hammers left.
+  SNOOZELEAF's own Fireball (begun by castat.py, 'the cast did not take') found 'no target' and was dropped by fight.py.
+- Wands left: MT 4, SNOOZELEAF 1.
+- Slots: A rested (inn), B gate (7,1), C worms_door (12,0), D worms_buffed, E worms_won (13,0), F rested2 (inn), G
+  miners_gate (2,1), H miners_door (2,0), I miners_buffed, **J miners_won** (1,0), in camp.
+
 ## Player 331 (2026-12-19): Treasures, Mirabar after the Council: Gauhok joined; spies, the four people and the boat men won, none down
 
 - Lab `~/gbr/player_lab/p331/ts331` (p330's tools, sed); fight folders `p331/f2` (black-robed spies), `f3` (the four
