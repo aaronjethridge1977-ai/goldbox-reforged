@@ -311,6 +311,9 @@ func _draw_list() -> void:
 	if title != "":
 		_scr.text(17, 1, title, GameScreen.WHITE)     # (lab: x 136, not centred)
 	var row0 := int(_layout().get("first_row", 4))
+	# The line's width, the price right-aligned at its end: 30 (Pool, Curse); Silver Blades' 38 (game.json shop width;
+	# Talonius' Silver Blades shop.pas builds a 38-character line, read only; DOSBox, Combat 179: op/sp_b.png).
+	var width := int(_layout().get("width", 30))
 	for i in _page_rows():
 		var k := _top + i
 		if k >= _items.size():
@@ -320,11 +323,11 @@ func _draw_list() -> void:
 		var price := str(list_price(it))
 		if k == _cursor and GameScreen.inverse_highlight():
 			# Curse: the name and price as one 30-column line, lit from its first to its last letter (DOSBox).
-			_scr.text_inverse(1, row0 + i, (name + " ".repeat(30)).left(30 - price.length()) + price)
+			_scr.text_inverse(1, row0 + i, (name + " ".repeat(width)).left(width - price.length()) + price)
 		else:
 			var color := GameScreen.WHITE if k == _cursor else GameScreen.GREEN
 			_scr.text(1, row0 + i, name, color)
-			_scr.text(31 - price.length(), row0 + i, price, color)
+			_scr.text(width + 1 - price.length(), row0 + i, price, color)
 		_scr.list_line(row0 + i, k)
 	_scr.list_chosen(_cursor)
 	if _flash != "":
@@ -805,6 +808,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	# read only; DOSBox, main chat 198, Zhentil Keep's shop: Enter on the lit APPRAISE, filmed three times, each the NO
 	# GEMS OR JEWELRY line): game.json menus enter_takes_lit.
 	var enter_lit := page or (_mode == "menu" and bool(GameData.game().get("menus", {}).get("enter_takes_lit", false)))
+	if _mode in ["menu", "list"] and bool(GameData.game().get("menus", {}).get("arrows_light", false)):
+		# Silver Blades (game.json menus arrows_light; Talonius' Silver Blades shop.pas and menucore.pas, read only):
+		# Left / Right (4 / 6 at the menu) move the light, wrapping, at the shop's menu and the BUY list; Up / Down (8 / 2)
+		# at the menu step the buyer, wrapping; Home / End there do nothing. DOSBox, Combat 179, the Verdigris Armoury
+		# (combat177/olab op/ss1-9, sr_Right): Right lit VIEW, Left BUY, Down / Up stepped the member, Home and End kept
+		# him, 6 lit VIEW; in the list Right lit EXIT and Enter left the list with VIEW lit.
+		var lr := [KEY_LEFT, KEY_RIGHT] + ([KEY_KP_4, KEY_KP_6, KEY_4, KEY_6] if _mode == "menu" else [])
+		if key in lr and not items.is_empty():
+			var d := 1 if key in [KEY_RIGHT, KEY_KP_6, KEY_6] else -1
+			_pick = posmod(EclVM.menu_lit(items.size()) + d, items.size())
+			get_viewport().set_input_as_handled()
+			_refresh()
+			return
+		if _mode == "menu" and key in [KEY_UP, KEY_DOWN, KEY_KP_8, KEY_KP_2, KEY_8, KEY_2]:
+			get_viewport().set_input_as_handled()
+			_change_buyer(1 if key in [KEY_DOWN, KEY_KP_2, KEY_2] else -1)
+			return
+		if _mode == "menu" and key in [KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1]:
+			get_viewport().set_input_as_handled()
+			return
 	if not (enter_lit and key in [KEY_ENTER, KEY_KP_ENTER]) and (_mode in ["menu", "appraise", "ask_leave"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]) \
 			or (_mode == "list" and key in [KEY_LEFT, KEY_RIGHT]):
 		get_viewport().set_input_as_handled()
@@ -873,6 +896,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Esc from the page, then HEAL lit).
 	var keeps_lit := _mode in ["appraise", "value"] and appraise_page() and key in [KEY_ESCAPE, KEY_LEFT, KEY_RIGHT, KEY_KP_4,
 			KEY_KP_6, KEY_HOME, KEY_KP_7]
+	# Silver Blades' BUY list: Esc leaves the shared light where it was (game.json shop esc_keeps_lit; DOSBox, Combat
+	# 179, the Verdigris Armoury: BUY then Esc, BUY lit; E or Enter on the lit EXIT, VIEW lit, as Pool's).
+	if _mode == "list" and key == KEY_ESCAPE and bool(_layout().get("esc_keeps_lit", false)):
+		keeps_lit = true
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
 	match _mode:
