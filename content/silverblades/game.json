@@ -58,6 +58,7 @@
 	"curse_dir": "strict",
 	"struck_attacks_reset": "lower",
 	"curse_caster_level": "silver",
+	"add_replaces_timed": "raise",
 	"_curse_dir": "A figure's facing toward another for blows, missiles and turns (combat.gd face_dir, slope_dir strict; Talonius' Silver Blades charhlp.pas DirTowardTarget, read only): Curse's slope sectors with strict diagonals; casts keep the wedges (pathing.pas IsDirToward). DOSBox, Combat 180: NESSA's darts from 24,14 at the trooper at 26,11 turned her 4 -> 1 (twice), the trooper turned 6 -> 5; Pool's wedges give 0 and 4.",
 	"disintegrate_id": 111,
 	"_disintegrate": "Disintegrate (111): one target, its condition-9 effects (magic resistance never stops it), then a save vs spells or DEAD, DISINTEGRATES (combat_spells.gd disintegrate; Talonius' Silver Blades magic.pas SpellDisintegrate, read only; DOSBox: Combat 180, a BC TROOPER at the commander's fight, lab combat177 c180disa.log draw 120).",
