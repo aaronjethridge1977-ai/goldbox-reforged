@@ -13,9 +13,12 @@ from the games it runs (Curse, Silver Blades) to Champions of Krynn (v1.2, the G
   party: SIR STRONGSWORD, ISTAN HORBIN, GARIN, MOLLY, KAL, SIRRION). Fields placed by lining them up against Silver
   Blades' record (content/silverblades/record.json): a field is placed when the six values make sense together.
 - *book*: the Rule Book (`Manual.pdf`, 8 pages), the Adventurer's Journal (`Journal.pdf`, 32 pages), page given.
-  `Codes.pdf` (the copy-protection answers) is not read and never copied.
+  `Codes.pdf` (the copy-protection answers) is used only by the lab to answer the original's word prompt in DOSBox
+  (`klab/answer.py` reads its text in the lab); never copied into the repo, and ours asks no word (Jeremy).
+- *DOSBox*: seen in the original in the Champions lab (main chat 268, section 6).
 - *memory*: from what is known of the game's world (Dragonlance), unchecked.
-- **open**: not settled. **Nothing here is checked in DOSBox** (no Champions run in the lab yet).
+- **open**: not settled. Research 1 (chat 267) was from the files only; research 2 (chat 268, section 6) checks what
+  it could in DOSBox.
 
 **No reference rebuild exists for any Krynn game** (Talonius' cover Pool, Curse, Silver Blades and Pools of Darkness).
 For the shared parts the Silver Blades rebuild is the nearest reading (read only, copy nothing); the Krynn rules come
@@ -264,3 +267,51 @@ DOSBox.
 3. **The difficulty's effect** (section 4).
 4. **How the game ends** (no PROGRAM 8).
 5. **Spell slots** (section 2): the four lists' meaning, with a cleric of each god and a mage under each moon phase.
+
+### Research 2 (main chat 268, 2026-12-19, DOSBox)
+
+The Lead's yes (Requests, main 267 → Lead). **The lab:** `~/gbr/lab/data/c268/krynn/klab/` (its own game copy in
+`root/`, DOSBox Staging as olab's settings, Xvfb :91; `kl.py start|stop|keys|shot`; `moons.py` reads the three moon
+discs; `answer.py` the word prompt; `rest40.sh` rests a day at a time and saves). Not the Player's original_player
+(no Krynn entry there; its tools are the Player's).
+
+1. **The record's open fields: confirmed** (*DOSBox*: 16 characters made in the original, each saved as `<name>.WHO`,
+   409 bytes; one of each race, a knight, a cleric of each god, a White and a Red mage, one Sirrion cleric NG):
+   **0x5A race** (0 Silvanesti ... 6 human, as section 2), **0x5B class** (cleric 0, mage 5, knight 7), **0x5C the
+   knight's order** (Crown 1 at creation; Sword and Rose need a level not reached here: open), **0x5D the god**
+   (1 Paladine, 2 Majere, 3 Kiri-Jolith, 4 Mishakal, 5 Sirrion, 6 Reorx, 7 Shinare: START.EXE's list), **0x5E the robe**
+   (1 White, 2 Red), 0x5F 0 in all; **0x109 gender** (1 female), **0x10A alignment** (Pool's order: 0 LG, 1 LN, 3 NG);
+   0x101-0x108 all 0 (no former class). Creation: race, gender, class, then **the god** (clerics), then the alignment
+   (its list by class and god: Paladine and Majere LG NG CG; Sirrion LN NG TN CN; a mage's six without evil). **The
+   robe is not chosen: good alignment gives White, neutral Red** (the sheet: WHITE MAGE, RED MAGE). Dwarves' clerics get
+   Reorx without a choice, a kender's Paladine as the first god. Non-humans save a `.SFX` (9 bytes) with the `.WHO`.
+2. **Cleric slots (0x11C, the first list): the neutral gods give one more first-level spell** (*DOSBox*): Sirrion,
+   Reorx and Shinare clerics hold 4 at level 1 where Wisdom gives 3 (WIS 14-15; WIS 18 too), Paladine's, Majere's,
+   Kiri-Jolith's and Mishakal's 3 (WIS 14-16), 2 at WIS 13; a Sirrion cleric of good alignment (NG) also 4: **the god,
+   not the alignment**. Mages' level-2 slots 2 at 0x12B (both robes). The second and third lists stay **open**.
+3. **The moons** (*DOSBox*: 45 days rested one at a time in the Throtl outpost's inn, saved after each; the discs on
+   the screen's top border, x 64 / 152 / 240, read each day): **Solinari (white) 36 days, Lunitari (red) 8, Nuitari
+   (blue) 28**: each moon has **four phases** (a byte: 0 new, 1 waxing, 2 full, 3 waning; all three 2 in the shipped
+   save) and a day count within the phase (Solinari 9 days a phase, Lunitari 2, Nuitari 7). **The save's cells:**
+   Solinari 0x3F3 (phase) / 0x3F9 (days), Lunitari 0x3F5 / 0x3FB, Nuitari 0x3F7 / 0x3FD; 0x195 the day of the month
+   (0-29). Seen twice: the bytes over the whole 36 days (back to Solinari 2/0 on day 36) and the discs' pixels on the
+   day each byte changed (Lunitari's disc waning on day 2, new on day 4; Nuitari's on day 7; Solinari's on day 9).
+   **Dragonlance's own numbers (memory: Lunitari 28, Nuitari 8) are swapped in the game** (the game's: Lunitari 8,
+   Nuitari 28). What the phases do to spells is **open**: GARIN's (Red) MEMORIZE showed MAGIC-USER SPELLS: 0 at
+   Lunitari new, no "Bonus Spells" line; needs a mage memorizing at each phase.
+4. **The difficulty** (*DOSBox*): camp ALTER, LEVEL (NOVICE SQUIRE VETERAN ADEPT CHAMPION) is **save byte 0x3E9, 1-5**
+   (the shipped save 3, VETERAN; Silver Blades' word 0x1F4 holds 0-4). **The monsters' hit points scale as Silver
+   Blades'** (game.json difficulty: hp × (level + 2) div 4, level 0-4): from save H (the inn, day 45) each fight's
+   foes read on AIM (the original shows HITPOINTS for a foe): at NOVICE five GOBLINs 2 each (MON1CHA record 9: 4 HP),
+   at CHAMPION BAAZ 13 each (record 1: 9 HP; 9 × 6 div 4 = 13). The XP side stays **open**: NOVICE's five goblins gave
+   104 a character (as Silver Blades': ISTAN's 114 with the 10% bonus; a multi-class splits it: 52 two ways, 34 three),
+   CHAMPION's baaz 190; the same foes at two levels are still to compare (random camp fights, so slow to match).
+5. **How the game ends** (*files*, ECL3.98 0x8A2F-0x8E3E; not reached in DOSBox): after the three dragons' fight
+   (VICTORY. YOU HAVE SAVED THE GOOD ARMIES., 30,000 XP), the knights take the major items (DESTROY_ITEM 63, 60, 69,
+   72, 58, 42, 47), give the medallions (the Special Solamnic Order of the Champions of Krynn), Maya thanks the party
+   unless [4C8B] = 3, Lord Soth's warning, then **1 → [4C3A]** and the party is flown back to the outpost (map 4, 12;
+   NEW_ECL 16): **the game goes on** (no end screen, no PROGRAM); ECL1.16, 1.32, 1.34, 2.48, 3.81 and 3.99 test
+   [4C3A] after. For ours: a story end, not a program end (the party then carries to Death Knights).
+6. **The word prompt** (*DOSBox*): asked on resting past every tenth day (days 10, 20, 30 and 40 of the 45; the
+   first stopped the day-10 rest): WHAT IS WORD # n AFTER THE HEADING "..." (RULE BOOK, PAGE p)?, typed then ENTER;
+   a wrong word asks again (two tries seen). Ours asks none (Jeremy).
