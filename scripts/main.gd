@@ -333,6 +333,7 @@ func _ready() -> void:
 	CharacterSheet.spells = SpellTable.shared(_game_path)
 	CharacterSheet.game_path = _game_path
 	GameItem.names_path = _game_path   # P221
+	GameItem.plus_fixes = GameData.game().get("item_plus_fixes", [])   # P227
 	for i in range(1, 7):
 		var m := PartyMember.load_files(_game_path.path_join("CHRDATA%d.SAV" % i), _game_path.path_join("CHRDATA%d.ITM" % i))
 		if m != null:
@@ -1631,7 +1632,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key == KEY_F3:
 			_quick_load()
 		elif key == KEY_V:
-			EclVM.menu_first()
+			EclVM.menu_first("walk_view")
 			for m in _party:
 				m.recalculate(_types)
 			# VIEW, ENCAMP and CAST redraw the whole screen on the way back: the text box is empty
@@ -1764,7 +1765,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and sel_ok:
 				# As VIEW's: the box is empty after, HAS NO SPELLS MEMORIZED's moment too (chat 116, DOSBox 4:10).
 				_message.text = ""
-				EclVM.menu_first()
+				EclVM.menu_first("walk_cast")
 				for m in _party:
 					m.recalculate(_types)
 				var menu: Array = _walk_menu_words()
@@ -4053,8 +4054,9 @@ func _run_program() -> void:
 			_party_menu.open(_party, _vm.read_byte(EclVM.TRAINING_MASK))
 			# Main chat 194 (DOSBox, check 718: Ashabenford's HALL, BEGIN ADVENTURING: the village menu comes back with
 			# INN lit, ours HALL): the hall's member list opens as a list, which puts the shared highlight on the first
-			# word (Talonius' Curse menucore.pas MenuVertical, read only). Curse's rule; Pool's hall not looked at.
-			EclVM.menu_first()
+			# word (Talonius' Curse menucore.pas MenuVertical, read only). Curse's rule; Pool's hall not looked at; Silver
+			# Blades' MenuVertical keeps the light (menucore.pas, read only): not in its list.
+			EclVM.menu_first("hall")
 			_dev_reseed([_party_menu._rng])
 		9:
 			# Main chat 231 (DOSBox: camp at Dagger Falls' edge, EXIT: the edge's menu again; check 996, the town's
