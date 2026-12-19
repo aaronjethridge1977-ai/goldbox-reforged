@@ -22,6 +22,12 @@ var name := ""
 ## and Silver Blades' DAX records cache stale text: ITEM1.DAX block 16's canary (words 0 0 105, CUTE YELLOW CANARY)
 ## caches "Footman's", MON1ITM block 71's item "...DUPLICATE PATH" (P221, main chat 266). Unset (tools): the cached text.
 static var names_path := ""
+## SSI's item records whose magic plus disagrees with their name, played as the name says with ORIGINAL'S BUGS off
+## (content/<game>/game.json "item_plus_fixes": each {"words": [47, 48, 49], "byte50": stored plus, "plus": the name's};
+## main.gd sets it). Silver Blades' Banite priest's PLATE MAIL +1 (MON1ITM block 71 record 0, words 111 47 36, byte
+## 50 = 0: the only one of its 273 records; P227, Combat 179 saw the original play it as +0; original-bugs S2). The
+## record keeps its byte, so the switch can be turned back on.
+static var plus_fixes: Array = []
 var type := 0
 var plus := 0
 var readied := false
@@ -43,6 +49,12 @@ static func from_record(rec: PackedByteArray) -> GameItem:
 			it.name = it.name.substr(prefix.length()).strip_edges()
 	it.type = rec[46]
 	it.plus = rec[50] - 256 if rec[50] > 127 else rec[50]
+	if not plus_fixes.is_empty() and not OriginalBugs.on():
+		for f in plus_fixes:
+			var w: Array = f.get("words", [])
+			if w.size() == 3 and rec[47] == int(w[0]) and rec[48] == int(w[1]) and rec[49] == int(w[2]) \
+					and rec[50] == int(f.get("byte50", -1)):
+				it.plus = int(f.get("plus", it.plus))
 	it.readied = rec[52] != 0
 	it.cursed = rec[54] != 0
 	it.weight = rec.decode_u16(55)
