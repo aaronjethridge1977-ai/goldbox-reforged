@@ -113,7 +113,9 @@ only, to be confirmed on a party made in DOSBox**:
   array of eight (the former classes', as Silver Blades' 0x118 array: **open**).
 - **From 0x109 Silver Blades' fields 22 bytes on:** 0x109 gender (MOLLY 1), 0x10A alignment (the knight 0 lawful
   good), 0x113 base AC (50), 0x114 use Strength, 0x115 random id, **0x116 XP** (4 bytes: 2,500; 2,251; 5,000;
-  2,001; 5,000; 5,000), 0x11A class mask, 0x11B rolled HP.
+  2,001; 5,000; 5,000), 0x11A class mask, 0x11B rolled HP. The XP and the class levels agree with the books' tables
+  (*book*, Journal p.57): 2,500 is Crown level 1, 2,251 ranger 2, 2,001 fighter 2 and thief 2, 5,000 fighter 3,
+  mage 2 and good cleric 2; a multi-class's number stands for each class (as Silver Blades').
 - **The spell slots, shorter:** from 0x11C (the clerics' 4) to 0x12F; the mages' 2 at 0x12B. Silver Blades has four
   lists of seven levels (0x132-0x14D); 20 bytes here fit **four lists of five** (the mage's list fourth, at 0x12B, as
   Silver Blades'), though no caster in the books goes past spell level 4 (*book*, Journal p.57). **Open:** what the second and third lists are (Silver
