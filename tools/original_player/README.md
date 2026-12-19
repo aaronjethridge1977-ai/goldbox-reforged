@@ -12163,6 +12163,15 @@ open
   3,895 XP each; plain guard gear and 4 pp left. The spies' files text ('a file on everyone in Farr Windward').
   Slots C `ts326_office_buffed_C`, D `ts326_office_wands_D` (both at (8,4)), **E `ts326_office_won_E` (9,4)**.
 - OUGO and JAGAERDA are NPCs: fight.py puts an NPC with no plan items on QUICK; give them GUARD/HOLD items.
+- **F4, the brand (door (4,8) E onto (5,8)):** 'four soldiers holding down a gray-haired man': the same 8 margoyles + 4
+  guards on F3's squares (two foes start SE at (30,15), (31,15); a wall along row 10). Inn rest first (the Farrther Inn
+  from (7,5) step E onto (8,5): 'rest for 1 platinum?' YES; no WHO WILL PAY this time; camp REST 7:45, then FIX for
+  HP). Doorstep buffs (slot H `ts326_brand_buffed_H`, (4,8); G the unbuffed door). **Won in 4 rounds, none down**
+  (fresh planner `p326/f2/plan.md`): wands AT:30,12 x2 (26, then 15), AT:31,13, AT:31,14; MT's Hold Monsters: one
+  margoyle 'IS UNAFFECTED' (immune or a resist, not a failed save); blows. 3,895 XP each; guard gear and 2 Lucky
+  Papers of Orlumbor left. **Then:** Ougo picks up the brand; the party runs to Haalbok's (7,13) (journal entry 38);
+  Ougo, greasepainted, poses as a statue: 'take him to the castle of the leader of Orlumbor'. Slot I
+  `ts326_statue_I` (7,13). Wand charges left: MT 15, SNOOZELEAF 14.
 
 ## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: all five set fights won, none down; to Farr Windward, Ougo joined
 
