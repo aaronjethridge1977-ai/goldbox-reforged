@@ -255,7 +255,7 @@ func open(party: Array[PartyMember], period: int, percent: int) -> void:
 	_walk = false
 	_plain_rope = false
 	_pick = 3                    # carried over from ENCAMP (lab: REST lit)
-	EclVM.menu_first()           # Curse: SAVE lit (main chat 185, DOSBox)
+	EclVM.menu_first("encamp")   # Curse: SAVE lit (main chat 185, DOSBox); Silver too (site "encamp")
 	Rememorize.note_camp(party)
 	_say_lines([["", GameScreen.GREEN], ["THE PARTY MAKES CAMP...", GameScreen.GREEN]])
 	visible = true
@@ -2176,7 +2176,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _act(choice: String) -> void:
 	if (_mode == "camp" and choice in ["VIEW", "MAGIC", "REST", "ALTER"]) or (_mode == "magic" and choice in ["CAST", "MEMORIZE"]):
-		EclVM.menu_first()     # Curse's light back on the first word (main chat 185; EclVM.menu_first)
+		# Curse's light back on the first word (main chat 185); Silver's by site: its camp VIEW keeps the light (main 267)
+		EclVM.menu_first(("camp_" if _mode == "camp" else "magic_") + choice.to_lower())
 	match _mode:
 		"camp":
 			match choice:

@@ -979,7 +979,7 @@ func _refresh() -> void:
 	# Curse menucore.pas MenuVertical and viewchar.pas UseItemMenu, read only; DOSBox, main chat 199, p106a1's camp:
 	# GARRET's unreadied SCROLL, USE: MUST BE READIED, then READY lit). game.json menus.first_word_on_open; Pool keeps it.
 	if _mode == "items" and _drawn_mode != "items":
-		EclVM.menu_first()
+		EclVM.menu_first("items")
 	_drawn_mode = _mode
 	_clear()
 	if _people.is_empty():
@@ -1980,7 +1980,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif choice == "JOIN":
 				_join(m, it)
 			if choice != "" and _mode == "items":
-				EclVM.menu_first()     # the list's menu runs again: its first word lit (Curse; see _refresh)
+				EclVM.menu_first("items")     # the list's menu runs again: its first word lit (Curse; see _refresh)
 			_after_change()
 		"whom", "coin_whom":
 			# Esc takes the light off the party (no one chosen) and stays; SELECT with no one backs out as EXIT;
