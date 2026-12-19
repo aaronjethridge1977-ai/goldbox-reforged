@@ -264,8 +264,8 @@ one-time fights of each area (the lab's `gw_groups.json`); each gets its estimat
 | | Rishpal | from Loudwater; Vaalgamon's spy | **refuse** |
 | | Muthtur | the arena's cells to Loudwater | accept |
 | Treasures | Siulajia | from Geildarr's Keep; the paladin's companion | keep all game |
-| | Jagaerda, Ougo, the dwarves (Gauhok), Redleg | for their stretches | accept |
-| | Flint | offered at Redleg's cell | **refuse** (the Cluebook: alone he avoids a large battle) |
+| | Jagaerda, Ougo, the dwarves (Gauhok) | for their stretches | accept |
+| | Redleg | offered at his cell or on the stage | **refuse the offer**: alone he reaches the docks and the pier battle never comes; he joins in the boat anyway (*code*, Player 329, ECL1 32). Corrected 2026-12-19 (Strategist 4): there is **no Flint NPC**; "Flint:" is the Treasures Cluebook's margin tip-giver, and the tip's "him" is Redleg (Cluebook p.25, Ruathym 16). |
 
 So Gateway runs at 7 shares, 8 in the Erek, Jagaerda and Muthtur stretches (a small part of its XP). Treasures runs at
 7 (six and Siulajia), 8 at times. **Siulajia's regard:** the Cluebook says a lead who hangs back in fights or is cruel
@@ -455,7 +455,7 @@ hall, as in Curse, or scrolls from the magic shops) the Player sees at the first
   | P Farr Windward | the brand, Haalbok | Orlumbor guards and greater margoyles (6, 11) | accept Ougo; the brand before the guard post (15) |
   | R Port Llast, S sea tour (optional) | the pirates | 2 iron golems (19) | the tour first; hit the black-robed spy (21) every round (Slay Living) |
   | T Luskan (1st) | Jagaerda; Siulajia | stone golems, guards, mages (20); margoyles, captains, Banites (21) | never BASH the Hosttower gate (7) |
-  | U Ruathym | free Redleg | the pier battle, reinforced three times (7); spectres, wraiths, wights (11) | sneak in, don't bash; **refuse Flint** |
+  | U Ruathym | free Redleg | the pier battle, reinforced three times (7); spectres, wraiths, wights (11) | sneak in, don't bash; **refuse Redleg's offer** (he joins in the boat anyway; no Flint NPC) |
   | T Luskan (2nd) | free Jagaerda (15-16) | a strong guard force (16) | |
   | V Mirabar | the Council | Kraken masters and sorceresses, then Zhentil lords (14); 4 black-robed spies (29) | check the CROWN; buy Hold and Charm scrolls (8) |
   | X Firemines, W Fireshear | the grand yeti, the beholder | two-stage fights, no rest (yeti, ice hounds, the magic-resistant grand yeti; the beholder with yeti) | Fireball the yeti; +1 bows and arrows; Dispel; Hold/Charm |

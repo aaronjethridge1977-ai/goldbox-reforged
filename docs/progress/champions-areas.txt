@@ -1,0 +1,25 @@
+# Champions of Krynn, route order (Cluebook letters; docs/strategy/champions.md section 2). Strategist 4, 2026-12-19.
+# Columns: the area name to log (exactly), then the Cluebook's bonus XP a character for the area's set events (the book
+# prints no monster XP; "-" = none printed). The start has no Cluebook letter: log it as "0 Start".
+# The outposts are visited between areas to rest and train: they are not areas (log their time inside the area
+# being worked on). G and H may be done in either order once given; both before Sanction (L) ends.
+0 Start	-	Solace, the caravan fight, the first outpost
+A Throtl	3000	Caramon (A13)
+B Throtl Temple	1000	the altar (B5)
+C Throtl Catacombs	5000	C11 1,000; the gate C20 4,000
+D Gargath	-
+E Gargath Keep	5000	the black dragons (E18)
+F Jelek	-
+G Tomb of Sir Dargaard	-
+H Ogre Base	-
+I Southern Outpost	42000	I4 1,000; the guards I7 35,000; I11 5,000; I22 1,000; the children (I10) not printed
+J Neraka City and Base	-
+K Neraka Prison	-	"a large number" for the slaves (K23), not printed
+L Sanction Docks	-
+M Temple of Huerzyd	-
+N Shadowpeople's Tunnel	-
+O Temple of Duerghast	-
+P Citadel	-
+Q Second Citadel	-
+R Kernen Square	-
+S Kernen Base	-
