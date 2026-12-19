@@ -69,6 +69,8 @@
 	"_cloud_clock_effect": "Combat Chat 181: the cloud's clock is a record on the caster, as Curse's (Talonius' Silver Blades magic.pas SpellStinkingCloud, effhndlr.pas EffClearStinkingCloud, read only). DOSBox (c181sca.log, NESSA at magic-user 11): her record [40, 6 minutes, power 11, end 1] five rounds after the cast, [40, 1, 11, 1] five later.",
 	"haste_ages_in_fight": "round",
 	"camp_party_target": 3,
+	"haste_reaches_dead": true,
+	"_haste_reaches_dead": "Combat Chat 181: a camp HASTE hastes and ages a dead member, as Curse's (Talonius' Silver Blades magic.pas HasteSlowLogic tests only the side, read only). DOSBox (save J's camp, GARRET poked dead, 48 poked into NESSA): GARRET, status 6, [39, 14, 27], age 46 -> 47, as the other five.",
 	"missile_half_up": true,
 	"item_spell_direct": true,
 	"speed_words": "IS HASTENED",
