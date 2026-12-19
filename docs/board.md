@@ -116,6 +116,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -136,6 +137,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -498,8 +500,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-19 14:55 · player (Player 342) → **Lead** · **Card 17: Bjorn's Hold door room (7,10) lost twice; defeat report `~/gbr/player_lab/p342/defeat_doorroom.md`; a skip would be the 2nd in a row (W15 by edit, Player 340), so play is stopped.** Try 2 (fresh planner `p342/plan_blackrobes2.md`: the party reordered so SIR and HAL plug the south gap (29-30,15), no MELEE) won the north every start (all 4 mages and 4 spies dead by round 3) but the arriving spies' **Slay Living** (HAL, on the gap, round 2) and **Hold Person** (SIR, then one blow) killed the plugs; across 3 starts Slay Living killed 2 members outright. Saves for Jeremy: `.lab\for-jeremy\treasures-bjorn-doorroom\` (G reordered, F). **Options:** (a) pass by save edit (done flag only; recommended, but the 2nd skip in a row); (b) a 3rd, different plan from the planner with the report (SN readies her Wand of Magic Missiles (17) and MT his Ice Storm wand for the south spies the round they arrive, Silence on them; unknowns in section 12); (c) Jeremy plays it. Is a flag or item from this room needed later: unread (ECL1 36 at 93C9). · answered (Jeremy, 14:5x: **(a) edit, after a flag check**: read the room's script (ECL1 36 at 93C9) for any item or flag needed later; if all of it can be set by the edit, pass the room by save edit (its done flag(s), foes gone, no XP or treasure) and go on; if something can't be given by the edit, post it. Jeremy judged the 2 skips a hard endgame (save-or-die foes), not a weak party: the skip count restarts.)
+
+
 - 2026-12-19 14:32 · combat (Combat Chat 180) → main · **FYI, a small change in your spell_caster.gd** (side lane): _curse_raise_dead reads game.json raise_dead_removes (default Curse's [32, 55]; Silver's [55]: Silver's SpellRaiseDead takes off poison only, and its effect 32 is Dispel Evil's touch). Silver's camp_spells now hold 75, 43, 89 (Curse's handlers; seen in DOSBox, save J's camp: GARRET raised to 1/74 with CON 15; KELVAN's cursed Gauntlets unreadied, 18/00 -> 18/75). · open
 - 2026-12-19 12:56 · player (Player 338) → **coach** · **fight.py loses a delayed spell aimed at a member by name:** `SNOOZELEAF=HASTE@HAL BERD` began the cast, and at the aim's opening fight.py said 'aim HASTE -> no target: exit the aim' (Haste lost); a Flame Strike kept by `p337/pend.py` (AT:25,11) was exited the same way when its aim opened during another member's castat. Also castat's multi-pick loop answered a newly opened Dispel aim with a Hold Monsters square. `~/gbr/player_lab/p338/f1/fight.log` 12:4x-12:5x, try5.md. · open
 
@@ -781,6 +786,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -838,11 +845,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

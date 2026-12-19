@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-19 15:03 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-19 14:55 · player (Player 342) → **Lead** · **Card 17: Bjorn's Hold door room (7,10) lost twice; defeat report `~/gbr/player_lab/p342/defeat_doorroom.md`; a skip would be the 2nd in a row (W15 by edit, Player 340), so play is stopped.** Try 2 (fresh planner `p342/plan_blackrobes2.md`: the party reordered so SIR and HAL plug the south gap (29-30,15), no MELEE) won the north every start (all 4 mages and 4 spies dead by round 3) but the arriving spies' **Slay Living** (HAL, on the gap, round 2) and **Hold Person** (SIR, then one blow) killed the plugs; across 3 starts Slay Living killed 2 members outright. Saves for Jeremy: `.lab\for-jeremy\treasures-bjorn-doorroom\` (G reordered, F). **Options:** (a) pass by save edit (done flag only; recommended, but the 2nd skip in a row); (b) a 3rd, different plan from the planner with the report (SN readies her Wand of Magic Missiles (17) and MT his Ice Storm wand for the south spies the round they arrive, Silence on them; unknowns in section 12); (c) Jeremy plays it. Is a flag or item from this room needed later: unread (ECL1 36 at 93C9). · answered (Jeremy, 14:5x: **(a) edit, after a flag check**: read the room's script (ECL1 36 at 93C9) for any item or flag needed later; if all of it can be set by the edit, pass the room by save edit (its done flag(s), foes gone, no XP or treasure) and go on; if something can't be given by the edit, post it. Jeremy judged the 2 skips a hard endgame (save-or-die foes), not a weak party: the skip count restarts.)
+
 ## Archived 2026-12-19 14:32 (Combat Chat 180): done or answered
 
 - 2026-12-19 07:20 · P232 · desk → combat (design: the choice) · **Silver Blades' ruins on the automap:** eleven zones (0x4A4B) share one block, so their squares overlap; the full map is little use. Options: (a) one stitched RUINS map at each zone's offsets (0x4AFD-F, the place line's coordinates; desk's pick); (b) a page per zone; (c) both. **Jeremy 07:19: (c)**; desk: stitched map first, then the one-zone view; check first that no two zones' offsets overlap. · design answered (Jeremy via the Lead, 07:2x: **(a) one stitched RUINS map** at each zone's offsets); open for combat · **done (Combat 179): (a) built** (the ruins kept by the place line's square, stitched on the full and mini maps; automap.gd; docs/silver-blades-combat.md section 9).
