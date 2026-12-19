@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 328 (2026-12-19): Treasures, Port Llast: the spider queen (3), the spectres (2), the fire giants (7,10): all won, none lost
+## Player 328 (2026-12-19): Treasures, Port Llast (the spider queen, the spectres, the fire giants) and Luskan (the golem hall, Siulajia's rescue): all won, none lost
 
 - Lab `~/gbr/player_lab/p328/ts328` (p327's tools, sed); fight folders `p328/f3` (queen), `f2` (spectres), `f4`
   (giants): context.md, foes.txt, terrain.txt, plan.md by a fresh planner, fight.log, scr.log. New: `ts328/camprest.py
@@ -12171,6 +12171,27 @@ open
 - **(7,6) the cleric:** QUESTION HIM -> journal 57. The rats (5,5) left. Slot E `ts328_llast_done_E` (7,6); **slot F
   `ts328_llast_inn_F`** (the inn, all full, 00:33). Port Llast's east edge (15,7) carries event 33 (the overland exit,
   *inf*: p326's slot C was there). Wand charges left: MT ~14, SNOOZELEAF ~10.
+- **6f Luskan (ECL1 31; `p328/ecl/luskan.md`, the square-by-square list from `ecl1_31_pools.txt`: disassemble Treasures'
+  blocks with `tools/ecl.py dis ECL1.DAX N --pools`; without --pools LOAD_MON/COMBAT/TREASURE are lost).** Port Llast's
+  east edge (15,7) E -> overland; `ovstep.py -5,6` (8 steps, no wanderers) -> ENTER LUSKAN? Y -> (15,15). Town state 1
+  (missions [0127]-[012E] all 1; [0218]=1 Siulajia kidnapped). Tribute to the High Captains skipped (optional; ~20% of the
+  money each). Route (15,15) -> (10,3) by `saferoute.py`; **street squares carry guard patrols (5 guards, a captain, a
+  Hosttower mage): met at (9,3) and (10,1) three times in four passes**; FLEE worked once. Rest square (8,4) (camp REST,
+  never broken).
+- **122, the golem hall (10,2), door (10,3) N, slot G:** 2 STONE GOLEMs (60 HP; the Ice Storm wand doesn't hurt them),
+  3 guards, 2 HTOWER SORCSSes (20 HP). Fresh planner `f5/plan.md`: AMBER's Hold Person, **MT's wand AT:24,10 (19 each:
+  both sorceresses to 1 HP)**, Magic Missiles finished them; blows on the golems. Won, none down, 4,376 XP; +1 guard gear,
+  2 Bracers AC 6, 2 Daggers +2, 2 Lucky Papers of Luskan (left: every member at 16 items).
+- **124, Siulajia (11,1), door (10,1) E, slots H (scout), I (buffed):** 4 GREAT MARGOYLEs, 6 guards, 2 captains, 4
+  BANITEs (Hold Person x4 each), in two knots (8 in contact, 8 at the SE corner that close in round 1). Fresh planner
+  `f7/plan.md`: doorstep Resist Fire x5, Protection from Evil x6, Minor Globe, Bless, Prayer; **wands AT:30,12 (22 each)
+  and AT:29,11 killed both near Banites in round 1**; Holds on guards and captains; the far Banites died to Magic
+  Missiles and blows. Won, none down, 5,526 XP; 10 gems, 126 pp. **Siulajia rejoins (journal 42); OUGO leaves.** She came
+  back with nothing (AC 7): a patrol's pile gave her Plate Mail +1, Long Sword +2, Shield +1, Helm +1 (select her in
+  the treasure menu, TAKE; readied by VIEW ITEMS like a member): AC -4. Slot J `ts328_rested84_J` (8,4), all full, 02:52.
+- **Left in Luskan's first visit:** Jagaerda (step W from (7,6) onto (6,6); journal 74; **RESCUE REDLEG sails to Ruathym
+  at once**, STAY IN LUSKAN keeps the menu); the Hosttower gate's INFORMATION (12 lucky papers, needs carrying room;
+  never BASH). Wand charges left: MT ~11, SNOOZELEAF ~7.
 - campcast.py with a two-word self target needs quotes (`"$t"`): unquoted, 'MISSILE TOE' split and it reported MISSED,
   but the casts had gone off (the memory showed the spells spent).
 
