@@ -9,3 +9,10 @@ sound idea." One log per game, `<game>.tsv`, written by the Player with `tools/p
 name), `reload` and `edit` with a few words why, `game-start` and `game-done`. Lines are never edited; a wrong line
 is followed by a corrected one. Treasures' first lines (18 Dec, `backfill`) were rebuilt by the Lead from run
 boundaries and are approximate. `games.md`: each game's start, finish, runs and hours.
+
+**Area names (Lead, 2026-12-19):** always the Cluebook's letter and name, spelled the same every time (`P Farr Windward`,
+not `6e` or `farr windward`): the script matches start to done by name. Each game gets `<game>-areas.txt` before play
+starts: one area a line, in route order, with its monster XP where known; `progress.py <game>` reads it for what's left.
+
+**Engine work** (`engine.tsv`, the Lead logs): each game's milestones in the engine lanes: research start, first
+playable, test build, Jeremy's sign-off; runs and lanes between. Estimates for the next port come from these.

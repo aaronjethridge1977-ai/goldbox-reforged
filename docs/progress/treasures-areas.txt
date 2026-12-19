@@ -1,0 +1,24 @@
+# Treasures of the Savage Frontier, route order (Cluebook letters; monster XP from savage-frontier.md section 2)
+A Llorkh	57100
+B Geildarr's Keep	21000
+C Loudwater	14900
+D Secomber	25400
+E Leilon	31400
+F Waterdeep	82800
+H Daggerford	20500
+I Way Inn	35900
+J Yartar	22100
+K Triboar	48300
+L Longsaddle	23800
+M Tower of Twilight	52100
+Q Neverwinter	60500
+N Mintarn	166700
+O Orlumbor	82000
+P Farr Windward	83900
+R Port Llast	148700
+T Luskan	59300
+U Ruathym	121900
+V Mirabar	106800
+X Firemines	39000
+W Fireshear	23800
+Y Ice Peak	306800
