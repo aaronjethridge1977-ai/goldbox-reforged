@@ -12146,6 +12146,37 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 327 (2026-12-18): Treasures, Port Llast: the cockatrices (22), the iron golems (19), the Kraken HQ (20), the Slay Living spy (21): all won
+
+- Lab `~/gbr/player_lab/p327/ts327` (p326's tools, sed); fight folders `p327/f22`, `f19`, `f20`, `f21` (context.md,
+  foes.txt, terrain.txt, plan.md by a fresh planner, fight.log, scr.log). New: `ts327/ready327.py` (ANNA's ring).
+- **Rest:** the Griffon Inn (11,10), entered E from (10,10): 'rest for 1 platinum?' YES opens the camp: REST 9 h, FIX.
+  A camp REST and FIX in the town's west rooms ((0,2)) also ran without the sailors' interruption.
+- **Port Llast's rooms (ECL1 29, the event byte & 127 at 119-127 -> 0x84A6's table):** (5,0) the spy (21), (5,5) rats,
+  (7,6) a cleric (journal 57), (9,13) the dark (spectres, 2), (6,13) the spider queen (3), (7,10) giants, (3,5) the
+  secret panel (22), (0,2) the golems (19), (3,0) the Kraken HQ (20). **(3,0) is reached only through (0,2)**;
+  saferoute.py walks through unfought event squares: it took us into (3,5) with no door save.
+- **22 (3,5), no door save:** 4 cockatrices + 4 giant spiders (3+3 more in a later wave). SNOOZELEAF's Ice Storm wand
+  AT:23,12 (7 each), MT's Fireball AT:22,12 (22-44): all west foes dead, SIR killed the last: **won in round 1, none
+  down**, 491 XP; the later wave never came.
+- **19 (0,2), slot F `ts327_golem_door_F` (1,2):** two LG IRON GOLEMs (120 HP, AC 0, THAC0 5, 2x 4d10); the second
+  appeared at round 1's end at (35,15), behind us, and walked straight in (terrain.py's '#' rows here are not walls to
+  movement: HAL walked to (28,9) across row 10). Won in ~6 rounds with SIR's Stonecutting and HAL's Stalking +4; OUGO
+  (NPC) to 0 and dying, **BANDAGEd by ANNA** (row 24 'DELAY BANDAGE VIEW SPEED END' on a neighbour's turn; fight.py
+  doesn't use it). 9,000 XP each, no treasure. Then camp FIX and REST there.
+- **20 (3,0), slot G `ts327_hq_door_G` (2,0):** with the tour won ([01CC]=1) the little man's menu: **ATTACK** brings
+  him alone (MONEY/INFORMATION call 6 pirates, 4 krakens, 2 more). One Magic Missile killed the KRAKEN SPY (20 HP).
+  The desk: **RING** (the ring of electrical immunity; readied on ANNA) and 4 lucky papers (Longsaddle, Neverwinter,
+  Ruathym, Luskan); 2 pp left. TAKE with coins in the pile: Down/Up selects the member first (a full member takes
+  nothing, silently).
+- **21 (5,0), slot H `ts327_spy_door_H` (6,0):** BLACKROBED SPY (cleric 9, 63 HP, AC -4, Hold Person x4, Slay Living)
+  in contact + 6 GIANT ZOMBIEs (41 HP, 2x2) and 4 more later. Fresh planner `f21/plan.md`: AMBER's single-target Hold
+  Person held him in round 1, SIR killed him (`want=18`); MT's Fireball AT:23,13 on the six (18 each); melee for the
+  rest. **Won, none down**, 2,622 XP. The spy's Flail +3 to AMBER (unreadied); boots, cloak, helm +1, shield +1, plate
+  +1 left (everyone full but OUGO). Slot I `ts327_spy_won_I` (5,0) 16:38.
+- Left of 6e: the spider queen (3, (6,13)), the spectres (2, (9,13): answer NO to 'afraid of the dark'), the giants
+  ((7,10)), the rats, the cleric.
+
 ## Player 326 (2026-12-18): Treasures, Farr Windward F3, F4, Ougo's plan, the Port Llast pirates: all won, none down
 
 - Lab `~/gbr/player_lab/p326/ts326` (p325's tools, sed); fight folder `p326/f1` (`plan.md` try 1, `try1.md` what
