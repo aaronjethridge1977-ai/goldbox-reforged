@@ -12185,6 +12185,12 @@ open
   (planner `p325/f5/plan.md`, played on from the live start): MISSILE TOE's Stinking Cloud AT:26,10 (the north pair; one
   helpless), SNOOZELEAF's Fireball AT:31,12 on the east four in rounds 1 and 2 (ours at d2 >= 13), Hold Monsters (2
   held), fighters HOLD. 2,792 XP each, no treasure. Slot J `ts325_hole_won_J` (3,1), 19:46.
+- **The ogre room (step E from (4,11) onto (5,11), flag [01DE]):** 2 ogres, 3 ogre shamans (Hold Person x2 each), 2
+  ogre mages in a diagonal line (29,8)-(35,14), 4-9 squares off, the shamans seeing all of us. Planner `p325/f6/plan.md`:
+  reload the door save and buff (camp: PfE on six, MISSILE TOE's Minor Globe and Mirror Image, SNOOZELEAF's Mirror
+  Image, Prayer, Bless; slot C buffed; the start was identical). **Won in round 2, no damage:** Fireballs AT:31,11 and
+  AT:32,12 killed 6 of 7 in round 1 (ours at d2 >= 18); Silences; MMs on the last shaman. 1,552 XP each, 48 pp left.
+  **All five tunnel flags set; slot D `ts325_tunnels_done_D` (5,11), 10:58.**
 
 ## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
 
