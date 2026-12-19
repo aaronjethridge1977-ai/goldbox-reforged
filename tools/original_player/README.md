@@ -12872,6 +12872,20 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 345 (2026-12-19): Treasures, Icewolf done (chest, Bleak Sky); Freezefire's Lair (ECL 38) mapped
+
+- Lab `~/gbr/player_lab/p345` (p344's, sed). **The chest (8,14):** HAL examines, BASH: 3 unidentified RINGS (400, 1,500,
+  100 gp), all to GAUHOK (take.py refused 'no room'; TAKE by hand works for the active member).
+- Rested at the dwarves; **Bleak Sky (10,8)** is entered from (10,7) going S: IT IS TIME leaves the party at (8,9) facing W.
+- **fight.py's 'READY CHANGED ... readyset.py --restore' is a false report on Treasures:** the same list after every
+  fight while loadout.py --show is unchanged; running readyset.py --restore unreadies the party's armour (repaired by
+  loadout.py). Board request to the coach.
+- **ECL 38's layout** (`p345/ecl/ecl38_sum.txt`, `lair_map.txt`, `lairroute.py`): Icewolf's west exits at rows 1 and 7
+  enter the north-east part (cloud giants, umber hulks, the vampire and coffin, gorgimeras); row 14 a pocket that leads
+  south to Aurilssbaarg; **the finale (2,6)/(3,6) is reached only from (10,15)** (Aurilssbaarg's north edge, x=10), via
+  the avalanche tunnel (9,10) -> (7,8). Set fights: map byte &127 121-127 (the ON_GOTO at 8676).
+- Four yeti wanderers won, none down. Slot F `ts345_icewolf_6_5_F` (Icewolf (6,5)). Wrapped at the context line.
+
 ## Player 344 (2026-12-19): Treasures, Icewolf: the Northhelm, SNOOZELEAF to MU 11, two set fights won
 
 - Lab `~/gbr/player_lab/p344` (p343's, sed); `p344/rlw.sh SLOT` (reload until a known Journal word, type it).
