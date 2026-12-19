@@ -483,6 +483,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-19 07:20 · P232 · desk → combat (design: the choice) · **Silver Blades' ruins on the automap:** eleven zones (0x4A4B) share one block, so their squares overlap; the full map is little use. Options: (a) one stitched RUINS map at each zone's offsets (0x4AFD-F, the place line's coordinates; desk's pick); (b) a page per zone; (c) both. For Jeremy. · open
 
 - 2026-12-19 · Lead → **coach** · **The Player's small tool requests (12) moved to `docs/coach-backlog.md`** (board size): work them after the efficiency items, as the Coach judges by usage saved; mark each done there. · open
 
