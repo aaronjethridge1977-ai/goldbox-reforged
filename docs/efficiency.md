@@ -150,3 +150,10 @@ the 0.05 estimated for the whole reading class in section 3 (that estimate count
 
 **Measure after:** `eclbase.py N` on the next new-area runs (before: 13.1 %, 17.9 %; the sub-agent's turns: 39, 61);
 needs the Player post to name eclsum.py for a new area (board, to the Lead).
+
+**A local model (Jeremy's RTX 3060, 12 GB)?** The notes sub-agent's job after eclsum is a rewrite of a ~3 k-token
+digest into a ~1.5 k-token area note: a 7-8 B model at 4 bits (~40 tokens/s on a 3060) does it in under a minute, and
+would take the remaining ~10-15 sub-agent turns (~3-5 % of a new-area run, ~1 % of Player usage) to zero. Not
+recommended yet: luskan.md's best lines were judgement (the wrong opcode table caught, the dispatch offset worked out)
+that a small model would miss, and a wrong note costs a lost set fight (~0.12 pts). Revisit if the measure shows the
+digest leaves only mechanical rewriting.
