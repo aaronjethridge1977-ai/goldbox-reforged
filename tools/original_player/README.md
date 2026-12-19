@@ -12146,6 +12146,26 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
+
+- Lab `~/gbr/player_lab/p324/ts324` (p323's tools, sed). Fight folder `p324/f5/` (records `foes.txt`, `terrain_scout.txt`,
+  fresh planner's `plan.md`, `fight.log`, `scr.log`).
+- **The temple (event 5, step W from (11,15))** starts in contact: 3 hell hounds (32 HP, two squares each, **not immune
+  to Fireball**: they took its damage), 2 Kraken masters, 3 Zhentil lords (F12, 87 HP, AC -3), 5 Hosttower mages (MU8,
+  30 HP: Fireball, Lightning, Hold Person, Ice Storm) in a 4-row hall (22-26,11-14) against ours (26-31,11-14).
+- **Memorizing in Treasures:** MEMORIZE has no unmemorize; a slot frees only by casting, and the cast spell is queued
+  again for the next rest. Resist Fire lasts 90 minutes (cleric 9) and the rest for 4 of them takes 5 hours, so the
+  cast-then-rest trick can't give all six PCs Resist Fire: 4 Resist Fires (MT, JAGAERDA, ANNA, AMBER) + SNOOZELEAF's ring.
+- **Won, none down** (slots G `ts324_temple_buffed_G` (11,15) buffed, H `ts324_temple_won_H` (10,15)): round 1 MT's
+  Fireball AT:23,13 (all 5 mages and 3 lords inside; ANNA d2 13, HAL 17), two Silences (one mage silenced). The
+  Fireball left 2 mages at 1 HP; **crystal rule: the colour is the faction of the first foe to fall, and the party
+  held only GREEN (Hosttower)**, so nothing struck a mage until a Kraken master fell: Hold Person on the KMs, Hold
+  Monsters on 4 mages, SIR and JAGAERDA on KM D (`want=11`). Then two Fireballs at (23,13) killed every mage; MMs and
+  melee the rest. **ANNA examines the BLUE crystal: 'Now we have the Hosttower and Kraken crystals. Just one, the RED
+  ZHENTIL, remains'**; MT: the warships off Orlumbor are pirates under Waterdeep's flag; Tulgar Wrighttson will want to
+  hear. Held foes 'smash a crystal' (a held KM and a held mage did): only the first faller's colour counts.
+  Pile left (unidentified Bracers, Robes, Daggers, plate, two-handers: duplicates; 158 platinum): everyone is full.
+
 ## Player 323 (2026-12-18): Treasures, the NPCs' items moved; Mintarn to Orlumbor; the magic shop; slot F at the Talos temple's door
 
 - Lab `~/gbr/player_lab/p323/ts323` (p322's tools, sed). Orlumbor's ECL listing `p323/notes/ecl27.txt`; `p323/npcedit.py`
