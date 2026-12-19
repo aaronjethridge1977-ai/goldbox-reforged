@@ -172,6 +172,24 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 267: no new checks; Feeblemind's end (Curse, Silver Blades); Silver Blades' plate +1 (P227) and the menus' first word by site; the desk's P229-P231 (all games); Champions of Krynn research (docs only)
+
+- **Feeblemind's end works INT and WIS out again** (Combat 177's request; Curse and Silver Blades): `SpellCaster.ended`
+  on game.json's feeblemind effect calls ItemPowers.curse_recalc 1 and 2 (lab data/c266/st266 `feeble.gd`). Gated
+  with the items below (gate runs listed at the end).
+- **P227** (Silver Blades, ORIGINAL'S BUGS off only): the Banite priest's PLATE MAIL +1 (MON1ITM 71 record 0, byte 50
+  = 0) plays as +1; original-bugs S2. Lab runs keep the original's +0, so no check moves.
+- **The menus' first word by site** (`EclVM.menu_first(site)`; Silver Blades' list in game.json; Curse's `true` and
+  Pool's off unchanged: lab `data/c267/st267/mfirst.gd`).
+- **Desk P229-P231** (all games; Combat's scripts/ui, small changes): the intro once per game folder (a game opened from
+  the launcher after another showed a title waiting for a key and no credits) and a title outside the intro moves on
+  after the game's title time; LIBRARY is OTHER GAMES (key O); the saved games' list takes E as EXIT (it loaded slot
+  E). Lab `data/c267/st267/p229.gd`.
+- Gate runs: `_a` on 2f85575a green (fast 967/967, 7,536 s; Curse 616/616, 6,602 s) but Combat 179's scripts push
+  landed first; `_b` stopped for Combat 179's two requests; `_c` (fast 967/967 on 61a04655, 8,993 s) stopped for
+  Combat 180's push; `_d` stopped for the desk's three; the last on 8e207dce.
+- No coverage to run (`pos/rank267.txt` = rank266; no Curse check sealed since list 77).
+
 ## Chat 266: no new checks; item names from their words (all games); Silver Blades' save row switch, title, credits, spell counts, area names and wall marks; 400 ruins doors seen the same (lab only)
 
 - **Every item's name from its words** (P221; all games): `GameItem.from_record` names a record from its words 47-49

@@ -1071,6 +1071,22 @@ Frames and scripts in the lab's `data/c266/st266/` (README.txt); the original on
    mini-map marks New Verdigris' doors at 3,4 (`oursC/k2.png`). Open: the other blocks' names, the ruins' zones as
    their own maps (Combat).
 
+## 23. Feeblemind's end, the priest's plate, the menus' first word (main chat 267, 2026-12-19 06:19-)
+
+Lab `data/c267/st267/`.
+
+1. **Feeblemind's end** (*code*, Combat 177's request): INT and WIS worked out again from the record when the effect
+   ends (Talonius' Silver Blades magic.pas SpellHeal, read only); Curse the same.
+2. **P227, the Banite priest's PLATE MAIL +1** (*seen* by Combat 179 in DOSBox: the original plays it +0; *files*: the
+   only one of 273 records whose name words say +1 with byte 50 = 0): SSI's data; with ORIGINAL'S BUGS off it plays
+   +1 (game.json `item_plus_fixes`; docs/original-bugs.md S2).
+3. **The menus' first word** (*code*: explore.pas C, V, E; camp.pas M, R, A, CAST, MEMORIZE set the light to the first
+   word; the camp's V, viewchar.pas UseItemMenu and MenuVertical keep it; *seen* by Combat 179: ENCAMP on SAVE, the
+   walking VIEW on ITEMS, the camp's VIEW kept): game.json `menus.first_word_on_open` lists the sites; main.gd's
+   walking VIEW and CAST take it now; ENCAMP, the camp's and MAGIC's sites when Combat names its calls (board).
+   Ours' walking VIEW already opened on ITEMS for save J's two-word menus (st267 `v*`), so no frame shows the change
+   there; the four-word case is Combat's frame (combat179 sb/plate1/v1.png).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
