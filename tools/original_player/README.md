@@ -12146,6 +12146,32 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 330 (2026-12-19): Treasures, the road to Mirabar and the Council of Mirabar (required): won, none down; one road loss
+
+- Lab `~/gbr/player_lab/p330/ts330` (p329's tools, sed); fight folders `p330/f0` (road undead), `f2` (road band, lost),
+  `f14` (the Council: context.md, foes.txt, terrain.txt, plan.md by a fresh planner, fight.log, scr.log). **fight.py is
+  `~/gbr/player_lab/shared/fight.py`** (the lab's ts330/fight.py copy fails: no opx beside it).
+- **Slot I's casters were not re-memorized** (HP full only): MT had no Fireball although foedump listed 'FIREBALL x2'
+  (foedump counts spent spells, Player 325's (2)). Check the CAST list, or rest, before a fight.
+- Luskan (15,15) E: Jagaerda's farewell (YES), EAST TO MIRABAR, overland (9,5); `ovstep.py 6,2`. Encounters: (13,4) 4 wraiths,
+  6 wights, 7 ghouls (AMBER's and ANNA's TURN, Fireballs; won, nobody drained); (1,3) **5 Zhentil lords (87 HP, F12), 5 Kraken
+  masters, 2 black-robed spies (cl9: Hold Person x4, Slay Living)** in a knot 11+ squares off: wand charges and a Fireball, then
+  **SLAY LIVING killed SIULAJIA** (scr.log 06:20:44): reload slot A, camp rest, the band didn't come again.
+- A wand aim the game refuses (no line of sight: trees) leaves the cursor stuck; Escape to the AIM menu, NEXT through the
+  offered targets (the panel shows name and HP), then MANUAL and the arrow keys from a known target, TARGET.
+- Mirabar: west gate (0,11) (the guards' text, MORE TEXT/GO ON). Magic shop (13,10) from (12,10) E: Potion of Giant Strength
+  280, Rod of Stone to Flesh 1800, Cleric Scroll 2 Spells 660, Mage Scroll 3 Spells 1020, 720, 480 (contents unnamed); POOL then
+  EXIT shares the pool back. MT's scrolls (SCRIBE list): Dispel Magic, Lightning Bolt, Slow, Blink, Stinking Cloud.
+- **The Council (7,10), slots C (door, (6,10)), D (buffed), E (won):** PRESENT EVIDENCE, ~12 texts, the token (JEWELRY 2),
+  the fight: 15 KRAKEN MASTERs (47 HP), 12 HTOWER SORCSSes (MU8, 20 HP: Fireball, Lightning, Stinking Cloud, Charm) round us,
+  2 DWARF HEROes ours; wave 1 (4 KM, 2 sorc, 4 dwarves) and wave 2 (2 KM, 4 sorc) come in from the east (x 32-37). The same start
+  squares on two loads. Doorstep (camp at (6,10)): Resist Fire x4, PfE x7, MT Mirror Image + Minor Globe, SNOOZELEAF Mirror
+  Image, Bless, Prayer x2 (all still up at round 1; campcast reports MISSED for self spells that did go off). **Round 1: MT's
+  wand AT 21,6 and SNOOZELEAF's AT 20,12** (the north and west knots: 4 sorceresses dead, 4 at 7 HP), AMBER's Hold Person on the
+  three touching us, SIR and HAL struck them; MT's second charge AT 21,6 finished the north; SNOOZELEAF's Fireball AT 36,13
+  killed wave 2's knot. Won, none down (HAL to 39, SNOOZELEAF to 16). Loot: plain daggers, robes, bracers, darts (left).
+  Raurym's and Steelfist's invitations given. Wands left: MT 5, SNOOZELEAF 2.
+
 ## Player 329 (2026-12-19): Treasures, Ruathym (6g) done and Luskan's second visit: all won, none lost; one reload (a drain)
 
 - Lab `~/gbr/player_lab/p329/ts329` (p328's tools, sed); square guides `p329/ecl/ruathym.md` (ECL1 32) and
