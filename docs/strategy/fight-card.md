@@ -25,6 +25,10 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 - **Who a spell can't touch:** Hold Person and Charm Person: persons only (no undead, giants, large monsters: Hold
   and Charm Monster for those). Sleep: low-level foes only. Stinking Cloud: nothing that doesn't breathe (undead).
   Magic resistance can stop any spell outright: read it in the records.
+- **Dispel Magic strips spell effects, a foe's as well as ours:** each effect on each target goes on a roll of 50%,
+  +5% for every level the caster has over the effect's caster (-2% a level under); it also clears clouds beside the
+  aim (*code*, the Pools rebuild). Use it on a foe's shield or protection before striking him (a Fire Shield hurts
+  whoever hits him); an effect a monster is born with may not be dispellable: read its record first, then try.
 - **Charm turns a foe into an ally for the fight;** a charmed caster's spells then hit his own side.
 - **Buffs:** Bless skips members a foe is touching (cast before contact); Prayer lives on its caster (keep him up);
   short buffs cast in camp run out before a fight that is many steps away (count the steps, SEARCH off).
