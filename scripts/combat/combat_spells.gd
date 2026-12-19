@@ -2012,7 +2012,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					c.message.emit("%s IS UNAFFECTED" % t.name)
 					continue
 				SpellCaster.add_affect(t, EFFECT_HASTE, id, dur, lvl)
-				c.message.emit("%s IS SPEEDY" % t.name)
+				# Silver Blades: "IS HASTENED" (game.json speed_words; DOSBox, Combat Chat 181: GARRET's Potion).
+				c.message.emit("%s %s" % [t.name, String(GameData.game().get("speed_words", "IS SPEEDY"))])
 				haste_mark(t)
 		63:         # Dust of Disappearance: the caster's whole side (Pool). Curse (Combat Chat 102; Talonius' Curse cbtacts.pas
 			# CastSpellCombat's last case, read only: target type 7, so (7 and 3) + 1 = 4 picks, Escape ends them; seen in
