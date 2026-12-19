@@ -1612,9 +1612,16 @@ func _after_fight_removals() -> void:
 ## and so DetermineCombatResults' loop too (Talonius' Curse eclvm.pas EclCombat, postcbt.pas, read only; Combat Chat 137:
 ## Dracandros' courtyard, 5.51 A8D4 after A882, took FAELAR's second Stinking Cloud clock off, check 1029).
 static func after_fight_removals(members: Array) -> void:
-	var ids: Array = (GameData.game().get("after_fight_removed", {}) as Dictionary).get("ids", [])
+	var cfg: Dictionary = GameData.game().get("after_fight_removed", {})
+	var ids: Array = cfg.get("ids", [])
 	if ids.is_empty():
 		return
+	# Silver Blades: passes 2 (DOSBox, Combat Chat 181: three records of 51 on DURGIN left one; two of 21, 51 or 3: none).
+	for _pass in int(cfg.get("passes", 1)):
+		_remove_after_fight(members, ids)
+
+
+static func _remove_after_fight(members: Array, ids: Array) -> void:
 	for m in members:
 		var pm: PartyMember = m
 		for raw_id in ids:
