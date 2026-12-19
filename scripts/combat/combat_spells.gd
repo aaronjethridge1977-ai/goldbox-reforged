@@ -1996,7 +1996,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				# Giant Strength's 1d4 x 10 + 40 minutes is the one roll above (GAME.OVR 0x2783D; Combat Chat 52, Player 48's
 				# p45i5 draw 4307: BRAM's potion, one d4 in the original, ours rolled it again here).
 				if Strength.add(t, table.effect(id), id, v.x, v.y, dur):
-					c.message.emit("%s IS STRONGER" % t.name)
+					c.message.emit("%s %s" % [t.name, SpecialAffects.enlarge_words(id)])
 				if c.types != null:
 					t.recalculate(c.types)
 		57:         # Potion of Speed

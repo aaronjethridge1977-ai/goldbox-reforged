@@ -438,3 +438,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   level) clears the damage and the effect (but 91 and 82). Only two of MON1's 70 monsters have it: DRIDER 15, LIZARD
   KING 20 (combat181/proj mr181.gd); ours gives Silver's monsters none. Wants the byte read from the game record, each
   spell's element mask from magic.pas, and a look with the byte poked on a trooper.
+- **Enlarge** (curse_enlarge "silver", enlarge_words): Curse's ladder by caster level (18/00 to 18/100 at 1-6, 19 to 22
+  at 7-11), but any other level gives 23 where Curse's gives 18/00, and the line is IS ENLARGED (Curse's and Pool's IS
+  STRONGER). Seen: NESSA's mage level poked to 12 at save J's commander fight, her Enlarge on herself (c181scen.log
+  row 148 NESSA IS ENLARGED; her record's effect [12, 120, 123]: 123 is 23 packed as Strength + 100); the second look
+  is magic.pas SpellEnlarge's last case. Ours (combat181/proj en181.gd): level 11 STR 22, 12 STR 23 for 120 minutes.
+  Before: Silver ran Pool's (18/xx, at most 18/100 from level 6) and IS STRONGER.

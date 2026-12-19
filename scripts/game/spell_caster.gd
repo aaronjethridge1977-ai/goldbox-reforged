@@ -175,7 +175,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				return out
 			var minutes := special_duration(table, id, lvl, rng, false)
 			if Strength.add(t, table.effect(id), id, v.x, v.y, minutes):
-				out.append("%s IS STRONGER" % t.name)
+				out.append("%s %s" % [t.name, SpecialAffects.enlarge_words(id)])
 			return out
 		58:                 # Neutralize Poison (an item's power): GAME.OVR 0x29E65
 			# The poison and Slow Poison's effects go, "IS CURED" (0x2BF6B: a found effect is
