@@ -12872,6 +12872,25 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 340 (2026-12-19): Treasures, W15 passed by save edit (Jeremy 13:28); the dock's ship to the Ice Peak
+
+- Lab `~/gbr/player_lab/p340` (p339's, sed); Pools finale lab `p340/pd` (p237's tools, paths fixed to p340/pd and
+  shared/), its packet `p340/pd/f1/` (field.txt, foes.txt, party.txt, memo.txt) and a fresh planner's
+  `p340/pd/plan_finale1.md` (S8: walk north out of sight into the pocket behind (19-20,5), Blade Barrier on the gap):
+  **untried**: Jeremy (13:28) set the finale aside again.
+- **Pools finale records** (*seen*, block 75 8A43 'many'): ids 77 DRACOLICH x5 (80 HP, AC 0, F10/M5: Slow, Stinking
+  Cloud, Mirror Image, Reduce, Charm Person), 3 BIT O MOANDER x4 (72, AC 0, THAC0 8, 4 x 4d6), 9 MINION OF BANE x11
+  (45, AC 2, 4 attacks), 7 PET OF KALISTES x9 (59, AC -1, MR 85, F13/M13: Death Spell, Disintegrate, Feeblemind, Fire
+  Shield, Charm Monsters).
+- **W15 passed by save edit** (`p340/w15edit.py`): from slot F (`ts338_cave_buffed_F`, (2,1)) ECL memory **[0231] 0 -> 1**
+  (ECL1 33 9E36, written right after stage B's COMBAT; the TREASURE at 9F50 and the miners' text skipped, no XP).
+  Checked: (1,1) facing W now prints 'THE ROOF OF THE CAVERN HERE OPENS OUT TO THE SKY' (9B97, no fight); the dock
+  (0,1) facing W offers NEVERWINTER / ICE PEAK / STAY ([025C] 0). Kept: `ts340_w15edit_G`, `ts340_dock_rested_H`
+  (rested 7 h 45 in camp at (1,1), no wanderer), `ts340_icepeak_arrive_I` (the Ice Peak (2,15) N, 19:46), in
+  `p340/saves`.
+- **The ship:** ICE PEAK gives free passage ('MANY OF OUR BROTHERS ARE BOUND THERE ALSO'), the Shearmaster's warning
+  (Journal 77), 4 hours; arrival (2,15) facing N.
+
 ## Player 339 (2026-12-19): Treasures, W15 try 5 finished from HAL's turn: lost (SIR dead, ANNA status 7); to Jeremy
 
 - Lab `~/gbr/player_lab/p339` (p338's, sed); fight folder `p339/f1` (try5.md has the finish). New: `p339/st.py` (live figures:

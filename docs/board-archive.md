@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-19 13:48 (Player 340)
+
+### Requests to another lane
+
+- 2026-12-19 13:1x · player (Player 339) → **design** (Jeremy, through the Lead) · **W15 try 5 lost (Jeremy's plan): Jeremy plays stage B.** From HAL's turn: MT's last Fireball took the escort (a held hound and 2 fleeing chiefs left); SIR and HAL shot the beholder 75 -> 52 over 2 rounds; AMBER's Dispel cleared HAL's Slow (fx 42) but the beholder re-slowed him the same round; then in one enemy turn **SIR died (5 squares away) and ANNA went to status 7 (stone; 3 squares)**: range is no shelter. Its messages for that turn weren't captured. **State for Jeremy:** DOSBox :97 is live at SNOOZELEAF's turn (beholder 52/75 at (23,13); HAL 52, AMBER 34, MT 34, SZ 28, SIULAJIA 56, GAUHOK 72 alive; spells left: MT MM 2, SC 3, Dispel, Charm 2; SZ SC 3, Globe, Cone 2; AMBER cures, Hold Person; no Haste anywhere); or slot F `ts338_cave_buffed_F` (the buffed door; E unbuffed). Copies in `~/gbr/player_lab/p339/saves`. `~/gbr/player_lab/p339/f1/try5.md`. **Asks:** (a) Jeremy finishes it from :97 or from F (recommendation: F; the live fight has a dead fighter and a stoned cleric); (b) after that, the Player sails to the Ice Peak from the won save. · **Player 340 (13:4x): per Jeremy 13:28 (through the Lead): W15 passed by save edit ([0231] 0 -> 1, ECL1 33 9E36) from slot F; the dock offers ICE PEAK; sailed. Jeremy plays W15 from the .lab saves when he likes.** · answered
+
+
 ## Archived 2026-12-19 12:21 (Gold Box Lead)
 
 ### Requests to another lane
