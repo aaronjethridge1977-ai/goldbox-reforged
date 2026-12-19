@@ -379,7 +379,7 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   turn_earlier_cleric: no Turn Undead in Silver. Also: SelectCombatTargets refuses the caster itself for multi-pick
   spells and 23, 49, 94 ("Cannot target yourself"). The other 42 keys (display, walking, the overland, chargen) not
   read yet.
-- **Silver's facing, seen once (the record byte), not built:** the original keeps each figure's cell in a table at
+- **Silver's facing, seen (the record byte), built for blows and missiles (game.json curse_dir "strict"):** the original keeps each figure's cell in a table at
   DS:0x7EE3 (4 bytes a creature in the list's order: x, y, slot; found by a one-step diff) and its facing in the combat
   record's byte 9 (the character record's +0x1A1 points there; lab combat180/face.py). Save J's commander fight: NESSA
   at 24,14 facing 4 threw a dart at the BC TROOPER at 26,11 (2 east, 3 north; HP poked to 42 to tell it apart): she
@@ -387,4 +387,9 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   runs for Silver, give 0. A cast turns the caster by another routine (pathing.pas IsDirToward, a wedge test from the
   neighbouring square): ALWYN's Hold Person at BC LORD 4 east 1 south left him facing 2, as both rules give there. Darts
   can't be thrown with a foe adjacent, reach 4 (Silver's range: the longer axis plus half the shorter), and a figure out
-  of sight isn't offered. No tracer ran for the throw (its window had closed): the build wants a second look.
+  of sight isn't offered. Second look with the tracer running (c180mwa.log draw 62): the same throw turned NESSA 4 -> 1
+  and the trooper 6 -> 5 (Pool's wedges give 0 and 4). Built: combat.gd slope_dir's strict mode for face_dir; casts keep
+  wedge_dir (combat_spells.gd). **Casts seen by the wedges** (c180cfa, the same fight, NESSA at 23,11 with Magic Missile
+  poked into her slots): at the BC NECROMANCER at 31,15 (8 east, 4 south; HP poked to 29) she stayed at 2; on her next
+  turn her facing byte poked to 0, at the BC VETERAN at 29,15 (6 east, 4 south; HP poked to 59, 59 -> 39) she turned
+  0 -> 2 (frames lab combat180/frames_cf/pre2, post2): the wedges' E; the strict sectors give SE (3). Ours the same.
