@@ -368,7 +368,8 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   curse_effect_check, area_weigh_saves, aim_one_try, aim_no_area, missile_half_up, curse_lost_spell, single_volley,
   cloud_clock_effect 40, curse_bolt, poison_con_effect -1, item_spell_direct, aim_exit_casts, haste_reaches_dead,
   curse_blink, fled_removes_fallen. **Differ:** curse_dir (charhlp DirTowardTarget: the diagonal sectors strict, so a
-  figure 1-2 squares along the row is due east / west); struck_attacks_reset (RecalcAttacksLeft: a figure that has
+  figure 1-2 squares along the row is due east / west; against Pool's wedges, which ours runs for Silver now, it differs at
+  49 of 168 offsets within 6 squares, none adjacent: lab combat180/dircmp.py); struck_attacks_reset (RecalcAttacksLeft: a figure that has
   struck takes the new count only when lower); backstab_curse (Silver's own weapon types, and adjacent only);
   curse_magic_resistance (a record byte, rolled only with an effect id pending and the damage's magic bit; 91 and 82
   kept); curse_caster_level (no paladin clause in the no-levels test; the cleric list takes the full paladin level);
