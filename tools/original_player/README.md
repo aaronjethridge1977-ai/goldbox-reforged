@@ -12872,6 +12872,19 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 337 (2026-12-19): Treasures, W15 try 4: stage A won (none down), stage B lost to the beholder
+
+- Lab `~/gbr/player_lab/p337` (p336's, sed); fight folder `p337/f1` (plan.md, try4.md, fight.log, scr.log). New:
+  `p337/keys.py KEY...` (opx keys: `m Left Left Return` walks a member), `p337/fx.py` (every member's effect records),
+  `p337/pend.py SPELL X Y` (keeps a delayed spell's square for fight.py when castat says 'did not take').
+- **castat's 'did not take' (exit 4) on a delayed Fireball is the begun cast, but no square is kept:** fight.py's next call
+  finds the aim open and EXITS it ('no target'): the spell is lost. Run `pend.py` right after an exit 4.
+- Treasures: Ice Storm does nothing to yetis/ice hounds (cold); Slow (the beholder's) is not an effect record; a potion
+  must be READIED before USE in combat ('MUST BE READIED'). fight.py's READY CHANGED compares with `$OP_LAB/.ready_set.json`
+  (stale: 2026-12-18): run `readyset.py --save` before a fight, or ignore it; only SIULAJIA (an NPC on QUICK) really changed.
+- W15 stage B: SZ's Fireballs (from (31,13)) killed the escort; the beholder's DEATH and DISINTEGRATE rays at melee range
+  killed 2 and downed 2 more in 3 rounds while our slowed rush arrived. To Jeremy.
+
 ## Player 336 (2026-12-19): Treasures, W15 (Fireshear's sea cave): stage A won once, stage B lost to the beholder; defeat report
 
 - Lab `~/gbr/player_lab/p336` (p335's tools, sed); fight folder `p336/f1` (try2.md, defeat.md, fight.log, fight_try2.log);
