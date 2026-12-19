@@ -65,7 +65,13 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 		caster.forget(id)
 		out.append("%s CASTS %s" % [caster.name, table.name_of(id)])
 	var targets: Array = []
-	match table.target(id):
+	# Silver Blades numbers the whole party 3 (game.json camp_party_target; Talonius' Silver Blades magic.pas
+	# NoncombatCastTargetMenu, read only); Pool and Curse 4. DOSBox (Combat Chat 181, save J's camp): NESSA's HASTE
+	# hastened and aged all six. Ours cast it at no one.
+	var tt := table.target(id)
+	if tt == int(GameData.game().get("camp_party_target", SpellTable.TARGET_PARTY)):
+		tt = SpellTable.TARGET_PARTY
+	match tt:
 		SpellTable.TARGET_SELF:
 			targets = [caster]
 		SpellTable.TARGET_MEMBER:
@@ -255,7 +261,9 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				# read only), so the camp's Haste ages nobody; the fight's handler does (BeginRound, condition 18: ours's
 				# haste_mark). DOSBox bs44444444 (Combat Chat 155): NESSA's camp HASTE ran out on the long walk to 6.66's
 				# brush and nobody aged; with the fight soon after (tb11111111, rm11111111) everyone did.
-				if GameData.game().get("haste_ages_in_fight", false):
+				# Silver Blades ("round": its cast runs the handler on the targets at once, as Pool's; DOSBox, Combat Chat
+				# 181, save J's camp: NESSA's HASTE aged all six by 1, [39, 14, 27]; a second cast aged nobody).
+				if GameData.game().get("haste_ages_in_fight", false) and str(GameData.game().get("haste_ages_in_fight")) != "round":
 					continue
 				for a in m.affects:
 					if int(a.effect) == table.effect(id):
