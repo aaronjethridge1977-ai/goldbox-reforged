@@ -12146,6 +12146,28 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: the rubble room's bulettes won, none down
+
+- Lab `~/gbr/player_lab/p325/ts325` (p324's tools, sed); `ts325/rl.sh LETTER`: one reload, prints the Journal heading
+  and word asked and the answer from any `p3*/notes.md` (UNKNOWN: reload again). Fight folders `p325/f1` (wanderers),
+  `p325/f2` (the rubble room: `context.md`, `foes_scout.txt`, `terrain_scout.txt`, the planner's `plan.md`, `fight.log`).
+- **Treasures has save slots A-J only** (SAVE WHICH GAME: A B C D E F G H I J); this run reuses A (door), B (inn), C
+  (buffed), D (won).
+- **Wanderers in the tunnels are frequent:** rock reptiles at (3,15), then three ogre bands (4 ogres, shaman, ogre mage)
+  within 15 minutes of camp at the door (6,15) (a FIX was cut twice). Rest at the inn (9,13) (1 pp; 8.5 h REST then
+  FIX: all full), not at a door. A held member hit by an ogre: 'WITH ONE CRUEL BLOW' took HAL from 110 to 0, status 4
+  (unconscious, bandaged), not dead.
+- **foedump.py's spell list counts spent spells** (the memorized slots): SNOOZELEAF showed MAGIC MISSILE x4 with none
+  left in the game's CAST list. Read CAST in the game, not foedump, for what's left.
+- **The rubble room (event at (7,15), flag [01E2], door (6,15) E):** 'monsters push up from beneath your feet': 4
+  BULETTEs (41 HP, AC -2, THAC0 12, 3d12) in contact, **biting before our first turn** (ANNA -15 to -32 before SIR's
+  menu); 4 GIANT KAMPFULTs (34 HP, AC 4, 6 attacks) listed underground (status 11/13), never surfaced in either try.
+  Hold Monsters holds bulettes (up to 4 targets).
+- **Won, none down, round 2** (fresh planner `p325/f2/plan.md`; doorstep Mirror Image x2, Bless, Prayer; slot C
+  buffed): round 1 SNOOZELEAF's Stinking Cloud AT:27,11 (bulettes B and D), MISSILE TOE's Hold Monsters on all 4 (A and
+  C held), AMBER's Flame Strike; round 2 SNOOZELEAF's Fireball AT:30,11 (ours at d2 >= 13), blows on the held. 1,595 XP
+  each, no treasure. Slot D `ts325_rubble_won_D` (7,15), 17:20.
+
 ## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
 
 - Lab `~/gbr/player_lab/p324/ts324` (p323's tools, sed). Fight folder `p324/f5/` (records `foes.txt`, `terrain_scout.txt`,
