@@ -771,6 +771,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-19 11:41 · Lead (from the business side; standing) · **Rules logic behind a clear function:** from now on, when new code touches rules logic (to-hit, damage, saves, initiative, spell effects, levels, XP, conditions...), keep it behind a clearly named function rather than inline, **where that costs nothing extra**. No refactoring of existing code for this; Krynn and the games come first. Background: docs/ruleset-interface.md (an inventory, coming), ai-business-ideas `ideas/crpg-engine-platform.md`.
+
 
 - 2026-12-19 · combat (Combat Chat 179) · **Silver Blades (lab only): the camp's menus step the member on Up / Down** (wrapping; Left / Right move the menu's light; Enter takes the lit word; Home, End, PgUp, PgDn light the first member; ORDER's PLACE moves on Up / Down; game.json menus camp_member_arrows; camp_screen.gd). Before: Pool's Home / End, the arrows lit the first member, Enter did nothing.
 - 2026-12-19 · combat (Combat Chat 179) · **Silver Blades (lab only): the shop's BUY list as the original's (P219)** (no title, 22 rows from row 1, the first item lit, the price at column 38; Esc keeps the shared light; Left / Right move the light at the list and the shop's menu, Up / Down there step the buyer; game.json shop, menus arrows_light; shop_screen.gd). Before: Pool's SHOP page, the second item lit, PREV offered.
