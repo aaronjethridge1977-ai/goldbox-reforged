@@ -12180,6 +12180,11 @@ open
   the room's NW (17-24,5-9)**, not under the party: both Hold Monsters found them UNAFFECTED; SNOOZELEAF's Fireball
   AT:22,7 (one dead, three at 9-17) and 4 Magic Missiles finished them on JAGAERDA (9/69). 1,785 XP each, no treasure.
   Slot H `ts325_ropers_won_H` (2,5).
+- **The hole bulettes (step E from (2,1) onto (3,1), flag [01DF]):** 'a new hole opens and fearsome monsters attack':
+  **7 BULETTEs in contact, biting first** (98 HP off four members before our first turn). **Won, none down, round 3**
+  (planner `p325/f5/plan.md`, played on from the live start): MISSILE TOE's Stinking Cloud AT:26,10 (the north pair; one
+  helpless), SNOOZELEAF's Fireball AT:31,12 on the east four in rounds 1 and 2 (ours at d2 >= 13), Hold Monsters (2
+  held), fighters HOLD. 2,792 XP each, no treasure. Slot J `ts325_hole_won_J` (3,1), 19:46.
 
 ## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
 
