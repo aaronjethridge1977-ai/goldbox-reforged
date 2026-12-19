@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 347 (2026-12-19): Treasures WON: the finale's two halves and the ending (NEW_ECL 51)
+
+- Lab `~/gbr/player_lab/p347` (p346's, sed). Planner `p347/plan_finale.md` (S2+S3, then S5+S4); fight folders `p347/f1` (half 1:
+  start1.log, fight.log, r*.out, plan*.txt), `p347/f2` (half 2: probe.out, foes.txt), `p347/end/texts.txt` (the ending's texts).
+- **(4,6) is a never-break rest square** (byte 20). Spell swap there: cast the Cure Lights in camp (on anyone), MEMORIZE shows them
+  queued: EXIT, light RESIST COLD, MEMORIZE, EXIT, KEEP; MT's CHARM MONSTERS cast in camp -> 'LOSE IT?' YES, then MINOR GLOBE
+  (page 2 with NEXT). Rest 7 h. `reord.py` now reads the last lit row (row 5, SIR, reads as lit too).
+- **Half 1:** start 1: a mage's Hold Monsters (Minor Globe doesn't stop 5th level) held HAL, GAUHOK, AMBER; a spy slew GAUHOK:
+  restarted (rlw.sh I). Start 2: MT's Wand of Ice Storm at (22,7) (18-23 to the NW knot), AMBER's Hold Person, SN's cloud at (34,12),
+  ANNA's Silence at (35,14); round 1 met. The 2 enemy waves (master, spy, mage) appear **inside our ranks** (mage at (27,11), spy
+  on ANNA's square). Spy Hold Persons + master blows put HAL, ANNA, GAUHOK at 0 (unconscious, not dead); SN's Hold Monsters held
+  4 masters; the dwarves finished it. **No heal between the halves:** half 2 began with 3 down.
+- **Half 2:** FREEZFIRE (record 17: 112 HP, AC -8, THAC0 4, 2 attacks 1d10, MU14: Disintegrate, Globe of Invulnerability, Cone x3,
+  Ice Storm x3, Hold Person x2, Slow x2; breath cold) at (26,13) with 8 dwarves (allies). His breath hit the dwarves (56/112);
+  **MT's Hold Monsters held him in round 1; a dwarf slew him.** SN's Fireball AT (24,15) was refused (no line).
+- **The ending** (9F41-A3BD): carried to Icewolf, all healed; reward piles at A1AE (15,000 pp, 250 gems, 40 jewellery) and
+  A27E (20 + 20); Waterdeep, the banquets, 'THE HEROES OF THE NORTH'; NEW_ECL 51: the party at (7,1) W, CLEAR SKIES, free to walk.
+- Tool notes: fight.py's GUARD for a caster beside a held foe strikes it (darts: exit 23); `--quick NAME` worked instead. SN's
+  Wand of Magic Missiles is skipped unless readied. `CURE SERIOUS WOUNDS` with no target went to the (unhurt) caster: name the member.
+- Slots (p347/saves): H `ts347_door_rested_H` (4,6, swapped and rested, reordered); I `ts347_door_buffed_I`; **J `ts347_game_won_J`** (7,1).
+
 ## Player 346 (2026-12-19): Treasures, through Aurilssbaarg and the avalanche to the finale's door (4,6)
 
 - Lab `~/gbr/player_lab/p346` (p345's, sed). Icewolf (6,5) lies in the mountain-path region: no walker route to the dwarves
