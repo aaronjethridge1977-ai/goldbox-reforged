@@ -810,9 +810,11 @@ static func _curse_raise_dead(t: PartyMember, out: PackedStringArray) -> void:
 	if rec.size() <= 0x74 or not t.status in [PartyMember.STATUS_DEAD, PartyMember.STATUS_ANIMATED] \
 			or rec[0x18] == 0 or rec[0x74] == 2:
 		return
-	for type in [0x20, POISONED]:
+	# Silver Blades' SpellRaiseDead takes off poison alone (game.json raise_dead_removes; Combat 180: its 32 is Dispel
+	# Evil's touch, kept).
+	for type in GameData.game().get("raise_dead_removes", [0x20, POISONED]):
 		for a in t.affects:
-			if int(a.effect) == type:
+			if int(a.effect) == int(type):
 				t.affects.erase(a)
 				break
 	t.status = PartyMember.STATUS_OKAY
