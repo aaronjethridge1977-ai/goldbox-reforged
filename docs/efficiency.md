@@ -194,3 +194,5 @@ Treasures (3 s). The loot and train walks are not yet run live (no pile or level
 **Expected:** #333's 48 rows.py + 11 campin.sh calls are ~12 walks; at one call a walk, menus/keys falls from 76 turns
 to ~30, about half the class: **~10-13 % of a run** (the class is 23-27 %). Stopwatch: no timed tool changed.
 **After:** `coach3/c26/menusplit.py N` on the next Player runs (go.py now counted as menus/keys by usesplit/hours).
+**Installed** 2026-12-19 10:37 (`coach3/install.sh`; Player 335 had ended at 10:35), with walk.py's Treasures SPECIAL
+(Player 291). One more before: **#335 menus/keys 32 % of units, 62 turns, rows.py 33 calls** (it ended before go.py).
