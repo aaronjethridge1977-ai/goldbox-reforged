@@ -12146,6 +12146,24 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 326 (2026-12-18): Treasures, Farr Windward: the secret office (F3) won, none down
+
+- Lab `~/gbr/player_lab/p326/ts326` (p325's tools, sed); fight folder `p326/f1` (`plan.md` try 1, `try1.md` what
+  happened, `plan2.md` the re-plan, both by fresh planners). New: `ts326/lit4.py ROW` (the lit item row, skipping the
+  white 'READY ITEM' header that lit1.py stops on), **`ts326/usewand.sh X Y [ITEM]`** (at a member's combat turn: USE
+  the readied wand, aim at square (X,Y) by aimat.py; fight.py has no USE).
+- **F3, the secret office (step E from (8,4) onto (9,4)):** 8 GREAT MARGOYLEs + 4 CITY GUARDs in contact (the same
+  squares every load; who acts first varies). **Stinking Cloud does nothing to great margoyles** (only the guards
+  choked); **Hold Monsters held one margoyle a cast** (two picked each time). Try 1 (Clouds, Hold Monsters, an Ice
+  Storm spell): the margoyles focused ANNA (28,14) from the start, 73 to dying in round 3: reloaded the buffed door.
+- **Try 2 won in 3 rounds, none down** (doorstep: PfE on all, Mirror Image x2, Prayer, Bless; **the Ice Storm wands
+  readied in camp first: an unreadied wand isn't offered**): four wand charges by USE (instant): AT:30,12 twice (the
+  five on ANNA and HAL: 27, then 22 each), AT:27,9 twice (the north pair); blows and Magic Missiles on the rest.
+  **Ice Storm's area is d2<=5** (hit at d2 2, 4, 5; ANNA at d2 8 untouched, twice): one roll for all, no save.
+  3,895 XP each; plain guard gear and 4 pp left. The spies' files text ('a file on everyone in Farr Windward').
+  Slots C `ts326_office_buffed_C`, D `ts326_office_wands_D` (both at (8,4)), **E `ts326_office_won_E` (9,4)**.
+- OUGO and JAGAERDA are NPCs: fight.py puts an NPC with no plan items on QUICK; give them GUARD/HOLD items.
+
 ## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: all five set fights won, none down; to Farr Windward, Ougo joined
 
 - Lab `~/gbr/player_lab/p325/ts325` (p324's tools, sed); `ts325/rl.sh LETTER`: one reload, prints the Journal heading
