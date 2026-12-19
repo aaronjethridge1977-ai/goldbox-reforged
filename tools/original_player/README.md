@@ -12165,6 +12165,16 @@ open
   ZHENTIL, remains'**; MT: the warships off Orlumbor are pirates under Waterdeep's flag; Tulgar Wrighttson will want to
   hear. Held foes 'smash a crystal' (a held KM and a held mage did): only the first faller's colour counts.
   Pile left (unidentified Bracers, Robes, Daggers, plate, two-handers: duplicates; 158 platinum): everyone is full.
+- **Tulgar Wrighttson (event 23, (11,3)):** 'you share the information proving the warships are not Waterdeep's'; he
+  summons Waterdeep's ambassador. **+7,500 XP to every member, JAGAERDA too** (two looks: the walk, then reloaded H and
+  read XP before/after with `p324/ts324/xp.py`): ECL1 27's GIVE_EXP `1, 75` (0x9521, inside the castle's routine
+  939A-99E1) is **75 x 100**, not 75,000 (Guide 18's ask). Inn (9,13) rest 1 pp: 12 hours, then FIX; slot I
+  `ts324_inn_rested_I`.
+- **The tunnels' set fights (second list, flags [01DE]-[01E2]):** 0 ogres (5,11) door (4,11); 1 bulettes 'holes'
+  (3-4,0-1) door (2,0)/(2,1) (past the ropers); 2 ropers (1-3,3-5) door (1,5); 3 kampfults (1-2,11-12) door (2,10);
+  4 the rubble room's bulettes (7-8,14-15) door (6,15) (and a secret way E at (8,14)). `p324/ts324/doors.py` lists
+  each fight region's doors and the route length. A wandering ogre band (4 ogres, shaman, ogre mage) met at (7,12) on
+  the way to (6,15): won, none down; slot J `ts324_ogres_won_J` (7,12), 00:48, spells near full (4 MMs spent).
 
 ## Player 323 (2026-12-18): Treasures, the NPCs' items moved; Mintarn to Orlumbor; the magic shop; slot F at the Talos temple's door
 
