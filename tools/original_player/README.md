@@ -12167,6 +12167,19 @@ open
   buffed): round 1 SNOOZELEAF's Stinking Cloud AT:27,11 (bulettes B and D), MISSILE TOE's Hold Monsters on all 4 (A and
   C held), AMBER's Flame Strike; round 2 SNOOZELEAF's Fireball AT:30,11 (ours at d2 >= 13), blows on the held. 1,595 XP
   each, no treasure. Slot D `ts325_rubble_won_D` (7,15), 17:20.
+- **The kampfult room (step S from (2,10) onto (2,11), flag [01E1]):** 'filled with spiderwebs... KAMPFULTS!': 4 giant
+  kampfults and 3 great vilstraks in a knot at rows 13-16, ours at rows 11-12 (not in contact); 4 bulettes underground.
+  **Won in round 1, no damage** (planner `p325/f3/plan.md`): MISSILE TOE's and SNOOZELEAF's Fireballs AT:27,16 (all 7
+  inside, ours at d2 >= 16), ANNA's Prayer; the bulettes never surfaced. 154 XP each. Slot F `ts325_kampf_won_F`.
+- **The 'ropers' room (step E from (1,5) onto (2,5), flag [01E0]):** 'thick strands of rope... they're monsters': 5
+  giant kampfults and 2 great vilstraks in contact (an L round the party's N and E), 4 bulettes underground. **A
+  kampfult's grab (fx 144, 'GIANT KAMPFULT IS CRUSHING ANNA THEMA') takes MOVE and CAST off the member's menu** (AIM
+  USE GUARD QUICK only): fight.py's strike then loops ('stuck: the same turn five times' / 'the key did nothing'):
+  GUARD by hand. **Won, none down, 4 rounds** (planner `p325/f4/plan.md`): Fireball AT:23,7 on the north block,
+  Stinking Clouds AT:26,10 and AT:28,12 on the east line, fighters HOLD; **all 4 bulettes surfaced in rounds 2-3 at
+  the room's NW (17-24,5-9)**, not under the party: both Hold Monsters found them UNAFFECTED; SNOOZELEAF's Fireball
+  AT:22,7 (one dead, three at 9-17) and 4 Magic Missiles finished them on JAGAERDA (9/69). 1,785 XP each, no treasure.
+  Slot H `ts325_ropers_won_H` (2,5).
 
 ## Player 324 (2026-12-18): Treasures, Orlumbor's Talos temple won, none down; the BLUE crystal
 
