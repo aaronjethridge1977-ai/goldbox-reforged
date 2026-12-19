@@ -415,7 +415,8 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   40, 31, 51, 52, 53): records relabelled in memory, the foes poked down, CONTINUE BATTLE NO: 3, 11, 31, 53 taken off,
   8, 25, 26, 47, 56, 89, 97, 105 kept; two 21s, two 51s, two 3s on one member all gone; three 51s left one. **The
   original runs the list twice; the rebuild shows one pass** (one RemoveEffect per id; PostCombat calls it once). Read
-  only for Curse: ours takes one record there (Combat 94's reading); a Curse look would settle whether Curse's runs twice too.
+  only for Curse: ours takes one record there (Combat 94's reading), and Curse's own evidence says once: check 794,
+  AKABAR's two clouds left [40, 4, 5] in the original's save after the fight (a second pass would have taken it).
 - **Backstab** (backstab_curse, backstab_weapons [3, 4, 17, 18, 19], backstab_adjacent; cbtacts.pas IsBackstab): any
   armour, Silver's own weapon types (dagger 4, long sword 18), no large figure, adjacent, the rear AC less 4. Seen: a BC
   TROOPER's facing poked away from DURGIN (plate mail, long sword) and its flank count to 2: "DURGIN / -BACKSTABS- /
