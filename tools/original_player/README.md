@@ -12146,6 +12146,29 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 333 (2026-12-19): Treasures, the Firemines' X6 chamber won (both stages, none down)
+
+- Lab `~/gbr/player_lab/p333/ts333` (p332's tools, sed); fight folder `p333/f6` (X6: context.md, foes.txt, terrain.txt,
+  foesB.txt/terrainB.txt (stage B), plan.md by a fresh planner, fight.log, fightB.log, scr.log); wanderer logs `p333/f0`.
+  New: `p333/rawmap.py` (every square's map byte & 127, by value), `p333/fbaim.py R2 "ours" "foes"` (the best area aims
+  with every member at d2 > R2), `p333/wander.sh N` (FLEE, else fight a wandering band with blows).
+- **Fireshear's inn is wrecked until the Firemines are done** (value 27 shows the broken tables, no rest offered): camp
+  inside at (9,5) instead (FIX, REST with hours set). Fireshear's gardens/streets: 4 yeti wanderer bands in ~40 steps
+  (FLEE worked 1 of 3; blows win them, nobody hurt).
+- **Firemines (block 34): `p333/ecl/firemines_raw.txt` (raw values), `firemines_map.txt`.** Shaft V in Fireshear lands on
+  the Firemines square holding V; **shafts 70/73 and 78 land in dead-end pockets, 76 ((12,8) up top) in the remorhaz's
+  pocket (125 at (13,10)); 71 72 74 75 77 79 80 81 in the main region** (X6 = 127 at (7,7)/(8,9); umber hulks 126 at
+  (14,1)). Best: Fireshear (5,12) -> (9,12), then S W N N N to (8,10) (door save), N onto (8,9) = X6.
+- **Remove Fear is not in Treasures' cleric grimoire** (loadout: 'not in the grimoire').
+- **X6 (slots H door (8,10), I buffed):** stage A 4 YETI CHIEFs (61 HP, AC 2) + 14 ICE HOUNDs (49 HP, AC 5; cold touch);
+  stage B 2 chiefs, 12 hounds, the GRAND YETI (100 HP, MR byte 50). **Fear:** members are 'FRIGHTENED' / 'FORCED TO
+  FLEE' every round (fighters and MUs alike) and run SE; the clerics held. Fireballs did it: MT @ (23,11) (castat) and SZ
+  @ (22,11) (fell back to (23,10)) killed 3 chiefs and 6 hounds; blows the rest. Stage B: SZ @ (24,9), MT @ (23,10);
+  the grand yeti ran off and the fight ended won. None down (AMBER 30, GAUHOK 39 at the end). Loot: 1 jewelry; journal
+  text 'MINERS, FREED...'. Fireballs used 4 of 7 (MT had 4 after Dispel->Fireball, Minor Globe->Charm Monsters x2).
+- Slots: F rested (Fireshear inn), G pocket_rested, **H x6_door**, I x6_buffed, **J x6_won** ((8,9), camp, all HP full,
+  spells spent: rest first).
+
 ## Player 332 (2026-12-19): Treasures, Mirabar: the purple worms and the miners' battle won, none down; trained; on to Fireshear
 
 - Lab `~/gbr/player_lab/p332/ts332` (p331's tools, sed); fight folders `p332/f1` (purple worms), `f2` (miners' battle):
