@@ -1614,6 +1614,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == int((GameData.game().get("feeblemind", {}) as Dictionary).get("spell", -1)):
 		feeblemind(i, id, targets, dur, lvl)
 		return
+	if id == int(GameData.game().get("disintegrate_id", -1)):
+		disintegrate(i, id, targets)
+		return
 	if id == int(GameData.game().get("fire_shield_id", -1)):
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
@@ -2146,6 +2149,30 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 ## read only): every class rolls, the save value 1 easier for a cleric (class 0), 4 harder for a magic-user (5), 2 harder
 ## for any other; failing, its own 68 makes Intelligence and Wisdom 7, "IS STUPID", no casting, a begun spell lost; no
 ## line when it saves. Ours before: a plain save and the effect alone.
+## Silver Blades' Disintegrate (game.json disintegrate_id 111; Talonius' Silver Blades magic.pas SpellDisintegrate,
+## fxengine.pas TriggerEffectsWithCondition 9 and CheckSpellResistance, effhndlr.pas, read only): its one target's
+## condition-9 effects first, in the original's order: magic resistance never stops it (the pending damage is set and
+## the element mask lacks 8, so CheckSpellResistance leaves before its d100); a half-elf's 18 and an elf's 95 draw their
+## d100 (they cancel only a Sleep or Charm being added); Mirror Image (28) may take it ("LOST AN IMAGE"); Minor Globe
+## stops levels 1-3 only. Then a save vs spells: failed, DEAD, "DISINTEGRATES"; made or cancelled, no line. DOSBox
+## (Combat 180, save J's commander fight, 111 poked into NESSA's slots; lab combat177 c180disa.log draw 120): a BC
+## TROOPER's d20 8 fails, BC TROOPER / DISINTEGRATES, its status 6, HP 0. Ours before: the spell table's effect, IS
+## UNAFFECTED.
+func disintegrate(i: int, id: int, targets: Array) -> void:
+	if targets.is_empty() or c.combatants[targets[0]].down:
+		return
+	var j: int = targets[0]
+	var tm: PartyMember = c.combatants[j].who
+	if tm.has_affect(18):
+		c.roll(1, 100, "%s resists" % tm.name)
+	if image_takes_it(tm, id):
+		return
+	if tm.has_affect(95):
+		c.roll(1, 100, "%s resists" % tm.name)
+	if not save(tm, 4, 0, c.combatants[i].who):
+		c._ray_kill(j, PartyMember.STATUS_DEAD, "DISINTEGRATES")
+
+
 const FEEBLE_CLERIC := [0, 8, 12]
 const FEEBLE_MAGE := [5, 13, 15, 16]
 const FEEBLE_PLUS2 := [9, 10, 11]
