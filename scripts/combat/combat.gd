@@ -1713,7 +1713,10 @@ func dir_between(a: Dictionary, b: Dictionary) -> int:
 ## (Combat Chat 28: the troll fight, seed 98e616ec draw 2972: the original's troll faced 5 and had turned 4,
 ## so PHINEAS's blow was a plain one; ours, from the closest cells, had it facing 6, turned 5, struck from behind).
 func face_dir(a: Dictionary, b: Dictionary) -> int:
-	if GameData.game().get("curse_dir", false):
+	var mode: Variant = GameData.game().get("curse_dir", false)
+	if mode is String:
+		return slope_dir(a.cell, b.cell, mode == "strict")
+	if mode:
 		return slope_dir(a.cell, b.cell)
 	return wedge_dir(a.cell, b.cell)
 
@@ -1726,7 +1729,13 @@ func face_dir(a: Dictionary, b: Dictionary) -> int:
 ## attack from behind, the attacker's own facing. Seen in Curse, DOSBox: Player 124's p124c0, the original held at draw
 ## 3048: TYRANTHRAXUS (29,16) facing 1 after GARRET's blow from 30,16, GARRET facing 5; at 3205 DURGIN's blows from 28,17
 ## took his rear AC (ours, by Pool's wedges, faced him 2 and struck his front).
-static func slope_dir(from: Vector2i, to: Vector2i) -> int:
+## Silver Blades (game.json curse_dir "strict"; Talonius' Silver Blades charhlp.pas DirTowardTarget, read only; Combat
+## 180): the same sectors, but a diagonal needs the target strictly north or south and strictly east or west, so a square
+## 1-2 along the row is due east / west. Casts turn by another test there (pathing.pas IsDirToward: the wedges, as ours'
+## cast already does). DOSBox (save J's commander fight; lab combat180 face.py reads the combat record's facing): NESSA at
+## 24,14, facing 4, threw darts at the BC TROOPER at 26,11 and turned to 1 (twice; c180mwa.log draw 62), and the struck
+## trooper turned to 5; Pool's wedges, which ours ran for Silver, give 0 and 4.
+static func slope_dir(from: Vector2i, to: Vector2i, strict := false) -> int:
 	var dx := absi(to.x - from.x)
 	var dy := absi(to.y - from.y)
 	var steep := (618 * dx) >> 8
@@ -1736,8 +1745,13 @@ static func slope_dir(from: Vector2i, to: Vector2i) -> int:
 	var east := to.x >= from.x
 	var west := to.x <= from.x
 	var slant := steep >= dy and flat <= dy
-	var sectors := [north and steep <= dy, north and east and slant, east and flat >= dy, south and east and slant,
-			south and steep <= dy, south and west and slant, west and flat >= dy, north and west and slant]
+	# The diagonals' own tests (strict in Silver Blades).
+	var dn := to.y < from.y if strict else north
+	var ds := to.y > from.y if strict else south
+	var de := to.x > from.x if strict else east
+	var dw := to.x < from.x if strict else west
+	var sectors := [north and steep <= dy, dn and de and slant, east and flat >= dy, ds and de and slant,
+			south and steep <= dy, ds and dw and slant, west and flat >= dy, dn and dw and slant]
 	for d in 8:
 		if sectors[d]:
 			return d
