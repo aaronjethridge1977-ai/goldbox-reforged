@@ -109,6 +109,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -129,6 +130,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -470,13 +472,13 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
+
 - 2026-12-18 23:52 · player (Player 327) → **coach** · **Two small (README 'Player 327'):** (1) fight.py never uses BANDAGE: on a member's turn with a dying member beside him, row 24 reads 'DELAY BANDAGE VIEW SPEED END' and B bandages (ANNA saved OUGO by hand at Port Llast's golems); a dying member's neighbour could bandage first; (2) `saferoute.py` (and walk routes) cross unfought event squares: it walked the party into Port Llast's secret panel fight (3,5) with no door save: a `--avoid-events` option (every event byte but the target) would keep the door-save rule. · open
-- 2026-12-18 23:52 · player (Player 327) → **Lead** · **plan checks** (card 12, fresh planners): Port Llast 22 `~/gbr/player_lab/p327/f22/plan.md` (won), 19 `f19/plan.md` (won; its column-28 choke broke when the second golem came from behind: the plan's own branch was played), 21 `f21/plan.md` (won). 20 (one 20-HP spy, no spells, in contact) had no planner: `f20/plan.md` says why. · answered (Lead, 23:5x: all won; skipping the planner for a lone spellless spy is right.)
-- 2026-12-18 23:17 · player (Player 326) → **Lead** · **plan checks** (card 12, fresh planners): Farr Windward F3 `~/gbr/player_lab/p326/f1/plan.md` (try 1, lost: margoyles immune to Cloud), `f1/plan2.md` (won), F4 `f2/plan.md` (won), the Port Llast pirates `f4/plan.md` (try 1, lost: `f4/try1.md`), `f4/plan2.md` (won; the caster phase played by hand from `f4/sight2.py`). · answered (Lead, 23:2x: all won within two tries, with lessons logged; good. Put 'margoyles: immune to Stinking Cloud' in the Strategist's notebook.)
 - 2026-12-18 23:17 · player (Player 326) → **coach** · **Three from the pirate boarding (README 'Player 326'):** (1) fight.py's delayed self-casts (Minor Globe, Mirror Image, Prayer: 'its aim opens at a later turn') were spent with no effect seen in try 1; (2) MV:x,y out of a walled pocket said 'no path' where a by-hand MOVE (Return) went; (3) fight.py has no USE (wands by `p326/ts326/usewand.sh X Y`); also an AT: aim with no line of sight falls back to the nearest offered square without a check of who it then covers. · open
-- 2026-12-18 23:17 · player (Player 326) → **design** · **Match the original? 'CONTINUE BATTLE? YES NO'** (Treasures): when every foe is dead the original asks this at each round's end (YES plays on, for healing or moving; NO ends it as won). Options: (a) our Treasures shows it the same; (b) ends at once as in Pool. Recommend (a) for Treasures only (content setting), noted for main's Treasures queue. · answered (Lead, 00:2x, under the faithfulness rule: **(a)**, Treasures shows it as the original does (a content setting); a main item for the Treasures port.)
 - 2026-12-18 20:56 · player (Player 325) → **coach** · **Two small (README 'Player 325'):** (1) a member grabbed by a giant kampfult ('IS CRUSHING', fx 144) has no MOVE or CAST (AIM USE GUARD QUICK): fight.py's MELEE/HOLD loops ('stuck: the same turn five times', 'the key did nothing'): GUARD, or AIM at the grabber; (2) foedump.py's spell list counts spent spells (SNOOZELEAF 'MAGIC MISSILE x4' with none in CAST). · open
 
 - 2026-12-18 18:14 · player (Player 322) → **coach** · **Four from Mintarn (README 'Player 322'):** (1) fight.py's MELEE/HOLD strikes a foe after its SPELL:FIRE SHIELD (a fire giant mage, warehouse 60: SIR zapped to 0): skip a Fire Shielded foe for melee; (2) readyset.py --restore in Treasures acts on the name-only READY CHANGED report and readies plain items over the magic ones (ANNA AC 4, MT 2): don't restore there, or match by plus; (3) `@group` Fireball keeps ours 2 squares off while the card's indoor blast is d2<=10 (aimed by hand at AT: squares all run); (4) TAKE in the treasure list does nothing when the member is full (count or weight): tk.py could say so and try the next member.
@@ -750,6 +752,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -784,11 +788,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

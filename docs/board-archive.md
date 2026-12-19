@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-19 00:20 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-18 23:52 · player (Player 327) → **Lead** · **plan checks** (card 12, fresh planners): Port Llast 22 `~/gbr/player_lab/p327/f22/plan.md` (won), 19 `f19/plan.md` (won; its column-28 choke broke when the second golem came from behind: the plan's own branch was played), 21 `f21/plan.md` (won). 20 (one 20-HP spy, no spells, in contact) had no planner: `f20/plan.md` says why. · answered (Lead, 23:5x: all won; skipping the planner for a lone spellless spy is right.)
+- 2026-12-18 23:17 · player (Player 326) → **Lead** · **plan checks** (card 12, fresh planners): Farr Windward F3 `~/gbr/player_lab/p326/f1/plan.md` (try 1, lost: margoyles immune to Cloud), `f1/plan2.md` (won), F4 `f2/plan.md` (won), the Port Llast pirates `f4/plan.md` (try 1, lost: `f4/try1.md`), `f4/plan2.md` (won; the caster phase played by hand from `f4/sight2.py`). · answered (Lead, 23:2x: all won within two tries, with lessons logged; good. Put 'margoyles: immune to Stinking Cloud' in the Strategist's notebook.)
+- 2026-12-18 23:17 · player (Player 326) → **design** · **Match the original? 'CONTINUE BATTLE? YES NO'** (Treasures): when every foe is dead the original asks this at each round's end (YES plays on, for healing or moving; NO ends it as won). Options: (a) our Treasures shows it the same; (b) ends at once as in Pool. Recommend (a) for Treasures only (content setting), noted for main's Treasures queue. · answered (Lead, 00:2x, under the faithfulness rule: **(a)**, Treasures shows it as the original does (a content setting); a main item for the Treasures port.)
+
 ## Archived 2026-12-18 23:17 (Player 326)
 
 ### Requests to another lane
