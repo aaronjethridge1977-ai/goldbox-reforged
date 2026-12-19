@@ -3363,12 +3363,17 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 func _cloud_step_ok(c: Dictionary, cost: int) -> bool:
 	var m: PartyMember = c.who
 	var curse: bool = GameData.game().get("curse_stink", false)
-	for fx in ([0x20, 0x1E, 0x6F, 0x7D, 129, 63] if curse else [0x20, 0x1E, 0x6F, 0x7D]):
-		if m.has_affect(SpecialAffects.own_id(fx)):      # Curse's 129 and 63 are its own (OWN + id)
+	# Silver Blades (game.json stink_step_free; Talonius' Silver Blades combatai.pas AiCanStep, read only): the cough, 63,
+	# 57 and 99 (its own numbers), and a figure forced to flee.
+	var free_ids: Array = GameData.game().get("stink_step_free", [0x20, 0x1E, 0x6F, 0x7D, 129, 63] if curse else [0x20, 0x1E, 0x6F, 0x7D])
+	for fx in free_ids:
+		if m.has_affect(SpecialAffects.own_id(int(fx))):      # Curse's 129 and 63 are its own (OWN + id)
 			return true
 	if not curse:
 		return false
 	if bool(c.get("turned_undead", false)):
+		return true
+	if GameData.game().has("stink_step_free") and bool(c.get("fleeing", false)):
 		return true
 	if cost >= int(c.moves):
 		return false
