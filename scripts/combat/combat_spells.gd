@@ -1925,19 +1925,24 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					c._hurt(j, c.roll(2, 8, "slay living") + 1, 0, true)
 		84:         # Curse's Fear (Talonius' Curse magic.pas SpellFear and effhndlr.pas EffFear, read only; Combat Chat 93,
 			# h5's draw 815): the cone's figures (cone_spells: 3 rays, 6 long) in order, each a save vs spells: failed,
-			# effect 142 for the spell's time, "RUNS IN TERROR", forced to flee (the turned flag), quick, a player
-			# character's control byte 0xB3 if under 0x80, its target dropped; made, "IS UNAFFECTED". (EffFear's end:
-			# tick.)
+			# the fear effect (game.json fear_effect: Curse's 142) for the spell's time, its words (fear_words: "RUNS IN
+			# TERROR"), forced to flee (the turned flag), quick, a player character's control byte 0xB3 if under 0x80,
+			# its target dropped; made, "IS UNAFFECTED". (EffFear's end: tick.) Silver Blades' SpellFear is the same
+			# with effect 111 (held as its own) and "FLEES IN TERROR" (Talonius' Silver Blades magic.pas, read only;
+			# Combat Chat 180).
+			var fear_eff := int(GameData.game().get("fear_effect", 142))
+			var fear_words := String(GameData.game().get("fear_words", "RUNS IN TERROR"))
 			for j in targets:
 				var tm: PartyMember = c.combatants[j].who
 				if not save(tm, 4, 0, m):
 					# The add's resistances (condition 9: an elf's d100, magic resistance, 129) may refuse the effect
 					# ("IS UNAFFECTED"); the flight below is set either way, as SpellFear does.
-					if resists(tm, 142):
+					if resists(tm, fear_eff):
 						c.message.emit("%s IS UNAFFECTED" % tm.name)
 					else:
-						_add_spell_effect(tm, 142, id, dur, 0)
-						c.message.emit("%s RUNS IN TERROR" % tm.name)
+						_add_spell_effect(tm, fear_eff, id, dur, 0)
+						# AddEffectWithMessage's line: PrintNameStringAnim with the effect flag (both games' fxengine.pas).
+						_own_line(j, "%s %s" % [tm.name, fear_words])
 					c.combatants[j].turned_undead = true
 					c.combatants[j].quick = true
 					if tm.morale <= 0x7F:
