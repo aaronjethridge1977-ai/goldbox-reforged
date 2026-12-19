@@ -393,3 +393,47 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   poked into her slots): at the BC NECROMANCER at 31,15 (8 east, 4 south; HP poked to 29) she stayed at 2; on her next
   turn her facing byte poked to 0, at the BC VETERAN at 29,15 (6 east, 4 south; HP poked to 59, 59 -> 39) she turned
   0 -> 2 (frames lab combat180/frames_cf/pre2, post2): the wedges' E; the strict sectors give SE (3). Ours the same.
+
+## 11. Combat Chat 181 (2026-12-19): the keys' "differ" lines, each seen and built
+
+Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. Records poked in DOSBox memory
+(combat181 apoke.py, fx.py, fxid.py, flank.py, foesdown.py; combat180 hpoke.py, rpoke.py).
+
+- **struck_attacks_reset "lower"** (cbtacts.pas RecalcAttacksLeft): a figure that has struck takes the smaller of the
+  new count and its attacks left (Curse: the new count when under twice them, else the raw half-attacks; Pool keeps the
+  count). Seen: KELVAN (3/2), his combat record's madeAttack poked to 1, VIEW then EXIT: left 5 -> 1, 0 kept (a round
+  of 1); left 4 -> 2, 1 kept (a round of 2); madeAttack 0: 0 -> 1.
+- **curse_caster_level "silver"** (charhlp.pas GetCasterLevel): no paladin clause in the no-levels test, and the cleric
+  list takes the paladin level whole. Seen by Protection from Evil's strength byte: ALWYN cleric 10 / paladin 15
+  poked: 15 (44 of 45 rounds); cleric 0 / paladin 15: 6 (18 rounds). Pool's rule gave 10 and 7. A ranger 8 (KELVAN)
+  passes the test, so his cleric-list level is 0.
+- **add_replaces_timed "raise"** (fxengine.pas AddEffectWithMessage): a held effect is never added twice; a timed one's
+  time is raised to the longer, its strength kept; a permanent one is left. Seen: KELVAN's [8, 17, strength 6] cast
+  again at level 15: [8, 45, 6]; at level 6: [8, 44, 6], IS PROTECTED, one record. In camp: a second HASTE on the hasted
+  party: one record each, nobody aged.
+- **after_fight_removed, passes 2** (postcbt.pas DetermineCombatResults, gdconsts.pas animTable: 3, 11, 21, 23, 27, 35,
+  40, 31, 51, 52, 53): records relabelled in memory, the foes poked down, CONTINUE BATTLE NO: 3, 11, 31, 53 taken off,
+  8, 25, 26, 47, 56, 89, 97, 105 kept; two 21s, two 51s, two 3s on one member all gone; three 51s left one. **The
+  original runs the list twice; the rebuild shows one pass** (one RemoveEffect per id; PostCombat calls it once). Read
+  only for Curse: ours takes one record there (Combat 94's reading); a Curse look would settle whether Curse's runs twice too.
+- **Backstab** (backstab_curse, backstab_weapons [3, 4, 17, 18, 19], backstab_adjacent; cbtacts.pas IsBackstab): any
+  armour, Silver's own weapon types (dagger 4, long sword 18), no large figure, adjacent, the rear AC less 4. Seen: a BC
+  TROOPER's facing poked away from DURGIN (plate mail, long sword) and its flank count to 2: "DURGIN / -BACKSTABS- /
+  BC TROOPER / HITTING FOR 64" (c181g.log 77.05), again for 48 (140.28); thief 10: x4. **All games:** the word is
+  "-BACKSTABS-" (the string "-Backstabs-" in Pool's, Curse's and Silver's GAME.OVR); ours had BACKSTABS.
+- **Stinking Cloud** (curse_stink, stink_spared, stink_step_free; fxengine.pas ConsiderTerrainEffects, combatai.pas
+  AiCanStep): no save at a round's end, only as the cloud is laid and on a step in; spared only by 31 (the sick), 99 or
+  a record flag (0xF2; targetFlags 0x15E bit 3: MON1's IRON GOLEM, DREADLORD, NEO OTYUGH, OTYUGH); the coughing save
+  again; the computer steps in freely with 30, 63, 57, 99 or fleeing, else a save vs paralysis. Seen (c181sca.log, NESSA
+  at 23,11, the cloud on 26,11): four CHOKES AND GAGS at the cast (rows 98-110), then ten rounds (her clock, effect 40,
+  11 -> 1) with GARRET, a trooper and a necromancer standing in it and no save; a BC TROOPER stepping through two
+  squares STARTS TO COUGH twice (rows 1324, 1330).
+- **Haste** (haste_ages_in_fight "round"): the round's start runs the handler for every creature (BeginRound, as
+  Curse's) and the cast on its targets at once (HasteSlowLogic, as Pool's). Seen in save J's camp (48 poked into
+  NESSA): all six aged by 1, records [39, 14, 27]. **Found on the way: ours cast Silver's whole-party camp spells at no
+  one** (Silver numbers that target 3, Pool and Curse 4: magic.pas NoncombatCastTargetMenu): camp_party_target 3.
+- **Not built: curse_magic_resistance.** Silver's is the record byte +0x1A5 (no effect handlers): rolled only with an
+  effect pending and, with damage pending, only for damage with the magic bit (8); d100 <= byte + 5 x (11 - caster
+  level) clears the damage and the effect (but 91 and 82). Only two of MON1's 70 monsters have it: DRIDER 15, LIZARD
+  KING 20 (combat181/proj mr181.gd); ours gives Silver's monsters none. Wants the byte read from the game record, each
+  spell's element mask from magic.pas, and a look with the byte poked on a trooper.
