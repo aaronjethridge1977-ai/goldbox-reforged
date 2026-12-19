@@ -1,0 +1,122 @@
+# Player efficiency: usage points per area and per fight (measured 2026-12-19)
+
+Measure only; nothing built. Unit: weekly points (1 point = 1 % of the weekly model-usage window), from
+`player_lab/coach3/shared_next/usesplit.py` (turn weights fitted to result lines, fit 0.93-1.01; each rise in the logs'
+`seven_day` reading shared among the turns of all lanes live then; 1 % steps, so a single run is +-0.1 pt).
+Commands: `usesplit.py run 238..285 --lane player` (Gateway), `run 286..331 --lane player` (Treasures), `lanes 48`.
+Logs: `~/gbr/lead/logs/player_N.log` (jsonl, one per run; usesplit globs `LOGS/*_*.log`); run numbers/times:
+`~/gbr/lead/run/player.history`. Area table: `docs/progress/games.md`; Treasures events: `docs/progress/treasures.tsv`.
+
+## 1. MEASURE
+
+### Class mapping (usesplit class -> the requested split)
+- planning = `sub-agent` (the parent's Agent-call turns) + the Strategist/plan lanes (own logs, `lanes 48`).
+- hand keys = the "hand" flag: turns whose Bash is only g/kx/k8/k/turn/kk/st/rows/mem/menu_to. It sits inside
+  menus/keys (mostly), fights and walking; "menus/keys" in full = hand keys + rest/camp/shop/train/save.
+- fight.py calls = `fights` (first call is fight.py / floop; the model's reasoning turns around a fight are
+  `thinking`/`reading`, not here, so "fights" is a floor of the real fight cost).
+- reading/dumping = `reading` (Read, Grep, cat, logs, polls, ledger); wrap-up = `wrap-up` (board, git, wrap.py, chat-log).
+- Not in any class: the planner sub-agent's OWN tokens. Whether the run log carries them is not shown (the fit of
+  ~1.00 against the parent's result line suggests not). Strategist lane + `plan` lane = 6 % of all lanes' last 48 h.
+
+### Totals (player lane)
+| | Gateway #238-285 | Treasures #286-329 (so far) |
+|---|---|---|
+| runs / run-hours | 48 / 28.1 | 44 / 32.4 |
+| weekly points | 13.6 | 16.2 |
+| points per run-hour | 0.48 | 0.50 |
+| share: menus/keys (of it hand keys) | 43 % (30 % hand) | 29 % (22 % hand) |
+| reading / wrap-up / fights / walking | 16 / 12 / 16 / 8 % | 29 / 11 / 14 / 5 % |
+| code-notes / labs / thinking / sub-agent | 1 / 2 / 2 / 0 % | 5 / 3 / 2 / 2 % |
+
+Cost scales with turns, not hours or run count: linear fit over 44 Treasures runs, 0.0029 pts per model turn,
+intercept ~0 (no fixed per-run start-up charge; a 0.4 h run costs 0.2-0.3, a 2 h run 0.75-1.1).
+A typical Treasures run (195 turns, 0.37 pts, 0.7 h) after the changes (#313-329): reading 33, menus/keys 24
+(hand 19), fights 15, wrap-up 9, code/notes 6, labs 3, sub-agent 3, walking 5, thinking 2 %.
+Before them (#286-299): menus/keys 42 (hand 32), reading 22, wrap-up 13, fights 9, walking 6.
+
+### Points per game area
+Gateway (runs mapped as games.md; pts from usesplit; area hours from that table's run boundaries):
+Setup 0.7 (1.2 h) | A Yartar 1.2 | B Nesme 1.6 | C Silverymoon 0.5 | D Everlund 0.8 | E Kraken complex 0.9 |
+F Neverwinter 0.5 | G Port Llast 0.4 | H Luskan 0.8 | I Hosttower 0.35 | J-L Tuern..Purple Rocks 0.7 |
+M Kraken HQ 0.25 | Neverwinter again 0.2 | N Secomber 0.25 | O Loudwater 0.4 | P Llorkh 0.2 | Q Arena 0.15 |
+R Star Mounts 2.0 (HELP BIRD lost 9 times) | S Sundabar 0.25 | T Ascore 0.25 | Finale 1.0 | waiting runs + ending 0.2.
+Median area ~0.5 pts; the two dear ones are R (loss loop) and B (3 runs).
+
+Treasures (letters as in treasures.tsv; runs per its start/done rows; #286-312 predate the tsv, so grouped by run only):
+| Runs | Area | Pts | Run-h |
+|---|---|---|---|
+| 286-299 | setup, Waterdeep/Loudwater/Leilon etc. (not mapped per area) | 3.95 | 8.4 |
+| 300-312 | caverns, Smuggler's Dock, Longsaddle (not mapped per area) | 3.3 | 6.8 |
+| 313-315 | M Tower of Twilight + Longsaddle barn (Big Star 3rd try) | 1.8 | 2.8 |
+| 316-317 | K Triboar (Waterbaron 4th try) | 0.63 | 1.4 |
+| 318 | J Yartar Kraken base | 0.30 | 0.5 |
+| 319-320 | I Way Inn (room 13, 3rd try) | 0.53 | 1.4 |
+| 321-322 | Q Neverwinter | 1.10 | 2.3 |
+| 323 | N Mintarn | 1.11 | 2.5 |
+| 324-325 | O Orlumbor (temple + 5 tunnel fights) | 0.52 | 1.2 |
+| 326 | P Farr Windward (+ Port Llast sea tour) | 0.75 | 1.4 |
+| 327-328 | Port Llast events + 6e | 1.44 | 2.9 |
+| 329 | Ruathym + Luskan 2nd visit (9 wins) | 0.76 | 1.5 |
+Treasures areas now cost ~0.5-1.1 pts, about 1.5-2x a typical Gateway area, because each holds several set fights.
+
+### Points per set fight
+- Treasures #325-329 (tsv rows): 28 wins, 2 losses (both #326), 5 reloads. Those five runs cost 3.22 pts in all:
+  **0.11 pts per fight outcome whole-run** (range 0.05 in #325 to 0.28 in #327, which also did setup work), of which
+  fight.py turns 0.65 pts = **0.02 pts per fight**, planner Agent-call turns 0.10 = 0.004 per fight (parent side only).
+  Most of a fight's cost is therefore the reading, buffing keys, reloads and wrap-up around it, not the fight.py calls.
+- A lost fight: #326 (2 losses + 4 wins, 1.44 h, 0.75 pts) ~0.125 per attempt; a loss costs about one fight's whole-run
+  share plus a re-plan (estimate; no run isolates a loss).
+- Gateway: no per-fight log (games.md says so); fights class = 2.2 pts of 13.6 (16 %). Fight count is not recorded, so no
+  per-fight Gateway figure (data gap). Gateway's one measured loop: R Star Mounts, 9 losses, area 2.0 pts, of which the
+  fight loop ~1.5 (estimate: runs #264-267 less the typical 0.5/run baseline).
+- Older reference (docs/player-efficiency-evidence.md row 2, other game, pre-card): 0.11-0.60 % of the week per set
+  fight won, median 0.31 %. Today's 0.11 whole-run mean is lower, but fights differ (Sanctum was a hard finale set).
+
+## 2. What each change saved (honest read)
+Dates: hk.py rollout 12-17 20:12 (board-archive); fight card first quoted in runs #292 (12-17 ~21:00; absent in
+#286-290); card rule 17 (two-loss stop) first cited #298 (12-18 00:14); fresh planner per set fight from #312/#313
+(12-18 ~07:00-08:30, chat-log "Next" lines) and used in nearly every set fight from #319.
+Pts/h by window: #286-299 0.48, #300-312 0.52, #313-322 0.52, #323-329 0.48. **Flat.** Per-hour usage didn't move; the
+changes show only in WHAT each hour bought (fights per run) and in the class mix.
+- **Fight card + fresh planner:** class mix shift: sub-agent 0 -> 3-4 %, fights 9 -> 15-18 %, fight losses fell: the tsv
+  shows 2 losses in 30 attempts for #325-329 against repeated 3rd/4th/6th tries in #313-319 (Big Star 3rd, Waterbaron 4th,
+  Legson 6 losses, Way Inn two losses). Saving per fight is plausible but NOT measured: no before/after set-fight
+  count per run exists for #286-312 (tsv starts at #313 with backfill). Fights per run: #325-329 averaged 6 outcomes/run.
+- **Two-loss stop (rule 17):** #298 reports it won the second try (spiders). No loss run of 3+ tries after #298 in the tsv
+  except p326 (2 losses, stopped, re-planned, won on 2). Saving = the 9-loss/6-loss loops not recurring (R-type loop ~1.5
+  pts, Legson 6 losses): ~1 pt avoided per loop that would have happened; no counterfactual, so "unproven, plausible".
+- **Haiku key hand-offs (hk.py):** **saved ~0.** Player wraps #293-331 say "Haiku: 0 hand-offs" in all but one (#295:
+  one hand-off, failed at its 16-key cap). `.hk/log` has 69 lines, all 12-17 22:01 to 12-18 05:12 (tests and pilot),
+  none since; hk.py also stopped on a cleric's sheet (board, Player 302). Coach 22's pilot estimate was ~7 % of Player
+  usage (~0.035 pts/h); realised: nothing. Hand keys stayed 18-22 % of usage (19 % after, 32 % before: the fall comes
+  from cur.py/readyset-style scripts and fight.py taking over, not from Haiku).
+- **fight.py improvements:** charmed/ally/QUICK handling (12-17 20:26) cannot be isolated; the hand-key share fell
+  32 % (#286-299) -> 21 % (#300-312) -> 18-19 % (#313-329) while pts/h held: worth ~0.05 pts/h by that fall, mixed
+  with other tools (cur.py, readyset.py, takename.py). Treat as "directionally real, unattributed".
+- Data too thin: no controlled before/after exists for any of the four; two sample windows of 13-14 runs each with
+  different areas, run lengths and 1 % reading steps (+-0.1 pt per run).
+
+## 3. Savings still open, ranked (pts per Player hour; hour = 0.50 pts, so share x saved fraction x 0.5)
+| # | Saving | Basis | Est. pts/h | Measure before / after |
+|---|---|---|---|---|
+| 1 | Cut reading/dumping (33 % now, 22 % earlier): files re-dumped each run (board.md reads ~177 kB of result in 36 calls in #329; ecl dumps 46 kB + 21 kB in one run; 70 Bash polls of ts326 dirs in #327), start-up reads of the opening/README; cap tool output (head/grep -c), hand the planner a digest | 0.5 x 0.33 x 0.3 | **0.05** | `usesplit run N`: reading share and result chars (my script over the jsonl tool_results: chars per run) |
+| 2 | Make hand keys vanish: the 4+ key menu runs (READY, ID, SELL, rest/camp/shop) as one call each (scripts, no model) instead of Haiku, which is unused (0 of ~35 runs); hand 18-22 % of usage | 0.5 x 0.20 x 0.4 | **0.04** | `usesplit`'s hand-turns column (turns and usage %) |
+| 3 | Shrink wrap-up (9-13 % of usage; the board/chat-log/README/git round in every run, runs ending at the context wrap line anyway): wrap.py doing board and chat-log in one call, board read by section | 0.5 x 0.11 x 0.4 | **0.022** | wrap-up class share; chars of board reads |
+| 4 | Fewer retries: each lost set fight ~0.12 pts; losses 2 of 30 now, so little left in Treasures; larger in a game with a loop (Gateway R: ~1.5 pts per 9 losses) | 0.12 x 0.07 losses per fight x 6 fights/run / 1 h | **0.01** (Treasures); loops 0.3+ | tsv `lost` rows per fight won, per run |
+| 5 | Planner sub-agent cost not in the player log: measure it before cutting | gap | ? | strategist/plan lanes' log by lane (`lanes 48`: 6 % of all lanes, 1.3 pts/h in-lane) |
+| 6 | Longer runs (fewer starts): intercept ~0, so no gain per start; but each start re-reads the opening (part of 1) | fit | ~0 | pts per turn by run length |
+
+Also seen: usage per turn grows with context (cache reads): a run near the 150k wrap line costs ~1.5x per turn of a fresh
+one (reading and wrap-up share rise with run length); no per-turn-by-position table was built (gap).
+
+## Data gaps
+- Planner sub-agent's own tokens (unclear if in the player log); Strategist/Coach lane cost is in `lanes 48`, not per area.
+- Gateway has no set-fight log, so no per-fight figure; Treasures tsv covers only #313 on (earlier from run grouping).
+- #330 shows 0.00 pts (reading steps not yet available) and #331 is running; both excluded from the totals.
+- Weekly points have 1 % resolution; per-run figures +-0.1; the week reset on 12-17..18 may bias a window.
+
+## Top three for the Lead
+1. Cap and digest the reading class (board/ecl/dir dumps, planner digest): ~0.05 pts/h, the largest open class (33 %).
+2. Script the 4+ key menu runs in place of Haiku (unused: 0 hand-offs in ~35 runs): ~0.04 pts/h, measure by hand-key share.
+3. Cut wrap-up to one call and keep the two-loss stop; ~0.02 pts/h plus the loops it prevents (0.3+ pts/h when a 6-9 loss loop happens).
