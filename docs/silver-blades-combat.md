@@ -379,3 +379,12 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   turn_earlier_cleric: no Turn Undead in Silver. Also: SelectCombatTargets refuses the caster itself for multi-pick
   spells and 23, 49, 94 ("Cannot target yourself"). The other 42 keys (display, walking, the overland, chargen) not
   read yet.
+- **Silver's facing, seen once (the record byte), not built:** the original keeps each figure's cell in a table at
+  DS:0x7EE3 (4 bytes a creature in the list's order: x, y, slot; found by a one-step diff) and its facing in the combat
+  record's byte 9 (the character record's +0x1A1 points there; lab combat180/face.py). Save J's commander fight: NESSA
+  at 24,14 facing 4 threw a dart at the BC TROOPER at 26,11 (2 east, 3 north; HP poked to 42 to tell it apart): she
+  turned to 1 (north-east), Silver's DirTowardTarget (Curse's slope sectors, strict diagonals); Pool's wedges, which ours
+  runs for Silver, give 0. A cast turns the caster by another routine (pathing.pas IsDirToward, a wedge test from the
+  neighbouring square): ALWYN's Hold Person at BC LORD 4 east 1 south left him facing 2, as both rules give there. Darts
+  can't be thrown with a foe adjacent, reach 4 (Silver's range: the longer axis plus half the shorter), and a figure out
+  of sight isn't offered. No tracer ran for the throw (its window had closed): the build wants a second look.
