@@ -65,7 +65,9 @@ var _set_sel := 0        # SETTINGS: the highlighted item
 var _about_sel := 0      # ABOUT: the highlighted item
 var _copied := false    # ABOUT: the copy's line was put on the clipboard (Ctrl+C)
 var _feat_sel := 0       # FEATURES: the highlighted feature (and the page shown)
-static var _intro_done := false
+# P229 (main chat 267): the intro plays once per game folder in a run, as each original's boot: a game opened from
+# the launcher after another one had played its intro showed a title waiting for a key and no credits.
+static var _intro_done := {}
 var _logo_pic: Image
 var _title_pic: Image
 var _wipe_src: Image
@@ -110,14 +112,14 @@ func open(path: String, quick: bool) -> void:
 	_title.visible = true
 	_screen.visible = false
 	visible = true
-	if not _intro_done and _logo_pic != null:
-		_intro_done = true
+	if not _intro_done.has(game_path) and _logo_pic != null:
+		_intro_done[game_path] = true
 		_stage = "logo"
 		_logo_t = 0.0
 		_intro = true
 		_wipe_in(_logo_pic)
 	else:
-		_intro_done = true
+		_intro_done[game_path] = true
 		_intro = false
 		_start_title()
 
@@ -218,10 +220,15 @@ func _process(delta: float) -> void:
 		_logo_t += delta
 		if _logo_t >= _secs("logo_secs", LOGO_SECS):
 			_start_title()
-	elif _stage == "title" and _intro:
+	elif _stage == "title":
+		# The original's title is a wait or a key (P229; GAME.OVR 0xD4): outside the intro too, the menu after the game's
+		# title time.
 		_hold_t += delta
 		if _hold_t >= _secs("title_secs", TITLE_SECS):
-			_after_title()
+			if _intro:
+				_after_title()
+			else:
+				_show_menu()
 	elif _stage == "picture":
 		_hold_t += delta
 		var pics: Array = _intro_cfg().get("pictures", [])
@@ -258,7 +265,9 @@ func _show_menu() -> void:
 	_items.append("SETTINGS")
 	_items.append("ABOUT")
 	if GameData.from_library:
-		_items.append("LIBRARY")     # back to the game library (main chat 183, docs/launcher.md step 2)
+		# back to the game library (main chat 183, docs/launcher.md step 2); OTHER GAMES, key O (P230, the Lead for
+		# Jeremy 2026-12-19: LIBRARY's L clashed with LOAD SAVED GAME)
+		_items.append("OTHER GAMES")
 	_items.append("EXIT")
 	_sel = clampi(_sel, 0, _items.size() - 1)
 	_draw()
@@ -538,7 +547,7 @@ func _pick(item: String) -> void:
 			_stage = "about"
 			_about_sel = 0
 			_draw()
-		"LIBRARY":
+		"OTHER GAMES":
 			Launcher.restart(get_tree())
 		"EXIT":
 			get_tree().quit()
