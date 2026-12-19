@@ -81,3 +81,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     it) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
     skipping would cause real problems later** (a unique item or story flag the edit can't give, XP the party will need):
     say which on the board; the Lead decides.
+    **Too many skips in a row: warn and wait** (Jeremy, 2026-12-19): if **two stuck fights in a row** are passed by save
+    edit (no set fight won between them, the progress log's `edit` lines show it), stop before the next set fight and post
+    to the Lead: the two fights, their defeat reports, and what may be wrong underneath (the party's level, gear,
+    spells, the method). Wait for the answer; don't play on. Skipping is for a bad fight, not a weak party.
