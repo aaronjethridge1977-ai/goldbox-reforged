@@ -12146,6 +12146,31 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 335 (2026-12-19): Treasures, Fireshear: the way into the sea cave found; W15 scouted and tried once (stopped by the round-1 rule)
+
+- Lab `~/gbr/player_lab/p335/ts335` (p334's tools, sed); fight folder `p335/f1` (W15: context.md, foes.txt,
+  terrain.txt, scout_fight.log, plan.md by a fresh planner, fight.log, scr.log); `p335/liveaim.py CASTER [MAXD]`
+  (the best Fireball aims on the live field, every member at d2 > 10, chiefs count 2).
+- **The way in** (block 33/34 listings; `p335/ecl/fireshear.md`, "Player 335"): **[0011] is the facing** (3 = W): the
+  dock (96C5) and the sea cave (9B84) fire only facing W. The sealed region (0-5,0-5) is reached **on foot from the
+  Firemines: shafts 78 (2,11), 80 (0,11), 81 (2,7) climb up to Fireshear (5,4), (2,5), (4,1)**. Used: Fireshear (6,0) S
+  onto shaft 77 (6,1) DESCEND -> Firemines (3,8); walk.py 2 7 --special 99; CLIMB UP -> (4,1); walk.py 2 1; step W onto
+  (1,1). (By sea: the dock is the landing only from the Ice Peak, or from Neverwinter after the beholder; the overland
+  has no Ice Peak.)
+- **W15 stage A** (scouted): YETI CHIEF x8 (61 HP, AC 2) + ICE HOUND x10 (49 HP, cold touch 3-7 **even on a miss**).
+  **Beholder record (MON1CHA 31): 75 HP, level 17, THAC0 ~7, AC ~-4, MR byte 255** (Grand Yeti's 50).
+- **Fear:** before our first turn several members are 'FORCED TO FLEE' and the party is scattered SE over the diagonal
+  corridors; **a fled member can leave the battle ('SIR CUMFERENCE GOT AWAY', 'MISSILE TOE GOT AWAY')**; a frightened
+  MU's menu is MOVE AIM USE QUICK (no CAST, no GUARD) and its move keys did nothing (SZ, cornered by 2 hounds).
+- **No forget:** a swap needs the old spell cast off; Dispel Magic can't be cast in camp (campcast: not cast), Ice
+  Storm and Hold Person are fight-only; **SZ doesn't know Charm or Hold Monsters**. The fight goes with the memorized
+  spells (the plan's no-swap column).
+- Try 1 (slot C, buffed: PfE x8, Prayer, Bless, Mirror Image x2): 6 foes down (HAL killed a 17-HP chief at once), but
+  the line never formed (the fighters fought at the mouth (29-31,13-15)), SIR and MT got away, SZ 17/52 cornered:
+  **round-1 condition missed, stopped** (no deaths). Castat FIREBALL at 10 squares 'did not take' (range).
+- Slots: A region_in ((4,1)), **B cave_door** ((2,1), unbuffed, full, all spells), C cave_buffed ((2,1), camp buffs
+  cast: their clock runs).
+
 ## Player 334 (2026-12-19): Treasures, the Firemines' umber hulk and remorhaz lairs won (none down); Fireshear's shop and inn; the sea cave's way not found
 
 - Lab `~/gbr/player_lab/p334/ts334` (p333's tools, sed); fight folders `p334/f1` (umber hulks), `f2` (remorhaz): context.md,
