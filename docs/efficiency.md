@@ -177,3 +177,20 @@ turns 39, 61 → 0). #332 2.7 %, #334 1.4 % (eclsum on ECL 33/34). One new-area 
 **Saving 2 is the best one** (as section 3 ranked it): a `rows.py`-style driver that takes a key list and stops on a
 screen word (`keys.py 'e,f,t' --until WORD`), plus one-call scripts for the walks seen (train, camp→rest, shop sell),
 measured by menusplit's rows.py calls and the menus/keys share. Not built yet (the Lead's stop at 09:43).
+
+## 6. Saving 2 built (Coach 27, 2026-12-19): go.py, a menu walk in one call
+
+**Saving 1, second look:** no Player run since 09:43 mapped a new area (#334 1.4 %, #335 1.2 % so far: no eclsum
+dump). The next new-area run is still the check.
+
+**Built** (`player_lab/coach3/shared_next/go.py`, README 'Coach 27'): `go.py STEP...` does a whole menu walk in one
+call, checking the screen before every step and stopping at the first that doesn't fit (the screen and why, exit 3):
+menu words (`ENCAMP REST`), keys (`a*18`), `+` (Return through PRESS ... CONTINUE), `@TEXT` (the light Down to a row),
+`?WORDS` (a check), `~N` (wait out a REST), `'TEXT` (typed). Never Escape at Pools'/Treasures' camp menu, never a key in
+a fight. Live in coach3 (Treasures): camp, rest menu, a member's items by name, the exits, the guards' stop, the flee
+box. The save walk (campin.sh + rows.py s + savecp.sh: 3 calls) is already one: shared `save.py J NAME` works on
+Treasures (3 s). The loot and train walks are not yet run live (no pile or level in the lab).
+
+**Expected:** #333's 48 rows.py + 11 campin.sh calls are ~12 walks; at one call a walk, menus/keys falls from 76 turns
+to ~30, about half the class: **~10-13 % of a run** (the class is 23-27 %). Stopwatch: no timed tool changed.
+**After:** `coach3/c26/menusplit.py N` on the next Player runs (go.py now counted as menus/keys by usesplit/hours).
