@@ -297,8 +297,12 @@ discs; `answer.py` the word prompt; `rest40.sh` rests a day at a time and saves)
    (0-29). Seen twice: the bytes over the whole 36 days (back to Solinari 2/0 on day 36) and the discs' pixels on the
    day each byte changed (Lunitari's disc waning on day 2, new on day 4; Nuitari's on day 7; Solinari's on day 9).
    **Dragonlance's own numbers (memory: Lunitari 28, Nuitari 8) are swapped in the game** (the game's: Lunitari 8,
-   Nuitari 28). What the phases do to spells is **open**: GARIN's (Red) MEMORIZE showed MAGIC-USER SPELLS: 0 at
-   Lunitari new, no "Bonus Spells" line; needs a mage memorizing at each phase.
+   Nuitari 28). **A mage's own moon at full gives bonus spells** (*DOSBox*, the two level-2 mages made above, nothing
+   memorized, added to the party from save H): on day 45 (Solinari full, Lunitari new) MWH's (White) MEMORIZE shows
+   MAGIC-USER SPELLS: 2 and **BONUS SPELLS 2**, MRD's (Red) 2 and no bonus line; on day 49 (Solinari waning, Lunitari
+   full) the other way round: MRD 2 + BONUS 2, MWH 2 alone. Waxing, higher levels and Nuitari (black robes: NPCs
+   only) still **open**. A cleric's MEMORIZE has three lines: CLERIC SPELLS, **SPECIAL SPELLS** (the god's: SIRRION
+   0 left) and MAGIC-USER SPELLS.
 4. **The difficulty** (*DOSBox*): camp ALTER, LEVEL (NOVICE SQUIRE VETERAN ADEPT CHAMPION) is **save byte 0x3E9, 1-5**
    (the shipped save 3, VETERAN; Silver Blades' word 0x1F4 holds 0-4). **The monsters' hit points scale as Silver
    Blades'** (game.json difficulty: hp × (level + 2) div 4, level 0-4): from save H (the inn, day 45) each fight's
