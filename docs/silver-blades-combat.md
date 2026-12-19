@@ -348,11 +348,14 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   Mirror Image (28) may take it; Minor Globe stops levels 1-3 only; a made save prints nothing. **Built:** game.json
   disintegrate_id 111, CombatSpells.disintegrate. Ours before: the spell table's effect, IS UNAFFECTED. Not seen: the
   inner sanctum's BC WIZARD casting it (main 265's fights AB6E / ACCF / B009).
-- **Feeblemind's IS UNAFFECTED twice: still unseen.** Two tries with 93 poked into NESSA's slots: ALWYN (d20 4,
-  c180fba.log draw 144) and KELVAN (a natural 1, draw 286, though his spell save was poked to 1) both failed: INT and WIS
-  3 (record +0x13 / +0x15), the second look at the stupid case; a third run (KELVAN's save poked to 0) lost NESSA before
-  her CAST came. A natural 1 always fails a save, a 20 always makes it (fxengine.pas RollSavingThrow; ours the same).
-  Ours prints the line twice on a made save already (ResolveSpell's, then SpellFeeblemind's).
+- **Feeblemind's made save, seen; its two lines not told apart.** 93 poked into NESSA's slots: ALWYN (d20 4,
+  c180fba.log draw 144) and KELVAN (a natural 1, draw 286, his spell save poked to 1) failed: INT and WIS 3 (record
+  +0x13 / +0x15); a third run lost NESSA before her CAST; the fourth (KELVAN's spell save poked to 0, c180fbc.log draw
+  120, d20 10) saved: "KELVAN / IS UNAFFECTED" (the tracer's row at 106.99, the necromancer's turn 0.26 s later), INT 13
+  and WIS 14 kept. By the code the line comes twice (ResolveSpell's AddEffectWithMessage on a negating save, then
+  SpellFeeblemind's own, as ours prints); two identical lines back to back can't be told apart by the 0.25 s tracer at
+  this game speed (a slower ALTER SPEED would). A natural 1 always fails a save, a 20 always makes it (fxengine.pas
+  RollSavingThrow; ours the same).
 - **Silver's DecorateCell (curse_decorate), read only, not built:** the routine is Curse's line for line, but its cells
   26 and 27 are pictures 25 and 26 at movement cost 1 in Silver's terrain table (Curse's: 34 at cost 2 and 35), and
   off the map the event byte is 0 for ECL 0 or 80 (Curse's 0 or 10; view3d.pas GetMapEvent). Only GEO2 block 48 has
