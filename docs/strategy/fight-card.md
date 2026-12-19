@@ -75,3 +75,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 17. **Two losses, stop and report** (Jeremy, 2026-12-17: "avoid getting stuck on something so minor again"): after
     the 2nd loss of any fight, no 3rd try of the same plan. Write the defeat report (`docs/strategy/defeat-report.md`)
     and post it to the Lead, who answers at once.
+    **Skip sooner** (Jeremy, 2026-12-19, after five tries at Treasures' beholder: "we need to consider skipping more
+    quickly"): after the defeat report, **at most one more try**, and only on a plan that is truly new. If that loses too,
+    or no new plan is clear, **pass the fight by save edit** (its done flags set, foes gone, no XP or treasure from it) and
+    go on; the door save goes to `.lab\\for-jeremy\\` so Jeremy can play it himself. Never more than three tries at one fight.
