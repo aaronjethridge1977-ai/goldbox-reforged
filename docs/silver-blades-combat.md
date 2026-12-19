@@ -362,3 +362,19 @@ Lab combat180 (README); the original combat177/olab, frames in combat177/op/c180
   squares with the 0x40 bit (six: 10,2 13,2 7,4 7,10 14,12 14,14; combat180/proj/geo40.gd), none in GEO1 or GEO3, so
   the first stretch never decorates: keys (curse_decorate, the two pictures, cost 1, the off-map ECL ids) wait for a
   save at block 48 to see it.
+- **The Curse keys Silver lacks (72), first triage, read only (a helper's reading of Talonius' Silver Blades source,
+  not yet checked line by line nor seen, but curse_dir checked; lab combat180/keys30.md):** of 30 fight keys, **as Curse** (each wants a
+  DOSBox look before it goes in): curse_facing, zero_hit_shown, see_invisible_hits, no_blow_rounds 15, ai_last_pass,
+  curse_effect_check, area_weigh_saves, aim_one_try, aim_no_area, missile_half_up, curse_lost_spell, single_volley,
+  cloud_clock_effect 40, curse_bolt, poison_con_effect -1, item_spell_direct, aim_exit_casts, haste_reaches_dead,
+  curse_blink, fled_removes_fallen. **Differ:** curse_dir (charhlp DirTowardTarget: the diagonal sectors strict, so a
+  figure 1-2 squares along the row is due east / west); struck_attacks_reset (RecalcAttacksLeft: a figure that has
+  struck takes the new count only when lower); backstab_curse (Silver's own weapon types, and adjacent only);
+  curse_magic_resistance (a record byte, rolled only with an effect id pending and the damage's magic bit; 91 and 82
+  kept); curse_caster_level (no paladin clause in the no-levels test; the cleric list takes the full paladin level);
+  add_replaces_timed (never a second record: a held timed effect's time raised to the longer, permanent ones untouched);
+  after_fight_removed (11 ids: 3, 11, 21, 23, 27, 35, 40, 31, 51, 52, 53, Silver's numbers); curse_stink (Curse's
+  shape, other spared ids); haste_ages_in_fight (the round as Curse's, but the cast's handler ages at once, as Pool's).
+  turn_earlier_cleric: no Turn Undead in Silver. Also: SelectCombatTargets refuses the caster itself for multi-pick
+  spells and 23, 49, 94 ("Cannot target yourself"). The other 42 keys (display, walking, the overland, chargen) not
+  read yet.
