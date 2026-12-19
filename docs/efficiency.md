@@ -120,3 +120,33 @@ one (reading and wrap-up share rise with run length); no per-turn-by-position ta
 1. Cap and digest the reading class (board/ecl/dir dumps, planner digest): ~0.05 pts/h, the largest open class (33 %).
 2. Script the 4+ key menu runs in place of Haiku (unused: 0 hand-offs in ~35 runs): ~0.04 pts/h, measure by hand-key share.
 3. Cut wrap-up to one call and keep the two-loss stop; ~0.02 pts/h plus the loops it prevents (0.3+ pts/h when a 6-9 loss loop happens).
+
+## 4. Saving 1 built (Coach 25, 2026-12-19): the ECL digest
+
+Jeremy picked all three savings, one at a time, each measured before the next (the Lead's 06:50). Saving 1 first.
+
+**Where the reading goes, measured closer** (`coach3/c25/readsize.py`: every tool result's size and its carried cost,
+chars/4 x (cache write + cache read x the later turns of its own context); the run logs carry the sub-agents' own turns,
+so the planner's cost is in them after all: sub-agents were 17-20 % of #327, #329, #330):
+- Tool results carried ~22 % of a run's units (parent 16-17 %, sub-agents 4-5 %). The rest of "reading 33 %" is the
+  turns themselves (each turn re-reads the whole context), so fewer reading *calls* matters as much as smaller ones.
+- **ECL is the largest piece that a tool can take, and it is spiky** (`coach3/c25/eclbase.py`): a run that maps a new
+  area spends 13.1 % (#329: 'Map Luskan's events from ECL', 39 sub-agent turns) and 17.9 % (#330: mirabar.md and
+  ruathym.md writers, 61 turns, plus the parent's 6 awk/grep calls) of its usage on ECL; other runs 0-3.3 %
+  (#320-328, #331); mean #320-331 3.3 %.
+- The board in the parent: 8-16 calls, 4-5 % of turns + 1.3-2 % carried (mostly the wrap-up's edit rounds: saving 3).
+- Planners' reading of the card in full (Jeremy's rule) costs ~1-1.5 % a run in fresh sub-agent contexts: left as is.
+- fight.py's own output carries ~3.5 % (61-68 k chars over ~50 calls; much of it the tool's own --help and the
+  sub-agent launch lines): not capped (the Player reads what it says).
+
+**Built:** `shared/eclsum.py` (installed 06:58, README 'Coach 25'): an area's listing digested in one call, every
+handler on one line (its dispatch index, flags tested, text heads, menus, fights with monsters named from MON1CHA,
+treasure, shops, NPCs, flags set, GOSUBs), the dispatch tables and the map's squares per value; 10-15 k chars for a
+whole town (listings 30-43 k), capped at 12 k; `--at ADDR` and `--text WORD` for the rest.
+
+**Expected:** a mapping sub-agent from ~40 turns to ~10-15 (brief = the digest; the listing read by `--at` only): about
+two thirds of 10-13 % on a new-area run, ~2-3 % of Player usage on average (~0.01-0.015 pts/h at 0.5 pts/h), below
+the 0.05 estimated for the whole reading class in section 3 (that estimate counted turns' base cost as reading).
+
+**Measure after:** `eclbase.py N` on the next new-area runs (before: 13.1 %, 17.9 %; the sub-agent's turns: 39, 61);
+needs the Player post to name eclsum.py for a new area (board, to the Lead).
