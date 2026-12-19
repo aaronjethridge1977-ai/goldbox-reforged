@@ -444,3 +444,5 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   row 148 NESSA IS ENLARGED; her record's effect [12, 120, 123]: 123 is 23 packed as Strength + 100); the second look
   is magic.pas SpellEnlarge's last case. Ours (combat181/proj en181.gd): level 11 STR 22, 12 STR 23 for 120 minutes.
   Before: Silver ran Pool's (18/xx, at most 18/100 from level 6) and IS STRONGER.
+- **Read, not built: the Potion of Speed on a slowed figure** takes off Slow instead of hasting (magic.pas
+  SpellPotionOfSpeed); ours skips a slowed drinker (combat_spells.gd case 57). Wants its line seen in DOSBox first.
