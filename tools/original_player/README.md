@@ -12146,6 +12146,27 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 334 (2026-12-19): Treasures, the Firemines' umber hulk and remorhaz lairs won (none down); up to Fireshear
+
+- Lab `~/gbr/player_lab/p334/ts334` (p333's tools, sed); fight folders `p334/f1` (umber hulks), `f2` (remorhaz): context.md,
+  foes.txt, terrain.txt, plan.md (a fresh planner each), fight.log, scr.log.
+- **Rest in the Firemines:** camp REST anywhere safe re-memorizes but heals nothing in a short rest; **FIX** heals (cures).
+- **Umber hulk lair** (126 at (14,1); door (13,..) = (14,2), slot B): walk.py from (8,9) to (14,2) (X6's (7,7) is passed
+  safely: flag [0232] set). ECL says x4, **3 on the field**: UMBER HULK 47 HP, AC 2, THAC0 12, gaze confuses (AMBER
+  'STARES BLANKLY' before our first turn in the scout; none confused in the real try, PfE x8 on). **Hold Monsters:
+  'UMBER HULK IS UNAFFECTED'**; MT's Stinking Cloud @ a hulk's anchor (28,16) made it helpless; SZ's cloud at a 2x2's
+  far square 3 off was refused ('the aim counts 4'). Won in 3 rounds, none down. Loot: SHIELD +1 (GAUHOK), 4 gems,
+  17 pp; plain axes/mail left. Text after: 'THE PARTY HAS ACQUIRED THE... RED / GREEN / BLUE CRYSTAL'.
+- **walk.py from (14,1)/(14,2) back west says NO ROUTE** with its default special walls: `--special 99` walks it.
+- **Remorhaz lair** (125 at (13,10)): climb up at Firemines (14,6) (value 75) -> Fireshear (15,9); walk to (12,8),
+  DESCEND -> Firemines (8,7); walk to (13,9) (door, slot D), S. ECL x4, **3 on the field**: REMORHAZ 92 HP, AC 0,
+  THAC0 9, bite 6d6. **Magic resistance: Stinking Cloud and Hold Monsters 'UNAFFECTED'; one Magic Missile went in (21).**
+  Plan: GAUHOK (24,10) and SIULAJIA (26,10) plug the north gap (no 2x2 fits next to the MUs), fighters on the one
+  touching us. Won in 2 rounds, none down (AMBER 49/74, GAUHOK 63/81). Loot: RING +2 (Ring of Protection, type 59), 12 pp.
+  **An NPC can't TRADE** (DROP and TAKE instead); GAUHOK's sheet AC stayed -4 with the ring readied (Plate Mail +2).
+- Slots: A rested ((8,9)), B uh_door (14,2), C uh_won, D rz_door (13,9), **E rz_won** ((13,10), camp, healed; spells: MT
+  and SZ spent a few, ANNA's Flame Strike, the clerics' PfE/Prayer/Bless).
+
 ## Player 333 (2026-12-19): Treasures, the Firemines' X6 chamber won (both stages, none down)
 
 - Lab `~/gbr/player_lab/p333/ts333` (p332's tools, sed); fight folder `p333/f6` (X6: context.md, foes.txt, terrain.txt,
