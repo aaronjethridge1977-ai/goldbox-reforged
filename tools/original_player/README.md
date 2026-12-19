@@ -12871,3 +12871,15 @@ open
   3 each; Fireballs from round 2 at `fbaim.py` aims). Memorized for it and rested: **slot F** `ts315_wb3_memorized_F`
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
+
+## Player 336 (2026-12-19): Treasures, W15 (Fireshear's sea cave): stage A won once, stage B lost to the beholder; defeat report
+
+- Lab `~/gbr/player_lab/p336` (p335's tools, sed); fight folder `p336/f1` (try2.md, defeat.md, fight.log, fight_try2.log);
+  `p336/sightaim.py CASTER [MAXR]`: for every square the caster can reach this round, the best Fireball aim it would
+  SEE from there (terrain.py's line), every member at d2 > 10.
+- **Moving then casting works:** `m`, the keypad keys, then **Return** (keeps the move; Escape undoes it), then CAST.
+- **Don't let fight.py aim a far area spell:** its 'fallback, the nearest offered' square can hold one of ours (it took
+  (31,12) with GAUHOK at d2 2). Use castat.py; its 'did not take' after a Fireball is the begun cast (it went off).
+- W15: the SE corridors don't see the cavern; the C1 mouth (32-35,11-13) does. Stage A won from there (try 3, none down).
+  Stage B puts the party back on the start squares; the beholder fires DISINTEGRATE and FLESH TO STONE rays, casts Sleep.
+  Fear isn't an effect record (Dispel strips nothing). A member who 'got away' comes back for stage B.

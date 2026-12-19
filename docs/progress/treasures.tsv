@@ -93,3 +93,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-19T10:46:07-05:00	p335	treasures	start	W Fireshear	the sea cave's way	5
 2026-12-19T11:09:21-05:00	p335	treasures	start	W Fireshear	W15 sea cave try 1	5
 2026-12-19T11:15:51-05:00	p335	treasures	reload	W Fireshear	W15 try 1 stopped: round-1 condition missed (fear scattered us)	6
+2026-12-19T11:18:38-05:00	p336	treasures	start	W Fireshear	W15 try 2 (sea cave), Lead's (b) + Dispel test	6
+2026-12-19T11:27:31-05:00	p336	treasures	lost	W Fireshear	W15 try 2 (b): no Fireball landed (aims open late, walls block sight), ANNA grabbed and squeezed down	6
+2026-12-19T11:39:54-05:00	p336	treasures	won	W Fireshear	W15 stage A won (try 3), none down; stage B next	6
+2026-12-19T11:49:46-05:00	p336	treasures	lost	W Fireshear	W15 try 3: stage A won; stage B lost (beholder's Disintegrate on SIR): defeat report	6
