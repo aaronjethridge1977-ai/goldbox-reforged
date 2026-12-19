@@ -1364,6 +1364,15 @@ func recount_attacks(i: int) -> void:
 		c.attacks = attacks_for(m) + c.second
 		c.ctr = c.attacks
 		c.ctr2 = c.second
+	elif str(GameData.game().get("struck_attacks_reset", false)) == "lower":
+		# Silver Blades: the smaller of the new count and the first kind's attacks left (Talonius' Silver Blades
+		# cbtacts.pas RecalcAttacksLeft, read only). DOSBox (Combat Chat 181, save J's commander fight, KELVAN 3/2,
+		# his combat record's madeAttack poked to 1, then VIEW and EXIT): left 5 -> 1 and 0 kept (a round of 1); left
+		# 4 -> 2 and 1 kept (a round of 2). Pool keeps the count; Curse's rule is below.
+		var n := attacks_for(m)
+		if n < int(c.attacks) - int(c.second):
+			c.attacks = n + int(c.second)
+			c.ctr = c.attacks
 	elif GameData.game().get("struck_attacks_reset", false):
 		c.attacks = _struck_first_kind(c, m) + int(c.second)
 		c.ctr = c.attacks
