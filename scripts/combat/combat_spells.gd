@@ -634,9 +634,23 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 		return
 	# Curse (game.json curse_stink; Talonius' Curse fxengine.pas ConsiderTerrainEffects, read only; Combat Chat 103)
 	# spares the sick, the animated and 111/125 but not the coughing: a coughing figure that steps in saves again.
-	for fx in CLOUD_SPARED:
-		if t.has_affect(fx) and not (fx == EFFECT_COUGH and GameData.game().get("curse_stink", false)):
-			return
+	var own_spared: Dictionary = GameData.game().get("stink_spared", {})
+	if not own_spared.is_empty():
+		# Silver Blades (game.json stink_spared; Talonius' Silver Blades fxengine.pas ConsiderTerrainEffects, read only):
+		# the sick (31) and 99 only, and a record byte's flag (0xF2, or targetFlags 0x15E bit 3: the iron golem, the
+		# dreadlord, the otyughs); the coughing save again (DOSBox, Combat Chat 181: a BC TROOPER stepping through two
+		# cloud squares STARTS TO COUGH twice).
+		for fx in own_spared.get("effects", []):
+			if t.has_affect(SpecialAffects.own_id(int(fx))):
+				return
+		var g: PackedByteArray = t.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		for pair in own_spared.get("bytes", []):
+			if int(pair[0]) < g.size() and (g[int(pair[0])] & int(pair[1])) != 0:
+				return
+	else:
+		for fx in CLOUD_SPARED:
+			if t.has_affect(fx) and not (fx == EFFECT_COUGH and GameData.game().get("curse_stink", false)):
+				return
 	# Either effect goes on through the add-effect routine (0x2C540: the resistances, an elf's or half-elf's d100;
 	# Combat Chat 34, the spell lab's sco2: BAKSHI in his own cloud), then its handler runs at once (0x2AEEA).
 	if save(t, 0, 0, by):
