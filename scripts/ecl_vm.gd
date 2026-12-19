@@ -532,8 +532,15 @@ static func anim_request_cell() -> int:
 	return _anim_cell
 
 
-static func menu_first() -> void:
-	if bool(GameData.game().get("menus", {}).get("first_word_on_open", false)):
+## first_word_on_open is true (Curse: every site) or the list of the sites that do it (Silver Blades: Talonius' Silver
+## Blades explore.pas C, V, E and camp.pas M, R, A, CAST and MEMORIZE set the light to 1, the camp's V, the items list
+## (viewchar.pas UseItemMenu keeps it) and the hall's vertical menu don't; read only; DOSBox, Combat 179: ENCAMP opens on
+## SAVE, the walking VIEW on ITEMS, the camp's VIEW keeps the light). Sites: walk_view, walk_cast, hall (main.gd);
+## encamp, camp_view, camp_magic, camp_rest, camp_alter, magic_cast, magic_memorize, items (the screens). An unnamed
+## call ("") counts only where the switch is true.
+static func menu_first(site: String = "") -> void:
+	var on = GameData.game().get("menus", {}).get("first_word_on_open", false)
+	if (on is bool and on) or (on is Array and site != "" and site in on):
 		menu_hl = 0
 
 
