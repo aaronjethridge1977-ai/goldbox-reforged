@@ -1,0 +1,264 @@
+# Champions of Krynn: what changes from Secret of the Silver Blades
+
+The Lead's item (2026-12-19 06:19, from Jeremy's answer on `docs/krynn-plan.md` section 5: "start Krynn research
+now"): research only, **no engine code**. In the form of `docs/silver-blades-changes.md`: what changes for our engine
+from the games it runs (Curse, Silver Blades) to Champions of Krynn (v1.2, the GOG copy). Main chat 267,
+2026-12-19 06:27-. Sources, each line tagged:
+
+- *files*: Champions' own game files (the project's `Champions of Krynn` folder, read only, never committed), decoded
+  with our tools (`tools/dax.py check`: 781 blocks, every one unpacks to its stated size; `tools/ecl.py`: all 22
+  script blocks of ECL1-3 decode with **no errors**, loaded at 0x8000 with Curse's and Silver Blades' opcode table),
+  measured (sizes, byte compares with Curse's and Silver Blades' files), or read from their strings.
+- *save*: the six characters and the saved game that ship in the folder's `SAVE` (CHRDATA1-6, SAVGAMA.DAT: a ready
+  party: SIR STRONGSWORD, ISTAN HORBIN, GARIN, MOLLY, KAL, SIRRION). Fields placed by lining them up against Silver
+  Blades' record (content/silverblades/record.json): a field is placed when the six values make sense together.
+- *book*: the Rule Book (`Manual.pdf`, 8 pages), the Adventurer's Journal (`Journal.pdf`, 32 pages), page given.
+  `Codes.pdf` (the copy-protection answers) is not read and never copied.
+- *memory*: from what is known of the game's world (Dragonlance), unchecked.
+- **open**: not settled. **Nothing here is checked in DOSBox** (no Champions run in the lab yet).
+
+**No reference rebuild exists for any Krynn game** (Talonius' cover Pool, Curse, Silver Blades and Pools of Darkness).
+For the shared parts the Silver Blades rebuild is the nearest reading (read only, copy nothing); the Krynn rules come
+from the books, from GAME.OVR read in our own lab, and from DOSBox.
+
+Lab: `~/gbr/lab/data/c267/krynn/` (`dis/`: the 22 blocks disassembled; `ecl_stats.txt`: opcodes, CALL keys and cells
+by count; `start_strings.txt`, `ovr_strings.txt` and Silver Blades' for comparison; `books_digest.md`: the books'
+rules by page; the books' text from `pdftotext -layout`).
+
+## Ours for Champions (the engine changes by area, main path first)
+
+What the engine needs, in the order a new game's start meets it. Sizes as `docs/krynn-plan.md` section 1.
+
+1. **The pack** `content/krynn/` (`GBR_GAME=krynn`, lab only until Jeremy's word): `game.json` from Silver Blades'
+   (the files by disk; monsters by disk as Curse; the start script **ECL1 block 36**, the inn at Solace, which goes on
+   to the overland ECL1.16), `ecl.json` from Silver Blades' (the same banks; **Curse's refresh key 0x2E10**, Silver
+   Blades' sound key 0xB203), `record.json` (section 2), `areas.json` and `wall_marks.json` as the blocks are walked.
+   Small.
+2. **The character record** (409 bytes; section 2) and the effects (9) and items (63, Curse's size: **no** Silver
+   Blades widening to 67, no scroll bundles) (*files*, *save*). Small to medium.
+3. **The saved game** is Silver Blades' 5,469-byte form (*files*); the character files `.SAV` / `.STF` / `.SFX` as
+   Silver Blades' saved-game members. Small.
+4. **Party creation:** Silver Blades' screens plus **Pick God** (clerics), the robe (mages), the knight's order;
+   seven races, eight classes (a knight's slot in every class array), the races' and classes' tables (section 5).
+   Medium.
+5. **The moons** at the top of the screen and their effect on mages (saves, spell slots, level). Medium; cycle lengths
+   **open** (section 6).
+6. **The overland** is Curse's way (TILES.DAX byte for byte Curse's; the script draws its cursor with picture 121 as
+   Silver Blades' map) (*files*). Small: ours has both.
+7. **Outposts, the vault, the knights' tithe, the commandant** are **all script** (ECL1.17: the menus INN HALL
+   COMMANDANT ARMOURY NEXT LEAVE / VAULT TEMPLE BAR PREV LEAVE, the deposit in lots of 100 steel with a 20-steel fee,
+   the tithe by the character window) (*files*): no engine vault as Silver Blades' 0x4CFC (no Champions script sets
+   it). Small: the window cells the scripts read (section 4).
+8. **Combat:** the kender's YELL, the draconians' deaths, dragon fear, the Dragonlance (Combat lane). Medium.
+9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
+   (START.EXE's list; *files*); exchange rates section 5. Small.
+
+## 1. Data files and formats
+
+- **The same DAX container** (*files*: `dax.py check`, 781 blocks, no size mismatch). Files by disk as Curse and
+  Silver Blades, disks 1-3 (ECL, GEO, WALLDEF, ITEM, PIC, SPRIT, BIGPIC, CPIC, 8X8D).
+- **Monsters by disk, as Curse:** MON1-3 CHA / ITM / SPC (Silver Blades: MON1 only). A MON?CHA record is a Champions
+  character record (409 bytes); MON?ITM holds 63-byte items (126, 189: two or three each); MON?SPC 9-byte effects
+  (*files*). The monsters include the five draconians (BAAZ, KAPAK, BOZAK, SIVAK, AURAK), dragons by colour, the
+  skeletal knights and dragon, and named people (MAYA, SKYLA, MYRTANI, SIR LEBAUM, SIR RINGWALD, LYN SWIFTFOOT,
+  VARIANNA, MYSELLIA, KILDIRF, STRANGBOURN) (*files*: the records' names).
+- **HEAD2-3, BODY2-3** ship (Silver Blades: none) (*files*); CHEAD and CBODY are Silver Blades' byte for byte (Curse's
+  differ) (*files*).
+- **Combat tiles:** DUNGCOM (25 tiles, as Curse's count; not byte-equal to Curse's or Silver Blades'), WILDCOM,
+  RANDCOM (Silver Blades dropped both) (*files*).
+- **Byte for byte the same files:** TILES.DAX = Curse's (the overland's tiles); COMSPR and SKY = Curse's and Silver
+  Blades'; CHEAD, CBODY = Silver Blades' (*files*).
+- **New:** CURSOR.DAX (one 49-byte block: the mouse pointer, likely), MIDI.DAX (five tunes; no music in the Krynn
+  builds, Jeremy 2026-12-19) (*files*). SOUND.DAX one block (Silver Blades' differs).
+- **KRYNN.CFG:** Silver Blades' BLADES.CFG byte for byte (text lines: the drive, the save path `C:\SAVE\`, flags)
+  (*files*).
+- **ITEMS:** the same form (a 2-byte header, 128 base items of 16 bytes, 2,050 bytes); **122 of the 128 records equal
+  Silver Blades'** (55 equal Curse's); records 39, 55, 56, 57, 66 and 73 differ from both (*files*). START.EXE's item
+  words add **Hoopak** and **Dragonlance!**; "MU Scroll" where Silver Blades says "Mage" (*files*).
+- **GEO** blocks are 1,026 bytes as Curse and Silver Blades (*files*).
+
+## 2. The character record
+
+**409 bytes** (Curse 422, Silver Blades 439) (*files*: CHRDATA1-6.SAV, every MON?CHA block). Placed against Silver
+Blades' fields (record.json) with the six shipped characters (*save*); **every line below is from the shipped saves
+only, to be confirmed on a party made in DOSBox**:
+
+- **0x00-0x1D as Silver Blades:** the name (0x00, length byte first), the six abilities in pairs (0x10), the
+  exceptional Strength (0x1C-0x1D: SIR STRONGSWORD 100/100).
+- **Memorized spells** from 0x1E to about 0x58 (Silver Blades 0x1E, 75 bytes): the two cleric-mages' spell ids end at
+  0x57. Length **open** (59?).
+- **0x59 base THAC0** (40 or 42; Silver Blades 0x6A), **0x5A race**, **0x5B class** (Silver Blades 0x6B, 0x6C).
+  Race and class are **indexes into START.EXE's lists from 0** on these six: race 0 Silvanesti, 1 Qualinesti,
+  2 half-elf, 3 mountain dwarf, 4 hill dwarf, 5 kender, 6 human (7 "Monster"); class 0 cleric, 1 druid, 2 fighter,
+  3 paladin, 4 ranger, 5 mage, 6 thief, 7 knight, then the multi-classes 8 cleric/fighter ... 16 mage/thief (the list
+  holds druid and paladin though the books offer neither in Champions). SIR STRONGSWORD human knight (6, 7);
+  ISTAN HORBIN half-elf ranger (2, 4); GARIN half-elf fighter/mage (2, 13); MOLLY kender fighter/thief (5, 14, the
+  small icon); KAL Qualinesti cleric/mage (1, 11, age 350); SIRRION Qualinesti cleric/fighter/mage (1, 9). Every
+  value fits the books' race and class rules (*book*: no human multi-class, no kender mage) and the class levels below.
+- **Four bytes where Silver Blades has one** (Silver Blades 0x6D, a paladin's Cure Disease uses): 0x5C (1 for the
+  knight only: **the order**? Crown 1), 0x5D (0, 0, 0, 0, 4, 2: the clerics only: **the god**, an index into
+  START.EXE's None Paladine Majere Kiri-Jolith Mishakal Sirrion Reorx Shinare: KAL Mishakal, SIRRION Majere, both
+  good gods), 0x5E (0, 0, 2, 0, 1, 1: the mages only: **the robe**, 1 White, 2 Red: KAL and SIRRION good, so White;
+  the books' sample parties pair a cleric of Mishakal with a White Robe, *book* Journal pp.10-11), 0x5F (0). The god
+  and robe fit; the order byte has one knight to go on. All four to confirm in DOSBox.
+- **0x60 age** (2 bytes: 22 the knight, 34 the kender, 94 and 350-ish the elves), **0x62 max HP** (Silver Blades
+  0x6E, 0x70).
+- **Known spells** from 0x63 to 0xCD (107 flags; Silver Blades 117 from 0x71) (*save*: the mages' and clerics' 1s
+  fall here, the others' none).
+- **From 0xCE Silver Blades' fields 24 bytes on:** 0xCE attack level, 0xCF icon size, **0xD0 the five saves**,
+  0xD5 movement (12), 0xD6 highest level, **0xDB thief skills** (MOLLY 52 61 47 40 34 22 98), 0xE7 NPC, 0xE8
+  "modified" (1 in all six), coins from 0xEB (seven words; all 0 here).
+- **0xF9 the class levels: eight** (cleric, druid, fighter, paladin, ranger, mage, thief, **knight**; Silver Blades
+  seven at 0x111): the knight 1 at 0x100; every multi-class's levels fall on its classes. Then (0x101-0x108) a second
+  array of eight (the former classes', as Silver Blades' 0x118 array: **open**).
+- **From 0x109 Silver Blades' fields 22 bytes on:** 0x109 gender (MOLLY 1), 0x10A alignment (the knight 0 lawful
+  good), 0x113 base AC (50), 0x114 use Strength, 0x115 random id, **0x116 XP** (4 bytes: 2,500; 2,251; 5,000;
+  2,001; 5,000; 5,000), 0x11A class mask, 0x11B rolled HP.
+- **The spell slots, shorter:** from 0x11C (the clerics' 4) to 0x12F; the mages' 2 at 0x12B. Silver Blades has four
+  lists of seven levels (0x132-0x14D); 20 bytes here fit **four lists of five** (the mage's list fourth, at 0x12B, as
+  Silver Blades'), though no caster in the books goes past spell level 4 (*book*, Journal p.57). **Open:** what the second and third lists are (Silver
+  Blades: cleric, druid?, the paladins' and rangers'); Champions adds "Special Spells:" and "Bonus Spells" lines
+  (GAME.OVR strings: the gods' special slots and the moons' extra spells), which may be lists of their own.
+- **From 0x130 Silver Blades' fields 30 bytes on** (409 + 30 = 439): xp award 0x130, **icon 0x135** (2), 0x137 the
+  party slot (0-5), **icon size 0x138** (MOLLY 1, the rest 2), **icon colours 0x139** (6), **items 0x142** (count)
+  and the pointers 0x143, the readied slots 0x147, hands 0x17B, save bonus 0x17C, **load 0x17D**, status 0x188,
+  **current HP 0x197** (= max HP in all six).
+
+**Items: 63 bytes, Curse's size** (*files*: CHRDATA1.STF 189 = 3 × 63, the others 315, 252; MON?ITM blocks in 63s;
+ITEM1-3 blocks in 63s). Silver Blades' 67-byte widening (the scroll bundle's pointer) does not apply. **Effects:**
+9 bytes (*files*: .SFX 9, 18, 27).
+
+## 3. The saved game, the character files and the import
+
+- **SAVGAMA.DAT is 5,469 bytes**, Silver Blades' size exactly; its first byte the disk (1); then eight 41-byte
+  names (`CHRDATA` + the slot, as Silver Blades) (*files*). So Champions, like Silver Blades, likely reloads the script
+  on a resumed save (**open**: Silver Blades' reason was its rebuild; here only the size).
+- **Character files** as Silver Blades: a saved game's members are CHRDAT<x><n>.SAV with .STF (items) and .SFX
+  (effects) beside them (*files*). The names for a saved character outside a game (Silver Blades' .WHO) **open**.
+- **No import into Champions:** it is the first Krynn game (*book*: section 5). Death Knights imports from it.
+- **The copy-protection question** (*book*): a word from a page of the books, at the start. **Jeremy 2026-12-19:
+  skip it** (as Curse's code wheel). No script asks it (*files*: no 0x3C in the 22 blocks).
+
+## 4. The script machine
+
+The machine is Silver Blades' (*files*: the 22 blocks decode with its table, no errors). From the scripts' use:
+
+- **The banks as Silver Blades and Curse:** the scripts name cells in 0x4BC0-0x4CFF (flags), 0x7B00-0x7BDB (the
+  third bank: text buffers), 0x7C00-0x7D1B (the character window), 0x7EA8-0x7FF6 (the character bank's game cells)
+  (*files*: `ecl_stats.txt`). The same named cells as Silver Blades: the map 0x4BC3/4, the clock from 0x4BC6, the
+  3D-view flag 0x4BE6, the picture sets 0x4BE7/8, the previous script 0x4BF2, no automap 0x4BFB, 0x4C38 (the redraw
+  and camp-EXIT hold: **used here**, eight writes; Silver Blades' scripts never set it), the training mask 0x7EA8, the
+  move lock 0x7EC9, the temple 0x7EE2, the party size 0x7F3E, DIVIDE's remainder 0x7F3F, the shop 0x7F6C.
+- **The difficulty cell 0x4CF4 is never read by a script** (Silver Blades' inits multiply it by 12 and 5) (*files*).
+  ALTER's LEVEL (NOVICE SQUIRE VETERAN ADEPT CHAMPION, START.EXE) still sets it: its effect is the engine's only
+  (Silver Blades: LOAD MONSTER's HP scale): **open** here.
+- **CALL keys:** 0x2E10 the refresh (112 uses: **Curse's key**, Silver Blades 0x2DCB), 0xB203 the sound (15: Silver
+  Blades'), 0x6803 (24: Curse's picture-frame call, unused in Silver Blades' scripts), 0xC01E the step (4)
+  (*files*). The CALL table is a mix: `ecl.json` lists 0x2E10 and 0xB203 both.
+- **0x41 AWARD EXPERIENCE** as Silver Blades: 33 uses (1, 10000 at the outposts; 0, a cell) (*files*).
+- **PROGRAM:** 9 (camp) 5 times, 0 (the main menu) 3, 3 once (ECL1.17: the demo's? as Silver Blades' 3, a no-op
+  there) (*files*). No PROGRAM 8 (Curse's win): **open** how the game ends.
+- **NPC_ADD** (9 uses): ECL1.32 adds monster records 15 KILDIRF, 59 SOLDIER, 34 STRANGBOURN; ECL2.50 44 SKYLA (twice),
+  54 MYSELLIA; ECL2.57 60 SIR RINGWALD, 62 VARIANNA, 61 LYN SWIFTFOOT; four NPC_REMOVE (*files*).
+- **The character window** reads (*files*): 0x7C00 the name, 0x7C61 (compared with 1 for the tithe: **the knight's
+  order**, Crown = 1), 0x7C72 race (compared with 2, 3, 5), 0x7C76 max HP (copied into 0x7D19, current HP: healing),
+  0x7CA5-0x7CA7 (PARTY_CHECK: thief skills, as Silver Blades' 0x7CA7 find traps), 0x7CB8 (& 128), 0x7CC3 / 0x7CC4
+  (**steel**, written by the tithe and the vault), 0x7CC9 / 0x7CCC / 0x7CCD / 0x7CD0 (compared with 0: class levels;
+  **0x7CCD the knight's level**, the tithe's test), 0x7CD6 gender (1 HER), 0x7D00 status, 0x7D0C (128, 129 written),
+  0x7D19 current HP, 0x7D1B (PARTY_CHECK key 12).
+- **The knights' tithe is a script** (ECL1.17 0x9C6D-0x9D3F, on entering an outpost while 0x4C06 is clear): for each
+  member alive with a knight's level, Crown (0x7C61 = 1) gives a tenth (ROB 0, 10); the others with 20 steel or more
+  give all (ROB 0, 100) and get 20 steel back (*files*; the book's rule, section 5).
+- **The vault is a script** (ECL1.17 0x8839-0x8B70: DEPOSIT, WITHDRAW, VIEW BALANCE; in lots of 100 steel, a 20-steel
+  fee; "THE VAULT IS FULL.") (*files*). GAME.OVR also holds "The party makes a withdrawl. A small fee has been
+  assessed by the bank." (**open**: an engine bank too?).
+- **Unused here:** 0x3C (the copy-protection opcode), DUMP, and Silver Blades' 0x4CFC vault arm of COMBAT (*files*).
+- **Blocks:** ECL1: 16 (the overland, PICTURE 121), 17 (the outposts), 18 (a 142-byte router: 0x4C04 once, then
+  NEW_ECL 80, 97 or 68), 32-34, 36 (the start: the Inn of the Last Home in Solace, Sir Karl Gaardsen, NEW_ECL 16);
+  ECL2: 48-50, 57, 64, 66-68; ECL3: 80-82, 96-99 (*files*: `ecl1_list.txt` ...).
+
+## 5. Rules
+
+From the books (*book*; pages are the printed ones: the Journal's 60 and the Rule Book's 12 sit two to a PDF page;
+the lab's `books_digest.md` has every table in full, read from the page images). Each is a rule for our engine to
+take from the game's own data or code where it can; the books are the fallback and the DOSBox check.
+
+**Races (Journal pp.4-5, 56).** Seven: hill dwarf, mountain dwarf, Silvanesti, Qualinesti, half-elf, kender, human.
+Ability ranges by race and sex (p.56; the human male's INT/WIS/DEX printed "3-8": a misprint, p.5 says 3-18);
+exceptional Strength caps by race (human 00, half-elf 90, elves 75, dwarves 99; women none). The one adjustment
+printed: dwarves +1 CON (CON 19). Level limits by race, class and prime requisite (p.56): cleric 8 everywhere;
+fighter 8 (kender 5-7 by STR); ranger 7 (no mountain dwarf; kender 5-7); **knight 7, humans and half-elves only**;
+mage 8 (no dwarf, no kender); thief 9 (mountain dwarf 8; **no Silvanesti**, though p.4's text lists it). Elves
+**cannot be raised**. Kender: no fear, the **hoopak** (kender only, any class; melee 3-8 and missile 2-5, p.58), the
+taunt. **No infravision** in either book. Humans never multi-class; the allowed multi-class sets are not listed
+(START.EXE's list: section 2).
+
+**Classes (Journal pp.7-9, 57).** Cleric, fighter, ranger, **Knight of Solamnia**, mage (**White or Red Robe**),
+thief; no paladin, druid or evil characters (p.10; START.EXE still names druid and paladin). **Clerics and knights
+start at level 1, the rest with the XP for level 2** (p.7); the starting XP and money are not printed. Training one
+level at a time, the XP cut back to one short of the next (p.7), **free** (Rule Book p.3). Ten XP tables (p.57),
+each with its hit dice and spells per level: fighter, ranger, thief; **three knights' tables** (Crown from 2,500;
+Sword from level 3 at 12,000; Rose from level 4 at 27,000; Sword and Rose get cleric spells from level 6, 1, 2, 2/1);
+**two clerics' tables, good and neutral** (good: dearer HP, fewer spells, cheaper levels); **two mages' tables, White
+and Red**. Spell levels stop at 4 for everyone. The tables' misprints (Crown 5/6 overlap, Rose's 60,000-65,999 gap)
+are for the game's own tables to settle.
+
+**Knights (Journal p.9; Rule Book pp.3, 9).** Start in the Crown with plate, long sword and shield. KNIGHT CHANGE
+ORDER in the hall: Sword needs STR 12, INT 9, WIS 13, DEX 9, CON 10; Rose STR 15, INT 10, WIS 13, DEX 12, CON 15;
+the level needed is not printed (the tables suggest 3 and 4). Tithes on entering an outpost (Crown 10%, Sword and
+Rose all but 20 steel): **a script in Champions** (section 4). XP "for knightly deeds", none for prime requisites.
+Never use cleric scrolls.
+
+**Gods (Journal p.17; Rule Book p.2).** CHOOSE GOD for clerics, before the alignment; the god fixes good or neutral.
+Good: Paladine (extra spell Protection from Evil 10' Radius), Majere (turns as two levels higher; Silence 15'
+Radius), Kiri-Jolith (+1 to hit; Detect Magic), Mishakal (+1 die on healing; Charm Person, Remove Curse, Bless).
+Neutral: Sirrion (Burning Hands), Reorx (+1 to hit; dwarves only, and every dwarf cleric), Shinare (Charm Person).
+Some extras are mage spells. The extras are the "special" slots (Rule Book p.7; GAME.OVR "Special Spells:").
+
+**The moons (Journal pp.15-16; Rule Book p.4).** Solinari (White), Lunitari (Red), Nuitari (Black, NPCs only), shown
+across the top of most screens. Four phases: low sanction (saves -1, no extra spell, level -1), waning (as normal),
+waxing (+1 spell), high sanction (saves +1, +2 spells, level +1 for a mage of level 6+ with INT 15+); the extra
+spells of any level the mage casts. **No cycle lengths printed.**
+
+**Magic (Journal pp.15-17, 49-54).** White Robes are the good mages, Red the neutral. Each robe's spell list
+(p.54, marked R, W or both: e.g. Sleep W, Burning Hands R, Fireball both, Haste R, Hold Person W): a mage memorizes
+and scribes only his robe's spells and reads only its scrolls. **Haste ages the target a year.** Memorizing: 15
+minutes per spell level plus 4 hours (levels 1-2) or 6 (3-4). Cleric spells 1-4 (no Raise Dead or Cure Critical for
+the party; the temple heals). FIX as Silver Blades' description (Cure Light Wounds, Rule Book p.7).
+
+**Money (Rule Book pp.4, 9).** 1 steel = 2 platinum = 2 iron = 5 bronze = 10 copper = 50 silver; no gold. Identify
+100 steel; the vault 100-steel lots, a 20-steel fee (the script: section 4); training free.
+
+**Menus (Rule Book pp.1-12).** The hall as Silver Blades' plus KNIGHT CHANGE ORDER (START.EXE: "Knight Change
+Classes"); camp SAVE VIEW MAGIC REST ALTER FIX EXIT; **ALTER: ORDER DROP SPEED ICON PICS LEVEL EXIT** (PICS: monsters
+and animations on/off); difficulty NOVICE SQUIRE VETERAN (default) ADEPT CHAMPION, harder giving more combat XP (no
+numbers); outposts (a script); **the combat menu MOVE VIEW AIM USE CAST TURN YELL DONE**, DONE: GUARD DELAY QUIT
+BANDAGE AUTO SPEED EXIT; encounters and PARLAY as Silver Blades'. Six characters and two NPCs. A ready-made party
+ships as a saved game (*files*: section 3).
+
+**Combat rules (Journal pp.12-14).** YELL: an active kender; intelligent foes save against magic or rage at the
+kender, -2 to hit and +2 AC for the fight. Bleeding to -9, dead at -10 (p.7). Fighters and knights of 7+ attack
+twice every other round (rangers from 8: never, at their cap). Fleeing as Curse's.
+
+**Monsters (Journal pp.18-24).** The draconians' deaths: Baaz turns to stone and may hold the killing weapon (back
+after the fight unless the party fled); Kapak's hit paralyses, its death leaves acid; Bozak explodes; Aurak
+mind-controls levels 7 and below and becomes a ball of energy that fights for some rounds, then explodes; Sivak three
+attacks, shape-changes. All somewhat magic-resistant. Dragon fear; breath by colour; Dragonlances (p.25). GAME.OVR's
+strings carry the deaths' messages ("dissolves into acid!", "explodes!", "Arises in a new form", "Fires An Energy
+Bolt!") (*files*).
+
+**Left open by the books** (the digest's list): the multi-class sets, the knights' alignment and Crown minimums and
+the level to change order, the gods' exact alignments, the moons' cycles, starting XP and money, the difficulty's
+multipliers, saving throws, THAC0, thief skills and turning tables, the temple's prices. Each from GAME.OVR or
+DOSBox.
+
+## 6. Open, for the first DOSBox runs
+
+1. **The record's open fields** (section 2): a party made in DOSBox (each race, a knight of each order, a cleric of
+   each god, a White and a Red Robe), saved, and read against this map.
+2. **The moons:** their cycle lengths and where the game keeps them (the clock cells 0x4BC6-0x4BCC, or a cell of
+   their own); watch the three over a few days of rest in DOSBox; *memory*: Dragonlance's Solinari 36 days, Lunitari
+   28, Nuitari 8 (unchecked).
+3. **The difficulty's effect** (section 4).
+4. **How the game ends** (no PROGRAM 8).
+5. **Spell slots** (section 2): the four lists' meaning, with a cleric of each god and a mage under each moon phase.
