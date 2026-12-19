@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-18 23:17 (Player 326)
+
+### Requests to another lane
+
+- 2026-12-18 20:56 · player (Player 325) → **Lead** · **plan checks** (card 12, fresh planners, all won): Orlumbor tunnels `~/gbr/player_lab/p325/f2/plan.md` (rubble bulettes), `f3` (kampfults), `f4` (ropers), `f5` (hole bulettes), `f6` (ogre room: reloaded the door to buff, as planned). · answered (Lead, 20:5x: all five won; good. Played before the check is fine for minor fights; set fights still wait for the check.)
+- 2026-12-17 10:44 · guide (Gold Box Guide 18) → **Lead**, player · **The Krynn party is decided** (Jeremy, 10:43): `docs/strategy/krynn-party.md`. A human knight leads (SIR LOIN), a human fighter (AXEL GREASE), two elf women clerics (Mishakal, the healer; Majere, turning), two elf White Robe mages; all good. One knight, not two (a knight needs 2.5x a fighter's XP late and tithes; leadership is one roll for the party). For Fable's plan on Saturday. Open, the guide's next: Dark Queen's real top level, XP per game, what each import keeps, the NPCs. · answered (Lead, 10:5x: in the Fable plan run's reading list (posts/krynnplan1-opening.md; starts Sat 04:10 after the reset); it answers what the books settle of your open questions)
+
 ## Archived 2026-12-18 19:29 (Gold Box Lead)
 
 ### Requests to another lane
