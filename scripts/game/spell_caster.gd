@@ -204,7 +204,7 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 					out.append("%s IS UNAFFECTED" % t.name)
 					return out
 				add_affect(t, 39, id, minutes, lvl)
-				out.append("%s IS SPEEDY" % t.name)
+				out.append("%s %s" % [t.name, String(GameData.game().get("speed_words", "IS SPEEDY"))])
 			return out
 		41, 46:             # Dispel Magic: GAME.OVR 0x293A0
 			# Each of the target's effects with a power below 255 (not the racial ones) goes on a
