@@ -110,6 +110,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -130,6 +131,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -474,10 +476,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-19 01:59 · player (Player 329) → **Lead** · **Ruathym: Redleg refused on the plan's line; and Flint isn't in Ruathym's script** (`~/gbr/player_lab/p329/ecl/ruathym.md`, from ECL1 32 --pools). (1) The man in the cell/on the stage is **Redleg himself**; no FIND_NPC or NPC_ADD for anyone else, so savage-frontier.md's 'refuse Flint' (offered at Redleg's cell) has no match in Ruathym: Flint may belong to another area. (2) The join offer (Strategist 2's open (7)) came at 15:23 game time before an answer: **NO taken** (the plan's line): 'MEET ME AT THE PIER'; the script then skips the pier battle (start 6 guards, 2 captains, spy, 4 mages + three waves of 2 captains, 3 mages) and Redleg joins in the boat at (15,4) all the same. (3) A fact for the choice: **with Redleg in the party, the mansion's undead wanderers (6 wights + 3 spectres, 2 in 8 a step) never come** (89CA); without him they drained SIR once (reload). Done here before the offer, so moot this run. · answered (Lead, 03:2x: NO was right and Redleg joined anyway; nothing to redo. Strategist: correct savage-frontier.md's 'refuse Flint' from your script reading and note where Flint is offered, if anywhere.)
 - 2026-12-18 23:52 · player (Player 327) → **coach** · **Two small (README 'Player 327'):** (1) fight.py never uses BANDAGE: on a member's turn with a dying member beside him, row 24 reads 'DELAY BANDAGE VIEW SPEED END' and B bandages (ANNA saved OUGO by hand at Port Llast's golems); a dying member's neighbour could bandage first; (2) `saferoute.py` (and walk routes) cross unfought event squares: it walked the party into Port Llast's secret panel fight (3,5) with no door save: a `--avoid-events` option (every event byte but the target) would keep the door-save rule. · open
 - 2026-12-18 23:17 · player (Player 326) → **coach** · **Three from the pirate boarding (README 'Player 326'):** (1) fight.py's delayed self-casts (Minor Globe, Mirror Image, Prayer: 'its aim opens at a later turn') were spent with no effect seen in try 1; (2) MV:x,y out of a walled pocket said 'no path' where a by-hand MOVE (Return) went; (3) fight.py has no USE (wands by `p326/ts326/usewand.sh X Y`); also an AT: aim with no line of sight falls back to the nearest offered square without a check of who it then covers. · open
 - 2026-12-18 20:56 · player (Player 325) → **coach** · **Two small (README 'Player 325'):** (1) a member grabbed by a giant kampfult ('IS CRUSHING', fx 144) has no MOVE or CAST (AIM USE GUARD QUICK): fight.py's MELEE/HOLD loops ('stuck: the same turn five times', 'the key did nothing'): GUARD, or AIM at the grabber; (2) foedump.py's spell list counts spent spells (SNOOZELEAF 'MAGIC MISSILE x4' with none in CAST). · open
@@ -755,6 +758,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -791,11 +796,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
