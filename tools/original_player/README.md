@@ -12146,12 +12146,12 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 334 (2026-12-19): Treasures, the Firemines' umber hulk and remorhaz lairs won (none down); up to Fireshear
+## Player 334 (2026-12-19): Treasures, the Firemines' umber hulk and remorhaz lairs won (none down); Fireshear's shop and inn; the sea cave's way not found
 
 - Lab `~/gbr/player_lab/p334/ts334` (p333's tools, sed); fight folders `p334/f1` (umber hulks), `f2` (remorhaz): context.md,
   foes.txt, terrain.txt, plan.md (a fresh planner each), fight.log, scr.log.
 - **Rest in the Firemines:** camp REST anywhere safe re-memorizes but heals nothing in a short rest; **FIX** heals (cures).
-- **Umber hulk lair** (126 at (14,1); door (13,..) = (14,2), slot B): walk.py from (8,9) to (14,2) (X6's (7,7) is passed
+- **Umber hulk lair** (126 at (14,1); door (14,2), slot B): walk.py from (8,9) to (14,2) (X6's (7,7) is passed
   safely: flag [0232] set). ECL says x4, **3 on the field**: UMBER HULK 47 HP, AC 2, THAC0 12, gaze confuses (AMBER
   'STARES BLANKLY' before our first turn in the scout; none confused in the real try, PfE x8 on). **Hold Monsters:
   'UMBER HULK IS UNAFFECTED'**; MT's Stinking Cloud @ a hulk's anchor (28,16) made it helpless; SZ's cloud at a 2x2's
@@ -12164,8 +12164,20 @@ open
   Plan: GAUHOK (24,10) and SIULAJIA (26,10) plug the north gap (no 2x2 fits next to the MUs), fighters on the one
   touching us. Won in 2 rounds, none down (AMBER 49/74, GAUHOK 63/81). Loot: RING +2 (Ring of Protection, type 59), 12 pp.
   **An NPC can't TRADE** (DROP and TAKE instead); GAUHOK's sheet AC stayed -4 with the ring readied (Plate Mail +2).
-- Slots: A rested ((8,9)), B uh_door (14,2), C uh_won, D rz_door (13,9), **E rz_won** ((13,10), camp, healed; spells: MT
-  and SZ spent a few, ANNA's Flame Strike, the clerics' PfE/Prayer/Bless).
+- **Up:** the remorhaz pocket's only way out is shaft 76 at (8,7) (CLIMB UP -> Fireshear (12,8)).
+- **Bahriit's shop (13,5) is open again** (after the Firemines): BELT OF PROT. +2 and CLOAK OF PROT. +2 at 4,000 each,
+  oil, mirror, plain clothes; **no scrolls**. Pooled funds 2,416: nothing bought.
+- **The inn (9,5) rests again** (1 pp; WHO WILL PAY: the light starts on GAUHOK, who has no money and is pushed out to
+  (10,5): Up x7 before SELECT). Rested, FIX: all full (slot F).
+- **The sea cave (W15) region** ((0-5,0-5) with the dock (0,1)-(0,4) and 125 at (1,1)/(1,4)) is walled off from the town:
+  its edges to town are wall type 4 with no passage bits: (5,0)|(6,0), (3,5)|(3,6), (1,4)|(1,5), (1,1)|(1,0), (3,0)|(3,15).
+  **Stepping W from (6,0) does nothing.** Untried: SEARCH at (6,0) facing W (a secret door?), the other four, the
+  dock's ship (arrive by sea from Neverwinter's menu?), or an ECL flag (read block 33's step script for value 32/125).
+- Beholder prep (seen): HAL carries **TYRANT'S TRIDENT (+3, type 21)** ('tyrant' = eye tyrant: likely a bane weapon;
+  ready it for stage B); arrows: SIR 20+1 x2, 10 +3, 10 +2 (composite bow +1); HAL 15 +2, 10 +1 (long bow +2).
+  SIR: Potion of Speed; SZ: Potion of Spell Enhancing; AMBER and ANNA: 2 Cleric Scrolls (2 spells) each, unread.
+- Slots: A rested ((8,9)), B uh_door (14,2), C uh_won, D rz_door (13,9), E rz_won, F inn_rested ((9,5)), **G cave_way**
+  ((6,0) facing W, camp, rested and full, spells memorized).
 
 ## Player 333 (2026-12-19): Treasures, the Firemines' X6 chamber won (both stages, none down)
 
