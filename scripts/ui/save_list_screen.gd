@@ -211,9 +211,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key in [KEY_ENTER, KEY_KP_ENTER]:
 		_do(_menu()[_pick])
 		return
-	# A letter A-J takes its slot at once, as the original's prompt (Q10); so E is slot E, not EXIT (Esc, or
-	# Enter on EXIT, leaves). Q is the quick save on LOAD. S / L and N are the menu's.
+	# A letter A-J takes its slot at once, as the original's prompt (Q10), except E: EXIT's hot letter, as the
+	# menu draws it (P231, main chat 267: E loaded slot E, and on SAVE would have written over it); slot E by the
+	# cursor and LOAD / SAVE. Q is the quick save on LOAD. S / L and N are the menu's.
 	var ch := char(k.unicode).to_upper() if k.unicode > 0 else OS.get_keycode_string(key).to_upper()
+	if ch == "E":
+		_pick = _menu().find("EXIT")
+		_do("EXIT")
+		return
 	if ch.length() == 1 and SaveSlots.LETTERS.contains(ch):
 		_take(ch)
 		return
