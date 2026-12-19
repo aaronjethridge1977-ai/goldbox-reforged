@@ -801,6 +801,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Findings for everyone
 
+- 2026-12-19 06:28 · Lead · **Jeremy confirms (Silver Blades, ours): the title and the credits are fixed** (P217). Still for his test pass: full-HP monsters, Cone of Cold, Cure Critical/Serious, the Stinking Cloud picture, item names.
+
 
 
 ## For the Test List
