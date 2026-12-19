@@ -12872,7 +12872,7 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
-## Player 340 (2026-12-19): Treasures, W15 passed by save edit (Jeremy 13:28); the dock's ship to the Ice Peak
+## Player 340 (2026-12-19): Treasures, W15 passed by save edit (Jeremy 13:28); the ship to the Ice Peak; Aurilssbaarg mapped from its script
 
 - Lab `~/gbr/player_lab/p340` (p339's, sed); Pools finale lab `p340/pd` (p237's tools, paths fixed to p340/pd and
   shared/), its packet `p340/pd/f1/` (field.txt, foes.txt, party.txt, memo.txt) and a fresh planner's
@@ -12890,6 +12890,19 @@ open
   `p340/saves`.
 - **The ship:** ICE PEAK gives free passage ('MANY OF OUR BROTHERS ARE BOUND THERE ALSO'), the Shearmaster's warning
   (Journal 77), 4 hours; arrival (2,15) facing N.
+- **Aurilssbaarg (ECL1 block 35; `p340/ecl/ecl1_35_pools.txt`, `ecl35_sum.txt`, `icepeak1_map.txt`; raw squares by
+  `p340/rawmap.py`)**: step handler 865C on byte & 127 (0-21), 124-127 to 86AD. **Exits** (8580): y=0 facing N at the
+  x's in table 9B37 -> ECL 38 (arrive y 15); **x=15 facing E at the y's in 9B3C -> ECL 36**. 6 (7,4) (10,4) (3,5) 'the
+  paved roadway ends, a path climbs north'; 17 (12,12) facing E 'you leave the town'. 7 inn sign (5,11), **8 rest 1 pp**
+  (6,11); 9/10 Captain Whiteaxe's armory (2,9)/(3,9) (SHOP 3); **11 the guardroom** (0,12) (1,12) (3,12) (4,12) (1,13)
+  (4,13) (9-11,13) (9-10,14): ACCEPT ESCORT / REFUSE (refuse: the escort leads to **12 Rolsk's office (8,5)**: the net,
+  [023B]=1, the jail 13-16); 15 Icy Trees' cell (12,8); 18 (0,9) the empty room of foreigners; **19 the dwarves (9,9)**
+  (done: [0242]=1); 21 (2,15) (7,15) the pier (back to Fireshear for 200 pp each). **124 (13,11) the Northmen on the
+  path** ([0238] 0: FIGHT / TELL STORY / RUN AWAY; 1: they pass); **126 (1,7) resting Northmen** ('MORE SLIME FROM
+  LUSKAN?' YES / NO / FIGHT: NO = friends, [0238]=1); **127 (2,6) a dark-robed woman + ICE HOUND x7 + HTOWER SORCSS**
+  (a fight, [023E]); 125 (4,7) (8,11) guards (a fight only after the net). Every friendly visit adds 1 to [0239].
+  Kept: `ts340_dwarves_J` ((9,9) W, 20:05, rested, [0239] 1).
+
 
 ## Player 339 (2026-12-19): Treasures, W15 try 5 finished from HAL's turn: lost (SIR dead, ANNA status 7); to Jeremy
 
