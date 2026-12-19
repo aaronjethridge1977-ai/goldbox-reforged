@@ -549,6 +549,9 @@ static func set_control(m: PartyMember, v: int) -> void:
 ## permanent one stays; Combat Chat 95's reading of Talonius' Curse fxengine.pas, read only, as combat_spells.gd
 ## _add_spell_effect; main chat 190). Pool: add_affect.
 static func add_spell_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
+	if str(GameData.game().get("add_replaces_timed", false)) == "raise":
+		raise_affect(m, effect, spell, minutes, value)
+		return
 	if not GameData.game().get("add_replaces_timed", false):
 		add_affect(m, effect, spell, minutes, value)
 		return
@@ -558,6 +561,20 @@ static func add_spell_affect(m: PartyMember, effect: int, spell: int, minutes: i
 				m.affects.erase(a)
 				ended(m, a, PackedStringArray())
 			break
+	m.affects.append({"effect": effect, "spell": spell, "minutes": minutes, "value": value})
+
+
+## Silver Blades (game.json add_replaces_timed "raise"; Talonius' Silver Blades fxengine.pas AddEffectWithMessage, read
+## only): never a second record. A held timed copy's time is raised to the new one when longer (its strength kept); a
+## held permanent one is left; else the new record goes on. DOSBox (Combat Chat 181, save J's commander fight): KELVAN's
+## Protection from Evil [8, 17 minutes, strength 6] cast again at caster level 15: [8, 45, 6]; again at level 6 (18):
+## [8, 44, 6], IS PROTECTED, no second record. Pool appends a shorter or equal one; Curse replaces a timed one.
+static func raise_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
+	for a in m.affects:
+		if int(a.effect) == effect:
+			if int(a.minutes) != 0 and minutes > int(a.minutes):
+				a.minutes = minutes
+			return
 	m.affects.append({"effect": effect, "spell": spell, "minutes": minutes, "value": value})
 
 

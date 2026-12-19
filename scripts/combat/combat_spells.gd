@@ -2329,6 +2329,9 @@ func _weighted_effects(i: int, id: int, targets: Array[int], dur: int, lvl: int)
 ## timed copy that the new time doesn't outlast. Seen in Combat Chat 94: a second Confusion moved PHILIPPE's 35 after
 ## his 137.
 func _add_spell_effect(t: PartyMember, effect: int, id: int, dur: int, lvl: int) -> void:
+	if str(GameData.game().get("add_replaces_timed", false)) == "raise":
+		SpellCaster.raise_affect(t, effect, id, dur, lvl)
+		return
 	if not GameData.game().get("add_replaces_timed", false):
 		SpellCaster.add_affect(t, effect, id, dur, lvl)
 		return
