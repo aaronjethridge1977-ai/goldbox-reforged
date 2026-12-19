@@ -12872,6 +12872,21 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 338 (2026-12-19): Treasures, W15 try 5 on Jeremy's plan: stage A won, stage B left live mid-fight
+
+- Lab `~/gbr/player_lab/p338` (p337's, sed); fight folder `p338/f1` (plan.md, try5.md, fight.log, scr.log). go.py, save.py, walk.py,
+  castat.py, fight.py are in `~/gbr/player_lab/shared/`.
+- **A memorized spell can be dropped outside combat:** CAST it where it can't be cast ('CAN'T BE CAST HERE... LOSE IT?') and
+  answer YES; the slot frees and MEMORIZE + REST fills it (the auto-queued old spell: EXIT, then pick the new one). Player 335's
+  'no forget' is wrong for Treasures.
+- **fight.py loses a delayed spell aimed at a member by name** (`HASTE@HAL BERD`: 'aim HASTE -> no target: exit the aim'); also
+  lost a Flame Strike kept by pend.py. Aim delayed spells by square with castat, and answer a later aim with castat --aim.
+  castat's multi-pick loop can switch to another member's opening aim (a Dispel took a Hold Monsters pick's square): read
+  the SPELL: line before each --aim.
+- Treasures: a CLERIC SCROLL must be READIED before USE; ANNA's holds RAISE DEAD + CURE CRITICAL WOUNDS. Grabbed members
+  have no CAST (AIM USE GUARD QUICK) but can USE a scroll. Minor Globe cast at stage A's end carries into stage B and blocks
+  the beholder's Slow. Fireshear's weapons shop (9,1) sells composite long bows +1 and arrows +1; no scrolls anywhere.
+
 ## Player 337 (2026-12-19): Treasures, W15 try 4: stage A won (none down), stage B lost to the beholder
 
 - Lab `~/gbr/player_lab/p337` (p336's, sed); fight folder `p337/f1` (plan.md, try4.md, fight.log, scr.log). New:
