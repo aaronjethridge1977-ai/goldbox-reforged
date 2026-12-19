@@ -12872,6 +12872,23 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 344 (2026-12-19): Treasures, Icewolf: the Northhelm, SNOOZELEAF to MU 11, two set fights won
+
+- Lab `~/gbr/player_lab/p344` (p343's, sed); `p344/rlw.sh SLOT` (reload until a known Journal word, type it).
+- **Icewolf's script (ECL1 37) read first:** Bleak Sky (10,8) IT IS TIME (8AA8) only sets the facing W ([0011]=3); NOT TIME
+  adds 1 to [0239] (9F44). The exit west is x=0 facing W (84D1 -> ECL 38). **(8,10) facing W sets [0238]=255**, turning
+  the Northmen hostile (the gift at (10,0) becomes FIGHT 90x10 + 77x4): take the gift first.
+- **Gift (10,0): THE NORTHHELM +2** -> GAUHOK. Northmen (9,10) passed peacefully ([024B]=1).
+- **Trainer (15,6), facing N:** 200 pp a level; SNOOZELEAF (118 pp) got 85 from HAL by TRADE (VIEW, TRADE, SELECT the
+  member by S, coin type, amount); MU 11, learnt Hold Monsters. Rested 9 h at the dwarves (13,14), no wanderer.
+- **The chest (8,14) is reached only through two set fights:** (11,14) 'drawn swords' (2 BLKROBED MASTER, 2 BLACKROBED MAGE
+  MU 11: Fireball, Lightning, Ice Storm, Cone, Hold Person): planner `p344/plan_swords.md` (Stinking Cloud AT the mages,
+  MMs, Hold Person, Silence), **won 1st try, none down** (`p344/f1`). (9,15) one BLACKROBED SPY: `p344/plan_guard.md`;
+  start 1 his Slay Living killed HAL before our first act (restart); **start 2 won** (Hold Person, one blow; `p344/f2`).
+- Packs full: both piles left (the band's armour and weapons).
+- Slots (p344/saves): A northhelm (10,0); B trained (15,7); C swords door (11,13); D swords buffed; E swords won (11,14);
+  F guard door (10,15); **G `ts344_guard_won_G` (9,15)**. Next: the chest (8,14): BASH (8F27, no trap, no fight).
+
 ## Player 343 (2026-12-19): Treasures, Bjorn's Hold done (door room by save edit, the eerie flame won); boat to Icewolf
 
 - Lab `~/gbr/player_lab/p343` (p342's, sed). **Door room (7,10) passed by save edit** (Jeremy's answer (a), after the flag
