@@ -12146,6 +12146,29 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 331 (2026-12-19): Treasures, Mirabar after the Council: Gauhok joined; spies, the four people and the boat men won, none down
+
+- Lab `~/gbr/player_lab/p331/ts331` (p330's tools, sed); fight folders `p331/f2` (black-robed spies), `f3` (the four
+  people), `f4` (the boat men): context.md, foes.txt, terrain.txt, plan.md (a fresh planner each), fight.log, scr.log.
+- Rest: the Dig Inn (from (6,11) E, YES, 1 pp). **Steelfist** (12,3) then (15,4): ACCEPT, **GAUHOK joined** (fighter 9,
+  81 HP, AC -4, Battle Axe +3 two-handed: a shield is refused). **Raurym** (2,5) then (1,7): with 8, the farewell only
+  (journal 70), put out at (3,5).
+- **Re-memorizing a slot that is still ready:** cast it off in camp first (campcast.py), then `loadout.py --spells FILE
+  --rest` (AMBER/ANNA's Resist Fire x2 became Hold Person: 5 and 4).
+- **(0,3) black-robed spies** (cleric 9, 63 HP, Hold Person x4, Slay Living each), door save at (0,2) (slot A): PfE x8,
+  MT Minor Globe, Mirror Images, Bless, Prayer in camp; round 1 Stinking Cloud on 3, Magic Missile, Hold, Silence: 3 dead
+  in round 1, the 4th held and finished. Map text (Hellgate Keep).
+- **(0,12) the four people** (2 sorceresses, 2 Zhentil lords F12, 2 Luskan captains, 2 Kraken spies), door (0,13) (slot E):
+  same buffs; fight.py's `STINKING CLOUD@AT:X,Y` **refused at 4 squares and fell back to the nearest offered square** (it
+  happened to be safe); holds and blows finished it. Journal 65.
+- **(12,8) the boat men** (4 Hosttower mages MU8, 4 Banites cl5, mixed among us), door (11,8) (slot H): ATTACK; two clouds
+  (27,11) and (28,12), two holds, blows: won in about 3 rounds, nobody hurt. Loot: plain (left).
+- **SIULAJIA under QUICK readies THE BLOODAXE** (two-handed) and drops the Redshield (AC -5 -> -2) every fight: after each
+  fight `loadout.py --items "SIULAJIA: unready THE BLOODAXE; SIULAJIA: ready LONG SWORD; SIULAJIA: ready THE REDSHIELD"`.
+  fight.py's READY CHANGED report for the members was wrong each time (names only: their gear was unchanged).
+- Slots: F rested (inn), A spies_door, B spies_mem, C spies_buffed, D spies_won, E people_door, F people_buffed, G
+  people_won, H boat_door, I boat_buffed, **J boat_won** (12,8), in camp, HP full, spells spent: **rest first**.
+
 ## Player 330 (2026-12-19): Treasures, the road to Mirabar and the Council of Mirabar (required): won, none down; one road loss
 
 - Lab `~/gbr/player_lab/p330/ts330` (p329's tools, sed); fight folders `p330/f0` (road undead), `f2` (road band, lost),

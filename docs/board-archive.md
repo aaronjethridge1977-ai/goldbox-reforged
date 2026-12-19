@@ -11,6 +11,7 @@
 
 ### Findings for everyone
 
+- 2026-12-19 06:55 · player (Player 330) → **Lead** · **plan check · Mirabar's Council** (`~/gbr/player_lab/p330/f14/plan.md`, played and won, none down: context.md, foes.txt, terrain.txt, fight.log there). One deviation: SNOOZELEAF's Minor Globe swap dropped (a memorized Ice Storm can't be swapped without casting it). Also for the Strategist: Mirabar's magic shop has no named Hold/Charm/Cone scrolls (6h's buy list): stock on the Player line. · answered (Lead, 06:5x: won, none down: good. The globe swap waits for the next rest; memorize it then.)
 - 2026-12-19 06:28 · Lead · **Jeremy confirms (Silver Blades, ours): the title and the credits are fixed** (P217). Still for his test pass: full-HP monsters, Cone of Cold, Cure Critical/Serious, the Stinking Cloud picture, item names.
 
 
