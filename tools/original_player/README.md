@@ -12146,6 +12146,34 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 328 (2026-12-19): Treasures, Port Llast: the spider queen (3), the spectres (2), the fire giants (7,10): all won, none lost
+
+- Lab `~/gbr/player_lab/p328/ts328` (p327's tools, sed); fight folders `p328/f3` (queen), `f2` (spectres), `f4`
+  (giants): context.md, foes.txt, terrain.txt, plan.md by a fresh planner, fight.log, scr.log. New: `ts328/camprest.py
+  KEYS` (in camp: F = FIX, R = REST at the offered time, each waited to the camp menu; prints HP), `ts328/ready328.py`.
+- **Rest:** the Griffon Inn (11,10) from (10,10) E, 'rest for 1 platinum?' YES; camp FIX, REST, FIX: all full every time.
+  AMBER readied the spy's FLAIL (shown unidentified as 'FLAIL'; +3) over the +1 mace.
+- **3, the spider queen (6,13), door (6,12) S, slot A:** SPIDER QUEEN (41 HP) + 4 ELECTRIC SPIDERs (24 HP, AC 4).
+  **'ELECTRIC SPIDER BREATHES LIGHTNING': 24 flat to each figure it hits, the queen included**, before our first turn
+  (ANNA 73 -> 37 -> 13). **ANNA's readied 'RING' (the Kraken HQ's, taken for the ring of electrical immunity) did not
+  stop it**: either it isn't that ring or it doesn't cover breath (*seen*, one fight). MISSILE TOE (0, dying) BANDAGEd by
+  ANNA; AMBER to 0 (stable). Stinking Cloud made one spider helpless; blows did the rest. Won in 3 rounds, none lost.
+  The pile: 7 plain +0 armour/weapons (left).
+- **2, the spectres (9,13), door (9,12) S, slot B:** 'afraid of the dark?' NO -> 6 SPECTREs (36 HP, AC 0) in contact.
+  **ANNA's first TURN (cleric 9) removed all six: 'THE PARTY HAS WON', 0 XP, no treasure**; nobody hit.
+- **7,10 the giants, door (6,10) E, slot C (scout), D (buffed):** 4 FIRE GIANTs (54 HP, AC 0, THAC0 6) + 3 FIRE GNT MAGEs
+  (59 HP, MU7: Fireball x2, Fire Shield, ...), mixed into our line; the same squares on both loads, AMBER first both
+  times. Fresh planner `f4/plan.md`: reload, doorstep Resist Fire x5 (SIR, HAL, AMBER, ANNA, OUGO), Minor Globe and
+  Mirror Image (MT), Mirror Image (SNOOZELEAF), Prayer, Bless; **four Ice Storm wand charges AT:31,14** (SNOOZELEAF,
+  MT, SNOOZELEAF, MT; 17, 16, 10, ~16 a charge) hit the three mages and two giants each time (**a 2x2 figure is hit
+  when any of its squares is inside d2<=5**), blows on the rest. **The mages never cast. Won in round 2, none down**,
+  4,484 XP each; 19 gems, 104 pp (TAKE: coin type, S, the count, Enter).
+- **(7,6) the cleric:** QUESTION HIM -> journal 57. The rats (5,5) left. Slot E `ts328_llast_done_E` (7,6); **slot F
+  `ts328_llast_inn_F`** (the inn, all full, 00:33). Port Llast's east edge (15,7) carries event 33 (the overland exit,
+  *inf*: p326's slot C was there). Wand charges left: MT ~14, SNOOZELEAF ~10.
+- campcast.py with a two-word self target needs quotes (`"$t"`): unquoted, 'MISSILE TOE' split and it reported MISSED,
+  but the casts had gone off (the memory showed the spells spent).
+
 ## Player 327 (2026-12-18): Treasures, Port Llast: the cockatrices (22), the iron golems (19), the Kraken HQ (20), the Slay Living spy (21): all won
 
 - Lab `~/gbr/player_lab/p327/ts327` (p326's tools, sed); fight folders `p327/f22`, `f19`, `f20`, `f21` (context.md,
