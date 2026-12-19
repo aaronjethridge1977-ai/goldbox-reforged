@@ -58,7 +58,7 @@ screen: step 2 makes it so.
 **Step 2 done (main chat 183):** the library is the first screen (`run/main_scene` = `scenes/launcher.tscn`); a run with
 any argument after `--`, or `GBR_GAME`, or `--game=` / `--game-path=` skips it to `scenes/main.tscn` as before (the lab,
 the checks, the bot, the replays). Opening a game: `GameData.choose()` (the game and its folder, before anything of
-the game loads), "Last played" written ([launcher] last_<id>), the game's scene. The start menu's **LIBRARY** (only
+the game loads), "Last played" written ([launcher] last_<id>), the game's scene. The start menu's **OTHER GAMES** (LIBRARY until P230, main chat 267) (only
 when opened from the library) restarts the program (`Launcher.restart`).
 **Step 3, the folders (main chat 183):** the library's Settings: the library folder and each supported game's own
 folder (typed or Browse; saved to GBR's settings: [launcher] folder, [game] path / path_<id>, the keys the game
