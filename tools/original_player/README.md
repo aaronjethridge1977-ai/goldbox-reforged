@@ -12872,6 +12872,26 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 343 (2026-12-19): Treasures, Bjorn's Hold done (door room by save edit, the eerie flame won); boat to Icewolf
+
+- Lab `~/gbr/player_lab/p343` (p342's, sed). **Door room (7,10) passed by save edit** (Jeremy's answer (a), after the flag
+  check): ECL1 36's win (94B0) writes only **[0247]=1** and decrements the counter **[0239]** (97BE); no item, no journal.
+  `p343/doorroom_edit.py --write`: [0247] 0->1, [0239] 5->4; stepping into (7,10) then: no text, no fight.
+- **The eerie flame (11,7)** (9540: FIRE ELEMENTAL + 4 masters + 4 spies + 4 mages, all on the field, **interleaved with the
+  party**: spy (26,11), mage (27,11), master (27,12)/(28,13), spy (28,12), elemental (29,13), mage (30,14); the rest at
+  (20-23,6-10)). Probe `p343/f1/probe.out` (unbuffed: a spy's Hold Person held SN + ANNA before our first turn).
+  Planner `p343/plan_flame.md` (S2 + S3): **party order puts the 4 fighters on the 4 squares touching the east knot**
+  (`p343/reord.py ROW UPS` in ENCAMP ALTER ORDER; order HAL SIR SIU GAU SN MT ANNA AMBER), SN's Ice Storm wand + ANNA's
+  Silence AT (22,7) on the north-west knot, MT's Stinking Cloud AT (27,11) east, Hold Person on spies. **Won on the 1st
+  try, start 3, none down** (starts 1-2 restarted: a mage's Hold Monsters on AMBER, then a master; all Holds saved).
+  The win set [0245]=1 (Journal #79, the orders). Pile left (the band's +1/+2 kit; packs full).
+- **Dispel Magic aimed at an empty square beside a held member** ((22,13) for AMBER at (23,12)) freed her and left ANNA's
+  and SN's buffs alone (*seen*).
+- Rested + FIX at (11,7) (no wanderer); the pier (15,3) READY -> Icewolf, **ECL1 37 at (15,13) W**. Listed:
+  `p343/ecl/ecl1_37_pools.txt` (from `tsroot/ECL1.DAX`; `sbroot` is Silver Blades'), `ecl37_sum.txt`, `icewolf_raw.txt`,
+  `icewolf_map.txt`. Bleak Sky at Morning asks "HAS THE TIME COME?" (8A47: IT IS TIME / NOT TIME).
+- Slots (p343/saves): H `ts343_flame_won_H` (11,7); I `ts343_pier_I` (14,3); J `ts343_icewolf_J` (Icewolf).
+
 ## Player 342 (2026-12-19): Treasures, Bjorn's Hold door room lost twice (card 17): defeat report to the Lead
 
 - Lab `~/gbr/player_lab/p342` (p341's, sed); `p342/buff.sh` (the door's buffs in one call: PfE x8, Mirror + Globe on MT/SN,
