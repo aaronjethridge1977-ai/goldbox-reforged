@@ -12146,6 +12146,36 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
+## Player 329 (2026-12-19): Treasures, Ruathym (6g) done and Luskan's second visit: all won, none lost; one reload (a drain)
+
+- Lab `~/gbr/player_lab/p329/ts329` (p328's tools, sed); square guides `p329/ecl/ruathym.md` (ECL1 32) and
+  `mirabar.md` (ECL1 30 and the overland 51), by sub-agents from `tools/ecl.py dis ... --pools`; fight folders `p329/f2`
+  (ghost room), `f3` (auditorium), `f7` ((8,2)), `f9` ((7,0) pirates), `f15` (Luskan 125): context.md, foes.txt,
+  terrain.txt, plan.md by a fresh planner. New: `ts329/skiploot.sh` (leave a pile), `ts329/campin.sh` (open camp from
+  a step's EXIT: **camprest.py and savecp.sh do nothing useful unless the camp menu is open**: twice this run a 'save'
+  copied the old slot; check row 24 reads SAVE VIEW ... first), `ts329/ready329.py`. `rl.sh` now reads the asked word
+  from a notes line holding several answers (it took the line's last '= WORD').
+- **Jagaerda** (7,6) W: journal 74, RESCUE REDLEG -> Ruathym's black-sand beach (7,15).
+- **Ruathym:** the boat (10,13) WAIT (no fight); the inn (10,8-11) YES = a free camp. **The mansion** (8,5) W, W, S, S,
+  W (secret door, passable), N x4 to (5,3): a wanderer group (6 wights, 3 spectres) drained SIR (reload). **Ghost room
+  (4,3), slot D/E:** buffed (PfE x7, Bless, Prayer, Mirror Images); ANNA's and AMBER's TURNs removed all 12 undead:
+  the Redshield (+2 shield) and the Bloodaxe (+3 battle axe; SIULAJIA can't ready it) on SIULAJIA.
+  **Stage, slots G/H:** (5,9) W, SNEAK IN (journal 50), ANNOUNCE YOURSELVES: 7 guards, 4 captains, spy, 4 mages; a mage's
+  Ice Storm hit four of ours for 16 first; wands AT 24,13 and 23,13 (re-aimed to catch all four mages) killed three;
+  won, none down. **Redleg's offer: NO** (the plan's line; board to Lead): 'MEET ME AT THE PIER'. Then the spies (10,5)
+  (flotilla papers; Cloak +1, lucky papers), (8,2) guards+captain+Banite (wand AT 28,15), (7,0) pirates+5 witch doctors
+  (first strike: unbuffed 167 HP lost, buffed ~50; wands AT 24,13 and 23,12 x2), the book (4,0) journal 55, (5,12)
+  pirates (the note). Patrols: 4 guard patrols, one guard+4-mage patrol (wands AT 25,10 x2): all won. **(14,4) E (15,4):
+  GET IN BOAT, Redleg joins, no pier battle**, lands at Luskan (9,2).
+- **Luskan, second visit:** (9,2) is a safe room; S (8,3): 2 guards, then Redleg leaves; (8,3) W (7,3): 10 guards;
+  S (7,4): Jagaerda (journal 72) ACCEPT. **(11,3) room 125 is the only way out of the old quarter: 8 guards, 2 captains, 6
+  sorceresses, wave 2 (2 captains, 2 mages) arrives BEHIND us to the west**; MT's Fireball AT 33,18 went off at once on
+  the far knot, wands AT 29,11 and 21,13 x2; won, none down (ANNA to 18). Rest (8,4). (15,15): the exit needs a step E
+  off the map from (15,15): Jagaerda's farewell (YES), EAST TO MIRABAR -> overland (9,5).
+- **Stopped (usage ceiling):** overland toward Mirabar, `ovstep.py 6,2`, step 6 at (13,4): ENEMIES ATTACK! (ATTACK/FLEE)
+  on screen. **Slot I `ts329_luskan_exit_I`** (Luskan (14,15), all full, 16:46) is the restart. Wands left: MT ~7,
+  SNOOZELEAF ~3 (estimates; read them with itemdump).
+
 ## Player 328 (2026-12-19): Treasures, Port Llast (the spider queen, the spectres, the fire giants) and Luskan (the golem hall, Siulajia's rescue): all won, none lost
 
 - Lab `~/gbr/player_lab/p328/ts328` (p327's tools, sed); fight folders `p328/f3` (queen), `f2` (spectres), `f4`
