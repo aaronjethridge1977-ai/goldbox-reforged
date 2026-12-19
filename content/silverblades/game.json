@@ -57,6 +57,7 @@
 	"cone_spells": {"_about": "Silver Blades' cone spells, as Curse's: [rays, reach] (combat_spells.gd cone_targets; Talonius' Silver Blades magic.pas SpellConeOfCold, read only: the same cone call as Curse's). 92 Cone of Cold: 2 rays, reach (level + 1) / 2, at least 1. P223, Combat 177, DOSBox (save J, the commander's fight; NESSA level 11, spell poked into her memory, aimed at a trooper; lab combat177 coned.log draws 151-169): one 11 + 11d4 = 37 for all, 8 figures each a save vs spells, half on a save, the party's own in the cone too (KELVAN 37, GARRET 18). 84 Fear: 3 rays, 6 long, as Curse's (magic.pas SpellFear; Combat 180).", "84": [3, 6], "92": [2, -1]},
 	"curse_dir": "strict",
 	"struck_attacks_reset": "lower",
+	"curse_caster_level": "silver",
 	"_curse_dir": "A figure's facing toward another for blows, missiles and turns (combat.gd face_dir, slope_dir strict; Talonius' Silver Blades charhlp.pas DirTowardTarget, read only): Curse's slope sectors with strict diagonals; casts keep the wedges (pathing.pas IsDirToward). DOSBox, Combat 180: NESSA's darts from 24,14 at the trooper at 26,11 turned her 4 -> 1 (twice), the trooper turned 6 -> 5; Pool's wedges give 0 and 4.",
 	"disintegrate_id": 111,
 	"_disintegrate": "Disintegrate (111): one target, its condition-9 effects (magic resistance never stops it), then a save vs spells or DEAD, DISINTEGRATES (combat_spells.gd disintegrate; Talonius' Silver Blades magic.pas SpellDisintegrate, read only; DOSBox: Combat 180, a BC TROOPER at the commander's fight, lab combat177 c180disa.log draw 120).",
