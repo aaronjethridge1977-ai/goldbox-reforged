@@ -12146,7 +12146,7 @@ open
 - Inn rest, FIX, rest: all full. Slots: A `longsaddle_inn`, B `bigstar_door` ((2,1), buffed), C `bigstar_won`, **D
   `bigstar_rested`** (inn (8,7), full, 07:24). DOSBox :97 pid 129989. Differences needing code: none. Haiku: 0 hand-offs.
 
-## Player 332 (2026-12-19): Treasures, Mirabar: the purple worms and the miners' battle won, none down
+## Player 332 (2026-12-19): Treasures, Mirabar: the purple worms and the miners' battle won, none down; trained; on to Fireshear
 
 - Lab `~/gbr/player_lab/p332/ts332` (p331's tools, sed); fight folders `p332/f1` (purple worms), `f2` (miners' battle):
   context.md, foes.txt, terrain.txt, plan.md (a fresh planner each), fight.log, scr.log.
@@ -12165,9 +12165,26 @@ open
   ogres** (41 -> 17 -> 4; ours at d² >= 10), MT's Fireball @ (22,12) (delayed; castat.py then fight.py's next call aimed
   it) finished them; fighters on the ettins. No enemy spell went off. Won, none down; 100 pp, 6 gems; 6 plain hammers left.
   SNOOZELEAF's own Fireball (begun by castat.py, 'the cast did not take') found 'no target' and was dropped by fight.py.
-- Wands left: MT 4, SNOOZELEAF 1.
-- Slots: A rested (inn), B gate (7,1), C worms_door (12,0), D worms_buffed, E worms_won (13,0), F rested2 (inn), G
-  miners_gate (2,1), H miners_door (2,0), I miners_buffed, **J miners_won** (1,0), in camp.
+- **The tossed room** (5,3): (1,0) E x3, S (4,1), E (5,1), S, S through the two secret doors: journal 7, no fight.
+- **Trained at Mirabar's hall (10,11)** from (11,11) W, YES (`shared/train.py`; it stops at each spell choice: `litn.py
+  NAME`, L, run again): SIR paladin 9, HAL fighter 10, AMBER and ANNA cleric 10, MISSILE TOE MU 11 (learned **CHARM
+  MONSTERS**), SNOOZELEAF MU 10 (learned **MINOR GLOBE**; XP cut to 375,000). The hall menu's BEGIN ADVENTURING:
+  `menu_to.py 21`. Memorized with `loadout.py --spells p332/load.txt --rest` at the Dig Inn (SNOOZELEAF's Globe found no
+  free 4th-level slot: Ice Storm x2 kept; cast one off first next time).
+- **To Fireshear:** Mirabar's west gate (0,11) W -> overland (5,2); `ovstep.py -5,6` -> ENTER LUSKAN (no foot path round
+  Luskan: the river). ovstep finds no path from a town square or the square N of Luskan to Port Llast; YES into Luskan
+  (15,15), a step E: the road menu, SOUTH TO PORT LLAST -> (9,7); **`ovstep.py -2,15` straight to Neverwinter** (11 steps,
+  no wanderer). Neverwinter (block 28, `p332/ecl/nw_map.txt`): **Northpier Shipping (4,12)** from (3,12) E: 250 pp,
+  'THE SHIP LEAVES THE NORTH DOCK AT 07:00'; streets refuse camping; **the inn (13,6)** from (12,6) E (1 pp), camp REST
+  with REST TIME set (H, A x17); **the north dock (1,11)** at 06:33: 'A GRACEFUL SAILING SHIP ... BOARD?' YES -> Fireshear
+  (6,15) (block 33). Route used: (13,6) W x6, S x3, W x4, S, S, W, W.
+- **Fireshear (block 33): `p332/ecl/fireshear.md`.** The map byte & 127 is the event; drawmap's & 63 misdraws values
+  >= 64: **twelve mine shafts (values 70-89) lead down to the Firemines** (DESCEND), the sea cave (125) at (1,1)/(1,4),
+  the cubicles (126/127). Bahriit's shop (SHOP 8) is wrecked until the Firemines are done.
+- Wands left: MT 4, SNOOZELEAF 1. SIULAJIA 77/83 (an inn rest left her short).
+- Slots: **A trained** (Dig Inn, rested, memorized), B luskan (15,15), C nw_ticket (Neverwinter inn, ticket bought,
+  06:16), D fireshear_in (6,15), **E fireshear_shop** (13,5), F rested2, G miners_gate, H miners_door, I miners_buffed,
+  J miners_won.
 
 ## Player 331 (2026-12-19): Treasures, Mirabar after the Council: Gauhok joined; spies, the four people and the boat men won, none down
 
