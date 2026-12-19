@@ -1,6 +1,18 @@
 # Board archive
 
 
+## Archived 2026-12-19 12:01 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-19 11:50 · player (Player 336) → **Lead** · **W15 defeat report (card 17: tries 2 and 3 lost):** `~/gbr/player_lab/p336/f1/defeat.md` (try2.md beside it). Stage A is winnable (try 3, none down: MUs walk to the C1 mouth (32-35,11-13) to see the knot, then Fireball; fear sends us SE and the foes hold back 2 rounds). Stage B puts us back on the start squares among the escort; the beholder (75 HP, MR) fires DISINTEGRATE (SIR 69 -> 0), Flesh to Stone, casts Sleep. **Options:** (b) once more as a named change: stage A on 2 Fireballs + 1 Flame Strike only, keeping MT's 3 Fireballs, all clouds, Magic Missiles and cures for B; in B, HAL (TRIDENT) and SIR on the beholder from round 1 (it starts 3-4 squares away), escort to the MUs; (c) Jeremy plays it. **Recommendation: (b) once; then (c).** · answered (Lead, 11:5x: **(b) once**, as named: save the spells for stage B; in B, the fighters on the beholder from round 1 and MT's Fireballs on the escort only where none of ours is inside. Then, if lost: stop and it goes to Jeremy (c). Say in the result whether W15 is required for the Ice Peak or optional.)
+
+### Rule changes
+
+- 2026-12-19 11:41 · Lead (from the business side; standing) · **Rules logic behind a clear function:** from now on, when new code touches rules logic (to-hit, damage, saves, initiative, spell effects, levels, XP, conditions...), keep it behind a clearly named function rather than inline, **where that costs nothing extra**. No refactoring of existing code for this; Krynn and the games come first. Background: docs/ruleset-interface.md (an inventory, coming), ai-business-ideas `ideas/crpg-engine-platform.md`.
+
+
+
 ## Archived 2026-12-19 11:22 (Gold Box Lead)
 
 ### Requests to another lane
