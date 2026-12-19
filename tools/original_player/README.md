@@ -12872,6 +12872,18 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 339 (2026-12-19): Treasures, W15 try 5 finished from HAL's turn: lost (SIR dead, ANNA status 7); to Jeremy
+
+- Lab `~/gbr/player_lab/p339` (p338's, sed); fight folder `p339/f1` (try5.md has the finish). New: `p339/st.py` (live figures:
+  HP, square, effect ids), `p339/waitturn.py [S]` (polls, no keys, until our menu or an aim is open).
+- **Treasures: a bow is readied in combat from VIEW ITEMS** (the one-handed sword off first, else READY on the bow does nothing);
+  a **slowed** fighter's AIM offers no TARGET on alternate rounds (no attack that round): END the turn.
+- **Slow is effect 42** (minutes 9, strength 6); fear 111. A cleric's Dispel at a member's square cleared Slow and fear,
+  but the beholder re-casts Slow every round. Magic Missile does nothing to the beholder (MR).
+- **The beholder kills at range:** SIR (5 squares) died and ANNA (3) went to status 7 in one enemy turn; a bow stand-off
+  only gave it rounds. **foedump's spell list counts spent spells:** read CAST's list before planning a caster's turn.
+- The combat messages of an enemy turn are on rows 23-24 one at a time: scrlog's only record; read them as they come.
+
 ## Player 338 (2026-12-19): Treasures, W15 try 5 on Jeremy's plan: stage A won, stage B left live mid-fight
 
 - Lab `~/gbr/player_lab/p338` (p337's, sed); fight folder `p338/f1` (plan.md, try5.md, fight.log, scr.log). go.py, save.py, walk.py,
