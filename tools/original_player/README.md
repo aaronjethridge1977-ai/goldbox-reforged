@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 341 (2026-12-19): Treasures, Aurilssbaarg done; Bjorn's Hold reached and listed; its door room lost once
+
+- Lab `~/gbr/player_lab/p341` (p340's, sed). ECL1 36 listed: `p341/ecl/ecl1_36_pools.txt`, `ecl36_sum.txt`, `bjorn_map.txt`,
+  `bjorn_raw.txt`. Fights: `p341/f1` (sorceress), `p341/f2` (door room: foes.txt, field.txt, fight.log, try1.md).
+- **Aurilssbaarg:** the resting Northmen (1,7) answered NO: friends ([0238]=1, [023F]=1). (2,6) the sorceress + 7 ice hounds
+  (49 HP, AC 5, 1d10; she MU 8, 20 HP): **won on the 1st try, none down** (Magic Missiles killed her, a Fireball, melee;
+  planner `p341/plan_sorceress.md`). **Camp rest in town is broken by guards** ('A PAIR OF LUSKAN GUARDS... YOU PACK UP');
+  the inn (6,11) rests for 1 pp (WHO WILL PAY: light a member with coins, `go.py YES @SIR_CUMF SELECT`), FIX there.
+- **The way east to Bjorn's Hold: (15,13) facing E, a press into the door** -> ECL 36 at (0,13) E. (15,10) facing E (also in
+  table 9B3C, a door on the 3D view) did nothing (*seen*, twice). The move hook runs before the step, on the square left
+  ([02EB-02ED] read 1, 14, 10 after the step (14,10)->(15,10)).
+- **Bjorn's Hold (ECL1 36):** 126 (7,10) the door room (9268 at (7,11) 'the door is almost shut'; 93C9), 127 (11,7) the eerie
+  flame (9540: ? 43 x1 + 127 x4 + 112 x4 + 126 x4); 8 squares (10,5) (8,7) (11,10) (11,13) Bjorn (friends: salutes, no
+  move); 12 (15,3) the pier to Icewolf (READY = no return). A lost set fight pushes back (9696).
+- **The door room (7,10):** 4 BLACKROBED SPY (cleric 9, 63 HP, AC -4: Hold Person x4, Slay Living, Cause Serious) + 4
+  BLACKROBED MAGE (MU 11, 34 HP, AC -4: Fireball x2, Cone x2, Hold Monsters) on the field; 2 BLKROBED MASTER (F12, 102 HP,
+  AC -8, THAC0 7, 1d8+5) + 1 spy arrive in round 1 and again in round 3, **in the room south of us (26-29,16-18), through
+  the gap (29-30,15)**. Try 1 (plan `p341/plan_blackrobes1.md`, door buffs) killed the 4 mages and 4 spies, then fight.py's
+  MELEE walked ANNA through the gap among 3 masters: down; reloaded slot F (`ts341_door1_F`, (7,11)). `f2/try1.md`.
+- **Slay Living** (spies): a save gives 14-15 damage instead of death (*seen*, 2 of 2).
+
 ## Player 340 (2026-12-19): Treasures, W15 passed by save edit (Jeremy 13:28); the ship to the Ice Peak; Aurilssbaarg mapped from its script
 
 - Lab `~/gbr/player_lab/p340` (p339's, sed); Pools finale lab `p340/pd` (p237's tools, paths fixed to p340/pd and
