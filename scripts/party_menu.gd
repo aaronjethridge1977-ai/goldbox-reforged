@@ -767,6 +767,18 @@ func _unhandled_input(event: InputEvent) -> void:
 					if not fit.left(1) in ["E", "S"]:
 						_saved = false
 					_function(fit)
+					return
+				# P228 (a) (QoL; Jeremy via the Lead, 2026-12-19): a function's first letter runs it, nothing drawn (the
+				# original's list takes no letters: DOSBox, Combat Chat 179, frames combat177/op/pc_*). S stays SELECT,
+				# the original's key; the first line with the letter wins; off in lab runs (the checks match the original).
+				if not OriginalBugs.lab_run():
+					for n in fns.size():
+						if String(fns[n]).unicode_at(0) == key:
+							_fn = n
+							if not String(fns[n]).left(1) in ["E", "S"]:
+								_saved = false
+							_function(String(fns[n]))
+							return
 				return
 			var m_up := key in [KEY_HOME, KEY_KP_7, KEY_7]
 			if m_up or key in [KEY_END, KEY_KP_1, KEY_1]:
