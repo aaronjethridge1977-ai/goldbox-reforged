@@ -157,3 +157,23 @@ would take the remaining ~10-15 sub-agent turns (~3-5 % of a new-area run, ~1 % 
 recommended yet: luskan.md's best lines were judgement (the wrong opcode table caught, the dispatch offset worked out)
 that a small model would miss, and a wrong note costs a lost set fight (~0.12 pts). Revisit if the measure shows the
 digest leaves only mechanical rewriting.
+
+## 5. Saving 1 measured; saving 2 picked (Coach 26, 2026-12-19, cut short by the Lead's stop)
+
+**Saving 1 after** (`coach3/c25/eclbase.py`): the Firemines (Fireshear, ECL 28: a 48 k listing, the largest yet) were
+mapped in **#333** (folder p332/ecl): the parent ran `eclsum.py` (`--text`, `--at`, then the whole digest, 16 k chars)
+and wrote fireshear.md itself, no notes sub-agent. **ECL 1.8 % of #333** (before: #329 13.1 %, #330 17.9 %; sub-agent
+turns 39, 61 → 0). #332 2.7 %, #334 1.4 % (eclsum on ECL 33/34). One new-area run so far: confirm on the next.
+
+**What to build next, weighed** (#332-334, `c25/readsize.py`, `usesplit.py run`):
+- Planner sub-agents: **1-2 % of a run now** (4-10 sub-agent turns; were 17-20 % in #327-330, most of it the ECL
+  notes writers that eclsum removed). Little left.
+- Tool results carried: 22-23 %, spread over every kind (no kind above 4.3 %); a cap cuts it only by cutting what
+  the Player reads. No single target.
+- **Menus/keys: 23-27 % of units, 38-76 turns a run, the largest class.** By script (`coach3/c26/menusplit.py`):
+  `rows.py` (one key, then the screen's rows) 17 / 48 / 18 calls, `campin.sh` 7 / 11 / 6, `loadout.py` 6 / 2 / 3.
+  #333's 48 rows.py calls are key-by-key menu walks (y, enter, e, f, t, s, r...).
+
+**Saving 2 is the best one** (as section 3 ranked it): a `rows.py`-style driver that takes a key list and stops on a
+screen word (`keys.py 'e,f,t' --until WORD`), plus one-call scripts for the walks seen (train, camp→rest, shop sell),
+measured by menusplit's rows.py calls and the menus/keys share. Not built yet (the Lead's stop at 09:43).
