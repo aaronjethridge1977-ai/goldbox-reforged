@@ -1909,6 +1909,11 @@ static func _ext_first_member_key(ev: InputEventKey) -> bool:
 	return false
 
 
+## Silver Blades' camp menus step the lit member on Up / Down (game.json menus camp_member_arrows; Combat 179).
+static func _member_arrows() -> bool:
+	return bool(GameData.game().get("menus", {}).get("camp_member_arrows", false))
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or not event.is_pressed() or not event is InputEventKey or _sheet.visible \
 			or (_icon_editor != null and _icon_editor.visible):
@@ -1993,7 +1998,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		if w in items:
 			_act(w)
 		return
-	if _mode in ["camp", "magic", "alter"]:
+	if _member_arrows() and (_mode in ["camp", "magic", "alter"] or _mode == "order"):
+		# Silver Blades (game.json menus camp_member_arrows; Talonius' Silver Blades viewchar.pas SelectPrevNextChar and
+		# camp.pas PartyOrderMenu, read only): Up / Down (8 / 2) light the previous / next member, wrapping; Left / Right
+		# (4 / 6) move the menu's light, wrapping; every other extended key lights the first member. At ORDER's PLACE
+		# Up / Down move the selected member (wrapping) and the other extended keys do nothing. Combat 179, DOSBox
+		# (combat177/olab, save J's camp, frames op/cv1-26, op/co1-11): Down x6 GARRET .. NESSA, GARRET; Up NESSA; End,
+		# Home, PgDn, 7 the first; 8 / 2 as Up / Down; 6 lit VIEW, 4 SAVE; Enter on the lit VIEW opened it; ORDER SELECT
+		# Down / Up stepped, PLACE Up moved GARRET from first to last, Home did nothing.
+		var a_up := key in [KEY_UP, KEY_KP_8, KEY_8]
+		var a_down := key in [KEY_DOWN, KEY_KP_2, KEY_2]
+		var placing := _mode == "order" and _ordering >= 0
+		if a_up or a_down:
+			_pick_member(-1 if a_up else 1)
+			return
+		if key in [KEY_LEFT, KEY_RIGHT, KEY_KP_4, KEY_KP_6, KEY_4, KEY_6]:
+			var d := 1 if key in [KEY_RIGHT, KEY_KP_6, KEY_6] else -1
+			_pick = (_pick + d + items.size()) % items.size()
+			_refresh()
+			return
+		if key in [KEY_HOME, KEY_END, KEY_PAGEUP, KEY_PAGEDOWN, KEY_1, KEY_3, KEY_5, KEY_7, KEY_9, KEY_KP_1, KEY_KP_3,
+				KEY_KP_5, KEY_KP_7, KEY_KP_9]:
+			if not placing and not _party.is_empty() and _sel != 0:
+				_sel = 0
+				_refresh()
+			return
+		up = false
+		down = false
+	elif _mode in ["camp", "magic", "alter"]:
 		# Combat Chat 57 (DOSBox at 3:11's camp, check 103's start; main chat 123's request): these menus move the lit
 		# member on Home / End and on 7 / 1 (GAME.OVR 0x2CF60 makes the digits the keypad's keys); every other
 		# extended key (the arrows, Left / Right, PgUp / PgDn, the digits 2-6, 8, 9) lights the first member;
@@ -2006,7 +2038,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_sel = 0
 				_refresh()
 			return
-	if _mode == "order":
+	if _mode == "order" and not _member_arrows():
 		# ORDER as the camp's menus (main chat 161, DOSBox at 6:1's camp: End End then Down, Up, Left, Right, Del or F1
 		# at SELECT EXIT lit the first member; at PLACE EXIT Up, Down and Left did nothing and moved no light): Home / End
 		# (7 / 1) move the member or the selection; every other extended key lights the first member before SELECT and
@@ -2056,8 +2088,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# The camp's menu, MAGIC's and ALTER's take only their letters: Enter and Left / Right do nothing
 	# there (main chat 89, DOSBox at 3:0, check 288; Q24 extended, as the temple's). REST's menu keeps them.
-	if _mode in ["camp", "magic", "alter"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT]:
-		return
+	if _mode in ["camp", "magic", "alter"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT] \
+			and not _member_arrows():
+		return     # Silver Blades: Enter takes the lit word (MenuHorizontal; DOSBox, Combat 179: Enter on VIEW opened it)
 	# The spell lists (CHOOSE SPELL: MEMORIZE / SCRIBE / CAST ... NEXT PREV EXIT) keep their light on Left / Right and
 	# page on PgDn / PgUp as NEXT / PREV where offered, the light staying on its word (main chat 92, DOSBox at 3:0's
 	# camp: ELWEN's MEMORIZE, Enter after the pages memorized the lit spell; LIRA's SCRIBE; check 311).
