@@ -12172,6 +12172,13 @@ open
   Papers of Orlumbor left. **Then:** Ougo picks up the brand; the party runs to Haalbok's (7,13) (journal entry 38);
   Ougo, greasepainted, poses as a statue: 'take him to the castle of the leader of Orlumbor'. Slot I
   `ts326_statue_I` (7,13). Wand charges left: MT 15, SNOOZELEAF 14.
+- **Back to Orlumbor:** from Haalbok's walk to (15,1) (the tunnel guard post checks arms for the brand, then 'let me
+  see that statue!' and lets it pass); a wandering ogre band at (14,3) (3 ogres in contact, 2 shamans and 3 ogre mages
+  in the NW diagonal): won in 2 rounds with no damage (MT's and SNOOZELEAF's Fireballs AT:23,7 on all five casters,
+  ours at d2 >= 16; the fighters on the ogres), 57 pp. OUGO leaves the party list as the statue (7 members). Step E from
+  (15,1): days of corridor, out at Orlumbor (0,1) (slot J `ts326_farr_exit_J` at (15,1)). The tunnels back (43 steps)
+  met nothing. **(11,3) the castle: Ougo springs to life and brands Tulgar Wrighttson (journal 43); 'Farr Windward
+  shall be a free town'; the party gains experience.** Slot A `ts326_castle_done_A` (11,4).
 
 ## Player 325 (2026-12-18): Treasures, Orlumbor's tunnels: all five set fights won, none down; to Farr Windward, Ougo joined
 
