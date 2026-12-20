@@ -68,20 +68,26 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   (AXEL 9,000 to 8,000, BAND AIDA 8,000 to 7,499), one experience point short trains nothing (LUNA TICK 9,999: no
   line caught). Training: **base THAC0** from 0xF4E2 (8 engine classes x 13 levels, 60 - THAC0), the best over every
   class's row with level 0 for a class not held (so 40 is a floor: MOONSHINE, a White mage, kept 40 at level 3 where
-  the mage's row says 39); **the saves** from 0xFCBB (8 engine classes x 12 levels x 5; the fighter's 14 15 16 17 17 to
-  13 14 15 16 16 at level 3); the knight is the engine's eighth class (the monk's slot) in both; **the spell slots**:
-  the trained level's gains (the row's five after the experience) added to the cleric's list (0x11C; good cleric 2: +1
-  first level) or the mage's (0x12B; White mage 3: +1 second level); a mage then picks a spell (MOONSHINE'S SPELLS TO
+  the mage's row says 39; the knight is the engine's eighth class, the monk's slot); **the saves** moved by the change of
+  the rows at 0xFCBB (8 engine classes x 12 levels x 5; the fighter's 14 15 16 17 17 to 13 14 15 16 16 at level 3), the
+  member's own offsets kept (KILDIRF, a kender thief, poison 16 where the row says 13), **the knight's not at all** (SIR
+  LOIN and STRANGBOURN hold 11 10 10 14 11 at knight levels 1 to 4, not the eighth class's rows); **the spell slots**
+  worked out from the level as Silver Blades' (1 first-level spell plus each level's gains from the row's five after the
+  experience; a cleric's Wisdom bonus: BAND AIDA, WIS 18, 3, 4, 4 4, 5 5 2 at levels 1, 2, 4, 5) into the cleric's list
+  (0x11C) or the mage's (0x12B; White mage 3: +1 second level); a mage then picks a spell (MOONSHINE'S SPELLS TO
   CHOOSE: the robe's unknown spells, the last lit, LEARN); **hit points**: the class's die (fighter 7 of d10, the clerics
   8 and 8 of d8, the mage 3 of d4, chat 269's knight 5 of d10) plus Constitution 18's bonus (+4 the fighter and knight,
   +2 the cleric and mage) to max and current HP, the die alone to the rolled HP (0x11B); the highest level (0xD6); the
   cached THAC0 and AC (0x18C-0x18E) unchanged. Ours (`krynn/eng/tr/ktr.sh`, the same poked records): the plans and every
-  byte equal but the HP rolls; beside the original (`side2.sh t270`) WILL BECOME A LEVEL 3 FIGHTER equal to the pixel.
+  byte equal but the HP rolls; beside the original (`side2.sh t270`) WILL BECOME A LEVEL 3 FIGHTER equal to the pixel. The Player's own
+  training in the original (p373 save I before, p374 save F after: SIR LOIN Sword 3 to 4, BAND AIDA and BOO BEGONE
+  cleric 4 to 5): ours' records from I equal F's but for the HP rolls (and SIR's money, the tithe's).
   **Not settled:** one roll or the better of two (ours Silver Blades' two; the clerics' two 8s lean that way); the dice
   and bonuses of the ranger and thief and at other Constitutions (the Journal's); the Sword's and Rose's cleric spells
   (from level 6) taken as the cleric's list; multi-class members (Silver Blades' pass, untried). **Not built:** the
   mage's spell pick (the robe's lists), the class words MAGE and KNIGHT (START.EXE 0xCBBA, 27 bytes a class in the
   engine's order: Cleric, Druid, Fighter, Paladin, Ranger, Mage, Thief, Knight) on the screen (party_menu.gd, Combat's).
+- **For the mage's spell pick (next):** START.EXE's spell names from 0xDD00 of the unpacked image, 41 bytes each (107: Silver Blades' 1-56 order, then Champions' own, blanks between), then 16-byte entries from 0xEE24 (byte 0 the spell's level; the list or robe byte not settled from the bytes alone: the robes' lists to be seen in DOSBox, a White and a Red mage's SPELLS TO CHOOSE after TRAIN). LOOK's clock (known-differences): the walking line's time refreshed only at a step.
 
 ### Built (main chat 269, 2026-12-20, the Lead's go: "start Champions' engine work")
 
