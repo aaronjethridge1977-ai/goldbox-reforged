@@ -586,6 +586,7 @@ static func add_spell_affect(m: PartyMember, effect: int, spell: int, minutes: i
 ## Protection from Evil [8, 17 minutes, strength 6] cast again at caster level 15: [8, 45, 6]; again at level 6 (18):
 ## [8, 44, 6], IS PROTECTED, no second record. Pool appends a shorter or equal one; Curse replaces a timed one.
 static func raise_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
+	SpecialAffects.note_effect(effect)    # Silver's stale effect (special_affects.gd last_effect)
 	for a in m.affects:
 		if int(a.effect) == effect:
 			if int(a.minutes) != 0 and minutes > int(a.minutes):
@@ -595,6 +596,7 @@ static func raise_affect(m: PartyMember, effect: int, spell: int, minutes: int, 
 
 
 static func add_affect(m: PartyMember, effect: int, spell: int, minutes: int, value: int) -> void:
+	SpecialAffects.note_effect(effect)    # Silver's stale effect (special_affects.gd last_effect)
 	for a in m.affects:
 		if int(a.effect) == effect:
 			if (int(a.minutes) > 0 and minutes > int(a.minutes)) or minutes == 0:

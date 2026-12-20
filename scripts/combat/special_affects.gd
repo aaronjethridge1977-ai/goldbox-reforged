@@ -434,10 +434,10 @@ static func own_base() -> int:
 ## each over, 0-100%; an effect with no caster (`caster_level` < 1: a blow's paralysis, a bounced
 ## breath) as against an 11th-level caster, the base.
 static func magic_resists(m: PartyMember, spell_level: int, roll_d100: Callable,
-		caster_level: int = -1) -> bool:
+		caster_level: int = -1, effect: int = 255) -> bool:
 	var rb := record_resistance()
 	if rb >= 0:
-		return _record_resists(m, rb, roll_d100, caster_level)
+		return _record_resists(m, rb, roll_d100, caster_level, effect)
 	var curse := curse_magic_resistance()
 	for pair in [[0x69, 50], [0x6A, 15]]:
 		if m.has_affect(pair[0]):
@@ -482,16 +482,50 @@ static func record_resistance() -> int:
 	return int(GameData.game().get("magic_resistance_byte", -1))
 
 
-static func _record_resists(m: PartyMember, off: int, roll_d100: Callable, caster_level: int) -> bool:
+## `effect`: the effect being added (its id, or 255 when the caller doesn't name it); 0 for damage.
+static func _record_resists(m: PartyMember, off: int, roll_d100: Callable, caster_level: int, effect: int = 255) -> bool:
+	if effect != 0:
+		note_effect(effect)
 	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 	var gate: int = rec[off] if rec.size() > off else 0
 	if gate == 0:
+		return false
+	if needs_effect() and last_effect == 0:
 		return false
 	var lvl := caster_level if caster_level >= 0 else 6
 	var chance: int = (gate + 5 * (11 - lvl)) & 0xFF
 	if not OriginalBugs.on():
 		chance = clampi(gate + 5 * (11 - lvl), 0, 100)
-	return int(roll_d100.call()) <= chance
+	var resisted := int(roll_d100.call()) <= chance
+	if resisted and last_effect != 91 and last_effect != 82:
+		last_effect = 0
+	return resisted
+
+
+## Silver Blades' stale "current effect" (game.json resistance_needs_effect; Talonius' Silver Blades fxengine.pas
+## CheckSpellResistance and AddEffectWithMessage, effhndlr.pas NullifyAttack, magic.pas SpellPoison, read only; Combat
+## Chat 184): one byte for the whole session, never reset by a load, a fight or camp. Every effect added with its message
+## sets it to the effect's id before the add's resistances run (saved or not); a resistance that cancels clears it
+## (unless it is 91 or 82), and so does a handler that cancels an attack (ours: Mirror Image taking a spell or a blow,
+## the Minor Globe). Resistance is tested only while it isn't 0, so a damage spell (Magic Missile) draws no d100 after a
+## fresh load until some effect has been added. DOSBox (Combat Chat 182, c182scmm1_cl.log, explained in 183): the first
+## Magic Missile of a fresh load at a trooper with the byte poked to 100 drew no d100 and did its 13.
+## Not covered: the immunities' cancels (fire, cold, electricity, breath, fear, sleep and charm, paralysis and poison,
+## the elves' resistance, the Globe of Invulnerability, the iron golem), which clear it too in the original.
+static var last_effect := 0
+
+
+static func needs_effect() -> bool:
+	return bool(GameData.game().get("resistance_needs_effect", false))
+
+
+static func note_effect(effect: int) -> void:
+	last_effect = effect & 0xFF
+
+
+## An attack cancelled by a handler (the original's NullifyAttack(0)): the stale effect is gone.
+static func attack_cancelled() -> void:
+	last_effect = 0
 
 
 ## Flame Tongue (effect 6, both games: Talonius' Pool v1.3 and Curse effhndlr.pas EffFlameTongue, read only): to hit

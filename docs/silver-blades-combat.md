@@ -591,3 +591,12 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   Curse's. In a fight Silver's OOPS! also ends the turn and the scroll then loses the spell (UseItem's done after
   EndActions): not built. The cleric's own-scroll read test (slot 12) never holds in Silver (slot 10): its cleric
   scrolls must be read like any other; ours' scroll_read tests the same slot, so the same.
+- **Silver's stale "current effect" gates magic resistance** (resistance_needs_effect; fxengine.pas CheckSpellResistance,
+  AddEffectWithMessage, effhndlr.pas NullifyAttack, read only): ours keeps one byte for the session
+  (SpecialAffects.last_effect), set by every effect a spell or handler adds (SpellCaster.add_affect / raise_affect, the
+  spell path before the add's resistances, saved or not), cleared when the record's resistance cancels (unless 91 or
+  82), when Mirror Image takes a hit, and by the Minor Globe; a damage test draws no d100 while it is 0. Seen
+  (combat184/mmb.sh, the commander's fight from a fresh DOSBox, every BC TROOPER's byte poked to 100, NESSA's Magic
+  Missile): after TOMAS's BLESS in camp, a d100 at 0x3602c and no damage, twice (c184bl.log D59 = 30; c184b2.log D97 =
+  52); without the Bless, no d100 and the trooper 46 -> 29 (c184n2.log D55-D60). Ours headless (mm184.gd): the same.
+  Before: a d100 for every damage spell. Not covered: the immunities' and globes' other cancels (they clear it too).
