@@ -111,6 +111,8 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   or not (THROTL's YOU ARE NEAR ... DO YOU ENTER?, the wild's encounters). Equal to the pixel: four steps with the
   moons turning, the swimming line and the encounter after it, THROTL's YES into ECL1.32 (7,15 N). The map's edges
   not tried (ours stops at 0-37, 0-14).
+- **Throtl in 3D** (the Player's p351 save G, 7,14 N): Silver Blades' walking menu and move mode (game.json `move_mode`):
+  MOVE, steps, turns, an encounter's CREATURES RISE OUT OF THE REMAINS. ATTACK LEAVE: equal to the pixel.
 - **The moons turn** (`GameClock._moons_turn`, game.json moons `days`, `day_cells`): at each new day a moon's count
   goes up and at its phase's length (9, 2, 7) back to 0 with the phase turned; the research's 41 rested days (klab
   `days/`) follow it step for step (d08 to d09 no day passed: the oddity above).
