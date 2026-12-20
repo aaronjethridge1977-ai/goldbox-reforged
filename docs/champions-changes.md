@@ -56,6 +56,27 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 271, 2026-12-20)
+
+- **The mage's spell pick after TRAIN** (`KrynnTraining.learnable`, game.json `krynn_training` `robe_spells`): the robe's
+  list in START.EXE's unpacked image, the record's 0x5E choosing it (1 White from **0xFEC3**, 2 Red from **0xFEEB**; the
+  good cleric's, 1 3 5 6 8 / 22-28 / 37 39 41-43 / 67 70 58 69, at 0xFE9B before them): 4 levels of 10 spell ids, 0
+  ending a level, as the Journal's chart (p.53, R and W). SPELLS TO CHOOSE lists, at each level the mage has a slot at,
+  the list's spells not known **in the list's order** (White's second level 29 34 33: DETECT INVISIBILITY, STINKING
+  CLOUD, RAY OF ENFEEBLEMENT), the last lit. DOSBox (lab `krynn/klab/tr271`): chat 270's White MOONSHINE (frame
+  `eng/side/m270_o2`) and the same record with 0x5E poked to 2 (Red; `red/`, trained in the outpost's HALL, frame `r4`):
+  BURNING HANDS, SHIELD, SHOCKING GRASP; DETECT INVISIBILITY, INVISIBILITY, KNOCK, MIRROR IMAGE, STINKING CLOUD, STRENGTH
+  lit. Ours on the same record (`ours_r2`): equal to the pixel (the title's word as Curse's: game.json words
+  `spells_to_choose`); LEARN: MOONSHINE LEARNS STRENGTH.
+- **The spell table** (game.json `spell_table`): Champions had none, so ours read Pool's sizes (56 names, the entries
+  from the 57th name: wrong classes and levels). Now 107 names from 0xDD00 and 107 entries at 0xEE23, the class byte
+  first and the level second (0 cleric, 1 druid, 2 the gods' extra spells at level 0 (101-107), 3 magic-user, 4
+  monster: as Silver Blades' map). **Known spells** past 56 (the White mage's fourth level is 81-89) from the game
+  record's 107 bytes at 0x63 (game.json `spells_known`; PartyMember._known_list).
+- **Not settled:** how a cleric memorizes the gods' level-0 spells (BAND AIDA, Mishakal's, knows 104-106; mapped to
+  the engine's monster class for now); the creator's first spells (ours has no Champions creator yet; the lists are
+  likely the same); a level-4 pick (White 81-89, Red 85 87 83 84) not seen.
+
 ### Built (main chat 270, 2026-12-20)
 
 - **TRAIN CHARACTER** (`KrynnTraining`, game.json `krynn_training`; DOSBox, lab `krynn/klab/tr270`: the Player's save D
@@ -87,7 +108,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   (from level 6) taken as the cleric's list; multi-class members (Silver Blades' pass, untried). **Not built:** the
   mage's spell pick (the robe's lists), the class words MAGE and KNIGHT (START.EXE 0xCBBA, 27 bytes a class in the
   engine's order: Cleric, Druid, Fighter, Paladin, Ranger, Mage, Thief, Knight) on the screen (party_menu.gd, Combat's).
-- **For the mage's spell pick (next):** START.EXE's spell names from 0xDD00 of the unpacked image, 41 bytes each (107: Silver Blades' 1-56 order, then Champions' own, blanks between), then 16-byte entries from 0xEE24 (byte 0 the spell's level; the list or robe byte not settled from the bytes alone: the robes' lists to be seen in DOSBox, a White and a Red mage's SPELLS TO CHOOSE after TRAIN). LOOK's clock (known-differences): the walking line's time refreshed only at a step.
+- **For the mage's spell pick:** done in main chat 271 (above). LOOK's clock (known-differences): the walking line's time refreshed only at a step.
 
 ### Built (main chat 269, 2026-12-20, the Lead's go: "start Champions' engine work")
 

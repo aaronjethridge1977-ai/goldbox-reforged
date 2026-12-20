@@ -263,3 +263,32 @@ static func con_bonus(m: PartyMember, c: int) -> int:
 		if m.stats[4] >= int(pair[0]):
 			b = int(pair[1])
 	return b
+
+
+## The spells a mage may pick after TRAIN (SPELLS TO CHOOSE; main chat 271): the robe's list (the record's robe_byte,
+## 1 White, 2 Red; robe_spells: robe_levels levels of robe_level_size spell ids in START.EXE's unpacked image, 0 ends a
+## level) at each level the mage holds a slot at, in the list's order, less the spells known. DOSBox (lab klab tr270,
+## MOONSHINE, a White mage trained to 3): 1ST LEVEL CHARM PERSON, FRIENDS, PROTECTION FROM EVIL, SHIELD; 2ND LEVEL
+## DETECT INVISIBILITY, STINKING CLOUD, RAY OF ENFEEBLEMENT (the list's order: 29 34 33).
+static func learnable(m: PartyMember, table: SpellTable) -> Array[int]:
+	var out: Array[int] = []
+	var g := _g(m)
+	var rb := _hex("robe_byte")
+	var lists: Dictionary = cfg().get("robe_spells", {})
+	var robe := str(g[rb]) if rb >= 0 and rb < g.size() else ""
+	if not lists.has(robe):
+		return out
+	var img := _img(_image_path if _image_path != "" else SpellTable._shared_path)
+	var base := String(lists[robe]).hex_to_int()
+	var size := int(cfg().get("robe_level_size", 10))
+	for lv in range(1, mini(int(cfg().get("robe_levels", 4)), m.top_level()) + 1):
+		if m.slots(1, lv) <= 0:
+			continue
+		for k in size:
+			var p := base + (lv - 1) * size + k
+			if p >= img.size() or img[p] == 0:
+				break
+			var id: int = img[p]
+			if table.valid(id) and not m.knows(id):
+				out.append(id)
+	return out
