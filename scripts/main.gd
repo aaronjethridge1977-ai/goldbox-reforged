@@ -6084,6 +6084,7 @@ func _overland_draw() -> void:
 			_ov_timer.stop()
 		_ov_menu_key = ""
 		_screen.overland_top(CurseOverland.picture(_game_path, _vm_file, big), Vector2i(-1, -1), false)
+		_big_marker(big)
 		_screen.update()
 		return
 	if not _overland_up():
@@ -6108,6 +6109,35 @@ func _overland_draw() -> void:
 			_ov_timer.start()
 	elif _ov_timer != null:
 		_ov_timer.stop()
+
+
+## Champions' overland marker (main chat 269; game.json big_pictures.marker): while the picture `picture` is up and the
+## cell `flag` isn't 0, a sprite (CURSOR.DAX block 1: an 8x8 white frame, yellow inside) at the cell (1 + [x], 1 + [y]);
+## steady, no blink (DOSBox, lab data/c269/krynn/eng: LEAVE from Throtl's outpost, ECL1.16, 3.5 s of frames).
+func _big_marker(big: int) -> void:
+	var m: Dictionary = GameData.game().get("big_pictures", {}).get("marker", {})
+	if m.is_empty() or int(m.get("picture", -1)) != big:
+		return
+	var cell := func(k: String) -> int: return _vm.read_byte(EclScript.to_engine(String(m.get(k, "0")).hex_to_int()))
+	if cell.call("flag") == 0:
+		return
+	var name := String(m.get("file", ""))
+	if not _dax_cache.has(name):
+		var p := _game_path.path_join(name)
+		_dax_cache[name] = DaxFile.open(p) if GameData.exists(p) else null
+	var dax: DaxFile = _dax_cache[name]
+	var id := int(m.get("block", 1))
+	if dax == null or not dax.blocks.has(id):
+		return
+	var pic := EgaPicture.decode_any(dax.blocks[id])
+	if pic == null or pic.frames.is_empty():
+		return
+	var at := Vector2i(1 + cell.call("x"), 1 + cell.call("y"))
+	if at.x < 1 or at.y < 1 or at.x > 38 or at.y > 15:
+		return
+	var f: Image = pic.frames[0].duplicate()
+	f.convert(_screen.img.get_format())
+	_screen.img.blit_rect(f, Rect2i(Vector2i.ZERO, f.get_size()), at * 8)
 
 
 func _overland_cursor() -> Vector2i:
