@@ -12872,6 +12872,35 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 374 (2026-12-20): Champions: trained at the second outpost; back into Gargath Keep to E13 (Long Sword +1); E14 lost once
+
+- Lab `~/gbr/player_lab/p374` (p373's, sed). New: `step.py N E S W...` (MOVE mode: turn and step, prints x,y,facing;
+  stops at any text or menu: the Keep's stairs are walls you step into), `train.sh NAME` (hall: TRAIN, pick, show).
+  Folders `p374/w1-w3` (wanderers), `p374/e14` (brief, field, foes, the fresh planner's `plan_e14.md`, `loss1.md`).
+- **The tithe:** entering the outpost from the overland, SIR "donates his money to the knighthood": 186 -> 20 steel, his
+  gem and jewel too. No VIEW on the overland: trade before leaving a town.
+- **Hall (second outpost):** KNIGHT CHANGE CLASSES, SIR: **Rose: "TOO INEXPERIENCED" at Sword knight 3, 27,249 XP**;
+  then trained SIR to **Sword knight 4** (48 -> 61 HP), **BAND and BOO cleric 5** (27,702 XP; 52 HP each; 3rd level:
+  Dispel Magic, Prayer, Cure Blindness/Disease, Remove Curse). **AXEL (27,066, F5) and the mages (31,494 / 30,889, MU4)
+  are not due** (no message: the hall goes straight back; MU5 is 40,000 in Champions). The hall's menu ignores hot keys.
+- Inn: queues (mages MM x4 + cloud x2; BAND Bless, CLW x2, Hold x3, Dispel, Prayer; BOO CLW x2, Hold x3, Silence, Dispel,
+  Prayer), rest, FIX (all full). Memory kept the old spells besides the queue (BAND: CLW x5, Hold x4). **No PfE queued:
+  my mistake** (E14 had no doorstep PfE). Slot **F**: the outpost, trained, rested.
+- Back to Gargath (12 h; rocks at the gate, 2 HP): **wanderers at 9,7** (4 zombies, an elvish curate, 9 rats: the curate
+  held MOONSHINE; won), **at 9,2** (5 elvish killers, 3 evil fighters: MOONSHINE's cloud at 26,13, both clerics' Holds
+  by hand held four; won, nobody hurt), **in the Keep at 5,4** (18 giant rats, 2 baaz; won). Plain loot left.
+- **The Keep's route (keep.md) walked as written**: 11,15 -> 8,11, W into the stair -> 0,4; 5,4 S: **the Castellan's door
+  is LOCKED: BASH** opened it ("a man who immediately shrinks...": journal 36); 6,3 E -> 13,2; 10,5 S -> 15,5; 14,5 S ->
+  1,11; 2,11 S -> 5,11; 4,10 "the door the Castellan told you about"; N: **E13** (200 XP each; "safe place to rest").
+  Took the **Long Sword** only (AXEL): readied, THAC0 13 -> 12, 1d8+6 -> 1d8+7 (+1). Rested to full; slot **H**.
+- **E14 (5,9; its door from 5,10 is LOCKED: bash):** 5 baaz (at contact), 5 kapaks behind them, 2 elvish curates (C5).
+  Try 1 (`plan_e14.md`, S3): MOONSHINE's MM on curate K, **BOO's Hold by hand (aim opens on the next caster's castat:
+  picks K, L, then EXIT) held both curates**, BAND's Prayer, LUNA's Sleep at 26,11, MOONSHINE's cloud at 28,11. Then a
+  kapak hit MOONSHINE (29,14, the block's open east corner): paralysed; round 2 two kapaks walked round and slew her.
+  **LUNA's MM did nothing to a kapak.** Reloaded H (rule 14). `e14/loss1.md`.
+- **Slots:** H E13 rested (4,9, 04:45; all spells; the sword readied); F the second outpost trained; I, J as P373.
+  DOSBox :97 pid 4019869 at H (E13).
+
 ## Player 373 (2026-12-20): Champions, Gargath Keep: E1 won (1st try); the Keep's ECL read; a town patrol won
 
 - Lab `~/gbr/player_lab/p373` (p372's, sed). New: `castlist.sh NAME...` (camp: each caster's CAST list). Folders
