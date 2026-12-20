@@ -22,3 +22,5 @@ Work them after Jeremy's efficiency items (docs/efficiency.md), ranked by usage 
 - 2026-12-19 14:23 · Lead · **fight.py's MELEE fallback walks spent casters into the enemy** (Player 342, Bjorn's Hold door room try 1: ANNA, out of planned spells, walked through a wall gap into 3 masters and went down). The fallback for a caster with nothing planned should be GUARD (or stay), not melee-walk. Pairs with the fallback-aim item above. · open
 
 - 2026-12-19 22:30 · Lead · **walk.py should avoid unfought set-fight squares by default** (Player 354, Champions: a route crossed A16 at 3,9 and started the ambush unplanned and unsaved). A per-game list of set-fight squares (from the area's script or the Cluebook) that walk.py avoids unless told. · open
+
+- 2026-12-19 22:58 · Lead · **Champions: leaving camp before resting throws away the memorize picks** (Players 353 and 355, twice: casters went into fights with no spells). rest.py/campcast.py for Champions should memorize and rest in one call without leaving camp, then check each caster's memorized list. · open
