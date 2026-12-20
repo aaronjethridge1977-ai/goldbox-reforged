@@ -67,7 +67,10 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   `eng/side/m270_o2`) and the same record with 0x5E poked to 2 (Red; `red/`, trained in the outpost's HALL, frame `r4`):
   BURNING HANDS, SHIELD, SHOCKING GRASP; DETECT INVISIBILITY, INVISIBILITY, KNOCK, MIRROR IMAGE, STINKING CLOUD, STRENGTH
   lit. Ours on the same record (`ours_r2`): equal to the pixel (the title's word as Curse's: game.json words
-  `spells_to_choose`); LEARN: MOONSHINE LEARNS STRENGTH.
+  `spells_to_choose`); LEARN: MOONSHINE LEARNS STRENGTH. A third: the Player's own MOONSHINE (p377 save J, White,
+  MU4, knows 10 11 12 15 18 21 34) trained to MU5 in the outpost's HALL: FRIENDS, PROTECTION FROM EVIL, SHIELD; DETECT
+  INVISIBILITY, RAY OF ENFEEBLEMENT; DISPEL MAGIC ... PROTECTION FROM NORMAL MISSILES (every level with a slot, not only
+  the new one; frame `m5b`), ours equal to the pixel (`ours_m5b`).
 - **The spell table** (game.json `spell_table`): Champions had none, so ours read Pool's sizes (56 names, the entries
   from the 57th name: wrong classes and levels). Now 107 names from 0xDD00 and 107 entries at 0xEE23, the class byte
   first and the level second (0 cleric, 1 druid, 2 the gods' extra spells at level 0 (101-107), 3 magic-user, 4
