@@ -12872,6 +12872,34 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 378 (2026-12-20): Champions: Gargath done; trained at the second outpost (SIR Rose, mages MU5, AXEL F6); Jelek to F7's door
+
+- Lab `~/gbr/player_lab/p378` (p377's, sed; `drawmap.py` from p343). Folders `p378/w1-w3` (Gargath patrols: foes, logs),
+  `p378/ecl` (`b50.txt` Jelek's ECL2 block 50, `map50.txt` its GEO map with event ids). Saves in `p378/saves`.
+- **At J:** MOONSHINE's queue pending (MEMORIZE THESE SPELLS? YES); queued LUNA MM x2, Sleep; BAND Bless (SPECIAL row 6), PfE
+  x2, Prayer (NEXT); BOO PfE x2, CLW. REST 22:03 -> 05:33 undisturbed, FIX to full; slot J.
+- **Gargath patrols (walk.py 7 15 --special ""; SEARCH was on: 10 min a step, turned off with `s`):** 11,4: 4 zombies,
+  an elvish curate, 9 rats (MM on the curate, BAND's Hold: UNAFFECTED; TURN; blows); 9,12: 5 elvish killers, 3 evil
+  fighters (clouds at 26,13 and 28,13, BOO's Hold held a fighter and a killer, `--hold all`); **the gate 7,15 itself**: 4 evil
+  fighters, 4 ogres, 2 elvish rogues (LUNA's MMs and BOO's Hold on the rogues, BAND's Hold on fighters; BAND to 17/52
+  from two ogres). All won, nobody down, plain loot left. Rocks at the gate (3-4 HP). MOVE then Up (facing S) leaves to the overland.
+- **The tithe dodged:** on the overland (14,4) MOVE ENCAMP gives camp with VIEW TRADE: SIR's 190 steel and 6 gems to AXEL.
+- **Second outpost (13,5):** on entry the commandant: the Tomb of Sir Dargaard (journal 18, "northwest"). Hall: KNIGHT
+  CHANGE CLASSES offered **KNIGHT OF THE ROSE: accepted at Sword knight 4, 36,131 XP** (shows ROSE level 4, THAC0 14).
+  TRAIN: MOONSHINE (40,759) and LUNA (40,154) **MU5** (27 / 25 HP; the new-spell list: Dispel Magic, Fireball, Hold
+  Person, Lightning Bolt, PfE 10', PfNM; both took **Fireball**); **AXEL F6** (36,331; 72 HP); SIR, BAND, BOO not due.
+  Training cost no money. Inn: queued every free slot (mages cloud, Fireball, MM, Sleep; BAND Hold x3; BOO Hold x2), REST,
+  FIX (all full, all slots full). Slot **F**.
+- **Jelek (ECL2 block 50, overland 12,7; from 13,5: Down Down Left):** gate 2,15, Skyla joins (journals 47, 76, 45).
+  Events (map50 id -> handler): 15 = **10,14 F7 the ambush** (LOAD_MON 54 x1 Mysellia ours, 36 x6 evil fighters, 46 x4
+  elvish rogues, 52 x3 evil curates); entered from 10,15 or 11,14. 2 = 6,12 magic shop (Wand of MM 14,000, Speed 800,
+  MU scrolls 1,600); 4 = 4,14 weapons; 5 = 1,13 / 12,15 inn (Skyla's rest events); 8 = 13,0 the safehouse's man (password /
+  Mysellia); 9 = 15,3 "a safe place to rest"; 3 = 13,5 gravedigger; 12 = 11,5 burial glen; 13 = 2,2 the silver rose
+  (3 black dragons); 14 = 2,1 the back room (zombies, ghasts, ghouls; treasure); 10 = graveyard squares (undead, random).
+  Skyla left at a random roll ("I'LL BE RIGHT BACK") and came back on his own; no patrol fought in Jelek.
+- **Slots:** **E Jelek 10,15, F7's door (02:25; full HP, full spells; Skyla away)**; F the outpost trained and rested; J
+  Gargath 3,0 rested. DOSBox :97 pid 4159023 at 10,15 with PfE x4 (SIR, AXEL, MOONSHINE, LUNA) and Bless spent: reload E.
+
 ## Player 377 (2026-12-20): Champions, Gargath Keep: E18 won (1st try, nobody down, the wand unused); a wanderer won; out of the Keep
 
 - Lab `~/gbr/player_lab/p377` (p376's, sed). Folders `p377/e18` (brief, field, foes, the fresh planner's `plan_e18.md`,
