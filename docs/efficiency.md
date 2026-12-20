@@ -230,7 +230,11 @@ is skipped if any of ours is now inside the area, or the cursor's panel names an
 FIREBALL at (31,12) was chosen on positions read 12 s earlier). (2) MELEE no longer walks a pure caster (no fighter
 levels): he strikes a foe next to him, else guards; the new item WALK (or --walk) sends any member in (Player 342:
 ANNA's 'HOLD PERSON@SPY/MELEE' walked into 3 masters). Checked live on Champions (LUNA: guards, then strikes the
-hobgoblin that came next to her).
+hobgoblin that came next to her). (3) readyset (Player 345, board): the saved set is one file per lab, kept across
+games and saves; a set from another game, or naming gear a member doesn't carry, is now 'READY SET stale ... no
+--restore', and fight.py advises --restore only on a real change. Stopwatch (fight, same stop only): before 1.9 / 2.6 s,
+after 1.9 / 2.5 s: not slower. Not installed: Player 357 was live (the Lead's pre_player installs shared_next).
+**Local model:** none this run: the Champions key work goes to fight.py and go.py (no model turns at all).
 
 **Saving 1, second look:** new-area runs since 09:43: #340 0.0 %, #341 5.3 %, #345 0.0 %, Champions #351-355 0.0 %
 (Throtl mapped from the Cluebook's map) (before 13.1 / 17.9 %). Holds.
@@ -245,4 +249,10 @@ hobgoblin that came next to her).
   of the full set. At 4 jobs alone the full set is 2.3 h; three gates at once share 12 cores with 5 DOSBoxes (2.2 cores
   busy idling: main lab's two since Dec 16, coach3's, coach5's, the Player's).
 - **ours' `--time-scale=100`** (its lab switch, after --fast) on Curse checks: 1140 105 s -> 40 s, 1141 -> 173 s (its
-  profile 535 s), both 0 differences; a random sample of 24 sealed checks: see below.
+  profile 535 s), both 0 differences. Side by side under the same load, check 1141: 544 s at 25, 173 s at 100, 79 s at
+  400. **At 400: all 81 checks of >= 100 s (half the gate's time) MATCH, 16,808 s -> 3,117 s (5.4x)**; a random 26
+  (Curse and Pool, short ones) at 100: all MATCH, the short ones unchanged (their time is the fixed start-up).
+- **Proposal to the Lead** (shared ~/gbr/checks: the Lead's yes; the switch is main's, honoured in debug builds, as
+  bin/godot is): diffcheck passes ours `--time-scale=400` after `--fast` (not to the 2 `paced` checks); one full run
+  to confirm, then adopt. Expected full set ~9.4 -> ~4.4 h serial, 2.3 -> ~1.1 h at 4 jobs alone. Next, main's code:
+  statediff inside ours' process (-3 s a check, ~1 h serial); and stop the idle DOSBoxes (2.2 cores).
