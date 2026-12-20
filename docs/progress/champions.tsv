@@ -148,3 +148,11 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T18:22:12-05:00	p389	champions	start	K	Neraka Prison, 8,0	31
 2026-12-20T18:24:21-05:00	p389	champions	lost	kpatrol1	4 kapak + bozak at 8,4: kapak bite paralysed AXEL, next kapak slew him helpless	31
 2026-12-20T18:24:21-05:00	p389	champions	reload	K	slot D k_arrive	31
+2026-12-20T18:28:16-05:00	p390	champions	start	K Neraka Prison	p390 from slot D	31
+2026-12-20T18:29:55-05:00	p390	champions	won	K4 guard post	1st try, FB 31,13 + 2 MM, nobody hurt	31
+2026-12-20T18:34:10-05:00	p390	champions	won	K patrol 2 (15,7)	1st try, 4 kapak+bozak: FB 29,16 + MM + melee	32
+2026-12-20T18:39:13-05:00	p390	champions	won	K7 guard room (15,8)	1st try, MM bozak + FB 30,15 + MM, BAND -8	32
+2026-12-20T18:41:55-05:00	p390	champions	won	K patrol 3 (rest at 10,10)	1st try, 4 bozak+3 kapak: LUNA FB 24,10 killed all 4 bozaks (chain), MM	32
+2026-12-20T18:44:28-05:00	p390	champions	won	K9 cell 11,10	1st try, 2 FB at 26,9, round 1, AXEL -8	32
+2026-12-20T18:46:46-05:00	p390	champions	won	K patrol 4 (FIX at 11,10)	1st try, 2 evil fighters	32
+2026-12-20T18:49:25-05:00	p390	champions	won	K10 ambush 13,10	1st try, FB 26,9 + MM, nobody hurt	32
