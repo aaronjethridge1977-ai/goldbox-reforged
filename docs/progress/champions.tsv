@@ -44,3 +44,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T03:05:13-05:00	player_363	champions	note	C	Player 363: catacombs mapped from ECL; C9 Chain Mail +1; patrols 3 won 1 lost (reload); slot F 5,6	19
 2026-12-20T04:07:20-05:00	player_364	champions	won	C11	fresh planner, fall-back; Charm back on AXEL	20
 2026-12-20T04:07:20-05:00	player_364	champions	reload	patrol-9,3	mage Charm on SIR, 2 down	20
+2026-12-20T05:07:22-05:00	p365	champions	won	C13	fresh planner; Sleeps+Holds; none escaped	20
+2026-12-20T05:07:22-05:00	p365	champions	reload	C19	round-1 condition missed: far mage charmed AXEL	20
+2026-12-20T05:07:22-05:00	p365	champions	won	C19	changed start: Sleep on each mage's knot; no damage	20

@@ -12872,6 +12872,31 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 365 (2026-12-20): Champions: C13 won (none escaped), C19 won (2nd start), one patrol won
+
+- Lab `~/gbr/player_lab/p365` (p364's, sed). New: `free.sh` (each caster's free slots and memory list, at camp),
+  `rd.sh NAME [ITEM]` (re-ready the long sword at camp). Fight folders `p365/c13`, `p365/c19` (field, foes, party,
+  the fresh planner's plan, fight logs).
+- **Baaz keep the weapon:** a blow that kills a baaz prints "LOSES HIS WEAPON"; the fighter fights with fists (1d2+6)
+  for the rest of the fight and the sword comes back to the pack UNREADIED. Both fighters had been hitting with fists
+  after fights (AXEL also had darts readied). Check DAMAGE 1D8+6 (`rd.sh SIR; rd.sh AXEL`) after every fight with baaz.
+- **Sleep takes few level-3 figures:** in C13 a 3x3 with 4 warriors, a mage and 2 baaz slept ONE warrior; a Sleep on a
+  lone cleric's square took him; in C19 a Sleep on each mage's square took both (and the level-1 hobgoblin leaders).
+- The one RING from C11 (LUNA carried it; "6 rings" in README 364 was a miscount) readied on SIR: AC stayed -2, so it
+  is not shown as Protection +1 unidentified; identify at the next shop.
+- Patrol at 13,5 during the rest (4 baaz, 4 warriors, 2 mages): won (Sleeps, Holds). Rests at 13,5, 7,4, 3,15 fine.
+- **C12 (8,5):** the voices. **C13 (7,4; fires on entering from 8,4 westward, no menu):** doorstep PfE x4 + Bless,
+  save E; planner (`p365/c13/plan_c13.md`): Sleeps on both knots, Holds on the casters. Sleep took 1 warrior, the
+  Holds took the cleric and warriors, the mage's Charm on BOO failed; LUNA's Stinking Cloud on the baaz knot. Won; one
+  baaz fled in panic and SIR killed it; no "got away" text (ECL 8EEF). The route past C14 (10,9) and C15 (10,7) to C19
+  was empty: the second look that none escaped.
+- **C19 (3,15; WAIT: they charge at contact):** try 1 (planner's plan): MOONSHINE's Sleep took the near mage N; the far
+  mage O (22,10) charmed AXEL in round 1 = the round-1 condition missed: reloaded the door save H. Try 2 (changed
+  start): MOONSHINE Sleep at 23,11 (O's knot, 6.5), LUNA Sleep at 26,14 (N's knot); O's Charm on LUNA failed (PfE);
+  MOONSHINE's 2nd Sleep at 22,10 took O. Won, no damage taken. "Hysterical sounds of panic" text after.
+- **Slots:** D 13,5 rested; E C13 door; F C13 won; G 7,4 rested; H C19 door; I C19 won; **J 3,15 rested 01:50, Resist
+  Cold x6 memorized (BAND 3, BOO 3), Bless, Holds x4, Sleeps x3, MM** (the C20 set; swords ready).
+
 ## Player 364 (2026-12-20): Champions: C11 won (fresh planner, fall-back); four patrols won, one reloaded
 
 - Lab `~/gbr/player_lab/p364` (p363's tools, sed). New: `pl.sh` (walk.py's `--planner` over rt2.py: `walk.py X Y --planner
