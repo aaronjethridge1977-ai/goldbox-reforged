@@ -76,8 +76,23 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   outpost's menu (INN lit; Enter takes it: WELCOME, WE HAVE PLENTY OF SPACE FOR YOU.), **equal to the pixel but for our
   automap box**; the party menu equal but for its light after a load; VIEW's page: four lines differ
   (docs/known-differences.md, Champions).
-- **Next along the Player's route:** the outpost's places (INN, HALL, ARMOURY: the shop in steel), the creator (god,
-  order, robe), the caravan fight (Combat), the moons' turning.
+- **The outpost's places, side by side** (`data/c269/krynn/eng/side.sh`, the Player's save B in both): COMMANDANT,
+  the INN and its camp (PIC 59, no CAMP: label, ALTER with PICS), the VAULT's script and the ARMOURY (open on the
+  shared light: ARMOURY taken as the fourth word opens on APPRAISE; the script's text kept; BUY's list 30 wide; a MACE
+  bought, VIEW and ITEMS) **equal to the pixel** but for our automap box and the lines below.
+- **Money** (game.json `money`): Silver Copper Bronze Platinum Steel Gems Jewelry worth 1, 5, 10, 25, 50 silver,
+  prices in steel (`PartyMember.coin_values`, `coin_names`, `price_coin`; CoinPile and the shop's pay, ID and sale).
+  DOSBox: SIR LOIN's 4 steel buying a 2-steel MACE leave STEEL 2, ENCUMBRANCE 622 (ours had GOLD 3 PLATINUM 3, 626).
+- **The hall** (DOSBox): the party menu plus TRAIN CHARACTER and **KNIGHT CHANGE CLASSES**, the knights' petition
+  (*DOSBox*, SIR LOIN's record poked in a lab copy, one run each): "<NAME> / IS PETITIONING TO BECOME A / KNIGHT OF THE
+  SWORD" (rows 3, 5, 7), then row 9 "<NAME> IS TOO INEXPERIENCED." (EXIT) or "<NAME> MAY BECOME A / KNIGHT OF THE SWORD"
+  (rows 9, 11; CHANGE EXIT). **Crown to Sword: the knight level (0x100) 3 or more and 12,000 XP or more** (level 3 with
+  12,000 yes, with 11,999 no; level 2 with 40,000 no; level 1 with 40,000 no; level 4 with 2,500 no): the Sword's
+  table's level-3 floor. **CHANGE writes the order byte 0x5C 2** and nothing else (level, XP, HP kept). A non-knight
+  picked: nothing, straight back. Sword to Rose (likely level 4 and 27,000) and the ability minimums (the books') not
+  tried. Ours shows no such line yet (Requests, main 269 → combat: the page).
+- **Next along the Player's route:** the creator (god, order, robe), LEAVE to the overland and the caravan fight
+  (Combat), the moons' turning, the temple's prices, the hall's petition page.
 
 ## 1. Data files and formats
 
