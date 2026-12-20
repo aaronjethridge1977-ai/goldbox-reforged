@@ -56,6 +56,29 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 269, 2026-12-20, the Lead's go: "start Champions' engine work")
+
+The pack is `content/champions/` (`GBR_GAME=champions`, also `krynn`, `krynn1` (content/library.json's row), `cok`;
+lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are Krynn games too.
+- **game.json:** the folder and marker (KRYNN.CFG; Silver Blades' marker_not now lists KRYNN.CFG and DKK.CFG too: a
+  library search met "Champions of Krynn" before "Secret of the Silver Blades" and took it for Silver Blades: fixed for
+  every game, `GameData.has_marker_not`), the copy (GOG's START.EXE and GAME.OVR), KRYNN.CFG's save line, PROGRAM's
+  arms, Silver Blades' saved game, the spell slots (0x11C, four lists of five), the start (`new_game`: ECL1 block 36 at
+  7,13 N, "square": the place line shows it; the difficulty 3 and the moons full), the difficulty (cell 0x4AF4 with
+  base 1: 1-5), Silver Blades' menus and party menu (vertical at column 9, SELECT), the frame (block 202's 276 bar,
+  279-281 the pillar), the moons on the top bar (`moons`: base + phase), VIEW's boxed page.
+- **ecl.json:** Silver Blades' with the refresh CALL keyed 0x2E10.
+- **record.json:** section 2's map (409 bytes; eight class levels, the knight's into the engine's eighth); the two elves
+  and the two dwarves keep their own race byte on writing back (`RecordMap.from_engine`).
+- **Seen in DOSBox beside ours** (the Champions lab and `data/c269/krynn/eng/krwin.sh`): the shipped party and the
+  Player's p349 save B load with every AC and HP equal; BEGIN ADVENTURING on a game not begun runs block 36 (the inn
+  at Solace, Sir Karl), 16, then 17 (escorted to the commandant, the orders, JOURNAL ENTRY 51), text for text, to the
+  outpost's menu (INN lit; Enter takes it: WELCOME, WE HAVE PLENTY OF SPACE FOR YOU.), **equal to the pixel but for our
+  automap box**; the party menu equal but for its light after a load; VIEW's page: four lines differ
+  (docs/known-differences.md, Champions).
+- **Next along the Player's route:** the outpost's places (INN, HALL, ARMOURY: the shop in steel), the creator (god,
+  order, robe), the caravan fight (Combat), the moons' turning.
+
 ## 1. Data files and formats
 
 - **The same DAX container** (*files*: `dax.py check`, 781 blocks, no size mismatch). Files by disk as Curse and
