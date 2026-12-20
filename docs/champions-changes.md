@@ -56,6 +56,28 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 273, 2026-12-20)
+
+No code change. Along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves, laid over
+klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`, the saves `pS`, `pE`, `pH`):
+- **Jelek's safehouse** (the Player's p379 G after F7, 10,14, its square poked to 14,1 W: `pS`): W to 13,1, N: LOCKED.
+  BASH PICK EXIT; PICK: YOU ARE GREETED BY A LARGE MAN ... FOLLOW ME PLEASE.; DO YOU FOLLOW HIM? NO YES; YES: 'FOLLOW
+  ME.' along 14,0, 15,0, 15,1 to 15,3 S, THIS LOOKS LIKE A SAFE PLACE TO REST. Equal to the pixel at each step but our
+  automap box (frames `s0-s4`, `t1-t6`), the clock too (02:46 to 02:48). PICK opened at the first try in both.
+- **F14** (the Player's p380 E, 2,2 W: `pE`): N to 2,1: THIS ROOM IS STACKED WITH BODIES ... FIGHT LEAVE equal but the
+  ghoul picture's animation frame (`e1` vs `v1`); FIGHT: every figure on the Player's brief's squares in ours' field
+  log (`f14_ours_win.log`). The fight's screen: Combat's open items again (ground and side panel colours swapped,
+  QUICK, MYSELLIA blank; board Requests, main 272 → combat).
+- **The Tomb's undead dragons** (the Player's p383 H, 3,15 W: `pH`): N W W N N to 1,12 (the clock 23:42 to 23:47 in
+  both): A PACK OF UNDEAD DRAGONS FORMS IN FRONT OF YOU. DO YOU ATTACK OR FLEE? equal to the pixel (`h2` vs `i2`).
+  ATTACK: the party fights on AUTO from the save in both. **Difference (Combat's):** the monsters' effect ids run with
+  Pool's meanings (no `effects_own` for Champions): in ours SIR LOIN, BOO, LUNA and MOONSHINE never hit the dragons
+  (0x60, Pool's wight: magic or silver weapons only); in the original SIR's long sword hits for 7 and 8, BOO 6,
+  MOONSHINE's darts 1, LUNA 0 (`auto36/a*.png`, `text.txt`). CONTINUE BATTLE once every dragon is dying in both;
+  the original's NO: THE PARTY HAS WON. EACH CHARACTER RECEIVES 1720 EXPERIENCE POINTS. (ours' end not reached:
+  the fight runs long).
+- [4CF8] (THE THIEF GASPS vs Mysellia's offer): no frame this run.
+
 ### Built (main chat 272, 2026-12-20)
 
 - **Along the Player's route, Jelek** (the Player's p378/379 save E, ECL2 block 50 at 10,15 E; lab `krynn/klab/tr272`:
