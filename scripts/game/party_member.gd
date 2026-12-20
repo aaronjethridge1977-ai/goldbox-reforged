@@ -597,8 +597,11 @@ func knows(id: int) -> bool:
 
 
 ## The game record's known-spell bytes: Curse's 100 from 0x79; Silver Blades' 117 from class_rules known_at (main
-## chat 257).
+## chat 257); a game's own (game.json "spells_known": Champions' 107 from 0x63, main chat 271).
 static func _known_list() -> Vector2i:
+	var sk: Dictionary = GameData.game().get("spells_known", {})
+	if not sk.is_empty():
+		return Vector2i(String(sk.get("at", "0x79")).hex_to_int(), int(sk.get("count", 100)))
 	if SilverRules.active():
 		return Vector2i(SilverRules._hex("known_at", 0x71), int(SilverRules.cfg().get("spell_count", 117)))
 	return Vector2i(0x79, 100)
@@ -1917,6 +1920,8 @@ func apply_class_tables(t: ClassTables, table: SpellTable) -> void:
 ## GenerateSpellList, type 4: spells 1-100 with slots at their class and level, not known; AddSpellToList puts each
 ## before the first spell of a higher level, so Bestow Curse, 100, lists with the 4th level; read only).
 func learnable_spells(table: SpellTable) -> Array[int]:
+	if KrynnTraining.active():
+		return KrynnTraining.learnable(self, table)     # Champions: the robe's list (main chat 271)
 	var out: Array[int] = []
 	for want in range(1, top_level() + 1):
 		if slots(1, want) <= 0:
