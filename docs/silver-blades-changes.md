@@ -1087,6 +1087,22 @@ Lab `data/c267/st267/`.
    Ours' walking VIEW already opened on ITEMS for save J's two-word menus (st267 `v*`), so no frame shows the change
    there; the four-word case is Combat's frame (combat179 sb/plate1/v1.png).
 
+## 24. The stack's s and Spiritual Hammer's item (main chat 270, 2026-12-20; Combat 183's request)
+
+- **The stack's s** (game.json `item_plural`, item_names.gd; Talonius' Silver Blades charhlp.pas PrintItemString,
+  read only): Pool's clauses but the missiles' is word 3 alone, of item types 30, 5, 12, unless word 3 is 93, and there
+  is no 0x56 clause; **a scroll bundle** (type 73) shows no count in front, its count stands for word 2 and word 1
+  takes the s. DOSBox (lab `st270`, save J): KELVAN's **30 ARROWS +1** (frame `op/b4`; ours had 30 Arrow +1s); chat 257's
+  bundle save, NESSA's **BUNDLE OF 3 SCROLLS** (`op/c6`; ours had 3 Bundle ofs Club Scroll). Ours now both
+  (`st270/names.sh`, every item of the saves).
+- **Spiritual Hammer** (game.json `hammer_item`, `hammer_special`; spell_caster.gd; effhndlr.pas EffSpiritualHammer):
+  the item is type 6, name words 6 and 121, +1, item effect 23, special 0x80, added last; its readying (only with no
+  weapon readied) slips to the item after it, so it is never readied. DOSBox (save J, ALWYN's first Hold Person slot
+  poked to spell 28, cast in camp, saved to J): ALWYN's list ends **NO SPIRITUAL HAMMER**, the mace still readied
+  (`op/f19`); the record type 6, words 0 6 121, +1, 23, 128 (`st270/hamsaved`); ours' equal (`st270/ham.sh`). Not
+  built: the GAINS AN ITEM line.
+- Not taken: the request's "as Curse" keys (keys42) wait for a DOSBox sighting each (docs/known-differences.md).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
