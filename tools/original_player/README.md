@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 387 (2026-12-20): Champions: H3 the meeting won (1st try, nobody hurt), allied with Gravnak; MU6 x2, SIR knight 5
+
+- Lab `~/gbr/player_lab/p387` (p386's, sed). Folder `p387/h3` (packet, `foes.txt`, `field.txt`, the fresh planner's
+  `plan_h3.md`). Saves in `p387/saves`.
+- **Healing at 6,4:** FIX three times (14:01, no patrol) to full. **MEMORIZE with spells already queued opens the queue;
+  EXIT asks MEMORIZE THESE? and NO discards the whole queue** (then the grimoire): queue everything in one visit. REST 8:45
+  undisturbed. Slot G.
+- **H3 (8,8 from 8,9): GREET, TELL ABOUT ASSASSINS:** "MOROG ... ATTACKS GRAVNAK. A MELEE ENSUES": 24 ogres around us;
+  **record byte +0x18A gives the side: figures 7-16 (10, north) hostile, 17-30 (14) Gravnak's.** Plan (planner): clouds
+  24,11 (MOONSHINE: b helpless) and 28,11 (LUNA: e, g helpless); AXEL, BOO, BAND killed the helpless; MMs on the weak;
+  the last two fled north-west and Gravnak's ogres killed them while we guarded. 300 XP each; nobody took a point.
+- **Follow (YES), ally (YES):** journal 32, **5,000 XP each**, seen out to the overland (16,3). Slot I.
+- **Tithe:** camp VIEW TRADE on the overland works (p378's note): **LUNA, BAND, BOO refused silently (weight)**; AXEL took
+  SIR's 2,524 steel and 2 gems. Slot J.
+- **Second outpost (13,5):** "MYRTANI ... KIDNAPPED SIR KARL", Maya tracks them. Hall: **MOONSHINE and LUNA MU6 (both
+  learnt Hold Person; XP not cut)**, **SIR knight 5 (75 HP)**; AXEL, BAND, BOO not due. **The commandant, then Maya: "DO
+  YOU GO WITH HER?" (Neraka, J)**: champions.md says inn, hall, armoury before the office (no rest after): **reloaded J**
+  (not answered), trained again, inn rest 7:45, mages each MM, clouds, **2 Fireballs**. 
+- **Slots:** **A the second outpost's inn, trained, rested 18:55, spells full** (DOSBox :97 pid 1208728 there); J overland
+  16,3 after the tithe; I overland after H3; H 8,9 H3's door; G 6,4 healed.
+
 ## Player 386 (2026-12-20): Champions: H15 the assassins won (try 2); SIR knocked out by our own cloud, bandaged
 
 - Lab `~/gbr/player_lab/p386` (p385's, sed). Plan `p386/plan_h15.md` (fresh planner: S5 head first = **bozak g**,
