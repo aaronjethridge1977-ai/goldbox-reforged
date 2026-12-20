@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 386 (2026-12-20): Champions: H15 the assassins won (try 2); SIR knocked out by our own cloud, bandaged
+
+- Lab `~/gbr/player_lab/p386` (p385's, sed). Plan `p386/plan_h15.md` (fresh planner: S5 head first = **bozak g**,
+  the one whose cloud killed BAND in try 1, then S1 burn). Log `p386/h15/try2.log`. Saves in `p386/saves`.
+- **The start can't change:** square 6,4 (event 17) is entered from 5,4 only in practice (6,3 and 7,4 are reached only
+  through 6,4: walk.py NO ROUTE with 6,4 avoided). Event 17 is a straight fight, no menu; won: [4CD9]=1.
+- **Gold Box memorizing can't drop a held spell:** the planner's rest swap (Holds for Silence/Spiritual Hammer) needs the
+  Holds cast first, and Hold can't be cast in camp. Done instead: PfE on BAND (BOO's one), Bless, Prayer at the door.
+- **Try 2, round 1:** SIR missed a baaz; MOONSHINE's cloud at 28,12 took only baaz l (aurak, bozak, sivak unaffected);
+  BOO's Silence on bozak g: unaffected; **AXEL hit g for 11 before his turn: g cast nothing**. Round 2: bozak h's
+  Lightning Bolt on BAND (12), the aurak's energy bolt on MOONSHINE (12). **MOONSHINE's Fireball (29,10) did 20 to
+  each: g exploded**; her second (30,11) killed h and a sivak. Then BAND fell to 1 HP (two sivaks): AXEL, LUNA's MM
+  (aimed by the foe's HP) and MOONSHINE's MM killed both sivaks next to her.
+- **The aurak:** killed once by AXEL (rises at 20 HP); **AURAK IMMOLATES** = 2-4 to every adjacent member each round;
+  BAND's Dispel stripped one effect; **on his second death AURAK EXPLODES: 10 to AXEL and AXEL IS STUNNED.**
+- **My error:** I walked SIR onto 27,13, inside MOONSHINE's second cloud: helpless, and the aurak slew him (dying).
+  **BAND moved beside him and BANDAGE (DONE menu)** stopped it: unconscious, not dead (card 14 kept). FIX later: 53.
+- Won: 1,604 XP each, 70 platinum and 7 gems (SHARE). Rest at 6,4 broken by a patrol: GREET passes (the sign).
+- **Slots:** **F 6,4 after H15, in camp, rest broken (HP SIR 53, AXEL 21, BAND 25, BOO 59, MOON 11, LUNA 8; spells
+  partly refilled)** (DOSBox :97 pid 1019301 there); E 6,4 just after the win; D the door.
+
 ## Player 385 (2026-12-20): Champions: H, the Ogre Base: sign, evidence, 8,000 steel, three ogre rooms won; H15 lost once
 
 - Lab `~/gbr/player_lab/p385` (p384's, sed). `grab.sh` now presses Space with k.py (no xdotool on this PC). Folders
