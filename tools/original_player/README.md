@@ -12872,6 +12872,26 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 353 (2026-12-19): Champions: Throtl patrols 5-6 won, A23 won (soldier refused)
+
+- Lab `~/gbr/player_lab/p353` (p352's tools, sed). New: `loop.sh N` / `sol.sh N` (fight turns: adjacent foe hit via
+  adj.py, else DONE GUARD; sol.sh prints HP each turn), `mmat.sh NAME` (CAST MAGIC MISSILE, NEXT through the aim list to
+  NAME, TARGET; NOAIM if he isn't in it: out of sight), `cure.sh UP_CASTER UP_TARGET` (camp CURE LIGHT WOUNDS by rows).
+- **Memorizing:** picks made, then camp left (EXIT) before REST, are lost (the mages fought patrol 5 with nothing):
+  REST right after the picks and check CAST's list. The memorize screen shows only the new picks; with picks pending, m
+  opens the TO MEMORIZE list (e: confirm; NO: back to the grimoire, picks cleared). sel.py misses party rows (the
+  portrait art); press Up/Down with sleep 0.4 and check lit.py.
+- **Fights:** a spell can follow a move (MOVE, keys, DONE: the menu still has CAST). **ABORT SPELL at the aim loses the
+  spell.** Walls block sight: the aim list leaves out a foe behind a corner (MANUAL shows EXIT on his square). Sleep's
+  MANUAL cursor starts on the caster; MM's on the current target. Bless asks for an aim (MANUAL, TARGET on the caster).
+- Patrol 5 at 6,12 (7 rats, 2 warriors, 2 skeletons): melee, AXEL to 8 (BOO walked to him and cured). Patrol 6 at 6,1 (4
+  warriors F3, 2 black-robe mages L3 9 HP, 4 baaz): AXEL killed a mage; Sleeps at 29,14 and 27,14 (LUNA, MOONSHINE),
+  then 27,14 again: all asleep; no damage; +237; darts x2 for the mages. A24 (6,1 W, locked, BASH): arrows, none hit.
+- **A23 (4,0):** 'DO YOU ALLOW HIM TO JOIN?' NO: the fight at once: soldier F7 (42 HP, AC 1, THAC0 14) + 6 hobgoblins;
+  the soldier stood behind a wall corner (no MM sight until the mages stood at 25,12); +160; plate mail (AXEL, not readied).
+- Moons: day 3 09:35 and day 4 00:15: Solinari full, Lunitari ring, Nuitari full (`p353/moons_*`).
+- Slots: **C at 4,0 W 00:49 day 4, unrested** (`kr353_a23_won_C`), D after patrol 6 (6,1), E 6,12 rested 00:15, F A9 rested 14:05.
+
 ## Player 352 (2026-12-19): Champions: Throtl A9 won, A4's rats, three patrols
 
 - Lab `~/gbr/player_lab/p352` (p351's tools, sed). New: `memo.sh NAME SPELL N [SPELL N]` (camp MAGIC MEMORIZE; worked
