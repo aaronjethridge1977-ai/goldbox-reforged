@@ -98,10 +98,14 @@ static func _d10() -> int:
 ## The pile's money in gold, as the original counts it for experience: GAME.OVR 0x57B1-0x584B turns each coin
 ## kind into gold on its own, each rounded down (copper / 200, silver / 20, electrum / 2, gold, platinum x 5), so
 ## 288 copper and 18 silver are 1 gold, not 2 (main chat 96, DOSBox after Norris, check 327: 1250 each, not 1251).
+## A game's own coins (game.json money) count against its fourth coin the same way: Champions' steel (50 silver) is 2
+## platinum (25), so 8,000 steel are 16,000 (main chat 274, DOSBox at the Ogre Base's bedroom, 11,12: 2666 each of
+## six, 3200 each of five; ours had counted steel as Pool's platinum, 6666 each).
 func money_worth() -> int:
 	var gold := 0
+	var v := PartyMember.coin_values()
 	for i in 5:
-		gold += money[i] * PartyMember.COIN_VALUE[i] / PartyMember.COIN_VALUE[3]
+		gold += money[i] * int(v[i]) / int(v[3])
 	return gold + money[5] * GEM_GOLD + money[6] * JEWELRY_GOLD
 
 

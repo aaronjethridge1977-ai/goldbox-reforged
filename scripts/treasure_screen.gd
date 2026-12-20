@@ -279,6 +279,12 @@ func _draw_mode() -> void:
 			_scr.update()
 		"coins", "amount":
 			_page_frame()
+			if bool(_layout().get("coin_page_caps", false)):
+				# Champions (game.json loot coin_page_caps): the coin list keeps the walking screen's rope caps on the
+				# side pillars at row 16 (main chat 274, DOSBox at the Ogre Base's bedroom: tr274/b6.png, c_14.png;
+				# the item list has none, main chat 273's sp/q3.png).
+				_scr.tile(0, 16, 20)
+				_scr.tile(39, 16, 20)
 			var kinds := _coin_kinds()
 			for i in kinds.size():
 				var c: int = kinds[i]

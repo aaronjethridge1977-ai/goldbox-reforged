@@ -56,6 +56,28 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 274, 2026-12-20)
+
+The Ogre Base along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves laid over klab's and
+eng's slots and put back (lab `krynn/klab/tr274`: `prevA`, `prevB`, `prevF`, `engprev*`; the saves `pB` (p385 B poked to
+10,12 E), `pF` (p386 F poked to 7,6 E); `bfs.py <block> <from> <to> <GEO n> "<squares to avoid>"` reads any GEO file):
+- **H9, the bedroom (11,12, SEARCH on): 8,000 steel.** Fixed: the treasure's experience counts a game's own coins
+  against its fourth (spoils.gd money_worth with game.json `money` values: steel 50 / platinum 25 = 2): 2666 each of six,
+  3200 each of five (a second run with LUNA TICK removed); ours had Pool's platinum (x5), 6666. Fixed (game.json):
+  the treasure menu is Silver Blades' plain menu (`loot.plain_menu`: Up / Down the member, wrapping, Home the first,
+  Left / Right the light, comma nothing); the coin list SELECT TYPE OF COIN SELECT EXIT (`coin_menu`); the coin page
+  keeps the rope's caps on the pillars at row 16 (`loot.coin_page_caps`, treasure_screen.gd); SHARE's spare coin as
+  Curse's (`share_spare_one`: the six's steel then equal, 2483 1348 1020 830 1347 1052). TAKE of all 8,000 for SIR LOIN:
+  OVERLOADED in both (the coin's line lit in ours: known-differences). Equal to the pixel after, every frame.
+- **The ceiling's colour:** fixed (game.json `start_exe.view.sky_colours_file`, main.gd): Champions' START.EXE isn't
+  EXEPACKed, so ours used Pool's sky table; its own (0xC383 in the file: 0 15 4 11 13 2 9 14, twice) draws the Ogre
+  Base's indoor 10 dark red as the original (10,12, 15,7, 8,13); ours had light red.
+- **The old ogre (15,7, YES), the journal 24 line, the manor guards (8,13: ATTACK RETREAT GREET; GREET with the sign:
+  'THE OTHERS ARE GATHERED IN THE NORTH ROOMS ...')** equal (ours met a random patrol at 14,11 on the way: GREET passed).
+- **The meeting (8,6, the Player's F after H15):** YOU HAVE ENTERED A LARGE MEETING ROOM ... ATTACK LEAVE GREET; GREET:
+  'I AM GRAVNAK ...' ATTACK FLEE TELL ABOUT ASSASSINS; TELL: WHEN YOU REVEAL THE EVIDENCE ... A MELEE ENSUES. equal but
+  our automap box. The melee's screen: Combat's (ground, tables, placement; board Requests, main 272 → combat).
+
 ### Built (main chat 273, 2026-12-20)
 
 One content change (game.json `loot`, below). Along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves, laid over

@@ -3173,6 +3173,16 @@ var _sky_table: Array = []
 func _sky_colours() -> Array:
 	if _sky_table.is_empty():
 		_sky_table = SKY_COLOURS
+		# A START.EXE that isn't EXEPACKed (Champions) names the table's place in the file itself (start_exe view
+		# sky_colours_file; main chat 274, DOSBox at the Ogre Base: the indoor value 10 draws dark red, Pool's light red).
+		var file_at := GameData.ds_offset("view", "sky_colours_file")
+		if file_at >= 0:
+			var exe := GameData.read_bytes(_game_path.path_join("START.EXE"))
+			if exe.size() >= file_at + 16:
+				_sky_table = []
+				for i in 16:
+					_sky_table.append(exe[file_at + i] & 15)
+				return _sky_table
 		var at := GameData.ds_offset("view", "sky_colours")
 		var rules := CreationRules.new()
 		if at >= 0 and rules.load_ds(_game_path):
