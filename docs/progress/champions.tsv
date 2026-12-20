@@ -102,3 +102,4 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T14:24:26-05:00	p381	champions	won	jelek-graveyard	F16 0,7: 4 zombies, 2 ghasts, a ghoul, close start; BOO's TURN destroyed/turned all but one, SIR's blow; one round, nobody hurt	28
 2026-12-20T14:25:24-05:00	p381	champions	won	jelek-graveyard	F16 8,5: 5 zombies, 2 ghasts, a ghoul; TURNs, LUNA's Fireball 33,12; one round, nobody hurt	28
 2026-12-20T14:25:25-05:00	p381	champions	done	F16	all 8 graveyard squares fought (flag byte 4C75 = 255); 6 this run, nobody dead	28
+2026-12-20T14:33:26-05:00	p381	champions	done	Jelek	F16 done; left by 2,15 (Mysellia stays); second outpost 13,5: journal 62, the Ogre Base northeast; slot G	28

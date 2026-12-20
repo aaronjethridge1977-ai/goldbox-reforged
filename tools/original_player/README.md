@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 381 (2026-12-20): Champions, Jelek done: F16 (all 8 graveyard squares, 6 this run) won, nobody dead; out to the second outpost
+
+- Lab `~/gbr/player_lab/p381` (p380's, sed). Folders `p381/g1-g6` (graveyard fights: walk.log, f1.log), `p381/out` (the walk out).
+  Saves in `p381/saves`.
+- **Gear:** the Periapt of Proof vs. Poison traded SIR -> **AXEL** (readied); the Wand (of Fireballs, charges not shown) BAND ->
+  **LUNA** (readied; her staff unreadied first: the wand wouldn't ready beside the readied staff). MOONSHINE's pack is full (the
+  trade to her didn't take). The Scroll vs. Dragon Breath stays on SIR (S6).
+- **F13's XP checked from the saves** (G door vs F won): each conscious member +1,500 (GIVE_EXP) + 782 (kills), +10% on all but
+  SIR; MYSELLIA, unconscious, got nothing.
+- **F16 (ECL: map value 10, handler 91C3, one bit of [4C75] per square, indexed by y):** (4,0) (9,1) (6,2) (2,3) (4,4) (8,5)
+  (3,6) (0,7); each 3-5 zombies, 2-3 ghouls, 1-2 ghasts. [4C75] was 12 (P380's two); **255 now: all done.** Two layouts: open
+  (the knot 8+ squares off: Fireball on it in round 1, the fighters GUARD so they don't walk into the blast) or close (foes
+  against our front: TURN and blows).
+- **Ghasts reach BOO (26,11, the front corner) in round 1 and paralyse him; a paralysed member is slain by one blow** (4,0: BOO
+  to 0, dying, bandaged by the tool; nobody dead). After that, PfE on BOO and MYSELLIA in camp before each square (`pfe.sh BOO 9 7`
+  / `10`; `campcast.py` doesn't find PfE by name in Krynn). **The Ice Storm wand refused an aim 9 squares away** (range).
+- **Out of Jelek:** 2,15, MOVE, step S: DO YOU WISH TO LEAVE? YES: Mysellia stays (her script). Overland 12,7; SIR's 2 gems and
+  1 jewellery to AXEL in camp (tithe); Right, Up, Up to 13,5: the second outpost: **journal 62 (an intercepted message), "the
+  base is to the northeast"** (H, the Ogre Base). Not trained yet.
+- **Slots:** **G the second outpost, inn menu (22:26), full HP, spells full**; J Jelek 15,3 F16 done, rested; I, H 15,3 rested.
+  DOSBox :97 pid 453942 (not 260987) at G's state.
+
 ## Player 380 (2026-12-20): Champions, Jelek: F13 won (2nd try), F14 won (1st try); two graveyard fights and a patrol won
 
 - Lab `~/gbr/player_lab/p380` (p379's, sed). Folders `p380/f13` (brief, field, foes, the fresh planner's `plan_f13.md`, f1.log;
