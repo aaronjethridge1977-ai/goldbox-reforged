@@ -143,3 +143,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T18:12:11-05:00	p389	champions	won	J9	1st try, round 1: LUNA FB 27,9 on all 5; nobody down	31
 2026-12-20T18:14:45-05:00	p389	champions	won	patrol6	3 baaz 2 bozak at 11,9 (rest broken), 1st try	31
 2026-12-20T18:17:32-05:00	p389	champions	start	J7	8,14 stairs, Sir Karl, without Maya	31
+2026-12-20T18:18:32-05:00	p389	champions	done	J7	no fight with Maya along (ECL 8821: pursuers only if [4C8B]!=1); Maya leaves	31
+2026-12-20T18:22:12-05:00	p389	champions	done	J	Neraka base done: J5-J9, J12, J13, 6 patrols	31
+2026-12-20T18:22:12-05:00	p389	champions	start	K	Neraka Prison, 8,0	31
