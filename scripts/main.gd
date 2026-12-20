@@ -3900,7 +3900,7 @@ func _after_vm() -> void:
 				m.recalculate(_types)
 			_sync_shell()
 			_shop_look()
-			_temple.open(_party, _vm.selected)   # opens on the selected member (combat lane, Combat Chat 7)
+			_temple.open(_party, _vm.selected, _vm.text)   # opens on the selected member (combat lane, Combat Chat 7); the script's text (Champions: Combat 186)
 			_dev_reseed([_temple._rng])
 			return
 		EclVM.State.VAULT:
