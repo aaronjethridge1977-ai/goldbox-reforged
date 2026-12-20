@@ -548,3 +548,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   LEFT = 1), turned 2 -> 5; PgDn on ALWYN asked ATTACK ALLY: YES NO. The line CAN'T GO THERE wasn't caught by the
   strace (the routine prints it, as Curse's). Before: Pool's (no step roll; the movement ended). Not built: Silver's
   magic-user with an active earlier class steps.
+- **The camp's spell list keeps its light** (cast_keeps_light, as Curse's; camp.pas NoncombatCastMenu, menucore.pas
+  MenuVertical, read only). Seen (save J's camp, ENCAMP, TOMAS, MAGIC, CAST): CURE LIGHT WOUNDS (5) cast from row 7:
+  CURE LIGHT WOUNDS (4) still lit; the last RESIST FIRE cast from row 10 (the second level's last): HOLD PERSON (5) lit,
+  the row above. **Both games:** a kept row that is now a level's heading moves the light up (wrapping to the page's
+  bottom row), as the menu's opening step (Inc, then MoveLine up, SkipLabels); ours moved it down (DISPEL MAGIC).
+  Curse's menu is the same code: read, not seen there.

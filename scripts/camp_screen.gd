@@ -1769,10 +1769,20 @@ func _back_to_list() -> void:
 		if GameData.game().get("cast_keeps_light", false) and at >= 0 and not _list.is_empty():
 			_top = top
 			_cursor = clampi(at, 0, _list.size() - 1)
-			while _cursor < _list.size() - 1 and _list[_cursor][1] == 0:
-				_cursor += 1
-			while _cursor > 0 and _list[_cursor][1] == 0:
+			# A kept row that is now a level's heading (the level's last spell cast) moves the light UP, wrapping to the
+			# page's bottom row, as the menu's opening step does (Talonius' Curse and Silver Blades menucore.pas
+			# MenuVertical: Inc then MoveLine up, SkipLabels; read only). DOSBox, Combat Chat 183 (Silver, save J's camp,
+			# TOMAS's last RESIST FIRE cast from row 10, the second level's last): HOLD PERSON (5) lit, the row above;
+			# ours lit DISPEL MAGIC below.
+			var rows := _page_rows()
+			var steps := 0
+			while steps < rows and _list[_cursor][1] == 0:
+				steps += 1
 				_cursor -= 1
+				if _cursor < top:
+					_cursor = top + rows - 1
+				if _cursor > _list.size() - 1:
+					_cursor = _list.size() - 1
 			_top = clampi(_top, maxi(_cursor - _page_rows() + 1, 0), _cursor)
 		_mode = "list"
 		_pick = 0
