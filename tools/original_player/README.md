@@ -12872,6 +12872,29 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 370 (2026-12-20): Champions, Gargath: D11 won (2nd try); D12 lost once, won (2nd try)
+
+- Lab `~/gbr/player_lab/p370` (p369's, sed). Fight folders `p370/d11`, `p370/d12` (briefs, fields, foes, the fresh
+  planners' plans, f/g logs, `f_loss1.txt`, `g_win.txt`).
+- **D11 won at the 2nd try, nobody hurt** (`p370/d11/plan2_d11.md`): the pocket at x28 again; the Wand of Ice Storm at
+  20,12 was **refused at 9 squares** ("no TARGET there"; the aim's exit **ends the member's turn**, as does ABORT SPELL
+  YES); BAND's single-target **Hold Person held the curate** in R2 (BOO's at ~11 squares aimed, so Hold reaches 11);
+  clouds at 26,11 and 26,13, MMs on the held curate; SIR slew three helpless snakes, BAND the curate; TURN turned or
+  destroyed the zombies. 500 platinum, 3 gems, 2 jewelry. Save G.
+- **D12 lost once** (`p370/d12/f_loss1.txt`): **kapaks are unaffected by Sleep (x4), Hold Person (x2) and the cloud**;
+  a kapak's hit paralysed AXEL and the other kapak slew him. The planner's `MEMBER=MELEE want=10;` glued `want` onto
+  the item: the fighters guarded for 60 tool turns (put `want=N` alone after a `;`, or leave it out).
+- **D12 fires only with SEARCH on** (the secret door: SEARCH off, the step into 9,2 met nothing; door save H has it on).
+- **D12 won at the 2nd try, nobody hurt** (`plan2_d12.md`): doorstep BAND's PfE on AXEL, BOO's PfE on MOONSHINE,
+  BAND's Bless (a SPECIAL spell here: whole party, no target); the wand at 24,10 (6 squares): 23 cold to two kapaks
+  (dissolved) and a baaz; AXEL 12 + LUNA's MM killed the third. One baaz fled. AXEL "LOSES HIS WEAPON" again: the
+  long sword re-readied. 45 platinum. Save I.
+- **The wand** now reads WAND OF ICE STORM (fight.py: `USE:WAND OF ICE STORM@AT:X,Y`). Its range is between 6 and 8.
+- **Camp casting:** campcast.py said "no PROTECTION FROM EVIL memorized" (it reads Pools' layout); cast by hand: camp,
+  `to.sh NAME`, `m c`, light the spell, `c`, Up/Down to the target (white name), `s`.
+- **Slots:** G D11 won (12,1); **H D12's door (10,2, rested, SEARCH on)**; **I D12 won (9,2, 17:40; spells spent:
+  MMs, Sleeps, clouds, Holds, PfEs, Bless; the wand fired once (D12); whether D11's refused aim cost a charge is unread)**. DOSBox :97 pid 3513382 at I.
+
 ## Player 369 (2026-12-20): Champions, Gargath: D9 won (2nd try); two patrols won; D11 lost once
 
 - Lab `~/gbr/player_lab/p369` (p368's, sed). New: `mz2.sh NAME SPELL N ...` (memorize from MAGIC's menu: cycles
