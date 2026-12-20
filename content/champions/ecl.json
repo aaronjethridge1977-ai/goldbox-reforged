@@ -1,0 +1,76 @@
+{
+	"_about": "Champions of Krynn's script memory (main chat 269; docs/champions-changes.md section 4, files: the 22 blocks of ECL1-3 decode with Silver Blades' table, no errors; the scripts name cells in Silver Blades' banks): Silver Blades' ecl.json (banks, CLOCK, DIVIDE's remainder, its script rules carried over) with the refresh CALL keyed 0x2E10 (112 uses: Curse's key; Silver Blades 0x2DCB) and Silver Blades' sound key 0xB203 (15 uses). The window's reads (0x7C61 the knight's order, 0x7CC3 steel, 0x7CCD the knight's level) not yet Champions' own: open.",
+	"banks": [
+		{
+			"game": "0x4B00",
+			"engine": "0x4900",
+			"size": "0x400",
+			"what": "the flags (words)"
+		},
+		{
+			"game": "0x7C00",
+			"engine": "0x6B00",
+			"size": "0x400",
+			"what": "the character bank (words)"
+		},
+		{
+			"game": "0x7A00",
+			"engine": "0x9700",
+			"size": "0x200",
+			"what": "the third bank (words)"
+		},
+		{
+			"game": "0x8000",
+			"engine": "0x9900",
+			"size": "0x1E00",
+			"what": "the script (bytes)"
+		}
+	],
+	"ops": {
+		"0x34": [
+			"CLOCK",
+			2,
+			-1
+		]
+	},
+	"calls": {
+		"0x2E10": "0x2C90",
+		"0xB203": "0xBA03"
+	},
+	"divide_remainder": "0x7F3F",
+	"rules": {
+		"refresh_reads_wall_ahead": true,
+		"figure_same_head_not_redrawn": true,
+		"refresh_clears_picture": true,
+		"_about_refresh_clears_picture": "Main chat 263 (DOSBox, the Well's DUCK, ECL1.33 8965-89B1; Talonius' Silver Blades eclvm.pas EclCall, read only): the refresh CALL clears the picture flags when it redraws, so a figure at distance 0 after it draws its picture even with the last head (Curse's keeps them).",
+		"pic_own_disk": true,
+		"encounter_figure_no_picture": true,
+		"return_exits": true,
+		"damage_full_on_save": true,
+		"damage_sets_no_redraw": true,
+		"item_saves_every": true,
+		"rob_item_chance_third": true,
+		"load_char_not_found": true,
+		"window_reads_race": true,
+		"who_keeps_cursor": true,
+		"spell_searches_party": true,
+		"window_spell_slots": true,
+		"load_char_lights_on_dismiss": true,
+		"picture_off_clears_redraw": true,
+		"damage_page_indent": true,
+		"window_reads_curse": true,
+		"window_reads_silver": true,
+		"party_check_silver": true,
+		"_party_check_silver": "PARTY_CHECK by Silver Blades' keys (main chat 259; Talonius' Silver Blades eclvm.pas EclCheckParty, read only; EclVM._party_check_silver): Charisma, the race (found flag), the thief skills, the movement, the class levels with a floor; ours ran Pool's two keys only, so ECL2.49-51's THE DWARF NOTICES never came.",
+		"_window_reads_silver": "Silver Blades' window (main chat 258; Talonius' Silver Blades eclmenu.pas SpecialReadZ1 / SpecialWriteZ1, read only): Charisma 0x19, the race 0x72 in its own numbers, max HP 0x76, the highest level 0xA0, the gems 0xC5 (read and written: the Well's toll), the class levels 0xC9-0xD0, current HP 0x119 (read and written), the status 0x100 as a code (1 okay, 2 gone, 3 dead, 4 dying, 5 unconscious, 6 fled, 7 stone; a write of 1 revives, others nothing); silver 0xBD, electrum 0xBF.",
+		"window_writes_name": true,
+		"damage_lights_current": true,
+		"exit_keeps_list": true,
+		"script_bank_cleared": true,
+		"award_experience": true,
+		"_about_award_experience": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclAwardExperience, read only; files: 40 uses, ECL1.34, ECL2.49-66, ECL3.81-98): 0x41's first operand picks the whole party (not 0) or the current member (0), the second is a total (a word); each member's share is the total divided by its non-zero class levels (cleric to thief), added only while the member is in play (record 0x10D, the enabled byte); first 'Congratulations the party gains experience!' (or 'Congratulations <name> gains experience!') in the text box, cleared first, then a pause at the game speed (PauseOnly, as DELAY). Not yet seen in DOSBox. Pool and Curse decode 0x41 and only note it.",
+		"damage_rolls_per_member": true,
+		"_about_damage_rolls_per_member": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclDamage, read only): no roll before the branch: a member is picked first (not the whole party), then the whole party's form rolls once a member before its save, the single forms once, the volley once an attack before its target and d20. Curse rolls once for the whole party, first. Not yet seen in DOSBox."
+	},
+	"press_text": "PRESS BUTTON OR RETURN TO CONTINUE."
+}

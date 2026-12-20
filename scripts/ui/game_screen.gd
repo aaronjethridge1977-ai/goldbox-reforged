@@ -44,6 +44,10 @@ const FRAME_SIZE := 306
 static var _fixed := {}
 ## The fixed frame's cells drawn since clear(): cell -> [across, inner].
 var _fixed_cells := {}
+## Champions' moons on the top bar (game.json "moons"; main chat 269): each moon's disc at its column, the symbol its
+## base plus the phase cell (0 new, 1 waxing, 2 full, 3 waning), the bar's ends beside it. read_cell (main sets it:
+## the script machine's byte at an address) gives the phases live, so a rest's new day shows on the camp's next draw.
+static var read_cell := Callable()
 
 var img: Image
 ## Mouse (MouseInput): each menu word drawn since the last clear(): [row, first col, last col, text, hot letter].
@@ -254,6 +258,8 @@ func tile(col: int, row: int, index: int) -> void:
 		var cell := Vector2i(col, row)
 		_fixed_cells[cell] = [index != 21, _drawing_inner]
 		_fixed_put(cell)
+		if row == 0 and index == 22 and not combat_frame:
+			_moon_put(cell)
 		# A cell across changes the ends of the uprights above and below it.
 		for d in [Vector2i(0, -1), Vector2i(0, 1)]:
 			if _fixed_cells.has(cell + d) and not _fixed_cells[cell + d][0]:
@@ -307,6 +313,33 @@ func fixed_side(col: int, row: int) -> void:
 		return
 	img.fill_rect(Rect2i(col * 8, row * 8, 8, 8), EGA[0])
 	img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), Vector2i(col * 8, row * 8))
+
+
+## A moon's disc or the bar's end beside it on the top bar (see read_cell), over the bar just drawn; no moons, nothing.
+## DOSBox (main chat 268's 42 days at Throtl's inn, data/c268/krynn/klab/days): the discs at x 64, 152 and 240 are
+## Solinari's (white, 286-289), Lunitari's (red, 282-285) and Nuitari's (blue, 290-293) symbols, base + phase, on 41 of
+## the 42 days (day 9, the day Solinari's phase turned, still showed the waning disc: open).
+func _moon_put(cell: Vector2i) -> void:
+	var m: Dictionary = GameData.game().get("moons", {})
+	if m.is_empty():
+		return
+	var cols: Array = m.get("cols", [])
+	for i in cols.size():
+		var c := int(cols[i])
+		var index := -1
+		if cell.x == c - 1:
+			index = int(m.get("bar_right_end", 0)) - 256
+		elif cell.x == c + 1:
+			index = int(m.get("bar_left_end", 0)) - 256
+		elif cell.x == c:
+			var phase := 2
+			if read_cell.is_valid():
+				phase = int(read_cell.call(String(m.cells[i]).hex_to_int())) & 3
+			index = int(m.symbols[i]) - 256 + phase
+		if index < 0 or index >= _tiles.size():
+			continue
+		img.fill_rect(Rect2i(cell * 8, Vector2i(8, 8)), EGA[0])
+		img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), cell * 8)
 
 
 ## The fixed frame's symbol for a cell (see _fixed), drawn over black.

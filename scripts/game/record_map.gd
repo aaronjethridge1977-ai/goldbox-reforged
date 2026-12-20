@@ -127,7 +127,14 @@ static func from_engine(d: PackedByteArray, raw: PackedByteArray, packed: Array 
 			if e + i < d.size() and g + i < out.size():
 				out[g + i] = d[e + i]
 	for v in _table.get("values", []):
-		_renumber(out, String(v[2]).hex_to_int(), v[3], false)
+		var g := String(v[2]).hex_to_int()
+		var e := String(v[1]).hex_to_int()
+		# Two of the game's numbers on one of the engine's (Champions' two elves and two dwarves, main chat 269): the
+		# record's own byte stays when it still maps to the engine's number.
+		if g < raw.size() and e < d.size() and int(v[3].get(str(raw[g]), -1)) == d[e]:
+			out[g] = raw[g]
+			continue
+		_renumber(out, g, v[3], false)
 	return out
 
 

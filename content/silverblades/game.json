@@ -13,7 +13,7 @@
 	"known_copies": {"42a071097af9891eedcfcd46851cb6c9 b6795a4a5c9250c4bb5d78e77306c798": "GOG"},
 	"folder": "Secret of the Silver Blades",
 	"marker": "SOUND.DAX",
-	"marker_not": "GEO4.DAX",
+	"marker_not": ["GEO4.DAX", "KRYNN.CFG", "DKK.CFG"],
 	"big_pictures": {"from": 112, "_about": "PICTURE 112 and up is a full-screen picture from BIGPIC<disk> (BIGPIC1 112-113, BIGPIC2 114 and 119, BIGPIC3 115-118), drawn across the top as Curse's 120 and up (main chat 264; Talonius' Silver Blades eclvm.pas EclPicture, read only; DOSBox, save G: ECL1.32 B082 PICTURE 113, the mineshaft, with DO YOU GO INTO THE MINE?, lab data/c264/st264 g2). No overland: Curse's overland settings stay off."},
 	"font_file": "8X8D5.DAX",
 	"monster_file": 1, "monster_item_size": 63, "_monster_file": "Monsters from MON1CHA, MON1SPC and MON1ITM whatever the disk (main chat 258; Talonius' Silver Blades saveload.pas, read only; only MON1 ships): 439-byte records (RecordMap moves them as a member's), MON1ITM's items Curse's 63 bytes (the saves' are 67). PartyMember.load_monster.",

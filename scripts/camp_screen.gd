@@ -96,6 +96,11 @@ static func _alter_items() -> Array:
 func _difficulty_cell() -> int:
 	var dc := String(GameData.game().get("difficulty", {}).get("cell", ""))
 	return dc.hex_to_int() if dc != "" and vm != null else -1
+
+
+## The cell's value for NOVICE (game.json difficulty.base: Silver Blades' 0, Champions' 1, main chat 269).
+static func difficulty_base() -> int:
+	return int(GameData.game().get("difficulty", {}).get("base", 0))
 const SAVE_LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 ## The rest menu: [text, column, hot letter's place in the text].
 ## Pool's; a game's own comes from game.json camp_rest.menu, [text, column, hot letter's place, role] (_rest_table).
@@ -2355,7 +2360,7 @@ func _act(choice: String) -> void:
 				"LEVEL":
 					var cell := _difficulty_cell()
 					if cell >= 0:
-						_pick = clampi(vm.read_var(cell) & 0xFF, 0, 4)
+						_pick = clampi((vm.read_var(cell) & 0xFF) - difficulty_base(), 0, 4)
 						EclVM.menu_hl = _pick
 						_mode = "level"
 						_refresh()
@@ -2406,7 +2411,7 @@ func _act(choice: String) -> void:
 			var words: Array = GameData.game().get("difficulty", {}).get("menu", [])
 			var lv := words.find(choice)
 			if lv >= 0 and _difficulty_cell() >= 0:
-				vm.write_var(_difficulty_cell(), lv)
+				vm.write_var(_difficulty_cell(), lv + difficulty_base())
 			if lv >= 0:
 				_alter_menu()
 				return
