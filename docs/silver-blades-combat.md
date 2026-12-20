@@ -591,6 +591,13 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   Curse's. In a fight Silver's OOPS! also ends the turn and the scroll then loses the spell (UseItem's done after
   EndActions): not built. The cleric's own-scroll read test (slot 12) never holds in Silver (slot 10): its cleric
   scrolls must be read like any other; ours' scroll_read tests the same slot, so the same.
+- **A combat-only item's USE outside a fight** (item_use uses_first, whole_box; viewchar.pas UseItem, magic.pas
+  CastSpell, read only). Seen (save J, TOMAS's readied NECKLACE; film nk at 30 fps, frames 71-77): TOMAS / USES AN IT..
+  typed (72), USES AN ITEM and NECKLACE held 73-75, then rows 17-22 cleared and THAT ITEM / IS A COMBAT-ONLY ITEM...
+  green on rows 19-20, USE IT? YES NO with NO lit; NO and YES (film nky) both leave USE lit; the item box keeps its
+  frame (no bar at row 16; GARRET's potion the same). Knock's item says IS ONLY USEFUL ON LOCKED DOORS. (read only).
+  Before: ours asked first, in yellow on row 21, drew Pool's bar, and lit READY after YES. Curse's routines read the
+  same (not seen there; Curse unchanged).
 - **Silver's stale "current effect" gates magic resistance** (resistance_needs_effect; fxengine.pas CheckSpellResistance,
   AddEffectWithMessage, effhndlr.pas NullifyAttack, read only): ours keeps one byte for the session
   (SpecialAffects.last_effect), set by every effect a spell or handler adds (SpellCaster.add_affect / raise_affect, the
