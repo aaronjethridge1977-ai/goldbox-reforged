@@ -12872,6 +12872,32 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 369 (2026-12-20): Champions, Gargath: D9 won (2nd try); two patrols won; D11 lost once
+
+- Lab `~/gbr/player_lab/p369` (p368's, sed). New: `mz2.sh NAME SPELL N ...` (memorize from MAGIC's menu: cycles
+  members with `Down m`, leaves a full member's TO MEMORIZE list, confirms YES). Fight folders `p369/d9`, `p369/pat1`,
+  `p369/pat2`, `p369/d11` (brief, field, foes, the fresh planners' plans, logs).
+- **D9 won at the 2nd try** (fresh planner `p369/d9/plan2_d9.md`): MOONSHINE's Stinking Cloud at 26,13 (kapak F, baaz
+  B), LUNA's Sleep at 24,12, BOO's PfE on MOONSHINE, `--hold all`; a kapak's hit **paralysed SIR again** (he lived: the
+  last kapak died to AXEL first). 50 steel; "SIR LOIN HAS FOUND A SECRET DOOR TO THE NORTH". **A baaz's "LOSES HIS
+  WEAPON" only unreadies it**: the sword is back in the pack after the fight (READY it again).
+- **Gargath's map, the rest** (*code*, ECL2 48's 0-based dispatch, event ids from GEO; walk.py): 8,5 (31) secret door
+  east; **9,2 (32) D12** ("DRACONIANS POUR THROUGH THE DOOR!": 4 baaz, 3 kapaks); 8,1 (33) secret door west; **5,0 (34)
+  D14** (4 baaz, 5 elvish killers); **12,1 (43) D11** (7 zombies, 3 giant snakes, an elvish curate; 500 steel, gems,
+  jewelry); **4,0 (45) D15** the Keep's gate (4 kapaks, 3 baaz, 4 thaumaturgists, 2 elvish rogues); 6,12 / 8,12 signs.
+  **walk.py needs `--special ""` in Champions** (its SPECIAL table has no champions entry; the default 5,10 treats the
+  doors, code 10, as walls: NO ROUTE). D11's door: 13,1 (from 8,5: E N E E N E N E E N).
+- **Rest in Gargath:** a rest at 14,2 broke after 2h15 (5 baaz, 3 kapaks: won). The broken rest **drops every
+  member's memorize queue**: queue again before the next rest. FIX then healed and re-learned in 2:30.
+- **fight.py: a member named MELEE walks even under `--hold all`** (SIR walked into our own cloud, coughing); name
+  fighters HOLD while clouds stand.
+- **Patrol at 14,2:** 4 ogres, 3 evil fighters, 2 thaumaturgists: MM x2 (both on one thaumaturgist), Holds, a cloud at
+  27,11; a Lightning Bolt hit BOO (10); one thaumaturgist fled. Won, nobody down.
+- **D11 lost once** (fresh planner `p369/d11/plan_d11.md`, `f_loss1.txt`): the pocket at x28 (wall 28,11, row 15) held;
+  a snake slain, two coughing, six zombies turned; then **the curate's Hold Person held AXEL and LUNA** and the curate
+  walked to 27,11 and slew AXEL. Reloaded F. Next try: the curate first (card 5).
+- **Slots:** **E 11,12 rested after D9**; **F D11's door (13,1, rested, full)**; J D9 won; G-I as 368.
+
 ## Player 368 (2026-12-20): Champions, Gargath: D7 won (1st start); three patrols; D9 lost once
 
 - Lab `~/gbr/player_lab/p368` (p367's, sed). New: `mz.sh` (memorize; unreliable: the member's Down only registers
