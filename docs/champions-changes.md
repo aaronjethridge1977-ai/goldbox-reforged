@@ -74,6 +74,16 @@ eng's slots and put back (lab `krynn/klab/tr274`: `prevA`, `prevB`, `prevF`, `en
   Base's indoor 10 dark red as the original (10,12, 15,7, 8,13); ours had light red.
 - **The old ogre (15,7, YES), the journal 24 line, the manor guards (8,13: ATTACK RETREAT GREET; GREET with the sign:
   'THE OTHERS ARE GATHERED IN THE NORTH ROOMS ...')** equal (ours met a random patrol at 14,11 on the way: GREET passed).
+- **The second outpost (the Player's p387 A at the inn):** COMMANDANT: I AM SIR MATHIAS ... KIDNAPPED ...; MAYA RUSHES
+  UP ... DO YOU GO WITH HER? YES NO (Enter took YES); YOU RUSH OUT ... NERAKA; MAYA LEADS YOU TO THE TOWN OF NERAKA;
+  WINDING THROUGH THE RUINS ... (15,7 W, ECL2 block 64) equal but Maya's blink frame and our automap box.
+- **Camp VIEW TRADE of coins (the Player's p387 I on the overland):** fixed (game.json `menus.trade_to_keeps_lit`,
+  `menus.trade_says_overloaded`, `sheet_coin_pick_pad`; character_sheet.gd): TRADE TO? keeps the shared light (EXIT lit:
+  Enter went back to the sheet; ours lit SELECT, Pool's); SIR LOIN's 2524 steel to LUNA TICK: OVERLOADED alone on row 24
+  for about 0.2 s, the coins unlit (ours refused silently, Pool's); the coin pick's counts left-aligned from column 34
+  (STEEL 2524, GEMS 2, BOO BEGONE's STEEL 830; ours right-aligned). Fixed (party_member.gd): the age is the record's word
+  (BOO BEGONE 290 YEARS; ours showed the low byte, 34; Pool's creation already wrote a word). Each frame equal after but
+  the sheet's race and class lines (QUALINESTI ELF, MAJERE CLERIC: not built, known-differences).
 - **The meeting (8,6, the Player's F after H15):** YOU HAVE ENTERED A LARGE MEETING ROOM ... ATTACK LEAVE GREET; GREET:
   'I AM GRAVNAK ...' ATTACK FLEE TELL ABOUT ASSASSINS; TELL: WHEN YOU REVEAL THE EVIDENCE ... A MELEE ENSUES. equal but
   our automap box. The melee's screen: Combat's (ground, tables, placement; board Requests, main 272 → combat).
