@@ -470,3 +470,10 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   READY, USE on his Potion): his effects [(42, 5, 10)] -> [], no dice, no line (c182pos.log 429.71-441.04); the second
   look is the routine. Ours (combat182/proj ps182.gd): [42] -> [], no line; unslowed: [39], IS HASTENED. Before: ours
   skipped a slowed drinker in every game, Slow kept. Pool's and Curse's IS CURED are read, not seen.
+- **A fled party leaves its fallen** (fled_removes_fallen, as Curse's: postcbt.pas DetermineCombatResults is Curse's
+  line for line): the members who ran come back OKAY, every other member is removed. Seen (save J's commander fight;
+  combat182/fledpoke.py: GARRET, DURGIN, KELVAN, ALWYN poked RUNNING, TOMAS and NESSA unconscious, then KELVAN's GUARD):
+  THE PARTY HAS FLED. / EACH CHARACTER RECEIVES 0 EXPERIENCE POINTS. (combat177/op/c182fl1.png), then the roster of
+  four, GARRET -2 86, DURGIN 0 20, KELVAN -1 74, ALWYN -1 66 (c182fl2.png; the creature list the same, all OKAY).
+  Before: Silver kept the fallen (Pool's).
+- **Magic resistance's 91 and 82 kept** (CheckSpellResistance leaves those two effects on when it cancels): not built.
