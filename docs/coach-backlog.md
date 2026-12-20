@@ -20,3 +20,5 @@ Work them after Jeremy's efficiency items (docs/efficiency.md), ranked by usage 
 - 2026-12-19 13:41 · Lead · **Lead notes can land in a sub-agent** (Player 341: the W15 edit order was delivered to its planner sub-agent, which relayed it late). The Lead's hook (~/gbr/lead/hooks/ceiling.py) is the Lead's to fix: noted here so the Coach knows when a Player run seems to ignore a note. · Lead's item
 
 - 2026-12-19 14:23 · Lead · **fight.py's MELEE fallback walks spent casters into the enemy** (Player 342, Bjorn's Hold door room try 1: ANNA, out of planned spells, walked through a wall gap into 3 masters and went down). The fallback for a caster with nothing planned should be GUARD (or stay), not melee-walk. Pairs with the fallback-aim item above. · open
+
+- 2026-12-19 22:30 · Lead · **walk.py should avoid unfought set-fight squares by default** (Player 354, Champions: a route crossed A16 at 3,9 and started the ambush unplanned and unsaved). A per-game list of set-fight squares (from the area's script or the Cluebook) that walk.py avoids unless told. · open
