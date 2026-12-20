@@ -541,3 +541,10 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   straight horizontal missile by the trooper; a 60 fps take caught no flight frame; the second look is the routine.
 - **The missile sounds by Silver's types** (keys42's speaker): not built; Silver's note table offset in START.EXE is
   unknown and wants a capture.
+- **step_morale and step_dearer_refused as Curse's** (keys42's "as Curse" fight group; combatai.pas AiMoveStep,
+  combat.pas, read only). Seen (save J's commander fight): a d100 at 0x0d906 before each foe's step (c183scf1.log D358
+  before a BC VETERAN's MOVE LEFT = 6; c183dt.log D312-D315 before a trooper's 9 -> 5); NESSA's movement poked to 2
+  (combat183/mvpoke.py, the combat record's +6), End (south-west, cost 3): she stayed at 23,11 with 2 (MOVE/ATTACK, MOVE
+  LEFT = 1), turned 2 -> 5; PgDn on ALWYN asked ATTACK ALLY: YES NO. The line CAN'T GO THERE wasn't caught by the
+  strace (the routine prints it, as Curse's). Before: Pool's (no step roll; the movement ended). Not built: Silver's
+  magic-user with an active earlier class steps.
