@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 382 (2026-12-20): Champions: BAND, BOO trained C6; the Tomb (G) found at overland 11,3; Honor and Fear passed
+
+- Lab `~/gbr/player_lab/p382` (p381's, sed). Folders `p382/w1` (the overland fight), `p382/tomb` (`map.txt` the tomb's GEO
+  map with event ids, `b67_ECL2.txt` its ECL: ECL2 block 67, `walk.log`). Saves in `p382/saves`.
+- **Hall:** TRAIN offered only **BAND and BOO: C6** (59 HP each; one new 3rd-level slot: both took **Dispel Magic**). SIR
+  (43,614, Rose 4), AXEL (44,407, F6), MOONSHINE (48,835) and LUNA (48,230) not due (MU6 is 55,000). Inn: REST 6:45, FIX; slot F.
+- **Overland 2,2: a hill giant and 7 goblins** (random). fight.py stalled (garbage figure records 15-18; AXEL "stuck in
+  MOVE/ATTACK"); **the game's AUTO finished it** (488 XP each, nobody hurt) but **AUTO readied bows and slings and unreadied
+  the shields** (SIR, BAND, BOO): re-readied by hand in camp (a bow must be unreadied before the sword takes).
+- **The Tomb is at overland 11,3** (unmarked on the map; "YOU ARE NEAR AN ANCIENT TOMB"). Entry 7,7 (also the exit).
+  **Map values = the Cluebook's numbers** (1 7,7; 3 11,12; 4 12,13; 5 9,13; 7 12,15; 8 13,15; 9 9,8; 10 9,11; 12 14,10;
+  15 14,5; 16 9,4; 17 10,4; 19 13,1; 20 14,3; 22 9,2; 23-27 treasure rooms; 28 1,8; 30 4,10; 33 3,15; 36 1,12).
+  **The knowledge questions (4, 5) have no answer menu:** the game asks WHO WILL ANSWER and passes a knight ([7D00]=1).
+  **Minion 3 lets the party by when [4C9A] = 3** (+1 each for Honor at 22, Fear at 15, Battle at 36): the treasure rooms
+  aren't needed (skipped).
+- **Honor:** 10,4 MONEY ("YOUR MONEY DISAPPEARS": the party had ~1,300 steel); 14,3 RIGHT: Long Sword +5 taken; 9,2 (walk
+  with `--avoid 13,1`) YES: passed. **Fear:** 9,11 SIR -31 (30 left), 14,10 SIR -29 (1 left), 14,5 healed to 61: passed.
+  walk.py stops on the "footfalls" texts (10,10): step once by hand and walk again.
+- **Slots:** **D the tomb 7,7 (entry), Honor and Fear passed, full HP and spells (camp menu)**; E overland 11,3 (door, before
+  entering); F the outpost trained and rested. DOSBox :97 pid 453942 at D's state. Next: the Test of Battle (30 skeletal
+  knights at 4,10: roof halves HP first; 33 vermin 3,15; 36 four undead dragons 1,12), a planner for 30 and 36.
+
 ## Player 381 (2026-12-20): Champions, Jelek done: F16 (all 8 graveyard squares, 6 this run) won, nobody dead; out to the second outpost
 
 - Lab `~/gbr/player_lab/p381` (p380's, sed). Folders `p381/g1-g6` (graveyard fights: walk.log, f1.log), `p381/out` (the walk out).
