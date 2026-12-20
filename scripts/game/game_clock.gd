@@ -30,14 +30,36 @@ static func advance(vm: EclVM, slot: int, amount: int) -> int:
 	for i in 7:
 		v.append(vm.read_byte(BASE + i))
 	v[slot] += amount
+	var days := 0
 	for i in 6:
 		while v[i] >= SCALES[i]:
 			v[i] -= SCALES[i]
 			v[i + 1] += 1
+			if i == HOUR:
+				days += 1
 	v[6] %= 256
 	for i in 7:
 		vm.write_byte(BASE + i, v[i])
+	if days > 0:
+		_moons_turn(vm, days)
 	return minutes_in(slot, amount)
+
+
+## Champions' moons (main chat 269; game.json moons "days", "day_cells"; docs/champions-changes.md Research 2, DOSBox, 45
+## days rested in Throtl's inn): each moon's day count goes up at each new day and at its phase's length (Solinari 9,
+## Lunitari 2, Nuitari 7) goes back to 0 as the phase (0 new, 1 waxing, 2 full, 3 waning) turns to the next.
+static func _moons_turn(vm: EclVM, days: int) -> void:
+	var m: Dictionary = GameData.game().get("moons", {})
+	var lens: Array = m.get("days", [])
+	var counts: Array = m.get("day_cells", [])
+	var phases: Array = m.get("cells", [])
+	for i in mini(lens.size(), mini(counts.size(), phases.size())):
+		var at := String(counts[i]).hex_to_int()
+		var ph := String(phases[i]).hex_to_int()
+		var n := vm.read_byte(at) + days
+		var turns := n / int(lens[i])
+		vm.write_byte(at, n % int(lens[i]))
+		vm.write_byte(ph, (vm.read_byte(ph) + turns) & 3)
 
 
 ## How many minutes `amount` of counter `slot` makes (tenths of a minute count as none).

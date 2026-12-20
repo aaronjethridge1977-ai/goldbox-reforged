@@ -633,7 +633,7 @@ func _new_game() -> void:
 ## after loading a game not yet begun show the phases (DOSBox, the Champions lab: all three full at the start menu and
 ## for the shipped save A); ours' machine is empty until a game starts.
 func _moons_from(s: PackedByteArray) -> void:
-	var cells: Array = GameData.game().get("moons", {}).get("cells", [])
+	var cells: Array = GameData.game().get("moons", {}).get("cells", []) + GameData.game().get("moons", {}).get("day_cells", [])
 	var start: Dictionary = GameData.game().get("new_game", {}).get("cells", {})
 	for c in cells:
 		var a := String(c).hex_to_int()
