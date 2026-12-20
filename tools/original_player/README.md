@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 368 (2026-12-20): Champions, Gargath: D7 won (1st start); three patrols; D9 lost once
+
+- Lab `~/gbr/player_lab/p368` (p367's, sed). New: `mz.sh` (memorize; unreliable: the member's Down only registers
+  sent with the next key in one k.py call, `Down m`; do it by hand). Fight folders `p368/d7`, `p368/d9` (brief, foes,
+  field, the fresh planner's plan, logs).
+- **Gargath's event squares** (*code*, ECL2 48: the square's event id (info & 63) indexes the step ON_GOTO from 0, so
+  367's list was off by two): **tavern 5,12** (event 38), **officers D7 13,6** (40), D9 draconian wall 7-8,7 (30), inn 8,10
+  (36), its room 6,10 (37), the Trencher sign 6,12; 7,6 (42) does nothing.
+- **Tavern:** WANNA DRINK? YES: "TAVERN TALE 56" (a journal number; up to 7 tales). The unit number is the script's own
+  comparison at the officers (read it from the ECL dump; never in the repo).
+- **D7:** MAKE UP A UNIT, the number, SIT (dinner), ATTACK: the script sets surprise either way. 3 evil fighters,
+  2 thaumaturgists (M5, 13 HP), 2 elvish curates (C5, 20 HP). Clouds at 28,13 and 26,13 (all seven), Holds on the
+  thaumaturgists, one blow each, `--hold all`: won with no damage. Journal 23 (the Keep's entrance). Plate Mail (5,000)
+  and Gauntlets (15,000) taken; the rest left.
+- **Patrols** (each walk met one): 5 elvish killers + 3 evil fighters (clouds, Holds: won); 5 evil fighters + 2
+  thaumaturgists (a Lightning Bolt: LUNA 20, BAND 10; a Hold on AXEL; **AXEL walked into our cloud and was slain:
+  reload**; won on the retry with `--hold all`); 3 ghouls, 4 zombies, an elvish curate (TURN, melee: won clean).
+- **D9 (8,7, FIGHT):** 4 baaz (L2 9 HP), 3 kapaks (L3 14 HP). Bless, two Sleeps (3 asleep, "BAAZ IS UNAFFECTED"),
+  a kapak's hit **paralysed SIR** and a kapak slew him. Loss 1 of 2. Next try: clouds and MM on the kapaks first.
+- **Copy word #9** ("GETTING STARTED QUICKLY", page 1) is in the lab's list (Manual.pdf in the game folder).
+- **Slots:** E 11,12 rested; F, G the D7 door; H D7 won; **I D9's door (11,12 rested, 18:58)**.
+
 ## Player 367 (2026-12-20): Champions: the second outpost; Gargath D1 won (1st start); D2 followed; a patrol won
 
 - Lab `~/gbr/player_lab/p367` (p366's, sed). New: `ovp.py` (the overland square: ECL vars 0x4BC3/0x4BC4 via
