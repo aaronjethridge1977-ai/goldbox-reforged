@@ -446,3 +446,20 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   Before: Silver ran Pool's (18/xx, at most 18/100 from level 6) and IS STRONGER.
 - **Read, not built: the Potion of Speed on a slowed figure** takes off Slow instead of hasting (magic.pas
   SpellPotionOfSpeed); ours skips a slowed drinker (combat_spells.gd case 57). Wants its line seen in DOSBox first.
+
+## 12. Combat Chat 182 (2026-12-19): magic resistance
+
+- **Magic resistance is the record's byte 0x1A5** (game.json magic_resistance_byte 421; special_affects.gd
+  record_resistance; fxengine.pas CheckSpellResistance, read only). Silver's condition 6 and 9 lists hold no 105 or 106,
+  so the Pool / Curse effects resist nothing there; the byte does: with it not 0, a d100 at or under the byte + 5 x
+  (11 - the acting figure's caster level; 6 for no caster levels), in a byte (original-bugs S3), cancels a spell's
+  damage (no line) or the effect being added (IS UNAFFECTED). It's drawn after the save and the damage dice, first
+  among the damage handlers, as Curse's. MON1's bytes: the DRIDER 15, the LIZARD KING 20, every other 0 (181's
+  mr181.gd). Seen (combat177/olab, save J's commander fight, spell.sh SP=15, every BC TROOPER's byte poked; strace
+  c182scmm1.log): NESSA's Magic Missile at 50: six d4, then D260 d100 3 at 0x3602c, the trooper kept 10 HP; at 100:
+  D412 d100 56, kept 10; Hold Monsters at 100 on two troopers: each failed its save, then D528 18 and D530 84, and
+  both moved at their turns. A first cast at 100 drew no d100 and did no damage (D115-D120 then D121, the trooper
+  kept 46): not explained (not a globe: the troopers' effect lists were empty); possibly the stale pending-effect
+  global the routine tests first, which ours takes as always set. Ours (combat182/proj mr182.gd): the DRIDER resists
+  at 15 or less against level 11, 40 or less against a monster (6); Slay Living's own check is left out (Silver's
+  passes no magic bit). Before: none for Silver's monsters, and Pool's 105 / 106 rule on any figure holding them.

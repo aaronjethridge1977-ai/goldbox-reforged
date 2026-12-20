@@ -425,6 +425,9 @@ static func own_base() -> int:
 ## breath) as against an 11th-level caster, the base.
 static func magic_resists(m: PartyMember, spell_level: int, roll_d100: Callable,
 		caster_level: int = -1) -> bool:
+	var rb := record_resistance()
+	if rb >= 0:
+		return _record_resists(m, rb, roll_d100, caster_level)
 	var curse := curse_magic_resistance()
 	for pair in [[0x69, 50], [0x6A, 15]]:
 		if m.has_affect(pair[0]):
@@ -454,6 +457,31 @@ static func magic_resists(m: PartyMember, spell_level: int, roll_d100: Callable,
 ## brought to 0 prints no line (fxengine.pas InflictNonWeaponDamage).
 static func curse_magic_resistance() -> bool:
 	return bool(GameData.game().get("curse_magic_resistance", false))
+
+
+## Silver Blades' magic resistance (content game.json "magic_resistance_byte": the record's byte 0x1A5; Talonius' Silver
+## Blades fxengine.pas CheckSpellResistance, read only; Combat Chat 182): a byte of the creature's record, not an
+## effect (Silver's condition 6 and 9 lists hold no 105 or 106), so ours read none for Silver's monsters before (the
+## DRIDER 15, the LIZARD KING 20). With the byte not 0: a d100 at or under the byte + 5 x (11 - the acting figure's
+## caster level; 6 for a figure with no caster levels) in a byte cancels the damage (no line) or the effect being
+## added (IS UNAFFECTED); drawn after the save and the damage dice, first among the damage handlers, as Curse's. DOSBox
+## (combat177/olab, save J's commander fight, a BC TROOPER's byte poked; c182scmm1.log): NESSA's Magic Missile at 50:
+## D260 d100 3 at 0x3602c, no damage; at 100: D412 56, none; Hold Monsters at 100: a failed save, then D528 18 and D530
+## 84, neither held. -1: the game has no such byte.
+static func record_resistance() -> int:
+	return int(GameData.game().get("magic_resistance_byte", -1))
+
+
+static func _record_resists(m: PartyMember, off: int, roll_d100: Callable, caster_level: int) -> bool:
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var gate: int = rec[off] if rec.size() > off else 0
+	if gate == 0:
+		return false
+	var lvl := caster_level if caster_level >= 0 else 6
+	var chance: int = (gate + 5 * (11 - lvl)) & 0xFF
+	if not OriginalBugs.on():
+		chance = clampi(gate + 5 * (11 - lvl), 0, 100)
+	return int(roll_d100.call()) <= chance
 
 
 ## Flame Tongue (effect 6, both games: Talonius' Pool v1.3 and Curse effhndlr.pas EffFlameTongue, read only): to hit
