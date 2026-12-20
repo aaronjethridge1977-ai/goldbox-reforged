@@ -268,6 +268,8 @@
 		]
 	},
 	"_temple": "Silver Blades' temple (main chat 269): the plain menu HEAL VIEW POOL APPRAISE EXIT, opening on the shared light (DOSBox, the Champions lab: TEMPLE, the second word, opens on VIEW). Its cure list and prices as Silver Blades' (free) until seen: open. The original also keeps the script's text there (row 17); ours' temple clears it (Combat's temple_screen.gd).",
+	"move_mode": true,
+	"_move_mode": "Silver Blades' walking menu and move mode (main chat 269, DOSBox: the Player's p351 save G in Throtl, 7,14 N: MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; the arrows step only after MOVE).",
 	"overland_walk": {"flag": "0x4AF7", "x": "0x49C3", "y": "0x49C4", "heading": "0x49EA", "max_x": 37, "max_y": 14, "hours": 12},
 	"_overland_walk": "The map of the lands (main chat 269, DOSBox; main.gd _kov_step): while the flag (game 0x4CF7) isn't 0 and the 3D view is off, the walking menu is MOVE ENCAMP, MOVE's EXIT; an arrow writes the step's heading (game 0x4BEA: 0 N, 2 E, 4 S, 6 W) and runs the on-move on the square the party stands on; unless it refused (255 in 0x7EC9) the party's cell (game 0x4BC3, 0x4BC4) moves one square and 12 hours pass; then the square's event, refused or not. The edges (max_x, max_y: the picture's 38 x 15 cells) not tried in DOSBox: open.",
 	"map_127_none": true,
