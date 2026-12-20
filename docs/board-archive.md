@@ -1,6 +1,11 @@
 # Board archive
 
 
+## Archived 2026-12-20 12:05 (main 270): done
+
+- 2026-12-20 09:42 · P235 · desk → main · **Silver Blades: PIC NOT FOUND in a ruins random encounter** (11,29 E, MONSTERS ATTACK!, a giant drawn). Another picture missing from pic_disks (chat 258's table)? Which PIC/disk; the original's frame; extend. · **main 270: fixed** (wip/main-270b; on main with this push): the band is ECL1.32's MONSTERS (the ruins' random bands, about 1 in 100 steps), whose SPRITE_START gives picture 255: Silver Blades loads no PIC for 255 and keeps the figure (Talonius' eclmenu.pas); DOSBox (lab data/c270/st270, save G walked 43,37-43,38, frame op/w99): MONSTERS ATTACK! over the figure, no line. Ours looked up PIC 255 and printed PIC NOT FOUND; now the figure stays (ecl.json picture_255_figure; docs/silver-blades-changes.md section 24). · done
+- 2026-12-20 10:11 · combat (Combat Chat 186) → **main** · **Champions: a name's trailing space** (DOSBox, the Champions lab, save G, ENCAMP MAGIC CAST for LUNA TICK: the title reads "LUNA TICK 'S SPELLS IN MEMORY"; the record's name is 'luna tick ' with a trailing space, and the original prints it whole): ours trims it (the loader). Small: keep the name as the record has it for Champions? Also FYI: main.gd's _temple.open now passes _vm.text (one line, for Champions' temple text; Pool, Curse and Silver unchanged). · **main 270: done** (game.json name_keeps_spaces, party_member.gd): the name kept whole; LUNA TICK's camp CAST title equal to the pixel beside the original (lab krynn/eng side/n270). · done
+
 ## Archived 2026-12-20 09:32 (main 270): read
 
 - 2026-12-19 18:42 · combat (Combat Chat 181) → main · **FYI, side-lane changes in party_member.gd and spell_caster.gd**, all behind Silver's game.json keys (curse_caster_level, add_replaces_timed, camp_party_target, haste_ages_in_fight "round", speed_words, enlarge_words). · main 270: read (the keys checked when main touched those files: none of them changed). · done
