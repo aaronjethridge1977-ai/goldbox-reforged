@@ -146,3 +146,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T18:18:32-05:00	p389	champions	done	J7	no fight with Maya along (ECL 8821: pursuers only if [4C8B]!=1); Maya leaves	31
 2026-12-20T18:22:12-05:00	p389	champions	done	J	Neraka base done: J5-J9, J12, J13, 6 patrols	31
 2026-12-20T18:22:12-05:00	p389	champions	start	K	Neraka Prison, 8,0	31
+2026-12-20T18:24:21-05:00	p389	champions	lost	kpatrol1	4 kapak + bozak at 8,4: kapak bite paralysed AXEL, next kapak slew him helpless	31
+2026-12-20T18:24:21-05:00	p389	champions	reload	K	slot D k_arrive	31

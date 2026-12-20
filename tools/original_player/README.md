@@ -12872,6 +12872,31 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 389 (2026-12-20): Champions: J8, J9, J13 and 2 patrols won (1st tries), J7 (no fight with Maya), K Neraka Prison entered
+
+- Lab `~/gbr/player_lab/p389` (p388's, sed; new `evsq.py`: the live map's squares by event id). Folders `j8`, `j9` (packet,
+  fresh planner's `plan_j9.md`), `pat5`, `pat6`, `kpat1` (fight logs), `prison` (`sum66.txt`, `evsq.txt`, `live_map.txt`).
+- **Spells must be re-queued after casting:** a REST with nothing queued takes 0 time and learns nothing; queue MEMORIZE
+  first. A broken rest (patrol at 03:48) kept part of the queue: re-read the lists after it.
+- **J8** (10,13; 5 baaz, bozak): 2 MMs (8 + 10) killed the bozak in round 1; won. **Patrol 5** (10,12; 2 kapak, bozak): MM +
+  Maya's breath. **J9** (8,11; 2 baaz, 3 bozak): planner's **Fireball on the empty 27,9** caught all five (dx²+dy² ≤ 10
+  clear of ours on rows 13-14), MM finished the last bozak: won in round 1. **Patrol 6** (rest broken at 11,9; 3 baaz,
+  2 bozak, J9's layout): the same Fireball; won. Magic Missile worked on bozaks every time (8-14 a cast).
+- **J13** (11,9): papers, journal 77 (no SEARCH needed). **J7 (8,14): no fight when Maya is with the party** (*code*, ECL 64
+  at 8821: `COMPARE [4C8B],1` skips the pursuers' COMBAT and sets [4C8B]=2): Sir Karl dies (journal 49), Maya flies off;
+  the stairs (facing S on 8,14, YES) lead to K at 8,0 (ECL block 66).
+- **Copy protection at SAVE:** word 4 after "INTRODUCTION" (rule book p.1) = **OFFICIAL**.
+- **K's events (ECL 66, `p389/prison/evsq.txt`):** 1 8,0 dead guards; 3 12,2 note to Maya (journal 56); 4 10,6/9,7 guard
+  post (fight); **5 11,6 Tanis** (journal 74, sets [4C39]); slave cells 6 13,5/14,5, 8 10,10, 9 11,10 (fight), 11 10,13,
+  12 11,13, 13 14,13; 10 13,10 ambush; **7 15,8/9,12 guard room** (all slaves freed: Tanis' word); west: 14 4,2 (mobats,
+  ATTACK), 15 0,0 (centipedes, RESCUE), 16 1,4, 18 2,7 (rats, ATTACK), 20 6,5, 21 5,7, 22 5,9 (jewelry + 12 centipedes);
+  **23 6,12/5,13 the Prison Lord** (journal 60); **24 3,14/3,15 two green dragons**; **25 0,9 the cave up** (copper eggs).
+- **Prison patrol 1 (8,4: 4 kapaks, bozak) LOST:** LUNA's cloud at 28,13: "KAPAK IS UNAFFECTED" x2 (the bozak coughed); a
+  kapak's bite **paralysed AXEL**, the next kapak slew him helpless. Reloaded D. Kapaks: Fireball or MM, not clouds or Holds.
+- **Slots:** **D K arrival 8,0, mages full (MM 2, Sleep 2, SC 2, FB 2 each), clerics full**; C after J7 (8,14); B J7's
+  door; A J9's door; J J8's door; I the base rested. DOSBox :97 restarted by boot.py (pids 1393969, 1394539), at the party
+  menu after LOAD D (BEGIN ADVENTURING next).
+
 ## Player 388 (2026-12-20): Champions: J Neraka City and Base: J5, J6, J12 and 4 patrols won (1st tries, nobody died)
 
 - Lab `~/gbr/player_lab/p388` (p387's, sed; new `side.py`: each fight figure's side byte +0x18A; `drawmap2.py GEO BLOCK`:
