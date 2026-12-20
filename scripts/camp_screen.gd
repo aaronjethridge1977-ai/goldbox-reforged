@@ -2176,6 +2176,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if choice == "":
 		return
+	if key == KEY_ESCAPE and _mode in ["alter", "magic"] \
+			and bool(GameData.game().get("menus", {}).get("esc_keeps_light", false)):
+		# Champions (game.json menus esc_keeps_light; Combat Chat 186, DOSBox, the Champions lab's save G at Throtl): Esc
+		# from ALTER or MAGIC leaves the shared light where it was, so the camp's menu lights the word at that place:
+		# ALTER opened on ORDER, Esc: SAVE lit (twice); SPEED lit, Esc: MAGIC; MAGIC's MEMORIZE lit, Esc: VIEW. Pool's
+		# Esc is EXIT (its EXIT's place).
+		var keep := _pick
+		_act(choice)
+		_pick = keep
+		_refresh()
+		return
 	_pick = items.find(choice)
 	if _mode == "camp" and choice == "EXIT" and items.size() > CAMP_MENU.size():
 		# The original's camp menu has no FIX: its EXIT is the 6th word, so the walking menu after it lights LOOK
