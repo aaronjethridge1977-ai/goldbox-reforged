@@ -101,6 +101,16 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   TITHE TO THE KNIGHTHOOD."); another knight with 20 steel or more (0xC3) gives all but 20 ("... DONATES HIS MONEY TO
   THE KNIGHTHOOD."); HIS or HER by 0xD6. ecl.json `window_game` gives those window reads the member's own record bytes
   (0x5C, 0x100, 0x109): **equal to the pixel** then (ours skipped the tithe: the reads gave 0).
+- **A saved game at an outpost** (the Player's p351 save D, [4BE6] 0) loads on the outpost's menu at 7,13 E (game.json
+  `map_127_none`: LOAD_AREA_MAP 127 keeps the running block; ours had gone to the last map's block, ECL1.32).
+- **The overland walk** (game.json `overland_walk`, `main.gd _kov_step`; DOSBox from save D and `side2.sh`): the walking
+  menu MOVE ENCAMP (the light shared: after NO, ENCAMP), MOVE's EXIT; an arrow writes the heading (game 0x4BEA: 0 N, 2 E,
+  4 S, 6 W) and runs ECL1.16's on-move on the square the party stands on (its water tables by square and heading);
+  unless refused (YOU QUICKLY TIRE OF SWIMMING AND RETURN TO SHORE., 255 in 0x7EC9) the marker moves and **12 hours**
+  pass (camp SAVE after 1, 4 and 9 steps: 12, 48, 108 hours; the refused step none); then the square's event, refused
+  or not (THROTL's YOU ARE NEAR ... DO YOU ENTER?, the wild's encounters). Equal to the pixel: four steps with the
+  moons turning, the swimming line and the encounter after it, THROTL's YES into ECL1.32 (7,15 N). The map's edges
+  not tried (ours stops at 0-37, 0-14).
 - **The moons turn** (`GameClock._moons_turn`, game.json moons `days`, `day_cells`): at each new day a moon's count
   goes up and at its phase's length (9, 2, 7) back to 0 with the phase turned; the research's 41 rested days (klab
   `days/`) follow it step for step (d08 to d09 no day passed: the oddity above).
