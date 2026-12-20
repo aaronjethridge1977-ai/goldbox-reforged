@@ -91,8 +91,18 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   table's level-3 floor. **CHANGE writes the order byte 0x5C 2** and nothing else (level, XP, HP kept). A non-knight
   picked: nothing, straight back. Sword to Rose (likely level 4 and 27,000) and the ability minimums (the books') not
   tried. Ours shows no such line yet (Requests, main 269 → combat: the page).
-- **Next along the Player's route:** the creator (god, order, robe), LEAVE to the overland and the caravan fight
-  (Combat), the moons' turning, the temple's prices, the hall's petition page.
+- **The overland** (DOSBox, LEAVE from Throtl's outpost, then YES back in): ECL1.16 turns the 3D view off, loads no map
+  (LOAD_AREA_MAP 127) and shows PICTURE 121 from BIGPIC1 across the top (game.json `big_pictures`: 112 and up, as
+  Silver Blades'); the party's place is CURSOR.DAX block 1 (an 8x8 white frame, yellow inside) at the cell
+  (1 + [4BC3], 1 + [4BC4]) while [4CF7] isn't 0, steady, no blink (`big_pictures.marker`; 3.5 s of frames).
+  YOU ARE NEAR AN OUTPOST. DO YOU ENTER? YES NO: **equal to the pixel** (shot 1, `side.sh lv`).
+- **The knights' tithe** on entering an outpost (ECL1.17 9C6D, once while [4C06] is 0 and [4C27] isn't): each member a
+  knight (window 0xCD, the knight level, not 0) of the Crown (0x61 = 1) gives a tenth (ROB 0, 10: "SIR LOIN GIVES HIS
+  TITHE TO THE KNIGHTHOOD."); another knight with 20 steel or more (0xC3) gives all but 20 ("... DONATES HIS MONEY TO
+  THE KNIGHTHOOD."); HIS or HER by 0xD6. ecl.json `window_game` gives those window reads the member's own record bytes
+  (0x5C, 0x100, 0x109): **equal to the pixel** then (ours skipped the tithe: the reads gave 0).
+- **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' turning, the
+  temple's prices, the hall's petition page.
 
 ## 1. Data files and formats
 
