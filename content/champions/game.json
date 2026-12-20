@@ -1,0 +1,172 @@
+{
+	"_about": "Champions of Krynn (DOS, v1.2, the GOG copy): the game's description for the engine (main chat 269, the Lead's go 2026-12-19 23:1x: start Champions' engine work, docs/krynn-plan.md section 3 step 3; docs/champions-changes.md, 'Ours for Champions'). Lab only (GBR_GAME=champions, or krynn) until Jeremy's word. Started as Silver Blades' close sibling: the saved game (Silver Blades' 5,469-byte form: save), the script machine (ecl.json), the character record (record.json: 409 bytes), the spell slots (four lists of five from 0x11C), the config file (KRYNN.CFG, BLADES.CFG's form). Not yet: the creator (orders, gods, robes), the moons, the money (steel), the start's place, the outposts' menus, the fights' Krynn rules. marker: KRYNN.CFG (only Champions' copies have it). No copy-protection word (Jeremy 2026-12-19), no music, 256 colours not needed (EGA as Curse).",
+	"id": "champions",
+	"title": "CHAMPIONS OF KRYNN",
+	"series": "Dragonlance",
+	"year": 1990,
+	"lab_only": true,
+	"known_copies": {
+		"25ff173e10b3b50fe5dd038890ea2555 2a12e26beb6de0c23468f2389c2c1f0a": "GOG"
+	},
+	"folder": "Champions of Krynn",
+	"marker": "KRYNN.CFG",
+	"marker_not": "DKK.CFG",
+	"cfg": {
+		"file": "KRYNN.CFG",
+		"save_line": 4
+	},
+	"program_arms": [
+		0,
+		9
+	],
+	"_program_arms": "PROGRAM 9 (camp) 5 uses, 0 (the main menu) 3, 3 once (ECL1.17) (docs/champions-changes.md section 4, files); no PROGRAM 8: the game's end is a story end (ECL3.98), the game goes on.",
+	"save": {
+		"party_names": "0x1415",
+		"size": "0x155D",
+		"script_bytes": "0x0",
+		"wall_sets": "0x1408",
+		"view_from_flag": true,
+		"load_init_waits": true,
+		"prev_state_3d": true,
+		"camp_states_3d": [
+			4,
+			2
+		],
+		"camp_states_overland": [
+			3,
+			2
+		]
+	},
+	"_save": "Silver Blades' saved game: the same size (5,469 bytes), the disk first, eight 41-byte member names (CHRDATA + the slot) (docs/champions-changes.md section 3, files). The rest of the layout taken as Silver Blades' until DOSBox says otherwise; the difficulty is the byte 0x3E9, 1-5 (research 2, DOSBox), not yet read by ours.",
+	"spell_slots": {
+		"_about": "The game record's spell slots (docs/champions-changes.md section 2: 0x11C, four lists of five; the cleric's first, the magic-user's fourth at 0x12B; research 2, DOSBox: the neutral gods' clerics hold one more first-level spell there). The second and third lists open.",
+		"at": "0x11C",
+		"list_size": 5,
+		"lists": [
+			0,
+			3
+		],
+		"levels": 5
+	},
+	"backdrop": {
+		"_about": "As Curse's (main chat 254; Talonius' Silver Blades view3d.pas DrawBackdrop and gameinit.pas, read only: SKY 250-252 loaded and drawn as Curse's): SKY.DAX's north sky, sun and horizon (the band and the cobbled ground); colour 13 clear.",
+		"file": "SKY",
+		"north": 250,
+		"sun": 251,
+		"horizon": 252
+	},
+	"new_game": {
+		"set": 1,
+		"block": 36,
+		"x": 7,
+		"y": 13,
+		"facing": 0,
+		"cells": {
+			"0x4AF4": 3,
+			"0x4AF9": 2,
+			"0x4AFA": 2,
+			"0x4AFB": 2
+		},
+		"square": true
+	},
+	"_new_game": "A new game (main chat 269): ECL1 block 36, the story's start (AT THE INN OF THE LAST HOME IN SOLACE, Sir Karl Gaardsen; then NEW_ECL 16, the overland, and on to the outposts' block 17: docs/champions-changes.md section 4), as the original's BEGIN ADVENTURING (the Player's frame p350/b0.png), at 7,13 facing north (the Player's p349 creation save B, made at the party menu: block 0, 7,13 N). The cells the original's start sets, as in its party-menu saves (shipped A, the Player's B): the difficulty 3 (VETERAN) and the three moons' phases 2 (full: Solinari 0x4AF9, Lunitari 0x4AFA, Nuitari 0x4AFB; save bytes 0x3F3-0x3F7, research 2); their day counts follow at 0x4AFC-0x4AFE (Silver Blades' place-line cells, so no status_cells here).",
+	"difficulty": {
+		"_about": "The difficulty level (research 2, DOSBox, main chat 268): camp ALTER LEVEL, the cell 0x4AF4 (save byte 0x3E9) holding 1 NOVICE to 5 CHAMPION (base 1; Silver Blades' 0-4); a hostile monster's hit points x (level + 2) div 4 with level 0-4, as Silver Blades' (NOVICE's goblins 4 -> 2, CHAMPION's baaz 9 -> 13). The XP side open.",
+		"cell": "0x4AF4",
+		"base": 1,
+		"menu": [
+			"NOVICE",
+			"SQUIRE",
+			"VETERAN",
+			"ADEPT",
+			"CHAMPION"
+		]
+	},
+	"menus": {
+		"enter_takes_lit": true,
+		"first_word_on_open": [
+			"walk_view",
+			"walk_cast",
+			"encamp",
+			"camp_magic",
+			"camp_rest",
+			"camp_alter",
+			"magic_cast",
+			"magic_memorize"
+		],
+		"_first_word_on_open": "Main chat 267 for Combat 179 (DOSBox, save J: ENCAMP opened on SAVE, the walking VIEW on ITEMS, the camp's VIEW kept the light; Talonius' Silver Blades explore.pas C, V, E and camp.pas M, R, A, CAST, MEMORIZE set it, read only): the sites whose menu opens on its first word (EclVM.menu_first); not the camp's VIEW, the items list or the hall (Curse's true: all). The screens' sites (encamp, camp_*, magic_*) count once their calls name them (Combat's files).",
+		"script_menu_first": true,
+		"_script_menu_first": "Main chat 263 (DOSBox twice, Marcus' door from save F: after NO and STAY taken by their letters the next script menus opened on LEAVE and YES; Talonius' Silver Blades eclvm.pas EclHMenu sets the light to the first word, read only): a script's MENU_HORIZONTAL opens on its first word (ecl_vm.gd); Pool and Curse keep the shared light.",
+		"arrows_light": true,
+		"camp_member_arrows": true,
+		"_camp_member_arrows": "Combat 179 (main 266's request; DOSBox combat177/olab save J's camp, frames op/cv1-26 and op/co1-11; Talonius' Silver Blades viewchar.pas SelectPrevNextChar, camp.pas, read only): the camp's menus (camp, MAGIC, ALTER, ORDER) light the previous / next member on Up / Down and 8 / 2, wrapping; Left / Right and 4 / 6 move the menu's light; Enter takes the lit word; Home, End, PgUp, PgDn and the other extended keys light the first member; at ORDER's PLACE Up / Down move the member (camp_screen.gd). Pool keeps Home / End.",
+		"vertical_select": "SELECT",
+		"_vertical_select": "Main chat 262 (DOSBox, ECL1.33 A0CC at the Well's 4,1, frames st262/op/w8-w18; Talonius' Silver Blades eclmenu.pas EclVerticalMenu, read only): a script's vertical menu shows SELECT lit on row 24 and S takes the lit line (main.gd _draw_screen; Pool's row is empty).",
+		"_enter_takes_lit": "Main chat 260 (Talonius' Silver Blades menucore.pas MenuHorizontal, read only: Enter takes the lit word unless a mouse click; with two or more words Left / Right and 4 / 6 move the light, wrapping; comma and period are no keys there): a script's menu of several words takes Enter for its lit word, and arrows_light moves the light on the arrows and 4 / 6 instead of comma and period (main.gd). DOSBox, save A to Priam's teleporter (ECL1.16 3,0 E, DO YOU STEP THROUGH? YES NO): Enter on the lit YES stepped through (1,1 S, the Well's domain); a second run, Right lit NO, comma left it, 4 YES, 6 NO, Enter on NO stayed (data/c260/st260). The screens that read enter_takes_lit (the shop, temple, sheet, party menu's YES NO) take it too; the treasure menu (VIEW TAKE POOL SHARE EXIT: Enter on the lit VIEW opened the sheet) is Combat's.",
+		"view_title": "",
+		"memorize_title_rope": false,
+		"memorize_counts_row": 18,
+		"_memorize": "MEMORIZE: no rope under the title, the counts from row 18 with no CAN MEMORIZE: (Talonius' Silver Blades camp.pas DisplaySpellSlots, read only; DOSBox main chat 259, lab data/c259/st259/mem/mem1-4; Combat 159).",
+		"list_title_rope": false,
+		"_list_title_rope": "The camp's spell lists but MEMORIZE's (SCRIBE, CAST, the pending list) draw no rope under the title (Talonius' Silver Blades border.pas DrawListFrame, read only; DOSBox main 257 data/c257/cr/o_scr2.png; Combat 158).",
+		"walk_enter_takes_lit": true,
+		"inverse_highlight": true,
+		"_inverse_highlight": "The lit menu word and the lit list line inverse, as Curse's (DOSBox main chat 256: data/c256/fix/o_camp.png camp SAVE, vlt/o_items.png READY and the lit item, vlt/cmp_items.png TAKE: ITEMS; Combat 156)."
+	},
+	"menu_enter_lit": true,
+	"_menus": "Silver Blades' menus (main chat 269): seen in the original (DOSBox, the Champions lab, the Player's save B and the shipped party at the first outpost): the outpost's menu (ECL1.17, INN HALL COMMANDANT ARMOURY NEXT LEAVE) opens on INN lit and Enter takes it (WELCOME, WE HAVE PLENTY OF SPACE FOR YOU.); the party menu's row 24 says CHOOSE A FUNCTION SELECT. The rest carried over as Silver Blades' until seen.",
+	"frame": {
+		"_about": "The frame from fixed symbols, as Silver Blades' scheme (GameScreen._fixed; main chat 269): Champions' 8X8D1 block 202 (38 symbols from 256): 276 the striped bar across, 279 a pillar's top, 280 its shaft, 281 its base, the view's inner box the same four (DOSBox, the Champions lab at the first outpost: /tmp frame k4, the top bar continuous to x 62, the pillar's capital at column 0 row 1 pixel for pixel 279's). 277 and 278 are the bar's right and left ends beside a moon disc (282-293: Lunitari red, Solinari white, Nuitari blue, four phases each) on the top bar: not drawn yet.",
+		"fixed": {
+			"bar": 276,
+			"top": 279,
+			"side": 280,
+			"end": 281,
+			"inner_bar": 276,
+			"inner_top": 279,
+			"inner_side": 280,
+			"inner_end": 281
+		}
+	},
+	"moons": {
+		"_about": "The three moons on the top bar (GameScreen._moon_put; main chat 269; research 2, DOSBox): Solinari (white) at column 8 from its phase cell 0x4AF9 (save byte 0x3F3), Lunitari (red) at 19 from 0x4AFA (0x3F5), Nuitari (blue) at 30 from 0x4AFB (0x3F7); the disc is 8X8D1 block 202's symbol base + the phase (0 new, 1 waxing, 2 full, 3 waning), the bar ending beside it (277 to its left, 278 to its right; the original's top row at the outpost, pixel for pixel). The phases' turning with the days and their effect on mages: the Combat lane's (research 2: Solinari 36 days, Lunitari 8, Nuitari 28).",
+		"cells": [
+			"0x4AF9",
+			"0x4AFA",
+			"0x4AFB"
+		],
+		"cols": [
+			8,
+			19,
+			30
+		],
+		"symbols": [
+			286,
+			282,
+			290
+		],
+		"bar_right_end": 277,
+		"bar_left_end": 278
+	},
+	"party_menu": {
+		"vertical": {
+			"col": 9,
+			"prompt": "CHOOSE A FUNCTION"
+		},
+		"_vertical": "The function list a vertical menu (Talonius' Silver Blades chargen.pas MainMenu, menucore.pas MenuVertical at column 9, rows 12-22, read only; DOSBox main chat 255, lab data/c256/sbl255/tr/tr1_00136.png: TRAIN CHARACTER lit inverse, CHOOSE A FUNCTION SELECT; Combat 157).",
+		"pick_character": [
+			"DROP CHARACTER",
+			"MODIFY CHARACTER",
+			"TRAIN CHARACTER",
+			"VIEW CHARACTER",
+			"REMOVE CHARACTER FROM PARTY"
+		],
+		"_pick_character": "The functions that first ask PICK CHARACTER SELECT EXIT (the arrows change the lit member; Talonius' Silver Blades viewchar.pas PickCharacter, chargen.pas MainMenu, DropCharacterMenu, ModifyCharacterMenu, TrainingMenu, read only; DOSBox main chat 255, lab data/c255/sbl255/tr/pick*.png; Combat 156).",
+		"_about": "Silver Blades' party menu (main chat 269; DOSBox, the Champions lab: the functions from column 9, rows 12-20, CHOOSE A FUNCTION SELECT on row 24 at the start menu and the party menu; DROP asks PICK CHARACTER SELECT EXIT; the light after LOAD SAVED GAME on MODIFY CHARACTER, as Silver Blades'). The rest as Silver Blades' until seen. Champions' list has no HUMAN CHANGE CLASSES at the start (training: open)."
+	},
+	"sheet": {
+		"layout": "boxed",
+		"_about": "VIEW's page boxed, as Silver Blades' (CharacterSheet._draw_boxed_page; main chat 269, DOSBox: the Champions lab, the Player's save B, VIEW SIR LOIN: the same boxes, STATUS:OKAY, HIT POINTS 28/28, ARMOR CLASS 6, THAC0 17, DAMAGE 1D2+6, ENCUMBRANCE 564, MOVEMENT 12)."
+	},
+	"sheet_coin_col": 21
+}

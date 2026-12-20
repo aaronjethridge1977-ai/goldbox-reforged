@@ -124,8 +124,7 @@ static func is_game_folder(g: Dictionary, folder: String) -> bool:
 	var marker := String(g.get("marker", ""))
 	if marker == "" or folder == "" or not GameData.exists(folder.path_join(marker)):
 		return false
-	var marker_not := String(g.get("marker_not", ""))
-	return marker_not == "" or not GameData.exists(folder.path_join(marker_not))
+	return not GameData.has_marker_not(g, folder)
 
 
 ## Rows sorted by `column` (title, series, year, status, last_played), the not-found and unsupported ones after the

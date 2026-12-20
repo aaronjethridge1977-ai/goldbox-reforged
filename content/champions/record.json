@@ -1,0 +1,405 @@
+{
+	"_about": "Champions of Krynn's character record (CHRDATA<n>.SAV in a saved game, <NAME>.WHO outside one, 409 bytes; items in .STF, 63 bytes each as Curse's; effects in .SFX, 9 bytes) moved into the engine's (Pool's 285-byte) record as a party loads (main chat 269; scripts/game/record_map.gd). Placed from Silver Blades' fields (content/silverblades/record.json) by docs/champions-changes.md section 2 and Research 2 (the shipped saves and 16 characters made in DOSBox, main chat 268): Silver Blades' offsets less 17 for base THAC0, race and class (0x59-0x5B); then four bytes where Silver Blades has one (0x5C the knight's order, 0x5D the god, 0x5E the robe, 0x5F 0), so less 14 for age and max HP (0x60, 0x62); 107 known-spell flags from 0x63 (Silver Blades 117 from 0x71); less 24 from the attack level (0xCE) to the class levels (0xF9: eight, the knight's eighth at 0x100 into the engine's eighth, Pool's monk slot); less 22 from gender (0x109) to the rolled HP (0x11B); the spell slots at 0x11C, four lists of five (the cleric's first, the magic-user's fourth at 0x12B); less 30 from the xp award (0x130) on (current HP 0x197). values: the races renumbered into the engine's Pool numbers (0 Silvanesti and 1 Qualinesti elf 2, 2 half-elf 4, 3 mountain and 4 hill dwarf 1, 5 kender halfling 5, 6 human 7, 7 monster 0); the record's own byte is kept on writing back when it maps to the engine's number (RecordMap.from_engine), so the two elves and the two dwarves stay apart. Not moved yet: the order, the god, the robe (the record's own bytes, kept as loaded), the spell ids past the engine's 55 (Champions' own list), the special and bonus slot lists.",
+	"size": 409,
+	"items": "STF",
+	"item_size": 63,
+	"effects": "SFX",
+	"fields": [
+		[
+			"name",
+			"0x0",
+			"0x0",
+			16
+		],
+		[
+			"base THAC0",
+			"0x2D",
+			"0x59",
+			1
+		],
+		[
+			"race",
+			"0x2E",
+			"0x5A",
+			1
+		],
+		[
+			"class",
+			"0x2F",
+			"0x5B",
+			1
+		],
+		[
+			"age",
+			"0x30",
+			"0x60",
+			2
+		],
+		[
+			"max HP",
+			"0x32",
+			"0x62",
+			1
+		],
+		[
+			"spells known 1-36",
+			"0x33",
+			"0x63",
+			35
+		],
+		[
+			"spells known 38-56",
+			"0x57",
+			"0x87",
+			20
+		],
+		[
+			"attack level",
+			"0x6B",
+			"0xCE",
+			1
+		],
+		[
+			"icon size",
+			"0x6C",
+			"0xCF",
+			1
+		],
+		[
+			"saves",
+			"0x6D",
+			"0xD0",
+			5
+		],
+		[
+			"movement",
+			"0x72",
+			"0xD5",
+			1
+		],
+		[
+			"highest level",
+			"0x73",
+			"0xD6",
+			1
+		],
+		[
+			"drained levels",
+			"0x74",
+			"0xD8",
+			1
+		],
+		[
+			"drained HP",
+			"0x75",
+			"0xD9",
+			1
+		],
+		[
+			"thief skills",
+			"0x77",
+			"0xDB",
+			8
+		],
+		[
+			"npc",
+			"0x84",
+			"0xE7",
+			1
+		],
+		[
+			"modified",
+			"0x85",
+			"0xE8",
+			1
+		],
+		[
+			"coins",
+			"0x88",
+			"0xEB",
+			14
+		],
+		[
+			"class levels",
+			"0x96",
+			"0xF9",
+			8
+		],
+		[
+			"gender",
+			"0x9E",
+			"0x109",
+			1
+		],
+		[
+			"alignment",
+			"0xA0",
+			"0x10A",
+			1
+		],
+		[
+			"attacks",
+			"0xA1",
+			"0x10B",
+			2
+		],
+		[
+			"unarmed rolls",
+			"0xA3",
+			"0x10D",
+			2
+		],
+		[
+			"unarmed dice",
+			"0xA5",
+			"0x10F",
+			2
+		],
+		[
+			"unarmed mod",
+			"0xA7",
+			"0x111",
+			2
+		],
+		[
+			"base AC",
+			"0xA9",
+			"0x113",
+			1
+		],
+		[
+			"use strength",
+			"0xAA",
+			"0x114",
+			1
+		],
+		[
+			"random id",
+			"0xAB",
+			"0x115",
+			1
+		],
+		[
+			"XP",
+			"0xAC",
+			"0x116",
+			4
+		],
+		[
+			"class mask",
+			"0xB0",
+			"0x11A",
+			1
+		],
+		[
+			"rolled HP",
+			"0xB1",
+			"0x11B",
+			1
+		],
+		[
+			"xp award",
+			"0xB8",
+			"0x130",
+			2
+		],
+		[
+			"xp per HP",
+			"0xBA",
+			"0x132",
+			1
+		],
+		[
+			"icon",
+			"0xBD",
+			"0x135",
+			2
+		],
+		[
+			"icon size 2",
+			"0xC0",
+			"0x138",
+			1
+		],
+		[
+			"icon colours",
+			"0xC1",
+			"0x139",
+			6
+		],
+		[
+			"cleric spells per day 1-3",
+			"0xB2",
+			"0x11C",
+			3
+		],
+		[
+			"magic-user spells per day 1-3",
+			"0xB5",
+			"0x12B",
+			3
+		],
+		[
+			"items",
+			"0xC7",
+			"0x142",
+			1
+		],
+		[
+			"hands",
+			"0x100",
+			"0x17B",
+			1
+		],
+		[
+			"save bonus",
+			"0x101",
+			"0x17C",
+			1
+		],
+		[
+			"load",
+			"0x102",
+			"0x17D",
+			2
+		],
+		[
+			"status",
+			"0x10C",
+			"0x188",
+			1
+		],
+		[
+			"enabled",
+			"0x10D",
+			"0x189",
+			1
+		],
+		[
+			"hostile",
+			"0x10E",
+			"0x18A",
+			1
+		],
+		[
+			"quickfight",
+			"0x10F",
+			"0x18B",
+			1
+		],
+		[
+			"THAC0",
+			"0x110",
+			"0x18C",
+			1
+		],
+		[
+			"AC",
+			"0x111",
+			"0x18D",
+			2
+		],
+		[
+			"cur attacks",
+			"0x113",
+			"0x18F",
+			2
+		],
+		[
+			"cur rolls",
+			"0x115",
+			"0x191",
+			2
+		],
+		[
+			"cur dice",
+			"0x117",
+			"0x193",
+			2
+		],
+		[
+			"cur mod",
+			"0x119",
+			"0x195",
+			2
+		],
+		[
+			"HP",
+			"0x11B",
+			"0x197",
+			1
+		],
+		[
+			"cur movement",
+			"0x11C",
+			"0x198",
+			1
+		],
+		[
+			"STR",
+			"0x10",
+			"0x11",
+			1
+		],
+		[
+			"INT",
+			"0x11",
+			"0x13",
+			1
+		],
+		[
+			"WIS",
+			"0x12",
+			"0x15",
+			1
+		],
+		[
+			"DEX",
+			"0x13",
+			"0x17",
+			1
+		],
+		[
+			"CON",
+			"0x14",
+			"0x19",
+			1
+		],
+		[
+			"CHA",
+			"0x15",
+			"0x1B",
+			1
+		],
+		[
+			"exceptional STR",
+			"0x16",
+			"0x1C",
+			1
+		],
+		[
+			"memorized spells (Pool's 21 of Champions' 59)",
+			"0x17",
+			"0x1E",
+			21,
+			59
+		]
+	],
+	"values": [
+		[
+			"race",
+			"0x2E",
+			"0x5A",
+			{
+				"0": 2,
+				"1": 2,
+				"2": 4,
+				"3": 1,
+				"4": 1,
+				"5": 5,
+				"6": 7,
+				"7": 0
+			}
+		]
+	]
+}
