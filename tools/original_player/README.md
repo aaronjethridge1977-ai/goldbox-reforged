@@ -12872,6 +12872,33 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 388 (2026-12-20): Champions: J Neraka City and Base: J5, J6, J12 and 4 patrols won (1st tries, nobody died)
+
+- Lab `~/gbr/player_lab/p388` (p387's, sed; new `side.py`: each fight figure's side byte +0x18A; `drawmap2.py GEO BLOCK`:
+  any block's map). Folders `p388/neraka` (every ECL block disassembled; **Neraka = ECL2 block 64**, `sum64.txt`,
+  `map64.txt` with event ids), `p388/j5` (packet, planner's `plan_j5.md` with base rules), `j6`, `j12`, `pat1-4` (fight logs).
+- Armoury: nothing found since H3 to identify, nothing the take rule asks: left. Slot A copied to `saves/outpost_door`.
+- **COMMANDANT, then Maya: YES**: arrive 15,7 W ("a secret base somewhere to the south"). **ECL 64:** event 3 (13,7) facing S
+  with [4C32]=1 (set at the outpost): "YOU HAVE DISCOVERED THE SECRET BASE", the step S through the wall; **5** 13,8 the
+  entrance (3 baaz, bozak); **6** 15,11 reinforcements (5 baaz, 2 bozak); **12** 15,9 (8 baaz, 2 bozak); **8** 8,12 / 10,13
+  barracks (5 baaz, bozak); **9** 9,10 / 8,11 the captain (2 baaz, 3 bozak); 10 8,9 bedroom; **13** 11,9 papers (journal 77);
+  14 12,15 mobats; 15 14,15 centipedes; **7** 8,14: Sir Karl dies, Maya leaves, 4 baaz + 4 bozak **without Maya**; then
+  facing S on 8,14: the stairs (NEW_ECL 66, the prison). Out of the base: 4 1,8 rats/mobats; 16 1,2 and 13,3 (2 bozak, 4 kapak);
+  22 6,12 a green dragon; 23 7,4 the dying knight. Maya is in every base fight but J7 (ours by the side byte); **if she
+  dies she is gone** ("MAYA LIES DYING"). Routes from 13,8: 15,11 SSESE; 8,12 SSESESWWWWSWNWW; 9,10 SSESESWWWWNNWW;
+  11,9 SSESESWWWWNNN; 8,14 SSESESWWWWSSWWW.
+- **An extra key from a text page steps the party** (the walking menu after EXIT): J5 began before the door save; slot B
+  (arrival, 3 steps back) stood in. Read row 24 before ENCAMP.
+- J5 won (1 MM). J6 won (cloud fallback 28,12 from LUNA at 25,13: 29,13 is 4 by the game's count). **Bozaks Web** (AXEL held).
+- **Rest and FIX in the base: patrols at ~2:45** (5 baaz 2 bozak; 5 evil fighters F5 30 HP; 3 baaz 2 bozak; 5 baaz 4 bozak):
+  all won 1st try. A broken rest learns only part of the queue.
+- **J12 (8 baaz, 2 bozak):** LUNA's Fireball at 22,11 lost: **two bozak Lightning Bolts** (13; then 16+8 bouncing) took the
+  mages to 3 and 5 HP first; round 2 both mages' MMs and SIR killed the last bozak; BAND cured. Patrol 4: MOONSHINE's
+  Fireball (27,9 behind a wall; fallback 25,9) killed all four bozaks in round 1; their explosions and Maya the baaz.
+- **Slots:** **H the base 15,9 (J12 done), healed, rested 10:09; MOONSHINE Sleep 2, FB 2; LUNA MM 1, Sleep 2, FB 1;
+  clerics full** (DOSBox :97 pid 1208728 there); G after J12; F before J12; E after patrols 1-2; D after J6; C after J5;
+  B Neraka arrival.
+
 ## Player 387 (2026-12-20): Champions: H3 the meeting won (1st try, nobody hurt), allied with Gravnak; MU6 x2, SIR knight 5
 
 - Lab `~/gbr/player_lab/p387` (p386's, sed). Folder `p387/h3` (packet, `foes.txt`, `field.txt`, the fresh planner's
