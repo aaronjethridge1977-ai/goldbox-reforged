@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 384 (2026-12-20): Champions: the Tomb (G) done: the crypt door won (draconians), the spirit's gifts, nobody hurt
+
+- Lab `~/gbr/player_lab/p384` (p383's, sed; new `fld.py`: the field read now (field.render over tactics.figures), `grab.sh`:
+  Return on the fight's text, then Space every 0.15 s until a member's menu). Saves in `p384/saves`; fight packet `p384/f12`.
+- **The DOSBox state was the overland (14,3, "near Gargath" at the first step), not the tomb**: the panel's 7,7 is
+  the overland's own reading; `ovp.py` gives the overland square. Mages' MM x2 and Fireball were NOT memorized (free
+  slots): queued and rested 7:15 on the overland. **BOO's Prayer: MEMORIZE, NEXT (page 2), mem.py PRAYER, PREV for page 1.**
+- Tomb: 12,13 and 9,13 WHO WILL ANSWER: SIR (passed, XP); 11,12 silent. **12,15 the first time is text only** (bit 64 of
+  [4C9C]); **the fight fires on the second entry** (ECL 87F8: 4 kapaks mon 14, 2 bozaks mon 4). Slots go A-J only.
+- **Crypt fight (planner `p384/plan_f12.md`)**, start in contact (ours y 11-12, foes y 13-14): **Hold Person held no
+  draconian** (BOO twice, 6 picks: no held effect); MOONSHINE's MM did nothing to bozak e (7 HP stayed 7; resisted),
+  LUNA's MM killed a kapak; **Stinking Cloud fells both kinds** (27,13: 2 helpless; 25,13 and 26,13 later); **the room's
+  south edge refuses aims at y 15-16** (26,16 and 27,16 refused; as in p383's room); LUNA's Fireball at 31,14 killed
+  bozak e and kapak d; AXEL killed the helpless bozak f (it burst: AXEL -3) and a. 207 XP each; CONTINUE BATTLE: NO ended
+  it with every foe fallen. 80 steel. Nobody below 50.
+- **13,15 the spirit:** 200 XP each (+5,000 SIR), Long Sword +2, Girdle of Giant Strength, 6 Solamnic Plate. **The take
+  list's highlight: lit.py doesn't work there; Down from row 1 then T** (lit.py took a plate). SIR: Solamnic Plate
+  (AC -3 -> -6), Long Sword +2 (THAC0 12, 1d8+8), plate mail and both plain swords dropped, 2 arrow stacks dropped;
+  AXEL: the Girdle (THAC0 11, 1d8+9). "The spectral minions have been laid to rest"; "you feel healed".
+- **Slots:** **G overland 11,3 (the tomb's door), rested 18:04, spells full** (DOSBox :97 pid 453942 there); H 12,15
+  after the crypt fight; I 12,14 the crypt door; J overland, rested before the tomb.
+
 ## Player 383 (2026-12-20): Champions: the Test of Battle passed (the Tomb, G), nobody hurt
 
 - Lab `~/gbr/player_lab/p383` (p382's, sed; new `kit.sh NAME -WORD +WORD`: ready off / on in camp). Saves in `p383/saves`.

@@ -110,3 +110,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T15:09:18-05:00	p383	champions	won	Tomb 30 skeletal knights	4 x mon 55 (30 HP, AC 2, THAC0 13, 1d8+6); the game's AUTO (left on from p382) won it in 15 s, nobody hit; roof took ~half max HP first; 4 long swords left	29
 2026-12-20T15:15:24-05:00	p383	champions	won	Tomb 33 vermin	8 centipedes, 3 mobats, 8 rats; AUTO; SIR -5 AXEL -9	29
 2026-12-20T15:27:31-05:00	p383	champions	won	Tomb 36 undead dragons	4 x mon 56 (40 HP AC 0 THAC0 12, 2x2); planner plan_36: 2 Fireballs (25,9 27,9), MMs, maces; nobody hurt; Test of Battle passed [4C9A]=3	29
+2026-12-20T15:34:01-05:00	player_384	champions	start	G Tomb of Sir Dargaard	p384: from the tomb's 7,7 camp (DOSBox state); the crypt next	29
+2026-12-20T15:52:54-05:00	player_384	champions	won	Tomb crypt door draconians	4 kapaks (14 HP) + 2 bozaks (18 HP, MU4); planner plan_f12; LUNA cloud 27,13, Fireball 31,14 (bozak e + kapak d), clouds 25,13 and 26,13, AXEL's blows on the helpless; Hold Person x2 (6 picks) held nobody; 207 XP each; nobody down	29
+2026-12-20T15:58:21-05:00	player_384	champions	done	G Tomb of Sir Dargaard	spirit 13,15: Long Sword +2 (SIR), Girdle of Giant Strength (AXEL), Solamnic Plate (SIR, AC -6); party healed; SIR +5,000	29
