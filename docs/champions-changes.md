@@ -73,6 +73,12 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   first and the level second (0 cleric, 1 druid, 2 the gods' extra spells at level 0 (101-107), 3 magic-user, 4
   monster: as Silver Blades' map). **Known spells** past 56 (the White mage's fourth level is 81-89) from the game
   record's 107 bytes at 0x63 (game.json `spells_known`; PartyMember._known_list).
+- **Along the Player's route** (the Player's p377 save J, Gargath 3,0 S camped, in both; lab `krynn/klab/tr271`): the
+  load and the walk to 7,1 equal (place line and time, 10 minutes a step with SEARCH on; frames to 6,0 equal to the pixel
+  but for our automap box); LOOK's time shown at once in both (chat 270's stale clock not reproduced). Wanderers came
+  at different squares (the original at 11,2, 09:53; ours at 7,1, 09:03): ECL2.48's own roll (a step countdown at
+  [4C0E], then RANDOM 99 against 8, or 5 when [4C6A] is set), so the dice; the walk on to the gate (7,15) waits for a
+  run that meets none.
 - **Not settled:** how a cleric memorizes the gods' level-0 spells (BAND AIDA, Mishakal's, knows 104-106; mapped to
   the engine's monster class for now); the creator's first spells (ours has no Champions creator yet; the lists are
   likely the same); a level-4 pick (White 81-89, Red 85 87 83 84) not seen.
