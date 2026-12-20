@@ -12872,6 +12872,34 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 357 (2026-12-19): Champions: Throtl left, all six trained, into the temple (B11 won)
+
+- Lab `~/gbr/player_lab/p357` (p356's tools, sed). New: `amap.py` (the live map in ASCII: walls by code, each square's
+  info byte), `tr.sh NAME` (Hall, TRAIN CHARACTER lit: moves the pick to NAME by party.py's `<`, prints the prompt).
+  **cp.py fixed:** the copy-protection box's RULE BOOK page isn't the PDF's (book page 8 = PDF page 6): it now searches
+  the whole PDF when the heading isn't on page P; and `opx.press` takes one key (it now types the word key by key).
+- **Throtl's exit:** at 7,15 turn S and step: 'YOU ARE NEAR THROTL. DO YOU ENTER?' NO = the overland. **The outpost is
+  Down, Down, Left** from there (back: Right, Up, Up). Entering the outpost: SIR's tithe (he carried nothing).
+- **Training (Hall, TRAIN CHARACTER):** one level a visit; XP is cut to the new level's start (AXEL 8,292 to 8,000,
+  BOO 7,999 to 7,499). **The pick cursor starts on the last member picked and wraps;** party.py's `<` shows it. A mage's
+  new spell is chosen at once ('SPELLS TO CHOOSE ... LEARN'), **the cursor starts on the last row (Ray of Enfeeblement):
+  one Up is Stinking Cloud; check by screenshot before L.** My first loop pressed Return there and MOONSHINE learned Ray:
+  reloaded slot A (Hall, EXIT TO DOS, YES, YES; type `start` at the DOS prompt by keys.py; **then zero linear
+  0x300-0x3FF** (orig.Mem().wlin): the old game's hook stubs stay there and k.py fails 'vectors C0-FF in use'; title,
+  P, LOAD SAVED GAME, slot). HP are rolled again on a replay (SIR 40 first, 35 second). Now SIR knight 2, AXEL fighter 3,
+  BAND and BOO cleric 2, both mages 3 with Stinking Cloud.
+- **Armoury:** POOL, BUY as the member who should carry it (to.sh before b); EXIT from the shop with money on the counter
+  asks to go back: TAKE (STEEL, the amount; GEMS) onto LUNA (not SIR: tithe). SIR: short bow + 80 arrows (readied one
+  bundle by loadout.py), AXEL +20 arrows; 448 steel and 2 gems left on LUNA.
+- **Commandant after Caramon:** 'I SENT CARAMON TO REPORT ... CONTINUE SEARCHING THROTL ... PUSH ON AS FAR AS YOU CAN.'
+- **The temple (A25):** walking up x=7 to 7,6: 'THE KEY STARTS TO GLOW ... A DOOR TO THE EAST'; E puts the party on
+  **8,6 = B11** (same map, script 33): 'HEAVY MAGICAL WARDS' then **'A CLERIC WITH AN UNDEAD PATROL SURPRISES YOU!'**: the
+  cleric (C3 12 HP) held SIR, AXEL and MOONSHINE (fx 52) before we acted. BAND's TURN routed 4 skeletons + a zombie
+  (st 3), BOO's TURN the ghoul; LUNA's Sleep at 30,14 took the cleric; BAND walked over and killed him. No damage, +22.
+  Turned undead vanish from the screen (foes.py still lists them). The Cluebook's temple map: `p357/cb/temple2.png`.
+- Slots: A A9 rested (00:41 day 6); **B outpost trained and rested** (21:38); **C temple 8,6 after B11, 09:49 day 7,
+  full HP** (`kr357_temple_b11_won_C`): spells all but LUNA's one Sleep. Ended at the context line, camp at 8,6.
+
 ## Player 356 (2026-12-19): Champions: A11 won, Caramon freed (A13), A5 won: the key
 
 - Lab `~/gbr/player_lab/p356` (p355's tools, sed). New: `walls.py X0 Y0 X1 Y1` (each square's wall codes and passable
