@@ -82,6 +82,11 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   at different squares (the original at 11,2, 09:53; ours at 7,1, 09:03): ECL2.48's own roll (a step countdown at
   [4C0E], then RANDOM 99 against 8, or 5 when [4C6A] is set), so the dice; the walk on to the gate (7,15) waits for a
   run that meets none.
+- **TRAIN on the Player's records** (p377 save J before, p378 save F after the second outpost: AXEL fighter 5 to 6,
+  MOONSHINE and LUNA TICK MU4 to MU5; `krynn/eng/tr/k271/ktr.sh`): ours' records equal the original's in every training
+  byte (levels, the cut experience, THAC0, saves, slots) but the HP rolls (AXEL 74 / 72, MOONSHINE 26 / 27, LUNA 25 both)
+  and the spell the mages took (Fireball, 0x91); the rest is play after the training (memorized spells, load, money, the
+  cached THAC0 and AC, SIR's Rose petition 0x5C 2 to 3).
 - **Not settled:** how a cleric memorizes the gods' level-0 spells (BAND AIDA, Mishakal's, knows 104-106; mapped to
   the engine's monster class for now); the creator's first spells (ours has no Champions creator yet; the lists are
   likely the same); a level-4 pick (White 81-89, Red 85 87 83 84) not seen.
