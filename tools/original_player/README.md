@@ -12872,6 +12872,32 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 379 (2026-12-20): Champions, Jelek: F7 won (1st try, nobody down), Mysellia joined, the safehouse, three patrols won
+
+- Lab `~/gbr/player_lab/p379` (p378's, sed; new `memq.sh NAME SPELL N ...`: camp MEMORIZE, queue, YES, back to camp).
+  Folders `p379/f7` (brief, fight-card, field, foes, the fresh planner's `plan_f7.md`, f1.log), `p379/w1-w3` (patrols).
+- **F7's door:** 10,15 N is a wall (walls.py: 10,15 `.E.W`); walk.py to 10,14 goes round by 12,11 -> 10,11 -> S S S. A
+  patrol at 11,15 (RUN AWAY worked). Skyla's texts on the way, then the fight on 10,14. Doorstep buffs at 10,15 had 13
+  steps to run (Bless likely gone).
+- **F7 (6 evil fighters F5 30 HP AC 2; 4 elvish rogues F5/MU5 22 HP; 3 elvish curates C5 20 HP; Mysellia thief L6 ours):**
+  they start in rows 13-14 against our rows 11-12; row 15 wall. Only aims 2+ columns off ours were clear: 31,14 (7 foes) and
+  22,14 (3). LUNA's cloud 24,13 (curate gagged); BAND's Hold J/H/I picks by `castat.py --aim`; the wand's Ice Storm at
+  31,14 (18 each, 4 texts); MOONSHINE's cloud 27,13; a curate's Hold took **BOO and Mysellia**: **BAND's Dispel Magic at
+  BOO freed him at once** (his record's effect gone before the next turn); MMs on the 2-HP curates; Fireball 22,14. 740 XP each.
+  After: ALLOW HER TO JOIN (journal 59): Mysellia joins, "a safe place to rest to the northeast". Loot left (plain arms).
+- **Safehouse:** 13,1 N: LOCKED. BASH PICK EXIT: PICK opened it; the large man, DO YOU FOLLOW HIM? YES -> **15,3** ("a safe
+  place to rest"): REST undisturbed (03:10 -> 12:40), FIX. Going out and back: walk.py 13 0, YES.
+- **Patrols** (each a set of evil fighters, rogues, curates; all won, nobody down): 10,11 (Ice Storm wand at 27,9 hit only
+  the two nearest, 8 each; Fireball 26,9); 14,2 (Fireball 30,15; curate held, Mysellia's blow); 13,4 (Fireball 23,13).
+- **The wand's Ice Storm is smaller than a Fireball here** (seen twice: at 27,9 only foes at dx2+dy2 4-5 were hit, those at
+  8-10 were not): plan it as radius 2. Charges unread.
+- **Copy protection at SAVE:** word #6 after "GETTING STARTED QUICKLY" (book p.1): cp.py read the contents page (wrong word);
+  the right one is in `.lab/champions-copy-words.txt` now. Type: BackSpace x10, the word, Return.
+- **Slots:** **I safehouse 15,3 camped (01:14), spells part spent** (re-queue, rest first); H the same, rested (00:55); G
+  F7 won (10,14); D F7's door, buffed. DOSBox :97 pid 260987 at I.
+- **F13 (ECL):** 2,2 fights at once (the bloom picked, LOAD_MON 2 x3 black dragons, GIVE_EXP 1,500); 2,1 the back room asks
+  FIGHT / LEAVE (zombies 31 x5, monsters 6 and 7 x2; treasure). Doorstep 2,3.
+
 ## Player 378 (2026-12-20): Champions: Gargath done; trained at the second outpost (SIR Rose, mages MU5, AXEL F6); Jelek to F7's door
 
 - Lab `~/gbr/player_lab/p378` (p377's, sed; `drawmap.py` from p343). Folders `p378/w1-w3` (Gargath patrols: foes, logs),
