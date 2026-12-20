@@ -112,6 +112,7 @@ var _scroll_target: PartyMember = null
 var _said: Array = []          # the scroll spell's result lines still to show ([name, words])
 var _use_it: GameItem = null   # USE on a potion, wand or ring outside a fight: the item, while its lines and WHOM show
 var _use_id := 0               # and its spell
+var _use_asks := false         # Silver Blades: the combat-only question waits for USES AN ITEM (item_use uses_first)
 var _said_on_items := false    # the result lines show under the item list (an item used with no CAST SPELL ON WHOM)
 var _rng := RandomNumberGenerator.new()
 var in_shop := false     # opened from a shop's VIEW: the item menu offers SELL
@@ -576,11 +577,16 @@ func _heading(m: PartyMember, what: String) -> void:
 
 ## The item list cut at row 15 over a text box (rows 17-22): an item's USES AN ITEM and its result lines.
 func _draw_item_box(m: PartyMember) -> void:
-	_draw_items(m, false, 15)
-	for c in range(1, 39):
-		_scr.tile(c, 16, 22)
-	_scr.tile(0, 16, 20)
-	_scr.tile(39, 16, 20)
+	if bool(GameData.game().get("item_use", {}).get("whole_box", false)):
+		# Silver Blades: no bar across the box; the lines go in its rows 17-22 (DOSBox, save J: film nk frame 71,
+		# TOMAS / USES AN ITEM / NECKLACE; use4, GARRET's POTION)
+		_draw_items(m, false, 16)
+	else:
+		_draw_items(m, false, 15)
+		for c in range(1, 39):
+			_scr.tile(c, 16, 22)
+		_scr.tile(0, 16, 20)
+		_scr.tile(39, 16, 20)
 	if not _said.is_empty():
 		_t(1, 18, _said[0][0], GameScreen.CYAN)
 		_t(1, 19, _said[0][1], GameScreen.GREEN)
@@ -1010,6 +1016,14 @@ func _refresh() -> void:
 				_draw_scroll(m, false)
 				_t(1, 19, "THAT ITEM", GameScreen.GREEN)
 				_t(1, 20, "IS A COMBAT-ONLY ITEM...", GameScreen.GREEN)
+			elif _pending == "use" and _uses_first():
+				# Silver Blades (magic.pas CastSpell, read only; DOSBox, save J: TOMAS's NECKLACE, film nk frames 76-77):
+				# rows 17-22 cleared, "THAT ITEM" and the words green on rows 19-20, under the item list.
+				_draw_items(m, false)
+				_scr.img.fill_rect(Rect2i(8, 17 * 8, 38 * 8, 6 * 8), GameScreen.EGA[0])
+				_t(1, 19, "THAT ITEM", GameScreen.GREEN)
+				_t(1, 20, "IS ONLY USEFUL ON LOCKED DOORS." if _use_id == 31 else "IS A COMBAT-ONLY ITEM...",
+						GameScreen.GREEN)
 			else:
 				_draw_items(m, false)
 				var q := PrintWrap.lines(_question, 38)   # the original's printer (main chat 106); lab: "...IDENTIFY" (33) then "YOUR BANDED MAIL"
@@ -1338,6 +1352,14 @@ static func _wears_armour(m: PartyMember) -> bool:
 ## DOSBox twice, main chat 170: MATHEW, paladin 5): any member's USE opens the scroll's spells; CAST by a member who
 ## isn't a reader prints "<NAME> / OOPS!" over the page for the item pause, the scroll kept whole, then the item list.
 ## Pool says OOPS! at USE.
+## Silver Blades (game.json item_use uses_first; viewchar.pas UseItem, magic.pas CastSpell, read only; DOSBox, save J:
+## TOMAS's NECKLACE, film nk frames 72-77): a combat-only item's USE outside a fight prints <NAME> / USES AN ITEM and the
+## item first, pauses, then asks THAT ITEM / IS A COMBAT-ONLY ITEM... USE IT?; NO keeps it, YES spends a use. Curse's
+## routines read the same (not seen there); Pool's asks first.
+static func _uses_first() -> bool:
+	return bool(GameData.game().get("item_use", {}).get("uses_first", false))
+
+
 static func _oops_at_cast() -> bool:
 	return bool(GameData.game().get("item_use", {}).get("oops_at_cast", false))
 
@@ -1381,12 +1403,14 @@ func _use_item(m: PartyMember, it: GameItem, wasted: bool) -> String:
 		id = SpellTable.from_item(it.raw[61] & 0x7F)
 	if id == 0 or spells == null:
 		return ""     # lab: USE on readied armour does nothing
-	if not wasted and not SpellCaster.castable_outside(spells, id):
+	var combat_only := not wasted and not SpellCaster.castable_outside(spells, id)
+	if combat_only and not _uses_first():
 		_pending = "use"
 		_question = "THAT ITEM IS A COMBAT-ONLY ITEM..."
 		_mode = "confirm"
 		_pick = 1
 		return "\u0001"
+	_use_asks = combat_only
 	if wasted:
 		_spend(m, it, id)
 		return ""
@@ -1424,6 +1448,15 @@ static func _line_time(who: String, words: String) -> float:
 ## The Delay after USES AN ITEM is over: CAST SPELL ON WHOM for a one-member spell, else the spell at once.
 func _after_uses() -> void:
 	_said.clear()
+	if _use_asks:
+		# Silver Blades: the question after the item's lines (CastSpell's, called by UseItem after its PauseOnly)
+		_use_asks = false
+		_use_it = null
+		_pending = "use"
+		_question = "THAT ITEM IS A COMBAT-ONLY ITEM..."
+		_mode = "confirm"
+		_pick = 1
+		return
 	if SpellCaster.needs_member(spells, _use_id):
 		_mode = "use_whom"
 		_pick = 0
@@ -2115,6 +2148,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif _pending == "use" and it != null:
 					_say(_use_item(m, it, true))
 				_mode = "items"
+				if _pending == "use" and _uses_first():
+					_pick = maxi(_item_menu().find("USE"), 0)   # Silver: USE stays lit (film nky)
 			elif choice == "NO" or cancel:
 				if _pending == "use":
 					_scroll = null
