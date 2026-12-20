@@ -12872,6 +12872,31 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 355 (2026-12-19): Champions: healed, A9 rested, A18 won (no damage)
+
+- Lab `~/gbr/player_lab/p355` (p354's tools, sed). New: `rt.py X Y [AVOID...] [--from x,y] [--sp 5,10]` (walk.py's
+  route printed square by square, no keys: **check every walk with it first**), `mmc.sh NAME [SPELL]` (CAST, NEXT until
+  NAME shows with TARGET, TARGET; never aborts), `cp.py [--type]` (answers the copy-protection box from Manual.pdf's
+  text; sv2.sh now calls it). `p355/avoid.txt`: the unfought set-fight squares for walk.py --avoid.
+- **Healing:** members at 0 HP (status unconscious) don't heal by REST and can't memorize; a camp CLW raises them
+  (SIR 0 to 14, BOO 0 to 7). 5 hours of rest gave no natural HP. **Picks left pending when camp is left are lost** (again:
+  the clerics' picks made at 3,9 were gone at A9: REST TIME 0:00).
+- **Copy protection at SAVE varies:** this time WORD 5 after "BEFORE YOU PLAY" (RULE BOOK, PAGE 1) = PROTECTION.
+- **The door at 3,9 S:** walk.py's step shows 'LOCKED. BASH PICK EXIT' (a bare Up key showed nothing); BASH opened it
+  on the first try. 3,10 and 3,11 are a dead end (no way on to A9). **Unguarded walks** (no --avoid, my error) crossed
+  7,9 7,12 5,11 6,12 7,6 1,8 0,8 with no event; **A17's trap was sprung silently** (walk.py counted no text, no HP lost)
+  when the walk crossed 0,8, so A18 came: 'A CLERIC AND DRACONIANS ARE RUSHING FROM THE NORTH ... SOMEONE WAS AT THE TRAP'
+  (ATTACK / LEAVE) **on stepping onto 0,7** (no doorstep save: slot D in A9 was 43 steps back).
+- **A18 (won, no damage, +181, 185 steel, 2 gems; chain mail to BOO: AC 0, move 9).** Record `p355/f1/start.txt`: 5
+  hobgoblins (4 HP), 2 baaz (9 HP), cleric C3 12 HP, 6-8 squares up a diagonal corridor. Plan `p355/plan_a18.md` (fresh
+  planner). **Sleep's range from 29,14: TARGET at 21,7 and 22,7, not at 20,7, 21,6 or 20,6** (8 squares across, less up).
+  LUNA's Sleep at 21,7 took 4 hobgoblins; the cleric moved (no cast); MOONSHINE's Sleep at 26,10 took both baaz and a
+  hobgoblin that had come forward; MM from each mage on the cleric (12 to 7 to 2); he walked up to 25,9 and LUNA's
+  second Sleep at 24,8 took him. Bless (BAND, aimed at BOO) is a delayed cast: its aim opened later in the round; it took
+  5 of 8. **BOO's Silence 15' went off with no aim** (c on its row cast it at once; no effect seen on anyone: open).
+- Slots: C 3,9 healed 21:46 day 4; **D A9 rested 08:30 day 5** (`kr355_a9_rested_D`); **E 0,7 after A18, 09:18 day 5,
+  full HP, spells partly spent** (`kr355_a18_won_E`).
+
 ## Player 354 (2026-12-19): Champions: kender and Larcent joined, a pit patrol won, A16 won (unplanned)
 
 - Lab `~/gbr/player_lab/p354` (p353's tools, sed). New: `to.sh NAME` (Up/Down until party.py marks NAME: sel.py misses
