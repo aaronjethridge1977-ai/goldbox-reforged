@@ -172,6 +172,18 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 269: no new checks; Champions of Krynn's engine work (lab only), seven items
+
+- **Champions' engine work** (the Lead's go; docs/champions-changes.md "Built (main chat 269 …)"): the pack, record,
+  a new game's start, the outpost's places, money in steel, the moons, the overland, Silver's move mode, the save.
+  Every Champions key is new (content/champions); the shared code reads it only where game.json has it: Pool, Curse and
+  Silver Blades unchanged. Seen in DOSBox side by side (`data/c269/krynn/eng/side.sh`, `side2.sh`), not as checks.
+- **The gate:** godot OK, fast set 1081/1081 (3,722 s), the Curse list (below) on 268f692f over Combat 184's push
+  (`data/c269/gate269.sh`, worktree `wta`; `fast269.log`, `dck_curse77.log`). Four runs before it were stopped
+  (`gate_a`-`gate_d`): one to batch items, two for Combat 183's and 184's Silver pushes, one to set `DIFFCHECK_RES`
+  (diffcheck.sh's 02:44 edit reads it under `set -u`: each check's work folder was left behind).
+- No coverage to run (`pos/rank269.txt` = rank268; every sealed Curse check has its `cov230/<n>.json`).
+
 ## Chat 268: no new checks; chat 267's four items pushed; Champions of Krynn research 2 (DOSBox, docs only)
 
 - **Chat 267's items** (Feeblemind's end; P227 and the menus' first word by site; the desk's P229-P231) rebased over
