@@ -568,3 +568,26 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   by AddEffectWithMessage, cleared by a resisted effect and NullifyAttack) isn't 0, and nothing had been added yet
   (fxengine.pas, effhndlr.pas, read only). Ours tests every time: a difference, not built (it wants one session-wide
   "last effect added", kept across fights and camp, set by every effect added).
+
+## 14. Combat Chat 184 (2026-12-20): USE on VIEW and the scroll's reader
+
+- **USE on VIEW as Curse's** (game.json item_use: char_s 0.003, pause_s 0.1; viewchar.pas UseItem, read only). Seen
+  (save J walking, GARRET's POTION readied; film use4 at 30 fps): GARRET / USES AN ITEM / POTION drawn whole at frame 66
+  and held to 68, GARRET / IS .. at 69, IS HASTENED held 70-72, the item list at 73. Before: Pool's (the name typed too,
+  10 ms a character and 225 ms, x game speed: over a second). An unreadied item: MUST BE READIED on row 24 (one frame).
+- **Silver tells a scroll by its kind, not its slot** (39, 40 and the bundle's 73: magic.pas ItemReadable; Silver's
+  ITEMS gives them slot 10). PartyMember.is_scroll had it (main 257); now the sheet's USE, item_spell, spend_use and the
+  computer's item pick use it too. Before: ours took a Silver scroll for a wand (USES AN ITEM and byte 61's spell).
+- **A scroll's page lists only what its reader could cast from a scroll** (scroll_class_list; magic.pas AddScrollSpells,
+  ClassCanCastSpell with viaScroll, read only): spell by spell in the record's order, stopping at the first the reader
+  couldn't cast (a magic-user spell: a magic-user level, a human not in body armour in a fight, a ranger over 8, a thief
+  over 10; a cleric spell: a cleric level or a paladin over 8; a druid spell: a ranger over 6; Wisdom / Intelligence
+  over 8). Nothing listed: USE does nothing. Seen twice: NESSA's MAGE SCROLL 3 SPELLS lists GLOBE OF INVULNERABILITY,
+  DELAYED BLAST FIREBALL, CLOUD KILL for her; traded (unreadied first: MUST BE UNREADIED otherwise) and readied by
+  DURGIN (fighter 8 / thief 10): USE changes nothing but its own light (film du3, frame 44; du2 the same with another
+  scroll). A fighter can't ready a mage scroll (WRONG CLASS, film sc1 frame 58), as ours.
+- **Read, not built:** the OOPS! path (a lister who is no cleric or magic-user: a thief over 9 casts on 1d100 <= 75,
+  else OOPS!) can't be reached from save J (no paladin or ranger over 8, no thief over 10); oops_at_cast is set as
+  Curse's. In a fight Silver's OOPS! also ends the turn and the scroll then loses the spell (UseItem's done after
+  EndActions): not built. The cleric's own-scroll read test (slot 12) never holds in Silver (slot 10): its cleric
+  scrolls must be read like any other; ours' scroll_read tests the same slot, so the same.

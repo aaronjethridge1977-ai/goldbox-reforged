@@ -1278,8 +1278,60 @@ func _ready_item(m: PartyMember, it: GameItem) -> String:
 
 
 func _is_scroll(it: GameItem) -> bool:
-	var s := types.slot(it.type)
-	return s >= 11 and s <= 13
+	return PartyMember.is_scroll(it)
+
+
+## Silver Blades (game.json item_use scroll_class_list; Talonius' Silver Blades magic.pas AddScrollSpells and
+## ClassCanCastSpell, read only; Combat Chat 184): a read scroll's page lists its spells in order while the reader could
+## cast each from a scroll, and stops at the first one it couldn't. Elsewhere every spell on the scroll.
+static func scroll_spells(m: PartyMember, it: GameItem, fighting: bool) -> Array[int]:
+	var out: Array[int] = []
+	if it == null:
+		return out
+	var by_class := bool(GameData.game().get("item_use", {}).get("scroll_class_list", false))
+	for k in [60, 61, 62]:
+		if it.raw.size() <= k or it.raw[k] & 0x7F == 0:
+			continue
+		var id: int = it.raw[k] & 0x7F
+		if by_class and not scroll_class_can(m, id, fighting):
+			break
+		out.append(id)
+	return out
+
+
+## Silver Blades: can m's classes cast `id` from a scroll? A cleric spell: Wisdom over 8 and a cleric level, or a
+## paladin over 8; a druid spell: Wisdom over 8 and a ranger over 6; a magic-user spell: Intelligence over 8 and a
+## magic-user level (a human in body armour not in a fight), a ranger over 8, or a thief over 10. An earlier class's
+## level counts once the current class has passed it. DOSBox, save J: DURGIN (fighter 8 / thief 10) and a read-or-not
+## MAGE SCROLL 3 SPELLS, USE: nothing at all, the item list stays.
+static func scroll_class_can(m: PartyMember, id: int, fighting: bool) -> bool:
+	if spells == null or m == null:
+		return false
+	var act := CurseTraining.earlier(m)
+	var lv := func(c: int) -> int: return maxi(m.level_in(c), CurseTraining.old_level(m, c) * act)
+	var wis: int = m.stats[2] if m.stats.size() > 2 else 0
+	var intel: int = m.stats[1] if m.stats.size() > 1 else 0
+	match spells.spell_class(id):
+		SpellTable.CLERIC:
+			return wis > 8 and (lv.call(0) > 0 or lv.call(3) > 8)
+		SpellTable.DRUID:
+			return wis > 8 and lv.call(4) > 6
+		SpellTable.MAGE:
+			if intel <= 8:
+				return false
+			if lv.call(5) > 0 and (m.race_id != 7 or not fighting or not _wears_armour(m)):
+				return true
+			return lv.call(4) > 8 or lv.call(6) > 10
+	return false
+
+
+static func _wears_armour(m: PartyMember) -> bool:
+	if types == null:
+		return false
+	for it in m.items:
+		if it.readied and types.slot(it.type) == 2:
+			return true
+	return false
 
 
 ## Curse (game.json item_use oops_at_cast; main chat 200: Talonius' Curse viewchar.pas UseItem, read only; seen in
@@ -1310,6 +1362,8 @@ func _use_item(m: PartyMember, it: GameItem, wasted: bool) -> String:
 			return "OOPS!"
 		if not scroll_read(m, it):
 			return ""
+		if scroll_spells(m, it, in_combat).is_empty():
+			return ""       # Silver Blades: nothing this reader could cast (scroll_spells)
 		if not wasted and spells != null and it.raw.size() >= GameItem.SIZE:
 			# Lab (Combat Chat 5, camp, Restoration and Cure Light Wounds scrolls): the
 			# scroll's own page, "<NAME>'S SPELLS ON SCROLL", the last one lit (main chat 86,
@@ -1398,10 +1452,7 @@ func _scroll_ids() -> Array[int]:
 	var out: Array[int] = []
 	if _scroll == null:
 		return out
-	for k in [60, 61, 62]:
-		if _scroll.raw[k] & 0x7F > 0:
-			out.append(_scroll.raw[k] & 0x7F)
-	return out
+	return scroll_spells(_who(), _scroll, in_combat)
 
 
 ## The record byte of the spell lit on the scroll's page.
@@ -1533,9 +1584,11 @@ static func scroll_read(m: PartyMember, it: GameItem) -> bool:
 static func item_spell(m: PartyMember, it: GameItem) -> int:
 	if types == null:
 		return 0
-	var slot := types.slot(it.type)
-	if slot >= 11 and slot <= 13:
-		if m.class_level(0) == 0 and m.class_level(1) == 0:
+	if PartyMember.is_scroll(it):
+		if bool(GameData.game().get("item_use", {}).get("scroll_class_list", false)):
+			if scroll_spells(m, it, true).is_empty():
+				return 0
+		elif m.class_level(0) == 0 and m.class_level(1) == 0:
 			return 0
 		var k0: int = scroll_pick.get(it, -1)
 		if k0 >= 60 and it.raw[k0] & 0x7F > 0:
@@ -1550,8 +1603,7 @@ static func item_spell(m: PartyMember, it: GameItem) -> int:
 
 
 static func spend_use(m: PartyMember, it: GameItem, id: int) -> void:
-	var slot := types.slot(it.type) if types != null else 0
-	if slot >= 11 and slot <= 13:
+	if types != null and PartyMember.is_scroll(it):
 		# A scroll's USE spends through GAME.OVR 0x2A2A2 (0x22C77, after 0x2A255's scroll test), as SCRIBE does
 		# (main chat 76): the last of bytes 60-62 holding the spell emptied, byte 48 one down, the scroll gone
 		# below 210. Was: the chosen slot emptied, the scroll gone when all three were empty.

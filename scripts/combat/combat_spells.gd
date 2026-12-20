@@ -2667,8 +2667,7 @@ func ai_use_item(i: int, tries: int) -> bool:
 		for it in m.items:
 			if it.raw.size() < GameItem.SIZE or not it.readied:
 				continue
-			var slot := CharacterSheet.types.slot(it.type)
-			if (slot >= 11 and slot <= 13) or it.raw[62] >= 0x80 or it.raw[61] == 0:
+			if PartyMember.is_scroll(it) or it.raw[62] >= 0x80 or it.raw[61] == 0:
 				continue
 			# The weighing takes the byte less 23 over 56 in both games (Talonius' Curse combatai.pas, read only); the
 			# use casts the item's own spell (SpellTable.from_item: Curse's byte as it is; Combat Chat 91).
