@@ -246,9 +246,9 @@ static func draw_coin_page(scr: GameScreen, coins: PackedInt32Array, choosing: b
 		var c: int = kinds[i]
 		var lit := choosing and i == coin
 		if lit and GameScreen.inverse_highlight():
-			scr.text_inverse(2, 2 + i, "%s %d" % [TreasureScreen.MONEY_LABELS[c], coins[c]])
+			scr.text_inverse(2, 2 + i, "%s %d" % [PartyMember.coin_names()[c], coins[c]])
 		else:
-			scr.text(2, 2 + i, "%s %d" % [TreasureScreen.MONEY_LABELS[c], coins[c]],
+			scr.text(2, 2 + i, "%s %d" % [PartyMember.coin_names()[c], coins[c]],
 				GameScreen.WHITE if lit else GameScreen.GREEN)
 		scr.list_line(2 + i, i)
 	if choosing:
@@ -256,7 +256,7 @@ static func draw_coin_page(scr: GameScreen, coins: PackedInt32Array, choosing: b
 		scr.text(0, 24, "SELECT TYPE OF COIN", 13)
 		scr.menu_line(24, TreasureScreen.coin_menu(), 20, 0)   # Curse: SELECT EXIT (main chat 198, money.pas TakeMoneyMenu)
 	else:
-		var ask := "HOW MUCH %s WILL YOU TAKE? " % TreasureScreen.MONEY_LABELS[amount_coin]
+		var ask := "HOW MUCH %s WILL YOU TAKE? " % PartyMember.coin_names()[amount_coin]
 		scr.text(0, 24, ask, GameScreen.GREEN)
 		scr.text(ask.length(), 24, typed, GameScreen.WHITE)
 	scr.update()

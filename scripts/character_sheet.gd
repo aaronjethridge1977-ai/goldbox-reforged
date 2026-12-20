@@ -427,7 +427,7 @@ func _draw_page(m: PartyMember, coin_lit: int = -1) -> void:
 		_t(5, 7 + i, v, G)
 	var held := coins_held(m)
 	for k in held.size():
-		var name: String = COIN_NAMES[held[k]]
+		var name: String = PartyMember.coin_names()[held[k]]
 		var color := W if k == coin_lit else G
 		_t(20 - name.length(), 7 + k, name, color)
 		_t(21, 7 + k, str(m.money[held[k]]), color)
@@ -528,7 +528,7 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	var held := coins_held(m)
 	for k in mini(held.size(), 7):
 		var n := str(m.money[held[k]])
-		var line: String = String(COIN_NAMES[held[k]]).rpad(18 - n.length()) + n
+		var line: String = String(PartyMember.coin_names()[held[k]]).rpad(18 - n.length()) + n
 		if k == coin_lit:
 			_t(20, 9 + k, line, W)
 			_scr.text_inverse(20, 9 + k, line)
@@ -1103,7 +1103,7 @@ func _refresh() -> void:
 			_menu(TreasureScreen.coin_menu(), int(GameData.game().get("sheet_coin_col", 20)))
 		"amount":
 			_draw_page(m)
-			var q := "HOW MUCH %s WILL YOU %s?" % [COIN_NAMES[_coin], "TRADE" if _pending == "coin_trade" \
+			var q := "HOW MUCH %s WILL YOU %s?" % [PartyMember.coin_names()[_coin], "TRADE" if _pending == "coin_trade" \
 					else ("DEPOSIT" if vault_pile != null else "DROP")]
 			_t(0, 24, q, GameScreen.GREEN)
 			_t(q.length() + 1, 24, _amount, GameScreen.WHITE)

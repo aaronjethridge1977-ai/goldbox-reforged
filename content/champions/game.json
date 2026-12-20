@@ -168,5 +168,102 @@
 		"layout": "boxed",
 		"_about": "VIEW's page boxed, as Silver Blades' (CharacterSheet._draw_boxed_page; main chat 269, DOSBox: the Champions lab, the Player's save B, VIEW SIR LOIN: the same boxes, STATUS:OKAY, HIT POINTS 28/28, ARMOR CLASS 6, THAC0 17, DAMAGE 1D2+6, ENCUMBRANCE 564, MOVEMENT 12)."
 	},
-	"sheet_coin_col": 21
+	"sheet_coin_col": 21,
+	"shop": {
+		"title": "",
+		"first_row": 1,
+		"rows": 22,
+		"opens_at": 0,
+		"width": 30,
+		"esc_keeps_lit": true,
+		"_list": "As Silver Blades' (main chat 269, DOSBox: Throtl's armoury, BUY: the 13 items from row 1, HOOPAK lit, ITEMS: BUY EXIT) but the line 30 wide (the price ends at column 30).",
+		"open_keeps_lit": true,
+		"open_keeps_text": true,
+		"_open": "Main chat 269 (DOSBox, the Champions lab at Throtl): the shop opens keeping the shared light (ARMOURY taken by its letter, the fourth word: APPRAISE lit) and the script's text (WHERE DO YOU WISH TO GO?), as Curse's (open_keeps_lit, open_keeps_text)."
+	},
+	"shop_place_line": true,
+	"_shop": "Silver Blades' shop (main chat 269): the place line kept on the shop's screen, as the original's at Throtl's armoury (DOSBox, the Champions lab: 7,13 N 00:00 and the outpost's WHERE DO YOU WISH TO GO? stay above BUY VIEW POOL APPRAISE EXIT); the list as Silver Blades' until seen.",
+	"money": {
+		"_about": "Champions' coins (main chat 269): START.EXE's names in the record's order (Silver Copper Bronze Platinum Steel Gems Jewelry; the record's seven words at 0xEB); the values in silver (the Rule Book pp.4, 9: 1 steel = 2 platinum = 5 bronze = 10 copper = 50 silver); prices in steel (index 4). DOSBox (the Champions lab, the Player's save B at Throtl's armoury): SIR LOIN's 4 steel buying a MACE at 2 left STEEL 2 and ENCUMBRANCE 622; ours (Pool's coins) had broken them into GOLD 3 PLATINUM 3 (626).",
+		"values": [
+			1,
+			5,
+			10,
+			25,
+			50
+		],
+		"names": [
+			"SILVER",
+			"COPPER",
+			"BRONZE",
+			"PLATINUM",
+			"STEEL",
+			"GEMS",
+			"JEWELRY"
+		],
+		"price_coin": 4
+	},
+	"camp_picture": 59,
+	"camp_menu_label": false,
+	"alter_menu": [
+		"ORDER",
+		"DROP",
+		"SPEED",
+		"ICON",
+		"PICS",
+		"LEVEL",
+		"EXIT"
+	],
+	"_camp_picture": "The camp as Silver Blades': PIC block 59 (every PIC file of Champions holds one) for the campfire, the camp's menu on row 24 from column 0 with no CAMP: label (main chat 269, DOSBox: Throtl's inn, THE PARTY MAKES CAMP..., SAVE VIEW MAGIC REST ALTER FIX EXIT). ALTER's words as the Rule Book's (ORDER DROP SPEED ICON PICS LEVEL EXIT; docs/champions-changes.md section 5), not yet seen.",
+	"temple": {
+		"_about": "Silver Blades' own temple (Talonius' Silver Blades temple.pas, read only; DOSBox main chat 258, lab data/c258/temple258; Combat 159): the ten cures free, no prices or questions, Enter or H works the lit one and the list stays (TempleScreen free_cure); the menu a plain horizontal one: Enter the lit word, Left / Right the light, Up / Down the member (plain_menu); the shared light kept; no rope under the title, no EXIT line.",
+		"open_keeps_lit": true,
+		"free": true,
+		"plain_menu": true,
+		"exit_row": false,
+		"title_rule": false,
+		"cures": [
+			[
+				"CURE BLINDNESS",
+				0
+			],
+			[
+				"CURE DISEASE",
+				0
+			],
+			[
+				"CURE LIGHT WOUNDS",
+				0
+			],
+			[
+				"CURE SERIOUS WOUNDS",
+				0
+			],
+			[
+				"CURE CRITICAL WOUNDS",
+				0
+			],
+			[
+				"HEAL",
+				0
+			],
+			[
+				"NEUTRALIZE POISON",
+				0
+			],
+			[
+				"RAISE DEAD",
+				0
+			],
+			[
+				"REMOVE CURSE",
+				0
+			],
+			[
+				"STONE TO FLESH",
+				0
+			]
+		]
+	},
+	"_temple": "Silver Blades' temple (main chat 269): the plain menu HEAL VIEW POOL APPRAISE EXIT, opening on the shared light (DOSBox, the Champions lab: TEMPLE, the second word, opens on VIEW). Its cure list and prices as Silver Blades' (free) until seen: open. The original also keeps the script's text there (row 17); ours' temple clears it (Combat's temple_screen.gd)."
 }
