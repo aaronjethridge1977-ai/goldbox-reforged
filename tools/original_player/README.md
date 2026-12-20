@@ -12872,6 +12872,29 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 352 (2026-12-19): Champions: Throtl A9 won, A4's rats, three patrols
+
+- Lab `~/gbr/player_lab/p352` (p351's tools, sed). New: `memo.sh NAME SPELL N [SPELL N]` (camp MAGIC MEMORIZE; worked
+  from the camp menu for the mages, not for BOO's Bless: "no row BLESS"; check REST TIME after), `sv2.sh SLOT NAME` (camp
+  SAVE that stops at the copy-protection box), `adj.py` (the key from the member whose turn it is to an adjacent live
+  foe, awake first; MAGE or NONE). **adj.py doesn't walk:** a loop of it guards members out of reach, and sleepers wake
+  (2 woke while it idled): walk members to the sleepers by hand. Fight records `p352/f2` (A9), `f3`-`f5` (patrols).
+- **Memorizing:** a cast spell is not re-queued: REST TIME shows 0:00 until MAGIC MEMORIZE picks the spells again
+  (CHOOSE SPELL m on the row, e, e, YES). **Only slots A-J.**
+- **Copy protection at SAVE:** 'WHAT IS WORD # 8 AFTER THE HEADING "BEGINNING TO PLAY" (RULE BOOK, PAGE 2)?':
+  LOAD (Manual.pdf p.2). BackSpace clears a stray key; then the slot list.
+- **A4** (1,13): LEAVE doesn't escape: 10 giant rats came (no zombies); LUNA's Sleep took 7. **A9** (door at 0,11 E,
+  LOCKED: BASH): a cleric C3 (12 HP, AC 3) behind 5 skeletons (4 HP); plan `p352/plan_a9.md` (fresh planner): Sleep
+  aimed at the cleric's square (30,14), BOO TURN (all 4 left turned and left the field), BAND killed the sleeping
+  cleric. +491 XP; 200 steel, chain mail, Shield +1 (tested by AC), potion, 2 CLER SCROLL. "THIS LOOKS LIKE A SAFE
+  PLACE TO REST." AXEL: chain mail + Shield +1: AC -1, move 9.
+- Patrols: 0,10 (7 rats, 4 centipedes: 2 Sleeps), 2,12 (5 rats, 3 skeletons, 2 centipedes), 3,12 (3 baaz, 5 warriors
+  F3 18 HP: 4 Sleeps, Bless, MMs; **MM did no damage to a baaz**; SIR 18/28, BOO 12/20). walk.py from A9 to A20 goes
+  south first (the room's only door is west).
+- Moons: day 2 19:29 / 23:51: Solinari full, Lunitari ring, Nuitari full; day 3 04:37: Lunitari an outline only.
+  Shots `p352/moons_*_top.png`.
+- Slots: G **A9 unrested 05:05 day 3** (`kr352_a9_unrested_G`), H A9 rested 04:37, I A9's door, J A9 rested 19:29.
+
 ## Player 351 (2026-12-19): Champions: the outpost, Throtl's gate (A1) won, the first patrol won
 
 - Lab `~/gbr/player_lab/p351` (p350's tools, sed; `env.sh` (source it: the env and cd), `sv.sh SLOT NAME` (camp SAVE,
