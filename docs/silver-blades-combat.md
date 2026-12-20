@@ -520,3 +520,16 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   fight, NESSA's MANUAL aim on herself, TARGET): HOLD MONSTERS, c183hm.log 105.15 and 116.63; CHARM MONSTERS (poked
   with spell.sh SP=81), c183sccm.log 93.77 and 97.64; each time AIM:NEXT PREV MANUAL TARGET CENTER EXIT 0.2-0.3 s later
   (the lab's speed). A computer caster's own pick of itself (the arm that burns a pick) is not built.
+- **A computer caster's aim as Curse's** (game.json aim_one_try, aim_no_area; cbtacts.pas SelectSpellTarget is Curse's
+  line for line, read only): one AcquireTarget a pick and no area test. Seen (save J's commander fight): the BC
+  NECROMANCER's Lightning Bolt, one aim draw at 0x18c1d and then its 10d6, three times (c183scf1.log D314 d6, c183ap.log
+  D130 d5, c181a.log D95 d6); in c183scf1 the bolt took DURGIN and its own BC TROOPER (192.75, 193.14). Ours (combat183/
+  proj ai183.gd): a team-1 caster's bolt at GARRET with its ally beside him: aimed. Before: Pool's twenty tries and
+  area test. The weighing before the cast (Curse's area_weigh_saves) not compared.
+- **Magic resistance's 91 and 82 kept** (CheckSpellResistance): nothing to build. 91 is the Cloudkill clock, which ours
+  puts on the caster without a resistance check; 82 (dragon fear, EffDragonFear) isn't built for Silver.
+- **approach_sectors** (the computer's step by DirTowardTarget, strict, as the facing of section 10): read, not seen,
+  not built. Staged twice (combat183/stage.py pokes a creature's arena cell at DS:0x7EE3 and its combat record's target
+  +0x0A): a BC TROOPER put at 21,11 for NESSA at 23,11 stepped to 22,12 (south-east: its east and north-east cells
+  unknown); put at 22,12 for ALWYN at 24,12 with NESSA moved off, it didn't step at all. A poked cell doesn't make a
+  real position (another record of where figures stand, likely); a natural same-row, two-apart approach is the look.
