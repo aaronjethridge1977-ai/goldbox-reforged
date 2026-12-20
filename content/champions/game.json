@@ -94,6 +94,7 @@
 	"monster_side_from_record": true, "_monster_side_from_record": "A loaded monster's side from its own record's hostile byte (0x18A; main chat 272, DOSBox, the Player's Jelek save E walked to 10,14: ECL2 block 50's ambush loads MYSELLIA (MON2CHA 54, the byte 0) with the evil fighters, rogues and curates (1): A SMALL FIGURE JOINS THE BATTLE ON YOUR SIDE, and she fights with the party; ours had her attack SIR LOIN). 0 in MON1 15 KILDIRF, 34 STRANGBOURN; MON2 23 MAYA, 54, 60 SIR RINGWALD, 61 LYN SWIFTFOOT, 62 VARIANNA; MON3 20 OGRE.",
 	"spell_list_counts": true, "_spell_list_counts": "Combat Chat 186 (DOSBox, the Champions lab copied to combat186/klab, save G, ENCAMP MAGIC CAST: LUNA TICK 'S SPELLS IN MEMORY lists MAGIC MISSILE (2)): each spell once, a repeat counted, as Silver Blades' and Curse's.",
 	"menus": {
+		"trade_to_keeps_lit": true, "trade_says_overloaded": true, "_trade": "Main chat 274, DOSBox (the Player's p387 save I on the overland, ENCAMP, VIEW, T; lab krynn/klab/tr274 t1.png, tl_*.png): TRADE TO? SELECT EXIT keeps the shared light (TRADE's place: EXIT lit; Enter went back to the sheet, twice; ours lit SELECT, Pool's); a coin trade the receiver can't carry (SIR LOIN's 2524 steel to LUNA TICK) shows OVERLOADED on row 24 for about 0.2 s with the coins unlit, then SELECT TYPE OF COIN again (Pool's never shows).",
 		"esc_keeps_light": true,
 		"_esc_keeps_light": "Combat Chat 186 (DOSBox, the Champions lab, save G at Throtl: ENCAMP, ALTER, Esc lights SAVE, twice; ALTER SPEED lit, Esc lights MAGIC; MAGIC MEMORIZE lit, Esc lights VIEW; camp_screen.gd): Esc from ALTER or MAGIC leaves the shared light where it was (Pool: Esc takes EXIT).",
 		"enter_takes_lit": true,
@@ -183,7 +184,7 @@
 		"layout": "boxed", "mid_pillar_caps": true, "xp_one_line": true, "order": {"class": "KNIGHT", "byte": 92, "names": ["", " OF THE CROWN", " OF THE SWORD", " OF THE ROSE"]}, "_view_186": "Combat Chat 186 (DOSBox, the Champions lab copied to combat186/klab, save G, VIEW SIR LOIN; character_sheet.gd _draw_boxed_page): KNIGHT OF THE CROWN on row 5 (the record byte 0x5C, 1; GAME.OVR strings ' of the Crown', ' of the Sword', ' of the Rose'), EXPERIENCE 3785 on row 7 from column 20, all white, no commas ('Experience ' then the number), the middle pillar with a base at row 15 and a top at row 17.",
 		"_about": "VIEW's page boxed, as Silver Blades' (CharacterSheet._draw_boxed_page; main chat 269, DOSBox: the Champions lab, the Player's save B, VIEW SIR LOIN: the same boxes, STATUS:OKAY, HIT POINTS 28/28, ARMOR CLASS 6, THAC0 17, DAMAGE 1D2+6, ENCUMBRANCE 564, MOVEMENT 12)."
 	},
-	"sheet_coin_col": 21,
+	"sheet_coin_col": 21, "sheet_coin_pick_pad": 14, "_sheet_coin_pick_pad": "The sheet's coin pick (DROP, TRADE): each count left-aligned from column 34, the name padded to 14 from column 20 (main chat 274, DOSBox, camp VIEW TRADE: STEEL 2524 and GEMS 2 (SIR LOIN), STEEL 830 (BOO BEGONE); tr274/t7.png, boo1.png; ours right-aligned at 37).",
 	"shop": {
 		"title": "",
 		"first_row": 1,

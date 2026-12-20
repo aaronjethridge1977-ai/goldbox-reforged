@@ -325,7 +325,9 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray, item_stri
 	m.race = RACES[d[0x2E]] if d[0x2E] < RACES.size() else "?"
 	m.class_id = d[0x2F]
 	m.char_class = CLASSES[d[0x2F]] if d[0x2F] < CLASSES.size() else "?"
-	m.age = d[0x30]
+	# A word, as the creation writes it (CreationRules.start_record): Champions' elves are 290 and more (main chat 274, DOSBox,
+	# the Player's p387 save I: BOO BEGONE 290 YEARS; ours showed the low byte, 34).
+	m.age = d.decode_u16(0x30)
 	m.alignment = ALIGNMENTS[d[0xA0]] if d[0xA0] < ALIGNMENTS.size() else "?"
 	m.gender = "FEMALE" if d[0x9E] & 1 else "MALE"
 	m.stats = PackedInt32Array([d[0x10], d[0x11], d[0x12], d[0x13], d[0x14], d[0x15]])

@@ -547,9 +547,13 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	# DROP / TRADE's coin pick (DropMoneyMenu): the same lines, 18 wide from column 20, as a vertical menu, the lit one
 	# inverse (not filmed in Silver Blades; Curse's lit coin is inverse, DOSBox main chat 198).
 	var held := coins_held(m)
+	# Champions (game.json sheet_coin_pick_pad): each count from the line's 15th column, left-aligned (main chat 274,
+	# DOSBox, camp VIEW TRADE: SIR LOIN's STEEL 2524 and GEMS 2, BOO BEGONE's STEEL 830, all from column 34; the lit
+	# line inverse to the count's end).
+	var pad := int(GameData.game().get("sheet_coin_pick_pad", 0))
 	for k in mini(held.size(), 7):
 		var n := str(m.money[held[k]])
-		var line: String = String(PartyMember.coin_names()[held[k]]).rpad(18 - n.length()) + n
+		var line: String = String(PartyMember.coin_names()[held[k]]).rpad(pad if pad > 0 else 18 - n.length()) + n
 		if k == coin_lit:
 			_t(20, 9 + k, line, W)
 			_scr.text_inverse(20, 9 + k, line)
@@ -1118,10 +1122,15 @@ func _refresh() -> void:
 			_t(0, 24, q, MAGENTA)
 			_menu(["YES", "NO"], q.length() + 1)
 		"coin":
-			_draw_page(m, _coin_cursor)
-			_t(0, 24, "SELECT TYPE OF COIN", MAGENTA)
-			# Curse's sheet passes ' Select' (a leading space: viewchar.pas, read only): its menu from column 21 (DOSBox, ck94)
-			_menu(TreasureScreen.coin_menu(), int(GameData.game().get("sheet_coin_col", 20)))
+			if _message != "":
+				# A refusal (Champions' OVERLOADED, menus trade_says_overloaded) alone on row 24, no coin lit (main chat
+				# 274, DOSBox: tr274/tl_0.png).
+				_draw_page(m, -1)
+			else:
+				_draw_page(m, _coin_cursor)
+				_t(0, 24, "SELECT TYPE OF COIN", MAGENTA)
+				# Curse's sheet passes ' Select' (a leading space: viewchar.pas, read only): its menu from column 21 (DOSBox, ck94)
+				_menu(TreasureScreen.coin_menu(), int(GameData.game().get("sheet_coin_col", 20)))
 		"amount":
 			_draw_page(m)
 			var q := "HOW MUCH %s WILL YOU %s?" % [PartyMember.coin_names()[_coin], "TRADE" if _pending == "coin_trade" \
@@ -1856,7 +1865,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					_mode = "coin_whom"
 					# TRADE TO? lights SELECT (main chat 158, DOSBox at 3:0's camp: T, then Enter took SELECT; ours kept
 					# TRADE's place, the 2nd word, and lit EXIT: Enter went back to the view page; check 595).
-					_pick = 0
+					# Champions keeps the shared light (game.json menus trade_to_keeps_lit; main chat 274, DOSBox, camp VIEW
+					# T: TRADE TO? SELECT EXIT with EXIT lit, Enter back to the sheet, twice; S selected).
+					if not bool(GameData.game().get("menus", {}).get("trade_to_keeps_lit", false)):
+						_pick = 0
 					if _target < 0:
 						_target = _target_kept
 				"DROP", "DEPOSIT":
@@ -2217,6 +2229,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					if _people[_target].can_take_coins(n):
 						m.money[_coin] -= n
 						_people[_target].money[_coin] += n
+					elif bool(GameData.game().get("menus", {}).get("trade_says_overloaded", false)):
+						# Champions shows it (main chat 274, DOSBox, camp TRADE of SIR LOIN's 2524 steel to LUNA TICK:
+						# OVERLOADED on row 24 for about 0.2 s, the coins unlit, then the coin list again).
+						_say("OVERLOADED")
 				else:
 					m.money[_coin] -= n
 					m.lower_load(n)     # a DROP (GAME.OVR 0x2568A)
