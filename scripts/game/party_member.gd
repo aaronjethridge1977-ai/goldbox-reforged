@@ -40,6 +40,24 @@ const ALIGNMENTS := ["LAWFUL GOOD", "LAWFUL NEUTRAL", "LAWFUL EVIL", "NEUTRAL GO
 const MONEY_NAMES := ["COPPER", "SILVER", "ELECTRUM", "GOLD", "PLATINUM"]
 ## Coin values in copper (AD&D: 1 pp = 5 gp = 10 ep = 100 sp = 1000 cp).
 const COIN_VALUE := [1, 10, 100, 200, 1000]
+const COIN_NAMES := ["COPPER", "SILVER", "ELECTRUM", "GOLD", "PLATINUM", "GEMS", "JEWELRY"]
+
+
+## A game's own coins (game.json "money"; main chat 269, Champions: SILVER COPPER BRONZE PLATINUM STEEL, 1 steel = 2
+## platinum = 5 bronze = 10 copper = 50 silver, steel the price coin): the five coins' values in the smallest, Pool's
+## COIN_VALUE without one.
+static func coin_values() -> Array:
+	return GameData.game().get("money", {}).get("values", COIN_VALUE)
+
+
+## The seven names (five coins, gems, jewelry) as the screens print them.
+static func coin_names() -> Array:
+	return GameData.game().get("money", {}).get("names", COIN_NAMES)
+
+
+## The coin prices are counted in (Pool's gold, 3; Champions' steel, 4).
+static func price_coin() -> int:
+	return int(GameData.game().get("money", {}).get("price_coin", 3))
 const RACE_ELF := 2
 ## Item types an elf gets +1 to hit with: long and short swords and bows.
 const ELF_WEAPONS := [36, 37, 41, 42, 43, 44]
@@ -1458,8 +1476,9 @@ func refresh_cache() -> void:
 ## Coins on hand, in copper.
 func wealth_copper() -> int:
 	var total := 0
+	var v := coin_values()
 	for i in 5:
-		total += money[i] * COIN_VALUE[i]     # coins only: gems and jewellery are not money
+		total += money[i] * int(v[i])     # coins only: gems and jewellery are not money
 	return total
 
 
@@ -1488,14 +1507,11 @@ func pay_gold(gold: int) -> bool:
 ## gold) paying Tempus' ID left 367 platinum; ours floored it to 366 platinum and 4 gold). Training
 ## gives silver change (pay_training).
 func pay_gold_in_shop(gold: int) -> bool:
-	var purse := (wealth_copper() + 100) / COIN_VALUE[3]
+	var unit := int(coin_values()[price_coin()])
+	var purse := (wealth_copper() + unit / 2) / unit
 	if purse < gold:
 		return false
-	var whole := (purse - gold) & 0xFFFF     # 0x8F:0x52 takes a word
-	for i in 5:
-		money[i] = 0
-	money[4] = whole * COIN_VALUE[3] / COIN_VALUE[4]
-	money[3] = whole - money[4] * COIN_VALUE[4] / COIN_VALUE[3]
+	money = CoinPile.set_gold(money, (purse - gold) & 0xFFFF)     # 0x8F:0x52 takes a word
 	return true
 
 
@@ -1503,8 +1519,12 @@ func pay_gold_in_shop(gold: int) -> bool:
 ## they are (lab, chat 8: selling a Two-Handed Sword for 15 gold added 3 platinum, a Flail
 ## for 1 gold added 1 gold; silver untouched).
 func receive_gold(gold: int) -> void:
-	money[4] += gold / 5
-	money[3] += gold % 5
+	var v := coin_values()
+	var pc := price_coin()
+	var per := int(v[4]) / int(v[pc])     # price coins to the largest coin (Pool 5; Champions' steel the largest: 1)
+	money[4] += gold / per
+	if pc != 4:
+		money[pc] += gold % per
 
 
 ## What Raise Dead costs the raised (the temple's RAISE DEAD, GAME.OVR 0x4B76-0x4C9D, after it sets HP 1
@@ -1631,7 +1651,7 @@ func money_text() -> String:
 	var parts := PackedStringArray()
 	for i in range(4, -1, -1):
 		if money[i] > 0:
-			parts.append("%s %d" % [MONEY_NAMES[i], money[i]])
+			parts.append("%s %d" % [coin_names()[i], money[i]])
 	return ", ".join(parts) if not parts.is_empty() else "no money"
 
 
