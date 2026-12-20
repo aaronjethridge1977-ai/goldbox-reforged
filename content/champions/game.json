@@ -84,6 +84,7 @@
 			"CHAMPION"
 		]
 	},
+	"spell_list_counts": true, "_spell_list_counts": "Combat Chat 186 (DOSBox, the Champions lab copied to combat186/klab, save G, ENCAMP MAGIC CAST: LUNA TICK 'S SPELLS IN MEMORY lists MAGIC MISSILE (2)): each spell once, a repeat counted, as Silver Blades' and Curse's.",
 	"menus": {
 		"esc_keeps_light": true,
 		"_esc_keeps_light": "Combat Chat 186 (DOSBox, the Champions lab, save G at Throtl: ENCAMP, ALTER, Esc lights SAVE, twice; ALTER SPEED lit, Esc lights MAGIC; MAGIC MEMORIZE lit, Esc lights VIEW; camp_screen.gd): Esc from ALTER or MAGIC leaves the shared light where it was (Pool: Esc takes EXIT).",
@@ -111,8 +112,8 @@
 		"memorize_title_rope": false,
 		"memorize_counts_row": 18,
 		"_memorize": "MEMORIZE: no rope under the title, the counts from row 18 with no CAN MEMORIZE: (Talonius' Silver Blades camp.pas DisplaySpellSlots, read only; DOSBox main chat 259, lab data/c259/st259/mem/mem1-4; Combat 159).",
-		"list_title_rope": false,
-		"_list_title_rope": "The camp's spell lists but MEMORIZE's (SCRIBE, CAST, the pending list) draw no rope under the title (Talonius' Silver Blades border.pas DrawListFrame, read only; DOSBox main 257 data/c257/cr/o_scr2.png; Combat 158).",
+		"list_title_rope": true,
+		"_list_title_rope": "Combat Chat 186 (DOSBox, the Champions lab copied to combat186/klab, save G): VIEW's ITEMS page and the camp's CAST list (LUNA TICK 'S SPELLS IN MEMORY) draw the rope under the title on row 2, as Pool's and Curse's (Silver Blades' DrawListFrame draws none).",
 		"walk_enter_takes_lit": true,
 		"inverse_highlight": true,
 		"_inverse_highlight": "The lit menu word and the lit list line inverse, as Curse's (DOSBox main chat 256: data/c256/fix/o_camp.png camp SAVE, vlt/o_items.png READY and the lit item, vlt/cmp_items.png TAKE: ITEMS; Combat 156)."
