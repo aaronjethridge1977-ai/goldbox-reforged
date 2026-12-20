@@ -12872,6 +12872,26 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 359 (2026-12-20): Champions: B5 try 3 missed round 1 (card 17, to the Lead); a temple patrol won
+
+- Lab `~/gbr/player_lab/p359` (p358's tools, sed). New: `after.sh [N]` (after a fight: CONTINUE BATTLE NO, Return
+  through the texts, until the walking menu), `defeat_b5.md` (card 17's report).
+- **B5 try 3** (b5go.sh: E reloaded, PfE x2, Bless; same start as tries 1-2): AXEL swung first (miss), then **a foe Hold
+  Person held BAND and LUNA (fx 52) before BOO's turn**; BOO's Silence on the curate took at once (fx 21); MOONSHINE's
+  Sleep at 29,14 took only BR 29,14 + baaz 29,13; SIR hit baaz 28,13. 2 of 6 casters out, 2 held: missed. With try 1
+  that is the plan's second miss: card 17, defeat report, board request to the Lead. **Skipping hurts: the Cluebook
+  (p. 10) says B8's draconians come and B9 stops being empty only after B5, and B10 needs it too** (walked 8-9,0-2:
+  no event).
+- **`hit.sh` takes X key names:** PgDn is `Next` (my `hit.sh Next` was SIR's attack; the next PgDn went to MOONSHINE's
+  turn: ATTACK ALLY, answered NO). `castat.py` runs from the lab folder with env.sh sourced (env.sh cds to player_lab).
+- **Patrol at 10,2** (walking 9,3 to 9,2: 9,3 N is a wall): 4 warriors (18 HP) + 3 clerics (C3). BOO Silence on
+  cleric 26,11 (only he was silenced), LUNA Sleep at 26,11 (2 clerics + 1 warrior), BAND Charm on cleric 25,11 (took at
+  once), MOONSHINE Sleep at 28,11 (2 warriors); then **fight.py "SIR LOIN=MELEE;...;MOONSHINE=GUARD" finished it**
+  (refused ATTACK ALLY on the charmed cleric; stopped at CONTINUE BATTLE: NO = won). Nobody hurt. Loot plain.
+- **Rest refills:** MOONSHINE showed 0 free slots after her spent Sleep (a moon bonus); BAND's Charm and BOO's
+  Silence are SPECIAL spells (1 free each); LUNA 1 first-level. REST 4:15 at 10,2 undisturbed.
+- Slots: E B5 door (12,4, 16:02); **F 10,2 rested, all spells, 20:29 day 7** (`kr359_b8_door_F`).
+
 ## Player 358 (2026-12-20): Champions: temple B2, B3, B4 won; B5 try 2 fled by a tool fault
 
 - Lab `~/gbr/player_lab/p358` (p357's tools, sed). New: `boot.py SLOT` (restart DOSBox :97 and load a Champions slot to
