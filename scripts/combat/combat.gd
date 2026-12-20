@@ -401,6 +401,14 @@ func start_round() -> void:
 		# dropped (not forgotten), and a wounded figure may cast again.
 		c["pending"] = {}
 		c["no_spells"] = false
+		# Silver Blades (game.json cloud_bars_cast; Talonius' Silver Blades cbtacts.pas BeginRound and cbtmap.pas
+		# ProbeDirection, read only; P234): a figure with any of its cells in a Stinking Cloud as the round starts casts
+		# nothing this round (its CAST is not offered and the computer picks no spell), coughing or not. Pool and Curse
+		# allow casting at every round's start.
+		if magic and field != null and GameData.game().get("cloud_bars_cast", false):
+			for p in cells(c):
+				if field.tile(p.x, p.y) == CombatSpells.CLOUD_GROUND:
+					c["no_spells"] = true
 		# The sides as the round starts (both games' CountTeams, DS:0x6814): a figure that changes sides in the round (a
 		# berserk, a charm) is still counted on its old side till the round's end (CombatSpells._enemy_left).
 		c["round_team"] = int(c.team)
