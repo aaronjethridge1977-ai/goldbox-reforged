@@ -532,7 +532,11 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   not built. Staged twice (combat183/stage.py pokes a creature's arena cell at DS:0x7EE3 and its combat record's target
   +0x0A): a BC TROOPER put at 21,11 for NESSA at 23,11 stepped to 22,12 (south-east: its east and north-east cells
   unknown); put at 22,12 for ALWYN at 24,12 with NESSA moved off, it didn't step at all. A poked cell doesn't make a
-  real position (another record of where figures stand, likely); a natural same-row, two-apart approach is the look.
+  real position (another record of where figures stand, likely). A natural look (combat183/apn.sh: the party on GUARD,
+  posl.py logging every cell and target; c183apn_pos.log 164.52-165.81): the BC LORD at 28,12 for GARRET at 26,12 (W, W
+  and SW cells taken) tried N first, then S. AiCanStep moves the figure to test a cell, so the log shows probes, not
+  steps; N first fits the strict west base under three of ours' seven patterns and Curse's south-west under one:
+  leaning strict, not decisive. Not built.
 - **A missile's picture by Silver's item types** (game.json missile_pictures; cbtacts.pas AnimateMissile, read only):
   straight 66, 5, 7, 12, 30; spinning 2, 3, 6; the sling stone 28, 29; no flask; else the rock. Silver passes the
   missile itself (a bow's arrow) and a sling's own stone, as ours' arrow and launcher branches. NESSA's and TOMAS's darts
