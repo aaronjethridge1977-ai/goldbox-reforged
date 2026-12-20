@@ -12872,6 +12872,29 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 376 (2026-12-20): Champions, Gargath Keep: E16 won, a wanderer won, E17 won (all 1st try, nobody down)
+
+- Lab `~/gbr/player_lab/p376` (p375's, sed; new `unready.sh WORD`: in a fight, VIEW ITEMS READY off a readied weapon,
+  costs no turn). Folders `p376/e16`, `p376/w1`, `p376/e17` (brief, field, foes, the fresh planner's plan, logs).
+- **Rest loop E13 <-> tower:** 0,12 LOOK gives UP DOWN STAY; DOWN from 0,12 lands on 6,10 (GO UP? NO); walk 6,9, 5,9,
+  5,10, 4,10, 4,9 (`walk.py X Y --special ""` one square at a time). The 5,10 -> 5,9 door is sometimes LOCKED: BASH.
+  Up: 6,10 YES (0,12), UP (2,12), LOOK UP (4,12), LOOK UP (0,14). Camp on the stair square for doorstep buffs.
+- **Re-queue at E13:** `mem.py` from the grimoire; the 3rd-level page needs NEXT (`n`) first (Prayer). MAGIC-USER SPELLS
+  shows 0 0 even with the bonus slot free: queue anyway. REST from the magic menu (4:30-6:45), then FIX.
+- **E16 (4,12; 5 kapaks):** doorstep at 2,12: PfE on SIR, AXEL, BAND, BOO; Bless. LUNA (first) Stinking Cloud at 26,11:
+  3 kapaks helpless, killed in round 1 by one blow each; LUNA's 2nd cloud took the 4th. MOONSHINE's cloud from 29,14 at
+  27,11 refused (the game counts 4). SIR lost 18 HP on a dead kapak's acid square. 50 platinum.
+- **Wanderer at 6,9** (10 giant rats, 3 giant snakes, 2 baaz): AXEL swapped his +1 for a plain sword in the fight;
+  Sleep on both baaz; plain swords slew both sleeping baaz and were KEPT (the loss is a chance). LUNA's MM at a baaz did
+  nothing. 10 platinum.
+- **E17 (0,14; 4 baaz, 2 kapaks):** doorstep at 4,12, same buffs. BAND DELAY; SIR, AXEL, BOO put weapons away
+  (`unready.sh`); LUNA cloud at 26,11, MOONSHINE Sleep at 27,11: 3 baaz asleep, a kapak helpless; LUNA's Sleep at 24,11
+  the 4th baaz. Fists killed every baaz, no weapon lost; SIR's fists killed both helpless kapaks. 40 platinum. Weapons
+  re-readied (AXEL's Long Sword +1) in camp at 0,14.
+- **Slots:** I tower 0,14 after E17 (spells spent: 2 clouds, 2 Sleeps, Prayer, PfE x4, Bless; full HP; next UP = E18);
+  H E13 rested before E17; G E17's door (4,12, buffed). DOSBox :97 pid 4159023 at I. Wand untouched (charges not read).
+- Copy protection on SAVE, "BEFORE YOU PLAY" word 7 = YOUR (cp.py said TO from the contents page: wrong).
+
 ## Player 375 (2026-12-20): Champions, Gargath Keep: E14 won (2nd try), E15 won (weapons lost to baaz; reloaded once)
 
 - Lab `~/gbr/player_lab/p375` (p374's, sed). Folders `p375/e14` (brief, field, the fresh planner's `plan_e14.md`, f1.log,
