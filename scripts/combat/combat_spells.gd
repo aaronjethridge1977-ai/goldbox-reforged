@@ -328,6 +328,7 @@ func image_die(tm: PartyMember) -> bool:
 	if OriginalBugs.on() or d <= 1:
 		return false
 	images -= 1
+	SpecialAffects.attack_cancelled()    # EffMirrorImage's NullifyAttack (Silver's stale effect)
 	c.message.emit("%s LOST AN IMAGE" % tm.name)
 	if images <= 0:
 		tm.affects.erase(a)
@@ -356,6 +357,7 @@ func image_takes_it(tm: PartyMember, id: int) -> bool:
 	if aim_kind(id) == "area" or id in AREA_HANDLERS:
 		return false
 	images -= 1
+	SpecialAffects.attack_cancelled()    # EffMirrorImage's NullifyAttack (Silver's stale effect)
 	c.message.emit("%s LOST AN IMAGE" % tm.name)
 	if images <= 0:
 		tm.affects.erase(a)
@@ -2286,6 +2288,8 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 		if dur == ROLL_DURATION and effect > 0:
 			d = SpellTable.special_duration(id, func(n, s): return c.roll(n, s, "duration"), true)
 		# The add-effect routine's resistances run saved or not (GAME.OVR 0x2C540).
+		if effect > 0:
+			SpecialAffects.note_effect(effect)     # Silver's stale effect: set before the add's resistances
 		var blocked := effect > 0 and resists(t, effect)
 		if was_saved or blocked:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
@@ -2318,6 +2322,8 @@ func _weighted_effects(i: int, id: int, targets: Array[int], dur: int, lvl: int)
 			kept = save(t, table.field(id, 9), 0, m) and table.field(id, 8) == 1
 		if (t.raw[0x9F] if t.raw.size() > 0x9F else 0) > 1 or t.size > 1:
 			kept = true
+		if effect > 0:
+			SpecialAffects.note_effect(effect)
 		var blocked := effect > 0 and resists(t, effect)
 		if kept or blocked:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
@@ -2392,7 +2398,7 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	# Silver's record byte runs as Curse's here: first, for every spell's damage (special_affects.gd record_resistance)
 	var curse_mr := SpecialAffects.curse_magic_resistance() or SpecialAffects.record_resistance() >= 0
 	if curse_mr and SpecialAffects.magic_resists(t, table.level(id),
-			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
+			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster, 0):
 		dmg = 0                 # Curse: drawn first and always (special_affects.gd curse_magic_resistance)
 	dmg = SpecialAffects.element_damage(t, kind, dmg)
 	# Curse's 82 and 84, last in condition 6 (Talonius' Curse fxengine.pas InflictNonWeaponDamage, effhndlr.pas, read
@@ -2420,13 +2426,14 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	# Player 48's p45i5 draw 6028: TYRANITHRAXUS's d100 after his save against GENHEERIS's bolt; ours drew none).
 	var magic_kind := (kind & SpecialAffects.MAGIC) != 0 or id in [20, 51, 60]
 	if dmg > 0 and magic_kind and not curse_mr and SpecialAffects.magic_resists(t, table.level(id),
-			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
+			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster, 0):
 		dmg = 0
 	if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
 		return                  # Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
 	if image_takes_it(t, id):
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
 	if SpecialAffects.minor_globe(t) and table.level(id) > 0 and table.level(id) < 4:
+		SpecialAffects.attack_cancelled()
 		return                  # Curse's 63, last in condition 6 (EffMinorGlobe: NullifyAttack, as 129's: no line)
 	# A spell's own damage line goes with its figure exactly (P192, Combat Chat 152: Ice Storm on Hap's dark elves, one
 	# whose magic resistance left it no line; the screen, pairing the lines by name, drew the next DARK ELF's burst on
