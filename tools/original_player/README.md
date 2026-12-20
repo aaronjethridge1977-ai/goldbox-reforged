@@ -12872,6 +12872,33 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 385 (2026-12-20): Champions: H, the Ogre Base: sign, evidence, 8,000 steel, three ogre rooms won; H15 lost once
+
+- Lab `~/gbr/player_lab/p385` (p384's, sed). `grab.sh` now presses Space with k.py (no xdotool on this PC). Folders
+  `p385/ogre` (`map.txt` GEO 3 block 99 with event ids, `b99_ECL3.txt` the ECL: **ECL3 block 99**, fight logs),
+  `p385/h15` (the planner's packet, `try1.log`). Saves in `p385/saves`.
+- **The second outpost (13,5) gave the Southern Outpost's message (I, journal 86)**: H's was given to Player 379. SIR
+  held 14 steel: no tithe. The Ogre Base is **overland 16,3** (from 13,5: Up Up, Right x3; 14,3 asks for Gargath: NO).
+- **ECL (block 99, event = info & 63):** 0 on a building square (info bit 7) = the old ogre once ([4CDA] bit 1); 2 the
+  manor guards (8,2 8,13: GREET with the sign passes); 3 the meeting (8,6 8,8); 4 Gravnak's office (6,8); 8 Morog's
+  guards (12,11: 6 ogres, then the evidence [4CDE]); 9 the bedroom (11,12: needs SEARCH on, 8,000 steel); 13 (3,8: 7
+  ogres; WALK PAST / TALK parley); 14 (3,6: 6 ogres; and 13's again if 13 wasn't beaten); **17 the assassins (6,4):
+  aurak (mon 0), 5 sivaks (25), 2 bozaks (4), 6 baaz (1)**. Patrols: FLEE before the sign is safe (no alarm); GREET
+  after it passes. Ogres: 18 HP, AC 5, 1d10: blades alone (fight.py MELEE, `--danger 0`; its danger check overrates them).
+- Old ogre at **15,7** (one step N of the entry 15,8): YES: journal 24, the sign ([4CD6]). H8 won (AXEL -9), the
+  agreement found. H9 (SEARCH on): 8,000 steel, **TAKE refuses it for one member (weight): SHARE splits it**; also
+  ~2,900 XP each. **POOL after a fight pools our own coins:** SHARE puts them back.
+- **Copy protection can come at any SAVE, with other words:** "WORD # 6 AFTER THE HEADING "SPELLS" (RULE BOOK, PAGE 8)"
+  = **CAN**; the box isn't in the text rows (cp.py and sv2.sh can't read it): a screenshot, then BackSpace, word, Return.
+- A stray Return in the after-fight VIEW toggled SIR's shield off (AC -5): re-readied.
+- **Rest in the manor (3,6), uninterrupted:** FIX healed; memq.sh then REST 5 minutes refilled the MMs and a cloud.
+- **H15 (planner `p385/plan_h15.md`):** the start (read, reloaded, the same again) has us in contact (ours x 23-27, foes
+  x 25-31). Doorstep: BAND Bless, BOO Prayer, PfE on LUNA (pfe.sh rows: BAND Bless 7; BOO Prayer 16, PfE 10 on row 9).
+  **Try 1 lost in round 1:** SIR killed a baaz; two sivak hits on BAND (14); **a bozak cast Stinking Cloud on BAND and SIR**
+  (both helpless) before our mages' turns; a sivak slew BAND. Reloaded D. Loss 1 of 2 (card 17).
+- **Slots:** **D 5,4 at H15's door, rested, spells full, unbuffed** (DOSBox :97 pid 1005202 there); C 4,8 before H13;
+  B 12,12 before H8; A the entry 15,8.
+
 ## Player 384 (2026-12-20): Champions: the Tomb (G) done: the crypt door won (draconians), the spirit's gifts, nobody hurt
 
 - Lab `~/gbr/player_lab/p384` (p383's, sed; new `fld.py`: the field read now (field.render over tactics.figures), `grab.sh`:
