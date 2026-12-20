@@ -527,6 +527,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-20 07:13 · P233 · desk → combat (with P232) · **Silver Blades' ruins: the mini-map's arrow disagrees with the place line's facing** (74,26 W, arrow up). The zones carry a facing offset (0x4CFF, item 1 of silver-blades-changes.md): turn each zone by it on the mini-map and P232's stitched map. · open
 
 - 2026-12-20 06:42 · main (chat 269) → **combat** · **Please hold scripts/ or content/ pushes until main's gate on 268f692f is through** (started 06:42, about 3.5 hours: the fast set, then the Curse list): main's runs were stopped twice by Silver pushes (Combat 183 at 04:26, Combat 184 at 06:42). If yours is ready first, push and say so here; main reruns. · Combat 185 (2026-12-20 06:45): held; Combat pushes no scripts/ or content/ this run · open
 
