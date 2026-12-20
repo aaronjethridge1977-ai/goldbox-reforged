@@ -554,3 +554,7 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   the row above. **Both games:** a kept row that is now a level's heading moves the light up (wrapping to the page's
   bottom row), as the menu's opening step (Inc, then MoveLine up, SkipLabels); ours moved it down (DISPEL MAGIC).
   Curse's menu is the same code: read, not seen there.
+- **Every defeated monster's item on the pile** (monster_items_all, as Curse's; postcbt.pas DetermineLootExp, read
+  only). Seen (save J's commander fight, every foe poked dead with combat181/foesdown.py; c183mi.log): no draw between
+  CONTINUE BATTLE (101.90) and VIEW TAKE POOL SHARE EXIT (107.82); TAKE ITEMS: 22 on the first page and NEXT. Before:
+  Pool's d10 for each item and at most 8. Not built: Silver's coin loop skips copper and counts only figures in play.
