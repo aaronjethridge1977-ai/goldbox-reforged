@@ -562,3 +562,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   only). Seen (save J's commander fight, every foe poked dead with combat181/foesdown.py; c183mi.log): no draw between
   CONTINUE BATTLE (101.90) and VIEW TAKE POOL SHARE EXIT (107.82); TAKE ITEMS: 22 on the first page and NEXT. Before:
   Pool's d10 for each item and at most 8. Not built: Silver's coin loop skips copper and counts only figures in play.
+- **The first Magic Missile at a byte of 100 explained** (section 12's unexplained D115-D120): it did land, on another
+  trooper than the panel showed: c182scmm1_cl.log 155.63, a BC TROOPER 46 -> 33 (13, the six d4s' sum). No d100 was drawn
+  because CheckSpellResistance runs only while the stale currentEffectId (the id of the last effect added anywhere, set
+  by AddEffectWithMessage, cleared by a resisted effect and NullifyAttack) isn't 0, and nothing had been added yet
+  (fxengine.pas, effhndlr.pas, read only). Ours tests every time: a difference, not built (it wants one session-wide
+  "last effect added", kept across fights and camp, set by every effect added).
