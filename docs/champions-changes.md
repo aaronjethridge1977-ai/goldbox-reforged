@@ -319,3 +319,12 @@ discs; `answer.py` the word prompt; `rest40.sh` rests a day at a time and saves)
 6. **The word prompt** (*DOSBox*): asked on resting past every tenth day (days 10, 20, 30 and 40 of the 45; the
    first stopped the day-10 rest): WHAT IS WORD # n AFTER THE HEADING "..." (RULE BOOK, PAGE p)?, typed then ENTER;
    a wrong word asks again (two tries seen). Ours asks none (Jeremy).
+7. **From the Player's Champions runs** (Players 349-352, 2026-12-19, the original in their lab; board Requests to
+   main): the record bytes above confirmed on their own party (Mishakal 4, Majere 2; LG 0, NG 3; 0x62 / 0x197 HP; levels
+   from 0xF9, the knight's at 0x100; XP 0x116; abilities as (current, max) pairs from 0x10); **in memory** the party list
+   at DS:0x609A (the next record's far pointer at +0x17F), the square x DS:0x6D85, y 0x6D86, the script id 0x8846 (0x11
+   in the outpost, 0x10 on the overland); in a fight effect 53 asleep, 67 on every baaz (Magic Missile did no damage to
+   one: magic resistance?), 1 Bless, 8 Protection from Evil. **A cleric's SPECIAL list is the god's** (Mishakal: Remove
+   Curse, Bless, Charm Person, each once; Majere: Silence 15'). The word prompt also came at a camp SAVE before the slot
+   list (Player 352: a save script's slot letter would be typed into it). The orders: the books' Sword from level 3 and
+   Rose from 4 (the Strategist's champions.md; not seen in DOSBox).
