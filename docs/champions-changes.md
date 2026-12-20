@@ -56,6 +56,33 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 270, 2026-12-20)
+
+- **TRAIN CHARACTER** (`KrynnTraining`, game.json `krynn_training`; DOSBox, lab `krynn/klab/tr270`: the Player's save D
+  with experience poked, TRAIN in Throtl's hall, the hall's SAVE CURRENT GAME to H, the records compared byte by byte).
+  Free; **PICK CHARACTER**, then WILL BECOME and DO YOU WISH TO TRAIN? Each class's level table is a row of START.EXE's
+  ten (0xF8CD) chosen by the record: the cleric by **the god** (0x5D: 1-4 Paladine, Majere, Kiri-Jolith, Mishakal good,
+  row 0; 5-7 Sirrion, Reorx, Shinare neutral, row 1), the mage by **the robe** (0x5E: 1 White row 7, 2 Red row 8), the
+  knight by **the order** (0x5C: 1 Crown row 3, 2 Sword 4, 3 Rose 5); fighter 2, ranger 6, thief 9. Silver Blades' plan:
+  ready when the next level's experience is reached, **the experience cut to one short of the level after next**
+  (AXEL 9,000 to 8,000, BAND AIDA 8,000 to 7,499), one experience point short trains nothing (LUNA TICK 9,999: no
+  line caught). Training: **base THAC0** from 0xF4E2 (8 engine classes x 13 levels, 60 - THAC0), the best over every
+  class's row with level 0 for a class not held (so 40 is a floor: MOONSHINE, a White mage, kept 40 at level 3 where
+  the mage's row says 39); **the saves** from 0xFCBB (8 engine classes x 12 levels x 5; the fighter's 14 15 16 17 17 to
+  13 14 15 16 16 at level 3); the knight is the engine's eighth class (the monk's slot) in both; **the spell slots**:
+  the trained level's gains (the row's five after the experience) added to the cleric's list (0x11C; good cleric 2: +1
+  first level) or the mage's (0x12B; White mage 3: +1 second level); a mage then picks a spell (MOONSHINE'S SPELLS TO
+  CHOOSE: the robe's unknown spells, the last lit, LEARN); **hit points**: the class's die (fighter 7 of d10, the clerics
+  8 and 8 of d8, the mage 3 of d4, chat 269's knight 5 of d10) plus Constitution 18's bonus (+4 the fighter and knight,
+  +2 the cleric and mage) to max and current HP, the die alone to the rolled HP (0x11B); the highest level (0xD6); the
+  cached THAC0 and AC (0x18C-0x18E) unchanged. Ours (`krynn/eng/tr/ktr.sh`, the same poked records): the plans and every
+  byte equal but the HP rolls; beside the original (`side2.sh t270`) WILL BECOME A LEVEL 3 FIGHTER equal to the pixel.
+  **Not settled:** one roll or the better of two (ours Silver Blades' two; the clerics' two 8s lean that way); the dice
+  and bonuses of the ranger and thief and at other Constitutions (the Journal's); the Sword's and Rose's cleric spells
+  (from level 6) taken as the cleric's list; multi-class members (Silver Blades' pass, untried). **Not built:** the
+  mage's spell pick (the robe's lists), the class words MAGE and KNIGHT (START.EXE 0xCBBA, 27 bytes a class in the
+  engine's order: Cleric, Druid, Fighter, Paladin, Ranger, Mage, Thief, Knight) on the screen (party_menu.gd, Combat's).
+
 ### Built (main chat 269, 2026-12-20, the Lead's go: "start Champions' engine work")
 
 The pack is `content/champions/` (`GBR_GAME=champions`, also `krynn`, `krynn1` (content/library.json's row), `cok`;
