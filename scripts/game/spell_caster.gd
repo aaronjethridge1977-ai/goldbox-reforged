@@ -392,7 +392,15 @@ const CHARM := 0x0B           # Charm Person's effect (CombatSpells.EFFECT_CHARM
 
 
 static func _is_hammer(it: GameItem) -> bool:
-	return it.raw.size() >= GameItem.SIZE and it.type == 0x14 and it.raw[49] == 0xF3
+	var h := _hammer_item()
+	return it.raw.size() >= GameItem.SIZE and it.type == h[0] and it.raw[49] == h[2]
+
+
+## The hammer's item type and name words 2 and 3: Pool's and Curse's 0x14, 0x14, 0xF3; Silver Blades' 6, 6, 121 (game.json
+## hammer_item; Talonius' Silver Blades effhndlr.pas EffSpiritualHammer, read only; DOSBox main chat 270).
+static func _hammer_item() -> Array:
+	var h: Array = GameData.game().get("hammer_item", [])
+	return [int(h[0]), int(h[1]), int(h[2])] if h.size() == 3 else [0x14, 0x14, 0xF3]
 
 
 ## Spiritual Hammer's effect handler (GAME.OVR 0xF420) runs as the effect is added: unless the
@@ -423,9 +431,10 @@ static func _hammer_add(m: PartyMember) -> void:
 			return
 	var rec := PackedByteArray()
 	rec.resize(GameItem.SIZE)
-	rec[46] = 0x14
-	rec[48] = 0x14
-	rec[49] = 0xF3
+	var h := _hammer_item()
+	rec[46] = h[0]
+	rec[48] = h[1]
+	rec[49] = h[2]
 	rec[50] = 1
 	rec[61] = 0x17
 	# Its special byte: Pool's 0x89, Curse's 0xA0 (game.json hammer_special; Talonius' Curse EffSpiritualHammer, read only;

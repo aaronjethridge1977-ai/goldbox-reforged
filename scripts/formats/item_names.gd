@@ -97,17 +97,33 @@ func name_of(it: GameItem) -> String:
 		for w in GameData.game().get("missile_plural_skip", []):
 			if int(w) == it.raw[49]:
 				missile = false
+	# Silver Blades (game.json item_plural; Talonius' Silver Blades charhlp.pas PrintItemString, read only; DOSBox main
+	# chat 270): the missiles' clause is word 3 alone, for its own types, unless word 3 is a skipped word; no 0x56 clause;
+	# a scroll bundle (count_word_type, 73) shows no count in front, its count stands for word 2 and word 1 takes the s.
+	var pl: Dictionary = GameData.game().get("item_plural", {})
+	var bundle := false
+	if not pl.is_empty():
+		missile = false
+		bundle = type == int(pl.get("count_word_type", -1))
 	for v in [3, 2, 1]:
 		if (shown >> (v - 1)) & 1 == 0:
 			continue
 		var w := word(ids[v - 1])
-		if it.count >= 2 and not plural_done and ((1 << (v - 1)) == shown \
-				or (v == 1 and shown > 4 and type != 0x56) or (v == 2 and (shown & 1) == 0) \
-				or (v == 3 and type == 0x56) or missile):
+		var s_rule: bool
+		if pl.is_empty():
+			s_rule = (1 << (v - 1)) == shown or (v == 1 and shown > 4 and type != 0x56) \
+					or (v == 2 and (shown & 1) == 0) or (v == 3 and type == 0x56) or missile
+		else:
+			if bundle and v == 2:
+				w = str(it.count)
+			s_rule = (1 << (v - 1)) == shown or (v == 1 and (shown > 4 or bundle)) or (v == 2 and (shown & 1) == 0) \
+					or (v == 3 and float(type) in pl.get("missile_types", []) \
+					and not float(it.raw[49]) in pl.get("missile_skip", []))
+		if it.count >= 2 and not plural_done and s_rule:
 			w += "s"
 			plural_done = true
 		parts.append(w)
 	var text := " ".join(parts)
-	if it.count > 0:
+	if it.count > 0 and not bundle:
 		text = "%d %s" % [it.count, text]
 	return text
