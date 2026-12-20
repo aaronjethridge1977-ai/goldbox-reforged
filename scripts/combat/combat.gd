@@ -4717,7 +4717,7 @@ func _curse_bolt_hit(p: Vector2i, dmg: int, lvl: int, skip: int) -> bool:
 		var t: PartyMember = combatants[k].who
 		var saved := _save(t, 4, 0)
 		var hit := dmg
-		if SpecialAffects.magic_resists(t, 0, func(): return roll(1, 100, "%s resists" % t.name), lvl):
+		if SpecialAffects.magic_resists(t, 0, func(): return roll(1, 100, "%s resists" % t.name), lvl, 0):
 			hit = 0
 		hit = SpecialAffects.element_damage(t, SpecialAffects.ELECTRIC, hit)
 		if t.has_affect(SpecialAffects.CURSE_ABSORB_ELECTRIC):
@@ -4747,7 +4747,7 @@ func _bolt_hit(p: Vector2i, dmg: int) -> bool:
 		# breath bouncing back on him draws a d100 and he takes nothing (Player 6, seed
 		# 12345678, draws 786 and 788).
 		if hit > 0 and SpecialAffects.magic_resists(t.who, 0,
-				func(): return roll(1, 100, "%s resists" % t.who.name)):
+				func(): return roll(1, 100, "%s resists" % t.who.name), -1, 0):
 			hit = 0
 		if hit <= 0:
 			message.emit("%s IS UNAFFECTED" % t.who.name)
