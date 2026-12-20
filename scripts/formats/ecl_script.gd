@@ -73,6 +73,7 @@ static var _divide_remainder := -1 # the cell where the game's DIVIDE leaves its
 static var _press_text := "PRESS <RETURN> OR BUTTON TO CONTINUE"
 ## The game's rules where its script engine differs from Pool's ("rules" in the table; none for Pool): see rule().
 static var _rules := {}
+static var _window_game := {}      # a character-window offset -> the member's own game-record byte (Champions)
 
 
 ## Reads the game's table once (GameData.content_file("ecl.json")); none, or Pool's, moves nothing.
@@ -95,6 +96,8 @@ static func _load_game() -> void:
 	if data.has("press_text"):
 		_press_text = String(data.press_text)
 	_rules = data.get("rules", {})
+	for k in data.get("window_game", {}):
+		_window_game[String(k).hex_to_int()] = String(data.window_game[k]).hex_to_int()
 	if data.has("divide_remainder"):
 		_divide_remainder = String(data.divide_remainder).hex_to_int()
 	for k in data.get("calls", {}):
@@ -172,6 +175,13 @@ static func press_text() -> String:
 static func rule(name: String) -> bool:
 	_load_game()
 	return bool(_rules.get(name, false))
+
+
+## The game-record byte a script's read of the character window's `off` gives (ecl.json window_game; Champions, main
+## chat 269), -1 when the window has no such entry.
+static func window_game(off: int) -> int:
+	_load_game()
+	return int(_window_game.get(off, -1))
 
 
 ## A CALL's key as the engine knows the routine (Curse's refresh 0x2E10 is Pool's 0x2C90; Pool: unchanged).
