@@ -3055,6 +3055,15 @@ func _begin_spell(id: int, item: GameItem) -> void:
 	_start_aim("spell")
 
 
+## Silver Blades' refusal of the caster as its own pick (game.json aim_refuses_self: "spells", and "weighted" for every
+## area-5 spell); Pool and Curse take it.
+func _refuses_self() -> bool:
+	var r = GameData.game().get("aim_refuses_self", null)
+	if not (r is Dictionary):
+		return false
+	return float(_spell_id) in (r.get("spells", []) as Array) or (_pick_budget >= 0 and bool(r.get("weighted", false)))
+
+
 ## TARGET while aiming a spell: an area spell goes off at the square; others pick figures
 ## (as many as the spell takes) and go off when the last is picked.
 func _spell_target() -> void:
@@ -3076,6 +3085,13 @@ func _spell_target() -> void:
 		who = _combat.body_at(_aim_cell)     # a spell aimed at a body takes the fallen member
 	if who < 0:
 		_say("NO TARGET THERE")
+	elif who == me and _refuses_self():
+		# Silver Blades: the caster can't pick itself for spells 23, 49, 94 or any area-5 spell (game.json
+		# aim_refuses_self; Talonius' Silver Blades cbtacts.pas SelectCombatTargets, read only): the note on row 24, no
+		# pick spent, the aim again, as ALREADY BEEN TARGETED (PrintBottomLine's pause). DOSBox (Combat Chat 183, save J's
+		# commander fight, NESSA's MANUAL aim on herself, TARGET): HOLD MONSTERS, c183hm.log 105.15 and 116.63; CHARM
+		# MONSTERS (81, poked), c183sccm.log 93.77 and 97.64: CANNOT TARGET YOURSELF, then AIM:NEXT PREV ... again.
+		_say("CANNOT TARGET YOURSELF", _restart_pick_aim, message_hold() if paced() else -1.0)
 	elif who in _spell_picks:
 		# A figure picked again costs no pick (GAME.OVR 0x14B79, "Already been targeted"); the aim starts over.
 		# The note first, over the picked figure's panel and box, then the aim again (0x14B8E's row-24 note and its
