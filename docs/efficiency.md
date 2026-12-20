@@ -323,4 +323,8 @@ path never saw the cloud. Fixed in shared_next (README 'Coach 30').
 squares that still fight with the live values (Throtl, slot J: 31 of 49; 4 of Player 361's 14 avoid squares, his
 state being later). Live: 7,15 -> 9,12 in 23 steps round them.
 
+**Stopwatch** (coach3/c30/sw): fight, the same stop (HALDOR's MELEE DANGER): 2.1 / 2.1 s before, 2.0 / 2.0 after.
+Walks (walk5+walk9+walk4): the first staging narrowed every map (+0.4 s a call, 18.9 -> 20.2 s); now only when the
+plain route crosses a marked square: 17.8 -> 18.0 s (reps spread 0.6 s): not slower.
+
 **Local model:** none: the jobs here are lookups and one-call tools, no text to judge.
