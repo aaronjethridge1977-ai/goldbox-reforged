@@ -21,6 +21,8 @@
 	],
 	"_program_arms": "PROGRAM 9 (camp) 5 uses, 0 (the main menu) 3, 3 once (ECL1.17) (docs/champions-changes.md section 4, files); no PROGRAM 8: the game's end is a story end (ECL3.98), the game goes on.",
 	"save": {
+		"count_cell": "0x4A3C",
+		"_count_cell": "Each save adds 1 to the cell (game 0x4C3C, save byte 0x279) before writing (main chat 269, DOSBox: the Player's p351 save G held 7; loaded, camped and saved to H: 8; saved again to I in the same camp: 9; two camps before one save: 8). No script reads it in the blocks listed so far.",
 		"party_names": "0x1415",
 		"size": "0x155D",
 		"script_bytes": "0x0",
@@ -268,6 +270,8 @@
 		]
 	},
 	"_temple": "Silver Blades' temple (main chat 269): the plain menu HEAL VIEW POOL APPRAISE EXIT, opening on the shared light (DOSBox, the Champions lab: TEMPLE, the second word, opens on VIEW). Its cure list and prices as Silver Blades' (free) until seen: open. The original also keeps the script's text there (row 17); ours' temple clears it (Combat's temple_screen.gd).",
+	"racial_effects": {"1": [94, 26, 47], "2": [95], "4": [18], "5": [92, 94]},
+	"_racial_effects": "The races' standing effects by the engine's race (main chat 269; research 2's characters made in DOSBox, their .SFX: RSI and RQU (the elves, 2) 95; RHE (half-elf, 4) 18; RMD and RHD (the dwarves, 1) 94, 26, 47; RKE (kender, 5) 92, 94; the humans none). Ours had Pool's (the elf's 107) and saved it in front of the save's own 95.",
 	"move_mode": true,
 	"_move_mode": "Silver Blades' walking menu and move mode (main chat 269, DOSBox: the Player's p351 save G in Throtl, 7,14 N: MOVE AREA CAST VIEW ENCAMP SEARCH LOOK; the arrows step only after MOVE).",
 	"overland_walk": {"flag": "0x4AF7", "x": "0x49C3", "y": "0x49C4", "heading": "0x49EA", "max_x": 37, "max_y": 14, "hours": 12},

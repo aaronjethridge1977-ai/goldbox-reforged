@@ -2272,6 +2272,11 @@ func _save_original(letter: String) -> bool:
 	# Load3DMap" (then "...wallset in LoadWallSet"); with 4 and 1, 5, 9 it loads and plays.
 	# GAME.OVR 0x1FECE writes the speed into the live script memory, not just the file's copy.
 	_vm.mem[SPEED_CELL] = CampScreen.speed
+	var count_at := String(GameData.game().get("save", {}).get("count_cell", "")).hex_to_int()
+	if count_at > 0:
+		# Champions (main chat 269, DOSBox: the Player's p351 save G, 7, loaded and saved to H 8, then I 9 in the same
+		# camp): each save adds 1 to the cell before writing it.
+		_vm.write_var(count_at, _vm.read_var(count_at) + 1)
 	_pics_to_mem()
 	var mem := _vm.mem.duplicate()
 	mem[EclVM.FILE_SET] = _vm_file
