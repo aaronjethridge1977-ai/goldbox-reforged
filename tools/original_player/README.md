@@ -12872,7 +12872,7 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
-## Player 360 (2026-12-20): Champions: B5 won (try 4, a fresh planner's plan)
+## Player 360 (2026-12-20): Champions: B5 won (try 4, a fresh planner's plan), B8 and B9 won
 
 - Lab `~/gbr/player_lab/p360` (p359's tools, sed). New: `party_F.md` (the party sheet given to the planner),
   `plan_b5.md` (fresh planner, from p359's defeat report), `b5_fight.log` (fight.py's mop-up).
@@ -12889,7 +12889,16 @@ open
 - **Reward:** +1,567 XP each (the fight + the 1,000), 63 steel each, Flail (BAND, readied in place of the mace), a
   potion (BAND). Text: "THE WARDS THAT WERE SET HAVE BEEN DESTROYED"; baaz run off N and W.
 - **Rest after spells:** REST shows 00:00:00 until the spent spells are picked again (mm.sh); then 5:15.
-- Slots: G B5 door (12,6 buffed-before); **H 12,6 rested, 06:58 day 8** (`kr360_b5_won_H`).
+- **B8** (9,2, from 10,2 W; 5 baaz): AXEL killed one; **DELAY is under DONE** (DONE: GUARD DELAY QUIT AUTO SPEED);
+  SIR and BAND delayed; LUNA's Sleep at 28,14 took 3, MOONSHINE's at 28,14 the 4th; fight.py melee. No loot.
+- **B9** (8,1, from 8,2 N; "an evil cleric directing zombies": ATTACK): curate C5 20 HP 9-11 squares up the NW corridor,
+  6 zombies (9 HP AC 8). LUNA's MM reached him at range 9+ (20 -> 15); BOO stepped to 29,13 (closing the line); fight.py
+  `TURN/.../HOLD` for the clerics (TURN is in the clerics' menu with undead on the field: zombies turned), MMs on the
+  curate, fighters HOLD; the curate came to 27,12 and died; MELEE finished it. BAND 12/25. 10 Arrows + potion to SIR.
+- **Copy protection at SAVE (again):** WORD 1 after "USING MENUS" (RULE BOOK, PAGE 1) = ALL. sv.sh doesn't see the
+  prompt: its keys went into the answer (and the slot's copy was stale: check the SAVGAM file's time).
+- Slots: G B5 door; H 12,6 rested after B5 (06:58 day 8); I B8 door (10,2); J B9 door (8,2); **A 12,6 after B9, not
+  rested, 16:39 day 8** (`kr360_b9_won_A`). Next: B10 (catacombs) after training at the outpost (Cluebook).
 
 ## Player 359 (2026-12-20): Champions: B5 try 3 missed round 1 (card 17, to the Lead); a temple patrol won
 

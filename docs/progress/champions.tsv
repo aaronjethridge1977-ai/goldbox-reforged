@@ -31,3 +31,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T00:41:44-05:00	p359	champions	reload	B5	try 3: round-1 condition missed (BAND, LUNA held); card 17: defeat report to the Lead	17
 2026-12-20T00:41:44-05:00	p359	champions	won	temple patrol 10,2	4 warriors 3 clerics: Silence, Sleep, Charm, fight.py melee	17
 2026-12-20T01:05:21-05:00	p360	champions	won	B5	try 4, plan p360/plan_b5.md: PfE x6, Sleep 29,15 + Charm + Silence took all 3 Hold casters in round 1; +1,567 XP each, Flail +1, potion	17
+2026-12-20T01:10:28-05:00	p360	champions	won	B8	5 baaz: LUNA Sleep 28,14 (3) + MOONSHINE Sleep 28,14 (1), AXEL killed 1; fight.py melee; nobody hurt; no loot	17
+2026-12-20T01:21:07-05:00	p360	champions	won	B9	curate + 6 zombies: corridor held; MM x2 on the curate at range 9+, BOO/BAND TURN, melee; BAND 12/25; 10 Arrows, potion (SIR)	17
