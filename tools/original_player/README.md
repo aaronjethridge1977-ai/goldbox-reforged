@@ -12872,6 +12872,26 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 358 (2026-12-20): Champions: temple B2, B3, B4 won; B5 try 2 fled by a tool fault
+
+- Lab `~/gbr/player_lab/p358` (p357's tools, sed). New: `boot.py SLOT` (restart DOSBox :97 and load a Champions slot to
+  the Hall: then `e`... BEGIN ADVENTURING; no 0x300 zeroing needed on a fresh start), `cs.sh CASTER TARGET SPELL` (camp
+  cast on a member; from cc.sh), `b5go.sh` (reload E, PfE on both mages, Bless, step into B5).
+- **B2** (8,7): WAIT, then PARLAY, SLY: the Myrtani letter (eggs to the catacombs). **Return on 'SPEAK TO CLERIC AGAIN
+  LEAVE' speaks again**: then LEAVE. **B3** is at 14,8 (stepped from 14,7): THREATEN HIM: bound, journal entry 10.
+- **Moon bonus spells lapse:** MOONSHINE had Sleep x4, LUNA x2 at the start; later MEMORIZE showed 0 free slots and REST
+  TIME 0: the extra Sleep was a moon bonus that ended (LUNA mage 3 = 2+1 slots). Check free slots before resting.
+- A patrol at 11,7 (8 hobgoblins 4 HP, 3 skeletons): TURN, Sleep; the narrow room blocks steps: move by hand. With only
+  turned undead left the game asks CONTINUE BATTLE: NO = won.
+- **B4** (12,4 from 12,3: LOCKED, BASH): 6 baaz (9 HP AC 4). Sleep caught 1 of 5 then 3 of 3; our own Stinking Cloud made
+  AXEL helpless when he stepped in. +163 each, 30 steel.
+- **B5** starts on the step S from 12,6 (no event at 12,5-12,6): baaz 25-29,13; curate (C5 20 HP) 26,14, clerics (C3)
+  27,14 30,14, black robes (M3 9 HP) 30,13 28,14 29,14; party rows 11-12. Plan `p358/plan_b5.md` (fresh planner).
+  Sleep from 27,11 reaches 29,14 (dx2 dy3). Try 1: 3 of 6 casters out, BAND held: restarted. Try 2 (mages swapped:
+  MOON Sleep 29,14, LUNA Cloud 27,13): condition met; LUNA charmed in round 2 despite PfE (stays after the charmer
+  dies). **loop2.sh/app.py stepped members off the field edge: THE PARTY HAS FLED** (0 XP). Mop up by hand next time.
+- Slots: D B4 door (12,3); **E B5 door (12,4) rested, 16:02 day 7** (`kr358_b5_door_E`).
+
 ## Player 357 (2026-12-19): Champions: Throtl left, all six trained, into the temple (B11 won)
 
 - Lab `~/gbr/player_lab/p357` (p356's tools, sed). New: `amap.py` (the live map in ASCII: walls by code, each square's
