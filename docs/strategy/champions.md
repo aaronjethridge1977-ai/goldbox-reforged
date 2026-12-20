@@ -105,13 +105,16 @@ the Rose. Don't grind for it; just ask each time.
   CON 10; Rose STR 15, INT 10, WIS 13, DEX 12, CON 15 (SIR LOIN passes both). **The level or XP is not printed.**
   The advancement tables (p.57) start the **Sword's table at level 3 with 12,000 XP** and the **Rose's at level 4 with
   27,000 XP** (the Crown's level 3 begins at 10,000, level 4 at 18,500).
-- **Seen** (Player 361): Crown knight 3 with **10,625 XP: "SIR LOIN IS TOO INEXPERIENCED."** That fits the tables:
-  **estimate: the petition takes once his XP reaches the next order's first row: Sword at 12,000+, Rose at 27,000+**
-  (and his level is at least that row's: 3, 4). The catacombs (C11 1,000, C20 4,000) put him past 12,000 before the
-  next hall visit. **Petition first, then train** (if the order changes his table, the training uses the new one).
-- **Record** at each petition: his level, XP and the answer (board → strategist; main needs the rule). Note the
-  tithe changes when he joins the Sword: everything but 20 steel at every outpost (section 2): keep all money off him
-  (unchanged practice). The Sword and Rose knights cast cleric spells from level 6 (Rose: two 1st-level at 6-7).
+- **The Sword's bar, measured** (*seen*: main chat 269, DOSBox with SIR LOIN's record poked in a lab copy, board
+  2026-12-20 03:25): **knight level 3 or more AND 12,000 XP or more** (level 3 with 12,000: yes; 11,999: no; level 2
+  with 40,000: no; level 4 with 2,500: no). Second look, in play: refused at Crown 3 with 10,625 XP (Player 361),
+  **taken at Crown 3 with 20,673 XP** (Player 366, the first hall visit after C20). CHANGE writes only the order; level,
+  XP and HP stay. Done: SIR LOIN is a Sword knight 3.
+- **The Rose's bar: estimate** (not measured): knight level 4 and 27,000 XP (the Rose table's first row, by analogy with
+  the Sword's). **Petition at every hall visit** from Sword 4 on; **petition first, then train**. Record level, XP and
+  the answer at the first yes and the last no (board → strategist).
+- **The tithe** (*seen*, main's ECL read): a Sword or Rose knight with 20 steel or more gives all but 20 at every
+  outpost entry (a Crown knight a tenth): keep all money off him (LUNA carries it since Player 366). The Sword and Rose knights cast cleric spells from level 6 (Rose: two 1st-level at 6-7).
 - What the move costs: the Sword and Rose tables need more XP a level than the Crown's (Crown 7 at 140,000, Rose 7 at
   200,000); Jeremy's rule stands.
 
@@ -293,8 +296,14 @@ ghouls, elvish killers, draconians). Rest: D6 (safe for a while, if the resistan
    elvish killers: their two-handed swords). **D16** (optional: 5 ogres, 3 evil fighters, 2 elvish rogues).
 5. **D15, the Keep's real gate:** 4 kapaks, 3 baaz, **4 thaumaturgists**, 2 elvish rogues: **"a tough fight"**: save;
    Prayer and Bless; the Potion of Speed on the best fighter; Charm on a thaumaturgist (Cluebook).
+6. **Seen in D (Players 367-369):** entering a town from the overland costs **12 hours** (camp buffs cast outside are
+   gone at the gate: cast them inside, one step before); after D1 the upper gate house **drops rocks** (1d6 each: an
+   unconscious member can die: cure before walking on); D7's casters are elvish curates (C5, 20 HP) and thaumaturgists
+   (M5, 13 HP): two clouds took all seven; D11 is **7 zombies, 3 giant snakes, an elvish curate** (the ECL): its Hold
+   Person decided the lost try: **the curate first**, and **Snake Charm** (cleric 2nd level; the Cluebook names it
+   for the Keep's snakes) on the snakes; a broken rest **drops every memorize queue** (queue again).
 
-**E. Gargath Keep.** 6 random patrols. **Safe rest: E13.**
+**E. Gargath Keep.** 6 random patrols. **Safe rest: E13.** Fight plans: `champions-fight-plans.md` 11.
 1. **E1:** 2 kapaks, 3 baaz, 4 elvish killers. **E2, E5:** 5 evil fighters, 2 thaumaturgists, 2 evil curates (the
    curates first). **E3** (a thaumaturgist, 4 evil fighters; eavesdrop first). **E4, E11** (loot: attack first for
    surprise at E11). **E9:** 4 kapaks (leave or fight). **E12:** zombies, ghouls, ghasts and a curate (leave unless
@@ -308,6 +317,7 @@ ghouls, elvish killers, draconians). Rest: D6 (safe for a while, if the resistan
    **5,000 XP each.**
 
 **F. Jelek** (only after all of Throtl). 5 random patrols (all dangerous: casters). **Safe rest: F11, without Skyla.**
+Fight plans: `champions-fight-plans.md` 12.
 1. **F1:** Skyla joins by force (leaves at every random fight, spoils rests). Go straight to **F6/F7, his ambush**
    (save first): 6 evil fighters, 4 elvish rogues, 3 evil curates: seven casters: doorstep Bless and Prayer, Magic
    Missiles and arrows on the casters, every spell. Mysellia (the resistance thief) helps; **accept her** after.

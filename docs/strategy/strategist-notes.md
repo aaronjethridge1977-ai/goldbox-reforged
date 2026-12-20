@@ -30,9 +30,17 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
   Bless, Ice Storm, Hold Monsters, Silence. Instant: Magic Missile, Stinking Cloud.
 - Treasures: the Hosttower **mage** (MU8, 30 HP, AC 5) casts Ice Storm in round 1: an area caster like the sorceress.
 
+- **Krynn (Strategist 6, 2026-12-20, Players 364-369 and main chat 269):** **the Sword petition: knight level 3 AND
+  12,000 XP** (*seen*: main's poked record, 12,000 yes / 11,999 no; in play refused at 10,625, taken at 20,673);
+  Sleep takes few level-3 figures (C13: one of 4 warriors); Hold Person won't take a baaz; Stinking Cloud takes
+  draconians and F5/C5/M5 (D7, D9: the opener from Gargath on); reach: cloud ~3, Sleep ~8; exiting a CAST aim loses
+  the spell; a town entered from the overland costs 12 hours (outside buffs gone); a broken rest drops the memorize
+  queues; Snake Charm: snake HP up to the cleric's HP (*book*, Journal).
+
 ## Rules still open (and how the Player can check them at the door)
-- **Krynn (Champions), open** (Strategist 5, 2026-12-20): **the knight's petition rule** (my estimate: XP at the next
-  order's first row, Sword 12,000 / Rose 27,000; record level and XP at each petition); whether the petition changes
+- **Krynn (Champions), open** (Strategist 5, 2026-12-20; Strategist 6): **the Rose's bar** (estimate: knight 4 and
+  27,000 XP; the Sword's was measured); whether Hold takes kapaks (estimate: no, as baaz); E14-E17: whether a step
+  back to E13 rests mid-chase; the black dragons' breath shape and HP; the Ice Storm wand's charges; whether the petition changes
   his advancement table before training (petition first, then train); **whether a charmed foe's gear is loot** (the
   Cluebook says not; A5's curate's was); whether camp spells on the overland carry into a town's gate fight (A1: Bless
   and PfE showed on the 4 back members only); whether an 18/00 fighter can force **O7 (the Dragonlance)** and L19
@@ -48,6 +56,10 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
 - Prayer: does it end when AMBER falls?
 
 ## My mistakes and lessons
+- 2026-12-20 (Strategist 6): **plans section 0 said "a Sleep 3x3 takes 8 or more F3s"** from hobgoblin fights; C13
+  slept one of four warriors. Lesson: a count seen on level-1 foes is not a rule for level 3: write the foes' level
+  with every Sleep count. Also: main's petition measurement (board 03:25) landed as Strategist 5 ended:
+  **read the board's newest requests to strategist before folding the READMEs.**
 - 2026-12-20 (Strategist 5): **what was wrong in Strategist 4's Krynn files:** the game doesn't open in Solace but at
   the first outpost, and the caravan's escort walks straight into the outpost (the tithe on its loot can't be dodged by
   a later trade); the first armoury sells no plate or banded, and 61 steel buys little; the mages get no spell pick at
@@ -77,6 +89,11 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
   way to stop several at once.
 
 ## How my plans went (fight, plan section, result, why)
+- 2026-12-20 (Strategist 6): sections 9-10 as briefs for fresh planners: C11 won (fall-back pocket), C13 won (none
+  escaped), C19 lost once (a far mage's round-1 Charm; won with a Sleep on each mage's knot), C20 won in round 1 (the
+  Ice Storm wand, as planned), D1, D7 won 1st start (clouds), D9 lost once (Sleep on kapaks; won with clouds), D11 lost
+  once (the curate's Hold: section 10 had put the snakes first; now the curate). Lesson: **the caster first, always**,
+  even where the book calls a beast the most lethal.
 - 2026-12-19 (Strategist 4): Treasures won (Player 348); this run's plans are Champions' first stretch (none played).
 - 2026-12-18, by 07:30: none of section 1-4's plans played yet (Player 313 started 07:10). Harpell's mansion (1d's
   outline) was won by Player 312 with a fresh planner's own plan (`p312/plan_harpell.md`): doorstep Prayer + Bless,
