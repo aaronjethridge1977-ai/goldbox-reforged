@@ -12872,6 +12872,22 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 361 (2026-12-20): Champions: trained at the first outpost; B10 (the catacombs)
+
+- Lab `~/gbr/player_lab/p361` (p360's tools, sed). New: `fl.sh "PLAN" LOG` (fight.py in a loop; at a turn it
+  can't match it presses DONE, GUARD). **fight.py wants the members' full names** ('SIR LOIN=MELEE'; 'SIR=MELEE'
+  stops at once, exit 24, 'no such member').
+- **Rest at 12,6:** the spent spells picked again first (mm.sh), REST 4:30; then two camp cures on BAND and a second
+  rest. Slot B `kr361_rested_B` (01:24). No copy-protection word at either SAVE this run.
+- **Out:** walk.py 12,6 to 7,15 (no door trouble going N through 12,3); a patrol at 7,11 (4 hobgoblins, 2 leaders):
+  fight.py melee, won (BAND 13). SIR's 68 steel and 1 gem traded to LUNA in the loot screen's VIEW (TRADE) before
+  the outpost: **the tithe took nothing**. 7,15 S: NO, then Down Down Left: the outpost (13:50, the walk's hours).
+- **Hall:** SIR knight 3 (35 to 48 HP), AXEL fighter 4 (39 to 51), BAND and BOO cleric 3 (2nd level: 3 slots each:
+  Hold Person x2 + Silence); **XP not cut back this time** (SIR 10,625 kept). The mages (13,721) aren't due
+  (White 4 at 20,000). **KNIGHT CHANGE CLASSES, SIR, Sword: 'SIR LOIN IS TOO INEXPERIENCED.'** at knight 3 with
+  10,625 XP (on the board to the Lead: Jeremy's 'Sword at 3' needs more than the level).
+- Inn: camp, memorize, REST 5:30, FIX healed BAND to full. **Slot C `kr361_outpost_trained_C`** (20:20).
+
 ## Player 360 (2026-12-20): Champions: B5 won (try 4, a fresh planner's plan), B8 and B9 won
 
 - Lab `~/gbr/player_lab/p360` (p359's tools, sed). New: `party_F.md` (the party sheet given to the planner),
