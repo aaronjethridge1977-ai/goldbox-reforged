@@ -113,6 +113,13 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   not tried (ours stops at 0-37, 0-14).
 - **Throtl in 3D** (the Player's p351 save G, 7,14 N): Silver Blades' walking menu and move mode (game.json `move_mode`):
   MOVE, steps, turns, an encounter's CREATURES RISE OUT OF THE REMAINS. ATTACK LEAVE: equal to the pixel.
+- **A save written by ours** (the Player's p351 save G loaded, ENCAMP, SAVE to H) against the original's own (the same
+  steps in DOSBox): SAVGAMH.DAT equal to the byte up to the party's file names (the tail after them is stale memory in
+  the original's), the records and effects equal but for the far pointers the original itself changes from save to
+  save (item links 0x2A-0x2D, record 0x142-0x152, 0x175-0x182). Two fixes: **each save adds 1 to the cell 0x4C3C**
+  (game.json save `count_cell`; G 7, H 8, I 9 saved again in the same camp) and the races' standing effects are
+  Champions' own (game.json `racial_effects`: the elves 95, the half-elf 18, the dwarves 94 26 47, the kender 92 94;
+  ours had written Pool's elf 107 in front of the save's 95).
 - **The moons turn** (`GameClock._moons_turn`, game.json moons `days`, `day_cells`): at each new day a moon's count
   goes up and at its phase's length (9, 2, 7) back to 0 with the phase turned; the research's 41 rested days (klab
   `days/`) follow it step for step (d08 to d09 no day passed: the oddity above).
