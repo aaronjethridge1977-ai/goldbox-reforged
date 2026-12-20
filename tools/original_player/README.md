@@ -12872,6 +12872,36 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 362 (2026-12-20): Champions: catacombs C3, C4, C5 won (fresh planners); C6 looted, rested
+
+- Lab `~/gbr/player_lab/p362` (p361's tools, sed). New: `fl3.sh "PLAN" LOG` (fight.py loop with `LUNA TICK=STOP`
+  added; at her turn Escape, DONE, GUARD). `sv.sh` now stops (exit 5) at the copy-protection prompt and checks the
+  SAVGAM file's time (exit 6 'NOT WRITTEN').
+- **Copy protection at SAVE (C3 door):** "WORD #1 AFTER THE HEADING 'ENCOUNTERS' (RULE BOOK, PAGE 9)" = **WHEN**
+  (Manual.pdf). BackSpace clears the slot letter the old sv.sh typed into it.
+- **Route:** the only way from 1,0 to C6 (5,4) runs through C3 (8,1-9,1), 15,0 E (a door: the party lands on **0,1**,
+  the Cluebook's arrow), C4 (4,2) and C5 (4,3); 4,4 to 5,4 is a locked door (BASH). Event ids (info byte & 63):
+  C2 1 (1,0), C3 2 (8,1), 15,0 3, 0,1 4, C5 5 (4,3), C4 6 (4,2), C6 7 (5,4).
+- **Rests outside C6 went undisturbed twice:** 1,0 (5:30) and 5,2 (4:15, twice) -- no patrol came.
+- **C3** (8,1 from 8,0 S, slot I): 7 skeletons, 4 zombies, a cleric L3 12 HP at 29,15. BOO's and BAND's TURN removed
+  every undead; MOONSHINE's Sleep at 29,15 took the cleric; won in round 1. Journal entry 84 (a letter fragment).
+- **Patrol at 9,0** (rats + skeletons): TURN + melee, won.
+- **C4** (4,2 from 5,2 W, slot J, rested): 7 baaz, ATTACK: MOONSHINE's Sleep at 25,12 took 5; melee. **Baaz unready the
+  killer's weapon:** SIR's and AXEL's long swords were unreadied after the fight ("AXEL GREASE LOSES HIS WEAPON"):
+  ready them again. 35 platinum.
+- **C5** (4,3 from 4,2 S, slot A, rested): 5 warriors, **3 clerics, 2 black-robe mages** (one more of each than the
+  Cluebook; a cleric and a mage at 28,11/29,11 behind a wall). Plan `p362/plan_c5.md`: Sleep 29,14 (mage H + cleric F),
+  Holds on the casters, Stinking Cloud on the knot. Won twice (the 2nd after a reload, below), nobody down. **fight.py
+  MELEE picks a held foe behind a wall** ("can't strike", or stuck in MOVE/ATTACK): move by hand (m, then the
+  direction: Next = SE). Map to Gargath Keep: Journal entry 72.
+- **C6** (5,4; BASH): +850 XP each; Wand of Ice Storm and Bracers to MOONSHINE, Potion and Hoopak to LUNA, 500 steel
+  shared, 2 gems; "THIS LOOKS LIKE A SAFE PLACE TO REST". **take.py without `--stay` leaves the pile for good** (the first
+  call took the wand and bracers and left the room; LOOK and a step out and back gave nothing): reloaded slot A,
+  replayed C5 (won), took all with `--stay`. Slot B `kr362_c6_partial_B` is the lost-pile state (not used).
+- **Slot C `kr362_c6_rested_C`: C6 5,4, rested, 09:23** (spells refilled; HP SIR 43/48, AXEL 44/51, BAND 30/35, BOO
+  30/33). DOSBox :97 restarted by boot.py (pid 2543051). Next: C11 (illusion ambush), C12-C13, C19, C20 (Resist Cold,
+  the wand). Slots: G start, H rested 1,0, I C3 door, J C4 door, A C5 door, B, C (next: D).
+
 ## Player 361 (2026-12-20): Champions: trained at the first outpost; B10 into the catacombs; C2 won
 
 - Lab `~/gbr/player_lab/p361` (p360's tools, sed). New: `fl.sh "PLAN" LOG` (fight.py in a loop; at a turn it
