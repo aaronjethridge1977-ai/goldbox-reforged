@@ -56,6 +56,33 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 272, 2026-12-20)
+
+- **Along the Player's route, Jelek** (the Player's p378/379 save E, ECL2 block 50 at 10,15 E; lab `krynn/klab/tr272`:
+  `pE/` the save, `prevE/` and `engprevE/` the slots before, both put back; `w/s*.png` the original's walk, `eng/ours/w_*`
+  ours'). The load equal but our automap box (the place line wraps beside it, as at Gargath). 10,15 north is a wall
+  in both (F7's square is 10,14, reached by 13,15, 13,11, 10,11: 13 steps). The step script (0x8651) equal where it is
+  not the dice: Skyla's countdown ([4C73] 3 in the save) brings SKYLA REAPPEARS at 12,15 in both; 12,11's YOU SEE A
+  SHADOWY FIGURE ([4C76]); 10,13's WELL HERE WE ARE; 10,14's escort lines and A HORDE OF EVIL CHARACTERS ATTACK. A
+  SMALL FIGURE JOINS THE BATTLE ON YOUR SIDE. Skyla's I'LL BE RIGHT BACK is the wanderers' roll (RANDOM 99 against 10
+  with Skyla along, [4C0E] 0 in the save): it came at 11,15 and 10,12 in ours, at 13,12 once and 13,14 twice in the
+  original's runs (two others got through), so the dice. A save at 10,13 in the original (slot F, `f13/`, after WELL HERE WE ARE) loaded in both
+  for the ambush.
+- **A loaded monster's side from its record** (game.json `monster_side_from_record`; main.gd `_record_teams`): the
+  record's hostile byte (0x18A, the engine's 0x10E) is 0 for MYSELLIA (MON2CHA 54) and 1 for the fighters, rogues and
+  curates loaded with her; the original's curates cast HOLD PERSON on her (frames `auto/a10`, `a13`), so she fights on
+  the party's side. Ours had her attack SIR LOIN in round 1; now 0x80 (a script's ally, computer-run): MYSELLIA
+  ATTACKS EVIL FIGHTER, IS HELD. The other records with 0: MON1 15 KILDIRF, 34 STRANGBOURN; MON2 23 MAYA, 60 SIR
+  RINGWALD, 61 LYN SWIFTFOOT, 62 VARIANNA; MON3 20 OGRE. Talonius' Silver Blades and Curse (read only) leave a loaded
+  monster's side to its record; Pool's records are all 1 but MON4 70 EFREETI, Curse's field not checked: not turned
+  on there.
+- **F13** (the Player's save G at 2,3 W, laid over klab's and eng's G and put back, `tr272/pG`, `prevG`, `engprevG`): N to 2,2, YOU HAVE FOUND A
+  SILVER ROSE BUSH ... BLACK SHAPES SWIRL DOWN UPON YOU. equal to the pixel (frames `eng/side/jd_o1-3`); the fight's screen: MYSELLIA drawn
+  blank in ours at the original's spot (27,14), a red object beside the dragons in ours: Combat's (Requests).
+- **Open:** [4CF8] (cleared before the ambush, read after: THE THIEF GASPS OUT THE WORD 'RUMOR' when not 0, else
+  Mysellia's offer to join): what sets it (her death?) not seen. The fight's screen (ground, view, menu): Combat's,
+  in known-differences.
+
 ### Built (main chat 271, 2026-12-20)
 
 - **The mage's spell pick after TRAIN** (`KrynnTraining.learnable`, game.json `krynn_training` `robe_spells`): the robe's
