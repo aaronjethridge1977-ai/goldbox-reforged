@@ -178,12 +178,15 @@ func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: 
 		elif world_ok and at != from:
 			var side := STEPS.find(at - from)
 			var d := side if side >= 0 else from_facing      # a door's jump: one square the way the party faced
-			_world_mark(world, from, 2 << d)
-			world += STEPS[d]
+			# P233: the way taken on the place line's squares is the map's turned by the zone left (its entry's turn).
+			var q := _turn_at(world)
+			var wd := (d + q) % 4
+			_world_mark(world, from, 2 << wd, q)
+			world += STEPS[wd]
 			_world_new = not (stitched.get(key, {}) as Dictionary).has(world)
-			_world_mark(world, at, 2 << ((d + 2) % 4))
+			_world_mark(world, at, 2 << ((wd + 2) % 4), q)
 		elif world_ok:
-			_world_mark(world, at, 0)
+			_world_mark(world, at, 0, _turn_at(world))
 	queue_redraw()
 
 
@@ -193,8 +196,9 @@ func _stitch_cfg(geo_key: String) -> bool:
 	return cfg is Dictionary and (cfg as Dictionary).has(geo_key) and read_cell.is_valid()
 
 
-## Records map square `sq` at place-line square `w` of the area shown, with `sides` (2 << side) crossed.
-func _world_mark(w: Vector2i, sq: Vector2i, sides: int) -> void:
+## Records map square `sq` at place-line square `w` of the area shown, with `sides` (2 << side, the place line's sides)
+## crossed and `q`, the zone's turn (bits 16-17; P233).
+func _world_mark(w: Vector2i, sq: Vector2i, sides: int, q: int) -> void:
 	if not _inside(sq):
 		return
 	if not stitched.has(map_key):
@@ -204,7 +208,26 @@ func _world_mark(w: Vector2i, sq: Vector2i, sides: int) -> void:
 	var i := sq.y * 16 + sq.x
 	if v < 0 or v & 0xFF != i:
 		v = i | 1 << 8           # a square walked (bit 0 of the sides), or another map square found there: start again
-	cells[w] = v | sides << 8
+	cells[w] = (v & ~(3 << 16)) | sides << 8 | (q & 3) << 16
+
+
+## P233 (the desk, 2026-12-20: the ruins' "74,26 W" with the arrow up): each zone of a stitched area is its map turned
+## by the place line's facing cell (status_cells facing, the game's 0x4CFF) in quarter turns: ECL1.32's step script moves
+## the place line's square by the party's map facing plus that cell (its on-move, 87A5-87F6: N, E, S, W) and a door
+## between zones turns the party's map facing by the difference (85F7-8621). The full and mini maps draw each square's
+## walls, doors and the arrow turned by it, so they agree with the place line.
+func _turn_now() -> int:
+	var sc: Dictionary = GameData.game().get("status_cells", {})
+	if sc.is_empty() or not sc.has("facing") or not read_cell.is_valid():
+		return 0
+	var f := int(read_cell.call(String(sc["facing"]).hex_to_int(), false))
+	return 0 if f < 0 else f & 3
+
+
+## The turn kept with place-line square `w` (its entry), else the cell's now.
+func _turn_at(w: Vector2i) -> int:
+	var v := int((stitched.get(map_key, {}) as Dictionary).get(w, -1))
+	return (v >> 16) & 3 if v >= 0 else _turn_now()
 
 
 ## P232: while no script runs the place line's cells are the party's square; a reading must hold for 3 frames. One that
@@ -221,20 +244,21 @@ func _learn_world() -> void:
 		_steady = []
 		return
 	var w := Vector2i(x & 0xFF, y & 0xFF)
-	var sample := [map_key, pos, w]
+	var q := _turn_now()
+	var sample := [map_key, pos, w, q]
 	if sample != _steady:
 		_steady = sample
 		_steady_n = 0
 		return
 	_steady_n += 1
-	if _steady_n != 3 or (world_ok and w == world):
+	if _steady_n != 3 or (world_ok and w == world and _turn_at(world) == q):
 		return
-	if world_ok and _world_new and stitched.has(map_key):
+	if world_ok and w != world and _world_new and stitched.has(map_key):
 		(stitched[map_key] as Dictionary).erase(world)
 	world = w
 	world_ok = true
 	_world_new = false
-	_world_mark(world, pos, 0)
+	_world_mark(world, pos, 0, q)
 	queue_redraw()
 
 
@@ -248,10 +272,10 @@ func _stitched_now() -> bool:
 func _at(w: Vector2i, st: bool) -> Array:
 	if st:
 		var v := int((stitched[map_key] as Dictionary).get(w, -1))
-		return [] if v < 0 else [map_key, Vector2i((v & 0xFF) % 16, (v & 0xFF) / 16), v >> 8]
+		return [] if v < 0 else [map_key, Vector2i((v & 0xFF) % 16, (v & 0xFF) / 16), (v >> 8) & 0xFF, (v >> 16) & 3]
 	if not seen(w.x, w.y):
 		return []
-	return [map_key, w, int((visited[map_key] as PackedByteArray)[w.y * 16 + w.x])]
+	return [map_key, w, int((visited[map_key] as PackedByteArray)[w.y * 16 + w.x]), 0]
 
 
 ## P182 (Jeremy, 0.1.9, Curse: the Thieves' Guild's map showed Tilverton's walked streets): two areas can draw one GEO
@@ -597,25 +621,28 @@ func _paint(origin: Vector2i, cell: int, first: Vector2i, n: Vector2i, clip: Rec
 		for side in 4:
 			if map.wall(sq.x, sq.y, side) == 0:
 				continue
-			# Two pixels across the edge (one each side), as the original's AREA draws walls.
+			# Two pixels across the edge (one each side), as the original's AREA draws walls. A stitched zone's map
+			# side drawn on the side its turn gives it (P233).
 			var r: Rect2i = [Rect2i(p.x - 1, p.y - 1, cell + 2, 2), Rect2i(p.x + cell - 1, p.y - 1, 2, cell + 2),
-				Rect2i(p.x - 1, p.y + cell - 1, cell + 2, 2), Rect2i(p.x - 1, p.y - 1, 2, cell + 2)][side]
+				Rect2i(p.x - 1, p.y + cell - 1, cell + 2, 2), Rect2i(p.x - 1, p.y - 1, 2, cell + 2)][(side + int(shown[cc][3])) % 4]
 			img.fill_rect(r.intersection(clip), WALL)
 	# The marks after every wall, so a neighbour's wall on the same edge doesn't cover them.
 	for cc in shown:
 		var key: String = shown[cc][0]
 		var sq: Vector2i = shown[cc][1]
 		var p: Vector2i = origin + (cc as Vector2i) * cell
+		var tq := int(shown[cc][3])
 		for side in 4:
 			var kind := seen_kind_at(key, sq, side)
+			# The sides crossed are kept as drawn (a stitched square's: the place line's sides).
 			if kind == 0 and map.wall(sq.x, sq.y, side) != 0 and map.door(sq.x, sq.y, side) != 0 \
-					and int(shown[cc][2]) & (2 << side) != 0:
+					and int(shown[cc][2]) & (2 << ((side + tq) % 4)) != 0:
 				kind = KIND_DOOR
 			if kind == 0:
 				continue
 			var m := cell / 4
 			var d: Rect2i = [Rect2i(p.x + m, p.y - 1, cell - 2 * m, 2), Rect2i(p.x + cell - 1, p.y + m, 2, cell - 2 * m),
-				Rect2i(p.x + m, p.y + cell - 1, cell - 2 * m, 2), Rect2i(p.x - 1, p.y + m, 2, cell - 2 * m)][side]
+				Rect2i(p.x + m, p.y + cell - 1, cell - 2 * m, 2), Rect2i(p.x - 1, p.y + m, 2, cell - 2 * m)][(side + tq) % 4]
 			# A door: a brown stretch in the wall; an opening: the wall broken there (the floor's grey).
 			img.fill_rect(d.intersection(clip), DOOR if kind == KIND_DOOR else FLOOR)
 	var rel := (world if st else pos) - first
@@ -629,7 +656,7 @@ func _paint(origin: Vector2i, cell: int, first: Vector2i, n: Vector2i, clip: Rec
 				continue
 			# (i, j) in the west-facing sprite, centred, turned to face the party's way.
 			var v := Vector2i(i - 4, j - 3)
-			match facing:
+			match (facing + (_turn_at(world) if st else 0)) % 4:
 				0: v = Vector2i(v.y, v.x)            # north
 				1: v = Vector2i(-v.x, v.y)           # east
 				2: v = Vector2i(v.y, -v.x)           # south
