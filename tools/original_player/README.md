@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 377 (2026-12-20): Champions, Gargath Keep: E18 won (1st try, nobody down, the wand unused); a wanderer won; out of the Keep
+
+- Lab `~/gbr/player_lab/p377` (p376's, sed). Folders `p377/e18` (brief, field, foes, the fresh planner's `plan_e18.md`,
+  f1.log), `p377/w1` (wanderer). Saves in `p377/saves`.
+- Rest loop as P376 (0,14 DOWN x4 to 6,10: NO; walk; up again: 6,10 YES, UP, UP, UP). Re-queue at E13: BAND's SPECIAL
+  slot takes BLESS (grimoire row 6); BOO's 1st-level rows: 6 BLESS, 9 PfE (lit rows by number: mem.py lit DETECT once).
+- **E18 (0,15; 3 BLACK DRAGONS: L8, 24 HP, AC 3, THAC0 12, 2 x 1d4).** They start against AXEL and SIR: every Ice Storm aim
+  taking two dragons took AXEL (24,11 is dist2 10 from 27,12), so the wand stayed unused (charges still unread). R1: SIR
+  hit B to 6, LUNA's MM killed it; MOONSHINE's Stinking Cloud at 25,11: one dragon gagged helpless, AXEL slew it; R2 MMs
+  and AXEL's 21-point blow (the +1/+4 sword) killed the last. **Damage taken: exactly 12 each to BAND (29,14, round 1),
+  AXEL (27,12) and MOONSHINE (28,12) (round 2, in a row-12 line east of a dragon at 18 or 11 HP)**: a fixed 12, not the
+  dragon's HP (hit texts not caught: breath not confirmed). XP: 782 each from the fight, **then 5,000 each (GIVE_EXP)**:
+  SIR 29,290 -> 35,072. 6 gems.
+- **Way out of the Keep (reverse of keep.md's route, walked):** 6,10 N W S S -> 5,11; **5,11 S -> 2,11**; W 1,11, **S ->
+  14,5**; E 15,5, **S -> 10,5**; E E E N N N 13,2, **W -> 6,3**; W to 2,3, S 2,4, W W 0,4, **W -> 8,11**; E E S S E S S
+  11,15; **S -> Gargath 3,0** (block 0130).
+- **Wanderer at 2,3** (10 giant rats, 6 giant centipedes, 2 baaz): BOO CLW on MOONSHINE; Sleeps at 23,11 and 25,13 took a
+  baaz and 10 small ones; SIR and AXEL put swords away (`unready.sh`), WALK with fists killed everything; no weapon lost.
+- **Slots:** J Gargath 3,0 after the Keep (camped; MOONSHINE 17/22, AXEL 49, BAND 40; spells part spent: MOONSHINE's queue
+  re-set, the others not); I roof 0,15 after E18; H E13 rested; G E18's door. DOSBox :97 pid 4159023 at J, camped.
+
 ## Player 376 (2026-12-20): Champions, Gargath Keep: E16 won, a wanderer won, E17 won (all 1st try, nobody down)
 
 - Lab `~/gbr/player_lab/p376` (p375's, sed; new `unready.sh WORD`: in a fight, VIEW ITEMS READY off a readied weapon,
