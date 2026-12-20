@@ -85,6 +85,8 @@
 		]
 	},
 	"menus": {
+		"esc_keeps_light": true,
+		"_esc_keeps_light": "Combat Chat 186 (DOSBox, the Champions lab, save G at Throtl: ENCAMP, ALTER, Esc lights SAVE, twice; ALTER SPEED lit, Esc lights MAGIC; MAGIC MEMORIZE lit, Esc lights VIEW; camp_screen.gd): Esc from ALTER or MAGIC leaves the shared light where it was (Pool: Esc takes EXIT).",
 		"enter_takes_lit": true,
 		"first_word_on_open": [
 			"walk_view",
