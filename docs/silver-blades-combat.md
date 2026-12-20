@@ -514,3 +514,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   TROOPER TAKES 12 POINTS OF DAMAGE FROM MAGIC (236.35), before its blow's line. The strace doesn't catch GETS ZAPPED
   (Curse's seen in Combat 117). Ours (combat183/proj fs183.gd): [0x136, 0x270] for 13; a blow of 7: GETS ZAPPED, 14; 0
   and 128: nothing; .SPC records 50, 112, 54 load as 0x132, 0x270, 0x136 and write back 50, 112, 54.
+- **The caster can't pick itself** for Hold Person (23, 49), Hold Monsters (94) and every area-5 spell (Faerie Fire 79,
+  Charm Monsters 81) (game.json aim_refuses_self; cbtacts.pas SelectCombatTargets, read only; Curse's takes it): CANNOT
+  TARGET YOURSELF on row 24, no pick spent, the aim again (combat_screen.gd _refuses_self). Seen (save J's commander
+  fight, NESSA's MANUAL aim on herself, TARGET): HOLD MONSTERS, c183hm.log 105.15 and 116.63; CHARM MONSTERS (poked
+  with spell.sh SP=81), c183sccm.log 93.77 and 97.64; each time AIM:NEXT PREV MANUAL TARGET CENTER EXIT 0.2-0.3 s later
+  (the lab's speed). A computer caster's own pick of itself (the arm that burns a pick) is not built.
