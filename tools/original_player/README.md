@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 364 (2026-12-20): Champions: C11 won (fresh planner, fall-back); four patrols won, one reloaded
+
+- Lab `~/gbr/player_lab/p364` (p363's tools, sed). New: `pl.sh` (walk.py's `--planner` over rt2.py: `walk.py X Y --planner
+  "bash p364/pl.sh"` walks through the catacombs' teleports), `mv.sh KEY...` (MOVE by keys, DONE, GUARD), `fs.sh "PLAN" LOG`
+  (one fight.py call that stops at LUNA's turn for castat), `tx.sh` (leave the treasure menu), `drop.sh WORD` (drop rows).
+- **Krynn has DELAY:** DONE opens GUARD DELAY QUIT AUTO SPEED EXIT (README 363's "no DELAY" was the first menu only).
+- **Exiting a CAST aim loses the spell and ends the turn** (LUNA's Stinking Cloud from 6 squares: only allies were in range).
+  Stinking Cloud reaches ~3; Sleep ~8 (MOONSHINE moved 4 then slept both C11 mages from 8 away). A spell can follow MOVE.
+- **Hold Person won't take a baaz** (the cursor refused it; not a person); its picks also stop at range.
+- **Black-robe mages:** Charm Person on a fighter in round 1 (SIR at 9,3; AXEL at C11 after he ran ahead alone); held members
+  die to one blow from the charmed one. **BAND's Charm Person on charmed AXEL ended C11** (the last foes were dead).
+- **Patrols** (9 met now): 9,3 (4 mages + 2 clerics: lost, reloaded; on the 2nd meeting at 6,3 two Sleeps took all six),
+  3,4 (6 skeletons + 3 warriors), 8,3 (4 zombies, 4 skeletons, 2 clerics: a Hold on BAND, Sleeps on the clerics),
+  13,4 (5 baaz, 2 clerics, 2 mages). Rest at 5,6 and at 13,4 went undisturbed (4:30 and 5:00).
+- **C11 (13,5; locked door, BASH):** woke at once (no penalty). 5 baaz, 4 warriors, 4 hobgoblin leaders, 2 black-robe mages
+  at 31-38,18-19. Planner (`p364/c11/plan_c11.md`): fall back into the SW pocket (22-24,13-14) out of the mages' sight;
+  the foes came to us: MOONSHINE's cloud, LUNA's Sleep (5 in a 3x3) and the fighters took 13; the mages stayed at 38,18-19.
+  Won: 6 rings, a potion, 6 gems, 3 jewelry, 50 platinum (the rings unidentified: the Ring of Protection +1 among them).
+- **Copy protection:** cp.py answered "WORD 1 after USING MENUS" with the next heading's word (wrong); the right word is
+  in `player_lab/.lab/champions-copy-words.txt` (new, outside the repo). README and board archive cleaned of answers.
+- **Slots:** G 5,6 rested 21:32; H C6 rested 03:03; I 13,4 rested 10:34; **J 13,5 C11 won 10:49** (SIR 20/48, BOO 9/33).
+
 ## Player 363 (2026-12-20): Champions: the catacombs' map from the ECL; C9's Chain Mail +1; three patrols won (one reload)
 
 - Lab `~/gbr/player_lab/p363` (p362's tools, sed). New: `rt2.py X0,Y0 X1,Y1 [avoid]`: a route over the catacombs with the
