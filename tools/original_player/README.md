@@ -12872,6 +12872,31 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 373 (2026-12-20): Champions, Gargath Keep: E1 won (1st try); the Keep's ECL read; a town patrol won
+
+- Lab `~/gbr/player_lab/p373` (p372's, sed). New: `castlist.sh NAME...` (camp: each caster's CAST list). Folders
+  `p373/e1` (brief, field, foes, the fresh planner's `plan_e1.md`, f1.log), `p373/w1` (the patrol), `p373/ecl`
+  (`b48_ECL2.txt` Gargath, `b49.txt` the Keep, `map49.txt`, **`keep.md`: the Keep's events, rest, route, by a sub-agent**).
+- **Rest at G** 02:32-09:17 undisturbed, FIX to 14:17 (all full HP); queues re-set first (BAND: Bless, PfE, CLW x3, Hold
+  x3; BOO: PfE, CLW x2, Hold x3, Silence; MOONSHINE: MM x3, Sleep, cloud x2 (a bonus 1st-level slot); LUNA: MM x2, cloud).
+- **Into the Keep:** from Gargath's 4,0 a step N (MOVE mode, facing N) is NEW_ECL 49 (the Keep, 11,15) and **E1 fires at
+  once**. Reloaded I to cast the doorstep PfE x2 and Bless first.
+- **E1 won at the 1st try, nobody down:** MMs and SIR killed the kapaks; round 1's tool Holds took no killer (the spare
+  picks went to baaz and a kapak: coach request); round 2 by hand: LUNA's cloud at 26,11 (25,11 refused from 27,14),
+  BOO's Hold picks 25,12 + 26,11 (24,9 and 25,8 refused: no sight), BAND's 30,13 + 28,11: all four held, slain with one
+  blow each. AXEL took 8 from a kapak's acid walking. 327 XP each; plain gear left. Slot J (Keep 11,15).
+- **The Keep (`keep.md`, *code*):** stairs are a code-1 wall you walk into; Castellan 5,5 (no question; opens the
+  illusionary wall N of 4,10, which SEARCH also finds); **E13 = 4,8/4,9, the only safe rest** (Long Sword / Two-Handed
+  Sword list: take the Long Sword only); the chase 5,9 E14, 6,10 E15, 4,12 E16, 0,14 E17, 0,15 E18 (3 black dragons);
+  no flag blocks rest in the chase (E13 between waves). Every edge but 15,8 drops to town without a question.
+- **XP:** SIR 26,790 (Sword knight 3), AXEL 26,562 (F5), BAND 27,198 (C4), MOONSHINE 30,990, LUNA 30,385 (MU4): the
+  casters are a level behind, so I left to train at the second outpost (overland 13,5; Gargath 14,3).
+- **Patrol at Gargath's gate 7,15 (at contact):** 4 evil fighters, 4 ogres, 2 elvish rogues. BOO's Hold held a fighter
+  and a rogue; BAND slew the held fighter; LUNA's cloud at 27,13 on both rogues; blows did the rest; won (459 XP each).
+  The gate square drops rocks (1 HP). Banded mail, swords left.
+- **Slots:** I Gargath 7,15 after the patrol (19:28; BAND 19/45, AXEL 50/61; BOO's Holds and LUNA's MMs spent); J E1
+  won (Keep 11,15); G D15 won. DOSBox :97 pid 3810066.
+
 ## Player 372 (2026-12-20): Champions, Gargath: D15 (the Keep's gate) lost once, won (2nd try)
 
 - Lab `~/gbr/player_lab/p372` (p371's, sed). New: `pfe.sh CASTER ROW [TARGETROW]` (camp cast: light ROW, target the
