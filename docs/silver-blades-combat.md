@@ -620,13 +620,13 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   again the round after; poked again: no CAST (a_r4.png). Ours headless (ca186.gd): ALWYN in the cloud no spells,
   NESSA beside it and Curse's run unchanged. Before: a computer caster that had coughed the round before cast from the
   cloud (P234: Lightning Bolt).
-- **The scroll's OOPS! (tried, not reached).** Silver's UseItem (viewchar.pas, read only) casts from a scroll only for a
-  member with a magic-user or cleric level (now or as the earlier class), or a thief over 9 on 1d100 <= 75; anyone else
-  who could list the spells (a paladin over 8, a ranger over 8 or 6) gets "<NAME> / OOPS!"; in a fight EndActions then
-  ends the turn and the scroll loses the spell (not built: ours' OOPS! is Curse's, outside a fight). DOSBox: save J's
-  KELVAN (ranger 8, NESSA's MAGE SCROLL traded to him, the level poked to 9, his arrows unreadied) and Jeremy's save B
-  (2026-12-20 07:34, put in olab's slot B for the run and restored: SIR KILLEMGOOD, PALADIN/FIGHTER, paladin 9, SOOTHY
-  Q's CLER SCROLL 3 SPELLS traded to him): READY on the scroll drew nothing at all (R or Enter, film combat186
-  r2.mkv: 148 equal frames), and afterwards READY on a long sword drew nothing either, so the item list's keys stopped
-  being taken; not understood. A poked level leaves the record's class bits (+0x130), which READY tests, as they were.
-  Open: a run with a scroll readied in the save itself.
+- **The scroll's OOPS! (tried, not reachable by a paladin or ranger).** Silver's UseItem (viewchar.pas, read only) casts
+  from a scroll only for a member with a magic-user or cleric level (now or as the earlier class), or a thief over 9 on
+  1d100 <= 75; anyone else who could list the spells gets "<NAME> / OOPS!"; in a fight EndActions then ends the turn
+  and the scroll loses the spell (not built: ours' OOPS! is Curse's, outside a fight). But READY tests the record's
+  class bits (+0x130) against the item's class mask first: DOSBox, Jeremy's save B (2026-12-20 07:34, put in olab's
+  slot B for the run, restored): SIR KILLEMGOOD (PALADIN/FIGHTER, paladin 9) given SOOTHY Q's CLER SCROLL 3 SPELLS, sword
+  and shield unreadied: READY shows WRONG CLASS for one frame (film combat186 r3.mkv, frame 69; save J's KELVAN, ranger
+  8 poked to 9, the same on a mage scroll, no message caught: frames between polls). Ours the same (class_flags 72 &
+  the cleric scroll's mask = 0: WRONG CLASS; lab rd186.gd). So the OOPS! is reached only by a thief 11+ (a mage scroll
+  listed from 11, read on 75%), whose fight path stays unbuilt until a save has one.
