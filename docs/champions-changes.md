@@ -123,6 +123,14 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
 - **The moons turn** (`GameClock._moons_turn`, game.json moons `days`, `day_cells`): at each new day a moon's count
   goes up and at its phase's length (9, 2, 7) back to 0 with the phase turned; the research's 41 rested days (klab
   `days/`) follow it step for step (d08 to d09 no day passed: the oddity above).
+- **The level tables** (*files*, GOG's START.EXE, not packed; for TRAIN CHARACTER, not built: party_menu.gd is
+  Combat's): 32-bit XP totals for levels 2 up, one array per table: good clerics 0xE507 (4,000 ... 160,000), neutral
+  clerics 0xE553 (3,000 ... 225,000), fighters 0xE59F (2,001 ... 125,001), Crown 0xE5C6 (5,000, 10,000, 18,500 ...
+  220,000), Sword 0xE5ED (5,000, **12,000**, 24,000 ... 350,000), Rose 0xE627 (5,000, 12,000, **27,000**, 60,000 ...
+  425,000), rangers 0xE661 (2,251 ... 90,001, to level 7), White Robes 0xE684, Red Robes 0xE6D0, thieves 0xE71C
+  (1,251 ... 110,001, to level 9). The Journal's (p.57) agree but for the Rose's level 5 (printed 66,000; the table
+  60,000). The petition's bar is the next order's table at the knight's level (Sword: level 3 and 12,000, as seen).
+  DOSBox (save D, SIR LOIN at 5,000 XP): TRAIN offers A LEVEL 2 KNIGHT.
 - **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' bonus
   spells (Combat), the temple's prices, the hall's petition page.
 
