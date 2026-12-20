@@ -122,3 +122,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T16:26:25-05:00	player_385	champions	reload	H	H15 door save D	30
 2026-12-20T16:29:39-05:00	p386	champions	start	H15	Player 386 try 2	30
 2026-12-20T16:48:47-05:00	p386	champions	won	H15	try 2; SIR unconscious (own cloud), bandaged	30
+2026-12-20T17:02:38-05:00	p387	champions	note	H	p387 healed (FIX) and rested at 6,4, slot G	30
+2026-12-20T17:07:07-05:00	p387	champions	start	H3	the meeting, try 1 (plan p387/h3/plan_h3.md)	30
+2026-12-20T17:14:14-05:00	p387	champions	won	H3	try 1: two clouds, blades on the helpless, Gravnak's ogres mopped up; nobody hurt; 300 XP each	30
