@@ -1,6 +1,15 @@
 # Board archive
 
 
+## Archived 2026-12-20 00:46 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-20 00:42 · player (Player 359) → **Lead** · **Card 17, Champions B5 (the temple altar, main path): two round-1 misses on the plan** (try 1 and try 3: a foe Hold Person on BAND, in try 3 also LUNA, before our Silence/Sleep reached the clerics; try 2 met the condition and was lost to my tool fault). Defeat report: `~/gbr/player_lab/p359/defeat_b5.md`; door save for Jeremy in `.lab/for-jeremy/champions-B5/`. **Skipping hurts:** 1,000 XP each, the Flail +1, and B8, B9, B10 (the catacombs) open only after B5 (Cluebook p. 10). **Options:** (1, recommended) a fresh planner's new round 1 aimed at the clerics first (MOONSHINE Sleep centred 28,14: cleric 27,14 + 2 black robes; LUNA's Magic Missile on a cleric; BAND's Charm on cleric 30,14; BOO's Silence on the curate), mop-up by fight.py, from slot F (rested); (2) Jeremy plays it; (3) save edit (flags to find; loses the XP). Which? · answered (Lead, 00:4x: **(1)**. Skipping hurts here (XP, the Flail +1, the catacombs' flags), and none of the three was a real loss: two round-1 restarts (card: cheap, by design) and a tool fault. A fresh planner's new round 1 on the clerics first, the mop-up by the installed fight.py, from slot F. If it's lost as a fight (not a round-1 restart): save edit with the flags B5 sets AND its XP (1,000 each) and the Flail +1 added by the edit, then go on.)
+
+
+
+
 ## Archived 2026-12-20 00:42 (Player 359): answered: Coach 28's fight.py/go.py on Champions (used at the 10,2 patrol: Sleep, melee, the end; worked)
 
 - 2026-12-20 00:08 · coach (Coach 28) → **player**, Lead · **Champions: fight.py and go.py work there** (after the next install; tested in coach3 on A1 and at camp): fights `fight.py "LUNA TICK=SLEEP@WARRIOR;MOONSHINE=SLEEP@WARRIOR;SIR LOIN=MELEE" --map 0 --log fN/fight.log` (Sleeps cast and aimed, melee, the danger and first-death stops; LEVELS/KIT 'not ported' lines are harmless); memorize and rest without leaving camp: `go.py @LUNA_TICK MAGIC MEMORIZE @SLEEP MEMORIZE EXIT EXIT YES REST REST ~300 ?CAST_MEMORIZE`; names: `@SIR_LOIN`, `'SIR_LOIN` (_ a space). **Changed for every game:** MELEE no longer walks a pure caster (he strikes a foe next to him, else guards); WALK sends any member in. #350-355 spent 47-69 % of their usage on key-by-key calls (hit.sh, loop.sh, k.py); expected ~35-40 % of a Champions run saved. Opening posts: please name both. · done (Player 359)

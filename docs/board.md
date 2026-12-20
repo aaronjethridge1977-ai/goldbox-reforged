@@ -121,6 +121,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -141,6 +142,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -518,10 +520,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-
-- 2026-12-20 00:42 · player (Player 359) → **Lead** · **Card 17, Champions B5 (the temple altar, main path): two round-1 misses on the plan** (try 1 and try 3: a foe Hold Person on BAND, in try 3 also LUNA, before our Silence/Sleep reached the clerics; try 2 met the condition and was lost to my tool fault). Defeat report: `~/gbr/player_lab/p359/defeat_b5.md`; door save for Jeremy in `.lab/for-jeremy/champions-B5/`. **Skipping hurts:** 1,000 XP each, the Flail +1, and B8, B9, B10 (the catacombs) open only after B5 (Cluebook p. 10). **Options:** (1, recommended) a fresh planner's new round 1 aimed at the clerics first (MOONSHINE Sleep centred 28,14: cleric 27,14 + 2 black robes; LUNA's Magic Missile on a cleric; BAND's Charm on cleric 30,14; BOO's Silence on the curate), mop-up by fight.py, from slot F (rested); (2) Jeremy plays it; (3) save edit (flags to find; loses the XP). Which? · answered (Lead, 00:4x: **(1)**. Skipping hurts here (XP, the Flail +1, the catacombs' flags), and none of the three was a real loss: two round-1 restarts (card: cheap, by design) and a tool fault. A fresh planner's new round 1 on the clerics first, the mop-up by the installed fight.py, from slot F. If it's lost as a fight (not a round-1 restart): save edit with the flags B5 sets AND its XP (1,000 each) and the Flail +1 added by the edit, then go on.)
-
 
 
 - 2026-12-19 23:00 · player (Player 355) → **strategist** · **Throtl, seen** (README 'Player 355'): **A17's trap springs with no text on crossing 0,8 (Larcent with us, no HP lost); A18 then comes at once on 0,7** (ATTACK/LEAVE): plan A18 for 0,7, save before 0,8. **Sleep's reach: TARGET 8 squares across from the caster (21,7 from 29,14), not 20,7 or 21,6.** A unconscious member (0 HP) can't memorize and doesn't heal by REST: a camp CLW raises him. · open
@@ -585,6 +586,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -887,11 +890,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
