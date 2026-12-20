@@ -6,13 +6,13 @@ extends RefCounted
 ## Crown, Sword, Rose), the cleric's god (0x5D: good or neutral), the mage's robe (0x5E: White or Red). The tables come
 ## from START.EXE's unpacked image (docs/champions-changes.md "The level tables"): ten rows of 99 bytes from exp_at (11
 ## experience totals for levels 2-12, then 11 x 5 spell slots gained), THAC0 (60 - THAC0) by engine class and level 0-12
-## from thac0_at (the best over every class's row), saves (five a level, levels 1-12; the lowest over the classes held) by
-## engine class from saves_at.
+## from thac0_at, saves (five a level, levels 1-12) by engine class from saves_at (_thac0_saves, _slots).
 ## DOSBox (lab data/c270/krynn/klab/tr270, the Player's save D with poked experience, TRAIN in Throtl's hall, saved to H):
 ## a fighter 2 to 3 (9,000 cut to 8,000; base THAC0 40 to 42; saves each 1 lower; rolled HP +7, max +11, CON 18), a good
 ## cleric 1 to 2 (8,000 cut to 7,499; rolled +8, max +10; first-level slot +1), a White mage 2 to 3 (rolled +3, max +5;
 ## second-level slot +1; a spell to learn), a mage one experience point short unchanged; chat 269's Crown knight 1 to 2
-## (rolled +5, max +9). The cached THAC0 and AC (0x18C, 0x18D) unchanged.
+## (rolled +5, max +9). The cached THAC0 and AC (0x18C, 0x18D) unchanged. The Player's own training in the original
+## (p373 save I before, p374 save F after): a Sword knight 3 to 4 (THAC0 42 to 43, saves kept), two clerics 4 to 5.
 
 static func cfg() -> Dictionary:
 	return GameData.game().get("krynn_training", {})
@@ -113,73 +113,28 @@ static func plan(m: PartyMember, game_path: String, hall_mask: int, cut := true)
 	return {"classes": classes}
 
 
-## Trains `classes`: a level each, the highest level, base THAC0 (the best over the classes held) and the saves (each the
-## lowest over the classes) from the tables, the spell slots the level gains (cleric_lists / mage_lists: which classes'
-## gains go to the cleric's list, 0x11C, and the mage's, 0x12B; the first three in the engine's record too), then the hit
-## points: for each trained class the better of two rolls of its die (hit_dice by engine class) and the Constitution
+## Trains `classes`: a level each, the spell slots (_slots), the highest level, base THAC0 and the saves (_thac0_saves),
+## then the hit points: for each trained class the better of two rolls of its die (hit_dice by engine class) and the Constitution
 ## bonus (con_bonus: [the classes taking fighter_bonus, the table of [lowest CON, bonus] for the rest]), over the classes.
 ## True when a mage's level picks a spell.
 static func train(m: PartyMember, game_path: String, classes: Array[int], rng: RandomNumberGenerator) -> bool:
 	m.freeze_cache()
-	var img := _img(game_path)
 	var count := 0
-	var g := _g(m).duplicate()
-	var cl_at := _hex("cleric_slots_at")
-	var mu_at := _hex("mage_slots_at")
+	var old_levels := []
 	for c in ClassTables.CLASS_COUNT:
+		old_levels.append(m.level_in(c))
 		if m.level_in(c) <= 0:
 			continue
 		count += 1
 		if not c in classes:
 			continue
-		var lv := m.level_in(c) + 1
-		m.set_level(c, lv)
+		m.set_level(c, m.level_in(c) + 1)
 		if m.raw[0x74] > 0:
 			m.raw[0x75] -= m.raw[0x75] / m.raw[0x74]
 			m.raw[0x74] -= 1
-		var at := -1
-		if float(c) in cfg().get("cleric_lists", []):
-			at = cl_at
-		elif float(c) in cfg().get("mage_lists", []):
-			at = mu_at
-		if at >= 0:
-			for k in int(cfg().get("slot_levels", 5)):
-				var add := _gain(row(m, c), lv, k, game_path)
-				if add == 0 or at + k >= g.size():
-					continue
-				g[at + k] = (g[at + k] + add) & 0xFF
-				if k < 3:
-					var e := 0xB2 if at == cl_at else 0xB5
-					m.raw[e + k] = (m.raw[e + k] + add) & 0xFF
-					(m.spell_slots[0 if at == cl_at else 1] as Array)[k] = m.raw[e + k]
-	m.set_meta(PartyMember.GAME_RECORD_META, g)
+	_slots(m, classes, old_levels, game_path)
 	m.raise_highest()
-	# THAC0 and saves from the tables.
-	var th := _hex("thac0_at")
-	var th_n := int(cfg().get("thac0_levels", 13))
-	var sv := _hex("saves_at")
-	var sv_n := int(cfg().get("saves_levels", 12))
-	var best := 0
-	var saves := PackedInt32Array([255, 255, 255, 255, 255])
-	for c in ClassTables.CLASS_COUNT:
-		var lv := m.level_in(c)
-		# As Silver Blades' RecalcClassStats, every class's row, level 0 for one not held (so 40 is the floor: DOSBox,
-		# MOONSHINE, a White mage at level 3 kept 40 where the mage's row gives 39).
-		if th >= 0:
-			best = maxi(best, img[th + c * th_n + clampi(lv, 0, th_n - 1)])
-		if lv <= 0:
-			continue
-		if sv >= 0:
-			var q := sv + (c * sv_n + clampi(lv, 1, sv_n) - 1) * 5
-			for k in 5:
-				saves[k] = mini(saves[k], img[q + k])
-	if best > 0:
-		m.base_thac0_60 = best
-		m.raw[0x2D] = best
-	if saves[0] < 255:
-		m.saves = saves
-		for k in 5:
-			m.raw[0x6D + k] = saves[k]
+	_thac0_saves(m, old_levels, game_path)
 	# The hit points.
 	var dice: Array = cfg().get("hit_dice", [])
 	var hp := 0
@@ -198,6 +153,104 @@ static func train(m: PartyMember, game_path: String, classes: Array[int], rng: R
 	m.raw[0x32] = m.hp_max & 0xFF
 	m.raw[0xB1] = m.hp_rolled & 0xFF
 	return 5 in classes
+
+
+## The spell slots after training (Silver Blades' rule, worked out from the level): a cleric's list (cleric_slots_at)
+## from 1 first-level spell plus each level's gains to the current one, then Wisdom's: 13 and 14 a first-level spell
+## each, 15 and 16 a second-level one each while it has any, 17 a third, 18 a fourth (DOSBox: BAND AIDA, WIS 18, a
+## good cleric, 3 at level 1, 4 at 2, 4 4 at 4, 5 5 2 at 5: the Player's saves p373 I and p374 F); the first_bonus_rows
+## (the neutral gods) one first-level spell more (Research 2: 4 where Wisdom gives 3). A mage's (mage_slots_at) from 1
+## first-level spell plus the gains (MOONSHINE: 2 at level 2, 2 1 at 3, 3 2 at 4). Another class of cleric_lists (the
+## Sword's and Rose's spells from level 6) adds its trained level's gains to the cleric's list (not seen).
+static func _slots(m: PartyMember, classes: Array[int], old_levels: Array, game_path: String) -> void:
+	var g := _g(m).duplicate()
+	var n := int(cfg().get("slot_levels", 5))
+	for c in classes:
+		var at := -1
+		var cleric: bool = float(c) in cfg().get("cleric_lists", [])
+		if cleric:
+			at = _hex("cleric_slots_at")
+		elif float(c) in cfg().get("mage_lists", []):
+			at = _hex("mage_slots_at")
+		if at < 0 or at + n > g.size():
+			continue
+		var r := row(m, c)
+		var lv := m.level_in(c)
+		var list := []
+		for k in n:
+			list.append(int(g[at + k]))
+		if c == 0 or not cleric:
+			list = [1]
+			for k in range(1, n):
+				list.append(0)
+			for j in range(2, lv + 1):
+				for k in n:
+					list[k] += _gain(r, j, k, game_path)
+			if c == 0:
+				var wis: int = m.stats[2]
+				if wis > 12: list[0] += 1
+				if wis > 13: list[0] += 1
+				if wis > 14 and list[1] > 0: list[1] += 1
+				if wis > 15 and list[1] > 0: list[1] += 1
+				if wis > 16 and list[2] > 0: list[2] += 1
+				if wis > 17 and list[3] > 0: list[3] += 1
+				if float(r) in cfg().get("first_bonus_rows", []):
+					list[0] += 1
+		else:
+			for k in n:
+				list[k] += _gain(r, lv, k, game_path)
+		for k in n:
+			g[at + k] = int(list[k]) & 0xFF
+		var e := 0xB2 if cleric else 0xB5
+		for k in 3:
+			m.raw[e + k] = int(list[k]) & 0xFF
+			(m.spell_slots[0 if cleric else 1] as Array)[k] = m.raw[e + k]
+	m.set_meta(PartyMember.GAME_RECORD_META, g)
+
+
+## Base THAC0 from thac0_at: the best over every class's row, level 0 for one not held (as Silver Blades'
+## RecalcClassStats; so 40 is a floor: DOSBox, MOONSHINE, a White mage at level 3, kept 40 where the mage's row gives
+## 39). The saves: the record's own moved by what the rows' lowest over the classes held changes from the old levels to
+## the new (saves_at, 12 levels a class); saves_fixed classes (the knight) move none: DOSBox, SIR LOIN and STRANGBOURN
+## hold 11 10 10 14 11 at knight levels 1 to 4 (not the table's eighth class's rows), and a fighter 2 to 3 goes 14 15 16
+## 17 17 to 13 14 15 16 16 as the fighter's rows; a member's own offsets (KILDIRF, a kender thief: poison 16 where the
+## row says 13) kept.
+static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String) -> void:
+	var img := _img(game_path)
+	var th := _hex("thac0_at")
+	var th_n := int(cfg().get("thac0_levels", 13))
+	var best := 0
+	for c in ClassTables.CLASS_COUNT:
+		if th >= 0:
+			best = maxi(best, img[th + c * th_n + clampi(m.level_in(c), 0, th_n - 1)])
+	if best > 0:
+		m.base_thac0_60 = best
+		m.raw[0x2D] = best
+	var sv := _hex("saves_at")
+	if sv < 0:
+		return
+	var sv_n := int(cfg().get("saves_levels", 12))
+	var lowest := func(levels: Array) -> PackedInt32Array:
+		var s := PackedInt32Array([255, 255, 255, 255, 255])
+		for c in ClassTables.CLASS_COUNT:
+			if int(levels[c]) <= 0 or float(c) in cfg().get("saves_fixed", []):
+				continue
+			var q := sv + (c * sv_n + clampi(int(levels[c]), 1, sv_n) - 1) * 5
+			for k in 5:
+				s[k] = mini(s[k], img[q + k])
+		return s
+	var now := []
+	for c in ClassTables.CLASS_COUNT:
+		now.append(m.level_in(c))
+	var a: PackedInt32Array = lowest.call(old_levels)
+	var b: PackedInt32Array = lowest.call(now)
+	if a[0] == 255 or b[0] == 255:
+		return
+	var saves := m.saves.duplicate() if m.saves.size() == 5 else PackedInt32Array([m.raw[0x6D], m.raw[0x6E], m.raw[0x6F], m.raw[0x70], m.raw[0x71]])
+	for k in 5:
+		saves[k] = clampi(saves[k] + b[k] - a[k], 0, 255)
+		m.raw[0x6D + k] = saves[k]
+	m.saves = saves
 
 
 ## The Constitution's hit-point bonus for class `c`: con_bonus "fighters" (classes) take "fighter" ([lowest CON, bonus]
