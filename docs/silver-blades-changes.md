@@ -1104,6 +1104,22 @@ Lab `data/c267/st267/`.
 - Not taken: the request's "as Curse" keys (keys42) wait for a DOSBox sighting each (docs/known-differences.md).
 - **P235, the ruins' MONSTERS band** (ecl.json `picture_255_figure`; ecl_vm.gd `_arrived`): ECL1.32's random band (A2F6: 6 in 100 a step while [4A1B] is 0, then 70 in 100 a band; MONSTERS from the tables at B64F-B67C) starts its figure with picture 255 (A3AB, SPRITE_START [4A0F], [6E7A], [4A0E]); Silver Blades loads no PIC for 255 (eclmenu.pas, read only: Pool's and Curse's routines have no such test) and the figure stays. DOSBox (save G walked between 43,37 and 43,38, the band at the 49th step, frame `st270/op/w99`): MONSTERS ATTACK! over the figure, then the fight. Ours had PIC NOT FOUND (pic_own_disk's test on PIC 255); now the figure stays (`st270/p235/arr.sh`; Curse unchanged).
 
+## 25. A loaded monster's side from its record: the townsmen (main chat 272, 2026-12-20; the Lead's note)
+
+- **The rule:** LOAD_MON leaves a creature's side to its own record's hostile byte (0x1A8; Talonius' Silver Blades
+  eclvm.pas EclLoadMonster and the fight's `hostile` field, read only). MON1CHA's records with 0: 50 SIEGLINDA, 51
+  CAPET, 52 AVEROES, 76 TOWNSMAN, 77 VALA, 78 SIR DERIC, 98 FROST GIANT. Two scripts load them in a fight: ECL1.16
+  (New Verdigris, 0x8696: six TOWNSMEN against the Black Circle's monsters) and ECL3.81 (0x9508, 0x955C: three of 98
+  with picture 14, YOU CHARGE DOWN THE HALL WITH SOME OF THE KING'S GUARD BEHIND YOU).
+- **DOSBox** (olab, Jeremy's save B from .lab/stuck/silver-jeremy-B-20261220 with 0x4C2D poked to 1 (the town's attack
+  phase; his save holds 255, past it) and 0x4C05 to 10 (the step count), `st272/pB`; walked W from 15,8): at 8,8 THE
+  BLACK CIRCLE SENDS MONSTERS AGAINST THE TOWN. TOWNSMEN RUSH TO YOUR AID. The six townsmen stand with the party
+  (frame `st270/op/ty11`), a TOWNSMAN's name in the party's colour, and when the hatchlings fall the fight asks
+  CONTINUE BATTLE: YES NO with the townsmen standing (`st272/tf/f7`, `f9`). Ours had them as enemies.
+- **Built:** game.json `monster_side_from_record` (main.gd `_record_teams`, as Champions'): a non-hostile record's
+  creature gets 0x80 for the fight (with the party, computer-run). Ours on the same poked save (`st272/sbwin.sh`, field
+  log `st272/ours/win.log`): the six TOWNSMEN on team 0. The king's guard (ECL3.81) is past the Lead's scope: not seen.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

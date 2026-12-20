@@ -74,8 +74,8 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
   the party's side. Ours had her attack SIR LOIN in round 1; now 0x80 (a script's ally, computer-run): MYSELLIA
   ATTACKS EVIL FIGHTER, IS HELD. The other records with 0: MON1 15 KILDIRF, 34 STRANGBOURN; MON2 23 MAYA, 60 SIR
   RINGWALD, 61 LYN SWIFTFOOT, 62 VARIANNA; MON3 20 OGRE. Talonius' Silver Blades and Curse (read only) leave a loaded
-  monster's side to its record; Pool's records are all 1 but MON4 70 EFREETI, Curse's field not checked: not turned
-  on there.
+  monster's side to its record; Pool's records are all 1 but MON4 70 EFREETI; Curse's (0x197) 0 for RUSTLE, CYNTHIA, GRENDEL, ALIAS, DRAGONBAIT,
+  AKABAR BEL AKAS: not turned on there (the Lead: Curse low). Silver Blades turned on too (docs/silver-blades-changes.md 25).
 - **F13** (the Player's save G at 2,3 W, laid over klab's and eng's G and put back, `tr272/pG`, `prevG`, `engprevG`): N to 2,2, YOU HAVE FOUND A
   SILVER ROSE BUSH ... BLACK SHAPES SWIRL DOWN UPON YOU. equal to the pixel (frames `eng/side/jd_o1-3`); the fight's screen: MYSELLIA drawn
   blank in ours at the original's spot (27,14), a red object beside the dragons in ours: Combat's (Requests).
