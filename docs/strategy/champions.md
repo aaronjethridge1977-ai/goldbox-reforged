@@ -5,15 +5,17 @@ party (`docs/strategy/krynn-party.md`: final). In the form of `savage-frontier.m
 *book* (the Champions Cluebook, Journal and Rule Book in `.lab/books/Champions of Krynn/`, page or map event given),
 *code* (the game's decoded scripts in main's lab `~/gbr/lab/data/c267/krynn/dis/`, read only; `docs/champions-changes.md`),
 **open** (the books don't say: the Player reads it on screen and records it). No riddle answers, passwords or
-copy-protection words here: they stay in `.lab`. Nothing here is seen in DOSBox yet.
+copy-protection words here: they stay in `.lab`. *seen* marks what a Player saw in DOSBox (README 'Player N').
+Strategist 5 (2026-12-20 03:20-, unattended) folded the Players' notes 349-363 and Krynn's quirks (section 2a).
 
 Numbers after a letter are the Cluebook's map events (A5 = Throtl, event 5). Set fights get their plans in
 `champions-fight-plans.md`; the area names for the progress log are in `docs/progress/champions-areas.txt`.
 
 ## 1. Creating the party (the Player, before BEGIN ADVENTURING)
 
-**The copy-protection word:** the original asks a word from a page of the Rule Book or Journal at the start; the
-Player answers it from `.lab/books/Champions of Krynn/Codes.txt` (never copied anywhere). Ours skips it (Jeremy,
+**The copy-protection word:** the original asks a word from a page of the Rule Book or Journal at the start **and
+again at some SAVEs, before the slot list** (*seen*, Players 352, 360, 362: a save script's keys go into the box; check
+the save file's time after). The Player answers from `.lab` (never copied anywhere). Ours skips it (Jeremy,
 2026-12-19).
 
 **The screens, in order** (*book*, Rule Book p.2): CREATE NEW CHARACTER → PICK RACE → PICK GENDER → PICK CLASS →
@@ -22,6 +24,8 @@ ICON. Then on the Party Creation menu **MODIFY CHARACTER** each one to the score
 accepts (MODIFY works only before adventuring: do it for all six before BEGIN ADVENTURING). **There is no robe
 screen in the books:** a good mage is a White Robe by alignment (*book*, Journal p.15). If the game shows a robe
 choice anyway, pick **White**, and say so on the board (main's record map, `champions-changes.md` section 2, byte 0x5E).
+*Seen* (Player 349): **no robe screen** (a neutral-good mage reads WHITE MAGE) and **no order screen** (the knight is
+KNIGHT OF THE CROWN, LAWFUL GOOD only).
 
 **The maxima** (Jeremy's series rule: every ability at the race's maximum; *book*, Journal p.56; the lab digest's
 reading of the page image):
@@ -38,22 +42,20 @@ reading of the page image):
 - **Elves: Qualinesti for all four** (the books give Silvanesti and Qualinesti "identical abilities and bonuses";
   the Silvanesti's higher *minimum* INT and CHA don't matter at the maxima; the Cluebook's own sample parties use
   Qualinesti). Either is Jeremy's party: if the screen offers only one, take it.
-- **Open, read on screen:** whether MODIFY accepts DEX 19 for elves (the table's range is 7-19); if not, 18. Whether a
-  male elf mage can take exceptional strength (no: the percentage is for fighters, knights and rangers only, *book*
-  p.6): STR 18 plain. The knight's alignment list (the books don't print it): **lawful good**. The clerics' list after
-  the god (good gods: the good alignments): lawful good.
-- **HP:** the most MODIFY accepts, recorded per character in the Player's notes (*book*: knight level 1 rolls 2d10,
-  fighter level 2 2d10, good cleric level 1 2d8, White Robe level 2 2d4; CON 18 adds +4 a die for the fighter and the
-  knight, +2 for the others). These numbers are the books'; the screen decides.
+- *Seen* (Player 349): **MODIFY takes DEX 19 for elves**, stops a female elf's STR at 16 and a human's DEX at 18; a
+  male elf mage's STR is 18 plain. The knight's only alignment is LAWFUL GOOD.
+- **HP** (*seen*, Player 349): the top of the books' dice plus CON: knight 1 = 28, fighter 2 = 28, White mage 2 = 12.
 - **Starting XP** (*book*, Journal p.7 and p.57; the shipped party agrees, `champions-changes.md` section 2): the knight
-  2,500 (Crown 1), the fighter 2,001 (2), the clerics 2,000 (good 1), the mages 5,000 (White 2). Starting money:
-  **open** (knights start with "very little").
+  2,500 (Crown 1), the fighter 2,001 (2), the clerics 2,000 (good 1), the mages 5,000 (White 2). Starting money
+  (*seen*, Player 350): **61 steel for all six**.
 - **Gear the knight starts with** (*book*, p.9): plate mail, long sword, shield.
 - **Party order** (ALTER ORDER, sets the start in combat, *book* Journal p.13): SIR LOIN, AXEL GREASE, BAND AIDA,
   BOO BEGONE, MOONSHINE, LUNA TICK. The knight leads (krynn-party.md: his leadership roll needs him in the fight).
 
-**The first armoury** (at the first outpost, before Throtl; *book*, Journal p.11's list, adapted to this party;
-prices **open**). Pool the money (not on the knight: section 2's tithe) and buy in this order until it runs out:
+**The first armoury** (at the first outpost, before Throtl; *book*, Journal p.11's list, adapted to this party).
+*Seen* (Player 350): it sells **ring mail at best (8 steel; no plate, no banded)**, long sword 7, short bow 10, 20 arrows
+1, mace 2; with 61 steel the list below runs out early: the swords and maces first, armour after the caravan's loot.
+Pool the money (not on the knight: section 2's tithe) and buy in this order until it runs out:
 1. AXEL GREASE: the best armour the money allows (plate, else banded, else the book's ring mail), a shield, **two long
    swords** (a dying baaz can keep the weapon that killed it until the fight ends: carry a spare, *book* Journal p.11,
    Cluebook p.54), a short bow and 80 arrows.
@@ -63,8 +65,9 @@ prices **open**). Pool the money (not on the knight: section 2's tithe) and buy 
 4. MOONSHINE, LUNA TICK: two quarterstaffs and darts (the book says 100 between them).
 5. Ready the melee weapons (the book: melee readied, not the missile weapons; ready the arrows too).
 
-**The mages' spell books** (White Robe list, *book* Journal p.54): at creation the game gives or asks for the first
-spells (**open**: how many, and whether Read Magic comes free). Pick in this order: **Read Magic** (needed to read
+**The mages' spell books** (White Robe list, *book* Journal p.54). *Seen* (Player 350): **the grimoire comes full, no
+pick**: Detect Magic, Enlarge, Magic Missile, Read Magic, Sleep (Enlarge is a Red spell: a mage keeps spells learned
+before joining an order, *book* Journal p.15). The order below is for scrolls and training: **Read Magic** (needed to read
 the four White scrolls the route finds: section 3), **Sleep**, **Magic Missile**, **Charm Person** (MOONSHINE) / **Shield**
 (LUNA TICK), then Detect Magic, Protection from Evil, Friends. White Robes **cannot** learn Knock, Haste, Enlarge,
 Invisibility, Mirror Image, Strength, Slow, Dimension Door or Fear (Red only).
@@ -87,15 +90,30 @@ allows): at level 1 each memorizes **3** first-level spells. Start: BAND AIDA **
 Light Wounds**; BOO BEGONE **Bless, Protection from Evil, Cure Light Wounds**. FIX in camp casts the cures for the
 party anyway (it memorizes Cure Light Wounds in place, *book* Journal p.11), so combat spells are what to keep.
 The gods' extra spells (Mishakal: Charm Person, Remove Curse, Bless; Majere: Silence 15' Radius) come as a
-"Special" row on the memorize screen (*book*, Rule Book p.7): **open** how many and from which level; record it.
+"Special" row on the memorize screen (*book*, Rule Book p.7); *seen* (Player 350, cleric 1): **Mishakal's SPECIAL is
+Remove Curse, Bless and Charm Person, each once; Majere's Silence 15'**, on top of the normal slots. Charm Person on an
+enemy cleric works (A5, B5, *seen*). Only the listed specials go in those slots (*book*, Rule Book p.7).
 At cleric 3 (7,500): **Hold Person** on both (2 each); **Resist Fire** and **Resist Cold** are cleric spells too: the
 dragon and death-knight fights want them on every member (section 2).
 
-**Knightly orders.** SIR LOIN starts a Knight of the Crown. KNIGHT CHANGE ORDER (Hall) would make him a Knight of the
-Sword (from level 3) and of the Rose (from 4): his scores pass both (*book*, Journal p.9). **A question for Jeremy, on
-the board:** stay in the Crown in Champions (the cap is level 7: Crown 7 at 140,000 XP, Rose 7 at 200,000; the
-Rose's two first-level cleric spells at 6-7 are small) or move up (recommended: **stay in the Crown in Champions**;
-look again at Death Knights' import). The tithe doesn't decide it: the gold stays off him either way.
+**Knightly orders: move up as quickly as possible** (Jeremy, 2026-12-19 19:4x: "I always moved up as quickly as
+possible"). SIR LOIN starts a Knight of the Crown (no order screen at creation, *seen*). At **every hall visit**: Hall
+→ KNIGHT CHANGE CLASSES (the Rule Book's KNIGHT CHANGE ORDER) → SIR LOIN → Sword; once a Sword knight, the same for
+the Rose. Don't grind for it; just ask each time.
+- **What the books require** (*book*, Journal p.9, Rule Book pp.3, 9): a Crown or Sword knight "of sufficient level"
+  (the Rule Book: "of sufficient experience") with the next order's minimum scores: Sword STR 12, INT 9, WIS 13, DEX 9,
+  CON 10; Rose STR 15, INT 10, WIS 13, DEX 12, CON 15 (SIR LOIN passes both). **The level or XP is not printed.**
+  The advancement tables (p.57) start the **Sword's table at level 3 with 12,000 XP** and the **Rose's at level 4 with
+  27,000 XP** (the Crown's level 3 begins at 10,000, level 4 at 18,500).
+- **Seen** (Player 361): Crown knight 3 with **10,625 XP: "SIR LOIN IS TOO INEXPERIENCED."** That fits the tables:
+  **estimate: the petition takes once his XP reaches the next order's first row: Sword at 12,000+, Rose at 27,000+**
+  (and his level is at least that row's: 3, 4). The catacombs (C11 1,000, C20 4,000) put him past 12,000 before the
+  next hall visit. **Petition first, then train** (if the order changes his table, the training uses the new one).
+- **Record** at each petition: his level, XP and the answer (board → strategist; main needs the rule). Note the
+  tithe changes when he joins the Sword: everything but 20 steel at every outpost (section 2): keep all money off him
+  (unchanged practice). The Sword and Rose knights cast cleric spells from level 6 (Rose: two 1st-level at 6-7).
+- What the move costs: the Sword and Rose tables need more XP a level than the Crown's (Crown 7 at 140,000, Rose 7 at
+  200,000); Jeremy's rule stands.
 
 ## 2. The route (the Cluebook's order; *book* unless marked)
 
@@ -104,8 +122,12 @@ look again at Death Knights' import). The tithe doesn't decide it: the gold stay
 - **The moons** (*book*, Journal p.16, Rule Book p.4). Both mages follow **Solinari** (the white moon, shown at the
   top of most screens). Low sanction (new moon): saves -1, effective level -1, no extra spell. Waning: normal.
   Waxing: +1 spell. High sanction (full): saves +1, **+2 spells** of any level the mage casts, and +1 effective level
-  (only at mage level 6+ with INT 15+: both qualify then). **The cycle's length is not in the books** (**open**,
-  `champions-changes.md` 6.2). The Player: **a set fight that can wait for a better moon waits** (krynn-party.md):
+  (only at mage level 6+ with INT 15+: both qualify then). **The cycle** (*seen*, main's 45-day count,
+  `champions-changes.md` section 6): **Solinari 36 days, four phases of 9 days** (new, waxing, full, waning); Lunitari
+  8, Nuitari 28 (they don't matter to White Robes). So Solinari is full 9 days in 36 and waxing 9 more: from new, the
+  wait for waxing is at most 9 days. **Moon bonus spells lapse when the phase ends** (*seen*, Player 358: a memorized
+  bonus Sleep vanished; REST then showed 0): count free slots before a rest, and fight the set fight inside the phase
+  the spells were memorized in. The Player: **a set fight that can wait for a better moon waits** (krynn-party.md):
   rest in a safe room until Solinari is waxing or high, re-memorize (the extra spells come with the moon), save,
   go. The Cluebook says the same at Throtl's catacombs (C6: "rest enough so that the moons cycle to your favour").
   **Record** Solinari's phase and the game's date at every set fight and every long rest (`progress.sh` detail):
@@ -135,7 +157,7 @@ look again at Death Knights' import). The tithe doesn't decide it: the gold stay
   Curate C5, Evil Priest C7; Rogue Warrior / Elvish Rogue / Elvish Mage elf F/M 3/5/7 (Charm); Elvish Killer F5,
   Elvish Fighter F7; Elvish Priest / Curate / Slayer elf C3/5/7. **Elves are nearly immune to Sleep and Charm**
   (ours too). Every human caster is a round-1 target (card 5).
-- **Draconians** (Cluebook pp.54-55): all resist magic somewhat. **Baaz**: weak; Sleep works; the weapon that kills
+- **Draconians: the table in section 2a.** (Strategist 4's line, kept for the source:) (Cluebook pp.54-55): all resist magic somewhat. **Baaz**: weak; Sleep works; the weapon that kills
   one may stay in it until the fight is won (carry a second, re-ready it after). **Kapak**: a hit paralyses (save:
   **Bless and Prayer before the fight**); its death leaves an acid pool (1-6 a step: don't walk through). **Bozak**:
   a caster (Lightning Bolt, Slow, Magic Missile): hit it before it casts; **explodes on death** (1-6 to everyone
@@ -156,11 +178,12 @@ look again at Death Knights' import). The tithe doesn't decide it: the gold stay
 - **Elves can't be raised:** every death is a reload anyway (card 14).
 
 **0. The start, the caravan and the first outpost** (*code*: ECL1.36, ECL1.16, ECL1.17; Cluebook p.3, the story)
-1. The game opens at the Inn of the Last Home in Solace: Sir Karl Gaardsen, a Knight of the Rose, travels with the
-   party to the outposts. The party travels to the outpost below Throtl.
-2. **The first patrol:** on the overland "as you top a rise" draconians are massacring a settlers' caravan; a **set
-   fight against baaz draconians** (numbers **open**: read at the fight). An aurak takes a book and Dimension Doors
-   away: let him. A survivor asks for an escort to the outpost: **help them** (YES).
+1. *Seen* (Player 350): **the game opens at the first outpost** (the commandant's orders first; the armoury open).
+   Sir Karl Gaardsen, a Knight of the Rose, is the party's patron (the story, Cluebook p.3).
+2. **The first patrol** is the **first step onto the overland**: draconians massacring a settlers' caravan; *seen*:
+   **4 baaz (2 HD, 9 HP)**; a Sleep took 2, none resisted. An aurak takes a book and Dimension Doors away: let him.
+   A survivor asks for an escort: **YES walks the party straight into the outpost, so SIR LOIN's tithe on the loot
+   can't be dodged by a trade on the way: at the loot screen TAKE with another member selected** (*seen*).
 3. **The first outpost:** the commandant's office: Sir Karl's first order is to patrol Throtl; buy and ready gear at
    the armoury (section 1) and memorize before going out. When the party reports (the order and triggers **open**:
    follow the script's prompts), Sir Karl kills the commandant, a sivak, and sends the party to find Caramon in
@@ -188,6 +211,17 @@ until Caramon is found (A13):** leaving loses them for good.
    The key opens the temple (A25, the secret entrances). Go back to the outpost to train if levels are due (the
    Cluebook: train before the catacombs).
 
+7. **Seen in Throtl** (Players 351-357; won): **A1** a Sleep 3x3 took 8 at once (3 warriors + 5 hobgoblins), three
+   Sleeps took all 15. **A4:** LEAVE doesn't escape (the rats follow). **A9:** the door is locked: BASH. **A16 springs
+   at 3,9** on any walk through it (foes mixed with the party; the clerics' Hold Person goes off in round 1: two
+   members held before the Sleeps took them). **A17's trap springs silently crossing 0,8; A18 comes at once on 0,7**
+   (save before 0,8). **A21 (2,5) is a pit** (6 HP to four) with a patrol. **A23: NO to the soldier starts his fight
+   then and there** (soldier F7 42 HP AC 1 + 6 hobgoblins; won; plate mail): refuse anyway (Larcent and the kender stay
+   the two NPCs), ready for it. **A5:** BAND's TURN (cleric 1) routed all 9 undead; BAND's Charm took the curate; the
+   key is "in the cleric's robes" after the treasure. **A13:** +3,000 each; the kender and Larcent leave. Patrols met:
+   6 (rats, hobgoblins, undead, 2 black-robe mages with warriors and baaz). The way out: 7,15 S, NO = the overland;
+   the outpost is Down, Down, Left (back: Right, Up, Up).
+
 **B. Throtl Temple.** 8 random patrols (more if B3's cleric goes free). **Safe rest: the inner temple after B5.**
 1. **B2:** PARLAY **SLY**: a useful letter and no fight (NICE or MEEK: thrown out; anything else: 2 black-robe mages,
    2 clerics, 3 warriors).
@@ -200,6 +234,16 @@ until Caramon is found (A13):** leaving loses them for good.
    Hold Person goes off before ours act; the Cluebook's answer, Dispel Magic, comes at mage 6 on LUNA TICK; until
    then, cures and blows, and the held member is guarded). **B10:** down to the catacombs (only after B5).
    **Train at the outpost before the catacombs** (Cluebook).
+
+5. **Seen in the temple** (Players 357-360): **B11 fires on the first step into the temple (8,6, from 7,6 E)**: the
+   cleric held three members before we acted; TURN and a Sleep on the cleric won it. **B2:** WAIT, PARLAY, SLY: the
+   letter (LEAVE, not Return, after it). **B3 at 14,8** (from 14,7): THREATEN. **B4 at 12,4 from 12,3** (locked: BASH):
+   6 baaz (9 HP AC 4). **B5 is the step S from 12,6**: baaz in row 13, the curate (C5 20 HP) and 2 clerics and 3 black
+   robes behind them in rows 13-14, the party in rows 11-12. **Won at the 4th try** with PfE on all six, Sleep on the
+   Hold casters first (not on baaz), Charm on a cleric, Silence on the curate (README 'Player 360'); tries 1-3 lost
+   round 1 to the clerics' Hold Person. +1,567 XP each. **Until B5 is won, B8, B9 and B10 don't fire.** **B8 (9,2)**:
+   5 baaz. **B9 (8,1, from 8,2 N)**: the curate 9-11 squares away, 6 zombies: Magic Missile reaches him; TURN the
+   zombies. **B10 is the door in 9,0's N wall.**
 
 **C. Throtl Catacombs.** 8 random patrols. **Safe rest: C6, unlimited.**
 1. **C2:** an ambush: warriors and 2 black-robe mages. **C3:** a cleric and undead (information). **C4:** 7 baaz.
@@ -215,6 +259,18 @@ until Caramon is found (A13):** leaving loses them for good.
 5. **C20, the gate:** hobgoblins and **2 white dragons**: clerics' **Resist Cold** on all before; the **Wand of Ice
    Storm** on the dragons (they're hard to hit). **4,000 XP each.** Report to the first outpost: the eggs; the
    second outpost is next.
+
+6. **Seen in the catacombs** (Players 361-363): the party lands at **0,0**; **C2 = 1,0** (7 warriors F3 18 HP AC 3,
+   2 black robes; mixed with ours). C3 = 8,1 (7 skeletons, 4 zombies, a cleric: TURN cleared the undead). C4 = 4,2
+   (7 baaz: the killers' swords were unreadied after the fight). **C5 = 4,3: 5 warriors, 3 clerics, 2 black robes**
+   (one cleric and one mage more than the book; a pair behind a wall). **C6 = 5,4** (locked: BASH): the treasure and
+   "a safe place to rest". Rests at 1,0 and 5,2 went undisturbed twice. **C9** = 1-2,3-4 (SEARCH: Chain Mail +1);
+   **C10** = 0-2,6-7: **leave SEARCH off** (8 rats + 10 skeletons, nothing else). **The lower catacombs are reached
+   only by the teleports** (step E off 15,1 → 0,3; W off 0,8 → 15,4): C6 → 15,1 → 0,3 → C9 → 0,8 → 15,4 → **C11 at
+   13,5** → C12 8,5 → **C13 7,4** → south (C14 10,9, C15 10,7, C16 11,11 only if a C13 foe flees) → **C19 3,15** →
+   **C20 1,9** (Player 363, from the ECL; the plans in `champions-fight-plans.md` 9). Patrols met: 5 of 8; **the
+   catacombs' patrols carry 2-3 clerics (L3) whose Hold Person in round 1 lost one fight** (reloaded): the casters are
+   still every fight's first target.
 
 **The second outpost** (between Gargath and Jelek; Sir Karl meets the party there). From here the commandant's
 missions come in order (*book*, Cluebook G-J; *code* ECL1.17's duty roster): Gargath, Jelek, then the tomb (G), the
@@ -369,6 +425,76 @@ patrols, 8 in the towers. Rest: the Windcaptain's Chamber only (P20, briefly).
    dragons.** The Dragonlance's wielder reads the **Scroll of Protection vs. Dragon Breath** and stands in sight; the
    others go to the far corners out of the dragons' sight. Without it: Resist Fire on all (cast before S5), one
    dragon at a time, every item.
+
+## 2a. Draconians and Krynn's quirks (what a Forgotten Realms player wouldn't expect)
+
+Strategist 5, 2026-12-20, from the Journal (pp.9, 14-19), the Rule Book (pp.1-9) and the Cluebook's "Monsters: how to
+deal with them" (pp.54-59); *seen* where a Player saw it. The fight plans' section 0 carries the short form.
+
+**The five draconians** (all made from good dragons' eggs; **all resist magic: any spell may fail on any one**, *book*;
+*seen*: Magic Missile did nothing to a baaz, Sleep missed one baaz twice, then took most):
+
+| Kind (egg) | In life | On death | What the party does |
+|---|---|---|---|
+| **Baaz** (brass) | the weakest; fast; a sword, 1-8 | turns to stone and crumbles; **the weapon that killed it may stick and be pulled from the hand** (*seen* C4: "AXEL GREASE LOSES HIS WEAPON"); returned after a **won** fight, **unreadied**; **lost if the party flees** | every fighter carries a second melee weapon; mid-fight, ready the spare at once (VIEW, READY); **after every baaz fight, re-ready every weapon** (the returned one is not readied). Sleep and Stinking Cloud work (*seen*) |
+| **Kapak** (copper) | licks its weapon: **each hit, save or be paralysed**; a paralysed member is knocked out by the next blow aimed at him | **dissolves into a pool of acid: 1-6 each time a member steps in** | Bless (and Prayer) **before** the fight (saves); kill them at range or put them out (Sleep, Stinking Cloud); stand a fighter beside a paralysed member; walk round the pools |
+| **Bozak** (bronze) | **a caster: Lightning Bolt first, then Slow, Magic Missile**; also claws and weapons | **explodes: 1-6 to everyone adjacent**; a knot of them can chain-explode | a round-1 target like any caster: Magic Missile or an arrow stops its spell (a hurt caster can't cast that round); **kill it with spells or missiles; never melee a dying bozak with a member under 7 HP**; a Fireball into a knot sets off the chain |
+| **Sivak** (silver) | **the strongest fighter: three attacks a round, a good THAC0; flies; a shapeshifter** (the first outpost's commandant and Jelek's Sir Lebaum are sivaks in disguise) | nothing special | never leave a mage or a hurt member where a sivak reaches; gang up on one at a time; Stinking Cloud and the area spells (the Cluebook doesn't list Sleep or Hold for any draconian but baaz and kapak's Sleep); the best AC in front |
+| **Aurak** (gold) | **energy bolts, poison gas, claws; Fire Shield; mind control on characters of level 7 and below** (all of ours in Champions) | **killed once, it rises angry at 20 HP; killed again it becomes a ball of lightning that attacks for several rounds, then explodes: heavy damage and a stun to everyone adjacent** | **the first target of any fight it's in**; Magic Missile can stop its spell; Dispel Magic strips its Fire Shield; spread out (the gas); **after its second death, put one empty square between it and every member** (the free back-attack for walking away costs less than the blast) |
+
+**Other Krynn rules that act differently from the Realms:**
+
+- **The moons** (section 2): the White Robes' spell count, saves and level move with Solinari (36 days, 9 a phase);
+  bonus spells lapse at the phase's end. Low sanction: saves -1. Fight set fights at waxing or full.
+- **Robes and spheres:** White Robes can't learn Knock, Haste, Enlarge, Invisibility, Mirror Image, Strength, Slow,
+  Dimension Door or Fear; a mage uses **only scrolls of his own robe** (Red scrolls at Throtl 14, the Southern Outpost,
+  Huerzyd and Gargath Keep are useless to us: sell); Read Magic first. A spell learned before the order (our Enlarge)
+  stays.
+- **The gods** (Journal p.16): each god gives powers and SPECIAL spells (section 1). Majere: TURN as a cleric two
+  levels higher. Mishakal: +1 die on every healing spell (BAND AIDA heals best: let her cast the cures). Clerics need
+  no book: every spell of their level is on the list. **Knights can never use cleric scrolls.**
+- **The knights:** the tithe at every outpost entry (Crown 10% of his own money; Sword and Rose all but 20 steel):
+  **keep money off SIR LOIN**; XP for knightly deeds; the orders (section 1); some adventures can only be finished with
+  a knight in the party (Journal p.10): never drop him. Vaults belong to the orders (100-steel lots, 20 fee, any outpost).
+- **Dragons:** the larger cause **dragon fear** (a THAC0 penalty; the Journal: some panic and flee): **Bless and Prayer
+  before every dragon fight**. White: cold breath, hard to hit: Resist Cold on all, the Wand of Ice Storm, Magic
+  Missile. Black: acid: spread out, Stinking Cloud and melee. Blue (old, few): lightning that **rebounds off a wall
+  and can hit twice**: nobody with his back to a wall in its line. Green: poison gas over a wide area, 56 damage, only
+  a save halves it: kill it first with everything. Red: young ones are melee work; the huge old reds in Kernen want
+  Resist Fire and the **Scroll of Protection vs. Dragon Breath (Jelek 14)**.
+- **Undead:** immune to Sleep, Charm, Hold Person and Stinking Cloud. **Turned undead give no XP** (destroyed by a turn
+  they do) and leave the field (*seen*: they vanish; with only turned undead or a charmed foe left, the game asks
+  CONTINUE BATTLE: NO wins). Turning (Majere = two levels higher; levels for BOO BEGONE in brackets): skeletons sure at
+  4 (2), zombies alike, ghouls sure at 5 (3), ghasts likely from 5 (3) and sure at 8 (6), skeletal knights only a lucky
+  roll from 6, the death knight never. **Ghouls paralyse but not elves; ghasts paralyse elves too** (and their stench
+  lowers our fighting): Bless and Prayer. **Swords and arrows do half to skeletons and skeletal knights** (maces and
+  flails full). **Spectral minions:** magic weapons only, can't be turned; met only if the Tomb's test (Sir Dargaard)
+  is failed. **The death knight** (Sir Lebaum): a massive Fireball first, then gates in ghasts; fear in melee range; hard
+  to hit; **turns non-area spells back on the caster 11% of the time**; can kill outright: Resist Fire on all, Prayer,
+  Bless; then blows.
+- **Things that take or spoil gear:** the baaz's weapon (above); **cursed berserker weapons** (the Two-Handed Sword at
+  Gargath Keep 13 and the long sword in the Tomb, 20): never ready them (Remove Curse, Mishakal's SPECIAL, to drop one);
+  the Hoopak +2 is kender-only (sell). The Cluebook: a **charmed foe's gear is not loot** after the fight (*seen*
+  otherwise once: A5's charmed curate's gear and the key were in the pile; record it each time).
+- **Things that act on death:** baaz (the weapon), kapak (acid), bozak (explosion), aurak (rises, then the ball and the
+  blast). **Our** dying: 0 HP unconscious; -1 to -9 bleeding 1 a turn until bandaged (DONE → BANDAGE); -10 dead. **Elves
+  can't be raised.** An unconscious member can't memorize and doesn't heal by REST: a camp cure raises him (*seen*).
+- **Poison kills outright** (giant snakes, spiders, centipedes): Neutralize Poison (the two A9 scrolls) or a temple;
+  **never Slow Poison** away from a temple (it only delays death). The Periapt (F14) on the front fighter.
+- **Combat rules seen:** a member hit before his turn loses CAST that round, and a caster hit while casting loses the
+  spell: **hurt every enemy caster every round, even for 1 point**, and guard ours. **ABORT SPELL at the aim loses the
+  spell** (*seen*). DELAY is under DONE (DONE: GUARD DELAY QUIT BANDAGE AUTO SPEED), not on the top menu (*seen*). A
+  spell can be cast after a move (MOVE, DONE ends the move; CAST stays, *seen*). Missiles can't fire with a foe adjacent;
+  thrown weapons and hoopaks can. Bows shoot twice a round, darts three times. Fighters and knights from level 7 attack
+  twice every other round. **Fleeing:** if all the active members flee, the unconscious and dead are lost and the fight's
+  XP too.
+- **Sleep in Krynn** (*seen*): a 3x3 took 8 at once (F3 warriors and hobgoblins); TARGET reaches 8 squares across
+  from the caster. **The enemy's Hold Person is this stretch's killer:** C3 clerics cast it in round 1 (A16, B5 tries
+  1-3, B11, a catacombs patrol lost): PfE on all six before a set fight; their clerics before anything else.
+- **Training** (*seen*): one level a visit; XP over the next level is cut to one short of it; a mage picks his new
+  spell at once and **the cursor starts on the last row** (check the name before LEARN). REST shows 0:00 until the
+  spent spells are picked again.
+- **The copy-protection prompt** comes at the start and at some SAVEs: the Player answers from `.lab` (section 1).
 
 ## 3. The magic items, where they're won (for the gear check; *book*, Cluebook p.60)
 

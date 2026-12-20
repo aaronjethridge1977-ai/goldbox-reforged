@@ -26,6 +26,8 @@ Abilities at the race's maximum (Jeremy's series rule); HP the most the game all
   shield; in Dark Queen +2), the leadership roll at each fight's start (passed, the party's fighting NPCs come under
   our control; one roll for the party, so a second knight doesn't double it), cleric spells as a Sword or Rose knight
   from 6th level, XP for knightly deeds. Jeremy wanted at least one; a second doesn't pay.
+  **His order: move up as quickly as possible** (Jeremy, 2026-12-19): petition the Sword, then the Rose, at every hall
+  visit until it takes (refused at Crown 3 with 10,625 XP; `champions.md` section 1).
 - **Elves for the clerics and mages.** Champions caps every race at about 8; Dark Queen lets elves rise without limit
   as clerics and mages (as humans). Elves nearly shrug off Sleep and charm. They can't be raised: PC deaths are
   reloaded anyway (series rule). A female elf's Strength tops at 16: no cost for a cleric or mage.
