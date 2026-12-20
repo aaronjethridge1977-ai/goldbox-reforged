@@ -984,6 +984,12 @@ func _char_get(off: int, whole := false) -> int:
 		return 1 if m.status == PartyMember.STATUS_OKAY else 0x80
 	if m == null:
 		return -1 if off >= 0x200 else 0
+	var wg := EclScript.window_game(off)
+	if wg >= 0:
+		# Champions (main chat 269; ecl.json window_game): the member's own record byte, as loaded (ECL1.17 9C6D's tithe
+		# on entering an outpost reads the knight's order 0x61, his level 0xCD and the gender 0xD6).
+		var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		return g[wg] if wg < g.size() else 0
 	if off < 0x10:
 		if selected == _blank_name:
 			return 0

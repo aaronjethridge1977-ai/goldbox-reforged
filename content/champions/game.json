@@ -265,5 +265,11 @@
 			]
 		]
 	},
-	"_temple": "Silver Blades' temple (main chat 269): the plain menu HEAL VIEW POOL APPRAISE EXIT, opening on the shared light (DOSBox, the Champions lab: TEMPLE, the second word, opens on VIEW). Its cure list and prices as Silver Blades' (free) until seen: open. The original also keeps the script's text there (row 17); ours' temple clears it (Combat's temple_screen.gd)."
+	"_temple": "Silver Blades' temple (main chat 269): the plain menu HEAL VIEW POOL APPRAISE EXIT, opening on the shared light (DOSBox, the Champions lab: TEMPLE, the second word, opens on VIEW). Its cure list and prices as Silver Blades' (free) until seen: open. The original also keeps the script's text there (row 17); ours' temple clears it (Combat's temple_screen.gd).",
+	"big_pictures": {
+		"from": 112,
+		"_about": "PICTURE 112 and up is a full-screen picture from BIGPIC<disk> (Champions: BIGPIC1 112, 114, 115, 121; BIGPIC2 116, 119; BIGPIC3 117, 118, 120), drawn across the top as Silver Blades' (main chat 269): ECL1.16, the overland, turns the 3D view off (0 -> 0x4BE6), loads no map (LOAD_AREA_MAP 127) and shows PICTURE 121, the map of the lands (DOSBox, the Champions lab: LEAVE from Throtl's outpost).",
+		"marker": {"picture": 121, "file": "CURSOR.DAX", "block": 1, "flag": "0x4CF7", "x": "0x4BC3", "y": "0x4BC4"},
+		"_marker": "The party's place on the map of the lands (main chat 269, DOSBox): CURSOR.DAX block 1 at the cell (1 + [4BC3], 1 + [4BC4]) while [4CF7] isn't 0 (1 on the overland); steady, no blink."
+	}
 }

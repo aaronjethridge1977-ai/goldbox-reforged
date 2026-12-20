@@ -37,6 +37,8 @@
 		"0x2E10": "0x2C90",
 		"0xB203": "0xBA03"
 	},
+	"window_game": {"0x61": "0x5C", "0xCD": "0x100", "0xD6": "0x109"},
+	"_window_game": "The character window's reads that give the member's own record byte (main chat 269): ECL1.17 9C6D, the tithe on entering an outpost (DOSBox, the Champions lab: SIR LOIN GIVES HIS TITHE TO THE KNIGHTHOOD.), loads each member and takes a knight (level 0xCD not 0) of the Crown (order 0x61 = 1) for a tenth (ROB 0, 10), another knight with 20 steel or more for all but 20 steel; 0xD6 picks HIS or HER. The record bytes: the order 0x5C (Crown 1, Sword 2: the hall's petition writes 2 there), the knight's level 0x100 (the eighth class level), the gender 0x109 (1 female). Which window offset is which record byte is read from the routine, not from a reconstruction (Krynn has none): open for the other offsets.",
 	"divide_remainder": "0x7F3F",
 	"rules": {
 		"refresh_reads_wall_ahead": true,
