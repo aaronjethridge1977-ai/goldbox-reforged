@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 383 (2026-12-20): Champions: the Test of Battle passed (the Tomb, G), nobody hurt
+
+- Lab `~/gbr/player_lab/p383` (p382's, sed; new `kit.sh NAME -WORD +WORD`: ready off / on in camp). Saves in `p383/saves`.
+- **Gear:** AXEL had darts readied, no melee weapon; skeletons take half from edged weapons: AXEL readied his mace, SIR took
+  BAND's spare mace (1d6+7 with the Gauntlets). **AUTO re-readies bows and slings every fight** (and takes shields off):
+  `kit.sh` after each.
+- **30 (4,10):** walk.py stepped straight on (no WARN): the roof took a bit over half of each member's max HP (SIR 33,
+  AXEL 37, the clerics 31, the mages 16 and 15), then ATTACK: **4 skeletal knights** (mon 55: 30 HP, AC 2, THAC0 13, 1d8+6),
+  played by the game's AUTO (still on from p382) in 15 s, nobody hit; 4 long swords left. Out by 7,7, FIX on the overland.
+- **33 (3,15):** 8 giant centipedes, 3 mobats, 8 giant rats: AUTO again (SIR -5, AXEL -9).
+- **36 (1,12):** **4 skeletal dragons** (mon 56: 40 HP, AC 0, THAC0 12, 2x2, start touching SIR, AXEL, BAND). **Space
+  pressed every 0.15 s right after ATTACK handed the party back** (SIR's menu, AUTO off). Planner: `p383/plan_36.md`.
+  MOONSHINE Fireball 27,9 (a, b, c), LUNA's (delayed: its aim opens later, `castat.py --aim`) 25,9 (a, b, d); Magic Missiles
+  and maces mopped up; **nobody took a point**. The room's south edge (y 15) blocks; a MU's DONE has no GUARD: **QUIT ends
+  the turn** (it also brought up CONTINUE BATTLE when every foe was dying). "'YOU HAVE PASSED THE TEST OF BATTLE.'"
+  [4C9A]=3, [4C9F]=0xF8. Cluebook's 30/31/32 = map's 30/33/36.
+- **Copy word #5 after "BEFORE YOU PLAY" = PROTECTION** (cp.py read the contents page again: "MENUS", wrong).
+- **Rest on the overland:** REST TIME 00:00 until spells are queued: MEMORIZE (memq.sh) first, then FIX rests. memq.sh
+  can't reach 3rd level (the 2nd page): BOO's Prayer not re-queued.
+- **Slots:** G overland 11,3 rested (pid 453942 there); H 1,12 before the dragons; I 1,12 after them.
+
 ## Player 382 (2026-12-20): Champions: BAND, BOO trained C6; the Tomb (G) found at overland 11,3; Honor and Fear passed
 
 - Lab `~/gbr/player_lab/p382` (p381's, sed). Folders `p382/w1` (the overland fight), `p382/tomb` (`map.txt` the tomb's GEO
