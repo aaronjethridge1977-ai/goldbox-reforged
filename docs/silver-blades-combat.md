@@ -607,3 +607,16 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   Missile): after TOMAS's BLESS in camp, a d100 at 0x3602c and no damage, twice (c184bl.log D59 = 30; c184b2.log D97 =
   52); without the Bless, no d100 and the trooper 46 -> 29 (c184n2.log D55-D60). Ours headless (mm184.gd): the same.
   Before: a d100 for every damage spell. Not covered: the immunities' and globes' other cancels (they clear it too).
+
+## 15. Combat Chat 186 (2026-12-20): P234, a caster in a Stinking Cloud
+
+- **A figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast;
+  combat.gd start_round; Talonius' Silver Blades cbtacts.pas BeginRound: the cast byte is set from ProbeDirection's
+  look at the figure's own cells, cell 29 the cloud; combatai.pas SelectSpellToCast and combat.pas ManualControl test
+  it; read only). Coughing or not, saved or not: the cough's own bar (effect 30, this round only) is as Pool's. Pool
+  and Curse set the byte at every round's start. Seen (DOSBox, save J's commander fight, lab combat186/arena.py: the
+  arena at GDVars.arenaPtr, DS:0x86CE, cells at +7): ALWYN's cell 24,12 poked to 29 (no save, no effect on him, 66 HP
+  unhurt): his next turn's menu MOVE VIEW AIM USE QUICK DONE (frame combat186/a_r2.png); the cell put back to 23: CAST
+  again the round after; poked again: no CAST (a_r4.png). Ours headless (ca186.gd): ALWYN in the cloud no spells,
+  NESSA beside it and Curse's run unchanged. Before: a computer caster that had coughed the round before cast from the
+  cloud (P234: Lightning Bolt).
