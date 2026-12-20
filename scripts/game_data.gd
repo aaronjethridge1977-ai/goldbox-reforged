@@ -20,9 +20,11 @@ extends RefCounted
 const SETTINGS_PATH := "user://settings.cfg"
 const DEFAULT_GAME := "poolrad"
 ## The names the game setting takes for each game (the lab's GBR_GAME says "pool").
-## Silver Blades (main chat 252): lab only so far (content/silverblades/game.json lab_only).
+## Silver Blades (main chat 252): lab only so far (content/silverblades/game.json lab_only); Champions of Krynn (main chat
+## 269) too (content/champions; "krynn1" is content/library.json's row for it).
 const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse", "coab": "curse",
-	"silverblades": "silverblades", "silver": "silverblades", "sotsb": "silverblades"}
+	"silverblades": "silverblades", "silver": "silverblades", "sotsb": "silverblades",
+	"champions": "champions", "krynn": "champions", "krynn1": "champions", "cok": "champions"}
 
 static var _game_id := ""
 static var _game := {}
@@ -146,9 +148,19 @@ static func find_game_path() -> String:
 static func is_valid_game_path(path: String) -> bool:
 	if path == "" or not exists(path.path_join(marker_file())):
 		return false
-	# A file the game hasn't and a sibling game has (Curse: GEO1.DAX, Pool's), so a Pool folder isn't taken for Curse.
-	var marker_not := String(game().get("marker_not", ""))
-	return marker_not == "" or not exists(path.path_join(marker_not))
+	return not has_marker_not(game(), path)
+
+
+## The folder holds a file game `g` hasn't and a sibling game has (game.json "marker_not": one name or a list; Curse:
+## GEO1.DAX, Pool's, so a Pool folder isn't taken for Curse; Silver Blades: GEO4.DAX, Curse's, and KRYNN.CFG and DKK.CFG,
+## main chat 269: Champions' and Death Knights' folders also hold SOUND.DAX and no GEO4.DAX, and a library search met
+## "Champions of Krynn" before "Secret of the Silver Blades").
+static func has_marker_not(g: Dictionary, path: String) -> bool:
+	var m = g.get("marker_not", "")
+	for name in (m if m is Array else [m]):
+		if String(name) != "" and exists(path.path_join(String(name))):
+			return true
+	return false
 
 
 ## The game's files are looked up without regard to case (Lead, 2026-11-19, chat 67): a Linux
