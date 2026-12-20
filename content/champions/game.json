@@ -224,7 +224,7 @@
 	"_camp_picture": "The camp as Silver Blades': PIC block 59 (every PIC file of Champions holds one) for the campfire, the camp's menu on row 24 from column 0 with no CAMP: label (main chat 269, DOSBox: Throtl's inn, THE PARTY MAKES CAMP..., SAVE VIEW MAGIC REST ALTER FIX EXIT). ALTER's words as the Rule Book's (ORDER DROP SPEED ICON PICS LEVEL EXIT; docs/champions-changes.md section 5), not yet seen.",
 	"temple": {
 		"_about": "Silver Blades' own temple (Talonius' Silver Blades temple.pas, read only; DOSBox main chat 258, lab data/c258/temple258; Combat 159): the ten cures free, no prices or questions, Enter or H works the lit one and the list stays (TempleScreen free_cure); the menu a plain horizontal one: Enter the lit word, Left / Right the light, Up / Down the member (plain_menu); the shared light kept; no rope under the title, no EXIT line.",
-		"open_keeps_lit": true,
+		"open_keeps_text": true, "_open_keeps_text": "Combat Chat 186 (DOSBox, the Champions lab, save D at Throtl: NEXT, TEMPLE keeps WHERE DO YOU WISH TO GO? on row 17; temple_screen.gd open).", "open_keeps_lit": true,
 		"free": true,
 		"plain_menu": true,
 		"exit_row": false,

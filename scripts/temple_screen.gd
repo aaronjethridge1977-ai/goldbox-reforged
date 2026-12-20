@@ -125,7 +125,7 @@ func who() -> int:
 ## `who`: the member selected on the walking screen (the original's temple opens on it: Player 3's
 ## sweep, Tyr's greeting runs the mad-man check, LOAD_CHAR 0..7, which leaves the last member
 ## selected, and the HEAL page reads "DORN, HOW CAN WE HELP YOU?"; Combat Chat 7).
-func open(party: Array[PartyMember], who: int = 0) -> void:
+func open(party: Array[PartyMember], who: int = 0, text: String = "") -> void:
 	_party = party
 	_who = clampi(who, 0, maxi(party.size() - 1, 0))
 	var tc: Dictionary = GameData.game().get("temple", {})
@@ -142,6 +142,11 @@ func open(party: Array[PartyMember], who: int = 0) -> void:
 		_pick = 0
 	_lines = []
 	_note.text = ""
+	# Champions (game.json temple open_keeps_text; Combat Chat 186, DOSBox, the Champions lab copied to combat186/klab,
+	# save D at Throtl: NEXT, TEMPLE: WHERE DO YOU WISH TO GO? stays on row 17 under HEAL VIEW POOL APPRAISE EXIT; gone
+	# after VIEW's exit) keeps the script's text as the temple opens, as the shop's open_keeps_text; the next choice
+	# clears it (as APPRAISE's words). Pool's opens with the box empty.
+	_app_text = text if bool(tc.get("open_keeps_text", false)) else ""
 	pile = PackedInt32Array([0, 0, 0, 0, 0, 0, 0])
 	_rng.randomize()
 	if _scr == null:
