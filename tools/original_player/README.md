@@ -12872,6 +12872,33 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 351 (2026-12-19): Champions: the outpost, Throtl's gate (A1) won, the first patrol won
+
+- Lab `~/gbr/player_lab/p351` (p350's tools, sed; `env.sh` (source it: the env and cd), `sv.sh SLOT NAME` (camp SAVE,
+  QUIT TO DOS: NO, copies `krroot/SAVE`'s slot files to `p351/saves/NAME`), `hit.sh KEY...` (fight: MOVE, the keys,
+  then whose turn and the live figures), `swap.sh OLD NEW` (ITEMS: unready OLD, ready NEW, drop OLD); party.py shows XP
+  and levels). Fight records `p351/f1/` (foes, field, party, text, a1-a5.png); plan `p351/plan_gate.md`; the
+  Cluebook's Throtl map `p351/cb/throtl_w.png` (Cluebook.pdf p.5 in Jeremy's folder; read only). Commandant text `p351/commandant.txt`.
+- **Outpost:** VIEW, TRADE, the member, SELECT, the coin, amount: SIR's 18 steel to AXEL. COMMANDANT: Sir Karl slays the
+  commandant, who becomes a sivak; "find Caramon in Throtl". **The HALL is the party menu** (TRAIN CHARACTER: a member not
+  due is refused silently; nobody due: created characters start with mid-level XP). INN, then Return, gives camp.
+  **Memorize:** CHOOSE SPELL m, then e (the to-memorize list), e (MEMORIZE THESE SPELLS?), y. Camp REST 4:30 (17:33-22:03).
+  CAST shows the memorized list; DISPLAY is the spell effects. Moons at 22:03 day 1: all three full discs.
+- **Overland:** LEAVE, NO; the party icon steps by the arrows; at Throtl "NEAR THROTL. DO YOU ENTER?" (a step off and
+  back retriggers it). On the overland, EXIT gives MOVE ENCAMP (camp, save, cast). Entering Throtl took the clock
+  22:03 to 10:03 (day 2).
+- **A1, the gate** (7,15, at once on entering: ATTACK / LEAVE; LEAVE puts the party back on the overland): 7 hobgoblins
+  (4 HP, AC 5), 4 leaders (9 HP, AC 4), 4 warriors (F3, 18 HP, AC 3, 1d8+1), in two rows touching our front. Camp Bless
+  and PfE cast one overland step away: **in the fight memory shows effect 95 on the four back members, none on the
+  fighters** (whether they carried: open). **Sleep, MANUAL-aimed at a warrior: LUNA's took the warrior and 3 hobgoblins;
+  MOONSHINE's took 3 warriors... 8 foes (3 F3 + 5 L1); a third on an empty square took the last 3** (effect 53). Then
+  one blow each. No damage; +146 XP each. Loot: 3 scale mail taken (AXEL and the clerics to AC 1, but **movement 6**).
+- Fight keys: c, the spell's row lit (lit.py ROW), c, m, arrows, t. Moving into a foe attacks; Home/Prior/End/Next are
+  the diagonals. A won fight's last rounds go on until CONTINUE BATTLE (NO). "THERE IS STILL TREASURE LEFT": NO.
+- **shared/walk.py works in Champions** (`walk.py 2 12`: one step, stopped at a patrol at 7,14: 4 hobgoblins, 2 leaders;
+  LUNA's last Sleep took all six). Slots: D `kr351_outpost_rested_D`, E `kr351_throtl_door_E` (overland, buffed),
+  F `kr351_gate_won_F`, **G `kr351_throtl_714_G`** (7,14 N 10:11, day 2). Next: A9 (room at 1-2,11 on the map), rest there.
+
 ## Player 350 (2026-12-19): Champions: the party finished, the first outpost's armoury, the caravan won
 
 - Lab `~/gbr/player_lab/p350` (p349's sel/mk/nm/mod; new: `lit.py [ROW]` (the inverse light, threshold 100: sel.py
