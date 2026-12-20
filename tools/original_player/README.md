@@ -12872,6 +12872,30 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 380 (2026-12-20): Champions, Jelek: F13 won (2nd try), F14 won (1st try); two graveyard fights and a patrol won
+
+- Lab `~/gbr/player_lab/p380` (p379's, sed). Folders `p380/f13` (brief, field, foes, the fresh planner's `plan_f13.md`, f1.log;
+  `t2/` the second try), `p380/f14` (brief, plan_f14.md, f1.log), `p380/w1-w3` (patrol, graveyard). Saves in `p380/saves`.
+- **A wall between the aim and a foe seems to shield it:** LUNA's Fireball at 28,9 hit A (27,12, dx2+dy2 10) but not B
+  (26,11: 8; 27,11: 5), with the wall 26-27,9-10 between 28,9 and B. Not radius 2: the patrol's Fireball at 30,15 hit foes
+  at 8-10. One sighting (one text, A dying): OPEN; next time pick aims with a clear line from the aim to each foe too.
+- **Black dragon breath is a fixed 24 (12 on a save), not the dragon's HP:** a dragon at 4 HP breathed 24 (try 1); up to 3
+  members per breath, each dragon breathing in round 1 or 2. Mages (25-27 HP) die to two full breaths.
+- **F13 try 1 (lost):** wand at 24,10 (B, C to 10); LUNA's Fireball lost: `shared/castat.py` read the next member's menu as
+  "the cast did not take", so the square wasn't kept and fight.py exited the aim. **Fixed** (castat compares the panel's name
+  with the caster's: Player 380). Two breaths killed MOONSHINE (24 + 24; BOO's cure is a delayed cast, landed too late).
+- **F13 try 2 (won):** rested again at 15,3 (MOONSHINE's Fireball back); PfE on the two mages, SIR, AXEL (dragons are evil:
+  +2 saves); wand 24,10 (15 each), LUNA FB 28,9 (A dead), LUNA MM C, AXEL's blow, MOONSHINE MM. 782 XP each. MYSELLIA
+  unconscious (0 HP, not dead), MOONSHINE 3. GIVE_EXP not seen on screen (check XP next run). 6 gems left.
+- **F14 (2,1, FIGHT; 5 zombies, 2 ghasts, 2 ghouls): won in round 1:** BAND's and BOO's TURN destroyed every zombie and a
+  ghoul, turned the rest. take.py: **Scroll of Protection vs. Dragon Breath and the Periapt on SIR, the Wand (of Fireballs) on
+  BAND**: move the Periapt to AXEL if he's the snake fighter; never read the scroll (S6).
+- **Graveyard squares (2,3; 6,2 on the way back):** zombies, ghasts, ghouls: TURN x2 and a Fireball ended each in a round.
+  Patrol at 14,4 (5 evil fighters, 2 curates): Fireball 30,15, Holds, MMs; won.
+- **Copy word:** #3 after CIVILIZATION (p. 8) added to `.lab/champions-copy-words.txt` (cp.py reads it right: Manual.pdf).
+- **Slots:** **D F14 won (2,1, 01:57; spells part spent, full HP)**; E F14's door; F F13 won; G F13's door; H 15,3 rested.
+  DOSBox :97 pid 260987 at D, camped at 2,1.
+
 ## Player 379 (2026-12-20): Champions, Jelek: F7 won (1st try, nobody down), Mysellia joined, the safehouse, three patrols won
 
 - Lab `~/gbr/player_lab/p379` (p378's, sed; new `memq.sh NAME SPELL N ...`: camp MEMORIZE, queue, YES, back to camp).
