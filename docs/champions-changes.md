@@ -137,7 +137,12 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   13 levels (0-12) from **0xF4E2** in the engine's class order (row 2 the fighter's 39, 40, 40, 42 ...; row 7 the
   knight's); the saves, five bytes a level (Pool's order: 10, 13, 14, 16, 15 at the first levels) from **0xFCBB**; the
   thief skills from **0xF571** (Pool's signature 30, 25, 20, 15, 10, 10, 85, 0); class item masks at 0xF54A. The hit
-  dice not placed yet.
+  dice not placed yet. **TRAIN in DOSBox** (save D, SIR LOIN, Crown knight 1 at 5,000 XP, CON 18; YES; the hall's
+  SAVE CURRENT GAME to H): **free** (the coins unchanged) and the XP kept; the knight level (0x100) 1 to 2 and the byte
+  0xD6 1 to 2; the rolled HP (0x11B) +5 and max and current HP (0x62, 0x197) +9 (the d10's 5 and CON 18's +4); THAC0
+  and saves unchanged (level 2's as level 1's in the tables); no CONGRATULATIONS line caught (straight back to the
+  menu, TRAIN lit). Silver Blades' kind of training; ours' SilverRules reads Silver's record and seven fixed class
+  rows, so Champions needs the row chosen per member (the order, the god, the robe) before it can use it.
 - **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' bonus
   spells (Combat), the temple's prices, the hall's petition page.
 
