@@ -489,3 +489,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   (Bless), NESSA's Magic Missile at him (D63-D68): his memorized spells lost their one 1, NESSA's only the missile cast
   (3 -> 2; she holds no Bless). Pool's bug #5 (ours for Silver in lab runs before) takes it from the figure whose turn it
   is. Not seen: the line (LOST A SPELL) and the blow's own pause.
+- **A fall strips Silver's own 14 ids** (down_strips: 3, 11, 21, 23, 27, 30, 31, 51, 52, 53, 91, 106, 107, 111;
+  fxengine.pas RemoveEffectsHp0, gdconsts.pas hpZeroEffects, read only). Seen (save J's commander fight; DURGIN's
+  three permanent records relabelled 21, 7, 54 with combat181/fxid.py, his HP poked to 1, turns passed with
+  combat182/downloop.sh): he went down (status 5) holding [7, 54]: 21 stripped, Pool's 7 and 54 kept. Before: Pool's
+  list (7, 11, 30-32, 51-54, 58, 59, 74, 75, 95, 98, 137). As Curse's in ours: every copy of an id goes (the routine
+  removes one), and only the hammer's end runs (Silver's 107 berserk and 111 fear ends are not run).
