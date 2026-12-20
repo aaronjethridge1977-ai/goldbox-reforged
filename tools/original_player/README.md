@@ -12872,6 +12872,35 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 350 (2026-12-19): Champions: the party finished, the first outpost's armoury, the caravan won
+
+- Lab `~/gbr/player_lab/p350` (p349's sel/mk/nm/mod; new: `lit.py [ROW]` (the inverse light, threshold 100: sel.py
+  misses short rows), `st.sh KEYS` (a key at a time, the lit row after each), `buy.py ITEM [N]`, `mem.py`, `party.py`
+  (names, HP, the selected member `<`), `where.py` (square, script id), `foes.py` (tactics.figures, one line each)).
+- **MODIFY, done:** BAND AIDA and BOO BEGONE 16/18/18/19/18/18 **HP 20** (2 dice at d8 top + CON); MOONSHINE
+  18/18/18/19/18/18 HP 12 (a male elf mage's STR stops at 18). Slot B kept as `p350/saves/kr350_creation_B`.
+- **Seen:** no copy-protection word asked at BEGIN ADVENTURING (none yet). **The game opens at the first outpost**
+  (7,13 N, the commandant's text: patrol Throtl, journal 51; buy, memorize), not on the overland: **the caravan is the
+  first step out** (LEAVE, NO to re-enter, one step E). Square live: **x DS:0x6D85, y 0x6D86** (7,13); script id
+  0x8846 = 0x11 in the outpost, 0x10 on the overland. The party list's last name reads `luna tick` in memory.
+- **Money: 61 steel in all.** Prices: ring mail 8, leather 1, shield 1, mace 2, long sword 7, short bow 10, 20 arrows 1,
+  4 darts 1, staff 1, staff sling 1 (no plate, no banded). SIR LOIN starts with plate, shield, long sword (unreadied).
+  Bought: AXEL ring, shield, 2 swords, bow, 60 arrows; SIR a 2nd sword; clerics leather, shield, mace (BAND 2), staff
+  sling; mages staff, 8 darts. AC -2/2/3/3/6/6. POOL, the selected member buys (Up/Down move the selection).
+- **Spells:** the mages' grimoire comes full: DETECT MAGIC, ENLARGE, MAGIC MISSILE, READ MAGIC, SLEEP (no choice);
+  2 slots + **BONUS SPELLS 2** (day 1, all three moons drawn as full discs: Solinari high). Clerics: 3 first-level
+  plus a **SPECIAL** row: Mishakal REMOVE CURSE, BLESS, CHARM PERSON (3 slots, **each once**: a pick leaves the list),
+  Majere SILENCE 15' RADIUS (1). Memorized: mages Sleep x2 MM x2; clerics Bless, CLW, PfE (+ specials). Rested at the
+  INN (camp menu; REST 5:30). In camp SAVE x asks QUIT TO DOS: NO.
+- **The caravan (won, no damage):** 4 BAAZ, 9 HP, AC 4, THAC0 16, 1d8, fighter 2, effect 67 on each. Plan by a fresh
+  planner `p350/plan_caravan.md`; field and records `p350/f0/`. Bless (instant, every member in range); AXEL's GUARD
+  dropped the first baaz to arrive; MOONSHINE's Sleep MANUAL-aimed at the empty 29,7 slept both baaz at 28,7 and 30,7;
+  LUNA's Sleep on the last. **Sleep's aim menu shows TARGET only in range** (NEXT lists every visible foe); **aborting
+  an aimed spell loses it.** Fight keys: m then arrows/PgUp etc. (moving into a foe attacks; Escape undoes the move),
+  DONE = GUARD DELAY QUIT; dying foes end it (CONTINUE BATTLE? NO). +108 XP each, 20 steel.
+- **Escort YES walks straight into the outpost: SIR LOIN's tithe can't be dodged there** (he held the loot). Saved
+  slot C at the inn, 7,13 E 17:33: `p350/saves/kr350_caravan_won_C`. Next: trade SIR's money off, the commandant, Throtl.
+
 ## Player 349 (2026-12-19): Champions of Krynn set up; Jeremy's party made (four of six MODIFIED)
 
 - Lab `~/gbr/player_lab/p349`; **the game: `$OP_LAB/krroot`**, a copy of Jeremy's GOG folder (the DAX files, START.EXE,
