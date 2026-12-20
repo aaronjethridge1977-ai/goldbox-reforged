@@ -239,14 +239,11 @@ static func add_records(m: PartyMember, data: PackedByteArray) -> void:
 	var held := {}
 	for a in m.affects:
 		held[int(a.effect)] = int(held.get(int(a.effect), 0)) + 1
-	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
-	var base := own_base()
 	for o in range(0, data.size() - 8, 9):
 		var type := data[o]
 		if type == 0:
 			continue
-		if float(type) in own:      # JSON numbers are floats
-			type = base + type      # a game's own meaning of the id (game.json effects_own; Combat Chat 91)
+		type = own_id(type)         # a game's own meaning of the id (game.json effects_own; Combat Chat 91)
 		if int(held.get(type, 0)) > 0:
 			held[type] = int(held[type]) - 1
 			continue
@@ -402,9 +399,22 @@ static func minor_globe(m: PartyMember) -> bool:
 
 ## A game's own meaning of an effect id (game.json effects_own: Curse's): OWN + id, else the id (Combat Chat 94: a
 ## Curse spell's effect from the spell table, as the records' in add_records).
+## effects_own "curse_ids" are held as Curse's (OWN + id) in a game whose base is another (Silver Blades' Fire Shield
+## flames 50 and 54: Curse's rules; Combat Chat 183). The id's low byte is kept, so the save writes it back unchanged.
 static func own_id(effect: int) -> int:
-	var own: Array = (GameData.game().get("effects_own", {}) as Dictionary).get("ids", [])
-	return own_base() + effect if effect > 0 and float(effect) in own else effect
+	if effect <= 0:
+		return effect
+	var eo := GameData.game().get("effects_own", {}) as Dictionary
+	if float(effect) in (eo.get("curse_ids", []) as Array):      # JSON numbers are floats
+		return OWN + effect
+	return own_base() + effect if float(effect) in (eo.get("ids", []) as Array) else effect
+
+
+## The Fire Shield's zap (EffZapAttacker) as held: Curse's 143 (CURSE_ZAP), or the game's own id (game.json
+## "zap_effect": Silver Blades' 112, held as 0x200 + 112; Combat Chat 183).
+static func zap_id() -> int:
+	var z = GameData.game().get("zap_effect", null)
+	return CURSE_ZAP if z == null else own_id(int(z))
 
 
 ## Where a game's own ids are held: OWN (Curse's, whose rules the engine runs as OWN + id) unless game.json

@@ -1127,13 +1127,19 @@ func shoot(i: int, j: int) -> void:
 ## Curse's 143 (Fire Shield; Talonius' Curse effhndlr.pas EffZapAttacker, read only; Combat Chat 117): a blow on the
 ## shielded figure from next to it (distance under 2) zaps the attacker for twice the blow's damage (a byte), from magic,
 ## through the damage routine, before the blow's own line (condition 5, last).
+## Silver Blades' (game.json zap_effect 112, zap_needs_damage; Talonius' Silver Blades effhndlr.pas, read only): the
+## same, but a doubled damage of 0 (a byte) zaps nothing and prints nothing (Combat Chat 183, DOSBox: NESSA's Fire Shield
+## records moved onto KELVAN and GARRET; a BC VETERAN's d8 7 on GARRET: TAKES 14 POINTS OF DAMAGE FROM MAGIC; a trooper's
+## 6 on KELVAN: 12, before its blow's line).
 func _zap(i: int, j: int, dmg: int) -> void:
-	if not (combatants[j].who as PartyMember).has_affect(SpecialAffects.CURSE_ZAP) or combatants[i].down \
+	if not (combatants[j].who as PartyMember).has_affect(SpecialAffects.zap_id()) or combatants[i].down \
 			or range_of(combatants[i], combatants[j]) >= 2:
+		return
+	var z := (dmg << 1) & 0xFF
+	if z == 0 and bool(GameData.game().get("zap_needs_damage", false)):
 		return
 	var am: PartyMember = combatants[i].who
 	message.emit("%s GETS ZAPPED" % am.name)
-	var z := (dmg << 1) & 0xFF
 	if z > 0:
 		_routine_line(i, SpecialAffects.damage_words(am.name, z, SpecialAffects.MAGIC))
 		hurt(i, z, SpecialAffects.MAGIC)
