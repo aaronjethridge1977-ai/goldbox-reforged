@@ -12872,6 +12872,34 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 375 (2026-12-20): Champions, Gargath Keep: E14 won (2nd try), E15 won (weapons lost to baaz; reloaded once)
+
+- Lab `~/gbr/player_lab/p375` (p374's, sed). Folders `p375/e14` (brief, field, the fresh planner's `plan_e14.md`, f1.log,
+  `win2.md`), `p375/e15` (brief, field, foes, `plan_e15.md` with the amendment, f1/f2 logs). Saves in `p375/saves`.
+- **PfE at E13:** cast 2 CLW each in camp, MAGIC MEMORIZE PfE x2 each (the grimoire then shows 2 free), REST from the
+  magic menu. **Champions doesn't refill cast spells on REST**: re-queue each cast spell (MAGIC MEMORIZE) or REST TIME
+  shows 0; FIX then heals with the cures. memo.sh failed from the wrong menu: queue by hand (to.sh, m, m, mem.py, e e y).
+- **Copy protection on SAVE:** cp.py answered the wrong "Combat" (ON); the manual's section text ("In combat the
+  computer chooses the active...") gives word 7 = ACTIVE. Typed by hand (BackSpace, letters, Return); then the save
+  menu is open: press the slot letter there, not sv.sh.
+- **E14 try 2 won, nobody down** (`e14/win2.md`): doorstep (camp at 5,10) BAND PfE on SIR, AXEL; BOO PfE on MOONSHINE,
+  LUNA; BAND's Bless. MOONSHINE (first) MV 29,14 -> 22,13 (S through 29,15, W along row 16), then 19,10 up the NW
+  corridor when a kapak came round; BAND Prayer; LUNA MM on curate K; curate K walked to 29,14; BOO's Hold by hand
+  (castat HOLD PERSON 29 14, --aim 25 10, --exit) held K, his 2nd Hold held L. Blows on the kapaks; BOO slew held K;
+  LUNA's MMs killed L. 390 XP each, 75 steel; banded mail and maces left. MOONSHINE's refused MM aim, then --exit,
+  cost the spell.
+- **Weapons lost to baaz (seen):** "BAND AIDA LOSES HIS WEAPON" (E14); SIR's sword the same; **E15 try 1: AXEL lost
+  the Long Sword +1** slaying baaz A in round 1 (it had survived one baaz in E14). The lost weapons don't come back as
+  treasure. After E15 try 1 the stair's GO UP? NO gave "MONSTERS ATTACK!" (a wanderer): reloaded G (E15's door).
+- **E15 (6,10):** 5 baaz in front (row 13), 4 kapaks behind, no casters; plan `e15/plan_e15.md` (S1: both Sleeps at
+  27,14 and 28,14 from where the mages stand, then the mages to 22,8 / 24,8). **Try 2:** the same, AXEL and BOO on
+  GUARD while SIR's and BAND's fists killed the sleeping baaz (`fight.py --hold "SIR LOIN,BAND AIDA"`), then blows on
+  the kapaks. Won, sword kept, BAND 46/52. 247 XP each, 65 steel. GO UP? YES: 0,12 (UP DOWN STAY).
+- **Spares:** SIR LONG SWORD (not readied), AXEL long sword, mace, dagger, short bow + 80 arrows; BAND mace x2, flail;
+  SIR short bow + 90 arrows. SIR and BAND fight with fists now (1d2+6, 1d2+1).
+- **Slots:** I tower 0,12 after E15 (spells spent); H and E E13 rested after E14 (20:31); G E15's door (6,9). DOSBox
+  :97 pid 4159023 at I.
+
 ## Player 374 (2026-12-20): Champions: trained at the second outpost; back into Gargath Keep to E13 (Long Sword +1); E14 lost once
 
 - Lab `~/gbr/player_lab/p374` (p373's, sed). New: `step.py N E S W...` (MOVE mode: turn and step, prints x,y,facing;
