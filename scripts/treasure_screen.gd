@@ -284,9 +284,9 @@ func _draw_mode() -> void:
 				var c: int = kinds[i]
 				var lit := _mode == "coins" and i == _cursor
 				if lit and GameScreen.inverse_highlight():
-					_scr.text_inverse(2, 2 + i, "%s %d" % [MONEY_LABELS[c], _spoils.money[c]])
+					_scr.text_inverse(2, 2 + i, "%s %d" % [PartyMember.coin_names()[c], _spoils.money[c]])
 				else:
-					_scr.text(2, 2 + i, "%s %d" % [MONEY_LABELS[c], _spoils.money[c]],
+					_scr.text(2, 2 + i, "%s %d" % [PartyMember.coin_names()[c], _spoils.money[c]],
 						GameScreen.WHITE if lit else GameScreen.GREEN)
 				_scr.list_line(2 + i, i)
 			if _mode == "coins":
@@ -295,7 +295,7 @@ func _draw_mode() -> void:
 				_scr.text(0, 24, "SELECT TYPE OF COIN", 13)
 				_scr.menu_line(24, coin_menu(), 20, 0)
 			else:
-				var ask := "HOW MUCH %s WILL YOU TAKE? " % MONEY_LABELS[_amount_coin]
+				var ask := "HOW MUCH %s WILL YOU TAKE? " % PartyMember.coin_names()[_amount_coin]
 				_scr.text(0, 24, ask, GameScreen.GREEN)
 				_scr.text(ask.length(), 24, _typed, GameScreen.WHITE)
 			_scr.update()
@@ -498,7 +498,7 @@ func _take_money(c: int, n: int) -> void:
 	_party[_who].money[c] += n
 	_party[_who].raise_load(n)
 	_spoils.money[c] -= n
-	_note.text = "%s TAKES %d %s." % [_party[_who].name, n, MONEY_LABELS[c]]
+	_note.text = "%s TAKES %d %s." % [_party[_who].name, n, PartyMember.coin_names()[c]]
 
 
 ## The original's refusal (START.EXE 0xBA:0x1693, as the sheet's messages): row 24 for a moment.

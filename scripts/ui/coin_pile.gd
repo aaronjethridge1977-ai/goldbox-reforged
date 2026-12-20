@@ -151,9 +151,11 @@ static func _share_fixed(party: Array[PartyMember], pile: PackedInt32Array, n: i
 ## The worth in gold of seven counts (a purse or the pile), as the original rounds it.
 static func gold_of(money: PackedInt32Array) -> int:
 	var copper := 0
+	var v := PartyMember.coin_values()      # a game's own coins (Champions' steel; main chat 269)
 	for c in 5:
-		copper += money[c] * COIN_VALUE[c]
-	return ((copper + 100) / 200) & 0xFFFF
+		copper += money[c] * int(v[c])
+	var unit := int(v[PartyMember.price_coin()])
+	return ((copper + unit / 2) / unit) & 0xFFFF
 
 
 ## Sets seven counts to a worth in gold: platinum and gold, the other coins gone.
@@ -162,8 +164,12 @@ static func set_gold(money: PackedInt32Array, gold: int) -> PackedInt32Array:
 	gold &= 0xFFFF
 	for c in 5:
 		out[c] = 0
-	out[4] = gold / 5
-	out[3] = gold % 5
+	var v := PartyMember.coin_values()
+	var pc := PartyMember.price_coin()
+	var per := int(v[4]) / int(v[pc])     # Pool: 5 gold a platinum; Champions: steel is the largest (main chat 269)
+	out[4] = gold / per
+	if pc != 4:
+		out[pc] = gold % per
 	return out
 
 
