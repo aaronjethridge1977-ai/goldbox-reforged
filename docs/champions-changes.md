@@ -133,7 +133,11 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   ... 90,001), White Robes, Red Robes, thieves (1,251 ... 110,001). The good cleric's gains are the Journal's spells
   (p.57: 1 | 2 | 2/1 | 2/2 | 3/3/1 ...). The Journal agrees but for the Rose's level 5 (printed 66,000). The petition's
   bar is the next order's row at the knight's level (Sword: level 3 and 12,000, as seen). DOSBox (save D, SIR LOIN at
-  5,000 XP): TRAIN offers A LEVEL 2 KNIGHT. THAC0, saves and hit dice: not looked for yet.
+  5,000 XP): TRAIN offers A LEVEL 2 KNIGHT. Also in the image (read, not built): THAC0 as 60 - THAC0, eight rows of
+  13 levels (0-12) from **0xF4E2** in the engine's class order (row 2 the fighter's 39, 40, 40, 42 ...; row 7 the
+  knight's); the saves, five bytes a level (Pool's order: 10, 13, 14, 16, 15 at the first levels) from **0xFCBB**; the
+  thief skills from **0xF571** (Pool's signature 30, 25, 20, 15, 10, 10, 85, 0); class item masks at 0xF54A. The hit
+  dice not placed yet.
 - **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' bonus
   spells (Combat), the temple's prices, the hall's petition page.
 
