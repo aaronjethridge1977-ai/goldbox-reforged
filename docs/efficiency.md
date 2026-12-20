@@ -196,3 +196,53 @@ to ~30, about half the class: **~10-13 % of a run** (the class is 23-27 %). Stop
 **After:** `coach3/c26/menusplit.py N` on the next Player runs (go.py now counted as menus/keys by usesplit/hours).
 **Installed** 2026-12-19 10:37 (`coach3/install.sh`; Player 335 had ended at 10:35), with walk.py's Treasures SPECIAL
 (Player 291). One more before: **#335 menus/keys 32 % of units, 62 turns, rows.py 33 calls** (it ended before go.py).
+
+## 7. Saving 2 measured; Champions' tools; the push gate's time (Coach 28, 2026-12-19)
+
+**Saving 2, before/after** (`coach3/c26/menusplit.py N`, menus/keys share of a run's units):
+- Before (#332-335, no go.py): 24 / 27 / 23 / 32 % (mean 26.5 %); 38-76 turns; rows.py 17-48 calls a run.
+- After, Pool and Treasures (#336-348, go.py installed 10:37): 16 11 14 31 39 11 26 11 12 25 33 21 30 % (mean
+  21.5 %); turns 14-64. The Players used go.py (#339: 38 calls; #341-344, #348: exits, items by name, rests, YES/KEEP)
+  and save.py (#344: 4 calls). The runs at 11-14 % are the walk-and-camp runs; 31-39 % are #339 (12 x `go.py EXIT`,
+  a walk through exits, no go.py loop) and #340 (27 rows.py calls in the Pools finale lab, whose tools are p237's: no
+  go.py). Saving: about 5 points of a run, half the 10-13 expected; the rest are walks go.py could take but the posts
+  didn't show.
+- **Champions (#349-355): 47-69 %**, 71-153 menus/keys turns a run, nearly all `k.py` key by key. go.py was tried once
+  (#349: `'SIR_LOIN`, '_' typed as a key, failed) and never again. Split of #350-354's key calls: fights by hand
+  (hit.sh, loop.sh, k.py d g ...) 35-60 %, camp (memorize, rest, cure) 20-25 %, the rest menus, shops, creation.
+  **fight.py was never used on Champions**, and the posts never named go.py or fight.py there.
+
+**Champions, tested in coach3** (a Champions copy in `coach3/krroot`, :95; Player 351's slot E at the gate, Player
+355's slot E at camp):
+- go.py works: Champions' lit row (white ground) is read by go.py's `lit()` (the portrait art stays under its
+  threshold); a whole memorize and rest is one call: `go.py @LUNA_TICK MAGIC MEMORIZE @SLEEP MEMORIZE EXIT EXIT YES
+  REST REST ~300 ?CAST_MEMORIZE` (10 steps, 5 s, camp never left: the backlog's 'picks lost' item). Fixed in
+  shared_next: `~N` stopped only at Pool-style screens (Champions' MAGIC and party menus: now any menu without REST
+  TIME on screen); `'TEXT` takes `_` as a space; `?WORDS` ignores doubled spaces ('BONUS SPELLS  1').
+- **fight.py works**: A1 (the gate) played: the mages' SLEEP@WARRIOR cast and aimed, melee, the danger and first-death
+  stops. One fix: Champions keeps the last member's name in lower case in memory ('luna tick'), so fight.py stuck on her
+  turn ('the same turn five times'); names now match without case. LEVELS and KIT lines say 'not ported' (harmless).
+- **Expected:** a Champions fight by hand is ~30-40 calls (#353's A23: turns 57-93), fight.py ~5-8; a camp walk 4-8
+  calls, go.py 1. Menus/keys from ~150 turns to ~50: **~35-40 % of a Champions run's usage.**
+
+**Backlog, done in shared_next:** (1) fight.py's area aim: right before T, the figures are read again and the square
+is skipped if any of ours is now inside the area, or the cursor's panel names another square (Player 336: the fallback
+FIREBALL at (31,12) was chosen on positions read 12 s earlier). (2) MELEE no longer walks a pure caster (no fighter
+levels): he strikes a foe next to him, else guards; the new item WALK (or --walk) sends any member in (Player 342:
+ANNA's 'HOLD PERSON@SPY/MELEE' walked into 3 masters). Checked live on Champions (LUNA: guards, then strikes the
+hobgoblin that came next to her).
+
+**Saving 1, second look:** new-area runs since 09:43: #340 0.0 %, #341 5.3 %, #345 0.0 %, Champions #351-355 0.0 %
+(Throtl mapped from the Cluebook's map) (before 13.1 / 17.9 %). Holds.
+
+**The push gate's time** (the Lead's note 2; read only in ~/gbr/checks, tests in a /tmp copy):
+- 1278 sealed checks, 9.4 h serial by their profiles (Curse 624 checks 7.4 h, Pool 663 checks 2.0 h). Fit of run time
+  against the key script: **~9-10 s fixed a check** (ours' Godot start and load ~5 s, statediff's own Godot start ~3 s,
+  copies and sha 0.1 s) = 3.5 h of the 9.4; the rest is play: **Curse's key scripts are 5.1 M characters, 95 % of the
+  tokens `wait`** (check 1141: 25,121 of 26,381), each 0.5 s of game time at --fast's time scale 25 (20 ms) plus 4
+  idle frames: ~5.6 h of the 9.4.
+- Order doesn't matter (longest-first saves < 1 %: the gate is throughput-bound); a fast set of 1028 checks is 80 %
+  of the full set. At 4 jobs alone the full set is 2.3 h; three gates at once share 12 cores with 5 DOSBoxes (2.2 cores
+  busy idling: main lab's two since Dec 16, coach3's, coach5's, the Player's).
+- **ours' `--time-scale=100`** (its lab switch, after --fast) on Curse checks: 1140 105 s -> 40 s, 1141 -> 173 s (its
+  profile 535 s), both 0 differences; a random sample of 24 sealed checks: see below.
