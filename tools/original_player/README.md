@@ -12872,6 +12872,25 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 354 (2026-12-19): Champions: kender and Larcent joined, a pit patrol won, A16 won (unplanned)
+
+- Lab `~/gbr/player_lab/p354` (p353's tools, sed). New: `to.sh NAME` (Up/Down until party.py marks NAME: sel.py misses
+  party rows), `mm.sh NAME SPELL N ...` (MAGIC MEMORIZE from the camp menu, YES, **one** Escape back to camp: a second
+  Escape leaves camp and the picks are lost), `wrow.py` (the party list's white row = the cursor in CAST SPELL ON WHOM;
+  the cursor starts on the caster), `cc.sh CASTER TARGET` (camp cure, target read by wrow.py), `app.py` / `loop2.sh`
+  (steps toward the nearest foe, then the blow; answers ATTACK ALLY with NO). adj.py and party lists take 7-8 members now.
+- **Gear:** AXEL plate (AC -3, move 6; chain + Shield +1 was AC -1, move 9): plate kept. Chain to BAND (scale dropped): AC 0.
+- A9: memorized, rested to 10:49 day 4, cured, **slot A** (`kr354_a9_rested_A`). A20 (2,3): kender KILDIRF joined.
+- **A21 (2,5) is a pit:** 6 HP to four members, then a patrol in the pit (11 rats, 6 skeletons): LUNA's Sleep took 6 rats;
+  two skeletons stood behind a diagonal wall (no aim; the route was along row 16 then up the far side). +29.
+- A19 (2,6): Larcent (STRANGBOURN, AC 0, 28 HP) joined: journal 67 and 7.
+- **A16 walked into unplanned:** walk.py from 2,6 to A9 crossed 3,9: the ambush at once, foes mixed with ours (record
+  `p354/f1/start.txt`: 5 baaz, 3 warriors F3 18 HP, 2 clerics 12 HP, black-robe 9 HP). Spells were partly spent (LUNA 2
+  Sleeps, no cures). 4 Sleeps (29,12; 28,11; 30,13 twice) slept all three casters and two warriors; **SIR and BOO were held
+  (fx 52) and beaten to 0: status 4, unconscious, not dead**; BAND's Charm on a cleric failed. +266. Loot: darts, chain
+  mail, 25 steel (AXEL). **Slot B at 3,9 S 12:01 day 4 (camp), SIR and BOO at 0 HP, no cures, Sleeps spent.**
+  Walking on to A9 met a locked door at 3,9 S (BASH).
+
 ## Player 353 (2026-12-19): Champions: Throtl patrols 5-6 won, A23 won (soldier refused)
 
 - Lab `~/gbr/player_lab/p353` (p352's tools, sed). New: `loop.sh N` / `sol.sh N` (fight turns: adjacent foe hit via

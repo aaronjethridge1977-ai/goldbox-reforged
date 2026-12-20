@@ -14,3 +14,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-19T21:25:49-05:00	p353	champions	won	Throtl patrol 5	6,12: 7 rats, 2 warriors, 2 skeletons; mages had no spells (memorize lost); +57	14
 2026-12-19T21:25:49-05:00	p353	champions	won	Throtl patrol 6	6,1: 4 warriors, 2 black-robe mages, 4 baaz; 2+2 Sleeps; no damage; +237	14
 2026-12-19T21:40:23-05:00	p353	champions	won	Throtl A23	refused the soldier: fight at once: soldier F7 (42 HP AC 1 THAC0 14) + 6 hobgoblins; 1 Sleep took 3, MMs, melee; SIR -10 BAND -6 AXEL -7; +160; plate mail	14
+2026-12-19T21:53:12-05:00	p354	champions	done	A9 rest	plate on AXEL (AC -3 move 6), chain to BAND (AC 0); memorized, rested 10:49 day 4, slot A	14
+2026-12-19T22:27:48-05:00	p354	champions	done	A20 kender	KILDIRF joined (2,3)	14
+2026-12-19T22:27:48-05:00	p354	champions	won	Throtl patrol 7	pit at 2,5 (A21: 6 HP to 4 members) then 11 rats + 6 skeletons; 1 Sleep, Bless; skeletons walled off (route by row 16); +29	14
+2026-12-19T22:27:48-05:00	p354	champions	done	A19 Larcent	STRANGBOURN joined (2,6)	14
+2026-12-19T22:27:48-05:00	p354	champions	won	Throtl A16	walked in unplanned (walk.py to A9 crossed 3,9): 5 baaz 3 warriors 2 clerics black-robe; 4 Sleeps took all casters; Hold put SIR and BOO to 0 (unconscious, not dead); +266; slot B at 3,9	14
