@@ -12872,6 +12872,25 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 360 (2026-12-20): Champions: B5 won (try 4, a fresh planner's plan)
+
+- Lab `~/gbr/player_lab/p360` (p359's tools, sed). New: `party_F.md` (the party sheet given to the planner),
+  `plan_b5.md` (fresh planner, from p359's defeat report), `b5_fight.log` (fight.py's mop-up).
+- **The plan's changes:** PfE on all six (the clerics freed slots by camp-casting their spare cures and Bless, then
+  memorized PfE x3 each and rested at 10,2); the mages' instant spells only on the three Hold Person casters, aimed so
+  no baaz is inside (Sleep at **29,15**, the floor gap in row 15: x28-30, y14-16); BAND's Charm on a free cleric; BOO's
+  Silence on the curate; round-1 condition "2 of the 3 Hold casters out, at most one member held".
+- **Route to the door:** walk.py from 10,2 takes the locked door at 12,3 S: **BASH** opened it (one press), then 12,6.
+- **Try 4 (slot G, 12,6, 01:35 day 8):** LUNA first: Sleep 29,15 took cleric 30,14 + BR 29,14; BAND's Charm on cleric
+  27,14 took at once (fx 11); BOO's Silence aimed on his later turn (castat exit 6, then `--aim 26 14`): curate fx 21;
+  SIR hit baaz 28,13; MOONSHINE Sleep at 29,14: all three robes + baaz 29,13 asleep. No foe spell landed: condition met.
+  Mop-up by fight.py (`--danger 0`: its danger check stopped at BAND 20/25 twice; fighters MELEE, casters guard; nobody
+  stepped near an edge); the charmed cleric left alone; all GUARD until CONTINUE BATTLE: NO.
+- **Reward:** +1,567 XP each (the fight + the 1,000), 63 steel each, Flail (BAND, readied in place of the mace), a
+  potion (BAND). Text: "THE WARDS THAT WERE SET HAVE BEEN DESTROYED"; baaz run off N and W.
+- **Rest after spells:** REST shows 00:00:00 until the spent spells are picked again (mm.sh); then 5:15.
+- Slots: G B5 door (12,6 buffed-before); **H 12,6 rested, 06:58 day 8** (`kr360_b5_won_H`).
+
 ## Player 359 (2026-12-20): Champions: B5 try 3 missed round 1 (card 17, to the Lead); a temple patrol won
 
 - Lab `~/gbr/player_lab/p359` (p358's tools, sed). New: `after.sh [N]` (after a fight: CONTINUE BATTLE NO, Return
