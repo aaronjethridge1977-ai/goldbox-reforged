@@ -2003,6 +2003,16 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			for j in targets:
 				var t: PartyMember = c.combatants[j].who
 				if t.has_affect(EFFECT_SLOW):
+					# A slowed drinker loses Slow instead of being hastened, in all three games (Talonius' Pool v1.3
+					# PotionOfSpeedHandler, Curse's and Silver Blades' magic.pas SpellPotionOfSpeed, read only:
+					# RemoveEffectWithMessage, then no ResolveSpell). Pool's and Curse's say IS CURED; Silver's prints
+					# nothing (game.json unslow_words ""). DOSBox, Combat Chat 182 (Silver, save J's commander fight,
+					# combat177 c182pos.log 429.71-441.04): GARRET slowed (effect 42, 5 minutes) drank his Potion: his
+					# effects went to none, no Haste, no dice, no line. Before, ours left Slow on and did nothing.
+					SpellCaster.remove_effect(t, EFFECT_SLOW)
+					var words := String(GameData.game().get("unslow_words", "IS CURED"))
+					if words != "":
+						c.message.emit("%s %s" % [t.name, words])
 					continue
 				# Combat Chat 46 (the spell matrix, spd2: BAKSHI, a half-elf, drinks one at level 12): the 5d4 minutes are
 				# the cast's duration (0x27826, drawn once; ours drew them again), the add (0x2C540) runs the resistances
