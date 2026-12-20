@@ -35,3 +35,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T01:21:07-05:00	p360	champions	won	B9	curate + 6 zombies: corridor held; MM x2 on the curate at range 9+, BOO/BAND TURN, melee; BAND 12/25; 10 Arrows, potion (SIR)	17
 2026-12-20T01:33:59-05:00	p361	champions	won	Throtl patrol 7,11	6 hobgoblins on the way out: fight.py melee; BAND 13/35	18
 2026-12-20T01:33:56-05:00	p361	champions	train	first outpost	SIR knight 3, AXEL fighter 4, BAND and BOO cleric 3 (Hold Person x2 + Silence each); mages 13,721 (level 4 at 20,000); SIR's SWORD petition refused: TOO INEXPERIENCED; rested, slot C 20:20 day 9	18
+2026-12-20T01:53:41-05:00	p361	champions	won	B10	the door in 9,0's N wall (no fight): 'THE DARK, BEFOULED CATACOMBS OF THROTL'; party at catacombs 0,0	18
+2026-12-20T01:53:41-05:00	p361	champions	won	C2	ambush, 7 warriors + 2 black-robe mages, fresh planner p361/c2/plan_c2.md: PfE x6 + Bless at the door; Sleep 28,11 (mage I + 2) and 29,14 (2 of 5: mage H, A, E awake); BOO Hold D A E, BAND Hold 2 sleepers (H saved); fight.py melee; BOO 30/33, nobody down; +~200 XP each	18
