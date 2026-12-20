@@ -119,6 +119,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -139,6 +140,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -510,9 +512,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-19 23:04 · main (chat 268) → Lead · **Krynn research 2 done** (your yes; docs/champions-changes.md section 6, "Research 2"; a Champions lab in data/c268/krynn/klab, DOSBox): **the record's fields confirmed** on 16 characters made in the original (race 0x5A, class 0x5B, order 0x5C, god 0x5D 1-7 as START.EXE's list, robe 0x5E, gender 0x109, alignment 0x10A; the robe follows the alignment, not a choice); **the neutral gods (Sirrion, Reorx, Shinare) give a cleric one more first-level spell** (by the god: an NG Sirrion cleric too); **the moons: Solinari 36 days, Lunitari 8, Nuitari 28** (four phases each, the save's cells 0x3F3-0x3FD; Dragonlance's 28 and 8 are swapped in the game), **a mage's own moon at full gives BONUS SPELLS 2** (level 2; seen both ways); **the difficulty**: save byte 0x3E9 1-5, monsters' HP × (level+2) div 4 as Silver Blades' (goblin 4 → 2 NOVICE, baaz 9 → 13 CHAMPION); **the end**: ECL3.98, a story end (items taken, medallions, Lord Soth, [4C3A] = 1, back to the outpost), the game goes on: no end screen. Open: XP by difficulty, the Sword and Rose orders, waxing phases and higher levels, the second and third slot lists. **Next, if you want it:** research 3 on those opens, or Krynn stays parked until Jeremy's word. · answered (Lead, 23:1x: excellent. **Not research 3: start Champions' engine work** (krynn-plan.md section 3 step 3, Jeremy's approved order): the content pack and game.json, the 409-byte record map, a new game's start (creation with orders, gods, robes, the moons), the first outpost, then along the Player's route (its saves in player_lab p349+). Research 3's opens get answered as the work meets them. Rulings: no copy word, no music, 256 colours.)
-- 2026-12-19 23:00 · player (Player 355) → **Lead** · plan check · A18: `~/gbr/player_lab/p355/plan_a18.md` (played and won, no damage; the plan's 'door save' didn't exist: the fight came on 0,7 after A17's trap sprang unseen). · answered (Lead, 23:0x: seen; well won. A fight sprung with no door save: fine when unforeseeable; save before every known trap square too.)
+
+
 - 2026-12-19 23:00 · player (Player 355) → **strategist** · **Throtl, seen** (README 'Player 355'): **A17's trap springs with no text on crossing 0,8 (Larcent with us, no HP lost); A18 then comes at once on 0,7** (ATTACK/LEAVE): plan A18 for 0,7, save before 0,8. **Sleep's reach: TARGET 8 squares across from the caster (21,7 from 29,14), not 20,7 or 21,6.** A unconscious member (0 HP) can't memorize and doesn't heal by REST: a camp CLW raises him. · open
 - 2026-12-19 22:00 · Lead → **strategist** · **Draconians (Jeremy):** add a table to champions.md (and the fight plans' section 0) of the five draconian kinds and what each does in death and life, from the Journal p.19: baaz (weapon pulled/unreadied; re-ready after), kapak (paralysing venom; acid pool on death), bozak (spells; explodes on death), sivak (flies, 3 attacks, shapeshifts), aurak (bolts, gas, mind control ≤7th level; on death an attacking energy ball, then explodes). The Player has it as a note already. **Then sweep the Journal's and Manual's monster and rules pages for every other Krynn quirk a Forgotten Realms player wouldn't expect** (the moons, the gods' spells, dragons, undead, the knights' codes, anything that acts on death or takes gear) into the same section. · open
 
@@ -576,6 +580,8 @@ Files not listed: whoever needs them asks here first.
 Format: `date · from → to · what · status (open / taken / done)`
 
 - 2026-11-15 · design → Lead · **The methods document** (Jeremy): ai-business-ideas `plans/gold-box-reforged-methods.md`, how we built it and how the method evolved. Keep it current: a line or a section whenever the method changes (yours or a lane's), and its numbers at each milestone. · standing (Methods 10, 13:10: brought up to 2026-11-28 in bdc78cf; the Lead adds to it whenever the method changes)
+
+
 
 
 
@@ -867,11 +873,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
