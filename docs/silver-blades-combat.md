@@ -463,3 +463,10 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   global the routine tests first, which ours takes as always set. Ours (combat182/proj mr182.gd): the DRIDER resists
   at 15 or less against level 11, 40 or less against a monster (6); Slay Living's own check is left out (Silver's
   passes no magic bit). Before: none for Silver's monsters, and Pool's 105 / 106 rule on any figure holding them.
+- **The Potion of Speed on a slowed drinker** takes off Slow and hastens no one, in all three games (Talonius' Pool v1.3
+  PotionOfSpeedHandler, Curse's and Silver's magic.pas SpellPotionOfSpeed: RemoveEffectWithMessage first, read only);
+  Pool's and Curse's remove prints IS CURED, Silver's nothing (game.json unslow_words ""). Seen in Silver (save J's
+  commander fight; TOMAS's Bless node moved onto GARRET's empty list and relabelled 42 with combat182/movefx.py; GARRET
+  READY, USE on his Potion): his effects [(42, 5, 10)] -> [], no dice, no line (c182pos.log 429.71-441.04); the second
+  look is the routine. Ours (combat182/proj ps182.gd): [42] -> [], no line; unslowed: [39], IS HASTENED. Before: ours
+  skipped a slowed drinker in every game, Slow kept. Pool's and Curse's IS CURED are read, not seen.
