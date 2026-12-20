@@ -129,7 +129,9 @@
 		}
 	},
 	"moons": {
-		"_about": "The three moons on the top bar (GameScreen._moon_put; main chat 269; research 2, DOSBox): Solinari (white) at column 8 from its phase cell 0x4AF9 (save byte 0x3F3), Lunitari (red) at 19 from 0x4AFA (0x3F5), Nuitari (blue) at 30 from 0x4AFB (0x3F7); the disc is 8X8D1 block 202's symbol base + the phase (0 new, 1 waxing, 2 full, 3 waning), the bar ending beside it (277 to its left, 278 to its right; the original's top row at the outpost, pixel for pixel). The phases' turning with the days and their effect on mages: the Combat lane's (research 2: Solinari 36 days, Lunitari 8, Nuitari 28).",
+		"_about": "The three moons on the top bar (GameScreen._moon_put; main chat 269; research 2, DOSBox): Solinari (white) at column 8 from its phase cell 0x4AF9 (save byte 0x3F3), Lunitari (red) at 19 from 0x4AFA (0x3F5), Nuitari (blue) at 30 from 0x4AFB (0x3F7); the disc is 8X8D1 block 202's symbol base + the phase (0 new, 1 waxing, 2 full, 3 waning), the bar ending beside it (277 to its left, 278 to its right; the original's top row at the outpost, pixel for pixel). The phases turn with the days (GameClock._moons_turn): each new day adds 1 to the moon's day count (day_cells 0x4AFC-0x4AFE, save bytes 0x3F9-0x3FD) and at its phase's length (days: Solinari 9, Lunitari 2, Nuitari 7; research 2, 45 days in DOSBox) the count goes back to 0 and the phase to the next. Their effect on mages: Combat's (spells).",
+		"days": [9, 2, 7],
+		"day_cells": ["0x4AFC", "0x4AFD", "0x4AFE"],
 		"cells": [
 			"0x4AF9",
 			"0x4AFA",
