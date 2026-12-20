@@ -2398,7 +2398,7 @@ func _exec(ins: Dictionary) -> void:
 				# only): a plain PIC (head 255) not on the current disk prints the line, waits for a key and draws
 				# nothing, so the figure stays (main.gd _pic_not_found).
 				if approached and sprite_id >= 0 and sprite_head == 255 and not on_overland and EclScript.rule("pic_own_disk") \
-						and pic_missing.is_valid() \
+						and not _picture_none() and pic_missing.is_valid() \
 						and bool(pic_missing.call(sprite_picture)):
 					figure_kept = true
 					pic_pause = true
@@ -2836,6 +2836,13 @@ func _close_in() -> bool:
 ## GOBLINS." with no ADVANCE, a wall ahead, the goblin's picture in the view). As an
 ## approaching figure's arrival at the end of a DELAY (main), and a SPRITE_ADVANCE to 0 (chat 40).
 func _arrived(in_menu := false) -> void:
+	# P235 (main chat 270; Talonius' Silver Blades eclmenu.pas, the figure's routine, read only): picture 255 loads no PIC
+	# at all, so the figure stays at the party's square (DOSBox, save G in the ruins, ECL1.32's MONSTERS band, A3AB
+	# WRITE_MEM 255, [4A0E] then SPRITE_START [4A0F], [6E7A], [4A0E]: MONSTERS ATTACK! over the figure; ours printed
+	# PIC NOT FOUND). Pool's and Curse's routines have no such test (ecl.json picture_255_figure).
+	if _picture_none() and sprite_id >= 0 and not on_overland:
+		figure_kept = true
+		return
 	# Main chat 194 (DOSBox, check 717: Myth Drannor's thri-kreen, WAIT, then INSECTS WATCH YOU at distance 0): in
 	# Curse a figure the encounter menu brings to the party stays a figure, its close-up picture never drawn
 	# (Talonius' Curse eclmenu.pas DisplayMonster, read only: the menu's flag with a switch nothing sets).
@@ -2859,6 +2866,10 @@ func _arrived(in_menu := false) -> void:
 		picture_head = sprite_head
 		sprite_id = -1
 		picture_up = true
+
+
+func _picture_none() -> bool:
+	return sprite_picture == 255 and EclScript.rule("picture_255_figure")
 
 
 ## Resolves a choice; returns false when the menu should be shown again.

@@ -316,7 +316,11 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray, item_stri
 			var r := _colour_rng.randi_range(1, 6)
 			m.raw[k] = ((r + 8) * 16 + r) & 0xFF
 		m.raw[0xC4] = 0xC4
-	m.name = d.slice(1, 1 + mini(d[0], 15)).get_string_from_ascii().strip_edges()
+	m.name = d.slice(1, 1 + mini(d[0], 15)).get_string_from_ascii()
+	# Champions keeps the name as the record has it, a trailing space too (game.json name_keeps_spaces; Combat 186's
+	# request, DOSBox: LUNA TICK's camp CAST title "LUNA TICK 'S SPELLS IN MEMORY" from the record's 'luna tick ').
+	if not bool(GameData.game().get("name_keeps_spaces", false)):
+		m.name = m.name.strip_edges()
 	m.race_id = d[0x2E]
 	m.race = RACES[d[0x2E]] if d[0x2E] < RACES.size() else "?"
 	m.class_id = d[0x2F]
