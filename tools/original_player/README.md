@@ -12872,6 +12872,28 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 371 (2026-12-20): Champions, Gargath: D14 won (1st try); two wandering bands won
+
+- Lab `~/gbr/player_lab/p371` (p370's, sed). New: `white.py` (which party name is drawn white: the camp's spell target).
+  Fight folders `p371/d14` (brief, field, foes, the fresh planner's `plan_d14.md`, g1 log), `p371/w1`, `p371/w2`.
+- **Memorize in Champions:** MAGIC's `m` on a member with a queue shows his TO MEMORIZE list first; EXIT, then NO
+  **clears the queue** (back to the grimoire); `m` on a fighter does nothing. to.sh NAME, then `m`, mem.py per spell,
+  `e e y`. The free counts on the grimoire screen are after the queue.
+- **D14 won at the 1st try, nobody hurt** (S3 Hold and cut): doorstep BAND PfE on AXEL, BOO PfE on SIR, BAND's Bless;
+  LUNA's Sleep at 25,12 (one baaz), Holds on the killers (held x3), MOONSHINE's clouds at 26,13 and 27,14; held killers
+  slain with one blow each. 20 steel; plain chain mail, shields, broad swords left. Save E (5,0, 23:30).
+- **Wanderers at 5,0 (rest broken at 02:45: the queues dropped; nothing learned):** 3 kapaks, 4 evil fighters (F5, 30
+  HP, AC 2), 3 baaz. Charm Person x3 on the fighters failed; LUNA's cloud at 27,14 (2x2 clear of ours) made the
+  fighter in our ring helpless (SIR killed him); **my mistyped fallback aim (26,12) put AXEL in our second cloud**
+  (coughing, three foes on him): he fell to 0 (unconscious, not dead), BAND's camp CLWs raised him. Cloud reach 3
+  (4 refused). 45 steel, plain banded mail and long swords left.
+- REST 03:06-08:51, FIX x2 (healed SIR, AXEL, BAND), a 3rd FIX broken at 19:06 by **3 ghouls, 4 zombies, an elvish
+  curate**: BOO's and BAND's TURN (ghouls turned, zombies destroyed), MMs and SIR's blow on the curate: won.
+  **After that the clerics had no Holds, PfE, Bless or cures** (mages kept theirs; which step lost them is unread):
+  re-queued, REST 19:07-02:07 undisturbed, CAST lists full.
+- **Slots:** E D14 won (5,0); **H D15's door (5,0 facing W, 02:07, rested, full spells, SEARCH on; BAND 43/45, BOO
+  38/42)**; J D14's door (6,0). DOSBox :97 pid 3513382 at H's square. The copy word at SAVE came once (word 6: lab file).
+
 ## Player 370 (2026-12-20): Champions, Gargath: D11 won (2nd try); D12 lost once, won (2nd try)
 
 - Lab `~/gbr/player_lab/p370` (p369's, sed). Fight folders `p370/d11`, `p370/d12` (briefs, fields, foes, the fresh
