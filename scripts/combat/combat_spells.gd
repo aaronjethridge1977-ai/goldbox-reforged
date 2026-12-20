@@ -1504,7 +1504,7 @@ func fire_shield_flames(i: int, hot: bool, id: int, dur: int) -> void:
 	_add_spell_effect(m, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD, id, dur, 0)
 	if hot:
 		c.message.emit("%s IS PROTECTED" % m.name)
-	_add_spell_effect(m, SpecialAffects.CURSE_ZAP, id, dur, 0)
+	_add_spell_effect(m, SpecialAffects.zap_id(), id, dur, 0)
 
 
 func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = null, announced := false) -> void:
