@@ -83,7 +83,12 @@ eng's slots and put back (lab `krynn/klab/tr274`: `prevA`, `prevB`, `prevF`, `en
   for about 0.2 s, the coins unlit (ours refused silently, Pool's); the coin pick's counts left-aligned from column 34
   (STEEL 2524, GEMS 2, BOO BEGONE's STEEL 830; ours right-aligned). Fixed (party_member.gd): the age is the record's word
   (BOO BEGONE 290 YEARS; ours showed the low byte, 34; Pool's creation already wrote a word). Each frame equal after but
-  the sheet's race and class lines (QUALINESTI ELF, MAJERE CLERIC: not built, known-differences).
+  the sheet's race and class lines, then fixed too (game.json `sheet` race, class, class_prefix; character_sheet.gd):
+  row 4's race and row 5's class from the record's own bytes and START.EXE's lists (0x5A race, 0x5B class), the
+  cleric's god (0x5D: MISHAKAL CLERIC, MAJERE CLERIC) and the mage's robe (0x5E: WHITE MAGE) before the class; all six
+  sheets' rows 3-5 equal after (ours had ELF, CLERIC, MAGIC-USER). The coin pick's column only in DROP / TRADE: VIEW's
+  page keeps the counts right-aligned (AXEL GREASE's GEMS 1). Left: the STR `*` (known-differences) and the light on
+  VIEW's menu after camp EXIT, Down, VIEW (the original ITEMS, ours TRADE: Combat's, board).
 - **The meeting (8,6, the Player's F after H15):** YOU HAVE ENTERED A LARGE MEETING ROOM ... ATTACK LEAVE GREET; GREET:
   'I AM GRAVNAK ...' ATTACK FLEE TELL ABOUT ASSASSINS; TELL: WHEN YOU REVEAL THE EVIDENCE ... A MELEE ENSUES. equal but
   our automap box. The melee's screen: Combat's (ground, tables, placement; board Requests, main 272 → combat).

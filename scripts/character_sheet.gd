@@ -512,8 +512,15 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	_t(31, 3, hp, GameScreen.YELLOW if m.hp < m.hp_max else G)
 	_t(31 + hp.length(), 3, "/%d" % m.hp_max, G)
 	_t(1, 4, m.alignment, W)
-	_t(20, 4, m.race, W)
-	var class_line := m.char_class.replace("MAGE", "MAGIC-USER")
+	var g_rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	_t(20, 4, _game_name(sheet.get("race", {}), g_rec, m.race), W)
+	var class_line := _game_name(sheet.get("class", {}), g_rec, m.char_class.replace("MAGE", "MAGIC-USER"))
+	# Champions (game.json sheet class_prefix; main chat 274, DOSBox, the Player's p387 save I, camp VIEW of all six): a
+	# cleric's line starts with the god (record byte 0x5D: BAND AIDA 4 MISHAKAL CLERIC, BOO BEGONE 2 MAJERE CLERIC), a
+	# mage's with the robe (0x5E: MOONSHINE, LUNA TICK 1 WHITE MAGE). Multi-classes not seen: as they are.
+	var prefix: Dictionary = sheet.get("class_prefix", {}).get(class_line, {})
+	if not prefix.is_empty():
+		class_line = _game_name(prefix, g_rec, "") + class_line
 	var order: Dictionary = sheet.get("order", {})
 	if not order.is_empty() and class_line == String(order.get("class", "")):
 		# Champions (game.json sheet order; Combat Chat 186): a knight's line names the order, the record's byte 0x5C (1
@@ -549,8 +556,8 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	var held := coins_held(m)
 	# Champions (game.json sheet_coin_pick_pad): each count from the line's 15th column, left-aligned (main chat 274,
 	# DOSBox, camp VIEW TRADE: SIR LOIN's STEEL 2524 and GEMS 2, BOO BEGONE's STEEL 830, all from column 34; the lit
-	# line inverse to the count's end).
-	var pad := int(GameData.game().get("sheet_coin_pick_pad", 0))
+	# line inverse to the count's end). VIEW's own page keeps them right-aligned (AXEL GREASE's STEEL 1359, GEMS 1 at 37).
+	var pad := int(GameData.game().get("sheet_coin_pick_pad", 0)) if _mode in ["coin", "amount"] else 0
 	for k in mini(held.size(), 7):
 		var n := str(m.money[held[k]])
 		var line: String = String(PartyMember.coin_names()[held[k]]).rpad(pad if pad > 0 else 18 - n.length()) + n
@@ -904,6 +911,16 @@ func _draw_whom(prompt: String, camp: bool = false) -> void:
 	_menu(["SELECT", "EXIT"], prompt.length() + 1)
 	for i in _people.size():
 		_rows[4 + i] = " ".repeat(17) + _people[i].name
+
+
+## A name from the game's own record byte (game.json sheet {"byte": n, "names": [...]}; Champions' race, class, god and
+## robe, main chat 274): `fallback` when the game names none or the byte is past the list.
+func _game_name(cfg: Dictionary, g: PackedByteArray, fallback: String) -> String:
+	var at := int(cfg.get("byte", -1))
+	var names: Array = cfg.get("names", [])
+	if at < 0 or at >= g.size() or g[at] >= names.size():
+		return fallback
+	return String(names[g[at]])
 
 
 func _menu(items: Array, col: int) -> void:
