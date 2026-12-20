@@ -533,3 +533,11 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   +0x0A): a BC TROOPER put at 21,11 for NESSA at 23,11 stepped to 22,12 (south-east: its east and north-east cells
   unknown); put at 22,12 for ALWYN at 24,12 with NESSA moved off, it didn't step at all. A poked cell doesn't make a
   real position (another record of where figures stand, likely); a natural same-row, two-apart approach is the look.
+- **A missile's picture by Silver's item types** (game.json missile_pictures; cbtacts.pas AnimateMissile, read only):
+  straight 66, 5, 7, 12, 30; spinning 2, 3, 6; the sling stone 28, 29; no flask; else the rock. Silver passes the
+  missile itself (a bow's arrow) and a sling's own stone, as ours' arrow and launcher branches. NESSA's and TOMAS's darts
+  are type 5: before, Pool's list threw them as the rock. Seen once (save J's commander fight, NESSA's darts at a BC
+  TROOPER three squares east, D160-D162; ffmpeg x11grab of :87 at 30 fps, combat183/film dart.mkv frame 36): a
+  straight horizontal missile by the trooper; a 60 fps take caught no flight frame; the second look is the routine.
+- **The missile sounds by Silver's types** (keys42's speaker): not built; Silver's note table offset in START.EXE is
+  unknown and wants a capture.
