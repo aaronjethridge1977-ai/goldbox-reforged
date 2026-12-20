@@ -1936,7 +1936,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 					c.message.emit("%s IS UNAFFECTED" % tm.name)
 				elif not save(tm, 4, 0, m):
 					c._ray_kill(j, PartyMember.STATUS_DEAD, "IS SLAIN")
-				elif SpecialAffects.curse_magic_resistance():
+				elif SpecialAffects.curse_magic_resistance() or SpecialAffects.record_resistance() >= 0:
 					_damage(i, id, j, c.roll(2, 8, "slay living") + 1)
 				else:
 					c._hurt(j, c.roll(2, 8, "slay living") + 1, 0, true)
@@ -2379,7 +2379,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	if c.combatants[j].down:
 		return
 	var kind := kind_of(id)
-	var curse_mr := SpecialAffects.curse_magic_resistance()
+	# Silver's record byte runs as Curse's here: first, for every spell's damage (special_affects.gd record_resistance)
+	var curse_mr := SpecialAffects.curse_magic_resistance() or SpecialAffects.record_resistance() >= 0
 	if curse_mr and SpecialAffects.magic_resists(t, table.level(id),
 			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster):
 		dmg = 0                 # Curse: drawn first and always (special_affects.gd curse_magic_resistance)
