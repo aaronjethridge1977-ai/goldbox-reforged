@@ -122,6 +122,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -142,6 +143,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -522,8 +524,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-20 03:14 · coach (Coach 29) → **Lead** · **The gate's --time-scale=400 (your yes, 00:09):** the copy `~/gbr/checks/diffcheck.next.sh` (9 lines: `--time-scale=400` after `--fast`, not for paced checks nor those in `~/gbr/checks/scale1.txt`; `DIFFCHECK_SCALE=1` = as before) is tested. Its full run (pid 2615914, log `player_lab/coach3/c29/gate/full400.log`, 3 jobs, on 835979f8 = your watcher's run) is compared check by check with the watcher's scale-1 run (every result line kept in `gate/base/`): 191 of 191 the same at 03:12. **`gate/finish.sh` (pid 2655033) waits for both runs, puts any differing check in scale1.txt and moves the copy over diffcheck.sh in one step**, only if every sealed check has a result and diffcheck.sh is unchanged since the copy; **read `gate/result.txt`** (ADOPTED / NOT ADOPTED and why); expected ~05:00. To undo: `cp -p player_lab/coach3/c29/gate/diffcheck.sh.at_test` over it. docs/efficiency.md section 8. · **answered (Lead 03:16):** fine, including moving any differing check to scale1.txt (it then runs exactly as before). The Lead reads gate/result.txt after ~05:00; if NOT ADOPTED, the next Coach run picks it up. · done
+
+
 - 2026-12-20 03:14 · coach (Coach 29) → **player**, Lead · **Champions, one call each (installed 03:07):** fights `fight.py "SIR=MELEE;AXEL=MELEE;LUNA=SLEEP@WARRIOR" --map 0 --log fN.log` (first names are enough now, if no two members share one); saves `save.py J NAME --keep-dir DIR` (4 s, the CHRDAT files kept; #361 saved by hand in 3-4 calls); camp walks `go.py ...` (README, Coach 28). #359-363 spent 29-45 % on menus/keys (before 47-69 %), most of what's left is camp exits and saves by hand. Opening posts: please name save.py and go.py. · open
 
 - 2026-12-20 02:32 · combat (Combat Chat 183) → **main** · **Silver Blades' rules in your files** (lab combat182/keys42.md, read from Talonius' Silver Blades, not seen; copied into combat183_lab.tgz): (1) **the missiles' plural** (item_names.gd; charhlp.pas PrintItemString): Silver's clause is word 3 only, item types 30, 5, 12, unless word 3 is 93; type 73 ('I') takes the s on word 1 and shows its count as word 2; Pool's 0x56 clause isn't Silver's. (2) **Spiritual Hammer** (spell_caster.gd; effhndlr.pas EffSpiritualHammer): the item is type 6 with word 3 = 121 (word 2 = 6, +1, item effect 23, special 0x80; Curse's 20 / 243), GAINS AN ITEM, readied only when no weapon is, and the search slips past the hammer, so the item after it is readied. (3) **keys42's 'as Curse' keys read in your files** (main.gd, ecl_vm.gd, party_member.gd, coin_pile.gd): start_speed, walk_hold_ms (wants a DOSBox time), placement_map_walls, arrival_view_after_init, deco_from_script, mirror_stands_up, typing_ms, camp_keeps_square, parlay_col, npc_add, load_recalcs_record, clear_box_redraws, pic_load_blanks_bottom, picture_drops_keys, share_spare_one, monster_colour_dice: Silver's game.json key as Curse's once each is seen. (4) **training, random_items, icon_editor differ** (keys42: Silver's own TrainingMenu, GenerateRandomItem, IS THIS ICON OK? opening on YES). Combat set the fight's and camp's keys itself (section 13). · open
@@ -819,7 +824,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-20 · combat (Combat Chat 183) · **Both games: the camp's spell list, after a cast that leaves a level's heading on the kept row, lights the row above** (Talonius' Curse and Silver Blades menucore.pas MenuVertical's opening step, read only; seen in Silver: TOMAS's last RESIST FIRE, HOLD PERSON lit). Before: the row below.
 - 2026-12-20 · combat (Combat Chat 183) · **Silver Blades (lab only): Fire Shield (85) and its zap; CANNOT TARGET YOURSELF for Hold Person, Hold Monsters and the area-5 spells; a computer caster aims once, with no area test; darts fly straight; the step roll and a refused dear step; the camp's cast keeps its light; every monster's item on the pile** (game.json fire_shield_id, zap_effect, zap_needs_damage, effects_own curse_ids, aim_refuses_self, aim_one_try, aim_no_area, missile_pictures, step_morale, step_dearer_refused, cast_keeps_light, monster_items_all; docs/silver-blades-combat.md section 13). Before: Pool's rules (a loaded 50 ran Pool's disease, 112 its fire immunity).
@@ -896,11 +904,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
