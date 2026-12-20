@@ -4500,6 +4500,36 @@ func _show_time_news(news: PackedStringArray) -> void:
 		_message.text = "\n".join(news)
 
 
+## The loaded monsters' sides for the fight (game.json "monster_side_from_record"; Champions, main chat 272): a
+## monster whose own record says it is not hostile (the engine's 0x10E, Champions' 0x18A) fights on the party's side,
+## computer-run (0x80, as a script's). DOSBox: Jelek's ambush (ECL2 block 50 0x978B, LOAD_MON 54 MYSELLIA, "A SMALL
+## FIGURE JOINS THE BATTLE ON YOUR SIDE."): her record's byte is 0, the others' 1; ours had her attack SIR LOIN in the
+## first round. Talonius' Silver Blades and Curse (read only) leave a loaded monster's side to its record too. The
+## block is read as it stands (PartyMember.load_monster would draw the icon colours' dice again). The VM's own list
+## (what a script reads at 0x10C) is left as it was.
+func _record_teams() -> Array[int]:
+	var teams: Array[int] = _vm.monster_teams.duplicate()
+	if not GameData.game().get("monster_side_from_record", false):
+		return teams
+	var file_no := int(GameData.game().get("monster_file", 0))
+	if file_no <= 0:
+		file_no = maxi(_vm_file, 1)
+	var cha := DaxFile.open(_game_path.path_join("MON%dCHA.DAX" % file_no))
+	if cha == null:
+		return teams
+	var k := 0
+	for row in _vm.monsters:
+		var block: PackedByteArray = cha.blocks.get(int(row[0]), PackedByteArray())
+		if RecordMap.active() and block.size() >= RecordMap.game_size():
+			block = RecordMap.to_engine(block)
+		var friendly := block.size() > 0x10E and block[0x10E] == 0
+		for i in int(row[1]):
+			if k < teams.size() and friendly and teams[k] == 0:
+				teams[k] = 0x80
+			k += 1
+	return teams
+
+
 ## Runs the fight an event script asked for, then lets the script carry on. A COMBAT with
 ## treasure but no monsters is a treasure find: straight to the treasure.
 func _start_event_fight() -> void:
@@ -4597,7 +4627,7 @@ func _start_event_fight() -> void:
 		(m as PartyMember).refresh_load_word()
 	_combat.open_event(_game_path, map, _pos.x, _pos.y, int(_facing), fighters, maxi(_vm_file, 1),
 		_vm.monsters, _vm.encounter_max, _vm.encounter_advances,
-		_vm.read_byte(EclVM.MORALE_BASE), _vm.read_byte(EclVM.AMBUSH), opponents, _vm.monster_teams, _vm.monster_morale)
+		_vm.read_byte(EclVM.MORALE_BASE), _vm.read_byte(EclVM.AMBUSH), opponents, _record_teams(), _vm.monster_morale)
 	_log_fight_lines()
 	if not _battle_keys.is_empty():
 		# The fight takes them one at a time, and each computer-run turn's opening drops one (main chat 127's request
