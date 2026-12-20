@@ -12872,12 +12872,40 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 363 (2026-12-20): Champions: the catacombs' map from the ECL; C9's Chain Mail +1; three patrols won (one reload)
+
+- Lab `~/gbr/player_lab/p363` (p362's tools, sed). New: `rt2.py X0,Y0 X1,Y1 [avoid]`: a route over the catacombs with the
+  ECL's teleports. `p363/ecl/b34.txt`: the catacombs' ECL (ECL1.DAX block 34 = where.py's block 0x22), `tools/ecl.py dis`.
+- **The catacombs' event ids (ECL1 block 34) against the Cluebook:** C7 = 8 (9,4, rats + skeletons), C8 = 9 (11,4, broom
+  closet), **C9 = 13 (1-2,3-4; SEARCH on: Chain Mail +1)**, C10 = 12 (0-2,6-7; SEARCH there = 8 rats + 10 skeletons, nothing
+  else: leave SEARCH off), **C11 = 16 (13,5)**, C12 = 17 (8,5, voices), **C13 = 18 (7,4; foes fleeing set the flag for
+  C14 = 21 (10,9), C15 = 22 (10,7), C16 = 25 (11,11))**, C17 = 26 (13,12), C18 = 27 (11,14), **C19 = 28 (3,15; ATTACK/WAIT/
+  LEAVE: WAIT = they charge)**, **C20 = 29 (1,9; 2 white dragons, 5 hobgoblins, 2 leaders)**, C21 = 19, C22 = 20; 30-33 voices.
+- **Teleports (the entry handler, by the facing):** a step E off 15,0 -> 0,1; W off 0,1 -> 15,0; **E off 15,1 -> 0,3**; W off
+  0,3 -> 15,1; **W off 0,8 -> 15,4**; E off 15,4 -> 0,8. The lower catacombs are reached only this way: C6 -> 15,1 E -> 0,3 ->
+  C9 -> C10 (1,5-2,6) -> 0,8 W -> 15,4 -> 13,4 -> **C11 (13,5) on the way** -> 8,5 (C12) -> 7,4 (C13) -> south.
+- **C11 in the ECL:** each member from the last up rolls d20 against INT; the first to pass wakes the party (500 XP not
+  seen in the listing); all fail: AC, THAC0 and movement -2 all fight. Won: 1,000 XP each.
+- **Patrols** (5 met in all now, 8 in the Cluebook): 8,3 and 6,4 (6 skeletons, 4 zombies, 2 clerics L3), 15,2 and 5,6
+  (4 warriors, 3 baaz, 2-3 clerics L3). **The 15,2 patrol was lost** (a cleric's Hold Person held AXEL, BAND and BOO in
+  round 1; SIR and BAND down): reloaded slot D. Won the 6,4 and 5,6 ones: LUNA's Magic Missile on a cleric first, Sleep on
+  the back clerics, the Holds on the rest; nobody down.
+- **Tool lessons:** `fl3.sh` re-runs the whole plan at each call, so a spell item is cast again (MOONSHINE's two Sleeps went
+  in one patrol): after the first call give fight.py only its LEFT. **An area aim fixed before the fight moves a member:**
+  AXEL walked into MOONSHINE's Sleep box at 30,14 and slept. **Krynn's combat menu has no DELAY** (MOVE VIEW AIM USE CAST
+  TURN DONE). A foe beside the caster across a wall corner isn't in the aim's NEXT list (cleric at 26,10 from 27,11).
+- **Gear:** Chain Mail +1 to BAND (AC 0 -> -1; old chain mail kept); **MOONSHINE's Bracers AC6 hadn't been readied** (AC 6 -> 2).
+  take.py took 4 ring mails at 5,6 (weight: drop them at C6).
+- **Slot F `kr363_p4won_5_6_F`: 5,6, 16:02** (SIR 39/48, BAND 31/35; spent: both Holds of BAND/BOO one each, LUNA's MM
+  and Sleep, MOONSHINE's 2 Sleeps). Rest at C6 (rt2.py 5,6 5,4, 26 steps) before C11. Slots: D C6 11:03, E C6 rested
+  15:22, F (next: G). DOSBox :97 pid 2604977.
+
 ## Player 362 (2026-12-20): Champions: catacombs C3, C4, C5 won (fresh planners); C6 looted, rested
 
 - Lab `~/gbr/player_lab/p362` (p361's tools, sed). New: `fl3.sh "PLAN" LOG` (fight.py loop with `LUNA TICK=STOP`
   added; at her turn Escape, DONE, GUARD). `sv.sh` now stops (exit 5) at the copy-protection prompt and checks the
   SAVGAM file's time (exit 6 'NOT WRITTEN').
-- **Copy protection at SAVE (C3 door):** "WORD #1 AFTER THE HEADING 'ENCOUNTERS' (RULE BOOK, PAGE 9)" = **WHEN**
+- **Copy protection at SAVE (C3 door):** "WORD #1 AFTER THE HEADING 'ENCOUNTERS' (RULE BOOK, PAGE 9)": the word is in .lab (code words stay out of the repo)
   (Manual.pdf). BackSpace clears the slot letter the old sv.sh typed into it.
 - **Route:** the only way from 1,0 to C6 (5,4) runs through C3 (8,1-9,1), 15,0 E (a door: the party lands on **0,1**,
   the Cluebook's arrow), C4 (4,2) and C5 (4,3); 4,4 to 5,4 is a locked door (BASH). Event ids (info byte & 63):
