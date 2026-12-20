@@ -210,10 +210,35 @@ GAMES = {
                                  ground=0x43F8, loot=0x9E0E, nspells=126, spell_stride=35, range_div=4,
                                  clouds=(29, 28)),       # Pools' (unchecked)
                       list_row0=1),
+    # Player 349: Champions of Krynn (START.EXE, EXEPACKed, unpacked by the lab's unexepack.py to
+    # $OP_LAB/re/champions_start.img; GAME.OVR beside it, as Silver Blades'): NextRand at image 0xB628 (Silver Blades'
+    # bytes with RandSeed DS:0x43AE), the data segment 0x0BC6 (System init at image 0xA460, PrefixSeg 0x43A8). Its
+    # engine is Silver Blades' (main's research, docs/champions-changes.md): the DS addresses carried from Silver Blades
+    # by the code that uses them (lab p349/xmatch.py, Player 285's method): the party 0x609A (5 votes), selected
+    # 0x6096 (303), the square 0x6D85 (29), the script id 0x8846 (9), the four script banks 0x4B28/2C/30/34 (88, 114,
+    # 8, 11), the creatures 0x68D1 (15), the cells 0x623F.. (16; x of figure 1 at 0x6243), the arena 0x6A2E (128),
+    # its target count 0x6A32 (13), the ground table 0x1EE4 (15), the loot 0x6B28 (6). Seen in DOSBox: README, Player 349.
+    "champions": dict(dir=os.path.join(LAB, "krroot"), saves=os.path.join(LAB, "krroot", "SAVE"),
+                      conf="kr.conf", img="champions_start.img",
+                      code="a1ae438b1eb0438bc82ef726", code_off=0xB628, ds_seg=0xBC6, seed=0x43AE,
+                      ecl=0x4B28, ecl_base=0x4B00, party=0x609A, selected=0x6096, pos=0x6D85, block=0x8846,
+                      geo=0x4BC5,
+                      # the record: 409 bytes (main's map, champions-changes.md section 2): Silver Blades' fields moved
+                      # -14 (HP max, known spells), -24 (from 0xCE), eight class levels at 0xF9 (the knight last), -22
+                      # (from 0x109), -30 (from 0x130)
+                      rec=dict(size=0x199, hp=0x197, hpmax=0x62, levels=0xF9, status=0x188, next=0x17F, items=0x143,
+                               memorized=0x1E, nmemorized=59, known=0x63, drained=0xD8, abil=0x11, abil_step=2,
+                               coins=0xEB, fx=0xE3, cl=0xF9, mu=0xFE, fi=(0xFB, 0xFC, 0xFD), fp=0xCF, lvhi=0xD6,
+                               race=0x5A, thac0=0x18C, ac=0x18D, att=0x18F, dice=(0x191, 0x193, 0x195),
+                               load=0x17D, mvbase=0xD5, str=0x11, strx=0x1D, itm=".STF", kn=0x100),
+                      fight=dict(figs=0x68D1, cells=0x6243, arena=0x6A2E, tcount=0x6A32, tlist=0x6A33, aimed=None,
+                                 ground=0x1EE4, loot=0x6B28, nspells=117, spell_stride=35, range_div=4,
+                                 clouds=(29, 27)),      # Silver Blades' (unchecked)
+                      list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools, gateway or treasures)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools, gateway, treasures or champions)" % GAME_NAME)
 if GAME_NAME == "gateway":                 # Player 237: Curse's record until a field differs
     GAMES["gateway"].setdefault("rec", dict(GAMES["curse"]["rec"]))
 if GAME_NAME == "treasures":               # Player 285: Pools' record (the saves' 510 bytes)

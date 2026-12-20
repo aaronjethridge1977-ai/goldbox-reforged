@@ -98,6 +98,17 @@ HOOKS = {
                       pollflag=0x7E26,
                       readcall=(0x86B, 0x204, 0x975, 0x30D),
                       pollread=(0x86B, 0x1B9, 0x975, 0x30D), pollread_enter=False),
+    # Player 349, Champions of Krynn (re/champions_start.img): Silver Blades' key routine, matched by its bytes (lab
+    # p349): GetKey image 0x639B = 0x614:0x25B (three far calls to it), the waiting key's ReadKey at 0x614:0x270, the
+    # blocking one at 0x614:0x2BB; the input poll 0x614:0x3C2 (image 0x6502); Crt at 0x962 (ReadKey 0x30F, seven far
+    # calls; its int 16h at 0x31B); the demo flag DS:0x4B4B (7 votes from Silver's 0x67E9), mouse/joystick 0x89CE/0x8986.
+    "champions": dict(getkey=(0x614, 0x25B, bytes.fromhex("5589e581ec0c01")),
+                      after=None,
+                      keypressed=(0x614, 0x3C2, bytes.fromhex("5589e583ec04")),
+                      biosread=(0x962, 0x31B, bytes.fromhex("32e4cd160ac0")),
+                      pollflag=0x4B4B,
+                      readcall=(0x614, 0x2BB, 0x962, 0x30F),
+                      pollread=(0x614, 0x270, 0x962, 0x30F), pollread_enter=False),
 }
 H = HOOKS[orig.GAME_NAME]
 INT16 = H.get("int16")

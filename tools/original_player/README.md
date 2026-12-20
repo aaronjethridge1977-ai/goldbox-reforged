@@ -12872,6 +12872,35 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 349 (2026-12-19): Champions of Krynn set up; Jeremy's party made (four of six MODIFIED)
+
+- Lab `~/gbr/player_lab/p349`; **the game: `$OP_LAB/krroot`**, a copy of Jeremy's GOG folder (the DAX files, START.EXE,
+  GAME.OVR, ITEMS, KRYNN.CFG, SAVE with the shipped party; his folder untouched; the Treasures precedent `tsroot`),
+  `kr.conf` (sb.conf's, C: = krroot, START.EXE). DOSBox :97.
+- **Tools: `OP_GAME=champions`** (orig.py, hooks.py, screens.py, `waits_champions.json`). START.EXE is EXEPACKed:
+  `unexepack.py` to `re/champions_start.img`. NextRand image 0xB628 (seed DS:0x43AE), DS segment 0x0BC6 (System init
+  image 0xA460, PrefixSeg 0x43A8). The DS addresses carried from Silver Blades by `p349/xmatch.py` (Player 285's
+  method; votes in orig.py). **Seen:** the party list DS:0x609A walks the six in order (next pointer at record
+  +0x17F, name, max HP +0x62 and HP +0x197 equal the sheets: 15/15, 18/18, 11, 10, 9, 6 before MODIFY); the selected
+  member DS:0x6096. The key hooks (GetKey 0x614:0x25B, the input poll 0x614:0x3C2, Crt 0x962) work: the title waits
+  at OVR:00109, horizontal menus at OVR:3b3f0, MODIFY at OVR:22c77. The default font reads every screen. Square
+  0x6D85, script id 0x8846 and the fight's tables wait for the first walk and fight.
+- **Champions' lists light a row inverse** (white ground), so opx's lit-row reading misses it: `p349/sel.py WANT KEY`
+  (Down until the row reading WANT is lit, then KEY; exact names: CLERIC is not CLERIC/FIGHTER). Vertical lists move
+  with **Down** (End does nothing). `p349/mk.sh` (create to the roll), `p349/nm.sh` (keep the roll, name, icon, save).
+- **Creation, seen** (finding for the Strategist): RACE, GENDER, CLASS (elves see the multi-classes too), GOD (clerics:
+  PALADINE MAJERE KIRI-JOLITH MISHAKAL SIRRION REORX SHINARE), ALIGNMENT (the knight: **LAWFUL GOOD only**; no order
+  screen: KNIGHT OF THE CROWN), the roll (REROLL STATS? YES NO), the name, the icon, SAVE <name>? (a .WHO file).
+  **No robe screen:** a neutral-good mage shows WHITE MAGE. The new party's .WHO bytes confirm main's map: 0x5C order
+  (knight 1), 0x5D god (Mishakal 4, Majere 2), 0x5E robe (1 White), 0x109 gender, 0x10A alignment (LG 0, NG 3).
+- **MODIFY** (ADD SUBTRACT KEEP EXIT): Down walks STR INT WIS DEX CON CHA, **then the name** (a letter key there types
+  into it: ADD's 'a' does), Return to HP, then STR. **Elves take DEX 19; a female elf's STR stops at 16;** humans DEX
+  18. STR above 18 steps one percent a press to 18(00). HP max: knight 1 = 28, fighter 2 = 28, White mage 2 (LUNA) 12
+  (the books' dice at their top plus CON). Long runs of keys in one k.py call lost keys (a 120-key call did 36): 18 a call.
+- **Done:** LUNA TICK 16/18/18/19/18/18 HP 12; SIR LOIN 18(00)/18/18/18/18/18 HP 28; AXEL GREASE 18(00)/18/18/18/18/18
+  HP 28. **Not yet:** BAND AIDA, BOO BEGONE, MOONSHINE (wrapped at the context line). Saved at the party menu,
+  **slot B**, kept as `p349/saves/kr349_creation_B`. Then: the gear, the spells, BEGIN ADVENTURING (the word).
+
 ## Player 347 (2026-12-19): Treasures WON: the finale's two halves and the ending (NEW_ECL 51)
 
 - Lab `~/gbr/player_lab/p347` (p346's, sed). Planner `p347/plan_finale.md` (S2+S3, then S5+S4); fight folders `p347/f1` (half 1:
