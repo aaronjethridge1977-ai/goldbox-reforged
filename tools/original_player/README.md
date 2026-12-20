@@ -12985,7 +12985,7 @@ open
   6 zombies (9 HP AC 8). LUNA's MM reached him at range 9+ (20 -> 15); BOO stepped to 29,13 (closing the line); fight.py
   `TURN/.../HOLD` for the clerics (TURN is in the clerics' menu with undead on the field: zombies turned), MMs on the
   curate, fighters HOLD; the curate came to 27,12 and died; MELEE finished it. BAND 12/25. 10 Arrows + potion to SIR.
-- **Copy protection at SAVE (again):** WORD 1 after "USING MENUS" (RULE BOOK, PAGE 1) = ALL. sv.sh doesn't see the
+- **Copy protection at SAVE (again):** WORD 1 after "USING MENUS" (RULE BOOK, PAGE 1): the word is in .lab. sv.sh doesn't see the
   prompt: its keys went into the answer (and the slot's copy was stale: check the SAVGAM file's time).
 - Slots: G B5 door; H 12,6 rested after B5 (06:58 day 8); I B8 door (10,2); J B9 door (8,2); **A 12,6 after B9, not
   rested, 16:39 day 8** (`kr360_b9_won_A`). Next: B10 (catacombs) after training at the outpost (Cluebook).
@@ -13094,7 +13094,7 @@ open
 - **Healing:** members at 0 HP (status unconscious) don't heal by REST and can't memorize; a camp CLW raises them
   (SIR 0 to 14, BOO 0 to 7). 5 hours of rest gave no natural HP. **Picks left pending when camp is left are lost** (again:
   the clerics' picks made at 3,9 were gone at A9: REST TIME 0:00).
-- **Copy protection at SAVE varies:** this time WORD 5 after "BEFORE YOU PLAY" (RULE BOOK, PAGE 1) = PROTECTION.
+- **Copy protection at SAVE varies:** this time WORD 5 after "BEFORE YOU PLAY" (RULE BOOK, PAGE 1): the word is in .lab.
 - **The door at 3,9 S:** walk.py's step shows 'LOCKED. BASH PICK EXIT' (a bare Up key showed nothing); BASH opened it
   on the first try. 3,10 and 3,11 are a dead end (no way on to A9). **Unguarded walks** (no --avoid, my error) crossed
   7,9 7,12 5,11 6,12 7,6 1,8 0,8 with no event; **A17's trap was sprung silently** (walk.py counted no text, no HP lost)
@@ -13159,7 +13159,7 @@ open
 - **Memorizing:** a cast spell is not re-queued: REST TIME shows 0:00 until MAGIC MEMORIZE picks the spells again
   (CHOOSE SPELL m on the row, e, e, YES). **Only slots A-J.**
 - **Copy protection at SAVE:** 'WHAT IS WORD # 8 AFTER THE HEADING "BEGINNING TO PLAY" (RULE BOOK, PAGE 2)?':
-  LOAD (Manual.pdf p.2). BackSpace clears a stray key; then the slot list.
+  the word is in .lab. BackSpace clears a stray key; then the slot list.
 - **A4** (1,13): LEAVE doesn't escape: 10 giant rats came (no zombies); LUNA's Sleep took 7. **A9** (door at 0,11 E,
   LOCKED: BASH): a cleric C3 (12 HP, AC 3) behind 5 skeletons (4 HP); plan `p352/plan_a9.md` (fresh planner): Sleep
   aimed at the cleric's square (30,14), BOO TURN (all 4 left turned and left the field), BAND killed the sleeping
