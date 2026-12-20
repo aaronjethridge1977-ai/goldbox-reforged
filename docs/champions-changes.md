@@ -58,7 +58,7 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 
 ### Built (main chat 273, 2026-12-20)
 
-No code change. Along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves, laid over
+One content change (game.json `loot`, below). Along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves, laid over
 klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`, the saves `pS`, `pE`, `pH`):
 - **Jelek's safehouse** (the Player's p379 G after F7, 10,14, its square poked to 14,1 W: `pS`): W to 13,1, N: LOCKED.
   BASH PICK EXIT; PICK: YOU ARE GREETED BY A LARGE MAN ... FOLLOW ME PLEASE.; DO YOU FOLLOW HIM? NO YES; YES: 'FOLLOW
@@ -76,6 +76,15 @@ klab's and eng's slots and put back (lab `krynn/klab/tr273`: `prev*`, `engprev*`
   MOONSHINE's darts 1, LUNA 0 (`auto36/a*.png`, `text.txt`). CONTINUE BATTLE once every dragon is dying in both;
   the original's NO: THE PARTY HAS WON. EACH CHARACTER RECEIVES 1720 EXPERIENCE POINTS. (ours' end not reached:
   the fight runs long).
+- **The Tomb's spirit** (the Player's p384 H, the crypt won, 12,15 S: `pH2`): E to 13,15: ANOTHER SPECTRAL MINION
+  APPEARS ... THAT I MIGHT REST IN PEACE.' equal (the spirit's picture animates: ours equals one of the original's two
+  frames); THE PARTY HAS FOUND TREASURE! EACH CHARACTER RECEIVES 200 EXPERIENCE POINTS. equal to the pixel. **Fixed
+  (content):** the treasure menu's picture is the chest, **PIC 60** (as Silver Blades'), not Pool's 1 (in Champions a
+  draconian; seen twice: `sp/o3`, after the dragons' fight `h_e2`; the PIC blocks: `pic_sheet.png`, from
+  `picdump/picdump.gd`); **Enter at VIEW TAKE POOL EXIT takes the lit word** (VIEW: `o3` to `o4`, `h_e2` to `h_e3`);
+  the item list as Curse's: no LOOT title, from row 1 (`q3`; Enter there took the lit SOLAMNIC PLATE, `q4`, ours the
+  same already). game.json `loot` {picture 60, enter_takes_lit, title "", first_row 1, rows 22}; ours now equal to the
+  pixel at each (`x2`, `x3`, `y3`, `y4`, `z3`, `z4`). TAKE: MONEY ITEMS EXIT not seen (no coins there).
 - [4CF8] (THE THIEF GASPS vs Mysellia's offer): no frame this run.
 
 ### Built (main chat 272, 2026-12-20)
