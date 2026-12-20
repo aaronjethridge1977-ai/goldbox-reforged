@@ -12872,7 +12872,7 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
-## Player 361 (2026-12-20): Champions: trained at the first outpost; B10 (the catacombs)
+## Player 361 (2026-12-20): Champions: trained at the first outpost; B10 into the catacombs; C2 won
 
 - Lab `~/gbr/player_lab/p361` (p360's tools, sed). New: `fl.sh "PLAN" LOG` (fight.py in a loop; at a turn it
   can't match it presses DONE, GUARD). **fight.py wants the members' full names** ('SIR LOIN=MELEE'; 'SIR=MELEE'
@@ -12887,6 +12887,22 @@ open
   (White 4 at 20,000). **KNIGHT CHANGE CLASSES, SIR, Sword: 'SIR LOIN IS TOO INEXPERIENCED.'** at knight 3 with
   10,625 XP (on the board to the Lead: Jeremy's 'Sword at 3' needs more than the level).
 - Inn: camp, memorize, REST 5:30, FIX healed BAND to full. **Slot C `kr361_outpost_trained_C`** (20:20).
+
+- **Back and down:** Right Up Up to Throtl, walk.py to 7,6, E into the temple (8,6), walk.py to 9,1, slot D
+  `kr361_b10_door_D`. **B10 is the door in 9,0's N wall** (the Cluebook's temple map): at 9,0 face N, step: 'YOU'VE
+  ENTERED THE DARK, BEFOULED CATACOMBS OF THROTL' (no fight); the catacombs are map block 0x22, the party at **0,0**
+  facing E (row 15 shows no square there: where.py). **C2 is 1,0, the next step E.** The Cluebook's map:
+  `p361/cb/catz-08.png` (PDF page 8; no coordinates printed: 1 = 0,0).
+- **C2 door (slot E `kr361_c2_door_E`, 13:44):** FIX had memorized cures in every free 1st-level slot; spent them in
+  camp, memorized PfE (BAND 4, BOO 2), REST 5:00 at 0,0 undisturbed; PfE on all six, BAND's Bless, step E.
+- **C2 won** (fresh planner `p361/c2/plan_c2.md`, field `c2/field.md`): 7 warriors (F3 18 HP AC 3) + 2 black-robe mages
+  (M3 9 HP), mixed with ours. AXEL DELAY; SIR missed mage I; **LUNA Sleep 28,11: I, B, G asleep (fx 53)**; MOONSHINE
+  Sleep 29,14: **only 2 of the 5** in the box (mage H and two warriors stayed awake; E had moved); BOO's Hold (aim opened
+  on BAND's turn): D, A, E held (fx 52); **BOO's pick at H 30,14 refused** (from 24,12); BAND's Hold on H + 2 sleepers:
+  H saved. `fl2.sh` mop-up (fight.py melee, LUNA's MM by castat): won, BOO 30/33. Loot: darts (15) left on the floor
+  (the wrap line), plain arms. **Slot F `kr361_c2_won_F`: catacombs 1,0, camp, 13:50.**
+- Arrow keys alone didn't step or turn on the walking screen at 9,1 and 0,0 (row 15 unchanged); walk.py's steps and a
+  Left at 9,0 worked. Next: walk to C6 (Cluebook room 6, the second strip's W end), rest there (unlimited), then C3-C5.
 
 ## Player 360 (2026-12-20): Champions: B5 won (try 4, a fresh planner's plan), B8 and B9 won
 
