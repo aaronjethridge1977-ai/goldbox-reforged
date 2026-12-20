@@ -106,3 +106,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T14:36:35-05:00	p382	champions	start	second outpost	trained BAND, BOO C6; others not due	28
 2026-12-20T14:56:48-05:00	p382	champions	won	overland-2,2	hill giant + 7 goblins (random, overland 2,2); AUTO; nobody hurt; 488 XP each	29
 2026-12-20T14:56:48-05:00	p382	champions	start	Tomb (G)	overland 11,3; entered 7,7; honor and fear passed (money given, the +5 given up, SIR through 3 rings); slot D at 7,7	29
+2026-12-20T15:07:45-05:00	p383	champions	start	G Tomb: Test of Battle	from slot D, 7,7	29
+2026-12-20T15:09:18-05:00	p383	champions	won	Tomb 30 skeletal knights	4 x mon 55 (30 HP, AC 2, THAC0 13, 1d8+6); the game's AUTO (left on from p382) won it in 15 s, nobody hit; roof took ~half max HP first; 4 long swords left	29
+2026-12-20T15:15:24-05:00	p383	champions	won	Tomb 33 vermin	8 centipedes, 3 mobats, 8 rats; AUTO; SIR -5 AXEL -9	29
+2026-12-20T15:27:31-05:00	p383	champions	won	Tomb 36 undead dragons	4 x mon 56 (40 HP AC 0 THAC0 12, 2x2); planner plan_36: 2 Fireballs (25,9 27,9), MMs, maces; nobody hurt; Test of Battle passed [4C9A]=3	29
