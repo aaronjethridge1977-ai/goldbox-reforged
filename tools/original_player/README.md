@@ -12872,6 +12872,27 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 372 (2026-12-20): Champions, Gargath: D15 (the Keep's gate) lost once, won (2nd try)
+
+- Lab `~/gbr/player_lab/p372` (p371's, sed). New: `pfe.sh CASTER ROW [TARGETROW]` (camp cast: light ROW, target the
+  party row, cast); `fight1.py` (fight.py + `OP_ONE_PICK`: a trial; it loops in Champions, don't use). Fight folder
+  `p372/d15` (brief/brief2, field, foes, `plan_d15.md`, `plan2_d15.md`, `g_loss1.txt`, g1.log, h.log).
+- CAST lists at H were full for all four casters (BAND: Bless, Charm, PfE, CLW x3, Hold x3, Silence as SPECIAL/1st/2nd).
+- **D15's foes in memory:** 4 kapaks, 3 baaz, **4 evil fighters** (not thaumaturgists), 2 elvish rogues (F5/MU5:
+  Charm Person, MM, Stinking Cloud). Start: ours at x 27-31 of a 4-high corridor (y 11-14), foes at x 17-22.
+- **Try 1 lost** (`g_loss1.txt`): the plan's `HOLD` item ran AXEL and SIR 4 squares into the foes; Holds aimed at
+  rogues 12-13 squares off were wasted; AXEL fell to dying, SIR was paralysed by a kapak and slain helpless.
+- **Try 2 won** (`plan2_d15.md`, S6): AXEL 28,12, SIR 28,13, BAND 28,14 (the neck: 28,11 and 28,15 are wall); MMs on
+  the rogues; Holds held 2 fighters, then a rogue and a fighter (castat --aim per pick: 24,13 / 22,14 / 27,13); BOO's
+  Silence on the far rogue; MOONSHINE's clouds at 26,13 twice. A held rogue came free and clouded AXEL, who was slain
+  helpless to dying; MOONSHINE stepped beside him and BANDAGEd him. Foes surrendered (CONTINUE BATTLE: NO). 572 XP
+  each, 55 steel; banded mail, two-handed and long swords, shields left. Camp CLW x5: AXEL 36/61.
+- **Seen:** Hold multi-pick works (three texts, one HELD); EXIT after one pick asks ABORT SPELL?, after two it casts.
+  Hold reach under 13. Cloud reach from 29,14: 26,11 and 26,12 refused (from 29,12, 26,13 is fine). Silence 15'
+  moves with the foe. castat says "did not take" for a delayed cast that did start (write the pending by hand).
+- **Slots:** G D15 won (4,0, 02:32; clerics' Holds, cures spent; mages' clouds: LUNA 2 left); H D15's door; E D14
+  won. DOSBox :97 pid 3666241 at G.
+
 ## Player 371 (2026-12-20): Champions, Gargath: D14 won (1st try); two wandering bands won
 
 - Lab `~/gbr/player_lab/p371` (p370's, sed). New: `white.py` (which party name is drawn white: the camp's spell target).
