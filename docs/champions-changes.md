@@ -101,8 +101,11 @@ lab only), not `content/krynn/` as item 1 said: Death Knights and Dark Queen are
   TITHE TO THE KNIGHTHOOD."); another knight with 20 steel or more (0xC3) gives all but 20 ("... DONATES HIS MONEY TO
   THE KNIGHTHOOD."); HIS or HER by 0xD6. ecl.json `window_game` gives those window reads the member's own record bytes
   (0x5C, 0x100, 0x109): **equal to the pixel** then (ours skipped the tithe: the reads gave 0).
-- **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' turning, the
-  temple's prices, the hall's petition page.
+- **The moons turn** (`GameClock._moons_turn`, game.json moons `days`, `day_cells`): at each new day a moon's count
+  goes up and at its phase's length (9, 2, 7) back to 0 with the phase turned; the research's 41 rested days (klab
+  `days/`) follow it step for step (d08 to d09 no day passed: the oddity above).
+- **Next along the Player's route:** the creator (god, order, robe), the caravan fight (Combat), the moons' bonus
+  spells (Combat), the temple's prices, the hall's petition page.
 
 ## 1. Data files and formats
 
