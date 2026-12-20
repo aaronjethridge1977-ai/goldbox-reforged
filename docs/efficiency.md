@@ -256,3 +256,23 @@ after 1.9 / 2.5 s: not slower. Not installed: Player 357 was live (the Lead's pr
   bin/godot is): diffcheck passes ours `--time-scale=400` after `--fast` (not to the 2 `paced` checks); one full run
   to confirm, then adopt. Expected full set ~9.4 -> ~4.4 h serial, 2.3 -> ~1.1 h at 4 jobs alone. Next, main's code:
   statediff inside ours' process (-3 s a check, ~1 h serial); and stop the idle DOSBoxes (2.2 cores).
+
+## 8. Champions after the install; short plan names; the gate at --time-scale=400 (Coach 29, 2026-12-20)
+
+**Champions, before/after the install** (shared_next installed 00:28, before Player 359; `coach3/c26/menusplit.py N`):
+- Before (#349-355): menus/keys 47-69 % of a run's units, 71-153 turns, nearly all `k.py` key by key; fight.py never.
+- After (#359-361): **34 / 32 / 45 %**, 38 / 63 / 86 turns. **fight.py now plays the fights** (#360's B5 mop-up,
+  #361's hobgoblin patrol: 37 turns in one call). go.py: once (#359); never named in the posts (#360-362: 0 mentions).
+- What's left: camp menus by `k.py e`/`k.py -` chains (exits, memorize, rest: 10-16 `k.py e` a run), saves by hand
+  (#361: 3-4 calls a save, 3 saves), overland steps one key and one look a call (a new place: fair).
+- Fixed in shared_next: fight.py's plan takes a member's first word (#361 lost 3 turns: `SIR=MELEE` 'no such member'
+  twice, then a wrapper script, then full names). save.py works on Champions as it is (tested: 4 s, one call).
+- The rest is the posts: the Player's opening post names neither go.py nor save.py; request on the board (to player).
+
+**Backlog:** Player 338's Haste at a member (done, see the README); walk.py's set-fight squares on Champions need the
+Krynn square byte first (coach-backlog.md).
+
+**Stopwatch** (fight, same stop only, 'HALDOR's MELEE would walk him alone'): before 2.4 s, after 2.1 / 2.1 s: not
+slower.
+
+**Local model:** none: the remaining Champions menu work is one go.py call a walk, no model turns needed.
