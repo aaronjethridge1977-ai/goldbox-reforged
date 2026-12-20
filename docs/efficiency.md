@@ -261,12 +261,13 @@ after 1.9 / 2.5 s: not slower. Not installed: Player 357 was live (the Lead's pr
 
 **Champions, before/after the install** (shared_next installed 00:28, before Player 359; `coach3/c26/menusplit.py N`):
 - Before (#349-355): menus/keys 47-69 % of a run's units, 71-153 turns, nearly all `k.py` key by key; fight.py never.
-- After (#359-361): **34 / 32 / 45 %**, 38 / 63 / 86 turns. **fight.py now plays the fights** (#360's B5 mop-up,
+- After (#359-363): **34 / 32 / 45 / 29 / 34 %** (mean 35 %), 38 / 63 / 86 / 58 / 55 turns. **fight.py now plays the fights** (#360's B5 mop-up,
   #361's hobgoblin patrol: 37 turns in one call). go.py: once (#359); never named in the posts (#360-362: 0 mentions).
 - What's left: camp menus by `k.py e`/`k.py -` chains (exits, memorize, rest: 10-16 `k.py e` a run), saves by hand
   (#361: 3-4 calls a save, 3 saves), overland steps one key and one look a call (a new place: fair).
 - Fixed in shared_next: fight.py's plan takes a member's first word (#361 lost 3 turns: `SIR=MELEE` 'no such member'
   twice, then a wrapper script, then full names). save.py works on Champions as it is (tested: 4 s, one call).
+- **Installed 03:07** (between Players 363 and 364): fight.py's short names, Haste at a member.
 - The rest is the posts: the Player's opening post names neither go.py nor save.py; request on the board (to player).
 
 **Backlog:** Player 338's Haste at a member (done, see the README); walk.py's set-fight squares on Champions need the
@@ -274,5 +275,18 @@ Krynn square byte first (coach-backlog.md).
 
 **Stopwatch** (fight, same stop only, 'HALDOR's MELEE would walk him alone'): before 2.4 s, after 2.1 / 2.1 s: not
 slower.
+
+**The gate at --time-scale=400** (the Lead's yes, 00:09, on the condition: one full set compared check by check
+with the last full run at scale 1; any check that differs stays at 1):
+- `~/gbr/checks/diffcheck.next.sh` (a copy; 9 lines differ): ours gets `--time-scale=$DIFFCHECK_SCALE` (default 400)
+  after `--fast`; not a paced check, not a check named first on a line of `~/gbr/checks/scale1.txt`;
+  `DIFFCHECK_SCALE=1` runs everything as before; `DIFFCHECK_PROFILE` / `DIFFCHECK_RES` for a run kept apart (tested:
+  the switch reaches ours at 400 and not at 1; checks 1-2 MATCH).
+- The baseline: the watcher's full run at scale 1 (835979f8, 01:3x-~04:10), every check's result line copied as it
+  came. The 400 run: the same commit (`git archive`), 3 jobs, its profiles apart; started 02:58, ~13 checks a minute
+  while the baseline's long Curse checks ran beside it; at 03:12 191 compared, **191 the same**.
+- `coach3/c29/gate/finish.sh` (detached) waits for both, compares (`compare.py`: the same line, timings aside),
+  puts any differing check in `scale1.txt`, and moves the copy over diffcheck.sh in one step: only if the 400 run
+  has every sealed check and diffcheck.sh is still the one the copy was made from. Result: `coach3/c29/gate/result.txt`.
 
 **Local model:** none: the remaining Champions menu work is one go.py call a walk, no model turns needed.
