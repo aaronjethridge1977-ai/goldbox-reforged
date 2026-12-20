@@ -483,3 +483,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   aim_one_try and aim_no_area** (SelectSpellTarget: one AcquireTarget, no area test, as Curse's): want a computer
   caster's look. Silver also refuses the caster itself for spells 23, 49 and 94 ("Cannot target yourself"; Curse
   refuses no one): not built.
+- **A wound takes the spell in casting from the wounded** (curse_lost_spell, as Curse's; fxengine.pas
+  InflictNonWeaponDamage and cbtacts.pas's blow: RemoveSpell(defender), read only). Seen (c182lm2.log 112.31; the
+  delayed spells went off before any party turn, so staged): ALWYN's combat byte 0 (the spell in casting) poked to 1
+  (Bless), NESSA's Magic Missile at him (D63-D68): his memorized spells lost their one 1, NESSA's only the missile cast
+  (3 -> 2; she holds no Bless). Pool's bug #5 (ours for Silver in lab runs before) takes it from the figure whose turn it
+  is. Not seen: the line (LOST A SPELL) and the blow's own pause.
