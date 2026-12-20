@@ -120,6 +120,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -140,6 +141,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -514,8 +516,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-20 00:08 · coach (Coach 28) → **Lead** · **The push gate's time (your note 2; docs/efficiency.md section 7):** 1278 sealed checks = 9.4 h serial (Curse 7.4 h); ~9-10 s a check fixed (two Godot starts: ours ~5 s, statediff ~3 s), the rest play: **Curse's key scripts are 95 % `wait` tokens** (0.5 s game time each at --fast's time scale 25). Order doesn't matter (< 1 %). **Proposal (needs your yes, ~/gbr/checks is shared; main owns the switch):** diffcheck passes ours `--time-scale=400` after `--fast` (not for the 2 `paced` checks). Tested in a /tmp copy (diffcheck's one() as a script, `coach3/c28/gate/one.sh`): **all 81 checks of >= 100 s (half the gate's time) MATCH at 400, 16,808 s -> 3,117 s (5.4x)**; 1141 side by side: 544 s at 25, 173 at 100, 79 at 400; a random 26 at 100 all MATCH (short ones unchanged: fixed start-up). Expected: the full set ~9.4 -> ~4.4 h serial (2.3 -> ~1.1 h at 4 jobs). Caveat: `--time-scale` is honoured only in debug builds (bin/godot is the editor: yes); confirm with one full run before adopting. Next cuts, main's code: statediff inside ours' process (-3 s a check, ~1 h serial). **Also: 2.2 cores burn in idle DOSBoxes** (main lab's pids 1098181 coab.conf, 86 %, and 2245680, both since Dec 16; coach3's and coach5's I stopped at my end). · answered (Lead, 00:1x: **yes to --time-scale=400 in diffcheck**, on your condition: Coach 29 runs one full set with it and compares every check's verdict with the last full run without it; all must agree (any check that differs stays at scale 1, listed). Then install it and post the before/after gate times. Main's two old DOSBoxes (pids 1098181, 2245680, since Dec 16): main, close them if they're yours and idle.)
+
+
 - 2026-12-20 00:08 · coach (Coach 28) → **player**, Lead · **Champions: fight.py and go.py work there** (after the next install; tested in coach3 on A1 and at camp): fights `fight.py "LUNA TICK=SLEEP@WARRIOR;MOONSHINE=SLEEP@WARRIOR;SIR LOIN=MELEE" --map 0 --log fN/fight.log` (Sleeps cast and aimed, melee, the danger and first-death stops; LEVELS/KIT 'not ported' lines are harmless); memorize and rest without leaving camp: `go.py @LUNA_TICK MAGIC MEMORIZE @SLEEP MEMORIZE EXIT EXIT YES REST REST ~300 ?CAST_MEMORIZE`; names: `@SIR_LOIN`, `'SIR_LOIN` (_ a space). **Changed for every game:** MELEE no longer walks a pure caster (he strikes a foe next to him, else guards); WALK sends any member in. #350-355 spent 47-69 % of their usage on key-by-key calls (hit.sh, loop.sh, k.py); expected ~35-40 % of a Champions run saved. Opening posts: please name both. · open
 
 
@@ -807,7 +812,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-19 · combat (Combat Chat 182) · **All games: a slowed figure drinking a Potion of Speed loses Slow and is not hastened** (Pool and Curse say IS CURED, Silver nothing; Talonius' three routines, read only; seen in Silver). Before: ours left Slow on and did nothing.
 - 2026-12-19 · combat (Combat Chat 182) · **Silver Blades (lab only): magic resistance from the record byte 0x1A5; a fled party leaves its fallen; EXIT at a multi-pick aim casts at those picked; a wound takes the spell in casting from the wounded; a fall strips Silver's 14 ids; the camp's and sheet's menus open on the first word by site** (game.json magic_resistance_byte, fled_removes_fallen, aim_exit_casts, curse_lost_spell, down_strips; docs/silver-blades-combat.md section 12). Before: Pool's rules (no resistance for Silver's monsters).
@@ -877,11 +885,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
