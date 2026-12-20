@@ -12872,6 +12872,33 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 356 (2026-12-19): Champions: A11 won, Caramon freed (A13), A5 won: the key
+
+- Lab `~/gbr/player_lab/p356` (p355's tools, sed). New: `walls.py X0 Y0 X1 Y1` (each square's wall codes and passable
+  sides from the live map). **The map's info bytes give the Cluebook's areas:** `walk.load_map()[2]`, low 6 bits = the
+  Cluebook number (0x89 A9 at 1,11 and 0,3; 0x8b A11 at 8-10,10-11; 0x85 A5 at 0-2,13-15; 0x82 A2; 0x8a A10). Not all
+  match (A13's room 6,10-6,11 reads 0x80/0x97). Use it to find a trigger room, then walls.py for its doors.
+- **Slots are A-J only** (SAVE K: no file). Lab copies keep the old ones; slots F and G were reused.
+- **A11 (won, no damage, +67 each):** triggered on stepping from 10,9 S into 10,10: 'SOME CLERICS AND HOBGOBLINS ATTACK'
+  (ATTACK/LEAVE); the field starts **in contact** (8 hobgoblins in rows 13-14 under our row 12; clerics at 26,14 and
+  30,14). Plan `p356/plan_a11.md` (fresh planner): LUNA Sleep at 29,14, MOONSHINE Sleep at 26,14 (both aims in row 14,
+  so row 12 stays outside the 3x3): both clerics and 6 hobgoblins asleep; one hobgoblin resisted. Clerics killed first.
+- **A13 (6,11, no fight):** 'YOU SEE A CHAINED FIGURE' at 6,10; Caramon at 6,11: journal 73 and 9, Maya; Caramon: the
+  cleric with the key is in the SW corner; the temple doors glow in the corridors bordering the NE quadrant.
+  **+3,000 XP each; the kender and Larcent leave.** A9 now: 'WALLS COVERED IN FROST, FROZEN BODIES'.
+- **A5 (0,13 from 0,12 S; won, no deaths, SIR 21/28):** 'A CLERIC SPOTS YOU ... ORDERS HIS UNDEAD MINIONS TO ATTACK'. EVIL
+  CURATE C5 20 HP AC 3 at 28,15 behind 8 skeletons (4 HP) and 2 zombies (9 HP), all in contact. Plan `p356/plan_a5.md`.
+  BOO's TURN: nothing; LUNA's and MOONSHINE's MMs: 20 to 12; **BAND's TURN (cleric 1) routed all 9 undead (status 3)**;
+  BAND's Charm Person took the curate (fx 11; attacking him asks ATTACK ALLY). Turned undead and a charmed curate:
+  the game asks CONTINUE BATTLE; NO ended it, the curate's gear in the pile and **'YOU FIND A KEY IN THE CLERIC'S
+  ROBES'** after the treasure. Deviation from the plan: BOO turned instead of Silence 15' (at A18 Silence went off with
+  no aim, possibly on the caster: it would have silenced both mages beside her). Open: where Silence centres.
+- castat.py needs the spell's name with spaces ('MAGIC MISSILE', not MAGIC_MISSILE); campcast.py doesn't find Krynn's
+  special-slot Bless. foes.py needs `. p356/env.sh` (OP_GAME) in the same shell, else 'START.EXE's code not found'.
+- Slots: H after A11 (10,10); I 5,10 (A13's door); J 6,11 after Caramon; F 0,12 (A5's door, rested); **G A9 1,11 after
+  A5 with the key, 20:26 day 5** (`kr356_a5_won_G`): spells partly spent (mages: Sleep only; BAND CLW x3 + Bless + Remove
+  Curse; BOO all), SIR 21/28.
+
 ## Player 355 (2026-12-19): Champions: healed, A9 rested, A18 won (no damage)
 
 - Lab `~/gbr/player_lab/p355` (p354's tools, sed). New: `rt.py X Y [AVOID...] [--from x,y] [--sp 5,10]` (walk.py's
