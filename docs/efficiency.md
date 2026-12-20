@@ -290,3 +290,37 @@ with the last full run at scale 1; any check that differs stays at 1):
   has every sealed check and diffcheck.sh is still the one the copy was made from. Result: `coach3/c29/gate/result.txt`.
 
 **Local model:** none: the remaining Champions menu work is one go.py call a walk, no model turns needed.
+
+## 9. The gate's timed checks; Champions' cloud, step map and menus (Coach 30, 2026-12-20)
+
+**Why finish.sh's scale1.txt didn't land** (the Lead's 05:10): its line 23 was `cat scale1.txt scale1.new >
+scale1.txt.new && mv ...`; scale1.txt didn't exist yet, so cat exited 1 (its message thrown away) after writing the
+file, the `&&` skipped the mv, and ADOPTED was written regardless. Next swaps use `coach3/c30/gate/swap.sh FILE BASE
+NEW`: refuses if FILE changed since BASE, moves in one step, then compares FILE with NEW and says SWAPPED or FAILED.
+
+**Checks 477/478/479/488 at 400: timing in the checks, not ours.** All four use `timed=` keys, which main.gd sends at
+their recorded wall-clock times (`Time.get_ticks_msec`), while the game runs 400 times faster: the party is further on
+when a key lands (0,15 E vs N; wilderness x 5 vs 4; the clock). 11 sealed checks use `timed=` (477-483, 485, 488-490);
+7 matched at 400 by luck. **diffcheck.sh (swapped 06:52, tested 13/13: the 11 and checks 5, 9) runs any check whose
+keys hold `timed=` at scale 1**, as a paced one; scale1.txt keeps its four lines (harmless). The scale-1 vs 400 time:
+the watcher's run started 03:58 is still the old script; `coach3/c30/gate/timing.sh` (detached) writes the first two
+runs after it to `timing.txt`; the scale-1 runs before: 7624-11745 s (last three 9814, 8345, 9288). The 400 run on
+835979f8 beside the watcher: 7346 s with 3 jobs.
+
+**Champions after 03:07 (#364-368):** menus/keys **37 / 36 / 46 / 39 / 39 %** (mean 39 %; #359-363 35 %). fight.py
+plays every fight; first names from #366 (#364-365 full names: #364 began at the install). Saves: the Players' own
+one-call `sv.sh` (it also stops at Champions' copy-protection word): as good as save.py. go.py: twice in five runs;
+the opening posts (#365-369) name sv.sh, never go.py nor save.py. What's left is memorizing member by member (`Down m m`,
+`e y e`: 10-21 `k.py e` a run) and screen reads (`k.py -`). Next: one call to memorize a plan for every caster.
+
+**Player 368's AXEL in our cloud:** Champions' ground table is Gateway's (ids 27-31 -> tiles 35-39, read live in
+coach3), so its Stinking Cloud is id 30; terrain.py used Pools' ids on Champions (30 = a corpse), and MELEE's no-cloud
+path never saw the cloud. Fixed in shared_next (README 'Coach 30').
+
+**Champions' step map:** Champions keeps script variables in four zones (4B00-4EFF, 7C00-7FFF, 7A00-7BFF, script code
+8000-); from C04B the engine serves the party's position (x, y, facing, wall ahead, event): no memory, hence 0,56.
+`opx.var()` reads them all (live: 7,15 at 7,15). steps_champions.json built (ECL1-3); walk.py now routes round the
+squares that still fight with the live values (Throtl, slot J: 31 of 49; 4 of Player 361's 14 avoid squares, his
+state being later). Live: 7,15 -> 9,12 in 23 steps round them.
+
+**Local model:** none: the jobs here are lookups and one-call tools, no text to judge.
