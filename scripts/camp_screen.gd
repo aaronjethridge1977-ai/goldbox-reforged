@@ -1712,7 +1712,7 @@ func _flame(hot: bool) -> void:
 	var minutes := SpellCaster.special_duration(spells, _cast_id, lvl, _rng2, false)
 	SpellCaster.add_spell_affect(_caster, SpecialAffects.CURSE_HOT_SHIELD if hot else SpecialAffects.CURSE_COLD_SHIELD,
 		_cast_id, minutes, 0)
-	SpellCaster.add_spell_affect(_caster, SpecialAffects.CURSE_ZAP, _cast_id, minutes, 0)
+	SpellCaster.add_spell_affect(_caster, SpecialAffects.zap_id(), _cast_id, minutes, 0)
 	if hot:
 		_mode = "flame_said"
 		_say_name(_caster.name, "IS PROTECTED")

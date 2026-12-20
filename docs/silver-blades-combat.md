@@ -495,3 +495,22 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   combat182/downloop.sh): he went down (status 5) holding [7, 54]: 21 stripped, Pool's 7 and 54 kept. Before: Pool's
   list (7, 11, 30-32, 51-54, 58, 59, 74, 75, 95, 98, 137). As Curse's in ours: every copy of an id goes (the routine
   removes one), and only the hammer's end runs (Silver's 107 berserk and 111 fear ends are not run).
+
+## 13. Combat Chat 183 (2026-12-19): Fire Shield
+
+- **Fire Shield (85) as Curse's, with Silver's own zap id** (game.json fire_shield_id 85, zap_effect 112,
+  zap_needs_damage, effects_own curse_ids [50, 54]; Talonius' Silver Blades magic.pas SpellFireShield, effhndlr.pas
+  EffFireVulnerable, EffColdVulnerable, EffZapAttacker, read only). FLAME TYPE: HOT COLD; hot adds 50 (IS PROTECTED),
+  cold 54 (no line), either one 112 (Curse's 143), all for 2 + the caster level, strength 0. 50 and 54 run Curse's rules
+  (conditions 12 and 20) and 112 Curse's zap (condition 5, last), except that a doubled damage of 0 (a byte) zaps and
+  prints nothing. Ours holds 50 and 54 as Curse's (0x100 + id) and 112 as 0x200 + 112: the low byte is the original's,
+  so the save writes them back unchanged (original_save.gd untouched). Before: no Fire Shield in Silver, and a loaded 50
+  ran Pool's disease (0x32), 112 Pool's fire immunity (0x70).
+  Seen (combat177/olab, save J's commander fight, spell.sh SP=85; strace c183scf1.log): NESSA (magic-user 11) CAST FIRE
+  SHIELD: BEGINS CASTING / CASTS A SPELL / FLAME TYPE: HOT COLD (88.41), H: NESSA / IS PROTECTED (93.01); her effects
+  (50, 12, 0) and (112, 12, 0) (12: one minute gone in the fight, as Curse's 11 at level 10 in Combat 126 against its
+  camp's 12). The two records moved onto KELVAN (112) and GARRET (50 relabelled 112) with movefx.py: a BC VETERAN's
+  blow on GARRET, d8 7 (D363): BC VETERAN TAKES 14 POINTS OF DAMAGE FROM MAGIC (203.65); a trooper's 6 on KELVAN: BC
+  TROOPER TAKES 12 POINTS OF DAMAGE FROM MAGIC (236.35), before its blow's line. The strace doesn't catch GETS ZAPPED
+  (Curse's seen in Combat 117). Ours (combat183/proj fs183.gd): [0x136, 0x270] for 13; a blow of 7: GETS ZAPPED, 14; 0
+  and 128: nothing; .SPC records 50, 112, 54 load as 0x132, 0x270, 0x136 and write back 50, 112, 54.
