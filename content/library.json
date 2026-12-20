@@ -1,7 +1,7 @@
 {
 	"_about": "The launcher's list of Gold Box titles ours can't play yet (docs/launcher.md; main chat 183): title, series, year, shown as Not yet supported. A supported game is listed from its own content/<id>/game.json instead (its title, series, year, folder, marker). A title given a marker here (a file only its copies have) shows Found, not yet supported when its folder is found; Silver Blades has its game.json's (SOUND.DAX, not GEO4.DAX; main chat 254, P161: shown under Your games as Found · Coming soon).",
 	"titles": [
-		{"id": "silver", "title": "SECRET OF THE SILVER BLADES", "series": "Forgotten Realms", "year": 1990, "marker": "SOUND.DAX", "marker_not": "GEO4.DAX"},
+		{"id": "silver", "title": "SECRET OF THE SILVER BLADES", "series": "Forgotten Realms", "year": 1990, "marker": "SOUND.DAX", "marker_not": ["GEO4.DAX", "KRYNN.CFG", "DKK.CFG"]},
 		{"id": "pools", "title": "POOLS OF DARKNESS", "series": "Forgotten Realms", "year": 1991},
 		{"id": "krynn1", "title": "CHAMPIONS OF KRYNN", "series": "Dragonlance", "year": 1990},
 		{"id": "krynn2", "title": "DEATH KNIGHTS OF KRYNN", "series": "Dragonlance", "year": 1991},

@@ -2676,7 +2676,9 @@ func _exec(ins: Dictionary) -> void:
 				# monster's hit points by (level + 2) div 4 when it is 0-4.
 				var dc := String(GameData.game().get("difficulty", {}).get("cell", ""))
 				if dc != "":
-					monsters[-1].append(read_var(dc.hex_to_int()))
+					# Champions' cell holds 1-5 (difficulty.base 1; main chat 269, research 2 in DOSBox: NOVICE's goblins
+					# at half, CHAMPION's baaz at 6/4); the row carries 0-4.
+					monsters[-1].append(read_var(dc.hex_to_int()) - CampScreen.difficulty_base())
 				PartyMember.draw_colours(_value(a[0]))   # the record loads now in the original
 				for i in n:
 					if monster_teams.size() < 63:

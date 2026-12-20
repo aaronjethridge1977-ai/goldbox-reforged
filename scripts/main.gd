@@ -606,6 +606,12 @@ func _new_game() -> void:
 	_vm.write_byte(EclVM.PARTY_X, int(start.get("x", NEW_GAME_PLACE.x)))
 	_vm.write_byte(EclVM.PARTY_Y, int(start.get("y", NEW_GAME_PLACE.y)))
 	_vm.write_byte(EclVM.PARTY_DIR, int(start.get("facing", NEW_GAME_PLACE.z)))
+	# Champions (game.json new_game "square", main chat 269; DOSBox: the Player's save B, BEGIN ADVENTURING, the outpost's
+	# place line 7,13 N 00:00): the party stands on the start's square from the first block on (no block of its start
+	# loads a map); ours kept the square from before (8,8). Pool's and Curse's starts are as they were.
+	if bool(start.get("square", false)):
+		_pos = Vector2i(int(start.get("x", NEW_GAME_PLACE.x)), int(start.get("y", NEW_GAME_PLACE.y)))
+		_facing = (int(start.get("facing", NEW_GAME_PLACE.z)) & 3) as DungeonView.Dir
 	# Cells the game's start sets (game.json new_game "cells"; Silver Blades' difficulty, VETERAN: main chat 254).
 	var cells: Dictionary = start.get("cells", {})
 	for c in cells:
@@ -620,6 +626,21 @@ func _new_game() -> void:
 	# PRESS menu (ours went straight to New Verdigris; DOSBox: the four texts first, data/c254/ng254). Pool's and Curse's
 	# start blocks load their maps, so this is already so for them.
 	_vm_map = _map_index
+
+
+## Champions' moons (game.json "moons", main chat 269): their phase cells from a saved game `s` (a word a cell, as
+## load_original_save's), or from the new game's cells when `s` is empty: the original's start menu and its party menu
+## after loading a game not yet begun show the phases (DOSBox, the Champions lab: all three full at the start menu and
+## for the shipped save A); ours' machine is empty until a game starts.
+func _moons_from(s: PackedByteArray) -> void:
+	var cells: Array = GameData.game().get("moons", {}).get("cells", [])
+	var start: Dictionary = GameData.game().get("new_game", {}).get("cells", {})
+	for c in cells:
+		var a := String(c).hex_to_int()
+		if s.is_empty():
+			_vm.write_byte(a, int(start.get(c, 0)))
+		elif 1 + 2 * (a - 0x4900) < s.size():
+			_vm.write_byte(a, s[1 + 2 * (a - 0x4900)])
 
 
 ## Pool's start, when the game's description gives none.
@@ -2449,6 +2470,7 @@ func load_original_save(letter: String) -> bool:
 	if not started:
 		_party.assign(loaded)
 		_vm.party = _party
+		_moons_from(s)
 		_open_starting_party_menu()
 		_status.text = "Loaded saved game %s." % letter.to_upper()
 		return true
@@ -5571,6 +5593,9 @@ func _open_settings() -> void:
 
 
 func _show() -> void:
+	if not GameScreen.read_cell.is_valid():
+		GameScreen.read_cell = func(a: int) -> int: return _vm.read_byte(a)   # Champions' moons (main chat 269)
+		_moons_from(PackedByteArray())
 	_layout()
 	if _mode == Mode.WALK and Conveniences.anywhere():
 		_maybe_level_up.call_deferred()
