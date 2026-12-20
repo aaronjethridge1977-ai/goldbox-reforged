@@ -1,5 +1,5 @@
 {
-	"_about": "Champions of Krynn's script memory (main chat 269; docs/champions-changes.md section 4, files: the 22 blocks of ECL1-3 decode with Silver Blades' table, no errors; the scripts name cells in Silver Blades' banks): Silver Blades' ecl.json (banks, CLOCK, DIVIDE's remainder, its script rules carried over) with the refresh CALL keyed 0x2E10 (112 uses: Curse's key; Silver Blades 0x2DCB) and Silver Blades' sound key 0xB203 (15 uses). The window's reads (0x7C61 the knight's order, 0x7CC3 steel, 0x7CCD the knight's level) not yet Champions' own: open.",
+	"_about": "Champions of Krynn's script memory (main chat 269; docs/champions-changes.md section 4, files: the 22 blocks of ECL1-3 decode with Silver Blades' table, no errors; the scripts name cells in Silver Blades' banks): Silver Blades' ecl.json (banks, CLOCK, DIVIDE's remainder, its script rules carried over) with the refresh CALL keyed 0x2E10 (112 uses: Curse's key; Silver Blades 0x2DCB) and Silver Blades' sound key 0xB203 (15 uses). The window's reads of the knight's order (0x7C61), level (0x7CCD) and gender (0x7CD6) are the record's own bytes (window_game); steel 0x7CC3 is the coins' (index 4); the others Silver Blades': open.",
 	"banks": [
 		{
 			"game": "0x4B00",
