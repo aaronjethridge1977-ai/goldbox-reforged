@@ -172,6 +172,16 @@ Rules built in main's files from GAME.OVR, each seen in DOSBox; the screens that
   value - 0x7FFF) acts only on 0x2C90, 0x8000/1, 0xBA03, 0xC01E and 0xC018, so these do nothing there, as in ours
   (chat 24's note confirmed).
 
+## Chat 268: no new checks; chat 267's four items pushed; Champions of Krynn research 2 (DOSBox, docs only)
+
+- **Chat 267's items** (Feeblemind's end; P227 and the menus' first word by site; the desk's P229-P231) rebased over
+  Combat 181's twelve Silver Blades commits onto ac7b6c2c and gated there: fast 967/967 (8,738 s), Curse list 616/616
+  (6,711 s) (`data/c268/gate268.sh`, worktree `wta`; `fast268.log`, `dck_curse77.log`). Chat 267's own last run
+  (on 8e207dce) passed its fast set (967/967, 9,382 s) and was stopped mid Curse list for Combat 181's push.
+- **Krynn research 2** (docs/champions-changes.md section 6, "Research 2"): a Champions lab in DOSBox
+  (`data/c268/krynn/klab`); no engine code.
+- No coverage to run (`pos/rank268.txt` = rank267; no Curse check sealed since list 77).
+
 ## Chat 267: no new checks; Feeblemind's end (Curse, Silver Blades); Silver Blades' plate +1 (P227) and the menus' first word by site; the desk's P229-P231 (all games); Champions of Krynn research (docs only)
 
 - **Feeblemind's end works INT and WIS out again** (Combat 177's request; Curse and Silver Blades): `SpellCaster.ended`
