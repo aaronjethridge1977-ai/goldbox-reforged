@@ -3,6 +3,16 @@
 Read this first in every Strategist run; add to it at the end. Short entries, newest first in each section.
 
 ## Rules confirmed (by game; with the source: *seen* in DOSBox / *code* / *book*)
+- **Krynn (Strategist 5, 2026-12-20, from Players 349-363's READMEs and main's count):** no order or robe screen
+  (Crown, WHITE MAGE); MODIFY: elf DEX 19, female elf STR 16; HP top of the dice + CON; 61 steel for six; ring mail the
+  best armour at the first armoury; the grimoire comes full (DM, Enlarge, MM, Read Magic, Sleep); Mishakal's SPECIAL
+  Remove Curse/Bless/Charm once each, Majere's Silence 15'; Solinari 36 days, 9 a phase; **moon bonus spells lapse at
+  the phase's end**; a Sleep 3x3 takes 8+ F3s and hobgoblins, reaches 8 squares; MM can fail on a baaz (magic
+  resistance); baaz keep the killer's weapon (returned unreadied); **enemy C3 clerics' Hold Person in round 1 is the
+  stretch's killer** (4 fights); Charm Person takes enemy clerics; ABORT at the aim loses the spell; DELAY under DONE;
+  only turned undead or a charmed foe left: CONTINUE BATTLE NO wins; the copy-protection word also at SAVEs;
+  **the Sword petition refused at Crown 3 with 10,625 XP** (the Sword's table starts at 12,000: my estimate is that
+  12,000 is the bar; Rose 27,000). B5 blocks B8-B10 until won.
 - Treasures (Lead 11:08, *seen* by Player 334): **umber hulks: Hold Monster UNAFFECTED; the remorhaz: Stinking Cloud
   and holds UNAFFECTED** (magic resistance, likely). **Remove Fear is not in Treasures' cleric list** (Player 333).
 - Treasures (Lead 23:19, *seen* by Player 326): **great margoyles are immune to Stinking Cloud**; **enemy mages out of
@@ -21,13 +31,15 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
 - Treasures: the Hosttower **mage** (MU8, 30 HP, AC 5) casts Ice Storm in round 1: an area caster like the sorceress.
 
 ## Rules still open (and how the Player can check them at the door)
-- **Krynn (Champions), open at the first fights** (`champions.md`, `champions-fight-plans.md`; none seen yet):
-  Sleep's HD budget for its 3x3 (who slept, first fight); whether camp spells cast on the overland carry into a
-  town's gate fight (A1); MODIFY's maxima (elf DEX 19?) and HP; a robe screen at creation or not; the gods' "Special"
-  spell rows (how many, from which level); the starting money and the mages' first spells (Read Magic free?);
-  Solinari's cycle (record the phase and date at every set fight and long rest: main needs the lengths); whether an
-  18/00 fighter can force the wizard-locked doors L19 and **O7 (the Dragonlance)** without Knock (White Robes can't
-  learn it); the leadership roll for NPCs (krynn-party.md; not in the books).
+- **Krynn (Champions), open** (Strategist 5, 2026-12-20): **the knight's petition rule** (my estimate: XP at the next
+  order's first row, Sword 12,000 / Rose 27,000; record level and XP at each petition); whether the petition changes
+  his advancement table before training (petition first, then train); **whether a charmed foe's gear is loot** (the
+  Cluebook says not; A5's curate's was); whether camp spells on the overland carry into a town's gate fight (A1: Bless
+  and PfE showed on the 4 back members only); whether an 18/00 fighter can force **O7 (the Dragonlance)** and L19
+  without Knock; the leadership roll for NPCs; Hold Person and Sleep on sivaks, bozaks, auraks (the Cluebook lists
+  neither); the aurak's mind control in practice (all ours are level 7 or less in Champions); dragon fear's size.
+  Closed since Strategist 4: MODIFY's maxima, HP, robe screen, SPECIAL rows, starting money and spells, Solinari's
+  cycle, Sleep's budget.
 - Silence 15': its reach and whether foes save (dump the foes' fx after it goes off).
 - Does a wand fire for a member who lost CAST to a hit? (USE it the first time it happens.)
 - Does Fireball's blast pass walls? (`fbaim.py` counts distance only; a wall between an aim and one of ours
@@ -36,6 +48,14 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
 - Prayer: does it end when AMBER falls?
 
 ## My mistakes and lessons
+- 2026-12-20 (Strategist 5): **what was wrong in Strategist 4's Krynn files:** the game doesn't open in Solace but at
+  the first outpost, and the caravan's escort walks straight into the outpost (the tithe on its loot can't be dodged by
+  a later trade); the first armoury sells no plate or banded, and 61 steel buys little; the mages get no spell pick at
+  creation; "Sword from level 3" is not enough (refused at Crown 3, 10,625 XP); section 1 still said "stay in the
+  Crown" after Jeremy had answered "move up as fast as possible"; B11 isn't off the path (it is the temple's first
+  step); A23's NO starts a fight; the moon cycle was "open" though main had counted it (read `champions-changes.md`
+  before marking a rule open). Lesson: **an XP bar the books don't print is an estimate: write "estimate" and the
+  test, never a level.**
 - 2026-12-19 (Lead 09:28): **the Tower's award did NOT reach level 10** (MISSILE TOE 228,070 XP after Malchor; level 10
   needs 250,000). Plans section 5 assumed "a level's experience". Lesson: **check every level a plan counts on
   against the class's XP table and the member's XP at the time**; write the number, not "a level". (The Lead's two

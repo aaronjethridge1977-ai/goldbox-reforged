@@ -4,8 +4,10 @@ Gold Box Strategist 4, 2026-12-19 (unattended). For the Player: read `fight-card
 stretch's set fights (the start, A Throtl, B Throtl Temple) a plan in `fight-plan.md`'s shape, from the books only.
 **The plan is a starting point:** at the door read the foes' records and the field (card 16), fill the squares, and
 check each "door check" line; where the field differs, keep the idea and move the aims. Tags: *book* (Cluebook event,
-Journal page), **estimate**, **open**. No Champions fight has been seen yet: every number of foes marked "many" or
-"several" in the Cluebook is **open** until the record dump.
+Journal page), *seen* (a Player's README entry), **estimate**, **open**. Every number of foes marked "many" or
+"several" in the Cluebook is **open** until the record dump. Strategist 5 (2026-12-20): sections 0, 8 updated with
+Players 349-363; **9 (the catacombs from C11) and 10 (Gargath) are new**. The Player now gives each fight to a fresh
+planner: these are the briefs (foes, threats, spell order, what's optional).
 
 ## 0. The shape of the first stretch, and the answer
 
@@ -38,6 +40,24 @@ decides every Sleep after.
    nearest the awake foes first. Baaz: carry the spare weapon; re-ready after the fight.
 
 **Moons:** Throtl's fights can wait: rest in A9 until Solinari is waxing or high before A16 and B5 (the extra Sleeps).
+Solinari: 36 days, 9 a phase (main's count); bonus spells lapse at the phase's end.
+
+**Seen so far (Players 351-363), what changes the answer:** a Sleep 3x3 takes 8 or more F3s and hobgoblins at once and
+reaches 8 squares (so layer 2 works as written); **enemy C3 clerics cast Hold Person in round 1, often before ours act**
+(A16, B5 tries 1-3, B11, the lost catacombs patrol): **PfE on all six at every set fight's door** (not only the mages)
+and every Sleep and Magic Missile of round 1 on the Hold casters, not on baaz; Charm Person (BAND's SPECIAL) takes
+enemy clerics; Silence (BOO's SPECIAL) took the B5 curate. An area aim fixed before the fight can catch our own
+member who moved (AXEL slept in MOONSHINE's box): aim at the turn. ABORT at the aim loses the spell.
+
+**Draconians, the short form** (the full table and every other Krynn quirk: `champions.md` 2a). All resist magic.
+
+| Kind | Threat in life | On death | Do |
+|---|---|---|---|
+| Baaz | fast, weak | may keep the killer's weapon (returned unreadied after a won fight) | spare weapon; re-ready all after |
+| Kapak | hit = save or paralysed | acid pool, 1-6 a step | Bless/Prayer first; kill at range; avoid pools |
+| Bozak | Lightning Bolt, Slow, MM | explodes, 1-6 adjacent (chains) | MM to stop the cast; kill by spell/missile; no hurt member beside it |
+| Sivak | 3 attacks, best fighter, flies | nothing | focus it down; keep weak members away |
+| Aurak | bolts, gas, Fire Shield, mind control ≤ level 7 | rises at 20 HP; then a lightning ball, then explodes | first target; Dispel the shield; spread out; one empty square from it after its 2nd death |
 
 ## 1. The start: the caravan (the first patrol; *book* p.3, *code* ECL1.16's text)
 
@@ -148,7 +168,7 @@ decides every Sleep after.
 - **Reward:** 1,000 XP each, 350 steel, a gem, a Potion of Extra Healing, the Flail +1 (a cleric). The inner temple is
   a safe rest after (Cluebook B).
 
-## 8. The rest of B (outline; plans when the Player reaches them)
+## 8. The rest of B (**all won**, Players 357-360: README; kept for the record)
 
 - **B9:** an evil curate and 6 zombies (parley only closes the distance): Magic Missile on the curate round 1, turn the
   zombies. The Potion of Speed: keep it for D15 or H15.
@@ -157,3 +177,76 @@ decides every Sleep after.
   cleric, then turn the undead. **Open:** where B11's square is: if it's off the needed path, leave it.
 - **C (the catacombs)** next run: C5, C11, C13, C19 and **C20's two white dragons** (Resist Cold on all; the Wand of
   Ice Storm from C6), from `champions.md` section 2.
+
+## 9. The catacombs from C11 (*book*, Cluebook C11-C22; *seen*: Player 363's event map from the ECL)
+
+**Where we stand** (README 'Player 363'): SIR knight 3, AXEL fighter 4, both clerics 3 (Hold Person x2, Silence or a
+3rd 2nd-level), both mages 3 (2 Sleep-class 1st, Stinking Cloud; + the moon's bonus). The Wand of Ice Storm and the
+Bracers on MOONSHINE; Potions of Speed, Invisibility, Healing. **C6 (5,4) is the unlimited safe rest**; the route
+down is by the teleports (champions.md C 6). **Rest and wait for Solinari waxing or full at C6 before C11 and C20.**
+Patrols: 3 of 8 left (warriors, baaz and 2-3 C3 clerics: their Hold Person first).
+
+**C11 (13,5): the illusion ambush.** *Book*: 5 baaz, 4 warriors, 4 hobgoblin leaders, **2 black-robe mages** (Charm).
+**1,000 XP each**, 6 gems, 3 jewelry, Potion of Healing, **Ring of Protection +1**. The lights: each member rolls d20
+against INT from the last member up; the first to pass wakes the party (+500 XP); INT 18 all round: almost sure. All
+failing: AC, THAC0 and movement -2 all fight (*seen* in the ECL, Player 363). **The Cluebook: kill the two mages before
+they Charm and "you'll have no problem"; if they cast, "a tough fight": use the wand.**
+- Door: PfE on all six, Bless; save. Round 1: Sleep on each mage (M3: in the budget), Magic Missile on a mage Sleep
+  can't box; the Holds on warriors next to the mages; Stinking Cloud on the baaz knot. A charmed member: Hold him
+  (the cleric) or Charm him back (BAND). The wand if the mages are up after round 2.
+
+**C12 (8,5):** voices, no fight (the C13 party is warned). **C13 (7,4): 6 warriors, 4 baaz, a cleric, a black-robe
+mage. LET NONE ESCAPE** (foes run when losing; each one who gets away adds C14-C16).
+- Round 1: Sleep on the cleric and the mage (and the warriors with them), Hold on the rest of the warriors; Stinking
+  Cloud on the baaz. **Helpless foes can't run:** the sleepers and the held die first only if nobody is running; a
+  foe heading for an edge is the first target of arrows, MM and the next spell. Then mop up.
+- **If any escaped** (C13's flag): **C14 (10,9)** 4 warriors, 3 baaz, 2 black robes (the mages first); **C15 (10,7)**
+  a large group of hobgoblins (Sleep); **C16 (11,11)** many hobgoblins, 4 warriors, 4 baaz: **ATTACK at once**
+  (surprise; waiting readies them). Only these if the flag is set; otherwise the squares are empty.
+
+**C17 (13,12), C18 (11,14):** text (eggshells; footsteps west and a dragon's roar). **C21, C22:** nothing (don't search).
+
+**C19 (3,15): the rear guard.** *Book*: many hobgoblin leaders, 5 warriors, 2 black-robe mages. The menu is
+ATTACK/WAIT/LEAVE: **WAIT** (*seen* in the ECL: they charge; the Cluebook: "form a battle line ... wait: you defeat the
+fighters before the mages"). Line the fighters and clerics across the corridor, mages behind; Sleep the leaders as
+they come; Sleep or MM each mage the moment it's in reach. Save before.
+
+**C20 (1,9): the gate, 2 white dragons.** *Book*: hobgoblins and **2 white dragons**; *seen* in the ECL: 2 white
+dragons, 5 hobgoblins, 2 leaders. "A very tough fight"; **4,000 XP each**. Save at C6, rested, Solinari waxing or full.
+- Door (camp one square before; *book*): **Resist Cold on all six** (a cleric 1st-level spell: 3 each), Bless, PfE as
+  slots allow. The dragons cause **fear** (THAC0 penalty): Bless helps.
+- Round 1: **the Wand of Ice Storm (MOONSHINE, USE) on both dragons** (no to-hit roll; the Cluebook: "will hit them
+  no matter what"; aim so no member is in its area), **Magic Missile at the dragons** (never misses); Sleep on the
+  hobgoblins; the fighters on a dragon the wand hurt. Cold breath: don't bunch (Resist Cold halves). Repeat the wand
+  each round while it has charges and both live.
+- After: report to the first outpost (the eggs); **SIR LOIN petitions the Sword before training** (he should be past
+  12,000 XP: champions.md 1); train all; then the second outpost.
+
+## 10. Gargath, D (*book*, Cluebook D; the next area after the second outpost; outline for the planners)
+
+**The shape:** human and elf casters in every fight: **thaumaturgists (M5: Lightning Bolt, which rebounds off walls)**,
+**evil curates (C5: Hold Person)**, **elvish rogues (elf F/M: Charm; elves nearly immune to our Sleep and Charm:
+Hold, MM and arrows)**. 7 patrols, dangerous (fighters escorting thaumaturgists, elvish curates, ogres, ghouls, elvish
+killers, draconians). **Follow the resistance leader at D2** (fewer patrols, a safe rest at D6; else only the inn D5).
+Expect the mages at 4-5 by now (Fireball at 5: section 1).
+- **D1, the gate:** 4 evil fighters (F5), 4 ogres, **2 elvish rogues**: fight them now (you fight them on the way out
+  anyway). The rogues first (Hold, MM). Ogres: blows.
+- **D4 (optional; PARLAY = leave for half the money):** 7 elvish killers, 4 evil fighters, 2 thaumaturgists:
+  "difficult". Skip unless strong; if fought, arrows and MM on the thaumaturgists every round.
+- **D7, the officers:** bluff with the unit number (the first tavern tale at D3; the Player reads it on screen), eat,
+  then **ATTACK after dinner (surprise)**. 3 evil fighters screen **2 evil curates and 2 thaumaturgists**: Sleep can't
+  take C5/M5 reliably; Hold on the curates and thaumaturgists, MM on whoever is left, Charm a thaumaturgist (human).
+  **Plate Mail +1 and Gauntlets of Ogre Power.**
+- **D9 (hoods on; PARLAY anything but MEEK or NICE = fight):** 4 baaz, 3 kapaks: Bless first; Sleep and Stinking
+  Cloud; avoid the acid.
+- **D11:** 5 skeletons, **2 giant snakes (poison kills: the Cluebook's most lethal)**, an evil curate: Bless first;
+  every attack and MM on one snake at a time; the Neutralize Poison scrolls ready; turn the skeletons. 500 steel,
+  gems, jewelry.
+- **D12** (secret door): 4 baaz, 3 kapaks. **D14** (secret door spotted): 4 baaz, 5 elvish killers (two-handed
+  swords: take one).
+- **D15, the Keep's real gate: "A TOUGH FIGHT"**: 4 kapaks, 3 baaz, **4 thaumaturgists**, 2 elvish rogues. Save; rest
+  for the moon; Prayer and Bless; **the Potion of Speed on AXEL** (into the thaumaturgists before their "lightning
+  frenzy"); **Charm Person on one or two thaumaturgists** (the Cluebook); Fireball on the casters' knot if the mages
+  have it; nobody lined up against a wall in a bolt's path.
+- **D16 (optional, the upper guard house):** 5 ogres, 3 evil fighters, 2 elvish rogues (from here you may attack a
+  lower gate house still manned).

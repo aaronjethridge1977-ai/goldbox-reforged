@@ -1,9 +1,9 @@
-# Champions of Krynn, route order (Cluebook letters; docs/strategy/champions.md section 2). Strategist 4, 2026-12-19.
+# Champions of Krynn, route order (Cluebook letters; docs/strategy/champions.md section 2). Strategist 4, 2026-12-19; Strategist 5, 2026-12-20 (the start line).
 # Columns: the area name to log (exactly), then the Cluebook's bonus XP a character for the area's set events (the book
 # prints no monster XP; "-" = none printed). The start has no Cluebook letter: log it as "0 Start".
 # The outposts are visited between areas to rest and train: they are not areas (log their time inside the area
 # being worked on). G and H may be done in either order once given; both before Sanction (L) ends.
-0 Start	-	Solace, the caravan fight, the first outpost
+0 Start	-	the first outpost (the game opens there), the caravan fight (seen, Player 350)
 A Throtl	3000	Caramon (A13)
 B Throtl Temple	1000	the altar (B5)
 C Throtl Catacombs	5000	C11 1,000; the gate C20 4,000
