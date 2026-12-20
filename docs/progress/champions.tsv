@@ -113,3 +113,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T15:34:01-05:00	player_384	champions	start	G Tomb of Sir Dargaard	p384: from the tomb's 7,7 camp (DOSBox state); the crypt next	29
 2026-12-20T15:52:54-05:00	player_384	champions	won	Tomb crypt door draconians	4 kapaks (14 HP) + 2 bozaks (18 HP, MU4); planner plan_f12; LUNA cloud 27,13, Fireball 31,14 (bozak e + kapak d), clouds 25,13 and 26,13, AXEL's blows on the helpless; Hold Person x2 (6 picks) held nobody; 207 XP each; nobody down	29
 2026-12-20T15:58:21-05:00	player_384	champions	done	G Tomb of Sir Dargaard	spirit 13,15: Long Sword +2 (SIR), Girdle of Giant Strength (AXEL), Solamnic Plate (SIR, AC -6); party healed; SIR +5,000	29
+2026-12-20T16:03:47-05:00	player_385	champions	start	H	Ogre Base	29
+2026-12-20T16:07:02-05:00	player_385	champions	note	H	old ogre: sign (journal 24)	29
+2026-12-20T16:12:01-05:00	p385	champions	won	H	H8 Morog's guards: 6 ogres, evidence	29
+2026-12-20T16:12:01-05:00	p385	champions	note	H	H9 bedroom search: 8,000 steel	29
+2026-12-20T16:25:51-05:00	p385	champions	start	H	H15 assassins try 1 (plan p385/plan_h15.md)	30
+2026-12-20T16:26:25-05:00	player_385	champions	lost	H	H15 try 1: bozak's Stinking Cloud on BAND+SIR in round 1, sivak slew helpless BAND	30
+2026-12-20T16:26:25-05:00	player_385	champions	reload	H	H15 door save D	30
