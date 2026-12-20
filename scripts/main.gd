@@ -116,6 +116,7 @@ var _searching := false
 ## loop zeroes it once, before its walking loop; a NEW_ECL, a fight and a script's menu keep it: Talonius' Silver Blades
 ## eclvm.pas GameLoop, EclCombat, read only).
 var _move_mode := false
+var _kov_from := Vector2i(-1, -1)   # Champions' overland: the square a step left, while its on-move runs (main chat 269)
 var _door_options := ""            # the LOCKED. menu while it is open ("BPKE" letters offered)
 var _door_side := -1
 var _door_rng := RandomNumberGenerator.new()
@@ -1621,7 +1622,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var w := walk_words.find(OS.get_keycode_string(key).to_upper().left(1)) if OS.get_keycode_string(key).length() == 1 else -1
 			if w >= 0:
 				EclVM.menu_hl = w      # chat 122: a word taken by its letter stays lit (0x2CF4B; DOSBox: after SEARCH, SEARCH)
-		if _move_game() and event is InputEventKey and _door_options == "" and not _vm.on_overland \
+		if (_move_game() or _kov()) and event is InputEventKey and _door_options == "" and not _vm.on_overland \
 				and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and _move_menu_key(event as InputEventKey, key):
 			get_viewport().set_input_as_handled()
 			_show()
@@ -1831,6 +1832,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			_goto.grab_focus()
 			get_viewport().set_input_as_handled()
 			return
+		elif _kov() and (event.is_action("ui_up") or event.is_action("ui_right") \
+				or event.is_action("ui_down") or event.is_action("ui_left")):
+			if _move_mode and _kov_from.x < 0:
+				var dirs := ["ui_up", "ui_right", "ui_down", "ui_left"]
+				for d in 4:
+					if event.is_action(dirs[d]):
+						_kov_step(d)
+						break
 		elif _vm.on_overland and (event.is_action("ui_up") or event.is_action("ui_right") \
 				or event.is_action("ui_down") or event.is_action("ui_left")):
 			# The wilderness: each arrow steps that way (the original has no turning here).
@@ -3936,6 +3945,9 @@ func _after_vm() -> void:
 				_arrive_deferred()
 				return
 	_end_look()
+	if _kov_from.x >= 0 and _vm.state == EclVM.State.DONE:
+		_kov_moved()
+		return
 	if _pending_move >= 0 and _vm.state == EclVM.State.DONE and _deferred_arrival:
 		# Q26 (a): a step with the arrival pending runs the loaded block's on-move, then the arrival,
 		# and the party doesn't move (GAME.OVR 0x4199-0x41AC: no 0x49F0/1 write, no step).
@@ -5018,6 +5030,10 @@ func _on_shop_closed() -> void:
 func _ensure_area_script() -> void:
 	if _vm_map == _map_index or _off_3d():     # Curse's overland: ECL1 runs with no area map (main chat 191)
 		return
+	if bool(GameData.game().get("map_127_none", false)) and _vm.ecl != null and _vm.area_map.size() == 3 \
+			and int(_vm.area_map[0]) == 127:
+		return     # Champions (main chat 269): the running block loaded no map (its outposts, the overland)
+
 	_vm_map = _map_index
 	var e: Dictionary = _maps[_map_index]
 	var file_no := int(String(e.file).trim_prefix("GEO").trim_suffix(".DAX"))
@@ -5768,9 +5784,63 @@ func _walk_words() -> Array:
 ## the original; Talonius' Silver Blades explore.pas MapMainMenu, read only): MOVE AREA CAST VIEW ENCAMP SEARCH LOOK, and
 ## in move mode (after MOVE) only EXIT.
 func _walk_menu_words() -> Array:
+	if _kov():
+		return ["EXIT"] if _move_mode else ["MOVE", "ENCAMP"]
 	if _move_game():
 		return ["EXIT"] if _move_mode else ["MOVE", "AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
 	return ["CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"] if _vm.on_overland else ["AREA", "CAST", "VIEW", "ENCAMP", "SEARCH", "LOOK"]
+
+
+## Champions' overland walk (main chat 269; game.json overland_walk; DOSBox, the Champions lab from the Player's p351 save
+## D: LEAVE, NO, then MOVE): while the overland's flag cell isn't 0 and the 3D view is off, the walking menu is MOVE
+## ENCAMP and MOVE's is EXIT (as Silver Blades' move mode); each arrow moves the party's cell on the map of the lands one
+## square that way (no facing): the block's on-move (entry 0) runs first, on the square the party stands on with the
+## step's heading in `heading` (0 N, 2 E, 4 S, 6 W: ECL1.16's water tables by square and heading); a refusal (255 in
+## 0x6DC9: YOU QUICKLY TIRE OF SWIMMING AND RETURN TO SHORE.) leaves the party there with no time passed, else it moves
+## and 12 hours pass (one step: 22:03 to 10:03 the next day; four steps 48 hours, nine 108; the swimming step none);
+## then the square's event (entry 1: the places' YOU ARE NEAR ... DO YOU ENTER?, the wild's encounters), refused or not
+## (DOSBox: after the swimming line, YOU HAVE DISCOVERED SOME HOSTILE CREATURES.).
+func _kov_cfg() -> Dictionary:
+	return GameData.game().get("overland_walk", {})
+
+
+func _kov() -> bool:
+	var c := _kov_cfg()
+	if c.is_empty() or _vm == null or _vm.ecl == null or _camp.visible or _combat.visible:
+		return false
+	return _vm.read_byte(String(c.get("flag", "0")).hex_to_int()) != 0 and _vm.mem[EclVM.VIEW_3D] == 0
+
+
+func _kov_step(d: int) -> void:
+	var c := _kov_cfg()
+	var from := Vector2i(_vm.read_byte(String(c.get("x", "0")).hex_to_int()), _vm.read_byte(String(c.get("y", "0")).hex_to_int()))
+	var to := from + DungeonView.DELTA[d]
+	if to.x < 0 or to.y < 0 or to.x > int(c.get("max_x", 37)) or to.y > int(c.get("max_y", 14)):
+		return
+	_vm.write_byte(String(c.get("heading", "0")).hex_to_int(), d * 2)
+	_vm.write_byte(EclVM.MOVEMENT_BLOCK, 0)
+	_message.text = ""
+	_kov_from = to
+	_vm.clear_output()
+	_vm.walk_menu_next = true
+	_vm.start(0)
+	_after_vm()
+
+
+func _kov_moved() -> void:
+	var c := _kov_cfg()
+	var to := _kov_from
+	_kov_from = Vector2i(-1, -1)
+	if _vm.read_byte(EclVM.MOVEMENT_BLOCK) != 255:
+		_vm.write_byte(String(c.get("x", "0")).hex_to_int(), to.x)
+		_vm.write_byte(String(c.get("y", "0")).hex_to_int(), to.y)
+		_pass_time(GameClock.HOUR, int(c.get("hours", 12)))
+	var keep := _vm.text
+	_vm.walk_menu_next = true
+	_vm.start(1)
+	if _vm.text == "" and not _vm.text_changed:
+		_vm.text = keep
+	_after_vm()
 
 
 func _move_game() -> bool:
