@@ -171,7 +171,7 @@
 		"_about": "Silver Blades' party menu (main chat 269; DOSBox, the Champions lab: the functions from column 9, rows 12-20, CHOOSE A FUNCTION SELECT on row 24 at the start menu and the party menu; DROP asks PICK CHARACTER SELECT EXIT; the light after LOAD SAVED GAME on MODIFY CHARACTER, as Silver Blades'). The rest as Silver Blades' until seen. Champions' list has no HUMAN CHANGE CLASSES at the start (training: open)."
 	},
 	"sheet": {
-		"layout": "boxed",
+		"layout": "boxed", "mid_pillar_caps": true, "xp_one_line": true, "order": {"class": "KNIGHT", "byte": 92, "names": ["", " OF THE CROWN", " OF THE SWORD", " OF THE ROSE"]}, "_view_186": "Combat Chat 186 (DOSBox, the Champions lab copied to combat186/klab, save G, VIEW SIR LOIN; character_sheet.gd _draw_boxed_page): KNIGHT OF THE CROWN on row 5 (the record byte 0x5C, 1; GAME.OVR strings ' of the Crown', ' of the Sword', ' of the Rose'), EXPERIENCE 3785 on row 7 from column 20, all white, no commas ('Experience ' then the number), the middle pillar with a base at row 15 and a top at row 17.",
 		"_about": "VIEW's page boxed, as Silver Blades' (CharacterSheet._draw_boxed_page; main chat 269, DOSBox: the Champions lab, the Player's save B, VIEW SIR LOIN: the same boxes, STATUS:OKAY, HIT POINTS 28/28, ARMOR CLASS 6, THAC0 17, DAMAGE 1D2+6, ENCUMBRANCE 564, MOVEMENT 12)."
 	},
 	"sheet_coin_col": 21,

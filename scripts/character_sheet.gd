@@ -495,8 +495,13 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	for r in range(9, 20):
 		if r != 16:
 			_scr.tile(19, r, 21)
-	_scr.fixed_side(19, 15)
-	_scr.fixed_side(19, 17)
+	var sheet: Dictionary = GameData.game().get("sheet", {})
+	if not bool(sheet.get("mid_pillar_caps", false)):
+		# Silver Blades: the middle pillar runs on through the stats box's bottom row and the next box's top row.
+		# Champions (game.json sheet mid_pillar_caps; Combat Chat 186, DOSBox, the Champions lab's save G, VIEW SIR LOIN):
+		# a base at row 15 and a top at row 17, as the frame puts them.
+		_scr.fixed_side(19, 15)
+		_scr.fixed_side(19, 17)
 	_t(1, 1, m.name, GameScreen.CYAN)
 	_t(20, 1, "STATUS:", W)
 	_t(27, 1, m.status_name(), G)
@@ -508,15 +513,31 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 	_t(31 + hp.length(), 3, "/%d" % m.hp_max, G)
 	_t(1, 4, m.alignment, W)
 	_t(20, 4, m.race, W)
-	_t(1, 5, m.char_class.replace("MAGE", "MAGIC-USER"), W)
+	var class_line := m.char_class.replace("MAGE", "MAGIC-USER")
+	var order: Dictionary = sheet.get("order", {})
+	if not order.is_empty() and class_line == String(order.get("class", "")):
+		# Champions (game.json sheet order; Combat Chat 186): a knight's line names the order, the record's byte 0x5C (1
+		# Crown, 2 Sword, 3 Rose; GAME.OVR's strings " of the Crown" / " of the Sword" / " of the Rose" after the
+		# class). DOSBox, the Champions lab's save G: SIR LOIN (0x5C 1) KNIGHT OF THE CROWN.
+		var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		var at := int(order.get("byte", -1))
+		var names: Array = order.get("names", [])
+		if at >= 0 and at < g.size() and g[at] < names.size():
+			class_line += String(names[g[at]])
+	_t(1, 5, class_line, W)
 	var levels := PackedStringArray()
 	for c in m.class_indices():
 		levels.append(str(m.level_in(c)))
 	_t(1, 7, "LEVEL", W)
 	_t(7, 7, "/".join(levels) if not levels.is_empty() else "0", W)
-	_t(24, 6, "EXPERIENCE:", W)
-	var xp := _with_commas(m.experience)
-	_t(20 + (20 - xp.length()) / 2, 7, xp, G)
+	if bool(sheet.get("xp_one_line", false)):
+		# Champions (game.json sheet xp_one_line; Combat Chat 186, DOSBox, save G: "EXPERIENCE 3785" on row 7 from column
+		# 20, all white; GAME.OVR's string "Experience " then the number, no commas).
+		_t(20, 7, "EXPERIENCE %d" % m.experience, W)
+	else:
+		_t(24, 6, "EXPERIENCE:", W)
+		var xp := _with_commas(m.experience)
+		_t(20 + (20 - xp.length()) / 2, 7, xp, G)
 	var names := ["STR", "INT", "WIS", "DEX", "CON", "CHA"]
 	for i in 6:
 		_t(1, 9 + i, names[i], G)
