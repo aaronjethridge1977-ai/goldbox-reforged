@@ -12872,6 +12872,32 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 367 (2026-12-20): Champions: the second outpost; Gargath D1 won (1st start); D2 followed; a patrol won
+
+- Lab `~/gbr/player_lab/p367` (p366's, sed). New: `ovp.py` (the overland square: ECL vars 0x4BC3/0x4BC4 via
+  `orig.Mem().ecl`), `ovgo.sh KEY N` (overland steps, stops at any menu). Fight folder `p367/d1` (field, foes, party,
+  the fresh planner's `plan_d1.md`, f1-f3 logs).
+- **The overland's places** (*code*, ECL1 block 16: x at 0x8E74+i, y at 0x8E80+i, i = 1..11; checked: the first
+  outpost (1,3) seen): Throtl (2,1), first outpost (1,3), **second outpost (13,5)**, **Gargath (14,3)**, Jelek (12,7),
+  Neraka (17,8), the tomb (11,3), the ogre base (16,3), Sanction (10,13), the southern outpost (15,11). From the first
+  outpost: Right x12, Down x2 (no wanderers). The commandant: "GO TO GARGATH. A DRAGONLANCE IS RUMORED TO BE HIDDEN THERE".
+- **Entering a town from the overland costs 12 hours** (20:05 -> 08:05): Bless and PfE cast one step before were gone at
+  the gate. LEAVE at the gate menu goes back to the overland; rested at (14,4) undisturbed (4:30).
+- **D1 (ECL2 48, 8,15: TRADESMEN / LEAVE / ATTACK):** 4 evil fighters (F5 30 HP AC 2), 4 ogres (18 HP, 2 squares),
+  2 elvish rogues (F5/M5 22 HP) in a corridor (rows 11-14). Plan (fresh planner): LUNA MOVE 2 W (25,14, out of reach),
+  STINKING CLOUD at 25,11: both rogues and two fighters in it; MOONSHINE's cloud on ogre E; BOO's and BAND's Holds took
+  the fighters; one blow each. Two ogres then hit LUNA (21 -> 5 -> down) at the west end; she was unconscious at the
+  end (no XP), cured in camp. After the win **the upper gate house drops rocks** (1d6; LUNA at 0 HP took 5: dying).
+- **D2:** the next step N (8,14): "A TOWNSMAN ... SIR KARL" (journal 48), FOLLOW (NO YES: YES), journal 26, the hoods
+  (YES), journal 43; the party stands at 11,12 (D6): rested 5:30 and FIX undisturbed.
+- **Gargath's event squares** (*code*, ECL2 48's dispatch on the square's event id; walk.py's map): inn (event 38)
+  5,12, its room 4,13; **tavern (40) 13,6**; **officers, D7 (42) 7,6**; barracks, D4 (43) 12,1; D11 (45) 4,0. The
+  Cluebook's unit for D7 is in its text; the tavern's first tale gives it on screen (read it there).
+- **Patrol at 14,8** (walking to the tavern): 4 zombies, an elvish curate, 9 giant rats: MM and Holds on the curate;
+  won, BAND -10 HP. Mundane loot left (banded mail, swords, shields) in both fights.
+- **Slots:** G the second outpost (inn camp); H the overland at (14,4), rested (D1 door); I D1 won (8,15); J D6 rested
+  19:12; **D Gargath 11,12 after the patrol** (`kr367_gargath_d6_patrol_D`; LUNA and MOONSHINE one MM each, Holds spent).
+
 ## Player 366 (2026-12-20): Champions: C20 won (1st start, the wand); the catacombs done; SIR a Sword knight; all trained
 
 - Lab `~/gbr/player_lab/p366` (p365's, sed). Fight folder `p366/c20` (field, foes, party, the fresh planner's
