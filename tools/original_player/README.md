@@ -12872,6 +12872,32 @@ open
   (Triboar's inn (6,10), 16:25, full). Still to do at the door: READY the Necklace (SN) and the Ice Storm wand (MT); SN's
   darts and scroll to SIR (move 9 of 12 by weight in p308). DOSBox :97 pid 129989. Differences needing code: none.
 
+## Player 366 (2026-12-20): Champions: C20 won (1st start, the wand); the catacombs done; SIR a Sword knight; all trained
+
+- Lab `~/gbr/player_lab/p366` (p365's, sed). Fight folder `p366/c20` (field, foes, party, the fresh planner's
+  `plan_c20.md`, `fight.log`).
+- **C20 (1,9; no menu, the step W from 2,9 fires it):** camp at 2,9: Resist Cold x6 (BAND 3, BOO 3), BOO's Bless; slot D.
+  The field: 2 white dragons (record 14 HP, AC 3, L7, two squares each) at 25-26,11-12, 5 hobgoblins and 2 leaders
+  at contact. **The wand read plain "WAND", unready** (fight.py: "not in his USE list"): unreadied the quarter staff,
+  readied the wand (no turn spent), USE at 24,12: both dragons, both leaders and the hob at 24,11 dead in round 1
+  (26,13 died too: the storm or a blow); AXEL at 27,12 untouched. Melee finished the rest. **No damage taken.** +323 XP
+  each, GIVE_EXP 4,000. The menu ATTACK THE REMAINING FORCE: "they immediately surrender", the egg bags picked up
+  (LET THEM GO only skips that line: the ECL).
+- **The way out:** W off 0,9 (past C20): "YOU ARE NEAR THROTL. DO YOU ENTER?" NO = the overland; Down Down Left: the
+  first outpost (14:05, the next day). No VIEW on the overland: SIR's tithe (Crown) took 12 of 111 steel, a gem, a jewel.
+- **Commandant:** the eggs: "take word to our outpost between Gargath and Jelek ... investigate the tower of Gargath".
+- **Hall:** KNIGHT CHANGE CLASSES, SIR: **"SIR LOIN MAY BECOME A KNIGHT OF THE SWORD"**, CHANGE: Sword knight 3 at
+  **20,673 XP** (refused at 10,625: the threshold lies between; not pinned to 12,000). No Sword level due yet. Trained
+  AXEL fighter 5 (61 HP), BAND and BOO cleric 4 (45, 42), MOONSHINE and LUNA mage 4 (22, 21; both learnt Charm Person,
+  champions.md's table). Training cost nothing.
+- **Armoury:** ID 100 steel each, paid from the member's own money (POOL first; SHARE after): **RING OF PROT +1** (SIR),
+  **WAND OF ICE STORM** (MOONSHINE; charges not shown). SIR's shield was unreadied: readied (AC -2 to -3). SIR's money all
+  to LUNA (the Sword tithe: all but 20 at the next entry).
+- Copy protection at the first SAVE (word 6 after a heading): the answer added to the lab's copy-words file.
+- **Slots:** D C20 door; E C20 won (1,9); **F the outpost, trained, rested 20:05** (`kr366_outpost_trained_F`):
+  BAND Bless, Charm, CLW x3, PfE, Remove Curse, Hold x3, Silence; BOO Bless, CLW x2, PfE, Hold x3, Silence x2;
+  MOONSHINE Charm, Sleep x2, Stinking Cloud x2, the wand; LUNA Charm, MM, Sleep, Stinking Cloud x2.
+
 ## Player 365 (2026-12-20): Champions: C13 won (none escaped), C19 won (2nd start), one patrol won
 
 - Lab `~/gbr/player_lab/p365` (p364's, sed). New: `free.sh` (each caster's free slots and memory list, at camp),
