@@ -477,3 +477,9 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   four, GARRET -2 86, DURGIN 0 20, KELVAN -1 74, ALWYN -1 66 (c182fl2.png; the creature list the same, all OKAY).
   Before: Silver kept the fallen (Pool's).
 - **Magic resistance's 91 and 82 kept** (CheckSpellResistance leaves those two effects on when it cancels): not built.
+- **EXIT at a multi-pick aim casts at those picked** (aim_exit_casts, as Curse's: cbtacts.pas SelectCombatTargets'
+  last case is Curse's). Seen (c182scmm1.log 423.81-447.57): NESSA's Hold Monsters, TARGET on two BC TROOPERs, then
+  EXIT: a save for each (D527, D529), no third pick. Before: Pool's (the aim started over). **Read, not built:
+  aim_one_try and aim_no_area** (SelectSpellTarget: one AcquireTarget, no area test, as Curse's): want a computer
+  caster's look. Silver also refuses the caster itself for spells 23, 49 and 94 ("Cannot target yourself"; Curse
+  refuses no one): not built.
