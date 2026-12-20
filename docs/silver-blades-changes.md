@@ -1102,6 +1102,7 @@ Lab `data/c267/st267/`.
   (`op/f19`); the record type 6, words 0 6 121, +1, 23, 128 (`st270/hamsaved`); ours' equal (`st270/ham.sh`). Not
   built: the GAINS AN ITEM line.
 - Not taken: the request's "as Curse" keys (keys42) wait for a DOSBox sighting each (docs/known-differences.md).
+- **P235, the ruins' MONSTERS band** (ecl.json `picture_255_figure`; ecl_vm.gd `_arrived`): ECL1.32's random band (A2F6: 6 in 100 a step while [4A1B] is 0, then 70 in 100 a band; MONSTERS from the tables at B64F-B67C) starts its figure with picture 255 (A3AB, SPRITE_START [4A0F], [6E7A], [4A0E]); Silver Blades loads no PIC for 255 (eclmenu.pas, read only: Pool's and Curse's routines have no such test) and the figure stays. DOSBox (save G walked between 43,37 and 43,38, the band at the 49th step, frame `st270/op/w99`): MONSTERS ATTACK! over the figure, then the fight. Ours had PIC NOT FOUND (pic_own_disk's test on PIC 255); now the figure stays (`st270/p235/arr.sh`; Curse unchanged).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
