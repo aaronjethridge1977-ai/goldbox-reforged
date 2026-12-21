@@ -363,3 +363,16 @@ starts at ~44 k (base + opening). No 419+ run had ended at 13:00; compare per ru
 
 **Local model:** not for these cuts (they are tool output shapes and call counts); the fight planner (item 7) could
 be a local 8-14 B model on the RTX 3060 only if its plans hold up: untested.
+
+**Champions after Coach 30's install** (shared 2026-12-20 08:13; Players 370-418): menus/keys 36.6 % of units on
+average (49 runs, `coach3/c26/menusplit.py`; #364-368: 39 %). Walk logs: 24 `STEPMAP block ... routed round` lines,
+no WARN (exit 13); 23 `WALK STOP fight`: K's guard post and patrols (390, not in the step map: patrols move), cells
+and set fights walked into on purpose (381, 391); none on a routed-round square except 378's walk whose target was
+7,15. Clouds: 12 fight logs show one of ours coughing (e.g. 388 pat1 17:44: BOO and MAYA striking in place beside
+MOONSHINE's cloud at 27,11; 411 f_p20b: SIR by MOONSHINE's at 26,13; 385: a bozak's cloud); none has a MELEE walk
+before the cough. So the cloud is aimed onto our engaged fighters, not walked into: the blast check of card 3, the same
+request as Player 418's wand and 401's fallback.
+
+**One-call memorize: not built.** Since Player 391 the Player memorizes a caster in one call (its lab's `mq.sh NAME
+SPELL N ...`, `to.sh`, `mem.py`); 400-418: 34 calls with mq.sh (1.7 casters a call) for 15 camps, 2.3 calls a camp.
+One call a camp saves ~1 call a run (~0.5 %): below the cuts above. (The Lead's note: no Player tool changed this run.)
