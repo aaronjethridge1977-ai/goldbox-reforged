@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 416 (2026-12-21): Champions, Kernen Base: the vault (S3), S4 won 1st try, the key (S11)
+
+- Lab `~/gbr/player_lab/p416` (p415's, sed). Plans `plan_patrol.md`, `plan_s4.md` (fresh planner); log `f_s4.log`.
+- **7,4 -> 7,1, no patrol.** The vault door is LOCKED: BASH is the menu's first item (Return; `b` did nothing); a failed
+  try gives no new prompt until you step off and back. **The vault (S3):** coins by take.py; the **Gauntlets and the
+  Two-Handed Sword were refused (weight): POOL every coin, TAKE the items (BAND), then SHARE**; left 474 steel, 6066
+  platinum, bronze, copper (no one could carry more). **Gauntlets of Ogre Power on BAND (STR 16 -> 18/00, 1d6+8).**
+- **Rests at the vault work** (three, no interruption): clerics' free slots as Cure Light (L1) and Cure Serious (L4),
+  cast between rests (csw.sh, heal.sh): party full. `mq.sh` takes no `NEXT` token (it stalls): leave it out.
+- **The east wing (key 10,5; library 9,2; lab 11,2) is reached only through 8,3 = event 4 (S4: AURAK + 4 SIVAKs, no
+  ogres)** (groute with 8,3 banned: NO ROUTE; 6,8/7,8 is the way out). Map events (live C04F & 63, bit 0x80): 9 at 9,2
+  and 0,4; 10 at 11,2 and 14,7; 11 at 10,5 and 3,11; 12 at 10,6; 13 at 4,3 and 2,14; 14 at 5,3; 7 at 4,4 and 10,14.
+- **S4 won 1st try, no deaths, 2 rounds + the ball:** doorstep 7,3 (slot I) BAND Bless, BOO Prayer (camp, one step E).
+  Foes east of us, touching SIR and AXEL. **One aim, 31,13, caught the aurak and 3 sivaks and none of ours** (AXEL at
+  27,13 is 16 away): MOONSHINE's MM 15 on a sivak, **BAND's Necklace at 31,13: aurak 36 -> 11, sivaks -12, one killed;
+  LUNA's Wand of Fireballs at 31,13: the aurak GOES MAD (20), a 2nd sivak dead.** AXEL 19 (aurak 1); SIR took the sivaks
+  first (16, then the dying one), MM + AXEL the last; AXEL's blow made it ARISE; AXEL stepped off (back attack 4), all
+  GUARD; it exploded (AXEL 12). after.sh passed the treasure menu (any gems left there).
+- **S11: step onto 10,5 (no key), then LOOK: "SEARCHING THE ROOM REVEALS AN ORNATE KEY"** ([7ECA] = 1 on LOOK).
+- Slots: **H = key taken, camped at 10,5**; G = S4 won (8,3); I = S4 doorstep (7,3, unbuffed); J = vault rested (7,1);
+  F = vault taken. HP SIR 94/94, AXEL 79/100, BAND 74/76, BOO 78/78, MOONSHINE 35/37, LUNA 33/33. Left: MOONSHINE Sleep 2,
+  Cloud 3, Fireball 2, Ice Storm (no MMs); LUNA MM 3, Sleep, Cloud 3, Fireball 2, Ice Storm; BAND CLW 4, Charm, Hold 3,
+  Silence, Dispel 3, CSW 3, Remove Curse; BOO CLW 5, Hold 2, Silence 3, Dispel 3, CSW 3. DOSBox :97 pid 1812876 at H's camp.
+
 ## Player 415 (2026-12-21): Champions, Kernen Base: a patrol, S2 (the second aurak) won 1st try
 
 - Lab `~/gbr/player_lab/p415` (p414's, sed). New: **`csw.sh CASTER TARGET [SPELL]`** (camp: MAGIC CAST, mem.py's spell,
