@@ -240,3 +240,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T01:41:50-05:00	p402	champions	start	Duerghast O6		35
 2026-12-21T01:44:44-05:00	p402	champions	won	Duerghast O6	1st start: two Fireballs killed 4 of 6	35
 2026-12-21T01:52:45-05:00	p402	champions	reload	Duerghast patrol 9,14	6 minotaurs+2 bozaks+sivak; context wrap, back to J	35
+2026-12-21T02:20:51-05:00	p403	champions	lost	Duerghast patrol 5,13	BAND died (bled out), reloaded J	35
+2026-12-21T02:20:51-05:00	p403	champions	reload	Duerghast	J 13,9	35
+2026-12-21T02:20:51-05:00	p403	champions	won	Duerghast patrol 11,15	Fireballs at 23,12	35
+2026-12-21T02:20:51-05:00	p403	champions	start	O temple entry 12,0	5 sivaks, slot F 5,15	35
+2026-12-21T02:22:10-05:00	p403	champions	won	O temple entry 12,0	1st start, clouds	35
