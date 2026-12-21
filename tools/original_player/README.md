@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 425 (2026-12-21): Death Knights: the overland to Kalaman (three fights, one reload), at Kalaman's gate
+
+- Lab `~/gbr/player_lab/p425` (p424's, sed). DOSBox :97 restarted by `p425/boot.py` (pid below).
+- **Scale of the overland:** the screen (800x600 grab) draws a square 16 px wide, x0 at 100, y0 at 118; the party's
+  box at 29,10 sat at (567,284). Kalaman's castle (top centre) = **25,1**; **Cerberus 23,4** ("OUTSIDE THE TOWN OF
+  CERBERUS", NO). From Gargath's camp 29,10: Home x6 to 23,4, PgUp x2 to 25,2, Up to 25,1 ("OUTSIDE THE CITY OF
+  KALAMAN"). Home from 29,10 first re-asks the Fun House (NO, then Home again).
+- **Fight 1 (27,8): 3 SKEL WARRIORs 60 HP, 2 ZOMBIE MINOTAURs 63 HP**, the party unrested since 424 (MOONSHINE had
+  no MM): the fighters ran 14 squares W, a warrior and a minotaur reached the casters; AXEL and LUNA down: **reload G**.
+  `p425/ov2/fight.log`. Lesson: rest before walking on.
+- At G: FIX, REST 4:15 **broken by an ambush** (3 EVIL WARRIORs 73 HP, a PATRIARCH 33 HP): p423's try-2 plan (MOONSHINE's
+  wand MM at the PATRIARCH, LUNA's Fireball wand at the group, Holds): **won, no member down**; mace, 3 long swords
+  (900 gp each, unidentified), 32 gems (by hand: take.py breaks on DKK's record, request to Coach). REST 4:30 whole:
+  **slot H** (`p425/saves/H_ov_rested`, 29,10).
+- **Fight 2 (24,5): 6 WIGHTs:** won, but **SIR LOIN's max HP 94 -> 86 (a level drained)**: reload H (the rule). The
+  Fireball wand at `@GROUP` found no square ("aim FIREBALL -> no target") and was spent for nothing.
+- **Fight 3 (25,2): 6 WIGHTs + 3 ZOMBIE MASTODONs**, two fronts: LUNA's wand `@AT:14,12` (3 wights and a mastodon
+  in it), then `@GROUP`; MOONSHINE MM then wand; BOO, BAND TURN: **won, no drain**, 8 gems. `p425/ov5/fight.log`.
+- **fight.py plan items are split by `/`, not `,`** (`MOONSHINE=MAGIC MISSILE@WIGHT/USE:WAND=MAGIC MISSILE@WIGHT`);
+  a comma made one item "wight,use:wand=..." (it still aimed the first).
+- **Kalaman:** "CITY KNIGHTS GREET YOU. 'AT LEFT IS AN INN. OUR COMMANDER BEGS FOR NEWS. HE'S DOWN THE LANE TO THE
+  RIGHT.'" at 6,15 N, 03:36 (night). FIX: all full. **Slot I = Kalaman 6,15** (`p425/saves/I_kalaman`).
+  No difference needing a code change. Next: the inn (left), the commander (right): Cluebook C.
+
 ## Player 424 (2026-12-21): Death Knights: relieved, the siege lifted (no GUARD), out on the overland
 
 - Lab `~/gbr/player_lab/p424` (p423's, sed). DOSBox :97 pid 1944330 (p423's), not restarted.
