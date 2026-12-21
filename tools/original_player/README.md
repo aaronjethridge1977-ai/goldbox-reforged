@@ -14092,3 +14092,28 @@ open
 - W15: the SE corridors don't see the cavern; the C1 mouth (32-35,11-13) does. Stage A won from there (try 3, none down).
   Stage B puts the party back on the start squares; the beholder fires DISINTEGRATE and FLESH TO STONE rays, casts Sleep.
   Fear isn't an effect record (Dispel strips nothing). A member who 'got away' comes back for stage B.
+
+## Player 390 (2026-12-20): Champions: K, every slave freed; guard post, guard room, 2 cells and 6 patrols won (1st tries)
+
+- Lab `~/gbr/player_lab/p390` (p389's, sed; new `ff.sh LOG [PLAN]`: fight.py to the mages' turns; `ca.sh SPELL X Y`:
+  castat from the lab with the env). Fight folders `k4` (guard post), `k7` (guard room), `k9`, `k10`, `kpat2-6`.
+- **Walking into K's cells:** walk.py needs `--special 10` (the cell doors are type 5: NO ROUTE without it); cells
+  answer LOCKED. BASH. **The only way south is through the guard room 15,8** (a fight on first entry); 7,12 (beside the
+  Prison Lord) is reached round the north (13 steps from 9,12, via 14,6).
+- **Fights, all won 1st try, nobody died:** K4 guard post (FB 31,13 + 2 MM); patrol 15,7 (the 4-kapak + bozak layout
+  that beat Player 389: FB 29,16 + MM); K7 guard room (MM bozak, FB 30,15); patrol at 10,10 (**4 bozaks + 3 kapaks:
+  LUNA's FB 24,10 killed all four bozaks, their explosions chained**); K9 11,10 and K10 13,10 (FB 26,9 caught 7 of 8 / 9);
+  patrol 2 evil fighters; patrol 14,6 (3 bozaks + thaumaturgist, FB 24,14); patrol 14,6 (4 evil fighters + 4 evil
+  curates: BOO's Hold took 3, FB, MMs; **a curate's Hold Person held BAND, BOO and LUNA**, out of reach; held ends with the fight).
+- **The rule that worked:** draconians open in two rows facing ours; an empty square 3 rows behind them (row 9-10 when
+  ours are on 13-14) has every foe within dx²+dy² ≤ 10 and ours at ≥ 13. Check walls with `terrain.py` (patrol 15,7:
+  27,16 had no line; fight.py fell back to 29,16).
+- **Tool faults (Coach):** (1) a cleric's delayed Hold Person and a mage's Fireball open at once: fight.py took the
+  Fireball's aim as Hold's "another target, evil fighter" and burned AXEL (-17). (2) castat after a delayed cast says
+  "no aim yet" (exit 6), then the next caster's castat meets that aim ("REFUSED (the aim is still open)" or "MORE PICKS
+  OPEN"); with both aimed at one square it did no harm. (3) `sv.sh` from the walking menu presses s (SEARCH on) and e
+  (camp): ENCAMP first. (4) `after.sh` now SHAREs coins and answers NO to "treasure left" (items not taken: check VIEW).
+- **Rests:** 3 of 5 broken by patrols (the patrols are more than 5: 6 met this run); queue MEMORIZE first; a queue can't
+  be added to (EXIT, NO discards it; re-queue all). FIX after.
+- **Slots:** **I 14,6 rested, FIXed, spells full (19:00)**; H 11,10 after K9 rested; G 10,10 rested; F 15,7 rested;
+  E 13,5 after cell 6; D K arrival (Player 389). DOSBox :97 pid 1393969 at the camp menu after SAVE I.
