@@ -14243,3 +14243,27 @@ open
 - **Open:** after.sh answers NO to "STILL TREASURE LEFT": Jadefang's pile (500 steel, items) may be unclaimed; check 3,6
   in slot C, else replay from J and TAKE. The new commandant's items: not seen in the screens read.
 - Stopped at the context line: DOSBox :97 (pid 1673060) at 3,6, slot C.
+
+## Player 396 (2026-12-20): Champions: Jadefang's pile claimed (try 5); the second outpost, three casters trained
+
+- Lab `~/gbr/player_lab/p396` (p395's, sed). New: `jgo.sh` (reload slot J, BASH 3,6's door, to the fight). `heal.sh`
+  fixed: it read HP by field count, so a one-word name (MOONSHINE) was never cured; now by column.
+- **The pile was gone** at 3,6 (LOOK: the guards say hi): after.sh had pressed EXIT on the treasure menu and NO to
+  "STILL TREASURE LEFT". Replayed from J with plan_jadefang2 (same start every time: ours 26-29,13-14, the dragon
+  29,12). Try 3: dragon 36 -> 17 in round 1 (MMs 10 + 9), killed by AXEL in round 2, but **LUNA died while dying**:
+  **in Krynn BANDAGE is on the DONE submenu** (GUARD DELAY QUIT BANDAGE ...), which fight.py's auto-bandage doesn't
+  look at. Seen in try 5: BAND's BANDAGE (26,13) stopped MOONSHINE (29,14), not LUNA beside her (27,14); SIR's from
+  28,12 then stopped LUNA (two squares). Which dying member it takes isn't settled. Try 4: two breaths (rounds 1 and 2), BOO dead. **Try 5 won**: MMs 12 + 12, breath, SIR (delayed,
+  stepping into the dead sivak's 28,12) killed him; both mages bandaged by hand (BOO DELAYs to keep his turn for it).
+- **The pile** (take.py): 500 platinum (steel), gems and jewellery, a **Mace (price 16,384: the Mace of Disruption,
+  champions.md I13)** to BOO; the champions' plate, shields and swords left.
+- **The new commandant gives nothing** (correct): 94B3 gives TREASURE 67 only if `[4CA4]` bit 0x20 is clear, the bit the
+  supply room (88CD, 5,13) sets when its own TREASURE 67 is taken. One table, two ways to get it. Not a difference.
+- Healed at 3,6 (rc.sh x4, heal.sh; mages re-memorized 1 MM each). Out by 15,8 E (texts on the way); overland
+  15,11 -> 13,5: Up x6, Left x2. **SIR's tithe on entering** (158 steel, 7 gems, 2 jewellery): reloaded C; VIEW, TRADE,
+  Down to AXEL, **S** (not Return), each coin type, amount; then entered: no tithe.
+- **Hall:** train.py trained BAND and BOO (cl 7) and MOONSHINE (mu 7), no fee taken; it stopped at MOONSHINE's
+  "SPELLS TO CHOOSE" (4th level: Fire Shield, Ice Storm, Charm Monsters, Confusion, Fumble). My Down-until-lit loop
+  missed the highlight and L learnt the lit row: **possibly RAY OF ENFEEBLEMENT**: check her spellbook. LUNA untrained.
+- Slots: **D the hall, 3 trained** (`p396/saves/p396_trained3_D`); **C 3,6 healed, pile taken** (`p396_healed_36`).
+  DOSBox :97 pid 1681402, in the hall.
