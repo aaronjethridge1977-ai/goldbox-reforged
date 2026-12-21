@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 436 (2026-12-21): Death Knights: the crypts: tomb fight 3 won; a skeleton-warrior patrol lost once
+
+- Lab `~/gbr/player_lab/p436` (p435's, sed). DOSBox :97 rebooted once (`p436/boot.py c` stops at "LOAD FROM WHERE?":
+  `d` DEATH, `c`, then Down to BEGIN ADVENTURING one key at a time by the lit row, Return); **pid 2131921**. New:
+  `pick.py NAME` (DKK's camp/magic menus draw the selected member's name white; Up/Down to it; `castlist.sh` and `mq.sh`
+  use it: `to.sh` read Pools' party layout and picked wrong), `who.sh`.
+- Camp 14,9: FIX, rest; slot A (`A_14_9_rested`). 14,12: slot B (`B_14_12_door`).
+- **Fight 3 (14,13, J8): 3 SKEL WARRIORs + 6 WIGHTs, 5 knights + Durfey.** Planner (Agent): both clerics TURN (all six
+  wights turned, status 8), MOONSHINE's Fireball at 35,14, LUNA's at 33,18 (squares worked out: none of ours inside),
+  steel. Won, no deaths, no drain. `fl.sh` needed `--floor 0.2` once a knight fell under the floor. FIX, rest; **slot C**
+  (`C_fight3_rested`, camp 14,13).
+- **Patrol at 14,11** ("THE UNDEAD CRASH UPON YOU ONCE MORE!", ECL2 48 at 0x8B0C): **6 SKEL WARRIORs, no knights**
+  ([4C06] = 0: knights join later patrols, 2 x random(count)). Two Fireballs and six Magic Missiles: no damage at all
+  (their magic resistance). Everyone on HOLD: four warriors stood on BAND AIDA at the west end of the line (26,13) and
+  took her 85 -> 6 in about three rounds while SIR LOIN beside her went untouched; Cure Critical on herself never landed.
+  **Lost (cleric about to die): reloaded C.** `p436/t5/f.log`, `t5/probe.txt`. [4C05] = 10 at slot C: every plain
+  step is a 10% patrol; 5 plain steps to 11,10. Neither mage has Haste or Mirror Image in her grimoire.
+- No difference needing a code change. Next: the patrol plan (planner), then 11,10, 7,10, 5,10, 4,7, 4,4, 5,13, 2,13.
+
 ## Player 435 (2026-12-21): Death Knights: the High Clerist's Tower crypts: two tomb fights won
 
 - Lab `~/gbr/player_lab/p435` (p434's, sed). DOSBox :97 pid 2122206 (p434's), not restarted. New: `findgeo.py` (which
