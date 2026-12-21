@@ -262,7 +262,14 @@ if GAME_NAME == "gateway":                 # Player 237: Curse's record until a 
 if GAME_NAME == "treasures":               # Player 285: Pools' record (the saves' 510 bytes)
     GAMES["treasures"].setdefault("rec", dict(GAMES["pools"]["rec"]))
 if GAME_NAME == "deathknights":            # Player 419: Pools' record until DKK's is found (unchecked)
-    GAMES["deathknights"].setdefault("rec", dict(GAMES["pools"]["rec"]))
+    # Player 420, seen live (DKK's camp, the six records walked from DS:0xA2C6): the record is 216 bytes (the .GAM's
+    # size; the heap's next block follows); the name at 0, abilities in pairs from 0x10 (STR % at 0x1C), HP max 0x28,
+    # the item list 0x7D (Pools' item records in DS: name, next at 42, type 46, plus 50, readied 53, weight 55,
+    # count 57), the next member 0xB9 (GetKey's ^Z walk uses +0xB9), status 0xC7 (MOONSHINE 4 = UNCONSCIOUS on her
+    # sheet, the rest 0), a far pointer at 0xC2 to the casters' spell block (AXEL none), HP 0xD6. The rest is Pools'
+    # map and wrong until found.
+    GAMES["deathknights"].setdefault("rec", dict(GAMES["pools"]["rec"], size=0xD8, hp=0xD6, hpmax=0x28, next=0xB9,
+                                                 status=0xC7, items=0x7D))
 G =GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives
