@@ -14659,6 +14659,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 410 (2026-12-21): Champions, the first Citadel: P13 and P20's humans won first try; rested before the reds
+
+- Lab `~/gbr/player_lab/p410` (p409's, sed). Logs `f_p13.log`, `f_r1011.log`, `f_r99.log`, `f_r1010.log`, `f_p20a.log`;
+  plans `plan_p13.md`, `plan_p20a.md` (fresh planners). New: **`ss.sh DIR SLOT NAME`** (one step in MOVE, the stair
+  YES, then ENCAMP + save + leave camp) and **`svx.sh SLOT NAME`** (sv.sh that answers the copy-protection box with
+  cp.py, then the slot letter: the box comes up at SAVE every so often; an extra key at the slot prompt saves to that slot).
+- **P13, the main tower (6,12; sivak + 5 baaz), won 1st try in 2 rounds:** MOONSHINE's cloud (refused at 27,11 from
+  29,14, the tool took 28,11), LUNA's Sleep 26,11 (baaz asleep); SIR 85 -> 82. Treasure: steel only.
+- **The tower stair is a spiral (ECL 96, 8585-89BC; *code*, seen):** every stair question ("GO UP?" at 8,9 E, 10,9 S,
+  10,11 E: answer YES) adds 1 to the floor counter [4C05]; at 10,11 facing E the chamber (event 13, 11,11) opens only
+  when it reaches 8, else the stair drops the party back at 9,9. From 8,9: E, (E), S, S, E, then the lap **E S S E
+  twice more** (three laps in all). Each square can roll "MORE DRACONIANS" (baaz + bozaks): three such fights, all won
+  1st try (clouds; **Sleep puts bozaks to sleep**; a bozak's Lightning took LUNA 14).
+- **SIR's Dragonlance came unreadied** after P13 (a weapon sticks in a dying baaz; it comes back to the pack NOT
+  readied): SIR fought four fights with fists (THAC0 12, 1d2+6) until the P20 treasure view showed it. Readied again
+  (the lance takes both hands: the shield off). **Check every fighter's THAC0/DAMAGE after any baaz fight.**
+- **P20a (3 EVIL CHAMPIONS F7 42 HP AC 1 + an ENCHANTER mu7 19 HP), won 1st try, no damage:** LUNA walked to 25,12
+  and clouded 28,12 (a, c and the enchanter helpless at once), MOONSHINE's Fireball 31,12 (23 and 11), the fighters
+  killed the helpless; the clerics' Holds on champions: UNAFFECTED twice (saved). Treasure: plain plate, shields,
+  long swords (left). **Tas handed the scroll to MOONSHINE.**
+- **The rest (YES, one-shot camp):** queued with `mq.sh` per member (it ends at the camp menu; free.sh opened a
+  MEMORIZE question: answer YES), mages first: MM 2, Sleep 2, Cloud 3, Fireball 2, Ice Storm; BAND Bless 2, CLW 3,
+  Resist Fire, Prayer, CSW 3; BOO Bless, CLW 4, Resist Fire, Prayer 2, CSW 3. Rested 12 h 15 m clean; **no HP came back
+  in the rest** (cures did it). LEAVING THE CAMP STARTS THE REDS (ECL 9130-91AE: RED DRAGON x2 + BOZAK x4; no clock jump).
+- Slots: **E = the chamber camp, rested, healed, buffed** (Resist Fire on SIR and AXEL 80 min, PfE LUNA, Bless, Prayer;
+  the clock stands still in camp); **D = the same camp, unbuffed**; H 10,11 lap 3 doorstep; A P13 won; F P13 doorstep
+  buffed; G 6,13 (p409). Copies in `p410/saves/`. DOSBox :97 pid 1718450 at E's camp menu. SIR still has the Scroll
+  of Prot. Dragon Breath and the Potion of Speed.
+
 ## Player 409 (2026-12-21): Champions, O18 won first try; the gold dragons to the first Citadel
 
 - Lab `~/gbr/player_lab/p409` (p408's, sed). Fight logs `p409/f_o18a.log`, `f_o18b.log`; plans `plan_o18a.md`,

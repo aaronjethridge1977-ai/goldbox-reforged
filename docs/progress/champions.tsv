@@ -275,3 +275,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T07:17:28-05:00	p409	champions	won	O18b	draconian band, 3 rounds, 1st try	37
 2026-12-21T07:26:21-05:00	p409	champions	done	O	Duerghast finished: O18 won, gold dragons to the Citadel	37
 2026-12-21T07:26:21-05:00	p409	champions	start	P	the first Citadel, courtyard 6,14	37
+2026-12-21T07:32:26-05:00	p410	champions	start	P13 main tower	p410: slot G 6,13	37
+2026-12-21T07:36:17-05:00	p410	champions	won	P13 main tower	1st try, 2 rounds	37
+2026-12-21T07:47:18-05:00	p410	champions	start	P20 Windcaptain	p410: slot H 10,11 buffed	37
+2026-12-21T07:56:52-05:00	p410	champions	start	P20a humans	p410: slot H	37
+2026-12-21T07:58:45-05:00	player_410	champions	won	P20a humans	1st try	38
