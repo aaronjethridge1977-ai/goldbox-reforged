@@ -1429,7 +1429,20 @@ func _unhandled_input(event: InputEvent) -> void:
 				_stale_line_done = true
 		if _door_options != "":
 			var letter := OS.get_keycode_string(key).to_upper()
-			if letter.length() == 1:
+			# Main chat 275, Champions (game.json menus.door_menu_lit; DOSBox, the Player's p389 save D poked to 12,1 S at
+			# Neraka's prison cell 12,2: LOCKED. BASH EXIT, BASH lit): Enter took the lit BASH (through, twice); Right
+			# lit EXIT and Enter stayed; Left, 4 and 6 moved the light, comma and period did nothing (lab
+			# data/c275/krynn/klab/tr275 k2_o*, e*, M_*.png). Ours had Pool's rule below.
+			var lit_menu := bool(GameData.game().get("menus", {}).get("door_menu_lit", false))
+			if lit_menu and key in [KEY_LEFT, KEY_RIGHT, KEY_4, KEY_6, KEY_KP_4, KEY_KP_6]:
+				EclVM.menu_step(_door_options.length(), -1 if key in [KEY_LEFT, KEY_4, KEY_KP_4] else 1)
+			elif lit_menu and (key in [KEY_COMMA, KEY_PERIOD] or (letter.length() == 1 and letter >= "0" and letter <= "9")):
+				pass
+			elif lit_menu and event.is_action("ui_accept") and key != KEY_SPACE:
+				var at := EclVM.menu_lit(_door_options.length())
+				EclVM.menu_hl = at
+				_door_choice(_door_options[at])
+			elif letter.length() == 1:
 				if _door_options.contains(letter):
 					EclVM.menu_hl = _door_options.find(letter)    # chat 122: the shared highlight (0x2CF4B)
 				_door_choice(letter)
