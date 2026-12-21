@@ -14306,3 +14306,27 @@ open
   **won, first try, nobody hurt** (6 chain mail / battle axes left). Mercenaries at 14,7: BACK OFF.
 - Slots: **F = 14,12, the inn hall beside L14, rested; the mages spent a few spells on the patrol (rest in an inn room, 15,12-15, before L14)** (`p397_elf_door_F`);
   E Sanction's gate; D second outpost rested. DOSBox :97 pid 1684353 at 14,12 (camp).
+
+## Player 398 (2026-12-20): Champions, Sanction: L14 won, the warehouse and the cell won, the woman freed
+
+- Lab `~/gbr/player_lab/p398` (p397's, sed). `cp.py` now prefers a heading that stands on its own line (the rule book's
+  "Combat", p.10: word 7 = ACTIVE; the old pick took "combat" inside prose and typed a wrong word).
+- **Wall dump letters:** in `sa/walls80.txt` the NESW letters mark open sides (codes 0 and 2); codes 4/5 are doors, some
+  of them not passable (10,2 W). **The warehouse doors are on its west side:** 4,2 E -> 5,2 and 4,5 E -> 5,5; row 5
+  runs east to the cell 9,5; 9,6 is S of it. The way from the inn: 14,12 S S, W 13,14, N x7 to 13,7, W 12,7, N x3, W W
+  (10,4, L4), N N (10,2), N N (10,0), W x6 (4,0, L3), S S (4,2).
+- Inn room 15,12: queued MOONSHINE's spent MM and SC, rested; slot F. Prayer + BAND's special Bless at 14,12, then
+  **the L14 door is LOCKED: BASH (10 game minutes: the buffs lapsed)**. PARLAY, `s` = SLY (ECL PARLAY 0,1,2,2,0:
+  SLY -> 8DF7, the Myrtani text), then the fight: 7 champions (42 HP, AC 1) + the elvish mage (mu7 fi7, 28 HP).
+  Planner `p398/l14/plan.md`: clouds at 24,11 and 26,11 were **refused (counts 4)**; the mage cast LIGHTNING BOLT
+  (LUNA 13 + 13 on the bounce): round-1 condition missed, reloaded. `plan2.md`: MMs on the mage first (11 + 16), BOO's
+  Hold took him, BAND's Holds and the clouds the champions: **won, nobody hurt**. 1000 platinum, 3 gems, 1 jewellery, 4 red
+  MU scrolls (with BAND and BOO: give them to the mages), journal 16. Slot G. Rested again at 15,12 (slot H).
+- Pickpocket at 13,8: INTERROGATE: tale 2 (the guild). Mercenaries at 14,10: BACK OFF (pushed back a square).
+- **Warehouse (5,2, ATTACK):** 5 minotaurs (41 HP, AC 4, large); planner `p398/wh/plan.md`: Fireball at 31,15 (29 on
+  four), a cloud, melee: won, first try. **The cell (9,5):** 10 minotaurs in two knots; `p398/cell/plan.md`: Fireballs
+  at 23,7 (MOONSHINE) and 30,15 (LUNA's 23,7 was refused, no line: fight.py fell back to 30,15, none of ours inside),
+  Ice Storm, MMs, melee: won, first try (AXEL 64/86). **9,6: the woman thanks us and vanishes: "meet me at the end of
+  the south pier"** (4000 XP by the ECL).
+- Slots: **F = 9,6, the woman freed (mages' Fireballs and Ice Storms spent)**; G = L14 won; H = inn rested after L14;
+  I = 4,2 the warehouse door; J = 4,5. DOSBox :97 pid 1690054 at 9,6 (camp).
