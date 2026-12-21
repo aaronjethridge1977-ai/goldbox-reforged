@@ -14384,3 +14384,31 @@ open
 - Slots: **D 6,7 (after M9; LUNA 7/33, spells nearly spent)**; C 8,3 after patrol 2; J 14,4 M7 won; I 12,2 M7's door.
   DOSBox :97 pid 1690054 at 6,7. Spells left: LUNA Fireball 1, Ice Storm 1, Stinking Cloud 3, MM 2; MOONSHINE Sleep 1,
   Stinking Cloud 2, Ice Storm 1; BAND Hold 2?, CLW 3, CSW 2; BOO CLW 5, CSW 2, no Hold.
+
+## Player 401 (2026-12-21): Champions, Huerzyd: M11, M13, the tunnel, the rest room, M17 (journal 63)
+
+- Lab `~/gbr/player_lab/p401` (p400's, sed). New: `hroute.py X0 Y0 X1 Y1 [OKEV...]` (route.py on `hu/walls81.txt` and
+  `hu/ev81.txt`; it doesn't know the one-sided doors or the teleports below). `cp.py` fixed: it read the **table of
+  contents** ('Before You Play 1' -> MENUS, refused); now `pdftotext -raw` over the whole PDF and TOC lines (ending in a
+  page number) skipped -> PROTECTION; `CP_TEST='WORD # 5 "BEFORE YOU PLAY" PAGE 1' cp.py` tests without the box.
+- **Camp FIX heals the whole party in Champions** (clerics' cures, rests, relearns them: 9 h at 6,7, uninterrupted).
+  Then `mq.sh` per caster and REST refills the rest (BAND's BLESS is a SPECIAL slot: it is queued, the counts don't move).
+- **Hold Person does nothing on draconians** ("BOZAK/KAPAK/SIVAK IS UNAFFECTED", patrol at 6,5); a **kapak's bite
+  paralyses** and a sivak then "slays helpless" (AXEL 86 -> 0 in a round): reloaded D (card 14).
+- **Searching a square: SEARCH on, then LOOK** (no need to step off and back). M11 (6,4, Paladine's statue: [7ECA] =
+  search): 8 gems, 5 jewellery, 2 MU scrolls (random). M13 (the bed 11,8): 3 gems, 2 jewellery, shield, long sword.
+- Patrols (Fireball aims by dx²+dy² ≤ 10, none of ours): 6,6 (2 bozaks, 3 kapaks, a sivak: LUNA at 27,9 took all six);
+  10,7 (4 baaz, 2 sivaks: LUNA at 27,16). **A baaz kept SIR's sword: in camp `kit.sh SIR "+SWORD_.2"`** (it's back in
+  his pack). The patrol counter [4C09] stops patrols after 5 ([4C0A]=255; the 15,2 small door sets it too).
+- **The way into the tunnel (ECL move handler 819B):** walk W along row 0 to 13,0 (the spectral entryway text), then
+  **W again (into the wall)**: the party appears at 15,15 (the tunnel, mobats). Corridor N to 15,10, W, S to 14,11, W,
+  N, W to 9,10, S, E to 12,11, S, E -> the conclave 13,12 (text only). Out: 14,14 S, then **row 15 W to 0,15 -> W ->
+  9,14; row 14 W to 0,14 -> W -> 10,12; 0,13 W -> 7,10** (events 19-24 are one-way doors). Mobats: 5,15 (4), 6,13 (5),
+  0,13 (3): melee and Magic Missiles.
+- **The safe rest is event 25 (7-8,11-12), not the conclave room:** the rest handler (80BA) makes the caves
+  (y >= 10) 100% interrupt except event-25 squares. In: row 13 to 8,13, then N through the door. Rested 8 h, slot G.
+- **fight.py's cloud fallback hit BAND:** STINKING CLOUD@AT:25,12 refused (4 squares; the cloud's range is 3), and the
+  tool aimed at "the nearest offered", 27,14, with BAND inside (she gagged). Check AIM range before a @AT cloud.
+- **M17** (the presence, 4,10 from 7,10 W W W through the door at 5,10): journal 63, Bracers, a Red and a White MU
+  scroll, 8 gems, 4 jewellery. "A shadowperson directs you to the door to the south." Slot **H** (4,10, 18:06).
+- Slots: H 4,10 M17 done; G 8,12 rest room (rested); F 11,8 M13; E 6,4 M11; D 6,7 rested.
