@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 413 (2026-12-21): Champions, Kernen Square done: five weakenings, the gate (R2) won 1st try
+
+- Lab `~/gbr/player_lab/p413` (p412's, sed). ECL 97 read: `p413/kn/` (`ecl97.txt`, `sum97.txt` eclsum digest, `geo97.txt`,
+  `walls_live.txt` from walls.py). New: **`go.sh X Y`** (Kernen: groute from row 15's position on the live walls, the gate
+  squares banned, walked with walkon.sh), **`walkon.sh` answers GREET** (a disguised patrol), **`groute.py` BAN="x,y ..."**,
+  **`rr.sh`** (rest with the spells already queued; stops on a fight). Log `f_r2.log`; plan `plan_r2.md` (fresh planner).
+- **Kernen's events (ECL 97, the map value = C04F & 63):** 1 arrival (12,13; once); 2 the gate (7,4 6,8 7,8); 3 humans
+  talking (TALK: a map); 4 the rebels' meeting (14,2 8,3); 5/6 ogres; 7/8 the barracks (10,14 4,4 / 5,11 4,6); 9 Gravnak
+  (0,4 9,2); 10 the crown (14,7 11,2); 11 the old dragon (3,11 10,5); 12 training (6,14 10,6: NEW_ECL 18). The north
+  half is reached only through the gate squares: use the south doors. The weakenings count [4CEB]; at the gate red dragons
+  = 6 - count, bozaks twice that; a count above 2 skips the 2nd and 3rd waves.
+- Rests at 12,13: three clean (13 h, 10 h, 4.5 h); **cast cures don't re-queue** (REST TIME 0 until queued again with mq.sh).
+  HP never comes back in a rest: CSW x6 + CLW x8 filled the party.
+- **R4 (14,2): REVEAL YOUR MISSION, SIR speaks: "IMPRESSED", 10000 XP** (WHO menu: Up to SIR). R10 crown (14,7) YES;
+  R11 the old dragon (3,11): "DO YOU LET HIM?" YES: he dies at the gate, "THE GATE GUARD IS WEAKENED". R8 (5,11) and R7
+  (10,14): TALK, the fire YES. R9 Gravnak (0,4): allied (Player 387), +1 and his ogres at the gate. Count 5: "A GOOD FIGHT".
+- **R12 training (6,14): SIR to knight 7 (94 HP);** nobody else had a level due.
+- **R2, the gate (6,8 from 6,9 N, ATTACK), won 1st try in 9 turns:** doorstep Resist Fire on SIR and AXEL, Bless, Prayer.
+  1 sivak, 1 red dragon (33 HP), 2 bozaks. BOO's and BAND's Silence on the bozaks, LUNA's and MOONSHINE's MMs (13),
+  **SIR's lance 94 on the red (one blow)**, then SIR and AXEL killed the rest (bozak blasts: 3, 6, 5). "THE GATE TO
+  MYRTANI'S BASE IS SECURED", then the ogres' guarded camp.
+- Slots: **H = the gate won, camped under guard (6,8)**; G = gate doorstep buffed (6,9); F = doorstep unbuffed; E = after
+  the fires (10,14); D = 12,13 rested. Copies in `p413/saves/`. DOSBox :97 pid 1787625 at H's camp menu. HP SIR 91/94,
+  AXEL 78/100, the rest full. Spent: MM 2, Silence 2, Fireball 1 (begun), Bless, Prayer, Resist Fire 2.
+
 ## Player 412 (2026-12-21): Champions, the second Citadel done (Q9, Q3, Q10 won 1st try; Q8 to Kernen)
 
 - Lab `~/gbr/player_lab/p412` (p411's, sed). Logs `f_qpat2.log`, `f_q9.log`, `f_q3.log`; plans `plan_q9.md`, `plan_q3.md`

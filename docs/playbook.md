@@ -1471,3 +1471,5 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - Krynn: a potion (and a wand) does nothing until READIED: READY, then USE (camp or fight); a Potion of Healing healed 7-9 (*seen*, Champions, Player 412).
 - Krynn: SIR's Footman's Dragonlance hit a red dragon for 62 in one blow (the lance's dragon damage): put SIR on the reds first (*seen*, Champions, Player 412, a patrol in the second Citadel).
 - Krynn: an enemy enchanter (mu7) Lightning-Bolted a mage for 26 in round 1 after a 4-point MM wand zap failed to stop him: kill or cloud the enchanters with real damage first (*seen*, Champions, Player 412, Q9).
+- Champions, Kernen (R): five weakenings bring the gate (R2) down to one wave (1 sivak, 1 red dragon, 2 bozaks), then "secured" and an ogre-guarded camp: R4 REVEAL with SIR (knight, CHA 18), both barracks TALK + YES (the fire), Gravnak (allied), the crown (14,7) taken and the old dragon (3,11) let take it (NO there = a fight with him) (*code* ECL3 block 97, *seen*, Player 413).
+- Champions, Kernen: disguised, every patrol's menu (ogres, draconians, humans) is answered GREET (500 XP each) (*code* ECL 97, *seen*, Player 413).
