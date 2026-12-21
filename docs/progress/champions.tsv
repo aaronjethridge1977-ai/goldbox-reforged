@@ -166,3 +166,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T19:39:02-05:00	p391	champions	reload	K green dragons	door save J	32
 2026-12-20T19:45:43-05:00	p391	champions	lost	K green dragons	try 2 (plan2: MM first): both dragons breathed 36 at 27 HP; Band, Boo killed, mages down; card 17 stop	32
 2026-12-20T19:46:08-05:00	p391	champions	reload	K green dragons	door save J, at camp	32
+2026-12-20T19:49:41-05:00	p392	champions	skip	K	green dragons (3,14) passed by save edit [4C99]|=1 (Lead, card 17, skip 1)	32
+2026-12-20T19:54:31-05:00	p392	champions	done	K	out by the passage up (0,9 W, YES: diversion +10,000); eggs +8,000; slot A	32
+2026-12-20T19:54:31-05:00	p392	champions	train	second outpost	AXEL F7 only: Champions' tables (START.EXE 0xF8CD): good cleric 7 = 90,000, White 7 = 100,000, Rose 6 = 125,000; slot B	32

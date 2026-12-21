@@ -14138,3 +14138,20 @@ open
 - **Copy protection:** WORD #1 after CHARACTER STATUS (rule book p4) = OKAY; cp.py reads CHARACTER (the columns mix).
 - **Slots:** **J 4,14 dragon door (rested, PfE memorized)**; G 6,12 rested after the Lord; H after the Lord; I 14,6.
   DOSBox :97 pid 1605840 at the camp menu on J.
+
+## Player 392 (2026-12-20): Champions: K's green dragons passed by save edit (the Lead, card 17); out of K; AXEL F7
+
+- Lab `~/gbr/player_lab/p392` (p391's, sed). New: `dragedit.py` (the edit below).
+- **The lair gates the exit:** K's map (GEO, ECL2 block 66) gives the lair's event (map value 24) to **both 3,14 and
+  3,15**; the west side (column 2, 0,9) is reached only through one of them (the route without both: none). The Lead
+  (board, card 17, skip 1): pass by save edit. **`[4C99]` |= 1** (924F: the lair exits when bit 1 is set; 92E3 sets it
+  after the fight), live, then saved; no XP, no treasure (the TREASURE's item 69 not given). 3,14 then had no event.
+- **0,9:** the copper eggs (+8,000 each, `[4C99]` bit 2). **The passage up** is the on-move at 0,9 **facing W after
+  MOVE, Up** (not the arrival): "YOU HAVE FOUND A PASSAGE UP. IT WILL SERVE AS AN IDEAL DIVERSION. DO YOU CONTINUE?"
+  YES: +10,000 each (`[4C39]` 1, every cell counted `[4C98]` 7), then "YOU ARE NEAR NERAKA" (overland 17,8): NO.
+- **Overland 17,8 to the second outpost 13,5:** Left x4, Up x3, no wanderers. SIR's tithe; Sir Karl's services.
+- **Training: only AXEL was due** (fighter 7, 86 HP). Champions' own tables (START.EXE unpacked, 0xF8CD, 99-byte
+  rows; KrynnTraining's): good cleric 7 = **90,000** (BAND 89,415, BOO 89,257), White mage 7 = **100,000** (MOONSHINE
+  93,207, LUNA 92,602), Rose knight 6 = **125,000** (SIR 101,905), fighter 7 = 70,001. Player 391's "all six due" read
+  Pool's tables. train.py works in Champions' hall (its level reading doesn't: "LEVELS unreadable").
+- **Slots:** **A 0,9 in K after the eggs**; **B the second outpost's inn, AXEL trained, spells full**.
