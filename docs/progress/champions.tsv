@@ -181,3 +181,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T20:38:14-05:00	p393	champions	won	I11	first try; LISTEN +5,000	33
 2026-12-20T20:50:11-05:00	p394	champions	start	SO tower 1,0	tower guards at the NW stairs	33
 2026-12-20T20:58:26-05:00	p394	champions	won	SO tower 1,0	4 champions, 2 enchanters, 2 curates; +1,054 each; BAND down, bandaged	33
+2026-12-20T21:37:10-05:00	p395	champions	start	I22	ambush at 14,6, from 13,6	33
+2026-12-20T21:40:46-05:00	p395	champions	won	I22	first try; Fireball 29,10 (6 foes); LUNA to 4 HP, AXEL paralysed by a kapak	33
+2026-12-20T22:00:06-05:00	p395	champions	start	Jadefang	3,6 from 3,7; planner plan p395/plan_jadefang.md; door save J	33
+2026-12-20T22:03:39-05:00	p395	champions	lost	Jadefang	try 1: two breaths (r1 after AXEL's hit, r2 after SIR's turn) 36/18 on every figure; Jadefang killed by AXEL but BAND, BOO, LUNA dead; reload J	33
