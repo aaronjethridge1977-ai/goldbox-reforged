@@ -14658,3 +14658,37 @@ open
 - Slots: **C = 0,15, O17 won (before event 22 = O18 / NEW_ECL 96)**; J doorstep buffed; I 2,5; H O11 before O17; G arena
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
+
+## Player 409 (2026-12-21): Champions, O18 won first try; the gold dragons to the first Citadel
+
+- Lab `~/gbr/player_lab/p409` (p408's, sed). Fight logs `p409/f_o18a.log`, `f_o18b.log`; plans `plan_o18a.md`,
+  `plan_o18b.md` (fresh planners); the Citadel's ECL `p409/ci/` (`ecl96.txt`, `sum96.txt`, `geo96.txt`: events grid
+  and walls from **`p409/geodump.py BLOCK`**, a new tool: GEO1-3 read directly, no live map needed).
+- **The two WANDs were on SIR** (the member selected at Lebaum's treasure). TRADE: MOONSHINE's took one; **LUNA was
+  full (16 items: TRADE silently does nothing)**, so the 2nd went to BOO by a cursor slip, then LUNA dropped a BROAD
+  SWORD and took it. Both readied beside the mages' other wands (MM, Fireballs: several wands can be readied). Not used.
+- **The walkway (0,15) is a safe rest:** rc.sh rested 9.5 h and 5 h, no interruption; heal.sh between: all full.
+  Facing W at 0,15 = event 28 -> back to **3,5 facing W**; then N W S S S (2,5's text: the messengers) to **2,7**.
+- Doorstep 2,7: BAND PfE 10' (CAST SPELL ON WHOM: BAND; `pfe.sh BAND 20 6`), BAND Bless, BOO Prayer. Slot **J =
+  2,7 buffed**.
+- **O18a, one blue dragon** (50 HP, AC 2, 2x2, touching SIR, AXEL, BAND at the start; SIR's turn first): **SIR's
+  Dragonlance 88, dead in one blow**, nothing else spent. Treasure: 2 jewellery.
+- **O18b, the draconian band, at once** (4 baaz, 2 bozaks, 3 kapaks, 2 sivaks, all touching our row): MOONSHINE's
+  cloud AT:25,13 made bozak E helpless; AXEL killed it (hit.sh End, SW) and its blast hurt its own side; bozak F's
+  **Lightning Bolt: BAND 7, LUNA 7, BOO 14**, then MMs at LUNA. **BOO's Hold Person: UNAFFECTED on bozak, kapak and
+  sivak** (Player 406's lesson again: no Holds on draconians). LUNA's cloud AT:29,13 took a baaz. **Won 1st try in 3
+  rounds**, nobody below 24. Treasure: 2 gems, 90 steel.
+- **After: one rest on the dragons' backs** ("DO YOU REST?" YES -> camp). rc.sh rested and healed, but **cq.sh's
+  `e e` left the camp at the mages' queue and the story went on: the mages are short MM x2 and a cloud each** (queue
+  the mages first, or use mq.sh, when a rest is one-shot). Then the Citadel: the courtyard **6,14 facing N**, archers
+  (SIR 3, MOONSHINE 4, LUNA 6). Tasslehoff is in the story but not yet in the party list.
+- **The Citadel (ECL3 block 96, GEO3 96; it also holds the second Citadel's caves, events 23-26):** 6,12 = event 6,
+  the main tower (SIVAK x1, BAAZ x5; Tas: "a stairway to the right"); **6,8 = event 7, the door of endless waves (4
+  sivaks + a red dragon, then 2 + 3 reds: not that way)**; 8,9 9,9 10,9 10,10 10,11 = event 8-12, "more draconians"
+  (baaz, bozak, random); **11,11 = event 13, the Windcaptain's chamber** (3 x [37] + [40], then Tas's scroll, a rest,
+  then RED DRAGON x2 + BOZAK x4); gate towers 5,14-15 and 8,14-15 (3 sivaks + 4 bozaks each: off the route). Walls:
+  6,13 -> N is a door into 6,12; inside: 6,12 E 7,12 N 7,11 E 8,11 N 8,10 N 8,9, then the stair passages (wall code 1)
+  8,9 E 9,9 E 10,9 S 10,10 S 10,11 E 11,11.
+- Slots: **G = 6,13, the main tower's door (camped, healed, unbuffed)**; H = 6,14 landing; I = O18 won, the
+  dragons' backs (rested, before the story's Citadel); J 2,7 O18 doorstep; E 0,15 rested before O18; C 0,15 O17 won.
+  Copies in `p409/saves/`. Lab archive `player_lab/player409_lab.tar.gz`. DOSBox :97 **pid 1718450** at G (camp menu).
