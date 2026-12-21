@@ -303,3 +303,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T09:54:12-05:00	p414	champions	reload	Kernen Base S1	restart: both MMs hit the ogre allies (fight.py aim), fighters guarded; round-1 condition missed	39
 2026-12-21T09:55:57-05:00	p414	champions	start	Kernen Base S1	try 1b (restart): castat MMs at the aurak, want=7	39
 2026-12-21T10:05:24-05:00	p414	champions	won	Kernen Base S1	aurak + 4 sivaks, 5 ogre allies; no deaths; MMs on the aurak impossible (no line)	39
+2026-12-21T10:11:44-05:00	p415	champions	start	Kernen Base patrol 1	4 baaz + red dragon, on the way to S2	39
+2026-12-21T10:14:18-05:00	p415	champions	won	Kernen Base patrol 1	4 baaz + red dragon; two breaths (33 on LUNA, MOONSHINE), no deaths	39
+2026-12-21T10:25:19-05:00	p415	champions	start	S2	aurak + 3 sivaks, try 1	39
+2026-12-21T10:31:40-05:00	p415	champions	won	S2	1st try, no deaths: LUNA Fireball 24,10 on the sivaks, wand, SIR+AXEL on the aurak; it exploded	39

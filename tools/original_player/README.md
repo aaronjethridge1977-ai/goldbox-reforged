@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 415 (2026-12-21): Champions, Kernen Base: a patrol, S2 (the second aurak) won 1st try
+
+- Lab `~/gbr/player_lab/p415` (p414's, sed). New: **`csw.sh CASTER TARGET [SPELL]`** (camp: MAGIC CAST, mem.py's spell,
+  the target by Up/Down from the caster: **the WHOM list starts on the caster**; to.sh can't read that list). Plan
+  `plan_s2.md` (fresh planner); logs `f_pat1.log`, `f_s2.log`. Walls `kb/walls_live.txt`.
+- **The base uses Kernen's map (GEO 97) with the high bit set** (C04F = 0x80 | event): the live map's info bytes give the
+  events directly: **2 at 7,4 (S2), 3 at 7,1 (the vault)**, 4 at 8,3 and 14,2, 5 at 4,2 and 14,9, ... The vault is
+  reached only through 7,4 (groute with 7,4 banned: NO ROUTE).
+- **A random patrol at 6,7 -> 6,6 (4 BAAZ + 1 RED DRAGON 33 HP), won, no deaths but costly:** Sleep at 27,11 held the
+  baaz; the fighters had to cut through them, and the red breathed twice (33 on LUNA (down, status 4), 33 on MOONSHINE,
+  16 on the rest); AXEL and SIR killed it. BOO's CSW on LUNA from beside her ("CONTINUE BATTLE: YES" first). 3 gems.
+  **Both fighters' weapons came back unreadied** (the baaz): re-readied in camp (kit.sh; AXEL's first pick was the +1).
+- Healing before S2 (rests refused): BAND CSW x2 (13, 10), BOO CSW (9), BAND 4 Potions of Healing, BOO 2, MOONSHINE's and
+  BAND's Extra Healing (traded to AXEL: TRADE, Up to him, SELECT). Doorstep at 7,5: BOO Bless + Resist Fire on SIR,
+  BAND Prayer (camp; one step). Slot E.
+- **S2 (7,4): AURAK 36 HP AC 0 + 3 SIVAK 27 HP + 4 OGRE allies, no baaz; won 1st try, no deaths, 2 rounds + the ball.**
+  A diagonal corridor; the aurak started beside SIR, AXEL and BAND. **LUNA's Fireball at 24,10** (23,11 refused; aim kept
+  open, `castat.py --aim`) went off at once: two sivaks 6 and 17, the third resisted. **The aurak is never offered
+  TARGET** (not in NEXT, MANUAL on its square shows no TARGET): MOONSHINE's MM wand killed the 6-HP sivak instead.
+  SIR 18 + AXEL 14 (aurak 4), BAND and BOO finished the sivaks; SIR 18: GOES MAD (20); AXEL 15, SIR 12: ARISES IN A NEW
+  FORM (it breathed: BAND 6 + 10, AXEL 4). Everyone beside it walked off (MV; back attacks 4 and 8); GUARD still swung at
+  it when it came adjacent (0 damage); it exploded: SIR 7, AXEL 7. 824 XP each, 5 gems.
+- Slots: **D = S2 won, camped at 7,4**; E = S2 doorstep buffed; H = doorstep unbuffed (7,5); G = after the patrol (6,6).
+
 ## Player 414 (2026-12-21): Champions, Kernen Base entered; S1 (the aurak) won
 
 - Lab `~/gbr/player_lab/p414` (p413's, sed). ECL 98 read: `p414/kb/` (`ecl98_3.txt`, `sum98.txt`). New: **`aimto.sh NAME [HP]`**
