@@ -14543,3 +14543,21 @@ open
   AC -2 -> -5), Long Sword +3 (SIR; his +2 to AXEL, readied)**; "a good place to rest": rested clean, healed.
 - Slots: **D = O11 rested (12,4, 00:37)**; E O7 won rested; F 5,15 rested; G 9,3 (Skyla's door); I/J O7's door.
   DOSBox :97 **pid 1718450** at D (in camp).
+
+## Player 406 (2026-12-21): Champions, Duerghast: O13 won, first try
+
+- Lab `~/gbr/player_lab/p406` (p405's, sed). **p406/walls.py passes `special=set()`** (p405's hid the doors 5/a).
+- **O13 is ECL events 18 and 19 (east wing):** 18 at 10,8 ("you surprise a fighter ... dashes through the door to
+  the south"; x > 8 sets [4CBD]=255) and 19 at 12,8 (needs x >= 8 and [4CBD]=255: "the fighter has run into
+  reinforcements"). The west wing's 5,7 / 4,8 (4,7 S locked) is the same pair. **From O11 (12,4):** N 12,3, W W W 9,3,
+  S x5 9,8, E (door) 10,8 (event 18), S 10,9, E (door) 11,9, E 12,9, **N (door) 12,8 = the fight.**
+- Patrol at 9,5 on the way: 5 baaz, 4 kapaks, 2 sivaks touching our row: clouds AT:26,13 and AT:28,13, melee; won
+  1st try (a kapak paralysed MOONSHINE: fight.py stops "held": rerun it). Back to O11, rested (rc.sh), healed, rested.
+  Slot **D = O11 rested (14:56)**; **H = 12,9 O13's door** (full, unbuffed).
+- **O13: only 6 sivaks and 2 bozaks came** (the script loads 6 sivaks, 4 bozaks, 2 champions [37], 2 priests [43]:
+  memory and the screen both show 14 figures, the humans and two bozaks absent). Bless (BAND) and Prayer (BOO) cast in
+  camp at 12,9, one step. Fresh planner's plan `p406/plan_o13.md`: LUNA's cloud AT:26,11 (bozak G + 3 sivaks, none of
+  ours), Magic Missiles at bozak H, the fighters melee. **Hold Person on draconians: "UNAFFECTED"** (bozak and sivak,
+  every time: don't plan Holds on draconians). Bozak H's **Lightning Bolt** (LUNA 13+6, BAND 6) and later its
+  **Stinking Cloud** (LUNA gagged, SIR and BAND coughing) were the damage; slain bozak G exploded (AXEL 3, sivaks 5
+  and 3). **Won 1st try**, 857 XP each, 40 platinum, 6 gems; journal entry 29. Slot **I = 12,8 O13 won (15:18)**.
