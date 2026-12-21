@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 430 (2026-12-21): Death Knights: Vingaard: the inn, the armorer, the Dream Merchant (the dream battle not played)
+
+- Lab `~/gbr/player_lab/p430` (p429's, sed, chmod). DOSBox :97 rebooted once at the end by `p430/boot.py b` (pid 2111157).
+- **Signs = event ids 1-11 in ECL1 block 33's order** (FLUFFY PILLOW 1, ALE 2, STAVES 3, MOONS 4, RED BLANKET 5, HALF-CLOSED
+  EYE 6, CANDLE 7, SWORD AND HELM 8, SHOE 9, BOW AND DAGGER 10, BREAD 11): `p430/evsq.py`'s squares give each shop. Event 33
+  = a family's home ("ANGRY, THEY DEMAND YOU LEAVE": YES). 12,2 (event 30 side) sells blankets; 12,14 a workroom.
+- **The inn: 0,2, step W** ("ROOMS COST 4 STEEL" YES; "FIRST, CURSE TAKHISIS. DO IT?" YES = journal 47; WHO WILL BUY: SELECT).
+  The party appears at 15,2 of the NE block (12-15,0-2: no door to the street; kroute finds no route). "LAST DOOR ON LEFT":
+  **W N W N W to 12,0 "A PLAIN ROOM"**. In camp the memorize lists still held the used spells (KEEP each); REST 10 h to
+  00:14, FIX. **Slot J** (`p430/saves/J_ving_inn`). Out: E S E S E E lands on 0,2.
+- **The armorer 15,11** (from 14,11 E; open at 01:05): menu BUY VIEW POOL APPRAISE (gems and jewellery only); **selling is
+  VIEW, ITEMS, SELL** (2,000 steel offered for plate mail). Coins weigh 1 each, so selling heavy spares adds weight:
+  BAND's spare plate, shield, long sword and two-handed sword were DROPPED (encumbrance 1,896, still MOVE 3 from 1,206 steel).
+- Wandering gangs at night ask "LOOKING FOR SOMEONE?" (YES, DREAM MERCHANT: the eye sign) or "KNOW YOU ... SEBAS?" (NO: they
+  leave). Training halls ask "WILL YOU TRAIN?" on the route (NO).
+- **The Dream Merchant: 8,14, from 9,14 step W** (sign HALF-CLOSED EYE). "FRIENDS FROM KALAMAN ... THE SLEEPSTONE?" YES: he
+  shows Thom's vision, the party camps (slot D `D_dm_sleep`); REST 8 h: "YOU AWAKE SCREAMING ... SIR THOM'S DREAM!" journal 7.
+  In again: menu **DREAM SLEEP NOTHING**; DREAM: journal 12, "SO START AT THE CANDLE, AND FOLLOW THE RED DOORS." **Slot E**
+  (`p430/saves/E_dm_explained`, 9,14 01:33). No dream battle was demanded (the truce was kept in Kalaman).
+- **SLEEP** (the elixir that ends the nightmares): journal 5 "DOGS DISTURB MY DREAMS", "WILL YOU KILL THEM?" YES: the fight
+  opens at once: **15 HELLHOUNDs** (7 HD, 32 HP, AC 4, THAC0 13, one 1d10 bite) in two knots east and west of the party +
+  **a BLACK MAGE** (mu 10, 28 HP) at 21,7 (`p430/dream1/field.txt`, `records.txt`). Not played: the context line came;
+  reloaded E. No difference needing a code change.
+
 ## Player 429 (2026-12-21): Death Knights: into Vingaard (D): its map, three fights won, one reload
 
 - Lab `~/gbr/player_lab/p429` (p428's, sed; **`chmod +x p429/*.sh` after the copy**: the sed dropped the mode). DOSBox :97
