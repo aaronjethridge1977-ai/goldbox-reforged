@@ -185,3 +185,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T21:40:46-05:00	p395	champions	won	I22	first try; Fireball 29,10 (6 foes); LUNA to 4 HP, AXEL paralysed by a kapak	33
 2026-12-20T22:00:06-05:00	p395	champions	start	Jadefang	3,6 from 3,7; planner plan p395/plan_jadefang.md; door save J	33
 2026-12-20T22:03:39-05:00	p395	champions	lost	Jadefang	try 1: two breaths (r1 after AXEL's hit, r2 after SIR's turn) 36/18 on every figure; Jadefang killed by AXEL but BAND, BOO, LUNA dead; reload J	33
+2026-12-20T22:10:48-05:00	p395	champions	start	Jadefang	try 2, plan_jadefang2.md	33
+2026-12-20T22:14:58-05:00	p395	champions	won	Jadefang	try 2 (plan_jadefang2): MMs 18+12+12, AXEL; one breath (r1); nobody dead (MOONSHINE bandaged); Fireball + 4 Holds mop-up; pile left unclaimed (after.sh NO)	33
