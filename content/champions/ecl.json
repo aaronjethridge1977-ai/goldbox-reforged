@@ -71,8 +71,8 @@
 		"script_bank_cleared": true,
 		"award_experience": true,
 		"_about_award_experience": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclAwardExperience, read only; files: 40 uses, ECL1.34, ECL2.49-66, ECL3.81-98): 0x41's first operand picks the whole party (not 0) or the current member (0), the second is a total (a word); each member's share is the total divided by its non-zero class levels (cleric to thief), added only while the member is in play (record 0x10D, the enabled byte); first 'Congratulations the party gains experience!' (or 'Congratulations <name> gains experience!') in the text box, cleared first, then a pause at the game speed (PauseOnly, as DELAY). Not yet seen in DOSBox. Pool and Curse decode 0x41 and only note it.",
-		"damage_rolls_per_member": true,
-		"_about_damage_rolls_per_member": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclDamage, read only): no roll before the branch: a member is picked first (not the whole party), then the whole party's form rolls once a member before its save, the single forms once, the volley once an attack before its target and d20. Curse rolls once for the whole party, first. Not yet seen in DOSBox."
+		"damage_rolls_per_member": false,
+		"_about_damage_rolls_per_member": "Main chat 252 (Talonius' Silver Blades eclvm.pas EclDamage, read only): no roll before the branch: a member is picked first (not the whole party), then the whole party's form rolls once a member before its save, the single forms once, the volley once an attack before its target and d20. Curse rolls once for the whole party, first. Main chat 275, DOSBox twice (lab data/c275/krynn/klab/tr275 e22_o3, f22_o3-4; the Player's p389 save D poked to 5,10 N, Neraka's prison 5,9: JEWELRY ... RETRIEVE IT? YES, SLABS FALL FROM THE CEILING, ECL2.66 90B4 DAMAGE 208, 4, 6): every member hit for the same 4d6 (16 each; again 23 each, all six): Champions rolls once for the whole party, as Curse; ours had rolled each member (9, 15, 13). Off for Champions; the single and volley forms not seen."
 	},
 	"press_text": "PRESS BUTTON OR RETURN TO CONTINUE."
 }
