@@ -280,3 +280,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T07:47:18-05:00	p410	champions	start	P20 Windcaptain	p410: slot H 10,11 buffed	37
 2026-12-21T07:56:52-05:00	p410	champions	start	P20a humans	p410: slot H	37
 2026-12-21T07:58:45-05:00	player_410	champions	won	P20a humans	1st try	38
+2026-12-21T08:12:29-05:00	p411	champions	start	P20b		38
+2026-12-21T08:19:44-05:00	p411	champions	lost	P20b	breath 33 killed BOO and LUNA; SIR coughing in own cloud	38
+2026-12-21T08:20:32-05:00	p411	champions	reload	P20b	E	38
+2026-12-21T08:22:48-05:00	player_411	champions	won	P20b	try 2; LUNA at 0 (unconscious, breath 33)	38
+2026-12-21T08:24:13-05:00	p411	champions	reload	P20b	LUNA died in the crash (14 to all, right after the fight)	38
+2026-12-21T08:27:16-05:00	p411	champions	won	P20b	try 3 (after the crash death reload): MM x4 on the reds, SIR lance, AXEL; no breath	38
