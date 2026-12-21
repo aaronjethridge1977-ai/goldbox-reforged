@@ -14422,3 +14422,21 @@ open
   `W S S S S S S E S` (15,6 the jailer's text, 15,7 the room).
 - Slots: **I 15,0 Duerghast entry (all full, 19:26)**; H 4,10 M17 done; G 8,12 rest room (rested); F 11,8 M13; E 6,4
   M11; D 6,7 rested. DOSBox :97 pid 1707540 (camp at 15,0).
+
+## Player 402 (2026-12-21): Champions, Duerghast: O4 (the torture room)
+
+- Lab `~/gbr/player_lab/p402` (p401's, sed). **Walking needs MOVE first** (the adventure menu `MOVE AREA CAST ...`:
+  `k.py m`, then `step.py`; step.py stops unless row 24 is EXIT). **droute's `W S S S S S S E S` meets a locked door
+  at 14,2 -> 14,3: BASH** (SIR opened it at once); the route doesn't know locks.
+- **Camp casting without a target:** camp, `to.sh BAND`, `k.py m c`, `mem.py BLESS 0` (lights the row), `k.py c`:
+  the spell is gone from the list = cast. Bless and Prayer at 15,6 (one step, one minute) still stood in the fight
+  (fld.py shows "Bless, Prayer" on all six).
+- **O4 won on the 2nd start** (slot J = 15,6 the door, unbuffed). Fresh planner's plan: `p402/plan_o4.md` (clouds at
+  26,13 and 29,13, Holds on the humans only, Fireballs at 28,16 and 26,16 from round 2: both miss row 12).
+  Start 1 (no buffs): **all 8 in the two clouds saved** (coughing only); BAND hit before her turn (no CAST);
+  **fight.py's `HOLD PERSON@EVIL PRIEST` filled the 3rd target with a SIVAK** ("another target, sivak"; nobody
+  held) and the priest's own Hold took nobody: round-1 condition missed, reloaded. Start 2 (Bless + Prayer at the
+  door): MOONSHINE's cloud gagged a sivak, 2 champions and a priest; LUNA's a 2nd champion; SIR and AXEL slew both
+  helpless sivaks; `HOLD PERSON@EVIL` (BAND, BOO) held champion f and priest i; round 2 the two Fireballs (32 and
+  27 a figure) killed or dropped the rest; won in round 3. 1295 XP each, 5 gems; plate, shields, flails, long swords
+  left. Damage: AXEL -8, BAND -6. Slot **H = 15,7 O4 won (20:43)**.
