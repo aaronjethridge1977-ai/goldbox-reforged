@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 435 (2026-12-21): Death Knights: the High Clerist's Tower crypts: two tomb fights won
+
+- Lab `~/gbr/player_lab/p435` (p434's, sed). DOSBox :97 pid 2122206 (p434's), not restarted. New: `findgeo.py` (which
+  GEOn block sits in memory: **the crypts are GEO2 block 48, ECL2 block 48**, `p435/ecl48.txt` its listing), `fl.sh`
+  (fight.py, and an ally SOLAMNIC KNIGHT that can't strike gets Escape + GUARD, the plan's LEFT goes on).
+- **ECL2 48 (read):** the events by square: 14,5 / 14,9 / 14,13 the tomb fights (J6-8; knights join), 11,10 Durfey's
+  warning (J9), 7,10 the barred doorway, 5,10 the interrogation room's fight (J12), 4,7 the north doorway's fight, 4,4
+  the cell's fight (also from 1,10), 5,13 Sturm's tomb (J14), 2,13 the tunnel (J15). Patrols: on a plain square, while
+  [4C68] = 1 and fewer than 7 have come ([4C06]), after 10 steps a 10% chance each step; resting can break into one.
+- Camp at 11,3: FIX + 7 h rest held; slot F (`F_crypt_rested`). **sv.sh can't save DKK (SAVGAM?.PTY): use dsv.sh.**
+- **Fight 1 (14,5, slot G at 14,4):** 5 SKEL WARRIORs + 2 WIGHTs in contact, 3 knights with us. Planner (Agent): TURN
+  (both wights turned), LUNA's Fireball at 28,16, steel. **MOONSHINE's MV out of contact cost 42 HP of free blows (6/48)**
+  and BAND's walk to cure him 45. Won, no deaths, no drain (max HP unchanged); 3,041 XP each. FIX + rest; slot H.
+- **Fight 2 (14,9, slot I at 14,8):** 2 SKEL WARRIORs + 2 WIGHTs 12 rows off, 5 knights. Two Fireballs at 38,24 (one
+  wight dead), TURN, steel. Won, no deaths; 1,327 XP each. **Slot J** (`J_fight2_won`, camp 14,9; mages' MM and
+  Fireballs spent, not rested).
+- No difference needing a code change. Next: rest, then 14,13 (J8), 11,10, 5,10, 4,7, 4,4, Sturm's tomb 5,13, 2,13.
+
 ## Player 434 (2026-12-21): Death Knights: out of Vingaard to the High Clerist's Tower; the crypt fight won, Durfey joins
 
 - Lab `~/gbr/player_lab/p434` (p433's, sed, chmod). DOSBox :97 rebooted once by `p434/boot.py b` (pid 2122206). New:

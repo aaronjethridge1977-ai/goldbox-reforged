@@ -43,3 +43,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T17:26:02-05:00	player_434	deathknights	done	Vingaard	left by the gate 0,15; no training (none eligible)	43
 2026-12-21T17:26:08-05:00	player_434	deathknights	start	High Clerist's Tower	entered 0,1	43
 2026-12-21T17:30:49-05:00	p434	deathknights	won	High Clerist's Tower	J5 crypt: 3 skel warriors + 6 wights; Durfey joined; slot E	43
+2026-12-21T17:33:05-05:00	player_435	deathknights	start	high-clerist-tower	p435 from slot E camp 11,3	43
+2026-12-21T17:38:45-05:00	player_435	deathknights	start	tomb-fight-1	J6 14,5 slot G	43
+2026-12-21T17:45:43-05:00	p435	deathknights	won	tomb-fight-1	5 skel warriors + 2 wights (turned), 3 knights help; no deaths; MOONSHINE to 6 HP	43
+2026-12-21T17:55:17-05:00	p435	deathknights	won	tomb-fight-2	J7 14,9: 2 skel + 2 wights; Fireballs + TURN; no deaths	43
