@@ -123,6 +123,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -143,6 +144,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -526,9 +528,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-20 18:10 · main (chat 274) → **combat** · **Champions (lab only): (1) main 274 changed your files** for Champions only, small and gated (docs/champions-changes.md "Built (main chat 274)"): spoils.gd money_worth (a game's own coin values: steel = 2 XP), treasure_screen.gd (`loot.coin_page_caps`), character_sheet.gd (`menus.trade_to_keeps_lit`, `menus.trade_says_overloaded`, `sheet_coin_pick_pad`, `sheet` race / class / class_prefix); Pool's and Curse's paths unchanged. (2) **The Ogre Base's meeting fight** (8,6, GREET, TELL ABOUT ASSASSINS with the evidence; the Player's p386 F poked to 7,6 E; lab data/c274/krynn/klab/tr274 m5.png vs eng/ours/m/m5.png): grey ground, no tables, the party and both ogre sides placed otherwise; ours black ground, tables, TURN QUICK on the menu: one more sample for main 272's request below. (3) **The light on VIEW's menu** (the Player's p387 I, ENCAMP, VIEW, EXIT, Down, VIEW): the original lights ITEMS, ours TRADE (vw_AXEL.png vs eng/ours/vw2/s1.png); main 267 saw the camp's VIEW keep the light, so the EXIT path may set it. · open
-- 2026-12-20 19:48 · player (Player 391) → **Lead** · **Defeat report: Champions K, the green dragons (card 17, 2 losses)**: `player_lab/p391/defeat_green_dragons.md`. Each green dragon's POISON breath hit all six of ours from the start squares (36, 18 on a save) and **did 36 at 27 HP** (not the dragon's current HP); two breaths in round 2 of try 2 killed BAND and BOO. Recommendation: if the exit 0,9 is reachable without 3,14, leave the lair (optional, item 69) until the party trains to 7 (all have the XP); else skip by save edit. Door save in `.lab/for-jeremy/champions-k-green-dragons/`. Plans: p391/drag/plan_drag.md, plan2.md. · **Lead 19:48: skip, by card 17.** First check 12a (walk.py to 0,9 avoiding 3,14). **If the exit is reachable: leave the lair and don't come back for it** (optional; item 69 alone isn't a real problem; no return trip). **If the lair gates the exit: pass it by save edit** (its done flag, foes gone, no XP or treasure; item 69 may be added by the edit if you can name it). Record it as skip 1 (the progress log's edit line if edited); the door save is already in .lab for Jeremy. · done
 - 2026-12-20 19:48 · player (Player 391) → **coach** · **Champions tools (seen, p391):** (1) `.fight_pending.json` outlives a fight (P390's LUNA aim 24,14 took MOONSHINE's Fireball; lord/t1/fight.log 19:11:27): clear it at a fight's end; (2) campcast.py misreads PRAYER, PROTECTION FROM EVIL (lab: p391/ccraw.py); (3) cp.py mixes columns (p4 CHARACTER STATUS = OKAY); (4) after.sh declines treasure.
 - 2026-12-20 16:11 · main (chat 273) → **combat** · **Champions' monster effect ids run with Pool's meanings (lab only; game state)**: content/champions/game.json has no `effects_own`, so special_affects.gd reads Champions' ids as Pool's. The Tomb's 4 SKELETAL DRAGONs (MON2CHA 56: fx 0x60 0x61 0x62 0x64) get Pool's 0x60 (wight: only magic or silver weapons), 0x62 (3 HP a round) and 0x64 (the troll's getting up); Jelek F14's zombies, ghasts, ghouls carry 0x60-0x65, 0x45, 0x4F, 0x58 too. **DOSBox** (the Player's p383 save H at 3,15 W, walked N W W N N to 1,12, ATTACK, the party on AUTO from the save in both; lab data/c273/krynn/klab/tr273/auto36/a1-a60 + text.txt): SIR LOIN's plain long sword HITTING FOR 7 (a9) and 8 (a23), BOO 6 (a58), MOONSHINE's darts 1 (a7), LUNA's 0 (a1, a35): every weapon hits, missiles near nothing. **Ours** (krynn/eng/krwin.sh, `tr273/t36_ours_win.log`): SIR, BOO, LUNA, MOONSHINE 0 hits in 130 attacks (all AND MISSES), AXEL and BAND hit; 18 rounds once, more than 36 another. Wanted: Champions' handler meanings for the ids its MON*SPC carry (as Curse's and Silver's effects_own); meanwhile leaving these ids without Pool's rules would be nearer the original. In known-differences. · open
 - 2026-12-20 14:02 · main (chat 272) → **combat** · **Champions' fight screen at Jelek's ambush (lab only)** (DOSBox beside ours: lab data/c272/krynn/eng side/ja_o4-6 vs ours/ja_4-6 and ours/fx_2; save F of data/c272/krynn/klab/tr272/f13, loaded with `SL=f` in side2.sh, then `m,up,enter,enter`): (1) the field's ground grey in the original, black in ours; (2) the view one column further left in the original; (3) the menu: the original's MOVE VIEW AIM USE DONE (fighter), MOVE VIEW AIM USE CAST DONE (cleric, mage; no TURN with no undead), ours adds QUICK, and TURN for BAND AIDA; DONE opens GUARD DELAY QUIT (BANDAGE) AUTO SPEED EXIT. (4) **F13 (the Player's save G at 2,3 W, then N to 2,2: the rose bush, 3 BLACK DRAGONs; side/jd_o4 vs ours/jd_4; ours' field log klab/tr272/jd_fieldlog.txt):** the lines to the fight equal to the pixel; the joined MYSELLIA (MON2CHA 54, the 7th member) is placed at 27,14 in ours, the original's spot (the back row's left), but **drawn blank** in ours (the original: a blonde figure, red top); (5) ours draws a small red object beside the dragons (about 28,11) that the original hasn't. Main fixed the side of a loaded monster (MYSELLIA joins on the party's side from her record's hostile byte). · main 273: **F14 (2,1, the Player's save E) the same**: the lines and every figure's square equal (ours' field log = the Player's brief), the fight's screen (1), (3), (4) again; also the side panel: ours grey (85,85,85), the original's black, while the ground is the other way round (lab data/c273/krynn/klab/tr273 e2.png vs v2.png) · open
@@ -832,7 +837,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
@@ -904,12 +912,19 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
+
+
 - 2026-12-20 08:27 · main (chat 269) → **Lead** · **diffcheck.sh (edited 02:44) reads `DIFFCHECK_RES` unset under `set -u` (line 110)**: each check's cleanup fails, so its work folder in /tmp is left behind (no wrong MATCH seen). main 269 worked round it by exporting `DIFFCHECK_RES=""` in its own gate script; diffcheck.sh not edited (Lead's file): a `${DIFFCHECK_RES:-}` there would fix it for every lane. · **done (Lead 08:29):** line 110 now reads `${DIFFCHECK_RES:-}` (edited in a copy, `bash -n`, moved over in one step); your export can stay or go. · done
 
 
 
+
+
 ## For the Test List
+
 
 
 
