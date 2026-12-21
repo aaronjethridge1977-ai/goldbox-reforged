@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 426 (2026-12-21): Death Knights: Kalaman: the inn, Commander Daine, the Bout Hall, the Dream Pavilion won
+
+- Lab `~/gbr/player_lab/p426` (p425's, sed). DOSBox :97 pid 2023224 (p425's), not restarted. Kalaman = **GEO1 block 32**
+  (the Cluebook's map, `p426/cb/kalaman.png`). New: `kroute.py` (droute.py that never crosses wall code 6, the bazaar's
+  fabric: stepping into one asks "CUT THROUGH?", answered NO), `kgo.sh X Y` (kroute + dstep from the live square,
+  texts printed via rd.py; stops at a question, a fight or the same text twice).
+- **The inn (C3):** 4,14 (door W of 5,14) "ALL ROOMS ARE FREE", but a rest there is broken: "GO TO AN INN!". **Rest at
+  3,14** (whole). A rest offers 00:00 when nothing is to learn: set HOURS, ADD by hand.
+- **Commander's house (C8): from 15,4 N to 15,3:** Daine: journal 10; TELL OF SIR KARL? YES; MENTION THE DREAM
+  MERCHANT? YES: "HE HAS A PAVILION IN OUR BAZAAR ... WATCH FOR A GAUNT-FACED MAN. HE IS SOTH'S AGENT", journal 19.
+- **Bout Hall (C6): 13,9 N to 13,8** ("NEED TO TRAIN?" YES; the hall menu; TRAIN CHARACTER, PICK CHARACTER: Return
+  takes the lit member, Down moves it; the light can't be read from rows). **AXEL fighter 9 (112 HP), BAND and BOO
+  cleric 9 (85), MOONSHINE mage 8 (Minor Globe), LUNA mage 8 (Lightning Bolt)**; SIR not due.
+- **Memorize needs KEEP:** after the picks EXIT asks "SPELLS OK? KEEP EXIT": `k`; Escape throws the picks away (lost
+  once here: 8 hours rested for nothing). One k.py call a pick (`@SPELL`, then `m`); NEXT (`n`) for later levels.
+- **Temple (C5)** 9,15 / 11,15 from the N: "SHUT FOR THE NIGHT" at 16:16. **Bazaar gates shut at 16:22** too ("SHUT FOR
+  THE NIGHT" at 6,13 N): by day only (morning 07:26 was open). 4,8: a peddler's "DIVINE DRINK FROM HYLO": NO.
+- **Dream Pavilion (C9): 3,3 W to 2,3** (slot F = 3,3 07:43, `p426/saves/F_pavilion_door`): "SUDDENLY, MEN CHANGE
+  FORM!": 7 SIVAKs (F6, 27 HP, AC 1), two in contact. Fresh planner (`p426/pav1/plan.md`): LUNA Fireball @35,12 (one
+  dead), BOO Hold, BAND Prayer, then MMs and melee: **won, no member down**, 30 turns (`p426/pav1/fight.log`). After:
+  "A CRY TO THE WEST!" at 2,3 07:49. **Slot E** (`p426/saves/E_pavilion_won`).
+- No difference needing a code change. Next: west of the Pavilion (Cluebook C10: the ripped wall, the trails).
+
 ## Player 425 (2026-12-21): Death Knights: the overland to Kalaman (three fights, one reload), at Kalaman's gate
 
 - Lab `~/gbr/player_lab/p425` (p424's, sed). DOSBox :97 restarted by `p425/boot.py` (pid below).
