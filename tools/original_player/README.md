@@ -14155,3 +14155,22 @@ open
   93,207, LUNA 92,602), Rose knight 6 = **125,000** (SIR 101,905), fighter 7 = 70,001. Player 391's "all six due" read
   Pool's tables. train.py works in Champions' hall (its level reading doesn't: "LEVELS unreadable").
 - **Slots:** **A 0,9 in K after the eggs**; **B the second outpost's inn, AXEL trained, spells full**.
+- **Vault (the second outpost, NEXT, VAULT):** DEPOSIT pools the party's steel: 7,500 in (lots of 100, fee 20); the
+  1,092 left on AXEL. BAND moves 12 again (was 3), BOO 9 (dropped a spare SCALE MAIL, BROAD SWORD, SHIELD; his chain
+  mail and STR keep him at 9). BOO had no weapon readied: MACE readied.
+- **The commandant:** "FIND SIR LEBAUM" (Sanction, L). Taken first: **I, the Southern Outpost** (given before J, never
+  done; 35,000 each at I7). Overland 13,5 -> 15,11: Right x2, Down x6, YES; no 12-hour jump this time (01:30 on
+  arrival, escorted to the commandant, journal 12, out at 6,8).
+- **The Southern Outpost's map** (ECL2 block 68; `p392/so/ecl68.txt`, `sum68.txt`, `map68.txt`: the square's value =
+  the event): 13 the inn rooms (8,4 7,5 7,6; the door 8,6 W is LOCKED; **"your room is at the end of the hall": 8,4**),
+  36 the isolated checkpoint **I8 (9,4, reached from 9,5)**, 39 the checkpoint at 9,3 (children's voices; LEAVE OR
+  DIE), 23 the children (9,2), 22/24/25 houses (men, draconians, officers) on row 2, 27 the jail's guards (1-4,10),
+  32 cells (1,9 3,9), 37 the secret door (0,9), 28/29 the 'commandant' (3,8 / 4,8), 30 Jadefang's barracks (3,6), 15
+  the evil door (3,7), 11 the supplies (5,13, item 67), 20 a draconian ambush (14,6), 21 the card players (14,9),
+  **1 a very large draconian force (14,7 14,8): keep off**; 0 the streets (random guards).
+- **I4 done:** 8,4: A RAGGED MAN, LISTEN: +1,000 each, journals 87 and 13 (the jail's secret door).
+- **Stopped at the I8 door** (context ceiling): 9,5 N in camp, Prayer, Bless, PfE on LUNA cast (unsaved); spells
+  full in slot D (`p392/so/spells.txt`). I8's fight (9719-9929): 4 guards (37) and the leader, who turns into a
+  draconian (25); the 9D45 menu first (LEAVE goes back). Plan it by the fresh planner at the fight's start.
+- **Slots:** A K 0,9 (eggs); B the second outpost's inn, AXEL trained, vault; **C the Southern Outpost arrival
+  (6,8)**; **D 9,5, the I8 door, spells full, unbuffed**. DOSBox :97 pid 1605840 in camp at 9,5 (buffed, unsaved).
