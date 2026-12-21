@@ -328,3 +328,38 @@ Walks (walk5+walk9+walk4): the first staging narrowed every map (+0.4 s a call, 
 plain route crosses a marked square: 17.8 -> 18.0 s (reps spread 0.6 s): not slower.
 
 **Local model:** none: the jobs here are lookups and one-call tools, no text to judge.
+
+## 10. What fills the Player's context (Coach 31, 2026-12-21)
+
+The Lead's question (12:54): the Player is 63 % of the week; what do its runs re-read? Measured from the stream logs
+`~/gbr/lead/logs/player_333.log` .. `player_418.log` (86 runs, read only) by `player_lab/coach3/c31/usage.py LOG...`.
+**Weights** (usage taken as proportional to list price): input 1, cache write (1 h) 2, cache read 0.1, output 5.
+**Per run:** 2.22 M units, 37 min (3.6 M units an hour), 148 calls, peak context 169 k (median 167 k); reads 69 %,
+writes 14 %, output 12 %, subagents 5 %. **44 % of the cost is in calls made with more than 115 k in context.**
+
+Two views of the same total (don't add them): **content** = the tokens a tool's turn adds to the context (its
+result, plus the call and the thinking around it) x 2 once + x 0.1 on every later call; **calls** = what the calls
+that issue the tool cost (each re-reads the whole context: ~10 k units at 100 k).
+
+| # | what | calls | k tok a turn (result) | content | calls | proposed cut | est. saving |
+|---|---|---|---|---|---|---|---|
+| 1 | base: system prompt, tool schemas, CLAUDE.md, post + run notes | 1 a run | 24.8 | 18.7 % | | `--tools Bash,Read,Write,Edit,Agent` (drop Workflow, Cron*, Skill, ... schemas); post + notes 11.5 k chars -> 6 k | ~0.75 % per 1 k cut: 4-5 % |
+| 2 | k.py (single keys, `-` screen reads) | 4259 (50 a run) | 0.58 (0.14) | 12.9 % | 25.4 % | 90 % of k.py calls come in runs of 2+ (`k.py e`, `k.py -`, `k.py m`...): one call per key chain with a wait-for-text (go.py's `@TEXT`), a grep of the screen in the same call | k.py calls halved: ~10 % |
+| 3 | opening reading (to the first game call) | | 19.4 a run | 13.6 % (overlaps 4) | | one state digest (where, party, plan, open requests, 3 k) the last run writes; the post names sections only | halved: ~6 % |
+| 4 | docs: cat/sed/grep of .md (README, strategy, board) | 850 | 1.93 (0.97) | 11.0 % | 5.7 % | a section reader with a cap (`sec.sh FILE 'heading' [lines]`); never whole files | ~3 % (beyond 3) |
+| 5 | output tokens (incl. thinking) | 55 k a run | | 12.4 % | | shorter notes and board text; not a tool | - |
+| 6 | fight.py | 772 | 1.49 (0.44) | 5.2 % | 5.4 % | `--quiet`: per round only HP changes, kills, the stop reason; the full log stays in the file | ~1.5 % |
+| 7 | subagent calls (fight planners, 62 Agents) | | | 4.9 % | | `model: sonnet` for planners (Lead's call: same plans?) or fewer, bigger plans | ~2.5 % |
+| 8 | git (status/log/diff/push) | 423 | 1.37 (0.60) | 2.5 % | 3.9 % | one gate script (fetch, rebase, checks, push, one line out) | ~2 % |
+| 9 | progress.sh, castat.py, foes.py, walk.py, to.sh | 303/346/233/274/198 | 0.8-1.2 | 1.2/1.1/1.4/1.2/0.9 % | 2.1/2.4/1.5/1.6/1.1 % | one-line outputs; castat folded into fight plans; progress.sh at the end of a fight only | ~2-3 % |
+| 10 | Agent results (the planner's report) | 97 | 2.98 (1.12) | 1.4 % | 0.7 % | ask for a 300-word report, the plan in its file | ~0.7 % |
+
+The per-turn size is mostly not the result: a k.py turn adds 0.58 k for a 0.14 k result (the call, the thinking).
+So the lever is the number of calls more than `--quiet`: every call re-reads the context.
+
+**The 115 k wrap** (from Player 419, `~/gbr/lead/run/wrap_k`): 44 % of 333-418's cost sat above 115 k; a fresh run
+starts at ~44 k (base + opening). No 419+ run had ended at 13:00; compare per run and per hour with the line above
+(2.22 M a run, 3.6 M an hour) by `usage.py` once some have.
+
+**Local model:** not for these cuts (they are tool output shapes and call counts); the fight planner (item 7) could
+be a local 8-14 B model on the RTX 3060 only if its plans hold up: untested.
