@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 412 (2026-12-21): Champions, the second Citadel done (Q9, Q3, Q10 won 1st try; Q8 to Kernen)
+
+- Lab `~/gbr/player_lab/p412` (p411's, sed). Logs `f_qpat2.log`, `f_q9.log`, `f_q3.log`; plans `plan_q9.md`, `plan_q3.md`
+  (fresh planners). New: **`drink.sh NAME N`** (camp: NAME readies and drinks N Potions of Healing) and **`fls.sh PLAN LOG`**
+  (fight.py once; `LUNA TICK=STOP` in the plan now stops at her turn, so `castat.py SPELL X Y` plays it; FLOOR env).
+- **A potion must be READIED before USE** (USE on an unready potion does nothing, in camp and in a fight); a Potion of
+  Healing gave 7-9, the Potion of Extra Healing 7 (*seen*). TRADE works when the taker has room.
+- **AXEL's Long Sword +3 had come unreadied** (1d2+9 fists) like SIR's lance in p410: readied mid-fight through VIEW,
+  ITEMS, READY (THAC0 6, 1d8+12) at no cost.
+- **A patrol of 2 RED DRAGONS at 2,7** (Q9's doorstep; before the disguise): SIR's lance hit one for **62** (dead in one
+  blow); a breath along a line (SIR 16, MOONSHINE 33, AXEL 16); BAND's CSW and potions after. Won 1st try.
+- **Q9 (5 EVIL CHAMPION F7 + 2 ENCHANTER mu7), won 1st try:** AXEL's first blow took enchanter F (20); the MM wand did 4 to
+  G, whose **Lightning Bolt took MOONSHINE 26**; LUNA's Fireball at 31,13; BOO's Holds (one UNAFFECTED); a champion
+  surrendered. Then "DO YOU WANT TO?" YES: the disguise (Tas a prisoner). Plain gear left.
+- **Q3 (4 SIVAK F6 + 2 EVIL CHAMPION, surprise YES), won 1st try, 0 HP lost:** clouds AT:26,13 and AT:28,13 (sivaks choke),
+  BOO's Prayer, the fighters hold y12 and kill the helpless, LUNA's Fireball AT:30,15 (cast time: castat keeps the aim).
+  4 gems. **Q10 cache 14,10:** 1358 XP each, 1000 steel, 200 platinum, 3 gems, 2 jewelry, red and white MU scrolls (SHARE).
+- Back west: 15,10 -> 11,4 (W) -> 5,0 -> 2,0 (DOWN) -> 4,2 (DOWN) -> 3,7 -> 1,10. **0,10 (Q8):** text, "DO YOU MOUNT UP?" YES:
+  Kernen's square (ECL 97, 12,13 facing W).
+- Slip: a save begun from the wrong menu pressed keys in the camp's MAGIC list and SEARCH came on (steps 10 minutes each;
+  the clock 00:50 -> 02:20); nothing rested or cast. Check row 24 is the camp menu before `svx.sh`.
+- Slots: **C = Kernen 12,13 (camped)**; G = Q8 doorstep 1,10; H = Q10 done; F = Q9 doorstep 2,7. Copies in `p412/saves/`.
+  DOSBox :97 pid 1787625 at C's camp menu. HP: SIR 46/88, AXEL 49/100, BAND 50/76, BOO 54/78, MOONSHINE 30/37, LUNA 33.
+  Spells left: MOONSHINE Sleep 2, Fireball 2, Ice Storm; LUNA Sleep 2, Cloud 2, Ice Storm; BOO Bless, Silence 2-3, Dispel 2;
+  BAND Bless, Hold 3, Silence, Dispel 2, Prayer 2, Charm. No cures. Potions: BAND ~4, BOO 2.
+
 ## Player 411 (2026-12-21): Champions, P20b (the reds) won on try 3; the crash; the second Citadel
 
 - Lab `~/gbr/player_lab/p411` (p410's, sed). Logs `f_p20b.log` (try 1), `f_p20b2.log`, `f_p20b3.log`, `f_qpat1.log`; plan
