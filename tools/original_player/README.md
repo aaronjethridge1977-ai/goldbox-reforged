@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 421 (2026-12-21): Death Knights: the opening set fight won 1st try, slot C at Gargath Outpost
+
+- Lab `~/gbr/player_lab/p421` (p420's, sed). Plan `p421/plan_open.md` (fresh planner: S4 Steel, spells on the
+  nightmares only); `p421/s.py` (one line per figure: HP, status, square) and `p421/figs.py` (the raw table).
+- **The fight's tables, seen live:** figures DS:0xBC1D (far pointers, 1-based: the six, the foes, then the four
+  knights), cells DS:0xB58F (x, y, n, size: NIGHTMAREs 3 = two squares wide). Foes' records: SKEL WARRIOR AC 2, THAC0
+  11, 1d12+3 (0xCE-0xD5 read as attacks and dice), MR byte 0xC1 = 90; NIGHTMARE AC -4, THAC0 13, three attacks.
+  **fight.py doesn't run on DKK** (tactics.effects: the fx pointer isn't Pools'): the fight played by hand with k.py.
+- **Played from B** (not reloaded: DOSBox was at the eulogy after B): the texts, Leadership ("SIR LOIN LEADS
+  SOLAMNIC KNIGHT": the knights' turns come to us; put on QUICK). Round 1 BAND Bless (BOO has no Bless/Prayer), the
+  mages back two squares; nightmares arrived in round 1 (MOONSHINE -7). Two Stinking Clouds (MOONSHINE) and two MMs
+  on the nightmares; blows on the skeletons; **won in 16 rounds, no member down** (lowest BOO 46/78). One knight walked
+  into our cloud and died helpless; one knight down. Movement: a diagonal step is refused when both side squares are
+  taken; some squares refuse for no figure seen (bodies?). LUNA's cloud aim: TARGET only within ~2 squares; ABORT
+  SPELL YES spent her turn.
+- After: "MANY ARE IN AGONY. HELP WITH HEALING?" was answered YES by a Return (BAND cast CLW: a child healed); the
+  commander: rest, then see him upstairs in the keep (NE). **Slot C = won, camped at Gargath Outpost 6,9 S** (copy
+  `p421/saves/C_won`). Progress: start and won logged. Not done: Gargath's areas file (item 3). No code change needed.
+
 ## Player 420 (2026-12-21): Death Knights: the key hooks, the record live, the rest camp, save B
 
 - Lab `~/gbr/player_lab/p420` (p419's, sed; `env.sh` sets `OP_GAME=deathknights`).

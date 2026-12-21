@@ -252,6 +252,10 @@ GAMES = {
                          fight=dict(figs=0xBC1D, cells=0xB58F, arena=0xBD7A, tcount=0xBD7E, tlist=0xBD7F, aimed=None,
                                     ground=0x4420, loot=0xBE64, nspells=117, spell_stride=35, range_div=4,
                                     clouds=(29, 27)),   # Champions' (unchecked)
+                         # Player 421, SEEN in the opening fight: figs DS:0xBC1D (far pointers, 1-based, 216-byte
+                         # records, the party then foes then allies) and cells DS:0xB58F (x, y, n, 1 or 3 for the
+                         # 2-wide NIGHTMAREs); HP 0xD6 and status 0xC7 (5 dead, 6 gone, 4 down) right through. The
+                         # record's fx pointer is not Pools' (tactics.effects fails): fight.py can't run on DKK yet.
                          list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
