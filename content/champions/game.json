@@ -112,6 +112,8 @@
 		"script_menu_first": true,
 		"_script_menu_first": "Main chat 263 (DOSBox twice, Marcus' door from save F: after NO and STAY taken by their letters the next script menus opened on LEAVE and YES; Talonius' Silver Blades eclvm.pas EclHMenu sets the light to the first word, read only): a script's MENU_HORIZONTAL opens on its first word (ecl_vm.gd); Pool and Curse keep the shared light.",
 		"arrows_light": true,
+		"door_menu_lit": true,
+		"_door_menu_lit": "Main chat 275, DOSBox (lab data/c275/krynn/klab/tr275; the Player's p389 save D poked to 12,1 S, Neraka's prison, the cell 12,2's locked door: LOCKED. BASH EXIT, BASH lit): Enter took the lit BASH and the party went through (k2_o3, e2: twice); Right lit EXIT and Enter stayed on 12,1 (e6, e7); Left, 4 and 6 moved the light, comma and period did nothing (M_0-7.png). Ours had Pool's (Enter EXIT, comma and period the light; chat 121). main.gd _door_options keys.",
 		"camp_member_arrows": true,
 		"_camp_member_arrows": "Combat 179 (main 266's request; DOSBox combat177/olab save J's camp, frames op/cv1-26 and op/co1-11; Talonius' Silver Blades viewchar.pas SelectPrevNextChar, camp.pas, read only): the camp's menus (camp, MAGIC, ALTER, ORDER) light the previous / next member on Up / Down and 8 / 2, wrapping; Left / Right and 4 / 6 move the menu's light; Enter takes the lit word; Home, End, PgUp, PgDn and the other extended keys light the first member; at ORDER's PLACE Up / Down move the member (camp_screen.gd). Pool keeps Home / End.",
 		"vertical_select": "SELECT",
