@@ -233,3 +233,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T01:21:03-05:00	player_401	champions	won	Huerzyd tunnel mobats 0,13	3 mobats	35
 2026-12-21T01:22:05-05:00	p401	champions	done	Huerzyd M11 M13 M17	statue, bed, presence (journal 63); rested at event 25 (8,12)	35
 2026-12-21T01:23:14-05:00	player_401	champions	start	Duerghast	entered at 15,0 from Huerzyd 0,10 W	35
+2026-12-21T01:30:31-05:00	p402	champions	start	Duerghast O4		35
+2026-12-21T01:35:09-05:00	p402	champions	reload	Duerghast O4	round-1 condition missed (8 clouds saved, holds nil)	35
+2026-12-21T01:39:05-05:00	p402	champions	won	Duerghast O4	2nd start (1st: round-1 condition missed); no damage over 9	35
+2026-12-21T01:40:43-05:00	player_402	champions	done	Duerghast O4		35
+2026-12-21T01:41:50-05:00	p402	champions	start	Duerghast O6		35
+2026-12-21T01:44:44-05:00	p402	champions	won	Duerghast O6	1st start: two Fireballs killed 4 of 6	35
+2026-12-21T01:52:45-05:00	p402	champions	reload	Duerghast patrol 9,14	6 minotaurs+2 bozaks+sivak; context wrap, back to J	35

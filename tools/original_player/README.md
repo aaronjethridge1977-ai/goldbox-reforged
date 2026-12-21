@@ -14440,3 +14440,20 @@ open
   helpless sivaks; `HOLD PERSON@EVIL` (BAND, BOO) held champion f and priest i; round 2 the two Fireballs (32 and
   27 a figure) killed or dropped the rest; won in round 3. 1295 XP each, 5 gems; plate, shields, flails, long swords
   left. Damage: AXEL -8, BAND -6. Slot **H = 15,7 O4 won (20:43)**.
+- **O6 won on the 1st start** (slot J = 13,8 door; Prayer cast in camp there): the 6 champions stood in a knot at
+  31-34,18-19, 6-7 squares off; MOONSHINE's Fireball at 32,17 and LUNA's at 32,18 (**Krynn's magic-user Fireball
+  aims in the same turn**, unlike O4's cleric Holds) killed 4 and left 2 at 2-3 HP; melee finished. 795 XP each;
+  plate, shields, long swords left. Plan `p402/plan_o6.md`. Slot **J = 13,9 O6 won (20:49)**.
+- **Duerghast's walls dump can't route here:** passability comes from walk.py's bar bits and Pools' special codes;
+  Krynn's wall codes belong to the square's wall set (corridor x13-15: `c`/`d` wall, `e`/`f` door, lock separate:
+  14,2 S `f` was LOCKED, 15,0 W `f` was open). The doors at 13,11 S, 13,12 W (LOCKED: BASH) and 11,14 W (LOCKED)
+  are real; droute knows none of them. Our part (x13-15 rows 0-11, x5-15 rows 12-15) has **no visible way into the
+  hall at rows 10-11** (x0-12; walls `7`/`8`/`a` on its side). **The hall's S side is code `a` exactly at event 32's
+  squares (4,11 5,11 10,11 11,11)**, and ECL 80B2 tests [C04D]=2: in Krynn's 0-3 facing that is **S**, not E (p401);
+  entry handler 8014 puts the party at 10,11 facing N (arrival from the docks). Untried ways in: **event 11 (5,15)
+  "stairs leading up in the south wall"** (S code `b`), and 2,9/3,9 from the west rooms (event 22 at row 8 spans x0-3).
+- **A patrol at 9,14** (on the way to 5,15): 6 minotaurs (2x2), 2 bozaks, a sivak, all around us. Clouds at
+  MINOTAUR took little; a bozak exploded (2-5 to SIR, AXEL, BAND); after 28 turns the minotaurs were at 35-41 of 41,
+  BAND 34/66: reloaded J at the context line (not a loss). fight.py stopped twice: DANGER (estimates), then "stuck
+  in MOVE/ATTACK (BAND AIDA)".
+- Slots: **J 13,9 O6 won**; H 15,7 O4 won; I 15,0 entry. DOSBox :97 **pid 1716077** (J loaded, at 13,9).
