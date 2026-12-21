@@ -14485,3 +14485,23 @@ open
 - Copy protection at SAVE: `cp.py --type` didn't take once; typing the word (BackSpace, letters, Return) did.
 - Slots: **D = Sanction docks 15,7 (17:17)**; E 12,0 temple entry won; F 5,15 rested; G 13,9 rested; J 13,9 O6 won.
   DOSBox :97 **pid 1718450** (D saved, in camp at the docks).
+
+## Player 404 (2026-12-21): Champions, Sanction: trained, identified, shopped; back to Duerghast
+
+- Lab `~/gbr/player_lab/p404` (p403's, sed). New: `idup.sh N` (shop ITEMS list: Up N rows, ID, show the offer).
+- **The hall (L2, 14,1):** from the docks 15,7: N x5 to 15,2 (15,2 N is a wall), W W to 13,2, N 13,1, E 14,1 ("DO
+  YOU WISH TO TRAIN?" YES). Free. **SIR knight 6, AXEL fighter 8**; the clerics and mages not due. The hall's menu
+  light can't be read from rows (`lit rows []`): screenshot (`k.py - --shot`). BEGIN ADVENTURING puts the party at 13,1.
+- **The magic shop (13,9 E, 14,9):** from 13,1: W W W to 10,1, S x6 to 10,7, E E E 13,7, S S 13,9 (column 15 has no
+  way west at 15,7). **ID 100 steel an item** (VIEW, ITEMS, `i`, YES); POOL first, ID draws on the pool.
+  Found: SIR's SCROLL = **Scroll of Protection from Dragon Breath** (keep for O15); BAND's NECKLACE = **Necklace of
+  Missiles** (readied on BAND), 2 RINGS = **Ring of Protection +1** (AXEL, LUNA), LONG SWORD = **+1** (AXEL: AC -4,
+  THAC0 8, 1D8+10), BRACERS = AC 6 (sold 3000), SHIELD = **+1**, FLAIL = **+1** (both readied on BAND); LUNA's WAND =
+  **Wand of Fireballs**, BRACERS = AC 4; LUNA's PLATE MAIL = **+1** (to BAND: AC -1 -> -4); MOONSHINE's BRACERS AC 6.
+  Potions: Speed (SIR), Healing (AXEL, LUNA), Extra Healing (BAND, MOONSHINE), Invisibility (LUNA). BOO into his plain
+  plate (AC 0 -> -2). No Wand of MM (pool 4,580 steel). Steel to AXEL (3,980), gems 102 and jewellery 30 to MOONSHINE;
+  **SIR carries no money** (tithe).
+- **TRADE in the shop:** TRADE WITH WHOM's light is invisible; it starts on the giver, Up/Down move it, **`s` selects
+  (Return = EXIT)**. **A member with 16 items takes nothing (silently)**: MOONSHINE and LUNA were full of darts.
+- Inn room 15,12: memorized (BAND's first queue was lost: memfin left without YES; re-queued, `e` then `y`), rested
+  twice; all four casters full. Slot **D = 15,12 inn room, ready (06:21)**; copy `p404/saves/sanction_ready`.
