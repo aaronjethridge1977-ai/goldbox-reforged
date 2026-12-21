@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 423 (2026-12-21): Death Knights: the PATROL duty begun, its first fight won on the 2nd try (fight.py)
+
+- Lab `~/gbr/player_lab/p423` (p422's, sed). `p423/s.py` fixed (an empty name). DOSBox restarted (`p423/boot.py g`,
+  then D(EATH) G, BEGIN ADVENTURING): **pid 1944330** on :97.
+- **Bertil (11,8 upper):** first a scene (Sir Garren wants to break the siege, holding Sir Karl's sword; "SHOULD WE
+  ATTACK?" was answered by a Return: "NO MATTER. WE WILL KEEP OUR VIGIL."), then READY FOR A TASK? YES, PATROL:
+  "REPORT TO AYN RAMPIKE ... INSPECTING THE TOWN WALL".
+- **Ayn is met at the tower stairs** (event 14: 11,3 12,3 3,6 4,6 3,9 4,9 11,12 12,12; up to the wall walk, guards
+  "PASS, FRIEND" at event 18): the ECL bytes at 0x931B add 1 to [4C1A] each visit and need [4C1A] = 4 with [4C2D] = 1
+  (the 4th tower square after the duty; here 3,9 N from the wall). She asks the task again: PATROL, "WANDER THE
+  OUTPOST ... PATROL UNTIL RELIEVED". **Slot G** (`p423/saves/G_patrol`, 3,9 on the wall). The rope (99C4) didn't
+  show at 5,12 ([4C2F] > 0 or [4C31] = 1).
+- **The patrol fight (deterministic):** G, E (stairs down, 4,9), S E S S E E N N E N N W W W: at 5,8 03:46 "YOU HEAR
+  FAINT FOOTSTEPS", "ENEMY TROOPS ATTACK!": 3 BLACK WIZARDs 32 HP, a PATRIARCH 33 HP, 2 EVIL WARRIORs 73 HP, in
+  contact (the same squares both times). **fight.py runs on DKK** (Coach 33; LEVELS/KIT still unread). **Try 1** (MMs at a
+  wizard, Holds): the wizards' MMs did 26 each (LUNA, BAND), the patriarch's **SLAY LIVING killed AXEL** in round 1:
+  reload G. **Try 2** (`p423/plan_pat1.md`): every instant attack at the PATRIARCH (MM, MOONSHINE's WAND as MM),
+  LUNA's WAND OF FIREBALLS at 23,11 (A, C, D, F inside, AXEL out), Holds: two wizards held, **won, no member down**
+  (AXEL 71/100), 40 turns. Took 3 BRACERS. **Slot H** (`p423/saves/H_patrol_won`, 5,8, 03:53). Logs `p423/pat1/`.
+- No difference needing a code change. Next: go on patrolling until relieved (event 20 squares 8,2 12,7 8,9; the
+  counter [4C1E] at 10), then GUARD (blue dragons: a fresh planner, save first).
+
 ## Player 422 (2026-12-21): Death Knights: Gargath Outpost mapped, the commander met, the cemetery duty done
 
 - Lab `~/gbr/player_lab/p422` (p421's, sed). `docs/progress/deathknights-areas.txt` written from the Cluebook (story
