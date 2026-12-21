@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 424 (2026-12-21): Death Knights: relieved, the siege lifted (no GUARD), out on the overland
+
+- Lab `~/gbr/player_lab/p424` (p423's, sed). DOSBox :97 pid 1944330 (p423's), not restarted.
+- **Relieved at once:** from H (5,8) E E E S to 8,9 (03:57): "'WE RELIEVE YOU.'" (the first event-20 square after the
+  fight; no counting walk needed). Slot I (`p424/saves/I_relieved`). Camp FIX, REST 7:15: all spells back.
+- **Bertil (11,8 upper):** Ayn and an old knight, Sir Thom ("MEET SIR THOM, AND HEED HIS STORY", **journal 8**); Ayn:
+  find the Dream Merchant; Bertil: **"OUR FOES HAVE LEFT. YOU ARE FREE TO GO ... THE DREAM MERCHANT IS IN KALAMAN."**
+  One duty was enough: **no GUARD, no blue dragons** ([4C2D] = 7 after). Slot J (`p424/saves/J_siege_over`, 10,8).
+- **DKK's script variables are bytes, not words:** the bank at far [DS:0x8C2D] (base 0x4B00) holds one byte a
+  variable; orig.py reads deathknights with stride 2 (`Mem.ecl`, `opx.var`), so [4C1A], [4C2D] read 0. Read live with
+  stride 1: [4C2D] = 7, [4C31] = 1; **the overland square = [4BC3] x, [4BC4] y** (`p424/ovp.py`; Gargath's gate ~31,10).
+  Board request to Coach (orig.py's G: `ecl_stride=1` for deathknights).
+- **Copy protection on SAVE:** "WHAT IS WORD # N AFTER THE HEADING ... (RULE BOOK, PAGE P)": `p424/cp.py` now reads
+  DKK's Manual.pdf when OP_GAME=deathknights (Champions' answered TO, wrong; DKK's WELCOME, right). Slots are A-J only.
+  `p424/dsv.sh SLOT NAME` saves from the camp menu (answers the word, copies SAVGAM?.PTY, CHRDAT?*, VAULT?.DAT).
+  The in-game slot G was overwritten during the wrong-word try (its copy: `p423/saves/G_patrol`).
+- **Leaving:** the gate is W along row 8 (4,8 W W W to 0,8, then W: "LEAVE THE OUTPOST?" YES). Overland: Kalaman is
+  N-NW (the Cluebook map, page 3: top, right of Dargaard); Up from the gate is "THE MOUNTAINS ARE TOO HIGH".
+- **Random fight (overland, Home from the gate):** "A GROUP OF UNDEAD": 3 ZOMBIE MASTODONs 74 HP; ATTACK; fight.py
+  (MOONSHINE one MM, the rest WALK/melee, `--danger 0 --floor 0.4`): **won, no member down** (BOO 46/78). Logs `p424/ov1/`.
+- At 29,10 "A STRANGE LOOKING HOUSE" (the Fun House, side area V): NO. **Slot G = the overland 29,10, camped**
+  (`p424/saves/G_overland`). No difference needing a code change. Next: Kalaman (C).
+
 ## Player 423 (2026-12-21): Death Knights: the PATROL duty begun, its first fight won on the 2nd try (fight.py)
 
 - Lab `~/gbr/player_lab/p423` (p422's, sed). `p423/s.py` fixed (an empty name). DOSBox restarted (`p423/boot.py g`,
