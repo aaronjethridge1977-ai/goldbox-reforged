@@ -32,3 +32,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T16:21:58-05:00	p431	deathknights	start	dream battle	Dream Merchant SLEEP, from slot E	42
 2026-12-21T16:32:42-05:00	p431	deathknights	won	dream battle	3 steps: 15 hellhounds + black mage; 2 evil warriors + 2 black wizards; black wizard + 2 patriarchs; no deaths; elixir; slot F	42
 2026-12-21T16:37:48-05:00	p431	deathknights	rest	vingaard	trained SIR (knight 8), LUNA (mage 9: Hold Monsters), MOONSHINE (9); inn room rested + FIX; slot G	43
+2026-12-21T16:40:54-05:00	player_432	deathknights	start	Vingaard candle shop	Player 432	43
+2026-12-21T16:44:06-05:00	player_432	deathknights	reload	Vingaard streets	gang at night (5 rogues, evil warrior, 3 black mages: Hold Monsters held 4; MOONSHINE dying) -> slot G	43
+2026-12-21T16:47:59-05:00	p432	deathknights	won	Vingaard streets	toll gang 3,8: 5 rogues + evil warrior + 2 black mages; MMs at the far mage round 1; no member down; 3147 XP each	43
+2026-12-21T16:52:11-05:00	p432	deathknights	won	Vingaard bar 5,11	LEAVE at the noisy bar: 6 rogues + evil warrior + black mage + black wizard; Fireball AT the knot, MMs at the casters; none down	43

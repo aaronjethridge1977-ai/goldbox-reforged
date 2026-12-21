@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 432 (2026-12-21): Death Knights: Vingaard: the candle, the red doors begun, two gang fights won
+
+- Lab `~/gbr/player_lab/p432` (p431's, sed, chmod). DOSBox :97 rebooted by `p432/boot.py b` (pid 2116267). **Reload keys:
+  `d`, then the slot's letter, Down x5, Return** (`d e ...` loads slot E, not "e" for enter).
+- **MOONSHINE has no 5th-level spell in its grimoire** (its training pick went to 4th level: ICE STORM, MINOR GLOBE, REMOVE
+  CURSE): the 5th slot stays empty. LUNA's HOLD MONSTERS memorized; SIR LOIN's free 2nd slot: HOLD PERSON. Slot G re-saved
+  (`p432/saves/G_inn_rested_p432`).
+- **The toll gang** (3,8, "TOLL GATE ... 50 STEEL. PAY?" NO): 5 ROGUEs (52 HP), EVIL WARRIOR (73), 2 BLACK MAGEs (28; fight.py
+  showed a third, a ghost on AXEL's square). **They cast HOLD MONSTERS** (held LUNA and MOONSHINE in round 1, then SIR and
+  AXEL); "ROGUE SLAYS HELPLESS MOONSHINE WITH ONE CRUEL BLOW" (dying). **Reloaded G** (one reload; `p432/g1`). Rested 6 h to
+  09:09, the same gang at 3,8 again: **both magic-users' MAGIC MISSILEs at the mages in round 1** (`AT:30,14` and the near
+  one), SIR on the near mage: won, none down, 3,147 XP each (`p432/g2`). Spoils mundane (BRACERS unidentified: LUNA took one;
+  MOONSHINE's TAKE did nothing: full).
+- **The candle shop 4,10 (from 4,9 S): "BUY A CANDLE?" YES, "A FINE GIFT FOR THOSE IN THE DARK."** No fight: the cluebook's
+  "16. The party fights sivaks" is the previous section's (Kalaman's) list. Camped FIX + REST at 4,9 undisturbed (slot H
+  `H_candle_door`).
+- **Red doors** (wall code `e` in dgeo.py on some, `5` at 9,15 S; seen by `k.py --shot`): ECL1 block 33's texts in order
+  "YOU HEAR FAINT SOUNDS" / "WHISPERS GET LOUDER" / "VOICES WARN, 'DEATH AHEAD!'" / "VOICES MUTTER, 'STOP.'" / "VOICES HISS,
+  'IN THE DOOR AT RIGHT!'" / "WHISPERS FADE AWAY" (wrong way?). Trail: 5,10 S (faint sounds) -> **5,11 a noisy bar: TALK
+  DRINK LEAVE; LEAVE = a fight**: 6 ROGUEs, EVIL WARRIOR, BLACK MAGE, BLACK WIZARD in one knot 6-7 squares off: **Fireball
+  `AT:33,18` caught all nine**, MMs at the casters; the wizard's MMs took MOONSHINE to 6; won, none down (`p432/bar1`). FIX
+  + rest there (slot I `I_bar_won`, 5,11). -> E, S to 6,12, red door S (louder) -> 6,13, 6,14, 6,15 (an E-W corridor) ->
+  E to 9,15, red door S: **"DEATH AHEAD!"**, the party lands on **9,0** (the map wraps) at another **TALK DRINK LEAVE**.
+  Stopped there at the context line, **unsaved** (the last save is I). No difference needing a code change.
+
 ## Player 431 (2026-12-21): Death Knights: Vingaard: the dream battle won (three steps), trained, rested
 
 - Lab `~/gbr/player_lab/p431` (p430's, sed, chmod). DOSBox :97 pid 2111135 (not rebooted).
