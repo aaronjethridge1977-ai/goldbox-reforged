@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 431 (2026-12-21): Death Knights: Vingaard: the dream battle won (three steps), trained, rested
+
+- Lab `~/gbr/player_lab/p431` (p430's, sed, chmod). DOSBox :97 pid 2111135 (not rebooted).
+- **The dream battle** (from E: 9,14 W, SLEEP, Return x2, YES; a fresh planner's plan, `p431/dream1/`): **three steps, each
+  offered "WAKE, OR DIE IN YOUR SLEEP! FIGHT WAKE"** between them (no rest, no cure between). **1:** 15 HELLHOUNDs + BLACK
+  MAGE (mu 10): two MMs each at the mage in rounds 1-2 killed him; Stinking Clouds on the hounds, Fireballs, the fighters
+  killing the helpless ones; the last two fled to the map's corner and were run down. **Hellhounds took Fireball in full
+  (13-29) and showed no breath.** **2:** 2 EVIL WARRIORs (fighter 12, 73 HP, AC 1) + 2 BLACK WIZARDs (mu 12, 32 HP), one
+  wizard beside AXEL at the start: AXEL and SIR struck him, BAND's and LUNA's Holds took the warriors; the far wizard's
+  HOLD MONSTERS held BAND (BOO's Dispel freed him), the fighters walked to him. **3:** BLACK WIZARD + 2 PATRIARCHs (cleric 13),
+  one patriarch beside AXEL again: Hold Person, a Fireball on the far patriarch (`.fight_pending.json` changed from
+  `PATRIARCH` to `AT:32,18`: the near one stood beside AXEL), MMs from the wizard (17 each) until the fighters reached him.
+  **Won, no member down, no reload**; "THE DREAD WOLF FADES ... ALL SIP A POTION" (the elixir), camp. **Slot F**
+  (`p431/saves/F_dream_won`, 8,14).
+- **Training hall on the way to the inn (the route passes it):** SIR LOIN knight 8, LUNA mage 9 (learned HOLD MONSTERS),
+  MOONSHINE 9 (in a muddled key loop: what it learned is unread; its memory shows MINOR GLOBE at 4th level and its 5th
+  slot is likely empty). TRAIN CHARACTER is the 4th line (3 hidden lines above in the text read: CREATE, DROP, MODIFY);
+  PICK CHARACTER picks with Up/Down. Others had no level.
+- **The inn** (0,2 W, 4 steel, no Takhisis question the second time), room 12,0: REST 11.5 h, FIX, all whole. LUNA's
+  HOLD MONSTERS queued in MEMORIZE (needs one more rest). **Slot G** (`p431/saves/G_inn_rested_p431`; the old G is in
+  p430/saves/G_ov_won). No difference needing a code change. Stopped at the context line.
+
 ## Player 430 (2026-12-21): Death Knights: Vingaard: the inn, the armorer, the Dream Merchant (the dream battle not played)
 
 - Lab `~/gbr/player_lab/p430` (p429's, sed, chmod). DOSBox :97 rebooted once at the end by `p430/boot.py b` (pid 2111157).
