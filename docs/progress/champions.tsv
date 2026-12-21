@@ -175,3 +175,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T20:11:35-05:00	p393	champions	won	I8	first try, S3	32
 2026-12-20T20:14:30-05:00	p393	champions	start	I10		32
 2026-12-20T20:19:42-05:00	p393	champions	won	I10	first try, S1 Fireball 24,10	32
+2026-12-20T20:30:40-05:00	p393	champions	start	I7		33
+2026-12-20T20:31:14-05:00	p393	champions	done	I7	+3,000 each (book: 35,000); alarm bit set by the event	33
