@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 429 (2026-12-21): Death Knights: into Vingaard (D): its map, three fights won, one reload
+
+- Lab `~/gbr/player_lab/p429` (p428's, sed; **`chmod +x p429/*.sh` after the copy**: the sed dropped the mode). DOSBox :97
+  rebooted once by `p429/boot.py b` (pid 2104876).
+- **Overland:** from G (20,3) End x6 to 14,9, Left: **13,9 is a random-encounter square beside the gate; Vingaard's gate is
+  11,9** ("ENTRANCE TO VINGAARD KEEP. DO YOU ENTER?" YES). First try at 13,9: 2 HATORI (90 HP, AC 1, 3d12, 3-square
+  bodies; FLEE failed): two Ice Storms `@HATORI` aimed at nothing (out of range: the tool exited the aim, spells lost),
+  MMs, then a Hatori bit LUNA from behind: **killed, reload G** (loss 1 of that fight; `p429/ov3/fight.log`). Second try,
+  same steps: humans, TALK -> 3 EVIL WARRIORs + PATRIARCH: holds, MMs, Fireball, fighters holding the line: **won**, 36
+  gems (`p429/ov4`). **Slot H** (`p429/saves/H_ov_13_9`, overland 13,9).
+- **Vingaard is GEO1 block 33** (walls match; 0,0 is the gate, y grows south; the screen shows no x,y here: read
+  [DS:C073]). Signs are on the square in front of a door: 0,2 a woman "NEW IN TOWN? SOME ADVICE" = **journal 1**; 2,3 ale
+  (tavern); 2,4 / 1,7 triad of moons = **temple 2,5**; crossed staves = training halls (5,5; 0,9; 1,11; 3,12; 6,2; 10,4;
+  11,5 ...); 0,6 a shoe; **4,9 lit candle = the candle shop 4,10 (D16/17: "BUY A CANDLE?")**; **4,12 fletcher**; **14,11
+  sword and helm = the armorer 15,11 ("I SELL WEAPONS")**; 12,14 a workroom; 9,14 "A GANG STOPS YOU. LOOKING FOR
+  SOMEONE?" (answer the name DREAM MERCHANT: the ECL's reply is "HIS SHOP FACES EAST ONTO A SMALL SQUARE. HIS SIGN IS A
+  ..."; not yet asked). **The inn (sign FLUFFY PILLOW) and the Dream Merchant's shop not yet found** (ids 6, 8, 21, 22,
+  26-35 unvisited: the east and north-east). kgo.sh's route walks through shop doors (each asks; answered NO).
+- **Fights in town:** 1,1 "THE FELL DREAD WOLF": 2 HELLHOUNDs + 2 EVIL WARRIORs + BLACK WIZARD (mu 12): MMs at the wizard,
+  Moonshine's Fireball: **won** (`p429/v1`; the bracers to AXEL: LUNA (16 items) and MOONSHINE are full, SIR LOIN can't
+  carry). 8,14 "DARK FIGURES LURK" (HURRY ON gave a fight): 4 ROGUEs + BLACK WIZARD + 3 PATRIARCHs in a row: LUNA's Stinking
+  Cloud (26,11) and BAND's Hold: **won, no damage** (`p429/v2`; spoils not taken). **Slot I** (`p429/saves/I_ving_won`,
+  camp; the old I_kalaman copy stays in saves/).
+- Spells low: LUNA no MM/Fireball, BOO no Hold. No difference needing a code change. Next: find the inn, rest, sell at 15,11.
+
 ## Player 428 (2026-12-21): Death Knights: Kalaman's end (Ariela), out on the overland; one reload, one fight won
 
 - Lab `~/gbr/player_lab/p428` (p427's, sed). DOSBox :97 rebooted once by `p428/boot.py b` (new pid, board).
