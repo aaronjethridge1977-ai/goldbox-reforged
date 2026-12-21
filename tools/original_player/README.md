@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 417 (2026-12-21): Champions, Kernen Base: S9, S10 (the salve), S13 passed, S7 and S8 won 1st try
+
+- Lab `~/gbr/player_lab/p417` (p416's, sed). Plans `plan_s7.md`, `plan_s8.md` (fresh planner; S8 revised after the patrol);
+  logs `f_s7.log`, `f_pat.log`, `f_s8.log`.
+- **S9 (9,2):** from 10,5 `E N N W W N`, no patrol; the menu's USE KEY (first item, Return): the recipe. **S10 (11,2):** `S E E N`:
+  the salve made and applied ([4C0A]=1). **S13 (4,3):** "THE SALVE HAS PROTECTED YOU", no damage, each time it is crossed.
+- **Rest at the vault (7,1): "YOU CANNOT REST WHILE MYRTANI IS ABOUT TO DESTROY THE GOOD ARMIES" is the rest-interrupt
+  handler** (ECL 98 entry 4, 8041; entry 3 sets [7ED2]=150 [7ED3]=30): a chance roll, not a block; rest again (FIX) and it
+  holds. memq.sh queues only the free slots (it prints the SPELLS: counts); its last `e` may leave camp: ENCAMP again.
+  Camp casts by `ccraw.py "BAND AIDA" "RESIST FIRE" "LUNA TICK"` (full names; campcast.py misreads PRAYER).
+- **S7 (4,4: 5 EVIL CHAMPION F7 42 HP + 2 ENCHANTER MU7 19 HP), won 1st try, no HP lost:** all seven 7 squares off in one
+  knot (31-34,18-19): **two Fireballs AT 33,19** (MOONSHINE, LUNA; a named change from the plan's MMs): both enchanters dead
+  round 1, the champions to 8-10; BOO's and BAND's Holds; MMs and blows finished. Plain gear left.
+- **A random patrol at 4,4 -> 4,5 (4 BAAZ + 1 RED DRAGON), won, no deaths:** LUNA's Fireball AT 30,15: **RED DRAGON TAKES 9
+  FROM FIRE** (a baaz 18): **reds take fire damage, half on a save.** **One red's breath hit four members** (BAND 33, SIR 33,
+  LUNA 16, BOO 16): a wide cone, not one line.
+- **S8 (4,6: DRAGON MASTER F8 48 HP, AC -1, no spells + 5 RED DRAGONs 33 HP), won 1st try, no deaths:** doorstep 4,5 (slot H)
+  Resist Fire on MOONSHINE, LUNA, BAND, BOO (effect 20), Bless (1), Prayer (49). All six foes in rows 13-15 touching us:
+  **two Fireballs AT 28,16** (every foe dx²+dy²≤10, ours ≥16) took the reds to 21 and one to 0; **BOO's Hold Person on the
+  Master held** (he stayed held); blows, the 2nd Fireball killed three reds; MMs the last. One breath on MOONSHINE (16).
+  Treasure: 15 gems, Long Sword, Shield, Plate Mail (BAND carries; not identified). The passage prompt did not show yet.
+- Slots: **E = S8 won, camped at 4,6**; H = S8 doorstep (4,5, unbuffed); I, G = vault rested; J = S7 won; F = S7 doorstep;
+  D = vault rested (before S7). HP SIR 70/94, AXEL 52/100, BAND 76, BOO 70/78, MOONSHINE 13/37, LUNA 33. Left: MOONSHINE MM 1,
+  Sleep 2, Cloud 3, Ice Storm; LUNA MM 2, Sleep, Cloud 3, Ice Storm; BAND Bless, CLW 4, Hold 2, Silence, Dispel 3, CSW 3,
+  Charm, Remove Curse; BOO CLW 5, Hold, Silence 3, Dispel 3, Prayer, CSW 3. Wand of Fireballs, Necklace, Speed potion and
+  the breath scroll kept. DOSBox :97 pid 1812876 at E's camp.
+
 ## Player 416 (2026-12-21): Champions, Kernen Base: the vault (S3), S4 won 1st try, the key (S11)
 
 - Lab `~/gbr/player_lab/p416` (p415's, sed). Plans `plan_patrol.md`, `plan_s4.md` (fresh planner); log `f_s4.log`.
