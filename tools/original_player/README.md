@@ -14626,3 +14626,35 @@ open
   not rested; copy `p407/saves/corridor_3_11`.
 - Slots: **B = 3,11 (now)**; **A = O11 rested, before O16**; D = Sanction inn ready; E O15 won; F Sanction hall.
   Lab archive `player_lab/player407_lab.tar.gz`. DOSBox :97 **pid 1718450** at B (camp menu).
+
+## Player 408 (2026-12-21): Champions, Duerghast: the arena (O16) and Sir Lebaum (O17) won first try
+
+- Lab `~/gbr/player_lab/p408` (p407's, sed). Fight logs `p408/f_o16.log`, `f_p100.log`, `f_p101.log`, `f_o17.log`.
+- **O16, the arena** (2,3 -> N; door save **G = 2,3**): the fight's own field was **GHAST x2, ZOMBIE x4, SKELETAL KNIGHT
+  x4 (30 HP, AC 2, 1d8+6), GHOUL x3**, all touching our row at once (the "monster 6/55" of the ECL read are the ghasts and
+  knights). Planner: S6, TURN round 1, LUNA's Fireball at 26,9 and MOONSHINE's Ice Storm at 26,10 (both landed, none of
+  ours), the clerics' Holds at undead ("UNAFFECTED", the slot freed). **Won 1st try in two rounds.** Loot: 4 plain long
+  swords (left). BOO's 3rd L2 (Silence) went at a patrol's sivak on the way back (2,6: 3 minotaurs, kapak, sivak; won)
+  and a second patrol at 9,6 (3 minotaurs, 2 sivaks; won).
+- **A memorized spell CAN be dropped in camp** (README 335/14060: cast it where it can't be cast, LOSE IT? YES): Player
+  407's "no unmemorize" was wrong; the arena did it anyway.
+- **Memorize (clerics):** RESIST FIRE is on the grimoire's 2nd page (NEXT), with SILENCE/SLOW POISON/SPIRITUAL HAMMER;
+  with picks pending, MAGIC MEMORIZE opens the TO MEMORIZE list (e, NO: back to the grimoire, picks cleared).
+  O11's rest: REST TIME 10 minutes (spells only; no HP back). Slot **H = O11 rested, Resist Fire x3 each (before O17)**.
+- **The stair is entered from 3,4, not from 2,5:** 2,5 -> E is a wall; 3,6 -> N is a wall. Route O11 -> the doorstep: N,
+  W W W, S x7, W x6, N x4 (3,6), W (2,6), N N (2,4), **E (3,4), S (3,5), turn Left (facing E)**; then Up = event 26 ->
+  0,15 and the fight at once ("A DEATH KNIGHT AND HIS MINOTAUR GUARDS BURST THROUGH THE DOOR!"). Door saves: **I = 2,5
+  (healed, before buffs)**, **J = 3,5 facing E, buffed** (copy protection at SAVE: WORD 1 after USING MENUS p1 = ALL).
+- **Buffs:** Resist Fire x6 and PfE 10' (on BAND: CAST SPELL ON WHOM) at 2,5; the walk to 3,5 cost 7 game minutes,
+  so BOO recast Bless and Prayer at 3,5 (encamp there keeps the facing).
+- **O17, Sir Lebaum** (fight record: **63 HP, AC 0, THAC0 6, 1d10+5, fighter 10**; MINOTAUR x3 41 HP AC 4; GHAST x4 with
+  status 9, never came in): planner S4 Steel (AXEL MV 25,12, BOO MV 25,10, all on him; the mages' Fireballs at the
+  minotaurs). The aims 30,11 / 31,12 were out of sight; the fallbacks 30,13 / 30,12 took the minotaurs. **Lebaum:
+  fear (AXEL and BOO "TERRIFIED ... FORCED TO FLEE", struck from behind), a Fireball: 12 each with Resist Fire, BAND 25.**
+  SIR's Dragonlance 19+18+17 and a Magic Missile: **won 1st try in 2 rounds.** Took the **two WANDs** (unidentified:
+  Lightning and Paralysis by the guide; on the member selected at the treasure: check, and give them to the mages);
+  the TWO-HANDED SWORD (+3 by the guide) didn't come (TAKE did nothing: weight?) and was left with chain mail and axes.
+  After: "THE MESSENGERS HE DISPATCHED ARE TEARING DOWN THE STAIRS." Party at 0,15: BAND 51/76, BOO 49/78.
+- Slots: **C = 0,15, O17 won (before event 22 = O18 / NEW_ECL 96)**; J doorstep buffed; I 2,5; H O11 before O17; G arena
+  door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
+  DOSBox :97 **pid 1718450** at C (camp menu).
