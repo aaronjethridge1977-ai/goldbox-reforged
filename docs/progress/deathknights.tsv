@@ -25,3 +25,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T15:47:32-05:00	p429	deathknights	won	vingaard	2 hellhounds, 2 warriors, black wizard at 1,1 (wandering)	42
 2026-12-21T15:56:00-05:00	p429	deathknights	won	vingaard	4 rogues, black wizard, 3 patriarchs at 8,14 (dark figures)	42
 2026-12-21T15:56:25-05:00	player_429	deathknights	save	vingaard	slot I in Vingaard, camp	42
+2026-12-21T15:58:38-05:00	p430	deathknights	start	vingaard	Player 430: inn, armorer, Dream Merchant	42
+2026-12-21T16:06:39-05:00	p430	deathknights	rest	vingaard	inn 0,2 W (room 12,0, curse Takhisis: journal 47), slot J	42
+2026-12-21T16:12:46-05:00	p430	deathknights	done	dream-merchant	D15 8,14: Thom's dream, journals 7 and 12, slot E	42
+2026-12-21T16:14:59-05:00	player_430	deathknights	start	dream-battle	15 hellhounds + black mage at once from SLEEP; not played (context line), reloaded E	42
