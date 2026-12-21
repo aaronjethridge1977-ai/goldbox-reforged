@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 411 (2026-12-21): Champions, P20b (the reds) won on try 3; the crash; the second Citadel
+
+- Lab `~/gbr/player_lab/p411` (p410's, sed). Logs `f_p20b.log` (try 1), `f_p20b2.log`, `f_p20b3.log`, `f_qpat1.log`; plan
+  `plan_p20b.md` (fresh planner, then two named changes). New: **`groute.py X0 Y0 X1 Y1 [PASS|L]`** (BFS on a walls dump:
+  `WALLS=ci/walls_live.txt`, `L` = walls.py's live passability letters; `AVOID=0` lets it cross event squares).
+- **Loading slot E goes straight to "SOME TIME PASSES..." then the reds** (no camp menu); in the live run LOOK re-ran the
+  square's event (the camp exit alone didn't).
+- **P20b, RED DRAGON x2 (33 HP, AC -1) + BOZAK x4.** Try 1 (lost): Sleep fell back to 23,12 (no line from LUNA to
+  26,14), MOONSHINE's cloud on c, d, f; SIR stepped into the cloud (27,13) and coughed three turns; two breaths, **33 each
+  along a line** (AXEL 8 and 16 with Resist Fire; BOO 33 + 33, LUNA 16 + 33): BOO and LUNA killed. Try 2: four MMs on one
+  red (16-18 each) killed it in round 1; one breath took LUNA to 0 (unconscious, status 4); won, but **the crash right after
+  (DAMAGE 931A: the same roll to all, 14) killed LUNA** with no turn to heal. Try 3: MM x4 on red b, AXEL 22 and SIR's lance
+  on red a, no breath came; a bozak's SLOW hit SIR, AXEL, MOONSHINE; CSW on LUNA before the last bozak; crash 8 each, all alive.
+  Treasure: 6 gems (80 steel left).
+- **The second Citadel is the same map (GEO 96).** Arrival 7,7; the courtyard x5-12 y0-7 is closed; its exits are the step
+  handler's stairs (ECL 8797-88BC, by event and facing): **12,1 facing E: "STAIRWAY... DOWN?"** to 13,1 (the east side: Q3
+  guards 15,10 = event 25, Q10 cache 14,10 = event 26); 11,4 facing W -> 5,0 (no question); 2,0 facing W down to 1,0; 4,2
+  facing S down to 4,3 (the west: Q9 uniforms 3,7 = event 23; Q8 dragons 0,9-11 = event 24). The prompt came on the 2nd step
+  E at 12,1, not on arrival. **The disguise flag [4CD1] stops the random patrols (8B28)**: Q9 first. Wall code 9 blocks; 8 passes.
+- A patrol at 5,5 ("MORE CASTLE GUARDS"): one bozak, melee. Cures: BOO CSW on MOONSHINE, BAND CSW x2 on the mages (no CLW left).
+- Slots: **C = 12,1 at the stair down (camped)**; **D = 7,7 after the crash**; E the chamber (the reds). Copies in `p411/saves/`.
+  DOSBox :97 pid 1786989 at C's camp menu. Spells left: mages Sleep 2 (LUNA 1), Cloud 3, Fireball 2, Ice Storm each; BAND Hold 3,
+  Silence, Dispel 2, Prayer 2, CSW 1; BOO Hold 2, Silence 2, Dispel 2, Prayer. HP: SIR 62/88, AXEL 55/100, BAND 33/76, BOO 54/78.
+
 ## Player 410 (2026-12-21): Champions, the first Citadel: P13 and P20's humans won first try; rested before the reds
 
 - Lab `~/gbr/player_lab/p410` (p409's, sed). Logs `f_p13.log`, `f_r1011.log`, `f_r99.log`, `f_r1010.log`, `f_p20a.log`;
