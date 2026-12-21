@@ -14505,3 +14505,12 @@ open
   (Return = EXIT)**. **A member with 16 items takes nothing (silently)**: MOONSHINE and LUNA were full of darts.
 - Inn room 15,12: memorized (BAND's first queue was lost: memfin left without YES; re-queued, `e` then `y`), rested
   twice; all four casters full. Slot **D = 15,12 inn room, ready (06:21)**; copy `p404/saves/sanction_ready`.
+- **Back to Duerghast:** the docks 15,7 **facing E, Up: "WHERE DO YOU WISH TO GO?" HUERZYD/DUERGHAST** (`d`) -> 10,11 N.
+  Mercenaries at 13,7 on the way: BACK OFF. At 10,11 facing S the docks question comes again (NO).
+- **O7 is on the dungeon side** (walls82: rows 12-15 are the dungeon; 11,13 = event 9, its only open side N): from 13,12
+  (on Player 403's dungeon route) W 12,12, S 12,13, S 12,14, W 11,14, **W door 11,14 -> 10,14 (locked: BASH)**, N 10,13,
+  N 10,12, **E door 10,12 -> 11,12 (locked; the wizard lock? BASH with SIR/AXEL, 18/00)**, S 11,13 (the fight). Untried.
+  So from the temple: back to 12,0, face N, stairs down to 5,15, then Player 403's dungeon route reversed to 13,12.
+- Patrol at 9,1 (temple, on the way to 12,0): 2 bozaks (beside SIR and BAND), 4 minotaurs, a sivak: MMs at the bozaks,
+  two Fireballs, melee: **won, first try** (SIR 71/88, BAND 58/66). Slot **F = 9,1 patrol won (07:07)**; G = 10,11
+  arrival (06:53); D = Sanction inn ready. DOSBox :97 **pid 1718450** at F.
