@@ -376,3 +376,40 @@ request as Player 418's wand and 401's fallback.
 **One-call memorize: not built.** Since Player 391 the Player memorizes a caster in one call (its lab's `mq.sh NAME
 SPELL N ...`, `to.sh`, `mem.py`); 400-418: 34 calls with mq.sh (1.7 casters a call) for 15 camps, 2.3 calls a camp.
 One call a camp saves ~1 call a run (~0.5 %): below the cuts above. (The Lead's note: no Player tool changed this run.)
+
+## 11. k.py chains, the wand's blast check, the 115 k wrap's first runs (Coach 32, 2026-12-21)
+
+**The 115 k wrap, first data** (`coach3/c31/usage.py`): Players 419 and 420 (both lab set-up, Champions) wrapped at
+128 k and 129 k after 6.4 and 8.7 min: 0.99 M and 1.05 M units, 71 and 77 calls: **~14 k units a call against 15.0 k**
+for 333-418 (-8 %, the lower mean context), but **7-9 M units an hour against 3.6 M** (set-up calls come fast: 8-11 a
+minute against 4) and the opening is paid every ~75 calls instead of every 148 (419's opening 45 k, 36 % of its run;
+420's 20 k, 17 %). Two set-up runs don't settle it: judge on 5+ play runs by units a call and by progress a run.
+
+**What the k.py calls are** (`coach3/c32/kseq3.py`, Players 380-419, 40 runs): 75 Bash calls a run run k.py, but
+**51 of them are k.py added to another tool's call** (`fight.py ...; k.py -`): only 24 a run are k.py alone, and
+2/3 of those carry a `sleep 0.6-1.5; k.py -` re-read. go.py (one call for a whole menu walk, Coach 27) was used 22
+times in 40 runs: no post or README section names it. **Why the re-read** (`c32/settle.py`): 13 of 34
+`k.py KEY --quiet; sleep N; k.py -` calls read a different row 24 after the sleep: k.py printed the screen from
+before the key's answer (opx.press's 0.5 s CHANGE path: the key taken, nothing drawn yet; or a text still drawing).
+Plain menu keys in coach3 all settled in 0.3-0.8 s (`c32/probe.py`): the late ones are text boxes and treasure screens.
+
+**Built in shared_next** (tested in coach3, Champions slot J and the gate fight A1): (1) k.py prints the settled
+screen: after the last key, the pixels held still 0.35 s (1 s when the key drew nothing at first), 'late' in the K
+line when they changed; a slowly drawn text box (Throtl's gate: 5.7 s) came out whole. Cost +0.4 s a call that
+presses keys (0.6 -> 1.0 s), 0 for reads; the Players' own sleeps were 0.6-1.5 s. (2) **go.py's steps work in k.py,
+in fights too**: `?WORDS` (now waits up to 2 s), `+`, `@TEXT`, `k*N`, `~N`, and a new conditional **`?WORDS=k`**
+(the key only if WORDS show): `k.py Up ?YES=y ?ATTACK=a`, `k.py t ?ITEMS Escape e ?STILL_TREASURE=n --quiet`; a
+check that fails stops the chain (exit 3, 'K STOP at step N'). README's k.py entry says so. The stopwatch suite times
+the old `p166/k.py`, not shared's: no timed tool changed. Saving: only when the Players chain; the post has to name it
+(to Lead). Estimate: 24 lone k.py calls a run -> ~12, ~5 % of a run.
+
+**The wand's blast check** (Player 418; second look `p418/f_s6.log:34`: 'LUNA TICK uses WAND (as WAND)'): Champions
+lists an item by its kind alone, so `USE:WAND@...` took the spell 'WAND', which has no area: card 3's check (none of
+ours inside) never ran. Now `USE:ITEM=SPELL@SPEC` names the item's spell, and an item whose name gives no spell is
+checked as a Fireball (the widest wand area), with a line saying so. Tested on the live gate fight (the parse; a
+fight.py turn). **Clouds: no change.** Pool's rule (Talonius' Pool rebuild, cbtmap/magic notes: Stinking Cloud is the
+2x2 with the aim square at its upper left; whoever stands on it when laid and at each round's end) is fight.py's
+AREA. The second look at section 10's cases: 388 pat1's coughs came from a **foe's** cloud (BOZAK's, 17:44:05) and
+the ally MAYA (who moves on her own); 401 mob1's fallback (27,14) choked BAND, but the reads either side put BAND and a
+MOBAT both at (28,14) (inside fight.py's own 2x2, which its two checks refuse): not explained; not reproduced. So
+section 10's "our clouds aimed beside our fighters" doesn't hold as stated.
