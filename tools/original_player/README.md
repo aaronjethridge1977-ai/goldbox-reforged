@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 420 (2026-12-21): Death Knights: the key hooks, the record live, the rest camp, save B
+
+- Lab `~/gbr/player_lab/p420` (p419's, sed; `env.sh` sets `OP_GAME=deathknights`).
+- **Key hooks (hooks.py `deathknights`):** Champions' key routine with Pools' short prologue, found by Champions' bytes
+  (fuzzy match: the DS addresses differ) and the far calls to it: GetKey 0x6AB:0x1D4 (image 0x6C84, three far calls),
+  the waiting ReadKey 0x6AB:0x1E8, the blocking one 0x6AB:0x233 after the demo flag's test (DS:0x8C50), the input poll
+  0x6AB:0x316, Crt 0x923 (ReadKey 0x30F, seven far calls; int 16h at 0x31B). **Seen working:** k.py reads every
+  screen; `waits_deathknights.json` OVR:37e53 (every screen so far polls there: party menu, texts, YES NO, camp, VIEW,
+  ITEMS, TRADE, MAGIC) makes k.py 0.4 s a read instead of 1.5.
+- **The record (orig.py, seen live: the six walked from DS:0xA2C6):** 216 bytes (the .GAM's size); name 0, abilities in
+  pairs from 0x10 (STR % 0x1C), HP max 0x28, items 0x7D (Pools' item records in DS: name, next +42, type +46, plus +50,
+  weight +55, count +57; the readied flag not at +53), next member 0xB9 (GetKey's ^Z walk uses +0xB9), status 0xC7
+  (MOONSHINE 4 = UNCONSCIOUS), a far pointer 0xC2 to the casters' spell block (AXEL none), THAC0 0xCB and AC 0xCC as
+  60 - value (MOONSHINE 42/60 = 18/0), HP 0xD6. Square DS:0xC073 (7,13 N) and script id DS:0xDB6C (16) seen. The rest
+  of the map is still Pools' (wrong until found).
+- **Played:** slot A's party menu, BEGIN ADVENTURING ("A YEAR HAS PASSED..."), REST? YES: the camp (7,13 N). FIX
+  (5:10) healed all (MOONSHINE 0 -> 37). AXEL's LONG SWORD +2 traded to SIR; **SIR's SHIELD was unreadied**: readied
+  with the sword (AC -6). Mages keep their wands readied (darts would unready them). Spells in memory after FIX (BAND:
+  Bless, CLW x4, Hold Person x2, Silence, Dispel x3, CSW x3; LUNA: MM, Sleep, Stinking Cloud x3, Ice Storm). **Saved
+  slot B** (`p420/saves/B_rested`). Leaving the camp went on to Maya's eulogy (DOSBox there now): from B the next
+  keys are camp EXIT, the eulogy, the dragon, the fight.
+- **MON1CHA (dax.py, 216-byte records as the party's):** NIGHTMARE (0) HP 33; SKEL WARRIOR (1) HP 60, byte 0xC1 = 90
+  (likely magic resistance 90 %: spells near useless on them; Stinking Cloud never on undead); SOLAMNIC KNIGHT (64) HP 70.
+- No fight played; no difference needing a code change.
+
 ## Player 419 (2026-12-21): Death Knights of Krynn: the lab, the party imported from Champions' J, the opening's ECL
 
 - Lab `~/gbr/player_lab/p419` (p418's, sed). **The game: `$OP_LAB/dkroot`**, a copy of Jeremy's GOG folder (the DAX
