@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 418 (2026-12-21): Champions, Kernen Base: S5 (Myrtani) and S6 (3 huge reds) won 1st try: the main line finished
+
+- Lab `~/gbr/player_lab/p418` (p417's, sed). Plans `plan_s5.md`, `plan_s6.md` (fresh planner); logs `f_s5.log`, `f_s6.log`;
+  ECL 98's ending read (`kb/ecl98_3.txt` 8588-8A5D): YES at the passage = S5 at once; after it Tas heals HP to full
+  (no spells), then S6 at once on the roof (no camp, no save between). ECL3.DAX block 99 is the ogre manor (`kb/ecl99.txt`).
+- **Vault rests:** FIX healed all; a rest interrupted by the Myrtani roll **drops the memorize queue** (REST TIME 0 after):
+  check SPELLS: and queue again. Memorized Resist Fire 5, Bless, Prayer, Fireballs 2+2. Slots D (vault, full), F (4,6 camp,
+  unbuffed), G (4,6, Resist Fire x5 + Bless + Prayer cast in camp). The 4,6 prompt comes back on LOOK.
+- **S5, won 1st try, no deaths:** all 13 foes in rows 10-12 touching us (rows 13-14): **LUNA Fireball AT 27,9** (9 foes,
+  ours dy>=4): 2 bozaks, a sivak, 3 baaz dead, Myrtani 55 -> 39; **MOONSHINE's at 29,9** (the other bozaks, saved). Myrtani
+  is never a spell target (MM and Dispel refused); he cast **Confusion** (BAND, BOO berserk); "GOES MAD" (20 HP), then
+  "ARISES IN A NEW FORM" (a jolt to all); members stepped off, the ball went out. MOONSHINE's unlabelled WAND does
+  **electricity** (10), not MM. Treasure: 105 platinum, 3 gems, a RING (BOO).
+- **S6, won 1st try:** 3 RED DRAGONs **77 HP, AC -1, F15, 2x2**, touching SIR/AXEL/BAND; no square out of sight. BAND's
+  **Necklace (NECKLACE OF MISSILES) at 27,16** (all three, 11), SIR read the scroll (**READY, then USE**: effect 73, the
+  reds' own; "SIR LOIN IS UNAFFECTED"), LUNA's and MOONSHINE's Fireballs and an Ice Storm, LUNA's wand: two dead before a
+  breath. **One breath: MOONSHINE 38 (down, status 5 dying, Resist Fire on), AXEL 19, BOO 19.** fight.py's
+  `USE:WAND@RED` aimed with SIR inside (dx2+dy2=8): SIR took 24 (board request to coach). Treasure: 9 jewelry, a ruby.
+- **The end:** "VICTORY. YOU HAVE SAVED THE GOOD ARMIES", 30000 XP, the knights take the major items, Lord Soth's whisper,
+  flown back to the outpost. **Slot J = the end, camped at the outpost 3,1** (MOONSHINE 0 HP). DOSBox :97 pid 1812876.
+
 ## Player 417 (2026-12-21): Champions, Kernen Base: S9, S10 (the salve), S13 passed, S7 and S8 won 1st try
 
 - Lab `~/gbr/player_lab/p417` (p416's, sed). Plans `plan_s7.md`, `plan_s8.md` (fresh planner; S8 revised after the patrol);
