@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 422 (2026-12-21): Death Knights: Gargath Outpost mapped, the commander met, the cemetery duty done
+
+- Lab `~/gbr/player_lab/p422` (p421's, sed). `docs/progress/deathknights-areas.txt` written from the Cluebook (story
+  order B-S, side areas E-I and T-X; this Cluebook prints no XP figures).
+- **Camp at C:** memorized (BOO Snake Charm, Hold Person, Silence, Dispel, Prayer; SIR Bless, CLW; the mages' queues
+  kept: MOONSHINE MM, Sleep x2, Cloud x3; LUNA MM, Sleep, Cloud x3, Ice Storm), FIX + REST: all full. **Slot D**
+  (`p422/saves/D_rested`), 6,9 S.
+- **DKK lab facts (seen):** the party's square is **DS:0xC073** (x, y, facing 0/2/4/6); the live map is **GEO1 block
+  36** for both of the outpost's levels (found in memory; the upper story uses the same walls, other events). Door bits in
+  the GEO's 4th 256 bytes: 2 bits a side (N 0-1, E 2-3, S 4-5, W 6-7): a walled side with door bits passes. ECL texts
+  are 6-bit packed (`p422/ecltext.py FILE BLOCK WORD`); `tools/ecl.py dis` lists the dispatch (ON_GOTO at 84DD: the
+  handler index = the square's info & 63, plus 1) but skips some handlers' bodies. Tools: `p422/dstep.py` (step.py on
+  0xC073), `p422/droute.py GEO BLOCK X0 Y0 [X1 Y1]` (BFS with doors), `p422/dgeo.py` (walls and door bytes).
+- **Gargath Outpost (ECL1 36):** spiral stairs at 8,7 (from 8,6 going S) to the keep's upper story (9-11, 6-8; walking
+  W off 9,7 goes back down). **Commander Bertil at 11,8 upper story** (door W from 10,8): "WILL YOU HELP?" YES, then
+  PICK A DUTY: CEMETERY PATROL GUARD (GUARD: "watch for invading dragons"; PATROL: wander until relieved). **CEMETERY
+  done:** the temple 6,9 (lay the dead to rest), then Sir Karl's grave alcove 9,5 (entered from 10,5; journal 40):
+  the Dread Wolf, ATTACK / WAIT: WAIT (he vanishes), carrion snakes bite all (2-5 each), FIGHT / CAST: CAST, BOO's
+  CHARM SNAKES: defeated; the priest seals the graves, "GO AND REST." Slot E before the alcove (`E_temple`), **slot F
+  after, rested at the camp 9,5 W** (`F_cemetery`). The tower stairs at 11,3/12,3 (event 14) only go up to the walls.
+- No set fight; no difference needing a code change. Next: back to Bertil (11,8 upper) for PATROL or GUARD.
+
 ## Player 421 (2026-12-21): Death Knights: the opening set fight won 1st try, slot C at Gargath Outpost
 
 - Lab `~/gbr/player_lab/p421` (p420's, sed). Plan `p421/plan_open.md` (fresh planner: S4 Steel, spells on the
