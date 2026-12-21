@@ -14601,3 +14601,28 @@ open
 - **The inn is 13,14** ("DO YOU NEED TO REST?" YES: "go through the door to the east"): S x5 from the shop to 13,14,
   E, N N, E = room 15,12. Rested: REST TIME 0 at once = every caster already full (then cq.sh's `e e` leaves camp:
   harmless). BAND cured to 75/76. Slot **D = 15,12 inn, ready (05:54)**; copy `p407/saves/sanction_ready_p407`.
+- **Back to Duerghast** (docks 15,7 facing E, Up, `d`): 10,11 N. **Patrol at 9,8** (2 bozaks touching SIR and BAND, 4
+  minotaurs, a sivak): MMs at the bozaks, LUNA's Fireball AT:24,10 (the minotaurs + a bozak, none of ours), melee: **won
+  1st try** (`p407/f_p98.log`). **The doors 9,3 -> 10,3 and 12,3 -> 12,4 (O11) were LOCKED from this side**: BASH (`b`)
+  opened both at once.
+- **The arena, from the ECL (`du/ecl82.txt` 80B2, the step handler):** event 26 (3,5) **facing E -> the walkway 0,15
+  facing E**; 27 (0,5) facing W -> 0,12; 28/29 (0,15 / 0,12) facing W -> back. **Event 30 (0,13, 0,14) = Sir Lebaum**
+  (MINOTAUR x3, monster 24 = the death knight, monster 58 x4; +7,000 each; fleeing loops: "SIR LEBAUM CATCHES YOU").
+  **Events 28/29 start his fight at once once the arena is done** ([4CC6]=255): the doorstep is 3,5, not 0,15.
+  Event 25 (row 2, 0-3,2) = **the arena fight** (monster 6 x2, ZOMBIE x4, monster 55 x4, GHOUL x3); 24 (1,3 2,3) its
+  text; 23 (1,5 2,5) groans. **Event 22 (row 8, 0-3,8) after Lebaum = O18** (a blue dragon, then baaz/bozak/kapak/
+  sivak) and **NEW_ECL 96: the real point of no return** (before Lebaum it only prints "dead bodies ... arena").
+  Route O11 -> the arena: N, W W W 9,3, S x7 9,10, W x6 3,10, N x4 3,6, W 2,6, N N N 2,3 (then N = the fight).
+- `wroute.py` on walls82: the digits are wall textures (hex); doors read 5 on one side and a/8 on the other: pass `05a`
+  (`05a968` for the walkway).
+- **Spells:** no unmemorize, and the clerics' L2 slots are all Hold Person / Silence: **Resist Fire x6 for Lebaum needs
+  three L2 slots per cleric freed by casting first** (Holds spent on draconians, UNAFFECTED, still free the slot).
+  BAND and BOO spent one Hold each at the 9,5 patrol. Queued at O11: both mages MM 1 + Fireball 2 (L3 had a free slot
+  each); BAND **PROTECTION FROM EVIL 10' RADIUS** (her free L4) and her SPECIAL slot = **BLESS**. Slot **A = O11 rested
+  (06:10), before O16**; copy `p407/saves/o11_before_o16`.
+- **Patrol at 9,5** (5 baaz touching our row, 3 sivaks, 3 skeletal knights): Fireball AT:27,16 refused (no line), fell
+  back to 29,16 (none of ours inside); won 1st try (`p407/f_p99.log`). MOONSHINE 25/37, BAND 68/76.
+- Context line at 3,11 (one row S of the planned 3,10: the walk from 9,6 took 9,11): slot **B = 3,11 corridor (06:14)**,
+  not rested; copy `p407/saves/corridor_3_11`.
+- Slots: **B = 3,11 (now)**; **A = O11 rested, before O16**; D = Sanction inn ready; E O15 won; F Sanction hall.
+  Lab archive `player_lab/player407_lab.tar.gz`. DOSBox :97 **pid 1718450** at B (camp menu).
