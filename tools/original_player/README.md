@@ -14359,3 +14359,28 @@ open
   18 (13-14,12-14) the shadowpeople (rest); 27 (2-4,9-11) the presence, journal 63.
 - Slots: **H = 12,2 facing E, the M4 door (12,1 is N)**; G Huerzyd's entry; F inn rested; E guild treasure; D guild
   won; C the guild door; B the pier; A inn rested. DOSBox :97 pid 1690054 at 12,2 (camp).
+
+## Player 400 (2026-12-21): Champions, Huerzyd: M4, M7, two patrols, the M9 trap
+
+- Lab `~/gbr/player_lab/p400` (p399's, sed; `chmod +x p400/*.sh` after the copy). Fight folders `m4/`, `m7/`, `pat1/`,
+  `pat2/` (field, foes, plan, fight log).
+- **M4** (12,1; 6 baaz, a bozak, a sivak): BAND's Bless and Prayer in camp at 12,2 (campcast.py finds BLESS but not
+  PRAYER: Champions' memory names are garbled; cast PRAYER by hand, CAST list row 15). LUNA's Sleep at 26,11 took the
+  bozak and two baaz; won try 1, BAND 40/66 (a baaz kept his weapon: `kit.sh BAND +MACE`).
+- **M7** (13-14,2-4; the walker went round by 14,4: 12,2's east side is a wall): saved I at 12,2; Prayer. LUNA's Sleep
+  25,11 (a bozak), MOONSHINE's Magic Missile on the free bozak, then her **Fireball on the empty square 23,12** (7
+  foes; AXEL at 16), the fighters on HOLD (strike adjacent only, so nobody steps into the blast). Won try 1, nobody
+  down; journal 37 and the shadowperson's directions. Slot J.
+- **Patrols:** 9,4 (4 sivaks, 3 kapaks, a bozak: his Lightning hit BOO 17): MOONSHINE Sleep 25,11, LUNA and MOONSHINE
+  Fireballs at 24,10 (ours >10), Holds; won. 8,3 (4 baaz, 3 mobats): melee and a Stinking Cloud; won (slot C).
+  **rd.sh SIR readied the plain LONG SWORD, not the +2** (first match): `kit.sh SIR "-LONG SWORD" "+SWORD_.2"`
+  (kit.sh's word is a regex: `+2` must be `.2`).
+- **The statue room (5-8,4-7):** the north doors 6,3/7,3 (wall code 5) don't open (no move, SEARCH on or off); the way
+  in is **the locked door north of 7,9: BASH** (select AXEL in camp with to.sh, leave camp, walk.py into the door, `b`),
+  then 6,6 S (locked again: BASH) into the trap pocket 6,7.
+- **M9's trap 6,7:** REMOVE TRAP needs a thief's skill ([7CA7]): **all six failed** (each tries once). **SPRING TRAP
+  gives the treasure anyway** (ECL 8941 -> DAMAGE 2d8 to each -> 8927 TREASURE): 100 platinum, 20 gems, 5 jewellery,
+  2 RINGs (to BAND, unidentified). LUNA 23 -> 7, MOONSHINE 37 -> 21. Slot **D = 6,7** after the trap.
+- Slots: **D 6,7 (after M9; LUNA 7/33, spells nearly spent)**; C 8,3 after patrol 2; J 14,4 M7 won; I 12,2 M7's door.
+  DOSBox :97 pid 1690054 at 6,7. Spells left: LUNA Fireball 1, Ice Storm 1, Stinking Cloud 3, MM 2; MOONSHINE Sleep 1,
+  Stinking Cloud 2, Ice Storm 1; BAND Hold 2?, CLW 3, CSW 2; BOO CLW 5, CSW 2, no Hold.
