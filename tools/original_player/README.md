@@ -14571,3 +14571,12 @@ open
   = his HP, A dead in one blow** (the Cluebook's rule, seen). B's breath: BAND 25. Fireballs 11 and 23; AXEL finished
   B. **Won 1st try in 2 rounds**: 2,683 XP + the script's 6,000 each; a CHIME (5,000 gp: MOONSHINE) and 4 jewellery.
   Slot **E = 2,10 O15 won (11:07)**.
+- **Out to Sanction (O14) after O15:** 2,10 E E 4,10 S 4,11, **S again (into the wall): "GO BACK TO THE DOCKS?" YES** ->
+  Sanction docks 15,7 W. The hall: N x5, W W, N, E 14,1 ("TRAIN?" YES). **BAND and BOO trained to cleric 8** (51 and 78
+  HP; free). SIR, AXEL, the mages not due. **The hall's menu loop is dangerous: a cursor that walks past BEGIN
+  ADVENTURING lands on EXIT TO DOS ("QUIT TO DOS YES NO": answer `n`)**; train one member a call.
+  Saved **F = the hall (14,1), trained (11:19)** via SAVE CURRENT GAME (no copy-protection asked); copy `p406/saves/sanction_trained`.
+- Not done (context line): identify the CHIME (MOONSHINE), shop, rest at the inn (15,12), back to Duerghast (docks 15,7
+  facing E, Up, DUERGHAST -> 10,11 N), and **a save before O16** (the point of no return).
+- Slots: **F = Sanction hall trained**; E 2,10 O15 won; I 12,8 O13 won; H 12,9 O13's door; C 3,10 O15's door; D O11 rested.
+  Lab archive `player_lab/player406_lab.tar.gz`. DOSBox :97 **pid 1718450** in the hall (F).
