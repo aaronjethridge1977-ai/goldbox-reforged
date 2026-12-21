@@ -273,7 +273,23 @@ if GAME_NAME == "deathknights":            # Player 419: Pools' record until DKK
     # sheet, the rest 0), a far pointer at 0xC2 to the casters' spell block (AXEL none), HP 0xD6. The rest is Pools'
     # map and wrong until found.
     GAMES["deathknights"].setdefault("rec", dict(GAMES["pools"]["rec"], size=0xD8, hp=0xD6, hpmax=0x28, next=0xB9,
-                                                 status=0xC7, items=0x7D))
+                                                 status=0xC7, items=0x7D,
+                                                 # Coach 33, seen live (coach3, the opening fight from B): the
+                                                 # effects' far pointer at 0x3A (Pools' 9-byte chain); SIR and
+                                                 # AXEL null until our Stinking Cloud, then 0x1E / 0x6C; BAND and
+                                                 # a NIGHTMARE gained 0x1F. THAC0 0xCB, AC 0xCC, attacks 0xCE
+                                                 # (Player 421, seen)
+                                                 fx=0x3A, thac0=0xCB, ac=0xCC, att=0xCE,
+                                                 dice=(0xD0, 0xD2, 0xD4), side=0xC9,
+                                                 # Coach 33, the same dumps: class levels from 0x45 in Champions'
+                                                 # order (cleric 0x45, fighter 0x47, mage 0x4A, knight 0x4C: SIR K7,
+                                                 # AXEL F8, BAND C8, MOONSHINE M7), the highest level 0x30, race 0x20
+                                                 # (humans 6, elves 1, monsters 7: not Pools' 0), class 0x21, the
+                                                 # footprint 0x29 (NIGHTMARE 0x83: 3, two squares wide). Spells sit in
+                                                 # a block (the pointer at 0xC2), not the record: none read here.
+                                                 cl=0x45, fi=(0x47, 0x48, 0x49), mu=0x4A, kn=0x4C, lvhi=0x30, race=0x20,
+                                                 fp=0x29, memorized=0x1E, nmemorized=0,
+                                                 mvbase=0x2F))   # Coach 33: move 12 ours and the knights, 6 skeletons, 36 nightmares; beside lvhi as in Champions   # Coach 33: as Champions' tail (-0xC1); skeleton 1d12+3 = 1, 12, 3; side 0 ours and the knights, 1 the foes
 G =GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives

@@ -413,3 +413,31 @@ AREA. The second look at section 10's cases: 388 pat1's coughs came from a **foe
 the ally MAYA (who moves on her own); 401 mob1's fallback (27,14) choked BAND, but the reads either side put BAND and a
 MOBAT both at (28,14) (inside fight.py's own 2x2, which its two checks refuse): not explained; not reproduced. So
 section 10's "our clouds aimed beside our fighters" doesn't hold as stated.
+
+## 12. fight.py on Death Knights; the 115 k wrap's first play run (Coach 33, 2026-12-21)
+
+**Why first:** Player 421 played DKK's opening fight by hand: 173 of its 215 calls were k.py (67 %; 333-418: 50 a
+run), 3.2 M units, the run's whole budget on one fight. fight.py stopped at once on DKK (`tactics.effects`: Pools'
+effects pointer 0x143 lies past DKK's 216-byte record). The other cuts are a few % each; this is most of a run per
+set fight.
+
+**Found live** (coach3 on :95, Player 421's slot B, the opening fight; `coach3/c33/recs.py`, `dsdump.py`, dumps in
+`c33/dump/`): the record's **effects pointer is 0x3A**, Pools' 9-byte chain (type, minutes, power, ?, next). Before
+and after MOONSHINE's Stinking Cloud: SIR LOIN and AXEL went from a null pointer to a chain (0x1E, 0x6C), BAND and
+NIGHTMARE 14 each gained 0x1F (helpless; fight.py then printed both HELD, and the screen agreed); the chains of all 18
+figures parse (skeletons six immunity entries, knights 0x18). Bless changed no record byte (not seen cast: not
+counted). The rest of the record, from the same dumps (Champions' tail is DKK's + 0xC1): side 0xC9 (0 ours and the
+knights, 1 the foes), THAC0 0xCB, AC 0xCC, attacks 0xCE, dice 0xD0/0xD2/0xD4 (skeleton 1d12+3 = 1, 12, 3); class levels
+from 0x45 in Champions' order (cleric 0x45, fighter 0x47, mage 0x4A, knight 0x4C), highest level 0x30, movement 0x2F
+(12 ours, 6 skeletons, 36 nightmares), footprint 0x29 (NIGHTMARE 0x83: 3, two squares wide, as the cells say), race
+0x20 (6 humans, 1 elves, 7 monsters: not Pools' 0 = monster, so Sleep's level-5 price stays the dear one). Spells are
+in a block (pointer 0xC2), not the record: `memo` is empty on DKK (casters still known by level; no pre-cast prep).
+
+**Changed:** `tools/original_player/orig.py` (DKK's record map; the Player's file: a contained change, on the board)
+and, staged in shared_next, `terrain.py`: a figure on our side (the side byte) is not a foe (the four knights had been
+FOES in TERRAIN and in the danger counts). **Tested** on the live fight: `x=STOP` prints the table; a plan ran two
+turns (BOO and AXEL struck, AXEL the held nightmare first) and stopped at the first death (BAND, in our test cloud);
+TERRAIN and the danger check read (7 foes reach, not 11). Still not ported: LEVELS and KIT (pre-fight notes only).
+
+**The 115 k wrap, play runs:** 421 (the hand fight): 215 calls, 3.2 M units, **14.9 k a call** (15.0 k before), the
+opening 13.5 %. One play run; 422 is running: judged at 5+.
