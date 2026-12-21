@@ -14514,3 +14514,21 @@ open
 - Patrol at 9,1 (temple, on the way to 12,0): 2 bozaks (beside SIR and BAND), 4 minotaurs, a sivak: MMs at the bozaks,
   two Fireballs, melee: **won, first try** (SIR 71/88, BAND 58/66). Slot **F = 9,1 patrol won (07:07)**; G = 10,11
   arrival (06:53); D = Sanction inn ready. DOSBox :97 **pid 1718450** at F.
+
+## Player 405 (2026-12-21): Champions, Duerghast: O7 won (the Dragonlance), first try
+
+- Lab `~/gbr/player_lab/p405` (p404's, sed).
+- **A patrol attacks during rest at 9,1** (5 baaz, 3 sivaks, 3 skeletal knights, touching our row): clouds aimed at
+  `AT:` squares were refused (range, a wall) and fell back on dead baaz; melee and MMs won anyway, first try (BAND
+  64 -> 28: the knights hit her; fight.py's danger stop at a cleric's turn needs `--danger 0` to go on). Rest again: clean.
+- **To O7, as walked:** 9,1 E E E N 12,0, face N, Up -> 5,15; N N N E E E E S S (patrol at 9,15: 3 minotaurs, kapak,
+  sivak; two clouds, won) S E E E E N N N 13,12; **13,12 W is LOCKED too (BASH, 1st try)** 12,12 S S W 11,14 W (BASH,
+  1st) 10,14 ("richly furnished room" text) N N 10,12 E (BASH, 1st) 11,12; **the O7 door is 11,12 S (LOCKED: BASH by
+  the party's lead, 1st try: no Knock needed)** -> "DRACONIANS ARE GUARDING THE DRAGONLANCE".
+- **O7: 4 bozaks (row 13, touching SIR, AXEL, BAND) and 4 kapaks behind** (not the Cluebook's 14; no sivaks came).
+  Planner's plan `p405/plan_o7.md`: clouds AT:26,13 and AT:28,13 (none of ours inside), the front melees the bozaks,
+  BOO Prayer. **Won 1st try; no bozak spell landed** (their turns were melee misses). Bozak explosions: 3-6 to each
+  neighbour, ours and theirs. Loot: **Footman's Dragonlance (SIR, unreadied: Long Sword +2 kept until O15), Cloak and
+  Ring (MOONSHINE, both readied: AC 2 -> -2)**. SIR and LUNA were full (16): take.py `--who` falls to the next.
+- Save slots are **A-J only** (K refused). Copy protection: `cp.py` prints a whole sentence; the word is after `->`.
+- Slots: **E = O7 won, rested (11,13, 09:23)**; I 11,12 (before the bash, unrested); J 11,12 rested; H 9,1 rested.

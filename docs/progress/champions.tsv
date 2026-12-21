@@ -246,3 +246,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T02:20:51-05:00	p403	champions	start	O temple entry 12,0	5 sivaks, slot F 5,15	35
 2026-12-21T02:22:10-05:00	p403	champions	won	O temple entry 12,0	1st start, clouds	35
 2026-12-21T02:58:40-05:00	p404	champions	won	Duerghast patrol 9,1	2 bozaks, 4 minotaurs, sivak; 1st try	35
+2026-12-21T03:03:24-05:00	player_405	champions	start	Duerghast patrol 9,1 (rest)	5 baaz 3 sivaks 3 skeletal knights	35
+2026-12-21T03:08:03-05:00	p405	champions	won	Duerghast patrol 9,1 (rest)	1st try	35
+2026-12-21T03:20:57-05:00	p405	champions	start	Duerghast patrol 9,15	3 minotaurs kapak sivak	36
+2026-12-21T03:22:05-05:00	p405	champions	won	Duerghast patrol 9,15	1st try	36
+2026-12-21T03:36:45-05:00	p405	champions	start	O7 Dragonlance	try 1, plan p405/plan_o7.md	36
+2026-12-21T03:39:34-05:00	p405	champions	won	O7 Dragonlance	1st try, no bozak spell landed	36
