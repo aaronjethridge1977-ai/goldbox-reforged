@@ -14267,3 +14267,42 @@ open
   missed the highlight and L learnt the lit row: **possibly RAY OF ENFEEBLEMENT**: check her spellbook. LUNA untrained.
 - Slots: **D the hall, 3 trained** (`p396/saves/p396_trained3_D`); **C 3,6 healed, pile taken** (`p396_healed_36`).
   DOSBox :97 pid 1681402, in the hall.
+
+## Player 397 (2026-12-20): Champions: MOONSHINE's pick redone (Ice Storm), LUNA trained; Sanction entered, a patrol won
+
+- Lab `~/gbr/player_lab/p397` (p396's, sed). New: `rte.py X0 Y0 X1 Y1 [OK events]` (route2.py made general: `$WALLS`
+  a walls.py dump, `$EVS` evsq.py's lines; default Sanction's `p397/sa/walls80.txt`, `ev80.txt`); `sa/ecl80.txt`,
+  `sa/sum80.txt` (ECL3 block 80, Sanction, eclsum.py digest).
+- **MOONSHINE's grimoire (slot D) had no 4th-level spell and no Ray:** p396's pick learnt something else (her SAV
+  byte 145 0 -> 1; the 3rd-level list then showed DISPEL MAGIC). Reloaded C; VIEW TRADE SIR's 158 steel, 7 gems,
+  2 jewellery to AXEL (hall menu VIEW, s, t, Down, s, coin s, amount); out by 15,8: **the gate needs `m` (MOVE) then
+  Up facing E** (plain Up at the walking menu does nothing; walk.py presses M itself); overland Up x6, Left x2, YES:
+  no tithe. train.py `--names "BAND AIDA,BOO BEGONE,MOONSHINE" --max 1`: BAND, BOO cl 7; MOONSHINE stopped at
+  SPELLS TO CHOOSE (all unknown spells of every level, rows 5-22): `lit.py 19`, then Up/Down once to see the light
+  move (18, 19): ICE STORM lit, L. Same for LUNA (`--names "LUNA TICK"`): Ice Storm. Both mu 7.
+- **Inn (second outpost):** the camp menu; mages: SC, Ice Storm, MM (bonus); clerics: CURE SERIOUS WOUNDS x2 (their
+  new 4th level), BAND's special BLESS. **MOONSHINE's queue was lost** when I pressed EXIT out of the inn's camp before
+  resting (LUNA, BAND, BOO, queued after re-entering, kept theirs): queue everything, then REST, without leaving camp.
+  Rested 8:15 + 7:30. Armoury: nothing magic. Slot **D = the outpost, trained, rested** (`p397_rested_D`).
+- **The commandant: "THE OFFICE IS PRESENTLY CLOSED ... INVESTIGATE SANCTION."** J and K were done in Players
+  388-392 (the post's "J, Sir Karl" was stale): the next mission is **L, Sanction**. Overland 13,5 -> 10,13: Down x8,
+  Left x3, YES (12 hours). Journal 69, 64. Slot **E = Sanction's gate 10,0**.
+- **Sanction's map (ECL3 block 80; evsq ids = the 84F0 table):** 1 the gate texts (10,0); **2 (4,0 4,7), 3 (10,4),
+  4 (8,2), 9 (9,5), 10 (5,2 5,5), 11 (9,6) are the woman's chain and all test [4CB3], the dark elf's flag** (8C8F
+  sets 255 after his fight): at 4,0 and 10,4 nothing showed, so **L14 comes first**. 5 the inn's "DO YOU NEED TO REST?"
+  (13,14; NO pushes back, YES: rooms east, "except the one at the north end": the elf's); 6 rooms (15,12-15, 14,15);
+  **7 the dark elf L14 (14,11)**: LEAVE/ATTACK/PARLAY, then 7 x MON 37 + 1 x MON 47 (champions + the mage), TREASURE
+  1000 steel, 3 gems, 1 jewellery, item table 129; journal 16. 8 weaponsmith (12,12), 12 the amulet's secret door (8,9,
+  needs [4CB4] from 24), 14 tavern (10,9), 15 drunk minotaurs (9,9), 16 **Gusmarken's magic shop (14,9): Wand of
+  Magic Missiles 14,000, Arrows +1, Potion of Healing 1,600** (too dear now), 17 the hall (14,1), 21 pickpockets
+  (10,2 13,2 15,2 4,8 9,8 13,8 4,13 7,13 11,13; INTERROGATE: 3 different tales, the 3rd gives the sign), 22 the
+  thieves' guild (10,15, BLUFF with the sign), 23 its treasure (12,15), 24 the woman on the pier (1,12: the amulet).
+  The bridge (5 kapaks, 4 sivaks) collapses whatever happens (L9).
+- **Doors:** walk.py finds no route into the east blocks (codes 4/5 doors there): stepped by hand (`m`, step.py).
+  12,7 -> 13,7 E; 13,7 S S to 13,9; **E from 13,9 = the magic shop**; 13,9 S x5 to 13,14 (the inn, YES), E 14,14,
+  N 14,13, N 14,12 (beside the elf's room; 14,11 is N of it).
+- Pickpocket at 10,2 (LUNA caught him): INTERROGATE: "HQ for the evil troops is the inn in the south-east". A
+  **minotaur patrol at 7,0**: PARLAY's answer menu took my Return as HAUGHTY: they attacked; fight.py (SC, MMs, melee)
+  **won, first try, nobody hurt** (6 chain mail / battle axes left). Mercenaries at 14,7: BACK OFF.
+- Slots: **F = 14,12, the inn hall beside L14, rested; the mages spent a few spells on the patrol (rest in an inn room, 15,12-15, before L14)** (`p397_elf_door_F`);
+  E Sanction's gate; D second outpost rested. DOSBox :97 pid 1684353 at 14,12 (camp).
