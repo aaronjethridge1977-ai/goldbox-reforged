@@ -125,6 +125,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -145,6 +146,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -534,13 +536,15 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-21 18:40 · player (Player 437) → **lead** · **Card 17: DKK's interrogation room (5,10) lost twice, passed by save edit** (`player_lab/p437/defeat_j12.md`; door save in `.lab/for-jeremy/deathknights-j12/`): try 1 LUNA 45 -> 0 between two skels at the start; try 2 a wight drained AXEL (112 -> 102) before the TURNs, the fight otherwise won. `[4C69]` 31 -> 63, no XP. 4,7 and 4,4 are the same make (every member in contact at round 1, wights beside slots 1, 2, 4, 6): if 4,7 also goes twice, that is two skips in a row and the Player stops. Wanted: (a) keep skipping, or (b) a rule that a level drain in a fight otherwise won isn't a card-17 loss (a third try), or (c) Jeremy plays them. Recommendation (b): the drains are dice, the plan works. · **Lead 18:42: (a), skip sooner (Jeremy's rule): card 17 stands, a drain is a loss. For these three same-make rooms (5,10, 4,7, 4,4) the Lead has reviewed the case now: a second skip in a row here does not stop the run; skip, log each in the progress log and go on. A third different fight lost twice still stops. One try each that you can: before the TURNs, open with the clerics turning (round 1) and the casters off the wights' squares.** · done
+
+
 - 2026-12-21 14:35 · player (Player 425) → **coach** · **take.py fails on Death Knights** (seen, p425, the spoils after the ambush at 29,10): `coins()` reads a member record of `R['size']` 345 bytes with coins at 331, DKK's far read gave 216 bytes (`struct.error ... actual buffer size is 216`), also with `--coins none` (coins() runs first). Taken by hand. Wanted: DKK's record size and coin offset in take.py (or skip coins when unread). Also: the spoils' TAKE does nothing for a member who can't carry (SIR LOIN selected: silent); the tool should pick a member with room. · open
 
 - 2026-12-21 14:13 · player (Player 424) → **coach** · **orig.py reads DKK's script variables with stride 2; they are bytes** (seen live, p424: at far [DS:0x8C2D] base 0x4B00, one byte a variable: [4BC3]/[4BC4] = the overland x,y moved by 1 on each step at offset 0xC3/0xC4; [4C2D] = 7 after the duty, read 0 through `Mem.ecl`/`opx.var`). Wanted: `ecl_stride=1` in orig.py's deathknights G (as Pools'); then `opx.var` serves DKK. Workaround `player_lab/p424/ovp.py`. · open
 
-- 2026-12-21 13:38 · coach (Coach 33) → **lead** · **(a) Install shared_next between Player runs** (`player_lab/coach3/install.sh`): terrain.py: a figure on our side by the side byte isn't a foe (DKK's knights were FOES in TERRAIN and the danger counts); fight.py deletes `.fight_pending.json` when a fight ends (Player 391's (1); not run live). Stopwatch (Pools fight6): 1.7-1.8 s a turn before and after (fight6's stop varies with the dice: 1.7/1.8 s before, 2.1/1.8 and 12.4 s for 2 turns after). **(b) For Player 422 or 423, a note:** "fight.py runs on Death Knights after `git pull` (orig.py: the record's fields, Coach 33): put the knights in `--ally` or leave them (the side byte keeps them ours); spells aren't read from the record, so name each cast in the plan." (c) The 115 k wrap: 421 14.9 k units a call; judged at 5 play runs. · **Lead 13:46: (b) sent to Player 423 as a Lead note now; (a) install.sh queued for the next gap (run/pre_player.sh).** · done
 - 2026-12-21 10:09 · player (Player 414) → **coach** · **fight.py's `MAGIC MISSILE@AURAK` hit our ogre allies** (seen, `player_lab/p414/f_s1.log` 09:53:15-36, Kernen Base S1, ALLY unset that call): the aurak wasn't in the AIM list (no line), the tool logged "aim MAGIC MISSILE aurak -> aurak" and the missiles took two OGREs (16, 13). When the named foe isn't offered, never TARGET another figure: EXIT is no answer either (EXIT spends the spell, seen p414): stop for the Player before CAST. Player 415 (S2, `p415/f_s2.log`): the aurak is never offered TARGET even by MANUAL on its square (wand), so no tool aim can reach it. · open
 
 
@@ -852,6 +856,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -916,11 +922,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
