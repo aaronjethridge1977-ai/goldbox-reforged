@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 433 (2026-12-21): Death Knights: Vingaard: the red doors to Sebas (met; sent to the High Clerist's Tower)
+
+- Lab `~/gbr/player_lab/p433` (p432's, sed, chmod). New: `pos.py` (x y facing), `look4.sh` (the four facings in one
+  image, /tmp/m.png), `ecl33.txt` (`tools/ecl.py dis ECL1.DAX 33 --pools`), `cb/ving.png` (the Cluebook's Vingaard map,
+  Cluebook.pdf p.6). DOSBox :97 rebooted once by `p433/boot.py b`.
+- **The 9,0 bar ("A SLEEPY BAR"): TALK = a rumour ("PEOPLE ARE WORRIED ABOUT SOTH"); LEAVE = no fight** (unlike 5,11's
+  noisy bar). Slot J (`J_9_0_bar`).
+- **The trail, read from ECL1 block 33** (0x81E2 the step handler, 0x8360 the voices, 0x9155 event 35): a door's wall code
+  indexes a table at 0x9D6B: codes 5 and e = a red door (count +1, the voice by the count), codes 4, 7, 9, b, d = a
+  wrong door ("WHISPERS FADE AWAY": the trail flag [4C0F] goes to 0; restart only at the candle shop's 4,9), others nothing.
+  **Sebas appears on an event-35 square (12,11 or 11,15) when [4C0F] = 1 and the count [4C06] = 9** (table 0x9D60 by
+  [4C57]: 9 the first time, 10 after the Tower). The voices are by the count, not hints for the door: the 7th "IN THE
+  DOOR AT RIGHT!" sent us through 11,8 S (code b): faded, the family's room ("ANGRY, THEY DEMAND YOU LEAVE": YES).
+  **Reloaded J** (one reload; count 3 there by `ovp.py 4C0F 4C06`). The path from 9,0: S, W, S through 8,1 S (4), S, S,
+  E, E through 9,4 E (5: the training hall 10,4, NO), S, E, S, W through 11,6 W (6), S, S, E through 10,8 E (7), N, E, S
+  through 12,7 S (8), S, S through 12,9 S (9); slot B (`B_12_10_nine`, 12,10); S to 12,11: "A DOOR IS REVEALED! A MAN IS
+  LIT BY A SMALL CANDLE ... TALK WAIT GO": TALK, GOOD, "OPPOSE LORD SOTH?" YES, "DIE TO DESTROY HIM?" NO ("WISE"), journal
+  66, 25,000 XP (the GIVE_EXP), "GO TO THE HIGH CLERIST'S TOWER". **Slot C** (`C_sebas_met`, 12,11). No fight this run.
+- No difference needing a code change. Next: train (the hall 10,4) if the XP gives levels, then out of Vingaard to the High
+  Clerist's Tower (the Cluebook's next section).
+
 ## Player 432 (2026-12-21): Death Knights: Vingaard: the candle, the red doors begun, two gang fights won
 
 - Lab `~/gbr/player_lab/p432` (p431's, sed, chmod). DOSBox :97 rebooted by `p432/boot.py b` (pid 2116267). **Reload keys:
