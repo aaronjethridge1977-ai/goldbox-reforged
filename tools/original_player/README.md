@@ -14117,3 +14117,24 @@ open
   be added to (EXIT, NO discards it; re-queue all). FIX after.
 - **Slots:** **I 14,6 rested, FIXed, spells full (19:00)**; H 11,10 after K9 rested; G 10,10 rested; F 15,7 rested;
   E 13,5 after cell 6; D K arrival (Player 389). DOSBox :97 pid 1393969 at the camp menu after SAVE I.
+
+## Player 391 (2026-12-20): Champions: K, the Prison Lord won; the green dragons lost twice (card 17, defeat report)
+
+- Lab `~/gbr/player_lab/p391` (p390's, sed). New: `ccraw.py CASTER SPELL [TARGET]` (campcast's keys without its memory
+  check: camp.memory misreads PRAYER and PROTECTION FROM EVIL in Champions), `mq.sh NAME SPELL N...` (memorize queue,
+  NEXT page found by itself; ends with `memfin.sh`: MEMORIZE THESE YES), `fbc.py` (best Fireball centres now from
+  foes.py, none of ours inside). Fight folders `lord/` (t1, t2) and `drag/` (t1, t2, plans).
+- **The Prison Lord** (6,12, from the 7,12 door): the party starts surrounded (Lord, 9 evil fighters, 2
+  thaumaturgists). Plan `lord/plan_lord.md`: round 1 MM on both thaumaturgists, BOO's Hold on the Lord (held, AXEL's one
+  blow), Fireballs on safe squares (`fbc.py`) from round 2. Won both times, nobody down. Journal 60 (the letter).
+  **after.sh declines leftover treasure:** the 1st win lost the 1000 gp, 800 pp, gems and a RED MU SCROLL; reloaded the
+  door save and replayed; `take.py`, then the scroll by hand (BAND: the mages are at their weight limit).
+- **Stale delayed aim:** `.fight_pending.json` (lab root) kept Player 390's LUNA Fireball at 24,14; MOONSHINE's
+  Fireball went there (2 fighters, none of ours). Delete it before a new fight.
+- **Kit fault:** SIR and AXEL had no weapon readied (baaz unready the killer's weapon); readied LONG SWORD +2 / LONG SWORD.
+- **The green dragons (3,14, from the 4,14 door):** each breath (POISON) reached all six of ours, 36 or 18 on a save,
+  **and did 36 after MMs cut both dragons to 27**. Try 1 LUNA down; try 2 two breaths: BAND and BOO killed, mages down.
+  Card 17: `p391/defeat_green_dragons.md`, the Lead decides (leave the lair until level 7, or skip by save edit).
+- **Copy protection:** WORD #1 after CHARACTER STATUS (rule book p4) = OKAY; cp.py reads CHARACTER (the columns mix).
+- **Slots:** **J 4,14 dragon door (rested, PfE memorized)**; G 6,12 rested after the Lord; H after the Lord; I 14,6.
+  DOSBox :97 pid 1605840 at the camp menu on J.

@@ -158,3 +158,11 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T18:49:25-05:00	p390	champions	won	K10 ambush 13,10	1st try, FB 26,9 + MM, nobody hurt	32
 2026-12-20T18:52:51-05:00	p390	champions	won	K patrol 5 (14,6)	1st try, 3 bozak + thaumaturgist: FB 24,14	32
 2026-12-20T18:56:29-05:00	p390	champions	won	K patrol 6 (rest at 14,6)	1st try, 4 evil fighters + 4 curates: Holds, FB, MMs; 3 of ours held late, unhurt	32
+2026-12-20T19:02:25-05:00	p391	champions	start	K Prison Lord	scout from 7,12 door save J	32
+2026-12-20T19:13:46-05:00	p391	champions	won	K Prison Lord	1st try, nobody down; Lord held by Boo, 2 thaums MM'd round 1	32
+2026-12-20T19:15:09-05:00	p391	champions	reload	K Prison Lord	replay for the treasure (after.sh declined it)	32
+2026-12-20T19:35:03-05:00	p391	champions	start	K green dragons	scout from 4,14 door save J	32
+2026-12-20T19:38:14-05:00	p391	champions	lost	K green dragons	try 1: dragon breathed first, poison 36 (18 on a save) on all 6, Luna down	32
+2026-12-20T19:39:02-05:00	p391	champions	reload	K green dragons	door save J	32
+2026-12-20T19:45:43-05:00	p391	champions	lost	K green dragons	try 2 (plan2: MM first): both dragons breathed 36 at 27 HP; Band, Boo killed, mages down; card 17 stop	32
+2026-12-20T19:46:08-05:00	p391	champions	reload	K green dragons	door save J, at camp	32
