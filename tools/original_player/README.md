@@ -14393,8 +14393,8 @@ open
   page number) skipped -> PROTECTION; `CP_TEST='WORD # 5 "BEFORE YOU PLAY" PAGE 1' cp.py` tests without the box.
 - **Camp FIX heals the whole party in Champions** (clerics' cures, rests, relearns them: 9 h at 6,7, uninterrupted).
   Then `mq.sh` per caster and REST refills the rest (BAND's BLESS is a SPECIAL slot: it is queued, the counts don't move).
-- **Hold Person does nothing on draconians** ("BOZAK/KAPAK/SIVAK IS UNAFFECTED", patrol at 6,5); a **kapak's bite
-  paralyses** and a sivak then "slays helpless" (AXEL 86 -> 0 in a round): reloaded D (card 14).
+- **Both Holds at the 6,5 patrol took nobody** ("BOZAK/KAPAK/SIVAK IS UNAFFECTED", six targets; p400 held a bozak at
+  M4, so saves or magic resistance, not immunity: don't count on Holds against draconians); a **kapak's bite paralyses** and a sivak then "slays helpless" (AXEL 86 -> 0 in a round): reloaded D (card 14).
 - **Searching a square: SEARCH on, then LOOK** (no need to step off and back). M11 (6,4, Paladine's statue: [7ECA] =
   search): 8 gems, 5 jewellery, 2 MU scrolls (random). M13 (the bed 11,8): 3 gems, 2 jewellery, shield, long sword.
 - Patrols (Fireball aims by dx²+dy² ≤ 10, none of ours): 6,6 (2 bozaks, 3 kapaks, a sivak: LUNA at 27,9 took all six);
@@ -14411,4 +14411,14 @@ open
   tool aimed at "the nearest offered", 27,14, with BAND inside (she gagged). Check AIM range before a @AT cloud.
 - **M17** (the presence, 4,10 from 7,10 W W W through the door at 5,10): journal 63, Bracers, a Red and a White MU
   scroll, 8 gems, 4 jewellery. "A shadowperson directs you to the door to the south." Slot **H** (4,10, 18:06).
-- Slots: H 4,10 M17 done; G 8,12 rest room (rested); F 11,8 M13; E 6,4 M11; D 6,7 rested.
+- **Duerghast entered:** from M17 S S, row 12 W to 0,12, N N to 0,10, **W** -> Duerghast 15,0 (19:26). Lab `du/`:
+  `walls82.txt`, `ev82.txt`, `ecl82.txt`, `sum82.txt` (eclsum digest), `droute.py` (hroute on du/). **hroute/droute
+  fixed: the walls dump's codes are hex** (a-f); the old `\d{4}` dropped those squares (Huerzyd's 'NO ROUTE's).
+  Duerghast events: 4 (14-15,7, 15,8) the torture room (MENU LEAVE/RESCUE; 5 sivaks, 3 champions [37], 2 priests [43]);
+  6 (13,9) the fighters (ATTACK/FLEE/PARLAY; 6 x [37]); 9 (11,13) the Dragonlance guards (4 bozaks, 5 kapaks, 5
+  sivaks); 15 Skyla; 16 (4-5,0-1; 11-12,4-5) arms rooms ("a good place to rest"); 18/19 the journal-29 fight (6
+  sivaks, 4 bozaks, 4+ humans); 21 (2,10) blue dragons and silver eggs; 22-31 the arena (Lebaum). **Event 32 (4,11 5,11
+  10,11 11,11) facing E: "GO BACK TO THE DOCKS?"** = O14 (to Sanction: train, identify, shop). Route to O4 from 15,0:
+  `W S S S S S S E S` (15,6 the jailer's text, 15,7 the room).
+- Slots: **I 15,0 Duerghast entry (all full, 19:26)**; H 4,10 M17 done; G 8,12 rest room (rested); F 11,8 M13; E 6,4
+  M11; D 6,7 rested. DOSBox :97 pid 1711720 (camp at 15,0).
