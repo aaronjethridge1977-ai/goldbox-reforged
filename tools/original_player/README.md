@@ -14680,7 +14680,7 @@ open
   **The aurak was never in the mages' AIM list.** MOONSHINE's MM 17 on a sivak, LUNA's MM finished it. **EXIT from an
   open aim spends the spell** (MOONSHINE's 2nd MM, LUNA's Ice Storm). 6 gems. SIR's lance and AXEL's sword still readied.
 - Slots A-J only: **F = S1 won, camped at 6,7** (copy `p414/saves/s1_won`); J = the base door 6,9 (camped); I = gate rested.
-  DOSBox :97 pid 1804157 at F's camp menu. HP SIR 83/94, AXEL 94/100, BAND 72/76, BOO 71/78. Left: mages Sleep 2, Cloud 3,
+  DOSBox :97 pid 1804706 at F's camp menu. HP SIR 83/94, AXEL 94/100, BAND 72/76, BOO 71/78. Left: mages Sleep 2, Cloud 3,
   Fireball 2, MOONSHINE Ice Storm (no MMs); BAND Bless, Hold 3, Silence, Dispel 2, Prayer 2, CSW 3, Charm; BOO Bless,
   Hold 2, Silence 3, Dispel 2, Prayer, CSW 3, Resist Fire. No CLWs.
 
