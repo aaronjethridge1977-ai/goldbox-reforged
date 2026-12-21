@@ -14561,3 +14561,13 @@ open
   every time: don't plan Holds on draconians). Bozak H's **Lightning Bolt** (LUNA 13+6, BAND 6) and later its
   **Stinking Cloud** (LUNA gagged, SIR and BAND coughing) were the damage; slain bozak G exploded (AXEL 3, sivaks 5
   and 3). **Won 1st try**, 857 XP each, 40 platinum, 6 gems; journal entry 29. Slot **I = 12,8 O13 won (15:18)**.
+- **To O15 (event 21, 2,10) from O11:** N, W W W 9,3, S x7 9,10 (9,9 S is a door), W x6 3,10 (slot **C** = 3,10, the door,
+  unbuffed), W 2,10: "silver dragon eggs ... blue dragons burst from the room". Rested at O11 first (slot D 10:47).
+- **SIR readies the Dragonlance: it is two-handed** (READY refused until the long sword AND the shield were unreadied;
+  AC -6 -> -5). **The Scroll of Protection from Dragon Breath: USE does nothing in camp** (not read; still carried).
+- **O15: 2 adult blue dragons, 50 HP, AC 2, 2x2** (A touching AXEL, B behind). Fresh planner's plan `p406/plan_o15.md`:
+  both mages Fireball, SIR and AXEL melee. AXEL stepped into A's square column, so fight.py refused AT:23,12 (AXEL inside)
+  and fell back to 21,12 (both dragons inside, none of ours: lucky; check the fallback). **SIR's Dragonlance hit for 88
+  = his HP, A dead in one blow** (the Cluebook's rule, seen). B's breath: BAND 25. Fireballs 11 and 23; AXEL finished
+  B. **Won 1st try in 2 rounds**: 2,683 XP + the script's 6,000 each; a CHIME (5,000 gp: MOONSHINE) and 4 jewellery.
+  Slot **E = 2,10 O15 won (11:07)**.
