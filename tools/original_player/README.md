@@ -14330,3 +14330,32 @@ open
   the south pier"** (4000 XP by the ECL).
 - Slots: **F = 9,6, the woman freed (mages' Fireballs and Ice Storms spent)**; G = L14 won; H = inn rested after L14;
   I = 4,2 the warehouse door; J = 4,5. DOSBox :97 pid 1690054 at 9,6 (camp).
+
+## Player 399 (2026-12-20/21): Champions: the pier (the amulet), the guild and its treasure; Huerzyd entered
+
+- Lab `~/gbr/player_lab/p399` (p398's, sed). New: `hu/` (Huerzyd, ECL3 block 81: `walls81.txt`, `ev81.txt`,
+  `ecl81.txt`, `sum81.txt`; `hu/draw.py WALLS EVS` draws a 16x16 map with event ids; walls.py's dump has hex codes:
+  read passability from its NESW letters, not the codes).
+- Back from 9,6 to the inn: row 5 W, column 4 N, row 0 E, 10,x S (mercenaries at 10,3: BACK OFF), 12,4-7, 13,7-14.
+  The inn's YES text eats the next step's key. 4 red MU scrolls: BAND's 2 to MOONSHINE and LUNA, SIR's 1 to LUNA
+  (the 4th not found). **SCRIBE shows nothing** for either mage, also after LUNA cast READ MAGIC (robe colour? not
+  settled). memq.sh's last Escape leaves camp when the member has nothing to queue: the earlier member's queue is lost
+  (queue, then REST at once).
+- Pickpocket 11,13 (LUNA): tale 3: the guild's door is on the west wall; **the sign**. **The pier** (1,12 from 1,13;
+  route 9,13 W, 7,13 S S, W to 4,15, 4,14, W to 1,14, N N): journal 88 and 19, the amulet ([4CB4]=255). Slot B.
+- **The guild (10,15 from 9,15 E: LOCKED, BASH)**: the ECL's BLUFF and ATTACK both go to the fight (98FD: 990C both):
+  5 EVIL CHAMPIONs (F7, 42 HP, AC 1). Prayer + BAND's special Bless in camp at 9,15. Planner `p399/guild/plan.md`:
+  LUNA then MOONSHINE Fireball at 34,13 (castat; LUNA's delayed aim answered with `castat.py --aim`): **all five dead in
+  round 1**, nobody hurt. Plain gear left. Slot D.
+- **The treasure (12,15, from 12,14 S, wizard-locked):** SIR's bash failed and the door gave no second prompt until the
+  party stepped off and back; **AXEL (Girdle of Giant Strength) bashed it at once**. Bracers (to LUNA: AC 6 -> 0),
+  a Necklace (BAND), 100 platinum, 200 steel, 10 gems, 5 jewellery. Slot E. Rested at 15,12 (slot F; the copy
+  protection: p4 "Character Status" word 1 = OKAY: cp.py said CHARACTER, the layout mix the board reported).
+- **The amulet door 8,9:** inn -> 13,13 W to 9,13, N to 9,10, W to 4,10, N N, E E (6,8), S, E E: "THE AMULET GLOWS",
+  YES -> Huerzyd 0,2 E (slot G). Huerzyd's events: 29 (11-12,0-1) M4 the trap-setters (6 baaz, 1 bozak, 1 sivak);
+  12 (13-14,2-4) M7 (4 baaz, 2 bozaks, 3 kapaks?, 2 sivaks: MON 1, 4, 14, 25), journal 37; 11 (4-6,0-1) M3's books:
+  White and Red MU scrolls (taken); 4 (6,7) the gas trap (REMOVE TRAP: 100 plat, 20 gems, 5 jewellery, item 130);
+  5 (6,4) Paladine's statue (8 gems, 5 jewellery, item 130); 16 (11-13,8-9) the cleric's bed (3, 2, item 130);
+  18 (13-14,12-14) the shadowpeople (rest); 27 (2-4,9-11) the presence, journal 63.
+- Slots: **H = 12,2 facing E, the M4 door (12,1 is N)**; G Huerzyd's entry; F inn rested; E guild treasure; D guild
+  won; C the guild door; B the pier; A inn rested. DOSBox :97 pid 1690054 at 12,2 (camp).
