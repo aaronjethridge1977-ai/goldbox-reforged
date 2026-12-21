@@ -14531,4 +14531,15 @@ open
   neighbour, ours and theirs. Loot: **Footman's Dragonlance (SIR, unreadied: Long Sword +2 kept until O15), Cloak and
   Ring (MOONSHINE, both readied: AC 2 -> -2)**. SIR and LUNA were full (16): take.py `--who` falls to the next.
 - Save slots are **A-J only** (K refused). Copy protection: `cp.py` prints a whole sentence; the word is after `->`.
-- Slots: **E = O7 won, rested (11,13, 09:23)**; I 11,12 (before the bash, unrested); J 11,12 rested; H 9,1 rested.
+- To O10 from O7: N W S S E E N N E S S S (patrol at 12,15: 3 minotaurs, 2 sivaks: Fireballs AT:23,11 and AT:23,12,
+  won) W W W N N N W W W W S S S 5,15 (rest: a patrol, 5 baaz + 3 skeletal knights, clouds, won; rest again clean), S
+  (stairs) 12,0, S (BASH) 12,1, W W W 9,1, S S 9,3, **E (LOCKED: BASH) 10,3 = O10, Skyla**.
+- **O10: Skyla (mu5/fi6, 23 HP), 5 evil champions (fi7, 42 HP), 2 enchanters (mu7, AC 10, 19 HP), 2 evil priests (cl7)**,
+  mixed among us. Planner's plan `p405/plan_skyla.md`: MOONSHINE's cloud AT:28,12 (both enchanters gagged), LUNA's MMs
+  at the priests, both clerics Hold Person (priests, then champions), the fighters melee. **Won 1st try** (Skyla's
+  Lightning Bolt: SIR 11, BAND 11, LUNA 5). Loot plain; journal entry 61 (Skyla's orders).
+- **O11 (the arms room, event 16: 11-12,4-5):** 10,3 N E E 12,2 S 12,3, **S (LOCKED: BASH; two bashes gave no prompt and
+  no move, the third opened)** -> 12,4 "weapons and armor" (533 XP each): **Plate Mail +1, Shield +2, Mace +2 (BOO:
+  AC -2 -> -5), Long Sword +3 (SIR; his +2 to AXEL, readied)**; "a good place to rest": rested clean, healed.
+- Slots: **D = O11 rested (12,4, 00:37)**; E O7 won rested; F 5,15 rested; G 9,3 (Skyla's door); I/J O7's door.
+  DOSBox :97 **pid 1718450** at D (in camp).
