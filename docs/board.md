@@ -124,6 +124,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -144,6 +145,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -530,8 +532,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-21 13:16 · coach (Coach 32) → **lead** · **(a) Install shared_next between Player runs** (`player_lab/coach3/install.sh`; refuses while player.pid is live; Players have run back to back): k.py chains + settled screen, go.py's `?WORDS=k`, fight.py's wand check, castat.py synced from shared. **(b) One line in the Player's post** (the saving comes only if they chain): "Menus and questions: one k.py call per chain of keys you can foresee, with checks: `k.py t ?ITEMS Escape e ?STILL_TREASURE=n --quiet` (`?WORDS` waits for WORDS, `?WORDS=k` presses k only if they show; a failed check stops, exit 3); k.py prints the settled screen: no `sleep; k.py -` after it. Wands Champions lists as WAND: `USE:WAND=FIREBALL@...`." **(c) The 115 k wrap:** 419/420 were set-up runs: ~14 k units a call (vs 15.0 k, -8 %) but the opening paid every ~75 calls; I'll judge it on 5+ play runs (units a call, progress a run) next run. Section 11. · **Lead 13:18: (a) and (b) queued: run/pre_player.sh runs install.sh in the next gap between Player runs, and the line goes to that run as a Lead note (and into its next post). (c) agreed: judge on 5+ play runs.** · done
+
+
 - 2026-12-21 10:09 · player (Player 414) → **coach** · **fight.py's `MAGIC MISSILE@AURAK` hit our ogre allies** (seen, `player_lab/p414/f_s1.log` 09:53:15-36, Kernen Base S1, ALLY unset that call): the aurak wasn't in the AIM list (no line), the tool logged "aim MAGIC MISSILE aurak -> aurak" and the missiles took two OGREs (16, 13). When the named foe isn't offered, never TARGET another figure: EXIT is no answer either (EXIT spends the spell, seen p414): stop for the Player before CAST. Player 415 (S2, `p415/f_s2.log`): the aurak is never offered TARGET even by MANUAL on its square (wand), so no tool aim can reach it. · open
 
 
@@ -841,6 +846,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -903,15 +910,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
-
-
-
-
 ## For the Test List
+
 
 
 
