@@ -14174,3 +14174,25 @@ open
   draconian (25); the 9D45 menu first (LEAVE goes back). Plan it by the fresh planner at the fight's start.
 - **Slots:** A K 0,9 (eggs); B the second outpost's inn, AXEL trained, vault; **C the Southern Outpost arrival
   (6,8)**; **D 9,5, the I8 door, spells full, unbuffed**. DOSBox :97 pid 1605840 in camp at 9,5 (buffed, unsaved).
+
+## Player 393 (2026-12-20): Champions, the Southern Outpost: I8, I10, I7, I11 done (all first try)
+
+- Lab `~/gbr/player_lab/p393` (p392's, sed). New: `walkon.sh DIRS` (step.py a step at a time, passes PRESS ENTER texts,
+  stops at a menu); `route.py X0 Y0 X1 Y1 [OK events]` (BFS over `p393/walls_so.txt`, avoiding event squares).
+- **I8 (9,4) won**, S3 (planner `p393/i8/plan.md`): 4 evil champions (37) + a sivak; clouds and Holds, no losses.
+- **I10 (9,2) won**: the door at 9,3 N is LOCKED (BASH); 4 kapaks (14), 4 baaz (1), 4 bozaks (4), a sivak (25);
+  Fireball at 24,10 from MOONSHINE (11 of 13 foes, none of ours). Journal 13. Rested at 9,2 (8:45, no interruption).
+- **Walls:** walls.py shows only code 0 open: **codes 4, 5, 6 are doors** (passable; 5 at 9,3 was locked).
+- **Checkpoints ring the south** (`docs/playbook.md` Inbox): 0,4 (35), 5,6/6,6 (34), 12,6/13,6 (3) all said MOVE AWAY;
+  LEAVE each time. **Route to the jail: 9,3 -> 9,4 (I8 done) -> 9,10 -> row 12 -> 0,11 -> 0,9**, then E through the
+  secret door (no text needed) into the cells 1,9; 1,10 S is LOCKED (BASH).
+- **I7 (1,10): +3,000 each, not the Cluebook's 35,000** (ECL 920D `GIVE_EXP 1, 3000`); journal 3; the event itself
+  sets the alarm bit (929D) and the real guards' bit (checkpoints now "a fight between the phony and real guards").
+- **I11 (3,8, from 3,9 N; door code 4): LISTEN +5,000**, then the fight: the false commandant -> sivak, 6 kapaks,
+  2 enchanters, 2 evil curates. Won with Holds, Magic Missiles and steel (MOONSHINE had no Fireball: see the Inbox
+  line on MEMORIZE). After it **all four casters are due** (clerics 101k > 90k, mages 104-105k > 100k); SIR 113,743
+  (125,000), AXEL 100,799.
+- **Slots (A-J only; K doesn't exist):** **E 3,8 after I11 (camp; current)**; F 9,3 I10's door; G 9,2 I10 won;
+  H 9,2 rested; I 1,10 I7 done; J 3,9 I11's door. D 9,5 I8's door. Copies in `p393/saves/`.
+- Copy protection: WORD #8 after SPELLS (p8) = **THEM** (cp.py said OF: the page's text lacks the heading;
+  `pdftotext -layout` finds it; count from the first body word).
