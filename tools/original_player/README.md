@@ -14457,3 +14457,31 @@ open
   BAND 34/66: reloaded J at the context line (not a loss). fight.py stopped twice: DANGER (estimates), then "stuck
   in MOVE/ATTACK (BAND AIDA)".
 - Slots: **J 13,9 O6 won**; H 15,7 O4 won; I 15,0 entry. DOSBox :97 **pid 1716077** (J loaded, at 13,9).
+
+## Player 403 (2026-12-21): Champions, Duerghast: the way to O14 (the docks) and out to Sanction
+
+- Lab `~/gbr/player_lab/p403` (p402's, sed). **p402's `walls_so.txt` is the Southern Outpost's map, not Duerghast's:**
+  dump the live map with `python3 p403/walls.py 0 0 15 15` (codes N E S W, then the passable sides). The bar bytes
+  (walk.py's 4th array, 2 bits a side N=bits 0-1, E 2-3, S 4-5, W 6-7) are the doors: 1 door, 2 locked (BASH).
+  Pass `special=set()` to `walk.passable_fn` here: its default {5, 10} hides Duerghast's real doors (codes 5 and a).
+- **The way, square by square:** 13,9 S 13,10 (shadowperson text) S 13,11 S (door) 13,12 S (door) 13,13 S 13,14 S
+  13,15 W 12,15 W 11,15 W 10,15 W 9,15 N 9,14 N 9,13 N 9,12 W (door) 8,12 W (door) 7,12 W 6,12 W 5,12 S 5,13 S 5,14
+  S 5,15 ("stairs leading up in the south wall"): face S, Up -> **12,0 in the temple** (event 12, 5 sivaks). Then
+  S (LOCKED: BASH) 12,1 (trumpets) W 11,1 W 10,1 W (door) 9,1 S (door) 9,2 (scrapes text) S ... 9,9 (tobacco) S (door)
+  9,10 E 10,10 S 10,11: **facing S, Up into the wall: "DO YOU WANT TO GO BACK TO THE DOCKS?" YES -> Sanction 15,7 W.**
+  The corridor 10,12-10,14 (doors E at 10,12 locked and 10,14 locked) is a dead end. The arms rooms (event 16) are
+  reached only past Skyla's squares (event 15: 6,1 5,3 10,3): not tried.
+- Patrols (random, event 0): 12,14 (4 minotaurs, 2 bozaks, sivak) won; 5,13 (5 baaz, 3 sivaks, 3 skeletal knights):
+  **BAND died** (two knight blows, 14 and 13, after she meleed; dying, then dead: fight.py "no target for CURE (band
+  aida)": it can't aim a cure at a dying member; cure by hand at once next time) -> reloaded J. 11,15 (the minotaur
+  patrol again): won with Fireballs at 23,12 (corridor; every member outside dx²+dy² <= 10).
+- **Rest:** Krynn's REST TIME is 0 until spells are chosen (camp MAGIC MEMORIZE: free slots shown as `SPELLS: n n n n`
+  plus BONUS SPELLS, which take any level). **Check every caster's CAST list after (`castlist.sh NAME...`):** MOONSHINE's
+  first pick didn't take (memfin.sh left without YES) and he met a fight with no Fireball. Rests at 13,9 and 5,15 ran
+  10 h undisturbed; rest doesn't heal: cure after (`heal.sh`).
+- **Temple entry (12,0) won on the 1st start, no damage** (plan `p403/plan_entry.md`, written by the Player, not a
+  fresh planner: a 5-foe fight): LUNA's cloud at 28,13 and MOONSHINE's at 26,13 (sivaks touching our row 12; no
+  Fireball fits) gagged them; Prayer; melee killed the helpless ones; Magic Missiles.
+- Copy protection at SAVE: `cp.py --type` didn't take once; typing the word (BackSpace, letters, Return) did.
+- Slots: **D = Sanction docks 15,7 (17:17)**; E 12,0 temple entry won; F 5,15 rested; G 13,9 rested; J 13,9 O6 won.
+  DOSBox :97 **pid 1718450** (D saved, in camp at the docks).
