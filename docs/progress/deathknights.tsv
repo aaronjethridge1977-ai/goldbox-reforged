@@ -39,3 +39,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T16:57:38-05:00	p433	deathknights	start	Vingaard red doors	from 9,0 bar (live)	43
 2026-12-21T17:07:39-05:00	p433	deathknights	reload	Vingaard red doors	J: trail lost at 11,8 S (wrong door, code b)	43
 2026-12-21T17:11:21-05:00	p433	deathknights	done	Vingaard red doors	Sebas met at 12,11 (9 red doors), journal 66, sent to High Clerist's Tower; slot C	43
+2026-12-21T17:16:17-05:00	player_434	deathknights	start	High Clerist's Tower	Player 434: train at Vingaard, then out	43
+2026-12-21T17:26:02-05:00	player_434	deathknights	done	Vingaard	left by the gate 0,15; no training (none eligible)	43
+2026-12-21T17:26:08-05:00	player_434	deathknights	start	High Clerist's Tower	entered 0,1	43
+2026-12-21T17:30:49-05:00	p434	deathknights	won	High Clerist's Tower	J5 crypt: 3 skel warriors + 6 wights; Durfey joined; slot E	43

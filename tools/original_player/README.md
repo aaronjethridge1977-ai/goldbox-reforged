@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 434 (2026-12-21): Death Knights: out of Vingaard to the High Clerist's Tower; the crypt fight won, Durfey joins
+
+- Lab `~/gbr/player_lab/p434` (p433's, sed, chmod). DOSBox :97 rebooted once by `p434/boot.py b` (pid 2122206). New:
+  `ovgo2.sh` (overland, one key a step, x,y from [4BC3]/[4BC4], stops on text), `ecl17.txt` (the overland's ECL),
+  `cb/overland.png` (Cluebook p.4).
+- **The training hall's menu:** the menu's light and the PICK CHARACTER light both persist between visits; Return on
+  PICK opens the menu at the last-lit line, so chained keys go astray: **a chain `Down Return Return` REMOVED SIR LOIN
+  from the party and SAVE CURRENT GAME wrote slot A** (restored from `p434/saves/A_12_9_reddoor`; reloaded C; no loss).
+  One key a time with a shot. **Nobody can train** (TRAIN returns silently): SIR LOIN knight 8 (493,541), AXEL fighter 9
+  (483,397), clerics 9 (482-484k), mages 9 (440k, 477k).
+- **Leaving Vingaard:** the leave square is **0,15** (event 14): from 0,0 step N (the map wraps to 0,15), then step N
+  again: "YOU ARE ABOUT TO LEAVE. CONTINUE?" YES (ECL1 33's move handler at 0x8263: event 14 facing N or event 15 at
+  15,3 facing W). Spells were full (no inn). **Slot D** (`D_ving_exit`, 0,15).
+- **Overland: the High Clerist's Tower is 2,8** (ECL1 block 17's location table at 0x9965, rows of 38, the block's 2-byte
+  header: Vingaard 9 at 11,9, the Tower 8 at 2,8). From 11,9: Left x4, Home x2, Left x2 to 3,7 (W, NW, N there:
+  "MOUNTAINS TOO HIGH"), End to 2,8. At 3,7 "A PARTY OF HUMANS": TALK, they pass (a rumour of a dwarf's test between
+  Gargath and Throtl).
+- **The Tower (J):** the council knight takes the party down to the crypts (11,3): **3 SKEL WARRIORs (60 HP, MR 90) + 6
+  WIGHTs (21 HP)**, no save possible before it (slot D is the door save). Planner (Agent): BOO's TURN turned all six
+  wights (status 8) at once; MOONSHINE's and LUNA's Fireballs at 35,12; the skeletons cut down by the fighters and
+  clerics (BOO to 38/85). **Won, no deaths, no drain** (`p434/t1/f.log`). "I AM SIR DURFEY": journal 49; **Durfey joins**
+  (AC -6, 80 HP). **Slot E** (`E_crypt_won`, camp at 11,3, 16:27).
+- No difference needing a code change. Next: rest, then the tombs (J6-15).
+
 ## Player 433 (2026-12-21): Death Knights: Vingaard: the red doors to Sebas (met; sent to the High Clerist's Tower)
 
 - Lab `~/gbr/player_lab/p433` (p432's, sed, chmod). New: `pos.py` (x y facing), `look4.sh` (the four facings in one
