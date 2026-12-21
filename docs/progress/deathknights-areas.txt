@@ -1,0 +1,32 @@
+# Death Knights of Krynn, route order (Cluebook letters, from "The Story and Events"). Player 422, 2026-12-21.
+# Columns: the area name to log (exactly), then the Cluebook's bonus XP a character for the area's set events (this
+# Cluebook prints no XP figures: "-" throughout; fill in from play), then notes.
+# The opening (the commemoration, the opening set fight) has no Cluebook letter: log it as "opening set fight".
+# A is the overland (not an area). Revisits are logged under the same name; the story's order is below, the side
+# areas (E-I, T-X) after it, taken when the guide's tiered route says.
+B Gargath Outpost	-	the siege; the old knight's Sleepstone (to the Dream Merchant in Kalaman)
+C Kalaman	-	Sir Daine, Ariela; the Dream Merchant kidnapped, the midnight meeting
+D Vingaard Keep	-	Crook Street, the dream; Sebas Astmoor sends the party to the Tower
+J High Clerist's Tower	-	Sir Durfey joins
+K Tunnels Beneath Tower	-	the red dragon, Sir Garren (the cursed sword)
+L Dragon Pit	-	Maya and Sir Karl; the dragonlance
+C Kalaman	-	(again) Sebas abducted; Ariela (a red dragon); the knight who knows the rod's place
+M Cerberus	-	the mayor's funeral
+N Graveyard	-	the wards back
+Q Dargaard Keep - First Floor	-	Ariela's key, the secret tunnel; Lenore
+M Cerberus	-	(again) the siege; Zakarie, the fortune teller
+O Dulcimer	-	the lich and its phylactery
+P Voice Wood	-	the Rod of Omniscience
+R Dargaard Keep - Second Floor	-
+S Dargaard Keep - Third Floor	-	Lord Soth
+# Side areas (no place in the story's order):
+E Throtl Keep	-
+F Cekos	-
+G Turef	-
+H Gnome Village (Quazle)	-
+I Kuo-Toa Slave Ship	-
+T Shipwreck	-
+U Cursed Village	-
+V Fun House	-
+W Father of Trees	-	"completing the adventure" XP here
+X Challenge	-
