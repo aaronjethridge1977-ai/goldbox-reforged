@@ -187,3 +187,12 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T22:03:39-05:00	p395	champions	lost	Jadefang	try 1: two breaths (r1 after AXEL's hit, r2 after SIR's turn) 36/18 on every figure; Jadefang killed by AXEL but BAND, BOO, LUNA dead; reload J	33
 2026-12-20T22:10:48-05:00	p395	champions	start	Jadefang	try 2, plan_jadefang2.md	33
 2026-12-20T22:14:58-05:00	p395	champions	won	Jadefang	try 2 (plan_jadefang2): MMs 18+12+12, AXEL; one breath (r1); nobody dead (MOONSHINE bandaged); Fireball + 4 Holds mop-up; pile left unclaimed (after.sh NO)	33
+2026-12-20T22:18:37-05:00	p396	champions	reload	Jadefang	slot J: the pile left unclaimed after the win (after.sh answered NO)	33
+2026-12-20T22:18:47-05:00	p396	champions	start	Jadefang	try 3 (replay for the pile), plan_jadefang2	33
+2026-12-20T22:22:39-05:00	p396	champions	lost	Jadefang	try 3: dragon killed round 2 (AXEL), LUNA died dying unbandaged (fight.py misses Krynn's DONE>BANDAGE); reload	33
+2026-12-20T22:22:39-05:00	p396	champions	reload	Jadefang	slot J	33
+2026-12-20T22:23:10-05:00	p396	champions	start	Jadefang	try 4 (replay for the pile)	33
+2026-12-20T22:25:05-05:00	p396	champions	lost	Jadefang	try 4: two breaths (rounds 1, 2), BOO dead, dragon at 5; reload	33
+2026-12-20T22:25:05-05:00	p396	champions	reload	Jadefang	slot J	33
+2026-12-20T22:25:51-05:00	p396	champions	start	Jadefang	try 5	33
+2026-12-20T22:28:46-05:00	p396	champions	won	Jadefang	try 5 (replay for the pile): SIR killed him round 2; two mages dying, bandaged (DONE>BANDAGE)	33
