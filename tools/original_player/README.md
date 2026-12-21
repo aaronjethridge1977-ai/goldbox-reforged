@@ -14580,3 +14580,24 @@ open
   facing E, Up, DUERGHAST -> 10,11 N), and **a save before O16** (the point of no return).
 - Slots: **F = Sanction hall trained**; E 2,10 O15 won; I 12,8 O13 won; H 12,9 O13's door; C 3,10 O15's door; D O11 rested.
   Lab archive `player_lab/player406_lab.tar.gz`. DOSBox :97 **pid 1718450** in the hall (F).
+
+## Player 407 (2026-12-21): Champions, Sanction: sold, bought the Wand of Magic Missiles; back to Duerghast
+
+- Lab `~/gbr/player_lab/p407` (p406's, sed). New: `lr.py WANT [KEY]` (Down until a lit list row CONTAINS WANT: item
+  rows read ` YES  NAME`, which sel.py's exact match misses); `wroute.py WALLS X0 Y0 X1 Y1 [PASS]` (BFS on a walls dump's
+  four digits N E S W, 0 open; `05` lets doors through): it reproduces the hall-to-shop walk exactly.
+- **The CHIME (O15) is in nobody's pack:** all six lists read (16 items max; LUNA's 16th row is off the first screen:
+  Down wraps, count it by the wrap). Not taken at O15; lost. **LUNA's Ring of Protection +1 was carried unreadied**
+  (readied: AC 0 -> -1).
+- **Shop (13,9 E): APPRAISE sells.** TAKE the gems to one member (the selected one; SIR carries no money), APPRAISE,
+  GEMS: "THE GEM IS VALUED AT n STEEL. YOU CAN: SELL", `s`; loop. **116 gems = 13,405 steel, 34 jewellery = 41,057.**
+  Pool 4,946 -> 59,413. The money prompt takes digits one key a call (a batch of keys was lost). **An extra `e` at the
+  shop menu leaves the shop** ("YOU HAVE LEFT SOME MONEY": `y` goes back).
+- Bought **Wand of Magic Missiles (14,000)**, readied on MOONSHINE; **Potions of Healing (1,600)**: BOO 5, BAND 7 (she is
+  now full, 16), AXEL 2, MOONSHINE 2. IDs: MOONSHINE's **Cloak of Displacement, Ring of Protection +2**; SIR's
+  **Gauntlets of Ogre Power**, **Long Sword +3** (traded to AXEL and readied in place of the +2); AXEL's **Shield +1**,
+  **Periapt Proof vs Poison**, plate plain; BOO's **Plate +1, Shield +2, Mace +2** (O11's). 2,000 steel on AXEL; 18,413
+  left in the shop (no use for it: the weight).
+- **The inn is 13,14** ("DO YOU NEED TO REST?" YES: "go through the door to the east"): S x5 from the shop to 13,14,
+  E, N N, E = room 15,12. Rested: REST TIME 0 at once = every caster already full (then cq.sh's `e e` leaves camp:
+  harmless). BAND cured to 75/76. Slot **D = 15,12 inn, ready (05:54)**; copy `p407/saves/sanction_ready_p407`.
