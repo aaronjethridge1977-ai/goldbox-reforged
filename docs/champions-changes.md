@@ -56,6 +56,29 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 275, 2026-12-21)
+
+Neraka's base and prison, the Southern Outpost and Sanction along the Player's route, DOSBox (klab) beside ours (krwin.sh)
+from the Player's own saves, poked one step before each event (lab `krynn/klab/tr275`: `put.py <save> <slot>` lays a save
+over klab's and eng's slot and backs the slot up once to `prev<slot>`, `engprev<slot>`; `put.py back <slot>`; `runk.sh
+<save> <name> "<klab keys|...>" "<ours keys>"` with `SL=<the save's own letter>`: a save names its members' files inside, so
+it must keep its letter; `cmp.py` the frames):
+- **The LOCKED menu (Neraka's prison, the cell 12,2's door from 12,1 S):** fixed (game.json `menus.door_menu_lit`,
+  main.gd): Enter takes the lit word (BASH lit: through, twice; and at the Southern Outpost's evil door 3,7), Right then
+  Enter stays (EXIT), Left / Right and 4 / 6 move the light, comma and period do nothing. Ours had Pool's (chat 121: Enter
+  EXIT; comma and period the light). Every frame equal after.
+- **A whole-party DAMAGE rolls once for everyone** (the prison's jewelry, 5,9, YES: SLABS FALL FROM THE CEILING, ECL2.66
+  90B4 DAMAGE 208, 4, 6): 16 each, then 23 each (all six) in two runs (and Huerzyd's M9 trap, ECL3.81 8979 DAMAGE 192, 2, 8, in Player 400's play: LUNA 23 to 7, MOONSHINE 37 to 21, 16 each); ours rolled each member (9, 15, 13): Silver Blades'
+  `damage_rolls_per_member`, carried over unseen, now off for Champions (content/champions/ecl.json). The single and
+  volley forms not seen.
+- **Equal:** J7 (8,14: Sir Karl dies, journal 49, Maya flies off; the stairs: A STAIRWAY LEADS DOWN ...; K's dead guards),
+  the base's bedroom (8,9), K's events 2, 3 (the note, journal 56), 5 (Tanis, journal 74), 6, 8, 11, 12, 13, 15 and 18's
+  texts and menus (Enter took the first word: the fights), 25 (the eggs), the passage up (YES, NERAKA: YES, the decayed
+  section); the Southern Outpost's tavern sign, bar (HAVE A DRINK RELAX LEAVE), evil door (BASH, the green dragon's
+  journal 22), card players (LEAVE), stable; Sanction's tavern (tale 48, NO YES) and magic shop (NO YES); Duerghast's shadowperson, rich room, scrapes, tobacco, stairs, trumpets; Huerzyd's casks, cells, books (VIEW TAKE POOL EXIT), the conclave, the presence (journal 63; the death knight's picture in another animation phase), statues, inscription. The high cleric's chamber (11,8: 3 gems, 2 jewellery): EACH CHARACTER RECEIVES 991 in the original, 858 in ours: the gems' and jewellery's values are dice, one sample (open). The fight screens
+  (TURN QUICK on the menu, placement, DONE on the move line): Combat's, board (main 272, 274). The place line's time or
+  SEARCH moves up a row when x has two digits: our automap box (lab cfg, QoL), not the game.
+
 ### Built (main chat 274, 2026-12-20)
 
 The Ogre Base along the Player's route, DOSBox (klab) beside ours (krwin.sh) from the Player's own saves laid over klab's and
