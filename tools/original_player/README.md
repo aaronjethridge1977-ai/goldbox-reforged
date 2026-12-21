@@ -14196,3 +14196,29 @@ open
   H 9,2 rested; I 1,10 I7 done; J 3,9 I11's door. D 9,5 I8's door. Copies in `p393/saves/`.
 - Copy protection: WORD #8 after SPELLS (p8) = **THEM** (cp.py said OF: the page's text lacks the heading;
   `pdftotext -layout` finds it; count from the first body word).
+
+## Player 394 (2026-12-20): Champions, the Southern Outpost: rested; the way out is sealed; the NW tower won
+
+- Lab `~/gbr/player_lab/p394` (p393's, sed). New: `cq.sh NAME SPELL N [NEXT] ...` (camp MEMORIZE queue with YES; the
+  `memo.sh` sel.py path failed for the clerics), `cl.sh CASTER TARGET [SPELL]` (camp cure; the target picked by the lit
+  row: to.sh doesn't move the target cursor), `route2.py` (BFS on the wall codes: 0 open, 4/5/6 doors; the 0,9/1,9
+  secret door), `rq.sh` (queue + REST, re-queue on an interruption: useless outdoors, see below).
+- **Rested at 3,8** (9 h clean; 20:59), then one interruption (the guards' flavour text) that **dropped the clerics'
+  queue**; requeued, 6 h clean. Slot **E = 3,8 rested** (overwritten).
+- **The outpost is sealed until Jadefang** (*code*, ECL2 68 init 0x8040: [C04B]=15 [C04C]=8): the gate is **15,8 E**
+  (code 1, the only open edge); 15,7/15,8 are reached only through **14,7/14,8 = event 1, the very large force**
+  (after Jadefang the freed table turns 1 into "the guards pat you on the back"). The towers' code-8 walls are
+  "TOWER STAIRS" scenery (C04E = the wall ahead), not exits. **So training waits until after Jadefang.**
+- **The NW tower (1,0, event 16; reached 0,9 N -> 0,3 -> 2,3 -> 2,1, 1,1's door W LOCKED, BASH)**: "THERE ARE GUARDS
+  HERE. THEY ATTACK!" (the alarm bit already set by I7, so no new effect): 4 evil champions, 2 enchanters, 2 evil
+  curates. **Won** (+1,054 each): Fireball centred on 23,11 (row 10 is wall: the room's top row is 11; 5 foes, none
+  of ours), Holds from BOO, MMs on the casters. **BAND fell to 0 (dying); SIR BANDAGEd her** (DONE menu), cured to 12.
+  Pile: mundane only. Slot **D = 1,0 tower won** (camp, spells partly spent).
+- **Rests outdoors fail** (*code* 0x81AE + *seen* x5): on a square without info bit 0x80 (outside buildings) with the
+  alarm set, REST is broken every 10 minutes ("A FIGHT BETWEEN THE PHONEY AND REAL GUARDS", no fight) and the queue is
+  lost each time; rest inside a building (info 0x80: 1,1 the tower's foot, 3,8, 9,2).
+- **An aim EXITed after the spell is chosen spends it** (*seen*: MOONSHINE's and LUNA's Stinking Clouds, refused for
+  range at 25,11, then --exit: gone from memory).
+- Stopped at the context line: DOSBox :97 (pid 1650443) at **1,1** (main menu), spells partly spent, BAND 12/59,
+  LUNA 14/29. Next: rest at 1,1 (queue with cq.sh, YES), cure, then I22 (14,6 via 12,6 -> 13,6's door), supplies
+  (5,13), Jadefang (fresh planner; the Lead's note: 36 HP, AC 2, breath = 36 / 18), then out through 15,8 to train.

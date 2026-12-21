@@ -179,3 +179,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-20T20:31:14-05:00	p393	champions	done	I7	+3,000 each (book: 35,000); alarm bit set by the event	33
 2026-12-20T20:33:15-05:00	p393	champions	start	I11		33
 2026-12-20T20:38:14-05:00	p393	champions	won	I11	first try; LISTEN +5,000	33
+2026-12-20T20:50:11-05:00	p394	champions	start	SO tower 1,0	tower guards at the NW stairs	33
+2026-12-20T20:58:26-05:00	p394	champions	won	SO tower 1,0	4 champions, 2 enchanters, 2 curates; +1,054 each; BAND down, bandaged	33
