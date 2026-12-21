@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 419 (2026-12-21): Death Knights of Krynn: the lab, the party imported from Champions' J, the opening's ECL
+
+- Lab `~/gbr/player_lab/p419` (p418's, sed). **The game: `$OP_LAB/dkroot`**, a copy of Jeremy's GOG folder (the DAX
+  files, START.EXE, GAME.OVR, ITEMS, DKK.CFG; his folder untouched; the shipped SAVE kept as `dkroot/SAVE_SHIPPED`,
+  `dkroot/SAVE` empty at the start). `dk.conf` (kr.conf's, C: = dkroot). **DKK.CFG names `C:\SAVE_CH\` as Champions'
+  save folder:** `dkroot/SAVE_CH` holds a COPY of slot J (CHRDATJ1-7, SAVGAMJ.DAT; krroot's J untouched, md5 equal after).
+- **The import (seen):** PLAY, LOAD SAVED GAME, **LOAD FROM WHERE? DEATH CHAMPIONS EXIT**: `c`, LOAD WHICH GAME: `j`:
+  the party menu with all six (Tas, J's 7th file, not brought). SIR LOIN Rose knight 7, 272,453 XP, 70/94; the knights
+  kept J's major items (SIR: no weapon; SHIELD, SHORT BOW, arrows, ring, plate, darts, scrolls; damage 1d2+6).
+  **MOONSHINE 0 HP** (red name). The party menu offers MODIFY CHARACTER (not used). **Saved at once: DKK slot A**
+  (copy `p419/saves/A_import`; J's copy `p419/saves/J_champions`). Screens: `p419/s0-s8.png`, `v_sir*.png`.
+- **Tools:** `OP_GAME=deathknights` in orig.py (values carried by `p419/xmatch.py` from Pools and from Champions, both
+  agreeing; votes in orig.py). START.EXE unpacked to `re/deathknights_start.img`: NextRand image 0xB6AB (seed
+  DS:0x84AC), DS segment 0x0BCE. **Seen:** the party list DS:0xA2C6 and selected DS:0xA2C2 (SIR LOIN's record, its
+  abilities in pairs from +0x10). Not yet: the record's map (Pools' stands in: wrong until found), the square, script id,
+  banks, the fight's tables, the key hooks (hooks.py has no entry: k.py/opx waits won't work), screens/waits json.
+  Meanwhile keys by `keys.py` and screens by `keys.py grab=` (read the PNG). DOSBox's real pid is the child of the
+  setsid shell: use `pgrep -f "dosbox -conf ../dk.conf"`.
+- **The opening (ECL1 block 16, `p419/kb/ecl16.txt`; `ecl.py dis ... --pools`, 0 errors in all 25 blocks):** "A YEAR
+  HAS PASSED..." then **"DO YOU WISH TO REST?" YES_NO, then PROGRAM 9** (a rest: heal MOONSHINE and ready weapons
+  there, then save), Maya's eulogy, the death dragon, **the set fight at once: SKEL WARRIOR (MON1CHA 1) x4, NIGHTMARE
+  (0) x4, with SOLAMNIC KNIGHT (64) x4 on our side**; then NEW_ECL 36 (ECL1 block 36: Gargath Outpost, by the
+  Cluebook's order). Cluebook text: `p419/cb.txt` (plain) and `cluebook.txt` (layout); Gargath's key in section B.
+- Progress: `game-start` logged (deathknights). No fight played. DOSBox :97 pid 1843738 at DKK's party menu (slot A).
+
 ## Player 418 (2026-12-21): Champions, Kernen Base: S5 (Myrtani) and S6 (3 huge reds) won 1st try: the main line finished
 
 - Lab `~/gbr/player_lab/p418` (p417's, sed). Plans `plan_s5.md`, `plan_s6.md` (fresh planner); logs `f_s5.log`, `f_s6.log`;

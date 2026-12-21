@@ -235,15 +235,35 @@ GAMES = {
                                  ground=0x1EE4, loot=0x6B28, nspells=117, spell_stride=35, range_div=4,
                                  clouds=(29, 27)),      # Silver Blades' (unchecked)
                       list_row0=1),
+    # Player 419: Death Knights of Krynn (START.EXE, EXEPACKed, unpacked by the lab's unexepack.py to
+    # $OP_LAB/re/deathknights_start.img; GAME.OVR beside it): NextRand at image 0xB6AB (seed DS:0x84AC), the data
+    # segment 0x0BCE (three System inits). The DS addresses carried by p419/xmatch.py from Pools AND from Champions,
+    # both voting the same: party 0xA2C6 (64/64), selected 0xA2C2 (255/211), square 0xC073 (15/16), script id
+    # 0xDB6C (7/7), script banks 0x8C2D (3/25; 0x23 below the demo flag 0x8C50, Champions' spacing), creatures
+    # 0xBC1D (32/36), arena 0xBD7A (123/111), its target count 0xBD7E (16/17), ground 0x4420 (14/16), loot 0xBE64
+    # (34/35); the cells 0x68E below the creatures (Pools' and Champions' spacing). SEEN in DOSBox: party and selected
+    # (5857:0000 = SIR LOIN's record at the party menu, his abilities in pairs 18/18 from +0x10); the rest not yet; the
+    # record (.GAM 216 + .WIZ 220 on disk) not found: Pools' map stands in until it is (README, Player 419).
+    "deathknights": dict(dir=os.path.join(LAB, "dkroot"), saves=os.path.join(LAB, "dkroot", "SAVE"),
+                         conf="dk.conf", img="deathknights_start.img",
+                         code="a1ac848b1eae848bc82ef726", code_off=0xB6AB, ds_seg=0xBCE, seed=0x84AC,
+                         ecl=0x8C2D, ecl_base=0x4B00, party=0xA2C6, selected=0xA2C2, pos=0xC073, block=0xDB6C,
+                         geo=0x4BC5,
+                         fight=dict(figs=0xBC1D, cells=0xB58F, arena=0xBD7A, tcount=0xBD7E, tlist=0xBD7F, aimed=None,
+                                    ground=0x4420, loot=0xBE64, nspells=117, spell_stride=35, range_div=4,
+                                    clouds=(29, 27)),   # Champions' (unchecked)
+                         list_row0=1),
 }
 GAME_NAME = os.environ.get("OP_GAME", "pool").lower()
 if GAME_NAME not in GAMES:
-    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools, gateway, treasures or champions)" % GAME_NAME)
+    raise SystemExit("OP_GAME: %s (pool, curse, silver, pools, gateway, treasures, champions or deathknights)" % GAME_NAME)
 if GAME_NAME == "gateway":                 # Player 237: Curse's record until a field differs
     GAMES["gateway"].setdefault("rec", dict(GAMES["curse"]["rec"]))
 if GAME_NAME == "treasures":               # Player 285: Pools' record (the saves' 510 bytes)
     GAMES["treasures"].setdefault("rec", dict(GAMES["pools"]["rec"]))
-G = GAMES[GAME_NAME]
+if GAME_NAME == "deathknights":            # Player 419: Pools' record until DKK's is found (unchecked)
+    GAMES["deathknights"].setdefault("rec", dict(GAMES["pools"]["rec"]))
+G =GAMES[GAME_NAME]
 GAME = G["dir"]                    # the game's folder (Pool: its saves beside it)
 SAVES = G.get("saves", GAME)       # where SAVGAM<x>.DAT lives
 IMG = os.path.join(LAB, "re", G["img"])
