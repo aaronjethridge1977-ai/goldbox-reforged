@@ -47,3 +47,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T17:38:45-05:00	player_435	deathknights	start	tomb-fight-1	J6 14,5 slot G	43
 2026-12-21T17:45:43-05:00	p435	deathknights	won	tomb-fight-1	5 skel warriors + 2 wights (turned), 3 knights help; no deaths; MOONSHINE to 6 HP	43
 2026-12-21T17:55:17-05:00	p435	deathknights	won	tomb-fight-2	J7 14,9: 2 skel + 2 wights; Fireballs + TURN; no deaths	43
+2026-12-21T17:56:50-05:00	p436	deathknights	start	crypts J8-J15	Player 436 from slot J	43
+2026-12-21T18:09:11-05:00	player_436	deathknights	won	J8 tomb 14,13	3 skel warriors + 6 wights; TURN all, 2 Fireballs, steel; no deaths, no drain	43
+2026-12-21T18:13:47-05:00	player_436	deathknights	lost	patrol 14,11	6 skel warriors, no knights; spells nothing (MR); BAND on the west flank at 6/85 under 4	43
+2026-12-21T18:13:47-05:00	player_436	deathknights	reload	patrol 14,11	slot C (camp 14,13)	43
+2026-12-21T18:18:10-05:00	player_436	deathknights	stop	crypts J9-J15	Player 436 at the context line; slot C, patrol to plan	43
