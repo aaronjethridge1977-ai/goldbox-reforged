@@ -14421,4 +14421,4 @@ open
   10,11 11,11) facing E: "GO BACK TO THE DOCKS?"** = O14 (to Sanction: train, identify, shop). Route to O4 from 15,0:
   `W S S S S S S E S` (15,6 the jailer's text, 15,7 the room).
 - Slots: **I 15,0 Duerghast entry (all full, 19:26)**; H 4,10 M17 done; G 8,12 rest room (rested); F 11,8 M13; E 6,4
-  M11; D 6,7 rested. DOSBox :97 pid 1711720 (camp at 15,0).
+  M11; D 6,7 rested. DOSBox :97 pid 1707540 (camp at 15,0).
