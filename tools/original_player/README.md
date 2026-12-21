@@ -14222,3 +14222,24 @@ open
 - Stopped at the context line: DOSBox :97 (pid 1650443) at **1,1** (main menu), spells partly spent, BAND 12/59,
   LUNA 14/29. Next: rest at 1,1 (queue with cq.sh, YES), cure, then I22 (14,6 via 12,6 -> 13,6's door), supplies
   (5,13), Jadefang (fresh planner; the Lead's note: 36 HP, AC 2, breath = 36 / 18), then out through 15,8 to train.
+
+## Player 395 (2026-12-20): Champions, the Southern Outpost: I22, the supplies, Jadefang (won on try 2)
+
+- Lab `~/gbr/player_lab/p395` (p394's, sed). New: `heal.sh` (camp: cure the most wounded with BAND's then BOO's CLWs),
+  `rc.sh` (camp: queue the clerics' cures and REST; **cq.sh leaves camp when the caster has nothing to memorize**, so
+  the mages are out of it), `jade_input.md` (the planner's input), `plan_jadefang.md`, `plan_jadefang2.md`.
+- Rested at 1,1 (once interrupted there too: the queue was dropped) and at 3,8 and 3,7 (clean). Slots: **F** 1,1 rested;
+  **G** I22's door; **H** I22 won; **I** 3,8 rested; **J** Jadefang's door (try 2); **C** Jadefang won.
+- **I22 (14,6, via 12,6 and 13,6's locked door, BASH)**: 4 bozaks (mu4: their Magic Missiles took LUNA 29 to 4 before her
+  Fireball), 4 kapaks (a bite paralysed AXEL). Won first try (Fireball 29,10 on 6; +1,332 each).
+- **The supplies (5,13; 5,12's door S locked, BASH)**: +200 each; a red MU scroll (SIR), a white MU scroll and a potion
+  (MOONSHINE). SIR also carries an older potion and scroll. All unidentified.
+- **Jadefang (3,6 from 3,7; 3,6's door locked, BASH)**: GREEN DRAGON 36 HP, AC 2, THAC0 12, 2x1d6, 3-square footprint;
+  4 sivaks (27 HP, AC 1; Hold Person: unaffected); 5 evil champions (42 HP, AC 1; Hold works). Fixed start (both tries):
+  ours 26-29,13-14, the dragon 29,12, sivaks row 12, champions row 11. **His breath hits every figure on the field**
+  (36, 18 on a save; his own sivaks died of it). Try 1 (planner 1): breaths in rounds 1 and 2, 3 dead: lost, reloaded.
+  Try 2 (planner 2: survive breath 1 at full HP, kill before breath 2): MOONSHINE's MM first (18), LUNA 12 + 12, AXEL;
+  one breath; nobody dead (MOONSHINE bandaged); LUNA's Fireball 24,10 and 4 Holds for the mop-up. ~+6,900 each.
+- **Open:** after.sh answers NO to "STILL TREASURE LEFT": Jadefang's pile (500 steel, items) may be unclaimed; check 3,6
+  in slot C, else replay from J and TAKE. The new commandant's items: not seen in the screens read.
+- Stopped at the context line: DOSBox :97 (pid 1673060) at 3,6, slot C.
