@@ -14659,6 +14659,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 428 (2026-12-21): Death Knights: Kalaman's end (Ariela), out on the overland; one reload, one fight won
+
+- Lab `~/gbr/player_lab/p428` (p427's, sed). DOSBox :97 rebooted once by `p428/boot.py b` (new pid, board).
+- **Out of the bazaar by night:** from 5,6 the route through the shut gates (5,13) stops; walk inside to 0,12 (from
+  4,12: N W S W N N W W S S) then S to 0,13. The inn 3,14: REST (to 04:30, whole), FIX.
+- **Trading:** the TRADE picker's light starts where it was last left (screenshot to see it; `s` = SELECT). A trade to
+  a member at his weight limit does nothing, silently: BAND (1206 steel, 35 gems, MOVE 3) and BOO (1261 steel) were
+  full; coins weigh 1 each. View's TRADE moves coins: 300 steel BOO -> MOONSHINE, then BOO took the CLER SCROLL 3
+  SPELL and one CLER SCROLL 2 SPELLS from AXEL (who held both 2-spell scrolls, unread); the other 2-spell scroll went
+  to LUNA or SIR by a mis-lit trade (not checked). **The scrolls' spells are not shown in camp** (USE does nothing,
+  MAGIC CAST lists only memory and a SPECIAL Silence): read them in a fight. The clerics move 3 by weight: sell spares.
+- **Commander's house 15,4 N:** Ariela: "WE HEARD OF THE MERCHANT'S ESCAPE. ODD! WILL YOU GO TO HIS SHOP IN VINGAARD?"
+  YES: "RETURN WHEN YOU HAVE NEWS." Shown out to 15,5. **Slot A** (`p428/saves/A_ariela_done`, 15,5 07:18).
+- **Overland, Vingaard** is the walled town at about **11,9** (screen 280,260). End from 25,1: at 24,2 "A GROUP OF
+  UNDEAD": **6 SKEL WARRIORs** (60 HP, MR 90, one 1d12+3 blow): BAND's TURN no effect, PRAYER, hold the line, melee:
+  3 killed, then AXEL down, MOONSHINE 3 HP: **reload A** (loss 1; `p428/ov1/fight.log`). Second try Left x3 to 22,1,
+  End to 20,3: undead again, FLEE failed: **8 ZOMBIE MASTODONs (74 HP) + 5 GHOULs**: BAND and BOO TURN, LUNA and
+  MOONSHINE Fireball @group: **won in one round, no damage** (`p428/ov2`). **Slot G** (`p428/saves/G_ov_won`, 20,3).
+- No difference needing a code change. Next: on to Vingaard (~11,9), section D.
+
 ## Player 427 (2026-12-21): Death Knights: Kalaman C10-C12: the slashed trail, the ransom note, the parley fight won
 
 - Lab `~/gbr/player_lab/p427` (p426's, sed). DOSBox :97 pid 2023224, not restarted.
