@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 427 (2026-12-21): Death Knights: Kalaman C10-C12: the slashed trail, the ransom note, the parley fight won
+
+- Lab `~/gbr/player_lab/p427` (p426's, sed). DOSBox :97 pid 2023224, not restarted.
+- **C10, the trail:** 2,3 W 1,3 S to **1,4**: "AIDES POINT SOUTH AND SHOUT, 'THEY TOOK HIM!'", "AHEAD THE FABRIC WALL IS
+  SLASHED OPEN". The slashed walls: 1,4 S; 2,5 E; 5,3 E; 6,3 S ("HOLES LEAD WEST AND SOUTH"); 9,4 E; 11,3 E; it ends at
+  12,3 (the bazaar's stone wall). Unslashed fabric asks "CUT THROUGH?" (NO). Leaving: "SEEMS THE KIDNAPPERS GOT AWAY".
+  Daine's house 15,3: "DAINE IS OUT". The trail's 19 events (GEO1 block 32) mark both trails; the south one not walked.
+- **The inn 4,14:** "MESSAGE FOR YOU", **journal 58**, "MEET THE KIDNAPPERS IN THE BAZAAR TONIGHT". REST 7:30 then FIX
+  (to 17:41). Slot D (`p427/saves/D_inn_note`).
+- **By night the bazaar gates (5,13 N) say "SHUT FOR THE NIGHT"; enter at 0,13 N** (C13). **5,6: "THE BAZAAR CENTER. WAIT
+  HERE?"** (slot C before it). YES: "TIME PASSES" to 20:14 at 6,6: blue dragons and a red dragon holding the merchant;
+  RUN LISTEN ATTACK: LISTEN; "GIVE HIM THE SLEEPSTONE?" YES; "A MOCKING LAUGH! 'YOU SHALL NOT TELL! GET THE STONE!'";
+  "'CROOK! VIN...' AND VANISHES!" and a fight at once.
+- **The fight:** 3 PATRIARCHs (cleric 13, 33 HP, AC 2), 2 BLACK MAGEs (mu 10, 28 HP, AC 6), 4 EVIL WARRIORs (f12, 73 HP,
+  AC 1), the casters in contact with our front row. Fresh planner (`p427/baz1/plan.md`): two Stinking Clouds (MOONSHINE
+  @28,11; LUNA @25,11 refused at 4 squares, the tool took 26,11), BOO Hold @PATRIARCH, the front in melee; round 2
+  LUNA Fireball @24,10, MMs at the last mage and patriarch: **won, no member down** (`p427/baz1/fight.log`).
+  Spoils (by hand): 2 bracers (unidentified), 2x8 darts, **CLER SCROLL 3 SPELL** (LUNA has it); the plate, shields,
+  long swords, maces left. "EVERYONE HAS FLED." **Slot B** (`p427/saves/B_parley_won`, 6,6 20:20).
+- dsv.sh starts from the CAMP menu: run from the main menu its `s` toggles SEARCH (10-minute steps) and saves nothing.
+  fight.py's `MELEE want=12` is still read as a spell (Player 370's request).
+- No difference needing a code change. Next: the commander's house (Ariela: the shop in Vingaard), then Vingaard (D).
+
 ## Player 426 (2026-12-21): Death Knights: Kalaman: the inn, Commander Daine, the Bout Hall, the Dream Pavilion won
 
 - Lab `~/gbr/player_lab/p426` (p425's, sed). DOSBox :97 pid 2023224 (p425's), not restarted. Kalaman = **GEO1 block 32**
