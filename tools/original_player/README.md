@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 437 (2026-12-21): Death Knights: the crypts: 11,10 and 7,10; the interrogation room (5,10) lost twice, passed by save edit
+
+- Lab `~/gbr/player_lab/p437` (p436's, sed). DOSBox :97 rebooted twice (`p437/boot.py e|f`, then `d`, the slot, Down to
+  BEGIN ADVENTURING); **pid 2135602**. New: `j12edit.py` (the edit below), `defeat_j12.md`.
+- **ALTER ORDER in DKK's camp:** ORDER, pick the member (`pick.py`), S SELECT, **Up/Down move him live**, P PLACE.
+  Order now **BOO, BAND, SIR, AXEL, MOONSHINE, DURFEY, LUNA** (clerics mid-line off the west flank, LUNA last: at
+  5,10 slot 6 starts on the NW end in contact, slot 7 behind). Slot D (`D_ordered`, camp 14,13).
+- **Copy protection after a reboot comes at SAVE:** WORD # 10 after CIVILIZATION (p9) = **SHOPS** (cp.py said
+  ADVENTURERS: it counts the heading's repeat and splits "ser- vices"; the hyphenated word is one, the paragraph's own
+  first word "Civilization" is word 1).
+- No patrol on the 14,13 -> 11,10 -> 7,10 walk (`GEO="2 48" kgo.sh X Y`): **the patrol plan is ready, untried**
+  (`p437/plan_skel.md`: S4 steel on the wall, no spells at them, PRAYER/BLESS first, BAND TURN once). Slot E `E_7_10_door`.
+- **5,10 (J12, event 10, 8F15): 5 SKEL WARRIOR, 4 WIGHT, 5 knights with us; all in contact on a diagonal at round 1.**
+  Planner: TURN x2, both Fireballs at 24,14 (all wights, none of ours), steel. Try 1: LUNA's Fireball killed 3 wights,
+  but LUNA (slot 6, 25,10) went 45 -> 0 between two skels in one round: reload E, order changed (slot F
+  `F_7_10_order`). Try 2: both Fireballs killed none, **AXEL drained 112 -> 102** by a wight before the TURNs: reload F.
+  **Card 17:** `p437/defeat_j12.md` (save in `.lab/for-jeremy/deathknights-j12/`); **passed by save edit: `[4C69]` 31 ->
+  63** (bit 32, set at 8F23 before the COMBAT), slot G `G_j12_skipped`. Walking onto 5,10 then gave "ANOTHER FORCE OF
+  KNIGHTS WAS OVERWHELMED HERE" ([4C6A] bit 16), no fight. **Slot H** (`H_5_10_past`, camp 5,10, full HP, spells full).
+- No difference needing a code change. Next: 4,7 (the north doorway's fight, event 11: the same make, 5 skels + 4
+  wights + 5 knights), 4,4, 5,13, 2,13. A second skip in a row stops play (card 17).
+
 ## Player 436 (2026-12-21): Death Knights: the crypts: tomb fight 3 won; a skeleton-warrior patrol lost once
 
 - Lab `~/gbr/player_lab/p436` (p435's, sed). DOSBox :97 rebooted once (`p436/boot.py c` stops at "LOAD FROM WHERE?":
