@@ -298,3 +298,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T09:21:22-05:00	p413	champions	start	R Kernen Square	rested at 12,13; slot D	38
 2026-12-21T09:34:00-05:00	p413	champions	start	R2 the gate	1 sivak, 1 red dragon, 2 bozaks (5 weakenings)	39
 2026-12-21T09:37:44-05:00	p413	champions	won	R2 the gate	1st try, 9 turns; SIR's lance 94 on the red	39
+2026-12-21T09:47:46-05:00	p414	champions	rest	Kernen gate 6,8	guarded rest x2, cures; slot I	39
+2026-12-21T09:52:40-05:00	p414	champions	start	Kernen Base S1	aurak + 4 sivaks, 5 ogre allies; try 1	39
+2026-12-21T09:54:12-05:00	p414	champions	reload	Kernen Base S1	restart: both MMs hit the ogre allies (fight.py aim), fighters guarded; round-1 condition missed	39
+2026-12-21T09:55:57-05:00	p414	champions	start	Kernen Base S1	try 1b (restart): castat MMs at the aurak, want=7	39
+2026-12-21T10:05:24-05:00	p414	champions	won	Kernen Base S1	aurak + 4 sivaks, 5 ogre allies; no deaths; MMs on the aurak impossible (no line)	39

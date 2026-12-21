@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 414 (2026-12-21): Champions, Kernen Base entered; S1 (the aurak) won
+
+- Lab `~/gbr/player_lab/p414` (p413's, sed). ECL 98 read: `p414/kb/` (`ecl98_3.txt`, `sum98.txt`). New: **`aimto.sh NAME [HP]`**
+  (an open AIM: NEXT until the row names NAME with TARGET offered, then T; not found: exit 2, nothing pressed). Plans
+  `plan_s1.md` (fresh planner), `plan_s1b.txt`; log `f_s1.log`.
+- **Rest at the gate (guarded):** BAND special Bless, 1st Bless, Resist Fire, Silence; BOO's special is SILENCE (not Bless);
+  two clean rests (7.25 h, 4.5 h), cures between. Slot I.
+- **ECL 98 (the base):** the step handler = map value (C04F & 63): 1 S1 (aurak + 4 sivaks; with Gravnak allied, [4CD4]=2,
+  5 OGRES join on our side), 2 S2 (aurak + 3 sivaks + 4 ogres), 3 the vault (S3; sets [4C09]), 4 the door's contingent
+  (aurak + 4 sivaks), 5 Myrtani, 6 the three dragons, 7 human guards, 8 the Dragon Master (+5 red dragons), 9 library (the
+  key), 10 lab (the salve), 11 bedroom (the key), 12 study, 13 the guardian. **Rests are refused** ("YOU CANNOT REST WHILE
+  MYRTANI ..."); 5 random patrols at most ([4C06]). GEO3 block 99's grid doesn't match the live squares (6,7 = event 1):
+  read C04F live.
+- **The way in:** from 6,8 facing N step N: NEW_ECL 98 at 6,7, the S1 text at once. Buffs cast in camp at 6,8 (Resist
+  Fire on SIR, Bless, Prayer) last the one step.
+- **S1, try 1 restarted:** fight.py's `MAGIC MISSILE@AURAK` hit two allied OGREs (board, to Coach); `MELEE@AURAK` makes
+  fighters guard (use `want=7`). **Try 1b won, no deaths:** SIR's lance 15, AXEL 19 + 20 (GOES MAD at 20 HP), SIR 17, AXEL 14
+  (ARISES IN A NEW FORM), it zapped attackers 7 and exploded by itself (AXEL 10, BAND 7, ogres and a sivak stunned).
+  **The aurak was never in the mages' AIM list.** MOONSHINE's MM 17 on a sivak, LUNA's MM finished it. **EXIT from an
+  open aim spends the spell** (MOONSHINE's 2nd MM, LUNA's Ice Storm). 6 gems. SIR's lance and AXEL's sword still readied.
+- Slots A-J only: **F = S1 won, camped at 6,7** (copy `p414/saves/s1_won`); J = the base door 6,9 (camped); I = gate rested.
+  DOSBox :97 pid 1804157 at F's camp menu. HP SIR 83/94, AXEL 94/100, BAND 72/76, BOO 71/78. Left: mages Sleep 2, Cloud 3,
+  Fireball 2, MOONSHINE Ice Storm (no MMs); BAND Bless, Hold 3, Silence, Dispel 2, Prayer 2, CSW 3, Charm; BOO Bless,
+  Hold 2, Silence 3, Dispel 2, Prayer, CSW 3, Resist Fire. No CLWs.
+
 ## Player 413 (2026-12-21): Champions, Kernen Square done: five weakenings, the gate (R2) won 1st try
 
 - Lab `~/gbr/player_lab/p413` (p412's, sed). ECL 97 read: `p413/kn/` (`ecl97.txt`, `sum97.txt` eclsum digest, `geo97.txt`,
