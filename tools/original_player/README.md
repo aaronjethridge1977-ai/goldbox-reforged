@@ -14681,7 +14681,11 @@ open
   SIR 18 + AXEL 14 (aurak 4), BAND and BOO finished the sivaks; SIR 18: GOES MAD (20); AXEL 15, SIR 12: ARISES IN A NEW
   FORM (it breathed: BAND 6 + 10, AXEL 4). Everyone beside it walked off (MV; back attacks 4 and 8); GUARD still swung at
   it when it came adjacent (0 damage); it exploded: SIR 7, AXEL 7. 824 XP each, 5 gems.
+- **Patrol 2 at 7,4 -> 7,3 (AURAK + 2 SIVAKs), lost:** LUNA's Fireball 24,10 (delayed this time) killed one sivak; SIR and AXEL
+  killed the aurak twice; MOONSHINE's wand left the 2nd sivak at 1; **BAND (15 HP) stepping off the ball took the sivak's three
+  back attacks and went down**; no cures left: reloaded D (`f_pat2.log`). Stopped at the context line.
 - Slots: **D = S2 won, camped at 7,4**; E = S2 doorstep buffed; H = doorstep unbuffed (7,5); G = after the patrol (6,6).
+  DOSBox :97 pid 1812876 at the party menu with D loaded (BEGIN ADVENTURING).
 
 ## Player 414 (2026-12-21): Champions, Kernen Base entered; S1 (the aurak) won
 

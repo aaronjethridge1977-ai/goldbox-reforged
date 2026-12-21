@@ -307,3 +307,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T10:14:18-05:00	p415	champions	won	Kernen Base patrol 1	4 baaz + red dragon; two breaths (33 on LUNA, MOONSHINE), no deaths	39
 2026-12-21T10:25:19-05:00	p415	champions	start	S2	aurak + 3 sivaks, try 1	39
 2026-12-21T10:31:40-05:00	p415	champions	won	S2	1st try, no deaths: LUNA Fireball 24,10 on the sivaks, wand, SIR+AXEL on the aurak; it exploded	39
+2026-12-21T10:32:44-05:00	p415	champions	start	Kernen Base patrol 2	7,4 -> 7,3	39
+2026-12-21T10:35:08-05:00	p415	champions	lost	Kernen Base patrol 2	aurak + 2 sivaks at 7,3; BAND down (no cures), reload D	39
+2026-12-21T10:35:08-05:00	p415	champions	reload	Kernen Base	slot D, S2 won 7,4	39
