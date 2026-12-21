@@ -17,7 +17,8 @@ SITES = {"pool": {"title": "OVR:0010f", "wiped": "EXE:07cc6"},
          "pools": {"title": None, "wiped": None},
          "gateway": {"title": None, "wiped": None},
          "treasures": {"title": None, "wiped": None},
-         "champions": {"title": None, "wiped": None}}.get(orig.GAME_NAME, {"title": None, "wiped": None})      # Player 130: filled in as seen
+         "champions": {"title": None, "wiped": None},
+         "deathknights": {"title": None, "wiped": None}}.get(orig.GAME_NAME, {"title": None, "wiped": None})      # Player 130: filled in as seen
 
 
 def _rowcol(im, r, x0=8, x1=312):

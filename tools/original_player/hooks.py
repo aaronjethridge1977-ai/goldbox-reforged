@@ -109,6 +109,17 @@ HOOKS = {
                       pollflag=0x4B4B,
                       readcall=(0x614, 0x2BB, 0x962, 0x30F),
                       pollread=(0x614, 0x270, 0x962, 0x30F), pollread_enter=False),
+    # Player 420, Death Knights of Krynn (re/deathknights_start.img): Champions' key routine with Pools' short
+    # prologue (sub sp,0x0C): GetKey image 0x6C84 = 0x6AB:0x1D4 (three far calls to it), the waiting key's ReadKey at
+    # 0x6AB:0x1E8, the blocking one at 0x6AB:0x233 (after the demo flag's test, DS:0x8C50); the input poll 0x6AB:0x316
+    # (image 0x6DC6); Crt at 0x923 (ReadKey 0x30F, seven far calls; its int 16h at 0x31B); mouse/joystick 0xDBF2/0xDBAA.
+    "deathknights": dict(getkey=(0x6AB, 0x1D4, bytes.fromhex("5589e583ec0c")),
+                         after=None,
+                         keypressed=(0x6AB, 0x316, bytes.fromhex("5589e583ec04")),
+                         biosread=(0x923, 0x31B, bytes.fromhex("32e4cd160ac0")),
+                         pollflag=0x8C50,
+                         readcall=(0x6AB, 0x233, 0x923, 0x30F),
+                         pollread=(0x6AB, 0x1E8, 0x923, 0x30F), pollread_enter=False),
 }
 H = HOOKS[orig.GAME_NAME]
 INT16 = H.get("int16")
