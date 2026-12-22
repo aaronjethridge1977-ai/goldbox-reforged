@@ -1390,7 +1390,8 @@ func recalculate(types: ItemTypes) -> void:
 		damage[2] += weapon.plus + ammo_plus
 		damage_large[2] += weapon.plus + ammo_plus
 		var hit_plus := weapon.plus + ammo_plus
-		if race_id == RACE_ELF and t in ELF_WEAPONS and not GameData.game().has("weapon_hit_bonus"):
+		var race_bonus: Array = GameData.game().get("race_hit_bonus", [])
+		if race_id == RACE_ELF and t in ELF_WEAPONS and not GameData.game().has("weapon_hit_bonus") and race_bonus.is_empty():
 			hit_plus += 1
 		elif float(t) in GameData.game().get("weapon_hit_bonus", {}).get("types", []):     # JSON's numbers are floats
 			# Silver Blades: +1 to hit with its swords and bows (types 18, 19, 22-26) for every race (game.json
@@ -1398,6 +1399,11 @@ func recalculate(types: ItemTypes) -> void:
 			# Curse's give it to elves only; DOSBox main 258's lab data/c258/tmp258/tf/view_garret.png: GARRET, a human
 			# fighter 9 with 18/00 and a long sword (type 18), THAC0 6; Combat 159).
 			hit_plus += 1
+		for rb in race_bonus:
+			# Champions (game.json race_hit_bonus; Combat 193's request, GAME.OVR 0x365C9, the ready after the plus is
+			# added to the damage, so to hit only): the elves +1 with their swords and bows, the kender +2 with the hoopak.
+			if float(race_id) in rb.get("races", []) and float(t) in rb.get("types", []):
+				hit_plus += int(rb.get("bonus", 0))
 		hit_60 += hit_plus
 	thac0 = 60 - hit_60
 
