@@ -72,7 +72,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     next try. Don't guess the cause.
 16. **Read the foes' records at the fight's start** (class, level, HP, AC, attacks, spells: the lab's memory dump),
     and name the deadliest by them before round 1.
-17. **Two losses, stop and report** (Jeremy, 2026-12-17: "avoid getting stuck on something so minor again"): after
+17. **Two losses, stop and report** (**a loss** is a try lost, or a try won with a member dead that you reload: Lead 2026-12-22, after four Naulidis tries 'won' with poison deaths) (Jeremy, 2026-12-17: "avoid getting stuck on something so minor again"): after
     the 2nd loss of any fight, no 3rd try of the same plan. Write the defeat report (`docs/strategy/defeat-report.md`)
     and post it to the Lead, who answers at once.
     **Skip unless skipping hurts** (Jeremy, 2026-12-19, after five tries at Treasures' beholder: "we need to consider
