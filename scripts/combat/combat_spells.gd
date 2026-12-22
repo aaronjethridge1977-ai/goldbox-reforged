@@ -1621,10 +1621,12 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 
 
 var _cast_cell := Vector2i.ZERO      # the aim point of the spell being resolved
+var last_spell := 0     # the last spell resolved in the fight (Champions' DS:0x6B33, kept after it: Combat.reflects)
 
 
 func _resolve(i: int, id: int, targets: Array[int]) -> void:
 	_resolving = id
+	last_spell = id
 	_resolving_caster = level_of(c.combatants[i].who as PartyMember, id)
 	c.fx_subject = -2
 	_resolve_spell(i, id, targets)
@@ -1797,6 +1799,8 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 				var kept := save(t, table.field(id, 9), bonus, m)
 				if id != 94 and ((t.raw[0x9F] if t.raw.size() > 0x9F else 0) > 1 or t.size > 1):
 					kept = true
+				j = c.reflects(j)       # Champions' 71 (condition 9)
+				t = c.combatants[j].who
 				var blocked := resists(t, SpecialAffects.PARALYZED)
 				if kept or blocked:
 					c.message.emit("%s IS UNAFFECTED" % t.name)
@@ -2321,6 +2325,8 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 		# The add-effect routine's resistances run saved or not (GAME.OVR 0x2C540).
 		if effect > 0:
 			SpecialAffects.note_effect(effect)     # Silver's stale effect: set before the add's resistances
+			j = c.reflects(j)       # Champions' 71, first in the add's condition 9 (GAME.OVR 0x360CA), saved or not
+			t = c.combatants[j].who
 		var blocked := effect > 0 and resists(t, effect)
 		if was_saved or blocked:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
@@ -2355,6 +2361,8 @@ func _weighted_effects(i: int, id: int, targets: Array[int], dur: int, lvl: int)
 			kept = true
 		if effect > 0:
 			SpecialAffects.note_effect(effect)
+			j = c.reflects(j)       # Champions' 71 (condition 9)
+			t = c.combatants[j].who
 		var blocked := effect > 0 and resists(t, effect)
 		if kept or blocked:
 			c.message.emit("%s IS UNAFFECTED" % t.name)
@@ -2422,6 +2430,9 @@ func _touch_roll(i: int, j: int) -> bool:
 
 ## `saved`: the target saved (its damage already cut): Curse's Fire Shield doubles only damage not saved against.
 func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -> void:
+	if c.combatants[j].down:
+		return
+	j = c.reflects(j)       # Champions' 71, first in the damage routine's condition 6 (GAME.OVR 0x35D78)
 	var t: PartyMember = c.combatants[j].who
 	if c.combatants[j].down:
 		return

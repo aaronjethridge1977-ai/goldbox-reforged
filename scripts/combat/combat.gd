@@ -4861,6 +4861,27 @@ func _lebaum_gates(i: int) -> void:
 	_take_off(m, 76)
 
 
+## SIR LEBAUM's 71 (conditions 6 and 9, first in both: the damage routine and the effect's add; GAME.OVR 0x12F8C; code
+## only): a d10, then the last spell's aiming byte (START.EXE's table, entry byte 6; DS:0x31B9 + 16 x DS:0x6B33, the
+## spell number kept after it goes off): above 0x0E (Silence 15' Radius, Snake Charm, Animate Dead) always, below 8
+## (one figure or himself) on a 1, 8-0x0E never: "<NAME> REFLECTS THE SPELL", the flight from him, and the damage or
+## effect goes to the figure whose turn it is (DS:0x6096) instead. Returns the figure it goes to. Not built: the
+## target list's entries for him replaced by the caster (DS:0x6FE7; only the flight's end and 74's stale list read it).
+func reflects(j: int) -> int:
+	var t: Dictionary = combatants[j]
+	var tm: PartyMember = t.who
+	if magic == null or not tm.has_affect(SpecialAffects.CH_OWN + 71):
+		return j
+	var kind: int = magic.table.field(magic.last_spell, 6)
+	var d := roll(1, 10, "%s reflects" % tm.name)
+	if not ((d == 1 and kind < 8) or kind > 0x0E):
+		return j
+	var to := active if active >= 0 and active < combatants.size() else j
+	message.emit("%s REFLECTS THE SPELL" % tm.name)
+	view_flight(t.cell, combatants[to].cell)
+	return to
+
+
 ## A fallen party member lies at `cell` (the original's body ground 0x1F, GAME.OVR 0x3169B; ours draws it only).
 func _body_at(cell: Vector2i) -> bool:
 	for e in combatants:
