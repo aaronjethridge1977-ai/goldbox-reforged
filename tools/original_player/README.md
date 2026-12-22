@@ -14659,6 +14659,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 481 (2026-12-22): spells memorized at 19,13; the ambush's plan; the way to 19,27 (context-limited)
+
+- Lab `~/gbr/player_lab/p481` (p480's). **The journal word: `p481/jw.py`** reads the box and the Journal PDF (page 7,
+  word 5 after OTHER ATTRIBUTES = THREE: accepted). New `stepn.sh N` (N steps forward, 2.2 s each, stop on any text;
+  at 1.2 s a step half the presses were lost).
+- **Camp (keys.py only):** FIX heals; MAGIC -> MEMORIZE shows the queue, E opens the grimoire (CHOOSE SPELL: Down/Up,
+  M adds), E, KEEP; REST. MOONSHINE and LUNA: Death Spell x3, Hold Monsters, Ice Storm, Magic Missiles (LUNA also
+  Stinking Cloud, Hold Person); BAND Bless, Prot. from Evil, Hold Person, Prayer, Cure Serious; BOO Prayer, Cure
+  Serious (and Resist Fire by a slip: the grab came before M). A rest at 19,13 was broken: "A SCHOOL OF SQUID PURSUE A
+  SNAKE": QUICK won, 4,200 XP, LUNA unconscious (0, not dead), FIX. **Slot G = 19,13, rested (`dq_G_door481`).**
+- **Position in a save:** byte 1025 = y, 1026 = facing (2 E, 4 S); byte 22 changed 18 -> 19 (x?). **19,20's S side
+  is a wall:** route W S S E S S S S S to 19,27 (`qgeo.py 3 19 20 19 27`).
+- 18,20: "CARNIVOROUS CREATURES OF THE DEEP" (a sea snake, a purple tentacled thing): QUICK won, 7,500 XP, but 4
+  members at 0 HP; FIX was broken by a third ("PREDATORS LURK AMONG THE ANEMONES") with 2 standing: **reloaded G**.
+- Plan for 19,28 from a fresh planner: `p481/plan_ambush481.md` (not yet played). No difference; no code change.
+
 ## Player 480 (2026-12-22): MOONSHINE trained; the tunnel; the ambush at 19,28 lost once (context-limited)
 
 - Lab `~/gbr/player_lab/p480` (p479's). New `qloop.sh N` (grab, OCR the bar; a member's menu -> QUICK, PRESS RETURN
