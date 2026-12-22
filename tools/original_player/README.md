@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 465 (2026-12-22): Death Knights: Dargaard Keep floor 3: the weretigers, the one-way doors, back to rest
+
+- Lab `~/gbr/player_lab/p465` (p464's, sed p464 and player_464; `dk/`, `dk2/`, `dk3/`, `saves/` copied). Live game checked: 8,14,
+  AXEL 1,373,724. **The Rod of Omniscience:** no item row; the flag [4BFB]=1 (taken in Voice Wood, P459; ECL 98's init also
+  writes it). Soth's fight must be won (combat result <= 128) before the ROD question; a lost or fled fight repeats.
+- **Weretigers 3,13** (`dk3/tig1/plan.md`, `f.log`; door slot **A** at 4,13): 8 x L6, 30 HP, AC 3, no casters, in contact
+  at the start; won on try 1 by melee + Magic Missiles (27 turns, AXEL -7 HP). No treasure.
+- **Floor 3's doors are one-way:** the engine reads only the leaving square's wall (a door bar bit there passes, whatever
+  the far side's code: cluebook S 4, 'magically sealed behind them'). New `p465/froute.py X0 Y0 X1 Y1` (`ONEWAY=1 OPEN=`;
+  `GEO=3 BLK=97` for floor 2), `p465/trace.py`, `p465/map3.py`. Start room 5,13 W: 4,12 false door, 4,13 weretigers,
+  **4,14 the one-way door in**; nothing inside leads back to 8,14. The route to Soth (via the dirty passage 10,3, the
+  statues 10,11 and Durfey 11,11) and the optional wraiths 9,14 are in `p465/dk3/map.md`.
+- So down to floor 2 (the stairs land at 8,1) to rest: cell 10,7 (REST 5 min, slot **B `B_cell2_rested465`**); wereboars
+  (7 x L5, wanderers) won at 14,14 (fight.py's danger check stopped at 111/118 HP: `--danger 0`). Slot **C `C_f2_boars465`**
+  (floor 2, 14,14, spells full). Stopped at the context wrap line. DOSBox :97 pid **1919572**.
+- No difference needing a code change.
+
 ## Player 464 (2026-12-22): Death Knights: Dargaard Keep floor 2: the vampires' ambush (passed by edit), the stairs up
 
 - Lab `~/gbr/player_lab/p464` (p463's, sed p463 and player_463; `dk/`, `dk2/`, `saves/` copied). Live game checked: 14,13,
