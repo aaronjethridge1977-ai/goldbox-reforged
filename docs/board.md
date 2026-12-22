@@ -875,6 +875,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): its monsters' and races' effect ids run by Champions' own handlers, read from its GAME.OVR** (game.json effects_own as_pool, ids, racial_own; holy_water_type; type_flags_at 0x13F; zero_hit_shown; special_affects.gd CH_CON_SAVES, CH_DWARF_HIT, CH_DWARF_DEF, saved_id; original_save.gd writes the file's own number). Undead: no sleep, charm, paralysis or cold; half damage from weapons that aren't blunt; a blow brought to 0 shows HITTING FOR 0. Before: Pool's meanings (the skeletal dragons hurt only by magic weapons, regenerating, standing up again).
+
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
