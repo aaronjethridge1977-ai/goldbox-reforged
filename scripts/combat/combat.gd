@@ -3050,6 +3050,7 @@ func can_turn(i: int) -> bool:
 func turn_undead(i: int) -> void:
 	var c: Dictionary = combatants[i]
 	c.tried_turning = true
+	c.turns = int(c.get("turns", 0)) + 1     # Champions' count (GAME.OVR 0x16061; CombatScreen._turn_offered)
 	var m: PartyMember = c.who
 	var count := roll(1, 12, "how many undead")
 	var d20 := roll(1, 20, "%s turns undead" % m.name)
