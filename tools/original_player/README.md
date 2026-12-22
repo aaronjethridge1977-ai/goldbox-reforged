@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 444 (2026-12-21): Death Knights: the Dread Wolf (3,10) try 2 lost (won, but a death and a drain); passed by save edit (card 17)
+
+- Lab `~/gbr/player_lab/p444` (p443's, sed). DOSBox :97 rebooted twice for loads (`p444/boot.py j`, `d`, `j`, Down x5,
+  Return); **pid 2272428**. Plan `p444/plan_wolf2.md` (fresh planner); logs `p444/wolf2` (f.log, probe, terrain, p1-p14).
+- **Order** (camp ALTER ORDER, `pick.py`, S, Up/Down, P): AXEL DURFEY SIR BOO LUNA MOONSHINE BAND (row 13 fighters + BOO;
+  BAND at 27,14 touches SIR). Slot J `J_pit_3_14_ordered2` (camp 3,14, rested): the door save. Mages' slots were full
+  (no swap to Missiles: LUNA MM x3, MOONSHINE x2).
+- **Try 2:** both Fireballs @AT:24,10 on the wights in the corridor killed 5 (skels take fire too: 22, 17); the four
+  skels died to steel at the choke (no one under 65%). **The wolf (and 2 wights) slid east behind the row-5 wall for
+  ~15 rounds** and never came while we held row 13. Advancing (MELEE walked DURFEY out alone) brought the wolf at once
+  (30,4 -> 23,8 in a round): DURFEY **dead**, SIR LOIN **drained** (L8 -> L7; wight and wolf both beside him), wolf
+  killed by AXEL: won, 4,169 XP each + the death text. Reloaded J. Defeat report `p444/defeat_wolf.md`; the door save
+  in `.lab/for-jeremy/deathknights-dread-wolf/`.
+- **Event 25 = Sir Karl's corner (9158):** win = GIVE_EXP 65000, `[4C81]=1` (the wolf dead; ECL1 33 9A7E: wolf alive =
+  "MINIONS! REAP MORE DEATH KNIGHTS", a later fight). **Passed by save edit** (`p444/wolfedit.py go`: [4C7F] |= 8,
+  [4C81] = 1; no XP): slot H `H_pit_wolf_skipped` (camp 3,14); walked 3,10 after: nothing fires.
+- **fight.py (to Coach):** `MAGIC MISSILE@DREAD WOLF` with the wolf out of sight logged "-> dread wolf" and hit a wight
+  (3 Missiles); `HOLD` is a mode, so `HOLD/HOLD/STOP` stops at once: use `GUARD/GUARD/STOP` to count turns; the danger
+  check counted dead skels (162 worst blows): `--danger 0`.
+- BOO carries MACE +2 (no Mace of Disruption; the Lead's question): other members' kits not checked.
+- No difference needing a code change. One death and one drain, reloaded.
+
 ## Player 443 (2026-12-21): Death Knights: the Dragon Pit: 8,5 won, two undead-dragon patrols won, the Dread Wolf lost (try 1)
 
 - Lab `~/gbr/player_lab/p443` (p442's, sed). DOSBox :97 rebooted once for the reload: **pid 2209547** (`p443/boot.py i`,
