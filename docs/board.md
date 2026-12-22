@@ -875,6 +875,7 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): the fight screen's colours and menu** (game.json combat_palette_swap false: grey floor, black wall lines and panel; fight_menu: no QUICK, AUTO in DONE's list, TURN while the member's turns are fewer than the fight's undead loads; combat_screen.gd _turn_offered, combat.gd turns). Before: Pool's swapped palette (black floor, grey panel), QUICK on the menu, TURN once a fight with or without undead.
 - 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): its monsters' and races' effect ids run by Champions' own handlers, read from its GAME.OVR** (game.json effects_own as_pool, ids, racial_own; holy_water_type; type_flags_at 0x13F; zero_hit_shown; special_affects.gd CH_CON_SAVES, CH_DWARF_HIT, CH_DWARF_DEF, saved_id; original_save.gd writes the file's own number). Undead: no sleep, charm, paralysis or cold; half damage from weapons that aren't blunt; a blow brought to 0 shows HITTING FOR 0. Before: Pool's meanings (the skeletal dragons hurt only by magic weapons, regenerating, standing up again).
 
 
