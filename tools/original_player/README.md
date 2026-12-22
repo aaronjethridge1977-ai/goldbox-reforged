@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 470 (2026-12-22): Caergoth's dragons won on the third try, the harbour, the DQK skip tools
+
+- Lab `~/gbr/player_lab/p470` (p469's, sed p469/player_469). Tools in `tools/original_player/dqk/` (README there):
+  `dqedit.py` (XP, bytes, script vars), `glbecl.py` (ECL.GLB listings), `jw.py` + `fonread.py` (the journal word),
+  `go.py` (walk by compass, x,y read by GAME.FON glyphs), `ftest.sh` (an edited save tested in the game).
+- **Caergoth's dragons won (try 3, the Lead's named exception; plan `p470/plan_caergoth3.md`, fresh planner):**
+  camp at the gate (11,8): BOO cast a Cure Serious to free a 4th-level slot, memorized Prot. from Evil 10' Radius,
+  rested (vultures didn't come in 7 hours); ORDER SIR, AXEL, BOO, LUNA, BAND, MOONSHINE; slot F; Prayer and Bless
+  (both party-wide in DQK), PfE 10' (BOO only). **The fight is a step count, not a square** (block 3: on-move adds
+  1 to [00A1] while [00A0] = 1; step 3 the omen, step 6 the dragons): after the rest the 6th step came at 11,9
+  entering from the E, so the field differed from p469's: **the party faced W, one blue touched AXEL, the other blue
+  and the green 5-7 squares off** (`t5.png`, `a2.png`, `a3.png`). Round 1: LUNA Hold Monsters on the far blue +
+  green (green UNAFFECTED, the blue HELD); SIR stepped to the near blue; MOONSHINE Hold Monsters on the green alone:
+  **HELD**; AXEL lanced the near blue (121, down). Round 2: AXEL walked 2 squares and slew the held blue in one blow;
+  SIR the held green. No damage taken. **3157 XP each, no treasure.** Slot G (`saves/dq_G_caergoth_won470`).
+  Jeremy's Slay Living isn't in our clerics' books (5th level: Cure Critical, Dispel Evil, Flame Strike, Raise Dead)
+  and Delayed Blast Fireball needs a higher mage level.
+- **The harbour:** S along x 9-8 to 8,14: sailors (ATTACK / EXPLAIN: **E**), Captain Daenor (Journal 35), join: Y; the
+  wreck ashore: Y; the Draconian Caves at 11,27 N with Daenor as a 7th member (139 HP). **Slot H.**
+- **The skip tools (the Lead's ask):** from the F/G pair and edited-save tests (`ftest.sh`): XP = 4 bytes 36 before
+  the name; a script var [ADDR] is save byte ADDR - 1 (three seen: [00A0] 159, [00A1] 160, [001B] 26). Test runs:
+  bytes 152/159/160/190/203 set: no omen, no fight; 152 alone: both came; 190+203: the omen came; 159+160: neither;
+  160 alone: neither; the unedited control: omen then fight (twice the path). DQK's journal word is asked at every
+  BEGIN ADVENTURING.
+- No difference needing a code change. DOSBox :97 (pid in `player_lab/run/dq.pid`) at the party menu, slot I (a test).
+
 ## Player 469 (2026-12-22): The Dark Queen of Krynn: the lab, the import from DKK, Caergoth's dragons lost twice
 
 - Lab `~/gbr/player_lab/p469` (p468's, sed p468 and player_468). **The game: `$OP_LAB/dqroot`**, a copy of Jeremy's
