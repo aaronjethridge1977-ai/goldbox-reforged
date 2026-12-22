@@ -1214,6 +1214,40 @@ reads the old square).
    shared highlight, and Enter takes the lit word; ours lights SELECT: `op/pouch3`, `pouch4`; Talonius' Silver Blades
    money.pas TakeMoneyMenu, menucore.pas MenuVertical, read only; known-differences, the board).
 
+## 30. The town's assassins and Marcus, the dice events with the roll set (main chat 279, 2026-12-22)
+
+Frames and scripts in the lab's `data/c279/st279/` (README.txt); the original on olab (:91) by st278's `ev_orig.py`,
+ours by `sbwin.sh` with `mem=`/`at=` keys. **The dice set in both:** RANDOM (op 8) and WRITE_MEM (op 9) take the same
+operands, so `RANDOM top,[x]` patched to `WRITE_MEM v,[x]` gives the roll v: in the original in memory (`pokerand.py`:
+the loaded block, found by its bytes, two copies for ECL1.32), in ours in a re-packed ECL1.DAX laid over the work copy
+(`patchdax.py`, `sbwin.sh` with `ECLP=`).
+
+1. **The assassins** (*seen*, save D, 15,12 from 15,11 S; ECL1.16 0xAF38, [4C2E] bit 4 clear, [4CD9] 0): SOME
+   ASSASSINS ARE HERE ... THEY LEAP TO THE ATTACK. and picture 72: **equal** to the pixel; [4C2E] 4 after it in both.
+   The fight not taken.
+2. **Marcus' trap** (*seen*, save D, 15,10 from 15,11 N; 0xAD60, [4C2E] bit 2 clear; no Well needed): the symbol's
+   page, the DAMAGE lines three to a page (PRESS ANY KEY, the last PRESS ENTER), the dark mage's three pages, then the
+   fight: **equal** but the dice (the damage, the hit points; the fight's order is Combat's).
+3. **The old man's tale and items** (*seen*, save D, 2,9 from 3,9 W; 0xB066 set 1, 0xB0A1 set 0 then 99): the tale
+   (JOURNAL ENTRY 17; 51 with 2), the bone scroll case's page, the XP page (333 each), VIEW TAKE POOL EXIT, TAKE straight
+   to SCROLL OF PROT DRAGON BREATH, the scroll's history (JOURNAL ENTRY 7), asleep, YOU LEAVE THE BUILDING; and the
+   no-item branch: **equal** but one, fixed:
+4. **Fixed, the time after a script's CLOCK** (*seen* twice: the item and the no-item branch; display): the tale's
+   CLOCK 6, 3 (0xB09C) passes six hours, and the original's tale and sleep pages keep the time from before ("2,9 W
+   00:19"; "06:20" in the second run); the new time shows only at the refresh CALL 0xB3C0 (YOU LEAVE THE BUILDING:
+   "12:20") or the treasure's screen; ours showed it at once. Talonius' eclvm.pas EclClock (Silver Blades, Curse,
+   Pool; read only): AdvanceTime, no redraw. Ours (ecl_vm.gd CLOCK, every game): in the square's event the line keeps
+   the time it was drawn with (place_drawn, held: the refresh CALL draws it anew only with a redraw pending). Not
+   seen: a CLOCK in a script that ends with no redraw after it (ours keeps the held time until a turn or a step, as
+   chat 121's held line).
+5. **The townhouses' greetings** (*seen*, save D, 8,2 from 8,3 N; 0xAAF2 set 0, 0xAB00 set 0, 1, 2): the gruff miner,
+   the young woman, the tea: **equal**, each page and the walk after it.
+6. **The ruins' paper** (*seen*, save G, zone 1, 8,14 from 8,13 S; ECL1.32 0xA2F6 set 0, [4C1B] 1, [4C4D] 128, [4C51]
+   bit 8 clear): YOU FIND A PIECE OF PAPER ... JOURNAL ENTRY 57.: **equal**; [4C51] 8 after it in both.
+
+The lab's DOSBox frames show one lab slip only: a second `sel.py BEGIN ADVENTURING` in the game moves the roster's
+lit member (rows 4-5 in the old man's first frames), not a difference.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
