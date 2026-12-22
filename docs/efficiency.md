@@ -441,3 +441,37 @@ TERRAIN and the danger check read (7 foes reach, not 11). Still not ported: LEVE
 
 **The 115 k wrap, play runs:** 421 (the hand fight): 215 calls, 3.2 M units, **14.9 k a call** (15.0 k before), the
 opening 13.5 %. One play run; 422 is running: judged at 5+.
+
+## 13. The 115 k wrap judged; k.py chains; DQK's screen read in one call (Coach 34, 2026-12-22)
+
+**The 115 k wrap, judged** (`coach3/c31/usage.py` on each ended Player log, 421-482; the line is `run/wrap_k` = 115):
+
+| runs | calls a run (median) | units a run (median) | units a call |
+| --- | --- | --- | --- |
+| 333-418 (150 k line) | 148 | 2.22 M | 15.0 k |
+| 422-469 less 460 (115 k line, 47 runs) | 105 (102) | 1.33 M (1.30) | 12.7 k |
+| 473-482 (115 k line + the gauge hook, 10 runs) | 101 (101) | 1.20 M (1.15) | 11.9 k |
+| 460, 470-472 (no CONTEXT line: DKK/DQK tools don't call note()) | 315-758 | 4.5-18.2 M | 19-24 k |
+
+A call costs 15-21 % less; a run 40-46 % less with about 30 % fewer calls (a run does less before it wraps: the
+units a call is the measure of the same work for less). **The hook fired on every run since 473:** no hook output is
+written to the stream-json log, but all ten ended at 123-144 k (the wrap's own calls after 115 k), the Players name the
+line at 115-118 k (474, 477, 482), and the four runaways before it reached 278-366 k. The opening is 11-17 k tokens.
+
+**k.py chains** (`coach3/c32/kseq3.py`): lone k.py calls 24 a run before, **18 a run over 422-482** (61 runs), 0.4
+on 473-482 (DQK: the Players drive keys.py and their own scripts). Four `K STOP` lines in 422-482, all a check that
+stopped as meant (a spell not in the list, SAVE WHICH not shown): no wrong key from a conditional.
+
+**fight.py on DKK in the Player's runs:** no IndexError/struct.error from fight.py itself in 422-469. Seen ~20 runs:
+`walk.load_map()` opens `dkroot/GEO0.DAX` (Pools' GEO name; DKK's map is live in memory, GEO1 block 36), so the
+Players wrote walls/evsq of their own (p422, p435, p455). Moot now (DQK; the Players' qgeo.py reads GEO.GLB).
+
+**DQK's biggest hand cost: a look is two calls.** In 473-482, 290 Reads, 263 of them of `now.png` (and rt/rp/s.png)
+right after a `keys.py ... grab=` call; keys.py 293 calls, the OCR scripts mv1.sh/rp.sh 176 (tesseract, crops).
+The game's text is GAME.FON's lowercase glyphs (drawn as small capitals: rows 0,1,3,4,6,8,9 of 12) on the 8-pixel
+grid, at any y (the bar at 189): **`dqtext.py` reads it exactly** (0.25 s; 873 Player screens: one shape unread, the
+full-height bar between menu words; live in coach3 :95 from slot G: menus, LOAD, the journal box, walk, camp), and
+**`dqlook.py STEPS`** presses, grabs and prints it in one call (`--more N` through PRESS RETURN, `--colour` for the
+selected member and hot letters). Staged in shared_next (install to Lead); copies in `tools/original_player/dqk/`.
+Expected: ~26 calls a run (a quarter of 101) at ~12 k units = ~0.3 M a run, if the Player Reads the PNG only for the
+3D view and the fight map. To check on the first runs after the install: Reads of lab PNGs a run (29 now).

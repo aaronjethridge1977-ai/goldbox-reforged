@@ -40,3 +40,9 @@ skip set [00A8] = 1 and [00E9] = 1 (bytes 167, 232); walking into 8,17 then brou
 draws walls/doors/event ids). The party's x, y, facing are save bytes 1024-1026. Locked room = 11-12 x 17-18 (event 1).
 Player 476: the city is rows 8-27 in two sections joined by events 60 (15-16,18 S -> 9,19) and 61 (9,19 N -> 16,18);
 block 7's on-move ON_GOTO on [009B] at 8639; event 16 = the workshop (17,25), 14/15 = the SW safe hall door (5,17).
+
+**Reading the screen without tesseract (Coach 34):** `dqlook.py [STEP...] [--more N] [--colour]` presses keys
+(keys.py steps), grabs, and prints the screen's text in one call; `dqtext.py PNG` is the reader alone. The game draws
+GAME.FON's lowercase glyphs (small capitals, rows 0,1,3,4,6,8,9 of 12) on the 8-pixel grid at any y (the menu bar
+is at y 189): an exact match, so names, HP, the time, the text box, the bar and the journal-word box come back as
+typed. Pictures and the fight map aren't text: Read the PNG for those. Staged for `~/gbr/player_lab/shared/`.
