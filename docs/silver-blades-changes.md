@@ -1451,6 +1451,49 @@ Not taken: the fights (the patrols, the medusae, the warders, the giants, the dr
 traps behind the images (a thief's random find, then a pit and a fight), the squares with no plain neighbour (65's
 gyno-sphinx cell, 66's blind mage and cells, 68's slave pen), the secret word (66) and the treasures.
 
+## 35. The Ice Crevasses (80), the Frost Giant Village (81), the castle's approach (82) (main chat 284, 2026-12-22)
+
+Frames and scripts in the lab's `data/c284/st284/` (README.txt). The original on olab (:91) from save G as section 34,
+then 66's stairs at 2,15 facing S (byte 31: NEW_ECL 80; `g80.txt`), 80's east exit at 3,5 (wall 10 facing E: NEW_ECL 81;
+`g81.txt`), 81's guards with the giants' alliance poked (0x4CB7 1, YES: NEW_ECL 82; `g82.txt`); cases by `ev52.py` from
+real neighbours (`nb80.txt`, `nb81.txt`, `nb82.txt`; `nb80.py <map>` reads GEO3); ours by `sbwin.sh`. **The blocks**
+(ECL3, GEO3): 80 is the glacier's crevasses: one map run as four levels by 0x4C05 and 0x4C6B (the Mines' way: tunnel
+ends, wall 5, jump by the tables at 0x9C2C-0x9DB1, RUBBLE BLOCKS YOUR WAY. past 127), the place line two counters
+(0x4CFD-E) a step moves; its square script runs 53 events by the byte and level (the kidnapped woman's tracks, the
+remorhaz, the frost giants and the Black Circle mages, the clerk's teleporter by 0x4CA8 255); its exits: wall 10 facing
+E to 81, else to 66 (level 0) or 32. 81 is the Frost Giant Village (the guards, the rooms by the flags 0x4CAF-0x4CB4,
+the doors BASH / EXIT, the ice boulders, the king; the guards pass an ally (0x4CB7) to 80 or 82). 82 leads to the
+castle's gates (Oswulf's spirit and his staff, 0x4C86).
+
+1. **Equal** (*seen*; every frame the same pixels but the pictures' animation frames, our automap and its clock, rows
+   14-15): **80** the arrival from 66 (YOU NEED THE BRASS / SILVER / GOLD KEY., "88,90 E"), a walk of seven keys (the
+   counters on the line), the tunnel ends (wall 5) on two levels, the dead bodies, the clerk's documents (journal 69),
+   the tracks (KELVAN SPOTS ..., the split, the captors), the teleporter to the north, the scream, the frost giants
+   (LEAVE; EAVESDROP, FLEE), the Black Circle's WAIT page; with 0x4CA8 255 (the woman along): her lines (SEE! I TOLD
+   YOU ..., GO WEST!, IT'S TO THE NORTH!), the sharp voices, the on-move's WRONG WAY and I CAN'T GO THIS WAY! (the clerk
+   slips away, the step after), the teleporter in the ice (her page, the gateway's YES / NO). 60 frames. **81** the
+   arrival (YOU HAVE ENTERED A FROST GIANT VILLAGE ...), the guards' LEAVE (back to 80 at 3,5 W, its keys' page), the
+   patrol (FLEE: YOU RUN AWAY.), the retreating guards, the dwelling, the common room, kitchen, pantry, supplies, the
+   jail's outer room, the food room, the king's bedroom, the women and children (WAIT; TALK, DECLINE), the king (TALK to
+   AGREE TO HELP / REFUSE). 33 of 41 frames; the others are lab artefacts: the ice boulders' damage (no seed: other
+   members hit, then their HP) and one frame taken while the arrival's DELAYs ran. **82** the arrival from 81 (the
+   frozen monsters' page, then CLEAR_BOX), the corridor of bodies, the rumble, the heavy traffic (KELVAN NOTICES ...),
+   the louder noise, the castle's gates without the staff (a second run: the first poked the next case while the page
+   typed; after the page both put the party back, "65,85 E", the box empty). 22 frames and 15 (the second run).
+2. **CLEAR_BOX clears the text box** (*seen* twice, code change, Silver and Curse): 80's frost giants' LEAVE and FLEE
+   (ECL3.80 0x8E75: the party moved, CLEAR_BOX, a redraw, the script ends): the original's box is empty under EXIT, ours
+   kept the giants' page; 82's arrival (0x815F, CLEAR_BOX after the frozen monsters' page): the same. Talonius' Silver
+   Blades and Curse border.pas (read only): EclClearBox's frame redraw clears rows 1-22, the text rows too. Ours now
+   clears the text in games with `clear_box_redraws` (ecl_vm.gd CLEAR_BOX), after unseen text has typed out (as
+   PRINT_CLEAR). After: the giants' frames and 82's arrival equal; the Curse list as before (the gate).
+3. **The test build** (section 19 item 5): `test.blocks` + 80, 81, 82 (card "to the castle's gates"). areas.json: 3:80
+   and 3:82 The Ice Crevasses, 3:81 The Frost Giant Village (P218; unconfirmed).
+
+Not taken: the fights (the remorhaz, the kidnappers, the Black Circle, the village's rooms and king, the castle's
+guards, the dragons: Combat's), the random encounters on byte 0, the doors' BASH (a random count), the treasures, the
+pouch, 82's other events (the remorhaz at the teleporter, the hydras, the encounter menu, Oswulf with his staff), 96
+(66's ice stairs by 0x4AC2) and the castle past 82.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

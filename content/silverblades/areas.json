@@ -14,6 +14,8 @@
 		"2:66": {"name": "The Dungeon", "source": "docs/strategy/silver-blades.md (the Dungeon); ECL2.66 the stairs down from 65 (silver-blades-changes.md section 34)", "confirmed": false},
 		"2:68": {"name": "The Drider Base", "source": "docs/strategy/silver-blades.md (Sir Deric, the Drider Base); ECL2.68 YOU ARE ABOUT TO LEAVE THE COMPOUND. (silver-blades-changes.md section 34)", "confirmed": false},
 		"2:52": {"name": "The Temple of Tyr", "source": "docs/strategy/silver-blades.md (Derf at the Temple of Tyr); ECL2.52 YOU HAVE ENTERED AN OLD TEMPLE. (silver-blades-changes.md section 32)", "confirmed": false},
-		"3:80": {"name": "The Ice Crevasses", "source": "docs/strategy/silver-blades.md (the valley's areas); ECL3.80 by the Dungeon's stairs from 66: the glacier's ice, its frost giants, the kidnapped woman's tracks (silver-blades-changes.md section 35)", "confirmed": false}
+		"3:80": {"name": "The Ice Crevasses", "source": "docs/strategy/silver-blades.md (the valley's areas); ECL3.80 by the Dungeon's stairs from 66: the glacier's ice, its frost giants, the kidnapped woman's tracks (silver-blades-changes.md section 35)", "confirmed": false},
+		"3:81": {"name": "The Frost Giant Village", "source": "ECL3.81 YOU HAVE ENTERED A FROST GIANT VILLAGE BUILT INTO THE CREVASSE. (silver-blades-changes.md section 35)", "confirmed": false},
+		"3:82": {"name": "The Ice Crevasses", "source": "docs/strategy/silver-blades.md (the valley's areas); ECL3.82 the crevasse from the village to the castle's gates (silver-blades-changes.md section 35)", "confirmed": false}
 	}
 }
