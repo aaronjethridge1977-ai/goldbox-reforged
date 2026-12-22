@@ -224,6 +224,7 @@ const CH_CON_SAVES := CH_OWN + 0x5E    # (0x13E90, condition 12) the dwarf's and
 										# 0x61 table) to saves of kinds 0, 2 and 4 (Pool's 0x5A and 0x61 in one)
 const CH_DWARF_HIT := CH_OWN + 0x1A    # (0x115D0, condition 10) the dwarf's +1 to hit a target whose type flags
 										# (type_flags_at: Champions' record 0x13F) have 0x80 (goblins, hobgoblins, ogres)
+const CH_STENCH_HIT := CH_OWN + 0x76  # (0x14452, condition 10) -2 to hit a record; the ghast's stench (79) adds it to the ghast
 const CH_DWARF_DEF := CH_OWN + 0x2F    # (0x1218B, condition 16) the dwarf's -4 to be hit by an attacker whose type
 										# flags have 4 (the hill giant)
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
@@ -602,6 +603,9 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 		b += 1      # Champions' dwarf (its 26)
 	if target.has_affect(CH_DWARF_DEF) and type_flags(attacker) & 4:
 		b -= 4      # Champions' dwarf (its 47)
+	for a in attacker.affects:
+		if int(a.effect) == CH_STENCH_HIT:
+			b -= 2      # Champions' 118 (condition 10: 0x14452 takes 2 off DS:0x6B3B), each record (combat.gd _ghast_stench)
 	if race_hit_by_flags():
 		# Curse (Combat Chat 112; Talonius' Curse effhndlr.pas, read only): the dwarf's +1 (26) against type flag 4 and
 		# the gnome's (18) against flag 2, the attacker's condition 10; the target's condition 16: the dwarf's -4 (47)
