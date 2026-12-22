@@ -466,6 +466,7 @@ func start_round() -> void:
 ## Advances to the next combatant who can act; starts new rounds as needed.
 ## Returns their index, or -1 if the fight is over.
 func next_turn() -> int:
+	bozaks_explode()      # Champions: after each turn (GAME.OVR 0xAFA9), a spell's too
 	if handed_back >= 0:
 		var h := handed_back
 		handed_back = -1
@@ -537,6 +538,8 @@ func next_turn() -> int:
 			magic.silence_turn(active)     # first of the action-start handlers (Silence's aura too)
 		if magic and (c.who as PartyMember).has_affect(CombatSpells.EFFECT_COUGH):
 			magic.cough(active)      # its turn start's handlers (category 15, GAME.OVR 0x9AA3)
+		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 79):
+			_ghast_stench(active)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
 				and (c.who as PartyMember).has_affect(SpecialAffects.CURSE_CONFUSED):
 			if magic.confusion_turn(active):     # Curse's condition 21 (CombatSpells.confusion_turn)
@@ -1063,6 +1066,7 @@ func shoot(i: int, j: int) -> void:
 			a.ctr2 = 0
 			message.emit("%s SLAYS HELPLESS %s WITH ONE CRUEL BLOW" % [am.name, tm.name])
 			_hurt(j, tm.hp + 5)
+			bozaks_explode()
 			return
 	var how := " (FROM BEHIND)" if behind else ""
 	var volley := _single_volley(am)       # Curse: a single item's attacks all roll, then it goes (below)
@@ -1552,6 +1556,11 @@ func _routine_fall(j: int) -> void:
 ## unconscious, else unconscious with HP -> okay; DS:0x443B, a member running and none okay, takes only the first;
 ## Jeremy's P89, Combat Chat 46, DOSBox: RHIANNON unconscious at 5 HP before the Slums' orcs, OKAY at the fight's end).
 func finish() -> void:
+	# Champions' baazes' weapons go back to their owners (GAME.OVR 0x7B5D at the fight's end 0x7C66).
+	for hw in held_weapons:
+		(hw[0] as PartyMember).items.append(hw[1])
+		(hw[0] as PartyMember).recalculate(types)
+	held_weapons = []
 	# Who the won fight's experience goes to, taken before the fixes below: the original's award (GAME.OVR 0x58D3,
 	# divisor 0x58A0) runs before them (0x5B9B, then 0x5BB5) and pays each party member still in the fight (record
 	# +0x10D, cleared when a figure falls, START.EXE 0xBA:0x2E81, or runs, and set again only by a revival 0x2C792)
@@ -2264,6 +2273,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 			a.ctr2 = 0
 			message.emit("%s SLAYS HELPLESS %s WITH ONE CRUEL BLOW" % [am.name, tm.name])
 			_hurt(j, tm.hp + 5)
+			bozaks_explode()
 			return
 	if magic and magic.speed_armour(tm):
 		t["speed_ac"] = true
@@ -2342,6 +2352,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		# turn for this round (GAME.OVR 0x142AB ends the attacker's turn, 0xBA:0x2637; lab:
 		# Thrender, on guard, struck a goblin and didn't act again that round).
 		_spend_turn(i)
+	bozaks_explode()
 
 
 ## The sweep (GAME.OVR 0x1367D, "<NAME> SWEEPS"), tried before every blow at an adjacent
@@ -4155,6 +4166,105 @@ func _went_down(j: int) -> void:
 		tm.status = PartyMember.STATUS_RUNNING      # 0x1151A
 		t.fled = true
 		message.emit("%s TURNS GASEOUS AND ESCAPES" % tm.name)
+	if tm.has_affect(SpecialAffects.CH_OWN + 68) and not t.get("exploding", false):
+		# Champions' bozak (its own 68, condition 13; GAME.OVR 0x12B7F; code only): marked (record byte 0x188 = 10) and
+		# queued (DS:0x6B41, at most 20) to explode after the attack, spell or turn (bozaks_explode).
+		t.exploding = true
+		if bozak_queue.size() < 20:
+			bozak_queue.append(j)
+	if tm.has_affect(SpecialAffects.CH_OWN + 67):
+		_baaz_grip(j)
+
+
+## Champions' baaz (its own 67, condition 13: as it goes down; GAME.OVR 0x129AD; code only): a d20 drawn first; then
+## the figure whose turn it is (DS:0x6096) loses its readied weapon when the d20 is at least its DEX - 3 (record byte
+## 0x17), the fall wasn't a spell's (DS:0x6B33, the spell going off) nor a bozak's blast (DS:0x6B96), the weapon isn't
+## cursed (item byte 0x36) and the baaz stands beside it (0x38E2E: the near list's distance / 2 = 1): "<NAME> LOSES HIS
+## WEAPON", the weapon put away (0x28C12), taken from its items and held (the list DS:0x609E) until the fight's end,
+## when it goes back among the owner's items (0x7B5D from the end 0x7C66, won or lost). A Spiritual Hammer (type 6,
+## byte 0x31 121) gets the line and stays. Not built: a launcher's ammunition (0x11F91 asks 0x396B7 first).
+var held_weapons: Array = []      # [PartyMember, GameItem] the baazes took (finish gives them back)
+var bozak_queue: Array[int] = []  # Champions' fallen bozaks waiting to explode (DS:0x6B41, count DS:0x6B95)
+var exploding_now := false        # DS:0x6B96
+
+
+## Champions' bozaks explode (GAME.OVR 0x36320, called after each attack 0x16675, a spell's targets 0x1264F and each
+## turn 0xAFA9; code only): each queued one in turn "<NAME> EXPLODES.", and every figure beside it (the near list of
+## reach 1, any side, nearest first) that isn't an exploding bozak itself takes 1d6, no save (the damage routine with
+## type 0); then the bozak is dead and gone from the field (byte 0x188 = 6, 0x40118). While they explode a baaz's grip
+## is off (DS:0x6B96).
+func bozaks_explode() -> void:
+	if bozak_queue.is_empty():
+		return
+	exploding_now = true
+	while not bozak_queue.is_empty():
+		var b: int = bozak_queue.pop_front()    # the loop reads the count afresh: a bozak its blast fells explodes too
+		var bt: Dictionary = combatants[b]
+		message.emit("%s EXPLODES." % bt.who.name)
+		var near: Array[int] = []
+		for k in combatants.size():
+			if k == b or combatants[k].down or combatants[k].get("exploding", false):
+				continue
+			if range_of(bt, combatants[k]) > 1 or clear_line(bt, combatants[k]).y != 1:
+				continue
+			near.append(k)
+		_by_distance(bt, near, true)
+		for k in near:
+			if combatants[k].down:
+				continue
+			var dmg := roll(1, 6, "bozak blast")
+			_routine_line(k, SpecialAffects.damage_words(combatants[k].who.name, dmg, 0))
+			hurt(k, dmg, 0)
+		bt.exploding = false
+		(bt.who as PartyMember).status = PartyMember.STATUS_DEAD
+	exploding_now = false
+
+
+## Champions' ghast (its own 79, condition 15: its turn's start; GAME.OVR 0x13747): "<NAME> EMITS AN EVIL STENCH" each
+## turn, then each figure of the other side beside it (the near list of reach 1, nearest first) that fails a save vs
+## spells (type 4, +0) and hasn't 118: "<NAME> IS AFFECTED", and a 118 record (-2 to hit, strength 0xFF, no time) is
+## added, but to the ghast itself (0x13852 pushes the handler's own figure), so the victim stays unmarked and is affected
+## again each turn while the ghast's to-hit drops 2 a record. DOSBox (Jelek F14, the Player's save E, the party on GUARD;
+## lab combat190/e2/kw2.log): MYSELLIA / IS AFFECTED at three of the ghast's turns, SIR LOIN once; the EMITS line, shown
+## without a pause (0x37E29 with 0), wasn't caught by the lab's watch.
+func _ghast_stench(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	message.emit("%s EMITS AN EVIL STENCH" % c.who.name)
+	var near: Array[int] = []
+	for k in combatants.size():
+		if k != i and not combatants[k].down and range_of(c, combatants[k]) <= 1 \
+				and clear_line(c, combatants[k]).y == 1:
+			near.append(k)
+	_by_distance(c, near, true)
+	for k in near:
+		var tm: PartyMember = combatants[k].who
+		if combatants[k].team == c.team or _save(tm, 4, 0) or tm.has_affect(SpecialAffects.CH_STENCH_HIT):
+			continue
+		message.emit("%s IS AFFECTED" % tm.name)
+		(c.who as PartyMember).affects.append({"effect": SpecialAffects.CH_STENCH_HIT, "spell": 0, "minutes": 0,
+				"value": 255})
+
+
+func _baaz_grip(j: int) -> void:
+	var d20 := roll(1, 20, "baaz grip")
+	var i := active
+	if i < 0 or i >= combatants.size() or i == j or types == null:
+		return
+	var am: PartyMember = combatants[i].who
+	var w: GameItem = am.readied_weapon(types)
+	if am.stats[3] - 3 > d20 or (magic != null and magic._resolving != 0) or exploding_now or w == null:
+		return
+	if w.cursed:
+		return
+	if range_of(combatants[i], combatants[j]) != 1:
+		return
+	message.emit("%s LOSES HIS WEAPON" % am.name)
+	if w.type == 6 and w.raw.size() > 0x31 and w.raw[0x31] == 121:
+		return
+	_put_away(i, w)
+	am.items.erase(w)
+	am.recalculate(types)
+	held_weapons.append([am, w])
 
 
 ## Turns `j` to stone (status 7), as the original's kill routine (0xECB3) does.
