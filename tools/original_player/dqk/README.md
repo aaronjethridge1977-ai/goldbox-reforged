@@ -13,6 +13,12 @@ Lab copies run from `~/gbr/player_lab/p470` (paths inside point there; DOSBox on
   `fonread.py`, which matches the game's GAME.FON glyphs: tesseract can't read the magenta digits).
 - `go.py FACING MOVES`: walk by compass letters, reads x,y (fonread) and any text; stops on a menu change or a wall.
 
+- `qgeo.py BLOCK X0 Y0 [X1 Y1 | sq X,Y ...]` (Player 471): DQK's GEO.GLB (DISK3) read like DKK's GEO: a block is
+  width, height, 6 bytes, then four width x height arrays (walls N/E nibbles, walls S/W nibbles, the square's info
+  byte (& 63 = its event id), door bits); a route by BFS, the reachable map with event ids, or one square's walls.
+  **The area's block is LOAD_AREA_MAP's 2nd number** (the Draconian Caves: `LOAD_AREA_MAP 10, 2` -> block 2, 28 x 28;
+  matched against the in-game AREA map and walked).
+
 **A skip by edit (card 17):** read the event in the block (glbecl), set its vars to what a win writes (`--var`), add the
 XP (`--xp`, the per-member share the win would give; the fight's XP isn't in the script: estimate it from the
 monsters or a won save), test with ftest.sh (the fight must not come; a control without the edit must bring it).
@@ -20,3 +26,12 @@ monsters or a won save), test with ftest.sh (the fight must not come; a control 
 **Caergoth's dragons (block 3, seen):** on-move counts steps in [00A1] while [00A0] = 1; step 3 the omen (8B0C),
 step 6 the dragons (8B54, writes [001B] = 99). A win leaves [00A0] 0, [00A1] 6, [001B] 99 (bytes 159, 160, 26);
 3157 XP each (3472 with the bonus).
+
+**Names are found case-blind** (Player 471): LUNA's record holds `luna tick ` in lower case. Captain Daenor (NPC) is
+not in NAMES: his name at byte 482 is a script variable, not his record.
+
+**The Draconian Caves (block 6; GEO block 2), Player 471:** Crysia's room (loc 4, on-move 8D26) runs while [00A8] = 0;
+a win writes [002E] 0, [00BF] 2, [00A8] 1, [00C8] (AD5D), [00E9] 1 (loc 8's Crysia event tests [00E9] = 1). The
+skip set [00A8] = 1 and [00E9] = 1 (bytes 167, 232); walking into 8,17 then brought no fight. Event ids on the GEO:
+6 = loc 4 (8,17), 7 = loc 5 (5,20; SEARCH on, from 5,19), 12 = loc 8 (5,15), 11 = loc 7 (1,19, from 2,19),
+40 = loc 18 (0,19), 43 = the mouth (11,27).
