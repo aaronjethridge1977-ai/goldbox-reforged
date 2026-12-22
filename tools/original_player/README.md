@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 468 (2026-12-22): Death Knights: Lord Soth passed by edit, the Rod, the game's end
+
+- Lab `~/gbr/player_lab/p468` (p467's, sed p467 and player_467, chmod; `dk/`, `dk2/`, `dk3/`, `saves/` copied).
+- **Monster XP in DKK (GAME.OVR 0x4CED, read in the disassembly):** each foe (side +0xC9 = 1) whose status +0xC7 is not 0
+  (OK) or 3 (fled) adds **word +0x6D + byte +0x6C x byte +0x6F**; coins and gems/jewellery (x250, x2200) after; the sum
+  divided among the sharers. Checked on Player 445's wolf fight: 4 SKEL 4,000 + 7 WIGHT 645 (the turned one fled) + WOLF
+  4,500 = 25,015 / 6 = 4,169 each, as seen. **The share (0x4F16):** class +0x21: cleric 0 (WIS +0x15 > 14), fighter 2
+  (STR +0x11 > 15), paladin 3, ranger 4, mage 5 (INT +0x13 > 15), thief 6 (DEX +0x17 > 15) get +10%; 8, 10-14, 16 half;
+  9, 15 a third; knight 7 none. `p468/xpgive.py SHARE [go]` gives a share that way. (Player 445's wolf XP left out the
+  10%: 416 each short on all but SIR; not mended.)
+- **Durfey's XP by edit** (the Lead, 08:06): UNDEAD DURFEY 2,780 + 4 SPECTRE 2,000 + 2 IRON GOLEM 14,550 = 39,880 / 6 =
+  6,646 (7,310 with the 10%). **Soth's fight's XP:** SOTH 4,644 + 4 DEATH KNIGHT 5,000 + 5 IRON GOLEM 14,550 = 97,394 / 6
+  = 16,232 (17,855). AXEL 1,376,504 -> 1,401,669; SIR 1,311,070 -> 1,333,948.
+- **Killing the foes in memory doesn't win** (tried twice, reloaded): HP 0 and status 6 (gone) or 5 (dead) at BOO's
+  first turn: the round ran out and the game said THE MONSTERS REJOICE FOR THE PARTY HAS BEEN DESTROYED (back to the
+  title). Status alone isn't how the fight's end is judged. Don't use it to pass a fight.
+- **Soth passed by ECL edit** (`p468/sothedit.py`): ECL 98 found in memory by its ECL3.DAX bytes (record 98, a 2-byte
+  header: address A at offset A - 0x8000 + 2; lin 49EFE this boot); at 8D4A `1c 0b 00 4e` (CLEAR_MON, LOAD_MON 78..)
+  -> `01 01 71 8d` (GOTO 8D71), memory only. Step N from 12,7: Soth's speech, then the Rod question.
+- **The ending** (`p468/ending_screens.txt`): ROD YES (the whirlpool, Soth pulled in: "KITIARA, HELP ME!"); Lenore's
+  question YES (she struggles: "YOU ARE DEALING WITH KITIARA"); 9014: the Rod explodes ("THAT FOOL SEBAS LIED TO ME"),
+  sucked into the maelstrom; NEW_ECL 48: the outpost's knight on duty, the Knights' Council (Sturm re-interred,
+  Ariela's treachery, Kitiara gone, "WE HAVE HOPEFULLY SEEN THE LAST OF THE DEATH KNIGHTS OF KRYNN"), then free play
+  at 2,1 E. **Death Knights of Krynn finished.**
+- Saves: slot H `p468/saves/H_soth_door_xp468` (the door, XP added, before the edit); slot I `p468/saves/I_dkk_won468`
+  (after the ending, the outpost). No difference needing a code change. DOSBox :97 pid 1919572.
+
 ## Player 467 (2026-12-22): Death Knights: Lord Soth try 2 lost; defeat report to the Lead
 
 - Lab `~/gbr/player_lab/p467` (p466's, sed p466 and player_466; `dk/`, `dk2/`, `dk3/`, `saves/` copied). `p467/fx.py`: each

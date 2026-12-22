@@ -184,3 +184,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T07:30:46-05:00	player_466	deathknights	edit	durfey-11-11	P466 [4C03]=1 [4C02]=3, no XP (card 17)	49
 2026-12-22T07:40:25-05:00	player_466	deathknights	lost	lord-soth	P466 try 1: two foe Fireballs round 1, LUNA+MOONSHINE down	49
 2026-12-22T08:03:13-05:00	player_467	deathknights	lost	soth	try 2: 4 foe Fireballs in rounds 1-2; SIR, LUNA, BAND down; 2nd loss, stop (card 17)	49
+2026-12-22T08:19:14-05:00	player_468	deathknights	edit	Durfey XP	6,646 a share by edit (fight-card 14/17)	49
+2026-12-22T08:19:14-05:00	player_468	deathknights	edit	Lord Soth	passed by ECL edit 8D4A->GOTO 8D71; 16,232 a share	49
+2026-12-22T08:19:14-05:00	player_468	deathknights	game-done	Dargaard Keep	Rod YES, Lenore YES, the Council's ending; slot I I_dkk_won468	49
