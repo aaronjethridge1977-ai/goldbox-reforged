@@ -98,3 +98,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T20:59:48-05:00	p443	deathknights	won	pit_random_undead_dragons2	2 undead dragons at 3,14	44
 2026-12-21T21:10:55-05:00	p443	deathknights	lost	pit_dread_wolf	try 1: SIR LOIN down (dying); fireballs wasted on MR skels; reloaded I	44
 2026-12-21T21:10:55-05:00	p443	deathknights	reload	pit_dread_wolf	slot I, 3,14	44
+2026-12-21T21:47:38-05:00	p445	deathknights	reload	pit route	kroute walked through the courtyard 6,8 (event 26 fired early); reloaded H	44
+2026-12-21T21:47:38-05:00	p445	deathknights	done	pit altar 9,7	treasure only (no fight): plate +3, shield +2, 2 scrolls, 800 steel, 5 gems, 3 jewelry; slot I	44
+2026-12-21T21:54:34-05:00	p445	deathknights	won	pit undead dragon patrol 1,7	2 undead dragons, both Fireballs @33,19, 1 round	44
+2026-12-21T21:54:34-05:00	p445	deathknights	done	pit Spark 2,9	INTERROGATE then FREE DRAGON	44
+2026-12-21T21:54:34-05:00	p445	deathknights	done	pit Sir Karl's walk 21-24	texts only; [4C7F]=15	44
+2026-12-21T21:54:34-05:00	p445	deathknights	edit	pit Dread Wolf XP	+69,169 XP each by save edit (rec 0x62), Jeremy's rule via Lead; slot G	44

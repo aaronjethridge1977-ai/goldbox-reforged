@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 445 (2026-12-21): Death Knights: the Dragon Pit: the altar, Spark freed, Sir Karl's walk; the wolf's XP by edit
+
+- Lab `~/gbr/player_lab/p445` (p444's, sed). DOSBox :97 rebooted once for a reload: **pid 2292152** (`p445/boot.py h`,
+  `d`, `h`, Down x5, Return). `p445/party.py` and `to.sh`'s name lookup read Champions' layout (wrong on DKK): at camp,
+  `p445/allkit.sh` (VIEW ITEMS of each member in turn) and plain Up/Down; camp order AXEL DURFEY SIR BOO LUNA MOONSHINE BAND.
+- **kroute's route from 3,10 to 8,7 crossed the courtyard 6,8 and fired event 26 (the death dragon) out of order**:
+  reloaded H. `p445/kroute.py` now takes `BAN="6,8"` (squares never entered). **The altar is 9,7/10,7** (info 9), not 7,7.
+- **Altar (event 9): treasure only, no fight** (CLEAR_MON, TREASURE, COMBAT with no monsters): PLATE MAIL (+3),
+  SHIELD (+2), CLER SCROLL 3, WHITE MU SCROLL, 800 steel, 5 gems, 3 jewelry (AXEL took all). AXEL readied plate and shield
+  (AC -4 -> -7; a readied armour must be readied off before another takes), dropped his plain plate (move 3 -> 9); his
+  SHIELD +1 to SIR (AC -6 -> -7; SIR dropped 20 arrows for room). Slot I `I_pit_altar_taken`.
+- **Undead dragon patrol (corridor 31, at 1,7):** 2 UNDEAD DRAGONs (80 HP, AC 0): both `FIREBALL@AT:33,19` (37, 41, 20),
+  AXEL and SIR finished them in round 1. Log `p445/r1/f.log`.
+- **Spark (2,9): INTERROGATE ("Sir Karl is just east... go south and double-back"), then FREE DRAGON**: "he sails off to
+  the south" ([4C80] = 7).
+- **Sir Karl's walk:** events 21-23 (10,11, 8,11, 6,11) only set flags; 24 (4,12) is Karl's text; [4C7F] = 15.
+- **The rope bridge (event 30, 12,6) is strung from the east side**, reached past the courtyard and the lair; from the west
+  only the precipice (event 2, 12,4: Maya) is reachable. So the order on: the courtyard (6,8), the lair (11,8), the bridge.
+- **The Dread Wolf's XP by save edit** (Jeremy's rule via the Lead, 21:5x: a fight passed by edit gets its XP too):
+  `p445/xpadd.py 69169` (DKK's record: **XP at 0x62**, 4 bytes; records walked from DS:0xA2C6, next at 0xB9): +65,000
+  (GIVE_EXP, each) + 4,169 (the fight) each; AXEL's VIEW shows 727,003. The prime-requisite 10% not added.
+  **Slot G `G_pit_4_12_rested_xp`** (camp 4,12, rested): the next run's start.
+- **The Lead's Mace question:** all seven kits read (camp VIEW ITEMS): **no Mace of Disruption on anyone**; MOONSHINE
+  carries a plain MACE (unreadied).
+- No difference needing a code change. No deaths; one reload (the route).
+
 ## Player 444 (2026-12-21): Death Knights: the Dread Wolf (3,10) try 2 lost (won, but a death and a drain); passed by save edit (card 17)
 
 - Lab `~/gbr/player_lab/p444` (p443's, sed). DOSBox :97 rebooted twice for loads (`p444/boot.py j`, `d`, `j`, Down x5,
