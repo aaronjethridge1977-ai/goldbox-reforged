@@ -551,6 +551,13 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 		_t(6 if m.stats[i] < 10 else 5, 9 + i, str(m.stats[i]), G)
 		if i == 0 and m.stats[0] == 18 and m.strength_exceptional > 0:
 			_t(7, 9, "(%02d)" % (m.strength_exceptional % 100), G)
+		# Main chat 276, Champions (game.json sheet changed_mark; DOSBox: AXEL GREASE's STR 21 over a base of 18): a *
+		# where the current value differs from the game record's base (pairs from 0x10), or STR's exceptional from its
+		# max (0x1D).
+		var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		if bool(sheet.get("changed_mark", false)) and g.size() > 0x1D and (m.stats[i] != g[0x10 + 2 * i] \
+				or (i == 0 and m.strength_exceptional != g[0x1D])):
+			_t(12, 9 + i, "*", G)
 	# DROP / TRADE's coin pick (DropMoneyMenu): the same lines, 18 wide from column 20, as a vertical menu, the lit one
 	# inverse (not filmed in Silver Blades; Curse's lit coin is inverse, DOSBox main chat 198).
 	var held := coins_held(m)
