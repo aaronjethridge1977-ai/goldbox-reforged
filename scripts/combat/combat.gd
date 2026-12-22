@@ -356,6 +356,7 @@ func _end_round() -> void:
 		if not GameData.game().get("curse_stink", false):
 			magic.cloud_round()
 		magic.killcloud_round()  # Curse's Cloudkill (EndOfRound: every figure)
+	acid_round()     # Champions' kapaks' pools (0x34D6E in the round's end pass, after the cloud's part)
 	# Curse's end test (combat.pas EndOfRound, after the round's effects): the counter (the rounds played) at the limit.
 	if _no_blow_rounds() > 0 and round_no >= blow_limit:
 		time_up = true
@@ -1561,6 +1562,7 @@ func finish() -> void:
 		(hw[0] as PartyMember).items.append(hw[1])
 		(hw[0] as PartyMember).recalculate(types)
 	held_weapons = []
+	acid_pools = []
 	# Who the won fight's experience goes to, taken before the fixes below: the original's award (GAME.OVR 0x58D3,
 	# divisor 0x58A0) runs before them (0x5B9B, then 0x5BB5) and pays each party member still in the fight (record
 	# +0x10D, cleared when a figure falls, START.EXE 0xBA:0x2E81, or runs, and set again only by a revival 0x2C792)
@@ -1956,6 +1958,7 @@ func step(dir: int) -> String:
 		if not was_sick and c.who.has_affect(CombatSpells.EFFECT_HELPLESS) and (c.team == 1 or c.get("quick", false)):
 			c.sick_stop = true
 		magic.killcloud_check(active)     # and Curse's Cloudkill (ConsiderTerrainEffects after the step)
+	acid_check(active)     # Champions' kapaks' pools (0x34D6E after the step: 0xBDE2, 0xD256)
 	return "moved"
 
 
@@ -3506,6 +3509,8 @@ func _can_step(c: Dictionary, dir: int) -> bool:
 			return false
 		if magic.killcloud_balks(c.who, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1))), bool(c.get("turned_undead", false))):
 			return false
+	if ai_balks_acid(c, cells_at(c.cell + DIRS[dir], int(c.get("fp", 1)))):
+		return false
 	# Curse's computer step needs its cost under the movement left, not equal (Talonius' Curse v1.3 combatai.pas
 	# AiCanStep, read only; Combat Chat 92, h5's draws 572-574: a minotaur stopped where ours took two more steps).
 	if GameData.game().get("step_cost_under", false):
@@ -4299,6 +4304,8 @@ func _went_down(j: int) -> void:
 			bozak_queue.append(j)
 	if tm.has_affect(SpecialAffects.CH_OWN + 67):
 		_baaz_grip(j)
+	if tm.has_affect(SpecialAffects.CH_OWN + 70):
+		_kapak_pool(j)
 
 
 ## Champions' baaz (its own 67, condition 13: as it goes down; GAME.OVR 0x129AD; code only): a d20 drawn first; then
@@ -4316,7 +4323,7 @@ var exploding_now := false        # DS:0x6B96
 ## Champions' bozaks explode (GAME.OVR 0x36320, called after each attack 0x16675, a spell's targets 0x1264F and each
 ## turn 0xAFA9; code only): each queued one in turn "<NAME> EXPLODES.", and every figure beside it (the near list of
 ## reach 1, any side, nearest first) that isn't an exploding bozak itself takes 1d6, no save (the damage routine with
-## type 0); then the bozak is dead and gone from the field (byte 0x188 = 6, 0x40118). While they explode a baaz's grip
+## type 0; the routine clears DS:0x6B31 first, 0x3632B, so the line ends FROM MAGIC: Combat 191); then the bozak is dead and gone from the field (byte 0x188 = 6, 0x40118). While they explode a baaz's grip
 ## is off (DS:0x6B96).
 func bozaks_explode() -> void:
 	if bozak_queue.is_empty():
@@ -4338,7 +4345,7 @@ func bozaks_explode() -> void:
 			if combatants[k].down:
 				continue
 			var dmg := roll(1, 6, "bozak blast")
-			_routine_line(k, SpecialAffects.damage_words(combatants[k].who.name, dmg, 0))
+			_routine_line(k, SpecialAffects.damage_words(combatants[k].who.name, dmg, SpecialAffects.MAGIC))
 			hurt(k, dmg, 0)
 		bt.exploding = false
 		(bt.who as PartyMember).status = PartyMember.STATUS_DEAD
@@ -4368,6 +4375,118 @@ func _ghast_stench(i: int) -> void:
 		message.emit("%s IS AFFECTED" % tm.name)
 		(c.who as PartyMember).affects.append({"effect": SpecialAffects.CH_STENCH_HIT, "spell": 0, "minutes": 0,
 				"value": 255})
+
+
+## Champions' kapak (its own 70, condition 13: as it goes down; GAME.OVR 0x12C1F; code only): a pool record on the list
+## DS:0x7119 (30 bytes: the kapak, its square, the ground under it, its number among this kapak's pools), a d6 drawn for
+## its clock, effect 80 on the kapak for that many rounds (power the pool's number, its end handler on: 0x35230), the
+## square's ground made 0x1D (under a Stinking Cloud the ground kept is the cloud's), "<NAME> DISSOLVES INTO ACID!". Any
+## figure standing on a 0x1D square takes 1d6 through the damage routine, no save (0x34D6E after the cloud's part:
+## after each step and in the round's end pass, flag or not), worded FROM MAGIC (DS:0x6B31 is 0: the bozaks' routine
+## 0x36320 clears it at every attack and turn). When 80 runs out (0x13895): "THE ACID DRAINS AWAY..", the ground back,
+## then every cloud square and every other pool drawn again. The computer won't step onto a pool (ai_balks_acid).
+var acid_pools: Array = []        # {"by": PartyMember, "n": int, "cell": Vector2i, "under": int}
+static var ACID_GROUND := 37      # ground 0x1D's picture (Battlefield.picture "acid")
+const CH_ACID_CLOCK := SpecialAffects.CH_OWN + 80
+
+
+func _kapak_pool(j: int) -> void:
+	var t: Dictionary = combatants[j]
+	var tm: PartyMember = t.who
+	if field == null:
+		return
+	var n := 0
+	for pl in acid_pools:
+		if pl.by == tm:
+			n += 1
+	var rounds := roll(1, 6, "acid pool")
+	tm.affects.append({"effect": CH_ACID_CLOCK, "spell": 0, "minutes": rounds, "value": n, "end": 1})
+	var p: Vector2i = t.cell
+	ACID_GROUND = Battlefield.picture("acid", 37)
+	var under := field.tile(p.x, p.y)
+	if magic and under == CombatSpells.CLOUD_GROUND:
+		for o in magic.clouds:
+			var k: int = (o.cells as Array).find(p)
+			if k >= 0:
+				under = int(o.under[k])
+	acid_pools.append({"by": tm, "n": n, "cell": p, "under": under})
+	field.cells[p.y * Battlefield.WIDTH + p.x] = ACID_GROUND
+	message.emit("%s DISSOLVES INTO ACID!" % tm.name)
+
+
+## The pools whose kapak's clock ran out drain (after the round's clocks: CombatSpells.tick).
+func acid_time() -> void:
+	if acid_pools.is_empty():
+		return
+	var keep: Array = []
+	var gone: Array = []
+	for pl in acid_pools:
+		var on := false
+		for a in (pl.by as PartyMember).affects:
+			if int(a.effect) == CH_ACID_CLOCK and int(a.value) == int(pl.n):
+				on = true
+		if on:
+			keep.append(pl)
+		else:
+			gone.append(pl)
+	acid_pools = keep
+	for pl in gone:
+		message.emit("THE ACID DRAINS AWAY..")
+		var p: Vector2i = pl.cell
+		field.cells[p.y * Battlefield.WIDTH + p.x] = int(pl.under)
+		if magic:
+			for o in magic.clouds:
+				for q in o.cells:
+					field.cells[q.y * Battlefield.WIDTH + q.x] = CombatSpells.CLOUD_GROUND
+		for o in acid_pools:
+			field.cells[o.cell.y * Battlefield.WIDTH + o.cell.x] = ACID_GROUND
+
+
+## Figure j on a pool (0x3FFAD's acid flag: any of its squares on ground 0x1D) takes 1d6.
+func acid_check(j: int) -> void:
+	if acid_pools.is_empty() or field == null:
+		return
+	var e: Dictionary = combatants[j]
+	if e.down:
+		return
+	var inside := false
+	for p in cells(e):
+		if field.tile(p.x, p.y) == ACID_GROUND:
+			inside = true
+	if not inside:
+		return
+	var dmg := roll(1, 6, "acid pool")
+	_routine_line(j, SpecialAffects.damage_words(e.who.name, dmg, SpecialAffects.MAGIC))
+	hurt(j, dmg, 0)
+
+
+## The round's end pass (0xB8EB: each figure in the list): the pools.
+func acid_round() -> void:
+	if acid_pools.is_empty():
+		return
+	for j in combatants.size():
+		acid_check(j)
+
+
+## Would the computer balk at a step onto `cells` (Champions' AiCanStep, GAME.OVR 0xCDF8): a pool square costs the
+## movement left + 1 unless the mover's level (record 0xD6, ours 0x73, signed) is 7 or more, it holds Champions' 99
+## (Pool's 0x6F) or it is turned.
+func ai_balks_acid(c: Dictionary, at: Array) -> bool:
+	if acid_pools.is_empty() or field == null:
+		return false
+	var on := false
+	for p in at:
+		if field.tile(p.x, p.y) == ACID_GROUND:
+			on = true
+	if not on:
+		return false
+	var m: PartyMember = c.who
+	var lvl: int = m.raw[0x73] if m.raw.size() > 0x73 else 0
+	if lvl >= 128:
+		lvl -= 256
+	if lvl >= 7 or m.has_affect(SpecialAffects.own_id(99)) or bool(c.get("turned_undead", false)):
+		return false
+	return true
 
 
 func _baaz_grip(j: int) -> void:
