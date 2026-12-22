@@ -191,6 +191,11 @@ var _lingering: Array[int] = []
 var _last_hurt := -1     # the figure whose effect line was shown last (its fall, if any, comes next)
 var _skulls: Array[int] = []    # a spell's missile, flown after its "CASTS A SPELL" (P16)
 var _box_off := false
+## A member's own MOVE after a step: no box. The box is drawn only by the menu's view (DisplayMapViewCentered with the
+## cursor on); a step draws the view again without it (Talonius' Pool v1.3 and Curse cbtmap.pas, read only). DOSBox,
+## Combat 205 (main's sg042): DORN boxed at his menu and in MOVE before a step (w00, x00-x10), no box after his step
+## (y00-y10); ours kept the box on the mover all through MOVE.
+var _move_stepped := false
 var _move_label := ""
 var _moves_after_step := 0    # the figure's moves (half-moves) at its turn's start or after its last step: the label before GUARDING
 var _turn_weapon_of := -1   # paced: the figure whose turn began, and its weapon line then
@@ -639,7 +644,15 @@ func _draw_original(field: Image) -> void:
 		g.text(33, 3, str(hp_shown), GameScreen.YELLOW if hp_shown < m.hp_max else GameScreen.GREEN)
 		# Boots of Speed's AC stays in the record from a blow at the bearer until it is worked out again (its turn, its
 		# own attack): the panel shows it (Combat 175's s2.log 4.64: GARRET AC -5, his sheet's -3).
-		g.text(23, 5, "AC %d" % (m.ac - (2 if e.get("speed_ac", false) else 0)), GameScreen.GREEN)
+		var ac_shown: int = m.ac - (2 if e.get("speed_ac", false) else 0)
+		if m.has_affect(CombatSpells.EFFECT_COUGH):
+			# The cough's handler sets the record's AC to its rear AC made 2 worse and draws the panel again with it
+			# (Talonius' Pool v1.3 effhndlr.pas EffStinkCough, read only; DOSBox, Combat 205: LIRA AC -2, STARTS TO
+			# COUGH as she stepped into ELWEN's cloud, then AC 6, lab combat205/q03, q05). Ours drew her front AC.
+			ac_shown = mini(m.rear_ac + 2, 10)
+		if _step_label >= 0 and sel == _combat.active:
+			ac_shown = _step_ac      # the panel isn't drawn again under the step's own lines (see _hold_step_lines)
+		g.text(23, 5, "AC %d" % ac_shown, GameScreen.GREEN)
 		var wn := _weapon_text(m)
 		if paced() and _turn_weapon_of == sel and e.get("quick", false):
 			# A computer-run turn's panel is drawn once as the turn starts: the original keeps
@@ -788,6 +801,9 @@ func _draw_original(field: Image) -> void:
 		g.forget_menu(24)
 		if _move_label != "":
 			g.text(0, 24, _move_label, GameScreen.GREEN)
+	elif _combat != null and _step_label >= 0:
+		g.forget_menu(24)      # a hand step's cloud lines: the label as it was before the step (see _hold_step_lines)
+		g.text(0, 24, "MOVE/ATTACK, MOVE LEFT = %d" % (_step_label / 2), GameScreen.GREEN)
 	elif _combat != null and _cmode == "speed":
 		var prompt := "GAMESPEED (%d) :" % CampScreen.speed
 		g.text(0, 24, prompt, MAGENTA)
@@ -3218,6 +3234,32 @@ var _kept_team := 0     # the kept panel's side (its name's colour)
 var _panel_kept := false
 var _kept_state := ""
 var _kept_hp := 0
+## A hand step's cloud lines (P237): the movement before the step for row 24's label (-1: none) and the AC the panel had.
+var _step_label := -1
+var _step_ac := 0
+
+
+## A member's own step into a Stinking Cloud: STARTS TO COUGH or CHOKES AND GAGS FROM NAUSEA shows under his panel as it
+## was before the step (no "(HELPLESS)", the old AC) and row 24 keeps MOVE LEFT as it was before the step; then the
+## panel is drawn again (the cough's AC) and the MOVE loop goes on, or the turn ends (Talonius' Pool v1.3 combat.pas
+## MoveMenu: the label is printed at the loop's top, ConsiderStinkingCloud's line comes before the cough handler's
+## redraw; read only. DOSBox, Combat 205, main's sg042 with ELWEN's cloud: q03 LIRA AC -2 / STARTS TO COUGH / MOVE
+## LEFT = 6, q05 AC 6 / MOVE LEFT = 5; r03 CHOKES AND GAGS FROM NAUSEA / MOVE LEFT = 6, r04 DORN's menu). Ours drew
+## the new count, LIRA's menu and "(HELPLESS)" under the line.
+func _hold_step_lines(me: int, moves_before: int, state_before: String, ac_before: int) -> void:
+	_step_label = moves_before
+	_step_ac = ac_before
+	_kept_state = state_before
+	_kept_hp = (_combatants[me].who as PartyMember).hp
+	_kept_team = int(_combatants[me].team)
+	_panel_kept = true
+	_refresh()
+	await messages_shown
+	_step_label = -1
+	if _selected == me:
+		_panel_kept = false
+		_panel_msgs.clear()
+	_refresh()
 
 
 ## The panel's status line for combatant `e` (START.EXE 0x16A0, see _draw_original).
@@ -3470,6 +3512,7 @@ func _refresh() -> void:
 		var icon: Image = e.icon
 		var at: Vector2i = (e.cell - _view) * CELL
 		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
+				and not (_cmode == "move" and _move_stepped) \
 				and not _asking_flame and not _asking_flame_abort:
 			_bevel(img, at)
 		if i == _posed:
@@ -3835,6 +3878,11 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 			var shown_before := _message_count
 			var weapon_before: GameItem = (_combatants[me].who as PartyMember).weapon
 			var up_before := _standing()
+			var mover: PartyMember = _combatants[me].who
+			var cloud_before: bool = mover.has_affect(CombatSpells.EFFECT_COUGH) or mover.has_affect(CombatSpells.EFFECT_HELPLESS)
+			var moves_before: int = _combatants[me].moves
+			var state_before := _panel_state(_combatants[me], false)
+			var ac_before: int = mover.ac - (2 if _combatants[me].get("speed_ac", false) else 0)
 			var what := _combat.step(_STEP_KEYS[key])
 			if what == "edge":
 				_asking_flee = true
@@ -3851,6 +3899,7 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 			_note_falls(up_before)
 			if what == "moved":
 				Speaker.play(Speaker.STEP)    # a square moved (GAME.OVR 0x13071)
+				_move_stepped = true
 			if paced() and what != "moved":
 				_after_blow(me, shown_before, weapon_before)
 			# P36: the original's MOVE loop (GAME.OVR 0xA236) runs only while more than one
@@ -3865,6 +3914,9 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 				# blow either (Combat Chat 67; a computer-run step only loses its movement, Combat.step).
 				_combatants[me].moves = 0
 				_combatants[me].attacks = 0
+			if paced() and what == "moved" and _draining and not cloud_before and _combat.magic \
+					and (mover.has_affect(CombatSpells.EFFECT_COUGH) or mover.has_affect(CombatSpells.EFFECT_HELPLESS)):
+				_hold_step_lines(me, moves_before, state_before, ac_before)
 			_after_player_action(what)
 			if _cmode == "move" and _combat.active == _selected and _combatants[_selected].moves <= 0:
 				_cmode = "menu"
@@ -3956,6 +4008,7 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 				_combatants[_combat.active].moves = 0
 			else:
 				_cmode = "move"
+				_move_stepped = false
 				var mc: Dictionary = _combatants[_combat.active]
 				_move_start = {"cell": mc.cell, "moves": mc.moves, "dir": mc.dir}
 			_refresh()
