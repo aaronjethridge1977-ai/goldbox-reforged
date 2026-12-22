@@ -254,9 +254,9 @@ static func draw_coin_page(scr: GameScreen, coins: PackedInt32Array, choosing: b
 	if choosing:
 		scr.list_chosen(coin)
 		scr.text(0, 24, "SELECT TYPE OF COIN", 13)
-		scr.menu_line(24, TreasureScreen.coin_menu(), 20, 0)   # Curse: SELECT EXIT (main chat 198, money.pas TakeMoneyMenu)
+		scr.menu_line(24, TreasureScreen.coin_menu(), 20, TreasureScreen.coin_lit())   # Curse: SELECT EXIT (main chat 198, money.pas TakeMoneyMenu; Combat 192: the lit word)
 	else:
-		var ask := "HOW MUCH %s WILL YOU TAKE? " % PartyMember.coin_names()[amount_coin]
+		var ask := TreasureScreen.take_ask(amount_coin)
 		scr.text(0, 24, ask, GameScreen.GREEN)
 		scr.text(ask.length(), 24, typed, GameScreen.WHITE)
 	scr.update()
@@ -839,7 +839,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == KEY_ENTER or key == KEY_KP_ENTER:
 		choice = items[EclVM.menu_lit(items.size())]
 		if _mode == "coins":
-			choice = "COIN"
+			# the lit word, as the treasure's coin list (TreasureScreen.coin_lit; Combat 192)
+			choice = "EXIT" if items.size() > 1 and items[TreasureScreen.coin_lit()] == "EXIT" else "COIN"
 	elif _mode == "value" and key in [KEY_LEFT, KEY_KP_4, KEY_RIGHT, KEY_KP_6]:
 		# YOU CAN: SELL KEEP: Right (keypad 6) sells, Left (keypad 4, scan code 0x4B, read as K) keeps, or sells
 		# when KEEP isn't offered (main chat 90, DOSBox at 3:0's shop and temple; the Lead, 2026-11-21).
@@ -921,6 +922,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				"TAKE":
 					_mode = "coins"
 					_coin = 0
+					if TreasureScreen.coin_menu().size() > 1 and not GameData.game().get("coin_list_keeps_lit", false):
+						_pick = 0      # Curse's list lights SELECT as it opens (TreasureScreen._open_coins)
 					_refresh()
 				"POOL": _pool()
 				"SHARE": _share()
