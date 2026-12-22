@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 484 (2026-12-22): the 19,28 ambush by hand twice: won once (6,500 XP) with LUNA and BAND dead (sea snake poison); reloaded (context-limited)
+
+- Lab `~/gbr/player_lab/p484` (p483's). New: `see.sh KEYS` (press, then print each new text line until the next member's
+  menu: catches enemy turns), `atk.sh` (AIM, NEXT to a foe at RANGE = 1, TARGET; else GUARD), `mmto.sh HP` (Magic
+  Missile at the foe with that HP), `hand.sh N` (N turns by fixed rules: mages MM a snake, others atk.sh; not QUICK).
+  Screens read with `shared/dqlook.py` (exact text).
+- **Try 1** (eye and squid adjacent again): MOONSHINE Hold Monsters on eye + squid: **"EYE OF THE DEEP IS UNAFFECTED"**
+  (seen; with 483's snake and squid: Hold Monsters takes nothing here). LUNA's MMs 27 on the eye, AXEL's lance 12, SIR
+  20: **the eye killed in round 2; it was never seen to act.** **Snakes come from the south, behind the back row:** round
+  1 "LUNA TICK IS POISONED ... IS KILLED" (a sea snake's bite: poison = dead on a failed save; BAND "IS UNAFFECTED" once,
+  then poisoned dead in round 4). **Neutralize Poison is CAMP ONLY** (bar text) **and doesn't raise the poisoned
+  dead** (cast in camp after: LUNA STATUS: DEAD). **Snake Charm leaves a snake helpless:** "AXEL SLAYS HELPLESS SEA
+  SNAKE WITH ONE CRUEL BLOW"; it reached a snake at range 12 in try 2. **A weapon AIM does offer TARGET at RANGE = 1**
+  (483's note was wrong). Late: "SEA SNAKE FLEES IN PANIC", "GOT AWAY"; CONTINUE BATTLE? NO: **won, 6,500 XP each, no
+  treasure**, LUNA and BAND dead: reloaded J (not a loss).
+- **Try 2** (foes 12-16 off; LUNA, MOONSHINE DELAY; BOO Snake Charm): a snake reached LUNA in round 1 (saved); round 2
+  a member **poisoned dead** (name not caught). Left mid-fight at the context line: **next run boots J**. Not a loss
+  (loss count stays 1). No difference; no code change.
+
 ## Player 483 (2026-12-22): the 19,28 ambush won once by hand, AXEL dead: reloaded J (context-limited)
 
 - Lab `~/gbr/player_lab/p483` (p482's). New `nm.sh KEYS` (press, OCR the right panel), `bar.sh` (the panel and the

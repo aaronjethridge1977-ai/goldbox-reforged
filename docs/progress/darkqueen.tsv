@@ -44,3 +44,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T17:41:13-05:00	player_484	darkqueen	start	tunnel-ambush	Player 483, 19,28 from slot J	55
 2026-12-22T17:58:09-05:00	player_484	darkqueen	won	tunnel-ambush	19,28 by hand: eye killed round 1 (AXEL's lance), squids+snakes by QUICK and MMs; 5,200 XP each; AXEL DEAD	55
 2026-12-22T17:58:09-05:00	player_484	darkqueen	reload	tunnel-ambush	AXEL dead (death = reload); won state kept as p483/saves/dq_I_won_axeldead483; reload J	55
+2026-12-22T18:02:32-05:00	player_485	darkqueen	start	ambush1928	Player 484 from J	55
+2026-12-22T18:16:48-05:00	player_485	darkqueen	won	ambush1928	try1: 6500 XP each but LUNA and BAND dead (sea snake poison)	55
+2026-12-22T18:16:48-05:00	player_485	darkqueen	reload	ambush1928	slot J (deaths)	55
+2026-12-22T18:22:00-05:00	player_485	darkqueen	reload	ambush1928	try2: a member poisoned dead in round 2 (left mid-fight; next run boots J)	55
