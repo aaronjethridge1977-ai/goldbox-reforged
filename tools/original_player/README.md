@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 452 (2026-12-22): Death Knights: Kalaman's last business (IDs, sales; one reload), out to the overland; 9 wights won
+
+- Lab `~/gbr/player_lab/p452` (p451's, sed, chmod). New: `walkto.sh GEO BLOCK X Y` (kroute + dstep, answers the
+  peddlers NO and PRESS BUTTON), `viewm.sh NAME` / `idrows.sh ROW...` / `sellrows.sh ROW...` (a DKK shop's VIEW, ID, SELL).
+- From 8,0 E: "THE BAZAAR IS BACK TO NORMAL" (7,0). Walked to 3,14, rested whole; kroute crosses the bazaar from 8,0.
+- **Kalaman's store = event 12 at 6,6** (ECL1 32 0x87CD, `SHOP 3`, by day; ON_GOTO table at 0x8334, 0-based; the
+  peddlers are event 4 and open `SHOP 1/2` on some visits). IDs: DART OF HORNET'S NEST, BANDED MAIL +2, LUNA's WAND =
+  PARALYZATION, MOONSHINE's WAND = LIGHTNING, **AXEL's "PLATE MAIL" = PLATE MAIL +3 and his SHIELD = SHIELD +2** (unidentified
+  magic, worn). Sold 7 BRACERS AC 6 (3,000 each), the banded mail (1,750), a spare shield (0).
+- **One reload (slot E):** before the IDs, AXEL's "plain" plate was sold (3,950) and the banded +2 readied: AC -7 -> -5
+  (bare AC 2). Shop sales are gone for good: reloaded E (no fight in between), rested at 3,14 18 h (slot F
+  `F_inn_rested452`, 07:46), and IDed before selling. **Rule: never sell an unidentified item; read the AC.**
+- **Everyone is at the weight limit** (MOVEMENT 3 on every sheet): SHARE placed 264 of 18,746 steel; the rest left in the
+  shop. DURFEY (NPC: no TRADE, no SELL) dropped his spare PLATE MAIL +2: his MOVEMENT stayed 3 (encumbrance 3000 -> 2999).
+  Solamnic plate on him reads AC -6, the plate +2 -5.
+- **The Elixir of Youth:** Ariela's fight is `TREASURE 1000, 0, 0, 1, 73` (0x947F); after it only "YOU SPOT SOMETHING",
+  journal 32. Player 450's spoils were not taken (every member at the item limit): the Elixir is lost with them. Not
+  replayed (4 set fights back); a human wouldn't.
+- Left Kalaman (6,15 S) to the overland 25,1; at **24,2: 9 WIGHTs** (21 HP) 11 squares south: LUNA Fireball @group, BAND
+  TURN: **won in 2 turns, nobody hurt** (`p452/ov1/f.log`). **Slot G `G_ov_wights452`** (overland 24,2, 08:2x).
+- No difference needing a code change. DOSBox :97 restarted once (`p452/boot.py a`, pid 2945634). Next: Cerberus
+  (overland 23,4; Cluebook M), then the graveyard (N), Dulcimer (O), Voice Wood (P).
+
 ## Player 451 (2026-12-22): Death Knights: Kalaman after Ariela: the sivaks at 13,3 and the captive at 8,0 won
 
 - Lab `~/gbr/player_lab/p451` (p450's files and saves, sed, chmod). No reboot: DOSBox :97 was on slot G's state.
