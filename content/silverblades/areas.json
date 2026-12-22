@@ -7,6 +7,8 @@
 		"1:33": {"name": "The Well of Knowledge", "source": "the Cluebook pp.6-8; ECL1.33 the Well (silver-blades-changes.md)", "confirmed": false},
 		"1:34": {"name": "Black Circle Headquarters", "source": "the Cluebook pp.9-12; ECL1.34 the headquarters (silver-blades-changes.md section 22)", "confirmed": false},
 		"2:51": {"name": "The Mines: Temple Level", "source": "the Cluebook pp.12-24; ECL2.51 YOU HAVE REACHED THE TEMPLE LEVEL. (silver-blades-changes.md section 32; the block runs the other levels too, by 0x4C69)", "confirmed": false},
+		"2:49": {"name": "The Mines: Levels 1-4", "source": "ECL2.49 YOU HAVE REACHED LEVEL n. for the lift's 1-4 (ECL2.48's menu; silver-blades-changes.md section 33)", "confirmed": false},
+		"2:50": {"name": "The Mines: Levels 5-8", "source": "ECL2.50 YOU HAVE REACHED LEVEL n. for the lift's 5-8 (ECL2.48's menu; silver-blades-changes.md section 33)", "confirmed": false},
 		"2:52": {"name": "The Temple of Tyr", "source": "docs/strategy/silver-blades.md (Derf at the Temple of Tyr); ECL2.52 YOU HAVE ENTERED AN OLD TEMPLE. (silver-blades-changes.md section 32)", "confirmed": false}
 	}
 }
