@@ -164,6 +164,9 @@ static func press_text() -> String:
 ## - window_spell_slots: a script's write to the character window's 0x20..0x70 sets memorized slot offset - 0x1F of
 ##   the current member (SpecialWriteZ1; check 1182: the Shrine's altar door spends the slot after the FIND TRAPS
 ##   SPELL found). Pool's (chat 62): record byte offset - 8.
+## - spell_slots_memorized: Silver Blades' SPELL looks through each member's 75 memorized slots (record 0x1E..0x68) and
+##   answers the slot from 0; the window's 0x1B..0x65 sets that slot, 0x66..0x70 nothing (EclSpell, SpecialWriteZ1; main
+##   chat 277, the headquarters' flame sphere). Overrides spell_searches_party and window_spell_slots.
 ## - load_char_lights_on_dismiss: LOAD_CHAR's high bit lights the member in the list only when it dismisses one
 ##   (EclLoadCharacter; check 1182). Pool's (chat 114) lights the member every time.
 ## - picture_off_clears_redraw: PICTURE 255 after a picture or figure clears their redraw flags (it redraws the view

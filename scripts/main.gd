@@ -6066,7 +6066,9 @@ func _draw_screen() -> void:
 	# only at a wrap, 0x77A4); only leading line breaks go. Ours had cut the spaces too (the question a column left).
 	var shown := body.strip_edges(false, true)
 	var seams := _vm.seams_of(body)
-	if not press24:
+	if not press24 and not bool(GameData.game().get("text_keeps_leading_return", false)):
+		# Silver Blades keeps them (main chat 277, DOSBox: the clerk's WHAT DO YOU DO? after PRINT_CLEAR "" and PRINT_RETURN
+		# on row 18; game.json text_keeps_leading_return).
 		shown = shown.lstrip("\n")
 	if not seams.is_empty() and shown.length() < body.length():
 		# The PRINTs' seams (PrintWrap; main chat 197) moved by the line breaks cut at the front.

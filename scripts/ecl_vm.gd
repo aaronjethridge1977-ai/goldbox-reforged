@@ -1099,6 +1099,17 @@ func _char_set(off: int, v: int, whole := false) -> bool:
 		else:
 			m.money[i] = (m.money[i] & 0xFF) | (v << 8)
 		return true
+	if off >= 0x1B and off <= 0x70 and EclScript.rule("spell_slots_memorized"):
+		# Silver Blades (main chat 277, DOSBox: the flame sphere's DISPEL spends SOOTHY Q's slots 65 and 66 through
+		# [6B1B + slot]; Talonius' Silver Blades SpecialWriteZ1, read only): the window's 0x1B..0x65 is memorized
+		# slot offset - 0x1B (from 0); 0x66..0x70 nothing; the cell keeps the value too.
+		var pfs := RecordMap.packed_field()
+		if not pfs.is_empty() and off - 0x1B < int(pfs[1]):
+			var gs := RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
+			if int(pfs[0]) + off - 0x1B < gs.size():
+				gs[int(pfs[0]) + off - 0x1B] = v & 0xFF
+				m.memorized_from_game(gs)
+		return false
 	if off >= 0x20 and off <= 0x70 and EclScript.rule("window_spell_slots"):
 		# Curse (main chat 240, check 1182, DOSBox: the Shrine's altar door, 4.33 A75C: SPELL finds TOMAS's FIND TRAPS
 		# in slot n, the script writes 0 at [6B20 + n] and his next HOLD PERSON is gone; Talonius' Curse SpecialWriteZ1,
@@ -1957,7 +1968,27 @@ func _exec(ins: Dictionary) -> void:
 			var id := _value(a[0])
 			var place := 1
 			var who := 0
-			if EclScript.rule("spell_searches_party"):
+			if EclScript.rule("spell_slots_memorized"):
+				# Silver Blades (main chat 277, DOSBox: the headquarters' flame sphere, 1.34 A72B: SOOTHY Q's two DISPEL
+				# MAGICs, memorized slots 65 and 66, spent; no CAST WHICH SPELL?; Talonius' Silver Blades EclSpell and
+				# SpecialWriteZ1, read only): each member's memorized slots 0..74 (record 0x1E..0x68) in party order; the
+				# first holding the id answers its slot from 0 and party index; nobody: slot 255, the last member's index.
+				# Ours took Curse's bytes 0x1F..0x83: both clerics' 46 at 0x6A, past the 75, offered a MAGE DISPEL.
+				var pf := RecordMap.packed_field()
+				var found := false
+				place = 255
+				for i in party.size():
+					who = i
+					var m := party[i] as PartyMember
+					var d := RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
+					for slot in int(pf[1]) if not pf.is_empty() else 0:
+						if int(pf[0]) + slot < d.size() and d[int(pf[0]) + slot] == id:
+							found = true
+							place = slot
+							break
+					if found:
+						break
+			elif EclScript.rule("spell_searches_party"):
 				# Curse (main chat 225, check 892, DOSBox: the Shrine's altar door, 4.33 A72A, DETECT TRAP: NO DETECT
 				# TRAP SPELL IN PARTY, [6E7A] 5; Talonius' Curse EclSpell, read only): each member's record bytes
 				# 0x1F..0x83 (slots 1-101, past the 84 memorized into the fields after them) in party order; the first
