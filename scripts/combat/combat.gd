@@ -1995,7 +1995,7 @@ func step(dir: int) -> String:
 		# A computer's step that leaves it sick ends its actions (EndActions: initiative 0), and the AI's move/attack loop
 		# stops there, before any blow (Pool v1.3 and Curse combatai.pas AiMoveAttack's initiative test, read only;
 		# DOSBox: Combat Chat 117's cv117d, Hap's lava tube, draw 1446: FAELAR stepped into AKABAR's cloud, made sick,
-		# and struck nothing; ours struck the salamander next to it). A member's own MOVE keeps its blows (P129).
+		# and struck nothing; ours struck the salamander next to it). A member's own MOVE: the screen ends his turn (stopped, P237).
 		if not was_sick and c.who.has_affect(CombatSpells.EFFECT_HELPLESS) and (c.team == 1 or c.get("quick", false)):
 			c.sick_stop = true
 		magic.killcloud_check(active)     # and Curse's Cloudkill (ConsiderTerrainEffects after the step)
@@ -2003,11 +2003,14 @@ func step(dir: int) -> String:
 	return "moved"
 
 
-## START.EXE 0xBA:0xB73: does the figure hold one of DS:0x286C-0x286E's effects (0x33, 0x34 paralysed, 0x35
-## asleep)? A Stinking Cloud's nausea (0x1F) is not among them: a member made sick by the cloud as he steps keeps
-## his movement (P129, Combat Chat 67).
+## START.EXE 0xBA:0xB73: does the figure hold one of DS:0x286C-0x286F's effects (0x33, 0x34 paralysed, 0x35
+## asleep, 0x1F a cloud's nausea)? P237 (desk 2026-12-22 10:09; Combat Chat 195): the routine loops i = 1 to 4 over
+## DS:0x286B + i (START.EXE file 0x17EF; the bytes 33 34 35 1F at file 0xE3B5), so a member made sick by the cloud as
+## he steps by hand has his turn ended (GAME.OVR 0xA4ED the cloud, 0xA4F8 this test, 0xA507 EndActions); Talonius'
+## Pool v1.3, Curse and Silver Blades combat.pas the same (IsHelpless after the step's terrain effects, read only).
+## Combat Chat 67 (P129) had read three effects and let him move on.
 static func stopped(m: PartyMember) -> bool:
-	return m.has_affect(0x33) or m.has_affect(0x34) or m.has_affect(0x35)
+	return m.has_affect(0x33) or m.has_affect(0x34) or m.has_affect(0x35) or m.has_affect(CombatSpells.EFFECT_HELPLESS)
 
 
 ## Enemies guarding next to combatant `i`'s new cell attack it (each once), in the order of the

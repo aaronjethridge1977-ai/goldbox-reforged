@@ -3861,8 +3861,8 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 				_combatants[me].moves = 0
 			if what == "moved" and Combat.stopped(_combatants[me].who):
 				# The MOVE loop after a step and the cloud's save (GAME.OVR 0xA4F8-0xA50F): a member now paralysed,
-				# asleep or 0x33 (START.EXE 0xBA:0xB73) has his turn ended (0xBA:0x2637): no blow either (Combat Chat
-				# 67; a computer-run step only loses its movement, Combat.step).
+				# asleep, 0x33 or sick from the cloud (START.EXE 0xBA:0xB73; P237) has his turn ended (0xBA:0x2637): no
+				# blow either (Combat Chat 67; a computer-run step only loses its movement, Combat.step).
 				_combatants[me].moves = 0
 				_combatants[me].attacks = 0
 			_after_player_action(what)
