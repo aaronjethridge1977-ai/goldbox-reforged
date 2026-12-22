@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 449 (2026-12-21): Death Knights: Vingaard to Kalaman, Daine and the earring, the aides won, Ariela lost (try 1)
+
+- Lab `~/gbr/player_lab/p449` (p448's, sed, chmod). No reboot; DOSBox :97 **pid 2378589**. Rested in camp at 12,14 (slot A).
+- **Out of Vingaard:** kroute from 12,14 to 0,0 walks into the training hall at 5,5/5,6 (every step from 5,6 asks
+  "WILL YOU TRAIN?": NO, then W to 4,6 and `rwalk.sh N E N W W W N N N W W N`). Nobody can train (all names cyan).
+  0,0 N (0,15), N: LEAVE YES, then NO to "DO YOU ENTER?" on the overland at 11,9.
+- **Overland camp:** EXIT (`e`) gives MOVE ENCAMP; ENCAMP has REST and FIX; `m` before walking again.
+- **Overland fights (both random, FLEE failed both):** 13,9: **2 HATORI** (90 HP): MMs and blows, won (`p449/ov1`).
+  19,4: **3 SKEL WARRIORs + 2 ZOMBIE MASTODONs**: two Fireballs @AT:40,13 on the knot, fighters GUARD round 1: won
+  (`p449/ov2`); MOONSHINE fell to 5 HP both times (the casters stand where foes reach: keep them behind). Rested, slot C.
+- **Overland to Kalaman:** 11,9 Right x2, PgUp x6 (19,4), PgUp x3 (22,1), Right x3: **25,1**. Entered at 6,15 23:45.
+- **Daine (15,4 N):** "SHOW HIM THE EARRING?" YES: journal 46, Daine killed by Ariela, journal 25, **then the aides' fight
+  at once** (no save between): **7 SIVAKs, 4 EVIL WARRIORs, BLACK WIZARD** (west knot at 12-18,11-16; 3 SOLAMNIC
+  KNIGHT allies played by the game). Fresh planner (`p449/ar1/plan.md`, S8): Globe, Prayer, two Fireballs @group, Holds:
+  **won try 1**, nobody down (the wizard held BOO and SIR LOIN; MM at him did nothing). Spoils plain (left).
+- **Ariela, then at once (no save between): RED DRAGON 70 HP** at 25,12. MOONSHINE's and LUNA's Cones took her to 12,
+  **but LUNA's cone also took AXEL (36)**; her breath then **killed MOONSHINE (70, 31,16) and took LUNA 35 (30,15) and
+  AXEL 35**: a cone 6 squares long into the back pocket. **Loss 1; the rule: reload E** (`E_daine_door`, 15,4, full).
+  `p449/ar2/f.log`. Try 2 should end her in round 1-2 with every damage spell and blow (12 HP short), mages out of
+  one cone's line, no cone with ours in front; spend fewer spells on the aides (hold the Cones).
+- Slots: A rested 12,14 Vingaard, B overland 13,9, C overland 19,4, D Kalaman 6,15, **E `E_daine_door` (15,4)**.
+  No difference needing a code change.
+
 ## Player 448 (2026-12-21): Death Knights: Vingaard: the 10 red doors, the hideout's sivaks won, Ariela's earring
 
 - Lab `~/gbr/player_lab/p448` (p447's, sed, chmod). No reboot; DOSBox :97 **pid 2378589**. New: `p448/rwalk.sh DIRS`
