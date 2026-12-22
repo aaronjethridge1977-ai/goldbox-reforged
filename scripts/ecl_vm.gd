@@ -1813,7 +1813,7 @@ func _fail(message: String) -> void:
 
 ## Silver Blades' 0x41 AWARD EXPERIENCE (rule award_experience; main chat 252, Talonius' Silver Blades eclvm.pas
 ## EclAwardExperience, read only): the first operand 0 the current member, else the whole party; the total (a word) is
-## divided by each member's non-zero class levels (cleric to thief, record 0x96..0x9C) and added while the member is in
+## divided by each member's non-zero class levels (cleric to knight, record 0x96..0x9D) and added while the member is in
 ## play (0x10D). The message clears the text box first, then the game-speed pause (PauseOnly, as DELAY).
 func _award_experience(a: Array) -> void:
 	if _wait_typing():
@@ -1824,7 +1824,10 @@ func _award_experience(a: Array) -> void:
 	for m in who:
 		var pm := m as PartyMember
 		var classes := 0
-		for i in 7:
+		# Main chat 276, Champions: the knight's levels are the engine's eighth (0x9D; record.json), so all eight
+		# count (Pool's and Silver Blades' eighth is never set). DOSBox, the Southern Outpost's ragged man (ECL2.68
+		# 8ADE GIVE_EXP 1, 1000): SIR LOIN, a knight, 101905 -> 102905; ours gave him nothing (no class counted).
+		for i in 8:
 			if pm.raw.size() > 0x96 + i and pm.raw[0x96 + i] > 0:
 				classes += 1
 		if classes > 0 and pm.raw.size() > 0x10D and pm.raw[0x10D] != 0:
