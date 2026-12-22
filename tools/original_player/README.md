@@ -14659,6 +14659,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 483 (2026-12-22): the 19,28 ambush won once by hand, AXEL dead: reloaded J (context-limited)
+
+- Lab `~/gbr/player_lab/p483` (p482's). New `nm.sh KEYS` (press, OCR the right panel), `bar.sh` (the panel and the
+  bottom bar, one line), `mmloop.sh N` (fighters/clerics QUICK; LUNA/MOONSHINE Magic Missile, NEXT until a foe's
+  name, TARGET; stops at CONTINUE BATTLE? or any other screen). Notes `p483/notes483.md`.
+- From J (SIR Bless, BOO Prayer in camp at 19,29; step N): **the start is placed at random**: this time the eye and a
+  squid stood ADJACENT to the front row (482's: 13-17 squares off). Foes: the eye, **2 giant squids**, 3+ sea snakes.
+- **The eye died in round 1 to melee:** SIR moved into it (54 -> 29), AXEL's lance (a diagonal move, KP_Home) killed
+  it. **In DKK a weapon AIM offers no TARGET: attack by moving into the foe.** Hold Monsters: MOONSHINE's round-1 cast
+  went off at once (eye + squid, result missed); later casts were delayed and "SEA SNAKE IS UNAFFECTED", "GIANT SQUID IS
+  UNAFFECTED" (seen). A delayed Hold's aim opens on the caster: NEXT to the foes (only those in range take a T).
+- Rest by mmloop: **won** at CONTINUE BATTLE? NO (one snake at 7 HP out of sight): **5,200 XP each, no treasure**.
+  **AXEL DEAD** (cause not caught: he was on QUICK), BAND 20/91. Death = reload: the won state kept in slot I
+  (`p483/saves/dq_I_won_axeldead483`; the old I in `saves/bak_I`), **reloaded J**; not a loss (loss count stays 1).
+- Slip: two stray E's ended BAND's and AXEL's round-1 turns (E = END on a member's menu). No difference; no code change.
+
 ## Player 482 (2026-12-22): the way to 19,27 clean; what fires the ambush; one attempt aborted (context-limited)
 
 - Lab `~/gbr/player_lab/p482` (p481's). New `walk27.sh` (19,13 E -> 19,27 S, stops on any text), `tw.sh KEYS` (press,
