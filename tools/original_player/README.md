@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 441 (2026-12-21): Death Knights: K's exit (Soth watched), Sebas again (the Dragon Pit map), five trained
+
+- Lab `~/gbr/player_lab/p441` (p440's, sed). No reboot; DOSBox :97 **pid 2138458**. `kroute.py`'s BAD now hex (`BAD=479bd6`).
+- **K's exit (event 22, 6,15):** slot I `I_6_14_exit` (6,14); "THE TUNNEL ANGLES UPWARD": **ATTACK, then NO** to Soth's
+  challenge: "YOU STAND PASSIVELY", the pallets flown off, Soth's taunt; NEW_ECL to the tower (GEO2 48) at 0,1.
+- **The tower (GEO2/ECL2 48):** step W from 0,1: "ESCORTED OUT?" YES = the overland at 2,8 (slot J `J_tower_2_1`).
+  Overland to Vingaard 11,9: PgUp, Right x2, PgDn x2, Right x4.
+- **Sebas the second time** (ECL1 33: count table 0x9D60 by [4C57], 2-byte header: [4C57]=1 needs **9** red doors again,
+  not 10): from 0,0 to 4,8 (S x7, E, S, E x3), S to 4,9, S into the candle shop (flag [4C0F]=1 set; NO to the candle), E to
+  5,10, then 432/433's nine doors (5,10 S; 6,12 S; 9,15 S; 8,1 S; 9,4 E = the hall; 11,6 W; 10,8 E; 12,7 S; 12,9 S); both
+  bars LEAVE (sleepy, no fight). 12,11: "SOTH HAS STURM!", the Dragon Pit map, journal 37, 25,000 XP. Slot A `A_sebas_pitmap`.
+- **Trained** (the hall's name colours: magenta = can train, cyan = can't; white = the light): BOO, BAND cleric 10, AXEL
+  fighter 10, LUNA mage 10 (**CONE OF COLD**), then after Sebas MOONSHINE mage 10 (**CONE OF COLD**, its first 5th). SIR
+  LOIN, DURFEY not yet. LUNA memorized STINKING CLOUD + CONE OF COLD; **MOONSHINE's new slots not yet memorized**.
+  **Slot B** `B_ving_11_6_trained` (camp at 11,6, Vingaard). Not rested since training.
+- Missed in K (Player 440, the cluebook's K7/K8): the "plain" short sword, staff sling and hoopak left on the floor are a
+  **Short Sword+4, Staff Sling+3, Hoopak+3** (unidentified names); gone with the area.
+- No fights; no difference needing a code change. Next: memorize MOONSHINE, rest (inn), the Dragon Pit (L), NW of Vingaard.
+
 ## Player 440 (2026-12-21): Death Knights: K, the tunnels: 14,7, 12,11 and 7,11 won; Sir Garren saved
 
 - Lab `~/gbr/player_lab/p440` (p439's, sed). No reboot; DOSBox :97 **pid 2138458**. Plans `p440/plan_k12.md`,
