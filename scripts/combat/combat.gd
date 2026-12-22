@@ -545,6 +545,8 @@ func next_turn() -> int:
 			_aurak_immolates(active)
 		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 66):
 			_aurak_zaps(active)
+		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 72):
+			_lebaum_fear(active)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
 				and (c.who as PartyMember).has_affect(SpecialAffects.CURSE_CONFUSED):
 			if magic.confusion_turn(active):     # Curse's condition 21 (CombatSpells.confusion_turn)
@@ -4061,6 +4063,12 @@ func _battle_start_powers() -> void:
 	# takes it off them. Combat Chat 145, DOSBox mb143a (main 239's Mogion (b), ALIAS dead with 138 in his .FX): after
 	# the two fights his .FX held 25/219 and 25/231 (one per fight, 12 minutes apart); ours none (chk_mb). Curse's
 	# AddEffect always appends (fxengine.pas), so a second fight adds a second record.
+	# Champions' red dragon's 82 runs in conditions 8 (the setup, figure by figure) and 24 (every figure, before round
+	# 1): two passes (_dragon_awe).
+	for pass_no in 2:
+		for i in combatants.size():
+			if (combatants[i].who as PartyMember).has_affect(SpecialAffects.CH_OWN + 82):
+				_dragon_awe(i)
 	for m in aside_members:
 		if m.has_affect(SpecialAffects.CURSE_LASTING_INVISIBLE):
 			m.affects.append({"effect": 0x19, "spell": 0, "minutes": 255, "value": 255})
@@ -4723,6 +4731,76 @@ func ch_clocks_ended(before: Array) -> void:
 			_aurak_explodes(k)
 
 
+## Champions' fear (code only; GAME.OVR 0x130DC, 0x13C24): "<NAME> IS TERRIFIED" through the add-effect routine
+## (0x360A2: Champions' own 111, no time), and when it holds: record 0x18B 1, a control byte of 0x7F or less made 0xB3,
+## the fight record's target cleared and its +0x10 set: the figure runs (as Curse's Fear: quick, turned, no target).
+func _terrify(k: int, value: int) -> void:
+	_afflict(k, SpecialAffects.CH_OWN + 111, 0, false, "IS TERRIFIED", value)
+	var f: Dictionary = combatants[k]
+	var fm: PartyMember = f.who
+	if not fm.has_affect(SpecialAffects.CH_OWN + 111):
+		return
+	f.quick = true
+	if fm.morale <= 0x7F:
+		SpellCaster.set_control(fm, 0xB3)
+	f.target = -1
+	f.turned_undead = true
+
+
+## SIR LEBAUM's 72 (condition 15, each turn's start; 0x130DC): each foe beside him (the near list of reach 1) without
+## Champions' 92 that fails a save vs spells (type 4, +0) is terrified (value 0).
+func _lebaum_fear(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	for k in _beside(i):
+		var km: PartyMember = combatants[k].who
+		if combatants[k].team == c.team or km.has_affect(SpecialAffects.CH_OWN + 92):
+			continue
+		if not _save(km, 4, 0):
+			_terrify(k, 0)
+
+
+## The red dragon's 82 (conditions 8 and 24, the fight's start; 0x13C24): every figure of the other side in the list
+## without 92, 111 or 119: level (record 0xD6, ours 0x73) 0-3 terrified (value 0xFF); else a failed save vs spells
+## (type 4, +0) "IS AFRAID" (Champions' 119: -1 to hit, 0x1445E; value 0xFF, no time).
+func _dragon_awe(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	for k in combatants.size():
+		var km: PartyMember = combatants[k].who
+		if combatants[k].team == c.team or km.has_affect(SpecialAffects.CH_OWN + 92) \
+				or km.has_affect(SpecialAffects.CH_OWN + 111) or km.has_affect(SpecialAffects.CH_OWN + 119):
+			continue
+		var lvl: int = km.raw[0x73] if km.raw.size() > 0x73 else 0
+		if lvl >= 128:
+			lvl -= 256
+		if lvl >= 0 and lvl <= 3:
+			_terrify(k, 0xFF)
+		elif not _save(km, 4, 0):
+			_afflict(k, SpecialAffects.CH_OWN + 119, 0, false, "IS AFRAID", 0xFF)
+
+
+## SIR LEBAUM's 78 (condition 14, once; 0x329CD): the computer's pick for spell 47; none, nothing. "<NAME> THROWS A
+## FIREBALL", the flight to the aim, then Fireball's effect there at 15d6 (0x3EC7C with spell 47 and the dice drawn
+## before), and 78 taken off. The turn goes on.
+func _lebaum_fireball(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	if magic == null:
+		return
+	c.target = -1
+	if not find_target(i, false, magic.spell_range(i, CombatSpells.FIREBALL)):
+		return
+	var cell: Vector2i = combatants[c.target].cell
+	message.emit("%s THROWS A FIREBALL" % m.name)
+	view_flight(c.cell, cell)
+	var targets: Array[int] = magic._people_in(magic.area_cells(i, CombatSpells.FIREBALL, cell))
+	by_distance_from(cell, targets)
+	magic.forced_level = 15
+	magic._cast_cell = cell
+	magic._resolve(i, CombatSpells.FIREBALL, targets)
+	magic.forced_level = -1
+	_take_off(m, 78)
+
+
 func _baaz_grip(j: int) -> void:
 	var d20 := roll(1, 20, "baaz grip")
 	var i := active
@@ -5018,6 +5096,10 @@ func _act_powers(i: int) -> void:
 						int(b[7]), bool(b[8]), int(b[9]))
 			if c.moves <= 0 and c.attacks <= 0:
 				return
+	if m.has_affect(SpecialAffects.CH_OWN + 78) and not c.down and c.moves > 0:
+		_lebaum_fireball(i)
+		if c.down:
+			return
 	if m.has_affect(SpecialAffects.CH_OWN + 4) and not c.down and c.moves > 0:
 		_aurak_turn(i)
 		if c.moves <= 0 and c.attacks <= 0:
@@ -5200,6 +5282,11 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 		var dmg := m.hp_max
 		if _save(tm, 3, 0):
 			dmg /= 2
+		if tm.has_affect(SpecialAffects.CH_OWN + 73):
+			# Champions' 73 (the dragons' and Maya's; condition 6, GAME.OVR 0x1324D): with the breath bit (DS:0x6B31 &
+			# 0x20) the damage is 0 and "IS UNAFFECTED" (code only).
+			message.emit("%s IS UNAFFECTED" % tm.name)
+			continue
 		if not element_words and (tm.has_affect(SpecialAffects.SB_IMMUNE_BREATH)
 				or (kind & SpecialAffects.FIRE and tm.has_affect(SpecialAffects.SB_IMMUNE_FIRE))):
 			# Silver Blades' breath (its mask 0x21 fire, 0x22 cold: the breath bit 0x20 and the element's) after the save:
@@ -5259,6 +5346,9 @@ func _ch_lightning_breath(i: int) -> void:
 		if k >= 0 and k != int(state.last) and k != i:
 			var t: PartyMember = combatants[k].who
 			var hit := dmg / 2 if _save(t, 3, 0) else dmg
+			if t.has_affect(SpecialAffects.CH_OWN + 73):
+				message.emit("%s IS UNAFFECTED" % t.name)     # Champions' 73 (_curse_breath)
+				hit = 0
 			if hit > 0:
 				_routine_line(k, SpecialAffects.damage_words(t.name, hit, 0))
 				hurt(k, hit, SpecialAffects.ELECTRIC)

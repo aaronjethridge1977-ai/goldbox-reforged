@@ -1174,7 +1174,12 @@ var item_in_use := false
 ## The level a spell is cast at (START.EXE 0xBA:0x26C2): the caster's, or 6 with an item in use. Curse's druid list
 ## too (Talonius' Curse charhlp.pas GetCasterLevel: 6 for any list but the special one while an item is in use, read
 ## only; Pool has no druid list): code only, no druid-list item seen.
+var forced_level := -1      # a monster power's fixed level (Champions' SIR LEBAUM's 15d6 Fireball: Combat._lebaum_fireball)
+
+
 func level_of(m: PartyMember, id: int) -> int:
+	if forced_level >= 0:
+		return forced_level
 	if item_in_use and table.spell_class(id) in [SpellTable.CLERIC, SpellTable.MAGE, SpellTable.DRUID]:
 		return 6
 	return m.caster_level(table, id)

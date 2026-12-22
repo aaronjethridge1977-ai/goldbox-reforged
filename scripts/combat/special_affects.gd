@@ -603,6 +603,8 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 		b += 1      # Champions' dwarf (its 26)
 	if target.has_affect(CH_DWARF_DEF) and type_flags(attacker) & 4:
 		b -= 4      # Champions' dwarf (its 47)
+	if attacker.has_affect(CH_OWN + 119):
+		b -= 1      # Champions' 119 (condition 10: 0x1445E takes 1 off DS:0x6B3B; the red dragon's "IS AFRAID", combat.gd)
 	if attacker.has_affect(CH_OWN + 57):
 		b += 2      # Champions' mad aurak (its 57, condition 10: 0x123AE adds 2 to DS:0x6B3B; combat.gd _aurak_mad)
 	for a in attacker.affects:
@@ -657,6 +659,11 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		# Curse's 103 (Talonius' Curse effhndlr.pas EffFireDamageBonus, read only; DOSBox: Combat Chat 116's cv116a,
 		# Hap's lava tube, draw 185: a salamander's blow on DURGIN, its two d6 and then this d6)
 		dmg += int(roll.call(1, 6))
+	if attacker.has_affect(CH_OWN + 105) and (type_flags(target) & 8) != 0:
+		# Champions' 105 (condition 4, GAME.OVR 0x14084; code only): the attacker's record byte 0xFD added against a
+		# target whose type byte 0x13F has 8. Ours read it as Pool's 0x69 (magic resistance 50%) before Combat 191.
+		var rec: PackedByteArray = attacker.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		dmg += rec[0xFD] if rec.size() > 0xFD else 0
 	if attacker.has_affect(CURSE_BANE) and _raw(target, 0x9F) == 8:
 		# Curse's 76 (Talonius' Curse effhndlr.pas EffBaneWeapon, read only; DOSBox: Combat Chat 117's cv117f, Hap's lava
 		# tube, seed 22222222: GARRET's blow at draws 900-901, d12 12, took the salamander 42 -> 18, ours 21)
