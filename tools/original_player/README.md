@@ -14659,6 +14659,21 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 467 (2026-12-22): Death Knights: Lord Soth try 2 lost; defeat report to the Lead
+
+- Lab `~/gbr/player_lab/p467` (p466's, sed p466 and player_466; `dk/`, `dk2/`, `dk3/`, `saves/` copied). `p467/fx.py`: each
+  member's effects from memory (id, minutes, strength): **DKK ids: 63 Minor Globe, 49 Prayer, 1 Bless** (95 on every
+  caster). Self-cast in camp with pick.py + mem.py + `c` (cl.sh is for cures on a member).
+- **SEARCH on costs 10 minutes a step** (07:46 -> 07:56 on the step into Soth): the camp's Globe (10 min) and Bless
+  (6 min) were gone at the trigger: try 1's missing Globe. With SEARCH off (`s` on the main menu) the step costs 1 minute
+  and the buffs hold (Globe 9, Prayer 10, Bless 5 at the trigger). The Globe keeps Prayer and Bless off its wearer.
+- **Soth try 2 lost** (`dk3/soth/plan.md` "Player 467", `f2.log`): fighters on the knights, Silence on both knots, the
+  magic-users spread SE: **4 foe Fireballs in rounds 1-2** (two a round, 21-29 each, SIR double), fear (AXEL fled): SIR,
+  LUNA (at 31,17, out of the knot), BAND down. The Globe didn't stop them. Two losses: card 17, `p467/defeat_soth.md`,
+  door save `.lab/for-jeremy/deathknights-soth/`; **not passed by edit** (the Lead's 07:49: ask before skipping Soth).
+- The ECL (98, 8D60-90F0): the rod is offered only after a won fight (no in-fight use); YES ends the game (NEW_ECL 48).
+- Live game at the door (slot G loaded, 12,7, not healed). No difference needing a code change.
+
 ## Player 466 (2026-12-22): Death Knights: Dargaard Keep top floor: the route in, Durfey passed by edit, Soth try 1
 
 - Lab `~/gbr/player_lab/p466` (p465's, sed p465 and player_465; `dk/`, `dk2/`, `dk3/`, `saves/` copied). Live game checked:
