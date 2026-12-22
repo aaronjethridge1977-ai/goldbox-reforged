@@ -9,6 +9,10 @@
 		"2:51": {"name": "The Mines: Temple Level", "source": "the Cluebook pp.12-24; ECL2.51 YOU HAVE REACHED THE TEMPLE LEVEL. (silver-blades-changes.md section 32; the block runs the other levels too, by 0x4C69)", "confirmed": false},
 		"2:49": {"name": "The Mines: Levels 1-4", "source": "ECL2.49 YOU HAVE REACHED LEVEL n. for the lift's 1-4 (ECL2.48's menu; silver-blades-changes.md section 33)", "confirmed": false},
 		"2:50": {"name": "The Mines: Levels 5-8", "source": "ECL2.50 YOU HAVE REACHED LEVEL n. for the lift's 5-8 (ECL2.48's menu; silver-blades-changes.md section 33)", "confirmed": false},
+		"2:64": {"name": "The Dungeon", "source": "docs/strategy/silver-blades.md (the Dungeon below the Mines, its mad spirit's riddles); ECL2.64 through the hole from the temple level (silver-blades-changes.md sections 33-34)", "confirmed": false},
+		"2:65": {"name": "The Dungeon", "source": "docs/strategy/silver-blades.md (the Dungeon's riddles); ECL2.65 the stairs down from 64 (silver-blades-changes.md section 34)", "confirmed": false},
+		"2:66": {"name": "The Dungeon", "source": "docs/strategy/silver-blades.md (the Dungeon); ECL2.66 the stairs down from 65 (silver-blades-changes.md section 34)", "confirmed": false},
+		"2:68": {"name": "The Drider Base", "source": "docs/strategy/silver-blades.md (Sir Deric, the Drider Base); ECL2.68 YOU ARE ABOUT TO LEAVE THE COMPOUND. (silver-blades-changes.md section 34)", "confirmed": false},
 		"2:52": {"name": "The Temple of Tyr", "source": "docs/strategy/silver-blades.md (Derf at the Temple of Tyr); ECL2.52 YOU HAVE ENTERED AN OLD TEMPLE. (silver-blades-changes.md section 32)", "confirmed": false}
 	}
 }
