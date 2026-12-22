@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 450 (2026-12-22): Death Knights: Kalaman: the aides won again, Ariela (red dragon) won on try 2
+
+- Lab `~/gbr/player_lab/p450` (p449's, sed, chmod). DOSBox :97 restarted with `p450/boot.py a`, `d`, `e` (the slot letter
+  loads at once; `h` loaded H), then BEGIN ADVENTURING. Slot E in place (dkroot/SAVE equal to `p449/saves/E_daine_door`).
+- **DURFEY (NPC knight/cleric) had empty slots** (CLERIC 5 3 1 0): memorized Resist Fire x3, Protection from Evil x3,
+  Bless x2, Prayer (MEMORIZE, then `e` shows SPELLS OK? KEEP: press `k`, not y), rested 9:30 (slot F `F_daine_door_rf450`).
+  **campcast.py can't read DKK's spell memory** (MISSED: no RESIST FIRE); cast by hand: the WHOM cursor starts on the
+  last target, not the caster, and wraps (one cast went to DURFEY). A REST after casting ends the effects (rest time counts).
+  `opx.effects()` works in camp: Resist Fire is effect 20.
+- **Aides (S8 again, `p450/ar/plan.md`, fresh planner):** won without MMs or Cones; the BLACK WIZARD's Hold Monsters held
+  BOO, then his Hold Person SIR LOIN; a warrior "SLAYS HELPLESS SIR LOIN" = status 4 UNCONSCIOUS (VIEW), not dead.
+  BAND's Dispel on BOO failed; on SIR LOIN refused (no line), the aim exited. The knights finished the wizard.
+- **Ariela (try 2):** the party at the formation diagonal (DURFEY 27,12 ... BAND 32,17), the dragon 2x2 at 25-26,12-13.
+  LUNA MM 12, MOONSHINE MM 19, her breath (35 to DURFEY and AXEL: her HP then), AXEL's blows, LUNA's 2nd MM 17: dead.
+  **Won**, 1,275 XP each (aides 5,258). Journal 32 ("YOU SPOT SOMETHING"); "A CRY TO THE SOUTHWEST!" at 15,0 W.
+- Slots: F `F_daine_door_rf450` (rested, Resist Fire memorized), **G `G_ariela_won450`** (15,0, SIR LOIN 0 HP).
+  No difference needing a code change.
+
 ## Player 449 (2026-12-21): Death Knights: Vingaard to Kalaman, Daine and the earring, the aides won, Ariela lost (try 1)
 
 - Lab `~/gbr/player_lab/p449` (p448's, sed, chmod). No reboot; DOSBox :97 **pid 2378589**. Rested in camp at 12,14 (slot A).
