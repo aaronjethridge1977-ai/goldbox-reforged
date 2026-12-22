@@ -1,6 +1,17 @@
 # Board archive
 
 
+## Archived 2026-12-22 01:46 (Combat Chat 191): Combat's rule changes of 2026-12-20
+
+- 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
+- 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
+- 2026-12-20 · combat (Combat Chat 186) · **Champions (lab only): Esc from the camp's ALTER or MAGIC keeps the shared light** (game.json menus esc_keeps_light; camp_screen.gd). Before: Pool's Esc as EXIT (EXIT lit).
+- 2026-12-20 · combat (Combat Chat 186) · **Champions (lab only): VIEW's order line, EXPERIENCE row and pillar caps; the temple keeps the script's text; the list title's rope; the spell list counts repeats** (game.json sheet mid_pillar_caps, xp_one_line, order; temple open_keeps_text; menus list_title_rope true; spell_list_counts). Before: Silver Blades' layouts.
+- 2026-12-20 · combat (Combat Chat 184) · **Silver Blades (lab only): USE on VIEW as Curse's; scrolls told by kind; a scroll's page lists only what its reader could cast from a scroll** (game.json item_use: char_s, pause_s, oops_at_cast, scroll_class_list; character_sheet.gd scroll_spells, scroll_class_can; docs/silver-blades-combat.md section 14). Before: Pool's USE (the name typed, over a second; a non-cleric's OOPS! at USE) and a Silver scroll used as a wand (USES AN ITEM, byte 61's spell).
+- 2026-12-20 · combat (Combat Chat 184) · **Silver Blades (lab only): magic resistance is tested only while the session's last effect added stands** (game.json resistance_needs_effect; special_affects.gd last_effect: set by every effect added, cleared by a resisted effect, Mirror Image taking a hit and the Minor Globe; kept across loads, fights and camp). Before: a d100 for every damage spell at a figure with the byte.
+- 2026-12-20 · combat (Combat Chat 183) · **Both games: the camp's spell list, after a cast that leaves a level's heading on the kept row, lights the row above** (Talonius' Curse and Silver Blades menucore.pas MenuVertical's opening step, read only; seen in Silver: TOMAS's last RESIST FIRE, HOLD PERSON lit). Before: the row below.
+- 2026-12-20 · combat (Combat Chat 183) · **Silver Blades (lab only): Fire Shield (85) and its zap; CANNOT TARGET YOURSELF for Hold Person, Hold Monsters and the area-5 spells; a computer caster aims once, with no area test; darts fly straight; the step roll and a refused dear step; the camp's cast keeps its light; every monster's item on the pile** (game.json fire_shield_id, zap_effect, zap_needs_damage, effects_own curse_ids, aim_refuses_self, aim_one_try, aim_no_area, missile_pictures, step_morale, step_dearer_refused, cast_keeps_light, monster_items_all; docs/silver-blades-combat.md section 13). Before: Pool's rules (a loaded 50 ran Pool's disease, 112 its fire immunity).
+
 ## Archived 2026-12-22 01:07 (Gold Box Lead)
 
 ### Requests to another lane
