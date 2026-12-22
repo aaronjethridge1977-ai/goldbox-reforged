@@ -1282,6 +1282,54 @@ Not taken: the fights; the Banite priest (after the factions' fight only); YOU F
 255 from a later area); the portals' YES (other areas); the HQ's random monsters ([4C4D] 255, after the inner sanctum).
 No CLOCK without a redraw came up.
 
+## 32. Into the Mines: the wheel lift, the temple level, the temple's door, the hole (main chat 281, 2026-12-22)
+
+Frames and scripts in the lab's `data/c281/st281/` (README.txt); the original on olab (:91) from save G (43,36 E by the
+shaft: m, Up, YES), cases by st278's `ev_orig.py` (`BLK=51`), ours by `sbwin.sh` (keys with `mem=C04E`/`C04F` after
+each `at=`: the step reads the wall ahead and the square's byte as they were last written, in both games).
+**The Mines' blocks:** ECL2.48 is only the wheel lift (no step events: its first visit sets the cells and goes on to
+51; later visits ask MOVE TO WHICH LEVEL? SURFACE TEMPLE 1-9 B: 49 and 50 the levels, 51 the temple level, 32 the
+surface); ECL2.51 runs the temple level (and other levels by [4C69]) on map 49: Up into a tunnel end (wall type 1) runs
+the on-move script by the square's byte (THE MINE DEAD ENDS HERE., a jump to another tunnel end, RUBBLE BLOCKS YOUR
+WAY., the hole at 15,11-14 E), wall type 9 the temple's doors (4-5,15 S), and the square script the lift (3,3, byte 61)
+and the minotaurs (5,12, byte 49); ECL2.52 the Temple of Tyr; ECL2.64 the hole's area.
+
+1. **The lift's arrival** (*seen*, code change, Pool unaffected): YES at the shaft runs CLEAR_BOX, NEW_ECL 48, whose
+   init runs NEW_ECL 51: YOU HAVE REACHED THE TEMPLE LEVEL. **The original drops the shaft's big picture (PICTURE 113)
+   for the explore frame and the party list with the view black inside its frame, and keeps the place line CLEAR_BOX
+   drew ("44,36 E 18:24") through the page, the move mode's EXIT and the walking menu, until the first turn (50,50 N);
+   the corridor is drawn once the page is done** (op/g1-g11). Ours kept the big picture over the page, drew the
+   corridor and showed 50,50 at once. Talonius' Silver Blades eclvm.pas EclClearBox (the frame, the roster, the line)
+   and NewEclDone (the map view after the init, the inits in turn with no redraw between), read only, as Curse's.
+   **game.json `clear_box_redraws` and `arrival_view_after_init`** (two of Combat 183's item 3 keys, now seen), and in
+   the shared code: CLEAR_BOX ends a full-screen picture (ecl_vm.gd `box_ends_big`, main.gd), CLEAR_BOX's line takes
+   the status cells' square in a game with them (`EclVM.place_text`, main.gd `_clear_box_place`), a NEW_ECL from the
+   init of a block entered with the line kept keeps it (ecl_vm.gd), and leaving move mode (E / Enter on EXIT) doesn't
+   redraw the place line (main.gd). After: g1-g11 the same pixels but rows 14-15 (the time beside our automap).
+2. **The temple level** (*seen*, code change): the minotaurs (THERE IS A GROUP OF MINOTAURS GUARDING THE TEMPLE
+   ENTRANCE. ATTACK LEAVE; LEAVE: YOU LEAVE., the party back a square), the temple's doors (YOU ARE AT THE DOORS TO A
+   TEMPLE. ENTER LEAVE; LEAVE), two dead ends (bytes 2 and 13), the tunnel at 3,6 S (byte 27) onto the minotaurs'
+   square. **On YOU LEAVE.'s page the original's line still shows the square before the script moved the party back
+   ("50,49 N"), 50,50 after the page's redraw; ours showed 50,50 at once:** the script restores 0x4CFD-E before the
+   page, and ours took the line's cells when it noticed the move. Ours now takes them as the script found them
+   (ecl_vm.gd `start_status`, main.gd `_stale_status`). After: every frame the same pixels but rows 14-15.
+3. **The temple** (*seen*, code change): from 4,14 S a step and Up into the doors, ENTER: ECL2.52's init moves the
+   party, CLEAR_BOX, CALL 0x2DCB, YOU HAVE ENTERED AN OLD TEMPLE. ..., YOU SENSE GOODNESS AND WELL-BEING IN THIS
+   PLACE. (7,0 S). **The original draws the antechamber at the CALL; ours kept CLEAR_BOX's black view** (Talonius'
+   Silver Blades and Curse EclCall redraw the view when the party moved or a picture, figure or sky changed: a redraw
+   ends CLEAR_BOX's blank, ecl_vm.gd). After: the same pixels.
+4. **The hole** (*seen*): Up into 15,11 E with [4CD9] 0: YOU STEP THROUGH THE HOLE., NEW_ECL 64: THE IMAGE OF A RAVING
+   MADMAN FORMS BEFORE YOU. ..., THE IMAGE DISPERSES IN A PUFF OF SMOKE., the view at 0,12 E: **the same pixels.**
+5. **Seen again after the changes** (Silver's other CLEAR_BOX sites): the opening (ECL2.17 CLEAR_BOX, NEW_ECL 16;
+   chat 264's n1-n15: 0 pixels), the headquarters' pool (CALL, CLEAR_BOX, the hatchling: as chat 264's but the
+   picture's frame), the mine's first visit and the shaft's NO (ECL1.32 9881: as chats 265 and 264).
+6. **The test build** (section 19 item 5): `test.blocks` now [17, 16, 33, 32, 34, 48, 51, 52], card "to the Mines'
+   temple", end THIS TEST BUILD ENDS HERE: THE REST OF THE MINES COMES NEXT. (the lift's other levels 49 and 50, the
+   hole's 64 stop). areas.json: 2:51 The Mines: Temple Level, 2:52 The Temple of Tyr (P218; unconfirmed).
+
+Not taken: the minotaurs' fight (ATTACK: YOU CHARGE., LOAD_MON 3 and 35; Combat's), the temple's step events
+(ECL2.52), the lift's menu on a later visit, the levels 1-9 (blocks 49, 50), the hole's area (64) past its first page.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

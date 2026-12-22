@@ -177,6 +177,7 @@ func quest_view() -> Array[Dictionary]:
 func _ready() -> void:
 	DisplayMode.apply(get_tree())          # full screen if chosen (side lane, scripts/ui/display_mode.gd)
 	GameRecorder.attach(get_tree())        # RECORD MY GAME's listener (off unless SETTINGS turns it on)
+	_vm.place_text = _clear_box_place      # CLEAR_BOX's place line in a game with status cells (main chat 281)
 	# The quest tracker's offers that set no flag: the VM records them when shown (Q11, chat 39).
 	_quest_log = QuestLog.load_file()
 	for k in _quest_log.shown_keys():
@@ -1409,7 +1410,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_vm.place_blank = []
 		if not _place_left.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and (key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END] or event.is_action("ui_up") \
-				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")):
+				or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right")) \
+				and not (_move_mode and key == KEY_E):
+			# Main chat 281 (DOSBox, Silver's save G into the mine: Enter on move mode's EXIT kept "44,36 E 18:24",
+			# the first turn drew 50,50 N): leaving move mode redraws only row 24 (_move_menu_key).
 			_place_left = []      # chat 119: as the blank line's (DOSBox: SEARCH after Podol Plaza's arrival)
 		if not _vm.place_drawn.is_empty() and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] \
 				and key in [KEY_A, KEY_V, KEY_E, KEY_L, KEY_C, KEY_S, KEY_HOME, KEY_END]:
@@ -3422,6 +3426,11 @@ func _adopt_position_from_vm() -> void:
 		if _stale_view.is_empty():
 			_stale_view = [_pos, _facing]
 			_stale_status = _status_shown_now()
+			if _vm.start_status.size() == 3 and not _vm.place_drawn.has("status"):
+				# Main chat 281 (DOSBox, Silver's save G, the minotaurs at 5,12, LEAVE: the script moves the party
+				# back and restores 0x4CFD-E before YOU LEAVE.'s page, under "50,49 N" still; 50,50 after the page's
+				# redraw): the line as drawn before the script, not the cells it has written since.
+				_stale_status = _vm.start_status
 			_stale_line_done = false
 		if moved:
 			_pos = target
@@ -3880,6 +3889,12 @@ func _after_vm() -> void:
 		# and Pool v1.3's the same, read only): a monster figure's first draw turns the AREA map off. Ours kept the map.
 		_vm.sprite_started = false
 		_area_view = false
+	if _vm.box_ends_big:
+		# Curse's CLEAR_BOX (EclVM.box_ends_big; main chat 281): the frame drawn over a full-screen picture ends it.
+		_vm.box_ends_big = false
+		if _big_pic() >= 0:
+			_loaded_pic = -1
+			_event_image = null
 	if _vm.picture >= 0:
 		# ALTER PICS' PORTRAITS doesn't hide an event's picture (main chat 106, DOSBox: 3:8's clerk shows her portrait
 		# with it off and on; its flag DS:0x49F5 is read only by the VIEW page, GAME.OVR 0x21530, for the member's
@@ -6585,6 +6600,15 @@ func _status_cells_hide_map() -> bool:
 	if sc.is_empty() or _vm.read_var(String(sc["x"]).hex_to_int()) == 255:
 		return false
 	return _area_on_at != [_vm.redraw_calls, _map_index]
+
+
+## CLEAR_BOX's place line without the time where the game shows status cells (EclVM.place_text; Silver Blades: the
+## script's square, "44,36 E" in the ruins' zone 8); "" elsewhere (the VM draws the party's own square).
+func _clear_box_place() -> String:
+	if _status_cells().is_empty():
+		return ""
+	var at := Vector2i(_vm.read_byte(EclVM.PARTY_X) & 15, _vm.read_byte(EclVM.PARTY_Y) & 15)
+	return "%s %s" % [_shown_square(at), _shown_facing(_vm.read_byte(EclVM.PARTY_DIR) & 3)]
 
 
 func _shown_square(at: Vector2i) -> String:
