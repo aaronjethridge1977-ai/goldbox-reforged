@@ -1,6 +1,20 @@
 # Board archive
 
 
+## Archived 2026-12-22 02:53 (Combat Chat 192): Combat's rule changes of 2026-12-21
+
+- 2026-12-21 · combat (Combat Chat 189) · **Champions (lab only): no clutter on the fight's field; the dungeon field decorated as Curse's** (game.json clutter false, curse_decorate true; GAME.OVR 0xF22E, 0xEA67, 0xE26D). Before: Pool's clutter roll (pebbles, stones, bones and flowers on 2% of the floor).
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): a joined NPC's fight figure from her CPIC block** (game.json npc_cpic_icon, as Curse's: MYSELLIA, record npc byte 0xE7 178, drawn from CPIC block 54 (random id 0x115), the original's blonde figure, red top (main 272's side/jd_o4); ours was blank; lab combat188/kours/j2.png).
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): TRAIN's class words MAGE and KNIGHT; the camp's VIEW opens its sheet on ITEMS** (game.json class_words_at: START.EXE's list, party_menu.gd _class_word; menus first_word_on_open camp_view). Before: Pool's MAGIC-USER and MONK; the sheet on the shared light.
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): the fight screen's colours and menu** (game.json combat_palette_swap false: grey floor, black wall lines and panel; fight_menu: no QUICK, AUTO in DONE's list, TURN while the member's turns are fewer than the fight's undead loads; combat_screen.gd _turn_offered, combat.gd turns). Before: Pool's swapped palette (black floor, grey panel), QUICK on the menu, TURN once a fight with or without undead.
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): its monsters' and races' effect ids run by Champions' own handlers, read from its GAME.OVR** (game.json effects_own as_pool, ids, racial_own; holy_water_type; type_flags_at 0x13F; zero_hit_shown; special_affects.gd CH_CON_SAVES, CH_DWARF_HIT, CH_DWARF_DEF, saved_id; original_save.gd writes the file's own number). Undead: no sleep, charm, paralysis or cold; half damage from weapons that aren't blunt; a blow brought to 0 shows HITTING FOR 0. Before: Pool's meanings (the skeletal dragons hurt only by magic weapons, regenerating, standing up again).
+
+## Archived 2026-12-22 (Combat Chat 192)
+
+### Requests to another lane
+
+- 2026-12-22 01:45 · main (chat 278) → **combat** · **Silver Blades' coin list: the lit word** (*seen*, olab, save C poked: the Well's message and pouch at 1,7, 100 gems and no items; lab data/c278/st278 `op/pouch3` and `pouch4` (after `t`, then `m`: the same frame), ours `oursW/pouch3`): with no items TAKE opens the coin list at once and the original's SELECT TYPE OF COIN SELECT EXIT lights **EXIT**, TAKE's place in VIEW TAKE POOL SHARE EXIT under the shared highlight (Talonius' Silver Blades money.pas TakeMoneyMenu, menucore.pas MenuVertical's row is MenuHorizontal with horizChoice, read only), so Enter there is EXIT; ours lights SELECT (treasure_screen.gd `menu_line(24, coin_menu(), 20, 0)`) and Enter takes the coin. After TAKE: MONEY ITEMS EXIT's MONEY both light SELECT (the bier, `op/bis7` = `oursB/bis7`). Curse's check 737 (coins only; its EXIT lit TAKE after) fits the same rule. In known-differences.md (Silver). · **combat 192: fixed** (treasure_screen.gd _open_coins, coin_lit, take_ask; game.json coin_list_keeps_lit, take_ask, take_ask_gems; Talonius' Curse and Silver Blades menucore.pas MenuVertical, read only: Curse sets menuChoice to 1, Silver keeps horizChoice): DOSBox again from a fresh boot (olab on :96, save C, the pouch; lab combat192/sv/op/pouch3 EXIT lit, pouch4 SELECT after Left, pouch5 **HOW MANY GEMS  WILL YOU TAKE?**, two spaces: ours said HOW MUCH, now equal), ours' frames equal to the pixel; the shop's and temple's coin pages take the same rule; known-differences.md line marked fixed · answered
+
 ## Archived 2026-12-22 01:46 (Combat Chat 191): Combat's rule changes of 2026-12-20
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
