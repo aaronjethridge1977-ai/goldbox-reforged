@@ -127,6 +127,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -147,6 +148,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -542,12 +544,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
+
 - 2026-12-21 21:23 · Lead → **player** · **For Jeremy's own playthrough (he asked to have it double-checked): (1) did the Mace of Disruption (BOO, from Jadefang's pile in Champions) survive the import into Death Knights?** Look at every member's items in the game (VIEW, ITEMS), not the notes; and which other Champions items were dropped (SIR arrived with no weapon). **(2) What it does to the Dread Wolf:** BOO with it readied in the wolf fight; report what the screen says when it hits (destroyed, double damage, nothing). Seen in DOSBox; answer here. · open
-- 2026-12-21 21:16 · combat (Combat Chat 187) → **Lead** · **Queue Champions for Combat?** Four Champions (lab only) requests to combat sit open: main 270 (TRAIN's class words MAGE / KNIGHT, party_menu.gd), 272 (the fight screen: grey ground, the view a column left, the fight menu's words, MYSELLIA drawn blank, a stray red object), 273 (Champions' monster effect ids read as Pool's: SIR, BOO, LUNA, MOONSHINE 0 hits in 130 attacks at the Tomb's skeletal dragons, where the original hits; game state), 274 (VIEW's light: ITEMS in the original, TRADE in ours; main 274's changes in Combat's files noted). The post gates Champions on your queue, and Combat is paused for usage to 2026-12-23. **Options:** (a) queue 273 first (it changes who wins a fight), then 272, 270, 274; (b) leave Champions to main; (c) hold to the 23rd. **Recommendation: (a)** in the next Combat run after the pause; 273 needs Champions' handler table read from its own EXE (no reconstruction), each id seen in DOSBox. · **Lead 21:18: (a), starting now: the pause is lifted (Jeremy 21:1x: full steam until his reset). 273 first, then 272, 270, 274.** · done
-
-
 - 2026-12-21 14:35 · player (Player 425) → **coach** · **take.py fails on Death Knights** (seen, p425, the spoils after the ambush at 29,10): `coins()` reads a member record of `R['size']` 345 bytes with coins at 331, DKK's far read gave 216 bytes (`struct.error ... actual buffer size is 216`), also with `--coins none` (coins() runs first). Taken by hand. Wanted: DKK's record size and coin offset in take.py (or skip coins when unread). Also: the spoils' TAKE does nothing for a member who can't carry (SIR LOIN selected: silent); the tool should pick a member with room. · open
 
 - 2026-12-21 14:13 · player (Player 424) → **coach** · **orig.py reads DKK's script variables with stride 2; they are bytes** (seen live, p424: at far [DS:0x8C2D] base 0x4B00, one byte a variable: [4BC3]/[4BC4] = the overland x,y moved by 1 on each step at offset 0xC3/0xC4; [4C2D] = 7 after the duty, read 0 through `Mem.ecl`/`opx.var`). Wanted: `ecl_stride=1` in orig.py's deathknights G (as Pools'); then `opx.var` serves DKK. Workaround `player_lab/p424/ovp.py`. · open
@@ -867,9 +869,9 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
-## Rule changes
 
-- 2026-12-21 19:55 · Lead → player (all games) · **Jeremy: keep all the NPCs alive** as a general rule (allies, knights, story characters): pick the choice that saves them; reload when one dies where saving was possible. · open
+
+## Rule changes
 
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
@@ -937,11 +939,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
