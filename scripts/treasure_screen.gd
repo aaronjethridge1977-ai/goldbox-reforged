@@ -191,6 +191,35 @@ static func coin_menu() -> Array:
 	return GameData.game().get("coin_menu", ["EXIT"])
 
 
+## The coin list's lit word. Curse's and Silver's list runs the same vertical menu, whose row-24 menu takes Enter for its
+## lit word (SELECT a coin, EXIT leaves); Curse's puts the shared light on SELECT each time it opens (its menucore.pas
+## MenuVertical sets menuChoice to 1), Silver's keeps it (game.json "coin_list_keeps_lit": its MenuVertical leaves
+## horizChoice; Talonius' Curse and Silver Blades menucore.pas, read only). DOSBox, main chat 278 (Silver, the Well's
+## pouch, lab data/c278/st278 op/pouch3-4): TAKE lit, no items, TAKE opens the list with EXIT lit; after TAKE's MONEY,
+## SELECT (op/bis7). Pool's one-word EXIT: lit 0, Enter picks the coin.
+func _open_coins() -> void:
+	_mode = "coins"
+	_cursor = 0
+	if coin_menu().size() > 1 and not GameData.game().get("coin_list_keeps_lit", false):
+		_pick = 0
+
+
+static func coin_lit() -> int:
+	return EclVM.menu_lit(coin_menu().size()) if coin_menu().size() > 1 else 0
+
+
+## The take's question (game.json "take_ask", "take_ask_gems"; Pool's and Curse's HOW MUCH <COIN> WILL YOU TAKE?).
+## Silver's asks HOW MANY of the gems and puts two spaces after the name (Talonius' Silver Blades money.pas TakeMoneyMenu,
+## read only: the type's name ends in a space and ' will' follows; DOSBox, Combat 192, the Well's pouch, lab
+## combat192/sv/op/pouch5: HOW MANY GEMS  WILL YOU TAKE?). The coins' form is the code's, not yet seen.
+static func take_ask(coin: int) -> String:
+	var g := GameData.game()
+	var fmt := String(g.get("take_ask", "HOW MUCH %s WILL YOU TAKE? "))
+	if coin == 5:
+		fmt = String(g.get("take_ask_gems", fmt))
+	return fmt % PartyMember.coin_names()[coin]
+
+
 ## Back from the coin list: TAKE: MONEY ITEMS EXIT again while the pile holds both, else the main menu with TAKE lit
 ## (the original's take loop ends once either kind runs out; LootTakeMenu, main chat 198, check 737).
 ## Curse's coin list ends on a word of SELECT EXIT, and the next menu lights the same place (the shared highlight,
@@ -299,9 +328,9 @@ func _draw_mode() -> void:
 				_scr.list_chosen(_cursor)
 			if _mode == "coins":
 				_scr.text(0, 24, "SELECT TYPE OF COIN", 13)
-				_scr.menu_line(24, coin_menu(), 20, 0)
+				_scr.menu_line(24, coin_menu(), 20, coin_lit())
 			else:
-				var ask := "HOW MUCH %s WILL YOU TAKE? " % PartyMember.coin_names()[_amount_coin]
+				var ask := take_ask(_amount_coin)
 				_scr.text(0, 24, ask, GameScreen.GREEN)
 				_scr.text(ask.length(), 24, _typed, GameScreen.WHITE)
 			_scr.update()
@@ -686,7 +715,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key in [KEY_ENTER, KEY_KP_ENTER]:
 		choice = items[EclVM.menu_lit(items.size())]
 		if _mode == "coins":
-			choice = "COIN"
+			# Pool's one-word EXIT: Enter picks the coin; Curse's and Silver's SELECT EXIT: the lit word (coin_lit)
+			choice = "EXIT" if items.size() > 1 and items[coin_lit()] == "EXIT" else "COIN"
 	elif key == KEY_LEFT or key == KEY_RIGHT:
 		_pick = (_pick + (1 if key == KEY_RIGHT else -1) + items.size()) % items.size()
 		_refresh()
@@ -742,8 +772,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					elif _spoils.items.is_empty():
 						# Main chat 198 (DOSBox, check 737: the temple's bedroom, coins only): with no items on the pile TAKE
 						# opens the coin list at once (Talonius' Pool and Curse postcbt.pas LootTakeMenu, read only).
-						_mode = "coins"
-						_cursor = 0
+						_open_coins()
 					else:
 						_mode = "take"
 					_refresh()
@@ -755,8 +784,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			match choice:
 				"MONEY":
 					if _spoils.has_money():
-						_mode = "coins"
-						_cursor = 0
+						_open_coins()
 						_refresh()
 				"ITEMS":
 					if not _spoils.items.is_empty():

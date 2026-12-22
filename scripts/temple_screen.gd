@@ -852,7 +852,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key in [KEY_ENTER, KEY_KP_ENTER]:
 		choice = items[EclVM.menu_lit(items.size())]
 		if _mode == "coins":
-			choice = "COIN"
+			# the lit word, as the treasure's coin list (TreasureScreen.coin_lit; Combat 192)
+			choice = "EXIT" if items.size() > 1 and items[TreasureScreen.coin_lit()] == "EXIT" else "COIN"
 	elif _mode == "value" and key in [KEY_LEFT, KEY_KP_4, KEY_RIGHT, KEY_KP_6]:
 		# YOU CAN: SELL KEEP: Right (keypad 6) sells, Left (keypad 4, scan code 0x4B, read as K) keeps, or sells
 		# when KEEP isn't offered (main chat 90, DOSBox at 3:0's shop and temple; the Lead, 2026-11-21).
@@ -909,6 +910,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				"TAKE":
 					_mode = "coins"
 					_coin = 0
+					if TreasureScreen.coin_menu().size() > 1 and not GameData.game().get("coin_list_keeps_lit", false):
+						_pick = 0      # Curse's list lights SELECT as it opens (TreasureScreen._open_coins)
 					_refresh()
 				"POOL": _pool()
 				"SHARE": _share()
