@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 446 (2026-12-21): Death Knights: the Dragon Pit done: the death dragon won (try 1), the lair, the bridge; back in Vingaard
+
+- Lab `~/gbr/player_lab/p446` (p445's, sed). DOSBox :97 rebooted once (`p446/boot.py c`, `d`, `c`, Down x5, Return):
+  **pid 2378589**. Plan `p446/plan_dd.md` (fresh planner); logs `p446/dd` (probe, terrain, p1-p4, f.log), `p446/ov1`.
+- **The courtyard (event 26, 6,8):** walked 4,12 -> 5,8 (`BAN="6,8"`), slot A `A_pit_5_8_courtyard_door`, stepped E.
+  Maya's and Sir Karl's texts (scripted; no choice), then the **DEATH DRAGON**: 120 HP, AC -11, THAC0 2, 2 attacks 1d10,
+  fighter 15, 2x2, effects [100, 73, 24, 103]; starts 34,13, ours 23-28,11-14. Round 1: BOO PRAYER, BAND TURN (refused:
+  the turn came back), both mages `FIREBALL@DEATH DRAGON`: **the dragon reached 29,12 before the balls opened; the tool
+  found no aim clear of ours and exited** (likely spent). Rounds 2-3: Magic Missiles 18, 22, 21, 24 and the line's
+  steel; **it hit DURFEY and BOO for 60 each in one turn** (TEXT gives no attack name: breath or a bite); **won try 1**,
+  no one down. 1,285 XP each; **FOOTMAN'S DRAGONLANCE** (AXEL, not readied); GIVE_EXP 50,000 each. Slots B `B_pit_dd_won`,
+  C `C_pit_dd_rested` (REST + FIX: all full).
+- **The lair (event 27, 11,8):** PLATE MAIL (+2) and LEATHER ARMOR (+3) to DURFEY (SIR couldn't carry), SHORT BOW (+3),
+  100 gems, 100 jewelry to BOO; **only 3,500 of 10,000 steel: the party is at its carry limit** (each member refused
+  2,000 / 1,000; 500s taken). Plain names: not identified, not readied. `p446/tk.sh MEMBER items N | money ROW AMOUNT`
+  takes from the treasure screen and checks row 24 before every key: **a loop that Escapes blind left the treasure
+  screen and typed into camp menus** (reloaded C, retaken). Slot D `D_pit_lair_taken`.
+- **The rope bridge (event 30, 12,6): YES** -> 12,4 (the precipice side). Optional secondary altar (event 10, 2,6) not
+  played (no route from the west side; not on the post's list). Out at 15,8 E ("LEAVE THE CAVE?" YES): **the obelisk:
+  "for Maya and Sir Karl Gaardsen the war is over"** (scripted ending; a silver and a gold streak rise).
+- Overland 5,2 -> Vingaard: Right, PgDn, Down, PgDn x3 (a **ZOMBIE MASTODON** at 8,5: 74 HP, AC 10, won, 454 XP each),
+  PgDn, Down, YES. **Slot F `F_ving_back_from_pit`** (Vingaard 0,0, camp). Next in the cluebook: Sebas abducted, the clues
+  point to Kalaman and Ariela.
+- No difference needing a code change. No deaths; one reload (my own tool slip at the lair).
+
 ## Player 445 (2026-12-21): Death Knights: the Dragon Pit: the altar, Spark freed, Sir Karl's walk; the wolf's XP by edit
 
 - Lab `~/gbr/player_lab/p445` (p444's, sed). DOSBox :97 rebooted once for a reload: **pid 2292152** (`p445/boot.py h`,
