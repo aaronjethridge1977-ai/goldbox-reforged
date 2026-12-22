@@ -12,7 +12,7 @@ src, dst = sys.argv[1], sys.argv[2]
 d = bytearray(open(src, 'rb').read())
 args = sys.argv[3:]; i = 0
 def name_off(n):
-	o = d.find(n)
+	o = d.lower().find(n.lower())  # names may be stored lowercase (LUNA's is 'luna tick ', Player 471)
 	if o < 0: raise SystemExit('name not found: %r' % n)
 	return o
 while i < len(args):
@@ -29,7 +29,7 @@ while i < len(args):
 		struct.pack_into('<I', d, o, new); print('%s XP %d -> %d' % (n, old, new))
 	elif a == '--xpall':
 		for n in NAMES:
-			o = d.find(n)
+			o = d.lower().find(n.lower())
 			if o < 0: print('skip (not found) %r' % n); continue
 			o -= 36; old = struct.unpack_from('<I', d, o)[0]; new = old + int(v)
 			struct.pack_into('<I', d, o, new); print('%s XP %d -> %d' % (n.decode(), old, new))
