@@ -98,7 +98,11 @@ const RACIAL := {1: [0x5A, 0x61, 0x1A, 0x2F], 2: [0x6B], 3: [0x61, 0x12, 0x2F, 0
 static func racial(race_id: int) -> Array:
 	var t = GameData.game().get("racial_effects", null)
 	if t is Dictionary:
-		return t.get(str(race_id), [])
+		var ids: Array = t.get(str(race_id), [])
+		if (GameData.game().get("effects_own", {}) as Dictionary).get("racial_own", false):
+			# Champions' racial ids held as a loaded record's are (own_id), so the save's own copy is passed over
+			return ids.map(func(e): return own_id(int(e)))
+		return ids
 	return RACIAL.get(race_id, [])
 
 
@@ -212,6 +216,16 @@ const SB_RANGER := SB_OWN + 105        # (EffRangerDamageBonus, condition 4, aft
 										# creature type flags (0x15D) have bit 3: + the ranger level; a ranger's record
 										# holds it (chargen class_effects). Before Combat 177 ours ran Pool's 0x69 for it
 										# (magic resistance 50%).
+## Champions of Krynn's own ids (game.json effects_own base 0x300; its GAME.OVR's handler table, DS:0x6B94 + 4 x id, set
+## at file 0x144D5 and 0x33AF6, and its condition lists, 0x34527; no reconstruction: Combat 188, lab combat188/idmap.txt).
+## Its ids whose handler and conditions are Pool's under another number run as Pool's (effects_own "as_pool"):
+const CH_OWN := 0x300
+const CH_CON_SAVES := CH_OWN + 0x5E    # (0x13E90, condition 12) the dwarf's and kender's: the Constitution bonus (Pool's
+										# 0x61 table) to saves of kinds 0, 2 and 4 (Pool's 0x5A and 0x61 in one)
+const CH_DWARF_HIT := CH_OWN + 0x1A    # (0x115D0, condition 10) the dwarf's +1 to hit a target whose type flags
+										# (type_flags_at: Champions' record 0x13F) have 0x80 (goblins, hobgoblins, ogres)
+const CH_DWARF_DEF := CH_OWN + 0x2F    # (0x1218B, condition 16) the dwarf's -4 to be hit by an attacker whose type
+										# flags have 4 (the hill giant)
 const CURSE_ZAP := OWN + 143           # (EffZapAttacker, condition 5, last) a blow from next to it: the attacker GETS
 										# ZAPPED for twice the blow's damage, from magic (combat.gd _zap)
 										# unless the target has 20, 54 or 61 (the salamanders; Combat Chat 116)
@@ -288,6 +302,8 @@ static func save_bonus(m: PartyMember, kind: int) -> int:
 	if kind == 0 and m.has_affect(poison_con_effect()):
 		b += con_bonus
 	if (kind == 2 or kind == 4) and m.has_affect(0x61):
+		b += con_bonus
+	if (kind == 0 or kind == 2 or kind == 4) and m.has_affect(CH_CON_SAVES):
 		b += con_bonus
 	if kind == 0 and (m.has_affect(0x6F) or m.has_affect(0x7D)):
 		b += 100
@@ -405,9 +421,28 @@ static func own_id(effect: int) -> int:
 	if effect <= 0:
 		return effect
 	var eo := GameData.game().get("effects_own", {}) as Dictionary
+	var ap = eo.get("as_pool", null)
+	if ap is Dictionary and ap.has(str(effect)):
+		return int(ap[str(effect)])   # Champions': another number's Pool handler (Combat 188)
 	if float(effect) in (eo.get("curse_ids", []) as Array):      # JSON numbers are floats
 		return OWN + effect
 	return own_base() + effect if float(effect) in (eo.get("ids", []) as Array) else effect
+
+
+## The id a held effect is saved under (original_save.gd): the game's own number, as the file had it (effects_own
+## "as_pool" turned back; else the held id's low byte).
+static func saved_id(effect: int) -> int:
+	var ap = (GameData.game().get("effects_own", {}) as Dictionary).get("as_pool", null)
+	if ap is Dictionary:
+		for k in ap:
+			if int(ap[k]) == effect:
+				return int(k)
+	return effect & 255
+
+
+## The holy water's item type (Pool's 0x55; game.json holy_water_type: Champions' 0x36, its 101's handler 0x13FEE).
+static func holy_water_type() -> int:
+	return int(GameData.game().get("holy_water_type", TYPE_HOLY_WATER))
 
 
 ## The Fire Shield's zap (EffZapAttacker) as held: Curse's 143 (CURSE_ZAP), or the game's own id (game.json
@@ -563,6 +598,10 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 		b += flame_tongue_bonus(target)
 	if attacker.has_affect(0x03) and _raw(target, 0x9F) == 4:
 		b += 2      # a weapon +3 against undead (handler 0x03: also +2 damage)
+	if attacker.has_affect(CH_DWARF_HIT) and type_flags(target) & 0x80:
+		b += 1      # Champions' dwarf (its 26)
+	if target.has_affect(CH_DWARF_DEF) and type_flags(attacker) & 4:
+		b -= 4      # Champions' dwarf (its 47)
 	if race_hit_by_flags():
 		# Curse (Combat Chat 112; Talonius' Curse effhndlr.pas, read only): the dwarf's +1 (26) against type flag 4 and
 		# the gnome's (18) against flag 2, the attacker's condition 10; the target's condition 16: the dwarf's -4 (47)
@@ -667,7 +706,7 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		dmg /= 2
 	if target.has_affect(0x7A) and wtype == TYPE_OIL and roll.is_valid():
 		dmg = int(roll.call(3, 8))
-	if target.has_affect(0x75) and wtype == TYPE_HOLY_WATER and roll.is_valid():
+	if target.has_affect(0x75) and wtype == holy_water_type() and roll.is_valid():
 		dmg = int(roll.call(1, 6)) + 1
 	var dw: GameItem = attacker.ammo if attacker.ammo != null else weapon
 	if target.has_affect(CURSE_RESIST_PIERCE) and dw != null and types != null and types.field(dw.type, 7) == 1:
