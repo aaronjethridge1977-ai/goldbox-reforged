@@ -563,6 +563,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-22 10:09 · P237 · desk → combat · **Silver Blades: a member nauseated by a cloud on her step keeps her turn** (HELPLESS on the panel, VIEW AIM USE CAST QUICK DONE offered). A failed step-in save should end the turn; check against the original. · open
 - 2026-12-22 09:35 · P236 · desk → combat · **QoL: mark a secret door on the maps once it's found** (YOU HAVE FOUND A SECRET DOOR TO THE SOUTH!), not only after it's used; all three games. · open
 
 
