@@ -1386,10 +1386,23 @@ king, the wyvern's lair, the dead mage). Cases by `ev52.py` from real neighbours
 3. **The test build** (section 19 item 5): `test.blocks` + 49, 50 (card "to the Mines' levels"); the hole's 64 still
    stops. areas.json: 2:49 The Mines: Levels 1-4, 2:50 The Mines: Levels 5-8 (P218; unconfirmed).
 
+4. **The hole's area** (ECL2.64, GEO2 map 64; *seen*): through the hole from the temple level (chat 281's case), then
+   from real neighbours (`nb52.py 64`): the screams (YOU HEAR SCREAMS FROM THE SOUTH., YOU SEE STAIRS DOWN TO THE NORTH.),
+   the dwarf's illusionary wall (THE DWARF DETECTS AN ILLUSIONARY WALL TO THE WEST.), Vala's square (no Vala: nothing),
+   the pyro-hydras (the madman's VERY GOOD! ..., PYRO-HYDRAS LOOM OVER YOU!, FLEE: back a square), the prisoner on the
+   rack (LEAVE: AS YOU TURN TO LEAVE THERE IS A FLASH OF LIGHT ..., EXCEPT FOR THE MAGES AND DRIDERS., then a fight, not
+   compared): equal but the pictures' animation frames, rows 14-15 and two lab artefacts (a frame taken while the
+   original still typed; a poke during the madman's page). **The member lit at the arrival comes back** (*seen*, code
+   change, all games): the lab's Up on the madman's page lit NESSA in both; once the arrival's square script ended the
+   original lit GARRET again, ours kept NESSA. Talonius' Silver Blades and Pool eclvm.pas NewEclDone (read only) save the
+   current member as the new block's init starts and make it current again after the init, the on-move and the square's
+   script, unless one of them ran NEW_ECL. Ours now the same (ecl_vm.gd `arrival_pick`, `arrival_step`; main.gd
+   `_arrival_square_event`). Not taken: the riddles (typed answers), the fights, the stairs (NEW_ECL 65, 68, 33, 51).
+
 Not taken: the fights (the umber hulks, the lairs' ATTACK, the lizard men's patrols and barracks, the medusa's patrol:
 Combat's), the random answers (the lairs' TALK and WAIT, the dig's gems, the random encounters on byte 128), the
 treasures (the dead adventurer's SEARCH, the pouch, the tomb's chest), the barricade (5,1 is a tunnel end, reached
-only through the tunnels), the levels 9 and B (block 51 by 0x4C70), the hole's area (64) past its first page.
+only through the tunnels), the levels 9 and B (block 51 by 0x4C70).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 

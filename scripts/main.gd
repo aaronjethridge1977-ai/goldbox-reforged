@@ -5315,6 +5315,7 @@ func _init_and_arrive(block_id: int, follow_map: bool, arrive: bool, loading: bo
 		_vm.after_lit = _vm.list_lit
 		_vm.arrival_list = true
 	_arrive_by_script = false
+	_vm.arrival_pick = _vm.selected    # NewEclDone saves the current member (main chat 282; EclVM.arrival_pick)
 	_vm.start(4)
 	if from_wild and not _vm.on_overland and not _vm.text_changed:
 		# Chat 119 (DOSBox, check 127's start: Phlan's east edge on the wilderness map, NORTH or SOUTH into 3:14 at
@@ -5419,6 +5420,7 @@ func _arrival_event(from_step: bool) -> bool:
 func _arrival_square_event() -> void:
 	_sync_position_to_vm(_facing)
 	var keep := _vm.text
+	_vm.arrival_step = _vm.arrival_pick >= 0
 	_vm.start(1)
 	if _vm.text == "" and not _vm.text_changed:
 		_vm.text = keep
