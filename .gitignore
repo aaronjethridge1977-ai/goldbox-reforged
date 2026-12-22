@@ -1,6 +1,14 @@
 # --- Game data: NEVER commit the original game files ---
 /Pool of Radiance/
 /Curse of the Azure Bonds/
+/Secret of the Silver Blades/
+/Pools of Darkness/
+/Gateway to the Savage Frontier/
+/Treasures of the Savage Frontier/
+/Champions of Krynn/
+/Death Knights of Krynn/
+/The Dark Queen of Krynn/
+/Unlimited Adventures/
 /game/
 *.DAX
 *.dax
