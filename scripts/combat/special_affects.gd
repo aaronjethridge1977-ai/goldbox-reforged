@@ -696,6 +696,11 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		# his two blows took margoyle 18 from 30 to 26 HP, ours 0; check 1063).
 		var magic_weapon := weapon != null and weapon.plus != 0
 		var strong_monster := _signed(_raw(attacker, 0x2E)) <= 0 and _signed(_raw(attacker, 0x73)) >= 4
+		var mr := int((GameData.game().get("effects_own", {}) as Dictionary).get("monster_race", -1))
+		if mr >= 0:
+			# Champions' 103 (GAME.OVR 0x14038; code only): a monster is race 7 (its list's MONSTER), the races 0-6
+			# its characters' (a Silvanesti elf is 0): race >= 7 (byte 0x5A) and level >= 4 (0xD6).
+			strong_monster = _signed(_raw(attacker, 0x2E)) >= mr and _signed(_raw(attacker, 0x73)) >= 4
 		if not magic_weapon and not strong_monster:
 			dmg = 0
 	if target.has_affect(0x7B):
