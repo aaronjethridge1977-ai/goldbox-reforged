@@ -14659,6 +14659,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 463 (2026-12-22): Death Knights: Dargaard Keep floor 2: the cache, the tome, Sturm's altar
+
+- Lab `~/gbr/player_lab/p463` (p462's, sed p462 and player_462; `dk/`, `dk2/`, `saves/` copied). Lead's run player_463.
+  Live game checked: 14,2, AXEL 1,241,552. `env.sh` cds to the lab root: give fight.py `--log` an absolute path.
+- **Cache 7,3** (arrived facing W, LOOK CLOSER: YES): 1,466 XP; PLATE MAIL (SIR), RED MU SCROLL + WAND (LUNA), POTION
+  (BOO), NECKLACE (MOONSHINE). The plate gives SIR the same AC as his Solamnic plate (kept the Solamnic). Cell 9,7: REST
+  8 h clean, FIX; slot **C**. WEREBOARs at 11,10 (random): melee, nobody hurt.
+- **Tome 13,9:** fired arriving facing S (not only E): READ: the rats turn human; +50,146 XP each.
+- **Sturm 14,13** (`dk2/sturm/plan.md`, `f1.log`, `f2.log`, `f.log`; door slot **D** at 14,12, buffs in camp: Prayer,
+  Bless, Minor Globe): full contact at start (map in the defeat report). Try 1: Fireballs at the empty squares 29,16 and
+  25,16 killed 7 of 10, but **"MOONSHINE IS SLAIN / SPELL: SLAY LIVING"** (a HIGH PRIEST). Try 2 (Holds on the priests):
+  their Fireball + two SLAY LIVINGs: **AXEL slain**; MOONSHINE's Fireball never went off. Card 17: defeat report
+  `p463/defeat_sturm.md`, door save in `.lab/for-jeremy/deathknights-sturm/`. **Try 3, a new plan:** MOONSHINE's
+  **Necklace of Missiles** (`USE:NECKLACE=FIREBALL@AT:25,16`, goes off at once; ready it first) + LUNA's and MOONSHINE's
+  Fireballs at 29,16: **all 6 priests dead in round 1**; MMs on the wizards; melee the death knight (BOO terrified
+  twice, SIR terrified ran to 13,1). **Won, nobody dead, +65,000 XP.** Slot **E `E_sturm_won463`** (14,13). Spoils:
+  bracers, staves, plate, shields, maces left (TAKE silent: no room).
+- Not done: the vampires' ambush 6,1-6,2 (3 VAMPIREs + VAMPIRE MAGE), stairs 8,14 (ECL 98). DOSBox :97 pid 4109927.
+- No difference needing a code change.
+
 ## Player 462 (2026-12-22): Death Knights: Dargaard Keep floor 2: the guards 5,5, the golems, lever 3,3, guards 5,9, Sebas, the prisoners
 
 - Lab `~/gbr/player_lab/p462` (p461's, sed p461 and player_461, chmod; `dk/`, `dk2/` copied; saves copied, not linked).

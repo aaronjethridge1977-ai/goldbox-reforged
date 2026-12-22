@@ -165,3 +165,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T05:54:05-05:00	player_462	deathknights	won	dk2 golems 3,5	Fireball x2 showed no damage text; melee won; lever 3,3 pulled; slot H	48
 2026-12-22T05:59:09-05:00	player_462	deathknights	won	dk2 guards 5,9	MMs at the vampire mages, TURN; golems immune to Fireball; no drain	48
 2026-12-22T06:06:02-05:00	player_462	deathknights	won	dk2 prisoners 14,2	6 high priests + 2 vampire clerics: 2 Fireballs at 26,9 killed 6; nobody hurt; slot B	48
+2026-12-22T06:15:46-05:00	player_463	deathknights	done	DK2 cache 7,3	Necklace, wand, plate, potion, scroll; 1466 XP each; slot C	48
+2026-12-22T06:16:21-05:00	player_463	deathknights	done	DK2 tome 13,9	READ: rats turned human, +50,146 XP each (fired facing S)	48
+2026-12-22T06:22:08-05:00	player_463	deathknights	lost	DK2 Sturm 14,13	try 1: 2 Fireballs killed 7 of 10; MOONSHINE slain by a priest's SLAY LIVING (round 2)	48
+2026-12-22T06:30:54-05:00	player_463	deathknights	lost	DK2 Sturm 14,13	try 2: AXEL slain by SLAY LIVING; defeat report p463/defeat_sturm.md	49
+2026-12-22T06:30:54-05:00	player_463	deathknights	won	DK2 Sturm 14,13	try 3 (new plan): Necklace + 2 Fireballs killed the 6 priests in round 1; +65,000 XP; slot E	49
