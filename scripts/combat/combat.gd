@@ -2480,7 +2480,16 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false, d20: int = 0) -> void
 			# The poison routine (GAME.OVR 0x101A0): the save, and on a failure the effect goes on
 			# through 0x2BD3C, not the add-effect routine 0x2C540, so no resistance (no d100s:
 			# Combat Chat 10, Player 9's 4:21 2,11, LIRA's elven d100 is not drawn).
-			if not _save(tm, 0, int(SpecialAffects.POISON_BONUS[type])):
+			var pb := int(SpecialAffects.POISON_BONUS[type])
+			for a in tm.affects:
+				if int(a.effect) == SpecialAffects.CH_OWN + 116:
+					# Champions' 116 on the target (its poison helper 0x1273D; code only): a bonus under 0 becomes 0, then
+					# the record's strength is added as a byte, which the save (0x350E5) reads signed: AXEL GREASE's 116
+					# (save H) has strength 255, so his save vs poison is at -1 (+3 against a 65's +4).
+					pb = (maxi(pb, 0) + int(a.value)) & 0xFF
+					pb = pb - 256 if pb > 127 else pb
+					break
+			if not _save(tm, 0, pb):
 				message.emit("%s IS POISONED" % tm.name)
 				SpellCaster.add_affect(tm, SpecialAffects.POISONED, 0, 0, 0xFF)   # power 0xFF (GAME.OVR 0x10204; main chat 68)
 				tm.hp = 0
