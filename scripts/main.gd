@@ -1817,6 +1817,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			# LOOK: searches the square you stand on once.
 			if _vm.ecl != null and _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 				_rider_step()     # chat 120: LOOK redraws the wilderness's view
+				if bool(GameData.game().get("look_line_before_time", false)) and not _vm.on_overland:
+					# Main chat 276, Champions (DOSBox, the Player's p418 saves): LOOK draws the place line with the
+					# time before its own ten minutes, and the line stays until the next redraw (D, 7,1 N: 20:34 after
+					# LOOK, 20:44 after a second, 20:54 after a turn; F, 4,6: 20:42 at the passage's YES NO and after
+					# NO). Pool's shows the new time at once (P67).
+					_vm.place_drawn = {"hide": _vm.read_byte(NO_COORDINATES), "at": [_pos.x, _pos.y, _facing],
+						"time": GameClock.text(_vm)}
 				_pass_time(GameClock.TEN_MINUTES, 1)
 				_vm.write_byte(SEARCH_FLAG, 1)
 				_sync_position_to_vm(_facing)
