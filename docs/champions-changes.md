@@ -557,6 +557,12 @@ the level to change order, the gods' exact alignments, the moons' cycles, starti
 multipliers, saving throws, THAC0, thief skills and turning tables, the temple's prices. Each from GAME.OVR or
 DOSBox.
 
+**The races' to-hit with weapons** (main chat 281, Combat 193's request; *seen*): GAME.OVR 0x365C9 gives Silvanesti and
+Qualinesti +1 to hit with item types 0x12, 0x13, 0x16-0x1A and the kender +2 with the hoopak (0x43), to hit only (game.json
+`race_hit_bonus`, party_member.gd; Pool's elf rule off). DOSBox (klab save C, AXEL GREASE's race byte 0x5A poked to 0,
+long sword): THAC0 14 (15 as a human), ours' sheet the same pixels (lab data/c281/krynn/klab/tr276 re_o1, pElf/); the
+kender's +2 not seen (no kender with a hoopak in a party save).
+
 ## 6. Open, for the first DOSBox runs
 
 1. **The record's open fields** (section 2): a party made in DOSBox (each race, a knight of each order, a cleric of

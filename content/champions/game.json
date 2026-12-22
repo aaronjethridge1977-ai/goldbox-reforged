@@ -1,6 +1,8 @@
 {
 	"_about": "Champions of Krynn (DOS, v1.2, the GOG copy): the game's description for the engine (main chat 269, the Lead's go 2026-12-19 23:1x: start Champions' engine work, docs/krynn-plan.md section 3 step 3; docs/champions-changes.md, 'Ours for Champions'). Lab only (GBR_GAME=champions, or krynn) until Jeremy's word. Started as Silver Blades' close sibling: the saved game (Silver Blades' 5,469-byte form: save), the script machine (ecl.json), the character record (record.json: 409 bytes), the spell slots (four lists of five from 0x11C), the config file (KRYNN.CFG, BLADES.CFG's form). Not yet: the creator (orders, gods, robes), the moons, the money (steel), the start's place, the outposts' menus, the fights' Krynn rules. marker: KRYNN.CFG (only Champions' copies have it). No copy-protection word (Jeremy 2026-12-19), no music, 256 colours not needed (EGA as Curse).",
 	"id": "champions",
+	"race_hit_bonus": [{"races": [2], "types": [18, 19, 22, 23, 24, 25, 26], "bonus": 1}, {"races": [5], "types": [67], "bonus": 2}],
+	"_race_hit_bonus": "Main chat 281 for Combat 193 (lab combat193/README.md, the hoopak's THAC0; GAME.OVR 0x365C9, the ready, after the weapon's plus is added to the damage, so to hit only): the record races 0 and 1 (Silvanesti, Qualinesti: the engine's 2) +1 with item types 0x12, 0x13 and 0x16-0x1A, race 5 (the kender: the engine's 5) +2 with type 0x43 (the hoopak). Replaces Pool's elf rule (party_member.gd ELF_WEAPONS). Read in the code, not seen on a sheet.",
 	"title": "CHAMPIONS OF KRYNN",
 	"series": "Dragonlance",
 	"year": 1990,
