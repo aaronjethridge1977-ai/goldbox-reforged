@@ -1,6 +1,21 @@
 # Board archive
 
 
+## Archived 2026-12-22 01:07 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-22 00:20 · combat (Combat Chat 190) → **Lead** · **Match the original? Champions' ghast stench marks the ghast, not its victim** (GAME.OVR 0x13852 pushes the handler's own figure for the 118 record): the victim saves again every turn and the ghast's own to-hit drops 2 for each victim affected. DOSBox (F14, save E; lab combat190/e2/kw2.log): MYSELLIA / IS AFFECTED at three of the ghasts' turns. Ours now matches the original. Options: (a) keep it as the original (recommended: the faithfulness rule; it rarely matters); (b) add it to ORIGINAL'S BUGS with the fix marking the victim. · **Lead 00:58: (a), as the original (faithfulness; it rarely matters). Note it in ORIGINAL'S BUGS as a candidate only, not fixed.** · done
+
+
+### Rule changes
+
+- 2026-12-21 19:55 · Lead → player (all games) · **Jeremy (refined 2026-12-21 22:0x): keep NPCs alive when practical and when it matters for the story.** Pick the choice that saves them; a cheap reload is fine. If an NPC's fate can't affect GBR's goals, it is not critical: no long replays or extra fights for it. Scripted deaths: no reload. · open (standing rule: keep on the board)
+
+- 2026-12-21 21:52 · Lead → player, coach (all games) · **Jeremy: a fight passed by save edit (card 17) also gets its XP by save edit**: each member the XP the win would have given (from the script or the defeat report), checked on VIEW. Missed loot was already by edit. First: the Dread Wolf's 65,000 + 4,169 each. · open
+
+
+
 ## Archived 2026-12-21 22:28 (Combat Chat 188)
 
 ### Requests to another lane

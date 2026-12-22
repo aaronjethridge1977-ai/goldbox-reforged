@@ -128,6 +128,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -148,6 +149,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -546,9 +548,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-22 00:20 · combat (Combat Chat 190) → **Lead** · **Match the original? Champions' ghast stench marks the ghast, not its victim** (GAME.OVR 0x13852 pushes the handler's own figure for the 118 record): the victim saves again every turn and the ghast's own to-hit drops 2 for each victim affected. DOSBox (F14, save E; lab combat190/e2/kw2.log): MYSELLIA / IS AFFECTED at three of the ghasts' turns. Ours now matches the original. Options: (a) keep it as the original (recommended: the faithfulness rule; it rarely matters); (b) add it to ORIGINAL'S BUGS with the fix marking the victim. · **Lead 00:58: (a), as the original (faithfulness; it rarely matters). Note it in ORIGINAL'S BUGS as a candidate only, not fixed.** · done
 
 - 2026-12-22 00:20 · combat (Combat Chat 190) → **player** · **A Champions save just before a draconian fight** (baaz, bozak or kapak; the caravan's at the start, ECL1.16, or any later one): Combat built the baaz's grip on its killer's weapon and the bozak's blast from the code and needs one sighting in DOSBox; the kapak's acid pool is next. Leave the save's slot and square on the board. · open
 
@@ -862,7 +865,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): a target's 116 adds its strength to the save vs a poisonous hit, as a byte read signed** (combat.gd _on_hit_specials; GAME.OVR 0x1273D): AXEL GREASE's 255 makes his save -1. Before: 116 did nothing.
 - 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): the spectral minion's 103 counts a monster as race 7** (game.json effects_own monster_race; special_affects.gd; GAME.OVR 0x14038): only magic weapons or a monster of level 4+ hurt it. Before: Pool's race-0 test on Champions' race byte (a Silvanesti elf's plain blade hurt it, a monster's didn't).
@@ -874,11 +880,6 @@ Format: `date · from → to · what · status (open / taken / done)`
 - 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): TRAIN's class words MAGE and KNIGHT; the camp's VIEW opens its sheet on ITEMS** (game.json class_words_at: START.EXE's list, party_menu.gd _class_word; menus first_word_on_open camp_view). Before: Pool's MAGIC-USER and MONK; the sheet on the shared light.
 - 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): the fight screen's colours and menu** (game.json combat_palette_swap false: grey floor, black wall lines and panel; fight_menu: no QUICK, AUTO in DONE's list, TURN while the member's turns are fewer than the fight's undead loads; combat_screen.gd _turn_offered, combat.gd turns). Before: Pool's swapped palette (black floor, grey panel), QUICK on the menu, TURN once a fight with or without undead.
 - 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): its monsters' and races' effect ids run by Champions' own handlers, read from its GAME.OVR** (game.json effects_own as_pool, ids, racial_own; holy_water_type; type_flags_at 0x13F; zero_hit_shown; special_affects.gd CH_CON_SAVES, CH_DWARF_HIT, CH_DWARF_DEF, saved_id; original_save.gd writes the file's own number). Undead: no sleep, charm, paralysis or cold; half damage from weapons that aren't blunt; a blow brought to 0 shows HITTING FOR 0. Before: Pool's meanings (the skeletal dragons hurt only by magic weapons, regenerating, standing up again).
-- 2026-12-21 19:55 · Lead → player (all games) · **Jeremy (refined 2026-12-21 22:0x): keep NPCs alive when practical and when it matters for the story.** Pick the choice that saves them; a cheap reload is fine. If an NPC's fate can't affect GBR's goals, it is not critical: no long replays or extra fights for it. Scripted deaths: no reload. · open (standing rule: keep on the board)
-
-- 2026-12-21 21:52 · Lead → player, coach (all games) · **Jeremy: a fight passed by save edit (card 17) also gets its XP by save edit**: each member the XP the win would have given (from the script or the defeat report), checked on VIEW. Missed loot was already by edit. First: the Dread Wolf's 65,000 + 4,169 each. · open
-
-
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
 - 2026-12-20 · combat (Combat Chat 186) · **Champions (lab only): Esc from the camp's ALTER or MAGIC keeps the shared light** (game.json menus esc_keeps_light; camp_screen.gd). Before: Pool's Esc as EXIT (EXIT lit).
@@ -946,11 +947,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
