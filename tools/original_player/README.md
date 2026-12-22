@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 451 (2026-12-22): Death Knights: Kalaman after Ariela: the sivaks at 13,3 and the captive at 8,0 won
+
+- Lab `~/gbr/player_lab/p451` (p450's files and saves, sed, chmod). No reboot: DOSBox :97 was on slot G's state.
+  At G: **FIX in camp healed everyone** (SIR LOIN 0 -> 121, unconscious only); REST 9:45 whole; slot H `H_rested451`.
+- **The cry (Cluebook C16), 13,3:** from 15,0 `W S W S S` (the house's door is 13,2 S). **7 SIVAKs** (27 HP) at 18-22,11-14:
+  LUNA `FIREBALL@AT:20,12` (all 7 within d2 8; ours d2 25+) and MOONSHINE `@group`, fighters GUARD: **won in round 2**, BOO -2
+  (`p451/sv1`). "A CRY TO THE WEST!". Slot I `I_sivaks_won451`.
+- **The slashed trail:** event-19 squares mark the slashed fabric (entering 12,3: "AHEAD THE FABRIC WALL IS SLASHED OPEN");
+  a fabric side (wall code 6) elsewhere asks "CUT THROUGH?" (NO). New `p451/troute.py X0 Y0 X1 Y1` (crosses a 6 only beside
+  an event-19 square). The Cluebook's two X squares are **event 23: 8,0 and 0,11**. Walked 13,3 W W, then 10,3 N N W (9,1),
+  E S W S W N N W N to 7,0. Slot J `J_x_door451` (7,0).
+- **8,0 E (the X): 6 SIVAKs, 2 BLACK MAGEs (28), BLACK WIZARD (32), 2 EVIL WARRIORs (73)**, knot 32-36,11-15. Fresh planner
+  (`p451/x1/plan.md`, BURST): MOONSHINE `FIREBALL@AT:34,13` caught all 11 (4 sivaks dead, casters to 11-15), LUNA MM at the
+  wizard, the clerics' Holds; LUNA's Fireball @group finished the casters; MMs and blows the warriors: **won try 1, nobody
+  down** (`p451/x1/f.log`). Then "THE CAPTIVE IS NOT SEBAS, BUT A YOUNG MAN ... ARE YOU NAMED LUNA TICK?" YES: a message,
+  **journal 36**, "HE TEACHES A CHANT THAT WILL HELP YOU IN DULCIMER", XP. Slot **E `E_knight_rescued451`** (camp at 8,0).
+- **Spoils: every member was at the item limit (16) or the weight**: TAKE did nothing, silently, for all seven. POOL, then
+  LUNA dropped a plain staff and hoopak and JOINed her darts (16 -> 10 items), then took the **DART** and **BANDED MAIL**
+  (the Cluebook's Dart of the Hornet's Nest and Banded Mail +2), the 16 darts and two bracers; SHARE; 121 steel left (no
+  one took it). Plate, shields, swords, staves left.
+- **The Elixir of Youth** (the Cluebook: for defeating Ariela) is in nobody's items (VIEW, all seven; LUNA's read before the
+  take) and no Kalaman text names it: not yet found. No difference needing a code change.
+
 ## Player 450 (2026-12-22): Death Knights: Kalaman: the aides won again, Ariela (red dragon) won on try 2
 
 - Lab `~/gbr/player_lab/p450` (p449's, sed, chmod). DOSBox :97 restarted with `p450/boot.py a`, `d`, `e` (the slot letter
