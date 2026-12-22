@@ -2523,6 +2523,12 @@ func _on_hit_specials(i: int, j: int, slot2: bool = false, d20: int = 0) -> void
 		paralysis = 63
 	if _hit_has(am, allowed, 0x45):
 		paralysis = roll(1, 9, "paralysis rounds") + 10     # drider (GAME.OVR 0x10341)
+	# Champions' paralysing hits (its own ids; GAME.OVR 0x12BF3, 0x13DCA; code only): 69 (the kapak's and the ghast's,
+	# conditions 2 and 3: any hit) and 88 (the ghoul's, condition 2, the first kind; not on an elf, race byte 0x5A 0 or
+	# 1) call 0x10BF5 with 100: Pool's 0x10246 (the save vs paralysation, "IS PARALYZED", 100 rounds at strength 12).
+	if am.has_affect(SpecialAffects.CH_OWN + 69) or (not slot2 and am.has_affect(SpecialAffects.CH_OWN + 88)
+			and tm.race_id > 1):
+		paralysis = 100
 	# The handlers (GAME.OVR 0x102F4, 0x10316, 0x10341) call 0x10246: the save (0xB0:0x43), with no test for a target
 	# already held (a ghoul's bite on a member its claw paralysed is saved against), and on a failure "IS PARALYZED"
 	# and the effect appended (0xB0:0x52 = 0x2BD3C runs no add-effect handlers: no racial d100, as a half-elf's
@@ -4412,6 +4418,18 @@ func _act_powers(i: int) -> void:
 			_curse_breath(i, int(b[0]), 3, int(b[1]), true, int(b[2]), String(b[3]), false)
 			if c.moves <= 0 and c.attacks <= 0:
 				return
+	for b in CH_BREATHS:
+		# Champions' dragon breaths (its own ids; GAME.OVR handlers 0x33079 for 6, 83, 104, 0x32E32 for 90, 0x32AF5 for
+		# 84, 0x32CDA for 85; code only, combat190 lab): each a save vs breath for half of the breather's max HP, the
+		# lines naming no element (the type byte DS:0x6B31 carries the breath bit 0x20), and the turn ended.
+		if m.has_affect(int(b[0])) and not c.down and c.moves > 0:
+			if int(b[0]) == SpecialAffects.CH_OWN + 85:
+				_ch_lightning_breath(i)
+			else:
+				_curse_breath(i, int(b[0]), int(b[1]), int(b[2]), bool(b[3]), int(b[4]), String(b[5]), false, int(b[6]),
+						int(b[7]), bool(b[8]), int(b[9]))
+			if c.moves <= 0 and c.attacks <= 0:
+				return
 	if m.has_affect(0x100 + 131):
 		# Curse's hell hound (effect 131; Combat Chat 92: Talonius' Curse magic.pas EffBreatheFireAdjacent, read only;
 		# not yet seen in DOSBox): a target pick as for spell 65, then d100: over 50 nothing; else a target beside it
@@ -4551,8 +4569,13 @@ func _act_powers(i: int) -> void:
 const BREATH_STALE_SIDES: Array = [Vector2i(4, 5), Vector2i(2, 9)]
 
 
+## Champions' (`aim_spell`, `charges`, `reset_over`, `cloud`; GAME.OVR 0x33079, 0x32E32, 0x32AF5): the aim is that
+## spell's computer pick (36 Animate Dead for the green dragon's, reach 5; only spell 61's refuses a helpless figure);
+## the strength set to `charges` in the first round, and with `reset_over` whenever it is over 3 too (the monster's
+## record loads it 255, so the white and red dragons and Maya breathe even when they can't in the first round, while a
+## black or green dragon that can't keeps its 255); `cloud`: the green dragon's (combat_spells.gd cone_targets).
 func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, kind: int, words: String,
-		element_words := true) -> void:
+		element_words := true, aim_spell := 61, charges := 3, reset_over := false, cloud := 0) -> void:
 	var c: Dictionary = combatants[i]
 	var m: PartyMember = c.who
 	var rec: Dictionary = {}
@@ -4562,16 +4585,17 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 			break
 	if rec.is_empty() or magic == null:
 		return
-	if round_no <= 1:
-		rec.value = 3
+	if round_no <= 1 or (reset_over and int(rec.value) > 3):
+		rec.value = charges
 	if int(rec.value) <= 0:
 		return
 	c.target = -1
-	if not find_target(i, false, magic.spell_range(i, 61)):
+	if not find_target(i, false, magic.spell_range(i, aim_spell)):
 		return
-	if CombatSpells.held(combatants[c.target].who):
+	if aim_spell == 61 and CombatSpells.held(combatants[c.target].who):
 		return
-	var targets: Array[int] = magic.cone_targets(i, combatants[c.target].cell, rays, reach, BREATH_STALE_SIDES)
+	var targets: Array[int] = magic.cone_targets(i, combatants[c.target].cell, rays, reach, BREATH_STALE_SIDES, null,
+			cloud)
 	if enemies_only:
 		for k in targets:
 			if not _enemy_of(c, k):
@@ -4593,6 +4617,63 @@ func _curse_breath(i: int, id: int, rays: int, reach: int, enemies_only: bool, k
 		if dmg > 0:
 			_routine_line(k, SpecialAffects.damage_words(tm.name, dmg, kind if element_words else 0))
 			hurt(k, dmg, kind)
+	rec.value = int(rec.value) - 1
+	c.moves = 0
+	c.attacks = 0
+
+
+## Champions' breaths (`_act_powers`): id, rays, reach, enemies only, element, words, the aim's spell, the strength
+## set, its reset over 3, the cloud. 6 (Maya) and 83 (white) cold and 104 (red) fire as Silver Blades' (one handler,
+## 0x33079: reach 8, 7, 9; Maya's once a fight); 90 (black) acid as Curse's, one ray of 6; 84 (green) "breathes
+## poison", aimed as spell 36 and spread 3 around the line's end, its own side too. 85 (blue): _ch_lightning_breath.
+const CH_BREATHS: Array = [
+	[SpecialAffects.CH_OWN + 6, 3, 8, true, SpecialAffects.COLD, "BREATHES COLD", 61, 1, true, 0],
+	[SpecialAffects.CH_OWN + 83, 3, 7, true, SpecialAffects.COLD, "BREATHES COLD", 61, 3, true, 0],
+	[SpecialAffects.CH_OWN + 84, 1, 3, false, 0, "BREATHES POISON", 36, 3, false, 3],
+	[SpecialAffects.CH_OWN + 85, 0, 0, false, SpecialAffects.ELECTRIC, "", 51, 3, false, 0],
+	[SpecialAffects.CH_OWN + 90, 1, 6, true, SpecialAffects.ACID, "BREATHES ACID", 61, 3, false, 0],
+	[SpecialAffects.CH_OWN + 104, 3, 9, true, SpecialAffects.FIRE, "BREATHES FIRE", 61, 3, true, 0],
+]
+
+
+## Champions' blue dragon (its own 85; GAME.OVR 0x32CDA; code only): the strength set to 3 in the first round, none
+## left no breath; aimed as a computer's Lightning Bolt (spell 51; nobody to aim at: no breath); "BREATHES!", then the
+## bolt (0x315C6 on the aim's square, then 0x3167A walked 10 squares from the breather through the aim, as Lightning
+## Bolt's), each figure it meets saving vs breath for half of the breather's max HP; the turn ended.
+func _ch_lightning_breath(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	var rec: Dictionary = {}
+	for a in m.affects:
+		if int(a.effect) == SpecialAffects.CH_OWN + 85:
+			rec = a
+			break
+	if rec.is_empty() or magic == null:
+		return
+	if round_no <= 1:
+		rec.value = 3
+	if int(rec.value) <= 0:
+		return
+	var plan: Dictionary = magic._ai_plan(i, 51, true)
+	if plan.is_empty():
+		return
+	var aim: Vector2i = plan.cell
+	message.emit("%s BREATHES!" % m.name)
+	view_flight(c.cell, aim)
+	var dmg := m.hp_max
+	var state := {"last": -1}
+	var hit_one := func(p: Vector2i) -> bool:
+		var k := occupant(p)
+		if k >= 0 and k != int(state.last) and k != i:
+			var t: PartyMember = combatants[k].who
+			var hit := dmg / 2 if _save(t, 3, 0) else dmg
+			if hit > 0:
+				_routine_line(k, SpecialAffects.damage_words(t.name, hit, 0))
+				hurt(k, hit, SpecialAffects.ELECTRIC)
+		state.last = occupant(p)
+		return field != null and field.tile(p.x, p.y) >= 0 and not field.walkable(p.x, p.y)
+	hit_one.call(aim)
+	_bolt(c.cell, aim, 10, dmg, hit_one)
 	rec.value = int(rec.value) - 1
 	c.moves = 0
 	c.attacks = 0
