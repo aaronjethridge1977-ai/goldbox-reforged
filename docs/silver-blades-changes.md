@@ -1170,6 +1170,50 @@ Lab `data/c267/st267/`.
   other 4 the dispel's 50% roll, which fell otherwise in that run; a run with the same rolls was equal). The fight's
   first mover differs (initiative dice). Not looked at: MAGES AND SOLDIERS' fight itself (Combat's).
 
+## 29. The ruins' events left after the door sweep, the town's houses (main chat 278, 2026-12-22)
+
+Frames and scripts in the lab's `data/c278/st278/` (README.txt); the original on olab (:91), each case poked as chat
+266's sweep (the counters held, the zone [4C4B], the party cells C24B-C24F and DS:89D7-89DB, Up: `ev_orig.py`), ours
+by `mem=`/`at=` (**`at=` leaves the square cell C04F stale: set it with `mem=C04F:` too**, or ECL1.32's step script
+reads the old square).
+
+1. **Chat 266's 400 doors, the texts** (*seen*, from its logs: `cmp_text.py`): the same text after every door in both
+   (arrows, slime, scum, unstable passage, the gateway), as well as the squares.
+2. **ECL1.32's events the sweep never reached** (*seen*, from save G, flags poked to first visits): A DRAGON AND GIANTS
+   GUARD A SMALL TREASURE (zone 1, 7,15; [4C4F] bit 4 clear) and FLEE (0,5 N, 43,34 N); AN OLD RED DRAGON CHALLENGES
+   YOUR INTRUSION (zone 9; [4C50] 0: the party at 13,12 under the page) and FLEE (0,3 N, [4C50] 128, 43,32 N); A DUSTY
+   BIER HOLDS ANCIENT REMAINS (zone 3, 8,15), and under SEARCH: SEARCHING THE CATAFALQUE ..., EACH CHARACTER RECEIVES
+   1533 EXPERIENCE POINTS (no monsters: 2 jewelry x 2200 + 12 plus x 400 over 6; Talonius' Silver Blades postcbt.pas,
+   read only), DAGGER, LEATHER ARMOR, SCROLL, JEWELRY 2; BANITES APPROACH. (zone 6) to the frenzied attack's page;
+   BLACK CIRCLE TROOPS DRAG A SCREAMING WOMAN. (zone 10, 1,1) to RESCUE HER / LEAVE; zone 1's 8,12 (event 58)
+   prints nothing in either; the gateway's YES: the Well at 14,1 S. **Equal** but two (below); the dragon's and the
+   gateway's pictures animate (the original's own frames include ours' to the pixel: `op/f*`). The fights not taken.
+3. **Fixed, the sky after a step's move script** (*seen* twice, `op/bier0` and `op/bis0` from two boots; display):
+   through zone 9's door to zone 3's 8,15, the step script CALLs the refresh, then sets the new zone's sky cell (A069:
+   0x49FE from its table); the bier's page shows the new green sky, ours the old red until the page's refresh. The
+   walking loop redraws the 3D view after the move script and the move, before the square's event (Talonius' Pool
+   v1.3, Curse and Silver Blades eclvm.pas, read only: ResolveMovement, DisplayMapView, then vmRun[2]), with the sky
+   cells as they stand; the place line isn't redrawn. Ours (main.gd `_view_redrawn_after_move`, every game): the
+   CALL's sky is dropped there, its place line kept. An arrival (NEW_ECL) keeps chat 121's rule: no redraw between
+   its on-move and its event.
+4. **Fixed, the place line after a script's move with no redraw** (*seen* in `op/red0`, the routine: EclCall redraws
+   only with a flag set, and no CALL comes before the page; display): the old red dragon's script moves the party to
+   13,12 and prints its page; the original keeps "43,34 N" (the step script's CALL; the step then counted 4AFE to
+   33), ours showed 43,33. The stale-view rule (main chat 110) now keeps the status cells as the line last showed
+   them (main.gd `_stale_status`; Silver only, the other games have no status cells).
+5. **New Verdigris** (*seen*, save D): Priam's house (3,4 from 3,5 N): picture 80, WELCOME BACK ..., then I DON'T KNOW
+   IF YOU HAVE EVER BEEN TO YULASH ... JOURNAL ENTRY 47.; the old man's house (2,9 from 3,9 W): HE SMILES ... STAY AND
+   LISTEN / LEAVE, LEAVE: YOU LEAVE THE BUILDING. at 3,9; again: HE IS PEACEFULLY SNORING AWAY. **Every frame the same
+   pixels**, the place line and time too. Not taken: the old man's tale (RANDOM 3, 35% an item) and the townhouses'
+   60% greetings (dice).
+6. **The Well** (*seen*, save C): the gate at 14,1 (event 12, [4C60] bit 8 clear): THE GATE IS DEAD AND LIFELESS. THE
+   OPPOSITE END HAS NOT BEEN OPENED.; with the bit set: A PORTAL RISES BEFORE YOU. DO YOU STEP INTO IT? (NO); 1,7 with
+   [4CA8] 128: YOU FIND A MESSAGE AND A POUCH ... JOURNAL ENTRY 60., then EACH CHARACTER RECEIVES 5000 ... (100 gems x
+   250 over save C's five) and GEMS 100. **Equal** (the portal's picture animates) but one, Combat's: **the coin list's lit word**
+   (no items: TAKE opens the coin list at once; the original lights EXIT, TAKE's place in VIEW TAKE ... EXIT under the
+   shared highlight, and Enter takes the lit word; ours lights SELECT: `op/pouch3`, `pouch4`; Talonius' Silver Blades
+   money.pas TakeMoneyMenu, menucore.pas MenuVertical, read only; known-differences, the board).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
