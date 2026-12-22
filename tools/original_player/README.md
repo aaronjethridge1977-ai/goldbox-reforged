@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 471 (2026-12-22): the Draconian Caves: Crysia skipped by edit, locs 5, 8, 7, 18, 22, 19
+
+- Lab `~/gbr/player_lab/p471` (p470's). **DOSBox on its own Xvfb :96** (pid in `player_lab/run/xvfb96.pid`): from 11:24
+  the Combat lane's Godot runs (`combat_lab/combat196/run.sh`, DISPLAY=:97) took the keys on :97 (board request).
+- **Crysia, loc 4 (8,17): lost twice, skipped by edit** (card 17; `p471/defeat_crysia.md`; plans `plan_crysia4.md`,
+  `plan_crysia4b.md`): [00A8] = 1 and [00E9] = 1 (save bytes 167, 232) + XP (SIR +3,746, others +4,120: an
+  **underestimate**: loc 7's like fight gave 8,248 each). Door save for Jeremy in `.lab\for-jeremy\darkqueen-crysia\`.
+- **Loc 5** (5,20, SEARCH on, S from 5,19): white mage scroll, shield, jewelry, 200 steel, 600 XP each.
+- **Loc 8 (5,15 from the S): CAST DISPEL MAGIC** at the event (BOO: "DISSIPATES"), then ~6 auraks, ~10 sivaks and a
+  Dark Wizard: Silence on a sivak, two Fireballs on the back rows, Missiles and a Flame Strike on auraks, fighters
+  QUICK. Won twice: the first win (8,201 each) was lost to a save that didn't land; the replay won with SIR, AXEL, BOO
+  unconscious: **only the standing members got XP** (14,352 each; 4 x 14,352 = 7 x 8,201 + 1).
+- **Loc 7 (1,19 from 2,19): won on a fresh planner's plan** (`plan_loc7.md`): the party starts inside ~6 auraks, ~9
+  sivaks, ~5 bozaks. **Auraks can't be aimed at by hand** (NEXT skips them, MANUAL shows no TARGET on their squares);
+  QUICK melee and area spells reach them. Clouds at aims beside them, five Fireballs at (-2,3) with no member inside
+  (dx²+dy² ≤ 10 counted every time). 8,248 XP each, 370 steel. **Loc 18** (0,19): the Mayor, Journal 47.
+- **Loc 22 (14,2 from 14,3, YES to the decoy): lost once unplanned** (BAND killed by spider poison; reloaded), **won on
+  a planner's plan** (`plan_loc22.md`): both Fireballs on the pack's centre in round 1, CONTINUE BATTLE? NO; 2,342 each.
+  **Loc 19** (16,7 from 15,7). The SE way to 19 passes the beholders (15); 14,7's east wall is rock, not a door.
+- Keys learnt: a **cast list remembers its last row** (read the highlighted row before CAST: `p471/sel.py` started,
+  not reliable yet); **delayed spells ask their aim when they go off** (keys sent for an aim land in the next
+  member's turn: wait for the aim screen); **cures are touch range** in combat; moving away from a foe draws a blow.
+- `dqk/qgeo.py`: routes and event ids from GEO.GLB (the caves = block 2); the caves' ids in `dqk/README.md`.
+- Slots: **I = 27,4 camping (the way to the dragons, 24 at 23,7; `saves/dq_I_loc24_way471`)**; G = 14,2 after 22;
+  F = 14,3 (22's door); J = 1,19 loc 7 won; H = the mouth rested. DOSBox :96 **pid 1459957** at I (walking screen).
+  No difference from ours found (original-only play); no code change.
+
 ## Player 470 (2026-12-22): Caergoth's dragons won on the third try, the harbour, the DQK skip tools
 
 - Lab `~/gbr/player_lab/p470` (p469's, sed p469/player_469). Tools in `tools/original_player/dqk/` (README there):
