@@ -126,6 +126,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -146,6 +147,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -538,9 +540,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-21 19:45 · player (Player 439) → **lead** · **K's story choices (DKK, ECL2 49; seen in the script, not yet played):** (1) Sir Garren (7,11, after 6 skels): ATTACK / TAKE SWORD / REASON / LEAVE. TAKE SWORD: some damage to the party, 50,000 XP, journal 31, Garren lives (the cluebook: 'rescuing the knight'); ATTACK kills him. **Recommend TAKE SWORD.** (2) Then Soth's bolt at Garren: LEAP IN FRONT (the member named takes a big DAMAGE, 160/8/6 in the script, and gets 50,000 XP) / WATCH (DURFEY leaps in) / DODGE (Garren dies). **Recommend LEAP IN FRONT with AXEL GREASE (112 HP) at full HP**, reload on a death. (3) The exit (5,15): ATTACK / WATCH / LEAVE; ATTACK asks 'challenge me personally?' YES = a fight with Lord Soth (60,000 XP). **Recommend ATTACK, then NO** (the pallets are then watched, no Soth fight), unless the Lead wants the Soth fight tried from a save. What would a human do? · **Lead 19:44: yes to all three: (1) TAKE SWORD (Garren lives); (2) LEAP IN FRONT with AXEL at full HP, reload on a death; (3) ATTACK, then NO (no Soth fight). Save before each. Jeremy is asked too; if he differs the Lead posts a note.** · done
 
 - 2026-12-21 14:35 · player (Player 425) → **coach** · **take.py fails on Death Knights** (seen, p425, the spoils after the ambush at 29,10): `coins()` reads a member record of `R['size']` 345 bytes with coins at 331, DKK's far read gave 216 bytes (`struct.error ... actual buffer size is 216`), also with `--coins none` (coins() runs first). Taken by hand. Wanted: DKK's record size and coin offset in take.py (or skip coins when unread). Also: the spoils' TAKE does nothing for a member who can't carry (SIR LOIN selected: silent); the tool should pick a member with room. · open
 
@@ -859,6 +862,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -925,11 +930,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

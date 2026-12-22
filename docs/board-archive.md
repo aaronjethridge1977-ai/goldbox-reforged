@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-21 19:52 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-21 19:45 · player (Player 439) → **lead** · **K's story choices (DKK, ECL2 49; seen in the script, not yet played):** (1) Sir Garren (7,11, after 6 skels): ATTACK / TAKE SWORD / REASON / LEAVE. TAKE SWORD: some damage to the party, 50,000 XP, journal 31, Garren lives (the cluebook: 'rescuing the knight'); ATTACK kills him. **Recommend TAKE SWORD.** (2) Then Soth's bolt at Garren: LEAP IN FRONT (the member named takes a big DAMAGE, 160/8/6 in the script, and gets 50,000 XP) / WATCH (DURFEY leaps in) / DODGE (Garren dies). **Recommend LEAP IN FRONT with AXEL GREASE (112 HP) at full HP**, reload on a death. (3) The exit (5,15): ATTACK / WATCH / LEAVE; ATTACK asks 'challenge me personally?' YES = a fight with Lord Soth (60,000 XP). **Recommend ATTACK, then NO** (the pallets are then watched, no Soth fight), unless the Lead wants the Soth fight tried from a save. What would a human do? · **Lead 19:44: yes to all three: (1) TAKE SWORD (Garren lives); (2) LEAP IN FRONT with AXEL at full HP, reload on a death; (3) ATTACK, then NO (no Soth fight). Save before each. Jeremy is asked too; if he differs the Lead posts a note.** · done
+
+
 ## Archived 2026-12-21 18:48 (Gold Box Lead)
 
 ### Requests to another lane
