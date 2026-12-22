@@ -14682,6 +14682,10 @@ open
 - Voice Wood's exits by the map edge (ECL on-move, [C04B]/[C04C] = x,y): 0,8 Dulcimer, 0,0 Throtl Keep, 13,0 and 0,15
   others, elsewhere Turef. Back W from 0,8: "THROUGH THIS ARCH ... DULCIMER" YES -> Dulcimer 15,8.
 - Dulcimer: FIX (4.5 h) + REST to 03:32 uninterrupted, all full. Slot **I `I_dulc_rested459`**.
+- **Out of Dulcimer: the south gate 7,15 (step S): LEAVE DULCIMER? YES** -> overland 31,5 (STRANGE TOWN: NO). Toward
+  **Dargaard Keep, overland 22,3** (N of the graveyard 22,4; the Cluebook's Q: the drawbridge, DENISSA, archers if we
+  linger; never quite safe to rest; turning weaker; Durfey leaves with Lenore). Up to 31,4: monsters in the distance,
+  FLEE (escaped). Slot **J `J_overland459`** (overland 31,4, rested in Dulcimer before). Stopped at the context line.
 - No difference needing a code change.
 
 ## Player 458 (2026-12-22): Death Knights: Dulcimer done (guards x2, the lich, the phylactery); into Voice Wood
