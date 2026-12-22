@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 455 (2026-12-22): Death Knights: the graveyard finished (4 wards); the Cerberus raid to the fortune teller's tent
+
+- Lab `~/gbr/player_lab/p455` (p454's, sed, chmod). DOSBox :97 (pid 3078581) was on slot J's state. Saves: **only A-J**
+  (`dsv.sh`; a K answer leaves the slot prompt open).
+- Graveyard (block 64): rested at 7,3; **dog CALLed at 10,13** (it then guards camp: "THE DOG STANDS GUARD"); slot A
+  `A_grave_dog455`. Vampires (random, 10,6) won (TURN + 2 MMs). **Gravedigger 1,1 GRAB RUBY** (journal 51, shovel);
+  **runes 2,1 YES** (slot B `B_runes455`, rested). **Woman 9,9** dug up (XP; slot C `C_woman455`). **Captive 12,10:
+  6 WRAITHs + 2 GHOULs** (the Cluebook's "2 more"): 3 TURNs + MMs, won, nobody hurt (`p455/cap1`). Wards **15,7, 8,0**
+  (rocs random at 10,0 won; slot D `D_ward2_455` rested), **0,7** (rocs at 2,7 won), diary **0,15** (journal 38; slot E
+  `E_ward3_diary455`), **8,13 last: "THE UNDEAD ATTACKERS ARE REDUCED TO DUST"**, XP; slot F `F_wards_done455`. Out by
+  8,15 S (YES; the dog goes back to its grave). Flags after: [4C89] 5, [4C87] 2.
+- **Cerberus in the raid = still ECL3 block 80** (block 84 is the town after the raid: "THE TENT ... IS EMPTY").
+  At the gate 7,15: **4 SPECTREs + 4 WRAITHs** won (TURNs, MMs; nobody hurt, no drain). Town hall door 7,5: **4 ZOMBIE
+  GIANTs** (50 HP) in two pairs far apart: **Fireball @AT:35,13 and @AT:19,12** (22-44 each), won. Town hall YES:
+  journal 48, "Zakarie's house NW". FIX + rest in the hall (raid: rest anywhere); slot G `G_townhall455`. Zakarie's
+  house 1,0: "seized" (slot H `H_zak_house455`).
+- **The tent is 15,15, entered from 15,14 facing S** (on-move event 27; tent = event 4, ECL 0x8710); Player 453's
+  "6-8,8" is the street (event 5 "main section"). With [4CA7]=1 (town hall told): "TENT IS CLOSED ... GRAVELLY VOICES ...
+  ENTER?" -> 0x8944: **ROGUE MAGE HIGH (MON1CHA 69) + 4 HIGH WIZARDs (68)**, then Zakarie opens the armory, 25,000 XP.
+  **Slot I `I_tent_door455`** (15,14, rested, unbuffed). Plan `p455/tent/plan.md` (fight card checklist). Buffs were cast
+  (Resist Fire x3, Minor Globe, PfE x3, Prayer, Bless) and then the run hit the context line before ENTER: answered NO;
+  the buffs are spent in the live game (reload I to have the spells back).
+- New `p455/cc2.sh CASTER "SPELL" [TARGET]` (camp cast, DKK's 7 rows via pick.py; cl.sh's row order fixed in the lab).
+- No difference needing a code change.
+
 ## Player 454 (2026-12-22): Death Knights: the graveyard: funeral won (one reload), the gravedigger's flags read
 
 - Lab `~/gbr/player_lab/p454` (p453's, sed, chmod). Cerberus: `m` first (the bottom row must read EXIT for dstep),
