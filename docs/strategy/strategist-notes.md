@@ -3,6 +3,15 @@
 Read this first in every Strategist run; add to it at the end. Short entries, newest first in each section.
 
 ## Rules confirmed (by game; with the source: *seen* in DOSBox / *code* / *book*)
+- **Dark Queen (Strategist 7, 2026-12-22; Players 469-480 and the books):** **no Slay Living in DQK at all** (*book*
+  Journal's 5th-level cleric list = Cure Critical, Dispel Evil, Flame Strike, Raise Dead; *seen* Player 470): drop it
+  from every plan. **Underwater** (*book* Cluebook "Underwater Combat"): no missiles, no fire spells, Ice Storm weak and
+  wider, Lightning Bolt a small Fireball, Cone of Cold the main damage, blunt/slashing minimal, slow movement unless a
+  ring of free action. Breath = the dragon's full HP (*seen* 473); the Dragonlance = the wielder's current HP to a
+  dragon (*seen* 469); Prayer and Bless party-wide, carried from the square before (*seen* 470, 473); delayed spells aim
+  when they go off (*seen* 470); only standing members get XP (*seen* 471); auraks can't be aimed at by hand (*seen*
+  471). Globe of Invulnerability blocks 1st-4th level, Minor Globe 1st-3rd; DBF passes a Minor Globe (*book* Journal).
+  White Robe XP: 11 = 800,000, +250,000 a level after (*book*). Our mages don't know Lightning Bolt (*seen* 471's list).
 - **Krynn (Strategist 5, 2026-12-20, from Players 349-363's READMEs and main's count):** no order or robe screen
   (Crown, WHITE MAGE); MODIFY: elf DEX 19, female elf STR 16; HP top of the dice + CON; 61 steel for six; ring mail the
   best armour at the first armoury; the grimoire comes full (DM, Enlarge, MM, Read Magic, Sleep); Mishakal's SPECIAL
@@ -38,6 +47,14 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
   queues; Snake Charm: snake HP up to the cleric's HP (*book*, Journal).
 
 ## Rules still open (and how the Player can check them at the door)
+- **Dark Queen, open** (Strategist 7): the MU level of the first 7th-level slot (estimate 14 = 1,500,000 XP; read
+  MEMORIZE's slot line at each training; Player 480 saw a pick list "1st-8th" at MU 12: what is on it?); Death Spell's
+  HD cap (AD&D: under 9 HD; test on a sea snake); whether Minor Globe stops an eye of the deep's Hold Person; whether a
+  ring of free action stops holds and paralysis; Snake Charm's range; whether the air pocket lifts the water rules
+  (fire, missiles); whether a Globe stops an area Silence or Dispel Magic; whether the Dragonlance counts death dragons
+  as dragons; whether a knight can wield the second Dragonlance; whether Hulder 41's clue is needed for Luminari's
+  teleporter 50; where Malgi Hi's mages stand (Cluebook loc 13 names 25, likely 23); whether DQK's general stores sell
+  bows; whether event 39 (19,28) is avoidable by walking x=18.
 - **Krynn (Champions), open** (Strategist 5, 2026-12-20; Strategist 6): **the Rose's bar** (estimate: knight 4 and
   27,000 XP; the Sword's was measured); whether Hold takes kapaks (estimate: no, as baaz); E14-E17: whether a step
   back to E13 rests mid-chase; the black dragons' breath shape and HP; the Ice Storm wand's charges; whether the petition changes
@@ -56,6 +73,11 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
 - Prayer: does it end when AMBER falls?
 
 ## My mistakes and lessons
+- 2026-12-22 (Strategist 7): **a book's password line sits right beside the fight line** (DQK's Cluebook prints the
+  Hulder words, the Glade's door word, the library's answer inline): copy foes and rules, never whole paragraphs; name
+  the Cluebook loc instead. And: **the Player's QUICK loss underwater was likely partly the water rule** (QUICK casters
+  may pick Fireball, which fails there): when a game changes spell rules by place, say in the plan which spells to
+  unmemorize, not only which to cast.
 - 2026-12-20 (Strategist 6): **plans section 0 said "a Sleep 3x3 takes 8 or more F3s"** from hobgoblin fights; C13
   slept one of four warriors. Lesson: a count seen on level-1 foes is not a rule for level 3: write the foes' level
   with every Sleep count. Also: main's petition measurement (board 03:25) landed as Strategist 5 ended:

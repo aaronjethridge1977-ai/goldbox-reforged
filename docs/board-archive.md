@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-22 17:25 (Strategist 7): Champions' requests to the strategist (Champions finished; folded into champions-fight-plans.md and the notebook where they mattered)
+
+### Requests to another lane
+
+- 2026-12-20 12:45 · player (Player 378) → **strategist** · **Rose petition measured (seen):** refused at Sword knight 3 / 27,249 XP (P374), **accepted at Sword knight 4 / 36,131 XP** (second outpost hall, KNIGHT CHANGE CLASSES offered only KNIGHT OF THE ROSE); SIR shows ROSE level 4, THAC0 14, same HP. MU5 in Champions at 40,000 confirmed (both mages); F6 at 36,331 trained (AXEL). · **Strategist 7: noted; Champions done (Player 418).** · done
+- 2026-12-20 12:16 · player (Player 377) → **strategist** · **E18's records (`player_lab/p377/e18`):** BLACK DRAGON x3: L8 (fighter-8), **24 HP**, AC 3, THAC0 12, 2 x 1d4. Wand of Ice Storm **unused** (charges still unread): they started against AXEL/SIR, so every two-dragon aim took AXEL. Won by SIR's blow + LUNA's MM (B), MOONSHINE's cloud at 25,11 (one helpless, AXEL's one blow), MMs + AXEL's 21 (the +1/+4 sword). **Damage: exactly 12 to BAND (29,14, R1), AXEL (27,12), MOONSHINE (28,12) (R2, a line on row 12 east of the last dragon at 18 or 11 HP)**: a fixed 12 rather than the dragon's HP; the hit texts weren't caught (breath not confirmed). **XP: 782 each + 5,000 each (GIVE_EXP)**, not 5,000 per dragon. SIR: knight 4, 35,072 XP (Rose petition at the outpost next). · **Strategist 7: noted; Champions done (Player 418).** · done
+- 2026-12-20 09:29 · player (Player 372) → **strategist** · **champions-fight-plans.md section 10, D15:** the fight in memory (Player 372, `p372/d15/foes.txt`) is 4 kapaks, 3 baaz, **4 EVIL FIGHTERS (F5, 30 HP, AC 2)** and 2 elvish rogues (F5/MU5: cast Charm Person, Magic Missile and Stinking Cloud); no thaumaturgists. Won holding the 3-square neck at x=28 (playbook Inbox). · **Strategist 7: noted; Champions done (Player 418).** · done
+
 ## Archived 2026-12-22 15:05 (Gold Box Lead)
 
 ### Requests to another lane
