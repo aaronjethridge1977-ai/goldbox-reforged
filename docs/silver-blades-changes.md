@@ -1248,6 +1248,40 @@ the loaded block, found by its bytes, two copies for ECL1.32), in ours in a re-p
 The lab's DOSBox frames show one lab slip only: a second `sel.py BEGIN ADVENTURING` in the game moves the roster's
 lit member (rows 4-5 in the old man's first frames), not a difference.
 
+## 31. The Well's and the headquarters' step events left unseen (main chat 280, 2026-12-22)
+
+Frames and scripts in the lab's `data/c280/st280/` (README.txt); the original on olab (:91) by st278's `ev_orig.py`
+(BLK=33, 34), ours by `sbwin.sh` with `mem=`/`at=` keys; each event listed from its block's step ON_GOTO (ECL1.33
+9B9D: 32 events, ECL1.34 9AEE: 46) against sections 16-30 (`evsum.py`, `ev34.py`).
+
+1. **The headquarters' rooms** (*seen*, save J, flags poked to first visits): the captain at 8,0 (ATTACK / PARLAY /
+   LEAVE, PARLAY: THE CAPTAIN REFUSES ..., LEAVE), and with [4C4D] 128 THIS IS THE OLD ADMINISTRATION BUILDING. and
+   GUARDS ATTACK!; the warm key at 8,4 (THE KEY FROM THE COMMANDER'S OFFICE GROWS WARM ...) and with SEARCH on YOU HAVE
+   FOUND A SECRET DOOR TO THE SOUTH! ([4C52] 255 in both); the watch officer's bedroom (OPEN WARDROBE); the two officers
+   (AN OFFICER ... / ANOTHER OFFICER ... DISAPPEARS, [4C5A]); the officer's trunk (journal 43); the mess hall, kitchen,
+   pantry, closet; the practice room (LEAVE); A STRONG FORCE PUSHES YOU BACK INTO THE POOL!; the inner sanctum's page
+   (RETREAT); the noise and the maelstrom (RETREAT; HOLD GROUND: GARRET DETECTS THAT THE FORCE IS ILLUSIONARY!, WAIT:
+   THE PUNY BAND OF ADVERSARIES RUNS AWAY!; the second visit: GARRET YELLS ...); the library (EACH CHARACTER RECEIVES
+   400 ..., CLER SCROLL 3 SPELLS and two MAGE SCROLLs, the treasure's EXIT and THERE IS STILL TREASURE LEFT ...). **Every
+   frame the same pixels** outside our automap (rows 14-15: the place line and SEARCH beside it, coordinates equal).
+2. **The fight pages** (*seen*, one boot each, stopped at the page): YOU HAVE ENTERED A BARRACKS AREA. THE GUARDS
+   CHARGE!, THE DOOR IS GUARDED. THEY ATTACK!, THIS IS THE ARMORY. BLACK CIRCLE GUARDS ATTACK!, the Well's SMALL RED
+   DRAGONS ATTACK! and SUB-ADULT RED DRAGONS ATTACK! (the picture animates: ours' frame is one of the original's), the
+   Well's wandering BLACK CIRCLE TROOPS ATTACK! and BANITES ATTACK! (both rolls set as section 30): **equal**. The fights
+   not taken.
+3. **The Well's answer for gems** (*seen*, save C with five members' gems set to 30 in the save, [4C63] 255, [4C64]
+   144): THE WELL REQUESTS GEMS. YES: the gems pooled, 100 taken, the rest given back in party order (GARRET 30, DURGIN
+   20, the others 0), A PARCHMENT SCROLL RISES ... JOURNAL ENTRY 68.; asked again, YES: NOT ENOUGH GEMS., A POWERFUL
+   FORCE PUSHES YOU OUT (7,6): **equal**, the gems on each VIEW sheet too (0 pixels). The Well's picture animates.
+4. **The maelstrom's roll never matters** (*code*): its check (9CF3) compares RANDOM 20 with [7C9E], which Silver's
+   window has no case for (Talonius' Silver Blades eclmenu.pas SpecialReadZ1, read only): a plain cell, 0 in the
+   original's memory (read in DOSBox), so the first member who is okay always sees through it; ours reads a plain cell
+   there too, and its frames name GARRET as the original's.
+
+Not taken: the fights; the Banite priest (after the factions' fight only); YOU FIND YOURSELVES BACK AT THE WELL ([4C62]
+255 from a later area); the portals' YES (other areas); the HQ's random monsters ([4C4D] 255, after the inner sanctum).
+No CLOCK without a redraw came up.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
