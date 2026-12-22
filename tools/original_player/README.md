@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 462 (2026-12-22): Death Knights: Dargaard Keep floor 2: the guards 5,5, the golems, lever 3,3, guards 5,9, Sebas, the prisoners
+
+- Lab `~/gbr/player_lab/p462` (p461's, sed p461 and player_461, chmod; `dk/`, `dk2/` copied; saves copied, not linked).
+  Lead's run player_463. Live game checked: 5,4, AXEL 1,221,444. From the walking menu press `m` (MOVE) before
+  `dstep.py`; arrow keys do nothing in the menu.
+- **5,5 try 2 (`dk2/g55/plan.md`, `f2.log`):** Prayer, Bless, Minor Globe; MMs + Hold killed/held both mages in round 1;
+  BOO's **Silence at the death knight: "DEATH KNIGHT REFLECTS THE SPELL"**; a vampire **charmed AXEL** (BOO's Dispel
+  freed him); the death knight's Fireball twice (SIR 52, BAND 52, LUNA 26); MMs on the vampires; BAND and LUNA walked out of
+  the blast (`MV:`, `--danger 0`); melee killed the death knight. **Won, no drain.** 2 bracers, 2 x 8 darts (MOONSHINE;
+  AXEL can't carry: TAKE silent). Clerics freed. Slot **E**; rested + FIX, slot **F**.
+- **Golems 3,5 (8 FLESH GOLEMs):** two Fireballs at 26,9 did nothing (no text, all 40/40); melee won, BOO 52/89. **Wall
+  lever 3,3 pulled** (portcullis 2,7). Cell 1,7 FIX + REST, slot **H** (save word: WORD 9 after INTRODUCTION =
+  **COMPUTER**; `p462/dsv.sh` now types it).
+- **Guards 5,9 (2 SPECTREs, 3 FLESH GOLEMs, 2 VAMPIRE MAGEs; door slot I):** MMs at the mages, TURN x2, melee; LUNA's
+  Fireball at 24,10 hit mage and spectre for 31, not the golem beside them. **Won, no drain.** Sebas 8,7 (journal 54,
+  dies). Cell 9,7 REST + FIX, slot **J**. Random WERETIGERs x5 at 12,5: melee, 637 XP each.
+- **Prisoners 14,2 (the only way to the cache 7,3; door slot A): ATTACK: 6 HIGH PRIESTs (41) + 2 VAMPIRE CLERICs (55).**
+  Two Fireballs at 26,9 (the back row and three of the front, ours 4 rows off) killed 6 in round 1; BOO's
+  Silence@AT found no target (wasted); MMs + melee finished. **Won, nobody hurt.** Plain plate/shields/maces left.
+  "Cerberus saved". Slot **B `B_prisoners_won462`** (14,2, spells partly spent: Fireballs 2 of 4 used). DOSBox :97 **pid 3943104**.
+- Not done: the cache 7,3 (facing W), the tome 13,9 (50,000 XP), Sturm 14,13, the vampires' ambush 6,1-6,2, stairs 8,14.
+- No difference needing a code change.
+
 ## Player 461 (2026-12-22): Death Knights: Dargaard Keep's second floor entered (the arrival fight, the floor lever)
 
 - Lab `~/gbr/player_lab/p461` (p460's, sed p460 and player_460, chmod; `dk/` copied). Lead's run name player_462 (the

@@ -161,3 +161,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T05:36:42-05:00	player_461	deathknights	reload	dk2 arrival	BOO drained (89->82); slot I	48
 2026-12-22T05:36:42-05:00	player_461	deathknights	won	dk2 arrival	2nd try, nobody hurt	48
 2026-12-22T05:36:42-05:00	player_461	deathknights	reload	dk2 guards 5,5	BOO drained by a vampire; slot D	48
+2026-12-22T05:46:59-05:00	player_462	deathknights	won	dk2 5,5 guards	try 2; AXEL charmed (dispelled), 2 DK Fireballs, no drain; DK reflects Silence	48
+2026-12-22T05:54:05-05:00	player_462	deathknights	won	dk2 golems 3,5	Fireball x2 showed no damage text; melee won; lever 3,3 pulled; slot H	48
+2026-12-22T05:59:09-05:00	player_462	deathknights	won	dk2 guards 5,9	MMs at the vampire mages, TURN; golems immune to Fireball; no drain	48
+2026-12-22T06:06:02-05:00	player_462	deathknights	won	dk2 prisoners 14,2	6 high priests + 2 vampire clerics: 2 Fireballs at 26,9 killed 6; nobody hurt; slot B	48
