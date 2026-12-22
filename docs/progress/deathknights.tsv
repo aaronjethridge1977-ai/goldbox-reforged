@@ -177,3 +177,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T06:49:24-05:00	player_464	deathknights	edit	dk2-vampires	card 17 after two losses: [4C05]=0 (84A3's clear), +3,164 XP each (try 2's pay); defeat report p464/defeat_vamp.md; slot H	49
 2026-12-22T06:58:41-05:00	player_465	deathknights	start	Dargaard Keep floor 3	slot J 8,14	49
 2026-12-22T07:03:54-05:00	player_465	deathknights	won	weretigers 3,13	try 1, 27 turns	49
+2026-12-22T07:15:07-05:00	player_466	deathknights	start	dargaard-f3-inner	P466 from 4,14	49
+2026-12-22T07:17:53-05:00	player_466	deathknights	won	weretigers-3-10	P466 try 1, melee + MMs	49
+2026-12-22T07:26:17-05:00	player_466	deathknights	reload	durfey-11-11	P466 try 1: AXEL drained round 1, TURNs no effect	49
+2026-12-22T07:29:36-05:00	player_467	deathknights	lost	durfey-11-11	P466 try 2: AXEL drained x2, SIR x1; TURN no effect	49
+2026-12-22T07:30:46-05:00	player_466	deathknights	edit	durfey-11-11	P466 [4C03]=1 [4C02]=3, no XP (card 17)	49
+2026-12-22T07:40:25-05:00	player_466	deathknights	lost	lord-soth	P466 try 1: two foe Fireballs round 1, LUNA+MOONSHINE down	49

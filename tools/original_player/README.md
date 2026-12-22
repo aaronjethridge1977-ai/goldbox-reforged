@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 466 (2026-12-22): Death Knights: Dargaard Keep top floor: the route in, Durfey passed by edit, Soth try 1
+
+- Lab `~/gbr/player_lab/p466` (p465's, sed p465 and player_465; `dk/`, `dk2/`, `dk3/`, `saves/` copied). Live game checked:
+  floor 2 14,14, AXEL 1,375,382. Stairs 8,14 CLIMB; 4,14 door slot **D**; the one-way door to 3,14 and the inner route
+  (`p466/dk3/map.md`, "Player 466"): the voice 1,12 and 2,6, doors to rock 2,10 and 1,3, **Lenore joins at 1,4**.
+- **Weretigers 3,10** (`dk3/tig2/`; door slot **E** at 3,11): won on try 1, melee + MOONSHINE's MMs (LUNA had none).
+- **Statues 10,11: IGNORE sets [4C02]=1, so the 2 IRON GOLEMs join Durfey's fight** (8AC5); ATTACK would fight them first.
+- **Durfey 11,11** (`dk3/durfey/`; door slot **F** at 10,11): UNDEAD DURFEY + 4 SPECTREs + 2 IRON GOLEMs, spectres in
+  contact at the start; TURN (BAND, BOO, L11) showed no text and turned nothing; **drained both tries** (AXEL, SIR). Card
+  17: `p466/defeat_durfey.md`, door save `.lab/for-jeremy/deathknights-durfey/`, **passed by edit** (`p466/durfeyedit.py`:
+  [4C03]=1, [4C02]=3, the event's own writes; no XP). The previous edit (P464's vampires) had set fights won since.
+- **Lord Soth 12,6** (`dk3/soth/plan.md`, `f.log`; door slot **G `G_soth_door466`** at 12,7, before the heals): SOTH
+  59 HP AC 0 fi18, 4 DEATH KNIGHTs 50 HP, 5 IRON GOLEMs 80 HP; Soth and the knights in contact at the start. **Try 1
+  lost:** two foe FIREBALLs in round 1 (25 + 30 to each of the back row; SIR 51 + 30) and fear: LUNA and MOONSHINE down.
+  MOONSHINE's Minor Globe wasn't in her effects. Stopped at the context wrap line before try 2 (healed and buffed in camp
+  at 12,7, not saved). DOSBox :97 pid **1919572**.
+- cl.sh: the caster picked by pick.py (party.py prints nothing on DKK), target rows without DURFEY.
+- No difference needing a code change.
+
 ## Player 465 (2026-12-22): Death Knights: Dargaard Keep floor 3: the weretigers, the one-way doors, back to rest
 
 - Lab `~/gbr/player_lab/p465` (p464's, sed p464 and player_464; `dk/`, `dk2/`, `dk3/`, `saves/` copied). Live game checked: 8,14,
