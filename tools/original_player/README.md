@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 479 (2026-12-22): Daenor carried to the NW hall; the eggs mission; training (context-limited)
+
+- Lab `~/gbr/player_lab/p479` (p478's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). DQK saves are A-J only.
+- **Daenor's scene at 5,5 needs LOOK** (handler 8AC1: [0019] = 1 or [009A] = 0; walking in only prints "A ROYAL
+  BEDROOM"). HEAL -> "will the party cast Cure Light Wounds?" YES -> "the spell has no effect ... powerful protection"
+  -> "you'll have to carry him". On the way (10,11) the Crysia vision plays; at 5,9 a random **Marauder of the Deep**
+  (one, QUICK; it left the map: NO to CONTINUE BATTLE? = won, 2,000 XP each, no damage). NW hall 3,9 SHOUT: the elves
+  take Daenor, journal entry 13, Lyzian: the eggs in **Celanost**, the **Crylokon** (use it only at the air bubble;
+  twice). Slot I = `dq_I_daenordone479`.
+- **Irenia is closed**: missions are drawn only while [00AC] = 255 (b7 96AA); the Daenor scene sets 254 (b9 958D).
+  Irenia = guardroom event 9 (b7 89C8) while [00AC] = 3.
+- **GEO 3** = palace (rows 0-7), city (8-18), tunnel (19-27), Celanost (28-37); the map wraps at x (0,12 <-> 19,12,
+  event 55 = edge). Teleports need a type-4 wall ahead: event 60 (15,8 N -> palace 8,7; also 7,18, 15,18, 16,18 S:
+  not tried yet), 61, 62 (15,27 S), 63 (18,0 N). qgeo.py doesn't follow them.
+- **Training: event 48 at 1,11** ("young elves are sparring", YES -> the party menu; Down picks a member, T). AXEL ->
+  fighter 13, BAND and BOO -> cleric 13, LUNA -> magic-user 13 (learned **Death Spell**; offered 1st-8th level). SIR
+  LOIN nothing; **MOONSHINE not tried**. Slot I = 1,11 N after training (`dq_I_trained479`).
+- No difference from ours; no code change. Next: MOONSHINE at 1,11; then 15,18 or 16,18 S into the tunnel (Celanost).
+
 ## Player 478 (2026-12-22): Lyzian's Daenor mission taken; sahuagin in the palace won (context-limited)
 
 - Lab `~/gbr/player_lab/p478` (p477's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). New: `cyc2.sh SECS`
