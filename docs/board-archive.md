@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-22 10:00 (Combat Chat 195): P236, done
+
+### Requests to another lane
+
+- 2026-12-22 09:35 · P236 · desk → combat · **QoL: mark a secret door on the maps once it's found** (YOU HAVE FOUND A SECRET DOOR TO THE SOUTH!), not only after it's used; all three games. · combat 195: built (automap.gd note_text, main.gd one line): each game's wording read from its ECL (Pool ECL5.7, 7.22-23, 8.13, 8.29; Curse ECL2.3-4, 4.33; Silver ECL1.34, 3.99); tested on a synthetic map (lab combat195/gd/p236.gd, 8 cases), not yet seen in a game window · done
+
 ## Archived 2026-12-22 09:03 (Gold Box Lead)
 
 ### Requests to another lane
