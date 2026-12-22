@@ -220,6 +220,7 @@ const SB_RANGER := SB_OWN + 105        # (EffRangerDamageBonus, condition 4, aft
 ## at file 0x144D5 and 0x33AF6, and its condition lists, 0x34527; no reconstruction: Combat 188, lab combat188/idmap.txt).
 ## Its ids whose handler and conditions are Pool's under another number run as Pool's (effects_own "as_pool"):
 const CH_OWN := 0x300
+const CH_HOOPAK := CH_OWN + 7      # Champions' hoopak (0x10DF0, conditions 10 and 4): its own damage (weapon_damage)
 const CH_CON_SAVES := CH_OWN + 0x5E    # (0x13E90, condition 12) the dwarf's and kender's: the Constitution bonus (Pool's
 										# 0x61 table) to saves of kinds 0, 2 and 4 (Pool's 0x5A and 0x61 in one)
 const CH_DWARF_HIT := CH_OWN + 0x1A    # (0x115D0, condition 10) the dwarf's +1 to hit a target whose type flags
@@ -649,6 +650,18 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		types: ItemTypes, dmg: int, roll: Callable = Callable(), ranged: bool = false,
 		notes: Array = [], save: Callable = Callable()) -> int:
 	var wtype := weapon.type if weapon != null else -1
+	if attacker.has_affect(CH_HOOPAK) and roll.is_valid():
+		# Champions' 7 (conditions 10 and 4, GAME.OVR 0x10DF0; code only, Combat 192): the kender's hoopak sets the damage:
+		# beside the target (distance under 2) 1d6 + 2 + Strength's damage bonus, further 1d4 + 1, each + the readied
+		# weapon's byte 0x32 (record 0x147's item: its plus), kept to a byte. Its condition-10 copy is drawn and thrown
+		# away (combat.gd hoopak_draw). Read as Pool's 0x07 (the Manual's training) before Combat 191.
+		var held := attacker.readied_weapon(types) if types != null else weapon
+		var plus := held.plus if held != null else 0
+		if ranged:
+			dmg = int(roll.call(1, 4)) + 1 + plus
+		else:
+			dmg = int(roll.call(1, 6)) + 2 + plus + attacker.strength_damage_bonus()
+		dmg = posmod(dmg, 256)
 	var fire := attacker.has_affect(FLAME_TONGUE)
 	if fire:
 		dmg += flame_tongue_bonus(target)     # the attacker's condition 4: after 29, before 103

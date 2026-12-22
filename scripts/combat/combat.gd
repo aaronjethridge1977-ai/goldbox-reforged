@@ -1102,6 +1102,7 @@ func shoot(i: int, j: int) -> void:
 		need -= SpecialAffects.hit_bonus(am, tm)
 		need -= script_hit_mod(am)
 		var d20 := roll(1, 20, "%s shoots %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
+		hoopak_draw(am, d20, range_of(a, t) > 1)
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
 		if d20 > 1 and blinked(j):
 			free_miss = true
@@ -1806,6 +1807,13 @@ static func slope_dir(from: Vector2i, to: Vector2i, strict := false) -> int:
 
 
 ## Range from a to b in squares, from their closest cells.
+## Champions' hoopak (its 7) in condition 10: the damage drawn there (1d6 beside, 1d4 further) and thrown away, since
+## condition 4 draws it again (GAME.OVR 0x10DF0; code only, as Silver Blades' 75's copy: on a d20 above 1).
+func hoopak_draw(am: PartyMember, d20: int, far: bool) -> void:
+	if d20 > 1 and am.has_affect(SpecialAffects.CH_HOOPAK):
+		roll(1, 4 if far else 6, "%s hoopak (condition 10, replaced)" % am.name)
+
+
 func range_of(a: Dictionary, b: Dictionary) -> int:
 	var pr := closest(a, b)
 	return range_between(pr[0], pr[1])
@@ -2303,6 +2311,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		var d20 := roll(1, 20, "%s to hit %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
 		if d20 > 1 and am.has_affect(SpecialAffects.SB_GIANT_SLAYING) and SpecialAffects.giant_slain(tm):
 			roll(6, 6, "%s giant slaying (condition 10, replaced)" % am.name)     # Silver Blades' 75: drawn, then set again
+		hoopak_draw(am, d20, false)
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
 		if d20 > 1 and blinked(j):
 			free_miss = true
