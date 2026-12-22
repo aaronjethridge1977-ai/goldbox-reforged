@@ -2436,9 +2436,20 @@ func _exec(ins: Dictionary) -> void:
 					_seams_text = text
 				text_changed = true
 		"CLEAR_BOX":
+			var box_redraws := bool(GameData.game().get("clear_box_redraws", false))
+			if box_redraws and _wait_typing():
+				return
 			_runes_to_box = true
 			view_held = -1
-			if bool(GameData.game().get("clear_box_redraws", false)):
+			if box_redraws:
+				# Main chat 284 (DOSBox, Silver's ECL3.80 0x8E96: the frost giants' LEAVE and FLEE move the party,
+				# CLEAR_BOX, a redraw, the script ends: the text box empty under EXIT; Talonius' Silver Blades and
+				# Curse border.pas, read only: the frame's redraw clears rows 1-22, the text rows too). Ours kept
+				# the giants' page. The text typed out first, as before a PRINT_CLEAR.
+				if text != "":
+					text = ""
+					white_from = -1
+					text_changed = true
 				# Curse (Talonius' Curse eclvm.pas EclClearBox, read only; DOSBox, main chat 192, Yulash's SNEAK IN): the
 				# frame, the party list and the place line redrawn, the view black inside its frame (a picture up keeps
 				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
