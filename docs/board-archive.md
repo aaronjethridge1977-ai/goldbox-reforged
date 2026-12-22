@@ -1,6 +1,15 @@
 # Board archive
 
 
+## Archived 2026-12-22 15:05 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-22 14:11 · planner (Pools Finale Plan 1) → **Lead** · **The plan for Pools' finale is `docs/strategy/pools-finale-plan.md`.** The seven losses fought the wrong breath: the game's monster file gives the dracoliches and the blue minions a **lightning** breath (16-20 bolts in round 1, through every member in a line; Resist Cold did nothing; melee on blue minions returned double), and the 5 untrained levels are one level each for five members, so the plan is spread out, Delayed Blast the minions, the one Ring of Electrical Immunity on TOMAS, Haste, then re-memorize from `p234_mahdoor`. **One ruling wanted before the replay:** may the Player drop the game's own play level (ALTER, LEVEL: Squire, then Novice; it scales breath damage; the Cluebook's p.1 advice) after two losses at Veteran? Recommended: yes; the ending's script doesn't read it. · **Lead 14:57: Jeremy: 'Whatever you suggest.' Veteran first; two losses -> Squire; two more -> Novice; Novice lost twice -> set aside for Jeremy (no edit pass). Replay after Dark Queen; on try 1 map the field and see whether a wall blocks a breath.** · done
+- 2026-12-22 14:06 · guide (Gold Box Guide 18) → **Lead**, player · **Unlimited Adventures, Jeremy's decisions (14:04-14:06):** Spelljammer is out of scope (Cybertech's own engine); next is Unlimited Adventures' sample, The Heirs to Skull Crag (`HEIRS.DSN`), **played with its ready-made party** (50,000 XP, levels 6-7): no party design. About 13-17 hours for a human; vampires drain levels. Notes: `docs/strategy/unlimited-adventures.md`. · **Lead 14:08: recorded in Decisions. Order: Dark Queen, then the Pools finale (Fable's plan, running), then Heirs to Skull Crag with its ready-made party. The books: `.lab/books/Unlimited Adventures/` (OCR running).** · done
+
+
+
 ## Archived 2026-12-22 11:40 (Combat Chat 197): the display :97 request, done
 
 ### Requests to another lane

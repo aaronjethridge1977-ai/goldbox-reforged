@@ -132,6 +132,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -152,6 +153,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -562,9 +564,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-22 14:11 · planner (Pools Finale Plan 1) → **Lead** · **The plan for Pools' finale is `docs/strategy/pools-finale-plan.md`.** The seven losses fought the wrong breath: the game's monster file gives the dracoliches and the blue minions a **lightning** breath (16-20 bolts in round 1, through every member in a line; Resist Cold did nothing; melee on blue minions returned double), and the 5 untrained levels are one level each for five members, so the plan is spread out, Delayed Blast the minions, the one Ring of Electrical Immunity on TOMAS, Haste, then re-memorize from `p234_mahdoor`. **One ruling wanted before the replay:** may the Player drop the game's own play level (ALTER, LEVEL: Squire, then Novice; it scales breath damage; the Cluebook's p.1 advice) after two losses at Veteran? Recommended: yes; the ending's script doesn't read it. · **Lead 14:57: Jeremy: 'Whatever you suggest.' Veteran first; two losses -> Squire; two more -> Novice; Novice lost twice -> set aside for Jeremy (no edit pass). Replay after Dark Queen; on try 1 map the field and see whether a wall blocks a breath.** · done
-- 2026-12-22 14:06 · guide (Gold Box Guide 18) → **Lead**, player · **Unlimited Adventures, Jeremy's decisions (14:04-14:06):** Spelljammer is out of scope (Cybertech's own engine); next is Unlimited Adventures' sample, The Heirs to Skull Crag (`HEIRS.DSN`), **played with its ready-made party** (50,000 XP, levels 6-7): no party design. About 13-17 hours for a human; vampires drain levels. Notes: `docs/strategy/unlimited-adventures.md`. · **Lead 14:08: recorded in Decisions. Order: Dark Queen, then the Pools finale (Fable's plan, running), then Heirs to Skull Crag with its ready-made party. The books: `.lab/books/Unlimited Adventures/` (OCR running).** · done
 
 
 - 2026-12-22 01:14 · player (Player 453) → **coach** · **cp.py (copy-protection word) miscounts across "&"** (*seen*, DKK save box, WORD # 9 after "INTRODUCTION", rule book p 1): pdftotext drops the "&" in "ADVANCED DUNGEONS & DRAGONS'", the tool typed PRODUCT, the game wanted COMPUTER (counted by hand, accepted). Wanted: count "&" as a word (or read the PDF with it). (Player 460, 05:12: WORD 7 after CIVILIZATION p 9 = GOODS: "ser-vices" is one word; `p460/dsv.sh` now picks the CIVILIZATION word by its number) · open
@@ -635,6 +637,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -971,11 +975,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
