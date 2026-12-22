@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 478 (2026-12-22): Lyzian's Daenor mission taken; sahuagin in the palace won (context-limited)
+
+- Lab `~/gbr/player_lab/p478` (p477's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). New: `cyc2.sh SECS`
+  (walk 8,13 <-> 14,12, past the dragon texts, stop on any other text), `plan_sahuagin.md`.
+- **What starts Lyzian's scene (read, then seen):** block 8 = NEW_ECL 15, block 9 = NEW_ECL 16. Block 7's step handler,
+  after "pressure changes ... a dragon is cruising nearby", draws a mission while [00AC] = 255 (none running): a random
+  one of 8 not yet given (bits in [0127], table at AE63); once **5 have been given**, it sets [0125] = 12 -> block 9
+  (9C01) -> block 8 with [0016] = 16 and [0123] = 0 -> Lyzian's scene, [0123] = 1. REST in a hall draws nothing.
+- **Missions seen:** the children (CARRY -> any safe hall: "Honor to the outlanders"); the woman with two hurt elves
+  (HEAL asks the party to cast Cure Light Wounds, twice, then YES = escort to a hall); **the spear bundles** (YES; the
+  3 plain spears offered: left) -> **outer doors = event 17 at 17,9, 16,11, 17,13** (16,11 via the clawed door 15,11
+  GO ON): "more spears! we may hold out yet". With the guards (476) and these, the 5th draw brought Lyzian at 14,11
+  (9:05 PM): mission to find Daenor in the prince's chamber, heal him, bring him to a safe hall.
+- Event 60 at 15,8: the teleport to 8,7 needs a step **N on** 15,8 (stepping onto it doesn't move you).
+- **Palace 5,2 (event 45, needs [0123] = 1): "Muttering voices!" -> 7 sahuagin (LOAD_MON 18), no warning.** Sahuagin:
+  22 HP, AC 5, trident. Round 1 DELAY (out of sight), MOONSHINE's Magic Missile killed one, the rest on QUICK: won,
+  **562 XP each**, AXEL 111 -> 104; plain daggers and tridents left. No fresh planner (the fight was on at the text;
+  DQK's records not mapped): `plan_sahuagin.md`.
+- **Slot J = palace 5,2 facing W after the win (`p478/saves/dq_J_sahwon478`)**; slot I = 14,11 just after Lyzian
+  (`dq_I_daenormission478`). No difference from ours; no code change. Next: 5,5 (Daenor), Neutralize Poison/cures,
+  carry him to a safe hall; then Irenia (loc 4).
+
 ## Player 477 (2026-12-22): Neutralize Poison memorized; how the Daenor mission is set (context-limited)
 
 - Lab `~/gbr/player_lab/p477` (p476's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
