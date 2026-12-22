@@ -1417,7 +1417,11 @@ static func _cline_step(w: Dictionary) -> bool:
 ## direction (CollectConeTargets' centerDir, set only at a figure found) is a leftover stack byte and indexes past the
 ## side tables; empty: the center line's last step (unseen).
 ## `cells`, when given, gets every cell the cone's lines cross (the aim preview, P194).
-func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [], cells = null) -> Array[int]:
+## `cloud` (Champions' green dragon, its rays 0xFF; GAME.OVR 0x2F50E at 0x2F7E9): no side rays, and the figures are
+## instead those within `cloud` of the line's end with a clear line from it (the near list 0x3F031: any side, nearest
+## first by the line's length), the breather left out (code only).
+func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [], cells = null,
+		cloud := 0) -> Array[int]:
 	var o: Vector2i = c.combatants[i].cell
 	var t := aim
 	var dirs: Array[int] = []
@@ -1441,6 +1445,23 @@ func cone_targets(i: int, aim: Vector2i, rays: int, reach: int, stale: Array = [
 				break
 			if not _cline_step(wl):
 				break
+	if cloud > 0:
+		var near: Array = []      # [steps, index]
+		for k in c.combatants.size():
+			if k == i or c.combatants[k].down:
+				continue
+			var best := -1
+			for q in c.cells(c.combatants[k]):
+				var l: Vector2i = c.line_steps(t, q)
+				if l.y == 1 and c.range_between(t, q) <= cloud and (best < 0 or l.x < best):
+					best = l.x
+			if best >= 0:
+				near.append([best, k])
+		near.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+		var out: Array[int] = []
+		for e in near:
+			out.append(int(e[1]))
+		return out
 	var list: Array[int] = []
 	var found := false
 	var center := 8
