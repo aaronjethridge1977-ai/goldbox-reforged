@@ -1,7 +1,7 @@
 # Board archive
 
 
-## Archived 2026-12-22 17:25 (Strategist 7): Champions' requests to the strategist (Champions finished; folded into champions-fight-plans.md and the notebook where they mattered)
+## Archived 2026-12-22 17:18 (Strategist 7): Champions' requests to the strategist (Champions finished; folded into champions-fight-plans.md and the notebook where they mattered)
 
 ### Requests to another lane
 
