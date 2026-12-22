@@ -2211,6 +2211,12 @@ func _exec(ins: Dictionary) -> void:
 			# Pool's only CLOCK (7:17 0x9D37, the nomads' escorted walks) always follows a GOSUB,
 			# and there the slot read holds 0: no time passes (DOSBox: 13 + 5 steps, the clock
 			# cells unchanged; differential check 94). Other cases keep the operand (not seen).
+			# Main chat 279 (DOSBox, Silver Blades' old man, ECL1.16 0xB09C, CLOCK 6, 3: the tale's and the next pages keep
+			# "2,9 W 00:19" and "06:20", the time after six hours only at the refresh CALL 0xB3C0 or the treasure's
+			# screen; Talonius' Silver Blades, Curse, Pool eclvm.pas EclClock, read only: AdvanceTime, no redraw): the
+			# place line keeps the time it was drawn with (place_drawn, as a held line: the refresh CALL draws it anew
+			# only with a redraw pending). The square's event only: the move script runs before the walking loop's redraw.
+			var shown_time := GameClock.text(self) if state == State.RUNNING and running_entry == 1 and not on_overland else ""
 			if a.size() >= 2:
 				# Curse's CLOCK (two operands, content/curse/ecl.json): the amount, then the clock's counter it
 				# counts (1 minutes ... 4 days; Talonius' Curse eclvm.pas EclClock and AdvanceTime, read only).
@@ -2219,6 +2225,17 @@ func _exec(ins: Dictionary) -> void:
 					minutes_passed += GameClock.advance(self, unit, _value(a[0]))
 			elif prev_op != "GOSUB":
 				minutes_passed += GameClock.add_minutes(self, _value(a[0]))
+			if shown_time != "" and GameClock.text(self) != shown_time:
+				if place_drawn.is_empty():
+					place_drawn = {"hide": read_byte(0x49FB), "at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15,
+						read_byte(PARTY_DIR) & 3], "time": shown_time}
+					var sc: Dictionary = GameData.game().get("status_cells", {})
+					if not sc.is_empty():
+						place_drawn["status"] = [read_var(String(sc["x"]).hex_to_int()),
+							read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
+					place_hold = true
+				elif not place_drawn.has("time"):
+					place_drawn["time"] = shown_time
 		"GOSUB":
 			stack.append(pc)
 			_jump(a[0])
