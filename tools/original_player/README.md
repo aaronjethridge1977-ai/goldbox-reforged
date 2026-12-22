@@ -14685,6 +14685,22 @@ open
 - Maid 5,13 (TALK: the key). **Patrol 1 (VAMPIRE x2 + VAMPIRE MAGE) at 1,12: turned in round 1** (0 XP, [4CC3]=1).
   Servants' door 1,9 N (the key), quarters 1,4 (journal 22). **Patrol 2 (5 WEREBOARs + 3 BLACK MAGEs, MU 10, mixed into
   our front) at 1,8: won** (MMs, Holds, melee; 2,823 XP each; 3 BRACERS taken). [4CC3]=2. FIX. Slot **E `E_pat2_won460`**.
+- **The orb:** from 1,8 by the code-6 walls (`BAD=99 kroute.py`: E N N W N N N N W N N E E S E; the quarters' north
+  passage): **patrol 3 at 0,0 (3 FLESH GOLEMs + 6 SPECTREs): won, no drain** (TURN x2, Fireball x2 at AT:24,10 behind the
+  golems). Closet 3,1: the orb smashed ([4CC5]=1). Slot F; REST uninterrupted (to 01:45), slot **G `G_orb_rested460`**.
+- **The save box asked WORD 7 after CIVILIZATION** (p 9): **GOODS** ("ser-vices" one word, as P437's SHOPS = 10);
+  `p460/dsv.sh` now picks the word by its number.
+- **Patrol 4 (4 WRAITHs + 4 WERETIGERs, mixed into us), 1st try: drained SIR 9 -> 8, BAND 11 -> 10: reloaded G**
+  (`p460/reload.sh SLOT`: boot, load, BEGIN, prints square and XP). 2nd try (wraiths in our front row): TURN x2, MMs at the
+  wraiths, melee: **won, no drain** (`dk/pat4b`). **"MAGIC SHIMMERS ... SERVANTS FREED": 50,000 XP each** ([4CC3]=5).
+  Slot H. Three steps on: the servants' **skull** ([4CC3]=6).
+- To the stairs avoiding the commander's guards (`BAN=4,3`): the throne room 7,3, **11,2 S: the chanting: LISTEN,
+  CONTINUE TO LISTEN -> stopped ([4CC9]=3)**, no clerics (the altar's sword not taken), the coffins' text 13,6, **stairs
+  14,0: CLIMB? NO** for now. Camp: **9 WRAITHs interrupt: turned in round 1**; REST whole. Slot **I `I_stairs_rested460`**
+  (14,0, full). DOSBox :97 **pid 3873375** on slot I's state (camp menu).
+- Not done (optional): the commander's guards 4,3 (two fights), the coffin's vampires 12,7, the clerics (gone), the
+  barracks' S.A. amulet (text only), the throne's tunnel (the skull) to the graveyard.
+- No difference needing a code change.
 
 ## Player 459 (2026-12-22): Death Knights: Voice Wood done (the altar, fight 8, the Voice's hall: the rod)
 
