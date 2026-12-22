@@ -47,6 +47,10 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
   queues; Snake Charm: snake HP up to the cleric's HP (*book*, Journal).
 
 ## Rules still open (and how the Player can check them at the door)
+- **Dark Queen (Strategist 8, 2026-12-22; Player 481):** the tunnel's random fights **chain**: a rest at 19,13 and a
+  FIX at 18,20 were each broken by another fight; QUICK wins them but left 4 of 6 at 0 HP once (*seen* 481): in the
+  tunnel, plan for the spells already memorized, not for a rest. None of Strategist 7's open lines is closed yet
+  (19,28 not replayed).
 - **Dark Queen, open** (Strategist 7): the MU level of the first 7th-level slot (estimate 14 = 1,500,000 XP; read
   MEMORIZE's slot line at each training; Player 480 saw a pick list "1st-8th" at MU 12: what is on it?); Death Spell's
   HD cap (AD&D: under 9 HD; test on a sea snake); whether Minor Globe stops an eye of the deep's Hold Person; whether a
@@ -55,6 +59,13 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
   as dragons; whether a knight can wield the second Dragonlance; whether Hulder 41's clue is needed for Luminari's
   teleporter 50; where Malgi Hi's mages stand (Cluebook loc 13 names 25, likely 23); whether DQK's general stores sell
   bows; whether event 39 (19,28) is avoidable by walking x=18.
+- **Dark Queen, open** (Strategist 8, section 7): whether a killing at Hawkbluff 21 (the lone priest) or 28 puts the
+  fortress on alert; whether the inn (9) still rests after H24's alert; whether Bai'or's villagers in B7 count as ours
+  for area spells; the Bai'or dragons' colours (read at the 1st and 2nd encounters) and DQK's breath shape; whether the
+  ring of wizardry doubles spells already memorized or only after a rest; whether T19's wizards flee once T20 is won;
+  whether T28's basking draconians are enchanted; whether Dispel Magic breaks Crysia's charm; whether mage buffs cast
+  before the Abyss's loc 1 last inside the chains' fight; whether the scroll of protection vs dragon breath covers all
+  five heads' breaths; whether the celebration starts on the King's speech (a square to buff on?).
 - **Krynn (Champions), open** (Strategist 5, 2026-12-20; Strategist 6): **the Rose's bar** (estimate: knight 4 and
   27,000 XP; the Sword's was measured); whether Hold takes kapaks (estimate: no, as baaz); E14-E17: whether a step
   back to E13 rests mid-chase; the black dragons' breath shape and HP; the Ice Storm wand's charges; whether the petition changes
@@ -73,6 +84,11 @@ Read this first in every Strategist run; add to it at the end. Short entries, ne
 - Prayer: does it end when AMBER falls?
 
 ## My mistakes and lessons
+- 2026-12-22 (Strategist 8): **Strategist 7's F1 door was written for a rest the tunnel doesn't give** (memorize Cone
+  x2 and Snake Charm x3 at 19,27); Player 481 had already memorized (Death Spell x3, no Cone, no Snake Charm) and
+  every tunnel rest was broken. Lesson: **read the Player's newest memorize list before writing round 1**, and give
+  the round both ways (with the ideal spells, and with what is in). Also: a prompt's answer in the Cluebook (a name to
+  type) is as much a code word as a password: name the loc, not the answer.
 - 2026-12-22 (Strategist 7): **a book's password line sits right beside the fight line** (DQK's Cluebook prints the
   Hulder words, the Glade's door word, the library's answer inline): copy foes and rules, never whole paragraphs; name
   the Cluebook loc instead. And: **the Player's QUICK loss underwater was likely partly the water rule** (QUICK casters
