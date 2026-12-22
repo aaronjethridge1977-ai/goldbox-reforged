@@ -38,3 +38,5 @@ skip set [00A8] = 1 and [00E9] = 1 (bytes 167, 232); walking into 8,17 then brou
 
 **Naulidis (block 7; GEO 3, 20 wide x 39 tall), Player 475:** GEO headers are height, width (qgeo.py fixed; wmap.py
 draws walls/doors/event ids). The party's x, y, facing are save bytes 1024-1026. Locked room = 11-12 x 17-18 (event 1).
+Player 476: the city is rows 8-27 in two sections joined by events 60 (15-16,18 S -> 9,19) and 61 (9,19 N -> 16,18);
+block 7's on-move ON_GOTO on [009B] at 8639; event 16 = the workshop (17,25), 14/15 = the SW safe hall door (5,17).

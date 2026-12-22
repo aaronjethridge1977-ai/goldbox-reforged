@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 476 (2026-12-22): Naulidis' safe hall, the hinge, the second ring (context-limited)
+
+- Lab `~/gbr/player_lab/p476` (p475's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). New: `ldis.py BLOCK
+  START END` (linear ECL listing, unknown bytes skipped; the flow disassembler stops on DQK's operand types 0C/10).
+- **A step costs 1 minute here** (4:04 -> 4:05 ...). Texts on the way: "pressure changes ... a dragon is cruising
+  nearby", "far off, you hear rampaging dragons" (no fight came in 80 steps).
+- **The wounded guards (8,15, block 9's encounter [0125]=2):** poisoned by sahuagin tridents; TRY TO HEAL checks
+  spells 67 and 107 in memory (GOSUB A88F; likely Neutralize / Slow Poison): none memorized, "THE SPELL IS NOT READY"
+  twice, the guards borne away (the staff/scimitar reward lost here; the encounter may come again).
+- **The SW safe hall = event 14/15, door at 5,17 (W of 6,17); rooms 0-4 x 16-18.** SHOUT and POUND give "a voice
+  shouts something muffled" (an elf in the party would answer); **LEAVE then brought "the door is unlocked ... the
+  elves welcome you"**. Inside, [00B3] = 1 (rest: no wandering). On the way out at the door: the warden and the
+  cracked **hinge: AGREE** -> **the city map (journal 64) and the second ring of free action** (AXEL GREASE; his 16
+  item slots were full: arrows joined; readied); the doorway blocked behind.
+- **Naulidis' city is GEO 3 rows 8-27 in two sections** (8-18 and 19-27; Celanost below). **Event 60 at 15-16,18
+  facing S puts the party at 9,19; event 61 at 9,19 facing N back to 16,18.** The block's on-move table: ON_GOTO
+  [009B] at 8639 (event id -> handler); **event 16 = the workshop, 17,25** ("you have no trouble finding the right
+  hinge"; a clawed door at 10,21 E: GO ON? YES).
+- Hinge brought to 5,17: "the elves unblock the door ... as strong as ever", sheltered. **Slot I = inside the safe hall
+  at 5,17 W, full HP and spells (`p476/saves/dq_I_hingedone476`).** No fight; no difference from ours; no code change.
+- Next: rest here with a Neutralize Poison memorized (the guards' encounter), then Daenor (Lyzian's bedroom, loc 7),
+  Irenia (a guardroom, loc 4), the spear bundles to the outer doors.
+
 ## Player 475 (2026-12-22): the shipwreck; Naulidis' locked room (context-limited)
 
 - Lab `~/gbr/player_lab/p475` (p474's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
