@@ -2312,6 +2312,9 @@ func _bottom_menu() -> Array:
 	# ELWEN's menu lost TURN after her TURN; Combat Chat 33). The turn itself ends the turn (0x13B39).
 	if Combat.turn_level(who) > 0 and _turn_offered(c):
 		items.append("TURN")
+	# Champions' YELL (GAME.OVR 0xB799): a kender (record race 5) while nobody has yelled this fight (DS:0x71A7).
+	if _fight_menu().has("yell_race") and who.race_id == int(_fight_menu().yell_race) and _combat.yeller < 0:
+		items.append("YELL")
 	# Champions has no QUICK on the menu: its AUTO is in DONE's list (game.json fight_menu; GAME.OVR 0xB5F7 builds MOVE
 	# VIEW AIM USE CAST TURN YELL DONE; DOSBox, Combat 188: the Tomb's fight, SIR LOIN MOVE VIEW AIM USE DONE).
 	if bool(_fight_menu().get("quick", true)):
@@ -3954,6 +3957,10 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 			_start_cast()
 		"TURN":
 			_combat.turn_undead(_combat.active)
+			_refresh()
+			_advance()
+		"YELL":
+			_combat.yell(_combat.active)
 			_refresh()
 			_advance()
 		"QUICK":
