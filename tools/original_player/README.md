@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 464 (2026-12-22): Death Knights: Dargaard Keep floor 2: the vampires' ambush (passed by edit), the stairs up
+
+- Lab `~/gbr/player_lab/p464` (p463's, sed p463 and player_463; `dk/`, `dk2/`, `saves/` copied). Live game checked: 14,13,
+  AXEL 1,370,560. Cell 10,10: REST 11 h clean + FIX, slot **F**. Camp casting by hand: the cast list's cursor is not
+  read by `lit` reliably; `import -window root` (ImageMagick) on :97 shows it.
+- **The ambush 6,2** (`dk2/vamp/plan.md`, `f.log`, `f2.log`; door slot **G** at 5,2, Prayer + Bless + Minor Globe in camp):
+  **3 VAMPIREs + a VAMPIRE CLERIC (55 HP; not a mage)**, SIR in contact with three at the start. Try 1: both TURNs did
+  nothing, "AXEL GREASE IS CHARMED", SIR drained (max HP 121 -> 96). Try 2 (no TURN): MMs 18 + 23 and BAND's **Flame
+  Strike 37 killed the cleric in round 1**, won by round 3, but **SIR drained L9 -> 7**. Both reloaded (drain). Card 17
+  (the Lead's reminder): defeat report `p464/defeat_vamp.md`, door save `.lab/for-jeremy/deathknights-vampambush/`,
+  **passed by save edit** (`p464/vampedit.py`: [4C05]=0, the event's own clear at 84A3, +3,164 XP each, try 2's pay).
+  6,2 then quiet. Slot **H `H_vamp_edit464`**.
+- **Stairs 8,14 -> floor 3** (ECL3 98; door slot **I** at 7,14): no arrival fight. Map by event `p464/dk3/map.md`,
+  listing `dk3/ecl98.txt` (`tools/ecl.py dis ... --pools`; the Pool table misreads DKK): **the finale is here: LORD SOTH
+  at 12,6 (+ 4 x mon 26, 5 statues), then the Rod of Omniscience question**; Durfey undead + 4 spectres 11,11; 7 wraiths
+  9,14; weretigers 3,13 and 3,10; every rest interruption = NIGHTMARES (9). Slot **J `J_floor3_arr464`** (8,14, spells
+  full). DOSBox :97 pid **1919572**.
+- No difference needing a code change.
+
 ## Player 463 (2026-12-22): Death Knights: Dargaard Keep floor 2: the cache, the tome, Sturm's altar
 
 - Lab `~/gbr/player_lab/p463` (p462's, sed p462 and player_462; `dk/`, `dk2/`, `saves/` copied). Lead's run player_463.
