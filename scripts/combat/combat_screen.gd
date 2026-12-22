@@ -1051,6 +1051,7 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 				row.append("%02d" % _field.tile(x, y))
 			TpDice.log.append("field %02d %s" % [y, " ".join(row)])
 	_combat = Combat.new(_field, _combatants, seed_value)
+	_combat.undead_loads = _undead_loads
 	_combat.key_queue.append_array(_typed_keys)
 	_typed_keys.clear()
 	# The members who don't fight (a duel's onlookers, anyone down, dying or dead) keep their places in the
