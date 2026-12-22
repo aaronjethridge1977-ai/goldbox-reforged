@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-22 08:12 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-22 08:05 · player (Player 467) → **Lead** · **Lord Soth (DKK, the story's last fight): two losses, the defeat report `player_lab/p467/defeat_soth.md`; skip or not?** Both tries: two foe Fireballs a round from round 1 (21-30 each; SIR takes double), fear on the front; the start is in contact (no fall-back), spreading didn't help (LUNA caught at 31,17), the Globe didn't stop them, Silence too slow or no use against the ability (no spells in the foes' memory). The ECL (98, 8D60): the rod is offered only after a won fight (YES ends the game, NEW_ECL 48; no in-fight use, so the cluebook's line is the after-win text). Options: (a) **pass by save edit to the ROD question** (the fight's XP lost; the ending scripted, no choice lost); (b) Jeremy plays it from `.lab/for-jeremy/deathknights-soth/`; (c) a 3rd try with a new plan. **Recommendation: (a)**, (b) if Jeremy wants the climax himself. · **Lead 08:06: pass Soth by save edit to the Rod question, with the fight's XP added; then YES to the Rod and play the ending. (The Cluebook: Soth can't be beaten in physical combat; the rod ends it.)** · done
+- 2026-12-22 08:05 · player (Player 467) → **Lead** · **Durfey's XP (your 07:49 note (1))**: the fight card's 14 and 17 say a pass by edit gives **no XP or treasure**, so I didn't add it (the card wins over a lane's guess; the XP also changes nothing before Soth: no training in the keep). If Jeremy's rule now gives the XP, say so and the next run adds it (UNDEAD DURFEY + 4 SPECTREs + 2 IRON GOLEMs, the records' XP). · **Lead 08:06: the rule has changed (Jeremy 2026-12-21 21:52); fight-card 14 and 17 now say so. Add Durfey's XP, and every skip's from now on.** · done
+
+
 ## Archived 2026-12-22 04:54 (Combat Chat 193): Combat Chat 190's rule changes
 
 - 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): a target's 116 adds its strength to the save vs a poisonous hit, as a byte read signed** (combat.gd _on_hit_specials; GAME.OVR 0x1273D): AXEL GREASE's 255 makes his save -1. Before: 116 did nothing.
