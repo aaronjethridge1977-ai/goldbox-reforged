@@ -541,6 +541,10 @@ func next_turn() -> int:
 			magic.cough(active)      # its turn start's handlers (category 15, GAME.OVR 0x9AA3)
 		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 79):
 			_ghast_stench(active)
+		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 48):
+			_aurak_immolates(active)
+		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 66):
+			_aurak_zaps(active)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
 				and (c.who as PartyMember).has_affect(SpecialAffects.CURSE_CONFUSED):
 			if magic.confusion_turn(active):     # Curse's condition 21 (CombatSpells.confusion_turn)
@@ -4032,7 +4036,7 @@ func _setup_free_miss() -> void:
 
 ## Adds a condition the way the original's add-effect routine (GAME.OVR 0x2C540) does:
 ## immunities first, then the save; "IS UNAFFECTED" when either stops it.
-func _afflict(j: int, effect: int, rounds: int, saved: bool, words: String) -> void:
+func _afflict(j: int, effect: int, rounds: int, saved: bool, words: String, value := 12) -> void:
 	var tm: PartyMember = combatants[j].who
 	# The effect goes on through the add-effect routine (GAME.OVR 0x2C540), saved or not, which runs
 	# the race handlers for any effect: a half-elf draws its d100 even for fear's weakening
@@ -4041,7 +4045,7 @@ func _afflict(j: int, effect: int, rounds: int, saved: bool, words: String) -> v
 	if blocked or saved:
 		message.emit("%s IS UNAFFECTED" % tm.name)
 		return
-	SpellCaster.add_affect(tm, effect, 0, rounds, 12)
+	SpellCaster.add_affect(tm, effect, 0, rounds, value)
 	# The add-effect routine's line (0x2C617) shows the effect's sparkles on the figure while it is up; "is unaffected"
 	# is printed plainly (DOSBox at speed 6, Combat Chat 68: check 543's mummies, RHIANNON / IS PARALYZED / WITH FEAR
 	# with the sparkles on her 1.79 s, no hold after; the UNAFFECTED lines 1.18 s, nothing on the field).
@@ -4306,6 +4310,10 @@ func _went_down(j: int) -> void:
 		_baaz_grip(j)
 	if tm.has_affect(SpecialAffects.CH_OWN + 70):
 		_kapak_pool(j)
+	if tm.has_affect(SpecialAffects.CH_OWN + 13):
+		_aurak_mad(j)
+	elif tm.has_affect(SpecialAffects.CH_OWN + 32):
+		_aurak_arises(j)
 
 
 ## Champions' baaz (its own 67, condition 13: as it goes down; GAME.OVR 0x129AD; code only): a d20 drawn first; then
@@ -4487,6 +4495,232 @@ func ai_balks_acid(c: Dictionary, at: Array) -> bool:
 	if lvl >= 7 or m.has_affect(SpecialAffects.own_id(99)) or bool(c.get("turned_undead", false)):
 		return false
 	return true
+
+
+## Champions' aurak (GAME.OVR, code only; lab combat191/README.md). Its own 4 (condition 14, 0x326C3): the strength set
+## to 3 in the first round (DS:0x714B, the rounds ended, 0); a d100 over 75 nothing; with strength left a second d100 of
+## 25 or less looks for a foe beside it (the near list of reach 1 after itself, the last of the other side): "BREATHES!",
+## a save vs breath (type 3, +0): made 10 damage, failed 20 and "IS BLINDED" (0x21 through the add-effect routine, no
+## time), the strength down 1 and the turn ended. No breath: up to two "FIRES AN ENERGY BOLT!", each at the computer's
+## pick for spell 61 (0x170A1), 1d8+2 a bolt and a second 1d8+2 at once when the first leaves its target standing;
+## then the turn ended. Its own 13 (condition 13, 0x110AA) as it goes down: back up on its square with 20 HP (0x36262)
+## "GOES MAD!", 32, 48, 57 and 58 (6 rounds, its end handler on) added, 13 taken off, the memorised spells cleared
+## (record 0x1E, 58 bytes). Mad: 48 (condition 15, 0x121B5) "IMMOLATES" each turn's start, 1d6 to every other figure
+## beside it; 57 (condition 10, 0x123AE) +2 to hit. 58 running out (0x123D2): 59 and 60 (3 rounds, end handler on),
+## 4, 32, 48, 57 off. 32 (condition 13, 0x117B1), down again while mad: back up with 20 HP "ARISES IN A NEW FORM", 59,
+## 60 (3 rounds, no end handler) and 66 added, 32, 4, 48, 57 and 58 taken off (58's end handler runs: another 59 and
+## 60 with it). 59 (conditions 5, 6, 9; 0x12479): every damage to it 0. 66 (condition 15, 0x1283C): the first foe
+## beside it "GETS ZAPPED!", 2d6, the turn ended. 60 ending with its handler (0x124A1): "EXPLODES!", the aurak gone
+## (status 8), every figure that was beside it 3d6 and, failing a save vs spells, "IS STUNNED" (106, which Champions'
+## lists never run). The damage lines read FROM MAGIC (DS:0x6B31 0, as the acid pool's).
+func _aurak_turn(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	var rec: Dictionary = {}
+	for a in m.affects:
+		if int(a.effect) == SpecialAffects.CH_OWN + 4:
+			rec = a
+			break
+	if rec.is_empty() or magic == null:
+		return
+	if round_no <= 1:
+		rec.value = 3
+	if roll(1, 100, "aurak acts") > 75:
+		return
+	if int(rec.value) != 0 and roll(1, 100, "aurak breathes") <= 25:
+		var j := -1
+		for k in _beside(i):
+			if combatants[k].team != c.team:
+				j = k
+		if j >= 0:
+			var tm: PartyMember = combatants[j].who
+			message.emit("%s BREATHES!" % m.name)
+			if _save(tm, 3, 0):
+				_routine_hurt(j, 10)
+			else:
+				_routine_hurt(j, 20)
+				_afflict(j, CombatSpells.EFFECT_BLIND, 0, false, "IS BLINDED", 0)
+			rec.value = int(rec.value) - 1
+			c.moves = 0
+			c.attacks = 0
+			return
+	var fired := false
+	var k := 0
+	while k < 2:
+		c.target = -1
+		if not find_target(i, false, magic.spell_range(i, 61)) or CombatSpells.held(combatants[c.target].who):
+			break
+		var j: int = c.target
+		k += 1
+		message.emit("%s FIRES AN ENERGY BOLT!" % m.name)
+		_routine_hurt(j, roll(1, 8, "energy bolt") + 2)
+		if not combatants[j].down and k == 1:
+			_routine_hurt(j, roll(1, 8, "energy bolt") + 2)
+			k += 1
+		fired = true
+	if fired:
+		c.moves = 0
+		c.attacks = 0
+
+
+## The near list of reach 1 after the figure itself (0x3F031 with reach 1): the figures beside figure i, nearest first.
+func _beside(i: int) -> Array[int]:
+	var c: Dictionary = combatants[i]
+	var near: Array[int] = []
+	for k in combatants.size():
+		if k != i and not combatants[k].down and range_of(c, combatants[k]) <= 1 \
+				and clear_line(c, combatants[k]).y == 1:
+			near.append(k)
+	_by_distance(c, near, true)
+	return near
+
+
+## The damage routine (0x35D62) with no save, DS:0x6B31 0: "TAKES n POINTS OF DAMAGE FROM MAGIC"; Champions' aurak's 59
+## brings it to nothing, no line.
+func _routine_hurt(j: int, dmg: int) -> void:
+	var tm: PartyMember = combatants[j].who
+	if combatants[j].down or tm.has_affect(SpecialAffects.CH_OWN + 59) or dmg <= 0:
+		return
+	_routine_line(j, SpecialAffects.damage_words(tm.name, dmg, SpecialAffects.MAGIC))
+	hurt(j, dmg, 0)
+
+
+## A record's own effect, or {}.
+func _own_rec(m: PartyMember, id: int) -> Dictionary:
+	for a in m.affects:
+		if int(a.effect) == SpecialAffects.CH_OWN + id:
+			return a
+	return {}
+
+
+## 0x34194 by type: the first record of the type taken off; true when its end handler (byte 4) was on.
+func _take_off(m: PartyMember, id: int) -> bool:
+	var a := _own_rec(m, id)
+	if a.is_empty():
+		return false
+	m.affects.erase(a)
+	return int(a.get("end", 0)) != 0
+
+
+func _add_own(m: PartyMember, id: int, rounds: int, end: int) -> void:
+	m.affects.append({"effect": SpecialAffects.CH_OWN + id, "spell": 0, "minutes": rounds, "value": 255, "end": end})
+
+
+## 0x36262: back up on its own square with `hp`, the line with the effect's sparkles; false when the square is taken.
+func _aurak_rises(j: int, words: String) -> bool:
+	var t: Dictionary = combatants[j]
+	var tm: PartyMember = t.who
+	for p in cells(t):
+		if occupant(p, j) >= 0:
+			return false
+	tm.status = PartyMember.STATUS_OKAY
+	tm.hp = 20
+	t.down = false
+	t.bleeding = 0
+	var was := fx_subject
+	fx_subject = j
+	message.emit("%s %s" % [tm.name, words])
+	fx_subject = was
+	return true
+
+
+func _aurak_mad(j: int) -> void:
+	var tm: PartyMember = combatants[j].who
+	if not _aurak_rises(j, "GOES MAD!"):
+		return
+	_add_own(tm, 32, 0, 0)
+	_add_own(tm, 48, 0, 0)
+	_add_own(tm, 57, 0, 0)
+	_add_own(tm, 58, 6, 1)
+	_take_off(tm, 13)
+	tm.memorized = []
+
+
+func _aurak_arises(j: int) -> void:
+	var tm: PartyMember = combatants[j].who
+	if not _aurak_rises(j, "ARISES IN A NEW FORM"):
+		return
+	_add_own(tm, 59, 0, 0)
+	_add_own(tm, 60, 3, 0)
+	_add_own(tm, 66, 0, 0)
+	for id in [32, 4, 48, 57]:
+		_take_off(tm, id)
+	if _take_off(tm, 58):
+		_aurak_unmad(tm)
+
+
+## 58's end handler: the madness over.
+func _aurak_unmad(tm: PartyMember) -> void:
+	_add_own(tm, 59, 0, 0)
+	_add_own(tm, 60, 3, 1)
+	for id in [4, 32, 48, 57]:
+		_take_off(tm, id)
+
+
+func _aurak_immolates(i: int) -> void:
+	var near := _beside(i)
+	message.emit("%s IMMOLATES" % combatants[i].who.name)
+	for k in near:
+		_routine_hurt(k, roll(1, 6, "immolates"))
+
+
+func _aurak_zaps(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	for k in _beside(i):
+		if combatants[k].team != c.team:
+			message.emit("%s GETS ZAPPED!" % combatants[k].who.name)
+			_routine_hurt(k, roll(2, 6, "zapped"))
+			c.moves = 0
+			c.attacks = 0
+			return
+
+
+## 60's end handler: the aurak explodes.
+func _aurak_explodes(i: int) -> void:
+	var t: Dictionary = combatants[i]
+	var tm: PartyMember = t.who
+	var near := _beside(i)
+	message.emit("%s EXPLODES!" % tm.name)
+	if not tm.status in [PartyMember.STATUS_DEAD, SpecialAffects.STONED, SpecialAffects.GONE]:
+		tm.status = SpecialAffects.GONE
+		tm.hp = 0
+		t.down = true
+		_went_down(i)
+	for k in near:
+		if combatants[k].down:
+			continue
+		_routine_hurt(k, roll(3, 6, "aurak blast"))
+		var km: PartyMember = combatants[k].who
+		if not combatants[k].down and not _save(km, 4, 0):
+			message.emit("%s IS STUNNED" % km.name)
+			_add_own(km, 106, 0, 0)
+	bozaks_explode()
+
+
+## The own clocks whose end handlers Champions runs (byte 4 on): taken before the round's clocks pass, compared after.
+func ch_clocks() -> Array:
+	var out: Array = []
+	for k in combatants.size():
+		for a in (combatants[k].who as PartyMember).affects:
+			if int(a.get("end", 0)) != 0 and int(a.effect) in [SpecialAffects.CH_OWN + 58, SpecialAffects.CH_OWN + 60]:
+				out.append([k, a])
+	return out
+
+
+func ch_clocks_ended(before: Array) -> void:
+	for pair in before:
+		var k: int = pair[0]
+		var m: PartyMember = combatants[k].who
+		var still := false
+		for a in m.affects:
+			if is_same(a, pair[1]):
+				still = true
+		if still:
+			continue
+		if int(pair[1].effect) == SpecialAffects.CH_OWN + 58:
+			_aurak_unmad(m)
+		else:
+			_aurak_explodes(k)
 
 
 func _baaz_grip(j: int) -> void:
@@ -4784,6 +5018,10 @@ func _act_powers(i: int) -> void:
 						int(b[7]), bool(b[8]), int(b[9]))
 			if c.moves <= 0 and c.attacks <= 0:
 				return
+	if m.has_affect(SpecialAffects.CH_OWN + 4) and not c.down and c.moves > 0:
+		_aurak_turn(i)
+		if c.moves <= 0 and c.attacks <= 0:
+			return
 	if m.has_affect(0x100 + 131):
 		# Curse's hell hound (effect 131; Combat Chat 92: Talonius' Curse magic.pas EffBreatheFireAdjacent, read only;
 		# not yet seen in DOSBox): a target pick as for spell 65, then d100: over 50 nothing; else a target beside it

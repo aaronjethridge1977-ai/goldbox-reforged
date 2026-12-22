@@ -410,6 +410,7 @@ func tick() -> void:
 			berserk.append(k)
 		if fear_id > 0 and (c.combatants[k].who as PartyMember).has_affect(fear_id):
 			feared.append(k)
+	var ch_ends := c.ch_clocks()     # Champions' aurak's clocks with their end handlers
 	SpellCaster.pass_time(people, 1)
 	for k in feared:
 		# Curse's effect 142 (Fear, a confusion's RUNS AWAY) ends (content game.json fear_effect; Talonius' Curse
@@ -435,6 +436,7 @@ func tick() -> void:
 	_cloud_time()
 	_killcloud_time()
 	c.acid_time()     # Champions' kapaks' pools whose clock (80 on the kapak) ran out
+	c.ch_clocks_ended(ch_ends)
 
 
 ## A figure's line through the original's PrintNameStringAnim with its effect flag (both games: Talonius' Pool v1.3
@@ -2450,8 +2452,8 @@ func _damage(i: int, id: int, j: int, dmg: int, dice: int = 1, saved := false) -
 	if dmg > 0 and magic_kind and not curse_mr and SpecialAffects.magic_resists(t, table.level(id),
 			func(): return c.roll(1, 100, "%s resists" % t.name), _resolving_caster, 0):
 		dmg = 0
-	if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC):
-		return                  # Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
+	if t.has_affect(SpecialAffects.CURSE_IMMUNE_MAGIC) or t.has_affect(SpecialAffects.CH_OWN + 59):
+		return                  # Champions' aurak's 59 (0x12479, condition 6: the damage 0, no line); Curse's 129 (special_affects.gd): no damage, no line (FAELAR's missile on the beholder)
 	if image_takes_it(t, id):
 		return                  # the damage routine prints nothing for 0 damage (0x2C26A)
 	if SpecialAffects.minor_globe(t) and table.level(id) > 0 and table.level(id) < 4:

@@ -603,6 +603,8 @@ static func hit_bonus(attacker: PartyMember, target: PartyMember) -> int:
 		b += 1      # Champions' dwarf (its 26)
 	if target.has_affect(CH_DWARF_DEF) and type_flags(attacker) & 4:
 		b -= 4      # Champions' dwarf (its 47)
+	if attacker.has_affect(CH_OWN + 57):
+		b += 2      # Champions' mad aurak (its 57, condition 10: 0x123AE adds 2 to DS:0x6B3B; combat.gd _aurak_mad)
 	for a in attacker.affects:
 		if int(a.effect) == CH_STENCH_HIT:
 			b -= 2      # Champions' 118 (condition 10: 0x14452 takes 2 off DS:0x6B3B), each record (combat.gd _ghast_stench)
@@ -683,6 +685,8 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		if avoid > 0 and int(roll.call(1, 100)) <= avoid:
 			notes.append("%s AVOIDS IT" % target.name)
 			return 0
+	if target.has_affect(CH_OWN + 59):
+		return 0    # Champions' aurak in its new form (its 59, condition 5: 0x12479 sets the damage 0; combat.gd _aurak_arises)
 	if target.has_affect(0x73) and weapon != null and types != null:
 		var kind := types.field(weapon.type, 7)
 		if kind == 0 or (kind & 1) != 0:
