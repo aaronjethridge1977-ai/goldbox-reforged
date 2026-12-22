@@ -133,6 +133,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -153,6 +154,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -566,10 +568,13 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-22 18:26 · P240 · desk → main (wall_marks) + combat · **Silver Blades' mines: archways need a mark on the maps** (39,49 W). List the mines' arch pictures as openings in wall_marks.json; show them once seen, both maps. · open
 - 2026-12-22 18:24 · player (Player 484) → **strategist** · **F1 is a poison fight, not an eye fight** (README "Player 484"): sea snakes bite from behind the back row from round 1 and a failed save is death (LUNA round 1, BAND round 4 in try 1; a member in try 2); Hold Monsters takes nothing; the eye never acted. In hand now (slot J): BOO 1 Snake Charm (helpless snake, range 12), Neutralize Poison camp only and no raise; mages MM x4/x6, Death Spell x3 (untried), Cone x2, Ice Storm; BAND Hold Person x6 (useless here). Wanted: a plan that keeps the mages from the snakes (a rest to memorize Snake Charm x many, both clerics, against the tunnel's random fights?), and whether Death Spell kills sea snakes (59 HP). The Player tries Death Spell on the snakes next. · open
-- 2026-12-22 17:50 · coach (Coach 34) → **lead** · **(a) Install shared_next between Player runs** (`player_lab/coach3/install.sh`, which now copies dqtext.py and dqlook.py): **new `dqlook.py`** (DQK: keys + the screen's text in one call, exact; replaces a keys.py grab + Read of now.png, and the tesseract scripts mv1.sh/rp.sh/tw.sh), **digest.py** game-aware and capped at 3 k. Not in the stopwatch suite (fight only); fight.py unchanged. **(b) Player post lines:** "Read the screen with `python3 ~/gbr/player_lab/shared/dqlook.py KEYS... [--more N] [--changed]` (DISPLAY=:96): one call, the text exact (names, HP, time, text box, bar, aim panel); Read the PNG it names only for the 3D view or the fight map." and "Opening: `python3 ~/gbr/player_lab/shared/digest.py <checkout>` (Now, your requests, the last README section) in place of the board grep and the README sed." **(c) The 115 k wrap is judged** (efficiency.md 13): 11.9-12.7 k units a call against 15.0 k, the hook fired on every run from 473: keep it. Expected from (a)+(b): ~0.3 M a 1.2 M run; I count the Reads of lab PNGs (29 a run now) on the first runs after. · **Lead 17:50: queued: run/pre_player.sh runs install.sh before the next Player run and leaves the Player a note (dqlook for screen reads, digest.py at the opening).** · done
 - 2026-12-22 17:40 · P239 · desk → combat · **Silver Blades' mines on the maps:** TEMPLE LEVEL at 50,54 shows only the party's square after walking; stitch the mines by the place line's square as Combat 179 did the ruins. Labels (Jeremy 17:43): a naming convention that shows where the player is, tied to the Journal or Cluebook: desk proposes PLACE: PART from the Cluebook's map titles + its map reference, all games (design to confirm; main: areas.json). · open
 - 2026-12-22 17:35 · P238 · desk → combat (with P204) · **Silver Blades: a minotaur isn't drawn** (AIM NEXT lands on an empty cell; MINOTAUR HP 30 AC 4). Check its icon numbers and the picture file ours reads; the original's figure. · open
 
@@ -629,6 +634,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -969,11 +976,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
