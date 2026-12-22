@@ -60,6 +60,12 @@ func fight_line(s: String) -> void:
 			# P202: a cast's two lines as one ("KOBOLD CASTS A SPELL: SLEEP"), so the log says who cast what.
 			entries[-1].x = last + ": " + t.substr(7)
 			return
+	if t.begins_with("ITEM:") and not entries.is_empty() and String(entries[-1].k) == FIGHT \
+			and String(entries[-1].x).ends_with(" USES AN ITEM"):
+		# Combat 195's request (main chat 282): a computer's item, its two lines as one, as P202's spells
+		# ("BOZAK USES AN ITEM: WAND OF ...").
+		entries[-1].x = String(entries[-1].x) + ": " + t.substr(5).strip_edges()
+		return
 	_add(FIGHT, t)
 
 
