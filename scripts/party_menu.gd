@@ -238,6 +238,19 @@ func _draw_party() -> void:
 		_scr.text(39 - hp.length(), 4 + i, hp, GameScreen.GREEN if m.hp >= m.hp_max else GameScreen.YELLOW)
 
 
+## TRAIN's class word for engine class `c`: the game's own list when game.json "class_words_at" names it (Champions:
+## START.EXE's unpacked image 0xCBBA, a 27-byte Pascal string a class, the engine's order: MAGE, KNIGHT; main chat 270,
+## DOSBox t270_*), else Pool's names.
+func _class_word(c: int) -> String:
+	var at := String(GameData.game().get("class_words_at", ""))
+	if at != "" and game_path != "":
+		var img := KrynnTraining._img(game_path)
+		var o := at.hex_to_int() + 27 * c
+		if o >= 0 and o < img.size() and img[o] > 0 and o + 1 + img[o] <= img.size():
+			return img.slice(o + 1, o + 1 + img[o]).get_string_from_ascii().to_upper()
+	return ClassTables.CLASS_NAMES[c]
+
+
 func _refresh() -> void:
 	if _scr == null or not visible:
 		return
@@ -249,7 +262,7 @@ func _refresh() -> void:
 			_scr.text(5 + m.name.length(), 4, "WILL BECOME:", GameScreen.GREEN)
 			for i in _plan.size():
 				var c := _plan[i]
-				var line := ("A LEVEL %d %s" if i == 0 else "AND A LEVEL %d %s") % [m.level_in(c) + (0 if _mode == "congrats" else 1), ClassTables.CLASS_NAMES[c]]
+				var line := ("A LEVEL %d %s" if i == 0 else "AND A LEVEL %d %s") % [m.level_in(c) + (0 if _mode == "congrats" else 1), _class_word(c)]
 				_scr.text(10 if i == 0 else 6, 5 + i, line, GameScreen.GREEN)
 			if _mode == "confirm_train":
 				_scr.text(0, 24, "DO YOU WISH TO TRAIN?", MAGENTA)
