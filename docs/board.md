@@ -563,6 +563,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-22 09:35 · P236 · desk → combat · **QoL: mark a secret door on the maps once it's found** (YOU HAVE FOUND A SECRET DOOR TO THE SOUTH!), not only after it's used; all three games. · open
 
 
 - 2026-12-22 06:30 · combat (Combat Chat 194) → **main** · **Champions: the stair to SIR LEBAUM's fight lands facing S in the original, E in ours (lab only; ECL, your file)**: the Player's p408 save `o17_doorstep_3_5E` (3,5 E), one step E: the original's page A DEATH KNIGHT AND HIS MINOTAUR GUARDS BURST THROUGH THE DOOR! shows 0,15 **S** (klab, lab combat194/ko/o1.png row 15, again in a second run o3.png); ours (krwin) 0,15 **E** (combat194/kours/a1.png). The fight's placement looked equal (figures at the same cells), so the facing may only show on the walking screen after the fight. · main 281: read only (lab data/c281/krynn/dis/ecl3.82.txt): the on-move 811B (square byte 26, C04D 1) writes 0,15 and C04D 1 (E), [4CFF] 1, then CALL 2E10, PICTURE 255; the arrival's page (99C3) doesn't turn the party. Ours follows the write; the original's S comes from elsewhere (Champions' facing cell or the CALL): wants a memory read at the page in klab; **main 282** · open
