@@ -659,6 +659,12 @@ static func weapon_damage(attacker: PartyMember, target: PartyMember, weapon: Ga
 		# Curse's 103 (Talonius' Curse effhndlr.pas EffFireDamageBonus, read only; DOSBox: Combat Chat 116's cv116a,
 		# Hap's lava tube, draw 185: a salamander's blow on DURGIN, its two d6 and then this d6)
 		dmg += int(roll.call(1, 6))
+	if attacker.has_affect(CH_OWN + 114):
+		# Champions' 114 (condition 4, GAME.OVR 0x14357; code only): the Dragonlance: on a target whose record byte 0x140
+		# has bit 1 (the dragons) the damage is the wielder's hit points (record 0x197). Read as Pool's 0x72 before.
+		var trec: PackedByteArray = target.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		if trec.size() > 0x140 and (trec[0x140] & 1) != 0:
+			dmg = attacker.hp
 	if attacker.has_affect(CH_OWN + 105) and (type_flags(target) & 8) != 0:
 		# Champions' 105 (condition 4, GAME.OVR 0x14084; code only): the attacker's record byte 0xFD added against a
 		# target whose type byte 0x13F has 8. Ours read it as Pool's 0x69 (magic resistance 50%) before Combat 191.

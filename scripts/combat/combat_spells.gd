@@ -659,6 +659,8 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 	# Either effect goes on through the add-effect routine (0x2C540: the resistances, an elf's or half-elf's d100;
 	# Combat Chat 34, the spell lab's sco2: BAKSHI in his own cloud), then its handler runs at once (0x2AEEA).
 	if save(t, 0, 0, by):
+		# Champions (game.json cough_d4; GAME.OVR 0x34E5A): the cough's rounds are 1d4+1, drawn before the add.
+		var cough_rounds := c.roll(1, 4, "cough") + 1 if GameData.game().get("cough_d4", false) else 1
 		# A made save (GAME.OVR 0x2BAA1) adds effect 0x1E, "starts to cough", for a round: see cough() (Combat
 		# Chat 33; the message seen in the original).
 		# The add-effect routine tests the resistances first and prints "IS UNAFFECTED" instead of the effect's words when
@@ -669,7 +671,7 @@ func _cloud_save(j: int, by: PartyMember) -> void:
 			return
 		c.message.emit("%s STARTS TO COUGH" % t.name)
 		# Power 0xFF for both (GAME.OVR 0x2BAFD; seen in the spell matrix, Combat Chat 42): Dispel Magic passes them over.
-		SpellCaster.add_affect(t, EFFECT_COUGH, 34, 1, 0xFF)
+		SpellCaster.add_affect(t, EFFECT_COUGH, 34, cough_rounds, 0xFF)
 		cough(j)
 		return
 	var sick := c.roll(1, 4, "nausea") + 1
