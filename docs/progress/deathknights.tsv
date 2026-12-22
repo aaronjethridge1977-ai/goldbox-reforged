@@ -93,3 +93,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T20:33:47-05:00	p441	deathknights	start	Dragon Pit (L): preparing	trained 5 to 10; slot B Vingaard 11,6; memorize + rest next	44
 2026-12-21T20:38:49-05:00	p442	deathknights	start	L Dragon Pit	left Vingaard for 5,2	44
 2026-12-21T20:45:25-05:00	p442	deathknights	won	L 11,0 wights	try 1, two Fireballs at 34,13	44
+2026-12-21T20:55:46-05:00	p443	deathknights	won	pit_8_5	4 skel warriors + 2 wights, try 1	44
+2026-12-21T20:58:07-05:00	p443	deathknights	won	pit_random_undead_dragon	1 undead dragon at 1,7	44
+2026-12-21T20:59:48-05:00	p443	deathknights	won	pit_random_undead_dragons2	2 undead dragons at 3,14	44
+2026-12-21T21:10:55-05:00	p443	deathknights	lost	pit_dread_wolf	try 1: SIR LOIN down (dying); fireballs wasted on MR skels; reloaded I	44
+2026-12-21T21:10:55-05:00	p443	deathknights	reload	pit_dread_wolf	slot I, 3,14	44
