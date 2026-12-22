@@ -6644,11 +6644,19 @@ func _shown_square(at: Vector2i) -> String:
 	return "%d,%d" % [at.x, at.y]
 
 
+## Champions (game.json "facing_cell", main chat 282): the facing cell alone (its x and y cells hold the moons' day
+## counts). DOSBox (klab, the Player's p408 save at 3,5 E, ECL3.82 0x4CFF poked 1, 2, 3, then ENCAMP: "3,5 S", "W", "N";
+## the stair to SIR LEBAUM, ECL3.82 0x811B, writes it 1: "0,15 S" with the party facing E).
 func _shown_facing(f: int) -> String:
 	var sc := _status_cells()
+	var off := 0
 	if sc.is_empty():
-		return "NESW"[f]
-	var off := _status_var(2)
+		var fc := String(GameData.game().get("facing_cell", ""))
+		if fc == "":
+			return "NESW"[f]
+		off = _vm.read_var(fc.hex_to_int())
+	else:
+		off = _status_var(2)
 	var ix := (off * 2 + f * 2) if _vm.read_var(0x49E6) != 0 else (f * 2 + off)
 	ix &= 0xFF
 	if ix >= 8:
