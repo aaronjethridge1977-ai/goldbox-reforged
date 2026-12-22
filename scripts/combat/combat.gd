@@ -2868,6 +2868,12 @@ func find_target(i: int, unchecked := false, rng := -1) -> bool:
 		if pool.is_empty():
 			continue
 		_by_distance(c, pool, blind)
+		# Champions' YELL: for a figure with 0x5B the list builder (0x38DAD) swaps the yeller to the front, and the first
+		# of the 20 tries (0x18E37) takes it without a draw.
+		var to_yeller := yeller >= 0 and pool.has(yeller) and (c.who as PartyMember).has_affect(YELLED_AT)
+		if to_yeller:
+			pool[pool.find(yeller)] = pool[0]
+			pool[0] = yeller
 		if OS.has_environment("APDBG"):
 			var ps := ""
 			for j in pool:
@@ -2883,7 +2889,7 @@ func find_target(i: int, unchecked := false, rng := -1) -> bool:
 		var tries := 20
 		while tries > 0 and n > 0:
 			tries -= 1
-			var k := roll(1, n, "%s picks a target" % c.who.name) - 1
+			var k := 0 if to_yeller and tries == 19 else roll(1, n, "%s picks a target" % c.who.name) - 1
 			if pool[k] < 0:
 				continue
 			if (blind and unchecked) or targetable(i, pool[k]):
@@ -3230,6 +3236,32 @@ func can_turn(i: int) -> bool:
 
 
 var undead_loads := 0     # Champions: the fight's LOAD_MONs of undead records (DS:0x8859; CombatScreen sets it)
+var yeller := -1          # Champions: the kender who yelled this fight (DS:0x71A7, cleared at the setup 0xFE96; yell)
+const YELLED_AT := SpecialAffects.CH_OWN + 0x5B     # "wants to kill" the yeller (only the targeting reads it)
+
+
+## Champions' YELL (GAME.OVR 0x33FCE, from the menu's 'Y', 0xB799; code only): the yeller is kept for the fight; then
+## each figure of the other side, in the list's order, with status 0, intelligence (record 0x13) above 3, not held
+## (0x37281: effects 0x33, 0x34, 0x35, 0x1F) and a failed save vs spells (type 4, +0) gets 0x5B through the effect's
+## add (0x360A2: condition 9, so SIR LEBAUM's 71 too): "<NAME> WANTS TO KILL <YELLER>". The turn ends (the caller).
+func yell(i: int) -> void:
+	yeller = i
+	var y: PartyMember = combatants[i].who
+	for j in combatants.size():
+		var e: Dictionary = combatants[j]
+		var m: PartyMember = e.who
+		if e.down or e.team == combatants[i].team or m.status != PartyMember.STATUS_OKAY \
+				or (m.stats[1] if m.stats.size() > 1 else 0) <= 3 or CombatSpells.held(m):
+			continue
+		if _save(m, 4, 0):
+			continue
+		var k := reflects(j)
+		var km: PartyMember = combatants[k].who
+		if magic != null and magic.resists(km, YELLED_AT):
+			message.emit("%s IS UNAFFECTED" % km.name)
+			continue
+		km.affects.append({"effect": YELLED_AT, "spell": 0, "minutes": 0, "value": 255})
+		message.emit("%s WANTS TO KILL %s" % [km.name, y.name])
 
 
 func turn_undead(i: int) -> void:
