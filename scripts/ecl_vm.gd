@@ -231,6 +231,13 @@ var list_lit := -1
 ## other key clears it (main.gd), and the next script starts from it.
 var after_lit := -1
 var arrival_list := false   # a NEW_ECL's init keeps the leaving script's list; its EXIT doesn't (main chat 238)
+## Main chat 282 (DOSBox, Silver's hole into ECL2.64: NESSA lit by an Up on the madman's page, GARRET again on the walking
+## screen once the arrival's square script ends; Talonius' Silver Blades and Pool eclvm.pas NewEclDone, read only: the
+## current member saved as the new block's init starts, made current again after the init, the on-move and the square's
+## script, unless one of them ran NEW_ECL): the member lit at the arrival (-1 none) and whether the square's script
+## running is the arrival's (main.gd _arrival_square_event).
+var arrival_pick := -1
+var arrival_step := false
 
 ## Minutes the script moved the clock on (CLOCK); the game runs spell effects down by them.
 var minutes_passed := 0
@@ -432,6 +439,8 @@ func start(entry: int) -> State:
 	if entry == 1 and not sc.is_empty():
 		step_drawn = {"at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3],
 			"status": start_status.duplicate(), "draws": draws_seen}
+	if entry != 1:
+		arrival_step = false
 	running_entry = entry
 	step_fresh = step_next
 	step_next = false
@@ -1949,6 +1958,14 @@ func _exec(ins: Dictionary) -> void:
 				after_lit = shown    # EXIT puts the walking member back without redrawing the list (main chat 222)
 			if running_entry == 4:
 				arrival_list = false    # the arrival's end draws the list again (main chat 238, NewEclDone)
+			if arrival_step and running_entry == 1:
+				arrival_step = false
+				if party != null and arrival_pick >= 0 and arrival_pick < party.size():
+					selected = arrival_pick    # NewEclDone: the member current at the arrival again, the list drawn
+					selected_creature = -1
+					list_lit = selected
+					after_lit = -1
+				arrival_pick = -1
 			state = State.DONE
 		"GOTO":
 			_jump(a[0])
