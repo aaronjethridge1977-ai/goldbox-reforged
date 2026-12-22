@@ -14659,6 +14659,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 438 (2026-12-21): Death Knights: the crypts done: 4,7 won (try 2), 4,4 won, Sturm's tomb, the tunnel
+
+- Lab `~/gbr/player_lab/p438` (p437's, sed). DOSBox :97 rebooted once (`p438/boot.py i`, `d`, `i`, Down to BEGIN
+  ADVENTURING); **pid 2138458**. No new tools. Plans `p438/plan_j13.md` (4,7), `p438/plan_j14.md` (4,4), fresh planners.
+- **4,7 (event 11, 9022) is not the same start as 5,10:** the foes start 6-7 rows NW (skels 20-24,7, wights 19-22,6),
+  nobody in contact. Slot I (`I_4_8_door`). Try 1: both TURNs turned all four wights (status 8; they stay at the far
+  wall); **both `FIREBALL@WIGHT` found "no target" and were lost** (range); the skels reached the line in round 1 and
+  MOONSHINE (slot 5, the west end at 25,13: 6 foes reach) went 48 -> 6 with no cleric able to reach him: reloaded I.
+  **Order changed: MOONSHINE <-> AXEL** (BOO BAND SIR MOONSHINE AXEL DURFEY LUNA; slot J `J_4_8_order`). Try 2: TURN x2,
+  everyone else on HOLD, then steel; AXEL 37/112 on the west end, cured by name (`CURE CRITICAL WOUNDS@AXEL GREASE`,
+  BAND's Cure Serious); **won, no deaths, no drain.** FIX + rest; slot A (`A_4_7_won`).
+- **Patrol on the walk to 4,5 (at 4,6): 1 SKEL WARRIOR + 3 ZOMBIE GIANTs.** Both Fireballs `@AT:24,10` (all three giants
+  inside, ours 13+ off): won in two rounds. Rested at 4,5 (mages have FIREBALL x2 each after a rest); slot B (`B_4_5_door`).
+- **4,4 (event 12, the cell): skels start in contact** (row 12 against our row 13), wights one row behind (24-27,11).
+  TURN x2 (all four turned, round 1), LUNA's Fireball `@AT:26,9`, steel; **won try 1**, no deaths, no drain ("THEY WERE
+  HIDING IN THE OTHER BRANCH"). A knight stuck: `g` on his menu, run again (the opening post's rule). Slot C (`C_4_4_won`).
+- 5,13 Sturm's tomb (event 14: looted, text only), 2,13 the tunnel (event 15, `[4C6A]` = 30: bits 2, 4, 8, 16 set),
+  stepped W to 1,13. **Slot D** (`D_1_13_tunnel`, camp 1,13, full HP and spells). Next: K, the tunnels (cluebook K).
+- No difference needing a code change. No save edits this run (5,10's from Player 437 stands).
+
 ## Player 437 (2026-12-21): Death Knights: the crypts: 11,10 and 7,10; the interrogation room (5,10) lost twice, passed by save edit
 
 - Lab `~/gbr/player_lab/p437` (p436's, sed). DOSBox :97 rebooted twice (`p437/boot.py e|f`, then `d`, the slot, Down to

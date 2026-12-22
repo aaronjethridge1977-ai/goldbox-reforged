@@ -70,3 +70,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T19:14:35-05:00	p438	deathknights	won	crypt-4-4	try 1: TURN x2 all wights, LUNA Fireball 26,9, steel	43
 2026-12-21T19:14:35-05:00	p438	deathknights	done	crypt-4-4	slot C	43
 2026-12-21T19:14:35-05:00	p438	deathknights	start	crypt-5-13	Sturm's tomb	43
+2026-12-21T19:15:16-05:00	player_438	deathknights	done	crypt-5-13	Sturm's tomb looted: text only	43
+2026-12-21T19:15:16-05:00	player_438	deathknights	start	crypt-2-13	the tunnel	43
+2026-12-21T19:16:00-05:00	p438	deathknights	done	crypt-2-13	tunnel flag set; at 1,13, slot D	43
