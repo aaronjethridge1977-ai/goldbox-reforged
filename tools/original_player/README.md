@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 456 (2026-12-22): Death Knights: the fortune teller's tent won; Zakarie to the town hall; the armory
+
+- Lab `~/gbr/player_lab/p456` (p455's, sed, chmod). DOSBox restarted by `p456/boot.py a`, then `d`, `i`, BEGIN
+  ADVENTURING (**pid 3218584** on :97). Doorstep buffs at 15,14 with `cc2.sh` (Resist Fire x3, Minor Globe, PfE x3,
+  Prayer, Bless): ~25 s a cast.
+- **The tent (15,15) won 1st try, nobody hurt, 6,051 XP each** (`p456/tent/f*.log`). The start: **all five foes touch
+  our front** (ROGUE MAGE HIGH 27,13 under AXEL; WIZARDs 26,13 28,13 28,14 29,14; 40/38 HP); they cast nothing.
+  LUNA Stinking Cloud AT:28,13, MOONSHINE AT:26,13 (ours all at y<=12), BAND Hold Person (mage + wizard held), BOO Hold;
+  DURFEY and AXEL killed the held ones. **fight.py's melee won't path into cloud squares**: fighters "moved toward ... no
+  foe in reach" for rounds (killed by pid); MMs and a WALK finished the last two.
+- **Spoils refused silently** (5 BRACERS, staves, darts): every member at his weight cap from coins; answered NO
+  (Player 446 sold such BRACERS AC 6 for 3,000 each: POOL first next time). Zakarie: "bear him to town hall".
+  Slot **J `J_tent_won456`**. Town hall 7,5 N: YES, "go northeast to the armory".
+- **Armory 14,0 (from 13,0 E):** POOL first, then TAKE worked: GAUNTLETS, RING to MOONSHINE; CHAIN MAIL, MACE to BAND;
+  gems 257 and jewellery 121 to MOONSHINE; steel: ~4,550 taken, **9,743 left** (weight caps). Readied: BAND's MACE
+  (flail off); **BAND in the CHAIN MAIL read AC -3 vs -4 in his PLATE MAIL +1** (unidentified: not +4 as read; plate
+  back on, chain carried); MOONSHINE's RING readied (AC 0 -> -1: rings don't stack); his RING OF PROT +2 unreadied and
+  TRADEd to BAND (not readied yet). GAUNTLETS still on MOONSHINE (for BAND, STR 16). Slot **A `A_armory456`** (14,0).
+- Item rows in DKK: the text read goes stale in the item lists: check with a screenshot (`k.py - --shot`).
+- No difference needing a code change.
+
 ## Player 455 (2026-12-22): Death Knights: the graveyard finished (4 wards); the Cerberus raid to the fortune teller's tent
 
 - Lab `~/gbr/player_lab/p455` (p454's, sed, chmod). DOSBox :97 (pid 3078581) was on slot J's state. Saves: **only A-J**
