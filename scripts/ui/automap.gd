@@ -18,7 +18,8 @@ extends Control
 ## passable; many door and arch pictures on the city's edges are not) can tell it. Each side the view draws is
 ## recorded as it is drawn (seen_kinds: 2 bits a side, 1 door, 2 opening; saved beside the visited squares under
 ## "<map key>#s"); a side stepped through with door bits (P100's) and a map edge the party left the area by
-## (an exit used) draw as doors too. Secret doors, a wall picture in the view, stay walls until stepped through.
+## (an exit used) draw as doors too. Secret doors, a wall picture in the view, stay walls until stepped through or
+## until the game's text says one was found (P236, note_text).
 ##
 ## The look (Jeremy, 2026-11-16 20:55, from Combat Chat 15's mockups M2 and F1, the original's own AREA view
 ## as the model): drawn on the game's 320 x 200 grid with the game's own rope, gold blocks and font. The
@@ -171,6 +172,7 @@ func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: 
 			visited[key][from.y * 16 + from.x] |= 2 << side
 			visited[key][at.y * 16 + at.x] |= 2 << ((side + 2) % 4)
 	if walls != null:
+		_walls_now = walls
 		_record_view(m, key, at, dir, walls)
 	if stitch:
 		if not same_area:
@@ -398,6 +400,61 @@ static func _inside(p: Vector2i) -> bool:
 	return p.x >= 0 and p.y >= 0 and p.x < 16 and p.y < 16
 
 
+## P236 (desk 2026-12-22 09:35; Combat Chat 195): a secret door the game's text says was found draws as a door from
+## then on, not only once stepped through; all three games. The scripts say it in their own words, the side after it
+## or in a second PRINT: Pool "A SECRET DOOR IS FOUND " + IN FRONT OF YOU. / TO YOUR LEFT. / BEHIND YOU. / TO YOUR RIGHT.
+## (ECL5 block 7) or "YOU FIND A SECRET DOOR IN THE " + the wall (ECL8 block 29); Curse "YOU FOUND (FIND) A SECRET
+## DOOR TO THE " + NORTH. (ECL2 blocks 3-4, ECL4 block 33); Silver Blades "YOU HAVE FOUND A SECRET DOOR TO THE SOUTH!"
+## (ECL1 block 34, ECL3 block 99). A hint (SKULLCRUSHER's "THERE'S A SECRET DOOR ...") marks nothing. With no side
+## named, the party's square's sides with door bits drawn as a wall (the secret doors: see the header), else the side
+## faced. KIND_FOUND keeps its mark when the view draws the side as the wall it still is.
+const KIND_FOUND := 3
+static var _found_re: RegEx
+static var _side_re: RegEx
+static var _rel_re: RegEx
+var _walls_now: WallSet = null       # the last view's pictures (place)
+
+
+## The message box's text as it changes (main), with the party's square and facing.
+func note_text(text: String, at: Vector2i, dir: int) -> void:
+	if map == null or not _inside(at):
+		return
+	if _found_re == null:
+		_found_re = RegEx.create_from_string("(?:FIND|FOUND) A SECRET DOOR|A SECRET DOOR IS FOUND")
+		_side_re = RegEx.create_from_string("SECRET DOOR (?:TO|IN|ON) THE (NORTH|EAST|SOUTH|WEST)\\b")
+		_rel_re = RegEx.create_from_string("SECRET DOOR IS FOUND\\s*(IN FRONT OF YOU|TO YOUR RIGHT|BEHIND YOU|TO YOUR LEFT)")
+	var t := text.to_upper()
+	if _found_re.search(t) == null:
+		return
+	var sides: Array[int] = []
+	var named := _side_re.search(t)
+	var rel := _rel_re.search(t)
+	if named != null:
+		sides.append(["NORTH", "EAST", "SOUTH", "WEST"].find(named.get_string(1)))
+	elif rel != null:
+		sides.append((dir + ["IN FRONT OF YOU", "TO YOUR RIGHT", "BEHIND YOU", "TO YOUR LEFT"].find(rel.get_string(1))) % 4)
+	elif t.ends_with(" ") or t.strip_edges().ends_with(" THE"):
+		return       # the side comes in the next PRINT
+	else:
+		for side in 4:
+			if map.wall(at.x, at.y, side) == 0 or map.door(at.x, at.y, side) == 0:
+				continue
+			var w := map.wall(at.x, at.y, side)
+			if _walls_now != null and w <= _walls_now.walls.size() and picture_kind(_walls_now.walls[w - 1]) != 0:
+				continue
+			sides.append(side)
+		if sides.is_empty():
+			sides.append(dir)
+	for side in sides:
+		if map.wall(at.x, at.y, side) == 0 or seen_kind_at(map_key, at, side) != 0:
+			continue
+		_mark_seen(map_key, at, side, KIND_FOUND)
+		var n: Vector2i = at + STEPS[side]
+		if _inside(n) and map.wall(n.x, n.y, (side + 2) % 4) != 0 and seen_kind_at(map_key, n, (side + 2) % 4) == 0:
+			_mark_seen(map_key, n, (side + 2) % 4, KIND_FOUND)
+		queue_redraw()
+
+
 func _mark_seen(key: String, sq: Vector2i, side: int, kind: int) -> void:
 	if not seen_kinds.has(key):
 		var b := PackedByteArray()
@@ -422,6 +479,8 @@ func _record_view(m: GeoMap, key: String, at: Vector2i, dir: int, walls: WallSet
 			var kind := 0
 			if w > 0 and w <= walls.walls.size():
 				kind = picture_kind(walls.walls[w - 1])
+			if kind == 0 and seen_kind_at(key, sq, side) == KIND_FOUND:
+				continue     # P236: a found secret door still shows its wall picture
 			if kind != 0 or (seen_kinds.has(key) and seen_kind_at(key, sq, side) != 0):
 				_mark_seen(key, sq, side, kind)
 
@@ -644,7 +703,7 @@ func _paint(origin: Vector2i, cell: int, first: Vector2i, n: Vector2i, clip: Rec
 			var d: Rect2i = [Rect2i(p.x + m, p.y - 1, cell - 2 * m, 2), Rect2i(p.x + cell - 1, p.y + m, 2, cell - 2 * m),
 				Rect2i(p.x + m, p.y + cell - 1, cell - 2 * m, 2), Rect2i(p.x - 1, p.y + m, 2, cell - 2 * m)][(side + tq) % 4]
 			# A door: a brown stretch in the wall; an opening: the wall broken there (the floor's grey).
-			img.fill_rect(d.intersection(clip), DOOR if kind == KIND_DOOR else FLOOR)
+			img.fill_rect(d.intersection(clip), FLOOR if kind == KIND_OPENING else DOOR)
 	var rel := (world if st else pos) - first
 	if rel.x < 0 or rel.y < 0 or rel.x >= n.x or rel.y >= n.y:
 		return

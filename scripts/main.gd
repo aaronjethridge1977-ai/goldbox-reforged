@@ -3909,6 +3909,7 @@ func _after_vm() -> void:
 		# PRINT_CLEAR "" clears the box, as between the stops of Rolf's tour.
 		_message.text = _vm.text
 		_vm.text_changed = false
+		_automap.note_text(_vm.text, _pos, int(_facing))     # P236 (combat lane): a secret door found marks the maps
 	if _vm.sprite_started:
 		# Main chat 246 (DOSBox, check 1277: the Pit's 6,14 with the AREA map up, the giant slugs' SPRITE_START, then
 		# EVADE: the figure on the 3D view and the 3D view after, frames a3-a5; Talonius' Curse eclmenu.pas DisplayMonster
