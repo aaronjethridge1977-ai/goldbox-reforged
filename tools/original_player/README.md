@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 459 (2026-12-22): Death Knights: Voice Wood done (the altar, fight 8, the Voice's hall: the rod)
+
+- Lab `~/gbr/player_lab/p459` (p458's, sed p458 and player_458, chmod; `du/`, `vw/` copied). DOSBox :97 pid 3218584 (not
+  restarted). New `p459/vgo.sh X Y` (Voice Wood walk: kroute + dstep, presses through texts, stops at menus; `BAN=`).
+  Voice Wood: `m` (MOVE mode) before dstep, as in Dulcimer.
+- 1,8: sprites' greeting (journal 4). **Altar 4,8: offering YES** (silent; sets [4C01]: the next fight 7/8 gets
+  [7F70]/[7F71]=1, then [4C01] clears). Slot **E `E_altar459`**.
+- **Fight 8 at 8,7 (stepped E from 7,7; slot F `F_f8door459`) won 1st try, nobody down, no drain** (`p459/vw/f8/f*.log`):
+  [4CF4]=3: **6 HIGH WIZARDs** (MU 14, 38 HP, AC 6) start mixed into our front, **3 WIGHTs**, **10 ZOMBIE GIANTs**
+  (50 HP, 2 wide) further E. Doorstep: Minor Globe (MOONSHINE), Prayer, Bless (BAND). Round 1: MOONSHINE Stinking Cloud
+  AT:28,12, BOO TURN (wights destroyed), Holds (BAND, BOO, LUNA) and MMs at wizards; fighters slew the helpless ones;
+  wizards' MMs hit BOO (26) and BAND (25). Then **Fireball x4 AT:31,12** on the giants' knot (20-41 each), melee.
+  Spoils: 6 BRACERS, 6 staves, darts: **every member at his weight cap, TAKE silent**: left (as the tent's).
+  Slot **G `G_f8won459`** (the save asked the word: WORD 9 after INTRODUCTION = COMPUTER, typed by hand; cp.py
+  still miscounts, board request open).
+- Vines (event 6) at 9,7 and 9,6: 4-9 damage each member a time (the third time tears free unhurt). Sprites 10,6: **MOVE**.
+- **The Voice's hall 12,7: journal 39, DESTROY SOTH? YES**: "DENISSA" opens Dargaard; **50,000 XP** (AXEL 1,107,761 ->
+  1,157,761); the rod is a flag ([4BFB]=1), not an item row. Slot **H `H_voice_rod459`**. After it the status line
+  shows no coordinates in Voice Wood (pos.py still reads them). Fight 7 (11,4 11,5 12,5) not taken: off the way back,
+  and the mages' MMs, Fireballs and Holds were spent.
+- Voice Wood's exits by the map edge (ECL on-move, [C04B]/[C04C] = x,y): 0,8 Dulcimer, 0,0 Throtl Keep, 13,0 and 0,15
+  others, elsewhere Turef. Back W from 0,8: "THROUGH THIS ARCH ... DULCIMER" YES -> Dulcimer 15,8.
+- Dulcimer: FIX (4.5 h) + REST to 03:32 uninterrupted, all full. Slot **I `I_dulc_rested459`**.
+- No difference needing a code change.
+
 ## Player 458 (2026-12-22): Death Knights: Dulcimer done (guards x2, the lich, the phylactery); into Voice Wood
 
 - Lab `~/gbr/player_lab/p458` (p457's, sed, chmod; env.sh's LEAD_RUN fixed by hand: the sed misses `player_457`).
