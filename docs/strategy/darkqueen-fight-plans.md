@@ -5,6 +5,7 @@ Gold Box Strategist 7, 2026-12-22 (unattended). For the Player and the fresh pla
 books only (*book*: Cluebook area and loc; Journal), with what Players 469-480 saw (*seen*). At the door read the foes
 (VIEW / AIM names: DQK's records aren't mapped, card 16) and the field, and keep the idea, not the squares.
 **estimate** = my reasoning, **open** = a door check. The route and the area order: `darkqueen.md`.
+Strategist 8 (2026-12-22): Player 481's tunnel record folded into F1; section 7 (Hawkbluff to the end) in depth.
 
 ## 0. The shape of Dark Queen's fights, and the answer
 
@@ -96,6 +97,23 @@ dodge. **No Fireball in any slot while underwater; QUICK on a mage may waste the
 - **Optional?** No: it is the tunnel's set fight (the only way on, *seen*: one corridor). **Door check for the Lead:**
   whether stepping x=18 through rows 28-30 avoids event 39 (18,28's event 38 "said nothing"): the plan still fights it
   (its XP), but a skip by edit would be cheap if it is avoidable.
+- **What Player 481 changed (Strategist 8, from README "Player 481"; 19,28 itself not yet replayed):**
+  - **The spells are in already** (slot G, 19,13, rested): MOONSHINE and LUNA **Death Spell x3**, Hold Monsters, Ice
+    Storm, MMs (LUNA also Stinking Cloud, Hold Person); BAND Bless, PfE, Hold Person, Prayer, Cure Serious; BOO Prayer,
+    Cure Serious, a Resist Fire by a slip. **No Cone of Cold and no Snake Charm in that list** (read MEMORIZE once to be
+    sure). **Don't rest again to change it:** every rest and FIX in the tunnel drew a fight (below). So round 1 runs on
+    what is in: **both Hold Monsters on the eye** (LUNA's first; MOONSHINE's only if the eye is still free when it goes
+    off, else on the squid + snakes); **Death Spell on the snakes' knot from round 1 or 2** (the test: what it kills of
+    59-HP snakes; an area spell: aim it where it can't catch ours); Ice Storm (wide, weak underwater) only on a
+    3+ knot; MMs on the eye if both Holds fail (plan B without Cone = MMs from both mages + AXEL's lance). BAND's Hold
+    Person: on nothing here (no persons). Poison: Cure Serious doesn't cure it; with no Neutralize Poison in, a
+    poisoned member is a likely loss: **this is the reason to kill snakes first after the eye**.
+  - **The tunnel's random fights come in chains** (*seen* 481): at 19,13 a rest was broken by a squid school chasing a
+    snake (QUICK won, 4,200 XP, LUNA at 0); at 18,20 "carnivorous creatures" (a sea snake, a purple tentacled thing,
+    likely a squid: QUICK won, 7,500 XP, **4 members at 0 HP**) and a third fight during FIX. QUICK wins these but
+    bleeds the party: **walk 19,13 -> 19,27 without resting or FIXing on the way** (the route: W S S E S S S S S from
+    19,20), and if a random fight comes, play it by hand with Holds kept for 19,28 (MMs, blows; nobody casts Death
+    Spell or Hold Monsters there). Arriving with 2+ members under half HP: reload G and walk again.
 
 ### F2. The tunnel and Celanost's streets (wandering; *book* loc 8: "eyes of the deep")
 Every fight with an eye: F1's order (the eye first by Hold Monsters, nobody in its lines). Sea snakes: Snake Charm.
@@ -232,38 +250,297 @@ reload.
   P21 death dragon lair, P23 beholders (optional); P22 clerics before Trandamere (ring of fire resistance: take it).
 - **Destroy the gong (17) at the turn of the hour** before resting on the first level or the dungeon.
 
-## 7. Later areas (outline; to be filled by Strategist 8 when the Player nears them)
+## 7. Hawkbluff to the end (Strategist 8, 2026-12-22, from the Cluebook; nothing here is *seen* yet)
 
-- **Hawkbluff:** don't start fights with guards or regulars (the fortress goes on alert; 25 is packed). H17 bakali
-  (the shaman first: a QUILL pass), H24 the generals (the Book to the kitchen; **chase Trandamere: the wand of
-  fireballs, the boots of speed (AXEL: the five-headed dragon), 10 darts +4**), H13 undead barracks, H31 monster rooms.
-- **Bai'or:** Sharkmen patrols until Anthela; the town square battle (7); the dragons at 12 three times: **the third
-  is "many well prepared dragons"**: rest at the inn (13) first, AXEL full, Prayer, Bless, spread, Hold Monsters, the
-  lance; don't leave town between the 2nd and 3rd (a larger group swoops). The scroll of protection vs dragon breath:
-  **keep it for the last fight**.
-- **Blackwater Glade:** swamp monsters, Thenolian patrols; Tremor's sanctum (7): win against the invading Thenolians.
-- **Aldinanachru:** A13 auraks preparing spells: **CAST DISPEL MAGIC before entering** (unharmed, extra XP: Player
-  471 did this at the caves' loc 8); A7 LEAVE avoids it; A19 thieflords (pay all money or fight: fight, they're weak);
-  A22 hydras, iron golems and a lich (optional; cloak +3); A33 vampires (push the man away); **A39 mages with spells
-  ready: rest well first, F5's order; after it tell the false King to halt and dive from the crystal cube**; A41 look
-  behind you.
-- **The Tower of Flame:** level 0 fire giants (arrows on their casters, cold spells), 9 salamanders (optional: the
-  heads), 10 manacles (optional: angry giants); level 1 beholders (**the arbalest at 14**); level 2 black wizards (19-20,
-  F5's order; 20 makes the rest flee) and the dragonloft (21: attack at once for surprise); level 3 draconian guards,
-  the basking draconians (28; likely enchanted: section 0), the Master of the Font (29), the temple's two waves (30).
-  **The Abyss:** loc 1's chains stop mage magic (clerics and fighters only); never rest after Raistlin is freed; the
-  highest-DEX member throws the rock. **The five-headed chromatic dragon:** body invulnerable, five heads each to be
-  killed, each breathes and bites, no movement; **spells from casters under ~25th level fail**: so it is the lances'
-  fight: AXEL (full HP; **boots of speed** from Hawkbluff, or the **potion of speed** from Hulderfolk: "a hasted warrior
-  with the lance can slay four of the five heads in round 1") and SIR with **Naulidis' second Dragonlance** (loc 26;
-  **open**: does a knight wield it); the clerics Heal the lancers; prep spells are allowed after the Abyss.
-- **Aldinanachru's celebration (32): Tremor and the othlorx dragons**, the last set fight: rest, both lances, the
-  scroll of protection vs dragon breath, the two rings of fire resistance (palace 22, Bai'or 7), Resist Fire on all
-  (Tremor is red), Prayer, Bless, DBF in round 1, spread.
+Same form as section 1. The party by then (estimate): MU 14-16, C14-16, fighters ~13; **the level bars in section 0
+still bite**: enchanted baaz/traag/kapak resist casters under 20th, enchanted auraks and skeleton warriors under 30th
+(nothing under ~12th), the five-headed dragon under ~25th. So from the Tower on, **spells are for the plain foes and
+the buffs; the enchanted draconians and the chromatic dragon are melee and lance fights**. Land rules again from
+Hizden on: Fireball and arrows work; Snake Charm out, Resist Fire in (the Cluebook's swap).
+
+### 7.1 Hawkbluff (*book* Hawkbluff; after the palace only: no KEYHOLE pass before)
+
+**The way through without fights** (the fortress is the area's real foe): the temple proper is safe to walk **unless
+the party attacks, refuses to leave a room when ordered, or enters the Book's room (24)**; any fight with guards or
+regulars sooner or later puts the fortress **on alert** (the guard posts, 14, then attack on sight). Passes: the
+jeweller (2) forges them for the SIGNET RING but is killed after several: ask him first for **LANTERN (say yes to the
+RELEASE form, and give the architect's name the Cluebook gives at Hawkbluff 2) and BATON**; **buy KEYHOLE at 3 (1,000 steel)** instead of spending a
+forged one; SWORD is free at 20 (a functionary's mistake); LANTERN and the release form also lie at 18. Order:
+**passes -> the jailer (32) with the form -> Davik (29) -> the generals (24) -> the kitchen (11) -> out by 12** (the lock
+needs the Book and Davik). Davik answers SEARCH / LOOK with directions only (no tongue).
+
+| # | Fight | Optional? | Plan |
+|---|---|---|---|
+| H17 | bakali barracks (the QUILL pass) | yes if the jeweller forged QUILL | "not much of a threat; keep the shaman from casting" (*book*): **MMs on the shaman round 1**, Fireball on the knot, fighters on the rest |
+| H21 | a lone priest (KEYHOLE pass) | **yes: skip** (KEYHOLE is bought at 3; a killing may count as an attack: alert, **open**) | if done: MMs, one round |
+| H13 | undead barracks | **yes: skip** (drainers; nothing needed there) | if forced: as T15 (Prayer, Bless, PfE 10', MMs and Flame Strike on casters) |
+| H25 | the briefing room, packed by day | **never fight** ("dangerous") | walk past at night or leave when ordered |
+| H26 | draconians (they plan to betray Thenol) | yes (story only) | if attacked: plain draconians: Fireball on the knot; auraks die twice, then step away |
+| H28 | priests corrupting eggs (potion of extra healing) | yes; take it if it comes with no alert (**open**) | Thenol priests: MMs every round (a hit stops a cast), Silence on the knot; Fireball halves on them |
+| H31 | monster rooms (a rest after eviction) | take one if the rest is needed | foes **open**: read them; Fireball and Hold Monsters, the usual order |
+| **H24** | **Trandamere, the generals, the bakali bodyguard** | **no: the area's set fight** | below |
+
+**H24, the generals' room (the Book of Amrocar).**
+- **Foes** (*book*): Thenolian generals (Thenol warlords: "substantial hit dice, hit often, no magic arms, **no special
+  protection against magic**"), Trandamere (the tyrant; his kind **open**: read him on the first screen), the bakali
+  bodyguard. The Book goes down the dumbwaiter at once; Trandamere flees and orders the bodyguard to kill everyone in
+  the fortress: **after this fight the fortress is on alert**.
+- **What kills us:** numbers of hard-hitting fighters on the casters; a caster among the generals (read them).
+- **Door:** rest first (the inn 9's east room, or an evicted monster room); full HP; memorize Fireball x2-3 each mage,
+  Hold Person (generals are persons), Hold Monsters, MMs, Stinking Cloud; clerics Prayer, Bless, PfE 10', Hold Person,
+  Silence, Heal. At the door: Prayer, Bless, PfE 10'. Save in its own slot.
+- **Round 1:** LUNA **Fireball** on the biggest knot that misses ours; MOONSHINE **Hold Person on three generals** (the
+  strongest-looking); BAND **Hold Person** (three more), BOO **Silence** if a caster shows, else Hold Person; AXEL and
+  SIR on the nearest held general (a held foe dies to blows). Trandamere: **chase him** if the game offers it (the
+  boots of speed, the wand of fireballs, 10 darts +4 come only that way: the boots are AXEL's for the five-headed
+  dragon, 7.7; the darts are the mages' weapon where spells fail).
+- **Rounds 2+:** blows on the held, Fireball on bakali knots, MMs on any caster.
+- **Round-1 condition:** half the generals held or dead, no caster free after its 2nd turn.
+- **After:** straight to the kitchen (11) and out by 12, the shortest way: on alert every guard post (14) attacks. Fight
+  those as H24 (Hold Person, Fireball); don't rest in the temple after the alert (**open** whether the inn still holds).
+
+### 7.2 Bai'or (*book* Bai'or)
+
+**Before Anthela:** Sharkmen patrols come **without end** (the town can't be cleared by fighting); thugs are Sharkmen
+in street clothes. Stay inconspicuous in the square (7). Rest only in villagers' homes (5, **not** the Sharkmen's
+houses, 6) and the library's secret room. The Town Hall (8, the leaders, scimitar +4): optional, take it
+after the rising. Patrol fights: Sharkmen are plain human fighters ("no magic arms, no special protection against
+magic"): Hold Person, Fireball, Stinking Cloud; fighters at the front.
+
+**Anthela (library 10 -> 11): promise to fight the dragons** (then the villagers rise now, not after the 3rd dragon
+fight).
+
+**B7, the rising in the town square** (ring of fire resistance, bracers AC 2: **needed for the finale**).
+- **Foes** (*book*): the Sharkmen in force (and the leaders, **open**), villagers on our side.
+- **What kills us:** being surrounded; our area spells catching villagers (they may count as ours: **open**; aim so
+  no villager is in the 3x3).
+- **Door:** full rest first; Fireball x2 each, Hold Person, Stinking Cloud; Prayer, Bless at the door.
+- **Round 1:** Fireballs on the two biggest Sharkmen knots; Hold Person (MOONSHINE, BAND) on the leaders; fighters
+  hold the line in front of the mages. **Rounds 2+:** Stinking Cloud on fresh knots, blows. **Condition:** no mage hit
+  twice by round 2. **Optional?** No (the rising frees the town: inn, shops, the dragons).
+
+**B12, the dragons (three encounters at the "12" squares; the 3rd is the set fight).** 1st: the dragon doesn't take
+the party seriously; 2nd: it flees; **3rd: "many well prepared dragons"**. **Never leave Bai'or between meeting Anthela
+and the 3rd** (a larger group swoops on the party outside).
+- **Foes:** evil dragons, several, colours **open** (read each by VIEW at the start; "well prepared" = expect them
+  buffed: Hold Monsters is 5th level and goes through a Minor Globe).
+- **What kills us:** **breath = the dragon's full HP** (*seen* DQK blues): two breaths on a bunch is a wipe;
+  dragons' spells, if they cast.
+- **Door:** **rest at the inn (13)** ("the evil dragons don't look for trouble there": *book*); full HP, AXEL above all
+  (his lance = his current HP). Memorize Hold Monsters in every 5th slot, Fireball, MMs; clerics Heal x2+, Cure Critical,
+  Prayer, Bless, **Resist Fire on all six** (most likely the red's and other fire breath; useless against blue, green,
+  black: read the colours on the 1st and 2nd encounters and memorize for those). At the door: Prayer, Bless, Resist
+  Fire. Save in its own slot.
+- **Round 1:** **spread first** (one member per square, two empty between where the field allows: breath is a cone or
+  a line, **open** in DQK); AXEL lances the biggest dragon in reach (full HP: one hit of 100+ may kill it); LUNA and
+  MOONSHINE **Hold Monsters, three dragons each** (the greens' saves poor, *seen*); clerics: Heal AXEL if he was hit
+  before his turn, else Flame Strike on a held dragon; SIR on a held dragon (a held foe dies to blows).
+- **Rounds 2+:** AXEL on the next dragon; held ones finished by SIR; Fireball only on a knot of two+ dragons with none
+  of ours inside; Heal AXEL to full **before** he strikes when he's below 2/3 (his HP is his damage).
+- **Round-1 condition:** half the dragons held or dead, no member hit by two breaths. Missed: reload, spread wider,
+  try Hold Monsters on different ones.
+- **After:** the **scroll of protection vs dragon breath** (keep it: 7.7); the deformed dragon at any 12 (help her: she
+  sends the party to the Glade). Magic store (14) and general store (15) open: **buy arrows and bows here or at
+  Aldinanachru 29** for the Tower's beholders.
+
+### 7.3 Blackwater Glade (*book* Blackwater Glade)
+
+**Wandering:** swamp monsters and Thenolian patrols, always. Rest **only in Clematra's lair (5)**. **Baldric** (the
+silver dragon Baldranous) joins: **never drop him**, let him flee when he flees (he is judging the party); reward at 5
+(wand of ice storm, silver shield +3). **Zarketh** (3): don't interfere in his fight with the crocodile, testify
+truthfully: he returns as a guide (better random fights). **4:** don't go (falling rocks, nothing gained). **6, Tremor's
+approach:** he demands tribute endlessly; **never attack him** (he flees inside); the door's word is in the Book
+(Cluebook Glade 6: read it there at the door, never write it here).
+
+- **Patrol fights** (Thenol warriors, priests, wizards): **wizards first** (Delayed Blast Fireball at the first
+  chance, *book*): F5's order: Hold Monsters through their Globes, Dispel Magic on their knot, mingle or spread at the
+  start; priests by MMs; warriors by Fireball and Hold Person. Swamp monsters (*estimate*: shambling mounds,
+  crocodiles, hydras): mounds by MM and Ice Storm (never fire or lightning: heals them), crocodiles and hydras by
+  Fireball and Hold Monsters.
+
+**G7, Tremor's sanctum: the invading Thenolians** (the area's set fight).
+- **Give the IRON DRAGON SCALE** first: the **ring of wizardry** (doubles 5th-level spells). Then the invasion.
+- **Foes:** Thenolian invaders (*estimate* from G2: Thenol troops with hired **bakali**; their wizards and priests
+  **open**: read them).
+- **What kills us:** their wizards' DBF on a bunched party; the numbers.
+- **Door:** rest at 5 before going in; full spells. Give the ring of wizardry to the mage with more 5th-level slots
+  at once (it doubles Hold Monsters and Cone: **open** whether it works on spells already memorized or only after the
+  next rest). Prayer, Bless, Minor Globe on both mages, Resist Fire on all (a DBF's margin, *book*).
+- **Round 1:** mingle or spread; Hold Monsters on the wizards (three each), BAND Dispel Magic on the wizards' knot,
+  BOO Silence on the priests; fighters into the wizards (melee passes Globes; strike the held first: a Fire Shield
+  burns the striker). **Rounds 2+:** Fireball on warriors and bakali, MMs on unglobed casters.
+- **Round-1 condition:** no wizard casts twice. **Optional?** No (the ring, the vorpal sword, the dragons' flight).
+- **After:** a member lays the vorpal sword lightly on Tremor's neck when asked: **yes** (the vorpal long sword:
+  SIR's). With Bai'or's camp known, Clematra's dragons fly the party to Aldinanachru.
+
+### 7.4 Aldinanachru (*book* Aldinanachru; no wandering monsters; a safe room on every level, the guest inn)
+
+**Before anything:** the **RING OF DECEPTION** worn (it shows the false King, 2) and **Grunschka** if she's with the
+party (5: she smells draconians). **The elevator shaft (3)** drops and damages: full HP first. Rest freely in the safe
+rooms (12 and each level's): every fight here can be taken fresh.
+
+| # | Fight | Optional? | Plan |
+|---|---|---|---|
+| A2 | the false King's disguised draconians | no | plain draconians: Fireball on the knot round 1; auraks twice, then step away; bozak die-explosions: no hurt member adjacent |
+| A7 | disguised draconians | **yes: LEAVE avoids it** | if taken: as A2 |
+| A9, A11, A14, A26, A34, A38 | disguised draconians (charging, overheard, the kennel, the minotaurs' meeting) | most are on the way; take them (XP) | as A2; A26 saves the minotaurs (they then hunt draconians) |
+| **A13** | **auraks preparing spells** | no (on the way, **estimate**) | **CAST Dispel Magic before entering** (the whispering voices are the cue): "enter unharmed and gain extra XP" (*book*; Player 471 did the same at the caves' 8). Then: damage every aurak every round (they cast Lightning and Stinking Cloud), MMs and Fireball, fighters on one at a time; after an aurak's 2nd death **everyone steps off its squares' neighbours** |
+| A19 | gnome thieflords (pay all money or fight) | fight (weak: slings) | Fireball on the knot; don't pay |
+| A22 | the portal: hydras, iron golems, a lich (cloak +3) | **yes; only after A43** (the wand of lightning) and with **+3 weapons on both fighters** | lich first (DBF if in hand; TURN by BAND; no cold, lightning, hold, death on it); golems: **no spells but lightning** (slows them; fire heals), Enlarge, Bless, Prayer, gang one at a time with +3 or better only; hydras: Fireball, Hold Monsters. Skip it if the fighters lack +3 weapons |
+| A33 | vampires (hoopak +4; Puddy the cat for A30) | yes | **push the man away** at the coffin; then as T15 (drain = reload): Prayer, Bless, PfE 10' at the door, MMs and Flame Strike on vampire casters, Fireball the knot |
+| A36, A37 | trapped door; magic-locked door | - | no thief: bash 36; CAST Dispel Magic at 37, then bash or Knock |
+| A41 | the guards behind | no | **LOOK BEHIND YOU** when the King warns; then the guards (read them) and the two Kings (the real one exposes the fake) |
+
+**A39, the mages who expect the party** (the area's set fight).
+- **Foes** (*book*): "several mages anticipating the party's arrival, spells ready": Taladas wizards: Globes, Fire
+  Shields, Mirror Images, **DBF at the first chance**; they likely act first.
+- **Door:** **rest well first** (*book*: the safe room nearest); memorize Hold Monsters in every 5th slot (doubled by
+  the ring), Dispel Magic (both clerics and one mage), Silence, MMs, Fireball; at the door Prayer, Bless, PfE 10',
+  **Resist Fire on all six** (DBF), Minor Globe on both mages. Save in its own slot.
+- **Round 1** (F5's order): **mingle or spread at once** (a bunched party eats every DBF); LUNA and MOONSHINE Hold
+  Monsters three mages each; BAND Dispel Magic on their knot; BOO Silence on the knot; AXEL and SIR into the nearest
+  mages (strike the held ones first).
+- **Rounds 2+:** blows on the held; MMs at any mage seen without a globe; summoned monsters: Dispel Evil (cleric 5:
+  "creatures summoned from other planes", *book*) or Cone of Cold.
+- **Round-1 condition:** half the mages held or dead before their 2nd turn; no member at 0 from the first DBF.
+  Missed: reload, change the opening (spread vs mingle).
+- **After:** the false King runs at the party with an innocent-looking weapon: **tell him to halt, then dive** (the
+  crystal cube). A43: the **ring of invisibility and the wand of lightning** (the golems; the Tower).
+
+### 7.5 The Tower of Flame (*book* Tower of Flame; wandering beholders and fire creatures; rest in the "S" rooms)
+
+Daenor is lost at the bridge (2); the party lands among the rubble on level 0 (3). **Carry:** bows and arrows (the
+beholders), the mace of disruption (fireshadows), spare +3 weapons (enchanted baaz), the wand of lightning, the darts
++4. **Fire creatures in every wall** (17): F3's answers (Cone double on minions, no fire on them, the green-fire rule:
+**a burnt member healed to full right after the fight or he dies**).
+
+**Level 0 (smash the engines: required).**
+- **T4, T7, T8 fire giants** (engines, siege weapons, their hall with "other monsters"): giants are immune to fire;
+  **their mages and clerics harass our casters: arrows and MMs on the giants' casters in round 1** (*book*); Hold
+  Monsters on the biggest (giants are not persons: no Hold Person, **estimate**), Cone of Cold and Ice Storm on knots,
+  fighters on the held. Resist Fire on all at the door (their casters' fire). **Round-1 condition:** every giant caster
+  hit or held.
+- **T9 salamanders:** optional (only if the trophy heads are knocked down): cold spells, Ice Storm, no Hold or charm.
+- **T10 the manacles:** optional (angry giants come: XP, as T4).
+- **T11** the giants' refuge: on the way (**estimate**): as T4.
+
+**Level 1 (beholders; open the siege ports at 15: required).**
+- **Beholders (T12 lairs, wandering):** immune to magic, slow, powers short-ranged (*book*). **No spells at them**
+  (buffs on ours only). **Shoot from long range**: arrows from every member who can (fighters with bows; the mages'
+  darts +4 if they were won), retreat a step when it nears (it is slow); **the arbalest at 14** kills an attacking
+  beholder: put a member on it. Melee only to finish, with Prayer and Bless, and never the whole party in its reach.
+  **Optional?** The lairs yes; the one at 14 no (it attacks there).
+- **T13 fire creatures** through the wall (16): as F3. **T15** the draconians' barricade: plain or enchanted
+  draconians (read them: **open**); open the ports.
+
+**Level 2 (the black wizards and the dragonloft).** Up by the gnomes' ladder (18 -> 32).
+- **T20 first if it can be reached:** "defeating the wizards in this room causes the others to flee" (ring of
+  protection +4): A39's plan. **T19** (wizards who summon) then may be empty (**estimate**); if fought: A39's plan,
+  summoned creatures by Dispel Evil or Cone.
+- **T21 the dragonloft** (elixir of youth): wounded dragons heal there; **attack at once** (surprise: *book*). Lances
+  first (the dragons wounded: one lance hit each), Hold Monsters on the rest, spread as B12. Optional? It's one of
+  the level's two jobs: **no**.
+- **T22** release the steel gate; **T23** the exit shaft's rune "if a high-level mage commands it" (the higher mage
+  tries). **T24 Dahmia** (the farthest cell): her plan takes the party to level 3 (25).
+
+**Level 3 (the Font and the temple).**
+- **T27 draconian guards; T28 the basking draconians** (2-handed sword +4): **"enhancing energy": count them as
+  enchanted** (read the names). Our casters are under 20th: **spells mostly wasted** on enchanted baaz, kapak, traag,
+  sivak, aurak. So: **Prayer + Bless + PfE 10' at the door, the fighters and both clerics in melee, one foe at a time**;
+  mages: MMs at any plain draconian, Cone of Cold at enchanted bozaks only (the book's pick), darts, and Dispel Magic
+  on nothing (their resistance is innate). Rules from section 0: **enchanted baaz steal weapons** (spare +3s in the
+  pack); **enchanted sivaks backstab** (no member with an empty square behind him next to a sivak) and **explode as a
+  Meteor Swarm**; kapaks paralyse and splash acid on death (kill at range if any range works: arrows); bozaks wear a
+  cold Fire Shield (a hurt member doesn't strike one) and explode as an Ice Storm; **enchanted auraks: after the 2nd
+  death everyone steps away** (adjacent only, *book*).
+  **Round-1 condition:** no member alone against two. Missed: reload, start further back (card 9) so they come in
+  one at a time.
+- **T29 the Master of the Font** (cornered with draconians): as T28; the Master's kind **open**.
+- **T30 the Temple of Her Return: two waves** (monsters and draconians) **back to back** (*estimate*: no rest between);
+  **then Raistlin draws the party into the Abyss** (no rest there after he is freed). So: **rest in an S room before
+  T30** and spend little in wave 1 (Hold Monsters on wave 1's biggest; melee the rest); wave 2 gets the Fireballs.
+- **The top (after T30's waves and the windship): Crysia and the aurak.** She is charmed by an aurak (likely
+  enchanted, **open**): kill the aurak (twice, step away) or Dispel Magic on her (**estimate**: breaks the charm; the
+  book says only "breaks the charm spell"); don't harm Crysia. **The vast hall of the Dark Queen's servants:** they
+  speak, then attack: foes **open** (expect enchanted draconians, dark wizards, priests): wizards first by Hold
+  Monsters, enchanted ones by melee, priests by MMs and Silence.
+- **After the Abyss (17): the mirror parley: don't talk with her** (talking brings monsters round the party: an
+  avoidable fight, **estimate**). **T31, the Grathanich chase:** draconians and evil dragons: as T28 and B12; then out by
+  the windship at a siege port or a Y shaft.
+
+### 7.6 The Abyss (*book* The Abyss)
+
+**Rest before loc 1** (it is allowed until Raistlin is freed): full HP, full spells. **After he is freed: never rest**
+(the Dark Queen enters Krynn: game over). Wandering foes: "a bizarre mix of evil monsters" (read them).
+
+**A1, Raistlin's torturers** (the set fight).
+- **The rule:** the chains **suppress mage magic: mage spells don't work** (*book*). The clerics and fighters carry
+  it.
+- **Foes:** "weird Abyss creatures" (**open**; likely from another plane).
+- **Door:** Prayer, Bless, PfE 10' from the clerics; the mages' buffs cast **before** stepping in (Enlarge on AXEL and
+  SIR if known; **open** whether they last inside the chains' fight). Clerics memorized for war: **Dispel Evil**
+  ("specialized utility against creatures summoned from other planes": these are Abyss creatures), **Blade Barrier**
+  (BAND: on a knot locked in melee), Flame Strike, Heal x2.
+- **Round 1:** BAND Dispel Evil (or Blade Barrier on a knot in melee), BOO Flame Strike on the strongest, AXEL and SIR
+  into the nearest; **the mages step back and throw darts +4** (if won) or hold back (their spells are lost: they keep
+  them for the walk out, where they work again, **estimate**).
+- **Round-1 condition:** no fighter down. **Optional?** No.
+- **After:** the walk to 2 with no rest: avoid every fight you can (the mages' full spells pay for the ones you can't:
+  Fireball, Hold Monsters). **A2:** the member with the **highest DEX throws the rock** at the bell (read DEX on the
+  sheets before; likely a fighter); **leap through the portal only when the fog has cleared**.
+
+### 7.7 The five-headed chromatic dragon (the Tower, after the Abyss)
+
+- **Foe** (*book*): body **invulnerable**; **five heads, each to be slain**; it **can't move or claw**, has no spells;
+  **every head breathes and bites**. **Spells from casters under ~25th level fail** ("no amount of luck helps"): ours
+  are all under 25: **no attack spell at it**. "The most challenging single opponent in the game".
+- **What kills us:** five breaths (each of its colour; breath = HP, *seen* rule) on a bunched party; the bites on
+  whoever stands next to a head.
+- **The answer** (*book*): "a single strong, **hasted**, high-level warrior with the footman's dragonlance can slay
+  four of the five heads in round 1, with a little luck". So it is **AXEL's fight**: **boots of speed** (Hawkbluff's
+  chase) or the **potion of speed** (Hulderfolk) drunk at the door; his **current HP full** (lance damage = his HP);
+  Enlarge if a mage knows it. **SIR with Naulidis' second Dragonlance** (loc 26; **open** whether a knight may wield
+  it: try it in camp long before); else the vorpal sword (bites need hits: Bless, Prayer).
+- **Door** (*book*: "an opportunity after returning from the Abyss to cast preparatory spells"): Prayer, Bless, PfE
+  10', **Resist Fire** on all (the red head) and the two **rings of fire resistance** on the two lowest-HP members,
+  **the scroll of protection vs dragon breath read here** (my change from Strategist 7's outline, *estimate*: five
+  breaths from one foe the party can't spread from is the worst breath in the game; at the celebration Resist Fire,
+  the rings and spreading cover Tremor's reds; if the scroll is one-fight only and it fails here, nothing is lost for
+  the finale that the rings don't cover). Haste on AXEL last (boots on, or the potion), Minor Globe nothing (no spells
+  come). Save in its own slot.
+- **Round 1:** **AXEL to the heads, one lance blow each** (hasted: two attacks, more with luck); SIR on the head next to
+  AXEL's target; clerics **Heal AXEL** whenever he is under full (his HP is his damage; touch range: a cleric close
+  behind him, out of the bites' reach where the field allows); mages: out of breath lines, **darts +4 at a head**
+  (physical, not magic) or a Prayer/Bless refresh if they have none. **Nobody else in reach of a head's bite.**
+- **Rounds 2+:** the same until the heads are gone; Heal before every AXEL turn he's below 3/4.
+- **Round-1 condition:** **two heads or more dead in round 1** (the book's "four, with luck"). One or none: reload,
+  check the boots/potion took, start AXEL nearer.
+- **Optional?** No.
+
+### 7.8 The celebration (Aldinanachru 32): Tremor's othlorx dragons (the last set fight)
+
+- **Foes** (*book*): "a large group of evil othlorx dragons" bursting through the palace walls (Tremor is red; he
+  duels Baldric outside, so likely not on our field, **estimate**). Colours **open** (read each by VIEW).
+- **What kills us:** many breaths at once; being bunched at a feast.
+- **Door:** "the party needs every advantage, so enter it prepared" (*book*): the celebration starts at the King's
+  speech (2/32), likely without a step to buff in (**open**: save before entering the palace; if the fight starts on
+  the speech, cast Prayer, Bless, Resist Fire and Haste one square before, *seen* rule: buffs carry from the square
+  before). Rest at the guest inn; memorize **Hold Monsters in every 5th slot (doubled by the ring of wizardry)**, DBF
+  (MU 14's slot or Luminari's scroll), Fireball, MMs; clerics Heal x2 each, Cure Critical, Prayer, Bless, Resist Fire
+  x6. The **rings of fire resistance** on the two weakest; AXEL at full HP and hasted (boots); SIR with the second lance
+  if he wields it.
+- **Round 1:** **spread at once**; DBF (or Fireball) on the biggest knot of dragons with none of ours in it; LUNA and
+  MOONSHINE **Hold Monsters three dragons each** (doubled by the ring: the ring's mage casts it twice over the fight);
+  AXEL and SIR lance the biggest free dragons; clerics Heal the lancers.
+- **Rounds 2+:** lances on the free, blows on the held, Heal before each lancer's turn.
+- **Round-1 condition:** half the dragons held or dead, no member hit by two breaths. **Optional?** No (the end).
 
 ## 8. What to carry through the game (from the plans above)
 
 Spare +3 weapons (enchanted baaz); bows and arrows (beholders); the mace of disruption (fireshadows); the Restoration
 scrolls (Tombs 6, New Aurim 24); the potion of speed and the boots of speed (the chromatic dragon); both Dragonlances;
-the scroll of protection vs dragon breath, the rings of fire resistance (the finale); Snake Charm memorized only
+the scroll of protection vs dragon breath (read at the five-headed dragon, 7.7), the rings of fire resistance (the
+finale); from Hawkbluff's chase the 10 darts +4 (the mages' weapon where spells fail: beholders, the Abyss's chains,
+the chromatic dragon); the ring of wizardry (the Glade: Hold Monsters doubled), the wand of lightning (Aldinanachru 43:
+iron golems); arrows from Aldinanachru 29 or Bai'or's shops after the rising; Snake Charm memorized only
 underwater (swap it for Resist Fire on land: the Cluebook's tip).
