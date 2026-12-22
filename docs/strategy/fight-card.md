@@ -66,7 +66,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     (doctrine.md section S) and its round-1 condition; missed, restart.
 13. **Haste only when stuck,** as a named change (it ages). No Lightning Bolt where it can bounce onto us.
 14. **No deaths kept** (reload). **We don't stay stuck:** a minor fight that beats the plan twice is passed by save
-    edit (done flag only, no XP or treasure, bytes recorded); a major one goes to the Lead with the field, the
+    edit (done flag set, **its XP added by edit** (card 17), bytes recorded); a major one goes to the Lead with the field, the
     foes' records and the plan tried, and Jeremy may play it.
 15. **Investigate before retrying:** after a loss, record what actually hit us (each enemy turn's text) before the
     next try. Don't guess the cause.
@@ -77,8 +77,9 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     and post it to the Lead, who answers at once.
     **Skip unless skipping hurts** (Jeremy, 2026-12-19, after five tries at Treasures' beholder: "we need to consider
     skipping more quickly"; the only reason not to skip is if skipping could cause real problems): once the defeat
-    report is written, the stuck fight is **passed by save edit** (its done flags set, foes gone, no XP or treasure from
-    it) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
+    report is written, the stuck fight is **passed by save edit** (its done flags set, foes gone, **and the XP the win
+    gives each member added by edit**: Jeremy, 2026-12-21 21:52, "Replace the XP lost by a skip"; missed treasure
+    likewise by edit) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
     skipping would cause real problems later** (a unique item or story flag the edit can't give, XP the party will need):
     say which on the board; the Lead decides.
     **Too many skips in a row: warn and wait** (Jeremy, 2026-12-19): if **two stuck fights in a row** are passed by save
