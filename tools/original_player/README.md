@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 442 (2026-12-21): Death Knights: the Dragon Pit (L): in, the secret door, the wights at 11,0 won
+
+- Lab `~/gbr/player_lab/p442` (p441's, sed). No reboot; DOSBox :97 **pid 2138458**. `p442/ecl50.txt`
+  (`tools/ecl.py dis ECL2.DAX 50 --pools`), plan `p442/plan_w5.md` (fresh planner), fight log `p442/w5`.
+- **MOONSHINE memorized** STINKING CLOUD + CONE OF COLD x2 (the counts row: levels 1-6, a 6th column of 1 unused);
+  rested in camp (`rr.sh` from the camp menu, not MAGIC's). Slot C `C_ving_rested`.
+- **The Dragon Pit is overland 5,2** (ECL1 17's location table: id 2 = "A CAVE SET INTO THE MOUNTAINSIDE", NEW_ECL 50;
+  terrain 0x14 = mountains). Overland: MOVE first (`m`), then from 11,8 Home x4, Up, Home, Left. Leaving Vingaard
+  from 0,0: `m`, N (wraps to 0,15), N, YES, then NO to "DO YOU ENTER?". No encounters on the way.
+- **ECL2 50 events (info & 63):** 1 15,8 Maya arrives; 3 13,2 the secret door (W; kroute needs `BAD=0`); 4 10,2 door
+  text; **5 11,0: 8 wights** (Sir Bregen); 6 10,4, 7 8,3 texts; **8 8,5 the Dread Wolf's skels + wights**; 9 7,7/8,7
+  the altar (treasure, a fight); 10 2,6 undead dragons; 11 1,4; **12 2,9/2,10 Spark** (FREE / INTERROGATE / LEAVE:
+  LEAVE = killed at once + 5 skel warriors; FREE = flies off, found dead at the ward, 16 15,14: no choice saves him;
+  plan INTERROGATE then FREE); 17 11,11 nightmares + skels; 18 15,12 barracks (skels + wights); 21-24 Sir Karl's walk
+  (9,11 .. 4,12); **25 3,10 the Dread Wolf + skels + wights**; **26 6,8 the courtyard: Maya, Karl, the death dragon**
+  (scripted: Maya lifts off with Karl); 27 11,8 the lair's treasure; 30 12,6 the rope bridge; 31 the dragon corridors.
+- **5 (11,0) won try 1:** all 8 wights in one knot 6-9 E; MOONSHINE and LUNA `FIREBALL@AT:34,13` (all 8 inside,
+  ours 26+ off), both TURNs; won before anyone was touched. **Slot F** `F_pit_wights_won` (camp 11,0; mages'
+  Fireballs spent, not rested).
+- No difference needing a code change. No deaths, reloads or save edits. Next: rest, then 8,5 (the Dread Wolf).
+
 ## Player 441 (2026-12-21): Death Knights: K's exit (Soth watched), Sebas again (the Dragon Pit map), five trained
 
 - Lab `~/gbr/player_lab/p441` (p440's, sed). No reboot; DOSBox :97 **pid 2138458**. `kroute.py`'s BAD now hex (`BAD=479bd6`).
