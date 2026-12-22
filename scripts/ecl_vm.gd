@@ -428,6 +428,12 @@ var start_status: Array = []
 var step_drawn: Dictionary = {}
 var draws_seen := 0         # the place line's redraws so far: a refresh CALL, a fight (DOSBox, main chat 282: the lift's
                             # NEW_ECL 48, its menu, NEW_ECL 50 and LEVEL 5's page keep "51,50 E", the cells at 50,50)
+## Main chat 283 (DOSBox, save G: the lift from level 8 to 9 and from 9 to 10, both into ECL2.51, and the temple
+## level's 9 without the way open, THE WHEEL LIFT STOPS ABRUPTLY ... to level 8): the line drawn at the step onto the
+## lift ("51,50 E", "50,50 W") still stands once the new level's page is done. NewEclDone runs the arrival's square
+## script without the walking loop's redraw, so that run doesn't take the line again (step_drawn kept); ours took the
+## cells as the new block's arrival found them (50,50; 49,50). main.gd _init_and_arrive sets it for a script's NEW_ECL.
+var arrival_keeps_line := false
 
 
 ## Runs an entry point to completion or until a menu.
@@ -436,7 +442,9 @@ func start(entry: int) -> State:
 	var sc: Dictionary = GameData.game().get("status_cells", {})
 	start_status = [] if sc.is_empty() else [read_var(String(sc["x"]).hex_to_int()),
 			read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
-	if entry == 1 and not sc.is_empty():
+	var keep_line := arrival_keeps_line and entry == 1
+	arrival_keeps_line = false
+	if entry == 1 and not sc.is_empty() and not keep_line:
 		step_drawn = {"at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3],
 			"status": start_status.duplicate(), "draws": draws_seen}
 	if entry != 1:
