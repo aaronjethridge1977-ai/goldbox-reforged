@@ -412,6 +412,15 @@ func _arrival_load(bit: int) -> void:
 ## Main chat 281 (Silver Blades): the status cells (game.json status_cells: x, y, facing) as a script run found them,
 ## the place line the walking screen drew before it; [] in a game without them. main.gd's _stale_status reads it.
 var start_status: Array = []
+## Main chat 282 (Silver Blades): the status cells as the step's own redraw drew them on the place line, before the
+## step script ran ({"at": [x, y, dir], "status": [...], "draws": draws_seen}; {} when none). DOSBox (save G, the
+## Mines' level 1, a step E onto the lift at 3,3: ECL2.49 0x8412 writes 0x4CFD-E 50 before YOU ARE ON THE WHEEL
+## LIFT. ...; the line kept the stepped square "62,51 E" through the page, NO and the walking menu, as the walking
+## loop draws the view after the on-move script and before the square's). main.gd _place_line holds it while the
+## party stands there and nothing has redrawn since (a refresh CALL's line is place_drawn's).
+var step_drawn: Dictionary = {}
+var draws_seen := 0         # the place line's redraws so far: a refresh CALL, a fight (DOSBox, main chat 282: the lift's
+                            # NEW_ECL 48, its menu, NEW_ECL 50 and LEVEL 5's page keep "51,50 E", the cells at 50,50)
 
 
 ## Runs an entry point to completion or until a menu.
@@ -420,6 +429,9 @@ func start(entry: int) -> State:
 	var sc: Dictionary = GameData.game().get("status_cells", {})
 	start_status = [] if sc.is_empty() else [read_var(String(sc["x"]).hex_to_int()),
 			read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
+	if entry == 1 and not sc.is_empty():
+		step_drawn = {"at": [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, read_byte(PARTY_DIR) & 3],
+			"status": start_status.duplicate(), "draws": draws_seen}
 	running_entry = entry
 	step_fresh = step_next
 	step_next = false
@@ -1898,6 +1910,8 @@ func _exec(ins: Dictionary) -> void:
 	if op in ["PICTURE", "NEW_ECL", "LOAD_AREA_MAP", "LOAD_AREA_DECO", "COMBAT"]:
 		if not (op == "PICTURE" and _value(a[0]) == 255 and not gfx_shown and sprite_id < 0):
 			view_redrawn = true
+			if op == "COMBAT":
+				draws_seen += 1    # the fight's screen ends with the walking screen drawn again (not NEW_ECL's or a picture's)
 		if op == "COMBAT":
 			gfx_shown = true
 		if op != "COMBAT" and (op != "PICTURE" or _value(a[0]) != 255):
@@ -2161,6 +2175,7 @@ func _exec(ins: Dictionary) -> void:
 					# 10:56, then S 10:56 at the first turn; ours hid it at once). See main's _place_line.
 					view_redrawn = true
 					redraw_calls += 1
+					draws_seen += 1
 					# The original's handler (GAME.OVR 0x3A3F) redraws only with a redraw flag set (DS:0x84E0/E3/E5/E6/E8);
 					# a step clears 0x84E0 after its own redraw, before the square's script (0x421E), so the step script's
 					# CALL leaves a blanked place line blank (chat 115, DOSBox: 5:5's hedge, check 121's keys).
