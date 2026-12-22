@@ -1143,6 +1143,33 @@ Lab `data/c267/st267/`.
 - **Built:** game.json `sheet.changed_mark` (character_sheet.gd, Champions' rule from the same chat). Ours on save G equal
   to the pixel (`st276/ours/sg3.png`).
 
+## 28. The headquarters past its locked door (main chat 277, 2026-12-21)
+
+- **The save:** chat 276's poke of Jeremy's B (block 34, 8,7 S; none of the west wing's events done, [4C57] 0) with
+  save J's wall-set cache laid over bytes 0x1408..0x140F (J stands in the headquarters; its own [4C57] is 111: it has
+  done these rooms): lab `data/c277/st277/pHQ2`, the original's walls in both games. The west wing (events 24-29,
+  squares 0-8, 8-13) is reached only through that door.
+- **DOSBox** (olab, frames `data/c277/st277/op/h_*`), BASH, then west and south: 8,8 A SHRIEKING ALARM GOES OFF!
+  (A4F6: a page, no fight); 5,8 the clerk (A526: the fire, she runs south, journal 69, the mage's GO BACK, THE MAGE
+  DISAPPEARS!); 3,10 the flame sphere (A69C, facing N): DO YOU WISH TO ATTEMPT TO DISPEL IT?, YES: SOOTHY Q'S SPELL
+  FAILS!, TRY TO DISPEL IT AGAIN?, SOOTHY Q DISPELS THE FLAME SPHERE!., THE SPHERE COLLAPSES ... THE MAGIC USER GETS
+  AWAY!; 3,11 the clerk again (A8C3: THREATEN HER, journal 55, 49, 40); 1,12 the inner sanctum's mouth (AAA0: LEAVE
+  steps back to 2,12; the next step in goes straight into MAGES AND SOLDIERS' fight, no page).
+- **Fixed, the flame sphere's DISPEL** (*seen*, game state): ours asked CAST WHICH SPELL? CLERICAL DISPEL / MAGE
+  DISPEL; the original went straight to SOOTHY Q's. Silver's SPELL (Talonius' Silver Blades EclSpell, read only)
+  looks through each member's 75 memorized slots (record 0x1E..0x68) and answers the slot from 0; ours took Curse's
+  bytes 0x1F..0x83, and both clerics hold 46 at 0x6A, past the 75. The script then writes 0 at [6B1B + slot]
+  (SpecialWriteZ1: 0x1B..0x65 is that slot): the original's save after (`st277/oDisp`) has SOOTHY Q's slots 65 and 66
+  (DISPEL MAGIC) cleared and 67 kept; ours' VIEW SPELLS after shows one DISPEL MAGIC. ecl.json
+  `spell_slots_memorized` (replaces Curse's `spell_searches_party` and `window_spell_slots` for Silver).
+- **Fixed, the clerk's WHAT DO YOU DO?** (*seen*, display): after PRINT_CLEAR "" and PRINT_RETURN (B371) the original
+  prints it on row 18 under a blank row (EclPrintReturn: a row down always); ours cut a text's leading line breaks
+  unless a PRESS page: row 17. game.json `text_keeps_leading_return` (Silver only; Curse's routine is the same but
+  not seen).
+- **After:** every frame of the route equal to the pixel outside our automap (`st277/cmp_route.txt`, 20 of 24; the
+  other 4 the dispel's 50% roll, which fell otherwise in that run; a run with the same rolls was equal). The fight's
+  first mover differs (initiative dice). Not looked at: MAGES AND SOLDIERS' fight itself (Combat's).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
