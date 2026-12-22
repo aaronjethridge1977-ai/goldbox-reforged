@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 472 (2026-12-22): loc 24's dragons: first look, plan, try 1 cut short (context)
+
+- Lab `~/gbr/player_lab/p472` (p471's). DOSBox :96 (Xvfb pid 1001562); a stray second DQK DOSBox on :96 (pid 1492609)
+  was killed. The memory tools (castlist, foes.py) don't work on DQK (START.EXE not found): spells read by screen.
+- **Crysia's skip XP topped up** (Lead, 13:5x): `dqedit.py --xpall +3000` on slot I (`p472/saves/dq_I_loc24_way472xp`).
+- **Loc 24 (23,7 from 24,7, step W):** Crysia flies off on ZZRIVANTH ("meet you at the rendezvous on Taladas"), then
+  **5 dragons**: 3 blue (80 HP, AC 2), 2 black (64, AC 3), 10-19 squares NW up a diagonal corridor
+  (`p472/l24_field.md`, `tl_all.png`). Plan (fresh planner, `p472/plan_loc24.md`): order SIR AXEL BAND BOO LUNA
+  MOONSHINE, BAND Prayer + Bless at 24,7 (both party-wide), round 1 both Fireballs on the middle blue of the near knot.
+- **Try 1 (not finished, not a loss):** both Fireballs went off (the blue 80 -> 31, then 41 more); a breath took
+  MOONSHINE 57 -> 17, AXEL 121 -> 81; NEXT then offered only 2 dragons (a blue, a black). Stopped at the context line
+  during BAND's touch cure (MANUAL aim starts at the last NEXT foe, not the caster). The order put a magic-user at the
+  NW corner, not the SE (the field doesn't follow ORDER as the plan guessed).
+- Slots: **F = 24,7 the door (order set, no buffs; `p472/saves/dq_F_loc24_door472`)**; I = 27,4 with the XP. DOSBox
+  :96 pid 1630466 at F's party screen. Keys: `p472/rp.sh KEYS` (keys + the combat panel's text), `p472/selrow.py ROW`.
+  No difference from ours found; no code change.
+
 ## Player 471 (2026-12-22): the Draconian Caves: Crysia skipped by edit, locs 5, 8, 7, 18, 22, 19
 
 - Lab `~/gbr/player_lab/p471` (p470's). **DOSBox on its own Xvfb :96** (pid in `player_lab/run/xvfb96.pid`): from 11:24
