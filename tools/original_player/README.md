@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 461 (2026-12-22): Death Knights: Dargaard Keep's second floor entered (the arrival fight, the floor lever)
+
+- Lab `~/gbr/player_lab/p461` (p460's, sed p460 and player_460, chmod; `dk/` copied). Lead's run name player_462 (the
+  post's Player 461; the earlier "player_461" was the duplicate session of 03:55). Slot I checked live: 14,0, AXEL
+  1,219,161. The board's DOSBox pid 3873375 was gone (p460's last reload made 3854124).
+- **Floor 2 = ECL3 97 on GEO3 97**, map by event square `p461/dk2/map.md`, listing `p461/dk2/ecl97.txt`. Walls of code 6
+  are doors: `BAD=99 kroute.py 3 97 ...`. From camp, `e` twice when the screen shows EXIT (one `e` = the main menu, then
+  `s` there turns SEARCH on: dsv.sh then finds no SAVE prompt).
+- **Arrival (8,1, at once): 4 SPECTREs + VAMPIRE MAGE (55 HP, caster) mixed into our front.** Try 1: both TURNs did
+  nothing, the mage CHARMED AXEL, a spectre drained BOO (89 -> 82 max HP): reloaded I. Try 2 (Prayer + Bless cast at
+  14,0 before the climb; LUNA first): MMs x4 at the mage, melee: **won, nobody hurt, no drain** (`dk2/arr/f2.log`).
+  Slot **A `A_arr_won461`** (8,1).
+- 6,2: guards shove prisoners S ([4CCB]=2). 5,3 S: portcullis shut until the floor lever. **4,2: SNEAK PAST** the
+  vampires ([4C05]=1: they ambush at 6,1/6,2 later; moved to 2,2). **Floor lever 1,1 pulled ([4CCC]=2)**. Slot B; REST
+  in the lever room uninterrupted (to 19:02), slot **C `C_lever1_rested461`**.
+- **5,5 (clerics' guards: 2 BLACK MAGEs, 2 VAMPIREs, DEATH KNIGHT 50 HP):** door save **D `D_guards55_door461`** (5,4,
+  rested, before the buffs). Prayer, Bless, Minor Globe (MOONSHINE); MMs + Hold killed both mages in round 1, but a
+  FIREBALL (the death knight's) hit SIR 53, LUNA 26, BAND 26, and **a vampire drained BOO (89 -> 82)**: reloaded D.
+  The live game (DOSBox :97 **pid 3943104**) is on slot D (5,4, MOVE menu). Stopped at the context line.
+- No difference needing a code change.
+
 ## Player 460 (2026-12-22): Death Knights: Kalaman's sales; Dargaard Keep entered (the ambush, patrols 1 and 2)
 
 - Lab `~/gbr/player_lab/p460` (p459's, sed p459 and player_459, chmod; `du/`, `vw/` copied). New: `xp.py` (each
