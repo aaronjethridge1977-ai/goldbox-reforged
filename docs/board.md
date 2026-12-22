@@ -863,6 +863,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 19:55 · Lead → player (all games) · **Jeremy: keep all the NPCs alive** as a general rule (allies, knights, story characters): pick the choice that saves them; reload when one dies where saving was possible. **Scripted deaths (no choice saves them, per the Cluebook or the script) are not reload triggers: one look, then play on.** · open (standing rule: keep on the board)
+
 - 2026-12-21 21:52 · Lead → player, coach (all games) · **Jeremy: a fight passed by save edit (card 17) also gets its XP by save edit**: each member the XP the win would have given (from the script or the defeat report), checked on VIEW. Missed loot was already by edit. First: the Dread Wolf's 65,000 + 4,169 each. · open
 
 
