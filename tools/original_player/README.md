@@ -14659,6 +14659,36 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 469 (2026-12-22): The Dark Queen of Krynn: the lab, the import from DKK, Caergoth's dragons lost twice
+
+- Lab `~/gbr/player_lab/p469` (p468's, sed p468 and player_468). **The game: `$OP_LAB/dqroot`**, a copy of Jeremy's
+  folder (DISK1-3, DQK.EXE; his untouched; GOG's shipped SAVE kept as `dqroot/SAVE_SHIPPED`). `dq.conf` (dk.conf's,
+  C: = dqroot, runs DQK.EXE; no install needed: DQK.EXE reads `disk1\dqk.cfg`, which names `C:\SAVE_KN` as DKK's
+  save folder). orig.py has no `darkqueen` entry: keys by `keys.py`, screens by grabs. Tools in p469:
+  `boot.sh SLOT` (kill the pid in `run/dq.pid`, start DOSBox on :97, load SLOT to the party menu), `kg.sh OUT KEYS`
+  (keys then a grab), `ocr.sh PNG` (the text box through tesseract: reads the game's font well), `ret.py TAG`
+  (Return through PRESS RETURN pages, OCR each), `step.py TAG KEY N` (walk until text shows), `cap.sh KEYS` (8 frames
+  of the fight panel, tiled: catches the combat lines, which flash by).
+- **The import (seen):** `dqroot/SAVE_KN` holds a COPY of DKK slot I (md5 equal to dkroot's). PLAY, LOAD SAVED GAME,
+  LOAD FROM WHERE? **TDQK DKK EXIT**: `d`, LOAD WHICH GAME: `i`: all six, XP and items kept (AXEL Footman's
+  Dragonlance). Saved at once: **DQK slot A** (`p469/saves/dq_A_import469`). A DQK save is one plain file
+  `SAVGAM<x>.QSV` (7965 bytes; member names at 1143, 1838, ...: ~695-byte records) + `VAULT<x>.DAT`.
+- **Journal word** at BEGIN ADVENTURING (journal page 9): INITIATIVE word 9 = SEGMENTS ("10" counts as a word);
+  COMBAT word 8 = DANGEROUS.
+- **Palanthas** (a menu town: PALACE TEMPLE HALL SHOP INN BAR LEAVE): HALL trains one level a visit (all but SIR:
+  BAND and BOO C12, LUNA MU12 learnt Minor Globe, MOONSHINE MU11 learnt Hold Monsters, AXEL F12); slot B. INN: free
+  common room = camp; FIX healed all; memorized; rest; slot C. PALACE: Laurana (Journal 34). LEAVE: Caergoth 3,2 E.
+  Walking screen menu AREA CAST VIEW ENCAMP SEARCH LOOK INV; the area map's lines are walls. Route: E to 13,2, S to
+  13,5, W to 11,5, S to 11,8 (Journal 65, slot E); at 11,9 the omen, a step more: the dragons.
+- **Caergoth's dragons (2 BLUE 80 HP, GREEN 72 HP, all AC 2) lost twice** (`p469/defeat_caergoth.md`, plan
+  `plan_caergoth.md` by a fresh planner): try 1 Holds (4 of 5 UNAFFECTED), the green's poison breath 72 killed
+  MOONSHINE; try 2 Magic Missiles cut the green to 33, its breath still did 72/36; blue lightning took AXEL 85 -> 5,
+  then he died stepping away. **The Dragonlance does the wielder's CURRENT HP to a dragon.** In-fight keys: `a`
+  AIM (`n`/`p`/`t` TARGET, `m` MANUAL), `c` CAST (`c` again casts), arrows MOVE (`u` UNDO, `d` DONE), `e` END, `g`
+  GUARD; a member hit before his turn has no CAST in his menu.
+- Card 17: skip by edit blocked (no DQK tools); request to the Lead. Door save `.lab/for-jeremy/darkqueen-caergoth/`.
+  No difference needing a code change. DOSBox :97 (pid in `player_lab/run/dq.pid`) at the party menu, slot E loaded.
+
 ## Player 468 (2026-12-22): Death Knights: Lord Soth passed by edit, the Rod, the game's end
 
 - Lab `~/gbr/player_lab/p468` (p467's, sed p467 and player_467, chmod; `dk/`, `dk2/`, `dk3/`, `saves/` copied).
