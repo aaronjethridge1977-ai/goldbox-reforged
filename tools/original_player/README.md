@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 480 (2026-12-22): MOONSHINE trained; the tunnel; the ambush at 19,28 lost once (context-limited)
+
+- Lab `~/gbr/player_lab/p480` (p479's). New `qloop.sh N` (grab, OCR the bar; a member's menu -> QUICK, PRESS RETURN
+  -> Return; stops at CONTINUE BATTLE?, the walking menu or a question: Return doesn't answer CONTINUE BATTLE?).
+  **DQK isn't in orig.py**: `shared/k.py` fails ("START.EXE's code not found"); drive with `keys.py` and grabs.
+- **MOONSHINE -> magic-user 12** at 1,11 (step N and back S; YES; 5 Downs wrap; T; YES; the list offers 1st-8th
+  level): **Death Spell** (Fireball doubtful underwater). A second T: nothing.
+- **The tunnel:** 15,18 facing S, one step on: **8,19 facing S** (slot J `dq_J_tunnel480`); 9,27 facing S (event
+  62), one step on: **18,0 facing S** (save byte 290 3 -> 4): the corridor x=18-19 down the east edge, rows 0-37
+  (events 38/39 at rows 28 and 30, 1 at 17,28/17,30, 47 at row 36, 32 at row 37; qgeo.py finds it).
+- **19,13: "SNAKES STRIKE FROM AMONG THE ANEMONES"**: SEA SNAKE (59 HP, AC 4) and GIANT ANEMONE (72, AC 2), QUICK:
+  won (CONTINUE BATTLE? NO), **3,500 XP each**, no treasure; AXEL 107 -> 75. Slot H = 19,13 E (`dq_H_snakes480`).
+- **19,28 (event 39; 18,28's 38 said nothing): "AN AMBUSH!"**, no warning: sea snakes (several), a **GIANT SQUID**
+  (54 HP, AC 3) and an **EYE OF THE DEEP**: QUICK all, **wiped** ("the Dark Queen sneers"). Texts not caught (card 15
+  owed next try). Plan `p480/plan_ambush3928.md`. Reloaded H (`boot.sh H`): **the JOURNAL word box** (page 7, word 5
+  after OTHER ATTRIBUTES) came up on loading; no DQK journal text in the lab.
+- No difference from ours; no code change.
+
 ## Player 479 (2026-12-22): Daenor carried to the NW hall; the eggs mission; training (context-limited)
 
 - Lab `~/gbr/player_lab/p479` (p478's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). DQK saves are A-J only.
