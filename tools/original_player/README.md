@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 447 (2026-12-21): Death Knights: Vingaard: four trained, the shop's ID, the abduction's trail worked out
+
+- Lab `~/gbr/player_lab/p447` (p446's, sed). No reboot; DOSBox :97 **pid 2378589**. Stopped early at the context line.
+- **Trained** (`shared/train.py` in the hall at 5,5, entered from 5,4 S): AXEL, SIR LOIN, BOO and BAND (cleric 11), LUNA
+  (mage 11: took **CONFUSION**; the list had no 5th level; the hall's light is read only from a shot: `k.py - --shot`).
+  DURFEY and MOONSHINE refused. New slots **not yet memorized; not rested**.
+- **The weapon shop (14,11 E, "SWORD AND HELM"): ID costs 100 steel** (VIEW, ITEMS, `i`, YES): DURFEY's lair finds are
+  **PLATE MAIL +2, LEATHER ARMOR +3**; BOO's RING = **RING OF PROT +3 (not worn: ready it)**; AXEL's BRACERS and MOONSHINE's
+  LONG SWORD and MACE stay plain. **Solamnic plate is worth plate +3** (DURFEY AC -6; with plate +2 -5): put back.
+  Sold MOONSHINE's mace and 3 long swords (450 each); the shop offers 3,000 for plain BRACERS (declined: **steel weighs
+  1 a coin**: MOONSHINE, STR 18, 2,014 steel = encumbrance 2,249, MOVE 3). **DURFEY (NPC) has no TRADE or SELL** in the
+  shop's item menu (READY DROP HALVE JOIN ID): the plate +2 can't reach BOO there (camp not tried); his drop declined.
+  New: `p447/shopid.sh`, `p447/itemact.sh NAME ITEM KEYS` (item rows by text).
+- **The abduction, read from ECL1 33:** after the Pit [4C57] = 2 and **[4C7C] = 255**. The red-door count table at 0x9D60
+  is **9, 9, 10, 10** by [4C57] (no header): now **10 doors**. At an event-35 square with the count right and [4C7C] = 255
+  the script sets **[4C57] = 3** (no Sebas: he is gone). Then the candle shop (4,9 S into 4,10, YES to the candle):
+  [4C57] = 3 gives **"KILL THE FRIENDS OF SEBAS!" (a fight, LOAD_MON 33)** and [4C57] = 4; the shop again: **"SEBAS'
+  HIDEOUT ... AN EARRING ... ARIELA'S!"** ([4C57] = 5). **The 10-door walk** (`p447/redroute.py 10`, from the candle shop
+  4,10; * = a red door; the town wraps 9,15 S -> 9,0): `E S* E S S* S S E E E S* S W S* S S E E* E S S W* S S E* N E S*
+  S S* S E S S W W* S S`, ends 11,15 (the first 9 are Players 433/441's).
+- **Slot A `A_ving_trained_p447`** (camp at 15,11, the shop's door, 04:23). `p447/sv.sh` is Champions' (krroot): use
+  `dsv.sh`; slot A was copied by hand. No fights; no difference needing a code change.
+
 ## Player 446 (2026-12-21): Death Knights: the Dragon Pit done: the death dragon won (try 1), the lair, the bridge; back in Vingaard
 
 - Lab `~/gbr/player_lab/p446` (p445's, sed). DOSBox :97 rebooted once (`p446/boot.py c`, `d`, `c`, Down x5, Return):
