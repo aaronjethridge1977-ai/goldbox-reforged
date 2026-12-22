@@ -27,6 +27,7 @@ const SCALE := 3
 
 var _field: Battlefield
 var _art: CombatArt
+var _undead_loads := 0     # Champions: the fight's LOAD_MONs of undead records (_turn_offered)
 var _party: Array[PartyMember] = []
 var _monsters: Array[PartyMember] = []
 var _combatants: Array = []      # [{who: PartyMember, team: 0 party / 1 monsters, cell: Vector2i, icon: Image}]
@@ -809,6 +810,7 @@ var _extra_monsters: Array[PartyMember] = []
 func _load_monsters() -> void:
 	_monsters.clear()
 	_pictures.clear()
+	_undead_loads = 0
 	if not _encounters.is_empty():
 		for row in _encounters[_enc_index].monsters:
 			var first := PartyMember.load_monster(_game_path, _mon_file, row[0])
@@ -818,6 +820,11 @@ func _load_monsters() -> void:
 			if row.size() > 3:
 				level_hp(first, int(row[3]))
 			var base_morale := first.morale
+			var tl := String(_fight_menu().get("turn_loads_at", ""))
+			if tl != "":
+				var rec: PackedByteArray = first.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+				if rec.size() > tl.hex_to_int() and rec[tl.hex_to_int()] != 0:
+					_undead_loads += 1
 			for i in int(row[1]):
 				if _monsters.size() >= 63:   # the original's limit
 					break
@@ -2270,6 +2277,8 @@ func _bottom_menu() -> Array:
 			items.append_array(["DELAY", "QUIT"])
 			if _combat.first_dying(_combatants[_combat.active].team) >= 0:
 				items.append("BANDAGE")
+			if bool(_fight_menu().get("auto_in_done", false)):
+				items.append("AUTO")     # Champions' GUARD DELAY QUIT BANDAGE AUTO SPEED EXIT (DOSBox, Combat 188)
 			items.append("SPEED")
 			if Combat.magic_menu_on():
 				items.append(_magic_item())
@@ -2296,10 +2305,30 @@ func _bottom_menu() -> Array:
 	# TURN: a cleric level (record +0x96) and no turn yet this fight (GAME.OVR 0x9F89: combat byte +0x11, set by
 	# the turn 0x139A5, the block zeroed at each fight's setup 0xD909). Undead in sight or not (Player 32, p32a1:
 	# ELWEN's menu lost TURN after her TURN; Combat Chat 33). The turn itself ends the turn (0x13B39).
-	if Combat.turn_level(who) > 0 and not c.get("tried_turning", false):
+	if Combat.turn_level(who) > 0 and _turn_offered(c):
 		items.append("TURN")
-	items.append_array(["QUICK", "DONE"])
+	# Champions has no QUICK on the menu: its AUTO is in DONE's list (game.json fight_menu; GAME.OVR 0xB5F7 builds MOVE
+	# VIEW AIM USE CAST TURN YELL DONE; DOSBox, Combat 188: the Tomb's fight, SIR LOIN MOVE VIEW AIM USE DONE).
+	if bool(_fight_menu().get("quick", true)):
+		items.append("QUICK")
+	items.append("DONE")
 	return items
+
+
+## The game's fight menu differences (content game.json "fight_menu"; Pool's when absent).
+static func _fight_menu() -> Dictionary:
+	var f = GameData.game().get("fight_menu", {})
+	return f if f is Dictionary else {}
+
+
+## TURN once a fight (GAME.OVR 0x9F89: the combat block's +0x11), or in Champions while the member's turns are fewer
+## than the fight's loads of undead (fight_menu turn_loads_at: the record byte 0xDA, counted into DS:0x8859 at each
+## LOAD_MON, GAME.OVR 0xECD; each TURN adds 1, 0x16061; DOSBox, Combat 188, the Tomb's four SKELETAL DRAGONs, one load:
+## 0x8859 = 1, BAND AIDA's and BOO BEGONE's TURN once each, then no TURN on their menus).
+func _turn_offered(c: Dictionary) -> bool:
+	if _fight_menu().has("turn_loads_at"):
+		return int(c.get("turns", 0)) < _undead_loads
+	return not c.get("tried_turning", false)
 
 
 func _lit(items: Array) -> int:
@@ -3887,6 +3916,11 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 			"SPEED":
 				_cmode = "speed"
 				_refresh()
+			"AUTO":
+				_cmode = "menu"      # as QUICK (the member on the computer; not yet tried in DOSBox)
+				_combatants[_combat.active].quick = true
+				Combat.set_record_quick(_combatants[_combat.active].who, true)
+				_ai_timer.start(0.2)
 			"MAGIC:ON", "MAGIC:OFF":
 				toggle_magic()
 				_refresh()
