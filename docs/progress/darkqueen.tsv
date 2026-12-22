@@ -48,3 +48,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T18:16:48-05:00	player_485	darkqueen	won	ambush1928	try1: 6500 XP each but LUNA and BAND dead (sea snake poison)	55
 2026-12-22T18:16:48-05:00	player_485	darkqueen	reload	ambush1928	slot J (deaths)	55
 2026-12-22T18:22:00-05:00	player_485	darkqueen	reload	ambush1928	try2: a member poisoned dead in round 2 (left mid-fight; next run boots J)	55
+2026-12-22T18:23:58-05:00	player_486	darkqueen	start	19,28 ambush	Player 485, from J by hand	55
+2026-12-22T18:28:49-05:00	player_486	darkqueen	edit	19,28 ambush	passed by save edit (Lead 18:23): [00A1] bit 32, +6500 XP each	55
+2026-12-22T18:28:49-05:00	player_486	darkqueen	done	19,28 ambush	passed by edit	55
+2026-12-22T18:28:49-05:00	player_486	darkqueen	start	Celanost	15,28 S, slot H	55
+2026-12-22T18:48:51-05:00	player_486	darkqueen	won	Celanost random: 5 fire elementals + minion	by hand then QUICK at the wrap; BAND 0 HP	55
+2026-12-22T18:48:51-05:00	player_486	darkqueen	reload	Celanost	BAND at 0 HP: next run boots I (air pocket 14,37 W)	55

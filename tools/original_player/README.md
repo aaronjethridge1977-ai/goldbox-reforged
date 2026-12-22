@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 485 (2026-12-22): the 19,28 ambush passed by save edit; into Celanost and its air pocket (context-limited)
+
+- Lab `~/gbr/player_lab/p485` (p484's). New: `dqwalk.sh FACING ROUTE` (a qgeo route: turns, steps, stops on any text),
+  `dqpos.sh` (saves to scratch slot I, prints x,y,facing), `foes.sh N` (AIM, NEXT N times: name, HP, range; EXIT).
+- **The Lead's ruling (18:23): 4 failed tries = losses; pass by edit.** From J: `dqedit.py --var 00A1=234` (bit 32, the
+  ambush's done bit, b7 A75F) and `--xpall 6500`; defeat report `p485/defeat_ambush1928.md`. **Seen:** a step back onto
+  19,28 fires nothing. Rows 36-37 (event 47 = loc 16's sea dragons, only with the eggs) quiet; **19,37 facing S, Up into
+  the wall: "THE RUINED CITY OF CELANOST."** -> 15,28 S (slot H, `saves/dq_H_celanost485.QSV`).
+- **Celanost = GEO 3 rows 28-37** (the water side x 7-18; the air pocket x 0-12, the map wraps at x). Route 15,28 ->
+  the well 9,28: `SSSSSSWWWWNENNNWWNNW` (a clawed door at 15,34: YES). **The well (event 19): "AIR!", CLIMB? YES ->
+  14,37 "WATER SLOSHES ... DIVE IN?" NO -> "YOU CANNOT BREATHE!" -> COMMAND THE CRYLOKON TO SPEAK? YES** (one use).
+- **The air pocket's events** (b7, read): 21 at 8,35 the big hall; **22 at 5,35 the ambush** (FIRE 43 x3, 40 x2);
+  **23 at 5,37 "YOU FOIL AN AMBUSH"** (the same foes, loc 22's way: approach from 6,37 W); 24-27 the mage rooms (0-2,
+  35-37: an evil mage 50 + 4 of 22; treasures on the table); 28 at 6,29 / 0,30 the great hall's windows (43 x2, 40 x4,
+  70 x2), 29 at 3,31 its guardians; 30 the icy well.
+- **A random fight at 14,36-ish: 5 FIRE ELEMENTALs (72 HP, AC 2) + a FIRE MINION (27).** By hand (AXEL 19 on the minion;
+  MMs 17-24 on elementals, which stayed at range 2-5), then **QUICK at the wrap line (a deviation)**; CONTINUE BATTLE? NO;
+  **BAND at 0 HP: reload**. Next run: **boot I** (14,37 W, the air pocket, before the fight). No difference; no code change.
+
 ## Player 484 (2026-12-22): the 19,28 ambush by hand twice: won once (6,500 XP) with LUNA and BAND dead (sea snake poison); reloaded (context-limited)
 
 - Lab `~/gbr/player_lab/p484` (p483's). New: `see.sh KEYS` (press, then print each new text line until the next member's
