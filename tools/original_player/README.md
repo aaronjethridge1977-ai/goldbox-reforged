@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 460 (2026-12-22): Death Knights: Kalaman's sales; Dargaard Keep entered (the ambush, patrols 1 and 2)
+
+- Lab `~/gbr/player_lab/p460` (p459's, sed p459 and player_459, chmod; `du/`, `vw/` copied). New: `xp.py` (each
+  member's XP from memory, record +98), `offer.sh ROW...` (a DKK shop's SELL offer printed, answered NO: magic shows in
+  the price before any sale), `dk/map.md` (Dargaard's first floor by event square), `dk/ecl96.txt`.
+- **Boot check:** `boot.py j` then `d`, `j` once loaded **slot A** (Player 458's Dulcimer 6,0: XP 112,465 lower), not J:
+  after a boot read the square and `xp.py` before playing on. Nothing kept from that state.
+- **Kalaman's bazaar flag:** a Return (walkto.sh's PRESS BUTTON answer) landed on "CUT THROUGH?" as YES by day: [4C0D]=1
+  ("VANDALS! THIEVES!"), the store (event 12, ECL1 32 0x87CD) shut for good (cleared only by the kidnappers' end,
+  0x8F48). Reloaded. Answer CUT THROUGH by hand (NO). The bazaar gate is shut at night ([4BFD]=8): rest at the inn 3,14.
+- **Sales (slot J again, rested at the inn to 07:41):** probed first (`offer.sh`): BOO's "SHORT BOW" 2,900 = **SHORT BOW
+  +3** (to SIR LOIN, his plain bow sold), AXEL's "4 DARTS" 2,000 = **DARTS +3** (to MOONSHINE), MOONSHINE's RING = RING OF
+  PROT +3, BAND's MACE = **MACE OF DISRUPTION**. Sold: AXEL's LONG SWORD +3 (3,500) and +1 (500), BAND's CHAIN MAIL +2
+  (1,000) and FLAIL +1 (2,000), plain darts, staff, bow. (A first pass sold the bow and darts unidentified: reloaded J.)
+  Steel weighs 1 a coin (AXEL 4,031 steel = MOVE 3): POOL, AXEL took gems 262 and jewellery 123 and 1,000 steel, the
+  others 800 each, **6,455 steel left in the shop** (no vault in Kalaman). Slot **A `A_kalaman_sold460`**.
+- Overland 23,2: 7 SKEL WARRIORs (60 HP, AC 2, 2 x 1d12+3; **Fireball does nothing to them**: magic resistance) and 4
+  GHOULs: won in melee, nobody down (BOO to 16, cured) (`p460/ov1/f.log`). FIX + REST (one undead group fled). Slot **B**.
+- **Dargaard Keep = ECL3 96 on GEO3 96** (overland 22,3). Drawbridge 8,15: SPEAK "DENISSA"; 8,14 the controls smashed.
+  Slot **C `C_dk_door460`** (8,14). Bless + Prayer (BAND), N: **the ambush at 8,13: 5 WRAITHs + 2 VAMPIREs, both sides,
+  won in round 1, nobody hurt** (LUNA's Fireball on the east knot, BOO and BAND TURN). Lenore: stay YES.
+- **Encamping is a rest for Lenore:** the first ENCAMP after the ambush (to save) made her leave, **DURFEY with her**
+  ("DURFEY LEAVES WITH LENORE"). Any save in the keep costs Durfey; play on with 6. Slot **D `D_amb_won460`**.
+- Maid 5,13 (TALK: the key). **Patrol 1 (VAMPIRE x2 + VAMPIRE MAGE) at 1,12: turned in round 1** (0 XP, [4CC3]=1).
+  Servants' door 1,9 N (the key), quarters 1,4 (journal 22). **Patrol 2 (5 WEREBOARs + 3 BLACK MAGEs, MU 10, mixed into
+  our front) at 1,8: won** (MMs, Holds, melee; 2,823 XP each; 3 BRACERS taken). [4CC3]=2. FIX. Slot **E `E_pat2_won460`**.
+
 ## Player 459 (2026-12-22): Death Knights: Voice Wood done (the altar, fight 8, the Voice's hall: the rod)
 
 - Lab `~/gbr/player_lab/p459` (p458's, sed p458 and player_458, chmod; `du/`, `vw/` copied). DOSBox :97 pid 3218584 (not
