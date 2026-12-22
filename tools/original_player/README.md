@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 482 (2026-12-22): the way to 19,27 clean; what fires the ambush; one attempt aborted (context-limited)
+
+- Lab `~/gbr/player_lab/p482` (p481's). New `walk27.sh` (19,13 E -> 19,27 S, stops on any text), `tw.sh KEYS` (press,
+  grab, OCR the fight's right panel and bottom bar: one line each, no image).
+- Walk 1 from G: a random fight at 19,25 (sea snake, purple tentacled things, squid): QUICK won, 22,500 XP, 4 members
+  at 0 HP; FIX (4 h, no cures left) broken by "PREDATORS LURK AMONG THE ANEMONES" with 2 standing: wiped, reloaded G.
+  Walk 2: no fight. **Slot H = 19,27 S, full HP (`p482/saves/dq_H_door482`; save bytes 1024 = x, 1025 = y, 1026 = facing).**
+- **What fires the ambush (ECL block 7, `p482/b7full.txt` A6D1 and A746; seen):** the first step onto row 28 (18,28 or
+  19,28) only sets bit 8 of [00A1]. A later step onto **19,28** -> "AN AMBUSH!" (bit 32; LOAD_MON 19 x2, 15, 19 x2, 17 x2);
+  onto **18,28** -> "A SNAKE ALERTS YOU TO DANGER!" (bit 16; a separate fight). Walking straight through row 28 once
+  meets neither. **Slot J = 19,29 S after the first pass (`dq_J_row29_482`): step N onto 19,28 and the ambush starts.**
+- The ambush (started from J): foes seen 2 sea snakes (59, AC 4), the eye of the deep (54, AC 5), a giant squid (54,
+  AC 3), all 13-17 squares off; the other 3 not in sight. Round 1: SIR and BOO GUARD, BAND Bless, MOONSHINE DELAY;
+  LUNA's Hold Monsters showed all 4 in the list but TARGET took nothing (out of range: no message). **The aim of a
+  delayed Hold Monsters, when it goes off, starts on our own members:** one T landed on BAND. Attempt aborted at the
+  context line (not a loss: not played out); DOSBox reset to J. No difference; no code change.
+
 ## Player 481 (2026-12-22): spells memorized at 19,13; the ambush's plan; the way to 19,27 (context-limited)
 
 - Lab `~/gbr/player_lab/p481` (p480's). **The journal word: `p481/jw.py`** reads the box and the Journal PDF (page 7,
