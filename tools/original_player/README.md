@@ -14659,6 +14659,21 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 474 (2026-12-22): out of the Draconian Caves, aboard the Silver Shark
+
+- Lab `~/gbr/player_lab/p474` (p473's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
+- **Camp FIX at 23,7** (8:14 AM -> 1:59 PM) brought everyone to full, **DAENOR from 0 (unconscious) to 139**; REST
+  13:45 memorized the spells, not interrupted (3:44 AM). Slot G (`p474/saves/dq_G_loc24_rested474`).
+- **The way out** (block 6's script read with `glbecl.py dis ... 6`; ON_GOTO on the event id): 23,7 -> 24,0 by
+  `go.py W WWNNENNENNEN`. Event 37 at 23,3 is text only ("light from the north"); event 35 (24,5) the ozone warning;
+  **event 38 at 24,0, the exit (loc 25):** Crysia mounts the blue dragon and flies off, Daenor "I've lost her", the
+  trail: LEAVE THE CAVE? **YES**: **Daenor leaves the party** (6 members), back on the Silver Shark, "set sail for
+  Taladas", a pigeon to the General, "rest before our long journey?" **YES**: camp at **1,2**, 3:56 AM.
+- **Stopped there for the Lead** (the next area's start): **slot G = camp aboard at 1,2, full HP, spells memorized
+  (`p474/saves/dq_G_ship474`)**. Next per the cluebook (p 8-9): Naulidis: shipwreck, the sea elves, underwater rules
+  (spells altered), sea dragons. No fight on the way; no difference from ours found; no code change.
+- Progress log: the caves done, loc 24's win (logged late for 473), the Silver Shark started.
+
 ## Player 473 (2026-12-22): loc 24's dragons won (try 1 replayed from F)
 
 - Lab `~/gbr/player_lab/p473` (p472's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
