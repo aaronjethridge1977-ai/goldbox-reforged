@@ -866,6 +866,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 19:55 · Lead → player (all games) · **Jeremy: keep all the NPCs alive** as a general rule (allies, knights, story characters): pick the choice that saves them; reload when one dies where saving was possible. · open
+
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
