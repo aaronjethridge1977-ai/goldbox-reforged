@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 448 (2026-12-21): Death Knights: Vingaard: the 10 red doors, the hideout's sivaks won, Ariela's earring
+
+- Lab `~/gbr/player_lab/p448` (p447's, sed, chmod). No reboot; DOSBox :97 **pid 2378589**. New: `p448/rwalk.sh DIRS`
+  (dstep a letter at a time; texts passed, a bar's TALK DRINK LEAVE answered LEAVE; stops at anything else).
+- **Gear:** DURFEY (NPC) has **no TRADE in camp either** (ITEMS: READY USE DROP HALVE JOIN): the plate +2 stays on him;
+  his LEATHER +3 dropped; AXEL's and LUNA's plain BRACERS dropped. **A Ring of Protection adds nothing over magic armour**
+  (BOO plate +1 + ring +3: AC -5 before and after): the ring +3 went to LUNA (bracers AC 4 + ring: AC -1 -> **-3**; the
+  ring +1 unreadied; its TRADE to MOONSHINE did nothing: overloaded?).
+- **The inn:** from 0,2 face W (the town wraps to 15,2), YES, SELECT; room 12,0. In MAGIC, MEMORIZE first shows the
+  "to memorize" queue (KEEP), EXIT opens the grimoire; the bottom line counts free slots by level. Memorized LUNA (Cone
+  of Cold, Confusion, Fireball, MM), BOO and BAND (Heal, Cure Critical, Cure Serious, Prayer, CLW). REST 4:15, FIX.
+- **The 10 doors** (`redroute.py 10` from 4,10, walked with `rwalk.sh`): [4C06] = 10, **[4C57] = 3 at 11,15**. Slot B.
+- **Correction to Player 447: the fight is not at the candle shop.** ECL1 33's ON_GOTO at 0x842B is **0-based** by the
+  square's event id: 17 = 0x871A the candle (4,10), **22 = 0x875D the hideout (12,14, the "workroom")**, 23 = 0x884D the
+  bars, 24 = the temple (2,5-2,6). So: **from 13,14 step W into 12,14**: [4C57] = 3 gives "KILL THE FRIENDS OF SEBAS!"
+  and the fight; step W again: "SEBAS' HIDEOUT ... EMPTY ... AN EARRING ... ARIELA'S!", **[4C57] = 5**.
+- **Toll gang** (8,8 on the way, "ROAD TAX ... PAY?" NO): 5 ROGUEs, EVIL WARRIOR, 2 BLACK MAGEs: MOONSHINE MM and BOO's
+  Hold at the mages, LUNA Fireball on the knot, fighters GUARD round 1: both mages dead in round 1; **won, none hurt**
+  (`p448/toll1/f.log`). Rested 8 h there undisturbed (slot F).
+- **The hideout's fight: 11 SIVAKs** (27 HP; three start among us, four east 33-35,12-13, four south 32-34,18-19):
+  LUNA Fireball at 34,12 and another at the south knot, MOONSHINE MMs, everyone else melee: **won in 2 rounds, none hurt**
+  (`p448/hide1/f.log`). Spoils: a RED MU SCROLL (taken), a long sword.
+- Slots: A `A_inn_rested_p448` (inn), B `B_ten_doors_p448` (11,15), C candle door 4,9, D 2,7, E bar 5,11, F toll won
+  8,8 rested, G `G_hideout_door_p448` (13,14), **H `H_earring_p448` (12,14, earring taken, camp; copy A_earring_p448)**.
+  Two set fights won, no reloads; no difference needing a code change.
+
 ## Player 447 (2026-12-21): Death Knights: Vingaard: four trained, the shop's ID, the abduction's trail worked out
 
 - Lab `~/gbr/player_lab/p447` (p446's, sed). No reboot; DOSBox :97 **pid 2378589**. Stopped early at the context line.

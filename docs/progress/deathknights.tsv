@@ -107,3 +107,11 @@ time	run	game	event	area	detail	usage7d
 2026-12-21T22:05:49-05:00	p446	deathknights	won	Dragon Pit courtyard: death dragon (event 26)	try 1; 1,285 + 50,000 XP each; Footman's Dragonlance to AXEL	44
 2026-12-21T22:22:58-05:00	p446	deathknights	done	pit lair (event 27, 11,8)	Plate +2, Leather +3 (DURFEY), Short Bow +3, 100 gems, 100 jewelry (BOO), 3,500 of 10,000 steel (party full); slot D	44
 2026-12-21T22:28:11-05:00	p446	deathknights	done	Dragon Pit (L)	bridge crossed (event 30); out; obelisk text (Maya, Karl at peace); zombie mastodon won on the overland 8,5; Vingaard 0,0 slot F	45
+2026-12-21T22:52:40-05:00	p448	deathknights	start	vingaard-abduction	Player 448	45
+2026-12-21T23:03:46-05:00	p448	deathknights	rest	vingaard-abduction	inn, memorized, slot A A_inn_rested_p448	45
+2026-12-21T23:10:23-05:00	p448	deathknights	done	vingaard-red-doors	10 doors, 4C57=3, slot B	45
+2026-12-21T23:16:41-05:00	p448	deathknights	fight	vingaard-toll-gang	8,8 street gang, try 1	45
+2026-12-21T23:18:51-05:00	p448	deathknights	won	vingaard-toll-gang	try 1, none hurt	45
+2026-12-21T23:20:50-05:00	p448	deathknights	fight	vingaard-sebas-friends	12,14 hideout, LOAD_MON 33, try 1	45
+2026-12-21T23:22:02-05:00	p448	deathknights	won	vingaard-sebas-friends	11 sivaks, try 1, none hurt	45
+2026-12-21T23:22:51-05:00	p448	deathknights	done	vingaard-abduction	earring taken, 4C57=5, slot H	45
