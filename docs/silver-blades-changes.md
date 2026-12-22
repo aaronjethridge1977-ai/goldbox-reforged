@@ -1134,6 +1134,15 @@ Lab `data/c267/st267/`.
   wall sets in its cache (0x1408), so ours draws the town's walls there and the original the headquarters': the poke's,
   not a difference (a save made in the headquarters holds its own).
 
+## 27. VIEW's changed-ability mark (main chat 276, 2026-12-21)
+
+- **The rule** (Talonius' Silver Blades viewchar.pas PrintStat, read only): a `*` at column 12 of an ability's row where
+  its current value differs from its base, or STR's exceptional from its max.
+- **DOSBox** (olab, frames `data/c276/st270/op/`): save J's KELVAN (STR 18(00), the exceptional 100 over a max of 75: his
+  gauntlets): `STR 18(00) *` (sk3); save G's KELVAN (INT 3, WIS 3 over 13, 14): STR, INT, WIS each with `*` (sg3).
+- **Built:** game.json `sheet.changed_mark` (character_sheet.gd, Champions' rule from the same chat). Ours on save G equal
+  to the pixel (`st276/ours/sg3.png`).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

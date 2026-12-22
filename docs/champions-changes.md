@@ -56,6 +56,30 @@ What the engine needs, in the order a new game's start meets it. Sizes as `docs/
 9. **Money:** steel as the standard coin; the coin names Silver Copper Bronze Platinum Steel Gems Jewelry
    (START.EXE's list; *files*); exchange rates section 5. Small.
 
+### Built (main chat 276, 2026-12-21)
+
+Kernen and the Southern Outpost along the Player's route, DOSBox (klab) beside ours (krwin.sh), lab `krynn/klab/tr276`
+(chat 275's `runk.sh`, `put.py`, `cmp.py`; slots C, D, F, J put back):
+- **LOOK's clock:** fixed (game.json `look_line_before_time`, main.gd): LOOK draws the place line with the time before
+  its own ten minutes and the line stays until the next redraw. The Player's p418 D at the vault (7,1 N): 20:34, LOOK
+  20:34, LOOK 20:44, a turn 20:54 (`ld_o1-3`); F at 4,6 S: YOU FIND A PASSAGE. DO YOU TAKE IT? at 20:42, NO 20:42, LOOK
+  20:52, a turn 21:02 (`s5n_o1-6`). Ours (Pool's P67) showed the new time at once. Equal after (`ld`, `s5n`).
+- **GIVE_EXP and the knight:** fixed (ecl_vm.gd `_award_experience`): the share divides by all eight class levels, the
+  knight's the engine's eighth; a pure knight counted none and got nothing. The outpost's ragged man (ECL2.68 8ADE
+  GIVE_EXP 1, 1000; p392's C poked to 8,5 N, `pragged/`), LISTEN: SIR LOIN 101905 -> 102905 in the original; all six
+  members equal after (`rv_o2-8`). The split among several classes not seen (the party is single-classed).
+- **VIEW's `*`:** fixed (game.json `sheet.changed_mark`, character_sheet.gd: Combat's file, Champions only): a green `*`
+  at column 12 where an ability differs from the record's base, or STR's exceptional from its max; AXEL GREASE's STR 21
+  over 18 (`rv_o3`, the second sample after main 274's); SIR LOIN 18(00), none. Talonius' Silver Blades' and Pools'
+  PrintStat (read only) have the rule.
+- **Equal:** S5's lines (LOOK at 4,6, YES: Myrtani's five pages, the fight's start: `s5_o1-5`); the outpost's large
+  force with the alarm bit set ([4CA4] bit 0, `pforce/`): RUN AWAY, YOU RUN FOR YOUR LIFE ... YOU LOSE THEM IN AN
+  ALLEY. at 10,15 W (`fo_o1-6`); the ragged man's LISTEN (journals 87, 13) and TURN HIM IN (`rl`, `rt`). A street
+  square (15,7) gave THE OUTPOST IS QUIET. in the original and A GROUP OF GUARDS in ours: ECL2.68 8385 and 8396 roll
+  RANDOM 99 twice (dice, one sample each).
+- **Not reached:** S6's lines and the end (VICTORY ...) follow S5 at once with no save between: each needs S5 won in both.
+  S5's fight screen as Combat's (the first figure, the view's column).
+
 ### Built (main chat 275, 2026-12-21)
 
 Neraka's base and prison, the Southern Outpost and Sanction along the Player's route, DOSBox (klab) beside ours (krwin.sh)
