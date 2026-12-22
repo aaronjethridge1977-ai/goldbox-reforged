@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 440 (2026-12-21): Death Knights: K, the tunnels: 14,7, 12,11 and 7,11 won; Sir Garren saved
+
+- Lab `~/gbr/player_lab/p440` (p439's, sed). No reboot; DOSBox :97 **pid 2138458**. Plans `p440/plan_k12.md`,
+  `plan_k14.md`, `plan_k19.md` (fresh planners); fight logs `p440/k12`, `k14`, `k19`, patrols `pat1`, `pat2`.
+- **Treasure by hand** (take.py fails on DKK): TAKE, MONEY, `s` on the row, type the amount, Return (Return alone takes
+  0); a member too loaded takes nothing silently (BOO: pick another with `pick.py`). Plain weapons left (short sword,
+  staff sling, hoopak).
+- **14,7 (event 12) won try 1:** foes start 12 rows S, 10-16 E (37-44, 23-24). LUNA `FIREBALL@AT:40,22` (18 off) hit 5
+  zombies, MOONSHINE (moved to 27,13) and LUNA `@AT:36,17` on the knot as it came: 5 zombies dead by round 2; the
+  sixth and the 2 skels to steel. Slots B `B_14_6_door`, C `C_14_7_won`.
+- **12,11 (event 14) won try 1:** foes in a diagonal knot 10-15 W. **Both TURNs destroyed 6 of 7 wights at once**
+  (status 8 in the read; only one "WIGHT IS DESTROYED" text caught), so both Fireballs by square fell on empty
+  squares; LUNA's third ball killed the last wight; steel on the 4 skels. No drain. Slots D `D_13_11_door`, E `E_12_11_won`.
+- **Patrol at 11,11 (6 SKEL WARRIORs, the same start as event 19):** the 3 fighters alone in front took all six: SIR
+  107 -> 15, DURFEY 80 -> 21, cured by name; won. Slot F `F_8_11_door`.
+- **7,11 (event 19) won try 1:** the planner's line: five abreast on x=27 (DURFEY 27,11 under the wall, BAND, AXEL,
+  BOO, SIR 27,15), mages in the N corridor (29,9 / 31,10), clerics melee too. MELEE walked DURFEY to the front again
+  (80 -> 23): cured. **Garren: TAKE SWORD** (one member hit: LUNA 6), DURFEY shatters the sword, journal 31;
+  **LEAP IN FRONT: SIR LOIN** (101/107; AXEL 67/112 not full) took 30 (the script's 160, 8, 6 is not 160). Garren lives.
+- The rest after was broken by a patrol (4 SKEL WARRIORs): AXEL walked into three alone (14/112), cured, won.
+  **Slot G** `G_7_11_garren` (before the rest), **slot H** `H_7_11_rested` (camp 7,11, full HP and spells).
+- No difference needing a code change. No save edits, no reloads. Next: 5,15 (event 22, the exit).
+
 ## Player 439 (2026-12-21): Death Knights: K, the tunnels: 3,7 won, 8,5 won, Flare (12,2) won
 
 - Lab `~/gbr/player_lab/p439` (p438's, sed). No reboot; DOSBox :97 **pid 2138458**. `dsv.sh` now types SHOPS itself
