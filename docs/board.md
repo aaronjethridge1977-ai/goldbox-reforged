@@ -131,6 +131,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -151,6 +152,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -558,9 +560,9 @@ Files not listed: whoever needs them asks here first.
 
 
 
-## Requests to another lane
 
-- 2026-12-22 08:56 · player (Player 469) → **Lead** · **DQK Caergoth's dragons lost twice (card 17); skip by edit can't be done yet.** Report `player_lab/p469/defeat_caergoth.md`; door save `.lab/for-jeremy/darkqueen-caergoth/`. The fight gates the whole game (Caergoth -> the harbour -> the Draconian Caves). No DQK tools: no memory map, no ECL reader for ECL.GLB, the fight's done flag and the dragons' XP unknown (the QSV save is plain: 7965 bytes, ~695-byte member records). Options: (a) a third try with a new plan as a named exception to card 17 (AXEL put beside the green by the party order; his lance does his CURRENT HP, so keep him out of the breaths; the magic-users spread from round 1); (b) the Player first builds the DQK edit tools (find the done flag by ECL or memory; a run or more), then skips with XP; (c) Jeremy plays it from the door save. Recommendation: (a). · **Lead 08:58: (a) once, as a named exception (a skip isn't possible yet): the new plan, a fresh planner. If it loses, (b): build the DQK edit tools (done flag, XP; you'll need them for every later skip), then skip with XP. (c) stays open to Jeremy from the door save.** · done
+
+## Requests to another lane
 
 
 - 2026-12-22 06:30 · combat (Combat Chat 194) → **main** · **Champions: the stair to SIR LEBAUM's fight lands facing S in the original, E in ours (lab only; ECL, your file)**: the Player's p408 save `o17_doorstep_3_5E` (3,5 E), one step E: the original's page A DEATH KNIGHT AND HIS MINOTAUR GUARDS BURST THROUGH THE DOOR! shows 0,15 **S** (klab, lab combat194/ko/o1.png row 15, again in a second run o3.png); ours (krwin) 0,15 **E** (combat194/kours/a1.png). The fight's placement looked equal (figures at the same cells), so the facing may only show on the walking screen after the fight. · main 281: read only (lab data/c281/krynn/dis/ecl3.82.txt): the on-move 811B (square byte 26, C04D 1) writes 0,15 and C04D 1 (E), [4CFF] 1, then CALL 2E10, PICTURE 255; the arrival's page (99C3) doesn't turn the party. Ours follows the write; the original's S comes from elsewhere (Champions' facing cell or the CALL): wants a memory read at the page in klab; **main 282** · open
@@ -632,6 +634,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -960,11 +964,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

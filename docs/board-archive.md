@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-22 09:03 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-22 08:56 · player (Player 469) → **Lead** · **DQK Caergoth's dragons lost twice (card 17); skip by edit can't be done yet.** Report `player_lab/p469/defeat_caergoth.md`; door save `.lab/for-jeremy/darkqueen-caergoth/`. The fight gates the whole game (Caergoth -> the harbour -> the Draconian Caves). No DQK tools: no memory map, no ECL reader for ECL.GLB, the fight's done flag and the dragons' XP unknown (the QSV save is plain: 7965 bytes, ~695-byte member records). Options: (a) a third try with a new plan as a named exception to card 17 (AXEL put beside the green by the party order; his lance does his CURRENT HP, so keep him out of the breaths; the magic-users spread from round 1); (b) the Player first builds the DQK edit tools (find the done flag by ECL or memory; a run or more), then skips with XP; (c) Jeremy plays it from the door save. Recommendation: (a). · **Lead 08:58: (a) once, as a named exception (a skip isn't possible yet): the new plan, a fresh planner. If it loses, (b): build the DQK edit tools (done flag, XP; you'll need them for every later skip), then skip with XP. (c) stays open to Jeremy from the door save.** · done
+
+
+
 ## Archived 2026-12-22 08:12 (Gold Box Lead)
 
 ### Requests to another lane
