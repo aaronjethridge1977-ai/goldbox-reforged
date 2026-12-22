@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 458 (2026-12-22): Death Knights: Dulcimer done (guards x2, the lich, the phylactery); into Voice Wood
+
+- Lab `~/gbr/player_lab/p458` (p457's, sed, chmod; env.sh's LEAD_RUN fixed by hand: the sed misses `player_457`).
+  DOSBox :97 pid 3218584 (not restarted). Mages' L1 slots re-queued as MAGIC MISSILE (`cq.sh`; Sleep stays until cast).
+- Dulcimer's moves: `m` first; **the door/gate events fire on the step out of the square** (6,0 W = the lich's door,
+  15,8 E = Voice Wood's gate), not on arrival. The route from the card room to 8,0 goes through the town hall door 7,5
+  (N, YES). Resting in Dulcimer before the lich: uninterrupted (random fights only after the spectre or the lich).
+- **Guard room 9,0 (from 8,0 E) x2, both 1st try, nobody down, no drain** (`p458/du/g1`, `g2`): 4 SPECTREs (35 HP)
+  + 4 SKELETAL GIANTs (45 HP) start mixed into our front (no clear Fireball): BAND, BOO TURN; MMs at spectres
+  (`MAGIC MISSILE@SPECTRE`), fighters melee. Bless + Prayer at the door. FIX + rest between (slots H, I, J).
+- **The lich:** at 6,0 step W: CONFRONT? YES -> the spectre (first time, [4CB4]=0): LISTEN YES ([4CB4]=2) -> straight
+  into 5,0: the LICH alone (81 HP, next to DURFEY and BOO). Minor Globe, Prayer x2, Bless at the door (slot A).
+  **Killed in one round** (2 MMs + 7 strikes; `p458/du/lich`). Then 2,13 in 20 steps (winds at 10, 20), the dig YES:
+  phylactery smashed, "THE UNDEAD AROUND YOU COLLAPSE", **50,000 XP** each. Slot **B `B_lich_done458`**.
+- **Voice Wood = ECL3 block 82 / GEO3 82**: `tools/ecl.py dis dkroot/ECL3.DAX 82 --pools` disassembles it cleanly
+  (without `--pools`: operand errors). Listing `p458/vw/ecl82.txt`. Search events by square (x,y; GEO3 82 info & 63):
+  11 entrance 0,8 (no chant [4C4A]!=2: thrown out to the overland; ours is 2); 4 the altar 4,8 and 7,11 (offering:
+  [4C01]=1 helps the next fight); **7 fight (black wizards mon 68 x([4CF4]+1), 17 x1, SKELETAL GIANTs 13 x10) at 11,4
+  11,5 12,5 5,13 5,14; 8 fight (68 x([4CF4]+3), 17 x3, mon 80 x10) at 8,7 8,8 9,9 15,5 15,9** (each once: [4CB9]
+  bits 4, 8); 9 the sprites' chamber 10,6 10,8 (MOVE, not ATTACK, or thrown out); **10 the Voice's hall 12,7**
+  (agree to destroy Soth: journal 39, the rod, 50,000 XP; "DENISSA" for Dargaard); 12 whisper spiders 7,0 7,15;
+  13 the fire rock 5,9 (4 fire minions, 10,000 XP; no way back once there); 6 vines; 5 seared ground. No rest inside
+  (sprites' hotfoot). kroute 4,8 -> 12,7 passes 8,7 (fight 8).
+- Slots: A lich door, B lich done, C Voice gate (15,8, rested), **D `D_voice_in458` (Voice Wood 0,8, 11:48)**, F rested
+  at the card room, G/I guard doors, H/J guards won.
+- No difference needing a code change. Stopped at the context line.
+
 ## Player 457 (2026-12-22): Death Knights: Cerberus' gear readied, into Dulcimer; the zombie card game won
 
 - Lab `~/gbr/player_lab/p457` (p456's, sed, chmod). DOSBox :97 pid 3218584 (p456's), not restarted.
