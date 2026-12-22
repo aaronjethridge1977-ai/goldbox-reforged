@@ -434,6 +434,7 @@ func tick() -> void:
 				SpellCaster.set_control(fm, 0)
 	_cloud_time()
 	_killcloud_time()
+	c.acid_time()     # Champions' kapaks' pools whose clock (80 on the kapak) ran out
 
 
 ## A figure's line through the original's PrintNameStringAnim with its effect flag (both games: Talonius' Pool v1.3
