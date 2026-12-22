@@ -119,7 +119,8 @@ func _process(_delta: float) -> void:
 ## drawn from here (its door and opening sides are recorded as seen), else null.
 func place(m: GeoMap, key: String, at: Vector2i, dir: int, name: String, walls: WallSet = null) -> void:
 	var stitch := _stitch_cfg(key)
-	key = _area_key(key, name)
+	var part := _stitch_part(key) if stitch else ""
+	key = _area_key(key, name) + part
 	var from := pos
 	var from_facing := facing
 	var same_area := _page_base(map_key) == key
@@ -198,6 +199,19 @@ func _stitch_cfg(geo_key: String) -> bool:
 	return cfg is Dictionary and (cfg as Dictionary).has(geo_key) and read_cell.is_valid()
 
 
+## P239 (the desk, 2026-12-22: Silver Blades' mines showed only the party's square): one map block can hold several
+## stitched places told apart by a script cell (the mines' levels 1-9 and the Temple Level all load GEO2 block 49, each
+## starting at place-line square 50,50; the lift's ECL2.48 sets the level in 0x4C69). A stitch entry's "part_cell" keeps
+## each value of that cell on its own page ("@<value>" after the area key); "" for none.
+func _stitch_part(geo_key: String) -> String:
+	var cfg = GameData.game().get("automap_stitch", {})
+	var entry = (cfg as Dictionary).get(geo_key, {}) if cfg is Dictionary else {}
+	if not entry is Dictionary or not (entry as Dictionary).has("part_cell"):
+		return ""
+	var v := int(read_cell.call(String(entry["part_cell"]).hex_to_int(), false))
+	return "" if v < 0 else "@%d" % v
+
+
 ## Records map square `sq` at place-line square `w` of the area shown, with `sides` (2 << side, the place line's sides)
 ## crossed and `q`, the zone's turn (bits 16-17; P233).
 func _world_mark(w: Vector2i, sq: Vector2i, sides: int, q: int) -> void:
@@ -235,7 +249,7 @@ func _turn_at(w: Vector2i) -> int:
 ## P232: while no script runs the place line's cells are the party's square; a reading must hold for 3 frames. One that
 ## differs from `world` sets it (and moves the entry the last step added there).
 func _learn_world() -> void:
-	if not stitched.has(map_key) and not _stitch_cfg(map_key.get_slice("|", 0)):
+	if not stitched.has(map_key) and not _stitch_cfg(map_key.get_slice("|", 0).get_slice("@", 0)):
 		return
 	var sc: Dictionary = GameData.game().get("status_cells", {})
 	if sc.is_empty():
