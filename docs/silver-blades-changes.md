@@ -1355,6 +1355,42 @@ Not taken: the minotaurs' fights (5,12's ATTACK; the side antechamber at 3,0 aft
 acolytes' rooms (events 17-19: no plain square beside them), the levels 1-9 past level 1's arrival (blocks 49, 50),
 the hole's area (64) past its first page.
 
+## 33. The Mines' levels 1-8 (main chat 282, 2026-12-22)
+
+Frames and scripts in the lab's `data/c282/st282/` (README.txt). **The levels:** the lift's menu (ECL2.48 0x8130)
+sends 1-4 to block 49 and 5-8 to block 50 (the level in 0x4C69, the block's own level 0-3 in 0x4C05), 9 and B to 51
+(after 0x4C70; else THE WHEEL LIFT STOPS ABRUPTLY ...), TEMPLE to 51, SURFACE to 32. Levels 1-8 share GEO2 map 48: 61
+tunnel ends (wall type 1; the square's byte 128 + n, n 1-61; 61 the lift at 3,3), six rooms with the byte 192-197, the
+rest 128. **Each level is its own graph over the same map:** Up into a tunnel end runs the on-move jump by the level
+and 0x4C6B (the tables at ECL2.49 0x99D7-0x9D5B); the square script runs the level's events by the square's byte
+(per level a few tunnel ends: the dead adventurer, the umber hulks' wall, the freshly dug pick, the trapdoor, the
+barricade, Oswulf's tomb, the teleporter ...) and the six rooms by level (lairs, barracks, storage boxes, the lizard
+king, the wyvern's lair, the dead mage). Cases by `ev52.py` from real neighbours (`nb48.py`), the level by pokes
+(0x4C05, 0x4C69; the flags 0x4C72-0x4C79 cleared); ours by `sbwin.sh` from save G through the lift (`base1.txt`).
+
+1. **Equal** (*seen*; every frame the same pixels but the pictures' animation frames and rows 14-15, the place lines
+   compared by text): level 1 (block 49): the dead adventurer (IGNORE), both dig spots (NO), the lift (NO), the six
+   lairs (FLEE: YOU RUN AWAY., the party back a square), the umber hulks' page; levels 2-4: the trapdoor (THE DWARF
+   NOTICES ..., AVOID), the barracks (IGNORE), the lairs (FLEE), the wyvern's lair (LEAVE); the lift to 5; levels 5-8
+   (block 50): the storage boxes (SEARCH: NOTHING USEFUL; IGNORE), the dig (NO), the lizard king (RUN), the dead mage
+   (IGNORE), the teleporter (LEAVE), the tomb's entrance (without the Ring of Tyr: PUSH YOU BACK; with it: THE RING
+   OF TYR GLOWS), Oswulf's tomb's first page. 118 frames.
+2. **The place line keeps the step's square** (*seen* twice, code change, Silver only): a step onto the lift (ECL2.49
+   0x8412 writes 0x4CFD-E 50 before YOU ARE ON THE WHEEL LIFT. ...): the original's line keeps the square the step
+   drew ("62,51 E" in one run, "51,50 E" in a second, the cells at 50,50) through the page, NO and the walking menu,
+   and through YES, the level menu, NEW_ECL 48 and 50 and LEVEL 5's page. The walking loop draws the line after the
+   on-move script and before the square's; the cells the square's script writes show at the next redraw (a turn, a
+   step, a refresh CALL, a fight). Ours showed the cells as they stood (50,50). Now ecl_vm.gd `step_drawn` (the cells
+   as a step's script found them) and `draws_seen` (refresh CALLs and fights), main.gd `_step_line_held`. After: the
+   lift's frames equal; levels 1-4 and chat 281's temple level (keys7, keys8) as before.
+3. **The test build** (section 19 item 5): `test.blocks` + 49, 50 (card "to the Mines' levels"); the hole's 64 still
+   stops. areas.json: 2:49 The Mines: Levels 1-4, 2:50 The Mines: Levels 5-8 (P218; unconfirmed).
+
+Not taken: the fights (the umber hulks, the lairs' ATTACK, the lizard men's patrols and barracks, the medusa's patrol:
+Combat's), the random answers (the lairs' TALK and WAIT, the dig's gems, the random encounters on byte 128), the
+treasures (the dead adventurer's SEARCH, the pouch, the tomb's chest), the barricade (5,1 is a tunnel end, reached
+only through the tunnels), the levels 9 and B (block 51 by 0x4C70), the hole's area (64) past its first page.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
