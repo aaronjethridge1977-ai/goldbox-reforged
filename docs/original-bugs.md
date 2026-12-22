@@ -68,6 +68,12 @@ say, where in the code, how it was seen, and what ours does now.
 | S2 | The Banite priest's PLATE MAIL +1 plays as +0 | SSI's data: MON1ITM block 71 record 0 has the name words of PLATE MAIL +1 (111 47 36) but its magic plus (byte 50) is 0; the original reads byte 50, so the wearer gets plate's AC and movement only (CHOP MCHACK AC -4 MOVEMENT 6, where the mayor's plate +1, byte 50 = 1, gives -5 and 9). The only such record of Silver Blades' 273 | The plate as its name says, +1 | MON1ITM.DAX block 71 (the other two records with these words, MON1ITM 69 and ITEM1 18, hold 1); content/silverblades/game.json item_plus_fixes, game_item.gd `from_record` | DOSBox: Jeremy's save B in Combat's olab, frames combat177/op/pl2, pl6, pl8 (Combat Chat 179, P227) | Fixed with ORIGINAL'S BUGS off (main chat 267): plus 1 as the record is read, its byte left 0 (lab data/c267/st267 `p227.gd`); on (and in every lab run) as the original |
 | S3 | Magic resistance wraps (as Pool's 7) | The record's byte 0x1A5 + 5 x (11 - the caster's level) is worked out in a byte: against a caster over level 11 a small resistance goes below 0 and wraps, so the DRIDER (15) resists every spell of a level-15 caster | The byte's percentage + 5 per caster level under 11, - 5 per level over, 0-100 | Talonius' Silver Blades fxengine.pas CheckSpellResistance (read only); special_affects.gd `_record_resists` | Combat 182: code; the d100 seen in DOSBox (c182scmm1.log D260, D412, D528, D530), the wrap not seen | Fixed (switch off) |
 
+**Champions of Krynn** (candidates only, not fixed: the Lead, board 2026-12-22 00:58, (a): play as the original)
+
+| # | Bug | The original | The rule | Code | Seen | Ours now |
+|---|-----|--------------|----------|------|------|----------|
+| K1 (candidate) | The ghast's stench marks the ghast | Each victim beside a ghast that fails its save "IS AFFECTED", but the 118 record (-2 to hit) goes on the ghast itself, so the victim is affected again each turn and the ghast's own to-hit drops 2 a victim | The victim holds 118 and is spared after | GAME.OVR 0x13852 pushes the handler's own figure; combat.gd `_ghast_stench` | DOSBox, Combat 190: Jelek F14 (save E), MYSELLIA IS AFFECTED at three of the ghasts' turns (lab combat190/e2/kw2.log) | As the original (no fix) |
+
 **Gateway to the Savage Frontier** (listed ahead of play: ours has no Gateway pack yet; the Lead, board 2026-12-17 02:38, (b) under the original-bugs policy)
 
 | # | Bug | The original | The rule | Code | Seen | Ours now |
