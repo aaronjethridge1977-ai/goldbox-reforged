@@ -1495,6 +1495,32 @@ func _unhandled_input(event: InputEvent) -> void:
 				# YES NO, YES lit): Right lit NO, comma left it, 4 YES, 6 NO, Enter with NO lit stayed (data/c260/st260).
 				if key not in [KEY_COMMA, KEY_PERIOD]:
 					EclVM.menu_step(_vm.menu.size(), -1 if key in [KEY_LEFT, KEY_4, KEY_KP_4] else 1)
+			elif bool(GameData.game().get("menus", {}).get("digit_lights_word", false)) and not _vm.menu_vertical \
+					and _vm._menu_kind != "who" and ((key >= KEY_0 and key <= KEY_9) or (key >= KEY_KP_0 and key <= KEY_KP_9)):
+				# Main chat 281, Silver Blades (Talonius' Silver Blades menucore.pas MenuHorizontal and eclmenu.pas
+				# MenuHorizontalCharacterSelect, read only): a typed digit lights the word it starts, then 1-9 come back
+				# as the keypad's keys and move the lit member (8 Up the one before, 2 Down the next, any other the
+				# first); only 0 takes its word. Enter then takes the lit word. DOSBox, save G at the Mines' lift (MOVE TO
+				# WHICH LEVEL?, SURFACE lit): 1 lit the word 1, GARRET stayed lit, Enter went to level 1 (lab
+				# data/c281/st281/op/L1-L8). Ours took 1 as End (the next member) and Enter took SURFACE.
+				var d := (key - KEY_0) if key <= KEY_9 else (key - KEY_KP_0)
+				var hit := -1
+				for i in _vm.menu.size():
+					if String(_vm.menu[i]).strip_edges().begins_with(str(d)):
+						hit = i
+				if hit >= 0:
+					EclVM.menu_hl = hit
+				if d == 0:
+					choice = hit
+				elif not _party.is_empty():
+					var at := clampi(_vm.selected, 0, _party.size() - 1)
+					if d == 8:
+						_vm.selected = posmod(at - 1, _party.size())
+					elif d == 2:
+						_vm.selected = posmod(at + 1, _party.size())
+					else:
+						_vm.selected = 0
+					_vm.list_lit = _vm.selected
 			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
 					and key in MENU_FIRST_MEMBER_KEYS + [KEY_HOME, KEY_END]:
 				# Main chat 260, Silver Blades (Talonius' Silver Blades eclmenu.pas MenuHorizontalCharacterSelect and
