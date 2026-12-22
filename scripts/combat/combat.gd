@@ -4953,6 +4953,21 @@ func _dragon_awe(i: int) -> void:
 			_afflict(k, SpecialAffects.CH_OWN + 119, 0, false, "IS AFRAID", 0xFF)
 
 
+## SIR LEBAUM's 74 (condition 14, before 78 in his record's order; GAME.OVR 0x1328D): 1d20 (0x351C1); on a 1 the
+## spell handler table's Dispel Magic (DS:0x6EDE: 0x30E1A) runs with no aim of its own, on the last spell's target
+## list (DS:0x6FEA/0x6FEB: CombatSpells.cast_list) at the caster level 0x38FA4 gives for the spell DS:0x6B33 (0 on his
+## turn: it holds a spell only while it resolves). That routine gives 6 to a figure with record bytes 0xF9 and 0xFE
+## at 0, 0x100 below 9 and 0xFD below 8, as SIR LEBAUM (0 0 0 0; DOSBox memory, combat194). The list in DOSBox at
+## his turns (combat194 r7, r8): the last Magic Missile's one target (himself, a MINOTAUR), BOO BEGONE after his own
+## Prayer, his own Fireball's seven. Not seen firing (1 in 20).
+func _lebaum_dispel(i: int) -> void:
+	if magic == null:
+		return
+	if roll(1, 20, "%s dispels?" % (combatants[i].who as PartyMember).name) != 1:
+		return
+	magic.dispel(magic.cast_list.duplicate(), 6)
+
+
 ## SIR LEBAUM's 78 (condition 14, once; 0x329CD): the computer's pick for spell 47; none, nothing. "<NAME> THROWS A
 ## FIREBALL", the flight to the aim, then Fireball's effect there at 15d6 (0x3EC7C with spell 47 and the dice drawn
 ## before), and 78 taken off. The turn goes on.
@@ -5271,6 +5286,8 @@ func _act_powers(i: int) -> void:
 						int(b[7]), bool(b[8]), int(b[9]))
 			if c.moves <= 0 and c.attacks <= 0:
 				return
+	if m.has_affect(SpecialAffects.CH_OWN + 74) and not c.down:
+		_lebaum_dispel(i)
 	if m.has_affect(SpecialAffects.CH_OWN + 78) and not c.down and c.moves > 0:
 		_lebaum_fireball(i)
 		if c.down:

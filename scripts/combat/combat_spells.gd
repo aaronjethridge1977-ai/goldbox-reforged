@@ -1622,11 +1622,47 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 
 var _cast_cell := Vector2i.ZERO      # the aim point of the spell being resolved
 var last_spell := 0     # the last spell resolved in the fight (Champions' DS:0x6B33, kept after it: Combat.reflects)
+## The last spell's (or item's) target list, kept after it (Champions' DS:0x6FEA count, DS:0x6FEB entries): a
+## weapon's attack doesn't write it (DOSBox, combat194 r7/r8: the Fireball's 7 kept through the melee after it).
+## Empty at the fight's start. SIR LEBAUM's 74 dispels on it (Combat._lebaum_dispel).
+var cast_list: Array[int] = []
+
+
+## Dispel Magic at caster level `lvl` on `targets` (GAME.OVR 0x2939D in Pool, 0x30E1A in Champions): once per
+## figure in the list, each effect with a power below 255 (not the racial ones) goes on its own d100, at most 50,
+## + 5 a caster level above the power's low four bits, - 2 a level below; an effect that goes runs its end; IS
+## AFFECTED when one went. Both originals read the list's first entry (Pool DS:0x6C95, Champions DS:0x6FEB) on every
+## pass: only the first figure is dispelled, once per figure caught (original bug #15, Combat Chat 38).
+func dispel(targets: Array[int], lvl: int) -> void:
+	for j in targets:
+		var who: int = targets[0] if OriginalBugs.on() else j
+		var t: PartyMember = c.combatants[who].who
+		var gone := false
+		for a in t.affects.duplicate():
+			var p := int(a.value)
+			if p >= 0xFF:
+				continue
+			p &= 0x0F
+			var chance := 50
+			if lvl > p:
+				chance = 50 + 5 * (lvl - p)
+			elif lvl < p:
+				chance = 50 - 2 * (p - lvl)
+			if c.roll(1, 100, "dispel %s's effect %d (needs %d)" % [t.name, int(a.effect), chance & 0xFF]) <= (chance & 0xFF):
+				t.affects.erase(a)
+				SpellCaster.ended(t, a, PackedStringArray())
+				if int(a.effect) == EFFECT_CHARM:
+					# The removal runs the charm's handler with its end flag (0xF05B): the side back from bit 6.
+					c.combatants[who].team = (int(a.value) >> 6) & 1
+				gone = true
+		if gone:
+			c.message.emit("%s IS AFFECTED" % t.name)
 
 
 func _resolve(i: int, id: int, targets: Array[int]) -> void:
 	_resolving = id
 	last_spell = id
+	cast_list = targets.duplicate()
 	_resolving_caster = level_of(c.combatants[i].who as PartyMember, id)
 	c.fx_subject = -2
 	_resolve_spell(i, id, targets)
@@ -2154,29 +2190,7 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 			# an effect that goes runs its end; IS AFFECTED when one went. The original reads the list's first
 			# entry (DS:0x6C95) on every pass instead of entry n (0x6C91 + 4n, as 0x2794E does): only the first
 			# figure is dispelled, once per figure caught (original bug #15, Combat Chat 38).
-			for j in targets:
-				var who: int = targets[0] if OriginalBugs.on() else j
-				var t: PartyMember = c.combatants[who].who
-				var gone := false
-				for a in t.affects.duplicate():
-					var p := int(a.value)
-					if p >= 0xFF:
-						continue
-					p &= 0x0F
-					var chance := 50
-					if lvl > p:
-						chance = 50 + 5 * (lvl - p)
-					elif lvl < p:
-						chance = 50 - 2 * (p - lvl)
-					if c.roll(1, 100, "dispel %s's effect %d (needs %d)" % [t.name, int(a.effect), chance & 0xFF]) <= (chance & 0xFF):
-						t.affects.erase(a)
-						SpellCaster.ended(t, a, PackedStringArray())
-						if int(a.effect) == EFFECT_CHARM:
-							# The removal runs the charm's handler with its end flag (0xF05B): the side back from bit 6.
-							c.combatants[who].team = (int(a.value) >> 6) & 1
-						gone = true
-				if gone:
-					c.message.emit("%s IS AFFECTED" % t.name)
+			dispel(targets, lvl)
 		74 when SpellTable.named_count() > 56:
 			# Curse's Flame Strike (Talonius' Curse magic.pas SpellFlameStrike and ResolveSpell, fxengine.pas
 			# InflictNonWeaponDamage, read only; Combat Chat 152, P199): one 6d8 drawn before the targets, fire (element
