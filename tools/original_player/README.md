@@ -14659,6 +14659,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 443 (2026-12-21): Death Knights: the Dragon Pit: 8,5 won, two undead-dragon patrols won, the Dread Wolf lost (try 1)
+
+- Lab `~/gbr/player_lab/p443` (p442's, sed). DOSBox :97 rebooted once for the reload: **pid 2209547** (`p443/boot.py i`,
+  `d`, `i`, Down to BEGIN ADVENTURING). Plans `p443/plan_d8.md`, `plan_wolf.md` (fresh planners); logs `p443/d8`, `r1`,
+  `r2`, `wolf` (f.log, probe, terrain). Rested at 11,0: slot G `G_pit_11_0_rested`.
+- **8,5 (event 8) fires one square early, at 9,5** (walking from 11,0): 4 SKEL WARRIORs + 2 WIGHTs. Won try 1: both TURNs
+  (the wights fled), both Fireballs on the knot did almost nothing, the skels walked to our line and died to steel
+  (clerics in the line; BOO 31/87 cured mid-fight). Slot H `H_pit_8_5_won` (camp 9,5, rested).
+- **The "sleeping dragons" corridor (on-search 32, 15% a square):** UNDEAD DRAGON patrols, 80 HP, 2x2: 1 at 1,7 (two
+  Fireballs + Missiles, 2 rounds), 2 at 3,14 (TURN sends one off, Missiles + melee): both won, light damage. FIX + rest at
+  3,14: **slot I `I_pit_3_14_rested`**.
+- **kroute's way from 3,14 to the altar (8,7) passes 3,10: the Dread Wolf (event 25) fired** before the altar. Foes:
+  4 SKEL WARRIOR (AC 2, THAC0 11, 1d12+3, 60 HP), 8 WIGHT (21), **DREAD WOLF** (88 HP, AC -6, THAC0 3, two bites 3d6,
+  large; record via `p443/foes.py`). Knot NW (rows 4-7), ours in the diagonal corridor rows 13-14. **Try 1 lost:** both
+  TURNs turned 7 of 8 wights; both Fireballs (25,9 on the corridor, then on the skels there in round 2) left the skels at
+  60: **skeleton warriors shrug off Fireball** (magic resistance; Missiles and steel only). The line was the start's front
+  row (SIR, BOO, BAND, MOONSHINE) with AXEL and DURFEY stuck behind; the wolf reached it in round ~5 and put SIR LOIN at 0
+  (dying) in a round, BOO 32/87. 2 skels and 1 wight dead. Reloaded I (3,14, rested).
+- **Try 2 idea:** before walking, order the party so the fighters fill the start's front row (slots 1-4 stand at
+  27,13 / 28,13 / 26,13 / 29,13; slots 5-7 behind): AXEL, DURFEY, SIR, BOO in front; BAND, MOONSHINE, LUNA behind.
+  TURN x2 round 1; no Fireballs at the skels (or none at all: keep them for the wights that come back); Missiles at the
+  wolf; Cone of Cold at the wolf only from a square whose cone misses ours. Fresh planner with this.
+- No deaths kept; one reload. No difference needing a code change.
+
 ## Player 442 (2026-12-21): Death Knights: the Dragon Pit (L): in, the secret door, the wights at 11,0 won
 
 - Lab `~/gbr/player_lab/p442` (p441's, sed). No reboot; DOSBox :97 **pid 2138458**. `p442/ecl50.txt`
