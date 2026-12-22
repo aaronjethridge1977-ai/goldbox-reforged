@@ -74,7 +74,14 @@ func sprite(block: int) -> Image:
 
 
 ## Icon for a monster of MON<file_no>CHA block `id`.
+## A game.json "cpic_file" is the one CPIC whatever the disk (Silver Blades: CPIC1, the only one it ships; GAME.OVR
+## 0x42D3B holds "CPIC" with its suffix "1" beside it; Talonius' Silver Blades maptiles.pas LoadIconAnim, read only).
+## P238: ours opened CPIC2 / CPIC3 in an ECL2 / ECL3 fight and drew none of its monsters (DOSBox, Combat 206: the
+## Temple Level's displacer beasts and minotaurs drawn in the original).
 func monster_icon(file_no: int, id: int, attack: bool = false) -> Image:
+	var fixed := int(GameData.game().get("cpic_file", 0))
+	if fixed > 0:
+		file_no = fixed
 	var key := "m%d:%d:%d" % [file_no, id, int(attack)]
 	if _cache.has(key):
 		return _cache[key]
