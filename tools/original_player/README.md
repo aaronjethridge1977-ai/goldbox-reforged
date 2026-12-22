@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 475 (2026-12-22): the shipwreck; Naulidis' locked room (context-limited)
+
+- Lab `~/gbr/player_lab/p475` (p474's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
+- **The voyage (from G, camp EXIT):** Daenor talks to the water at night; the storm, the mast snaps, all thrown into the
+  sea: **each member takes 10** ("cold water fills your lungs"); awake "in a weird environment" (Naulidis).
+- **The locked room (loc 1) = GEO 3 squares 11-12 x 17-18 (event id 1), door E of 12,18.** Steps there bring the
+  acclimation texts (can't stop breathing, feet heavy, see and hear fairly well, kept warm), then Lyzian: journal
+  entry 14, Daenor hurt and bound by "magical wards", **ring of free action** (taken and readied by SIR LOIN), dragons
+  crash outside, "flee to the safe halls to the west". **No coordinates on screen and no AREA map here** (until the
+  city map, per the cluebook); a step costs about 4 minutes (3:58 -> 4:04 seen, not yet the rule).
+- **Script and map (read):** Naulidis' script is **ECL.GLB block 7** (all the area's texts: `p475/ectall.py 7`, a
+  full 6-bit text dump, `p475/b7_text.txt`); it loads **GEO 3** (LOAD_AREA_MAP 14, 3; the air pocket 14, 1). **DQK's GEO
+  header is height, width** (GEO 3 is 20 wide x 39 tall; the caves' 28 x 28 hid it): `dqk/qgeo.py` fixed, `dqk/wmap.py`
+  draws a block's walls, doors and event ids. Naulidis is rows 8-18; events 59-63 are wells (teleports), 17 the
+  barricaded outer doors / abyss. On-move vars: [009B] the event id, [0032] facing, [0034]/[0035] x,y (set by events).
+- **The party's square in a save:** `SAVGAM<x>.QSV` bytes **1024, 1025 = x, y; 1026 = facing (0 N, 2 E, 4 S, 6 W)**
+  (seen: three saves across known steps). `p475/svq.sh SLOT NAME` saves from the walking menu and prints them;
+  `p475/wk.py X,Y,F MOVES|TO:X,Y` walks by dead reckoning on GEO 3 and stops on any text.
+- **Stopped (context)** in the locked room: **slot H = 12,18 facing W, full spells, HP after the 10 (`p475/saves/
+  dq_H_naul_room475`)**; `dq_H_naul_ring475` = 11,17 just after the ring. Next: west to the safe halls (loc 2).
+  No fight; no difference from ours found; no code change.
+
 ## Player 474 (2026-12-22): out of the Draconian Caves, aboard the Silver Shark
 
 - Lab `~/gbr/player_lab/p474` (p473's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).

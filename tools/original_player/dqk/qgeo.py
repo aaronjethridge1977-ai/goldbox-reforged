@@ -5,7 +5,8 @@ from collections import deque
 exec(open('/home/aaron/gbr/player_lab/p471/glbecl.py').read().split('ecl.read_dax')[0])
 blk, x0, y0 = map(int, sys.argv[1:4])
 d = read_glb('/home/aaron/gbr/player_lab/dqroot/DISK3/GEO.GLB')[blk]
-W, H = d[0], d[1]; n = W * H; o = 8
+H, W = d[0], d[1]  # header: height, width (Player 475: GEO 3 is 20 wide x 39 tall; square blocks hid it)
+n = W * H; o = 8
 wne, wsw, info, bar = d[o:o+n], d[o+n:o+2*n], d[o+2*n:o+3*n], d[o+3*n:o+4*n]
 def wall(x, y, s):
 	c = y * W + x; return [wne[c] >> 4, wne[c] & 15, wsw[c] >> 4, wsw[c] & 15][s]

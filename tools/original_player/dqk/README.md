@@ -35,3 +35,6 @@ a win writes [002E] 0, [00BF] 2, [00A8] 1, [00C8] (AD5D), [00E9] 1 (loc 8's Crys
 skip set [00A8] = 1 and [00E9] = 1 (bytes 167, 232); walking into 8,17 then brought no fight. Event ids on the GEO:
 6 = loc 4 (8,17), 7 = loc 5 (5,20; SEARCH on, from 5,19), 12 = loc 8 (5,15), 11 = loc 7 (1,19, from 2,19),
 40 = loc 18 (0,19), 43 = the mouth (11,27).
+
+**Naulidis (block 7; GEO 3, 20 wide x 39 tall), Player 475:** GEO headers are height, width (qgeo.py fixed; wmap.py
+draws walls/doors/event ids). The party's x, y, facing are save bytes 1024-1026. Locked room = 11-12 x 17-18 (event 1).
