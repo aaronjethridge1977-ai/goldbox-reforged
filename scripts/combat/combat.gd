@@ -3046,7 +3046,113 @@ static func turn_column(m: PartyMember, quick := false) -> int:
 
 
 static func is_undead(m: PartyMember) -> bool:
+	if not _turn_own().is_empty():
+		return _own_byte(m, "kind_at") > 0
 	return m.raw.size() > 0x9F and m.raw[0x9F] == 4
+
+
+## Champions' turning (game.json turn_own; GAME.OVR 0x16021, its pick 0x1620C, the computer's test 0xC772; DOSBox, Jelek
+## F14 with the Player's save E on AUTO, lab combat190/e2/kw.log: BOO BEGONE's TURN, GHAST / IS TURNED, GHOUL / IS
+## DESTROYED, ZOMBIE / IS DESTROYED). An undead is a figure whose record byte 0xDA (its kind, 1-12) isn't 0. The level is
+## the cleric level (0xF9), 2 more for a cleric of Majere (byte 0x5D = 2); the value is the table at DS:0x444 (read from
+## START.EXE, `table_at` its unpacked image's offset) at kind x 13 + level, read flat, so a level past 12 runs into the
+## next row. The pick, among the enemies in sight (nearest first) not yet turned, is the first of the highest kind at
+## or under a limit (13 at first, then the kind picked): a d20 at or over the value's size turns it (value over 0:
+## "IS TURNED") or destroys it ("IS DESTROYED"); under it the limit drops by one and the pick goes on among weaker
+## kinds. A d12 counts the undead, as Pool's (the 6 extra for those destroyed).
+static func _turn_own() -> Dictionary:
+	var t = GameData.game().get("turn_own", null)
+	return t if t is Dictionary else {}
+
+
+static func _own_byte(m: PartyMember, key: String) -> int:
+	var rec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	var o := String(_turn_own().get(key, "0")).hex_to_int()
+	return rec[o] if o > 0 and o < rec.size() else 0
+
+
+static var _own_table := PackedByteArray()
+
+static func _own_turn_value(kind: int, level: int) -> int:
+	if _own_table.is_empty():
+		var gp: String = SpellTable._shared_path if SpellTable._shared_path != "" else GameData.find_game_path()
+		var image := Exepack.unpack(GameData.read_bytes(gp.path_join("START.EXE")))
+		var at := String(_turn_own().get("table_at", "0")).hex_to_int()
+		if at > 0 and at + 256 <= image.size():
+			_own_table = image.slice(at, at + 256)
+	var k := kind * 13 + level
+	if k < 0 or k >= _own_table.size():
+		return 99
+	var v: int = _own_table[k]
+	return v - 256 if v > 127 else v
+
+
+func _own_turn_level(m: PartyMember) -> int:
+	var lv := m.level_in(0)
+	if _own_byte(m, "god_at") == int(_turn_own().get("god", -1)):
+		lv += int(_turn_own().get("god_levels", 0))
+	return lv
+
+
+## 0x1620C: the first enemy in sight (nearest first) of the highest kind at or under `limit`, not yet turned (-1: none).
+func _own_turn_pick(i: int, limit: int) -> int:
+	var list: Array[int] = []
+	for j in combatants.size():
+		var e: Dictionary = combatants[j]
+		if j != i and not e.down and _enemy_of(combatants[i], j) and clear_line(combatants[i], e).y == 1:
+			list.append(j)
+	_by_distance(combatants[i], list)
+	var best := 0
+	var pick := -1
+	for j in list:
+		var e: Dictionary = combatants[j]
+		var kind := _own_byte(e.who, "kind_at")
+		if e.get("turned_undead", false) or kind <= 0 or kind <= best or kind > limit:
+			continue
+		best = kind
+		pick = j
+	return pick
+
+
+func _own_turn_undead(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	message.emit("%s TURNS UNDEAD..." % m.name)
+	var limit := 13
+	var extra := 6
+	var count := roll(1, 12, "how many undead")
+	var d20 := roll(1, 20, "%s turns undead" % m.name)
+	var lv := _own_turn_level(m)
+	var any := false
+	while count > 0:
+		var j := _own_turn_pick(i, limit)
+		if j < 0:
+			break
+		var e: Dictionary = combatants[j]
+		limit = _own_byte(e.who, "kind_at")
+		var v := _own_turn_value(limit, lv)
+		if d20 < absi(v):
+			limit -= 1
+			continue
+		any = true
+		if v > 0:
+			e.turned_undead = true
+			e.fleeing = true
+			message.emit("%s IS TURNED" % e.who.name)
+		else:
+			e.down = true
+			(e.who as PartyMember).hp = 0
+			(e.who as PartyMember).status = LevelDrain.STATUS_GONE
+			message.emit("%s IS DESTROYED" % e.who.name)
+		if extra > 0:
+			extra -= 1
+		count -= 1
+		if count == 0 and extra > 0 and v < 0:
+			count += 1
+	if not any:
+		message.emit("NOTHING HAPPENS...")
+	c.moves = 0
+	c.attacks = 0
 
 
 func _undead_in_sight(i: int) -> Array[int]:
@@ -3061,13 +3167,23 @@ func _undead_in_sight(i: int) -> Array[int]:
 
 func can_turn(i: int) -> bool:
 	var c: Dictionary = combatants[i]
+	if not _turn_own().is_empty():
+		# Champions' computer (0xC772): its turns fewer than the fight's undead loads (DS:0x8859), a cleric level, and the
+		# pick finding one (its limit a leftover stack byte: taken as no limit).
+		return int(c.get("turns", 0)) < undead_loads and turn_level(c.who, true) > 0 and _own_turn_pick(i, 255) >= 0
 	return turn_level(c.who, true) > 0 and not c.get("tried_turning", false) and not _undead_in_sight(i).is_empty()
+
+
+var undead_loads := 0     # Champions: the fight's LOAD_MONs of undead records (DS:0x8859; CombatScreen sets it)
 
 
 func turn_undead(i: int) -> void:
 	var c: Dictionary = combatants[i]
 	c.tried_turning = true
 	c.turns = int(c.get("turns", 0)) + 1     # Champions' count (GAME.OVR 0x16061; CombatScreen._turn_offered)
+	if not _turn_own().is_empty():
+		_own_turn_undead(i)
+		return
 	var m: PartyMember = c.who
 	var count := roll(1, 12, "how many undead")
 	var d20 := roll(1, 20, "%s turns undead" % m.name)
