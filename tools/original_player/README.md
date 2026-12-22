@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 439 (2026-12-21): Death Knights: K, the tunnels: 3,7 won, 8,5 won, Flare (12,2) won
+
+- Lab `~/gbr/player_lab/p439` (p438's, sed). No reboot; DOSBox :97 **pid 2138458**. `dsv.sh` now types SHOPS itself
+  when SAVE asks CIVILIZATION's word (cp.py still says ADVENTURERS). Plans `p439/plan_k3.md`, `plan_k8.md`,
+  `plan_k11.md` (fresh planners); fight logs `p439/k3`, `k8`, `k11`; `p439/ecl49.txt` (`tools/ecl.py dis ECL2.DAX 49 --pools`).
+- **The way down:** from 1,13 S to 1,15 (event 15), S again off the map: `NEW_ECL 49` (GEO2 block 49), arriving at 1,0.
+- **K's events (ECL2 49, info & 63; ON_GOTO from 0):** 0 plain = patrol ([4C06] < 7, as in J); 1 1,0 arrival; 2 1,3
+  dragon + Sir Garren story (the boulder; facing N there afterwards: "THE CAVE-IN"); **3** 3,7/3,8: 3 skel warriors + 5
+  zombie giants; 4 2,10, 5 4,4, 6 6,4, 7 6,0, 9 12,6, 10 12,4, 13 12,9, 15 15,15, 16 13,15, 17 8,15, 18 10,9, 20 0,12,
+  21 1,15: 6 zombie giants each (once); **8** 8,5/9,5: 1 skel + 9 wights; **11** 12,1/12,2: Flare (1 red dragon);
+  **12** 14,7/15,7: 2 skels + 6 zombie giants + treasure; **14** 12,11/12,12: 4 skels + 7 wights + treasure; **19**
+  7,11/7,12: 6 skels, then Sir Garren's menu (ATTACK / TAKE SWORD / REASON / LEAVE; TAKE SWORD = DAMAGE, 50,000 XP, journal
+  31; then Soth's bolt: LEAP IN FRONT (a member takes 8d6-ish, 50,000 XP) / WATCH (DURFEY leaps) / DODGE); **22** 5,15/6,15
+  the exit: ATTACK / WATCH / LEAVE the pallets; ATTACK asks to fight Lord Soth (YES = COMBAT, 60,000 XP; NO = watch), then
+  NEW_ECL 17. Choices asked of the Lead on the board.
+- **3,7 (event 3) won try 1:** foes 12-15 squares east; both Fireballs `@AT:40,14` (the knot unmoved, aims kept on the
+  square) killed 4 of 5 giants in round 1; HOLD the line, steel on the skels; MOONSHINE 48 -> 14 on the line, cured by
+  name. FIX (heals all in camp), rest (`rr.sh`). Slots E `E_2_7_door`, F `F_3_7_won`.
+- **8,5 (event 8) won try 1:** 9 wights + 1 skel bunched 12 squares NW; both Fireballs `@AT:17,1` killed 7 wights in
+  round 1; TURN + Magic Missiles for the last two; no drain. Slots G `G_8_6_door`, H `H_8_5_rested`.
+- **12,2 (event 11) Flare won try 1:** RED DRAGON 70 HP; fighters MELEE (walk in), mages spread (MV), the dragon came to
+  the fighters and lost 35 to SIR's first round; LUNA's Magic Missile and AXEL finished it in round 2: no breath.
+  FIX; **slot J** (`J_12_2_flare_won`, camp 12,2, full HP, mages' Fireballs spent: rest first).
+- No difference needing a code change. No save edits, no reloads.
+
 ## Player 438 (2026-12-21): Death Knights: the crypts done: 4,7 won (try 2), 4,4 won, Sturm's tomb, the tunnel
 
 - Lab `~/gbr/player_lab/p438` (p437's, sed). DOSBox :97 rebooted once (`p438/boot.py i`, `d`, `i`, Down to BEGIN
