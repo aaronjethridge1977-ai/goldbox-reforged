@@ -1397,7 +1397,10 @@ king, the wyvern's lair, the dead mage). Cases by `ev52.py` from real neighbours
    original lit GARRET again, ours kept NESSA. Talonius' Silver Blades and Pool eclvm.pas NewEclDone (read only) save the
    current member as the new block's init starts and make it current again after the init, the on-move and the square's
    script, unless one of them ran NEW_ECL. Ours now the same (ecl_vm.gd `arrival_pick`, `arrival_step`; main.gd
-   `_arrival_square_event`). Not taken: the riddles (typed answers), the fights, the stairs (NEW_ECL 65, 68, 33, 51).
+   `_arrival_square_event`). Then the riddles (lab answers r8, r18 and a wrong one: the fight's page; 13 frames, equal
+   but rows 14-15) and the stairs down to 68 (15,7 E; 6 frames) and to 65 (12,0 N; 3 frames): equal. Not taken: the
+   fights, the stairs back up to 51, and 65's and 68's own step events (listed in the lab, `st282/nb65.txt`,
+   `nb68.txt`: next chat).
 
 Not taken: the fights (the umber hulks, the lairs' ATTACK, the lizard men's patrols and barracks, the medusa's patrol:
 Combat's), the random answers (the lairs' TALK and WAIT, the dig's gems, the random encounters on byte 128), the
