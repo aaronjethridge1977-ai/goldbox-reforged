@@ -14659,6 +14659,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 453 (2026-12-22): Death Knights: Cerberus before the raid (tavern, Zakarie, the inn); the Elixir of Youth isn't in the game's data
+
+- Lab `~/gbr/player_lab/p453` (p452's, sed, chmod). No reboot: DOSBox :97 (pid 2945634) was on slot G's state.
+- **The Elixir of Youth (the Lead's 01:07 note: restore it by save edit):** not restorable "as the game makes it": Ariela's
+  `TREASURE 1000, 0, 0, 1, 73` (ECL1 32 0x947F) names one item list, **MON1ITM.DAX block 73 = Plate Mail, Shield, Long
+  Sword +1** (three 63-byte records); no record in any MON1ITM block has the Elixir's type or name code (**0x4B**:
+  ITEMS entry 0x4B; the live name table, 21-byte entries at linear 0x11464 - 0x42*21, code 75 = "Elixir Of Youth"). The
+  Cluebook's Elixir (C, the items list "Elixir of Youth ... Kalaman") isn't in Ariela's spoils: nothing was lost but the
+  Long Sword +1 (the party carries +2 and +3 swords). To the Lead on the board.
+- **DKK's item record** (`.JNK`, 63 bytes; read from the party's saves): +0 name length and the shown name, +42 next,
+  +46 type, +47..49 name codes (+49 the base), +50 plus, +52 readied (01), +55 weight (word), +57 count, +58 value (word),
+  +60..62 spells/charges.
+- **The overland's event table** (ECL1 17, GOSUB 0x95C9: one 38-byte row a y at 0x9965 + 38*y; value v = the ON_GOTO at
+  0x82AA's entry v, 0-based): **table x = ovp x + 2**. 1 Kalaman 25,1; 2 the cave (Dragon Pit) 5,2; 3 Dargaard Keep
+  22,3; 4 Quazle (gnomes) 14,4; **5 the Cerberus graveyard 22,4** (NEW_ECL 64); **6 Cerberus 23,4** (NEW_ECL 80, or 84
+  in the raid); 7 "a strange looking town" 31,5.
+- 24,2 -> `Down` 24,3 -> `End` 23,4 (the first `End` from 24,2 didn't move). **Cerberus = GEO3/ECL3 block 80**
+  (`p453/ecl80.txt`; events: 9/10 the tavern 10,7 / 9,7, 8 the inn 10-12,4-5, 22 Zakarie 1,0, 13 the town hall 7,4,
+  5 the fortune teller 6-8,8, 18 the stocks (Dave) 6,3 8,3, 17 the armory 14,0, 26 LEAVE 15,8). Rest only in the inn
+  before the raid. Tavern (the funeral), Zakarie (MAYOR, then DARGAARD KEEP: free the servants), inn: free, REST 6:45
+  to 03:40. **Slot H `p453/saves/H_cerb_inn453`** (Cerberus 11,5 in the inn, rested).
+- **cp.py miscounts when the heading's text has "&"** (pdftotext drops it): WORD 9 after INTRODUCTION is COMPUTER, the
+  tool typed PRODUCT; typed by hand (BackSpace x9, the word, Return).
+- No difference needing a code change. Next: leave by 15,8 (LEAVE), overland `Left` to 22,4, the graveyard (Cluebook N).
+
 ## Player 452 (2026-12-22): Death Knights: Kalaman's last business (IDs, sales; one reload), out to the overland; 9 wights won
 
 - Lab `~/gbr/player_lab/p452` (p451's, sed, chmod). New: `walkto.sh GEO BLOCK X Y` (kroute + dstep, answers the
