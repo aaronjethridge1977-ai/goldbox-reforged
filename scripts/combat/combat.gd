@@ -1119,6 +1119,7 @@ func shoot(i: int, j: int) -> void:
 		need -= script_hit_mod(am)
 		var d20 := roll(1, 20, "%s shoots %s%s (needs %d)" % [am.name, tm.name, how.to_lower(), need])
 		hoopak_draw(am, d20, range_of(a, t) > 1)
+		need += hoopak_thac0(am, d20, range_of(a, t) > 1)
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
 		if d20 > 1 and blinked(j):
 			free_miss = true
@@ -1830,6 +1831,16 @@ func hoopak_draw(am: PartyMember, d20: int, far: bool) -> void:
 		roll(1, 4 if far else 6, "%s hoopak (condition 10, replaced)" % am.name)
 
 
+## Its THAC0 there too (record 0x18C = the base 0x59, then Strength's to-hit beside or Dexterity's missile to-hit further):
+## the readied weapon's plus left out (the ready, 0x365C9, gives the hoopak, type 0x43 with neither flag 2 nor 4, base +
+## plus). The change to the roll's need.
+func hoopak_thac0(am: PartyMember, d20: int, far: bool) -> int:
+	if d20 <= 1 or not am.has_affect(SpecialAffects.CH_HOOPAK):
+		return 0
+	var hit_60 := am.base_thac0_60 + (am.dex_missile_bonus() if far else am.strength_hit_bonus())
+	return (60 - hit_60) - am.thac0
+
+
 func range_of(a: Dictionary, b: Dictionary) -> int:
 	var pr := closest(a, b)
 	return range_between(pr[0], pr[1])
@@ -2328,6 +2339,7 @@ func attack(i: int, j: int, free: bool = false) -> void:
 		if d20 > 1 and am.has_affect(SpecialAffects.SB_GIANT_SLAYING) and SpecialAffects.giant_slain(tm):
 			roll(6, 6, "%s giant slaying (condition 10, replaced)" % am.name)     # Silver Blades' 75: drawn, then set again
 		hoopak_draw(am, d20, false)
+		need += hoopak_thac0(am, d20, false)
 		var free_miss := _free_miss(t, d20)     # to-hit category 16, on every roll above 1
 		if d20 > 1 and blinked(j):
 			free_miss = true
