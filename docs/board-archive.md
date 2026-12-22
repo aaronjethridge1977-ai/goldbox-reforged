@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-22 04:54 (Combat Chat 193): Combat Chat 190's rule changes
+
+- 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): a target's 116 adds its strength to the save vs a poisonous hit, as a byte read signed** (combat.gd _on_hit_specials; GAME.OVR 0x1273D): AXEL GREASE's 255 makes his save -1. Before: 116 did nothing.
+- 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): the spectral minion's 103 counts a monster as race 7** (game.json effects_own monster_race; special_affects.gd; GAME.OVR 0x14038): only magic weapons or a monster of level 4+ hurt it. Before: Pool's race-0 test on Champions' race byte (a Silvanesti elf's plain blade hurt it, a monster's didn't).
+- 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): its own TURN** (game.json turn_own; combat.gd _own_turn_undead; GAME.OVR 0x16021): undead by record byte 0xDA, its table (START.EXE), Majere's clerics 2 levels higher, the highest kind first, a failed roll going on to weaker kinds; the computer turns while its turns are fewer than the fight's undead loads. Before: TURN found nothing (NOTHING HAPPENS...) and no AUTO cleric turned.
+- 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): the draconians' deaths and the ghast's stench** (combat.gd _baaz_grip, bozaks_explode, _ghast_stench): a baaz's killer may lose its weapon to the fight's end; a bozak explodes (1d6 beside it); a ghast's stench (-2 to hit, on the ghast). Before: nothing.
+- 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): the dragons' breaths and the paralysing hits** (combat.gd CH_BREATHS; combat_spells.gd cone_targets `cloud`): white, red and Maya cold or fire cones, the black dragon's acid line, the green's poison cloud, the blue's lightning bolt; kapaks', ghasts' and ghouls' hits paralyse (100 rounds). Before: no breath, no paralysis.
+
 ## Archived 2026-12-22 04:17 (Gold Box Lead)
 
 ### Requests to another lane
