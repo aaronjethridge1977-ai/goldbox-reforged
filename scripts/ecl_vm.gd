@@ -409,9 +409,17 @@ func _arrival_load(bit: int) -> void:
 		arrival_calls = redraw_calls
 
 
+## Main chat 281 (Silver Blades): the status cells (game.json status_cells: x, y, facing) as a script run found them,
+## the place line the walking screen drew before it; [] in a game without them. main.gd's _stale_status reads it.
+var start_status: Array = []
+
+
 ## Runs an entry point to completion or until a menu.
 func start(entry: int) -> State:
 	moves += 1
+	var sc: Dictionary = GameData.game().get("status_cells", {})
+	start_status = [] if sc.is_empty() else [read_var(String(sc["x"]).hex_to_int()),
+			read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
 	running_entry = entry
 	step_fresh = step_next
 	step_next = false
@@ -482,6 +490,9 @@ var place_hold := false
 ## CLEAR_BOX drew stays into the new block. box_line: that line's text; box_line_kept: it, when NEW_ECL came next.
 var box_line := ""
 var box_line_kept := ""
+## Main chat 281: the place line's square and facing as the game shows them (main.gd's, set at its start; "" where the
+## line is the party's own square, Pool's and Curse's), for CLEAR_BOX's line in a game with status cells (Silver Blades).
+var place_text := Callable()
 ## Chat 121 (GAME.OVR 0x403E, 0x19BA): entering an area, the original redraws the whole screen, place line and all
 ## (START.EXE 0x34AB), as soon as the init has run both a LOAD_AREA_MAP and a LOAD_AREA_DECO (flags DS:0x4433/0x4434
 ## under 0x4432), else after the init. begin_arrival() before the init; arrival_hide is 0x49FB at that redraw
@@ -554,6 +565,7 @@ var redraw_calls := 0      # the CALLs that redrew the view so far (main's _arri
 var view_redrawn := false   # the script ran something that redraws the view (main's _stale_view; main chat 110)
 var view_blank := false
 var _box_blank := false   # view_blank set by Curse's CLEAR_BOX (cleared by a view op or the script's stop)
+var box_ends_big := false   # Curse's CLEAR_BOX drew the frame over a full-screen picture (main.gd drops it; main chat 281)
 var _runes_to_box := false
 
 
@@ -820,6 +832,8 @@ func run(max_steps: int = 20000) -> State:
 		var next := pc + int(ins["size"])
 		pc = next
 		_exec(ins)
+	if state in [State.DONE, State.IDLE]:
+		box_line_kept = ""    # read only at a NEW_ECL (main.gd); kept no further than the script that set it
 	if _box_blank and state in [State.DONE, State.IDLE]:
 		# Curse's CLEAR_BOX: the view comes back when the script stops (DOSBox, Yulash's SNEAK IN, main chat 192).
 		_box_blank = false
@@ -2171,6 +2185,13 @@ func _exec(ins: Dictionary) -> void:
 							place_drawn["status"] = [read_var(String(sc["x"]).hex_to_int()),
 								read_var(String(sc["y"]).hex_to_int()), read_var(String(sc["facing"]).hex_to_int())]
 						place_hold = false
+					if _box_blank and draw_dirty:
+						# Main chat 281 (DOSBox, Silver's temple, ECL2.52's init: the party moved, CLEAR_BOX, this CALL,
+						# then YOU HAVE ENTERED AN OLD TEMPLE. over the antechamber's view; Talonius' Silver Blades and
+						# Curse eclvm.pas EclCall redraw the map view when the party moved or a picture, a figure or the
+						# sky changed, read only): a redraw ends CLEAR_BOX's black view. Ours kept it black.
+						_box_blank = false
+						view_blank = false
 					draw_dirty = false
 					dirty_from_damage = false
 					dirty_kept = false
@@ -2383,9 +2404,17 @@ func _exec(ins: Dictionary) -> void:
 				# its first frame) until an op redraws the view or the script stops. Pool's CLEAR_BOX as before.
 				_box_blank = true
 				view_blank = true
+				# Main chat 281 (DOSBox, Silver's save G: ECL1.32 97FB CLEAR_BOX after PICTURE 113, the mineshaft, then
+				# NEW_ECL 48: the frame, the party list and the place line over the view's black; Talonius' Silver
+				# Blades and Curse eclvm.pas EclClearBox draw the frame over whatever is up, read only): a full-screen
+				# picture ends here. Ours kept it across the top.
+				box_ends_big = true
 				box_line = "%s %s" % ["NESW"[read_byte(PARTY_DIR) & 3], GameClock.text(self)]
 				if read_byte(0x49FB) == 0:
 					box_line = "%d,%d %s" % [read_byte(PARTY_X) & 15, read_byte(PARTY_Y) & 15, box_line]
+				var shown := String(place_text.call()) if place_text.is_valid() else ""
+				if shown != "":
+					box_line = "%s %s" % [shown, GameClock.text(self)]
 				if place_hold:
 					place_drawn = {}    # the place line redrawn as 0x49FB now stands (main chat 206)
 					place_hold = false
@@ -2591,7 +2620,14 @@ func _exec(ins: Dictionary) -> void:
 			place_back_at_rest = not place_blank.is_empty()   # kept blank into the new area (chat 117)
 			row24_left = ""
 			new_ecl = _value(a[0])
-			box_line_kept = box_line if prev_op == "CLEAR_BOX" and bool(GameData.game().get("clear_box_redraws", false)) else ""
+			if prev_op == "CLEAR_BOX" and bool(GameData.game().get("clear_box_redraws", false)):
+				box_line_kept = box_line
+			elif not (running_entry == 4 and box_line_kept != ""):
+				# Main chat 281 (DOSBox, Silver's save G: CLEAR_BOX, NEW_ECL 48, whose init goes on with NEW_ECL 51; the
+				# line stays "44,36 E 18:24" at 51's page and walking menu, 50,50 N at the first turn): a NEW_ECL from the
+				# init of a block entered with the line kept keeps it (Talonius' Silver Blades eclvm.pas NewEclDone runs
+				# the inits in turn with no redraw between, read only).
+				box_line_kept = ""
 			state = State.NEW_ECL
 			# Combat Chat 28, GAME.OVR 0x404E: entering the new block clears the script-pick flag (0x4430), so
 			# a LOAD_CHAR before NEW_ECL is never undone: the member it left stays selected (8:13's DO YOU
