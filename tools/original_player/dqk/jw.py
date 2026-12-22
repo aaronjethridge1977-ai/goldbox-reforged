@@ -25,6 +25,8 @@ import difflib
 lines_t = txt.split('\n'); best = None; br = 0
 for i, ln in enumerate(lines_t):
 	r = difflib.SequenceMatcher(None, hl, L(ln)).ratio()
+	nxt = ' '.join(lines_t[i + 1:i + 3]).split()[:3] + ln.split()[-1:]
+	if any(re.fullmatch(r'[0-9.]+', x) for x in nxt): continue  # a contents line (page numbers), not the heading
 	if r > br: br, best = r, i
 if br < 0.7: raise SystemExit('heading not found: %s (best %.2f)' % (head, br))
 print('heading line match %.2f: %s' % (br, lines_t[best]))

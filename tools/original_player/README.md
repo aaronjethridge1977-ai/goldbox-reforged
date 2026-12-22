@@ -14683,7 +14683,16 @@ open
   bytes 152/159/160/190/203 set: no omen, no fight; 152 alone: both came; 190+203: the omen came; 159+160: neither;
   160 alone: neither; the unedited control: omen then fight (twice the path). DQK's journal word is asked at every
   BEGIN ADVENTURING.
-- No difference needing a code change. DOSBox :97 (pid in `player_lab/run/dq.pid`) at the party menu, slot I (a test).
+- **The Draconian Caves (cluebook p 6):** from the mouth 11,27: N, E, N N, W W, N N: **the tripline at 10,22 (2; no
+  thief)**: ~20 draconians (sivak 27 HP, bozak 18, aurak 36; came from the N at range 8-14 in tight knots): LUNA's and
+  MOONSHINE's Fireballs (20 each) on the knots, AXEL/SIR/Daenor on QUICK, Magic Missiles after; MOONSHINE 4 from a
+  bozak's death blast; **won, 5351 XP each, 230 steel.** Back to the mouth (S S E E S S W S), cures in camp, rest
+  (8 h restores spells, no HP), **slot J** (`saves/dq_J_caves_trapwon470`). **DQK's delayed spells (Fireball) ask
+  their aim when they go off**, not at CAST: the caster's turn ends at CAST; answer the aim screen later.
+  `p470/turn.sh`, `auto.sh` (clerics GUARD, mages Magic Missile, others QUICK), `cure.sh` (camp cures; the on-whom
+  cursor starts on the last target, not the caster: check it). DQK accepted wrong journal words (jw.py read a contents
+  line three times; fixed: contents lines skipped).
+- No difference needing a code change. DOSBox :97 (pid in `player_lab/run/dq.pid`) at the caves' mouth 11,27, slot J.
 
 ## Player 469 (2026-12-22): The Dark Queen of Krynn: the lab, the import from DKK, Caergoth's dragons lost twice
 
