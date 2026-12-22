@@ -3543,8 +3543,8 @@ func _cloud_step_ok(c: Dictionary, cost: int) -> bool:
 		return true
 	if GameData.game().has("stink_step_free") and bool(c.get("fleeing", false)):
 		return true
-	if cost >= int(c.moves):
-		return false
+	if cost >= int(c.moves) and not GameData.game().get("stink_step_save_any", false):
+		return false     # Champions (stink_step_save_any; GAME.OVR 0xCD5D) draws the save whatever the step costs
 	return _save(m, 0, 0)
 
 
