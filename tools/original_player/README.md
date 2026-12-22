@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 473 (2026-12-22): loc 24's dragons won (try 1 replayed from F)
+
+- Lab `~/gbr/player_lab/p473` (p472's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
+- **Loc 24 won on plan_loc24 (p472), round 4, 5,362 XP each, no treasure.** Buffs at 24,7: **SIR's Bless** (the paladin
+  has Bless (2): BAND kept hers) and BAND's Prayer (camp: E, Down x2, M, C, row 8). Round 1: MOONSHINE's Fireball on
+  the middle blue of the knot (46 to two blues, black 64 -> 18); LUNA's **delayed** Fireball aimed by MANUAL on the
+  fresh blue's lower-right square (44). Breaths took AXEL 121 -> 41, DAENOR 110 -> 30 -> 0, BAND 90 -> 10, LUNA 55 -> 15,
+  SIR 105 -> 25. Round 2: BOO Heal AXEL (MANUAL from a NEXT foe, CENTER, arrows), BAND Heal self, AXEL's lance killed
+  the black at 18 (with Mirror Image) for 117, MOONSHINE's 2nd Fireball on the blue at 12 between the blues at 36 and 34
+  (2 squares diagonal each): the 12 died. Rounds 3-4: LUNA and MOONSHINE Hold Monsters (black HELD, a blue HELPLESS),
+  the rest QUICK; CONTINUE BATTLE? NO = won. DAENOR (NPC) at 0, unconscious: nobody dead.
+- **Seen:** a blue at 20 HP breathed 80 on SIR (105 -> 25): **breath = the dragon's full HP** (as Caergoth). Blacks cast
+  Mirror Image and Magic Missile. MOONSHINE's Fireball asked its aim at once, LUNA's when it went off. A member hit
+  before her turn has **no CAST** in the menu: then the arrows **move** her (BAND's Downs did; check the menu first).
+  Hold Monsters with fewer than 3 valid targets left: EXIT casts it on those chosen.
+- Slots: **G = 23,7 after the win, camping (`p473/saves/dq_G_loc24_won473`)**; F = 24,7 the door. Not done: the exit
+  25 (24,0), rest, progress log, leaving the caves (context line). No difference from ours found; no code change.
+
 ## Player 472 (2026-12-22): loc 24's dragons: first look, plan, try 1 cut short (context)
 
 - Lab `~/gbr/player_lab/p472` (p471's). DOSBox :96 (Xvfb pid 1001562); a stray second DQK DOSBox on :96 (pid 1492609)
