@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 477 (2026-12-22): Neutralize Poison memorized; how the Daenor mission is set (context-limited)
+
+- Lab `~/gbr/player_lab/p477` (p476's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept).
+- **A spell swapped in camp:** MAGIC CAST of a camp-useless spell (BOO's Prot. from Evil 10') just casts it (no "lose
+  it?" question); MEMORIZE then offers the old list (SPELLS OK? KEEP / EXIT): **EXIT opens the grimoire**, pick
+  NEUTRALIZE POISON, MEMORIZE, EXIT, KEEP. REST 7 h in the SW safe hall, not interrupted. Slot I `dq_I_neut477`.
+- **The palace (Lyzian's rooms) is GEO 3 rows 0-7**: stepping onto event 60 at 15,8 puts the party at 8,7 (save bytes
+  read; wk.py's dead reckoning doesn't follow it); back by facing S at 8,7 -> 15,8 facing S. Palace entry text at 7,2
+  (event 12); **the royal bedroom = event 11, Daenor's square 5,5** (block 7 handler 8AC1: needs [0123] = 1, then
+  [0125] = 10 -> block 9 scene 10, "A FIGURE SLUMPS FROM BEHIND THE DOOR", [0123] = 2). At 5,5 with [0123] = 0:
+  nothing.
+- **[0123] = 1 is written only in ECL.GLB block 8** (at 8810, found by a byte search for `09 00 01 01 23 01`): the
+  scene where **wounded Lyzian swims into the safe hall** ("I trust you have had a boring time here"), lists the
+  missions done or abandoned (bits of [0127]/[0128]: children, people, palace guards, mother, spears, the door, the
+  priest, the hall), then "Daenor was in the prince's chamber ... find him, heal him, bring him to the safe hall".
+  Block 8 runs while [0123] = 0 (its entry at 8033); what starts it (a rest in a hall, a time, a count of missions)
+  is not yet read.
+- **The NW safe hall = door 3,9 (from 4,9 facing W)**: SHOUT -> "the door is unlocked", "the elves welcome you".
+  **Slot I = inside the NW safe hall at 3,9 W, full HP, Neutralize Poison memorized (`p477/saves/dq_I_nwhall477`).**
+- No fight; no difference from ours; no code change. Next: find what starts block 8 (NEW_ECL to it from block 7/9;
+  try a REST in the hall), take Lyzian's Daenor mission, then 5,5.
+
 ## Player 476 (2026-12-22): Naulidis' safe hall, the hinge, the second ring (context-limited)
 
 - Lab `~/gbr/player_lab/p476` (p475's). DOSBox :96 pid 1630466, Xvfb :96 pid 1001562 (both kept). New: `ldis.py BLOCK
