@@ -1461,8 +1461,18 @@ func _show_messages() -> void:
 				# Mirror Image's 0.06 s after its SPELL line), the sound cut on its own.
 				Speaker.play(snd, true, 0.31)
 			continue
-		if _ai_cast_at >= 0 and msg.ends_with(" CASTS A SPELL") and not _pending_msgs.is_empty() \
-				and _pending_msgs[0].begins_with("SPELL: "):
+		var ai_item := _ai_cast_at >= 0 and msg.ends_with(" USES AN ITEM") and not _pending_msgs.is_empty() \
+				and _pending_msgs[0].begins_with("ITEM: ")
+		if ai_item:
+			# A computer's item (CombatSpells.cast): ITEM:<name> on row 23 under its USES AN ITEM, then as a cast's line
+			# (Talonius' Pool v1.3 magic.pas UseItemSpell, read only; DOSBox, Combat Chat 195: r2/kw_4.png ITEM:WAND).
+			_aim_rows_kept = true
+			_aim_end = false
+			_kept_row23 = "ITEM:" + _pending_msgs[0].substr(6)
+			_kept_prompt = ""
+			_kept_items = []
+		if ai_item or (_ai_cast_at >= 0 and msg.ends_with(" CASTS A SPELL") and not _pending_msgs.is_empty() \
+				and _pending_msgs[0].begins_with("SPELL: ")):
 			# A computer cast's CASTS A SPELL (see _ai_cast_at) stays the speed's pause, then the panel is cleared
 			# before its SPELL: line: PrintCastSpellMsg pauses the same for every cast (Talonius' Pool v1.3 combatai.pas
 			# and Curse's, read only: game delay x 225 ms in Pool, x 100 in Curse), so at speed 0 nothing shows (o70a);
@@ -1475,13 +1485,13 @@ func _show_messages() -> void:
 				_panel_msgs.clear()
 				_refresh()
 			continue
-		if _ai_cast_at >= 0 and msg.begins_with("SPELL: "):
+		if _ai_cast_at >= 0 and (msg.begins_with("SPELL: ") or msg.begins_with("ITEM: ")):
 			# A computer cast: SPELL:<name> on row 23 with the box kept, then the box off, the pose and the spark (o70a
 			# f134-f136: 0.04 s at speed 0), row 23 kept through the lines and cleared at their end (_aim_end).
 			_after_sparkles = false
 			_panel_msgs.clear()
 			_aim_rows_kept = true
-			_kept_row23 = "SPELL:" + msg.substr(7)
+			_kept_row23 = ("SPELL:" + msg.substr(7)) if msg.begins_with("SPELL: ") else ("ITEM:" + msg.substr(6))
 			_kept_prompt = ""
 			_kept_items = []
 			_refresh()
@@ -1516,6 +1526,8 @@ func _show_messages() -> void:
 					_ensure_view(sf.centre, 0)
 					_refresh()
 			continue
+		if msg.begins_with("ITEM: "):
+			continue     # a computer's item with no cast drawn (unpaced): its row-23 name only
 		if msg.begins_with("SPELL: "):
 			_after_sparkles = false
 			# A spell with no flight: its name on row 24 for a message's time, the panel kept.
@@ -2581,6 +2593,8 @@ func _on_spell_cast(i: int, id: int, cell: Vector2i, targets: Array) -> void:
 		for k in _pending_msgs.size() - 1:
 			if _pending_msgs[k].to_upper() == caster + " CASTS A SPELL" and _pending_msgs[k + 1].begins_with("SPELL: "):
 				ai_cast = true
+			if _pending_msgs[k].to_upper() == caster + " USES AN ITEM" and _pending_msgs[k + 1].begins_with("ITEM: "):
+				ai_cast = true      # a computer's item (CombatSpells.cast)
 	if ai_cast:
 		_ai_cast_at = i     # posed at its SPELL: line
 	else:
