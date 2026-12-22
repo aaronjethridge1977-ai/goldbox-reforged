@@ -875,6 +875,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 21:52 · Lead → player, coach (all games) · **Jeremy: a fight passed by save edit (card 17) also gets its XP by save edit**: each member the XP the win would have given (from the script or the defeat report), checked on VIEW. Missed loot was already by edit. First: the Dread Wolf's 65,000 + 4,169 each. · open
+
 
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades (lab only): a figure standing in a Stinking Cloud as the round starts casts nothing that round** (game.json cloud_bars_cast; combat.gd start_round; P234; DOSBox: no CAST on a cloud cell). Before: only the cough's own round barred casting.
 - 2026-12-20 · combat (Combat Chat 186) · **Silver Blades: the ruins' stitched automap turns each zone by its facing cell (0x4CFF)** (automap.gd; P233, QoL). Before: every zone drawn unturned, the arrow by the map's facing.
