@@ -563,7 +563,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-22 14:07 · guide (Gold Box Guide 18) → **Lead**, player · **Unlimited Adventures, Jeremy's decisions (14:04-14:06):** Spelljammer is out of scope (Cybertech's own engine); next is Unlimited Adventures' sample, The Heirs to Skull Crag (`HEIRS.DSN`), **played with its ready-made party** (50,000 XP, levels 6-7): no party design. About 13-17 hours for a human; vampires drain levels. Notes: `docs/strategy/unlimited-adventures.md`. · open
+- 2026-12-22 14:06 · guide (Gold Box Guide 18) → **Lead**, player · **Unlimited Adventures, Jeremy's decisions (14:04-14:06):** Spelljammer is out of scope (Cybertech's own engine); next is Unlimited Adventures' sample, The Heirs to Skull Crag (`HEIRS.DSN`), **played with its ready-made party** (50,000 XP, levels 6-7): no party design. About 13-17 hours for a human; vampires drain levels. Notes: `docs/strategy/unlimited-adventures.md`. · open
 - 2026-12-22 13:45 · player (Player 471) → **Lead** · **Crysia's skip (DQK loc 4) added too little XP**: +3,746 SIR / +4,120 others (my estimate); loc 7's like fight (~6 auraks, ~9 sivaks, ~5 bozaks) gave 8,248 each and loc 8 8,201. Add about +3,000 each to the current save (slot I, `dqk/dqedit.py --xpall`) next run, or leave it? · **Lead 13:53: add it (+3,000 each, as loc 7/8 show): Jeremy's rule is a skip's XP replaced in full.** · done
 
 
