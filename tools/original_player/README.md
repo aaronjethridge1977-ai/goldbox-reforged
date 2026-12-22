@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 457 (2026-12-22): Death Knights: Cerberus' gear readied, into Dulcimer; the zombie card game won
+
+- Lab `~/gbr/player_lab/p457` (p456's, sed, chmod). DOSBox :97 pid 3218584 (p456's), not restarted.
+- **Gear:** GAUNTLETS TRADEd MOONSHINE -> BAND and readied: **STR 18(00)***. BAND's RING OF PROT +2 readied: **AC stays
+  -4** (a protection ring adds nothing over magic armour; the mages hold better rings: LUNA +3, MOONSHINE's RING
+  replaced his +2): left on BAND. CHAIN MAIL = the Cluebook's item list "Chain Mail+2" (its map text says +4; our read
+  AC -3 vs plate +1's -4 fits +2): carried to sell. The armory's MACE = the Cluebook's Mace of Disruption (BAND).
+- FIX (nobody hurt), REST 08:00 -> 17:00 uninterrupted; slot **B `B_rested457`**. Out by 15,8 E (LEAVE YES, overland
+  NO): overland 23,4 -> Right x8 -> 31,4, Down: **31,5 "A STRANGE LOOKING TOWN" = Dulcimer** (ECL1 17: NEW_ECL 81).
+  Slot **C `C_dulc_door457`** (overland 31,5, camp).
+- **Dulcimer = ECL3 block 81 on Cerberus' map (GEO3 80)**, listing `p457/du/ecl81.txt`. Event ids by square (GEO3 80's
+  info & 63; ON_GOTO 0-based): 17 the card game 14,0; 18 the stocks 6,3 8,3; 19 the sign 7,1; **20 the guard room 9,0
+  (facing E): 4 SPECTREs + 4 SKELETAL GIANTs, twice** ([4CB1] 1, 2); **21 the lich room 5,0**, its door 23 at 6,0
+  (facing W): the LICH alone once [4CB1]=2 (else + 5 spectres + 4 black mages); 26 Voice Wood's gate 15,8 (E; the
+  spectre: [4CB4]); 27 the coop 15,14 (S). **The phylactery: dig at 2,13** (search handler, x 2 y 13) once the lich
+  is down ([4CAF]=1): 50,000 XP; **40 steps** after the lich falls ([4CB3]; winds at 10/20/30) it returns with
+  minions. **Random fights only once the spectre is met or the lich is down** ([4CB4] / [4CAF]; then 4% a step after
+  10). Plan `p457/du/plan.md` (fight card checklist).
+- Lich greeting after 5 steps (YES, been to Cerberus). Stocks 6,3: freed (no XP; "a spectre ... at the eastern exit").
+- **Card game 14,0 (from 13,0 E; [4CB6] set before the fight, one chance): 5 ZOMBIE GIANTs won 1st try, nobody down**
+  (BOO -8; `p457/du/card/f.log`): they start touching our front (no clear Fireball), so TURN x2, MMs x4, melee.
+  Spoils (POOL, then TAKE, then SHARE: everything carried): LONG SWORD (**+4**: AXEL's THAC0 4 -> 3, +10; readied,
+  the +3 carried), POTION, 4 DARTS, SCROLL (Cluebook: Invisibility, Darts +3, Protection from Dragon Breath).
+  Slot **D `D_card_door457`** (13,0, before), **E `E_card_won457`** (14,0, after; 05:51; spells partly spent).
+- No difference needing a code change. Stopped at the context line.
+
 ## Player 456 (2026-12-22): Death Knights: the fortune teller's tent won; Zakarie to the town hall; the armory
 
 - Lab `~/gbr/player_lab/p456` (p455's, sed, chmod). DOSBox restarted by `p456/boot.py a`, then `d`, `i`, BEGIN
