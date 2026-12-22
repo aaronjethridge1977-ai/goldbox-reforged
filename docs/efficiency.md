@@ -475,3 +475,10 @@ full-height bar between menu words; live in coach3 :95 from slot G: menus, LOAD,
 selected member and hot letters). Staged in shared_next (install to Lead); copies in `tools/original_player/dqk/`.
 Expected: ~26 calls a run (a quarter of 101) at ~12 k units = ~0.3 M a run, if the Player Reads the PNG only for the
 3D view and the fight map. To check on the first runs after the install: Reads of lab PNGs a run (29 now).
+
+**The state digest** (the Lead's next cut, section 10 item 3): `shared/digest.py` is game-aware (Levels/Kit only when
+OP_GAME names Pools or Gateway: unset, it had read Pools' save H on DKK/DQK runs) and capped (`--cap`, 3000 chars:
+Now, the requests to the lane, the newest README section's head with its `sed -n` line, the lane's own open requests
+as heads). It also took the README's last section by position (Player 409); now the highest number. 3.0 k chars on
+today's board against Player 482's 36 k opening (board grep 12 k, README + fight-card 21 k): about 8 k tokens less
+an opening, ~2 % of a 1.2 M run, if a post names it instead of the grep (post line on the board to the Lead). Staged.
