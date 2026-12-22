@@ -1327,8 +1327,23 @@ and the minotaurs (5,12, byte 49); ECL2.52 the Temple of Tyr; ECL2.64 the hole's
    temple", end THIS TEST BUILD ENDS HERE: THE REST OF THE MINES COMES NEXT. (the lift's other levels 49 and 50, the
    hole's 64 stop). areas.json: 2:51 The Mines: Temple Level, 2:52 The Temple of Tyr (P218; unconfirmed).
 
-Not taken: the minotaurs' fight (ATTACK: YOU CHARGE., LOAD_MON 3 and 35; Combat's), the temple's step events
-(ECL2.52), the lift's menu on a later visit, the levels 1-9 (blocks 49, 50), the hole's area (64) past its first page.
+7. **The temple's step events** (*seen*, ECL2.52's square script 8203, 36 events by the square's byte on map 50;
+   `nb52.py` a neighbour to step in from, `ev52.py` = ev_orig.py stopping at a menu left up; two boots from save G
+   through the lift and the doors): **Derf** at 14,2 (TALK; the interrupt YES; journal 18; the staff's test; the Ring of
+   Tyr, [4C85]; shooed out to 13,2), the chapel, the altar, the click at the door, the secret area, the treasury (the
+   treasure's EXIT, THERE IS STILL TREASURE LEFT ..., NO), the supplies, the living quarters, the glowing wall, the
+   kitchen, the tables, the aerial servant, the high priest's and head acolyte's rooms, the priest's room, the unused
+   room, the paper (journal 65), the secret meeting room, the peephole (USE: the minotaurs search, set up camp), the side
+   antechambers, the axe, the pews, the hidden base, the training room, the cache (the treasure's EXIT, NO), the spartan
+   room, the noises, Vala's room, the muttering, the voice at the door, **the gateway** (PICTURE 94; NO, and YES: NEW_ECL
+   33, the Well's 3,3 S): **every frame the same pixels** but Derf's and the gateway's animation frames and rows 14-15
+   (the time beside our automap). Lab artefacts, not differences: a poke during a page (the original keeps its view
+   and line until the page ends), and the lit member after the lab's Up on a page (NESSA in both when ours is given
+   the same Up).
+
+Not taken: the minotaurs' fights (5,12's ATTACK; the side antechamber at 3,0 after the peephole: Combat's), the
+acolytes' rooms (events 17-19: no plain square beside them), the lift's menu on a later visit, the levels 1-9
+(blocks 49, 50), the hole's area (64) past its first page.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
