@@ -867,6 +867,7 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-21 · combat (Combat Chat 188) · **Champions (lab only): its monsters' and races' effect ids run by Champions' own handlers, read from its GAME.OVR** (game.json effects_own as_pool, ids, racial_own; holy_water_type; type_flags_at 0x13F; zero_hit_shown; special_affects.gd CH_CON_SAVES, CH_DWARF_HIT, CH_DWARF_DEF, saved_id; original_save.gd writes the file's own number). Undead: no sleep, charm, paralysis or cold; half damage from weapons that aren't blunt; a blow brought to 0 shows HITTING FOR 0. Before: Pool's meanings (the skeletal dragons hurt only by magic weapons, regenerating, standing up again).
 - 2026-12-21 19:55 · Lead → player (all games) · **Jeremy: keep all the NPCs alive** as a general rule (allies, knights, story characters): pick the choice that saves them; reload when one dies where saving was possible. · open
 
 
