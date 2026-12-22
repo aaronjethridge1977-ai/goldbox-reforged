@@ -923,7 +923,11 @@ func _place() -> void:
 	var ahead: Vector2i = Placement.SQUARE_STEP[_facing] * _distance
 	var mon_list: Array = turned + foes
 	var mon_sizes := mon_list.map(func(m): return Combat.foot_size(m))
-	var mon_cells := placer.place_team(mon_list.size(), (_facing + 2) % 4, ahead, false, mon_sizes)
+	var reserve: Array = []
+	for k in mon_list.size():
+		if (mon_list[k] as PartyMember).status == Combat.reserve_status() and (mon_list[k] as PartyMember).is_monster:
+			reserve.append(k)
+	var mon_cells := placer.place_team(mon_list.size(), (_facing + 2) % 4, ahead, false, mon_sizes, [], reserve)
 	for m in _party:
 		var t := turned.find(m)
 		var cell: Vector2i = mon_cells[t] if t >= 0 else party_cells[home.find(m)]

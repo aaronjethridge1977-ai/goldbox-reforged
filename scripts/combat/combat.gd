@@ -55,6 +55,12 @@ signal free_blow(by: int, mover: int, done: bool)
 ## Chat 175). Display only.
 signal flown(from: int, to: int, ms: int)
 
+## Champions' reserve (record status 9, game.json "reserve_status"): off the field until gated in (SIR LEBAUM's 76;
+## _lebaum_gates). -1 in the other games.
+static func reserve_status() -> int:
+	return int(GameData.game().get("reserve_status", -1))
+
+
 const DIRS := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 	Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 
@@ -173,6 +179,14 @@ func _setup_figure(c: Dictionary, body := false) -> void:
 	c["revive_in"] = 0    # rounds until a downed troll gets up (0x64)
 	c["dies_in"] = 0      # rounds until a wild boar falls dead (0x63)
 	c["first_miss"] = false   # Tyranthraxus's one free miss used (0x59)
+	if not body and (c.who as PartyMember).is_monster and (c.who as PartyMember).status == reserve_status():
+		# Champions' reserve (record status 9; only MON3CHA 58's GHAST, SIR LEBAUM's): placed, then off the field from the
+		# setup (GAME.OVR 0xFD14: record 0x189 0, icon size 0) until his 76 gates it in (_lebaum_gates). With 0x189 0 the
+		# sides' recount (0x38C30, each round's end 0xB979) leaves it out, so it never keeps the fight going: here down
+		# and gone, never drawn, aimed at or given a turn.
+		c["down"] = true
+		c["fled"] = true
+		c["reserve"] = true
 
 
 func roll(count: int, size: int, why: String) -> int:
@@ -547,6 +561,8 @@ func next_turn() -> int:
 			_aurak_zaps(active)
 		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 72):
 			_lebaum_fear(active)
+		if (c.who as PartyMember).has_affect(SpecialAffects.CH_OWN + 76):
+			_lebaum_gates(active)
 		if magic and (c.get("pending", {}) as Dictionary).is_empty() \
 				and (c.who as PartyMember).has_affect(SpecialAffects.CURSE_CONFUSED):
 			if magic.confusion_turn(active):     # Curse's condition 21 (CombatSpells.confusion_turn)
@@ -4766,6 +4782,91 @@ func _lebaum_fear(i: int) -> void:
 			continue
 		if not _save(km, 4, 0):
 			_terrify(k, 0)
+
+
+## SIR LEBAUM's 76 (condition 15, each turn's start; GAME.OVR 0x13312; code only): below half his HP (record 0x197 <
+## 0x62 / 2) the reserve gates in. The gate figures: the figure list's run of status-9 figures from the first. The
+## anchors: the first figure of the other side, each next one until a figure of his side, then himself (his ring gets
+## at most one). Round each anchor the 8 squares N NE E SE S SW W NW, the direction count running on from figure to
+## figure: a square in the field (0-49, 0-24), with no figure (0x3F7A3) and ground 0x17 (plain floor: a fallen
+## member's body is ground 0x1F) takes the next: its square, HP = its max (record 0x62), status 0, "<NAME> GATES IN"
+## (0x36262). The run's end, or his ring done, ends it; then 76 is taken off (0x34194 type 0x4C), gated or not.
+## A square off the field: the original's loop goes back without counting the direction on (0x1347D to 0x13563), so an
+## anchor on the field's edge would hang it; ours goes on to the next direction.
+func _lebaum_gates(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	if m.hp >= m.hp_max / 2:
+		return
+	# The figure list (the party at its places, the members standing aside too; then the rest): [team, cell, index].
+	var figs: Array = []
+	for e in _figure_order():
+		if e is String:
+			var n := -1
+			for a in aside.size():
+				if String(aside[a][1]) == String(e):
+					n = a
+			figs.append([0, aside_cells[n] if n >= 0 else Vector2i(-1, -1), -1])
+		else:
+			figs.append([int(combatants[int(e)].team), combatants[int(e)].cell, int(e)])
+	var me := -1
+	var gate := -1
+	for f in figs.size():
+		if int(figs[f][2]) == i:
+			me = f
+		if gate < 0 and int(figs[f][2]) >= 0 and (combatants[int(figs[f][2])].who as PartyMember).status == reserve_status():
+			gate = f
+	var anchor := 0
+	while anchor < figs.size() and int(figs[anchor][0]) == c.team:
+		anchor += 1
+	var done := false
+	if anchor >= figs.size():
+		anchor = me
+		done = true
+	var k := 0
+	while gate >= 0:
+		if k > 7:
+			anchor += 1
+			if anchor >= figs.size() or int(figs[anchor][0]) == c.team:
+				anchor = me
+				done = true
+			k = 0
+		var gated := false
+		while not gated and k <= 7:
+			var at: Vector2i = figs[anchor][1] + DIRS[k]
+			k += 1
+			if at.x < 0 or at.x > 49 or at.y < 0 or at.y > 24 or occupant(at) >= 0 \
+					or field.tile(at.x, at.y) != Battlefield.FLOOR or _body_at(at):
+				continue
+			var g: int = figs[gate][2]
+			var gm: PartyMember = combatants[g].who
+			combatants[g].cell = at
+			combatants[g].down = false
+			combatants[g].fled = false
+			combatants[g].reserve = false
+			gm.status = PartyMember.STATUS_OKAY
+			gm.hp = gm.hp_max
+			var was := fx_subject
+			fx_subject = g
+			message.emit("%s GATES IN" % gm.name)
+			fx_subject = was
+			gated = true
+			gate += 1
+			if gate >= figs.size() or int(figs[gate][2]) < 0 \
+					or (combatants[int(figs[gate][2])].who as PartyMember).status != reserve_status():
+				gate = -1
+				done = true
+		if done or anchor == me:
+			break
+	_take_off(m, 76)
+
+
+## A fallen party member lies at `cell` (the original's body ground 0x1F, GAME.OVR 0x3169B; ours draws it only).
+func _body_at(cell: Vector2i) -> bool:
+	for e in combatants:
+		if e.down and not e.get("fled", false) and not (e.who as PartyMember).is_monster and e.cell == cell:
+			return true
+	return cell in aside_cells
 
 
 ## The red dragon's 82 (conditions 8 and 24, the fight's start; 0x13C24): every figure of the other side in the list

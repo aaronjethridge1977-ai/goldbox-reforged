@@ -89,8 +89,11 @@ static func encounter_distance(field: Battlefield, px: int, py: int, facing: int
 ## original keeps them off its occupancy grid). Combat Chat 17, Player 15's p15f6 in DOSBox: 6 of 6
 ## standing 27,13 / 28,13 / 26,13 then 28,14 / 29,14 / 27,14; 4 standing (CEDRIC, DORN down) 27,13 /
 ## 28,13 then 28,14 / 29,14 / 27,14 / 30,14; 2 standing 27,13 then 28,14 / 29,14 / 27,14 / 30,14 / 26,14.
+## `unheld` (the monsters): figures placed as the others, counted in the first line's half, whose cells stay free
+## (Champions' reserve, status 9: GAME.OVR 0xFD14 sets its icon size 0 after 0xF513 placed it, so the occupancy rebuild
+## 0x3F685 leaves it out; the slot it took stays used, the slot table DS:0x43CC).
 func place_team(count: int, facing: int, anchor: Vector2i, is_party: bool,
-		sizes: Array = [], down: Array = []) -> Array[Vector2i]:
+		sizes: Array = [], down: Array = [], unheld: Array = []) -> Array[Vector2i]:
 	var free := []
 	for t in 4:
 		var span: Array = SLOT_SPAN[4 if t == 1 else facing]
@@ -103,7 +106,7 @@ func place_team(count: int, facing: int, anchor: Vector2i, is_party: bool,
 	var out: Array[Vector2i] = []
 	for i in count:
 		out.append(_place_one(facing, anchor, is_party, half, free,
-			int(sizes[i]) if i < sizes.size() else 1, not i in down))
+			int(sizes[i]) if i < sizes.size() else 1, not i in down and not i in unheld))
 	return out
 
 
