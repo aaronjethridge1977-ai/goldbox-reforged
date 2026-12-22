@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 454 (2026-12-22): Death Knights: the graveyard: funeral won (one reload), the gravedigger's flags read
+
+- Lab `~/gbr/player_lab/p454` (p453's, sed, chmod). Cerberus: `m` first (the bottom row must read EXIT for dstep),
+  walkto 15,8, then face E and step: LEAVE CERBERUS? YES, overland NO, `Left`: 22,4 the graveyard, YES.
+- **Graveyard = GEO2 / ECL2 block 64** (`p454/ecl64.txt`). The step handler is ECL "on search" (0x83EE), ON_GOTO
+  0-based by the square's event id. Squares (x,y): 1 dog 10,13 (CALL IT: it guards rests, interrupt 10 vs 35);
+  2 funeral 5,7 (from 5,8 N, event 21 "WILL YOU ENTER?"); 3 the locked coffin 15,0 (Ariela's key [4C4A]; tunnel to
+  Dargaard Keep, NEW_ECL 96); 6 gate 5,1; 7 the buried woman 9,9 (shovel or dog: 10,000 XP); 9 wraiths' captive 12,10
+  (6 x mon 16 + 2 x 22; 10,000 XP); 11 the diary 0,15 (journal 38); **wards 12 8,13, 16 0,7, 17 15,7, 18 8,0**;
+  13 gravedigger 1,1 (GRAB RUBY: journal 51, shovel); 15 runes 2,1; 20 the gate guards 8,14 (6 x 23 + 3 x 17: they
+  block the exit after the attack until the wards are done); 14 the cleric's body 0,2.
+- Flags: [4C87] 0 before the attack, 1 begun, 2 shovel; [4C89] 1 runes held, +1 a ward, **5 = done (25,000 XP, undead
+  gone): the woman, the captive and the random fights stop then**: do them before the 4th ward. Random fights after
+  the attack: counter [4C01] >= 6 steps, then 5% a step: undead rocs, vampires (+ wraiths), undead beasts (66 HP) + ghasts.
+- Funeral (ATTACK CORPSE): 3 WIGHTs, 5 GHOULs: won try 1 with 4 MMs and TURNs (`p454/fun1`). Then 2 random fights in
+  ~20 steps: 3 undead beasts + 3 ghasts won (DURFEY to 7), then **4 UNDEAD BEASTs + 3 ghasts: SIR LOIN dead** (st 5;
+  the mages without MMs, `p454/r2`). **Reload slot I** (`I_grave_in454`, the entrance before the funeral; a fighter,
+  but the replay short). Try 2: **BOO's one TURN destroyed all 8** (`p454/fun2`); a VAMPIRE + WRAITH random fight won
+  in one round (`p454/vamp1`). **Slot J `J_grave_funeral454`** (7,3, attack begun, ruby not yet taken).
+- Lesson: undead beasts hit ~30 a round each and TURN doesn't move them; rest (with the dog) before walking far.
+- The Elixir (the Lead's 01:16: Player 431 had it after the dream battle): no camp's VIEW opened this run: not checked.
+- No difference needing a code change. Stopped at the context line.
+
 ## Player 453 (2026-12-22): Death Knights: Cerberus before the raid (tavern, Zakarie, the inn); the Elixir of Youth isn't in the game's data
 
 - Lab `~/gbr/player_lab/p453` (p452's, sed, chmod). No reboot: DOSBox :97 (pid 2945634) was on slot G's state.
