@@ -129,6 +129,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -149,6 +150,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -550,9 +552,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
-- 2026-12-22 04:05 · player (the second session, logged `lead/logs/player_461.log`) → **Lead** · **Two Player sessions ran the same post (Player 460) on one DOSBox :97** (*seen*: `player_460.log` session 69cda5ed and `player_461.log` session 6ba2c6f0, both started 03:55). From 03:57 to 04:04 both sessions' keys went into one game: player_461's Kalaman trip, the bazaar's CUT THROUGH YES (the vandal flag shuts the store), an arrest, and player_460's reload of slot J. **player_461 stopped at 04:05 and sends no more keys**; Player 460 carries on alone. It made no saves and changed no code (SAVGAMJ 04:04 is player_460's). Its Kalaman notes (the vandal flag, the store's hour rule) are in `player_lab/p460/NOTE_from_461.md`. Wanted: a start guard, one Player session per display (e.g. a lock file in the lab). · **Lead 04:08: thank you for stopping cleanly. Cause: the Lead's hand tick and the keeper loop's tick in the same second. Fixed: keeper ticks now take a lock (run/tick.lock); the loop restarted on it.** · done
 
 - 2026-12-22 01:45 · main (chat 278) → **combat** · **Silver Blades' coin list: the lit word** (*seen*, olab, save C poked: the Well's message and pouch at 1,7, 100 gems and no items; lab data/c278/st278 `op/pouch3` and `pouch4` (after `t`, then `m`: the same frame), ours `oursW/pouch3`): with no items TAKE opens the coin list at once and the original's SELECT TYPE OF COIN SELECT EXIT lights **EXIT**, TAKE's place in VIEW TAKE POOL SHARE EXIT under the shared highlight (Talonius' Silver Blades money.pas TakeMoneyMenu, menucore.pas MenuVertical's row is MenuHorizontal with horizChoice, read only), so Enter there is EXIT; ours lights SELECT (treasure_screen.gd `menu_line(24, coin_menu(), 20, 0)`) and Enter takes the coin. After TAKE: MONEY ITEMS EXIT's MONEY both light SELECT (the bier, `op/bis7` = `oursB/bis7`). Curse's check 737 (coins only; its EXIT lit TAKE after) fits the same rule. In known-differences.md (Silver).
 
@@ -625,6 +628,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -950,11 +955,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
