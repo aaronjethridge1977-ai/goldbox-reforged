@@ -1341,9 +1341,19 @@ and the minotaurs (5,12, byte 49); ECL2.52 the Temple of Tyr; ECL2.64 the hole's
    and line until the page ends), and the lit member after the lab's Up on a page (NESSA in both when ours is given
    the same Up).
 
+8. **A digit in a script's menu** (*seen*, code change, Silver only: `menus.digit_lights_word`): back at the lift from
+   the temple level (a later visit: MOVE TO WHICH LEVEL? SURFACE TEMPLE 1 2 3 4 5 6 7 8 9 B, SURFACE lit), 1 lit the
+   word 1 with GARRET (the first member) still lit, and Enter: YOU HAVE REACHED LEVEL 1. (block 49, 3,3 W). Ours took
+   1 as End (DURGIN lit), SURFACE stayed lit and Enter went back to the ruins (BLACK CIRCLE FORCES ARE ON GUARD! and a
+   fight). Talonius' Silver Blades (read only): MenuHorizontal lights the word a typed digit or capital starts, then
+   with the remap hands 1-9 back as the keypad's keys; MenuHorizontalCharacterSelect gives those to SelectPrevNextChar
+   (Up the member before, Down the next, others the first) and loops, so only a letter, 0 or Enter takes a word; 4 / 6
+   move the light first when there are two words or more. Ours now the same (main.gd); frames L1-L8 equal but rows
+   14-15 (lab `st281/op/L*`, `oursL2`). Champions keeps the old rule (not seen).
+
 Not taken: the minotaurs' fights (5,12's ATTACK; the side antechamber at 3,0 after the peephole: Combat's), the
-acolytes' rooms (events 17-19: no plain square beside them), the lift's menu on a later visit, the levels 1-9
-(blocks 49, 50), the hole's area (64) past its first page.
+acolytes' rooms (events 17-19: no plain square beside them), the levels 1-9 past level 1's arrival (blocks 49, 50),
+the hole's area (64) past its first page.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 

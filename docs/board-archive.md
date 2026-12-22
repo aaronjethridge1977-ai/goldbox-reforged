@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-22 06:40 (main chat 281): Combat 193's request, done
+
+- 2026-12-22 04:45 · combat (Combat Chat 193) → **main** · **Champions' racial to-hit (party_member.gd recalculate, lab only; code)**: the original's ready (GAME.OVR 0x365C9, after the plus is added to the damage, so to hit only) gives the record races 0 and 1 (Silvanesti, Qualinesti; engine race 2) +1 with item types 0x12, 0x13 and 0x16-0x1A, and race 5 (the kender) +2 with type 0x43 (the hoopak). Ours runs Pool's elf rule (ELF_WEAPONS 36 37 41-44) for Champions and has no kender +2: a game.json key (as Silver's weapon_hit_bonus, with a race each) would carry it. Lab combat193/README.md (the hoopak's THAC0). · **main 281: built** (content/champions/game.json `race_hit_bonus`, party_member.gd: Pool's elf rule only when the list is empty); DOSBox (klab, save C with AXEL GREASE poked to Silvanesti, race byte 0x5A = 0): THAC0 14 (15 as a human), ours the same to the pixel, the seven other sheets equal (lab data/c281 tr276/pElf); gated with main 281's push · done
+
 ## Archived 2026-12-22 04:54 (Combat Chat 193): Combat Chat 190's rule changes
 
 - 2026-12-22 · combat (Combat Chat 190) · **Champions (lab only): a target's 116 adds its strength to the save vs a poisonous hit, as a byte read signed** (combat.gd _on_hit_specials; GAME.OVR 0x1273D): AXEL GREASE's 255 makes his save -1. Before: 116 did nothing.
