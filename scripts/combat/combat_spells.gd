@@ -1578,8 +1578,17 @@ func cast(i: int, id: int, cell: Vector2i, picked: Array[int], item: GameItem = 
 		c.message.emit("%s IS SILENCED" % m.name)
 		item_in_use = false
 		return
-	if not announced:
-		c.message.emit(("%s USES %s" % [m.name, item.name.to_upper()]) if item != null else "%s CASTS A SPELL" % m.name)
+	if not announced and item != null:
+		# The computer's item (AUTO or a monster) goes through the player's own routine (Talonius' Pool v1.3 magic.pas
+		# UseItem -> UseItemSpell with no announce, combatai.pas SelectItemToUse, read only): "<NAME> USES AN ITEM",
+		# ITEM:<the item's name> on row 23 (the screen's "ITEM: " line), a pause, no SPELL: line. DOSBox (Combat Chat
+		# 195, Champions, the Player's p409 save o18_door_2_7_buffed, the draconians on AUTO: lab combat195/r2/kw_4.png
+		# and kw_54.png, two of MOONSHINE's turns): MOONSHINE / USES AN ITEM, ITEM:WAND. Ours said MOONSHINE USES WAND,
+		# SPELL: LIGHTNING BOLT.
+		c.message.emit("%s USES AN ITEM" % m.name)
+		c.message.emit("ITEM: %s" % item.name.to_upper())
+	elif not announced:
+		c.message.emit("%s CASTS A SPELL" % m.name)
 		c.message.emit("SPELL: %s" % table.name_of(id))
 	var targets: Array[int] = []
 	match aim_kind(id):
