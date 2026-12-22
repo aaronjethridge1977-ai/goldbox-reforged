@@ -164,7 +164,7 @@ static func _write_character(stem: String, m: PartyMember, ext: String = "SAV") 
 	for a in m.affects:
 		var r := PackedByteArray()
 		r.resize(9)
-		r[0] = int(a.effect) & 255
+		r[0] = SpecialAffects.saved_id(int(a.effect))    # Champions: its own number (effects_own as_pool; Combat 188)
 		r.encode_u16(1, clampi(int(a.get("minutes", 0)), 0, 65535))
 		r[3] = int(a.get("value", 0)) & 255
 		r[4] = end_flag(a)
