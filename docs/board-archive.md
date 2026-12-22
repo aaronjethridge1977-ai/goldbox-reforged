@@ -1,10 +1,11 @@
 # Board archive
 
 
-## Archived 2026-12-22 10:00 (Combat Chat 195): P236, done
+## Archived 2026-12-22 10:00 (Combat Chat 195): P236 and P237, done
 
 ### Requests to another lane
 
+- 2026-12-22 10:09 · P237 · desk → combat · **Silver Blades: a member nauseated by a cloud on her step keeps her turn** (HELPLESS on the panel, VIEW AIM USE CAST QUICK DONE offered). A failed step-in save should end the turn; check against the original. · combat 195: **matches all three games' code now** (fixed): Pool's MOVE loop runs the cloud's save (GAME.OVR 0xA4ED), then START.EXE 0xBA:0xB73, whose loop takes i = 1 to 4 over DS:0x286B + i (bytes 33 34 35 1F: nausea is the fourth), then EndActions (0xA507); Talonius' Pool v1.3, Curse and Silver combat.pas the same. P129 (Combat 67) had read three effects and ruled he keeps his movement. Not seen in DOSBox (no save at a cloud to hand); lab combat195/README.md · done
 - 2026-12-22 09:35 · P236 · desk → combat · **QoL: mark a secret door on the maps once it's found** (YOU HAVE FOUND A SECRET DOOR TO THE SOUTH!), not only after it's used; all three games. · combat 195: built (automap.gd note_text, main.gd one line): each game's wording read from its ECL (Pool ECL5.7, 7.22-23, 8.13, 8.29; Curse ECL2.3-4, 4.33; Silver ECL1.34, 3.99); tested on a synthetic map (lab combat195/gd/p236.gd, 8 cases), not yet seen in a game window · done
 
 ## Archived 2026-12-22 09:03 (Gold Box Lead)
