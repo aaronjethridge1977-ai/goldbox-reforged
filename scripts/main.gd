@@ -6576,6 +6576,8 @@ func _place_line() -> String:
 			_status_held = _vm.place_drawn.get("status", [])
 		else:
 			_vm.place_drawn = {}
+	if _status_held.is_empty() and _step_line_held():
+		_status_held = _vm.step_drawn["status"]
 	var line: String
 	if hide:
 		# Where an area's script sets 0x49FB (Valjevo's castle, the pyramid, the graveyard,
@@ -6608,7 +6610,17 @@ func _status_shown_now() -> Array:
 	if not _vm.place_drawn.is_empty() and _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing] \
 			and _vm.place_drawn.has("status"):
 		return _vm.place_drawn["status"]
+	if _step_line_held():
+		return _vm.step_drawn["status"]
 	return [_status_var(0), _status_var(1), _status_var(2)]
+
+
+## Silver Blades: the step's line still stands (EclVM.step_drawn): the party where the step left it and nothing
+## redrawn since; the status cells the step script wrote after it don't show until a redraw (main chat 282).
+func _step_line_held() -> bool:
+	var sd: Dictionary = _vm.step_drawn
+	return not sd.is_empty() and sd["at"] == [_pos.x, _pos.y, _facing] and int(sd["draws"]) == _vm.draws_seen \
+			and not _vm.on_overland
 
 
 ## A status cell (0: x, 1: y, 2: facing) as the place line shows it: as the last refresh CALL drew it while that line

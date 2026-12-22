@@ -481,6 +481,13 @@ The machine is Silver Blades' (*files*: the 22 blocks decode with its table, no 
 - **Blocks:** ECL1: 16 (the overland, PICTURE 121), 17 (the outposts), 18 (a 142-byte router: 0x4C04 once, then
   NEW_ECL 80, 97 or 68), 32-34, 36 (the start: the Inn of the Last Home in Solace, Sir Karl Gaardsen, NEW_ECL 16);
   ECL2: 48-50, 57, 64, 66-68; ECL3: 80-82, 96-99 (*files*: `ecl1_list.txt` ...).
+- **The place line's facing cell** (*seen*, main chat 282 for Combat 194's request; code: game.json `facing_cell`,
+  main.gd `_shown_facing`): the line shows the party's facing moved on by the script cell 0x4CFF (disassembly; ours'
+  0x4AFF), as Silver Blades' status_cells facing, without the square cells (Champions' 0x4AFC-0x4AFE are the moons'
+  day counts). ECL3.82's stairs at 0x811B and 0x8147 set it 1 (those at 0x8173 and 0x819F 0): the stair to SIR LEBAUM
+  shows "0,15 S" with the party facing E. DOSBox (klab, the Player's p408 save `o17_doorstep_3_5E` at 3,5 E): one step
+  E, the page shows 0,15 S with the party byte DS:0x6D87 at 2 (E) and 0x4CFF 1; at 3,5 E 0x4CFF poked 1, 2, 3, then
+  ENCAMP: "3,5 S", "W", "N" (lab data/c282/krynn/klab/tr282). Ours at the page after: 0,15 S.
 
 ## 5. Rules
 
