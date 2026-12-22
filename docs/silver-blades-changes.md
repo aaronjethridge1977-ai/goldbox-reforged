@@ -1407,6 +1407,50 @@ Combat's), the random answers (the lairs' TALK and WAIT, the dig's gems, the ran
 treasures (the dead adventurer's SEARCH, the pouch, the tomb's chest), the barricade (5,1 is a tunnel end, reached
 only through the tunnels), the levels 9 and B (block 51 by 0x4C70).
 
+## 34. The Dungeon below the hole (65, 66), the stairs back up to 64, the Drider Base (68) (main chat 283, 2026-12-22)
+
+Frames and scripts in the lab's `data/c283/st283/` (README.txt). The original on olab (:91) from save G through the
+lift, the hole (st281 `cases9.txt`) and the stairs down (st282 `casesH6.txt`, `casesH5.txt`); cases by `ev52.py` from
+real neighbours (`nb65.txt`, `nb68.txt`, `nb66.txt` by st281's `nb52.py`); ours by `sbwin.sh` (keys by `mkkeys.py`).
+**The blocks:** ECL2.65 (GEO2 map 65, the square script's 40 events by the byte) and ECL2.66 (map 66, 34 events) are
+the Dungeon's levels below the hole: the mad spirit's riddles hold their stairs (a wrong answer sends the party to the
+Well, NEW_ECL 33; FIGHT brings his warders), the on-move runs the stairs (65: byte 1 facing S up to 64, byte 39 facing
+W down to 66) and six teleport squares. ECL2.68 is the Drider Base (the compound: patrols by room, Sir Deric's rooms,
+the kitchen, the slaves); 64's stairs at 15,7 lead there after the fighter's BE FRIENDLY / join page.
+
+1. **Equal** (*seen*; every frame the same pixels but the pictures' animation frames, our automap and the clock beside
+   it, rows 9 and 14-15): **65** the laughter (stairs down to the north), the moan, the deathly silence, the stairs'
+   lines, the umber hulks (LEAVE), the mage (ATTACK: he vanishes, journal 62), the driders' loot (FLEE), the
+   gyno-sphinx (FLEE; PARLAY: 20 PERCENT OF YOUR MONEY, LEAVE), the medusae and ettins' encounter menu (FLEE), four
+   riddles answered (the madman, ANSWER, the page, the word typed: THE IMAGE DISPERSES ..., the stairs' line); **the
+   stairs back up to 64** (1,10 S): 64's arrival puts the madman's ANSWER / FIGHT before the stairs at 12,0, its riddle
+   answered: YOU SEE STAIRS UP TO THE NORTH.; **68** (by 64's stairs, NO to the fighter): the small empty cell, the
+   plump humanoids (journal 58), the slaves (journal 70), the officer's quarters, the kitchen (RETREAT; INTERRUPT: the
+   cook's page), the skeleton on the gems (RETREAT); **66** (by 65's stairs at 13,9 W): the stairs' lines, the cold
+   corridor, the soft and strange noises, the tunnel to the ice, the umber hulks and the pyro-hydras (FLEE), the purple
+   worm in the door (the page, FLEE), the fleeing giants (LET THEM PASS), the purple worms' chamber (FLEE), the hydra's
+   gate (the madman's page, NO). 94 frames (65, 64, 68) and 31 (66).
+2. **A second look** (Methods 10): the mage at 3,10 showed nothing in the original's first run right after the umber
+   hulks' LEAVE (ours showed his page); a second boot fired him in both orders (`op/f60`, `g60`, `i60`): a lab
+   artefact, not a difference. The pyro-hydras' square at 1,8 (65) fires in neither without the Amulet's flag (0x4C53).
+3. **The test build** (section 19 item 5): `test.blocks` + 64, 65, 66, 68 (card "to the Dungeon below the Mines").
+   areas.json: 2:64-2:66 The Dungeon, 2:68 The Drider Base (P218; unconfirmed).
+4. **Levels 9 and B by the lift** (*seen*, code change, Silver only in effect): from the temple level the lift's 9
+   without 0x4C70 set: THE WHEEL LIFT STOPS ABRUPTLY ... BLOCKING THE NINTH LEVEL., then YOU HAVE REACHED LEVEL 8.
+   (ECL2.48 9ABC, block 50); from level 8 with 0x4C70 poked 1: 9, YOU HAVE REACHED LEVEL 9. (block 51, 0x4C05 0);
+   from level 9: B (the letter takes the word), YOU HAVE REACHED LEVEL 10. (0x4C05 1); the dig spots on levels 10 and 9
+   (NO). **Once the level's page is done the original's line still shows the square drawn at the step onto the lift
+   ("50,50 W", "51,50 E"); ours showed the cells as the new block's arrival left them (49,50, 50,50):** ours took the
+   arrival's square script for a step and drew its cells (NewEclDone runs it without the walking loop's redraw). Ours
+   now keeps the step's line through a script's NEW_ECL (ecl_vm.gd `arrival_keeps_line`, main.gd `_init_and_arrive`;
+   only games with status cells show a difference). After: the 22 frames (`oursL2`) equal; chat 282's levels 5-8
+   (keysB), the hole (keysH) and this section's 65/64/68 and 66 runs as before. Level 9's and 10's own step events
+   (ECL2.51's tables by 0x4C05 0 and 1: the lairs, the canary's tainted air, the minotaurs' cavern) not taken.
+
+Not taken: the fights (the patrols, the medusae, the warders, the giants, the driders, the guards: Combat's), the
+traps behind the images (a thief's random find, then a pit and a fight), the squares with no plain neighbour (65's
+gyno-sphinx cell, 66's blind mage and cells, 68's slave pen), the secret word (66) and the treasures.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
