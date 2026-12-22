@@ -1945,6 +1945,11 @@ var _blank_at := []    # where the party stood when the view went blank after a 
 var _stale_view := []
 var _stale_at := []
 var _stale_line_done := false   # the place line already shows the real square (SEARCH, Home/End: main chat 111)
+## Silver Blades: the status cells as the place line showed them when the script's move began (main chat 278, DOSBox,
+## ECL1.32's old red dragon at zone 9's 7,15: the step script's CALL printed 43,34 N, the step then counted 4AFE down
+## to 33 and the event's script moved the party to 13,12 with no redraw: the page keeps "43,34 N"; ours showed the
+## live 43,33). [] in the other games (see _status_shown_now).
+var _stale_status := []
 ## Chat 119 (DOSBox, 4:2 4,0 N north through the map's edge into Podol Plaza at 4,15 N, and back south): a step through
 ## the edge draws the new area's view but not the place line, which keeps the square left and the time as they stood
 ## ("4,0 N 10:56") through the arrival's on-move menu (THE PLAZA AHEAD ..., after the choice too) until a step, a turn
@@ -3044,6 +3049,7 @@ func _finish_move(direction: int) -> void:
 			_vm.step_next = true
 			_vm.walk_menu_next = true
 			_pic_drawn = true     # chat 163: the walking loop sets it after the step, before the square's event
+			_view_redrawn_after_move()
 			_vm.start(1)
 			if _vm.text == "" and not _vm.text_changed:
 				_vm.text = keep
@@ -3086,6 +3092,7 @@ func _event_after_refused_step() -> void:
 	_vm.clear_output()
 	_vm.walk_menu_next = true
 	_pic_drawn = true     # chat 163: a refused step too (the walking loop's pass)
+	_view_redrawn_after_move()
 	_vm.start(1)
 	_after_vm()
 
@@ -3113,8 +3120,21 @@ func _step_into(next: Vector2i) -> void:
 		# the square's event (Talonius' Pool v1.3, Curse and Silver Blades eclvm.pas GameLoop, read only); ours set it
 		# only for a refused step or a script's move.
 		_pic_drawn = true
+		_view_redrawn_after_move()
 		_vm.start(1)
 		_after_vm()
+
+
+## Main chat 278 (DOSBox, Silver Blades' ruins, ECL1.32: a step through zone 9's door to 8,15 in zone 3, the dusty
+## bier's page): the step script CALLs the refresh with the old zone's sky cell and sets the new zone's (A069: 0x49FE
+## from the zone's table) after it; the original's page shows the new zone's green sky, ours the old red until the
+## page's own refresh. The walking loop redraws the 3D view after the move script and the move, before the square's
+## event (GameLoop: ResolveMovement, DisplayMapView, then the event; Talonius' Pool v1.3, Curse and Silver Blades
+## eclvm.pas, read only), and DisplayMapView reads the sky cells as they stand; the place line isn't part of it and
+## keeps what the CALL printed (EclVM.place_drawn). So the view's sky goes live here; an arrival's init and on-move
+## (NewEclDone: no redraw between them and the event) keep the CALL's sky (chat 121).
+func _view_redrawn_after_move() -> void:
+	_vm.place_drawn.erase("sky")
 
 
 var _synced := Vector3i(-1, -1, -1)   # x, y, direction last written to the VM
@@ -3401,6 +3421,7 @@ func _adopt_position_from_vm() -> void:
 		_jump_next = false
 		if _stale_view.is_empty():
 			_stale_view = [_pos, _facing]
+			_stale_status = _status_shown_now()
 			_stale_line_done = false
 		if moved:
 			_pos = target
@@ -6493,9 +6514,11 @@ func _place_line() -> String:
 		# The square the original still shows (see _stale_view).
 		var sp: Vector2i = _stale_view[0]
 		var sf := int(_stale_view[1])
-		if hide:
-			return "%s %s" % [_shown_facing(sf), GameClock.text(_vm)]
-		return "%s %s %s" % [_shown_square(sp), _shown_facing(sf), GameClock.text(_vm)]
+		_status_held = _stale_status
+		var stale_line := "%s %s" % [_shown_facing(sf), GameClock.text(_vm)] if hide \
+				else "%s %s %s" % [_shown_square(sp), _shown_facing(sf), GameClock.text(_vm)]
+		_status_held = []
+		return stale_line
 	if not _place_left.is_empty():
 		# The line as it stood when the step left the last area's map (see _place_left).
 		if _place_left[1] == [_pos, _facing, _map_index] and _vm.place_drawn.is_empty():
@@ -6533,6 +6556,17 @@ func _place_line() -> String:
 ## ours showed "E 18:23"). Pool and Curse: the party's square and facing.
 func _status_cells() -> Dictionary:
 	return GameData.game().get("status_cells", {})
+
+
+## The status cells the place line shows now (Silver Blades): the refresh CALL's while its line stands, else the cells
+## as they are; [] in a game without them.
+func _status_shown_now() -> Array:
+	if _status_cells().is_empty():
+		return []
+	if not _vm.place_drawn.is_empty() and _vm.place_drawn["at"] == [_pos.x, _pos.y, _facing] \
+			and _vm.place_drawn.has("status"):
+		return _vm.place_drawn["status"]
+	return [_status_var(0), _status_var(1), _status_var(2)]
 
 
 ## A status cell (0: x, 1: y, 2: facing) as the place line shows it: as the last refresh CALL drew it while that line
