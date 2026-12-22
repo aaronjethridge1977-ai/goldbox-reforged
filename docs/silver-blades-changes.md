@@ -1120,6 +1120,20 @@ Lab `data/c267/st267/`.
   creature gets 0x80 for the fight (with the party, computer-run). Ours on the same poked save (`st272/sbwin.sh`, field
   log `st272/ours/win.log`): the six TOWNSMEN on team 0. The king's guard (ECL3.81) is past the Lead's scope: not seen.
 
+## 26. The LOCKED menu's keys (main chat 276, 2026-12-21; main 275's known difference)
+
+- **The only locked door in the Lead's scope:** GEO1's maps hold door type 2 or 3 nowhere in blocks 16, 32 and 33;
+  block 34 (the headquarters) has one, 8,7's south side.
+- **DOSBox** (olab, Jeremy's save B poked: the save's block word 0x1E5 and map id 0x18B to 34, the square 0x1401 to
+  8,7 S; lab `data/c276/st276/pHQ`, frames `st270/op/hq*`): LOCKED. BASH KNOCK EXIT with BASH lit; **Enter took the
+  lit word** (BASH: through to 8,8, A SHRIEKING ALARM GOES OFF!, hqe3); Right lit KNOCK and Enter went through (hqr3,
+  hqr4); 6 lit KNOCK, 4 BASH, Left from BASH lit EXIT and Enter stayed on 8,7 (hq23-hq26, the second run); **comma and
+  period did nothing** (hqc3, hqc4 equal to hqc2 to the pixel). As Champions' (main chat 275).
+- **Built:** game.json `menus.door_menu_lit` (main.gd's door menu keys, Champions'). Ours on the same save (`st276/
+  sbwin.sh`): Right, comma, Enter: through to 8,8 with the alarm (`st276/ours/d.png`). The poked save keeps the town's
+  wall sets in its cache (0x1408), so ours draws the town's walls there and the original the headquarters': the poke's,
+  not a difference (a save made in the headquarters holds its own).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
