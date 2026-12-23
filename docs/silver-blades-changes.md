@@ -1494,6 +1494,48 @@ guards, the dragons: Combat's), the random encounters on byte 0, the doors' BASH
 pouch, 82's other events (the remorhaz at the teleporter, the hydras, the encounter menu, Oswulf with his staff), 96
 (66's ice stairs by 0x4AC2) and the castle past 82.
 
+## 36. The castle's approach finished (82), the castle's first level (96) (main chat 285, 2026-12-22)
+
+Frames and scripts in the lab's `data/c285/st285/` (README.txt). The original on olab (:91) from save G as section 35
+(`way82.sh`: the madman's pages answered, then MOVE before `s65`: out of MOVE mode Up moves the party list's cursor, the
+selected member's line then differs in every frame, a lab artefact) and, for 96, `way66.sh` then 66's ice stairs at
+12,13 facing S with 0x4CC2 poked to 1 (byte 20: NEW_ECL 96, arrival 15,9 W; `g96.txt`). Cases by `ev52.py` from real
+neighbours (`nb96.txt`); ours by `sbwin285.sh` (st279's on a free display: Combat held :92), keys by `st283/mkkeys.py`
+with the hand keys added. **Both blocks' step script is the block's second entry** (the listing's "on search"): LOOK
+and a step run it alike; it reads the square's byte, the facing (C04D) and the flags.
+
+1. **82, equal** (*seen*; the pictures' animation frames, our automap and its clock, rows 14-15 aside): the remorhaz at
+   the teleporter (A TELEPORTER IS GUARDED BY THREE REMORHAZ. ATTACK / LEAVE; LEAVE puts the party back a square; again:
+   THE REMORHAZ ARE STILL HERE.; ATTACK: YOU BACK UP TO MAKE ROOM FOR THE BATTLE., the place line one back, then the
+   fight); **the hydras** (byte 35 at 1,14 fires only facing other than W, and the only way in from the east faces W:
+   the party comes facing E by the tunnel fold from 14,8 (on-move tables 0x9C4F / 0x9BF7: byte 22 -> 1,14, level 0),
+   CLOUD GIANTS AND WHITE DRAGONS ARE STANDING WATCH OVER SEVERAL HYDRAS ... ATTACK / FLEE; FLEE back to 14,8); the
+   fighters' encounter menu (byte 33: COMBAT WAIT FLEE PARLAY at once; WAIT, PARLAY to 'LEAVE OR BE DESTROYED.' LEAVE /
+   ATTACK, LEAVE to 14,6; FLEE to 14,6; met again: 'YOU HAVE DONE A FOOLISH THING. NOW FACE THE CONSEQUENCES.' and the
+   castle guards' fight); **Oswulf's spirit with the staff** (0x4C86 1: A SPIRIT RISES FROM THE GROUND TO MEET YOU.,
+   THE STAFF GLOWS ..., HE CONTINUES  AND YOU RECORD IT AS JOURNAL ENTRY 56., his weapons, EACH CHARACTER RECEIVES 666
+   EXPERIENCE POINTS., the treasure: SILVER SHIELD +5, SILVER LONG SWORD +5; THERE IS STILL TREASURE LEFT ... NO).
+   The remorhaz' picture (41) cycles three frames at the menu in both (six grabs of the original, eight of ours): a
+   single frame's phase is timing. Fights compared to their first page only (Combat's).
+2. **96, equal** (*seen*, 82 frames): the entryway (YOU HAVE ENTERED A HUGE ENTRYWAY ...), the iron face, the levers
+   (A SMALL LEVER ... DO YOU PULL IT? YES / NO), the disorientation squares (8 and 9 swap the party across the level),
+   the coal room, the giant armour, the garbage pit, the food store, the ovens; **the turning alcoves** (AS YOU ENTER
+   THIS ALCOVE ... WAIT / FLEE; WAIT turns it: THE SHAKING ... THE DWARF REALIZES THAT THE ALCOVE HAS ROTATED., then
+   the room by the column: the laughter, Bane's iconography, the rutabagas, the haunches, the iron, the statues); the
+   gateway (YES / NO); **the dwarf at the forge** (three pages, HELP / KILL HIM / LEAVE; HELP: the forge lit, JOURNAL
+   ENTRY 64, YOU TIRE OF HIS CHATTER AND MOVE ON.; LEAVE puts the party back); the cleric (SPEAK: JOURNAL ENTRY 67;
+   IGNORE: HE WANDERS INTO A WALL ...); the traps' YOU HAVE DISCOVERED A TRAP! DISARM / SPRING / LEAVE. The traps are
+   found when RANDOM 99 is under the party's best find-traps skill (PARTY_CHECK window 0xA7; DURGIN's record byte 80):
+   the original found four of four, ours one of two and sprang the second (SCIMITARS SLICE OUT FROM THE WALLS.): dice,
+   a lab artefact; the cases after it were taken again (the dwarf's HELP, ours96h).
+3. **The test build**: `test.blocks` + 96 (82's gates with the staff, or 66's stairs once 0x4CC2 is set); 97 (the
+   stairs up) and the gateway's 33 still stop. areas.json 3:96 The Castle (P218; unconfirmed).
+
+Not taken: the fights (82's remorhaz, hydras, guards, cloud giants and dragons; 96's medusae, patrols, driders, priests,
+basilisks: Combat's), 96's medusa with the scroll (byte 0, 21% a step: SIGN WITHOUT READING robs the party and sends it
+to 64), the traps' DISARM and SPRING (dice), the stairway's Vala page (no VALA in save G's party), the alcoves' way back
+from the rooms (bytes 4 and 5), the arrival from 82's gates; 97-99 (the castle's upper levels).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
