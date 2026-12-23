@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 491 (2026-12-22): F4, the great hall's flaming guardians, won by hand, no deaths; AXEL cured; slot G (context-limited)
+
+- Lab `~/gbr/player_lab/p491` (p490's). New: `party.sh` (AIM, PREV: lists foes only; allies are not in the aim list:
+  **read a member's HP by MANUAL aim with the cursor on him**, or on his own turn). Boot H, N, E onto 1,30: F4.
+  Field this time: all nine in a diagonal knot at range 12-18 (not one elemental ahead as in 490).
+- **Won by hand, no deaths: 10,435 XP each, 4 jewellery (taken).** Round 1: SIR, AXEL GUARD; LUNA's storm (delayed) by
+  MANUAL one below the first minion: 5 hit for 9; MOONSHINE's on the knot's centre: minion killed, elemental 17.
+  Rounds 2-4: MMs on elementals (19-23), AXEL's lance 12-19 (it reaches range 2), SIR on a minion: elementals and minions
+  dead by round 4. Rounds 4-7: four Ice Storms on pairs of fireshadows, **each aimed by MANUAL at the square between two
+  of them and 4 columns clear of AXEL** (12-22 each; one missed one of a pair). BOO moved beside AXEL in round 4 and
+  CSW'd him at 101 (113) in round 6. The last fireshadows keep range 2 and IMMOLATE; fighters had to step in (keypad from
+  the menu, then `g`); CONTINUE BATTLE? NO when the last went down.
+- **Green fire (*seen*):** AXEL from round 5 (1-4 a round; 117 -> 74 at the end with one CSW); never below 60. FIX in
+  camp at once: 124/124, STATUS OKAY (3:29 AM). **Slot G = 1,30 after F4, camped, AXEL cured** (`p491/saves/dq_G_f4won491.QSV`).
+  Not yet rested: the casters spent all their Ice Storms. **Seen:** a cleric's cure BEGINS CASTING with no aim; the aim comes
+  when it goes off (MANUAL onto the member). MOONSHINE's storm was a delayed cast this time (in 490 it went off at once).
+- No difference; no code change. DOSBox :96 pid 3243845 left at the camp menu.
+
 ## Player 490 (2026-12-22): F4, the great hall's flaming guardians, by hand: all foes down but AXEL dead of green fire (loss 1; context-limited)
 
 - Lab `~/gbr/player_lab/p490` (p489's). Boot H (0,31 N), N, E onto 1,30: F4. Field: one elemental at range 7, the rest
