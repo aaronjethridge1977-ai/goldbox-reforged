@@ -69,7 +69,8 @@ def to_camp():
 
 def lit_member(t):
 	for y, s, runs in t:
-		if 32 <= y <= 72 and any(r[2] == 0x55FFFF for r in runs): return (y - 32) // 8
+		if 32 <= y <= 72 and any(r[2] == 0x55FFFF and r[0] < 33 for r in runs): return (y - 32) // 8   # the name's
+			# columns: full HP shows cyan on every row (seen, Rematch 13, rm1 :98)
 	return None
 
 
