@@ -88,10 +88,25 @@ names from GAME.OVR 0x1152E, entries 0x12770). **CAST's page** (cs1 / ours e1: 0
 its count (SLEEP (2), STINKING CLOUD (3)), the lit spell inverse from column 3, CAST straight after `CHOOSE SPELL:`
 (`cast_list_inverse`, `cast_menu_col` 13). **AIM** (a2 / ours h1: rows 23-24 equal): `AIM: NEXT`, one column after the
 colon (`fight_menu.aim_gap` 1); the panel as Pool's (name yellow, HITPOINTS, AC, no weapon line for a monster).
+**A spell's AIM** (MOONSHINE's STINKING CLOUD, BOO BEGONE's CURE SERIOUS WOUNDS; n3, q3): the aim starts on the
+caster, TARGET offered, the panel the aimed figure's without the CASTS A SPELL line (`fight_menu.aim_clears_message`;
+Talonius' Pools magic.pas, read only, prints that line before the aim: whether DKK shows it for a moment is not seen,
+the cast ran faster than the key grabs). **ABORT SPELL** (Esc or EXIT at a spell's aim; n4, q4, q7, q9):
+`SPELL:<name>` kept on row 23, `ABORT SPELL` magenta with no question mark, YES straight after it (column 11) and lit
+whichever AIM word was lit; YES ends the turn (n7); NO goes back to AIM with PREV lit (q5, q8: the shared light)
+(`fight_menu.abort`). Ours (seed 4, the original's aim cycle): equal outside the field. **SPECIAL** heads a level-0
+spell (BOO BEGONE's SILENCE 15' RADIUS, n8; `spell_level_zero`; CharacterSheet.level_word for every spell list): ours
+e10 vs n8 0 pixels. **The effect ids** (`effects_own`, lab combat211/fx): DKK's handler table, DS:0xBE7E + 4 x id
+(GAME.OVR 0x1E50D, six slots patched at 0x2F255), compared by normalized code with Champions' same ids: 69 are
+Champions' (its reading kept, base 0x300), the other 52 held as 0x400 + id with no rule. Before, every id ran as
+Pool's: the SKEL WARRIOR's 103 TURNED GASEOUS AND ESCAPED as Pool's vampire. Not compared: the condition lists; ids
+15, 22, 30, 39, 73, 110, 117 are close to Champions' (0.7-0.85) and wait for a reading.
 (Correction: commit ac10a8dd's message called CAST and AIM equal from frames a sh.py grab had overwritten; the frames
 above were taken again.)
-Next on the main path: casting compared (STINKING CLOUD in the first fight), then the first town (DKK's first map
-walkable, compared in DOSBox).
+**After the fight** (DOSBox, every member on QUICK: won, AXEL GREASE and MOONSHINE at 0 HP): the keep's 3D view at
+6,9 S 05:35, MANY ARE IN AGONY. HELP WITH HEALING? YES NO (lab combat211/y1.png; the original left there for the
+next run). Next on the main path: ours to that question and past it (the first town walkable, compared in DOSBox);
+the spell's cast itself (its lines and pictures) with a film (ffmpeg on :90), the key grabs being too slow.
 Not yet: the .WIZ's slots (4 x 8 from 0xBC: not read), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
 can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the foes' turns and pictures compared
 (they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), which wall set
