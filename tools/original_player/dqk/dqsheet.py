@@ -412,6 +412,12 @@ class Plan:
 				continue
 			else:
 				keep = [x for x in (sword, shield) if x is not None]
+			for f, need in immune_plus(self.foes or []):
+				w = [x for x in keep if slot(x) == 0 and melee(x)]
+				if w and plus(w[0]) < need and lance and max(plus(r) for r in lance) >= need:
+					self.add('info', c, None, '%s: %s can\'t hurt %s (weapons under +%d); the Footman\'s Dragonlance '
+						'(+%d) can: a choice for the Lead (the rule keeps sword and board)' % (c['name'], nm(w[0]), f, need,
+						max(plus(r) for r in lance)))
 			for x in [x for x in self.ready(c) if (slot(x) == 0 and melee(x) or slot(x) == 1) and x not in keep]:
 				self.do(c, x, False, why)
 			for x in keep:
@@ -482,6 +488,24 @@ def dragons(foes):
 		r = dqmon.row(ks[0])
 		if any(x['what'].startswith('breathes') or 'dragon fear' in x['what'] for x in r.get('effects', [])):
 			out.append(dqmon.name(dqmon.records()[ks[0]]))
+	return sorted(set(out))
+
+
+def immune_plus(foes):
+	"""[(foe name, the weapon plus it needs)] for the foes immune to weapons under +N (dqmon.py's immunities)."""
+	import dqmon
+	out = []
+	for f in foes:
+		ks = dqmon.find(f.replace('_', ' ').strip())
+		if not ks:
+			continue
+		r = dqmon.row(ks[0])
+		for x in r.get('immune', []):
+			m = re.search(r'under \+(\d)', x)
+			if m:
+				out.append((r['name'], int(m.group(1))))
+			elif 'without a plus' in x:
+				out.append((r['name'], 1))
 	return sorted(set(out))
 
 
