@@ -1523,6 +1523,20 @@ func _unhandled_input(event: InputEvent) -> void:
 					else:
 						_vm.selected = 0
 					_vm.list_lit = _vm.selected
+			elif bool(GameData.game().get("menus", {}).get("press_steps_member", false)) and not _vm.menu_vertical \
+					and _vm._menu_kind not in ["who", "yes_no"] and not _party.is_empty() \
+					and (key in [KEY_UP, KEY_DOWN] or (_vm.menu.size() == 1 and key in [KEY_LEFT, KEY_RIGHT])):
+				# Death Knights (game.json menus press_steps_member; Combat 213; Talonius' Pools of Darkness eclvm.pas
+				# EclContinuePrompt and EclHMenu run MenuHorizontalCharacterSelect, EclYesNo YesNoMenu, read only): at a
+				# script's PRESS BUTTON OR ENTER TO CONTINUE and its menus Up lights the member before, Down the next, the
+				# prompt kept; YES NO leaves the light. DOSBox (:90, lab combat213): 9,4's A PLAIN HOME., BOO BEGONE lit, Up
+				# BAND AIDA, Up AXEL GREASE, Down, Down BOO again (o_u4-o_u8); the bank's YES NO, Up and Down kept BOO
+				# (o_u1-o_u3); the inn's GODS SPEED YOU BACK. had moved MOONSHINE to BOO with Right then Up (o_i1, o_r1):
+				# Right left it. Ours lit the first.
+				if key in [KEY_UP, KEY_DOWN]:
+					var at := clampi(_vm.selected, 0, _party.size() - 1)
+					_vm.selected = posmod(at + (1 if key == KEY_DOWN else -1), _party.size())
+					_vm.list_lit = _vm.selected
 			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and not _party.is_empty() \
 					and key in MENU_FIRST_MEMBER_KEYS + [KEY_HOME, KEY_END]:
 				# Main chat 260, Silver Blades (Talonius' Silver Blades eclmenu.pas MenuHorizontalCharacterSelect and
@@ -2458,6 +2472,8 @@ func _wall_slots_reset() -> void:
 ## the party's square at 0x3201 (x, y, facing x2), and from 0x3209 the character file names
 ## (a length byte and 40 bytes each).
 func load_original_save(letter: String) -> bool:
+	_vault_letter = letter.to_upper()
+	_vault_dirty = false     # Death Knights: a load reads the slot's vault again (Pools' LoadVault, read only)
 	var saves := GameData.save_folder(_game_path)     # the game's save folder (main chat 204, P165: GOG's Curse C:\SAVE\)
 	var path := saves.path_join(GameData.save_file(letter))
 	var s := GameData.read_bytes(path)
@@ -5121,19 +5137,40 @@ func _after_fight(defeated: Array, won_text: String, field_items: Array[GameItem
 ## file (game.json vault file) read into the spoils, seven 32-bit coin totals then the 67-byte items (a bundle's contents
 ## after it), none when there's no file; Combat's vault screen over the script's picture; written back whole at EXIT.
 var _vault_spoils: Spoils = null
+## Death Knights (game.json vault file "VAULT%s.DAT", temp_file, coins, item_size; Combat 213; Talonius' Pools of Darkness
+## saveload.pas LoadVault / WriteVaultFile, read only; DOSBox: the outpost's bank, SAVE\\TMPVAULT.DAT 75 bytes after a
+## deposit): the loaded slot's file until the vault is first written, the temp file after; its coin totals are the
+## money kinds `coins` (three: steel, gems, jewelry), then items of item_size bytes. Silver Blades: VAULT.DAT, seven coins.
+var _vault_letter := "A"
+var _vault_dirty := false
 
 
-func _vault_path() -> String:
-	return GameData.save_folder(_game_path).path_join(String(GameData.game().get("vault", {}).get("file", "VAULT.DAT")))
+func _vault_path(writing := false) -> String:
+	var v: Dictionary = GameData.game().get("vault", {})
+	var name := String(v.get("file", "VAULT.DAT"))
+	if v.has("temp_file") and (writing or _vault_dirty):
+		name = String(v.temp_file)
+	elif name.contains("%s"):
+		name = name % _vault_letter
+	return GameData.save_folder(_game_path).path_join(name)
+
+
+func _vault_coins() -> Array:
+	return GameData.game().get("vault", {}).get("coins", [0, 1, 2, 3, 4, 5, 6])
+
+
+func _vault_item_size() -> int:
+	return int(GameData.game().get("vault", {}).get("item_size", RecordMap.item_size()))
 
 
 func _open_vault() -> void:
 	var sp := Spoils.new()
 	var d := GameData.read_bytes(_vault_path()) if GameData.exists(_vault_path()) else PackedByteArray()
-	if d.size() >= 28:
-		for k in 7:
-			sp.money[k] = d.decode_s32(k * 4)
-		sp.items = GameItem.list_from(d.slice(28), RecordMap.item_size())
+	var coins := _vault_coins()
+	if d.size() >= coins.size() * 4:
+		for k in coins.size():
+			sp.money[int(coins[k])] = d.decode_s32(k * 4)
+		sp.items = GameItem.list_from(d.slice(coins.size() * 4), _vault_item_size())
 		for it in sp.items:
 			it.name = ItemNames.shared(_game_path).name_of(it)
 	_vault_spoils = sp
@@ -5142,26 +5179,31 @@ func _open_vault() -> void:
 	_treasure.picture = _event_image if _event_image != null else _event_picture(255, 1)
 	_sync_shell()
 	# The place line with SEARCH as the shops' (DOSBox main chat 256: "7,9 S 12:58 SEARCH" under the vault's picture).
-	_treasure.open_vault(sp, _party, _place_line() + (" SEARCH" if _searching else ""))
+	# Death Knights' vault keeps the lit member (Pools' PoolVault: GDVars.currentChar, read only; DOSBox, the bank:
+	# BOO BEGONE lit before YES and in the vault, lab combat213 o_bk1, o_bk2); Silver Blades' opens on the first, as before.
+	var who := _vm.selected if bool(GameData.game().get("vault", {}).get("deposit_words", false)) else 0
+	_treasure.open_vault(sp, _party, _place_line() + (" SEARCH" if _searching else ""), who)
 
 
 func _close_vault() -> void:
 	var sp := _vault_spoils
 	_vault_spoils = null
 	var out := PackedByteArray()
-	out.resize(28)
-	for k in 7:
-		out.encode_s32(k * 4, sp.money[k])
-	var stride := RecordMap.item_size()
+	var coins := _vault_coins()
+	out.resize(coins.size() * 4)
+	for k in coins.size():
+		out.encode_s32(k * 4, sp.money[int(coins[k])])
+	var stride := _vault_item_size()
 	for it in sp.items:
 		var r := it.to_record().slice(0, GameItem.SIZE)
 		r.resize(stride)
 		out.append_array(r)
 		out.append_array(it.get_meta(GameItem.BUNDLE_META, PackedByteArray()))
-	var f := FileAccess.open(GameData.real_path(_vault_path()), FileAccess.WRITE)
+	var f := FileAccess.open(GameData.real_path(_vault_path(true)), FileAccess.WRITE)
 	if f != null:
 		f.store_buffer(out)
 		f.close()
+		_vault_dirty = true
 	for m in _party:
 		m.recalculate(_types)
 	if _treasure._who >= 0 and _treasure._who < _party.size():

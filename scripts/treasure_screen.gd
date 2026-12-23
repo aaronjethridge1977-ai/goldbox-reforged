@@ -127,6 +127,9 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 		# VIEW's sheet closed: the menu drawn again, lit as the sheet's menu left the shared highlight (main chat 206,
 		# DOSBox: 4.34's pouch, VIEW then E: SHARE lit, EXIT's place on ITEMS TRADE DROP EXIT; ours kept VIEW lit).
 		_sheet.closed.connect(func() -> void:
+			# Death Knights' vault: back from ITEMS with ITEMS lit (DOSBox, lab combat213 o_v9.png).
+			if _vault_words() and _sheet.items_only:
+				_pick = maxi(_menu().find("ITEMS"), 0)
 			if visible:
 				_refresh())
 	visible = true
@@ -135,11 +138,131 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 
 ## The vault (above): main reads VAULT.DAT into `spoils` and writes it back from them when `closed` comes. `place`: the
 ## walk screen's place line, drawn under the picture as the original's vault keeps it.
-func open_vault(spoils: Spoils, party: Array[PartyMember], place := "") -> void:
+func open_vault(spoils: Spoils, party: Array[PartyMember], place := "", who := 0) -> void:
 	open(spoils, party, "", 0)
+	_who = clampi(who, 0, maxi(party.size() - 1, 0))
 	_vault = true
 	_place = place
 	_show_treasure()
+
+
+## Death Knights' vault (game.json vault deposit_words; Combat 213; Talonius' Pools of Darkness vault.pas PoolVault and
+## viewchar.pas DropMoneyMenu, read only; DOSBox, the outpost's bank at 7,5, lab combat213 o_bk2, o_v1-o_v10): VIEW TAKE
+## POOL MONEY ITEMS EXIT, MONEY while the lit member has coins, ITEMS while he has items. MONEY lists his coins in the
+## text window (name at column 1, the count ending at column 18, the lit line inverse), SELECT TYPE OF COIN SELECT EXIT,
+## then HOW MUCH <COIN> WILL YOU DEPOSIT? moves them onto the vault's pile; ITEMS opens the sheet's item page with
+## DEPOSIT (CharacterSheet.vault_pile), its EXIT back here. The caption under the picture (game.json vault caption,
+## START.EXE's length-prefixed string) on row 15.
+func _vault_words() -> bool:
+	return _vault and bool(GameData.game().get("vault", {}).get("deposit_words", false))
+
+
+## The lit member's coin kinds he holds, in the file's order (game.json vault coins).
+func _deposit_kinds() -> Array:
+	var out := []
+	if _who < 0 or _who >= _party.size():
+		return out
+	for c in GameData.game().get("vault", {}).get("coins", []):
+		if int(c) < _party[_who].money.size() and _party[_who].money[int(c)] > 0:
+			out.append(int(c))
+	return out
+
+
+func _open_items_deposit() -> void:
+	_sheet.open(_party, "PARTY", _who)
+	_sheet.no_use = true
+	_sheet.own_look = true
+	_sheet.own_view = picture
+	_sheet.vault_pile = _spoils
+	_sheet.items_only = true
+	_sheet.open_items()
+
+
+func _deposit_key(key: int) -> void:
+	var kinds := _deposit_kinds()
+	var m := _party[_who]
+	if _mode == "deposit_amount":
+		if key >= KEY_0 and key <= KEY_9:
+			_typed = amount_digit(_typed, char(key), m.money[_amount_coin])
+		elif key == KEY_BACKSPACE:
+			_typed = _typed.left(-1)
+		elif key in [KEY_ENTER, KEY_KP_ENTER]:
+			var n := mini(_typed.to_int(), m.money[_amount_coin])
+			m.money[_amount_coin] -= n
+			_spoils.money[_amount_coin] += n
+			m.refresh_load_word()
+			_mode = "deposit"
+			_cursor = mini(_cursor, maxi(_deposit_kinds().size() - 1, 0))
+			if _deposit_kinds().is_empty():
+				_mode = "menu"
+		elif key == KEY_ESCAPE:
+			_mode = "deposit"
+		_refresh()
+		return
+	var items := coin_menu()
+	var choice := ""
+	if key in [KEY_UP, KEY_DOWN, KEY_HOME, KEY_END, KEY_KP_7, KEY_KP_1]:
+		if not kinds.is_empty():
+			_cursor = posmod(_cursor + (1 if key in [KEY_DOWN, KEY_END, KEY_KP_1] else -1), kinds.size())
+	elif key in [KEY_LEFT, KEY_RIGHT]:
+		_pick = posmod(EclVM.menu_lit(items.size()) + (1 if key == KEY_RIGHT else -1), items.size())
+	elif key in [KEY_ENTER, KEY_KP_ENTER]:
+		choice = items[EclVM.menu_lit(items.size())]
+	elif key == KEY_ESCAPE:
+		choice = "EXIT"
+	else:
+		for it in items:
+			if String(it).unicode_at(0) == key:
+				choice = it
+				_pick = items.find(it)
+	if choice == "EXIT":
+		_mode = "menu"
+		_pick = maxi(_menu().find("MONEY"), 0)
+	elif choice != "" and _cursor < kinds.size():
+		_amount_coin = kinds[_cursor]
+		_typed = ""
+		_mode = "deposit_amount"
+	_refresh()
+
+
+func _draw_deposit() -> void:
+	_scr.draw_walk(picture, _party, _who, _place, PackedStringArray(), [], false, false, 0)
+	_vault_caption()
+	var kinds := _deposit_kinds()
+	var m := _party[_who]
+	for i in kinds.size():
+		var c: int = kinds[i]
+		var name: String = PartyMember.coin_names()[c]
+		var count := str(m.money[c])
+		var line := name + " ".repeat(maxi(18 - name.length() - count.length(), 1)) + count
+		if _mode == "deposit" and i == _cursor and GameScreen.inverse_highlight():
+			_scr.text_inverse(1, 17 + i, line)
+		else:
+			_scr.text(1, 17 + i, line, GameScreen.WHITE if _mode == "deposit" and i == _cursor else GameScreen.GREEN)
+	if _mode == "deposit":
+		_scr.text(0, 24, "SELECT TYPE OF COIN", 13)
+		_scr.menu_line(24, coin_menu(), 20, EclVM.menu_lit(coin_menu().size()))
+	else:
+		var ask := "HOW MUCH %s WILL YOU DEPOSIT?" % PartyMember.coin_names()[_amount_coin]
+		_scr.text(0, 24, ask, GameScreen.GREEN)
+		_scr.text(ask.length() + 1, 24, _typed, GameScreen.WHITE)
+	_scr.update()
+
+
+## The vault's caption on row 15 under the picture (game.json vault caption: START.EXE's length-prefixed string).
+func _vault_caption() -> void:
+	var at := String(GameData.game().get("vault", {}).get("caption", ""))
+	if not _vault_words() or at == "":
+		return
+	if _caption == "":
+		var exe := GameData.read_bytes(GameItem.names_path.path_join("START.EXE"))
+		var o := at.hex_to_int()
+		if o > 0 and o < exe.size():
+			_caption = exe.slice(o + 1, mini(o + 1 + exe[o], exe.size())).get_string_from_ascii().to_upper()
+	_scr.text(1, 15, _caption, int(GameData.game().get("vault", {}).get("caption_colour", GameScreen.GREEN)))
+
+
+static var _caption := ""
 
 
 ## The treasure menu (lab, Combat Chat 4): after Tyranthraxus's fight and the frogs', with
@@ -151,6 +274,11 @@ func _menu() -> Array:
 		items.append("TAKE")
 	items.append("POOL")
 	if _vault:
+		if _vault_words() and _who >= 0 and _who < _party.size():
+			if not _deposit_kinds().is_empty():
+				items.append("MONEY")
+			if not _party[_who].items.is_empty():
+				items.append("ITEMS")
 		items.append("EXIT")
 		return items
 	if _spoils == null or _spoils.has_money():
@@ -305,6 +433,11 @@ func _draw_mode() -> void:
 			_scr.update()
 		"menu":
 			_walk(_menu(), PackedStringArray([_detect_line]) if _detect_line != "" else PackedStringArray())
+			if _vault_words():
+				_vault_caption()
+				_scr.update()
+		"deposit", "deposit_amount":
+			_draw_deposit()
 		"take":
 			_walk(TAKE_MENU, PackedStringArray(), "TAKE:")
 		"ask_exit":
@@ -637,6 +770,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			_show_treasure()
 		return
+	if _mode in ["deposit", "deposit_amount"]:
+		_deposit_key(key)
+		return
 	if _mode == "amount":
 		if key >= KEY_0 and key <= KEY_9:
 			_typed = amount_digit(_typed, char(key), _spoils.money[_amount_coin])
@@ -794,6 +930,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				"POOL": _pool()
 				"SHARE": _share()
 				"DETECT": _detect()
+				"MONEY":
+					_mode = "deposit"
+					_cursor = 0
+					_pick = 0
+					_refresh()
+				"ITEMS": _open_items_deposit()
 				"EXIT": _exit()
 		"take":
 			match choice:

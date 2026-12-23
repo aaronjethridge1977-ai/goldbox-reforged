@@ -154,7 +154,7 @@ const WALK_MENU_LEFT := "\u0001WALK"
 ## row24_left while an encounter menu's own line types after its choice (P211): row24_words, row24_lit lit.
 const ENC_MENU_LEFT := "\u0001ENC"
 ## The ops that wait for the text printed before them to type (see _exec).
-const WAITS_FOR_TEXT := ["MENU_HORIZONTAL", "MENU_VERTICAL", "WHO", "ENCOUNTER_MENU", "PARLAY", "INPUT_NUMBER", "INPUT_STRING",
+const WAITS_FOR_TEXT := ["MENU_HORIZONTAL", "MENU_HORIZONTAL_BOX", "MENU_VERTICAL", "WHO", "ENCOUNTER_MENU", "PARLAY", "INPUT_NUMBER", "INPUT_STRING",
 		"WAIT_KEY", "YES_NO"]
 var _enc := {}                   # the ENCOUNTER_MENU's operands while it is open
 var _enc_waited := false
@@ -2001,6 +2001,23 @@ func _shop_by_table(n: int) -> void:
 	state = State.SHOP
 
 
+## A length-prefixed string of START.EXE at a file offset (hex; "" for none), cached by offset.
+static var _exe_strings := {}
+
+
+func _exe_string(at_hex: String) -> String:
+	if at_hex == "" or GameItem.names_path == "":
+		return ""
+	if not _exe_strings.has(at_hex):
+		var exe := GameData.read_bytes(GameItem.names_path.path_join("START.EXE"))
+		var at := at_hex.hex_to_int()
+		var out := ""
+		if at > 0 and at < exe.size():
+			out = exe.slice(at + 1, mini(at + 1 + exe[at], exe.size())).get_string_from_ascii()
+		_exe_strings[at_hex] = out
+	return _exe_strings[at_hex]
+
+
 func _note(message: String) -> void:
 	notes.append(message)
 
@@ -2770,6 +2787,18 @@ func _exec(ins: Dictionary) -> void:
 			# Pool and Curse do. Talonius' Silver Blades eclvm.pas EclHMenu, read only).
 			if bool(GameData.game().get("menus", {}).get("script_menu_first", false)):
 				menu_hl = 0
+			_pause_for_menu(a[0], items)
+		"MENU_HORIZONTAL_BOX":
+			# Death Knights' 0x31 (Combat 213; Talonius' Pools of Darkness eclvm.pas EclHMenu, read only): the game's
+			# own question added to the text window (START.EXE's length-prefixed string at game.json menu_box_prompt,
+			# "what do you do"), then a script menu as MENU_HORIZONTAL with its first word lit. DOSBox: ECL1.36 0x91CC,
+			# the outpost's bar: NOW WHAT DO YOU DO above TALK DRINK LEAVE, TALK lit (lab combat213 o_r3.png).
+			text += _exe_string(String(GameData.game().get("menu_box_prompt", ""))).to_upper()
+			text_changed = true
+			var items := []
+			for i in range(2, a.size()):
+				items.append(_string(a[i]))
+			menu_hl = 0
 			_pause_for_menu(a[0], items)
 		"MENU_VERTICAL":
 			var title := _string(a[1])
