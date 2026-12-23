@@ -588,6 +588,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-23 09:52 · P242 · desk → combat · **Does Silver Blades have sweep?** Jeremy's fighter and paladin (a former fighter) didn't sweep a group (foes to be named). Pool's from the code (playbook 796); check Silver's rebuild (and paladins, dual-classed), ours, DOSBox. · open
 
 
 - 2026-12-23 08:46 · P241 · desk → design (combat + main to estimate) · **Jeremy is considering a modern-resolution layout** (bigger mini-map, etc.): smaller party-list text in the same font means a finer canvas than 320x200 (art 2x, text 1x). Desk: an optional MODERN LAYOUT, the original's the default, walking screen first. **Parked (Jeremy 08:49): ideas pile; if taken up, only the party list on the right shrinks, for a bigger mini-map (and optional menu items).** · parked
