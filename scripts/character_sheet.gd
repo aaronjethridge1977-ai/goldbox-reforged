@@ -142,6 +142,9 @@ var no_use := false
 ## JOIN EXIT); a deposited item goes to the end of the pile after "YOUR <ITEM> WILL BE LEFT IN THE VAULT" (yellow,
 ## row 21, PauseOnly; no question), deposited money onto the pile. Set after open(); open() clears it.
 var vault_pile: Spoils = null
+## Death Knights' vault ITEMS (Combat 213; TreasureScreen._open_items_deposit): the sheet opened on the item page, whose
+## EXIT closes it (back to the vault's menu, DOSBox o_v9). Set after open(); open() clears it.
+var items_only := false
 var camp_look := false   # opened from the camp: CAST SPELL ON WHOM and TRADE TO? show the camp's picture
 ## Opened from a screen with its own picture (the treasure): the party picks (TRADE TO?, TRADE WITH
 ## WHOM?) show it with this place line (main chat 106, P97: DOSBox, the treasure's VIEW, TRADE: the
@@ -192,6 +195,7 @@ func open(people: Array[PartyMember], title: String, start: int = 0, shop: bool 
 	shop_pile_platinum = 0
 	shop_pile = PackedInt32Array()
 	vault_pile = null
+	items_only = false
 	# Curse's sheet has no portrait (viewchar.pas DisplayChar; game.json chargen "portraits" false; main chat 200, DOSBox,
 	# check 752: the hall's VIEW drew none, ours drew the head and body).
 	portrait = with_portrait and CurseCreation.portraits()
@@ -237,6 +241,14 @@ func open_combat(people: Array[PartyMember], index: int, what: String, pick: int
 		_cast_top = 0
 		var vis := _cast_visible()
 		_cast_cursor = vis[vis.size() - 1] if not vis.is_empty() else 0
+	_refresh()
+
+
+## Straight to the item page (Death Knights' vault ITEMS).
+func open_items() -> void:
+	_mode = "items"
+	_cursor = 0
+	_pick = 0
 	_refresh()
 
 
@@ -653,6 +665,9 @@ func _draw_items(m: PartyMember, cursor_lit: bool, last_row := 99) -> void:
 	# Detect Magic (START.EXE 0xBA:0x443, main's chat 26 lab): while any member has its effect,
 	# "* " goes before the name of a magic item (" YES  * FLAIL" for a +1 flail).
 	var detect := PartyMember.party_detects_magic(_people)
+	# Death Knights (Combat 213, DOSBox lab combat213 o_bk4.png, o_v7.png: " YES PLATE MAIL +1"): the name one column
+	# nearer, at 6; the heading's ITEM stays at 7.
+	var name_col := int(GameData.game().get("menus", {}).get("item_name_col", 7))
 	for i in mini(m.items.size(), MAX_ITEMS):
 		if 5 + i > last_row:
 			break
@@ -663,12 +678,12 @@ func _draw_items(m: PartyMember, cursor_lit: bool, last_row := 99) -> void:
 		if lit and GameScreen.inverse_highlight():
 			# Curse (main chat 188, DOSBox lab data/c188/hl/v5.png, the camp's VIEW ITEMS): the lit line one inverse block
 			# from column 2 to the name's end, the gap included.
-			var line := ("YES" if it.readied else "NO").rpad(5) + mark + item_label(it).to_upper()
+			var line := ("YES" if it.readied else "NO").rpad(name_col - 2) + mark + item_label(it).to_upper()
 			_t(2, 5 + i, line, GameScreen.WHITE)
 			_scr.text_inverse(2, 5 + i, line)
 		else:
 			_t(2, 5 + i, "YES" if it.readied else "NO", color)
-			_t(7, 5 + i, mark + item_label(it).to_upper(), color)
+			_t(name_col, 5 + i, mark + item_label(it).to_upper(), color)
 		_scr.list_line(5 + i, i)
 	if cursor_lit:
 		_scr.list_chosen(_cursor, KEY_HOME, KEY_END)      # mouse step 2: a click picks the line
@@ -2065,7 +2080,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif key == KEY_END and not m.items.is_empty():
 				_cursor = (_cursor + 1) % m.items.size()
 			elif choice == "EXIT":
-				if in_combat and grey:      # USE's page closes straight back to the fight
+				if (in_combat and grey) or items_only:      # USE's page closes straight back to the fight
 					_close()
 					return
 				_mode = "view"
@@ -2125,6 +2140,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif choice == "DEPOSIT":
 				if it.readied:
 					_say("MUST BE UNREADIED")
+				elif not bool(GameData.game().get("vault", {}).get("deposit_note", true)):
+					# Death Knights (game.json vault deposit_note false; Combat 213, DOSBox at 20 frames a second, lab
+					# combat213 film/dep.mkv frame 31, and o_v7.png): the item goes at once, no line, the light on the one
+					# above when it was the last.
+					_deposit_item()
 				else:
 					_question = "YOUR %s WILL BE LEFT IN THE VAULT" % item_label(it).to_upper()
 					_held_key.clear()
