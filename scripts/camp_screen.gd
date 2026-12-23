@@ -191,7 +191,9 @@ static func pics_animation() -> bool:
 
 ## The figures in the view and over the map: Pool's MONSTERS; always in Curse.
 static func monsters_shown() -> bool:
-	return show_monsters or pics_animation()
+	# Death Knights' ALTER has no PICS (ORDER DROP SPEED ICON LEVEL EXIT): the figures always show (game.json
+	# menus.monsters_always; Combat 212, DOSBox: lab combat212 o_alt.png, the commander's figure at 11,8, o_w65.png).
+	return show_monsters or pics_animation() or bool(GameData.game().get("menus", {}).get("monsters_always", false))
 
 
 ## A picture's frames turn: always in Pool; Curse's ANIMATION ON.
