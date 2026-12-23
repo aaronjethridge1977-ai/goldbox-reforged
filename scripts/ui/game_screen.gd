@@ -261,7 +261,9 @@ func tile(col: int, row: int, index: int) -> void:
 		var cell := Vector2i(col, row)
 		_fixed_cells[cell] = [index != 21, _drawing_inner]
 		_fixed_put(cell)
-		if row == 0 and index == 22 and not combat_frame:
+		# Death Knights draws the moons on the fight's top bar too (game.json moons in_fights; Combat Chat 211, DOSBox: the
+		# Coach's B, ECL1.16's fight, lab combat211 f3.png, columns 7-9, 18-20, 29-31).
+		if row == 0 and index == 22 and (not combat_frame or bool(GameData.game().get("moons", {}).get("in_fights", false))):
 			_moon_put(cell)
 		# A cell across changes the ends of the uprights above and below it; with joints, any neighbour's shape.
 		var joints := _fixed.has("tl")
@@ -391,7 +393,7 @@ func _joint(cell: Vector2i) -> String:
 
 ## A cell of the top bar a moon's disc or the bar's ends beside it hold (a neighbour's redraw leaves it).
 func _moon_cell(cell: Vector2i) -> bool:
-	if cell.y != 0 or combat_frame:
+	if cell.y != 0 or (combat_frame and not bool(GameData.game().get("moons", {}).get("in_fights", false))):
 		return false
 	for c in GameData.game().get("moons", {}).get("cols", []):
 		if absi(cell.x - int(c)) <= 1:

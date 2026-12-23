@@ -289,6 +289,7 @@ func open_event(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 			_refresh()
 			await _lead_key
 			_lead_page = []
+			_scr.clear()     # the page's frame cells forgotten (the fight's frame joins only its own)
 	if dev_win_if.is_valid() and dev_win_if.call(rows):
 		dev_auto_win = true
 	if dev_flee and DevShortcuts.allowed():
@@ -818,17 +819,35 @@ func _draw_original(field: Image) -> void:
 		g.forget_menu(24)      # a hand step's cloud lines: the label as it was before the step (see _hold_step_lines)
 		g.text(0, 24, "MOVE/ATTACK, MOVE LEFT = %d" % (_step_label / 2), GameScreen.GREEN)
 	elif _combat != null and _cmode == "speed":
-		var prompt := "GAMESPEED (%d) :" % CampScreen.speed
+		# Death Knights' prompt "GAME SPEED: (n)" (DOSBox, section 7: cap/sp1.png).
+		var prompt := ("GAME SPEED: (%d)" if _two_rows() else "GAMESPEED (%d) :") % CampScreen.speed
 		g.text(0, 24, prompt, MAGENTA)
 		var items := _bottom_menu()
 		g.menu_line(24, items, prompt.length() + 1, _lit(items))
 	elif _combat != null and _combat.active >= 0 and not _combatants[_combat.active].get("quick", false):
 		if _cmode == "move":
 			g.forget_menu(24)      # main's chat 42: the menu's words stayed live, the hover drew AIM over the prompt
-			g.text(0, 24, "MOVE/ATTACK, MOVE LEFT = %d" % (_combatants[_combat.active].moves / 2), GameScreen.GREEN)
+			var label := "MOVE/ATTACK, MOVE LEFT = %d" % (_combatants[_combat.active].moves / 2)
+			if _two_rows():
+				# Death Knights: the line magenta with DONE lit straight after the number (DOSBox, section 7: e4.png);
+				# Enter there ends MOVE as before.
+				g.text(0, 24, label, MAGENTA)
+				g.menu_line(24, ["DONE"], label.length(), 0)
+			else:
+				g.text(0, 24, label, GameScreen.GREEN)
+		elif _two_rows() and _cmode == "menu":
+			var items := _bottom_menu()
+			if _two_row_ctx != [_combat.active, "menu"]:
+				EclVM.menu_hl = 0     # the menu shown anew: its first word lit
+			var lit := _lit(items)
+			g.menu_line(23, items.slice(0, _row23), 0, lit if lit < _row23 else -1)
+			g.menu_line(24, items.slice(_row23), 0, lit - _row23 if lit >= _row23 else -1)
 		else:
 			var items := _bottom_menu()
 			g.menu_line(24, items, 0, _lit(items))
+	if _two_rows() and _combat != null:
+		# What row 24 showed last: a menu drawn for another figure or after another screen starts on its first word.
+		_two_row_ctx = [_combat.active, _cmode if _flash == "" and not _bare and not _opening else ""]
 	g.update()
 
 
@@ -2344,6 +2363,9 @@ func _bottom_menu() -> Array:
 			return (["TARGET"] if _can_target() else []) + ["CENTER", "EXIT"]
 		"speed":
 			# SLOWER only below 9, FASTER only above 0, as the camp's (main chat 162, DOSBox: GAMESPEED (0) : SLOWER EXIT).
+			if _two_rows():
+				# Death Knights: FASTER first (DOSBox, section 7: GAME SPEED: (1) FASTER SLOWER EXIT).
+				return (["FASTER"] if CampScreen.speed > 0 else []) + (["SLOWER"] if CampScreen.speed < 9 else []) + ["EXIT"]
 			return (["SLOWER"] if CampScreen.speed < 9 else []) + (["FASTER"] if CampScreen.speed > 0 else []) + ["EXIT"]
 		"done":
 			var items := []
@@ -2361,6 +2383,8 @@ func _bottom_menu() -> Array:
 			return items
 	var c: Dictionary = _combatants[_combat.active]
 	var who: PartyMember = c.who
+	if _two_rows():
+		return _two_row_menu(c)
 	# P36 (lab, Combat Chat 3: the original at 0 movement shows VIEW AIM USE QUICK DONE): MOVE
 	# only with movement left (GAME.OVR 0x9E8E, fight record +6), USE only with items
 	# (0x9EE8, the character's item count 0xC7).
@@ -2391,6 +2415,49 @@ func _bottom_menu() -> Array:
 		items.append("QUICK")
 	items.append("DONE")
 	return items
+
+
+## Death Knights' one menu on two rows (game.json fight_menu two_rows; Combat Chat 211; docs/death-knights-changes.md
+## section 7, DOSBox, Combat 208; START.EXE 0xF134 "Move Aim Use Cast Turn Guard Quick@Delay Bandage Yell View Speed
+## End"; the words each member gets as Pools' CombatMenu, Talonius' Pools combat.pas, read only, which the frames
+## agree with): row 23 MOVE (movement left) AIM USE (items) CAST TURN GUARD (not with only a missile weapon) QUICK,
+## row 24 DELAY BANDAGE (a member dying) YELL VIEW SPEED END. `_row23` keeps row 23's count for the drawing and Up/Down.
+static func _two_rows() -> bool:
+	return bool(_fight_menu().get("two_rows", false))
+
+
+var _row23 := 0
+
+
+func _two_row_menu(c: Dictionary) -> Array:
+	var who: PartyMember = c.who
+	var items := []
+	if int(c.get("moves", 0)) > 0:
+		items.append("MOVE")
+	items.append("AIM")
+	if not who.items.is_empty():
+		items.append("USE")
+	if _combat.magic != null and not c.get("no_spells", false) and not _combat.anti_magic and \
+			who.memorized.any(func(s: int) -> bool: return s > 0):
+		items.append("CAST")
+	if Combat.turn_level(who) > 0 and _turn_offered(c):
+		items.append("TURN")
+	if _combat.can_guard():
+		items.append("GUARD")
+	items.append("QUICK")
+	_row23 = items.size()
+	items.append("DELAY")
+	if _combat.first_dying(c.team) >= 0:
+		items.append("BANDAGE")
+	if _fight_menu().has("yell_race") and who.race_id == int(_fight_menu().yell_race) and _combat.yeller < 0:
+		items.append("YELL")
+	items.append_array(["VIEW", "SPEED", "END"])
+	return items
+
+
+## The two-row menu's light at each showing: the first word (Pools' ManualControl sets the choice to 1 before every
+## CombatMenu; DOSBox: MOVE lit at every turn's start and after AIM's EXIT, section 7). Kept while Left / Right move it.
+var _two_row_ctx := [-1, ""]
 
 
 ## The game's fight menu differences (content game.json "fight_menu"; Pool's when absent).
@@ -2925,10 +2992,22 @@ func _yes_no(event: InputEvent, key: Key) -> int:
 ## and period are no keys (Talonius' Silver Blades menucore.pas MenuHorizontal, read only; main chat 260 for its script
 ## menus). The light starts on the first word (_cmode's setter).
 static func _fight_menu_lights() -> bool:
-	return bool(GameData.game().get("menus", {}).get("arrows_light", false))
+	# Death Knights' two-row menu too (DOSBox, section 7: Left / Right through both rows, wrapping).
+	return bool(GameData.game().get("menus", {}).get("arrows_light", false)) or _two_rows()
 
 
 func _menu_choice(event: InputEvent, key: Key, items: Array) -> String:
+	if _two_rows() and _cmode == "menu" and key in [KEY_UP, KEY_DOWN, KEY_8, KEY_2, KEY_KP_8, KEY_KP_2]:
+		# Up and Down alike swap rows by place (Pools' MenuHorizontal MoveVertical, read only; DOSBox section 7): on row
+		# 23 the word as far along row 24, else the last; on row 24 back by row 23's count, else row 23's last.
+		var at := _lit(items) + 1
+		if at <= _row23:
+			at = mini(at + _row23, items.size())
+		else:
+			at = mini(at - _row23, _row23)
+		EclVM.menu_hl = at - 1
+		_refresh()
+		return ""
 	if _fight_menu_lights() and _cmode != "manual" and not items.is_empty():
 		if key in [KEY_LEFT, KEY_RIGHT, KEY_4, KEY_6, KEY_KP_4, KEY_KP_6]:
 			if items.size() > 1:
@@ -4008,11 +4087,19 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 			"FASTER":
 				CampScreen.speed = maxi(CampScreen.speed - 1, 0)
 			"EXIT":
-				_cmode = "done"      # the highlight stays on EXIT's place (no write but the menu's, 0x2CF4B)
+				# The highlight stays on EXIT's place (no write but the menu's, 0x2CF4B). Death Knights: back to the member's
+				# menu, the turn still on (section 7).
+				_cmode = "menu" if _two_rows() else "done"
 		_refresh()
 		return
-	if _cmode == "done":
+	if _two_rows() and _cmode == "menu":
+		EclVM.menu_hl = 0      # every command's return shows the menu anew, its first word lit (Pools' ManualControl)
+	if _cmode == "done" or (_two_rows() and choice in ["GUARD", "DELAY", "BANDAGE", "SPEED", "END"]):
 		match choice:
+			"END":
+				# Death Knights' END (Pools' EndActions): the turn ends, as Pool's DONE -> QUIT.
+				_combat.done()
+				_advance()
 			"GUARD":
 				var shown := _messages.size()
 				_muted = true
