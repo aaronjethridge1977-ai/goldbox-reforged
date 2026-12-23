@@ -1449,7 +1449,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 		for k in ids.size():
 			var l := spells.level(ids[k])
 			if l != lv:
-				_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+				_list.append([CharacterSheet.level_word(l), 0])
 				lv = l
 			_list.append([spells.name_of(ids[k]), ids[k], k])
 		_top = 0
@@ -1472,7 +1472,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 		for id in up:
 			var l := spells.level(id)
 			if l != last:
-				_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+				_list.append([CharacterSheet.level_word(l), 0])
 				last = l
 			_list.append([spells.name_of(id), id])
 		_top = 0
@@ -1501,7 +1501,7 @@ func _build_list(ids: Array, mark: String = "") -> void:
 	var levels := by_level.keys()
 	levels.sort()
 	for l in levels:
-		_list.append([LEVEL_WORDS[clampi(l - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+		_list.append([CharacterSheet.level_word(l), 0])
 		by_level[l].sort()       # lab: the spells in memory by spell number, cleric first
 		for id in by_level[l]:
 			_list.append([mark + spells.name_of(id), id])
