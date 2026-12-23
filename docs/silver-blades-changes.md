@@ -1659,6 +1659,25 @@ keys. No NEW_ECL anywhere names 3: in play it is unreachable.
 
 With 3 read, every block of ECL1-3 has been read and every block play can reach is in the test build.
 
+## 42. Two of Combat 183's 'as Curse' keys seen: start_speed and typing_ms (main chat 289, 2026-12-23)
+
+Combat 183's keys42 (Talonius' Silver Blades, read only) set each of Curse's keys for Silver once it is seen. This run
+took the two a new game settles (lab `data/c289/st289`).
+
+1. **start_speed 4** (*seen*): the original from a fresh boot (olab), ADD CHARACTER from CURSE (ALWYN), BEGIN
+   ADVENTURING, the opening pages, New Verdigris 3,3 S 00:00, ENCAMP ALTER SPEED: GAME SPEED = 4 (0=FASTEST
+   9=SLOWEST) (`speed_ng.png`; *code*: gameinit.pas sets 4, as Curse's). Ours' Silver started at Pool's 1:
+   game.json `start_speed` 4.
+2. **typing_ms 3** (*code*: textrend.pas, PRINT types with Delay(speed x 3), as Curse's; Pool's 10). *Seen* (filmed
+   every ~0.12 s, `ng/film*.log`): the letters scale with the speed: about 3.6 ms a letter at speed 4 (the two
+   opening pages, 83 letters in 0.30 s and about 40 a grab), 7.9 ms at speed 9 (3,4's WELCOME BACK page, 56 letters
+   in 0.44 s, SLOWER five times in ALTER SPEED). So the lab's DOSBox (15000 cycles) runs the game's Delay at about
+   0.3 of its milliseconds; Pool's 10 would be 40 ms a letter at 4, far off. game.json `typing_ms` 3 (the rule, as
+   Curse's, whose 3 was also read, not filmed); whether ours should take DOSBox's rate instead is put to the Lead
+   (the board) and listed in docs/known-differences.md.
+
+The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The other keys still wait on their own sightings.
+
 4. **The test card dropped** (the Lead's (a), 2026-12-23 05:47: its job, stopping unchecked blocks, is done, and
    Jeremy is playing Silver): game.json's `test` is now empty (no card, no blocks), kept only because a test build
    lists a lab-only game by that key (game_library.gd); seen in a lab copy (`st288/lt/tc.gd`, GBR_TEST_BUILD=1):
