@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 516 (2026-12-23): L42 passed by edit; out by the mound; the 1st Deep's arches read (50 is the hidden arch at 1,6)
+
+- Lab `~/gbr/player_lab/p516` (p514's, sed). Jeremy 13:10: set fights are the Player's again; two losses = pass by edit.
+- **L42 passed by edit** (lost twice in the Fight lane, rm7/rm8) from the Lead's edited door `rm1/saves/dq_F_L42door_rm7`
+  (BOO STAFF SLING +3; MOONSHINE 254, 252, 49: checked by `dqitem.py list`): `[0137] |= 32` (19 -> 51), XP SIR +24,938,
+  the others +27,431 (149,630 / 6; 1.1x). Slot **G** `saves/dq_G_L42edit516`. In DOSBox: the fall (14 each), "SOMETHING
+  SIZZLING", the landing, **no fight**.
+- **dqedit.py fixed** (`tools/original_player/dqk/`): `--xp` found AXEL's name at 591 (area vars, not his record) and read
+  XP 0; it now walks the member records with dqitem's `members()` (repeat of the hand fix byte-identical).
+- **Luminari's lower GEO (GEO 5) stacks the levels one under another** (the same plan repeats: the 1st Deep is rows 0-7;
+  4,17 is a lower level). ECL 11 events (*code*): 119 = the mound at 9,7 (shows only after a step off: the fall's bit
+  skips it once; CLIMB TO THE TOP -> CLIMB OUT -> **5,1 on the 1st Deep**, book 44 -> 45); **12 at 4,0 = arch -> 4,17 (book
+  46 -> 5, "A SHATTERED TELEPORTER")**: don't take it; 11 at 4,1 the shoddy secret door; **19 at 2,6 (searching; [013E] >= 7):
+  "A FAINT GLIMMER TO YOUR WEST" -> 10 at 1,6 = the hidden marble arch** ("DIZZY FOR A LONG MOMENT", `[0137] |= 4`; ECL 11's
+  start puts a party with bit 4 at 1,6: L11's arch 21,21 is its pair, so 1,6 is book 50 -> 51); 64 = the hydras (5,4,
+  `[0137]&8`, L47); 80-82 the secret teleporters (10,11; 3,4; 3,6). Pits (ev 2) land at 9,7.
+- `dqpos.sh` answered the arch's menu again (its `s` = STEP THROUGH): only on the walking menu (Player 513's lesson).
+- Slots: G L42 edited door; **H = 5,1 the 1st Deep (book 45)**; **I = 4,17 S** (after arch 12). DOSBox :96 pid 3348847 at I.
+  Next: from I back to the 1st Deep (the pit at 5,12 -> 9,7 -> the mound -> 5,1; or the stairs) or load H; then 5,1 ->
+  2,6 (SEARCH on) -> W to 1,6 -> STEP THROUGH; check whether it lands at L11 (51 -> Fastillion 43) or Kristophan.
+  No difference from the original; no code change (a tool fix only).
+
 ## Player 514 (2026-12-23): the elf woman's bracers are AC 2; L42's door (L10 12,22 E); handoff 01 to the Fight lane
 
 - Lab `~/gbr/player_lab/p514` (p513's; `campc.sh` fixed: the camp member list wraps, so it moves from the lit
