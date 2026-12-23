@@ -107,6 +107,7 @@ above were taken again.)
 6,9 S 05:35, MANY ARE IN AGONY. HELP WITH HEALING? YES NO (lab combat211/y1.png; the original left there for the
 next run). Next on the main path: ours to that question and past it (the first town walkable, compared in DOSBox);
 the spell's cast itself (its lines and pictures) with a film (ffmpeg on :90), the key grabs being too slow.
+**CONTINUE BATTLE?** (a key during QUICK; zz1 / ours x3: row 24 equal): `CONTINUE BATTLE?`, a space, YES from column 17, NO lit, nothing added to the panel (`fight_menu.continue_prompt`); ours' panel still held the last figure's IS GUARDING line where the original's had none (one frame: open).
 Not yet: the .WIZ's slots (4 x 8 from 0xBC: not read), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
 can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the foes' turns and pictures compared
 (they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), which wall set
