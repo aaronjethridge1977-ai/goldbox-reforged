@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 494 (2026-12-22): F7 Talhook try 1 by hand, stopped unfinished at the context line (not a loss)
+
+- Lab `~/gbr/player_lab/p494` (p493's). New: `watch.sh` (prints each new combat text until a menu or prompt),
+  `pick.sh NAME` (spell aim: NEXT to NAME, TARGET), `auto494.sh N` (silenced casters GUARD; fighters strike a priestess /
+  Talhook / anyone in reach, AXEL's lance 2; BAND Hold Person on Talhook; free mages MM a priestess). `dqlook.py` and
+  `dqtext.py` copied in from `tools/original_player/dqk/`. **Home/End pick the member** on the walking menu (not Up/Down).
+- MOONSHINE's CLOAK readied (AC stays -1). Plan `p494/plan_talhook494.md`. The real spells in (read from the CAST lists):
+  **LUNA MM x6, Stinking Cloud x5, Fireball x3, Hold Person x2, Ice Storm x4, Cone x2, Hold Monsters x2, Death Spell x3;
+  MOONSHINE MM x4, Sleep x2, SC x4, FB x3, HP, IS x3, Minor Globe, Cone x2, HM x2, DS x2**; BOO CLW x8, HP x2, Resist
+  Fire, Silence x4+1, Snake Charm, Dispel x4, Prayer x3, CSW x4, NP, CCW; BAND Bless x2+1, Charm, CLW x4, PfE, HP x6,
+  Silence, Spiritual Hammer, Dispel x4, Prayer x2, CSW x5.
+- goto.sh 14 11 ran onto 13,11 (loc 19): NO, **slot F = 13,11 E before the escort** (`saves/dq_F_escortdoor494`); off
+  and back on, YES: "AS YOU WISH" ... "NAULIDIS! THE WARDEN CALLS ..." "THE ELVES SHOW YOU TO THE OPULENT CHAMBER".
+  **Slot E = the chamber 5,5 N** (`saves/dq_E_chamber494`: the door). REST -> "A ROYAL BEDROOM" -> the armoires open:
+  **PRINCE TALHOOK (85 HP, AC -10 at the start, -7 later; trident), 11 SAHUAGIN (22, AC 5), 2 SAHGN PRIESTESS (32, AC 4)**.
+- **Field (*seen*):** we start in a pocket; foes come from the S gap **and round to our W** (most of them by round 4).
+- **What hit us (*seen*):** round 1-2 **both priestesses cast SILENCE 15' on our back row: BOO, LUNA, MOONSHINE, then BAND
+  all SILENCED** (AXEL saved); one later cast Curse (aborted: BAND's Silence had taken her). Talhook hits 3-14 a blow,
+  on BOO and AXEL. LUNA's Hold Monsters (Talhook + 3) and MOONSHINE's (2 priestesses + 2): sahuagin UNAFFECTED, Talhook not held.
+  BAND's Hold Person on a priestess: UNAFFECTED. Melee: SIR 15-19, AXEL 13-19; Talhook brought to 16 HP, then lost from
+  the aim lists (dead or out of sight: not confirmed). At the stop: **BOO 17, AXEL 37, BAND 44-49**, SIR 118, nobody dead.
+- **Stopped mid-fight at the context line; the DOSBox :96 (pid 3243845) is left inside it, unsaved.** Not counted as a
+  loss. Try 2 from slot E (rest) or slot F: **Silence is the fight's danger: spread the casters before resting? (the
+  start is fixed) or round 1: both mages MM the two priestesses at once (instant: a hit stops the cast), Stinking Cloud on
+  their knot; BOO and BAND their own Silence on the priestesses first; heal BOO early.** No difference; no code change.
+
 ## Player 493 (2026-12-22): the eggs given to the sea dragons (+10,000 XP); Lyzian's thanks; trained SIR; rested at the NW safe hall (context-limited)
 
 - Lab `~/gbr/player_lab/p493` (p492's). New: `mms.sh NAME` (CAST the list's first spell at NAME), `castn.sh DOWNS NAME`
