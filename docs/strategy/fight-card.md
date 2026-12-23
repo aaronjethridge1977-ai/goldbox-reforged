@@ -82,6 +82,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     likewise by edit) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
     skipping would cause real problems later** (a unique item or story flag the edit can't give, XP the party will need):
     say which on the board; the Lead decides.
+    **No third tries** (Jeremy 2026-12-23 13:56): two losses = pass by edit at once; the Lead grants no third try. **One loss is enough** for a fight we know this party can't win yet: beholders in the way, and save-or-die foes in contact at the start (Jeremy 2026-12-23 13:56). **Never stop mid-fight**: at the CONTEXT line finish the fight in progress, then save and wrap; start a set fight only in a run's first half (else save at the door for the next run).
     **Too many skips in a row: warn and wait** (Jeremy, 2026-12-19): if **two stuck fights in a row** are passed by save
     edit (no set fight won between them, the progress log's `edit` lines show it), stop before the next set fight and post
     to the Lead: the two fights, their defeat reports, and what may be wrong underneath (the party's level, gear,
