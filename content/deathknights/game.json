@@ -20,6 +20,8 @@
 		"load_init_waits": true
 	},
 	"_save": "SAVGAM<x>.PTY (docs/death-knights-changes.md section 3; Combat 208, DOSBox, all ten slots): byte 0 the disk; bytes 1-0xA00 the three cell banks as one byte a cell (ecl.json: 0x4B00, 0x7C00, 0x7A00, in OriginalSave's order; Champions' save keeps them as words); no script image (the block is the cell 0x4BF2, 0 before the adventure starts: the shipped slot A); 0xA01 x, y, facing x 2 (0 N, 2 E, 4 S, 6 W), the wall ahead, the square's byte (0x80 + its event), then the interface state 4 and 2 (Pools' order: the state before, the state: Talonius' Pools saveload.pas SaveGame, read only); 0xA08 the wall set (open); 0xA18 the member count, 0xA19 eight 41-byte names CHRDAT<x><n>. view_from_flag and load_init_waits as Champions' (the 3D view the cell 0x4BE6, 1 in every slot): not yet seen in DKK.",
+	"new_game": {"set": 1, "block": 16, "x": 7, "y": 13, "facing": 0, "square": true},
+	"_new_game": "BEGIN ADVENTURING from the shipped slot A (block cell 0, disk 1, 7,13 N in its .PTY) starts ECL1 block 16, the story's opening (A YEAR HAS PASSED SINCE MYRTANI WAS DEFEATED ...; DOSBox, Combat 210, lab combat208/dlab: cap n4.png-n7.png; the Coach's slot B saved there: block 16, 7,13 N).",
 	"cpic_file": 1,
 	"name_keeps_spaces": true,
 	"money": {"_about": "START.EXE's coin names as Champions' (Silver Copper Bronze Platinum Steel Gems Jewelry, combat207/dk start_strings.txt 451-457, files); DKK's record holds three words (record.json: moved into the engine's steel, gems and jewelry: open which they are); values and price coin as Champions' until a shop is seen.", "values": [1, 5, 10, 25, 50], "names": ["SILVER", "COPPER", "BRONZE", "PLATINUM", "STEEL", "GEMS", "JEWELRY"], "price_coin": 4}

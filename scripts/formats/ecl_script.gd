@@ -51,7 +51,7 @@ const OPS := {
 }
 ## Opcodes after which execution does not continue with the next instruction. (ON_GOTO does:
 ## an index past its list falls through, as the nomads' camp shows, 7:17 0xA384 with 3.)
-const STOPS := ["EXIT", "RETURN", "GOTO", "NEW_ECL", "UNUSED_1F"]
+const STOPS := ["EXIT", "RETURN", "GOTO", "NEW_ECL", "UNUSED_1F", "CLEAR_TEXT_EXIT"]
 
 ## The game's script memory (main chat 181; content/<game>/ecl.json): the engine keeps Pool's layout (its banks
 ## 0x4900-0x4CFF, 0x6B00-0x6EFF, 0x9700-0x98FF and the script at 0x9900, the addresses every part of ours names),
