@@ -14659,6 +14659,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 487 (2026-12-22): F3, the foiled ambush at 5,37, won by hand, no deaths; AXEL's green fire cured (context-limited)
+
+- Lab `~/gbr/player_lab/p487` (p486's). New: `cyan.py PNG` (the 8-px text rows holding cyan ink: the spell list's or
+  the target list's highlighted line; the 640x400 picture sits at (80,100) in the 800x600 grab). The camp spell list
+  opens at its top each time (it keeps the cursor only while open); Bless and Prayer in camp take the whole party.
+- From I (6,37 W): SIR Bless, BOO Resist Fire (AXEL), BOO Prayer; W onto 5,37: **"YOU FOIL AN AMBUSH!"** (2 FIRESHADOWs
+  62, 3 FIRE ELEMENTALs 72). **Won by hand, no deaths, 6,365 XP each, 2 jewellery.** Round 1: fighters and clerics
+  GUARD; both **Ice Storms aimed by MANUAL at an empty square in the knot** (20-25 each; the first missed the far
+  fireshadow 2 rows off, the second, one row lower, took all five). Then **MMs on elementals (19-24)**, AXEL's lance
+  14-19, SIR in; the last fireshadow left the field at 5 HP: CONTINUE BATTLE? NO. **MM does nothing to fireshadows**
+  (*seen* twice, Players 486 and 487). Moving in combat: keypad keys straight from the menu (`KP_7` etc.), `d` DONE.
+- **Green fire (*seen*):** one step N after the fight (5,36): "AXEL GREASE IS TURNING TO GREEN FIRE!" (98 -> 97 HP).
+  Camp at once: BOO Cure Critical (97 -> 114) + 2 Cure Serious -> 124/124, STATUS OKAY. **Slot I = 5,36 N, AXEL
+  full, BOO's Cure Critical spent, no rest since the fight** (`p487/saves/dq_I_536cured487.QSV`; the win at 5,37:
+  `dq_I_f3won487.QSV`). No difference; no code change.
+
 ## Player 486 (2026-12-22): a random fire fight won by hand; rested; the foiled ambush at 5,37 begun (context-limited)
 
 - Lab `~/gbr/player_lab/p486` (p485's). From I (14,37 W): the walk `WWNWWNWWSESWWW` stops at 8,35 on the big hall's

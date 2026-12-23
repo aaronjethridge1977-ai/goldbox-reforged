@@ -57,3 +57,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-22T19:05:51-05:00	player_487	darkqueen	won	Celanost random: 5 fire elementals + 2 minions	by hand, no deaths; 2,782 XP each; one elemental fled	56
 2026-12-22T19:13:58-05:00	player_487	darkqueen	start	Celanost F3 foiled ambush	5,37 from 6,37 W; slot I	56
 2026-12-22T19:13:58-05:00	player_487	darkqueen	reload	Celanost F3 foiled ambush	left mid-fight at the context line (not a loss); next run boots I (6,37 W)	56
+2026-12-22T19:16:48-05:00	player_487	darkqueen	start	celanost-air-pocket	Player 487	56
+2026-12-22T19:34:45-05:00	player_487	darkqueen	won	F3-foiled-ambush-5,37	6365 XP each, no deaths, by hand	56
+2026-12-22T19:37:56-05:00	player_487	darkqueen	save	F3-won	slot I 5,36 N, AXEL cured of green fire	56
+2026-12-22T19:38:23-05:00	player_487	darkqueen	stop	celanost-air-pocket	context line; next: the mage rooms	56
