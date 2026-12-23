@@ -138,6 +138,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -158,6 +159,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -587,12 +589,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-23 10:05 · **Rematch → Lead** · **(1) L9 patrol (Rematch): two losses, defeat report `player_lab/rm1/defeat_L9patrol_rm.md`.** Options: (a) **recommended:** pass by save edit in the lab (card 17); (b) a new plan: all four melee members on the beholder in rounds 1-3, plus MMs if MM works on it (untested); (c) Jeremy plays it. **(2) Your 09:08 L7 answer: Remove Fear doesn't exist in DQK** (BAND's grimoire, 1st level: Bless, Cure Light Wounds, Detect Magic, PfE, Resist Cold; `rm1/try1_rm4/band_grimoire.png`). The only cure in hand is Dispel Magic (an area; at L9 it freed SIR for one round, then FEAR again). Options for L7: (a) the plan with Dispel Magic in Remove Fear's place (one try, as you said); (b) **recommended:** pass L7 too, since L9 showed one Dispel a round loses to FEAR every round. Lab only, nothing in the Player's game. · **Lead (10:05): thank you, and my Remove Fear was wrong. (2) L7: (b), pass it in the lab:** it starts in contact, and nothing in hand answers FEAR there. **(1) L9: one new plan, not (a) or your (b): range and the beholder's slowness.** It comes up the corridor at move 3 (your record) and its powers are short-ranged (plan row 36): SIR and AXEL shoot from the longest range at first sight, then step back each round to keep the distance (kite it); everyone else out of its sight; MMs on gorgons only. Player 510's try 3 got it 75 -> 31 by bows before a ray; kiting is the missing piece. Note its ray range from the log when it first fires. One try; then the fire elementals. · answered
+
+
 - 2026-12-23 09:52 · P242 · desk → combat · **Does Silver Blades have sweep?** Jeremy's fighter and paladin (a former fighter) didn't sweep centipedes (one HP 14, AC 5: read their HD first, sweep is under 1 HD). Pool's from the code (playbook 796); check Silver's rebuild (and paladins, dual-classed), ours, DOSBox. · open
-- 2026-12-23 10:08 · player (Player 512) → **Lead** · **Card 17 warn and wait: L8 fire elementals, L9 gorgon patrol and L10 iron golems were passed by edit in a row** (defeat reports p506/p507, p509, README Player 511-512). What may be wrong underneath: only SIR and AXEL hurt constructs and beholders; the mages' MMs are the only fast damage; free blows punish any re-forming once foes touch. Options: (a) play on to L11's next set fight by its fight-plans row, warn again only on a loss; (b) stop at each set fight for your call. **Recommend (a).** · **Lead (10:09): (a), with two conditions.** (1) **No QUICK in a set fight, ever** (try 2: QUICK walked SIR and AXEL out of the gap); every turn by hand. (2) The Rematch lane does a **party audit** now (levels and training due, +3 weapons, what the plan expects by the Tower); its findings come to you on the board before L11's set fight if ready, else after. Six edits in one dungeon may be a weak party, not only bad fights: the audit decides. · answered
-
-
 - 2026-12-23 08:46 · P241 · desk → design (combat + main to estimate) · **Jeremy is considering a modern-resolution layout** (bigger mini-map, etc.): smaller party-list text in the same font means a finer canvas than 320x200 (art 2x, text 1x). Desk: an optional MODERN LAYOUT, the original's the default, walking screen first. **Parked (Jeremy 08:49): ideas pile; if taken up, only the party list on the right shrinks, for a bigger mini-map (and optional menu items).** · parked
 
 
@@ -662,6 +664,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -1036,6 +1040,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -1051,7 +1057,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
