@@ -173,3 +173,11 @@ fighters in round 1, and nobody else can hurt a beholder. **The plan can't win; 
 123 gems from LUNA) is picked up again after the fight (TAKE on the square, the party then back to move 3);
 nothing is dropped mid-fight. A party that keeps its steel has move 3: the clerics and LUNA would not reach the
 corner on turn 1 (5-9 points needed).
+
+**L9 patrol, Rematch try 1 (Rematch 3, 08:58-09:03): stopped unfinished in round 2 (context line), not counted.**
+Buffed door saved in the lab: `rm1/saves/dq_I_L9buffed_rm3` (slot I at 2,26: Minor Globe MOONSHINE, Bless, PfE
+LUNA, Prayer; face **north** (Right from the loaded W facing), Up). Start (`rm1/try2_rm3/rm9c1.png`): gorgons in the
+two rows above the party, touching the front; the beholder out of sight. Round 1: SIR, BAND, AXEL hit gorgons
+(AIM NEXT works on 1x1 gorgons); LUNA's and MOONSHINE's Hold Monsters each take 4 picks when the spell goes off
+(NEXT, TARGET x4). The beholder's first act: **FEAR: SPELL ABORTED** (log `rm1/L9_try1_rm3_log.txt`). Next: rerun
+from slot I by the same moves, then the beholder by AXEL and SIR (MANUAL aim), the rest out of its sight.
