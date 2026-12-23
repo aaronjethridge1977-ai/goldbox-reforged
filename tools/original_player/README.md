@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 519 (2026-12-23): through the hidden arch; Fastillion met (two keys); the lab's way out not found yet
+
+- Lab `~/gbr/player_lab/p519` (p518's, sed). DOSBox :96 pid 3462347 was in camp at 5,4 (slot J). FIX healed SIR and AXEL;
+  REST 8 h, no fight. Slot **A = `p519/saves/dq_A_rested519`** (5,4; DQK has only slots A-J: K is refused).
+- 5,4 -> 3,4 (turned round) -> 1,4 -> 1,5 -> 2,5 -> 2,6 -> W 1,6: the illusion wall, the marble arch, STEP THROUGH: "DIZZY"
+  -> **21,21 facing W, ECL block 12** (Luminari upper; not 23: the init writes 23 to [0016]; its map is **GEO block 5**,
+  rows 21-26: 21,21 = ev 9, the gnomish debris, *code*). **21,22 is a pit** (ev 16: "STEPPED OFF THE CRUMBLING EDGE"):
+  qgeo's straight route crosses it; with `AVOID='21,22'`: `WSWWWSESSSENNEE` (hallway, bedroom, dining, kitchenette:
+  descriptions only) -> **Fastillion's lab 21,24 (ev 1)**.
+- **Fastillion:** WAIT PATIENTLY, then KNOCK (the same menu again), then **SCREAM AND SHOUT** wakes him; EXPLAIN YOUR
+  MISSION: journal 10, **the two keys (heavy rusted, small gold)**, journal 46, "GO OUT BY THE NORTH DOOR". Slot **B =
+  `p519/saves/dq_B_fastillion519`** (21,24 E).
+- **Open: the way out.** qgeo from 21,21 reaches only the pocket 17-22,21-26 (no exit). 22,23 N (a door) -> 22,22; its north
+  side (wall 11, door bits 2) is a wall in play, SEARCH on or not; LOOK shows nothing. Rows 21's north sides all carry door
+  bits 2. Next to try: 17,23 N (door bits 3), 21,26 (ev 115, the closet = a safe rest), 20,26 (ev 118), SEARCH + a step at
+  each north wall of row 21, the pit 21,22 only as a last resort (it drops a level). DOSBox :96 pid 3462347 at 22,22 N.
+- `dqpos.sh` must only run on the walking menu (it ran once at a PRESS RETURN: harmless there). No difference from the
+  original; no code change.
+
 ## Player 518 (2026-12-23): L47, the hydras, won by play (try 2, nobody dead)
 
 - Lab `~/gbr/player_lab/p518` (p517's, sed). Boot I, `b`, `jw.py`. Camp at 5,3: Prayer (BOO), Bless (BAND) (`campc.sh`; effects

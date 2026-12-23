@@ -144,3 +144,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T13:36:01-05:00	rematch_9	darkqueen	won	rematch:L42	try 3, plan 6 (mages out of reach; clerics cure the mages first): nobody dead, 24,938 XP each; after.QSV in handoff 01	65
 2026-12-23T13:50:04-05:00	player_518	darkqueen	start	L47	try 2 (try 1 open, Lead's call: not lost)	65
 2026-12-23T14:11:33-05:00	player_518	darkqueen	won	L47	try 2 by play, nobody dead: 3 Fireballs + MM, AXEL/SIR through the gap at 34-35,20; 11,500 XP each; [0137] 51->59; slot J p518/saves/dq_J_L47won518	66
+2026-12-23T14:21:18-05:00	player_519	darkqueen	start	Luminari L11 (51)	hidden arch 1,6 STEP THROUGH -> 21,21 W, gnomish device hole on the left	66
+2026-12-23T14:28:21-05:00	player_519	darkqueen	done	Luminari L11 Fastillion (43)	21,21 -> round the pit at 21,22 -> lab 21,24: SCREAM AND SHOUT wakes him, EXPLAIN YOUR MISSION; journal 10 and 46, two keys (rusted, gold); slot B p519/saves/dq_B_fastillion519	66
