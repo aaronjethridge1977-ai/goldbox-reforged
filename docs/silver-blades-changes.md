@@ -1600,6 +1600,24 @@ Not taken: 98's fights (the warrior in gold, Sargatha, the statues' SMASH, the t
 wrong keys and PICK LOCK), the dice (the cold's messages at 8% a step, the trap at byte 17, the lightning door's PICK
 LOCKS / BASH / TOSS, the mouth's FORCE DOOR, the statues' READ), 99.
 
+## 39. The Dreadlord's level (99): its first pages (main chat 286, 2026-12-23)
+
+The original, boot 4 (`st286/run4.sh`): as boot 3 to 98, through the medusa door with the hydras' flag set (0x4CDC 64:
+their fight skipped) into 99 (5,1 W; 99 uses 98's map), `s99a.txt`, back into 99 (`g99i.txt`), `s99b.txt`. Ours
+`k4.txt` (ours4, with sections 37-38's fixes).
+
+1. **Equal** (*seen*, 21 frames): the arrival under the step's line ("6,1 W", twice: section 38 item 2's second and
+   third looks); THE TELEPORTER IS DEAD AND LIFELESS. (byte 22 with 0x4C63 0); the Dreadlord's image (byte 6: AS YOU
+   ENTER, AN IMAGE OF THE DREADLORD APPEARS ... EXPLORE ROOM / LEAVE; LEAVE back a square); byte 21 east through the
+   door back to 98 (on-move CALL C01E, NEW_ECL 98: 98's init has no refresh, so the door's pages come under "5,1 E";
+   0x4C05 is a per-visit byte, so the door asks again: NO); the Dreadlord himself (bytes 1-5: COLD AIR ASSAULTS YOU
+   ..., 'SO, MY WOULD BE EXECUTIONERS ...', 'YOU STAND WITHIN GROUND CONSECRATED TO BANE ...', then the fight).
+2. The fight's first screen differs by its dice (the first figure to act: KELVAN in the original, ALWYN in ours after
+   the Dreadlord held GARRET): Combat's, compared to the page only.
+
+Not taken: 99 in the test build (its fights and the ending after them unseen: the gem, the spirits, the gate in the
+north-west corner, the gateway's YES / NO), the hydras' fight, the secret door (dice).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
