@@ -181,3 +181,23 @@ two rows above the party, touching the front; the beholder out of sight. Round 1
 (AIM NEXT works on 1x1 gorgons); LUNA's and MOONSHINE's Hold Monsters each take 4 picks when the spell goes off
 (NEXT, TARGET x4). The beholder's first act: **FEAR: SPELL ABORTED** (log `rm1/L9_try1_rm3_log.txt`). Next: rerun
 from slot I by the same moves, then the beholder by AXEL and SIR (MANUAL aim), the rest out of its sight.
+
+**L9 patrol, Rematch try 1 rerun (Rematch 4, 2026-12-23 09:08-09:34): LOST in round 6 (BOO DISINTEGRATED; card 17,
+the try counts).** From slot I, log `rm1/try1_rm4/last_log.txt` (the last rounds; earlier rounds read off the screen
+as they ran), helper `rm1/war9h.sh` (war9.sh plus Hold Monsters' four picks; `NOB=1` no stop on BEHOLDER lines; stops
+on a fighter with nothing at range 1). Round 1: AXEL 19 on a gorgon, **two gorgons down** (AXEL; BAND slays a held
+one); LUNA's and MOONSHINE's Hold Monsters held several (**the beholder: IS UNAFFECTED**); the beholder's first act
+FEAR: SPELL ABORTED (as Rematch 3). Round 2: MOONSHINE's 2nd Hold (3 held); the beholder **comes into sight at range 9**
+behind the gorgons. Round 3: FEAR (a gorgon flees; BAND unaffected), **SLOW on all six, MOONSHINE included** (the
+Minor Globe didn't stop it), SLEEP aborted. Rounds 3-5: the fighters can't reach a gorgon (the party fills the corridor;
+SIR boxed in; AXEL reached one by kp7, kp4 and struck); **FEAR every round: SIR flees from round 4 on**, BOO from round 6;
+DEATH rays several times with no victim line. Round 5: **the beholder moves into melee** (attacks BAND 6, touches AXEL),
+HP 75 -> 45 -> 39 (the hits not seen in the log). Round 6: FLESH TO STONE: **BAND IS STONED**; CAUSE SERIOUS on BOO;
+DISINTEGRATE: **BOO IS DISINTEGRATED** (a death: the loss).
+**Read from it:** (1) the beholder doesn't stay back: it closes in from out of sight by round 2 and to melee by round 5,
+so "the rest out of its sight" needs a place it won't come to; in L9's corridor there isn't one near the door. (2) FEAR
+lands every round and takes the fighters one after another; **DQK has no Remove Fear** (BAND's grimoire, 1st level:
+Bless, Cure Light Wounds, Detect Magic, Protection from Evil, Resist Cold; `rm1/try1_rm4/band_grimoire.png`); the
+clerics' Dispel Magic (BAND 5, BOO 4) is the only cure in hand. (3) The fighters must stand in front at the start
+(the corridor is two wide and the clerics blocked them). (4) Keys: in MOVE/ATTACK, **Esc undoes the move**; at the
+menu, **e is END** (it ended AXEL's turn beside the beholder); after a move, d (DONE) gives the menu back.
