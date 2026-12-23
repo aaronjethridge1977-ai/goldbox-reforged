@@ -154,7 +154,8 @@ const WALK_MENU_LEFT := "\u0001WALK"
 ## row24_left while an encounter menu's own line types after its choice (P211): row24_words, row24_lit lit.
 const ENC_MENU_LEFT := "\u0001ENC"
 ## The ops that wait for the text printed before them to type (see _exec).
-const WAITS_FOR_TEXT := ["MENU_HORIZONTAL", "MENU_VERTICAL", "WHO", "ENCOUNTER_MENU", "PARLAY", "INPUT_NUMBER", "INPUT_STRING"]
+const WAITS_FOR_TEXT := ["MENU_HORIZONTAL", "MENU_VERTICAL", "WHO", "ENCOUNTER_MENU", "PARLAY", "INPUT_NUMBER", "INPUT_STRING",
+		"WAIT_KEY", "YES_NO"]
 var _enc := {}                   # the ENCOUNTER_MENU's operands while it is open
 var _enc_waited := false
 ## Characters PRINTed since the script last stopped, and those before the DELAY now running: the original types
@@ -712,6 +713,15 @@ func choose(index: int) -> State:
 			state = State.PROGRAM
 			return state
 		row24_left = PRESS_TO_CONTINUE
+		_menu_kind = ""
+		menu = []
+		state = State.RUNNING
+		return run()
+	if _menu_kind == "yes_no":
+		# Death Knights' YES_NO (Combat Chat 210; Pools' table 0x22): YES the equal flag, NO the not-equal flag, the
+		# bottom line cleared (Talonius' Pools eclvm.pas EclYesNo, read only).
+		compare = 0 if index == 0 else 1
+		compare_eq_only = true
 		_menu_kind = ""
 		menu = []
 		state = State.RUNNING
@@ -1977,6 +1987,25 @@ func _exec(ins: Dictionary) -> void:
 			state = State.DONE
 		"GOTO":
 			_jump(a[0])
+		"WAIT_KEY":
+			# Death Knights (Combat Chat 210; Pools' table 0x1D, no operands): the text stays and row 24 shows the
+			# game's PRESS BUTTON OR ENTER TO CONTINUE lit until a key, then the line clears (DOSBox, lab combat208/dlab,
+			# the shipped slot A's BEGIN ADVENTURING, ECL1.16's opening: combat210/cap n5.png, n6.png; Talonius' Pools
+			# eclvm.pas EclContinuePrompt, read only).
+			_pause_for_menu({}, [EclScript.press_text()])
+		"YES_NO":
+			# Death Knights (Combat Chat 210; Pools' table 0x22): YES NO on row 24, YES lit (DOSBox, the same opening's
+			# DO YOU WISH TO REST?: cap n7.png); the answer in choose().
+			_pause_for_menu({}, ["YES", "NO"])
+			_menu_kind = "yes_no"
+		"CLEAR_TEXT_EXIT":
+			# Death Knights (Combat Chat 210; Pools' table 0x23): the text box cleared, the view drawn again, the script
+			# ended (Talonius' Pools eclvm.pas EclRedrawExit, read only). Not yet seen in DKK.
+			text = ""
+			text_changed = true
+			draw_dirty = true
+			_restore_pick()
+			state = State.DONE
 		"PROGRAM":
 			_restore_pick()
 			program = _value(a[0])

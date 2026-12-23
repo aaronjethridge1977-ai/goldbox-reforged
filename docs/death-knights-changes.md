@@ -176,8 +176,21 @@ save rather than write Pool's layout), the walking screen (blank), and block 16'
 - **CALL keys:** 0x2DCB 62 uses (Silver Blades' refresh key), 0xC01E 7 (*files*).
 - **The banks:** the scripts name cells from 0x4BC3 up as Champions' (0x4BC3/4 the map, 0x4BE6-0x4BE9, 0x4BF2, 0x4BFB,
   0x4C00 on) (*files*: `ecl_stats.txt`); the Player's lab places the script bank at DS:0x8C2D (base 0x4B00) (*Player*).
-- **Open** (to read in GAME.OVR or see in DOSBox): what each new opcode does in DKK; the character window's cells;
-  the start script.
+- **Built (Combat 210), seen in DOSBox** (lab combat208/dlab on :90 with the shipped slot A in its save folder,
+  BEGIN ADVENTURING; frames combat210/cap n4.png-n7.png): **the start script is ECL1 block 16** (BEGIN ADVENTURING from
+  a save whose block cell is 0: the opening, A YEAR HAS PASSED SINCE MYRTANI WAS DEFEATED ...; game.json new_game, the
+  square 7,13 N as the shipped .PTY and the Coach's slot B saved in that block). **WAIT_KEY (0x1D)**: the text stays,
+  row 24 reads PRESS BUTTON OR ENTER TO CONTINUE lit, a key goes on (n5, n6: two texts). **YES_NO (0x22)**: row 24
+  YES NO, YES lit (n7, DO YOU WISH TO REST?); YES the equal flag, NO the not-equal flag (Talonius' Pools EclYesNo, read
+  only, the second look; ours: NO skips the rest to 0x8189, MAYA's eulogy, as the script's IF_NE). **CLEAR_TEXT_EXIT
+  (0x23)** built from Pools' EclRedrawExit (the text box cleared, the view drawn again, the script ended): **not yet seen
+  in DKK**. Ours' walking screen is still blank for DKK (item 8, the pictures), so these were checked by ours' state
+  lines (combat210/README.md), not by a frame of ours.
+- **Open** (to read in GAME.OVR or see in DOSBox): the other eight new opcodes (MENU_HORIZONTAL_BOX, JOURNAL_ENTRY,
+  PLAY_SOUND, LOAD_FILES, ENCOUNTER_NOP, SHOP, FIND_NPC, REMOVE_MEMBER), SPRITE_START's fourth operand and TREASURE's
+  list; whether the 0x00-0x41 opcodes keep Pool's meaning; **cells are bytes in DKK** (the save) where ours keeps
+  words: an ADD past 255 wraps in the original (open: ours'); the character window's cells. The opening's fight
+  (0x8621 LOAD_MON from MON1CHA's 216-byte records, then COMBAT) needs DKK's monster record: combat's next.
 
 ## 5. Rules
 
