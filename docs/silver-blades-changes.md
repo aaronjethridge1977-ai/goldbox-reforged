@@ -1536,6 +1536,43 @@ basilisks: Combat's), 96's medusa with the scroll (byte 0, 21% a step: SIGN WITH
 to 64), the traps' DISARM and SPRING (dice), the stairway's Vala page (no VALA in save G's party), the alcoves' way back
 from the rooms (bytes 4 and 5), the arrival from 82's gates; 97-99 (the castle's upper levels).
 
+## 37. The castle's stairs and the middle level (97) (main chat 286, 2026-12-22)
+
+Frames and scripts in the lab's `data/c286/st286/` (README.txt). The original on olab (:91): boot 1 from save G by
+`st285/way82.sh` into 82, the gates with the staff (`g82s.txt`), then 96's alcoves (`s96.txt`); boot 2 by
+`st285/way66.sh` and 66's ice stairs (`st285/g96.txt`) into 96 at 15,9 W, 96's stair pages (`s96b.txt`, 0x4CC4 4: the
+medusa's 21% roll off), the stairs up into 97 and 97's pages (`s97.txt`, `t97.txt`, `z97.txt`). Ours by
+`st285/sbwin285.sh` with `st283/mkkeys.py` (`k1.txt` from st284/keys4.txt, `k2.txt` from st284/base80.txt).
+
+1. **82's gates and the arrival, equal** (*seen*, 6 frames): YOU ARE AT THE GATES TO THE CASTLE. DO YOU ENTER? YES / NO
+   (wall 9 at 15,11-12 E; the page comes before the step's redraw: NO leaves the party on 15,11); YES: THE SPIRIT OF
+   OSWULF BLESSES YOU AS YOU PASS., then 96 at 0,7 E and the entryway's page. The views of the frames before a step
+   differ: the original keeps the view from before the lab's poked teleport (a second look: gy0 shows gn1's view), ours
+   redraws at the poke (lab artefact; the same for the stair pages below).
+2. **96's alcoves' way back, equal** (*seen*, 10 frames; bytes 4 and 5 with 0x4C04 / 0x4C05 set): AS YOU ENTER THIS
+   ALCOVE ... WAIT / FLEE; FLEE back a square; WAIT: THE SHAKING ... THE DWARF REALIZES THAT THE ALCOVE HAS ROTATED.,
+   the party a square on, turned (byte 4: 5,5 -> 5,6 N; byte 5: 2,10 -> 2,9 S).
+3. **96's on-move pages, equal** (*seen*): off the map at 15,0 E YOU ARE AT A STAIRWAY HEADING UP. DO YOU CONTINUE?, at
+   15,9 E HEADING DOWN, at 0,7 W YOU ARE ABOUT TO LEAVE THE CASTLE. DO YOU CONTINUE?; NO stays (at 0,7 the entryway's
+   page follows once); UP's YES: 97 at 15,0 W. The medusa (byte 0, 21% a step until 0x4CC4 bit 4) came once in boot 1
+   after the stairs' NO: SIGN WITHOUT READING robbed the party and sent it to 64 (dice: not compared).
+4. **97, equal after one fix** (*seen*, 65 frames): the voice at 15,0 (YOUR PUNY SKILLS ...), the rubble and the pit
+   (flags set), the ballista bolts, the lever (NO; CHECK FOR TRAPS, LEAVE IT ALONE), the sign (RETREAT; CHECK FOR TRAPS,
+   RETREAT: the page stays up over EXIT), the iron golems' magic mouth (SPEAK a wrong word: DON'T RESPOND, FLEE;
+   STEELEYE: THE IRON GOLEMS MOVE ASIDE.), the stairs (THIS STAIRWAY LEADS DOWN / UP. DO YOU CONTINUE?), Sargatha
+   (YOU HEAR SOMETHING TO THE SOUTH., WAIT / GIVE CHASE; GIVE CHASE three squares on, the corner's flagstone, 64's
+   cell at 0,11 N), **the storm giants** (PARLAY, BUY IT, WHO WILL BUY THE MAP?, JOURNAL ENTRY 36). **Fixed (code):**
+   ours said THAT CHARACTER IS UNABLE TO. at the giants' WHO: 96's stairway square had run its Vala loop (LOAD_CHAR 6
+   and 7 past a party of six) and ours' one-shot not-found flag (Curse's) was still set. Silver Blades' WHO clears it
+   and its read doesn't (Talonius' Silver Blades EclWho, SpecialReadZ1, read only): rules who_clears_not_found and
+   not_found_sticks (ecl.json). Rerun (ours2b): every frame equal but the clock and a page caught typing.
+5. **The test build**: `test.blocks` + 97; 98 (97's stairs up) and the gateway's 33 still stop. areas.json 3:97 The
+   Castle's Middle Level (P218; unconfirmed).
+
+Not taken: 97's fights (the hydras, driders, giants, cockatrices, golems, Sargatha's WAIT: Combat's), the traps by dice
+(the collapse, the floor, the bolts, the lever's YES, the sign's ADVANCE, the corner's flagstone found), the storm giants'
+REFUSE / ATTACK, the lab and the caches (treasure), 98-99.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a

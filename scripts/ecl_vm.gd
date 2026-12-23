@@ -1025,7 +1025,10 @@ func _char_get(off: int, whole := false) -> int:
 		return charisma_bonus(m.stats[5] if m != null and m.stats.size() > 5 else 0)
 	if off == 0x100:
 		if _char_not_found:
-			_char_not_found = false
+			# Silver Blades (rule not_found_sticks; main chat 286; Talonius' Silver Blades SpecialReadZ1, read only): the
+			# flag stays until a LOAD_CHAR finds a figure or a WHO, so every read gives 0; Curse's read clears it.
+			if not EclScript.rule("not_found_sticks"):
+				_char_not_found = false
 			return 0
 		if m == null:
 			# Main chat 236 (check 1083, Curse's guildmaster raid, ECL2.2 0x9D77): a creature LOAD_CHAR selected past the
@@ -2035,6 +2038,11 @@ func _exec(ins: Dictionary) -> void:
 			# it ended, so a DAMAGE after it prints its hit line there (row 20 after a three-row question), not under
 			# the prompt. _who_prev keeps that text for _box_start.
 			_who_prev = text if EclScript.rule("who_keeps_cursor") else ""
+			if EclScript.rule("who_clears_not_found"):
+				# Silver Blades (main chat 286; Talonius' Silver Blades EclWho, read only): WHO clears LOAD_CHAR's not-found
+				# flag. DOSBox (ECL3.97 0x860C, the storm giants' map, after 96's Vala loop ran LOAD_CHAR past the party):
+				# the member picked buys the map; ours said THAT CHARACTER IS UNABLE TO.
+				_char_not_found = false
 			text = _string(a[0])
 			_who_text = text
 			text_changed = true
