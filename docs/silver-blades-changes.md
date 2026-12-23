@@ -1739,6 +1739,25 @@ Lab `data/c292/st292` (README.txt): `pdk.py` puts the party on 3,5 N (save D, bl
 
 The other keys still wait on their own sightings.
 
+## 46. A sixth of Combat 183's 'as Curse' keys seen: load_recalcs_record (main chat 293, 2026-12-23)
+
+Lab `data/c293/st293` (README.txt): `poke.py` writes stale cached fields into a save copy's member file (NESSA,
+CHRDATD5.SAV: movement +0x1B6 = 3, load +0x19B = 5, THAC0 +0x1AA = 30, AC +0x1AB = 40; the save's own are 12, 171,
+41, 54); `lrr.py` reads the party's records in the original's memory (the list at DS:0x7D3C, the next at +0x19D).
+
+1. **load_recalcs_record true** (*seen*, two looks): the original (olab, `st264/oboot.sh d`) at the walking menu held
+   NESSA's **12, 171, 41, 54** in memory (`lrr_orig.log`), the other five as saved; her VIEW (a second look):
+   ARMOR CLASS 6, THAC0 19, ENCUMBRANCE 171, MOVEMENT 12 (`nessa_view.png`). Ours (`sbwin293.sh`, POKE=CHRDATD5.SAV;
+   load D, ENCAMP, SAVE D) wrote her record back with the stale **3, 5, 30, 40** (`ours1`); its VIEW showed the
+   live values, so the sheet hid it, but a fight's movement and the cached THAC0 / AC were the save's.
+   Code (main.gd's loader): Curse's branch now runs only outside Silver Blades; Silver's branch, after
+   SilverRules.recalc, runs PartyMember.refresh_load_word when the key is on (the load word, the cached movement, the
+   THAC0 / AC cache unfrozen). Content: game.json `load_recalcs_record` true. After it ours wrote **12, 171, 41, 54**,
+   the other five unchanged (`ours2`), as the original's memory.
+
+The other keys (walk_hold_ms, placement_map_walls, deco_from_script, mirror_stands_up, camp_keeps_square, npc_add,
+share_spare_one, monster_colour_dice) still wait on their own sightings.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
