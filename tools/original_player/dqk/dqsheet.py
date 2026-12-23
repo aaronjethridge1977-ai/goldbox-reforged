@@ -17,6 +17,12 @@ they are under level"; Coach 39, Jeremy 2026-12-23: "the party uses all the stre
   dqsheet.py waive "LINE" "REASON"   logs a reason for one verdict line (its text or a part: one line must match) in
              $DQ_LAB/waivers.tsv; the gate passes a waived line. A line whose text changes is a new line.
   dqsheet.py gate            the party gate as fight.py runs it (exit 7 refused, 0 clear)
+  --foes "NAME,NAME"         (any command; or $DQ_FOES) the fight's foes, for the sword-and-board rule (the Lead,
+             2026-12-23 16:01, Jeremy): the fighters READY the best one-hander and the best shield, except against
+             dragons (a foe that breathes or has dragon fear: dqmon.py), where they READY the Footman's Dragonlance;
+             a better one-hander another class carries goes to the fighter who lacks one. In a fight fight.py's gate
+             passes the live foes; no foes given: no dragon. The gate lists a lance readied with no dragon, and sword
+             and board not readied, under UNREADIED.
 The run's folder: $DQ_RUN, else $DQ_LAB/runs/$LEAD_RUN (env.sh's $R). The gate's save: $DQ_SAVE; else the slot
 dqstart loaded in this run (runs/<run>/loaded.json) or a slot the game wrote after it; else the newest slot.
 
@@ -244,8 +250,9 @@ class Plan:
 	"""What fix and ready do and the verdict lists: steps on a copy of the party's items, so later steps see earlier
 	ones. Each line: (kind, member, item index in the record, text); kind ready / unready / view (READY with an
 	effect) / give (by edit) / info (no gate)."""
-	def __init__(self, cs):
+	def __init__(self, cs, foes=None):
 		self.cs = cs
+		self.foes = foes      # the fight's foes (names; None: not given, the rule takes no dragon)
 		self.items = {c['name']: [bytearray(r) for r in c['items']] for c in cs}
 		self.was = {id(r): r[10] for its in self.items.values() for r in its}   # fix writes these: READY is the game's
 		self.lines = []
@@ -260,6 +267,7 @@ class Plan:
 		for c in [c for c in cs if any(w == c['name'] for k, w, i, t in self.lines[n:] if k == 'give') or
 				any(t.split(' -> ')[-1].startswith(c['name']) for k, w, i, t in self.lines[n:] if k == 'give')]:
 			self.member(c)
+		self.sword_and_board()
 		seen = set()
 		self.lines = [x for x in self.lines if x[0] != 'info' or not (x[3] in seen or seen.add(x[3]))]
 
@@ -366,6 +374,50 @@ class Plan:
 					self.move(m, junk[0], c, 'room for a scroll; %s has no use for it' % m['name'])
 				self.move(c, r, m, '%s can SCRIBE %s' % (m['name'], ', '.join(dqitem.spell(x) for x in need(m))))
 
+	def sword_and_board(self):
+		"""The Lead's rule of 2026-12-23 16:01 (Jeremy): the fighters (knight, fighter, paladin) carry sword and board,
+		the best one-handed weapon and the best shield, except against dragons, where they READY the Footman's
+		Dragonlance (two hands). A better one-hander a member of another class carries (MOONSHINE's Long Sword +4)
+		goes to the fighter who lacks one. A dragon: a foe whose record breathes or has dragon fear (dragons())."""
+		fs = [c for c in self.cs if c['cls'].rstrip('?') in FIGHTERS]
+		if not fs:
+			return
+		drag = dragons(self.foes or [])
+		why = ' (dragons in the fight: %s)' % ', '.join(drag) if drag else \
+			' (sword and board: %s)' % ('no dragon in the fight' if self.foes else 'no foes given, so no dragon')
+
+		def one(c): return [r for r in self.items[c['name']] if melee(r) and hands(r) == 1 and allowed(c, r) and
+			'LANCE' not in nm(r)]
+
+		def best1(c): return max([plus(r) for r in one(c)] + [-99])
+		for c in [c for c in self.cs if c not in fs]:
+			for r in list(self.items[c['name']]):
+				if r[10] or not melee(r) or hands(r) != 1 or 'LANCE' in nm(r):
+					continue
+				want = [o for o in fs if allowed(o, r) and plus(r) > best1(o) and len(self.items[o['name']]) < dqitem.MAX_ITEMS]
+				if want:
+					o = min(want, key=best1)
+					self.move(c, r, o, '%s lacks one; sword and board, the Lead 16:01' % o['name'])
+		for c in fs:
+			its = self.items[c['name']]
+			lance = [r for r in its if melee(r) and 'DRAGONLANCE' in nm(r) and allowed(c, r)]
+			sword = max(one(c), key=plus) if one(c) else None
+			sh = [r for r in its if slot(r) == 1 and allowed(c, r)]
+			shield = max(sh, key=armour) if sh else None
+			if drag and lance:
+				keep = [max(lance, key=plus)]
+			elif drag:
+				self.add('info', c, None, '%s: dragons in the fight (%s) and no Footman\'s Dragonlance carried' % (
+					c['name'], ', '.join(drag)))
+				continue
+			else:
+				keep = [x for x in (sword, shield) if x is not None]
+			for x in [x for x in self.ready(c) if (slot(x) == 0 and melee(x) or slot(x) == 1) and x not in keep]:
+				self.do(c, x, False, why)
+			for x in keep:
+				if not x[10]:
+					self.do(c, x, True, why)
+
 	def member(self, c):
 		its = self.items[c['name']]
 		# armour, shield, bracers, cloak and rings: by the AC they add (ac_points)
@@ -408,10 +460,35 @@ class Plan:
 		w = [x for x in self.in_slot(c, 0) if melee(x) and hands(x) == 2]
 		one = [r for r in its if melee(r) and hands(r) == 1 and not r[10] and allowed(c, r)]
 		sh = [r for r in its if slot(r) == 1 and not r[10] and allowed(c, r)]
-		if w and one and sh:
+		if w and one and sh and c['cls'].rstrip('?') not in FIGHTERS:   # the fighters: sword_and_board() decides
 			o, s1 = max(one, key=plus), max(sh, key=armour)
 			self.add('info', c, w[0], '%s: a choice: %s readied (two hands); carried %s and %s (+%d AC)' % (c['name'],
 				nm(w[0]), nm(o), nm(s1), armour(s1)))
+
+
+FIGHTERS = ('knight', 'fighter', 'paladin')
+RULE_WHY = re.compile(r'\((dragons in the fight|sword and board): ')
+
+
+def dragons(foes):
+	"""The foes (names, a fight's) that are dragons: a record that breathes (an ability 'breathes ...') or has dragon
+	fear (dqmon.py's abilities; the Lead's 16:01 rule). A name with no record is not a dragon."""
+	import dqmon
+	out = []
+	for f in foes:
+		ks = dqmon.find(f.replace('_', ' ').strip())
+		if not ks:
+			continue
+		r = dqmon.row(ks[0])
+		if any(x['what'].startswith('breathes') or 'dragon fear' in x['what'] for x in r.get('effects', [])):
+			out.append(dqmon.name(dqmon.records()[ks[0]]))
+	return sorted(set(out))
+
+
+def env_foes():
+	"""The fight's foes from $DQ_FOES (names, comma separated), else None."""
+	v = os.environ.get('DQ_FOES', '').strip()
+	return [x.strip() for x in v.split(',') if x.strip()] or None
 
 
 def gear_lines(c, plan=None):
@@ -421,7 +498,8 @@ def gear_lines(c, plan=None):
 		if r[11] & (dqitem.F_HIDE1 | dqitem.F_HIDE2):
 			ui.append('%s: %s (carried as %s)' % (c['name'], nm(r), dqitem.shown_name(r)))
 	if plan:
-		un = [t for k, who, i, t in plan.lines if who == c['name'] and k in ('ready', 'give', 'view')]
+		un = [t for k, who, i, t in plan.lines if who == c['name'] and (k in ('ready', 'give', 'view') or k == 'unready'
+			and RULE_WHY.search(t))]   # the sword-and-board rule's unready lines gate too (a lance with no dragon)
 	return un, ui
 
 
@@ -474,9 +552,9 @@ def robe(c):
 	return 'WHITE' if c['align'].endswith('good') else 'BLACK' if c['align'].endswith('evil') else 'RED'
 
 
-def verdict(cs, need, hall, plan=None):
+def verdict(cs, need, hall, plan=None, foes=None):
 	"""{head: [lines]} for LEVELS WAITING, UNREADIED, UNIDENTIFIED, SPELLS, and INFO (never gates)."""
-	plan = plan or Plan(cs)
+	plan = plan or Plan(cs, foes)
 	lv, un, ui, sp = [], [], [], []
 	for c in cs:
 		for k, n, nxt, w in next_level(c):
@@ -593,8 +671,9 @@ def waivers():
 def sha(path): return hashlib.sha1(open(path, 'rb').read()).hexdigest()
 
 
-def write_sheet(path, v):
-	j = dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), save=os.path.abspath(path), sha1=sha(path), verdict=v)
+def write_sheet(path, v, foes=None):
+	j = dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), save=os.path.abspath(path), sha1=sha(path), verdict=v,
+		foes=sorted(foes) if foes else None)
 	p = os.path.join(run_dir(), 'sheet.json')
 	json.dump(j, open(p, 'w'), indent=1)
 	return p
@@ -621,17 +700,20 @@ def source_save():
 	return None, 'no save found (set DQ_SAVE)'
 
 
-def gate():
-	"""(ok, text): the party gate. Refreshes the run's sheet.json when it is not of the source save."""
+def gate(foes=None):
+	"""(ok, text): the party gate. Refreshes the run's sheet.json when it is not of the source save or of these
+	foes (FOES: the fight's foe names, fight.py's live ones; else $DQ_FOES; else none given: the sword-and-board rule
+	takes no dragon)."""
+	foes = foes if foes is not None else env_foes()
 	path, how = source_save()
 	if not path or not os.path.exists(path):
 		return False, 'PARTY GATE: %s' % how
 	p = os.path.join(run_dir(), 'sheet.json')
 	j = json.load(open(p)) if os.path.exists(p) else None
-	if not j or j.get('sha1') != sha(path):
+	if not j or j.get('sha1') != sha(path) or j.get('foes') != (sorted(foes) if foes else None):
 		d = open(path, 'rb').read()
-		v = verdict([read(d, m) for m in members(d)], [], HALL)
-		write_sheet(path, v)
+		v = verdict([read(d, m) for m in members(d)], [], HALL, foes=foes)
+		write_sheet(path, v, foes)
 		j = json.load(open(p))
 	v, w = j['verdict'], waivers()
 	open_ = [(h, x) for h in GATE for x in v[h] if x not in w]
@@ -671,7 +753,7 @@ def cmd_fix(a):
 	d = open(a[0], 'rb').read()
 	ms = members(d)
 	cs = [read(d, m) for m in ms]
-	plan = Plan(cs)
+	plan = Plan(cs, env_foes())
 	out = bytearray(d[:ms[0][0]])
 	for (o, name, cnt, end), c in zip(ms, cs):
 		its = plan.items[c['name']]
@@ -712,7 +794,7 @@ def cmd_ready(a):
 	path, how = (a[0], 'given') if a else source_save()
 	d = open(path, 'rb').read()
 	cs = [read(d, m) for m in members(d)]
-	plan = Plan(cs)
+	plan = Plan(cs, env_foes())
 	if any(k == 'give' for k, w, i, t in plan.lines) or any(r[11] & 6 for c in cs for r in c['items']):
 		print('%s: items to give or identify first: dqsheet.py fix IN OUT, load OUT, then ready' % path); return 4
 	steps = [(who, i, k, t) for k, who, i, t in plan.lines if k in ('ready', 'unready', 'view')]
@@ -762,6 +844,8 @@ def main(a):
 		return cmd_waive(a[1:])
 	if a and a[0] == 'ready':
 		return cmd_ready(a[1:])
+	if '--foes' in a:
+		i = a.index('--foes'); os.environ['DQ_FOES'] = a[i + 1]; a = a[:i] + a[i + 2:]
 	if a and a[0] == 'gate':
 		ok, t = gate(); print(t); return 0 if ok else 7
 	need = []; hall = HALL
@@ -775,10 +859,10 @@ def main(a):
 		print(__doc__); return 2
 	d = open(a[0], 'rb').read()
 	cs = [read(d, m) for m in members(d)]
-	v = verdict(cs, need, hall)
+	v = verdict(cs, need, hall, foes=env_foes())
 	w = waivers()
 	if not need:
-		write_sheet(a[0], v)    # the gate's copy (a --need sheet is the plan's, not the gate's: not written)
+		write_sheet(a[0], v, env_foes())    # the gate's copy (a --need sheet is the plan's, not the gate's: not written)
 	if mode == 'brief':
 		print(brief(v, w))
 	else:

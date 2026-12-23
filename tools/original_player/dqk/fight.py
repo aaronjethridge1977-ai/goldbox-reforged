@@ -600,7 +600,11 @@ def gate_check():
 	(exit 7, the list) while UNREADIED, UNIDENTIFIED or SPELLS hold a line with no reason logged (dqsheet.py waive).
 	LEVELS WAITING only warns. tools/original_player/README.md, "The party gate"."""
 	import dqsheet
-	ok, t = dqsheet.gate()
+	try:   # the fight's foes for the sword-and-board rule (the live combatants of the other side)
+		foes = sorted({w.name for w in combatants(Mem()) if w.side != PARTY_SIDE and w.name}) or None
+	except Exception:
+		foes = None
+	ok, t = dqsheet.gate(foes)
 	if not ok:
 		print(t); sys.exit(7)
 	if len(t.splitlines()) > 1 and not os.environ.get('DQ_GATE_QUIET'):
