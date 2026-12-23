@@ -46,3 +46,16 @@ block 7's on-move ON_GOTO on [009B] at 8639; event 16 = the workshop (17,25), 14
 GAME.FON's lowercase glyphs (small capitals, rows 0,1,3,4,6,8,9 of 12) on the 8-pixel grid at any y (the menu bar
 is at y 189): an exact match, so names, HP, the time, the text box, the bar and the journal-word box come back as
 typed. Pictures and the fight map aren't text: Read the PNG for those. Staged for `~/gbr/player_lab/shared/`.
+
+**Items by edit (Coach 35):** `dqitem.py list SAVE [MEMBER] [--raw]` prints each member's items as VIEW ITEMS shows
+them (YES/NO readied, the name as shown, the full name when VIEW hides words, the bonus; a scroll's spells), with
+the ITEM.DAT id (`~id`: same type and words, other bonus; `-`: none). `dqitem.py give SAVE OUT MEMBER ITEM
+[--bonus N] [--known]` adds an item: ITEM is a treasure id as the ECL gives it (1-based: id N = ITEM.DAT record
+N-1) or its full name; --bonus N takes the same item's +N record; --known shows its full name (a chest gives it
+unidentified: STAFF SLING for a Staff Sling +3; the +3 counts anyway). The vault is copied with it when both are
+SAVGAM<x>.QSV. `dqitem.py find TEXT` lists ITEM.DAT ids by name. The layout and what each byte is (and isn't
+known) are in the script's docstring. Checked in coach3 (DOSBox :94, 2026-12-23): list = VIEW for all 77 items of
+the Player's slot F; a given Staff Sling +3 shows, readies (THAC0 10 -> 6, 2D4+3) and hits in L42's fight; the
+White Mage Scroll's spells match SCRIBE. Luminari's chest (ECL 12 A4FD: 49, 252, 254) = MIRROR, RED MAGE SCROLL
+(Disintegrate, Mass Invisibility, Meteor Swarm), WHITE MAGE SCROLL (Delayed Blast Fireball, Otto's Irr. Dance,
+Power Word Kill).
