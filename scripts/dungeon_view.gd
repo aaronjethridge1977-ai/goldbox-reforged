@@ -56,9 +56,17 @@ func render(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> PackedB
 	_backdrop(px)
 	if sky_pics.size() == 3:
 		_sky_pictures(px, map.flag(x, y) < 0x80, facing)
-	if back_pics.size() == 2:
-		var pic: Dictionary = back_pics[0 if map.flag(x, y) >= 0x80 else 1]
-		if not pic.is_empty():
+	if back_pics.size() >= 2:
+		var pics: Array = [back_pics[0 if map.flag(x, y) >= 0x80 else 1]]
+		# Combat 216 (Talonius' Pools view3d.pas DrawBackdrop, read only: the sky by the clock's hour, 14 on the
+		# other picture; DOSBox, Kalaman 2,3 W: the clouds at 13:41, f/k0; the dark sky at 14:06 and 14:08, f/l4, f/m2):
+		# outdoors from that hour the night sky (game.json backdrop night_block, 88x44) over the day picture's top.
+		if back_pics.size() == 3 and map.flag(x, y) < 0x80 \
+				and hour >= int(GameData.game().get("backdrop", {}).get("night_from_hour", 99)):
+			pics.append(back_pics[2])
+		for pic: Dictionary in pics:
+			if pic.is_empty():
+				continue
 			for yy in mini(int(pic.h), SIZE):
 				for xx in mini(int(pic.w), SIZE):
 					var c: int = pic.px[yy * int(pic.w) + xx]
@@ -305,6 +313,8 @@ static func load_back(game_path: String, wall_set: int) -> Array:
 	if sky != null and sky.blocks.has(int(cfg.get("outdoor_block", 2))):
 		outdoor = _indices(sky.blocks[int(cfg.get("outdoor_block", 2))])
 	_back_cache[key] = [indoor, outdoor]
+	if sky != null and cfg.has("night_block") and sky.blocks.has(int(cfg.night_block)):
+		_back_cache[key].append(_indices(sky.blocks[int(cfg.night_block)]))
 	return _back_cache[key]
 
 
