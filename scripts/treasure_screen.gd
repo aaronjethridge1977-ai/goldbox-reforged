@@ -576,7 +576,10 @@ static func draw_ask(scr: GameScreen, green: String, white: String) -> void:
 	var words := []
 	for w in green.strip_edges().split(" "):
 		words.append([w, GameScreen.GREEN])
-	words.append(["", GameScreen.GREEN])     # the original's two spaces after the full stop
+	# The original's two spaces after the full stop; Death Knights' one (START.EXE 0xD0CB "there is still treasure
+	# left. " then the question; DOSBox, the patrol's fight, lab combat214 o_r2: game.json loot ask_one_space).
+	if not bool(GameData.game().get("loot", {}).get("ask_one_space", false)):
+		words.append(["", GameScreen.GREEN])
 	for w in white.split(" "):
 		words.append([w, GameScreen.WHITE])
 	var col := 1
