@@ -45,8 +45,18 @@ static func is_picture(block: PackedByteArray) -> bool:
 		return false
 	var h := block.decode_u16(0)
 	var w8 := block.decode_u16(2)
-	var n := block.decode_u8(8)
+	var n := frame_count(block)
 	return h > 0 and w8 > 0 and n > 0 and block.size() == HEADER_SIZE + n * h * w8 * 4
+
+
+## The block's frame count: its byte 8, except a block of 256 frames, whose byte holds 255 (Death Knights' 8X8D1 block
+## 1, the first wall set's tiles: 8,209 bytes = 17 + 256 x 32; Combat Chat 210).
+static func frame_count(block: PackedByteArray) -> int:
+	var n := block.decode_u8(8)
+	var fb := block.decode_u16(0) * block.decode_u16(2) * 4
+	if n == 255 and fb > 0 and block.size() == HEADER_SIZE + 256 * fb:
+		return 256
+	return n
 
 
 static func decode(block: PackedByteArray) -> EgaPicture:
@@ -57,7 +67,7 @@ static func decode(block: PackedByteArray) -> EgaPicture:
 	pic.width = block.decode_u16(2) * 8
 	pic.x = block.decode_u16(4)
 	pic.y = block.decode_u16(6)
-	var count := block.decode_u8(8)
+	var count := frame_count(block)
 	var frame_bytes := pic.width * pic.height / 2
 	for f in count:
 		pic.frames.append(_pixels_to_image(block, HEADER_SIZE + f * frame_bytes, pic.width, pic.height))

@@ -615,6 +615,8 @@ func _new_game() -> void:
 		_pos = Vector2i(int(start.get("x", NEW_GAME_PLACE.x)), int(start.get("y", NEW_GAME_PLACE.y)))
 		_facing = (int(start.get("facing", NEW_GAME_PLACE.z)) & 3) as DungeonView.Dir
 	# Cells the game's start sets (game.json new_game "cells"; Silver Blades' difficulty, VETERAN: main chat 254).
+	if start.has("wall_set"):
+		_vm.wall_set = int(start.wall_set)     # Death Knights (Combat Chat 210)
 	var cells: Dictionary = start.get("cells", {})
 	for c in cells:
 		_vm.write_byte(String(c).hex_to_int(), int(cells[c]))
@@ -2611,6 +2613,8 @@ func load_original_save(letter: String) -> bool:
 	# The interface state (EclVM.ifc_state): LoadGame keeps the saved one as the state before (0x3207), the game loop
 	# sets the overland's or the 3D view's by the cell (Talonius' Curse saveload, eclvm GameLoop, read only).
 	_vm.prev_ifc = s[pos_at + 6]
+	if GameData.save_offset("wall_set_at", -1) >= 0:
+		_vm.wall_set = s[GameData.save_offset("wall_set_at", -1)]     # Death Knights' loaded wall set (Combat Chat 210)
 	_vm.ifc_state = 4 if view_3d else 3
 	var walls_at := GameData.save_offset("wall_sets", -1)
 	_no_map = false
@@ -5696,6 +5700,7 @@ func _area_deco(file_no: int, area_id: int) -> Array:
 
 
 var _scripts := {}   # "file:id" -> EclScript
+var _walls_set := -1  # Death Knights: the wall set _walls was built from
 
 
 func _script(file_no: int, id: int, ecl: DaxFile = null) -> EclScript:
@@ -5796,6 +5801,11 @@ func _show() -> void:
 		if _screen.visible:
 			_draw_screen()
 		return
+	if GameData.game().has("wall_sets") and (_walls_for != _map_index or _walls_set != _vm.wall_set):
+		# Death Knights (Combat Chat 210): one loaded wall set of 15 walls, not three LOAD_AREA_DECO slots.
+		_walls = WallSet.build_set(_game_path, _vm.wall_set)
+		_walls_for = _map_index
+		_walls_set = _vm.wall_set
 	if _walls_for != _map_index:
 		var file_no := int(String(e.file).trim_prefix("GEO").trim_suffix(".DAX"))
 		_deco = _area_deco(file_no, e.id)

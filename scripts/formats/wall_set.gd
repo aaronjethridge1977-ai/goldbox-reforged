@@ -56,8 +56,26 @@ static func build_for_area(game_path: String, file_no: int, deco: Array) -> Wall
 	return build(game_path, file_no, segments)
 
 
+## Death Knights' wall set `id` (Combat Chat 210): one WALLDEF block of 15 walls, in whichever WALLDEF<n> holds it
+## (WALLDEF1: 1; 2: 3, 4; 3: 5, 6; 4: 2; 5: 7), its tiles 8X8D<n>'s block of the same id; null when none holds it.
+static func build_set(game_path: String, id: int) -> WallSet:
+	var n := set_file(game_path, id)
+	if n <= 0:
+		return null
+	return build(game_path, n, [[id, 0], [id, 5], [id, 10]], true)
+
+
+## The WALLDEF file number holding block `id` (1-9), 0 if none.
+static func set_file(game_path: String, id: int) -> int:
+	for n in range(1, 10):
+		var walldef := DaxFile.open(game_path.path_join("WALLDEF%d.DAX" % n))
+		if walldef != null and walldef.blocks.has(id):
+			return n
+	return 0
+
+
 ## Builds walls from [[walldef_id, first_wall], ...]: 5 walls from each, in order.
-static func build(game_path: String, file_no: int, segments: Array) -> WallSet:
+static func build(game_path: String, file_no: int, segments: Array, own_tiles: bool = false) -> WallSet:
 	var ws := WallSet.new()
 	var walldef := DaxFile.open(game_path.path_join("WALLDEF%d.DAX" % file_no))
 	var tilesets := DaxFile.open(game_path.path_join("8X8D%d.DAX" % file_no))
@@ -75,6 +93,11 @@ static func build(game_path: String, file_no: int, segments: Array) -> WallSet:
 		if count < first + 5:
 			continue
 		# Each WALLDEF block indexes its own tile list.
+		if not tile_cache.has(id) and own_tiles:
+			# Death Knights (Combat Chat 210): a wall's byte is a tile of the set's own 256 (8X8D<n> block <id>).
+			var own: Array[PackedByteArray] = []
+			own.append_array(_tiles_from(tilesets.blocks.get(id, PackedByteArray())))
+			tile_cache[id] = own
 		if not tile_cache.has(id):
 			var tiles: Array[PackedByteArray] = [_transparent_tile()]
 			tiles.append_array(_tiles_from(shared.blocks.get(203, PackedByteArray())))
@@ -108,7 +131,7 @@ static func _tiles_from(block: PackedByteArray) -> Array[PackedByteArray]:
 	var out: Array[PackedByteArray] = []
 	if not EgaPicture.is_picture(block) or block.decode_u16(0) != 8 or block.decode_u16(2) != 1:
 		return out
-	var count := block.decode_u8(8)
+	var count := EgaPicture.frame_count(block)
 	for f in count:
 		var t := PackedByteArray()
 		t.resize(64)

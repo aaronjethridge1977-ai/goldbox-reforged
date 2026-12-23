@@ -181,6 +181,9 @@ var notes: Array[String] = []    # things the engine would do but can't yet
 var new_ecl := -1                # block id requested by NEW_ECL
 var area_map := []               # last LOAD_AREA_MAP operands
 var area_deco := []              # last LOAD_AREA_DECO operands
+## Death Knights' one loaded wall set (game.json "wall_sets"; Combat Chat 210): a WALLDEF block of 15 walls by id, the
+## saved game's byte 0xA08; -1 in the other games (their three LOAD_AREA_DECO slots).
+var wall_set := -1
 ## The wilderness map, which band of it LOAD_AREA_MAP 4,4,0 / 5,5,0 / 6,6,0 last chose
 ## (0..2), and whether the party is out on it (false in a 3D area).
 var overland: OverlandMap
@@ -330,6 +333,7 @@ func copy_from(src: EclVM) -> void:
 	typewriter = src.typewriter
 	_title_keep = src._title_keep
 	_menu_dest = src._menu_dest.duplicate()
+	wall_set = src.wall_set
 	_parlay_values = src._parlay_values.duplicate()
 	encounter_distance = src.encounter_distance
 	encounter_advances = src.encounter_advances
@@ -2737,6 +2741,21 @@ func _exec(ins: Dictionary) -> void:
 		"LOAD_AREA_DECO":
 			area_deco = [_value(a[0]), _value(a[1]), _value(a[2])]
 			_arrival_load(2)
+		"LOAD_FILES":
+			# Death Knights (Combat Chat 210; Pools' table 0x21, two operands): a map below 127 loads while the 3D view's
+			# cell is set (the loaded map's id at 0x4BC5, the engine's 0x49C5: the saves' C 36, I 48, J 98); a wall set
+			# other than 255 and the one loaded loads (Talonius' Pools eclvm.pas EclLoadFiles, read only). DKK's 23
+			# LOAD_FILES all pass 127 for the walls, which no WALLDEF holds: the set stays (where each map's set comes
+			# from is open: docs/death-knights-changes.md section 4).
+			var m := _value(a[0])
+			var w := _value(a[1])
+			if m < 127 and read_byte(VIEW_3D) != 0:
+				area_map = [m, 0, 0]
+				write_byte(AREA_MAP_ID, m)
+				on_overland = false
+			if w != 255 and w != 127:
+				wall_set = w
+			_arrival_load(3)
 		"SURPRISE":
 			# As the original: a d6 for each side against (d + 2 - a) and (b + 2 - c); the
 			# monsters' surprise wins when both come up (names from ssi-engine: the result

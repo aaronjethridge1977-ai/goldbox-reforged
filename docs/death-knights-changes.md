@@ -50,8 +50,10 @@ What the engine needs, in the order a new game's start meets it.
 Done so far: **items 1 (part), 3, 4 (load)**, Combat 210: the pack (`game.json`, `ecl.json` with Pools' table and
 Champions' banks, `record.json`), `GBR_GAME=deathknights`, and **an original's save loads** (`SAVGAM<x>.PTY`, cells as
 bytes, the .GAM / .JNK / .EFF members): the shipped slot A to the party menu, coach3's B (ECL1.16, 7,13 N) and
-combat208's J (ECL3.98, 8,14 W 21:52) into the area. Not yet: the .WIZ (spells), writing a .PTY (ours refuses to
-save rather than write Pool's layout), the walking screen (blank), and block 16's init hangs (item 2: the handlers).
+combat208's J (ECL3.98, 8,14 W 21:52) into the area. Then **item 2's first three handlers** (WAIT_KEY, YES_NO,
+CLEAR_TEXT_EXIT; section 4) and **LOAD_FILES with the walls** (section 1): the outpost's walls drawn as the original's.
+Not yet: the .WIZ (spells), writing a .PTY (ours refuses to save rather than write Pool's layout), the view's ceiling
+and floor, the frame and two-row menus (item 5), the other eight handlers, DKK's monsters (the opening's fight).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
@@ -91,7 +93,17 @@ save rather than write Pool's layout), the walking screen (blank), and block 16'
 - **New beside Champions':** BACK1-5, SKYGRND (2 blocks), ITEM0 (one 1,632-byte block), MUSIC (8 blocks), SOUND (one
   14,064-byte block) (*files*). `ITEMS` 2,050 bytes, as Champions'. `DKK.CFG`: `E` (EGA, 16 colours), `A`, `M`, the two
   save folders (*files*).
-- **GEO** blocks 1,026 bytes as before; GEO1 holds 32, 33, 34, 36 (*files*).
+- **GEO** blocks 1,026 bytes as before; GEO1 holds 32, 33, 34, 36 (*files*); Pool's layout (a 2-byte header, then the
+  N/E nibbles, S/W nibbles, flags, doors: the borders line up only so; Combat 210).
+- **The walls (Combat 210, seen):** one wall set of 15 walls at a time (Pools'), **a WALLDEF block by id** in whichever
+  WALLDEF holds it (1: 1; 2: 3, 4; 3: 5, 6; 4: 2; 5: 7), **its tiles 8X8D<n>'s block of the same id, 256 of them, a
+  wall's byte indexing them directly** (Pool's list starts with a clear tile and 8X8D1 block 203's 45); a block of 256
+  tiles holds 255 in its count byte (8X8D1 block 1: 8,209 bytes). The save keeps the set at 0xA08 (the outpost's C 1,
+  disk 2's I 2, disk 3's J 7); every LOAD_FILES passes 127 for the walls, so **which set a map wants is open** (a new
+  game starts on 1). DOSBox (lab combat208/dlab, the Coach's slot C at the outpost, 6,9 turned S, W, N, E: combat210/cap
+  m2-m5, turns_vs.png with ours under): the same walls and doors in every facing. **Still DKK's own and not ours yet:**
+  the view's ceiling and floor (grey with wooden beams indoors: BACK / SKYGRND, ours draws Pool's sky and ground), the
+  view's box (smaller, double-lined) and the screen's frame, the mixed-case menu on row 24.
 
 ## 2. The character
 
