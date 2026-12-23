@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Player 475: wmap.py GEO_BLOCK: ASCII wall map of a DQK GEO.GLB block (| and - walls, = door bits set; event id & 63 in the cell)."""
 import sys
-exec(open('/home/aaron/gbr/player_lab/p471/glbecl.py').read().split('ecl.read_dax')[0])
-d = read_glb('/home/aaron/gbr/player_lab/dqroot/DISK3/GEO.GLB')[int(sys.argv[1])]
+import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glbecl.py')).read().split('ecl.read_dax')[0])
+d = read_glb(os.environ.get('DQ_ROOT', os.path.expanduser('~/gbr/player_lab/dqroot')) + '/DISK3/GEO.GLB')[int(sys.argv[1])]
 H, W = d[0], d[1]  # header: height, width (Player 475: GEO 3 is 20 wide x 39 tall; square blocks hid it)
 n = W * H; o = 8
 wne, wsw, info, bar = d[o:o+n], d[o+n:o+2*n], d[o+2*n:o+3*n], d[o+3*n:o+4*n]
