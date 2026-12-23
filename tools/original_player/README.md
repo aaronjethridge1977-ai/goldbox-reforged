@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 501 (2026-12-23): L6 won again (saved), L2 -> L3, three spider/bat fights won, the last camp horde passed by save edit; rested at 8,4
+
+- Lab `~/gbr/player_lab/p501` (p500's). Slot E cmp equal; the live DOSBox :96 (pid 606541) was on 11,19: kept.
+- **L6 (5,18) won try 1, no deaths** (5,257 each): LUNA, MOONSHINE Hold Monsters x2 each; **the cast is delayed: the
+  aim opens on a later turn**, so a loop must stop on "SPELL:" (`qnm.sh`: QUICK all but the mages, stops on a mage's
+  menu, an open aim or a prompt). With only 2 free foes in range, the 4-pick aim can't fill: Escape closed it and the
+  picks took. **Saved at once: slot F `saves/dq_F_l6won501`.**
+- **Luminari's levels are regions of one map (GEO 5)** (*code*, info - 128 = event): stairs 7,14 (160, L1 up), 11,18
+  (161, L2 down), 7,22 (162, L2 up -> L3 11,7), 12,7 (163, L3 down), **8,3 (164, L3 up -> L4 8,13)**, 8,14 (165, L4
+  down), **12,10 (166, L4 up -> L5, the vortex)**. goto.sh walks on after a stairs jump: give the next level's target.
+- L3 arrival 11,6: enormous spiders + huge bats won (mages' MM: `mmsp.sh`), 3,533; slot G. 8,4: **a gnome pouting on
+  the stairs** ("I WANT MY DUALCYCLETRANSITENHANCER"; OFFER HELP: he pouts): an open line.
+- **The spider/bat counter (*code* b11 8154-8255, 8635-872B):** [0137] (save byte 310) += 1 a won spider/bat fight;
+  &3 picks the roster (0 plain, >= 1 the horde) and a camp REST's interrupt chance (30, 50 at 2, **0 at 3**). Rest fight
+  1 won (5,700, slot H); the third horde (5:53 PM) lost twice (BAND dead; then SIR, BAND, MOONSHINE dead):
+  `p501/defeat_l3horde.md`; **passed by save edit** (card 17): byte 310 18 -> 19, +11,400 each (try 2's figure), slot J
+  `saves/dq_J_hordeedit501`; then REST 12 h uninterrupted. **dqedit.py --xpall bug:** it takes AXEL's first name (591,
+  XP 0), not his record (1847): fixed by hand in J; fix --xpall like --xp (rfind) before the next edit.
+- Camp healing: `ccast.sh SPELL TARGET` (lit row by cur.py; the target's party row lit before SELECT; the MAGIC menu
+  keeps the last member chosen). **Slot H `saves/dq_H_L3rested501`** (8,4 N, 4:08 AM, spells in). DOSBox :96 pid 606541.
+  No difference from the original, no code change. Next: 8,3 up to L4 (8,13), 12,10 (the vortex).
+
 ## Player 500 (2026-12-23): the web left (spiders' XP by edit), L1 -> L2, L6 won on try 1, then a random fight lost; back to slot E
 
 - Lab `~/gbr/player_lab/p500` (p499's). Slot C cmp equal; the live DOSBox was on 1,15. **The Lead (02:00): LEAVE THE THING
