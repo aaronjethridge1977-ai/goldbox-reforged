@@ -11,6 +11,9 @@ live there and in `darkqueen-fight-plans.md` (its foe table); this page stays on
 - **READY in combat** through VIEW ITEMS costs no turn (swap lance <-> bow freely). **Staff slings are two-handed**
   (shield and mace off: AC drops 2-3); the **Dart of Hornet's Nest readies alone** (not with plain darts).
 - **A missile can't fire with a foe touching the shooter** (no TARGET at any range): step off first, or melee.
+- **A delayed spell aims when it goes off, not when it begins:** CAST shows BEGINS CASTING and the turn passes;
+  the SPELL: aim opens later, during another member's turn. **A spell's aim list can start with the caster or an ally
+  as a TARGET:** read the name before t (Rematch 6: an MM killed MOONSHINE herself). Spell aims show no RANGE.
 - **Never QUICK.** Every turn by hand; read each enemy turn's text (the log is the evidence, card 15).
 - Lab saves: `selm.sh NAME` selects at camp only; `dqpos.sh` SAVES OVER slot I.
 

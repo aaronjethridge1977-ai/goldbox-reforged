@@ -25,3 +25,10 @@ fight it came from. The study behind each is in `docs/strategy/rematch/<fight>.m
 ## Gorgons
 
 - **MMs kill gorgons fast:** 23-34 a cast against 36 HP; eight died to MMs at L9. *seen* (L9, Player 508).
+
+## Otyughs, purple worms, beetles (L42, the 2nd Deep)
+
+- **Hold Monsters is often UNAFFECTED on greater otyughs and purple worms:** of ~12 picks in round 1-2, 2 worms, 1
+  otyugh and 1 beetle HELD, at least 5 UNAFFECTED (the rest not read), with Prayer up. Count on half. *seen* (L42, Rematch 6 try 1).
+- **The start is the same knot each time** (party in the west half, foes all round); the fall's damage is rolled (3, 5, 10). *seen* (L42, Player 514, Rematch 6 x2).
+- **Melee targets must touch:** a HELPLESS foe 2 squares off isn't in reach; walk to it in AIM (move/attack) first. *seen* (L42).
