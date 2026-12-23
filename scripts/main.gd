@@ -3476,6 +3476,11 @@ func _adopt_position_from_vm() -> void:
 		_stale_at = [_pos, _facing, _map_index]
 		return
 	_jump_next = false
+	# Death Knights (game.json script_moves_jump; Combat 212, DOSBox lab combat212/film/fight2.mkv, two looks: ECL1.36's
+	# two CALL 0xC01E steps with no redraw between, 2,8 to 4,8, show 4,8 at the next redraw): a jump, never a walk
+	# found round the walls (ours went 3,8 E, 3,9 S, 4,9 E, 4,8 N, squares the script never visits).
+	if walk and bool(GameData.game().get("script_moves_jump", false)):
+		walk = false
 	if walk:
 		var path := _find_path(_pos, target)
 		# P157 (Jeremy, 0.1.8, 6:28's walk back from the dinner, 0x9B0E: a step, CALL 0x2C90, DELAY, ten times): a one-square
