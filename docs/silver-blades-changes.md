@@ -1573,6 +1573,33 @@ Not taken: 97's fights (the hydras, driders, giants, cockatrices, golems, Sargat
 (the collapse, the floor, the bolts, the lever's YES, the sign's ADVANCE, the corner's flagstone found), the storm giants'
 REFUSE / ATTACK, the lab and the caches (treasure), 98-99.
 
+## 38. The castle's upper level (98) and the place line through an on-move's NEW_ECL (main chat 286, 2026-12-23)
+
+The original on olab (:91), boot 3 (`st286/run3.sh`): save G to 96 as section 37's boot 2, 96's stairs up, 97's stairs
+up (`g97.txt`) into 98 at 0,15 E, 98's pages (`s98.txt`; the keys poked: 0x4CDE brass, 0x4CDF silver, 0x4CE0 gold), then
+through the medusa door into 99. Ours `k3.txt` (ours3, ours3b).
+
+1. **98, equal** (*seen*, 72 frames): the floor's message (CHISELED INTO THE FLOOR ... THE SANCTUM OF THE DREADLORD ...),
+   the two signs, the three ornate doors (the door's two pages, YES / NO, WHO WILL TRY THE DOOR?, WHICH KEY DO YOU
+   PLACE IN THE LOCK? with the keys held: PICK LOCK / EXIT alone, or the key's word; the right key: THE DOOR SLIDES OPEN
+   ..., THE HYDRA GROWLS ..., THERE IS AN AUDIBLE CLICK ...), the lich (FLEE back; LET LICH ATTACK FIRST: the meteor
+   storm explodes harmlessly), the treasure trove's gateway (LEAVE), the lightning door (LEAVE), the iron statues
+   (LEAVE), the magic mouth (LEAVE; SPEAK OSWULF: PASS BROTHER ..., CONGRATULATIONS THE PARTY GAINS EXPERIENCE!), the
+   stairs (YOU HAVE FOUND A STAIRWAY DOWN. DO YOU TAKE IT?). Only the stair pages' views (the poked teleport, section
+   37 item 1) and a picture's animation phase differ.
+2. **Fixed (code): the place line after an on-move's NEW_ECL.** Through the medusa door (6,1 W, the door open) 98's
+   on-move does CALL C01E (to 5,1) and NEW_ECL 99, whose init has no refresh CALL: the hydras' page (WITHIN THIS ROOM
+   ARE SOME OF THE LARGEST HYDRA ...) stands under "6,1 W 18:41" in the original; ours showed 5,1 W. Silver Blades'
+   Up prints the line for the square the party stands on before the on-move runs, and NewEclDone prints none (Talonius'
+   Silver Blades explore.pas, eclvm.pas, read only): game.json on_move_new_ecl_keeps_line, chat 119's off-map rule for
+   any on-move that leaves the block. Rerun (ours3b; ours1b for 82's gates, whose 96 init refreshes): equal.
+3. **The test build**: `test.blocks` + 98; 99 (the medusa door: the hydras' fight at once, Combat's) and the gateway's
+   33 still stop. areas.json 3:98 The Castle's Upper Level (P218; unconfirmed).
+
+Not taken: 98's fights (the warrior in gold, Sargatha, the statues' SMASH, the trove's ATTACK / TAKE LOOT, the doors'
+wrong keys and PICK LOCK), the dice (the cold's messages at 8% a step, the trap at byte 17, the lightning door's PICK
+LOCKS / BASH / TOSS, the mouth's FORCE DOOR, the statues' READ), 99.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
