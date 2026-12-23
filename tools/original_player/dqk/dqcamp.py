@@ -36,7 +36,7 @@ import fight, dqwalk
 
 ROOT = dqwalk.ROOT
 LAB = os.environ.get('DQ_LAB', os.path.expanduser('~/gbr/player_lab/dq'))
-CAMP, MAGIC = 'VIEW MAGIC REST', 'CAST MEMORIZE SCRIBE'
+CAMP, MAGIC = 'VIEW MAGIC', 'CAST MEMORIZE SCRIBE'   # a camp: VIEW MAGIC REST ...; in a town VIEW MAGIC ALT LOAD SAVE EXIT (Player 521, seen Coach 39)
 
 
 def look(): return dqwalk.look()
@@ -122,6 +122,7 @@ def cmd_fix(m, a):
 
 def cmd_rest(m, a):
 	t = to_camp(); print('before (%s): %s' % (clock(t), hp_line(m)))
+	if 'REST' not in look()[1]: print('STOP: no REST in this camp (a town or the overland): %s' % look()[1]); return 4
 	t, bar, box = press('r')
 	if '--hours' in a:
 		press('h')

@@ -15,7 +15,7 @@ l: LOAD FROM WHERE? TDQK DKK EXIT; t: LOAD WHICH GAME A..J; the slot: the party 
 JOURNAL, PAGE (13) / WHAT IS WORD # 8 / AFTER THE HEADING / DIETIES (the game's spelling; the Journal's heading is
 Deities) / bar ENTER; the 8th word after the heading = WISDOM.
 """
-import difflib, os, re, signal, subprocess, sys, time
+import difflib, json, os, re, signal, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fight, dqwalk
 
@@ -117,6 +117,9 @@ def main(argv):
 		if not dqwalk.walking(bar):
 			print('after the word: %s' % ' | '.join(ls)); return 4
 	print('slot %s loaded in %.0f s; the run folder %s' % (slot.upper(), time.time() - t0, rd))
+	# for the party gate (dqsheet.source_save): the slot this run's party came from
+	sv = os.path.join(dqwalk.ROOT, 'SAVE', 'SAVGAM%s.QSV' % slot.upper())
+	json.dump(dict(slot=slot.upper(), path=sv, time=time.time()), open(os.path.join(rd, 'loaded.json'), 'w'))
 	m = fight.Mem(); dqwalk.cmd_where(m, {})
 	return 0
 
