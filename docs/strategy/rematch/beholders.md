@@ -65,9 +65,93 @@ in the log's text: read from the save only). The XP (28,400 each) went to AXEL a
 takes the fighters out of melee; and our damage was spells, which do nothing to it. The only thing that hurt it was
 a fighter's weapon.
 
-## Steps 3-6: open (the next chat)
+## Step 1, second pass: L7's round 1 read in DOSBox (Rematch 2, 2026-12-23 08:20, slot F, reloaded after)
 
-Questions step 3-4 must answer first: what bows/crossbows and arrows the party holds (none known: plan section 0
-"any bow"); the ray's range (from the start squares, by text); whether FEAR is stopped by anything we have (Remove
-Fear? Prayer?); whether CONTINUE BATTLE? NO can be answered at once when only the beholder is left at L9 (Player 508
-answered it late: the beholder had a dozen turns); Hizden's long bows and arrows (a shop: a save edit if out of reach).
+Door save `rm1/saves/dq_F_L7war_door503` booted on :98: the party at 23,3 facing north, 2:05 PM, SEARCH on, no buffs.
+One step west (2:15): "A BATTLE GOING ON TO YOUR WEST ... TAN BEHOLDERS ... RED-BROWN BEHOLDERS ... AS SOON AS YOU
+ENTER THE CHAMBER, BOTH SIDES GIVE UP THE BATTLE TO CONCENTRATE THEIR ATTACKS ON YOU": no choice is offered; combat
+at once. **The field** (screen, first grab): the party in a corridor three squares high, two beholders (2x2) at its
+west end, one touching SIR's and AXEL's squares; the corridor runs on east past the party (the AIM cursor shows open
+floor east, with a diagonal wall south-east); p504's map (above) agrees. BAND moved first (3 moves; a member in
+the way gives ATTACK ALLY?).
+**Round 1 with every member on GUARD** (watch log, in order): gorgons and umber hulks **GUARDING** (they didn't
+come on); beholder: DEATH RAY (no victim line), CAUSE SERIOUS on **BOO 5**; FEAR: SIR, BAND, MOONSHINE, a beholder
+UNAFFECTED; DISINTEGRATE RAY (no victim); bite on AXEL, miss; DEATH RAY; CAUSE SERIOUS on **MOONSHINE 6** (he
+stood furthest east: **the rays reach the whole party**); FEAR: AXEL unaffected, then a 2nd FEAR: **AXEL FLEES IN
+TERROR**; CAUSE SERIOUS on SIR (115 -> 101); **SLOW: all six SLOWED**; SLEEP: SPELL ABORTED. AXEL's next turn: IS
+FORCED TO FLEE, bitten "FROM BEHIND", missed. **No ray failed a save in round 1** (6 rays, no IS KILLED / STONED).
+**The ray range:** at least the corridor's width plus the party's depth (5-6 squares); falling back inside this
+corridor doesn't take anyone out of range. Out of sight (round the corner east) is untested.
+
+## Step 3. Resources at slot F (L7 door; VIEW and ITEMS in DOSBox, 08:18; slot G not read: same party one level on)
+
+| | level, XP | HP | AC | THAC0 | move | weapon | missiles and charged items | scrolls, potions |
+|---|---|---|---|---|---|---|---|---|
+| SIR (Knight of the Rose) | **10**, 1,635,141 | 115/123 | -5 | 4 | **6** | Footman's Dragonlance 1d8+11 | **SHORT BOW +3, 40 arrows** (not ready) | white MU x2, red MU, white mage scroll 3 spells |
+| AXEL (fighter) | 14, 1,588,566 | 116/127 | -4 | 0 | 12 | Footman's Dragonlance 1d8+11 | **SHORT BOW, 80 arrows** (not ready) | cleric scroll 3 spells, white MU 3 spells, red MU, a SCROLL, a POTION |
+| BAND (cleric) | 14, 1,576,352 | 84/92 | -4 | 11 | **3** | mace 1d6+3 | STAFF SLING | red MU x2, white MU |
+| BOO (cleric) | 14, 1,563,865 | 83/92 | -5 | 10 | **3** | mace +2 1d6+4 | STAFF SLING | cleric 3 spells, cleric 2 spells, a POTION |
+| LUNA (white mage) | 14, 1,575,032 | 44/57 | -3 | 16 | **3** | none ready | 45 darts, 16 darts, dart of hornet's nest; WAND OF FIREBALLS, WAND OF PARALYZATION, 2 wands | red MU x4, cleric 2 spells |
+| MOONSHINE (white mage) | **13**, 1,329,652 | 46/59 | -1 | 15 | 12 | dagger | WAND OF LIGHTNING, NECKLACE | white MU x2, red MU 1 spell |
+
+Spells memorized: **BAND** Bless x2, CLW x5, PfE, Hold Person x6, Silence, Spiritual Hammer, Dispel x5, Prayer x2,
+CSW x5 (5th+ not read); **BOO** CLW x8, Hold Person x2, Resist Fire, Silence x4, Snake Charm, Dispel x4, Prayer x3,
+CSW x4, Neutralize Poison x2, CCW x2, Flame Strike; **LUNA** MM x6, Sleep, Stinking Cloud x5, Fireball x3, Hold
+Person x2, Ice Storm x4, Cone x2, Hold Monsters x2, Death Spell x3, DBF x2; **MOONSHINE** Charm, MM x4, Sleep x2,
+Stinking Cloud x5, Fireball x4, Hold Person, Ice Storm x3, Minor Globe, Cone x2, Hold Monsters x2, Death Spell x3.
+Saves: not shown on VIEW (estimate by the AD&D tables: the clerics and AXEL save on 2-4 against death, the mages
+on about 11 less their rings (+3): **the mages are the members the rays kill**, as L9 showed).
+
+## Step 4. Missing
+
+- **Bows: not missing.** SIR and AXEL carry short bows and 120 arrows between them; nobody had readied them.
+  But the rays reach the whole party (step 1), so range buys nothing at L7's start; a bow is for a beholder that
+  is not yet in sight (L9's lone one) or for the slow ones while the fighters stay out of their bite.
+- **Training:** SIR (Knight L10 at 1.63 M) and MOONSHINE (L13 at 1.33 M) likely have training due (thresholds not
+  read: **open**; it needs a town, so not for this door save).
+- **Against FEAR:** nothing memorized names it; Dispel Magic (BAND x5, BOO x4) is the only candidate for FEAR
+  and SLOW on us (it also strips our Bless and Prayer). **Protection from Evil** (+2 AC and saves against evil
+  attackers, *code* curse-spells.md) is the one save buff: BAND has one, for a mage.
+- **L8's chest scrolls:** not given (the party's scrolls are unidentified white/red MU and cleric scrolls; not read).
+- **Darts for MOONSHINE:** LUNA has 61; MOONSHINE has no missile (a TRADE at the door).
+
+## Step 5. The plan for L7 (strategy: hide the weak saves, kill one beholder at a time by weapons)
+
+At the door (23,3), in this order: BAND, BOO and LUNA **DROP their steel** (800 each; LUNA's 123 gems too: move 3
+is the coins' weight; a lab-only change, on the board) and VIEW shows their move; Bless (BAND), Prayer (BOO, keep
+her up), **PfE (BAND) on LUNA**, Minor Globe (MOONSHINE, self: blocks SLOW and SLEEP); then one step west.
+In combat: **AXEL and SIR** attack the beholder touching them, both the same one, every round (no bows: melee does
+2-3 times the damage, and range doesn't escape the rays). **LUNA and MOONSHINE** move east and round the corner
+south (23,3 -> 23,4 on the GEO: `wmap.py 5`), out of the corridor's line; there they GUARD. **BAND and BOO**: melee
+the same beholder if a square beside it is free, else Dispel Magic on a SLOWed or fleeing fighter; cures on the
+fighters. **No spell at a beholder; no area spell** while the hulks and gorgons only guard; after the beholders,
+the mages come back for the hulks and gorgons (Fireball/Cone, card 3 squares). (**Correction, Lead 08:42:** CONTINUE BATTLE?
+comes only when no enemy is left in play (Player 509, *code* + *seen*), so "answer NO the moment only the beholder
+is left" can't be done; the board's 08:20 request is wrong on this point.)
+
+The card, line by line: 1-2 (initiative mixed; their FEAR/SLOW are cast spells: a hit on the casting beholder may
+break them) applies; 3 (area spells) not used; 4 doesn't apply; Range/sight: **applies** (the corner); Bless before
+contact: **applies** (cast at the door); Prayer lives on BOO; Save at the door: slot F is it; Read the start: done
+above; Doorstep buffs: Globe, Prayer, Bless, PfE; 5 (interrupt casters): the fighters' blows on the adjacent one; 6
+(Holds) doesn't (immune); 9 (ground): **the corner**; 10 (spend the spells): no, they do nothing here; 11 (gear):
+lances ready, bows carried; 13 Haste: none; 14-15: a member DEAD is a loss (reload); 16: records read (step 1a); 17:
+two tries.
+**Round 2 must show:** no member dead or stoned; the first beholder at 45 HP or less; the two mages out of the rays
+(no ray or CAUSE line on them in round 2). Missed: the try goes on only while nobody is dead.
+
+## Step 6. The tries
+
+**Try 1 (Rematch 2, 2026-12-23 08:30-08:38): LOST in round 1 (BOO KILLED).** Door work as planned: steel dropped
+(BAND, BOO 800; LUNA 800 + 123 gems): **move 3 -> 9 (clerics), 3 -> 12 (LUNA)**; Globe on MOONSHINE, PfE on LUNA,
+Bless, Prayer; SEARCH off (the step then took 1 minute, 2:05 -> 2:06, not 10). The buffed door is in slot J:
+`rm1/saves/dq_J_L7war_buffed_rm2` (try 2 starts there). Round 1: MOONSHINE first: 12 moves east and south into
+the passage below the corridor's south wall (out of the corridor's line). AXEL attacked the beholder at range 1
+(result not logged: the log started after); then by script (`rm1/war_auto.sh`, log `rm1/war_try1_log.txt`) BAND,
+**LUNA (not hidden: a change from the plan, to save context)**, BOO and SIR on GUARD (SIR had no foe in reach).
+Beholders: CAUSE SERIOUS on SIR 6; FEAR: **SIR FLEES IN TERROR** (AXEL unaffected); SLOW on LUNA, BOO, SIR, BAND,
+AXEL: **not on MOONSHINE** (hidden, or the Globe: one of the two worked); then a DEATH ray: **BOO IS KILLED**.
+A loss (card 17): one try left for this plan.
+**Read from it:** hiding works for whoever gets there (MOONSHINE took nothing); the death ray kills a cleric too,
+so PfE and hiding are wanted on every member who can't hit, not only the mages. **For try 2:** from slot J, LUNA,
+BAND and BOO also go round the corner on their first turn (move 12/9 now), only AXEL and SIR fight; if FEAR
+takes a fighter, he runs for the corner too.
