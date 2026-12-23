@@ -52,8 +52,13 @@ Champions' banks, `record.json`), `GBR_GAME=deathknights`, and **an original's s
 bytes, the .GAM / .JNK / .EFF members): the shipped slot A to the party menu, coach3's B (ECL1.16, 7,13 N) and
 combat208's J (ECL3.98, 8,14 W 21:52) into the area. Then **item 2's first three handlers** (WAIT_KEY, YES_NO,
 CLEAR_TEXT_EXIT; section 4) and **LOAD_FILES with the walls** (section 1): the outpost's walls drawn as the original's.
-Not yet: the .WIZ (spells), writing a .PTY (ours refuses to save rather than write Pool's layout), the view's ceiling
-and floor, the frame and two-row menus (item 5), the other eight handlers, DKK's monsters (the opening's fight).
+Then the view's **backdrop** (indoors BACK block = wall set id, outdoors SKYGRND block 2; cap/back_vs.png), **move
+mode** (arrows only after M, row 24 EXIT; DOSBox m2/m3) and **unselected names in magenta** (n1, m1, w4).
+Walked in both (coach C, 2026-12-22 20:2x): 6,9 to 7,9 E blocked, N blocked, W, N through the door to 6,8 and 6,7, the
+same squares, facings and clock (05:25-05:29) in each, walls and doors alike in all four facings.
+Not yet: the .WIZ (spells), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night
+sky: when), the frame (8X8D1 block 202's box lines and moons) and two-row menus (item 5), the other eight handlers,
+DKK's monsters (MON1CHA, 216 bytes: the opening's fight), which wall set each map wants (LOAD_FILES passes 127).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
