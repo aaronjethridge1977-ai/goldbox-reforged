@@ -118,11 +118,21 @@ What the engine needs, in the order a new game's start meets it.
 
 ## 3. The saved game, the vault and the import
 
-- **SAVGAMA.PTY, 2,913 bytes** (*files*): byte 0 the disk (1); the party count (6) at 0xA18 and **six 41-byte names**
-  from 0xA19 (`CHRDATA1` ... `CHRDATA6`, length byte first, as Silver Blades' and Champions' list); 327 bytes from the
-  first name to the end. Pools' .PTY holds, in this order: the script bank, the map state, the saved and live interface
-  state, the wall set's id and slot, the character count, the names (*rebuild*, saveload); DKK's fits that order with
-  larger blocks (**open**: each block's size and DKK's cells in them).
+- **SAVGAM<x>.PTY, 2,913 bytes**, mapped onto memory (Combat 208, DOSBox: slot J loaded and walked into, each run of
+  the file found in DOSBox's memory, lab combat208/dlab `ptymap.py`; all ten slots compared):
+  - **0x000** the disk (3 in nine slots, 2 in I, 1 in the shipped A) (*files*).
+  - **0x001-0xA00: the script bank, cells 0x4B00-0x54FF** (2,560 bytes; file byte 1 + k = cell 0x4B00 + k), the bank
+    the Player found at the far pointer DS:0x8C2D (here 4950:0000). J's file and memory differ in 2 bytes only (cells
+    0x51D2-0x51D3, written on entering).
+  - **0xA01-0xA05 = DS:0xC073-0xC077**: x, y, facing (0 N, 2 E, 4 S, 6 W), then two bytes (**open**). Second look: F
+    reads 10, 11, 2, the Player's door save "10,11 facing E"; J 8, 14, 6 and the screen showed W.
+  - **0xA06-0xA07** two bytes not at DS:0xC078 (04 02 in all ten slots; **open**, Pools' order puts the interface state
+    and the wall set's id and slot here) and **0xA08-0xA17 = DS:0xC078-0xC087** (16 bytes: 07 0 0 0, then twelve 0xFF;
+    slot I, disk 2, has 02 at 0xA08: **open**).
+  - **0xA18** the party count (6); **0xA19-0xB60: eight 41-byte names** (length byte first, `CHRDAT<x><n>`, the rest of
+    each 41 stale bytes), so 0xA19 + 8 x 41 = 2,913, the file's end: room for six members and two NPCs.
+  - Pools' order (*rebuild*, saveload: the bank, the map state, the interface state, the wall set, the count, the names)
+    holds, with DKK's sizes.
 - **VAULTA.DAT** 12 bytes in slot A, all zero (*files*): in Pools, the money pool then the vault's items (*rebuild*);
   DKK's bank at Gargath Outpost (krynn-plan 1b) is likely this file (**open**).
 - **The Champions import:** section "Ours", item 6.
@@ -148,7 +158,7 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
 1. ~~The .GAM and .WIZ against the live record~~: **done, section 2** (Combat 208: the four files are memory written
    out). Still open: each field past those the Player placed, .WIZ's map confirmed by a cast, the pointers' values in a
    file our engine writes.
-2. The .PTY blocks' sizes (a save made in DOSBox before and after one known change).
+2. ~~The .PTY blocks' sizes~~: **mapped, section 3** (Combat 208). Open: 0xA04-0xA07 and 0xA08's meaning.
 3. ~~The two-line menu as DKK draws it~~: **seen, section 7** (Combat 208). Still open there: YELL (no kender in the
    save), QUICK's and SPEED's own screens, the bandage's message.
 4. Each of the 11 new opcodes' behaviour, starting with WAIT_KEY, CLEAR_TEXT_EXIT and YES_NO.
