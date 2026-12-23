@@ -113,6 +113,15 @@ What the engine needs, in the order a new game's start meets it.
   MOONSHINE's from 0x3A: 0x8F x3, 0x15 x2, 0x22 x4, 0x2F x2, 0x31, 0x57, 0x58, 0x5C x2): the memorized spells;
   **0x4A on** bytes of 0 and 1 (the known spells, one a spell number: open); **0xBC-0xC1** six counts for the cleric
   (BOO 7 6 5 4 2 1, SIR LOIN 3 2) and **0xD4-0xD9** for the mage (MOONSHINE 4 4 3 2 2 1): spells a day by level.
+- **The memorized list confirmed by a cast and a rest** (Combat 209, DOSBox, slot J, lab combat209 w0-w2, BOO the
+  cleric): **casting sets bit 7 of the spell's byte in place**, the list isn't packed: one Cure Serious Wounds, 3 -> 2
+  in BOO'S SPELLS IN MEMORY, turned **0x44 from 0x3A to 0xBA**, the first of its three copies (0x44-0x46); the spell
+  cast before it from the same menu turned **0x48 from 0x47 to 0xC7**, and the list no longer showed a 5th-level line.
+  No other byte of the block changed, nor the .GAM record. **Resting clears the bit, by time**: after 8 hours (21:52 to
+  05:52, broken by Soth's dream and NIGHTMARES ATTACK!) 0x44 was back to 0x3A, 0x48 still 0xC7 (the 5th-level spell
+  not yet relearnt). Same as Pools' memorized list (a set high bit = to be memorized). Still open: the zeros between
+  the entries (BOO 0x30, 0x40, 0x42, 0x43, 0x47), the **SPECIAL** group (BOO's list starts `SPECIAL / SILENCE 15'
+  RADIUS` before 1ST LEVEL, likely 0x66) and the known bytes' numbering.
 - **Items** are 63 bytes as Champions' and carry their name as text (`Long Sword +1`, mixed case) (*save*: .JNK).
 - Every other field: **open** (the six saves and DOSBox, as Champions' section 2 was placed).
 
@@ -156,11 +165,11 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
 ## 6. Open, for the first DOSBox runs
 
 1. ~~The .GAM and .WIZ against the live record~~: **done, section 2** (Combat 208: the four files are memory written
-   out). Still open: each field past those the Player placed, .WIZ's map confirmed by a cast, the pointers' values in a
-   file our engine writes.
+   out; Combat 209: the memorized list's cast bit and rest). Still open: each field past those the Player placed,
+   .WIZ's zeros, SPECIAL and known bytes, the pointers' values in a file our engine writes.
 2. ~~The .PTY blocks' sizes~~: **mapped, section 3** (Combat 208). Open: 0xA04-0xA07 and 0xA08's meaning.
-3. ~~The two-line menu as DKK draws it~~: **seen, section 7** (Combat 208). Still open there: YELL (no kender in the
-   save), QUICK's and SPEED's own screens, the bandage's message.
+3. ~~The two-line menu as DKK draws it~~: **seen, section 7** (Combat 208; Combat 209: SPEED, QUICK, the bandage's
+   message). Still open there: YELL (no kender in any save; KENDER is on CREATE NEW CHARACTER's race list).
 4. Each of the 11 new opcodes' behaviour, starting with WAIT_KEY, CLEAR_TEXT_EXIT and YES_NO.
 5. The PIC and SPRIT blocks' header.
 
@@ -196,6 +205,20 @@ routines (*rebuild*, read only), which agree.
 - **AIM:** row 23 `RANGE = 0` (green); row 24 `AIM:` (magenta) then `NEXT PREV MANUAL CENTER EXIT`, **PREV lit at the
   start** (twice: opened from MOVE lit and from CAST lit; aim2b.png, montage6.png). TARGET wasn't offered (START.EXE's
   string has `Next Prev Manual Target Center Exit`).
+- **BANDAGE's message** (Combat 209, slot J, the Nightmares fight after Soth's dream; LUNA TICK poked to 5 on BOO's
+  turn, B; lab combat208/dlab cap/b9c g0.png and g1.png, 0.2 s apart, the same): under the bandager's panel (name, HP,
+  AC, weapon), after one blank line, the patient's name in the name colour (magenta) and on the next line
+  ` IS BANDAGED` (green, one leading blank); rows 23-24 empty while it shows; the patient's status 5 -> 4; then the
+  next member's turn. At game speed 0 it was gone before the first grab (cap/b9b); seen at speed 9. BANDAGE shows only
+  on a menu drawn while a member is dying (a status poked under a drawn menu shows no BANDAGE until the menu is drawn
+  again).
+- **SPEED** (cap/sp1.png, sp2.png, sp4.png, spm.png): row 24 only, `GAME SPEED: (n)` (magenta) then the words
+  `FASTER SLOWER EXIT`, **FASTER left out at 0 and SLOWER at 9**; S raises n by one (0, 1, 2, then held at 9); the save
+  had 0. The lit word: SLOWER at (0), FASTER at (1), EXIT at (9) (the light's rule: open). EXIT goes back to the
+  member's menu, his turn still on.
+- **QUICK** (cap/q9 m.png): no screen of its own: Q hands the member to the computer at once (SIR LOIN at once
+  `SIR LOIN / ATTACKS / NIGHTMARE / AND MISSES` under his panel, rows 23-24 empty), and he stays so: no menu for him in
+  rounds 2 and 3 (the second look) while every other member got one. How it is undone: open.
 
 **For ours** (when Jeremy or the Lead says build): the menu routine needs the `@` row break, a capital-letter hotkey per
 word drawn in the hotkey colour, Up/Down by position as above, words registered per member (BANDAGE, TURN, CAST,
