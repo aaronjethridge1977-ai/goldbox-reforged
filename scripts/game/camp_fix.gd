@@ -171,6 +171,14 @@ const SB_COUNTS := ["heal", "neutralize", "raise", "curse", "stone", "blindness"
 
 ## A member's spell slots of `list` (0 cleric, 1 druid, 3 magic-user) at `level` from the game record.
 static func _sb_slots(m: PartyMember, list: int, level: int) -> int:
+	# Death Knights keeps the slots in the member's .WIZ (game.json spells_file slots_at, slots_stride: four lists of
+	# eight from 0xBC; Combat 216, DOSBox: BAND AIDA's cleric 5 5 4 3 there, and FIX's 615 minutes at Kalaman's 6,11,
+	# 14:49 to 01:04, are 360 + 5 x 15 + 3 x 60).
+	var sf: Dictionary = GameData.game().get("spells_file", {})
+	if sf.has("slots_at"):
+		var w: PackedByteArray = m.get_meta("spells_file", PackedByteArray())
+		var wat := String(sf.slots_at).hex_to_int() + list * int(sf.get("slots_stride", 8)) + level - 1
+		return w[wat] if wat < w.size() else 0
 	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
 	var at := String(GameData.game().get("class_rules", {}).get("spell_slots_at", "0x132")).hex_to_int() + list * 7 + level - 1
 	return g[at] if at < g.size() else 0
