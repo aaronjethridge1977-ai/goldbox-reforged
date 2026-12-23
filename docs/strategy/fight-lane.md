@@ -24,6 +24,19 @@ or after the edit) and `result.md` (won / passed by edit, XP, items, statuses af
 next, e.g. a cure, picking up dropped gear). Then the board: `rematch → player · handoff NN done`, and the Lead
 releases the Player.
 
+## The Fight lane's scope (Jeremy, 2026-12-23 10:48)
+
+**The fighter only equips, prepares and fights**, at the door: ready weapons and items, swap gear between members,
+memorize (rest at the door if the game allows it there), buffs, formation and order, equipment by edit (the rule's
+allowance), then the fight. **Anything that needs the world goes back to the Player** as a **prep request**:
+`handoff/NN_<fight>/prep.md` with a checklist (train X at Y, buy Z, fetch an item, rest somewhere safe, a side
+area first), why each one matters for this fight, and the door to come back to. Board: `rematch → player · prep
+request NN`; the Lead releases the Player for it. The Player does the list, saves a new door, and hands back as
+`NN_<fight>` again with `prep-done.md`. One prep round per fight unless the fight shows something new.
+
+**The Player arrives ready** so prep requests stay rare: before every handoff, the doctrine's door checklist (rested,
+spells memorized per the plan row, ranged weapons readied, training done when possible).
+
 ## Each set fight, in order (Jeremy's six steps, plus lessons)
 
 1. **Battlefield analysis:** the map, starts, walls and doorways, contacts, ranges, line of sight, what our area spells
