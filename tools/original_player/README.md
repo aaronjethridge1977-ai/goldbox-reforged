@@ -14659,6 +14659,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 518 (2026-12-23): L47, the hydras, won by play (try 2, nobody dead)
+
+- Lab `~/gbr/player_lab/p518` (p517's, sed). Boot I, `b`, `jw.py`. Camp at 5,3: Prayer (BOO), Bless (BAND) (`campc.sh`; effects
+  49 = Prayer dur 14, 1 = Bless dur 6), S, ATTACK. 7 HYDRA 72 HP at 32-39,18-24, party at 25-28,11-12.
+- Round 1: MOONSHINE and LUNA Fireball on 34,20 (aimed when the delayed spell asks: `dqfight.py aim 34,20`): 48 a hydra, 24 on a
+  save; one dead, the rest 7-48. **The hydras GUARD most turns**; two walked up (27,16 and 29,14): AXEL and SIR killed them.
+- Then the last four sat in a pocket under a wall along row 20: **its gap is 34-35,20** (*seen*, field pictures f2/f3). No sight
+  into it (aim's panel blank; MM refused; ABORT SPELL loses the spell and the CAST). AXEL walked 28,13 -> 28,19 -> 33,19 (12 moves)
+  and into 34,20; the 72-HP one came out to him (MOONSHINE's MM 21, AXEL), then AXEL killed the other two from 34,20 (End = SW).
+- **A diagonal step costs 2 moves** (*seen*). Moving keys go to whoever's turn it is: check the turn first (MOONSHINE's abort
+  ended her turn and my keys moved AXEL). `p518/grid.py` / `reach.py` read the unchecked tile grid (PSP+0x42FB0): it is not
+  walkability (hydras crossed its "walls").
+- Won: 11,500 XP each, 2 jewelry, 4 gems, 300 steel (SHARE). `[0137]` 51 -> 59. **Slot J = `p518/saves/dq_J_L47won518`**
+  (camp at 5,4; SIR 117, AXEL 86, the rest full). DOSBox :96 pid 3462347 there. Stopped at the context line before FIX and the walk
+  to 1,6. No difference from the original; no code change.
+
 ## Player 517 (2026-12-23): the hidden arch is past the hydras (L47); L47 try 1 open (4 of 7 down, a wall stalemate)
 
 - Lab `~/gbr/player_lab/p517` (p516's, sed). Boot H needed the journal word by hand (`jw.py`; `dqpos.sh` at the party

@@ -142,3 +142,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T13:17:25-05:00	player_516	darkqueen	edit	L42	lost twice (Fight lane, rm7/rm8); passed by edit: [0137]|=32, XP 149,630 (SIR +24,938, others +27,431); door items by dqitem (Lead 11:27); DOSBox: the fall, no fight; slot G	65
 2026-12-23T13:23:51-05:00	player_516	darkqueen	start	L-1stDeep	climbed the mound (44->45, 5,1); arch at 4,0 (ev 12) -> 4,17 (a lower level, the shattered teleporter); slot I	65
 2026-12-23T13:36:01-05:00	rematch_9	darkqueen	won	rematch:L42	try 3, plan 6 (mages out of reach; clerics cure the mages first): nobody dead, 24,938 XP each; after.QSV in handoff 01	65
+2026-12-23T13:50:04-05:00	player_518	darkqueen	start	L47	try 2 (try 1 open, Lead's call: not lost)	65
+2026-12-23T14:11:33-05:00	player_518	darkqueen	won	L47	try 2 by play, nobody dead: 3 Fireballs + MM, AXEL/SIR through the gap at 34-35,20; 11,500 XP each; [0137] 51->59; slot J p518/saves/dq_J_L47won518	66
