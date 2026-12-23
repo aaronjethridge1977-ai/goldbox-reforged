@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 504 (2026-12-23): the beholder war, try 2: SIR petrified in round 1, a wipe (2nd loss): defeat report, passed by edit
+
+- Lab `~/gbr/player_lab/p504` (p503's; `pick.sh REGEX` replaces the old pick.sh: Down on a DQK spell list until the
+  cyan row matches; see.sh logs to war2_log.txt and stops at an aim bar; `fightsq.py`: GEO 5's set-fight squares).
+  Slot F cmp equal, the live DOSBox at 23,3: kept. Plan `p504/war2_plan.md` (card checklist).
+- **DQK casting:** a delayed spell's target is chosen **when it goes off**, not on CAST (Fireball, DBF, Silence);
+  camp buffs by e m, the member, c, pick.sh, c (PfE then asks the target). MOONSHINE also holds Globe of Invulnerability.
+- **Try 2** (Bless, Prayer, PfE LUNA, Minor Globe MOONSHINE at 23,3; W): the beholders (2x2) **touch AXEL and SIR at
+  the start**. DBF at the gorgon (-6,1 from BOO; box.py (0,4), nearest member 13): gorgon 66 (dead), hulks 33; Fireball
+  (-7,0): hulk 44. **Fire barely touched the beholders** (two still 75). Beholders fire DISINTEGRATE, FLESH TO STONE,
+  DEATH rays and CAUSE SERIOUS WOUNDS, cast FEAR, SLOW, SLEEP; BOO's Silence on one changed nothing seen.
+  **SIR PETRIFIED in round 1** (`p504/shots/sir.png` "PETRIFIED" HP 0; grey in `shots/r2.png`): a loss; QUICK to the
+  end: **a wipe**. Try 1's five at 0 HP: most likely the same rays (not read then).
+- Card 17: **defeat report `p504/defeat_L7war.md`**; door save in `.lab/for-jeremy/darkqueen-L7-beholder-war/`.
+  **Passed by edit:** done flag `[013B] |= 4` (ECL 12 A88A; A732 tests it) = **save byte 314 0 -> 4**, +54,656 XP
+  each (`dqedit.py --set 314=4 --xpall +54656`); booted, W to 22,3: no fight. **Slot E `saves/dq_E_L7war_past504`
+  (22,3 W, full, spells in).**
+- **Two skips in a row** (502's L3 camp horde, this war): card 17 "warn and wait": stopped before the next set fight;
+  asked the Lead (board). Routes: L7 22,3 -> 16,3 has no set fight; **L9 4,23 -> 4,24 and L10 12,24 -> 12,23 have no
+  route without a set-fight square** (fightsq.py: 4,21 ev 75 gorgons+beholder; 10,23 ev 76); `qgeo 5 16 13 20 13`
+  gives NO ROUTE (L8's leg: check on arrival). DOSBox :96 pid 1234939 on slot E. No difference, no code change.
+
 ## Player 503 (2026-12-23): L6 -> L7; the steel jaws; the beholder war at L7 22,3 won once with five down (a loss): back to its door
 
 - Lab `~/gbr/player_lab/p503` (p502's). Slot G cmp equal; the live DOSBox :96 on 19,19: kept.

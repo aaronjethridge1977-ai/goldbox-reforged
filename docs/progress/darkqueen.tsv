@@ -97,3 +97,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T04:00:10-05:00	player_503	darkqueen	start	Luminari upper reaches	Player 502: the vortex L5, then L6	60
 2026-12-23T04:39:09-05:00	player_503	darkqueen	lost	L7 beholder war	try 1 won 54656 XP each with five at 0 HP: reloaded door F	60
 2026-12-23T04:39:09-05:00	player_503	darkqueen	reload	luminari	slot F, L7 23,3	60
+2026-12-23T05:00:19-05:00	player_504	darkqueen	lost	L7 beholder war	try 2: SIR petrified round 1 (beholder FLESH TO STONE ray), then a wipe on QUICK; defeat report p504/defeat_L7war.md	60
+2026-12-23T05:00:19-05:00	player_504	darkqueen	edit	L7 beholder war	card 17: byte 314 |= 4 ([013B] bit 4, ECL 12 A88A), +54656 XP each (try 1's award); slot E p504/saves/dq_E_L7waredit504	60
