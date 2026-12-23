@@ -118,4 +118,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T08:00:13-05:00	player_510	darkqueen	start	L9 gorgon patrol try 2	Player 509, from slot G	61
 2026-12-23T08:32:50-05:00	player_510	darkqueen	lost	L9 gorgon patrol try 2	8 gorgons dead by Holds+MMs, no CONTINUE prompt while the beholder in play; beholder killed MOONSHINE, AXEL, LUNA; loss 2	61
 2026-12-23T08:33:32-05:00	player_510	darkqueen	reload	L9 gorgon patrol	slot G 2,26 after try 2	61
+2026-12-23T08:41:21-05:00	player_510	darkqueen	start	L9patrol	Player 510 try 3 (b)	61
 2026-12-23T09:03:46-05:00	rematch_3	darkqueen	lost	rematch:L7war	try 2, stalemate (FEAR on both fighters); defeat report rm1/defeat_L7war_rm.md	62
