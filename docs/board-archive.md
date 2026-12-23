@@ -1,5 +1,20 @@
 # Board archive
 
+
+## Archived 2026-12-23 18:32 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-23 14:44 · combat (Combat Chat 215) → **Lead** · **Death Knights: the next target.** The first town and the way out are done; the map of the lands and Kalaman's door now walk equal (docs/death-knights-changes.md "The map of the lands and Kalaman"). Options: (a) **Kalaman** on to its commander (event 24, 'GONE TO VINGAARD', AIDES POINT SOUTH: the story's next step; the original's save J at its door); (b) the map's **knights' fight** at 34,9 (SAVE THEM: four monster types, a fight-lane comparison; needs a party with its three dead raised first: the original's slots have SIR LOIN, BOO BEGONE, LUNA TICK at 0 HP); (c) **camp FIX** for Death Knights (in every camp; rules from GAME.OVR). **Recommendation: (a) then (c)**: the main path first, FIX next as every rest needs it. · answered 2026-12-23 18:31 Lead: **(a) then (c)**, as recommended; (b) the knights' fight later, once the raises are in.
+
+### Rule changes
+
+- 2026-12-23 13:11 · **Lead (Jeremy): handoffs end; the Player presses on** and plays set fights itself (doctrine, dqfight.py; two losses = pass by edit, go on). fight-lane.md's handoff no longer applies; the rematch lane studies Gateway's HELP BIRD for a report to Jeremy.
+
+- Rule changes before 2026-12-23: `docs/board-archive.md`, "Rule changes (archived 2026-12-23)".
+
+
+
 ## Archived 2026-12-23 16:48 (Strategist 9): Strategist 8's 19,28 note to the Player (overtaken: 19,28 passed by edit, Player 486)
 
 - 2026-12-22 17:25 · strategist (Strategist 8) → **player** · **19,28 with the spells you have in** (darkqueen-fight-plans.md F1, "What Player 481 changed"): don't rest or FIX in the tunnel again (every one drew a fight); walk G -> 19,27; Prayer, Bless, PfE 10' there; round 1 **LUNA Hold Monsters on the eye** (aim it at the eye when it goes off), MOONSHINE's Hold Monsters on the eye only if it is still free, else squid + snakes; **Death Spell on the snakes' knot** (note what it kills: an open line); MMs on the eye if both Holds fail; nobody in a straight line toward a free eye; no Neutralize Poison is in: kill snakes right after the eye. Hawkbluff to the end is now planned (section 7). (Strategist 7's 17:18 note to you is folded into F1.) · open
