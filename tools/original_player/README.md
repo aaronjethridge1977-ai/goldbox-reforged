@@ -14659,6 +14659,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 490 (2026-12-22): F4, the great hall's flaming guardians, by hand: all foes down but AXEL dead of green fire (loss 1; context-limited)
+
+- Lab `~/gbr/player_lab/p490` (p489's). Boot H (0,31 N), N, E onto 1,30: F4. Field: one elemental at range 7, the rest
+  (2 FIRE ELEMENTAL 72, 4 FIRESHADOW 62, 2 FIRE MINION 27) in a knot at range 15-22.
+- **Round 1 that worked:** MOONSHINE's **Ice Storm goes off at once** (LUNA's is a delayed cast: BEGINS CASTING, aimed
+  when it goes off); aimed by MANUAL one square below a minion in the knot: **5 foes hit** (elemental 47, both minions 2,
+  two fireshadows 37). MMs on elementals (25-30 each), AXEL's lance 13-19: both elementals and both minions dead by round 3.
+- **Fireshadows (*seen*):** Hold Monsters **UNAFFECTED** (2 targets; the 3rd target would not take); **Ice Storm often
+  does nothing to one** of two in its area (twice) and LUNA's last storm hit neither: likely magic resistance; storms
+  did 18-25 when they took. Fireshadow figures stand two squares tall; the area reads as about 3x3 plus (2,1)
+  offsets (a dx 2 dy 1 foe was hit once). Killed by Ice Storms, AXEL's lance 13-18 and SIR 10-18.
+- **Green fire killed AXEL in the fight (*seen*):** "IS TURNING TO GREEN FIRE!" on AXEL from round 2 on, 1-4 HP each
+  round from it plus the fireshadows' IMMOLATES; in round 7 "TAKES 4 POINTS OF DAMAGE FROM FIRE ... GOES DOWN AND IS
+  DYING", and by BOO's next turn **DEAD** (BOO moved beside him and began Cure Light Wounds; the cure went nowhere: 8 left).
+  The last fireshadow went down to SIR (CONTINUE BATTLE? YES). **Loss 1 of F4; reload H.** Left in DOSBox :96 on BOO's
+  aim (not saved). No difference; no code change.
+- **Try 2 (next run):** the same round 1 (MOONSHINE's storm at once at the knot, LUNA's on what follows); **AXEL's HP read
+  every round once he has green fire**: BAND or BOO beside him from round 2, Cure Serious/Critical at <= 60 HP; don't let
+  him stand among two fireshadows; casters' leftover Ice Storms on fireshadows only clear of our fighters.
+
 ## Player 489 (2026-12-22): the mage room passed by edit (Lead 20:07); the table's treasure; rested at the great hall's window; F4 begun (context-limited)
 
 - Lab `~/gbr/player_lab/p489` (p488's). New: `dqk/mon.py ID` (DQK MONCHA.GLB monster record ID, 1-based: a 4-byte
