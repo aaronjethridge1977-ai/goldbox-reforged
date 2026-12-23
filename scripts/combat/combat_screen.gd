@@ -754,7 +754,7 @@ func _draw_original(field: Image) -> void:
 			g.text(0, 23, _kept_row23, GameScreen.GREEN)
 		if _kept_prompt != "":
 			g.text(0, 24, _kept_prompt, MAGENTA)
-			g.menu_line(24, _kept_items, _kept_prompt.length() + (0 if _kept_prompt == "AIM:" else 1), _kept_lit)
+			g.menu_line(24, _kept_items, _kept_prompt.length() + (_aim_gap() if _kept_prompt == "AIM:" else 1), _kept_lit)
 		g.forget_menu(24)
 	elif _announcing:
 		if _use_item != null:
@@ -814,7 +814,7 @@ func _draw_original(field: Image) -> void:
 		var prompt := "AIM:" if _cmode == "aim" else "(USE CURSOR KEYS)"
 		g.text(0, 24, prompt, MAGENTA)
 		var items := _bottom_menu()
-		g.menu_line(24, items, prompt.length() + (0 if _cmode == "aim" else 1), _lit(items))
+		g.menu_line(24, items, prompt.length() + (_aim_gap() if _cmode == "aim" else 1), _lit(items))
 	elif paced() and _combat != null and _combat.active >= 0 and _combatants[_combat.active].get("quick", false):
 		g.forget_menu(24)
 		if _move_label != "":
@@ -2425,6 +2425,13 @@ func _bottom_menu() -> Array:
 		items.append("QUICK")
 	items.append("DONE")
 	return items
+
+
+## Columns between "AIM:" and NEXT: none in Pool and its series (AIM:NEXT), one in Death Knights (DOSBox, Combat 211:
+## MOONSHINE's AIM, "AIM: NEXT PREV MANUAL CENTER EXIT", NEXT from column 5; lab combat211/a2.png); game.json
+## fight_menu.aim_gap.
+static func _aim_gap() -> int:
+	return int(GameData.game().get("fight_menu", {}).get("aim_gap", 0))
 
 
 ## Death Knights' one menu on two rows (game.json fight_menu two_rows; Combat Chat 211; docs/death-knights-changes.md
