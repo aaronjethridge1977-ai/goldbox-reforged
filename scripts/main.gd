@@ -6460,7 +6460,13 @@ func _area_picture() -> Image:
 		var dax := DaxFile.open(_game_path.path_join("8X8D1.DAX"))
 		if dax != null:
 			_area_tiles = WallSet._tiles_from(dax.blocks.get(202, PackedByteArray()))
-	if _area_tiles.size() < 20:
+	# Death Knights' block 202 holds its frame and moons first: the walls' 16 symbols from 25, the arrows from 41
+	# (game.json area_symbols; Combat 212, DOSBox: lab combat212 o_area.png at 6,9 S, green lines on magenta and the
+	# arrow south, as Talonius' Pools of Darkness view3d.pas DrawAutoMap, read only: base + the wall bits, arrow + facing).
+	var syms: Dictionary = GameData.game().get("area_symbols", {})
+	var wall_base := int(syms.get("walls", 4))
+	var arrow_base := int(syms.get("arrows", 0))
+	if _area_tiles.size() < wall_base + 16:
 		return im
 	var map: GeoMap = _maps[_map_index].map
 	var left := clampi(_pos.x - 5, 0, 5)
@@ -6471,8 +6477,8 @@ func _area_picture() -> Image:
 			for side in 4:
 				if map.wall(left + col, top + row, side) != 0:
 					bits |= 1 << side
-			_area_tile(im, col, row, _area_tiles[4 + bits])
-	_area_tile(im, _pos.x - left, _pos.y - top, _area_tiles[int(_facing) & 3])
+			_area_tile(im, col, row, _area_tiles[wall_base + bits])
+	_area_tile(im, _pos.x - left, _pos.y - top, _area_tiles[arrow_base + (int(_facing) & 3)])
 	return im
 
 
