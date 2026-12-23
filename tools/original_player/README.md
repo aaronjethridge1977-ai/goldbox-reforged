@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 499 (2026-12-23): into Luminari: block 11 read, GEO 5 found, the web (L3) lost twice (AXEL dead in the surprise round)
+
+- Lab `~/gbr/player_lab/p499` (p498's). Slot D cmp equal; the live DOSBox was still on the porch: kept until the reload.
+  New: **`findgeo2.py`** (scores each GEO block by 32-byte chunks: the in-memory map differs in places, so
+  findgeo_dq's whole-block match misses it), **`amap5.py BLOCK`** (ASCII walls), **`dqsv.sh SLOT NAME`** (DQK save from
+  the walking menu + copy), **`l3loop.sh`** (QUICK all but the mages; stops on a mage's menu).
+- **Luminari (*code* b11):** the lower reaches are **GEO 5 (24 wide x 27)**; porch 1,16, inside 1,15 (the door text).
+  Events (info - 128; bit 64 -> 9AB1, bit 32 -> the stairs at 9A15): **1 the web 4,13**; **2 the illusory pit (5,12
+  and others): falls to the 2nd Deep at 9,7**; 5 treasure by a hole; 6 leave; 10 the arch -> ECL 23. **Stairs
+  (events 32-38, tables at 9A9C y / 9AA3 x / 9AAA level):** 32 up to L2 at 11,19; 33 down to L1 at 7,13; 34 up to L3
+  11,7; 35 down to L2 8,22; 36 up to L4 8,13; 37 down to L3 8,4; **38 up to L5 at 16,5 = NEW_ECL 23 (the vortex)**.
+  L1's up stairs: 7,14 (qgeo route from 1,15 passes 4,13: the web).
+- Camp REST and FIX are offered inside (1,15). Camp CAST works for Bless, Prayer, PfE.
+- **The web (L3, 88EA):** LEAVE / PUT IT OUT OF ITS MISERY / FREE; PUT IT OUT -> 12 WHISPER SPIDERS (44 HP, AC 4)
+  "CREPT UP ALL AROUND YOU": mixed among the party, no clear Fireball square. **Try 1:** MOONSHINE's Stinking Cloud on an
+  empty square (2 spiders), MM; AXEL DEAD (0 HP) by LUNA's first turn. **Try 2** (camp Bless, Prayer, PfE on AXEL):
+  **AXEL DEAD before any of ours acted** (the surprise round). Two losses: `p499/defeat_l3web.md`, to the Lead.
+  The combat CAST list's rows differ from camp's (the NP test aborted at ATTACK ALLY? NO).
+- **Copy protection:** the journal word comes at BEGIN ADVENTURING after a reboot: `jw.py` (don't run dqpos first).
+- DOSBox :96 **pid 512869** on slot C (1,15 N, 10:29 AM, all full, spells in). No fight won, no difference, no code
+  change. Next: the Lead's answer on the web (recommended: LEAVE it), then L1 -> 7,14 up.
+
 ## Player 498 (2026-12-23): Hizden: thanks, inn, four trained (LUNA's DBF), out to the Luminari porch; slot D
 
 - Lab `~/gbr/player_lab/p498` (p497's). Slot F cmp equal; the live DOSBox :96 was still at 5,5 9:12 PM: kept.
