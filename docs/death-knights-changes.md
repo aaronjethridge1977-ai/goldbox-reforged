@@ -172,7 +172,13 @@ behind it is open. **The PRESS prompt and the lit member:** at a script's PRESS 
 by Pools of Darkness' EclHMenu, its menus) Up lights the member before, Down the next, the prompt kept; Right does
 nothing; YES NO leaves the light (o_u1-o_u8: A PLAIN HOME. BOO BEGONE, Up BAND AIDA, Up AXEL GREASE, Down, Down;
 `press_steps_member`). Ours had lit the first member.
-Next on the path: the patrol (PICK A DUTY's PATROL, 4C2D 3), Ayn Rampike. An item's DEPOSIT shows no
+Next on the path, seen in the original only (lab combat213 o_p0-o_p13): the commander's second talk at 11,8 E
+upper story (from 7,7 E into 8,7 SPIRAL STAIRS. GO UP?, THE KEEP'S UPPER STORY.): SIR BERTIL TALKS WITH ANOTHER KNIGHT,
+SIR GARREN. ... 'SHOULD WE ATTACK?' YES NO (ECL1.36 0x8D67: YES 'NO MATTER.', NO 'I AGREE.' + WE WILL KEEP OUR VIGIL.'
+GARREN STORMS OUT.), 'READY FOR A TASK?' (YES 'SUPERB!', 4C2D 4), PICK A DUTY with CEMETERY (TRY ANOTHER: 4CEF),
+PATROL 'REPORT TO AYN RAMPIKE, MY ADJUTANT. SHE'S OUT INSPECTING THE TOWN WALL.', 'REMEMBER, THE TOWN IS SEALED.', the
+party set back on 10,8 E. Ours not run there yet; where Ayn is met not found yet (0x9C13 is called from the bar's TALK
+once 4C2D is 5, and from 0x8C00). An item's DEPOSIT shows no
 line: the item goes at once and the light moves to the item above (film/dep.mkv at 20 fps, frame 31, and o_v7;
 `vault.deposit_note` false). The items page puts the names at column 6 ( YES PLATE MAIL +1; o_bk4, and again
 o_v8b after the vault; `menus.item_name_col`), Pool's at 7. TMPVAULT.DAT after the STAFF SLING's deposit: 75
