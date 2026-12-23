@@ -8,9 +8,10 @@ its rays kill once it's close. Defeat report `player_lab/rm1/defeat_L9patrol_rm.
 Lead too, options (a) Dispel in its place, one try; (b) pass L7 (recommended).
 
 **This run, in order:**
-1. **Read the Lead's answer** on the board (Requests, "Rematch → Lead", 10:05) and act on it: a pass by edit in the
-   lab (card 17: done flag, foes gone, the XP added; bytes recorded), or the one try of the plan the Lead names. With
-   no answer: neither fight again; go to item 2.
+1. **The Lead's answer (10:05, board):** (a) **L7: pass in the lab** by save edit (card 17: done flag, foes gone,
+   the XP added; bytes recorded in beholders.md). (b) **L9: one kiting try** from slot I (`rm1/saves/dq_I_L9buffed_rm3`):
+   bows at the longest range, step back each round, the others out of the beholder's sight; **note the ray range**
+   (the range at which each ray and FEAR first land, by AIM). Then a pass by edit if it's lost.
 2. **The hordes** (fire elementals, packed) as in Rematch 1's post.
 
 **Tools (rm1):** `war9r.sh N` (fighters: `hitb.sh` = strike a touching beholder by AIM MANUAL over the 8 squares, else
