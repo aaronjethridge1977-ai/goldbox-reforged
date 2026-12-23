@@ -682,7 +682,7 @@ func _learn_rows() -> Array:
 		var lv := spells.level(_list[i])
 		if lv != last_level:
 			last_level = lv
-			out.append([CharacterSheet.LEVEL_WORDS[clampi(lv - 1, 0, CharacterSheet.LEVEL_WORDS.size() - 1)], -1])
+			out.append([CharacterSheet.level_word(lv), -1])
 		out.append([spells.names[_list[i]].to_upper(), i])
 	return out
 

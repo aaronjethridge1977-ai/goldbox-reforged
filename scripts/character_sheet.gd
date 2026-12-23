@@ -72,6 +72,17 @@ const MAGENTA := 13
 const COIN_NAMES := ["COPPER", "SILVER", "ELECTRUM", "GOLD", "PLATINUM", "GEMS", "JEWELRY"]
 const LEVEL_WORDS := ["1ST LEVEL", "2ND LEVEL", "3RD LEVEL", "4TH LEVEL", "5TH LEVEL",
 	"6TH LEVEL", "7TH LEVEL", "8TH LEVEL", "9TH LEVEL"]
+
+
+## A spell list's level heading. Level 0 has its own word where game.json gives one (Death Knights: "SPECIAL", DOSBox,
+## Combat 211: BOO BEGONE's SILENCE 15' RADIUS under SPECIAL, lab combat211/n8.png; Talonius' Pools gdconsts.pas, read
+## only, heads level 0 so); elsewhere it is headed as the 1st.
+static func level_word(lv: int) -> String:
+	if lv <= 0 and GameData.game().has("spell_level_zero"):
+		return String(GameData.game()["spell_level_zero"])
+	return LEVEL_WORDS[clampi(lv - 1, 0, LEVEL_WORDS.size() - 1)]
+
+
 const MESSAGE_TIME := 0.7       # lab: a message stays about 0.7 s
 const MAX_ITEMS := 16
 const ID_PRICE := 200           # lab: "FOR 200 GOLD PIECES I'LL IDENTIFY YOUR BANDED MAIL"
@@ -689,7 +700,7 @@ static func counted_rows(table: SpellTable, ids: Array) -> Array:
 	for id in order:
 		var lv := table.level(id) if table != null else 1
 		if lv != last:
-			rows.append([LEVEL_WORDS[clampi(lv - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+			rows.append([level_word(lv), 0])
 			last = lv
 		var name: String = table.name_of(id) if table != null else str(id)
 		rows.append([name + (" (%d)" % counts[id] if counts[id] > 1 else ""), id])
@@ -713,7 +724,7 @@ func _spell_rows(m: PartyMember) -> Array:
 			continue
 		var lv := spells.level(id) if spells != null else 1
 		if lv != last:
-			rows.append([LEVEL_WORDS[clampi(lv - 1, 0, LEVEL_WORDS.size() - 1)], 0])
+			rows.append([level_word(lv), 0])
 			last = lv
 		rows.append([spells.name_of(id) if spells != null else str(id), id])
 	return rows
@@ -1565,7 +1576,7 @@ func _draw_scroll(m: PartyMember, lit := true) -> void:
 	for i in ids.size():
 		var lv := spells.level(ids[i]) if spells != null else 1
 		if lv != last:
-			_t(1, row, LEVEL_WORDS[clampi(lv - 1, 0, LEVEL_WORDS.size() - 1)], MAGENTA)
+			_t(1, row, level_word(lv), MAGENTA)
 			row += 1
 			last = lv
 		_t(3, row, spells.name_of(ids[i]).to_upper(), GameScreen.WHITE if lit and i == _scroll_cursor else GameScreen.GREEN)
