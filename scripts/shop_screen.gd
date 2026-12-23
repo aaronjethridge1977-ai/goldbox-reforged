@@ -71,6 +71,18 @@ const SCALE_MUL := {0x20: 2, 0x40: 4, 0x80: 8}
 ## 20000, at 14464, not 80000; Talonius' Curse shop.pas lists and charges by the same product, read only). Fixed with
 ## ORIGINAL'S BUGS off: the whole price.
 func list_price(it: GameItem) -> int:
+	# Death Knights (game.json shop.price_by_count; Combat 213, GAME.OVR 0x637E list, 0x6743 buy): a count over 1
+	# multiplies the scaled price, then 0 is 1. DOSBox, the outpost's weapons store: 4 DARTS 4, 10 ARROWS 10, the
+	# darts bought for 4 (1403 to 1399).
+	if bool(_layout().get("price_by_count", false)):
+		var p := _scaled(it)
+		if it.count > 1:
+			p = p * it.count
+		return maxi(p, 1)
+	return _scaled(it)
+
+
+func _scaled(it: GameItem) -> int:
 	if SCALE_DIV.has(price_scale):
 		return it.price / int(SCALE_DIV[price_scale])
 	if SCALE_MUL.has(price_scale):
@@ -80,6 +92,10 @@ func list_price(it: GameItem) -> int:
 
 
 func charge(it: GameItem) -> int:
+	# Death Knights' buy takes 16 as the base price (game.json shop.scale_16_base; GAME.OVR 0x66F8; DOSBox: the outpost's
+	# LONG SWORD, scale 16, bought for 7).
+	if price_scale == 16 and bool(_layout().get("scale_16_base", false)):
+		return list_price(it)
 	if price_scale >= 0 and not SCALE_DIV.has(price_scale) and not SCALE_MUL.has(price_scale) and OriginalBugs.on():
 		return 15
 	return list_price(it)
@@ -330,11 +346,19 @@ func _draw_list() -> void:
 			_scr.text(width + 1 - price.length(), row0 + i, price, color)
 		_scr.list_line(row0 + i, k)
 	_scr.list_chosen(_cursor)
+	# Death Knights (game.json shop.funds_lines; Combat 213, DOSBox: the outpost's weapons store, o_s2-o_s5): the buyer's
+	# money and the pool under the list, white, each count right-aligned in 10 after its label.
+	if bool(_layout().get("funds_lines", false)) and not _party.is_empty():
+		var purse := CoinPile.gold_of(_party[clampi(_buyer, 0, _party.size() - 1)].money)
+		_scr.text(1, 20, "PERSONAL FUNDS:" + ("%10d" % purse), GameScreen.WHITE)
+		_scr.text(1, 21, "POOLED FUNDS:  " + ("%10d" % CoinPile.gold_of(pile)), GameScreen.WHITE)
 	if _flash != "":
 		_scr.text(0, 24, _flash, GameScreen.GREEN if _flash_green else GameScreen.YELLOW)
 	else:
-		_scr.text(0, 24, "ITEMS:", 13)
-		_scr.menu_line(24, _list_menu(), 7, EclVM.menu_lit(_list_menu().size()))
+		# The prompt: Pool's ITEMS:, Death Knights' ITEMS : (game.json shop.items_prompt; DOSBox o_s2), the menu a column after.
+		var prompt := String(_layout().get("items_prompt", "ITEMS:"))
+		_scr.text(0, 24, prompt, 13)
+		_scr.menu_line(24, _list_menu(), prompt.length() + 1, EclVM.menu_lit(_list_menu().size()))
 	_scr.update()
 
 
@@ -900,6 +924,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Silver Blades' BUY list: Esc leaves the shared light where it was (game.json shop esc_keeps_lit; DOSBox, Combat
 	# 179, the Verdigris Armoury: BUY then Esc, BUY lit; E or Enter on the lit EXIT, VIEW lit, as Pool's).
 	if _mode == "list" and key == KEY_ESCAPE and bool(_layout().get("esc_keeps_lit", false)):
+		keeps_lit = true
+	# Death Knights' BUY list: its EXIT by letter leaves the shared light where BUY set it (game.json shop
+	# list_exit_keeps_lit; Combat 213, DOSBox, the outpost's weapons store: B, B, E, then BUY lit, o_s6.png).
+	if _mode == "list" and choice == "EXIT" and key not in [KEY_ENTER, KEY_KP_ENTER] \
+			and bool(_layout().get("list_exit_keeps_lit", false)):
 		keeps_lit = true
 	if choice != "COIN" and not keeps_lit:
 		_pick = items.find(choice)
