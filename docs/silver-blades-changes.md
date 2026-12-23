@@ -1659,6 +1659,12 @@ keys. No NEW_ECL anywhere names 3: in play it is unreachable.
 
 With 3 read, every block of ECL1-3 has been read and every block play can reach is in the test build.
 
+4. **The test card dropped** (the Lead's (a), 2026-12-23 05:47: its job, stopping unchecked blocks, is done, and
+   Jeremy is playing Silver): game.json's `test` is now empty (no card, no blocks), kept only because a test build
+   lists a lab-only game by that key (game_library.gd); seen in a lab copy (`st288/lt/tc.gd`, GBR_TEST_BUILD=1):
+   Silver listed, card empty (the launcher reads Playable), test_stops false for 99, 3, 1. Not seen stays as
+   section 40 says: the pages after 99's gem fight.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
