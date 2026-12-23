@@ -14659,6 +14659,36 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 498 (2026-12-23): Hizden: thanks, inn, four trained (LUNA's DBF), out to the Luminari porch; slot D
+
+- Lab `~/gbr/player_lab/p498` (p497's). Slot F cmp equal; the live DOSBox :96 was still at 5,5 9:12 PM: kept.
+  New: **`cur.py`** (the lit list row: cyan 55ffff ink; DQK's 800x600 grab = the 320x200 screen at x 80, y 100,
+  scale 2; dqlook's --colour misses one-colour rows), **`dqmem.sh SPELL...`** (on a MEMORIZE list: Down 0.9 s a key
+  until the lit row matches, m). Keys faster than ~0.8 s drop or don't scroll a list.
+- 5,5 -> 6,5 -> 5,5: the townsfolk's thanks (b10 8772). **Hizden (*code* b10 table 1):** 16/17 = the MILITIA STORES
+  label 5,8 / the store **6,8**; 18/19 the inn label 7,12 / the inn 6,12; 20/21 the hall label 6,10 / **the training
+  hall 6,9** ("YOU ARE WELCOME TO TRAIN", then the full hall menu).
+- Inn REST: a camp opens (REST 5 h, FIX); **street camps offer no REST or FIX** (5,8: VIEW MAGIC ALT LOAD SAVE EXIT).
+- **Trained (one level each, Down + T + YES):** AXEL fighter 14, BAND cleric 14, BOO cleric 14, **LUNA magic-user 14:
+  Delayed Blast Fireball** (her list offers 1st-8th), **MOONSHINE magic-user 13: Globe of Invulnerability** (her list
+  ends at 6th). SIR not due. The pick list scrolls one row a Down only with ~0.9 s between keys.
+- **MEMORIZE trap (*seen*):** EXIT from the list asks "SPELLS OK? KEEP EXIT"; **a second e there throws the picks away**
+  (LUNA's first DBF x2 lost; redone): answer k. Memorized: LUNA DBF x2; MOONSHINE SC + FB (Globe refused: no free 6th
+  slot); SIR (Knight of the Rose) CLW; BOO Neutralize Poison + CCW; BAND CLW, Dispel, Neutralize Poison, CCW; rested
+  at the inn twice (9:30, 9:15). The slot rows read "MAGIC-USER : 0 0 0 0 0 0 2 1": the 7th figure is 7th level.
+- **The store (6,8):** long bow 30, composite long bow 50, 10 arrows 10 (and armour, mundane arms). Not needed: **SIR
+  has a SHORT BOW +3 and 40 arrows, AXEL a short bow and 80 arrows**; SIR's buy did nothing (16 items: full). AXEL's 3
+  BRACERS identified at 20 steel each: **all BRACERS AC 6** (no use to anyone; kept). **Slot E** `saves/dq_E_trained498`
+  (6,12, 10:22 PM).
+- **Out:** at 7,15 facing S, **Up (step forward off the edge)** asks "LEAVE THE HAMLET OF HIZDEN?" (arriving there
+  doesn't): YES, the guards' thanks, the Taladas overland. **Overland:** the party's mark is white pixels (16 px
+  squares); from Hizden Up, PgUp ("YOU HACK YOU WAY THROUGH DENSE WOODS"), Up: "YOU GLIMPSE THE LIGHTHOUSE TOWER OF
+  LUMINARI. DO YOU APPROACH THE TOWER?" YES (10:28 AM): the stone porch, "G O A W A Y" over the iron door. **Slot D
+  `saves/dq_D_porch498` (1,16 N).** findgeo_dq.py there: **ECL block 11 (DISK3); no GEO block matched**; `glbecl.py
+  dis` fails on block 11 (IndexError in ecl.py's follow): use `ldis.py 11 START END`.
+- No fight, no difference, no code change. DOSBox :96 (pid 4100692) left at the walking menu on the porch (slot D).
+  Stopped at the context line. Next: the door, the GEO block (findgeo inside), section 3's main line.
+
 ## Player 497 (2026-12-23): Hizden: the lance on SIR, Ezra given the crylokon, F8 (amphi dragons + sahuagin) won 1st try
 
 - Lab `~/gbr/player_lab/p497` (p496's). Slot G cmp equal; the live DOSBox :96 was still at 6,13 8:43 PM: kept.
