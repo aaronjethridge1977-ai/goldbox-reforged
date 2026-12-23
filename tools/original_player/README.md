@@ -14659,6 +14659,21 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 496 (2026-12-23): the great hall, the footman's dragonlance, the elves' trip to Taladas; slot G at the arrival
+
+- Lab `~/gbr/player_lab/p496` (p495's). New: `info.py BLOCK` (a GEO.GLB block's squares grouped by info byte; event =
+  info - 128). Slot F cmp equal with p495's copy; the live DOSBox :96 was still on slot F (10:37 AM, all full), so kept.
+- **The hall (*code*):** b7's ON_GOTO at 8639, entry 10 (8AA6 "LYZIAN'S GREAT HALL") = info 138 = **2,3 / 3,4 / 2,5 /
+  3,5** on GEO 3 (entry 11 = 5,5 / 1,7, the bedroom: the mapping checks). `goto.sh 3 5` (SSWWNN from 5,5).
+- **The ceremony (*seen*):** "LYZIAN MEETS YOU, AS ELVES THRONG AROUND" ... a message from the king in Dargonost,
+  "HE PRESENTS YOU THIS!": treasure **FOOTMAN'S DRAGONLANCE** (TAKE: SIR, the selected member; not readied). Then:
+  pursue them at once "LEST THE TRAIL ... AND HIS SISTER CRYSIA GROW COLD"; to Taladas, "DAENOR WILL JOIN YOU WHEN HE
+  CAN"; another CRYLOKON: "PRESENT THIS TO THE MAN EZRA, ON TALADAS"; a traveling spell, the elves turn to dolphins.
+  **No YES/NO question was asked** (the trip runs on by itself).
+- **Arrival:** a wood-panelled hall, **6,13 N, 8:43 PM** (10 h after). **Slot G = the first walking screen on Taladas**
+  (`p496/saves/dq_G_taladas496`, x,y 6,13 in the save). No fight, no difference, no code change. DOSBox :96 (pid
+  4100692) left at the walking menu on slot G. Open: ready the lance (SIR or AXEL) vs SIR's long sword +2.
+
 ## Player 495 (2026-12-23): F7 Prince Talhook won by hand, try 2, no deaths; slot F after the fight
 
 - Lab `~/gbr/player_lab/p495` (p494's). New: `auto495.sh N` (SIR, AXEL QUICK; BAND, BOO strike a foe in reach or
