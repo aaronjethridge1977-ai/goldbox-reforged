@@ -14659,6 +14659,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 503 (2026-12-23): L6 -> L7; the steel jaws; the beholder war at L7 22,3 won once with five down (a loss): back to its door
+
+- Lab `~/gbr/player_lab/p503` (p502's). Slot G cmp equal; the live DOSBox :96 on 19,19: kept.
+- L6: **the fleeing pair** (umber hulk + beholder, ECL 12 A01A): TAUNT AND JEER -> "THE MONSTERS FLEE IN SHAME AND
+  FEAR" (no fight). 15,21 -> 17,21; W S W -> **L7 19,7** (slot G `saves/dq_G_L7arr503`).
+- **The steel jaws** (*code* 931A; 19,6 facing E, ev 6; ev 11 facing W): DISARM asks WHO (no thief: "cannot"),
+  NOTHING pushes back, **ADVANCE: "the steel jaws quiver ... nothing happens"** (harmless; asked again every pass).
+- **The beholder war is at L7 22,3** (*code* A732, ev 77 by this table's count; README 502's "78" is off by one, so
+  likely 76 = iron golems at 10,23, 75 = gorgons+beholder 4,21): the only way west (AVOID 22,3: NO ROUTE). LOAD_MON 4 x3,
+  12 x4, 20 x4: **4 beholders (75 HP, AC 0), 4 umber hulks (47, AC 2), 4 gorgons (36, AC 2)** on the field. Door
+  save **slot F `saves/dq_F_L7war_door503` (23,3 N, full, spells in, no buffs)**.
+- Try 1 (buffs at 23,3: Minor Globe MOONSHINE, Prayer BOO, Bless BAND, PfE LUNA): two beholders touch the front at
+  once. **Death Spell (LUNA) killed nothing** (hulks, gorgons untouched); Hold Monsters (MOONSHINE, beholders first)
+  held nobody; beholders cast FEAR. **DBF centred on the far-left hulk: hulks 47 -> 8, a beholder -> 7.** Fireball on
+  the top beholder (`box.py` reads the aim box's cell; dx2+dy2 >= 13 from AXEL). Then QUICK all: **won, 54,656 XP
+  each, but five at 0 HP** (only SIR up; cause not read: gorgon breath or rays likely) -> a loss; slot F rebooted.
+- Lessons: ugo.sh pressed RETURN through the war's warning into the fight: **stop ugo at 23,3**. Never run dqpos.sh
+  after a stop (its e/s/i/n keys answer the menu: it chose NOTHING at the jaws and camped twice). Next try: rest is
+  free at 23,3? (untested); no Death Spell; DBF x2 + Fireballs on the hulks/gorgons from round 1, Cones on the
+  gorgons; **keep the mages out of the gorgons' line**; mages not on QUICK; read each foe turn's text (card 15).
+  DOSBox :96 pid 1136099 on slot F at 23,3. No difference from the original, no code change.
+
 ## Player 502 (2026-12-23): the gnome's contraption, L3 -> L4 -> the vortex (L5) -> L6; the upper reaches' stairs from ECL 12
 
 - Lab `~/gbr/player_lab/p502` (p501's). **dqedit.py --xpall fixed** (rfind like --xp; +0 test: AXEL's record 1,578,566).
