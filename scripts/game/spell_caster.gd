@@ -797,8 +797,9 @@ static func _cure_292a2(t: PartyMember, out: PackedStringArray) -> bool:
 static func _curse_cleric(kind: String, t: PartyMember, rng: RandomNumberGenerator,
 		out: PackedStringArray) -> PackedStringArray:
 	match kind:
-		"cure_serious", "cure_critical":
-			var amount := _roll(rng, 2, 8) + 1 if kind == "cure_serious" else _roll(rng, 3, 8) + 3
+		"cure_serious", "cure_critical", "cure_light":
+			var amount := _roll(rng, 1, 8) if kind == "cure_light" else \
+					(_roll(rng, 2, 8) + 1 if kind == "cure_serious" else _roll(rng, 3, 8) + 3)
 			if _heal(t, amount):
 				out.append("%s %s" % [t.name, "IS FULLY HEALED" if t.hp >= t.hp_max else "IS PARTIALLY HEALED"])
 		"neutralize_poison":
@@ -816,11 +817,56 @@ static func _curse_cleric(kind: String, t: PartyMember, rng: RandomNumberGenerat
 			t.status = PartyMember.STATUS_OKAY
 			if t.raw.size() > 0x10D:
 				t.raw[0x10D] = 1
+		"heal":
+			heal(t, _roll(rng, 1, 4), out)
 		"raise_dead":
 			_curse_raise_dead(t, out)
 		"remove_curse":
 			_curse_remove_curse(t, out)
 	return out
+
+
+## Silver Blades' Heal, its cleric's 36 and the item power 90 (game.json camp_spells "heal"; P244, Combat 216; Talonius'
+## Silver Blades magic.pas SpellHeal, read only), in camp and in a fight: the four disease effects go (0x1F, 0x22, 0x2B,
+## 0x2C: "IS CURED", Strength worked out again), then blindness (0x21: "IS NO LONGER BLIND") and Feeblemind's mark (68:
+## "REGAINS INTELLECT", Intelligence and Wisdom again); then d4 is rolled and the target put at its maximum less that
+## roll (nothing when it is already within the roll of it), "IS HEALED" whenever the status takes hit points (OKAY,
+## unconscious, dying; animated too), the unconscious up again outside a fight. Ours ran Pool's id 36: nothing.
+const HEAL_DISEASES := [0x1F, 0x22, 0x2B, 0x2C]
+static func heal(t: PartyMember, d4: int, out: PackedStringArray, in_fight: bool = false) -> void:
+	var cured := false
+	for b in t.affects.duplicate():
+		if int(b.effect) in HEAL_DISEASES:
+			t.affects.erase(b)
+			cured = true
+	if cured:
+		ItemPowers.curse_recalc(t, 0)
+		out.append("%s IS CURED" % t.name)
+	for b in t.affects:
+		if int(b.effect) == 0x21:
+			t.affects.erase(b)
+			out.append("%s IS NO LONGER BLIND" % t.name)
+			break
+	var fbm = GameData.game().get("feeblemind", {})
+	var fb := int(fbm.get("effect", 68)) if fbm is Dictionary else 68
+	for b in t.affects:
+		if (int(b.effect) & 0xFF) == fb:
+			t.affects.erase(b)
+			ended(t, b, out)
+			out.append("%s REGAINS INTELLECT" % t.name)
+			break
+	var amount := 0 if t.hp + d4 > t.hp_max else t.hp_max - t.hp - d4
+	if not t.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED, PartyMember.STATUS_UNCONSCIOUS,
+			PartyMember.STATUS_DYING]:
+		return
+	t.hp = mini(t.hp + amount, t.hp_max)
+	if t.status == PartyMember.STATUS_DYING:
+		t.status = PartyMember.STATUS_UNCONSCIOUS
+	if t.status == PartyMember.STATUS_UNCONSCIOUS and not in_fight and t.hp > 0:
+		t.status = PartyMember.STATUS_OKAY
+		if t.raw.size() > 0x10D:
+			t.raw[0x10D] = 1
+	out.append("%s IS HEALED" % t.name)
 
 
 ## Curse's Remove Curse outside fights, the cleric's 43 and the magic-user's 89 (one handler: Talonius' Curse magic.pas
