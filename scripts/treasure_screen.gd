@@ -103,6 +103,7 @@ func _init() -> void:
 func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: int,
 		hides := PackedStringArray()) -> void:
 	_vault = false
+	_vault_saved = -1
 	_place = ""
 	_spoils = spoils
 	_party = party
@@ -249,6 +250,17 @@ func _draw_deposit() -> void:
 	_scr.update()
 
 
+## Death Knights' vault menu keeps its own light: back from TAKE the word chosen there is lit again, on the menu as it
+## now stands (Talonius' Pools vault.pas PoolVault's savedSelection, read only; DOSBox, lab combat214 o_vt10: TAKE lit
+## after TAKE's EXIT). -1: not saved (Pool's shared light carries over).
+var _vault_saved := -1
+
+
+func _vault_light() -> void:
+	if _vault_words() and _vault_saved >= 0:
+		_pick = mini(_vault_saved, _menu().size() - 1)
+
+
 ## The vault's caption on row 15 under the picture (game.json vault caption: START.EXE's length-prefixed string).
 func _vault_caption() -> void:
 	var at := String(GameData.game().get("vault", {}).get("caption", ""))
@@ -361,6 +373,7 @@ func _after_take_part(chosen := -1) -> void:
 	else:
 		_mode = "menu"
 		_pick = chosen if coin_menu().size() > 1 and chosen >= 0 else maxi(_menu().find("TAKE"), 0)
+		_vault_light()
 
 
 ## TAKE goes straight to the items (no MONEY ITEMS EXIT step) when the pile has items and no money.
@@ -440,6 +453,9 @@ func _draw_mode() -> void:
 			_draw_deposit()
 		"take":
 			_walk(TAKE_MENU, PackedStringArray(), "TAKE:")
+			if _vault_words():
+				_vault_caption()     # BANK OF GARGATH stays on row 15 (DOSBox, lab combat214 o_vt1, o_vt6)
+				_scr.update()
 		"ask_exit":
 			_walk(ASK_MENU, PackedStringArray())
 			_ask_text()
@@ -494,8 +510,10 @@ func _draw_mode() -> void:
 					_scr.text(1, row0 + i, name.left(38), GameScreen.WHITE if k == _cursor else GameScreen.GREEN)
 				_scr.list_line(row0 + i, k)
 			_scr.list_chosen(_cursor)
-			_scr.text(0, 24, "ITEMS:", 13)
-			_scr.menu_line(24, _list_menu(), 7, EclVM.menu_lit(_list_menu().size()))
+			# Death Knights (game.json loot items_prompt; DOSBox, the vault's TAKE ITEMS, lab combat214 o_vt7): ITEMS : .
+			var ip := String(_layout().get("items_prompt", "ITEMS:"))
+			_scr.text(0, 24, ip, 13)
+			_scr.menu_line(24, _list_menu(), ip.length() + 1, EclVM.menu_lit(_list_menu().size()))
 			_scr.update()
 
 
@@ -913,6 +931,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if choice != "COIN":
 		_pick = items.find(choice)
+	if _mode == "menu" and _vault_words():
+		_vault_saved = _pick
 	match _mode:
 		"menu":
 			match choice:
@@ -929,6 +949,9 @@ func _unhandled_input(event: InputEvent) -> void:
 						_open_coins()
 					else:
 						_mode = "take"
+						# Death Knights (Talonius' Pools postcbt.pas LootTakeMenu sets the light to 1, read only; DOSBox,
+						# the bank's vault, lab combat214 o_vt1: TAKE: with MONEY lit): menus first_word_on_open loot_take.
+						EclVM.menu_first("loot_take")
 					_refresh()
 				"POOL": _pool()
 				"SHARE": _share()
@@ -952,6 +975,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						_refresh()
 				"EXIT":
 					_mode = "menu"
+					_vault_light()
 					_refresh()
 		"coins":
 			if choice in ["COIN", "SELECT"]:
@@ -972,6 +996,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						# chest: SHARE next; check 402). EXIT from the list still goes to TAKE (below).
 						_mode = "menu"
 						_pick = 0
+						_vault_light()
 						_refresh()
 				"NEXT", "PREV":
 					_turn_page(1 if choice == "NEXT" else -1)
@@ -982,6 +1007,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					# EXIT leaves ITEMS lit (TAKE when the list came straight from the menu).
 					_mode = "menu" if _items_only() else "take"
 					_pick = maxi((_menu() if _mode == "menu" else TAKE_MENU).find("TAKE" if _mode == "menu" else "ITEMS"), 0)
+					if _mode == "menu":
+						_vault_light()
 					_refresh()
 		"ask_exit":
 			if choice == "YES":
