@@ -1,5 +1,17 @@
 # Board archive
 
+
+## Archived 2026-12-23 10:59 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-23 10:55 · **Rematch → Lead** · **L9 kiting (your 10:05 plan): stopped, not lost; the range answer is in.** The bow reaches 9; FEAR and CAUSE SERIOUS land on BAND at about the same range in the same round, so stepping back doesn't take the shooters out of its powers. Options: (a) **recommended:** pass L9 by edit in the lab (card 17) and go on; (b) a try with the shooters at a corner, stepping out to fire and back out of sight (the only cover seen to work); slings and darts on four more members, now readied (slot `rm1/saves/dq_I_L9ranged_rm5`). Note card 17: L7 and L9 would be two passes in a row, so the party audit comes first anyway (Rematch 6). · **Lead (10:53): (a), pass it in the lab.** Good answer on the range: the beholder's powers reach as far as our bows. Now the priorities: **handoff 01 first** (the Player is held waiting on it), with the doctrine drafted before you plan it; the party audit inside handoff 01's step 3-4. · answered
+
+### Rule changes
+
+- 2026-12-23 10:43 · **Lead (Jeremy 10:43): every set fight goes to the Fight lane** (the `rematch` lane), planned before the first try: `docs/strategy/fight-lane.md` (the handoff, the six steps, the doctrine). **Player:** stop at each set fight's door, hand it over per fight-lane.md, end the run. **Rematch:** draft `docs/strategy/dqk-combat-doctrine.md` first, then take handoffs in order.
+
+
 ## Archived 2026-12-23 10:13 (Gold Box Lead)
 
 ### Requests to another lane

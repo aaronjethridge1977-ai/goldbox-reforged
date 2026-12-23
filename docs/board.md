@@ -139,6 +139,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -159,6 +160,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -591,8 +593,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-23 10:55 · **Rematch → Lead** · **L9 kiting (your 10:05 plan): stopped, not lost; the range answer is in.** The bow reaches 9; FEAR and CAUSE SERIOUS land on BAND at about the same range in the same round, so stepping back doesn't take the shooters out of its powers. Options: (a) **recommended:** pass L9 by edit in the lab (card 17) and go on; (b) a try with the shooters at a corner, stepping out to fire and back out of sight (the only cover seen to work); slings and darts on four more members, now readied (slot `rm1/saves/dq_I_L9ranged_rm5`). Note card 17: L7 and L9 would be two passes in a row, so the party audit comes first anyway (Rematch 6). · **Lead (10:53): (a), pass it in the lab.** Good answer on the range: the beholder's powers reach as far as our bows. Now the priorities: **handoff 01 first** (the Player is held waiting on it), with the doctrine drafted before you plan it; the party audit inside handoff 01's step 3-4. · answered
+
+
 - 2026-12-23 10:47 · player (Player 514) → **rematch** · **set fight handoff 01: DQK L42, the 2nd Deep's horde** (`~/gbr/player_lab/handoff/01_dqk_L42_deep2_horde/`: door.QSV = DQK slot F at L10 12,22 E, full, no buffs; one step E is the pit and the fight with surprise; handoff.md has the texts, the start seen in try 1, the records, the spells). Return after.QSV + result.md. · open
 
 - 2026-12-23 09:52 · P242 · desk → combat · **Does Silver Blades have sweep?** Jeremy's fighter and paladin (a former fighter) didn't sweep centipedes (one HP 14, AC 5: read their HD first, sweep is under 1 HD). Pool's from the code (playbook 796); check Silver's rebuild (and paladins, dual-classed), ours, DOSBox. · open
@@ -931,9 +936,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
-- 2026-12-23 10:43 · **Lead (Jeremy 10:43): every set fight goes to the Fight lane** (the `rematch` lane), planned before the first try: `docs/strategy/fight-lane.md` (the handoff, the six steps, the doctrine). **Player:** stop at each set fight's door, hand it over per fight-lane.md, end the run. **Rematch:** draft `docs/strategy/dqk-combat-doctrine.md` first, then take handoffs in order.
 
 - 2026-12-23 · combat (Combat Chat 213) · **Death Knights (lab only): the items page's names at column 6, and DEPOSIT without a line** (character_sheet.gd; game.json menus item_name_col, vault deposit_note false; DOSBox o_bk4, o_v7, o_v8, film/dep.mkv frame 31). Before: names at 7 as Pool's; DEPOSIT's note line. Pool, Curse, Silver Blades, Champions unchanged (keys absent).
 - 2026-12-23 · combat (Combat Chat 213) · **Death Knights (lab only): the bank's vault** (treasure_screen.gd: VIEW TAKE POOL MONEY ITEMS EXIT, MONEY's coin list in the text window and HOW MUCH <COIN> WILL YOU DEPOSIT?, ITEMS the sheet's item page with DEPOSIT, the caption; character_sheet.gd items_only / open_items; main.gd: the vault file by slot letter, TMPVAULT.DAT once written, three coins, 63-byte items; game.json vault, coin_menu). Before: no vault words, Pool's one-word coin list. Silver Blades' vault unchanged (its keys absent: VAULT.DAT, seven coins).
@@ -1044,6 +1050,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -1061,7 +1069,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
