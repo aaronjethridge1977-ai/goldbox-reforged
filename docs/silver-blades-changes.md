@@ -1758,6 +1758,24 @@ CHRDATD5.SAV: movement +0x1B6 = 3, load +0x19B = 5, THAC0 +0x1AA = 30, AC +0x1AB
 The other keys (walk_hold_ms, placement_map_walls, deco_from_script, mirror_stands_up, camp_keeps_square, npc_add,
 share_spare_one, monster_colour_dice) still wait on their own sightings.
 
+## 47. A seventh of Combat 183's 'as Curse' keys: deco_from_script, inert in Silver (main chat 294, 2026-12-23)
+
+Lab `data/c294/st294/lt` (README.txt in st294): `tc.gd` lists each Silver block's LOAD_AREA_MAP and LOAD_AREA_DECO,
+`tc3.gd` each block's NEW_ECL targets (ECL1-3, ours' EclScript over olab's files).
+
+1. **deco_from_script true** (*code*, Combat 183's keys42 from Talonius' Silver; no sighting can differ): the key
+   picks the running script's walls over the first script found for the map. In Silver every map loaded by two
+   blocks takes the same walls (33: 1.3 and 1.33, 10 11 19; 49: 2.48 and 2.51, 1 2 127; 98: 3.98 and 3.99, 13 14
+   127); the blocks that load no map (2.17, 2.49, 2.50) load no walls either; 3.81 loads map 81 with no
+   LOAD_AREA_DECO and is entered only from 3.80 and 3.82 (both 3 127 127, the walls ours takes for 81 without the
+   key). So ours draws the same walls with the key on or off; set as Curse's for content packs built on Silver.
+   Not seen in DOSBox (nothing to see).
+
+monster_colour_dice: the mine's fight's first frame (main 265, `data/c265/st265/cmpM4.png`) already shows the same
+monster colours in both, so it settles nothing. npc_add has sites (2.50, 2.68 NPC_ADD; 2.68 two NPC_REMOVE): a save
+before one is needed. The others (walk_hold_ms, placement_map_walls, mirror_stands_up, camp_keeps_square,
+npc_add, share_spare_one, monster_colour_dice) still wait on their own sightings.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
