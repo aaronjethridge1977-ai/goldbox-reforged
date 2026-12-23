@@ -2,6 +2,14 @@
 """dqrace.py: the damage race (Rematch 12; the Lead's directive of 2026-12-23 15:46): will this party win this fight?
 
   dqrace.py PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells]
+  dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT]   the Power Rating (Jeremy 2026-12-23 17:26)
+
+The PR: sqrt(Offense x Durability) for each side. Offense = expected damage a round against AC 0 (weapons), plus the
+memorized spells over a 5-round fight (blasts on the biggest group they hurt, up to --area; Sleep, Hold, Stinking
+Cloud, Snake Charm as the HP of the foes they take out; what ignores armour counts at its AC 0 equal); theirs adds breath (a dragon's HP on up to 3), a caster's
+blasts, save-or-die poison and a beholder's rays. Durability = HP (and the clerics' cures) over the chance a THAC0 10
+attacker hits each one. (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
+best round 1 and theirs), and below 2 the ways to raise it (the sheet, buffs, spell choice) before tactics or a skip.
 
 --no-area: no blast can be placed (foes mixed among ours: the web, the camp horde); --no-spells: weapons only.
 
@@ -282,9 +290,256 @@ def verdict(party, ms0, table, hp0, heal):
 	return 'risky', cant, sev
 
 
+# --- the Power Rating (Jeremy 2026-12-23 17:26: "a flag in the sand; we will tweak it") ------------------------------
+PR_ROUNDS = 5          # spells count over a 5-round fight
+HOLD_PICKS = {'Hold Monsters': 4, 'Hold Person': 3}   # DQK's Hold Monsters aims four picks (seen, Player 506)
+SAVE_FAIL = 0.5        # a foe's save against a control spell when the record gives none (assumed)
+STONE_FAIL = 0.35      # a member's failed save against a gorgon's petrifying breath, once a fight (assumed; L9 stoned)
+
+
+def p10(ac): return p_hit(10, ac)
+
+
+PERSON = ('HUMAN', 'THIEF', 'MAGE', 'PRIEST', 'CLERIC', 'KNIGHT', 'WARRIOR', 'GUARD', 'SOLDIER', 'BANDIT', 'LORD',
+	'GENERAL', 'WIZARD', 'BAAZ', 'BOZAK', 'KAPAK', 'SIVAK', 'AURAK', 'TRAAG', 'DRACONIAN', 'BAKALI', 'DWARF', 'ELF',
+	'GOBLIN', 'KOBOLD', 'ORC', 'GNOLL', 'GNOME', 'HALFLING', 'SAHUAGIN')   # Hold Person's targets (rule: AD&D's
+	# humans, demihumans and humanoids, with Krynn's draconians; a guess by the name: the record has no such flag)
+
+
+def is_person(m): return m.get('cls') not in (None, 'fighter') or any(w in m['name'].upper() for w in PERSON)
+
+
+def fails(m):
+	"""The chance a foe fails its save against a spell: its record's spell save (saves[4]); else SAVE_FAIL."""
+	sv = m.get('saves')
+	return min(0.95, max(0.05, (sv[4] - 1) / 20)) if sv and len(sv) > 4 else SAVE_FAIL
+
+
+def groups(ms):
+	g = {}
+	for m in ms:
+		if m['left'] > 0: g.setdefault(m['name'], []).append(m)
+	return g
+
+
+def control_value(sp, c, ms, area):
+	"""(HP of the foes taken out, the group) by one control spell: Sleep (HD 4 or less), Hold Person (man-sized:
+	size 1), Hold Monsters, Stinking Cloud (not on the poison-immune), Snake Charm (snakes: the cleric's HP of them)."""
+	best = (0, None)
+	for nm, g in groups(ms).items():
+		m = g[0]; imm = ' '.join(m.get('immune', []))
+		if 'spells' in imm or 'most magic' in imm: continue
+		if sp == 'Sleep' and m.get('hd', 99) <= 4: n = min(len(g), max(1, area)) * fails(m)
+		elif sp == 'Hold Person' and is_person(m): n = min(len(g), HOLD_PICKS[sp]) * fails(m)
+		elif sp == 'Hold Monsters': n = min(len(g), HOLD_PICKS[sp]) * fails(m)
+		elif sp == 'Stinking Cloud' and 'poison' not in imm: n = min(len(g), max(1, area)) * fails(m)
+		elif sp == 'Snake Charm' and 'SNAKE' in nm.upper(): n = min(len(g), c['hp'] / max(1, m['hp']))
+		else: continue
+		v = min(n * m['left'], sum(x['left'] for x in g))
+		if v > best[0]: best = (v, nm)
+	return best
+
+
+def spell_value(sp, c, ms, area):
+	"""(expected HP taken from the foes by one cast, the group): damage on one, blasts on the biggest group they can
+	hurt (up to AREA), control spells as the HP of the foes they take out (Jeremy's rule)."""
+	if sp in CONTROL:
+		return control_value(sp, c, ms, area)
+	best = (0, None)
+	for nm, g in groups(ms).items():
+		v = spell_dmg(sp, c['level'], g[0])
+		if not v or v[0] <= 0: continue
+		n = min(len(g), max(1, area)) if v[1] else 1
+		x = min(v[0] * n, sum(m['left'] for m in g))
+		if x > best[0]: best = (x, nm)
+	return best
+
+
+def our_offense(party, ms, area, spells=True):
+	"""Damage a round against AC 0 (weapons, with the foes' immunities and halving, weighted by their HP), plus the
+	memorized spells' value over PR_ROUNDS rounds."""
+	alive = [m for m in ms if m['left'] > 0] or ms
+	tot = sum(m['left'] for m in alive) or 1
+	w = sum(m['left'] / tot * sum(weapon_dmg(c, dict(m, ac=0)) for c in party if c.get('up', True)) for m in alive)
+	sp = sum(spell_value(x, c, ms, area)[0] for c in party if c.get('up', True) for x in c.get('spells', [])) if spells else 0
+	return w + min(sp, sum(m['left'] for m in ms)) / PR_ROUNDS * no_armour(alive)
+
+
+def avg_member(party):
+	up = [c for c in party if c.get('up', True)]
+	return sum(c['hp'] for c in up) / max(1, len(up))
+
+
+def their_offense(ms, party):
+	"""Damage a round against AC 0, plus over PR_ROUNDS rounds: breath (a dragon's: its HP, on up to 3, half on a
+	save), a caster's blasts (on up to 3), save-or-die poison (members lost x a member's HP), a beholder's rays."""
+	alive = [m for m in ms if m['left'] > 0]
+	w = sum(a['n'] * p_hit(m['thac0'], 0) * a['avg'] for m in alive for a in m['attacks'])
+	ex = 0.0; avg = avg_member(party)
+	for m in alive:
+		ids = {f.get('id') for f in m.get('effects', [])}
+		if ids & {84, 85, 90, 91, 96}: ex += 0.75 * m['hp'] * min(3, len(party))
+		for sp in m.get('spells', []):
+			v = spell_dmg(sp, max(m.get('levels') or [m.get('hd', 1)]), {})
+			if v and v[0] > 0: ex += v[0] * (min(3, len(party)) if v[1] else 1)
+		if 195 in ids: ex += STONE_FAIL * avg
+		if 64 in ids or 86 in ids:
+			ex += PR_ROUNDS * sum(t['n'] * p_hit(m['thac0'], 0) for t in m['attacks']) * (0.35 if 64 in ids else 0.45) * avg
+		if 117 in ids: ex += PR_ROUNDS * RAYS_LOST * avg
+	return w + ex / PR_ROUNDS * no_armour([c for c in party if c.get('up', True)])
+
+
+def no_armour(side):
+	"""Spells, breath, poison and rays ignore armour, but durability divides HP by the chance a THAC0 10 blow hits:
+	so their damage counts at AC 0's equal, p10(0) / p10(the side's mean AC) (both sides alike)."""
+	if not side: return 1.0
+	return p10(0) / p10(sum(c['ac'] for c in side) / len(side))
+
+
+def durability(side, heal=0.0):
+	up = [c for c in side if c.get('up', True) and c.get('left', 1) > 0]
+	hp = sum(c.get('left', c.get('now', c['hp'])) / p10(c['ac']) for c in up)
+	ac = sum(c['ac'] for c in up) / max(1, len(up))
+	return hp + heal / p10(ac)
+
+
+def pr(o, d): return (max(0.0, o) * max(0.0, d)) ** 0.5
+
+
+def opening(party, ms, area):
+	"""Our best round 1 (each caster's best single cast: blasts on the start clusters, control as its foes' HP; no
+	melee, as contact is unknown), then theirs (breath, a caster's blast, save-or-die, rays): who is left."""
+	ms = [dict(m) for m in ms]; notes = []
+	for c in party:
+		best = max([(spell_value(x, c, ms, area), x) for x in set(c.get('spells', []))] + [((0, None), None)],
+			key=lambda t: t[0][0])
+		(v, g), sp = best
+		if not sp or v <= 0: continue
+		gr = sorted([m for m in ms if m['name'] == g and m['left'] > 0], key=lambda m: m['left'])
+		if sp in CONTROL:
+			n = int(v // max(1, gr[0]['left']) + 0.5) if gr else 0
+			for m in gr[:max(1, n)]: m['left'] = 0
+		else:
+			per = v / max(1, len(gr[:max(1, area) if spell_dmg(sp, c['level'], gr[0])[1] else 1]))
+			for m in gr[:max(1, area) if spell_dmg(sp, c['level'], gr[0])[1] else 1]: m['left'] -= per
+		notes.append('%s %s on %s (%.0f)' % (c['name'].split()[0], sp, g, v))
+	return ms, notes
+
+
+def their_opening(ms, party):
+	"""What their round 1 can take before we are sure of contact: breath, blasts, poison, rays (expected HP lost)."""
+	alive = [m for m in ms if m['left'] > 0]; hit = 0.0; avg = avg_member(party); why = []
+	for m in alive:
+		ids = {f.get('id') for f in m.get('effects', [])}
+		if ids & {84, 85, 90, 91, 96}: hit += 0.75 * m['hp'] * min(3, len(party)); why.append('%s breath' % m['name'])
+		bl = [spell_dmg(sp, max(m.get('levels') or [m.get('hd', 1)]), {}) for sp in m.get('spells', [])]
+		bl = [v[0] * (min(3, len(party)) if v[1] else 1) for v in bl if v and v[0] > 0]
+		if bl: hit += max(bl); why.append('%s cast' % m['name'])
+		if 64 in ids or 86 in ids:
+			hit += sum(t['n'] * p_hit(m['thac0'], 0) for t in m['attacks']) * (0.35 if 64 in ids else 0.45) * avg
+			why.append('%s poison' % m['name'])
+		if 117 in ids: hit += RAYS_LOST * avg; why.append('%s rays' % m['name'])
+		if 195 in ids: hit += STONE_FAIL * avg; why.append('%s stone breath' % m['name'])
+	return hit, sorted(set(why))
+
+
+WEAK = (('fire', ('fire',), 'Resist Fire (and Fire Shield / Protection from Fire where the party has it)'),
+	('cold', ('frost', 'cold'), 'Resist Cold'),
+	('poison', ('poison',), 'Neutralize Poison / Slow Poison ready; the clerics behind'),
+	('drain', ('drains',), 'Protection from Evil, 10\' Radius; Prayer and Bless first (a drain is a reload)'),
+	('breath', ('breath',), 'the scroll of Protection from Dragon Breath; spread the party; Resist Fire on red'))
+
+
+def raise_list(party, ms, area, src=None):
+	"""Ways to raise the party's PR before tactics or a skip: the sheet's lines (from a save), buffs that cancel a
+	weakness the foes play on, spell choice (memorized spells that do nothing here). [(text, re-rated party or None)]."""
+	out = []
+	if src and not src.endswith('.json'):
+		try:
+			import dqsheet, dqitem
+			d = open(src, 'rb').read(); cs = [dqsheet.read(d, m) for m in dqitem.members(d)]
+			v = dqsheet.verdict(cs, [], dqsheet.HALL, foes=sorted({m['name'] for m in ms}))
+			for h in ('LEVELS WAITING', 'UNREADIED', 'UNIDENTIFIED'):
+				if v[h]: out.append(('%s: %d line(s) on the sheet (dqsheet.py): fix them first' % (h.lower(), len(v[h])), None))
+			sp = [x for x in v['SPELLS'] if 'base slots' in x]
+			if sp: out.append(('empty spell levels: %d (MEMORIZE after a rest)' % len(sp), None))
+		except SystemExit as e:
+			out.append(('the sheet: %s' % e, None))
+	what = ' '.join(f.get('what', '') for m in ms for f in m.get('effects', [])) + ' ' + ' '.join(
+		m['name'] for m in ms) + ' ' + ' '.join(' '.join(m.get('spells', [])) for m in ms)
+	for k, words, buff in WEAK:
+		if any(w in what.lower() for w in words) or (k == 'fire' and 'FIRE' in what):
+			out.append(('the foes bring %s: %s' % (k, buff), None))
+	if sum(a['n'] * a['avg'] for m in ms for a in m['attacks']) > 0:
+		out.append(('their blows: Prayer and Bless (the clerics), Protection from Evil on the front, Mirror Image on the mages', None))
+	dead = sorted({(c['name'], x) for c in party for x in c.get('spells', []) if spell_value(x, c, ms, area)[0] == 0 and (
+		spell_dmg(x, c['level'], ms[0]) is not None or x in CONTROL)})
+	if dead:
+		p2 = [dict(c, spells=[('Magic Missile' if (c['name'], x) in dead and c['cls'] == 'mage' else x)
+			for x in c.get('spells', [])]) for c in party]
+		out.append(('spell choice: %d memorized cast(s) do nothing to these foes (%s): MEMORIZE others (re-rated with '
+			'the mages\' as Magic Missile)' % (len(dead), '; '.join(sorted({'%s %s' % (n.split()[0], x) for n, x in dead}))[:300]), p2))
+	return out
+
+
+def rate(party, ms, area, spells=True):
+	heal = sum(CURES.get(x, 0) for c in party for x in c.get('spells', [])) if spells else 0
+	po, pd = our_offense(party, ms, area, spells), durability(party, heal)
+	fo, fd = their_offense(ms, party), durability(ms)
+	return dict(po=po, pd=pd, pp=pr(po, pd), fo=fo, fd=fd, fp=pr(fo, fd))
+
+
+def cmd_pr(a):
+	"""dqrace.py pr PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells] [--field TEXT]: the Power Rating."""
+	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
+	field = a[a.index('--field') + 1] if '--field' in a else None
+	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field'))]
+	pos = [x for x in a if x not in opts]
+	src = pos[0]
+	party = json.load(open(src)) if src.endswith('.json') else party_from_save(src)
+	for c in party: c['up'] = True
+	ms = monsters(pos[1:])
+	sp = '--no-spells' not in a
+	r = rate(party, ms, area, sp)
+	ratio = (r['pp'] / max(0.01, r['fp'])) ** 2
+	word = 'slam dunk' if ratio >= 4 else 'comfortable' if ratio >= 2 else 'coin flip or worse' if ratio < 1.2 else 'close'
+	print('FIGHT  PR %.0f  (offense %.1f a round, durability %.0f)  %s' % (r['fp'], r['fo'], r['fd'],
+		', '.join('%s x%d' % (n, len(g)) for n, g in groups(ms).items())))
+	print('PARTY  PR %.0f  (offense %.1f a round, durability %.0f)' % (r['pp'], r['po'], r['pd']))
+	print('RATIO  (PR party / PR fight)^2 = %.1f: %s' % (ratio, word))
+	if sp:
+		left, notes = opening(party, ms, area)
+		f2 = pr(their_offense(left, party), durability(left))
+		hit, why = their_opening(ms, party)
+		p2 = [dict(c) for c in party]
+		for c in sorted(p2, key=lambda c: c['ac'], reverse=True):
+			if hit <= 0: break
+			t = min(hit, c['hp']); c['now'] = c['hp'] - t; hit -= t
+			if c['now'] <= 0: c['up'] = False
+		heal = sum(CURES.get(x, 0) for c in p2 if c.get('up', True) for x in c.get('spells', []))
+		pp2 = pr(our_offense(p2, ms, area), durability(p2, heal))
+		print('OPENING our round 1: %s' % ('; '.join(notes) or 'nothing cast'))
+		print('        leaves their PR %.0f of %.0f%s' % (f2, r['fp'], '  -> our round 1 ends this' if f2 < 0.5 else ''))
+		print('        their round 1 (%s) leaves ours %.0f of %.0f' % (', '.join(why) or 'blows only, once in contact',
+			pp2, r['pp']))
+	if ratio < 2:
+		print('RAISE IT (before tactics, then a skip):')
+		for t, p2 in raise_list(party, ms, area, src):
+			print('  - ' + t)
+			if p2:
+				r2 = rate(p2, ms, area, sp)
+				print('    re-rated: party PR %.0f, ratio %.1f' % (r2['pp'], (r2['pp'] / max(0.01, r2['fp'])) ** 2))
+		print('  then the tactics (the fight plan), then a skip')
+	if field:
+		print('FIELD  ' + field)
+	return 0
+
+
 def main(a):
 	if not a or a[0] in ('-h', '--help'):
 		print(__doc__); return 2
+	if a[0] == 'pr':
+		return cmd_pr(a[1:])
 	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
 	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] == '--area')]
 	pos = [x for x in a if x not in opts]
