@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 517 (2026-12-23): the hidden arch is past the hydras (L47); L47 try 1 open (4 of 7 down, a wall stalemate)
+
+- Lab `~/gbr/player_lab/p517` (p516's, sed). Boot H needed the journal word by hand (`jw.py`; `dqpos.sh` at the party
+  menu typed into it: only on the walking menu). Camp at 5,1: FIX healed all; spells were full.
+- **5,1 -> 2,6 has no way round the hydras** (*code*, ECL 11 + GEO 5 walls, qgeo): from 5,1 the only exits are the pit
+  5,2 (ev 2: -> 9,7), the arch 4,0 (12) and 5,3 -> **5,4 = the hydras (ev 64, 9AF4: ATTACK / FLEE; win `[0137] |= 8`,
+  byte 310; FLEE: "YOU RUN NORTHWARD")**. 0,3 and 3,0 (101) are rubble, 3,4 (81) only turns the party round, 3,6 (82)
+  -> 4,6. **The glimmer at 2,6 (ev 19) needs `[013E]` >= 7** (byte 317 is 0 in H: it won't show; 1,6's arch (ev 10)
+  doesn't check it). **1,6's arch is NEW_ECL 23** (not ECL 12's 21,21). Route 5,1 -> 5,3: `dqwalk.sh N WWWSSEEE`.
+- **L47 try 1** (plan `p517/plan_L47.md`; door save **slot I = `p517/saves/dq_I_L47door517`**, 5,3 E, full, Prayer
+  and Bless cast in camp there): 7 HYDRA (72 HP, AC 5, XP 9,000 each = 63,000), the knot at range 7-12. **Two
+  Fireballs in round 1 (MOONSHINE at 34,20, LUNA at 34,20: 23-51 a hydra) put 4 down**; left #8 25 HP, #9 24, #13 47.
+  Then **a diagonal wall** between the party (25-28,11-12) and #8/#9 (31-34,11-13): no line of sight (aim panel blank;
+  NEXT offered only #13 far south), and they stopped coming. AXEL walked to 30,14 and could go no further E/NE/N.
+  **Stopped there at the context line; DOSBox :96 pid 3378205 left mid-fight** (not a loss: nobody hurt). A `t` on a
+  spell's aim after NEXT went to "ATTACK ALLY?" (answered NO; MOONSHINE's Fireball lost): use `aim` by square.
+- Next: reload I (`boot.sh I` + `jw.py`), same opening (both Fireballs at the knot from the start squares), then walk
+  the fighters round the wall's south end (find the gap from the field picture) before the knot breaks up; or wait for
+  #8/#9 by GUARD. Not done: item 3 (slings and darts are carried; none readied: staff slings are two-handed).
+  No difference from the original; no code change.
+
 ## Player 516 (2026-12-23): L42 passed by edit; out by the mound; the 1st Deep's arches read (50 is the hidden arch at 1,6)
 
 - Lab `~/gbr/player_lab/p516` (p514's, sed). Jeremy 13:10: set fights are the Player's again; two losses = pass by edit.
