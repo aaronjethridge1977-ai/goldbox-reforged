@@ -1673,8 +1673,8 @@ took the two a new game settles (lab `data/c289/st289`).
    opening pages, 83 letters in 0.30 s and about 40 a grab), 7.9 ms at speed 9 (3,4's WELCOME BACK page, 56 letters
    in 0.44 s, SLOWER five times in ALTER SPEED). So the lab's DOSBox (15000 cycles) runs the game's Delay at about
    0.3 of its milliseconds; Pool's 10 would be 40 ms a letter at 4, far off. game.json `typing_ms` 3 (the rule, as
-   Curse's, whose 3 was also read, not filmed); whether ours should take DOSBox's rate instead is put to the Lead
-   (the board) and listed in docs/known-differences.md.
+   Curse's, whose 3 was also read, not filmed); the Lead's (a) (2026-12-23 07:02): ours keeps the rule, for Silver and Curse;
+   the film's rate is listed in docs/known-differences.md.
 
 The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The other keys still wait on their own sightings.
 
