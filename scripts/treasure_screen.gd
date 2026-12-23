@@ -590,7 +590,9 @@ func _view() -> void:
 func _exit() -> void:
 	if _spoils.has_treasure() and not _vault:
 		_mode = "ask_exit"
-		_pick = 0
+		# Death Knights lights NO (game.json loot ask_no_lit; Combat 212, DOSBox: lab combat212 o_ex1.png and
+		# film/exit.mkv frame 9, both NO lit as asked; Pools' postcbt.pas LootMenu, read only: YesNoMenu's default NO).
+		_pick = 1 if bool(_layout().get("ask_no_lit", false)) else 0
 		_refresh()
 		return
 	_close()
@@ -698,6 +700,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	# list, t10.png). Left / Right, comma / period and the rest as Pool's (scan codes as letters).
 	if _mode in ["menu", "take"] and key in [KEY_ENTER, KEY_KP_ENTER] and not _vault and not items.is_empty() \
 			and bool(_layout().get("enter_takes_lit", false)):
+		key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
+	# Death Knights (game.json loot ask_enter; Combat 212, DOSBox lab combat212 film/exit.mkv frames 9 -> 48): Enter at
+	# the question takes the lit word (NO, lit as asked, left the treasure).
+	if _mode == "ask_exit" and key in [KEY_ENTER, KEY_KP_ENTER] and not items.is_empty() \
+			and bool(_layout().get("ask_enter", false)):
 		key = String(items[EclVM.menu_lit(items.size())]).unicode_at(0)
 	if _mode in ["menu", "ask_exit", "take"] and key in [KEY_ENTER, KEY_KP_ENTER, KEY_LEFT, KEY_RIGHT] \
 			or (_mode == "items" and key in [KEY_LEFT, KEY_RIGHT]):
@@ -836,4 +843,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_mode = "menu"
 				_refresh()
 			else:
+				# With NO lit as asked (ask_no_lit), the walking menu after still opens on MOVE (DOSBox, Death Knights:
+				# lab combat212 o_ex2.png; ours lit AREA, the question's light kept).
+				if bool(_layout().get("ask_no_lit", false)):
+					_pick = 0
 				_close()
