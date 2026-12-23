@@ -2508,7 +2508,7 @@ func load_original_save(letter: String) -> bool:
 		if m != null:
 			_load_spells_file(m, saves.path_join(stem))
 			m.recalculate(_types)
-			if bool(GameData.game().get("load_recalcs_record", false)):
+			if bool(GameData.game().get("load_recalcs_record", false)) and not SilverRules.active():
 				# Curse works each record out again as the game loads (saveload: RecalcStats; Talonius' Curse, read
 				# only): the load and movement (+0x1A5), THAC0, AC. An honest save can hold a stale movement (main chat
 				# 221, check 872: the Player's p96i1 kept GARRET's 9 from before the efreeti fight's coins; the
@@ -2532,8 +2532,13 @@ func load_original_save(letter: String) -> bool:
 			elif SilverRules.active():
 				# Silver Blades' load ends with its class rules too (saveload.pas LoadChar; main chat 255, DOSBox: the
 				# Player's save B loaded and saved again made ALWYN's third-level cleric slots 4 from the save's stale 3,
-				# Wisdom 17; ours keeps the save's THAC0 and movement cache, as main chat 253's loader).
+				# Wisdom 17).
 				SilverRules.recalc(m, ClassTables.shared(_game_path), _types)
+				# ... and its cache worked out again, as Curse's (game.json load_recalcs_record; main chat 293, DOSBox:
+				# save D with NESSA's cached movement, load, THAC0 and AC poked to 3, 5, 30, 40 loaded with 12, 171, 41,
+				# 54 in memory, her VIEW AC 6, THAC0 19, ENCUMBRANCE 171, MOVEMENT 12; ours had kept the save's).
+				if bool(GameData.game().get("load_recalcs_record", false)):
+					m.refresh_load_word()
 			loaded.append(m)
 	if loaded.is_empty():
 		return false
