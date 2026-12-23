@@ -1,9 +1,9 @@
 #!/bin/bash
-# The damage race's bar: every row of docs/strategy/rematch/damage-race-bar.md (lab paths: rm1, the Players' door saves). Usage: racebar.sh [RACE.py]
-R=${1:-$HOME/gbr/rematch/tools/original_player/dqk/dqrace.py}
+# The damage race's bar: every row of docs/strategy/rematch/damage-race-bar.md (lab paths: rm1, the Players' door saves). Usage: racebar.sh [RACE.py] [pr]
+R=${1:-$HOME/gbr/rematch/tools/original_player/dqk/dqrace.py}; MODE=${2:-}   # MODE pr: the Power Rating
 export DQ_ROOT=$HOME/gbr/player_lab/rm1/dqroot
 P=$HOME/gbr/player_lab; S=$P/rm1/sheets/race
-run() { n=$1; shift; echo "== $n"; python3 $R "$@" | grep VERDICT; }
+run() { n=$1; shift; echo "== $n"; python3 $R $MODE "$@" | grep -E "VERDICT|RATIO|^(FIGHT|PARTY|OPENING|        )"; }
 run "HELP BIRD plan" $S/hb_door_fixed.json $S/hb_mound.jsonx2 $S/hb_snake.jsonx3
 run "HELP BIRD melee" $S/hb_door_fixed.json $S/hb_mound.jsonx2 $S/hb_snake.jsonx3 --no-spells
 run "L3 web" $P/p500/saves/dq_E_L2_500/SAVGAME.QSV whisper_spiderx12 --no-area
