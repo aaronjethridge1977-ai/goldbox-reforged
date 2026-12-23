@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 527 (2026-12-23): rested; otyughs and mounds won on the way to the teleporter; purple worms again; stopped at the context line
+
+- **Run `player_527` (the lab's run folder), 17:54 - 18:52, unattended; stopped at the context line** before the heart key.
+- **Rest done** (`local/dqcamp7.py rest`, 9:30): the mages' Magic Missiles and the clerics' spells learnt; FIX to full; gate clear
+  (slot I `dq/saves/tombs527_rested`).
+- **The teleporter id 103 is at 15,12, not 14,12** (*code*: `compbound.py 11 24,25 13,11`: 15,12 is in our section, 14,12
+  and 13,11 are not; the GEO wall b on 15,11 S and the one-sided walls). `dqw route 15 12 --keep 15,12` routes there (66 steps,
+  south round by 17,26). **0,13 (the teleporter's end) and 6,22 are one section** (compbound: B in A).
+- **The walk to it drew a fight at 19,25 (event 24): 7 GREATER OTYUGHs + 8 SHAMBLING MOUNDs. Won, nobody down, 18330 XP each,
+  1 jewellery + 55 steel, no items.** LUNA + MOONSHINE Fireball (21,11 then 22,12, clear of BAND at 26,13): 4 otyughs hurt,
+  two killed; **mounds untouched by fire** (*seen*); MMs and melee for the rest. **A mound held SELIAS (89 -> 7)**: BAND's
+  Cure Serious (delayed: it asks its target on her next turn) and AXEL killed it. The last mound sat behind a diagonal wall
+  (no line of sight; it never came out): AXEL and SIR walked round by 18,14 -> 18,16 by hand and killed it.
+- **FIX after it drew 3 PURPLE WORMs** (camp at 17,26): Prayer, Fireballs on 22,11 (clear of BAND; dx 4), melee: **won, nobody
+  down, 2682 XP each, no treasure.**
+- Tools seen: in a fight, **arrows from the member's menu move him** (AXEL, SIR, BOO); **Escape undoes all the turn's moves**;
+  `d` (DONE) keeps them; floop7's aim on a big foe at range 1 may land nothing (AXEL over the mound at 26,15: it hit by the
+  arrow key instead); a cure is delayed in DQK (cast, then aim on the next turn: range 1 then); `keys.py` has no PageDown.
+- Slot **I = `dq/saves/tombs527_otyughs`** (17,26 N, walking; HP: AXEL 101/130, BAND 68/93, SELIAS 23/89; spells spent: gate
+  OPEN on empty spell levels only). DOSBox :96 **pid 29923**. No difference from the original; no code change.
+- Next: camp, rest (FIX at 17,26 drew the worms: rest anyway, Fireball spiders first), then `dqw go 15 12 --keep 15,12`, the
+  teleporter YES -> 0,13; 6,22 face N, SEARCH on, the chest: the key; flag 44; the door 3,17 N.
+
 ## Player 526 (2026-12-23): the party READY again, the give list, two wandering fights; stopped at the context line
 
 - **Run `player_527` (the lab's run folder), 17:13 - 17:45, unattended; stopped at the context line** before step 3 (the heart key).
