@@ -14659,6 +14659,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 508 (2026-12-23): L8 -> L9; the gorgon patrol (L9 2,25, the only route) won with SIR petrified: loss 1
+
+- Lab `~/gbr/player_lab/p508` (p507's; new `mmb.sh` MM at the beholder, `rndb.sh` rnd.sh with it; plan
+  `p508/plan_L9patrol.md`). Lead 07:13: warn and wait answered, go on by the card.
+- `ugo.sh 20 13` from 19,14: CLIMBING STAIRS TO LEVEL 9, **L9 4,23**. **Slot H `saves/dq_H_L9arrive508`.**
+  (Camp SAVE: slots A-J only; `k` falls through to EXIT TO DOS?: answer n.)
+- **L9's route to L10 (4,24) crosses 2,25 = ev 74, not 4,21**: AVOID 2,25 -> NO ROUTE; 4,21 (ev 75) is off the path.
+  Both GOSUB A58D (*code*): "A PATROL OF GORGONS AND A TAN BEHOLDER", LOAD_MON 20 x8, 4 x1; win [013A] |= 8 (ev 74) /
+  16 (ev 75). Records: beholder 75 HP, XP word 14,400; gorgon 36 HP, 2,000.
+- Try 1 (door save **slot G `saves/dq_G_L9door508`, 2,26 W**; Minor Globe MOONSHINE, Prayer, Bless, PfE LUNA): the
+  gorgons start touching the front row, the beholder out of sight. Hold Monsters x2 (4-pick aims; EXIT casts on the
+  picks), then **MMs on the gorgons 23-34 each: all 8 dead** (fighters mostly GUARD: no RANGE = 1 seen). **MMs at
+  the beholder did nothing** (75/75 after three). The beholder: FEAR (UNAFFECTED x3), FLESH TO STONE. With only it
+  left: **CONTINUE BATTLE? NO -> "THE PARTY HAS WON", 28,400 XP each, no treasure**; [013A] 192 -> 200 (done).
+  But **SIR PETRIFIED** and BAND, BOO, LUNA, MOONSHINE at 0 HP: **a loss** (no Stone to Flesh in Luminari). That
+  state kept as `saves/dq_I_L9won_stoned508` (+ f1/f6.png). DOSBox :96 **pid 1949396** booted on slot G (2,26).
+- Next try's one change: answer **CONTINUE BATTLE? NO the moment the gorgons are dead** (the beholder never reached;
+  the win stands) and kill the gorgons faster (both Holds in round 1, MMs from round 1). No difference from the
+  original; no code change.
+
 ## Player 507 (2026-12-23): L8's fire elementals' chest, try 3 (the Lead's (a)) lost (3rd loss); passed by edit (the Lead's (b))
 
 - Lab `~/gbr/player_lab/p507` (p506's; new `ccamp.sh ROW REGEX` camp cast, `rl.sh SECS` rnd.sh in a loop with a
