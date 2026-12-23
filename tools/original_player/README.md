@@ -14659,6 +14659,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 497 (2026-12-23): Hizden: the lance on SIR, Ezra given the crylokon, F8 (amphi dragons + sahuagin) won 1st try
+
+- Lab `~/gbr/player_lab/p497` (p496's). Slot G cmp equal; the live DOSBox :96 was still at 6,13 8:43 PM: kept.
+  The DKK tools that go through `orig.Mem`/`k.py` (kit.sh, lit.py, findgeo.py) don't find DQK's DOSBox (no
+  `run/dosbox.pid`; START.EXE not matched): use `shared/dqlook.py` keys, 0.8 s apart (0.3 s drops keys).
+  New: **`findgeo_dq.py`** (the GEO.GLB and ECL.GLB blocks in DOSBox's memory, raw scan of the large anonymous
+  regions), **`goto.sh` takes `GEO=N`**, `f8loop.sh` (mages MM priestess > sahuagin > dragon, the rest QUICK).
+- **The lance:** AXEL already wields a FOOTMAN'S DRAGONLANCE (two-handed: his SHIELD +2 unready). SIR readied the
+  new one (sword and shield off first; RDY refuses with both hands full): **AC -7 -> -5, THAC0 7 -> 4, damage
+  1D8+8 -> 1D8+11.** Slot H `saves/dq_H_lance497` (6,13).
+- **Hizden = GEO 4 (11x16), ECL b10** (*code*): info & 127, low nibble = entry, bits 4-6 = table (16-31, 32-47,
+  48-63). Inn 6,12 (19; REST / ASK ABOUT EZRA / CHILDREN OF THE SEA kicks you out), Ezra's door **8,6 east side**
+  (56), bait shop 8,7 (61), houses 40-42 (4,14 / 7,5 / 5,7: the doors in front). **[0011] is the facing** (0 N .. 3
+  W): Ezra fires only stepping east into 8,6's door (wall code 9); his answer is **LYZIAN** (the other two slam the
+  door). *Seen:* "WHO SENT YOU?" -> LYZIAN -> YES give the crylokon -> his father's voice, **journal entry 37**,
+  XP. Slot J `saves/dq_J_ezra497` (7,7). Night was no bar (9:03 PM).
+- **F8 (*code* b10 88DC-8922, *seen*):** after Ezra ([012D]=1), every step onto a plain (info 0) square counts
+  [00A3]; at 5: the scream, "DO YOU GO TO THEIR AID?" YES -> "WE HAVE FOUND THE LAND WORMS" -> the fight; at 7 the
+  townsfolk's thanks. Foes (AIM): **3 AMPHI DRAGONS** (63 HP, AC -3, in contact at the start), 4 SAHUAGIN (22, AC 5),
+  2 SAHGN PRIESTESSES (32, AC 4, range 5-6). Plan `p497/plan_f8_497.md` (the card checklist). Round 1: BAND Hold
+  Person (priestess + sahuagin), SIR/AXEL/BOO QUICK, LUNA/MOONSHINE MMs on the priestesses. **Won try 1, no
+  deaths, 8,295 XP each** (BAND 50/91). Took 27 gems, 200 steel; plain arms left. **Slot F `saves/dq_F_f8won497`
+  (5,5, 9:12 PM).** No difference, no code change. DOSBox :96 (pid 4100692) left at the walking menu on slot F.
+- Next: the townsfolk's thanks (2 more plain steps), the inn's REST, train if due (Hizden 2), the store (3: long
+  bows?), out by 7,15 facing S ("LEAVE THE HAMLET OF HIZDEN?") toward the Luminari lighthouse (plans section 3).
+
 ## Player 496 (2026-12-23): the great hall, the footman's dragonlance, the elves' trip to Taladas; slot G at the arrival
 
 - Lab `~/gbr/player_lab/p496` (p495's). New: `info.py BLOCK` (a GEO.GLB block's squares grouped by info byte; event =
