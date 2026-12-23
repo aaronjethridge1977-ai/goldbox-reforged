@@ -1,0 +1,32 @@
+{
+	"_about": "Death Knights of Krynn's script memory (Combat Chat 210; docs/death-knights-changes.md section 4). The banks as Champions' (the scripts' cells all fall in them: 0x4BC3-0x4D00, 0x7B90-0x7BAE, 0x7C19-0x7FF6; combat207/dk ecl_stats.txt, files). The saved game holds the three banks in this order as one byte a cell (SAVGAM<x>.PTY bytes 1-0xA00; Combat 210: the non-zero bytes past the first 0x400 fall only on cells the scripts use, 0x7CC3, 0x7ED2-3, 0x7F12, 0x7F6D, 0x7FF6, 0x7B90-6, in every slot looked at; Champions' save holds them as words). Opcodes: Pools' operand counts (tools/ecl.py --pools, from Talonius' Pools of Darkness, read only; all 25 of DKK's blocks decode with them, none with Curse's); the names are ours, and what each new one does is open (section 4). The refresh CALL key is Silver Blades' 0x2DCB (62 uses). No script rules of Champions' carried over until each is seen in DKK.",
+	"banks": [
+		{"game": "0x4B00", "engine": "0x4900", "size": "0x400", "what": "the flags (bytes)"},
+		{"game": "0x7C00", "engine": "0x6B00", "size": "0x400", "what": "the character bank (bytes)"},
+		{"game": "0x7A00", "engine": "0x9700", "size": "0x200", "what": "the third bank (bytes)"},
+		{"game": "0x8000", "engine": "0x9900", "size": "0x1E00", "what": "the script (bytes)"}
+	],
+	"ops": {
+		"0x0C": ["SPRITE_START", 4, -1],
+		"0x1D": ["WAIT_KEY", 0, -1],
+		"0x1F": ["JOURNAL_ENTRY", 1, -1],
+		"0x21": ["LOAD_FILES", 2, -1],
+		"0x22": ["YES_NO", 0, -1],
+		"0x23": ["CLEAR_TEXT_EXIT", 0, -1],
+		"0x27": ["TREASURE", 4, 3],
+		"0x29": ["ENCOUNTER_NOP", 0, -1],
+		"0x2A": ["COPY_MEM", 3, -1],
+		"0x2C": ["PLAY_SOUND", 1, -1],
+		"0x31": ["MENU_HORIZONTAL_BOX", 2, 1],
+		"0x34": ["CLOCK", 2, -1],
+		"0x37": ["FIND_NPC", 2, -1],
+		"0x3C": ["SHOP", 1, -1],
+		"0x3E": ["REMOVE_MEMBER", 0, -1],
+		"0x40": ["TAKE_ITEMS", 1, -1],
+		"0x41": ["GIVE_EXP", 2, -1]
+	},
+	"calls": {
+		"0x2DCB": "0x2C90"
+	},
+	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE"
+}

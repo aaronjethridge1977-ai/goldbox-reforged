@@ -46,6 +46,13 @@ keeps Pool's meaning (PARTY_CHECK, MENU_HORIZONTAL, COMBAT, ...) is unchecked: e
 
 What the engine needs, in the order a new game's start meets it.
 
+**Step 3 (the Lead, 2026-12-22 19:5x: build, in this order; target DKK's first town walkable, compared in DOSBox).**
+Done so far: **items 1 (part), 3, 4 (load)**, Combat 210: the pack (`game.json`, `ecl.json` with Pools' table and
+Champions' banks, `record.json`), `GBR_GAME=deathknights`, and **an original's save loads** (`SAVGAM<x>.PTY`, cells as
+bytes, the .GAM / .JNK / .EFF members): the shipped slot A to the party menu, coach3's B (ECL1.16, 7,13 N) and
+combat208's J (ECL3.98, 8,14 W 21:52) into the area. Not yet: the .WIZ (spells), writing a .PTY (ours refuses to
+save rather than write Pool's layout), the walking screen (blank), and block 16's init hangs (item 2: the handlers).
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
@@ -122,6 +129,18 @@ What the engine needs, in the order a new game's start meets it.
   not yet relearnt). Same as Pools' memorized list (a set high bit = to be memorized). Still open: the zeros between
   the entries (BOO 0x30, 0x40, 0x42, 0x43, 0x47), the **SPECIAL** group (BOO's list starts `SPECIAL / SILENCE 15'
   RADIUS` before 1ST LEVEL, likely 0x66) and the known bytes' numbering.
+- **The .GAM's fields placed** (Combat 210; `content/deathknights/record.json`, its `_about` lists each): Pools' record
+  order (Talonius' Pools types.pas TCharRecord, read only) with the 141 spell bytes and known spells moved to .WIZ, three
+  Krynn bytes after the class (0x22-0x24: order, god, robe, as Champions'), eight class levels then eight old levels
+  (0x45, 0x4D), and **three coin words at 0x3F: steel, gems, jewelry**; XP 0x62, the class mask 0x6B (fighter 1,
+  cleric 2, thief 4, magic-user 8, knight 0x10, paladin 0x40, ranger 0x80). **Seen** (DOSBox, combat208/dlab on :90,
+  slot J, VIEW AXEL GREASE, combat210/cap/s6.png): EXPERIENCE 1373724, STEEL 1000, GEMS 262, JEWELRY 123, 118/118, 16
+  YEARS, AC -4, THAC0 2, ENCUMBRANCE 1728, MOVEMENT 12, LEVEL 11, STR 18(00): every one at its byte in CHRDATJ1.GAM.
+  The second look: ours' sheet of the shipped SIR DRYDEN (combat210/ours/a2.png) from the same table (EXP 210003, STEEL
+  500, AC -4, THAC0 11, 1D8+4, LONG SWORD +1, SOLAMNIC PLATE MAIL, 962, 6) against his .GAM. **The original's sheet is
+  its own layout** (rows: name and STATUS: on row 1, gender and age / HIT POINTS on row 3, the coins in a right-hand
+  box with their names, ARMOR CLASS / THAC0 / DAMAGE on rows 17-19, the two items on 21-22, ITEMS TRADE DROP EXIT on
+  row 24): ours draws Pool's: **open** (a screens step).
 - **Items** are 63 bytes as Champions' and carry their name as text (`Long Sword +1`, mixed case) (*save*: .JNK).
 - Every other field: **open** (the six saves and DOSBox, as Champions' section 2 was placed).
 
@@ -130,9 +149,13 @@ What the engine needs, in the order a new game's start meets it.
 - **SAVGAM<x>.PTY, 2,913 bytes**, mapped onto memory (Combat 208, DOSBox: slot J loaded and walked into, each run of
   the file found in DOSBox's memory, lab combat208/dlab `ptymap.py`; all ten slots compared):
   - **0x000** the disk (3 in nine slots, 2 in I, 1 in the shipped A) (*files*).
-  - **0x001-0xA00: the script bank, cells 0x4B00-0x54FF** (2,560 bytes; file byte 1 + k = cell 0x4B00 + k), the bank
-    the Player found at the far pointer DS:0x8C2D (here 4950:0000). J's file and memory differ in 2 bytes only (cells
-    0x51D2-0x51D3, written on entering).
+  - **0x001-0xA00: the three cell banks, one byte a cell** (2,560 bytes), found as one run at the far pointer DS:0x8C2D
+    (here 4950:0000). **Combat 210: not one bank 0x4B00-0x54FF but Champions' three in a row**: 0x4B00-0x4EFF (file
+    1-0x400), 0x7C00-0x7FFF (0x401-0x800), 0x7A00-0x7BFF (0x801-0xA00), as ours' OriginalSave.cell_address order
+    (Champions' save holds the same three as words). Evidence: the scripts use no cell 0x4F00-0x54FF (`ecl_stats.txt`:
+    0x4BC3-0x4D00 and 0x7B90-0x7FF6 only), and every non-zero byte past file 0x400, in slots A-D of combat208's lab and
+    coach3's B, falls on a cell the scripts use (0x7CC3 steel 19 uses, 0x7ED2-3 48 each, 0x7F12 43, 0x7F3E, 0x7F6D,
+    0x7FF6, 0x7B90-0x7B96); the 2 bytes J's file and memory differ in (Combat 208's 0x51D2-3) are 0x7ED2-3.
   - **0xA01-0xA05 = DS:0xC073-0xC077**: x, y, facing (0 N, 2 E, 4 S, 6 W), then two bytes (**open**). Second look: F
     reads 10, 11, 2, the Player's door save "10,11 facing E"; J 8, 14, 6 and the screen showed W.
   - **0xA06-0xA07** two bytes not at DS:0xC078 (04 02 in all ten slots; **open**, Pools' order puts the interface state
