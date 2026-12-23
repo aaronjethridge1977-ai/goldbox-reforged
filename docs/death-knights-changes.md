@@ -276,6 +276,14 @@ INN!', the on-rest script's chance, 0x80F4; nobody healed, back to the walking m
 interruption set) 14:49 -> 01:04 and again 01:04 -> 11:19 (f/Y3, f/Z1), 615 minutes = Silver's 360 + 15 x 5 first-
 level + 60 x 3 fourth-level cleric slots (BAND AIDA, the only OKAY cleric), the pool spent in party order (SIR LOIN
 0 -> 94, AXEL 0 -> 22; then AXEL -> 100, BAND AIDA 3 -> 63), FIX lit after; ours the same 615 minutes and order.
+**Camp MAGIC** (menus first_word_on_open camp_magic, magic_memorize, magic_cast; camp_member_arrows): the original's
+MAGIC opens on CAST whatever the camp's light (f/M0; ours lit SCRIBE, the camp's MAGIC place), MEMORIZE's list has
+MEMORIZE lit (f/N0) and opens on the page's last spell line (SIR LOIN's RESIST COLD, BAND AIDA's HOLD PERSON, f/R0),
+EXIT from it lights MEMORIZE (f/O0), Down steps the lit member at MAGIC (f/Q1 AXEL, f/Q2 BAND AIDA; ours didn't), and
+EXIT from MAGIC lights MAGIC (f/S1). Ours now opens MAGIC on CAST and steps the member (lab ours/h1, i1). CAST's
+first word is by the code only (Pools camp.pas). **Open:** ours' MEMORIZE opens nothing for DKK (BAND AIDA, slot F):
+DKK's known flags (.WIZ 0x49+id) and slots (0xBC) aren't the member's spell book and slots yet, so the list's
+first line isn't compared.
 **Open:** (1) **the lit member at Kalaman's PRESS** (a fifth look: DREAM PAVILION's PRESS has no figure up and the
 arrows still don't step, so the 'figure up' guess is out). Pools' MenuHorizontalCharacterSelect steps on an extended
 key only when the interface isn't the area map and zone inDungeon is 1. The original's bank (far pointer DS:0x8C2D =
