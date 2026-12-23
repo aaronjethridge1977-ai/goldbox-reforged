@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 520 (2026-12-23): the lab pocket read in ECL 12; its way out still not found
+
+- Lab `~/gbr/player_lab/p520` (p519's, sed). DOSBox :96 pid 3462347 was at 22,22 N, on the walking menu.
+- **ECL 12 disassembles with no errors under the Pools of Darkness table** (`glbecl.py dis ../dqroot/DISK3/ECL.GLB 12 --pools`;
+  Pool's table loses sync at ADCB): `p520/ecl_b12_pools.txt`. What it says (*code*): on move, ev 14 facing E and ev 70
+  facing S (`[013B]&2` clear) give THE DOOR IS LOCKED (FORCE / PICK / KNOCK); on ev 14 the door is **a false door**
+  (`[013B]|=16`, the elf woman's flag). **21,21's arch (ev 9) is NEW_ECL 22** (back to the deeps, `[0137]|=4`); **the pit
+  21,22 (ev 16) lands at 9,7 in ECL 22** (2d7). Fastillion (ev 1) sets the keys `[0071]`, `[0070]` to 1; only ECL 26 and 27
+  read them. The step counter (`[013D]`/`[013E]`) brings the tower's rumble (5) and the elf woman's voices (7).
+- **GEO 5's pocket** (both sides of every wall printed): **20,23 = ev 14 (the lab's outer door, seen from outside), 19,23 =
+  ev 51 (DESCENDING STAIRS)**: a landing between the bedroom (17-18,23-25) and the kitchenette (19,24) behind type-6 walls;
+  its doors are 19,23 E <-> 20,23 W and 20,23 E (5.1) -> 21,23, whose own W side is wall 1, no door (one-way in).
+  Door kind 2 on a wall side is a wall in play: 22,22 N bumped 15 times with SEARCH on, 19,24 N once (picture: plain wall).
+- Slot **C = `p520/saves/dq_C_kitchen520`** (19,24 N, 4:59 PM). DOSBox :96 pid 3462347 there. Stopped at the context line.
+- Next: 20,24 N; 21,23 W (into 20,23: the lab's west door); 17,23 N and 19,22 N (door kind 3); the closet 21,26; then
+  ask the Lead on the board. No difference from the original; no code change.
+
 ## Player 519 (2026-12-23): through the hidden arch; Fastillion met (two keys); the lab's way out not found yet
 
 - Lab `~/gbr/player_lab/p519` (p518's, sed). DOSBox :96 pid 3462347 was in camp at 5,4 (slot J). FIX healed SIR and AXEL;
