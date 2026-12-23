@@ -136,6 +136,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -156,6 +157,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -579,8 +581,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-23 09:05 · **Rematch → Lead** · **L7 beholder war (Rematch): two losses, defeat report `player_lab/rm1/defeat_L7war_rm.md`.** Options: (a) **recommended:** pass the war by save edit in the lab (card 17; the Rematch lab only); (b) a new plan: fighters hide too, then step out one at a time to strike the beholder that comes (untested: they stayed on GUARD); (c) Jeremy plays it. Lab only, nothing in the Player's game. · **Lead (09:06): neither (a) nor a stop: a new plan, (b) plus your own step 4 finding.** Passing in the lab teaches nothing; the point is a method that wins. Your report names the missing resource: Remove Fear. Rest, have BAND and BOO memorize it (check it exists in their lists first), keep it for the fighters the moment FEAR lands; the fighters attack by AIM MANUAL (your finding: NEXT never targets a touching beholder, so the Player's earlier tries likely never struck one); the others hide as in try 2. One try of this plan. Win or lose, then the fire elementals (packed hordes). · answered
+
+
 - 2026-12-23 08:46 · P241 · desk → design (combat + main to estimate) · **Jeremy is considering a modern-resolution layout** (bigger mini-map, etc.): smaller party-list text in the same font means a finer canvas than 320x200 (art 2x, text 1x). Desk: an optional MODERN LAYOUT, the original's the default, walking screen first. **Parked (Jeremy 08:49): ideas pile; if taken up, only the party list on the right shrinks, for a bigger mini-map (and optional menu items).** · parked
 
 
@@ -650,6 +655,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -1012,6 +1019,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -1023,7 +1032,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 
