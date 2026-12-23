@@ -1634,6 +1634,31 @@ Not seen: the pages after the gem's fight (ECL3.99 0x8600-0x881D: the gem shatte
 the gate in the north-west corner), which need that fight won in the original (a save after it, or a won fight); the
 fights (Combat's); byte 23's secret door (dice); the rest with 0x4CD9 1 (no guards).
 
+## 41. ECL1.3: the title's demo (main chat 288, 2026-12-23)
+
+The last block not in the test build. `tools/ecl.py dis ECL1.DAX 3` (746 of 747 bytes, no error; lab
+`data/c288/st288`): only its init does anything (rest, move and search EXIT). Who loads it (*code*, Talonius' Silver
+Blades v1.3 fixmain.pas and eclvm.pas, read only): after the credits the version line's menu offers PLAY DEMO with D
+as the default key and a timeout; D sets the demo mode, and with the previous-block cell [4BF2] 0 the game loop loads
+block 3 (not the opening 17), then removes every member after the script; the demo's fight runs with no one at the
+keys. No NEW_ECL anywhere names 3: in play it is unreachable.
+
+1. **The script** (*files*): [4BE7] 1 and [4BE8] 1 (the third pieces slot, section 4), the Well's map 33 and deco
+   10,11,19, the party at 5,4 S, NPC_ADD 51, 50, 52, YOUR GOAL IS TO LOCATE THE SOURCE OF A MYSTERIOUS HORDE OF
+   MONSTERS..., steps, MANY SEEK TO IMPEDE YOUR EFFORTS ..., a sprite and SUCH AS THE DEADLY RED DRAGONS., LOAD_MON
+   6,2,6 and COMBAT, more steps and turns, pictures 87, 113, 112, 60, 89 with five pages (the Well of Knowledge, the
+   depths, evil plans, magic, gold and gems, OLD FRIENDS ... THE SECRET OF THE SILVER BLADES.), then PROGRAM 3.
+2. **Seen in the original** (*seen*, a fresh boot with no keys, `st288/demo.sh`, a grab every 4 s, `st288/demo/`,
+   text in `demo.txt`): the version line and PLAY DEMO from 63 s; the demo starts by itself at about 90 s: CAPET,
+   SIEGLINDA, AVEROES in the party list, 5,4 S, the first page (frame 090); 7,7 S and the Well page under its
+   picture (102); the fight with two red dragons, AVEROES casting LIGHTNING BOLT (266); after PROGRAM 3 the title row
+   SECRET OF THE SILVER BLADES PLAY DEMO again and the demo once more: three cycles in 287 s (about 85 s each),
+   the second look being the later cycles (262-279 against 90-106).
+3. **Ours** has no demo (Curse's title demo was left out by the Lead's ruling (a), 2026-12-12 04:30): listed in
+   docs/known-differences.md. Nothing to compare; ours' PROGRAM 3 stays a no-op (the script goes on).
+
+With 3 read, every block of ECL1-3 has been read and every block play can reach is in the test build.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
