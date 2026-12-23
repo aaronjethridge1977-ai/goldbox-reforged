@@ -14659,6 +14659,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 493 (2026-12-22): the eggs given to the sea dragons (+10,000 XP); Lyzian's thanks; trained SIR; rested at the NW safe hall (context-limited)
+
+- Lab `~/gbr/player_lab/p493` (p492's). New: `mms.sh NAME` (CAST the list's first spell at NAME), `castn.sh DOWNS NAME`
+  (CAST the spell DOWNS down the list at NAME), `hitname.sh NAME` (AIM at NAME: TARGET if in reach, else GUARD),
+  `goto.sh X Y` (GEO 3 walk by qgeo legs, going on over plain texts; stops at a prompt). DOSBox :96 was at H (cmp equal).
+- 14,30 `NNE` -> 15,28; face N, Up -> 19,37. **19,36 (event 47, loc 16, *seen*):** "A HORDE OF SEA DRAGONS WAIT HERE!
+  TOO MANY TO FIGHT. / THEY CHARGE FORWARD, THEN STOP ABRUPTLY. THEY SENSE THE EGGS! WHAT DO YOU DO?" ATTACK GIVE LEAVE:
+  **GIVE** -> "YOU OFFER TO LEAVE THEM THE EGGS. A FEW DRAGONS APPROACH." ATTACK STAND BACK OFF: **STAND** -> "THE
+  DRAGONS COME QUITE CLOSE, SEIZE THE EGGS IN THEIR MOUTHS AND DASH AWAY." **+10,000 XP each** (save diff: char XP
+  words +10,000; no text says so). Slot I copy `saves/dq_I_eggsgiven493.QSV`.
+- Tunnel N (x 18-19): a random fight near 19,4 "CARNIVOROUS CREATURES OF THE DEEP": SEA SNAKE 59, 2 GIANT ANEMONE 72,
+  3 GIANT SQUID 54. **MOONSHINE's Death Spell aimed at the snake: no visible effect** (snake still 59; nothing died:
+  the strategist's open line, *seen* once). **BOO's Snake Charm takes no aim** (cast, the aim list never offers the
+  snake; NEXT/EXIT) **and works: the snake HELPLESS** next turn. LUNA's MMs 21 + 25. Cone of Cold at a squid 6 off: no
+  damage shown. BAND fell to a squid's constriction (bandaged by SIR). Then QUICK (a random fight): **won, 3,000 XP**;
+  SIR, AXEL, BAND at 0 (unconscious, none dead). **FIX unbroken in the tunnel (4:46 PM -> 5:16 AM), all full.**
+- 18,0 face N, Up -> 9,27. **9,26 (loc 18): "LYZIAN AND HIS COURT MEET YOU"**: the dragons ally against the sahuagin;
+  a captured sahuagin told of Talhook's plot to march on Dargonost; "rest in my chamber"; a ceremony after, a gift from
+  the king. 9,24: the healed elves bow. 8,19 face N, Up -> 15,18. **13,11 facing W (loc 19): "A DELEGATION OF ELVES ...
+  ESCORT YOU TO THE PRINCE'S OWN CHAMBER. GO WITH THEM?" answered NO** ("AS YOU WISH"; to rest first).
+- **NW safe hall (4,9 W, Up): "WOULD YOU LIKE TO TRAIN WITH US?"** YES -> party menu: **SIR -> knight 10** (123 HP);
+  nobody else due. **Rest there is broken every 4h10 by a flavour scene** (guard salutes; cheers; the hinge as a
+  souvenir; **presents: CLOAK, TRIDENT, ELFIN CHAIN, 1 jewelry, 3 gems**, "in return for the arms you brought them";
+  regards; a wailing woman, repeating); spells did memorize over the broken rests (~42 h in all; queues empty).
+  Cloak, trident to SIR; elfin chain to LUNA; **cloak traded to MOONSHINE, not readied; none identified.**
+- **Slot G = inside the NW safe hall 3,9 W, full HP, all memorized** (`saves/dq_G_hallrested493.QSV`; also slot I).
+  Next: ready the cloak (MOONSHINE), write F7's plan against the card, walk to 13,11 W (loc 19), YES, rest in the
+  chamber: Talhook. No difference; no code change. DOSBox :96 pid 3243845 left at the walking menu in the hall.
+
 ## Player 492 (2026-12-22): rested; the 12 eggs from the icy well; out through the well; the sled's escort won by hand, no deaths (context-limited)
 
 - Lab `~/gbr/player_lab/p492` (p491's). New: `gw.sh [KEYS]` (press KEYS, default GUARD, and poll to the next member's
