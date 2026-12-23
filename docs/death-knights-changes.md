@@ -65,12 +65,37 @@ names one (`maps_by_load_files`), BIGPIC 112 and up (`big_pictures`), PLAY_SOUND
 with the view off (ecl.json rule `sprite_3d_only`), the party's marker on PICTURE 112 (8X8D1 block 204). DOSBox: B,
 BEGIN ADVENTURING, ten screens (cap/b1-b10): b4-b9 equal pixel for pixel, b1-b3 but ours' mini-map (QoL).
 **The two-row menus** are combat's (section 7); every other menu seen is one row and now drawn as the original's.
-Next on the main path: the opening fight (cap/b10: `USING LEADERSHIP ABILITY` / `SIR LOIN LEADS SOLAMNIC KNIGHT.` with
-PRESS BUTTON first, the knights' leadership; then LOAD_MON 1, 0 and 64 of MON1CHA's 216-byte records; ours starts the
-fight at once with no foes and Pool's one-row menu).
-Not yet: the .WIZ (spells), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night
-sky: when), the can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, DKK's monsters (MON1CHA),
-the combat menu's two rows, which wall set each map wants (LOAD_FILES passes 127).
+Then (Combat 211) **the opening fight's start** (ECL1.16: CLEAR_MON, LOAD_MON 1, 4, 1; 0, 4, 0; 64, 4, 64; COMBAT;
+DOSBox from the Coach's B, lab combat211 s10, f1-f3, m0-m5, k1-k6): **the knights' leadership** (GAME.OVR 0x237DE, the
+fight routine's first call at 0x8C11, before the field: every figure's quick byte reset, a hostile one's set, a
+friendly one's only for a computer-run record (npc 128+); then each party knight (knight level, record 0x4C, above 0;
+status OKAY) tries each friendly computer-run figure still on quick with INT over 3, in list order: led when 20 / 40 /
+80 by the knighthood byte 0x22 (1-3; another value leaves the chance unset) + 5 per CHA over 13 beats 1d100 (0x23734;
+the dice 0x30EAC); a led figure is the player's; only the first lead is named: `  USING LEADERSHIP ABILITY` (row 1,
+magenta), `SIR LOIN LEADS SOLAMNIC KNIGHT.` (row 3, white), PRESS BUTTON OR ENTER TO CONTINUE (row 24, magenta, not
+lit), the screen cleared to its outer frame: ours equal pixel for pixel (s10 / ours x10)); **monsters by the record's
+side** (hostile byte 0xC9: MON1CHA 64's SOLAMNIC KNIGHT 0, four beside the party, f1); **the menu on two rows**
+(section 7; ours' rows 0, 22 and 24 of the first menu equal (f3 / ours v0), row 23 but CAST, the .WIZ not read; Enter
+takes the lit word: MOVE (m1, k5); leaving MOVE by Enter or Esc lights MOVE again (k2, k4, k6; one frame, m2, had END
+lit: open)); **no combat palette** (the panel and rows 23-24 black) and **the moons on the fight's top bar**.
+**The fight's field** (`scripts/combat/pools_wild.gd`, game.json `pools_wild`): the cell 0x49E6 picks DUNGCOM 1 (the
+builder at GAME.OVR 0xC606) or WILDCOM 1 (0xCDF2: fill 69 of ground, river when 0x49F3 is set (0xC7C0, 0xC6FB), trees
+(0xC95F), features (0xCC74, 0xCAF6)); every density and constant there is Pools' (Talonius' Pools combatst.pas, read
+only), the terrain table from START.EXE (DS 0x4424, classes DS 0x3AE). Ours (w0) draws the same pictures, the party
+placed by the same rule; the fields differ by the dice. **The .WIZ** (main.gd `_load_spells_file`, game.json
+`spells_file`): 73 memorized bytes (0x80 learning), the known flags from 0x49 + id (115), DKK's spell table (114
+names from GAME.OVR 0x1152E, entries 0x12770). **CAST's page** (cs1 / ours e1: 0 pixels differ): each spell once with
+its count (SLEEP (2), STINKING CLOUD (3)), the lit spell inverse from column 3, CAST straight after `CHOOSE SPELL:`
+(`cast_list_inverse`, `cast_menu_col` 13). **AIM** (a2 / ours h1: rows 23-24 equal): `AIM: NEXT`, one column after the
+colon (`fight_menu.aim_gap` 1); the panel as Pool's (name yellow, HITPOINTS, AC, no weapon line for a monster).
+(Correction: commit ac10a8dd's message called CAST and AIM equal from frames a sh.py grab had overwritten; the frames
+above were taken again.)
+Next on the main path: casting compared (STINKING CLOUD in the first fight), then the first town (DKK's first map
+walkable, compared in DOSBox).
+Not yet: the .WIZ's slots (4 x 8 from 0xBC: not read), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
+can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the foes' turns and pictures compared
+(they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), which wall set
+each map wants (LOAD_FILES passes 127).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
