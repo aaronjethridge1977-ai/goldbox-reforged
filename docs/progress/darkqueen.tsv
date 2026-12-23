@@ -100,3 +100,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T05:00:19-05:00	player_504	darkqueen	lost	L7 beholder war	try 2: SIR petrified round 1 (beholder FLESH TO STONE ray), then a wipe on QUICK; defeat report p504/defeat_L7war.md	60
 2026-12-23T05:00:19-05:00	player_504	darkqueen	edit	L7 beholder war	card 17: byte 314 |= 4 ([013B] bit 4, ECL 12 A88A), +54656 XP each (try 1's award); slot E p504/saves/dq_E_L7waredit504	60
 2026-12-23T05:24:56-05:00	player_506	darkqueen	loss	Player 505: L8 21,14 fire elementals' chest try 1 wiped	player_505	60
+2026-12-23T05:29:02-05:00	player_506	darkqueen	start	L8 fire chest	try 2: Hold Monsters in round 1	60
+2026-12-23T06:18:29-05:00	player_506	darkqueen	lost	L8 fire chest	try 2: Hold Monsters 4 held of ~16 picks; MM 20-37 best; BAND down, SIR 10 HP: 2nd loss; defeat report p506/defeat_L8fire.md	60
+2026-12-23T06:18:29-05:00	player_506	darkqueen	reload	luminari	slot G p505/saves/dq_G_L8fire_door505 (L8 21,15)	60

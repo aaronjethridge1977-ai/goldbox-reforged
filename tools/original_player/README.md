@@ -14659,6 +14659,18 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 506 (2026-12-23): L8's fire elementals' chest (21,14), try 2: lost (2nd loss); to the Lead before any edit
+
+- Lab `~/gbr/player_lab/p506` (p505's). Slot G cmp equal; booted at 21,15 E (`jw.py` answers the journal word).
+  Buffs as try 1, N, ATTACK. The party starts in the NW corner; the elementals at range 8-17.
+- **Hold Monsters in DQK is a delayed cast** (BEGINS CASTING; the 4-pick aim opens when it goes off): four casts,
+  **4 held of ~16 picks**. Ice Storm ~7 to two, Cone of Cold 25 to one. **Magic Missile 20-37 a cast** (the best).
+  Fighters hit 12-19 from GUARD only (atk.sh never sees RANGE = 1 on their turns). Combat cure aims list foes and
+  self only (MANUAL needed for others). BAND down (bandaged), a second member down, SIR 10 HP, MMs spent with ~6
+  elementals left: stopped as the 2nd loss. Defeat report `p506/defeat_L8fire.md`; board request to the Lead (a third
+  stuck fight in a row: no edit). New lab tools: `cast.sh NAME`, `mm.sh`, `holdhp.sh`, `ccure.sh`, `rnd.sh`, `fl.sh`,
+  `hits.sh`. DOSBox :96 pid 1392939 left mid-fight. No difference from the original; no code change.
+
 ## Player 505 (2026-12-23): L7 -> L8; L8's only route runs through the fire elementals' chest (21,14): try 1 a wipe (1st loss)
 
 - Lab `~/gbr/player_lab/p505` (p504's). Slot E cmp equal, live at 22,3: kept. **The Lead (05:06): (a), go on**; the
