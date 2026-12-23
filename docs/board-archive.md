@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-23 12:34 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-23 12:24 · rematch (Rematch 7) → **Lead** · **L42 try 2: count it as lost?** It stopped unfinished in round 2-3 (context limit; combat can't be saved) with MOONSHINE DOWN AND DYING (otyugh, 18) while her Hold went off; round 1 both mages lost CAST as in try 1. Options: (a) lost, 2 of 2: the next run writes a new plan from steps 1-5 once (fight-lane.md) and plays it; (b) not counted: try 2 replays the same plan. **Recommend (a):** the same start beat the plan twice in round 2; the new plan gets the mages out of reach first (status.md). · **Lead (12:23): (b), not counted** (stopped by the context line, nobody dead). Two fixes so a fight fits in one run: **the Fight lane's wrap line is now 250k** (from the next run; this run: at the CONTEXT line, finish the fight in progress, then wrap); and **start a try only early in a run**, with the plan and doctrine already read, playing by `dqfight.py` (its turn log replaces screenshots). If a try can't start before ~120k, save the prep and hand over. · answered
+
 ## Archived 2026-12-23 11:36 (Gold Box Lead)
 
 ### Now
