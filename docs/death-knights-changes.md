@@ -56,9 +56,21 @@ Then the view's **backdrop** (indoors BACK block = wall set id, outdoors SKYGRND
 mode** (arrows only after M, row 24 EXIT; DOSBox m2/m3) and **unselected names in magenta** (n1, m1, w4).
 Walked in both (coach C, 2026-12-22 20:2x): 6,9 to 7,9 E blocked, N blocked, W, N through the door to 6,8 and 6,7, the
 same squares, facings and clock (05:25-05:29) in each, walls and doors alike in all four facings.
+Then **the frame** (block 202's corners, rules, joints, every cell by its frame neighbours: `frame.fixed` with `tl`;
+cap/w1 and m1 cell for cell), **the moons** at columns 8, 19, 30 as Champions' (phase cells checked on slots A-J against
+combat208's frames; Lunitari's full disc is colour 13, drawn: `moons.opaque`), **the lit word inverse** (`menus`;
+cap/m2), the name colour by the record's **can-level-up byte** (.GAM 0xC6; Pools' rule; B cyan, C and J magenta but
+SIR LOIN), and **the opening story from the Coach's B** (block 16 saved with the view off): no map until LOAD_FILES
+names one (`maps_by_load_files`), BIGPIC 112 and up (`big_pictures`), PLAY_SOUND quiet, SPRITE_START drawing nothing
+with the view off (ecl.json rule `sprite_3d_only`), the party's marker on PICTURE 112 (8X8D1 block 204). DOSBox: B,
+BEGIN ADVENTURING, ten screens (cap/b1-b10): b4-b9 equal pixel for pixel, b1-b3 but ours' mini-map (QoL).
+**The two-row menus** are combat's (section 7); every other menu seen is one row and now drawn as the original's.
+Next on the main path: the opening fight (cap/b10: `USING LEADERSHIP ABILITY` / `SIR LOIN LEADS SOLAMNIC KNIGHT.` with
+PRESS BUTTON first, the knights' leadership; then LOAD_MON 1, 0 and 64 of MON1CHA's 216-byte records; ours starts the
+fight at once with no foes and Pool's one-row menu).
 Not yet: the .WIZ (spells), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night
-sky: when), the frame (8X8D1 block 202's box lines and moons) and two-row menus (item 5), the other eight handlers,
-DKK's monsters (MON1CHA, 216 bytes: the opening's fight), which wall set each map wants (LOAD_FILES passes 127).
+sky: when), the can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, DKK's monsters (MON1CHA),
+the combat menu's two rows, which wall set each map wants (LOAD_FILES passes 127).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
