@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 502 (2026-12-23): the gnome's contraption, L3 -> L4 -> the vortex (L5) -> L6; the upper reaches' stairs from ECL 12
+
+- Lab `~/gbr/player_lab/p502` (p501's). **dqedit.py --xpall fixed** (rfind like --xp; +0 test: AXEL's record 1,578,566).
+  Slot H cmp equal; the live DOSBox :96 on 8,4: kept.
+- **8,3's stairs are barred** (*code* b11 8C75-8FC1, cluebook L 10-11): the gnome's invisible barrier; IGNORE puts you
+  back. **The contraption is at 11,0** (ev 3; YES, a member takes it: MOONSHINE); back at 8,4 N: TALK, OFFER HELP,
+  Return, YES: the barrier breaks, +100 XP; N to L4 8,13 (slot G `saves/dq_G_L4arr502`).
+- L4 11,14: **spectral guardians** (cluebook 12): MOVE FORWARD, Return, row 2 PLACE A GEM, SELECT (SIR had one): pass.
+  12,10 -> **the vortex, L5 16,5** (slot H `saves/dq_H_vortex502`); **ECL 12 now** (GEO 5 still: the same map).
+- **ECL 12's events** (*code*, info - 128): 1-18 direct (4 vortex damage, 3 the eye's warning, 12 and 8 **pits**: 17,7
+  fell me to the 2nd Deep's surprise fight: reloaded H; journal word typed by hand, jw.py's OCR misread it); 32-63
+  stairs (even up): **L5 19,9 -> L6 19,19; L6 15,22 -> L7 19,7; L7 16,3 -> L8 16,13; L8 20,13 -> L9 4,23; L9 4,24 -> L10
+  12,24; L10 12,23 -> L11 20,23** (tables 9F00/9F0D/9F1A); 65-78 set fights (65-68 umber hulks, 69 the fleeing pair,
+  70-71 beholder lairs, 72-73 fire elementals, 74 the chest, 75-76 gorgons + beholder, 77 iron golems, 78 the beholder
+  war); 80-91 **teleporters** while [013A] & 128 (on): 83 -> 20,4 W, 84 -> 18,20 E, 85 -> 17,21, 86 -> 16,8, 87 -> 20,15
+  W, 88 -> 19,17 W, 89 -> 6,25 S, 90 -> 14,24 (turns left), 91 -> 11,22; 96-111 room texts; 112 the eye (rest), 113-117
+  vortex texts. `evfind.py BLOCK [EV]`, `avoid.py KEEP...` (pits, teleporters, stairs, lairs), **`ugo.sh X Y [KEEP]`**
+  (one route, step by step, presses through the vortex's texts; never re-routes: goto.sh on a stairs target
+  ping-ponged L5/L6 and cost 40 HP).
+- The eye 16,9: **FIX** healed all (12:21 PM): slot H `saves/dq_H_eyefixed502`. Up to L6: **slot G
+  `saves/dq_G_L6arr502` (19,19 S)**. DOSBox :96 pid 961302. No difference from the original, no code change.
+  Next: L6 15,22 by **15,21's teleporter (85 -> 17,21), then W S W** (no other way in); then the chain above.
+
 ## Player 501 (2026-12-23): L6 won again (saved), L2 -> L3, three spider/bat fights won, the last camp horde passed by save edit; rested at 8,4
 
 - Lab `~/gbr/player_lab/p501` (p500's). Slot E cmp equal; the live DOSBox :96 (pid 606541) was on 11,19: kept.
