@@ -14659,6 +14659,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 510 (2026-12-23): L9's gorgon patrol (2,25), try 3 (the Lead's (b)) lost (3rd loss); passed by edit (the Lead's (c))
+
+- Lab `~/gbr/player_lab/p510` (p509's; new `wpn.sh bow|lance` (a fighter's weapon swap in a fight), `ftr.sh` (lance on
+  a foe at RANGE = 1; beholder in the aim and none adjacent: bow on it), `shootb.sh`, `mmg.sh` (mm.sh never aiming at the
+  BEHOLDER), `fight3.sh N` the driver). Lead 08:42: (b), one try, then (c) if it loses.
+- **A readied bow can't shoot with a foe adjacent (the aim offers no TARGET), and GUARD isn't offered with a bow**:
+  SIR and AXEL readied bows on the doorstep, then took the lances back for the gorgons beside them and swapped to bows
+  when the beholder showed at range (readying in a fight cost no turn). *seen*.
+- Try 3 from slot G: Minor Globe, Prayer (BOO; BAND cast a second by a list shift), Bless, PfE LUNA. Both Holds on the
+  gorgons in round 1; held gorgons slain by lance and mace; MMs on gorgons only. **Arrows hurt the beholder: 75 -> 31**
+  (SIR's +3 bow 6 a hit) at RANGE 5-9, but its round brought FEAR (MOONSHINE, SIR, AXEL, BOO fled) and a **DEATH RAY
+  killed SIR**: loss 3; stopped there.
+- **Passed by edit** (slot G -> `p510/saves/dq_H_L9patrol_edit510`, in dqroot slot H; slot H's old L9-arrival save is
+  `p508/saves/dq_H_L9arrive508`): byte 313 ([013A]) 192 -> 200 (ev 74's win bit 8), **XP +5,066 SIR, +5,572 each other**
+  (30,400 / 6; the others' 1.1x seen in every DQK fight delta; try 1's lone survivor AXEL had +31,240). Booted H in
+  DOSBox :96 (pid 2316624), stepped N onto 2,25: **no fight**. Next: `ugo.sh` to 4,24 (L10). No difference from the
+  original; no code change.
+
 ## Player 509 (2026-12-23): L9's gorgon patrol (2,25), try 2 lost (2nd loss): no CONTINUE BATTLE? with the beholder alive
 
 - Lab `~/gbr/player_lab/p509` (p508's; new `campc.sh IDX SPELL` camp casts, `rndw.sh` rnd.sh with the mages on GUARD).
