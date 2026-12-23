@@ -132,3 +132,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T10:14:29-05:00	player_513	darkqueen	start	L11	20,23 from slot H (Player 512's edit past L10)	63
 2026-12-23T10:22:07-05:00	player_513	darkqueen	done	L11	20,23 is a closet: FALSE DOOR E sets [013B]|=16; Fastillion's quarters only by the Deeps' portal	63
 2026-12-23T10:22:08-05:00	player_513	darkqueen	start	L10-elf	9,25 the elf woman: gorgon heaved aside, +1775 XP, long sword + bracers to MOONSHINE	63
+2026-12-23T10:24:56-05:00	player_514	darkqueen	start	Luminari L42 2nd Deep	from L10 9,25 slot I	63
+2026-12-23T10:43:04-05:00	player_514	darkqueen	start	L42 2nd Deep horde	try 1 from slot F (L10 12,22 E): 12 otyugh, 4 worms, 17 beetles	63
+2026-12-23T10:46:22-05:00	player_514	darkqueen	handoff	L42 2nd Deep horde	01 (handoff/01_dqk_L42_deep2_horde; try 1 stopped after the surprise round for the Fight-lane rule)	63
