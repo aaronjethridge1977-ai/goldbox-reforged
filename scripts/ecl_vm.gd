@@ -2756,20 +2756,25 @@ func _exec(ins: Dictionary) -> void:
 			area_deco = [_value(a[0]), _value(a[1]), _value(a[2])]
 			_arrival_load(2)
 		"LOAD_FILES":
-			# Death Knights (Combat Chat 210; Pools' table 0x21, two operands): a map below 127 loads while the 3D view's
-			# cell is set (the loaded map's id at 0x4BC5, the engine's 0x49C5: the saves' C 36, I 48, J 98); a wall set
-			# other than 255 and the one loaded loads (Talonius' Pools eclvm.pas EclLoadFiles, read only). DKK's 23
-			# LOAD_FILES all pass 127 for the walls, which no WALLDEF holds: the set stays (where each map's set comes
-			# from is open: docs/death-knights-changes.md section 4).
+			# Death Knights (Combat Chat 210; 0x21): a map below 127 loads while the 3D view's cell is set (the loaded
+			# map's id at 0x4BC5, the engine's 0x49C5: the saves' C 36, I 48, J 98). Combat 212 (GAME.OVR 0x15C7, the
+			# handler 0x21 shares with 0x37): three operands, only the first read for 0x21 (not 255 or 127, with
+			# 0x4BE6 set); the walls are 0x37's (LOAD_WALLS, ecl.json). With two, ECL1.36's init lost its walk.
 			var m := _value(a[0])
-			var w := _value(a[1])
 			if m < 127 and read_byte(VIEW_3D) != 0:
 				area_map = [m, 0, 0]
 				write_byte(AREA_MAP_ID, m)
 				on_overland = false
-			if w != 255 and w != 127:
-				wall_set = w
 			_arrival_load(3)
+		"LOAD_WALLS":
+			# Death Knights' 0x37 (Combat 212; GAME.OVR 0x164C-0x1717, 0x21's handler): with 0x4BE7 and 0x4BE8 set
+			# (every area init sets them first) the first operand goes to slot 0 (DS:0xC078, the save's 0xA08) unless
+			# it is 255 (slot emptied) or 127; ours keeps that one set. Each area's init passes its own (ECL1.32 2,
+			# ECL1.36 1, ECL2.49 3, ECL3.98 7: slots C 1 and J 7 agree). Not built: the third operand to slot 3,
+			# and with either flag clear the three to slots 1-3 (no DKK script seen to need them).
+			var ws := _value(a[0])
+			if read_byte(VIEW_3D + 1) != 0 and read_byte(VIEW_3D + 2) != 0 and ws != 255 and ws != 127:
+				wall_set = ws
 		"SURPRISE":
 			# As the original: a d6 for each side against (d + 2 - a) and (b + 2 - c); the
 			# monsters' surprise wins when both come up (names from ssi-engine: the result
