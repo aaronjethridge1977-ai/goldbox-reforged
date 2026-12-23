@@ -2463,6 +2463,14 @@ func sweep(i: int, j: int) -> bool:
 		# earlier class counts again (Talonius' Curse cbtacts.pas sweep budget and charhlp.pas RecalcStats, read only;
 		# main chat 215's request): an ex-fighter 9 now magic-user 10 sweeps up to 9. Code only, not seen in a fight.
 		fighter = CurseTraining.attack_level(am)
+	elif GameData.game().get("sweep_warriors", false) and race > 0 and race < 128:
+		# Silver Blades (P242; Talonius' Silver Blades charhlp.pas, the attack level's recalc, read only): the highest
+		# of the fighter, paladin and ranger levels; an old fighter whose earlier class counts again, holding none of
+		# the three now, gets 0 (the recalc takes the current levels only), so never sweeps.
+		var w: int = maxi(am.level_in(2), maxi(am.level_in(3), am.level_in(4)))
+		if w <= 0 and CurseTraining.old_level(am, 2) > 0 and CurseTraining.earlier(am) > 0:
+			return false
+		fighter = w
 	var cap: int = fighter if fighter > 0 and fighter < 128 and race > 0 and race < 128 else 1
 	if a.get("struck", false):
 		# The cap (record +0x108 byte 5, set each round at 0x12878) is cleared at the end of every attack
