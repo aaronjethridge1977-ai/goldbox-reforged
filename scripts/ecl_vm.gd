@@ -2101,6 +2101,21 @@ func _exec(ins: Dictionary) -> void:
 			# the shipped slot A's BEGIN ADVENTURING, ECL1.16's opening: combat210/cap n5.png, n6.png; Talonius' Pools
 			# eclvm.pas EclContinuePrompt, read only).
 			_pause_for_menu({}, [EclScript.press_text()])
+		"JOURNAL_ENTRY":
+			# Death Knights (Combat 214; Pools' table 0x1F, one operand; Talonius' Pools eclvm.pas EclJournalEntry, read
+			# only): the text window cleared for START.EXE's "This is recorded as journal entry " (game.json
+			# journal_text) with the number and a full stop, then PRESS as WAIT_KEY's. DOSBox, ECL1.36 0x8E98 after
+			# SIR THOM: THIS IS RECORDED AS JOURNAL ENTRY 8. (lab combat214 o_c2); ours had said NOT BUILT YET.
+			var jt := _exe_string(String(GameData.game().get("journal_text", ""))).to_upper() + str(_value(a[0]) & 0xFF) + "."
+			if msg_log != null:
+				msg_log.script_text(jt, true)
+			text = jt
+			white_from = -1
+			print_chars += typed_chars(jt)
+			typewriter = false
+			text_changed = true
+			_note_shown()
+			_pause_for_menu({}, [EclScript.press_text()])
 		"YES_NO":
 			# Death Knights (Combat Chat 210; Pools' table 0x22): YES NO on row 24, YES lit (DOSBox, the same opening's
 			# DO YOU WISH TO REST?: cap n7.png); the answer in choose().
