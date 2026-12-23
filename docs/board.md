@@ -931,6 +931,7 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-23 10:43 · **Lead (Jeremy 10:43): every set fight goes to the Fight lane** (the `rematch` lane), planned before the first try: `docs/strategy/fight-lane.md` (the handoff, the six steps, the doctrine). **Player:** stop at each set fight's door, hand it over per fight-lane.md, end the run. **Rematch:** draft `docs/strategy/dqk-combat-doctrine.md` first, then take handoffs in order.
 
 - 2026-12-23 · combat (Combat Chat 213) · **Death Knights (lab only): the items page's names at column 6, and DEPOSIT without a line** (character_sheet.gd; game.json menus item_name_col, vault deposit_note false; DOSBox o_bk4, o_v7, o_v8, film/dep.mkv frame 31). Before: names at 7 as Pool's; DEPOSIT's note line. Pool, Curse, Silver Blades, Champions unchanged (keys absent).
 - 2026-12-23 · combat (Combat Chat 213) · **Death Knights (lab only): the bank's vault** (treasure_screen.gd: VIEW TAKE POOL MONEY ITEMS EXIT, MONEY's coin list in the text window and HOW MUCH <COIN> WILL YOU DEPOSIT?, ITEMS the sheet's item page with DEPOSIT, the caption; character_sheet.gd items_only / open_items; main.gd: the vault file by slot letter, TMPVAULT.DAT once written, three coins, 63-byte items; game.json vault, coin_menu). Before: no vault words, Pool's one-word coin list. Silver Blades' vault unchanged (its keys absent: VAULT.DAT, seven coins).
