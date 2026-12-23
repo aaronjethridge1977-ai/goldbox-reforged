@@ -95,10 +95,24 @@ What the engine needs, in the order a new game's start meets it.
   17/17 17/17 16/16, then 0x1C-0x1D the exceptional Strength 0x36 0x36 = 54) (*save*), as Champions'.
 - **In memory** (*Player*, Players 420-421, DOSBox): the record is 216 bytes; HP max 0x28, the item list 0x7D (Pools'
   item records: name, next at 42, type 46, plus 50, readied 53, weight 55, count 57), **a far pointer at 0xC2 to the
-  casters' spell block** (null for a non-caster), the next member 0xB9, status 0xC7 (4 down, 5 dead, 6 gone), THAC0 0xCB,
-  AC 0xCC (60 - v), attacks from 0xCE, HP 0xD6, the effects pointer 0x3A.
-- **.WIZ:** all six of slot A's start with zero bytes (*save*); **open**: its map (the spell block the 0xC2 pointer
-  holds, the memorized and known spells), and whether a non-caster's file is all zeros.
+  casters' spell block** (null for a non-caster), the next member 0xB9, status 0xC7, THAC0 0xCB,
+  AC 0xCC (60 - v), attacks from 0xCE, HP 0xD6, the effects pointer 0x3A. **Status is Pools' numbering** (Combat 208,
+  DOSBox: 5 put BANDAGE on the menu, and bandaging set it to 4, unconscious; section 7).
+- **The four files are memory written out, byte for byte** (Combat 208, DOSBox, lab combat208/dlab `recs.py`, `jnk.py`,
+  `eff.py`; slot F and, the second look, slot J, all six members each): **.GAM** = the 216-byte record; **.WIZ** = the
+  220 bytes at the record's 0xC2 pointer; **.JNK** = the item chain from 0x7D, 63 bytes an item in chain order (slot J:
+  16, 11, 7, 14, 15, 9 items); **.EFF** = the effect chain from 0x3A, 9 bytes an effect, **its next far pointer at +5**.
+  A member with no spell block has **no .WIZ** (AXEL, the fighter: pointer null, no file) and one with no effects **no
+  .EFF** (SIR LOIN in J). **The files keep the far pointers** (0x3A, 0x7D, 0xB9, 0xC2, the items' +42, the effects' +5)
+  as they were; on load they came out equal to the live ones (J: no byte differs; F: only 0x3C, the effects pointer's
+  segment, one higher in the file). Our reader must rebuild every pointer and our writer should write some value there
+  (the original's own values: **open**, they need a save made in our engine loaded in DOSBox).
+- **.WIZ's map** (slot F, read from SIR LOIN the knight, BOO the cleric, MOONSHINE the mage; *save*, likely, **open**
+  until a spell is memorized or cast and the file compared): **0x00-0x49** a list of spell numbers filled from the end
+  (BOO's from 0x31: 3 3 3 3 3 3 0x17 0x17 0x19 0x19 0x19 0x1B 0x29 0x29 0x29 0 0x2A 0 0 0x3A 0x3A 0x3A 0 0x47 0x66;
+  MOONSHINE's from 0x3A: 0x8F x3, 0x15 x2, 0x22 x4, 0x2F x2, 0x31, 0x57, 0x58, 0x5C x2): the memorized spells;
+  **0x4A on** bytes of 0 and 1 (the known spells, one a spell number: open); **0xBC-0xC1** six counts for the cleric
+  (BOO 7 6 5 4 2 1, SIR LOIN 3 2) and **0xD4-0xD9** for the mage (MOONSHINE 4 4 3 2 2 1): spells a day by level.
 - **Items** are 63 bytes as Champions' and carry their name as text (`Long Sword +1`, mixed case) (*save*: .JNK).
 - Every other field: **open** (the six saves and DOSBox, as Champions' section 2 was placed).
 
@@ -131,8 +145,9 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
 
 ## 6. Open, for the first DOSBox runs
 
-1. The .GAM and .WIZ fields past the abilities (the Player's lab has the live record at DS:0xA2C6: walk it against the
-   files).
+1. ~~The .GAM and .WIZ against the live record~~: **done, section 2** (Combat 208: the four files are memory written
+   out). Still open: each field past those the Player placed, .WIZ's map confirmed by a cast, the pointers' values in a
+   file our engine writes.
 2. The .PTY blocks' sizes (a save made in DOSBox before and after one known change).
 3. ~~The two-line menu as DKK draws it~~: **seen, section 7** (Combat 208). Still open there: YELL (no kender in the
    save), QUICK's and SPEED's own screens, the bandage's message.
