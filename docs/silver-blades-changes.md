@@ -1618,6 +1618,22 @@ their fight skipped) into 99 (5,1 W; 99 uses 98's map), `s99a.txt`, back into 99
 Not taken: 99 in the test build (its fights and the ending after them unseen: the gem, the spirits, the gate in the
 north-west corner, the gateway's YES / NO), the hydras' fight, the secret door (dice).
 
+## 40. The Dreadlord's level (99) after the fights, the gateway to the Well (main chat 287, 2026-12-23)
+
+The original, boot 5 (`st287/run5.sh`): as boot 4 to 98, through the medusa door with the hydras' flag set (0x4CDC 64)
+into 99, then `s99c.txt` with the fights' flags poked (no save after the Dreadlord's fight was found). Ours `k5.txt`
+(ours5). 15 frames compared; the four flagged differ only in the pictures' animation phase (rows 3-13 of the picture).
+
+1. **Equal** (*seen*): byte 6 with 0x4CDD 2 (the gem's fight won) and bytes 1-5 with 0x4CDD 3 (the Dreadlord dead)
+   show nothing; byte 22 with 0x4C63 set: once skipped while 0x4C2A is set (the arrival through the gate), then
+   picture 95, HERE STANDS A GLOWING GATEWAY. DO YOU ENTER? YES / NO; NO back to the walking menu; YES to the Well
+   (block 33, 4C62 12) at 12,12 N.
+2. 99 joins the test build (game.json test.blocks; areas.json 3:99, P218, unconfirmed): its way out (98, 33) are in.
+
+Not seen: the pages after the gem's fight (ECL3.99 0x8600-0x881D: the gem shattered, the two spirits, Oswulf's words,
+the gate in the north-west corner), which need that fight won in the original (a save after it, or a won fight); the
+fights (Combat's); byte 23's secret door (dice); the rest with 0x4CD9 1 (no guards).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
