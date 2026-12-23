@@ -32,3 +32,8 @@ fight it came from. The study behind each is in `docs/strategy/rematch/<fight>.m
   otyugh and 1 beetle HELD, at least 5 UNAFFECTED (the rest not read), with Prayer up. Count on half. *seen* (L42, Rematch 6 try 1).
 - **The start is the same knot each time** (party in the west half, foes all round); the fall's damage is rolled (3, 5, 10). *seen* (L42, Player 514, Rematch 6 x2).
 - **Melee targets must touch:** a HELPLESS foe 2 squares off isn't in reach; walk to it in AIM (move/attack) first. *seen* (L42).
+
+- **L42 try 2 (Rematch 7, 2026-12-23):** the door edits (BOO Staff Sling +3; MOONSHINE scrolls 254, 252, Mirror) changed
+  nothing in rounds 1-2: both mages start touching otyughs; MOONSHINE lost CAST in round 1 (53 -> 24) and went DOWN,
+  DYING, in round 2 while her Hold Monsters went off. Holds: 3 HELD, 3 UNAFFECTED. The start, not the spells, decides
+  this fight: the next plan must get the mages out of reach first (*seen*).
