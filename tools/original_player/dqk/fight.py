@@ -24,6 +24,19 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 CAST; a spell that asks its target now goes to aim TARGET (or stops there when no
                                 TARGET is given); a delayed one (DQK: CURE LIGHT WOUNDS from BOO, seen) watches.
                                 Exit 7: the spell is not in the list (the list closed).
+                                With a TARGET a delayed spell is aimed when it asks (its caster's SPELL: aim; Coach 37:
+                                BAND's CURE LIGHT WOUNDS onto SIR). A cure reaches range 1 only (MOONSHINE at 2: no TARGET).
+  fight.py use ITEM [TARGET] [aim's options]
+                                from the member's menu: USE, light ITEM's row (a part of its name: "WAND OF LIGHT"),
+                                USE; an item that asks its target (ITEM: ... MANUAL) goes to aim TARGET (or stops
+                                there). Exit 7: not in the items. Seen (Coach 37, L42): WAND OF LIGHTNING from
+                                MOONSHINE, WAND OF PARALYZATION from LUNA.
+  fight.py adj                  who touches whom: each member's HP, status, square and the foes at range 1 (any square
+                                of either), lowest HP first; and BANDAGE: whether it is on the bar and whom it bandages
+  fight.py area [--r2 R2] [--range N] [--top K]
+                                blast squares: within N of the member whose turn it is, no member within dx^2+dy^2 <= R2
+                                (default 10: the Fight lane's Fireball model, NOT checked against the game), the foes
+                                caught (any square inside), most first. Line of sight not checked.
   fight.py watch [--max S] [--log FILE] [--quiet]
                                 log every screen text and every HP and status change until a member's turn (the bar
                                 AIM USE ..., or a delayed spell's aim SPELL: ... NEXT: exit 0), a prompt (PRESS RETURN, YES NO, CONTINUE: exit 3) or S seconds
@@ -34,6 +47,12 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
   fight.py mem                  where the tables are (pid, PSP, the addresses), for checking
+  An ally is aimed as a foe is: aim MOONSHINE / "#6" (MANUAL from the cursor; a member is taken at any HP).
+
+BANDAGE (Coach 37, coach3 L42, members' status set in RAM): it is on every member's bar while any member is DYING (BAND
+2 squares from a DYING LUNA; Rematch 8 saw it on AXEL 3 away); one BANDAGE bandages the FIRST DYING member in party
+order, whatever the distance (AXEL and BOO DYING: BAND bandaged AXEL, 2 away, not BOO, adjacent), to UNCONSCIOUS at 0
+HP, and ends the turn. As Pools of Darkness's reconstruction (charhlp BandageDying).
 
 What memory holds (DQK.EXE, found in coach3 c36 2026-12-23 in L42's fight and checked against the screen; offsets
 from the program's PSP (MCB named DQK), so they don't depend on the DOS setup):
@@ -302,12 +321,14 @@ def pick(m, spec, cur, me=None):
 	if spec.startswith('#'):
 		k = int(spec[1:]); ws = [w for w in cs if w.id == k]
 	else:
-		ws = [w for w in cs if w.name.startswith(spec.upper()) and w.size and w.hp > 0]
+		# a foe at 0 HP is down (DYING, DEAD); a party member by name is taken at any HP (a cure on the dying)
+		ws = [w for w in cs if w.name.startswith(spec.upper()) and w.size and (w.hp > 0 or w.side == PARTY_SIDE)]
 	if not ws: sys.exit('fight.py aim: no %s on the field' % spec)
 	best = min(((dist(org, s), dist(cur, s), s, w) for w in ws if w.size for s in w.squares()), key=lambda r: r[:3])
 	return best[2], best[3]
 
 
+STOP = None	# how the last watch ended: ('member' | 'spell' | 'prompt', the panel's name)
 ME = None	# the member whose turn it is, read from the menu before AIM or CAST opens (the panel then shows targets)
 
 
@@ -350,6 +371,16 @@ def cmd_aim(m, a):
 	return cmd_watch(m, a, snap)
 
 
+def light_row(want, y0):
+	"""Press Down until the lit row (cyan ink) at y0 or below holds WANT; the row's text, or None after 30 tries."""
+	for n in range(30):
+		t = text(); rows = [(y, s.strip(), r) for y, s, r in t if y0 <= y < 176]
+		lit = [s for y, s, r in rows if any(x[2] == 0x55FFFF for x in r)]
+		if lit and want in lit[0]: return lit[0]
+		keys('Down', 'wait=0.25')
+	return None
+
+
 def cmd_cast(m, a):
 	"""CAST, light the spell's row (the lit row's ink is cyan), CAST; then aim if a TARGET is given."""
 	if not a: sys.exit('fight.py cast: SPELL [TARGET] [aim options]')
@@ -359,14 +390,10 @@ def cmd_cast(m, a):
 	if 'CAST' not in bar or 'AIM USE' not in bar: sys.exit('fight.py cast: no CAST on the bar (%s)' % bar)
 	ME = actor(m, t)
 	keys('c', 'wait=1.2')
-	for n in range(30):
-		t = text(); rows = [(y, s.strip(), r) for y, s, r in t if 16 <= y < 176]
-		lit = [s for y, s, r in rows if any(x[2] == 0x55FFFF for x in r)]
-		if lit and spell in lit[0]: break
-		keys('Down', 'wait=0.25')
-	else:
+	row = light_row(spell, 16)
+	if not row:
 		keys('e', 'wait=1'); print('fight.py cast: %s not in the list (closed it)' % spell); return 7
-	print('cast: %s' % lit[0])
+	print('cast: %s' % row)
 	keys('c', 'wait=1.0')
 	t, bar = screen()
 	print('bar: %s' % bar)
@@ -375,7 +402,91 @@ def cmd_cast(m, a):
 		print('the spell asks its target: fight.py aim TARGET'); return 0
 	print('no aim (a delayed spell: it asks its target later, as the watcher shows)')
 	if '--no-watch' in rest: return 0
+	r = cmd_watch(m, rest)
+	target = rest and not rest[0].startswith('--')
+	if r == 0 and target and STOP and STOP[0] == 'spell' and ME and STOP[1].startswith(ME.name[:12]):
+		print('the delayed spell asks its target: aim %s' % rest[0])
+		return cmd_aim(m, rest)
+	if r == 0 and target and STOP and STOP[0] == 'spell':
+		print('a delayed spell asks its target, not %s\'s (panel %s): left open' % (ME.name if ME else '?', STOP[1]))
+	elif r == 0 and target and STOP and STOP[0] == 'member':
+		print('no target asked before the next member\'s turn (the spell lost, or it needs none): %s not aimed' % rest[0])
+	return r
+
+
+def cmd_use(m, a):
+	"""USE, light ITEM's row, USE; then aim TARGET when the item asks one (ITEM: ... MANUAL), else watch."""
+	if not a: sys.exit('fight.py use: ITEM [TARGET] [aim options]')
+	item = a[0].upper(); rest = a[1:]
+	global ME
+	t, bar = screen()
+	if 'AIM USE' not in bar: sys.exit('fight.py use: not at the member menu (bar: %s)' % bar)
+	ME = actor(m, t)
+	keys('u', 'wait=1.2')
+	row = light_row(item, 32)	# below the heading READY ITEM (y 24, cyan too)
+	if not row:
+		keys('e', 'wait=1'); print('fight.py use: %s not in the items (closed the list)' % item); return 7
+	print('use: %s' % row)
+	if not row.startswith('YES'): print('(not readied: DQK may refuse it)')
+	keys('u', 'wait=1.2')
+	t, bar = screen()
+	print('bar: %s' % bar)
+	if 'ITEM:' in bar and ('NEXT' in bar or 'MANUAL' in bar):
+		if rest and not rest[0].startswith('--'): return cmd_aim(m, rest)
+		print('the item asks its target: fight.py aim TARGET'); return 0
+	if '--no-watch' in rest: return 0
 	return cmd_watch(m, rest)
+
+
+def touching(a, b):
+	return any(dist(p, q) == 1 for p in a.squares() for q in b.squares())
+
+
+def bandage_line(ps):
+	dying = [w for w in ps if w.status == 5]
+	if not dying: return 'BANDAGE: not on the bar (no member DYING)'
+	return ('BANDAGE: on every member\'s bar (any distance); one BANDAGE ends the turn and bandages the first DYING '
+		'in party order: %s (then %s)' % (dying[0].name, ', '.join(w.name for w in dying[1:]) or 'none'))
+
+
+def cmd_adj(m, a):
+	"""Who touches whom: each member's foes at range 1 (any square of each), lowest HP first; and the BANDAGE line."""
+	cs = combatants(m); me = actor(m)
+	ps = [w for w in cs if w.side == PARTY_SIDE]; fs = [w for w in cs if w.side != PARTY_SIDE and w.size and w.hp > 0]
+	for p in ps:
+		if not p.size: print('%-16s HP %3d/%-3d %-11s off the field' % (p.name, p.hp, p.hpmax, p.st())); continue
+		t = sorted((f for f in fs if touching(p, f)), key=lambda f: (f.hp, f.id))
+		print('%-16s HP %3d/%-3d %-11s %d,%d  touched by %d%s' % (p.name, p.hp, p.hpmax, p.st(), p.x, p.y, len(t),
+			(': ' + ', '.join('#%d %s %d' % (f.id, f.name, f.hp) for f in t)) if t else ''))
+	print('foes left %d (touching a member: %d)' % (len(fs), sum(1 for f in fs if any(touching(p, f) for p in ps if p.size))))
+	print(bandage_line(ps))
+	if me: print('turn: %s at %d,%d' % (me.name, me.x, me.y))
+	return 0
+
+
+def cmd_area(m, a):
+	"""Blast squares: each square within --range N of the member whose turn it is (default any), with no member within
+	--r2 R2 (dx^2+dy^2; default 10, the Fight lane's Fireball model, not checked against the game), by foes caught."""
+	r2 = int(a[a.index('--r2') + 1]) if '--r2' in a else 10
+	rng = int(a[a.index('--range') + 1]) if '--range' in a else 99
+	top = int(a[a.index('--top') + 1]) if '--top' in a else 10
+	cs = combatants(m); me = actor(m)
+	ps = [w for w in cs if w.side == PARTY_SIDE and w.size]; fs = [w for w in cs if w.side != PARTY_SIDE and w.size and w.hp > 0]
+	near = lambda c, w: any((c[0] - s[0]) ** 2 + (c[1] - s[1]) ** 2 <= r2 for s in w.squares())
+	out = []
+	for y in range(H):
+		for x in range(W):
+			if me and dist((me.x, me.y), (x, y)) > rng: continue
+			if any(near((x, y), p) for p in ps): continue
+			caught = [f for f in fs if near((x, y), f)]
+			if caught: out.append((len(caught), sum(f.hp for f in caught), (x, y), caught))
+	out.sort(key=lambda r: (-r[0], -r[1], dist((me.x, me.y), r[2]) if me else 0))
+	if not out: print('no square catches a foe without a member inside dx^2+dy^2 <= %d' % r2)
+	for n, hp, c, caught in out[:top]:
+		print('%d,%d%s: %d foes (HP %d): %s' % (c[0], c[1], (' range %d' % dist((me.x, me.y), c)) if me else '', n, hp,
+			', '.join('#%d %s' % (f.id, f.name) for f in caught)))
+	print('(line of sight not checked: aim shows a blank panel where there is none)')
+	return 0
 
 
 def cmd_do(m, a):
@@ -387,6 +498,8 @@ def cmd_do(m, a):
 
 
 def cmd_watch(m, a, snap=None):
+	global STOP
+	STOP = None
 	maxs = float(a[a.index('--max') + 1]) if '--max' in a else 120.0
 	logf = a[a.index('--log') + 1] if '--log' in a else None
 	quiet = '--quiet' in a
@@ -434,11 +547,11 @@ def cmd_watch(m, a, snap=None):
 				out('  bar: %s' % bar); last_bar = bar
 			pbar = bar
 			if 'AIM USE' in bar:
-				out('member: %s (%s)' % (who, bar)); code = 0; break
+				out('member: %s (%s)' % (who, bar)); code = 0; STOP = ('member', who); break
 			if 'SPELL:' in bar and ('NEXT' in bar or 'MANUAL' in bar):	# a delayed spell asks its target
-				out('member: %s, spell aim (%s)' % (who, bar)); code = 0; break
+				out('member: %s, spell aim (%s)' % (who, bar)); code = 0; STOP = ('spell', who); break
 			if any(p in bar for p in ('PRESS RETURN', 'PRESS ENTER', 'YES NO', 'CONTINUE')):
-				out('prompt: %s | %s' % (bar, ' / '.join(lines(t, 72, 176)))); code = 3; break
+				out('prompt: %s | %s' % (bar, ' / '.join(lines(t, 72, 176)))); code = 3; STOP = ('prompt', who); break
 		else:	# the screen held still: what was pending has held
 			if pend and pend[1] and pend[1] != last_msg:
 				out('  %s' % pend[1]); last_msg = pend[1]
@@ -459,7 +572,7 @@ def cmd_mem(m, a):
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	cmds = {'list': cmd_list, 'status': cmd_status, 'map': cmd_map, 'aim': cmd_aim, 'cast': cmd_cast, 'watch': cmd_watch,
-		'do': cmd_do, 'mem': cmd_mem}
+		'do': cmd_do, 'mem': cmd_mem, 'use': cmd_use, 'adj': cmd_adj, 'area': cmd_area}
 	if argv[0] not in cmds: sys.exit('fight.py: no command %r (%s)' % (argv[0], ', '.join(cmds)))
 	return cmds[argv[0]](Mem(), argv[1:])
 

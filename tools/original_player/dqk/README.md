@@ -81,3 +81,13 @@ spell's aim open on a target or on the caster (MAGIC MISSILE opened on LUNA hers
 LIGHT and CURE SERIOUS WOUNDS are delayed (the target is asked on a later turn; BAND lost one to a hit: LOST A SPELL);
 a blank panel with no TARGET on a square 4 away from LUNA (a worm): no line of sight, I take it. Not done: the walls
 (the terrain grid wasn't found; `map` shows combatants only), effect names (ids only), a fight's end.
+
+**Coach 37 (2026-12-23, the Fight lane's gaps, coach3 c37 in L42's fight):** `fight.py use ITEM [TARGET]` (USE, the
+item's row by name, USE, then aim: WAND OF LIGHTNING from MOONSHINE onto an otyugh, the bolt bounced and killed a
+beetle; WAND OF PARALYZATION from LUNA); `cast SPELL TARGET` now aims a delayed spell when its caster's aim comes
+(BAND's CURE LIGHT WOUNDS: MOONSHINE at range 2 got no TARGET, left open; then `aim SIR`, range 1: healed 10). An ally
+is aimed by name or id as a foe is (BOO's CURE LIGHT onto MOONSHINE). `fight.py adj`: each member's foes at range 1
+and the BANDAGE line. **BANDAGE** (members' status set to DYING in my RAM): on every member's bar while any member is
+DYING; it bandages the first DYING in party order, not the nearest (AXEL 2 away before BOO adjacent), and ends the turn.
+`fight.py area`: blast squares by foes caught with no member within dx²+dy² ≤ 10 (the Fight lane's Fireball model,
+not checked against the game; no line of sight).
