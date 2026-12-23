@@ -1,5 +1,7 @@
 # The Fight lane (Jeremy, 2026-12-23 10:43)
 
+**Update (Jeremy, 2026-12-23 13:10): the handoffs below are suspended.** The Player presses on and plays set fights itself (the doctrine, `dqfight.py`; two losses = pass by edit). The six steps and the doctrine still apply to every set fight; the Fight lane now studies past skipped fights for reports to Jeremy.
+
 Every **set fight** is planned and played by the Fight lane (the lane is still named `rematch` in the Lead's tools).
 The Player explores, stops at each set fight's door, and hands it over. Random fights stay the Player's.
 
