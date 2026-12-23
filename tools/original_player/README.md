@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 495 (2026-12-23): F7 Prince Talhook won by hand, try 2, no deaths; slot F after the fight
+
+- Lab `~/gbr/player_lab/p495` (p494's). New: `auto495.sh N` (SIR, AXEL QUICK; BAND, BOO strike a foe in reach or
+  GUARD; LUNA, MOONSHINE MM Talhook while MM is in the list, else GUARD; a strike only when the bar offers TARGET),
+  `mop495.sh`. Plan `p495/plan_talhook495.md`. Boot E (cmp equal), the journal word, ENCAMP, REST: the fight.
+- **Round 1 (*seen*):** LUNA first: MM on the near priestess (32 -> 9); BAND's Silence on the other: "IS SILENCED";
+  BOO Prayer; MOONSHINE's MM killed the 9 HP one. Priestesses at range 10-11 at the start, far apart; Talhook 5.
+- **Our own Silence turned on us (*seen*):** the silenced priestess walked beside BAND and BAND was SILENCED from her
+  radius in round 2 (a sahuagin too); MOONSHINE's two MMs killed her by round 3 (23 a cast). After that BAND cast again.
+- Talhook: LUNA's MMs (85 -> 39 -> 12), MOONSHINE's Stinking Cloud aimed on him (all of us above-left of the 2x2:
+  "STARTS TO COUGH"), LUNA's next MM killed him (he had hit LUNA for 9). The sahuagin kept range 2-3 and GUARDed;
+  **AXEL's lance offered no TARGET at range 2 here** (diagonal?); SIR and AXEL on QUICK closed and killed the rest;
+  CONTINUE BATTLE? NO. **Won: 3,675 XP each**; treasure only mundane daggers, tridents, maces, shields (left).
+- After: "PALACE GUARDS ... OVERWHELM THE SKULKING SAHUAGIN"; "YOU HAVE FOILED A DEADLY ASSASSINATION PLOT!"; "IT
+  SHOULD BE SAFE TO REST"; **"WHEN YOU ARE READY, MEET PRINCE LYZIAN IN THE PALACE HALL."** Camp: REST 9 h, FIX, all
+  full (10:37 AM). **Slot F = the chamber 5,5 N after F7, rested** (`p495/saves/dq_F_talhookwon495`). Lead: b7full.txt
+  8AA6 "LYZIAN'S GREAT HALL" (SURPRISE) is the hall's event; its x,y not yet found. Stopped at the context line.
+  No difference; no code change. DOSBox :96 pid 4100692 left at the walking menu (slot F).
+
 ## Player 494 (2026-12-22): F7 Talhook try 1 by hand, stopped unfinished at the context line (not a loss)
 
 - Lab `~/gbr/player_lab/p494` (p493's). New: `watch.sh` (prints each new combat text until a menu or prompt),
