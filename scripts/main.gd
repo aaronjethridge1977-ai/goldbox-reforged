@@ -1489,6 +1489,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				# 1 is End (the next line), 7 Home (the line above, wrapping); 2-6, 8, 9 and 0 do nothing. Ours took
 				# a digit as the item's number (STRIDE / DISGUISE / SNEAK at once), not the original's key (Q24).
 				_list_sel = posmod(clampi(_list_sel, 0, _vm.menu.size() - 1) + (1 if key == KEY_1 else -1), _vm.menu.size())
+			elif bool(GameData.game().get("menus", {}).get("arrows_move_word", false)) and not _vm.menu_vertical \
+					and _vm._menu_kind != "who" and _vm.menu.size() > 1 and key in [KEY_LEFT, KEY_RIGHT]:
+				# Death Knights (game.json menus arrows_move_word; Combat 216; Talonius' Pools of Darkness menucore.pas
+				# MenuHorizontal, read only: with two or more words the extended Left / Right move the light, wrapping).
+				# DOSBox (:90, lab combat216 f/d0, f/e0, f/e1): Kalaman's 6,10 N, CUT THROUGH? YES NO with YES lit: Right
+				# lit NO and Enter took NO (the party stayed on 6,10). Ours left YES lit and Enter cut through to 6,9.
+				EclVM.menu_step(_vm.menu.size(), -1 if key == KEY_LEFT else 1)
 			elif _menu_arrows_light() and not _vm.menu_vertical and _vm._menu_kind != "who" and _vm.menu.size() > 1 \
 					and key in [KEY_LEFT, KEY_RIGHT, KEY_4, KEY_6, KEY_KP_4, KEY_KP_6, KEY_COMMA, KEY_PERIOD]:
 				# Main chat 260, Silver Blades (game.json menus arrows_light; Talonius' Silver Blades menucore.pas
