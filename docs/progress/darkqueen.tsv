@@ -112,3 +112,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T07:50:33-05:00	player_509	darkqueen	done	L8-to-L9	L9 4,23 arrived; slot H	61
 2026-12-23T07:50:33-05:00	player_509	darkqueen	lost	L9-patrol	2,25 ev74: 8 gorgons dead, beholder left 75/75; won by CONTINUE NO but SIR (and 4 more at 0 HP) petrified: loss 1; reloaded door G	61
 2026-12-23T07:50:33-05:00	player_509	darkqueen	reload	L9-patrol	door slot G 2,26	61
+2026-12-23T08:07:26-05:00	rematch_1	darkqueen	start	rematch:beholders	Rematch 1: step 1 battlefield + records (L7 war, L9 patrol)	61
+2026-12-23T08:12:18-05:00	rematch_1	darkqueen	done	rematch:beholders	steps 1-2 written (partial: field maps, ray range, steps 3-5 open)	61
+2026-12-23T08:12:18-05:00	rematch_1	darkqueen	lesson	rematch:beholders	6 lessons (beholders 5, gorgons 1) in darkqueen-lessons.md	61
