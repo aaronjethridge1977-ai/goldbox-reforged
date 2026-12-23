@@ -2486,6 +2486,7 @@ func load_original_save(letter: String) -> bool:
 		var stem := s.slice(o + 1, o + 1 + n).get_string_from_ascii()
 		var m := PartyMember.load_files(saves.path_join(stem + "." + RecordMap.record_extension()), saves.path_join(stem + ".ITM"))
 		if m != null:
+			_load_spells_file(m, saves.path_join(stem))
 			m.recalculate(_types)
 			if bool(GameData.game().get("load_recalcs_record", false)):
 				# Curse works each record out again as the game loads (saveload: RecalcStats; Talonius' Curse, read
@@ -4742,6 +4743,35 @@ func _start_event_fight() -> void:
 	# state +0x596 = 0), so it counts for this fight's first round only and a later fight without
 	# its own SURPRISE starts even (Combat Chat 16, Player 11's p11t1 draw 3613; combat lane).
 	_vm.write_byte(EclVM.AMBUSH, 0)
+
+
+## Death Knights keeps a member's spells in its own file (game.json spells_file; combat lane, Combat Chat 211): <stem>.WIZ,
+## 220 bytes: the memorized spell ids (0x80 on one still to be memorized) in the first 73 bytes, a byte per spell id
+## from 0x49 set when the spell is known, then the casters' slot counts (four classes x 8 levels from 0xBC; not read
+## yet). Read from the Coach's B: BAND AIDA's 1 3 3 3 3 23 23 25 41 41 41 58 58 58 104 106, MOONSHINE's 15 21 21 34
+## 34 34, each flagged known; DKK's spell table names them BLESS, CURE LIGHT WOUNDS ... MAGIC MISSILE, SLEEP, STINKING
+## CLOUD. A member without the file (a fighter) has none.
+func _load_spells_file(m: PartyMember, stem: String) -> void:
+	var sf: Dictionary = GameData.game().get("spells_file", {})
+	if sf.is_empty():
+		return
+	var path := GameData.real_path(stem + "." + String(sf.get("ext", "WIZ")))
+	if not FileAccess.file_exists(path):
+		return
+	var w := FileAccess.get_file_as_bytes(path)
+	var out: Array[int] = []
+	for i in range(mini(int(sf.get("memorized", 73)), w.size()) - 1, -1, -1):
+		if w[i] != 0:
+			out.append((w[i] & 0x7F) + PartyMember.LEARNING if w[i] & 0x80 else w[i])
+	m.memorized = out
+	var known := String(sf.get("known_at", "0x49")).hex_to_int()
+	var count := int(sf.get("known", 115))
+	if m.spell_book.size() < count:
+		m.spell_book.resize(count)
+	for id in range(1, count):
+		if known + id < w.size():
+			m.spell_book[id - 1] = 1 if w[known + id] != 0 else 0
+	m.set_meta("spells_file", w)
 
 
 ## P58: the fight's lines (Combat.message, each blow and spell line as shown; GUARD's muted lines left out) go to the
