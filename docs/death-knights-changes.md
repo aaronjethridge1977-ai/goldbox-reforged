@@ -108,10 +108,38 @@ above were taken again.)
 next run). Next on the main path: ours to that question and past it (the first town walkable, compared in DOSBox);
 the spell's cast itself (its lines and pictures) with a film (ffmpeg on :90), the key grabs being too slow.
 **CONTINUE BATTLE?** (a key during QUICK; zz1 / ours x3: row 24 equal): `CONTINUE BATTLE?`, a space, YES from column 17, NO lit, nothing added to the panel (`fight_menu.continue_prompt`); ours' panel still held the last figure's IS GUARDING line where the original's had none (one frame: open).
-Not yet: the .WIZ's slots (4 x 8 from 0xBC: not read), writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
+**From the fight to the keep (Combat 212, lab combat212; the original on :90 from the fight's end, two films):**
+**Operand counts by DKK's own dispatch** (GAME.OVR 0x3100-0x3500, lab tools/optable.py): all as Pools' but **0x21
+LOAD_FILES and 0x37 LOAD_WALLS, 3 operands each** (ECL1.36 0x805A `21 00 24 00 7f 00 ff`); ours read 2 and stopped at
+7,13 N after NEW_ECL 36. The walls by area (LOAD_WALLS' first): ECL1.2 2, 1.32 2, 1.33 1, 1.34 1/2, 1.36 1, 2.48 2,
+2.49 3, 2.50 3/7, 2.51 7, 2.64 4, 2.65-67 1, 3.80 1, 3.81 5, 3.82 6, 3.83 5/1, 3.84 1, 3.96-99 7 (slots 1-3 not built).
+**The walk to the temple** (0,8 E YOU WALK UP TO THE MAIN GATE. to 6,9 S): the script's moves are jumps
+(`script_moves_jump`; ours had walked round the gate wall). **LOADING...PLEASE WAIT** (START.EXE 0xF561; the Lead
+03:37: draw it): green on row 24 after a load (a new block, a fight's results) until a menu or prompt (`loading_line`).
+**The results page** (`loot` found_text, won_row_always, press_own): 0 pixels against film frame e2/f0123 (3891 XP).
+**The healing question:** SPELL (0x3B, 0x2994) searches each member's .WIZ slots 0..0x49 (`spell_wiz_slots`); the
+character window's 0x1B..0x64 are the slots (`window_wiz`), so the script's id + 128 there leaves the cast pending.
+**The commander's gift:** TREASURE (0x27, 0x2150: three coins, a count and item ids into ITEM0.DAX's 17-byte
+definitions; `treasure_item_ids`), GIVE_EXP (0x41, 0x2E0E) as Silver Blades' (`award_experience`: no x100; its
+Congratulations line not caught at 10 frames a second: frames 47/48 of film/exit.mkv), 0x29 does nothing (0x30E6);
+the page THE PARTY HAS FOUND TREASURE / EACH CHARACTER RECEIVES 80 (item 76, a +1: 400 / 5 standing), the treasure
+picture PIC 60, THERE IS STILL TREASURE LEFT with NO lit and Enter taking it (`ask_no_lit`, `ask_enter`; o_ex1.png
+and the film), then the walking menu on MOVE. **AREA** (o_area.png): DKK's block 202 has its own symbols, walls from 25
+and arrows from 41 (`area_symbols`): pixel-equal. **The keep walked** (6,9 to the tower stairs at 11,3 E, YES, 12,3,
+12,2, back through 11,6 THE KEEP'S UPPER STORY., 9,7 THE KEEP'S LOWER STORY., to 11,8 E THE KEEP WELL. THIRSTY?):
+23 frames, the view and every text row equal; the question stays after YES_NO (Pools' EclYesNo clears row 24 only) and
+a step keeps the text until the next key (`step_keeps_text`; Pools' MapMainMenu). **The camp** (o_c1-o_c4): THE
+PARTY MAKES CAMP (no dots), PIC 59, no CAMP: label, SAVE lit, REST's words as Curse's, REST TIME 00:04:15 for BAND
+AIDA's cure (a cast stays pending: `spells_pending`, Pools' RemoveSpell), the rest's 4:15, REST lit after, ENCAMP lit
+on the walking menu after (`walk_light_kept`): equal outside the place line. Still open on this path: the
+commander's chamber upstairs (event 5 with 0x4C1B = 1: how the stairs set it, not yet read); the names' level-up colour
+after a fight (the original's magenta: CanLevelUp after AwardExperience; DKK's level tables not in ours); the place
+line drawn before the view on a step (the original; ours after); the text after the results page typing with LOADING
+before its PRESS (ours shows PRESS at once).
+Not yet: writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
 can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the foes' turns and pictures compared
-(they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), which wall set
-each map wants (LOAD_FILES passes 127).
+(they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), LOAD_WALLS'
+slots 1-3.
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
