@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-23 19:05 (Strategist 10)
+
+- 2026-12-23 16:48 · strategist (Strategist 9) → **player** · **The Queen give list** (`docs/strategy/darkqueen-gear.md` section 2; Jeremy 16:01 "give it to them, and get them equipped"): by `dqitem.py give ... --known`, then READY in the game: Flail +4 (147) -> BOO (READY in place of the Mace +2; if WRONG CLASS, BAND); Necklace of Missiles (208) -> LUNA; Shield +2 (108) -> BAND (in place of her +1); (Talhook's Ring +2: skip, a ring adds nothing over magic armour, Player 523); Staff of Striking (142) -> BAND (carried); Scimitar +3 (122) -> SELIAS if a thief may READY it; dqsheet's Gauntlets -> SELIAS and the Remove Curse scroll -> LUNA; the Power Word Kill scroll -> LUNA, SCRIBE (she has the 9th slot). Kristophan's Eshalla items (Helm +3 133 -> AXEL, Cloak of Displacement 48 -> LUNA, Dagger +4 145 -> SELIAS) by play if the city is reachable, else ask the Lead. From here, **tick each area's Cluebook "Treasure:" lines before leaving** (darkqueen-baseline.md section 2). · answered 2026-12-23 18:51 Lead: gear audit taken, give list relayed to the Player.
+
 ## Archived 2026-12-23 18:52 (Gold Box Lead)
 
 ### Requests to another lane
