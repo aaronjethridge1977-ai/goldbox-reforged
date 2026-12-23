@@ -1,16 +1,16 @@
 {
 	"game": "Secret of the Silver Blades (DOS)",
-	"about": "The automap's door marks (P218, main chat 266; as Curse's: P118's rule, P172): what each wall picture shows in the 3D view. Keyed 'file:block' (WALLDEF<file>.DAX block), one letter per wall in the block's order: D a door (or a gate, a portcullis, an ice door, a door's outline in the wall), A an archway or opening (a tunnel, stairs, an open gate, a gap in a hedge, a low heap of rubble or ice), W a wall or scenery (torches, windows, fences, counters, shelves, a hearth; the blank last walls). Sorted by eye from every picture of Silver Blades' WALLDEF1-3 drawn alone (lab data/c266/st266 allwalls266.gd, aw/walls1-3.png); checked against the maps' door bits (doorbits.gd, doorbits.txt: every map an ECL1-3 block loads with its own walls): three pictures by eye an opening but on no passable side became W (2:1's tunnel, 188 sides; 3:3's ice tunnel, 86; 2:6's dark panel, 4); the D and A pictures with a few closed sides (2:1:8, 3:3:8, 3:3:9: 4 sides each) kept as seen.",
+	"about": "The automap's door marks (P218, main chat 266; as Curse's: P118's rule, P172): what each wall picture shows in the 3D view. Keyed 'file:block' (WALLDEF<file>.DAX block), one letter per wall in the block's order: D a door (or a gate, a portcullis, an ice door, a door's outline in the wall), A an archway or opening (a tunnel, stairs, an open gate, a gap in a hedge, a low heap of rubble or ice), W a wall or scenery (torches, windows, fences, counters, shelves, a hearth; the blank last walls). Sorted by eye from every picture of Silver Blades' WALLDEF1-3 drawn alone (lab data/c266/st266 allwalls266.gd, aw/walls1-3.png); checked against the maps' door bits (doorbits.gd, doorbits.txt: every map an ECL1-3 block loads with its own walls): three pictures by eye an opening but on no passable side became W (2:1's tunnel, 188 sides; 3:3's ice tunnel, 86; 2:6's dark panel, 4); the D and A pictures with a few closed sides (2:1:8, 3:3:8, 3:3:9: 4 sides each) kept as seen. P240 (main 285): the mines' tunnel (2:1:0, GEO2 maps 48 and 49: 124 sides) and the ice tunnel (3:3:4, GEO3 maps 80 and 82: 86 sides) back to A: each closes a dead end whose square holds a step event (every one of them), the folded maps' events that carry the party on while the place line moves one square, so in play the tunnel is the way on (Jeremy's arch at 39,49 W).",
 	"walls": {
 		"1:7": "AAWWWDDDWW",
 		"1:10": "DAAWWWAWAD",
 		"1:19": "AWWDW",
 		"1:21": "AWWDDWDWDWDWDDW",
-		"2:1": "WAADWWWWDA",
+		"2:1": "AAADWWWWDA",
 		"2:6": "DWWWW",
 		"2:9": "AWWDD",
 		"2:15": "AWWDDWDWDW",
-		"3:3": "WWWDWAWDDAWWWWW",
+		"3:3": "WWWDAAWDDAWWWWW",
 		"3:13": "ADWWWDDAWW"
 	}
 }
