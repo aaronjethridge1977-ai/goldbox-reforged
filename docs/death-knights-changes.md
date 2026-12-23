@@ -32,7 +32,7 @@ has none of it in the engine yet; there is no `content/pools/`.
 |---|---|---|---|
 | **The script table** | Pools' opcode table: the 25 blocks decode with it, none with Curse's (*files*). Only opcodes 0x00-0x41 are used; none past 0x41. | **Partial, tools only.** `tools/ecl.py --pools` holds Pools' operand counts (main chat 163, from the rebuild). The engine reads a game's `ecl.json` "ops" (names and counts by opcode: `ecl_script.gd`), so the table can come from content, but `ecl_vm.gd` runs ops **by name**, and **11 of Pools' names DKK uses have no handler in ours** (next table). | Medium: a handler per new name, each seen in DOSBox. |
 | **The .PTY save** | `SAVGAMA.PTY` 2,913 bytes (Pools' 1,364) and `VAULTA.DAT`; the characters as **four files each** (.GAM, .WIZ, .JNK, .EFF) (*files*, *save*). | **None.** `main.gd` load_original_save reads only `SAVGAM<x>.DAT`; `original_save.gd` writes only that. | Medium: a new reader and writer; the record map from the saves and DOSBox. |
-| **The one-row combat menu** | START.EXE's string `Move Aim Use Cast Turn Guard Quick@Delay Bandage Yell View Speed End` (*files*): mixed case; the `@` breaks it. In Pools' menu routine a `@` puts the rest **on a second line**, each word's capital is its hotkey, and only the words the game registers for the moment are shown (*rebuild*: menucore MenuHorizontal; DKK's to see). So it is **one menu over two lines**, not one row. | **None.** Ours draws one-line, upper-case menus; no `@` break, no mixed case, no capital-letter hotkeys (grep: nothing in `scripts/`). The camp's, the shops' and the walking menus are the same mixed-case kind (`Move Area Cast View Encamp Search Look`; `Save View Magic Rest Alter Fix Exit`; `Buy View Take Pool Share Appraise Exit`) (*files*). | Medium: every menu in the game, not just combat's (Combat lane with main). |
+| **The one-row combat menu** | START.EXE's string `Move Aim Use Cast Turn Guard Quick@Delay Bandage Yell View Speed End` (*files*): mixed case; the `@` breaks it. In Pools' menu routine a `@` puts the rest **on a second line**, each word's capital is its hotkey, and only the words the game registers for the moment are shown (*rebuild*; **seen in DKK, section 7**: Up/Down swap rows by position, a hotkey acts at once). So it is **one menu over two lines**, not one row. | **None.** Ours draws one-line, upper-case menus; no `@` break, no mixed case, no capital-letter hotkeys (grep: nothing in `scripts/`). The camp's, the shops' and the walking menus are the same mixed-case kind (`Move Area Cast View Encamp Search Look`; `Save View Magic Rest Alter Fix Exit`; `Buy View Take Pool Share Appraise Exit`) (*files*). | Medium: every menu in the game, not just combat's (Combat lane with main). |
 
 **Pools' names DKK uses that ours has no handler for** (counts from `ecl_stats.txt`, *files*; the names are ours, from
 `tools/ecl.py`): WAIT_KEY 0x1D (952 uses), CLEAR_TEXT_EXIT 0x23 (440), YES_NO 0x22 (158), MENU_HORIZONTAL_BOX 0x31
@@ -134,7 +134,45 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
 1. The .GAM and .WIZ fields past the abilities (the Player's lab has the live record at DS:0xA2C6: walk it against the
    files).
 2. The .PTY blocks' sizes (a save made in DOSBox before and after one known change).
-3. The two-line menu as DKK draws it: which words show when, the highlight, the hotkeys (a fight from a
-   `.lab/for-jeremy/deathknights-*` save).
+3. ~~The two-line menu as DKK draws it~~: **seen, section 7** (Combat 208). Still open there: YELL (no kender in the
+   save), QUICK's and SPEED's own screens, the bandage's message.
 4. Each of the 11 new opcodes' behaviour, starting with WAIT_KEY, CLEAR_TEXT_EXIT and YES_NO.
 5. The PIC and SPRIT blocks' header.
+
+## 7. The combat menu as DKK draws it (seen, Combat 208)
+
+Seen in DOSBox (lab `combat208/dlab`, frames in `dlab/cap`, README there): DKK 1.10, Sir Durfey's fight from the
+Player's door save (`.lab/for-jeremy/deathknights-durfey`, slot F), all six members' turns over two rounds. Second look:
+each member's menu in both rounds; the Up/Down rule and BANDAGE's condition also in the Pools rebuild's menu and combat
+routines (*rebuild*, read only), which agree.
+
+- **Two rows, 23 and 24, both from column 0.** Row 23: the words before the `@`; row 24: the rest. The query is empty.
+  MOONSHINE (mage): `MOVE AIM USE CAST GUARD QUICK` / `DELAY VIEW SPEED END` (e3.png). Words are spaced by one blank.
+- **Colours:** each word's capital letter (its hotkey) **white**, the rest of the word **green** (the string's lower
+  case); the lit word is drawn **black on a white block**. The same in every menu seen: the start menu's row 24
+  (`LOAD FROM WHERE? DEATH CHAMPIONS EXIT`, the query magenta), the walking menu (`MOVE AREA CAST VIEW ENCAMP SEARCH
+  LOOK`, one row), AIM. The fonts are all capitals: the string's case shows only as colour.
+- **Which words show** (each member, both rounds; montage5.png): MOVE, AIM, USE, GUARD, QUICK, DELAY, VIEW, SPEED, END
+  always here; **CAST** for every caster (the knight SIR LOIN too), not the fighter AXEL (`MOVE AIM USE GUARD QUICK`);
+  **TURN** for the clerics BOO and BAND, after CAST (`MOVE AIM USE CAST TURN GUARD QUICK`), not the knight; **BANDAGE**
+  on row 24 after DELAY **while any party member is dying** (MOONSHINE's status 0xC7 poked to 5:
+  `DELAY BANDAGE VIEW SPEED END`, bd1b.png). Not seen: YELL (no kender in this save). Pools' rule for the rest
+  (*rebuild*): CAST when the member has a spell and may cast (not in an anti-magic zone), TURN for a cleric or a paladin
+  above level 2 while under the turn limit, GUARD unless the member holds only a missile weapon.
+- **The lit word at each turn's start: the first, MOVE** (every member; also after AIM's EXIT).
+- **Left / Right** step through the words in order **across both rows** (QUICK -> DELAY), wrapping at both ends
+  (END -> MOVE). **Up and Down both swap rows by position**: a word's place on row 23 plus row 23's count, clamped to
+  the last word; back by the same, clamped to row 23's last (DELAY <-> MOVE, USE <-> SPEED, CAST <-> END, GUARD -> END,
+  END -> CAST; montage2.png, montage3.png). Home and End do nothing.
+- **A hotkey acts at once**, from either row, whatever is lit: G ended MOONSHINE's turn on guard; B with LUNA TICK lit
+  on MOVE bandaged MOONSHINE (status 5 -> 4) and ended LUNA's turn; the next member's menu had no BANDAGE.
+- **MOVE:** row 23 cleared; row 24 `MOVE/ATTACK, MOVE LEFT = 12` (magenta) with **DONE** lit straight after the number,
+  no blank (e4.png). Enter there with no step taken goes back to the menu.
+- **AIM:** row 23 `RANGE = 0` (green); row 24 `AIM:` (magenta) then `NEXT PREV MANUAL CENTER EXIT`, **PREV lit at the
+  start** (twice: opened from MOVE lit and from CAST lit; aim2b.png, montage6.png). TARGET wasn't offered (START.EXE's
+  string has `Next Prev Manual Target Center Exit`).
+
+**For ours** (when Jeremy or the Lead says build): the menu routine needs the `@` row break, a capital-letter hotkey per
+word drawn in the hotkey colour, Up/Down by position as above, words registered per member (BANDAGE, TURN, CAST,
+GUARD, YELL), and the hotkey acting without lighting first. The walking, camp and shop menus use the same routine on
+one row.
