@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 507 (2026-12-23): L8's fire elementals' chest, try 3 (the Lead's (a)) lost (3rd loss); passed by edit (the Lead's (b))
+
+- Lab `~/gbr/player_lab/p507` (p506's; new `ccamp.sh ROW REGEX` camp cast, `rl.sh SECS` rnd.sh in a loop with a
+  low-HP stop, `ldis.py GLB BLOCK START END` linear ECL decode, rnd.sh `BANDSTOP=1`). Report `p507/defeat_L8fire_try3.md`.
+- **Camp: CAST on a spell that can't be cast there offers "LOSE IT? YES"** (the dropped spells come back queued: EXIT
+  discards). MM put in the freed first-level slots: **15 MM** (LUNA 8, MOONSHINE 7; 10 before). REST drew **gorgons**
+  (FLEE failed): won, nobody down, 2,000 XP each. Slot H `saves/dq_H_L8fire_rested507` (21,15, rested).
+- Try 3: buffs as before, ATTACK; BAND's Spiritual Hammer readied by VIEW/ITEMS (mace off) **hits for 0** like the
+  mace; MMs 20-31 each on the lowest HP. Boxed in with ~8 left, BAND dying, LUNA 2 HP, her MMs spent: **lost**.
+- **Passed by edit:** byte 313 ([013A]) 128 -> 192 (A43D sets bit 64 on the win; A328 then prints "THE CHEST IS
+  GONE."), **+9,825 XP each** (fire elemental, MONCHA record 43, XP word at +2 = 3,930, checked on the iron golem's
+  14,550 and the gorgon's 2,000; 15 x 3,930 / 6). Booted, N onto 21,14: "THE CHEST IS GONE.", no fight. **Slot J
+  `saves/dq_J_L8fire_past507` (21,14 N).** Door save G in `.lab/for-jeremy/darkqueen-L8-fire-elementals/`.
+- **The chest's items are not given yet:** A4FD (Pools' opcode table) = TREASURE 600, 10, 0 + items 49, 252, 254 (the
+  DBF scroll and two Red scrolls); no lab tool writes a DQK item record: board request. DOSBox :96 pid 1797702 at 21,14.
+  No difference from the original; no code change.
+
 ## Player 506 (2026-12-23): L8's fire elementals' chest (21,14), try 2: lost (2nd loss); to the Lead before any edit
 
 - Lab `~/gbr/player_lab/p506` (p505's). Slot G cmp equal; booted at 21,15 E (`jw.py` answers the journal word).

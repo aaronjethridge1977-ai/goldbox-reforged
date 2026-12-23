@@ -103,3 +103,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T05:29:02-05:00	player_506	darkqueen	start	L8 fire chest	try 2: Hold Monsters in round 1	60
 2026-12-23T06:18:29-05:00	player_506	darkqueen	lost	L8 fire chest	try 2: Hold Monsters 4 held of ~16 picks; MM 20-37 best; BAND down, SIR 10 HP: 2nd loss; defeat report p506/defeat_L8fire.md	60
 2026-12-23T06:18:29-05:00	player_506	darkqueen	reload	luminari	slot G p505/saves/dq_G_L8fire_door505 (L8 21,15)	60
+2026-12-23T06:20:51-05:00	player_508	darkqueen	start	L8fire	try 3 (Player 507): rest, MM in every mage slot	60
+2026-12-23T06:33:45-05:00	player_508	darkqueen	won	L8gorgons	random fight while resting at 21,15	60
+2026-12-23T06:41:35-05:00	player_508	darkqueen	start	L8fire_fight	try 3: 15 MM, ATTACK	60
+2026-12-23T07:04:41-05:00	player_508	darkqueen	lost	L8fire_fight	try 3 (3rd loss): 15 MM, hammer 0 dmg, BAND dying, LUNA 2 HP, ~8 left	60
+2026-12-23T07:06:59-05:00	player_508	darkqueen	edit	L8fire	passed by edit: byte 313 128->192, +9825 XP each; DBF scroll not given	60
