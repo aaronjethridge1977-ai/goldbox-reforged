@@ -67,6 +67,16 @@ static func from_record(rec: PackedByteArray) -> GameItem:
 	return it
 
 
+## An item from a 17-byte definition (Death Knights' ITEM0.DAX, Combat 212): the definition is the record's bytes 46-62
+## (type, name words, plus, saving plus, readied, unidentified, cursed, weight, count, price, charges...), no cached name.
+static func from_definition(def: PackedByteArray) -> GameItem:
+	var rec := PackedByteArray()
+	rec.resize(46)
+	rec.append_array(def.slice(0, SIZE - 46))
+	rec.resize(SIZE)
+	return from_record(rec)
+
+
 ## The record with what changes in play written back (readied, count, charges are in raw).
 func to_record() -> PackedByteArray:
 	var rec := raw.duplicate()

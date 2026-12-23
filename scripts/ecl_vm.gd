@@ -1934,6 +1934,33 @@ func _award_experience(a: Array) -> void:
 	print_chars = 0
 
 
+## Death Knights' TREASURE (rule treasure_item_ids; Combat 212, GAME.OVR 0x2150, Talonius' Pools of Darkness eclvm.pas
+## EclTreasure, read only): three coin counts (the record's three money words: steel, gems, jewelry here), a count and that
+## many item ids into ITEM0.DAX block 1's 17-byte definitions (from 1; type 255 or past the end: none). Each item goes to
+## the list's head, so the last named comes first. The list number 254 tells the fight's end to take treasure_items.
+## DOSBox (ECL1.36 0x89B5 TREASURE 0, 0, 0, 1, 76: the commander's gift, item 76 a +1, the results page 80 each of five).
+## The original adds to the coins and list already made since the last fight; ours starts them again (not seen to matter).
+static var _item_defs := PackedByteArray()
+
+
+func _treasure_by_ids(a: Array) -> void:
+	treasure = [0, 0, 0, 0]
+	for i in 3:
+		treasure.append(_value(a[i]) if i < a.size() else 0)
+	treasure.append(254)
+	treasure_items = []
+	if _item_defs.is_empty() and GameItem.names_path != "":
+		var dax := DaxFile.open(GameItem.names_path.path_join("ITEM0.DAX"))
+		if dax != null and dax.blocks.has(1):
+			_item_defs = dax.blocks[1]
+	for i in range(4, a.size()):
+		var id := _value(a[i])
+		var at := (id - 1) * 17
+		if id < 1 or id == 255 or at + 17 > _item_defs.size() or _item_defs[at] == 255:
+			continue
+		treasure_items.push_front(GameItem.from_definition(_item_defs.slice(at, at + 17)))
+
+
 func _note(message: String) -> void:
 	notes.append(message)
 
@@ -1941,7 +1968,9 @@ func _note(message: String) -> void:
 ## Opcodes with no visible effect here yet (sprites, sound, party checks...).
 const QUIET := [
 	"SOUND", "PLAY_SOUND", "UNUSED_1F", "UNUSED_42", "UNKNOWN_44", "UNKNOWN_48",
-	"UNKNOWN_49", "UNKNOWN_4A", "UNKNOWN_4B", "FOR_START", "FOR_REPEAT", "PICTURE2"]
+	"UNKNOWN_49", "UNKNOWN_4A", "UNKNOWN_4B", "FOR_START", "FOR_REPEAT", "PICTURE2",
+	# Death Knights' 0x29 (Combat 212: GAME.OVR 0x30E6 only steps past itself).
+	"ENCOUNTER_NOP"]
 
 
 func _exec(ins: Dictionary) -> void:
@@ -2903,13 +2932,16 @@ func _exec(ins: Dictionary) -> void:
 			_arrived(true)
 			_show_encounter_menu()
 		"TREASURE":
-			treasure = []
-			for i in a.size():
-				treasure.append(_value(a[i]))
-			# GAME.OVR 0x26F5: a list of 128+ is made at once from the dice (list - 128 items).
-			treasure_items = []
-			if treasure.size() >= 8 and treasure[7] >= 128 and treasure[7] != 255 and treasure_maker != null and treasure_maker.ok:
-				treasure_items = treasure_maker.make(treasure[7] - 128, _ri)
+			if EclScript.rule("treasure_item_ids"):
+				_treasure_by_ids(a)
+			else:
+				treasure = []
+				for i in a.size():
+					treasure.append(_value(a[i]))
+				# GAME.OVR 0x26F5: a list of 128+ is made at once from the dice (list - 128 items).
+				treasure_items = []
+				if treasure.size() >= 8 and treasure[7] >= 128 and treasure[7] != 255 and treasure_maker != null and treasure_maker.ok:
+					treasure_items = treasure_maker.make(treasure[7] - 128, _ri)
 
 		"LOAD_MON":
 			# GAME.OVR 0x1196: at most 63 creatures since the last CLEAR_MON (0x4435), a count of 0 loads 1;
