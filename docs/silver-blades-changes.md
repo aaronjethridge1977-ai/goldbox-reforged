@@ -1684,6 +1684,23 @@ The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The other keys s
    Silver listed, card empty (the launcher reads Playable), test_stops false for 99, 3, 1. Not seen stays as
    section 40 says: the pages after 99's gem fight.
 
+## 43. A third of Combat 183's 'as Curse' keys seen: parlay_col (main chat 290, 2026-12-23)
+
+Lab `data/c290/st290` (README.txt). Block 66 (the dungeon's lower level) has a PARLAY (ECL2.66 8D07) behind byte
+11's ENCOUNTER_MENU (8C59: A MAGE APPROACHES. / YOU SEE MAGES AND FIRE GIANTS.), unseen before (section 34's cases
+named it e12 in nb66.txt: the names are one ahead of the bytes there).
+
+1. **parlay_col 1** (*seen*): the original (olab) from save G by st285/way66.sh, then st284/ev52.py at 13,1 entered
+   from 14,1 facing W ([4C9B] poked 0): YOU SEE MAGES AND FIRE GIANTS., COMBAT WAIT FLEE ADVANCE; ADVANCE: A MAGE
+   APPROACHES., COMBAT WAIT FLEE PARLAY; PARLAY: row 24 reads " HAUGHTY SLY NICE MEEK ABUSIVE", column 0 blank in two
+   grabs (`op/par1.png`, `par1b.png`; 36 and 32 lit pixels in columns 1-2), as Curse's (*code*: Talonius' Curse
+   EclParlay, read only). Ours' Silver drew it at column 0 (Pool's default): game.json `parlay_col` 1. After: ours
+   (st283's keys to 66, then the same square, ADVANCE, PARLAY; `ours/`) equal on all four frames outside row 15's clock
+   (18:25 vs 18:26: the original ran another square first, lab artefact) and our automap.
+
+The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The parlay's answers (8D15: the mage's warning or the
+fight) not taken. The other keys still wait on their own sightings.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
