@@ -285,18 +285,16 @@ func _draw_mode() -> void:
 			# The original (main's cold-open capture, chat 38): green, a blank row between the
 			# lines; PRESS <ENTER> white.
 			var found_row := int(_layout().get("found_row", 0))
-			# Death Knights (game.json loot found_text, found_fight_only; Combat 212: START.EXE 0xD032's strings,
-			# Talonius' Pools postcbt.pas PostCombatSummary, read only; DOSBox lab combat212/film, the opening fight):
-			# the game's own wording, and the treasure line on row 10 only after a fight (a TREASURE alone says it
-			# on row 3).
+			# Death Knights (game.json loot found_text, won_row_always; Combat 212: START.EXE 0xD032's strings; DOSBox
+			# lab combat212, the opening fight's page film/fight2.mkv and ECL1.36's TREASURE o_tr.png): the game's own
+			# wording, and row 3 every time, the found line when no fight came first (row 10 says it again).
 			var found_text := String(_layout().get("found_text", "THE PARTY HAS FOUND %sTREASURE!"))
-			var fight_only := bool(_layout().get("found_fight_only", false))
 			var row3 := found_text % "" if _won_text == FOUND_TEXT and _layout().has("found_text") else _won_text
-			if found_row <= 0 or _won_text != FOUND_TEXT or fight_only:
+			if found_row <= 0 or _won_text != FOUND_TEXT or bool(_layout().get("won_row_always", false)):
 				_scr.text(1, 3, row3, GameScreen.GREEN)
 			_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 			_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
-			if found_row > 0 and not (fight_only and _won_text == FOUND_TEXT):
+			if found_row > 0:
 				# Silver Blades (game.json loot found_row; Talonius' Silver Blades postcbt.pas PostCombatSummary, read
 				# only): the won line on row 3 only after a fight, and the treasure's own line on row 10 every time, the
 				# pile's money or items: FOUND TREASURE! or FOUND NO TREASURE! (DOSBox main chat 260, ECL1.16's

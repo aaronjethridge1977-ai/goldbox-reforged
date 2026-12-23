@@ -30,5 +30,5 @@
 		"0x2DCB": "0x2C90"
 	},
 	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE",
-	"rules": {"sprite_3d_only": true, "_sprite_3d_only": "Combat 210: SPRITE_START draws nothing with the 3D view off (Pools' DisplayMonster: no figure for sprite 255, the picture only in the 3D view; DOSBox: ECL1.16 0x8603 START 255, 0, 1 keeps PICTURE 112 up, cap/b9)."}
+	"rules": {"spell_wiz_slots": true, "window_wiz": true, "_spell_wiz_slots": "Combat 212: SPELL (0x3B) searches each member in play, its .WIZ slots 0..0x49 (GAME.OVR 0x2994); the character window's 0x1B..0x64 write those slots (0x766B). DOSBox: ECL1.36's healing question (lab combat212).", "sprite_3d_only": true, "_sprite_3d_only": "Combat 210: SPRITE_START draws nothing with the 3D view off (Pools' DisplayMonster: no figure for sprite 255, the picture only in the 3D view; DOSBox: ECL1.16 0x8603 START 255, 0, 1 keeps PICTURE 112 up, cap/b9)."}
 }
