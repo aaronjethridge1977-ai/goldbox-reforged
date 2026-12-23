@@ -802,8 +802,11 @@ func _draw_original(field: Image) -> void:
 		g.menu_line(24, ["YES", "NO"], ap.length() + int(ab.get("gap", 1)), _lit(["YES", "NO"]))
 	elif _asking_continue:
 		# Magenta, YES straight after the colon (main's cold-open capture of the original).
-		g.text(0, 24, "CONTINUE BATTLE:", MAGENTA)
-		g.menu_line(24, ["YES", "NO"], 16, _lit(["YES", "NO"]))
+		# Death Knights (fight_menu.continue_prompt): "CONTINUE BATTLE?" and a space, YES from column 17 (DOSBox,
+		# Combat 211: a key during the QUICK fight, lab combat211/zz1.png, NO lit).
+		var cp := String(_fight_menu().get("continue_prompt", "CONTINUE BATTLE:"))
+		g.text(0, 24, cp, MAGENTA)
+		g.menu_line(24, ["YES", "NO"], cp.length() + (1 if cp.ends_with("?") else 0), _lit(["YES", "NO"]))
 	elif _combat != null and _result != 0 and not _drain_notes.is_empty():
 		g.text(0, 24, String(_drain_notes[0]), GameScreen.YELLOW)     # QoL DRAIN REMINDER
 	elif _combat != null and _result != 0 and not (paced() and _event_fight and _result in [1, 2]):
@@ -1975,7 +1978,9 @@ func _advance() -> void:
 	if i == Combat.ASK_CONTINUE:
 		_asking_continue = true
 		_pick = 1     # the YES / NO question 0x2D9A0 lights NO (0x2D9B9)
-		_on_message("CONTINUE BATTLE: YES NO")
+		if not _fight_menu().has("continue_prompt"):
+			_on_message("CONTINUE BATTLE: YES NO")
+		# (Death Knights: the panel keeps the figure, no line there; lab combat211/zz1.png.)
 		_refresh()
 		return
 	if i < 0:
