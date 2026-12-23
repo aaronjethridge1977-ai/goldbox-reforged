@@ -14697,6 +14697,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 526 (2026-12-23): the party READY again, the give list, two wandering fights; stopped at the context line
+
+- **Run `player_527` (the lab's run folder), 17:13 - 17:45, unattended; stopped at the context line** before step 3 (the heart key).
+- **READY in the game** (VIEW checked): SIR Long Sword +4 + Shield +3 (AC -9), AXEL Long Sword +4 + Shield +2 (-7), BOO Flail +4
+  + Shield +2 (-5; the Mace +2 and the Staff Sling +3 carried), BAND Shield +2 (Talhook's) in place of the +1 and the Necklace
+  of Missiles (-5), SELIAS the Gauntlets of Ogre Power (STR 18(00)). `dqsheet.py fix` identified Selias' four and gave the
+  Gauntlets and the Remove Curse scroll; `dqitem.py give --known` the Lead's list: Flail +4 (BOO), **the Necklace to BAND, not
+  LUNA (LUNA carries 16 items: refused)**, Shield +2 and the Staff of Striking (BAND, carried: the Mace of Disruption stays in
+  hand for the undead), Scimitar +3 (SELIAS: **the game won't READY it for him**: carried).
+- **SCRIBE:** LUNA Remove Curse (done). MOONSHINE's Power Word Kill: SCRIBE marked and kept, but the scroll is still there
+  (not learnt: open; LUNA now has room for it by a trade).
+- **Two rests broken by wandering fights** at 24,25: (1) 6 ENORMOUS SPIDERs + 3 DISIR + 5 GREATER DISIR: two Fireballs won most
+  of it, but **a spider killed BOO** (poison): a cleric's death, reloaded slot I; (2) **3 PURPLE WORMs**: Hold Monsters
+  UNAFFECTED on all three; MOONSHINE + LUNA Fireball on 33,19 (two worms clear of ours), melee: **won, nobody down, 2682 XP
+  each, no treasure.** The mages still have their Magic Missiles unlearnt (the rest never finished): **rest first**.
+- Lab: `dq/local/dqcamp7.py` (dqcamp with lit_member fixed: the camp list's HP column is always cyan, so the shared one
+  always "lit" SIR and could not light anyone; board, to coach), `dq/local/floop7.py N [--mage SPELL|stop] [--guard]` (the
+  easy-fight loop by foe id; 2x1 / 2x2 foes' squares counted; `stop` hands a mage's turn back; `--guard`: out of reach =
+  GUARD, SELIAS END). `stepto.py` now parses 2x1 foes too (its distance still uses one square). Fireball's aim needs an
+  occupied square (an empty one shows no TARGET).
+- Slot **I = `dq/saves/tombs527_worms`** (24,25 W, camp, after the worms). DOSBox :96 **pid 29923** (restarted on the reload).
+  No difference from the original; no code change.
+- Next: rest (MMs, BOO's and BAND's spells) in camp; then the heart key (README 525's step: 13,11 -> 13,12 -> 14,12, YES ->
+  0,13; 6,22 face N, SEARCH on, the chest); flag 44; the door 3,17 N.
+
 ## Player 525 (2026-12-23): the way to the heart key; T2 (Selias' old gang) won
 
 - **Run `player_526` (the lab's run folder), 16:31 - 17:05, unattended; stopped at the context line**; DOSBox :96 pid 3769267 (not restarted).
