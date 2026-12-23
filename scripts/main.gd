@@ -4034,8 +4034,11 @@ func _after_vm() -> void:
 				_show()
 				return
 			_by_new_ecl = true
-			if _step_off_map and _pending_move >= 0 and not _vm.on_overland and _vm.place_blank.is_empty():
-				_place_left_text = _place_line()     # chat 119: kept on the new area's square (see _place_left)
+			if (_step_off_map or GameData.game().get("on_move_new_ecl_keeps_line", false)) and _pending_move >= 0 \
+					and not _vm.on_overland and _vm.place_blank.is_empty():
+				# chat 119: kept on the new area's square (see _place_left). Silver Blades (game.json
+				# on_move_new_ecl_keeps_line, main chat 286): any step whose on-move leaves the block keeps it.
+				_place_left_text = _place_line()
 			elif _vm.box_line_kept != "":
 				_place_left_text = _vm.box_line_kept  # main chat 206: Curse's CLEAR_BOX line (EclVM.box_line)
 			_step_off_map = false
