@@ -279,6 +279,16 @@ func open_event(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 	open_two = false
 	_load_monsters()
 	_start_fight(dev_seed, false)
+	var lead_rule: Dictionary = GameData.game().get("leadership", {})
+	if not lead_rule.is_empty():
+		# Death Knights: the leaders take their followers before the field shows (Combat.leadership); the page waits for a
+		# key (shown wherever there is a screen, a lab's typed keys too).
+		var lead := _combat.leadership(lead_rule)
+		if not lead.is_empty() and DisplayServer.get_name() != "headless":
+			_lead_page = lead
+			_refresh()
+			await _lead_key
+			_lead_page = []
 	if dev_win_if.is_valid() and dev_win_if.call(rows):
 		dev_auto_win = true
 	if dev_flee and DevShortcuts.allowed():
@@ -606,6 +616,9 @@ func _draw_original(field: Image) -> void:
 	if dev_view:
 		return
 	var g := _scr
+	if not _lead_page.is_empty():
+		_draw_lead_page(g)
+		return
 	g.combat_frame = true            # Curse's own combat frame glyphs (GameScreen._frame_tile; main chat 184)
 	# The original's combat screen is dark grey throughout (its palette swaps black and grey); Silver Blades' black.
 	g.img.fill(GameScreen.EGA[8] if CombatArt.swaps() else GameScreen.EGA[0])
@@ -819,6 +832,30 @@ func _draw_original(field: Image) -> void:
 	g.update()
 
 
+## Death Knights' leadership page (Combat Chat 211; GAME.OVR 0x23903-0x239C6): the screen cleared to its outer frame,
+## "  Using leadership ability" from column 1 of row 1 in light magenta, "<leader> leads <follower>." on row 3 in white
+## (both in the window 1,1-38,22), then PRESS BUTTON OR ENTER TO CONTINUE on row 24 in light magenta (0x4E4:0x96A with
+## colour 13) until a key. DOSBox: the Coach's B, ECL1.16's fight, lab combat211 s10.png.
+func _draw_lead_page(g: GameScreen) -> void:
+	g.combat_frame = false
+	var was := g.transparent_tiles
+	g.transparent_tiles = false
+	g.clear()
+	for c in 40:
+		g.tile(c, 0, 22)
+		g.tile(c, 23, 22)
+	for r in range(1, 23):
+		g.tile(0, r, 21)
+		g.tile(39, r, 21)
+	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]:
+		g.tile(p.x, p.y, 20)
+	g.transparent_tiles = was
+	g.text(1, 1, "  USING LEADERSHIP ABILITY", MAGENTA)
+	g.text(1, 3, "%s LEADS %s." % [_lead_page[0], _lead_page[1]], GameScreen.WHITE)
+	g.text(0, 24, EclScript.press_text(), MAGENTA)
+	g.update()
+
+
 ## Opponents that aren't monster records (the arena's copy of the duelist).
 var _extra_monsters: Array[PartyMember] = []
 
@@ -910,8 +947,13 @@ func _place() -> void:
 	var allies: Array[PartyMember] = []
 	var foes: Array[PartyMember] = []
 	var foe_pictures: Array = []
+	# Death Knights (game.json monster_side "record"; Combat Chat 211): a monster's side is its record's hostile byte
+	# (DKK 0xC9, the engine's 0x10E): MON1CHA 64's SOLAMNIC KNIGHT holds 0 and stands with the party (DOSBox, the
+	# Coach's B, ECL1.16's fight: four knights beside the party, lab combat211 f1.png).
+	var by_record := String(GameData.game().get("monster_side", "")) == "record"
 	for i in _monsters.size():
-		if _monsters[i].script_team == 0x80:
+		if _monsters[i].script_team == 0x80 or (by_record and _monsters[i].is_monster and _monsters[i].raw.size() > 0x10E \
+				and _monsters[i].raw[0x10E] == 0):
 			allies.append(_monsters[i])
 		else:
 			foes.append(_monsters[i])
@@ -3025,6 +3067,9 @@ func _on_item_used(it: GameItem) -> void:
 ## the burst, BAKSHI / IS KILLED, BAKSHI'S ITEMS). Ours said the line on the sheet's row.
 var _bare := false
 var _opening := false                # the fight's start lines (P135): no panel, no box, row 24 empty
+## Death Knights' leadership page ([leader, follower] while it shows; Combat.leadership) and the key that ends it.
+var _lead_page: Array = []
+signal _lead_key
 
 
 func _on_ready_hurt(words: String, past: int) -> void:
@@ -3600,6 +3645,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key := (event as InputEventKey).keycode if event is InputEventKey else KEY_NONE
 	if _sheet != null and _sheet.visible:
+		return
+	if not _lead_page.is_empty():
+		get_viewport().set_input_as_handled()
+		if event.is_action("ui_accept") or key in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] or event is InputEventMouseButton:
+			_lead_key.emit()
 		return
 	if _bare:
 		# A READY's damage on the fight's screen: no key is read; one typed waits for the item list (the get-key's drain).
