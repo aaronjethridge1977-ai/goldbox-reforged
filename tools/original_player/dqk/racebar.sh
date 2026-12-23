@@ -7,7 +7,7 @@ run() { n=$1; shift; echo "== $n"; python3 $R "$@" | grep VERDICT; }
 run "HELP BIRD plan" $S/hb_door_fixed.json $S/hb_mound.jsonx2 $S/hb_snake.jsonx3
 run "HELP BIRD melee" $S/hb_door_fixed.json $S/hb_mound.jsonx2 $S/hb_snake.jsonx3 --no-spells
 run "L3 web" $P/p500/saves/dq_E_L2_500/SAVGAME.QSV whisper_spiderx12 --no-area
-run "L3 horde" $P/p501/saves/dq_H_L3rested501/SAVGAMH.QSV enormous_spiderx9 huge_batx9 --no-area
+run "L3 horde" $P/p501/saves/dq_H_L3healed501/SAVGAMH.QSV enormous_spiderx9 huge_batx9 --no-area
 run "L6" $P/p502/saves/dq_G_L6arr502/SAVGAMG.QSV ettinx4 42x5
 run "L7" $P/p503/saves/dq_F_L7war_door503/SAVGAMF.QSV beholderx4 umber_hulkx4 gorgonx4
 run "L8" $P/p505/saves/dq_G_L8fire_door505/SAVGAMG.QSV fire_elementalx15 --area 1
