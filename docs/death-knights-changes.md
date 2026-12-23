@@ -256,6 +256,36 @@ camp has SAVE VIEW MAGIC REST ALTER FIX EXIT (o_x1); ours has no FIX for Death K
 and Silver Blades' rules; DKK's to read from GAME.OVR, Pools' camp.pas the nearest). (3) Kalaman's commander (event 24,
 'GONE TO VINGAARD', at 1,4 by the map) not reached yet.
 
+**Kalaman to its commander, the night sky, camp FIX (Combat 216, lab combat216; the original on :90, a new original
+save A at Kalaman 2,3 E after the pavilion fight, the old A in combat216/bak; ours on combat216/dkgameF with
+`dkwinF.sh`, slots F and A):** from slot F (6,13 N) by geo32's walls and doors (pass32.txt: door kind 1 passable; the
+stalls' doors ask CUT THROUGH?, 0x8228) to 1,4: 4,8's merchant (YES NO, NO: 'COME AGAIN SOON.'), **2,3's 'DREAM
+PAVILION.'** (event 22, 0x8DBE: once, 0x4C4D bit 2; SUDDENLY, MEN CHANGE FORM! and a fight, LOAD_MON 33 x 7: SIVAKs;
+the original's QUICK won it with three left at 0 HP, then A CRY TO THE WEST! in move mode), and **1,4's event 24**
+(0x8F5B: 'GONE TO VINGAARD' only while 0x4C4C > 2 by the compare; here 0x4C4C 1, so AIDES POINT SOUTH AND SHOUT,
+'THEY TOOK HIM!', 0x4C08 1 (the bazaar's alarm), 0x4C0E 2 into the wall table: AHEAD THE FABRIC WALL IS SLASHED
+OPEN.). Every page compared equal outside the lit member (below), the clock (the original's run 4 minutes ahead,
+then its fight's 25) and the HP (ours' fight won by autowin). **Two fixes:** (1) **Left / Right move a script menu's
+light** (game.json menus arrows_move_word; Pools' menucore.pas MenuHorizontal, read only): CUT THROUGH? YES NO,
+Right lit NO and Enter took NO in the original (f/d0, f/e0, f/e1); ours kept YES and cut through. (2) **The night
+sky from hour 14** (backdrop night_block 1, night_from_hour 14; Pools' view3d.pas DrawBackdrop takes its other sky
+from clock[3] >= 14): the clouds at 13:41 (f/k0), the 88x44 dark sky over the day picture's top at 14:06 and 14:08
+(f/l4, f/m2); ours' 1,3 and 1,4 frames pixel-equal after. **Camp FIX** (camp_rest fix silverblades; the slots from
+.WIZ, spells_file slots_at 0xBC, four lists of eight): at 2,3 the rest was interrupted at 25 minutes ('GO TO AN
+INN!', the on-rest script's chance, 0x80F4; nobody healed, back to the walking menu); at 6,11 (an event-32 square: no
+interruption set) 14:49 -> 01:04 and again 01:04 -> 11:19 (f/Y3, f/Z1), 615 minutes = Silver's 360 + 15 x 5 first-
+level + 60 x 3 fourth-level cleric slots (BAND AIDA, the only OKAY cleric), the pool spent in party order (SIR LOIN
+0 -> 94, AXEL 0 -> 22; then AXEL -> 100, BAND AIDA 3 -> 63), FIX lit after; ours the same 615 minutes and order.
+**Open:** (1) **the lit member at Kalaman's PRESS** (a fifth look: DREAM PAVILION's PRESS has no figure up and the
+arrows still don't step, so the 'figure up' guess is out). Pools' MenuHorizontalCharacterSelect steps on an extended
+key only when the interface isn't the area map and zone inDungeon is 1; the original's bank has the clock at ECL
+0x4BC6 (found by its value), so Pools' inDungeon would sit at 0x4BE3 (0 in Kalaman), but poking it 1, and each of
+0x4BD0-0x4BFF that read 0, didn't make Down step at the waiting PRESS (lab epoke.py): the cell or the interface byte
+is elsewhere (DS), GAME.OVR still to read. Pools' SelectPrevNextChar skips no one (so the three at 0 HP don't explain
+it). (2) After the original's save the camp asks QUIT TO DOS YES NO with NO lit: Right lit YES and Enter quit (a lab
+lesson; ours' camp SAVE not compared there). (3) The bazaar's alarm (0x4C08 1, 'AT LEFT THE FABRIC WALL IS SLASHED
+OPEN.' in the lanes) and the way south after the kidnappers: the next step.
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
