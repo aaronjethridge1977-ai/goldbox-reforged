@@ -95,3 +95,26 @@ Also Coach 37: effect id 8 = PROTECTION FROM EVIL (BAND's, on SIR: duration 42; 
 duration-0 / strength-255 entries (95, 147, 150, 200) are standing ones, unnamed. The view's upper-left square is two
 words at PSP+0x42EA4 / +0x42EA6 (found by the view moving from 21,10 to 21,9). Walls: a lead only (docstring): a
 stride-50 grid of tile ids at PSP+0x42FB0 matches two wall blocks but not the top-left stone nor rows 20+.
+
+**The permanent lab and the walking and camping tools (Coach 38, 2026-12-23; checked in coach3 c38 on :94).** One lab
+for every Player run, `~/gbr/player_lab/dq/` (layout and the tools' short names: `lab/README.md`, installed there);
+`install.sh` (the Lead, between runs) copies these tools to `~/gbr/player_lab/shared/dqk/` and lays out the lab;
+`install.sh --migrate last` copies the last pN lab's saves and notes once.
+- `dq/start.sh SLOT` (`dqstart.py`): boots DOSBox on the lab's display (any DOSBox already on it is stopped), loads
+  the slot, answers the journal word from the screen text (dqtext reads the box exactly, the game's misspelt
+  DIETIES too; no tesseract) and prints `dqwalk.py where`. 10 s from a cold DOSBox to walking; 8 boots, 8 words
+  taken (Deities, Initiative, Magic, Other Attributes x2, THAC0 x3, Ability Scores).
+- `dqwalk.py where | go X Y | steps MOVES | route X Y | map`: the square and facing from memory (PSP+0x3EDD0: x, y,
+  facing 0/2/4/6; the save's 1024-1026 are its copy), the loaded map by matching GEO.GLB's blocks in RAM
+  (PSP+0x57C10); routes by BFS on GEO.GLB's walls and doors, avoiding the events of `dqwalk.json` (block 5:
+  Player 502's pits, stairs, lairs, teleporters); per step, PRESS RETURN texts pressed through, a menu or a fight
+  stops it (exit 3), a wall (4), a move off the route (5). Seen: Naulidis 16,18 -> 5,13 (20 steps, 24 s, texts
+  printed), back, and S from 16,18 = MOVED to 9,19 (event 60); Luminari's ARCH menu at 1,6 stopped it.
+- `dqcamp.py party | fix | rest | memorize WHO SPELL*N | spells [WHO] | save SLOT NAME | leave` (`--walk`): seen:
+  FIX heals in one press (SIR 20/123, AXEL 30/127, LUNA 10/57 set in RAM: all full, 2 s); a spell cast in camp is
+  queued again (MEMORIZE shows *CURE LIGHT WOUNDS; SPELLS OK? KEEP / EXIT drops it); memorize BAND BLESS then rest
+  (REST TIME 00:04:15 offered) gave BLESS (3); a spell with no free slot = exit 6; spells reads CAST's list to the
+  end (it scrolls, and wraps); save checks the slot's file changed and copies it to `dq/saves/NAME` + `index.tsv`.
+- Paths: the tools take `DQ_ROOT` (the game), `DQ_LAB`, `DQ_CONF`, `DISPLAY`; qgeo, wmap, glbecl, mon and fonread
+  no longer name a pN lab (qgeo takes Player 500's `AVOID`). `jw.py` and `go.py` (:97, p470) are kept as history:
+  `dqstart.py` and `dqwalk.py` replace them.

@@ -5,7 +5,7 @@ Limits: ecl.py's opcode table is Curse's; DQK's differs (unknown opcodes 0x82, 0
 LOAD_MON prints as SPRITE_START), so listings are partial and `list` stops on some blocks; `dis` on block 3 (Palanthas
 and Caergoth) decodes the on-move and the dragons' event. Variables print as [ADDR]: the save byte is ADDR - 1 (dqedit --var)."""
 import struct, sys
-import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+import os; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')]	# installed: ecl.py and dax.py beside it
 import ecl
 def read_glb(p):
 	d = open(p, 'rb').read(); first = struct.unpack_from('<I', d, 0x14)[0]

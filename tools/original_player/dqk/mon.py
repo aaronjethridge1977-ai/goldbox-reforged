@@ -2,7 +2,7 @@
 """mon.py ID...: DQK MONCHA.GLB monster record ID (1-based) decoded (4-byte header, then RLE: n<128 copy n+1, else
 repeat the next byte 256-n times). Player 489."""
 import struct,sys
-d=open('/home/aaron/gbr/player_lab/dqroot/DISK2/MONCHA.GLB','rb').read()
+d=open(__import__('os').environ.get('DQ_ROOT', __import__('os').path.expanduser('~/gbr/player_lab/dqroot')) + '/DISK2/MONCHA.GLB','rb').read()
 n=struct.unpack_from('<H',d,8)[0]
 offs=[struct.unpack_from('<I',d,0x14+4*i)[0] for i in range(n)]+[len(d)]
 def dec(b):

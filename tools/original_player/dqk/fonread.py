@@ -3,7 +3,7 @@
 (96 glyphs x 12 bytes from ASCII 32, 8 px wide). colour 'magenta' (default) or 'any' (any bright pixel)."""
 import sys
 from PIL import Image
-F = open('/home/aaron/gbr/player_lab/dqroot/DISK1/GAME.FON', 'rb').read()
+F = open(__import__('os').environ.get('DQ_ROOT', __import__('os').path.expanduser('~/gbr/player_lab/dqroot')) + '/DISK1/GAME.FON', 'rb').read()
 def glyph(ch):
 	b = F[(ord(ch) - 32) * 12:(ord(ch) - 32) * 12 + 12]
 	pts = [(x, y) for y in range(12) for x in range(8) if b[y] & (0x80 >> x)]
