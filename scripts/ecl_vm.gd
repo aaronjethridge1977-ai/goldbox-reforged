@@ -1922,7 +1922,7 @@ func _note(message: String) -> void:
 
 ## Opcodes with no visible effect here yet (sprites, sound, party checks...).
 const QUIET := [
-	"SOUND", "UNUSED_1F", "UNUSED_42", "UNKNOWN_44", "UNKNOWN_48",
+	"SOUND", "PLAY_SOUND", "UNUSED_1F", "UNUSED_42", "UNKNOWN_44", "UNKNOWN_48",
 	"UNKNOWN_49", "UNKNOWN_4A", "UNKNOWN_4B", "FOR_START", "FOR_REPEAT", "PICTURE2"]
 
 

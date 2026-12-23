@@ -67,8 +67,13 @@ static func build_set(game_path: String, id: int) -> WallSet:
 
 ## The WALLDEF file number holding block `id` (1-9), 0 if none.
 static func set_file(game_path: String, id: int) -> int:
+	if id <= 0:
+		return 0
 	for n in range(1, 10):
-		var walldef := DaxFile.open(game_path.path_join("WALLDEF%d.DAX" % n))
+		var path := game_path.path_join("WALLDEF%d.DAX" % n)
+		if not FileAccess.file_exists(path):
+			break
+		var walldef := DaxFile.open(path)
 		if walldef != null and walldef.blocks.has(id):
 			return n
 	return 0

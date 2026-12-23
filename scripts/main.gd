@@ -2615,6 +2615,9 @@ func load_original_save(letter: String) -> bool:
 	_vm.prev_ifc = s[pos_at + 6]
 	if GameData.save_offset("wall_set_at", -1) >= 0:
 		_vm.wall_set = s[GameData.save_offset("wall_set_at", -1)]     # Death Knights' loaded wall set (Combat Chat 210)
+		if _vm.wall_set == 0:
+			# None loaded (a save made at the party menu, the Coach's B): the new game's (BEGIN ADVENTURING loads it).
+			_vm.wall_set = int(GameData.game().get("new_game", {}).get("wall_set", 0))
 	_vm.ifc_state = 4 if view_3d else 3
 	var walls_at := GameData.save_offset("wall_sets", -1)
 	_no_map = false
@@ -5168,6 +5171,8 @@ func _ensure_area_script() -> void:
 	if bool(GameData.game().get("map_127_none", false)) and _vm.ecl != null and _vm.area_map.size() == 3 \
 			and int(_vm.area_map[0]) == 127:
 		return     # Champions (main chat 269): the running block loaded no map (its outposts, the overland)
+	if bool(GameData.game().get("maps_by_load_files", false)) and _vm.ecl != null and _vm.area_map.is_empty():
+		return     # Death Knights (Combat Chat 210): no map until the running block's LOAD_FILES names one
 
 	_vm_map = _map_index
 	var e: Dictionary = _maps[_map_index]

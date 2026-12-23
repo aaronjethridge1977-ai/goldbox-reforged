@@ -562,6 +562,11 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 func overland_top(pic: Image, cursor: Vector2i, shown: bool) -> void:
 	img.fill_rect(Rect2i(0, 0, W, 17 * 8), EGA[0])
 	_zones.clear()
+	# The frame cells under the picture are gone (Death Knights' joints: column 16 plain bar on rows 0 and 16, DOSBox
+	# Combat 210 cap/b4, the death dragon).
+	for cell in _fixed_cells.keys():
+		if cell.y <= 16:
+			_fixed_cells.erase(cell)
 	for c in 40:
 		tile(c, 0, 22)
 		tile(c, 16, 22)

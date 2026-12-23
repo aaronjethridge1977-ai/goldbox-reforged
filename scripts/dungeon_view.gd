@@ -340,7 +340,7 @@ static func load_sky(game_path: String) -> Array:
 	_sky_for = game_path
 	_sky_cache = []
 	var cfg: Dictionary = GameData.game().get("backdrop", {})
-	if cfg.is_empty():
+	if cfg.is_empty() or bool(cfg.get("krynn_back", false)):
 		return _sky_cache
 	var dax := DaxFile.open(game_path.path_join(String(cfg.get("file", "SKY")) + ".DAX"))
 	if dax == null:
