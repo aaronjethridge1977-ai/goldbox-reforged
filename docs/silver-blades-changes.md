@@ -1701,6 +1701,24 @@ the fights).
 The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The parlay's answers (8D15: the mage's warning or the
 fight) not taken. The other keys still wait on their own sightings.
 
+## 44. A fourth of Combat 183's 'as Curse' keys seen: pic_load_blanks_bottom (main chat 291, 2026-12-23)
+
+Lab `data/c291/st291` (README.txt). No new DOSBox run: chat 289's film of the original's new game (`data/c290/st289/ng`,
+speed 9) already holds the moment.
+
+1. **pic_load_blanks_bottom true** (*seen*): the original, 3,5 N to 3,4 (ECL1.16 8FDA: PICTURE 80, the innkeeper, then
+   PRINT_CLEAR 'WELCOME BACK. ...'), filmed by st289/typefilm.py (`ng/fs7.log`): row 24 reads EXIT (MOVE) at 0.00 s,
+   LOADING...PLEASE WAIT at 0.16 s, **blank** from 0.23 s to 0.67 s while the page types (15 -> 71 letters), then PRESS
+   <ENTER>/<RETURN> TO CONTINUE at 0.75 s. As Curse's (*code*: Talonius' Silver Blades portrait.pas LoadAnimation,
+   read only, via Combat 183's keys42). Ours' Silver (Pool's default) kept EXIT lit through the page: ours from save D
+   (st278's town keys to 3,5, then up) filmed from outside by `film_ours.sh` (ffmpeg x11grab, 30 fps; the keys' replay
+   waits for idle, so a `shot=` can't fall mid-page): `ours1/fr/f0255.png` EXIT with BEEN SU typed. Content: game.json
+   `pic_load_blanks_bottom` true. After: `ours2/fr/f0188-0191` row 24 blank while the page types, then PRESS
+   <ENTER>/<RETURN> TO CONTINUE (`tb.py`: text-box and row-24 lit pixels per frame).
+2. The 0.1 s LOADING...PLEASE WAIT itself isn't drawn (ours loads at once, as ours' Curse): known-differences.md.
+
+The other keys still wait on their own sightings.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
