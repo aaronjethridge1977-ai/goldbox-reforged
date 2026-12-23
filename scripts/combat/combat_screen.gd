@@ -69,6 +69,9 @@ var curse_wild := -1
 ## ahead, and 0x7955 with 0x49E6 at 0 sets 0x6DC1 to 2 and gives 2: the fight starts at 2
 ## whatever the event's own maximum and advances (8:27's kobolds, main's ready check).
 var open_two := false
+## Set by main before a scripted fight: ECL 0x49F3 above 0 (the Pools engine's river on the wilderness field; PoolsWild).
+var wild_river := false
+var _pools_wild := false    # this fight's field is PoolsWild's (open_two as the fight opens, the game's pools_wild)
 var anti_magic := false                  # set by main before a fight: ECL 0x49E5 above 0 (the shell)
 var _surprise := 0          # the script's ambush flag
 var _px := 0
@@ -274,6 +277,7 @@ func open_event(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 	_surprise = surprise
 	_encounters = [{"monsters": rows, "text": ""}]
 	_enc_index = 0
+	_pools_wild = open_two and PoolsWild.active()
 	var open_ahead := Placement.encounter_distance(_field, px, py, facing, 2)
 	_distance = 2 if open_two else maxi(mini(open_ahead, max_distance) - advances, 0)
 	open_two = false
@@ -1092,8 +1096,14 @@ func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
 		clutter_rng.seed = seed_value
 	else:
 		clutter_rng.randomize()
-	var dungeon := curse_wild < 0 and wild.is_empty()
-	if curse_wild >= 0:
+	var dungeon := curse_wild < 0 and wild.is_empty() and not _pools_wild
+	if _pools_wild:
+		# Death Knights' wilderness field (PoolsWild; GAME.OVR 0xCE4B: WILDCOM's set while ECL 0x49E6 is 0).
+		if PoolsWild.build(_field, _game_path, wild_river, func(n: int) -> int:
+				return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n)):
+			_art = CombatArt.load_set(_game_path, true)
+		_pools_wild = false
+	elif curse_wild >= 0:
 		# Curse's overland field (main chat 192): built where the original builds the arena, before the places.
 		if CurseWild.build(_field, _game_path, curse_wild, func(n: int) -> int:
 				return TpDice.random(n, "wild field") + 1 if TpDice.on else clutter_rng.randi_range(1, n)):
