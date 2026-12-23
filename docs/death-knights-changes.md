@@ -143,6 +143,42 @@ o_alt.png; ours' not compared); the names' level-up colour
 after a fight (the original's magenta: CanLevelUp after AwardExperience; DKK's level tables not in ours); the place
 line drawn before the view on a step (the original; ours after); the text after the results page typing with LOADING
 before its PRESS (ours shows PRESS at once).
+**The outpost (Combat 213, lab combat213; the original on :90 from the commander's talk):** **the cemetery duty**
+(10,8 down the keep to 6,9: 8,7 descends with no question, the story kept by 4C1B; 11,6 E on the lower story 'THE TOWN
+IS SEALED.'; the spiral stairs at 8,7 W GO UP?, 12,3 W STAIRS. GO DOWN INTO THE TOWN?): the priest's pages (PIC 85),
+the scripted walk 6,9 to 11,5 W by the path table (9D83: a facing per stretch, CALL 0xC01E per square, the clock
+kept), THE TOWN CEMETERY., SOLEMNLY ... AT LAST IT IS DONE., THE OTHERS WHEEL THE CARTS AWAY (4C2D 1 to 3): every frame
+equal outside the party panel and the clock (film/fun.mkv; ours f1-f4). **The barracks** (6,10 from 7,10: BARRACKS.,
+NO ONE IS HERE.), **the inn** (6,4 entered through 6,3's wall 1: THE INNKEEP GREETS YOU. 'FOR YOU, OUR BEST ROOM. TO
+THE LEFT.'; 7,4 A NICE ROOM.; out through the wrong wall 'GODS SPEED YOU BACK.', the walking keys ignored at its
+PRESS): equal. **The weapons store** (5,6 from 5,7; SHOP 0x3C, GAME.OVR 0x30EF: shop n's first index, count and ITEM0
+ids in START.EXE's data segment, DS:0 at file 0xB9AB, `shop_tables`; each item the list's head, so BANDED MAIL first,
+4 DARTS last; the list in memory holds price 1 where ITEM0 has 0; a count over 1 multiplies the price, `price_by_count`
+(GAME.OVR 0x637E, 0x6743); scale 16 the base price, `scale_16_base`; PERSONAL FUNDS / POOLED FUNDS on rows 20-21,
+`funds_lines`; ITEMS : BUY EXIT, `items_prompt`; E from the list keeps BUY lit, `list_exit_keeps_lit`): LONG SWORD
+bought for 7 (1410 to 1403), 4 DARTS for 4 (1399), every list frame pixel-equal (o_s1-o_s8). Ours had said
+unhandled SHOP. **The bar** (5,9 from 5,10: THE BAR IS CROWDED. HAVE A DRINK?, YOU DRINK., NOW WHAT DO YOU DO with TALK
+DRINK LEAVE): MENU_HORIZONTAL_BOX (0x31) adds START.EXE's "what do you do" (0xE1B8, `menu_box_prompt`); TALK before
+the patrol (4C2D < 5) asks again; LEAVE 'GODS SPEED YOU BACK.' at 5,10. **The bank** (7,5 from 7,6: THE BANK. NEED
+MONEY SERVICES?, YES: NEW_ECL 35, whose init with 4CF8 = 1 sets 0x4D00 and runs COMBAT: the vault; EXIT goes NEW_ECL
+36 and the bank's question again): BANK OF GARGATH on row 15 (START.EXE 0xE297), VIEW TAKE POOL MONEY ITEMS EXIT,
+MONEY's coin list in the text window (SELECT TYPE OF COIN SELECT EXIT, HOW MUCH STEEL WILL YOU DEPOSIT?), ITEMS the
+item page with DEPOSIT; the slot's VAULTB.DAT (three 32-bit coin totals: 7500 steel), TMPVAULT.DAT after (75 bytes:
+7600 and the STAFF SLING's 63 bytes); `vault` coins, item_size, temp_file, deposit_words, caption; `coin_menu`.
+0x4CF8 isn't written by any script: the engine sets it in a loop over the members (GAME.OVR 0x5E2D-0x5E53), so far
+seen 0 in slot B and 1 after the original's opening fight (LUNA TICK fell there; ours' autowin felled no one, so ours
+took the deposit script ECL1.35 0x8028 WE WILL STORE MONEY ... until the lab poked the save's byte 0x1F9). The rule
+behind it is open. **The PRESS prompt and the lit member:** at a script's PRESS BUTTON OR ENTER TO CONTINUE (and,
+by Pools of Darkness' EclHMenu, its menus) Up lights the member before, Down the next, the prompt kept; Right does
+nothing; YES NO leaves the light (o_u1-o_u8: A PLAIN HOME. BOO BEGONE, Up BAND AIDA, Up AXEL GREASE, Down, Down;
+`press_steps_member`). Ours had lit the first member.
+Next on the path: the patrol (PICK A DUTY's PATROL, 4C2D 3), Ayn Rampike. An item's DEPOSIT shows no
+line: the item goes at once and the light moves to the item above (film/dep.mkv at 20 fps, frame 31, and o_v7;
+`vault.deposit_note` false). The items page puts the names at column 6 ( YES PLATE MAIL +1; o_bk4, and again
+o_v8b after the vault; `menus.item_name_col`), Pool's at 7. TMPVAULT.DAT after the STAFF SLING's deposit: 75
+bytes as the original's, coins and item fields equal; the name buffer (bytes 0-0x29: the original writes 0x0C "Staff
+Sling " over the old text, ours keeps the save's 0x11 " No  Staff Sling") and bytes 0x2A-0x2D (the original 08 00 13
+58, ours the save's 13 E5 71 0D) differ: scratch (the name is built again on reading), not changed. Still open here: the vault's TAKE and POOL not compared; the ALTER words.
 Not yet: writing a .PTY (ours refuses to save rather than write Pool's layout), SKYGRND 1 (night sky: when), the
 can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the foes' turns and pictures compared
 (they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), LOAD_WALLS'
