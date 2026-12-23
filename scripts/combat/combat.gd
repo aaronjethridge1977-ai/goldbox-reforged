@@ -189,6 +189,45 @@ func _setup_figure(c: Dictionary, body := false) -> void:
 		c["reserve"] = true
 
 
+## Death Knights' leadership (game.json "leadership"; Combat Chat 211: DKK's GAME.OVR 0x237DE, the first call of the
+## fight routine 0x8BF5, before the field is set up). First every figure's quick byte as the fight starts: a hostile
+## one's set, a friendly one's set only for a computer-run record (npc 128+, engine 0x84), so a member left on QUICK
+## is the player's again. Then each leader in the figure list (friendly, not computer-run, status OKAY, a knight's
+## level above 0 in the game's record) tries each follower (friendly, computer-run, still quick, status OKAY, INT over
+## 3) in list order: led when the order's chance (by the record's knighthood byte: 1 20, 2 40, 3 80; the original
+## leaves another value unset) + 5 per CHA point over 13 beats 1d100 (0x23734); a led follower is no longer quick,
+## so the player runs it. Returns [leader, follower] of the first lead (the only one the original names), or [].
+func leadership(rule: Dictionary) -> Array:
+	var order_at := String(rule.get("order", "0x22")).hex_to_int()
+	var level_at := String(rule.get("knight_level", "0x4C")).hex_to_int()
+	var chances: Array = rule.get("chance", [0, 20, 40, 80])
+	for c in combatants:
+		var m: PartyMember = c.who
+		c["quick"] = c.team != 0 or (m.raw.size() > 0x84 and m.raw[0x84] >= 128)
+		set_record_quick(m, false)
+	var first := []
+	for l in combatants:
+		var lm: PartyMember = l.who
+		var g: PackedByteArray = lm.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		if l.team != 0 or l.quick or lm.status != 0 or g.size() <= maxi(order_at, level_at) \
+				or (g[level_at] ^ 0x80) - 0x80 <= 0:
+			continue
+		var order: int = g[order_at]
+		var chance: int = int(chances[order]) if order < chances.size() else 0
+		if lm.stats.size() > 5 and lm.stats[5] > 13:
+			chance += (lm.stats[5] - 13) * 5
+		for f in combatants:
+			var fm: PartyMember = f.who
+			if f.team != 0 or not f.quick or fm.raw.size() <= 0x84 or fm.raw[0x84] < 128 or fm.status != 0 \
+					or fm.stats.size() < 2 or fm.stats[1] <= 3:
+				continue
+			if chance > roll(1, 100, "leadership"):
+				if first.is_empty():
+					first = [lm.name, fm.name]
+				f.quick = false
+	return first
+
+
 func roll(count: int, size: int, why: String) -> int:
 	var total := 0
 	for i in count:
