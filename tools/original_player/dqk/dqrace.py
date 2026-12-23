@@ -19,15 +19,19 @@ What it counts (expected values, a round at a time; no dice rolled):
   (3d10), Cone of Cold (level d4 + level), Delayed Blast Fireball (level d6 + level), Flame Strike (6d8, save half),
   Meteor Swarm (4 x 10d4 on the area); none on a target immune to its kind (fire, cold, electricity, spells, most
   magic). Control spells (Hold, Charm, Sleep, Snake Charm, Stinking Cloud, Slow, Fear) are listed, not counted.
-- **theirs:** each living monster's attacks x P(hit) against our front's average AC x the average damage; spell
-  casters and the record's specials are flagged (not counted: breath, gaze, drain, poison, rays, a caster's spells).
-- **losses:** their damage is split over our living front (the back once the front is down); a member at 0 gets a
-  cure from the clerics' memorized cures (a pool) if enough is left, which costs that cleric its next round, else is
-  down; save-or-die poison counts each hit against the member's own poison save; a beholder takes out half a member
-  a round (an assumption from L9 try 1). A member down stops fighting.
+- **theirs** (v2, Rematch 13): each living foe hits one member: our living front, the lowest AC first, until
+  REACH (8, the squares round a member) stand on him, then the next; the back once the front is down; damage is
+  attacks x P(hit) against that member's AC x the average damage. Spell casters and the record's specials are
+  flagged (not counted: breath, gaze, drain, poison, rays, a caster's spells).
+- **losses:** a member at 0 or under is down for the fight. **Cures are a cleric's round** from that cleric's own
+  memorized cures, at range 1 (a front cleric reaches the front, not the mages at the back): before our blows, a
+  cleric cures the member it reaches who would go down to what stands on him (the smallest cure that keeps him up,
+  else the biggest). Save-or-die poison counts each hit against the member hit, by his own poison save; a beholder
+  takes out half a member a round (an assumption from L9 try 1; rays aren't melee: the strongest front member).
+  A member down stops fighting.
 - **the focus:** melee and Magic Missiles go on the monster we kill fastest (HP over our damage to it); blasts on
   the group with the most living members they can hurt.
-Verdict: **should lose** if their side outlasts ours, two or more members go down, or our damage can't hurt one
+Verdict (with the round the first member goes down): **should lose** if their side outlasts ours, two or more members go down, or our damage can't hurt one
 of them; **should win** if they all die with nobody down, no other lethal special (death, stone, rays,
 drain, breath, a caster's blasts: flagged, not counted) outlives the first round, and a disabling one (hold,
 swallow, fear, confusion, charm) only if the race lasts a third of the rounds they'd need to kill us or less;
@@ -143,24 +147,67 @@ RAYS_LOST = 0.5   # members a beholder takes out a round (an assumption: four ra
                   # members gone in about four rounds, Rematch's beholders.md)
 
 
+REACH = 8   # foes that can stand next to one member (the eight squares round it); the rest go on the next target
+
+
+def targets(party):
+	"""Their targets in order: our living front, the lowest AC first (the nearest front member: the best armoured
+	stand in front), then the back once the front is down."""
+	up = [c for c in party if c['up']]
+	front = [c for c in up if c.get('front', True)]
+	return sorted(front or up, key=lambda c: (c['ac'], party.index(c)))
+
+
+def assign(ms, party):
+	"""Each living foe on one member: the first target until REACH foes stand round it, then the next."""
+	ts = targets(party); out = {}
+	for i, m in enumerate([m for m in ms if m['left'] > 0]):
+		if ts: out.setdefault(ts[min(i // REACH, len(ts) - 1)]['name'], []).append(m)
+	return out
+
+
+def incoming(foes, c):
+	return sum(a['n'] * p_hit(m['thac0'], c['ac']) * a['avg'] for m in foes for a in m['attacks'])
+
+
 def race(party, ms, area=3, spells=True, rounds=30):
-	"""Round by round with losses: their damage split over our living front (the back once the front is down); a
-	member at 0 is healed from the cure pool if it has enough (that cleric's next round goes on it), else lost;
-	save-or-die poison by each hit and the member's own poison save; beholders' rays as RAYS_LOST a round."""
+	"""Round by round (v2, Rematch 13): we act first. Each cleric with a cure left first looks at the members it can
+	reach (range 1: the front clerics reach the front, a back cleric the back) and cures the one who would go down
+	to what is set on him next round (the smallest cure that keeps him up, else the biggest), which is that cleric's
+	round. Then blasts, Magic Missiles and melee on the focus. Their round: each living foe hits one member (the
+	lowest-AC front member until REACH foes are on him, then the next); a member at 0 or under is down (no cure
+	brings him back in the fight). Save-or-die poison by the hits on each member and his own poison save; a
+	beholder's rays take RAYS_LOST of its target a round."""
 	for c in party:
-		c['now'] = float(c['hp']); c['up'] = True
+		c['now'] = float(c['hp']); c['up'] = True; c['_lost'] = 0.0
 	casts = {c['name']: sorted([s for s in c.get('spells', [])], key=lambda s: -(spell_dmg(s, c['level'], ms[0]) or (0, 0))[0])
 		for c in party} if spells else {c['name']: [] for c in party}
 	heal = sum(CURES.get(s, 0) for c in party for s in c.get('spells', [])) if spells else 0
-	pool = heal; hp0 = sum(c['hp'] for c in party); taken = 0.0; table = []; lostmass = 0.0; busy = set()
+	hp0 = sum(c['hp'] for c in party); taken = 0.0; table = []; rays = 0.0
 	for rd in range(1, rounds + 1):
 		up = [c for c in party if c['up']]
 		alive = [m for m in ms if m['left'] > 0]
 		if not alive or not up: break
 		notes = []
-		acting = [c for c in up if c['name'] not in busy]; busy = set()
+		acting = list(up)
+		# cures: a cleric's round
+		on = assign(ms, party)
+		for cl in up:
+			cures = sorted([s for s in casts[cl['name']] if s in CURES], key=lambda s: CURES[s])
+			if not cures: continue
+			reach = [c for c in up if c.get('front', True) == cl.get('front', True)]
+			need = [(c, incoming(on.get(c['name'], []), c)) for c in reach]
+			need = [(c, d) for c, d in need if d > 0 and c['now'] <= d and c['now'] < c['hp']]
+			if not need: continue
+			c, d = min(need, key=lambda x: x[0]['now'] - x[1])
+			sp = next((s for s in cures if c['now'] + CURES[s] > d), cures[-1])
+			c['now'] = min(c['hp'], c['now'] + CURES[sp]); casts[cl['name']].remove(sp)
+			cl['_cast'] = True; notes.append('%s %s on %s' % (cl['name'].split()[0], 'CLW CSW CCW Heal'.split()[
+				['Cure Light Wounds', 'Cure Serious Wounds', 'Cure Critical Wounds', 'Heal'].index(sp)], c['name'].split()[0]))
 		for c in acting:
+			if c.get('_cast'): continue
 			for sp in list(casts[c['name']]):
+				if sp in CURES: continue
 				groups = {}
 				for m in alive:
 					v = spell_dmg(sp, c['level'], m)
@@ -192,34 +239,26 @@ def race(party, ms, area=3, spells=True, rounds=30):
 					if not nxt: break
 					focus = min(nxt, key=lambda m: m['left'] / max(0.01, ours(m)))
 		for c in party: c.pop('_cast', None)
-		# their round
-		alive = [m for m in ms if m['left'] > 0]
-		up = [c for c in party if c['up']]
-		front = [c for c in up if c.get('front', True)] or up
-		d = their_round(alive, party) if front else 0
-		taken += d
-		for c in front: c['now'] -= d / len(front)
-		for m in alive:
+		# their round: foe by foe, each on its member; a member down hands the next foes to the next target
+		for i, m in enumerate([m for m in ms if m['left'] > 0]):
+			ts = targets(party)
+			if not ts: break
+			c = ts[min(i // REACH, len(ts) - 1)]
+			d = incoming([m], c); c['now'] -= d; taken += d
 			pois = {64: 0, 86: -2}
 			for f in m.get('effects', []):
 				if f.get('id') in pois:
-					for t in m['attacks']:
-						for c in front:
-							hits = t['n'] * p_hit(m['thac0'], c['ac']) / len(front)
-							sv = (c.get('saves') or [21])[0] - pois[f['id']]
-							lostmass += hits * min(0.95, max(0.05, (sv - 1) / 20))
+					sv = (c.get('saves') or [21])[0] - pois[f['id']]
+					c['_lost'] += sum(t['n'] * p_hit(m['thac0'], c['ac']) for t in m['attacks']) * min(0.95, max(0.05, (sv - 1) / 20))
 				if f.get('id') == 117:
-					lostmass += RAYS_LOST
-		while lostmass >= 1 and [c for c in party if c['up']]:
-			lostmass -= 1
-			v = max([c for c in party if c['up']], key=lambda c: (c.get('front', True), c['now']))
-			v['up'] = False; v['now'] = 0; notes.append('%s LOST' % v['name'].split()[0])
-		for c in sorted([c for c in party if c['up'] and c['now'] <= 0], key=lambda c: c['now']):
-			need = 1 - c['now'] + c['hp'] / 2
-			clerics = [x for x in party if x['up'] and x['now'] > 0 and any(sp in CURES for sp in casts[x['name']])]
-			if pool >= need and clerics:
-				pool -= need; c['now'] += need; busy.add(clerics[0]['name']); notes.append('%s cured' % c['name'].split()[0])
-			else:
+					rays += RAYS_LOST   # rays are not melee: v1's rule kept (the party's pool, the strongest front member)
+			while rays >= 1 and [x for x in party if x['up']]:
+				rays -= 1
+				v = max([x for x in party if x['up']], key=lambda x: (x.get('front', True), x['now']))
+				v['up'] = False; v['now'] = 0; notes.append('%s LOST' % v['name'].split()[0])
+			if c['_lost'] >= 1:
+				c['up'] = False; c['now'] = 0; notes.append('%s LOST' % c['name'].split()[0])
+			elif c['now'] <= 0:
 				c['up'] = False; notes.append('%s DOWN' % c['name'].split()[0])
 		table.append((rd, notes, [dict(tag=m['tag'], left=m['left']) for m in ms], taken,
 			sum(1 for c in party if not c['up'])))
@@ -281,8 +320,10 @@ def main(a):
 			'; '.join(sorted({t for m in ms0 for t in threats(m, 'disable')})) or '-'))
 	if cant:
 		print('CAN\'T HURT: ' + ', '.join(cant))
-	print('VERDICT: %s  (%d rounds; taken %.0f of %d HP + %.0f cures; members down or lost %d)' % (v.upper(), len(table),
-		table[-1][3] if table else 0, hp0, heal, table[-1][4] if table else 0))
+	first = next((rd for rd, _, _, _, dn in table if dn), None)
+	print('VERDICT: %s  (%d rounds; taken %.0f of %d HP + %.0f cures; members down or lost %d; first member down: %s)' % (
+		v.upper(), len(table), table[-1][3] if table else 0, hp0, heal, table[-1][4] if table else 0,
+		'round %d' % first if first else 'none'))
 	return 0
 
 
