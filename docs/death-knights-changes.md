@@ -190,6 +190,41 @@ can-level-up byte set again at GIVE_EXP / after a fight, the other handlers, the
 (they start out of view in both), the panel's weapon line, YELL (DKK's string has it; the rule not seen), LOAD_WALLS'
 slots 1-3.
 
+**The patrol and the way out (Combat 214, lab combat214; the original on :90, saved to slots E, G, H, I on the way:
+E at 10,8 E after PATROL, G on the tower after Ayn, H after the patrol's fight, I at 0,7 W; ours loads each with
+dkwinE.sh, so a step costs a minute, not the 12-minute walk from B):** **the commander's second talk** in ours from B
+(p0-p13: SPIRAL STAIRS, THE KEEP'S UPPER STORY., SIR GARREN ... PATROL, REPORT TO AYN RAMPIKE): every frame equal outside
+the clock and the party panel. **Ayn Rampike:** PATROL from the commander only sends the party to her (4CEE stays 0;
+stepping on the patrol square 9,3 then does nothing). She waits on the towers: each step up onto a tower stair square
+(event 14 with the square's 0x80 bit: 12,3, 3,6, 3,9, 12,12; ECL1.36 0x92FB) adds 1 to 4C1A (reset to 0 when PATROL is
+picked, 0x9019), and on the fourth, with 4C2D 4: SOLDIERS DRAW NEAR. A COMELY WOMAN STEPS FROM AMONG THEM. (9C06's
+figure 64), 'AH, VOLUNTEERS. WHAT'S YOUR TASK?' CEMETERY PATROL GUARD; PATROL: 4C2D 5, 4CEE 1, 'WANDER THE OUTPOST,
+ALERT FOR INVADERS. PATROL UNTIL RELIEVED.', 'WELL MET, MY FRIENDS.' (the stairs: 11,3 E STAIRS. GO UP INTO THE TOWER?
+YES to 12,3, the question kept; back W GO DOWN INTO THE TOWN?, the text cleared). Then CLEAR_TEXT_EXIT (0x9446) drops
+her figure: ours kept it (fixed). **The patrol:** event 19 (9,3 or 5,13; 0x955F) with 4CEE 1: YOU HEAR FAINT
+FOOTSTEPS., ENEMY TROOPS ATTACK! (figure 70), the fight (LOAD_MON 67 x3, 70 x 4C14, 72 x2: three BLACK WIZARDs, a
+PATRIARCH, EVIL WARRIORs); after it 4CEE 2; the treasure's THERE IS STILL TREASURE LEFT. DO YOU ... has one space
+(fixed). Event 24 (8,3 or 8,10; 0x9934) with 4CEE 2: 'WE RELIEVE YOU.' (figure 64), 4C2D 6, 4CEE 0. **The end of the
+outpost** at the commander's square (11,8 upper story) with 4C2D 6: AYN RAMPIKE IS HERE WITH AN OLD KNIGHT., 'MEET SIR
+THOM, AND HEED HIS STORY.', JOURNAL_ENTRY 8 (THIS IS RECORDED AS JOURNAL ENTRY 8., START.EXE 0xE05E; ours had none),
+AYN CONFIDES ... DREAM MERCHANT, SIR BERTIL MEETS YOU. 'GOOD NEWS! OUR FOES HAVE LEFT. YOU ARE FREE TO GO ... KALAMAN',
+'FAREWELL.', GIVE_EXP 50000, 'GODS SPEED YOU BACK.' at 10,8 (4C2D 7; the step's script then sets 4C37 bit 4: the gates
+open). **The gate:** on move, a wall of type 5 ahead (4,7 / 4,8 W, 11,6 E) with 4C37 bit 4 moves the party two squares
+(0x8419) and calls the refresh, which reads the wall ahead again (the guard's GOOD DAY. figure was up): ours kept the 5
+and went through again (fixed: ecl.json refresh_reads_wall_ahead). Off the map's edge: LEAVE THE OUTPOST? (0x8467),
+YES: NEW_ECL 17, the overland: YOU ARE AT THE GARGATH OUTPOST. DO YOU ENTER? over the map: pixel-equal. After a LOAD
+the init sets 4C00 1, so the first step skips the on-move (no gate, no question: both wrap to 15,7 W; seen in both,
+the original restarted on slot I). **The vault's TAKE and POOL** (slot E, 7600 steel, STAFF SLING, RING): TAKE: MONEY
+ITEMS EXIT opens on MONEY with BANK OF GARGATH kept on row 15; MONEY the full-page coin list, HOW MUCH STEEL  WILL YOU
+TAKE? (two spaces: START.EXE 0xC75A); ITEMS the plain list from row 1 (no LOOT title), ITEMS : TAKE EXIT, TAKE moves
+the item with no line; back from TAKE the vault menu lights TAKE again (its own saved light); POOL pools the members'
+coins into the vault, so MONEY leaves the menu: o_vt0-o_vt11 pixel-equal now (four fixes). **Camp ALTER:** ORDER DROP
+SPEED ICON LEVEL EXIT opening on ORDER, LEVEL's NOVICE ... CHAMPION with the cell's level lit (0x4CF4 1-5, VETERAN 3):
+equal now (content only). Still open: the patrol fight's field (ours' camera and the figures' places differ: dice; the
+dead LUNA TICK lies on the original's field, not seen on ours' screen), the fight's clock (the original 12:34 to 12:57),
+the lit member after a LOAD (ours lights the first; the original's not seen after its LOAD), Pools' to-hit shift by
+difficulty (fxengine.pas, not in ours), the camp's cast and MEMORIZE menus' first word (by the code).
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
