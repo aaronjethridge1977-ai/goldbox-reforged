@@ -149,6 +149,10 @@ func _init(battlefield: Battlefield, people: Array, seed_value: int = 0) -> void
 		rng.seed = seed_value
 	else:
 		rng.randomize()
+	# SETTINGS: CONTROL NPCS (P243), read before the figures are set up; headless runs (the bot, the lab, the
+	# differential checks) and the lab dice keep the original's rule unless the lab asks with --npc-control.
+	npc_control = (npc_control_on() and DisplayServer.get_name() != "headless" and not TpDice.on) \
+			or "--npc-control" in OS.get_cmdline_user_args()
 	for c in combatants:
 		_setup_figure(c)
 	_setup_free_miss()
@@ -159,8 +163,10 @@ func _setup_figure(c: Dictionary, body := false) -> void:
 	c["down"] = false
 	if not body:
 		(c.who as PartyMember).refresh_load_word()     # the fight's setup (GAME.OVR 0xD8DA): the cached load
-	# The computer runs monsters, NPCs (0x6BB8 128+) and members a script set to 0x80.
-	c["quick"] = c.team == 1 or c.who.npc >= 128 or c.who.script_team == 0x80 or record_quick(c.who)
+	# The computer runs monsters, NPCs (0x6BB8 128+) and members a script set to 0x80 (an NPC is the player's with
+	# SETTINGS: CONTROL NPCS: led_npc).
+	c["led"] = not body and led_npc(c)
+	c["quick"] = c.team == 1 or (c.who.npc >= 128 and not c.led) or c.who.script_team == 0x80 or record_quick(c.who)
 	c["moves"] = 0
 	c["attacks"] = 0
 	c["acted"] = false
@@ -619,6 +625,10 @@ func next_turn() -> int:
 			c.erase("kept_moves")
 		if magic:
 			magic.item_in_use = false      # DS:0x6DBF never outlives an item's use
+		if c.get("led", false) and not record_quick(c.who):
+			# SETTINGS: CONTROL NPCS keeps an NPC's morale: a turn its morale test fails (or a turn it is made to
+			# flee) is the computer's, as without the setting; else the player's.
+			c.quick = c.get("turned_undead", false) or _morale_check(active) != ""
 		return active
 	active = -1
 	if standing(0) == 0 and order.is_empty():
@@ -914,6 +924,35 @@ static func record_quick(m) -> bool:
 static func set_record_quick(m, on: bool) -> void:
 	if m is PartyMember and not m.is_monster and m.raw.size() > RECORD_QUICK:
 		m.raw[RECORD_QUICK] = 1 if on else 0
+
+
+## SETTINGS: CONTROL NPCS (Jeremy's P243, a QoL addition, off by default): a hired NPC gets the turn menu as a
+## player character does, where the original's computer runs every NPC (record +0x84 128 and up). Its morale stays:
+## a turn its test fails is the computer's (next_turn). Only a hired NPC on the party's side: not a monster, not a
+## member a script hands to the computer (0x6C0C 0x80), not a charmed figure.
+var npc_control := false
+const NPC_CONTROL_KEY := "npc_control"
+
+
+static func npc_control_on() -> bool:
+	var cf := ConfigFile.new()
+	if cf.load(GameData.SETTINGS_PATH) != OK:
+		return false
+	return bool(GameData.setting(cf, NPC_CONTROL_KEY, false))
+
+
+static func save_npc_control(on: bool) -> void:
+	var cf := ConfigFile.new()
+	cf.load(GameData.SETTINGS_PATH)
+	GameData.set_setting(cf, NPC_CONTROL_KEY, on)
+	cf.save(GameData.SETTINGS_PATH)
+
+
+## A hired NPC the player runs (SETTINGS: CONTROL NPCS on).
+func led_npc(c: Dictionary) -> bool:
+	var m = c.who
+	return npc_control and c.team == 0 and m is PartyMember and not m.is_monster and m.npc >= 128 \
+			and m.script_team != 0x80 and not m.has_affect(CombatSpells.EFFECT_CHARM)
 
 
 var quick_bandages := false
@@ -3747,7 +3786,8 @@ func hand_back() -> bool:
 	for k in combatants.size():
 		var o: Dictionary = combatants[k]
 		var w: PartyMember = o.who
-		if o.team == 0 and not w.is_monster and not (w.npc >= 128 or w.script_team == 0x80) and w.status != 1:
+		if o.team == 0 and not w.is_monster and (not (w.npc >= 128 or w.script_team == 0x80) or o.get("led", false)) \
+				and w.status != 1:
 			o.quick = false
 			set_record_quick(w, false)       # GAME.OVR 0xBC26
 	var c: Dictionary = combatants[active]

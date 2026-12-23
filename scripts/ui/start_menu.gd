@@ -578,6 +578,7 @@ static func setting_value(id: String) -> int:
 		"fix": return int(CampScreen.fix_on())
 		"tactics": return int(SmartQuick.on())
 		"monsters": return int(SmartQuick.monsters_on())
+		"npccontrol": return int(Combat.npc_control_on())      # P243
 		"fullscreen": return int(DisplayMode.load_on())
 		"sound": return int(Speaker.on())
 		"volume": return Speaker.level() - 1      # P178 (main chat 245): 1-10 as values 0-9
@@ -608,6 +609,7 @@ static func change_setting(id: String) -> void:
 		"fix": CampScreen.save_fix(not CampScreen.fix_on())
 		"tactics": SmartQuick.save(not SmartQuick.on())
 		"monsters": SmartQuick.save_monsters(not SmartQuick.monsters_on())
+		"npccontrol": Combat.save_npc_control(not Combat.npc_control_on())      # P243
 		"fullscreen": DisplayMode.toggle(Engine.get_main_loop() as SceneTree)
 		"sound": Speaker.save_on(not Speaker.on())
 		"volume": Speaker.save_level(Speaker.level() % Speaker.VOLUME_STEPS + 1)

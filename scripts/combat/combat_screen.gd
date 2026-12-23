@@ -3837,9 +3837,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			var me: int = _combat.active
 			for c in _combatants:
 				var w: PartyMember = c.who
-				if c.team == _combatants[me].team and c.get("quick", false) and (w.npc >= 128 or w.script_team == 0x80) \
-						and w.morale > 0x7F:
+				if c.team == _combatants[me].team and (c.get("quick", false) or c.get("led", false)) \
+						and (w.npc >= 128 or w.script_team == 0x80) and w.morale > 0x7F:
 					c.team = 1 - int(c.team)
+					if c.get("led", false):
+						c.led = false      # SETTINGS: CONTROL NPCS: turned on the party, the computer's again
+						c.quick = true
 			ally_attacked.emit()
 			_asking_ally = false
 			if _ally_from_move:
@@ -4100,7 +4103,7 @@ func _fight_input(event: InputEvent, key: Key) -> void:
 	if _cmode == "menu" and key == KEY_SPACE:
 		for c in _combatants:
 			var w: PartyMember = c.who
-			if c.team == 0 and not (w.npc >= 128 or w.script_team == 0x80):
+			if c.team == 0 and (not (w.npc >= 128 or w.script_team == 0x80) or c.get("led", false)):
 				c.quick = false
 				Combat.set_record_quick(w, false)   # GAME.OVR 0x9D16
 		return
