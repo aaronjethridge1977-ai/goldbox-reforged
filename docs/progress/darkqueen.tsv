@@ -150,3 +150,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T15:08:43-05:00	player_522	darkqueen	start	kristophan	entered from the overland (5,4), 37,16 S	67
 2026-12-23T15:34:52-05:00	player_523	darkqueen	kit	Kristophan	Player 522: 30 items identified by edit (Lead 15:13); SIR Plate Mail +4 readied (move 6->12, AC same); Gauntlets WRONG CLASS for clerics; LUNA 2nd ring no AC gain; SCRIBE queued (MOONSHINE 6, LUNA 5, learnt at the next rest); slot D dq_D_kristo522_city 19,14	67
 2026-12-23T16:07:29-05:00	player_524	darkqueen	trained	Kristophan	AXEL F15, BAND/BOO C15, LUNA M15, MOONSHINE M14 (Player 523)	68
+2026-12-23T16:15:19-05:00	player_525	darkqueen	start	kristophan	Player 524: steel, the identifier, red scroll, Selias	68
+2026-12-23T16:25:15-05:00	player_525	darkqueen	done	kristophan	Selias joined at the Frosty Mug; into the tombs	68
+2026-12-23T16:25:15-05:00	player_525	darkqueen	start	tombs	entered from the old temple, 27,27 GEO 11	68

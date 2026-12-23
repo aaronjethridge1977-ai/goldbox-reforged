@@ -14697,6 +14697,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 524 (2026-12-23): the steel balanced; Selias joined; into the tombs
+
+- **Run `player_525` (the lab's folder name), 16:14 -, unattended**; DOSBox :96 pid 3769267 (not restarted).
+- **Steel (VIEW, TRADE, *seen*):** TRADE TO? (Up/Down, `s`), SELECT TYPE OF COIN (`s` on STEEL), type the amount,
+  Return. **A trade the receiver can't carry is refused without a word** (AXEL 3419 + 1280: nothing moved; + 500:
+  move 12 -> 6). Moves: MOONSHINE 500 -> AXEL -> LUNA, LUNA 300 -> BAND. **Now SIR 9, AXEL 12, BAND 9, BOO 9, LUNA 12
+  (was 6), MOONSHINE 12 (was 6)**; steel SIR 2382, AXEL 2690, MOONSHINE 780, BAND 300, LUNA 200. PWK scroll not scribed.
+- **The identifier and the red scroll: not needed now** (everything was identified by edit in 522; ECL 38/39's texts
+  name no identifier or red-scroll reader); left open, off the main path.
+- **Kristophan is three ECLs on GEO 10** (*code*): ECL.GLB block N is ECL N+16 here (block 22 = ECL 38, 23 = 39, 24 =
+  40, 25 = 41 the temple, 26 = 42 the tombs; each sets [0016] to its own id). ECL 39 sends event kinds 1-2 (ids 16-47)
+  to 38 and kinds 5-7 (80-127) to 40. **ECL 40, kind 5 (ids 80-95, index = low nibble): 86 the sign, 87 the Frosty
+  Mug's bar (29,17), 88 the temple's door, 89 the tunnel (25,0), 90 a dusty room (28,6), 91 the temple (23-24,0-1).**
+- **Selias (*seen*, ECL 40 976F):** at the bar TALK (needs [0160] = 0, [0106] = 0); "DO YOU TELL HIM ...?" YES; the
+  offer (TWENTY / FORTY / SIXTY / NONE) all go the same way and **no steel is taken** (TWENTY chosen); the
+  dragonstrike; **NPC_ADD: Selias joins (HP 89, AC 1)**; then ECL 41: he talks every 5 moves on the way north.
+- **The temple door is 25,1 (info 0x58: event 88 with bit 7 clear)**: `dqw map` prints it as no event (dqwalk's
+  `event()` drops ids without bit 7; ECL 41 reads `[002D] & 127` itself: to the Coach). Step N into 25,1 from 25,2:
+  the door opens, 25,0, **the party gains experience (GIVE_EXP 1, 500)**, "DO YOU ENTER THE TOMBS?" YES (NO: a
+  lightning bolt, 2d4 to some) -> ECL 42, GEO 11 at 27,27 N, 12:59 AM.
+- Slots: **E = `dq/saves/dq_E_tombs524_in`** (GEO 11, 27,27 N, in camp); `dq_E_kristo524_steel` (20,1, before).
+  No difference from the original; no code change.
+
 ## Player 523 (2026-12-23): trained all five; scribed, memorized every slot; sword and board
 
 - **Run `player_523`, 15:45 - 16:07, unattended**, the permanent lab; DOSBox :96 pid 3769267 (not restarted).
