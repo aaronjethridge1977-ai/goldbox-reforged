@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 514 (2026-12-23): the elf woman's bracers are AC 2; L42's door (L10 12,22 E); handoff 01 to the Fight lane
+
+- Lab `~/gbr/player_lab/p514` (p513's; `campc.sh` fixed: the camp member list wraps, so it moves from the lit
+  member, not Up x6). New `plan_L42.md`.
+- Camp at L10 9,25: **the elf woman's BRACERS are AC 2** (*seen*: readied in place of BRACERS AC 6, MOONSHINE AC -1 ->
+  -5); her LONG SWORD stays packed (AXEL's footman's dragonlance is 1d8+11). **REST heals nothing in DQK; FIX heals.**
+  Three rests drew three umber hulk fights (random: Hold Monsters + QUICK; won, 1,242 / 1,864 / 1,553 XP each).
+  BAND's and BOO's **STAFF SLINGs** and LUNA's darts came through the import (unreadied; MOONSHINE has no darts).
+- **The pit to the 2nd Deep from L10 is 13,22** (GEO 5 ev 8; ev 8 squares: 21,2 21,12 17,17 5,22 13,22): from 9,25
+  N, N (9,23 = teleporter 91 -> 11,22), E to 12,22: "THE FLOOR TO YOUR EAST IS A SIMPLE ILLUSION COVERING A GAPING
+  PIT". Door save **slot F `saves/dq_F_L42door514`** (12,22 E, full, no buffs).
+- Try 1 (Prayer, Bless in camp): the fall's texts, then "SOMETHING SIZZLING THROUGH YOU" (buffs stripped? not
+  checked), 5 damage each, journal entry 32, "YOU ARE SURROUNDED BY HIDEOUS FOES!!" with surprise: **the party starts
+  scattered among the foes**; MOONSHINE 54 -> 12 in the surprise round, no CAST on her menu. Records (`mon.py 8 11 2`):
+  12 GREATER OTYUGH 63 HP (XP 10,000), 4 PURPLE WORM 68 (6,260), 17 BORING BEETLE 23 (270).
+- **Stopped for the Lead's 10:43 rule** (every set fight to the Fight lane): rebooted on F; **handoff 01
+  `~/gbr/player_lab/handoff/01_dqk_L42_deep2_horde/`** (door.QSV, handoff.md, plan_L42.md). DOSBox :96 pid 2793657 at
+  the door. No difference from the original; no code change. Next: wait for its `result.md`, load its after.QSV.
+
 ## Player 513 (2026-12-23): L11 is Fastillion's closed quarters; the false door wakes the elf woman (L10 9,25)
 
 - Lab `~/gbr/player_lab/p513` (p512's). Lead 10:09: play on by the plan rows; no QUICK in any set fight.
