@@ -1687,8 +1687,8 @@ The SAVE folder put back afterwards (st276/clean.sh SAVE_SAME). The other keys s
 ## 43. A third of Combat 183's 'as Curse' keys seen: parlay_col (main chat 290, 2026-12-23)
 
 Lab `data/c290/st290` (README.txt). Block 66 (the dungeon's lower level) has a PARLAY (ECL2.66 8D07) behind byte
-11's ENCOUNTER_MENU (8C59: A MAGE APPROACHES. / YOU SEE MAGES AND FIRE GIANTS.), unseen before (section 34's cases
-named it e12 in nb66.txt: the names are one ahead of the bytes there).
+11's ENCOUNTER_MENU (8C59: A MAGE APPROACHES. / YOU SEE MAGES AND FIRE GIANTS.), unseen before (section 34 left it with
+the fights).
 
 1. **parlay_col 1** (*seen*): the original (olab) from save G by st285/way66.sh, then st284/ev52.py at 13,1 entered
    from 14,1 facing W ([4C9B] poked 0): YOU SEE MAGES AND FIRE GIANTS., COMBAT WAIT FLEE ADVANCE; ADVANCE: A MAGE
