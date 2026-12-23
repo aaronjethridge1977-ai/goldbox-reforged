@@ -212,3 +212,21 @@ Rounds 6-7: SIR slays a helpless gorgon; FEAR again (SIR, AXEL, BAND flee; a gor
 the beholder in melee; SIR attacks it and misses; **DISINTEGRATE: SIR IS DISINTEGRATED**.
 **Read from it:** the Holds win the gorgons; the beholder's FEAR every round beats one Dispel a round, and its rays
 kill once it is close. Defeat report `player_lab/rm1/defeat_L9patrol_rm.md`, to the Lead.
+
+**L7 war: passed in the lab by edit (Rematch 5, 2026-12-23 10:29; Lead 10:05).** ECL 12 A732 tests [013B] & 4 and
+exits (no fight) when set; a win sets it (A88A). Save byte **314 |= 4** (0 -> 4; the Player's slot G shows 04 there
+after their own pass) and **+54,656 XP each** (the Player 504 figure; ECL loads beholder 4 x3, hulk 12 x4, gorgon
+20 x4). `rm1/saves/dq_F_L7passed_rm5` (from slot F; not booted: the flag is the same one the Player's game carries).
+
+**L9 patrol, kiting try (Rematch 5, 10:32-10:50): stopped in round 2 at the context line; not counted.** From slot I
+with ranged weapons readied at camp (`rm1/saves/dq_I_L9ranged_rm5`): BAND's and BOO's **staff slings are two-handed**
+(they ready only with shield and mace off: AC -4/-5 -> -2); LUNA's **Dart of Hornet's Nest readies only alone** (not
+with the 45 darts). Log `rm1/try_rm5/war_log.txt`, screens `rm1/try_rm5/`. Round 1: MOONSHINE's and LUNA's Holds
+held some gorgons; AXEL and **BOO's sling (range 4) each slew a HELPLESS gorgon** (a missile kills a held foe too).
+**A missile can't fire with a foe touching the shooter** (BAND's sling: no TARGET at any range while a gorgon touched
+him). Round 2: the beholder **in sight at range 10** (LUNA's aim; `r2beh.png`); LUNA and MOONSHINE walked SE down
+the diagonal passage out of sight (2 squares each: SLOW? not read). AXEL swapped lance for bow in combat (VIEW ITEMS;
+no turn lost) and **hit at range 9** (2 points). In the same round the beholder landed **CAUSE SERIOUS (5) and FEAR on
+BAND** (BAND unaffected; a gorgon fled), BAND standing about as far from it as AXEL. **The ray range:** FEAR and
+CAUSE SERIOUS land at about 9-10, the bow's own reach (9 seen): **kiting can't keep the fighters outside its powers**;
+only being out of sight does.

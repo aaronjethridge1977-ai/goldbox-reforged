@@ -135,3 +135,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T10:24:56-05:00	player_514	darkqueen	start	Luminari L42 2nd Deep	from L10 9,25 slot I	63
 2026-12-23T10:43:04-05:00	player_514	darkqueen	start	L42 2nd Deep horde	try 1 from slot F (L10 12,22 E): 12 otyugh, 4 worms, 17 beetles	63
 2026-12-23T10:46:22-05:00	player_514	darkqueen	handoff	L42 2nd Deep horde	01 (handoff/01_dqk_L42_deep2_horde; try 1 stopped after the surprise round for the Fight-lane rule)	63
+2026-12-23T10:29:00-05:00	rematch_5	darkqueen	edit	rematch:L7war	passed in the lab by edit (Lead 10:05): byte 314 |= 4, +54,656 XP each (as p504); rm1/saves/dq_F_L7passed_rm5	63
+2026-12-23T10:50:43-05:00	rematch_5	darkqueen	stopped	rematch:L9patrol	kiting try stopped round 2 at the context line (not counted): bow fires at range 9 (AXEL hit 2); CAUSE SERIOUS + FEAR land at ~9 the same round; slings can't fire with a foe adjacent; a sling slays a HELPLESS gorgon	63
