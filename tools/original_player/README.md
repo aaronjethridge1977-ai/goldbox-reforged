@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 505 (2026-12-23): L7 -> L8; L8's only route runs through the fire elementals' chest (21,14): try 1 a wipe (1st loss)
+
+- Lab `~/gbr/player_lab/p505` (p504's). Slot E cmp equal, live at 22,3: kept. **The Lead (05:06): (a), go on**; the
+  beholder plan from mon.py before L9's 4,21; a third stuck fight in a row goes to the Lead before any edit.
+- `ugo.sh 16 3`: L7 -> L8 16,13 N. **Slot F `saves/dq_F_L8arrive505`.**
+- **L8's leg** (`tgeo.py X0 Y0 X1 Y1 [nofight]`: BFS on GEO 5 with ECL 12's teleporters as jumps, no pits/stairs/lairs):
+  the only route to 20,13 is 20,10 (teleporter 88 -> 19,17 W) -> 21,15 -> **21,14** -> 18,14 -> 18,13 -> 20,13; 21,12 is
+  pit ev 8 (*code* 950C: a fall to ECL 22); [013A] = 128 (teleporters on).
+- **ECL 12's set-fight ON_GOTO (9F58) is 0-based** ([00BF] = ev - 64; *code*, confirmed on screen): 71 = 6 elementals
+  (A234), 72 = 10 elementals' ambush (A2B4, 20,11, off the route), **73 = the chest and 15 fire elementals (A328)**, 77 =
+  the beholder war (A732). README 502's 65-78 list is one off.
+- 21,14: "A CLUSTER OF FIRE ELEMENTALS DANCE AND FLICKER AROUND A CHEST": ATTACK (no surprise) / MOVE FORWARD ("THE
+  ELEMENTALS ATTACK!", [002E]=1) / RETREAT (back a square). Win: [013A] |= 64, then the chest (a member with
+  [053E] > 50 or [0418] >= 17 opens it; else burned and asked again). Fire elemental (mon.py 43): 72 HP, AC 2, 3d8.
+- **Try 1** (plan `p505/plan_L8fire.md`; door save **slot G `saves/dq_G_L8fire_door505`**, 21,15 E, no buffs): Resist
+  Fire (BOO on MOONSHINE), Prayer, Bless, PfE on LUNA; ATTACK. The knot starts at range 8 (large figures). MOONSHINE's
+  Ice Storm 14, LUNA's 29 (one elemental each seen); AXEL hit for 12-19, BAND's plain mace for 0; elementals 7-23 a
+  hit. Then QUICK for all (`qall5.sh`, context): **a wipe, the 1st loss**. DOSBox :96 pid 1378644 (start menu).
+  Try 2's one change: Hold Monsters x4 in round 1 while they are far (opening post `p505/player506-opening.md`).
+  No difference from the original; no code change.
+
 ## Player 504 (2026-12-23): the beholder war, try 2: SIR petrified in round 1, a wipe (2nd loss): defeat report, passed by edit
 
 - Lab `~/gbr/player_lab/p504` (p503's; `pick.sh REGEX` replaces the old pick.sh: Down on a DQK spell list until the
