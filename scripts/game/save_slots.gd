@@ -67,7 +67,7 @@ static func set_label(game_path: String, slot: String, label: String, quick_path
 ## One of the original's saved games.
 static func read_game(game_path: String, letter: String) -> Dictionary:
 	letter = letter.to_upper()
-	var path := GameData.real_path(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % letter))
+	var path := GameData.real_path(GameData.save_folder(game_path).path_join(GameData.save_file(letter)))
 	var e := {"kind": "game", "slot": letter, "path": path, "exists": FileAccess.file_exists(path)}
 	if not e.exists:
 		return e
@@ -85,7 +85,7 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 		# Silver Blades (main chat 252): no script in the save; the block is the cell the inits test (0x4BF2, the
 		# engine's 0x49F2).
 		started = true
-		e.block = s[1 + 2 * (0x49F2 - 0x4900)]
+		e.block = OriginalSave.cell_at(s, 0x49F2)
 	else:
 		e.block = area_block(game_path, s) if started else -1
 	e.started = started
@@ -93,9 +93,10 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 	e.x = s[pos]
 	e.y = s[pos + 1]
 	e.facing = (s[pos + 2] / 2) & 3
-	var cell := func(a: int) -> int: return s[1 + 2 * (a - 0x4900)]
+	var cell := func(a: int) -> int: return OriginalSave.cell_at(s, a)
+	var year: int = OriginalSave.cell_of(s, 0x49CC - 0x4900)[0] | (OriginalSave.cell_of(s, 0x49CC - 0x4900)[1] << 8)
 	_clock(e, [cell.call(0x49C6), cell.call(0x49C7), cell.call(0x49C8), cell.call(0x49C9), cell.call(0x49CA),
-		cell.call(0x49CB), s[1 + 2 * (0x49CC - 0x4900)] | (s[2 + 2 * (0x49CC - 0x4900)] << 8)])
+		cell.call(0x49CB), year])
 	var party: Array[Dictionary] = []
 	for k in 8:
 		var o := GameData.save_offset("party_names", OriginalSave.NAMES_AT) + k * 41
@@ -103,7 +104,7 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 		if n <= 0 or n > 12:
 			continue
 		var stem := GameData.save_folder(game_path).path_join(s.slice(o + 1, o + 1 + n).get_string_from_ascii())
-		var rec := GameData.read_bytes(stem + ".SAV")
+		var rec := GameData.read_bytes(stem + "." + RecordMap.record_extension())
 		if rec.size() >= RecordMap.game_size():     # a name whose file is gone: the load skips it too
 			party.append(_member(RecordMap.to_engine(rec)))
 	e.party = party

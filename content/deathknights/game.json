@@ -1,0 +1,26 @@
+{
+	"_about": "Death Knights of Krynn (DOS, the GOG copy): the game's description for the engine (Combat Chat 210, the Lead's go 2026-12-22 19:5x: Death Knights step 3, the engine work in docs/death-knights-changes.md 'Ours for Death Knights' order). Lab only (GBR_GAME=deathknights, or dkk) until Jeremy's word. Started small: the saved game (SAVGAM<x>.PTY, 2,913 bytes: save), the script memory (ecl.json: Champions' banks, Pools' opcode table), the character record (record.json: 216 bytes in .GAM, items .JNK, effects .EFF), the config file (DKK.CFG: its fourth line C:\\SAVE\\). Nothing of Champions' screens or rules is carried over until it is seen in DKK; a key the engine wants and DKK's files don't give yet stays at Pool's default.",
+	"id": "deathknights",
+	"title": "DEATH KNIGHTS OF KRYNN",
+	"series": "Dragonlance",
+	"year": 1991,
+	"lab_only": true,
+	"known_copies": {"515be0faa9399d9900c2bb4f221a2a6c 2f01505b81f3e5362cb9357f969ca9fa": "GOG"},
+	"folder": "Death Knights of Krynn",
+	"marker": "DKK.CFG",
+	"cfg": {"file": "DKK.CFG", "save_line": 4},
+	"save": {
+		"ext": "PTY",
+		"size": "0xB61",
+		"cell_bytes": true,
+		"script_bytes": "0x0",
+		"pos_at": "0xA01",
+		"party_names": "0xA19",
+		"view_from_flag": true,
+		"load_init_waits": true
+	},
+	"_save": "SAVGAM<x>.PTY (docs/death-knights-changes.md section 3; Combat 208, DOSBox, all ten slots): byte 0 the disk; bytes 1-0xA00 the three cell banks as one byte a cell (ecl.json: 0x4B00, 0x7C00, 0x7A00, in OriginalSave's order; Champions' save keeps them as words); no script image (the block is the cell 0x4BF2, 0 before the adventure starts: the shipped slot A); 0xA01 x, y, facing x 2 (0 N, 2 E, 4 S, 6 W), the wall ahead, the square's byte (0x80 + its event), then the interface state 4 and 2 (Pools' order: the state before, the state: Talonius' Pools saveload.pas SaveGame, read only); 0xA08 the wall set (open); 0xA18 the member count, 0xA19 eight 41-byte names CHRDAT<x><n>. view_from_flag and load_init_waits as Champions' (the 3D view the cell 0x4BE6, 1 in every slot): not yet seen in DKK.",
+	"cpic_file": 1,
+	"name_keeps_spaces": true,
+	"money": {"_about": "START.EXE's coin names as Champions' (Silver Copper Bronze Platinum Steel Gems Jewelry, combat207/dk start_strings.txt 451-457, files); DKK's record holds three words (record.json: moved into the engine's steel, gems and jewelry: open which they are); values and price coin as Champions' until a shop is seen.", "values": [1, 5, 10, 25, 50], "names": ["SILVER", "COPPER", "BRONZE", "PLATINUM", "STEEL", "GEMS", "JEWELRY"], "price_coin": 4}
+}

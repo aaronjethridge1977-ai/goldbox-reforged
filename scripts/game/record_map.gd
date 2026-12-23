@@ -35,6 +35,12 @@ static func game_size() -> int:
 	return int(_table.get("size", ENGINE_SIZE))
 
 
+## The extension of the game's record file in a saved game (Pool's SAV; Death Knights' GAM: Combat Chat 210).
+static func record_extension() -> String:
+	_load()
+	return String(_table.get("record", "SAV"))
+
+
 ## The extension of the game's item file beside a record (Pool's ITM; Curse's SWG).
 static func items_extension() -> String:
 	_load()
