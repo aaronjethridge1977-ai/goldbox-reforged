@@ -155,3 +155,21 @@ A loss (card 17): one try left for this plan.
 so PfE and hiding are wanted on every member who can't hit, not only the mages. **For try 2:** from slot J, LUNA,
 BAND and BOO also go round the corner on their first turn (move 12/9 now), only AXEL and SIR fight; if FEAR
 takes a fighter, he runs for the corner too.
+
+**Try 2 (Rematch 3, 2026-12-23 08:43-08:52): LOST (stalemate; the plan's 2nd loss, card 17).** From slot J, log
+`rm1/try2_rm3/war_try2_log.txt`, screens `rm1/try2_rm3/`. Round 1: SIR then AXEL hit the beholder beside them,
+**75 -> 63 -> 30**. **Aiming at a 2x2 beholder:** AIM NEXT gives RANGE 2 and no TARGET though it touches the
+fighter; MANUAL, cursor on the touching square, gives RANGE 1 and TARGET (`rm_a.png`; `war_auto.sh`'s NEXT misses
+it). LUNA, BOO, BAND and MOONSHINE each went east, through the gap at the corridor's east end and west under its
+south wall (5-9 move points; diagonals cost more than 1). Beholders' round 1: FEAR twice (**AXEL, then SIR FLEE IN
+TERROR**), SLOW on everyone still in the corridor (**not LUNA**, already hidden), DEATH and DISINTEGRATE rays with no
+victim line, CAUSE SERIOUS 11 on SIR and 12 on BOO, then **SIR IS STONED**. Rounds 2-3: the four hidden members
+GUARD; **no enemy in their sight** (AIM NEXT lists none) and **every beholder, hulk and gorgon GUARDS**: nobody
+comes round the corner; AXEL had no turn and is not on the screens (fled off the map? unknown). No member died.
+**Read from it:** hiding works completely (nothing reached the four, nothing hunted them), but FEAR takes both
+fighters in round 1, and nobody else can hurt a beholder. **The plan can't win; the defeat report is
+`player_lab/rm1/defeat_L7war_rm.md`** (recommendation: pass the war by edit in the lab, as card 17; to the Lead).
+**What it costs the Player's party** (Lead 08:41): the steel dropped at the door (800 each from BAND and BOO, 800 and
+123 gems from LUNA) is picked up again after the fight (TAKE on the square, the party then back to move 3);
+nothing is dropped mid-fight. A party that keeps its steel has move 3: the clerics and LUNA would not reach the
+corner on turn 1 (5-9 points needed).
