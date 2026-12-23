@@ -14659,6 +14659,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 500 (2026-12-23): the web left (spiders' XP by edit), L1 -> L2, L6 won on try 1, then a random fight lost; back to slot E
+
+- Lab `~/gbr/player_lab/p500` (p499's). Slot C cmp equal; the live DOSBox was on 1,15. **The Lead (02:00): LEAVE THE THING
+  IN THE WEB, the spiders' XP by edit.** No route from 1,15 to the stairs misses 4,13 (qgeo with `AVOID`): walked in, LEAVE
+  (row 144, lit); `dq_D_webleft500`.
+- **Spiders' XP (*code*, tentative):** MONCHA.GLB block 2 = WHISPER SPIDER; my RLE decode (literal n+1 / repeat 256-n,
+  from byte 2) gives u16 1,400 at the name -18; the layout isn't settled (other records decode misaligned): 12 x 1,400 / 6 =
+  **+2,800 each** (`dq_D_webxp500`; SIR's VIEW 1,604,508 = 1,599,251 + 5,257). **dqedit.py bug fixed:** AXEL's name is
+  also at 591 and 625 (not his record): name_off now takes the last match (rfind).
+- **L1 -> L2:** 7,14 up -> 11,19 (`dq_E_L2_500`). goto.sh bounces between stairs (it re-routes after a stairs jump): use one
+  leg, AVOID the down stairs. **New:** `qgeo.py` env `AVOID='x,y ...'`; `hold4.sh` (Hold Monsters' four picks);
+  `scan.sh` (AIM, NEXT: name/HP/HELPLESS); `qall.sh` (QUICK all, waits through foes, stops on a prompt).
+- **L6 (5,18, event 65: ettins + two-headed trolls): won try 1, no deaths** (plan `plan_l6_500.md`): fighters and
+  clerics QUICK; LUNA and MOONSHINE Hold Monsters x2 each (4 picks: ettins, then trolls) -> all 9 HELPLESS, QUICK,
+  **CONTINUE BATTLE? NO -> won, 5,257 each**, 32 steel left.
+- **Then a loss:** camp FIX at 8,16 (dqpos had left the camp open) drew enormous spiders + huge bats; QUICK for all:
+  won (5,300) with **BAND and MOONSHINE DEAD**: reloaded slot E (L2 arrival, before L6; L6 to replay). Not saved after
+  L6: my mistake (save with dqsv.sh right after a won fight, never FIX away from 1,15).
+- DOSBox :96 **pid 606541** on slot E (11,19 S, L2, all full). Old pid 512869 gone (boot.sh). No difference, no code change.
+  Next: L6 again (`plan_l6_500.md`), dqsv after, then L2 -> 7,22 (up to L3 11,7).
+
 ## Player 499 (2026-12-23): into Luminari: block 11 read, GEO 5 found, the web (L3) lost twice (AXEL dead in the surprise round)
 
 - Lab `~/gbr/player_lab/p499` (p498's). Slot D cmp equal; the live DOSBox was still on the porch: kept until the reload.
