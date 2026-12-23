@@ -4377,7 +4377,8 @@ func _shop_look() -> void:
 
 func _open_shop() -> void:
 	var list_id: int = _vm.treasure[_vm.treasure.size() - 1] if not _vm.treasure.is_empty() else 255
-	var stock := _item_list(list_id)
+	# Death Knights' SHOP op made its stock already (list 254: ecl_vm.gd _shop_by_table; Combat 213).
+	var stock: Array[GameItem] = _vm.treasure_items.duplicate() if list_id == 254 else _item_list(list_id)
 	# As the original's shop lists them (lab, chat 10, New Phlan's arms shop): names built
 	# from the name words, plural with the count ("4 DARTS", the record says "4 Dart"), and
 	# a price of 0 shown as 1 ("10 ARROWS 1", "4 DARTS 1").

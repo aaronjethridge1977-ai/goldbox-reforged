@@ -789,7 +789,9 @@ func close_vault() -> State:
 func close_shop() -> State:
 	if state != State.SHOP:
 		return state
-	write_byte(SHOP_FLAG, 0)
+	if not _shop_from_table:
+		write_byte(SHOP_FLAG, 0)
+	_shop_from_table = false
 	# P72 (combat lane, Combat Chat 15): the shop's TREASURE list ends with the shop, as a fight's
 	# does at end_combat(); kept, a later fight whose event sets no TREASURE (the Slums orcs) took
 	# the shop's whole stock as its pile.
@@ -1961,6 +1963,44 @@ func _treasure_by_ids(a: Array) -> void:
 		treasure_items.push_front(GameItem.from_definition(_item_defs.slice(at, at + 17)))
 
 
+## Death Knights' SHOP (0x3C, one operand; Combat 213, GAME.OVR 0x30EF): shop n (1-8, anything else 1) lists ITEM0's
+## definitions by the ids in START.EXE's data segment (game.json shop_tables: DS:first+n the first index, DS:count+n
+## how many, DS:ids+i the ids), each made the list's head, so the last comes first; the definition's byte 7 keeps its
+## top five bits. A price of 0 is 1 in the list (DOSBox: the list in memory holds 1 where ITEM0 holds 0; the price
+## scale is the script's 0x7F6D as Curse's). DOSBox: ECL1.36 0x9109 SHOP 1, the outpost's weapons store, 15 items
+## BANDED MAIL first, 4 DARTS last (lab combat213 o_s2.png).
+var _shop_from_table := false
+
+
+func _shop_by_table(n: int) -> void:
+	var cfg: Dictionary = GameData.game().get("shop_tables", {})
+	treasure = [0, 0, 0, 0, 0, 0, 0, 254]
+	treasure_items = []
+	var exe := GameData.read_bytes(GameItem.names_path.path_join("START.EXE")) if GameItem.names_path != "" else PackedByteArray()
+	var base := String(cfg.get("ds_file", "")).hex_to_int()
+	if cfg.is_empty() or exe.is_empty() or base <= 0:
+		_note("no shop table")
+	else:
+		if n < 1 or n > 8:
+			n = 1
+		var first: int = exe[base + String(cfg.first).hex_to_int() + n]
+		var count: int = exe[base + String(cfg.count).hex_to_int() + n]
+		if _item_defs.is_empty():
+			var dax := DaxFile.open(GameItem.names_path.path_join("ITEM0.DAX"))
+			if dax != null and dax.blocks.has(1):
+				_item_defs = dax.blocks[1]
+		for i in range(first, first + count):
+			var id: int = exe[base + String(cfg.ids).hex_to_int() + i]
+			var at := (id - 1) * 17
+			if id < 1 or at + 17 > _item_defs.size() or _item_defs[at] == 255:
+				continue
+			var def := _item_defs.slice(at, at + 17)
+			def[7] = def[7] & 0xF8
+			treasure_items.push_front(GameItem.from_definition(def))
+	_shop_from_table = true      # no shop flag: DKK's SHOP sets none (close_shop leaves the cell alone)
+	state = State.SHOP
+
+
 func _note(message: String) -> void:
 	notes.append(message)
 
@@ -2931,6 +2971,8 @@ func _exec(ins: Dictionary) -> void:
 			sprite_hidden = picture_up and sprite_distance > 0
 			_arrived(true)
 			_show_encounter_menu()
+		"SHOP":
+			_shop_by_table(_value(a[0]) if not a.is_empty() else 1)
 		"TREASURE":
 			if EclScript.rule("treasure_item_ids"):
 				_treasure_by_ids(a)
