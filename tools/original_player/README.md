@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 489 (2026-12-22): the mage room passed by edit (Lead 20:07); the table's treasure; rested at the great hall's window; F4 begun (context-limited)
+
+- Lab `~/gbr/player_lab/p489` (p488's). New: `dqk/mon.py ID` (DQK MONCHA.GLB monster record ID, 1-based: a 4-byte
+  header, then RLE: n < 128 copies n+1 bytes, else repeats the next byte 256-n times; **XP = the word 17 bytes before
+  the name's `01 00`**, checked by the Lead's Durfey figures: SPECTRE 2,000, IRON GOLEM 14,550).
+- **The mage room (0,37, event 25) passed by save edit** (Lead 20:07): **byte 158 |= 128** (`[009F]` bit 128: event
+  25 at 9C69 exits when it is set: the trigger) and **byte 159 |= 1** (`[00A0]` bit 1: "mage beaten", read by the
+  table); **+3,667 XP each** (DARK WIZARD 6,000 + 4 BLACK ROGUE 4,000 = 22,000 / 6; the 10% left out, as in 485's).
+  **Seen:** bit 1 of `[00A0]` alone does not stop the fight (try 1 of the edit walked into it). Door save for Jeremy:
+  `D:/ai_projects/goldbox-reforged/.lab/for-jeremy/darkqueen-magesroom/`. Event 26 (2,37) quiet after the edit.
+- **Celanost's air-pocket events** (info - 128; b7's ON_GOTO at 8639, 0-based): 21 8,35; 22 5,35; 23 5,37; 24 1,35;
+  25 0,37; 26 2,37; **27 0,35 the table (SEARCH on)**; 28 the windows 6,29 / 0,30; 29 3,31 (the hall's south door);
+  **30 5,29 / 1,30 (inside the windows)**; 31 3,29 the icy well. **The table (0,35, SEARCH, mage beaten):** "TREASURES
+  ON THE TABLE!", **5,066 XP each**, a WAND (LUNA: the wand of paralyzation, *book*), 120 GEMS (LUNA), Talhook's
+  note ("Malgi Hi is to be paid in elf slaves for safeguarding the dragon eggs").
+- To 0,31 by the outside way (`W NNESENNWWN` from 0,35; "YOU CRAWL THROUGH A WINDOW THAT YOU SMASHED" at 2,33).
+  Camp: **REST 7:15 unbroken** (6:58 PM -> 2:13 AM); BOO Resist Fire on AXEL (his only one), BOO Prayer, BAND Bless.
+  **Slot H = 0,31 N, rested, buffed (`p489/saves/dq_H_window489.QSV`).** N onto 0,30 (window text), E onto 1,30:
+  "THE HALL'S FLAMING GUARDIANS ATTACK!" (ECL: 2 FIRE ELEMENTAL, **4 FIRESHADOW**, 2 FIRE MINION). **Left at its first
+  screen at the context line: not a loss; next run boots H.** Spells in: LUNA MM 6, Stinking Cloud 5, Fireball 3,
+  Ice Storm 4, Cone 2, Hold Monsters 2, Death Spell 3; MOONSHINE MM 4, Ice Storm 3, Cone 2, Hold Monsters 2, Death 3,
+  Minor Globe; BOO CLW 8, CSW 4, CCW 1, Dispel 4; BAND CLW 4, CSW 5, Dispel 4. No difference; no code change.
+
 ## Player 488 (2026-12-22): the mage room at 0,37 lost twice (a Delayed Blast Fireball wizard); defeat report (context-limited)
 
 - Lab `~/gbr/player_lab/p488` (p487's). Camp at 5,36: REST 10.5 h unbroken, FIX: all full (slot I copy
