@@ -14659,6 +14659,37 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 522 (2026-12-23): the party's kit (Lead 15:13): identified, readied, scribed; Kristophan's map read
+
+- **Lead 15:13 first** (run `player_523`, 15:15 - 15:35, unattended). dqsheet (slot D, 37,16): 5 levels waiting, 3
+  unreadied, 30 unidentified, spells. **Identified all 30 by edit** (`dq/local/identify_all.py SAVE OUT`: clears [11]
+  0x06 on every item; dqsheet then UNIDENTIFIED: clear), loaded, checked on VIEW.
+- **Readied** (in VIEW ITEMS; `dq/local/torow.sh N` lights row N, `litrow.py` reads the lit row from the PNG, 800 x 600
+  = 2x from 80,100): **SIR Plate Mail +4** (Solamnic Plate off first, else READY does nothing): AC stays -5 on VIEW,
+  **movement 6 -> 12**. **BAND's Gauntlets of Ogre Power: "WRONG CLASS"** (*seen*: clerics can't wear them; SIR and
+  AXEL are 18(00) already: no one gains; dqsheet's UNREADIED line is wrong there). **LUNA's Ring of Prot +1 as a second
+  ring: VIEW AC -3 both ways** (no gain): unreadied again.
+- **Movement 3:** BAND, BOO, LUNA move 3, MOONSHINE 6 (VIEW; encumbrance ~1400-1600 at STR 16; 850 steel each is
+  most of it). Training costs steel: weigh moving coins to SIR / AXEL (move 12) after training.
+- **SCRIBE (*seen*):** White Robes copy WHITE scrolls only (red ones don't show; LUNA with only red: "HAS NO COPYABLE
+  SCROLLS"); identified white scrolls show without Read Magic; spells are marked with `s`, then `e` -> "SCRIBE THESE
+  SPELLS? KEEP" `k`; **they are learnt at the next rest** (not in the grimoire after the scribe; town camp has no REST).
+  Queued: **MOONSHINE** Dispel Magic, PfE 10', PfNM, Fumble, Delayed Blast Fireball, Otto's; **LUNA** Dispel Magic,
+  Friends, Globe of Invulnerability, Mass Charm, Cloud Kill (SIR's three white scrolls and AXEL's Cloud Kill scroll
+  traded to her; LUNA's cleric scroll, ring +1 and spare Wand of Paralyzation to BOO, the Elfin Chain to SIR; AXEL's
+  cleric scroll (Resurrection, Restoration x2) to BOO). Check after the rest that the scrolls' spells are gone/learnt.
+- **GEO 10 (Kristophan) is stored column-major and transposed** (*code* + *seen*): square x,y at `x*H + y` (H = 20),
+  and the stored wall sides N/E/S/W are real W/S/E/N. `dq/local/qgeoc.py` (qgeo with both fixed) routes it; checked by a
+  bump at 19,14 N. `dqw map` / `go` read it wrong (to the Coach); use `qgeoc.py 10 X Y TX TY` + `dqw steps`.
+- **Kristophan's events (ECL 39, kind 3 -> 88C8, index = low nibble):** sign 8,8 (12), **training 8,9 (13, needs
+  [0011] == 1: likely facing E, step in from 7,9)**, a supply closet "SAFE PLACE TO REST" (14: 1,0 / 2,19 / 16,17 /
+  16,18 / 18,16; the rest for the scribes). 37,16 E is the gate: CITY -> 20,19.
+- Slots: **D = `dq/saves/dq_D_kristo522_city`** (19,14 N, in the city); `dq_D_kristo522_kit` (37,16, the kit done).
+  DOSBox :96 pid 3769267 at 19,14. No difference from the original; no code change.
+- Next: `qgeoc.py 10 19 14 7 9` = `SWWWNWWWWWWWNNWWWNNEN`, then E onto 8,9; train all five; rest in a closet (scribes);
+  memorize the free L7/L8 slots; dqsheet again; the identifier; the red scroll 252's reader (a Red Robe: none in the
+  party); Selias (35).
+
 ## Player 521 (2026-12-23): out of the lighthouse by the two arches; across the straits; in Kristophan
 
 - **First run in the permanent lab** `~/gbr/player_lab/dq/` (no pN copy; `$R` = `dq/runs/player_522`, the Lead's run
