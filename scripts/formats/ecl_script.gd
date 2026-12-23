@@ -150,6 +150,9 @@ static func press_text() -> String:
 ## - rob_item_chance_third: ROB's item chance is its third operand (EclRob; Pool's handler reads the second twice).
 ## - load_char_not_found: a LOAD_CHAR past the list's end makes the next read of the condition cell (0x100) give 0
 ##   once (EclLoadCharacter, SpecialReadZ1).
+## - not_found_sticks: (with load_char_not_found) the not-found flag isn't cleared by the read: every read of 0x100
+##   gives 0 until a LOAD_CHAR finds a figure or a WHO (Silver Blades' SpecialReadZ1).
+## - who_clears_not_found: WHO clears the not-found flag (Silver Blades' EclWho).
 ## - window_reads_race: the character window's 0x72 reads the member's race (SpecialReadZ1; Pool's window read has
 ##   no case for it: a plain cell, 0).
 ## - window_reads_curse: the character window's 0x15 (Intelligence), 0xC9 (the magic-user level) and 0xD6 (the gender)
