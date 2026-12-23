@@ -218,11 +218,11 @@ the original restarted on slot I). **The vault's TAKE and POOL** (slot E, 7600 s
 ITEMS EXIT opens on MONEY with BANK OF GARGATH kept on row 15; MONEY the full-page coin list, HOW MUCH STEEL  WILL YOU
 TAKE? (two spaces: START.EXE 0xC75A); ITEMS the plain list from row 1 (no LOOT title), ITEMS : TAKE EXIT, TAKE moves
 the item with no line; back from TAKE the vault menu lights TAKE again (its own saved light); POOL pools the members'
-coins into the vault, so MONEY leaves the menu: o_vt0-o_vt11 pixel-equal now (four fixes). **Camp ALTER:** ORDER DROP
+coins into the vault, so MONEY leaves the menu: o_vt0-o_vt11 pixel-equal now (four fixes). **After a LOAD** both light the first member (the original restarted, LOAD E: lab combat214 o_le1, ours' e0). **Camp ALTER:** ORDER DROP
 SPEED ICON LEVEL EXIT opening on ORDER, LEVEL's NOVICE ... CHAMPION with the cell's level lit (0x4CF4 1-5, VETERAN 3):
 equal now (content only). Still open: the patrol fight's field (ours' camera and the figures' places differ: dice; the
 dead LUNA TICK lies on the original's field, not seen on ours' screen), the fight's clock (the original 12:34 to 12:57),
-the lit member after a LOAD (ours lights the first; the original's not seen after its LOAD), Pools' to-hit shift by
+Pools' to-hit shift by
 difficulty (fxengine.pas, not in ours), the camp's cast and MEMORIZE menus' first word (by the code).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
