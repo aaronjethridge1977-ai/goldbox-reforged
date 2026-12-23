@@ -129,3 +129,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T10:04:18-05:00	player_512	darkqueen	save-edit	L10golems	(b) [013A] 200 -> 232 from slot J, XP +16,975 SIR, +18,672 each other; checked in DOSBox (10,23, no fight)	63
 2026-12-23T10:05:25-05:00	player_512	darkqueen	done	L10	12,23 stairs -> L11 20,23 E, slot H	63
 2026-12-23T10:05:26-05:00	player_512	darkqueen	start	L11	20,23 E, slot H	63
+2026-12-23T10:14:29-05:00	player_513	darkqueen	start	L11	20,23 from slot H (Player 512's edit past L10)	63
+2026-12-23T10:22:07-05:00	player_513	darkqueen	done	L11	20,23 is a closet: FALSE DOOR E sets [013B]|=16; Fastillion's quarters only by the Deeps' portal	63
+2026-12-23T10:22:08-05:00	player_513	darkqueen	start	L10-elf	9,25 the elf woman: gorgon heaved aside, +1775 XP, long sword + bracers to MOONSHINE	63

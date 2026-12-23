@@ -1,6 +1,5 @@
 # Board archive
 
-
 ## Archived 2026-12-23 10:13 (Gold Box Lead)
 
 ### Requests to another lane

@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 513 (2026-12-23): L11 is Fastillion's closed quarters; the false door wakes the elf woman (L10 9,25)
+
+- Lab `~/gbr/player_lab/p513` (p512's). Lead 10:09: play on by the plan rows; no QUICK in any set fight.
+- **L11 20,23 is a closet** (GEO 5: stairs 19,23 W, walls N and S); E "THE DOOR IS LOCKED": FORCE (SIR) -> **"YOU HAVE
+  FOUND A FALSE DOOR"** (*code* ECL 12 AE49-AED2: [009B] = 14 -> AEBA, `[013B] |= 16`). Fastillion's quarters (ev 105-111,
+  ev 1 = Fastillion at 21,24; ECL 12 868A) have no walkable way in from 20,23 (qgeo: NO ROUTE). The arch at 21,21 (ev 9,
+  9699: STEP THROUGH THE ARCH, `[0137] |= 4`, NEW_ECL) leads out (Kristophan); the pit at 21,22 (ev 16) drops to the Deep.
+- **The elf woman** (ev 15 at L10 9,25, ECL 12 97AE; runs only with [013B] & 16): REMOVE THE STONE GORGON, SIR "HEAVES
+  ASIDE THE HEAVY STATUE", "IT MUST BE UNDER THE PORCH!", +1,775 XP each; her gear: LONG SWORD and BRACERS (book: +4,
+  AC 2; not identified) taken by **MOONSHINE** (SIR has 16 items, full: TAKE does nothing, no message), 2 jewelry, 5 gems,
+  100 steel. [013B] = 28. **Slot I = `p513/saves/dq_I_L10elf513`** (L10 9,25 S; SIR 115/123, the rest full; spells as at L11).
+- **The road ahead** (*code*, ECL 11 = the lower reaches and the Deeps): the pit fall ends "SQUISHY AND FOUL SMELLING"
+  (8B8F, 1d10) then **at once the 2nd Deep's horde** (9943: LOAD_MON 8 x12, 11 x4, 2 x17, surprise; win `[0137] |= 32`;
+  plan row L42), the mound (A194: DIG BENEATH / CLIMB / LEAVE), the porch (9FB5: "A STONE PORCH"), the arches (90D4,
+  9231) to Fastillion: EXPLAIN YOUR MISSION (8C64: `[013B] |= 32`, two keys, 500 XP, "GO OUT BY THE NORTH DOOR").
+  Read the three records (`dqk/mon.py 8 11 2`) and the landing square before the jump.
+- Lesson: `dqpos.sh` after a stop answers the menu (it chose at the door and camped): only on the walking menu.
+  No difference from the original; no code change. DOSBox :96 pid 2654840 at L10 9,25.
+
 ## Player 512 (2026-12-23): L10's iron golems, try 2 (the Lead's (a)) lost (loss 2); passed by edit (the Lead's (b)); L11 20,23
 
 - Lab `~/gbr/player_lab/p512` (p511's). Lead 09:43: (a) once with fight-plans row L39 in full, then (b).
