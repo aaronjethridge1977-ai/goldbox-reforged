@@ -1725,6 +1725,20 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 		else:
 			fire_shield_flames(i, true, id, dur)
 		return
+	if curse_kind == "heal":
+		# Silver Blades' Heal (P244, Combat 216; SpellCaster.heal: Talonius' Silver Blades magic.pas SpellHeal, read
+		# only): the cures, then the d4 and the target put at its maximum less it; a dying one stops dying, down still.
+		for j in targets:
+			var t: PartyMember = c.combatants[j].who
+			var lines := PackedStringArray()
+			SpellCaster.heal(t, c.roll(1, 4, "heal"), lines, true)
+			if t.status == PartyMember.STATUS_UNCONSCIOUS:
+				c.combatants[j].bleeding = 0
+			for l in lines:
+				c.message.emit(l)
+		return
+	if curse_kind == "cure_light":
+		id = 3     # Silver Blades' druid Cure Light Wounds (98): Cure Light Wounds' 1d8 (P244, Combat 216)
 	match (3 if serious else (-1 if curse_kind == "neutralize_poison" else id)):
 		-1:         # Curse's Neutralize Poison: a poisoned target (not an animated one) has its poison, its slowing and its
 			# ticks lifted, 0 HP made 1, and is back in the fight (enabled, OKAY: no line of its own, no square test),
