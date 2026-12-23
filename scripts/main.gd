@@ -4694,6 +4694,7 @@ func _start_event_fight() -> void:
 	_combat.wild = [_vm_block - 25, _vm.read_var(0x49C3), _vm.read_var(0x49C4), _vm.read_var(0x4AB3)] \
 			if _vm_block in WILD_MODE_BLOCKS else []
 	_combat.open_two = _vm.read_var(0x49E6) == 0   # COMBAT's distance is 2 (GAME.OVR 0x253D, 0x7955)
+	_combat.wild_river = _vm.read_var(0x49F3) != 0   # Death Knights' wilderness field's river (combat lane, Combat Chat 211)
 	# Curse's overland field (main chat 192): a fight while the cell 0x4BE6 is 0, by the place number.
 	_combat.curse_wild = _vm.read_byte(EclScript.to_engine(CurseOverland.location_cell())) if CurseWild.active() and CurseOverland.active() \
 			and _vm.read_var(0x49E6) == 0 else -1
