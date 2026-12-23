@@ -2108,10 +2108,19 @@ func _exec(ins: Dictionary) -> void:
 			_menu_kind = "yes_no"
 		"CLEAR_TEXT_EXIT":
 			# Death Knights (Combat Chat 210; Pools' table 0x23): the text box cleared, the view drawn again, the script
-			# ended (Talonius' Pools eclvm.pas EclRedrawExit, read only). Not yet seen in DKK.
+			# ended (Talonius' Pools eclvm.pas EclRedrawExit, read only). Seen (Combat 214, lab combat214 o_a4, o_a5,
+			# again in ours' a4 / a5): ECL1.36 0x9446 after Ayn Rampike's figure (9C06's SPRITE_START 64): the
+			# original's view drawn again without her; ours had kept the figure (picture 255: figure_kept). So a
+			# figure or a picture up is taken down.
 			text = ""
 			text_changed = true
 			draw_dirty = true
+			sprite_id = -1
+			figure_kept = false
+			if picture_up:
+				picture = 255
+				picture_up = false
+				gfx_shown = false
 			_restore_pick()
 			state = State.DONE
 		"PROGRAM":
