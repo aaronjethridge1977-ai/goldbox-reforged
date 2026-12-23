@@ -285,17 +285,24 @@ func _draw_mode() -> void:
 			# The original (main's cold-open capture, chat 38): green, a blank row between the
 			# lines; PRESS <ENTER> white.
 			var found_row := int(_layout().get("found_row", 0))
-			if found_row <= 0 or _won_text != FOUND_TEXT:
-				_scr.text(1, 3, _won_text, GameScreen.GREEN)
+			# Death Knights (game.json loot found_text, found_fight_only; Combat 212: START.EXE 0xD032's strings,
+			# Talonius' Pools postcbt.pas PostCombatSummary, read only; DOSBox lab combat212/film, the opening fight):
+			# the game's own wording, and the treasure line on row 10 only after a fight (a TREASURE alone says it
+			# on row 3).
+			var found_text := String(_layout().get("found_text", "THE PARTY HAS FOUND %sTREASURE!"))
+			var fight_only := bool(_layout().get("found_fight_only", false))
+			var row3 := found_text % "" if _won_text == FOUND_TEXT and _layout().has("found_text") else _won_text
+			if found_row <= 0 or _won_text != FOUND_TEXT or fight_only:
+				_scr.text(1, 3, row3, GameScreen.GREEN)
 			_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
 			_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
-			if found_row > 0:
+			if found_row > 0 and not (fight_only and _won_text == FOUND_TEXT):
 				# Silver Blades (game.json loot found_row; Talonius' Silver Blades postcbt.pas PostCombatSummary, read
 				# only): the won line on row 3 only after a fight, and the treasure's own line on row 10 every time, the
 				# pile's money or items: FOUND TREASURE! or FOUND NO TREASURE! (DOSBox main chat 260, ECL1.16's
 				# TREASURE from save A: data/c260/st260/op/o08b.png, the XP on rows 5 and 7, the treasure on row 10).
 				var none := _spoils != null and not _spoils.has_treasure()
-				_scr.text(1, found_row, "THE PARTY HAS FOUND %sTREASURE!" % ("NO " if none else ""), GameScreen.GREEN)
+				_scr.text(1, found_row, found_text % ("NO " if none else ""), GameScreen.GREEN)
 			_press_line()
 			_scr.update()
 		"menu":
@@ -364,10 +371,13 @@ func _draw_mode() -> void:
 ## Row 24's PRESS <ENTER>/<RETURN> TO CONTINUE: white, or in Curse inverse as its one-word menu (main chat 189, DOSBox
 ## after Tilverton's patrol: THE PARTY HAS WON's page, lab data/c189/tr_f2.png).
 func _press_line() -> void:
+	# Death Knights (game.json loot press_own; Combat 212, DOSBox lab combat212/film/fight2.mkv): the game's own
+	# wording (ecl.json press_text), inverse.
+	var t := EclScript.press_text() if bool(_layout().get("press_own", false)) else EclVM.PRESS_TO_CONTINUE
 	if GameScreen.inverse_highlight():
-		_scr.text_inverse(0, 24, EclVM.PRESS_TO_CONTINUE)
+		_scr.text_inverse(0, 24, t)
 	else:
-		_scr.text(0, 24, EclVM.PRESS_TO_CONTINUE, GameScreen.WHITE)
+		_scr.text(0, 24, t, GameScreen.WHITE)
 
 
 ## The LOOT list pages as the shop's list (Player 16's p16d1 after Norris: a 22-item pile shows
