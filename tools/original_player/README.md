@@ -14699,7 +14699,7 @@ open
 
 ## Player 524 (2026-12-23): the steel balanced; Selias joined; into the tombs
 
-- **Run `player_525` (the lab's folder name), 16:14 -, unattended**; DOSBox :96 pid 3769267 (not restarted).
+- **Run `player_525` (the lab's folder name), 16:14 - 16:27, unattended; stopped at the context line**; DOSBox :96 pid 3769267 (not restarted).
 - **Steel (VIEW, TRADE, *seen*):** TRADE TO? (Up/Down, `s`), SELECT TYPE OF COIN (`s` on STEEL), type the amount,
   Return. **A trade the receiver can't carry is refused without a word** (AXEL 3419 + 1280: nothing moved; + 500:
   move 12 -> 6). Moves: MOONSHINE 500 -> AXEL -> LUNA, LUNA 300 -> BAND. **Now SIR 9, AXEL 12, BAND 9, BOO 9, LUNA 12
@@ -14719,6 +14719,15 @@ open
   lightning bolt, 2d4 to some) -> ECL 42, GEO 11 at 27,27 N, 12:59 AM.
 - Slots: **E = `dq/saves/dq_E_tombs524_in`** (GEO 11, 27,27 N, in camp); `dq_E_kristo524_steel` (20,1, before).
   No difference from the original; no code change.
+- **The tombs (ECL 42 = block 26, GEO 11, 28 x 28; *code*):** event kinds 1, 3, 4, 5 go to ECL 43 (block 27), kinds 2,
+  6, 7 stay in 42. **The heart-shaped key = id 116 at 6,22** (a chest, facing N; ECL 42 A104), not reachable on
+  `dqw route` from 27,27: the walls between have kinds 4/5 with door bits (locked doors: PICK / CAST / LEAVE / USE HEART
+  KEY at ECL 42 9015). Kind 1 in ECL 43: 18 rats (text), 22 storage room, 27 shifting floor, **28 MONSTERS ATTACK
+  (LOAD_MON 1, 8)**, 30 a purification chamber. New lab tools: `dq/local/idgrid.py BLOCK` (every square's id, bit 7 or
+  not) and `dq/local/evsum.py LISTING TABLE=BASEID` (each id's handler: first texts, fights, facing checks).
+- Stopped at the context line (16:27). Next: `evsum.py` over ECL 42's tables (86DC=32, 92D7=96, A009=112) and ECL
+  43's (8ED6=48, 999B=64, A534=80); walk the reachable first section (ids 17-38, 94) and find the doors west toward
+  6,22; fight-plans section 5's must-dos (21 -> 32, 41, 42, 43, 47, 52, 53) by the ECL's texts.
 
 ## Player 523 (2026-12-23): trained all five; scribed, memorized every slot; sword and board
 
