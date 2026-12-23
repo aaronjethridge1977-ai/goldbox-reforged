@@ -131,8 +131,15 @@ and arrows from 41 (`area_symbols`): pixel-equal. **The keep walked** (6,9 to th
 a step keeps the text until the next key (`step_keeps_text`; Pools' MapMainMenu). **The camp** (o_c1-o_c4): THE
 PARTY MAKES CAMP (no dots), PIC 59, no CAMP: label, SAVE lit, REST's words as Curse's, REST TIME 00:04:15 for BAND
 AIDA's cure (a cast stays pending: `spells_pending`, Pools' RemoveSpell), the rest's 4:15, REST lit after, ENCAMP lit
-on the walking menu after (`walk_light_kept`): equal outside the place line. Still open on this path: the
-commander's chamber upstairs (event 5 with 0x4C1B = 1: how the stairs set it, not yet read); the names' level-up colour
+on the walking menu after (`walk_light_kept`): equal outside the place line. **The commander's chamber** (after the
+rest: 11,8 W to 8,7 W SPIRAL STAIRS. GO UP?, YES: YOU CLIMB THE STAIR. and 9,7 E THE KEEP'S UPPER STORY., then 11,8 E):
+'I AM POST COMMANDER BERTIL. I NEED YOUR HELP.' with his figure (SPRITE_START 64, 0, 255, 0: picture 255 keeps the
+figure, `picture_255_figure` as Silver Blades'; DKK's ALTER has no PICS, so figures always show: `monsters_always`),
+WILL YOU HELP? YES NO, 'PICK A DUTY.' CEMETERY PATROL GUARD, Enter taking the lit word each time (`enter_takes_lit`,
+`walk_enter_takes_lit`, the YES_NO kind too), CEMETERY's 'GO TO THE TEMPLE...', 'REMEMBER, THE TOWN IS SEALED.', the
+party set back on 10,8 E (lab combat212 o_w51-o_w65, o_b0-o_b8): every frame equal outside the party panel. Next on
+the path: the cemetery duty from the temple. Still open on this path: ALTER's words (ORDER DROP SPEED ICON LEVEL EXIT,
+o_alt.png; ours' not compared); the names' level-up colour
 after a fight (the original's magenta: CanLevelUp after AwardExperience; DKK's level tables not in ours); the place
 line drawn before the view on a step (the original; ours after); the text after the results page typing with LOADING
 before its PRESS (ours shows PRESS at once).
