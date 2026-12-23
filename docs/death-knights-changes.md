@@ -278,10 +278,13 @@ level + 60 x 3 fourth-level cleric slots (BAND AIDA, the only OKAY cleric), the 
 0 -> 94, AXEL 0 -> 22; then AXEL -> 100, BAND AIDA 3 -> 63), FIX lit after; ours the same 615 minutes and order.
 **Open:** (1) **the lit member at Kalaman's PRESS** (a fifth look: DREAM PAVILION's PRESS has no figure up and the
 arrows still don't step, so the 'figure up' guess is out). Pools' MenuHorizontalCharacterSelect steps on an extended
-key only when the interface isn't the area map and zone inDungeon is 1; the original's bank has the clock at ECL
-0x4BC6 (found by its value), so Pools' inDungeon would sit at 0x4BE3 (0 in Kalaman), but poking it 1, and each of
-0x4BD0-0x4BFF that read 0, didn't make Down step at the waiting PRESS (lab epoke.py): the cell or the interface byte
-is elsewhere (DS), GAME.OVR still to read. Pools' SelectPrevNextChar skips no one (so the three at 0 HP don't explain
+key only when the interface isn't the area map and zone inDungeon is 1. The original's bank (far pointer DS:0x8C2D =
+ECL 0x4B00) has the clock at 0x4BC6 (found by its value) and DKK's inDungeon at **0x4BE6** (the loaded code tests
+es:[di+0xE6] against 0 in 20 places; 1 in Kalaman), so that condition holds; poking each of 0x4BD0-0x4BFF that read 0
+to 1 didn't make Down step at the waiting PRESS (lab epoke.py), and the one test of 0x4BE6 against 1 (0x3E62F, linear,
+in memory) is a wall-table routine. The missing condition is outside the bank (the interface byte or another DS
+variable): next, find the menu's select call in the loaded code. Also from the loaded code: **the sky's hour test**,
+es:[di+0xC9] (the hour) against 14 at 0x48500: below it the next blit is skipped (jb 0x48530), from 14 a second picture is drawn over the first, as ours now does. Pools' SelectPrevNextChar skips no one (so the three at 0 HP don't explain
 it). (2) After the original's save the camp asks QUIT TO DOS YES NO with NO lit: Right lit YES and Enter quit (a lab
 lesson; ours' camp SAVE not compared there). (3) The bazaar's alarm (0x4C08 1, 'AT LEFT THE FABRIC WALL IS SLASHED
 OPEN.' in the lanes) and the way south after the kidnappers: the next step.
