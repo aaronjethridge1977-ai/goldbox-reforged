@@ -14659,6 +14659,20 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 488 (2026-12-22): the mage room at 0,37 lost twice (a Delayed Blast Fireball wizard); defeat report (context-limited)
+
+- Lab `~/gbr/player_lab/p488` (p487's). Camp at 5,36: REST 10.5 h unbroken, FIX: all full (slot I copy
+  `p488/saves/dq_I_536rested488.QSV`). To 2,35 W; Bless (BAND), Resist Fire (BOO on LUNA), Prayer (BOO), Minor Globe
+  (MOONSHINE); **slot H = the door** (`p488/saves/dq_H_mdoor488.QSV`). LUNA has no Minor Globe memorized.
+- W onto 1,35 (event 24): text only ("a cozy fireside scene ... disrupted"; "to the south, a door slams"). S S W onto
+  0,37 (event 25): **"YOU INTERRUPT AN EVIL MAGE IN THE MIDDLE OF AN INCANTATION!"**: a DARK WIZARD (37 HP) + 4 BLACK
+  ROGUEs (55). **The wizard's Delayed Blast Fireball hits all six** (SIR 84, BAND 42, MOONSHINE 42, LUNA 21 with
+  Resist Fire): round 1 unless hit before his turn. **Nothing but AXEL's lance hurt him** (*seen*): Silence, Hold
+  Monsters, Hold Person, Ice Storm, MM x3 all did nothing; mirror images; Dispel took his AC -1 -> 3 only. A caster
+  hit by the DBF loses CAST that round (card 2, *seen*). Try 1 abandoned before a death (MOONSHINE 16/58 facing a 2nd
+  DBF); try 2: the 2nd DBF killed MOONSHINE (wizard at 2 HP). **Two losses: defeat report
+  `dqk/defeat_magesroom488.md`, to the Lead** (board). DOSBox :96 reloaded at H. No difference; no code change.
+
 ## Player 487 (2026-12-22): F3, the foiled ambush at 5,37, won by hand, no deaths; AXEL's green fire cured (context-limited)
 
 - Lab `~/gbr/player_lab/p487` (p486's). New: `cyan.py PNG` (the 8-px text rows holding cyan ink: the spell list's or
