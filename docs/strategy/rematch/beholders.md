@@ -201,3 +201,14 @@ Bless, Cure Light Wounds, Detect Magic, Protection from Evil, Resist Cold; `rm1/
 clerics' Dispel Magic (BAND 5, BOO 4) is the only cure in hand. (3) The fighters must stand in front at the start
 (the corridor is two wide and the clerics blocked them). (4) Keys: in MOVE/ATTACK, **Esc undoes the move**; at the
 menu, **e is END** (it ended AXEL's turn beside the beholder); after a move, d (DONE) gives the menu back.
+
+**L9 patrol, Rematch try 2 (Rematch 4, 09:38-10:03): LOST (SIR DISINTEGRATED; the fight's 2nd loss, card 17: stop).**
+From slot I, log `rm1/try2_rm4/war_log.txt`, driver `rm1/try2_rm4/war9r.sh` (fighters: `hitb.sh`, the beholder by
+AIM MANUAL over the 8 squares, else a gorgon; clerics stop when a fighter flees). Rounds 1-3: SIR 19 and AXEL 12 on
+gorgons, BAND on one; three Hold Monsters (LUNA 2, MOONSHINE 1): by round 4 **four gorgons left, all HELPLESS**; the
+beholder **at range 10** (round 4), FEAR aborted twice early. Round 4: FEAR: **SIR flees**; SLOW on all six again;
+SLEEP aborted. Round 5: **BOO's Dispel Magic on SIR** (an area: SIR, BAND, MOONSHINE and a gorgon IS AFFECTED).
+Rounds 6-7: SIR slays a helpless gorgon; FEAR again (SIR, AXEL, BAND flee; a gorgon too); CAUSE SERIOUS on BAND 9;
+the beholder in melee; SIR attacks it and misses; **DISINTEGRATE: SIR IS DISINTEGRATED**.
+**Read from it:** the Holds win the gorgons; the beholder's FEAR every round beats one Dispel a round, and its rays
+kill once it is close. Defeat report `player_lab/rm1/defeat_L9patrol_rm.md`, to the Lead.
