@@ -14659,6 +14659,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 512 (2026-12-23): L10's iron golems, try 2 (the Lead's (a)) lost (loss 2); passed by edit (the Lead's (b)); L11 20,23
+
+- Lab `~/gbr/player_lab/p512` (p511's). Lead 09:43: (a) once with fight-plans row L39 in full, then (b).
+- Camp at 10,24: one MM each dropped (CAST it in camp: LOSE IT? YES), **Enlarge memorized by both mages** (the lost
+  spell comes back queued on the MEMORIZE list: EXIT discards it, then pick; SPELLS OK? KEEP), REST with no fight;
+  Enlarge on SIR and AXEL, Prayer (BOO), Bless (BAND), N, ATTACK.
+- Try 2: the field has a 2-square gap in the wall S of the party. **Moving in DQK combat is by direction keys** on the
+  member's menu (PgDn = SE; MOVE LEFT counts down; UNDO, DONE), no MOVE item. **Stepping away from touching golems
+  draws a free blow each step: BAND 84 -> 8 in three steps, SIR 115 -> 62.** Fall-back order matters: AXEL and SIR
+  plugged the gap before BAND and MOONSHINE were through. **The golems walk round the wall's west end into the gap**;
+  QUICK walked SIR and AXEL out of the gap to strike (19, 23 a hit). Round 3: MOONSHINE down, no golem dead: **loss 2**.
+- **Passed by edit** (slot J door save -> `p512/saves/dq_I_L10golems_edit512`): byte 313 ([013A]) 200 -> 232 (ev 76's
+  win bit 32), **XP +16,975 SIR, +18,672 each other** (101,850 / 6; the others' 1.1x). Booted, N onto 10,23: no fight.
+  `ugo.sh 12 23`: **L11 20,23 E, slot H `p512/saves/dq_H_L11arrive512`**. Door save in
+  `.lab/for-jeremy/darkqueen-L10-iron-golems/` (D: copy). DOSBox :96 pid 2654840 at L11 20,23.
+- Card 17: L8 chest, L9 patrol and L10 golems were passed by edit in a row (the third by the Lead's call); the next set
+  fight is warn-and-wait again. Item 3 (L8's chest items by edit) waits: the coach's item writer hasn't landed.
+  No difference from the original; no code change.
+
 ## Player 511 (2026-12-23): L9 -> L10; the iron golems at L10 10,23 (the only way to L11), try 1 lost (loss 1)
 
 - Lab `~/gbr/player_lab/p511` (p510's; new `plan_L10golems.md`, `g10.sh`, `q10.sh` SIR/AXEL QUICK + the rest GUARD).

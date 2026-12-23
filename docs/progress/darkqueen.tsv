@@ -124,3 +124,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T09:08:55-05:00	player_510	darkqueen	save-edit	L9patrol	(c) [013A] |= 8 from slot G	62
 2026-12-23T09:15:29-05:00	player_511	darkqueen	start	L10	Luminari L10 at 12,24 E, slot I	62
 2026-12-23T09:40:36-05:00	player_511	darkqueen	lost	L10golems	try 1: 7 iron golems at 10,23; lances hurt (15-17 a hit, AI on QUICK); a member KILLED by round 3: loss 1; slot J door	62
+2026-12-23T09:55:33-05:00	player_512	darkqueen	start	L10golems	try 2 (a): rested, Enlarge on SIR and AXEL, Prayer, Bless; fall back S	62
+2026-12-23T10:03:05-05:00	player_512	darkqueen	lost	L10golems	try 2 (a): fall back S cost BAND 76 HP in free attacks, golems came round the west side into the gap, QUICK walked SIR/AXEL out; MOONSHINE down round 3: loss 2	63
+2026-12-23T10:04:18-05:00	player_512	darkqueen	save-edit	L10golems	(b) [013A] 200 -> 232 from slot J, XP +16,975 SIR, +18,672 each other; checked in DOSBox (10,23, no fight)	63
+2026-12-23T10:05:25-05:00	player_512	darkqueen	done	L10	12,23 stairs -> L11 20,23 E, slot H	63
+2026-12-23T10:05:26-05:00	player_512	darkqueen	start	L11	20,23 E, slot H	63
