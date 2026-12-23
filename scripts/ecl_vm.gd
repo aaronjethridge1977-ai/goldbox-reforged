@@ -1125,6 +1125,21 @@ func _char_set(off: int, v: int, whole := false) -> bool:
 		if v == 0:
 			_blank_name = selected
 		return true
+	if off >= 0x1B and off <= 0x64 and EclScript.rule("window_wiz"):
+		# Death Knights (Combat 212; GAME.OVR 0x766B-0x769A): the member's spell block, slot off - 0x1B (ECL1.36 spends
+		# a cast by writing its id + 128 there: learning again).
+		var b := m.memorized_game_bytes()
+		var slot := off - 0x1B
+		while b.size() <= slot:
+			b.append(0)
+		b[slot] = v
+		var out: Array[int] = []
+		for k in range(b.size() - 1, -1, -1):
+			var w := int(b[k])
+			if w != 0:
+				out.append((w & 0x7F) + PartyMember.LEARNING if w & 0x80 else w)
+		m.memorized = out
+		return true
 	if off == 0x100 and EclScript.rule("window_reads_silver"):
 		# Silver Blades' SpecialWriteZ1 (main chat 258, read only): 1 makes the member okay and in play (ECL2.52's heal
 		# revives the fallen); any other value does nothing (no dismissal, no stone).
@@ -2069,6 +2084,27 @@ func _exec(ins: Dictionary) -> void:
 					var d := RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
 					for slot in int(pf[1]) if not pf.is_empty() else 0:
 						if int(pf[0]) + slot < d.size() and d[int(pf[0]) + slot] == id:
+							found = true
+							place = slot
+							break
+					if found:
+						break
+			elif EclScript.rule("spell_wiz_slots"):
+				# Death Knights (Combat 212; GAME.OVR 0x2994, the handler of op 0x3B): each member in play (record +0xC8)
+				# with a spell block, its memorized slots 0..0x49 (the .WIZ's first bytes) in party order; the first
+				# holding the id exactly answers its slot and party index; nobody: slot 255, the last member's index
+				# (as Talonius' Pools EclSpell, read only). DOSBox lab combat212: ECL1.36's MANY ARE IN AGONY. HELP WITH
+				# HEALING? YES, WILL BAND AIDA CAST CURE LIGHT WOUNDS?; ours used Pool's first-member bytes and found none.
+				var found := false
+				place = 255
+				for i in party.size():
+					who = i
+					var m := party[i] as PartyMember
+					if not (m.status in [PartyMember.STATUS_OKAY, PartyMember.STATUS_ANIMATED]):
+						continue
+					var b := m.memorized_game_bytes()
+					for slot in mini(b.size(), 0x4A):
+						if int(b[slot]) == id:
 							found = true
 							place = slot
 							break
