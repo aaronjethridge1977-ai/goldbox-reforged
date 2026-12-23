@@ -2511,6 +2511,12 @@ func _exec(ins: Dictionary) -> void:
 			if _wait_typing():
 				return
 			# A figure walks up: sprite id, starting distance, the portrait it ends on.
+			# Pools (ecl.json rule "sprite_3d_only"; Talonius' Pools eclmenu.pas DisplayMonster, read only): no figure
+			# for sprite 255 and the picture only in the 3D view; with the view off, nothing drawn (Death Knights,
+			# Combat Chat 210, DOSBox: ECL1.16's THE BATTLE IS JOINED. over PICTURE 112, cap/b9).
+			if EclScript.rule("sprite_3d_only") and read_byte(VIEW_3D) == 0:
+				write_byte(APPROACH_MAX, _value(a[1]))
+				return
 			sprite_id = _value(a[0])
 			sprite_started = true
 			gfx_shown = true

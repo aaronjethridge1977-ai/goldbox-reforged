@@ -28,5 +28,6 @@
 	"calls": {
 		"0x2DCB": "0x2C90"
 	},
-	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE"
+	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE",
+	"rules": {"sprite_3d_only": true, "_sprite_3d_only": "Combat 210: SPRITE_START draws nothing with the 3D view off (Pools' DisplayMonster: no figure for sprite 255, the picture only in the 3D view; DOSBox: ECL1.16 0x8603 START 255, 0, 1 keeps PICTURE 112 up, cap/b9)."}
 }
