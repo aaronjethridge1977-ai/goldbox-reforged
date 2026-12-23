@@ -20,11 +20,18 @@ def _glyphs():
 G = _glyphs()
 
 
-def _game(path):
-	im = Image.open(path).convert('RGB')
+def _game(path, box=(0, 0, 320, 200)):
+	"""The 320x200 game screen as rows of 0xRRGGBB (only box's rows and columns filled, the rest 0); path: a PNG or a PIL
+	image (an 800x600 grab)."""
+	im = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGB')
 	if im.size != (800, 600): raise SystemExit('dqtext: %s is %dx%d, not the 800x600 grab' % (path, *im.size))
-	px = im.load()
-	return [[(lambda c: (c[0] << 16) | (c[1] << 8) | c[2])(px[80 + 2 * x, 100 + 2 * y]) for x in range(320)] for y in range(200)]
+	b = im.tobytes()
+	x0, y0, x1, y1 = box; out = []
+	for y in range(200):
+		if not y0 <= y < y1: out.append([0] * 320); continue
+		o = ((100 + 2 * y) * 800 + 80) * 3
+		out.append([0] * x0 + [(b[o + 6 * x] << 16) | (b[o + 6 * x + 1] << 8) | b[o + 6 * x + 2] for x in range(x0, x1)] + [0] * (320 - x1))
+	return out
 
 
 def _cell(b):
@@ -40,11 +47,14 @@ def _cell(b):
 	return None
 
 
-def read(path):
-	"""[(y, text, [(x0, x1, ink colour)])], top to bottom."""
-	a = _game(path); H, W = 200, 320; rows = {}
-	for y in range(H - 7):
-		cells = [_cell([r[cx * 8:cx * 8 + 8] for r in a[y:y + 8]]) for cx in range(W // 8)]
+def read(path, box=None):
+	"""[(y, text, [(x0, x1, ink colour)])], top to bottom. path: a PNG or a PIL image. box: (x0, y0, x1, y1) in game
+	pixels, only that part (x on the 8-pixel grid; the text keeps its columns: blanks to the left of x0)."""
+	H, W = 200, 320; rows = {}
+	x0, y0, x1, y1 = box = box or (0, 0, W, H)
+	a = _game(path, box)
+	for y in range(y0, min(y1, H) - 7):
+		cells = [_cell([r[cx * 8:cx * 8 + 8] for r in a[y:y + 8]]) if cx >= x0 // 8 else None for cx in range(min(x1, W) // 8)]
 		s = ''.join(c[0] if c else ' ' for c in cells)
 		words = s.split(' '); al = [any(ch.isalnum() for ch in w) for w in words]
 		# lone marks are a picture's cells; a mark between two words on the line ('RANGE = 17') is text

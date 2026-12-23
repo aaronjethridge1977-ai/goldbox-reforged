@@ -59,3 +59,25 @@ the Player's slot F; a given Staff Sling +3 shows, readies (THAC0 10 -> 6, 2D4+3
 White Mage Scroll's spells match SCRIBE. Luminari's chest (ECL 12 A4FD: 49, 252, 254) = MIRROR, RED MAGE SCROLL
 (Disintegrate, Mass Invisibility, Meteor Swarm), WHITE MAGE SCROLL (Delayed Blast Fireball, Otto's Irr. Dance,
 Power Word Kill).
+
+**The fight tool (Coach 36): `fight.py`** (shared as `~/gbr/player_lab/shared/dqfight.py`; the Gold Box `fight.py`
+there is another tool). It reads the running game's memory (DOSBox's RAM through `/proc/PID/mem`: the DOSBox on
+`$DISPLAY`, or `DQ_DOSBOX_PID`), so no picture is read to know who stands where, and keys go by keys.py.
+- `fight.py list` / `map` / `status [MEMBER]`: every combatant (id, name, square(s), HP, status, AC); the arena as
+  letters with each one's squares and range from whoever's turn it is; the party (HP, status, effect ids), in a fight
+  and in camp.
+- `fight.py aim X,Y | +DX,-DY | "#ID" | NAME`: AIM MANUAL onto that square (a 2x2 worm, a 1x2 otyugh, a 2x1 beetle:
+  its square nearest the member), checks the panel and the bar, presses TARGET (no TARGET = exit 5, left open).
+  Works from the member's menu, the AIM menu and a spell's aim. `fight.py cast SPELL [TARGET]` picks the row by name.
+- `fight.py watch` (and after aim / cast / `do KEY`): every turn (`turn: #id NAME` from memory, one per foe), every
+  text (grabs every 0.05 s: an attack's text stays ~0.4 s) and every HP and status change from memory, to the next
+  member's turn (0), a delayed spell's aim (0), a prompt (3) or the timeout (4). `--log FILE` appends with the time.
+What memory holds is in its docstring (offsets from DQK's PSP). **Checked in coach3 c36 (2026-12-23, L42's fight, two
+boots):** list against NEXT's targets and the screen; aim by square, offset, id and name, melee and spells (MAGIC
+MISSILE on a beetle and a 2x2 worm, CURE LIGHT WOUNDS on MOONSHINE, FIREBALL on an otyugh: 8 hits logged); status
+codes against the screen: 5 DYING (a beetle, then MOONSHINE: GOES DOWN AND IS DYING), 6 DEAD (AXEL: IS KILLED),
+4 UNCONSCIOUS (after BANDAGE; and a save with the byte set: VIEW reads STATUS:UNCONSCIOUS). Seen there: **AIM and a
+spell's aim open on a target or on the caster (MAGIC MISSILE opened on LUNA herself, TARGET lit)**; FIREBALL, CURE
+LIGHT and CURE SERIOUS WOUNDS are delayed (the target is asked on a later turn; BAND lost one to a hit: LOST A SPELL);
+a blank panel with no TARGET on a square 4 away from LUNA (a worm): no line of sight, I take it. Not done: the walls
+(the terrain grid wasn't found; `map` shows combatants only), effect names (ids only), a fight's end.
