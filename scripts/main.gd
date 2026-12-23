@@ -1633,7 +1633,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				# PARLAY from the rakshasa's COMBAT WAIT FLEE PARLAY keeps "A RAKSHASA RESIDES HERE IN SPLENDOR" over HAUGHTY
 				# SLY NICE MEEK ABUSIVE; check 729): the encounter menu and PARLAY leave it too (Talonius' Pool v1.3 and Curse
 				# eclvm.pas EclEncounter, EclParlay, read only: neither clears the window).
-				if _vm._menu_kind in ["", "encounter", "parlay"] and not _vm.menu_vertical:
+				# Death Knights' YES_NO too (Combat 212, DOSBox: ECL1.36 11,3's STAIRS. GO UP INTO THE TOWER? stays after
+				# YES, lab combat212 o_w16.png; Talonius' Pools eclvm.pas EclYesNo, read only, clears the bottom line only).
+				if _vm._menu_kind in ["", "encounter", "parlay", "yes_no"] and not _vm.menu_vertical:
 					_message.text = _vm.text
 				else:
 					_message.text = ""
@@ -3154,7 +3156,13 @@ func _step_into(next: Vector2i) -> void:
 	if _vm.ecl != null:
 		_sync_position_to_vm(_facing)
 		_write_wall_ahead()   # GAME.OVR 0x16E71: the new square's wall
+		# Death Knights (game.json step_keeps_text; Combat 212, DOSBox: ECL1.36 11,3 E, STAIRS. GO UP INTO THE TOWER?,
+		# YES: the text stays on 12,3, lab combat212 o_w16.png; ours cleared it): the text box is cleared only when the
+		# walking menu takes the key (Talonius' Pools of Darkness explore.pas MapMainMenu, read only), not on arrival.
+		var keep := _vm.text if bool(GameData.game().get("step_keeps_text", false)) else ""
 		_vm.clear_output()
+		if keep != "":
+			_vm.text = keep
 		_vm.walk_menu_next = true   # chat 117: the walking menu stays on row 24 while the square's text types
 		# Main chat 264 (DOSBox, Silver Blades save C, ECL1.33's wyrm at 7,7: the original turns PIC 6's frames at
 		# each PRESS, ours held the first): the walking loop sets the flag after every step, a plain one too, before
