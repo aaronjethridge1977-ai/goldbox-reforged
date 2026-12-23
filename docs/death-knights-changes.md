@@ -225,6 +225,37 @@ dead LUNA TICK lies on the original's field, not seen on ours' screen), the figh
 Pools' to-hit shift by
 difficulty (fxengine.pas, not in ours), the camp's cast and MEMORIZE menus' first word (by the code).
 
+**The map of the lands and Kalaman (Combat 215, lab combat215; the original on :90; new original save J at Kalaman's
+square on the overland, dkroot/SAVE, its old 19:11 files in combat215/bak; ours on combat215/dkgameJ with
+`dkwinJ.sh`):** from slot I the party wraps to 15,7, and off the east edge LEAVE THE OUTPOST? then YOU ARE AT THE
+GARGATH OUTPOST. DO YOU ENTER?; NO leaves the party on the map of the lands at 32,13 (game 0x4BC3, 0x4BC4). **ECL1.17**
+(the map's script): the on-move (0x8239) steps by the heading [4BEA] (0x94B7...) and refuses a square whose terrain in
+the 38 x 15 table at 0x9965 (row by y; the block has a 2-byte header before 0x8000) is 20 (THE MOUNTAINS ARE TOO
+HIGH!!!) or 25 (YOU DON'T HAVE A BOAT!!!) (0x955B); values 1-17 are places (0x8267's ON_GOTO: 1 Kalaman 25,1, 2 the
+cave 5,2, 3 Dargaard Keep 22,3, 4 Quazle 14,4, 5 the Cerberus graveyard 22,4, 6 Cerberus 23,4, 7 a strange town
+31,5, 8 the High Clerist's Tower 2,8, 9 Vingaard Keep 11,9, 10 Throtl Keep 23,11, 11 Cekos 7,13, 12 Turef 22,13, 13
+the Gargath outpost 33,13, 14-17 events); each step is 12 hours (seen twice: 13:17 at 32,13, 01:17 seven steps on,
+13:17 seventeen more at Kalaman). The walking menu there is MOVE ENCAMP, MOVE's EXIT (o_j0); ours had the 3D walk's
+seven words and no steps: **fixed** (game.json overland_walk, Champions' keys). The map's encounters (0x8B2E, by
+time): YOU HAVE RUN INTO A GROUP OF UNDEAD. / WHAT DO YOU DO / ATTACK FLEE (0x931B; FLEE rolls d100 against 20 x the
+difficulty, 0x8F27, its direction not read: YOU ESCAPE!, three times of three at VETERAN), THERE IS A PARTY OF HUMANS IN THE DISTANCE. ATTACK FLEE TALK WAIT (0x8D48); at 34,9
+YOU SEE A GROUP OF SOLAMNIC KNIGHTS SURROUNDED BY UNDEAD. SAVE THEM / LEAVE (0x88EC; once: 0x4C3D bit 4 is set before
+the menu; SAVE THEM is a fight, LOAD_MON 23, 22, 17, 64, then 10000 XP; the original's run took LEAVE). **Compared:**
+the LOAD of J pixel-equal; a step and back to YOU ARE OUTSIDE THE CITY OF KALAMAN. DO YOU ENTER? pixel-equal; the
+UNDEAD encounter's page equal outside the square and the moons (another day); Kalaman's CITY KNIGHTS GREET YOU. and
+28 steps of its lanes (6,15 to 15,12: the signs 'BAZAAR GUARD / KNIGHTS OF SOLAMNIA', 'HEADLEY'S PUB', 'TEMPLE OF KAL'
+by the wall ahead, 0x8678; KNIGHTS GUARD THE BAZAAR GATE.; CITIZENS STROLL IN THE LANE. by chance in both) equal
+outside the lit member and ours' mini-map (which moves the clock up a row beside 15,12 N: QoL). **Open:** (1) **the
+lit member at Kalaman's PRESS:** the original's Up and Down leave the light at the greeting's and the bazaar gate's
+PRESS (DOSBox o_u0-o_u2, o_bz_*, after a LOAD in Kalaman o_F_*, with AXEL lit o_A_*: four looks), where Combat 213
+saw them step it at the outpost's A PLAIN HOME. (combat213 o_u4-o_u8); ours steps it (press_steps_member), so ours lit
+LUNA TICK after the gate's third Up. Pools' MenuHorizontalCharacterSelect (eclmenu.pas, read only) steps only with
+zone inDungeon 1 (0x4BE6 reads 1 here) and not on the area map; both of Kalaman's PRESSes have a figure up
+(SPRITE_START 64), A PLAIN HOME none: the likeliest rule, not yet found in GAME.OVR. (2) **Camp FIX:** the original's
+camp has SAVE VIEW MAGIC REST ALTER FIX EXIT (o_x1); ours has no FIX for Death Knights (camp_fix.gd knows Curse's
+and Silver Blades' rules; DKK's to read from GAME.OVR, Pools' camp.pas the nearest). (3) Kalaman's commander (event 24,
+'GONE TO VINGAARD', at 1,4 by the map) not reached yet.
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
