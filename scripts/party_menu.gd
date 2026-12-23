@@ -45,7 +45,7 @@ const LETTERS := ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
 ## creation with saves A-F, H, I: "A B C D E F H I"; Talonius' Curse LoadGame, read only).
 func _load_letters() -> Array:
 	var saves := GameData.save_folder(game_path)
-	return LETTERS.filter(func(l): return GameData.exists(saves.path_join("SAVGAM%s.DAT" % l)))
+	return LETTERS.filter(func(l): return GameData.exists(saves.path_join(GameData.save_file(l))))
 
 var party: Array[PartyMember] = []
 var roster: Array[PartyMember] = []   # characters removed from the party

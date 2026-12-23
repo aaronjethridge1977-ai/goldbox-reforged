@@ -106,7 +106,7 @@ func open(path: String, quick: bool) -> void:
 	_saves.clear()
 	_opened_ms = Time.get_ticks_msec()
 	for c in "ABCDEFGHIJ":
-		if GameData.exists(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % c)):     # P165: the .CFG's folder
+		if GameData.exists(GameData.save_folder(game_path).path_join(GameData.save_file(c))):     # P165: the .CFG's folder
 			_saves.append(c)
 	_continue_slot = _newest_save()
 	_title.visible = true
@@ -512,7 +512,7 @@ func _newest_save() -> String:
 		if SaveListScreen.quick_path != "":
 			best_t = FileAccess.get_modified_time(SaveListScreen.quick_path)
 	for c in _saves:
-		var t := FileAccess.get_modified_time(GameData.real_path(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % c)))
+		var t := FileAccess.get_modified_time(GameData.real_path(GameData.save_folder(game_path).path_join(GameData.save_file(c))))
 		if t > best_t:
 			best = c
 			best_t = t

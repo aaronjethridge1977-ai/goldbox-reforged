@@ -21,10 +21,12 @@ const SETTINGS_PATH := "user://settings.cfg"
 const DEFAULT_GAME := "poolrad"
 ## The names the game setting takes for each game (the lab's GBR_GAME says "pool").
 ## Silver Blades (main chat 252): lab only so far (content/silverblades/game.json lab_only); Champions of Krynn (main chat
-## 269) too (content/champions; "krynn1" is content/library.json's row for it).
+## 269) too (content/champions; "krynn1" is content/library.json's row for it); Death Knights of Krynn (Combat Chat 210)
+## too (content/deathknights; "krynn2").
 const GAME_ALIASES := {"pool": "poolrad", "poolrad": "poolrad", "curse": "curse", "coab": "curse",
 	"silverblades": "silverblades", "silver": "silverblades", "sotsb": "silverblades",
-	"champions": "champions", "krynn": "champions", "krynn1": "champions", "cok": "champions"}
+	"champions": "champions", "krynn": "champions", "krynn1": "champions", "cok": "champions",
+	"deathknights": "deathknights", "dkk": "deathknights", "krynn2": "deathknights"}
 
 static var _game_id := ""
 static var _game := {}
@@ -106,6 +108,12 @@ static func save_offset(name: String, default: int) -> int:
 	if not g is Dictionary or not g.has(name):
 		return default
 	return String(g[name]).hex_to_int()
+
+
+## The original's saved-game file for slot `letter` (SAVGAM<letter>.DAT; Death Knights' .PTY: game.json "save" ext,
+## Combat Chat 210).
+static func save_file(letter: String) -> String:
+	return "SAVGAM%s.%s" % [letter.to_upper(), String(game().get("save", {}).get("ext", "DAT"))]
 
 
 static func _pick_game() -> String:

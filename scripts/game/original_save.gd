@@ -52,13 +52,40 @@ static func script_bytes() -> int:
 
 
 static func pos_at() -> int:
-	return SCRIPT_AT + script_bytes()
+	return GameData.save_offset("pos_at", SCRIPT_AT + script_bytes())
+
+
+## Whether the save keeps a cell in one byte (Death Knights' .PTY: its three banks as bytes from byte 1, the cells in
+## cell_address order; game.json "save" cell_bytes; Combat Chat 210), not a word.
+static func cell_bytes() -> bool:
+	return bool(GameData.game().get("save", {}).get("cell_bytes", false))
+
+
+## Save byte `s`'s cell k (cell_address order) as [low byte, high byte].
+static func cell_of(s: PackedByteArray, k: int) -> Array:
+	if cell_bytes():
+		return [s[1 + k] if 1 + k < s.size() else 0, 0]
+	return [s[1 + 2 * k], s[2 + 2 * k]]
+
+
+## Save byte `s`'s cell at ECL address `a` (one of the banks'), its low byte.
+static func cell_at(s: PackedByteArray, a: int) -> int:
+	var k := a - 0x4900
+	if a >= 0x9700:
+		k = a - 0x9700 + 0x800
+	elif a >= 0x6B00:
+		k = a - 0x6B00 + 0x400
+	return int(cell_of(s, k)[0])
 
 
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
 		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = []) -> bool:
 	letter = letter.to_upper()
+	# Death Knights' .PTY isn't written yet (Combat Chat 210: its four member files and pointers, section 3 of
+	# docs/death-knights-changes.md): no save rather than one in Pool's layout under its name.
+	if cell_bytes():
+		return false
 	# Main chat 182: the game's own layout (content/<game>/game.json "save"; Pool's when it gives none). Curse's
 	# (Talonius' Curse saveload.pas SaveGame, read only; DOSBox saves in the lab): 0x335D bytes, the same cells,
 	# script and square; at 0x3206 the interface state before and now (4 or 3, then 2: camping), then the three wall sets as

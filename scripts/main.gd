@@ -565,7 +565,7 @@ func _record_start(kind: String, letter: String = "") -> void:
 		var saves := GameData.save_folder(_game_path)     # the game's save folder (P165)
 		for f in GameData.list_files(saves):
 			var u := f.to_upper()
-			if u == "SAVGAM%s.DAT" % letter.to_upper() or u.begins_with("CHRDAT%s" % letter.to_upper()):
+			if u == GameData.save_file(letter) or u.begins_with("CHRDAT%s" % letter.to_upper()):
 				files[f] = GameData.real_path(saves.path_join(f))
 		var c := CompanionSave.path(_game_path, letter)
 		if FileAccess.file_exists(c):
@@ -641,8 +641,8 @@ func _moons_from(s: PackedByteArray) -> void:
 		var a := String(c).hex_to_int()
 		if s.is_empty():
 			_vm.write_byte(a, int(start.get(c, 0)))
-		elif 1 + 2 * (a - 0x4900) < s.size():
-			_vm.write_byte(a, s[1 + 2 * (a - 0x4900)])
+		elif 1 + 2 * (a - 0x4900) < s.size() or OriginalSave.cell_bytes():
+			_vm.write_byte(a, OriginalSave.cell_at(s, a))
 
 
 ## Pool's start, when the game's description gives none.
@@ -2453,12 +2453,14 @@ func _wall_slots_reset() -> void:
 ## (a length byte and 40 bytes each).
 func load_original_save(letter: String) -> bool:
 	var saves := GameData.save_folder(_game_path)     # the game's save folder (main chat 204, P165: GOG's Curse C:\SAVE\)
-	var path := saves.path_join("SAVGAM%s.DAT" % letter.to_upper())
+	var path := saves.path_join(GameData.save_file(letter))
 	var s := GameData.read_bytes(path)
 	# Silver Blades' save holds no script bank (game.json "save" script_bytes 0; main chat 253): everything after the
 	# cells comes 0x1E00 bytes earlier, the square at OriginalSave.pos_at() (0x1401) and the interface bytes after it.
 	var pos_at := OriginalSave.pos_at()
 	var min_size := 0x3300 - (OriginalSave.SCRIPT_BYTES - OriginalSave.script_bytes())
+	if OriginalSave.cell_bytes():
+		min_size = GameData.save_offset("size", min_size)     # Death Knights' .PTY, 2,913 bytes (Combat Chat 210)
 	_menu_was_wild = false
 	CurseTraining.victory_start = false   # and by a load
 	_move_mode = false     # main chat 254: as the original's load (the game loop zeroes move mode)
@@ -2480,7 +2482,7 @@ func load_original_save(letter: String) -> bool:
 		if n <= 0 or n > 12:
 			continue
 		var stem := s.slice(o + 1, o + 1 + n).get_string_from_ascii()
-		var m := PartyMember.load_files(saves.path_join(stem + ".SAV"), saves.path_join(stem + ".ITM"))
+		var m := PartyMember.load_files(saves.path_join(stem + "." + RecordMap.record_extension()), saves.path_join(stem + ".ITM"))
 		if m != null:
 			m.recalculate(_types)
 			if bool(GameData.game().get("load_recalcs_record", false)):
@@ -2526,7 +2528,7 @@ func load_original_save(letter: String) -> bool:
 	# Silver Blades (Talonius' Silver Blades eclvm.pas GameLoop, read only): the block is the cell 0x4BF2 (the engine's
 	# 0x49F2), 0 before the adventure starts (the game then begins at ECL 17 on disk 2).
 	var no_image := OriginalSave.script_bytes() == 0
-	var saved_block := s[1 + 2 * (0x49F2 - 0x4900)]
+	var saved_block := OriginalSave.cell_at(s, 0x49F2)
 	if no_image:
 		started = saved_block != 0
 	# Our additions from the companion file (CompanionSave): none, or a stale one, gives an
@@ -2568,9 +2570,10 @@ func load_original_save(letter: String) -> bool:
 	_vm.hi.clear()
 	for k in OriginalSave.CELLS:
 		var a := OriginalSave.cell_address(k)
-		_vm.mem[a] = s[1 + 2 * k]
-		if s[2 + 2 * k] != 0:
-			_vm.hi[a] = s[2 + 2 * k]
+		var c := OriginalSave.cell_of(s, k)      # a word, or Death Knights' byte (Combat Chat 210)
+		_vm.mem[a] = c[0]
+		if c[1] != 0:
+			_vm.hi[a] = c[1]
 	# GAME.OVR 0x1F8F6: the load zeroes the party-size cell (ours counts the party).
 	_vm.mem[EclVM.PARTY_SIZE] = 0
 	CampScreen.speed = clampi(_vm.mem[SPEED_CELL], 0, 9)
