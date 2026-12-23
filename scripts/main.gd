@@ -4171,9 +4171,15 @@ func _add_npcs() -> void:
 			# icon is drawn from (combat_screen.gd _npc_pic): MON5CHA 59's AKABAR holds 255 there, the original's save
 			# after his join 59 (check 1184's start, CHRDATG7 0x126). Ours kept 255 and drew a bare outline (P190).
 			m.raw[0xAB] = int(req[0])
+			# The game record's own random id (record.json "random id": Curse's 0x126; Silver's 0x12B, main chat 294,
+			# DOSBox: SIR DERIC's join in ECL2.68 left 78 there, in memory and in the save).
+			var rid_at := 0x126
+			for f in RecordMap.fields():
+				if String(f[0]) == "random id":
+					rid_at = String(f[2]).hex_to_int()
 			var grec: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
-			if grec.size() > 0x126:
-				grec[0x126] = int(req[0])
+			if grec.size() > rid_at:
+				grec[rid_at] = int(req[0])
 				m.set_meta(PartyMember.GAME_RECORD_META, grec)
 		if m.raw.size() > 0x10F and not kept:
 			m.raw[0x10E] = 1 if int(req[0]) == 0x18 else 0

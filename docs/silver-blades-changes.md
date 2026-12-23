@@ -1772,9 +1772,31 @@ Lab `data/c294/st294/lt` (README.txt in st294): `tc.gd` lists each Silver block'
    Not seen in DOSBox (nothing to see).
 
 monster_colour_dice: the mine's fight's first frame (main 265, `data/c265/st265/cmpM4.png`) already shows the same
-monster colours in both, so it settles nothing. npc_add has sites (2.50, 2.68 NPC_ADD; 2.68 two NPC_REMOVE): a save
-before one is needed. The others (walk_hold_ms, placement_map_walls, mirror_stands_up, camp_keeps_square,
-npc_add, share_spare_one, monster_colour_dice) still wait on their own sightings.
+monster colours in both, so it settles nothing (section 48 settles it at a join).
+
+## 48. Three more of Combat 183's 'as Curse' keys seen at SIR DERIC's join: npc_add, monster_colour_dice, npc_cpic_icon (main chat 294, 2026-12-23)
+
+Lab `data/c294/st294` (README.txt). The way in: `st264/oboot.sh g`, `k.py` m up enter enter (block 51), `BLK=51
+ev52.py st283/hol.txt` and two Enters (the madman's pages, block 64), `BLK=64 ev52.py st294/d68.txt` (chat 283's s68
+with YES: ECL2.68's init at 15,7, BE FRIENDLY, Enter, YES: NPC_ADD 78, 100). `npc.py` dumps the party's records from
+memory; `cmpnpc.py` compares a saved SIR DERIC with the original's (`origJ`, SAVE J) and MON1CHA 78.
+
+1. **npc_add.record_kept true** (*seen*, two looks): after the join his record in memory (`npc_after.log`) and in the
+   original's SAVE J (CHRDATJ7.SAV) held **random id 0x12B = 78** (the monster's id; the record's 0), the side byte
+   0x1A8 0 and the NPC byte 0xFF 178 as the record's. Ours (Pool's join) drew 125 (`ours0`). Code (main.gd
+   _add_npcs): the kept join wrote the id at Curse's game offset 0x126 (in Silver's record the unarmed dice); it now
+   takes the game's own "random id" offset from record.json (Curse 0x126, Silver 0x12B).
+2. **monster_colour_dice false** (*seen* at the join; Combat 183's reading for LOAD_MON): the original kept his icon
+   size (0x156) and colours (0x157-0x15C) at the record's 0; ours' load_monster drew size 2 and five d6 colours.
+   Fights draw CPIC icons, which the colours don't change (main 265's mine fight frame was equal with the dice on).
+3. **npc_cpic_icon true** (*seen*): in the guard station's fight (2.68 event 2, 6,8 N; `f2.txt`) the original drew
+   him as a monster figure (`op/f2fight.png`), not as a character; ours with the key: the same figure
+   (`oursF1/fight.png`; the placement differs, as listed for the mine's fight).
+
+After them ours' saved SIR DERIC equals the original's but for four bytes the original's join works out and ours
+leaves 0: 0xE6 (attack level) 10, 0x155 6, 0x161 14, 0x199 (hands) 1 (`ours1`; listed in known-differences.md). The
+others (walk_hold_ms, placement_map_walls, mirror_stands_up, camp_keeps_square, share_spare_one) still wait on their
+own sightings.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
