@@ -125,6 +125,8 @@ level, XP and the XP of the next level (levels waiting), ability scores, HP, AC,
 (readied, identified) and the spells in memory and known (mages' grimoire); then a **VERDICT** block: LEVELS
 WAITING, UNREADIED (a better armour, the Gauntlets of Ogre Power, a spare ring, a weapon that fits the free hands),
 UNIDENTIFIED, SPELLS (base slots empty, `--need` spells short, scrolls a mage could scribe). **Exit 0 when clear,
-3 when anything is listed:** the set-fight step runs it at the door and fixes or logs each line. The record's
+3 when anything is listed:** the set-fight step runs it at the door and fixes or logs each line. **Coach 39: the
+party gate** (fix, ready, waive, brief, gate; fight.py refuses with exit 7 while lines are open; the ranking
+rewritten on ITEMS.DAT's slots, hands and class masks and the AC seen on VIEW): `../README.md`, "The party gate". The record's
 offsets past dqitem's 104 bytes (XP, coins, abilities, HP, saves, levels per class, memorized ids at +206, the
 known-spell bits at +343, 60 - THAC0 at +397, 60 - AC at +398) are in its docstring, each marked seen or record.

@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
-"""dqsheet.py SAVE [MEMBER] [--need MEMBER:SPELL[*N] ...] [--hall TEXT] [--brief]: The Dark Queen of Krynn: a sheet
-for each party member from a save (Rematch 11, Jeremy 2026-12-23: "a sheet for each character including equipment
-and memorized spells ... let me know if they are under level"), and a verdict block at the end.
+"""dqsheet.py: The Dark Queen of Krynn: a sheet for each party member from a save, a verdict, and the party gate
+(Rematch 11, Jeremy 2026-12-23: "a sheet for each character including equipment and memorized spells ... let me know if
+they are under level"; Coach 39, Jeremy 2026-12-23: "the party uses all the strength it owns" as a gate the tools enforce).
 
-  SAVE       a SAVGAM<x>.QSV (read only)
-  MEMBER     one member (a name or its start); the verdict still covers everyone
-  --need     a spell the plan needs memorized (LUNA:"Dispel Magic", MOONSHINE:Fireball*3): listed under SPELLS when
-             fewer are in memory
-  --hall     where to train (printed in LEVELS WAITING); default: the nearest hall to Luminari (Hizden's, loc 2)
-  --brief    the verdict only
-Exit: 0 when the verdict is clear, 3 when it lists anything (the Player's set-fight step fixes or logs each line).
+  dqsheet.py SAVE [MEMBER] [--need MEMBER:SPELL[*N] ...] [--hall TEXT] [--brief]
+             the sheets (MEMBER: one; --brief: the verdict only) and the VERDICT: LEVELS WAITING, UNREADIED (what the
+             ranking would READY or give), UNIDENTIFIED, SPELLS (empty levels, --need, the SCRIBE lists), INFO (no gate).
+             Writes the run's sheet.json (not with --need). Exit 0 clear, 3 anything listed and not waived.
+  dqsheet.py brief SAVE      the Lead's line: levels waiting, unreadied, unidentified, empty levels, scribe lists, gate
+  dqsheet.py fix IN OUT      by edit: every item identified (the hide flags, as dqitem.py --known) and the gives (an item
+             its carrier may not READY to the member who gains most; a mage scroll to the mage of its robe who can
+             SCRIBE from it, a full mage giving back an item it has no use for); prints the READY list and each mage's
+             SCRIBE list. READY is never by edit (the game recounts AC only on READY: seen): load OUT, then ready.
+  dqsheet.py ready [SAVE]    in camp on $DISPLAY's game: presses READY in VIEW ITEMS for each ready / unready line
+             (checks the row's name and YES / NO, prints VIEW's AC); SAVE: the save the game holds (default: as the gate)
+  dqsheet.py waive "LINE" "REASON"   logs a reason for one verdict line (its text or a part: one line must match) in
+             $DQ_LAB/waivers.tsv; the gate passes a waived line. A line whose text changes is a new line.
+  dqsheet.py gate            the party gate as fight.py runs it (exit 7 refused, 0 clear)
+The run's folder: $DQ_RUN, else $DQ_LAB/runs/$LEAD_RUN (env.sh's $R). The gate's save: $DQ_SAVE; else the slot
+dqstart loaded in this run (runs/<run>/loaded.json) or a slot the game wrote after it; else the newest slot.
 
 The record past dqitem.py's 104 bytes (offsets from the record's start; read in Player 521's slot I of 14:45 and
 checked on VIEW for all six members in rm1's DOSBox, :98, Rematch 11; "VIEW" = seen there, "record" = read only):
@@ -33,7 +42,7 @@ checked on VIEW for all six members in rm1's DOSBox, :98, Rematch 11; "VIEW" = s
 The XP tables are the Adventurer's Journal's (Level Advancement Tables, page 30-32): training raises one level and
 drops any XP past one point short of the next level (Rule book, TRAIN CHARACTER): a level waiting costs XP if left.
 """
-import os, struct, sys
+import hashlib, json, os, re, shutil, struct, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dqitem
 from dqitem import members, ITEMS_AT, ISZ
@@ -158,72 +167,261 @@ def item_row(r):
 	return '%s %-28s %s%s' % ('YES' if r[10] else 'no ', sh, ('(not identified: %s)' % fu) if hidden else '', sp)
 
 
-# What a readied item does, for "a better one carried": armour's AC by the type word (AD&D's; Solamnic Plate as seen
-# on SIR LOIN's VIEW: AC -5 = 10 - 4 DEX - 1 ring - 10).
-BODY = {'SOLAMNIC': 10, 'PLATE': 7, 'BANDED': 6, 'SPLINT': 6, 'CHAIN': 5, 'SCALE': 4, 'RING MAIL': 3, 'STUDDED': 3,
-	'LEATHER': 2, 'ELFIN': 5}
-WEAPONS = ('SWORD', 'MACE', 'AXE', 'FLAIL', 'HAMMER', 'STAFF', 'DAGGER', 'DART', 'SPEAR', 'LANCE', 'TRIDENT', 'BOW',
-	'SLING', 'CLUB', 'SCIMITAR', 'HALBERD', 'MORNING STAR', 'PICK', 'JAVELIN')
-
-
+# The ranking (Coach 39). ITEMS.DAT, 16 bytes a type, read as the Pools of Darkness reconstruction's base-item row
+# (format documentation only; the DQK rows fit it: plate's AC, the hands seen, the class masks below):
+#   [0] the slot (0 weapon, 1 shield, 2 body armour, 3 gauntlets, 4-8 helm .. boots, 9 a ring (two may be worn),
+#       10 and up no slot: bracers, wands, potions, scrolls, arrows)   [1] hands   [6] AC: bit 7 counts toward AC,
+#       the low 7 bits 50 and up set the AC base (armour 10 - (v - 50) - bonus: plate 57 -> 7, Solamnic 60 -> 10,
+#       elfin chain 55, bracers 50 + their bonus), under 50 add (shield 1 + bonus)   [12] range (0 = melee)
+#   [13] the classes that may READY it: mage 0x01, cleric 0x02, thief 0x04, fighter 0x08, knight 0x10 (the
+#       reconstruction's druid bit), paladin and ranger 0x40 (record: long sword 0xFC, mace 0xFA, dart 0xFD,
+#       quarter staff 0xFB, plate 0xDA, Gauntlets of Ogre Power 0xFC: not a cleric's; mage scrolls 0x05)
+# The game refuses a READY past two hands, a second item in slots 0-8, a third ring, or the wrong class; on load it
+# recounts AC, THAC0 and encumbrance from what is readied (the reconstruction's load path). An item whose byte 16
+# is 0x80 or more (Gauntlets of Ogre Power, Ring of Free Action, the Dragonlance, the Mace of Disruption) adds an
+# effect when READY is pressed: fix leaves those to READY in VIEW (listed), never by edit.
+MASK = {'cleric': 0x02, 'knight': 0x10, 'fighter': 0x08, 'paladin?': 0x40, 'ranger?': 0x40, 'mage': 0x01,
+	'thief?': 0x04}
 TYPES = None
 
 
-def hands(r):
-	"""The hands an item takes: ITEMS.DAT's row for its type, byte 1 (record: 1 for the long sword, mace, dart and
-	shield, 2 for the quarter staff, bows, trident and FOOTMAN'S DRAGONLANCE)."""
+def row(r):
 	global TYPES
 	if TYPES is None:
 		TYPES = open(os.path.join(dqitem.ROOT, 'DISK1', 'ITEMS.DAT'), 'rb').read()
-	return TYPES[16 * r[0] + 1] if 16 * r[0] + 1 < len(TYPES) else 0
+	x = TYPES[16 * r[0]:16 * r[0] + 16]
+	return x if len(x) == 16 else bytes(16)
 
 
-def body_value(fu, bonus):
-	for k, v in BODY.items():
-		if k in fu:
-			return v + (bonus if k != 'SOLAMNIC' else 0)
-	return None
+def hands(r): return row(r)[1]
+def slot(r): return row(r)[0]
+def special(r): return r[16] > 0x7F
+def mask(c): return sum(MASK.get(k, 0) for k in c['lv']) or MASK.get(c['cls'], 0)
+def allowed(c, r): return bool(row(r)[13] & mask(c))
+def melee(r): return slot(r) == 0 and row(r)[12] == 0
+def bracers(r): return slot(r) >= 10 and row(r)[6] & 0x7F >= 50
 
 
-def gear_lines(c):
+def armour(r):
+	"""AC points: 10 - the AC the item alone gives (body armour, bracers), or what it adds (shield, ring, cloak)."""
+	v = row(r)[6] & 0x7F
+	return (v - 50 if v >= 50 else v) + (r[8] if r[8] < 128 else r[8] - 256)
+
+
+def plus(r): return r[8] if r[8] < 128 else r[8] - 256
+def nm(r): return dqitem.full_name(r)
+
+
+def ac_points(rs):
+	"""10 - AC from what is readied, before DEX (seen on VIEW, coach3 :94, Coach 39: SIR LOIN -5 in Solamnic Plate and
+	a Ring of Prot +1, -5 in Plate Mail +4 with the same ring, 5 in neither; LUNA TICK -3 with Ring of Prot +3 and
+	+1 as with +3 alone): magic body armour (a bonus) voids rings, cloaks and bracers (as the reconstruction's
+	magicBody); bracers are a base only with no body armour; protection does not add up: the best ring counts."""
+	body = [x for x in rs if slot(x) == 2]
+	magic = any(plus(x) > 0 for x in body)
+	base = max([armour(x) for x in body] or [armour(x) for x in rs if bracers(x)] or [0])
+	shield = max([armour(x) for x in rs if slot(x) == 1] + [0])
+	prot = 0 if magic else max([armour(x) for x in rs if slot(x) == 9] + [0]) + \
+		max([armour(x) for x in rs if 3 <= slot(x) <= 8 and row(x)[6] & 0x80] + [0])
+	return base + shield + prot
+
+
+def mu_scroll(r): return 'SCROLL' in nm(r) and row(r)[13] & 0x01 and slot(r) >= 10
+def scroll_robe(r): return 'WHITE' if r[11] & 0x20 else 'RED' if r[11] & 0x10 else None
+
+
+def spell_cap(c):
+	"""The highest spell level a mage may SCRIBE here: one past the top base slot (the moons' extra level)."""
+	return max([i + 1 for i, s in enumerate(c['mslots']) if s] + [SPELL_LV[x][1] for x in c['mem'] if x in SPELL_LV]) + 1
+
+
+def scroll_new(c, r):
+	return [x for x in r[14:17] if x and x not in c['known'] and SPELL_LV.get(x, ('?', 0))[0] == 'M'
+		and SPELL_LV[x][1] <= spell_cap(c)]
+
+
+class Plan:
+	"""What fix and ready do and the verdict lists: steps on a copy of the party's items, so later steps see earlier
+	ones. Each line: (kind, member, item index in the record, text); kind ready / unready / view (READY with an
+	effect) / give (by edit) / info (no gate)."""
+	def __init__(self, cs):
+		self.cs = cs
+		self.items = {c['name']: [bytearray(r) for r in c['items']] for c in cs}
+		self.was = {id(r): r[10] for its in self.items.values() for r in its}   # fix writes these: READY is the game's
+		self.lines = []
+		for c in cs:
+			for r in self.items[c['name']]:
+				r[11] &= ~(dqitem.F_HIDE1 | dqitem.F_HIDE2) & 0xFF   # the plan sees what fix sees
+		for c in cs:
+			self.member(c)
+		n = len(self.lines)
+		self.trades()            # after each member's own best, so a give is a real gain
+		self.scrolls()
+		for c in [c for c in cs if any(w == c['name'] for k, w, i, t in self.lines[n:] if k == 'give') or
+				any(t.split(' -> ')[-1].startswith(c['name']) for k, w, i, t in self.lines[n:] if k == 'give')]:
+			self.member(c)
+		seen = set()
+		self.lines = [x for x in self.lines if x[0] != 'info' or not (x[3] in seen or seen.add(x[3]))]
+
+	def ready(self, c): return [r for r in self.items[c['name']] if r[10]]
+	def in_slot(self, c, s): return [r for r in self.ready(c) if slot(r) == s]
+	def hands_used(self, c): return sum(hands(r) for r in self.ready(c))
+	def idx(self, c, r): return next(i for i, x in enumerate(self.items[c['name']]) if x is r)
+
+	def add(self, kind, c, r, text): self.lines.append((kind, c['name'], self.idx(c, r) if r is not None else None, text))
+
+	def do(self, c, r, on, why):
+		r[10] = 1 if on else 0
+		self.add(('view' if special(r) else 'ready') if on else 'unready', c, r,
+			'%s: %s %s%s' % (c['name'], 'READY' if on else 'unready', nm(r), why))
+
+	def ac_gain(self, c, r):
+		"""AC points c gains by readying r in place of what holds its slot."""
+		now = self.ready(c)
+		s = slot(r)
+		keep = [x for x in now if not (slot(x) == s and s in (1, 2) or bracers(r) and bracers(x))]
+		if s == 9 and len([x for x in now if slot(x) == 9]) >= 2:
+			return 0
+		return ac_points(keep + [r]) - ac_points(now)
+
+	def gain(self, c, r):
+		"""How much c gains by readying r (None: nothing, or not allowed). Used for trades."""
+		if not allowed(c, r):
+			return None
+		s = slot(r)
+		if s == 0 and melee(r):
+			w = [x for x in self.in_slot(c, 0) if melee(x)]
+			if not w:
+				return 1 + plus(r) if hands(r) + self.hands_used(c) <= 2 else None
+			return plus(r) - plus(w[0]) if hands(w[0]) == hands(r) and plus(r) > plus(w[0]) else None
+		if s == 1 and (self.in_slot(c, 1) or self.hands_used(c) + hands(r) > 2):
+			return None
+		if 3 <= s <= 8 and self.in_slot(c, s):
+			return None
+		if 'OGRE' in nm(r):
+			return None if c['stats'][0][0] == 18 and c['strpc'] >= 100 else 18 - min(c['stats'][0][0], 18) + 1
+		if s <= 9 or bracers(r):
+			g = self.ac_gain(c, r)
+			if g > 0:
+				return g
+			return 1 if special(r) and (s != 9 or len(self.in_slot(c, 9)) < 2) else None
+		return None
+
+	def trades(self):
+		"""An item its carrier may not READY (the class mask; WRONG CLASS seen: BAND AIDA, a cleric, and the Gauntlets
+		of Ogre Power) goes to the member who gains most by it."""
+		for c in self.cs:
+			mine = self.items[c['name']]
+			for r in list(mine):
+				if r[10] or (slot(r) > 9 and not bracers(r)) or allowed(c, r) or (slot(r) == 0 and not melee(r)):
+					continue
+				best = None
+				for o in self.cs:
+					if o is c or len(self.items[o['name']]) >= dqitem.MAX_ITEMS:
+						continue
+					g = self.gain(o, r)
+					if g is not None and g > 0 and (best is None or g > best[0]):
+						best = (g, o)
+				if not best:
+					if plus(r) > 0 or special(r):
+						self.add('info', c, r, '%s: %s carried, not a %s\'s to READY, and no member gains by it' % (c['name'],
+							nm(r), c['cls']))
+					continue
+				o = best[1]
+				self.add('give', c, r, '%s: %s -> %s (a %s may not READY it; %s gains %d)' % (c['name'], nm(r), o['name'],
+					c['cls'], o['name'], best[0]))
+				mine.remove(r); self.items[o['name']].append(r)
+
+	def move(self, a, r, b, why):
+		self.add('give', a, r, '%s: %s -> %s (%s)' % (a['name'], nm(r), b['name'], why))
+		self.items[a['name']].remove(r); self.items[b['name']].append(r)
+
+	def scrolls(self):
+		"""A mage scroll goes to a mage of its robe who can SCRIBE a spell on it: SCRIBE lists only the mage's own
+		scrolls, and only those of the mage's robe (seen, coach3 :94, Coach 39: MOONSHINE, white, listed his white
+		scrolls' spells, not his red ones; LUNA TICK, white, carrying red scrolls only: nothing). A mage with 16 items
+		gives back one it has no use for (another robe's scroll, an item not of its class)."""
+		mages = [c for c in self.cs if c['cls'] == 'mage']
+		for c in self.cs:
+			for r in list(self.items[c['name']]):
+				if not mu_scroll(r):
+					continue
+				col = scroll_robe(r)
+				if c in mages and col in (None, robe(c)) and scroll_new(c, r):
+					continue
+				def need(m):
+					have = {x for y in self.items[m['name']] if mu_scroll(y) and scroll_robe(y) in (None, robe(m)) for x in y[14:17]}
+					return [x for x in scroll_new(m, r) if x not in have]
+				cand = [m for m in mages if m is not c and col in (None, robe(m)) and need(m)]
+				if not cand:
+					continue
+				m = max(cand, key=lambda m: (len(need(m)), -len(self.items[m['name']])))
+				if len(self.items[m['name']]) >= dqitem.MAX_ITEMS:
+					junk = [x for x in self.items[m['name']] if not x[10] and x is not r and (mu_scroll(x) and not (
+						scroll_robe(x) in (None, robe(m)) and scroll_new(m, x)) or slot(x) <= 9 and not allowed(m, x))]
+					if not junk:
+						self.add('info', c, r, '%s: %s: %s carries 16 items, none spare: make room to SCRIBE %s' % (c['name'],
+							nm(r), m['name'], ', '.join(dqitem.spell(x) for x in scroll_new(m, r))))
+						continue
+					self.move(m, junk[0], c, 'room for a scroll; %s has no use for it' % m['name'])
+				self.move(c, r, m, '%s can SCRIBE %s' % (m['name'], ', '.join(dqitem.spell(x) for x in need(m))))
+
+	def member(self, c):
+		its = self.items[c['name']]
+		# armour, shield, bracers, cloak and rings: by the AC they add (ac_points)
+		for s in (2, 'bracers', 1, 3, 4, 5, 6, 7, 8, 9, 9):
+			cand = [r for r in its if not r[10] and allowed(c, r) and (bracers(r) if s == 'bracers' else slot(r) == s)]
+			if s == 1 and self.hands_used(c) + 1 > 2:
+				continue
+			if s == 'bracers' and (c['cls'] != 'mage' or self.in_slot(c, 2)):
+				continue      # never Bracers on a front liner (Jeremy): armour is the base
+			best = None
+			for r in cand:
+				g = self.ac_gain(c, r)
+				if 'OGRE' in nm(r):
+					g = self.gain(c, r) or 0
+				elif g <= 0 and special(r) and (s != 9 and not self.in_slot(c, s) or s == 9 and len(self.in_slot(c, 9)) < 2):
+					g = 0.5     # an item with an effect (free action) for an empty place
+				if g > 0 and (best is None or g > best[0]):
+					best = (g, r)
+			if not best:
+				continue
+			g, r = best
+			if s in (1, 2) or s == 'bracers' or 3 <= (s if isinstance(s, int) else 0) <= 8:
+				for x in [x for x in self.ready(c) if (bracers(x) if s == 'bracers' else slot(x) == s)]:
+					self.do(c, x, False, ' (for %s)' % nm(r))
+			self.do(c, r, True, ' (STR %s -> 18(00))' % stat(c, 0) if 'OGRE' in nm(r) else
+				' (AC %d better)' % self.ac_gain(c, r) if g >= 1 and 'OGRE' not in nm(r) and r[10] == 0 else '')
+		# the melee weapon: a better one of the same hands, or the best when none is readied
+		w = [x for x in self.in_slot(c, 0) if melee(x)]
+		cand = [r for r in its if melee(r) and not r[10] and allowed(c, r)]
+		if w:
+			up = [r for r in cand if hands(r) == hands(w[0]) and plus(r) > plus(w[0])]
+			if up:
+				n = max(up, key=plus)
+				self.do(c, w[0], False, ' (for %s)' % nm(n)); self.do(c, n, True, ' (+%d against +%d)' % (plus(n), plus(w[0])))
+		elif not self.in_slot(c, 0):
+			fit = [r for r in cand if hands(r) + self.hands_used(c) <= 2]
+			if fit:
+				self.do(c, max(fit, key=lambda r: (plus(r), -hands(r))), True, ' (no weapon readied)')
+		# a choice, not a gate line: a two-hander readied while a better one-hander and a shield are carried
+		w = [x for x in self.in_slot(c, 0) if melee(x) and hands(x) == 2]
+		one = [r for r in its if melee(r) and hands(r) == 1 and not r[10] and allowed(c, r)]
+		sh = [r for r in its if slot(r) == 1 and not r[10] and allowed(c, r)]
+		if w and one and sh:
+			o, s1 = max(one, key=plus), max(sh, key=armour)
+			self.add('info', c, w[0], '%s: a choice: %s readied (two hands); carried %s and %s (+%d AC)' % (c['name'],
+				nm(w[0]), nm(o), nm(s1), armour(s1)))
+
+
+def gear_lines(c, plan=None):
 	"""(UNREADIED lines, UNIDENTIFIED lines) for one member."""
 	un, ui = [], []
-	items = c['items']
-	ready = [r for r in items if r[10]]
-	full = lambda r: dqitem.full_name(r)
-	for r in items:
+	for r in c['items']:
 		if r[11] & (dqitem.F_HIDE1 | dqitem.F_HIDE2):
-			ui.append('%s: %s (carried as %s)' % (c['name'], full(r), dqitem.shown_name(r)))
-	caster_only = c['cls'] == 'mage'
-	if not caster_only:
-		worn = [body_value(full(r), r[8]) for r in ready if body_value(full(r), r[8]) is not None]
-		now = max(worn) if worn else 0
-		best = max(((body_value(full(r), r[8]), r) for r in items if not r[10] and 'ELFIN' not in full(r)
-			and body_value(full(r), r[8]) is not None), default=(None, None), key=lambda t: t[0] or 0)
-		if best[0] and best[0] > now:
-			un.append('%s: %s (armour %d against %d worn: AC %d better)' % (c['name'], full(best[1]), best[0], now,
-				best[0] - now))
-		two = [r for r in ready if hands(r) == 2]
-		if not any('SHIELD' in full(r) for r in ready) and not two:
-			sh = [r for r in items if 'SHIELD' in full(r) and 'SCROLL' not in full(r)]
-			if sh:
-				b = max(sh, key=lambda r: r[8])
-				un.append('%s: %s, no shield readied (AC %d; if the readied weapon leaves a hand free: try READY)'
-					% (c['name'], full(b), 1 + b[8]))
-		if c['stats'][0][0] < 18 or c['strpc'] < 100:
-			for r in items:
-				if 'OGRE' in full(r) and not r[10]:
-					un.append('%s: %s (STR %s -> 18(00))' % (c['name'], full(r), stat(c, 0)))
-	rings = [r for r in ready if full(r).startswith('RING')]
-	spare = [r for r in items if full(r).startswith('RING') and not r[10]]
-	if len(rings) < 2 and spare:
-		un.append('%s: %s, %d ring readied (two may be worn: SIR LOIN wears two; whether two protection rings add up, VIEW AC tells)' % (c['name'], full(spare[0]), len(rings)))
-	if not any(any(w in full(r) for w in WEAPONS) for r in ready):
-		free = 2 - sum(hands(r) for r in ready)	# wands take a hand (Rule book: hands when readied)
-		w = [r for r in items if any(x in full(r) for x in WEAPONS) and 0 < hands(r) <= free and (not caster_only
-			or any(x in full(r) for x in ('DART', 'STAFF', 'DAGGER', 'SLING')))]
-		if w:
-			un.append('%s: no weapon readied; carried: %s' % (c['name'], ', '.join(dqitem.shown_name(r) for r in w)))
+			ui.append('%s: %s (carried as %s)' % (c['name'], nm(r), dqitem.shown_name(r)))
+	if plan:
+		un = [t for k, who, i, t in plan.lines if who == c['name'] and k in ('ready', 'give', 'view')]
 	return un, ui
 
 
@@ -271,14 +469,21 @@ def sheet(c):
 		p('  spells known: %s (a Krynn cleric or knight has all of the god\'s list at each level)' % len(c['known']))
 
 
-def verdict(cs, need, hall):
+def robe(c):
+	"""A Krynn mage's robe by alignment (the Rule book: good White, neutral Red, evil Black)."""
+	return 'WHITE' if c['align'].endswith('good') else 'BLACK' if c['align'].endswith('evil') else 'RED'
+
+
+def verdict(cs, need, hall, plan=None):
+	"""{head: [lines]} for LEVELS WAITING, UNREADIED, UNIDENTIFIED, SPELLS, and INFO (never gates)."""
+	plan = plan or Plan(cs)
 	lv, un, ui, sp = [], [], [], []
 	for c in cs:
 		for k, n, nxt, w in next_level(c):
 			if w:
 				lv.append('%s: %s %d -> %d (XP %s, the next level at %s); train at %s (more than one: training gives one '
 					'and drops the XP past it)' % (c['name'], k, n, n + w, format(c['xp'], ','), format(nxt, ','), hall))
-		a, b = gear_lines(c)
+		a, b = gear_lines(c, plan)
 		un += a; ui += b
 		mem = c['mem']
 		g = by_level(mem)
@@ -305,31 +510,263 @@ def verdict(cs, need, hall):
 			knows = any(i in c['known'] for i in ids)
 			sp.append('%s: %s x%d in memory, the plan needs %d%s' % (c['name'], s, have, want,
 				'' if knows else ' (NOT KNOWN: scribe it or pick another)'))
-	scr = scroll_spells(cs)
+	for c, xs in scribe_lists(cs, plan).items():
+		sp.append('%s (%s robe) could SCRIBE from scrolls carried: %s' % (c, robe([m for m in cs if m['name'] == c][0]),
+			', '.join('%s (L%d)' % (dqitem.spell(x), SPELL_LV[x][1]) for x, w in xs)))
+	info = [t for k, who, i, t in plan.lines if k == 'info']
+	return {'LEVELS WAITING': lv, 'UNREADIED': un, 'UNIDENTIFIED': ui, 'SPELLS': sp, 'INFO': info}
+
+
+def scribe_lists(cs, plan=None):
+	"""{mage: [(spell id, [scroll])]}: what each mage could SCRIBE from scrolls it carries (after the plan's gives) of its
+	robe (the scroll's flag 0x20 White, 0x10 Red; neither: any robe), spells not in the grimoire, up to spell_cap."""
+	out = {}
+	plan = plan or Plan(cs)
 	for c in cs:
 		if c['cls'] != 'mage':
 			continue
-		top = max([i + 1 for i, s in enumerate(c['mslots']) if s] + [SPELL_LV[x][1] for x in c['mem'] if x in SPELL_LV])
-		new = [x for x in scr if x not in c['known'] and SPELL_LV.get(x, ('?', 0))[0] == 'M'
-			and SPELL_LV[x][1] <= top + 1]
-		if new:
-			sp.append('%s could SCRIBE (party scrolls, levels up to %d; the scroll identified or Read Magic cast, the spell '
-				'usable by the robe: the SCRIBE menu lists what it allows): %s' % (c['name'], top + 1,
-				', '.join('%s (L%d, %s)' % (dqitem.spell(x), SPELL_LV[x][1], '/'.join(sorted(set('%s %s' % w for w in scr[x]))))
-				for x in sorted(new, key=lambda x: SPELL_LV[x][1]))))
+		got = {}
+		for r in plan.items[c['name']]:
+			if mu_scroll(r) and scroll_robe(r) in (None, robe(c)):
+				for x in scroll_new(c, r):
+					got.setdefault(x, []).append(nm(r))
+		if got:
+			out[c['name']] = sorted(got.items(), key=lambda t: SPELL_LV[t[0]][1])
+	return out
+
+
+GATE = ('UNREADIED', 'UNIDENTIFIED', 'SPELLS')
+
+
+def print_verdict(v, waived=()):
 	print('=' * 78)
 	print('VERDICT')
-	for head, xs in (('LEVELS WAITING', lv), ('UNREADIED', un), ('UNIDENTIFIED', ui), ('SPELLS', sp)):
+	for head in ('LEVELS WAITING',) + GATE:
+		xs = v[head]
 		print('%s: %s' % (head, 'clear' if not xs else '%d' % len(xs)))
 		for x in xs:
+			print('  - ' + x + ('   [waived: %s]' % waived[x] if x in waived else ''))
+	if v['INFO']:
+		print('INFO (no gate):')
+		for x in v['INFO']:
 			print('  - ' + x)
-	return 3 if lv or un or ui or sp else 0
+
+
+def brief(v, waived=()):
+	"""The Lead's line."""
+	def who(xs): return ' (%s)' % ', '.join(sorted(set(x.split(':')[0].split(' (')[0].split()[0] for x in xs))) if xs else ''
+	empty = [x for x in v['SPELLS'] if 'base slots' in x]
+	scribe = [x for x in v['SPELLS'] if 'could SCRIBE' in x]
+	open_ = [x for h in GATE for x in v[h] if x not in waived]
+	return 'party: levels waiting %d%s; unreadied %d%s; unidentified %d%s; empty spell levels %d%s; scribe lists %d%s; ' \
+		'gate %s' % (len(v['LEVELS WAITING']), who(v['LEVELS WAITING']), len(v['UNREADIED']), who(v['UNREADIED']),
+		len(v['UNIDENTIFIED']), who(v['UNIDENTIFIED']), len(empty), who(empty), len(scribe), who(scribe),
+		'OPEN (%d lines)' % len(open_) if open_ else 'clear')
+
+
+# --- the run's sheet and the waivers (the gate in fight.py reads them) ---------------------------------------------
+def lab(): return os.environ.get('DQ_LAB', os.path.expanduser('~/gbr/player_lab/dq'))
+
+
+def run_dir():
+	"""$DQ_RUN, else $DQ_LAB/runs/$LEAD_RUN (as env.sh's $R)."""
+	d = os.environ.get('DQ_RUN') or os.path.join(lab(), 'runs', os.environ.get('LEAD_RUN') or 'run')
+	os.makedirs(d, exist_ok=True)
+	return d
+
+
+def waivers_path(): return os.path.join(lab(), 'waivers.tsv')
+
+
+def waivers():
+	"""{line: reason}: the lab's waivers (they last: a line that changes is a new line)."""
+	out = {}
+	p = waivers_path()
+	if os.path.exists(p):
+		for ln in open(p, encoding='utf-8'):
+			f = ln.rstrip('\n').split('\t')
+			if len(f) >= 4:
+				out[f[2]] = f[3]
+	return out
+
+
+def sha(path): return hashlib.sha1(open(path, 'rb').read()).hexdigest()
+
+
+def write_sheet(path, v):
+	j = dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), save=os.path.abspath(path), sha1=sha(path), verdict=v)
+	p = os.path.join(run_dir(), 'sheet.json')
+	json.dump(j, open(p, 'w'), indent=1)
+	return p
+
+
+def source_save():
+	"""(path, how): the save the party in the game came from: $DQ_SAVE; else the newest of the slot dqstart loaded in
+	this run (runs/<run>/loaded.json) and any slot the game wrote after that load; else the newest slot written."""
+	if os.environ.get('DQ_SAVE'):
+		return os.environ['DQ_SAVE'], '$DQ_SAVE'
+	sd = os.path.join(dqitem.ROOT, 'SAVE')
+	slots = [os.path.join(sd, f) for f in os.listdir(sd) if f.upper().startswith('SAVGAM')] if os.path.isdir(sd) else []
+	lp = os.path.join(run_dir(), 'loaded.json')
+	if os.path.exists(lp):
+		ld = json.load(open(lp))
+		later = [f for f in slots if os.path.getmtime(f) > ld['time']]
+		if later:
+			f = max(later, key=os.path.getmtime)
+			return f, 'saved after the load (%s)' % os.path.basename(f)
+		return ld['path'], 'loaded by dqstart (slot %s)' % ld['slot']
+	if slots:
+		f = max(slots, key=os.path.getmtime)
+		return f, 'the newest slot written (%s; no loaded.json in the run: a guess)' % os.path.basename(f)
+	return None, 'no save found (set DQ_SAVE)'
+
+
+def gate():
+	"""(ok, text): the party gate. Refreshes the run's sheet.json when it is not of the source save."""
+	path, how = source_save()
+	if not path or not os.path.exists(path):
+		return False, 'PARTY GATE: %s' % how
+	p = os.path.join(run_dir(), 'sheet.json')
+	j = json.load(open(p)) if os.path.exists(p) else None
+	if not j or j.get('sha1') != sha(path):
+		d = open(path, 'rb').read()
+		v = verdict([read(d, m) for m in members(d)], [], HALL)
+		write_sheet(path, v)
+		j = json.load(open(p))
+	v, w = j['verdict'], waivers()
+	open_ = [(h, x) for h in GATE for x in v[h] if x not in w]
+	head = 'PARTY GATE (dqsheet, %s: %s)' % (how, path)
+	if open_:
+		return False, '\n'.join([head + ': REFUSED, %d lines open. Fix them (dqsheet.py fix IN OUT; READY in VIEW; '
+			'SCRIBE; MEMORIZE), then save and load, or log a reason for each: dqsheet.py waive "LINE" "REASON".' % len(open_)]
+			+ ['  %s: %s' % hx for hx in open_])
+	warn = [] if j.get('warned') else ['  LEVELS WAITING (warning only): ' + x for x in v['LEVELS WAITING'] if x not in w]
+	if warn:
+		j['warned'] = True; json.dump(j, open(p, 'w'), indent=1)     # once a sheet
+	return True, '\n'.join([head + ': clear' + (' (%d waived)' % sum(x in w for h in GATE for x in v[h]))] + warn)
+
+
+def cmd_waive(a):
+	if len(a) != 2 or not a[1].strip():
+		print('usage: dqsheet.py waive "LINE (or a part of one)" "REASON"'); return 2
+	p = os.path.join(run_dir(), 'sheet.json')
+	if not os.path.exists(p):
+		print('no sheet in %s: run dqsheet.py SAVE first' % run_dir()); return 4
+	v = json.load(open(p))['verdict']
+	hit = [x for h in GATE + ('LEVELS WAITING',) for x in v[h] if a[0] == x] or \
+		[x for h in GATE + ('LEVELS WAITING',) for x in v[h] if a[0].lower() in x.lower()]
+	if len(hit) != 1:
+		print('%d lines of the sheet match %r%s' % (len(hit), a[0], ':\n  ' + '\n  '.join(hit) if hit else '')); return 4
+	with open(waivers_path(), 'a', encoding='utf-8') as o:
+		o.write('%s\t%s\t%s\t%s\n' % (time.strftime('%Y-%m-%d %H:%M'), os.environ.get('LEAD_RUN', ''), hit[0],
+			a[1].replace('\t', ' ').replace('\n', ' ')))
+	print('waived (%s): %s' % (waivers_path(), hit[0]))
+	return 0
+
+
+# --- fix ---------------------------------------------------------------------------------------------------------------
+def cmd_fix(a):
+	if len(a) != 2 or os.path.abspath(a[0]) == os.path.abspath(a[1]):
+		print('usage: dqsheet.py fix IN OUT (OUT another file)'); return 2
+	d = open(a[0], 'rb').read()
+	ms = members(d)
+	cs = [read(d, m) for m in ms]
+	plan = Plan(cs)
+	out = bytearray(d[:ms[0][0]])
+	for (o, name, cnt, end), c in zip(ms, cs):
+		its = plan.items[c['name']]
+		head = bytearray(d[o:o + ITEMS_AT])
+		head[dqitem.CNT_A] = head[dqitem.CNT_B] = len(its)
+		out += head + b''.join(bytes(r[:10]) + bytes([plan.was[id(r)]]) + bytes(r[11:]) for r in its) + \
+			d[o + ITEMS_AT + ISZ * cnt:end]
+	out += d[ms[-1][3]:]
+	if len(out) != len(d):
+		raise SystemExit('fix: the buffer changed size (%d -> %d): nothing written' % (len(d), len(out)))
+	open(a[1], 'wb').write(out)
+	ids = sum(1 for c in cs for r in c['items'] if r[11] & (dqitem.F_HIDE1 | dqitem.F_HIDE2))
+	print('%s -> %s: %d items identified, %d given' % (a[0], a[1], ids, sum(k == 'give' for k, w, i, t in plan.lines)))
+	for k, who, i, t in plan.lines:
+		if k in ('give', 'info'):
+			print('  %-5s %s' % (k, t))
+	rd = [t for k, w, i, t in plan.lines if k in ('ready', 'unready', 'view')]
+	if rd:
+		print('READY in the game (load OUT, then `dqsheet.py ready` in camp presses these; never by edit: the game '
+			'recounts AC only on READY, and an item with an effect adds it only then):')
+		for t in rd:
+			print('  ' + t)
+	for who, xs in scribe_lists(cs, plan).items():
+		print('SCRIBE %s: %s' % (who, ', '.join('%s (L%d)' % (dqitem.spell(x), SPELL_LV[x][1]) for x, w in xs)))
+	mi, mo = re.search(r'SAVGAM(.)\.QSV$', a[0], re.I), re.search(r'SAVGAM(.)\.QSV$', a[1], re.I)
+	if mi and mo:
+		vi = os.path.join(os.path.dirname(a[0]), 'VAULT%s.DAT' % mi.group(1).upper())
+		vo = os.path.join(os.path.dirname(a[1]) or '.', 'VAULT%s.DAT' % mo.group(1).upper())
+		if os.path.exists(vi) and os.path.abspath(vi) != os.path.abspath(vo):
+			shutil.copy(vi, vo); print('vault copied: %s' % vo)
+	return 0
+
+
+def cmd_ready(a):
+	"""Press READY in VIEW ITEMS for the plan's ready / unready lines, in camp, on $DISPLAY's game; the save the
+	game holds: SAVE, else source_save(). Each step checks the row's name, the YES / NO after, and reads VIEW's AC."""
+	import dqcamp, fight
+	path, how = (a[0], 'given') if a else source_save()
+	d = open(path, 'rb').read()
+	cs = [read(d, m) for m in members(d)]
+	plan = Plan(cs)
+	if any(k == 'give' for k, w, i, t in plan.lines) or any(r[11] & 6 for c in cs for r in c['items']):
+		print('%s: items to give or identify first: dqsheet.py fix IN OUT, load OUT, then ready' % path); return 4
+	steps = [(who, i, k, t) for k, who, i, t in plan.lines if k in ('ready', 'unready', 'view')]
+	if not steps:
+		print('%s (%s): nothing to READY' % (path, how)); return 0
+	m = fight.Mem()
+	press = dqcamp.press
+	for n in range(6):
+		t, bar, box = dqcamp.look()
+		if bar.startswith('VIEW MAGIC'): break
+		press('e' if bar.startswith('AREA ') or bar.split()[-1:] == ['EXIT'] else 'Escape')
+	else:
+		print('STOP: not in camp (the bar: %s)' % bar); return 3
+	fails = 0
+	for who, i, k, t in steps:
+		c = [x for x in cs if x['name'] == who][0]
+		r = plan.items[who][i]
+		dqcamp.select(m, who)
+		t1, bar, box = press('v')
+		t1, bar, box = press('i')
+		rows = [s.strip() for y, s, _ in t1 if 40 <= y < 40 + 8 * 16]
+		want = dqitem.shown_name(r)
+		if i >= len(rows) or want not in rows[i]:
+			print('STOP: %s row %d reads %r, not %s' % (who, i + 1, rows[i] if i < len(rows) else '', want)); return 3
+		if i:
+			press(*sum([['Down', 'wait=0.15'] for _ in range(i)], []))
+		t1, bar, box = press('r', hold=0.2)
+		row_ = [s.strip() for y, s, _ in t1 if y == 40 + 8 * i]
+		msg = bar if not bar.startswith('RDY') else ''
+		ok = row_ and row_[0].startswith('YES' if k != 'unready' else 'NO')
+		press('e'); t1, bar, box = dqcamp.look()
+		ac = [s.split()[2] for y, s, _ in t1 if s.strip().startswith('ARMOR CLASS')]
+		print('%s %s%s (VIEW AC %s)' % ('done' if ok else 'NOT DONE', t, (': ' + msg) if msg else '', ac[0] if ac else '?'))
+		fails += not ok
+		press('e')
+	print('now SAVE (dqc save SLOT NAME): the gate reads the newest save' if not fails else '%d steps not done' % fails)
+	return 0 if not fails else 3
+
+
+HALL = "a Training Hall (from Luminari, the nearest: the Hamlet of Hizden's, cluebook loc 2)"
 
 
 def main(a):
-	need = []; hall = "a Training Hall (from Luminari, the nearest: the Hamlet of Hizden's, cluebook loc 2)"
-	brief = '--brief' in a
-	a = [x for x in a if x != '--brief']
+	if a and a[0] == 'fix':
+		return cmd_fix(a[1:])
+	if a and a[0] == 'waive':
+		return cmd_waive(a[1:])
+	if a and a[0] == 'ready':
+		return cmd_ready(a[1:])
+	if a and a[0] == 'gate':
+		ok, t = gate(); print(t); return 0 if ok else 7
+	need = []; hall = HALL
+	mode = 'brief' if a and a[0] == 'brief' else 'verdict' if '--brief' in a else 'sheet'
+	a = [x for x in a if x not in ('--brief',)][1 if mode == 'brief' else 0:]
 	while '--need' in a:
 		i = a.index('--need'); need.append(a[i + 1]); a = a[:i] + a[i + 2:]
 	if '--hall' in a:
@@ -338,11 +775,19 @@ def main(a):
 		print(__doc__); return 2
 	d = open(a[0], 'rb').read()
 	cs = [read(d, m) for m in members(d)]
-	if not brief:
-		for c in cs:
-			if len(a) < 2 or c['name'].upper().startswith(a[1].upper()):
-				sheet(c)
-	return verdict(cs, need, hall)
+	v = verdict(cs, need, hall)
+	w = waivers()
+	if not need:
+		write_sheet(a[0], v)    # the gate's copy (a --need sheet is the plan's, not the gate's: not written)
+	if mode == 'brief':
+		print(brief(v, w))
+	else:
+		if mode == 'sheet':
+			for c in cs:
+				if len(a) < 2 or c['name'].upper().startswith(a[1].upper()):
+					sheet(c)
+		print_verdict(v, w)
+	return 3 if any(x not in w for h in GATE for x in v[h]) or v['LEVELS WAITING'] else 0
 
 
 if __name__ == '__main__':

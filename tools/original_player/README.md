@@ -56,6 +56,44 @@ hit points or status change for `OP_STALE` seconds (default 600) the run stops w
 monsters still standing. A boot that meets a screen it doesn't know (the original refusing a save: "Unable to load
 wallset in LoadWallSet.") stops with the screen's text and `logs/boot_stop_<time>.png`.
 
+## The party gate (Coach 39, 2026-12-23; The Dark Queen of Krynn)
+
+**Why** (Jeremy 2026-12-23): the DQK party carried a Plate Mail +4, two Long Swords +4 and a Necklace of Missiles
+never identified, and ~25 scroll spells never scribed while the mages had empty slots; Gateway's HELP BIRD was lost
+nine times the same way. A rule in a post decays; the gate is in the fight tool, so it lasts.
+
+**What it does.** `fight.py aim | cast | use | do` (the commands that press keys in a fight) first run
+`dqsheet.gate()`: it finds the save the fight came from (`$DQ_SAVE`; else the slot `dqstart.py` loaded in this run,
+`runs/<run>/loaded.json`, or a slot the game wrote after that load; else the newest slot), makes the run's
+`sheet.json` from it when the sheet is of another save, and **refuses with exit 7** and the open lines while
+UNREADIED, UNIDENTIFIED or SPELLS hold a line with no logged reason. LEVELS WAITING only warns (once a sheet).
+
+**Clearing it** (the Player, at a set fight's door; `$T` the tools):
+
+    python3 $T/dqsheet.py fix SAVE/SAVGAMx.QSV SAVE/SAVGAMy.QSV   # identify all, gives; prints READY and SCRIBE lists
+    start.sh y; python3 $T/dqsheet.py ready                         # in camp: READY in VIEW for each line (AC read back)
+    # SCRIBE each listed spell (MAGIC, SCRIBE), MEMORIZE the empty levels, REST
+    dqc save y NAME; python3 $T/dqsheet.py brief SAVE/SAVGAMy.QSV   # "gate clear"
+    python3 $T/dqsheet.py waive "PART OF A LINE" "REASON"           # a line kept on purpose (logged in waivers.tsv)
+
+**The ranking** (dqsheet's `Plan`; each rule seen in coach3 on :94 or in the item rows): ITEMS.DAT gives each type's
+slot, hands and the classes that may READY it (the Gauntlets of Ogre Power are not a cleric's: WRONG CLASS seen on
+BAND AIDA; long swords not a mage's). Armour, shields, bracers, cloaks and rings go by the AC they add: **magic body
+armour voids rings, cloaks and bracers, and two protection rings don't add up** (seen: SIR LOIN -5 in Solamnic Plate
+and a Ring of Prot +1, -5 in Plate Mail +4; LUNA TICK -3 with Rings +3 and +1 as with +3 alone): so Rematch 11's
+"Plate Mail +4, AC 1 better" and "Gauntlets on BAND" were no gain. Bracers only on a mage (never on a front liner,
+Jeremy). A readied two-hander (the Footman's Dragonlance) is kept; a better one-hander and a shield carried show as
+an INFO choice, not a gate line. Items with an effect (byte 16 >= 0x80: free action, the Gauntlets) are readied in
+the game only. **SCRIBE lists only the mage's own scrolls of the mage's robe** (seen: MOONSHINE, white, listed his
+white scrolls' spells, not his red ones; LUNA TICK listed the white scrolls fix had given her): fix gives each
+scroll to the mage of its robe who lacks a spell on it.
+
+**Not by edit:** READY (the game recounts AC, THAC0 and the effects only when READY is pressed: an edit-readied
+Plate Mail +4 showed on VIEW with SIR's old AC), SCRIBE, MEMORIZE, training.
+
+**For the Player's post:** "At a set fight's door: `dqsheet.py brief` the door save; while the gate is open, `fix`,
+`ready`, SCRIBE, MEMORIZE, save; `waive` only with a reason a human would give. fight.py refuses (exit 7) until then."
+
 ## Starts from ours' saves (Player 2)
 
 The hard fights are played from the state ours' bot had before them (main's full run c24f). In the Player lab's

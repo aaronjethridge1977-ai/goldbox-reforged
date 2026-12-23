@@ -46,6 +46,9 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 HP from memory every grab, so a hit is logged even when its text is missed.
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
+  THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
+  leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
+  Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
   fight.py mem                  where the tables are (pid, PSP, the addresses), for checking
   An ally is aimed as a foe is: aim MOONSHINE / "#6" (MANUAL from the cursor; a member is taken at any HP).
 
@@ -583,7 +586,25 @@ def main(argv):
 	cmds = {'list': cmd_list, 'status': cmd_status, 'map': cmd_map, 'aim': cmd_aim, 'cast': cmd_cast, 'watch': cmd_watch,
 		'do': cmd_do, 'mem': cmd_mem, 'use': cmd_use, 'adj': cmd_adj, 'area': cmd_area}
 	if argv[0] not in cmds: sys.exit('fight.py: no command %r (%s)' % (argv[0], ', '.join(cmds)))
+	if argv[0] in ACTS:
+		gate_check()
 	return cmds[argv[0]](Mem(), argv[1:])
+
+
+ACTS = ('aim', 'cast', 'use', 'do')   # the commands that press keys in a fight: the party gate runs before each
+
+
+def gate_check():
+	"""The party gate (Coach 39, Jeremy 2026-12-23: the party uses all the strength it owns): dqsheet.gate() reads
+	the run's sheet.json for the save the fight came from (made fresh when it is not of that save) and refuses
+	(exit 7, the list) while UNREADIED, UNIDENTIFIED or SPELLS hold a line with no reason logged (dqsheet.py waive).
+	LEVELS WAITING only warns. tools/original_player/README.md, "The party gate"."""
+	import dqsheet
+	ok, t = dqsheet.gate()
+	if not ok:
+		print(t); sys.exit(7)
+	if len(t.splitlines()) > 1 and not os.environ.get('DQ_GATE_QUIET'):
+		print(t, file=sys.stderr)
 
 
 if __name__ == '__main__':
