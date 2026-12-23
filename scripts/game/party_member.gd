@@ -1028,7 +1028,12 @@ func forget(id: int) -> void:
 	# Bless lit took the first one listed); `memorized` runs from the record's top down, so the last here.
 	var i := memorized.rfind(id)
 	if i >= 0:
-		memorized.remove_at(i)
+		# Death Knights (game.json spells_pending; Combat 212, Talonius' Pools charhlp.pas RemoveSpell, read only): the
+		# slot stays, pending (0x80 in the record), and the next rest learns it again.
+		if bool(GameData.game().get("spells_pending", false)):
+			memorized[i] = id + LEARNING
+		else:
+			memorized.remove_at(i)
 
 
 func has_affect(effect_id: int) -> bool:

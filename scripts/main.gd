@@ -4438,10 +4438,15 @@ func _curse_overland_block() -> bool:
 	return CurseOverland.active() and _vm_file == 1 and _vm.ecl != null
 
 
+var _walk_light_at_camp := -1
+
+
 func _make_camp() -> void:
 	if not _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR]:
 		_status.text = "Can't make camp in the middle of an event; finish it first."
 		return
+	if bool(GameData.game().get("menus", {}).get("walk_light_kept", false)):
+		_walk_light_at_camp = EclVM.menu_hl
 	if _vm.ecl != null:
 		_sync_position_to_vm(_facing, true)
 		_vm.clear_output()
@@ -4451,7 +4456,11 @@ func _make_camp() -> void:
 		# Spells picked under MEMORIZE and not rested for are gone by the next camp, as after a load (chat 83,
 		# DOSBox: ELWEN's MAGIC MISSILE picked, EXIT, ENCAMP, SAVE: not in her record; a save made before the
 		# rest holds it as 0x80 + 15, loaded, ENCAMP: gone, REST TIME 00:00:00; check 221).
-		m.cancel_learning()
+		# Death Knights keeps them (game.json spells_pending; Combat 212, DOSBox: BAND AIDA's CURE LIGHT WOUNDS spent at
+		# ECL1.36's healing, ENCAMP, REST: REST TIME 00:04:15, lab combat212 o_c2.png; Talonius' Pools charhlp.pas
+		# RemoveSpell, read only: a cast leaves its slot pending, the rest learns it again).
+		if not bool(GameData.game().get("spells_pending", false)):
+			m.cancel_learning()
 	_camp.spells = SpellTable.shared(_game_path)
 	_camp.place = _place_line()
 	_camp.vm = _vm     # Silver Blades' ALTER LEVEL reads and writes the difficulty cell (Combat 156)
@@ -4515,6 +4524,12 @@ var _cast_keeps_view := false
 
 func _on_camp_closed() -> void:
 	GameClock.add_minutes(_vm, _camp.minutes_passed)   # the camp has already run the effects
+	# Death Knights (game.json menus.walk_light_kept; Combat 212, DOSBox: ENCAMP, REST, EXIT: ENCAMP lit again, lab
+	# combat212 o_c4.png; ours lit SEARCH): the walking loop keeps its own light across the camp (Talonius' Pools
+	# eclvm.pas GameLoop, read only: horizMenuChoice put back after EnterCamp).
+	if _walk_light_at_camp >= 0:
+		EclVM.menu_hl = _walk_light_at_camp
+		_walk_light_at_camp = -1
 	_vm.place_drawn = {}     # chat 121: leaving camp draws the screen anew (the time and sky as now)
 	if not _party.is_empty():
 		_vm.selected = clampi(_camp._sel, 0, _party.size() - 1)

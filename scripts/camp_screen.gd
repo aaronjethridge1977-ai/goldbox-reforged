@@ -262,7 +262,8 @@ func open(party: Array[PartyMember], period: int, percent: int) -> void:
 	_pick = 3                    # carried over from ENCAMP (lab: REST lit)
 	EclVM.menu_first("encamp")   # Curse: SAVE lit (main chat 185, DOSBox); Silver too (site "encamp")
 	Rememorize.note_camp(party)
-	_say_lines([["", GameScreen.GREEN], ["THE PARTY MAKES CAMP...", GameScreen.GREEN]])
+	# Death Knights' line has no dots (game.json camp_text; Combat 212, DOSBox: lab combat212 o_c1.png).
+	_say_lines([["", GameScreen.GREEN], [String(GameData.game().get("camp_text", "THE PARTY MAKES CAMP...")), GameScreen.GREEN]])
 	visible = true
 	_anim.start(_fire_delay(0))
 	_refresh()
@@ -1198,6 +1199,10 @@ func _back_from_rest() -> void:
 		_pick = MAGIC_MENU.find("REST")
 		_magic_menu()
 	else:
+		# Death Knights lights REST again (game.json camp_rest.back_on_rest; Combat 212, DOSBox: REST, R, the rest done:
+		# SAVE VIEW MAGIC REST... with REST lit, lab combat212 o_c3.png); Pool's carries the REST menu's light (SAVE).
+		if bool(GameData.game().get("camp_rest", {}).get("back_on_rest", false)):
+			_pick = maxi(_camp_menu().find("REST"), 0)
 		_show_menu()
 
 
