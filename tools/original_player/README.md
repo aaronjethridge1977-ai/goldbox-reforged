@@ -82,8 +82,14 @@ BAND AIDA; long swords not a mage's). Armour, shields, bracers, cloaks and rings
 armour voids rings, cloaks and bracers, and two protection rings don't add up** (seen: SIR LOIN -5 in Solamnic Plate
 and a Ring of Prot +1, -5 in Plate Mail +4; LUNA TICK -3 with Rings +3 and +1 as with +3 alone): so Rematch 11's
 "Plate Mail +4, AC 1 better" and "Gauntlets on BAND" were no gain. Bracers only on a mage (never on a front liner,
-Jeremy). A readied two-hander (the Footman's Dragonlance) is kept; a better one-hander and a shield carried show as
-an INFO choice, not a gate line. Items with an effect (byte 16 >= 0x80: free action, the Gauntlets) are readied in
+Jeremy). **Sword and board** (the Lead 2026-12-23 16:01, Jeremy; Rematch 13): the fighters (knight, fighter,
+paladin: SIR and AXEL) READY the best one-hander and the best shield (Long Sword +4 with Shield +3 / +2), except
+against dragons, where they READY the Footman's Dragonlance; a better one-hander another class carries (MOONSHINE's
+Long Sword +4) goes by fix to the fighter who lacks one. The fight's foes: `fight.py`'s gate passes the live ones;
+else `--foes "NAME,NAME"` or `$DQ_FOES` (at a door: `DQ_FOES="RED DRAGON" dqsheet.py fix ...`); none given = no
+dragon. A dragon is a foe whose record breathes or has dragon fear (`dqmon.py`). The gate lists a lance readied
+with no dragon, and sword and board not readied, as UNREADIED lines (their unready lines too). Another class's
+readied two-hander with a better one-hander and a shield carried shows as an INFO choice, not a gate line. Items with an effect (byte 16 >= 0x80: free action, the Gauntlets) are readied in
 the game only. **SCRIBE lists only the mage's own scrolls of the mage's robe** (seen: MOONSHINE, white, listed his
 white scrolls' spells, not his red ones; LUNA TICK listed the white scrolls fix had given her): fix gives each
 scroll to the mage of its robe who lacks a spell on it.

@@ -159,7 +159,7 @@ def members(d):
 		if not nm or not all(32 <= c < 127 for c in nm):
 			break
 		c = d[o + CNT_A]
-		if c != d[o + CNT_B] or c > MAX_ITEMS:
+		if c > MAX_ITEMS or d[o + CNT_B] < c:   # +201 lags after a scribe uses up a scroll (16 -> 15 at +8 only: Player 523, seen)
 			raise SystemExit('record at %d (%s): item counts differ (%d, %d): layout not as known' % (o, nm, c, d[o + CNT_B]))
 		e = o + ITEMS_AT + ISZ * c
 		more = d[o + 4:o + 8] != b'\x00\x00\x00\x00'   # the record's pointer to the list's first entry
