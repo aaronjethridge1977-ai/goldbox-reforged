@@ -40,6 +40,11 @@ var wrap := false
 ## ({"w", "h", "px"}, 13 clear): [north sky, sun, horizon]; empty for Pool. `hour` the clock's hour (main sets it).
 var sky_pics: Array = []
 var hour := 0
+## Death Knights' backdrop (Combat Chat 210; game.json "backdrop" krynn_back): a whole 88x88 picture, the wall set's
+## BACK picture on a square whose map byte has 0x80 (indoors), SKYGRND's outdoor one elsewhere (Talonius' Pools
+## view3d.pas DrawBackdrop, read only; DOSBox, the outpost: combat210/cap backs.png). [indoors, outdoors], each
+## {"w", "h", "px"} or {}; empty in the other games.
+var back_pics: Array = []
 static var _sky_for := ""
 static var _sky_cache: Array = []
 
@@ -51,6 +56,14 @@ func render(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> PackedB
 	_backdrop(px)
 	if sky_pics.size() == 3:
 		_sky_pictures(px, map.flag(x, y) < 0x80, facing)
+	if back_pics.size() == 2:
+		var pic: Dictionary = back_pics[0 if map.flag(x, y) >= 0x80 else 1]
+		if not pic.is_empty():
+			for yy in mini(int(pic.h), SIZE):
+				for xx in mini(int(pic.w), SIZE):
+					var c: int = pic.px[yy * int(pic.w) + xx]
+					if c != 13:
+						px[yy * SIZE + xx] = c
 	var visible := _visible_walls(map, x, y, facing)
 	for distance in 3:          # 0 far, 1 middle, 2 near
 		for placement in 3:     # 0 ahead, 1 left, 2 right
@@ -270,6 +283,53 @@ static func draw_sprite(px: PackedByteArray, frame: Dictionary) -> void:
 			if c == 0:
 				continue
 			px[sy * SIZE + sx] = 0 if c == 13 else c
+
+
+## Death Knights' backdrop pictures for wall set `wall_set` (game.json "backdrop": krynn_back): [BACK<n>'s block
+## <wall_set> in whichever BACK file holds it, SKYGRND's outdoor block]; [] in the other games.
+static func load_back(game_path: String, wall_set: int) -> Array:
+	var cfg: Dictionary = GameData.game().get("backdrop", {})
+	if not bool(cfg.get("krynn_back", false)):
+		return []
+	var key := "%s|%d" % [game_path, wall_set]
+	if _back_cache.has(key):
+		return _back_cache[key]
+	var indoor := {}
+	for n in range(1, 10):
+		var dax := DaxFile.open(game_path.path_join("%s%d.DAX" % [String(cfg.get("indoors", "BACK")), n]))
+		if dax != null and dax.blocks.has(wall_set):
+			indoor = _indices(dax.blocks[wall_set])
+			break
+	var outdoor := {}
+	var sky := DaxFile.open(game_path.path_join(String(cfg.get("outdoors", "SKYGRND")) + ".DAX"))
+	if sky != null and sky.blocks.has(int(cfg.get("outdoor_block", 2))):
+		outdoor = _indices(sky.blocks[int(cfg.get("outdoor_block", 2))])
+	_back_cache[key] = [indoor, outdoor]
+	return _back_cache[key]
+
+
+static var _back_cache := {}
+
+
+## A picture block's first frame as colour indices {"w", "h", "px"}; {} when it doesn't decode.
+static func _indices(block: PackedByteArray) -> Dictionary:
+	var pic: EgaPicture = EgaPicture.decode_any(block)
+	if pic == null or pic.frames.is_empty():
+		return {}
+	var pal := PackedByteArray(EgaPicture.PALETTE_RGB)
+	var img: Image = pic.frames[0]
+	var w := img.get_width()
+	var h := img.get_height()
+	var px := PackedByteArray()
+	px.resize(w * h)
+	for yy in h:
+		for xx in w:
+			var c := img.get_pixel(xx, yy)
+			for i in 16:
+				if absi(pal[i * 3] - c.r8) + absi(pal[i * 3 + 1] - c.g8) + absi(pal[i * 3 + 2] - c.b8) < 8:
+					px[yy * w + xx] = i
+					break
+	return {"w": w, "h": h, "px": px}
 
 
 ## Curse's three backdrop pictures from the game's file (game.json "backdrop": file, north, sun, horizon blocks);
