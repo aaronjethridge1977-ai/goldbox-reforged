@@ -14697,6 +14697,39 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 523 (2026-12-23): trained all five; scribed, memorized every slot; sword and board
+
+- **Run `player_523`, 15:45 - 16:07, unattended**, the permanent lab; DOSBox :96 pid 3769267 (not restarted).
+- **Correction to Player 522: GEO 10 is plain row-major** (*seen* + *code*): 522's route (`qgeoc.py`) bumped at 15,14 W;
+  of every layout and wall order (`dq/local/geotest.py BLOCK x,y,DIR,ok ...` lists the fits) only row-major with
+  the normal N/E/S/W order fits the walk, and `dqw route/go` then walk true. Re-read with row-major: **training =
+  info 0xBD at 13,4** (the sign 0xBC at 12,4; step E from 12,4: "ARE YOU TRAINING ...?" YES), **the closets 0xBE at
+  20,0 / 20,1 (in the Golden Stables inn, 17,2: a room 400 steel, then E E E N) and 25,8 / 25,9 (a locked door at 27,9 W:
+  BASH / KNOCK)**. `qgeoc.py` is wrong: don't use it.
+- **Training (the hall menu, *seen*):** Up/Down move the lit member (magenta = due), `t`, YES; mages pick one new spell
+  (`l` LEARN on the lit row). **No steel was taken** (850 each before and after). AXEL F15 (HP 130), BAND, BOO C15,
+  **LUNA M15: Meteor Swarm** (9th level offered at 15), **MOONSHINE M14: Power Word Stun**. dqsheet: LEVELS WAITING clear.
+- **Player 522's scribe queue was gone** (an 8-hour rest learnt nothing; the scrolls still held the spells; lost by the
+  hall-menu save or the training, not tested which). **SCRIBE again in camp, then REST offered 13:00** (the scribing's
+  time): both grimoires got every marked spell and the scrolls lost them. MEMORIZE filled every slot (clerics' new
+  L1/2/3/5: CLW / Hold Person / Prayer / CCW for BAND, Bless / Hold Person / Dispel / Raise Dead for BOO; LUNA Minor
+  Globe, Cloud Kill, Mass Charm x2, Meteor Swarm; MOONSHINE DBF, PW Stun, Otto's); dqsheet SPELLS: only optional SCRIBE
+  lists remain (LUNA could still take Power Word Kill from MOONSHINE's white scroll).
+- **dqitem/dqsheet refuse a save after a scribe uses up a scroll** (*seen*): the record's item count at offset 8 drops
+  (16 -> 15, the list closes up) but the copy at 201 doesn't; offset 8 is the true one. Relaxed copy:
+  `dq/local/sheet523/` (to the Coach). `dqw where` prints HP over 127 as negative (AXEL 130 -> -126).
+- **Rings (*seen*):** BOO's Ring of Prot +1 readied over Plate Mail +1: VIEW AC -5 both ways (protection rings add
+  nothing over magic armour, as LUNA's second ring). **Steel is 1 encumbrance a coin**: BOO's 850 to SIR (BOO 1575 ->
+  725, move 3 -> 9; SIR 12 -> 9), BAND's 850 to AXEL (BAND move 3 -> 9; AXEL 2569, still 12). LUNA still move 3 (850).
+- **Jeremy 16:01, sword and board:** MOONSHINE's Long Sword +4 to SIR; **SIR Long Sword +4 + Shield +3: AC -5 -> -9,
+  THAC0 5, 1d8+10, move 9; AXEL Long Sword +4 + Shield +2: AC -4 -> -7, THAC0 -1, move 12**; the lances stay carried
+  (ready them at a dragon fight's door).
+- Slots: **E = `dq/saves/dq_E_kristo523_kit`** (20,1 N, the closet, everything above done); `dq_E_kristo523_trained`
+  (the hall), `_rested`, `_scribed`, `_memorized`. DOSBox :96 pid 3769267 at 20,1 in camp. No difference from the
+  original; no code change.
+- Next: LUNA's 850 steel (to AXEL or SIR: watch their move); the identifier (ECL blocks 22/23); who reads the red
+  scroll 252; Selias (the Frosty Mug, loc 35).
+
 ## Player 522 (2026-12-23): the party's kit (Lead 15:13): identified, readied, scribed; Kristophan's map read
 
 - **Lead 15:13 first** (run `player_523`, 15:15 - 15:35, unattended). dqsheet (slot D, 37,16): 5 levels waiting, 3
