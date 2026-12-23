@@ -1711,9 +1711,9 @@ speed 9) already holds the moment.
    LOADING...PLEASE WAIT at 0.16 s, **blank** from 0.23 s to 0.67 s while the page types (15 -> 71 letters), then PRESS
    <ENTER>/<RETURN> TO CONTINUE at 0.75 s. As Curse's (*code*: Talonius' Silver Blades portrait.pas LoadAnimation,
    read only, via Combat 183's keys42). Ours' Silver (Pool's default) kept EXIT lit through the page: ours from save D
-   (st278's town keys to 3,5, then up) filmed from outside by `film_ours.sh` (ffmpeg x11grab, 30 fps; the keys' replay
-   waits for idle, so a `shot=` can't fall mid-page): `ours1/fr/f0255.png` EXIT with BEEN SU typed. Content: game.json
-   `pic_load_blanks_bottom` true. After: `ours2/fr/f0188-0191` row 24 blank while the page types, then PRESS
+   (st278's town keys to 3,5, then up) filmed from outside by `ofilm.sh` (ffmpeg x11grab, 30 fps; the keys' replay
+   waits for idle, so a `shot=` can't fall mid-page): `ours1/key/f0255.png` EXIT with BEEN SU typed. Content: game.json
+   `pic_load_blanks_bottom` true. After: `ours2/key/f0189-0191` row 24 blank while the page types, then PRESS
    <ENTER>/<RETURN> TO CONTINUE (`tb.py`: text-box and row-24 lit pixels per frame).
 2. The 0.1 s LOADING...PLEASE WAIT itself isn't drawn (ours loads at once, as ours' Curse): known-differences.md.
 
