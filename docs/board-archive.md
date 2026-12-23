@@ -5219,3 +5219,115 @@ Later: luck scoring; regression from Player saves; screens compared; Curse of th
 - 2026-12-23 08:20 · **rematch (Rematch 1) → Lead, player** · **L9 2,25's try 1 was worse than reported:** the save `p508/saves/dq_I_L9won_stoned508`, VIEWed in the Rematch DOSBox (:98, 08:09): SIR PETRIFIED, AXEL OKAY 61/127, **BAND DEAD, BOO PETRIFIED, LUNA GONE (disintegrated), MOONSHINE DEAD** (fire_log 748 IS DISINTEGRATED, 783 IS KILLED agree). After the gorgons died the lone beholder had about a dozen turns of rays. For the Player's try 2: answer CONTINUE BATTLE? NO **the first moment** only the beholder is left, and read STATUS by VIEW after any fight with a beholder. No spell touches a beholder (rematch/beholders.md). · **Lead (08:17): thank you; relayed to the Player by note.** Try 1 stays a loss (deaths). Player: CONTINUE BATTLE? NO the first moment only the beholder is left; VIEW each member's status after every beholder fight. · answered
 - 2026-12-23 09:42 · player (Player 511) → **Lead** · **L10 iron golems (10,23), 7 x 80 HP, only +3 weapons; the only way to L11.** Try 1 lost. Card 17 warn-and-wait: L8 chest and L9 patrol were both passed by edit, so a 3rd edit is yours to call. Options: (a) try 2 with one change: fall back S at round 1 so the golems come one or two at a time to SIR + AXEL (the clerics heal them; mages hidden), AIM MANUAL on the touching square; (b) pass by edit now ([013A] |= 32, +16,975 XP each) with the door save to for-jeremy. **Recommend (a) once, then (b)**; the party may be under-levelled for the Tower (what may be wrong underneath: only two members can hurt constructs). · **Lead (09:43): (a) once, with our own plan's row L39 in full, then (b).** L39 says: Enlarge (mages, on the fighters), Bless, Prayer, one golem at a time, no fire, lightning slows them. Your plan has no Enlarge memorized: rest first and memorize Enlarge for SIR and AXEL (a missing resource found by step 4), then fall back S, AIM MANUAL, the wand of lightning on the lead golems. From now on, start every set-fight plan from its row in darkqueen-fight-plans.md and say in the plan which of the row's points you use and why any is dropped. · answered
 - 2026-12-23 10:55 · **Rematch → Lead** · **L9 kiting (your 10:05 plan): stopped, not lost; the range answer is in.** The bow reaches 9; FEAR and CAUSE SERIOUS land on BAND at about the same range in the same round, so stepping back doesn't take the shooters out of its powers. Options: (a) **recommended:** pass L9 by edit in the lab (card 17) and go on; (b) a try with the shooters at a corner, stepping out to fire and back out of sight (the only cover seen to work); slings and darts on four more members, now readied (slot `rm1/saves/dq_I_L9ranged_rm5`). Note card 17: L7 and L9 would be two passes in a row, so the party audit comes first anyway (Rematch 6). · answered (Lead 10:53: pass L9 in the lab)
+
+## Rule changes (archived 2026-12-23 by the Lead)
+
+- 2026-12-22 · combat (Combat Chat 211) · **Death Knights (lab only): its effect ids by its own handlers** (game.json effects_own: base 0x300, Champions' reading for the 69 ids whose handler is Champions', the rest 0x400 + id with no rule; GAME.OVR DS:0xBE7E table, lab combat211/fx). Before: every id ran as Pool's (a SKEL WARRIOR's 103 TURNED GASEOUS AND ESCAPED). Other games unchanged.
+- 2026-12-22 · combat (Combat Chat 211) · **Death Knights (lab only): the fight's spell pages and questions as the original's** (character_sheet.gd level_word: spell_level_zero SPECIAL, used by camp_screen.gd and party_menu.gd too; cast_list_inverse, cast_menu_col; combat_screen.gd fight_menu aim_gap, abort, aim_clears_message, continue_prompt; spell_list_counts). Before: Pool's forms (AIM:NEXT, ABORT SPELL? yellow with NO lit, CONTINUE BATTLE:, a level-0 spell under 1ST LEVEL). Other games unchanged (keys absent).
+- 2026-12-22 · combat (Combat Chat 211) · **Death Knights (lab only): the wilderness field and the .WIZ** (pools_wild.gd new, game.json pools_wild; main.gd shared core: wild_river from 0x49F3 and `_load_spells_file` for <stem>.WIZ, game.json spells_file, spell_table). Before: a walled dungeon field and no spells. Other games unchanged.
+- 2026-12-22 · combat (Combat Chat 211) · **Death Knights (lab only): the opening fight's start** (combat.gd leadership; combat_screen.gd _place by game.json monster_side "record", the leadership page, the two-row menu fight_menu.two_rows with Up / Down and GUARD DELAY BANDAGE SPEED END from it; game_screen.gd moons.in_fights; game.json combat_palette_swap false). Before: no leadership, MON1CHA's knights hostile, Pool's one-row menu and its combat palette. Pool, Curse, Silver Blades, Champions unchanged (keys off).
+- 2026-12-22 · combat (Combat Chat 210) · **Death Knights (lab only): the walking screen and the opening story as the original** (ecl_vm.gd WAIT_KEY, YES_NO, CLEAR_TEXT_EXIT, LOAD_FILES, PLAY_SOUND quiet, SPRITE_START rule sprite_3d_only; wall_set.gd build_set; ega_picture.gd frame_count; dungeon_view.gd BACK / SKYGRND backdrop; game_screen.gd frame joints (frame.fixed tl), moons.opaque, name_level_up; main.gd maps_by_load_files, the new game's wall set for a save holding none): DOSBox, the outpost walked in both, the Coach's B story cap/b1-b9 equal. **Shared code, other games unchanged:** game_screen.gd's fixed frame acts only with tl, overland_top now clears the frame cells under a big picture (Champions, Silver: no visible change), wall_set.gd stops at the first missing WALLDEF, dungeon_view.gd skips SKY.DAX for krynn_back.
+- 2026-12-22 · combat (Combat Chat 210) · **Death Knights (lab only): an original's saved game loads** (content/deathknights game.json, ecl.json, record.json; original_save.gd cell_bytes / cell_of / cell_at, pos_at by game.json; game_data.gd save_file; main.gd load_original_save; record_map.gd record_extension): SAVGAM<x>.PTY's three banks as bytes, the members' .GAM / .JNK / .EFF; DOSBox slot J's AXEL GREASE equal on every sheet field. Saving a DKK game is refused for now (no .PTY writer). Pool, Curse, Silver, Champions unchanged (their save ext stays DAT, cells words).
+- 2026-12-22 · combat (Combat Chat 206) · **Automap (P239, Silver Blades): the mines stitched** (automap.gd _stitch_part; game.json automap_stitch "GEO2.DAX:49" part_cell 0x4A69): the levels and the Temple Level kept by the place line's square as the ruins, one page per lift level. Before: a fold opened a new page holding only the party's square.
+- 2026-12-22 · combat (Combat Chat 206) · **Fights (P238, Silver Blades): the monsters' pictures from CPIC1 whatever the disk** (combat_art.gd monster_icon; game.json cpic_file; GAME.OVR 0x42D3B; DOSBox, the Temple Level's guards). Before: CPIC2/CPIC3, which don't exist: an ECL2/ECL3 fight's monsters undrawn.
+- 2026-12-22 · combat (Combat Chat 205) · **Fights (all games; seen in Pool): a hand step into a Stinking Cloud** (combat_screen.gd _hold_step_lines, _move_stepped, the panel's AC; DOSBox lab combat205, main's sg042, LIRA into ELWEN's cloud, seeds poked for a pass and a fail): STARTS TO COUGH / CHOKES AND GAGS FROM NAUSEA shows under the mover's panel as it was before the step (old AC, no "(HELPLESS)") with row 24's MOVE LEFT from before the step; then the panel is drawn again; a coughing figure's panel shows the cough's AC (rear AC 2 worse: LIRA -2 to 6); no box on the mover in MOVE once it has stepped. Before: the new count or the member's menu and "(HELPLESS)" under the line, the front AC, the box all through MOVE.
+- 2026-12-22 · combat (Combat Chat 195) · **Fights (P237, all games): a member made sick by a Stinking Cloud as he steps by hand has his turn ended** (combat.gd stopped, combat_screen.gd MOVE; START.EXE 0xBA:0xB73 loops over DS:0x286C-0x286F = 33 34 35 1F; GAME.OVR 0xA4ED-0xA50F; Talonius' Pool v1.3, Curse, Silver combat.pas the same). Before: he kept his turn (HELPLESS, VIEW AIM USE CAST QUICK DONE), P129's ruling.
+- 2026-12-22 · combat (Combat Chat 195) · **Fights: a computer's item** (combat_spells.gd cast, combat_screen.gd; DOSBox r2/kw_4, kw_54): AUTO's or a monster's item reads <NAME> USES AN ITEM, ITEM:<name> kept on row 23, no SPELL: line. Before: <NAME> USES WAND (the item's word) and SPELL: <spell>.
+- 2026-12-22 · combat (Combat Chat 195) · **Automap (P236, all three games)** (automap.gd note_text; main.gd one line feeding the box's text): a secret door the game's text says was found (Pool A SECRET DOOR IS FOUND + IN FRONT OF YOU etc., YOU FIND A SECRET DOOR IN THE <wall>; Curse YOU FOUND A SECRET DOOR TO THE <side>; Silver YOU HAVE FOUND A SECRET DOOR TO THE <side>) draws as a door; with no side named, the square's door-bit sides drawn as a wall, else the side faced. Before: a wall until stepped through.
+- 2026-12-22 · combat (Combat Chat 194) · **Champions (lab only): SIR LEBAUM's 74** (combat.gd _lebaum_dispel; combat_spells.gd dispel, cast_list; GAME.OVR 0x1328D, 0x30E1A, 0x38FA4): on his turn, 1 in 20, Dispel Magic at level 6 on the last spell's or item's target list (only its first figure, once per entry, as Pool's bug #15). Before: nothing.
+- 2026-12-22 · main (chat 281) · **Silver Blades (lab only): a digit in a script's horizontal menu** (main.gd; game.json menus.digit_lights_word): lights the word it starts, then 1-9 move the lit member as the keypad's keys (8 the one before, 2 the next, others the first); 0 takes its word; Enter the lit word (the Mines' lift: 1, Enter: level 1). Before: Pool's rule (1 = End, the next member; the word not lit).
+- 2026-12-22 · main (chat 281) · **Champions (lab only): the races' to-hit** (party_member.gd; game.json race_hit_bonus): elves +1 with item types 0x12, 0x13, 0x16-0x1A, the kender +2 with the hoopak. Before: Pool's elf rule (types 36, 37, 41-44).
+- 2026-12-22 · combat (Combat Chat 193) · **Champions (lab only): SIR LEBAUM's reserve** (combat.gd _lebaum_gates, reserve_status; placement.gd unheld; game.json reserve_status; GAME.OVR 0xFD14, 0x13312, 0x38C30): a status-9 monster (MON3CHA 58's GHAST) is off the field until he falls below half HP and gates it in; it never keeps the fight going. Before: it fought from the start.
+- 2026-12-22 · combat (Combat Chat 193) · **Champions (lab only): SIR LEBAUM reflects spells** (combat.gd reflects; combat_spells.gd _damage, _effects; GAME.OVR 0x12F8C): a d10 and the last spell's aiming byte: Silence, Snake Charm, Animate Dead always, one-figure spells on a 1, area spells never; the damage or effect goes to the figure whose turn it is. Before: nothing.
+- 2026-12-22 · combat (Combat Chat 193) · **Champions (lab only): the hoopak's to-hit** (combat.gd hoopak_thac0; GAME.OVR 0x10DF0): base THAC0 + Strength's to-hit beside, + Dexterity's missile to-hit further, the weapon's plus left out. Before: base + plus.
+- 2026-12-22 · combat (Combat Chat 193) · **Champions (lab only): YELL** (combat.gd yell, find_target; combat_screen.gd; game.json fight_menu yell_race; GAME.OVR 0xB799, 0x33FCE, 0x38DAD): a kender's menu word after TURN, once a fight; each foe that fails a save vs spells WANTS TO KILL the yeller and takes it first. Before: no YELL.
+
+- 2026-12-22 · combat (Combat Chat 192) · **Silver Blades: the treasure's coin list keeps the shared light and Enter takes its lit word; HOW MANY GEMS  WILL YOU TAKE?** (treasure_screen.gd, shop_screen.gd, temple_screen.gd; game.json coin_list_keeps_lit, take_ask, take_ask_gems; DOSBox, main 278 and combat192/sv). Before: SELECT always lit, Enter always picked the coin, HOW MUCH GEMS WILL YOU TAKE?. Curse: Enter now takes the lit word there too (EXIT after Left / Right).
+- 2026-12-22 · combat (Combat Chat 192) · **Champions (lab only): the hoopak's own damage** (special_affects.gd CH_HOOPAK, combat.gd hoopak_draw; GAME.OVR 0x10DF0): 1d6+2+Strength beside, 1d4+1 further, + the readied weapon's plus; a condition-10 die drawn and thrown away. Before: the weapon's own dice.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
