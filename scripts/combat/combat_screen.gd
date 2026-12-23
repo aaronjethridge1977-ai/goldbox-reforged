@@ -794,8 +794,12 @@ func _draw_original(field: Image) -> void:
 		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
 	elif _asking_abort:
 		g.text(0, 23, "SPELL:" + _combat.magic.table.name_of(_spell_id), GameScreen.GREEN)
-		g.text(0, 24, "ABORT SPELL?", GameScreen.YELLOW)     # 0x27EFD: colour 0xE through 0x2D9A0 (Combat Chat 41)
-		g.menu_line(24, ["YES", "NO"], 13, _lit(["YES", "NO"]))
+		# Death Knights (fight_menu.abort): "ABORT SPELL" magenta, YES straight after it (DOSBox, Combat 211: MOONSHINE's
+		# STINKING CLOUD, Esc at the aim, lab combat211/n4.png, YES from column 11).
+		var ab: Dictionary = _fight_menu().get("abort", {})
+		var ap := String(ab.get("prompt", "ABORT SPELL?"))
+		g.text(0, 24, ap, int(ab.get("color", GameScreen.YELLOW)))     # 0x27EFD: colour 0xE through 0x2D9A0 (Combat Chat 41)
+		g.menu_line(24, ["YES", "NO"], ap.length() + int(ab.get("gap", 1)), _lit(["YES", "NO"]))
 	elif _asking_continue:
 		# Magenta, YES straight after the colon (main's cold-open capture of the original).
 		g.text(0, 24, "CONTINUE BATTLE:", MAGENTA)
@@ -2611,7 +2615,10 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 					return
 				_picks_left = 1
 				_asking_abort = true
-				_pick = 1     # the YES / NO question 0x2D9A0 lights NO (0x2D9B9)
+				# The YES / NO question 0x2D9A0 lights NO (0x2D9B9); Death Knights lights YES whichever word AIM had lit
+				# (fight_menu.abort.lit 0; DOSBox, Combat 211, lab combat211: NEXT + Esc n4, EXIT + Enter q7, PREV + Esc
+				# q9), and NO goes back to AIM with the second word lit, PREV (q5, q8: the shared light).
+				_pick = int(_fight_menu().get("abort", {}).get("lit", 1))
 				_refresh()
 				return
 			_aiming = false
@@ -3259,6 +3266,12 @@ func _begin_spell(id: int, item: GameItem) -> void:
 			_spell_cell = _combatants[me].cell
 			_finish_cast()
 			return
+	if bool(_fight_menu().get("aim_clears_message", false)):
+		# Death Knights: the aim's panel shows the figure aimed at with the message rows cleared (DOSBox, Combat 211:
+		# MOONSHINE's STINKING CLOUD and BOO BEGONE's CURE SERIOUS WOUNDS, lab combat211 n3, q3: no CASTS A SPELL under
+		# the panel; Talonius' Pools magic.pas, read only, prints that line before the aim, as Pool).
+		_panel_msgs.clear()
+		_turn_cleared = true
 	_casting = "aim"
 	_start_aim("spell")
 
