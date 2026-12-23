@@ -14659,6 +14659,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 486 (2026-12-22): a random fire fight won by hand; rested; the foiled ambush at 5,37 begun (context-limited)
+
+- Lab `~/gbr/player_lab/p486` (p485's). From I (14,37 W): the walk `WWNWWNWWSESWWW` stops at 8,35 on the big hall's
+  text (event 21: "EVEN IN THIS BIG HALL ... FAR AHEAD YOU SEE THE GLEAM OF FIRELIGHT"); then a random fight, **"FIERY
+  MONSTERS": 5 FIRE ELEMENTALs + 2 FIRE MINIONs**. By hand, no QUICK: MOONSHINE's **Ice Storm hit all 5 elementals for
+  13**; LUNA's **Cone of Cold aimed W through AXEL took 48 from him** (*seen*: a cone hits members in its path) and 24-48
+  from three elementals; AXEL's lance 15-18 a blow; MMs 22-27. One elemental fled; CONTINUE BATTLE? NO: **won, 2,782 XP
+  each, no treasure, no deaths.** Delayed casts (Ice Storm, Cone) take their aim when they go off.
+- Camp at 8,37: FIX (AXEL 68 -> 124), **REST 8 h unbroken** (10:44 PM -> 6:44 AM). **Slot I = 6,37 W, rested, no buffs
+  (`p486/saves/dq_I_637door486.QSV`).** Camp casting: the member by Down on the camp menu; the spell list keeps its
+  cursor between casts (read the cyan line, not a count of Downs).
+- Buffs (SIR Bless, BOO Resist Fire on AXEL, BOO Prayer), step W onto 5,37: **"YOU FOIL AN AMBUSH! FIRE BEINGS WERE
+  WATCHING THE DOORS TO THE NORTH."** Foes: **2 FIRESHADOWs (62 HP, AC 0) + 3 FIRE ELEMENTALs (72, AC 2)**, 7-12 NW.
+  LUNA's MM on a fireshadow at range 9: no damage seen; Ice Storm 16 each on the knot; an elemental came to AXEL
+  (lance 15); "FIRESHADOW IMMOLATES" (twice, target not caught). Moving BOO into a member asks ATTACK ALLY? (NO, UNDO).
+  **Left mid-fight at the context line** (MOONSHINE's Cone begun): not a loss. Next run boots I. No difference; no code change.
+
 ## Player 485 (2026-12-22): the 19,28 ambush passed by save edit; into Celanost and its air pocket (context-limited)
 
 - Lab `~/gbr/player_lab/p485` (p484's). New: `dqwalk.sh FACING ROUTE` (a qgeo route: turns, steps, stops on any text),
