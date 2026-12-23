@@ -27,6 +27,8 @@ const RED := 12
 
 static var _font := PackedByteArray()
 static var _tiles: Array[Image] = []
+## The symbols as stored, colour 13 kept (moons "opaque").
+static var _raw_tiles: Array[Image] = []
 ## A game whose frame is drawn cell by cell from its own tables (Curse: game.json "frame"; main chat 184; Talonius'
 ## Curse border.pas and Sym8x8, read only): START.EXE's glyph tables (each frame edge and rule indexed by its column or
 ## row, in storage order: FRAME_FIELDS), the outer glyphs from block 202's frame `outer`, the view's inner box from
@@ -78,6 +80,7 @@ static func load_art(game_path: String) -> void:
 				var t: Image = f.duplicate()
 				t.convert(Image.FORMAT_RGBA8)
 				_tiles.append(t)
+				_raw_tiles.append(t.duplicate())
 	var fc: Dictionary = GameData.game().get("frame", {})
 	if fc.has("fixed"):
 		for k in fc.fixed:
@@ -260,9 +263,10 @@ func tile(col: int, row: int, index: int) -> void:
 		_fixed_put(cell)
 		if row == 0 and index == 22 and not combat_frame:
 			_moon_put(cell)
-		# A cell across changes the ends of the uprights above and below it.
-		for d in [Vector2i(0, -1), Vector2i(0, 1)]:
-			if _fixed_cells.has(cell + d) and not _fixed_cells[cell + d][0]:
+		# A cell across changes the ends of the uprights above and below it; with joints, any neighbour's shape.
+		var joints := _fixed.has("tl")
+		for d in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+			if _fixed_cells.has(cell + d) and (joints or (d.x == 0 and not _fixed_cells[cell + d][0])):
 				_fixed_put(cell + d)
 		return
 	if not _frame.is_empty() and index >= 20 and index <= 22:
@@ -338,6 +342,10 @@ func _moon_put(cell: Vector2i) -> void:
 			index = int(m.symbols[i]) - 256 + phase
 		if index < 0 or index >= _tiles.size():
 			continue
+		# Death Knights' red full disc is colour 13, drawn (DOSBox, Combat 210's cap/w1, column 19 of the top bar).
+		if bool(m.get("opaque", false)):
+			img.blit_rect(_raw_tiles[index], Rect2i(0, 0, 8, 8), cell * 8)
+			continue
 		img.fill_rect(Rect2i(cell * 8, Vector2i(8, 8)), EGA[0])
 		img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), cell * 8)
 
@@ -347,15 +355,48 @@ func _fixed_put(cell: Vector2i) -> void:
 	var k: Array = _fixed_cells[cell]
 	var pre := "inner_" if k[1] else ""
 	var key := "bar"
-	if not k[0]:
+	if _fixed.has("tl"):
+		if _moon_cell(cell):
+			return
+		key = _joint(cell)
+	elif not k[0]:
 		var above: Array = _fixed_cells.get(cell + Vector2i(0, -1), [false, false])
 		var below: Array = _fixed_cells.get(cell + Vector2i(0, 1), [false, false])
 		key = "top" if above[0] else ("end" if below[0] else "side")
-	var index := int(_fixed.get(pre + key, -1))
+	var index := int(_fixed.get(pre + key, _fixed.get(key, -1)))
 	if index < 0 or index >= _tiles.size():
 		return
 	img.fill_rect(Rect2i(cell * 8, Vector2i(8, 8)), EGA[0])
 	img.blend_rect(_tiles[index], Rect2i(0, 0, 8, 8), cell * 8)
+
+
+## A frame with corners and joints (Death Knights: game.json "frame" "fixed" with "tl"; DOSBox, the original's walking
+## and party screens, every frame cell equal to one of 8X8D1 block 202's symbols, Combat 210's frames w1 and m1): each
+## cell's symbol from which of its four neighbours are frame cells too.
+func _joint(cell: Vector2i) -> String:
+	var l := _fixed_cells.has(cell + Vector2i(-1, 0))
+	var r := _fixed_cells.has(cell + Vector2i(1, 0))
+	var u := _fixed_cells.has(cell + Vector2i(0, -1))
+	var d := _fixed_cells.has(cell + Vector2i(0, 1))
+	if u and d:
+		return "t_right" if r and not l else ("t_left" if l and not r else "side")
+	if l and r:
+		return "t_down" if d else ("t_up" if u else "bar")
+	if d:
+		return "tl" if r else ("tr" if l else "side")
+	if u:
+		return "bl" if r else ("br" if l else "side")
+	return "bar"
+
+
+## A cell of the top bar a moon's disc or the bar's ends beside it hold (a neighbour's redraw leaves it).
+func _moon_cell(cell: Vector2i) -> bool:
+	if cell.y != 0 or combat_frame:
+		return false
+	for c in GameData.game().get("moons", {}).get("cols", []):
+		if absi(cell.x - int(c)) <= 1:
+			return true
+	return false
 
 
 ## A menu line: each item's first letter white, the rest green; the highlighted item
