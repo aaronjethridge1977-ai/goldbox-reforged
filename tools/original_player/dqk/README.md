@@ -118,3 +118,13 @@ for every Player run, `~/gbr/player_lab/dq/` (layout and the tools' short names:
 - Paths: the tools take `DQ_ROOT` (the game), `DQ_LAB`, `DQ_CONF`, `DISPLAY`; qgeo, wmap, glbecl, mon and fonread
   no longer name a pN lab (qgeo takes Player 500's `AVOID`). `jw.py` and `go.py` (:97, p470) are kept as history:
   `dqstart.py` and `dqwalk.py` replace them.
+
+**The party sheet and its verdict (Rematch 11, 2026-12-23; checked on VIEW for all six in rm1, :98).**
+`dqsheet.py SAVE [MEMBER] [--need MEMBER:SPELL[*N]] [--hall TEXT] [--brief]`: each member's race, class and
+level, XP and the XP of the next level (levels waiting), ability scores, HP, AC, THAC0, saves, every item
+(readied, identified) and the spells in memory and known (mages' grimoire); then a **VERDICT** block: LEVELS
+WAITING, UNREADIED (a better armour, the Gauntlets of Ogre Power, a spare ring, a weapon that fits the free hands),
+UNIDENTIFIED, SPELLS (base slots empty, `--need` spells short, scrolls a mage could scribe). **Exit 0 when clear,
+3 when anything is listed:** the set-fight step runs it at the door and fixes or logs each line. The record's
+offsets past dqitem's 104 bytes (XP, coins, abilities, HP, saves, levels per class, memorized ids at +206, the
+known-spell bits at +343, 60 - THAC0 at +397, 60 - AC at +398) are in its docstring, each marked seen or record.
