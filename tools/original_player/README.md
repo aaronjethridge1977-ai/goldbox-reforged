@@ -14659,6 +14659,19 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 509 (2026-12-23): L9's gorgon patrol (2,25), try 2 lost (2nd loss): no CONTINUE BATTLE? with the beholder alive
+
+- Lab `~/gbr/player_lab/p509` (p508's; new `campc.sh IDX SPELL` camp casts, `rndw.sh` rnd.sh with the mages on GUARD).
+  Lead notes this run: 08:05 beholders take no spells (arrows; melee to finish); 08:17 try 1 was a real loss (3 dead).
+- Try 2 from slot G (2,26): Minor Globe MOONSHINE; Prayer, Bless (special), PfE on LUNA all by BAND. Same start as
+  try 1. SIR + AXEL killed a gorgon in round 1; **Hold Monsters' 4-pick aim opens when the spell goes off** (later in
+  the round), not on CAST; after both Holds no gorgon acted; MMs killed one gorgon a round, nobody hurt.
+- **The last gorgon died and no CONTINUE BATTLE? came**: the game asks it only when no foe is left in play (*code*,
+  the Pools rebuild, combat.pas EndOfRound and charhlp.pas CountTeams). The beholder (in sight from round ~6): rays
+  killed MOONSHINE, AXEL, LUNA (DEATH RAY), FEAR made BOO flee. **Loss 2**; rebooted on slot G (pid 2152991).
+- Defeat report `p509/defeat_L9patrol.md` (options: bows on the beholder + Death Spell on gorgons; or by edit); no
+  edit, no try 3 until the Lead answers. No difference from the original; no code change.
+
 ## Player 508 (2026-12-23): L8 -> L9; the gorgon patrol (L9 2,25, the only route) won with SIR petrified: loss 1
 
 - Lab `~/gbr/player_lab/p508` (p507's; new `mmb.sh` MM at the beholder, `rndb.sh` rnd.sh with it; plan

@@ -115,3 +115,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-23T08:07:26-05:00	rematch_1	darkqueen	start	rematch:beholders	Rematch 1: step 1 battlefield + records (L7 war, L9 patrol)	61
 2026-12-23T08:12:18-05:00	rematch_1	darkqueen	done	rematch:beholders	steps 1-2 written (partial: field maps, ray range, steps 3-5 open)	61
 2026-12-23T08:12:18-05:00	rematch_1	darkqueen	lesson	rematch:beholders	6 lessons (beholders 5, gorgons 1) in darkqueen-lessons.md	61
+2026-12-23T08:00:13-05:00	player_510	darkqueen	start	L9 gorgon patrol try 2	Player 509, from slot G	61
+2026-12-23T08:32:50-05:00	player_510	darkqueen	lost	L9 gorgon patrol try 2	8 gorgons dead by Holds+MMs, no CONTINUE prompt while the beholder in play; beholder killed MOONSHINE, AXEL, LUNA; loss 2	61
+2026-12-23T08:33:32-05:00	player_510	darkqueen	reload	L9 gorgon patrol	slot G 2,26 after try 2	61
