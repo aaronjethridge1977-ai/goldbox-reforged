@@ -14659,6 +14659,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 521 (2026-12-23): out of the lighthouse by the two arches; across the straits; in Kristophan
+
+- **First run in the permanent lab** `~/gbr/player_lab/dq/` (no pN copy; `$R` = `dq/runs/player_522`, the Lead's run
+  name). DOSBox :96 pid 3462347 (the old one, not restarted) was at 19,24 N.
+- **The pocket is shut by design** (*code* + *seen*): 20,24 N, 21,23 W, 21,26 S/E all bumped (exit 4); 17,23 N and 19,22 N
+  are plain moves. **The stairs' table (ECL 12, 9F00 / 9F0D / 9F1A, index = ev - 39):** ev 51 (19,23) DESCENDS to level
+  10 at 11,23; **ev 50 on level 10 CLIMBS to 20,23**: the landing is the arrival from below, one way into the lab (20,23 E).
+- **The way out is the arch 21,21** (Fastillion: "out by the north door"): STEP THROUGH (`s`; Return doesn't pick it)
+  -> ECL 22's start puts `[0137]&4` at **1,6 on the 1st Deep**. Then `dqw go 5 3 --events 2,16` (through 3,4 and the beaten
+  hydras 5,4), `dqw go 4 0 --events 2,16` -> **the arch 4,0 (ev 12) -> 4,17 S, the lower reaches, by the entrance**;
+  `dqw go 1 16` crosses the web (ev 1 at 4,13: LEAVE THE THING IN THE WEB, Return) -> the porch 1,16 -> S: "YOU HEAD BACK
+  DOWN THE ROCKY POINT" (ev 6, NEW_ECL 5).
+- **The overland (ECL file block 4, *code*): a 38 x 30 grid at 0x297D, rows of 38**; high nibble F = a place, the low
+  nibble its index (0 Hizden 3,4; 1 Luminari 4,1; 2 Kristophan 5,4; others 17,7 / 24,22 / 21,23 / 31,23 / 30,0 / 35,27).
+  A screen square is 16 px from about x 96, y 118. From Luminari: one step SE (PgDn) -> "A FISHERMAN ... ACROSS THE
+  STRAITS" YES -> Down -> Down -> "THE CITY OF KRISTOPHAN. DO YOU ENTER?" YES -> **37,16 S, GEO 10** (no fight on the way).
+- Kristophan's ECL: file block 22 (game ECL 38) and 23 (39); the training hall is block 23's square events 76 (the sign)
+  and 77 ("ARE YOU TRAINING FOR THE CHAMPIONS GUILD?" YES = training): `[002D]` = the square's event, high 3 bits the kind.
+  **`dqw map` reads GEO 10 as 39 x 20 with most squares unreachable: don't trust it here yet** (to the Coach).
+- **`dqc save` refuses a camp with no REST** (towns, the overland): save by hand `e`, `s`, the slot letter, then **`n` to
+  "EXIT TO DOS?"**; copy the slot into `saves/NAME/` and add the index line (to the Coach).
+- Slots: **D = `dq/saves/dq_D_kristo521`** (Kristophan 37,16 S); E = `dq_E_overland521` (overland by the lighthouse);
+  `dq_D_lab521` (the lab 20,26). Stopped at the context line, on the walking menu at 37,16. No difference from the
+  original; no code change.
+- Next: the training hall (77), train all due; the identifier (MOONSHINE's long sword, necklace, cloak, bracers; AXEL's
+  three Bracers AC 6); who reads the red scroll 252; Selias (35).
+
 ## Player 520 (2026-12-23): the lab pocket read in ECL 12; its way out still not found
 
 - Lab `~/gbr/player_lab/p520` (p519's, sed). DOSBox :96 pid 3462347 was at 22,22 N, on the walking menu.
