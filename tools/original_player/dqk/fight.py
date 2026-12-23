@@ -8,7 +8,7 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 from the member whose turn it is); --all: the whole 50 x 25 arena, not only the
                                 part that holds combatants
   fight.py status [MEMBER...]   the party (its own record chain: in a fight and after it): HP now / max, status,
-                                effects (id, duration, strength; the ids not named yet)
+                                effects (id, duration, strength; named: 8 PROTECTION FROM EVIL)
   fight.py aim TARGET [--key K] [--dry] [--no-watch] [watch's options]
                                 AIM MANUAL onto a square and press TARGET (or K). TARGET: X,Y (arena square),
                                 +DX,+DY / -DX,+DY (from the member), an id (`#25`) or a name (`"PURPLE WORM"`, the
@@ -72,6 +72,11 @@ from the program's PSP (MCB named DQK), so they don't depend on the DOS setup):
   (entries: id, duration word, strength, on-remove, next far pointer).
 - whose turn it is: a far pointer to the actor's record at PSP+0x3D147 (followed through a round: the party's and
   each foe's turn in order; null for moments between turns).
+- the view's upper-left square: x word PSP+0x42EA4, y word PSP+0x42EA6 (Coach 37: 21,10 -> 21,9 as the view moved
+  from BOO to SIR; the only such pair in memory). A lead for the walls, NOT checked: a stride-50 grid of tile ids at
+  PSP+0x42FB0 (floor 23) holds the two bottom wall blocks of L42's pit exactly (21-22,15-16 = 19 18 / 21 24) and the
+  top-right diagonal, but reads floor where the grab shows the top-left stone (21,10), and 0 / other data from row 20
+  on, where beetles stand: `map` shows no walls yet.
 - AIM's cursor x, y are bytes on the stack, 2 apart (found each time by pressing Right and Left and seeing which byte
   moves; L42: PSP+0x4232E for AIM and for a spell's aim; a copy of x at PSP+0x42305 moves too, its y byte not: the
   last candidate is taken).
@@ -87,6 +92,9 @@ MAXID = 72
 # status names: Gold Box order (DQK's VIEW words); 'seen' marks the ones checked in this game's VIEW
 STATUS = {0: 'OKAY (seen)', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCONSCIOUS', 5: 'DYING (seen)', 6: 'DEAD',
 	7: 'STONED', 8: 'GONE'}
+# effect ids named so far (seen: cast in a lab fight, the id that `status` showed appear). The party's entries with
+# duration 0 and strength 255 (95, 147, 150, 200 at L42's door) are standing ones, not the door's buffs: unnamed.
+EFFECTS = {8: 'PROTECTION FROM EVIL'}	# Coach 37: BAND's PFE on SIR: id 8, duration 42, strength 14
 PARTY_SIDE = 0
 SIZE = {1: (1, 1), 2: (1, 2), 3: (2, 1), 4: (2, 2)}
 PANEL = (176, 0, 320, 176)	# the right panel: who acts (y 8-56), the turn's text (y 80+)
@@ -256,7 +264,8 @@ def cmd_status(m, a):
 		if want and not any(w.name.startswith(x) for x in want): continue
 		eff = w.effects(m)
 		print('%-16s HP %3d/%-3d %-12s%s' % (w.name, w.hp, w.hpmax, w.st(),
-			('  effects: ' + ', '.join('id %d dur %d str %d' % e[:3] for e in eff)) if eff else ''))
+			('  effects: ' + ', '.join('%sid %d dur %d str %d' % ((EFFECTS[e[0]] + ' ') if e[0] in EFFECTS else '', *e[:3])
+				for e in eff)) if eff else ''))
 	return 0
 
 

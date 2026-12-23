@@ -91,3 +91,7 @@ and the BANDAGE line. **BANDAGE** (members' status set to DYING in my RAM): on e
 DYING; it bandages the first DYING in party order, not the nearest (AXEL 2 away before BOO adjacent), and ends the turn.
 `fight.py area`: blast squares by foes caught with no member within dx²+dy² ≤ 10 (the Fight lane's Fireball model,
 not checked against the game; no line of sight).
+Also Coach 37: effect id 8 = PROTECTION FROM EVIL (BAND's, on SIR: duration 42; `status` names it); the party's
+duration-0 / strength-255 entries (95, 147, 150, 200) are standing ones, unnamed. The view's upper-left square is two
+words at PSP+0x42EA4 / +0x42EA6 (found by the view moving from 21,10 to 21,9). Walls: a lead only (docstring): a
+stride-50 grid of tile ids at PSP+0x42FB0 matches two wall blocks but not the top-left stone nor rows 20+.
