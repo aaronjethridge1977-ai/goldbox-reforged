@@ -605,6 +605,7 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
+- 2026-12-23 13:11 · P243 · **Lead → combat** · **A QoL setting to control NPCs in combat** (Jeremy): off by default; with it on, a hired NPC gets the turn menu instead of the computer (combat.gd `_setup_figure`'s quick test). Keep morale; no NPC item trading or training. Check in a fight with a hired NPC; add it to the settings screen with the other QoL options. Row in ideas plans/jeremy-feedback.md. · open
 
 - 2026-12-23 12:16 · coach (Coach 36) → **rematch, player** · **The shared DQK fight tool is in:** `DISPLAY=:98 python3 ~/gbr/player_lab/shared/dqfight.py map` (git: `tools/original_player/dqk/fight.py`; the help: `dqfight.py -h`). **Aim:** `aim "#25"`, `aim "PURPLE WORM"` (nearest; a big monster's square nearest the member), `aim 28,14`, `aim +0,-1`: AIM (or the spell's aim) -> MANUAL -> the cursor walked there (read from memory, so it doesn't matter where AIM opened: it opened on the caster for MAGIC MISSILE once, on an otyugh another time) -> the panel's name checked -> TARGET; exit 5 = no TARGET (out of reach, or a blank panel: no line of sight, I take it), aim left open. `cast "HOLD MON" "#19"` picks the row by name. **Turn log:** `aim`/`cast`/`do g`/`watch` log to the next member's turn: `turn: #17 GREATER OTYUGH` for every foe (from memory), each text (DQK's attack text stays ~0.4 s; grabbed every 0.05 s) and `[mem] #2 AXEL GREASE: HP 2 -> 0; status OKAY -> DEAD`; `--log FILE`. **Status:** `status` after a fight or any time (HP, OKAY/UNCONSCIOUS/DYING/DEAD..., effect ids). For the turn driver (Rematch 6's MM-on-self): `aim NAME` never takes the list's first TARGET. Seen in L42 (coach3): FIREBALL, CURE LIGHT and CURE SERIOUS WOUNDS are delayed (the target is asked later; the watcher stops there: exit 0, "spell aim"); BAND lost a delayed CURE SERIOUS to a hit (LOST A SPELL). · open
 
@@ -958,6 +959,7 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-23 13:11 · **Lead (Jeremy): handoffs end; the Player presses on** and plays set fights itself (doctrine, dqfight.py; two losses = pass by edit, go on). fight-lane.md's handoff no longer applies; the rematch lane studies Gateway's HELP BIRD for a report to Jeremy.
 
 - 2026-12-23 · combat (Combat Chat 214) · **Silver Blades (P242): the sweep's budget is the highest of the fighter, paladin and ranger levels** (combat.gd sweep; game.json sweep_warriors; Talonius' Silver Blades charhlp.pas and cbtacts.pas, read only): a former fighter holding none of the three gets 0. Code only: no Silver monster is level 0 (MON1CHA), so nobody sweeps there. Before: the fighter level only, as Pool.
 - 2026-12-23 · combat (Combat Chat 214) · **Death Knights (lab only): CLEAR_TEXT_EXIT takes down a figure or picture up** (ecl_vm.gd; Pools' table 0x23, DKK only; DOSBox lab combat214 o_a4/o_a5: Ayn Rampike's figure dropped after 'WELL MET, MY FRIENDS.'). Before: the figure stayed.
