@@ -505,10 +505,14 @@ static func _hp_lost(party: Array) -> int:
 	return n
 
 
+var _fix_back := false      # the rest under way came from FIX (Death Knights lights FIX after it)
+
+
 func _fix() -> void:
 	var lost := _hp_lost(_party)
 	if lost == 0:
 		return
+	_fix_back = true
 	_fix_pool = 0
 	_fix_slots = 0
 	if CampFix.on():
@@ -1203,8 +1207,11 @@ func _back_from_rest() -> void:
 	else:
 		# Death Knights lights REST again (game.json camp_rest.back_on_rest; Combat 212, DOSBox: REST, R, the rest done:
 		# SAVE VIEW MAGIC REST... with REST lit, lab combat212 o_c3.png); Pool's carries the REST menu's light (SAVE).
+		# After FIX the light is back on FIX (Combat 216, DOSBox: the original's save A at Kalaman 6,11, FIX done: SAVE
+		# VIEW MAGIC REST ALTER FIX EXIT with FIX lit, lab combat216 f/Y3.png).
 		if bool(GameData.game().get("camp_rest", {}).get("back_on_rest", false)):
-			_pick = maxi(_camp_menu().find("REST"), 0)
+			_pick = maxi(_camp_menu().find("FIX" if _fix_back else "REST"), 0)
+		_fix_back = false
 		_show_menu()
 
 
