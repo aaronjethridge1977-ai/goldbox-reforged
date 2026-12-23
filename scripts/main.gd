@@ -5174,6 +5174,7 @@ func _on_treasure_closed() -> void:
 	if _vault_spoils != null:
 		_close_vault()
 		return
+	_loading_starts()
 	for m in _party:
 		m.recalculate(_types)
 	_fight_treasure = []
@@ -5256,8 +5257,21 @@ func _ensure_area_script() -> void:
 
 
 ## Switches to another ECL block (NEW_ECL or area change) and runs its init.
+## Death Knights' LOADING...PLEASE WAIT (game.json loading_line; Combat 212, the Lead's answer 2026-12-23 03:37: draw it as
+## the original): START.EXE 0xF561 prints it green on row 24 as a file loads (a new script block, the area after a
+## fight's results); it stays until a menu or prompt takes row 24 (DOSBox: lab combat212 film/fight2.mkv, frames
+## 0123-0137: after CONTINUE BATTLE? NO, after the results page's Enter and through the walk to YES NO).
+var _loading24 := false
+
+
+func _loading_starts() -> void:
+	if bool(GameData.game().get("loading_line", false)):
+		_loading24 = true
+
+
 func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive: bool = false, loading: bool = false, image := PackedByteArray(), defer := false) -> void:
 	_square_kept = false
+	_loading_starts()
 	var ecl := DaxFile.open(_game_path.path_join("ECL%d.DAX" % file_no))
 	if ecl == null or not ecl.blocks.has(block_id):
 		# Look in the other script files.
@@ -6253,6 +6267,8 @@ func _draw_screen() -> void:
 	OverlayLook.last_overland = _vm.on_overland
 	OverlayLook.last_place = place
 	var note24 := _row24_note != "" and Time.get_ticks_msec() < _row24_until
+	if _loading24 and (press24 or not menu.is_empty() or not vertical.is_empty()):
+		_loading24 = false     # a menu or prompt takes row 24
 	if note24 or _battle_begins:
 		menu = []
 	var lit := clampi(_vm.selected, 0, maxi(_party.size() - 1, 0))
@@ -6295,6 +6311,9 @@ func _draw_screen() -> void:
 		_screen.update()
 	elif _pic_missing:
 		_screen.text(0, 24, "PIC NOT FOUND".rpad(40), GameScreen.YELLOW)
+		_screen.update()
+	elif _loading24 and menu.is_empty() and vertical.is_empty():
+		_screen.text(0, 24, "LOADING...PLEASE WAIT", GameScreen.GREEN)
 		_screen.update()
 	elif press24:
 		var prompt := String(_vm.menu[0]) if not _vm.menu.is_empty() else EclVM.PRESS_TO_CONTINUE
