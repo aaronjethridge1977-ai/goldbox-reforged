@@ -14659,6 +14659,21 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 511 (2026-12-23): L9 -> L10; the iron golems at L10 10,23 (the only way to L11), try 1 lost (loss 1)
+
+- Lab `~/gbr/player_lab/p511` (p510's; new `plan_L10golems.md`, `g10.sh`, `q10.sh` SIR/AXEL QUICK + the rest GUARD).
+- `ugo.sh 4 24` from 2,26: the patrol square drew no fight; CLIMBING STAIRS TO LEVEL 10, **L10 12,24**: slot I
+  `saves/dq_I_L10arrive511`. `progress start L10`.
+- **L10's stairs up (12,23 -> L11 20,23) are reached only through 10,23 = ev 76** (qgeo: AVOID 10,23 -> NO ROUTE; 9,23's
+  teleporter 91 is past it). *code* (ECL 12 A620-A731): "IRON GOLEMS STAND AT ATTENTION IN FRONT OF A HEAVY WOODEN
+  DOOR"; ATTACK / MOVE FORWARD / RETREAT; only ATTACK passes: **LOAD_MON 23 x7**; win [013A] |= 32. Record: 80 HP,
+  XP 14,550 each (101,850 in all). Door save **slot J `saves/dq_J_L10golems_door511` (10,24 N, full, spells in)**.
+- Try 1 (Prayer, Bless): the field puts the golems against the front at once. **The golems are large: AIM NEXT shows
+  RANGE = 2 for the touching ones and offers no TARGET** (as the beholders: needs AIM MANUAL); on QUICK, SIR and AXEL hit
+  for 15-17. Hold Monsters' aim closed without a pick (not tested). Golems hit for 12-32 a blow; **by round 3 a member
+  GOES DOWN and one IS KILLED: loss 1**. Stopped there (context limit); **DOSBox :96 pid 2316624 left mid-fight**: reboot
+  `p511/boot.sh J`. No difference from the original; no code change.
+
 ## Player 510 (2026-12-23): L9's gorgon patrol (2,25), try 3 (the Lead's (b)) lost (3rd loss); passed by edit (the Lead's (c))
 
 - Lab `~/gbr/player_lab/p510` (p509's; new `wpn.sh bow|lance` (a fighter's weapon swap in a fight), `ftr.sh` (lance on
