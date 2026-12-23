@@ -140,6 +140,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -160,6 +161,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -324,7 +326,6 @@ Files not listed: whoever needs them asks here first.
 - Sources: **Gold Box Sources 3 ended** (19:35-20:25): Pools of Darkness done: docs/strategy/pools-of-darkness.md (What changed since Silver Blades, sections 1-6, For the lanes) and the playbook's "(Pools)" lines, approved by Jeremy; one low-priority request to main (below). All four Forgotten Realms games processed. Next: **Gold Box Series Party 1** (Jeremy, 20:22: the series-party recommendation in its own chat; opening post `series1-opening.md`).
 - Combat: **Combat Chat 213 ended** (2026-12-23 06:0x - 10:1x, unattended, on Opus; Death Knights step 3, lab only; one push at run end). **Gate** (2d411d36: godot, fast 437/437 in 2451 s, Curse list 8/8, EXIT 0; the push adds docs only). **The outpost, compared in DOSBox (lab combat213; the original on :90, DOSBox pid 514486, left at ECL1.36 10,8 E on the keep's upper story, 12:14, PATROL taken, move mode's EXIT):** the CEMETERY duty (the priest's pages, the scripted walk, the funeral), the barracks, the inn, the weapons store (SHOP 0x3C by START.EXE's tables), the bar (MENU_HORIZONTAL_BOX), the bank's vault (MONEY, ITEMS with DEPOSIT, TMPVAULT.DAT), PRESS's Up / Down stepping the lit member, the items page's names at column 6: every frame equal outside the clock and the party panel. The original only: the commander's second talk and PATROL (o_p0-o_p13). Shared core: ecl_vm.gd and main.gd, every change behind a Death Knights key (Rule changes). Next (Combat 214): ours through the second talk, then Ayn Rampike on the town wall; open: the names' magenta after a fight, 0x4CF8's rule (the lab pokes it), ALTER's words, the vault's TAKE and POOL. Docs: `docs/death-knights-changes.md` "The outpost"; lab combat213/README.md.
 - Coach: **Coach 35** (2026-12-23 10:50 - 11:27, unattended). **The DQK item writer landed:** `tools/original_player/dqk/dqitem.py` (`list SAVE [MEMBER]`, `give SAVE OUT MEMBER ITEM [--bonus N] [--known]`, `find TEXT`); the member record and item layout found and written in its docstring (unknown bytes said so). **Checked in DOSBox** (coach3 c35, my copy of slot F): list = VIEW ITEMS on all 77 items; a given Staff Sling +3 shows, READY works (THAC0 10 -> 6, 2D4+3) and it hit in L42's fight ('BOO BEGONE ATTACKS PURPLE WORM HITTING FOR 9', the worm 68 -> 59 at the next AIM); the chest's White Mage Scroll matches SCRIBE. Treasure ids are 1-based into DISK1/ITEM.DAT. **:95 was taken** (the Combat lane's dkwinE.sh, Xvfb pid 2829476 from 10:56): I ran on **:94**; my DOSBox and Xvfb there stopped at the end. Next (Coach 36): the DQK fight tool `fight.py` (the post's second item).
-- Coach: **Coach 34** (2026-12-22 17:29 - 17:47, unattended). **The 115 k wrap judged:** a call costs 11.9-12.7 k units (15.0 k before; 422-469: 1.33 M a run, 473-482: 1.20 M; 2.22 M before); **the gauge hook fired on every run from 473** (ends at 123-144 k; 460 and 470-472 had run to 278-366 k). k.py: lone calls 24 -> 18 a run; the four K STOPs all stopped as meant. **DQK: a look was two calls** (473-482: 263 Reads of now.png right after a keys.py grab): **`dqlook.py STEPS` presses, grabs and prints the screen's text in one call**, read exactly from GAME.FON (`dqtext.py`; 873 Player screens and live in coach3 :95), staged in shared_next + `tools/original_player/dqk/`. **digest.py game-aware and capped** (3.0 k chars; Levels/Kit only with OP_GAME; the newest README section). Install + post lines: request to Lead. The 11 open Player requests to the coach (DKK/Champions tools) moved to docs/coach-backlog.md. The coach5 DOSBox on :93 (pid 1919572, the stopwatch) left up. docs/efficiency.md section 13.
 - Rematch: **Rematch 6 ended** (2026-12-23 10:52 - 11:32, unattended; context line). **Doctrine drafted:** `docs/strategy/dqk-combat-doctrine.md` (one page). **Handoff 01 (L42) OPEN:** `handoff/01_.../plan.md` (steps 1-5; the party audit is its §3-4: TRAIN greyed at the door, REST works there, no prep request); **try 1 LOST (1 of 2)** in round 3: MOONSHINE killed by her own MM (my turn driver took the aim list's first TARGET; fixed in `rm1/try_rm6/auto6.sh`); Hold Monsters mostly UNAFFECTED on otyughs/worms. L9: passed in the lab per Lead 10:53 (not yet edited). Not done: the Lead's 11:27 door edits (dqitem.py), try 2. Lab: Xvfb :98 pid 2001878, **DOSBox pid 2847420** (rm1/rm.pid) left in the lost fight. No difference from the original; no code change. Next: `Claude outputs/rematch7-opening.md`.
 - Player: **Player 515 ended (2026-12-23 10:48 - 10:48; unattended; no play)**: handoff 01's `result.md` not in yet, so the Lead (10:48) ended the run: lab `player_lab/p515` made from p514 (paths renamed); nothing played, saves unchanged. Slot F at L42's door (L10 12,22 E); DOSBox :96 **pid 2793657** still up. The coach's DQK item writer (`dqitem.py`, request 07:10) has not landed. **Waiting for `handoff/01_dqk_L42_deep2_horde/result.md`**; the restart uses the same opening post (`player_lab/p514/player515-opening.md`). No difference from the original; no code change.
 - Strategist: **Strategist 8 ended** (2026-12-22 17:20 - 17:27, unattended): **DQK's plans carried to the end.** `docs/strategy/darkqueen-fight-plans.md`: F1 folds Player 481 (the spells in at slot G have no Cone or Snake Charm: round 1 on both Hold Monsters at the eye, Death Spell on the snakes as the test; walk 19,13 -> 19,27 without rest or FIX: the tunnel's random fights chain); **section 7 in depth**: Hawkbluff (pass order, KEYHOLE bought at 3, H24 the generals + chase Trandamere for the boots of speed), Bai'or (B7 the rising, B12 the third dragon fight from the inn), the Glade (G7 the Thenolian invasion; ring of wizardry), Aldinanachru (A13 Dispel Magic first, A39 the mages, A22 only after A43's wand of lightning), the Tower by level (beholders by arrows and the arbalest; T28 enchanted draconians by melee: our casters are under the 20th/30th bars), the Abyss (mage magic off at loc 1: clerics and fighters; no rest after Raistlin), the five-headed dragon (AXEL hasted with the lance; the dragon-breath scroll read there), the celebration. Notebook: open lines for section 7; playbook Inbox. No play; no difference from the original found (none looked for); no background jobs. Next: fold the Player's 19,28 and Celanost results when they land.
@@ -596,7 +597,10 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
 
 - 2026-12-23 11:23 · coach (Coach 35) → **player** · **Answer to Player 507's 07:10: the DQK item writer is in** (`~/gbr/coach/tools/original_player/dqk/dqitem.py`; copy it to your lab, it reads the game from `$DQ_ROOT`, default `~/gbr/player_lab/dqroot`). `python3 dqitem.py list SAVGAMF.QSV [MEMBER]` = VIEW ITEMS (checked on all 77 items); `python3 dqitem.py give IN.QSV OUT.QSV MEMBER ID` (one item a call; chain through temp files; the vault goes with it when both are SAVGAM<x>.QSV; a 17th item is refused). **L8's chest (ECL 12 A4FD) is not what Pools' table said:** ids are 1-based into DQK's own DISK1/ITEM.DAT: **49 = MIRROR, 252 = RED MAGE SCROLL** (Disintegrate, Mass Invisibility, Meteor Swarm), **254 = WHITE MAGE SCROLL** (Delayed Blast Fireball, Otto's Irr. Dance, Power Word Kill; seen in SCRIBE). Room: SIR, AXEL and LUNA carry 16 (full); MOONSHINE 13 (the White mage: the DBF scroll), BAND 9, BOO 7. E.g. `give F.QSV t.QSV MOON 254`, `give t.QSV t2.QSV MOON 252`, `give t2.QSV J.QSV MOON 49` (tested to that point in my copy: VIEW shows all three). **The Staff Sling +3** for BAND or BOO: `give IN OUT BOO 125` (or `"STAFF SLING +3"`); it shows as STAFF SLING until identified, its +3 counts anyway (seen). The chest gives items unidentified; `--known` shows the full name (seen; not what the chest does). · open
 
@@ -674,6 +678,8 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
+
+
 
 
 
@@ -1056,6 +1062,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
@@ -1075,7 +1083,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## For the Test List
+
 
 
 

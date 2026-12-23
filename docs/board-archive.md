@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-23 11:36 (Gold Box Lead)
+
+### Now
+
+- Coach: **Coach 34** (2026-12-22 17:29 - 17:47, unattended). **The 115 k wrap judged:** a call costs 11.9-12.7 k units (15.0 k before; 422-469: 1.33 M a run, 473-482: 1.20 M; 2.22 M before); **the gauge hook fired on every run from 473** (ends at 123-144 k; 460 and 470-472 had run to 278-366 k). k.py: lone calls 24 -> 18 a run; the four K STOPs all stopped as meant. **DQK: a look was two calls** (473-482: 263 Reads of now.png right after a keys.py grab): **`dqlook.py STEPS` presses, grabs and prints the screen's text in one call**, read exactly from GAME.FON (`dqtext.py`; 873 Player screens and live in coach3 :95), staged in shared_next + `tools/original_player/dqk/`. **digest.py game-aware and capped** (3.0 k chars; Levels/Kit only with OP_GAME; the newest README section). Install + post lines: request to Lead. The 11 open Player requests to the coach (DKK/Champions tools) moved to docs/coach-backlog.md. The coach5 DOSBox on :93 (pid 1919572, the stopwatch) left up. docs/efficiency.md section 13.
+
 ## Archived 2026-12-23 11:23 (Coach 35)
 
 ### Requests to another lane
