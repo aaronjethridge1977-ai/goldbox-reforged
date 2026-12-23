@@ -575,11 +575,14 @@ func _walk_zones(overland: bool) -> void:
 ## DisplayCreatureName; DOSBox, Combat Chat 71: check 318's start at 3:0's temple, RHIANNON dead with +0x10D 1 in light
 ## cyan; ours drew every member at 0 HP or down in light red). Without a record: the old status test.
 static func name_color(m: PartyMember) -> int:
+	# Death Knights draws a member not lit in light magenta (game.json party_name_colour 13; Combat Chat 210, DOSBox:
+	# the party menu and the walking screen, combat210/cap m1.png, m2.png, w4.png); the others cyan.
+	var plain := int(GameData.game().get("party_name_colour", CYAN))
 	if m.raw.size() > 0x10E:
 		if m.raw[0x10D] == 0:
 			return RED
-		return YELLOW if m.raw[0x10E] == 1 else CYAN
-	return RED if m.status >= PartyMember.STATUS_UNCONSCIOUS or m.hp <= 0 else CYAN
+		return YELLOW if m.raw[0x10E] == 1 else plain
+	return RED if m.status >= PartyMember.STATUS_UNCONSCIOUS or m.hp <= 0 else plain
 
 
 func party_list(party: Array, selected: int) -> void:

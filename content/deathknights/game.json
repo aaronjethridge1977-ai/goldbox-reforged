@@ -26,6 +26,10 @@
 	"wall_sets": true,
 	"_wall_sets": "One wall set of 15 walls loaded at a time, as Pools' (Combat Chat 210): a WALLDEF block by id in whichever WALLDEF holds it (1: 1; 2: 3, 4; 3: 5, 6; 4: 2; 5: 7), with 8X8D<n>'s tiles of the same id; the save keeps it at 0xA08 (C, the outpost: 1; I, disk 2: 2; J, disk 3: 7). Every LOAD_FILES passes 127 for the walls; which set a map wants is open. A new game starts on 1 (C's).",
 	"backdrop": {"krynn_back": true, "indoors": "BACK", "outdoors": "SKYGRND", "outdoor_block": 2, "_about": "Combat Chat 210 (DOSBox, the outpost, the Coach's slot C: combat210/cap backs.png): the view's whole 88x88 backdrop, BACK<n>'s block of the loaded wall set's id on a square whose map byte has 0x80 (BACK1 1's ceiling and floor with beams at 6,9), else SKYGRND 2 (the clouds and the ground at 6,7 N 05:29); SKYGRND 1 (88x44, a night sky) shows when: open (Pools picks its sky by the hour; Talonius' Pools view3d.pas DrawBackdrop, read only)."},
+	"move_mode": true,
+	"_move_mode": "As Champions' and Silver Blades' (Combat Chat 210, DOSBox, the outpost, the Coach's slot C: MOVE AREA CAST VIEW ENCAMP SEARCH LOOK on row 24; the arrows do nothing until M, then row 24 reads EXIT and the arrows turn and step: combat210/cap m2.png, m3.png).",
+	"party_name_colour": 13,
+	"_party_name_colour": "A member not lit is drawn light magenta (Combat Chat 210, DOSBox: the party menus of slots A and C and the walking screen at the outpost, combat210/cap n1.png, m1.png, m2.png, w4.png).",
 	"cpic_file": 1,
 	"name_keeps_spaces": true,
 	"money": {"_about": "START.EXE's coin names as Champions' (Silver Copper Bronze Platinum Steel Gems Jewelry, combat207/dk start_strings.txt 451-457, files); DKK's record holds three words (record.json: moved into the engine's steel, gems and jewelry: open which they are); values and price coin as Champions' until a shop is seen.", "values": [1, 5, 10, 25, 50], "names": ["SILVER", "COPPER", "BRONZE", "PLATINUM", "STEEL", "GEMS", "JEWELRY"], "price_coin": 4}
