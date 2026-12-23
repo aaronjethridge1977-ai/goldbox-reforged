@@ -1719,6 +1719,26 @@ speed 9) already holds the moment.
 
 The other keys still wait on their own sightings.
 
+## 45. A fifth of Combat 183's 'as Curse' keys seen: picture_drops_keys (main chat 292, 2026-12-23)
+
+Lab `data/c292/st292` (README.txt): `pdk.py` puts the party on 3,5 N (save D, block 16, MOVE) and steps into 3,4
+(ECL1.16: PICTURE 80, the innkeeper, WELCOME BACK, then a second page, I DON'T KNOW IF YOU HAVE EVER BEEN TO YULASH
+... JOURNAL ENTRY 47); `runs.sh` boots the original fresh for each case.
+
+1. **picture_drops_keys true** (*seen*, three runs and a control): Up written into the BIOS buffer (0040:001E-003D);
+   once the game has read it, Return written **21 ms** or **51 ms** later: both runs, the Return leaves the buffer at
+   **87-88 ms** (the same moment: the load's flush) and WELCOME BACK waits at PRESS <ENTER>/<RETURN> TO CONTINUE
+   (`run_w0.02.log`, `run_w0.05.log`, `end_w0.0*.png`). Control: Return at **163 ms**, after the load, stays in the
+   buffer until 0.42 s and answers WELCOME BACK's PRESS: the second page comes up (`run_w0.15.log`). As Curse's
+   (*code*: Talonius' Silver Blades portrait.pas LoadAnimation and blit.pas LoadPic end with FlushKeys, read only).
+   Content: game.json `picture_drops_keys` true (ours' Curse rule, EclVM.keys_dropped; Curse's own sighting main 198).
+   Ours not filmed: ours' keys' replay waits for idle, so it can't type mid-step, and ours loads the picture at once.
+2. Lab lessons: XTest keys (`keys.key`) take about 0.1-0.3 s each to reach the BIOS, too slow to land inside an 80 ms
+   load (`run_ahead.log`: the Return arrived after the load and was kept); Up and Return written together are one read
+   (chat 127's burst: `run_mem.log`), so write the second key only after the game has read the first.
+
+The other keys still wait on their own sightings.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
