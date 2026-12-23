@@ -14659,6 +14659,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 492 (2026-12-22): rested; the 12 eggs from the icy well; out through the well; the sled's escort won by hand, no deaths (context-limited)
+
+- Lab `~/gbr/player_lab/p492` (p491's). New: `gw.sh [KEYS]` (press KEYS, default GUARD, and poll to the next member's
+  menu / CONTINUE / text), `mmt.sh [NAME]` (CAST the list's first spell at the first aim target named NAME), `hitn.sh`
+  (AIM NEXT; TARGET if in reach, else GUARD). DOSBox :96 was already at G's camp (cmp = slot G); saved F (= G), REST
+  10:15 unbroken (3:29 AM -> 1:44 PM; `saves/dq_I_rested492.QSV`).
+- **The icy well (3,29, event 31, *seen*):** "DEEP DOWN YOU SEE 12 SEA-GREEN EGGS! WILL SOMEONE DIVE?" YES, SELECT a
+  member (AXEL, on the cursor): one egg a dive; **"GROWS WEAK!" twice: 29 and 22 HP and the egg dropped**; the 10th dive
+  "HAULS THE REST"; "ALL THE EGGS ARE UP!" No XP. FIX: AXEL 124. Slot I = 3,29 with the eggs (`saves/dq_I_eggs492.QSV`).
+- Out: `SSSSSWWNWSSEEEEEEEEEESEESEE` from 3,29 N (texts at the window and the table room only) to 14,37: "DIVE IN?" YES
+  -> **8,29 underwater, no prompt**; one step E onto 9,29: "YOU CANNOT BREATHE!" -> CRYLOKON YES -> **"USED UP, THE
+  SHELL DISSOLVES"** (its 2nd use). Then 9,29 -> 15,28 (`NESSEESSSWSEENENNNNNE`): **14,30 (event 33) the sled's escort:
+  "'OUTLANDERS!'", 6 SAHUAGIN (22 HP, AC 5, 175 XP) + 2 SAHGN PRIESTESS (rec 59, 32 HP, AC 4, 975 XP); losing it =
+  "SAHUAGIN SEIZE THE DRAGON EGGS".** The eggs are set down before the battle.
+- **Won 1st try by hand, no deaths** (plan `p492/plan_sled492.md`): LUNA's Ice Storm on the row (**1 HP each to 5:
+  *seen*, Ice Storm does next to nothing underwater**), BOO Prayer, BAND Bless; MOONSHINE's MMs on the priestesses
+  (32 -> 15, 19); AXEL stepped in and killed one priestess, MMs the other; fighters on the sahuagin; one fled (CONTINUE
+  BATTLE? YES once, then NO: **"YOU GATHER THE EGGS UP ONCE AGAIN"**). 20 gems taken. **Slot H = 14,30 N, eggs in hand,
+  after the fight** (`saves/dq_H_sledwon492.QSV`; camp there has no REST/FIX). BAND 80/91.
+- Next: 14,30 -> 15,28 (`NNE`), N into the wall back to the tunnel (19,37), N onto 19,36 / 18,36 (event 47, loc 16):
+  **GIVE the eggs** (choices ATTACK/GIVE, then ATTACK/STAND...: never ATTACK). No difference; no code change.
+  DOSBox :96 pid 3243845 left at the camp menu (slot H).
+
 ## Player 491 (2026-12-22): F4, the great hall's flaming guardians, won by hand, no deaths; AXEL cured; slot G (context-limited)
 
 - Lab `~/gbr/player_lab/p491` (p490's). New: `party.sh` (AIM, PREV: lists foes only; allies are not in the aim list:
