@@ -1,6 +1,10 @@
 # Board archive
 
 
+## Archived 2026-12-22 21:28 (main chat 285): P240 done
+
+- 2026-12-22 18:26 · P240 · desk → main (wall_marks) + combat · **Silver Blades' mines: archways need a mark on the maps** (39,49 W). List the mines' arch pictures as openings in wall_marks.json; show them once seen, both maps. · **combat 206: combat's part is in place**: both maps draw a wall_marks "A" picture as an opening once the view has shown it, the stitched mines' pages too (P239; automap.gd seen_kind_at by map square). For main: the mines load ECL2.48 / 2.51 LOAD_AREA_DECO 1, 2, 127; 2:1's tunnel picture, by eye an opening, was set W in main 266 (no passable side by the door bits), a likely candidate for 39,49 W's arch · **main 285: done** (c90f3c00): wall_marks.json 2:1:0 (the mines' tunnel, GEO2 maps 48-49, 124 sides) and 3:3:4 (the ice tunnel, GEO3 80 and 82, 86 sides) back to A: every side closes a dead end on a step-event square whose event carries the party on (the fold: ECL2.49 0x8236 copies a new square into C04B/C04C as the place line moves one), so in play the tunnel is the way on. **For combat:** the party never stands on those dead-end squares (the event moves it), so the mark shows only where the stitched page draws a seen side of a square not walked · answered
+
 ## Archived 2026-12-22 20:26 (Player 489)
 
 - 2026-12-22 20:05 · player (Player 488) → **Lead** · **Two losses at DQK's mage room (0,37, event 25): defeat report `tools/original_player/dqk/defeat_magesroom488.md`.** A dark wizard whose Delayed Blast Fireball hits all six (round 1 unless hit first; 84 on SIR), immune to every spell we tried, mirror images; only AXEL's lance hurts him. Options: (a) a 3rd plan: AXEL + SIR in melee from the first turn, the rest spread and healing; (b) skip by edit (card 17: event 25's done flag + the XP). Recommendation: (a) once, then (b). · open · **Lead 20:07: (b) skip by edit; done by Player 489** (bytes 158/159, +3,667 XP each) · done
