@@ -14697,6 +14697,36 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 525 (2026-12-23): the way to the heart key; T2 (Selias' old gang) won
+
+- **Run `player_526` (the lab's run folder), 16:31 - 17:05, unattended; stopped at the context line**; DOSBox :96 pid 3769267 (not restarted).
+- **ECL 42's tables 86DC / 92D7 / A009 are the SEARCH handlers** (*code*: ECL 42 81DD's ON_GOTO on kinds 2, 6, 7; the
+  on-move ones are 83A2, 8F2C, 9E87). So **the heart key chest (id 116, 6,22, face N) needs SEARCH on**.
+- **6,22's section is closed on the GEO walls** (no route from 27,27, even reading only the side you leave: lab
+  `dq/local/compbound.py BLOCK X0,Y0 X,Y` prints a section and its borders). **The way in is the teleporter id 103 at 14,12**
+  (ECL 42 9D8C: A956 flag 24, then the teleporter prompt A702 with index 14: **-> 0,13 facing S**, inside the key's section;
+  the table at A6D5/A6E4/A6F3 holds x / y / facing for indices 0-14). 14,12 is itself reached through the door 13,11 /
+  13,12 (wall 5 with door bits), not from 14,13 (`dqw route 14 12`: NO ROUTE; the walls here are often one-sided: walls 6 and
+  b face only one side). Other pairs: **8,13 (id 96, search) trapdoor down -> 9,23** (the circlet ghost's pocket, ids 98/99:
+  "DO YOU HAVE THE CIRCLET?" YES, give it: 100 XP, his armour, sword, longbow, a pouch and **a piece of the Oracle**; NO
+  with the circlet carried: a fight, LOAD_MON 24/31/36/25); 9,23 (97) ladder up -> 8,13.
+- **The heart key's lock is the door id 102 at 3,17 facing N** (ECL 42 8F90): first needs flag 44 (else "THE SPECTRAL
+  MINION PREVENTS YOU"; which fight sets 44: open), then PICK (trapped: no) / CAST (dispelled) / USE HEART KEY ([007B]) ->
+  the wife's spirit is freed ("HUSBAND? ... WHERE ARE YOU?").
+- **T2 won** (*seen*): on the walk at 24,25 W (event 19-20: "MI FELLOW GUILD MEMBERS ... 300 STEEL"), 14 BLACK ROGUEs
+  (55 HP, AC 4), all in contact with our front at the start: **no Fireball aim missed ours** (every rogue within
+  dx2+dy2 <= 10 of a member; empty squares to the west and south had no line of sight), so the Fireball was aborted;
+  Magic Missiles (23-37 a cast) and melee; the last four then **by QUICK** (time; easy fight): won, nobody down, 8120 XP each,
+  420 steel and plain swords/leather/slings left. **QUICK readied the Footman's Dragonlances** (SIR AC -9 -> -5, AXEL -7 -> -4,
+  BOO -5 -> -2): **READY swords and shields again first thing** (Jeremy 16:01).
+- The party gate was waived for this fight (`dq/waivers.tsv`: Selias' unidentified kit, his Gauntlets, the two scribes),
+  to fix in camp. `fight.py aim` on a member with no reach exits 5 with the aim open: EXIT twice to the menu.
+  Lab helpers (not in git): `dq/local/stepto.py` (steps toward the nearest foe: arrows did not move SIR/AXEL, open),
+  `runs/player_526/floop.sh`.
+- Slot **E = `dq/saves/dq_E_tombs525_thieves`** (24,25 W, in camp, after T2). No difference from the original; no code change.
+- Next: READY swords + shields; fix the gate lines (Selias); walk 13,11 -> 13,12 -> 14,12, SEARCH on, the teleporter YES ->
+  0,13; to 6,22 face N, SEARCH, take the key; find what sets flag 44; the door 3,17 N.
+
 ## Player 524 (2026-12-23): the steel balanced; Selias joined; into the tombs
 
 - **Run `player_525` (the lab's folder name), 16:14 - 16:27, unattended; stopped at the context line**; DOSBox :96 pid 3769267 (not restarted).
