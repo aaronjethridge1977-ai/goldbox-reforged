@@ -735,7 +735,9 @@ func _draw_spells(m: PartyMember) -> void:
 			_t(3, y, String(rows[i][0]).to_upper(), GameScreen.WHITE if lit else GameScreen.GREEN)
 			# Curse: the lit spell and the lone EXIT in inverse (main chat 211, DOSBox: SHARA's VIEW SPELLS, the last
 			# spell lit from column 3 to its name's end; lab data/c211/ck217 o10, o17).
-			if lit and _mode != "cast" and GameScreen.inverse_highlight():
+			# Death Knights inverts the lit spell on CAST's page too (Combat 211, DOSBox: MOONSHINE's first fight,
+			# CAST, STINKING CLOUD (3) black on white from column 3; lab combat211/cs1.png); game.json cast_list_inverse.
+			if lit and (_mode != "cast" or GameData.game().get("cast_list_inverse", false)) and GameScreen.inverse_highlight():
 				_scr.text_inverse(3, y, String(rows[i][0]).to_upper())
 	if _mode != "cast":
 		_t(1, 24, "EXIT", GameScreen.WHITE)
@@ -1117,7 +1119,8 @@ func _refresh() -> void:
 		"cast":
 			_draw_spells(m)
 			_t(0, 24, "CHOOSE SPELL:", MAGENTA)
-			_menu(_cast_menu(), 14)
+			# Death Knights: CAST straight after the colon, column 13 (same frame); game.json cast_menu_col.
+			_menu(_cast_menu(), int(GameData.game().get("cast_menu_col", 14)))
 		"order":
 			_draw_page(m)
 			_t(0, 24, "ORDER:", MAGENTA)
