@@ -40,6 +40,11 @@ static func pool(party: Array[PartyMember], pile: PackedInt32Array) -> PackedInt
 			out[c] += m.money[c]
 			m.lower_load(m.money[c])     # 0x25231: the cached load lowered kind by kind
 			m.money[c] = 0
+		# Bug #10's fix (ORIGINAL'S BUGS off): _share_fixed works each member out again, so POOL does too, or the
+		# movement cached at SHARE's load stays after POOL lowers it (P251, Jeremy's save B: MISS BLESS's 6 at
+		# load 665 after a shop's SHARE at 1626 and POOL; lab data/c300/p251, his session replayed to the byte).
+		if not OriginalBugs.on():
+			m.refresh_load_word()
 	return out
 
 
