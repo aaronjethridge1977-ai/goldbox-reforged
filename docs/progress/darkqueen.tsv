@@ -207,3 +207,4 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T07:56:56-05:00	player_562	darkqueen	fight	palace	P20 the crazed cleric (Thenol priest, cleric 19) won 1 try, round 1 (2 MMs 27+26, BAND's blows); the mace of disruption taken (BOO, unidentified)	75
 2026-12-24T08:12:34-05:00	player_563	darkqueen	set	palace	P22 (b21 8A9A, 12,17 event 34 x>9): try 1 lost by round-1 condition (wizard's instant Delayed Blast, BAND 2 HP); door slot J palace563_p22_door	75
 2026-12-24T08:47:39-05:00	player_564	darkqueen	edit	palace	P22 Trandamere passed by edit after 2 losses: [0159] |128 (byte 0x158 100->228), RING OF FIRE RESISTANCE 232 to LUNA, +8785 XP each	75
+2026-12-24T08:58:32-05:00	player_565	darkqueen	enter	hawkbluff	Player 564: out of the palace (13,13 E), New Aurim's gate, overland 2 W; Hawkbluff block 13 at 6,16	75

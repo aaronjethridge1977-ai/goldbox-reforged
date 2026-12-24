@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 564 (2026-12-24): out of the palace to Hawkbluff; the LANTERN pass and Davik's release forged
+
+- **Run `player_565`, 08:53 - 09:04, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (same) at
+  **Hawkbluff, block 13 at 4,15 facing S** (outside the jeweller). Slot **J = `hawk565_lantern`**; slot I =
+  `hawk565_enter` (the gate, 6,16). Also `palace565_ring1`, `over565_aurim`. No fights.
+- **The way out (*seen*):** dungeon 12,17 -> `dqw go 27 25`, face E, Up: STAIRS GO UP YES (-> first ring 5,8); route
+  EENWNNWW N EEEEEE (the posts 50 / 59 / 51 did nothing: the Clay Tablet's ushering) to **13,13, face E: "THIS WAY
+  LEADS BACK TO NEW AURIM" YES** -> New Aurim 20,19; `dqw go 21 24`, Up: LEAVE YES; **"REMOVE YOUR UNIFORMS?" NO** (kept:
+  the Clay Pass escorts recruits to Hawkbluff). Overland: **End, Left, Left: "HAWKBLUFF. DO YOU ENTER?" YES** (12 hours
+  pass): block 13 at 6,16.
+- **Hawkbluff's ECL (*code*):** file block 31 (`notes/b31full.txt`) holds the town's scenes (inn, gallows, jeweller
+  93DB, barber A416, the prison guard); block 30 the temple (51 rooms; training A419). The map's ids are not the ECL's
+  index. **Squares (*seen*):** jeweller **4,16** (step S from 4,15), barber 5,14 (from 5,15 N: a 1-steel cut gives
+  journal 43, Davik held), training hall 3,14 (from 3,15 N, 1,000 steel; it puts you back on 3,15), guard station 0,14.
+- **The jeweller without the signet (*code* 93DB-A3BF):** say PASS: he explains, then forges one pass a visit for 100
+  steel (LANTERN also offers RELEASE for 100 more: name DAVIK); [00A2] = 30 after each (a cooldown: "YOU COME TOO
+  OFTEN"); after **4 passes** ([00B2]) and the cooldown he is hanged. Forged: **LANTERN + RELEASE (DAVIK)**. Still to
+  forge: KEYHOLE (front gate; or 1,000 at the shop), BATON; SWORD is free at 20.
+- **To do:** train **GRUNSCHKA** (fighter 25 -> 30 waiting, `dqsheet --brief`); LUNA **READY the ring of fire
+  resistance**; drop BOO's plain MACE (item 14; a member's selection on VIEW is not the arrow keys: Down turns the
+  party).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 563 (2026-12-24): P22 try 2 won the casters but lost SIR to the aurak's new form; passed by edit
 
 - **Run `player_564`, 08:16 - 08:50, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (`start.sh J`)
