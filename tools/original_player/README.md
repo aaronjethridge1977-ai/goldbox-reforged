@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 565 (2026-12-24): the KEYHOLE and BATON passes; GRUNSCHKA 26; into the temple (levels 2 and 3)
+
+- **Run `player_566`, 09:05 - 09:17, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (same) in
+  the temple, **block 12 at 15,7 facing E (level 3, just up the stairs)**. Slot **J = `hawk566_level3`**; slot I =
+  `hawk566_ready` (block 13, 3,15, after training). Also `hawk566_keyhole`, `hawk566_baton`, `hawk566_level2`. No fights.
+- **The cooldown counts steps (*seen*):** [00A2] (save byte 0xA1) 30 -> 28 after two steps; ~35 steps of street (row 15,
+  x 1-11) and the jeweller asked "WOULD YOU LIKE A PASS?" at once. Type the name (letters, Return), YES. **KEYHOLE and
+  BATON forged** (100 steel each); [00B2] = 3 (RELEASE doesn't count): one more forge before he is hanged. Passes are
+  bits in [0173] (byte 0x172, now 35; KEYHOLE = 1).
+- **Training (*seen*):** one level a visit; GRUNSCHKA 25 -> **26** (4,750,000 XP; the fee comes from her own 1,042
+  steel: 42 left); a second TRAIN offered nothing and `dqsheet --brief` now reads **levels waiting 0** (the "25 -> 30"
+  of Player 564 was the sheet's guess). LUNA **readied the ring of fire resistance** (two rings). BOO **dropped the
+  plain MACE (item 14)**; item 15 is the unidentified **Mace of Disruption: kept**.
+- **The temple's layout (*code*, ECL file block 28 = area 46, `notes/b28full.txt`; *seen* for two rows):** the town
+  map (GEO block 13) is the temple's first level; the upper levels share GEO block 12 (level 2 near 0,25; level 3 at
+  x 13-21, y 0-7), so `dqw map` shows each level as a small island. **Stairs are a table** (block 28 A647/A689/A6CA:
+  from x, y, level; A70B/A74D/A78E: to x, y, facing; 99 ends; `local/ecltab.py 28 A647:66 ...`): **guard station 0,14
+  step N (the BATON) -> level 2, 0,26**; **1,25 step E -> level 3, 15,7** (rows 14 and 33 of the table). Guard posts
+  read the passes from [0173] (8731-87E5). The dungeon (Davik, the jailer) is ECL block 29 (`notes/b29full.txt`):
+  block 28 loads it (LOAD_FILES 47) from event 17 or 20 on level index 2, or 9 / 11 on level 0, while [00A0] < 4
+  (else "HEAVY IRON GATES"): **not yet found on the ground**. The jeweller says the dungeon stairs are in the first
+  level's SW corner.
+- **Spells:** every caster full (no empty levels), HP full: the inn rest was skipped.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 564 (2026-12-24): out of the palace to Hawkbluff; the LANTERN pass and Davik's release forged
 
 - **Run `player_565`, 08:53 - 09:04, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (same) at
