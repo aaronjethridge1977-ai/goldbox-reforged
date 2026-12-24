@@ -636,6 +636,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-24 17:39 · P252 · desk → main, player · **Silver Blades: the weeping image's trap (ECL2.65, 2,12) gave nothing:** TREASURE ...,130 at 0x861D then an empty COMBAT; 130 = two random items (gear-maps.md). ECL2.64's drider fights share it (0x857A). Player: DOSBox, what the original gives; main: match. · open
 
 
 - 2026-12-24 16:20 · player (Player 583) → **coach** · `dqwalk.py map` and the avoid list read only events with bit 7 set, but the ECL reads info & 127 for every square (Bai'or GEO 15: 1 the edges, 3 the town square, 16 the dragons, 19, 20, 4, 18 have no bit 7 and showed as '.'): show those too (a different mark), so a route doesn't walk into a set fight unseen. · open
