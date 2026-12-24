@@ -2702,6 +2702,17 @@ func _exec(ins: Dictionary) -> void:
 			# figure 15's nearest frame until a DELAY ended, so IGNORE flashed the picture up).
 			if sprite_distance == 0:
 				_arrived()
+			elif sprite_id == 255 and EclScript.rule("sprite_255_picture_at_once") and sprite_picture != 255 and not on_overland:
+				# Combat 221 (Death Knights; Talonius' Pools eclmenu.pas DisplayMonster, read only: the picture when the
+				# distance is 0 or the sprite is 255; DOSBox lab combat221, the tower's crypts, ECL2.48 0x8CEE START 255,
+				# 2, 1, 0 and 0x8DB4 START 255, 1, 1, 15, 0x9036 255, 2, 1, 0: picture 1 with the text, f/i14, j14, m16;
+				# ours drew the corridor). Sprite 255 has no figure to bring nearer: the picture at once, the distance kept.
+				figure_kept = false
+				figure_head_shown = sprite_head
+				picture = sprite_picture
+				picture_head = sprite_head
+				sprite_id = -1
+				picture_up = true
 		"SPRITE_ADVANCE":
 			if _wait_typing():
 				return
