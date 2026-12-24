@@ -381,6 +381,8 @@ func _joint(cell: Vector2i) -> String:
 	var u := _fixed_cells.has(cell + Vector2i(0, -1))
 	var d := _fixed_cells.has(cell + Vector2i(0, 1))
 	if u and d:
+		if l and r and _fixed.has("cross"):
+			return "cross"     # Combat 221 (DOSBox lab combat221 f/g51: VIEW's rule over the middle pillar at 19,16, symbol 268)
 		return "t_right" if r and not l else ("t_left" if l and not r else "side")
 	if l and r:
 		return "t_down" if d else ("t_up" if u else "bar")
