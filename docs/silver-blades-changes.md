@@ -1855,7 +1855,7 @@ hammer; `cast_outside` adds "<NAME> GAINS AN ITEM", shown as the other name line
 true, a second time false, at 16 items false). Curse is from its reconstruction (the same routine as the two seen).
 **In a fight** the line is Combat's (combat_spells.gd, combat.gd's round-end remake: the board's request).
 
-## 51. The Dungeon's secret word (ECL2.66, event 12 at 12,6) (main chat 301, 2026-12-24)
+## 51. The Dungeon's secret word (ECL2.66) and its keys: the brass (64), the silver's guard (65) (main chat 301, 2026-12-24)
 
 Lab `data/c301/st301/` (`w66.txt`, `w66b.txt`, `ev66*.log`, `op/` the original's frames; `keys66.txt`, `ours66/`
 ours, `cmpdir.txt`). The original on olab (:91) by chat 285's `way66.sh` (save G to 66 at 0,7 W), then `ev52.py`
@@ -1867,6 +1867,15 @@ the AURA DISAPPEARS line (no pause), then the treasure's EACH CHARACTER RECEIVES
 PARTY HAS FOUND TREASURE!, VIEW TAKE POOL EXIT, and TAKE's list (STAFF SLING, WAND, 4 DARTS, QUARTER STAFF,
 SCIMITAR). Bit 2 is set by the blind mage's event (byte 10, 0x8ADB; one of the squares with no plain neighbour, not taken), so
 the cases poked it. Not taken: the screaming illusion (byte 13: DAMAGE rolls).
+
+**The keys** (the Cluebook's three: brass in 64, silver in 65, gold in 66; each wants the Amulet, 0x4C53 = 255,
+poked). The original by `way64.sh` (save G, the hole: 64 at 0,12 E; `k64.txt`; then chat 283's `s65.txt` and
+`h65.txt`), ours by `keys6465.txt` (`ours6465/`). **Equal** (*seen*; 12 frames): **the brass key** (64, byte 34 at
+12,15 from 12,14 S, no fight): THE AMULET REVEALS A BRASS KEY ON A SMALL TABLE., the madman's image, the manic
+clown's OH, DEAR!, THE IMAGE DISPERSES, the evil laughter, YOU TAKE THE BRASS KEY. (25,000 XP, ECL2.64 0x942B);
+**the silver key's guard** (65, byte 25 at 1,8 from 2,8 W): PYRO-HYDRAS GUARD A SMALL TABLE WITH A SILVER KEY. /
+WHAT DO YOU DO? ATTACK FLEE, FLEE back to 2,8 W; met again (0x4C93 bit 32) THE PYRO-HYDRAS REMAIN. Not taken: the
+silver and gold keys themselves (each after its fight, Combat's: pyro-hydras in 65, purple worms in 66).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
