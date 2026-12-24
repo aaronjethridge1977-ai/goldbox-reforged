@@ -16,7 +16,7 @@ memorized spells over a 5-round fight (blasts on the biggest group they hurt, up
 Cloud, Snake Charm as the HP of the foes they take out; what ignores armour counts at its AC 0 equal); theirs adds breath (a dragon's HP on up to 3), a caster's
 blasts, save-or-die poison and a beholder's rays. Durability = HP (and the clerics' cures) over the chance the other
 side's blows hit each one: a THAC0 10 blow (the default, the calibrated bar), or with --thac0 own their own THAC0s
-(weighted by each attacker's damage; --thac0 foes: the foes' blows only). Rematch 17: own THAC0s unsort the bar (L9); Rematch 18, the rays counted: foes sorts it, own still not. (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
+(weighted by each attacker's damage; --thac0 foes: the foes' blows only). Rematch 17: own THAC0s unsort the bar (L9); Rematch 19: durability counted the attackers' THAC0 twice, fixed: 10, foes and own all sort it. (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
 best round 1 and theirs), and below 2 the ways to raise it (the sheet, buffs, spell choice) before tactics or a skip.
 
 --no-area: no blast can be placed (foes mixed among ours: the web, the camp horde); --no-spells: weapons only.
@@ -580,12 +580,16 @@ def no_armour(side, by=None):
 
 def durability(side, heal=0.0, by=None):
 	"""HP (and cures) over the chance the other side's blows hit each one: their own THAC0s (BY: blows_of() of the
-	attackers; none: THAC0 10), so armour counts for more against weak crowds than against strong ones."""
+	attackers; none: THAC0 10), so armour counts for more against weak crowds than against strong ones. Times
+	p(the blows, AC 0) / p(THAC0 10, AC 0): the attackers' offense is already priced at AC 0 with their own THAC0s, so
+	only armour's share counts here (Rematch 19: without it --thac0 own / foes counted the attackers' THAC0 twice;
+	THAC0 10 reads as before)."""
 	bl = by or [(10, 1.0)]
+	k = p_by(bl, 0) / p10(0)
 	up = [c for c in side if c.get('up', True) and c.get('left', 1) > 0]
 	hp = sum(c.get('left', c.get('now', c['hp'])) / p_by(bl, c['ac']) for c in up)
 	ac = sum(c['ac'] for c in up) / max(1, len(up))
-	return hp + heal / p_by(bl, ac)
+	return k * (hp + heal / p_by(bl, ac))
 
 
 def pr(o, d): return (max(0.0, o) * max(0.0, d)) ** 0.5

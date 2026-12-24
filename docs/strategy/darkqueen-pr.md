@@ -31,7 +31,7 @@ durability divides HP by armour. Durability = HP (and the clerics' cures) over t
 **Every won fight rated 4.2 or more; every lost one 2.5 or less** (3.0 before the beholder's rays were counted, Rematch 18). The Lead's hand figures agree: HELP BIRD's fight
 88 (here 88), the door party 182 (here 179, ratio 4.2 against 4.3). By these eleven, with the Players' tools,
 "comfortable" (2-4) was not enough: **read under 4 as "raise it first"** until a human result says otherwise (L8 and
-L9 were lost partly to the tools: no cures on others in a fight, fighters on GUARD; the beholder's and gorgons' specials: the rays counted from three films (`RAYS_LOST` 1.0, Rematch 18), the gorgons' breath still assumed (`STONE_FAIL`)). `--thac0 foes` also sorts the bar since then (L47 2.9 above L9 2.6); `own` does not (Rematch 18).
+L9 were lost partly to the tools: no cures on others in a fight, fighters on GUARD; the beholder's and gorgons' specials: the rays counted from three films (`RAYS_LOST` 1.0, Rematch 18), the gorgons' breath still assumed (`STONE_FAIL`)). Since Rematch 19 (durability had counted the attackers' THAC0 twice) `--thac0 foes` and `own` sort the bar too: wins 3.7+ / 3.3+, losses 2.3- / 2.2-.
 
 ## Kristophan on: the current party (Player 523's kit, slot E, sword and board)
 
@@ -333,3 +333,46 @@ rows of Rematch 17) are unchanged.
 four undead rows of the true-count tables (the vampires 27:A30D, T43, the circlet, A33) printed two different 'leaves
 their PR' figures run to run (for example the vampires 170 or 186 of 273). The casts are now tried in sorted order. No
 ratio moved (both bars and the three tables diffed).
+
+## `own` re-tried: durability counted the attackers' THAC0 twice (Rematch 19)
+
+**The Lead's choice (00:00): (A) now, (C) next.** THAC0 10 stays the default; (C), why `own` drops HELP BIRD's plan, is
+done here: **a pricing bug, fixed.**
+
+**The bug** (*code*). Each side's offense is priced against AC 0 with the attackers' own THAC0s (`weapon_dmg()`, our
+blows; `their_offense()`, theirs). Durability then divided HP by the chance the attackers' blows hit the side's AC, the
+whole chance, so the attackers' THAC0 counted a second time: a side that hits poorly had both a lower offense and foes
+that lasted longer. Rounds to kill should be HP / (damage x p(THAC0, AC)); the PR's durability / offense gave
+HP / (damage x p(THAC0, 0) x p(THAC0, AC)). At THAC0 10 that extra p(10, 0) = 0.55 is the same on both sides and cancels
+in the ratio, so the default bar was right; under `own` it isn't (HELP BIRD's party hits at a damage-weighted THAC0 of
+about 12.7, p(0) 0.42: the mounds and snakes' durability 541, 1.3x the fixed 410: k = 0.42 / 0.55 = 0.76). `durability()`
+now multiplies by p(the blows, AC 0) / p(THAC0 10, AC 0): only armour's share counts there. Second look: the hand figure,
+541 x 0.759 = 410, is what the fixed tool prints; and THAC0 10 is unchanged to the byte (both bars, `prdoc.py`, `prtrue.py`,
+`prtrue15.py` diffed; the race bar diffed).
+
+**The bar after the fix** (`racebar.sh "" pr` with `--thac0 foes` / `own`; lab `rm1/pr/rm19/{old,new}_{10,foes,own}.out`):
+
+| Fight | Outcome | THAC0 10 | foes (was) | own (was) |
+|---|---|---|---|---|
+| HELP BIRD, the plan | won | 4.8 | 4.8 (5.2) | **4.1** (3.3) |
+| L6 ettins and trolls | won | 5.8 | 6.2 (6.7) | 5.6 (9.3) |
+| L47 hydras | won | 4.2 | 3.7 (2.9) | 3.3 (3.85) |
+| L9 gorgon patrol | lost x3 | 2.2 | 2.3 (2.6) | **2.2** (3.87) |
+| L8 fire elementals | lost x3 | 2.5 | 2.3 (1.9) | 2.2 (2.8) |
+| L7 beholder war | lost | 0.6 | 0.6 (0.7) | 0.6 (1.1) |
+| the other losses | | 1.5 or under | 1.6 or under | 1.3 or under |
+
+**All three pricings sort now**, with near the same gap: wins 4.2+ / 3.7+ / 3.3+ against losses 2.5- / 2.3- / 2.2-
+(the winners' lowest over the losers' highest: 1.68 / 1.61 / 1.50). The old `own` misread was the bug, not L9's
+specials. Under `own` the scale sits lower (L47, won, at 3.3: under the line at 4).
+
+**The true-count tables at `own`, fixed** (lab `rm1/pr/rm19/new_rows_true*_own.json`; THAC0 10 / old own / fixed own).
+Rows that cross 4 against THAC0 10: the vampires 27:A30D 3.8 -> 4.1; "I must insist" 4.8 -> 2.6; T40 hydras 6.2 -> 4.0
+(at the line). Rematch 17's crossings at the old `own` undo: N23 the enchanted aurak 2.1 -> 2.7 (was 4.3), A13 1.7 -> 2.3
+(was 3.3). The large ones come back toward THAC0 10: T38 6.3 / 15.6 / 8.7, the circlet 37.3 / 61.8 / 24.5, T43 17.8 /
+30.8 / 13.5. The PR tables above stay at THAC0 10.
+
+**Also looked for, not found:** a GORGON breathing in the Players' films (every IS STONED / PETRIFIED in `p50x` is the
+beholder's STONE RAY or DISINTEGRATE RAY): `STONE_FAIL` stays assumed. A cleric's menu losing TURN (Players 536-540:
+BOO's one TURN a fight in T53 / T53b, NOTHING HAPPENS; the menus still offer TURN): `turn_tries()` stands.
+
