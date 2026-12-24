@@ -242,7 +242,9 @@ func open_test(game_path: String, map: GeoMap, px: int, py: int, facing: int,
 			if not rows.is_empty():
 				_encounters.append({"monsters": rows, "text": e.text})
 	if _encounters.is_empty():
-		var cha := DaxFile.open(game_path.path_join("MON%dCHA.DAX" % mon_file))
+		# Combat 220: a game with one monster set (game.json monster_file) lists that set's (Death Knights on disk 2).
+		var set_no := int(GameData.game().get("monster_file", 0))
+		var cha := DaxFile.open(game_path.path_join("MON%dCHA.DAX" % (set_no if set_no > 0 else mon_file)))
 		var ids: Array = cha.ids() if cha else []
 		ids.sort()
 		for id in ids:

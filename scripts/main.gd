@@ -4239,7 +4239,11 @@ func _add_npcs() -> void:
 		m.refresh_load_word()     # ADD_NPC works the record out again (0x3933; Combat Chat 29's load word)
 		m.refresh_cache()         # ... its cached THAC0 and AC too (START.EXE 0xba:0xbb8; check 54: 41, not the record's 149)
 		_party.append(m)
-		_vm.selected = _party.size() - 1
+		# Death Knights (game.json npc_add lit_kept; Combat 220, DOSBox lab combat220 f/c4, d1: the High Clerist's Tower's
+		# NPC_ADD 74, SIR DURFEY on row 10 in light cyan, SIR LOIN still lit after the script and after a turn): the
+		# lit member stays. Before: the new member lit, Pool's rule.
+		if not bool(GameData.game().get("npc_add", {}).get("lit_kept", false)):
+			_vm.selected = _party.size() - 1
 		_vm.list_lit = _vm.selected   # the join redraws the list
 	_vm.npc_requests = []
 
