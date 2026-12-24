@@ -5,6 +5,16 @@
 - 2026-12-24 09:46 · P246 · desk → main · **Silver Blades: quick save then quick load:** the mini-map shows walls from somewhere else, not the party's square (69,43 S); before the save it was right. The first step corrects it. · **done, main 299 (11:08)** (12e1e281): `automap.gd from_save` dropped the stitched area's square but kept the place line's steady count; the reading after the load was the same square, its count already past 3, so `_learn_world` never set it again until a step changed the reading (meanwhile the raw, unturned page showed). from_save resets the count: the square comes back within 3 frames, no step. Lab `data/c299/st299/r8` (before: world_ok false after F3 on Jeremy's save C, level 9, 11,3 W) and `r9` (after: true at once). **automap.gd is Combat's: a two-line contained change in from_save, said here.** Gate godot, fast 66/66, the Curse list 616/616. Desk: please close P246 in plans/jeremy-feedback.md.
 
 
+## Archived 2026-12-24 10:22 (Combat 221)
+
+### Rule changes
+
+- 2026-12-23 · combat (Combat Chat 216) · **SETTINGS: CONTROL NPCS (P243b, Jeremy's (c)): a led NPC takes the morale test only once hurt** (combat.gd next_turn; lab combat216 check 141's start with QUICK cleared: DIRTEN unhurt got his menu rounds 1-3, 1 HP down SURRENDERS). Before: the test every turn, so DIRTEN (morale 0) surrendered on his first. Setting off: the original's rule.
+- 2026-12-23 · combat (Combat Chat 216) · **Silver Blades (P244): Heal (36, 90) and the ranger's Cure Light Wounds (98) heal** (spell_caster.gd heal, combat_spells.gd; game.json camp_spells; Talonius' Silver magic.pas SpellHeal / SpellDruidCureLightWounds, read only; DOSBox combat177 olab save J: GARRET 40 -> 92 of 93). Before: Pool's 36 and 98: nothing healed.
+- 2026-12-23 · combat (Combat Chat 216) · **Death Knights (lab only): camp FIX as Silver Blades'** (game.json camp_rest fix, spells_file slots_at; camp_fix.gd reads the slots from .WIZ; DOSBox combat216 f/Y3, f/Z1: 615 minutes twice, the pool in party order, FIX lit after). Before: no FIX.
+- 2026-12-23 · combat (Combat Chat 216) · **Death Knights (lab only): camp MAGIC opens on CAST, MEMORIZE lit in its list, Up / Down step the lit member in the camp's menus** (game.json menus first_word_on_open camp_magic, magic_memorize, magic_cast; camp_member_arrows; DOSBox combat216 f/M0, N0, Q1, Q2; Pools camp.pas, read only). Before: the camp's light kept, the arrows lit the first member.
+- 2026-12-23 · combat (Combat Chat 216) · **Death Knights (lab only): Left / Right move a script menu's light; the night sky from hour 14** (main.gd, game.json menus arrows_move_word; dungeon_view.gd, backdrop night_block; DOSBox f/e0-e1 CUT THROUGH? NO taken; f/k0, f/l4, f/m2 and GAME.OVR's hour test). Before: YES kept; the day sky always.
+
 ## Archived 2026-12-24 10:17 (Gold Box Lead)
 
 ### Requests to another lane
