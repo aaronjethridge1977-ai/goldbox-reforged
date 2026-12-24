@@ -5355,6 +5355,20 @@ func _act_powers(i: int) -> void:
 		if j < 0 or j >= combatants.size() or combatants[j].down:
 			return
 		t = combatants[j]
+	if m.has_affect(SpecialAffects.SB_FIRE_ADJACENT) and not c.down:
+		_sb_fire_adjacent(i)
+		if c.down:
+			return
+		j = int(c.get("target", -1))
+		if j < 0 or j >= combatants.size() or combatants[j].down:
+			return
+		t = combatants[j]
+	if m.has_affect(SpecialAffects.SB_CONFUSING_GAZE):
+		_sb_confusing_gaze(i)
+		j = int(c.get("target", -1))
+		if j < 0 or j >= combatants.size() or combatants[j].down:
+			return
+		t = combatants[j]
 	for b in [[SpecialAffects.SB_OWN + 83, 7, SpecialAffects.COLD, "BREATHES COLD"],
 			[SpecialAffects.SB_OWN + 104, 9, SpecialAffects.FIRE, "BREATHES FIRE"]]:
 		# Silver Blades' dragon breaths (its own 83 cold, 104 fire; condition 14 after the gaze; Talonius' Silver Blades
@@ -5674,6 +5688,66 @@ func _sb_gaze(i: int) -> void:
 		victim = i
 	if not _save(combatants[victim].who, 1, 0):
 		stone(victim, "IS TURNED TO STONE")
+
+
+## Silver Blades' pyro-hydra (its own effect 67, condition 14; P250, Combat 222; Talonius' Silver Blades effhndlr.pas
+## EffBreatheFireAdjacent, read only): from the second round (the rounds already ended, 1 or more) while the record's
+## attacks byte (0x121; the pyro-hydra's 24) is at least that count, at its own target when beside it (distance under
+## 2): "BREATHES FIRE", the flames' picture flies, a save vs breath, then 8 fire damage through the damage routine (the
+## target's fire effects first; halved on the save), no line when nothing is left. The turn goes on. Ours before: 67
+## held with no rule, the hydras never breathed.
+func _sb_fire_adjacent(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	var ended := round_no - 1
+	if ended <= 0:
+		return
+	var g: PackedByteArray = m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+	if g.size() <= 0x121 or g[0x121] < ended:
+		return
+	var j: int = int(c.get("target", -1))
+	if j < 0 or j >= combatants.size() or combatants[j].down or range_of(c, combatants[j]) >= 2:
+		return
+	var tm: PartyMember = combatants[j].who
+	message.emit("%s BREATHES FIRE" % m.name)
+	flown.emit(i, j, 30)
+	var saved := _save(tm, 3, 0)
+	var fire := SpecialAffects.element_damage(tm, SpecialAffects.FIRE, 8)
+	if saved:
+		fire /= 2
+	if fire <= 0:
+		return
+	_routine_line(j, SpecialAffects.damage_words(tm.name, fire, SpecialAffects.FIRE))
+	hurt(j, fire, SpecialAffects.FIRE)
+
+
+## Silver Blades' umber hulk (its own effect 70, condition 14 as the medusa's; P245, Combat 222; Talonius' Silver
+## Blades effhndlr.pas EffReflectSpell, the handler table's 70, read only): spell 68's computer aim; a target found and
+## beside it (distance under 2) gets "GAZES...", the gaze's picture flies, and a failed save vs spells (at 0) confuses it
+## for 1d10 + 2 rounds, "STARES BLANKLY" (Silver's 35, ours' CURSE_CONFUSED as Silver's Confusion spell; its turns:
+## combat_spells.gd confusion_turn). The hulk's turn goes on. Ours before: 70 held with no rule, the hulks never gazed.
+func _sb_confusing_gaze(i: int) -> void:
+	var c: Dictionary = combatants[i]
+	var m: PartyMember = c.who
+	c.target = -1
+	var rng := magic.spell_range(i, 68) if magic != null else -1
+	if not find_target(i, false, rng):
+		c.target = -1
+		return
+	var j: int = c.target
+	if range_of(c, combatants[j]) >= 2:
+		return
+	var tm: PartyMember = combatants[j].who
+	message.emit("%s GAZES..." % m.name)
+	flown.emit(i, j, 45)
+	if not _save(tm, 4, 0):
+		var rounds := roll(1, 10, "%s's blank stare" % tm.name) + 2
+		for a in tm.affects:
+			if int(a.effect) == SpecialAffects.CURSE_CONFUSED:
+				tm.affects.erase(a)
+				break
+		SpellCaster.add_affect(tm, SpecialAffects.CURSE_CONFUSED, 0, rounds, int(c.team))
+		message.emit("%s STARES BLANKLY" % tm.name)
 
 
 ## Curse's aimed paralysing gaze (effect 126, the dracolich's; Talonius' Curse magic.pas EffAimedParalyzingGaze, read
