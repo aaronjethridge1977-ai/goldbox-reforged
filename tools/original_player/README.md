@@ -14703,6 +14703,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 558 (2026-12-24): Player 557's egg-stage edit fixed (4, not 2); rested on the second ring; the gong read
+
+- **Run `player_559`, 07:03 - 07:20, unattended; stopped at the context line.** DOSBox :96 **pid 2687261**
+  (`start.sh I`), at **14,0 facing N on the second ring (level 3)**, in camp after the rest. Slot I = **`palace559_rested`**:
+  full HP, all spells (LUNA and MOONSHINE full 9th row; BAND and BOO Heal x2, Restoration).
+- **Our mis-edit, not the game:** Player 557 set egg stage [015C] (byte 347) to 2. The gathering writes **4** at its
+  start (*code* b21 8542); only the 17-step timer's end (b19 8CFE) or a camp (80ED) makes it 3; the eggs' win path
+  (b19 A32F-A416) doesn't touch it. So after a real win it's 4, and room 33 (7,21) exits (A07E). With 2, walking over
+  7,21 **started the gathering again** (*seen*: "ALL THE REMAINING DRACONIANS HAVE GATHERED HERE ...", ATTACK WAIT
+  LEAVE; LEAVE then NO loops back to the menu). DOSBox stopped by pid; **`palace559_eggs_stage4`** = `palace557_eggs_passed`
+  with byte 347 = 4; *seen*: 7,21 now silent (a second look).
+- **The gong's rest rule (*code* b19 80A5, A948, AA25; block 9 holds every palace level, [019B]):** on rest the
+  interruption chance [002C] = 99, set to 0 when the gong is ruined ([0158] bit 8) **or [019B] >= 3** (the second
+  ring 3, the inner palace 4). The book's Resting line agrees (darkqueen.md section 4: the upper levels rest freely).
+  So the way to heal: 9,21 -> 26,25 -> stair 48 (27,25, Up) -> 5,8 -> the open post 4,5 -> stair 46 (0,1, Up) -> 14,0.
+- **On the way, a wanderer** at 5,22 ("SOME DRACONIANS HAVE REMAINED BEHIND TO HARASS YOU"): 2 enchanted kapaks,
+  `dqf auto` handed back on BOO 19/94 (death acid) as the second died: **won**, 2,308 XP each, 80 steel taken (the
+  log says handback: it was a win).
+- `dqc fix` at 14,0 (7:10 PM -> 5:10 AM, no interruption): everyone full; `dqc rest` 30 min for MOONSHINE's Power
+  Word Stun; `dqc spells`: all full.
+- **The gong (b20 8788-8A66, entered by NEW_ECL 35 from b19 A536): CUT CHAIN sets [0158] bit 8; then if [00AA] is
+  not 0: "THE GONG HAS SOUNDED AS USUAL. NO ONE COMES." (no dragons); else the 4 black + 1 green dragons.** WAIT:
+  "YOU HIDE BEHIND THE GONG, AND WAIT UNTIL THE TURN OF THE HOUR" (hour + 1), then "A LONE GOLEM APPROACHES WITH A
+  HUGE MALLET. ATTACK HIM?" (IRON GOLEM x1; NO: the golem strikes the gong, damage to the party); won: CUT CHAIN /
+  DEFACE RUNE / LEAVE. DEFACE RUNE: a member's dagger, "THE MAGICAL SYMBOL EXPLODES!" (damage), then the same [00AA]
+  test. **Not found yet: what sets [00AA]** (no write in b19 or b20; the book's "destroy the gong at the turn of the
+  hour"): the next run reads it (block 20's other entries, the hour code) before choosing.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 557 (2026-12-24): the eggs lost in one try (the dark wizard's Delayed Blast) and passed by edit
 
 - **Run `player_558`, 06:52 - 07:02, unattended.** DOSBox :96 **pid 2663118** (`start.sh I`), at 9,21 facing E, out of
