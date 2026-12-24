@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 581 (2026-12-24): G7 passed by edit; the game ran Tremor's lair to its end
+
+- **Run `player_582`, 15:38 - 15:52, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
+  **17,6 S** after the lair. Slots: **E `glade582_g7won`** (17,6, after G7; replaces E glade579_baldric), H (the door,
+  21,3), F, G, D kept. Run folder `~/gbr/player_lab/dq/runs/player_582/` (b33/b34 listings, killfoes.py, its log).
+- **The edit (card 17), a new way: in the running fight, not the save.** Event 65's ECL (block 34, 8B5C COMBAT)
+  goes on after the fight to the scale's return, the Ring, Tremor's challenger, the vorpal question and GIVE_EXP:
+  too many flags to set by hand, so at SIR's first turn `killfoes.py` wrote, for each of the 18 foes, **record +100
+  status -> 6 (DEAD), +104+0x130 HP -> 0, +104+0x123 in play -> 0** (DOSBox RAM via /proc/PID/mem). Status alone
+  isn't enough: a dead fanatic still struck; **the side count reads the in-play byte** (*code*, Pools rebuild
+  CountTeams). At BAND's GUARD: CONTINUE BATTLE? NO; **THE PARTY HAS WON, 10,656 XP each** (the game's own split).
+- **What the win gave (*seen*):** money 5 gems, 171 steel (plain arms left); the won path (8CDD): "YOU MANAGED TO DROP
+  THIS ... TRADE YOU THIS FOR THAT": **the RING** (item 236, 57 XP each; LUNA OVERLOADED at 16 items: GRUNSCHKA holds
+  it); the scale given; the challenger; **"DOES GRUNSCHKA APPROACH?" NO, "ANYONE?" YES, SIR, GENTLY**: the blade
+  (item 214, 171 XP each; SIR's row was greyed at TAKE: AXEL holds it). Out to 17,6: "SYLDAR, TO THE EAST", rest with
+  Clematra. **Each member +61,971 XP (SIR 60,884):** 10,884 from the three screens + the event's GIVE_EXP 1, 500 at 99DE.
+- **Two skips in a row: no** (the last edit was the Davik patrol, Player 570; the chase fights won since).
+- Door save H copied to `.lab/for-jeremy/darkqueen-glade-g7-tremor/` (README). Next: the Ring to LUNA (make room:
+  a scroll to MOONSHINE), the blade identified and readied on the best fighter; plans 7.3/7.4; BAND's missing CAST.
+- No difference from the original (the game ran its own script); no code change.
+
 ## Player 580 (2026-12-24): G7 try 2 lost (Blade Barrier on BAND); two losses: G7 to pass by edit
 
 - **Run `player_581`, 15:18 - 15:37, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (new; the
