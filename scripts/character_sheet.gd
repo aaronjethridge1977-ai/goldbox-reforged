@@ -525,7 +525,13 @@ func _draw_boxed_page(m: PartyMember, coin_lit: int = -1) -> void:
 		# a base at row 15 and a top at row 17, as the frame puts them.
 		_scr.fixed_side(19, 15)
 		_scr.fixed_side(19, 17)
-	_t(1, 1, m.name, GameScreen.CYAN)
+	# Death Knights (Combat 221, DOSBox lab combat221 f/g51: VIEW SIR LOIN in light magenta): a member who can level up
+	# is named in the game's level-up colour, as on the party list (game.json name_level_up).
+	var name_col := GameScreen.CYAN
+	var lu: Dictionary = GameData.game().get("name_level_up", {})
+	if lu.has("at") and String(lu["at"]).hex_to_int() < m.raw.size() and m.raw[String(lu["at"]).hex_to_int()] != 0:
+		name_col = int(lu.get("colour", name_col))
+	_t(1, 1, m.name, name_col)
 	_t(20, 1, "STATUS:", W)
 	_t(27, 1, m.status_name(), G)
 	_t(1, 3, m.gender, W)

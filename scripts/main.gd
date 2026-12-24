@@ -6223,6 +6223,13 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 			# mode gave MOVE AREA CAST VIEW ENCAMP SEARCH LOOK twice; Pools' explore.pas MapMainMenu, read only:
 			# "until Exit or Escape returns to the menu"). Silver's MenuHorizontal makes Esc no key, so it stays.
 			_move_mode = false
+			if key == KEY_ESCAPE and _kov():
+				# Combat 221 (DOSBox lab combat221 f/p50, p60: the map of the lands after NO to YOU ARE AT THE HIGH CLERISTS
+				# TOWER. DO YOU ENTER?, Esc: MOVE ENCAMP over an empty box; Pools explore.pas MapMainMenu, read only: Esc
+				# ends the map's menu loop, whose end clears the text box). Ours kept the question.
+				_vm.text = ""
+				_vm.text_changed = true
+				_message.text = ""
 			return true
 		if event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right"):
 			return false
