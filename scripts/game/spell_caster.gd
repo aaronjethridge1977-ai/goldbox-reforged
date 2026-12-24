@@ -375,8 +375,8 @@ static func cast_outside(table: SpellTable, caster: PartyMember, id: int, party:
 				out.append("%s IS UNAFFECTED" % m.name)
 				continue
 			add_spell_affect(m, effect, id, minutes, lvl)
-			if effect == SPIRITUAL_HAMMER:
-				_hammer_on(m)
+			if effect == SPIRITUAL_HAMMER and _hammer_on(m):
+				out.append("%s GAINS AN ITEM" % m.name)
 		if WORDS.has(id):
 			out.append("%s %s" % [m.name, WORDS[id]])
 	return out
@@ -411,9 +411,14 @@ static func _hammer_item() -> Array:
 ## Whether or not a hammer was made, the handler then works the record out again (Talonius' Pool v1.3 EffSpiritHammer:
 ## RecalcStats; main chat 165, checks 209, 210: CEDRIC's cached load 550 in the original after the camp's SPIRITUAL
 ## HAMMER, ours a made start's 0).
-static func _hammer_on(m: PartyMember) -> void:
-	_hammer_add(m)
+## True when a hammer was made: the handler then says "<NAME>" / "GAINS AN ITEM" and pauses (Talonius' Pool v1.3, Curse and
+## Silver Blades EffSpiritualHammer, read only; camp and fight alike). DOSBox main chat 296, camp CAST at game speed 4: Pool
+## (check 209's start, slot G) CEDRIC CASTS / SPIRITUAL HAMMER, then CEDRIC / GAINS AN ITEM (rows 18-19), then the list;
+## Silver Blades (st270's save J) ALWYN the same, seen twice (lab data/c296/st296/op h*, i*, t*).
+static func _hammer_on(m: PartyMember) -> bool:
+	var made := _hammer_add(m)
 	_recount(m)
+	return made
 
 
 ## The record worked out again (the cached load, movement, THAC0 and AC), as RecalcStats.
@@ -423,12 +428,12 @@ static func _recount(m: PartyMember) -> void:
 	m.refresh_load_word()
 
 
-static func _hammer_add(m: PartyMember) -> void:
+static func _hammer_add(m: PartyMember) -> bool:
 	if m.items.size() >= 16:
-		return
+		return false
 	for it in m.items:
 		if _is_hammer(it):
-			return
+			return false
 	var rec := PackedByteArray()
 	rec.resize(GameItem.SIZE)
 	var h := _hammer_item()
@@ -441,6 +446,7 @@ static func _hammer_add(m: PartyMember) -> void:
 	# DOSBox ma151b, 3.18's cultists: GARRET's hammer picked up after the fight held 0xA0; Combat Chat 152).
 	rec[62] = int(GameData.game().get("hammer_special", 0x89))
 	m.items.append(GameItem.from_record(rec))
+	return true
 
 
 static func _age_up(m: PartyMember) -> void:
