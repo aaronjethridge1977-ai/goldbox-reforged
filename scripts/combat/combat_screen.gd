@@ -652,7 +652,16 @@ func _draw_original(field: Image) -> void:
 		# A kept panel keeps its name's colour too (DOSBox chk1 at speed 6, Combat Chat 66: the charmed KOBOLD's
 		# name yellow under IS CHARMED; ours turned it cyan with the side it changed to).
 		var team: int = _kept_team if _panel_kept else int(e.team)
-		g.text(23, 1, m.name.left(16), GameScreen.CYAN if team == 0 else GameScreen.YELLOW)
+		var name_col := GameScreen.CYAN if team == 0 else GameScreen.YELLOW
+		# Death Knights (Combat 221; Talonius' Pools charhlp.pas DisplayCreatureName, read only): the party's side in
+		# light magenta when it can level up, as on the party list (game.json name_level_up). DOSBox lab combat221
+		# f/x21: AXEL GREASE magenta on the tunnel fight's panel; ours light cyan.
+		var lu: Dictionary = GameData.game().get("name_level_up", {})
+		if team == 0 and lu.has("at"):
+			var lu_at := String(lu["at"]).hex_to_int()
+			if lu_at < m.raw.size() and m.raw[lu_at] != 0:
+				name_col = int(lu.get("colour", name_col))
+		g.text(23, 1, m.name.left(16), name_col)
 		# A figure that surrenders (GAME.OVR 0xBE31: 0xB0:0x57 makes it UNCONSCIOUS with 0 HP, off the field) is not
 		# drawn again: its own turn's panel keeps the HP it began with and no status line under "SURRENDERS"
 		# (Jeremy's P105; DOSBox prayer_kob5, Combat Chat 48).
