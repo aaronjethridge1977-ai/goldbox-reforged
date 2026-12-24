@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 557 (2026-12-24): the eggs lost in one try (the dark wizard's Delayed Blast) and passed by edit
+
+- **Run `player_558`, 06:52 - 07:02, unattended.** DOSBox :96 **pid 2663118** (`start.sh I`), at 9,21 facing E, out of
+  camp. Slot I = **`palace557_eggs_passed`** (9,21 E; [00A3] 0, [0158] 114, [015C] 2; a camp is safe again).
+- **The eggs (19:A413, PR 0.7), one try (the Lead, 06:44), from the live DOSBox** (SIR 37: lower than Player 556 wrote;
+  GRUNSCHKA and BOO at 0). In contact from the start. MOONSHINE's Delayed Blast at 31,12 (9 foes, no member): 3 sivaks
+  dead, auraks to 7 and 20, priests 27 and 42, **the dark wizard: no damage line**. LUNA's Hold Person (wizard + 3
+  priests): a priest held, **the wizard "LOST AN IMAGE"** (Mirror Image; AC 6 -> 3). BAND's Dispel Magic on him: IS
+  AFFECTED. **His turn came last in round 1: Delayed Blast on the party: SIR 87 (dead), MOONSHINE 43 (dead), LUNA 43
+  (dying), BAND 43, AXEL 43.** Lost. Defeat report `~/gbr/player_lab/p558/defeat_palace_eggs.md`; Jeremy's save
+  `.lab/for-jeremy/saves/dq-palace-eggs` (= `palace556_pregathering`: no door save can exist).
+- **Passed by edit (card 17)** on `palace555_gathering_healed` (the gathering won, 8,21) as the script's win path
+  writes it (*code* b19 A32F-A416, A168-A320): bytes **162 ([00A3]) 16 -> 0, 343 ([0158]) 22 -> 114 (&~4, |32, |64),
+  340 ([0155]) 0 -> 3, 346 ([015B]) 10 -> 15, 347 ([015C]) 3 -> 2** (the camp's 3 undone); XP 72,000 / 7 = 10,286 +
+  500 + 100: **SIR +10,886, the others +11,914** (the 10%, as the mob's edit). *Seen:* step E gives "HERE ARE OVER A
+  HUNDRED EGGS ..." and no fight. (Setting |64 skipped Grunschka's lines and the game's own 100 XP: added by edit.)
+- **No rest yet:** `dqc fix` at 9,21: "SOMEWHERE NEARBY A HUGE GONG SOUNDS. IT IS IMPOSSIBLE TO REST THROUGH THIS
+  COMMOTION" (b19 A948: until the gong is ruined, [0158] bit 8; the gong fight 20:8892, 4 black + a green dragon, PR
+  2.4). Party: SIR 35/125, AXEL 78, BAND 93, BOO 31, LUNA 42, MOONSHINE 38, GRUNSCHKA 40.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 556 (2026-12-24): the eggs were lost by Player 555's camp; reloaded, the gathering won again; at the eggs, no save possible
 
 - **Run `player_557`, 06:19 - 06:42, unattended; stopped at the context line.** DOSBox :96 **pid 2541997**, **left LIVE
