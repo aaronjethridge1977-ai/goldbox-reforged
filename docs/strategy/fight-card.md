@@ -87,3 +87,9 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     edit (no set fight won between them, the progress log's `edit` lines show it), stop before the next set fight and post
     to the Lead: the two fights, their defeat reports, and what may be wrong underneath (the party's level, gear,
     spells, the method). Wait for the answer; don't play on. Skipping is for a bad fight, not a weak party.
+18. **Avoid random fights when possible** (Jeremy 2026-12-23 21:27, after the Tombs camps). Before camping in an area, read the
+    cluebook's **Resting** and **Wandering Monsters** lines for it and camp only where it says rest is safe (the Tombs:
+    only the main hall). **An interrupted rest: don't camp there again**; go to the safe square, the inn or the
+    area's safe hall, then rest (playbook: "When a rest is interrupted, go to the inn instead of camping again", Player
+    14; Player 58's two wipes). SEARCH on only for the step that needs it, off at once (10-minute steps draw wanderers).
+    Don't linger: walk the plan's route, no wandering. Log each wandering fight (`progress.sh <game> wander <area>`).
