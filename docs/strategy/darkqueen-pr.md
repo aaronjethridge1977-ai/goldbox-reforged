@@ -523,6 +523,8 @@ Rebuild: `~/gbr/player_lab/rm1/pr/rm22/prrm22.py SAVE REF...` (lab; Rematch 21's
 | the table guards, 16:8FBE | 22,23: **ATTACK** (16:8F57, "you attack the guards!") | `aurim543_gate` (one step from 22,23) | **0.5** / 0.5 (0.4) | 5.1 | `dq-newaurim-gate` |
 | the ancient human, 17:9134 | the temple of Hith, 20,16: **SPECIAL BLESS** (17:8CB3: past the black mass to the chamber, 905B) | `aurim544_shop` (17,22 N, full HP and spells) | **0.2** / 0.2 (0.2) | 4.9 | `dq-newaurim-hith-temple` |
 | the barracks guards, 17:97D7 | the guard room 23,7: **ATTACK** (in uniform 17:98A0 TRAIN REST NEWS ATTACK LEAVE; out of it 17:9737) | `aurim544_cells` (20,7 E, the prison, rested) | **0.3** / 0.3 (0.3) | 7.5 | `dq-newaurim-guard-room` |
+| P5, the palace door guards, 16:8B26 (Rematch 23) | the great wooden doors 20,19 W: ENTER **out of uniform** ([014B] 0, 16:89D1 -> 8AA6 "REMOVE THEM!"), or ATTACK in uniform without the Clay Pass (16:8A87); in uniform with the pass ENTER goes in (89F2) | `palace547_front` (20,19 W, uniforms and pass, rested) | **1.9** / 2.3 (1.7) | 6.7 (no enchanted aurak) | `dq-palace-door` |
+| 'Vhlarr magnar!', 20:A447 (Rematch 23) | the first ring 1,5 / 2,5 (room 13, 19:9753, once -> 20:A33B): **forced**, on the only open way to the stair 0,1 | `palace548_vhlarr` (2,4 W, slot J) | **1.2** / 1.1 (1.1) | 6.1 (no dark wizard) | `dq-palace-vhlarr` |
 
 Jeremy's copies are in `.lab/for-jeremy/saves/<name>/` in the rematch checkout (`SAVGAMH.QSV` / `VAULTH.DAT`, the
 Player's bytes unchanged, and a README: "ask the Lead to place it as slot H"). The opening that ends each is the one
@@ -533,3 +535,14 @@ Fire and Cold, the party spread. The tool's own opening still aims both Meteor S
 **A correction to Rematch 21's table:** for the four rows with undead (the vampires 16:A186, the black mass 17:9018,
 the closet 19:9969, the loyalist vampire 20:942F) the Foes column showed what stays after TURN, not the ECL's load; it
 now gives the load with the remainder beside it. The ratios were already after TURN, as the tool rates; unchanged.
+
+**Two more doors (Rematch 23, to Player 550).** The Player reached the palace: **P5** at the front door, which this
+party passes (uniforms and the Clay Pass: "a draconian waves you in"), and **'Vhlarr magnar!'**, which no party passes
+(the stair at 4,12 is behind a door only STR 19 can BASH). The second is the first row under 2 the Player has fought,
+and **the result agrees with the rating:** at 1.2 the fight was lost twice (the auto fight, Player 547; by hand
+without the opening, Player 548 try 1: the dark wizard's Delayed Blast first, 97 a member) and won with the opening
+the section names (Player 548 try 2, nobody down: Power Word Stun on the dark wizard before his turn, then Delayed
+Blast on the draconians). Without the wizard the row is 6.1. Not reached yet: the vampires (16:A186), the high cleric
+of Hith (16:A3A1), the inquisitor (18:A43A), and the palace's other rows (the closet's liches, room 19 at 27,4, which
+the Player's notes say to avoid; the eggs; Trandamere; the way out). Rebuild: `rm1/pr/rm23/prrm23.py SAVE REF...`
+(prrm22 with any slot letter) and `rm23/nowiz.py SAVE FOES...` (lab).
