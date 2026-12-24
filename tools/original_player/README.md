@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 539 (2026-12-24): memorized and rested in Kristophan; out by the gate; into Hulderfolk Wood
+
+- **Run `player_540` (lab folder `runs/player_540`), 23:59 - 00:12, unattended; stopped at the context line** (saved, not
+  in a fight; slot I = `hulder539_in`, Hulderfolk Wood GEO 7 at 7,5 N). DOSBox pid 1252041 was gone: `start.sh I`, now
+  **pid 1291870** on :96.
+- **Memorized** (`dqc memorize`): SIR Prayer (L3), LUNA Fireball + Death Spell (L3, L6), MOONSHINE Fireball (L3).
+  **Rested free in the Golden Stables' supply closet** (*seen*: 17,2 the sign, then E E E N to 20,1: "A SUPPLY CLOSET ...
+  A SAFE PLACE TO REST"; no 400 steel asked): `dqc rest` 8:15 h, no wanderer. **LUNA scribed Remove Curse** (camp MAGIC,
+  SCRIBE, the row, `s`, EXIT, KEEP; a 7 h rest). MOONSHINE's Power Word Kill: **"YOU CAN NOT SCRIBE THAT SPELL"** (her
+  level; dqsheet lists it anyway: to the Coach). dqsheet SPELLS: only that one left. Saves `kristo539_rested`, `_scribed`.
+- **Out:** 31,15 is the Tenderloin Lodge's door (a room for 2 steel; NO sends the party back to 30,15). **The main gate is
+  20,19** ("THE MAIN GATE ..."); step S: "YOU LEAVE THE CITY OF KRISTOPHAN" (walked to 37,16), step E: "WHERE DO YOU WANT
+  TO GO? CITY STAY LEAVE", LEAVE: the overland at Kristophan (5,4). **No new event with [0105] = 0** in Kristophan or on the
+  overland on the way (*seen*). Saved `over539_kristo` (dqc save needs `e` first on the overland: bar ENCAMP).
+- **The way in (*code*, overland ECL file block 4 A40F; *seen*):** overland place index 3 at **17,7** (the place grid at
+  0x297D: `runs/player_540/ovmap.py`) needs [0072] = 0 and [0106] = 0: "THERE IS A CLEFT IN THE STEEP HILLSIDE HERE. DO YOU
+  ENTER?" YES -> NEW_ECL 26 (file block 13): the tunnel, "THE INVIGORATING SCENT OF FLOWERS ...", the valley, 12 h pass,
+  **"ALL YOUR FOOD AND WATER IS GONE!"** -> GEO 7 at 7,5 N. Route from Kristophan: Right x8, PgDn (Next) x3; **no
+  wanderer** (a farmer). Block 13's rest handler is where the voice (Elea) teaches the Hulder words.
+- No fights this run. No difference from the original; no code change.
+- Next: Hulderfolk Wood per the cluebook (rest to hear the words; the spring 3; the banquet meadow 4: GEBENE; the Mother of
+  Trees 5); never cut wood, never carry off a child.
+
 ## Player 538 (2026-12-23): out of the Tombs (Selias took the Oracle: scripted); SIR, AXEL, LUNA trained
 
 - **Run `player_539` (lab folder `runs/player_539`), 23:35 - 23:58, unattended; stopped at the context line** (saved, in
