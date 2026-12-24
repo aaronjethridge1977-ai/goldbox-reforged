@@ -65,7 +65,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
 12. **Every set fight gets a written plan from a fresh planner** (`docs/strategy/fight-plan.md`): name the strategy
     (doctrine.md section S) and its round-1 condition; missed, restart.
 13. **Haste only when stuck,** as a named change (it ages). No Lightning Bolt where it can bounce onto us.
-14. **No deaths kept** (reload). **We don't stay stuck:** a minor fight that beats the plan twice is passed by save
+14. **No deaths kept** (reload); **except** a poison death cured in the fight by Neutralize or Slow Poison: it costs no CON, the fight goes on and the win stands (Jeremy 2026-12-14 19:35). **We don't stay stuck:** a minor fight that beats the plan twice is passed by save
     edit (done flag set, **its XP added by edit** (card 17), bytes recorded); a major one goes to the Lead with the field, the
     foes' records and the plan tried, and Jeremy may play it.
 15. **Investigate before retrying:** after a loss, record what actually hit us (each enemy turn's text) before the
@@ -86,7 +86,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     **Too many skips in a row: warn and wait** (Jeremy, 2026-12-19): if **two stuck fights in a row** are passed by save
     edit (no set fight won between them, the progress log's `edit` lines show it), stop before the next set fight and post
     to the Lead: the two fights, their defeat reports, and what may be wrong underneath (the party's level, gear,
-    spells, the method). Wait for the answer; don't play on. Skipping is for a bad fight, not a weak party.
+    spells, the method), then **press on** (Jeremy 2026-12-23 13:11: no waiting; skip if need be). Skipping is for a bad fight, not a weak party.
 18. **Avoid random fights when possible** (Jeremy 2026-12-23 21:27, after the Tombs camps). Before camping in an area, read the
     cluebook's **Resting** and **Wandering Monsters** lines for it and camp only where it says rest is safe (the Tombs:
     only the main hall). **An interrupted rest: don't camp there again**; go to the safe square, the inn or the
@@ -100,3 +100,17 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     (or a full-auto loop: fighters on the nearest foe, mages Magic Missile / Fireball by default); step in by hand
     only if a member drops low; a death = reload from that save. **Set fights stay by hand** (never QUICK there). The
     DQK doctrine's "Never QUICK" means set fights.
+20. **Standing rules found missing by the rules audit** (Coach 41, `docs/strategy/rules-audit.md`; Lead 2026-12-23 23:33):
+    - **PR under the game's line: raise it first** (Jeremy 2026-12-23 17:26): levels, better gear, buffs that cancel a
+      weakness, before the try (`dqrace.py pr`, `docs/strategy/darkqueen-pr.md`).
+    - **Reorder the party** (fighters front, casters behind) before a fight that opens in contact (Jeremy 2026-12-03).
+    - **An unavoidable fight: start it at once** (the party starts at range; Jeremy 2026-12-06).
+    - **Reroll by reload** is allowed when an encounter's size is bad (Jeremy 2026-12-06).
+    - **The 15-round no-blow ending is never a tactic or a win** (Jeremy 2026-12-04).
+    - **A member down ends the trip:** heal at once (camp heal, the inn) before walking on (Jeremy 2026-11-29).
+    - **NPCs:** keep story NPCs alive when practical; no long replays for one; scripted deaths aren't reloaded; take
+      the story choice that saves allies (Jeremy 2026-12-21).
+    - **Every magic-user learns every spell** where possible (scribe into both books, buy twice); the loadout still
+      follows the fight (Jeremy 2026-12-16).
+    - **By edit:** loot left behind when packs are full (2026-12-12); XP wasted over the training cap by our mistake
+      (2026-12-14); a skip's XP (card 17).

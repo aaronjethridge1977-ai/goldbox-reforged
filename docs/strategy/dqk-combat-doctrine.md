@@ -41,7 +41,7 @@ live there and in `darkqueen-fight-plans.md` (its foe table); this page stays on
 - **Beholders:** immune to spells; rays (FEAR every round, CAUSE SERIOUS, DEATH, FLESH TO STONE, DISINTEGRATE) reach
   ~9-10, as far as a bow: **range doesn't protect; only being out of its sight does.** Weapons only; fighters on it,
   everyone else out of its line. It closes to melee by round ~5. No Remove Fear in DQK: Dispel Magic is the only cure.
-  Two lost tries -> pass by edit (L7, L9 were).
+  **One loss** -> pass by edit (card 17, Jeremy 2026-12-23 13:56; L7, L9 were passed after two).
 - **Gorgons:** petrifying breath; take spells: MM (23-34 a cast vs 36 HP), Hold Monsters; then missiles/blows on the held.
 - **Purple worms:** swallow, poison sting; no magic defence: Hold Monsters, then gang.
 - **Otyughs (greater):** many blows, disease; large (2x2): Fireball, Cone, Hold Monsters, gang.
