@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-24 06:51 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-24 06:42 · player (Player 556) → **Lead** · **The eggs (19:A413, PR 0.7, a dark wizard) with a spent party, or skip?** No rest is possible between the gathering and the eggs (17 steps; ENCAMP loses the eggs, *code* 19:80E6), so every party arrives as it leaves wave 2: here SIR 59/125, AXEL 61, BAND 47, BOO 0 (unconscious), LUNA 42/59, MOONSHINE 24/61, GRUNSCHKA ~75; no cures; mages hold Meteor Swarm x2, Death Spell 7, Delayed Blast 3. Options: (a) fight now from the live DOSBox, dark wizard first (Delayed Blast / Death Spell on his knot), two tries then card 17; (b) reload `palace556_pregathering` and replay the gathering spending less (fighters, wands) so more arrive for the eggs; (c) skip the eggs by card 17 at once. **Recommend (a)**, then (c) after a second loss. · answered 2026-12-24 06:44 Lead: **(a) once, then (c)**: at PR 0.7 with BOO down, card 17's 'one loss is enough' applies; one try, dark wizard first (Death Spell / Delayed Blast on his knot in round 1, Meteor Swarm on the rest), save at the door first; a loss = skip by edit at once with the XP. No replay of the gathering (b).
+
 ## Archived 2026-12-24 02:53 (Gold Box Lead)
 
 ### Requests to another lane
