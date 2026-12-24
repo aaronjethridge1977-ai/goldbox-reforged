@@ -634,7 +634,7 @@ Files not listed: whoever needs them asks here first.
 ## Requests to another lane
 
 
-- 2026-12-24 10:09 · P247 · desk → combat · **Silver Blades: Death Spell seems to do nothing in ours.** Test it against the rebuild's rule and DOSBox (the original killed driders and medusae, Player 142/161). · open
+- 2026-12-24 10:09 · P247 · desk → combat · **Silver Blades: Death Spell seems to do nothing in ours.** Test it against the rebuild's rule and DOSBox (the original killed driders and medusae, Player 142/161). Replay Jeremy's recordings: his PC, .lab/jeremy-recordings/p247/ (095648, 104611). · open
 - 2026-12-24 09:46 · P246 · desk → main · **Silver Blades: quick save then quick load:** the mini-map shows walls from somewhere else, not the party's square (69,43 S); before the save it was right. The first step corrects it. · open
 - 2026-12-24 09:10 · P245 · desk → combat · **Silver Blades: umber hulks never confuse.** Ours has only the medusa's gaze for Silver; check the hulk's powers (records, rebuild) and DOSBox before building. · open
 
