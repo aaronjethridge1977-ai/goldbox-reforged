@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 535 (2026-12-23): T49 the coffin won (try 2); the fourth Oracle piece (52); 53's door saved
+
+- **Run `player_535`, 22:42 - 23:00, unattended; stopped at the context line** (not in a fight; door save J at 18,8 W).
+- **T49 try 2, won with nobody drained** (log `runs/player_535/t49b.log`): Prayer (BOO), Bless and PfE on BAND (BAND)
+  cast **in camp** at 14,10 before the step: still on in round 1. LUNA acted first: **Delayed Blast at 24,10** (16 foes,
+  no member within r² 12): all spectres and wraiths and 2 vampire thieves down. MOONSHINE's MM had no line to the last
+  thief (21,9): aborted (the MM is lost); it came to SIR (missed); MOONSHINE + LUNA MMs (20 + 33) and SELIAS's spear
+  killed it. BOO's TURN did nothing this time. The 4 skeleton warriors fell to blows (half damage from swords). 7506 XP
+  each; treasure 15 gems taken (3 plain long swords and 36 steel left). Saved `tombs535_t49won` (I).
+- **The coffin's secret door:** SEARCH on at 14,10, a step N moved the party to 14,9 (10 minutes); SEARCH off.
+- **52, the fourth Oracle piece** (13,3, the statue room; the square's own event is 70): SEARCH on, **LOOK**: "AMID THE
+  RUBBLE OF THE DESTROYED WALL, YOU FIND A TINY PIECE OF A STATUE ... THE FOURTH PIECE, THE VOICE WARNS OF NEW ENEMIES"
+  (journal 8). Saved `tombs535_piece4` (I).
+- **Wanderer:** 3 purple worms at 17,6 on the walk back (two Fireballs at 25,15: all dead, nobody hurt; 2682 XP). Saved
+  `tombs535_worms` (I). The party gate refused the Fireball (spells spent in T49): 4 lines waived in `waivers.tsv`.
+- **The rest square 15,10 is reached only through 18,9 (74, fight 53)** from the north part (`dqw route 15 10 --avoid
+  18,9`: NO ROUTE). So 53 is fought on the spells left: LUNA DBF 1, Fireball 2, MM 5; MOONSHINE DBF 1, Fireball 3, MM 4;
+  clerics nearly full (BOO 78/93). **Door save slot J = `tombs535_53door`** (18,8 W; a step S is 18,9).
+- DOSBox :96 **pid 1010699** (at 18,8 W, walking menu). No difference from the original; no code change.
+- Next: 53 (camp buffs Prayer / Bless / PfE at 18,8, step S; DBF / Fireball on the knot, MMs on the vampires, TURN as
+  a trial); then rest at 15,10 (75), then the Oracle's last piece / the way out.
+
 ## Player 534 (2026-12-23): the way into the centre found (the GOLD key door, a teleporter); T49 the coffin lost once (a drain)
 
 - **Run `player_535`, 22:26 - 22:40, unattended; stopped at the context line** (reloaded to the coffin door, not in a fight).
