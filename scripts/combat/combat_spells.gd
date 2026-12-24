@@ -2370,8 +2370,11 @@ func _effects(i: int, id: int, targets: Array, dur: int, lvl: int, saved: Dictio
 			continue
 		if effect > 0:
 			_add_spell_effect(t, effect, id, d, lvl)
-			if effect == SpellCaster.SPIRITUAL_HAMMER:
-				SpellCaster._hammer_on(t)      # its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81)
+			if effect == SpellCaster.SPIRITUAL_HAMMER and SpellCaster._hammer_on(t):
+				# its handler (GAME.OVR 0xF420) makes the hammer item (main chat 81) and says so: "<name>" / "GAINS AN
+				# ITEM" (main 296's request: Talonius' Pool v1.3, Curse and Silver EffSpiritualHammer, read only; seen
+				# in camp in DOSBox, main 296 st296/op/t16, h2, i1). Combat 220.
+				c.message.emit("%s GAINS AN ITEM" % t.name)
 		if words != "":
 			c.message.emit("%s %s" % [t.name, words])
 

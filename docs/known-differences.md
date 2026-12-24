@@ -21,7 +21,7 @@ Every lane adds its own lines. Main keeps the file tidy for the release.
 
 ## Display
 
-- Spiritual Hammer in a fight (every game): the original's effect handler says "<name>" / "GAINS AN ITEM" (and pauses) when it makes the hammer, at the cast and at a round's end that remakes a thrown one (Talonius' Pool v1.3, Curse, Silver Blades EffSpiritualHammer, read only); ours says nothing there. Camp's line built and seen (main chat 296, docs/silver-blades-changes.md section 50). Display; any fight with the spell (main path); handed to Combat (board, main 296).
+- Spiritual Hammer in a fight (every game): **built (Combat 220), not yet seen in a DOSBox fight**: ours now says "<name> GAINS AN ITEM" when the handler makes the hammer, at the cast and at a round's end that remakes a thrown one (Talonius' Pool v1.3, Curse, Silver Blades EffSpiritualHammer, read only; camp's line seen, main chat 296). The line's place and pause as ours' other combat messages until a fight with a hammer cleric is compared. Display; main path.
 
 ## Text timing
 

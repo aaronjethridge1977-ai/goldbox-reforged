@@ -399,8 +399,8 @@ func _end_round() -> void:
 	# in the hold before draw 2390); next round, draw 2749, it picked from 4 in hammer reach (ours from 2 with its flail)
 	# and rolled a d4 for damage at 2751 (Combat Chat 152).
 	for f in combatants:
-		if (f.who as PartyMember).has_affect(SpellCaster.SPIRITUAL_HAMMER):
-			SpellCaster._hammer_on(f.who)
+		if (f.who as PartyMember).has_affect(SpellCaster.SPIRITUAL_HAMMER) and SpellCaster._hammer_on(f.who):
+			message.emit("%s GAINS AN ITEM" % f.who.name)   # the remade hammer, said as at the cast (Combat 220)
 	# A charm's handler runs at each round's end too (Curse: Talonius' Curse effhndlr.pas EffCharm, read only, every
 	# call but the removal sets the fight's one morale value to 100), so a charmed figure on the field leaves 100 for
 	# the next step roll (_step_morale; Pool has no step roll, so this reads nowhere there). Combat Chat 118.
