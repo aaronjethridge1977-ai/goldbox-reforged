@@ -113,7 +113,7 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 	var visited = extra.get("visited", {})
 	e.map = visited is Dictionary and (visited as Dictionary).size() > 0
 	e.label = String(extra.get("label", ""))
-	_place(e)
+	_place(e, cell)
 	e.ok = true
 	return e
 
@@ -151,7 +151,7 @@ static func read_quick(path: String) -> Dictionary:
 	var visited = cfg.get_value("qol", "visited", {})
 	e.map = visited is Dictionary and (visited as Dictionary).size() > 0
 	e.label = String(cfg.get_value("qol", "label", ""))
-	_place(e)
+	_place(e, b)
 	e.ok = true
 	return e
 
@@ -204,13 +204,14 @@ static func _member(rec: PackedByteArray) -> Dictionary:
 	return {"name": m.name, "class": m.char_class, "hp": m.hp, "hp_max": m.hp_max, "status": m.status_name()}
 
 
-static func _place(e: Dictionary) -> void:
+## `read`: the save's script cell by its address (an areas.json entry's "levels", P239).
+static func _place(e: Dictionary, read: Callable = Callable()) -> void:
 	e.facing_text = FACING[e.facing]
 	if not e.started:
 		e.area = "PARTY MENU"    # saved before the adventure started
 	elif e.block < 0:
 		e.area = "AREA %d:?" % e.set
 	else:
-		var a := AreaNames.lookup(e.set, e.block)
+		var a := AreaNames.lookup(e.set, e.block, "", Vector2i(-1, -1), read)
 		e.area = String(a.name).to_upper() if a.size() > 0 else "AREA %d:%d" % [e.set, e.block]
 		e.area_confirmed = bool(a.get("confirmed", false))
