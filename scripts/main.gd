@@ -296,7 +296,8 @@ func _ready() -> void:
 	_automap.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_automap.gate = func() -> bool:
 		_automap.party_rows = _party.size()     # Combat: the mini-map stays below the party list
-		return _screen.visible and _mode == Mode.WALK and not _vm.on_overland and not _off_3d() and _big_pic() < 0 and not (_shop.visible \
+		# not over the lost fight's page (Combat 218: DKK's EVIL ATTACKS wipe, the mini-map's box stayed over THE MONSTERS REJOICE)
+		return _screen.visible and _mode == Mode.WALK and not _lost and not _vm.on_overland and not _off_3d() and _big_pic() < 0 and not (_shop.visible \
 			or _sheet.visible or _combat.visible or _treasure.visible or _camp.visible \
 			or _temple.visible or _party_menu.visible or (_start_menu != null and _start_menu.visible) \
 			or (_ending != null and _ending.visible))
@@ -515,7 +516,10 @@ func _draw_rejoice() -> void:
 		_screen.tile(39, r, 21)
 	for p in [Vector2i(0, 0), Vector2i(39, 0), Vector2i(0, 23), Vector2i(39, 23)]:
 		_screen.tile(p.x, p.y, 20)
-	_screen.text(15, 1, "THE END!", GameScreen.WHITE)
+	# Death Knights (game.json rejoice_title false; Combat 218, DOSBox lab combat218 f/q2, f/s2, two wipes at the bazaar
+	# centre; Talonius' Pools postcbt.pas, read only: the window frame and the message box only): no THE END!.
+	if GameData.game().get("rejoice_title", true):
+		_screen.text(15, 1, "THE END!", GameScreen.WHITE)
 	_screen.text(2, 5, "THE MONSTERS REJOICE FOR THE PARTY", GameScreen.GREEN)
 	_screen.text(2, 6, "HAS BEEN DESTROYED", GameScreen.GREEN)
 	_screen.text(0, 24, "PRESS ANY KEY TO CONTINUE", 13)
