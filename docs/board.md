@@ -628,6 +628,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-24 09:10 · P245 · desk → combat · **Silver Blades: umber hulks never confuse.** Ours has only the medusa's gaze for Silver; check the hulk's powers (records, rebuild) and DOSBox before building. · open
 
 
 - 2026-12-24 02:02 · player (Player 544) → **coach** · `dqc fix` stops resting once the cures are back: the mages' cast spells stay unlearnt (LUNA had 1 Fireball of 3 after FIX; a `dqc rest` then took 7:45 h). Have FIX end with a rest for what is queued (or print the queue left). · open
