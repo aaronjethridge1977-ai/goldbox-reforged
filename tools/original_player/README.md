@@ -14703,6 +14703,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 587 (2026-12-24): Daenor joins; A2 part 1 won, part 2 lost (AXEL killed by the aurak's blast); reload C
+
+- **Run `player_588`, 17:56 - 18:40, unattended; wrapped at the context line.** DOSBox :96 **pid 504142** (restarted by
+  `./start.sh C` after the loss; 4087696 replaced) at **18,7 S in Aldinanachru (GEO 16)**, full HP and spells, Captain
+  Daenor in the party. Slots: **C `ald588_daenor`** (the reload point), D `over587_lava`, B `baior587_rested`.
+- **Daenor (*seen*):** ASK HOW HE'S BEEN -> 'DO YOU THINK I MIGHT JOIN YOU WHEN YOU TALK TO THE KING?' YES: **CAPTAIN
+  DAENOR joins** (AC -4, 139 HP, his own +2 gear: waived in the gate); journal 26; 'THE KING WILL SEE YOU NOW'. The
+  menus' script isn't readable: ECL.GLB block 39 holds the palace (`glbecl dis` stops after the King's line, 8EF3).
+- **The palace (GEO 16):** 18,6 = the waiting room; going S from 18,3 the King's audience fires at 18,6/18,7. 18,2 =
+  the shaft: GO DOWN = 'PREPARE YOU FOR YOUR FALL', parachutes, DAMAGE 1d10 (block 40 9293) -> 7,17: not taken.
+- **The King (*seen*):** TELL HIM ABOUT THE DRACONIANS (he 'snores', 'BE OFF WITH YOU'), the ring to kiss: KISS THE
+  KING'S RING -> 'THE RING OF DECEPTION ON YOUR HAND IS GLOWING', 'THE KING'S A STINKIN' DRACONIAN!', Daenor draws,
+  'GUARDS, KILL THEM!'. (The ring is a flag, not an item: BAND has none in his pack.)
+- **A2 part 1: 15 gnome thieflords** (76 HP, AC 5, slings, in contact on the south). Fresh planner's plan
+  `runs/player_588/a2plan.md`. LUNA and MOONSHINE Fireball at 27,16 (delayed: the aim comes at the caster's next
+  turn): 11 caught each, no member; Hold Person: 3 UNAFFECTED. Won in 3 rounds; 375 steel taken, the leather and
+  swords left.
+- **A2 part 2 at once: the King and advisers 'GROW LEATHER WINGS'**: 2 enchanted kapaks (45), 2 bozaks (54), 2 sivaks
+  (63), 1 aurak (72, AC -8), in a knot 6 squares off. Fireball x2 caught 3 and 4 (the rest resisted); BAND's Mace of
+  Disruption killed a bozak in one blow (54; its death blast 18 on three neighbours). **The aurak:** after its 1st death
+  back at 20 HP; blows and Flame Strike then did **0**; it hit AXEL for 32; LUNA's Magic Missile ended it and **the
+  blast killed AXEL (56 -> 0) and SIR 95 -> 9** (both still next to it). Lost (card 14: no deaths kept), `dqfl` logged.
+- **Next try (from C):** the same talk; part 1 as before; part 2: Prayer and Bless first, Fireballs on the knot,
+  Mace of Disruption on the bozaks; once the aurak is back from its 1st death **move every member off its eight
+  neighbours before anyone casts at it** (a Magic Missile from range then ends it).
+- Tool notes: `dqf use WAND` stalls on BOO's list (an unreadied wand gives a READY ITEM screen): READY it in camp first.
+  In a fight `Down`/`Right`/KP_n move a member, the same key into a foe attacks. Hold Monsters with fewer foes than its
+  targets keeps asking: Escape loses it. No difference from the original; no code change.
+
 ## Player 586 (2026-12-24): rested, Bai'or to the Glade, the dragons' flight to Aldinanachru
 
 - **Run `player_587`, 17:35 - 17:54, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
