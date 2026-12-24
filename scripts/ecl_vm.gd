@@ -1920,6 +1920,7 @@ func _award_experience(a: Array) -> void:
 				classes += 1
 		if classes > 0 and pm.raw.size() > 0x10D and pm.raw[0x10D] != 0:
 			pm.experience += total / classes
+			LevelFlag.refresh(pm)     # Death Knights: the can-level-up byte set again (Pools eclvm.pas)
 	var msg := "Congratulations the party gains experience!" if whole or who.is_empty() \
 			else "Congratulations %s gains experience!" % (who[0] as PartyMember).name
 	if msg_log != null:
