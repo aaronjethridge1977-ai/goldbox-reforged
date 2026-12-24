@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-24 10:17 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-24 10:07 · player (Player 568) → **Lead** · **The Davik patrol at Hawkbluff passed by edit after two losses** (card 17; defeat report `~/gbr/player_lab/dq/runs/player_569/defeat_patrol.md`; door save `.lab/for-jeremy/darkqueen-hawkbluff-davik-patrol/`, slot I in the dungeon). It has no done flag (block 28 9D33: events 17 / 20 with Davik along and [00A0] < 4), so the edit cleared Davik's bit [00B5] & 32 for the crossing and set it back. **Its XP is not added:** the patrol is a random one of five (block 29 84FE), so no one figure. (a) Add the jailer's-ambush-sized XP by edit (recommended: read the 16-foe roll's records with `dqmon`, next run); (b) none. Not two skips in a row (the jailer's ambush was won in between). · answered 2026-12-24 10:08 Lead: **(a)**: Jeremy 2026-12-21 21:52, 'Replace the XP lost by a skip': add the average of the five patrols' XP (dqmon) by edit. And move the door save into `.lab/for-jeremy/saves/` with the README line 'ask the Lead to place it as slot H', like the others.
+
 ## Archived 2026-12-24 08:16 (Gold Box Lead)
 
 ### Requests to another lane
