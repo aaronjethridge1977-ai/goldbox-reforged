@@ -1711,6 +1711,9 @@ func _resolve_spell(i: int, id: int, targets: Array[int]) -> void:
 	if id == int(GameData.game().get("disintegrate_id", -1)):
 		disintegrate(i, id, targets)
 		return
+	if id == int((GameData.game().get("death_spell", {}) as Dictionary).get("id", -1)):
+		death_spell(targets)
+		return
 	if id == int(GameData.game().get("fire_shield_id", -1)):
 		# Curse's Fire Shield (game.json fire_shield_id; Talonius' Curse magic.pas SpellFireShield, read only; DOSBox:
 		# Combat Chat 117's tr117a, Yulash's troops, draw 875: the ZHENTRIM MAGE's d10 at OVR:32C18 after its item
@@ -2270,6 +2273,49 @@ func disintegrate(i: int, id: int, targets: Array) -> void:
 		c.roll(1, 100, "%s resists" % tm.name)
 	if not save(tm, 4, 0, c.combatants[i].who):
 		c._ray_kill(j, PartyMember.STATUS_DEAD, "DISINTEGRATES")
+
+
+## Silver Blades' Death Spell (game.json death_spell; P247, Combat 222; Talonius' Silver Blades magic.pas
+## SpellDeathSpell, read only): one budget of 4d20 x 2 is spent on the area's figures in the list's order (the 3 x 3
+## round the aim, area 9), each costing by its record's highest level (death_spell level_at, 0xEE): 0 1, 1 2, 2-3 8,
+## 4-5 16, 6 16 up to 51 maximum hit points (hp_at, 0x70) else 20, 7-8 20, above 162. A figure the budget still covers
+## and whose record lacks the immunity bit (immune: [offset, mask], targetFlags 0x15E bit 3) DROPS DEAD (KillCreature:
+## no save, no magic resistance); any other is skipped and the budget goes on to the next. Ours before: the table's
+## effect (none), nothing happened (Jeremy's drider fight).
+func death_spell(targets: Array) -> void:
+	var ds: Dictionary = GameData.game().get("death_spell", {})
+	var budget := c.roll(4, 20, "death spell") * 2
+	var immune: Array = ds.get("immune", [350, 8])
+	for j in targets:
+		var t: PartyMember = c.combatants[j].who
+		var g: PackedByteArray = t.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray())
+		var at := int(ds.get("level_at", 0xEE))
+		var top := 0
+		if g.size() > at:
+			top = g[at] - 256 if g[at] > 127 else g[at]
+		else:
+			for k in 8:
+				top = maxi(top, t.level_in(k))
+		var hp_at := int(ds.get("hp_at", 0x70))
+		var hp_max: int = g[hp_at] if g.size() > hp_at else t.hp_max
+		var cost := 162
+		if top <= 0:
+			cost = 1
+		elif top == 1:
+			cost = 2
+		elif top <= 3:
+			cost = 8
+		elif top <= 5:
+			cost = 16
+		elif top == 6:
+			cost = 16 if hp_max <= 51 else 20
+		elif top <= 8:
+			cost = 20
+		var off := int(immune[0])
+		var is_immune := g.size() > off and (g[off] & int(immune[1])) != 0
+		if not is_immune and budget >= cost:
+			budget -= cost
+			c._ray_kill(j, PartyMember.STATUS_DEAD, "DROPS DEAD")
 
 
 const FEEBLE_CLERIC := [0, 8, 12]
