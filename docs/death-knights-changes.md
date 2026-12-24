@@ -520,6 +520,17 @@ ours keeps y 75. The random undead fight's first page (0x8B7B START [7F7A], 2, .
 **Next on the path:** the map of the lands from H (the tower behind; Vingaard's pages after the hiding man; the dragons'
 branch), a .PTY writer, LOAD_WALLS' slots 1-3.
 
+**The map of the lands after the tunnel (Combat 222, lab combat222; the original on :90):** from H, MOVE and four
+Rights and three Ups: pixel-equal step by step (f/b0-c1) until ours met a random A DRAGON PATROL SWOOPS DOWN (c2: the
+dice). **Esc in the map's move mode takes a step at the heading** (f/e0, e1: heading 0 at 6,6, Esc, MOVE ENCAMP at
+6,5; the second look, combat221 f/p50, p60: after the tunnel the mark a row down, 2,8 to 2,9, and the clock 12 hours on,
+slot H's 01:26). Talonius' Pools explore.pas MapMainMenu ends its loop on any extended key in move mode, Esc too, and
+ResolveMovement then takes MovePartyWilderness's step; E leaves with none. **The heading is the party's facing**
+(Pools' one mapState.facing; the original's [4BEA] 4 after the tunnel's 6,15 S): ours kept the last map step's (0) and
+the Esc step went north, refused. Built: overland_walk escape_steps, heading_is_facing (main.gd _move_menu_key,
+_sync_position_to_vm, _kov_step: a map arrow turns the party too); ours' p60 now pixel-equal. So the "mark a row up"
+of Combat 221 was this step, not a stale mark. Still open: the list kept as DAMAGE drew it after a script's exit.
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
