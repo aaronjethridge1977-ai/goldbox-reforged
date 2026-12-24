@@ -235,7 +235,7 @@ that byte only). In play (rm1, the L10 door, slot J with byte 0x26 edited): the 
 (the CHROMATIC DRAGN body's 255 would be 318 at Adept, 382 at Champion: a byte in the rebuild; not modelled), and the PoD
 rebuild's party to-hit shift by level (+2 at Novice to -2 at Champion; 0 at Veteran; DQK's not read).
 
-**TURN seen** (the second look the Lead asked for): Player 533's circlet fight (`~/gbr/player_lab/dq/runs/player_533/t79.log`,
+**TURN seen** (the second look the Lead asked for): Player 532's circlet fight (its log sits in player_533's folder) (`~/gbr/player_lab/dq/runs/player_533/t79.log`,
 21:39-21:40, 27:996E: a lich, 4 vampire mages, 5 ghasts, 6 zombies; BAND and BOO clerics 15, the table's last column).
 **BOO's TURN** (21:39:15): no lich, no vampire mage, then all 5 ghasts and 1 zombie *destroyed* (status GONE), 5 zombies
 left: the routine's shape for a roll under 10 (the lich fails and sets the count, 1d12 = 6; the cap drops to the ghasts,
