@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 561 (2026-12-24): P20 the crazed cleric won in round 1; the mace of disruption taken
+
+- **Run `player_562`, 07:50 - 07:58, unattended; stopped at the context line after the win.** DOSBox :96 **pid
+  2687261**, at **9,17 facing N (block 9, the dungeon)**. Slot I = **`palace562_cleric_won`**; slot J =
+  `palace562_cleric_door` (9,18 N).
+- **Where P20 is (*code*, b19 + b20 read with `glbecl.py dis ... --pools`):** b19's on-move ON_GOTO [009B] takes the
+  event id as its index (36 = the gong A536). **Event 34 (A569)** runs only on levels whose byte in b19's table ACC4
+  is 1, then compares **[0034] (the x the stair code also writes) with 9**: x < 9 "THE MAGE'S ROOM IS EMPTY", **x = 9
+  the cleric** ([0158] bit 128 clear -> [0125] = 7 -> b20 98A8, which sets bit 128 first: once only), x > 9 a mage
+  scene ([0159] bit 128, [0125] = 13). In the dungeon map event 34 is at 7,17 / **9,17** / 12,17. Route from 3,24:
+  `dqw go 9 18` (over the egg room 7,21: text only, the gathering done), then N.
+- **The fight (plan `runs/player_562/plan_cleric.md`, fresh planner, S5 Head first; round-1 condition: dead or <= 25
+  HP, nobody down):** one THENOL PRIEST (cleric 19, 56 HP, AC 5; Destruction, Slay Living, Harm, Blade Barrier, Hold
+  Person, Silence; born Bless, Prayer, Prot from Good, resists fire and cold), at 27,12 in contact with SIR, AXEL,
+  BAND. MOONSHINE MM 27, SIR missed, LUNA MM 26 (3 left), BOO delayed (not in contact), **BAND's two blows killed it
+  before its first turn.** Party gate: Grunschka's level line (XP changed) and her axe/mace lines waived (reasons in
+  waivers.tsv). Logged `fights.tsv` (set palace, PR 635, 1 try, won, 4 min).
+- **Treasure:** MACE, SCALE MAIL, SHIELD, MACE. SIR's TAKE did nothing (no message: a full pack?); Down x3 on VIEW TAKE
+  POOL lit BOO, who took both maces: `dqitem.py list` shows **item 15, id 148 MACE (MACE OF DISRUPTION), unidentified,
+  bonus 1**; item 14 the priest's plain MACE (drop it). Scale mail and shield left.
+- **Next:** P22 the clerics before Trandamere (the ring of fire resistance): its square not found yet (b21 is the
+  gathering, done; the cluebook's palace key isn't in the lab's `notes/`: look in b15-b18 and the other ECL blocks for a
+  TREASURE with the ring, or the Strategist's notes). P21 / P23 optional.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 560 (2026-12-24): the gong's dragons won (1 try, 2 rounds); the gong ruined; rested
 
 - **Run `player_561`, 07:31 - 07:50, unattended; stopped at the context line after the win.** DOSBox :96 **pid
