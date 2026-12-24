@@ -612,6 +612,14 @@ static func _known_list() -> Vector2i:
 ## The highest spell level a caster can hold slots at: 3 (Pool), 5 in a game whose record keeps five (Curse's
 ## training slot_levels; main chat 205: P169's film, TOMAS's CAN MEMORIZE 6 6 3 2 1).
 func top_level() -> int:
+	if _wiz_slots():
+		# Death Knights: the highest level the member's .WIZ holds a cleric or magic-user slot at (Combat 217).
+		var top := 1
+		for c in 2:
+			for l in range(1, 9):
+				if slots(c, l) > 0:
+					top = maxi(top, l)
+		return top
 	var ss: Dictionary = GameData.game().get("spell_slots", {})
 	if not ss.is_empty():
 		return int(ss.get("levels", 3))
@@ -625,6 +633,17 @@ func top_level() -> int:
 func slots(spell_class: int, level: int) -> int:
 	if spell_class < 0 or spell_class > 1 or level < 1:
 		return 0
+	if _wiz_slots():
+		# Death Knights keeps the slot counts in the member's .WIZ (game.json spells_file slots_at, slots_stride,
+		# slot_lists: four lists of eight from 0xBC, the cleric's the first, the magic-user's the fourth; Combat 211,
+		# the Coach's B: BAND AIDA's cleric 5 5 4 3, MOONSHINE's magic-user at 0xD4 4 3 2 1; camp_fix.gd reads the
+		# same). Combat 217: before, the record's Pool slots (none), so camp MEMORIZE opened nothing.
+		var sf: Dictionary = GameData.game().get("spells_file", {})
+		var w: PackedByteArray = get_meta("spells_file", PackedByteArray())
+		var stride := int(sf.get("slots_stride", 8))
+		var at := String(sf.slots_at).hex_to_int() + int((sf.get("slot_lists", [0, 3]) as Array)[spell_class]) * stride \
+				+ level - 1
+		return w[at] if level <= stride and at < w.size() else 0
 	if level <= 3:
 		return int(spell_slots[spell_class][level - 1]) if spell_class < spell_slots.size() else 0
 	if level > top_level():
@@ -636,6 +655,11 @@ func slots(spell_class: int, level: int) -> int:
 		# Silver Blades: its own lists (game.json spell_slots; Combat 158, NESSA's record in main 257's bundle save).
 		at = String(ss.at).hex_to_int() + int(ss.lists[spell_class]) * int(ss.list_size) + level - 1
 	return g[at] if at < g.size() else 0
+
+
+## Death Knights: the slot counts are the .WIZ's (game.json spells_file slots_at) for a member that has the file.
+func _wiz_slots() -> bool:
+	return GameData.game().get("spells_file", {}).has("slots_at") and has_meta("spells_file")
 
 
 ## How many spells the record holds: Pool's 21, Curse's 84 (RecordMap's packed list).

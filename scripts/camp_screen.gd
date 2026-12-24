@@ -864,7 +864,10 @@ func _draw_list() -> void:
 				else:
 					counts.append(" ")
 			if any:
-				_scr.text(1, r, "%s %s" % ["    CLERIC SPELLS:" if c == 0 else "MAGIC-USER SPELLS:", "  ".join(counts).strip_edges(false, true)], GameScreen.GREEN)
+				# Death Knights' labels (game.json menus memorize_count_labels; START.EXE 0xE466 / 0xE4A2, twelve
+				# characters: "    Cleric :", "Magic-User :"; DOSBox lab combat216 f/N0, f/R0: "    CLERIC : 0  2  1  0").
+				var labels: Array = GameData.game().get("menus", {}).get("memorize_count_labels", ["    CLERIC SPELLS:", "MAGIC-USER SPELLS:"])
+				_scr.text(1, r, "%s %s" % [labels[c], "  ".join(counts).strip_edges(false, true)], GameScreen.GREEN)
 				r += 1
 	_draw_lines()
 	match _mode:
@@ -872,7 +875,9 @@ func _draw_list() -> void:
 			if _row24 != "":
 				_scr.text(0, 24, _row24, GameScreen.WHITE)
 			else:
-				_labelled("CHOOSE SPELL:", _list_menu(), 14)
+				# Death Knights' menu right after the colon (game.json menus choose_spell_col 13; DOSBox lab combat216
+				# f/N0, f/R0: CHOOSE SPELL:MEMORIZE).
+				_labelled("CHOOSE SPELL:", _list_menu(), int(GameData.game().get("menus", {}).get("choose_spell_col", 14)))
 		"ask":
 			_scr.text(0, 24, "LOSE IT?", MAGENTA)
 			_scr.menu_line(24, YES_NO, 9, EclVM.menu_lit(YES_NO.size()))
