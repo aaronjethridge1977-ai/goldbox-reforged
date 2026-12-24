@@ -418,11 +418,11 @@ counts in `x[00C0]`/`x[00C1]`), the draconian mob (20:A074: bozaks and sivaks `x
 | New Aurim | the city gate guards ("motion for you to come over"), on ATTACK | 16:8D7C | THENOL WARRIOR x12, THENOL PRIEST x5, THENOL WIZARD x3 | 1987 | 1095 | **0.3** | 0.3 | 1709 of 1987 | optional (TALK / ATTACK / IGNORE) |
 | New Aurim | the guards at the table (you attack them) | 16:8FBE | THENOL WARLORD x3, THENOL WARRIOR x5, SKEL WARRIOR x10, THENOL WIZARD x2 | 1696 | 1104 | **0.4** | 0.4 | 1343 of 1696 | optional |
 | New Aurim | the bones arise ("arise and defend!") | 16:930E | SKEL WARRIOR x12, THENOL WARLORD x1 | 391 | 858 | **4.8** | 5.9 | 179 of 391 | |
-| New Aurim | vampires ("feed upon them, my comrades!") | 16:A186 | VAMPIRE x5, VAMPIRE CLERIC x6, VAMPIRE MAGE x4 | 512 | 606 | **1.4** | 1.4 | 92 of 512 | |
+| New Aurim | vampires ("feed upon them, my comrades!") | 16:A186 | VAMPIRE x5, VAMPIRE THIEF x3, VAMPIRE CLERIC x6, VAMPIRE MAGE x4 (after TURN: the thieves gone) | 512 | 606 | **1.4** | 1.4 | 92 of 512 | |
 | New Aurim | the junior priest of Hith: fanatics | 16:A27B | THENOL PRIEST x1, THENOL FANATIC x5 | 100 | 679 | **46.2** | 37.7 | 45 of 100 | |
 | New Aurim | the high cleric of Hith ("defend yourselves against unbelievers") | 16:A3A1 | THENOL FANATIC x15, THENOL WARRIOR x1, THENOL PRIEST x2, THENOL WIZARD x5 | 2248 | 1014 | **0.2** | 0.2 | 1988 of 2248 | |
 | New Aurim | N18 the special blessing (a priest at black mass) | 17:8E11 | SKEL WARRIOR x9, THENOL PRIEST x1 | 294 | 737 | **6.3** | 7.9 | 71 of 294 | |
-| New Aurim | the black mass ("I sense goodness") | 17:9018 | SKEL WARRIOR x9, THENOL PRIEST x1 | 294 | 737 | **6.3** | 7.9 | 71 of 294 | |
+| New Aurim | the black mass ("I sense goodness") | 17:9018 | SKEL WARRIOR x9, ZOMBIE x5, MUMMY x2, THENOL PRIEST x1 (after TURN: the zombies and mummies gone) | 294 | 737 | **6.3** | 7.9 | 71 of 294 | |
 | New Aurim | the ancient human ("induct these fools") | 17:9134 | THENOL FANATIC x14, THENOL WARLORD x3, THENOL PRIEST x8, THENOL WIZARD x4 | 2427 | 1129 | **0.2** | 0.2 | 2169 of 2427 | |
 | New Aurim | the Hith temple inquisitors | 17:92EF | THENOL FANATIC x4, THENOL WARRIOR x5, THENOL PRIEST x3, ENCHANTED SIVAK x1 | 353 | 924 | **6.8** | 5.5 | 259 of 353 | |
 | New Aurim | the barracks ("rebels! to arms!") | 17:97D7 | THENOL WARLORD x6, THENOL WARRIOR x8, THENOL WIZARD x3, THENOL PRIEST x3 | 2163 | 1172 | **0.3** | 0.3 | 1799 of 2163 | optional (you attack) |
@@ -433,13 +433,13 @@ counts in `x[00C0]`/`x[00C1]`), the draconian mob (20:A074: bozaks and sivaks `x
 | Palace | black puddings ("something moves in the gloom") | 19:97DA | BLACK PUDDING x7 | 139 | 639 | **21.2** | 17.7 | 20 of 139 | |
 | Palace | greater otyughs | 19:981B | GREATER OTYUGH x12 | 504 | 933 | **3.4** | 2.5 | 327 of 504 | |
 | Palace | death dragons return to their lair | 19:98BE | DEATH DRAGON x3 | 1058 | 1886 | **3.2** | 1.6 | 236 of 1058 | |
-| Palace | skeletons burst out of the closet (two liches) | 19:9969 | SKEL WARRIOR x8, LICH x2, VAMPIRE THIEF x2 | 935 | 692 | **0.5** | 0.6 | 234 of 935 | |
+| Palace | skeletons burst out of the closet (two liches) | 19:9969 | SKEL WARRIOR x8, SPECTRE x4, LICH x2, VAMPIRE THIEF x2 (after TURN: the spectres gone) | 935 | 692 | **0.5** | 0.6 | 234 of 935 | |
 | Palace | the eggs: the last draconians, priests, a dark wizard | 19:A413 | SIVAK DRACONIAN x5, ENCHANTED SIVAK x1, AURAK DRACONIAN x2, ENCHANTED KAPAK x2, THENOL PRIEST x3, DARK WIZARD x1 | 940 | 810 | **0.7** | 0.7 | 699 of 940 | |
 | Palace | the gong: dragons come | 20:8892 | BLACK DRAGON x4, GREEN DRAGON x1 | 434 | 675 | **2.4** | 2.0 | 151 of 434 | |
 | Palace | a lone golem with a mallet | 20:89E8 | IRON GOLEM x1 | 42 | 473 | **126.9** | 76.2 | 42 of 42 | optional |
 | Palace | draconians and Thenols ("who do you attack?"), BOTH | 20:8BC5 | AURAK DRACONIAN x2, BOZAK DRACONIAN x3, SIVAK DRACONIAN x1, THENOL WARRIOR x7, THENOL WARLORD x2, THENOL PRIEST x2 | 597 | 1038 | **3.0** | 2.5 | 465 of 597 | draconians under the choice |
 | Palace | the unbelievers (they are alarmed) | 20:9114 | THENOL FANATIC x5, THENOL WARRIOR x3, THENOL PRIEST x1, BLACK ROGUE x2, THENOL WIZARD x1, THENOL WARLORD x2 | 943 | 919 | **0.9** | 0.8 | 760 of 943 | |
-| Palace | the loyalist vampire and the undead ("cannot prevent us from eating you") | 20:942F | MUMMY x2, SKEL WARRIOR x4 | 127 | 538 | **17.9** | 23.3 | 2 of 127 | |
+| Palace | the loyalist vampire and the undead ("cannot prevent us from eating you") | 20:942F | MUMMY x5, VAMPIRE x4, SKEL WARRIOR x4, VAMPIRE CLERIC x1, LICH x1, VAMPIRE MAGE x2 (after TURN: MUMMY x2, SKEL WARRIOR x4) | 127 | 538 | **17.9** | 23.3 | 2 of 127 | |
 | Palace | P20 the crazed cleric ("if Trandamere learns") | 20:99D4 | THENOL PRIEST x1 | 27 | 519 | **368.0** | 263.6 | 0 of 27  -> our round 1 ends this | |
 | Palace | more draconians rush to the attack (after the mob) | 20:A0D5 | ENCHANTED TRAAG x5, ENCHANTED BAAZ x4, BOZAK DRACONIAN x3, ENCHANTED BOZAK x4, ENCHANTED SIVAK x1, ENCHANTED KAPAK x2 | 978 | 955 | **1.0** | 1.0 | 497 of 978 | the second wave after the mob (the mob itself loads its counts from variables: not rated) |
 | Palace | 'Vhlarr magnar!' draconians and a dark wizard | 20:A447 | SIVAK DRACONIAN x6, BOZAK DRACONIAN x4, AURAK DRACONIAN x2, DARK WIZARD x1 | 664 | 695 | **1.1** | 0.9 | 322 of 664 | |
@@ -501,4 +501,35 @@ counts in `x[00C0]`/`x[00C1]`), the draconian mob (20:A074: bozaks and sivaks `x
   front line only, the mages' blasts on the twelve.
 
 **Door saves (under 2) are not made yet:** the party is in Hulderfolk Wood and has never been to New Aurim, so a door
-save would mean playing the Player's next stretch in the lab. On the board to the Lead.
+save would mean playing the Player's next stretch in the lab. On the board to the Lead; answered (a): the four
+reached so far are in the next section.
+
+## Door saves from the Player's saves: four New Aurim rows (Rematch 22)
+
+**The Lead's answer (00:28): (a)**, door saves from the Player's own saves as it reaches the doors, no lab play ahead.
+By Player 545 (`dq/saves/index.tsv`, map block 8 = ECL 16-18) the Player has stood at the doors of **four** of the rows
+under 2, all of them fights you choose, all Thenol wizard rows; it talked or took ORDERS at each and fought none. The
+other rows under 2 (P5 at the palace door, the vampires, the high cleric of Hith, the high temple inquisitor, the
+palace) are not reached yet. The door is read from the ECL (`dq/runs/player_540/ecl/b16.txt`, `b17.txt`) and the
+Player's map (`tools/original_player/README.md`, Players 543-545); each path checked at its menu and its COMBAT.
+
+The party at these saves is the one trained at Kristophan (Player 542: BAND and BOO cleric 16, MOONSHINE mage 15 with
+Meteor Swarm), so its PR is 1188-1270 against 1095-1129 at the Wood; the ratios don't move: the wizards still set them.
+Rebuild: `~/gbr/player_lab/rm1/pr/rm22/prrm22.py SAVE REF...` (lab; Rematch 21's rows).
+
+| Fight (ECL) | The door | Save (the Player's) | Ratio THAC0 10 / own (at the Wood) | Without the wizards | Jeremy's copy |
+|---|---|---|---|---|---|
+| the city gate guards, 16:8D7C | 21,23: "motion for you to come over", **ATTACK** (16:8D2C; only out of uniform, before joining) | `aurim543_gate` (21,24 N, in from the overland) | **0.3** / 0.3 (0.3) | 6.7 | `dq-newaurim-gate` |
+| the table guards, 16:8FBE | 22,23: **ATTACK** (16:8F57, "you attack the guards!") | `aurim543_gate` (one step from 22,23) | **0.5** / 0.5 (0.4) | 5.1 | `dq-newaurim-gate` |
+| the ancient human, 17:9134 | the temple of Hith, 20,16: **SPECIAL BLESS** (17:8CB3: past the black mass to the chamber, 905B) | `aurim544_shop` (17,22 N, full HP and spells) | **0.2** / 0.2 (0.2) | 4.9 | `dq-newaurim-hith-temple` |
+| the barracks guards, 17:97D7 | the guard room 23,7: **ATTACK** (in uniform 17:98A0 TRAIN REST NEWS ATTACK LEAVE; out of it 17:9737) | `aurim544_cells` (20,7 E, the prison, rested) | **0.3** / 0.3 (0.3) | 7.5 | `dq-newaurim-guard-room` |
+
+Jeremy's copies are in `.lab/for-jeremy/saves/<name>/` in the rematch checkout (`SAVGAMH.QSV` / `VAULTH.DAT`, the
+Player's bytes unchanged, and a README: "ask the Lead to place it as slot H"). The opening that ends each is the one
+in Rematch 21's section: the wizards dead in round 1 (40 HP, AC 10: Fireball or Delayed Blast on their squares), Resist
+Fire and Cold, the party spread. The tool's own opening still aims both Meteor Swarms at the warriors (it leaves
+1,715 of 2,018 at the gate).
+
+**A correction to Rematch 21's table:** for the four rows with undead (the vampires 16:A186, the black mass 17:9018,
+the closet 19:9969, the loyalist vampire 20:942F) the Foes column showed what stays after TURN, not the ECL's load; it
+now gives the load with the remainder beside it. The ratios were already after TURN, as the tool rates; unchanged.
