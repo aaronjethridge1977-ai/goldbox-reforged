@@ -111,6 +111,7 @@ var picture_up := false
 var keys_dropped := false
 var pic_loaded := -1
 var figure_kept := false          # Curse: the figure at distance 0 stays a figure (main's DELAY end too)
+var sprite_starts := 0           # SPRITE_STARTs run so far (main: a figure started after a fight stays)
 var sprite_started := false       # a SPRITE_START ran: main closes the AREA map (taken and cleared by main)
 var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
@@ -1693,7 +1694,10 @@ func _damage(a: Array) -> void:
 	# 0x709:0xBF5; chat 43, 5:3's boulders); full boxes before it wait the same way.
 	_damage_left = [text, _box_white]
 	_press_queue = _box_pages
-	_press_queue.append([text, PRESS_TO_CONTINUE, _party_snap(), _box_white, _box_hits] + _page_lit())
+	# Death Knights (Combat 221, rule damage_press_own; DOSBox lab combat221 f/g22, g32: ECL2.49's DAMAGE 5, 2, 6, 0, 55 and
+	# DAMAGE 160, 8, 6, 0, 128 end on PRESS BUTTON OR ENTER TO CONTINUE): the game's own prompt there.
+	var last_press := EclScript.press_text() if EclScript.rule("damage_press_own") else PRESS_TO_CONTINUE
+	_press_queue.append([text, last_press, _party_snap(), _box_white, _box_hits] + _page_lit())
 	_box_pages = []
 	_drawn_snap = []
 	var page: Array = _press_queue.pop_front()
@@ -2134,6 +2138,9 @@ func _exec(ins: Dictionary) -> void:
 			# eclmenu.pas UpdateEclDisplay, read only), so a script's move since the last redraw shows.
 			if gfx_shown or picture_up or sprite_id >= 0:
 				view_redrawn = true
+				# Combat 221 (DOSBox lab combat221 f/g34: ECL2.49 0x8E1E after DAMAGE's hit lines blanked it, PICTURE 78
+				# up): the redraw prints the place line again (UpdateEclDisplay's PrintMiscInfo); ours left it blank.
+				place_blank = []
 			text = ""
 			text_changed = true
 			draw_dirty = true
@@ -2680,6 +2687,7 @@ func _exec(ins: Dictionary) -> void:
 				return
 			sprite_id = _value(a[0])
 			sprite_started = true
+			sprite_starts += 1
 			gfx_shown = true
 			ecl_gfx = true
 			draw_dirty = true

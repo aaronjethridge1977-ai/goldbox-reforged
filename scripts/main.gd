@@ -5307,13 +5307,19 @@ func _on_treasure_closed() -> void:
 	if _treasure._who >= 0 and _treasure._who < _party.size():
 		_vm.selected = _treasure._who
 		_vm.list_lit = _vm.selected
+	var starts := _vm.sprite_starts
 	_vm.end_combat(129 if _fled else (0x80 if _mirror_lost else 0))
 	_fled = false
 	_mirror_lost = false
 	# Main chat 220 (check 870, DOSBox: the Cave of the Dracolich's casks, DO YOU WANT TO TRY FOR ANOTHER? over the 3D
 	# view; ours kept the salamanders' picture): a treasure-only COMBAT ends as a fight, shop or temple does, on the
 	# walking screen (both games' EclCombat, Talonius' rebuilds, read only): the script's picture is gone.
+	# Combat 221 (DOSBox lab combat221 f/g17: Death Knights' ECL2.49 0x896E COMBAT, then SPRITE_START 64, 0, 255, 0 and
+	# SIR GARREN's menu over his figure): a figure the script starts after the fight stays; ours took it down here.
+	var spr := _vm.sprite_id
 	_drop_event_picture()
+	if _vm.sprite_starts != starts:
+		_vm.sprite_id = spr
 	_after_vm()
 	_show()
 
