@@ -1801,6 +1801,36 @@ varies member to member. Ours reads none of the four, so they stay listed. The
 others (walk_hold_ms, placement_map_walls, mirror_stands_up, camp_keeps_square, share_spare_one) still wait on their
 own sightings.
 
+## 49. Four more of Combat 183's 'as Curse' keys: share_spare_one and walk_hold_ms seen, placement_map_walls and mirror_stands_up inert (main chat 295, 2026-12-23)
+
+Lab `data/c295/st295` (README.txt). A poked save copy: save C's GARRET (18/100, cap 4500) given 3770 copper
+(`pokeg.py`; the load recalculated at the load to 4482, `coins.py` on the original's memory), so after his part of a
+share he has 2 of room. The way in: `st264/oboot.sh c`, `k.py m`, `BLK=33 ev52.py st295/sh.txt` (the Well's pouch at
+2,7: 100 gems, two Enters to VIEW TAKE POOL SHARE EXIT), `k.py s`.
+
+1. **share_spare_one true** (*seen*, two looks): 100 gems among six (16 each, 4 over), the first pass in party order.
+   The original gave GARRET his spare at 2 of room (Curse's test: one coin must fit) and the last spare went to TOMAS:
+   GARRET 18, DURGIN, ALWYN, TOMAS 18, NESSA 17, KELVAN 16 (memory, `orig_coins.txt`; his VIEW, the second look:
+   GEMS 18, ENCUMBRANCE 4499, `o_view.png`). Ours (Pool's test: the whole remainder of 4 must fit) passed him over:
+   GARRET 17, NESSA 18 (`ours0`). Talonius' Silver money.pas ShareMoney (read only) has CheckOverload(p, 1).
+   Content: game.json `share_spare_one` true (CoinPile.spare_test); ours then GARRET 18, NESSA 17 (`ours1`).
+2. **walk_hold_ms {step 30, turn 25}** (*seen*, two bursts each; a second boot of save C, `k.py m`, in the Well from
+   6,6 S; `burst.py`, Combat 124's method: keys by XTest, the square and facing at DS:0x89D7 polled every 1 ms): Up
+   every 0.04 s took **4 of 4** steps (0.035-0.041 s apart), every 0.02 s **3 of 4**; Left every 0.02 s **4 of 4**
+   turns (0.019-0.022 s apart). Curse's measures (Combat 124) are the same; Pool's holds (0.3 s, 0.16 s) would take
+   one or two. Content: game.json `walk_hold_ms` as Curse's (main.gd _walk_hold). Pace only.
+3. **placement_map_walls true, content only, inert** (*code*): the key acts only on a fight after a load with no map
+   up (ours' _no_map: a save with the 3D flag 0 in a view_from_flag game). Silver Blades never leaves the 3D view
+   (section 3: no script writes 0x4BE6, every save holds 1), so no sighting can differ; set as Curse's, as
+   deco_from_script (section 47).
+4. **mirror_stands_up true, content only, inert** (*code*): the key acts only with zone 1's mirror flag set (ECL
+   0x6DE6; Talonius' Silver postcbt.pas DetermineCombatResults, read only, mirrorDuel). No Silver script names it
+   (`data/c295/st294/lt/tc5.gd` over ECL1-3, 15,432 instructions: no operand in 0x6DE0-0x6DEF but 1.16's WRITE_MEM to
+   0x6DE2, none in 0x7EE0-0x7EEF; the same scan over Curse finds Hap's lava tube, 5.50, writing 0x6DE6). Set as Curse's.
+
+camp_keeps_square still waits on its own sighting (a script that moves the party without a refresh, then a camp or
+a save).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
