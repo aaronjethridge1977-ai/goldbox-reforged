@@ -14703,6 +14703,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 559 (2026-12-24): [00AA] is never set in the palace (the dragons always come); at the gong's door, buffed
+
+- **Run `player_560`, 07:19 - 07:30, unattended; stopped at the context line before the fight (card 17: no set
+  fight after it).** DOSBox :96 **pid 2687261**, in camp at **5,24 facing W (block 9, the dungeon), two steps from the
+  gong (3,24, event 36)**. Door save **slot J = `palace560_gong_door`** (before the lances, buffs and scroll below).
+- **What sets [00AA] (two looks, Methods 10): nothing in the palace.** *Code:* no write in b15-b21; b19 and b20
+  share their locals [0097]-[00C7] through the copy at [02BD] (b19 A875 before NEW_ECL 35, b20 A704 at its init), so
+  b20's [00AA] is b19's, and b19 has no direct or indirect write to it (its base-offset writes go to [0348], [041F],
+  [02BD] and the restore). WAIT (b20 8979) moves the hour and sets **[00AB]** (the last hour), not [00AA]. *Save:*
+  byte 169 ([00AA], the mapping byte = address - 1, as [00A3] 162 and [015C] 347) is **0 in all 28 palace saves**
+  (547-559). So **CUT CHAIN and DEFACE RUNE always bring the 4 black + green dragons**; WAIT only adds the golem first.
+  The book's "at the turn of the hour" doesn't hold in the original's code.
+- The gong is in the **dungeon** (level 1: b19 A948 prints NEARBY there). Route from 14,0: stair 41 (face S, Up,
+  YES) -> 0,1; `dqw go 4 5`, E through the open post; `dqw go 5 8`, W, YES -> 27,25; `dqw go 5 24` (the 99s pass
+  quietly; 6,25 "FAR AHEAD, A LARGE GONG HANGS IN THE CORNER"). No wanderer.
+- Plan `runs/player_560/plan_gong.md` (fresh planner): S3 Hold and cut, Meteor Swarm + Hold Monsters on the green
+  in round 1, the card line by line. Records (dqmon): black 8 HD 64 HP AC 3 (Stinking Cloud, Mirror Image, MM),
+  green 9 HD 72 HP AC 2 (+ Slow).
+- **Done in camp (live only, not saved):** both **FOOTMAN'S DRAGONLANCEs readied** (two-handed: shield and sword off
+  first; SIR AC -9 -> -5, AXEL -7 -> -4, AXEL damage 1D8+11); BAND's Protection from Evil on LUNA; Minor Globes on
+  LUNA and MOONSHINE ("IS PROTECTED"); **AXEL used the SCROLL OF PROT DRAGON BREATH (READY then USE; the scroll is
+  gone; its message was not read, so whom it covers and how long is unknown)**. Prayer and Bless not cast.
+- **UI notes:** in VIEW ITEMS press one key at a time with waits (`dql Down wait=0.4 ... r wait=1.0`): chained keys
+  dropped, and READY moved the wrong row (SIR's Ring of Free Action went off and back on). A two-handed weapon won't
+  ready while a shield or weapon is readied (no message).
+- **Next:** reload J (the scroll intact) or fight from the live camp (the scroll's effect may run out): the next
+  run decides by the plan; then the lances, buffs, Prayer, Bless, 2 steps W, CUT CHAIN.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 558 (2026-12-24): Player 557's egg-stage edit fixed (4, not 2); rested on the second ring; the gong read
 
 - **Run `player_559`, 07:03 - 07:20, unattended; stopped at the context line.** DOSBox :96 **pid 2687261**
