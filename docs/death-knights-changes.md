@@ -685,8 +685,8 @@ equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' stat
   to the file's end and clears every pointer). Found on the way: the cell 0x4BEA is not the facing (G and H hold 0
   facing W and S; H's load keeps 0), so Esc's step on the map is at the facing (0xC075, which a map arrow sets); DKK
   has no head-portrait cell (0x7EE1 stays 0: ecl.json no_picture_head); PartyMember.to_record wrote DKK's 115-entry
-  spell book over the record's saves, coins and levels. Open: the .WIZ's slot counts (0xBC on) are kept as loaded, not worked
-  out after a level.
+  spell book over the record's saves, coins and levels. The .WIZ's slot counts after a level: TRAIN works them out (section 5,
+  Combat 224).
 - **VAULTA.DAT** 12 bytes in slot A, all zero (*files*): in Pools, the money pool then the vault's items (*rebuild*);
   DKK's bank at Gargath Outpost (krynn-plan 1b) is likely this file: yes (Combat 213's bank).
 - **The vault on SAVE (Combat 224, lab combat224; Pools' saveload.pas SaveGame, read only):** after a deposit
@@ -729,6 +729,26 @@ equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' stat
 The books' rules (paladins, rangers' druid and mage spells, the higher levels, the undead and death knights, the free
 temples, the copy-protection word to skip) are in `docs/krynn-plan.md` 1b and the Player's strategy notes; this file
 adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as Champions' did.
+
+- **Training (Combat 224, lab combat224; the original on :90 from slot E, Vingaard's hall at 11,5: ECL1.33 0x85D4
+  'WELCOME. WILL YOU TRAIN?' YES, [7EA8] 127, PROGRAM 0; saved to F, the files compared with E's, then F put back):**
+  the party menu is Pools' vertical one (column 9 from row 12, the lit line inverse, row 24 SELECT alone; f/t30) with
+  KNIGHT CHANGE ORDER after TRAIN CHARACTER (Pools' change-class line; the change itself not built: **open**); TRAIN
+  asks PICK CHARACTER SELECT (SELECT alone; t50, t62), then '<NAME> WILL BECOME: / A LEVEL n <CLASS>' (the name in its
+  list colour, the class word from START.EXE 0xC58D: MAGE, FIGHTER, CLERIC) and DO YOU WISH TO TRAIN? with YES lit
+  (t70). Five members trained (*save*, every byte of .GAM and .WIZ read): **AXEL GREASE** fighter 8 to 9: THAC0 byte
+  0x1F 47 to 48, saves 0x2A-0x2E 10 11 12 12 13 to 8 9 10 9 11, HP 100 to 114 (rolled 0x6C +10, CON 18 +4);
+  **BAND AIDA, BOO BEGONE** good clerics 8 to 9: .WIZ slots 0xBC 5 5 4 3 to 6 6 4 3 1, known flags 71 73 74 75 (the
+  5th level's list), HP +9; **MOONSHINE, LUNA TICK** White mages 7 to 8: slots 0xD4 4 3 2 1 to 4 3 3 2, SPELLS TO
+  CHOOSE (the robe's list less the known, levels with slots, the last lit: MINOR GLOBE OF INVULNERABILITY learnt, flag
+  0x49 + 88), MOONSHINE's experience 413,952 cut to 399,999; every trained member's can-level-up byte 0xC6 1 to 0
+  (still light magenta over the spell pick, th1). **The tables** (START.EXE's unpacked image): the level rows of 204
+  bytes from 0x13320 (17 experience totals, then 17 x 8 slot gains), THAC0 19 levels a class from 0x12ED2, saves 18 x
+  5 from 0x13BF4, the clerics' spells 8 levels of ten from 0x13EC4, the White and Red robes' from 0x13F14 and 0x13F64.
+  **Ours** (game.json krynn_training, party_menu; krynn_training.gd writes the .WIZ's slots and the clerics' lists):
+  the same keys give every frame equal (t30-tl1) but the HP's dice, and the saved F's .GAM and .WIZ byte-equal but HP
+  (0x28, 0x6C, 0xD6). Not seen: past name level (Pools gives fixed hit points there), a knight's saves, a neutral
+  god's row, the Red robe, the CONGRATULATIONS line (gone before a frame), the Esc in PICK CHARACTER (Pools: back).
 
 ## 6. Open, for the first DOSBox runs
 

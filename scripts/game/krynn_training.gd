@@ -162,23 +162,37 @@ static func train(m: PartyMember, game_path: String, classes: Array[int], rng: R
 ## (the neutral gods) one first-level spell more (Research 2: 4 where Wisdom gives 3). A mage's (mage_slots_at) from 1
 ## first-level spell plus the gains (MOONSHINE: 2 at level 2, 2 1 at 3, 3 2 at 4). Another class of cleric_lists (the
 ## Sword's and Rose's spells from level 6) adds its trained level's gains to the cleric's list (not seen).
+## Death Knights keeps the counts in the member's .WIZ (game.json spells_file slots_at, slots_stride, slot_lists: the
+## cleric's list from 0xBC, the magic-user's from 0xD4; Combat 224, DOSBox lab combat224: slot E trained in Vingaard's
+## hall and saved to F: BAND AIDA and BOO BEGONE, good clerics, WIS 18, 8 to 9: 5 5 4 3 to 6 6 4 3 1; MOONSHINE and
+## LUNA TICK, White mages 7 to 8: 4 3 2 1 to 4 3 3 2), and a cleric's training flags every spell of each level it holds
+## slots at as known (cleric_spells: cleric_spell_levels lists of ten ids in START.EXE's unpacked image; the clerics' 9
+## flagged 71, 73, 74 and 75, the 5th level's list).
 static func _slots(m: PartyMember, classes: Array[int], old_levels: Array, game_path: String) -> void:
 	var g := _g(m).duplicate()
+	var sf: Dictionary = GameData.game().get("spells_file", {})
+	var wiz_on := sf.has("slots_at") and m.has_meta("spells_file")
+	var w: PackedByteArray = m.get_meta("spells_file", PackedByteArray()).duplicate() if wiz_on else PackedByteArray()
 	var n := int(cfg().get("slot_levels", 5))
 	for c in classes:
 		var at := -1
 		var cleric: bool = float(c) in cfg().get("cleric_lists", [])
-		if cleric:
+		var mage: bool = float(c) in cfg().get("mage_lists", [])
+		var in_wiz := wiz_on and (cleric or mage)
+		if in_wiz:
+			at = String(sf.slots_at).hex_to_int() + int((sf.get("slot_lists", [0, 3]) as Array)[0 if cleric else 1]) \
+					* int(sf.get("slots_stride", 8))
+		elif cleric:
 			at = _hex("cleric_slots_at")
-		elif float(c) in cfg().get("mage_lists", []):
+		elif mage:
 			at = _hex("mage_slots_at")
-		if at < 0 or at + n > g.size():
+		if at < 0 or at + n > (w.size() if in_wiz else g.size()):
 			continue
 		var r := row(m, c)
 		var lv := m.level_in(c)
 		var list := []
 		for k in n:
-			list.append(int(g[at + k]))
+			list.append(int(w[at + k] if in_wiz else g[at + k]))
 		if c == 0 or not cleric:
 			list = [1]
 			for k in range(1, n):
@@ -200,12 +214,36 @@ static func _slots(m: PartyMember, classes: Array[int], old_levels: Array, game_
 			for k in n:
 				list[k] += _gain(r, lv, k, game_path)
 		for k in n:
-			g[at + k] = int(list[k]) & 0xFF
+			if in_wiz:
+				w[at + k] = int(list[k]) & 0xFF
+			else:
+				g[at + k] = int(list[k]) & 0xFF
 		var e := 0xB2 if cleric else 0xB5
 		for k in 3:
 			m.raw[e + k] = int(list[k]) & 0xFF
 			(m.spell_slots[0 if cleric else 1] as Array)[k] = m.raw[e + k]
+		if cleric:
+			_learn_cleric_lists(m, list, game_path)
 	m.set_meta(PartyMember.GAME_RECORD_META, g)
+	if wiz_on:
+		m.set_meta("spells_file", w)
+
+
+## The cleric's spells of every level it holds a slot at, flagged known (cleric_spells; Death Knights only).
+static func _learn_cleric_lists(m: PartyMember, list: Array, game_path: String) -> void:
+	var base := _hex("cleric_spells")
+	if base < 0:
+		return
+	var img := _img(game_path)
+	var levels := mini(int(cfg().get("cleric_spell_levels", 8)), list.size())
+	for lv in levels:
+		if int(list[lv]) <= 0:
+			continue
+		for k in 10:
+			var p := base + lv * 10 + k
+			if p >= img.size() or img[p] == 0:
+				break
+			m.learn_spell(img[p])
 
 
 ## Base THAC0 from thac0_at: the best over every class's row, level 0 for one not held (as Silver Blades'
