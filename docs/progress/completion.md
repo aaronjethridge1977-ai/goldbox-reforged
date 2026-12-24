@@ -1,0 +1,163 @@
+# Measured completion per port: main-path areas checked against the original (DOSBox)
+
+The Lead's item (2026-12-24 12:57: a measured completion % per port, the share of main-path areas checked against the original), main chat 300, measured from the repo's docs as they stood at 13:00 (`docs/silver-blades-changes.md`, `docs/champions-changes.md`, `docs/death-knights-changes.md`, the route files beside this one, `docs/strategy/pools-of-darkness.md`). **Remeasure** when a lane checks an area: change the row, then the counts and the %. The three judgement calls are at the end.
+
+**The rule.** One row per main-path area in route order (the Cluebook's areas; a revisit that the route file lists
+as its own line is its own row). Each area is:
+- **checked**: ours compared against the original in DOSBox over the area's main events: the docs say equal, or the
+  differences were found and fixed or listed. Fights are compared to their pages and first screen (the fights
+  themselves are Combat's lane) and that does not stop an area being checked;
+- **partly**: some pages compared, but the docs name main-path events as unseen / not reached / not taken, or they
+  don't say enough to tell (each case says why);
+- **not checked**: no DOSBox comparison in the docs.
+
+**% = (checked + 0.5 x partly) / areas.** Side areas, optional areas and dice-only branches are left out.
+
+| Port | Areas | Checked | Partly | Not checked | % |
+|---|---|---|---|---|---|
+| Secret of the Silver Blades | 21 | 15 | 6 | 0 | **85.7%** |
+| Champions of Krynn | 20 | 1 | 12 | 7 | **35.0%** |
+| Death Knights of Krynn | 16 | 5 | 1 | 10 | **34.4%** |
+| Pools of Darkness | 26 | 0 | 0 | 26 | **0%** (not started) |
+
+---
+
+## Secret of the Silver Blades
+
+Sources: `content/silverblades/areas.json` (block to name), `docs/silver-blades-changes.md` sections 16-40 (§),
+the route in `docs/strategy/silver-blades.md` section 2. ECL1.3 (the title's demo, §41) is not an area.
+
+| # | Area | Blocks | Status | Evidence |
+|---|---|---|---|---|
+| 1 | The opening (Priam's house) | ECL2.17 | checked | §16.2 opening to the Well pixel for pixel; §20.4 pages 1-9 equal after the big-picture fix; §32.5 seen again |
+| 2 | New Verdigris (incl. Marcus) | ECL1.16 | checked | §17.1-3 armoury, Marcus' door, leaving; §19.3 Marcus' guards and trap fight pages; §25 townsmen; §29.5 houses; §30.1-5 assassins, trap, old man, greetings |
+| 3 | The Well of Knowledge | ECL1.33 | checked | §18.2 first squares; §19.1 DUCK; §20.1-2 the wyrm, after it; §21.3 wyrm's death pages; §29.6 gate, pouch; §31.2-3 fight pages, gems |
+| 4 | The Ruins | ECL1.32 | checked | §17.3, §18.1 zone door; §20.3, §21.1 the mine's question and first visit; §22.4 400 of 402 doors equal; §29.1-2 the dragons, bier, gateway equal; §30.6 |
+| 5 | Black Circle Headquarters | ECL1.34 | checked | §19.2 the papers; §20.5 pool; §21.2, §22.3 doors both ways; §26 LOCKED; §28 west wing equal; §31.1-2 every room "same pixels" |
+| 6 | The Mines: wheel lift, Temple Level | ECL2.48, 2.51 | checked | §32.1-2 lift arrival, minotaurs, doors, dead ends equal after fixes; §32.4 the hole; §32.8 lift menu |
+| 7 | The Temple of Tyr | ECL2.52 | checked | §32.3 arrival; §32.7 36 step events incl. Derf and the Ring of Tyr, "every frame the same pixels" (acolytes' rooms 17-19 not reached: minor) |
+| 8 | The Mines: Levels 1-4 | ECL2.49 | partly | §33.1 events equal (118 frames); §33 "Not taken": treasures, random answers, barricade; the staff pieces (main-path gate) are nowhere named as seen |
+| 9 | The Mines: Levels 5-8 | ECL2.50 | partly | §33.1 storage boxes, lizard king, teleporter LEAVE, tomb entrance, Oswulf's tomb's first page only; Vala's freeing (level 6) and the malfunctioning teleporter's drop not named; treasures not taken |
+| 10 | The Mines: Levels 9-10 | ECL2.51 (by 0x4C05) | partly | §34.4 arrivals and dig spots only: "Level 9's and 10's own step events ... not taken" (the artifact and force wall, the lairs) |
+| 11 | The Dungeon: the hole's level | ECL2.64 | checked | §32.4 first page; §33.4 screams, rack, riddles, stairs to 65 and 68 equal; §34.1 stairs back up |
+| 12 | The Dungeon | ECL2.65 | partly | §34.1 riddles, sphinx, medusae menu equal; §34 "Not taken": treasures, traps, the gyno-sphinx cell; the Dungeon's three keys (Cluebook) found in no doc, block not stated |
+| 13 | The Dungeon | ECL2.66 | partly | §34.1 31 frames equal; §34 "Not taken": the secret word (66), treasures (keys as row 12) |
+| 14 | The Drider Base | ECL2.68 | checked | §34.1 cells, slaves, kitchen equal; §48 SIR DERIC's join seen (two looks); slave pen not reachable (minor) |
+| 15 | The Ice (Western) Crevasses | ECL3.80 | checked | §35.1 60 frames: tracks, woman's lines, teleporter; §35.2 CLEAR_BOX fixed |
+| 16 | The Frost Giant Village | ECL3.81 | checked | §35.1 33 of 41 frames equal (the rest lab artefacts), the king's TALK to AGREE TO HELP |
+| 17 | The Eastern Crevasses (to the gates) | ECL3.82 | checked | §35.1 arrival, gates without staff; §36.1 remorhaz, hydras, Oswulf's spirit with the staff; §37.1 gates YES |
+| 18 | The Castle (first level) | ECL3.96 | checked | §36.2 82 frames: alcoves, forge dwarf, cleric, traps; §37.2-3 alcoves back, stair pages |
+| 19 | The Castle's Middle Level | ECL3.97 | checked | §37.4 65 frames equal after one fix: Sargatha's chase, storm giants, golems |
+| 20 | The Castle's Upper Level | ECL3.98 | checked | §38.1 72 frames: the three doors and keys, lich, magic mouth; §38.2 fixed |
+| 21 | The Dreadlord's Sanctum | ECL3.99 | partly | §39.1 arrival and the Dreadlord's pages; §40.1 gateway to the Well; §40 "Not seen: the pages after the gem's fight" (the gem, the spirits, the ending) |
+
+**Silver Blades: 15 checked, 6 partly, 0 not checked of 21: (15 + 3) / 21 = 85.7%.**
+
+---
+
+## Champions of Krynn
+
+Sources: `docs/progress/champions-areas.txt` (route), `docs/champions-changes.md` "Built" sections (main chats
+269-276) and section 6 (Research 2). No `areas.json` for Champions: blocks only where the doc names them. The doc's
+work follows the Player's saves, so most areas have a few events compared, not a walk of the area.
+
+| # | Area | Blocks | Status | Evidence |
+|---|---|---|---|---|
+| 0 | Start (first outpost) | ECL1.36, 1.16, 1.17 | checked | main 269: the inn, the escort, the commandant "text for text, ... equal to the pixel" to the outpost's menu; the outpost's places, the tithe, the overland; caravan fight is Combat's |
+| A | Throtl | ECL1.32 | partly | main 269 "Throtl in 3D": move mode and one encounter's page equal; main 270 TRAIN in Throtl's hall; Caramon (A13) not mentioned |
+| B | Throtl Temple | - | not checked | not in the doc |
+| C | Throtl Catacombs | - | not checked | not in the doc |
+| D | Gargath | ECL2.48 | partly | main 271: the load and walk to 7,1 equal; "the walk on to the gate (7,15) waits" |
+| E | Gargath Keep | - | not checked | not in the doc (the black dragons E18) |
+| F | Jelek | ECL2.50 | partly | main 272: step script, Skyla, F13 equal; main 273: safehouse, F14 page; [4CF8] (Mysellia's offer / RUMOR) open |
+| G | Tomb of Sir Dargaard | - | partly | main 273: the undead dragons' page and the spirit's pages, the treasure equal; the rest of the tomb not named |
+| H | Ogre Base | - | partly | main 274: H9 bedroom, old ogre, manor guards, the meeting (H15) equal; no statement the area's events are covered |
+| I | Southern Outpost | ECL2.68 | partly | main 275: tavern, bar, evil door, card players, stable; main 276: the ragged man (I4), the large force; I7, I11, I22, the children (I10), Jadefang not |
+| J | Neraka City and Base | ECL2.64 | partly | main 274: Maya leads to Neraka; main 275: J7 (Sir Karl dies), the base's bedroom, passage up |
+| K | Neraka Prison | ECL2.66 | partly | main 275: the LOCKED door, the jewelry trap, events 2-18 and 25 equal; the slaves (K23) and Prison Lord not named |
+| L | Sanction Docks | - | partly | main 275: the tavern and magic shop only |
+| M | Temple of Huerzyd | ECL3.81 | partly | main 275: casks, cells, books, conclave, presence, statues, inscription equal; the high cleric's chamber XP differs (dice, open); M9 trap only in the Player's play |
+| N | Shadowpeople's Tunnel | - | not checked | not in the doc |
+| O | Temple of Duerghast | - | partly | main 275: shadowperson, rich room, scrapes, tobacco, stairs, trumpets; the Dragonlance (O7), Skyla (O10), the arena, O18 not |
+| P | Citadel | - | not checked | not in the doc |
+| Q | Second Citadel | - | not checked | not in the doc |
+| R | Kernen Square | - | not checked | not in the doc |
+| S | Kernen Base | ECL3.98 (the ending) | partly | main 276: the vault's LOOK, the passage, S5 (Myrtani) pages; "Not reached: S6's lines and the end (VICTORY ...)" |
+
+**Champions: 1 checked, 12 partly, 7 not checked of 20: (1 + 6) / 20 = 35.0%.**
+
+---
+
+## Death Knights of Krynn
+
+Sources: `docs/progress/deathknights-areas.txt` (story order), `docs/death-knights-changes.md` "Ours for Death
+Knights" (Combat 210-221). The side areas (E-I, T-X: "no place in the story's order") are left out; none has been
+compared. The revisits (C, M again) are rows of their own, as the route file lists them.
+
+| # | Area | Blocks | Status | Evidence |
+|---|---|---|---|---|
+| 0 | The opening (commemoration, set fight) | ECL1.36 | checked | Combat 211: the fight's field, AIM, after the fight; Combat 212: the walk to the temple, results page "0 pixels" |
+| B | Gargath Outpost | ECL1.36, 1.35 (bank) | checked | Combat 212-214: the keep, the commander, the cemetery duty, inn, shop, bar, bank and vault, Ayn, the patrol, Sir Thom (journal 8), the gate: "every frame equal" / "pixel-equal" |
+| C | Kalaman | ECL1.32 | checked | Combat 215-219: greeting and lanes, the dream pavilion, the commander's square, the note, the bazaar centre, EVIL ATTACKS, Ariela's HQ, the sivak ambush, out: equal after fixes; the dragons' branch (NO) not taken (an alternative) |
+| D | Vingaard Keep | ECL1.33 | partly | Combat 219-220: main street, the dread wolf, the dream merchant, the dream's walk, the hiding man, leaving: pixel-equal; but Combat 221's "Next on the path" lists "Vingaard's pages after the hiding man" |
+| J | High Clerist's Tower | ECL2.48 | checked | Combat 220: arrival, tour, first fight, SIR DURFEY's join; Combat 221: the crypts' events, 93 pages, Sturm's tomb: "all pixel-equal" |
+| K | Tunnels Beneath Tower | ECL2.49 | checked | Combat 221: the dragon and SIR GARREN, the sword, Soth's bolt and fight, YOU PROCEED INTO THE FRESH AIR: "all pixel-equal after nine fixes" |
+| L | Dragon Pit | - | not checked | not reached (Combat 221's next is the map of the lands from H) |
+| C | Kalaman (again) | ECL1.32 | not checked | not reached |
+| M | Cerberus | - | not checked | not reached |
+| N | Graveyard | - | not checked | not reached |
+| Q | Dargaard Keep - First Floor | - | not checked | not reached |
+| M | Cerberus (again) | - | not checked | not reached |
+| O | Dulcimer | - | not checked | not reached |
+| P | Voice Wood | - | not checked | not reached |
+| R | Dargaard Keep - Second Floor | - | not checked | not reached |
+| S | Dargaard Keep - Third Floor | - | not checked | not reached (Lord Soth) |
+
+**Death Knights: 5 checked, 1 partly, 10 not checked of 16: (5 + 0.5) / 16 = 34.4%.** (Counting each area once,
+revisits dropped: 5 checked, 1 partly of 14 = 39.3%.)
+
+---
+
+## Pools of Darkness
+
+**Not started**: no engine work, no `content/pools/`; nothing compared in DOSBox in ours. The route is
+`docs/strategy/pools-of-darkness.md` section 2 (the Cluebook's stretches; blocks not tied to areas in the docs).
+
+| # | Area | Blocks | Status | Evidence |
+|---|---|---|---|---|
+| 1 | Phlan | - | not checked | no engine work |
+| 2 | Limbo | - | not checked | no engine work |
+| 3 | The Realms' overland minis | - | not checked | no engine work |
+| 4 | Taydome's Keep (Thar) | - | not checked | no engine work |
+| 5 | Vala's cave | - | not checked | no engine work |
+| 6 | The Temple of Tyr | - | not checked | no engine work |
+| 7 | The Hill Giant Steading | - | not checked | no engine work |
+| 8 | The Fire Giant Cave | - | not checked | no engine work |
+| 9 | The Dragons' Aerie | - | not checked | no engine work |
+| 10 | Thorne's Cave | - | not checked | no engine work |
+| 11 | Zhentil Keep | - | not checked | no engine work |
+| 12 | Manshoon's Tower | - | not checked | no engine work |
+| 13 | The Descent | - | not checked | no engine work |
+| 14 | Silk and the slave pens | - | not checked | no engine work |
+| 15 | Kalistes' Temple | - | not checked | no engine work |
+| 16 | The Web Dimension's minis | - | not checked | no engine work |
+| 17 | The Testing Ground | - | not checked | no engine work |
+| 18 | Kalistes' Parlor | - | not checked | no engine work |
+| 19 | Myth Drannor | - | not checked | no engine work |
+| 20 | The Tower of Marcus | - | not checked | no engine work |
+| 21 | Moander's minis | - | not checked | no engine work |
+| 22 | Moander's heart | - | not checked | no engine work |
+| 23 | Mulmaster | - | not checked | no engine work |
+| 24 | The Cave of the Beholder | - | not checked | no engine work |
+| 25 | Dark Phlan | - | not checked | no engine work |
+| 26 | The Palace of Gothmenes | - | not checked | no engine work |
+
+Dave's Challenge (optional, after the ending) left out. **Pools: 0 of 26 = 0%.**
+
+---
+
+**Judgement calls the Lead may want to change:** Silver's Dungeon rows 12-13 are partly only because no doc shows
+the three keys' finds (if they are in 64, row 11 drops to partly instead); Silver row 1 and the Krynn "Start" /
+"opening" rows are counted as areas (dropping them: Silver 14 + 3 of 20 = 85.0%, Champions 0 + 6 of 19 = 31.6%,
+Death Knights 4 + 0.5 of 15 = 30.0%); Champions' areas with several events compared but no "the rest is unseen" line
+(H, K, M) are partly, since its doc never says an area is covered.
