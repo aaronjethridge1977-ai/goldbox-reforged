@@ -1018,7 +1018,51 @@ func selected_member() -> PartyMember:
 
 
 ## A field of the selected member, or -1 if `off` isn't one (then it's plain memory).
+## Pools of Darkness' character window (rule window_raw; main chat 301; Talonius' Pools eclmenu.pas SpecialReadZ1 and
+## SpecialWriteZ1, read only; docs/pools-changes.md 4.2b): window offset n is the current member's own record byte n,
+## no computed fields; a byte at a time (the byte bank's widths: a word is two reads). Writes reach only some fields:
+## here the memorized spells, the coins, current HP and status (age, movement, alignment, base AC, magic resistance and
+## side not yet); the window keeps nothing itself. No Pools script runs in ours yet.
+func _game_record(m: PartyMember) -> PackedByteArray:
+	return RecordMap.from_engine(m.to_record(), m.get_meta(PartyMember.GAME_RECORD_META, PackedByteArray()), m.memorized_game_bytes())
+
+
+func _char_get_raw(off: int) -> int:
+	var m := selected_member()
+	if m == null:
+		return 0
+	var g := _game_record(m)
+	return g[off] if off >= 0 and off < g.size() else 0
+
+
+func _char_set_raw(off: int, v: int) -> void:
+	var m := selected_member()
+	if m == null:
+		return
+	for f in RecordMap.fields():
+		var g0 := String(f[2]).hex_to_int()
+		var n: int = int(f[4]) if f.size() > 4 else int(f[3])
+		if off < g0 or off >= g0 + n:
+			continue
+		if f.size() > 4:
+			var gs := _game_record(m)
+			gs[off] = v & 0xFF
+			m.memorized_from_game(gs)
+			return
+		var e := String(f[1]).hex_to_int() + off - g0
+		if e >= 0x88 and e < 0x96:
+			var i := (e - 0x88) >> 1
+			m.money[i] = (m.money[i] & 0xFF00) | (v & 0xFF) if ((e - 0x88) & 1) == 0 else (m.money[i] & 0xFF) | ((v & 0xFF) << 8)
+		elif e == 0x11B:
+			m.hp = v & 0xFF
+		elif e == 0x10C:
+			m.status = v & 0xFF
+		return
+
+
 func _char_get(off: int, whole := false) -> int:
+	if EclScript.rule("window_raw"):
+		return _char_get_raw(off)
 	if off == 0x2B1 or off == 0x2B4:
 		return maxi(selected, 0)
 	if selected < 0 and selected_creature >= 0 and off == 0x10C:
@@ -1118,6 +1162,9 @@ func _char_get(off: int, whole := false) -> int:
 
 
 func _char_set(off: int, v: int, whole := false) -> bool:
+	if EclScript.rule("window_raw"):
+		_char_set_raw(off, v)
+		return true
 	if selected < 0 and selected_creature >= 0 and off == 0x10C:
 		monster_teams[selected_creature] = v
 		return true
@@ -1865,6 +1912,8 @@ const BYTE_BANK := 0xD000
 
 
 static func _in_byte_bank(addr: int) -> bool:
+	if addr >= CHAR_WINDOW and addr < CHAR_WINDOW + 0x200:
+		return EclScript.rule("window_raw")     # Pools' window: its widths as bank 0's
 	return addr >= BYTE_BANK and addr < BYTE_BANK + 0x400 and EclScript.rule("byte_bank")
 
 
@@ -1890,6 +1939,9 @@ func _string(a: Dictionary) -> String:
 	if t == 0x81 or t == 0x01:
 		var s := ""
 		var addr := int(a.value)
+		if addr == CHAR_WINDOW and EclScript.rule("window_raw"):
+			# Pools: a string read at 0x401 is the current member's name (eclmenu.pas, read only; main chat 301).
+			return selected_member().name if selected_member() != null else ""
 		while read_byte(addr) != 0 and s.length() < 256:
 			s += char(read_byte(addr))
 			addr += 1
@@ -1920,7 +1972,7 @@ func _write(dest: Dictionary, value: int, offset: int = 0) -> void:
 
 func _write_string(dest: Dictionary, s: String) -> void:
 	var addr := int(dest.value)
-	if addr == CHAR_WINDOW and EclScript.rule("window_writes_name") and selected_member() != null:
+	if addr == CHAR_WINDOW and (EclScript.rule("window_writes_name") or EclScript.rule("window_raw")) and selected_member() != null:
 		selected_member().name = s     # Curse: the current member's name (rule window_writes_name)
 		return
 	for i in s.length():

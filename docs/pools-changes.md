@@ -981,5 +981,10 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
   engine cell names) and the cells the engine has a meaning for go to the engine's own, one 1-byte bank each (x, y,
   facing, wall ahead, the square's event, the party size, the 3D flag). Rule `byte_bank`: type 0x01 reads and writes
   a byte, 0x03 and 0x81 a little-endian word spilling into the next address (`EclVM._value` / `_write`). Checked
-  headless (`t301a/w.gd`): Pools' byte, word and routes; Pool's cells and bytes as before. The character window sits
-  at 0xD400 as plain bytes until the raw record (4.2b, next).
+  headless (`t301a/w.gd`): Pools' byte, word and routes; Pool's cells and bytes as before.
+- **The character window as the raw record** (4.2b): rule `window_raw` (`EclVM._char_get_raw` / `_char_set_raw`):
+  window offset n is the current member's own record byte n, worked out live (`RecordMap.from_engine`), a byte at a
+  time with the byte bank's widths; a string read at 0x401 is the name; writes reach the memorized spells, the coins,
+  current HP and status. Headless on the GOG pregen BINKY (`t301a/win.gd`): the name, the length byte 5, platinum 200
+  (a word), HP 89, status 0, race 1, XP's low word; a word write of 1,234 platinum and HP 50 reach the member. Not
+  yet: the window's other writes (age, movement, alignment, base AC, magic resistance, side).
