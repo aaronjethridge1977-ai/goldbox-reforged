@@ -196,8 +196,14 @@ static func monsters_shown() -> bool:
 	return show_monsters or pics_animation() or bool(GameData.game().get("menus", {}).get("monsters_always", false))
 
 
-## A picture's frames turn: always in Pool; Curse's ANIMATION ON.
+## A picture's frames turn: always in Pool; Curse's ANIMATION ON. Death Knights (game.json menus.animation_from_save;
+## Combat 217): no PICS in its ALTER, but the load takes the animation bit from the save's cell (game 0x4BFF bit 0,
+## ours' PICS_CELL: GAME.OVR's loader in memory at linear 0x2A6A5 sets DS:0x8C54 from it, the picture loader tests
+## 0x8C54, only the new game's init sets it to 1), as Silver Blades' rebuild (saveload.pas, portrait.pas, read only);
+## off, a PIC shows its first frame only (DOSBox, lab combat217: slot B's 0, PIC 5 and PIC 24 held frame 0).
 static func pictures_animate() -> bool:
+	if bool(GameData.game().get("menus", {}).get("animation_from_save", false)):
+		return show_portraits
 	return show_portraits or not pics_animation()
 
 
