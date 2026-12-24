@@ -376,3 +376,16 @@ Rows that cross 4 against THAC0 10: the vampires 27:A30D 3.8 -> 4.1; "I must ins
 beholder's STONE RAY or DISINTEGRATE RAY): `STONE_FAIL` stays assumed. A cleric's menu losing TURN (Players 536-540:
 BOO's one TURN a fight in T53 / T53b, NOTHING HAPPENS; the menus still offer TURN): `turn_tries()` stands.
 
+
+## Closed: THAC0 10 stays the default; TURN with no undead (Rematch 20)
+
+**The Lead's answer (00:10): (A).** THAC0 10 stays the default (Jeremy's lines are set on it); `own` stands beside it in
+the tables. (B), adopting `own`, goes to Jeremy in the morning summary as an option. Nothing changed in `dqrace.py`.
+
+**TURN in the films** (*seen*, Players 537-540). Where no undead are loaded, a cleric's menu has no TURN: BOO in the
+purple worms (`dq/runs/player_538/worms.log` lines 26, 132, 157: AIM USE CAST GUARD ...) and in the seven umber hulks
+(`player_539/w3.log` line 4). Where undead are loaded it's there (T53 and T53b, `player_537/t53.log` line 29,
+`t53b.log` line 6). That fits `turn_tries()`, one try per undead kind loaded and none without. No film yet shows a menu
+losing TURN after the tries run out (BOO turned once in each T53 fight), so that part of the limit is still the
+rebuild's reading. **Gorgons:** none breathing in any film to 540 (the only GORGON lines are ECL listings in
+`player_540`): `STONE_FAIL` stays assumed.
