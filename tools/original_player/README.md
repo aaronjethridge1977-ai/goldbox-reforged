@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 532 (2026-12-23): the death dragons won (the circlet); the lich and the vampire mages turned; the teleporter at 26,1
+
+- **Run `player_533` (the lab's LEAD_RUN folder), 21:25 - 21:45, unattended; stopped at the context line** (saved, not in a fight).
+- **T42 try 2, won, nobody dead, no drain** (log `dq/runs/player_533/t42b.log`; plan `plan_T42b.md`). Same start as try 1.
+  R1: SELIAS DELAY; **MOONSHINE Fireball 34,14** (Fireball reaches 9: 37,16 at 12 and 35,15 gave no TARGET) killed 2
+  wraiths, dragons -21/-21/-42; **LUNA Delayed Blast 36,15** (reaches 12; 37,16 at 13 no): 3 dragons -34; AXEL and SIR
+  on a spectre (BOO finished it). R2: **LUNA's second Delayed Blast at 32,13** (members just outside r2 10): the last
+  wraith and spectre dead, 3 dragons -30/-60; BAND Flame Strike (reaches ~5) killed one at 5 HP; MOONSHINE Fireball 32,12
+  killed one; **SIR's lance did 68 = his HP** (killed #9 at 46). R3: BAND stepped two and **Healed SIR (15 -> 121)**,
+  BOO had Healed AXEL (26 -> 129); MMs took #11 to 5; **AXEL's lance did 129 twice** (two dragons). **No breath was seen**:
+  the dragons came to melee (2x claw ~15 + bite ~30 a turn). 9,507 XP each; 6 jewellery, 10 gems, 120 steel (shared);
+  **"YOU HAVE FOUND A CIRCLET OF GOLD. TAKE IT?" YES -> BAND** (event 62). Saved `tombs533_dragons`.
+- `dqsheet.py ready` (worktree copy, no DQ_FOES) put SIR and AXEL back on LONG SWORD +4 and shield (AC -9, -7). FIX once at
+  24,1 (an hour, no wanderer): all full. Saved `tombs533_fixed`.
+- **`dqw go 26 1` went round by 25,2 - 27,2 to 27,1: event 79, "NOT SO FAST! WE HAVE A NEW VACANCY ... AS UNDEAD!": LICH (104
+  HP, AC 0), 4 VAMPIRE MAGEs (50, AC 1), 5 GHASTs, 6 ZOMBIEs, mixed in with the party.** BOO's TURN destroyed the 5 ghasts
+  and a zombie; MOONSHINE + SELIAS + LUNA killed one vampire mage (**SIR "GETS ZAPPED" for 24 hitting it**); **BAND's TURN
+  turned the lich and 3 vampire mages (ran off the field) and destroyed 5 zombies**: won, 1,219 XP each, 4 gems 8 steel.
+  The party gate refused (spells spent in T42): waived in `waivers.tsv`. Saved `tombs533_lich`.
+- **26,1 (63): "THERE IS A TELEPORTER HERE" YES -> 7,15 E (event 39)**. Saved slot **I = `tombs533_tele`** (SIR 99/123;
+  LUNA 1 Delayed Blast used of 2 ... spells partly spent).
+- DOSBox :96 **pid 816438**. No difference from the original; no code change.
+- Next: the cluebook's key 46 (give the circlet: no fight): find its square in `notes/cluebook.txt` / the Tombs map; then 43
+  (Destries), 47 (GOLDEN key), 52, 53. Rest in the main hall only (Lead 21:24).
+
 ## Player 531 (2026-12-23): the toll paid; the spiders won (the second Oracle piece); the death dragons lost once
 
 - **Run `player_532` (the lab's LEAD_RUN folder), 20:56 - 21:20, unattended; stopped at the context line** (reloaded to the
