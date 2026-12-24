@@ -2259,8 +2259,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		# same place (main chat 159, DOSBox at 3:0's camp from check 391's start: R lights MINS, Enter goes back to the
 		# camp menu with REST lit; MAGIC's REST lights INC, Enter rests and MAGIC lights REST; Esc keeps REST lit).
 		# Ours took Enter as the lit word: MINS, or INC from MAGIC (5 minutes more, no rest).
+		# Death Knights (camp_rest enter_takes_lit; Combat 219, DOSBox lab combat219 f/t0, t1: the merchant's camp at
+		# Vingaard 9,14, REST lit MINS, Enter kept the page, 00:00:00; Talonius' Pools gametime.pas CampRestMenu takes
+		# the menu's lit index, read only): Enter takes the lit word. Ours rested 0 minutes and went back to the camp.
 		if key == KEY_ESCAPE:
 			_rest_leave()
+		elif bool(GameData.game().get("camp_rest", {}).get("enter_takes_lit", false)) and _pick >= 0 and _pick < items.size():
+			_act(items[_pick])
 		else:
 			_act("REST")
 		return
