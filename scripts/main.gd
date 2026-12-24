@@ -3187,6 +3187,12 @@ func _step_into(next: Vector2i) -> void:
 	_pos = next
 	_pass_time(GameClock.TEN_MINUTES if _searching else GameClock.MINUTE, 1)
 	_square_kept = false
+	# Combat 220 (every game; DOSBox, Death Knights' dream walk, ECL1.33 0x833E: the on-move's SPRITE_START 98, the red
+	# door, and WHISPERS GET LOUDER. before the step; after it the original draws 10,6's room, the text kept: lab
+	# combat220 f/v2, w6, w9): the walking loop redraws the map view after ResolveMovement, before the square's event
+	# (Talonius' Pool v1.3, Curse, Silver Blades and Pools eclvm.pas GameLoop, read only). Ours kept the on-move's figure.
+	_vm.sprite_id = -1
+	_event_image = null
 	if _vm.ecl != null:
 		_sync_position_to_vm(_facing)
 		_write_wall_ahead()   # GAME.OVR 0x16E71: the new square's wall
