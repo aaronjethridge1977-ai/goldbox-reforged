@@ -80,12 +80,10 @@ static func cell_at(s: PackedByteArray, a: int) -> int:
 
 static func write(game_path: String, letter: String, set_no: int, mem: PackedByteArray,
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
-		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = []) -> bool:
+		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = [], wall_set: int = 0) -> bool:
 	letter = letter.to_upper()
-	# Death Knights' .PTY isn't written yet (Combat Chat 210: its four member files and pointers, section 3 of
-	# docs/death-knights-changes.md): no save rather than one in Pool's layout under its name.
 	if cell_bytes():
-		return false
+		return _write_pty(game_path, letter, set_no, mem, x, y, facing, party, view, ahead, square, states, wall_set)
 	# Main chat 182: the game's own layout (content/<game>/game.json "save"; Pool's when it gives none). Curse's
 	# (Talonius' Curse saveload.pas SaveGame, read only; DOSBox saves in the lab): 0x335D bytes, the same cells,
 	# script and square; at 0x3206 the interface state before and now (4 or 3, then 2: camping), then the three wall sets as
@@ -139,6 +137,117 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 		delete_char_files(game_path, party[k])
 	return _put(GameData.save_folder(game_path).path_join("SAVGAM%s.DAT" % letter), s)
 
+
+## Death Knights' SAVGAM<x>.PTY (Combat 223; docs/death-knights-changes.md section 3, the ten DOSBox slots of lab
+## combat208 and combat221; Talonius' Pools saveload.pas SaveGame, read only, for the order): 2,913 bytes. 0 the disk;
+## 1-0xA00 the three cell banks, a byte a cell in cell_address order; 0xA01 x, y, facing x 2, the wall ahead, the
+## square's byte; 0xA06 the interface state before the camp (4 the 3D view, 3 the map of the lands: slot H 3, the
+## others 4) and the camp's 2; 0xA08 the wall set, then 0 0 0 and twelve 0xFF (every slot); 0xA18 the party's count,
+## 0xA19 eight 41-byte names (CHRDAT<x><n>). Each member as .GAM, .JNK, .EFF (RecordMap) and its .WIZ.
+static func _write_pty(game_path: String, letter: String, set_no: int, mem: PackedByteArray, x: int, y: int,
+		facing: int, party: Array[PartyMember], view: int, ahead: int, square: int, states: Array, wall_set: int) -> bool:
+	var s := PackedByteArray()
+	s.resize(GameData.save_offset("size", 0xB61))
+	s[0] = set_no
+	for k in CELLS:
+		var a := cell_address(k)
+		s[1 + k] = mem[a] if a < mem.size() else 0
+	s[1 + 0x400 + PARTY_SIZE_AT - 0x6B00] = party.size()
+	var pos := pos_at()
+	s[pos] = x
+	s[pos + 1] = y
+	s[pos + 2] = (facing & 3) * 2
+	s[pos + 3] = ahead & 0xFF
+	s[pos + 4] = square & 0xFF
+	s[pos + 5] = int(states[0]) if states.size() == 2 else (4 if view == 1 else 3)
+	s[pos + 6] = int(states[1]) if states.size() == 2 else 2
+	var ws := GameData.save_offset("wall_set_at", pos + 7)
+	s[ws] = maxi(wall_set, 0) & 0xFF
+	var names_at := GameData.save_offset("party_names", 0xA19)
+	for i in range(ws + 4, names_at - 1):
+		s[i] = 0xFF
+	s[names_at - 1] = party.size()
+	for k in mini(party.size(), 8):
+		var stem := "CHRDAT%s%d" % [letter, k + 1]
+		s[names_at + k * 41] = stem.length()
+		for i in stem.length():
+			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
+		var path := GameData.save_folder(game_path).path_join(stem)
+		if not _write_character(path, party[k], RecordMap.record_extension()) or not _write_spells_file(path, party[k]):
+			return false
+	return _put(GameData.save_folder(game_path).path_join("SAVGAM%s.%s" % [letter, GameData.game().get("save", {}).get("ext", "PTY")]), s)
+
+
+## Death Knights' <stem>.WIZ (game.json spells_file; main.gd _load_spells_file reads it): the file as loaded, with the
+## memorized list and the known flags written over it. An unchanged list keeps its slots as loaded; casts and memorizing
+## since the load flag and clear in place; a list of other spells goes in sorted by id with the empty slots first, as the original's memorizing leaves
+## it (Talonius' Pools camp.pas SortMemorizedSpells, read only; the slots CHRDATE7.WIZ 0x2E-0x48). The slot counts
+## (0xBC on) stay as loaded. A member with neither a file nor a spell gets none.
+static func _write_spells_file(stem: String, m: PartyMember) -> bool:
+	var sf: Dictionary = GameData.game().get("spells_file", {})
+	if sf.is_empty():
+		return true
+	var w: PackedByteArray = m.get_meta("spells_file", PackedByteArray())
+	var path := stem + "." + String(sf.get("ext", "WIZ"))
+	if w.is_empty() and m.memorized.is_empty():
+		return _put_or_remove(path, PackedByteArray())
+	w = w.duplicate()
+	w.resize(maxi(w.size(), 220))
+	var n := int(sf.get("memorized", 73))
+	var as_loaded: Array[int] = []
+	for i in range(n - 1, -1, -1):
+		if w[i] != 0:
+			as_loaded.append((w[i] & 0x7F) + PartyMember.LEARNING if w[i] & 0x80 else w[i])
+	if as_loaded != m.memorized and _same_spells(as_loaded, m.memorized):
+		# Only casts and a rest's memorizing since the load: each flags or clears in place, lowest slot first (Pools
+		# charhlp.pas RemoveSpell: the first unflagged copy; gametime.pas CheckMemorizeDone: the first flagged one).
+		for id in _flag_counts(m.memorized):
+			var want: int = _flag_counts(m.memorized)[id]
+			var have := 0
+			for i in n:
+				if w[i] == (id | 0x80):
+					have += 1
+			for i in n:
+				if have < want and w[i] == id:
+					w[i] = id | 0x80
+					have += 1
+				elif have > want and w[i] == (id | 0x80):
+					w[i] = id
+					have -= 1
+	elif as_loaded != m.memorized:
+		var ids: Array[int] = []
+		for v in m.memorized:
+			ids.append((v - PartyMember.LEARNING) | 0x80 if v >= PartyMember.LEARNING else v)
+		ids.sort_custom(func(a: int, b: int) -> bool: return (a & 0x7F) < (b & 0x7F))
+		ids = ids.slice(maxi(ids.size() - n, 0))
+		for i in n:
+			w[i] = 0
+		for i in ids.size():
+			w[n - ids.size() + i] = ids[i] & 0xFF
+	var known := String(sf.get("known_at", "0x49")).hex_to_int()
+	var count := int(sf.get("known", 115))
+	for id in range(1, count):
+		if known + id < w.size() and id - 1 < m.spell_book.size():
+			if (w[known + id] != 0) != (int(m.spell_book[id - 1]) != 0):
+				w[known + id] = 1 if int(m.spell_book[id - 1]) != 0 else 0
+	return _put(path, w)
+
+## Whether two memorized lists (ids, + PartyMember.LEARNING while pending) hold the same spells, pending or not.
+static func _same_spells(a: Array[int], b: Array[int]) -> bool:
+	var ka := a.map(func(v: int) -> int: return v - PartyMember.LEARNING if v >= PartyMember.LEARNING else v)
+	var kb := b.map(func(v: int) -> int: return v - PartyMember.LEARNING if v >= PartyMember.LEARNING else v)
+	ka.sort()
+	kb.sort()
+	return ka == kb
+
+
+## Each spell id of a memorized list with the number of its copies still pending (cast and not memorized again).
+static func _flag_counts(list: Array[int]) -> Dictionary:
+	var out := {}
+	for v in list:
+		var id := v - PartyMember.LEARNING if v >= PartyMember.LEARNING else v
+		out[id] = int(out.get(id, 0)) + (1 if v >= PartyMember.LEARNING else 0)
+	return out
 
 ## A character's own files (game.json "char_file": Curse's <NAME>.GUY with .SWG items and .FX effects; main chat 184):
 ## the file stem for `m` (PoolImport.file_stem: the name without spaces, dots and the like, 8 letters), "" for a game

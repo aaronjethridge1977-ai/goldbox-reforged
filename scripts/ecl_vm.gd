@@ -1589,6 +1589,12 @@ func _hurt(m: PartyMember, damage: int) -> void:
 		list_lit = selected
 
 
+## The head portrait for the next PICTURE (0x6DE1; 255 a plain picture). Death Knights has no such cell (rule
+## no_picture_head; Talonius' Pools eclvm.pas ShowPicture, read only: no head; DOSBox lab combat223: the original's
+## saves keep the cell 0 and its pictures plain): always plain.
+func _picture_head_cell() -> int:
+	return 255 if EclScript.rule("no_picture_head") else read_byte(PICTURE_HEAD)
+
 ## EXIT puts the walking member back without redrawing the party list (main chat 222, rule exit_keeps_list): the list
 ## stays lit as the script last drew it until the walking loop draws it again (main.gd's after_lit).
 func _restore_pick_keep_list() -> void:
@@ -2711,7 +2717,7 @@ func _exec(ins: Dictionary) -> void:
 			# wall one square nearer it took one ADVANCE more to become the picture (chat 63).
 			sprite_distance = read_byte(APPROACH_DISTANCE)
 			sprite_picture = _value(a[2])
-			sprite_head = read_byte(PICTURE_HEAD)
+			sprite_head = _picture_head_cell()
 			sprite_hidden = picture_up and sprite_distance > 0
 			# A figure that starts at distance 0 is the picture at once: START (GAME.OVR 0x1188) and ADVANCE
 			# (0x158C) draw through the same routine with the distance, and at 0 it draws the picture (P102,
@@ -2748,7 +2754,7 @@ func _exec(ins: Dictionary) -> void:
 			# was at the START (Talonius' Curse and Pool v1.3 eclmenu.pas DisplayMonster, read only). Ours kept
 			# START's head (a HEAD/BODY portrait).
 			if approached:
-				sprite_head = read_byte(PICTURE_HEAD)
+				sprite_head = _picture_head_cell()
 			# Reaching the party it becomes their picture at once (chat 40, DOSBox: the Slums'
 			# orcs, 2:20 0x9E22 START at 1, ADVANCE, PRINT: the orc's picture with the text and
 			# under A BATTLE BEGINS...; ours drew the nearest figure frame, then the corridor).
@@ -2798,7 +2804,7 @@ func _exec(ins: Dictionary) -> void:
 				state = State.WAIT
 				return
 			picture = _value(a[0])
-			picture_head = read_byte(PICTURE_HEAD)
+			picture_head = _picture_head_cell()
 			if CurseOverland.is_big(picture):
 				# Main chat 231 (Talonius' Curse eclvm.pas EclPicture, portrait.pas DisplayBigPic, read only; DOSBox,
 				# check 993: the Standing Stones' TYRANTHRAXUS, PICTURE 123): a full-screen picture redraws the window
@@ -3054,7 +3060,7 @@ func _exec(ins: Dictionary) -> void:
 			draw_dirty = true
 			dirty_from_damage = false
 			sprite_picture = _value(a[2])
-			sprite_head = read_byte(PICTURE_HEAD)
+			sprite_head = _picture_head_cell()
 			sprite_distance = encounter_distance
 			sprite_hidden = picture_up and sprite_distance > 0
 			_arrived(true)

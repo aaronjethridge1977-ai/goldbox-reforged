@@ -2348,7 +2348,8 @@ func _save_original(letter: String) -> bool:
 		_status.text = "Can't save here."
 		_party_menu.save_failed = true
 		return false
-	if not _vm.on_overland:
+	var kov_map := _kov_map_up()
+	if not _vm.on_overland and not kov_map:
 		_sync_position_to_vm(_facing, true)
 	# The engine values the original writes into the image only at save time (GAME.OVR
 	# 0x1FE77-0x1FEFE) and reads back on load: the data set at 0x6E12 (its GEO and WALLDEF
@@ -2426,7 +2427,8 @@ func _save_original(letter: String) -> bool:
 		_vm.read_byte(EclVM.PARTY_Y), _vm.read_byte(EclVM.PARTY_DIR), _party, true, hi,
 		2 + _vm.overland_band if _vm.on_overland else 1, _vm.read_byte(EclVM.WALL_AHEAD),
 		_vm.read_byte(EclVM.SQUARE_INFO), wall_words,
-		[_vm.prev_ifc, 2] if _off_3d() or bool(GameData.game().get("save", {}).get("prev_state_3d", false)) else [])
+		[3, 2] if kov_map else ([_vm.prev_ifc, 2] if _off_3d() or bool(GameData.game().get("save", {}).get("prev_state_3d", false)) else []),
+		_vm.wall_set)
 	var qol := {"visited": _automap.to_save(), "offers": PackedStringArray(_vm.shown_texts.keys()),
 		"rememorize": Rememorize.to_save(_party), "drained": _drained_to_save(), "messages": _msg_log.to_save(),
 		"conveniences": Conveniences.to_save()}
@@ -2709,7 +2711,9 @@ func load_original_save(letter: String) -> bool:
 			_pos = Vector2i(vx, vy)
 			_facing = (_vm.read_byte(EclVM.PARTY_DIR) & 3) as DungeonView.Dir
 	_sync_position_to_vm(_facing)
-	if not _overland_tail.is_empty():
+	if not _overland_tail.is_empty() or (_kov_map_up() and OriginalSave.cell_bytes()):
+		# ... and Death Knights' map of the lands (Combat 223, DOSBox: slot H loaded, DS:0xC077 150 as saved, the last 3D
+		# square's; ours wrote the map's byte for it).
 		_vm.write_byte(EclVM.SQUARE_INFO, s[pos_at + 4])     # as loaded (main chat 191, above)
 	# Main chat 191 (Curse's overland; Talonius' Curse eclvm GameLoop, read only): a game saved on the overland map
 	# (0x4BE6 = 0) runs its saved script's init, and ECL1's init is the whole overland: it falls into the edge's loop and
@@ -3397,10 +3401,6 @@ func _sync_position_to_vm(direction: int, keep_square: bool = false) -> void:
 	_vm.write_byte(EclVM.PARTY_X, _pos.x)
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
-	if bool(_kov_cfg().get("heading_is_facing", false)):
-		# Combat 222 (DOSBox lab combat222: the heading cell 4 after the tunnel's exit at 6,15 S; Talonius' Pools
-		# GDVars.mapState.facing, read only: one facing for the 3D walk and the map of the lands, doubled, 8-way).
-		_vm.write_byte(String(_kov_cfg().get("heading", "0")).hex_to_int(), direction * 2)
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
 	var kept := _square_kept and _vm.read_byte(EclVM.PARTY_X) == _pos.x and _vm.read_byte(EclVM.PARTY_Y) == _pos.y
 	# Main chat 225 (check 902, Combat Chat 129, DOSBox: 4.35's init puts the party at 10,1 by WRITE_MEM after a lost
@@ -5479,7 +5479,8 @@ func _enter_script(file_no: int, block_id: int, follow_map: bool = true, arrive:
 	# And the head cell: no portrait, so a PICTURE shows its PIC (v1.3 EclInit; Talonius' Curse EclInit, read only).
 	# Main chat 204, P170 (DOSBox: Curse's opening at 7,13 E, PICTURE 10 the arm with the patterns, lab data/c204/p170
 	# o4 and o5): ours kept the save's 0x6DE1 and drew a portrait's head instead.
-	_vm.write_byte(EclVM.PICTURE_HEAD, 255)
+	if not EclScript.rule("no_picture_head"):
+		_vm.write_byte(EclVM.PICTURE_HEAD, 255)    # Death Knights' EclInit leaves the cell (Combat 223: its saves hold 0)
 	# GAME.OVR 0x7792, the same routine (before the loading test): 0x49E6 = 1. The wilderness
 	# bands' scripts set it to 0 while the wilderness view is up and back to 1 at their sites; the
 	# encounter menu offers ADVANCE only while it is set (chat 18, EclVM._show_encounter_menu).
@@ -6176,6 +6177,15 @@ func _kov() -> bool:
 	return _vm.read_byte(String(c.get("flag", "0")).hex_to_int()) != 0 and _vm.mem[EclVM.VIEW_3D] == 0
 
 
+## Whether the map of the lands is the view, a camp over it too (Combat 223: Death Knights' save from the map keeps the
+## last 3D square and its byte as loaded and writes the state before the camp 3; the original's slot H: 6,15 S, 150, 3).
+func _kov_map_up() -> bool:
+	var c := _kov_cfg()
+	if c.is_empty() or _vm == null or _vm.ecl == null:
+		return false
+	return _vm.read_byte(String(c.get("flag", "0")).hex_to_int()) != 0 and _vm.mem[EclVM.VIEW_3D] == 0
+
+
 func _kov_step(d: int) -> void:
 	var c := _kov_cfg()
 	var from := Vector2i(_vm.read_byte(String(c.get("x", "0")).hex_to_int()), _vm.read_byte(String(c.get("y", "0")).hex_to_int()))
@@ -6262,7 +6272,11 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 					# down; Talonius' Pools explore.pas MapMainMenu and ResolveMovement, read only: any extended key in move
 					# mode ends the map's menu loop, Esc too, and the caller's ResolveMovement takes the wilderness step at
 					# the facing). Ours only left move mode. The heading's diagonals (odd) aren't ours' steps: none taken.
+					# Combat 223: the step is at the party's facing (the save's 0xA03, DS:0xC075; Pools' mapState.facing), not
+					# the heading cell: the original's slots G and H hold 0 there facing W and S, and H loaded keeps 0.
 					var hd := _vm.read_byte(String(kc.get("heading", "0")).hex_to_int())
+					if bool(kc.get("heading_is_facing", false)):
+						hd = int(_facing) * 2
 					if hd % 2 == 0 and hd < 8:
 						_kov_step(hd / 2)
 			return true

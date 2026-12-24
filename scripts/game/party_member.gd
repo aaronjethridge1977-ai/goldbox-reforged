@@ -2005,7 +2005,9 @@ func to_record() -> PackedByteArray:
 	for i in 7:
 		d.encode_u16(0x88 + i * 2, clampi(money[i], 0, 65535))
 	d.encode_u16(0x102, load_word & 0xFFFF)
-	for i in spell_book.size():
+	# Pool's book is 0x33-0x6A; Death Knights' 115 known flags (its .WIZ, OriginalSave._write_spells_file) would run on
+	# over the saves, the coins and the levels (Combat 223).
+	for i in mini(spell_book.size(), 0x6B - 0x33):
 		d[0x33 + i] = spell_book[i]
 	for i in range(0x17, 0x2C):
 		d[i] = 0
