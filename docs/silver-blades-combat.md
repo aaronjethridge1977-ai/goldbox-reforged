@@ -630,3 +630,35 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   8 poked to 9, the same on a mage scroll, no message caught: frames between polls). Ours the same (class_flags 72 &
   the cleric scroll's mask = 0: WRONG CLASS; lab rd186.gd). So the OOPS! is reached only by a thief 11+ (a mage scroll
   listed from 11, read on 75%), whose fight path stays unbuilt until a save has one.
+
+## 16. Combat Chat 222 (2026-12-24): P247 Death Spell, P245 the umber hulk, P250 the pyro-hydra, P248, P249
+
+- **Death Spell (110, P247).** Talonius' Silver Blades magic.pas SpellDeathSpell (read only): one budget of 4d20 x 2
+  over the area's figures (area 9: the 3 x 3 round the aim) in the list's order; each costs by the record's highest
+  level (+0xEE): 0 1, 1 2, 2-3 8, 4-5 16, 6 16 (max HP +0x70 up to 51) or 20, 7-8 20, 9 and up 162; a figure the
+  budget covers and without targetFlags (+0x15E) bit 3 DROPS DEAD (KillCreature: no save, no resistance); any other is
+  skipped and the budget goes on. DOSBox (combat177/olab, save J's commander fight, 110 poked into NESSA; combat177
+  c222dsa.log): BEGINS CASTING, the aim at her later turn, D108-D111 3 + 4 + 3 + 8 = 36, one BC TROOPER / DROPS DEAD
+  (97.30); the troopers' +0xEE is 8 (combat222 face2.py), cost 20: the 16 left covers none. Ours before: the table's
+  effect, nothing (combat_spells.gd death_spell; game.json death_spell).
+- **The umber hulk (MON1 46, its 70, P245).** effhndlr.pas's handler for 70 (named EffReflectSpell) runs in condition
+  14, once at the computer's turn start (combatai.pas, fxengine.pas TriggerEffectsWithCondition 14: 58, 67, 70, 80,
+  81, 83, 104, 107): spell 68's aim (range 0, so the figures beside it); beside it, GAZES..., the picture flies, a
+  failed save vs spells STARES BLANKLY, confusion (35) for 1d10 + 2 rounds; the turn goes on. Built on ours' confusion
+  (combat.gd _sb_confusing_gaze). DOSBox: the hulks (the troopers' block 67 made block 46 in olab's MON1CHA, put back
+  after) walked up and struck with no gaze (combat177 c222hkb.log 15.80: they start their turns away); a longer run
+  broke the original's creature list (c222hkc_cl.log 83.5: a made-up fight), so the gaze is code only.
+  **Silver's confusion arms (not built):** EffConfusion is Curse's but runs away with 111 (built: game.json
+  fear_effect) and goes berserk with 77 EffBerserk, whose add prints GOES BERSERK and whose handler prints it again,
+  forbids spells, and on its end sets the side to 0 (Curse's 137 restores the old side). Ours runs Curse's 137.
+- **The pyro-hydra (MON1 27, its 67, P250).** EffBreatheFireAdjacent, condition 14: from the second round while the
+  record's attacks byte (+0x121: 24) is at least the rounds ended, at its own target beside it: BREATHES FIRE, the
+  picture flies, a save vs breath, 8 fire through the damage routine (halved on the save). Ours before: 67 held, no
+  breath (combat.gd _sb_fire_adjacent). Code only (no Silver save near the hydras).
+- **The Fine Long Bow (P248, combat's half).** Silver's ITEMS: type 24 (Long Bow) flags 11 (0x0B), type 26 (the Fine)
+  15 (0x0F): the 0x04 bit adds Strength to hit and damage, which ours' recalc already reads (party_member.gd
+  FLAG_MELEE). No change; the DOSBox fight is the Player's.
+- **SPELLS TO CHOOSE's row 24 (P249).** MenuVertical (menucore.pas, read only) offers NEXT while rows lie below the
+  page (total - 18 > top) and PREV while the top is past the list's leading headings (top > 1): a 19-row list's second
+  page starts at top 1 (the first spell, its heading above) with LEARN alone, in the original too. Ours' rule is the
+  same (party_menu.gd _learn_menu). Not seen in DOSBox (no Silver save at a level-up with a long list).
