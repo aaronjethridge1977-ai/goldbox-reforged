@@ -487,6 +487,39 @@ repainted its old rope over the seventh row's AC and HP after the join (the fram
 **Next on the path:** the tower's crypts (ECL2.48's events 2-14: the crypts torn open, the hordes, OFF LIMITS gates,
 YOU DESCEND WITH OTHER KNIGHTS; random undead after ten quiet steps, 0x8ADD) from slot J.
 
+**The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
+slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
+GARREN), H (the map of the lands at the tower after the tunnel); ours on combat221/dkgameI with the original's SAVE):**
+**Compared:** the crypts from J with combat220's frames (h11-r110, 93 pages: the torn crypts, the hordes, DURFEY's
+pages, OFF LIMITS, YOU DESCEND WITH OTHER KNIGHTS, ANOTHER FORCE OF KNIGHTS, Sturm's tomb at 5,13); the tomb's tunnel
+west (ECL2.48 event 14 at 2,13 sets 0x4C6A bit 4 and says nothing; 1,15's door S is the way into ECL2.49 at 1,0 S);
+then ECL2.49 from D (f/t40-z13: the dragon and SIR GARREN at 1,3, the hordes at 3,7, 8,5, FLARE at 12,2, the
+treasure fights at 14,7 and 12,11) and from G (f/g10-p74: the corpses' fight at 7,11, SIR GARREN's menu, TAKE SWORD,
+DAMAGE, DURFEY shatters the sword, JOURNAL ENTRY 31, Soth's bolt, WATCH, DURFEY hit; VIEW SIR LOIN; 6,15's pallets,
+ATTACK, YES, Lord Soth's fight, his pages, YOU PROCEED INTO THE FRESH AIR, the map of the lands): **all pixel-equal
+after nine fixes**, but the dice (who moves first, who DAMAGE hits, the hit points) and the mini-map's place line
+(QoL: with x and y both two digits its time goes up a row, main chat 118). (1) **SPRITE_START 255 shows its picture
+at any distance** (0x8CEE START 255, 2, 1, 0; 0x8DB4 255, 1, 1, 15; 0x9036; f/i14, j14, m16; Pools' DisplayMonster:
+the picture when the distance is 0 or the sprite 255; ecl.json sprite_255_picture_at_once). (2) **The refresh CALL
+clears the picture flags** (ECL2.49 0x820B PICTURE 5, CALL 0x2DCB, SPRITE_START 64, 2, 255: SIR GARREN's figure,
+f/u14; refresh_clears_picture as Silver's). (3) **A joined NPC fights as its CPIC block** (DURFEY, NPC_ADD 74: .GAM
+0x3E 0xB2, 0x61 74; f/u31; npc_cpic_icon as Curse's). (4) **The fight panel's name light magenta when the member can
+level up** (f/u31, w21, x21; Pools' DisplayCreatureName). (5) **DAMAGE ends on PRESS BUTTON OR ENTER TO CONTINUE**
+(f/g22, g32; damage_press_own; START.EXE holds both prompts) **and each hit redraws the list on the current member**
+(f/g32: LOAD_CHAR DURFEY, DURFEY lit; damage_lights_current). (6) **Every game: a figure a script starts after its
+fight stays** (0x896E COMBAT, SPRITE_START 64, 0, 255: SIR GARREN's figure under his menu, f/g17; main.gd
+_on_treasure_closed took it down with the fight's old picture). (7) **CLEAR_TEXT_EXIT's redraw prints the place line**
+DAMAGE had blanked (f/g34). (8) **VIEW's boxed page** as Champions' (f/g51: the .GAM's race, class, order, god, robe at
+0x20-0x24; the name in the level-up colour; no VIEW: title, ITEMS lit as Pools' ViewCharMenu; the rule over the middle
+pillar is 8X8D1 202's symbol 12, a cross: frame fixed cross). (9) **Esc on the map of the lands clears the text box**
+(f/p50, p60; Pools' MapMainMenu ends its loop, whose end clears the box). **Seen, not built (small):** after the
+exit the original's list stays as DAMAGE drew it (DURFEY lit, f/g34, and after a turn g41) though the member is SIR
+LOIN again (VIEW, f/g51: Pools' EXIT restores the LOAD_CHAR'd member); ours lights SIR LOIN at once. After the tunnel's
+NEW_ECL 17 the map's party mark stands a row up (y 75) until Esc's redraw puts it at the tower (y 83, f/p50, p60);
+ours keeps y 75. The random undead fight's first page (0x8B7B START [7F7A], 2, ...) not met in ours (quieted).
+**Next on the path:** the map of the lands from H (the tower behind; Vingaard's pages after the hiding man; the dragons'
+branch), a .PTY writer, LOAD_WALLS' slots 1-3.
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
