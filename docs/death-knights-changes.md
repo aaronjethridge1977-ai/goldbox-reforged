@@ -730,6 +730,17 @@ The books' rules (paladins, rangers' druid and mage spells, the higher levels, t
 temples, the copy-protection word to skip) are in `docs/krynn-plan.md` 1b and the Player's strategy notes; this file
 adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as Champions' did.
 
+- **TURN and the dragons at Kalaman's bazaar (Combat 224, lab combat224; the original from combat217's slot B, 5,6
+  N 14:05, put in as B and today's B kept in origB/):** THE BAZAAR CENTER. WAIT HERE? NO: the question stays through a
+  turn and Esc (f/n00-n40, ours pixel-equal but the QoL mini-map). YES, LISTEN, GIVE HIM THE SLEEPSTONE? NO: the blue
+  dragons' fight (ECL1.32 0x89A8 LOAD_MON 2, 3, 2): **TURN is offered only while the fight has loaded an undead kind**
+  (BAND AIDA f/e00 MOVE AIM USE CAST QUICK, BOO BEGONE e430 MOVE AIM USE CAST GUARD QUICK; with undead loaded TURN
+  shows: combat220 m30, combat221 u31; Pools combat.pas CombatMenu with eclvm.pas LOAD MONSTER, as Champions'): the
+  undead level is the record's 0x31 (MON1CHA: GHOUL 3 ... LICH 12; SKEL WARRIOR, DEATH KNIGHT and the dragons 0).
+  Ours offered TURN in every fight: fixed (fight_menu turn_loads_at 0x31). **Open: the dragons' places**: the original
+  set the three blue dragons apart (AIM: ranges 2, 6, 8 from BAND, e21-e23; one in the first view, d40), ours set them
+  in a row before the party (ours d40, d40b with another seed). After the won fight A MOCKING LAUGH, VEXED ... VANISHES
+  and EVIL ATTACKS (d80-da0, the 9B28 branch as Combat 217's) not compared past the fight (ours' pages depend on it).
 - **Training (Combat 224, lab combat224; the original on :90 from slot E, Vingaard's hall at 11,5: ECL1.33 0x85D4
   'WELCOME. WILL YOU TRAIN?' YES, [7EA8] 127, PROGRAM 0; saved to F, the files compared with E's, then F put back):**
   the party menu is Pools' vertical one (column 9 from row 12, the lit line inverse, row 24 SELECT alone; f/t30) with
