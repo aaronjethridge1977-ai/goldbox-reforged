@@ -1,0 +1,368 @@
+{
+	"_about": "Pools of Darkness' character record (CHRDAT<x><n>.SAV and a single character's .PC, 510 bytes; items in .THG, 63 bytes each, Curse's size again, no scroll bundles; effects in .EFX, 9 bytes) moved into the engine's (Pool's 285-byte) record as a party loads (scripts/game/record_map.gd), as content/silverblades/record.json. Main chat 300 (the Lead's 12:57 item, Jeremy: Pools ahead of the rest of Krynn): research only, no engine work yet; the offsets worked out from Talonius' Pools of Darkness rebuild's record type (v1.1, read only) and checked on the GOG copy's CHRDATA1-2.SAV (BINKY, half-elf, 750,000 XP, 200 platinum; Guy de Valois, human paladin 12, 1,500,001 XP). docs/pools-changes.md section 2 has the whole layout. Money: only platinum, gems and jewellery remain (3 words at 0x14B), the engine's coins 4-6. Races renumbered (elf 0 ... human 5, monster 6). Spell slots are 3 lists of 9 levels (cleric 0x17D, druid 0x186, magic-user 0x18F). Not moved yet: memorized spells past 21, spells known past 56 (to 125), spell slots 4-9, the druid's list, the highest level (0x130), hit dice (0x138), the dual level (0x139), turn-undead level (0x13A), old class levels (0x158), peak levels (0x15F), XP and max HP before a drain (0x176, 0x17A), creature type and immunities (0x1A4, 0x1A5), magic resistance (0x1EB), the can-level flag (0x1EC). Unchecked in play.",
+	"size": 510,
+	"items": "THG",
+	"item_size": 63,
+	"effects": "EFX",
+	"fields": [
+		[
+			"name",
+			"0x0",
+			"0x0",
+			16
+		],
+		[
+			"base THAC0",
+			"0x2D",
+			"0xAC",
+			1
+		],
+		[
+			"race",
+			"0x2E",
+			"0xAD",
+			1
+		],
+		[
+			"class",
+			"0x2F",
+			"0xAE",
+			1
+		],
+		[
+			"age",
+			"0x30",
+			"0xB0",
+			2
+		],
+		[
+			"max HP",
+			"0x32",
+			"0xB2",
+			1
+		],
+		[
+			"spells known 1-36",
+			"0x33",
+			"0xB3",
+			35
+		],
+		[
+			"spells known 38-56",
+			"0x57",
+			"0xD7",
+			20
+		],
+		[
+			"icon size",
+			"0x6C",
+			"0x131",
+			1
+		],
+		[
+			"saves",
+			"0x6D",
+			"0x132",
+			5
+		],
+		[
+			"movement",
+			"0x72",
+			"0x137",
+			1
+		],
+		[
+			"thief skills",
+			"0x77",
+			"0x13B",
+			8
+		],
+		[
+			"npc",
+			"0x84",
+			"0x147",
+			1
+		],
+		[
+			"modified",
+			"0x85",
+			"0x148",
+			1
+		],
+		[
+			"coins (platinum, gems, jewellery)",
+			"0x90",
+			"0x14B",
+			6
+		],
+		[
+			"class levels",
+			"0x96",
+			"0x151",
+			7
+		],
+		[
+			"gender",
+			"0x9E",
+			"0x166",
+			1
+		],
+		[
+			"alignment",
+			"0xA0",
+			"0x167",
+			1
+		],
+		[
+			"attacks",
+			"0xA1",
+			"0x168",
+			2
+		],
+		[
+			"unarmed rolls",
+			"0xA3",
+			"0x16A",
+			2
+		],
+		[
+			"unarmed dice",
+			"0xA5",
+			"0x16C",
+			2
+		],
+		[
+			"unarmed mod",
+			"0xA7",
+			"0x16E",
+			2
+		],
+		[
+			"base AC",
+			"0xA9",
+			"0x170",
+			1
+		],
+		[
+			"random id",
+			"0xAB",
+			"0x171",
+			1
+		],
+		[
+			"XP",
+			"0xAC",
+			"0x172",
+			4
+		],
+		[
+			"class mask",
+			"0xB0",
+			"0x17B",
+			1
+		],
+		[
+			"rolled HP",
+			"0xB1",
+			"0x17C",
+			1
+		],
+		[
+			"xp award",
+			"0xB8",
+			"0x198",
+			2
+		],
+		[
+			"icon",
+			"0xBD",
+			"0x19A",
+			2
+		],
+		[
+			"icon size 2",
+			"0xC0",
+			"0x19D",
+			1
+		],
+		[
+			"icon colours",
+			"0xC1",
+			"0x19E",
+			6
+		],
+		[
+			"cleric spells per day 1-3",
+			"0xB2",
+			"0x17D",
+			3
+		],
+		[
+			"magic-user spells per day 1-3",
+			"0xB5",
+			"0x18F",
+			3
+		],
+		[
+			"items",
+			"0xC7",
+			"0x1A6",
+			1
+		],
+		[
+			"hands",
+			"0x100",
+			"0x1DF",
+			1
+		],
+		[
+			"save bonus",
+			"0x101",
+			"0x1E0",
+			1
+		],
+		[
+			"load",
+			"0x102",
+			"0x1E1",
+			2
+		],
+		[
+			"status",
+			"0x10C",
+			"0x1ED",
+			1
+		],
+		[
+			"enabled",
+			"0x10D",
+			"0x1EE",
+			1
+		],
+		[
+			"hostile",
+			"0x10E",
+			"0x1EF",
+			1
+		],
+		[
+			"quickfight",
+			"0x10F",
+			"0x1F0",
+			1
+		],
+		[
+			"THAC0",
+			"0x110",
+			"0x1F1",
+			1
+		],
+		[
+			"AC",
+			"0x111",
+			"0x1F2",
+			2
+		],
+		[
+			"cur attacks",
+			"0x113",
+			"0x1F4",
+			2
+		],
+		[
+			"cur rolls",
+			"0x115",
+			"0x1F6",
+			2
+		],
+		[
+			"cur dice",
+			"0x117",
+			"0x1F8",
+			2
+		],
+		[
+			"cur mod",
+			"0x119",
+			"0x1FA",
+			2
+		],
+		[
+			"HP",
+			"0x11B",
+			"0x1FC",
+			1
+		],
+		[
+			"cur movement",
+			"0x11C",
+			"0x1FD",
+			1
+		],
+		[
+			"STR",
+			"0x10",
+			"0x11",
+			1
+		],
+		[
+			"INT",
+			"0x11",
+			"0x13",
+			1
+		],
+		[
+			"WIS",
+			"0x12",
+			"0x15",
+			1
+		],
+		[
+			"DEX",
+			"0x13",
+			"0x17",
+			1
+		],
+		[
+			"CON",
+			"0x14",
+			"0x19",
+			1
+		],
+		[
+			"CHA",
+			"0x15",
+			"0x1B",
+			1
+		],
+		[
+			"exceptional STR",
+			"0x16",
+			"0x1C",
+			1
+		],
+		[
+			"memorized spells (Pool's 21 of Pools of Darkness' 141)",
+			"0x17",
+			"0x1E",
+			21,
+			141
+		]
+	],
+	"values": [
+		[
+			"race",
+			"0x2E",
+			"0xAD",
+			{
+				"0": 2,
+				"1": 4,
+				"2": 1,
+				"3": 3,
+				"4": 5,
+				"5": 7,
+				"6": 0
+			}
+		]
+	]
+}
