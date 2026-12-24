@@ -14703,6 +14703,20 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 542 (2026-12-24): trained (BAND, BOO cleric 16; MOONSHINE mage 15: Meteor Swarm, Power Word Kill)
+
+- **Run `player_543` (lab folder `runs/player_543`; the post said 542), from 00:54, unattended.** DOSBox :96 pid 1467669.
+- **Overland back to Kristophan** (keys, `runs/player_540/ov.sh`): Home x3, Left x9 from the cleft (17,7; dqw's "3,9" is
+  not the overland square). On the way: an elves' barge, a farmer, **"ANOTHER COMPANY OF ADVENTURERS OFFER TO SHARE THE
+  HOSPITALITY OF THEIR CAMP"**: NO. "THE CITY OF KRISTOPHAN. DO YOU ENTER?" YES: 37,16 (outside); step E: CITY -> 20,19.
+- **Champions Guild (13,4)**: TRAIN (`t`; Down picks the next member): BAND and BOO cleric 16 (94 HP), **MOONSHINE mage 15
+  (61 HP): her pick list runs to 9th level (Mass Charm, Mind Blank, Power Word Blind at 8th; Meteor Swarm at 9th)**:
+  learnt **METEOR SWARM**. The pick list wraps (16 rows here); read the lit row from the picture's cyan.
+- **New slots** (`dqc memorize`): MOONSHINE 4th, 5th, 8th, 9th (Ice Storm, Cone of Cold, Otto's, Meteor Swarm); the clerics
+  4th-7th (**their first 7th-level slot**: Cure Serious, Cure Critical, Heal, **Restoration**). Rested in the supply
+  closet (20,1) 12:30 h, no wanderer. **MOONSHINE scribed Power Word Kill** (MAGIC, SCRIBE, Down, `s`, EXIT, KEEP; 8:15 h):
+  her 9th-level slot let her (Player 539: refused at M14). dqsheet: gate clear, SPELLS clear. Slot I = `kristo542_ready`.
+
 ## Player 541 (2026-12-24): Hulderfolk Wood done: the leaf riddle, the King's reward, the month asleep, Elea's errand, out
 
 - **Run `player_542` (lab folder `runs/player_542`; the post said 541), 00:37 - 00:52, unattended.** Slot I =
