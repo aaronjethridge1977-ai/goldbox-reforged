@@ -11,7 +11,8 @@ the work list. Sources, each line tagged:
   the script machine; the rules), as main chat 250 did for Silver.
 - *files*: Pools' own game files (the GOG copy, read only), decoded with our tools (`tools/ecl.py --pools`: all 56
   script blocks of ECL1 decode with no errors) or measured (file sizes, DAX indexes, the shipped characters).
-- **open**: not yet checked; **nothing here is checked in DOSBox yet**.
+- **open**: not yet checked. Sections 1-5 are unchecked in DOSBox; section 6 (main chat 301) settles lines from
+  the Player's DOSBox saves.
 
 Lab: `~/gbr/lab/data/c300/pd/` (`rcmp300.py`, `rcmp300.tsv`: the two rebuilds routine by routine, 1,122 routines, only
 26 the same: Pools' rebuild names and orders things its own way, so the list finds routines, it doesn't measure the
@@ -48,8 +49,8 @@ the script memory, the pictures and the money all change shape.
 9. **Sound and the frame** (section 1): ZOUNDS and MUSIC; STARTUP / CONTROL / VACE (the intro and finale films:
    formats open); the transfer save Z around the finale.
 
-**Open, for a first DOSBox pass:** the import of one of Jeremy's Silver saves (money, Fire Touch, effects, items) and
-the opening script's treatment of an imported party; COMBAT's added copies with status 9; the bank-0 cells in 4.2a;
+**Open, for a first DOSBox pass:** (the import and the opening for an imported party: settled from the Player's
+saves, section 6, but a nonzero platinum carry and the item effects' ids); COMBAT's added copies with status 9; the bank-0 cells in 4.2a;
 the paladin's Cure Disease; Remove Curse; locked doors.
 
 Reading lane, 2026-12-24. Sources: Talonius' rebuilds (Silver v1.3, Pools v1.1; read only,
@@ -914,3 +915,59 @@ Nothing here has been checked in DOSBox. Each line tells what changes for our en
   main path.
 - *code* Overland movement has its own routine (Pools explore.pas MovePartyWilderness), and terrain sets the fight's
   arena.
+
+## 6. Main chat 301: the import and bank 0, from the Player's DOSBox saves
+
+The Lead's (a) (12-24 15:56): a DOSBox lab first, copied, not built. `~/gbr/lab/data/c301/pdlab/` holds a copy of the
+Player's Pools lab (`pd.conf` pointed at the copy, `pdroot` with the import's source in `SECRET/SAVE`,
+`font_pools.json`) and copies of three of the Player's saves (`saves/p163a_start`, `p163c_phlan_rested`,
+`p164a_haldor_kit`). The Player's saves are the original's own output (Player 163 imported Silver Blades' final save,
+slot H, `p162e_16_ending`, through LOAD SAVED GAME, SECRET, in DOSBox), so they settle lines without a new DOSBox
+run. `imp301.py` compares each Silver record (439 bytes, `.STF` items 67 bytes, `.SFX`) with the Pools record the
+original wrote right after the import (`p163a_start`, 510 bytes, `.THG` 63, `.EFX`), run by run (section 3's 13
+runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (address A at file offset A - 1).
+*seen* below means read from those saves' bytes; the second look is Player 163's sheets (README 'Player 163').
+
+**6.1 The import (section 3's open lines):**
+- **The 13 runs are right:** in all five imported members every byte inside the runs is Silver's own except the
+  ones listed here, and every byte outside them is 0. The race byte drops by 1 (human 6 -> 5) in all five.
+- **Money:** the run 0x10B -> 0x14B starts at Silver's platinum, and the class levels later in the same run (0x111
+  -> 0x151) landed byte-exact, so platinum, gems and jewellery carry and copper, silver, electrum and gold are in no
+  run (dropped). The party had no coins of the kept kinds (VALA's 1,095 platinum went with her: an NPC), so a
+  nonzero carry is not seen yet; the run's alignment is.
+- **Memorized spells all clear** (*seen*: 0 nonzero bytes in 0x1E-0xAA for all five; Silver's held 7-36 each).
+- **Fire Touch:** Pools' known spell 118 (0x128) holds Silver's attack level byte (0xE6) in all five (14, 15, 1, 1,
+  1): nonzero for every member, so **every imported character knows Fire Touch** (*seen*; Player 163 saw it in
+  NESSA's grimoire). A character made in Pools (HALDOR) has 0.
+- **Recomputed** (*seen*): base THAC0 (0xAC) and the current THAC0 and AC (0x1F1-0x1F3; KELVAN, TOMAS and ALWYN
+  2 AC worse: the Cloak of Displacement's 2 is lost under magic armour, as Player 163 saw); the dual level (0x139)
+  0 for humans who never changed class; **max HP kept, rolled HP raised** where the Constitution pass came out
+  lower (GARRET +4, ALWYN +3, TOMAS +2, NESSA +1, KELVAN 0); the byte after the icon (0x19C, Silver's 0x155) is the
+  member's place in the party, worked out again (one lower each: VALA's place gone); current movement (0x1FD)
+  from the load (Silver's stored value was twice Pools'); creature type and immunities (0x1A4, 0x1A5) both 2;
+  the record's pointers (0x143-0x146, the 0x1A7-0x1EA item and effect links).
+- **Items:** all 16 a member came over; the 63 bytes are Silver's except the link (0x2A-0x2D). The Boots of Speed
+  (type 45) **plus is set to 2** (Silver's 6), not raised by 2. The Cloaks of Displacement (type 58) are unchanged
+  because Silver's already carry effect 89 (0x3D): the rule changes nothing for them. Readied (0x34) and
+  identified (0x35) bytes kept (so unidentified names show, as Player 163 saw). No scroll bundle in this party.
+- **Effects:** the five data bytes of every effect are Silver's (KELVAN 105, 89, 72; GARRET 61, 74, 89, 72; ...);
+  only the 4-byte next link differs. Whether each id means the same in Pools: the buffs Player 163 cast (Bless 1 ...
+  Barkskin 13) are Silver's ids; the item effects (61, 72, 74, 89, 105) still **open**.
+- **The opening for an imported party** (*seen*, `p163a` -> `p163c` -> `p164a`): XP, class levels and money of the
+  five unchanged through the code question, Rolf's tour, Phlan's first rest and the training hall (nobody can train:
+  below the next level). Pools caps, drains and strips nothing at the start.
+
+**6.2 Bank 0 (4.2a), across the 642 saves:**
+- **0x20 = the member count** (0x40B) in 642 of 642: the party size, as read.
+- **0x24 (the map pane) = 1 - 0x22 (the 3D flag)** in 642 of 642; 0x22 is 0 in 60 saves, the area-map ones (map
+  17 around Hulburg and Thar, 32 before the aerie, 83 and 81's sites).
+- **0x34, 0x35, 0x11 do not hold the square** (x 163, y 185, facing 99 of 642 agree with the save's 0x400-0x402):
+  the stored bytes are stale, so a script's read must come from the party itself, as the code says (Silver's 0xC04B
+  rule); ours must not read these from the bank.
+- 0x13 (map id) = 0xC6 (the loaded 3D map) in 490 of the 582 3D saves; 0xC6 is 0 in most of the other 92: partly.
+- **0x30 the training mask** is 127 only in the six saves in a training hall (`p185_lv1` ... `p185_trained`), 0 in
+  636: agrees.
+- 0x27 (the difficulty) is 3 in every save (the Player never changed it); 0x28 (the price scale), 0x31 (open the
+  vault), 0x23 (the raw facing) and 0x03 (movement state) are 0 in every save; 0x39 (PRINT's colour) 0 in 619.
+- Still **open** (a script use or a DOSBox read in play): 0x16 the previous script, 0x17/0x18 the square before
+  the last step, 0x1A no area map (1 in 143), 0x2B/0x2C the rest period and interruption chance, 0x37/0x38, 0x3A/0x3B.
