@@ -64,13 +64,18 @@ func render(map: GeoMap, walls: WallSet, x: int, y: int, facing: int) -> PackedB
 		if back_pics.size() == 3 and map.flag(x, y) < 0x80 \
 				and hour >= int(GameData.game().get("backdrop", {}).get("night_from_hour", 99)):
 			pics.append(back_pics[2])
-		for pic: Dictionary in pics:
+		for i in pics.size():
+			var pic: Dictionary = pics[i]
 			if pic.is_empty():
 				continue
+			# Combat 219: the night sky drawn whole, its light magenta too (Talonius' Pools view3d.pas DrawBackdrop blits
+			# the sky picture with flag 0, read only; DOSBox lab combat218 f/a3 and combat219 f/v3: screen 70,59, the
+			# night block's 46,35, light magenta; ours had let the day picture's light cyan through).
+			var opaque := i == 1
 			for yy in mini(int(pic.h), SIZE):
 				for xx in mini(int(pic.w), SIZE):
 					var c: int = pic.px[yy * int(pic.w) + xx]
-					if c != 13:
+					if c != 13 or opaque:
 						px[yy * SIZE + xx] = c
 	var visible := _visible_walls(map, x, y, facing)
 	for distance in 3:          # 0 far, 1 middle, 2 near
