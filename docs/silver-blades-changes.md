@@ -1384,7 +1384,8 @@ king, the wyvern's lair, the dead mage). Cases by `ev52.py` from real neighbours
    as a step's script found them) and `draws_seen` (refresh CALLs and fights), main.gd `_step_line_held`. After: the
    lift's frames equal; levels 1-4 and chat 281's temple level (keys7, keys8) as before.
 3. **The test build** (section 19 item 5): `test.blocks` + 49, 50 (card "to the Mines' levels"); the hole's 64 still
-   stops. areas.json: 2:49 The Mines: Levels 1-4, 2:50 The Mines: Levels 5-8 (P218; unconfirmed).
+   stops. areas.json: 2:49 The Mines: Levels 1-4, 2:50 The Mines: Levels 5-8 (P218; unconfirmed); since main 299 (P239, Jeremy 2026-12-24) a name a level by the
+   lift's 0x4C69 ("levels": The Mines: Temple Level, Level 1 ... Level 10, on 2:49-2:51).
 
 4. **The hole's area** (ECL2.64, GEO2 map 64; *seen*): through the hole from the temple level (chat 281's case), then
    from real neighbours (`nb52.py 64`): the screams (YOU HEAR SCREAMS FROM THE SOUTH., YOU SEE STAIRS DOWN TO THE NORTH.),
