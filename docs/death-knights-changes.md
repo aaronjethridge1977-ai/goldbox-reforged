@@ -391,6 +391,11 @@ T0, U0, U1, V0, W10 pixel-equal. Not seen: the rest itself (the bazaar's 'GO TO 
 none in START.EXE's image: no shift, as ours. **The fight's clock:** a minute a round as Pools' EndOfRound, ours'
 main.gd already; the won-at-once EVIL ATTACKS fight took one minute in both (20:06 to 20:07, f/y3_1): the patrol's and
 the pavilion's minutes differ by their rounds (dice).
+**The lit member at Kalaman's PRESS, two more negatives** (Combat 218, after LOAD C at 12,5: SHUT FOR THE NIGHT. in
+move mode with Up, Left, Down (f/P1-P7_1), KNIGHTS GUARD THE BAZAAR GATE. with Down twice (f/Q3_0, Q3_1): SIR LOIN
+kept). Pools' WAIT_KEY (eclvm.pas EclContinuePrompt -> eclmenu.pas MenuHorizontalCharacterSelect, read only) steps the
+member only for an extended key, off the area map and with zone0's in-dungeon byte 1: DKK's 0x4BE6 is 1 here, so not
+that. Still open: the positive control after a LOAD at the outpost.
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
