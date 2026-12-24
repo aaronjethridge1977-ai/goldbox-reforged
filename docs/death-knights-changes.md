@@ -529,7 +529,17 @@ ResolveMovement then takes MovePartyWilderness's step; E leaves with none. **The
 (Pools' one mapState.facing; the original's [4BEA] 4 after the tunnel's 6,15 S): ours kept the last map step's (0) and
 the Esc step went north, refused. Built: overland_walk escape_steps, heading_is_facing (main.gd _move_menu_key,
 _sync_position_to_vm, _kov_step: a map arrow turns the party too); ours' p60 now pixel-equal. So the "mark a row up"
-of Combat 221 was this step, not a stale mark. Still open: the list kept as DAMAGE drew it after a script's exit.
+of Combat 221 was this step, not a stale mark.
+
+**The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
+0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
+lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
+LOIN's, the walking member. Pools' EclRedrawExit draws the view and the place line, not the list, then EclExit puts the
+member back; MapMainMenu draws no list for MOVE, a turn, leaving move mode or any other key in move mode (Talonius'
+Pools eclvm.pas, eclmenu.pas UpdateEclDisplay, explore.pas, read only; Silver's MapMainMenu the same). Built: ecl.json
+exit_keeps_list (Curse's, main chat 222), CLEAR_TEXT_EXIT keeps it as EXIT does (ecl_vm.gd _restore_pick_keep_list),
+and in a move-mode game MOVE and the keys in move mode leave the list (main.gd _move_key_keeps_list; Silver too, from
+the code). Ours g33-g50 equal the original's but for the dice's HP digits.
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys

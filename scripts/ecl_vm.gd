@@ -1589,6 +1589,16 @@ func _hurt(m: PartyMember, damage: int) -> void:
 		list_lit = selected
 
 
+## EXIT puts the walking member back without redrawing the party list (main chat 222, rule exit_keeps_list): the list
+## stays lit as the script last drew it until the walking loop draws it again (main.gd's after_lit).
+func _restore_pick_keep_list() -> void:
+	var shown := list_lit
+	_restore_pick()
+	if EclScript.rule("exit_keeps_list") and shown >= 0 and party != null and shown < party.size() and shown != selected \
+			and not (arrival_list and running_entry == 4):
+		after_lit = shown
+
+
 ## The original's saving throw (GAME.OVR 0x2BC4D, the same one fights use: Combat's `_save`): a natural 1
 ## fails and a natural 20 saves whatever the bonus (chat 61; ours had added the bonus to every roll).
 func _save_roll(m: PartyMember, bonus: int, kind: int) -> bool:
@@ -2082,11 +2092,7 @@ func _exec(ins: Dictionary) -> void:
 			# under the walking menu, so this wait is a menu's (P120 B: the game speed).
 			if _wait_typing(true):
 				return
-			var shown := list_lit
-			_restore_pick()
-			if EclScript.rule("exit_keeps_list") and shown >= 0 and shown < party.size() and shown != selected \
-					and not (arrival_list and running_entry == 4):
-				after_lit = shown    # EXIT puts the walking member back without redrawing the list (main chat 222)
+			_restore_pick_keep_list()
 			if running_entry == 4:
 				arrival_list = false    # the arrival's end draws the list again (main chat 238, NewEclDone)
 			if arrival_step and running_entry == 1:
@@ -2150,7 +2156,10 @@ func _exec(ins: Dictionary) -> void:
 				picture = 255
 				picture_up = false
 				gfx_shown = false
-			_restore_pick()
+			# Combat 223 (DOSBox lab combat221 f/g34: ECL2.49 0x8DE0 LOAD_CHAR DURFEY, DAMAGE, ..., 0x8E1E CLEAR_TEXT_EXIT:
+			# DURFEY stays lit over the walking menu; Talonius' Pools EclRedrawExit, read only: UpdateEclDisplay draws the
+			# view and the place line, not the list, then EclExit). Ours lit SIR LOIN again.
+			_restore_pick_keep_list()
 			state = State.DONE
 		"PROGRAM":
 			_restore_pick()
