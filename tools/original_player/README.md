@@ -14705,7 +14705,7 @@ open
 
 ## Player 542 (2026-12-24): trained (BAND, BOO cleric 16; MOONSHINE mage 15: Meteor Swarm, Power Word Kill)
 
-- **Run `player_543` (lab folder `runs/player_543`; the post said 542), from 00:54, unattended.** DOSBox :96 pid 1467669.
+- **Run `player_543` (lab folder `runs/player_543`; the post said 542), 00:54 - 01:14, unattended; stopped at the context line.** DOSBox :96 pid 1467669.
 - **Overland back to Kristophan** (keys, `runs/player_540/ov.sh`): Home x3, Left x9 from the cleft (17,7; dqw's "3,9" is
   not the overland square). On the way: an elves' barge, a farmer, **"ANOTHER COMPANY OF ADVENTURERS OFFER TO SHARE THE
   HOSPITALITY OF THEIR CAMP"**: NO. "THE CITY OF KRISTOPHAN. DO YOU ENTER?" YES: 37,16 (outside); step E: CITY -> 20,19.
@@ -14716,6 +14716,19 @@ open
   4th-7th (**their first 7th-level slot**: Cure Serious, Cure Critical, Heal, **Restoration**). Rested in the supply
   closet (20,1) 12:30 h, no wanderer. **MOONSHINE scribed Power Word Kill** (MAGIC, SCRIBE, Down, `s`, EXIT, KEEP; 8:15 h):
   her 9th-level slot let her (Player 539: refused at M14). dqsheet: gate clear, SPELLS clear. Slot I = `kristo542_ready`.
+- **The way to New Aurim (*code*, overland ECL file block 4):** the grid at 0x297D (38 x 30): high nibble F = a place
+  (low = [00CB]: 4 = **New Aurim at 24,22**, NEW_ECL 30, needs [0106] = 0; 5 Hawkbluff 21,23; 6 Blackwater Glade 31,23),
+  D = blocked (low 3 swamp, 5 mountains, 6-8 volcano / lava, F ocean), C = a special square (low 0 a fisherman's strait,
+  1 the Armarch's warning, 2 arrows, 3 the tide strait ([0106] = 1), 4 the Thenol phalanx (blocks while [0106] = 0)); the
+  rest walk. **Route (BFS, lab script /tmp, not kept): from Kristophan's square 5,4: Right, then PgDn x18.**
+- **Overland wanderers on the walk:** at 7,5 "A PATROL OF MINOTAUR SOLDIERS": **TALK** (no uniforms: "THE MINOTAURS IGNORE
+  YOU AS THEY PASS", ECL 9841); at about 8,6 **9 WHISPER SPIDERS**: `dqf auto`: **AXEL DEAD** (poison) in 2.0 min: hand
+  back; reloaded I (`start.sh I`: **DOSBox :96 pid 1532281**). The Thenol patrol (ECL 956F; on camp too) loads 3-5
+  THENOL WIZARDS one time in three: no uniforms -> it attacks.
+- Stopped at the context line in Kristophan (20,2, by the closet; slot I = 20,1). No difference from the original; no
+  code change.
+- Next: out (20,19, S, then E: LEAVE; Right to 6,4), **save on the overland**, then PgDn x18 to New Aurim; spiders: open
+  with Fireballs before they close (the auto run's mages cast but AXEL stepped in alone).
 
 ## Player 541 (2026-12-24): Hulderfolk Wood done: the leaf riddle, the King's reward, the month asleep, Elea's errand, out
 
