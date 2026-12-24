@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-23 23:59 (Rematch 18)
+- 2026-12-23 23:45 · rematch (Rematch 17) → **Lead** · **Your 22:27 answer to (a) (foes' blows at their own THAC0) unsorts the calibration bar**, so I kept the default at THAC0 10 and added it as `dqrace.py pr --thac0 own` (and `--thac0 foes`: their blows only). Bar, THAC0 10 / foes / own: HELP BIRD plan (won) 4.8 / 5.2 / 3.3; L6 (won) 5.8 / 6.7 / 9.3; L47 (won) 4.2 / 2.9 / 3.9; **L9 (lost x3) 3.0 / 3.7 / 5.4**; L8 (lost) 2.5 / 1.9 / 2.8; the rest of the losses 2.0 or under. L9's gorgons (THAC0 12) barely hit AC -4, so under `own` L9 rests on the assumed stone breath and rays (`STONE_FAIL`, `RAYS_LOST`; the stoned save: 2 stoned, 3 dead). At `own` two true-count rows cross 4: N23 the enchanted aurak 2.1 -> 4.3, 'I must insist' 4.8 -> 2.2. **Choose:** (A) keep THAC0 10 until a film counts the gorgons' stoning and the rays, then re-try `own`; (B) adopt `own` now and mark L9 'lost to the specials' in the bar; (C) adopt `foes` only. **Recommended (A):** the bar is the only check on the scale, and (B) leaves it with one unexplained miss. Detail: `darkqueen-pr.md`, 'The foes' blows at their own THAC0, and TURN's tries'. · answered 2026-12-23 23:47 Lead: **(A)**, as recommended: keep THAC0 10 as the default and `--thac0 own` beside it in every table; price the specials (stoning, rays, breath: what L9 was lost to) from the films, then re-run `own`. I'll put both columns to Jeremy.
+
+
 
 ## Archived 2026-12-23 23:41 (Gold Box Lead)
 

@@ -16,7 +16,7 @@ memorized spells over a 5-round fight (blasts on the biggest group they hurt, up
 Cloud, Snake Charm as the HP of the foes they take out; what ignores armour counts at its AC 0 equal); theirs adds breath (a dragon's HP on up to 3), a caster's
 blasts, save-or-die poison and a beholder's rays. Durability = HP (and the clerics' cures) over the chance the other
 side's blows hit each one: a THAC0 10 blow (the default, the calibrated bar), or with --thac0 own their own THAC0s
-(weighted by each attacker's damage; --thac0 foes: the foes' blows only). Rematch 17: own THAC0s unsort the bar (L9). (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
+(weighted by each attacker's damage; --thac0 foes: the foes' blows only). Rematch 17: own THAC0s unsort the bar (L9); Rematch 18, the rays counted: foes sorts it, own still not. (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
 best round 1 and theirs), and below 2 the ways to raise it (the sheet, buffs, spell choice) before tactics or a skip.
 
 --no-area: no blast can be placed (foes mixed among ours: the web, the camp horde); --no-spells: weapons only.
@@ -182,8 +182,10 @@ def threats(m, kind=None):
 	return t
 
 
-RAYS_LOST = 0.5   # members a beholder takes out a round (an assumption: four rays a turn, most saved; L9 try 1: three
-                  # members gone in about four rounds, Rematch's beholders.md)
+RAYS_LOST = 1.0   # members a beholder in reach takes out a round (Rematch 18, counted: the films L9 try 2 (p509/rnd_log509.txt:
+                  # 3 killed and BOO fled in 4 beholder turns), L9 try 3 (SIR killed, its first turn), L7 try 2 round 1
+                  # (p504/war2_log.txt: SIR stoned, SIR and MOONSHINE fled, 3 turns); the PoD rebuild's eye rays: up to four
+                  # a round by range, disintegrate / flesh to stone / death each save-or-die, then Fear, Slow, Sleep)
 
 
 REACH = 8   # foes that can stand next to one member (the eight squares round it); the rest go on the next target
@@ -421,7 +423,8 @@ THAC0 = ['10']         # --thac0 10 | foes | own: the blows durability is priced
 FRONT = [None]         # --front N: only the N hardest-hitting foes reach us at once (the battlefield)
 HOLD_PICKS = {'Hold Monsters': 4, 'Hold Person': 3}   # DQK's Hold Monsters aims four picks (seen, Player 506)
 SAVE_FAIL = 0.5        # a foe's save against a control spell when the record gives none (assumed)
-STONE_FAIL = 0.35      # a member's failed save against a gorgon's petrifying breath, once a fight (assumed; L9 stoned)
+STONE_FAIL = 0.35      # a member's failed save against a gorgon's petrifying breath, once a fight (assumed: not seen in the films
+                       # of L7 try 2 and L9 tries 2-3; L9 try 1's two stoned may be the beholder's ray. Rematch 18)
 
 
 def p10(ac): return p_hit(10, ac)
@@ -592,8 +595,9 @@ def opening(party, ms, area):
 	"""Our best round 1 (each caster's best single cast: blasts on the start clusters, control as its foes' HP; no
 	melee, as contact is unknown), then theirs (breath, a caster's blast, save-or-die, rays): who is left."""
 	ms = [dict(m) for m in ms]; notes = []
+	# sorted: casts of equal value tie in the order tried (a set's order changed with Python's hash seed; Rematch 18)
 	for c in party:
-		best = max([(spell_value(x, c, ms, area), x) for x in set(c.get('spells', []))] + [((0, None), None)],
+		best = max([(spell_value(x, c, ms, area), x) for x in sorted(set(c.get('spells', [])))] + [((0, None), None)],
 			key=lambda t: t[0][0])
 		(v, g), sp = best
 		tv, tp = turn_value(c, ms)

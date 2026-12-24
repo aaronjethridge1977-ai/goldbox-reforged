@@ -19,20 +19,19 @@ durability divides HP by armour. Durability = HP (and the clerics' cures) over t
 | HELP BIRD, the plan (the fixed door) | 4.8 | **won by Jeremy, first try, nobody lost** |
 | L6 ettins and trolls | 5.8 | won, nobody dead |
 | L47 hydras | 4.2 | won (try 2), nobody dead |
-| L9 gorgon patrol | 3.0 | lost 3 times |
+| L9 gorgon patrol | 2.2 (3.0 before the rays were counted, Rematch 18) | lost 3 times |
 | L8 fire elementals (`--area 1`) | 2.5 | lost 3 times |
 | HELP BIRD, melee only | 1.5 | lost 9 times |
 | L10 iron golems | 1.3 | lost twice |
 | L3 web | 1.2 | lost twice |
-| L7 beholder war | 1.1 | lost |
+| L7 beholder war | 0.6 (1.1 before Rematch 18) | lost |
 | L3 camp horde | 1.0 | lost twice |
 | L42 2nd Deep horde | 0.6 | lost twice (won by plan 6) |
 
-**Every won fight rated 4.2 or more; every lost one 3.0 or less.** The Lead's hand figures agree: HELP BIRD's fight
+**Every won fight rated 4.2 or more; every lost one 2.5 or less** (3.0 before the beholder's rays were counted, Rematch 18). The Lead's hand figures agree: HELP BIRD's fight
 88 (here 88), the door party 182 (here 179, ratio 4.2 against 4.3). By these eleven, with the Players' tools,
 "comfortable" (2-4) was not enough: **read under 4 as "raise it first"** until a human result says otherwise (L8 and
-L9 were lost partly to the tools: no cures on others in a fight, fighters on GUARD; the beholder's and gorgons' specials
-are assumptions: `RAYS_LOST`, `STONE_FAIL`).
+L9 were lost partly to the tools: no cures on others in a fight, fighters on GUARD; the beholder's and gorgons' specials: the rays counted from three films (`RAYS_LOST` 1.0, Rematch 18), the gorgons' breath still assumed (`STONE_FAIL`)). `--thac0 foes` also sorts the bar since then (L47 2.9 above L9 2.6); `own` does not (Rematch 18).
 
 ## Kristophan on: the current party (Player 523's kit, slot E, sword and board)
 
@@ -285,3 +284,52 @@ also reads NOTHING HAPPENS. In the PoD rebuild's routine that line is a try that
 is left), not a refused try: each try counts one against the limit, and the menu offers TURN while the tries are under
 the limit, one for each undead LOAD_MON. T49 loads four undead records, so four tries each: two used, TURN still offered,
 **as `turn_tries()` has it** (one per undead kind). Not seen: the menu losing TURN (a cleric using up its tries).
+
+## The beholder's rays counted, and the bar at three THAC0s (Rematch 18)
+
+**The Lead's choice (23:47): (A).** THAC0 10 stays the default; `--thac0 own` goes beside it in every table; the specials
+are priced from the films, then `own` is tried again. **Closed here.**
+
+**The rays, counted** (Methods 10: three films, then the routine). One count, members out of the fight per beholder turn
+in reach (killed, stoned, disintegrated, or fled from its Fear):
+
+| Film | Beholder turns read | Out |
+|---|---|---|
+| L9 try 2 (Player 509, `p509/rnd_log509.txt` rows 52-62) | 4 | 3 killed (MOONSHINE, AXEL, LUNA by DEATH RAY), BOO fled (FEAR) |
+| L9 try 3 (Player 510, `p510/rnd_log510.txt` row 18, then the Player 511 post) | 1 | SIR killed (DEATH RAY), the run stopped |
+| L7 try 2 round 1 (Player 504, `p504/war2_log.txt`) | 3 (of 4 beholders) | SIR stoned (FLESH TO STONE RAY), SIR and MOONSHINE fled (FEAR) |
+
+That is 8 turns, about 8 out (counting SIR once), so **one member a beholder turn**, not the assumed 0.5. The second
+look is the PoD rebuild's eye-ray routine (*code*, read only; DQK's text matches it word for word): up to four uses a
+round on its target, chosen by range: disintegrate (2 or less), flesh to stone (3), death ray (4), each save-or-die,
+cause serious wounds (5), then three spells at any range (the films show FEAR, SLOW, SLEEP). It picks a target again
+after each ray. `dqrace.py`'s `RAYS_LOST` is now **1.0** (rays and Fear together, as the films count them). Two
+limits: fleeing members come back in play, and range matters (past 5 squares only the spells), so the count fits a
+beholder already in reach, as in all three films.
+**The gorgons' stone breath: not seen.** No GORGON breath in the three films (in L9 tries 2-3 they were held or killed
+from round 1; in L7 they acted without breathing in round 1). L9 try 1's two stoned members can be the beholder's ray.
+`STONE_FAIL` stays the assumed 0.35 (unseen, not shown absent; effect 195 isn't in the PoD rebuild's table).
+
+**The bar** (`racebar.sh "" pr`, and the same with `--thac0 foes` / `own` added to each row; lab `rm1/pr/rm18/pr_fin*.out`, before: `base10.out`):
+
+| Fight | Outcome | THAC0 10 | foes | own |
+|---|---|---|---|---|
+| HELP BIRD, the plan | won | 4.8 | 5.2 | 3.3 |
+| L6 ettins and trolls | won | 5.8 | 6.7 | 9.3 |
+| L47 hydras | won | 4.2 | 2.9 | 3.85 |
+| L9 gorgon patrol | lost x3 | **2.2** (was 3.0) | **2.6** (was 3.7) | **3.87** (was 5.4) |
+| L8 fire elementals | lost x3 | 2.5 | 1.9 | 2.8 |
+| L7 beholder war | lost | **0.6** (was 1.1) | 0.7 | 1.1 |
+| the other losses | | 1.5 or under | 1.7 or under | 1.8 or under |
+
+Only L7 and L9 move (the rows with beholders), both down. **THAC0 10 sorts with a wider gap** (wins 4.2 up, losses 2.5
+down). **`foes` now sorts too, narrowly** (L47 2.9 above L9 2.6). **`own` still doesn't:** L9 3.87 sits level with L47
+3.85 and above HELP BIRD's plan 3.3; under `own` the HELP BIRD plan drops (4.8 -> 3.3) on our blows priced at our own
+THAC0s, so the miss is now on our side's pricing as much as L9's. The race bar's verdicts don't change (L7 and L9 still
+SHOULD LOSE, the rounds and members lost move). **No true-count row has a beholder**, so the tables above (and the `own`
+rows of Rematch 17) are unchanged.
+
+**Also fixed:** `opening()` picked among casts of equal value in a set's order, which changes with Python's hash seed:
+four undead rows of the true-count tables (the vampires 27:A30D, T43, the circlet, A33) printed two different 'leaves
+their PR' figures run to run (for example the vampires 170 or 186 of 273). The casts are now tried in sorted order. No
+ratio moved (both bars and the three tables diffed).
