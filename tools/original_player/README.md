@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 556 (2026-12-24): the eggs were lost by Player 555's camp; reloaded, the gathering won again; at the eggs, no save possible
+
+- **Run `player_557`, 06:19 - 06:42, unattended; stopped at the context line.** DOSBox :96 **pid 2541997**, **left LIVE
+  at 8,21 facing E right after the gathering's wave 2, NOT in camp and NOT saved** (the egg timer is running).
+- **Why the eggs fight didn't come (*code* b19 + save bytes, two looks):** after wave 2 the gathering script sets
+  **[00A3] = 17** (21:8952: 17 steps to reach the eggs); each step in block 19 counts it down and at 0 sets [015C] = 3
+  (19:8CED); **the on-rest entry (19:80E6) sets [015C] = 3 at once while [00A3] is not 0, and it runs on ENCAMP**
+  (Player 555's `palace555_gathering_won`, saved through camp at 8,21: [00A3] save byte 0xA2 = 16, byte 347 = 3; the
+  pre-gathering `palace554_gathering`: 0 and 2). With 3, stepping to 9,21 gives Grunschka's "THEY'RE ALL DONE AND GONE"
+  and "THE CEREMONY IS OVER. THE DRACONIANS HAVE BEEN HATCHED!" (19:A088), no fight, no 500 XP, the ceremony flag
+  ([0158] bit 32) unset. Seen from slot I (`camp_player_557_061955` keeps that state).
+- **Reloaded `palace554_gathering`** (6,21, [00A3] 0): camp there is safe; BOO's Heal scroll on SIR (69 -> 124), saved
+  **`palace556_pregathering`** (slot I now). Then the gathering again by hand: **wave 1** LUNA's Fireball 34,13 killed
+  8; **an aurak's new form takes 0 from weapons and nothing visible from Flame Strike or Dispel Magic, and EXPLODES on
+  its own after about two rounds** (13 to the adjacent SIR; it zaps the adjacent each round): step away and wait.
+  **Wave 2** MOONSHINE's Fireball killed 4 bozaks, a sivak and an enchanted kapak; Ice Storm; `auto` for the rest; a
+  dying kapak's acid on SIR, BAND, MOONSHINE; **BOO DYING, bandaged (0 HP, unconscious), none dead**. BOO's Potion of
+  Extra Healing gave 9. Party now: SIR 59/125, AXEL 61/133, BAND 47/94, BOO 0/94, LUNA 42/59, MOONSHINE 24/61,
+  GRUNSCHKA ~75/134; no cures; LUNA Meteor Swarm, Death Spell 4, Delayed Blast 2, Ice Storm 3; MOONSHINE Death Spell 3,
+  Delayed Blast 1, Meteor Swarm, Otto's 2; BAND Dispel 3.
+- **Next: the eggs (19:A413) from the live DOSBox, step E within 16 steps, no ENCAMP** (or reload slot I and replay the
+  gathering, ~20 min). Question to the Lead on the board: fight the eggs with this party, or skip by card 17.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 555 (2026-12-24): the corruption gathering won by hand, both waves, first try
 
 - **Run `player_556`, 05:52 - 06:16, unattended; stopped at the context line.** DOSBox :96 restarted by `start.sh I`

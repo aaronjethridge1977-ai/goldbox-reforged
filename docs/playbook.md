@@ -1670,3 +1670,5 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - (DQK) A plain aurak killed goes mad (20 HP again), killed again it rises in a new form that weapons can't hurt and that zaps the adjacent: keep the weak off it, and Death Spell doesn't kill auraks. *seen* (Player 555, the corruption gathering)
 - (DQK) Ice Storm hurts enchanted baaz and enchanted bozaks (19 each) where Fireball and Magic Missile don't. *seen* (Player 555, the corruption gathering)
 - (Gold Box) A scroll must be readied before USE casts from it in camp; the target cursor starts on the caster. *seen* (Player 555, BOO's Heal scroll)
+- (DQK) After the corruption gathering's second wave you have 17 steps to reach the eggs, and ENCAMP in that time loses them at once (the on-rest script runs on ENCAMP): heal and save before the gathering, not after. *code* (b19 80E6, 21:8952; Player 556, the save bytes)
+- (DQK) An aurak's "new form" takes nothing from weapons, Flame Strike or Dispel Magic, and explodes on its own after about two rounds: step everyone off its squares and wait. *seen* (Player 556, the gathering's wave 1)
