@@ -1,0 +1,916 @@
+# Pools of Darkness: what changes from Secret of the Silver Blades
+
+The Lead's item (2026-12-24 12:57, Jeremy: **Pools of Darkness goes ahead of the rest of Krynn**, ready before he
+finishes Silver Blades; main chat 300): research first, as Silver's (`docs/silver-blades-changes.md`) and Curse's
+were, in that form: what changes from Silver Blades to Pools for our engine, now that ours runs Silver Blades. This is
+the work list. Sources, each line tagged:
+
+- *code*: Talonius' Silver Blades (v1.3) and Pools of Darkness (v1.1) rebuilds (`~/gbr/refs/talonius/`, through `git
+  show <tag>:src/...`; **read only, copy nothing**: our own words, no code, no tables; a routine named as a
+  reference, as our code's comments do). Main chat 300 read them with three reading agents (files and the record;
+  the script machine; the rules), as main chat 250 did for Silver.
+- *files*: Pools' own game files (the GOG copy, read only), decoded with our tools (`tools/ecl.py --pools`: all 56
+  script blocks of ECL1 decode with no errors) or measured (file sizes, DAX indexes, the shipped characters).
+- **open**: not yet checked; **nothing here is checked in DOSBox yet**.
+
+Lab: `~/gbr/lab/data/c300/pd/` (`rcmp300.py`, `rcmp300.tsv`: the two rebuilds routine by routine, 1,122 routines, only
+26 the same: Pools' rebuild names and orders things its own way, so the list finds routines, it doesn't measure the
+change; the three readers' notes; `ecl/` the script counts), `t300a/` (the pack's record read headless).
+
+## Ours for Pools (the engine changes by area, main path first; a first pass)
+
+Drawn from sections 1-5, for Jeremy and the Lead to plan. "Per game" means a table in `content/pools/` or a branch
+keyed by the game, the other games' kept as they are. Pools is a bigger step from Silver than Silver was from Curse:
+the script memory, the pictures and the money all change shape.
+
+1. **The pack and the record** (sections 2-3; **started, main chat 300**): `content/pools/` (game.json lab only,
+   `GBR_GAME=pools`, the marker VACE.EXE; record.json, the 510-byte record into the engine's: name, abilities, race
+   renumbered, class, levels, XP, HP, movement, money as platinum / gems / jewellery, items in .THG at 63 bytes,
+   effects in .EFX). Read headless from the GOG copy's CHRDATA1-2: BINKY (half-elf fighter / thief, 750,000 XP, 200
+   platinum, HP 89) and Guy de Valois (human paladin, 1,500,001 XP, HP 116), their five items each by name. Next:
+   the saved game (.PTY, 1,364 bytes: the 1,024-byte bank and the party's square), the vault per letter, the fields
+   not moved yet (record.json `_about`).
+2. **The script machine** (section 4): the opcode table's 17 changes (ecl.json "ops"); **bank 0 as bytes** (the width
+   by operand type: a new memory rule, the largest single change); the character window as the raw record; CALL keys
+   1-3; WAIT KEY, CLEAR-AND-EXIT and YES/NO (the most used, by count); STORE's stock lists read from the program.
+3. **Pictures** (section 1): 256 colours, one byte a pixel with each picture's own palette (a new reader path);
+   SKYGRND, BACK1, BORDERS, CURSOR; the font in 8X8D0.
+4. **Items and treasure** (sections 1, 5): ITEM0's 254 definitions (17 bytes) and TREASURE by item id; three money
+   kinds, prices in platinum; stacks to 255.
+5. **Characters** (section 5.1): creation's start (1,500,001 XP a class share, 200 platinum, the kit, the spellbook),
+   levels to 40, the tables to 21 / 29; dual-class by the higher level; free training; the Silver import (section 3).
+6. **Spells** (section 5.2): 126 spells (18 new; Restoration, Resurrection), cleric to 7th and magic-user to 9th,
+   **a cast spell stays in its slot and the next rest memorizes it again** (the largest change in play), the battlefield
+   clouds, Delayed Blast at once, real level drain.
+7. **Combat** (section 5.3): difficulty on the party's to-hit, TURN undead (`turn_undead` true), no sweeps, backstab
+   capped, the fight ends mid-round; the computer's spells rewritten; WILDCOM's outdoor fights.
+8. **Camp, temple, exploring** (sections 5.6-5.7): FIX, the temple's REPAIR, the engine's own BASH / PICK / KNOCK gone.
+9. **Sound and the frame** (section 1): ZOUNDS and MUSIC; STARTUP / CONTROL / VACE (the intro and finale films:
+   formats open); the transfer save Z around the finale.
+
+**Open, for a first DOSBox pass:** the import of one of Jeremy's Silver saves (money, Fire Touch, effects, items) and
+the opening script's treatment of an imported party; COMBAT's added copies with status 9; the bank-0 cells in 4.2a;
+the paladin's Cure Disease; Remove Curse; locked doors.
+
+Reading lane, 2026-12-24. Sources: Talonius' rebuilds (Silver v1.3, Pools v1.1; read only,
+nothing copied: routines named as references only), the GOG files of both games (sizes, DAX
+indexes and a few bytes measured in place), our `content/silverblades/record.json` and
+`docs/silver-blades-changes.md` sections 1-3. Tags: *code* (rebuild), *files* (measured).
+Offsets are hex, record offsets from the record's start.
+
+## 1. Data files and formats
+
+**One disk.** Every per-disk file of Silver collapses to a single file (*files*, *code*):
+
+| Silver | Pools | notes |
+|---|---|---|
+| ECL1-3 | ECL1 (56 blocks, ids 1-86) | always ECL1 (*code* EclMenu) |
+| GEO1-3 | GEO1 (32 maps, ids 1-84) | map block still 1,026 bytes (*files*) |
+| WALLDEF1-3 | WALLDEF1 (6) | always WALLDEF1 (*code* View3D) |
+| PIC1-5 | PIC1 (49) | |
+| BIGPIC1-3 | BIGPIC1 (7, ids 240-246) | area pictures by tile set, a fixed table (*code* GDConsts) |
+| ITEM1-3 | **ITEM0** (one block) | see items below |
+| 8X8D1,2,3,5 | 8X8D0 (201, 202), 8X8D1 (1-6) | font moves to 8X8D0 block 201 (*code* TextRend) |
+| SKY | **SKYGRND** (4) | sky and ground pictures (*code* View3D) |
+| SOUND | **ZOUNDS** (11 sounds) + **MUSIC** (9: driver image 0, params 1-8) | (*code* GameInit, Music) |
+| DUNGCOM (1 set, 32 tiles) | DUNGCOM (6 sets, 25 tiles) by wall set | (*code* CombatSt) |
+| - | **WILDCOM** (3 sets, 39 tiles) | overland combat is back: sets 0-2 by tile set (*code* CombatSt) |
+| - | **BACK1** (6) | 3D view backdrops (*code* View3D) |
+| - | **BORDERS** (4) | the frame symbol set, out of 8X8D (*code* Sym8x8) |
+| - | **CURSOR** (1) | the area-map cursor picture (*code* GameInit) |
+| START.EXE + GAME.OVR | GAME.EXE + GAME.OVR | the rules tables move with it (**open**: their offsets in GAME.EXE/OVR) |
+| BLADES.CFG | POOL4.CFG | below |
+
+Unchanged names: CBODY, CHEAD, COMSPR, CPIC1, SPRIT1, TITLE, MON1CHA/ITM/SPC, ITEMS (*files*).
+Entry counts grow (CPIC1 106 -> 244, MON1CHA 70 -> 122, COMSPR 26 -> 44; CHEAD 56 -> 28) (*files*).
+
+New programs and data outside DAX (*files*; *code* Control, Startup):
+- START.BAT -> STARTUP.EXE (asks the setup once, writes POOL4.CFG, copies a DIGPAK driver
+  over SND.COM from SBLASTER/ADLIB/TANEXTX/TANSLTL/IBMSND.COM) -> CONTROL.EXE.
+- CONTROL.EXE plays VACE.EXE INTRO (INTRO.BMA/.ACF), then runs GAME.EXE; on exit code 23
+  it plays VACE FINAL (FINAL.BMA/.ACF) and reruns GAME.EXE with argument 1, which loads
+  transfer slot Z at once (section 3). **open**: the .BMA/.ACF formats; P1.SMS, P3.SMS
+  (no reader found in the rebuild); EGA.DRV, VGA.DRV, TGA.DRV (VACE's, presumably).
+- POOL4.CFG lines: sound, video (E/T/V), input (M/J/N), the save folder (C:\SAVE\), the
+  **import folder** (Silver's save folder, C:\SECRET\SAVE\), one unused line, then 14
+  joystick numbers (*code* GameBoot; *files*: 81 bytes, these lines).
+- Oddity: the in-game mouse/joystick menu rewrites `krynn.cfg`, not POOL4.CFG (*code*
+  CharGen InitMouseJoystick). **open**: check in DOSBox.
+
+**DAX container: unchanged** (index length word, 9-byte entries id / offset / raw / packed,
+the same run-length packing) (*code* DaxIo; *files*: our parse of all Pools DAX works).
+
+**Pictures: a new format** (*code* Blit PreparePic/ExpandPicFrames, LoadPic):
+- Silver: height word, width word (cells), two origin words, frame count byte, an 8-byte
+  colour map, then 4-bit pixels.
+- Pools: height **byte**, width **byte**, two origin words, frame count **word**, first
+  palette slot byte, (palette count - 1) byte, the RGB triples (3 bytes each), one nibble
+  per entry mapping it to a 16-colour index (for EGA/Tandy), padding (32 bytes when the
+  palette is slots 32-143, else 4), then **one byte per pixel** (8 bytes per cell row).
+- VGA (MCGA, mode 13h) draws the bytes as they are, transparency by a key colour; EGA and
+  Tandy remap each pixel through the nibble map. So pictures are 256-colour with their own
+  palettes. **open**: what the padding holds; whether every DAX picture file uses it (all
+  pictures go through LoadPic, so expected yes).
+
+**ITEMS** (base item table): **no 2-byte header** in Pools; 128 rows of 16 bytes from
+offset 0 (2,048 bytes; Silver 2,050 with 0x0076 first) (*files*: row 0 all zero, row 1 at
+0x10; *code* GameInit reads from 0 into a 129-row table). Row layout as Silver's (*code*).
+
+**ITEM0 = item definitions** (new): block 1 holds 254 records of **17 bytes** (4,318 bytes)
+(*files*; *code* GameInit LoadItems). A record: base type, 3 name parts, plus, save bonus,
+readied, unidentified mask, cursed, weight (word), quantity, value (word), then 3 bytes
+(charges / effect / special, or a scroll's 3 spell ids). An item is made by copying a
+definition by id: TREASURE now takes platinum, gems, jewelry, a count and that many
+**item ids** (0xFF = a random scroll) instead of Silver's ITEM<disk> block of whole items;
+shops' stock is a fixed id table in the code (*code* EclVm EclTreasure and the shop opcode).
+
+**Monsters:** MON1CHA records are **510 bytes** (the Pools record); MON1ITM items are
+**17-byte definitions** (Silver: 63-byte items widened to 67); MON1SPC effects 9 bytes as
+before (*files*: raw sizes 510, multiples of 17, multiples of 9; *code* SaveLoad
+LoadCreatureData).
+
+**Item names**: still built from up to 3 name parts, now 125 parts (*code* GDConsts).
+
+## 2. The character record
+
+**439 bytes (0x1B7) in Silver, 510 (0x1FE) in Pools** (*code*, the record type; *files*:
+every shipped CHRDATA<n>.SAV and every MON1CHA block is 510). Same at the start: name (0x00,
+16), abilities (0x10, 12), exceptional Strength pair (0x1C). Everything after moves.
+
+Field by field (Silver -> Pools; length in brackets where it changes) (*code*; our offsets
+worked out from the field list, checked by the rebuild's own fixed offsets: Pools' NPC byte
+at 0x147 and the import's copy targets; *files*: race, class, levels, XP, coins, HP read
+sensibly from the shipped CHRDATA1-6.SAV at these Pools offsets):
+
+| field | Silver | Pools |
+|---|---|---|
+| memorized spells | 0x1E [75] | 0x1E **[141]** |
+| spell prep / time | 0x69 | 0xAB |
+| base THAC0 (60-) | 0x6A | 0xAC |
+| race | 0x6B | 0xAD (**renumbered**, see below) |
+| class | 0x6C | 0xAE |
+| Cure Disease uses (Silver) / poison count (Pools) | 0x6D | 0xAF (meaning changes; **open**) |
+| age (word) | 0x6E | 0xB0 |
+| max HP | 0x70 | 0xB2 |
+| known spells | 0x71 [117] | 0xB3 **[125]** (ids 1-117 the same spells) |
+| attack level (Silver) | 0xE6 | - (Pools 0x130: highest level) |
+| icon size | 0xE7 | 0x131 |
+| saves | 0xE8 [5] | 0x132 |
+| base movement | 0xED | 0x137 |
+| highest level (Silver) / hit dice (Pools) | 0xEE | 0x138 |
+| level at class change (dual) | 0xEF | 0x139 |
+| drained levels, drained HP (Silver) | 0xF0, 0xF1 | - (Pools keeps old XP / old max HP, below) |
+| Silver's "ninth thief byte" / Pools turn-undead level | 0xF2 | 0x13A |
+| thief skills | 0xF3 [8] | 0x13B [8] |
+| effects pointer | 0xFB | 0x143 |
+| NPC / morale byte | 0xFF | 0x147 |
+| modified | 0x100 | 0x148 |
+| former class + spare (Silver) | 0x101-0x102 | 0x149-0x14A (unnamed) |
+| coins | 0x103 **[7 words]** | 0x14B **[3 words: platinum, gems, jewelry]** |
+| class levels | 0x111 [7] | 0x151 [7] |
+| old (earlier class) levels | 0x118 [7] | 0x158 [7] |
+| peak level per class (new) | - | 0x15F [7] (what a drain leaves; cleared on class change) |
+| sex, alignment | 0x11F, 0x120 | 0x166, 0x167 |
+| attacks x2 | 0x121 | 0x168 |
+| unarmed rolls / dice / mod | 0x123 / 0x125 / 0x127 | 0x16A / 0x16C / 0x16E |
+| base AC (60-) | 0x129 | 0x170 |
+| use-Strength (Silver) | 0x12A | - |
+| icon / creature id | 0x12B | 0x171 |
+| XP (long) | 0x12C | 0x172 |
+| XP before the last drain (new) | - | 0x176 (long) |
+| max HP before the last drain (new) | - | 0x17A |
+| class mask | 0x130 | 0x17B |
+| rolled HP | 0x131 | 0x17C |
+| spell slots | 0x132, 4 lists x 7 (cleric, druid, unused, magic-user) | 0x17D, **3 lists x 9** (cleric, druid, magic-user) |
+| XP award (word) | 0x14E | 0x198 |
+| Silver's xp-per-HP + 2 spare | 0x150-0x152 | - |
+| icon head, body | 0x153, 0x154 | 0x19A, 0x19B |
+| order number, icon size 2 | 0x155, 0x156 | 0x19C, 0x19D |
+| icon colours [6] | 0x157 | 0x19E |
+| creature type flags | 0x15D | 0x1A4 |
+| target flags (Silver) / immunities (Pools) | 0x15E | 0x1A5 |
+| Silver spare | 0x15F | - |
+| item count | 0x160 | 0x1A6 |
+| items pointer | 0x161 | 0x1A7 |
+| readied pointers [13] | 0x165 | 0x1AB |
+| hands, save bonus, load (word) | 0x199, 0x19A, 0x19B | 0x1DF, 0x1E0, 0x1E1 |
+| next, combat pointers | 0x19D, 0x1A1 | 0x1E3, 0x1E7 |
+| magic / spell resistance | 0x1A5 | 0x1EB |
+| can-level flag (new; name drawn in another colour) | - | 0x1EC |
+| status, in play, side (hostile), quickfight | 0x1A6-0x1A9 | 0x1ED-0x1F0 |
+| THAC0 now, AC front/back [2] | 0x1AA, 0x1AB | 0x1F1, 0x1F2 |
+| attacks left, rolls, dice, mod [2 each] | 0x1AD-0x1B4 | 0x1F4-0x1FB |
+| HP, movement now | 0x1B5, 0x1B6 | 0x1FC, 0x1FD |
+
+Value changes (*code*):
+- **Races renumbered again**: Silver tribble 0, elf 1 ... human 6, monster 7; Pools drops the
+  placeholder: elf 0, half-elf 1, dwarf 2, gnome 3, halfling 4, human 5, monster 6 (C_Race;
+  the import subtracts 1). Note this is **the engine's Pool order shifted**: check
+  record.json's map when writing Pools'.
+- Classes: the same numbers; Pools has no cleric/thief (12) in its constants (**open**:
+  whether that combination is creatable or just unnamed in the rebuild).
+- Money: only **platinum, gems, jewelry** exist (C_Money gone; money pool, TREASURE, vault,
+  share/take all three kinds) (*code* Money, Types TMoney; *files*: the pregens' coins
+  read 200, 0, 0).
+- Spell lists: magic-user is list 2 (Silver 3); levels up to 9; level tables go to level
+  29 (spell slots) / 21 (THAC0) (*code* ClassCal).
+
+**Items: 63 bytes again** (Curse's size): name string[40], in-use byte, next pointer, the
+17-byte definition at 0x2E (type 0x2E, name parts 0x2F, plus 0x32, save bonus 0x33, readied
+0x34, unidentified 0x35, cursed 0x36, weight 0x37, quantity 0x39, value 0x3A, charges /
+effect / special 0x3C-0x3E). **No scroll bundles**: Silver's trailing 4-byte bundle pointer
+is gone (*code*; *files*: .THG files are 315, 378, 441 = 5-7 x 63). Bytes 0x00-0x3E line up
+with Silver's 67-byte item exactly (*code*).
+
+**Effects: 9 bytes as before** (id, duration word, strength, on-remove, next pointer)
+(*code*; *files*: .EFX 9 bytes). **open**: whether effect ids mean the same in both.
+
+## 3. Saves, character files, vault, the import
+
+**Names** (*code* SaveLoad; *files*: GOG SAVE folder):
+- Saved game: **SAVGAM<x>.PTY** (Silver .DAT), letters A-J; plus **Z**, the transfer slot.
+- Members: CHRDAT<x><n>.**SAV** (510) with **.THG** (items) and **.EFX** (effects) (Silver
+  .SAV/.STF/.SFX); up to 8 members.
+- A character saved alone: <NAME>.**PC** / .THG / .EFX (Silver .WHO / .STF / .SFX); the list
+  wants files of exactly 510 bytes and hides those whose byte 0x147 is above 0x7F (NPCs).
+- Vault: **VAULT<x>.DAT, one per save letter** (Silver one VAULT.DAT), working copy
+  TMPVAULT.DAT in the save folder until the next save.
+
+**SAVGAM<x>.PTY = 1,364 bytes** (Silver 5,469) (*code* SaveGame; *files*: SAVGAMA.PTY 1,364):
+- 0x000 the 1,024-byte variable bank 0 only (no disk byte, no zones 1-2);
+- 0x400 the party's square: x, y, facing, wall ahead, event (5);
+- 0x405 saved interface state, 0x406 interface state;
+- 0x407 wall set id (word), 0x409 its symbol slot (word);
+- 0x40B member count; 0x40C eight 41-byte names (CHRDAT<x>1..8).
+- (*files*: SAVGAMA.PTY: 7,13 facing 0; count 6; names CHRDATA1..)
+- A load re-reads the map and wall set if in 3D, else the area picture; the script comes
+  fresh from ECL1 as in Silver (*code* LoadGame).
+- Save letter Z (transfer): written to the game folder without asking by the ECL exit to
+  DOS (before the finale); GAME.EXE 1 loads it and **deletes** the .PTY, the member files
+  and VAULTZ.DAT after reading (*code* ExitDos, FixMain, LoadGame, LoadVault).
+
+**Vault** (*code* Vault, SaveLoad LoadVault/WriteVaultFile; *files*: VAULTA.DAT 12 bytes,
+empty): three LongInt money totals (12 bytes; Silver seven, 28), then 63-byte items, no
+bundle contents. Using the vault writes TMPVAULT.DAT; SAVE renames it to VAULT<x>.DAT, or
+copies the last save's vault to the new letter when untouched.
+
+**The Silver Blades import** (*code* SaveLoad LoadChar / LoadCharlist / LoadGame, CharGen
+add-character menu):
+- Where: ADD and LOAD both ask "POOLS SECRET EXIT". SECRET reads the POOL4.CFG import
+  folder: single characters as **.WHO of exactly 439 bytes** (hidden when byte 0xFF > 0x7F,
+  Silver's NPC byte); or a whole Silver save: **SAVGAM<x>.DAT**, of which only the member
+  count and names at **0x1414** are read, then CHRDAT<x><n>.SAV + .STF + .SFX.
+- From a Silver save: **only the party comes over**, no square, time or script state; Silver
+  NPCs (byte >= 0x80) are dropped with their items and effects.
+- The record is moved in 13 copied runs (Silver -> Pools offset, length): 0x00->0x00 30;
+  0x69->0xAB 126; 0xE7->0x131 9; 0xF2->0x13A 17; 0x10B->0x14B 20; 0x11F->0x166 11;
+  0x12B->0x171 5; 0x130->0x17B 9; 0x139->0x186 7; 0x147->0x18F 8; 0x153->0x19A 12;
+  0x160->0x1A6 70; 0x1A6->0x1ED 17. Everything else starts at zero.
+- **Kept:** name, abilities, exceptional Strength; race (minus 1), class, age, max HP,
+  rolled HP; known spells 1-117; icon size, saves, movement; Silver's highest level
+  becomes hit dice; dual level; thief skills; NPC/modified bytes; **platinum, gems,
+  jewelry** (Silver coins 4-6); class levels and old levels; sex, alignment, attacks,
+  unarmed dice, base AC; icon id, **XP**; class mask; icon head/body/colours; item count,
+  hands, load, magic resistance; status, quickfight, HP, current values.
+- **Dropped / reset:** copper, silver, electrum, gold (no exchange); memorized spells (all
+  clear); Silver's attack level, drained levels/HP, use-Strength, xp award and the Silver
+  spares; the peak levels, old XP and old max HP start at 0 (so no Restoration of a drain
+  taken in Silver); highest level (0x130) and the can-level flag start at 0; pointers
+  cleared; creature type and immunities set to 2 (**open**: what 2 means in each).
+- **Recomputed:** dual level = the highest old level for a human, else 0; max HP from
+  Constitution again, and if that comes out lower the difference is added to rolled HP
+  (max HP **never drops**); then the usual load pass: readied slots, load, AC, Strength;
+  spell slots, THAC0 (capped at level 21 rows), saves, thief skills, attacks, class mask
+  from the levels; known cleric (and paladin / ranger) spells filled in; non-cursed items
+  the class can't use are unreadied (*code* CharHlp RecalcStats, ClassCal RecalcClassStats).
+- **Levels and XP: no cap and no change** in the loader (*code*). **open**: whether Pools'
+  opening script caps, drains or strips anything (not read here; ECL lane).
+- **Items:** read as 63 bytes then skip Silver's 4-byte bundle pointer; a **scroll bundle
+  (type 73) and its contents are dropped**; every **type 45 (Boots) gets plus 2** (Pools'
+  Boots of Speed definition is +2) and every **type 58 (Cloak of Displacement) gets effect
+  89** (Pools' own definition's); readied flags kept (*code*; *files*: ITEM0 definitions 33,
+  48, 203 for the types).
+- **Effects:** the .SFX effects are **kept** as they are (9 bytes) (*code*). **open**: any
+  Silver effect id that means something else in Pools.
+- Odd but harmless bytes: Silver's attack level (0xE6) lands on known spell 118 (Fire
+  Touch) and Silver's 0xF2 on Pools' turn-undead level; the run 0x147->0x18F carries one byte
+  of Silver's xp award into magic-user level-8 slots, which the recompute zeroes (*code*;
+  **open**: whether a Silver character with a nonzero attack level shows Fire Touch as known;
+  a DOSBox import would settle it).
+- Party limits on ADD: at most 6 player characters and 8 in all, and no fourth ranger
+  ("too many rangers in party") (*code* CharGen).
+
+**open**, for a DOSBox pass: an import of one of our Silver saves (C:\SECRET\SAVE\) to see
+money, Fire Touch, effects and items; the opening script's treatment of an imported party.
+
+## 4. The script machine
+
+Sources (read only, nothing copied): Talonius' Silver Blades rebuild v1.3 (`src/eclvm.pas`, `src/eclmenu.pas`) and
+Pools rebuild v1.1 (`src/eclvm.pas`, `src/eclmenu.pas`, `src/types.pas` bank-0 record, `src/includes/c_ecl.pas`,
+`gdconsts.pas`); our `content/silverblades/ecl.json`, `scripts/formats/ecl_script.gd`, `scripts/ecl_vm.gd`
+(memory part), `docs/silver-blades-changes.md` section 4; Pools' `ECL1.DAX` through `tools/ecl.py --pools`.
+Tags: *code* = read in the rebuild; *files* = counted in Pools' ECL1.DAX; **open** = not yet confirmed (DOSBox or
+a second reading). Routine names are given only as places to look ("Pools eclvm EclCombat").
+
+Counts in the lab's `data/c300/pd/ecl/counts.txt` and `addresses.txt`; the decoder's block list in `ecl/list.txt`.
+
+### 4.0 The files at a glance
+
+- *files*: Pools has **one** script file, ECL1.DAX, 56 blocks (1-4, 16-27, 32-42, 48-55, 64-77, 80-86). Silver has
+  ECL1-3 chosen by disk number. Every block loads at 0x8000 (the decoder finds 0x8000 in all 56).
+- *files*: **every block decodes with 0 errors** under `ecl.py --pools`; coverage 95-100% in most, lower in 17
+  (6533/7593), 25 (3495/4394), 51 (2820/3611), 80 (2854/3704): bytes not reached by control flow (tables or dead
+  code); **open** whether any of it is reached by a computed jump.
+- *files*: operand types seen: 0x00, 0x01, 0x02, 0x03, 0x80, 0x81 only (no 0x04 long, no 0x05). Pools' operand
+  reader has no case for 0x04/0x05 either (*code*, Pools eclmenu LoadEclVars), so ours may keep them only for Pool.
+- *code*: `ecl.py`'s Pools table (POOLS_CHANGES) agrees with every handler's operand loads in the rebuild (checked one
+  by one, this reading). Our runtime decoder (`ecl_script.gd`) has no Pools table yet: it needs the same changes
+  through ecl.json "ops".
+
+### 4.1 Decoding: the opcode table (first: nothing runs without it)
+
+Silver -> Pools by opcode (*code*, both DispatchEclCommand; *files*: uses in Pools' scripts):
+
+- *code* 0x0C SETUP MONSTER: 3 -> **4 operands** (adds a fourth: the directions the monsters may come from, kept for
+  combat). *files* 486 uses.
+- *code* 0x1D PARTY STRENGTH (1 operand) -> **WAIT KEY, 0 operands**: a one-choice "Press button or enter to
+  continue" menu, then clears the bottom line (Pools eclvm EclContinuePrompt). *files* **1791 uses** (55 blocks).
+- *code* 0x1F (unused in Silver) -> **JOURNAL ENTRY, 1 operand**: "This is recorded as journal entry N." in the text
+  box from its top, then the same continue menu. *files* 93 uses.
+- *code* 0x21 LOAD FILES: 3 -> **2 operands** (map, wall set; see section 4). *files* 51 uses.
+- *code* 0x22 PARTY SURPRISE (2) -> **YES/NO, 0 operands**: a yes/no menu; yes sets the equal flag, no the not-equal
+  flag (flags cleared first). *files* 375 uses.
+- *code* 0x23 SURPRISE (4) -> **0 operands: clear the text box, refresh, EXIT** (Pools eclvm EclRedrawExit). A stop
+  for control flow. *files* 751 uses.
+- *code* 0x27 TREASURE: 8 fixed -> **4 fixed + N** (the fourth is the count of item operands that follow). *files* 145.
+- *code* 0x29 ENCOUNTER MENU (14 operands) -> **does nothing, 0 operands** (steps one byte). *files* 1 use (block 49).
+- *code* 0x2C PARLAY (6) -> **PLAY SOUND, 1 operand**: bit 0x80 set starts music piece (value & 0x7F); 2-14 plays that
+  sound effect; others nothing. *files* 137 uses.
+- *code* 0x31 SPRITE OFF (0) -> **a second horizontal menu, 2 + N operands** (as 0x2B, but first prints "what do you
+  do?" in the text box). *files* 143 uses (0x2B itself: 40).
+- *code* 0x37 LOAD PIECES (3) -> **FIND NPC, 2 operands** (name string, destination; section 5). *files* 48 uses.
+- *code* 0x3C PROTECTION (empty, hangs) -> **STORE, 1 operand** (section 5). *files* 15 uses.
+- *code* 0x3E DUMP: unchanged (removes the current member); *files* **22 uses** (Silver's scripts: none).
+- *code* 0x40 DESTROY ITEMS: still 1 operand, now bit 0x80 = only magical items (bonus not 0). *files* 5 uses.
+- *code* 0x34 CLOCK: 2 operands as Silver. *files*: **no Pools script uses CLOCK**.
+- *code*: no opcode past 0x41 in either game; every other opcode keeps its operand count.
+- *files* (uses of the unchanged ones, for priority): SAVE 4389, GOTO 3548, PRINT CLEAR 3390, IF_NE 2242, COMPARE 2122,
+  EXIT 2006, IF_EQ 1606, PRINT 1493, AND 1114, LOAD MONSTER 979, OR 757, GOSUB 754, DELAY 549, RETURN 509, COMBAT
+  463, PRINT RETURN 402, COPY/GET TABLE 382, ADD 368, PICTURE 272, ON GOTO 242, CALL 315, TREASURE 145, AWARD
+  EXPERIENCE 111, SPELL 9, FIND ITEM 7, HAS EFFECT 4, CHECK PARTY 4, ROB 1, DIVIDE 2, VERTICAL MENU 3, CLEAR MONSTERS 3.
+
+### 4.2 Memory: the banks and how wide a read is (second: every SAVE/COMPARE depends on it)
+
+- *code* **The banks move and shrink** (Pools eclmenu GbvmZone): bank 0 = 0x0001-0x0400 (game and area variables),
+  the current character = 0x0401-0x0800, the script = 0x8000-0x9DFF. **No third bank** (Silver 0x7A00-0x7BFF) and
+  **no special zone above** (Silver's 0xC04B-0xC04F, 0x33D, 0x3DE...): anything else reads 0 and writes nothing.
+  *files*: every data operand lies in the three banks (0 outside): bank 0 14,061 operand uses at 399 addresses, the
+  character 254 at 31, the script image 332.
+- *code* **Bank 0 is bytes, not word cells.** Silver keeps one 16-bit cell per address in its banks (as Pool and
+  Curse, our `is_cell`); Pools' bank 0 is a 1024-byte record addressed as offset + 1. A read or write is **one byte
+  for operand type 0x01 and two bytes (little-endian, spilling into the next address) for 0x02/0x03/0x80/0x81**
+  (Pools eclmenu ReadGbvm/WriteGbvm width test). The destination operand's type picks a write's width.
+  Ours: `read_var`/`write_var` give whole cells in Pool's windows and a byte elsewhere, never a 2-byte word: a Pools
+  bank must be neither (a new rule, e.g. byte memory with type-3 words). *files*: type 0x03 (word) on bank 0 26 times,
+  on the character 23 times; type 0x01 13,830 / 156.
+- *code* Strings (SAVE of a string, INPUT STRING) go into bank 0 as bytes with a 0 after (WriteGbvmString); into the
+  character window only at 0x401 (the name); type 0x81 reads a 0-terminated string from bank 0 or the script, or the
+  name at 0x401. *files*: 0x81 operands 280 (bank 0 205, at 0x2xx-0x4xx; the character 75, 0x401 the name).
+- *code* Where a width test bites: GET TABLE reads and writes with the **destination's** type; SAVE TABLE writes with
+  the **value operand's** type (an immediate 0x00 writes a byte, 0x02 a word); FIND NPC writes with its **first**
+  (string) operand's type, i.e. a word (the next cell gets 0); MENU results, RANDOM, INPUT NUMBER and the arithmetic
+  use the destination's type.
+- *code* DIVIDE leaves its remainder in bank 0x29 (a byte) (Silver 0x7F3F; ecl.json `divide_remainder`).
+- *code* EclInit zeroes the rest period 0x2B and the interruption chance 0x2C on every block load, and zeroes the
+  area scratch 0x97-0xC8 unless a saved game is being resumed (Silver: 0x4C00-0x4C1F and 0x7F79-0x7F82).
+  *files*: 0x97-0xC8 are the scripts' busiest temporaries (0xBF alone: 2408 uses, 1367 writes; 0xC0 668; 0xC1 369).
+
+#### 4.2a Bank 0's named cells (ECL address; Silver's counterpart where the role is the same)
+
+From the bank-0 record layout (Pools types.pas, offset + 1) and the handlers that read each (*code*; each
+correspondence is this reading's, **open** until a script use or DOSBox agrees):
+
+- 0x01 monsters' to-hit bonus, 0x02 no magic, 0x03 movement state (LOAD FILES zeroes it: Silver's move lock 0x7EC9),
+  0x05-0x0B the clock (Silver 0x4BC6-0x4BCC), 0x0F turn-undead penalty, 0x12 game speed, **0x13 map id** (0x4BC5),
+  **0x14 the healer request** (temple, Silver 0x7EE2), 0x15 monsters beaten, **0x16 the previous script** (0x4BF2),
+  0x17/0x18 the square before the last step (0x4BF0/0x4BF1), **0x19 search/look flags** (0x7ECA), **0x1A no area map**
+  (0x4BFB), 0x1B the break percentage, 0x1C party movement bonus, 0x1D revive, 0x1E no combat items, 0x1F the mirror
+  duel, **0x20 party size** (0x7F3E), 0x21 an edge clamp the step loop zeroes (0x7ED5), **0x22 the 3D flag** (0x4BE6),
+  **0x24 the map pane**, 0x25/0x26 the party's cell on the area map, **0x27 the difficulty** (0x4CF4), 0x28 the price
+  scale, 0x29 DIVIDE's remainder, 0x2B rest period, 0x2C interruption chance, 0x2E surprise mask, 0x2F party to-hit
+  bonus, **0x30 the training mask** (0x7EA8), **0x31 open the vault** (0x4CFC), 0x33 river on combat maps, 0x36 allies
+  attacked, **0x37 the encounter distance** (0x7EC1) and 0x38 its limit (0x7EC0), **0x39 PRINT's colour** (new), **0x3A
+  the tile set** (new), 0x3B sky variant, 0xC6 the loaded 3D map.
+- *code* Addresses the read handles itself (Pools eclmenu ReadGbvm): **0x34 x, 0x35 y** (Silver 0xC04B/0xC04C),
+  **0x11 the facing** (0-3 in the 3D view, the 0-7 heading halved; raw outdoors; Silver 0xC04D), 0x23 the raw facing,
+  **0x32 the wall ahead** (0xC04E), **0x2D the square's event** (0xC04F), **0x10 1 if any creature has Detect Magic**
+  (new). *files*: 0x11 399 uses, 0x34 260, 0x35 247, 0x2D 106 (never written), 0x32 71.
+- *code* Writes with side effects (Pools eclmenu WriteGbvm): 0x34/0x35/0x11 move or turn the party (0x11 taken mod 4)
+  and mark the view for redraw; **0x22 switches between area map and 3D view**; **0x1A non-zero closes the automap**;
+  **0x3A (below 5) loads that tile set's 8x8 symbols and redraws the interface**. The byte is stored in every case.
+- *files*: 0x39 (PRINT's colour) is written **1476 times**: Pools' scripts colour their text per line.
+- Gone with Silver's banks (*code*): 0x4BE7-0x4BE9 (picture-set flags), 0x4C38, 0x4CF5 (no XP award), 0x4CFD-0x4CFF
+  (status-line x/y, facing offset), 0x7EE1 (staged portrait), 0x7F6C (the shop request), 0x7F12 (disk number), the
+  0x7F22-0x7F26 wall-set writes.
+
+#### 4.2b The character window (0x0401-0x0800) is the raw record
+
+- *code* **A read is the member's own record byte (or word) at address - 0x401** (Pools eclmenu SpecialReadZ1): no
+  computed fields. Silver's window (0x7C00 +) hands out chosen fields (status as 1-7, class levels with the old ones,
+  the Charisma bonus at 0x2CF, the party index at 0x2B1...). Ours needs a table from window offset to our member's
+  fields in Pools' layout (ecl.json `window_game` is the nearest existing key).
+- *code* Offsets that Pools' scripts touch (record layout, Pools types.pas; address = offset + 0x401): name 0x401;
+  the abilities 0x411-0x41C (pairs); memorized spells 0x41F-0x4AB (141 slots); race 0x4AE; class 0x4AF; hit-point max
+  0x4B3; thief skills 0x53C-0x543; coins 0x54C-0x551 (three words: platinum, gems, jewelry); class levels 0x552-0x558,
+  old levels 0x559-0x55F; gender 0x567; status 0x5EE (the raw status code: 0 okay, 3 fled, 4 unconscious, 5 dying,
+  6 dead, 7 stone, 8 gone); current HP 0x5FD. *files*: 0x401 77 uses, 0x5EE 48, 0x54C 21, 0x54E 12, 0x41F 12.
+- *code* Writes reach only: memorized spells, age (word), base movement, the three coin words, alignment, base AC,
+  magic resistance, **status (and in play follows it: okay = in play)**, side, current HP (Pools eclmenu
+  SpecialWriteZ1). Silver: a write of 1 to 0x7D00 revives; others ignored.
+- *code* No "not found" gate on the window (Silver's 0x100 read gives 0 after a failed LOAD CHAR): Pools reads the
+  member LOAD CHAR left current. Ours' rules load_char_not_found / not_found_sticks / who_clears_not_found don't apply
+  to the read (WHO and LOAD CHAR still set or clear the flag; **open** who reads it).
+
+### 4.3 CALL keys
+
+- *code* Pools' CALL takes the operand's value as the key directly (no address bias): **1 the refresh** (re-reads the
+  square's event; if a picture, sprite or move is pending, clears the monster flags, redraws the view and the status
+  line, re-reads the wall ahead), **2 one step forward** (wraps at 0/15, re-reads event and wall), **3 the picture's
+  next frame** and a pause. Silver: 0x2DCB refresh, 0xC01E step, 0xE804+0x7FFF frame, 0xB203 the sound, 0xC018 wall
+  ahead outdoors. Pools has **no sound CALL** (sound is opcode 0x2C) and no wall-only CALL.
+  *files*: key 1 237 uses (40 blocks), 2 54, 3 24 (all in block 4, the demo).
+- Ours: ecl.json `calls` maps 1 -> the refresh, 2 -> the step, 3 -> the frame. Silver's refresh_clears_picture is
+  Pools' too (*code*: the refresh clears the monster flags).
+
+### 4.4 Handlers that changed
+
+- *code* **PRINT / PRINT CLEAR** take their colour from bank 0x39 (1-15; 0 or above 15 gives 10, light green)
+  (Pools eclvm EclPrint). Silver: always light green.
+- *code* **SETUP MONSTER** (4 operands): sprite, greatest distance, picture, combat directions. **The monster's
+  picture (PIC) shows at distance 0, or at once when the sprite is 255**; the sprite (SPRIT) only in a 3D area
+  (Pools eclmenu DisplayMonster). Silver: no fourth operand, the staged portrait 0x7EE1, picture 255 clears.
+- *code* **PICTURE**: 255 takes a picture or sprite down (redraws the view); **240 and above is a full-screen picture**
+  (Silver 112), else a PIC in the view window. Outdoors with the map pane on, a big picture drops the sky and
+  backdrop. No map-cursor picture (Silver 121), no portrait staging. The area's own picture after a fight comes from
+  the tile set (240, 241, 242, 242, 245 for tile sets 0-4).
+- *code* **LOAD FILES** (2 operands): map id below 0x7F, loaded only in a 3D area (stores 0x13, zeroes 0x03); a wall
+  set other than 255 loaded **only if it is not the one loaded**, one slot (Silver: three slots through 0x37, 127 as
+  255, the 0x4BE7-0x4BE9 nest). Then the frame, party and status line are redrawn if a box was left over the area map.
+- *code* **LOAD MONSTER**: hostile monsters' HP scaled for difficulty 1-5 by (difficulty + 1) / 4 (1 half, 3 full,
+  5 one and a half; never below 1); **difficulty 0 no scaling** (Silver: 0-4 by (d + 2)/4). A new monster only while
+  fewer than **48** are loaded, clones up to 63 (Silver 63). Counts undead for turning (Silver counted thieves).
+- *code* **TREASURE** (platinum, gems, jewelry, count, item...): the three amounts are **added** to the fight's money
+  pool (three kinds, not seven coins); each item operand is an item definition id; **255 makes a random magic-user
+  scroll of three spells**; a definition whose type is 255 is skipped (Pools eclvm EclTreasure, EclBuildRandomScroll).
+  Silver: seven coin amounts **set**, then an ITEMn.DAX list (below 0x80) or 0x80+n random rolls.
+- *code* **DAMAGE**: one roll before the branch, as Curse (Silver rolled per member); the volley re-rolls after each
+  attack. **A made save with bit 0x10 halves the damage** (Silver and Curse: full damage); the save modifier is the
+  low 4 bits (Silver 5). The party size comes from 0x20. Closing prompt "press <enter>/<return> to continue".
+- *code* **AWARD EXPERIENCE**: the amount is **x 100** (word operand, so up to 6,553,500), shared by class count as
+  Silver, credited only to members in play; the single form shows its message only when the member is in play; each
+  recipient's "can level" mark is set (Pools eclvm EclAwardExperience). *files* 111 uses.
+- *code* **DELAY** waits a fixed 600 ms (Silver: the game-speed pause).
+- *code* **SPELL** looks through 141 memorized slots (0-140) of members **in play** only (Silver 75 slots, everyone).
+- *code* **COMPARE AND** compares as strings when the first or third operand is a string (Silver: numbers only); with
+  a number pair first and a string pair second it compares the first pair again (a quirk to keep).
+- *code* **CHECK PARTY** (0x1E) reads its six operands and **does nothing** (Silver's key table is gone). *files* 4 uses
+  (blocks 17, 25, 51, 80; key [041A], results to 0xBF/0xC8): the scripts then read cells it never wrote.
+- *code* **LOAD CHARACTER**: bit 7 ignored (Silver: with the dump flags it removed the member). No not-found read.
+- *code* **COMBAT**: no monsters loaded -> the vault if 0x31 = 1 (cleared), else the healer if 0x14 = 1 (then cleared;
+  outdoors no redraw), else the after-combat screen. **No shop arm** (the shop is STORE). With monsters: **before every
+  fight the handler adds up to ten copies of a fixed monster chosen by the tile set (59, 6, 2, 8, 59), with status 9**
+  (Pools eclmenu CharFightsAlone) - **open**: what they are (placeholders, mirror images?) and whether they ever
+  appear; then the distance cap, the fight, the after-combat screen, outdoors the area's picture again. Clears bit 1
+  of 0x19.
+- *code* **PROGRAM**: 0 the party menu (training/creation); **1 saves the party to the transfer save and quits with
+  exit code 23** (the game's end; *files*: block 75 0x966C); **2 quits at once** (*files*: block 24 0x89BE); 9 camp,
+  then EXIT when the map pane (0x24) is 1 (Silver: when 0x4C38 is 0); others nothing (*files*: 3 in the demo block 4,
+  and one with a cell operand [00C0] in block 1 0x8677). **open**: what 23 hands to the launcher (FINAL.ACF?).
+- *code* **NEW ECL**: always ECL1, no failed-load path, no disk number (Silver: ECLn by disk, a failed load restores).
+- *code* **ADD NPC** as Silver; **REMOVE (0x3E)** as Silver's DUMP. **FIND ITEM** matches the item's type; **HAS
+  EFFECT** as Silver. **ROB** as Silver (money three kinds).
+- *code* **CLEAR MONSTERS** calls a shared clear of the encounter (Pools charhlp; **open**: whether it also empties
+  the treasure, as Silver's does inline). STORE calls the same clear before and after.
+- *code* **EXIT, GOTO, GOSUB, COMPARE, the arithmetic, RANDOM, SAVE, APPROACH, INPUT NUMBER/STRING, RETURN, the IFs,
+  ON GOTO/GOSUB, AND/OR, GET/SAVE TABLE, CLOCK, PRINT RETURN, WHO, CLEAR BOX**: Silver's meaning (widths as section 2).
+  INPUT NUMBER now limits its digits by operand 1; INPUT STRING its length (Silver: 40).
+
+### 4.5 New handlers
+
+- *code* **FIND NPC (0x37)**: looks for a party member whose name equals operand 1 and who is an NPC (npc byte above
+  0x7F); writes its place from 0, +0x80 if out of play, or 255; written as a word (first operand's type).
+- *code* **STORE (0x3C)**: category 1-11 (others 1) stocks a store from a fixed list in the program (170 slots; a slot
+  of 255 a random scroll), each item shown identified (low three unidentified bits cleared), then the shop menu. The
+  lists live in the executable: **ours must read them from GAME.EXE/OVR, not carry a table** (**open**: where).
+  *files*: 15 uses, categories 1-6, 10 and four from cells ([00BF], [00C0], [00C2]).
+- *code* **WAIT KEY (0x1D), JOURNAL ENTRY (0x1F), YES/NO (0x22), CLEAR-AND-EXIT (0x23), PLAY SOUND (0x2C), the
+  prompted horizontal menu (0x31)**: section 1.
+- Gone (*code*): PARTY STRENGTH, PARTY SURPRISE, SURPRISE, the encounter menu and PARLAY (with its flee test), SPRITE
+  OFF, LOAD PIECES, PROTECTION, the portrait staging, the ECL trace.
+
+### 4.6 Menus
+
+- *code* Horizontal menus (0x2B, 0x31) no longer special-case one choice: no Enter-to-take, no replacement of
+  "PRESS BUTTON OR RETURN TO CONTINUE." (ecl.json `press_text` has no Pools meaning). The continue menus (WAIT KEY,
+  JOURNAL) take Escape as choice 0. Arrow keys in a 3D area step the highlighted member, as Silver.
+- *code* The menu text is lower-cased with '~' marking each hotkey letter, as Silver; Pools' own prompts are mixed case
+  ("what do you do?", "Press button or enter to continue").
+- *code* The vertical menu (0x15) as Silver ("Select"). *files*: 3 uses only.
+- **open**: whether Enter takes the highlighted choice in 0x2B/0x31 (decided in Pools menucore, not read here).
+
+### 4.7 The skip after a false IF
+
+- *code* Pools' skip table (Pools eclmenu SkipEclCmd) steps by fixed operand counts; TREASURE, both horizontal menus,
+  the vertical menu and ON GOTO/GOSUB step one byte; CLOCK is still stepped as one operand (as Silver).
+  *files*: no IF in Pools is followed by an opcode whose skip length differs from its real length (all 4,580 IF
+  pairs checked): ours may skip by the decoded length.
+
+### 4.8 The game loop
+
+- *code* Start script 16 (Silver ECL2.17), demo 4 (Silver ECL1.3). The loop also ends on a script abort (set by the
+  party menu). Same entry order as Silver: init (5), then on-move (1) and on-search (2) after each step; camp runs 3
+  and, if interrupted, 4. No step sound in the loop (Silver played one when the square changed).
+- *code* A NEW ECL inside a step's script runs the new block's init, on-move and on-search, repeating while scripts
+  keep changing block (as Silver); the edge clamp 0x21 is zeroed first (Silver 0x7ED5).
+
+### Order for our engine (what to change first)
+
+1. ecl.json "ops" with section 1's 17 changes (decode); start/demo blocks; single ECL1.
+2. A byte-memory model for Pools' bank 0 (width by operand type), the three new zones, the special addresses
+   (x, y, facing, wall, event, Detect Magic) and the side-effect writes (0x22, 0x1A, 0x3A).
+3. The character window as the raw record (read table, write list, status codes).
+4. WAIT KEY, CLEAR-AND-EXIT, YES/NO, the prompted menu, PLAY SOUND, PRINT's colour (by use count).
+5. CALL keys 1-3; JOURNAL ENTRY; FIND NPC; REMOVE.
+6. SETUP MONSTER / PICTURE / LOAD FILES / LOAD MONSTER / TREASURE / COMBAT arms.
+7. DAMAGE, AWARD EXPERIENCE x100, DELAY 600 ms, SPELL, COMPARE AND, CHECK PARTY as nothing, TAKE ITEMS' bit 0x80.
+8. STORE (needs the stock lists from the program) and PROGRAM 1/2 (the end).
+9. Open items to DOSBox: COMBAT's status-9 copies, CLEAR MONSTERS' treasure, Enter in menus, PROGRAM 1's exit,
+   the bank-0 correspondences in 2a.
+
+## 5. Rules
+Sources: Talonius' rebuilds, Silver Blades v1.3 and Pools of Darkness v1.1. They were read only and nothing was copied.
+Routines are named "Pools <unit>.pas <routine>" (Pools v1.1) or "Silver <unit>.pas <routine>" (Silver v1.3).
+- *code*: read in the rebuild.
+- **open**: unsure, or it depends on data outside the rebuild.
+
+Nothing here has been checked in DOSBox. Each line tells what changes for our engine, which already runs Silver
+(docs/silver-blades-changes.md section 5).
+
+### 5.1 Characters, levels and training (the main path starts here)
+
+**New characters**
+- *code* Starting XP (Pools chargen.pas CreateCharacterMenu):
+  - Single class: 1,500,001 XP (Silver 200,000).
+  - Two classes: 750,000 (Silver 100,000).
+  - Three classes: 500,000 (Silver 66,667).
+  - Creation trains as far as the XP allows and does not trim the XP.
+- *code* What that gives, worked out from the tables (verify on the screen):
+  - Single-class cleric, fighter or magic-user: level 14.
+  - Paladin: 12. Ranger: 13. Thief: 16.
+- *code* Money: a new character gets 200 platinum (Silver: none, a thief 2d6 gold).
+- *code* Starting kit: a new character gets a fixed set of items, by family: fighter-types, thief, cleric, or
+  magic-user (Pools chargen.pas CreateStartingItems).
+  - The items are numbered entries in the game's item file, and most come readied.
+  - Arrows or darts come as a stack of 50.
+- *code* A new magic-user's spellbook (Pools chargen.pas InitKnownSpells):
+  - Every magic-user spell of levels 1-3.
+  - Fixed groups for each higher level it has slots for.
+  - Every magic-user spell once it has 9th-level slots.
+  - Silver used fixed sets by exact magic-user level 6-9.
+- *code* A new cleric knows every 1st-level cleric spell. Silver's alignment-based starting XP for clerics (2,000 /
+  1,500) is gone.
+- *code* Class minimums: every class now needs Charisma 6 or more (Silver: no Charisma minimum outside druid and
+  paladin).
+- *code* The race-to-class lists, the race ability limits, the ages and the alignments are as Silver's. The race ids
+  start at elf = 0 (Silver had an unused race 0 first), which matters for the save layout.
+
+**Levels and XP** (Pools classcal.pas XpForLevel, charhlp.pas CanLevelUp, chargen.pas TrainingMenu)
+- *code* Levels run to 40.
+  - The XP table holds levels 2-11.
+  - Past 11, each level costs a fixed amount per class: cleric 225,000, fighter 250,000, paladin 350,000, ranger
+    325,000, magic-user 375,000, thief 220,000. These steps match Silver's table, which ran to 15, or 18 for thieves.
+  - Silver had a hard stop at the end of its table. Pools has none for humans below 40.
+- *code* The level-11 thresholds for paladin and ranger are one XP lower than Silver's (1,050,000 and 650,000). **open**:
+  looks like a slip in the original; check the training screen at that edge.
+- *code* Demi-human caps (both a hard cap and the Strength / Intelligence steps):
+  - They are Silver's for fighter, ranger, magic-user and half-elf cleric.
+  - Silver's extra caps for dwarf and elf clerics are gone; those races can't be clerics anyway. The gnome cleric cap
+    of 7 stays.
+  - Thieves are uncapped for every race.
+  - CanLevelUp also reads a race-by-class cap table.
+- *code* Training (Pools chargen.pas TrainingMenu):
+  - Free, as Silver.
+  - No "we don't train that class here": the zone's trainer mask is no longer tested.
+  - Silver's free-training cheat is gone.
+  - Only a conscious (OKAY) character trains.
+  - Multi-classes still train every eligible class at once, and the XP is still trimmed to one under the level after
+    next.
+- *code* Training no longer gives back drained levels. Silver gave back one drained level's HP per training. In Pools
+  only Restoration does (section 6).
+- *code* After every XP award and every training, a "can level up" flag is set on the character (CharHlp.CanLevelUp).
+  **open**: where it shows. Probably a mark on the roster.
+
+**Derived values** (Pools classcal.pas RecalcClassStats, RecalcSaves, RecalcSpellSlots)
+- *code* THAC0 table: runs to level 21.
+  - Fighter, paladin and ranger gain 2 every other level instead of 1 a level (THAC0 4 at 17 and up; Silver 3 at 18).
+  - Cleric reaches 51 at 19 and up.
+  - Magic-user is 40 at levels 1-5 (Silver 39), and 49 at 21.
+- *code* Saving throws: the table runs to level 21, with new best values at levels 19-21 for cleric, magic-user and
+  thief.
+- *code* Dual-class humans: every derived value (THAC0, saves, spell slots, thief skills, caster level, backstab,
+  lay on hands) uses the higher of the current and old class level, once the old class is active again.
+  - Silver added the two levels for cleric slots, thief skills and backstab.
+  - Silver's saves tested only one old class, because of a loop-variable slip.
+- *code* Changing class (Pools classcal.pas ChangeClass) needs a conscious character. It also clears the
+  memorized spells and the peak-level record. The ability tests (15 / 17) are Silver's.
+- *code* The Constitution bonus to the paralysis save is added once per class the character has (a slip in the
+  original). Silver added it once. The Constitution-bonus item still applies.
+- *code* Attacks per round: fighter and paladin 3/2 from 7, 2/1 from 13; ranger from 8 and 15. As Silver.
+
+**Spell slots** (Pools classcal.pas RecalcSpellSlots, RecalcClericSlots, TrimHighSpellSlots)
+- *code* The slot tables now give each level's total, up to level 29 and spell level 9, instead of a gain per level.
+- *code* Cleric spells go to level 7:
+  - Wisdom 18 is needed for 7th-level spells, and 17 for 6th as before.
+  - The Wisdom bonus slots for levels 1-4 are as Silver's.
+- *code* Magic-user spells go to level 9:
+  - Intelligence 16 is needed for 8th-level spells and 18 for 9th.
+  - 6th and 7th still need 12 and 14.
+  - The Ring of Wizardry still doubles the 5th-level slots.
+- *code* Paladins get cleric spells of levels 1-4 from level 9. Rangers get druid spells 1-3 and magic-user spells 1-2
+  from level 8. All are capped by the tables.
+  - Clerics, paladins and rangers know every spell of a level they have slots for.
+- *code* The memorized list holds 141 spells (Silver 75). The game record changes size (save layout).
+
+### 5.2 Spells and memorizing
+
+**Casting and memorizing**
+- *code* Casting no longer empties the slot. The spell is marked cast, and a rest memorizes it again by itself (Pools
+  charhlp.pas RemoveSpell; camp.pas CampMemorizeMenu).
+  - MEMORIZE first shows the cast list: keep it as it is, or clear it to choose again.
+  - This is the biggest change in play.
+  - **open**: whether FIX's rest also brings the cast spells back (it rests through the same clock).
+- *code* Memorizing time is as Silver's (4 or 6 hours plus 15 minutes a spell level). Slots are shown for levels 1-9.
+- *code* Scroll bundles are gone (Silver magic.pas ScribeBundle and the bundle walks).
+- *code* Spell range (Pools magic.pas CalcSpellRange): the per-level range is no longer divided by 4.
+  - Ranges grow four times faster: Fireball 10 + 4 a level, Silver 10 + 1.
+  - Items cast at 6 times the per-level range.
+  - **open**: check one range in DOSBox.
+- *code* Caster level for a dual-class is the higher of current and old, not the sum (Pools charhlp.pas GetCasterLevel).
+
+**The spell list** (GDConsts spell table: 117 entries become 126; spells 1-100 keep their list and level)
+- *code* New cleric spells:
+  - 6th: Blade Barrier.
+  - 7th: Restoration, Energy Drain, Destruction, Resurrection.
+- *code* New druid 3rd (rangers): Cure Disease, Neutralize Poison, Hold Animal, Protection from Fire.
+- *code* New magic-user spells:
+  - 5th: Fire Touch, Iron Skin.
+  - 8th: Mass Charm, Otto's Irresistible Dance, Mind Blank, Power Word Blind.
+  - 9th: Meteor Swarm, Power Word Kill, Monster Summoning.
+- *code* Record changes:
+  - Heal: base range 0.
+  - Barkskin: lasts 4 + 1 a level, on one chosen character (Silver: the party, no duration).
+  - The magic-user's Bestow Curse: range 3, shorter duration.
+  - Globe of Invulnerability: area 0 (**open**: caster only?).
+  - The item spells now have names.
+
+**Existing spells whose effect changed** (Pools magic.pas)
+- *code* Fireball's routine also runs Delayed Blast Fireball. Delayed Blast is now instant: caster-level d6 plus the
+  level, with no delay and no blast square. Silver's delay and its square are gone.
+- *code* Stinking Cloud, Cloudkill and Blade Barrier are terrain patches that last the caster level in rounds (Blade
+  Barrier three times that). Silver kept the cloud's clock as an effect on the caster.
+  (Pools magic.pas SpellStinkingCloud; fxengine.pas ConsiderTerrainEffects, CountDownAreaEffects.)
+  - Stinking Cloud: a save means coughing for 1d4+1 rounds and a lost spell; a failure means helpless for 1d4+1.
+    Undead are spared.
+  - Cloudkill: kills 4 HD and under; 5 HD saves at -4; 6 HD saves normally; more takes 1d10.
+  - Blade Barrier: 8d8, which magic resistance can stop.
+  - A cloud or barrier square under a creature blocks CAST and USE (Pools cbtacts.pas BeginRound).
+- *code* Charm Person: monsters without the charmable type bit are unaffected, and so is anything bigger than one
+  square.
+- *code* Feeblemind now hits every class. The save is -1 for clerics, +4 for magic-users and +2 for the rest (Silver:
+  listed classes only, so fighters and thieves were immune). The victim's cast spells don't come back on rest.
+- *code* Entangle does something now: outdoors only, save or lose the turn (Silver: nothing).
+- *code* Death Spell checks magic resistance on each target.
+- *code* Disintegrate also destroys the failed target's items.
+- *code* Enlarge is blocked by both Globes; Strength tops at 22.
+- *code* Strength: paladins and rangers roll d8 too.
+- *code* Dispel Magic tries every target, and the cloud patches as well.
+- *code* Lightning Bolt and the Javelin: the Javelin's extra 1d6+20 first strike is gone. **open**: whether the bolt's
+  path now steps in half squares.
+- *code* Protection from Fire: a ranger gets the druid form, which absorbs 12 fire points a caster level and then ends;
+  anyone else gets Resist Fire.
+- *code* Remove Curse (Pools magic.pas SpellRemoveCurse): **open**. The rebuild removes the disease-Strength effect
+  instead of Bestow Curse, and unreadies the first cursed item instead of lifting its curse. Probably an original bug:
+  check in DOSBox before copying it.
+- *code* Unchanged in substance: Sleep, Hold, Heal, Power Word Stun, Mirror Image, Haste, Slow, Fear, Confusion,
+  Fire Shield, Raise Dead (no elves, -1 Constitution), Stone to Flesh.
+
+**New spells** (Pools magic.pas)
+- *code* Restoration: gives back one drained level and a share of the lost HP, in the class whose next level costs
+  least. With one level lost the old XP comes back; otherwise the XP goes to that level's threshold.
+- *code* Resurrection: the dead, not elves, with Constitution above 0. Full HP, poison removed, no Constitution loss.
+- *code* Energy Drain: drains one level (section 6).
+- *code* Destruction: kills unless magic resistance or an immunity bit stops it.
+- *code* Hold Animal: save at -4 for one target, -2 for two, -1 for three. A non-animal always saves.
+- *code* Mass Charm: a hit-dice budget of twice the caster level, each target saving at -2, never the caster's side.
+- *code* Otto's Irresistible Dance: armor class 4 worse, and **every saving throw fails** while dancing (Pools
+  fxengine.pas RollSavingThrow).
+- *code* Iron Skin: armor class 4 better.
+- *code* Fire Touch: 2d6 fire on hit.
+- *code* Mind Blank: lasts 1440. It cancels charm, confusion, hold, feeblemind and fear.
+- *code* Power Word Blind: blinds targets until their maximum HP pass 100 in total. **open**: which duration is used.
+- *code* Power Word Kill: one target of 11-60 maximum HP, or else every target of 10 or less. Magic resistance applies.
+- *code* Meteor Swarm: four meteors, each 10d4 on its path and 10d4 in the blast (save for half).
+- *code* Monster Summoning: brings in up to two of the area's waiting monsters, which the engine loads before the
+  fight, ten copies off the field (Pools eclmenu.pas CharFightsAlone).
+- *code* New monster attacks:
+  - Breaths: poison (green), lightning (blue, 9 squares), and red, white and black dragon breath (the great red
+    24d10+12).
+  - Charm gaze, paralysing gaze, and the beholder's eye rays (section 3).
+  - Silver's spit, swallow-whole and fire-breath handlers are gone.
+
+### 5.3 Combat
+
+**To-hit, damage, attacks**
+- *code* The difficulty level now changes the party's to-hit: +2 / +1 / 0 / -1 / -2 from Novice to Champion. In Silver
+  the switch can never fire (Pools fxengine.pas AttackRoll). Monster HP scales as Silver's (difficulty numbered 1-5).
+- *code* A natural 17-20 that hits marks a "beheading" hit, for the vorpal effect.
+- *code* Elves only now get the +1 to hit with bows, long sword and short sword. Silver gave it to every race (Pools
+  charhlp.pas WeaponAdjust).
+- *code* Strength bonuses always apply; Silver's flag that gated them is gone. **open**: whether monsters gain Strength
+  bonuses through their data.
+- *code* Backstab: the multiplier is capped at 5, and two more weapon types qualify (Pools cbtacts.pas CalcWeaponDamage,
+  IsBackstab). **open**: which items types 63 and 67 are.
+- *code* Damage is 16-bit, so one hit can do more than 255.
+- *code* Sweep attacks against level-0 foes are gone (Silver cbtacts.pas SweepAttack).
+- *code* AC (Pools charhlp.pas RecalcStats):
+  - A cloak is its own part, and only one counts.
+  - Magic body armour cancels the plusses of both rings and cloaks of protection (Silver: rings only).
+  - The cloak counts toward rear AC.
+- *code* A second quarrel-type ammunition fills the bolt slot.
+
+**Fight flow, movement, opportunity**
+- *code* The fight now ends mid-round once a side is gone (Silver finished the round).
+- *code* A combat-start trigger runs on every creature before round 1, and a zero-hit-points trigger runs when one
+  falls.
+- *code* The fight menu is one flat menu: MOVE AIM USE CAST TURN GUARD QUICK DELAY BANDAGE VIEW SPEED END (Silver hid
+  GUARD, DELAY, BANDAGE and SPEED under DONE). CAST is offered only to a creature with a spell ready.
+- *code* Turned creatures, and confused ones losing their turn, get no free swing at a creature stepping away.
+- *code* The zone's movement change can be negative, never below 1. Outdoor squares can cost 2 (difficult ground).
+- *code* Attacking an ally no longer turns every friendly NPC hostile.
+- **open** The defender's stored facing after a frontal blow is reversed compared with Silver. It matters for flanking
+  and backstab; check in a fight.
+- *code* Fleeing, encumbrance and armour movement limits, dying (10 rounds, or 9 below 0), bandaging, initiative and
+  the round limit are as Silver.
+
+**Turn undead and leadership (new)**
+- *code* TURN (Pools cbtacts.pas CombatTurnUndead, FindTurnUndeadTarget):
+  - Who: clerics, and paladins from level 3 (turning as a cleric two levels lower).
+  - The table is the usual AD&D one in shape: 13 undead ranks. Clerics above 8 use one column and 14 and up another.
+    A zone value can lower the column.
+  - One d20 an attempt, trying the strongest undead in sight first.
+  - 1d12 undead are turned, or 1d6+6 where the table says destroy.
+  - Tries per fight: as many as the undead loaded.
+  - Turned undead flee; destroyed ones leave the fight.
+  - Our game.json "turn_undead": false must be true for Pools.
+- *code* The AI's clerics and paladins turn undead before thinking of spells (Pools combatai.pas TurnUndeadAi).
+- *code* Leadership (Pools cbtacts.pas UseLeadership): at the start of a fight every party NPC is computer-run. Each
+  paladin in the party rolls for each NPC with Intelligence over 3, and on success the player controls it.
+  - The chance is 20 / 40 / 80% by paladin level, plus 5% a Charisma point over 13.
+
+**AI and morale**
+- *code* Spell choice is rewritten (Pools combatai.pas SelectSpellToCast, PickCastableSpell; cbtacts.pas RateSpell,
+  RateSpellTarget, AimAreaSpell):
+  - Spells are sorted by AI priority, and each is scored against the targets in sight.
+  - No spell of 3rd level or lower at a Minor Globe, none of 4th or lower at a Globe, and nothing at over 50% magic
+    resistance.
+  - Area spells aim at the best square.
+  - A warrior-heavy caster (by its fighter, paladin and ranger levels) casts less often.
+  - Fleeing creatures don't cast.
+- *code* The AI never uses wands or other items (Pools combatai.pas SelectItemToUse always says no).
+- *code* The AI's weapon choice knows the target (Pools combatai.pas EquipWeaponAndArmor):
+  - It skips weapons below the plus the target needs.
+  - It halves weapons the target resists.
+  - Its hands test is relaxed.
+  - It uses the weapon's full range.
+- *code* Morale (Pools combatai.pas CheckMorale): a morale over 102 is just high morale; Silver counted it as 0, which
+  means always breaking. A turned creature runs at once.
+- *code* The beholder's eyes (Pools cbtacts.pas AttackEyeRays): up to four different rays a round, chosen by range:
+  - Disintegrate, Flesh to Stone, death, and 2d8+1 wounds at close range.
+  - Fear, Slow and Sleep at any range.
+- **open** A party NPC with no morale gets the party size as its morale (Pools combatst.pas InitCreatureCombatData).
+  Probably a slip.
+
+**Arenas**
+- *code* Outdoor arenas are real: a river with fords, pairs of trees and scattered features by terrain (Pools
+  combatst.pas BuildWildernessArena, PlaceRiver, PlaceTrees, ScatterFeatures). Silver's outdoor builder was empty.
+- *code* The terrain table grows from 30 to 69 kinds, and icons come in up to 5 sizes.
+- *code* Surprise comes only from the zone's surprise mask, -6 on initiative as Silver. Silver's SURPRISE, PARTY
+  SURPRISE, PARTY STRENGTH and PARLAY commands are gone from the script engine. **open**: how Pools' scripts set
+  surprise.
+
+**After the fight** (Pools postcbt.pas DetermineLootExp, AwardExperience, DetermineCombatResults)
+- *code* Monster XP is the monster's fixed award only. Silver added a term from its rolled HP.
+- *code* Treasure XP: platinum 2 a coin (Silver 5); a gem 250 and jewellery 2,200 as Silver; 400 for each plus on a
+  magic item.
+- *code* The prime-requisite 10% is unchanged, and so are the clerics at Wisdom 15. No XP in the mirror duel. Silver's
+  duel mode (highest level x 100) is gone.
+- *code* NPCs no longer take a share of the money (Silver postcbt.pas NpcTreasureShare gone).
+- *code* Like items merge into stacks of up to 255 (Pools postcbt.pas CoalesceItem).
+- *code* 15 effects come off at the end of a fight (Silver 11).
+- *code* Aging deaths: only party members age, and the gnome's age limit is 525 (Silver 750). **open**: maybe a slip
+  in the table.
+
+### 5.4 Effects (Pools effhndlr.pas; the name list grows from 120 to 127)
+- *code* Real level drain (Pools effhndlr.pas DrainLevels; the one- and two-level drain handlers):
+  - Each lost level comes off the highest class.
+  - The XP goes halfway into the new level, and the level's HP are taken back, never leaving more than the levels
+    allow (Pools viewchar.pas AdjustLevelHitPoints, HitPointCap).
+  - The peak levels are kept for Restoration.
+  - Memorized spells beyond the new slots are pruned, cast ones first (PruneSpells).
+  - No levels left means death.
+- *code* Weapon defences:
+  - Only magic weapons hurt. Silver let a playable race or a creature under level 4 through.
+  - +2 or better needed; +3 or better needed. An unarmed monster gets through by its hit dice
+    (LimitDamageByResistance).
+  - Half damage from cutting or piercing; half from crushing. Silver's crushing defence cancelled the blow outright.
+  - Half damage from weapons below +3 and below +4. **open**: the names in the name list don't match the code.
+- *code* New on-hit effects:
+  - Vorpal: a beheading hit kills, unless the target is immune.
+  - Giant slaying: 6d6 plus Strength, and +1 to hit.
+  - Killed by blessed crossbow bolts.
+  - Extra fire: +2d6, or +4d6.
+  - Bullet rake: 8 attacks one time in four, else 4.
+  - Multiple attacks with new weapons.
+- *code* New defences and states:
+  - Dragon fear: save at -4. The feared take -2 to hit and -2 damage.
+  - Paralysing gaze: save at +3, held 10.
+  - Immune to gaze; gaze reflectable; mirror ready.
+  - Immune to disease.
+  - Rakshasa protection: spells under 8th level do no damage.
+  - Stunned: actions end.
+  - Dancing.
+- *code* Moved or changed:
+  - The magic boots no longer improve armor class (Silver's Boots of Speed gave +2).
+  - Berserk and confused-berserk swap ids, and dragon fear moves.
+  - Our effects_own map in game.json needs a Pools version.
+- *code* Gone: swallow whole, spit, fire breath, lasting invisibility, immune to paralysis and poison, immune to sleep
+  and charm, and the cloud clocks.
+
+### 5.5 Items, money and shops
+- *code* Money is three kinds: platinum, gems and jewellery (Silver: copper to platinum, plus gems and jewellery).
+  - Every price, sale and fee is in platinum.
+  - Encumbrance counts the three kinds.
+- *code* Gems and jewellery are appraised with Silver's rolls, but the values are in platinum, not gold. That is five
+  times Silver's worth, since Silver's platinum is 5 gold. **open**: confirm on the appraise screen.
+- *code* Identify: 20 platinum, from the character and then the pool. That is Silver's 100 gold in value.
+- *code* Selling pays half the value in platinum. Two item types still divide a stack by 20 (arrows and quarrels as
+  Silver, **open**: check the type numbers against the item file).
+- *code* The item table comes from a data file, ITEM0.DAX (up to 254 templates), at game start (Pools gameinit.pas
+  LoadItems). Shops, starting kits and random scrolls copy from it.
+  - Silver built random items in code (Silver money.pas GenerateRandomItem gone).
+  - For us: a content table loaded from ITEM0.DAX.
+- *code* Shops (Pools eclvm.pas EclShop):
+  - A script's SHOP names one of 11 stock lists held in the engine. Each list is a run of item-template numbers.
+  - A special entry builds a random three-spell magic-user scroll (Pools eclmenu.pas EclBuildRandomScroll).
+  - The price scale is the zone's, as Silver (a sixteenth up to eight times).
+- *code* Carrying: 16 items, unless the new one stacks onto one already held. The weight limit is as Silver.
+  - Like items join into stacks of up to 255 (Pools viewchar.pas JoinItem, CannotCarryItem).
+
+### 5.6 Camp, rest, healing, temple
+- *code* Natural healing (1 HP each 288 rest steps) and the rest clock are as Silver.
+- *code* Camp FIX (Pools camp.pas CampFixMenu):
+  - It does nothing in an anti-magic zone.
+  - It no longer pools the cures already memorized. It plans from the slots of the spells the casters know and
+    shortens the first rest when that is more healing than the party needs.
+  - It adds Restoration (cleric 7th, 105 minutes a level) and Resurrection (105 minutes; preferred to Raise Dead, no
+    Constitution loss) to the status cures.
+  - It drops Cure Disease.
+  - Feeblemind by Heal, stone, poison, Raise Dead's Constitution and HP loss, curse and blindness are as Silver.
+  - **open** in the rebuild:
+    - Resurrection is also counted from the 6th-level slots, and Remove Curse from the 4th magic-user slots in the
+      second pass.
+    - Blindness is cured on the current character rather than the blind one.
+    - These are probably original slips.
+- *code* Paladin Cure Disease cures nothing. The "is diseased" test is never set, so it always says "is not
+  diseased", uses up a cure and cures the healthy (Pools viewchar.pas PaladinCureDisease). **open**: check in DOSBox
+  before copying it.
+- *code* Lay on hands is 2 HP a level, using the higher of the current and old level for a dual-class.
+- *code* Temple menu: HEAL VIEW REPAIR EXIT. Still free (Pools temple.pas TempleMainMenu).
+  - HEAL lists 11 cures: Restoration is new.
+  - Its Heal no longer cures disease; it still leaves 1-4 HP short and lifts blindness and feeblemind.
+  - Raise Dead refuses elves; the spell costs a point of Constitution as Silver.
+  - Restoration asks first when no level is lost.
+- *code* Temple REPAIR (new, Pools temple.pas RepairParty) heals the whole party at once, free, with no questions:
+  - Feeblemind, blindness, disease and poison.
+  - The dead by Resurrection, except elves.
+  - Stone, and every lost level by Restoration.
+  - All abilities are worked out again, and everyone not Gone comes back to full HP.
+- *code* The difficulty menu (camp ALTER, LEVEL) has the same five words.
+- *code* Camp ALTER: ORDER DROP SPEED ICON LEVEL. The camp menu: SAVE VIEW MAGIC REST ALTER FIX EXIT.
+
+### 5.7 Exploring (rules the engine used to own)
+- *code* Silver's engine-side BASH, PICK LOCK and KNOCK for locked doors are gone (Silver explore.pas BashDoor,
+  PickLock, PartyCastsKnock). **open**: Pools' doors are probably all script-driven; check the first locked door on the
+  main path.
+- *code* Overland movement has its own routine (Pools explore.pas MovePartyWilderness), and terrain sets the fight's
+  arena.
