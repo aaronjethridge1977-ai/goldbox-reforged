@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 575 (2026-12-24): SIR and BAND cured out of camp; no safe rest in the temple while on alert; the kitchen found (9,7)
+
+- **Run `player_576`, 13:41 - 13:54, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
+  (same) on the walking menu at **block 12, 21,9 N, 6:37 AM**. Slots: **E = `hawk576_cured_all`** (everyone up), H =
+  `hawk576_cured` (SIR, BAND at 3 / 6).
+- **Cures in camp (casting is safe; only REST / FIX roll the interruption):** BOO's two Cure Light Wounds on SIR and
+  BAND (0 -> 3, 0 -> 6); **BAND, once conscious, had 5 Cure Serious and 6 Cure Light** (an unconscious member's list
+  reads "no spells"): all cast. Now SIR 46/125, AXEL 68/133, BAND 44/94, BOO 57/94, LUNA 40/59, MOONSHINE 44/61,
+  GRUNSCHKA 95/137. No cures left (BOO: Prayer 3, Dispel 5, Silence 4+1, Hold Person, Flame Strike, Blade Barrier).
+- **No safe rest in the temple while [00A0] >= 5 (*code*, ECL 46 = file block 28 on-rest 806C):** [00A0] is the
+  alert (5 in the save after the chase); at 5 every rest takes the 8145 branch: chance 50 every 12, [00AD] 5 ->
+  on-rest-interrupted 81FA -> event 6 of ECL 47 (block 29 858E): **"SLAY THEM! THEN SEARCH FOR THE BOOK!"** (the
+  priests hunting the Book Trandamere threw down the dumbwaiter: block 31 9289 / 9373). The save after the try holds
+  [002B] 12, [002C] 50: that branch. Only [00A0] 255 (A0D0), or ECL 47 with region 24, rests clean. **Rest at the
+  inn (town, ECL 49) after leaving.** Walking: the same event at [ACA1 + 5] = 5 / 255 a step (block 28 90E8;
+  [00A1] a cool-down, 0 now); **the Davik patrol (events 17 / 20, 9D39) can't fire at alert >= 4**.
+- **The kitchen (11) = square event 19 at 9,7 (GEO blocks 12 and 13: the ground level, I take it)** (*code*: block 28
+  95DB's table, index 19 -> 9DA3: [0174] & 8 clear (Book not read) and [00B7] & 4 set (4 in the save) -> ECL 49 event
+  4 at 8646: "A DOOR ... SIMILIAR TO THAT OF THE DUMBWAITER UPSTAIRS. DO YOU OPEN IT?" YES -> the Book of Amrocar,
+  journal 25, 1,000 XP, [0174] |= 8 (the exit's lock reads it).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 574 (2026-12-24): Trandamere's chase fight 5 won first try, nobody dead; the boots; camping at 21,9 is not safe
 
 - **Run `player_575`, 13:00 - 13:41, unattended; wrapped at the context line.** Plan `runs/player_575/plan_f5.md`
