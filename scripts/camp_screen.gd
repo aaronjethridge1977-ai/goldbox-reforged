@@ -656,6 +656,16 @@ func _refresh() -> void:
 	_scr.update()
 
 
+## Death Knights (game.json menus whom_select_only; Combat 223, DOSBox lab combat223 f/cg3, cw2: the adventure menu's
+## CAST, CAST SPELL ON WHOM SELECT with no EXIT; Esc backs out, f/cw3): SELECT alone. Pools' rebuild (charhlp.pas
+## SelectChar, read only) offers Select Exit there; DKK's doesn't show it.
+func _whom_select_only() -> bool:
+	return bool(GameData.game().get("menus", {}).get("whom_select_only", false))
+
+
+func _whom_words() -> Array:
+	return ["SELECT"] if _whom_select_only() else ["SELECT", "EXIT"]
+
 ## The member lit in the party list: none while CAST SPELL ON WHOM has its light off (main chat 93).
 func _lit_member() -> int:
 	return -1 if _mode == "whom" and _whom_off != 0 else _sel
@@ -702,7 +712,7 @@ func _draw_walk() -> void:
 		"magic":
 			_scr.menu_line(24, MAGIC_MENU, 0, EclVM.menu_lit(MAGIC_MENU.size()))
 		"whom", "shown":
-			_labelled("CAST SPELL ON WHOM", ["SELECT", "EXIT"], 19)
+			_labelled("CAST SPELL ON WHOM", _whom_words(), 19)
 		"alter":
 			if GameData.game().get("camp_menu_label", true):
 				_labelled("ALTER:", _alter_items(), 7)
@@ -2001,7 +2011,7 @@ func _items() -> Array:
 		"display": return _display_menu()
 		"confirm", "drop", "ask", "quit", "abort": return YES_NO
 		"flame": return FLAME_MENU
-		"whom": return ["SELECT", "EXIT"]
+		"whom": return _whom_words()
 		"alter": return _alter_items()
 		"level": return GameData.game().get("difficulty", {}).get("menu", [])
 		"order": return ["PLACE" if _ordering >= 0 else "SELECT", "EXIT"]
@@ -2224,6 +2234,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	# CAST SPELL ON WHOM: Esc takes the light off the party and the question stays (main chat 93, DOSBox: check
 	# 142's camp, CEDRIC's CURE LIGHT WOUNDS; as TRADE's member lists). Check 315.
 	if _mode == "whom" and key == KEY_ESCAPE:
+		if _whom_select_only():
+			# Death Knights: Esc backs out to the spell list, the spell kept, as Pool's EXIT (DOSBox lab combat223 f/cw2,
+			# cw3: BAND AIDA's CURE SERIOUS WOUNDS (2) lit again).
+			_whom_off = 0
+			_sel = maxi(_party.find(_caster), 0)
+			_back_to_list()
+			return
 		_whom_off = -1
 		_refresh()
 		return
