@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 566 (2026-12-24): the temple's dungeon found; the jailer takes the release form; Davik freed
+
+- **Run `player_567`, 09:18 - 09:28, unattended; stopped at the context line (no fight in progress).** DOSBox :96
+  **pid 2879230** (same) in the temple's dungeon, **block 12 at 28,9 facing S (Davik's cell)**. Slot **J =
+  `hawk567_davik`**; slot I = `hawk566_ready` (town 3,15). Also `hawk567_stairs` (level 1, 1,11 S, before the
+  dungeon), `hawk567_dungeon` (24,13), `hawk567_lvl1`, `hawk567_post6`. No fights.
+- **Correction to Player 565 (*code* block 28, *seen*):** **[0011] is the facing** (0 N, 1 E, 2 S, 3 W: the guard
+  posts' ON_GOSUB, the locked-door checks); the save's byte 0x10 holds the last value the ECL wrote (the stairs), not
+  the walk's, so don't read it from a save. **LOAD_FILES 46 / 47 swap the wall art** (temple / town) at the guard posts
+  (events 9 / 11 facing N, 17 / 20 facing S): **not the dungeon** (stepping onto 0,26 or 6,13 facing S did nothing).
+- **Stairs (*seen*):** face the stair wall and press forward; the table (A647...) matches the square and [0011].
+  **Level 1 is block 12, x 0-12, y 0-13**, entered N from the KEYHOLE post (town 6,14 -> 6,13).
+- **The dungeon (*seen*):** `dqw go 1 11` from 6,13 (N 6,12, LANTERN post 6,11, W along row 10, LANTERN post 1,10,
+  S): at **1,11 face S, forward: "YOU DESCEND THE STAIRS TO THE DUNGEON"** -> 24,13 (block 12, the island x 24-28,
+  y 0-14; table row 9; rows 7, 8, 10, 11 are its other stairs). Its square events (block 28 95DB dispatch on
+  [009B]): **26,14 = 12, the jailer** (scene 17 of block 29), 28,9 = 15 Davik, 26,13 = 13, 28,14 = 16 (keys), 14 = cells.
+- **The jailer (*seen*):** `dqw go 26 14 --avoid 26,13`: "A PRISON GUARD ... ASKS TO SEE YOUR RELEASE FORM" -> "THE
+  GUARD LEADS YOU TO DAVIK'S CELL" -> **"YOU RELEASE DAVIK FROM HIS CHAINS"**: the party at 28,9; [00B5] 20 -> 36 (bit 32
+  = Davik along; he is not in the roster). `progress.sh darkqueen davik 46`.
+- **The generals (*code*, block 31 8B28-9274, not yet walked):** the peephole text first; entering sets **[00A0] = 5
+  (the alert)** and [00B7] |= 4; fight [00AC] = 3; then "FOLLOW?" YES: bakali and draconians ([00AC] 4), YES (Davik
+  points E): bakali ([00AC] 5), then Trandamere's teleport (DAMAGE to the party), TREASURE 12/87 and GIVE_EXP. Which
+  square opens it: Davik's menu on the room squares (event >= 100: "WHERE DO YOU WISH DAVIK TO LEAD YOU?", G =
+  generals' apartments) or the map: **open**.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 565 (2026-12-24): the KEYHOLE and BATON passes; GRUNSCHKA 26; into the temple (levels 2 and 3)
 
 - **Run `player_566`, 09:05 - 09:17, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (same) in
