@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 550 (2026-12-24): level 4 shut in egg stage 2; the guard posts 50 fought and opened; heading down
+
+- **Run `player_551`, 03:49 - 04:02, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).
+  Slot I = `palace550_post50_won` (block 9, the first ring 4,5 facing E, beside the guard post 50, now open; near full
+  HP, spells nearly full: LUNA and MOONSHINE one Magic Missile each spent). Slot J = `palace550_post50` (the door save, 4,4).
+- **The guard posts' table [0348] is reloaded per egg stage** (*code* b19 AB4B: [015C] 0/1/2/3 copy AC6B / AC76 /
+  AC81 / AC8C, 11 entries for ids 50-60; 99 = nothing happens; a won post fight writes 99, A1A1). **Stage 2 (ours):
+  53 = 99**: stepping onto 20,4-6 does nothing (seen); **50 = 4: "GUARDS ... ATTACK"** (851E). Stage 0 gave 53 the
+  signet line, stage 1 "deserted". So **level 4 (the King 29, the Queen 30; the map's rooms at 19-27,14-24) has no way
+  in now:** doors 81 / 82 BASH needs STR 19 (Grunschka 18(89), SIR 18(00)); Knock is Red Robe only; PICK rolls
+  RANDOM(150) against [053D] (no thief: only a roll of 0 opens; A757). **To the Lead** (board): set the King and the
+  Queen aside.
+- A post's handler runs on [0032] 7 (the step into the post's bars), not on the square: 4,5 facing E, Up (seen).
+  The stair 41 at 14,0: face S, Up, "STAIRS. GO DOWN?" YES -> 0,1.
+- **The only way to the dungeon stair 39 (5,8) passes a 50 post** (`dqw route 5 8 --avoid 4,5 --avoid 6,5 --avoid
+  4,7`: NO ROUTE). Fought it (b20 A11B; counts cycle by [00A2], AA1C-AA2E): 1 bozak, 4 enchanted traags, 1 sivak.
+  AXEL and SIR hit, LUNA's and MOONSHINE's Magic Missiles killed the bozak and the sivak, `dqf auto` (context line)
+  finished: **won 1.8 min**, 2,214 XP each; 50 steel left. Table entry 0 now 99.
+- **Steps: [015A] 49 of 255 at the post (stage 2): about 206 left.** The gathering is room 33 (7,21; b19 A068 ->
+  NEW_ECL 36 -> b21 8542), the dark temple room 32 (6,25-26); the dungeon is the map's lower left (0-13,14-27) plus
+  the bottom corridor (the 99s, 15-27,25). Stair table (AC97/ACA6/ACB5): x, y and the level are [0034] [0035] [019B].
+- Fight logged: set palace (post 50, won). No difference from the original; no code change.
+- Next: 4,5 -> 6,5 -> 5,8 (stair 39 down to 27,25), west along the 99s toward 7,21; rest and memorize on a safe square
+  first if one is on the way (cluebook: none in the dungeon until the gong is ruined: rest now on the first ring);
+  door save `palace550_gathering`; the gathering by hand (card).
+
 ## Player 549 (2026-12-24): rested on the second ring; Grunschka joined; the egg timer read; at the inner guard post
 
 - **Run `player_550`, 03:35 - 03:48, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).
