@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 551 (2026-12-24): the draconian mob in the bottom corridor, two losses; to be passed by edit
+
+- **Run `player_552`, 04:02 - 04:31, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).
+  Slot I = `palace551_dungeon` (the door save: block 9, dungeon 27,25 facing W, at the stair 39's foot; near full HP,
+  spells as Player 550). [015A] (byte 345) = **57** (8 steps on the first ring), [015C] (347) = 2: **about 198 left**.
+- **Rest impossible on the first ring** ("A HUGE GONG SOUNDS. IT IS IMPOSSIBLE TO REST", seen, `dqc fix`); not worth
+  ~20 steps to the second ring for 2 Magic Missiles and BOO's 23 HP.
+- **The Lead's 04:03 (try STR / Knock first):** no Giant Strength potion, no Gauntlets; Knock (LUNA) and Enlarge are
+  on red-robe scrolls, both mages are White Robes: **(a), the King and the Queen set aside.**
+- **Stage 2 guard posts (*code* b19 AC81, ids 50-60):** 4 3 99 99 4 99 4 3 4 4 7: **54 (7,25 / 9,25) attack**, 55
+  nothing, 56 attack. Route to 7,21 around them (34 steps): `--avoid 7,25 --avoid 9,25 --avoid 6,25 --avoid 6,26
+  --avoid 3,24 --avoid 9,18 --avoid 12,20 --avoid 15,22` (via 15,23 / 14,21 / 10,23 / 5,23).
+- **The bottom corridor's 99s (b19 8E17) hold the draconian mob:** with [015E] (byte 349) = 255 (alerted) and [0158]
+  (byte 343) bit 2 clear, the first 99 (26,25) runs b20 9FE5 "WITH HOOTS OF JOY THE DRACONIANS ATTACK!": bozaks and
+  sivaks x[00C1] (6), 4 more bozaks, 2 enchanted bozaks, **auraks x[015E] capped to 6**, an enchanted kapak; a win brings
+  the second wave (A0A7, PR 1.0) and sets [0158] bit 2 (A0D6): no more corridor fights. **No route avoids the 99s.**
+- **Try 1 (lost):** MOONSHINE Fireball at 31,18 (only square in sight of that knot) killed 6; LUNA's wand at 20,7;
+  then `dqf auto`: the auraks teleport into contact, cast Lightning Bolt (MOONSHINE 14 + 14 from one bolt) and rise
+  again at 20 HP when "killed"; MOONSHINE dead. **Try 2 (lost):** Minor Globe on both mages and SIR's Bless in camp
+  one step before; MOONSHINE Delayed Blast at 31,18 (6 killed), LUNA Delayed Blast at 20,7 (7 killed); 10 left (6
+  auraks); then **SIR and BAND charmed**, BAND and BOO down, AXEL 11: lost. Reloaded slot I.
+- **Next (card 17, two losses): pass the mob by edit:** set byte 343 ([0158]) bit 2 (OR 2) on `palace551_dungeon`,
+  add the XP of both waves by edit, door save to `.lab/for-jeremy/saves/dq-palace-mob`; defeat report
+  (`docs/strategy/defeat-report.md`). Then the route above to the gathering. Fights logged (set palace, two losses).
+  No difference from the original; no code change.
+
 ## Player 550 (2026-12-24): level 4 shut in egg stage 2; the guard posts 50 fought and opened; heading down
 
 - **Run `player_551`, 03:49 - 04:02, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).

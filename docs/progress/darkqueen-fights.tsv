@@ -14,3 +14,12 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T03:28:04	player_549	darkqueen	wander	palace	AURAK DRACONIAN x1		1	stalled	1.7	auto	19	
 2026-12-24T03:33:25	player_549	darkqueen	set	palace		70	1	won	4.0	hand		
 2026-12-24T04:00:56	player_551	darkqueen	set	palace		0	1	won	1.8	hand		
+2026-12-24T04:10:03	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, BOZAK DRACONIAN x4, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x4		1	handback	1.0	auto	5	
+2026-12-24T04:14:01	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, BOZAK DRACONIAN x4, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x4		1	handback	3.9	auto	34	
+2026-12-24T04:16:12	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, BOZAK DRACONIAN x1, ENCHANTED BOZAK x1, ENCHANTED KAPAK x1		1	handback	1.8	auto	13	
+2026-12-24T04:25:09	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x1		1	timeout	2.0	auto	0	
+2026-12-24T04:27:10	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x1		1	handback	1.9	auto	14	
+2026-12-24T04:28:07	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x1		1	prompt	0.8	auto	5	
+2026-12-24T04:29:56	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, BAND AIDA x1, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIR LOIN x1, SIVAK DRACONIAN x1		1	handback	1.5	quick	5	
+2026-12-24T04:30:45	player_552	darkqueen	set	palace			1		0.0	hand		
+2026-12-24T04:30:45	player_552	darkqueen	set	palace			1		0.0	hand		
