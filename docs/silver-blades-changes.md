@@ -1794,7 +1794,10 @@ memory; `cmpnpc.py` compares a saved SIR DERIC with the original's (`origJ`, SAV
    (`oursF1/fight.png`; the placement differs, as listed for the mine's fight).
 
 After them ours' saved SIR DERIC equals the original's but for four bytes the original's join works out and ours
-leaves 0: 0xE6 (attack level) 10, 0x155 6, 0x161 14, 0x199 (hands) 1 (`ours1`; listed in known-differences.md). The
+leaves 0: 0xE6 (attack level) 10, 0x155 6, 0x161 14, 0x199 (hands) 1 (`ours1`; listed in known-differences.md).
+0x155 is the order slot (the other members hold 0-5 in both; Talonius' Silver saveload.pas AddCharToParty, read only,
+gives the first free one); its RecalcClassStats (for an NPC byte over 127) sets neither attack level nor hands; 0x161
+varies member to member. Ours reads none of the four, so they stay listed. The
 others (walk_hold_ms, placement_map_walls, mirror_stands_up, camp_keeps_square, share_spare_one) still wait on their
 own sightings.
 
