@@ -178,8 +178,9 @@ columns (the cleric's level; 9 for 9-13, 10 for 14 up): the d20 needed, under 0 
 the Pools of Darkness reconstruction's table (Talonius, read for the routine only); `dqrace.py` reads DQK.EXE's own copy
 at run time. **The undead level is the record's byte 92** (dqmon `undead`): zombie 2, ghast 6, wraith 7, mummy and zombie
 minotaur 8, spectre 9, vampire 10, the vampire cleric, mage and thief 11, lich 12; 0 for the rest: **skeleton warriors and
-death dragons can't be turned.** BAND and BOO (clerics 15, the last column): zombies destroyed and ghasts to spectres turned
-on any roll, vampires on 4+, the vampire casters and liches on 10+.
+death dragons can't be turned.** BAND and BOO (clerics 15, the last column): zombies, ghasts and wraiths destroyed and mummies and
+spectres turned on any roll (0 destroys, as -1 does, but the count is then 1d12: seen, Rematch 16), vampires on 4+, the
+vampire casters and liches on 10+.
 **The routine** (PoD's, *code*; DQK's not read, the table only): one d20 for the try; the highest undead level first,
 the next lower after a failure; the first target sets the count (1d12, or 1d6+6 when it destroys); a turned foe leaves
 the field. **Tries:** each cleric gets one per undead kind loaded (PoD's LOAD_MON adds one to the fight's limit per undead
@@ -221,3 +222,26 @@ LOAD_MON).
 **The battlefield** (after a loss, from the reports): set `--area` from the room (1 where they pack onto our front
 row, as L8; `--no-area` where they mix with us, as the web and the horde) and `--field "TEXT"` for the plain note
 ("move slow, stick together, protect the NPC"). The PR doesn't see surprise (the web) or sight lines (the beholders).
+
+## The game's level and TURN in play (Rematch 16)
+
+**The difficulty level scales the foes' HP** (the Lead's 20:32 (b); Methods 10: read, then seen twice). DQK keeps camp
+ALTER LEVEL in the save's byte 0x26 (1 Novice, 2 Squire, 3 Veteran, 4 Adept, 5 Champion: two saves a level apart differ in
+that byte only). In play (rm1, the L10 door, slot J with byte 0x26 edited): the seven iron golems (record 80 HP) read
+**40 at Novice, 80 at Veteran, 120 at Champion** on AIM: the record's HP x (level + 1) / 4, as the PoD rebuild's LOAD_MON.
+**Every save we have is Veteran** (400 lab saves, the rm1 slots, Jeremy's GOG save of 12-17): x1, so no row above moves.
+`dqrace.py` now takes the level from the save's byte (or `--level N`; a JSON party: 3) and prints a LEVEL line when it isn't
+3; both bars read exactly as before (11 rows each, diffed against the old dqrace). **Not seen:** whether HP past 255 wraps
+(the CHROMATIC DRAGN body's 255 would be 318 at Adept, 382 at Champion: a byte in the rebuild; not modelled), and the PoD
+rebuild's party to-hit shift by level (+2 at Novice to -2 at Champion; 0 at Veteran; DQK's not read).
+
+**TURN seen** (the second look the Lead asked for): Player 533's circlet fight (`~/gbr/player_lab/dq/runs/player_533/t79.log`,
+21:39-21:40, 27:996E: a lich, 4 vampire mages, 5 ghasts, 6 zombies; BAND and BOO clerics 15, the table's last column).
+**BOO's TURN** (21:39:15): no lich, no vampire mage, then all 5 ghasts and 1 zombie *destroyed* (status GONE), 5 zombies
+left: the routine's shape for a roll under 10 (the lich fails and sets the count, 1d12 = 6; the cap drops to the ghasts,
+then the zombies). **BAND's TURN** (21:40:22): the lich and the 3 vampire mages left *turned* (RUNNING), then the 5 zombies
+destroyed: everything left, a roll of 10+ with a count of 9 or more. `turn_try()` gives each exact outcome 3.8% (9/20 x
+1/12) and 18% (11/20 x 4/12): **both possible, the order (highest level first, the next lower after a failure, one try
+going on through the kinds) and turned-versus-destroyed as modelled.** Not seen: how many tries a cleric has (each TURNed
+once; the fight ended).
+

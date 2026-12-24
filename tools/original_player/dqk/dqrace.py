@@ -7,6 +7,9 @@
   dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT] [--front N]   the Power Rating (Jeremy 2026-12-23 17:26)
   pr counts the clerics' TURN UNDEAD (the game's table in DQK.EXE) and rates the fight on what it leaves; --front N:
   only the N hardest-hitting foes reach us at once; a level drain costs 15 HP a level a hit (Rematch 15).
+  --level N: the game's difficulty (camp ALTER LEVEL: 1 Novice .. 5 Champion; default the save's byte 0x26, else 3):
+  each foe's HP is the record's x (N + 1) / 4, rounded down, never under 1 (Rematch 16: seen in play, the L10 iron
+  golems' 80 HP read 40 at Novice, 80 at Veteran, 120 at Champion; every lab save and Jeremy's are Veteran: x1).
 
 The PR: sqrt(Offense x Durability) for each side. Offense = expected damage a round against AC 0 (weapons), plus the
 memorized spells over a 5-round fight (blasts on the biggest group they hurt, up to --area; Sleep, Hold, Stinking
@@ -120,6 +123,25 @@ def party_from_save(path):
 	return out
 
 
+LEVELS = {1: 'Novice', 2: 'Squire', 3: 'Veteran', 4: 'Adept', 5: 'Champion'}
+LEVEL = [3]   # the game's difficulty level for monsters(): set by set_level()
+
+
+def set_level(a, src):
+	"""The difficulty level: --level N, else a DQK save's byte 0x26 (1-5; seen: ALTER LEVEL changes only it), else 3."""
+	if '--level' in a:
+		LEVEL[0] = int(a[a.index('--level') + 1])
+	elif not src.endswith('.json'):
+		b = open(src, 'rb').read()[0x26]; LEVEL[0] = b if b in LEVELS else 3
+	return LEVEL[0]
+
+
+def level_hp(hp, level=None):
+	"""A foe's HP at the difficulty level: hp x (level + 1) // 4, never under 1 (levels 1-5; otherwise as the record)."""
+	d = LEVEL[0] if level is None else level
+	return max(1, hp * (d + 1) // 4) if 1 <= d <= 5 else hp
+
+
 def monsters(args):
 	import dqmon
 	out = []
@@ -134,6 +156,7 @@ def monsters(args):
 			if not ks: raise SystemExit('no monster %r' % nm)
 			rows = [dqmon.row(ks[0])]
 		for w in rows:
+			w = dict(w); w['hp'] = level_hp(w['hp'])
 			for i in range(int(n)):
 				m = dict(w); m['left'] = float(m['hp']); m['tag'] = '%s %d' % (m['name'], i + 1); out.append(m)
 	return out
@@ -629,10 +652,11 @@ def cmd_pr(a):
 	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
 	field = a[a.index('--field') + 1] if '--field' in a else None
 	FRONT[0] = int(a[a.index('--front') + 1]) if '--front' in a else None
-	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field', '--front'))]
+	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field', '--front', '--level'))]
 	pos = [x for x in a if x not in opts]
 	src = pos[0]
 	party = json.load(open(src)) if src.endswith('.json') else party_from_save(src)
+	set_level(a, src)
 	for c in party: c['up'] = True
 	ms = monsters(pos[1:])
 	sp = '--no-spells' not in a
@@ -647,6 +671,8 @@ def cmd_pr(a):
 	print('FIGHT  PR %.0f  (offense %.1f a round, durability %.0f)  %s' % (r['fp'], r['fo'], r['fd'],
 		', '.join('%s x%d' % (n, len(g)) for n, g in groups(ms).items())))
 	print('PARTY  PR %.0f  (offense %.1f a round, durability %.0f)' % (r['pp'], r['po'], r['pd']))
+	if LEVEL[0] != 3:
+		print('LEVEL  %s (%d): every foe\'s HP is the record\'s x %d/4' % (LEVELS.get(LEVEL[0], '?'), LEVEL[0], LEVEL[0] + 1))
 	print('RATIO  (PR party / PR fight)^2 = %.1f: %s' % (ratio, word))
 	if tv > 0:
 		print('TURN   the clerics\' TURN UNDEAD (the game\'s table, DQK.EXE; %d tries each) removes %.0f HP of undead '
@@ -687,10 +713,11 @@ def main(a):
 	if a[0] == 'pr':
 		return cmd_pr(a[1:])
 	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
-	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] == '--area')]
+	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--level'))]
 	pos = [x for x in a if x not in opts]
 	src = pos[0]
 	party = json.load(open(src)) if src.endswith('.json') else party_from_save(src)
+	set_level(a, src)
 	ms = monsters(pos[1:])
 	ms0 = [dict(m) for m in ms]
 	table, hp0, heal = race(party, ms, area, '--no-spells' not in a)
@@ -704,6 +731,8 @@ def main(a):
 			c.get('attacks', 1), c['dice'][0], c['dice'][1], c['dice'][2], c.get('weapon', ''),
 			', '.join(sorted(set(s for s in c.get('spells', []) if spell_dmg(s, c['level'], ms0[0]) is not None or
 				s in CONTROL or s in CURES)))))
+	if LEVEL[0] != 3:
+		print('LEVEL  %s (%d): every foe\'s HP is the record\'s x %d/4' % (LEVELS.get(LEVEL[0], '?'), LEVEL[0], LEVEL[0] + 1))
 	print('THEM   %s' % ', '.join('%s (HP %d, AC %d, THAC0 %d, %s)' % (m['tag'], m['hp'], m['ac'], m['thac0'],
 		', '.join('%g x %s' % (t['n'], t['dice']) for t in m['attacks'])) for m in ms0))
 	for nm, d in our.items():
