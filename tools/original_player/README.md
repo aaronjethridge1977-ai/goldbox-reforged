@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 540 (2026-12-24): Hulderfolk Wood: the five words, the banquet, the Queen's ritual passed; the King's errand
+
+- **Run `player_540`, 00:14 - 00:35, unattended; stopped at the context line** (saved, walking, not in a fight; slot I =
+  `hulder540_errand`, GEO 7 at 7,9 N, all full HP). DOSBox :96 **pid 1291870** (same).
+- **Elea teaches only after hunger** (*code*, ECL 26 = file block 13; *seen*): the rest handler (81DA) lets a rest be
+  broken only once bit 16 of [009C] is set, and that bit comes with hunger: the search handler counts [00A2] down a step at a
+  time (50 at first, then about 8-10 E/W step pairs), then "HUNGER WEAKENS YOU!" halves every member's HP. A rest before
+  that is a plain rest (seen: 8 h, nothing). After each lesson the next step gives "YOU FEEL REJUVENATED" (full HP).
+  Lab loop `runs/player_540/hunger.sh` (walks E/W until a text).
+- **The four lessons** (stage [00A3]; always WAIT; repeat each word by typing it): (1) LISTEN? YES; LIMENE, BILBARA,
+  SHUWARA. (2) HOLBANI; her quiz: any word (LIMENE), then another? NO, forgotten? NO, learnt? YES. (3) SPEAK NAME, the bundle:
+  investigate YES, **SHARE** (Elea shows herself; 100 XP; party fed). (4) quiz HOLBANI, another? NO; **GEBENE**: "LIMENE.
+  HOLBANI. SHUWARA. BILBARA. GEBENE. ... FAREWELL." Saves `hulder540_lesson1-3`, `_words`.
+- **The meadow (4)**: id 1 at 7,11 (S from 7,5; trunks and thickets pass at random: retry). "MAHENE?" -> type GEBENE ->
+  NEW_ECL 27 (file block 14). **Hunger there comes every 2-9 steps** (8427). Feast menu: MOVE; the table N (7,10): SPEAK,
+  GEBENE, sit YES, eat YES -> Elea: greet by name? **NO** (she asked that no one know); meet the King and Queen YES.
+- **The Queen's ritual** (menus of the five words; hot keys G L H B S): peace GEBENE; "dour and inhospitable" SHUWARA;
+  raise arms LIMENE; "die of loneliness" BILBARA; **the oath LIMENE** (sworn); tell the news LIMENE; places, answered
+  truly: New Aurim NO, Kristophan YES / DO SO YES, Armach NO, Blackwater NO, Luminari YES / YES; hospitality LIMENE ("a
+  month"); Tass pleads; is it true YES; tell about draconians YES (NO angers the Queen, 9453). The King makes the party
+  emissaries ("WANTIL LIBENE") and sets the errand: **count the Mother of Trees' leaves** (5: 13,12, id 8).
+- No fights. No difference from the original; no code change.
+- Next: walk to the Mother of Trees (13,12), pluck the leaves (never cut or burn), report to the King; the reward; Elea's
+  errand: accept; out by the tunnel (1); dqsheet the new items.
+
 ## Player 539 (2026-12-24): memorized and rested in Kristophan; out by the gate; into Hulderfolk Wood
 
 - **Run `player_540` (lab folder `runs/player_540`), 23:59 - 00:12, unattended; stopped at the context line** (saved, not
