@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 583 (2026-12-24): to Bai'or, Anthela met (the rising set); B7 planned, not fought
+
+- **Run `player_584`, 16:07 - 16:21, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
+  (same) in Bai'or, **7,10 E (Anthela's room)**. Slots: **A `baior584_gate`** (14,20, just in), **B
+  `baior584_anthela`** (7,10, after the promise). D, E, G, H, I, J kept. Run folder `runs/player_584/`: `b7plan.md`
+  (the fresh planner's plan), `b36.txt` (ECL 55: the homes' scenes).
+- **Overland keys (*seen*):** from the Glade's exit (camp bar): `e`, `m`, **PgDn x2, PgDn: "A FISHERMAN VOLUNTEERS TO
+  SAIL YOU ACROSS THE STRAITS" YES, PgDn: "THE VILLAGE OF BAI'OR. DO YOU ENTER?" YES** -> block 15, 14,20 W, 3:45 PM.
+- **Bai'or's script (*code*, ECL block 35 = notes/b35full.txt; GEO block 15).** **`dqw map` hides events without bit
+  7** (raw info bytes): **1** the edges (leave), **3 the town square** (8-13, 10-13), 16 the dragons (6,2 9,2 14,3),
+  19 flavour, 20/4 boatworks, 18 harbour; bit 7: 12 library (6-7, 11-12), 15 secret door (6,10, locked: FORCE,
+  MOONSHINE opened it on the 2nd try), **14 Anthela (7,10)**, 17 inn (17-18,14), **64-71 villagers' homes, 72-74
+  Sharkmen's houses**. **Rest (806F):** before the town is freed a home (64-71) is 6% per 12, a Sharkmen's house and
+  the street are interrupted every turn; 30 plain steps draw a patrol (4-7 SHARKMAN).
+- **Anthela (*seen*):** "FROM ANSALON TO FIGHT EVIL" -> AID? YES -> journal 24 -> **"FEAR NOT, WE WILL SLAY THE
+  DRAGONS!"** (XP; "I'LL RAISE THE TOWN. MEET ME IN THE SQUARE"; [0187] |= 64). **Don't leave now** (84FA: leaving
+  after Anthela starts the 3rd dragon fight at once).
+- **B7 (*code* 8AC8, next run):** stepping on event 3 with the rising set: **14 SHARKMAN, 10 BLACK ROGUE, 2 THENOL
+  PRIEST** (the 2nd priest fixed, [00C0] 2), treasure 232 and 212; lost or fled = the same fight again; won: Anthela,
+  the speech, 500 XP. Records (dqmon): Sharkman F18 78 HP AC 6; rogue T21 55 HP; **priest C19 56 HP: Destruction,
+  Blade Barrier x2, Harm, Slay Living**, born with bless, PfG, resist fire and cold, prayer. Death Spell useless (9+).
+- **B12 (*code* 9E5C):** the 1st dragon (1 black) talks, the 2nd flees, **the 3rd: 6 BLACK, 3 RED, 3 BLUE** (loops
+  until won); after the 2nd, every step triggers the 3rd.
+- Party gate: two lines waived (the vorpal readied on purpose; the wand known by its gift). No difference from the
+  original; no code change.
+
 ## Player 582 (2026-12-24): the ring and the blade readied, the lair rested, out of the Glade for Bai'or
 
 - **Run `player_583`, 15:51 - 16:06, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
