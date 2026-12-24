@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 576 (2026-12-24): the Book of Amrocar; out of Hawkbluff with Davik; the 0,26 stair shut on alert
+
+- **Run `player_577`, 13:56 - 14:08, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
+  (same) on the **overland**, two squares from the hovel (ENCAMP bar). Slots: **D = `hawk577_out`** (block 0, 3,9 S:
+  just out), **F = `hawk577_book`** (block 12, 9,7: the Book read).
+- **The way down on alert (*code* block 28 8412-8474, *seen*):** level 2's 0,26 S (event 20) prints "THE WAY IS BLOCKED
+  BY HEAVY IRON GATES" at [00A0] >= 4 (events 17 / 20 S, 9 / 11 N) and sets [0003] 255, which skips the stairs. Route
+  used: level 4 14,8 S -> level 3 14,2; **16,2 N -> level 2 3,20; `go 6 18`, E -> level 1 7,5** (all on GEO block 12;
+  the stairs table A647.. is from x, y, facing -> to x, y, facing; descending matches the "to" columns). On the way
+  at 14,9: "MACHINERY ... HEAVY GATES SLAMMING DOWN" ([00A4] 10 from the chase).
+- **The Book (*seen*):** 7,5 -> 9,7 (`go 9 7`: penitent's hall, a deserted guard post, the kitchens): the dumbwaiter
+  door YES: "THE BOOK OF AMROCAR ... A MAP OF BLACKWATER GLADE" (Tremor's and Baldranous' lairs), journal 25, Davik
+  finds a slip of paper, XP; [0174] 81 -> 89. No wanderers on the whole walk.
+- **Out (*code* 860E -> 8EDB, *seen*):** event 18 at **11,8 facing E** (beside the kitchen; Davik points at it): Davik
+  directs BAND on the latch (with the tongue); a passage out of town; Davik reunited with his wife; the party on the
+  overland at 3,9. Overland camp: VIEW MAGIC ALT LOAD SAVE EXIT (no REST): saved by hand (`e s d n`).
+- **Overland (*seen*):** Right x2 then Up from 3,9 = "THE FORTRESS CITY OF NEW AURIM. DO YOU ENTER?" (NO); Left there =
+  "A HUGE PHALANX OF THENOL SOLDIERS ... TRAVEL AROUND THEM". Hawkbluff's own square not found yet (Player 564: from
+  New Aurim's exit End, Left, Left).
+- **Where to rest (*code* block 28 on-rest 8095):** with [0013] 47 (the town, as in the town saves) a square whose
+  event is **24** rests clean before the alert test (block 13 has 24 at 8,16 by the gate 6,16, 7,4, 3,12 ...); the
+  temple's levels on alert don't. Not yet tried.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 575 (2026-12-24): SIR and BAND cured out of camp; no safe rest in the temple while on alert; the kitchen found (9,7)
 
 - **Run `player_576`, 13:41 - 13:54, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**

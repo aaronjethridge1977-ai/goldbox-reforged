@@ -1694,3 +1694,4 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - *seen*: DQK Meteor Swarm drops its blasts along the line from the caster to the aim, not around the aim: keep every member off that line (Player 574, Hawkbluff chase fight 5: SIR on the diagonal took all four).
 - *seen*: In DQK, Escape after a step in a fight can undo the move (the free blows already taken stand); end a move with DONE, which keeps CAST on the menu (Player 574, Hawkbluff chase fight 5).
 - *seen*: A member at 0 HP shows no spells in camp; once a cure raises them, their own memorized cures are back: raise the clerics first, then let them cure the rest (DQK, Player 575, Hawkbluff).
+- *code* (Dark Queen, Hawkbluff, Player 576, block 28 8412-8474): on alert the fortress drops iron gates on its dungeon stair only; the other stairs still run, so a level that looks cut off has a second way down: read the stairs table before calling it.
