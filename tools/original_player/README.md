@@ -14703,6 +14703,38 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 531 (2026-12-23): the toll paid; the spiders won (the second Oracle piece); the death dragons lost once
+
+- **Run `player_532` (the lab's LEAD_RUN folder), 20:56 - 21:20, unattended; stopped at the context line** (reloaded to the
+  dragon door, not in a fight).
+- **25,11 (id 48): "A GHOSTLY FIGURE IS STANDING BEHIND A COUNTER ... ADMITTANCE IS ONLY ONE QUARTER OF ALL YOUR STEEL"**:
+  PAY REFUSE LEAVE. **PAY**: "HA, HA, I AM LORD DESTRIES, YOUR HOST ... MAYBE YOU'LL DECIDE TO STAY AND ENJOY IT...
+  FOREVER!" No fight. Saved `tombs531_paid`. Signs on the way: 60 'SPECIAL ATTRACTION', 55 'TIGHTROPE WALKERS'.
+- **T41, 23,7 (id 56): "A THICK SPIDER WEB BLOCKS THE DOORWAY ... LOUD MUSIC": 7 WHISPER SPIDERs (44 HP, AC 4, in contact
+  at the start) + 8 ENORMOUS SPIDERs (41 HP).** BAND Prayer, BOO Flame Strike on the one a blast would miss, fighters
+  melee, **LUNA Delayed Blast at 25,10, MOONSHINE Delayed Blast at 25,9** (all but one dead in two casts). **BAND killed by a
+  whisper spider's poison** in round 1; won (4,908 XP each; 1 jewellery, 5 gems, 100 steel, no items). **BOO's Neutralize
+  Poison in camp raised BAND (1 HP, OKAY; ability scores unchanged; record byte +400 0 -> 1)**: kept as a win (no CON
+  lost; Lead to confirm on the board). SEARCH on, off and back on 23,7: "SOMETHING CAUGHT IN ONE OF THE SPIDER WEBS. DO YOU
+  PULL IT DOWN?" YES: **A PIECE OF THE ORACLE (the second; journal 28)**. FIX + REST with no fight; saved `tombs531_spiders`.
+- **The walk 23,7 -> 23,1 goes round by 25,9 -> 25,3** (23,7 N is a wall); SEARCH had been left on: **3 UMBER HULKs at
+  25,7** (MOONSHINE Delayed Blast 24,10, SIR, LUNA MM): won, nobody hurt, 798 XP. 24,3 (61): the lich's "LAST CHANCE!"
+- **The lances:** the installed `dqsheet.py` lacks the dragon rule (no DQ_FOES): git's copy did it
+  (`DQ_FOES="DEATH DRAGON" python3 <worktree>/tools/original_player/dqk/dqsheet.py ready`: SIR and AXEL unready
+  sword and shield, READY the Footman's Dragonlance). Door save slot **J = `tombs531_dragondoor`** (23,1 N, lances
+  readied, all at full; three spell slots spent in the hulk fight, waived).
+- **T42, 24,1 E (id 62): "UNDEAD ATTACK!" 5 DEATH DRAGONs (120 HP, AC -11, THAC0 -7, 2x 1d10+9 + 3d10+9, breath, dragon
+  fear) + 3 WRAITHs + 2 SPECTREs**, 8-17 squares off. LUNA Delayed Blast 34,13 (2 wraiths dead, 3 dragons hurt),
+  MOONSHINE Fireball 34,13, BOO Prayer; SELIAS shot a spectre dead; **the Dragonlance does the wielder's HP to a death
+  dragon (seen: SIR 123, AXEL 130 and 77: three dead, one blow each)**. Then **a far dragon's breath: 60 to SIR, BAND,
+  SELIAS** (one line through the party), later again: **SELIAS DEAD**, BOO and AXEL dying (bandaged), BAND dying with 2
+  dragons and a spectre up. **Loss 1 of 2 on T42**: reloaded slot J (the fight left unfinished once the party was down
+  to the two mages: the reload was the end either way).
+- Plan for try 2: heal everyone over 60 before the far pair comes; spread out off one line; keep SELIAS back and out
+  of line; LUNA's Meteor Swarm / Ice Storms and Cone of Cold on the far pair as they come in; lances on each in reach.
+- DOSBox :96 **pid 816438** (restarted by `start.sh J`; slot J loaded, 23,1 N). No difference from the original; no
+  code change.
+
 ## Player 530 (2026-12-23): the lair won; the spectre given the key (a piece of the Oracle); through the slab door into ECL 43
 
 - **Run `player_530`, 20:36 - 20:54, unattended; stopped at the context line** (saved, not in a fight).
