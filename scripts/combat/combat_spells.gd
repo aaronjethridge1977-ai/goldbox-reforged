@@ -468,10 +468,13 @@ func confusion_turn(i: int) -> bool:
 		if tm.morale <= 0x7F:
 			SpellCaster.set_control(tm, 0xB3)
 		f.target = -1
-		if resists(tm, 142):
+		# The run's fear effect: Curse's 142, Silver Blades' own 111 (game.json fear_effect; Talonius' Silver Blades
+		# effhndlr.pas EffConfusion, read only).
+		var run_fx := int(GameData.game().get("fear_effect", 142))
+		if resists(tm, run_fx):
 			c.message.emit("%s IS UNAFFECTED" % tm.name)
 		else:
-			SpellCaster.add_affect(tm, 142, 82, 10, 0)
+			SpellCaster.add_affect(tm, run_fx, 82, 10, 0)
 			_own_line(i, "%s RUNS AWAY" % tm.name)
 	elif r <= 60:
 		_own_line(i, "%s IS CONFUSED" % tm.name)
