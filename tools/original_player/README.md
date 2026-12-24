@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 554 (2026-12-24): patrol 3 won (Dispel Magic ends the bozaks' zap), patrol 4 won; at the gathering's door
+
+- **Run `player_555`, 05:21 - 05:52, unattended; stopped at the context line.** DOSBox :96 **pid 2324017** (dq.conf).
+  Slot I = **`palace554_gathering`** (block 9, 6,21 facing E; [015A] byte 345 = **90**: ~165 steps left; [015B] 10).
+  Lab saves `palace554_patrol3_won`, `_patrol3_healed`, `_gathering`. DOSBox is left mid-text at 7,21 (the ceremony's
+  intro, no fight yet): reload slot I.
+- **Patrol 3 at 16,25 (2 enchanted bozaks, 2 bozaks) won by hand** (18,25 quiet this time; try 2; 6,255 XP each).
+  Surprised: SIR, BAND and LUNA, hurt by the volley, had **no CAST that round** (unhurt BOO and MOONSHINE did).
+  MOONSHINE's Hold Monsters: **both enchanted bozaks UNAFFECTED**. **BOO's Dispel Magic on each enchanted bozak: IS
+  AFFECTED, and no zap after** (6 melee hits by GRUNSCHKA, AXEL, SIR; before it AXEL took 26 + 36 for 2 hits). Its
+  Lightning Bolt broke BAND's cure; Ice Storm 20 on six. Each dying bozak explodes on the adjacent (13, 21; a plain
+  one 6). LUNA, MOONSHINE (a free swing as she stepped away) and BAND unconscious, none dead. Camp cures by hand: all
+  the clerics' cures spent (party at ~60%).
+- **Patrol 4 (4 enchanted kapaks, [015B] 9) on the way to 6,21, won**: MOONSHINE's last Hold Monsters held all four;
+  Magic Missile hurts them (28, 24); `fight.py auto` for the rest (1.5 min). A dying kapak dissolves into acid.
+- **The gathering (7,21):** "ALL THE REMAINING DRACONIANS HAVE GATHERED HERE, FOR A CEREMONY. ... A RING OF CLERICS
+  STAND WAIST-DEEP IN DRAGON EGGS." Not read further, no fight started.
+- No difference from the original; no code change. Next: from slot I, the gathering by hand (no cures: the mages
+  first, Death Spell / Delayed Blast / Fireball; Dispel Magic on enchanted foes before melee).
+
 ## Player 553 (2026-12-24): two corridor patrols won by hand; the third (enchanted bozaks) lost once
 
 - **Run `player_554`, 04:53 - 05:16, unattended; stopped at the context line.** DOSBox :96 **pid 2324017** (dq.conf;
