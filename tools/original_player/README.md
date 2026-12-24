@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 553 (2026-12-24): two corridor patrols won by hand; the third (enchanted bozaks) lost once
+
+- **Run `player_554`, 04:53 - 05:16, unattended; stopped at the context line.** DOSBox :96 **pid 2324017** (dq.conf;
+  2149690 was gone). Slot I = `palace553_patrol2_won` (block 9, dungeon 20,25 facing W; HP near full; [015A] byte 345
+  = **66**: ~189 steps left; [015B] byte 346 = 8). Lab saves `palace553_patrol1_won`, `_patrol1_healed`, `_patrol2_won`.
+- **Patrol 1 at 26,25 (4 enchanted traags, 2 enchanted sivaks) won by hand** (try 3 of this patrol; 6,540 XP each):
+  LUNA's Hold Monsters on 2 sivaks and 2 traags: **the sivaks UNAFFECTED, the traags held**; MOONSHINE's Power Word
+  Stun: sivak UNAFFECTED (*seen*). Magic Missile does hurt them (29, 32). **An enchanted sivak EXPLODES when it dies:
+  fire twice on everyone within ~2 squares** (BAND 29 + 30, dying, bandaged; GRUNSCHKA 54 from the second) (*seen*).
+  Cured in camp by hand (`local/campcast.py WHO SPELL TARGET`: BOO's Heal on BAND, BAND's Heals, CCW/CSW).
+- **Patrol 2 at 20,25 ([015B] 7: an enchanted kapak, 2 enchanted traags) won** (2,014 XP): Hold Monsters held all
+  three; the kapak DISSOLVES INTO ACID (no damage seen).
+- **Patrol 3 at 18,25 ([015B] 8: 2 enchanted bozaks, 2 bozaks) lost once:** surprised (Lightning Bolt); MOONSHINE's
+  Fireball killed a plain bozak; **the enchanted bozaks took no fire, no Magic Missile** (only 3-4 from the bozak's
+  explosion), and **each melee hit on one ZAPS the attacker** (AXEL 24, 34); auto: AXEL dead. Reloaded slot I.
+- Patrols differ by [015B] (b20 A1BE): the set is not one fixed group. Camp at 26,25: FIX can't rest (the gong), and
+  cast no cures; party gate lines waived (no rest in the dungeon).
+- No difference from the original; no code change. Next: the bozaks by hand: Hold Monsters on both enchanted bozaks
+  first (untested on them), then the fighters with full HP, the clerics curing between hits; a second loss -> card 17.
+
 ## Player 552 (2026-12-24): the draconian mob passed by edit; the corridor's patrols lost twice
 
 - **Run `player_553`, 04:32 - 04:53, unattended; stopped at the context line.** DOSBox :96 **pid 2149690** (dq.conf;

@@ -195,3 +195,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T04:41:22-05:00	player_553	darkqueen	edit	palace draconian mob	lost twice (PR 5.8; auraks teleport, Lightning Bolt, Charm SIR+BAND); passed by edit [0158]|=2 [0159]|=4 [015B]=6 [015E]=254, both waves' XP 205,400/7	74
 2026-12-24T04:41:23-05:00	player_553	darkqueen	lost	palace patrol 26,25	try 1: 4 ench traags + 2 ench sivaks (b20 A1BE); auto, SIR killed by the last sivak; reloaded	74
 2026-12-24T04:52:27-05:00	player_553	darkqueen	lost	palace patrol 22,24	try 2: 4 ench traags + 2 ench sivaks; Hold Monsters x2 (one traag held), then auto: LUNA dying, BOO killed; reloaded; to the Lead	74
+2026-12-24T05:07:51-05:00	player_554	darkqueen	fight	palace	corridor patrol (4 enchanted traags, 2 enchanted sivaks) won by hand, try 3: Hold Monsters on the traags; sivaks immune to Hold / PW Stun and explode on death	74
+2026-12-24T05:16:56-05:00	player_554	darkqueen	fight	palace	corridor patrol 18,25 (2 enchanted bozaks + 2 bozaks) lost: enchanted bozaks take no Fireball or Magic Missile and zap each melee hit; AXEL dead; reloaded slot I at 20,25	74
