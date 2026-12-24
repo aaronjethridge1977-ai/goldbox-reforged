@@ -1678,7 +1678,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_vm.walk_selected = _vm.selected
 		if not (key in [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_COMMA, KEY_PERIOD, KEY_A, KEY_S] \
 				or event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") \
-				or event.is_action("ui_right")):
+				or event.is_action("ui_right") or _move_key_keeps_list(event as InputEventKey, key)):
 			# Main chat 222 (Talonius' Curse explore.pas, read only): the walking loop redraws the party list for Home /
 			# End, the other screens and the first-member keys, not for a move or a turn (rule exit_keeps_list). Main
 			# chat 238: nor for AREA or SEARCH (MapMainMenu; DOSBox, check 1165: FAELAR, lit by the sinkhole's damage,
@@ -6212,6 +6212,25 @@ func _kov_moved() -> void:
 
 func _move_game() -> bool:
 	return bool(GameData.game().get("move_mode", false))
+
+
+## Combat 223 (rule exit_keeps_list; DOSBox lab combat221 f/g34, g40-g42, g50: after ECL2.49's DAMAGE on DURFEY and the
+## script's EXIT, MOVE, Left, Right and Esc keep DURFEY lit; VIEW (g51) is SIR LOIN's; Talonius' Pools and Silver Blades
+## explore.pas MapMainMenu, read only: MOVE only clears the bottom line, and leaving move mode or turning draws no list).
+## In a move-mode game MOVE and every key in move mode leave the list as the script left it.
+func _move_key_keeps_list(event: InputEventKey, key: int) -> bool:
+	if event == null or not _move_game():
+		return false
+	if _move_mode:
+		# Move mode takes only the arrows, Esc and EXIT; the other keys do nothing there (ours' M is the QoL mini-map).
+		return not (event.ctrl_pressed or event.alt_pressed or (key >= KEY_F1 and key <= KEY_F12))
+	if key == KEY_M and not event.alt_pressed and not event.shift_pressed:
+		return true
+	if event.is_action("ui_accept") and key != KEY_SPACE:
+		var words := _walk_words()
+		var hl := EclVM.menu_lit(words.size())
+		return hl >= 0 and hl < words.size() and String(words[hl]) == "MOVE"
+	return false
 
 
 ## Silver Blades' walking menu keys (main chat 254; Talonius' Silver Blades explore.pas MapMainMenu, menucore.pas
