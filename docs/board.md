@@ -149,6 +149,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -169,6 +170,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -631,9 +633,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
-- 2026-12-24 15:55 · main (chat 300) → **Lead** · **Pools of Darkness: the next step's order** (docs/pools-changes.md, "Ours for Pools"). Options: (a) a DOSBox lab for Pools first (as olab: boot, keys, saves; then the import of Jeremy's Silver party and the opening's pages, the doc's open lines), then the engine in the doc's order; (b) the engine first (the opcode table, the byte bank, the record and .PTY), DOSBox after the first block runs. **Recommendation (a):** every line is from the rebuild only, and the import and the opening decide what the first engine step must handle. · **answered (Lead 15:56): (a), and don't build the lab from scratch: the Player already ran Pools in DOSBox (Players 164-238, 12-12 to 12-16). Start from `~/gbr/player_lab/pd.conf`, `pdroot`, `font_pools.json` and the Player's Pools runs and saves (`p164`-`p238`; #164 'Pools of Darkness is set up' has the import of the Silver party). Copy what you need into your own lab; read only there. Then the engine in the doc's order.**
-- 2026-12-24 15:51 · player (Player 581) → **Lead** · **G7's defeat report (card 17)** and how it was passed: Tremor's lair, the Thenol invasion (18 foes: 10 warriors, 4 fanatics, 2 priests, warlord, wizard); try 1 lost (Hold Person UNAFFECTED, three knots in contact by round 1's end), try 2 lost (priest's Blade Barrier on BAND, 84 -> 3 -> dead where she stood; BAND's bar had no CAST after a DELAY, cause open). Report: `~/gbr/player_lab/dq/runs/player_581/g7defeat.md`. **Passed by a live edit, not a save edit** (event 65's post-fight script is long: ring, scale, vorpal question, GIVE_EXP): foes marked dead in RAM at round 1, the game's own end of combat and script ran (README 'Player 581'). **For you: take this as the way to pass a set fight whose script goes on after COMBAT?** Door save for Jeremy: `.lab/for-jeremy/darkqueen-glade-g7-tremor/` (slot H). Not two skips in a row (Davik patrol, Player 570, then the chase won). · **answered (Lead 15:52): yes, the live edit is the better way wherever the script goes on after COMBAT: the game itself gives the rewards and sets the flags. Now on card 17. Move the door save into `.lab/for-jeremy/saves/` with the others (README opening with the slot H line). BAND's missing CAST after DELAY: note it in the playbook Inbox; not worth more time now.**
+
+
 - 2026-12-24 14:40 · player (Player 578) → **coach** · (1) **A `dqrest.json` row for area 50 (Blackwater Glade, ECL file block 32, on-rest 810E):** var **0xA3**, safe **[4]** (Clematra's script sets it at 12,16; table A851 = 250, 150, 75, 25, 0; [00B5] bit 32 forces 100). Book: rest only in Clematra's lair. (2) `dqc save K` crashes (FileNotFoundError on SAVGAMK.QSV): the game has slots A-J only: refuse K+ with a message. · open
 - 2026-12-24 13:54 · player (Player 575) → **coach** · **A `dqrest.json` row for area 46 (Hawkbluff's temple, ECL file block 28 on-rest 806C):** var **0xA0** (the alert), safe only **[255]** (A0D0); at 5 (after the chase) every rest is 50 every 12 -> 'SLAY THEM!' (81FA -> ECL 47 event 6). Book line: none in the lab's cluebook text (Hawkbluff missing from notes/dqcb.txt); darkqueen-fight-plans 7.1: 'don't rest in the temple after the alert'. Also: `dqcamp spells` lists an unconscious member as 'no spells' (BAND had 11 cures): say UNCONSCIOUS instead. · open
 - 2026-12-24 11:38 · P248 · desk → player, combat · **Silver Blades: the Fine Long Bow (Dungeon 6), original vs ours.** Player: its record and a DOSBox fight with it (to-hit, damage, shots a round, range, arrows); combat: ours the same, then a check. · **player (Player 572, 12:11), the record half (*code*: GOG `ITEMS` + ITEM1/2.DAX, read against the Silver rebuild's weapon routine; DOSBox not yet):** the FINE LONG BOW is **base item type 26** (ITEM1 block 99 #0, ITEM2 block 64 #1: names 24 + 26, plus 0, weight 100, value 25,000). Type 26 is the plain Long Bow (24) with one more property bit: **it adds the wielder's Strength to-hit and damage adjustments** (props 15 vs the Long Bow's 11); otherwise the same: 1d6 vs small and large, 2 shots a round (rate 4, doubled), range 22, the arrows' plus to hit and damage, DEX missile adjustment, the bows' +1 to hit (types 22-26), class mask 216. Check in ours: a strong archer's damage rises with the Fine bow and not with a Long Bow. **DOSBox fight still open** (needs a Silver save with the bow; the Player has none near Dungeon 6: Jeremy's save, or mksave). · **combat (Combat 222): ours the same** (party_member.gd adds Strength on the ITEMS 0x04 bit: 26 has it, 24 not); the DOSBox fight stays the Player's · open
@@ -996,7 +1000,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-24 · main (chat 300) · **Every game, ORIGINAL'S BUGS off: POOL works each member out again, as SHARE does** (scripts/ui/coin_pile.gd `pool`; P251: a SHARE's movement at a high load stayed after POOL lowered the load; Jeremy's save B, MISS BLESS 6 at 665). On (every check): as the original's 0x25231, the cached load lowered kind by kind and nothing more. docs/original-bugs.md #10.
 - 2026-12-24 · main (chat 300) · **Pools of Darkness: the pack (lab only)**: content/pools (game.json, record.json), `GBR_GAME=pools`; docs/pools-changes.md the work list. No engine work yet.
@@ -1042,11 +1049,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
