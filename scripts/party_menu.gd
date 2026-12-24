@@ -258,7 +258,9 @@ func _refresh() -> void:
 	match _mode:
 		"confirm_train", "congrats":
 			var m := _who()
-			_scr.text(4, 4, m.name, GameScreen.CYAN)
+			# Death Knights draws the name in the party list's colour (party_menu train_name_colour; f/t70: AXEL GREASE light
+			# magenta, the can-level-up colour; Pools' TrainingMenu DisplayCreatureName, read only).
+			_scr.text(4, 4, m.name, GameScreen.name_color(m) if bool(_menu_cfg().get("train_name_colour", false)) else GameScreen.CYAN)
 			_scr.text(5 + m.name.length(), 4, "WILL BECOME:", GameScreen.GREEN)
 			for i in _plan.size():
 				var c := _plan[i]
@@ -297,7 +299,7 @@ func _refresh() -> void:
 			# column 1) wherever the level changes and the spells at column 3, green, the lit one
 			# white (the last at first); row 24 "CHOOSE SPELL:" LEARN.
 			var who := _who().name + "'S"
-			_scr.text(1, 1, who, GameScreen.CYAN)
+			_scr.text(1, 1, who, GameScreen.name_color(_who()) if bool(_menu_cfg().get("train_name_colour", false)) else GameScreen.CYAN)
 			_scr.text(2 + who.length(), 1, GameData.word("spells_to_choose", "SPELLS TO CHOOSE FROM"), GameScreen.GREEN)
 			for c in 40:
 				_scr.tile(c, 2, 22)
@@ -326,7 +328,8 @@ func _refresh() -> void:
 			_scr.list_chosen(_cursor)
 			_scr.text(0, 24, "CHOOSE SPELL:", MAGENTA)
 			var words := _learn_menu()
-			_scr.menu_line(24, words, 14, EclVM.menu_lit(words.size()))
+			# Death Knights: LEARN right after the colon (menus choose_spell_col 13, as its camp lists; f/th1).
+			_scr.menu_line(24, words, int(GameData.game().get("menus", {}).get("choose_spell_col", 14)), EclVM.menu_lit(words.size()))
 		"change_class":
 			# Curse's PICK NEW CLASS (DOSBox, lab data/c185/cc k02): the label magenta on row 2, the classes from row 3, the
 			# lit one in inverse; SELECT EXIT on row 24, SELECT lit.
@@ -364,9 +367,10 @@ func _refresh() -> void:
 			match _mode:
 				"menu":
 					if not vert.is_empty() and _row24 == "":
+						# Death Knights: no prompt, SELECT from column 0 (DOSBox lab combat224 f/t30; Pools' MainMenu, read only).
 						var q := String(vert.get("prompt", "CHOOSE A FUNCTION"))
 						_scr.text(0, 24, q, MAGENTA)
-						_scr.menu_line(24, VERTICAL_MENU, q.length() + 1, 0)
+						_scr.menu_line(24, VERTICAL_MENU if q != "" else ["SELECT"], q.length() + 1 if q != "" else 0, 0)
 					elif _row24 != "" and _row24_bg >= 0:
 						_scr.text_inverse(0, 24, _row24, _row24_bg)
 						_scr.text(0, 24, _row24, _row24_color)
@@ -376,7 +380,7 @@ func _refresh() -> void:
 						_scr.text(0, 24, "CHOOSE A FUNCTION", MAGENTA)
 				"pick":
 					_scr.text(0, 24, "PICK CHARACTER", MAGENTA)
-					_scr.menu_line(24, PICK_MENU, 15, EclVM.menu_lit(PICK_MENU.size()))
+					_scr.menu_line(24, _pick_words(), 15, EclVM.menu_lit(_pick_words().size()))
 				"confirm_drop":
 					var q := "DROP %s FOREVER?" % _who().name
 					_scr.text(0, 24, q, PROMPT)
@@ -414,8 +418,8 @@ const CHANGE_MENU := ["SELECT", "EXIT"]
 ## on white) for a moment.
 func _change_class() -> void:
 	var m := _who()
-	if m == null or game_path == "":
-		return
+	if m == null or game_path == "" or bool(_menu_cfg().get("change_class_unbuilt", false)):
+		return     # Death Knights' KNIGHT CHANGE ORDER: shown as the original's, the change itself not built (Combat 224)
 	_classes = ClassChange.choices(m, game_path)
 	if _classes.is_empty():
 		# PrintAndPause: game speed x 0.1 s, as ADD's notes (main chat 218, DOSBox at Tilverton's hall, MATHEW at Wisdom 14:
@@ -586,7 +590,8 @@ func _train() -> void:
 		return
 	_plan.assign(plan.classes)
 	_note.text = ""
-	_pick = 1                          # NO lit (lab)
+	# NO lit (lab); Death Knights lights YES (party_menu train_yes_lit; DOSBox lab combat224 f/t70; Pools' TrainingMenu)
+	_pick = 0 if bool(_menu_cfg().get("train_yes_lit", false)) else 1
 	_mode = "confirm_train"
 	_refresh()
 
@@ -625,6 +630,11 @@ func _do_train() -> void:
 ## one TRAIN goes on through every level the experience reaches (the hall's fee each, while it can be paid); LEVEL UP
 ## ANYWHERE trains every ready member so, free, then hands back to the walking screen. Else the hall's menu.
 func _after_train_step() -> void:
+	# Death Knights: the can-level-up byte worked out again once the training (and its spell pick) is done (DOSBox lab
+	# combat224: 1 to 0 for all five trained, MOONSHINE still light magenta over her pick, f/th1; Pools charhlp.pas
+	# CanLevelUp after every training, read only). No table (every other game), no change.
+	if _who() != null:
+		LevelFlag.refresh(_who())
 	if _level_up or Conveniences.keep_xp():
 		var m := _who()
 		var plan := m.training_plan(tables, Conveniences.all_classes() if _level_up else hall_mask,
@@ -814,15 +824,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				_pick_member(-1 if up or key == KEY_KP_7 else 1)
 				return
 			if key == KEY_COMMA or key == KEY_PERIOD or key == KEY_LEFT or key == KEY_RIGHT:
-				EclVM.menu_step(PICK_MENU.size(), -1 if key in [KEY_COMMA, KEY_LEFT] else 1)
+				EclVM.menu_step(_pick_words().size(), -1 if key in [KEY_COMMA, KEY_LEFT] else 1)
 				_refresh()
 				return
 			var word := ""
 			if enter:
-				word = PICK_MENU[EclVM.menu_lit(PICK_MENU.size())]
+				word = _pick_words()[EclVM.menu_lit(_pick_words().size())]
 			elif key == KEY_S:
 				word = "SELECT"
-			elif key == KEY_E or esc:
+			elif (key == KEY_E and "EXIT" in _pick_words()) or esc:
 				word = "EXIT"
 			if word == "SELECT":
 				var item := _picking
@@ -1356,6 +1366,12 @@ static func _is_evil(m: PartyMember) -> bool:
 var _picking := ""     # the function waiting for PICK CHARACTER's SELECT
 var _picked := false   # PICK CHARACTER answered: _function runs the function itself
 const PICK_MENU := ["SELECT", "EXIT"]
+
+
+## Death Knights' PICK CHARACTER offers SELECT alone, Esc backs out (party_menu pick_select_only; DOSBox lab combat224
+## f/t50, t62; Pools viewchar.pas PickCharacter: selectMenu, read only).
+func _pick_words() -> Array:
+	return ["SELECT"] if bool(_menu_cfg().get("pick_select_only", false)) else PICK_MENU
 const VERTICAL_MENU := ["SELECT "]     # the header's trailing space lit too (DOSBox tr1_00136: column 24)
 
 
