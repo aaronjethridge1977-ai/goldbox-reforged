@@ -336,8 +336,7 @@ the box adds '   SPECIAL : 1': the gods' special spells, unbuilt for Champions t
 SPELLS IN GRIMOIRE (GAME.OVR 0x26982), the box from row 18 with START.EXE's twelve-character labels (0xE466 '
 Cleric :', 0xE47A '     Druid :', 0xE48E '   Special :', 0xE4A2 'Magic-User :', 0xE4B6 'Bonus      :'), no name or
 CAN MEMORIZE:, and CHOOSE SPELL:MEMORIZE (the menu at column 13). START.EXE also has '<name> cannot memorize any
-spells' (0xE4CA; ours' fighter gets nothing, not seen in DKK). **Still open:** the lit member at Kalaman's PRESS (not
-taken this run).
+spells' (0xE4CA; ours' fighter gets nothing, not seen in DKK). **The lit member at Kalaman's PRESS, ruled out:** DS:0000-FFFF after loading the outpost's E and I and Kalaman's A and B (lab combat217 ds/, dsdump.py): 23 bytes equal in each pair and different between them; at Kalaman's TIME PASSES... PRESS (slot B, 6,6) Down didn't step as it was (control), nor with any one of the 14 non-pointer bytes set to the outpost's value (DS:0xC078 2 -> 1, the word the new game's init zeroes beside the start square 0xC073-0xC075; 0xC606, 0xC607, 0xC609, 0xC60A, 0xC60C, 0xC694, 0xC695, 0xC6D4, 0xC6D5, 0xC714, 0xC715, 0xDB6C (the block: 36 / 32), 0xFDE4, 0x8C48; dspoke.py). Still open: a positive control at the outpost after a LOAD (the outpost's PRESS squares, v 13 at 9,4, 5,5, 9,9, aren't on a path from slot E's 10,8 upstairs in geo36.txt), then the condition in the loaded code.
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
