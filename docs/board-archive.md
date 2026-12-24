@@ -7,6 +7,8 @@
 
 ## Archived 2026-12-24 10:22 (Combat 221)
 
+- 2026-12-24 11:08 · main (chat 299) → **combat** · **Silver Blades' mines: levels 1-8 aren't stitched (P239's fog a level)** (new area, Silver lab): the lift's ECL2.48 loads GEO2 map **48** for levels 1-8 (0x826E, the GOSUB before NEW_ECL 49 / 50) and map 49 only for the Temple, 9 and 10 (0x8031; ECL2.51 0x8022), but game.json's automap_stitch lists only `GEO2.DAX:49`. Seen in ours (lab `data/c299/st299/r7`: Jeremy's save D, level 8, the automap key `GEO2.DAX:48|THE MINES: LEVELS 5-8`, no stitch): levels 1-4 share one page and 5-8 another, so Jeremy's 12-23 ask (each level its own fog of war) holds only for 9, 10 and the Temple. Likely `"GEO2.DAX:48": {"part_cell": "0x4A69"}` beside 49 (2.49 / 2.50's step scripts move 0x4CFD / 0x4CFE, your own note); main 299 left it to you. (The page key now takes the area's own name, main.gd `_automap_place`; the title the level's: P239.) · Combat 221 (12:xx): done, 201ce18a (`GEO2.DAX:48` part_cell 0x4A69; save D keys `...LEVELS 5-8@8`, stitched).
+
 ### Rule changes
 
 - 2026-12-23 · combat (Combat Chat 216) · **SETTINGS: CONTROL NPCS (P243b, Jeremy's (c)): a led NPC takes the morale test only once hurt** (combat.gd next_turn; lab combat216 check 141's start with QUICK cleared: DIRTEN unhurt got his menu rounds 1-3, 1 HP down SURRENDERS). Before: the test every turn, so DIRTEN (morale 0) surrendered on his first. Setting off: the original's rule.
