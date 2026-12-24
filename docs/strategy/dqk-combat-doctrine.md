@@ -14,7 +14,7 @@ live there and in `darkqueen-fight-plans.md` (its foe table); this page stays on
 - **A delayed spell aims when it goes off, not when it begins:** CAST shows BEGINS CASTING and the turn passes;
   the SPELL: aim opens later, during another member's turn. **A spell's aim list can start with the caster or an ally
   as a TARGET:** read the name before t (Rematch 6: an MM killed MOONSHINE herself). Spell aims show no RANGE.
-- **Never QUICK.** Every turn by hand; read each enemy turn's text (the log is the evidence, card 15).
+- **Never QUICK in a set fight** (random fights: card 19). Every turn by hand; read each enemy turn's text (the log is the evidence, card 15).
 - Lab saves: `selm.sh NAME` selects at camp only; `dqpos.sh` SAVES OVER slot I.
 
 ## Pre-fight checklist (at the door; the Player arrives with 1-6 done)

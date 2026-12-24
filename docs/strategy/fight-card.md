@@ -93,3 +93,8 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     area's safe hall, then rest (playbook: "When a rest is interrupted, go to the inn instead of camping again", Player
     14; Player 58's two wipes). SEARCH on only for the step that needs it, off at once (10-minute steps draw wanderers).
     Don't linger: walk the plan's route, no wandering. Log each wandering fight (`progress.sh <game> wander <area>`).
+19. **Random fights: fewer, and fought quickly** (Jeremy 2026-12-23 21:29). A wandering fight can't be saved before, so **save
+    before every rest or FIX and after every won wandering fight**; that's the reload point. Fight it on **QUICK**
+    (or a full-auto loop: fighters on the nearest foe, mages Magic Missile / Fireball by default); step in by hand
+    only if a member drops low; a death = reload from that save. **Set fights stay by hand** (never QUICK there). The
+    DQK doctrine's "Never QUICK" means set fights.
