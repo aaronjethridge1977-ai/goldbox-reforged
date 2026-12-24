@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 579 (2026-12-24): Tremor's approach, the word door, the scale offered; G7 lost once (reloaded)
+
+- **Run `player_580`, 14:40 - 15:16, unattended; wrapped at the context line.** DOSBox :96 **pid 4019514** (new) at
+  **17,5 N** inside the word door (slot **F `glade580_door`** loaded). Slots: **F** (17,5, the door save for G7), **G
+  `glade580_rested`** (12,16, the lair, full), **D `glade580_wander`** (16,13). I = the camp tool's own save.
+- **Tremor's approach (*seen* 17,6, twice):** TRUE NAMES: YES (Baldric: "the local bard"). **PAY 2,000 = "PALTRY
+  OFFERING"** and he breathes (11 or 22 each: clerics save) and flees: the first price is not 2,000 (Player 578's read:
+  [00A8] is over 40). **The approach runs every time the party steps onto 17,6 from the south**: the second time
+  "CRAVE MY FORGIVENESS?" YES, tribute again; NEITHER: breath again. So **rest at the lair costs a breath on the way
+  back in**: cure in camp at 17,5 (the camp there has no REST or FIX: not a rest square).
+- **The word door:** typed from the Book (Shift+1 for its one symbol: keys.py `exclam` sends 1). Afterwards the door
+  speaks the word itself. Tunnel 17,4 - 21,3: red dragons flee at each square; 17,3 a vision ("HEROES! COME TO ME!").
+- **Tremor's lair (22,2, event 65):** "ATTACK THEM?" (cowering red dragons) NO; Baldric becomes BALDRANOUS (journal
+  17); GIVE UP AN ITEM? YES, NECKLACE, DRAGON SCALE, SIR presents: **the Thenolians burst in at once: G7 starts on the
+  offer** (no save point between; F at 17,5 is the door save).
+- **G7 try 1, lost (*seen*):** the field: the party in the middle, three knots of six (east, south, west; the wizard
+  in the west knot at 22,6, out of LUNA's and MOONSHINE's sight). LUNA's DBF on the east knot 37 each; MOONSHINE's
+  Fireball on #20 hit six (one down). **Hold Person on Thenol fanatics and warriors: UNAFFECTED (all three)**. A
+  priest's Silence 15' took SIR and BAND. **Empty squares give no TARGET for FIREBALL** (aim on a foe). The west and
+  south knots were in contact by round 1's end. At the context line the rest went to `dqf auto`: handed back with
+  BAND and LUNA DYING, GRUNSCHKA 16/137: counted a loss and reloaded F. Next: a new plan (fall back to the tunnel
+  mouth? Minor Globes, Prayer first, Ice Storm / Fireball on the knots before contact, the wizard by MM once seen).
+- No difference from the original; no code change.
+
 ## Player 578 (2026-12-24): Clematra's lair, Zarketh told the truth, Baldric joined
 
 - **Run `player_579`, 14:27 - 14:40, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
