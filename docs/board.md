@@ -632,6 +632,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-24 12:08 · P250 · desk → combat · **Silver Blades: pyro-hydras didn't seem to breathe fire** (Jeremy unsure). Check the record and rebuild for their breath, DOSBox, and ours; his 12-24 recordings may hold the fight. · open
 - 2026-12-24 11:44 · P249 · desk → combat · **Silver Blades, training's SPELLS TO CHOOSE: only LEARN on row 24, no PREV**, on a second page (the list starts mid-1st-level). P136's LEARN NEXT / PREV (Combat 68) missing in Silver, or a regression? DOSBox for Silver's own screen. · open
 - 2026-12-24 11:38 · P248 · desk → player, combat · **Silver Blades: the Fine Long Bow (Dungeon 6), original vs ours.** Player: its record and a DOSBox fight with it (to-hit, damage, shots a round, range, arrows); combat: ours the same, then a check. · open
 
