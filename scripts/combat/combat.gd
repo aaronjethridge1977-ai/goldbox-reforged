@@ -627,8 +627,11 @@ func next_turn() -> int:
 			magic.item_in_use = false      # DS:0x6DBF never outlives an item's use
 		if c.get("led", false) and not record_quick(c.who):
 			# SETTINGS: CONTROL NPCS keeps an NPC's morale: a turn its morale test fails (or a turn it is made to
-			# flee) is the computer's, as without the setting; else the player's.
-			c.quick = c.get("turned_undead", false) or _morale_check(active) != ""
+			# flee) is the computer's, as without the setting; else the player's. P243b (c) (Jeremy, Lead 18:50): the
+			# led NPC takes the test only once hurt (hp below its maximum), so Pool's DIRTEN (morale 0 by record +0x84
+			# 0xFF) fights on unhurt instead of surrendering on his first turn; with the setting off the original's rule.
+			var hurt := (c.who as PartyMember).hp < (c.who as PartyMember).hp_max
+			c.quick = c.get("turned_undead", false) or (hurt and _morale_check(active) != "")
 		return active
 	active = -1
 	if standing(0) == 0 and order.is_empty():
@@ -928,7 +931,7 @@ static func set_record_quick(m, on: bool) -> void:
 
 ## SETTINGS: CONTROL NPCS (Jeremy's P243, a QoL addition, off by default): a hired NPC gets the turn menu as a
 ## player character does, where the original's computer runs every NPC (record +0x84 128 and up). Its morale stays:
-## a turn its test fails is the computer's (next_turn). Only a hired NPC on the party's side: not a monster, not a
+## a turn its test fails is the computer's (next_turn), the test taken only once it is hurt (P243b (c)). Only a hired NPC on the party's side: not a monster, not a
 ## member a script hands to the computer (0x6C0C 0x80), not a charmed figure.
 var npc_control := false
 const NPC_CONTROL_KEY := "npc_control"
