@@ -550,7 +550,7 @@ the code). Ours g33-g50 equal the original's but for the dice's HP digits.
    CLEAR_TEXT_EXIT and YES_NO are in nearly every event.
 3. **The character as four files** and its 216-byte record in memory (section 2): reader, writer, `record.json`.
    Medium.
-4. **The saved game .PTY and the vault** (section 3). Medium.
+4. **The saved game .PTY and the vault** (section 3). Medium. **The .PTY written (Combat 223)**; the vault open.
 5. **The two-line mixed-case menus** (the prerequisites' third row): every menu. Medium.
 6. **The Champions import:** LOAD SAVED GAME then CHAMPIONS, or ADD CHARACTER from DEATH / CHAMPIONS (*book*,
    krynn-plan 1b); the GOG copy's `SAVE_CH` folder is where Champions' saves go (its `read.txt`: "Place your Champions
@@ -663,6 +663,22 @@ the code). Ours g33-g50 equal the original's but for the dice's HP digits.
     each 41 stale bytes), so 0xA19 + 8 x 41 = 2,913, the file's end: room for six members and two NPCs.
   - Pools' order (*rebuild*, saveload: the bank, the map state, the interface state, the wall set, the count, the names)
     holds, with DKK's sizes.
+- **Ours writes it (Combat 223, lab combat223):** OriginalSave._write_pty and _write_spells_file. **0xA06** is the
+  interface state before the camp (4 the 3D view, 3 the map of the lands: slot H 3, the others 4), **0xA07** the camp's
+  2; **0xA09-0xA17** 0 0 0 and twelve 0xFF in every slot; a save from the map keeps the last 3D square and its byte as
+  loaded (H: 6,15 S, 150). **The cell 0x4CF6 counts the saves** (each save adds 1: G's 7 saved again as 8; the ten slots
+  hold 0-9 once each, D, G, H 6, 7, 8 in the order Combat 221 saved them). The members: .GAM through RecordMap, .JNK,
+  .EFF, and the .WIZ as loaded with the memorized list over it (a cast flags its first unflagged copy in place, a
+  rest's memorizing clears the first flagged one: Pools' RemoveSpell, CheckMemorizeDone; another list goes in sorted,
+  empty slots first). **Seen:** ours' G and H, loaded in the original, pixel-equal with the original's own over 12 and 6
+  frames (the load, VIEW, ITEMS, CAST's list; MOVE, a turn, Esc); after a CURE SERIOUS WOUNDS cast, ours' save of G
+  equals the original's own save of G after the same cast, every .GAM, .WIZ and .EFF byte-equal, the .PTY equal but
+  for the stale bytes after each name, the .JNK files but for the items' stale next-pointers (ours 0; Pools' load reads
+  to the file's end and clears every pointer). Found on the way: the cell 0x4BEA is not the facing (G and H hold 0
+  facing W and S; H's load keeps 0), so Esc's step on the map is at the facing (0xC075, which a map arrow sets); DKK
+  has no head-portrait cell (0x7EE1 stays 0: ecl.json no_picture_head); PartyMember.to_record wrote DKK's 115-entry
+  spell book over the record's saves, coins and levels. Open: the vault (VAULT<x>.DAT) isn't written; the .WIZ's slot
+  counts (0xBC on) are kept as loaded, not worked out after a level.
 - **VAULTA.DAT** 12 bytes in slot A, all zero (*files*): in Pools, the money pool then the vault's items (*rebuild*);
   DKK's bank at Gargath Outpost (krynn-plan 1b) is likely this file (**open**).
 - **The Champions import:** section "Ours", item 6.
