@@ -175,7 +175,7 @@ def row(k):
 	return dict(id=k, name=name(r), xp=struct.unpack_from('<H', r, 84)[0], hd=r[145], hp=r[137], ac=ac,
 		thac0=60 - r[135], attacks=[dict(n=a[0], dice='%dd%d%s' % (a[1], a[2], ('%+d' % a[3]) if a[3] else ''),
 			avg=a[1] * (a[2] + 1) / 2 + a[3]) for a in at if a[0] and a[1]],
-		move=r[144], size=r[138] & 0x7F, saves=list(r[139:144]), cls=CLASSN.get(r[90], str(r[90])),
+		undead=r[92], move=r[144], size=r[138] & 0x7F, saves=list(r[139:144]), cls=CLASSN.get(r[90], str(r[90])),
 		levels=[x for x in r[160:172] if x], items=items, spells=[dqitem.spell(x) for x in r[206:290] if x],
 		effects=fx, buffs=buffs, immune=[IMMUNE[i] for i in sorted(ids) if i in IMMUNE],
 		half=[HALF[i] for i in sorted(ids) if i in HALF])
