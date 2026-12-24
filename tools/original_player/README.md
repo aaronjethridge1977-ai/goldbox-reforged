@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 582 (2026-12-24): the ring and the blade readied, the lair rested, out of the Glade for Bai'or
+
+- **Run `player_583`, 15:51 - 16:06, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
+  (same) on the **overland just outside the Glade** (block 0, the game's 3,9), camped. Slots: **D `glade583_out`**
+  (the overland), **G `glade583_rested`** (12,16, the lair, full, LUNA's new spells learnt), **J `glade583_geared`**
+  (17,6), I (the edit's output), E `glade582_g7won`, H (the G7 door) kept. Run folder `runs/player_583/` (moveitem.py,
+  b32.txt: the Glade's ECL block 32).
+- **Gear (*seen*):** SIR's plain LONG SWORD traded to GRUNSCHKA (SIR was full: **why his row was greyed at TAKE**);
+  AXEL traded the blade to SIR; SIR READY: **VORPAL LONG SWORD** (+3; VIEW 1D8+9, THAC0 4; the game still shows it as
+  LONG SWORD). LUNA unreadied the Ring of Fire Resistance, traded it to GRUNSCHKA (she wears it now). **GRUNSCHKA has
+  no TRADE** (an NPC), so **the Ring of Wizardry went to LUNA by edit** (card 20, loot left when packs are full:
+  `runs/player_583/moveitem.py J -> I`, the 17-byte record moved, counts at +8 / +201; all items identified by
+  Jeremy's allowance), loaded I, READY in the game. **The ring opened 5 free 5th-level slots at once**: memorized Hold
+  Monsters x2, Cone of Cold x3 (LUNA's 5th: Cloud Kill, Cone x5, Hold Monsters x4).
+- **Clematra (12,16, *seen*):** journal 68 (the dragons' history), **"ACCEPT THIS AS A TOKEN": a WAND (WAND OF ICE
+  STORM, item 238)**: BOO took it (both mages full: give it to a mage when one has room). No flight offered yet (plan
+  7.3: the dragons fly the party once Bai'or's camp is known). FIX + REST in the lair, no interruption.
+- **Out of the Glade (*code* block 32 8285, *seen*):** event 10 facing W at **3,13 or 3,14**: "LEAVE THE RUINS?" YES
+  (Zarketh watches); 2,7 / 3,7 jungle and 8,22 / 14,22 / 18,15 / 16,20 deep water only. Zarketh met the party on
+  the way west (9,10): "WILL BE YOUR GUIDE IN THE RUINS".
+- Training: none reachable from the Glade (6 levels waiting; Hizden's hall from Luminari). BAND's missing CAST: not
+  looked at (no fight). No difference from the original; no code change.
+
 ## Player 581 (2026-12-24): G7 passed by edit; the game ran Tremor's lair to its end
 
 - **Run `player_582`, 15:38 - 15:52, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
