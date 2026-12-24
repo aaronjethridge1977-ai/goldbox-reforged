@@ -602,6 +602,10 @@ func _draw() -> void:
 		return
 	_shown = what
 	_g.img.fill(Color(0, 0, 0, 0))
+	# Combat 220 (Death Knights, the High Clerist's Tower: NPC_ADD 74 puts SIR DURFEY on row 10, the window moves to row
+	# 11): the frame's cells from the last paint go too, or a new rope cell draws its old neighbour again (GameScreen.tile
+	# joins neighbours) and row 10's rope stayed over DURFEY's AC and HP.
+	_g._fixed_cells.clear()
 	if enabled and map != null and visible:
 		if full_open:
 			_draw_full()
