@@ -268,6 +268,7 @@ class Plan:
 				any(t.split(' -> ')[-1].startswith(c['name']) for k, w, i, t in self.lines[n:] if k == 'give')]:
 			self.member(c)
 		self.sword_and_board()
+		self.weapons_hurt()
 		seen = set()
 		self.lines = [x for x in self.lines if x[0] != 'info' or not (x[3] in seen or seen.add(x[3]))]
 
@@ -398,6 +399,24 @@ class Plan:
 				if want:
 					o = min(want, key=best1)
 					self.move(c, r, o, '%s lacks one; sword and board, the Lead 16:01' % o['name'])
+		if self.need() and not drag:
+			# a one-hander that hurts the fight's weapon-immune foes goes to the best-armoured fighter (sword and board
+			# where it hurts), the donor keeping a weapon that hurts too (a lance): L10's golems, SIR the Long Sword +4
+			# at AC -9, AXEL the lance, should win in 15 rounds; SIR on the lance at -5, should lose (Rematch 15 race)
+			def n_hurt(x): return sum(1 for f, n in self.need() if plus(x) >= n)
+			def armd(c): return (ac_points([r for r in self.items[c['name']] if allowed(c, r)]), -c['ac'])
+			def hurt1(c): return max([n_hurt(r) for r in one(c)] + [0])
+			for o in sorted(fs, key=armd, reverse=True):
+				for d in [d for d in fs if d is not o and armd(d) < armd(o)]:
+					r = max([r for r in one(d) if allowed(o, r)], key=lambda r: (n_hurt(r), plus(r)), default=None)
+					if r is None or n_hurt(r) <= hurt1(o) or len(self.items[o['name']]) >= dqitem.MAX_ITEMS:
+						continue
+					rest = [x for x in self.items[d['name']] if x is not r and melee(x) and allowed(d, x)]
+					if max([n_hurt(x) for x in rest] + [0]) < n_hurt(r):
+						continue
+					self.move(d, r, o, 'it hurts %s; %s is the better armoured, %s keeps a weapon that hurts too' % (
+						', '.join(sorted(f for f, n in self.need() if plus(r) >= n)), o['name'], d['name']))
+					break
 		for c in fs:
 			its = self.items[c['name']]
 			lance = [r for r in its if melee(r) and 'DRAGONLANCE' in nm(r) and allowed(c, r)]
@@ -412,17 +431,62 @@ class Plan:
 				continue
 			else:
 				keep = [x for x in (sword, shield) if x is not None]
-			for f, need in immune_plus(self.foes or []):
-				w = [x for x in keep if slot(x) == 0 and melee(x)]
-				if w and plus(w[0]) < need and lance and max(plus(r) for r in lance) >= need:
-					self.add('info', c, None, '%s: %s can\'t hurt %s (weapons under +%d); the Footman\'s Dragonlance '
-						'(+%d) can: a choice for the Lead (the rule keeps sword and board)' % (c['name'], nm(w[0]), f, need,
-						max(plus(r) for r in lance)))
+			w = [x for x in keep if slot(x) == 0 and melee(x)]
+			alt = self.hurts_more(c, w[0] if w else None)
+			wy = why
+			if alt:
+				keep = [alt] + ([shield] if shield is not None and hands(alt) == 1 else [])
+				wy = ' (hurts %s: %s; %s can\'t)' % (', '.join(sorted(f for f, n in self.need() if plus(alt) >= n)),
+					'the Lead 18:50, Jeremy: a weapon that hurts the foe', nm(w[0]) if w else 'no weapon')
 			for x in [x for x in self.ready(c) if (slot(x) == 0 and melee(x) or slot(x) == 1) and x not in keep]:
-				self.do(c, x, False, why)
+				self.do(c, x, False, wy)
 			for x in keep:
 				if not x[10]:
-					self.do(c, x, True, why)
+					self.do(c, x, True, wy)
+
+	def need(self):
+		"""[(foe, plus needed)] for the fight's foes immune to weapons under +N."""
+		if not hasattr(self, '_need'):
+			self._need = immune_plus(self.foes or [])
+		return self._need
+
+	def hurts_more(self, c, w):
+		"""A carried melee weapon c may READY that hurts more of the fight's weapon-immune foes than w does (the most,
+		then the highest plus), else None (Jeremy, the Lead 18:50: always a weapon that will hurt the enemy)."""
+		nd = self.need()
+		if not nd:
+			return None
+		def n_hurt(x): return sum(1 for f, n in nd if x is not None and plus(x) >= n)
+		cand = [r for r in self.items[c['name']] if melee(r) and allowed(c, r) and n_hurt(r) > n_hurt(w)]
+		return max(cand, key=lambda r: (n_hurt(r), plus(r), -hands(r))) if cand else None
+
+	def weapons_hurt(self):
+		"""Every member but the fighters (sword_and_board() has them): READY a carried weapon that hurts more of the
+		fight's weapon-immune foes; a readied weapon that can't hurt one, with none carried that can, gates (a front
+		liner's: cleric, thief; a mage's is INFO: a mage casts)."""
+		nd = self.need()
+		if not nd:
+			return
+		for c in self.cs:
+			cl = c['cls'].rstrip('?')
+			w = [x for x in self.in_slot(c, 0) if melee(x)]
+			alt = None if cl in FIGHTERS else self.hurts_more(c, w[0] if w else None)
+			if alt and w and cl != 'mage':
+				self.do(c, w[0], False, ' (hurts %s: the Lead 18:50, a weapon that hurts the foe)' % ', '.join(
+					sorted(f for f, n in nd if plus(alt) >= n)))
+				if hands(alt) == 2:
+					for x in self.in_slot(c, 1):
+						self.do(c, x, False, ' (for %s, two hands)' % nm(alt))
+				self.do(c, alt, True, ' (hurts %s: the Lead 18:50, a weapon that hurts the foe)' % ', '.join(
+					sorted(f for f, n in nd if plus(alt) >= n)))
+				continue
+			w = [x for x in self.in_slot(c, 0) if melee(x)]
+			if not w:
+				continue
+			cant = sorted('%s (under +%d)' % (f, n) for f, n in nd if plus(w[0]) < n)
+			if cant:
+				self.add('info' if cl == 'mage' else 'hurt', c, w[0], '%s: %s readied can\'t hurt %s, and no weapon '
+					'carried can' % (c['name'], nm(w[0]), ', '.join(cant)))
 
 	def member(self, c):
 		its = self.items[c['name']]
@@ -473,7 +537,7 @@ class Plan:
 
 
 FIGHTERS = ('knight', 'fighter', 'paladin')
-RULE_WHY = re.compile(r'\((dragons in the fight|sword and board): ')
+RULE_WHY = re.compile(r'\((dragons in the fight|sword and board|hurts [^)]*): ')
 
 
 def dragons(foes):
@@ -522,8 +586,8 @@ def gear_lines(c, plan=None):
 		if r[11] & (dqitem.F_HIDE1 | dqitem.F_HIDE2):
 			ui.append('%s: %s (carried as %s)' % (c['name'], nm(r), dqitem.shown_name(r)))
 	if plan:
-		un = [t for k, who, i, t in plan.lines if who == c['name'] and (k in ('ready', 'give', 'view') or k == 'unready'
-			and RULE_WHY.search(t))]   # the sword-and-board rule's unready lines gate too (a lance with no dragon)
+		un = [t for k, who, i, t in plan.lines if who == c['name'] and (k in ('ready', 'give', 'view', 'hurt') or
+			k == 'unready' and RULE_WHY.search(t))]   # the sword-and-board rule's unready lines gate too (a lance with no dragon)
 	return un, ui
 
 
@@ -792,7 +856,7 @@ def cmd_fix(a):
 	ids = sum(1 for c in cs for r in c['items'] if r[11] & (dqitem.F_HIDE1 | dqitem.F_HIDE2))
 	print('%s -> %s: %d items identified, %d given' % (a[0], a[1], ids, sum(k == 'give' for k, w, i, t in plan.lines)))
 	for k, who, i, t in plan.lines:
-		if k in ('give', 'info'):
+		if k in ('give', 'info', 'hurt'):
 			print('  %-5s %s' % (k, t))
 	rd = [t for k, w, i, t in plan.lines if k in ('ready', 'unready', 'view')]
 	if rd:
