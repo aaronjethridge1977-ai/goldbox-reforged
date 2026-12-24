@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 560 (2026-12-24): the gong's dragons won (1 try, 2 rounds); the gong ruined; rested
+
+- **Run `player_561`, 07:31 - 07:50, unattended; stopped at the context line after the win.** DOSBox :96 **pid
+  2687261**, at **3,24 facing E (block 9, the dungeon)**. Slot I = **`palace561_gong_rested`** (full HP and spells,
+  sword and board readied again). `palace561_gong_won` is the save straight after the fight.
+- **Door (slot J reloaded, LOAD in camp):** lances readied (one key at a time), BAND's Prot Evil on LUNA, Minor Globes
+  (LUNA, MOONSHINE), AXEL READY + USE the breath scroll (the text flashes past: read its cover from `dqf status`
+  instead: **effect id 73 on AXEL only, 4 left: the reader only**), BOO's Prayer, BAND's Bless; WW; CUT CHAIN.
+  The party gate read slot J (lances not readied there): six waivers logged (done live, VIEW AC -5 / -4).
+- **The fight:** the dragons land mixed into the party, every caster touched (Case B). Named change: LUNA cast
+  Meteor Swarm anyway (round 1's condition). BOO's Wand of Paralyzation won't READY with flail and shield in hand: he
+  struck instead. AXEL stepped E and **one-hit #8 (133)**. The Meteor's aim, once AXEL had moved: the empty 31,11
+  (no ally within dx²+dy² 10; Pools' rule: four meteors land on or next to the aim, each with a 1-square blast and
+  damage along its path, so the path was checked too): **all four on the green (dead), three on #11**. Necklace,
+  Grunschka's axe, MMs and SIR's lance (110) did the rest. Logged `fights.tsv` (set palace, 1 try, won, 9 min).
+- **[0158] went 0x72 -> 0x7a (bit 8: the gong ruined).** `dqc rest` and `fix` on 3,24: no wanderer (area 34 has no
+  dqrest.json row).
+- **Next:** the palace's next item (fight-plans section 6: P20 the crazed cleric, the mace of disruption; P22 the
+  clerics before Trandamere, the ring of fire resistance).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 559 (2026-12-24): [00AA] is never set in the palace (the dragons always come); at the gong's door, buffed
 
 - **Run `player_560`, 07:19 - 07:30, unattended; stopped at the context line before the fight (card 17: no set
