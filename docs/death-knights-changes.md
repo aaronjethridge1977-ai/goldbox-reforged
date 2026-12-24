@@ -396,6 +396,61 @@ move mode with Up, Left, Down (f/P1-P7_1), KNIGHTS GUARD THE BAZAAR GATE. with D
 kept). Pools' WAIT_KEY (eclvm.pas EclContinuePrompt -> eclmenu.pas MenuHorizontalCharacterSelect, read only) steps the
 member only for an extended key, off the area map and with zone0's in-dungeon byte 1: DKK's 0x4BE6 is 1 here, so not
 that. Still open: the positive control after a LOAD at the outpost.
+**The lit member at a PRESS, found (Combat 219, lab combat219):** the positive control holds: LOAD E (the outpost,
+10,8 E), walk to 9,9's A PLAIN HOME.: Up lit LUNA TICK, Up MOONSHINE, Down LUNA TICK (f/oq4, pc0-pc2). The bank's
+cells unique to the outpost (slot E against Kalaman's C and Vingaard's live bank) gave **0x4CF7** (1 at the outpost and
+on the map of the lands, 0 in Kalaman and Vingaard); poked to 0 at the same prompt Up held twice (f/pz0, pz1), back to
+1 it stepped twice (f/p10, p11). The cell is the scripts': ECL1.17 (the map of the lands) writes 1 at its init (0x8014)
+and 0 at 0x94A9, the GOSUB before every place's NEW_ECL; ECL1.16 writes 1 at 0x8189 (the start). So a place entered
+from the map holds 0 and never steps; the outpost, reached from the start without the map, holds 1. It is ours'
+overland_walk flag (ours keeps DKK's bank 0x200 lower: 0x4AF7). Ours now steps only with it 1 and off the map of the
+lands (game.json menus press_steps_cell; main.gd _press_steps_here; the map-of-the-lands half from Pools'
+MenuHorizontalCharacterSelect's area-map test, unseen). Ours' frames: the outpost's oq4, pc0-pc2 pixel-equal;
+Vingaard's sign (below, f/w2) held as the original's.
+**Kalaman's sivak ambush, the way to Vingaard, the dream merchant (Combat 219, lab combat219; the original on :90;
+new original slots G (Kalaman 15,5 N 09:07 after the HQ's two visits, 0x4C4C 4), H (Vingaard 9,14 W at the shop's
+door, 21:55), I (the map of the lands at Vingaard Keep 11,9, 21:09), J (Vingaard 1,1 after the dread wolf), D (the
+merchant's camp after his account, 22:02), F (Vingaard 4,8 E, 22:29, before the candle); the old ten in
+combat219/bak/SAVE_before; ours on combat219/dkgameG, dkgameI, dkgameH):** **The sivak ambush** (0x4C4C 4): an
+event-16 square (15,8 from 15,5: Right, Right, Up x3) runs 0x8B88 by day (0x9AEA sets 0x4BFD 11 from the hour; 11
+skips the event remap at 0x830C), so one step in four is CITIZENS STROLL IN THE LANE. before the 0x4C4C test (ours
+strolled once in two runs, the original fought twice: dice); else 0x8D26 SIVAKS WAIL, 'GET THE STONE!' (no WAIT_KEY:
+gone before a frame) and the fight (0x93BA: LOAD_MON 33 x 7, 72 x 4, 67 x 1), then 0x4C4C 6 and EXIT. The field
+pixel-equal but the first member (dice; f/L7); won by Alt-X / ours' killfoes: 5,258 XP, the treasure page, STILL
+TREASURE LEFT and the walk at 15,8 S 09:11 pixel-equal (f/ax1-ax5). **Out of Kalaman** (18 steps to 6,15 S: LEAVE
+KALAMAN? YES; DO YOU ENTER? NO) and on the map, the position poked to 12,9 (0x4BC3/4, ours' 0x49C3/4), one step west:
+YOU ARE AT THE ENTRANCE TO VINGAARD KEEP. DO YOU ENTER? (ECL1.17 0x84E1, NEW_ECL 33): the LOAD of I, the step off and
+back, YES, YOU STAND ON VINGAARD'S MAIN STREET. pixel-equal but the star pixel (f/v3-v6). **Vingaard (ECL1.33, GEO1
+block 33; ON_GOTO 0-based, as MENU_HORIZONTAL's DREAM SLEEP NOTHING shows):** 0,1's sign A TWISTY ROAD TO THE EAST.
+and the woman (YES: 'SOME ADVICE.', JOURNAL ENTRY 1); 1,1's event 37 (0x95E9): with 0x4C4C 3-6 (and not PEOPLE
+HURRY PAST., 1 in 7) 0x4C4C 7 and THE FELL DREAD WOLF SPEAKS! 'MINIONS! REAP MORE DEATH KNIGHTS INTO SOTH'S SERVICE!'
+and a fight (0x9A7E; won: 2,137 XP, THE DREAD WOLF VANISHES!): every page pixel-equal (f/w0-w54, d0-d2, dx2-dy4) but
+the star pixel and the fight's first frame: the same formation, ours' view three columns east as ours lit SIR LOIN
+first, the original LUNA TICK and recentred on her (two runs, f/d3, r3f: Curse's view rule, the dice). **The dream
+merchant** (8,14, event 34, 0x8BC9; walked by geo33 past the training hall, a gang 'KNOW YOU A MAN IN DARK ROBES, NAMED
+SEBAS?' NO: THEY LEAVE.): 'AH. FRIENDS FROM KALAMAN. YOU WONDER ABOUT THE SLEEPSTONE?' YES, 'I HAVE IT HERE.', THE
+DREAM MERCHANT HOLDS UP THE STONE., 'SLEEP AND YOU WILL HAVE THOM'S DREAM.', then (ADD 1 to C04B, PROGRAM 9) the camp
+at 9,14: pixel-equal (f/s0-s5). **Three fixes there:** (1) **REST's Enter takes the lit word** (MINS lit from the
+camp's light; Enter kept 00:00:00, f/t1; Pools' CampRestMenu): ours took it as Pool's R and went back to the camp
+(camp_rest enter_takes_lit). (2) **An interrupted rest** (H, A: one hour, REST: YOU AWAKE SCREAMING FROM A NIGHTMARE!
+SIR THOM'S DREAM!, JOURNAL ENTRY 7, the on-rest-interrupted entry 0x80EE): the original draws the street at 9,14 W
+under it and an empty box after; ours kept the merchant's picture, 8,14's indoor view and the journal's line (Pools'
+EnterCamp redraws the interface before entry 4 and the map view after; camp_rest interrupt_redraws). (3) **Back in**:
+'WE MEET AGAIN.', DREAM: THE MERCHANT EXPLAINS THE DREAM., JOURNAL ENTRY 12, 'SO START AT THE CANDLE, AND FOLLOW THE
+RED DOORS.' (0x4C53 3, GIVE_EXP 50,000), the camp again (f/x0-x5 equal); the camp's SAVE D: QUIT TO DOS in light
+magenta, NO back with SAVE lit, EXIT on the street at 9,14 W (f/y1-y4); ours drew Pool's yellow, lit VIEW and kept 8,14's
+view (menus quit_prompt_colour, quit_back_on_save; the stale view now goes at every game's camp exit, P63's rule).
+Ours' frames s0-y4 pixel-equal after. Ours' camp SAVE page (the slot list) is ours' own. **Next on the path:** the
+dream's walk: 4,9's LIT CANDLE (event 7) left southward sets 0x4C0F 1 (0x822D); each move then reads the wall ahead
+(0x4C05) in 0x9D6B: kinds 5 and 14 go on (0x833E: FAINT SOUNDS, WHISPERS GET LOUDER, 'DEATH AHEAD!', 'STOP.', 'IN THE
+DOOR AT RIGHT!' by 0x4C15), 4, 7, 9, 11, 13 end it (WHISPERS FADE AWAY.); the hiding man at an event-35 square (11,11 or
+11,15; 0x9155 by the move count 0x4C06 against 0x9D60). The original left at 4,10 (the candle seller, NO) with
+0x4C0F 1; slot F is 4,8 E before it. **The star pixel, fixed:** screen 70,59 is the night block's (SKYGRND 1, 88x44)
+pixel 46,35, light magenta (combat218 sky_1_0.png: the original's 9x7 neighbourhood matches there, 61 of 63); ours
+took colour 13 as clear in every backdrop picture, so the day picture's light cyan showed through. Pools' DrawBackdrop
+blits the sky with flag 0 (opaque); ours now draws the night block whole (dungeon_view.gd; the day and indoor
+pictures keep the old rule, nothing seen there). Vingaard's night frames w0-dy4 and Kalaman's day walk L2-L6
+pixel-equal after.
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
