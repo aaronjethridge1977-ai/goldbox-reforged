@@ -389,3 +389,116 @@ purple worms (`dq/runs/player_538/worms.log` lines 26, 132, 157: AIM USE CAST GU
 losing TURN after the tries run out (BOO turned once in each T53 fight), so that part of the limit is still the
 rebuild's reading. **Gorgons:** none breathing in any film to 540 (the only GORGON lines are ECL listings in
 `player_540`): `STONE_FAIL` stays assumed.
+
+## The next three areas at the ECL's counts: Hulderfolk Wood, New Aurim, the palace (Rematch 21)
+
+**The Lead's 00:17 job**, ahead of the Player (entering Hulderfolk Wood). The party is **the Player's own at the
+Wood's door** (slot I, `dq/saves/hulder539_in`: SIR knight 11, AXEL fighter 16, BAND and BOO clerics 15, LUNA mage 16,
+MOONSHINE mage), not Player 523's Kristophan kit, so the vampires' row (1.4 here) doesn't match the Rematch 14 table
+(0.9 there). THAC0 10 is the default; `own` stands beside it. The loads are read from the Player's ECL listing
+(`dq/runs/player_540/ecl/bN.txt`, `glbecl.py dis ... --pools`): each group of LOAD_MON ending in COMBAT, or in a
+GOTO to a shared COMBAT. The ids are the game's. Areas by the blocks' text: **Hulderfolk Wood is blocks 13-15**,
+**New Aurim 16-18** (the city gate, the Hith temple, the rebels), **the palace 19-21** (the way back to New Aurim,
+the eggs, the gong, Grunschka, the corruption gathering). Rebuild: `~/gbr/player_lab/rm1/pr/rm21/prrm21.py` (lab),
+the groups with `rm21/runs2.py 16 17 18 19 20 21`.
+
+**Hulderfolk Wood has no set fight.** Blocks 13-15 load no monster. The one COMBAT (15:8B7B) follows a TREASURE (the
+elves' gifts), and attacking the elves is scripted damage ("arrows strike you from all around"), not a fight. That
+agrees with the book ("No fights").
+
+**Not rated:** the rest tables at the head of 16, 17 and 18 (the living dead, the press gang, vampires, draconians:
+counts in `x[00C0]`/`x[00C1]`), the draconian mob (20:A074: bozaks and sivaks `x[00C1]`, auraks `x[015E]`, capped near
+10), 20:A19B and 20:A2EE (every count from a variable). Where some loads sit under an IF, the row is the full load
+(said in the last column).
+
+| Area | Fight | ECL (block:COMBAT) | Foes (the ECL's counts) | PR fight | PR party | Ratio (THAC0 10) | Ratio (own) | The opening leaves theirs | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| New Aurim | P5 draconian guards at the palace door ("remove them!"), all four loads | 16:8B26 | ENCHANTED KAPAK x4, ENCHANTED BAAZ x4, ENCHANTED SIVAK x2, ENCHANTED AURAK x1 | 696 | 910 | **1.7** | 2.0 | 474 of 696 | loads 2-4 under a flag |
+| New Aurim | a passing Thenolite patrol (the door does not open), all loads | 16:8BB8 | THENOL WARRIOR x11, THENOL WARLORD x3, THENOL PRIEST x1 | 379 | 1125 | **8.8** | 5.6 | 287 of 379 | loads 2-4 under a flag |
+| New Aurim | the city gate guards ("motion for you to come over"), on ATTACK | 16:8D7C | THENOL WARRIOR x12, THENOL PRIEST x5, THENOL WIZARD x3 | 1987 | 1095 | **0.3** | 0.3 | 1709 of 1987 | optional (TALK / ATTACK / IGNORE) |
+| New Aurim | the guards at the table (you attack them) | 16:8FBE | THENOL WARLORD x3, THENOL WARRIOR x5, SKEL WARRIOR x10, THENOL WIZARD x2 | 1696 | 1104 | **0.4** | 0.4 | 1343 of 1696 | optional |
+| New Aurim | the bones arise ("arise and defend!") | 16:930E | SKEL WARRIOR x12, THENOL WARLORD x1 | 391 | 858 | **4.8** | 5.9 | 179 of 391 | |
+| New Aurim | vampires ("feed upon them, my comrades!") | 16:A186 | VAMPIRE x5, VAMPIRE CLERIC x6, VAMPIRE MAGE x4 | 512 | 606 | **1.4** | 1.4 | 92 of 512 | |
+| New Aurim | the junior priest of Hith: fanatics | 16:A27B | THENOL PRIEST x1, THENOL FANATIC x5 | 100 | 679 | **46.2** | 37.7 | 45 of 100 | |
+| New Aurim | the high cleric of Hith ("defend yourselves against unbelievers") | 16:A3A1 | THENOL FANATIC x15, THENOL WARRIOR x1, THENOL PRIEST x2, THENOL WIZARD x5 | 2248 | 1014 | **0.2** | 0.2 | 1988 of 2248 | |
+| New Aurim | N18 the special blessing (a priest at black mass) | 17:8E11 | SKEL WARRIOR x9, THENOL PRIEST x1 | 294 | 737 | **6.3** | 7.9 | 71 of 294 | |
+| New Aurim | the black mass ("I sense goodness") | 17:9018 | SKEL WARRIOR x9, THENOL PRIEST x1 | 294 | 737 | **6.3** | 7.9 | 71 of 294 | |
+| New Aurim | the ancient human ("induct these fools") | 17:9134 | THENOL FANATIC x14, THENOL WARLORD x3, THENOL PRIEST x8, THENOL WIZARD x4 | 2427 | 1129 | **0.2** | 0.2 | 2169 of 2427 | |
+| New Aurim | the Hith temple inquisitors | 17:92EF | THENOL FANATIC x4, THENOL WARRIOR x5, THENOL PRIEST x3, ENCHANTED SIVAK x1 | 353 | 924 | **6.8** | 5.5 | 259 of 353 | |
+| New Aurim | the barracks ("rebels! to arms!") | 17:97D7 | THENOL WARLORD x6, THENOL WARRIOR x8, THENOL WIZARD x3, THENOL PRIEST x3 | 2163 | 1172 | **0.3** | 0.3 | 1799 of 2163 | optional (you attack) |
+| New Aurim | a Thenol high priest at your room ("just what I need") | 18:9166 | THENOL FANATIC x12, THENOL PRIEST x1 | 192 | 858 | **20.1** | 17.7 | 146 of 192 | |
+| New Aurim | N23 the enchanted aurak (your ring glows) | 18:9682 | ENCHANTED AURAK x1, ENCHANTED BAAZ x9 | 545 | 797 | **2.1** | 2.8 | 298 of 545 | |
+| New Aurim | the high temple inquisitor ("rebels! exterminate them!"), all loads | 18:A43A | THENOL FANATIC x8, THENOL PRIEST x3, THENOL WIZARD x3, ENCHANTED SIVAK x1 | 1490 | 851 | **0.3** | 0.3 | 1190 of 1490 | loads 2-3 under a RANDOM |
+| Palace | the lair's masters return (spiders, beholders) | 19:949A | ENORMOUS SPIDER x8, BEHOLDER x2, WHISPER SPIDER x2 | 863 | 813 | **0.9** | 1.0 | 545 of 863 | |
+| Palace | black puddings ("something moves in the gloom") | 19:97DA | BLACK PUDDING x7 | 139 | 639 | **21.2** | 17.7 | 20 of 139 | |
+| Palace | greater otyughs | 19:981B | GREATER OTYUGH x12 | 504 | 933 | **3.4** | 2.5 | 327 of 504 | |
+| Palace | death dragons return to their lair | 19:98BE | DEATH DRAGON x3 | 1058 | 1886 | **3.2** | 1.6 | 236 of 1058 | |
+| Palace | skeletons burst out of the closet (two liches) | 19:9969 | SKEL WARRIOR x8, LICH x2, VAMPIRE THIEF x2 | 935 | 692 | **0.5** | 0.6 | 234 of 935 | |
+| Palace | the eggs: the last draconians, priests, a dark wizard | 19:A413 | SIVAK DRACONIAN x5, ENCHANTED SIVAK x1, AURAK DRACONIAN x2, ENCHANTED KAPAK x2, THENOL PRIEST x3, DARK WIZARD x1 | 940 | 810 | **0.7** | 0.7 | 699 of 940 | |
+| Palace | the gong: dragons come | 20:8892 | BLACK DRAGON x4, GREEN DRAGON x1 | 434 | 675 | **2.4** | 2.0 | 151 of 434 | |
+| Palace | a lone golem with a mallet | 20:89E8 | IRON GOLEM x1 | 42 | 473 | **126.9** | 76.2 | 42 of 42 | optional |
+| Palace | draconians and Thenols ("who do you attack?"), BOTH | 20:8BC5 | AURAK DRACONIAN x2, BOZAK DRACONIAN x3, SIVAK DRACONIAN x1, THENOL WARRIOR x7, THENOL WARLORD x2, THENOL PRIEST x2 | 597 | 1038 | **3.0** | 2.5 | 465 of 597 | draconians under the choice |
+| Palace | the unbelievers (they are alarmed) | 20:9114 | THENOL FANATIC x5, THENOL WARRIOR x3, THENOL PRIEST x1, BLACK ROGUE x2, THENOL WIZARD x1, THENOL WARLORD x2 | 943 | 919 | **0.9** | 0.8 | 760 of 943 | |
+| Palace | the loyalist vampire and the undead ("cannot prevent us from eating you") | 20:942F | MUMMY x2, SKEL WARRIOR x4 | 127 | 538 | **17.9** | 23.3 | 2 of 127 | |
+| Palace | P20 the crazed cleric ("if Trandamere learns") | 20:99D4 | THENOL PRIEST x1 | 27 | 519 | **368.0** | 263.6 | 0 of 27  -> our round 1 ends this | |
+| Palace | more draconians rush to the attack (after the mob) | 20:A0D5 | ENCHANTED TRAAG x5, ENCHANTED BAAZ x4, BOZAK DRACONIAN x3, ENCHANTED BOZAK x4, ENCHANTED SIVAK x1, ENCHANTED KAPAK x2 | 978 | 955 | **1.0** | 1.0 | 497 of 978 | the second wave after the mob (the mob itself loads its counts from variables: not rated) |
+| Palace | 'Vhlarr magnar!' draconians and a dark wizard | 20:A447 | SIVAK DRACONIAN x6, BOZAK DRACONIAN x4, AURAK DRACONIAN x2, DARK WIZARD x1 | 664 | 695 | **1.1** | 0.9 | 322 of 664 | |
+| Palace | the aurak at the clay tablet | 20:A571 | AURAK DRACONIAN x1 | 62 | 517 | **70.3** | 79.0 | 0 of 62  -> our round 1 ends this | optional |
+| Palace | creatures at the way out: death dragons, blue dragons | 21:8780 | DEATH DRAGON x3, BLUE DRAGON x2 | 1653 | 1077 | **0.4** | 0.7 | 498 of 1653 | |
+| Palace | the corruption gathering: draconians alerted | 21:87FE | BOZAK DRACONIAN x6, SIVAK DRACONIAN x3, AURAK DRACONIAN x2 | 273 | 657 | **5.8** | 5.4 | 37 of 273 | |
+| Palace | the corruption gathering: more draconians come forward | 21:8893 | BOZAK DRACONIAN x4, SIVAK DRACONIAN x2, ENCHANTED BAAZ x2, ENCHANTED BOZAK x1, ENCHANTED KAPAK x2 | 350 | 726 | **4.3** | 4.7 | 187 of 350 | |
+| Palace | Trandamere at the fireplace (his acolytes) | 21:8B84 | THENOL PRIEST x4, DARK WIZARD x1, ENCHANTED AURAK x2 | 1155 | 724 | **0.4** | 0.5 | 408 of 1155 | |
+
+**What sets the low rows** (each found by re-rating without one kind, the same party):
+
+- **The Thenol wizard is the fight.** Its record (id 41) is a 22nd-level mage: two Meteor Swarms, two Delayed Blast
+  Fireballs, Disintegrate, Otto's dance, 40 HP, AC 10. Alone it rates PR 153 (offense 559 a round). Every Thenol row
+  with wizards is 0.2-0.4 (0.9 for "the unbelievers", one wizard); **without the wizards the same rows are 4.3-13.1**
+  (gate guards 5.8, the table 4.4, the high cleric 11.1, "induct these fools" 4.3, the barracks 6.4, the inquisitor
+  8.4, the unbelievers 13.1).
+- **The enchanted aurak** (id 91: 16 HD, AC -8, Meteor Swarm, Disintegrate, Flesh to Stone; PR 298 alone): P5 1.7
+  (5.8 without it), N23 2.1 (the nine baaz alone 11.2).
+- **The dark wizard** (id 50: PR 157 alone, offense 631): the eggs 0.7 (3.1 without it), "Vhlarr magnar" 1.1 (5.4
+  without it), Trandamere 0.4 (1.0 without it; his four priests alone 31.3, so the two enchanted auraks make the 1.0).
+- **Two liches** in the closet: 0.5 (5.4 without them; one lich alone PR 125, 30 HP).
+- **Two beholders** at the lair: 0.9 (2.0 without them: eight enormous spiders' poison is the rest).
+- **Dragons:** death dragons x3 3.2 (`own` 1.6), the gong's four black and a green 2.4, the way out's three death and
+  two blue 0.4 (`own` 0.7). One death dragon alone is 10.8: it's the number.
+- **The vampires** 1.4: TURN removes 712 of their HP (4 tries each cleric); without TURN 0.6.
+- "Who do you attack?" (20:8BC5): the full load is 3.0; the Thenols alone 11.0, the draconians alone 9.6.
+
+**Raise it first** (each row under 4, in this order: levels, gear, buffs, TURN, the round-1 opening, the battlefield):
+
+- **Levels waiting: none.** BOO is 1,746 XP short of cleric 16 and BAND 20,385 short: the first New Aurim fight gives
+  both, so **train before the palace** (New Aurim's rebels train: book 16, 25, 27). SIR is 448,560 short, AXEL 227,046.
+- **Gear:** the sheet's UNREADIED is clear. (The sheet's line that MOONSHINE could scribe Power Word Kill is wrong: the
+  Player's 00:12 request to coach.)
+- **The Thenol wizard rows (gate guards 0.3, the table 0.4, the high cleric 0.2, "induct these fools" 0.2, the
+  barracks 0.3, the inquisitor 0.3, the unbelievers 0.9):** **the opening that ends it is the wizards dead in round
+  1.** At 40 HP and AC 10, LUNA's and MOONSHINE's Fireball or Delayed Blast Fireball on the wizards' squares kills them;
+  the tool's own opening aims Meteor Swarm at the warriors and leaves the fight at 1,709 of 1,987. Then the rows are
+  4.3-13.1. Buffs: Resist Fire and Resist Cold (Meteor Swarm, Delayed Blast, Cone of Cold, Ice Storm), the party spread
+  (no two in one blast). Silence, 15' Radius on a wizard (BAND and BOO have it) counts as nothing in the tool, but it
+  stops a caster in the game: on the wizard if the mages lose initiative. The potion of speed (Hulderfolk) for the mage
+  who opens. Battlefield: three of these are fights you choose: **the gate guards fight only on ATTACK** (16:8D2C offers
+  TALK / ATTACK / IGNORE), the table's guards and the barracks only when you attack ("you attack the guards!", "as you
+  attack, the guard cries out"). Leave those alone unless the opening is ready.
+- **P5 1.7, N23 2.1 (the enchanted aurak):** the opening on the aurak (72 HP, AC -8: Delayed Blast or Disintegrate on it,
+  AXEL and SIR on it in round 1); Resist Fire. Without it both are 5.8+.
+- **The eggs 0.7, "Vhlarr magnar" 1.1, Trandamere 0.4 (the dark wizard; at Trandamere two enchanted auraks too):**
+  the dark wizard first (39 HP); at Trandamere, after him, the auraks one by one; Resist Fire, spread.
+- **The vampires 1.4:** TURN from both clerics in round 1 (712 HP of 1,004 gone), Delayed Blast on the vampire mages,
+  Protection from Evil, 10' Radius before the door (drain is a reload).
+- **The closet 0.5 (two liches):** TURN (the liches and spectres go: 418 HP) and a Fireball on each lich in round 1.
+- **The lair 0.9 (two beholders):** the beholders first (Delayed Blast; their rays are the fight), Neutralize Poison
+  ready for the spiders, the clerics behind.
+- **The dragons (death dragons 3.2, the gong 2.4, the way out 0.4):** the scroll of Protection from Dragon Breath, the
+  party spread, Resist Fire / Cold; Meteor Swarm on the first dragon in round 1 (one alone is 10.8). The way out's
+  five come only if you turn back from Grunschka's fight ("it's now or never"): **don't turn back.**
+- **"More draconians" 1.0** (the second wave after the mob): rest is not possible between the waves; Prayer before the
+  mob, the mages' blasts kept for the second wave.
+- **The greater otyughs 3.4 (`own` 2.5):** an optional chamber ("something moves in the gloom"); Bless and Prayer, the
+  front line only, the mages' blasts on the twelve.
+
+**Door saves (under 2) are not made yet:** the party is in Hulderfolk Wood and has never been to New Aurim, so a door
+save would mean playing the Player's next stretch in the lab. On the board to the Lead.
