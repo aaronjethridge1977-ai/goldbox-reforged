@@ -9,3 +9,7 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T02:41:30	player_547	darkqueen	wander	kristophan	BLACK ROGUE x8		1	won	6.7	auto	55	
 2026-12-24T03:04:11	player_548	darkqueen	wander	palace	AURAK DRACONIAN x2, BOZAK DRACONIAN x4, DARK WIZARD x1, SIVAK DRACONIAN x6		1	handback	3.3	auto	20	
 2026-12-24T03:04:39	player_548	darkqueen	set	palace		1.1	1	lost	3.3	hand		
+2026-12-24T03:25:07	player_549	darkqueen	set	palace		1.1	2	won	6.0	hand		
+2026-12-24T03:25:50	player_549	darkqueen	wander	palace	AURAK DRACONIAN x1		1	prompt	0.4	auto	2	
+2026-12-24T03:28:04	player_549	darkqueen	wander	palace	AURAK DRACONIAN x1		1	stalled	1.7	auto	19	
+2026-12-24T03:33:25	player_549	darkqueen	set	palace		70	1	won	4.0	hand		

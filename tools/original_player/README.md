@@ -14703,6 +14703,38 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 548 (2026-12-24): 'Vhlarr magnar!' won by hand on the second try; the clay-tablet aurak
+
+- **Run `player_549`, 03:07 - 03:35, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (restarted
+  by `./start.sh J` for the reload; 1860934 stopped). Slot I = `palace548_vhlarr_won` (the first ring 2,5 facing S,
+  level 2 of block 9; SIR 64, AXEL 63, BAND 29, BOO 56, LUNA 26, MOONSHINE 53: **rest before the next fight**).
+- Up the 99s and the stair 48 (27,25, Up, YES) to 5,8. Saved `palace548_ring1` (slot J). The rebels' ambush fired at
+  **3,8** this time (any 63 square while [00A6] = 1; *code* 19:8DFC -> 9336 -> [0125] 3 -> 20:8A6A, sets [00A6] 2): WAIT.
+  **The urchin seller** at 3,7 (event 58): bought an urchin, 50 steel (it rides on SIR; *code* 19:9269: the crypt's
+  steel gates "can only be opened from the inside": an urchin squeezes through; [00A5] counts down till it runs off).
+- **'Vhlarr magnar!' is room id 13** (1,5 / 2,5; *code* 19:9753, once: [0156] bit 64 -> [0125] 13 -> 20:A33B), not the
+  guard post. `dqw route 0 1 --avoid 1,5 --avoid 2,5`: NO ROUTE; the other stair (47, 4,12) is behind the door S of
+  2,11: **BASH needs [0412] >= 19** (*code* 19:A6C6, the door's [00C0] = 1): SIR (18(00)) "TO NO AVAIL"; no Knock. So
+  the fight is on the only way up. Door save `palace548_vhlarr` (slot J, 2,4 facing W).
+- **Try 1 (lost):** MOONSHINE first: Delayed Blast on the west knot (21,13): 3 sivaks, 2 bozaks dead, the aurak 14.
+  BOO's Silence on the wizard: "LOST AN IMAGE ... UNAFFECTED" (Mirror Image, a save). **The dark wizard's own Delayed
+  Blast: 97 (48 on a save) on LUNA, BOO, AXEL, MOONSHINE**: BOO DYING (bandaged), then bozaks' Magic Missiles put
+  MOONSHINE down, an aurak's lightning (18) killed LUNA. Reload (loss 1).
+- **Try 2 (won, nobody down):** MOONSHINE **POWER WORD STUN on the dark wizard: "IS STUNNED"** (no save shown) before
+  his turn; BOO Hold Person: the draconians aren't on the target bar (no TARGET: not persons), the wizard resisted;
+  LUNA's Delayed Blast on 21,13 (the west knot, 42 each); AXEL moved S and PgDn into the wizard: **"GETS ZAPPED" 24**
+  (a shield on him) and hit 12; BAND's and BOO's Dispel Magic on him: "IS AFFECTED". Then `dqf auto` (context line)
+  finished it: won 3.6 min, 6,135 XP each, 3 gems and 230 steel taken (a quarter staff, 30 darts left).
+- **Then the aurak at the clay tablet (20:A571, PR 70):** "IT IGNORES YOU ... ATTACK IT?" NO, yet "IT STOMPS THEM TO
+  POWDER, THEN ATTACKS": a fight anyway. `dqf auto` STALLED (its fighters didn't swing; magic missiles: no TARGET at
+  range 2); by hand `dqf aim "#7" --dry` then `dqf do t` hits; it went mad at 0 (back to 20) and exploded. Won.
+- Combat keys: a move is the arrow / `pgdn` (keypad 3) etc. from the member's menu (MOVE/ATTACK); moving into a foe
+  attacks. `dqf list` has no `turn:` line; `dqf map` has.
+- Fights logged (`dqfl`): set palace 1.1 (2 tries, won), set palace 70 (won). No difference from the original; no code
+  change.
+- Next: rest (the palace's safe square: cluebook "Palace" Resting; else save first), then up the stair 46 at 0,1 to
+  14,0 (the second ring).
+
 ## Player 547 (2026-12-24): into the palace; the escort and the rebels' ambush; 'Vhlarr magnar!' lost, reloaded
 
 - **Run `player_548`, 02:48 - 03:05, unattended; stopped at the context line.** DOSBox :96 **pid 1860934** (restarted by
