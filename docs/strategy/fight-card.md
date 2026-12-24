@@ -79,7 +79,7 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     skipping more quickly"; the only reason not to skip is if skipping could cause real problems): once the defeat
     report is written, the stuck fight is **passed by save edit** (its done flags set, foes gone, **and the XP the win
     gives each member added by edit**: Jeremy, 2026-12-21 21:52, "Replace the XP lost by a skip"; missed treasure
-    likewise by edit) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
+    likewise by edit; **where the fight's script goes on after COMBAT (rewards, questions, GIVE_EXP), pass it by a live edit instead: mark the foes dead in RAM in round 1 and let the game's own end of combat and script run** (Lead 2026-12-24, Player 581's G7)) and play goes on; the door save goes to `.lab\for-jeremy\` so Jeremy can play it himself. Keep trying **only if
     skipping would cause real problems later** (a unique item or story flag the edit can't give, XP the party will need):
     say which on the board; the Lead decides.
     **No third tries** (Jeremy 2026-12-23 13:56): two losses = pass by edit at once; the Lead grants no third try. **One loss is enough** for a fight we know this party can't win yet: beholders in the way, and save-or-die foes in contact at the start (Jeremy 2026-12-23 13:56). **Never stop mid-fight**: at the CONTEXT line finish the fight in progress, then save and wrap; start a set fight only in a run's first half (else save at the door for the next run).
