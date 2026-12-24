@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 563 (2026-12-24): P22 try 2 won the casters but lost SIR to the aurak's new form; passed by edit
+
+- **Run `player_564`, 08:16 - 08:50, unattended; stopped at the context line.** DOSBox :96 **pid 2879230** (`start.sh J`)
+  at **12,17 facing N (block 9)**, P22 passed. Slot **J = `palace564_p22_passed`**; slot I = `palace564_p22_buffed`
+  (the door with try 2's buffs on). Logs: `runs/player_564/p22_try2.log`, defeat report `runs/player_564/defeat_p22.md`.
+- **Swap in camp (*seen*):** CAST Hold Person / Snake Charm in camp -> "CAN'T BE CAST HERE... LOSE IT? YES", then
+  `dqc memorize BAND "RESIST FIRE*4"` / BOO x2 and `dqc rest` (6 minutes): Resist Fire on all seven (`campcast.py`).
+- **Try 2 (fresh planner, `plan_p22_try2.md`; same start as try 1):** BAND went first: **Dispel Magic on the wizard
+  stripped Iron Skin** (AXEL then hit for 12, and the wizard melee'd instead of casting); **MOONSHINE's Power Word Stun
+  landed before the wizard's turn**; LUNA's Delayed Blast on the E knot did 19 to each priest (halved) and **79 to the
+  aurak**. All four priests and the wizard dead by round 4 (Magic Missiles 28-29 a cast finish priests; **Silence
+  UNAFFECTED 4 of 4**). The auraks: Magic Missile and Flame Strike did nothing; at 0 HP each **"RISES IN A NEW FORM"**
+  (20 HP); the first exploded on nobody after ~3 rounds; the second followed us, free-attacked AXEL (95 -> 8) and BAND
+  (59 -> 3, BOO's Heal) and **zapped SIR 30-37 a turn at range until he died** while every member GUARDed in a loop:
+  a death = the try's loss (card 14, 17).
+- **Passed by edit (card 17):** from slot J's door save: byte 0x158 100 -> 228 ([0159] |128; stepping on 12,17 now
+  gives no fight), **RING OF FIRE RESISTANCE (232) to LUNA** (`dqitem.py give`), **+8,785 XP each** (500 + 58,000 / 7;
+  flat, no prime-requisite bonus). Door save for Jeremy: `.lab\for-jeremy\saves\dq-palace-trandamere\` (slot J).
+  fights.tsv: set palace, 2 tries, lost. Progress: `edit palace`.
+- **Next:** Hawkbluff (fight-plans section 7.1); BOO's plain MACE (item 14) still to drop. Both P20 and P22 behind us;
+  the progress log's edit lines: P22 is one skip (P20 was won), so no "two in a row" warning.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 562 (2026-12-24): P22 found (the fireplace, 12,17); try 1 lost to the wizard's instant Delayed Blast
 
 - **Run `player_563`, 08:00 - 08:13, unattended; stopped at the context line.** DOSBox :96 **pid 2808485** (`start.sh J`)
