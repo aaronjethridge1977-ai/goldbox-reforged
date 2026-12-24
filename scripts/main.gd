@@ -3866,6 +3866,14 @@ func _script_delay() -> float:
 	# (P104, main chat 107: Mendor's library's books, DOSBox).
 	var chars := _vm.delay_chars if _vm.state == EclVM.State.WAIT and not _vm._enc_waited else 0
 	var per := _char_seconds()
+	# Combat 220 (Death Knights, game.json delay_ms; DOSBox, lab combat220: the High Clerist's Tower's tour, a DELAY a
+	# step, 0.55 s apart at game speed 0 and 5; Talonius' Pools eclvm.pas EclDelay, read only: Delay(600)): the DELAY is
+	# a fixed pause; the text before it types at its own speed as below.
+	var fixed_ms: int = int(GameData.game().get("delay_ms", 0))
+	if fixed_ms > 0 and _vm.state == EclVM.State.WAIT and not _vm._enc_waited and not _vm.typing_wait:
+		if chars > 0:
+			_start_typing(chars, TEXT_SPEED * per)
+		return TEXT_SPEED * chars * per + fixed_ms / 1000.0
 	# P104 (Jeremy, 2026-11-23 07:33, QoL): the game speed never shortens a text's pause; text stays readable.
 	# A pause that holds a text up (its typing time, a DELAY after it, BOTH SIDES WAIT.) runs at TEXT_SPEED,
 	# whatever SETTINGS says; a DELAY with no text before it (a figure walking up) keeps the game speed.
