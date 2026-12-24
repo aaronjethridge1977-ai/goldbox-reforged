@@ -3397,6 +3397,10 @@ func _sync_position_to_vm(direction: int, keep_square: bool = false) -> void:
 	_vm.write_byte(EclVM.PARTY_X, _pos.x)
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
+	if bool(_kov_cfg().get("heading_is_facing", false)):
+		# Combat 222 (DOSBox lab combat222: the heading cell 4 after the tunnel's exit at 6,15 S; Talonius' Pools
+		# GDVars.mapState.facing, read only: one facing for the 3D walk and the map of the lands, doubled, 8-way).
+		_vm.write_byte(String(_kov_cfg().get("heading", "0")).hex_to_int(), direction * 2)
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
 	var kept := _square_kept and _vm.read_byte(EclVM.PARTY_X) == _pos.x and _vm.read_byte(EclVM.PARTY_Y) == _pos.y
 	# Main chat 225 (check 902, Combat Chat 129, DOSBox: 4.35's init puts the party at 10,1 by WRITE_MEM after a lost
@@ -6179,6 +6183,8 @@ func _kov_step(d: int) -> void:
 	if to.x < 0 or to.y < 0 or to.x > int(c.get("max_x", 37)) or to.y > int(c.get("max_y", 14)):
 		return
 	_vm.write_byte(String(c.get("heading", "0")).hex_to_int(), d * 2)
+	if bool(c.get("heading_is_facing", false)):
+		_facing = d as DungeonView.Dir     # the map's arrow turns the party (heading_is_facing)
 	_vm.write_byte(EclVM.MOVEMENT_BLOCK, 0)
 	_message.text = ""
 	_kov_from = to
@@ -6230,6 +6236,16 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 				_vm.text = ""
 				_vm.text_changed = true
 				_message.text = ""
+				var kc := _kov_cfg()
+				if bool(kc.get("escape_steps", false)) and _kov_from.x < 0:
+					# Combat 222 (DOSBox lab combat222: in move mode heading north at 6,6, Esc: MOVE ENCAMP and the party at
+					# 6,5, f/e0, e1; a second look, combat221 f/p50, p60: after the tunnel, heading south, the mark a row
+					# down; Talonius' Pools explore.pas MapMainMenu and ResolveMovement, read only: any extended key in move
+					# mode ends the map's menu loop, Esc too, and the caller's ResolveMovement takes the wilderness step at
+					# the facing). Ours only left move mode. The heading's diagonals (odd) aren't ours' steps: none taken.
+					var hd := _vm.read_byte(String(kc.get("heading", "0")).hex_to_int())
+					if hd % 2 == 0 and hd < 8:
+						_kov_step(hd / 2)
 			return true
 		if event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right"):
 			return false
