@@ -217,3 +217,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T12:06:18-05:00	player_572	darkqueen	set	hawkbluff	H24 chase: fight 4 won first try (none dead); fight 5 lost (entered hurt, no rest); reload slot I	2
 2026-12-24T12:33:13-05:00	player_573	darkqueen	won	H24	the generals again (Player 572): won try 1, none down; PWS stunned the dark wizard, DBF + 2 Fireballs, AXEL slew him; BOO Heal on AXEL before the end	3
 2026-12-24T12:57:44-05:00	player_574	darkqueen	fight	hawkbluff	chase fight 4 won first try, none down (two DBFs, BAND Heal x2, BOO Heal); DOSBox on its victory screen	3
+2026-12-24T13:40:09-05:00	player_575	darkqueen	set	hawkbluff	Trandamere's chase fight 5 won first try, nobody dead (SIR, BAND at 0); boots taken; save G hawk575_chase_done	4
+2026-12-24T13:40:09-05:00	player_575	darkqueen	wander	hawkbluff	camp at 21,9 after the chase interrupted ('SLAY THEM! THEN SEARCH FOR THE BOOK!': 3 Thenol priests, 24 zombies): lost (Slay Living x3), reloaded G	4

@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 574 (2026-12-24): Trandamere's chase fight 5 won first try, nobody dead; the boots; camping at 21,9 is not safe
+
+- **Run `player_575`, 13:00 - 13:41, unattended; wrapped at the context line.** Plan `runs/player_575/plan_f5.md`
+  (fresh look at the real start: SIR on the field, BOO at 29,13 in contact). Log `runs/player_575/f5.log`.
+- **Fight 5:** LUNA FIREBALL on 24,10 (aurak 36 -> 5, shaman K -> 5, four bakali -> 3, warlords hurt). MOONSHINE's
+  FIREBALL: empty 31,10 gave no TARGET; aimed on R's far square 33,12 (19 each to three). **BOO's step out of contact
+  drew 34 in free blows, and Escape after the step undid the move** (she stayed at 29,13); DONE (`d`) after a move
+  keeps the menu with CAST (BAND, later). BOO's Cure Critical (1 left, not 2) and two Cure Serious on herself. **LUNA's
+  METEOR SWARM at 22,8 from 28,14: its four blasts fell along the line between, and SIR on 27,13 took all four
+  (104 -> 0, DYING; BOO bandaged him); BAND took one.** Hold Monsters asks 4 targets: MOONSHINE's held a shaman and a
+  warlord, then R, H and thenol C; LUNA's two all saved. BAND Prayer, Hold Person (thenol D held; it asks 3 targets).
+  LUNA Stinking Cloud: 30,11 out of reach, 30,12 fine. MOONSHINE's 2nd Fireball at 21,12 killed warlord N. The rest by
+  `dqf auto --stop 0.1` (hand-backs on "SLAYS HELPLESS" texts: rerun). Won: 15,468 XP each; Trandamere's teleport
+  blast 2 each; 39,040 XP each and **the BOOTS** (OVERLOADED twice before a member took them; jewellery 87, gems 12 left).
+- **Save G `saves/hawk575_chase_done`** (block 12, 21,9 N, 6:37 AM): SIR 0, AXEL 42, BAND 0, BOO 57, LUNA 40, MOONSHINE
+  44, GRUNSCHKA 95 (SIR, BAND unconscious).
+- **A FIX at 21,9 was interrupted at once:** "SLAY THEM! THEN SEARCH FOR THE BOOK!": 3 Thenol priests (Slay Living,
+  Blade Barrier, Hold Person, Silence, Dispel) and 24 zombies. `dqf auto` lost it (AXEL, LUNA dead, BOO gone): reloaded
+  G. Area 46 has no row in dqrest.json. **DOSBox :96 pid 3716166 on save G.** Next: no camp here; walk on (kitchen 11)
+  and cure SIR and BAND out of camp, or find a safe square first.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 573 (2026-12-24): the generals' treasure; chase fight 4 won first try, none down; DOSBox left on its victory screen
 
 - **Run `player_574`, 12:37 - 12:58, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
