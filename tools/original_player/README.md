@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 586 (2026-12-24): rested, Bai'or to the Glade, the dragons' flight to Aldinanachru
+
+- **Run `player_587`, 17:35 - 17:54, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
+  (same) in **Aldinanachru, GEO 16 at 18,7, at Captain Daenor's first choice** (COMMENT ON HIS SICKLY CONDITION / ASK
+  HOW HE'S BEEN / SIT HIM DOWN; mid-dialogue, so no save). Slots: **D `over587_lava`** (the overland beside the
+  citadel, full HP and spells: the reload point), **C `over587_baior`** (the overland outside Bai'or), **B
+  `baior587_rested`** (7,10, full). A, E-J kept.
+- **Rest (*seen*):** street to 6,10, E: the secret door locked again, FORCE, AXEL opens it; FIX 1, REST 11 h, nothing.
+- **Gear (*seen*):** AXEL unready the lance, READY LONG SWORD +4 and SHIELD +2 (AC -4 -> -7, 1D8+10). **GRUNSCHKA had
+  no weapon readied** (VIEW: DAMAGE 1D2+4): READY BATTLE AXE +3 (1D8+7). **The Battle Axe is two-handed in DQK**
+  ("YOUR HANDS ARE FULL!" for the Silver Shield, with and without her bolts readied): the shield stays in her pack.
+  AXEL's SCROLL = **SCROLL OF PROT DRAGON BREATH** (dqitem, item 249): kept for 7.7. No shop: 80 arrows in hand (the
+  take rule: ammunition only when out). The Wand of Ice Storm stays with BOO (both mages at 16 items).
+- **Out of Bai'or (*code* block 35 84FA, *seen*):** event 1 on the edges (no bit 7: `dqg 15 X Y` shows it; e.g. 16,21):
+  "DO YOU LEAVE BAI'OR?" YES. Overland: **Home (NW) x3**: the fisherman's boat (YES), the marsh, then "THE BLACKWATER
+  GLADE. DO YOU ENTER?" YES -> block 14, 3,13 E. `dqw go 12 16`, no wanderer.
+- **Clematra (*code* block 33 9390-9B0A, *seen*):** "WELCOMES YOU BACK", Baldranous and Tremor destroyed the Thenolians;
+  **Baldric arrives with a gift: SILVER SHIELD (+3, item 200)** (GRUNSCHKA took it); **TELL HIM ABOUT THE DRACONIANS'
+  PLAN? YES**; "AGREE TO TAKE THE FLIGHT?" YES (NO: "rest first, come back soon").
+- **The landing (*seen*):** "THIS IS AS CLOSE TO THE GNOME KINGDOM AS WE DRAGONS SHOULD GO", "WORD WILL BE SENT", then
+  **"WILL YOU REMOVE YOUR THENOL ARMY UNIFORMS?" YES: "YOU DISCARD THE THENOL ARMY UNIFORMS"** (chosen by the north's
+  minotaurs; the script wasn't found: `glbecl.py dis` fails on ECL.GLB block 11 and 47+). Overland: Right (E) = the
+  column, armoured gnomes: **IDENTIFY YOURSELVES**, then **'WE ARE THE DIGNITARIES'** ("WHY DIDN'T YOU SAY SO?
+  WELCOME!"); a kender at the gate (journal 61), the lift to the palace, the gnomes' balloon, Daenor.
+- `dql`'s text misses the cyan (spoken) lines: read the picture there. No difference from the original; no code change.
+
 ## Player 585 (2026-12-24): B12 the dragons won on the 1st try; Firebreath met
 
 - **Run `player_586`, 16:47 - 17:33, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
