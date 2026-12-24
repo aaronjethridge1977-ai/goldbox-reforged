@@ -297,6 +297,48 @@ it). (2) After the original's save the camp asks QUIT TO DOS YES NO with NO lit:
 lesson; ours' camp SAVE not compared there). (3) The bazaar's alarm (0x4C08 1, 'AT LEFT THE FABRIC WALL IS SLASHED
 OPEN.' in the lanes) and the way south after the kidnappers: the next step.
 
+**The way south, the note, the bazaar centre; Esc in move mode, still pictures, MEMORIZE (Combat 217, lab combat217;
+the original on :90, a new original save B (two versions: dkgameB 3,15 after the note and FIXes, dkgameB2 5,6 at
+14:05), the old B in combat217/bak; ours on dkgameB / dkgameB2 with `dkwinF.sh`):** **The kidnappers' trail** is
+ECL1.32's table of slashed walls (0x9D22-0x9DC3, one row per x, `ON_GOTO [C04B]` with x 0 at the last row 0x9DB7, a
+direction per y, 4 for none): the slashes are pairs ((1,4) S / (1,5) N, (2,5) E / (3,5) W, ...); the step script
+(0x96BA) prints AHEAD / AT LEFT / AT RIGHT THE FABRIC WALL IS SLASHED OPEN. for the square's slash unless it is
+behind. **The events by the square's value v** (`ON_GOTO [7F79]` at 0x8334, 0-based): by day (0x4BFD 11, set from the
+hour by 0x9AEA: below 14) v as it is (v 1 as 12); from 14:00 (0x4BFD 8) v below 17 one on, so 6,6's v 12 is the bazaar
+centre (0x8822) only from 14:00 and a shop by day (0x87CD; with 0x4C0D set, the vandals). **Walked and compared**
+(slot A, 2,3 E, to 1,4 and through the slash, cutting south through four stalls (CUT THROUGH? YES) to 3,15): v 32's
+0x9678 with 0x4C4C 1 and y 15: A PASSING WOMAN DROPS A NOTE. YOU PICK IT UP., JOURNAL ENTRY 58, MEET THE KIDNAPPERS
+IN THE BAZAAR TONIGHT. (0x4C4C 2, read in the original's bank): 33 frames equal outside ours' mini-map (QoL).
+**FIX at 3,15** (v 32: no interruption): 14:27 -> 00:42 again, the HP by the dice. **The bazaar gate** (5,13, wall 5)
+by day: KNIGHTS GUARD THE BAZAAR GATE., then with the alarm on 'SEEMS THE KIDNAPPERS GOT AWAY. SORRY.' and THE BAZAAR
+IS BACK TO NORMAL. (0x4C08 0); from 14:00 with the alarm on THE GATE IS LOCKED.; a stall cut by day sets 0x4C0D
+('VANDALS! THIEVES!' at the stalls after). Rest inside the bazaar: 'GO TO AN INN!' every 25-75 minutes (seen eight
+times); the clock was poked to 14:05 (0x4BC7-0x4BC9) and the state saved as B, so both start alike. **From B** (5,6
+N, 14:05): E to 6,6, THE BAZAAR CENTER. WAIT HERE? YES, TIME PASSES... (20:06), OUT OF THE GLOOM SAIL BLUE DRAGONS...
+AND A RED DRAGON HOLDING A MAN. (the sprite), PICTURE 5 and RUN LISTEN ATTACK; LISTEN: THE MERCHANT SPEAKS, GIVE HIM
+THE SLEEPSTONE? YES: HE TAKES THE STONE., PICTURE 24, A MOCKING LAUGH! 'YOU SHALL NOT TELL! GET THE STONE!', VEXED, THE
+MERCHANT SAYS, 'CROOK! VIN...' AND VANISHES!, EVIL ATTACKS. and the fight: every page equal after two fixes. **Two
+fixes:** (1) **Esc leaves move mode** (game.json move_escape_leaves; f/n0, f/t0 twice; Pools explore.pas MapMainMenu,
+read only: "until Exit or Escape"; Silver's MenuHorizontal makes Esc no key, so Silver keeps it): ours stayed in
+EXIT. (2) **A PIC's frames turn only with the save's animation bit** (menus animation_from_save): the original held
+PIC 5 and PIC 24 on their first frame through every shot (f/W0, W10, X10, X20, Z10, Z20, ZB0, ZC0; frames of 0.2-0.4 s);
+its DS:0x8C54 (animation) and 0x8C52 (pictures) are 0, loaded from the save's cell 0x4BFF (pictures x 2 + animation)
+by the code at linear 0x2A6A5 (`les di,[8C2D]; mov al,es:[di+FF]; shr ax,1; mov [8C52],al` and `and al,1; mov
+[8C54],al`, as Silver Blades' saveload.pas); the picture loader tests 0x8C54 (0x410CD); only the new game's init
+(GAME.OVR 0x1B5F1) sets both to 1, and DKK's ALTER has no PICS. Ours turned the frames (Pool's menu rule); now frame 0
+(ours' load already reads the cell: ours' PICS_CELL 0x49FF is game 0x4BFF). The camp picture is still in both.
+**Open:** the fight's opening (the first member: AXEL there, MOONSHINE here, the initiative's dice; the field's camera
+and the foes' places differ, as the patrol fight's), the dragons' branch (NO: three dragons) not taken; the original's fight run by QUICK ended on the start menu (the pages between not kept: not compared).
+**Camp MEMORIZE now opens** (party_member.gd slots / top_level from the .WIZ: spells_file slot_lists [0, 3]): from slot
+F BAND AIDA's list equals f/R0 (216) outside (a) **the SPECIAL group** (the original's list starts SPECIAL / BLESS and
+the box adds '   SPECIAL : 1': the gods' special spells, unbuilt for Champions too: open), (b) the title name's colour
+(SIR LOIN's cyan as ours, BAND AIDA's magenta: two samples don't give the rule) and the moons. Fixed with it: the title
+SPELLS IN GRIMOIRE (GAME.OVR 0x26982), the box from row 18 with START.EXE's twelve-character labels (0xE466 '
+Cleric :', 0xE47A '     Druid :', 0xE48E '   Special :', 0xE4A2 'Magic-User :', 0xE4B6 'Bonus      :'), no name or
+CAN MEMORIZE:, and CHOOSE SPELL:MEMORIZE (the menu at column 13). START.EXE also has '<name> cannot memorize any
+spells' (0xE4CA; ours' fighter gets nothing, not seen in DKK). **Still open:** the lit member at Kalaman's PRESS (not
+taken this run).
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
