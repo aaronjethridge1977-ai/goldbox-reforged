@@ -4095,6 +4095,11 @@ func _after_vm() -> void:
 		EclVM.State.ERROR:
 			_message.text += "\n[script error: %s]" % _vm.error
 	if _vm.state in [EclVM.State.DONE, EclVM.State.IDLE, EclVM.State.ERROR]:
+		if _rest_script and _rest_redraw:
+			_vm.text = ""
+			_vm.white_from = -1
+			_message.text = ""
+		_rest_redraw = false
 		_rest_script = false
 		if _deferred_then_arrive:
 			# A LOOK with the arrival pending: the square's event, then the arrival (GAME.OVR 0x4156-0x4161),
@@ -4649,6 +4654,20 @@ func _on_rest_interrupted() -> void:
 	if _vm.ecl != null:
 		_vm.clear_output()
 		_rest_script = true
+		# Death Knights (game.json camp_rest interrupt_redraws; Combat 219, DOSBox lab combat219 f/u2-u5: the dream
+		# merchant's PICTURE 93, PROGRAM 9, REST; the nightmare's lines over the 3D view at 9,14 W, and after JOURNAL
+		# ENTRY 7's key and EXIT the box empty; Talonius' Pools eclvm.pas EnterCamp, read only: an interrupted rest
+		# redraws the non-combat interface before entry 4 and the map view after it). Ours kept the merchant and the
+		# journal's line.
+		_rest_redraw = bool(GameData.game().get("camp_rest", {}).get("interrupt_redraws", false))
+		if _rest_redraw:
+			_event_image = null
+			_vm.sprite_id = -1
+			# The view where the cells put the party (the merchant's ADD 1 to C04B before PROGRAM 9: 9,14, not 8,14).
+			_pos = Vector2i(_vm.read_byte(EclVM.PARTY_X) & 15, _vm.read_byte(EclVM.PARTY_Y) & 15)
+			_facing = (_vm.read_byte(EclVM.PARTY_DIR) & 3) as DungeonView.Dir
+			_synced = Vector3i(_pos.x, _pos.y, int(_facing))
+			_stale_view = []
 		_vm.start(3)
 		_after_vm()
 	_show()
@@ -4921,6 +4940,7 @@ var _look_flag_after := -1     # a LOOK's script is running: 0x6DCA's value for 
 ## Q26 (Jeremy, (a)): a NEW_ECL from the rest-interrupted script loads the block and stops; the arrival
 ## (init, on-move, event) waits for the next step or LOOK (GAME.OVR 0x3B19 returns without testing 0x442F).
 var _rest_script := false        # the running script started from an interrupted rest
+var _rest_redraw := false        # ... and its end clears the box (camp_rest interrupt_redraws)
 var _deferred_arrival := false   # 0x442F still set: the loaded block's arrival hasn't run
 var _deferred_prev_block := -1   # the block left (its menu mode is 0x49F9's at the arrival)
 var _deferred_then_arrive := false   # a LOOK's event is running: the arrival follows it
