@@ -14703,6 +14703,36 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 541 (2026-12-24): Hulderfolk Wood done: the leaf riddle, the King's reward, the month asleep, Elea's errand, out
+
+- **Run `player_542` (lab folder `runs/player_542`; the post said 541), 00:37 - 00:52, unattended.** Slot I =
+  `hulder541_ready` (the overland at 3,9, camp menu; all full HP). DOSBox :96 restarted by `start.sh J`: **pid 1467669**.
+- **The errand is ECL 28 (file block 15)**, not 27: the King's speech ends with NEW_ECL 28 (27's 9717). Its step dispatch
+  is at 8322 (id 1 -> 835F the King, id 8 -> 903F the Mother of Trees, ids 2-7 -> 8E9D the tables, 9/10 -> 9AC6 Elea).
+- **The leaf riddle goes in three visits** (*code* 903F-95A6 and 835F-8929; *seen*): (1) first visit: no menu, only
+  "BEGIN COUNTING THE LEAVES?" YES: Tass refuses to help, the count runs (it prints numbers for about a minute): 14040
+  (14259 less a random 50-249). (2) The King (GEBENE again): YES, type 14040: "THE MOTHER OF TREES IS HEALTHY", then the
+  Queen's point of order: "LEAVES HAVE FALLEN ... COUNT AGAIN" ([009D] bit 4 set). (3) Back at the tree: "BEGIN
+  COUNTING?" **NO**: Tass: "LET'S PULL THEM ALL OFF!", "PULL THE LEAVES OFF?" YES: bare but one leaf ([0145] = 1).
+  The King: YES, **1**: "YOU ARE CORRECT!", GIVE_EXP 1, 500. (Elea's path at the tree needs the CUT / BURN / PLUCK /
+  LEAF COUNT menu, which only shows after bit 32; not taken; never cut or burn: 9878 is DAMAGE to all, then death.)
+- **The reward**: knapsack of food; treasure POTION, 10 ARROWS x2 (they stack to 20), COMPOSITE LONG BOW, ELFIN CHAIN:
+  **SIR and AXEL hold 16 items: TAKE silent**; **Down on the treasure menu selects the next member** (End and PgDn did
+  nothing; VIEW shows who): all five to BAND. The ring (WHO: BAND, [0072] = 1, a flag, not an item), the Iron Dragon
+  Scale (WHO: SIR; [0073] = 1, the holder's name in [022E]; Tass refuses it). "WEFBENE".
+- **The month** (*seen* + *code* 80D6): after the scale, the camp for `dqc save` ran the rest handler ([0073] = 1 ->
+  [00FB] = 1), so the **first step** gave "SOMETHING IS TERRIBLY WRONG ... TASSLEHOFF IS NO LONGER WITH YOU ... SLEPT FOR
+  OVER A MONTH" (Tass removed, scripted). The feast table (8E9D) only refills HP and feeds (A1F3): not needed.
+- **Elea** at 7,6 (id 10): her mother's story; "WILL YOU DO THIS THING FOR ME?" (to BAND) **YES** ([00BE] bit 2); she
+  leads the party out; NEW_ECL 5: the overland at 3,9. **The tunnel (1) never showed: Elea's passage is the way out.**
+- **Card 11**: `dqsheet fix` I -> J (4 identified: POTION OF SPEED, ARROW +4 x20, COMPOSITE LONG BOW +4, ELFIN CHAIN +4),
+  `start.sh J`, `dqsheet ready`: BAND unready PLATE MAIL +1, READY ELFIN CHAIN +4 (VIEW AC -5 -> -6). Saved I. Brief:
+  gate clear; levels waiting 3 (BAND cleric 16, BOO cleric 16, MOONSHINE mage 15). The bow +4 stays with BAND (the two
+  fighters are full).
+- Saves `hulder541_counted`, `_queen`, `_plucked`, `_reward`, `_month`, `_out`, `_ready`. No fights. No difference from
+  the original; no code change.
+- Next: train (three levels waiting), then New Aurim (cluebook "New Aurim"); Rematch takes its door saves from ours (a).
+
 ## Player 540 (2026-12-24): Hulderfolk Wood: the five words, the banquet, the Queen's ritual passed; the King's errand
 
 - **Run `player_540`, 00:14 - 00:35, unattended; stopped at the context line** (saved, walking, not in a fight; slot I =
