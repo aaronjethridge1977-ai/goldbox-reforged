@@ -1667,3 +1667,6 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - (DQK) Enchanted bozaks take no Fireball or Magic Missile, and zap whoever hits them in melee (24-34 a hit): only fighters with full HP, the cleric curing behind. *seen* (Player 553, palace patrol 18,25)
 - (DQK) Enchanted bozaks ignore Hold Monsters too, but a cleric's Dispel Magic on one (IS AFFECTED) ends its zap: dispel each first, then all the fighters hit it; keep the weak off its square when it dies (it explodes on the adjacent, 13-21). *seen* (Player 554, palace patrol 16,25)
 - (Gold Box) A caster damaged earlier in the round has no CAST on the bar that round (the spell can't be started): after a surprise volley, the unhurt casters act first. *seen* (Player 554, palace patrol 16,25)
+- (DQK) A plain aurak killed goes mad (20 HP again), killed again it rises in a new form that weapons can't hurt and that zaps the adjacent: keep the weak off it, and Death Spell doesn't kill auraks. *seen* (Player 555, the corruption gathering)
+- (DQK) Ice Storm hurts enchanted baaz and enchanted bozaks (19 each) where Fireball and Magic Missile don't. *seen* (Player 555, the corruption gathering)
+- (Gold Box) A scroll must be readied before USE casts from it in camp; the target cursor starts on the caster. *seen* (Player 555, BOO's Heal scroll)

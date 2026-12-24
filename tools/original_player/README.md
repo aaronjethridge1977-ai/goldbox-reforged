@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 555 (2026-12-24): the corruption gathering won by hand, both waves, first try
+
+- **Run `player_556`, 05:52 - 06:16, unattended; stopped at the context line.** DOSBox :96 restarted by `start.sh I`
+  (the new pid in `~/gbr/player_lab/dq/run/dq.pid`). Slot I = **`palace555_gathering_healed`** (block 9, 8,21 facing
+  E, in camp; [015A] byte 345 = **92**, [015B] 10, [015C] byte 347 = **3** (was 2)). Lab saves `palace555_gathering_won`,
+  `_gathering_healed`.
+- **The gathering (7,21):** text pages, then ATTACK / WAIT / LEAVE; ATTACK: "the draconians are alerted". **Wave 1
+  (21:87FE: 6 bozaks, 3 sivaks, 2 auraks, all plain) won**: MOONSHINE's Fireball on 34,13 killed 5 bozaks and 3
+  sivaks; LUNA's Death Spell killed a bozak, **not the aurak**; **a plain aurak killed GOES MAD (back to 20 HP), killed
+  again RISES IN A NEW FORM (20 HP): weapons hit it for 0, and it zaps the adjacent (AXEL 9)**; auto finished (3,822 XP).
+  **Wave 2 (21:8893: 4 bozaks, 2 sivaks, 2 enchanted baaz, an enchanted bozak, 2 enchanted kapaks) won**: LUNA's
+  Fireball killed the bozaks; **MOONSHINE's Ice Storm hurt the enchanted baaz and the enchanted bozak (19 each)**;
+  BAND's Dispel Magic on the enchanted bozak IS AFFECTED, then melee with no zap; its blast 18 on SIR, AXEL, BOO
+  (7,021 XP). Nobody down. Then "the remaining draconians form a protective line in front of the clerics, at the
+  eastern end of the hall" (the eggs fight, 19:A413, PR 0.7, is next).
+- **BOO carries cleric scrolls**: a scroll must be READIED before USE in camp; its Heal landed on BAND (the target
+  list's cursor starts on the caster, not on SIR). Left: a Potion of Extra Healing (BOO), the Restoration scrolls.
+  Party after: SIR 35/125, AXEL 78, BAND 93, BOO 31, LUNA 42, MOONSHINE 38, GRUNSCHKA 40/134.
+- No difference from the original; no code change. Next: BOO drinks the potion; then the eggs by hand.
+
 ## Player 554 (2026-12-24): patrol 3 won (Dispel Magic ends the bozaks' zap), patrol 4 won; at the gathering's door
 
 - **Run `player_555`, 05:21 - 05:52, unattended; stopped at the context line.** DOSBox :96 **pid 2324017** (dq.conf).
