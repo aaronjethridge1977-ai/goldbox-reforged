@@ -130,3 +130,34 @@ party gate** (fix, ready, waive, brief, gate; fight.py refuses with exit 7 while
 rewritten on ITEMS.DAT's slots, hands and class masks and the AC seen on VIEW): `../README.md`, "The party gate". The record's
 offsets past dqitem's 104 bytes (XP, coins, abilities, HP, saves, levels per class, memorized ids at +206, the
 known-spell bits at +343, 60 - THAC0 at +397, 60 - AC at +398) are in its docstring, each marked seen or record.
+
+**Fewer random fights, fought quickly (Coach 41, 2026-12-23; Jeremy 21:29; card 18-19; checked in coach3 on :94 from
+Player 529's `tombs529_fixed` at 17,26).**
+- `fight.py auto [--quick] [--fb 3] [--heal 0.33] [--stop 0.25] [--max S] [--log F] [--area TEXT] [--no-record]`: a
+  wandering fight from any member's turn to its end with no model turns. Fighters (and the thief) attack the nearest
+  foe; out of reach or out of sight they walk in by a shortest path round the combatants and the walls met so far (a
+  refused step marks its square; the arena holds no walls), and once a step is taken the attack is a move into the foe
+  (MOVE/ATTACK: AXEL's Left into a disir hit twice); a kill by a move leaves moves: DONE (`d`, seen). The diagonals are
+  the keypad's (kp7 kp9 kp1 kp3: keys.py has no PageUp; Home / End pick a character). Mages: FIREBALL on 3+ foes clear
+  of the party (no member within dx²+dy² ≤ 40 when cast: it is delayed and **its aim can't be cancelled**, EXIT brings
+  it straight back; aimed at the best square with no member within 10, else on and round the foes, else hand back);
+  else MAGIC MISSILE on the nearest; else their weapon; else GUARD (END when the bar has no GUARD: SELIAS). Clerics:
+  the best CURE they hold on a member under 1/3 in reach. **Hand back (exit 8)** when a member drops under 1/4, goes
+  down or dies, loses a level, gains an effect (auto casts no buffs: a foe put it there), or a text names a member
+  DRAINED, PARALYZED, HELD, HELPLESS, PETRIFIED, CHARMED, SLAIN or KILLED; exit 3 a prompt with foes left or **STALLED**
+  (three rounds, no HP change: walk in by hand); 0 won (CONTINUE BATTLE? answered NO when no member is DYING: THE PARTY
+  HAS WON is left on screen). No party gate (a wanderer comes unprepared; the gate is the set fight's door). Spells in
+  memory are record +206 ids **below 128**: +128 marks a spell cast and waiting to be memorized again (LUNA's MAGIC
+  MISSILES read 143). HP now is one byte: above max it is negative (AXEL's 130 read -126 before).
+  **Seen:** QUICK (the game's) in a spider + disir wanderer: fighters hit, the mages' and clerics' turns did nothing,
+  BAND went DYING at 79 s; SPACE takes control back at the next member's turn. A mummy slew a held SIR (123 -> 0, "SLAYS
+  HELPLESS ... WITH ONE CRUEL BLOW") with no text before it: hence the effect stop.
+- `dqcamp.py rest | fix` **save first** (slot I or `--slot S`, `--name N`; `--no-save`) and read the area's rest
+  variable from that save against `dqrest.json`: off a safe square, **REST REFUSED, exit 7**; `--unsafe "REASON"` only
+  where no square is safe (card 18). The Tombs (ECL 43 and 42, both GEO block 11): the on-rest code tests [00AF]
+  (0: chance 1 in a 255 period; 1: 25 / 48 in ECL 43, 50 / 24 in ECL 42); the on-move events set it by the square's
+  region. Every interrupted Tombs camp of Players 527-529 had 1 (17,26, 24,25); the whole rests had 0 (24,1 ECL 43;
+  3,17 and 8,26 ECL 42). The area is save byte 0x15 (script variable [0016], written by the area's on-init).
+- `dqfights.py add set|wander AREA [--pr X --tries N --result R --min M]` / `sum`: one line a fight in
+  `$DQ_LAB/fights.tsv` (auto writes its own); `wanderkpi.py 521-536`: the KPI from the Player logs (a camp call whose
+  rest broke, to THE PARTY HAS WON or a reload): before this, 6 camp wanderers in 6.8 h (0.88 an hour, 9.3 min each).

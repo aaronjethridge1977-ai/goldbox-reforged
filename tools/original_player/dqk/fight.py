@@ -46,6 +46,15 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 HP from memory every grab, so a hit is logged even when its text is missed.
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
+  fight.py auto [--quick] [--fb N] [--heal F] [--stop F] [--max S] [--log FILE] [--area TEXT] [--no-record] [--keep]
+                                a wandering fight to its end with no model turns (Coach 41; card 19): fighters on the
+                                nearest foe (walking in round walls met), mages FIREBALL on N (3) foes clear of the
+                                party else MAGIC MISSILE, clerics cure a member under F (1/3) in reach. Exit 0 won
+                                (CONTINUE BATTLE? NO unless a member is DYING, or --keep), 8 HAND BACK (a member under
+                                --stop (1/4), down, dead, drained, a new effect, a text: HELD, PARALYZED...), 3 a prompt
+                                or STALLED, 4 timeout (--max, 1200 s), 2 not in a fight. --quick: the game's QUICK for
+                                every member, SPACE back at the stop line. Writes a line to fights.tsv (dqfights.py).
+                                No party gate (a wanderer comes unprepared). README "Fewer random fights".
   THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
   leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
   Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
@@ -84,7 +93,7 @@ from the program's PSP (MCB named DQK), so they don't depend on the DOS setup):
   moves; L42: PSP+0x4232E for AIM and for a spell's aim; a copy of x at PSP+0x42305 moves too, its y byte not: the
   last candidate is taken).
 """
-import os, struct, subprocess, sys, time
+import os, re, struct, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dqtext
 
@@ -173,7 +182,9 @@ class Who:
 		b = m.rd(rec, 414); n = b[104:]
 		self.name = n[:16].split(b'\0')[0].decode('latin-1').upper().strip()
 		self.hpmax = n[0x21]; self.status = b[100]; self.up = n[0x123]; self.side = n[0x124]
-		self.ac = 60 - n[0x126]; self.hp = struct.unpack_from('<b', n, 0x130)[0]
+		# HP now is one byte: above max it is negative (a member below 0); AXEL's 130 of 130 is 130 (Coach 41: it read -126)
+		self.ac = 60 - n[0x126]; self.hp = n[0x130] if n[0x130] <= self.hpmax else n[0x130] - 256
+		self.cls = b[90]; self.lv_cleric = b[165]; self.lv_mage = b[170]; self.levels = bytes(b[160:176]) + bytes([b[145]])
 		x, y, i, z = struct.unpack_from('<hhBB', m.rd(m.psp + SLOTS + 6 * k, 6))
 		self.x, self.y, self.size = x, y, z
 		self.eff_ptr = struct.unpack_from('<HH', b, 4)
@@ -192,6 +203,15 @@ class Who:
 	def st(self):
 		return STATUS.get(self.status, '?%d' % self.status).split(' ')[0]
 
+	def memorized(self, m):
+		"""The spells in memory that can be cast, as names (record +206: ids, 0 ends; dqitem's names, upper case)."""
+		import dqitem
+		b = m.rd(self.rec + 206, 80); out = []
+		for x in b:
+			if not x: break
+			if x < 128: out.append(dqitem.spell(x).upper())	# +128: cast, to be memorized again (coach3: LUNA's MMs 143)
+		return out
+
 
 def combatants(m):
 	out = []
@@ -199,6 +219,9 @@ def combatants(m):
 		rec = m.far(m.psp + PTRS + 4 * k)
 		if not rec: break
 		w = Who(m, k, rec)
+		if k > 6 and w.side > 1 and w.status:	# an NPC member off the field (SELIAS unconscious: side 128) before the
+			nxt = m.far(m.psp + PTRS + 4 * (k + 1))	# foes: go on when the next holds a foe (Player 528's lab fix)
+			if nxt and Who(m, k + 1, nxt).side == 1: out.append(w); continue
 		if k > 6 and (w.side > 1 or not w.size and not w.status): break	# a stale entry from an older fight
 		out.append(w)
 	return out
@@ -340,6 +363,7 @@ def pick(m, spec, cur, me=None):
 	return best[2], best[3]
 
 
+TEXTS = []	# every line a watch logged (auto reads them for the stops the HP doesn't show)
 STOP = None	# how the last watch ended: ('member' | 'spell' | 'prompt', the panel's name)
 ME = None	# the member whose turn it is, read from the menu before AIM or CAST opens (the panel then shows targets)
 
@@ -384,11 +408,12 @@ def cmd_aim(m, a):
 
 
 def light_row(want, y0):
-	"""Press Down until the lit row (cyan ink) at y0 or below holds WANT; the row's text, or None after 30 tries."""
-	for n in range(30):
+	"""Press Down until the lit row (cyan ink) at y0 or below holds WANT; the row's text, or None after 60 tries."""
+	# the row's name first (FIREBALL must not take DELAYED BLAST FIREBALL: Player 528), then any part of it
+	for n in range(60):
 		t = text(); rows = [(y, s.strip(), r) for y, s, r in t if y0 <= y < 176]
 		lit = [s for y, s, r in rows if any(x[2] == 0x55FFFF for x in r)]
-		if lit and want in lit[0]: return lit[0]
+		if lit and (lit[0].lstrip('*+ ').startswith(want) if n < 30 else want in lit[0]): return lit[0]
 		keys('Down', 'wait=0.25')
 	return None
 
@@ -509,8 +534,9 @@ def cmd_do(m, a):
 	return cmd_watch(m, a, snap)
 
 
-def cmd_watch(m, a, snap=None):
+def cmd_watch(m, a, snap=None, until=None, moves=False):
 	global STOP
+	pbar_held = None
 	STOP = None
 	maxs = float(a[a.index('--max') + 1]) if '--max' in a else 120.0
 	logf = a[a.index('--log') + 1] if '--log' in a else None
@@ -519,6 +545,7 @@ def cmd_watch(m, a, snap=None):
 	t0 = time.time()
 
 	def out(s):
+		TEXTS.append(s)
 		line = '%6.2f %s' % (time.time() - t0, s)
 		if not quiet:
 			try: print(line, flush=True)
@@ -540,6 +567,9 @@ def cmd_watch(m, a, snap=None):
 				if now[2] != was[2] and not now[2]: ch.append('off the field')
 				out('  [mem] #%d %s: %s' % (w.id, w.name, '; '.join(ch)))
 			before[w.id] = now
+		if until:
+			why = until()
+			if why: out('stop: %s' % why); code = 9; STOP = ('until', why); break
 		act = actor(m)
 		if act and act.id != last_act:
 			out('turn: #%d %s (HP %d)' % (act.id, act.name, act.hp)); last_act = act.id; last_bar = None
@@ -560,11 +590,16 @@ def cmd_watch(m, a, snap=None):
 			pbar = bar
 			if 'AIM USE' in bar:
 				out('member: %s (%s)' % (who, bar)); code = 0; STOP = ('member', who); break
-			if 'SPELL:' in bar and ('NEXT' in bar or 'MANUAL' in bar):	# a delayed spell asks its target
+			if moves and bar.startswith('MOVE/ATTACK') and bar == pbar_held and act and act.side == PARTY_SIDE:	# left mid-move (auto)
+				out('member: %s, mid-move (%s)' % (who, bar)); code = 0; STOP = ('move', who); break
+			pbar_held = bar
+			if 'SPELL:' in bar and ('NEXT' in bar or 'MANUAL' in bar):	# a delayed spell asks its target (not CENTER: that bar stays up while a blast lands, Coach 41)
 				out('member: %s, spell aim (%s)' % (who, bar)); code = 0; STOP = ('spell', who); break
 			if any(p in bar for p in ('PRESS RETURN', 'PRESS ENTER', 'YES NO', 'CONTINUE')):
 				out('prompt: %s | %s' % (bar, ' / '.join(lines(t, 72, 176)))); code = 3; STOP = ('prompt', who); break
 		else:	# the screen held still: what was pending has held
+			if moves and pbar and pbar.startswith('MOVE/ATTACK') and act and act.side == PARTY_SIDE:
+				out('member: %s, mid-move (%s)' % (last_who, pbar)); code = 0; STOP = ('move', last_who); break
 			if pend and pend[1] and pend[1] != last_msg:
 				out('  %s' % pend[1]); last_msg = pend[1]
 			if pbar and pbar != last_bar and not pbar.startswith('MOVE/ATTACK') and 'AIM USE' not in pbar:
@@ -573,6 +608,330 @@ def cmd_watch(m, a, snap=None):
 	else:
 		out('timeout (%d s)' % maxs)
 	return code
+
+
+# ---- auto: the wanderer mode (Coach 41, Jeremy 2026-12-23 21:29: "fewer random fights fought more quickly") ----
+CURES = ('CURE CRITICAL WOUNDS', 'CURE SERIOUS WOUNDS', 'CURE LIGHT WOUNDS')
+# the diagonals on the keypad (keys.py kp7 kp9 kp1 kp3): Home / End pick the previous / next character in the Gold Box
+# and keys.py has no PageUp (Coach 41: player_lab/dq/local/stepto.py's diagonals never moved)
+KDIR = {(0, -1): 'Up', (0, 1): 'Down', (-1, 0): 'Left', (1, 0): 'Right', (-1, -1): 'kp7', (1, -1): 'kp9',
+	(-1, 1): 'kp1', (1, 1): 'kp3'}
+
+
+def alive_foes(cs):
+	return [w for w in cs if w.side != PARTY_SIDE and w.size and w.hp > 0 and w.status == 0]
+
+
+def reach(me, w):
+	return min(dist((me.x, me.y), s) for s in w.squares()) if w.size else 99
+
+
+def quiet(fn, *a):
+	"""Run a command function with its prints kept (returned) and sys.exit turned into a return code."""
+	import io, contextlib
+	buf = io.StringIO()
+	try:
+		with contextlib.redirect_stdout(buf): r = fn(*a)
+	except SystemExit as e:
+		r = e.code if isinstance(e.code, int) else 9
+		if e.code and not isinstance(e.code, int): buf.write(str(e.code) + '\n')
+	return r, buf.getvalue()
+
+
+def end_turn():
+	"""GUARD when the bar has it, else END (SELIAS with a sling: AIM USE QUICK / DELAY VIEW SPEED END; Player 526)."""
+	keys('g' if 'GUARD' in screen()[1] else 'e', 'wait=0.6')
+
+
+def back_to_menu():
+	for k in range(4):
+		if 'AIM USE' in screen()[1]: return True
+		keys('e', 'wait=0.5')
+	return 'AIM USE' in screen()[1]
+
+
+def blast(m, me, fb, r2=10, rng=10, keep=None):
+	"""The best Fireball square (the area model of `area`: foes within r2 caught, no member within keep (default r2)),
+	within rng of me; (square, foes caught) or None when fewer than fb. A delayed spell lands a turn later: cast it
+	with keep 40 (the foes walk in meanwhile: coach3, umber hulks closed 4 squares in one turn), aim it with keep 10."""
+	cs = combatants(m); ps = [w for w in cs if w.side == PARTY_SIDE and w.size]; fs = alive_foes(cs)
+	keep = r2 if keep is None else keep
+	near = lambda c, w, r=r2: any((c[0] - s[0]) ** 2 + (c[1] - s[1]) ** 2 <= r for s in w.squares())
+	occ = {q for f in fs for q in f.squares()}	# a foe's square before an empty one (Player 526: empty = no TARGET)
+	best = None; bk = None
+	for y in range(H):
+		for x in range(W):
+			if dist((me.x, me.y), (x, y)) > rng or any(near((x, y), p, keep) for p in ps): continue
+			n = [f for f in fs if near((x, y), f)]
+			k = (len(n), (x, y) in occ, -dist((me.x, me.y), (x, y)))
+			if n and (not best or k > bk): best = ((x, y), n); bk = k
+	return best if best and len(best[1]) >= fb else None
+
+
+BLOCKED = set()	# squares a step was refused onto this fight (walls: the arena map holds combatants only)
+
+
+def path_step(grid, start, goal_sqs):
+	"""The first step of a shortest 8-way path from start to a square next to any of goal_sqs, round combatants and the
+	walls learnt (BLOCKED); None when there is none known."""
+	from collections import deque
+	goals = {(g[0] + i, g[1] + j) for g in goal_sqs for i in (-1, 0, 1) for j in (-1, 0, 1)}
+	seen = {start: None}; q = deque([start])
+	while q:
+		c = q.popleft()
+		if c in goals and c != start:
+			while seen[c] != start: c = seen[c]
+			return (c[0] - start[0], c[1] - start[1])
+		for d in KDIR:
+			n = (c[0] + d[0], c[1] + d[1])
+			if n in seen or not (0 <= n[0] < W and 0 <= n[1] < H) or n in BLOCKED or grid[n[1] * W + n[0]]: continue
+			seen[n] = c; q.append(n)
+	return None
+
+
+def step_to(m, me, foe, n=12):
+	"""Walk me toward foe by a shortest path round combatants and the walls met so far (a refused step marks its square:
+	Coach 41, coach3, a shambling mound behind walls). Once a step is taken the bar is MOVE/ATTACK and the attack is a
+	move into the foe's square (coach3: AXEL's Left into a disir hit twice), as player_lab/dq/local/stepto.py (Player
+	525) does. 'adjacent' (no step taken: aim), 'attacked', 'spent' or 'stuck'."""
+	moved = False
+	for i in range(n + 1):
+		cs = combatants(m); cur = next((w for w in cs if w.id == me.id), None)
+		f = next((w for w in cs if w.id == foe.id and w.hp > 0 and w.status == 0 and w.size), None)
+		bar = screen()[1]
+		if moved and 'MOVE/ATTACK' not in bar: return 'spent'
+		if not cur or not f: return 'stuck'
+		tx, ty = min(f.squares(), key=lambda s: dist((cur.x, cur.y), s))
+		dx = (tx > cur.x) - (tx < cur.x); dy = (ty > cur.y) - (ty < cur.y)
+		if dist((cur.x, cur.y), (tx, ty)) <= 1:
+			if not moved: return 'adjacent'
+			keys(KDIR[(dx, dy)], 'wait=0.5'); return 'attacked'
+		d = path_step(m.rd(m.psp + ARENA, W * H), (cur.x, cur.y), f.squares())
+		if not d: return 'stuck'
+		keys(KDIR[d], 'wait=0.5'); moved = True
+		w2 = next((w for w in combatants(m) if w.id == me.id), None)
+		if w2 and (w2.x, w2.y) == (cur.x, cur.y):	# refused: a wall (CAN'T GO THERE)
+			BLOCKED.add((cur.x + d[0], cur.y + d[1])); moved = 'MOVE/ATTACK' in screen()[1]
+	return 'stuck'
+
+
+def auto_turn(m, me, pend, fb, heal):
+	"""One member's turn by the defaults: (what was done, rc)."""
+	global ME
+	ME = me
+	cs = combatants(m); fs = alive_foes(cs); ps = [w for w in cs if w.side == PARTY_SIDE]
+	if not fs: return 'no foes', 0
+	foe = min(fs, key=lambda w: (reach(me, w), w.hp, w.id))
+	mem = me.memorized(m) if (me.lv_cleric or me.lv_mage) else []
+	if me.cls == 0 and me.lv_cleric:	# a cleric: a cure on a member under 1/3 within reach
+		hurt = sorted((p for p in ps if p.size and p.status == 0 and p.hp < p.hpmax * heal and reach(me, p) <= 1),
+			key=lambda p: p.hp / max(1, p.hpmax))
+		cure = next((c for c in CURES if c in mem), None)
+		if hurt and cure:
+			r, o = quiet(cmd_cast, m, [cure, '--no-watch'])
+			if r == 0:
+				pend[me.name] = ('cure', hurt[0].name)
+				return '%s on %s (HP %d/%d)' % (cure, hurt[0].name, hurt[0].hp, hurt[0].hpmax), 0
+			back_to_menu()
+	if me.cls == 5:	# a mage: Fireball on a cluster, else Magic Missile, else melee in reach, else GUARD
+		if 'FIREBALL' in mem and blast(m, me, fb, keep=40):
+			r, o = quiet(cmd_cast, m, ['FIREBALL', '--no-watch'])
+			if r == 0:
+				pend[me.name] = ('area', None)
+				if 'SPELL:' in screen()[1]: return auto_spell(m, me, pend, fb)
+				return 'FIREBALL (delayed: aimed when it asks)', 0
+			back_to_menu()
+		if 'MAGIC MISSILE' in mem:
+			r, o = quiet(cmd_cast, m, ['MAGIC MISSILE', '#%d' % foe.id, '--no-watch'])
+			if r == 0: return 'MAGIC MISSILE on #%d %s' % (foe.id, foe.name), 0
+			back_to_menu()
+		r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])	# a sling, a staff, a dagger in reach
+		if r == 0: return 'no attack spell: attacks #%d %s' % (foe.id, foe.name), 0
+		back_to_menu(); end_turn(); return 'GUARD (no attack spell, no foe in reach)', 0
+	r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])
+	if r == 0: return 'attacks #%d %s' % (foe.id, foe.name), 0
+	back_to_menu()
+	if r in (5, 6) and me.cls != 5:	# 5 no TARGET (out of reach), 6 the panel blank (out of sight): walk in
+		st = step_to(m, me, foe)
+		if st == 'attacked': return 'stepped in and attacked #%d %s' % (foe.id, foe.name), 0
+		if st == 'spent': return 'moved toward #%d %s (moves spent)' % (foe.id, foe.name), 0
+		if 'MOVE/ATTACK' in screen()[1]:	# stuck mid-move: end the move (DONE), as far as it got
+			keys('d', 'wait=0.6'); return 'moved toward #%d %s, stuck: DONE' % (foe.id, foe.name), 0
+	end_turn()
+	return 'GUARD (aim rc %d)' % r, 0
+
+
+def auto_spell(m, me, pend, fb):
+	"""A delayed spell asks its target (the caster's SPELL: aim)."""
+	global ME
+	ME = me
+	kind, who = pend.pop(me.name, ('?', None))
+	if any(x in screen()[1] for x in ('FIREBALL', 'ICE STORM', 'STINKING', 'CLOUD', 'METEOR', 'BLAST')): kind = 'area'
+	fs = alive_foes(combatants(m))
+	if kind == 'cure' and who:
+		r, o = quiet(cmd_aim, m, [who, '--no-watch'])
+		if r == 0: return 'aimed the cure on %s' % who, 0
+	if kind == 'area':
+		# never onto a foe among ours (Coach 41, coach3: a delayed FIREBALL asked its aim after the foes closed in;
+		# aimed at the nearest foe it hit five members, SIR 56 -> 26, LUNA 33 -> 3): a safe square with 2+ foes, else 1
+		b = blast(m, me, 2)
+		if b:
+			r, o = quiet(cmd_aim, m, ['%d,%d' % b[0], '--no-watch'])
+			if r == 0: return 'aimed the blast at %d,%d (%d foes)' % (b[0][0], b[0][1], len(b[1])), 0
+		b = blast(m, me, 1)
+		if b:
+			r, o = quiet(cmd_aim, m, ['%d,%d' % b[0], '--no-watch'])
+			if r == 0: return 'aimed the blast at %d,%d (%d foe: none with 2 clear of the party)' % (b[0][0], b[0][1], len(b[1])), 0
+		ps = [w for w in combatants(m) if w.side == PARTY_SIDE and w.size]
+		# EXIT doesn't cancel it (coach3: the aim came straight back), and far empty squares are mostly out of sight
+		# (coach3: five refused): squares on and round the foes (in sight), clear of every member, farthest first
+		pr2 = lambda c: min((c[0] - q[0]) ** 2 + (c[1] - q[1]) ** 2 for p in ps for q in p.squares())
+		cand = {(f0[0] + i, f0[1] + j) for f in fs for f0 in f.squares() for i in range(-2, 3) for j in range(-2, 3)}
+		occ = {q for f in fs for q in f.squares()}	# an occupied square first (Player 526: an empty one gave no TARGET)
+		cand = sorted((c for c in cand if 0 <= c[0] < W and 0 <= c[1] < H and pr2(c) > 10), key=lambda c: (c not in occ, -pr2(c)))
+		tried = []
+		for c in cand[:5]:
+			r, o = quiet(cmd_aim, m, ['%d,%d' % c, '--no-watch']); tried.append('%d,%d rc %d' % (c + (r,)))
+			if r == 0: return 'no 2-foe blast: aimed clear of the party at %d,%d (tried %s)' % (c + (', '.join(tried),)), 0
+		return 'no safe blast (%s): HAND BACK' % (', '.join(tried) or 'no square clear of the party'), 8
+	if fs and kind == '?':
+		f = min(fs, key=lambda w: (reach(me, w), w.hp))
+		r, o = quiet(cmd_aim, m, ['#%d' % f.id, '--no-watch'])
+		if r == 0: return 'aimed at #%d %s' % (f.id, f.name), 0
+	keys('e', 'wait=0.5')
+	return 'the spell\'s aim closed (no target)', 0
+
+
+def cmd_auto(m, a):
+	"""Run the whole fight with no model turns; exit 0 won, 8 handed back (a member under the stop line, down or dead:
+	the Player reloads or steps in), 3 a prompt with foes left, 4 timeout."""
+	opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
+	maxs = opt('--max', 1200.0); fb = opt('--fb', 3); heal = opt('--heal', 1 / 3); stop = opt('--stop', 1 / 4)
+	logf = opt('--log', ''); quick = '--quick' in a; area = opt('--area', os.environ.get('DQ_AREA', ''))
+	t0 = time.time(); pend = {}; turns = 0; result = None
+	cs = combatants(m)
+	down0 = {w.id for w in cs if w.side == PARTY_SIDE and (w.status != 0 or w.hp < w.hpmax * stop)}
+	foes0 = {}
+	for i in range(20):	# a fight just begun may not be on the field yet (coach3: two QUICK trials began too early)
+		if alive_foes(cs) and 'CAMPING' not in ' '.join(lines(text())): break
+		time.sleep(0.5); cs = combatants(m)
+	for w in alive_foes(cs): foes0[w.name] = foes0.get(w.name, 0) + 1
+	if not foes0 or 'CAMPING' in ' '.join(lines(text())):
+		print('fight.py auto: not in a fight (no foe on the field)'); return 2
+	wa = ['--max', '120', '--quiet'] + (['--log', logf] if logf else [])
+
+	def say(s):
+		line = '%6.1f %s' % (time.time() - t0, s); print(line, flush=True)
+		if logf: open(logf, 'a').write(time.strftime('%H:%M:%S ') + 'auto ' + line + '\n')
+
+	lv0 = {w.id: w.levels for w in cs if w.side == PARTY_SIDE}
+	names = [w.name for w in cs if w.side == PARTY_SIDE]
+	seen = [len(TEXTS)]
+	# what the HP doesn't show (Coach 41, coach3 a4: SIR held by a mummy's touch, status OKAY, then MUMMY SLAYS HELPLESS
+	# SIR LOIN WITH ONE CRUEL BLOW: 123 -> 0 in one foe turn; BAND GETS DRAINED twice)
+	# the victim is the segment before the words ('BAND AIDA / GETS DRAINED'), or after 'SLAYS HELPLESS' (coach3 a6: 'AXEL
+	# GREASE / ATTACKS / UMBER HULK / ... / IS KILLED' is the hulk's death); deaths themselves come from the status
+	BAD = re.compile(r'DRAINED|PARALYZ|IS HELD|HELPLESS|PETRIF|TURNS TO STONE|STONED|CHARMED|FEEBLEMIND')
+
+	def victim(t):
+		seg = [x.strip() for x in t.split(' / ')]
+		for i, x in enumerate(seg):
+			if not BAD.search(x): continue
+			for y in ([seg[i + 1]] if 'HELPLESS' in x and i + 1 < len(seg) else []) + ([seg[i - 1]] if i else []) + [x]:
+				n = next((n for n in names if y.startswith(n)), None)
+				if n: return n
+		return None
+
+	eff0 = {w.id: {e[0] for e in w.effects(m)} for w in cs if w.side == PARTY_SIDE}
+
+	def low():
+		for w in combatants(m):	# a new effect on a member: auto casts no buffs, so a foe put it there (held? feared?)
+			if w.side == PARTY_SIDE and w.id in eff0 and w.status == 0:
+				e = {x[0] for x in w.effects(m)} - eff0[w.id]
+				if e: return '%s has a new effect %s (held? feared? VIEW it: a held member is slain in one blow)' % (
+					w.name, ', '.join(EFFECTS.get(x, 'id %d' % x) for x in sorted(e)))
+		new = TEXTS[seen[0]:]; seen[0] = len(TEXTS)
+		for t in new:
+			if BAD.search(t) and victim(t): return 'the text: %s' % t.strip()[:120]
+		for w in combatants(m):
+			if w.side != PARTY_SIDE or w.id in down0: continue
+			if w.id in lv0 and w.levels != lv0[w.id] and sum(w.levels) < sum(lv0[w.id]):	# a level drained (spectres)
+				return '%s DRAINED (a level lost: reload, as floop8 and Player 528)' % w.name
+			if w.status in (4, 5, 6, 7) or w.status == 0 and w.hp < w.hpmax * stop:
+				return '%s HP %d/%d %s' % (w.name, w.hp, w.hpmax, w.st())
+		return None
+
+	say('foes: %s; %s' % (', '.join('%s x%d' % kv for kv in sorted(foes0.items())), 'QUICK' if quick else 'the defaults'))
+	quicked = set(); prev = None; again = 0; last_hp = None; still = 0
+	while time.time() - t0 < maxs:
+		bad = low()
+		if bad:
+			if quick:	# take control back: SPACE, then the next member's turn
+				keys('space', 'wait=0.3', 'space'); cmd_watch(m, wa)
+			say('HAND BACK: %s' % bad); result = 'handback'; code = 8; break
+		if quick:
+			r = cmd_watch(m, wa, until=low)
+		else:
+			r = cmd_watch(m, wa, moves=True)
+		if r == 9: continue	# a member under the line: handled at the loop's top
+		if not alive_foes(combatants(m)):
+			t, bar = screen()
+			dying = [w.name for w in party(m) if w.status == 5]
+			if 'CONTINUE BATTLE' in bar and not dying and '--keep' not in a:	# the last foe down (coach3: NO = THE PARTY HAS WON)
+				keys('n', 'wait=2.5'); t, bar = screen()
+			say('no foes left: %s%s' % (' / '.join(s for s in lines(t) if s)[:200],
+				(' (DYING: %s: CONTINUE BATTLE? left for BANDAGE)' % ', '.join(dying)) if dying else ''))
+			result = 'won'; code = 0; break
+		if r == 3:
+			say('a prompt with foes left: hand back'); result = 'prompt'; code = 3; break
+		if r == 4:
+			say('timeout'); result = 'timeout'; code = 4; break
+		me = actor(m)
+		if not me:
+			time.sleep(0.3); me = actor(m)
+		if not me: say('no actor at a member stop: %s' % (STOP,)); result = 'lost'; code = 4; break
+		if me.side != PARTY_SIDE: time.sleep(0.3); continue	# a foe's turn caught between grabs
+		turns += 1
+		hp = tuple((w.id, w.hp, w.status) for w in combatants(m))
+		if hp != last_hp: last_hp = hp; still = 0
+		else: still += 1
+		if still >= 3 * max(1, len([w for w in combatants(m) if w.side == PARTY_SIDE and w.status == 0])):
+			say('STALLED: three rounds with no HP change (a foe out of sight or out of reach: walk in by hand)')
+			result = 'stalled'; code = 3; break
+		again = again + 1 if me.id == prev else 0; prev = me.id
+		if again >= 2 and not (STOP and STOP[0] == 'spell'):	# back on the menu twice in one turn (a wall the map
+			# doesn't show: coach3, AXEL's step CAN'T GO THERE, DONE, step again, for 7 minutes): end the turn
+			if 'MOVE/ATTACK' in screen()[1]: keys('d', 'wait=0.6')
+			end_turn(); say('%s: GUARD / END (no way through)' % me.name); again = 0; prev = None; continue
+		if STOP and STOP[0] == 'move':	# MOVE/ATTACK held (a kill by a move leaves moves): DONE, back to the menu
+			keys('d', 'wait=0.6'); did, rc = 'DONE (left mid-move)', 0
+		elif STOP and STOP[0] == 'spell':
+			did, rc = auto_spell(m, me, pend, fb)
+		elif quick and me.id not in quicked:
+			keys('q', 'wait=0.3'); quicked.add(me.id); did, rc = 'QUICK', 0
+		else:
+			did, rc = auto_turn(m, me, pend, fb, heal)
+		say('%s: %s' % (me.name, did))
+		if rc == 8: result = 'handback'; code = 8; break
+	else:
+		say('timeout (%d s)' % maxs); result = 'timeout'; code = 4
+	mins = (time.time() - t0) / 60
+	ps = [w for w in combatants(m) if w.side == PARTY_SIDE] if result != 'won' else party(m)
+	say('%s in %.1f min, %d member turns; party: %s' % (result.upper(), mins, turns,
+		'  '.join('%s %d/%d%s' % (w.name.split()[0], w.hp, w.hpmax, '' if w.status == 0 else ' ' + w.st()) for w in ps)))
+	if '--no-record' not in a:
+		import dqfights
+		dqfights.add('wander', area or 'block %s' % _block(m), foes=foes0, result=result, minutes=mins,
+			mode='quick' if quick else 'auto', turns=turns)
+	return code
+
+
+def _block(m):
+	try:
+		import dqwalk
+		return dqwalk.block(m)
+	except Exception:
+		return '?'
 
 
 def cmd_mem(m, a):
@@ -584,14 +943,14 @@ def cmd_mem(m, a):
 def main(argv):
 	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
 	cmds = {'list': cmd_list, 'status': cmd_status, 'map': cmd_map, 'aim': cmd_aim, 'cast': cmd_cast, 'watch': cmd_watch,
-		'do': cmd_do, 'mem': cmd_mem, 'use': cmd_use, 'adj': cmd_adj, 'area': cmd_area}
+		'do': cmd_do, 'mem': cmd_mem, 'use': cmd_use, 'adj': cmd_adj, 'area': cmd_area, 'auto': cmd_auto}
 	if argv[0] not in cmds: sys.exit('fight.py: no command %r (%s)' % (argv[0], ', '.join(cmds)))
 	if argv[0] in ACTS:
 		gate_check()
 	return cmds[argv[0]](Mem(), argv[1:])
 
 
-ACTS = ('aim', 'cast', 'use', 'do')   # the commands that press keys in a fight: the party gate runs before each
+ACTS = ('aim', 'cast', 'use', 'do')   # the commands that press keys in a fight: the party gate runs before each (not auto: a wanderer comes unprepared; the gate is the set fight's door)
 
 
 def gate_check():

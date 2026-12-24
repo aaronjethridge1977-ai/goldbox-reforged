@@ -9,6 +9,11 @@ menu, unless --walk (then it leaves camp). DISPLAY from the environment (:96 for
                                 while someone is short of HP and the last FIX healed some (up to N, default 4)
   dqcamp.py rest [--hours N]    REST for the time the game offers (what relearning takes; 00:00:00: nothing to
                                 relearn, no rest); --hours N adds N hours first (HOURS, ADD x N)
+  THE SAFE-CAMP CHECK (Coach 41; rest and fix): first SAVE (--slot S, default $DQ_REST_SLOT or I; --name N, default
+                                camp_<run>_<time>; --no-save skips it), then the area's rest variable is read from
+                                that save against dqrest.json (the Tombs: [00AF] 0 = the main hall's side, safe);
+                                off a safe square: REST REFUSED, exit 7 (walk to one). --unsafe "REASON" rests
+                                anyway (card 18: only where no square is safe). An area with no row: a warning.
   dqcamp.py memorize MEMBER SPELL[*N] ...
                                 MAGIC, MEMORIZE for MEMBER (a part of the name: BAND): the spells waiting to be
                                 learnt (what casting queued: the game queues a cast spell again) are dropped (EXIT)
@@ -23,14 +28,15 @@ menu, unless --walk (then it leaves camp). DISPLAY from the environment (:96 for
                                 ~/gbr/player_lab/dq.
   dqcamp.py leave               back to the walking menu
   Options for all: --walk (leave camp at the end).
-Exit: 0 done; 3 a menu or a text not expected (an encounter while resting: printed); 6 memorize refused.
+Exit: 0 done; 3 a menu or a text not expected (an encounter while resting: printed); 6 memorize refused;
+7 rest / fix refused (not a safe camp).
 
 Seen in coach3 c38 (2026-12-23, Luminari, slot E): FIX with SIR at 60/123 and BAND at 40/92 (HP set in RAM)
 healed both to full in one FIX (3:47 -> 6:17 PM). Casting CURE LIGHT WOUNDS in camp queued it to be learnt again
 (MEMORIZE showed *CURE LIGHT WOUNDS, SPELLS OK? KEEP EXIT); EXIT there dropped it (CLERIC : 1 slot free); REST then
 offered 00:04:15, rested at once. SAVE: SAVE WHICH GAME A..J, then EXIT TO DOS? YES NO.
 """
-import hashlib, os, shutil, sys, time
+import hashlib, json, os, shutil, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fight, dqwalk
 
@@ -105,8 +111,43 @@ def cmd_party(m, a):
 	print('time', clock(t))
 
 
+REST_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dqrest.json')
+
+
+def safe_camp(m, a):
+	"""The safe-camp check (Coach 41; fight-card 18-19, Jeremy 2026-12-23 21:27 / 21:29): save first (the reload point
+	a wandering fight can't have: --slot S, default $DQ_REST_SLOT or I; --name N), then read the area and its rest
+	variable from that save against dqrest.json. Returns 0 (rest), 7 (refused: off the area's safe squares) or the
+	save's own failure. --unsafe "REASON": rest anyway (card 18: where no square is safe, the safest one)."""
+	slot = (a[a.index('--slot') + 1] if '--slot' in a else os.environ.get('DQ_REST_SLOT', 'I')).upper()
+	name = a[a.index('--name') + 1] if '--name' in a else 'camp_%s_%s' % (os.environ.get('LEAD_RUN', 'run'), time.strftime('%H%M%S'))
+	if '--no-save' not in a:
+		r = cmd_save(m, [slot, name])
+		if r: print('REST REFUSED: the save before it failed'); return r
+	b = open(os.path.join(ROOT, 'SAVE', 'SAVGAM%s.QSV' % slot), 'rb').read()
+	area = b[0x15]; rule = json.load(open(REST_TABLE)).get(str(area))
+	x, y, f = dqwalk.pos(m)
+	if not rule:
+		print('safe camp: area %d has no row in dqrest.json: read the cluebook\'s Resting line (card 18); resting' % area)
+		return 0
+	v = b[int(rule['var'], 16) - 1]
+	if v in rule['safe']:
+		print('safe camp: %s at %d,%d: [%04X] = %d, safe. %s' % (rule['name'], x, y, int(rule['var'], 16), v, rule['book']))
+		return 0
+	if '--unsafe' in a:
+		print('UNSAFE CAMP, resting anyway (%s): %s at %d,%d [%04X] = %d' % (a[a.index('--unsafe') + 1], rule['name'], x, y,
+			int(rule['var'], 16), v))
+		return 0
+	print('REST REFUSED (exit 7): %s at %d,%d is not a safe camp ([%04X] = %d; safe: %s). %s Walk to a safe square, '
+		'then rest (saved first: slot %s = %s). Only where no square is safe: --unsafe "REASON".' % (rule['name'], x, y,
+		int(rule['var'], 16), v, rule['safe'], rule['book'], slot, name))
+	return 7
+
+
 def cmd_fix(m, a):
 	n_max = int(a[a.index('--times') + 1]) if '--times' in a else 4
+	r = safe_camp(m, a)
+	if r: return r
 	t = to_camp(); print('before (%s): %s' % (clock(t), hp_line(m)))
 	for n in range(n_max):
 		before = [w.hp for w in fight.party(m)]
@@ -122,6 +163,8 @@ def cmd_fix(m, a):
 
 
 def cmd_rest(m, a):
+	r = safe_camp(m, a)
+	if r: return r
 	t = to_camp(); print('before (%s): %s' % (clock(t), hp_line(m)))
 	if 'REST' not in look()[1]: print('STOP: no REST in this camp (a town or the overland): %s' % look()[1]); return 4
 	t, bar, box = press('r')
