@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 528 (2026-12-23): four wandering fights at the camp; a drain reloaded; stopped at the context line
+
+- **Run `player_529` (the lab's run folder; LEAD_RUN), 18:55 - 19:46, unattended; stopped at the context line**, still at 17,26.
+- **Every REST / FIX at 17,26 drew a fight.** (1) 6 ENORMOUS SPIDERs + 3 DISIR + 2 GREATER DISIR: Fireballs (MOONSHINE 23,11,
+  LUNA's delayed one 22,12), melee: won, nobody down, 4132 XP each, no treasure. (2) The next rest: 6 SPECTREs + 3 MUMMYs + 3
+  ZOMBIEs: BOO's TURN destroyed the zombies, BAND's did nothing; **LUNA's Death Spell did nothing to the spectres** (*seen*);
+  **SIR GETS DRAINED** (card 14): reloaded slot I (`tombs527_otyughs`: I had not saved after fight 1). (3) After the reload,
+  spiders + 7 disir + 4 greater disir: two Fireballs, melee: won (9365 XP each; BAND and SELIAS knocked to 0, bandaged);
+  saved `tombs528_spiders`. (4) FIX drew 5 UMBER HULKs + 4 SHAMBLING MOUNDs: LUNA's Delayed Blast Fireballs (cast named
+  FIREBALL lit them) killed the hulks; MOONSHINE knocked to 0 by a mound (bandaged); won (9330 XP; no treasure); saved
+  **`tombs528_hulks`**. (5) FIX drew spiders + disir again: no Fireballs left; **LUNA's Death Spell killed ~4 spiders/disir**
+  (our levels are past its budget: the reconstruction's routine, read only); LUNA DYING with 7 foes up: reloaded slot I.
+- **Tool fault:** `fight.py list` stops at slot 7 when SELIAS is off the field (side 128): every foe missed (`?` on the map).
+  Lab copy `dq/local/dqk528/` (fight.py patched; `export DQ_TOOLS=$DQ_LAB/local/dqk528 T=$DQ_LAB/local/dqk528`);
+  `dq/local/floop8.py` = floop7 that doesn't stop for members already down and stops on a DRAIN. AXEL and BOO's steps in the
+  loop fail at range 2 (move them by the arrows). Board, to coach.
+- Slot **I = `dq/saves/tombs528_hulks`** (17,26 N; BAND, MOONSHINE, SELIAS at 0 HP; spells spent). DOSBox :96 **pid 513083**.
+  No difference from the original; no code change.
+- Next: BOO's cures on the three (camp CAST), FIX, rest; save after every won fight; then `dqw go 15 12 --keep 15,12`.
+
 ## Player 527 (2026-12-23): rested; otyughs and mounds won on the way to the teleporter; purple worms again; stopped at the context line
 
 - **Run `player_527` (the lab's run folder), 17:54 - 18:52, unattended; stopped at the context line** before the heart key.
