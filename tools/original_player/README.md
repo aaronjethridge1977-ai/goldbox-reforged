@@ -14703,6 +14703,36 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 537 (2026-12-23): fight 53 passed by edit (the fifth Oracle piece); worms won; rested safely at 16,7
+
+- **Run `player_538` (lab folder `runs/player_538`), 23:16 - 23:32, unattended; stopped at the context line** (saved, not
+  in a fight; slot I = `tombs537_rested`, 16,7 W, all full, spells relearnt).
+- **53's win branch decoded** (*code*, ECL.GLB index 27 with `glbecl.py dis ... --pools`: the Pools opcode table reads
+  past A175, `notes/ecl43_pools.txt`): SPRITE_START takes 4 operands in DQK; text, LOAD_MON 34 x4, 33 x6, 32 x6, 25 x5,
+  COMBAT; a win: [00BF] = 41, GOSUB AD9F (**done bit [016E] mask 0x02**), GOSUB ABBC: "YOU HAVE FOUND A PIECE OF THE
+  ORACLE!", **[0105] += 1 (the pieces' count; 4 -> 5)**, [0075]..[0079] cleared and the piece's own one set (the fifth:
+  [0079]), the verse, JOURNAL_ENTRY 62 (only prints the number: the Pools rebuild stores nothing), **GIVE_EXP 1, 500**
+  (x 100 to each member in play: 50,000; the ghost's GIVE_EXP 100 gave ~10,000 + its treasure, Player 533's saves).
+  No item, no TREASURE.
+- **Passed by edit** (card 17): `dqedit.py` slot J -> `saves/tombs537_53edit`: [016E] 25 -> 27, [0105] 4 -> 5, [0078] 1 -> 0,
+  [0079] 0 -> 1; XP = the foes' 95,752 / 7 = 13,678 (+1.1x for the six prime-requisite members: 15,045) + 50,000:
+  SIR +63,678, the others +65,045 (split rule checked by the worms below: 6 x 6,260 / 7 = 5,365, as the game gave).
+  Loaded J, stepped S onto 18,9: **no fight, no text** (the edit holds). Door save to Jeremy's
+  `.lab/for-jeremy/saves/darkqueen-T53-tombs-vampires/` (README: ask the Lead to place it as slot H).
+- **15,10 (event 75) is not a rest square** (*code* + *seen*): it is a teleporter ("DO YOU STEP INTO IT?", table index 1 ->
+  7,15 E, out of the centre); answered NO. **The [00AF] = 0 square is event 73 at 16,7** (handler A0EB); rested there
+  9:45 with no interruption (*seen*). The opening post's "event 75 sets [00AF] = 0" was event 73.
+- **Wanderer: 6 purple worms at 20,8** (log `runs/player_538/worms.log`): LUNA's Fireball at 31,12 at once, MOONSHINE's
+  (cast a turn earlier, it asked its target on her next turn) at 31,12: 4 dead; LUNA's and MOONSHINE's MMs the last two.
+  Nobody hurt; 5,365 XP each. Saved `tombs537_worms` (I).
+- Levels waiting (the gate's warning): SIR knight 11, AXEL fighter 16, LUNA mage 16 (train: a Training Hall).
+- Tools (to the coach): `dqwalk.py where` / `dqcamp7.py party` read AXEL's 130 HP as -126 (a signed byte) and drop SELIAS
+  after a fight; `fight.py list` showed SELIAS as `foe` after QUICK (the screen and the save are right).
+- DOSBox :96 **pid 1159175** (restarted by `start.sh J`; at 16,7 W in camp or walking). No difference from the original;
+  no code change.
+- Next: all five Oracle pieces held: the way out of the Tombs per darkqueen.md's Tombs row (15,10's teleporter -> 7,15),
+  then the Oracle / Fastillion; train the three levels.
+
 ## Player 536 (2026-12-23): fight 53 (the vampires, 18,9) lost twice (two drains in round 1); to be passed by edit
 
 - **Run `player_536` (lab folder `runs/player_537`, the launcher's LEAD_RUN), 23:02 - 23:15, unattended; stopped at the
