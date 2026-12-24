@@ -14703,6 +14703,37 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 544 (2026-12-24): New Aurim: healed; the cells need Knock (no thief); SEARCH is [0019]
+
+- **Run `player_545`, 01:43 - 02:02, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =
+  `aurim544_shop` (17,22, walking, all full HP, spells full).
+- **Healed:** `dqc fix --name aurim544_prefix` (the prison has no dqrest.json row: a warning, no refusal): SIR, AXEL full
+  in one FIX (3:20 h), **but the mages' cast spells were not relearnt** (LUNA 1 Fireball, MOONSHINE 2): a plain `dqc rest`
+  after it (7:45 h) refilled them. Saved `aurim544_healed`.
+- **The prison's squares (*code*, GEO 8 walls and door bits):** 23,7 (event 88) is a **Thenol guard room** (TRAIN REST NEWS
+  ATTACK LEAVE; in uniform: a rest and train place; NEWS: rebel ambushes in the western quarter); 22,6-7, 23,6 and the
+  cells 22,8 (93) and 23,8 (92) are reached only through it (doors S of 22,7, N of 23,8). The west cells: the door N of 20,9,
+  then 20,8 (91, the stench), 20,7 (90), 20,6 (89), each cell door E of them. 95: 23,13 (women and children).
+- **The cells don't open without a thief or Knock (*code*, ECL 31 = file block 17, A000-A166 and the door menu A915-AAE1;
+  *seen* 25 times):** the menu BASH PICK CAST KNOCK LEAVE; BASH always ends "BUT NOTHING HAPPENS" (it leaves [00BF] = 0:
+  SIR and AXEL 18/00 failed 25 times); PICK: "DOESN'T KNOW HOW TO PICK LOCKS" (no thief since Tass left); KNOCK (the
+  button): "KNOCKING ON THE CELL DOOR DOES NOTHING"; CAST: the SPELL test for Knock memorized ("LUNA TICK DOES NOT HAVE
+  THE KNOCK SPELL MEMORIZED"). **Neither mage knows Knock** (both white robes; 2nd level: Stinking Cloud only); LUNA's red
+  scroll [Ice Storm, Knock, Ice Storm] can't be scribed (SCRIBE lists only white scrolls). 20,7 holds the old man.
+- **[0019] is the SEARCH toggle (*code* + *seen*):** the senate's scroll rack (24,18, event 26) crumbles unless searching
+  (searching: nothing more); the offices' letters, the Commander's papers (95AA), the paymaster's strongbox (9960) and a
+  desk's CLAY PASS (9A2C, ECL 31) only show with SEARCH on.
+- The tavern (4,16) TALK: "ONCE YOU HAVE RESCUED THE HOSTAGES, COME BACK" (the rack's old man alone is not enough). The
+  draconian Sword and Armor Shop (17,21, event 45): plain weapons only. **The Mislaxa temple is ECL 32 event 86 or 87**
+  (94BA: CA 10, CB 6/7: "A MISLAXA PRIEST WELCOMES YOU"; map: 87 at 3,14).
+- **Where Knock may come from:** Kristophan's Peoples' Temple (cluebook Kristophan 20) sells magic scrolls to those faithful
+  to Mislaxa (ECL file block 24, 932E: "ARE YOU ... FAITHFUL TO MISLAXA"); its list isn't decoded. Else a mage's next
+  level (LUNA 161,379 XP short) picks Knock.
+- Saves `aurim544_prefix`, `_healed`, `_cells` (20,7), `_shop`. No fights. No difference from the original; no code change.
+- Next: the Mislaxa temple (scroll, Clay Pass; take uniforms off to rest there) and the SEARCH-on offices (the Clay Pass
+  desk, the Commander's papers); then Kristophan's Peoples' Temple for a white Knock scroll (SCRIBE to LUNA, memorize 6);
+  the cells, the tavern.
+
 ## Player 543 (2026-12-24): to New Aurim; the army, the uniforms, the orders, the tavern; the prison's rack fight won
 
 - **Run `player_544`, 01:16 - 01:41, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same).
