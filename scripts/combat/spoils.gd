@@ -133,4 +133,5 @@ func award(standing: Array, only: PartyMember = null) -> int:
 	for m in standing:
 		if only == null or m == only:
 			(m as PartyMember).gain_experience(share)
+			LevelFlag.refresh(m)     # Death Knights: the can-level-up byte set again (Pools postcbt.pas)
 	return share
