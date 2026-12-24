@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 572 (2026-12-24): the generals (H24) won again, none down; DOSBox left on the victory screen
+
+- **Run `player_573`, 12:09 - 12:35, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
+  3466787** (new: `start.sh I`) **left on the generals' victory screen** ("EACH CHARACTER RECEIVES 10056 ... FOUND
+  TREASURE, PRESS RETURN"): no save point inside the scene. **Next: RETURN, the treasure (staff, darts), DO YOU FOLLOW?
+  YES -> fight 4, then fight 5** (Davik along). If DOSBox is gone: `./start.sh I` and the generals again.
+- **P248 first (desk; the record half, *code*):** Silver Blades' FINE LONG BOW = base item type 26 (ITEM1 block 99,
+  ITEM2 block 64): the Long Bow plus the wielder's Strength to-hit and damage; 1d6, 2 shots, range 22, 25,000 GP. On
+  the board; the DOSBox fight is still open (no Silver save near Dungeon 6).
+- **H24 (plan `runs/player_571/plan_generals.md`; won first try, 22 min, none down):** Bless + Prayer in camp (SIR);
+  BAND Hold Person (L held); **MOONSHINE Power Word Stun: the wizard STUNNED**; LUNA DBF on 24,7 (9 hit; the wizard
+  untouched); MOONSHINE Fireball on 22,7 (12 hit) and LUNA's on 20,6; SIR Hold (a warrior held); GRUNSCHKA slew the
+  held warrior; **AXEL beat the stunned wizard** (27,8's walk refused by a wall: 26,11 -> 26,8, then Prior: the fire
+  shield took 32 then 69); **BOO Heal on AXEL (26 -> 129) and Cure Critical on herself before the end** (the named
+  change); `dqf auto --heal 0.7 --fb 99` the rest (it stalls on MOONSHINE's MAGIC MISSILE: ABORT y, GUARD, again).
+  BOO's Hold Persons from 28,14 / 28,12 had no TARGET (range ~5-6): aborted twice.
+- **At the end:** SIR 107, AXEL 102, BAND 84, BOO 71, LUNA 53, MOONSHINE 59, GRUNSCHKA 57. Left for fights 4-5: LUNA
+  DBF 1, Fireball 2, Meteor Swarm, Hold Monsters 2, Cones 2; MOONSHINE DBF, Fireball 3, Meteor Swarm, Otto's 2, Hold
+  Monsters 2; BAND Heal 2, Cure Critical 4; BOO Heal 1, Cure Critical 2. **Fight 4 opens with the party at these HP:
+  heal GRUNSCHKA, LUNA and BOO in fight 4 before its last foe dies.**
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 571 (2026-12-24): the generals' treasure; chase fight 4 won first try; chase fight 5 lost (entered hurt)
 
 - **Run `player_572`, 11:31 - 12:10, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid

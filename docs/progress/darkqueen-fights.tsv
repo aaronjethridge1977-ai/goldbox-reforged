@@ -65,3 +65,12 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T11:30:18	player_571	darkqueen	set	Hawkbluff			1	won	33.0	hand		
 2026-12-24T11:48:20	player_572	darkqueen	set	HAWKBLUFF	BAKALI FIGHTER x4, BAKALI WARLORD x2, AURAK x3, SIVAK x2, BOZAK x2		1	won	10.0	hand		H24 chase fight 4 ([00AC] 4); DBF + 2 Fireballs, then auto; none dead
 2026-12-24T12:06:17	player_572	darkqueen	set	HAWKBLUFF	BAKALI FIGHTER x8, BAKALI WARLORD x6, BAKALI SHAMAN x2, THENOL WARLORD x2, AURAK x1		1	lost	16.0	hand		H24 chase fight 5 ([00AC] 5); entered hurt (no rest: SIR 0, GRUNSCHKA 9, BOO 25, BAND 48); 5 down, MOONSHINE 8 alone vs 11: lost; reload slot I
+2026-12-24T12:23:47	player_573	darkqueen	wander	H24	AURAK DRACONIAN x1, DARK WIZARD x1, THENOL WARLORD x6, THENOL WARRIOR x3		1	handback	1.4	auto	11	
+2026-12-24T12:26:05	player_573	darkqueen	wander	H24	AURAK DRACONIAN x1, THENOL WARLORD x5, THENOL WARRIOR x2		1	handback	1.7	auto	16	
+2026-12-24T12:27:25	player_573	darkqueen	wander	H24	AURAK DRACONIAN x1, THENOL WARLORD x4, THENOL WARRIOR x1		1	handback	1.1	auto	9	
+2026-12-24T12:28:53	player_573	darkqueen	wander	H24	THENOL WARLORD x4		1	prompt	0.7	auto	6	
+2026-12-24T12:29:38	player_573	darkqueen	wander	H24	THENOL WARLORD x4		1	prompt	0.5	auto	3	
+2026-12-24T12:30:37	player_573	darkqueen	wander	H24	THENOL WARLORD x4		1	prompt	0.8	auto	6	
+2026-12-24T12:31:47	player_573	darkqueen	wander	H24	THENOL WARLORD x3		1	prompt	1.1	auto	8	
+2026-12-24T12:33:01	player_573	darkqueen	wander	H24	THENOL WARLORD x2		1	won	1.2	auto	9	
+2026-12-24T12:33:13	player_573	darkqueen	set	H24			1	won	22.0	hand		
