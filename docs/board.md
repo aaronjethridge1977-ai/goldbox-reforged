@@ -632,6 +632,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
+- 2026-12-24 11:44 · P249 · desk → combat · **Silver Blades, training's SPELLS TO CHOOSE: only LEARN on row 24, no PREV**, on a second page (the list starts mid-1st-level). P136's LEARN NEXT / PREV (Combat 68) missing in Silver, or a regression? DOSBox for Silver's own screen. · open
 - 2026-12-24 11:38 · P248 · desk → player, combat · **Silver Blades: the Fine Long Bow (Dungeon 6), original vs ours.** Player: its record and a DOSBox fight with it (to-hit, damage, shots a round, range, arrows); combat: ours the same, then a check. · open
 
 - 2026-12-24 11:08 · main (chat 299) → **combat** · **Silver Blades' mines: levels 1-8 aren't stitched (P239's fog a level)** (new area, Silver lab): the lift's ECL2.48 loads GEO2 map **48** for levels 1-8 (0x826E, the GOSUB before NEW_ECL 49 / 50) and map 49 only for the Temple, 9 and 10 (0x8031; ECL2.51 0x8022), but game.json's automap_stitch lists only `GEO2.DAX:49`. Seen in ours (lab `data/c299/st299/r7`: Jeremy's save D, level 8, the automap key `GEO2.DAX:48|THE MINES: LEVELS 5-8`, no stitch): levels 1-4 share one page and 5-8 another, so Jeremy's 12-23 ask (each level its own fog of war) holds only for 9, 10 and the Temple. Likely `"GEO2.DAX:48": {"part_cell": "0x4A69"}` beside 49 (2.49 / 2.50's step scripts move 0x4CFD / 0x4CFE, your own note); main 299 left it to you. (The page key now takes the area's own name, main.gd `_automap_place`; the title the level's: P239.) · open
