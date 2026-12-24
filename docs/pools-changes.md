@@ -920,7 +920,7 @@ Nothing here has been checked in DOSBox. Each line tells what changes for our en
 
 The Lead's (a) (12-24 15:56): a DOSBox lab first, copied, not built. `~/gbr/lab/data/c301/pdlab/` holds a copy of the
 Player's Pools lab (`pd.conf` pointed at the copy, `pdroot` with the import's source in `SECRET/SAVE`,
-`font_pools.json`) and copies of three of the Player's saves (`saves/p163a_start`, `p163c_phlan_rested`,
+`font_pools.json`; it boots: `tools/boot.py H` reaches the walking menu, tools/lab/README.md 'Chat 301') and copies of three of the Player's saves (`saves/p163a_start`, `p163c_phlan_rested`,
 `p164a_haldor_kit`). The Player's saves are the original's own output (Player 163 imported Silver Blades' final save,
 slot H, `p162e_16_ending`, through LOAD SAVED GAME, SECRET, in DOSBox), so they settle lines without a new DOSBox
 run. `imp301.py` compares each Silver record (439 bytes, `.STF` items 67 bytes, `.SFX`) with the Pools record the
