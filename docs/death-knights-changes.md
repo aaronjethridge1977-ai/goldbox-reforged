@@ -338,6 +338,42 @@ Cleric :', 0xE47A '     Druid :', 0xE48E '   Special :', 0xE4A2 'Magic-User :', 
 CAN MEMORIZE:, and CHOOSE SPELL:MEMORIZE (the menu at column 13). START.EXE also has '<name> cannot memorize any
 spells' (0xE4CA; ours' fighter gets nothing, not seen in DKK). **The lit member at Kalaman's PRESS, ruled out:** DS:0000-FFFF after loading the outpost's E and I and Kalaman's A and B (lab combat217 ds/, dsdump.py): 23 bytes equal in each pair and different between them; at Kalaman's TIME PASSES... PRESS (slot B, 6,6) Down didn't step as it was (control), nor with any one of the 14 non-pointer bytes set to the outpost's value (DS:0xC078 2 -> 1, the word the new game's init zeroes beside the start square 0xC073-0xC075; 0xC606, 0xC607, 0xC609, 0xC60A, 0xC60C, 0xC694, 0xC695, 0xC6D4, 0xC6D5, 0xC714, 0xC715, 0xDB6C (the block: 36 / 32), 0xFDE4, 0x8C48; dspoke.py). Still open: a positive control at the outpost after a LOAD (the outpost's PRESS squares, v 13 at 9,4, 5,5, 9,9, aren't on a path from slot E's 10,8 upstairs in geo36.txt), then the condition in the loaded code.
 
+**The EVIL ATTACKS fight, its pages, Ariela's headquarters (Combat 218, lab combat218; the original on :90 restarted
+with `START.EXE X Helm` (dk.conf; the old in combat218/dk.conf.bak) for its own victory key; a new original slot C (the
+old slot C in combat218/bak/SAVE_before), ours on combat218/dkgameC):** **The opening field** (slot B, 6,6 from 14:05:
+WAIT HERE? YES, LISTEN, GIVE THE STONE YES): three runs of the original opened on one view, the party's head (SIR LOIN)
+at its centre, with AXEL GREASE (combat217 f/ZE0), LUNA TICK (f/b11) and BAND AIDA (f/xs) lit off-centre; ours centred
+on the lit member. Now Curse's view and facing rules (game.json curse_facing; Talonius' Pools combat.pas and cbtmap.pas,
+read only: the turn start's DisplayMapViewCentered(2), the leader - 3 at the start, MakeAttack's facing as Curse's): the
+field equals the original's outside the two lit cells (the first member is the initiative's dice). **All QUICK**
+(Alt-Q) lost twice in the original (the knights close in, a BLACK MAGE's HOLD MONSTERS: f/q1, f/s1); ours won (dice).
+**The lost fight's page** (f/q2, f/s2): the window frame, THE MONSTERS REJOICE FOR THE PARTY / HAS BEEN DESTROYED from
+row 5 and PRESS ANY KEY TO CONTINUE, no THE END! (game.json rejoice_title false; Pools postcbt.pas), then the start
+menu (f/r0, CREATE NEW CHARACTER lit; ours goes to its own start menu by way of the title: ours' menu is ours). Ours'
+mini-map box also stayed over the page (main.gd: the automap's gate skips the lost page, every game). Ours' forced loss
+(lab srcL) pixel-equal to both. **Won** by the game's own **Alt-X** ('The Gods intervene!', GAME.OVR 0x22C00; it tests
+ParamStr(2) against 'Helm', DS:0xDB8E; Pools' VictoryCheat): CONTINUE BATTLE? NO, THE PARTY HAS WON. EACH CHARACTER
+RECEIVES 6225 EXPERIENCE POINTS. THE PARTY HAS FOUND TREASURE (f/w0), the treasure page (f/w1), THERE IS STILL TREASURE
+LEFT ... (y3_0), EVERYONE HAS FLED. (y3_1) and move mode again (y3_2); ours (lab srcV, a killfoes hook) equal outside
+the mini-map after **the can-level-up byte** (LUNA TICK magenta on the treasure page there, cyan here): Pools'
+CanLevelUp after every experience award (postcbt.pas, eclvm.pas GIVE_EXP; scripts/combat/level_flag.gd, game.json
+level_up_table): DKK's totals in START.EXE's unpacked image, **eleven rows of 204 bytes from 0x13320, 17 totals (levels
+2-18, -1 past the cap)**, Champions' row order (good clerics 4,000, neutral 3,000, fighters 2,001, Crown, Sword, Rose,
+rangers 2,251, White Robes, Red Robes, thieves 1,251) and an eleventh row 2,751 ... (the paladin's, by its totals;
+unseen); the row by the god, robe and order bytes (DKK 0x23, 0x24, 0x22). lab combat218/lvl.py: every member of slots
+A-J equals its loaded byte by this rule but LUNA TICK (0 loaded with 251,541 XP, a level 7 Red Robe at 200,000: stale;
+slot C had 1). Race caps not read. **The RUN branch** (RUN at RUN LISTEN ATTACK: 'GET MORE COURAGE!', back to the
+walk, f/a0-a12): equal. **Ariela's headquarters** (v 29 at 15,3, 0x90AB; slot C: 12,5 E at 09:00, 4C4C 3 after the
+fight): SHUT FOR THE NIGHT. (the loaded day flag 0x4BFD 8), KNIGHTS GUARD THE BAZAAR GATE., east to 15,5 'CITY
+COMMANDER / KNIGHTS OF SOLAMNIA', north: A BURLY MAN GREETS YOU., JOURNAL ENTRY 10, 'WHAT NEWS?' DO YOU TELL OF SIR
+KARL? YES 'THIS IS GRAVE.', DO YOU MENTION THE DREAM MERCHANT? YES (4C4E 1), 'I KNOW OF HIM,' ARIELA SAYS., the
+pavilion, the gaunt-faced man, JOURNAL ENTRY 19, 'GOOD LUCK., RETURN WHEN YOU HAVE NEWS., YOU ARE SHOWN OUT. (to
+15,5); back in: 'WE HEARD OF THE MERCHANT'S ESCAPE. ODD! WILL YOU GO TO HIS SHOP IN VINGAARD?' YES (4C4C 4), GOOD LUCK
+...: 30 frames (f/G0-G4, H0-H24, run twice in the original) equal outside ours' mini-map. **Open:** one pixel of the
+view at 6,6 by night (screen 70,59: a star's centre light magenta in the original, light cyan in ours; f/a1, a3,
+y3_1 and combat217 f/T2; not in SKYGRND 1's picture as decoded); the dragons' branch (NO); 0x921E ('WE MUST SAVE HIM',
+only with 4C4C 1); the Vingaard shop (4C4C 4 on).
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
