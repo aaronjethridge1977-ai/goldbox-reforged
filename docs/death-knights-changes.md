@@ -452,6 +452,41 @@ blits the sky with flag 0 (opaque); ours now draws the night block whole (dungeo
 pictures keep the old rule, nothing seen there). Vingaard's night frames w0-dy4 and Kalaman's day walk L2-L6
 pixel-equal after.
 
+**The dream's walk, the hiding man, the High Clerist's Tower (Combat 220, lab combat220; the original on :90; new
+original slots B (Vingaard 9,0 S in the walk, count 3, after the second bar), C (12,10 S, count 9), E (15,3 W at the
+west exit after the hiding man), A (the map of the lands at 2,8, the tower, poked from Vingaard's 11,9 with 0x4C39 0),
+J (the tower 11,3 E after SIR DURFEY's join, game speed 0); the old ten in combat220/bak/SAVE_before; ours on
+combat220/dkgameB):** **The walk's rules (ECL1.33):** the move from 4,9 facing S with 0x4C53 3 sets 0x4C0F 1 and zeroes
+0x4C06 and 0x4C15 (0x822D: the position before the step); then each move reads the wall ahead (0x4C05) in 0x9D6B (base
+0x7FFE: 0 0 0 0 2 1 0 2 0 2 0 2 0 2 1 0): kinds 5 and 14 count (0x833E: SPRITE_START 98, the red door, then the
+4C15'th of FAINT SOUNDS x2, LOUDER, DEATH AHEAD, LOUDER, STOP, LOUDER, IN THE DOOR AT RIGHT, LOUDER; before the
+step), 4, 7, 9, 11, 13 end it (WHISPERS FADE AWAY., 0x4C0F 0), any other kind does nothing. The hiding man stands on
+the event-35 squares **12,11** and 11,15 (combat219's README said 11,11) when 0x4C06 equals 0x9D60[0x4C57] (9, 9, 10,
+10). Vingaard wraps (9,15 S steps to 9,0); 23 doors count, more than combat219's list (`walk.py` lists them and finds
+a path: 31 steps, 9 doors, from 4,10 to 12,11). The walk's two bars (5,11 and 9,0) are forced and fight one time in
+three at night whatever the choice (0x8895: RANDOM 2 against the choice; LEAVE too; the original fought at both: Alt-X).
+**Compared:** the candle, the seller, FAINT SOUNDS and the first bar from F (f/a0-c0 equal; after the bar only the clock,
+the original's fight took a minute); B to C, 37 frames (r0-w9), then the hiding man from C, 17 frames (z0-C0: A DOOR
+IS REVEALED!, PICTURE 86, TALK, GOOD, YES, YES, SIR LOIN, journal 66, 25,000 XP, GO NOW), the walk's end from B (9,1 S,
+kind 4: E0-E4), leaving Vingaard from E (YOU ARE ABOUT TO LEAVE. CONTINUE? YES, the map's ENTRANCE TO VINGAARD KEEP:
+N3-O0), the tower from A (YOU ARE AT THE HIGH CLERISTS TOWER., the council knight, the tour, the crypts: a10-a26),
+its first fight (b1: the field equal but the lit member, dice), the won pages and DURFEY's join (c1-c4, d0-d1), and
+slot J loaded (g92): **all pixel-equal after five fixes.** (1) **A step drops the on-move's figure (every game):** the
+red door stayed in ours' view after the step when the square's event exits without clearing (events 36, 41); the
+original draws the new square's room with the text kept (f/v2, w6, w9; all four rebuilds' GameLoop redraw the map view
+after ResolveMovement). (2) **CLEAR_TEXT_EXIT draws a script-moved square:** the hiding man moves the party to 12,12
+(ADD, CALL 0x2DCB), shows PICTURE 86 and moves it back (SUBTRACT) before CLEAR_TEXT_EXIT; the original draws 12,11 S
+(f/C0; a turn and back gives the same view, f/D1), ours kept 12,12's (Pools' EclRedrawExit: UpdateEclDisplay redraws
+while a picture or figure is up). (3) **DELAY is a fixed 600 ms, text types at speed x 3 ms** (the tour's steps 0.55 s
+apart at speed 0 and at 5; the 39-letter text 0.63 s longer at 5; Pools' EclDelay Delay(600), textrend gameDelay x 3;
+game.json delay_ms, typing_ms); ours had Pool's speed x 225 ms, and at the saves' speed 0 ran the tour at once.
+(4) **Monsters from MON1 on every disk** (ECL2.48's LOAD_MON 1 and 17; DKK ships only MON1: game.json monster_file);
+ours read MON2CHA, found nothing and won at once. (5) **A join keeps the lit member** (NPC_ADD 74, SIR DURFEY on row 10
+in light cyan, SIR LOIN lit after the script and after a turn: npc_add lit_kept). And ours' mini-map (QoL, every game)
+repainted its old rope over the seventh row's AC and HP after the join (the frame's cells now cleared each paint).
+**Next on the path:** the tower's crypts (ECL2.48's events 2-14: the crypts torn open, the hordes, OFF LIMITS gates,
+YOU DESCEND WITH OTHER KNIGHTS; random undead after ten quiet steps, 0x8ADD) from slot J.
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
