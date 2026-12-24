@@ -245,3 +245,43 @@ destroyed: everything left, a roll of 10+ with a count of 9 or more. `turn_try()
 going on through the kinds) and turned-versus-destroyed as modelled.** Not seen: how many tries a cleric has (each TURNed
 once; the fight ended).
 
+
+## The foes' blows at their own THAC0, and TURN's tries (Rematch 17)
+
+**(a) THAC0 pricing: tried, and it unsorts the bar; the default stays THAC0 10.** The Lead's answer (22:27): price each
+side's durability at the other side's own THAC0s, not a THAC0 10 blow. `dqrace.py pr ... --thac0 own` now does this
+(the attackers' THAC0s weighted by each one's damage a round; the no-armour scale of spells, breath and poison by the same
+blows); `--thac0 foes` prices only their blows against our AC (our blows stay THAC0 10); the default `--thac0 10` reads
+exactly as before (both bars diffed unchanged; the race bar doesn't use durability).
+
+| Fight (`racebar.sh "" pr`) | Outcome | THAC0 10 | foes | own |
+|---|---|---|---|---|
+| HELP BIRD, the plan | won | 4.8 | 5.2 | 3.3 |
+| L6 ettins and trolls | won | 5.8 | 6.7 | 9.3 |
+| L47 hydras | won | 4.2 | 2.9 | 3.9 |
+| L9 gorgon patrol | lost x3 | 3.0 | **3.7** | **5.4** |
+| L8 fire elementals | lost x3 | 2.5 | 1.9 | 2.8 |
+| L7 beholder war | lost | 1.1 | 1.3 | 1.9 |
+| L3 web / L3 horde | lost x2 each | 1.2 / 1.0 | 1.3 / 1.2 | 1.8 / 1.8 |
+| HELP BIRD, melee only | lost x9 | 1.5 | 1.7 | 1.1 |
+| L10 iron golems | lost x2 | 1.3 | 0.9 | 1.2 |
+| L42 2nd Deep horde | lost x2 | 0.6 | 0.6 | 1.0 |
+
+**With either new pricing no line sorts wins from losses:** L9 (lost three times) rates above L47 (won) under `foes`,
+and above HELP BIRD's plan and L47 under `own`. L9's gorgons are THAC0 12 against the party's AC -1 .. -5, so their blows
+count for little; the fight was lost to the stone breath and the beholder's rays (the save `dq_I_L9won_stoned508`: two
+members stoned, three dead), which the PR prices by assumption (`STONE_FAIL`, `RAYS_LOST`). The finer armour price makes
+L9 hang on those assumptions alone. **So the PR tables above stay at THAC0 10**, and the question goes back to the Lead:
+keep THAC0 10 until the gorgons' stone breath and the rays are seen (a count from a film), or adopt `own` and treat L9 as
+a known miss of the specials. At `own` (lab: `rm1/pr/compare_thac0own_rm17.txt`, rows in `rows_true*_thac0own.json`), two rows of the true-count tables cross 4:
+N23 the enchanted aurak 2.1 -> 4.3, the undead and death dragons ("I must insist") 4.8 -> 2.2; T42 1.8 -> 0.7, T38
+6.3 -> 15.6, A19 27.8 -> 14.5, A13 1.7 -> 3.3; the rest under 4 stay under 4.
+
+**TURN's tries, seen** (Methods 10: the film, then the routine). Player 535's coffin fight (T49, 27:9B9B: skeleton
+warriors, spectres, wraiths, vampire thieves; `~/gbr/player_lab/dq/runs/player_535/t49.log`): BOO BEGONE TURNs at
+22:35:59 (a vampire thief, five spectres and three wraiths turned: one roll going on down the kinds), and **again in the
+same fight at 22:39:06: "NOTHING HAPPENS..."**; BOO's menu at 22:39:26 still offers TURN. BAND's one TURN (22:36:31)
+also reads NOTHING HAPPENS. In the PoD rebuild's routine that line is a try that turned nothing (the roll failed on what
+is left), not a refused try: each try counts one against the limit, and the menu offers TURN while the tries are under
+the limit, one for each undead LOAD_MON. T49 loads four undead records, so four tries each: two used, TURN still offered,
+**as `turn_tries()` has it** (one per undead kind). Not seen: the menu losing TURN (a cleric using up its tries).

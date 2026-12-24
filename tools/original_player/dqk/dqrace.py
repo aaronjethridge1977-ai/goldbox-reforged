@@ -4,7 +4,7 @@
   dqrace.py PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells]
   MONSTER: a name (dqmon find), a record number (dqmon's), idGID (the ECL's LOAD_MON id: id88x2 = 2 enchanted
   kapaks; dqmon.by_id) or a JSON row file.
-  dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT] [--front N]   the Power Rating (Jeremy 2026-12-23 17:26)
+  dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT] [--front N] [--thac0 10|foes|own]   the Power Rating (Jeremy 2026-12-23 17:26)
   pr counts the clerics' TURN UNDEAD (the game's table in DQK.EXE) and rates the fight on what it leaves; --front N:
   only the N hardest-hitting foes reach us at once; a level drain costs 15 HP a level a hit (Rematch 15).
   --level N: the game's difficulty (camp ALTER LEVEL: 1 Novice .. 5 Champion; default the save's byte 0x26, else 3):
@@ -14,8 +14,9 @@
 The PR: sqrt(Offense x Durability) for each side. Offense = expected damage a round against AC 0 (weapons), plus the
 memorized spells over a 5-round fight (blasts on the biggest group they hurt, up to --area; Sleep, Hold, Stinking
 Cloud, Snake Charm as the HP of the foes they take out; what ignores armour counts at its AC 0 equal); theirs adds breath (a dragon's HP on up to 3), a caster's
-blasts, save-or-die poison and a beholder's rays. Durability = HP (and the clerics' cures) over the chance a THAC0 10
-attacker hits each one. (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
+blasts, save-or-die poison and a beholder's rays. Durability = HP (and the clerics' cures) over the chance the other
+side's blows hit each one: a THAC0 10 blow (the default, the calibrated bar), or with --thac0 own their own THAC0s
+(weighted by each attacker's damage; --thac0 foes: the foes' blows only). Rematch 17: own THAC0s unsort the bar (L9). (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk. Then the opening (our
 best round 1 and theirs), and below 2 the ways to raise it (the sheet, buffs, spell choice) before tactics or a skip.
 
 --no-area: no blast can be placed (foes mixed among ours: the web, the camp horde); --no-spells: weapons only.
@@ -415,6 +416,8 @@ def verdict(party, ms0, table, hp0, heal):
 PR_ROUNDS = 5          # spells count over a 5-round fight
 SLEEP_HD = 10          # Sleep's 4d4 hit dice of foes (Strategist 10; DQK's own not read)
 DRAIN_HP = 15          # a level drained, priced in HP (gear.py's DRAIN_COST; Strategist 10)
+THAC0 = ['10']         # --thac0 10 | foes | own: the blows durability is priced at (blows_of(); default 10, the
+                       # calibrated bar; own: both sides at their own THAC0s; foes: theirs only. Rematch 17)
 FRONT = [None]         # --front N: only the N hardest-hitting foes reach us at once (the battlefield)
 HOLD_PICKS = {'Hold Monsters': 4, 'Hold Person': 3}   # DQK's Hold Monsters aims four picks (seen, Player 506)
 SAVE_FAIL = 0.5        # a foe's save against a control spell when the record gives none (assumed)
@@ -489,7 +492,7 @@ def our_offense(party, ms, area, spells=True):
 	tot = sum(m['left'] for m in alive) or 1
 	w = sum(m['left'] / tot * sum(weapon_dmg(c, dict(m, ac=0)) for c in party if c.get('up', True)) for m in alive)
 	sp = sum(spell_value(x, c, ms, area)[0] for c in party if c.get('up', True) for x in c.get('spells', [])) if spells else 0
-	return w + min(sp, sum(m['left'] for m in ms)) / PR_ROUNDS * no_armour(alive)
+	return w + min(sp, sum(m['left'] for m in ms)) / PR_ROUNDS * no_armour(alive, blows_of(party))
 
 
 def turn_total(party, ms):
@@ -532,7 +535,7 @@ def their_offense(ms, party):
 		if 64 in ids or 86 in ids:
 			ex += PR_ROUNDS * sum(t['n'] * p_hit(m['thac0'], 0) for t in m['attacks']) * (0.35 if 64 in ids else 0.45) * avg
 		if 117 in ids: ex += PR_ROUNDS * RAYS_LOST * avg
-	return w + ex / PR_ROUNDS * no_armour([c for c in party if c.get('up', True)])
+	return w + ex / PR_ROUNDS * no_armour([c for c in party if c.get('up', True)], blows_of(ms))
 
 
 def drain(m):
@@ -541,18 +544,45 @@ def drain(m):
 	return 2 if 'drains two levels' in w else 1 if 'drains one level' in w else 0
 
 
-def no_armour(side):
-	"""Spells, breath, poison and rays ignore armour, but durability divides HP by the chance a THAC0 10 blow hits:
-	so their damage counts at AC 0's equal, p10(0) / p10(the side's mean AC) (both sides alike)."""
+def blows_of(side):
+	"""[(THAC0, weight)]: the side's blows, each attacker weighted by its damage a round before the dice hit (a member:
+	attacks x the dice's average, in melee only; a living foe: its attacks' n x average, the FRONT[0] hardest hitters
+	only when --front). None of them, or --thac0 10 (the default), or --thac0 foes for our blows: [(10, 1)], the
+	calibrated THAC0 10 (Rematch 17: the Lead's 22:27 answer to (a) unsorts the bar at L9; see darkqueen-pr.md)."""
+	foes = bool(side) and isinstance(side[0].get('attacks'), list)
+	if foes:
+		alive = [m for m in side if m['left'] > 0]
+		if FRONT[0]:
+			alive = sorted(alive, key=lambda m: -sum(a['n'] * a['avg'] for a in m['attacks']))[:FRONT[0]]
+		out = [(m['thac0'], sum(a['n'] * a['avg'] for a in m['attacks'])) for m in alive]
+	else:
+		out = [(c['thac0'], c.get('attacks', 1) * (c['dice'][0] * (c['dice'][1] + 1) / 2 + c['dice'][2]))
+			for c in side or [] if c.get('up', True) and c.get('front', True) and c.get('dice')]
+	out = [(t, w) for t, w in out if w > 0]
+	return out if out and THAC0[0] in ('own', 'foes' if foes else 'own') else [(10, 1.0)]
+
+
+def p_by(bl, ac):
+	"""The chance one of the blows BL hits AC (their weighted mean)."""
+	return sum(w * p_hit(t, ac) for t, w in bl) / sum(w for _, w in bl)
+
+
+def no_armour(side, by=None):
+	"""Spells, breath, poison and rays ignore armour, but durability divides HP by the chance the other side's blows
+	(BY: blows_of(); none: THAC0 10) hit: so their damage counts at AC 0's equal, p(0) / p(the side's mean AC)."""
 	if not side: return 1.0
-	return p10(0) / p10(sum(c['ac'] for c in side) / len(side))
+	bl = by or [(10, 1.0)]
+	return p_by(bl, 0) / p_by(bl, sum(c['ac'] for c in side) / len(side))
 
 
-def durability(side, heal=0.0):
+def durability(side, heal=0.0, by=None):
+	"""HP (and cures) over the chance the other side's blows hit each one: their own THAC0s (BY: blows_of() of the
+	attackers; none: THAC0 10), so armour counts for more against weak crowds than against strong ones."""
+	bl = by or [(10, 1.0)]
 	up = [c for c in side if c.get('up', True) and c.get('left', 1) > 0]
-	hp = sum(c.get('left', c.get('now', c['hp'])) / p10(c['ac']) for c in up)
+	hp = sum(c.get('left', c.get('now', c['hp'])) / p_by(bl, c['ac']) for c in up)
 	ac = sum(c['ac'] for c in up) / max(1, len(up))
-	return hp + heal / p10(ac)
+	return hp + heal / p_by(bl, ac)
 
 
 def pr(o, d): return (max(0.0, o) * max(0.0, d)) ** 0.5
@@ -642,8 +672,8 @@ def raise_list(party, ms, area, src=None):
 
 def rate(party, ms, area, spells=True):
 	heal = sum(CURES.get(x, 0) for c in party for x in c.get('spells', [])) if spells else 0
-	po, pd = our_offense(party, ms, area, spells), durability(party, heal)
-	fo, fd = their_offense(ms, party), durability(ms)
+	po, pd = our_offense(party, ms, area, spells), durability(party, heal, blows_of(ms))
+	fo, fd = their_offense(ms, party), durability(ms, 0.0, blows_of(party))
 	return dict(po=po, pd=pd, pp=pr(po, pd), fo=fo, fd=fd, fp=pr(fo, fd))
 
 
@@ -652,7 +682,8 @@ def cmd_pr(a):
 	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
 	field = a[a.index('--field') + 1] if '--field' in a else None
 	FRONT[0] = int(a[a.index('--front') + 1]) if '--front' in a else None
-	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field', '--front', '--level'))]
+	THAC0[0] = a[a.index('--thac0') + 1] if '--thac0' in a else '10'
+	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field', '--front', '--level', '--thac0'))]
 	pos = [x for x in a if x not in opts]
 	src = pos[0]
 	party = json.load(open(src)) if src.endswith('.json') else party_from_save(src)
@@ -681,7 +712,7 @@ def cmd_pr(a):
 			turned_by_name(ms_all, party)), (r0['pp'] / max(0.01, r0['fp'])) ** 2))
 	if sp:
 		left, notes = opening(party, ms, area)
-		f2 = pr(their_offense(left, party), durability(left))
+		f2 = pr(their_offense(left, party), durability(left, 0.0, blows_of(party)))
 		hit, why = their_opening(ms, party)
 		p2 = [dict(c) for c in party]
 		for c in sorted(p2, key=lambda c: c['ac'], reverse=True):
@@ -689,7 +720,7 @@ def cmd_pr(a):
 			t = min(hit, c['hp']); c['now'] = c['hp'] - t; hit -= t
 			if c['now'] <= 0: c['up'] = False
 		heal = sum(CURES.get(x, 0) for c in p2 if c.get('up', True) for x in c.get('spells', []))
-		pp2 = pr(our_offense(p2, ms, area), durability(p2, heal))
+		pp2 = pr(our_offense(p2, ms, area), durability(p2, heal, blows_of(ms)))
 		print('OPENING our round 1: %s' % ('; '.join(notes) or 'nothing cast'))
 		print('        leaves their PR %.0f of %.0f%s' % (f2, r['fp'], '  -> our round 1 ends this' if f2 < 0.5 else ''))
 		print('        their round 1 (%s) leaves ours %.0f of %.0f' % (', '.join(why) or 'blows only, once in contact',
