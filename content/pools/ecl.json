@@ -1,5 +1,5 @@
 {
-	"_about": "Pools of Darkness' script memory and opcode table (main chat 301, the Lead's (a), docs/pools-changes.md sections 4.1-4.2 and 6; Talonius' Pools of Darkness rebuild v1.1, eclvm.pas DispatchEclCommand and eclmenu.pas GbvmZone, read only; nothing copied). Lab only (GBR_GAME=pools). ops: section 4.1's 17 changes from Silver Blades, as tools/ecl.py --pools (all 56 blocks of ECL1 decode with no error; ecl_script.gd decodes them the same, lab c301/t301a): Death Knights' table (content/deathknights/ecl.json, Combat 210-212) but LOAD_FILES (0x21) takes 2 operands and 0x37 is FIND_NPC (name, destination), not DKK's wall loader. Pools has no opcode past 0x41 (the engine's table keeps Pool's 0x42-0x4C; no Pools block reaches one). banks: bank 0 is 0x0001-0x0400 (address A at the record's byte A - 1, the .PTY's first 1,024 bytes); its meanings aren't Pool's (Pools' 0xE7, used 13 times, would land on the engine's VIEW_3D at 0x49E6), so it goes to 0xD000, memory no engine cell names, and the cells whose meaning the engine has go to the engine's own one by one (the 1-byte banks, matched first: x, y, facing, wall ahead, the square's event, the party size, the 3D flag); the character window 0x0401-0x0800 at 0xD400 (plain bytes until the raw record, section 4.2b); the script at 0x8000-0x9DFF. rules: byte_bank (main chat 301). **Not yet (next, in the doc's order):** the other named cells (0x13 map id, 0x05-0x0B the clock, 0x16 the previous script, 0x1A, 0x27 the difficulty, 0x30 the training mask...), 0x23 the raw facing and 0x10 Detect Magic (the read's own), a word over a routed cell, the character window as the raw record, and the new ops' handlers (JOURNAL_ENTRY, PLAY_SOUND, FIND_NPC, SHOP as Pools' own). divide_remainder: bank 0x29 (a byte). calls (section 4.3): Pools' CALL key is the operand itself: 1 the refresh (the engine's 0x2C90), 2 one step ahead (0xC01E); 3, the picture's next frame (block 4, the demo, only), has no engine routine yet. No press_text: Pools' horizontal menus don't replace a one-choice prompt (section 4.6).",
+	"_about": "Pools of Darkness' script memory and opcode table (main chat 301, the Lead's (a), docs/pools-changes.md sections 4.1-4.2 and 6; Talonius' Pools of Darkness rebuild v1.1, eclvm.pas DispatchEclCommand and eclmenu.pas GbvmZone, read only; nothing copied). Lab only (GBR_GAME=pools). ops: section 4.1's 17 changes from Silver Blades, as tools/ecl.py --pools (all 56 blocks of ECL1 decode with no error; ecl_script.gd decodes them the same, lab c301/t301a): Death Knights' table (content/deathknights/ecl.json, Combat 210-212) but LOAD_FILES (0x21) takes 2 operands and 0x37 is FIND_NPC (name, destination), not DKK's wall loader. Pools has no opcode past 0x41 (the engine's table keeps Pool's 0x42-0x4C; no Pools block reaches one). banks: bank 0 is 0x0001-0x0400 (address A at the record's byte A - 1, the .PTY's first 1,024 bytes); its meanings aren't Pool's (Pools' 0xE7, used 13 times, would land on the engine's VIEW_3D at 0x49E6), so it goes to 0xD000, memory no engine cell names, and the cells whose meaning the engine has go to the engine's own one by one (the 1-byte banks, matched first: x, y, facing, wall ahead, the square's event, the party size, the 3D flag); the character window 0x0401-0x0800 at the engine's 0x6B00, the member's own record (rule window_raw, section 4.2b); the script at 0x8000-0x9DFF. rules: byte_bank, window_raw (main chat 301). **Not yet (next, in the doc's order):** the other named cells (0x13 map id, 0x05-0x0B the clock, 0x16 the previous script, 0x1A, 0x27 the difficulty, 0x30 the training mask...), 0x23 the raw facing and 0x10 Detect Magic (the read's own), a word over a routed cell, the window's other writes (age, movement, alignment, base AC, magic resistance, side), and the new ops' handlers (JOURNAL_ENTRY, PLAY_SOUND, FIND_NPC, SHOP as Pools' own). divide_remainder: bank 0x29 (a byte). calls (section 4.3): Pools' CALL key is the operand itself: 1 the refresh (the engine's 0x2C90), 2 one step ahead (0xC01E); 3, the picture's next frame (block 4, the demo, only), has no engine routine yet. No press_text: Pools' horizontal menus don't replace a one-choice prompt (section 4.6).",
 	"banks": [
 		{
 			"game": "0x0034",
@@ -51,9 +51,9 @@
 		},
 		{
 			"game": "0x0401",
-			"engine": "0xD400",
+			"engine": "0x6B00",
 			"size": "0x400",
-			"what": "the character window, 0x0401-0x0800: plain bytes for now (next: the current member's raw record, section 4.2b)"
+			"what": "the character window, 0x0401-0x0800: the current member's own record, byte n at window offset n (rule window_raw)"
 		},
 		{
 			"game": "0x8000",
@@ -156,6 +156,8 @@
 	"divide_remainder": "0x0029",
 	"rules": {
 		"byte_bank": true,
-		"_byte_bank": "Pools' bank 0 is bytes: type 0x01 reads and writes one, 0x03 and 0x81 two (little-endian, the high byte at the next address); the destination's type picks a write's width (section 4.2; scripts/ecl_vm.gd _value / _write). Not yet: GET TABLE / SAVE TABLE / FIND NPC's own widths, a type-0x02 destination."
+		"_byte_bank": "Pools' bank 0 is bytes: type 0x01 reads and writes one, 0x03 and 0x81 two (little-endian, the high byte at the next address); the destination's type picks a write's width (section 4.2; scripts/ecl_vm.gd _value / _write). Not yet: GET TABLE / SAVE TABLE / FIND NPC's own widths, a type-0x02 destination.",
+		"window_raw": true,
+		"_window_raw": "The window is the member's raw 510-byte record (section 4.2b; scripts/ecl_vm.gd _char_get_raw / _char_set_raw, from RecordMap.from_engine: the live values), read and written a byte at a time with the byte bank's widths; writes reach the memorized spells, coins, current HP and status (Pools' others not yet). Main chat 301."
 	}
 }
