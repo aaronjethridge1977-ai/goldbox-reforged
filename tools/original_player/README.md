@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 573 (2026-12-24): the generals' treasure; chase fight 4 won first try, none down; DOSBox left on its victory screen
+
+- **Run `player_574`, 12:37 - 12:58, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
+  3466787 left on fight 4's victory screen** ("EACH CHARACTER RECEIVES 6735 ... FOUND TREASURE, PRESS RETURN"): no save
+  point in the chase. **Next: RETURN, the treasure (spears, darts: left before), "NOW TRANDAMERE FLEES ... FOLLOW?" YES
+  -> fight 5** (Davik along). If DOSBox is gone: `./start.sh I`, the generals, fight 4 again.
+- **The generals' treasure:** SIR was OVERLOADED (the TAKE flashes it for ~0.3 s); MOONSHINE took the QUARTER STAFF and
+  30 DARTS. "DO YOU FOLLOW?" YES -> "BAKALI AND DRACONIANS ARRIVE" (no Davik text this time).
+- **Fight 4 (plan `runs/player_574/plan_f4.md`, fresh planner; won first try, none down, 26 min):** a new start, **SIR
+  on the field** (27,12). **LUNA DBF on the empty 23,15**: both bozaks and a sivak dead, the three auraks mad, a bakali
+  hurt. **MOONSHINE's DBF: no TARGET on any empty row-15 square from 25,11** (30,15, 29,15, 28,15, 31,15): aimed on
+  warlord E's 2nd square **31,14** (BAND 13 away): all five bakali hurt (53/26). MOONSHINE MM on the fresh aurak (34);
+  LUNA Fireball on 32,14 (one bakali dead, two warlords to 16-19). **A risen aurak takes 0 from blows** (SIR, AXEL) and
+  explodes by itself two rounds on (5-10 and a stun to the adjacent: BOO stunned). Heals: BAND Heal on GRUNSCHKA (54 ->
+  135) and AXEL (87 -> 130), Cure Critical on herself twice and BOO; BOO Heal on herself (30 -> 93); SIR CLW. BAND's
+  2-square walk to BOO drew a warlord's free blows (27): cures go from where the cleric stands. The last warlord
+  SURRENDERED; the last aurak exploded; CONTINUE BATTLE YES gave one more round (BAND had no cures left).
+- **Fight 5 opens at:** SIR 107/125, AXEL 130/133, BAND 67/94, BOO 54/94, LUNA 53/59, MOONSHINE 32/61, GRUNSCHKA
+  135/137. **Left:** LUNA Fireball 1, Meteor Swarm, Hold Monsters 2, Cones 2; MOONSHINE Fireball 3, Meteor Swarm, Otto's
+  2, Hold Monsters 2 (both DBFs spent; no MM); BAND no Heal or Cure Critical (Cure Serious?); **BOO Cure Critical 2: cast
+  them round 1 (MOONSHINE, BOO)**; SIR no CLW. Fight 5's plan (`runs/player_572/plan_f5.md`) needs a fresh look: no DBF.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 572 (2026-12-24): the generals (H24) won again, none down; DOSBox left on the victory screen
 
 - **Run `player_573`, 12:09 - 12:35, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
