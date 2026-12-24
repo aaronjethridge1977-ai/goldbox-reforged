@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 536 (2026-12-23): fight 53 (the vampires, 18,9) lost twice (two drains in round 1); to be passed by edit
+
+- **Run `player_536` (lab folder `runs/player_537`, the launcher's LEAD_RUN), 23:02 - 23:15, unattended; stopped at the
+  context line** (reloaded at slot J, not in a fight).
+- **53's field** (*seen*): 4 VAMPIRE MAGE (50 HP), 6 VAMPIRE CLERIC (50), 6 VAMPIRE (41), 5 SPECTRE (36), AC 1-2, in four
+  knots at range 4-10 all round the party (W 20,12; NW 22,7; E 34,13; SE 33,18): no fall-back square. All reach the
+  party in round 1.
+- Camp buffs: Prayer (BOO) and Bless (BAND) cast in camp at 18,8 were on all seven (status ids 49, 1). **No PfE**: no
+  member has it memorized (Player 535's PfE line was spent in T49).
+- **Try 1** (log `runs/player_537/t53.log`): LUNA's Delayed Blast at 34,13: a vampire and a spectre dead (57); **the vampire
+  mage at the aim took nothing, the clerics 14** (resistance, *seen* both tries). BOO's TURN: nothing. VAMPIRE CLERIC #12
+  (from 33,12) hit BAND for 5: **GETS DRAINED**. Loss 1.
+- **Try 2** (`t53b.log`): MOONSHINE's Delayed Blast at 20,13: 2 vampires and a spectre dead; BOO's TURN nothing again;
+  VAMPIRE MAGE #9 (from 32,18) hit AXEL for 10: **GETS DRAINED**. Loss 2: **card 17, pass by edit.**
+- **The done bit** (*code*, ECL.GLB index 27, which the lab's listings call 'ECL 43'; handler A15B): [00AF] = 1,
+  [00BF] = 41, GOSUB AE11 tests var [0169] + 41 / 8 = **[016E], mask 0x02** (AE40's table 01 02 04 ..). Not yet checked in
+  DOSBox. The branch after COMBAT (the fifth Oracle piece "tossed to the floor", XP, treasure) is undecoded: the
+  listing stops at A175 (an opcode glbecl.py doesn't know); its bytes start at A176 in that block.
+- Defeat report `runs/player_537/defeat_T53.md` (copy `tools/original_player/defeat_T53_p536.md`). DOSBox :96 **pid
+  1127525** (slot J, 18,8 W). No difference from the original; no code change.
+- Next: decode A176.. (the win: the piece, XP), edit slot J (the bit, XP, the piece), step S: no fight; then 15,10 (rest).
+
 ## Player 535 (2026-12-23): T49 the coffin won (try 2); the fourth Oracle piece (52); 53's door saved
 
 - **Run `player_535`, 22:42 - 23:00, unattended; stopped at the context line** (not in a fight; door save J at 18,8 W).
