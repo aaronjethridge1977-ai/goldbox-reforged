@@ -6913,12 +6913,12 @@ func _area_name(e: Dictionary) -> String:
 	if _mode == Mode.WALK and _vm_file > 0:
 		# Walking: the running script's area (a block may draw another block's map: 8:29's catacombs are
 		# GEO8 block 32).
-		var w := AreaNames.lookup(_vm_file, _vm_block, "", _pos)
+		var w := AreaNames.lookup(_vm_file, _vm_block, "", _pos, _vm.read_var)
 		if String(w.get("name", "")) != "":
 			return w.name
 	var digits := String(e.get("file", "")).to_upper().trim_prefix("GEO").get_slice(".", 0)
 	if digits.is_valid_int():
-		var a := AreaNames.lookup(int(digits), int(e.id), "", _pos)
+		var a := AreaNames.lookup(int(digits), int(e.id), "", _pos, _vm.read_var)
 		if String(a.get("name", "")) != "":
 			return a.name
 	# The old short table is Pool's (P171, main chat 205: Curse's Tilverton was titled BUCCANEER BASE); every other game
