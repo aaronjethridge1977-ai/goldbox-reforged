@@ -45,3 +45,6 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T08:47:39	player_564	darkqueen	set	palace		0.6	2	lost	24.0	hand		
 2026-12-24T09:40:11	player_568	darkqueen	wander	hawkbluff-dungeon	THENOL FANATIC x2, THENOL WARLORD x2, THENOL WARRIOR x4		1	handback	2.7	auto	17	
 2026-12-24T09:46:13	player_568	darkqueen	set	hawkbluff-jailer-ambush			1	won	10.0	hand		
+2026-12-24T09:53:08	player_569	darkqueen	wander	Hawkbluff Davik patrol	THENOL FANATIC x6, THENOL WARLORD x4, THENOL WARRIOR x4, THENOL WIZARD x2		1	handback	0.6	auto	2	
+2026-12-24T10:02:21	player_569	darkqueen	wander	Hawkbluff Davik patrol	AURAK DRACONIAN x1, BOZAK DRACONIAN x1, SIVAK DRACONIAN x2, THENOL PRIEST x2, THENOL WARRIOR x2		1	handback	1.6	auto	13	
+2026-12-24T10:06:22	player_569	darkqueen	set	Hawkbluff Davik patrol		0	2	lost	12.0	hand		

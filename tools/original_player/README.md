@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 568 (2026-12-24): the Davik patrol lost twice and passed by edit; the inn; rested at 0,14
+
+- **Run `player_569`, 09:48 - 10:07, unattended; stopped at the context line (no fight in progress).** DOSBox :96
+  **pid 3103172** (new: `start.sh I` twice) at Hawkbluff, **block 13 at 0,14 facing N (the guard station to level 2)**,
+  rested, full HP and spells. **Slot J = `hawk569_station_davik` (Davik's bit set back: load this)**; slot I =
+  `hawk569_station` (the same square, **Davik's bit still clear**, [00B5] = 5). Next: J, step N (level 2 0,26), 1,25 E
+  (level 3 15,7), the generals.
+- **The Davik patrol (*code* block 28 9D33, block 29 8519 / 84FE; *seen*):** with Davik along ([00B5] & 32) and
+  [00A0] < 4, **events 17 / 20 on level 1** (seen at 6,13 S and 1,10 N) start "THESE ARE THE ONES THAT HAVE DAVIK WITH
+  THEM!": RANDOM 5 + 12 -> [00AC], one of five patrols; **no done flag** (it can fire on each crossing). Try 1: 16 foes
+  (4 warlords, 7 fanatics, 4 warriors, **2 Thenol wizards**): LUNA killed, MOONSHINE down in the first enemy turns.
+  Try 2: 9 foes (warriors, aurak, bozaks, sivaks, **2 Thenol priests**): **the free priest's Blade Barrier ("IS CUT BY
+  KNIVES", 35-39 a hit) killed MOONSHINE** and cut LUNA. Both reloaded: **two losses (card 17): passed by edit**:
+  [00B5] 36 -> 4 in slot I, out through 6,13 to town, then 37 again (J). Defeat report
+  `~/gbr/player_lab/dq/runs/player_569/defeat_patrol.md`; door save `.lab/for-jeremy/darkqueen-hawkbluff-davik-patrol/`.
+  Its XP is not added (not known yet). The aurak gave no TARGET to AXEL's aim at range 1 (try 2).
+- **No REST in the dungeon** (the camp menu has none). **The inn (*code* block 28 989D -> block 31 81ED; *seen*):**
+  event 3 at **7,16, step S from 7,15**; ROOM? YES, WORSHIP? YES (no risk); the room is **8,16** (E); `dqc rest` and
+  `dqc fix` worked there (7:45 h).
+- Gate waivers logged for BAND / BOO's empty 2nd-level slot (the forced patrol).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 567 (2026-12-24): out of Davik's cell; the jailer's ambush won; the generals' door found
 
 - **Run `player_568`, 09:29 - 09:47, unattended; stopped at the context line (after the fight).** DOSBox :96 **pid
