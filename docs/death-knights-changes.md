@@ -541,6 +541,14 @@ exit_keeps_list (Curse's, main chat 222), CLEAR_TEXT_EXIT keeps it as EXIT does 
 and in a move-mode game MOVE and the keys in move mode leave the list (main.gd _move_key_keeps_list; Silver too, from
 the code). Ours g33-g50 equal the original's but for the dice's HP digits.
 
+**The walking CAST (Combat 223, lab combat223; the original on :90 from slot G, BAND AIDA's CURE SERIOUS WOUNDS):**
+CAST SPELL ON WHOM offers SELECT alone, no EXIT (f/cg3, a second look f/cw2; Pools' rebuild's SelectChar offers
+Select Exit, DKK shows only SELECT), and Esc there backs out to the spell list with the spell lit (cw3); Pool's Esc
+keeps the question with the light off. After the cast the list again, (2) (ch0: ours the same). Leaving the list,
+the walking menu lights CAST again (cw4; ours lit AREA: the walking light kept across ENCAMP only). Built: menus
+whom_select_only (camp_screen.gd _whom_words), and walk_light_kept across the walking CAST (main.gd). Ours' w0-w4
+equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' states differ).
+
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
    **0x2DCB** (62 uses: Silver Blades' refresh key, not Champions' 0x2E10) and **0xC01E** (7, the step, as Champions),
