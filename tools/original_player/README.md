@@ -14703,6 +14703,40 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 547 (2026-12-24): into the palace; the escort and the rebels' ambush; 'Vhlarr magnar!' lost, reloaded
+
+- **Run `player_548`, 02:48 - 03:05, unattended; stopped at the context line.** DOSBox :96 **pid 1860934** (restarted by
+  `./start.sh I`; the old 1532281 stopped). Slot I = `palace547_escort` (the palace dungeon, block 9 at 16,25 facing E,
+  the draconian squad with us; all near full HP).
+- MOONSHINE scribed **Cloud Kill** (MAGIC, SCRIBE: `Down` to the row, `s` marks it `*`, `e`, KEEP; it is written on the
+  rest). **The 1st-level slots were 7 (LUNA, bonus 1) and 6 (MOONSHINE), not 3/4**: all Magic Missile. Rest 8:45 h at
+  the guard room; `dqsheet --brief`: SPELLS clear. Saves `aurim547_guard`, `aurim547_rested`.
+- **The palace doors (*code*, ECL 30 8888, file block 16):** event 12 with bit 7 clear (`dqw map` shows `.`;
+  `local/idgrid.py 8` shows `12'`): **front 20,18 / 20,19 facing W** (x > 19: "the great wooden doors"), rear 18,5. Step
+  into the door: BASH PICK CAST **KNOCK** LEAVE: KNOCK, any member, "RING OF DECEPTION GLOWS", ENTER, YES (uniforms +
+  [007C] the Clay Pass) -> NEW_ECL 34 (file block 19): block 9 at 13,13. Saved `palace547_front` at the door.
+- **Block 9 holds every palace level** (level [019B]: 1 the dungeon, 2 the first ring 0-13 x 0-13, 3 the second ring,
+  4 the inner palace). **Stairs (*code*, 86C0, ids 39-48; the step into the stair wall asks GO UP/DOWN):** the target
+  x,y,level from the ECL's bytes at AC97 / ACA6 / ACB5 (index id - 39): 39 (first ring 5,8) -> 27,25 level 1; 40 ->
+  4,12 L2; 41 -> 0,1 L2; 42 / 43 -> 20,6 / 21,6 L3; **46 (first ring 0,1) -> 14,0 L3; 47 (4,12) -> 17,12 L3**; 48
+  (dungeon 27,25) -> 5,8 L2.
+- **Guard posts (ids 50-60, *code* 823C):** "SHOW SOMETHING?" YES, **CLAY TABLET** (offered only with the pass):
+  ushered through (12,10 -> 10,10; 4,5 -> 6,5). Room ids 0-38: the dispatch at 8D61 (rooms' texts).
+- **The escort (cluebook 7):** down at 5,8 (the gong sounds) to 27,25; follow the **99 squares** west (26-23,25, 23,26,
+  22,26, 21,26, 21,25, 20-16,25; off them: "NOT THAT WAY ... GO THIS WAY ANYWAY?" NO); at 15,25 the meeting-hall:
+  **WAIT** x3, accept YES: the squad joins. Saved `palace547_escort`. Back along the 99s and up 27,25 to 5,8; **the
+  rebels at 6,4 (cluebook 8): WAIT**: the recruits die, the rebels fade.
+- **Lost: 'VHLARR MAGNAR!' (20:A447, PR 1.1; cluebook 5?)** at 2,5 after the guard post 63 at 3,4 on the way to the
+  stair 46 (0,1): "NEW RULESS. WE MUSST INVESTIGATE YOU", a draconian looks at AXEL, "VHLARR MAGNAR!" (the gate 63
+  with [00A6] = 1 -> 9336, not decoded). 6 sivaks, 4 bozaks, 2 auraks, a dark wizard; no door save (it sprang on the
+  walk). **`dqf auto` handed back at 3.3 min: AXEL, BOO, MOONSHINE dead, LUNA down** (MOONSHINE Magic Missiles, no
+  blast on the wizard). Reloaded slot I (`palace547_escort`), card 19.
+- The 4,12 stair (47) is behind the locked door S of 2,11 (80: BASH PICK CAST KNOCK LEAVE; not tried).
+- No difference from the original; no code change.
+- Next: from `palace547_escort`, the rebels again (WAIT), then **save before 3,4** (`palace547_gate63`) and take the
+  'Vhlarr magnar' fight by hand by the fight card (Fireball / Delayed Blast on the dark wizard and the auraks in round
+  1, Resist Fire, spread), or find a way past (decode 9336; the locked door at 2,11 to the stair 47).
+
 ## Player 546 (2026-12-24): Knock is Red Robe only; the hostages set aside; back in New Aurim's guard room
 
 - **Run `player_547`, 02:27 - 02:47, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =
