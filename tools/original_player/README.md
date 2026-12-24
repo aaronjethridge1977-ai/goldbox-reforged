@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 577 (2026-12-24): Hawkbluff rested on event 24; the chase rewards by edit; into Blackwater Glade
+
+- **Run `player_578`, 14:09 - 14:23, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
+  (same) in the Glade, block 14, 4,14 S. Slots: **H `hawk578_rested`** (Hawkbluff 8,16, full), **I
+  `hawk578_rewards`** (H + the edit + boots readied), **J `glade578_in`** (Glade 4,14).
+- **Overland locations (*code*, ECL block 4, table A97D: 30 rows of 38, a cell 0xF0 + index):** Hizden 3,4,
+  Kristophan 5,4, the Tombs' cleft 17,7, New Aurim 24,22, **Hawkbluff 21,23, Blackwater Glade 31,23** (needs [0106] 0),
+  Bai'or 35,27, Aldinanachru 30,0 (0-based). *Seen:* from the phalanx square End, Left = Hawkbluff; from Hawkbluff
+  Right x10 = the Glade (step 7: swamp mud text only).
+- **Rest in Hawkbluff on alert (*seen*, confirms block 28 8095):** 8,16 (event 24, NESE from the gate 6,16): REST 1 h
+  and one FIX, no interruption: everyone full by 3:37 AM. Leave by 6,16 facing S, Up: "LEAVE HAWKBLUFF?" YES.
+- **The Lead's reward check (14:10):** Boots of Speed were in GRUNSCHKA's pack unreadied (readied: AC -2 -> -4, MV
+  18). **No Wand of Fireballs from the chase** (LUNA's is New Aurim's shop's) **and no Darts +4** (MOONSHINE's 30 are
+  plain, id 11): both added by `dqi give` to GRUNSCHKA (ids 239, 146; card 20), loaded from slot I.
+- **The Glade's sinkhole (*code* block 32 92B4-9567, *seen* at 4,14):** the scale-carrier falls in; a helper pulls on
+  [0412] + tries vs 3d5+6 (BAND failed, AXEL pulled); the scale is lost, a finder on [0418] + tries (AXEL first try);
+  "WHO WILL CARRY THE NECKLACE?" (not Baldric, not GRUNSCHKA): SIR. The WHO prompt: Up/Down, `s`.
+- **The Glade's events (block 32, ON_GOTO [009B] at 8EB8):** 52, 53, 56 (7,15 / 6,14 / 12,16) load ECL 51 entry 12
+  (Clematra: "WHILE YOU REMAIN HERE YOU WILL BE SAFE"); 57-62 the north-east (17-21, 3-6); Baldric is met as a
+  wanderer (9EBD). Not walked yet.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 576 (2026-12-24): the Book of Amrocar; out of Hawkbluff with Davik; the 0,26 stair shut on alert
 
 - **Run `player_577`, 13:56 - 14:08, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
