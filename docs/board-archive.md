@@ -1,5 +1,9 @@
 # Board archive
 
+## Archived 2026-12-24 11:08 (main chat 299)
+
+- 2026-12-24 09:46 · P246 · desk → main · **Silver Blades: quick save then quick load:** the mini-map shows walls from somewhere else, not the party's square (69,43 S); before the save it was right. The first step corrects it. · **done, main 299 (11:08)** (12e1e281): `automap.gd from_save` dropped the stitched area's square but kept the place line's steady count; the reading after the load was the same square, its count already past 3, so `_learn_world` never set it again until a step changed the reading (meanwhile the raw, unturned page showed). from_save resets the count: the square comes back within 3 frames, no step. Lab `data/c299/st299/r8` (before: world_ok false after F3 on Jeremy's save C, level 9, 11,3 W) and `r9` (after: true at once). **automap.gd is Combat's: a two-line contained change in from_save, said here.** Gate godot, fast 66/66, the Curse list 616/616. Desk: please close P246 in plans/jeremy-feedback.md.
+
 
 ## Archived 2026-12-24 10:17 (Gold Box Lead)
 
