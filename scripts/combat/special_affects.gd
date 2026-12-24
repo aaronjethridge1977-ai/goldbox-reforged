@@ -202,6 +202,10 @@ const CURSE_LASTING_INVISIBLE := OWN + 138  # (EffLastingInvisibility, condition
 const SB_OWN := 0x200
 const SB_GAZE := SB_OWN + 58           # (EffPetrifyingGaze, condition 14) the medusa's aimed gaze (combat.gd _sb_gaze)
 const SB_REFLECTABLE := SB_OWN + 59    # (condition-less marker) a gaze a mirror's 72 turns back
+const SB_FIRE_ADJACENT := SB_OWN + 67   # (EffBreatheFireAdjacent, condition 14) the pyro-hydra's 8 fire at its target beside
+										# it from round 2 (combat.gd _sb_fire_adjacent)
+const SB_CONFUSING_GAZE := SB_OWN + 70  # (EffReflectSpell, condition 14) the umber hulk's gaze at a figure beside it:
+										# STARES BLANKLY, confused (combat.gd _sb_confusing_gaze)
 const SB_IMMUNE_FIRE := SB_OWN + 93    # (EffImmuneFire, condition 6) a fire attack's damage nullified, no line (the fire
 										# giant; element_damage; DOSBox, Combat 175: a Fireball on one, lab combat175/sb/s2.log)
 const SB_IMMUNE_BREATH := SB_OWN + 73  # (EffImmuneBreath, condition 6) a breath's damage nullified, no line (the dragons;
