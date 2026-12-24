@@ -14,7 +14,8 @@ R=$DQ_LAB/runs/${LEAD_RUN:-run}   # this run's folder (screens, logs, plans)
 mkdir -p "$R"
 dqw() { python3 "$T/dqwalk.py" "$@"; }    # where | go X Y | route X Y | steps NESW | map
 dqc() { python3 "$T/dqcamp.py" "$@"; }    # party | fix | rest | memorize WHO SPELL*N | spells | save SLOT NAME | leave
-dqf() { python3 "$T/fight.py" "$@"; }     # list | map | status | adj | aim | cast | use | do | watch | area
+dqf() { python3 "$T/fight.py" "$@"; }     # list | map | status | adj | aim | cast | use | do | watch | area | auto
+dqfl() { python3 "$T/dqfights.py" "$@"; } # the fight log: add set|wander AREA ... | sum
 dql() { python3 "$T/dqlook.py" --png "$R/look.png" "$@"; }   # keys, then the screen's text
 dqi() { python3 "$T/dqitem.py" "$@"; }    # list SAVE [MEMBER] | give | find
 dqe() { python3 "$T/dqedit.py" "$@"; }    # the save editor

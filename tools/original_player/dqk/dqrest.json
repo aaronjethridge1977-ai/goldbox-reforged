@@ -1,0 +1,23 @@
+{
+  "_doc": "dqcamp.py rest / fix: where an area lets the party rest (Coach 41). Key: the area's ECL id (save byte 0x15 = script variable [0016], written by the area's on-init). 'var' (hex): the script variable the area's on-rest code tests (read from the save made just before the rest: variable [ADDR] = save byte ADDR - 1); 'safe': its values where the rest is safe. 'book': the cluebook's Resting line. 'seen': the evidence. An area with no row: dqcamp warns and rests (read the cluebook's Resting line first: fight-card 18).",
+  "43": {
+    "name": "The Tombs (Kristophan)",
+    "var": "0xAF",
+    "safe": [
+      0
+    ],
+    "book": "Resting: Resting is only safe in the main hall, which has a blocked entrance at the east end and a large statue of the Oracle at the west end. (Cluebook, The Tombs)",
+    "code": "ECL 43 (ECL.GLB block 27) on-rest 801F: [00AF] < 1 -> [002C] 1, [002B] 255; = 1 -> 25, 48 (the encounter chance and its period, I take it); the on-move events write [00AF] 0 or 1 by the square's region (GEO block 11's info byte, bits 4-6)",
+    "seen": "[00AF] 1 at 17,26, 24,25, 23,7, 25,11, 27,27 (Players 524-531): every REST / FIX at 17,26 and 24,25 broken (Players 527-529; coach3, Coach 41: two of three rests at 17,26); [00AF] 0 at 24,1, 27,1, 25,13, 7,15: Player 533 FIXed at 24,1 (tombs533_fixed)"
+  },
+  "42": {
+    "name": "The Tombs (ECL 42, the same GEO block 11)",
+    "var": "0xAF",
+    "safe": [
+      0
+    ],
+    "book": "Resting: Resting is only safe in the main hall, which has a blocked entrance at the east end and a large statue of the Oracle at the west end. (Cluebook, The Tombs)",
+    "code": "ECL 42 (ECL.GLB block 26) on-rest 80C6: [00AF] < 1 -> [002C] 1, [002B] 255; = 1 -> 50, 24; its on-init sets [00AF] 1",
+    "seen": "[00AF] 0 at 3,17 and 8,26: rested whole (Player 530 tombs530_rested, Player 534 tombs534_rested)"
+  }
+}

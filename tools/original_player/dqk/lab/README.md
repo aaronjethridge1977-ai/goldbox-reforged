@@ -16,8 +16,9 @@ folder, the short names below; the shell starts in this folder).
 | short | tool | what |
 |---|---|---|
 | `dqw` | dqwalk.py | `where`; `go X Y` (route round pits, teleporters, stairs; presses through PRESS RETURN texts; stops on a menu or a fight); `steps NNEE`; `route X Y`; `map` |
-| `dqc` | dqcamp.py | `party`; `fix` (FIX until healed); `rest`; `memorize BAND "HOLD PERSON*2" BLESS`; `spells [WHO]`; `save SLOT NAME`; `leave`; `--walk` leaves camp after |
-| `dqf` | fight.py | the fight tool (`list`, `map`, `status`, `adj`, `aim`, `cast`, `use`, `do`, `watch`, `area`) |
+| `dqc` | dqcamp.py | `party`; `fix` (FIX until healed); `rest`; `memorize BAND "HOLD PERSON*2" BLESS`; `spells [WHO]`; `save SLOT NAME`; `leave`; `--walk` leaves camp after. **`rest` and `fix` save first (slot I, `--slot S`) and refuse (exit 7) off the area's safe squares** (dqrest.json: the Tombs' [00AF]); walk to a safe square; `--unsafe "REASON"` only where none is safe (card 18) |
+| `dqf` | fight.py | the fight tool (`list`, `map`, `status`, `adj`, `aim`, `cast`, `use`, `do`, `watch`, `area`); **`dqf auto`: a wandering fight start to end with no model turns** (fighters on the nearest foe, walking round walls; mages FIREBALL on 3+ clear of the party, else MAGIC MISSILE; clerics cure a member under 1/3 in reach); exit 0 won, 8 hand back (a member under 1/4, down or dead: reload), 3 stalled or a prompt; logs the fight to `fights.tsv`. Set fights stay by hand |
+| `dqfl` | dqfights.py | the fight log: `add set AREA --pr X --tries N --result won --min M` after a set fight; `sum [--run player_5] [--hours H]` |
 | `dql` | dqlook.py | press keys, print the screen's text (`dql e wait=2`, `dql Return --more 5`) |
 | `dqi` | dqitem.py | items in a save (`list`, `give`, `find`) |
 | `dqe` | dqedit.py | the save editor (vars, XP: a skip by edit) |
