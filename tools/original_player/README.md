@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 533 (2026-12-23): the circlet given (the third Oracle piece); T43 passed by the toll; the way to the centre rooms found
+
+- **Run `player_534`, 21:49 - 22:05, unattended; stopped at the context line** (saved, not in a fight).
+- **Key 46 = the circlet ghost** (ECL 42, *code* Player 525): 8,13 (id 96) with SEARCH on: "SELIAS DETECTS A TRAPDOOR",
+  YES -> 9,23; 8,26 (id 99): "DO YOU HAVE THE CIRCLET OF GOLD?" YES, GIVE YES: XP; LONG SWORD (SIR), PLATE MAIL and FINE
+  LONG BOW (AXEL; plain), 4 jewellery; "A TINY PIECE OF A STATUE" = **a PIECE OF THE ORACLE, the third (journal 34)**. No
+  fight. Saved `tombs534_ghost`.
+- **The ghost's pocket rests safely** (*code*, ECL 42): the trapdoor's handler 930E sets [00AF] = 0, and the rest handler
+  80C6 then gives a 1 chance with interval 255 (with [00AF] = 1: 50 per 24); the secret doors 9DD2 / 9E10 and the
+  teleporters 8C94, 97B0, A375 set it to 0 too. REST + FIX there: no interruption, all full (`tombs534_rested`).
+- **T43 is passed** (*code*, ECL 43 handler 48 at 25,11, decoded linearly): the Destries fight (LOAD_MON 25 x4, 52 x5,
+  34 x4 at 9180, then COMBAT) is the REFUSE branch only; PAY (Player 531) robs a quarter and lets the party in.
+- **The centre rooms** (ids 66-78: the coffin 13,11, the statue room 70 at 13,3, the vampires 74 at 18,9) are walled off
+  from the circus (x 23-27) and the main section; the BFS from **14,12** (teleporter 103, ECL 42) reaches all of them.
+  14,12 is entered by the door 13,11 / 13,12 (Player 525); where that door is reached from: open (the next run's first
+  item). Back in ECL 43 by 13,17 (teleporter) -> 25,15, 25,14 N -> 25,13 (the slab). Saved slot **I = `dq/saves/tombs534_slab`**
+  (25,13 N, all full, spells full).
+- dqcamp: `local/dqcamp7.py` still needed for `spells` / `fix` (the shared one can't light AXEL).
+- DOSBox :96 **pid 816438**. No difference from the original; no code change.
+- Next: the way into 14,12's region (one-sided walls; try `dqw route 14 12` from the main section and the circus with
+  SEARCH on at 23,1-23,8 W, where the centre side has door bits); then 52 (the statue room 13,3: likely a piece) and 53
+  (vampires 74 at 18,9: TURN first, card 14 on a drain), 47 (the GOLDEN key).
+
 ## Player 532 (2026-12-23): the death dragons won (the circlet); the lich and the vampire mages turned; the teleporter at 26,1
 
 - **Run `player_533` (the lab's LEAD_RUN folder), 21:25 - 21:45, unattended; stopped at the context line** (saved, not in a fight).
