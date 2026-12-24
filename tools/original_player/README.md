@@ -14703,6 +14703,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 567 (2026-12-24): out of Davik's cell; the jailer's ambush won; the generals' door found
+
+- **Run `player_568`, 09:29 - 09:47, unattended; stopped at the context line (after the fight).** DOSBox :96 **pid
+  2879230** (same) in the dungeon, **block 12 at 26,13 facing S**, Davik along. Slot **I = `hawk568_ambush`** (after
+  the fight); slot J = `hawk567_davik` (in the cell, before it).
+- **Out of the cell (*code* block 28 825F-827F, *seen*):** at 28,9 facing N the step is blocked ([0003] = 255) until
+  [00B6] bit 16 is set; **LOOK in the cell sets it** (92CF: Davik's tongue text, then his menu: X). Then the walk goes N.
+- **The jailer's ambush (*seen*):** 26,13, the only corridor back, after the release: "UP AHEAD YOU SEE THE PRISON
+  GUARD ... 'SPIES! TRAITORS!'": 2 Thenol fanatics (81 HP), 4 warriors (102), 2 warlords (125, light crossbows: they
+  hit at range 3 and broke MOONSHINE's cast). BAND Hold Person (a warlord and a warrior held), LUNA **Fireball at the
+  empty 28,16** (7 foes, 25 each, none of ours), BOO Hold Person (one held); `dqf auto` finished it. **Won first try,
+  none down**; 4 gems, 118 steel; soldiers' gear left. `dqf auto` hands back on "SLAYS HELPLESS" and stops on an ABORT
+  SPELL prompt (Magic Missile with no foe in sight): answer y and run it again (for the coach).
+- **The generals' room (*code*, GEO block 12 info bytes, block 28 95DB):** **event 21 at 14,9 and 14,10** (level 3;
+  9DC7 -> block 31 8BAC: the alert, then the fight; from y = 10 "AS YOU BURST IN"); **the peephole is event 120 at
+  13,10** (block 31 8B28); room squares 28 at 15-17,10-12. Not walked yet.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 566 (2026-12-24): the temple's dungeon found; the jailer takes the release form; Davik freed
 
 - **Run `player_567`, 09:18 - 09:28, unattended; stopped at the context line (no fight in progress).** DOSBox :96

@@ -43,3 +43,5 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T07:56:56	player_562	darkqueen	set	palace		635	1	won	4.0	hand		
 2026-12-24T08:12:33	player_563	darkqueen	set	palace		0.6	1	lost	8.0	hand		
 2026-12-24T08:47:39	player_564	darkqueen	set	palace		0.6	2	lost	24.0	hand		
+2026-12-24T09:40:11	player_568	darkqueen	wander	hawkbluff-dungeon	THENOL FANATIC x2, THENOL WARLORD x2, THENOL WARRIOR x4		1	handback	2.7	auto	17	
+2026-12-24T09:46:13	player_568	darkqueen	set	hawkbluff-jailer-ambush			1	won	10.0	hand		
