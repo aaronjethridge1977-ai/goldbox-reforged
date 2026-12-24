@@ -544,6 +544,10 @@ func from_save(d: Dictionary) -> void:
 	seen_kinds.clear()
 	stitched.clear()
 	world_ok = false
+	# P246 (the desk, 2026-12-24: Silver Blades' quick save then load drew another place's walls until a step): the
+	# place line's reading must count again, or one held from before the load (the same square) never reaches 3.
+	_steady = []
+	_steady_n = 0
 	for k in d:
 		if String(k).ends_with(WORLD_SUFFIX):
 			var cells := {}
