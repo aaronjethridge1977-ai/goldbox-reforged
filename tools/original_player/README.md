@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 580 (2026-12-24): G7 try 2 lost (Blade Barrier on BAND); two losses: G7 to pass by edit
+
+- **Run `player_581`, 15:18 - 15:37, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (new; the
+  old 4019514 stopped by dqstart) on slot **H `glade581_door`** at **21,3 E** (one step before the lair, nothing cast).
+  F (17,5), G (the lair rest), D kept. Plan (fresh planner): `~/gbr/player_lab/dq/runs/player_581/g7plan.md`; defeat
+  report `.../g7defeat.md`; the turn log `.../g7.log`.
+- **PR (dqrace pr, slot F):** 1.2, close; no training here (6 levels waiting), so no way to raise it in the Glade.
+- **Casting in camp before the lair works** (21,3, `local/campcast.py`): PfE, Resist Fire, Bless, Prayer, Minor Globes.
+  BALDRIC can't be chosen in camp (not in the record chain); in the lair he turns into Baldranous and leaves the party.
+- **Round 1 to plan (*seen*):** MOONSHINE Fireball on the south knot, aimed on the warlord (#24: the warrior beside it
+  gave no panel = out of sight): 6 hit, 24 each; LUNA DBF on the east knot's priest: 6 hit, 38 each. The knots move in
+  at once (foes 2 squares off strike: reach). Round 2: MMs killed priest #17 (27 + 23); BAND's Silence on priest #18:
+  UNAFFECTED.
+- **What lost it (*seen*, card 15):** priest #18's **BLADE BARRIER on BAND's square**: 28 + 42 at once (84 -> 3), then
+  **40 more at the next round's end where she stood (GUARD): BAND DEAD**. A Blade Barrier cuts every round, not only on
+  a step. BAND's bar had **no CAST** after her DELAY (round 1) and again at 3 HP (round 3; no silence seen; effect id 147
+  on her alone, not read). The wizard never came in sight (MM: no panel, twice).
+- **Two losses (card 17): G7 goes to pass by edit** (done flags, XP, the ring of wizardry, the scale given) as the next
+  run's first item; the door save H to `.lab/for-jeremy/`.
+- No difference from the original; no code change.
+
 ## Player 579 (2026-12-24): Tremor's approach, the word door, the scale offered; G7 lost once (reloaded)
 
 - **Run `player_580`, 14:40 - 15:16, unattended; wrapped at the context line.** DOSBox :96 **pid 4019514** (new) at
