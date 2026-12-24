@@ -1856,13 +1856,28 @@ func _party_check_silver(a: Array) -> void:
 	_write(a[5], found)
 
 
+## Pools of Darkness' bank 0 (rule byte_bank; content/pools/ecl.json puts it at BYTE_BANK, memory no Pool cell names,
+## and its named cells on the engine's own): a 1024-byte record, not 16-bit cells. A read or write is one byte for
+## operand type 0x01 and two, little-endian and spilling into the next address, for 0x03 and 0x81 (Talonius' Pools
+## eclmenu.pas ReadGbvm / WriteGbvm, read only; docs/pools-changes.md 4.2). A write's width is its destination
+## operand's type. Main chat 301; no Pools script runs in ours yet.
+const BYTE_BANK := 0xD000
+
+
+static func _in_byte_bank(addr: int) -> bool:
+	return addr >= BYTE_BANK and addr < BYTE_BANK + 0x400 and EclScript.rule("byte_bank")
+
+
 func _value(a: Dictionary) -> int:
 	var t: int = a.type
 	match t:
 		0x00, 0x02, 0x04:
 			return int(a.value)
 		0x01, 0x03:
-			return read_var(int(a.value))
+			var addr := int(a.value) & 0xFFFF
+			if _in_byte_bank(addr):
+				return read_byte(addr) if t == 0x01 else read_byte(addr) | (read_byte(addr + 1) << 8)
+			return read_var(addr)
 		0x05:
 			return read_byte(int(a.value))
 	return 0
@@ -1894,6 +1909,11 @@ func _print_string(a: Dictionary) -> String:
 func _write(dest: Dictionary, value: int, offset: int = 0) -> void:
 	var t: int = dest.get("type", -1)
 	var addr: int = int(dest.get("value", 0)) + offset
+	if (t == 0x01 or t == 0x03 or t == 0x81) and _in_byte_bank(addr & 0xFFFF):
+		write_byte(addr, value & 0xFF)     # Pools: a byte, and a word's high byte into the next address
+		if t != 0x01:
+			write_byte(addr + 1, (value >> 8) & 0xFF)
+		return
 	if t == 0x01 or t == 0x03 or t == 0x05 or t == 0x81:
 		write_var(addr, value)
 

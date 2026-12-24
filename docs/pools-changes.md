@@ -971,3 +971,15 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
   vault), 0x23 (the raw facing) and 0x03 (movement state) are 0 in every save; 0x39 (PRINT's colour) 0 in 619.
 - Still **open** (a script use or a DOSBox read in play): 0x16 the previous script, 0x17/0x18 the square before
   the last step, 0x1A no area map (1 in 143), 0x2B/0x2C the rest period and interruption chance, 0x37/0x38, 0x3A/0x3B.
+
+**6.3 The engine, first steps (section 4's order; lab only, `GBR_GAME=pools`; nothing of Pools runs yet):**
+- **ecl.json "ops"** (`content/pools/ecl.json`): section 4.1's table. Ours' decoder (`ecl_script.gd`) reads all 56
+  blocks of ECL1 with no error and finds the same 34,001 instructions at the same offsets as `tools/ecl.py --pools`
+  (lab `c301/t301a`, `t.gd`); no block reaches an opcode past 0x41. CALL 1 -> the engine's refresh, 2 -> its step.
+- **The byte bank** (4.2): Pools' bank 0 can't sit on Pool's flags as Curse's and Silver's do: its meanings differ (its
+  0xE7, used 13 times, would land on the engine's VIEW_3D). So bank 0 goes to 0xD000 (`EclVM.BYTE_BANK`, memory no
+  engine cell names) and the cells the engine has a meaning for go to the engine's own, one 1-byte bank each (x, y,
+  facing, wall ahead, the square's event, the party size, the 3D flag). Rule `byte_bank`: type 0x01 reads and writes
+  a byte, 0x03 and 0x81 a little-endian word spilling into the next address (`EclVM._value` / `_write`). Checked
+  headless (`t301a/w.gd`): Pools' byte, word and routes; Pool's cells and bytes as before. The character window sits
+  at 0xD400 as plain bytes until the raw record (4.2b, next).
