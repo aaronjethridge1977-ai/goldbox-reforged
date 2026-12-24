@@ -21,5 +21,10 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T04:27:10	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x1		1	handback	1.9	auto	14	
 2026-12-24T04:28:07	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIVAK DRACONIAN x1		1	prompt	0.8	auto	5	
 2026-12-24T04:29:56	player_552	darkqueen	wander	palace	AURAK DRACONIAN x6, BAND AIDA x1, ENCHANTED BOZAK x2, ENCHANTED KAPAK x1, SIR LOIN x1, SIVAK DRACONIAN x1		1	handback	1.5	quick	5	
-2026-12-24T04:30:45	player_552	darkqueen	set	palace			1		0.0	hand		
-2026-12-24T04:30:45	player_552	darkqueen	set	palace			1		0.0	hand		
+2026-12-24T04:30:45	player_552	darkqueen	set	palace	draconian mob b20 9FE5: BOZAK x8, ENCHANTED BOZAK x2, SIVAK x6, AURAK x6, ENCHANTED KAPAK x1	5.8	1	lost	0.0	hand		try 1: auraks teleport in, Lightning Bolt and Charm (SIR, BAND), rise at 20 HP
+2026-12-24T04:30:45	player_552	darkqueen	set	palace	draconian mob b20 9FE5: BOZAK x8, ENCHANTED BOZAK x2, SIVAK x6, AURAK x6, ENCHANTED KAPAK x1	5.8	2	lost	0.0	hand		try 2: auraks teleport in, Lightning Bolt and Charm (SIR, BAND), rise at 20 HP
+2026-12-24T04:38:57	player_553	darkqueen	wander	block 9	ENCHANTED SIVAK x2, ENCHANTED TRAAG x4		1	handback	3.7	auto	25	
+2026-12-24T04:40:57	player_553	darkqueen	wander	block 9	ENCHANTED SIVAK x1		1	lost	1.4	auto	7	SIR killed by the last enchanted sivak (auto, --stop 0); reloaded
+2026-12-24T04:41:22	player_553	darkqueen	set	palace	draconian mob b20 9FE5 (two waves): 23 then 19	5.8	2	skipped	0.0	hand		passed by edit: bytes 343|=2 344|=4 346=6 349=254, XP +29,343 (+32,277 with 10%)
+2026-12-24T04:50:21	player_553	darkqueen	wander	block 9	ENCHANTED SIVAK x2, ENCHANTED TRAAG x1		1	handback	0.6	auto	4	
+2026-12-24T04:51:14	player_553	darkqueen	wander	block 9	ENCHANTED SIVAK x1, ENCHANTED TRAAG x1		1	lost	0.5	auto	3	patrol 2 at 22,24 (b20 A1BE): Hold Monsters x2 held one traag; LUNA dying, BOO killed by the sivaks; reloaded

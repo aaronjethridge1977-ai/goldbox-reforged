@@ -192,3 +192,6 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T03:48:27-05:00	player_550	darkqueen	npc	palace		73
 2026-12-24T04:01:04-05:00	player_551	darkqueen	set	palace		73
 2026-12-24T04:30:45-05:00	player_552	darkqueen	loss	palace		74
+2026-12-24T04:41:22-05:00	player_553	darkqueen	edit	palace draconian mob	lost twice (PR 5.8; auraks teleport, Lightning Bolt, Charm SIR+BAND); passed by edit [0158]|=2 [0159]|=4 [015B]=6 [015E]=254, both waves' XP 205,400/7	74
+2026-12-24T04:41:23-05:00	player_553	darkqueen	lost	palace patrol 26,25	try 1: 4 ench traags + 2 ench sivaks (b20 A1BE); auto, SIR killed by the last sivak; reloaded	74
+2026-12-24T04:52:27-05:00	player_553	darkqueen	lost	palace patrol 22,24	try 2: 4 ench traags + 2 ench sivaks; Hold Monsters x2 (one traag held), then auto: LUNA dying, BOO killed; reloaded; to the Lead	74

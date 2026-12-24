@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 552 (2026-12-24): the draconian mob passed by edit; the corridor's patrols lost twice
+
+- **Run `player_553`, 04:32 - 04:53, unattended; stopped at the context line.** DOSBox :96 **pid 2149690** (dq.conf;
+  1898736 was gone). Slot I = `palace552_mob_edit` (block 9, dungeon 27,25 facing W; HP as Player 551's door save;
+  spells as then). ~198 steps left ([015A] byte 345 = 57; [015C] 2).
+- **The mob passed by edit** (card 17; defeat report `~/gbr/player_lab/p553/defeat_palace_mob.md`; door save
+  `.lab/for-jeremy/saves/dq-palace-mob`). The won fight's path writes four bytes (*code* b20 9FBE / A013 / A06A / A0D6):
+  **343 0 -> 2** ([0158] |= 2), **344 96 -> 100** ([0159] |= 4), **346 0 -> 6** ([015B] = [015E] capped at 6), **349 255 ->
+  254** ([015E]). **343 alone is not enough** (*seen*): with [015B] 0, b19 90A5 RANDOM 0 is always 0, so every 99 square
+  starts a patrol. Wave 1 was 23 (8 bozaks: [00C1] 6 + 2; not 6 + 4: [00A6] 0), seen 6 + 7 + 10. XP 89,200 + 116,200 =
+  205,400 / 7 = 29,343 (SIR), 32,277 with the 10% (the rest, as the post 50 win paid: 2,214 / 2,435).
+- **The patrols** (b20 A1BE: 4 enchanted traags, 2 enchanted sivaks at [015B] 6; each win +1; at 16 none, b19 909D):
+  26,25 once (auto with `--stop 0`: SIR killed by the last sivak), 22,24 once (by hand then auto: LUNA dying, BOO killed).
+  Reloaded both: **two losses** (fights.tsv). On the second load 26,25 was quiet. **To the Lead** (board): the patrols.
+- **Seen in the fight tool:** a mage next to a foe has no CAST on the bar; Hold Monsters asks up to four targets: TARGET
+  on each (`aim #N --dry`, then `do t`; the same one again: "ALREADY BEEN TARGETED"), then `do e` (EXIT) casts it (Esc
+  asks ABORT SPELL: answer `n`). `fight.py`'s turn line lags while another caster's delayed spell asks its target.
+- No difference from the original; no code change. Next: the Lead's answer on the patrols, then the route to 6,21 (door
+  save `palace552_gathering`), the gathering by hand.
+
 ## Player 551 (2026-12-24): the draconian mob in the bottom corridor, two losses; to be passed by edit
 
 - **Run `player_552`, 04:02 - 04:31, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).
