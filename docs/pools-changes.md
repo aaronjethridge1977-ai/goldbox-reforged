@@ -911,8 +911,7 @@ Nothing here has been checked in DOSBox. Each line tells what changes for our en
 
 ### 5.7 Exploring (rules the engine used to own)
 - *code* Silver's engine-side BASH, PICK LOCK and KNOCK for locked doors are gone (Silver explore.pas BashDoor,
-  PickLock, PartyCastsKnock). **open**: Pools' doors are probably all script-driven; check the first locked door on the
-  main path.
+  PickLock, PartyCastsKnock). Pools' doors are script-driven: section 6.1's last line (main chat 301).
 - *code* Overland movement has its own routine (Pools explore.pas MovePartyWilderness), and terrain sets the fight's
   arena.
 
@@ -956,6 +955,12 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
 - **The opening for an imported party** (*seen*, `p163a` -> `p163c` -> `p164a`): XP, class levels and money of the
   five unchanged through the code question, Rolf's tour, Phlan's first rest and the training hall (nobody can train:
   below the next level). Pools caps, drains and strips nothing at the start.
+
+- **5.7's locked doors** (*files* + *seen*): Pools' scripts carry their own menus for what's locked: 9 horizontal
+  menus with PICK (LOCK), BASH, FORCE (THE DOOR) or KNOCK (SPELL) in 8 blocks (21, 22, 33, 35, 64, 66, 68 twice, 83;
+  e.g. NOTHING / USE KEYS / FORCE / PICK / KNOCK, KNOCK / BASH / CLIMB OVER / NOTHING), and the Player met them in
+  DOSBox (tools/original_player/README.md: 'Player 172' the chest at 3,14 of 71, PICK LOCK by every member; 'Player 167'
+  the shaman's vault, KNOCK; 'Player 176' site 1's guardshack, BASH). So the engine's own BASH / PICK / KNOCK (Silver's) has no part in Pools: ours must not offer it.
 
 **6.2 Bank 0 (4.2a), across the 642 saves:**
 - **0x20 = the member count** (0x40B) in 642 of 642: the party size, as read.
