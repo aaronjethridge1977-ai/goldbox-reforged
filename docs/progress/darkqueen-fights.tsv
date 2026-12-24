@@ -52,3 +52,14 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T10:22:12	player_570	darkqueen	wander	hawkbluff	AURAK DRACONIAN x1, BOZAK DRACONIAN x2, SIVAK DRACONIAN x2, THENOL PRIEST x1, THENOL WARRIOR x1		1	handback	2.5	auto	19	
 2026-12-24T10:32:46	player_570	darkqueen	wander	hawkbluff			1	won	6.0	hand		
 2026-12-24T10:32:46	player_570	darkqueen	wander	hawkbluff			1	lost	6.0	hand		
+2026-12-24T10:59:11	player_571	darkqueen	wander	Hawkbluff	AURAK DRACONIAN x1, DARK WIZARD x1, THENOL WARLORD x6, THENOL WARRIOR x6		1	handback	8.1	auto	44	
+2026-12-24T11:00:11	player_571	darkqueen	wander	Hawkbluff	DARK WIZARD x1, THENOL WARLORD x6, THENOL WARRIOR x1		1	handback	0.6	auto	6	
+2026-12-24T11:08:51	player_571	darkqueen	wander	Hawkbluff	DARK WIZARD x1, THENOL WARLORD x6, THENOL WARRIOR x1		1	handback	0.2	auto	2	
+2026-12-24T11:18:08	player_571	darkqueen	wander	Hawkbluff	DARK WIZARD x1, THENOL WARLORD x5		1	handback	0.8	auto	8	
+2026-12-24T11:20:18	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x5		1	handback	0.6	auto	5	
+2026-12-24T11:20:18	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x4		1	prompt	0.0	auto	0	
+2026-12-24T11:21:36	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x4		1	handback	1.1	auto	10	
+2026-12-24T11:22:36	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x3		1	handback	0.7	auto	4	
+2026-12-24T11:28:40	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x1		1	handback	0.9	auto	8	
+2026-12-24T11:30:09	player_571	darkqueen	wander	Hawkbluff	THENOL WARLORD x1		1	won	1.5	auto	12	
+2026-12-24T11:30:18	player_571	darkqueen	set	Hawkbluff			1	won	33.0	hand		

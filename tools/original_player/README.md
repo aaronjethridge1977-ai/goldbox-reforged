@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 570 (2026-12-24): the Davik patrol passed by edit; level 4 found; the generals (H24) won first try
+
+- **Run `player_571`, 10:34 - 11:31, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
+  3219831** (new: `start.sh J` twice) **left on the generals' victory screen** ("EACH CHARACTER RECEIVES 11732 ... FOUND
+  TREASURE, PRESS RETURN"): **not saved** (no save point inside the scene). Next: RETURN, take the treasure, then
+  "TRANDAMERE FLEES OUT THE FAR DOOR. DO YOU FOLLOW?" YES -> bakali and draconians ([00AC] 4), YES (Davik points E) ->
+  bakali ([00AC] 5), then the treasure (block 31 9255) and XP. **If DOSBox is gone: slot I = `hawk571_generals_door`**
+  (13,10 S, the peephole read, before Bless / Prayer). Slot J = `hawk571_level3` (15,7, Davik's bit set back).
+- **The Davik patrol by edit (card 17):** slot J [00B5] 37 -> 5, Up to level 2 0,26 (no fight), 1,25 E to level 3 15,7,
+  saved (`hawk571_level3_nobit`: [00B5] had become **21**: bit 16 set on the way), set **53** (21 | 32), reloaded, saved J.
+  **The Lead's 10:57 note** (make the edit last, or route around events 17 / 20): not needed after the generals'
+  room unless the way out crosses level 1's 6,13 / 1,10 or level 2's 0,26; **open for the next run** (the way out by 12).
+- **The generals' room is on level 4, not 3 (*code* block 28 A647 stairs table; *seen*):** level 3 (x 13-23, y 0-7)
+  -> **14,2 facing N -> level 4 14,8**; then 13,8, 13,9, **13,10 the peephole** (`dqw go 13 10`). 14,9 is reached only
+  through 14,10 (13,9 E blocked, 14,8 S is the stair down): **the fight is "AS YOU BURST IN"** (14,10 E from 13,10).
+  13,9 drew a random **undead patrol** once (3 liches in contact, 3 Thenol priests; block 29 81D6): rerolled by reload.
+- **H24 (fresh planner `runs/player_571/plan_generals.md`; won first try, none dead, SIR at 0 bandaged):** 6 warlords,
+  6 warriors, an aurak and a **DARK WIZARD** (20th level, Globe of Invulnerability, Meteor Swarm), 6-8 squares off.
+  SIR's Bless and Prayer in camp at the door; BAND Hold Person (one held); **LUNA Delayed Blast on 24,7** (11 caught,
+  38 / 77 each); **MOONSHINE Power Word Stun: the dark wizard STUNNED**; `dqf auto` the rest (Lightning or a dance
+  made SIR helpless (effect 53): a warlord slew him to DYING; AXEL bandaged him). 33 min of play. `dqf auto` stalls on a
+  Hold Person's 3rd target out of reach and on a Fireball with no sight (Escape, ABORT SPELL y) (for the coach).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 569 (2026-12-24): the patrol's XP by edit; level 2's two patrols: one won, the Davik one lost; back to slot J
 
 - **Run `player_570`, 10:08 - 10:33, unattended; stopped at the context line (after the fight).** DOSBox :96 **pid
