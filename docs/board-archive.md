@@ -1,5 +1,19 @@
 # Board archive
 
+## Archived 2026-12-24 18:59 (Combat 224)
+
+### Rule changes
+- 2026-12-24 · combat (Combat Chat 220) · **Every game: a step drops the on-move's figure and event picture** (main.gd _step_into; DOSBox lab combat220 f/v2, w6, w9: the red door gone, the new square's room with the text kept; every rebuild's GameLoop redraws after ResolveMovement, read only). Before: a figure from an event that exits without clearing stayed in the next square's view.
+- 2026-12-24 · combat (Combat Chat 220) · **Death Knights (lab only): CLEAR_TEXT_EXIT draws the party's square again while a picture or figure is up** (ecl_vm.gd; f/C0, a second look f/D1: the hiding man's 12,11 S after the script's move and back; Pools EclRedrawExit). Before: the script-moved square's view kept.
+- 2026-12-24 · combat (Combat Chat 220) · **Death Knights (lab only): a script's DELAY is a fixed 600 ms; text types at speed x 3 ms** (game.json delay_ms, typing_ms; main.gd _script_delay; DOSBox: the tower tour's steps 0.55 s apart at speed 0 and 5; Pools EclDelay, textrend). Before: Pool's speed x 225 ms (none at speed 0).
+- 2026-12-24 · combat (Combat Chat 220) · **Death Knights (lab only): monsters load from MON1 on every disk** (game.json monster_file; combat_screen.gd; DKK ships only MON1CHA; DOSBox f/b1 the tower's fight). Before: MON2CHA on disk 2, an empty fight. **A join keeps the lit member** (game.json npc_add lit_kept; main.gd _add_npcs; f/c4, d0, d1). Before: the joiner lit.
+- 2026-12-24 · combat (Combat Chat 220) · **Every game: Spiritual Hammer in a fight says <name> GAINS AN ITEM** when the handler makes the hammer, at the cast and a round's end (combat_spells.gd, combat.gd; main 296's request, Talonius' EffSpiritualHammer, read only; not yet seen in DOSBox). **The mini-map (QoL) no longer repaints an old rope** (automap.gd). Before: no line; the old rope over row 10 after a join.
+- 2026-12-24 · combat (Combat Chat 219) · **Death Knights (lab only): a script's PRESS and menus step the lit member only with the map of the lands' flag 1** (0x4CF7, ours' 0x4AF7; game.json menus press_steps_cell, main.gd _press_steps_here; DOSBox lab combat219: the outpost's A PLAIN HOME. from slot E stepped (f/pc0-pc2), held with the cell poked to 0 (pz0, pz1), stepped again at 1 (p10, p11); Vingaard's sign held (w2); ECL1.17 0x8014 / 0x94A9). Before: every PRESS stepped (Kalaman's and Vingaard's too).
+- 2026-12-24 · combat (Combat Chat 219) · **Death Knights (lab only): REST's Enter takes the lit word** (camp_rest enter_takes_lit; DOSBox f/t0, t1: MINS lit, Enter kept 00:00:00; Pools gametime.pas CampRestMenu). Before: Pool's R, a rest of nothing and back to the camp.
+- 2026-12-24 · combat (Combat Chat 219) · **Death Knights (lab only): an interrupted rest draws the 3D view at the party's square before the rest-interrupted script and empties the box after it** (camp_rest interrupt_redraws; main.gd _on_rest_interrupted; DOSBox f/u2-u5: the dream merchant's nightmare over the street at 9,14 W; Pools eclvm.pas EnterCamp). Before: the script's picture and a stale indoor view kept, the journal's line left.
+- 2026-12-24 · combat (Combat Chat 219) · **Death Knights (lab only): the night sky drawn whole, its light magenta too** (dungeon_view.gd; DOSBox combat218 f/a3, combat219 f/v3, w0: screen 70,59 = SKYGRND 1's 46,35; Pools view3d.pas DrawBackdrop, flag 0). Before: colour 13 clear, the day picture's light cyan showed.
+- 2026-12-24 · combat (Combat Chat 219) · **Every game: leaving camp drops a script-moved square's stale view** (main.gd _on_camp_closed, P63's rule; DOSBox f/y3: after PROGRAM 9 from 8,14 moved to 9,14, the street at 9,14 W). **Death Knights (lab only): QUIT TO DOS light magenta, its NO back with SAVE lit** (menus quit_prompt_colour, quit_back_on_save; f/y1, y2). Before: the old square's view; Pool's yellow and VIEW.
+
 ## Archived 2026-12-24 16:01 (Gold Box Lead)
 
 ### Requests to another lane
