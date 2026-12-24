@@ -1838,6 +1838,22 @@ share he has 2 of room. The way in: `st264/oboot.sh c`, `k.py m`, `BLK=33 ev52.p
 
 With these every key of Combat 183's keys42 is set in Silver's game.json.
 
+## 50. Spiritual Hammer's GAINS AN ITEM line in camp, every game (main chat 296, 2026-12-23)
+
+Section 24 left the line unbuilt. The effect handler (Talonius' Pool v1.3, Curse and Silver Blades EffSpiritualHammer,
+read only) prints "<name>" / "GAINS AN ITEM" and pauses (game speed x 100 ms) only when it makes the hammer (none
+carried, under 16 items), in camp and in a fight alike. DOSBox, camp MAGIC, CAST, frames grabbed while the line shows
+(the waiting k.py never sees a timed line: `st296/shotburst.py` for olab, `st296/pburst.py` for Pool's lab on :99):
+- Silver Blades (st270's save J, ALWYN's slot poked to 28: `st296/ham.sh`): ALWYN CASTS / SPIRITUAL HAMMER (rows 19-20),
+  then ALWYN / GAINS AN ITEM (rows 18-19), then the list; seen twice (frames `st296/op/h2`, `i1`).
+- Pool (check 209's start in slot G, CEDRIC; ALTER SPEED from 0 to 4 first: at 0 the window opens and clears within a
+  frame): CEDRIC CASTS / SPIRITUAL HAMMER, then CEDRIC / GAINS AN ITEM (`st296/op/t3`, `t16`), then the list.
+
+Ours showed the cast's line only. **Fixed for every game** (spell_caster.gd: `_hammer_on` returns whether it made the
+hammer; `cast_outside` adds "<NAME> GAINS AN ITEM", shown as the other name lines; headless `st296/ham2.sh`: made
+true, a second time false, at 16 items false). Curse is from its reconstruction (the same routine as the two seen).
+**In a fight** the line is Combat's (combat_spells.gd, combat.gd's round-end remake: the board's request).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
