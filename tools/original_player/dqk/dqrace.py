@@ -4,7 +4,9 @@
   dqrace.py PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells]
   MONSTER: a name (dqmon find), a record number (dqmon's), idGID (the ECL's LOAD_MON id: id88x2 = 2 enchanted
   kapaks; dqmon.by_id) or a JSON row file.
-  dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT]   the Power Rating (Jeremy 2026-12-23 17:26)
+  dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT] [--front N]   the Power Rating (Jeremy 2026-12-23 17:26)
+  pr counts the clerics' TURN UNDEAD (the game's table in DQK.EXE) and rates the fight on what it leaves; --front N:
+  only the N hardest-hitting foes reach us at once; a level drain costs 15 HP a level a hit (Rematch 15).
 
 The PR: sqrt(Offense x Durability) for each side. Offense = expected damage a round against AC 0 (weapons), plus the
 memorized spells over a 5-round fight (blasts on the biggest group they hurt, up to --area; Sleep, Hold, Stinking
@@ -113,7 +115,8 @@ def party_from_save(path):
 		out.append(dict(name=c['name'], hp=c['hp'], ac=c['ac'], thac0=c['thac0'], attacks=r[179] / 2,
 			dice=[r[402], r[404], r[406] - 256 if r[406] > 127 else r[406]], plus=max([dqsheet.plus(x) for x in wp] + [0]),
 			level=max(c['lv'].values()), cls=c['cls'], spells=[dqitem.spell(x) for x in c['mem']],
-			saves=c['saves'], front=c['cls'] not in ('mage',), weapon=dqitem.full_name(wp[0]) if wp else ''))
+			saves=c['saves'], front=c['cls'] not in ('mage',), weapon=dqitem.full_name(wp[0]) if wp else '',
+			turn=max(c['lv'].get('cleric', 0), c['lv'].get('paladin?', 0) - 2)))
 	return out
 
 
@@ -182,6 +185,86 @@ def incoming(foes, c):
 	return sum(a['n'] * p_hit(m['thac0'], c['ac']) * a['avg'] for m in foes for a in m['attacks'])
 
 
+TURN_AT = 0x6948A      # DQK.EXE: the turning table, 13 undead levels x 11 columns, signed (Rematch 15)
+
+
+_TT = []
+def turn_table():
+	"""The game's turning table read from DQK.EXE (row: the foe's undead level 1-13, the record's byte 92; column: the
+	cleric's level, 9 for 9-13, 10 for 14 up; a value: the d20 needed, under 0 destroys, 99 never). Found by its bytes,
+	which are those of the Pools of Darkness reconstruction's table (Talonius; read for the rule, not copied: this reads
+	the game's own copy). None when the bytes there aren't a table (another version of the game)."""
+	if not _TT:
+		try:
+			d = open(os.path.join(os.environ.get('DQ_ROOT', os.path.expanduser('~/gbr/player_lab/dqroot')), 'DQK.EXE'),
+				'rb').read()[TURN_AT:TURN_AT + 143]
+			t = [[x - 256 if x > 127 else x for x in d[11 * i:11 * i + 11]] for i in range(13)]
+			_TT.append(t if len(d) == 143 and all(r[0] == 99 for r in t) and t[12][1] == 99 else None)
+		except OSError:
+			_TT.append(None)
+	return _TT[0]
+
+
+def turn_col(lv):
+	"""The table column for a cleric of level lv (the area's turning penalty, a zone byte in the PoD rebuild, taken as
+	0: DQK's not read)."""
+	return 0 if lv <= 0 else lv if lv <= 8 else 9 if lv < 14 else 10
+
+
+def turn_try(col, ms):
+	"""{index in ms: the chance one TURN removes it} for a cleric of table column col, by the routine (one d20 for the
+	try; the highest undead level first, the next lower after a failure; the first target sets the count: 1d12, or
+	1d6+6 when it destroys; a try that destroys goes on to six at least). Exact over the dice."""
+	tt = turn_table()
+	cand = [(i, m) for i, m in enumerate(ms) if m['left'] > 0 and 0 < m.get('undead', 0) <= 13]
+	if not tt or not col or not cand:
+		return {}
+	hits = {}
+	for r in range(1, 21):
+		for j in range(12):
+			cap, left, least, gone = 13, None, 6, set()
+			while True:
+				t = [(m['undead'], -i, i) for i, m in cand if i not in gone and m['undead'] <= cap]
+				if not t:
+					break
+				lv, _, i = max(t); cap = lv
+				need = tt[lv - 1][col]
+				if left is None:
+					left = (j % 6 + 7) if need < 0 else j + 1
+				if left <= 0:
+					break
+				if r >= abs(need):
+					gone.add(i); hits[i] = hits.get(i, 0) + 1
+					least = max(0, least - 1); left -= 1
+					if left == 0 and least > 0 and need < 0:
+						left += 1
+				else:
+					cap -= 1
+	return {i: n / 240.0 for i, n in hits.items()}
+
+
+def turned_by_name(ms, party):
+	"""[(name, its foes, the same after the TURNs)] for the turnable kinds."""
+	_, after = turn_total(party, ms)
+	out = []
+	for n in sorted({m['name'] for m in ms if m.get('undead', 0) > 0}):
+		ix = [i for i, m in enumerate(ms) if m['name'] == n]
+		out.append((n, [ms[i] for i in ix], [after[i] for i in ix]))
+	return out
+
+
+def turn_tries(ms):
+	"""Tries a cleric has in the fight: one per undead kind loaded (the PoD rebuild's LOAD_MON adds one to the limit
+	for each undead record it loads; kinds stand in for loads)."""
+	return len({m['name'] for m in ms if m.get('undead', 0) > 0})
+
+
+def turn_value(c, ms):
+	"""(expected HP of the foes one TURN removes, {index: chance})."""
+	p = turn_try(turn_col(c.get('turn', 0)), ms)
+	return sum(ms[i]['left'] * q for i, q in p.items()), p
+
+
 def race(party, ms, area=3, spells=True, rounds=30):
 	"""Round by round (v2, Rematch 13): we act first. Each cleric with a cure left first looks at the members it can
 	reach (range 1: the front clerics reach the front, a back cleric the back) and cures the one who would go down
@@ -196,6 +279,7 @@ def race(party, ms, area=3, spells=True, rounds=30):
 		for c in party} if spells else {c['name']: [] for c in party}
 	heal = sum(CURES.get(s, 0) for c in party for s in c.get('spells', [])) if spells else 0
 	hp0 = sum(c['hp'] for c in party); taken = 0.0; table = []; rays = 0.0
+	tries = {c['name']: turn_tries(ms) for c in party if c.get('turn', 0) > 0}
 	for rd in range(1, rounds + 1):
 		up = [c for c in party if c['up']]
 		alive = [m for m in ms if m['left'] > 0]
@@ -216,6 +300,16 @@ def race(party, ms, area=3, spells=True, rounds=30):
 			c['now'] = min(c['hp'], c['now'] + CURES[sp]); casts[cl['name']].remove(sp)
 			cl['_cast'] = True; notes.append('%s %s on %s' % (cl['name'].split()[0], 'CLW CSW CCW Heal'.split()[
 				['Cure Light Wounds', 'Cure Serious Wounds', 'Cure Critical Wounds', 'Heal'].index(sp)], c['name'].split()[0]))
+		for c in acting:
+			if c.get('_cast') or not spells or tries.get(c['name'], 0) <= 0: continue
+			v, p = turn_value(c, ms)
+			if v <= 0: continue
+			n = int(sum(p.values()) + 0.5)
+			out_ = [i for i, q in sorted(p.items(), key=lambda t: -t[1])][:n]
+			for i in out_: ms[i]['left'] = 0
+			tries[c['name']] -= 1; c['_cast'] = True
+			notes.append('%s TURN x%d' % (c['name'].split()[0], len(out_)))
+		alive = [m for m in ms if m['left'] > 0]
 		for c in acting:
 			if c.get('_cast'): continue
 			for sp in list(casts[c['name']]):
@@ -296,6 +390,9 @@ def verdict(party, ms0, table, hp0, heal):
 
 # --- the Power Rating (Jeremy 2026-12-23 17:26: "a flag in the sand; we will tweak it") ------------------------------
 PR_ROUNDS = 5          # spells count over a 5-round fight
+SLEEP_HD = 10          # Sleep's 4d4 hit dice of foes (Strategist 10; DQK's own not read)
+DRAIN_HP = 15          # a level drained, priced in HP (gear.py's DRAIN_COST; Strategist 10)
+FRONT = [None]         # --front N: only the N hardest-hitting foes reach us at once (the battlefield)
 HOLD_PICKS = {'Hold Monsters': 4, 'Hold Person': 3}   # DQK's Hold Monsters aims four picks (seen, Player 506)
 SAVE_FAIL = 0.5        # a foe's save against a control spell when the record gives none (assumed)
 STONE_FAIL = 0.35      # a member's failed save against a gorgon's petrifying breath, once a fight (assumed; L9 stoned)
@@ -333,10 +430,13 @@ def control_value(sp, c, ms, area):
 	for nm, g in groups(ms).items():
 		m = g[0]; imm = ' '.join(m.get('immune', []))
 		if 'spells' in imm or 'most magic' in imm: continue
-		if sp == 'Sleep' and m.get('hd', 99) <= 4: n = min(len(g), max(1, area)) * fails(m)
+		if m.get('undead', 0) > 0 and sp in ('Sleep', 'Hold Person', 'Hold Monsters', 'Charm Person', 'Charm Monsters',
+				'Mass Charm'): continue     # the undead: immune to sleep, hold and charm (*rule*; Strategist 10)
+		if sp == 'Sleep' and m.get('hd', 99) <= 4:   # 4d4 (10) hit dice of foes of 4 HD or less (Strategist 10)
+			n = min(len(g), max(1, area), int(SLEEP_HD / max(1, m.get('hd', 1)))) * fails(m)
 		elif sp == 'Hold Person' and is_person(m): n = min(len(g), HOLD_PICKS[sp]) * fails(m)
 		elif sp == 'Hold Monsters': n = min(len(g), HOLD_PICKS[sp]) * fails(m)
-		elif sp == 'Stinking Cloud' and 'poison' not in imm: n = min(len(g), max(1, area)) * fails(m)
+		elif sp == 'Stinking Cloud' and 'poison' not in imm: n = min(len(g), max(1, min(area, 4))) * fails(m)
 		elif sp == 'Snake Charm' and 'SNAKE' in nm.upper(): n = min(len(g), c['hp'] / max(1, m['hp']))
 		else: continue
 		v = min(n * m['left'], sum(x['left'] for x in g))
@@ -369,6 +469,21 @@ def our_offense(party, ms, area, spells=True):
 	return w + min(sp, sum(m['left'] for m in ms)) / PR_ROUNDS * no_armour(alive)
 
 
+def turn_total(party, ms):
+	"""(expected HP of the foes the clerics' TURNs remove over the fight, the foes as they leave them: each one's
+	left HP times the chance it stays). Each cleric's tries in turn, on what the earlier ones left: a disable, counted
+	as the HP it takes out (the Lead 18:40); the PR rates the fight on what is left (turned undead leave the field)."""
+	ms = [dict(m) for m in ms]; tot = 0.0
+	for c in party:
+		if not c.get('up', True) or c.get('turn', 0) <= 0: continue
+		for _ in range(turn_tries(ms)):
+			v, p = turn_value(c, ms)
+			if v <= 0: break
+			tot += v
+			for i, q in p.items(): ms[i]['left'] *= 1 - q
+	return tot, ms
+
+
 def avg_member(party):
 	up = [c for c in party if c.get('up', True)]
 	return sum(c['hp'] for c in up) / max(1, len(up))
@@ -378,7 +493,11 @@ def their_offense(ms, party):
 	"""Damage a round against AC 0, plus over PR_ROUNDS rounds: breath (a dragon's: its HP, on up to 3, half on a
 	save), a caster's blasts (on up to 3), save-or-die poison (members lost x a member's HP), a beholder's rays."""
 	alive = [m for m in ms if m['left'] > 0]
-	w = sum(a['n'] * p_hit(m['thac0'], 0) * a['avg'] for m in alive for a in m['attacks'])
+	if FRONT[0]:   # their blows from the FRONT[0] hardest hitters only (the others can't reach us)
+		blows = sorted(alive, key=lambda m: -sum(a['n'] * a['avg'] for a in m['attacks']))[:FRONT[0]]
+	else:
+		blows = alive
+	w = sum(a['n'] * p_hit(m['thac0'], 0) * (a['avg'] + drain(m) * DRAIN_HP) for m in blows for a in m['attacks'])
 	ex = 0.0; avg = avg_member(party)
 	for m in alive:
 		ids = {f.get('id') for f in m.get('effects', [])}
@@ -391,6 +510,12 @@ def their_offense(ms, party):
 			ex += PR_ROUNDS * sum(t['n'] * p_hit(m['thac0'], 0) for t in m['attacks']) * (0.35 if 64 in ids else 0.45) * avg
 		if 117 in ids: ex += PR_ROUNDS * RAYS_LOST * avg
 	return w + ex / PR_ROUNDS * no_armour([c for c in party if c.get('up', True)])
+
+
+def drain(m):
+	"""Levels one of m's hits drains (dqmon's 'drains one / two levels a hit')."""
+	w = ' '.join(f.get('what', '') for f in m.get('effects', []))
+	return 2 if 'drains two levels' in w else 1 if 'drains one level' in w else 0
 
 
 def no_armour(side):
@@ -418,11 +543,17 @@ def opening(party, ms, area):
 		best = max([(spell_value(x, c, ms, area), x) for x in set(c.get('spells', []))] + [((0, None), None)],
 			key=lambda t: t[0][0])
 		(v, g), sp = best
+		tv, tp = turn_value(c, ms)
+		if tv > v:
+			for i, q in tp.items(): ms[i]['left'] *= 1 - q
+			notes.append('%s TURN (%.0f)' % (c['name'].split()[0], tv)); continue
 		if not sp or v <= 0: continue
 		gr = sorted([m for m in ms if m['name'] == g and m['left'] > 0], key=lambda m: m['left'])
-		if sp in CONTROL:
-			n = int(v // max(1, gr[0]['left']) + 0.5) if gr else 0
-			for m in gr[:max(1, n)]: m['left'] = 0
+		if sp in CONTROL:   # its expected share (v HP of foes), not at least one whole foe (Strategist 10)
+			left = v
+			for m in gr:
+				if left <= 0: break
+				t = min(left, m['left']); m['left'] -= t; left -= t
 		else:
 			per = v / max(1, len(gr[:max(1, area) if spell_dmg(sp, c['level'], gr[0])[1] else 1]))
 			for m in gr[:max(1, area) if spell_dmg(sp, c['level'], gr[0])[1] else 1]: m['left'] -= per
@@ -497,13 +628,19 @@ def cmd_pr(a):
 	"""dqrace.py pr PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells] [--field TEXT]: the Power Rating."""
 	area = 0 if '--no-area' in a else int(a[a.index('--area') + 1]) if '--area' in a else 3
 	field = a[a.index('--field') + 1] if '--field' in a else None
-	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field'))]
+	FRONT[0] = int(a[a.index('--front') + 1]) if '--front' in a else None
+	opts = [x for i, x in enumerate(a) if x.startswith('--') or (i and a[i - 1] in ('--area', '--field', '--front'))]
 	pos = [x for x in a if x not in opts]
 	src = pos[0]
 	party = json.load(open(src)) if src.endswith('.json') else party_from_save(src)
 	for c in party: c['up'] = True
 	ms = monsters(pos[1:])
 	sp = '--no-spells' not in a
+	tv, mt = turn_total(party, ms) if sp else (0, ms)
+	r0 = rate(party, ms, area, sp)
+	if tv > 0:   # the fight as the clerics' TURNs leave it (a foe's HP left times the chance it stays)
+		mt = [m for m in mt if m['left'] > 0.5]
+		ms_all, ms = ms, mt
 	r = rate(party, ms, area, sp)
 	ratio = (r['pp'] / max(0.01, r['fp'])) ** 2
 	word = 'slam dunk' if ratio >= 4 else 'comfortable' if ratio >= 2 else 'coin flip or worse' if ratio < 1.2 else 'close'
@@ -511,6 +648,11 @@ def cmd_pr(a):
 		', '.join('%s x%d' % (n, len(g)) for n, g in groups(ms).items())))
 	print('PARTY  PR %.0f  (offense %.1f a round, durability %.0f)' % (r['pp'], r['po'], r['pd']))
 	print('RATIO  (PR party / PR fight)^2 = %.1f: %s' % (ratio, word))
+	if tv > 0:
+		print('TURN   the clerics\' TURN UNDEAD (the game\'s table, DQK.EXE; %d tries each) removes %.0f HP of undead '
+			'(%s): the fight above is what stays; without TURN the ratio is %.1f' % (turn_tries(ms_all), tv, ', '.join(
+			'%s %.1f of %d' % (n, sum(1 - x['left'] / max(1, y['left']) for x, y in zip(mt0, g0)), len(g0)) for n, g0, mt0 in
+			turned_by_name(ms_all, party)), (r0['pp'] / max(0.01, r0['fp'])) ** 2))
 	if sp:
 		left, notes = opening(party, ms, area)
 		f2 = pr(their_offense(left, party), durability(left))

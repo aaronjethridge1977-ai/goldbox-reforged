@@ -171,6 +171,53 @@ auraks, maybe the same room); P18 (the waves: no text found); H17 (the barracks)
 and Blackwater (no enchanted load in blocks 33-35: those areas load sharkmen, bakali and Thenol). Matched by the ECL's
 text, not seen: a Player's first screen of each confirms it.
 
+## TURN UNDEAD and the Lead's 18:40-19:00 rules (Rematch 15)
+
+**The table is the game's** (Methods 10: found, then read): DQK.EXE at 0x6948A holds 13 rows (the foe's undead level) of 11
+columns (the cleric's level; 9 for 9-13, 10 for 14 up): the d20 needed, under 0 destroys, 99 never. Its bytes are those of
+the Pools of Darkness reconstruction's table (Talonius, read for the routine only); `dqrace.py` reads DQK.EXE's own copy
+at run time. **The undead level is the record's byte 92** (dqmon `undead`): zombie 2, ghast 6, wraith 7, mummy and zombie
+minotaur 8, spectre 9, vampire 10, the vampire cleric, mage and thief 11, lich 12; 0 for the rest: **skeleton warriors and
+death dragons can't be turned.** BAND and BOO (clerics 15, the last column): zombies destroyed and ghasts to spectres turned
+on any roll, vampires on 4+, the vampire casters and liches on 10+.
+**The routine** (PoD's, *code*; DQK's not read, the table only): one d20 for the try; the highest undead level first,
+the next lower after a failure; the first target sets the count (1d12, or 1d6+6 when it destroys); a turned foe leaves
+the field. **Tries:** each cleric gets one per undead kind loaded (PoD's LOAD_MON adds one to the fight's limit per undead
+record). `dqrace` counts it exactly over the dice: the race turns before the spells each round while tries are left;
+the PR rates the fight on what the TURNs leave (a disable: the HP it removes, the Lead 18:40) and prints the ratio without.
+
+| Fight | ECL | Ratio, Rematch 14 | **with TURN** |
+|---|---|---|---|
+| vampires ("the vampire snaps his fingers") | 27:A30D | 0.8 | **7.9** |
+| undead and death dragons ("I must insist") | 26:8E10 | 1.0 | **4.8** |
+| T42 the circus: death dragons, wraiths, spectres | 27:9799 | 0.4 | **1.8** |
+| T43 Lord Destries: spectres, ghasts, vampire mages | 27:9180 | 1.2 | **19.6** |
+| the circlet: a lich, ghasts, zombies, vampire mages | 27:996E | 0.6 | **41.2** |
+| T49 the coffin: skeletons, spectres, wraiths, vampire thieves | 27:9B9B | 9.9 | **14.8** |
+| a lich and companions ("you deceive me") | 26:9790 | 0.3 | **0.8** |
+| vampires (with treasure 160) | 16:A15E | 0.9 | **1.8** |
+| A33 vampires (thief, cleric, mage) | 40:A20A | 1.0 | **2.2** |
+| A22 the portal: hydras, iron golems, a lich | 37:A1A1 | 0.9 | **1.0** |
+
+**Still under 4 with TURN:** T42 1.8 (five death dragons, which can't be turned: Hold Monsters on them, then the
+breath scroll), the lich room ("you deceive me") 0.8 (four liches at 10+ each try: an all-or-nothing roll, the race's
+expected counts flatter it), New Aurim's vampires 1.8 and A33 2.2 (the casters at 10+), A22 1.0 (the golems and hydras: not
+undead). **What raises them:** the second cleric's tries first on the casters; Dispel Evil / Holy Word are not modelled
+(DQK's not read); levels (column 10 is reached at 14: no gain past it).
+**Also adopted** (Strategist 10's 18:56 list): the undead immune to Sleep, Hold and charm (*rule*); Sleep 10 HD of foes of
+HD 4 or less; Stinking Cloud on up to 4; a level drain priced at 15 HP a level a hit; `--front N` (only the N hardest
+hitters reach us); the opening takes a control spell's expected share, not a whole foe. The calibration holds: the PR
+bar's 11 rows and the race bar's 11 of 11 read as before.
+**Jeremy's two questions:** (1) *weak crowds miss good armour*: the PR prices armour at a THAC0 10 blow (p10), so it shows
+exactly for THAC0 10 foes only: against a THAC0 15 crowd AC -7 is 6x better than AC 0 in play, 2.75x in the PR; against
+THAC0 1 1.6x in play, 2.75x in the PR (open: price their blows at their own THAC0 against our AC; a change of scale, for
+the Lead). (2) *the sweep* (extra attacks on weak foes): in Pool, Curse and Silver Blades (foes under 1 HD, up to the
+attacker's level, *code*), **not in the Pools of Darkness reconstruction**, whose script DQK's follows; DQK's foes are all
+1 HD or more, so it changes no DQK fight. A fighter's attacks left after a kill go on to the next foe (PoD, *code*).
+**Another weakness the PR missed:** the PoD rebuild scales the foes' HP by the area's difficulty byte ((d + 1) / 4 for
+1-5): if DQK's game level does the same, the records' HP are not what we fight (open: read the save's level and DQK's
+LOAD_MON).
+
 **The battlefield** (after a loss, from the reports): set `--area` from the room (1 where they pack onto our front
 row, as L8; `--no-area` where they mix with us, as the web and the horde) and `--field "TEXT"` for the plain note
 ("move slow, stick together, protect the NPC"). The PR doesn't see surprise (the web) or sight lines (the beholders).
