@@ -14703,6 +14703,34 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 578 (2026-12-24): Clematra's lair, Zarketh told the truth, Baldric joined
+
+- **Run `player_579`, 14:27 - 14:40, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
+  (same) at 15,7 N, block 14, Baldric in the party. Slots: **G `glade579_lair`** (12,16, the lair), **E
+  `glade579_baldric`** (15,7, Baldric joined). J `glade578_in`, I `hawk578_rewards`, H `hawk578_rested` kept. The
+  game's save slots are A-J only (K fails; `dqc save K` crashes on the missing file).
+- **The Glade's events are 0-based (*code* block 32 8EB8; GEO block 14's info byte & 127):** event e runs the table's
+  entry e+1. So 52 and 53 (7,15 / 6,14) are empty and **only event 56 at 12,16 is Clematra** (96DC: [00A5] 12, ECL 51).
+  The GEO info byte's low 7 bits are the event at every square (1-43 too, not only 128+). Player 577's note had them
+  one off.
+- **Clematra (*seen* 12,16; *code* ECL 51 = block 33 92E1):** "I AM CLEMATRA. WHILE YOU REMAIN HERE YOU WILL BE SAFE";
+  her advice to take Baldric comes only after Baldric has been met ([017E] bit 2). **The lair's rest is safe (*code*):**
+  her script sets [00A3] 4; the on-rest (block 32 810E) takes the chance from table A851 [250, 150, 75, 25, **0**] by
+  [00A3]: 0 at the lair (unless [00B5] bit 32: then 100). Not rested: everyone was full.
+- **Zarketh (*seen* 6,20, event 9 -> ECL 51 entry 1, 80A4):** WATCH, NO (don't attack him), YES (give word), WHO = the
+  highlighted (GRUNSCHKA went), journal 2, YES (still witness), **TRUTH**: "ZARKETH GIVES HIS THANKS ... unable to act
+  as guide, 'AT LEAST FOR NOW,' ... with a wink".
+- **Baldric (*seen* 15,7, a wanderer on the walk):** bells, journal 40, "MAY I JOIN?", GRUNSCHKA "I SAY NO!", YES:
+  BALDRIC 8th, AC -2, 88 HP.
+- **Tremor's approach (*code*, ECL 51 entry 7 at 8C75; not walked):** 17,6 (event 18; facing N it is the word door,
+  87F8: INPUT_STRING, the word from the Book, reversed). His menu ATTACK / PAY / NEITHER: **ATTACK = "TREMOR FLEES
+  INSIDE THE MOUNTAIN"** (no fight, no flag); **PAY** needs >= [00A8] x 100 (under [00A8] x 50 offends him) (first time 2,000 steel; the
+  party has ~2,300); paid sets [0180] bit 32 (read only at his next approach: 8FF5); **NEITHER** or too little: he
+  breathes (DAMAGE 6d6) and flees. The rockfall path (events 13-17: 10,5 9,5 9,4 8,4 7,4; also 10,21 9,21) is the
+  book's 4: avoid. The scale and the ring are in ECL 52 (block 34 8752-8E74), the invasion fight ECL 51 entry 9 (91FB:
+  fanatics, warriors, warlords, priests, a warlord and a wizard).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 577 (2026-12-24): Hawkbluff rested on event 24; the chase rewards by edit; into Blackwater Glade
 
 - **Run `player_578`, 14:09 - 14:23, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 3716166**
