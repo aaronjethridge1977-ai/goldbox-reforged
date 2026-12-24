@@ -106,7 +106,7 @@ STATUS = {0: 'OKAY (seen)', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCO
 	7: 'STONED', 8: 'GONE'}
 # effect ids named so far (seen: cast in a lab fight, the id that `status` showed appear). The party's entries with
 # duration 0 and strength 255 (95, 147, 150, 200 at L42's door) are standing ones, not the door's buffs: unnamed.
-EFFECTS = {8: 'PROTECTION FROM EVIL'}	# Coach 37: BAND's PFE on SIR: id 8, duration 42, strength 14
+EFFECTS = {8: 'PROTECTION FROM EVIL', 172: 'DISEASED', 215: 'DISEASED (2)'}	# Coach 37: BAND's PFE on SIR: id 8, duration 42, strength 14; Coach 41: a mummy's hit, 'BAND AIDA / IS DISEASED': 172 (dur 43200, str 191) and 215 (dur 14400)
 PARTY_SIDE = 0
 SIZE = {1: (1, 1), 2: (1, 2), 3: (2, 1), 4: (2, 2)}
 PANEL = (176, 0, 320, 176)	# the right panel: who acts (y 8-56), the turn's text (y 80+)
@@ -802,6 +802,9 @@ def auto_spell(m, me, pend, fb):
 	return 'the spell\'s aim closed (no target)', 0
 
 
+CARRY_ON = {172, 215}	# effects auto fights on with (DISEASED: a mummy's; cure it after), reported at the end
+
+
 def cmd_auto(m, a):
 	"""Run the whole fight with no model turns; exit 0 won, 8 handed back (a member under the stop line, down or dead:
 	the Player reloads or steps in), 3 a prompt with foes left, 4 timeout."""
@@ -847,7 +850,7 @@ def cmd_auto(m, a):
 	def low():
 		for w in combatants(m):	# a new effect on a member: auto casts no buffs, so a foe put it there (held? feared?)
 			if w.side == PARTY_SIDE and w.id in eff0 and w.status == 0:
-				e = {x[0] for x in w.effects(m)} - eff0[w.id]
+				e = {x[0] for x in w.effects(m)} - eff0[w.id] - CARRY_ON
 				if e: return '%s has a new effect %s (held? feared? VIEW it: a held member is slain in one blow)' % (
 					w.name, ', '.join(EFFECTS.get(x, 'id %d' % x) for x in sorted(e)))
 		new = TEXTS[seen[0]:]; seen[0] = len(TEXTS)
@@ -874,8 +877,14 @@ def cmd_auto(m, a):
 		else:
 			r = cmd_watch(m, wa, moves=True)
 		if r == 9: continue	# a member under the line: handled at the loop's top
+		if r == 3 and 'CONTINUE BATTLE' in screen()[1]:	# the last foe's death lands a grab late (coach3 q7, q8: the
+			time.sleep(1.0)	# worms all dead, read as foes left)
 		if not alive_foes(combatants(m)):
 			t, bar = screen()
+			for i in range(3):	# the last kill by a move: end the move, wait for the end prompt (coach3 a10)
+				if 'CONTINUE BATTLE' in bar or 'PRESS RETURN' in bar: break
+				if 'MOVE/ATTACK' in bar: keys('d', 'wait=0.6')
+				cmd_watch(m, ['--max', '8', '--quiet'] + (['--log', logf] if logf else [])); t, bar = screen()
 			dying = [w.name for w in party(m) if w.status == 5]
 			if 'CONTINUE BATTLE' in bar and not dying and '--keep' not in a:	# the last foe down (coach3: NO = THE PARTY HAS WON)
 				keys('n', 'wait=2.5'); t, bar = screen()
@@ -904,7 +913,8 @@ def cmd_auto(m, a):
 			if 'MOVE/ATTACK' in screen()[1]: keys('d', 'wait=0.6')
 			end_turn(); say('%s: GUARD / END (no way through)' % me.name); again = 0; prev = None; continue
 		if STOP and STOP[0] == 'move':	# MOVE/ATTACK held (a kill by a move leaves moves): DONE, back to the menu
-			keys('d', 'wait=0.6'); did, rc = 'DONE (left mid-move)', 0
+			if 'MOVE/ATTACK' in screen()[1]: keys('d', 'wait=0.6'); did, rc = 'DONE (left mid-move)', 0
+			else: did, rc = auto_turn(m, me, pend, fb, heal)	# the bar was the last member's (d here = DELAY)
 		elif STOP and STOP[0] == 'spell':
 			did, rc = auto_spell(m, me, pend, fb)
 		elif quick and me.id not in quicked:
@@ -916,6 +926,11 @@ def cmd_auto(m, a):
 	else:
 		say('timeout (%d s)' % maxs); result = 'timeout'; code = 4
 	mins = (time.time() - t0) / 60
+	try:
+		ill = ['%s %s' % (w.name, ', '.join(EFFECTS.get(x, 'id %d' % x) for x in sorted({e[0] for e in w.effects(m)} - eff0.get(w.id, set()))))
+			for w in party(m) if {e[0] for e in w.effects(m)} - eff0.get(w.id, set())]
+		if ill: say('new effects (cure after the fight): %s' % '; '.join(ill))
+	except Exception: pass
 	ps = [w for w in combatants(m) if w.side == PARTY_SIDE] if result != 'won' else party(m)
 	say('%s in %.1f min, %d member turns; party: %s' % (result.upper(), mins, turns,
 		'  '.join('%s %d/%d%s' % (w.name.split()[0], w.hp, w.hpmax, '' if w.status == 0 else ' ' + w.st()) for w in ps)))

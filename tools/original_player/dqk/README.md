@@ -149,6 +149,13 @@ Player 529's `tombs529_fixed` at 17,26).**
   HAS WON is left on screen). No party gate (a wanderer comes unprepared; the gate is the set fight's door). Spells in
   memory are record +206 ids **below 128**: +128 marks a spell cast and waiting to be memorized again (LUNA's MAGIC
   MISSILES read 143). HP now is one byte: above max it is negative (AXEL's 130 read -126 before).
+  DISEASED (effects 172 and 215: a mummy's hit, "BAND AIDA / IS DISEASED") doesn't stop it: reported at the end, cure
+  it after. **Measured (coach3, the final code, tombs529_fixed's party at 17,26):** spiders + disir (14) won in 2.2 min,
+  no member hurt (one FIREBALL caught 8, none of ours); mummies + spectres + zombies (14) won in 4.2 min, no member
+  hurt; the same kind (9) won in 3.0 min, two DISEASED; a spectre's drain handed back at 1.3 min (reload, as by hand).
+  The Players' camp wanderers took 9.3 min each (wanderkpi, Players 521-536). **QUICK (`--quick`) is not the default:**
+  three purple worms won in about 0.5 min twice (fighters alone), but in the spider + disir fight the mages and clerics
+  did nothing and BAND went DYING at 79 s (a loss by card 17); auto won that fight untouched.
   **Seen:** QUICK (the game's) in a spider + disir wanderer: fighters hit, the mages' and clerics' turns did nothing,
   BAND went DYING at 79 s; SPACE takes control back at the next member's turn. A mummy slew a held SIR (123 -> 0, "SLAYS
   HELPLESS ... WITH ONE CRUEL BLOW") with no text before it: hence the effect stop.
