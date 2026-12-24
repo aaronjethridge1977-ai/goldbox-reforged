@@ -2128,6 +2128,12 @@ func _exec(ins: Dictionary) -> void:
 			# again in ours' a4 / a5): ECL1.36 0x9446 after Ayn Rampike's figure (9C06's SPRITE_START 64): the
 			# original's view drawn again without her; ours had kept the figure (picture 255: figure_kept). So a
 			# figure or a picture up is taken down.
+			# Combat 220 (DOSBox, lab combat220 f/C0: the hiding man, ECL1.33 0x9144-0x9431: ADD 1 to C04C, CALL 0x2DCB at
+			# 12,12, PICTURE 86, ..., SUBTRACT 1 from C04C, CLEAR_TEXT_EXIT: the original draws 12,11 S, ours kept 12,12's
+			# view): with a picture or figure up, UpdateEclDisplay draws the view at the party's square (Pools
+			# eclmenu.pas UpdateEclDisplay, read only), so a script's move since the last redraw shows.
+			if gfx_shown or picture_up or sprite_id >= 0:
+				view_redrawn = true
 			text = ""
 			text_changed = true
 			draw_dirty = true
