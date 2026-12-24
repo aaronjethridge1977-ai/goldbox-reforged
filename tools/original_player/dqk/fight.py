@@ -219,9 +219,11 @@ def combatants(m):
 		rec = m.far(m.psp + PTRS + 4 * k)
 		if not rec: break
 		w = Who(m, k, rec)
-		if k > 6 and w.side > 1 and w.status:	# an NPC member off the field (SELIAS unconscious: side 128) before the
+		if k > 6 and w.side > 1 and (w.status or w.size):	# an NPC member (side 128) off the field (SELIAS unconscious) or on it (GRUNSCHKA OKAY, Player 571) before the
 			nxt = m.far(m.psp + PTRS + 4 * (k + 1))	# foes: go on when the next holds a foe (Player 528's lab fix)
-			if nxt and Who(m, k + 1, nxt).side == 1: out.append(w); continue
+			if nxt and Who(m, k + 1, nxt).side == 1:
+				if w.size: w.side = PARTY_SIDE	# on the field: ours (an ally to auto, not a target)
+				out.append(w); continue
 		if k > 6 and (w.side > 1 or not w.size and not w.status): break	# a stale entry from an older fight
 		out.append(w)
 	return out

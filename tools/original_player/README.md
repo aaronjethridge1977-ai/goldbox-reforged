@@ -14703,6 +14703,35 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 571 (2026-12-24): the generals' treasure; chase fight 4 won first try; chase fight 5 lost (entered hurt)
+
+- **Run `player_572`, 11:31 - 12:10, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
+  3237181** (it was already running, on the generals' victory screen, not pid 3219831) **left on fight 5's loss**:
+  kill it by pid; **next run `./start.sh I`** (slot I = `hawk571_generals_door`) and the generals again.
+- **The generals' treasure:** QUARTER STAFF, 30 DARTS (taken), the rest warlords' and warriors' plate, shields, long
+  swords, crossbows, bolts (left). "DO YOU FOLLOW?" YES -> Davik's text -> "BAKALI AND DRACONIANS ARRIVE" at once.
+- **Fight 4 ([00AC] 4; plan `runs/player_572/plan_f4.md`, fresh planner; won first try, none dead, 10 min):** 4 bakali
+  fighters, 2 bakali warlords, 3 auraks, 2 sivaks, 2 bozaks, in contact from the start. **LUNA Delayed Blast on the
+  empty 24,15** (DBF takes an empty square; Fireball does not: no TARGET) killed both sivaks and bozaks; BOO Heal on
+  AXEL (26 -> 131: Heal is instant); MOONSHINE Fireball on a warlord's square (31,14) twice; BAND's Prayer broken by
+  a hit; BAND Heal on herself twice; `dqf auto` the rest. Treasure: spears, darts (left).
+- **Fight 5 ([00AC] 5; plan `plan_f5.md`; LOST, try 1, 16 min):** "BAKALI MOVE TO PROTECT TRANDAMERE" straight after
+  (Davik along: no "GO EAST?" prompt). **19 foes** (8 bakali fighters, 6 bakali warlords, 2 shamans (Slay Living,
+  resist fire), 2 Thenol warlords, 1 aurak), the front row in contact, our backs on a wall (26,14 S: CAN'T GO THERE).
+  **Entered hurt with no rest** (SIR 0, off the field; GRUNSCHKA 9; BOO 25; BAND 48). What hit us (card 15): the
+  aurak's Lightning (16 to AXEL and GRUNSCHKA: GRUNSCHKA DYING); bakali warlords' and Thenol warlords' blows on BAND,
+  then LUNA, BOO, AXEL. Ours: BAND Silence on a shaman (UNAFFECTED), MOONSHINE DBF on the shamans' knot (empty 30,10
+  refused) and Meteor Swarm, LUNA Fireball, `dqf auto` (its mages GUARD with no Fireball/MM left). Ended with
+  MOONSHINE alone at 8 vs 11. Logged lost in fights.tsv.
+- **The cause and the next try's change (named):** the scene runs generals -> fight 4 -> fight 5 with no rest, so the
+  HP carry over. **Heal everyone (SIR too, while he's on the field) before the last foe of the generals and of fight 4
+  dies;** keep a Fireball / DBF each for fight 5. A 2nd loss: card 17 (pass fight 5 by edit: its XP and the boots,
+  wand, darts by edit).
+- `fight.py` (tools/original_player/dqk): an NPC ally on the field (side 128, OKAY: GRUNSCHKA at id 7) stopped
+  `combatants()` (no foes listed); now kept and counted as ours. For the coach: the map's 2x1 letters may sit one
+  square off (a Meteor Swarm aim on #21's listed 22,12 was blank; 23,12 took it).
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 570 (2026-12-24): the Davik patrol passed by edit; level 4 found; the generals (H24) won first try
 
 - **Run `player_571`, 10:34 - 11:31, unattended; stopped at the context line, after the fight.** DOSBox :96 **pid
