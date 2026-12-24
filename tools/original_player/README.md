@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 530 (2026-12-23): the lair won; the spectre given the key (a piece of the Oracle); through the slab door into ECL 43
+
+- **Run `player_530`, 20:36 - 20:56, unattended; stopped at the context line** (saved, not in a fight).
+- **8,22 E -> 9,22; no route to 9,17 misses 16,20** (walls: the only way west is through the lair). **The lair won by hand**
+  (try 2 of 2): LUNA Delayed Blast at 19,12 (went off at once: 2 worms dead, 3 at half), SIR Bless, MOONSHINE Delayed Blast
+  at 18,9 (a hydra dead, 5 hurt), BOO Prayer and Flame Strike, MOONSHINE Fireball 22,10 (2 worms), MMs; fighters GUARD,
+  SELIAS DELAY then her missiles (range 3). **Nobody down; 10,117 XP each; no treasure.** Saved `tombs530_lair`.
+- **9,17 (id 37) -> 7,15; 10,13 (100) -> 1,13; 3,17:** the spectre shows on arrival (no SEARCH needed): TALK, BEFRIEND
+  (journal 3), YES, GIVE YES: XP, the wife, **a piece of the Oracle (journal 41)**, no fight. Second look: off and back
+  on 3,17, nothing shows (flag 44 set). Saved `tombs530_spectre`; FIX + REST at 3,17 with no fight (`tombs530_rested`).
+- **ECL 42's teleporter table** (A6D5 x / A6E4 y / A6F3 facing, index by the handler's [00BF]): **44 at 13,17 -> 25,15**,
+  45 at 25,15 -> 13,17, 43 at 5,27 -> 7,15. **25,14 N -> 25,13 (id 46): "A HUGE SLAB OF STONE SLAMS DOWN BEHIND YOU"
+  = NEW_ECL 43** (glb index 27; ECL 42 is index 26). Saved slot **I = `dq/saves/tombs530_slab`** (25,13 N, all full).
+- **ECL 43 (*code*, `glbecl.py dis .../DISK3/ECL.GLB 27` + `local/evsum.py ... 88F4=16 8ED6=48 999B=64 A534=80`):**
+  48 at 25,11 = Lord Destries' sideshow counter ("A GHOSTLY FIGURE ... BEHIND A COUNTER"; the toll); signs 49 / 52 / 55 /
+  57 / 60; the fights by the address they hold (darkqueen-pr.md): hulks 51 (23,13), trolls 54 (27,13), **spiders 56
+  (23,7: T41, the piece)**, hydras 59 (27,6), death dragons 62 (24,1), **the lich and the circlet 63 (26,1)**, vampires 74
+  (18,9), the coffin 66 (13,11), the statue room 70 (13,3). Not yet checked in play.
+- DOSBox :96 **pid 642885**. No difference from the original; no code change.
+- Next: the counter at 25,11 (pay), then 56 (spiders: SEARCH after), 62 / 63 (the circlet) -> 46, 43, 47, 52, 53.
+
 ## Player 529 (2026-12-23): healed and rested; the heart key taken; the way to the guard found; a lair fight lost once (Selias dead)
 
 - **Run `player_529`, 19:49 - 20:26, unattended; stopped at the context line** (after the fight, reloaded to a safe save).
