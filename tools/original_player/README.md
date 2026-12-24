@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 549 (2026-12-24): rested on the second ring; Grunschka joined; the egg timer read; at the inner guard post
+
+- **Run `player_550`, 03:35 - 03:48, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (same).
+  Slot I = `palace549_gate53` (block 9, the second ring 20,5 facing S, between the guard posts 53; full HP, spells
+  full; 7 members with Grunschka). Saves `palace549_ring2`, `_rested`, `_grunschka` (lab `saves/`).
+- Up the stair 46 (0,1, `up`, YES) to 14,0. **Cluebook "Palace" Resting: impossible on the first ring and the dungeon
+  until the gong is destroyed; anywhere on the upper levels.** `dqc fix` then `dqc rest` (9:15 h): no wanderer; the
+  mages' 7th row back (MOONSHINE Power Word Stun, LUNA Delayed Blast x2).
+- **Second-ring rooms (*code* b19 dispatch 8D61, the map's id = room):** 14 black pudding, 15 greater otyughs (PR 3.4),
+  **16 (26,10 / 24,12) the "lone figure": a lich, vampires, mummies, vampire mage (avoid)**, 18 (22,0 / 25,2) death
+  dragons + a lair's treasure (PR 3.2), **19 (27,4) the closet's liches (PR 0.5, avoid)**, 20-22 the King's
+  apartments' texts, 10 the rent-armour room. **No stair goes up to level 4** (the table at AC97: 44/45 empty; 42/43
+  come DOWN from level 4 to 20,6 / 21,6): the way in is the guard posts 53 (20,4 / 20,6; table [0348]: one state is
+  "NOBODY SEES HIS MAJESTY WITHOUT A SIGNET FROM LORD TRANDAMERE") or the locked doors 81 (14,7-8) / 82 (19-20,13)
+  (BASH needs STR 19). The King (room 29) and the Queen (room 30) are on level 4.
+- **Grunschka** burst out at 17,2 (room 10; *code* b21 802E, once when [00B7] = 1 in area 7): SIR forward, hate
+  draconians YES, King NO, Queen NO, join YES: **she joined (HP 134, AC -2)**. Her meeting starts no timer.
+- **The egg timer (*code* b19 8C8A):** [015A] (save byte 345) counts steps; at 255 the stage [015C] (byte 347) goes
+  1 -> 2 -> 3; **3 = the eggs are gone** (A088: "THEY'RE ALL DONE AND GONE"). **The urchin seller's scene at 19,7 set
+  [015C] 2 at once** (925D; our urchin had run off at 17,3, "SUDDENLY YOUR URCHIN SCAMPERS OFF"). **Now [015C] 2,
+  [015A] 1: about 254 steps left** for the King, the Queen and down to the corruption gathering (18).
+- No fight; no difference from the original; no code change.
+- Next: the guard post 53 (20,4 or 20,6) into the inner palace; the King (29), the Queen (30: the SIGNET RING, the
+  fireplace door), then down to the gathering by the shortest way; count steps (byte 345).
+
 ## Player 548 (2026-12-24): 'Vhlarr magnar!' won by hand on the second try; the clay-tablet aurak
 
 - **Run `player_549`, 03:07 - 03:35, unattended; stopped at the context line.** DOSBox :96 **pid 1898736** (restarted
