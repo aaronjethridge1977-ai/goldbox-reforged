@@ -7,12 +7,20 @@ should not have been lost' definitively").
   dqmon.py row ID|NAME       one monster's row (JSON)
   dqmon.py table [--md]      every record's row (the manual's table; --md as docs/strategy/darkqueen-monsters.md)
   dqmon.py find NAME         the records whose name holds NAME
+  dqmon.py id GID...         the record the game loads for an ECL id (LOAD_MON's), and its row
 
 MONCHA.GLB (DISK2): 'HLIBO9' header; word at 8 = the record count; from 0x14 one dword offset a record. A record
 is a big-endian word (its decoded size) then an RLE stream: a byte n < 0x80 copies the next n+1 bytes, n >= 0x80
 repeats the next byte 257-n times (mon.py's 256-n and 4-byte skip lose bytes and shift each record differently:
 every record decodes to exactly its size word only with this reading; Rematch 12). The decoded record is the
 member record dqsheet.py reads (the name at +104): the offsets below are dqsheet's.
+**The game's ids are not the record numbers** (Rematch 15): the dword at 0x10 points to a table (0x1A0): a word count
+(98), then (game id, record) word pairs. Ids 1-72 are their records; past that the game skips ids (75, 79, 80, 95-111):
+73 -> 72 SALAMANDER, 77 -> 75 AURAK, 82 -> 78 BLUE DRAGON, 88-91 -> 84-87 the enchanted kapak to aurak, 112-119 -> the
+NPCs. The ECL's LOAD_MON takes game ids (game_ids(), by_id()). Checked on three fights seen in play: Crysia loc 7
+(6:AC48, table row 3: 77 x6, 81 x7, 78 x5; seen 6 auraks, 7 sivaks, 4 bozaks: Player 490), Crysia 4 (row 2: 77 x7,
+81 x5, 78 x4; seen 7 auraks, 4 sivaks, 2-3 bozaks), Caergoth (3:8C11, 82 x2 + 83 x1; seen 2 blue and a green: Players
+470, 479). This file's numbers (dump, row, table) stay the record numbers.
 """
 import json, os, struct, sys
 
@@ -53,6 +61,21 @@ def records():
 
 
 def name(r): return r[104:120].split(b'\0')[0].decode('latin1')
+
+
+_G = None
+def game_ids():
+	"""{game id (the ECL's LOAD_MON): record number}, from the table the dword at 0x10 points to."""
+	global _G
+	if _G is None:
+		d = _glb(); t = struct.unpack_from('<I', d, 0x10)[0]; n = struct.unpack_from('<H', d, t)[0]
+		_G = dict(struct.unpack_from('<HH', d, t + 2 + 4 * i) for i in range(n))
+	return _G
+
+
+def by_id(gid):
+	"""The record number the game loads for game id gid, or None (an id the table lacks)."""
+	return game_ids().get(int(gid))
 
 
 # The ability entries (+414 the count, then 5 bytes each: id, rounds, 0, caster level, 0; level 0xFF = for good).
@@ -222,6 +245,12 @@ def main(a):
 		for k, r in R.items():
 			if a[1].upper() in name(r):
 				print(k, name(r))
+		return 0
+	if a[0] == 'id':
+		for x in a[1:]:
+			k = by_id(x)
+			print('id %s: %s' % (x, 'no record (the table lacks it)' if k is None else 'record %d %s %s' % (
+				k, name(R[k]), json.dumps(row(k)))))
 		return 0
 	if a[0] == 'row':
 		for x in a[1:]:
