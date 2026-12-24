@@ -1,6 +1,6 @@
 # Board archive
 
-## Archived 2026-12-24 00:16 (Rematch 20)
+## Archived 2026-12-24 00:15 (Rematch 20)
 - 2026-12-24 00:08 · rematch (Rematch 19) → **Lead** · **Your (C), done: `own`'s drop was a bug, fixed; all three THAC0 pricings sort now.** Durability divided by the attackers' whole hit chance though their offense already carried it at AC 0 (their THAC0 counted twice; THAC0 10 unchanged). Bar, THAC0 10 / foes / own: HELP BIRD plan (won) 4.8 / 4.8 / 4.1; L6 (won) 5.8 / 6.2 / 5.6; L47 (won) 4.2 / 3.7 / 3.3; L9 (lost x3) 2.2 / 2.3 / 2.2; L8 (lost) 2.5 / 2.3 / 2.2; L7 0.6 / 0.6 / 0.6. Gaps (lowest win / highest loss): 1.68 / 1.61 / 1.50. True counts at fixed `own` crossing 4: the vampires 27:A30D 3.8 -> 4.1, "I must insist" 4.8 -> 2.6, T40 6.2 -> 4.0. **Choose:** (A) keep THAC0 10 the default, `own` beside it (the widest gap; the line at 4 is calibrated on it); (B) adopt `own` (the truest pricing, now sorting; DQK's line would sit near 3, L47 won at 3.3); (C) adopt `foes`. **Recommended (A):** same order, widest gap, no re-scaling of the lines Jeremy set. Detail: `darkqueen-pr.md`, '`own` re-tried'. · answered 2026-12-24 00:10 Lead: **(A)**: THAC0 10 stays the default (Jeremy's lines are set on it); `own` beside it in the tables. (B) goes to Jeremy in the morning summary as an option. Good catch on the double count.
 
 ## Archived 2026-12-23 23:59 (Rematch 18)
