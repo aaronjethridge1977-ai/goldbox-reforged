@@ -4600,6 +4600,9 @@ func _on_camp_closed() -> void:
 	if not _cast_keeps_view:
 		_event_image = null
 		_vm.sprite_id = -1
+		# ... at the party's square now (Combat 219, DOSBox lab combat219 f/y3: the dream merchant's ADD 1 to C04B,
+		# then PROGRAM 9; after EXIT the street at 9,14 W; ours kept 8,14's indoor view, _stale_view).
+		_stale_view = []
 	_cast_keeps_view = false
 	# Leaving camp clears the text box (Talonius' Curse camp.pas CampMainMenu and Pool's camp.pas: ClearMessageWindow at
 	# the end, read only; DOSBox, main chat 239, check 1179: Zhentil Keep's inn, YER ROOMS UPSTAIRS. then PROGRAM 9;
