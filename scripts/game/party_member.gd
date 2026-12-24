@@ -1019,8 +1019,8 @@ func set_record_byte(r: int, v: int) -> void:
 		memorized = out
 	elif r == 0x32:
 		hp_max = v
-	elif r >= 0x33 and r < 0x33 + spell_book.size():
-		spell_book[r - 0x33] = v
+	elif r >= 0x33 and r < 0x33 + mini(spell_book.size(), 0x6B - 0x33):
+		spell_book[r - 0x33] = v     # Pool's book only (Combat 223: DKK's 115 flags would take its saves, coins, levels)
 	elif r < raw.size():
 		raw[r] = v
 
