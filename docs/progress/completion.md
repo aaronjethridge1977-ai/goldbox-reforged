@@ -41,7 +41,7 @@ the route in `docs/strategy/silver-blades.md` section 2. ECL1.3 (the title's dem
 | 10 | The Mines: Levels 9-10 | ECL2.51 (by 0x4C05) | partly | §34.4 arrivals and dig spots only: "Level 9's and 10's own step events ... not taken" (the artifact and force wall, the lairs) |
 | 11 | The Dungeon: the hole's level | ECL2.64 | checked | §32.4 first page; §33.4 screams, rack, riddles, stairs to 65 and 68 equal; §34.1 stairs back up |
 | 12 | The Dungeon | ECL2.65 | partly | §34.1 riddles, sphinx, medusae menu equal; §34 "Not taken": treasures, traps, the gyno-sphinx cell; the Dungeon's three keys (Cluebook) found in no doc, block not stated |
-| 13 | The Dungeon | ECL2.66 | partly | §34.1 31 frames equal; §34 "Not taken": the secret word (66), treasures (keys as row 12) |
+| 13 | The Dungeon | ECL2.66 | partly | §34.1 31 frames equal; §51 the secret word (NACACIA, its treasure) equal (main 301); §34 "Not taken": the other treasures (keys as row 12), the blind mage's cells, the screaming illusion |
 | 14 | The Drider Base | ECL2.68 | checked | §34.1 cells, slaves, kitchen equal; §48 SIR DERIC's join seen (two looks); slave pen not reachable (minor) |
 | 15 | The Ice (Western) Crevasses | ECL3.80 | checked | §35.1 60 frames: tracks, woman's lines, teleporter; §35.2 CLEAR_BOX fixed |
 | 16 | The Frost Giant Village | ECL3.81 | checked | §35.1 33 of 41 frames equal (the rest lab artefacts), the king's TALK to AGREE TO HELP |

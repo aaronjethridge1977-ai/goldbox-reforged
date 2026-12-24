@@ -1855,6 +1855,19 @@ hammer; `cast_outside` adds "<NAME> GAINS AN ITEM", shown as the other name line
 true, a second time false, at 16 items false). Curse is from its reconstruction (the same routine as the two seen).
 **In a fight** the line is Combat's (combat_spells.gd, combat.gd's round-end remake: the board's request).
 
+## 51. The Dungeon's secret word (ECL2.66, event 12 at 12,6) (main chat 301, 2026-12-24)
+
+Lab `data/c301/st301/` (`w66.txt`, `w66b.txt`, `ev66*.log`, `op/` the original's frames; `keys66.txt`, `ours66/`
+ours, `cmpdir.txt`). The original on olab (:91) by chat 285's `way66.sh` (save G to 66 at 0,7 W), then `ev52.py`
+cases from 13,6 facing W (wall 9) one step to 12,6 (66's square script, byte 12: ECL2.66 0x8DD9); ours by chat
+285's keys to 66 (`k96h.txt` up to `d660`) with the same cases. **Equal** (*seen*; 18 frames, every row but the
+clock's): with 0x4C9B bit 2 clear, THIS AREA IS HEAVY WITH A MAGICAL AURA. and the walk on; with it set, the aura's
+page, then WHAT IS THE SECRET WORD?; a wrong word (X) ends the script with the question left in the box; NACACIA:
+the AURA DISAPPEARS line (no pause), then the treasure's EACH CHARACTER RECEIVES 1266 EXPERIENCE POINTS. / THE
+PARTY HAS FOUND TREASURE!, VIEW TAKE POOL EXIT, and TAKE's list (STAFF SLING, WAND, 4 DARTS, QUARTER STAFF,
+SCIMITAR). Bit 2 is set by the blind mage's event (byte 10, 0x8ADB; one of the squares with no plain neighbour, not taken), so
+the cases poked it. Not taken: the screaming illusion (byte 13: DAMAGE rolls).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
