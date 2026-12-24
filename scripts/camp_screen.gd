@@ -817,7 +817,11 @@ func _draw_list() -> void:
 		title = GameData.word("spells_to_scribe", "SPELLS TO BE SCRIBED") if _list_kind == "scribe" \
 				else GameData.word("spells_to_memorize", "SPELLS TO BE MEMORIZED")
 	var who := "%s'S" % m.name
-	_scr.text(1, 1, who, GameScreen.CYAN)
+	# Death Knights: the name in the roster's colour (light magenta when the can-level-up byte is set: game.json
+	# name_level_up; Combat 218, DOSBox: BAND AIDA (1) magenta in combat216 f/R0, BOO BEGONE (1) in combat217 f/sq5,
+	# SIR LOIN (0) cyan in combat216 f/N0; Talonius' Pools charhlp.pas DisplayCreatureName, read only).
+	var who_col := GameScreen.name_color(m) if GameData.game().has("name_level_up") else GameScreen.CYAN
+	_scr.text(1, 1, who, who_col)
 	_scr.text(2 + who.length(), 1, title, GameScreen.GREEN)
 	var rows := _page_rows()
 	for i in range(_top, mini(_top + rows, _list.size())):
@@ -863,6 +867,9 @@ func _draw_list() -> void:
 					counts.append(str(m.slots_left(spells, c, l)).left(2))
 				else:
 					counts.append(" ")
+			if c == 1 and not _specials_known(m).is_empty():
+				_scr.text(1, r, "%s %d" % [_special_cfg().get("label", "   SPECIAL :"), _specials_left(m)], GameScreen.GREEN)
+				r += 1
 			if any:
 				# Death Knights' labels (game.json menus memorize_count_labels; START.EXE 0xE466 / 0xE4A2, twelve
 				# characters: "    Cleric :", "Magic-User :"; DOSBox lab combat216 f/N0, f/R0: "    CLERIC : 0  2  1  0").
@@ -1458,6 +1465,50 @@ func _heal_day() -> void:
 
 # --- MAGIC ----------------------------------------------------------------------------------
 
+## Death Knights' special spells (game.json "special_spells"; Combat 218 from Combat 217's rule, DOSBox lab combat216
+## f/R0 BAND AIDA, combat217 f/sq5 BOO BEGONE): the gods' spells, START.EXE's class 2 at level 0 (101-107), known by the
+## .WIZ's flag at known_at + id. MEMORIZE gives a slot per known one: its SPECIAL group lists the known ones not held
+## (BAND AIDA knows 104, 105, 106 and holds 104 and 106: only BLESS), and '   SPECIAL : n' (START.EXE 0xE48E) below
+## the cleric's counts shows the known less the held and picked, whenever one is known (BOO BEGONE knows and holds 102:
+## no rows, '   SPECIAL : 0'; SIR LOIN knows none: no line). A pick takes one not held or picked. Not seen: the pick's
+## page, the rest's time for level 0.
+func _special_cfg() -> Dictionary:
+	return GameData.game().get("special_spells", {})
+
+
+func _is_special(id: int) -> bool:
+	return not _special_cfg().is_empty() and spells != null and spells.spell_class(id) == int(_special_cfg().get("class", 2)) \
+			and spells.level(id) == 0
+
+
+func _specials_known(m: PartyMember) -> Array:
+	var out := []
+	if _special_cfg().is_empty() or m == null:
+		return out
+	var w: PackedByteArray = m.get_meta("spells_file", PackedByteArray())
+	var at := String(GameData.game().get("spells_file", {}).get("known_at", "0x49")).hex_to_int()
+	for id in range(int(_special_cfg().get("first", 101)), int(_special_cfg().get("last", 107)) + 1):
+		if at + id < w.size() and w[at + id] != 0 and _is_special(id):
+			out.append(id)
+	return out
+
+
+## Held (and with `picked` also being memorized) by `m`.
+func _special_held(m: PartyMember, id: int, picked: bool) -> bool:
+	for s in m.memorized:
+		if s == id or (picked and s == id + PartyMember.LEARNING):
+			return true
+	return false
+
+
+func _specials_left(m: PartyMember) -> int:
+	var n := 0
+	for id in _specials_known(m):
+		if not _special_held(m, id, true):
+			n += 1
+	return n
+
+
 func _who() -> PartyMember:
 	return _party[_sel]
 
@@ -1560,6 +1611,9 @@ func _open_list(kind: String) -> void:
 			for id in range(1, SpellTable.named_count() + 1):
 				if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level():
 					ids.append(id)
+			for id in _specials_known(m):
+				if not _special_held(m, id, false):
+					ids.append(id)
 		"cast":
 			if m.status != PartyMember.STATUS_OKAY:
 				return
@@ -1640,6 +1694,12 @@ func _choose() -> void:
 	var id: int = _list[_cursor][1]
 	var m := _who()
 	if _list_kind == "memorize":
+		if _is_special(id):
+			if _specials_left(m) > 0 and not _special_held(m, id, true):
+				m.memorized.append(id + PartyMember.LEARNING)
+				m.sort_memorized()
+			_refresh()
+			return
 		if m.slots_left(spells, spells.spell_class(id), spells.level(id)) > 0:
 			m.memorized.append(id + PartyMember.LEARNING)
 			m.sort_memorized()     # GAME.OVR 0x1827E
