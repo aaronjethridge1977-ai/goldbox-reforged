@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 538 (2026-12-23): out of the Tombs (Selias took the Oracle: scripted); SIR, AXEL, LUNA trained
+
+- **Run `player_539` (lab folder `runs/player_539`), 23:35 - 23:58, unattended; stopped at the context line** (saved, in
+  town, not in a fight; slot I = `kristo538_trained`, Kristophan 12,4 E).
+- **Out of the centre:** 15,10 (75) YES -> 7,15 E (ECL 42 loaded). `dqw route 27 27` from there: about 90 steps.
+- **Wanderers on the walk (card 19, `dqf auto` from the shared tools; `local/dqk528` has no `auto`):** (1) 3 SPECTRE +
+  3 ZOMBIE at 18,26: **BAND GETS DRAINED** in round 1: hand back, reloaded I (7,15). (2) 5 WHISPER SPIDER at 27,19:
+  **BAND DEAD** (poison): reloaded I. (3) 7 UMBER HULK at 22,21: won in 1.1 min (2 Fireballs), nobody hurt, 1864 XP
+  each; saved `tombs538_hulks`. Logs `runs/player_539/w1-3.log`.
+- **The exit (*seen* + *code*, ECL 43 8485):** 27,27 is id 17 (kind 1, nibble 1); stepping onto it shows nothing;
+  **trying to step S off it** asks "DO YOU WANT TO LEAVE THE TOMB?" (the move handler runs on the attempted step).
+  YES with [0105] = 5 and Selias in the party: "SIR LOIN FEELS THAT THE ORACLE SHOULD BE LEFT BEHIND ... DO YOU
+  AGREE?" (NO: Selias's 'LET US NOT BE HASTY'; both answers go on to the same scene): Selias has the pieces, **the
+  Oracle grows red hot and explodes**, he escapes; [0105] = 0, [0079] = 0, REMOVE_MEMBER (scripted, card 20: not
+  reloaded). Saved `tombs538_selias`. Step S again, YES: Kristophan (block 10) at 25,0 W.
+- **What's next (*book*):** the cluebook's order goes the Tombs -> Hulderfolk Wood (perfumes draw the party in through a
+  mountain tunnel); Fastillion (Luminari 43) only gives counsel and the keys: no return to him in the book or the code
+  read so far (an open item for the Strategist: does Kristophan or the overland fire an event now?).
+- **Trained at the Champions Guild (13,4; magenta = due):** LUNA M17 (**Power Word Kill** learnt; HP 59), AXEL F16 (133),
+  SIR knight 11 (125). dqsheet: LEVELS WAITING clear. Open: SIR's new 3rd-level slot, LUNA's 6th-level slot (memorize,
+  then rest: town camp has no REST; inns 15 (Golden Stables, 17,2, 400 steel), 21 (Tenderloin Lodge), 19, 16).
+- DOSBox :96 **pid 1252041** (restarted by `start.sh I`). No difference from the original; no code change.
+- Next: memorize (SIR L3, LUNA L6) and rest at an inn; then out of Kristophan to the overland toward Hulderfolk Wood.
+
 ## Player 537 (2026-12-23): fight 53 passed by edit (the fifth Oracle piece); worms won; rested safely at 16,7
 
 - **Run `player_538` (lab folder `runs/player_538`), 23:16 - 23:32, unattended; stopped at the context line** (saved, not
