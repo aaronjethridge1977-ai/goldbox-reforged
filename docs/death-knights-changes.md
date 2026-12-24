@@ -112,7 +112,7 @@ the spell's cast itself (its lines and pictures) with a film (ffmpeg on :90), th
 **Operand counts by DKK's own dispatch** (GAME.OVR 0x3100-0x3500, lab tools/optable.py): all as Pools' but **0x21
 LOAD_FILES and 0x37 LOAD_WALLS, 3 operands each** (ECL1.36 0x805A `21 00 24 00 7f 00 ff`); ours read 2 and stopped at
 7,13 N after NEW_ECL 36. The walls by area (LOAD_WALLS' first): ECL1.2 2, 1.32 2, 1.33 1, 1.34 1/2, 1.36 1, 2.48 2,
-2.49 3, 2.50 3/7, 2.51 7, 2.64 4, 2.65-67 1, 3.80 1, 3.81 5, 3.82 6, 3.83 5/1, 3.84 1, 3.96-99 7 (slots 1-3 not built).
+2.49 3, 2.50 3/7, 2.51 7, 2.64 4, 2.65-67 1, 3.80 1, 3.81 5, 3.82 6, 3.83 5/1, 3.84 1, 3.96-99 7 (slots 1-3 not built: **Combat 223, every one of DKK's 29 LOAD_WALLS passes 127, 127 after the set** (lab combat223/tools walls_all.txt, ECL1-3 every block), so the third operand and slots 1-3 never take a set; the saves' 0xA09-0xA0B are 0 in all ten slots: nothing to build).
 **The walk to the temple** (0,8 E YOU WALK UP TO THE MAIN GATE. to 6,9 S): the script's moves are jumps
 (`script_moves_jump`; ours had walked round the gate wall). **LOADING...PLEASE WAIT** (START.EXE 0xF561; the Lead
 03:37: draw it): green on row 24 after a load (a new block, a fight's results) until a menu or prompt (`loading_line`).

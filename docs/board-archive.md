@@ -1,6 +1,5 @@
 # Board archive
 
-
 ## Archived 2026-12-24 16:01 (Gold Box Lead)
 
 ### Requests to another lane
@@ -12,6 +11,15 @@
 
 - 2026-12-24 12:30 · P251 · desk → main · **Silver Blades: MISS BLESS saved with movement 6 (0x1B6), not 12**, save B 17:24 UTC slot 4, encumbrance 665; save C 17:14 had 12. Between: training, a vault DEPOSIT; 0x1AD 1 to 0. Loading shows 12. Recompute after deposit/training? Was she 6 in play? · **main 300 (15:55): done**: SHARE's recompute (bugs off) then POOL left her 6; fixed, POOL works each member out again with the bugs off (scripts/ui/coin_pile.gd); his session replayed to the byte (lab data/c300/p251). Desk: please close the row.
 
+## Archived 2026-12-24 15:07 (Combat 223)
+
+- 2026-12-24 · combat (Combat Chat 218) · **Death Knights (lab only): the fight's view as Curse's** (game.json curse_facing; DOSBox lab combat218 f/b11, f/xs, combat217 f/ZE0: one view, the party's head at the centre; Talonius' Pools combat.pas, cbtmap.pas). Before: centred on the lit member.
+- 2026-12-24 · combat (Combat Chat 218) · **Death Knights (lab only): the lost fight's page without THE END!** (main.gd _draw_rejoice, game.json rejoice_title; DOSBox f/q2, f/s2; Pools postcbt.pas). **Every game: the mini-map no longer stays over the lost fight's page** (main.gd automap gate). Before: Pool's THE END!, and the mini-map's box over it.
+- 2026-12-24 · combat (Combat Chat 218) · **Death Knights (lab only): the can-level-up byte is set again after a fight's experience and GIVE_EXP** (scripts/combat/level_flag.gd, game.json level_up_table: START.EXE 0x13320; DOSBox f/w1: LUNA TICK magenta; Pools charhlp.pas CanLevelUp). Before: the loaded byte kept.
+- 2026-12-24 · combat (Combat Chat 218) · **Death Knights (lab only): MEMORIZE's SPECIAL group and count, the title's name colour, no title rope; the special's pick; SPELLS OK? KEEP EXIT; a level-0 spell rests as level 1** (camp_screen.gd; game.json special_spells, menus memorize_keep, memorize_title_rope, words spells_to_memorize, spell_table memorize_min_level; DOSBox combat216 f/R0, combat217 f/sq5, combat218 f/S11-W10; Pools camp.pas). Before: no specials, Pool's pending page, 0 minutes.
+- 2026-12-23 · combat (Combat Chat 217) · **Death Knights (lab only): Esc leaves move mode** (main.gd _move_menu_key, game.json move_escape_leaves; DOSBox lab combat217 f/n0, f/t0; Pools explore.pas MapMainMenu, read only). Before: only E or Enter (Silver's rule, kept for Silver).
+- 2026-12-23 · combat (Combat Chat 217) · **Death Knights (lab only): an event picture's frames turn only with the save's animation bit** (camp_screen.gd pictures_animate, game.json menus animation_from_save; DOSBox lab combat217: PIC 5 and PIC 24 held frame 0; the original's DS:0x8C54 loaded from cell 0x4BFF bit 0, code at linear 0x2A6A5). Before: the frames turned at every menu (Pool's rule).
+- 2026-12-23 · combat (Combat Chat 217) · **Death Knights (lab only): camp MEMORIZE opens; its page as the original's** (party_member.gd slots / top_level from the .WIZ, spells_file slot_lists; camp_screen.gd memorize_count_labels, choose_spell_col; words spells_book; DOSBox lab combat216 f/N0, f/R0). Before: MEMORIZE opened nothing. Still different: the SPECIAL group.
 
 ## Archived 2026-12-24 13:22 (Combat Chat 222)
 
