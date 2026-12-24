@@ -1861,6 +1861,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if _vm.state in [EclVM.State.IDLE, EclVM.State.DONE, EclVM.State.ERROR] and sel_ok:
 				# As VIEW's: the box is empty after, HAS NO SPELLS MEMORIZED's moment too (chat 116, DOSBox 4:10).
 				_message.text = ""
+				if bool(GameData.game().get("menus", {}).get("walk_light_kept", false)):
+					# Death Knights (Combat 223, DOSBox lab combat223 f/cw4: CAST's list left by Esc, CAST lit again; ours
+					# lit AREA): the walking loop's own light across the CAST too (_on_camp_closed).
+					_walk_light_at_camp = EclVM.menu_hl
 				EclVM.menu_first("walk_cast")
 				for m in _party:
 					m.recalculate(_types)
