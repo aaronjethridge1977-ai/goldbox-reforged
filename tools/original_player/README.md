@@ -14703,6 +14703,34 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 529 (2026-12-23): healed and rested; the heart key taken; the way to the guard found; a lair fight lost once (Selias dead)
+
+- **Run `player_529`, 19:49 - 20:26, unattended; stopped at the context line** (after the fight, reloaded to a safe save).
+- **Heal:** BOO had no cures memorized (FIX changed nothing before its rest). FIX at 17,26 drew 3 PURPLE WORMs twice: won
+  once (4695 XP each, no treasure; saved `tombs529_worms`), the second time **LUNA DEAD** (in contact; guard doesn't move
+  her): reloaded. Then FIX and REST went through with no fight: all at full, spells back; gate clear (`tombs529_rested`).
+- **The heart key:** `dqw go 15 12 --keep 15,12`, YES -> 0,13; `dqw go 6 22`: the chest (ECL 42 A104), YES, any member,
+  TAKE YES: the key ([007B] = 1) and XP. Saved slot **I = `dq/saves/tombs529_key`** (6,22 N).
+- **Flag 44 (*code*, ECL 42):** search id 102 at 3,17 (97D0) is the spectre who guards the wife's door, shown while flag
+  44 is clear: TALK -> BEFRIEND or ASK WHY -> "DO YOU HAVE THE HEART-SHAPED KEY?" YES -> GIVE HIM THE KEY? YES: XP, the door
+  opens, **flag 44 set (98AD) and a PIECE OF THE ORACLE (A73A): no fight.** ATTACK, or NO to giving, is a fight
+  (LOAD_MON 21/24/25). The on-move lock at 3,17 N (8F90) is the USE HEART KEY door.
+- **3,17 is in a walled pocket (x 1-4, y 13-17)**; the teleporter table (ECL 42 A6D5/A6E4/A6F3, x / y / facing by index)
+  gives the way: **id 100 at 10,13 (search) -> 1,13**, inside it (101 at 1,13 -> 10,13 back). 10,13 is in the main
+  section (with 17,26, 15,12, 15,14, 7,15). From 6,22's pocket: **8,22 E is a one-way door** ("IT SHIMMERS AND
+  DISAPPEARS") into 9,22's section (x 9-21, y 17-23); there **id 37 at 9,17 (search, face S) -> 7,15** (the main
+  section); also 40 at 11,17 -> 1,23 (0,19's pocket: 125 at 0,19 -> 15,14; 124 at 15,14 -> 0,19).
+- **The lair at 16,20 (id 35, on move) on the way 9,22 -> 9,17: 7 PURPLE WORMs + 3 HYDRAs** (dqw's route went through it).
+  Played by hand: BAND Prayer, MOONSHINE Delayed Blast at 18,10 (7 foes hit), LUNA Ice Storm x2, MOONSHINE Fireball 19,9:
+  2 hydras and 4 worms dead by round 3; then floop8 (mages guard): BAND DYING (bandaged), **SELIAS DEAD** with 2 worms left
+  (30 and 1 HP). Raise Dead costs CON (permanent loss): **reloaded slot I: loss 1 of 2 on this fight.**
+- Tools: BOO stalls in floop8 at range 5 (rc 1 again and again) and his Bless left a target prompt open; `fight.py cast`
+  on a foe's turn leaves the aim open (then `fight.py aim X,Y`). `dqw route` passes lair squares (35): add `--avoid 16,20`.
+- DOSBox :96 **pid 642885** (slot I loaded, 6,22 N). No difference from the original; no code change.
+- Next: from 6,22 to 8,22, E through the door; walk 9,22 -> 9,17 **avoiding 16,20** (and 17,20 id 36); if the lair
+  can't be avoided, fight it again by section 5 (hydras: Fireball, Hold Monsters) with Selias kept back; then 9,17 face S
+  SEARCH -> 7,15; 10,13 SEARCH -> 1,13; 3,17 SEARCH, TALK, BEFRIEND, give the key.
+
 ## Player 528 (2026-12-23): four wandering fights at the camp; a drain reloaded; stopped at the context line
 
 - **Run `player_529` (the lab's run folder; LEAD_RUN), 18:55 - 19:46, unattended; stopped at the context line**, still at 17,26.
