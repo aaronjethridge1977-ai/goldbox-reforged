@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 534 (2026-12-23): the way into the centre found (the GOLD key door, a teleporter); T49 the coffin lost once (a drain)
+
+- **Run `player_535`, 22:26 - 22:40, unattended; stopped at the context line** (reloaded to the coffin door, not in a fight).
+- **The way in** (*code*, ECL 42 on-move 83A2 and its teleporter table A6D5 / A6E4 / A6F3): the centre (14,12's region,
+  141 squares) has no walkable edge from anywhere (the 22,y E door bits are one-way out; a one-sided BFS from 8,13 and
+  25,13 reaches none of it). **Event 41 at 6,15, moving facing S, teleports to 27,0 W** (table index 12); 6,15 lies behind
+  **47, the golden door at 5,15 E**: "THERE IS A KEYHOLE ... THE GOLD KEY OR THE RUSTED KEY?" (fires on a step against the
+  door facing E, not on turning). **GOLD KEY, SELIAS: "THE DOOR OPENS, THE KEY MELTS IN THE LOCK"** (*seen*: the gold one
+  melts here, not the rusted one as darkqueen.md's row says; the rusted key is kept). Out of ECL 43 by 26,1's teleporter
+  (-> 7,15), since the slab blocks 25,14. Saved `tombs535_keydoor` (6,15 E).
+- **27,0 -> 13,11 (66, the coffin room: NO) -> 14,10 (78): the only way north (13,3 = 52, 18,9 = 53) is the coffin's
+  secret door at 14,10 N** (BFS with 14,10 banned: no route). So **T49 is on the must-do path**, not optional.
+  Door save slot **J = `dq/saves/tombs535_coffin`** (14,10 N, all full, spells full); plan `runs/player_535/plan_T49.md`.
+- **T49 try 1, lost (a drain)**, log `runs/player_535/t49.log`: SIR opens the coffin; 4 SKEL WARRIORs (60 HP, AC 2,
+  in contact on row 12), 5 SPECTREs, 6 WRAITHs, 3 VAMPIRE THIEFs (59 HP, AC 1) at the back. **BOO's TURN (round 1) sent
+  5 spectres, 3 wraiths and a vampire thief off the field**; BAND's TURN: nothing. MOONSHINE Fireball 23,11 (a wraith dead,
+  45 / 22); LUNA Delayed Blast 23,9 (a wraith dead, a vampire 59 -> 24); LUNA MM killed it. **Skeleton warriors take about
+  half from +4 swords (5-9 a blow).** Round 2: **vampire thief #23 came round the skeletons and hit BAND: "GETS DRAINED"**:
+  reloaded slot J. **Loss 1 of 2.**
+- Try 2 plan: BOO TURN first as before; **BAND out of the vampires' reach** (it went for the member at the line's end:
+  26,13); MMs from both mages on the vampire thieves at once (59 HP: two MMs each), Fireball / Delayed Blast on what's
+  left behind; fighters hold the skeletons. A second drain = pass by edit (card 17).
+- DOSBox :96 **pid 1010699** (restarted by `start.sh J`; at 14,10 N). No difference from the original; no code change.
+- Next: T49 try 2 at the run's start; then 52 (13,3, SEARCH on), 53 (18,9). 15,10 (75) sets [00AF] = 0: rest there.
+
 ## Player 533 (2026-12-23): the circlet given (the third Oracle piece); T43 passed by the toll; the way to the centre rooms found
 
 - **Run `player_534`, 21:49 - 22:05, unattended; stopped at the context line** (saved, not in a fight).
