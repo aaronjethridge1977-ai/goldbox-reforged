@@ -14705,7 +14705,7 @@ open
 
 ## Player 530 (2026-12-23): the lair won; the spectre given the key (a piece of the Oracle); through the slab door into ECL 43
 
-- **Run `player_530`, 20:36 - 20:56, unattended; stopped at the context line** (saved, not in a fight).
+- **Run `player_530`, 20:36 - 20:54, unattended; stopped at the context line** (saved, not in a fight).
 - **8,22 E -> 9,22; no route to 9,17 misses 16,20** (walls: the only way west is through the lair). **The lair won by hand**
   (try 2 of 2): LUNA Delayed Blast at 19,12 (went off at once: 2 worms dead, 3 at half), SIR Bless, MOONSHINE Delayed Blast
   at 18,9 (a hydra dead, 5 hurt), BOO Prayer and Flame Strike, MOONSHINE Fireball 22,10 (2 worms), MMs; fighters GUARD,
