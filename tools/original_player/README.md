@@ -14703,6 +14703,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 545 (2026-12-24): the Commander's Clay Pass; back to Kristophan (hydras won); the temple's offer waits on the hostages
+
+- **Run `player_546`, 02:04 - 02:25, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =
+  `kristo545_city` (Kristophan 37,16, in the city; uniforms on, Clay Pass held; BOO 14/94, AXEL 70/133).
+- **The Mislaxa temple (3,14 = event 87, ECL 32 9C82; *code*, `glbecl.py dis ... 18 --pools`):** HEAL REST LEAVE. **The
+  scroll (TREASURE 250: Heal, Heal, Restoration) and the CLAY PASS come on LEAVE only once the hostages are freed** (flag
+  14 set, flag 33 not); REST in uniform asks "WILL YOU REMOVE YOUR UNIFORMS?" (YES clears [014B]). I said NO (kept them for
+  the guard room). **`--pools` decodes DQK's ECL much further than the plain table** (blocks 16-18, 24 whole).
+- **Fixes to Player 544's map (*code*, ECL 31 96A1):** 22,8 (93) and 23,8 (92) are **offices, not cells**: 92 the
+  paymaster's strongbox, 93 the desk's CLAY PASS (SEARCH on); both need flag 34 = **the barracks' guards at 23,7 killed**
+  (ATTACK: 6 warlords, 8 warriors, 3 wizards, 3 priests). The cells are 89-91 (20,6-8) and 95 (23,13).
+- **The Commander's private office (21,3, event 23, ECL 30 95AA)** lies past the lieutenant (24,4, event 22): TALK
+  ("HITH TEMPLE") sends you to the Commander and escorts you out; only ATTACK (12 skeletal warriors + a warlord) opens the
+  office. Skipped (papers optional: flag 19 was already set by the Hith orders; journal 36).
+- **The Commander's home (5,21 door, 5,20 event 85): TALK: "YOU'RE HERE FOR YOUR PASSES": the CLAY PASS ([007C] = 1).**
+  Saved `aurim545_pass`.
+- **The overland back:** the opening's "PgUp x18" is wrong: PgDn is SE, **so back is Home x18, then Left** (from New
+  Aurim's square; Vinlans on the 12th Home: NO). Saved `over545_aurim` on the overland. **6 HYDRAS** (9000 XP each): `dqf
+  auto` handed back BOO at 4 HP; **USE in a fight needs the item readied first** (the item list's `u` does nothing on a
+  NO row: `r`, then `u`): BOO's Potion of Extra Healing; LUNA MM; auto to the end. Won, no deaths.
+- **Careful (*seen*):** `dql s` presses S: SEARCH in walking (toggles it), SAVE in camp, SPEED in a fight; and camp `e` is
+  EXIT (EXIT TO DOS? answer `n`). Look with a bare `dql`.
+- **The Peoples' Temple (ECL file block 24, kind 5: index 3 the sign, 4 the temple 92BB):** faithful YES -> **SHOP 7**
+  (contents not decoded). By the info bytes it is **26,13** (sign 26,14; qgeoc transposed storage; not yet walked).
+- No difference from the original; no code change.
+- Next: walk to 26,13 (`local/qgeoc.py 10 37 16 26 13` + `dqw steps`), HEAL, faithful YES, the shop: a white Knock scroll.
+
 ## Player 544 (2026-12-24): New Aurim: healed; the cells need Knock (no thief); SEARCH is [0019]
 
 - **Run `player_545`, 01:43 - 02:02, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =

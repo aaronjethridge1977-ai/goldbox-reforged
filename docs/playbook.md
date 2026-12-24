@@ -1648,3 +1648,4 @@ and where it was learnt. The Lead folds them into the sections daily and clears 
 - DQK overland: a minotaur (League) patrol met without Thenol uniforms is passed by TALK (they ignore you) or FLEE; never ATTACK. *code* (overland ECL 9841) + *seen*, Player 542.
 - DQK New Aurim prison: the cell doors open only to PICK (a thief) or CAST Knock memorized; BASH never does (any strength). Keep a mage with Knock (a white mage picks it at training) before the hostages. *code* (ECL file block 17, A915-AAE1) + *seen* (25 bashes), Player 544.
 - DQK: SEARCH on matters in towns: offices' letters, papers, strongboxes and a Clay Pass show only while searching ([0019]). *code* (ECL blocks 16-17), Player 544.
+- DQK: in a fight, USE needs the item readied first (the item list: `r` on the row, then `u`; `u` on a NO row does nothing): ready a healing potion before a fight. *seen* (Player 545, hydras on the overland)
