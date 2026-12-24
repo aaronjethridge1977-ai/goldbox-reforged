@@ -5995,7 +5995,7 @@ func _show() -> void:
 			_ensure_area_script()
 			# The automap's visited squares still count (chat 37): the bot's checkpoints are quick
 			# saves, and a checkpoint loaded for play or a recording should carry the map.
-			_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), area.to_upper())
+			_automap_place(e)
 		return
 	if _vm.on_overland and _vm.overland != null:
 		_view_img = _event_image if _event_image != null else _overland_view()
@@ -6114,7 +6114,7 @@ func _show() -> void:
 	# P118 (Combat Chat 67): the view's pictures when it was drawn from here, for the automap's door marks.
 	var drawn_walls: WallSet = _walls if _event_image == null and not _vm.view_blank and _stale_view.is_empty() else null
 	if not _off_3d():      # Curse's overland and villages: no area map is up (main chat 191)
-		_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), area.to_upper(), drawn_walls)
+		_automap_place(e, drawn_walls)
 	var facing_name: String = ["North", "East", "South", "West"][_facing]
 	var map: GeoMap = e.map
 	var night := GameClock.hour(_vm) >= 14
@@ -6924,19 +6924,28 @@ func _on_camp_rested(minutes: int) -> void:
 	_camp.place = _place_line()
 
 
+## The automap's place for map `e`: its pages keyed by the area's own name (main 299: P239's per-level names would
+## leave a save's walked mines under the old key; the stitch's part cell keeps the levels apart), titled by the level's.
+func _automap_place(e: Dictionary, walls: WallSet = null) -> void:
+	_automap.place(e.map, "%s:%d" % [e.file, e.id], _pos, int(_facing), _area_name(e, false).to_upper(), walls)
+	_automap.title = _area_name(e).to_upper()
+
+
 ## A decoded map's area name: the areas table (content/poolrad/areas.json) by the running script's data set
 ## and block when walking, else by the map's (GEO<n>.DAX, block), else the old short table, else "unnamed area" (P111, Jeremy: the full map's title said
 ## UNNAMED AREA in Podol Plaza; the table names all 29 areas). Our addition.
-func _area_name(e: Dictionary) -> String:
+## `levels`: an areas.json entry's name by a script cell (P239's mines' levels); off for the automap's page key.
+func _area_name(e: Dictionary, levels: bool = true) -> String:
+	var rd: Callable = _vm.read_var if levels else Callable()
 	if _mode == Mode.WALK and _vm_file > 0:
 		# Walking: the running script's area (a block may draw another block's map: 8:29's catacombs are
 		# GEO8 block 32).
-		var w := AreaNames.lookup(_vm_file, _vm_block, "", _pos, _vm.read_var)
+		var w := AreaNames.lookup(_vm_file, _vm_block, "", _pos, rd)
 		if String(w.get("name", "")) != "":
 			return w.name
 	var digits := String(e.get("file", "")).to_upper().trim_prefix("GEO").get_slice(".", 0)
 	if digits.is_valid_int():
-		var a := AreaNames.lookup(int(digits), int(e.id), "", _pos, _vm.read_var)
+		var a := AreaNames.lookup(int(digits), int(e.id), "", _pos, rd)
 		if String(a.get("name", "")) != "":
 			return a.name
 	# The old short table is Pool's (P171, main chat 205: Curse's Tilverton was titled BUCCANEER BASE); every other game
