@@ -2438,6 +2438,8 @@ func _save_original(letter: String) -> bool:
 		"conveniences": Conveniences.to_save()}
 	if label != "":
 		qol["label"] = label
+	if ok:
+		_save_vault(letter)
 	if ok and not CompanionSave.write(_game_path, letter, qol):
 		print("   (saved game %s: the automap's companion file couldn't be written)" % letter.to_upper())
 	_status.text = ("Saved game %s." if ok else "Couldn't write saved game %s.") % letter.to_upper()
@@ -5239,6 +5241,34 @@ func _vault_path(writing := false) -> String:
 	elif name.contains("%s"):
 		name = name % _vault_letter
 	return GameData.save_folder(_game_path).path_join(name)
+
+
+## Death Knights' SAVE writes the slot's vault too (Combat 224; Talonius' Pools saveload.pas SaveGame, read only; the
+## original's ten slots all hold the one vault, 138 bytes, saved after the deposit in E): after a deposit the temp file
+## becomes VAULT<letter>.DAT; else a save to another letter copies the loaded slot's vault there (nothing in it: the
+## coin totals only, as zeros). The vault's letter is the new slot's from then on.
+func _save_vault(letter: String) -> void:
+	var v: Dictionary = GameData.game().get("vault", {})
+	if not v.has("temp_file") or not String(v.get("file", "")).contains("%s"):
+		return
+	letter = letter.to_upper()
+	var dst := GameData.real_path(GameData.save_folder(_game_path).path_join(String(v.file) % letter))
+	if _vault_dirty:
+		var tmp := GameData.real_path(_vault_path(true))
+		if FileAccess.file_exists(tmp):
+			if FileAccess.file_exists(dst):
+				DirAccess.remove_absolute(dst)
+			DirAccess.rename_absolute(tmp, dst)
+	elif _vault_letter != letter:
+		var d := GameData.read_bytes(_vault_path()) if GameData.exists(_vault_path()) else PackedByteArray()
+		if d.is_empty():
+			d.resize(_vault_coins().size() * 4)
+		var f := FileAccess.open(dst, FileAccess.WRITE)
+		if f != null:
+			f.store_buffer(d)
+			f.close()
+	_vault_letter = letter
+	_vault_dirty = false
 
 
 func _vault_coins() -> Array:
