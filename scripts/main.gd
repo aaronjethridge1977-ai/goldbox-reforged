@@ -1535,7 +1535,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						_vm.selected = 0
 					_vm.list_lit = _vm.selected
 			elif bool(GameData.game().get("menus", {}).get("press_steps_member", false)) and not _vm.menu_vertical \
-					and _vm._menu_kind not in ["who", "yes_no"] and not _party.is_empty() \
+					and _press_steps_here() and _vm._menu_kind not in ["who", "yes_no"] and not _party.is_empty() \
 					and (key in [KEY_UP, KEY_DOWN] or (_vm.menu.size() == 1 and key in [KEY_LEFT, KEY_RIGHT])):
 				# Death Knights (game.json menus press_steps_member; Combat 213; Talonius' Pools of Darkness eclvm.pas
 				# EclContinuePrompt and EclHMenu run MenuHorizontalCharacterSelect, EclYesNo YesNoMenu, read only): at a
@@ -4473,6 +4473,21 @@ var _pass_mem := []    # [memory, memory_hi, the VM's moves]: the overland memor
 ## Silver Blades' horizontal menus (game.json menus arrows_light; main chat 260): the arrows and 4 / 6 move the light.
 func _menu_arrows_light() -> bool:
 	return bool(GameData.game().get("menus", {}).get("arrows_light", false))
+
+
+## Death Knights (game.json menus press_steps_cell; Combat 219): a script's PRESS and menus step the lit member only
+## while that bank cell is 1 and the party isn't on the map of the lands (Talonius' Pools of Darkness eclmenu.pas
+## MenuHorizontalCharacterSelect tests its zone's byte and the area map, read only). The cell is the map of the lands'
+## flag (overland_walk's; the scripts' 0x4CF7, ours' 0x4AF7):
+## ECL1.17 (the map of the lands) sets 1 at its init and 0 before every place's NEW_ECL (0x94A9), ECL1.16 sets 1 at the
+## start, so a place entered from the map holds 0. DOSBox (:90, lab combat219): the outpost's A PLAIN HOME. after a LOAD
+## of slot E (0x4CF7 1) stepped on Up, Up, Down (f/pc0-pc2); poked to 0 it held (pz0, pz1); back to 1 it stepped (p10,
+## p11); Vingaard's sign (0x4CF7 0) held SIR LOIN on Up (f/w2), as Kalaman's PRESSes (Combat 215-218). No cell: always.
+func _press_steps_here() -> bool:
+	var cell := String(GameData.game().get("menus", {}).get("press_steps_cell", ""))
+	if cell == "":
+		return true
+	return _vm.read_byte(cell.hex_to_int()) == 1 and not _kov()
 
 
 func _curse_overland_block() -> bool:
