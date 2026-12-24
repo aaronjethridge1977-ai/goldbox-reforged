@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 543 (2026-12-24): to New Aurim; the army, the uniforms, the orders, the tavern; the prison's rack fight won
+
+- **Run `player_544`, 01:16 - 01:41, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same).
+- **Out and over:** `dqw go 20 19`, S, E: "WHERE DO YOU WANT TO GO?" `l` (LEAVE); ov.sh Right; saved `over543_out`;
+  PgDn x18 (on the 6th: "THE CITY OF VINLANS. DO YOU ENTER?" NO; a family, a farmer): "THE FORTRESS CITY OF NEW AURIM.
+  DO YOU ENTER?" YES: map block 8 at 21,24. No wanderers.
+- **Events (*code*):** the square's event id = [00CA]*8 + [00CB]; ECL 30 (file block 16) dispatches CA 0-3, 5, 7 and hands
+  4, 8, 11 to ECL 31 (block 17: temple of Hith 65, prison 66-71, cells 88-95) and 6, 9, 10, 12 to ECL 32 (block 18:
+  the Quiet Kender Tavern 48 at 4,16). `glbecl.py dis $DQ_ROOT/DISK3/ECL.GLB 16..18` (partial decode).
+- **The gate guards** (21,23): TALK, YES (join): escorted to 23,23; **quartermaster 24,23**: YES, put on the uniforms
+  YES (party-wide), the shop (EXIT). The table guards (22,23): TALK x3 = rumours, IGNORE. **Hith temple (20,16)**:
+  BLESS / HEAL / SPECIAL BLESS / LEAVE / ORDERS: **ORDERS**: a Clay Pass from the Commander (Hawkbluff escort).
+  A temple press gang (11,20, "your ring glows"): LEAVE (in uniform). **Tavern (4,16)**: TALK: free the hostages.
+- **Prison 23,10, locked:** BASH, SIR. **The rack (22,10; 17:92EF, PR 6.8): won by hand, first try, 22 min, no deaths**:
+  BOO Silence (the north priests showed no TARGET from 30,13; silenced the west one), LUNA Fireball 20,12 (six caught),
+  MOONSHINE Fireball 22,8 (two priests, one lost its spell), LUNA 23,11 (nine), MOONSHINE 23,13; Hold Person: all saved;
+  mop-up `runs/player_544/mop.sh` (fighters on the weakest touching foe, the rest GUARD). Took 2 gems, 110 steel (left
+  plain arms). The old man: release YES, save YES, BAND's cure: "go to the Quiet Kender Tavern".
+- Saves `over543_out`, `aurim543_gate`, `_uniforms`, `_tavern`, `_rack` (slot I, 22,10; SIR 78, AXEL 30 HP). No
+  difference from the original; no code change.
+- Next: FIX (the prison is a building: press gangs; save first), the cells (91 at 20,8 "the dank stench"; 95 at 23,13
+  women and children; 88-93), back to the tavern (the talisman), then the rebels' rest and training.
+
 ## Player 542 (2026-12-24): trained (BAND, BOO cleric 16; MOONSHINE mage 15: Meteor Swarm, Power Word Kill)
 
 - **Run `player_543` (lab folder `runs/player_543`; the post said 542), 00:54 - 01:14, unattended; stopped at the context line.** DOSBox :96 pid 1467669.
