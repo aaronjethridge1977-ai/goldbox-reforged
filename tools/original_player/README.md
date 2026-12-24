@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 585 (2026-12-24): B12 the dragons won on the 1st try; Firebreath met
+
+- **Run `player_586`, 16:47 - 17:33, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
+  **8,2 W** after the win. Slots: **B `baior586_b12won`**, **E `baior586_b12door`** (9,2, after the 2nd dragon, before
+  the buffs), D `baior586_geared2` (7,10, rested, lances), C `baior586_d1won`, A `baior586_anthroom`. Run folder
+  `runs/player_586/` (b12plan.md: the fresh planner's plan; b12a.log, b12c.log).
+- **Gear (*seen*):** LUNA's Bracers AC 4 traded to GRUNSCHKA, BAND's Bracers AC 2 to LUNA (AC -3 -> -5); BOO wears the
+  Ring of Fire Resistance (she had it). AXEL READY Footman's Dragonlance (AC -7 -> -4); SIR kept the Vorpal (the lance
+  cost him 4 AC). Clerics can't use the Wand of Paralyzation (WRONG CLASS).
+- **Rest (*code* 806F, *seen*):** with the town freed the inn's rest is 'DISTURBED BY BUSY VILLAGERS' (no fight); **Anthela's
+  room (7,10, event 14) is never interrupted** (the secret door 6,10 locks again each time: FORCE, AXEL).
+- **B12 (*seen*):** 1st (6,2): 'HAVE AT THEE', one black dragon, the party in contact at once; won by Hold Monsters
+  and AXEL. 2nd (9,2): LET IT GO. Door buffs in camp at 9,2 (BOO Resist Fire on LUNA, Prayer; Minor Globe; Globe;
+  PfE on MOONSHINE; Bless), one step W: **the 3rd opens with the 12 dragons all around** (a red in contact with three).
+  Flame Strike on a red: 12. LUNA's Hold Monsters held the red (SIR SLAYS HELPLESS). **Rounds 2+ on `dqf auto`** (the
+  context line; card 19 says by hand: on the board). The last red and blue ended out of sight (no target at their
+  squares); **CONTINUE BATTLE? NO = THE PARTY HAS WON** (11,160 XP). Pile: a SCROLL (AXEL), 400 steel left.
+- **After:** the deformed dragon: TALK, BE FRIENDLY, food and water: journal 55, named **FIREBREATH**, the good dragons
+  of Blackwater, Aldinanachru; Anthela's thanks (inn and shops). Not done: the rest, the flight (7.3's end).
+- No difference from the original; no code change.
+
 ## Player 584 (2026-12-24): B7 the rising won on the 1st try; the town freed
 
 - **Run `player_585`, 16:22 - 16:46, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
