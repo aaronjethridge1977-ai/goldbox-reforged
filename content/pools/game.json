@@ -1,0 +1,10 @@
+{
+	"_about": "Pools of Darkness (main chat 300, the Lead's 12:57 item: Jeremy, Pools ahead of the rest of Krynn, ready before he finishes Silver Blades): the pack started, lab only (off the launcher; the lab opens it with GBR_GAME=pools). Research in docs/pools-changes.md; no engine work yet, so nothing of the game runs. The marker: VACE.EXE, the intro and finale player only Pools' folder has (ZOUNDS, ITEM0, SKYGRND, CONTROL.EXE are shared with Krynn's or the Savage Frontier's; POOL4.CFG is written by STARTUP.EXE and may be missing).",
+	"id": "pools",
+	"title": "POOLS OF DARKNESS",
+	"series": "Forgotten Realms",
+	"year": 1991,
+	"lab_only": true,
+	"folder": "Pools of Darkness",
+	"marker": "VACE.EXE"
+}
