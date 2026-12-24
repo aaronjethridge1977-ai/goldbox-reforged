@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 584 (2026-12-24): B7 the rising won on the 1st try; the town freed
+
+- **Run `player_585`, 16:22 - 16:46, unattended; wrapped at the context line.** DOSBox :96 **pid 4087696** (same) at
+  **8,11 E (the square)** after the win. Slots: **B `baior585_b7won`** (replaces baior584_anthela), **C
+  `baior585_door`** (5,11, before the buffs: the door save), A and D-J kept. Log `runs/player_585/b7t1.log`.
+- **The way in (*seen*):** 7,10 W to 6,10 (blocked W: the library text), S to 6,11, W to 5,11; camp buffs there
+  (`local/campcast.py`: BAND PfE on SIR, Prayer; BOO Resist Fire on AXEL, Bless; SIR Bless x2; LUNA Minor Globe;
+  MOONSHINE Globe), then E x3: 8,11 starts the fight ("RUN FOR YOUR LIVES!" ... THE SHARKMEN CLOSE IN). **The party
+  starts in the middle of the Sharkmen** (they get the first blows; the priests 5-7 squares east among the rogues).
+- **B7 (*seen*, 1 try, ~17 min):** MOONSHINE MM priest #33 (28: LOST A SPELL), LUNA MM priest #32 (33); BAND Hold
+  Person: #33 HELD, rogues unaffected; BOO's Hold: #32 unaffected; MOONSHINE's 2nd MM killed #32. **Then Fireball
+  at 30,11 (MOONSHINE, 16 foes, 54 / 27 on a save; no member caught at 3+ squares) and LUNA's DBF there (8 dead)**;
+  Fireballs on the rogues at 32,14; the last 2 Sharkmen SURRENDER. **Sharkmen are not 'person': Hold Person
+  unaffected on all three.** Won: 16,558 XP each; nobody below 55/94.
+- **BAND's missing CAST (*seen*, answers the open line):** a caster **hit before his turn has no CAST that round**
+  (doctrine.md 45): BAND, SIR and LUNA lost it after a Sharkman's blow or a rogue's sling stone; next round it was back.
+- **After (*seen*):** treasure: plain arms, **BRACERS (AC 2, 212) to BAND (#16), the RING to the next member** (BOO
+  most likely: not checked); money not taken (left at "STILL TREASURE LEFT? NO"). The elders' thanks, **SPEECH? YES**
+  (BOO gave it: the select cursor sat on her), the dragons' worry, Anthela's "GOOD LUCK". Not done: the villager's
+  rest, B12.
+- No difference from the original; no code change.
+
 ## Player 583 (2026-12-24): to Bai'or, Anthela met (the rising set); B7 planned, not fought
 
 - **Run `player_584`, 16:07 - 16:21, unattended; wrapped at the context line (no fight).** DOSBox :96 **pid 4087696**
