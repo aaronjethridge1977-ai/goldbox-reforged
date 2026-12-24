@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 569 (2026-12-24): the patrol's XP by edit; level 2's two patrols: one won, the Davik one lost; back to slot J
+
+- **Run `player_570`, 10:08 - 10:33, unattended; stopped at the context line (after the fight).** DOSBox :96 **pid
+  3206405** (new: `start.sh J` three times) at Hawkbluff, **block 13 at 0,14 facing N**. **Slot J =
+  `hawk570_station_xp`** (Davik's bit set, the patrol's XP in: load this); slot I = `hawk569_station` (bit clear, no XP).
+- **The Davik patrol's XP (the Lead's (a), 10:08; *code*):** block 29's tables (93CC: id 9674/96A8/96DC/9710/9744/9778,
+  counts 968E/96C2/96F6/972A/975E/9792, row [00AC]): **the five patrols are rows 13-17** (both tries of Player 568
+  match: 16 foes = row 14, 9 foes = row 17), XP (dqmon id) 34,000 / 66,000 / 41,600 / 55,000 / 30,800, **average
+  45,480**; split as the jailer's ambush paid (SIR x1.0, the rest x1.1): **SIR +6,748, the others +7,423** (on slot J).
+  Row 17 won in play paid 4,432 each (30,800 / 7 = 4,400): the split checks. Jeremy's door save:
+  `.lab/for-jeremy/saves/dq-hawkbluff-davik-patrol/` (slot H, README).
+- **Level 2's arrival square 0,26 is event 20 (*seen*, block 28 9D33):** stepping up from 0,14 drew **first a random
+  patrol** (A2AB -> block 29 84D0, "A THENOLIAN PATROL ADVANCES": row 17, 9 foes, 2 priests) and, once won, **the Davik
+  patrol** on the same square ("THESE ARE THE ONES THAT HAVE DAVIK"). **Patrol 1 won first try, none down:** BOO
+  Silence on a priest (it saved, but its neighbour's **Blade Barrier was ABORTED**), LUNA Stinking Cloud on 27,11
+  (aurak and sivak helpless), Magic Missiles killed both priests (30-36 a cast), `dqf auto` the rest. **Patrol 2 (row
+  16: 4 warlords, 4 fanatics, 3 priests, 2 warriors) lost:** LUNA's Delayed Blast on 24,10 hit 11 foes (priests to 40),
+  then my auto loop ran on past a hand-back (SIR 19) and SIR and LUNA died: reloaded J. **That is the Davik patrol's 3rd
+  loss (two in Player 568): card 17, pass by edit** (clear [00B5] & 32 for 0,26 and the walk to 15,7, set back
+  after; XP: none, it was added for this patrol already).
+- Stinking Cloud and Fireball refuse an empty square; Stinking Cloud's reach from 28,14 took 27,11 but not 26,11.
+  The aurak still gives no TARGET to AXEL at range 1.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 568 (2026-12-24): the Davik patrol lost twice and passed by edit; the inn; rested at 0,14
 
 - **Run `player_569`, 09:48 - 10:07, unattended; stopped at the context line (no fight in progress).** DOSBox :96
