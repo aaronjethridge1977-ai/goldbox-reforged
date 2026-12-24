@@ -6152,7 +6152,10 @@ func _move_game() -> bool:
 ## and extended keys do nothing. M there is ours' mini-map (QoL: no key in the original's move mode).
 func _move_menu_key(event: InputEventKey, key: int) -> bool:
 	if _move_mode:
-		if key == KEY_E:
+		if key == KEY_E or (key == KEY_ESCAPE and bool(GameData.game().get("move_escape_leaves", false))):
+			# Combat 217: Death Knights (game.json move_escape_leaves; DOSBox lab combat217 f/n0, f/t0: Esc in move
+			# mode gave MOVE AREA CAST VIEW ENCAMP SEARCH LOOK twice; Pools' explore.pas MapMainMenu, read only:
+			# "until Exit or Escape returns to the menu"). Silver's MenuHorizontal makes Esc no key, so it stays.
 			_move_mode = false
 			return true
 		if event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right"):
