@@ -14703,6 +14703,33 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 546 (2026-12-24): Knock is Red Robe only; the hostages set aside; back in New Aurim's guard room
+
+- **Run `player_547`, 02:27 - 02:47, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =
+  `aurim546_guard` (New Aurim 23,7, the Thenol guard room, in camp; uniforms on; all near full HP).
+- **The Peoples' Temple is 26,13 by `dqw map` / `dqw go`** (event 84; row-major, Player 523: inside the city `dqw` reads
+  true; `qgeoc.py`'s route from 37,16 stops at the gate's CITY / STAY / LEAVE). Entering: 37,16 W, CITY: 20,19.
+  HEAL YES: free, a member at a time (HEAL, the member's row, Down x5 to HEAL, `h`; EXIT; Up/Down picks the next): BOO 92,
+  AXEL 131. Faithful YES: BUY / VIEW / POOL / APPRAISE.
+- **The shop's stock is rolled on each visit (*seen*):** first 2 red, 1 white, 2 cleric scrolls (3,000 each); the white one
+  bought (pooled 5,142) = **Charm Person, Ice Storm, Cloud Kill** (no Knock); the next visit 3 red, 2 cleric, no white.
+  The stock sits in RAM as 17-byte item records (`runs/player_547/py/shopmem.py`: bytes 14-16 the spells): that visit's
+  reds were Shield/Fire Touch/Read Magic, **Fumble/Knock/Magic Missile**, Invisibility 10'/Stinking Cloud/Friends.
+- **Knock is Red Robe only (*book*: DQK Journal.txt lines 2471-2474 "Usable by Red Robe Mages only", and the spell table
+  line 4339 "Knock Camp ... Red")**: LUNA and MOONSHINE (White) can never cast it; 544's "LUNA's next level picks Knock"
+  is wrong. **The cells (ECL 31 A102 -> A915, *code*):** open on PICK by a member with a thief's skill ([053D] > 0, no
+  roll) or CAST with Knock memorized (SPELL 31); flag 14 (the hostages) needs 4 of flags 29, 35, 36, 37 (the rack's old
+  man and three cells). **No thief and no Red Robe: the hostages are set aside** (optional: the temple's scroll, the
+  talisman, the rebels' rest and training, the rebel shop SHOP 8); to the Lead on the board.
+- **Thugs at 23,19 in Kristophan** ("GIVE US ALL YOUR STEEL"): ATTACK, `dqf auto`: 8 BLACK ROGUES won in 6.7 min (it ends
+  on "CONTINUE BATTLE?": NO), 5,413 XP each, 240 steel; plain arms left.
+- Out (20,19 S, then 37,16 E: LEAVE), saved `over546_kristo` on the overland (`dqc save` there needs `e` ENCAMP first:
+  Coach request 539 still open), Right, PgDn x18 (Vinlans on the 6th NO), New Aurim YES. Guard room 23,7: REST opens camp;
+  the white scroll traded to MOONSHINE (she can SCRIBE Cloud Kill, not yet done).
+- Saves `kristo546_scroll`, `over546_kristo`, `aurim546_guard`. No difference from the original; no code change.
+- Next: SCRIBE Cloud Kill (MOONSHINE), fill the empty 1st-level slots (LUNA 3, MOONSHINE 4), rest here; then the palace
+  (cluebook New Aurim 32 front / 33 rear entrance: uniforms + Clay Pass), fight-card first; door saves for Rematch.
+
 ## Player 545 (2026-12-24): the Commander's Clay Pass; back to Kristophan (hydras won); the temple's offer waits on the hostages
 
 - **Run `player_546`, 02:04 - 02:25, unattended; stopped at the context line.** DOSBox :96 pid 1532281 (same). Slot I =
