@@ -373,6 +373,24 @@ pavilion, the gaunt-faced man, JOURNAL ENTRY 19, 'GOOD LUCK., RETURN WHEN YOU HA
 view at 6,6 by night (screen 70,59: a star's centre light magenta in the original, light cyan in ours; f/a1, a3,
 y3_1 and combat217 f/T2; not in SKYGRND 1's picture as decoded); the dragons' branch (NO); 0x921E ('WE MUST SAVE HIM',
 only with 4C4C 1); the Vingaard shop (4C4C 4 on).
+**MEMORIZE's SPECIAL group, built (Combat 218, Combat 217's rule; camp_screen.gd _specials_known, game.json
+special_spells):** BOO BEGONE's page (combat217 f/sq5) pixel-equal, BAND AIDA's (combat216 f/R0) equal outside the
+moons (taken after FIX's rest); with them **the title's name in the roster's colour** (magenta with the can-level-up
+byte: BAND AIDA 1, BOO BEGONE 1 magenta, SIR LOIN 0 cyan; Pools charhlp.pas DisplayCreatureName) and **no rope under
+the title** (menus memorize_title_rope false). **A special's pick** (slot C, BAND AIDA, f/S11, S12): the list is built
+again without it, the light kept on its row (1ST LEVEL's BLESS), '   SPECIAL : 0'. **The pending page** (f/T0):
+SPELLS TO MEMORIZE (words spells_to_memorize), SPECIAL / *BLESS, row 24 'SPELLS OK?' KEEP EXIT with KEEP lit; KEEP back
+to MAGIC with MEMORIZE lit (U0); MEMORIZE again opens on this page (U1); its EXIT drops the picks and opens the list
+with its light on the 11th row (V0) (menus memorize_keep; Talonius' Pools camp.pas CampMemorizeMenu, magic.pas
+SpellSelection 5, read only). **MAGIC's REST then offers 00:04:15** (f/W10): a level-0 spell counts as level 1, as
+Silver Blades' (spell_table memorize_min_level 1; Pools' CampSpellPrepTime would give 0). Ours' frames S4, S11, S12,
+T0, U0, U1, V0, W10 pixel-equal. Not seen: the rest itself (the bazaar's 'GO TO AN INN!').
+**Pools' to-hit by difficulty: not in DKK** (Combat 218): Pools' AttackRoll shifts the party's roll by the difficulty
+(+2, +1, 0, -1, -2 for 1-5; fxengine.pas, read only), but DKK's code reads the level cell (bank offset 0x1F4, ECL
+0x4CF4) only at LOAD_MON's HP scaling (GAME.OVR 0xD06; memory 0x35309) and ALTER's LEVEL (0x105E7; memory 0x2CB0F),
+none in START.EXE's image: no shift, as ours. **The fight's clock:** a minute a round as Pools' EndOfRound, ours'
+main.gd already; the won-at-once EVIL ATTACKS fight took one minute in both (20:06 to 20:07, f/y3_1): the patrol's and
+the pavilion's minutes differ by their rounds (dice).
 
 1. **The pack** `content/deathknights/` (lab only until Jeremy's word): `game.json` (files by disk, **one monster set**
    MON1, CPIC1 only, the start script), `ecl.json` with **Pools' table** in "ops" (section 4) and the CALL keys
