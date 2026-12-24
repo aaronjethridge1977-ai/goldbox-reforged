@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 562 (2026-12-24): P22 found (the fireplace, 12,17); try 1 lost to the wizard's instant Delayed Blast
+
+- **Run `player_563`, 08:00 - 08:13, unattended; stopped at the context line.** DOSBox :96 **pid 2808485** (`start.sh J`)
+  at the door **12,18 facing N (block 9, the dungeon)**, no buffs. Slot J = **`palace563_p22_door`** (full HP and
+  spells after a rest at 9,17); `camp_player_563_080356` the rest's save.
+- **Where P22 is (*code*, b19 A56B-A5A9 + b21 8014, 8A9A-8BEE; Player 561's "x > 9 a mage scene" corrected):** event
+  34 at x > 9 (the dungeon's **12,17**) tests [0159] bit 128 (clear: save byte 0x158 = 100), sets it, [0125] = 13 and
+  jumps to A080 (NEW_ECL 36, b21); b21 runs 8A9A when [0125] > 12: "THE HEAD CLERIC KNEELS AT THE FIREPLACE" (Grunschka:
+  Trandamere), **4 THENOL PRIEST, DARK WIZARD, 2 ENCHANTED AURAK**; won: **TREASURE 12, 11, 5, 1, 232 (RING OF FIRE
+  RESISTANCE)**, 500 XP. PR 0.6 (`dqrace.py pr ... id28x4 id50x1 id91x2`).
+- **Try 1 (plan `runs/player_563/plan_p22.md`, fresh planner, S5 Head first on the wizard; round-1 condition: wizard
+  stunned or dead, nobody dead):** buffs at the door (Globe MOONSHINE, Minor Globe LUNA, Resist Fire MOONSHINE, Prot
+  Evil SIR, Prayer, Bless: BAND's first Bless left no effect, BOO's took). Start **at range, the party between three
+  knots** (wizard + priest W at 21,13 / 20,12; priest + aurak NW 22,7 / 21,7; 2 priests + aurak E 33-35). SIR went to
+  22,12 and struck (kp1 = down-left): **0 damage (Iron Skin)**. **The wizard acted 2nd: Delayed Blast went off at once**
+  on all but SIR: AXEL and BAND 92, BOO, LUNA, GRUNSCHKA 46, MOONSHINE 23 (Resist Fire). **Every member hit had no CAST
+  that round** (BOO's bar: AIM USE GUARD QUICK), so the Stun could not come: reset by DOSBox restart. Log
+  `runs/player_563/p22_try1_kept.log`. fights.tsv: set palace, 1 try, lost.
+- **Next:** try 2 only with a changed start (the card's last: card 17), e.g. Resist Fire on more members (needs free
+  2nd-level slots: Hold Person can't be cast in camp) and MOONSHINE/LUNA spread before contact; else pass by edit
+  ([0159] |128, the ring 232, the 500 XP and the foes' XP) and on to Hawkbluff.
+- No difference from the original (DOSBox is the original); no code change.
+
 ## Player 561 (2026-12-24): P20 the crazed cleric won in round 1; the mace of disruption taken
 
 - **Run `player_562`, 07:50 - 07:58, unattended; stopped at the context line after the win.** DOSBox :96 **pid

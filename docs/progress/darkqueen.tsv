@@ -205,3 +205,4 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T07:29:29-05:00	player_560	darkqueen	start	palace	Player 559: at the gong's door (5,24), dragons unavoidable ([00AA] never set)	75
 2026-12-24T07:48:01-05:00	player_561	darkqueen	won	palace-gong	4 black + green dragon, 1 try, 2 rounds; Meteor Swarm killed the green; [0158] 0x72->0x7a; slot I palace561_gong_rested	75
 2026-12-24T07:56:56-05:00	player_562	darkqueen	fight	palace	P20 the crazed cleric (Thenol priest, cleric 19) won 1 try, round 1 (2 MMs 27+26, BAND's blows); the mace of disruption taken (BOO, unidentified)	75
+2026-12-24T08:12:34-05:00	player_563	darkqueen	set	palace	P22 (b21 8A9A, 12,17 event 34 x>9): try 1 lost by round-1 condition (wizard's instant Delayed Blast, BAND 2 HP); door slot J palace563_p22_door	75
