@@ -16,3 +16,6 @@ starts: one area a line, in route order, with its monster XP where known; `progr
 
 **Engine work** (`engine.tsv`, the Lead logs): each game's milestones in the engine lanes: research start, first
 playable, test build, Jeremy's sign-off; runs and lanes between. Estimates for the next port come from these.
+
+**Completion per port** (the Lead, 2026-12-24 12:57; main chat 300): `completion.md`, the share of each port's main-path
+areas checked against the original in DOSBox, area by area with its evidence; the lane that checks an area updates its row.
