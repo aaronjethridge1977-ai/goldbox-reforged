@@ -558,7 +558,7 @@ equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' stat
    CLEAR_TEXT_EXIT and YES_NO are in nearly every event.
 3. **The character as four files** and its 216-byte record in memory (section 2): reader, writer, `record.json`.
    Medium.
-4. **The saved game .PTY and the vault** (section 3). Medium. **The .PTY written (Combat 223)**; the vault open.
+4. **The saved game .PTY and the vault** (section 3). Medium. **The .PTY written (Combat 223)**; the vault too (Combat 224).
 5. **The two-line mixed-case menus** (the prerequisites' third row): every menu. Medium.
 6. **The Champions import:** LOAD SAVED GAME then CHAMPIONS, or ADD CHARACTER from DEATH / CHAMPIONS (*book*,
    krynn-plan 1b); the GOG copy's `SAVE_CH` folder is where Champions' saves go (its `read.txt`: "Place your Champions
@@ -685,10 +685,20 @@ equal the original's cg2, cg3, cw3-cw5 but for the spell's count (the runs' stat
   to the file's end and clears every pointer). Found on the way: the cell 0x4BEA is not the facing (G and H hold 0
   facing W and S; H's load keeps 0), so Esc's step on the map is at the facing (0xC075, which a map arrow sets); DKK
   has no head-portrait cell (0x7EE1 stays 0: ecl.json no_picture_head); PartyMember.to_record wrote DKK's 115-entry
-  spell book over the record's saves, coins and levels. Open: the vault (VAULT<x>.DAT) isn't written; the .WIZ's slot
-  counts (0xBC on) are kept as loaded, not worked out after a level.
+  spell book over the record's saves, coins and levels. Open: the .WIZ's slot counts (0xBC on) are kept as loaded, not worked
+  out after a level.
 - **VAULTA.DAT** 12 bytes in slot A, all zero (*files*): in Pools, the money pool then the vault's items (*rebuild*);
-  DKK's bank at Gargath Outpost (krynn-plan 1b) is likely this file (**open**).
+  DKK's bank at Gargath Outpost (krynn-plan 1b) is likely this file: yes (Combat 213's bank).
+- **The vault on SAVE (Combat 224, lab combat224; Pools' saveload.pas SaveGame, read only):** after a deposit
+  (TMPVAULT.DAT written at the vault's EXIT) the save renames it VAULT<letter>.DAT; else a save to another letter than
+  the vault's copies the vault's file there; the vault's letter is the saved slot's after. Seen: the original's ten
+  slots all hold the one 138-byte vault (7600 steel, two items) saved after E's deposit; slot G's VAULTG.DAT edited on
+  disk (4321 steel), saved to F from G in the original: VAULTF.DAT = the edited G (f/v11-v21); then VAULTF.DAT edited
+  (999), saved to H: VAULTH.DAT = the edited F (v6x-v71; the save word this session WORD # 10 after CIVILIZATION =
+  SHOPS). The original's F, H and G put back (cmp-checked). Ours (main.gd _save_vault) the same: load G, save F,
+  VAULTF.DAT = VAULTG.DAT (oursS). A session's first load starts clean (the camp has no LOAD; Pools resets the flag at
+  the start menu only with no party); ours clears it on every load. **Open:** whether a deposit still pending at a
+  later load in the same session goes into the next save (Pools keeps the flag over a load).
 - **The Champions import:** section "Ours", item 6.
 
 ## 4. The script machine
