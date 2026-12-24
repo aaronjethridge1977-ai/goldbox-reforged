@@ -2,6 +2,8 @@
 """dqrace.py: the damage race (Rematch 12; the Lead's directive of 2026-12-23 15:46): will this party win this fight?
 
   dqrace.py PARTY MONSTER[xN] ... [--area N] [--no-area] [--no-spells]
+  MONSTER: a name (dqmon find), a record number (dqmon's), idGID (the ECL's LOAD_MON id: id88x2 = 2 enchanted
+  kapaks; dqmon.by_id) or a JSON row file.
   dqrace.py pr PARTY MONSTER[xN] ... [same options] [--field TEXT]   the Power Rating (Jeremy 2026-12-23 17:26)
 
 The PR: sqrt(Offense x Durability) for each side. Offense = expected damage a round against AC 0 (weapons), plus the
@@ -45,7 +47,7 @@ drain, breath, a caster's blasts: flagged, not counted) outlives the first round
 swallow, fear, confusion, charm) only if the race lasts a third of the rounds they'd need to kill us or less;
 **risky** otherwise. The table is round by round. Exit 0.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LETHAL = {64, 86, 117, 84, 85, 90, 91, 96, 180, 195, 202, 204, 101, 102}
@@ -123,7 +125,9 @@ def monsters(args):
 		if os.path.exists(nm):
 			rows = json.load(open(nm)); rows = rows if isinstance(rows, list) else [rows]
 		else:
-			ks = [int(nm)] if nm.isdigit() else dqmon.find(nm.replace('_', ' '))
+			ks = [int(nm)] if nm.isdigit() else [dqmon.by_id(nm[2:])] if re.match(r'id\d+$', nm) else \
+				dqmon.find(nm.replace('_', ' '))
+			ks = [k for k in ks if k is not None]
 			if not ks: raise SystemExit('no monster %r' % nm)
 			rows = [dqmon.row(ks[0])]
 		for w in rows:

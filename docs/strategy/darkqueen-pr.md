@@ -119,10 +119,57 @@ doors, not tactics alone.** Easier than assumed: none of the matched rows; T2 (1
 
 **Not re-counted** (still the assumed rows above): Kristophan (out of this pass), N18/N21, N23, P5, P18, P20, H17, H24,
 A2, A13 and the enchanted draconians. The bakali (block 4, 99E1) and the disguised draconians load their counts from
-variables (`x[00C4]`); and **ids 82-94 don't read as dqmon's names in these loads** (block 37, 8E35: "the large gnomes ...
-transform into draconians" loads 88-91, which dqmon names greater disir, disir, minotaur champ, Captain Daenor; block 23's
-arena loads 94, "TASSLEHOFF"): the high records are swapped per area (open: read where the game loads MONCHA's records
-for a fight before rating any row with ids over 81).
+variables (`x[00C4]`); and ids past 72 are the game's, not dqmon's (answered in Rematch 15: "The game's ids", below).
+
+## The game's ids (Rematch 15): the rows past id 72
+
+**LOAD_MON's monster is the game's id, not dqmon's record number.** MONCHA.GLB's dword at 0x10 points to a table (0x1A0):
+a word count (98), then (game id, record) pairs. Ids 1-72 are their records; past that the game skips 75, 79, 80 and
+95-111: 77 is the AURAK (record 75), 78 the BOZAK, 81 the SIVAK, 82 the BLUE DRAGON, 83 the GREEN, 85 the WHITE, 86-91
+the enchanted traag to aurak, 92-94 the disirs and the MINOTAUR CHAMP, 112-119 the NPCs. `dqmon.py id GID`; dqrace
+takes `idGID` (`id88x2`: two enchanted kapaks); `glbecl.py dis ... --pools` ends each LOAD_MON line with the record's
+name. **Checked on three fights seen in play** (Methods 10): Crysia loc 7 (6:AC48's table, row 3: 77 x6, 81 x7, 78 x5;
+Player 490 saw 6 auraks, 7 sivaks, 4 bozaks), Crysia 4 (row 2: 77 x7, 81 x5, 78 x4; seen 7 auraks, 4 sivaks, 2-3
+bozaks), Caergoth (3:8C11: 82 x2, 83 x1; seen 2 blue dragons and a green: Players 470, 479). Rematch 14's rows (ids
+1-72) stand, **except the five-headed dragon**: its 74 is the CHROMATIC DRAGN body (record 73), not a fire giant.
+Rebuild: `~/gbr/player_lab/rm1/pr/prtrue15.py` (lab), the same party (Player 523's Kristophan kit).
+
+| Area | Fight | ECL | Foes (the ECL's counts) | PR fight | PR party | Ratio | The opening leaves theirs | Still 4 / 2 up to | Was (assumed) | Matched by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Kristophan | minotaur band (Imperial City: "these monkeys are no fun") | 22:89C9 | MINOTAUR x6, MINOTAUR MAGE x2 | 641 | 815 | **1.6** | their PR 299 of 641 | under 1x / under 1x | MINOTAURx4 MINOTAUR MAGEx2 | text |
+| Kristophan | K34 the arena ("justice will be served") | 23:A957 | MINOTAUR MAGE x2, MINOTAUR CHAMP x5 | 816 | 924 | **1.3** | their PR 399 of 816 | under 1x / under 1x | MINOTAUR CHAMPx3 | text |
+| New Aurim | N18 the special blessing (a priest at black mass) | 17:8DFA | SKEL WARRIOR x9, THENOL PRIEST x1 | 294 | 720 | **6.0** | their PR 71 of 294 | 1.2x / 2.4x | THENOL PRIESTx3 THENOL WARRIORx4 | text |
+| New Aurim | N21? a Thenol high priest ("just what I need for the undead army") | 18:9158 | THENOL FANATIC x12, THENOL PRIEST x1 | 191 | 835 | **19.2** | their PR 112 of 191 | 3.1x / 4.8x | THENOL PRIESTx3 THENOL WARRIORx4 | text, one of two |
+| New Aurim | N21? the ancient human ("induct these fools") | 17:9115 | THENOL FANATIC x14, THENOL WARLORD x3, THENOL PRIEST x8, THENOL WIZARD x4 | 2391 | 1105 | **0.2** | their PR 2012 of 2391 | under 1x / under 1x | THENOL PRIESTx3 THENOL WARRIORx4 | text, one of two |
+| New Aurim | N23 the enchanted aurak (the man transforms) | 18:9674 | ENCHANTED AURAK x1, ENCHANTED BAAZ x9 | 540 | 775 | **2.1** | their PR 294 of 540 | under 1x / 1.0x | ENCHANTED AURAKx1 | text |
+| Palace | P5 draconian guards (the flag at A4BA clear) | 16:8AFD | ENCHANTED KAPAK x4 | 98 | 626 | **40.5** | their PR 0 of 98  -> our round 1 ends this | 4.8x / 7.5x | SIVAK DRACONIANx4 BOZAK DRACONIANx4 | text; conditional |
+| Palace | P5 draconian guards (the flag set: all four loads) | 16:8AFD | ENCHANTED KAPAK x4, ENCHANTED BAAZ x4, ENCHANTED SIVAK x2, ENCHANTED AURAK x1 | 690 | 887 | **1.7** | their PR 361 of 690 | under 1x / under 1x | SIVAK DRACONIANx4 BOZAK DRACONIANx4 | text; conditional |
+| Palace | P20 the crazed cleric ("if Trandamere learns") | 20:99C2 | THENOL PRIEST x1 | 27 | 494 | **342.1** | their PR 0 of 27  -> our round 1 ends this | 7.5x / 7.5x | FIRESHADOWx4 | text |
+| Hawkbluff? | Trandamere at the fireplace (his acolytes) | 21:8B6B | THENOL PRIEST x4, DARK WIZARD x1, ENCHANTED AURAK x2 | 1138 | 701 | **0.4** | their PR 402 of 1138 | under 1x / under 1x | new | text (H24? the book has generals and bakali) |
+| Wilderness | the bakali patrol (counts random, means) | 4:99E1 | BAKALI FIGHTER x6, BAKALI WARLORD x6, BAKALI SHAMAN x2 | 296 | 866 | **8.5** | their PR 137 of 296 | 1.6x / 3.1x | new | RANDOM: fighters 2+R8, warlords 4+R4, shaman R4 |
+| Aldinanachru | A2 the false king and advisers ("shimmer and grow leather wings") | 39:94D7 | ENCHANTED KAPAK x2, ENCHANTED BOZAK x2, ENCHANTED SIVAK x2, ENCHANTED AURAK x1 | 819 | 874 | **1.1** | their PR 224 of 819 | under 1x / under 1x | AURAK DRACONIANx2 BOZAK DRACONIANx4 SIVAK DRACONIANx4 | text |
+| Aldinanachru | A13 auraks preparing spells (the glowing orbs) | 37:950A | AURAK DRACONIAN x3, ENCHANTED AURAK x1 | 486 | 626 | **1.7** | their PR 0 of 486  -> our round 1 ends this | under 1x / under 1x | AURAK DRACONIANx4 | text |
+| Aldinanachru | the gnome ship (gnomes transform into draconians) | 37:8E35 | ENCHANTED KAPAK x1, ENCHANTED BOZAK x1, ENCHANTED SIVAK x1, ENCHANTED AURAK x1 | 557 | 750 | **1.8** | their PR 0 of 557  -> our round 1 ends this | under 1x / under 1x | new | text |
+| Aldinanachru | the gnome king (draconians surround him) | 38:A071 | ENCHANTED BAAZ x2, ENCHANTED KAPAK x2, ENCHANTED BOZAK x2, ENCHANTED SIVAK x2, ENCHANTED AURAK x2, DARK WIZARD x2 | 2028 | 901 | **0.2** | their PR 891 of 2028 | under 1x / under 1x | new | text |
+| The Tower | the five-headed dragon: the body and the five heads | 44:A8C8 | CHROMATIC DRAGN x1, BLACK HEAD x1, BLUE HEAD x1, RED HEAD x1, GREEN HEAD x1, WHITE HEAD x1 | 2563 | 2392 | **0.9** | their PR 2198 of 2563 | under 1x / under 1x | CHROMATIC DRAGNx1 (0 HP) | id 74 is the CHROMATIC DRAGN body, not the fire giant (Rematch 14 misread) |
+
+**Raise it first** (under 4): minotaur band 1.6; K34 the arena 1.3; N21? the ancient human 0.2; N23 the enchanted aurak 2.1; P5 draconian guards 1.7; Trandamere at the fireplace 0.4; A2 the false king and advisers 1.1; A13 auraks preparing spells 1.7; the gnome ship 1.8; the gnome king 0.2; the five-headed dragon: the body and the five heads 0.9.
+
+**What it says:** the enchanted aurak decides every row it's in (72 HP, AC -8, 2 x 4d8; it dies twice, then explodes:
+*book*): one with three plain auraks is 1.7 (A13), one with six others 1.1 (A2); the gnome king's room (ten enchanted,
+two of them auraks, and two dark wizards) is 0.2, Trandamere's fireplace (two enchanted auraks, four priests, a dark
+wizard) 0.4. Kristophan is harder than assumed: the band is 6 minotaurs, not 4 (1.6); the arena 5 champions and 2 mages,
+not 3 champions (1.3, was 52.9: the old row read 94 as Tasslehoff). **Easier:** P20 is one crazed priest (342; the
+fireshadows are the Tower's, where its mace helps), N18 nine skeletons and a priest (6.0), the wilderness bakali 8.5.
+**P5 turns on a flag:** four enchanted kapaks always (40.5); with the bit GOSUB A4BA tests (a byte from [014C], the area's
+mask) also 4 baaz, 2 sivaks and an aurak (1.7). The bakali patrol's counts are RANDOM (fighters 2 + R8, warlords 4 + R4,
+a shaman on R4 > 0): rated at the means; whether R n tops at n-1 or n isn't read.
+
+**Still open:** N21 (two text matches: 18:9158 rates 19.2, 17:9115 0.2: the Player's first screen decides); H24 (the
+book's generals and bakali bodyguard: no Hawkbluff load reads so; 21:8B6B is Trandamere with priests and enchanted
+auraks, maybe the same room); P18 (the waves: no text found); H17 (the barracks); the enchanted draconians of Bai'or
+and Blackwater (no enchanted load in blocks 33-35: those areas load sharkmen, bakali and Thenol). Matched by the ECL's
+text, not seen: a Player's first screen of each confirms it.
 
 **The battlefield** (after a loss, from the reports): set `--area` from the room (1 where they pack onto our front
 row, as L8; `--no-area` where they mix with us, as the web and the horde) and `--field "TEXT"` for the plain note
