@@ -895,7 +895,11 @@ func _draw_list() -> void:
 			_scr.text(0, 24, "ABORT SPELL?", MAGENTA)
 			_scr.menu_line(24, YES_NO, 13, EclVM.menu_lit(YES_NO.size()))
 		"pending":
-			_scr.menu_line(24, _pending_menu(), 1, 0)
+			if _memorize_keep():
+				_scr.text(0, 24, "SPELLS OK?", MAGENTA)
+				_scr.menu_line(24, _pending_menu(), 11, EclVM.menu_lit(_pending_menu().size()))
+			else:
+				_scr.menu_line(24, _pending_menu(), 1, 0)
 		"confirm":
 			var ask := "SCRIBE THESE SPELLS?" if _list_kind == "scribe" else "MEMORIZE THESE SPELLS?"
 			_scr.text(0, 24, ask, PROMPT)
@@ -906,8 +910,23 @@ func _draw_list() -> void:
 ## longer than a page (P169, main chat 204).
 func _pending_menu() -> Array:
 	var items := _list_menu()
+	if _memorize_keep():
+		items[0] = "KEEP"
+		return items
 	items.remove_at(0)
 	return items
+
+
+## Death Knights' pending list (game.json menus memorize_keep; Talonius' Pools camp.pas CampMemorizeMenu and magic.pas
+## SpellSelection 5, read only; DOSBox, Combat 218, lab combat218 f/T0, U1, V0): SPELLS TO MEMORIZE with 'SPELLS OK?'
+## KEEP EXIT on row 24, KEEP lit. After the list: KEEP keeps the picks, EXIT (or Esc) drops them. MEMORIZE opened with
+## picks pending shows this page first: KEEP keeps them and ends, EXIT drops them and opens the list (V0: SPECIAL : 1
+## again). Pool's: EXIT, then MEMORIZE THESE SPELLS? YES NO.
+func _memorize_keep() -> bool:
+	return _list_kind == "memorize" and bool(GameData.game().get("menus", {}).get("memorize_keep", false))
+
+
+var _pending_first := false
 
 
 func _list_menu() -> Array:
@@ -1472,6 +1491,18 @@ func _heal_day() -> void:
 ## the cleric's counts shows the known less the held and picked, whenever one is known (BOO BEGONE knows and holds 102:
 ## no rows, '   SPECIAL : 0'; SIR LOIN knows none: no line). A pick takes one not held or picked. Not seen: the pick's
 ## page, the rest's time for level 0.
+## MEMORIZE's list: the known spells up to the caster's top level, then the special ones known and not held or picked.
+func _memorize_ids(m: PartyMember) -> Array:
+	var ids := []
+	for id in range(1, SpellTable.named_count() + 1):
+		if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level():
+			ids.append(id)
+	for id in _specials_known(m):
+		if not _special_held(m, id, true):
+			ids.append(id)
+	return ids
+
+
 func _special_cfg() -> Dictionary:
 	return GameData.game().get("special_spells", {})
 
@@ -1608,12 +1639,12 @@ func _open_list(kind: String) -> void:
 			# A character who can't memorize: nothing happens (lab: a fighter).
 			if m.status != PartyMember.STATUS_OKAY or not m.has_slots():
 				return
-			for id in range(1, SpellTable.named_count() + 1):
-				if m.knows(id) and spells.spell_class(id) <= 1 and spells.level(id) <= m.top_level():
-					ids.append(id)
-			for id in _specials_known(m):
-				if not _special_held(m, id, false):
-					ids.append(id)
+			if bool(GameData.game().get("menus", {}).get("memorize_keep", false)) and not m.learning_spells().is_empty():
+				_list_kind = "memorize"
+				_pending_first = true
+				_open_pending()
+				return
+			ids = _memorize_ids(m)
 		"cast":
 			if m.status != PartyMember.STATUS_OKAY:
 				return
@@ -1642,6 +1673,8 @@ func _open_list(kind: String) -> void:
 
 func _open_pending() -> void:
 	_mode = "pending"     # first: the page's rows go by it (_page_rows)
+	if _memorize_keep():
+		EclVM.menu_hl = 0     # KEEP lit (f/T0, U1)
 	_build_list(_who().scribe_pending() if _list_kind == "scribe" else _who().learning_spells(), "*")
 	_refresh()
 
@@ -1698,6 +1731,13 @@ func _choose() -> void:
 			if _specials_left(m) > 0 and not _special_held(m, id, true):
 				m.memorized.append(id + PartyMember.LEARNING)
 				m.sort_memorized()
+				# The list is built again without the pick, the light kept on its row (DOSBox, Combat 218: BAND
+				# AIDA's SPECIAL BLESS on row 1 taken: 1ST LEVEL's BLESS lit, '   SPECIAL : 0'; lab combat218 f/S11, S12).
+				var keep := _cursor
+				_build_list(_memorize_ids(m))
+				_cursor = clampi(keep, 0, maxi(_list.size() - 1, 0))
+				while _cursor < _list.size() - 1 and _list[_cursor][1] == 0:
+					_cursor += 1
 			_refresh()
 			return
 		if m.slots_left(spells, spells.spell_class(id), spells.level(id)) > 0:
@@ -2369,6 +2409,18 @@ func _act(choice: String) -> void:
 		"pending":
 			if choice in ["NEXT", "PREV"]:     # P169: a list longer than its page pages, as the original's MenuVertical
 				_turn_page(1 if choice == "NEXT" else -1)
+				return
+			if _memorize_keep():
+				var first := _pending_first
+				_pending_first = false
+				if choice == "EXIT":
+					_who().cancel_learning()
+					if first:
+						_mode = "magic"     # the list's page is MEMORIZE's 11 rows: its light on the 11th (f/V0)
+						_open_list("memorize")
+						return
+				_pick = MAGIC_MENU.find("MEMORIZE")     # MAGIC's MEMORIZE lit after KEEP (f/U0)
+				_magic_menu()
 				return
 			_mode = "confirm"
 			_pick = 1                # NO lit (lab)
