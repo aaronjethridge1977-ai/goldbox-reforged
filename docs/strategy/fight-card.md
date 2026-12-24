@@ -92,6 +92,8 @@ long reasons stay in doctrine.md and the playbook. If this card and a lane's gue
     only the main hall). **An interrupted rest: don't camp there again**; go to the safe square, the inn or the
     area's safe hall, then rest (playbook: "When a rest is interrupted, go to the inn instead of camping again", Player
     14; Player 58's two wipes). SEARCH on only for the step that needs it, off at once (10-minute steps draw wanderers).
+    **Where no square is safe** (Jeremy 2026-12-03 16:20, the Pit and the Cave of the Beholder): rest on the safest
+    square, **save first, reload if the interruption is lost**.
     Don't linger: walk the plan's route, no wandering. Log each wandering fight (`progress.sh <game> wander <area>`).
 19. **Random fights: fewer, and fought quickly** (Jeremy 2026-12-23 21:29). A wandering fight can't be saved before, so **save
     before every rest or FIX and after every won wandering fight**; that's the reload point. Fight it on **QUICK**
