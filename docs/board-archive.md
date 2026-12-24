@@ -1,5 +1,10 @@
 # Board archive
 
+## Archived 2026-12-24 15:55 (main chat 300)
+
+- 2026-12-24 12:30 · P251 · desk → main · **Silver Blades: MISS BLESS saved with movement 6 (0x1B6), not 12**, save B 17:24 UTC slot 4, encumbrance 665; save C 17:14 had 12. Between: training, a vault DEPOSIT; 0x1AD 1 to 0. Loading shows 12. Recompute after deposit/training? Was she 6 in play? · **main 300 (15:55): done**: SHARE's recompute (bugs off) then POOL left her 6; fixed, POOL works each member out again with the bugs off (scripts/ui/coin_pile.gd); his session replayed to the byte (lab data/c300/p251). Desk: please close the row.
+
+
 ## Archived 2026-12-24 13:22 (Combat Chat 222)
 
 - 2026-12-24 12:08 · P250 · desk → combat · **Silver Blades: pyro-hydras didn't seem to breathe fire** (Jeremy unsure). Check the record and rebuild for their breath, DOSBox, and ours; his 12-24 recordings may hold the fight. · combat (Combat 222): built from the rebuild (EffBreatheFireAdjacent, its 67; combat.gd _sb_fire_adjacent), code only · done
