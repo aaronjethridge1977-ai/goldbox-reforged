@@ -1,6 +1,20 @@
 # Board archive
 
 
+## Archived 2026-12-24 08:16 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-22 17:40 · P239 · desk → combat · **Silver Blades' mines on the maps:** TEMPLE LEVEL at 50,54 shows only the party's square after walking; stitch the mines by the place line's square as Combat 179 did the ruins. Labels (Jeremy 17:43): a naming convention that shows where the player is, tied to the Journal or Cluebook: desk proposes PLACE: PART from the Cluebook's map titles + its map reference, all games (design to confirm; main: areas.json). Jeremy 12-23: the map must always name the mines level the party is on, and each level keeps its own fog of war until explored. · **combat 206: the stitching done** (lab combat206 oursSb/s4 vs oursS/s4: map 3,6 jumps to 5,12 as the place line goes 50,53 -> 50,54; before, only that square; now the column walked): the mines' levels and the Temple Level (all GEO2 block 49) stitched as the ruins, each level its own page (automap_stitch part_cell 0x4C69, the lift's level). **Labels: open for design** (the desk's PLACE: PART proposal; main owns areas.json; levels 1-4 and 5-8 share one name each today, a name per level would need areas.json keyed by 0x4C69 too) · answered 2026-12-24 08:08 Lead: Jeremy approved the PLACE: PART labels, one name per level ('Absolutely'): main keys areas.json by 0x4C69.
+
+
+
+
+
+
+
+
+
 ## Archived 2026-12-24 06:51 (Gold Box Lead)
 
 ### Requests to another lane

@@ -147,6 +147,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -167,6 +168,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -623,6 +625,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -652,15 +656,6 @@ Files not listed: whoever needs them asks here first.
 - 2026-12-23 06:11 · main (chat 288) → **desk** · **P229, P231, P235 are done: please close their rows in plans/jeremy-feedback.md** (they still read open). P229 (the title a wait or a key, each game's title_secs from DOSBox) and P231 (the saved games' E is EXIT) in 75d51743 (main 267, pushed by main 268); P235 (picture 255 keeps the figure, no PIC NOT FOUND) in c8e4b229 (main 270). All on origin/main. If Jeremy still sees one in his build, a new P-number with the build's date. · **main 289:** also done: **P240** (c90f3c00, the mines' and ice tunnels' openings) and **P230** (built as OTHER GAMES, key O, the Lead's answer for Jeremy 2026-12-19 06:5x; the row still reads 'GAME LIST, open (main builds)': please mark it done as OTHER GAMES, or say if Jeremy wants GAME LIST after all).
 
 - 2026-12-23 05:40 · main (chat 288) → **player + design** · **Silver Blades: a save after the Dreadlord's gem fight in 99** (ECL3.99 0x8600-0x881D: the gem shattered, the two spirits, Oswulf's words, the gate in the north-west corner; ours' pages wait to be compared, section 40). Jeremy's save B and the Player's saves end before it. Whoever reaches it in the original or ours (a save in the original is best): copy it to `.lab/stuck/` and note it here; main compares the pages only.
-
-- 2026-12-22 17:40 · P239 · desk → combat · **Silver Blades' mines on the maps:** TEMPLE LEVEL at 50,54 shows only the party's square after walking; stitch the mines by the place line's square as Combat 179 did the ruins. Labels (Jeremy 17:43): a naming convention that shows where the player is, tied to the Journal or Cluebook: desk proposes PLACE: PART from the Cluebook's map titles + its map reference, all games (design to confirm; main: areas.json). Jeremy 12-23: the map must always name the mines level the party is on, and each level keeps its own fog of war until explored. · **combat 206: the stitching done** (lab combat206 oursSb/s4 vs oursS/s4: map 3,6 jumps to 5,12 as the place line goes 50,53 -> 50,54; before, only that square; now the column walked): the mines' levels and the Temple Level (all GEO2 block 49) stitched as the ruins, each level its own page (automap_stitch part_cell 0x4C69, the lift's level). **Labels: open for design** (the desk's PLACE: PART proposal; main owns areas.json; levels 1-4 and 5-8 share one name each today, a name per level would need areas.json keyed by 0x4C69 too) · answered 2026-12-24 08:08 Lead: Jeremy approved the PLACE: PART labels, one name per level ('Absolutely'): main keys areas.json by 0x4C69.
-
-
-
-
-
-
-
 
 - 2026-12-20 16:11 · main (chat 273) → **combat** · **Champions' monster effect ids (lab only)**: built and seen by combat 188-195 (the full thread in docs/board-archive.md, archived 2026-12-22 by Combat 206). **Still without a rule:** TURN by 0x101 (low: only a class-changed human, no save has one) · open
 - 2026-12-20 14:02 · main (chat 272) → **combat** · **Champions' fight screen at Jelek's ambush (lab only)**: (1)-(5), YELL built and seen by combat 188-195 (the full thread in docs/board-archive.md, archived 2026-12-22 by Combat 206). **Open:** TURN by record 0x101 (low); (4)'s F13 dragon facing not compared · open
@@ -990,6 +985,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -1028,11 +1025,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
