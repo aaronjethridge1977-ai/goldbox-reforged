@@ -724,7 +724,8 @@ func _draw_walk() -> void:
 			var items := _pics_items()
 			_scr.menu_line(24, items, 0, EclVM.menu_lit(items.size()))
 		"quit":
-			_scr.text(0, 24, "QUIT TO DOS", PROMPT)
+			# Death Knights (game.json menus quit_prompt_colour 13; Combat 219, DOSBox lab combat219 f/y1): light magenta.
+			_scr.text(0, 24, "QUIT TO DOS", int(GameData.game().get("menus", {}).get("quit_prompt_colour", PROMPT)))
 			_scr.menu_line(24, YES_NO, 12, EclVM.menu_lit(YES_NO.size()))
 
 
@@ -2370,7 +2371,9 @@ func _act(choice: String) -> void:
 			if choice == "YES":
 				get_tree().quit()
 				return
-			_pick = 1
+			# Death Knights (game.json menus quit_back_on_save; Combat 219, DOSBox lab combat219 f/y2: SAVE, D, NO
+			# lit SAVE again; Talonius' Pools camp.pas keeps the camp's own light, read only). Pool's: VIEW.
+			_pick = 0 if bool(GameData.game().get("menus", {}).get("quit_back_on_save", false)) else 1
 			_show_menu()
 		"rest":
 			match _rest_role(choice):
