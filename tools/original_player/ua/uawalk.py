@@ -15,7 +15,8 @@
                                 walls that block
   uawalk.py area                the loaded area only (number and name)
 
-The map's walls are the files' (strongbox walk.passable: a side blocks when its obstruction is 14 or 15); locked doors
+The map's walls are the files' (strongbox walk.passable: a side blocks when its obstruction is 14 or 15); an open side
+on the map's edge leads across to the far side (the map wraps: Coach 50, GEO011's way out east at 23,12); locked doors
 count as open (UA says nothing at a locked door without its key: the walk stops there as 'blocked').
 Exit: 0 arrived / done; 3 stopped on a menu, a fight or a question (the screen printed: decide, then go on);
 4 blocked (the square did not change); 5 moved off the route (a teleport, a transfer, a turn-back text).
@@ -78,6 +79,28 @@ def event_squares(n):
 	return {(x, y): ev_kind(n, c['event']) for x, y, c in book.squares(n) if c['event']}
 
 
+def passable(a, y, x, side):
+	"""walk.passable, and across the map's edge: an open side on the edge leads to the far side's square (the map
+	wraps: Player 629, GEO011 23,12 east gave 0,12's DOES THE PARTY LEAVE THE CAVERN?; 0,12's west side open too)."""
+	to = walk.passable(a, y, x, side)
+	if to: return to
+	h, w = a['header']['height'], a['header']['width']; dy, dx = STEP[side]
+	if 0 <= y + dy < h and 0 <= x + dx < w: return None
+	if a['cells'][y * w + x][side][1] in (14, 15): return None
+	return ((y + dy) % h, (x + dx) % w)
+
+
+def spread(a, starts):
+	"""walk.spread with the edges wrapped (passable above)."""
+	way = {s_: None for s_ in starts}; q = collections.deque(starts)
+	while q:
+		at = q.popleft()
+		for side in SIDES:
+			to = passable(a, at[0], at[1], side)
+			if to and to not in way: way[to] = (at, side); q.append(to)
+	return way
+
+
 def bfs(n, start, goal, avoid):
 	a = book.area(n); s = (start[1], start[0]); g = (goal[1], goal[0])
 	way = {s: None}; q = collections.deque([s])
@@ -85,7 +108,7 @@ def bfs(n, start, goal, avoid):
 		at = q.popleft()
 		if at == g: break
 		for side in SIDES:
-			to = walk.passable(a, at[0], at[1], side)
+			to = passable(a, at[0], at[1], side)
 			if to and to not in way and ((to[1], to[0]) not in avoid or to == g):
 				way[to] = (at, side); q.append(to)
 	if g not in way: return None
@@ -103,7 +126,7 @@ def plan(n, start, goal, through=False):
 		if sides is None: return None, []
 		x, y = start
 		for sd in sides:
-			x, y = x + STEP[sd][1], y + STEP[sd][0]
+			a = book.area(n); x, y = (x + STEP[sd][1]) % a['header']['width'], (y + STEP[sd][0]) % a['header']['height']
 			if (x, y) in ev and (x, y) != tuple(goal): crossed.append('%d,%d %s' % (x, y, ev[(x, y)]))
 	return sides, crossed
 
@@ -187,6 +210,7 @@ def walk_sides(m, sides, goal=None):
 	for i, sd in enumerate(sides):
 		turn_to(m, sd)
 		want = (x + STEP[sd][1], y + STEP[sd][0])
+		if n: hd = book.area(n)['header']; want = (want[0] % hd['width'], want[1] % hd['height'])	# across the edge
 		for attempt in range(2):
 			u.keys('Up')
 			t0 = time.time()
@@ -232,7 +256,7 @@ def cmd_steps(m, argv):
 def cmd_safe(m, argv):
 	x, y, f = m.square(); n = loaded_area(m); a = book.area(n); W = a['header']['width']; z = book.zones(n)
 	ev = event_squares(n); out = []
-	for (sy, sx) in walk.spread(a, [(y, x)]):
+	for (sy, sx) in spread(a, [(y, x)]):
 		zz = z[a['cells'][sy * W + sx]['zone']]
 		if zz['forbidden'] or zz['chance'] or (sx, sy) in ev: continue
 		sides = bfs(n, (x, y), (sx, sy), set(ev) - {(x, y)})
@@ -241,7 +265,7 @@ def cmd_safe(m, argv):
 		for k, sx, sy, nm_ in sorted(out)[:8]: print('%d,%d zone %s: %d steps' % (sx, sy, nm_, k))
 		return 0
 	near = []
-	for (sy, sx) in walk.spread(a, [(y, x)]):
+	for (sy, sx) in spread(a, [(y, x)]):
 		zz = z[a['cells'][sy * W + sx]['zone']]
 		if zz['forbidden'] or zz['chance'] or (sx, sy) in ev: continue
 		sides, crossed = plan(n, (x, y), (sx, sy), True)

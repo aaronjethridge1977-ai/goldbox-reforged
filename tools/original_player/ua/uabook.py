@@ -302,6 +302,22 @@ def cmd_areas(argv):
 			', '.join('%d' % d for d in dests) or '-'))
 
 
+XY_STEP = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
+OPPOSITE = {'north': 'south', 'east': 'west', 'south': 'north', 'west': 'east'}
+
+
+def across(n, x, y):
+	"""' (reached across the map's edge from X,Y going E)' when the square is on the edge with that side open and the far
+	side's square open toward it: the map wraps (Player 629: GEO011's way out east, walked at 23,12, is 0,12's e21)."""
+	a = area(n); W, H = a['header']['width'], a['header']['height']; c = a['cells'][y * W + x]; out = []
+	for side in ua.SIDES:
+		dx, dy = XY_STEP[side]
+		if 0 <= x + dx < W and 0 <= y + dy < H or c[side][1] in (14, 15): continue
+		fx, fy = (x + dx) % W, (y + dy) % H; go = OPPOSITE[side]
+		if a['cells'][fy * W + fx][go][1] not in (14, 15): out.append('from %d,%d going %s' % (fx, fy, go[0].upper()))
+	return (' (reached across the map\'s edge %s)' % ', '.join(out)) if out else ''
+
+
 def cmd_area(argv):
 	n = int(argv[0]); a = area(n); h = a['header']; short = '--short' in argv
 	print('GEO%03d %s (%dx%d), %d events, %d texts' % (n, aname(n), h['width'], h['height'], len(a['events']), len(a['texts'])))
@@ -317,9 +333,9 @@ def cmd_area(argv):
 		out = []; chain(n, c['event'], out, set(), 1, max_text=70 if short else 0)
 		if short:
 			ks = [l.strip() for l in out]
-			print('%2d,%-2d %s' % (x, y, ks[0] + (' (+%d)' % (len(ks) - 1) if len(ks) > 1 else '')))
+			print('%2d,%-2d %s%s' % (x, y, ks[0] + (' (+%d)' % (len(ks) - 1) if len(ks) > 1 else ''), across(n, x, y)))
 		else:
-			print('%d,%d (zone %d):' % (x, y, c['zone'] + 1)); print('\n'.join(out))
+			print('%d,%d (zone %d)%s:' % (x, y, c['zone'] + 1, across(n, x, y))); print('\n'.join(out))
 
 
 def state_var(e):
@@ -367,7 +383,7 @@ def cmd_square(argv):
 	n, x, y = int(argv[0]), int(argv[1]), int(argv[2]); a = area(n); W = a['header']['width']
 	c = a['cells'][y * W + x]
 	print('GEO%03d %s %d,%d zone %d (%s, rest %s); walls N%s E%s S%s W%s' % (n, aname(n), x, y, c['zone'] + 1, zones(n)[c['zone']]['name'],
-		zones(n)[c['zone']]['rule'], *[c[s][1] for s in ua.SIDES]))
+		zones(n)[c['zone']]['rule'], *[c[s][1] for s in ua.SIDES]) + across(n, x, y))
 	if c['event']: cmd_event([n, c['event']] + argv[3:])
 	else: print('no event')
 
