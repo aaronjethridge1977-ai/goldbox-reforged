@@ -12,7 +12,8 @@ CKIT.EXE at run time.
   uasheet.py item N                 treasure item N (as the book's 'items 96 233' give them: ITEM.DAT record N-1)
   uasheet.py gate [SLOT]            the party gate (dqsheet's shape; uafight's aim / cast / use / do run it): exit 7 while
                                     DOWN, UNIDENTIFIED, UNREADIED or SPELLS hold a line with no reason logged; HURT
-                                    and LEVELS WAITING (with the design's training events) warn only
+                                    and LEVELS WAITING (with the design's training events; up to the race's
+                                    level limit, the Rule Book's, Coach 48) warn only
                                     (SLOT: default $UA_SAVE, else the newest slot written)
   uasheet.py waive "LINE" "REASON"  log a reason for a gate line ($UA_LAB/waivers.tsv; a changed line is a new line)
 MEMBER: a name or its start, any case.
@@ -202,6 +203,8 @@ def cmd_show(argv):
 	d = u.save_bytes(argv[0]); c = find(members(d), argv[1])
 	print('%s: %s %s %s, %s, age %d; %s' % (c['name'], c['sex'], c['race'], c['cls'], c['align'], c['age'], lv_s(c)))
 	print('  %s' % status_s(c))
+	lim = ['%s %d' % (cl, race_max(c, cl)) for cl in c['lv'] if race_max(c, cl) is not None]
+	if lim: print('  race level limit (Rule Book): %s' % ', '.join(lim))
 	print('  HP %d/%d  AC %d  THAC0 %d  damage %dD%d%+d  movement %d (base %d)  encumbrance %d' % (c['hp'], c['hpmax'], c['ac'],
 		c['thac0'], c['dmg'][0], c['dmg'][1], c['dmg'][2], c['movenow'], c['move'], c['enc']))
 	st = ' '.join('%s %d%s' % (k, a, ('(%d)' % c['strpc']) if k == 'STR' and c['strpc'] else '') for k, (a, b) in zip(('STR', 'INT', 'WIS', 'DEX', 'CON', 'CHA'), c['stats']))
@@ -306,7 +309,11 @@ def xp_tables():
 		_xpt = {}
 		for k in range(7):
 			row = struct.unpack_from('<12I', e, base + 48 * k)
-			_xpt[k] = [x for x in row if 0 < x < 0xFFFFFFFF] if row[0] != 0xFFFFFFFF else []
+			r = []
+			for x in (row if row[0] != 0xFFFFFFFF else ()):	# the row ends where it stops rising (the thief's 12th dword reads 1)
+				if not 0 < x < 0xFFFFFFFF or (r and x <= r[-1]): break
+				r.append(x)
+			_xpt[k] = r
 	return _xpt
 
 
@@ -354,18 +361,52 @@ def training():
 	return out
 
 
+# The race's level limits (Coach 48): the Rule Book's "Maximum Level Limits by Race, Class, and Prime Requisite"
+# (Manual.pdf p. 46; "Non-human characters cannot train for new levels once they have reached their maximum levels",
+# p. 18). Not found in CKIT.EXE as a plain table (searched by its shape: the fighter's 7 8 9 / 5 6 7 / 5 5 6 / 6 7 8 /
+# 4 5 6 at any stride). By race (CKIT's names), class: a level, or three by the prime requisite (16 or less, 17, 18+:
+# fighter and ranger by STR, magic-user by INT); a class missing from a race has no limit (humans, every thief).
+RACE_MAX = {
+	'Dwarf': {'fighter': (7, 8, 9)},
+	'Elf': {'fighter': (5, 6, 7), 'magic-user': (9, 10, 11)},
+	'Gnome': {'fighter': (5, 5, 6)},
+	'Half-Elf': {'cleric': 5, 'fighter': (6, 7, 8), 'ranger': (6, 7, 8), 'magic-user': (6, 7, 8)},
+	'Halfling': {'fighter': (4, 5, 6)},
+}
+PRIME = {'fighter': 0, 'ranger': 0, 'magic-user': 1}	# index into the stats (STR, INT, ...)
+
+
+def race_max(c, cl):
+	"""The member's highest level in class CL (its race and prime requisite, now), None for no limit."""
+	m = RACE_MAX.get(c['race'], {}).get(cl)
+	if not isinstance(m, tuple): return m
+	a = c['stats'][PRIME[cl]][0]
+	return m[0] if a <= 16 else m[1] if a == 17 else m[2]
+
+
 def levels_waiting(c, where=None):
-	"""[line]: each class whose XP reaches a level above the member's (the race's level limit not read)."""
-	t = xp_tables(); num = {v: k for k, v in CLASS_K.items()}; out = []
+	"""[line]: each class whose XP reaches a level above the member's, up to the race's limit (none at the limit).
+	Seen (Coach 48, slot I's CLARANA, cleric 5 / magic-user 5 at 45,000 XP): a hall trains a member when one of the
+	hall's classes has a level waiting, and then raises every class waiting (as a Human: "A LEVEL 6 CLERIC AND A LEVEL 6
+	MAGIC-USER" at the cleric hall and at the road guards' hall, which trains no clerics); as a Half-Elf (cleric limit
+	5) the road guards' hall offered the magic-user 6 alone and the cleric hall said NOT ENOUGH EXPERIENCE."""
+	t = xp_tables(); num = {v: k for k, v in CLASS_K.items()}; up = []
 	for cl, n in c['lv'].items():
 		row = t.get(num.get(cl, -1)) or []
+		top = race_max(c, cl)
 		w = 0
-		while n + w - 1 < len(row) and c['xp'] >= row[n + w - 1]: w += 1
-		if w:
-			if where is None: where = training()
-			out.append('%s: %s %d -> %d (XP %s, level %d at %s); train at %s' % (c['name'], cl, n, n + w, format(c['xp'], ','),
-				n + 1, format(row[n - 1], ','), ', '.join(where.get(cl, [])) or 'no training event for %s in the design' % cl))
-	return out
+		while n + w - 1 < len(row) and c['xp'] >= row[n + w - 1] and (top is None or n + w < top): w += 1
+		if w: up.append((cl, n, w, row))
+	if not up: return []
+	if where is None: where = training()
+	halls = []
+	for cl, n, w, row in up:
+		for h in where.get(cl, []):
+			if h not in halls: halls.append(h)
+	at = ', '.join(halls) or 'no training event for %s in the design' % ' or '.join(x[0] for x in up)
+	if len(up) > 1 and halls: at += ' (one hall raises all: %s)' % ' and '.join(x[0] for x in up)
+	return ['%s: %s %d -> %d (XP %s, level %d at %s); train at %s' % (c['name'], cl, n, n + w, format(c['xp'], ','),
+		n + 1, format(row[n - 1], ','), at) for cl, n, w, row in up]
 
 
 # --- the party gate (dqsheet's shape, Coach 46): the party uses all the strength it owns (Jeremy, 2026-12-23) ---

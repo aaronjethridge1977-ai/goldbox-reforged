@@ -162,6 +162,11 @@ cast spell's id + 128; LEVELS WAITING names the design's training events; checke
 saved as 4 after a won fight. Open: the race's level limits; TURN not yet seen in a UA fight; the snake nest rates 5.1
 but its set surprise round killed two of seven by poison (the rating doesn't model surprise).
 
+**Coach 48 (2026-12-25):** **the race's level limits** in LEVELS WAITING (the Rule Book's table, p. 46: not found in
+CKIT.EXE as a plain table); seen in the game: a half-elf cleric / magic-user at her cleric limit was offered the
+magic-user level alone, and refused at the cleric hall; as a Human, both levels at either hall (a hall that trains any
+waiting class raises them all). The thief's XP row's stray 12th dword is dropped.
+
 ## Open points for the build run
 
 - The strongbox reader is our own code in another private repo (`aaronjethridge1977-ai/strongbox-dataset`, `ua/`).
