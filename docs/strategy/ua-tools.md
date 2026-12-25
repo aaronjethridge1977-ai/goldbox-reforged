@@ -165,7 +165,11 @@ but its set surprise round killed two of seven by poison (the rating doesn't mod
 **Coach 48 (2026-12-25):** **the race's level limits** in LEVELS WAITING (the Rule Book's table, p. 46: not found in
 CKIT.EXE as a plain table); seen in the game: a half-elf cleric / magic-user at her cleric limit was offered the
 magic-user level alone, and refused at the cleric hall; as a Human, both levels at either hall (a hall that trains any
-waiting class raises them all). The thief's XP row's stray 12th dword is dropped.
+waiting class raises them all). The thief's XP row's stray 12th dword is dropped. **TURN seen in a UA fight** (the
+snake nest with a lab override giving the snakes an undead level): level 1 all turned by LADY ILLIS (off the field,
+0 XP), level 10 "NOTHING HAPPENS" for CLARANA; TURN is on the menu only in a fight with undead. **uapr's SURPRISE line**
+(the event's flag: party or monsters surprised; poison deaths in their free round; seen 2, 1, 0 in the nest) and the
+fight's turning penalty flagged.
 
 ## Open points for the build run
 

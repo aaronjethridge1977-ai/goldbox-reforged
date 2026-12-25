@@ -20,7 +20,11 @@ save-or-die chance a hit), level drain (101, 102), breath (84 85 90 91 96), immu
 plus / under +2 / +3, fire, cold, electricity: dqmon's IMMUNE / HALF), the undead level (sleep, hold, charm do
 nothing). Flagged only, their damage not counted: a petrifying gaze or touch (58, 65), the ghoul's paralysis (224), the
 hell hound's breath (223). TURN UNDEAD (Coach 47): dqrace's turning on UA's own table (CKIT.EXE, the same 13 x 11
-bytes as DQK.EXE's), a cleric at its level and a paladin at its level - 2 (the AD&D rule; not seen in a UA fight yet). The rating reads as dqrace's:
+bytes as DQK.EXE's), a cleric at its level and a paladin at its level - 2 (the AD&D rule). Seen in a UA fight (Coach 48,
+the snake nest with the snakes' undead byte set by a lab override): level 1, LADY ILLIS (turns as 4): all six IS TURNED
+(RUNNING, off the field, 0 XP); level 10, CLARANA (5): NOTHING HAPPENS; TURN only in a fight with undead. SURPRISE
+(Coach 48): a --fight's SURPRISED flag (1 the party: their free round, poison deaths counted; 2 the monsters) and its
+turning penalty (flagged, not counted). The rating reads as dqrace's:
 (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk.
 Settings: uacore.py (UA_ROOT, UA_LAB).
 """
@@ -76,6 +80,39 @@ def monster_row(r):
 			for a in at if a[0] and a[1] and a[2]], class_built=built)
 
 
+POISON_KILLS = (64, 86)	# a hit kills unless the target saves (dqmon's FX)
+
+
+def surprise_lines(ev, party, groups):
+	"""[line]: the set fight's SURPRISED flag (the event's; UAHELP: NEITHER / PARTY / MONSTER, the surprised side gets
+	no turns in round 1) and its turning penalty. GROUPS: [(monster row, count)]. Seen (Coach 47-48, GEO008 e33, party
+	surprised, distance 0): the snakes' free round killed two of seven by poison, then one of six, then none of six (Coach 48)."""
+	import dqrace
+	out = []; sp = ev.get('surprise', 0); dist = ev.get('distance', 0)
+	if sp == 1:
+		ac = sum(c['ac'] for c in party) / max(1, len(party))
+		fail = sum(min(1.0, max(0.0, (c['saves'][0] - 1) / 20)) for c in party) / max(1, len(party))
+		blows = hits = 0.0
+		for m, n in groups:
+			pois = bool({f.get('id') for f in m['effects']} & set(POISON_KILLS))
+			for at in m['attacks']:
+				p = n * at['n'] * dqrace.p_hit(m['thac0'], ac)
+				blows += p * at['avg']
+				if pois: hits += p
+		hp = sum(c['hp'] for c in party)
+		out.append('SURPRISE the party is surprised (the event\'s flag): their round 1 comes free, ours starts in round 2. '
+			+ ('At distance 0 every foe can reach: about %.0f HP by blows (of %d)%s' % (blows, hp,
+			('; %.1f poisonous hits: about %.1f members dead (the save vs poison fails %.0f%% of the time)' % (hits, hits * fail, 100 * fail)) if hits else '')
+			if dist == 0 else 'At distance %d: their free round moves them up (missiles and spells reach)' % dist)
+			+ '. Seen in the snake nest (GEO008 e33): 2 of 7, then 1 of 6, then 0 of 6 dead before our first turn (about 1 a time).')
+	elif sp == 2:
+		out.append('SURPRISE the monsters are surprised (the event\'s flag): our round 1 comes free (buffs, or blasts at distance %d)' % dist)
+	if ev.get('turning_harder'):
+		out.append('TURN   this fight makes undead harder to turn by %d (the event\'s; UAHELP: "above 20 is practically '
+			'impossible"): not counted above, the TURN line is the best case' % ev['turning_harder'])
+	return out
+
+
 def main(a):
 	if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
 	import dqrace
@@ -98,16 +135,16 @@ def main(a):
 	pj = os.path.join(run, 'party.json'); json.dump(party, open(pj, 'w'), indent=1)
 	lib, over = uamon.library(); margs = []; built = []; allies = []
 
-	rows = []
+	rows = []; groups = []; evs = []
 
 	def add(k, cnt):
-		row = monster_row(lib[k]); rows.append(row); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
+		row = monster_row(lib[k]); rows.append(row); groups.append((row, cnt)); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
 		margs.append('%sx%d' % (f, cnt))
 		if row['class_built']: built.append(row['name'])
 	for x in pos[1:]:
 		if isinstance(x, tuple):
 			import uabook
-			ev = uabook.area(x[1])['events'][x[2]]
+			ev = uabook.area(x[1])['events'][x[2]]; evs.append(ev)
 			for j in range(1, 7):
 				c, mk = ev.get('count_%d' % j), ev.get('monster_%d' % j)
 				if c and mk in lib and ev.get('friendly_%d' % j): allies.append('%d %s' % (c, uamon.fields(lib[mk])['name']))
@@ -125,6 +162,11 @@ def main(a):
 	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) and the hell hound\'s breath flagged only' % (
 		'read' if dqrace._TT[0] else 'NOT FOUND: no turning counted'))
 	rc = dqrace.cmd_pr([pj] + margs + opts)
+	if any(m['undead'] for m in rows):
+		print('TURN   seen in UA (Coach 48): the menu offers TURN only in a fight with undead (read from the monsters\' files at '
+			'the fight\'s start); after one try it leaves the member\'s menu (one undead kind: one try, as the count above); a turned foe runs off the field and gives no XP')
+	for ev in evs:
+		for line in surprise_lines(ev, party, groups): print(line)
 	for m in rows:
 		le, di = dqrace.threats(m, 'lethal'), dqrace.threats(m, 'disable')
 		im = ', '.join(m['immune'] + ['half from ' + h for h in m['half']])
