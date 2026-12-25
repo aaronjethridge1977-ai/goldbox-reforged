@@ -998,7 +998,7 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
 ## 7. Main chat 302: the record's fields bank 0's cells and the window's writes (lab only, `GBR_GAME=pools`)
 
 Checked against the Player's DOSBox saves (`~/gbr/player_lab/.lab/player/saves/pools`, 642 saves, 4,503 character
-records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order: (a), (c) and (d) here; (b) the .PTY save still to do.
+records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order: (a), (c) and (d) here; (b) the .PTY save's layout (7.2; the writer still to do).
 
 **7.1 The record's other fields (a)** (*seen* in the saves' bytes):
 - **0x138 is the highest class level** in all 4,503 records (section 2's "hit dice" row: it is Silver's 0xEE, the same
@@ -1018,6 +1018,24 @@ records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order
   all magic-users past level 22 (NESSA from 23), 0 otherwise: **open**.
 - 0x1EB (magic resistance) holds 88 for SILK and 255 in the Player's cheat saves (`p192_*`, `p213_*`); 0x1EC (the
   can-level flag) toggles 0 / 1 between saves of the same member.
+
+**7.2 The .PTY save (b), its layout** (*seen*: all 642 of the Player's .PTY files are 1,364 bytes; Talonius' Pools
+saveload.pas SaveGame for the order, read only). 0x000-0x3FF bank 0 as it stands (ECL address A at A - 1; its stale
+square bytes kept: 0x34 / 0x35 equal the square in 109 of 642); **0x400 x, 0x401 y, 0x402 the facing x 2, 0x403 the
+wall ahead, 0x404 the square's event**; 0x405 the interface state before the camp and 0x406 the camp's: (4, 2) in 575
+saves, (3, 2) in 60 (the area map), (4, 0) in 7 (the import's first save, `p163a_start`, made outside camp); 0x407 the
+wall set's id and 0x409 its slot, words (ids 0-6, slot 0 in every save); 0x40B the member count; 0x40C eight 41-byte
+names (CHRDAT<x><n>: the slot's letter at the save; Jeremy's copies moved by hand keep J's names in H). Then each
+member's CHRDAT<x><n>.SAV / .THG / .EFX (SaveChar) and the vault's file (the same rule as Death Knights', section
+"Ours writes it" there).
+**Ours doesn't write it yet.** OriginalSave's Death Knights writer (`_write_pty`, three banks a byte a cell) doesn't
+fit: Pools' is one byte bank and the square after it. The writer needs bank 0's image (ours' EclVM.BYTE_BANK, 0xD000)
+with the routed cells written back at their places (the party size 0x20, the 3D flag 0x22, prevX / prevY, 0x1A, the
+rest cells: section 7.3), and the cells the engine keeps for itself routed first (the clock 0x05-0x0B, the game
+speed 0x12, the difficulty 0x27, the training mask 0x30, PRINT's colour 0x39, ...: their engine homes as Curse's and
+Silver's), else a save would carry the stale bytes; then the 0x400 block and the members through RecordMap (record.json
+SAV / THG / EFX). The check: a Player's save loaded into ours and written back byte-equal (but the stale bytes), then
+loaded by the original in `pdlab`. Next chat.
 
 **7.3 Bank 0's open cells (c)** (Talonius' Pools types.pas TGbvmBank0 names each, read only; ECL address = the
 record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --pools`, lab `/tmp` listing kept as
