@@ -2417,7 +2417,7 @@ func _save_original(letter: String) -> bool:
 			hi.erase(0x4AFD + i)
 	# Saving over a named slot keeps its name (Jeremy, Q22 (c), 2026-11-17; the combat lane): read before
 	# the save is written, while the slot's companion still belongs to it.
-	var label := String(CompanionSave.read(_game_path, letter, true).get("label", ""))
+	var label := String(CompanionSave.summary(_game_path, letter).label)   # the list's parse, kept (P255)
 	# The wall sets as worked out above, as six words (ids, then slot numbers). A game whose save keeps them in its tail
 	# (Curse: content/<game>/game.json save.wall_sets) gets them there, and its cells as the scripts left them.
 	var wall_words := []
