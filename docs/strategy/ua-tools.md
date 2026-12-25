@@ -139,6 +139,18 @@ and the overrides, fields checked against the fight's records and AIM's panel). 
 rating on uasheet + uamon), row 17 (live edit: the foe list is known now), row 14 (an indoor fight).
 Detail in the tools' README, "What was seen".
 
+**Coach 46 (2026-12-25):** row 14 **done** (Player wish 1): the combat map behind a far pointer (view origin, then a
+terrain index per square, 50 x 25) and CKIT's terrain table (move cost first, 255 no entry), found in GEO008's snake
+nest (an indoor arena: diagonal wall bands 5 / 4 / 14, the 5 half open) and checked by refused and taken steps;
+outdoor trees cost 2 (so they don't block); `uafight map` marks walls and double cost, `auto` / `step_to` plan round
+walls from the first step. Row 12 **done** (`uapr.py`: dqrace pr on uasheet + uamon, a set fight by `--fight AREA
+EVENT` with its friendly groups left out; the Dutiocs fight rates 3.1, won by auto). Row 17 **done** (`uakill.py`:
+foes marked DEAD at load or mid-fight, THE PARTY HAS WON, XP by the game; foes by side AND the monster flag: the side
+byte read 1 on the party as the fight loaded). Also: the save's status byte (name-2, DEAD seen) in uasheet, and the
+party gate (`uasheet gate / waive`, run by uafight's aim / cast / use / do / turn). Open: poison, drain, immunities and
+TURN for uapr (UA's specials and turn table not mapped); spell slots and XP tables for the gate (no SPELLS / LEVELS
+lines yet).
+
 ## Open points for the build run
 
 - The strongbox reader is our own code in another private repo (`aaronjethridge1977-ai/strongbox-dataset`, `ua/`).
