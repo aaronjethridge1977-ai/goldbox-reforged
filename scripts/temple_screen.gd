@@ -724,6 +724,7 @@ func _after_view() -> void:
 	if _sheet != null and _sheet.shop_pile_platinum > 0:
 		pile[4] += _sheet.shop_pile_platinum
 		_sheet.shop_pile_platinum = 0
+	EclVM.menu_first("temple_back")
 	if visible:
 		_refresh()
 
@@ -905,6 +906,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					# check 562: ARN sells a long bow for 30 gold at Tempus' temple; ours had no SELL).
 					if not _sheet.closed.is_connected(_after_view):
 						_sheet.closed.connect(_after_view)
+					# Death Knights opens the sheet on ITEMS and comes back on HEAL (menus first_word_on_open temple_view,
+					# temple_back; DOSBox combat227 f/t24c1, t24c2, Vingaard's temple); Pool keeps the shared light.
+					EclVM.menu_first("temple_view")
 					_sheet.open(_party, "PARTY", _who, true)
 					_sheet.shop_pile = pile     # an ID the purse can't pay comes from the pile
 				"TAKE":

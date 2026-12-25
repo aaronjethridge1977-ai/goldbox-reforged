@@ -503,7 +503,15 @@ BUY A CANDLE?'), the temple (2,5: A TEMPLE. NEED HEALING?), the inn (15,2: ROOMS
 10,4 (from the east and from the south), 8,14's 'WE MEET AGAIN.', 12,11 (event 35) nothing. Lab note: combat224's
 dspoke.py leaves the old square byte (DS:0xC077), so the first step can raise the old square's YOU ARE ABOUT TO LEAVE;
 after a NO there the next square's event did not run once (10,4, f/e13c3, not again with 0xC077 poked: e13h1), so a
-poke writes 0xC077 too. Not compared: the shops (0x8A14), Sebas' hideout, the inn's and temple's later pages.
+poke writes 0xC077 too. **The shops** (0x8A14; events 28-32 by their doors: STOUT SHOES 18 STEEL, FINE BREAD 3, THICK
+BLANKETS 12, TRUE ARROWS AND POTENT SLINGS and WEAPONS with SHOP 2 / 3): every first page, both SHOP menus and the
+weapons' BUY list equal (f/s28_1-s32b0 against oursSh, oursSh2, oursSh3). **The inn** (15,2 YES): 'FIRST, CURSE
+TAKHISIS.' DO IT?, 'SORRY, BUT...', JOURNAL ENTRY 47, WHO WILL BUY?, 'LAST DOOR ON LEFT.' equal (f/t25y0-t25z0).
+**The temple** (2,5 YES: COMBAT's healer arm), two fixes, each seen on two runs: the script's A TEMPLE. NEED HEALING?
+stays on row 17 over HEAL VIEW POOL APPRAISE EXIT (f/t24y0, t24c0; game.json temple open_keeps_text, Champions'), and
+VIEW opens the sheet on ITEMS and Esc comes back on HEAL (f/t24c1, t24c2, t24r1, t24r2; menus first_word_on_open
+temple_view, temple_back); ours had cleared the box and kept the shared light (TRADE, then APPRAISE). After: t24y0,
+t24c1, t24c2 pixel-equal (oursT24f). Not compared: Sebas' hideout, the shops' buying, the temple's HEAL list.
 
 **The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
 slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
