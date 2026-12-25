@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 592 (2026-12-24): trained (six levels, Fire Shield for both mages); A39's trigger found (guest 1,6); a fresh planner's plan; A39 not started
+
+- **Run `player_593`, 20:29 - 20:49, unattended; wrapped at the context line before A39.** DOSBox :96 **pid 848281**
+  (same). **Slot D `ald593_inn_ready`** (the inn 5,6 W, in camp, full HP and spells, all trained, gate clear); the live
+  game is past D (LUNA's Minor Globe spent in camp): **load D**. Run folder `runs/player_593/`.
+- **Guest 7,2 is the shaft, not the lift** (GO DOWN: 8 each, ground 7,17); the lift is ground 7,16 (step N). The
+  workshop has no lift square: 20,16 is the shaft again. Inn -> Hall: 7,3 N (GO DOWN), 7,16 N WORKSHOP, `dqw go 14 23`,
+  YES. Back: 20,17 N (GO DOWN), 7,16 N GUEST ROOMS (lands 7,2), 7,6, 6,6, W.
+- **Trained:** AXEL F18, BAND C18, BOO C18, **LUNA M18 and MOONSHINE M17 both took FIRE SHIELD** (4th; lit by Downs,
+  the lit row is cyan in the PNG but dqlook's --colour misses it in this list), GRUNSCHKA F28. Filled: BAND and BOO CSW,
+  CCW, Heal, Restoration; MOONSHINE PWS, Mass Charm, Meteor Swarm; LUNA Meteor Swarm (3rd). `dqc rest` first relearns
+  what's queued (memorize would drop it), then memorize, rest, FIX, rest.
+- **A39's trigger = guest 1,6** (event 87, info 0x57: step handler case 5, entry 7 = A0D9). Route 1,10 -> 1,9 (A38,
+  done) -> 1,8 -> 1,7 (camp here) -> 1,6. Not stepped on.
+- **PR fight 1 = 0.6** (`runs/player_593/a39pr.txt`); the foes' records `a39foes.txt` (the dark wizard: Globe of
+  Invulnerability, Mind Blank, Mirror Images, Iron Skin, DBF x3, Meteor Swarm x2). Facts `a39facts.md`; the fresh
+  planner's plan **`a39plan.md`**. Checked: **DQK clerics have RESIST COLD and the mages FIRE SHIELD** (the grimoire
+  takes both; no free slot now). Not yet: whether a camp cast at full HP frees a slot for a swap.
+- **Casting in camp by keys:** `runs/player_593/campcast.py WHO SPELL [TARGET]` (dqcamp's select/light; untried in full:
+  LUNA's Minor Globe was cast by hand: 5 Downs to its row, `c`: "LUNA TICK IS PROTECTED").
+- No difference from the original; no code change.
+
 ## Player 591 (2026-12-24): A38 lost on try 2, passed by live edit (card 17); 6 levels waiting; A39 read from the ECL
 
 - **Run `player_592`, 20:01 - 20:22, unattended; wrapped at the context line.** DOSBox :96 **pid 848281** (`./start.sh D`;
