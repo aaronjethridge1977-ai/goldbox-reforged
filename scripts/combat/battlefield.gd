@@ -36,6 +36,13 @@ var cells := PackedByteArray()
 var _map: GeoMap
 var _px := 0
 var _py := 0
+## game.json "arena_door_corners" (Death Knights; Combat 227): a west door's north-west corner is tile 0 when the edges
+## beyond it are open, as a west wall's (Pool, Curse and Silver keep 13), and a door on the east side of the square to
+## the north with this square's north and east sides open is tile 7 (they keep 1). DOSBox combat227 arena_orig.txt:
+## Kalaman's bazaar fight, the arena at DS:0xBD7A holds 1 (tile 0) at 0,0, 10,10, 34,10, 21,15, 8,20 and 14,20 and 8
+## (tile 7) at 5,0 and 15,10; combat224 f/e230 draws tile 0 at 34,10 pixel for pixel; Talonius' Pools combatst.pas
+## FillCornerNorthWest / FillCornerNorthEast the same, read only.
+var _door_corners := false
 
 
 static func build(map: GeoMap, px: int, py: int) -> Battlefield:
@@ -45,6 +52,7 @@ static func build(map: GeoMap, px: int, py: int) -> Battlefield:
 	f._py = py
 	f.cells.resize(WIDTH * HEIGHT)
 	f.cells.fill(FLOOR)
+	f._door_corners = bool(GameData.game().get("arena_door_corners", false))
 	for dy in range(-2, 3):
 		for dx in range(-6, 7):
 			f._draw_square(dx, dy)
@@ -499,7 +507,7 @@ func _draw_square(dx: int, dy: int) -> void:
 	var nw_clear := side(x, y - 1, GeoMap.Side.WEST) == OPEN and side(x - 1, y, GeoMap.Side.NORTH) == OPEN
 	var a: int
 	if n == OPEN:
-		a = FLOOR if w == OPEN else (13 if w == DOOR else (0 if nw_clear else 13))
+		a = FLOOR if w == OPEN else (13 if w == DOOR and not _door_corners else (0 if nw_clear else 13))
 	elif w == OPEN:
 		a = 15 if nw_clear else 5
 	else:
@@ -538,7 +546,7 @@ func _draw_square(dx: int, dy: int) -> void:
 			g6 = FLOOR
 		else:
 			if ne == DOOR:
-				f6 = 24 if (e == OPEN and en != OPEN) else 1
+				f6 = 24 if (e == OPEN and en != OPEN) else (7 if e == OPEN and _door_corners else 1)
 			elif e == OPEN:
 				f6 = 11 if en != OPEN else 7
 			else:
