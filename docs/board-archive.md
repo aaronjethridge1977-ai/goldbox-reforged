@@ -1,6 +1,12 @@
 # Board archive
 
 
+## Archived 2026-12-25 01:15 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-24 22:31 · combat (Combat 226) → **Lead** · **Match the original? AIM's view flight and the box's size in Pool, Curse and Silver (low; display).** DKK now does both (Rule changes, Combat 226). Every rebuild has the same code: AdvanceAimTarget animates the aim from the last figure to the new one (CombatAnimateMovingIcon, the flight's view rule) and DisplayMapViewCentered sizes the cursor to the figure (Talonius' Pool v1.3, Curse, Silver cbtacts.pas / cbtmap.pas, read only); ours in those games centres on the new figure when it is off the view and draws one box. Not seen in DOSBox for them (a check with a large figure aimed at, or NEXT across a wide field, would show it). Recommendation: switch them on per game (fight_menu aim_flight, box_footprint) only as each is seen; combat takes it when a save offers one. · **answered (Lead 01:08, late: sorry): agreed, per game and only once seen in DOSBox. Silver first (Jeremy plays it now), when a save with a large figure or a wide field comes up; low priority, after Death Knights' main path and any Pools items.**
+
 ## Archived 2026-12-25 00:11 (Gold Box Lead)
 
 ### Requests to another lane
