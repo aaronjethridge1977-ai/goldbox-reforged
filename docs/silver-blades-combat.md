@@ -662,3 +662,28 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   page (total - 18 > top) and PREV while the top is past the list's leading headings (top > 1): a 19-row list's second
   page starts at top 1 (the first spell, its heading above) with LEARN alone, in the original too. Ours' rule is the
   same (party_menu.gd _learn_menu). Not seen in DOSBox (no Silver save at a level-up with a long list).
+
+## 17. Combat Chat 233 (2026-12-25): P254, the panel at a turn's start
+
+- **Each figure's turn start clears the panel's lines** (game.json fight_menu turn_clears_panel, combat_screen.gd).
+  Talonius' Silver Blades combat.pas (read only): every figure's turn, party or monster, sets panelDirty before
+  CombatPrintCreatureInfo, which clears the box 23,1-38,21; condition-15 powers (the gazes) print after it. DOSBox,
+  Combat 175's film (lab combat175/sb/filmp/q f032-f033): MEDUSA / IS TURNED TO STONE gone at the FIRE GIANT's turn.
+  Ours had kept a saved gaze's GAZES... (held for its flight, section 4) into MISS BLESS's turn (P254). Not replayed in
+  a DOSBox umber hulk fight (none in a save; Combat 222's made-up hulk fight was not evidence).
+
+- **Delayed Blast Fireball (115, P256)** (game.json delayed_blast, effects_own 100; combat_spells.gd delayed_blast,
+  blast_goes_off; combat_screen.gd the question). Talonius' Silver Blades magic.pas SpellDelayedBlastFireball,
+  effhndlr.pas EffDelayedBlastFireball, money.pas InputNumberMax (read only): after TARGET a player's caster answers
+  BLAST DELAY IN SEGMENTS (1-50)? (digits in white; past 50, 50; Esc 0), rounded to rounds, (segs + 5) / 10. None: the
+  level + level d6 fire on the aim's figures at once, half on a save. Otherwise SETS A DELAYED BLAST FIREBALL., the blast
+  kept with its cell and the caster's count of blasts already set, effect 100 on the caster for the rounds (strength level
+  + count x 16; held as Silver's own: Pool's 0x64 is the troll's rising); when it runs out in the fight, DELAYED BLAST
+  FIREBALL GOES OFF on row 24, then every figure within 3 of the cell takes the level + level d6 (one roll), half on a
+  save vs spells. DOSBox (save J's commander fight, 115 poked into NESSA on a private display; lab combat233/dbf.sh,
+  dbfturn.sh, f/db13 the question, db14 Enter: DURGIN TAKES 24 POINTS OF DAMAGE FROM FIRE; dc3-dc5 10 typed; de1-de3 the
+  party's HP at the round's end: ALWYN 66 -> 7, NESSA 56 -> 5, the blast's own frames missed). Ours headless
+  (combat233/proj/dbf_test.gd): 0 at once (11 + 11d6 = 50 on two umber hulks and GARRET), 10 at round 2, 25 at round 4.
+  **Not built:** the blast's square picture (terrain 26) while it waits; a computer's caster goes off at once (the
+  original asks whoever casts); the blast takes the casting level, the original the caster's magic-user level then.
+  **Not run:** the question in ours' fight screen (no save with 115 in a memory; the engine's side run headless).
