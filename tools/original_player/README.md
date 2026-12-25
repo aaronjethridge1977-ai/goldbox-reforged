@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 589 (2026-12-24): A2 part 1 won by hand, part 2 passed by live edit (card 17); rested; at the shaft
+
+- **Run `player_590`, 19:05 - 19:25, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (same) at
+  **18,3 N (GEO 16)**, one step S of the shaft (18,2), full HP and spells. Slots: **D `ald590_shaft`** (18,3, rested),
+  C `ald589_ready` (the A2 door), I (the camp saves); A, B, E-J kept. Run folder `~/gbr/player_lab/dq/runs/player_590/`.
+- **Two losses (587, 588) = no third try** (card 17; the Lead's 19:06 note). Defeat report `runs/player_590/a2defeat.md`;
+  the door save C to `.lab/for-jeremy/saves/dq-aldinanachru-a2-king/` (README.txt).
+- **Part 1 won by hand** (Prayer; LUNA Fireball 28,16: 11 caught; MOONSHINE 28,16 and LUNA 25,16 on the go-off aims; MMs
+  finished; nobody under 54): 9,468 XP each, 375 steel.
+- **Part 2 by live edit** (`runs/player_590/killfoes.py`, 582's: status 6, HP 0, in play 0 on all seven at SIR's first
+  turn): SIR GUARD -> CONTINUE BATTLE? NO -> **THE PARTY HAS WON, 12,175 XP each** (the game's own), 6 jewelry, 14 gems,
+  350 steel; the script ran on ('THE KING HAS BEEN ABDUCTED', Tasslehoff and the gnomes search). fights.tsv: `skipped`.
+  Two skips in a row: no (Bai'or won since G7).
+- **Rest (card 18 slip):** rested and FIXed at 18,8 (the throne room), not a safe room: the Cluebook's Resting line
+  (Aldinanachru: "each level has at least one safe room ... rest may be interrupted in any other location"; 12 on the
+  ground level) was read after. Not interrupted. dqrest.json has no row for area 60: request to the Coach.
+- **The Cluebook as text:** `pdftotext` of `The Dark Queen of Krynn/Cluebook.pdf` (32 pages; Aldinanachru pp. 41-44 =
+  PDF pages 23-24) in `runs/player_590/dqk_cluebook.txt`; notes/cluebook.txt is Champions'. Route from it: shaft (3) to
+  the ground level; the air-lift (4): WORKSHOPS (20 Hall of Enhancement: training; MOONSHINE 15->17, GRUNSCHKA 26->28
+  waiting), GUEST ROOMS (39 the mages, 40 the teleporter to 41, the true King), PALACE.
+- No difference from the original; no code change.
+
 ## Player 588 (2026-12-24): A2 try 2: thieflords won cleanly, the draconians stopped mid-fight (SIR 14, LUNA 13); reload C
 
 - **Run `player_589`, 18:38 - 19:05, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (`./start.sh C`)
