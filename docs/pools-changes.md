@@ -1034,3 +1034,8 @@ and (c) bank 0's open cells still to do.
 - **Open (a difference, lab only):** a memorized-spell write reads back moved: ours' member keeps the list sorted with
   the empty slots first (Curse's camp sort), so 23 written at 0x1E reads back at 0xAA; the original's window writes the
   slot as it is. No Pools script is known to write a spell slot; left until one does (known-differences.md).
+
+**7.5 A combat note (Combat 227, board 2026-12-25 02:30):** Pools' arena builder draws door corners as Death Knights'
+original does (*code*: Talonius' Pools combatst.pas FillCornerNorthWest / FillCornerNorthEast, read only; Death
+Knights' seen in memory by Combat 227): content/pools/game.json now sets `arena_door_corners` (main chat 302), inert
+until Pools' fights run.

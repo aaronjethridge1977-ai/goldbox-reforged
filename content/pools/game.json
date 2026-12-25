@@ -6,5 +6,7 @@
 	"year": 1991,
 	"lab_only": true,
 	"folder": "Pools of Darkness",
-	"marker": "VACE.EXE"
+	"marker": "VACE.EXE",
+	"arena_door_corners": true,
+	"_arena_door_corners": "Combat 227's note (board 2026-12-25 02:30; Talonius' Pools combatst.pas FillCornerNorthWest / FillCornerNorthEast, read only): Pools' arena builder draws door corners as Death Knights' original does (a west door's NW corner tile 0 over open edges, a north square's east door tile 7); set by main chat 302 for when Pools' fights start (Battlefield)."
 }
