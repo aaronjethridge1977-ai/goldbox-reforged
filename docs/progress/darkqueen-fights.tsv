@@ -148,3 +148,13 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-25T06:45:10	player_611	darkqueen	set	tof-t21-dragonloft		1.0	2	won	50.0	hand		
 2026-12-25T07:39:29	player_614	darkqueen	set	tof-l3-t27			1	won	12.0	hand		
 2026-12-25T07:43:50	player_614	darkqueen	set	tof-l3-t27w2			1	lost	8.0	hand		
+2026-12-25T07:52:11	player_615	darkqueen	set	tof-l3-t27	ench sivak x3, ench traag x5, ench bozak x2, bozak x1, ench kapak x1; iron golem x3, fire giant x4, ettin x3, fire gnt shaman x3	1.1	2	skipped	6.0	edit		both waves by live edit (runs/player_615 killearly.py, killlive.py); game gave 12504 + 11129 XP each; PR 1.1 spells in full, 0.2 weapons only
+2026-12-25T07:58:42	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x3, FIRE MINION x2, FIRESHADOW x3		1	handback	2.4	auto	17	
+2026-12-25T08:03:49	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x3, FIRESHADOW x2		1	won	5.0	auto	36	
+2026-12-25T08:08:04	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x3, FIRESHADOW x3		1	handback	3.4	auto	24	
+2026-12-25T08:12:03	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRESHADOW x2		1	handback	2.5	auto	21	
+2026-12-25T08:13:19	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRESHADOW x1		1	won	1.2	auto	7	
+2026-12-25T08:21:18	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x3, FIRESHADOW x3		1	handback	6.3	auto	50	
+2026-12-25T08:24:24	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRESHADOW x2		1	handback	3.0	auto	24	
+2026-12-25T08:24:43	player_615	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRESHADOW x2		1	handback	0.3	auto	4	
+2026-12-25T08:25:03	player_615	darkqueen	wander	block 17	FIRESHADOW x1		1	won	0.3	auto	1	

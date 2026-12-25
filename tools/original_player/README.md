@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 614 (2026-12-25): T27 passed by live edit (both waves, card 17); three wanderers at the shrine door; fight 28 next
+
+- **Run `player_615`, 07:46 - 08:26, unattended.** DOSBox :96 **pid 2833336** (2825213 replaced by `./start.sh A`). Run
+  folder `runs/player_615/` (`killearly.py` 599's copy, `killlive.py` marks only foes alive, `kill1.log`, `kill2.log`).
+- **T27's PR** (`dqrace.py pr`, slot A): wave 1 2.4 with spells in full, 0.6 weapons only; wave 2 3.3 / 0.7; **both
+  waves together (no camp between) 1.1 / 0.2**; the tool lets spells hurt MR 40-80 foes in full (7.9): under 1.0, one
+  loss had: **passed by live edit** (Lead 07:46). Door: **20,0** (from 19,1 east is 'LAVA BLOCKS SEAL THEM OFF'; the way
+  in is S from 20,0 or 21,0). Slot B `tof615_t27door` (20,0 E), copied to `.lab/for-jeremy/darkqueen-t27/`.
+- **Wave 1:** killearly marked all 12 (18 s after the step); AXEL GUARD, CONTINUE? NO: **WON, 12,504 XP each** (the game).
+  **Wave 2:** the dead records stay in memory, so killearly re-marks them and stops: `killlive.py` skips status 6. It
+  marked 11; the 3 other giants loaded over dead records and showed DEAD too: **WON, 11,129 XP each**. The 2 fire
+  giant mages of 613's wave 2 weren't on this field. Coins only. The gnome warriors are back (alive, potions after
+  each fight). Text: the giants go through the portal, 'THE LAST BRICK IS LIFTED IN PLACE BEHIND THEM'. Slot C `tof615_t27done`.
+- **To the shrine:** the route from 20,1 crosses the flaming wall at 24,3 S (1-12 each, no Resist Fire; YES). At
+  21,6: FIX and REST both interrupted ('CREATURES OF FLAME ERUPT FROM THE LAVA FLOOR'), again REST at 18,4: three
+  wanderers (fire elementals, minions, fireshadows), all won by `dqf auto` (7,620 + 6,636 + 6,636 XP). Green fire on BOO
+  and gnomes; cleared. Slot D `tof615_shrinedoor` (21,6 W, before), **slot E `tof615_l3_184` (18,4 W; SIR 120, BOO 82,
+  MOONSHINE 38, GRUNSCHKA 121; some MMs and cures spent): the next run's start.**
+- **Fight 28 PR:** 3.9 spells in full, 0.8 weapons only; its HP is mostly traags and baaz (resisted 10-22%): over 1.0, by
+  hand. Fights 29: 3.1 / 0.8; **30: 0.3 / 0.0** (one try, then the edit); 31: 1.0 / 0.2.
+- No difference from the original; no code change.
+
 ## Player 613 (2026-12-25): T27 (L3 event 1) found on the walk; wave 1 won, wave 2 lost; reloaded slot A
 
 - **Run `player_614`, 07:19 - 07:46, unattended.** DOSBox :96 **pid 2825213**. Run folder `runs/player_614/` (`plan_t27.md`;

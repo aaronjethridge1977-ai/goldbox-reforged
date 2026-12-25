@@ -308,3 +308,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T07:39:29-05:00	player_614	darkqueen	won	tof-l3	T27 draconian guards (event 1, 21,1), try 1, AXEL at 0 (unconscious), 2 gnome NPCs died	13
 2026-12-25T07:43:49-05:00	player_614	darkqueen	lost	tof-l3	T27 event 1 (21,1) try 1: wave 1 (12 draconians) won, wave 2 (3 iron golems, 4 fire giants, 3 ettins, 3 shamans, 2 mages) at once, no rest: lost	13
 2026-12-25T07:43:50-05:00	player_614	darkqueen	reload	tof-l3	slot A tof613_l3 (16,1)	13
+2026-12-25T07:47:29-05:00	player_615	darkqueen	start	tof-l3-t27	run player_615, pass by live edit (PR under 1.0)	13
+2026-12-25T07:52:11-05:00	player_615	darkqueen	edit	tof-l3-t27	both waves passed by live edit (card 17, PR under 1.0 with MR, one loss); 12504+11129 XP each by the game; slot C tof615_t27done	13
+2026-12-25T07:52:11-05:00	player_615	darkqueen	done	tof-l3-t27		13
+2026-12-25T07:52:19-05:00	player_615	darkqueen	start	tof-l3-shrine		13
+2026-12-25T08:03:54-05:00	player_615	darkqueen	wander	tof-l3	rest interrupted at 21,6: 3 fire elementals, 2 fire minions, 3 fireshadows; won by auto, 7620 XP	13
+2026-12-25T08:13:23-05:00	player_615	darkqueen	wander	tof-l3	FIX interrupted at 21,6: fire elemental, 3 fire minions, 3 fireshadows; won (auto + 2 hand turns), 6636 XP	13
+2026-12-25T08:25:09-05:00	player_615	darkqueen	wander	tof-l3	REST interrupted at 18,4: fire elemental, 3 minions, 3 fireshadows; won by auto, 6636 XP	13
