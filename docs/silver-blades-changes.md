@@ -1926,6 +1926,29 @@ fails (the ceiling's damage), EVIL LAUGHTER..., then VIEW TAKE POOL EXIT; TAKE l
 DARTS (`wt1.png`): **equal but the dice** (*seen*). Before, ours' treasure page had nothing to take. Game state;
 main path (Jeremy's Dungeon).
 
+## 53. The Mines' level 9: the barrier's guards, the guards' block, a gem stockpile, the umber hulks (main chat 302, 2026-12-25)
+
+Lab `data/c302/st302/` (`l9b.txt`, `l9h.txt`, `way9b.sh`, `op/` the original's frames; `keys9b.txt`, `ours9b/` ours,
+`cmpdir.txt`). The original on olab (:91) from save G to level 9 by chat 301's way (`st301/way51.sh`), then `ev52.py`
+cases (BLK=51, 0x4C05 = 0: level 9; GEO2 block 49's squares by the event byte): event 2 at 3,0 from 3,1 facing N
+(0x4C70 = 0, 0x4C7B = 0), event 9 at 13,1 from 12,1 facing E, event 4 at 11,0 from 12,0 facing W (0x4C7C = 0), event 11
+at 7,2 from 8,2 facing W. Ours by chat 301's keys to level 9 (`st301/keys51.txt` through `l9e1`) with the same cases.
+**Equal** (*seen*; 15 frames compared, 4 flagged: ours' mini-map beside the view and the sprite's animation frame at
+the shot; every text row and menu the same):
+- Event 2 (ECL2.51 0x8872): YOU CAN SEE A GROUP OF MONSTERS GUARDING THE MINE SHAFT. with TALK CHARGE FLEE ADVANCE;
+  TALK: 'WHO ARE YOU?', THE LEAD MONSTER ASKS. with TELL TRUTH LIE ATTACK FLEE; FLEE: YOU RUN UNTIL YOU LOOSE THEM. at
+  10,0 facing E. ADVANCE: one square north, TALK ATTACK FLEE; FLEE the same run to 10,0.
+- Event 9 (the guards' block, 0x8AE6 -> 0x9804): THE MINE AHEAD IS BLOCKED BY A GROUP OF MONSTER GUARDS. with ATTACK
+  FLEE WAIT; FLEE: YOU RUN AWAY. and a PRESS, the party one square back.
+- Event 4 (a gem stockpile, 0x8B55 -> 0x8FFC): the page with the one-word menu shown as PRESS <ENTER>/<RETURN> TO
+  CONTINUE, then EACH CHARACTER RECEIVES ... EXPERIENCE POINTS. THE PARTY HAS FOUND TREASURE! (the original 129 gems,
+  5,375 each; ours 107, 4,458: the dice, 250 a gem shared by six), VIEW TAKE POOL SHARE EXIT, TAKE's coin list (GEMS
+  n), EXIT's THERE IS STILL TREASURE LEFT. ... YES NO, NO back to the walk.
+- Event 11 (the umber hulks, 0x8BDC -> 0x9525): PART OF THE WALL COLLAPSES IN AND A GROUP OF UMBER HULKS SURGE THROUGH
+  THE OPENING., then THEY ATTACK! and the fight (the fight itself is Combat's).
+Not taken: TELL TRUTH and LIE (both to the same fight, 0x8977) and the barrier item's page after it (0x8992); events
+18, 21, 22, 25, 30, 33, 43 (the same routines on other squares); level 10's.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
