@@ -113,6 +113,7 @@ var pic_loaded := -1
 var figure_kept := false          # Curse: the figure at distance 0 stays a figure (main's DELAY end too)
 var sprite_starts := 0           # SPRITE_STARTs run so far (main: a figure started after a fight stays)
 var sprite_started := false       # a SPRITE_START ran: main closes the AREA map (taken and cleared by main)
+var hostile_dirs := 0             # SPRITE_START's fourth operand (Death Knights, Pools: the ways the foes come from; kept to the next START)
 var figure_head_shown := -1      # the head the last figure drew as its picture (Curse's rule in _arrived)
 var sprite_hidden := false
 ## Monsters loaded for the next COMBAT: [[monster id, count, picture id], ...].
@@ -2717,6 +2718,10 @@ func _exec(ins: Dictionary) -> void:
 			# Pools (ecl.json rule "sprite_3d_only"; Talonius' Pools eclmenu.pas DisplayMonster, read only): no figure
 			# for sprite 255 and the picture only in the 3D view; with the view off, nothing drawn (Death Knights,
 			# Combat Chat 210, DOSBox: ECL1.16's THE BATTLE IS JOINED. over PICTURE 112, cap/b9).
+			# Combat 225: the fourth operand, the foes' ways, is set before the figure (Talonius' Pools eclvm.pas
+			# EclSetupMonster, read only).
+			if a.size() > 3 and EclScript.rule("hostile_directions"):
+				hostile_dirs = _value(a[3])
 			if EclScript.rule("sprite_3d_only") and read_byte(VIEW_3D) == 0:
 				write_byte(APPROACH_MAX, _value(a[1]))
 				return

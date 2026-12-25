@@ -94,6 +94,54 @@ static func encounter_distance(field: Battlefield, px: int, py: int, facing: int
 ## 0x3F685 leaves it out; the slot it took stays used, the slot table DS:0x43CC).
 func place_team(count: int, facing: int, anchor: Vector2i, is_party: bool,
 		sizes: Array = [], down: Array = [], unheld: Array = []) -> Array[Vector2i]:
+	var free := _free_slots(facing)
+	var half := (count - down.size() + 1) / 2
+	var out: Array[Vector2i] = []
+	for i in count:
+		out.append(_place_one(facing, anchor, is_party, half, free,
+			int(sizes[i]) if i < sizes.size() else 1, not i in down and not i in unheld))
+	return out
+
+
+## Death Knights (ecl.json rule "hostile_directions"; Combat 225): SPRITE_START's fourth operand is a set of map
+## facings (bit 0 N, 1 E, 2 S, 3 W) the foes come from. Each foe in turn takes the next set bit after the last one
+## (the turn starts at N, so the first foe takes the first set bit after N), and its team is anchored `distance`
+## squares that way, 1 when the distance is 0 and the way isn't the party's facing; it faces the party. The first line
+## of each holds count / (2 x the number of ways), rounded up; a way's slot grid starts afresh each time the way
+## changes (a foe's cell is still refused while another stands there). Talonius' Pools combatst.pas PlaceAllCreatures
+## and its PrepareCombatOccupancy, eclvm.pas EclSetupMonster, read only; DOSBox lab combat224 f/d40, e21-e23 (the
+## bazaar's three blue dragons: ECL1.32 0x899C START 2, 1, 255, 11: one N on the party's square, two E and W).
+## Returns the cells; `spread_facing` gets each foe's map facing toward the party.
+var spread_facing: Array[int] = []
+
+func place_spread(count: int, ways: int, party_facing: int, distance: int, sizes: Array = [],
+		unheld: Array = []) -> Array[Vector2i]:
+	var n := 0
+	for b in 4:
+		if (ways & (1 << b)) != 0:
+			n += 1
+	var half := (count + n * 2 - 1) / (n * 2)
+	var out: Array[Vector2i] = []
+	spread_facing.clear()
+	var turn := 0
+	var last := -1
+	var free := []
+	for i in count:
+		turn = (turn + 1) & 3
+		while (ways & (1 << turn)) == 0:
+			turn = (turn + 1) & 3
+		var team_facing := (turn + 2) % 4
+		if turn != last:
+			last = turn
+			free = _free_slots(team_facing)
+		var d := 1 if distance == 0 and turn != party_facing else distance
+		out.append(_place_one(team_facing, SQUARE_STEP[turn] * d, false, half, free,
+			int(sizes[i]) if i < sizes.size() else 1, not i in unheld))
+		spread_facing.append(team_facing)
+	return out
+
+
+func _free_slots(facing: int) -> Array:
 	var free := []
 	for t in 4:
 		var span: Array = SLOT_SPAN[4 if t == 1 else facing]
@@ -102,12 +150,7 @@ func place_team(count: int, facing: int, anchor: Vector2i, is_party: bool,
 			for col in range(span[row][0], span[row][1] + 1):
 				slots[Vector2i(col, row)] = true
 		free.append(slots)
-	var half := (count - down.size() + 1) / 2
-	var out: Array[Vector2i] = []
-	for i in count:
-		out.append(_place_one(facing, anchor, is_party, half, free,
-			int(sizes[i]) if i < sizes.size() else 1, not i in down and not i in unheld))
-	return out
+	return free
 
 
 func _place_one(facing: int, anchor: Vector2i, is_party: bool, half: int, free: Array,

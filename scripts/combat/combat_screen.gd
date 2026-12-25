@@ -1026,14 +1026,22 @@ func _place() -> void:
 	for k in mon_list.size():
 		if (mon_list[k] as PartyMember).status == Combat.reserve_status() and (mon_list[k] as PartyMember).is_monster:
 			reserve.append(k)
-	var mon_cells := placer.place_team(mon_list.size(), (_facing + 2) % 4, ahead, false, mon_sizes, [], reserve)
+	var mon_cells: Array[Vector2i]
+	var foe_dirs: Array = []
+	if (hostile_dirs & 0xF) != 0 and EclScript.rule("hostile_directions"):
+		# Death Knights: the foes come from SPRITE_START's ways in turn (Placement.place_spread).
+		mon_cells = placer.place_spread(mon_list.size(), hostile_dirs & 0xF, _facing, _distance, mon_sizes, reserve)
+		foe_dirs = placer.spread_facing.map(func(f): return Placement.FACING_TO_DIR[f])
+	else:
+		mon_cells = placer.place_team(mon_list.size(), (_facing + 2) % 4, ahead, false, mon_sizes, [], reserve)
 	for m in _party:
 		var t := turned.find(m)
 		var cell: Vector2i = mon_cells[t] if t >= 0 else party_cells[home.find(m)]
 		if cell.x < 0:
 			continue
 		var fig := {"who": m, "team": 1 if t >= 0 else 0, "cell": cell,
-			"icon": _art.character_icon(m), "dir": (party_dir + 4) % 8 if t >= 0 else party_dir, "pic": -1}
+			"icon": _art.character_icon(m), "dir": (foe_dirs[t] if t < foe_dirs.size() else (party_dir + 4) % 8) if t >= 0 \
+				else party_dir, "pic": -1}
 		var np := _npc_pic(m)
 		if not np.is_empty():
 			fig.icon = _art.monster_icon(np[0], np[1])
@@ -1068,8 +1076,9 @@ func _place() -> void:
 			continue
 		var icon: Variant = _art.character_icon(foes[i]) if foe_pictures[i] < 0 \
 			else _art.monster_icon(_mon_file, foe_pictures[i])
+		var k2 := turned.size() + i
 		creatures.append({"who": foes[i], "team": 1, "cell": cell,
-			"icon": icon, "dir": (party_dir + 4) % 8, "pic": foe_pictures[i]})
+			"icon": icon, "dir": foe_dirs[k2] if k2 < foe_dirs.size() else (party_dir + 4) % 8, "pic": foe_pictures[i]})
 	creatures.sort_custom(func(a, b): return _monsters.find(a.who) < _monsters.find(b.who))
 	_combatants.append_array(creatures)
 
@@ -1085,6 +1094,9 @@ static func _turned(m: PartyMember) -> bool:
 ## Set by main before open_event for a duel (CALL 0x8000 / 0x8001): the whole party, of whom only
 ## the duellist fights (Combat.aside).
 var duel_party: Array[PartyMember] = []
+## Set by main before open_event: the last SPRITE_START's fourth operand, the ways the foes come from (Death Knights;
+## Placement.place_spread). Kept by the VM until the next SPRITE_START, as the original's.
+var hostile_dirs := 0
 
 
 func _start_fight(seed_value: int = 0, copy_party: bool = true) -> void:
