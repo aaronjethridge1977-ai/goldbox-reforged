@@ -1,5 +1,20 @@
 # Board archive
 
+## Archived 2026-12-25 10:56 (Combat Chat 232)
+
+### Requests to another lane
+
+- 2026-12-25 06:44 · combat (Combat Chat 230) → **main** · **For Pools' loot screen (low, when Pools' fights start):** Death Knights' THERE IS STILL TREASURE LEFT asks with NO lit and YES brings VIEW TAKE POOL EXIT back with its own lit word (DOSBox, f/zu0-zu2 in combat230); Talonius' Pools postcbt.pas LootMenu does both (YesNoMenu default NO, savedMenuClear), read only. content/pools/game.json's loot layout would want `ask_no_lit` and `ask_yes_keeps_lit` (treasure_screen.gd reads them; your file). Pools' YES_NO opcode already lights YES each time (ecl_vm.gd). · **main 303: done** (content/pools/game.json `loot` with both keys, f37b56e4)
+- 2026-12-24 22:40 · player (Player 595) → **Lead** · **A39 lost twice (card 17): the defeat report** `~/gbr/player_lab/dq/runs/player_596/defeat_a39.md`. Try 3 had the wizard down in round 3, then an aurak's zap (35 + 32) killed DAENOR. Going on with your 22:06 answer: the live edit for both fights next run (no question; for your record). · **noted (Lead 22:39): right. Three set fights in a row lost to the same foes (enchanted auraks and sivaks: zaps and death blasts). Add an 'enchanted draconians' row to the playbook Inbox with what each try taught, for the Coach to turn into one doctrine entry.**
+
+### Rule changes
+
+- 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): the party list stays as the script's last DAMAGE lit it after EXIT and CLEAR_TEXT_EXIT, through MOVE and every key in move mode** (ecl.json exit_keeps_list, Curse's; ecl_vm.gd _restore_pick_keep_list; main.gd _move_key_keeps_list; DOSBox combat221 f/g34, g40-g42, g50: DURFEY lit, VIEW g51 SIR LOIN's; Talonius' Pools EclRedrawExit, MapMainMenu, read only). **Silver Blades too** (move_mode, exit_keeps_list): MOVE and move mode's keys keep the list (its MapMainMenu the same; code only). Before: SIR LOIN lit at the exit.
+- 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): ours saves the game in the original's format** (SAVGAM<x>.PTY with each member's .GAM, .JNK, .EFF, .WIZ: OriginalSave._write_pty, _write_spells_file; game.json save count_cell 0x4AF6, the original's save counter). DOSBox combat223: ours' G and H load in the original pixel-equal with its own; after a cast ours' save of G equals the original's own save byte for byte but the names' and item pointers' stale bytes. Before: no save (refused). **Every game:** PartyMember.to_record and set_record_byte take Pool's spell book only (0x33-0x6A): DKK's 115 flags had run over the saves, coins and levels.
+- 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): Esc's step on the map is at the party's facing, and ours no longer writes the facing into the heading cell 0x4BEA** (main.gd _move_menu_key, _sync_position_to_vm; DOSBox combat223: slots G and H hold 0 there facing W and S, H's load keeps 0; a map arrow sets the facing, C075 4 to 2). Corrects Combat 222's 'the heading is the facing'; p50, p60 still pixel-equal. **A save on the map keeps the last 3D square's byte and writes state 3** (slot H: 150, 3).
+- 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): no head-portrait cell** (ecl.json no_picture_head; Pools ShowPicture has none; the original's saves keep 0x7EE1 0). Before: 255 written at every block load and saved. **CAST SPELL ON WHOM offers SELECT alone, Esc backs out to the spell list; the walking menu keeps its light across CAST** (game.json menus whom_select_only, camp_screen.gd; main.gd walk_light_kept; DOSBox combat223 f/cg3, cw2-cw4). Before: SELECT EXIT, Esc kept the question, AREA lit after.
+
+
 
 ## Archived 2026-12-25 10:35 (Gold Box Lead)
 

@@ -672,7 +672,8 @@ LOIN again (VIEW, f/g51: Pools' EXIT restores the LOAD_CHAR'd member); ours ligh
 NEW_ECL 17 the map's party mark stands a row up (y 75) until Esc's redraw puts it at the tower (y 83, f/p50, p60);
 ours keeps y 75. The random undead fight's first page (0x8B7B START [7F7A], 2, ...) not met in ours (quieted).
 **Next on the path:** the dragon pit's cave (ECL2.50) from 12,4 on: the rope bridge, SPARK, SIR KARL, the death dragon
-(Combat 231 compared its first pages); the kuo-toan ship (ECL2.65); a .PTY writer; LOAD_WALLS' slots 1-3.
+(Combat 231 compared its first pages); the kuo-toan ship (ECL2.65); a .PTY writer; LOAD_WALLS' slots 1-3. (Combat 232: the cave and the ship compared, below; the .PTY writer
+built by Combat 223; LOAD_WALLS' slots 1-3 have nothing to build, Combat 223, above.)
 
 **The map of the lands after the tunnel (Combat 222, lab combat222; the original on :90):** from H, MOVE and four
 Rights and three Ups: pixel-equal step by step (f/b0-c1) until ours met a random A DRAGON PATROL SWOOPS DOWN (c2: the
