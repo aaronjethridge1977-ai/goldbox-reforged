@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 611 (2026-12-25): healed after T21; T22 gate and T23 rune set aside (no thief, no Detect Invisibility); T24 next
+
+- **Run `player_612`, 06:47 - 07:06, unattended.** DOSBox :96 **pid 2678740**. Run folder `runs/player_612/`.
+- **Heal:** FIX then REST in the loft (L2 11,2; no wanderer, no walk through the flaming walls). Slot H `tof612_rested`.
+- **ELIXIR OF YOUTH (id 248) to BAND by `dqitem give`** (BAND, BOO, GRUNSCHKA had 15 of 16 items, so TAKE's failure in
+  611 wasn't a full pack; card 20). Slot J `tof612_elixir`. LUNA is 309 years old, MOONSHINE 313 (VIEW).
+- **T22 the gate, L2 14,0 with SEARCH on** (*code*, ECL 42 A0BB-A367; event 105 sets [00BD] 3, 9FF2 picks the shaft by y:
+  0 the grate, 2 the rune): 'SEARCH FOR A RELEASE LEVER?' rolls RANDOM 255 under each member's [053E] (a thief skill);
+  nobody spotted it in 8 tries (reloads of F, with turns and steps between); **every miss gives 'A ROAR OF WINGS' =
+  fight 46 (ids 46 + 45, two dragons)**. Then climb ([0542]) and pick the lock ([053D]); a fall sets [00A1] bit 8.
+- **T23 the rune, 14,2:** found only by a member with **effect 24** (Sees Invisible, Pools' numbering: Detect
+  Invisibility) or after that fall; command: RANDOM 35 under [0557]. **Both mages are WHITE MAGEs**; the party's one
+  Detect Invisibility is on a RED MU SCROLL (SIR's, traded to LUNA; Read Magic cast: SCRIBE still doesn't list it).
+- [00A6] (bit 1 gate, bit 2 rune) is read only by L2's own texts (b42's four lines): both skipped as optional; XP 10 +
+  200 (levels waiting). **Slot G `tof612_t24ready`** (L2 14,1 E, full HP and spells; LUNA 4 MMs + Read Magic queued, learnt).
+- **T24 Dahmia (event 5 at 1,2, code 9494):** CHARGE / SHOUT / GIVE FOOD / LEAVE: SHOUT (or food), a name, UNLOCK YES,
+  'MENTION THIS?' YES and **ELEA** (9CFB), then the bed: FOLLOW YES -> outside, the siege port: level 3 at 16,1.
+- No difference from the original; no code change.
+
 ## Player 610 (2026-12-25): T21 won, the dragonloft (fight 26), try 2, nobody dead
 
 - **Run `player_611`, 06:06 - 06:46, unattended.** DOSBox :96 **pid 2582306**. Run folder `runs/player_611/` (`try1.txt` the
