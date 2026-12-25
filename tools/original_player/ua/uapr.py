@@ -15,8 +15,11 @@ What goes in (each side's rows are written to $UA_LAB/runs/<run>/pr/, party.json
   THAC0, attacks (+75 / 2 of +77 d +79 + 81, and a second form at +76 / +78 / +80 / +82 when set), level, class levels
   and spells. A class-built monster (AC 10 and 1D2 in the file: Sir Dutiocs, the road guards) fights with its items:
   its row is flagged, rate it from its panel instead (uafight list).
-Not counted (UA's not mapped yet): special attacks and defences (poison, level drain, immunities: no weapon-plus or
-spell immunity is applied), TURN UNDEAD (UA's table not read: no cleric turns), breath. The rating reads as dqrace's:
+Coach 47: the specials go in (uamon's effect ids, the Gold Box numbering dqrace already reads): poison (64, 86: the
+save-or-die chance a hit), level drain (101, 102), breath (84 85 90 91 96), immunities and halving (weapons without a
+plus / under +2 / +3, fire, cold, electricity: dqmon's IMMUNE / HALF), the undead level (sleep, hold, charm do
+nothing). Flagged only, their damage not counted: a petrifying gaze or touch (58, 65), the ghoul's paralysis (224), the
+hell hound's breath (223). Not counted: TURN UNDEAD (UA's table not read: no cleric turns). The rating reads as dqrace's:
 (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk.
 Settings: uacore.py (UA_ROOT, UA_LAB).
 """
@@ -29,6 +32,10 @@ import uacore as u
 import uasheet, uamon
 
 PRE = uasheet.PRE
+
+
+UA_SEVERE = {58: 'petrifying gaze', 65: 'petrifying touch', 224: 'paralysing touch?', 223: 'fire breath?'}
+UA_LETHAL = {58, 65, 223}
 
 
 def party_rows(d):
@@ -52,7 +59,8 @@ def monster_row(r):
 	at = [(r[n + 75] / 2, r[n + 77], r[n + 79], s8(r[n + 81])), (r[n + 76] / 2, r[n + 78], r[n + 80], s8(r[n + 82]))]
 	built = f['ac'] == 10 and (f['dice'], f['sides']) == (1, 2)
 	return dict(name=f['name'], hp=f['hp'], ac=f['ac'], thac0=f['thac0'], hd=f['level'], levels=list(f['lv'].values()),
-		cls=(next(iter(f['lv'])) if f['lv'] else None), spells=f['spells'], undead=0, immune=[], effects=[],
+		cls=(next(iter(f['lv'])) if f['lv'] else None), spells=f['spells'], undead=f['undead'], immune=f['immune'],
+		half=f['half'], effects=f['effects'], xp=f['xp'],
 		attacks=[dict(n=a[0], dice='%dd%d%s' % (a[1], a[2], ('%+d' % a[3]) if a[3] else ''), avg=a[1] * (a[2] + 1) / 2 + a[3])
 			for a in at if a[0] and a[1] and a[2]], class_built=built)
 
@@ -60,6 +68,9 @@ def monster_row(r):
 def main(a):
 	if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
 	import dqrace
+	# UA's lethal and disabling specials dqrace's lists lack (flagged in its threats; their damage not counted):
+	for k, w in UA_SEVERE.items(): dqrace.SEVERE.setdefault(k, w)
+	dqrace.LETHAL |= UA_LETHAL
 	opts, pos, i = [], [], 0
 	while i < len(a):
 		x = a[i]
@@ -75,8 +86,10 @@ def main(a):
 	pj = os.path.join(run, 'party.json'); json.dump(party, open(pj, 'w'), indent=1)
 	lib, over = uamon.library(); margs = []; built = []; allies = []
 
+	rows = []
+
 	def add(k, cnt):
-		row = monster_row(lib[k]); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
+		row = monster_row(lib[k]); rows.append(row); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
 		margs.append('%sx%d' % (f, cnt))
 		if row['class_built']: built.append(row['name'])
 	for x in pos[1:]:
@@ -97,8 +110,15 @@ def main(a):
 		('; left out: ' + ', '.join(left)) if left else ''))
 	if allies: print('uapr: on the party\'s side (the event\'s friendly groups; not counted for us): ' + ', '.join(allies))
 	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
-	print('uapr: not counted: poison, drain, immunities, breath, TURN UNDEAD (UA\'s tables not read)')
-	return dqrace.cmd_pr([pj] + margs + opts)
+	print('uapr: not counted: TURN UNDEAD (UA\'s table not read); stone (gaze, touch) and the hell hound\'s breath flagged only')
+	rc = dqrace.cmd_pr([pj] + margs + opts)
+	for m in rows:
+		le, di = dqrace.threats(m, 'lethal'), dqrace.threats(m, 'disable')
+		im = ', '.join(m['immune'] + ['half from ' + h for h in m['half']])
+		if le or di or im or m['undead']:
+			print('THREATS %s: lethal: %s; disabling: %s%s%s' % (m['name'], ', '.join(le) or '-', ', '.join(di) or '-',
+				('; immune: ' + im) if im else '', ('; undead %d (sleep, hold, charm do nothing)' % m['undead']) if m['undead'] else ''))
+	return rc
 
 
 if __name__ == '__main__':
