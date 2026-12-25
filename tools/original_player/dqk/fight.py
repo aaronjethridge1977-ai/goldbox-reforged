@@ -49,7 +49,8 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
   fight.py auto [--quick] [--fb N] [--heal F] [--stop F] [--max S] [--log FILE] [--area TEXT] [--no-record] [--keep]
                                 a wandering fight to its end with no model turns (Coach 41; card 19): fighters on the
                                 nearest foe (walking in round walls met), mages FIREBALL on N (3) foes clear of the
-                                party else MAGIC MISSILE, clerics cure a member under F (1/3) in reach. Exit 0 won
+                                party else MAGIC MISSILE (in memory, on one of the 4 nearest foes it can aim at, else
+                                ABORT SPELL YES and the weapon), clerics cure a member under F (1/3) in reach. Exit 0 won
                                 (CONTINUE BATTLE? NO unless a member is DYING, or --keep), 8 HAND BACK (a member under
                                 --stop (1/4), down, dead, drained, a new effect, a text: HELD, PARALYZED...), 3 a prompt
                                 or STALLED, 4 timeout (--max, 1200 s), 2 not in a fight. --quick: the game's QUICK for
@@ -106,7 +107,7 @@ STATUS = {0: 'OKAY (seen)', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCO
 	7: 'STONED', 8: 'GONE'}
 # effect ids named so far (seen: cast in a lab fight, the id that `status` showed appear). The party's entries with
 # duration 0 and strength 255 (95, 147, 150, 200 at L42's door) are standing ones, not the door's buffs: unnamed.
-EFFECTS = {8: 'PROTECTION FROM EVIL', 172: 'DISEASED', 215: 'DISEASED (2)'}	# Coach 37: BAND's PFE on SIR: id 8, duration 42, strength 14; Coach 41: a mummy's hit, 'BAND AIDA / IS DISEASED': 172 (dur 43200, str 191) and 215 (dur 14400)
+EFFECTS = {8: 'PROTECTION FROM EVIL', 172: 'DISEASED', 215: 'DISEASED (2)', 196: 'TURNING TO GREEN FIRE (a fireshadow\'s IMMOLATES)'}	# Coach 42: 196 'BAND AIDA / IS TURNING TO / GREEN FIRE!' (coach3 t4); Coach 37: BAND's PFE on SIR: id 8, duration 42, strength 14; Coach 41: a mummy's hit, 'BAND AIDA / IS DISEASED': 172 (dur 43200, str 191) and 215 (dur 14400)
 PARTY_SIDE = 0
 SIZE = {1: (1, 1), 2: (1, 2), 3: (2, 1), 4: (2, 2)}
 PANEL = (176, 0, 320, 176)	# the right panel: who acts (y 8-56), the turn's text (y 80+)
@@ -393,6 +394,8 @@ def cmd_aim(m, a):
 	if (x, y) != dest:
 		print('fight.py aim: the cursor is at %d,%d, not %d,%d' % (x, y, dest[0], dest[1])); return 6
 	t, bar = screen(); panel = lines(t, 0, 48)
+	if who and (not panel or not panel[0].startswith(who.name[:12])):	# the panel drawn late: read it once more (Coach 42:
+		time.sleep(0.8); t, bar = screen(); panel = lines(t, 0, 48)	# a MAGIC MISSILE's aim read blank, the weapon's then showed the foe)
 	rng = ' '.join(s for s in lines(t, 176) if 'RANGE' in s)
 	print('cursor %d,%d (from %d,%d%s): %s | %s' % (x, y, cx, cy, '; %s at %d,%d' % (ME.name, ME.x, ME.y) if ME else '',
 		' / '.join(panel) or '(nothing)', bar))
@@ -646,10 +649,41 @@ def end_turn():
 
 
 def back_to_menu():
-	for k in range(4):
-		if 'AIM USE' in screen()[1]: return True
+	for k in range(5):
+		bar = screen()[1]
+		if 'AIM USE' in bar: return True
+		if 'ABORT SPELL' in bar: keys('y', 'wait=0.8'); continue	# EXIT on a spell's aim asks ABORT SPELL (Coach 42)
 		keys('e', 'wait=0.5')
 	return 'AIM USE' in screen()[1]
+
+
+def abort_spell():
+	"""Leave a spell's aim: EXIT until the game asks ABORT SPELL, YES (Coach 42: Players 568-601 stalled at that prompt);
+	True when the bar is the member menu again or the turn has passed on."""
+	for k in range(5):
+		bar = screen()[1]
+		if 'ABORT SPELL' in bar: keys('y', 'wait=0.8'); continue
+		if 'SPELL:' not in bar and 'CENTER' not in bar: return True	# the menu, or the next turn under way
+		keys('e', 'wait=0.5')
+	return 'SPELL:' not in screen()[1]
+
+
+def cast_on(m, me, spell, targets, n=4):
+	"""CAST SPELL and aim it at the first of TARGETS (nearest first) that gives TARGET; abort the spell when none does
+	(out of range or out of sight). The target taken, or None (the menu back: no ABORT SPELL left on screen)."""
+	AIMLOG.clear()
+	r, o = quiet(cmd_cast, m, [spell, '--no-watch'])
+	if r != 0: AIMLOG.append('CAST rc %d: %s' % (r, o.strip()[-100:])); back_to_menu(); return None
+	if 'SPELL:' not in screen()[1]: return None	# no aim asked here (a delayed spell): the watcher takes it
+	for f in targets[:n]:
+		r, o = quiet(cmd_aim, m, ['#%d' % f.id, '--no-watch'])
+		if r == 0: return f
+		AIMLOG.append('#%d rc %d: %s' % (f.id, r, ' | '.join(o.strip().splitlines()[-2:])[:160]))
+	abort_spell(); back_to_menu()
+	return None
+
+
+AIMLOG = []	# why each aim of the last cast_on failed (auto logs it)
 
 
 def blast(m, me, fb, r2=10, rng=10, keep=None):
@@ -743,13 +777,15 @@ def auto_turn(m, me, pend, fb, heal):
 				if 'SPELL:' in screen()[1]: return auto_spell(m, me, pend, fb)
 				return 'FIREBALL (delayed: aimed when it asks)', 0
 			back_to_menu()
-		if 'MAGIC MISSILE' in mem:
-			r, o = quiet(cmd_cast, m, ['MAGIC MISSILE', '#%d' % foe.id, '--no-watch'])
-			if r == 0: return 'MAGIC MISSILE on #%d %s' % (foe.id, foe.name), 0
-			back_to_menu()
+		why = 'no MAGIC MISSILE in memory'
+		if 'MAGIC MISSILE' in mem:	# the memorized list read first (cast ones are +128: not counted)
+			f = cast_on(m, me, 'MAGIC MISSILE', sorted(fs, key=lambda w: (reach(me, w), w.hp, w.id)))
+			if f: return 'MAGIC MISSILE on #%d %s' % (f.id, f.name), 0
+			if 'AIM USE' not in screen()[1]: return 'MAGIC MISSILE: no foe in range or sight (aborted; %s)' % ' ;; '.join(AIMLOG), 0
+			why = 'MAGIC MISSILE: no foe in range or sight (aborted; %s)' % ' ;; '.join(AIMLOG)
 		r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])	# a sling, a staff, a dagger in reach
-		if r == 0: return 'no attack spell: attacks #%d %s' % (foe.id, foe.name), 0
-		back_to_menu(); end_turn(); return 'GUARD (no attack spell, no foe in reach)', 0
+		if r == 0: return '%s: attacks #%d %s' % (why, foe.id, foe.name), 0
+		back_to_menu(); end_turn(); return 'GUARD (%s; no foe in weapon reach)' % why, 0
 	r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])
 	if r == 0: return 'attacks #%d %s' % (foe.id, foe.name), 0
 	back_to_menu()
@@ -768,11 +804,18 @@ def auto_spell(m, me, pend, fb):
 	global ME
 	ME = me
 	kind, who = pend.pop(me.name, ('?', None))
-	if any(x in screen()[1] for x in ('FIREBALL', 'ICE STORM', 'STINKING', 'CLOUD', 'METEOR', 'BLAST')): kind = 'area'
-	fs = alive_foes(combatants(m))
-	if kind == 'cure' and who:
-		r, o = quiet(cmd_aim, m, [who, '--no-watch'])
-		if r == 0: return 'aimed the cure on %s' % who, 0
+	bar = screen()[1]
+	if any(x in bar for x in ('FIREBALL', 'ICE STORM', 'STINKING', 'CLOUD', 'METEOR', 'BLAST')): kind = 'area'
+	if 'CURE' in bar or 'HEAL' in bar: kind = 'cure'	# never a foe (Coach 42: Player 573 a6, BOO's CURE CRITICAL WOUNDS healed a warlord)
+	cs = combatants(m); fs = alive_foes(cs)
+	if kind == 'cure':
+		ps = sorted((p for p in cs if p.side == PARTY_SIDE and p.size and p.status == 0 and reach(me, p) <= 1),
+			key=lambda p: p.hp / max(1, p.hpmax))
+		for t in ([who] if who else []) + ['#%d' % p.id for p in ps]:
+			r, o = quiet(cmd_aim, m, [t, '--no-watch'])
+			if r == 0: return 'aimed the cure on %s' % t, 0
+		abort_spell(); back_to_menu(); end_turn()
+		return 'the cure\'s aim: no member in reach (aborted, GUARD)', 0
 	if kind == 'area':
 		# never onto a foe among ours (Coach 41, coach3: a delayed FIREBALL asked its aim after the foes closed in;
 		# aimed at the nearest foe it hit five members, SIR 56 -> 26, LUNA 33 -> 3): a safe square with 2+ foes, else 1
@@ -797,11 +840,32 @@ def auto_spell(m, me, pend, fb):
 			if r == 0: return 'no 2-foe blast: aimed clear of the party at %d,%d (tried %s)' % (c + (', '.join(tried),)), 0
 		return 'no safe blast (%s): HAND BACK' % (', '.join(tried) or 'no square clear of the party'), 8
 	if fs and kind == '?':
-		f = min(fs, key=lambda w: (reach(me, w), w.hp))
-		r, o = quiet(cmd_aim, m, ['#%d' % f.id, '--no-watch'])
-		if r == 0: return 'aimed at #%d %s' % (f.id, f.name), 0
-	keys('e', 'wait=0.5')
-	return 'the spell\'s aim closed (no target)', 0
+		for f in sorted(fs, key=lambda w: (reach(me, w), w.hp))[:4]:
+			r, o = quiet(cmd_aim, m, ['#%d' % f.id, '--no-watch'])
+			if r == 0: return 'aimed at #%d %s' % (f.id, f.name), 0
+	abort_spell()
+	if 'AIM USE' in screen()[1]: end_turn()
+	return 'the spell\'s aim: no target (aborted)', 0
+
+
+BAD = re.compile(r'DRAINED|PARALYZ|IS HELD|HELPLESS|PETRIF|TURNS TO STONE|STONED|CHARMED|FEEBLEMIND')
+
+def text_victim(t, names):
+	"""The member a fight text hurts (BAD matched), or None."""
+	seg = [x.strip() for x in t.split(' / ')]
+	for i, x in enumerate(seg):
+		if not BAD.search(x): continue
+		if 'SLAYS HELPLESS' in x:	# 'X / SLAYS HELPLESS / Y': X struck the blow; only Y is the victim (Coach 42: 'AXEL
+			# GREASE / SLAYS HELPLESS / THENOL WARLORD' handed back 15 times in Players 570-601)
+			y = seg[i + 1] if i + 1 < len(seg) else ''
+			n = next((n for n in names if y.startswith(n)), None)
+			if n: return n
+			continue
+		if x.startswith('(HELPLESS)'): continue	# the panel's status word over a foe's name, not a message
+		for y in ([seg[i - 1]] if i else []) + [x]:
+			n = next((n for n in names if y.startswith(n)), None)
+			if n: return n
+	return None
 
 
 CARRY_ON = {172, 215}	# effects auto fights on with (DISEASED: a mummy's; cure it after), reported at the end
@@ -836,16 +900,7 @@ def cmd_auto(m, a):
 	# SIR LOIN WITH ONE CRUEL BLOW: 123 -> 0 in one foe turn; BAND GETS DRAINED twice)
 	# the victim is the segment before the words ('BAND AIDA / GETS DRAINED'), or after 'SLAYS HELPLESS' (coach3 a6: 'AXEL
 	# GREASE / ATTACKS / UMBER HULK / ... / IS KILLED' is the hulk's death); deaths themselves come from the status
-	BAD = re.compile(r'DRAINED|PARALYZ|IS HELD|HELPLESS|PETRIF|TURNS TO STONE|STONED|CHARMED|FEEBLEMIND')
-
-	def victim(t):
-		seg = [x.strip() for x in t.split(' / ')]
-		for i, x in enumerate(seg):
-			if not BAD.search(x): continue
-			for y in ([seg[i + 1]] if 'HELPLESS' in x and i + 1 < len(seg) else []) + ([seg[i - 1]] if i else []) + [x]:
-				n = next((n for n in names if y.startswith(n)), None)
-				if n: return n
-		return None
+	victim = lambda t: text_victim(t, names)
 
 	eff0 = {w.id: {e[0] for e in w.effects(m)} for w in cs if w.side == PARTY_SIDE}
 
@@ -893,6 +948,8 @@ def cmd_auto(m, a):
 			say('no foes left: %s%s' % (' / '.join(s for s in lines(t) if s)[:200],
 				(' (DYING: %s: CONTINUE BATTLE? left for BANDAGE)' % ', '.join(dying)) if dying else ''))
 			result = 'won'; code = 0; break
+		if r == 3 and 'ABORT SPELL' in screen()[1]:	# a spell's aim left by EXIT: YES, and on (Coach 42)
+			keys('y', 'wait=0.8'); say('ABORT SPELL? answered YES'); prev = None; continue
 		if r == 3:
 			say('a prompt with foes left: hand back'); result = 'prompt'; code = 3; break
 		if r == 4:
