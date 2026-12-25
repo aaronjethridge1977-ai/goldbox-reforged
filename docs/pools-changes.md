@@ -976,6 +976,7 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
   vault), 0x23 (the raw facing) and 0x03 (movement state) are 0 in every save; 0x39 (PRINT's colour) 0 in 619.
 - Still **open** (a script use or a DOSBox read in play): 0x16 the previous script, 0x17/0x18 the square before
   the last step, 0x1A no area map (1 in 143), 0x2B/0x2C the rest period and interruption chance, 0x37/0x38, 0x3A/0x3B.
+  **Named and routed: section 7.3 (main chat 302).**
 
 **6.3 The engine, first steps (section 4's order; lab only, `GBR_GAME=pools`; nothing of Pools runs yet):**
 - **ecl.json "ops"** (`content/pools/ecl.json`): section 4.1's table. Ours' decoder (`ecl_script.gd`) reads all 56
@@ -994,11 +995,10 @@ runs); `bank0.py` reads bank 0 out of all 642 of the Player's `.PTY` saves (addr
   (a word), HP 89, status 0, race 1, XP's low word; a word write of 1,234 platinum and HP 50 reach the member. The
   window's other writes: section 7.4 (main chat 302).
 
-## 7. Main chat 302: the record's fields and the window's writes (lab only, `GBR_GAME=pools`)
+## 7. Main chat 302: the record's fields bank 0's cells and the window's writes (lab only, `GBR_GAME=pools`)
 
 Checked against the Player's DOSBox saves (`~/gbr/player_lab/.lab/player/saves/pools`, 642 saves, 4,503 character
-records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order: (a) and (d) here; (b) the .PTY save
-and (c) bank 0's open cells still to do.
+records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order: (a), (c) and (d) here; (b) the .PTY save still to do.
 
 **7.1 The record's other fields (a)** (*seen* in the saves' bytes):
 - **0x138 is the highest class level** in all 4,503 records (section 2's "hit dice" row: it is Silver's 0xEE, the same
@@ -1018,6 +1018,29 @@ and (c) bank 0's open cells still to do.
   all magic-users past level 22 (NESSA from 23), 0 otherwise: **open**.
 - 0x1EB (magic resistance) holds 88 for SILK and 255 in the Player's cheat saves (`p192_*`, `p213_*`); 0x1EC (the
   can-level flag) toggles 0 / 1 between saves of the same member.
+
+**7.3 Bank 0's open cells (c)** (Talonius' Pools types.pas TGbvmBank0 names each, read only; ECL address = the
+record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --pools`, lab `/tmp` listing kept as
+`t302a/pd_all.txt`):
+- **0x16 the area script to load** (areaScriptId; 0 picks the default; the engine sets it at each load): 133 uses
+  (67 COMPARE, 65 WRITE). No engine meaning in ours yet; stays a byte.
+- **0x17 / 0x18 the party's square before its last step** (prevX / prevY: the engine writes them before each step in
+  the 3D view and on the area map): 61 and 60 writes, scripts copying the square (0x34 / 0x35) in and back. **Routed**
+  to the engine's PREVIOUS_X / PREVIOUS_Y (0x49F0 / 0x49F1), which ours already writes before a step.
+- **0x1A no area map and no coordinates** (areaRestricted; the place line drops x,y): 46 writes. **Routed** to the
+  engine's NO_COORDINATES (0x49FB, Curse's 0x4BFB).
+- **0x2B / 0x2C the rest's period and interruption chance** (restPeriod / interruptPct: camp counts rest steps and
+  rolls d100 against the chance at each period; "Your repose is suddenly interrupted!"): 93 and 103 uses. **Routed**
+  to REST_PERIOD / REST_PERCENT (0x6DD2 / 0x6DD3). Found on the way: those two engine cells lie inside ours' 0x300-byte
+  window range (0x6B00-0x6DFF), so with window_raw every read gave 0 and every write was lost; and main 302's first
+  window change sent every bank-0 write (0xD000+) to the window. **Fixed:** `EclVM._in_window` (0x200 for Pools'
+  510-byte window, Pool's 0x300 otherwise). Headless (`t302a/r3.gd`): each routed cell written and read back, the
+  bank's bytes 0x16 and 0x19 kept; `w.gd` and `win2.gd` as before.
+- 0x37 / 0x38 the encounter's distance and its limit (encounterDist / encounterDistLimit: the engine's, set at an
+  approach): no script use. 0x3A the tile set (15 writes; a write of 0-4 reloads the 8x8 set and redraws: WriteGbvm),
+  0x3B the sky variant (12 uses; the 3D view's sky 3 when set, before 14:00): not routed yet (Pools' pictures and sky
+  aren't built).
+- Still to see in DOSBox: none of these by a poke yet (the uses and the rebuild agree; *code* + *files*).
 
 **7.4 The window's writes (d)** (Talonius' Pools eclmenu.pas SpecialWriteZ1 and WriteGbvm, read only; *code*):
 - The write reaches the window **once, with the operand's whole value**: a word write is not two byte writes. Only
