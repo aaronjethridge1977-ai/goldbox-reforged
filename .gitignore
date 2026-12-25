@@ -39,3 +39,6 @@ desktop.ini
 # Claude Code worktrees (the Player lane's `claude --worktree` checkout)
 .claude/worktrees/
 __pycache__/
+
+# lane opening posts live in Jeremy's copy only
+Claude outputs/
