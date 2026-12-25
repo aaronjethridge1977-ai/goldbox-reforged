@@ -180,3 +180,7 @@ Player 529's `tombs529_fixed` at 17,26).**
 - `dqfights.py add set|wander AREA [--pr X --tries N --result R --min M]` / `sum`: one line a fight in
   `$DQ_LAB/fights.tsv` (auto writes its own); `wanderkpi.py 521-536`: the KPI from the Player logs (a camp call whose
   rest broke, to THE PARTY HAS WON or a reload): before this, 6 camp wanderers in 6.8 h (0.88 an hour, 9.3 min each).
+- `campcast.py WHO SPELL [TARGET] [--lose]` (Player 592's camp cast, folded into git by Coach 49 from Player 626's
+  copy): on CAST SPELL ON WHOM it presses SELECT ('s'). fight.py (Coach 49, Player 626-627): `cast` waits up to 2 s
+  more for a slow aim (METEOR SWARM's ~1.5 s); `auto --walk-mages` (mages walk into range, 3 squares short; not yet
+  tried in a fight) and `auto --kind set`.
