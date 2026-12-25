@@ -17,6 +17,7 @@ uab() { python3 "$T/uabook.py" "$@"; }    # the Heirs book: areas | area N | eve
 uaw() { python3 "$T/uawalk.py" "$@"; }    # where | go X Y | route X Y | steps NESW | map
 uac() { python3 "$T/uacamp.py" "$@"; }    # party | fix | rest | memorize | spells | buffs | save SLOT NAME | load SLOT | leave
 uas() { python3 "$T/uasheet.py" "$@"; }   # [SLOT] | show SLOT MEMBER | items SLOT [MEMBER] | item N | ram
+uaf() { python3 "$T/uafight.py" "$@"; }   # list | map | status | adj | aim T | cast S [T] | turn ... | auto | help
 uae() { python3 "$T/uaedit.py" "$@"; }    # ran SLOT AREA EVENT [1|0] | var SLOT V VALUE | xp SLOT WHO +N | hp | copy
 ual() { python3 "$T/dqlook.py" --png "$R/look.png" "$@"; }   # keys, then the screen's text
 cd "$UA_LAB"

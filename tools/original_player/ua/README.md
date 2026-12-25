@@ -17,6 +17,7 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | `uaw` | uawalk.py | `where` (square, area from RAM, zone and rest rule, the event here); `go X Y` round every event square (refuses, exit 4, when it can't: `--through` after checking them); `steps NNEE`; `route X Y`; `safe` (nearest safe rest squares); `map [R]` |
 | `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `load SLOT` (LOAD ANYWAY? YES, the hall's BEGIN); `leave` |
 | `uas` | uasheet.py | the party from a save: `[SLOT]` (class and levels, HP now / max, AC, THAC0, XP, money, spells in memory), `show SLOT MEMBER`, `items SLOT [MEMBER]` (VIEW's names and the full ones), `item N` (a treasure id), `ram` (HP now / max from the live game) |
+| `uaf` | uafight.py | the fight tool: Dark Queen's fight.py with UA's addresses (`uaf help` for every command): `list`, `map`, `status`, `adj`, `aim TARGET`, `cast`, `use`, `watch`, `do`, `auto [--quick]`, and **`turn KEY... / turn aim T / turn cast S [T]`** (Player wish 2: the action, then only the damage lines and one table line of both sides; the full watch in `runs/<run>/watch.log`). No party gate for UA yet |
 | `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `xp SLOT MEMBER|all +N`, `hp SLOT MEMBER N`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
 
@@ -66,4 +67,14 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   spell names come from far-pointer tables in CKIT.EXE (found by the strings, read at run time); treasure id N is
   ITEM.DAT record N-1 (the book now names them: GEO008 e77 LONG SWORD +2, GAUNTLETS OF OGRE POWER, CLOAK OF PROT +2).
   RAM keeps the same 398-byte records in a chain (Barbarus at 0x4FBA0 in the lab): `uacamp party` shows HP max from it.
-- Not yet found: the status byte (OKAY / UNCONSCIOUS / DEAD: no member was down).
+- **Combat (Coach 45, GEO005 3,17's Dutiocs fight, 23 combatants with three allies):** the tables in RAM are
+  fight.py's, moved (uafight.py's docstring: pointers PSP+0x3C931, slots +0x3DCB6, arena +0x3CEAA, actor +0x3C41D,
+  turn order +0x3D56E); combat uses the same 398-byte records (no 414-byte copy as DQK); status at name-2 (DQK's
+  numbers: a minotaur GOES DOWN AND IS DYING read 5). **Differences from DQK the tools now handle:** at 0 moves the bar
+  stays MOVE/ATTACK, MOVE LEFT = 0 UNDO DONE and DONE returns to the member's menu (DQK ended the turn); at CONTINUE
+  BATTLE? every side byte reads 1 (the side then comes from name-1, the monster flag); allies (Sir Dutiocs, the road
+  guards) take turns at the member's menu like the party. Diagonal keys (keypad 7 9 1 3) move as in DQK; BANDAGE sits
+  on the second bar row when a member is DYING and bandaged NIVLOC to UNCONSCIOUS.
+- **Arena walls (wish 1), not found yet:** an outdoor arena has no blocking terrain (LADY ILLIS stepped onto a tree
+  square for one move); a tile grid sits at PSP+0x41B23 (grass 69, trees 44 / 68) but drawing is not blocking. The
+  walls need an indoor fight to find (the keep's cellar, or a dungeon).
