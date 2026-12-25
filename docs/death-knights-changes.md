@@ -543,7 +543,7 @@ back (old maximum 0x6A is 0 in every save).
 combat225's gameR):** **event 33's TOUGHS** ([4C57] 2, 8,11 from 9,11 W): TOUGHS LOITER HERE., the leave question, NO
 fight set 4 (f/t_1, t0, t1 equal but the mini-map and the first to act). **Its random second visit** ([4C10] 1): RANDOM 5
 is 0..5 (Pool's GAME.OVR 0xF7A and Talonius' Pools EclRandom, read only); the original gave A WORKROOM., TOUGHS, MEN, the
-priests' fight and EMPTY. across eleven runs (q.log; with [4C57] poked to 9 no WORKROOM in five, as 1 in 6 allows). **Event
+priests' fight and EMPTY. across ten runs (q.log; with [4C57] poked to 9 no WORKROOM in five, as 1 in 6 allows). **Event
 38 at 1,0** (MEN BLOCK YOUR WAY, entered from 1,15 S across the map's edge: 1,0's north barrier is 1, so the original
 wraps; f/a_1): NO, 'THEN LEAVE.' DO IT? **lights YES again** (f/b0, a second run c0), ours kept the NO just taken: fixed
 (ecl_vm.gd YES_NO sets the shared light to YES; Talonius' Pools menucore.pas YesNoMenu, read only); YES there moves the
