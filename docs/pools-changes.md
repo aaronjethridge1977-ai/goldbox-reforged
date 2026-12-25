@@ -1148,3 +1148,9 @@ until Pools' fights run.
   times and 0 698 times. Ours: the colour of the PRINT that began the box (`EclVM.text_colour`, GameScreen
   `message_colour`); a PRINT appended in another colour keeps the box's (known-differences.md). p231_inn3 holds 14 at
   0x39, so ECL1.16's DRAGONS DESCEND, entered from it, draws yellow.
+- **A new game** (game.json `new_game`, `start_speed`; Talonius' Pools gameinit.pas InitializeGame / ResetGameState,
+  read only): bank 0 zeroed but the difficulty 3, the 3D flag 1 and PRINT's colour 10; the party on 7,13 facing east
+  (the creator's reset; north only at the very first boot); speed 4; no area script, so block 16, whose init places the
+  party (15,0 W) and starts Rolf's welcome. *seen*: the Player's `p163a_start` (the original's save at the party menu
+  before the adventure) holds exactly 7,13 E, 0x16 0, 0x22 1, 0x27 3, 0x39 10, 0x12 4. Ours headless: 15,0 W, the
+  welcome in colour 14, YES, the tour from 11,2 S. Not compared in DOSBox page by page yet.
