@@ -539,6 +539,20 @@ w7, w10 but HP from the dice and the party list's HP; the saved F: SIR LOIN knig
 speed 0 hides them; Pools' words used), a real blindness, curse, poison or stoning (no save has one), RESTORATION's HP
 back (old maximum 0x6A is 0 in every save).
 
+**Sebas' hideout, a shop's BUY and the leave question (Combat 228, lab combat228; the original on :90 from slot E with
+oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
+(square byte 150) at 12,14, entered only from the east (13,14 facing W). **0x4C57 = 3:** KILL THE FRIENDS OF SEBAS! (gone
+at once: no WAIT_KEY), [4BF0] into the party's x puts it back on 13,14 (both: 13 14), LOAD_MON 33 and COMBAT: the arena in
+memory (far DS:0xBD7A) against ours' all 1,250 cells equal (arena_sebas_orig.txt, arena_sebas_ours.txt); the figures' places
+and the first to act not compared (the dice). **4 and 5:** YOU ENTER SEBAS' HIDEOUT., IT IS EMPTY..., the earring, ARIELA'S!
+with PICTURE 6, 0x4C57 5; the next visit the first two pages and CLEAR_TEXT_EXIT: f/u_1-u2, v0-v5 equal to oursU but the
+QoL mini-map. **The weapons shop** (15,11 from 14,11 facing E; SHOP 3): BUY's list, a SHIELD bought by SIR LOIN (1,360 to
+1,348 steel, the page kept, PERSONAL FUNDS updated), POOL (the menu with TAKE and SHARE, PERSONAL 0, POOLED 7,933) and a
+PLATE MAIL from the pile (7,573): f/w_1-y5 equal to oursB but the mini-map. **YOU ARE ABOUT TO LEAVE** (the step script,
+0x8263: the square byte 15 facing W, slot E's own 15,3): NO writes 255 to the move lock 0x7EC9 and the party stays (f/z2;
+Up asks again, z3); Combat 227's "next square's event did not run" (f/e13c3) was this lock, raised there by a stale
+square byte. Ours the same (oursZ: 15,3 kept, z0-z3 equal but the lit member, moved in the original by an earlier key).
+
 **The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
 slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
 GARREN), H (the map of the lands at the tower after the tunnel); ours on combat221/dkgameI with the original's SAVE):**
