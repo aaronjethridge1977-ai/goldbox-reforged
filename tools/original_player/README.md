@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 594 (2026-12-24): A39 try 2 lost (GRUNSCHKA killed by an aurak's zap after the dark wizard was down); loss 1 of 2
+
+- **Run `player_595`, 21:30 - 22:05, unattended.** Lead 21:31: **try 1 doesn't count**, so this is **loss 1**. DOSBox :96
+  restarted, **pid 1158732**, slot I loaded (the door, 1,7 N, unbuffed). Log `runs/player_595/a39t2.log`, `a39auto.log`.
+- **Camp buffs:** `buff.py` says "OTHER BAR" whenever the target list comes late (a third of the casts): the list is
+  still open, so `runs/player_595/pick.py NAME` lights and SELECTs it. Check with `fight.py status` (10 = Resist Cold,
+  20 = Resist Fire, 8 = PfE, 57 Globe, 63 Minor Globe, 54 + 112 Fire Shield, 49 Prayer, 1 Bless).
+- **This time the 8d6 opening did 37 to everyone,** Resist Cold or not (try 1: 33, clerics 16): the mages start at 24/26.
+- **What worked:** both clerics' **Dispel at the wizard's square** ("IS AFFECTED"; it reaches about 1 square from the aim: BAND's
+  at 32,12 caught only the bozak at 33,12; range about 6); **MOONSHINE's PWS reaches 5** (PWK doesn't) and stunned him;
+  **PWS on the aurak and the sivak** beside a 2-HP BOO kept him alive; BOO's Heal on himself and AXEL; two MMs took 2 mirror
+  images; DBF did only 20 to him (aurak and sivak beside him untouched). AXEL then killed him in melee **with no Fire Shield
+  return** (the Dispels took it).
+- **What hit us:** the wizard's DBF three times (BAND 48, BOO 57/53 with no Resist Fire on BOO; mages untouched),
+  a flying sivak to BAND (DYING, bandaged), auraks' blows of 15-21, **free blows when AXEL walked out of contact (92 -> 22)**,
+  a dying sivak's burst (16 + 6 around), the acid pool (4-6 a round), and **an aurak's ZAP: 39 magic, GRUNSCHKA at 18 killed**.
+- **Hold Monsters:** all four (2 auraks, sivak, bozak) UNAFFECTED. An enchanted aurak killed at 0 came back ("GOES MAD", 20 HP).
+- **Moving then casting:** a step puts the bar in MOVE/ATTACK (no CAST); Escape undoes the step.
+- No difference from the original; no code change.
+
 ## Player 593 (2026-12-24): the inn swaps made (LOSE IT in camp); A39 try 1 stopped at the context line in fight 1
 
 - **Run `player_594`, 20:50 - 21:30, unattended.** DOSBox :96 restarted (`./start.sh D`; pid in `$DQ_LAB/run/dq.pid`).
