@@ -82,6 +82,8 @@ static func write(game_path: String, letter: String, set_no: int, mem: PackedByt
 		x: int, y: int, facing: int, party: Array[PartyMember], started: bool = true, hi: Dictionary = {},
 		view: int = 1, ahead: int = 0, square: int = 0, walls: Array = [], states: Array = [], wall_set: int = 0) -> bool:
 	letter = letter.to_upper()
+	if bank_save():
+		return _write_bank_pty(game_path, letter, mem, x, y, facing, party, ahead, square, states, wall_set)
 	if cell_bytes():
 		return _write_pty(game_path, letter, set_no, mem, x, y, facing, party, view, ahead, square, states, wall_set)
 	# Main chat 182: the game's own layout (content/<game>/game.json "save"; Pool's when it gives none). Curse's
@@ -174,6 +176,92 @@ static func _write_pty(game_path: String, letter: String, set_no: int, mem: Pack
 			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
 		var path := GameData.save_folder(game_path).path_join(stem)
 		if not _write_character(path, party[k], RecordMap.record_extension()) or not _write_spells_file(path, party[k]):
+			return false
+	return _put(GameData.save_folder(game_path).path_join("SAVGAM%s.%s" % [letter, GameData.game().get("save", {}).get("ext", "PTY")]), s)
+
+
+## Pools of Darkness' SAVGAM<x>.PTY (game.json "save" layout "byte_bank"; main chat 303, docs/pools-changes.md 7.2: all
+## 642 of the Player's DOSBox saves are 1,364 bytes; Talonius' Pools saveload.pas SaveGame for the order, read only):
+## 0x000-0x3FF bank 0 as it stands (ECL address A at A - 1), 0x400 x, y, facing x 2, the wall ahead, the square's event,
+## 0x405 the interface state before the camp and the camp's, 0x407 the wall set's id and 0x409 its slot (words), 0x40B the
+## member count, 0x40C eight 41-byte names. Each member as .SAV / .THG / .EFX (RecordMap). Bank 0's image is the engine's
+## (EclVM.BYTE_BANK) with each routed cell (content/pools/ecl.json "banks": the clock, the speed, the difficulty, prevX...)
+## read from its engine home, but the square's five (x, y, facing, wall ahead, event): the bank keeps the bytes it had,
+## stale in the original's saves too (6.2: 0x34 / 0x35 equal the square in 109 of 642), the square going at 0x400.
+const BANK_SQUARE := [0xC04B, 0xC04C, 0xC04D, 0xC04E, 0xC04F]
+
+
+static func bank_save() -> bool:
+	return String(GameData.game().get("save", {}).get("layout", "")) == "byte_bank"
+
+
+## The save's bank 0 image from the engine's memory (see _write_bank_pty).
+static func bank_image(mem: PackedByteArray, party_size: int) -> PackedByteArray:
+	var b := PackedByteArray()
+	b.resize(0x400)
+	for i in 0x400:
+		var e := EclScript.to_engine(i + 1)
+		if e in BANK_SQUARE or e < 0 or e >= mem.size():
+			e = EclVM.BYTE_BANK + i
+		b[i] = mem[e] if e < mem.size() else 0
+	var ps := EclScript.to_engine(0x20)
+	if ps == PARTY_SIZE_AT:
+		b[0x1F] = party_size     # the member count (= 0x40B in all 642 saves; the load zeroes the engine's cell)
+	return b
+
+
+## Puts a .PTY's bank 0 into the engine's memory: every byte into EclVM.BYTE_BANK, and each routed cell's into its
+## engine home too (the square's five come from the save's 0x400 block instead). Returns the tail: x, y, facing (0-3),
+## the wall ahead, the square's event, the two interface states, the wall set, its slot and the member count.
+static func bank_from_pty(s: PackedByteArray, vm: EclVM) -> Dictionary:
+	for i in 0x400:
+		var v := s[i] if i < s.size() else 0
+		vm.mem[EclVM.BYTE_BANK + i] = v
+		var e := EclScript.to_engine(i + 1)
+		if e != EclVM.BYTE_BANK + i and not e in BANK_SQUARE and e >= 0 and e < vm.mem.size():
+			vm.mem[e] = v
+			vm.hi.erase(e)
+	var p := pos_at()
+	var ws := GameData.save_offset("wall_set_at", p + 7)
+	var t := {"x": s[p], "y": s[p + 1], "facing": (s[p + 2] >> 1) & 3, "ahead": s[p + 3], "square": s[p + 4],
+		"states": [s[p + 5], s[p + 6]], "wall_set": s.decode_u16(ws), "wall_slot": s.decode_u16(ws + 2),
+		"count": s[GameData.save_offset("party_names", 0x40C) - 1]}
+	vm.mem[EclVM.PARTY_X] = t.x
+	vm.mem[EclVM.PARTY_Y] = t.y
+	vm.mem[EclVM.PARTY_DIR] = t.facing
+	vm.mem[EclVM.WALL_AHEAD] = t.ahead
+	vm.mem[EclVM.SQUARE_INFO] = t.square
+	return t
+
+
+static func _write_bank_pty(game_path: String, letter: String, mem: PackedByteArray, x: int, y: int, facing: int,
+		party: Array[PartyMember], ahead: int, square: int, states: Array, wall_set: int, wall_slot: int = 0) -> bool:
+	var s := PackedByteArray()
+	s.resize(GameData.save_offset("size", 0x554))
+	var b := bank_image(mem, party.size())
+	for i in 0x400:
+		s[i] = b[i]
+	var pos := pos_at()
+	s[pos] = x
+	s[pos + 1] = y
+	s[pos + 2] = (facing & 3) * 2
+	s[pos + 3] = ahead & 0xFF
+	s[pos + 4] = square & 0xFF
+	# (4, 2) in a 3D area and (3, 2) on the area map, as the 3D flag says (575 and 60 of the 642 saves).
+	var in_3d := mem[EclVM.VIEW_3D] != 0 if EclVM.VIEW_3D < mem.size() else true
+	s[pos + 5] = int(states[0]) if states.size() == 2 else (4 if in_3d else 3)
+	s[pos + 6] = int(states[1]) if states.size() == 2 else 2
+	var ws := GameData.save_offset("wall_set_at", pos + 7)
+	s.encode_u16(ws, maxi(wall_set, 0) & 0xFFFF)
+	s.encode_u16(ws + 2, maxi(wall_slot, 0) & 0xFFFF)
+	var names_at := GameData.save_offset("party_names", 0x40C)
+	s[names_at - 1] = party.size()
+	for k in mini(party.size(), 8):
+		var stem := "CHRDAT%s%d" % [letter, k + 1]
+		s[names_at + k * 41] = stem.length()
+		for i in stem.length():
+			s[names_at + k * 41 + 1 + i] = stem.unicode_at(i)
+		if not _write_character(GameData.save_folder(game_path).path_join(stem), party[k], RecordMap.record_extension()):
 			return false
 	return _put(GameData.save_folder(game_path).path_join("SAVGAM%s.%s" % [letter, GameData.game().get("save", {}).get("ext", "PTY")]), s)
 

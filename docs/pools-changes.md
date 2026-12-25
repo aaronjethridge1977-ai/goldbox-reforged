@@ -1041,7 +1041,7 @@ rest cells: section 7.3), and the cells the engine keeps for itself routed first
 speed 0x12, the difficulty 0x27, the training mask 0x30, PRINT's colour 0x39, ...: their engine homes as Curse's and
 Silver's), else a save would carry the stale bytes; then the 0x400 block and the members through RecordMap (record.json
 SAV / THG / EFX). The check: a Player's save loaded into ours and written back byte-equal (but the stale bytes), then
-loaded by the original in `pdlab`. Next chat.
+loaded by the original in `pdlab`. **Done, main chat 303: section 7.6.**
 
 **7.3 Bank 0's open cells (c)** (Talonius' Pools types.pas TGbvmBank0 names each, read only; ECL address = the
 record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --pools`, lab `/tmp` listing kept as
@@ -1064,7 +1064,13 @@ record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --
   approach): no script use. 0x3A the tile set (15 writes; a write of 0-4 reloads the 8x8 set and redraws: WriteGbvm),
   0x3B the sky variant (12 uses; the 3D view's sky 3 when set, before 14:00): not routed yet (Pools' pictures and sky
   aren't built).
-- Still to see in DOSBox: none of these by a poke yet (the uses and the rebuild agree; *code* + *files*).
+- **Seen in DOSBox (main chat 303, `pdlab`, the Player's `p231_inn3` booted, lab `data/c303/pd303/poke_p231_inn3/poke.txt`;
+  a first run `poke1_p231_inn3` agrees):** prevX / prevY are written before every step attempt in MOVE, a refused one
+  too (12,11 facing N into a wall: the square stays, 0x17 / 0x18 go from 11,11 to 12,11; then E to 13,11: 12,11; a
+  bump at 13,11: 13,11), and a turn leaves them; ours' rule as for Pool and Curse (the on-move's end writes the square,
+  checks 24 and 45; Talonius' four rebuilds' game loops, read only, the same). **0x1A poked 1** drops the coordinates
+  from the place line at the next redraw (row 15 `13,11 E 03:08` -> `N 03:08`, `E 03:08`), **poked 0** brings them back
+  (`13,11 N 03:08`), as ours' NO_COORDINATES. AREA did nothing in this inn with either value (not settled there).
 
 **7.4 The window's writes (d)** (Talonius' Pools eclmenu.pas SpecialWriteZ1 and WriteGbvm, read only; *code*):
 - The write reaches the window **once, with the operand's whole value**: a word write is not two byte writes. Only
@@ -1086,3 +1092,34 @@ record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --
 original does (*code*: Talonius' Pools combatst.pas FillCornerNorthWest / FillCornerNorthEast, read only; Death
 Knights' seen in memory by Combat 227): content/pools/game.json now sets `arena_door_corners` (main chat 302), inert
 until Pools' fights run.
+
+**7.6 The .PTY writer (main chat 303; lab only, `GBR_GAME=pools`).**
+- **The engine's own cells routed first** (content/pools/ecl.json "banks"; Talonius' Pools types.pas TGbvmBank0,
+  gameinit.pas, camp.pas, gametime.pas, read only): the clock 0x05-0x0B (seven bytes: tenths, minutes, tens, hours,
+  days, months, years) -> the engine's GameClock cells 0x49C6-0x49CC; the game speed 0x12 -> SPEED_CELL 0x49FC (the
+  save and the load carry it; a new game 4); the difficulty 0x27 -> 0x4AF4 (game.json `difficulty`: base 1, 1 NOVICE
+  to 5 CHAMPION, a new game 3; monster HP x (level + 1) div 4, Silver's (level + 2) div 4 on its 0-4: the same); the
+  training mask 0x30 -> TRAINING_MASK 0x6DA8. **PRINT's colour 0x39 stays a bank byte**: ours' PRINT has no colour
+  cell (Silver's has no such field; Pools' PRINT draws in [0x39], 10 when 0 or over 15; a new game 10): what PRINT
+  draws in is open for when Pools' texts run. Pools' years wrap at 100 (ours' clock at 256); year 0 in all 642 saves.
+- **The writer** (`OriginalSave._write_bank_pty`, game.json "save" layout `byte_bank`): bank 0's image is the engine's
+  BYTE_BANK with each routed cell read from its engine home (`bank_image`), but the square's five routes (0x11, 0x2D,
+  0x32, 0x34, 0x35): the bank keeps the bytes it had (stale in the original's saves too), the square going at 0x400;
+  0x20 the member count; then 0x400-0x404 the square, 0x405 / 0x406 the states (4 or 3 by the 3D flag, then 2), the
+  wall set and slot words, the count and the names; each member through RecordMap (.SAV / .THG / .EFX). The reader
+  (`bank_from_pty`) puts bank 0 into BYTE_BANK and each routed byte into its home (the square from 0x400). main.gd's
+  LOAD of a Pools save (the area from 0x13 / 0x16) waits for Pools' areas.
+- **Round trip** (lab `data/c303/t303a/rt3.gd`, `rt3_all4.txt`: all 642 of the Player's saves loaded headless and
+  written back): **the .PTY byte-equal in 642 of 642**, but the stale bytes: each name slot past its name (the last
+  string written there) and the slots past the count; two saves moved by hand (J's names in H); the area map's odd
+  facings (18 saves: known-differences.md). Members: 11,633 files, the differences all stale or open: the items' and
+  effects' next links (THG +42-45, EFX +5-8: zeroed, as ours' Pool and Curse saves; the original rebuilds them), the
+  combat cache 0x1F3-0x1FA (ours' recalculation without ITEM0) and the end flag on effects 50 / 57 (Combat's ids):
+  known-differences.md. Found on the way and fixed: **Pools' racial effects** are Silver's ids (game.json
+  `racial_effects`; ours used Pool's, so every non-human gained a stray 90, 97 or 107), and **a load adds none**
+  (`racial_from_save`: an NPC dwarf of the saves, p176e-h's CHRDATH7, holds 26 and 47 without 97).
+- **The original loads ours' rewrite** (`pdlab`, lab `data/c303/pd303/run.sh`, slot H; pdroot's SAVE put back,
+  SAVE_SAME): the Player's `p231_inn3` (3D, Phlan's inn, 12,11 E) booted from its own files (A) and from ours' (B):
+  the walking screen the same (`boot.txt`), and in memory bank 0 (1,024 bytes), the square and all six records (510
+  bytes each, from DS:0x9CF2's list) byte-equal; the original works the combat cache out again at its load, so
+  ours' zeroed dice don't reach it. Second look: `p168u_overland_71` (the area map, 3D flag 0): the same, all equal.
