@@ -1071,6 +1071,10 @@ record's offset + 1; the uses counted in every block of ECL1 by `tools/ecl.py --
   checks 24 and 45; Talonius' four rebuilds' game loops, read only, the same). **0x1A poked 1** drops the coordinates
   from the place line at the next redraw (row 15 `13,11 E 03:08` -> `N 03:08`, `E 03:08`), **poked 0** brings them back
   (`13,11 N 03:08`), as ours' NO_COORDINATES. AREA did nothing in this inn with either value (not settled there).
+  **0x2B / 0x2C** (`poke2_p231_inn3/poke.txt`; a first run `poke2a_p231_inn3`, poked before ENCAMP, shows the camp's
+  entry writing both back to 0 in this inn: the area's on-rest script runs at ENCAMP): poked 1 and 100 inside camp,
+  REST for 2 hours stops after 5 minutes (03:07 -> 03:12) and the camp closes to the walking menu (the message went
+  by unread): the period and the chance as routed (ours' REST_PERIOD / REST_PERCENT, set by the on-rest script).
 
 **7.4 The window's writes (d)** (Talonius' Pools eclmenu.pas SpecialWriteZ1 and WriteGbvm, read only; *code*):
 - The write reaches the window **once, with the operand's whole value**: a word write is not two byte writes. Only
