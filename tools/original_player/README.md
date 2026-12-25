@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 609 (2026-12-25): T21 the dragonloft started, unfinished at the context line
+
+- **Run `player_610`, 05:24 - 06:05, unattended.** DOSBox :96 **pid 2453274** (left in fight 26). Run folder
+  `runs/player_610/` (plan `plan_f26.md`; logs `f26.log`, `f26auto*.log`, `w1.log`; `go.sh`, `usescroll.py`).
+- **PR 1.0** (`dqrace.py pr` on slot I, line 4): levels waiting on all 7, but no training hall inside the Tower (out only
+  by the windship): fought as planned (Lead 05:22).
+- **Heal by rest, not cures:** Resist Fire on all, back to 13,14. The way first went over **L2 9,8: a fire platform
+  (event 3, fires when entered moving E) to L3 23,6**; back by entering 23,6 moving E. Avoid 9,8 in routes.
+- **The rest at 13,14 met 'A BLACK PATROL' (2 auraks, 5 rogues, 2 dark wizards, 4 enchanted baaz) twice, the same
+  after a reload;** lost by auto (BAND, LUNA dying). A step W and back E before REST changed the roll: rested, FIX.
+- **Door 12,2:** walls cost 116 HP (cured: CSW x4, CLW x10); Resist Fire x7, PfE AXEL, Fire Shield COLD (the game asks
+  FLAME TYPE HOT COLD: campcast leaves it open, press c) on both mages, Minor Globe LUNA, Globe MOONSHINE, Bless,
+  Prayer. **Slot F `tof610_f26door`.** The SCROLL OF PROT DRAGON BREATH did nothing on USE (camp and combat items).
+- **Fight 26:** two knots (east: red, 2 black, blue, priest #16, aurak by the party; west: the rest, range 7-11).
+  MOONSHINE's **Power Word Kill slew priest #16** (range 3). Then `dqf auto` (context line): red #9, priest #15 and
+  black #10 fell, BAND to 8, a gnome to 1; it stalled twice (foes barely act). Unfinished: the next run reloads F.
+- The gate read LUNA's levels 2-7 empty in SAVGAMF although CAST listed them full: waived, to check. No difference from
+  the original; no code change.
+
 ## Player 608 (2026-12-25): rested after T20; [00A8] bit 8 confirmed; two fire ambushes on the way to the dragonloft
 
 - **Run `player_609`, 04:50 - 05:20, unattended.** DOSBox :96 **pid 2318565**. Run folder `runs/player_609/` (walk
