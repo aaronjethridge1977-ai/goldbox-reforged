@@ -101,3 +101,11 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T23:45:54	player_598	darkqueen	set	Aldinanachru			1		0.0	hand		
 2026-12-24T23:45:54	player_598	darkqueen	set	Aldinanachru			1		0.0	hand		
 2026-12-24T23:53:23	player_599	darkqueen	set	Aldinanachru			1		0.0	hand		
+2026-12-25T00:29:11	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x5, FIRE MINION x2		1	prompt	3.5	auto	29	
+2026-12-25T00:29:39	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRE MINION x1		1	prompt	0.2	auto	1	
+2026-12-25T00:30:22	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRE MINION x1		1	prompt	0.4	auto	3	
+2026-12-25T00:30:42	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRE MINION x1		1	prompt	0.2	auto	1	
+2026-12-25T00:31:36	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x2, FIRE MINION x1		1	prompt	0.8	auto	7	
+2026-12-25T00:32:02	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x1		1	prompt	0.3	auto	2	
+2026-12-25T00:33:28	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x1		1	won	1.3	auto	8	
+2026-12-25T00:54:07	player_601	darkqueen	set	tof_toolroom41		0	1	won	25.0	hand		

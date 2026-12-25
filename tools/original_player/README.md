@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 600 (2026-12-25): a wandering fire fight; the tool room's giants won by hand (fight 41, one try, nobody down)
+
+- **Run `player_601`, 00:24 - 00:55, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder
+  `runs/player_601/` (plan `plan_level0_giants.md`).
+- **FIX at 1,19 was interrupted** (fire elementals x5, minions x2): `dqf auto` won it (3,085 XP each), but it stalls on
+  'ABORT SPELL' when a mage has no MAGIC MISSILE left (LUNA none, MOONSHINE 1): answer Y, then GUARD, re-run auto.
+  FIX again with `--unsafe` (area 62 has no dqrest row). Slot G `tof601_fixed` (1,19 N, full).
+- **The way up (*code*, `qgeo.py 17` with AVOID):** 98 at 5,20 is reached only by 4,20 or 6,20, and every route crosses
+  the tool room (12, 2,16 or 3,16) and the giants' hall (13, 9,18: the way from 9,17 south); 16 (beds) is quiet once
+  the hall's flag [009D] 128 is set (9552). Route: 1,19 W N N N, E along row 16 to 9,16, S to 9,20, W to 5,20.
+- **The tool room (fight 41) won by hand, one try:** 3 ettins, 7 fire giants, 2 FIRE GNT SHAMAN, 1 FIRE GNT MAGE (all
+  45-59 HP). Doorstep at 1,16: Resist Fire on all 7, Minor Globe on both mages. **Power Word Kill reaches 3 squares
+  only** (the shaman at 5 and the mage at 8: no TARGET); LUNA PWK'd the giant at 3. **Hold Monsters takes 4 targets**
+  and holds giants: MOONSHINE x2 + LUNA x1 held 8 of 12 (one cast of LUNA's: all 4 unaffected); each held foe died to
+  one blow. Ice Storm 23 each. 6,426 XP each; money only. **Slot E `tof601_toolwon`** (2,16 E; BOO 81/96, GRUNSCHKA
+  127/143; spells partly spent); F `tof601_tooldoor` (1,16 E, before it).
+- Next: the giants' hall (13, fight 3) at 9,18 is the next set fight: FIX/rest, Resist Fire and Globes at 9,17, then in.
+- No difference from the original; no code change.
+
 ## Player 599 (2026-12-25): the muster found; the Tower of Flame entered; Daenor lost at the bridge; level 0's engine wrecked with no fight
 
 - **Run `player_600`, 00:11 - 00:23, unattended.** DOSBox :96 **pid 1456841** (carried on from 7,17). Run folder
