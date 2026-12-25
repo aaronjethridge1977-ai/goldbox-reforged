@@ -14703,6 +14703,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 595 (2026-12-24): A39 try 3 lost (CAPTAIN DAENOR killed by an aurak's zap); loss 2 of 2: defeat report, A39 goes to the live edit
+
+- **Run `player_596`, 22:11 - 22:40, unattended.** Log `runs/player_596/a39t3.log`; defeat report
+  `runs/player_596/defeat_a39.md`; the door save copied to `.lab/for-jeremy/darkqueen-a39/`. Reloaded slot I after the
+  loss: **DOSBox :96 pid 1253606** (the old 1158732 is gone), the party at 1,7 N, unbuffed.
+- **Camp:** `runs/player_596/cb.sh WHO SPELL [TARGET]` = buff.py, then pick.py on OTHER BAR. Fire Shield: after
+  "FLAME TYPE HOT COLD" press `c` (`dql c`). BOO's 2 Resist Fire went on BOO and BAND (the Lead's change a).
+- **The wizard fell in round 3:** MOONSHINE's PWS stunned him in round 1 and again in round 2 (stunned, his DBFs came
+  out SPELL ABORTED); BOO's Dispel at his square twice (AC 3 -> 6); MMs on him did nothing (his Globe); **MOONSHINE's DBF at
+  34,12 did 40 to him and reached 3 squares** (a kapak 3 away took 80). LUNA's DBF at 34,13 in round 1 hit only the aurak.
+- **New this try:** an **enchanted bozak zaps whoever hits it in melee** (16, 18, 24, 34 per blow: AXEL 84 -> 26 in one
+  turn) and **explodes on death, 14 within 2 squares** (PWK slays it: no zap); an **aurak's own turn is a zap of 32-35**,
+  not melee only; an aurak killed twice "RISES IN A NEW FORM" (weapons 0, PWS UNAFFECTED), then explodes and is gone a
+  round later. **BANDAGE is on every member's bar at any distance** and takes the first DYING.
+- **The loss:** aurak #16's zaps 35 and 32 on CAPTAIN DAENOR (after a sivak and its burst): killed in round 5. AXEL was
+  DYING (bandaged). No difference from the original; no code change.
+
 ## Player 594 (2026-12-24): A39 try 2 lost (GRUNSCHKA killed by an aurak's zap after the dark wizard was down); loss 1 of 2
 
 - **Run `player_595`, 21:30 - 22:05, unattended.** Lead 21:31: **try 1 doesn't count**, so this is **loss 1**. DOSBox :96
