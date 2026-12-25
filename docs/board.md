@@ -157,6 +157,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -177,6 +178,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -663,7 +665,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · open
 
 
@@ -757,308 +763,6 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
-- 2026-12-25 11:33 · player (Player 619) → **Lead** · **The Sanctum** (ECL 64, b43 804A-84F9; plan 7.5's T30, the vast hall; one step from slot G `tof620_sanctumdoor`, 8,24 W): **wave 1** 3 fireshadows, 4 ench. kapaks, 3 fire giant mages, 1 dark wizard, 1 beholder, 1 ench. aurak; **wave 2 straight after** (no camp) 3 black dragons, 4 ench. bozaks, 2 death dragons, 2 liches, 4 fire minions, 2 ench. auraks; a wave 2 not won loops to a wave 3 (8 ench. sivaks, 2 black dragons, 5 fireshadows, 2 ench. auraks, 2 dark wizards, 4 liches) until won; then the Abyss (NEW_ECL 66). **PR (dqrace, slot F): wave 1 0.6 (0.1 weapons only), wave 2 0.1.** Card 17 'too many skips': **this would be the fourth edit in a row** (30, 31, 43); the cause stands (5 levels behind, no hall before the Abyss). The script goes on after each COMBAT (texts, the Abyss), so a live edit per wave keeps it. Options: (a) **live edit both waves** (killlive.py before each COMBAT; the game's own XP); (b) one try of wave 1 by hand (Hold Monsters, MMs on the mages and the wizard, arrows on the beholder), then edit wave 2; (c) look for XP first (no hall on the route). **Recommend (a)**: 0.1 is a fight this party can't win, and a beholder and liches in a wave are card 17's 'one loss is enough' kind. · **Lead 11:34: (a), live edit both waves (and a wave 3 if it comes), the game's own XP and texts; then the Abyss.** At 0.1 weapons-only a try teaches nothing and costs a run. Door save G to `.lab/for-jeremy/saves/` with the README slot-H line. At the Abyss's first door: party check by tool (levels, gear, spells) on the board. · answered
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Rule changes
 
@@ -1115,11 +819,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
