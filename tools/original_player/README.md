@@ -14703,6 +14703,24 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 628 (2026-12-25, run player_629): Heirs, GEO011 CREEPY CAVES begun (four fights won first try)
+
+- **Quests one at a time:** each sibling's quest takes flag 10 (var 29) when accepted and gives it back on return
+  (Kallithrea GEO025 e44; Yemandra GEO008 e51 / e70; Dazmilar GEO006 e73 / e69): Yemandra and Dazmilar wait for the shield.
+- Installed the Coach 48 tools first (install.sh refuses while the lab's DOSBox is up: killed :95 by pid, installed, `start.sh F`).
+- **Overland:** the RAM square doesn't move on GEO001 (it kept 9,0): read the picture (16-px cells from 96,115); the arrow
+  keys step; the town is 13,7, the shield's hole 15,7 (two steps E). GEO011 entry 2 at 23,12; slot G there.
+- **Fights (uaf auto, all first try, nobody dead):** 22,12 ogre ambush (uapr 12.0, 5.3 min); 16,13 two hydras (5.7;
+  NIVLOC DYING, bandaged: B at any member's turn); 19,11 the spear volley then 6 hell hounds + ogres (5.8; CLARANA and
+  ARDERIEL to 0, bandaged); a wandering band at 21,12. `--stop 0` keeps auto going with members low. auto walks clerics
+  into melee and casts no Fireball (board request to the Coach).
+- **Healing with both clerics at 0:** FIX does nothing; `uac rest --hours 20` woke them at 1 HP; then FIX healed all.
+- The safe room 17,12 (zone 4; reached through the hydras' square). Every way on crosses 19,11 or 16,13 (both done now).
+- Slots: G GEO011 entry; H 17,12 rested; **J `p629_geo011_safe_17_12` (17,12, rested, gate clear): the next start.**
+  Next: 15,9's key fight (e26: 4 ogres, 4 shamans, 4 ogre mages, party surprised, uapr 5.4), the jagged key (e58),
+  the door 17,15, the rakshasas at 22,17 (e64: the shield, 5,000 XP, the key of wrath). DOSBox :95 pid 3966100.
+- No difference from the original; no code change.
+
 ## Player 627 (2026-12-25, run player_628): DQK closed; Heirs to Skull Crag begun (the Dutiocs fight won first try)
 
 - DQK close-out: `docs/progress/darkqueen.md` (areas, 47 won / 43 first try, 27 edits: 14 save, 13 live; Jeremy's

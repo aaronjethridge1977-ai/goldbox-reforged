@@ -1,0 +1,22 @@
+# Unlimited Adventures: Heirs to Skull Crag, story order (no cluebook). Player 628, 2026-12-25, from `uab route`
+# (the CRPG Addict's story order) and `uab areas` (the event counts). The measure (Lead 15:13): story areas finished
+# / story areas (12 below); side areas counted apart. Columns: the area name to log (as `uab areas` prints it, with
+# the GEO number), its events in the design's file, then notes. Revisits are logged under the same name.
+# Quests are one at a time: each sibling's quest takes flag 10 (var 29) when accepted and gives it back on return
+# (Kallithrea e44, Yemandra e51 / e70, Dazmilar e73 / e69), so the shield, lance and sword come in turn.
+GEO005 TOWN AT BEGIN	70	the caravan's purse, the Dutiocs fight (3,17)
+GEO006 SKULL CRAG TOWN	91	the inn (11,9), Dazmilar's suite (9,6: the sword quest, KRONDASZ)
+GEO008 SKULL CRAG KEEP	86	Morudel (flag 10), the chapel (17,20), Yemandra (3,27: the lance quest, TORNILEE)
+GEO011 CREEPY CAVES	87	the shield (Kallithrea's quest): ogres, rakshasa, minotaurs, drow
+GEO012 DRAGON CAVE	45	the lance (Yemandra's quest): hill giants, a dragon
+GEO013 FIRE PASS	31	fire giants, efreet; no rest anywhere
+GEO007 TOWN -- KIDNAP	52	the town as the story moves on
+GEO009 KEEP-KIDNAPPING	82	the keep, the kidnapping
+GEO010 KEEP -- ENDGAME	90	the keys, the Great Hall
+GEO018 KEEP LAST FIGHT	63	the last fight
+GEO019 KEEP-GAME WON	76	the end
+GEO001 DRAGONJAW MTS.	44	the overland (counted: done when the story leaves it)
+# Side areas (counted apart)
+GEO015 HALFING VILLAGE	76
+GEO017 OVERLAND  MINIS	83	griffon and displacer lairs, lizard men, the elven village
+GEO025 KEEP-KALLITHREA	64	the keep while Kallithrea's quest is open

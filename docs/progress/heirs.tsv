@@ -7,3 +7,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T15:01:54-05:00	player_628	heirs	start	GEO006 Skull Crag town		18
 2026-12-25T15:06:28-05:00	player_628	heirs	start	GEO008 Skull Crag keep		18
 2026-12-25T15:10:05-05:00	player_628	heirs	note	GEO008 Skull Crag keep	Morudel met (flag 10); Kallithrea's shield quest taken, ARDERIEL joined; slot F; run ends at the context line	18
+2026-12-25T15:17:06-05:00	player_629	heirs	start	GEO001 DRAGONJAW MTS.	to GEO011 for the shield	19
+2026-12-25T15:18:51-05:00	player_629	heirs	start	GEO011 CREEPY CAVES	entry 2 (23,12); slot G	19
+2026-12-25T15:26:46-05:00	player_629	heirs	won	GEO011 22,12 ogre ambush	first try, uaf auto 5.3 min, 457 XP each, nobody down; uapr 12.0	19
+2026-12-25T15:34:05-05:00	player_629	heirs	won	GEO011 16,13 hydras	first try, uaf auto 4.8 min, 3600 XP each; NIVLOC dying (bandaged) and CLARANA at 0, nobody dead; uapr 5.7	19
+2026-12-25T15:50:37-05:00	player_629	heirs	won	GEO011 19,11 spears and hell hounds	first try, uaf auto 9 min, 1730 XP each; CLARANA and ARDERIEL to 0 (bandaged), nobody dead; uapr 5.8	19
+2026-12-25T15:56:55-05:00	player_629	heirs	won	GEO011 21,12 wanderers	uaf auto 2.8 min, 285 XP each, nobody hurt	19
+2026-12-25T15:56:55-05:00	player_629	heirs	note	GEO011 CREEPY CAVES	slot J at 17,12 (safe zone), rested; next: 15,9 key fight (e26, uapr 5.4, party surprised), then 17,15 door, 22,17 rakshasas (the shield)	19
