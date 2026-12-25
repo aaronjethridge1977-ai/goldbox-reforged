@@ -139,7 +139,18 @@ static func train(m: PartyMember, game_path: String, classes: Array[int], rng: R
 	var dice: Array = cfg().get("hit_dice", [])
 	var hp := 0
 	var con := 0
+	# Death Knights past a class's name level (name_levels_at: START.EXE's image, DS:0x72A4, by the new level; fixed_hp):
+	# a fixed gain and no Constitution bonus, which replaces the classes' sum so far rather than adding to it (GAME.OVR
+	# 0x26F27; a -1 leaves the sum). DOSBox lab combat225 (slot E poked in Vingaard's hall): fighter 9 to 10 and 10 to 11
+	# +3 each (f/q4, u5), cleric 9 to 10 +2 (w3), mage 11 to 12 +1 (x5), mage 10 to 11 a die and CON (y6).
+	var names_at := _hex("name_levels_at")
+	var fixed: Array = cfg().get("fixed_hp", [])
+	var img := _img(game_path) if names_at >= 0 else PackedByteArray()
 	for c in classes:
+		if names_at >= 0 and names_at + c < img.size() and m.level_in(c) >= img[names_at + c]:
+			if c < fixed.size() and int(fixed[c]) >= 0:
+				hp = int(fixed[c])
+			continue
 		var sides := int(dice[c]) if c < dice.size() else 8
 		hp += maxi(CurseTraining._roll(1, sides, rng), CurseTraining._roll(1, sides, rng))
 		con += con_bonus(m, c)
