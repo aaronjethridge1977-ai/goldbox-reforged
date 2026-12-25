@@ -535,9 +535,23 @@ temple's menu Up steps the member and Home does nothing, Enter takes the lit wor
 heal_page (title, list_row, prompt, peak_levels_at, old_xp_at, old_hp_at, con_base_at), free, plain_menu, the eleven
 cures; temple_screen.gd pools_cure. After: f/b0, c0, g1, l1 (LUNA's page), j4, k0 pixel-equal to oursW w0, w1, w5, w8,
 w7, w10 but HP from the dice and the party list's HP; the saved F: SIR LOIN knight 8, 425,000, THAC0 47, saves 10 11 12
-12 13; LUNA TICK OKAY, HP 1, CON 17 17, max 33: the original's. Not seen: CURE DISEASE's and REMOVE CURSE's lines (game
-speed 0 hides them; Pools' words used), a real blindness, curse, poison or stoning (no save has one), RESTORATION's HP
+12 13; LUNA TICK OKAY, HP 1, CON 17 17, max 33: the original's. Not seen: CURE DISEASE's and REMOVE CURSE's lines (seen
+by Combat 229, below), a real blindness, curse, poison or stoning (no save has one), RESTORATION's HP
 back (old maximum 0x6A is 0 in every save).
+
+**The temple's cure lines (Combat 229, lab combat229; the original on :90 from slot E at 2,5, the game speed DS:0x8C3D
+poked to 200 so each line holds 20 s; ours on combat229/gameW2, Combat 228's gameW with SIR LOIN's shield cursed, .JNK
+byte 0x36):** **CURE DISEASE does nothing and says nothing** at any speed (f/c1, a second look d0 by H): the temple's
+case 1 (GAME.OVR 0x48E3) calls an empty routine (0x426B); ours had said IS NOT DISEASED (or lifted the diseases with IS
+CURED): game.json heal_page empty_cures. **RAISE DEAD** on LUNA TICK poked dead (a half-elf): LUNA TICK on row 18 in her
+list colour (light magenta: she can level up), IS RAISED on row 19 (f/h10, again r1). **REMOVE CURSE** on SIR LOIN with
+his readied shield poked cursed (item +0x36): no question, SIR LOIN, HAS AN ITEM UN-CURSED (f/k11); the shield unreadied
+(+0x34 0) and still cursed, so a second REMOVE CURSE says the same (m0); LUNA TICK with nothing cursed: IS NOT CURSED. CAST
+CURE ANYWAY?, YES: nothing said (p11, p12). Ours drew every name light cyan; now the list colour (GameScreen.name_color).
+**By the code only** (no save has a curse effect): the temple asks about effect 0x24 (Bestow Curse; GAME.OVR 0x4587), but
+the spell (0x2CD27) takes effect 0x2B, saying IS CURED. (0x3113D, DS:0x19F3) and then IS UNCURSED (DS:0x20F4, no hyphen),
+so a member cursed by the spell alone is asked nothing and stays cursed: heal_page curse_spell_drops 43, uncursed (ours had
+taken 0x24 with IS UN-CURSED). After: c1 (but SIR LOIN's poked HP), k11, m0, h10, p11, p12, q0 pixel-equal to oursC3.
 
 **Sebas' hideout, a shop's BUY and the leave question (Combat 228, lab combat228; the original on :90 from slot E with
 oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
