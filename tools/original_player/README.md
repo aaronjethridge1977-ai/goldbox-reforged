@@ -14703,6 +14703,39 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 590 (2026-12-24): trained at the Hall of Enhancement; A38 lost on try 1 (two dark wizards' DBFs), reloaded D
+
+- **Run `player_591`, 19:33 - 20:00, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (same).
+  **Slot D `ald591_a38door`** (guest level 1,10 W, in camp, full HP and spells; doors 36 and 37 open); C `ald589_ready`;
+  I camp saves; A, B, E-J kept. Run folder `~/gbr/player_lab/dq/runs/player_591/`.
+- **Block 16 holds every level** (a GO DOWN or the lift moves the party within it). The shaft (palace 18,2): GO DOWN,
+  1d10 to all (4), ground 7,17. **The air-lift is ground 7,16** (step N): WORKSHOP (20,17), GUEST ROOMS (7,2), PALACE.
+  **Workshop 20,16 is the shaft again** ('GOING DOWN?': 7 each, back to ground 7,17): not the lift.
+- **Workshop:** thieflords (book 19, event 39 at 16,23: TALK, GO AND LOOK, ATTACK): `dqf auto` won, 5,756 XP each,
+  275 steel, 2 gems (junk swords, slings, leather left). Book 21 (closed wing) = 14,21 W; **the Hall = 14,23** (44 at
+  14,22 is the sign): YES = the party menu; TRAIN lights only members due (magenta; grey = not due).
+- **Trained:** SIR knight 12, AXEL fighter 17, BAND cleric 17, BOO cleric 17, **LUNA mage 17: Power Word Stun** (the
+  choice list opens on its 1st row; 7th: PWS; 8th: Mind Blank, Otto's, PW Blind; 9th: Monster Summoning), **MOONSHINE
+  mage 16: Mass Charm** (8th: Mass Charm, Mind Blank, PW Blind), GRUNSCHKA fighter 27. Daenor (NPC) not trainable.
+  Re-entering: nobody lit (so MOONSHINE and GRUNSCHKA had one level each, not two). One Down a `dql` call in a pick list
+  (several Downs in one call moved nothing once).
+- **Guest level:** the Sleepy Siren Inn: from 6,6 step W (a safe camp, FIX 10:35 PM - 1:30 AM). **36 = 3,10 W** (locked:
+  BASH, GRUNSCHKA), **37 = 2,10 W** (glowing: CAST, BAND Dispel Magic: 'THE GLOW PULSES', then BASH, SIR). 1,10:
+  the voices; **A38 = step N to 1,9**.
+- **A38 lost, try 1** (fights.tsv): 2 enchanted auraks (72), 2 enchanted sivaks (63), 2 enchanted bozaks, 2 enchanted
+  kapaks, 2 enchanted baaz, **2 dark wizards (37)**, all at 14-19,0-2; the party at 26-30,13-14 (range ~12); `dqf area`:
+  all 12 inside one blast at 17,1. BOO acted first (Prayer); **then both wizards' Delayed Blast Fireballs hit the whole
+  bunched party (91 each, 45 on a save)**: SIR, AXEL, BAND, LUNA dead, MOONSHINE dying. Reloaded D.
+- **The gate after training:** the new slots are empty (FIX doesn't fill them): 10 SPELLS lines; waived (`dqsheet.py
+  SAVE --brief` writes the sheet first, then `waive "PART"`). **Fill them first next time:** at the inn MEMORIZE (BAND,
+  BOO: 2nd = Resist Fire; LUNA 7th = PWS), rest, save.
+- **A38 try 2 plan (for 591):** at the inn fill the slots; BOO's RING OF FIRE RESISTANCE is worn (BOO took 37 left of
+  95, the best); Resist Fire (BOO 1 + the two new 2nd slots) on LUNA, MOONSHINE, BAND at the door; FIX; save. Round 1:
+  each mage's first act Meteor Swarm or DBF at 17,1 (all 12 caught), PWS on a wizard still standing; clerics Prayer;
+  fighters hold back from auraks and sivaks (death blasts). Missed (a mage down in round 1): reload D, then ask the Lead
+  (card 17 after a 2nd loss).
+- No difference from the original; no code change.
+
 ## Player 589 (2026-12-24): A2 part 1 won by hand, part 2 passed by live edit (card 17); rested; at the shaft
 
 - **Run `player_590`, 19:05 - 19:25, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (same) at

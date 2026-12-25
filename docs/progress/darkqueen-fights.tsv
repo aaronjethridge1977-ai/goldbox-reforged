@@ -88,3 +88,5 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-24T18:35:32	player_588	darkqueen	set	A2			1	lost	32.0	hand		
 2026-12-24T19:03:30	player_589	darkqueen	set	A2			2	lost	28.0	hand		
 2026-12-24T19:17:30	player_590	darkqueen	set	A2			3	skipped	54.0	hand		part 1 (15 thieflords) won by hand, min 54; part 2 (7 enchanted draconians) passed by live edit (card 17), 12,175 XP each by the game
+2026-12-24T19:45:19	player_591	darkqueen	wander	block 16	GNOME THIEFLORD x1		1	won	0.2	auto	1	
+2026-12-24T19:58:44	player_591	darkqueen	set	ald-A38	ENCHANTED BAAZ x2, ENCHANTED KAPAK x2, ENCHANTED BOZAK x2, ENCHANTED SIVAK x2, ENCHANTED AURAK x2, DARK WIZARD x2		1	lost	1.0	hand		round 1: both dark wizards' DBF on the bunched party before our 2nd member; SIR AXEL BAND LUNA dead
