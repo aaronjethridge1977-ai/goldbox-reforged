@@ -24,6 +24,8 @@
 	"loot": {"ask_no_lit": true, "ask_yes_keeps_lit": true, "menu_keeps_choice": true},
 	"move_mode": true,
 	"_move_mode": "Main chat 304 (*seen*: the original's walking menu in pdlab, main 303's boots of the Player's saves, data/c303/pd303/<save>/A/boot.txt: MOVE AREA CAST VIEW ENCAMP SEARCH LOOK in a 3D area, MOVE ENCAMP on the area map; Talonius' Pools explore.pas MapMainMenu, read only): Silver's move mode; with it Combat 232's rule (5), the place line left blank after move mode's EXIT and the walking menu's Left / Right.",
+	"pictures": "vga",
+	"_pictures": "Main chat 305: Pools' picture blocks (one byte a pixel, each block's own palette: scripts/formats/ega_picture.gd decode_vga; docs/pools-changes.md section 1 and 7.8). The animated PIC / SPRIT blocks not decoded yet.",
 	"move_escape_leaves": true,
 	"_move_escape_leaves": "Main chat 305 (*seen*: pdlab, the Player's p168u_overland_71, data/c305/pd305/esc_p168u_overland_71/walk.txt: m, Right, Escape on the area map: MOVE ENCAMP again and the party a cell further east, 12 more hours; Talonius' Pools explore.pas MapMainMenu, read only: Esc in move mode clears it in the 3D view and on the area map, where it also ends the menu, so the step at the facing follows: overland_walk escape_steps). As Death Knights'.",
 	"overland_walk": {"flag": "0xD023", "x": "0xD024", "y": "0xD025", "heading": "0x49EA", "max_x": 37, "max_y": 14, "hours": 12, "escape_steps": true, "edge_clamps": true, "diagonals": true},

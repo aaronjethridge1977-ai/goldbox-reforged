@@ -60,6 +60,8 @@ static func frame_count(block: PackedByteArray) -> int:
 
 
 static func decode(block: PackedByteArray) -> EgaPicture:
+	if vga_game():
+		return decode_vga(block)
 	if not is_picture(block):
 		return null
 	var pic := EgaPicture.new()
@@ -112,8 +114,64 @@ static func decode_animated(block: PackedByteArray) -> EgaPicture:
 	return pic
 
 
+## Pools of Darkness' pictures (game.json "pictures": "vga"; main chat 305; Talonius' Pools blit.pas PreparePic, read
+## only; docs/pools-changes.md section 1): height byte, width byte (8-pixel cells), x and y words, frame count word,
+## the first palette slot, the palette's count less one, its RGB triples (6 bits each), a nibble each (the EGA / Tandy
+## colour), 32 bytes more when the palette is slots 32-143 (else 4), then one byte a pixel, each a palette slot.
+## Slots the block doesn't set are black here. Lab (data/c305/pic305): BIGPIC1 240, the area map, equal to the
+## original's screen (DOSBox, pdlab) in 36,199 of 36,480 pixels, the rest the party's mark and the picture's palette
+## cycling (Portrait.SelectPicturePalettePreset). The animated PIC and SPRIT blocks (key frame + RLE / XOR frames) not yet.
+static func vga_game() -> bool:
+	return String(GameData.game().get("pictures", "")) == "vga"
+
+
+static func vga_layout(block: PackedByteArray) -> Dictionary:
+	if block.size() < 10:
+		return {}
+	var h := block[0]
+	var w8 := block[1]
+	var n := block.decode_u16(6)
+	var first := block[8]
+	var count := block[9] + 1
+	var at := 10 + count * 3 + count / 2 + (32 if first == 32 and count == 112 else 4)
+	if h == 0 or w8 == 0 or n == 0 or block.size() != at + h * w8 * 8 * n:
+		return {}
+	return {"h": h, "w": w8 * 8, "n": n, "first": first, "count": count, "pixels": at}
+
+
+static func decode_vga(block: PackedByteArray) -> EgaPicture:
+	var l := vga_layout(block)
+	if l.is_empty():
+		return null
+	var rgb := PackedByteArray()
+	rgb.resize(768)
+	for i in int(l.count):
+		for c in 3:
+			var v := block[10 + i * 3 + c] & 63
+			rgb[((int(l.first) + i) & 255) * 3 + c] = (v * 255 + 31) / 63     # as DOSBox shows a 6-bit DAC value
+	var pic := EgaPicture.new()
+	pic.height = l.h
+	pic.width = l.w
+	pic.x = block.decode_u16(2)
+	pic.y = block.decode_u16(4)
+	var size: int = l.w * l.h
+	for f in int(l.n):
+		var px := PackedByteArray()
+		px.resize(size * 3)
+		var s: int = l.pixels + f * size
+		for i in size:
+			var c := block[s + i] * 3
+			px[i * 3] = rgb[c]
+			px[i * 3 + 1] = rgb[c + 1]
+			px[i * 3 + 2] = rgb[c + 2]
+		pic.frames.append(Image.create_from_data(l.w, l.h, false, Image.FORMAT_RGB8, px))
+	return pic
+
+
 ## Decodes either layout.
 static func decode_any(block: PackedByteArray) -> EgaPicture:
+	if vga_game():
+		return decode_vga(block)
 	var pic := decode(block)
 	if pic == null:
 		pic = decode_animated(block)

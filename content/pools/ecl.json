@@ -166,5 +166,7 @@
 		"_byte_bank": "Pools' bank 0 is bytes: type 0x01 reads and writes one, 0x03 and 0x81 two (little-endian, the high byte at the next address); the destination's type picks a write's width (section 4.2; scripts/ecl_vm.gd _value / _write). Not yet: GET TABLE / SAVE TABLE / FIND NPC's own widths, a type-0x02 destination.",
 		"window_raw": true,
 		"_window_raw": "The window is the member's raw 510-byte record (section 4.2b; scripts/ecl_vm.gd _char_get_raw / _char_set_raw, from RecordMap.from_engine: the live values), read and written a byte at a time with the byte bank's widths; writes reach the memorized spells, coins, current HP and status (Pools' others not yet). Main chat 301."
-	}
+	},
+	"press_text": "PRESS BUTTON OR ENTER TO CONTINUE",
+	"_press_text": "Main chat 305 (*seen*: pdlab, the new game's tour from the Player's p163a_start, data/c305/pd305/tour.txt pages 5_y and 6_Return, row 24: PRESS BUTTON OR ENTER TO CONTINUE, as Death Knights'); ours had Pool's PRESS <RETURN> OR BUTTON TO CONTINUE."
 }
