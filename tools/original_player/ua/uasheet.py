@@ -11,7 +11,8 @@ CKIT.EXE at run time.
   uasheet.py ram                    the party from RAM (the live game): name, HP now / max, AC, THAC0
   uasheet.py item N                 treasure item N (as the book's 'items 96 233' give them: ITEM.DAT record N-1)
   uasheet.py gate [SLOT]            the party gate (dqsheet's shape; uafight's aim / cast / use / do run it): exit 7 while
-                                    DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged; HURT warns only
+                                    DOWN, UNIDENTIFIED, UNREADIED or SPELLS hold a line with no reason logged; HURT
+                                    and LEVELS WAITING (with the design's training events) warn only
                                     (SLOT: default $UA_SAVE, else the newest slot written)
   uasheet.py waive "LINE" "REASON"  log a reason for a gate line ($UA_LAB/waivers.tsv; a changed line is a new line)
 MEMBER: a name or its start, any case.
@@ -256,8 +257,113 @@ def cmd_item(argv):
 	print('item %d: %s (VIEW before identified: %s) type %d wt %d value %d bonus %d' % (n, full_name(r), shown_name(r), r[0], u16(r, 4), u16(r, 6), r[8]))
 
 
+# --- spell lists, slots and the XP tables (Coach 47, gate item 2) -------------------------------------------------
+# Read from CKIT.EXE at run time, found by their shape (no offset kept):
+# - the spell records, 22 bytes each from spell 1: [0] the list (0 cleric, 1 druid, 2 magic-user, 3 special, 4 none),
+#   [2] the spell's level (found by the first 35 records: cleric 1-8, magic-user 9-21 at level 1, cleric 22-28 and
+#   magic-user 29-35 at level 2; the names table's order).
+# - the XP tables: 7 classes in CLASS_K's numbering (cleric 0, druid 1 unused (-1), fighter 2, paladin 3, ranger 4,
+#   magic-user 5, thief 6), 12 dwords each, entry j the XP for level j + 2 (ten levels given, 0 past them): AD&D's
+#   (fighter 2,001 ... 750,001; cleric 1,501; thief 1,251); every member of the lab's slots fits its levels. A
+#   multi-class member's XP is one number held against each class's table (CLARANA cleric 5 / magic-user 5 at 26,435).
+# The record (seen, Coach 47, the lab's slots C, D, I): +243 the known spells (bit i = spell i + 1: CLARANA ids 1-55,
+# TORNILEE the druid's 77-80); +259 the slots, three rows of nine (cleric, druid +268, magic-user +277), the Wisdom
+# bonus in (CLARANA cleric 5 at WIS 18: 5 / 5 / 2, the table's 3 / 3 / 1 and 2 / 2 / 1); a spell in memory once cast
+# reads its id + 128 until a rest relearns it (STRANILLA's four Magic Missiles 143 after the snake nest).
+LISTS = {0: 'cleric', 1: 'druid', 2: 'magic-user'}
+KNOWN_AT, SLOTS_AT = 243, 259
+_splv = None; _xpt = None
+
+
+def spell_levels():
+	"""{spell id: (list, level)} from CKIT.EXE's spell records."""
+	global _splv
+	if _splv is None:
+		import re
+		shape = [(0, 1)] * 8 + [(2, 1)] * 13 + [(0, 2)] * 7 + [(2, 2)] * 7
+		pat = b''.join(re.escape(bytes([c, 0, l])) + b'.' * 19 for c, l in shape)
+		m = re.search(pat, exe(), re.S)
+		if not m: sys.exit('uasheet: the spell records not found in CKIT.EXE')
+		e = exe(); n = len(spells()) - 1
+		_splv = {i: (e[m.start() + 22 * (i - 1)], e[m.start() + 22 * (i - 1) + 2]) for i in range(1, n + 1)}
+	return _splv
+
+
+def xp_tables():
+	"""{class number: [XP for level 2, 3, ...]} from CKIT.EXE (the fighter's row found by 2001, 4001, 8001, 18001)."""
+	global _xpt
+	if _xpt is None:
+		e = exe(); at = e.find(struct.pack('<4I', 2001, 4001, 8001, 18001))
+		base = at - 2 * 48
+		if at < 0 or struct.unpack_from('<I', e, base)[0] != 1501: sys.exit('uasheet: the XP tables not found in CKIT.EXE')
+		_xpt = {}
+		for k in range(7):
+			row = struct.unpack_from('<12I', e, base + 48 * k)
+			_xpt[k] = [x for x in row if 0 < x < 0xFFFFFFFF] if row[0] != 0xFFFFFFFF else []
+	return _xpt
+
+
+def slots(d, c):
+	"""{(list, level): slots} of a member (the record's three rows)."""
+	n = c['off'] + PRE
+	return {(k, i + 1): d[n + SLOTS_AT + 9 * k + i] for k in LISTS for i in range(9) if d[n + SLOTS_AT + 9 * k + i]}
+
+
+def known(d, c):
+	n = c['off'] + PRE
+	return [i + 1 for i in range(8 * 16) if d[n + KNOWN_AT + i // 8] >> (i % 8) & 1]
+
+
+def spell_check(d, c):
+	"""[line]: each (list, level) whose slots don't all hold an unspent spell: empty (MEMORIZE) or cast (rest)."""
+	lv = spell_levels(); out = []; kn = known(d, c)
+	for (k, i), s in sorted(slots(d, c).items()):
+		ready = sum(1 for x in c['mem'] if x < 128 and lv.get(x) == (k, i))
+		cast = sum(1 for x in c['mem'] if x >= 128 and lv.get(x - 128) == (k, i))
+		if ready < s:
+			empty = s - ready - cast
+			why = ', '.join(w for w in (('%d cast: rest to relearn' % cast) if cast else '', ('%d empty: MEMORIZE' % empty) if empty > 0 else '') if w)
+			if empty > 0 and not any(lv.get(x) == (k, i) for x in kn): why += ' (no %s spell of level %d known: SCRIBE one first)' % (LISTS[k], i)
+			out.append('%s: %s level %d holds %d of %d slots ready (%s)' % (c['name'], LISTS[k], i, ready, s, why))
+	return out
+
+
+def training():
+	"""{class name: ['GEO008 e13', ...]}: the design's training events (uabook's 'training' kind)."""
+	import uabook
+	out = {}
+	for n in uabook.area_numbers():
+		a = uabook.area(n)
+		for e, ev in a['events'].items():
+			k, s, subs = uabook.body(n, a, ev)
+			if k != 'training': continue
+			sq = ['%d,%d' % (x, y) for x, y, cc in uabook.squares(n) if cc['event'] == e]
+			if not sq:	# reached through another event (GEO008's hall: e12 at 6,24 hands on to e13)
+				src = [f for f, ef in a['events'].items() if ef.get('chain') == e or any(t == e for _, t in uabook.body(n, a, ef)[2])]
+				sq = ['%d,%d' % (x, y) for x, y, cc in uabook.squares(n) if cc['event'] in src]
+			for cl in ('mage', 'cleric', 'thief', 'fighter', 'paladin', 'ranger'):
+				if ev.get('train_' + cl): out.setdefault('magic-user' if cl == 'mage' else cl, []).append(
+					'GEO%03d e%d%s' % (n, e, (' at ' + ' '.join(sq)) if sq else ''))
+	return out
+
+
+def levels_waiting(c, where=None):
+	"""[line]: each class whose XP reaches a level above the member's (the race's level limit not read)."""
+	t = xp_tables(); num = {v: k for k, v in CLASS_K.items()}; out = []
+	for cl, n in c['lv'].items():
+		row = t.get(num.get(cl, -1)) or []
+		w = 0
+		while n + w - 1 < len(row) and c['xp'] >= row[n + w - 1]: w += 1
+		if w:
+			if where is None: where = training()
+			out.append('%s: %s %d -> %d (XP %s, level %d at %s); train at %s' % (c['name'], cl, n, n + w, format(c['xp'], ','),
+				n + 1, format(row[n - 1], ','), ', '.join(where.get(cl, [])) or 'no training event for %s in the design' % cl))
+	return out
+
+
 # --- the party gate (dqsheet's shape, Coach 46): the party uses all the strength it owns (Jeremy, 2026-12-23) ---
-GATE = ('DOWN', 'UNIDENTIFIED', 'UNREADIED')
+GATE = ('DOWN', 'UNIDENTIFIED', 'UNREADIED', 'SPELLS')
+WARN = ('LEVELS WAITING', 'HURT')
 WORN = {35: 'banded mail', 36: 'plate mail', 37: 'shield', 41: 'helm', 50: 'bracers', 59: 'ring', 61: 'elfin chain',
 	75: 'cloak'}	# ITEM.DAT types seen worn in the lab's saves (Coach 46): an unreadied one with none of its kind readied
 
@@ -266,9 +372,13 @@ def verdict(d):
 	"""{head: [lines]}: DOWN (a member not OKAY in the save), UNIDENTIFIED (an item with a word still hidden),
 	UNREADIED (an item not readied with a higher bonus than a readied one of the same ITEM.DAT type, same member; or a
 	magic worn item (WORN) with none of its kind readied),
-	HURT (HP under max: a warning only). UA's spell slots and XP tables are not read: no SPELLS or LEVELS lines."""
-	v = {h: [] for h in GATE + ('HURT',)}
+	SPELLS (Coach 47: a slot of a spell level not holding a spell ready: empty, MEMORIZE; cast, rest; a member not
+	OKAY is left to DOWN), HURT (HP under max) and LEVELS WAITING (XP past a level: train; Coach 47) warn only."""
+	v = {h: [] for h in GATE + WARN}; where = None
 	for c in members(d):
+		lw = levels_waiting(c, where)
+		if lw: where = where or training(); v['LEVELS WAITING'] += lw
+		if c['status'] == 0: v['SPELLS'] += spell_check(d, c)
 		if c['status'] != 0: v['DOWN'].append('%s: %s (HP %d/%d): raise or heal before a fight' % (c['name'], status_s(c), c['hp'], c['hpmax']))
 		elif c['hp'] < c['hpmax']: v['HURT'].append('%s: HP %d/%d' % (c['name'], c['hp'], c['hpmax']))
 		ready = [r for r in c['items'] if r[10]]
@@ -311,10 +421,11 @@ def gate(path=None):
 	open_ = [(h, x) for h in GATE for x in v[h] if x not in w]
 	head = 'PARTY GATE (uasheet, %s: %s)' % (how, os.path.basename(path))
 	if open_:
-		return False, '\n'.join([head + ': REFUSED, %d lines open. Fix them (READY in VIEW, identify, raise / heal), then '
-			'save, or log a reason for each: uasheet.py waive "LINE" "REASON".' % len(open_)] + ['  %s: %s' % hx for hx in open_])
+		return False, '\n'.join([head + ': REFUSED, %d lines open. Fix them (READY in VIEW, identify, raise / heal, '
+			'MEMORIZE, rest), then save, or log a reason for each: uasheet.py waive "LINE" "REASON".' % len(open_)] +
+			['  %s: %s' % hx for hx in open_] + ['  %s (warning only): %s' % (h, x) for h in WARN for x in v[h]])
 	return True, '\n'.join([head + ': clear' + (' (%d waived)' % sum(x in w for h in GATE for x in v[h]))] +
-		['  HURT (warning only): ' + x for x in v['HURT']])
+		['  %s (warning only): %s' % (h, x) for h in WARN for x in v[h]])
 
 
 def cmd_gate(argv):
