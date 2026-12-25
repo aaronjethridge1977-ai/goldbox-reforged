@@ -813,6 +813,21 @@ the north edge, ours a far wall's 8x8 piece from the other edge (f/q17, r2; game
 Pools and Silver view3d.pas GetWallType, read only). **Not compared:** the town's random fights (none at [4CA5] 0), Dave
 in the stocks (heroes only), the clock after the inn's rest beyond the frames.
 
+**The Cerberus graveyard's funeral (Combat 233, lab combat233; the original from slot H with [4C7C] 255 on the map's 21,4;
+ours by the same keys, the fight won by autowin, the original by Alt-X and CONTINUE BATTLE? NO):** ECL2.64: TWISTING PATHS
+..., the gate man's directions, A DOG SITS OVER A GRAVE TO THE NORTHEAST. (Up / Down on that PRESS step the lit member,
+as press_steps_member), the walk north past THE WARD ON THIS FENCE RADIATES EVIL. (8,13), 5,8 N's THE FUNERAL IS INSIDE.
+WILL YOU ENTER? YES, the mayor's funeral (NOTHING ATTACK CORPSE TELL PEOPLE: TELL PEOPLE, then the box's ATTACK CORPSE
+NOTHING with WHAT DO YOU DO: NOTHING), LAUGHTER FROM OUTSIDE, THE MAYOR'S BODY ANIMATES ..., the leadership page, the
+won page (340 each, FOUND NO TREASURE: pixel-equal), the corpses' and the smoke's pages ([4CA5] 1: Cerberus' undead
+town next). All equal (f/ga0-gi2) but ours' mini-map and the clock after the fight (a minute: Alt-X came a round in), and
+**one difference, fixed:** (7) **tile 0 of a wall's pieces is never drawn:** ours drew wall set 4's tile 0 (a "C" on black,
+8X8D2 block 4) in walls 8 and 9's pieces, a grid of C's over the graveyard's sky (f/gc6 against ours); the original
+leaves the backdrop (Talonius' Pools view3d.pas DrawWallSlice, read only: a slice of 0 is skipped). dungeon_view.gd
+_blit_part; Pool's tile lists have a clear tile 0 already, so only Death Knights' own tiles change. **Next in the
+graveyard:** the rest of ECL2.64 after the funeral (the dog, the coffins, the gravedigger, the runes and the four wards,
+the diary, the captive, the woman, the undead gate guards, the tunnel to Dargaard Keep), then Cerberus at [4CA5] 1.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
