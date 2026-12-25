@@ -1,0 +1,5 @@
+  8:                        ZOMBIE
+ 24:                        HITPOINTS 9
+ 40:                        AC 8
+178:  SPELL:FIREBALL
+189:  TARGET CENTER EXIT

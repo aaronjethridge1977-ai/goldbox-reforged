@@ -273,8 +273,9 @@ def cmd_buffs(m, a):
 		while 'PRESS RETURN' in bar:
 			t, bar, box = press('Return', hold=0.5); texts += [s for y, s, l in rows(t, 24, 168) if s not in before]
 		now = next((s for y, s, l in rows(t) if s.startswith(sp)), '(gone)') if 'CHOOSE SPELL' in bar else '?'
-		print('%s casts %s%s: %s | %s -> %s' % (name, sp, (' on ' + (tgt or name)) if 'ON WHOM' in ' '.join(texts) or tgt else '',
-			' / '.join(texts) or 'no message', was, now))
+		note = '  (harmless: the images from before are still up; Player 630)' if sp == 'MIRROR IMAGE' and 'UNAFFECTED' in ' '.join(texts) else ''
+		print('%s casts %s%s: %s | %s -> %s%s' % (name, sp, (' on ' + (tgt or name)) if 'ON WHOM' in ' '.join(texts) or tgt else '',
+			' / '.join(texts) or 'no message', was, now, note))
 		to_camp()
 	return r
 
