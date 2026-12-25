@@ -487,6 +487,24 @@ repainted its old rope over the seventh row's AC and HP after the join (the fram
 **Next on the path:** the tower's crypts (ECL2.48's events 2-14: the crypts torn open, the hordes, OFF LIMITS gates,
 YOU DESCEND WITH OTHER KNIGHTS; random undead after ten quiet steps, 0x8ADD) from slot J.
 
+**Vingaard's card game and the other first pages (Combat 227, lab combat227; the original on :90 from slot E; ours on
+combat225's gameR):** ECL1.33 disassembles whole with `ecldk.py --pools` (DKK's YES/NO and the rest are Pools'
+opcodes). The ON_GOTO at 0x842B (0-based): 13, 16, 18-21 the training hall (0x85C9), 17 the candle (0x871A), 22 Sebas
+(0x875D), 23 the bars (0x884D), 24 the temple (0x890B), 25 the inn (0x893A), 28-32 the shops (0x8A14), **39 the traders
+(0x99AC: 2,0 and 5,1)**, 40 and 14-15 nothing (0x8BC8). **The traders** (5,1 from 5,0 facing S, 0x4C0D 0; the visit sets
+it 2, so the next is EMPTY.): TRADERS PLAY CARDS. BUY A HAND FOR 5 STEEL? YES, WHO WILL BUY?, the buyer pays 5
+(0x9CC6), RANDOM 100 above 49 loses (YOU LOSE IT ALL., then the question again); **a win first shows an empty PRESS
+BUTTON page** (the WAIT_KEY under the skipped PRINT), then YOU WIN! YOU'VE GOT 10 STEEL. WHAT DO YOU DO STAY IN / CASH
+OUT; after STAY IN a win keeps the last YOU WIN text over PRESS BUTTON (f/h7w1); CASH OUT adds the pot to the buyer
+(SIR LOIN 1,340 to 1,350) and leaves EXIT with the text cleared (f/t31); past 120 the traders quit (0x86ED, not
+reached). Ours: every page equal but ours' QoL mini-map (oursC c0-c6c, oursD d0-d2 against f/r31, r40, r41, r52, r53,
+h7w1, t31, g1). **First pages, equal but the mini-map** (f/e* against oursE): the candle (4,10 from the east: 'WELCOME.
+BUY A CANDLE?'), the temple (2,5: A TEMPLE. NEED HEALING?), the inn (15,2: ROOMS COST 4 STEEL), the hall at 5,6 and at
+10,4 (from the east and from the south), 8,14's 'WE MEET AGAIN.', 12,11 (event 35) nothing. Lab note: combat224's
+dspoke.py leaves the old square byte (DS:0xC077), so the first step can raise the old square's YOU ARE ABOUT TO LEAVE;
+after a NO there the next square's event did not run once (10,4, f/e13c3, not again with 0xC077 poked: e13h1), so a
+poke writes 0xC077 too. Not compared: the shops (0x8A14), Sebas' hideout, the inn's and temple's later pages.
+
 **The crypts, the tunnel west, SIR GARREN and Lord Soth (Combat 221, lab combat221; the original on :90; new original
 slots D (the tunnel ECL2.49 1,0 S, after Sturm's tomb and a random fight at 1,14), G (the tunnel 8,11 W, before SIR
 GARREN), H (the map of the lands at the tower after the tunnel); ours on combat221/dkgameI with the original's SAVE):**
