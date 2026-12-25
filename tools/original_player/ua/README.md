@@ -162,7 +162,12 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   **221** on the member (str the member's own combat id, dur 0); after the fight some stayed (BARBARUS four, CLARANA one)
   and went into the save; BARBARUS still took every turn in the next fight. **223 (hell hound):** "BREATHES FIRE" at one
   member every turn it had one in reach (5 of 5, 6 of 6), 7 damage (its level), 3 on a save, a bite besides some
-  turns. **219 (efreeti):** not fire immunity (a Fireball did 16, 8 on a save) and a sword hurt it: still '?'. GAME
+  turns. **219 (efreeti, Coach 53):** fire resistance as Pool's efreeti: a fire spell does 1 less a die, never under its
+  dice count, then the save halves. Seen in the nest (the efreeti's whole record, six of them; 219 cleared in RAM on
+  three: their effect-list pointer at record+4 set to 0): a Fireball rolls once for every target; 6d6 rolled 20 (the
+  members took 20): 219 took 14 and 7 on a save, a cleared one 10 on a save; 5d6 rolled 8: 219 took 5 (8 - 5 = 3, up to
+  the dice count 5), a cleared one 8. uapr counts it (0.75 x the dice less a fire spell) and names it. A sword hurt it as
+  usual. GAME
   SPEED in a fight (SPEED, SLOWER) keeps each message up longer. uamon names them, uafight's status too (52, 218, 221,
   225, 226); uapr counts 223 and 224 (six ghouls against slot D's party: 30.9 -> 2.5 without TURN; six hell hounds
   13.1 -> 3.2). **uasheet waive** takes a line that appears twice (two like items) with one reason.
