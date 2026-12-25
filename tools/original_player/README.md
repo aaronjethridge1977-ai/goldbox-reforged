@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 624 (2026-12-25): the iron flower won by hand, first try; stopped live at the ATTACK / WAIT / LEAVE menu
+
+- **Run `player_625`, 12:55 - 13:21, unattended.** DOSBox :96 **pid 3573250**. Run folder `runs/player_625/`
+  (`plan_flower.md`, `f1.log` the whole fight, `flower_after.log`).
+- **To the door:** 11,5 -> 5,4 crosses flaming walls (YES; 1-6 HP each, two walls); slot B at 10,5, FIX, **slot C
+  `tof625_flowerdoor`** (5,4 W, full HP). PR 1.7 all spells, 0.4 weapons only. Sword and board readied by hand in VIEW
+  ITEMS (SIR LS+4 / Shield +3, AXEL LS+4 / Shield +2, GRUNSCHKA LS / Silver Shield +3); two stale gate lines waived (the
+  save predates the readying). Camp buffs: Globe (MOONSHINE), Minor Globe (LUNA), Prayer, Bless (SIR). W to 4,4.
+- **The fight (*seen*):** start at range 6-12; the sivaks (move 24) are in contact by round 1's end. **Hold Person:
+  UNAFFECTED on bozak and two baaz** (and out of range at 8: the aim shows no TARGET). **Fire lands in full:** Delayed
+  Blast 85 on a sivak, Fireballs kill baaz and kapaks. **A dying enchanted sivak EXPLODES** (fire on everyone near, 10-32
+  each, three squares off too). A bozak's Ice Storm hit all (casters then lose CAST that round). **A baaz hit sticks the
+  weapon** (GRUNSCHKA 'LOSES HIS WEAPON'). BOO fell to 19 under five foes, Heal on himself (93), later Heal on AXEL (22 ->
+  137). BOO's blow broke bozak 17's spell ('LOST A SPELL'; the fire shield zaps 12-14). The last sivak fled into a
+  corner out of spell reach; AXEL walked over and killed it (its blast took him 137 -> 55). **Won, nobody dead: 15,850
+  XP each, 8 gems, 475 steel (SHARE).**
+- **Then 9CCC on:** GIVE_EXP, the texts ('OPEN THE SHAFTS!'), **ATTACK / WAIT / LEAVE**: stopped there at the wrap
+  line, **live, no save** (mid-script). Party hurt, spells spent. Fallback: slot C and replay.
+- Next: the menu (WAIT straight to NEW_ECL 64; ATTACK = the dragons fight with 10 gnome allies, its own card), block 43.
+  No difference from the original; no code change.
+
 ## Player 623 (2026-12-25): the Grathanich chase mapped; down the gnomes' stair, the mirror passed, saved at the iron flower's door
 
 - **Run `player_624`, 12:41 - 12:53, unattended.** DOSBox :96 **pid 3523484** (start.sh restarted it). Run folder
