@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""uawalk.py: walking in Unlimited Adventures (Heirs to Skull Crag) (Coach 44).
+
+  uawalk.py where               the square and facing (RAM), the area loaded (its header found in RAM), the zone and
+                                its rest rule, the event on the square
+  uawalk.py route X Y [--through]   the way from here to X,Y on this area's walls (GEO file), round every event
+                                square but the goal (each kind printed); --through: the shortest way, events or not
+  uawalk.py go X Y [--through]  walk that way: turns and steps by keys, the square checked in RAM after each step;
+                                texts (PRESS RETURN) are printed and passed; stops on anything else. With no way
+                                round the events it refuses (exit 4) unless --through
+  uawalk.py safe                the nearest squares where the zone lets the party rest safely, reachable round events
+  uawalk.py steps NNEES         walk these sides (N E S W), the same checks
+  uawalk.py map [R]             the area's map (R: only R squares round the party): @ the party, letters the events
+                                (c fight, t text, $ treasure, > transfer, ? choice, s shop/temple/inn, ! other), | and _
+                                walls that block
+  uawalk.py area                the loaded area only (number and name)
+
+The map's walls are the files' (strongbox walk.passable: a side blocks when its obstruction is 14 or 15); locked doors
+count as open (UA says nothing at a locked door without its key: the walk stops there as 'blocked').
+Exit: 0 arrived / done; 3 stopped on a menu, a fight or a question (the screen printed: decide, then go on);
+4 blocked (the square did not change); 5 moved off the route (a teleport, a transfer, a turn-back text).
+Settings: uacore.py. The area: GEO file headers matched in RAM (cached in /tmp/uawalk_<pid>.json); UA_AREA=N forces it.
+"""
+import json, os, re, sys, time, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uacore as u
+import uabook as book
+
+ua = u.reader(); walk = ua.walk
+SIDES = ua.SIDES; STEP = {'north': (-1, 0), 'east': (0, 1), 'south': (1, 0), 'west': (0, -1)}
+FACE = {'north': 0, 'east': 2, 'south': 4, 'west': 6}
+LET = {'combat': 'c', 'combat_pick_one': 'c', 'encounter': 'c', 'text': 't', 'npc_says': 't', 'treasure': '$',
+	'combat_treasure': '$', 'go_to_area': '>', 'teleport': '>', 'stairs': '>', 'guided_tour': '>', 'choice_buttons': '?',
+	'choice_list': '?', 'yes_no': '?', 'password': '?', 'who_tries': '?', 'who_pays': '?', 'shop': 's', 'temple': 's',
+	'small_town': 's', 'tavern': 's', 'training': 's', 'vault': 's', 'camp': 's', 'tavern_tales': 's'}
+
+
+def _file(n):
+	return open(os.path.join(u.DSN, 'GEO%03d.DAT' % n), 'rb').read()
+
+
+def signature(n):
+	"""The area's name and zone names (header bytes 118-262): they stay as in the file in RAM (some header bytes
+	don't); in RAM the header (file offset 24) is followed by the map (file offset 322)."""
+	return _file(n)[24 + 118:24 + 262]
+
+
+def loaded_area(m):
+	"""The number of the area whose header sits in RAM (cached by address; ties broken by the map after it)."""
+	if os.environ.get('UA_AREA'): return int(os.environ['UA_AREA'])
+	cache = '/tmp/uawalk_%d.json' % m.m.pid
+	try:
+		c = json.load(open(cache)); addr, n = int(c['addr']), int(c['area'])
+		if m.rd(addr, 144) == signature(n): return n
+	except (OSError, ValueError, KeyError): pass
+	ram = m.rd(0, 0xA0000); hits = []
+	for n in book.area_numbers():
+		sig = signature(n); i = ram.find(sig)
+		while i >= 0:
+			hdr = i - 118; d = _file(n); cells = d[322:322 + 6 * 64]
+			same = sum(1 for k in range(len(cells)) if ram[hdr + 290 + k] == cells[k])
+			hits.append((same, i, n)); i = ram.find(sig, i + 1)
+	if not hits: return None
+	hits.sort(reverse=True); same, i, n = hits[0]
+	if len(hits) > 1: print('uawalk: area headers in RAM: %s; GEO%03d taken (its map matches best)' % (
+		' '.join('GEO%03d@%05X(%d)' % (n_, i_, s_) for s_, i_, n_ in hits), n), file=sys.stderr)
+	json.dump(dict(addr=i, area=n), open(cache, 'w'))
+	return n
+
+
+def ev_kind(n, e):
+	a = book.area(n); ev = a['events'].get(e)
+	return ua.EVENTS[ev['type']][0] if ev else '?'
+
+
+def event_squares(n):
+	"""{(x, y): first event's kind} for every square with an event."""
+	return {(x, y): ev_kind(n, c['event']) for x, y, c in book.squares(n) if c['event']}
+
+
+def bfs(n, start, goal, avoid):
+	a = book.area(n); s = (start[1], start[0]); g = (goal[1], goal[0])
+	way = {s: None}; q = collections.deque([s])
+	while q:
+		at = q.popleft()
+		if at == g: break
+		for side in SIDES:
+			to = walk.passable(a, at[0], at[1], side)
+			if to and to not in way and ((to[1], to[0]) not in avoid or to == g):
+				way[to] = (at, side); q.append(to)
+	if g not in way: return None
+	sides = []; p = g
+	while way[p]: sides.append(way[p][1]); p = way[p][0]
+	return sides[::-1]
+
+
+def plan(n, start, goal, through=False):
+	ev = event_squares(n); ev.pop(tuple(start), None)
+	sides = None if through else bfs(n, start, goal, set(ev))
+	crossed = []
+	if sides is None:
+		sides = bfs(n, start, goal, set())
+		if sides is None: return None, []
+		x, y = start
+		for sd in sides:
+			x, y = x + STEP[sd][1], y + STEP[sd][0]
+			if (x, y) in ev and (x, y) != tuple(goal): crossed.append('%d,%d %s' % (x, y, ev[(x, y)]))
+	return sides, crossed
+
+
+def short(sides):
+	out = []
+	for sd in sides:
+		c = sd[0].upper()
+		if out and out[-1][0] == c: out[-1][1] += 1
+		else: out.append([c, 1])
+	return ' '.join('%s%d' % (c, k) if k > 1 else c for c, k in out)
+
+
+def cmd_where(m, argv):
+	x, y, f = m.square(); n = loaded_area(m)
+	t, bar, ls = u.screen()
+	s = '%d,%d %s' % (x, y, u.FACING.get(f, f))
+	if n:
+		z = book.rest_rule(n, x, y); a = book.area(n); W = a['header']['width']; e = a['cells'][y * W + x]['event']
+		s += ' | GEO%03d %s | zone %s: rest %s' % (n, book.aname(n), z['name'], z['rule'].split(':')[0])
+		if e: s += ' | event %d %s here' % (e, ev_kind(n, e))
+	else: s += ' | the area not found in RAM'
+	print(s + ' | ' + (bar or '(no bar)'))
+	return 0
+
+
+def cmd_area(m, argv):
+	n = loaded_area(m); print('GEO%03d %s' % (n, book.aname(n)) if n else 'not found'); return 0
+
+
+def cmd_route(m, argv):
+	gx, gy = int(argv[0]), int(argv[1]); x, y, f = m.square(); n = loaded_area(m)
+	sides, crossed = plan(n, (x, y), (gx, gy), '--through' in argv)
+	if sides is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
+	print('%d,%d -> %d,%d: %d steps: %s' % (x, y, gx, gy, len(sides), short(sides)))
+	if crossed: print('  no way round the events: crosses ' + '; '.join(crossed))
+	return 0
+
+
+def turn_to(m, side):
+	for attempt in range(3):	# a key pressed while the game finishes a text is lost (seen after a 2-page text)
+		x, y, f = m.square(); d = (FACE[side] - f) % 8
+		if not d: return
+		if d == 2: u.keys('Right')
+		elif d == 6: u.keys('Left')
+		else: u.keys('Right', 'wait=0.3', 'Right')
+		t0 = time.time()
+		while time.time() - t0 < 1.2 and m.square()[2] != FACE[side]: time.sleep(0.05)
+
+
+def settle(m):
+	"""After a step: pass PRESS RETURN texts (printed); return the bar when walking, else (stopped) the screen."""
+	time.sleep(0.35); n = 0
+	while True:
+		t0 = time.time()
+		while True:
+			t, bar, ls = u.screen()
+			if u.walking(bar) or 'PRESS RETURN' in bar or 'PRESS ENTER' in bar: break
+			if time.time() - t0 > 2.5: break
+			time.sleep(0.2)
+		if u.walking(bar):
+			# an event starts a moment after the step (seen: the bar back, then the text): walking twice, 0.5 s apart
+			time.sleep(0.5); t, bar, ls = u.screen()
+			if u.walking(bar): return None
+			continue
+		if 'PRESS RETURN' in bar or 'PRESS ENTER' in bar:
+			body = [s.strip() for y, s, _ in t if 128 <= y < 168 and s.strip()]
+			print('   text: ' + ' / '.join(body)); u.keys('Return'); time.sleep(0.6); n += 1
+			if n > 20: return ls
+			continue
+		return ls
+
+
+def walk_sides(m, sides, goal=None):
+	x, y, f = m.square()
+	for i, sd in enumerate(sides):
+		turn_to(m, sd)
+		want = (x + STEP[sd][1], y + STEP[sd][0])
+		for attempt in range(2):
+			u.keys('Up')
+			t0 = time.time()
+			while time.time() - t0 < 1.2 and m.square()[:2] == (x, y): time.sleep(0.05)
+			stop = settle(m)
+			if m.square()[:2] != (x, y) or stop: break
+		nx, ny, nf = m.square()
+		if (nx, ny) == (x, y) and not stop:
+			print('blocked at %d,%d going %s (step %d of %d)' % (x, y, sd, i + 1, len(sides))); return 4
+		if (nx, ny) != want and (nx, ny) != (x, y):
+			print('moved off the route: at %d,%d (wanted %d,%d)' % (nx, ny, *want))
+			if stop: print('the screen:'); [print('  ' + s) for s in stop]
+			return 5
+		x, y = nx, ny
+		if stop:
+			print('stopped at %d,%d (step %d of %d); the screen:' % (x, y, i + 1, len(sides))); [print('  ' + s) for s in stop]
+			return 3
+	print('arrived %d,%d %s' % (x, y, u.FACING.get(m.square()[2])))
+	return 0
+
+
+def cmd_go(m, argv):
+	gx, gy = int(argv[0]), int(argv[1]); x, y, f = m.square(); n = loaded_area(m)
+	t, bar, ls = u.screen()
+	if not u.walking(bar): print('not walking: %s' % bar); return 3
+	sides, crossed = plan(n, (x, y), (gx, gy), '--through' in argv)
+	if sides is None: print('no way from %d,%d to %d,%d on GEO%03d' % (x, y, gx, gy, n)); return 4
+	print('%d,%d -> %d,%d: %s%s' % (x, y, gx, gy, short(sides), ('  (crosses ' + '; '.join(crossed) + ')') if crossed else ''))
+	if crossed and '--through' not in argv:
+		print('REFUSED (exit 4): no way round the events (Coach 44: a fallback walked a tunnel-collapse trap and the keep '
+			'gate); check them (uabook square), then --through, or go to a nearer square'); return 4
+	return walk_sides(m, sides, (gx, gy))
+
+
+def cmd_steps(m, argv):
+	sd = {'N': 'north', 'E': 'east', 'S': 'south', 'W': 'west'}
+	sides = [sd[c] for c in ''.join(argv).upper() if c in sd]
+	t, bar, ls = u.screen()
+	if not u.walking(bar): print('not walking: %s' % bar); return 3
+	return walk_sides(m, sides)
+
+
+def cmd_safe(m, argv):
+	x, y, f = m.square(); n = loaded_area(m); a = book.area(n); W = a['header']['width']; z = book.zones(n)
+	ev = event_squares(n); out = []
+	for (sy, sx) in walk.spread(a, [(y, x)]):
+		zz = z[a['cells'][sy * W + sx]['zone']]
+		if zz['forbidden'] or zz['chance'] or (sx, sy) in ev: continue
+		sides = bfs(n, (x, y), (sx, sy), set(ev) - {(x, y)})
+		if sides is not None: out.append((len(sides), sx, sy, zz['name']))
+	if out:
+		for k, sx, sy, nm_ in sorted(out)[:8]: print('%d,%d zone %s: %d steps' % (sx, sy, nm_, k))
+		return 0
+	near = []
+	for (sy, sx) in walk.spread(a, [(y, x)]):
+		zz = z[a['cells'][sy * W + sx]['zone']]
+		if zz['forbidden'] or zz['chance'] or (sx, sy) in ev: continue
+		sides, crossed = plan(n, (x, y), (sx, sy), True)
+		if sides is not None: near.append((len(crossed), len(sides), sx, sy, zz['name'], crossed))
+	if not near: print('no safe square reachable on GEO%03d (uabook rest %d)' % (n, n)); return 4
+	print('no safe square round the events; across them (check each: uabook square %d X Y; then go X Y --through):' % n)
+	for c, k, sx, sy, nm_, crossed in sorted(near)[:6]: print('%d,%d zone %s: %d steps, crosses %s' % (sx, sy, nm_, k, '; '.join(crossed)))
+	return 0
+
+
+def cmd_map(m, argv):
+	x0, y0, f = m.square(); n = loaded_area(m); a = book.area(n); W, H = a['header']['width'], a['header']['height']
+	r = int(argv[0]) if argv else 99; ev = event_squares(n)
+	xs = range(max(0, x0 - r), min(W, x0 + r + 1)); ys = range(max(0, y0 - r), min(H, y0 + r + 1))
+	print('GEO%03d %s, the party at %d,%d %s' % (n, book.aname(n), x0, y0, u.FACING.get(f)))
+	print('    ' + ''.join('%-2d' % (x % 100) if x % 5 == 0 else '  ' for x in xs))
+	blk = lambda x, y, s: a['cells'][y * W + x][s][1] in (walk.BLOCKED, walk.FALSE_DOOR)
+	for y in ys:
+		row = ''; under = ''
+		for x in xs:
+			ch = '@' if (x, y) == (x0, y0) else LET.get(ev.get((x, y)), '!') if (x, y) in ev else '.'
+			row += ch + ('|' if blk(x, y, 'east') else ' ')
+			under += ('_' if blk(x, y, 'south') else ' ') + ' '
+		print('%2d  %s' % (y, row)); print('    ' + under)
+	return 0
+
+
+def main(argv):
+	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
+	f = globals().get('cmd_' + argv[0])
+	if not f: print(__doc__); return 2
+	return f(u.Mem(), argv[1:])
+
+
+if __name__ == '__main__':
+	sys.exit(main(sys.argv[1:]))
