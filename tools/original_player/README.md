@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 623 (2026-12-25): the Grathanich chase mapped; down the gnomes' stair, the mirror passed, saved at the iron flower's door
+
+- **Run `player_624`, 12:41 - 12:53, unattended.** DOSBox :96 **pid 3523484** (start.sh restarted it). Run folder
+  `runs/player_624/` (`stair.log`, `parley.log`, `down2.log`, `var.py`: reads ECL vars live, from the save image's place
+  in RAM found once from slot I; `var.py 019B 00BE`).
+- **The ending's route (*code*, GLB block 44 = ECL 65; ending in block 43 = ECL 64):** the tower has levels ([019B] 4 the
+  tripod hall, 3, 2, ...). Block 44's vars [0097..] are swapped with [02BD..] on entry. [00BB] 0 after the dragon, so the
+  rest chance is **0** (82A3): FIX anywhere. The ending: **level 2's event 13 (2-4,4) = the iron flower** (9B56, needs
+  [00A1] bit 1): COMBAT (4 ench. sivaks, 3 baaz, 2 kapaks, 2 bozaks; won or not, on to the end), then ATTACK/WAIT/LEAVE
+  (ATTACK = a dragons fight with 10 gnome allies, sets [00C4]), then [019B] 99 and NEW_ECL 64: block 43 8F9A, more fights
+  (ATTACK optional; one at 9363 unconditional), **the grapple shot: WHO, [0418] >= d20** (a miss only changes the text),
+  the flight home. **[00A1] bit 1 is set by the mirror parley** (squares 50-55, 9530).
+- **Played:** slot G, FIX (slot H `tof624_fixed`); N through the flaming wall to **5,19 (event 90): STAIRS, 'the gnomes have
+  chiseled one block loose', GO DOWN? YES** -> level 3 at 21,2. **The parley at 18,5 (event 54):** TALK, the mirror,
+  **LEAVE** (no fight; [00A1] 1, [00BA] 2). Slot J `tof624_parley`. The fire platform at 23,6 didn't fire (needs a door
+  entry, [009A] 2). Walking to the 19,1 stair, a chasm wall at 24,3 asked JUMP? (NO); the next walk E fell without asking
+  (block 44 8654: asked once) **to level 2 at 11,5** (7-15 HP each): where we wanted. FIX. **Slot A `tof624_level2`**
+  (11,5 E, full HP): the iron flower's door save.
+- Level 2's squares: avoid **event 2** (a locked draconian cell: fight), **105** (14,0 and 14,2: NEW_ECL 63), 40-55 (the
+  mirror again). [00BC] counts down on plain squares (13 left): at 0 the aurak-with-a-mirror fight (A2DC).
+- Next: the iron flower (set fight: card, plan, PR first; enchanted draconians: one loss then the live edit), then the
+  ending. No difference from the original; no code change.
+
 ## Player 622 (2026-12-25): the five-headed dragon won by hand, first try; the ending's Grathanich chase begins
 
 - **Run `player_623`, 12:06 - 12:45, unattended.** DOSBox :96 **pid 3463167** (start.sh restarted it). Run folder
