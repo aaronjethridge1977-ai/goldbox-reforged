@@ -120,8 +120,15 @@ def member(d, o):
 		sex='female' if r[n - 4] else 'male', align=al[r[n - 3]] if r[n - 3] < 9 else '?', lv=lv,
 		stats=[(r[n + 16 + 2 * k], r[n + 17 + 2 * k]) for k in range(6)], strpc=r[n + 28], hpmax=r[n + 33],
 		saves=list(r[n + 35:n + 40]), move=r[n + 40], level=r[n + 41], mem=mem, thac0=60 - r[n + 288], ac=60 - r[n + 289],
-		dmg=(r[n + 293], r[n + 295], r[n + 297]), hp=r[n + 299], movenow=r[n + 300], count=r[n + 97])
+		dmg=(r[n + 293], r[n + 295], r[n + 297]), hp=r[n + 299], movenow=r[n + 300], count=r[n + 97], status=r[n - 2])
 	return c
+
+
+STATUS = {0: 'OKAY', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCONSCIOUS', 5: 'DYING', 6: 'DEAD', 7: 'STONED',
+	8: 'GONE'}	# the byte at name-2, as in combat (DQK's numbers; seen in a save: DEAD 6 after a snake's poison, Coach 46)
+
+
+def status_s(c): return STATUS.get(c['status'], 'status%d' % c['status'])
 
 
 def members(d):
@@ -169,8 +176,8 @@ def cmd_party(argv):
 	p = u.save_path(argv[0]) if argv else newest(); d = open(p, 'rb').read()
 	print('%s (area %d at %d,%d)' % (p, d[u.SAVE_AREA], d[1024], d[1025]))
 	for c in members(d):
-		print('%-12s %-22s HP %3d/%-3d AC %3d THAC0 %2d XP %7d  plat %d gems %d jewelry %d  %d items' % (c['name'], lv_s(c),
-			c['hp'], c['hpmax'], c['ac'], c['thac0'], c['xp'], c['plat'], c['gems'], c['jewel'], c['count']))
+		print('%-12s %-22s HP %3d/%-3d %-11s AC %3d THAC0 %2d XP %7d  plat %d gems %d jewelry %d  %d items' % (c['name'], lv_s(c),
+			c['hp'], c['hpmax'], status_s(c), c['ac'], c['thac0'], c['xp'], c['plat'], c['gems'], c['jewel'], c['count']))
 		if c['mem']: print('             spells: ' + spell_s(c))
 
 
@@ -182,6 +189,7 @@ def item_line(r):
 def cmd_show(argv):
 	d = u.save_bytes(argv[0]); c = find(members(d), argv[1])
 	print('%s: %s %s %s, %s, age %d; %s' % (c['name'], c['sex'], c['race'], c['cls'], c['align'], c['age'], lv_s(c)))
+	print('  %s' % status_s(c))
 	print('  HP %d/%d  AC %d  THAC0 %d  damage %dD%d%+d  movement %d (base %d)  encumbrance %d' % (c['hp'], c['hpmax'], c['ac'],
 		c['thac0'], c['dmg'][0], c['dmg'][1], c['dmg'][2], c['movenow'], c['move'], c['enc']))
 	st = ' '.join('%s %d%s' % (k, a, ('(%d)' % c['strpc']) if k == 'STR' and c['strpc'] else '') for k, (a, b) in zip(('STR', 'INT', 'WIS', 'DEX', 'CON', 'CHA'), c['stats']))

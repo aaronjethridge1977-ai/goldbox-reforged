@@ -16,8 +16,8 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | `uab` | uabook.py | the Heirs book from the files: `areas`, `area N [--short]`, `event N E [--save S]` (each event [ran] / [not run], the vars' values), `state SLOT [N]` (vars by name, events run per area), `square N X Y [--save S]`, `rest N`, `find TEXT`, `monsters`, `graph`, `route` |
 | `uaw` | uawalk.py | `where` (square, area from RAM, zone and rest rule, the event here); `go X Y` round every event square (refuses, exit 4, when it can't: `--through` after checking them); `steps NNEE`; `route X Y`; `safe` (nearest safe rest squares); `map [R]` |
 | `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `load SLOT` (LOAD ANYWAY? YES, the hall's BEGIN); `leave` |
-| `uas` | uasheet.py | the party from a save: `[SLOT]` (class and levels, HP now / max, AC, THAC0, XP, money, spells in memory), `show SLOT MEMBER`, `items SLOT [MEMBER]` (VIEW's names and the full ones), `item N` (a treasure id), `ram` (HP now / max from the live game) |
-| `uaf` | uafight.py | the fight tool: Dark Queen's fight.py with UA's addresses (`uaf help` for every command): `list`, `map`, `status`, `adj`, `aim TARGET`, `cast`, `use`, `watch`, `do`, `auto [--quick]`, and **`turn KEY... / turn aim T / turn cast S [T]`** (Player wish 2: the action, then only the damage lines and one table line of both sides; the full watch in `runs/<run>/watch.log`). No party gate for UA yet |
+| `uas` | uasheet.py | the party from a save: `[SLOT]` (class and levels, HP now / max, status (OKAY / DEAD ...), AC, THAC0, XP, money, spells in memory), `show SLOT MEMBER`, `items SLOT [MEMBER]` (VIEW's names and the full ones), `item N` (a treasure id), `ram` (HP now / max from the live game) |
+| `uaf` | uafight.py | the fight tool: Dark Queen's fight.py with UA's addresses (`uaf help` for every command): `list`, `map` (the arena's walls '#', double-cost ':'), `status`, `adj`, `aim TARGET`, `cast`, `use`, `watch`, `do`, `auto [--quick]` (walks round the walls), and **`turn KEY... / turn aim T / turn cast S [T]`** (Player wish 2: the action, then only the damage lines and one table line of both sides; the full watch in `runs/<run>/watch.log`). No party gate for UA yet |
 | `uam` | uamon.py | monsters from MONST.GLB and the design's MONSTnnn overrides: `N` or `NAME` (HP, AC, THAC0, attacks, damage, level, move, saves, spells), `list [TEXT]`, `fight AREA EVENT` (a set fight's groups) |
 | `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `xp SLOT MEMBER|all +N`, `hp SLOT MEMBER N`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
@@ -80,6 +80,11 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   minotaurs, ogres, hill giants and ogre mage matched the file on HP, THAC0, AC (but the minotaur: file 6, fight 5)
   and damage dice (uamon.py's docstring has the offsets). Class-built monsters (Sir Dutiocs, the road guards) read
   AC 10 and 1D2 in the file: their AC and weapon come from their items.
-- **Arena walls (wish 1), not found yet:** an outdoor arena has no blocking terrain (LADY ILLIS stepped onto a tree
-  square for one move); a tile grid sits at PSP+0x41B23 (grass 69, trees 44 / 68) but drawing is not blocking. The
-  walls need an indoor fight to find (the keep's cellar, or a dungeon).
+- **Arena walls (wish 1), found (Coach 46, GEO008 10,14's snake nest, the keep's cellar):** the combat map sits behind a
+  far pointer (uafight.py's docstring has the offsets): the view's origin, then a terrain index per square (50 x 25);
+  CKIT's terrain table gives each index a move cost, 255 = no entry. An indoor arena has diagonal wall bands (indexes
+  5 / 4 / 14: 5 is the open half, members stand on it; 4 and 14 refused every step); outdoors trees (44) cost 2 and
+  grass 1, so trees don't block (Coach 45's tree step). The tile grid Coach 45 saw is this map, read 24 bytes late.
+  `uafight map` marks '#' walls and ':' double cost; `auto` / `step_to` plan round the walls from the first step.
+- **A member's status in the save (Coach 46):** the byte at name-2, as in combat (DEAD 6 after a snake's poison, HP 0,
+  the can-act byte +286 cleared); `uasheet` prints it.

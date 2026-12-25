@@ -22,6 +22,13 @@ PSP, uacore.ckit_psp):
   the name at +96; from the name: HP max +33, can act +286, side +287 (0 the party and allies, 1 the foes), AC front
   +289 (60 - x), HP now +299 (DQK's offsets -5 from +286 on), the class -7, the levels +56+k, the spells in memory
   +102; the effects list's far pointer at record+4 (10-byte entries, the next pointer at +6).
+- the arena's terrain (Coach 46, GEO008 10,14's snake nest in the keep's cellar, an indoor arena with diagonal walls):
+  a far pointer at PSP+0x3D6AB to the combat map: +2 the view's left column, +4 its top row (words), +9 the 50 x 25
+  terrain indexes (row stride 50); the terrain table at PSP+0x37035 gives each index (1-based, 4 bytes) its move cost
+  first: 255 no entry. Seen: floor 23 cost 1; the diagonal wall band 5 / 4 / 14, where 5 costs 1 (members stood on it,
+  CLARANA stepped onto it) and 4 and 14 are 255 (two steps onto 4 and one onto 14 refused); outdoors grass 69 cost 1,
+  trees 44 cost 2 (Coach 45's tree step). `map` marks '#' walls and ':' double cost; the walls go into step_to's
+  BLOCKED before the first step, so auto's walk-in plans round them (it no longer learns them by refusals).
 The status byte: name-2 (0 OKAY, 4 UNCONSCIOUS, 5 DYING, 6 DEAD: DQK's numbers; seen on four fallen foes).
 No party gate yet for UA (fight.py's is Dark Queen's dqsheet): aim, cast, use and do act at once.
 Settings: uacore.py (DISPLAY: the lab's DOSBox).
@@ -84,6 +91,83 @@ def combatants(m):
 
 
 fight.combatants = combatants
+
+
+# --- the arena's terrain (row 14, Player wish 1; Coach 46) --------------------------------------------------------
+MAPPTR = 0x3D6AB	# a far pointer to the combat map: +2 the view's left column (word), +4 its top row, +9 the 50 x 25 cells
+TERRAIN = 0x37035	# the terrain table in CKIT's data: 4 bytes a terrain index (1-based): move cost (255 none), 3 more
+WALL_COST = 255
+
+
+def terrain(m):
+	"""(cells, costs, view origin) of the fight on screen, or None when the map does not read as one: cells the terrain
+	index per square (row stride 50), costs[t] the move cost of terrain t (0 is off the arena: blocks)."""
+	try:
+		o, s = struct.unpack_from('<HH', m.rd(m.psp + MAPPTR, 4)); rec = s * 16 + o
+		if not s or rec < m.psp: return None
+		head = m.rd(rec, 9); cells = m.rd(rec + 9, fight.W * fight.H)
+		tab = m.rd(m.psp + TERRAIN, 4 * 71)
+	except Exception: return None
+	costs = [WALL_COST] + [tab[4 * k] for k in range(71)]
+	if costs[1:5] != [WALL_COST] * 4 or costs[5] != 1: return None	# the table's first entries, as read in coach_ua
+	if max(cells) > 71: return None
+	return cells, costs, (head[2], head[4])
+
+
+def walls(m):
+	"""(walls, slow): the squares no one can enter (cost 255 or terrain 0) and the ones that cost double (2)."""
+	t = terrain(m)
+	if not t: return set(), set()
+	cells, costs, _o = t; W = fight.W
+	wl = {(i % W, i // W) for i, c in enumerate(cells) if costs[c] == WALL_COST}
+	sl = {(i % W, i // W) for i, c in enumerate(cells) if 1 < costs[c] < WALL_COST}
+	return wl, sl
+
+
+_combatants2 = fight.combatants
+
+
+def combatants_walls(m):
+	"""The list, and the arena's walls into fight.BLOCKED, so step_to / auto plan round them from the first step."""
+	cs = _combatants2(m)
+	if cs: fight.BLOCKED.update(walls(m)[0])
+	return cs
+
+
+fight.combatants = combatants_walls
+
+
+def cmd_map(m, a):
+	"""fight.py's map with the terrain: '#' a wall (no entry), ':' double cost (outdoor trees), '.' open."""
+	cs = fight.combatants(m); grid = m.rd(m.psp + fight.ARENA, fight.W * fight.H); W, H = fight.W, fight.H
+	me = fight.actor(m); wl, sl = walls(m)
+	letters = {}; pl = iter('123456789'); fl = iter('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
+	for w in cs: letters[w.id] = next(pl, '+') if w.side == fight.PARTY_SIDE else next(fl, '?')
+	used = [(i % W, i // W) for i in range(W * H) if grid[i]]
+	if '--all' in a or not used: x0, x1, y0, y1 = 0, W - 1, 0, H - 1
+	else:
+		pad = 4
+		x0 = max(0, min(p[0] for p in used) - pad); x1 = min(W - 1, max(p[0] for p in used) + pad)
+		y0 = max(0, min(p[1] for p in used) - pad); y1 = min(H - 1, max(p[1] for p in used) + pad)
+	print('    ' + ''.join('%-2d' % (x % 100) if x % 2 == 0 else '  ' for x in range(x0, x1 + 1)))
+	for y in range(y0, y1 + 1):
+		row = ''
+		for x in range(x0, x1 + 1):
+			k = grid[y * W + x]
+			row += (letters.get(k, '?') if k else '#' if (x, y) in wl else ':' if (x, y) in sl else '.') + ' '
+		print('%2d  %s' % (y, row))
+	if not wl and not sl: print('(no terrain read: walls unknown)' if not terrain(m) else '(no walls on this arena)')
+	else: print("'#' wall (no entry)  ':' double move cost  '.' open")
+	for w in cs:
+		if not w.size: continue
+		rg = (' range %d' % min(fight.dist((me.x, me.y), s) for s in w.squares())) if me else ''
+		print('%s #%-2d %-16s %s HP %d/%d %s%s' % (letters[w.id], w.id, w.name, '/'.join('%d,%d' % s for s in w.squares()),
+			w.hp, w.hpmax, w.st(), rg))
+	if me: print('turn: %s at %d,%d' % (me.name, me.x, me.y))
+	return 0
+
+
+fight.cmd_map = cmd_map
 
 
 def party(m):
