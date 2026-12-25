@@ -766,6 +766,22 @@ give_exp_text_40 (the one-member message cut the same way: code only). Ours afte
 YOUR ESCAPE IS CUT OFF. (fleeing the wolf), the death dragon's flight branch (YOU SUCCEED IN FLEEING ...), the
 DO YOU CONTINUE? leaving page from inside.
 
+**The kuo-toan ship (Combat 232, lab combat232; the original from slot H on the map's 5,8 with [4C3C] 4, frames f/S0-ZN5;
+ours oursShip by the same keys, its three fights won by autowin, the ambience line at 2,6 pinned alike):** ECL2.65: the
+cell, the cell block, the slaves' plan (JOURNAL ENTRY 15), the galley, the pantry, the dining room (IGNORE HIM, then FIGHT:
+a slave tugs, IGNORE THE KUO-TOA: bored), the hall at 6,7, the temple with YES and its fight (2772 each; the torches set
+the ship ablaze), the slaves' BURN THE BOAT at 11,11, the deck at 10,9, the rummaging fight at 10,3 (SEARCH YES), the
+captain's chamber at 12,4, the closet at 14,5 (DAMAGE 2d5+3 on all seven, the page breaking mid-line with DAMAGE. carried
+over; 942 XP and a MACE taken, TAKE lit after), the kuo-toa at 11,6 (RETREAT to 9,6, then ATTACK, 3482 each, THE WAY IS NOW
+CLEAR), the bow at 15,6 (GIVE_EXP 60000's line overwritten at once by YOU LEAP...), and ECL1.17's AS THE SHIP BURNS... and
+CONGRATULATIONS ... EXPERIEN (a second look at Combat 232's 40-character cut). All equal (cmpq.py; fights aligned by
+page: the won pages f/ZA2, ZD2 and ZK3 pixel-equal) but the clock, the closet's roll (the original 6, ours 9) and the HP
+that follow from it. **One difference:** (6) **a script menu opens on its first word:** after IGNORE HIM FIGHT's FIGHT was
+taken by its letter, the original's FIGHT ANYWAY IGNORE THE KUO-TOA came up with FIGHT ANYWAY lit (f/X18); ours kept the
+letter's place, IGNORE THE KUO-TOA (second look: Talonius' Pools eclvm.pas EclHMenu sets the light to the first word, read
+only): game.json menus script_menu_first, Champions' rule (ecl_vm.gd). Ours after the fix: oursX, f/X16-X18 equal.
+**Not compared:** the ship's other answers (FIGHT ANYWAY, the cell guard's branches, NO at the temple and the closet).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
