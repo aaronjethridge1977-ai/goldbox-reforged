@@ -155,6 +155,9 @@
 	},
 	"divide_remainder": "0x0029",
 	"rules": {
+		"picture_blocks_monster": true,
+		"give_exp_text_40": true,
+		"_picture_blocks_monster": "Combat 232's request (board 2026-12-25 10:56; Death Knights seen in DOSBox, docs/death-knights-changes.md): SPRITE_START draws nothing over a script PICTURE (Talonius' Pools eclvm.pas ShowPicture / DisplayMonster, read only); give_exp_text_40: GIVE_EXP's line cut to 40 characters (the same request).",
 		"print_colour": "0x0039",
 		"_print_colour": "PRINT and PRINT_CLEAR draw in the colour bank 0's 0x39 holds as they run, 10 when 0 or over 15 (Talonius' Pools eclvm.pas EclPrint, read only; Silver's always 10); ECL1 writes 14 for a speaker's words 778 times and 0 698 times (main chat 304, ecl_vm.gd text_colour).",
 		"byte_bank": true,
