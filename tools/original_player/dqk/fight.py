@@ -761,6 +761,11 @@ def step_to(m, me, foe, n=12, stop=1):
 
 
 MAGE_NEAR = 3	# a mage walking into spell range stops this many squares from the nearest foe
+# the Gold Box class ids (DQK's and UA's lists: 0 cleric, 5 magic-user, 11 cleric / magic-user)
+CURERS = (0, 11)	# cure first (a member under --heal in reach, herself included)
+MAGES = (5, 11)	# the mage's turn (Fireball, Magic Missile, the weapon in reach; no walking in)
+CASTERS_BACK = [False]	# a cleric with no foe in reach GUARDs instead of walking in (uafight sets it: Player 628)
+FB_KEEP = lambda me: 40	# blast()'s keep (squared squares) when casting Fireball: room for a delayed spell (uafight: 10 for a magic-user)
 WALK_MAGES = [False]	# auto --walk-mages (Player 627; Coach 49: not yet tried in a fight)
 
 
@@ -772,7 +777,7 @@ def auto_turn(m, me, pend, fb, heal):
 	if not fs: return 'no foes', 0
 	foe = min(fs, key=lambda w: (reach(me, w), w.hp, w.id))
 	mem = me.memorized(m) if (me.lv_cleric or me.lv_mage) else []
-	if me.cls == 0 and me.lv_cleric:	# a cleric: a cure on a member under 1/3 within reach
+	if me.lv_cleric and me.cls in CURERS:	# a cleric (a cleric / magic-user too, Player 628): a cure on a member under 1/3 within reach (herself included)
 		hurt = sorted((p for p in ps if p.size and p.status == 0 and p.hp < p.hpmax * heal and reach(me, p) <= 1),
 			key=lambda p: p.hp / max(1, p.hpmax))
 		cure = next((c for c in CURES if c in mem), None)
@@ -782,8 +787,8 @@ def auto_turn(m, me, pend, fb, heal):
 				pend[me.name] = ('cure', hurt[0].name)
 				return '%s on %s (HP %d/%d)' % (cure, hurt[0].name, hurt[0].hp, hurt[0].hpmax), 0
 			back_to_menu()
-	if me.cls == 5:	# a mage: Fireball on a cluster, else Magic Missile, else melee in reach, else GUARD
-		if 'FIREBALL' in mem and blast(m, me, fb, keep=40):
+	if me.cls in MAGES:	# a mage: Fireball on a cluster, else Magic Missile, else melee in reach, else GUARD
+		if 'FIREBALL' in mem and blast(m, me, fb, keep=FB_KEEP(me)):
 			r, o = quiet(cmd_cast, m, ['FIREBALL', '--no-watch'])
 			if r == 0:
 				pend[me.name] = ('area', None)
@@ -810,7 +815,9 @@ def auto_turn(m, me, pend, fb, heal):
 	r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])
 	if r == 0: return 'attacks #%d %s' % (foe.id, foe.name), 0
 	back_to_menu()
-	if r in (5, 6) and me.cls != 5:	# 5 no TARGET (out of reach), 6 the panel blank (out of sight): walk in
+	if r in (5, 6) and CASTERS_BACK[0] and me.cls in CURERS:	# a cleric stays back (Player 628: CLARANA walked into four hell hounds)
+		end_turn(); return 'GUARD (a cleric kept back; no foe in weapon reach)', 0
+	if r in (5, 6) and me.cls not in MAGES:	# 5 no TARGET (out of reach), 6 the panel blank (out of sight): walk in
 		st = step_to(m, me, foe)
 		if st == 'attacked': return 'stepped in and attacked #%d %s' % (foe.id, foe.name), 0
 		if st == 'spent': return 'moved toward #%d %s (moves spent)' % (foe.id, foe.name), 0

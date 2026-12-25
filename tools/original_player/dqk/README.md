@@ -184,3 +184,6 @@ Player 529's `tombs529_fixed` at 17,26).**
   copy): on CAST SPELL ON WHOM it presses SELECT ('s'). fight.py (Coach 49, Player 626-627): `cast` waits up to 2 s
   more for a slow aim (METEOR SWARM's ~1.5 s); `auto --walk-mages` (mages walk into range, 3 squares short; not yet
   tried in a fight) and `auto --kind set`.
+  auto's classes by id (Coach 49, Player 628): CURERS (0, 11) cure first, MAGES (5, 11) take the mage's turn;
+  `CASTERS_BACK` and `FB_KEEP` are hooks (uafight: clerics back, a magic-user's Fireball keep 10; DQK unchanged but a
+  cleric / magic-user now cures and casts as a mage instead of walking in).

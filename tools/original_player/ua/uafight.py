@@ -98,6 +98,10 @@ fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: '
 	# troll 225 (3 rounds) then 226 (3 HP back a round), 218 its count to rising (216 / 217).
 	52: 'PARALYSED (a ghoul\'s touch)', 221: 'HUGGED (an owlbear)', 218: 'RISES AGAIN IN (rounds)',
 	225: 'REGENERATES IN (rounds)', 226: 'REGENERATES 3 HP A ROUND'})
+# auto (Player 628, GEO011): clerics kept back; a magic-user's Fireball went off at once in the lab (STRANILLA, Coach 49:
+# the efreeti fight), a cleric / magic-user's came at her next turn (CLARANA, the troll test): only the latter needs room
+fight.CASTERS_BACK[0] = True
+fight.FB_KEEP = lambda me: 10 if me.cls == 5 else 40
 _combatants = fight.combatants
 
 
