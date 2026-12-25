@@ -409,6 +409,7 @@ func begin_arrival() -> void:
 	backdrop_line = 9
 	arrival_hide = -1
 	arrival_at = []
+	refresh_carry = true   # Silver's EclInit and NewEclDone (see refresh_carry)
 
 
 func _arrival_load(bit: int) -> void:
@@ -461,6 +462,9 @@ func start(entry: int) -> State:
 	draw_dirty = false
 	dirty_from_damage = false
 	dirty_kept = false
+	if refresh_carry and EclScript.rule("refresh_flags_carry"):
+		draw_dirty = true
+		dirty_kept = true
 	ecl_gfx = false
 	damage_seen = false
 	place_hold = false
@@ -516,6 +520,13 @@ var dirty_from_damage := false
 ## spriteShown); a treasure's or fight's COMBAT sets neither (check 741, DOSBox: after the pouch's treasure the line
 ## shows "13,1 W 17:27").
 var dirty_kept := false
+## Silver Blades (rule refresh_flags_carry; main chat 301, DOSBox twice: Mines level 9's canary, ECL2.51 0x96D2, STAY:
+## the tainted air's DAMAGE, then 0x97F2's PICTURE 255 and CALL 0x2DCB; the first event after the level's arrival keeps
+## the place line "51,50 E" at EXIT, the same event again blanks it; Talonius' Silver Blades eclvm.pas EclCall,
+## NewEclDone, EclInit and eclmenu WriteGbvm, read only): the refresh's flags for a move or turn, the sky or colours and
+## a load or arrival live across scripts (a plain step clears none of them) until a refresh CALL redraws. Set by
+## begin_arrival and a script's write of those cells; each script starts with them pending (draw_dirty, dirty_kept).
+var refresh_carry := false
 var ecl_gfx := false
 var damage_seen := false
 var place_hold := false
@@ -965,6 +976,8 @@ func _note_redraw(addr: int, value: int) -> void:
 		draw_dirty = true
 		dirty_from_damage = false
 		dirty_kept = true
+		if state == State.RUNNING:
+			refresh_carry = true   # a script's write, not the walk's (see refresh_carry)
 
 
 func write_var(addr: int, value: int) -> void:
@@ -2523,6 +2536,7 @@ func _exec(ins: Dictionary) -> void:
 					draw_dirty = false
 					dirty_from_damage = false
 					dirty_kept = false
+					refresh_carry = false
 					ecl_gfx = false
 					damage_seen = false
 					# The redraw also wipes an approaching figure: City Hall's guard (3:8 0xB3D9)
