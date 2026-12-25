@@ -789,6 +789,17 @@ Player's door save (`.lab/for-jeremy/deathknights-durfey`, slot F), all six memb
 each member's menu in both rounds; the Up/Down rule and BANDAGE's condition also in the Pools rebuild's menu and combat
 routines (*rebuild*, read only), which agree.
 
+- **Training past name level (Combat 225; GAME.OVR 0x26E39, the hit points of a level; DOSBox on :90, slot E's
+  members poked in memory in Vingaard's hall):** a class at or past its name level (START.EXE's image 0x12F84, DS:0x72A4,
+  by the new level: cleric 10, druid 15, fighter 10, paladin 10, ranger 11, mage 12, thief 11, knight 10) gains a fixed 3
+  (fighter, paladin, knight), 2 (cleric, ranger, thief) or 1 (mage) and no CON bonus; the fixed value replaces the sum
+  of the classes before it (a multi-class: not seen); below it the best of two dice and CON as before. Seen: AXEL
+  GREASE 9 to 10 and 10 to 11 +3 rolled and max (f/q4, u5), BAND AIDA 9 to 10 +2 (w3), MOONSHINE 11 to 12 +1 after the
+  spell pick (x5), LUNA TICK 10 to 11 a die and CON (+2, max +4; y6). Ours (krynn_training name_levels_at, fixed_hp):
+  AXEL and MOONSHINE trained the same in ours (oursT: rolled 71 / max 103, 24 / 38; THAC0 49, 43). The saves after a
+  poked level: the original's own recompute set the table's values for the new level, ours moved the record's by the
+  table's change (equal from a record whose saves fit its level, as Combat 224's AXEL 8 to 9); open whether DKK keeps
+  a member's own offsets (Champions' KILDIRF did).
 - **KNIGHT CHANGE ORDER (Combat 225, lab combat225; GAME.OVR 0x19EA8 the petition, 0x19DA5 the change; DOSBox on :90
   from slot E in Vingaard's hall, SIR LOIN's record poked in memory, f/b05-p20):** nothing for a member with no knight
   level (0x4C) or a Rose (order 0x22 = 3; combat224 f/k3); else a page: the name centred on row 3, IS PETITIONING TO
