@@ -58,8 +58,10 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 every member, SPACE back at the stop line. Writes a line to fights.tsv (dqfights.py).
                                 No party gate (a wanderer comes unprepared). README "Fewer random fights".
                                 --walk-mages: a mage with FIREBALL or MAGIC MISSILE and no foe in range or sight walks
-                                toward the nearest foe and stops 3 squares short (Player 627; Coach 49: not yet tried
-                                in a fight). --kind set: fights.tsv's kind for a set fight (default wander).
+                                toward the nearest foe and stops 3 squares short (Player 627; seen in UA's Dutiocs
+                                fight, Coach 50: CLARANA walked in twice); with MAGIC MISSILE in memory it first aims
+                                the weapon --dry at the 4 nearest and walks when none is in sight (an aborted spell
+                                ends a UA turn). --kind set: fights.tsv's kind for a set fight (default wander).
   THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
   leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
   Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
@@ -693,6 +695,16 @@ def cast_on(m, me, spell, targets, n=4):
 AIMLOG = []	# why each aim of the last cast_on failed (auto logs it)
 
 
+def in_sight(m, targets):
+	"""AIM --dry on each of TARGETS (the weapon's aim, nothing pressed, EXIT after): True at the first the panel shows
+	(in sight), False when none does (auto --walk-mages: walk before casting, Coach 50)."""
+	for f in targets:
+		r, o = quiet(cmd_aim, m, ['#%d' % f.id, '--dry', '--no-watch'])
+		back_to_menu()
+		if r == 0: return True
+	return False
+
+
 def blast(m, me, fb, r2=10, rng=10, keep=None):
 	"""The best Fireball square (the area model of `area`: foes within r2 caught, no member within keep (default r2)),
 	within rng of me; (square, foes caught) or None when fewer than fb. A delayed spell lands a turn later: cast it
@@ -766,7 +778,8 @@ CURERS = (0, 11)	# cure first (a member under --heal in reach, herself included)
 MAGES = (5, 11)	# the mage's turn (Fireball, Magic Missile, the weapon in reach; no walking in)
 CASTERS_BACK = [False]	# a cleric with no foe in reach GUARDs instead of walking in (uafight sets it: Player 628)
 FB_KEEP = lambda me: 40	# blast()'s keep (squared squares) when casting Fireball: room for a delayed spell (uafight: 10 for a magic-user)
-WALK_MAGES = [False]	# auto --walk-mages (Player 627; Coach 49: not yet tried in a fight)
+SPELL_IMMUNE = lambda w: False	# a foe our spells don't touch (uafight: the rakshasa's 40, Player 629): auto casts none on it
+WALK_MAGES = [False]	# auto --walk-mages (Player 627; first tried in a fight Coach 50: UA's Dutiocs fight)
 
 
 def auto_turn(m, me, pend, fb, heal):
@@ -788,6 +801,8 @@ def auto_turn(m, me, pend, fb, heal):
 				return '%s on %s (HP %d/%d)' % (cure, hurt[0].name, hurt[0].hp, hurt[0].hpmax), 0
 			back_to_menu()
 	if me.cls in MAGES:	# a mage: Fireball on a cluster, else Magic Missile, else melee in reach, else GUARD
+		sfs = [w for w in fs if not SPELL_IMMUNE(w)]	# Player 629: MAGIC MISSILE on a rakshasa (immune)
+		if not sfs: mem = [s for s in mem if s not in ('FIREBALL', 'MAGIC MISSILE')]	# none to cast on: no walking in either
 		if 'FIREBALL' in mem and blast(m, me, fb, keep=FB_KEEP(me)):
 			r, o = quiet(cmd_cast, m, ['FIREBALL', '--no-watch'])
 			if r == 0:
@@ -795,16 +810,21 @@ def auto_turn(m, me, pend, fb, heal):
 				if 'SPELL:' in screen()[1]: return auto_spell(m, me, pend, fb)
 				return 'FIREBALL (delayed: aimed when it asks)', 0
 			back_to_menu()
-		why = 'no MAGIC MISSILE in memory'
+		why = 'no MAGIC MISSILE in memory' if sfs else 'every foe immune to spells'
+		spells = 'FIREBALL' in mem or 'MAGIC MISSILE' in mem	# before the filter below (Coach 50: STRANILLA GUARDed)
+		near = sorted(sfs, key=lambda w: (reach(me, w), w.hp, w.id))[:4]
+		if WALK_MAGES[0] and 'MAGIC MISSILE' in mem and reach(me, foe) > MAGE_NEAR and not in_sight(m, near):
+			mem = [s for s in mem if s != 'MAGIC MISSILE']	# none of the 4 nearest in sight: walk, don't cast (Coach 50: in
+			why = 'MAGIC MISSILE: none of the 4 nearest in sight'	# UA an aborted spell ends the turn, so the walk never came)
 		if 'MAGIC MISSILE' in mem:	# the memorized list read first (cast ones are +128: not counted)
-			f = cast_on(m, me, 'MAGIC MISSILE', sorted(fs, key=lambda w: (reach(me, w), w.hp, w.id)))
+			f = cast_on(m, me, 'MAGIC MISSILE', sorted(sfs, key=lambda w: (reach(me, w), w.hp, w.id)))
 			if f: return 'MAGIC MISSILE on #%d %s' % (f.id, f.name), 0
 			if 'AIM USE' not in screen()[1]: return 'MAGIC MISSILE: no foe in range or sight (aborted; %s)' % ' ;; '.join(AIMLOG), 0
 			why = 'MAGIC MISSILE: no foe in range or sight (aborted; %s)' % ' ;; '.join(AIMLOG)
 		r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])	# a sling, a staff, a dagger in reach
 		if r == 0: return '%s: attacks #%d %s' % (why, foe.id, foe.name), 0
 		back_to_menu()
-		if WALK_MAGES[0] and ('FIREBALL' in mem or 'MAGIC MISSILE' in mem) and reach(me, foe) > MAGE_NEAR:	# walk into range (Player 627:
+		if WALK_MAGES[0] and spells and reach(me, foe) > MAGE_NEAR:	# walk into range (Player 627:
 			st = step_to(m, me, foe, stop=MAGE_NEAR)	# STRANILLA stood at the start square all the Dutiocs fight)
 			if st in ('near', 'spent', 'stuck'):
 				if 'MOVE/ATTACK' in screen()[1]: keys('d', 'wait=0.6')	# DONE: end the move where it got

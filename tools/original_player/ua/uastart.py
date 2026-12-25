@@ -102,7 +102,9 @@ def where():
 
 
 def main(argv):
-	if not argv or argv[0] in ('-h', '--help'): print(__doc__); return 0
+	if not argv or argv[0] in ('-h', '--help', 'help'): print(__doc__); return 0
+	if not re.fullmatch(r'[A-Ja-j]', argv[0]):	# Coach 50: 'uastart.py help' booted (stopping the Player's DOSBox on :95)
+		print('uastart.py: SLOT must be a letter A-J, not %r (nothing started)' % argv[0]); return 2
 	slot = argv[0].lower(); run = os.environ.get('LEAD_RUN', 'run')
 	if '--run' in argv: run = argv[argv.index('--run') + 1]
 	word = argv[argv.index('--word') + 1].lower() if '--word' in argv else None

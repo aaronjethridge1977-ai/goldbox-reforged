@@ -73,6 +73,21 @@ def turn_table():
 	return t if all(r[0] == 99 for r in t) and t[12][1] == 99 else None
 
 
+def weapon_plus(c):
+	"""The plus of the member's readied weapon (Player 629: --no-spells read 0.0 on rakshasas, our +1 swords taken as
+	plain): the highest bonus [8] of a readied item whose type is a hand item (DISK1/ITEMS.DAT's 16-byte type rows,
+	[0] the slot, 0 = the hand: the table dqsheet reads in DQK); 0 with none."""
+	global _TYPES
+	if _TYPES is None:
+		try: _TYPES = open(os.path.join(u.ROOT, 'DISK1', 'ITEMS.DAT'), 'rb').read()
+		except OSError: _TYPES = b''
+	pl = [r[8] - 256 if r[8] > 127 else r[8] for r in c['items'] if r[10] and len(_TYPES) >= 16 * r[0] + 16 and _TYPES[16 * r[0]] == 0]
+	return max(pl + [0])
+
+
+_TYPES = None
+
+
 def party_rows(d):
 	sp = uasheet.spells(); out, left = [], []
 	for c in uasheet.members(d):
@@ -83,7 +98,7 @@ def party_rows(d):
 		cls = 'mage' if cl == ['magic-user'] else next((k for k in cl if k != 'magic-user'), 'fighter')
 		b = c['dmg'][2]; b = b - 256 if b > 127 else b
 		out.append(dict(name=c['name'], hp=c['hp'], ac=c['ac'], thac0=c['thac0'], attacks=d[n + 75] / 2 or 1,
-			dice=[c['dmg'][0], c['dmg'][1], b], plus=0, level=max(c['lv'].values() or [c['level']]), cls=cls,
+			dice=[c['dmg'][0], c['dmg'][1], b], plus=weapon_plus(c), level=max(c['lv'].values() or [c['level']]), cls=cls,
 			spells=[sp[x] for x in c['mem'] if x < 128 and x < len(sp)], saves=c['saves'], front=cls != 'mage',
 			turn=max(c['lv'].get('cleric', 0), c['lv'].get('paladin', 0) - 2, 0), elf=d[n - 8] == 0))	# CKIT's races: Elf first
 	return out, left
