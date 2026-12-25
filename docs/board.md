@@ -150,6 +150,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -170,6 +171,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -635,7 +637,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-24 17:39 · P252 · desk → main, player · **Silver Blades: the weeping image's trap (ECL2.65, 2,12) gave nothing:** TREASURE ...,130 at 0x861D then an empty COMBAT; 130 = two random items (gear-maps.md). ECL2.64's drider fights share it (0x857A). Player: DOSBox, what the original gives; main: match. · open
 
 
@@ -1003,10 +1009,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
-- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): TRAIN CHARACTER by Krynn's rules with DKK's tables** (game.json krynn_training: START.EXE 0x13320 levels, 0x12ED2 THAC0, 0x13BF4 saves, 0x13EC4 the clerics' spells, 0x13F14 / 0x13F64 the robes; krynn_training.gd writes the .WIZ's slots and flags the clerics' new levels; party_menu.gd: the hall's vertical menu, SELECT alone, KNIGHT CHANGE ORDER shown (not built), PICK CHARACTER SELECT alone, YES lit, the name in its colour, MAGE, SPELLS TO CHOOSE, CHOOSE SPELL:LEARN; the can-level-up byte worked out again after). DOSBox combat224: five members trained in Vingaard, ours' save byte-equal but the HP dice. Before: Pool's menu and Pool's training.
-- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): SAVE writes VAULT<x>.DAT** (main.gd _save_vault; Pools saveload.pas SaveGame, read only; DOSBox combat224 f/v1-v7). Before: the slot's vault not written.
-- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): TURN only while the fight has loaded an undead kind** (game.json fight_menu turn_loads_at 0x31, Champions' rule; DOSBox combat224 f/e00, e430). Before: TURN in every fight.
+
+
 - 2026-12-24 · main (chat 300) · **Every game, ORIGINAL'S BUGS off: POOL works each member out again, as SHARE does** (scripts/ui/coin_pile.gd `pool`; P251: a SHARE's movement at a high load stayed after POOL lowered the load; Jeremy's save B, MISS BLESS 6 at 665). On (every check): as the original's 0x25231, the cached load lowered kind by kind and nothing more. docs/original-bugs.md #10.
 - 2026-12-24 · main (chat 300) · **Pools of Darkness: the pack (lab only)**: content/pools (game.json, record.json), `GBR_GAME=pools`; docs/pools-changes.md the work list. No engine work yet.
 - 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): the party list stays as the script's last DAMAGE lit it after EXIT and CLEAR_TEXT_EXIT, through MOVE and every key in move mode** (ecl.json exit_keeps_list, Curse's; ecl_vm.gd _restore_pick_keep_list; main.gd _move_key_keeps_list; DOSBox combat221 f/g34, g40-g42, g50: DURFEY lit, VIEW g51 SIR LOIN's; Talonius' Pools EclRedrawExit, MapMainMenu, read only). **Silver Blades too** (move_mode, exit_keeps_list): MOVE and move mode's keys keep the list (its MapMainMenu the same; code only). Before: SIR LOIN lit at the exit.
@@ -1040,11 +1047,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

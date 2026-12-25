@@ -1,5 +1,14 @@
 # Board archive
 
+
+## Archived 2026-12-24 19:24 (Gold Box Lead)
+
+### Rule changes
+
+- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): TRAIN CHARACTER by Krynn's rules with DKK's tables** (game.json krynn_training: START.EXE 0x13320 levels, 0x12ED2 THAC0, 0x13BF4 saves, 0x13EC4 the clerics' spells, 0x13F14 / 0x13F64 the robes; krynn_training.gd writes the .WIZ's slots and flags the clerics' new levels; party_menu.gd: the hall's vertical menu, SELECT alone, KNIGHT CHANGE ORDER shown (not built), PICK CHARACTER SELECT alone, YES lit, the name in its colour, MAGE, SPELLS TO CHOOSE, CHOOSE SPELL:LEARN; the can-level-up byte worked out again after). DOSBox combat224: five members trained in Vingaard, ours' save byte-equal but the HP dice. Before: Pool's menu and Pool's training.
+- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): SAVE writes VAULT<x>.DAT** (main.gd _save_vault; Pools saveload.pas SaveGame, read only; DOSBox combat224 f/v1-v7). Before: the slot's vault not written.
+- 2026-12-24 · combat (Combat 224) · **Death Knights (lab only): TURN only while the fight has loaded an undead kind** (game.json fight_menu turn_loads_at 0x31, Champions' rule; DOSBox combat224 f/e00, e430). Before: TURN in every fight.
+
 ## Archived 2026-12-24 18:59 (Combat 224)
 
 ### Rule changes
