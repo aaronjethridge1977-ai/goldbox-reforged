@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 618 (2026-12-25): fight 31 passed by live edit; the windship; fight 43 lost once by hand
+
+- **Run `player_619`, 10:36 - 11:10, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_619/` (`kill31.log`,
+  `f31.log`, `windship.log`, `f43.log`; `t.sh` as 618's with `b` BANDAGE).
+- **Fight 31 passed by live edit** (Lead 10:40): `runs/player_615/killlive.py` marked all 7 at the first menu; one GUARD,
+  CONTINUE BATTLE? NO; 'THE PARTY HAS WON', **13,260 XP each**, 16 gems, 410 steel (SHARE). **Slot E `tof619_f31won`** (26,11 E).
+- **The windship (b42 8629-8A80, *code* + *seen*):** LEAP ABOARD at the first menu; the gnomes with you are left behind
+  ([00A4] -> [019C]); WAIT once and they leap aboard alone (you are 'too late'). Up 'A LEVEL' to an arch (block 17, 10,24).
+  Then Daenor and **Crysia, charmed by an aurak**: USE SPELL (CHARM / BOLT / DISPEL / MISSILE) -> DISPEL -> CRYSIA -> YES:
+  'YOU BREAK THE CHARM SPELL ON HER'; ATTACK = surprise ('DO NOT SUSPECT THAT DEATH MAY LURK ABOVE THEM'), Daenor joins
+  (NPC 112) -> **fight 43** (b43's ON_GOSUB entry 43, no text). WAIT, a wrong spell or no one with it = no surprise
+  (entries 44, 45). After it: Daenor and Crysia, GIVE_EXP, the grapple kicked free, the windship leaves with them.
+- **Fight 43, try 1 by hand: lost.** The field opens with the party and 11 foes in one knot (23-28,11-14). Surprise round:
+  LUNA's **DBF on 23,13** (no LOS to 24,14): 72 to the sivaks (2 dead), 36 to the auraks (MAD, then 'RISES IN A NEW FORM',
+  20 HP), the kapak 36. **Risen auraks took 0 from blows and MMs** and later burst: 7-74 'from MAGIC' to each member near.
+  MOONSHINE's DBF and Fireball and LUNA's MMs landed only late in the round. A bozak's death burst: 34 to AXEL (DYING,
+  bandaged). Daenor DYING (bandaged). Round 5: the last foe's burst killed **BOO** (36 -> 0) as the field cleared. A death
+  = the loss (card 14). Walls the map doesn't show: SIR couldn't strike diagonally at 27,14; `hit.py` walked SIR and
+  GRUNSCHKA away twice (undo).
+- Next: the Lead's call (board): live edit of 43 (recommended) or a 2nd try. No difference from the original; no code change.
+
 ## Player 617 (2026-12-25): fight 31 (the Master of the Font) lost once by hand; three L3 rest wanderers
 
 - **Run `player_618`, 09:30 - 10:35, unattended.** DOSBox :96 **pid 3259578**. Run folder `runs/player_618/` (`plan_f31.md`,
