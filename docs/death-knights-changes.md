@@ -828,6 +828,26 @@ _blit_part; Pool's tile lists have a clear tile 0 already, so only Death Knights
 graveyard:** the rest of ECL2.64 after the funeral (the dog, the coffins, the gravedigger, the runes and the four wards,
 the diary, the captive, the woman, the undead gate guards, the tunnel to Dargaard Keep), then Cerberus at [4CA5] 1.
 
+**The Cerberus graveyard after the funeral (Combat 234, lab combat234; the original on :90 on from Combat 233's funeral,
+the script's wandering-monster RANDOM 0x854A pinned to 99; ours by the same keys with rnd=854A:99, fights won by autowin,
+the original's by Alt-X, NO):** ECL2.64 from 5,7 to the way out: the gravedigger at 1,1 W (LEAVE, THE GRAVEDIGGER BLOCKS
+YOUR EXIT, GRAB RUBY, journal 51, the shovel), the runes at 2,1 (A PATCH OF FRESH EARTH before the shovel; the dig, [4C89]
+1), the dog at 10,13 (IGNORE IT, then CALL IT), the woman at 9,9 (YES by Enter, YOU USE THE SHOVEL, GIVE_EXP 10,000:
+CONGRATULATIONS THE PARTY GAINS EXPERIEN, the 40-character cut as give_exp_text_40), the ward at 8,13 (the dog's text,
+NO, then YES; RADIATES GOODNESS after), **the undead gate guards** (0x83C7: the vector at 0x8000 runs before a step, with
+the square and facing the party leaves: at 8,14 facing S and stepping, as the funeral's 5,8 N; NO writes 255 to 7EC9
+and the step is dropped; YES, the fight, 501 XP each, and the step then completes to 8,15), the captive's wraiths at
+12,10 (662 each, 10,000), the walking menu's AREA by Return after arrows (the area map stays in the view into move mode
+and while walking: equal), the chapel at 2,14 W, the diary at 0,15 W (journal 38), the ward at 0,7, the gravedigger's
+hovel again, the cleric's body at 0,2, the ward at 8,0 ("EVIL WARD" in its line), the coffins at 11,0 (NO, then ONLY
+DUST) and 13,0 (the spiders), Ariela's coffin at 15,0 (LOCKED SHUT, no key), the last ward at 15,7 (THE GREAT SIGH,
+25,000), the funeral hall again (ALL IS QUIET), the exit at 8,15 S (NO, then YES: THE DOG RUNS BACK, NEW_ECL 17 and the
+overland's obelisk pages, YOU ARE AT THE CERBERUS GRAVEYARD). **No difference:** 303 frames compared (all from the ward at 0,7 on, a sample before), equal outside ours' mini-map
+and the place line (the logged wrap of a long line, known-differences; the clock one minute behind per Alt-X fight, 1 to
+3: the lab's autowin plays no round). Not reached: the tunnel (Ariela's key, [4C4A]), the dog's dig (needs [4C87] 1:
+the shovel comes first on this route), the whining at the woman's graves (the same), the mausoleums at 11,1 and 10,2
+(before the funeral only), the wandering undead (pinned off). **Next:** Cerberus at [4CA5] 1 (ECL3.80).
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
