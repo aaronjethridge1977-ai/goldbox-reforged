@@ -1855,7 +1855,7 @@ hammer; `cast_outside` adds "<NAME> GAINS AN ITEM", shown as the other name line
 true, a second time false, at 16 items false). Curse is from its reconstruction (the same routine as the two seen).
 **In a fight** the line is Combat's (combat_spells.gd, combat.gd's round-end remake: the board's request).
 
-## 51. The Dungeon's secret word (ECL2.66) and its keys: the brass (64), the silver's guard (65) (main chat 301, 2026-12-24)
+## 51. The Dungeon's secret word (66) and keys (64, 65); the staff of Oswulf's pieces (49, 50) (main chat 301, 2026-12-24)
 
 Lab `data/c301/st301/` (`w66.txt`, `w66b.txt`, `ev66*.log`, `op/` the original's frames; `keys66.txt`, `ours66/`
 ours, `cmpdir.txt`). The original on olab (:91) by chat 285's `way66.sh` (save G to 66 at 0,7 W), then `ev52.py`
@@ -1876,6 +1876,19 @@ clown's OH, DEAR!, THE IMAGE DISPERSES, the evil laughter, YOU TAKE THE BRASS KE
 **the silver key's guard** (65, byte 25 at 1,8 from 2,8 W): PYRO-HYDRAS GUARD A SMALL TABLE WITH A SILVER KEY. /
 WHAT DO YOU DO? ATTACK FLEE, FLEE back to 2,8 W; met again (0x4C93 bit 32) THE PYRO-HYDRAS REMAIN. Not taken: the
 silver and gold keys themselves (each after its fight, Combat's: pyro-hydras in 65, purple worms in 66).
+
+**The staff of Oswulf's pieces** (the main path's gate: eight bits of 0x4C84, 255 = all; each wants the Ring of
+Tyr, 0x4C85 = 1, poked). The original by `way49.sh` (save G to level 1; `s49.txt`) and `way50.sh` (level 1, chat
+282's `a61y`: the lift to 5; `s50.txt`), ours by `keys49.txt` / `keys50.txt` (`ours49/`, `ours50/`). **Equal**
+(*seen*; 10 and 18 frames): **level 1's dead adventurer** (ECL2.49 0x8478, at 1,1 from 0,1 E, the valuables
+already taken: 0x4C72 16): SEARCH without the ring: YOU FIND NOTHING.; with it: THE RING OF TYR GLOWS WARMLY. A
+SLIVER OF WOOD SHIMMERS IN RETURN. / YOU HAVE FOUND PART OF THE STAFF OF OSWULF. (10,000 XP); with the other seven
+found (0x4C84 254): YOU HAVE FOUND ALL OF THE PIECES.; **level 5's storage boxes** (ECL2.50 0x849D, byte 0xC4 at
+14,12 from 14,11 S): SEARCH, the secret compartment's treasure (VIEW TAKE POOL EXIT; EXIT; THERE IS STILL TREASURE
+LEFT ... NO), then THE RING OF TYR WARMLY GLOWS AND A PIECE OF WOOD GLOWS IN ANSWER. / YOU HAVE FOUND A PIECE OF THE
+STAFF OF OSWULF., and with 0x4C84 239, ALL OF THE PIECES. A first try poked level 5's 1,1 (another storage room,
+0x8510: its treasure, no piece); the six other pieces' squares run the same two routines (0x9474, 0x9646) and
+were not walked.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
