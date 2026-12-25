@@ -104,6 +104,19 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   (name-8) set to Human (5): both halls offered "A LEVEL 6 CLERIC AND A LEVEL 6 MAGIC-USER", though the road guards'
   hall trains no clerics. So a hall trains a member when one of its classes has a level waiting, then raises every
   class waiting. (Declined each time; slot I put back.)
+- **TURN UNDEAD in a UA fight (Coach 48):** Heirs' undead fights are all late (GEO010 / 018, the mountains' zombies),
+  so the lab put a 450-byte override `MONST066.DAT` (the poisonous snake's record, the undead byte name-6 set) into
+  its own design copy and re-armed the snake nest (slot D; the override deleted and D put back after). Editing the
+  byte in RAM as the fight loads is not enough: the menu then has no TURN (it is decided from the files at the
+  fight's start). With the override: **undead 1**, LADY ILLIS (paladin 6, turns as 4) "AIM USE TURN GUARD QUICK",
+  TURN: "POISONOUS SNAKE IS TURNED", all six RUNNING (status 3) off the field, the fight over, **0 XP** ("EACH
+  CHARACTER RECEIVES 0"); **undead 10** (99 in the table for 4 and 5), CLARANA (cleric 5): "CLARANA TURNS UNDEAD...
+  NOTHING HAPPENS...", and her menu came back without TURN. The table and the paladin's level - 2 as uapr counts them.
+- **The surprise round (Coach 48):** the fight event's SURPRISED byte (UAHELP: NEITHER / PARTY / MONSTER: the surprised
+  side gets no turns in round 1): 42 Heirs fights 1 (the party), 12 fights 2 (the monsters). The snake nest (1, distance
+  0) killed 2 of 7, then 1 of 6, then 0 of 6 before the party's first turn; uapr's SURPRISE line expects 0.5. A fight
+  event's `turning_harder` (1-3 on 18 Heirs events, the endgame's) is UAHELP's "undead are more difficult to turn by"
+  (Pools' rebuild lowers the turning column by its area penalty; UA's use not seen): uapr flags it.
 - **UNCONSCIOUS and DYING in the save (Coach 47):** in the snake nest TORNILEE was set UNCONSCIOUS (HP 0) and
   STRANILLA DYING (HP -2) in RAM, then the fight was won by uakill: both shared the XP (2,940 / 6: only the dead
   NIVLOC left out), and the save (`saves/c47_down`) held 4 UNCONSCIOUS at name-2 for both, STRANILLA's HP still -2:
