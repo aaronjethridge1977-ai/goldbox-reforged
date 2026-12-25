@@ -110,6 +110,11 @@ def shown_name(r):
 def u16(d, o): return struct.unpack_from('<H', d, o)[0]
 
 
+def hp_s8(x, mx):
+	"""HP now as the game keeps it: a byte, negative above the max (Coach 47: a DYING member at -2 read 254)."""
+	return x - 256 if x > mx and x > 127 else x
+
+
 def member(d, o):
 	"""The record at O (its 398 bytes, then its items and effects, as in the save)."""
 	n = o + PRE; r = d
@@ -125,12 +130,14 @@ def member(d, o):
 		sex='female' if r[n - 4] else 'male', align=al[r[n - 3]] if r[n - 3] < 9 else '?', lv=lv,
 		stats=[(r[n + 16 + 2 * k], r[n + 17 + 2 * k]) for k in range(6)], strpc=r[n + 28], hpmax=r[n + 33],
 		saves=list(r[n + 35:n + 40]), move=r[n + 40], level=r[n + 41], mem=mem, thac0=60 - r[n + 288], ac=60 - r[n + 289],
-		dmg=(r[n + 293], r[n + 295], r[n + 297]), hp=r[n + 299], movenow=r[n + 300], count=r[n + 97], status=r[n - 2])
+		dmg=(r[n + 293], r[n + 295], r[n + 297]), hp=hp_s8(r[n + 299], r[n + 33]), movenow=r[n + 300], count=r[n + 97], status=r[n - 2])
 	return c
 
 
 STATUS = {0: 'OKAY', 1: 'ANIMATED', 2: 'TEMPGONE', 3: 'RUNNING', 4: 'UNCONSCIOUS', 5: 'DYING', 6: 'DEAD', 7: 'STONED',
-	8: 'GONE'}	# the byte at name-2, as in combat (DQK's numbers; seen in a save: DEAD 6 after a snake's poison, Coach 46)
+	8: 'GONE'}	# the byte at name-2, as in combat (DQK's numbers; seen in a save: DEAD 6 after a snake's poison, Coach 46;
+	# UNCONSCIOUS 4, Coach 47: a member set UNCONSCIOUS and one set DYING (HP -2) in the snake nest's RAM, the fight
+	# won: both saved as 4, the DYING one's HP kept at -2; DYING is not kept past the fight's end)
 
 
 def status_s(c): return STATUS.get(c['status'], 'status%d' % c['status'])
@@ -171,7 +178,7 @@ def lv_s(c): return '/'.join('%s %d' % (k, v) for k, v in c['lv'].items()) or 'l
 def spell_s(c):
 	sp = spells(); out = []
 	for x in c['mem']:
-		s = sp[x] if x < len(sp) else 'spell%d' % x
+		k = x & 127; s = (sp[k] if k < len(sp) else 'spell%d' % k) + (' (cast)' if x >= 128 else '')
 		if out and out[-1][0] == s: out[-1][1] += 1
 		else: out.append([s, 1])
 	return ', '.join(s + (' x%d' % k if k > 1 else '') for s, k in out)
@@ -238,7 +245,7 @@ def ram_party(m=None):
 			seen.add(o); r = low[o:o + REC]; n = PRE
 			nm = r[n:n + 16].split(b'\0')[0]
 			if not nm or not all(32 <= ch < 127 for ch in nm): break
-			out.append((o, nm.decode('latin1'), r[n + 299], r[n + 33], 60 - r[n + 289], 60 - r[n + 288]))
+			out.append((o, nm.decode('latin1'), hp_s8(r[n + 299], r[n + 33]), r[n + 33], 60 - r[n + 289], 60 - r[n + 288]))
 			off, seg = struct.unpack_from('<HH', r, 0); o = seg * 16 + off if seg else 0
 		return out
 	best = []	# the longest chain: the one from the first record

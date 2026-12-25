@@ -95,6 +95,10 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   spell's id + 128 until a rest. **Checked in the game:** BARBARUS edited to exactly 70,001 XP in slot I, the road
   guards' hall (GEO008 e12 at 6,24 hands on to e13) offered "A LEVEL 7 FIGHTER" (declined; slot I put back). The race's
   level limit is not read.
+- **UNCONSCIOUS and DYING in the save (Coach 47):** in the snake nest TORNILEE was set UNCONSCIOUS (HP 0) and
+  STRANILLA DYING (HP -2) in RAM, then the fight was won by uakill: both shared the XP (2,940 / 6: only the dead
+  NIVLOC left out), and the save (`saves/c47_down`) held 4 UNCONSCIOUS at name-2 for both, STRANILLA's HP still -2:
+  DYING does not outlast the fight. uasheet's DOWN line gates both; HP below 0 now prints negative.
 - **Arena walls (wish 1), found (Coach 46, GEO008 10,14's snake nest, the keep's cellar):** the combat map sits behind a
   far pointer (uafight.py's docstring has the offsets): the view's origin, then a terrain index per square (50 x 25);
   CKIT's terrain table gives each index a move cost, 255 = no entry. An indoor arena has diagonal wall bands (indexes
