@@ -134,7 +134,9 @@ var, xp, hp, copy) and `uacamp load`. Row 8 **done**: `uasheet.py` (the records 
 and max; items and spells by name from CKIT.EXE's tables; treasure ids named in the book); `uacamp party` shows HP
 max from RAM. Row 13 **done** (`uafight.py`: fight.py with UA's tables, found in the Dutiocs fight and run through
 it to THE PARTY HAS WON: list, map, status, adj, aim, turn, bandage, auto; UA's 0-moves bar and end-prompt sides
-handled); row 15 **done** (`uafight turn`); row 14 **open** (outdoor arenas don't block; walls need an indoor fight).
+handled); row 15 **done** (`uafight turn`); row 14 **open** (outdoor arenas don't block; walls need an indoor fight). Row 11 **done** (`uamon.py`: MONST.GLB
+and the overrides, fields checked against the fight's records and AIM's panel). Open for order 4: row 12 (power
+rating on uasheet + uamon), row 17 (live edit: the foe list is known now), row 14 (an indoor fight).
 Detail in the tools' README, "What was seen".
 
 ## Open points for the build run

@@ -18,6 +18,7 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `load SLOT` (LOAD ANYWAY? YES, the hall's BEGIN); `leave` |
 | `uas` | uasheet.py | the party from a save: `[SLOT]` (class and levels, HP now / max, AC, THAC0, XP, money, spells in memory), `show SLOT MEMBER`, `items SLOT [MEMBER]` (VIEW's names and the full ones), `item N` (a treasure id), `ram` (HP now / max from the live game) |
 | `uaf` | uafight.py | the fight tool: Dark Queen's fight.py with UA's addresses (`uaf help` for every command): `list`, `map`, `status`, `adj`, `aim TARGET`, `cast`, `use`, `watch`, `do`, `auto [--quick]`, and **`turn KEY... / turn aim T / turn cast S [T]`** (Player wish 2: the action, then only the damage lines and one table line of both sides; the full watch in `runs/<run>/watch.log`). No party gate for UA yet |
+| `uam` | uamon.py | monsters from MONST.GLB and the design's MONSTnnn overrides: `N` or `NAME` (HP, AC, THAC0, attacks, damage, level, move, saves, spells), `list [TEXT]`, `fight AREA EVENT` (a set fight's groups) |
 | `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `xp SLOT MEMBER|all +N`, `hp SLOT MEMBER N`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
 
@@ -75,6 +76,10 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   BATTLE? every side byte reads 1 (the side then comes from name-1, the monster flag); allies (Sir Dutiocs, the road
   guards) take turns at the member's menu like the party. Diagonal keys (keypad 7 9 1 3) move as in DQK; BANDAGE sits
   on the second bar row when a member is DYING and bandaged NIVLOC to UNCONSCIOUS.
+- **Monsters (Coach 45):** MONST.GLB's 450-byte records are the character record plus 52 bytes; the fight's
+  minotaurs, ogres, hill giants and ogre mage matched the file on HP, THAC0, AC (but the minotaur: file 6, fight 5)
+  and damage dice (uamon.py's docstring has the offsets). Class-built monsters (Sir Dutiocs, the road guards) read
+  AC 10 and 1D2 in the file: their AC and weapon come from their items.
 - **Arena walls (wish 1), not found yet:** an outdoor arena has no blocking terrain (LADY ILLIS stepped onto a tree
   square for one move); a tile grid sits at PSP+0x41B23 (grass 69, trees 44 / 68) but drawing is not blocking. The
   walls need an indoor fight to find (the keep's cellar, or a dungeon).
