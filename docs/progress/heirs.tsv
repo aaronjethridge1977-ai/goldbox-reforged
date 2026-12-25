@@ -21,3 +21,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T16:29:19-05:00	player_630	heirs	note	GEO011 22,17 rakshasas	door save for Jeremy: lab saves/p630_door_22_18 (slot F)	20
 2026-12-25T16:35:10-05:00	player_630	heirs	done	GEO011 CREEPY CAVES	the shield (var 9 = 1), key of wrath; quest 2 at stage 2; the Fire Pass doors (15,7 / 9,8) wait for the three keys	20
 2026-12-25T16:35:10-05:00	player_630	heirs	note	GEO008 SKULL CRAG KEEP	STRANILLA trained to magic-user 7 (6,24, Minor Globe learnt); slot D p630_keep_trained_6_24; next Kallithrea (19,20 to GEO025)	20
+2026-12-25T16:44:20-05:00	player_631	heirs	start	GEO025 KEEP-KALLITHREA	the shield's return (19,20 e31)	20
+2026-12-25T16:44:20-05:00	player_631	heirs	done	GEO025 KEEP-KALLITHREA	e31: shield taken, MACE +3, SHIELD +3, RING OF PROT +3, 200 plat; ARDERIEL left; quest 2 = 255, flag 10 back (var 29 = 1); slot G p631_shield_returned_18_20	20
+2026-12-25T16:55:38-05:00	player_631	heirs	start	GEO012 DRAGON CAVE	the lance (Yemandra's quest; TORNILEE joined); entry 0,9	20
+2026-12-25T17:03:30-05:00	player_631	heirs	won	GEO012 1,10 8 hill giants	first try, uaf auto --kind set, 5.8 min, nobody down; uapr 5.1	20
+2026-12-25T17:09:10-05:00	player_631	heirs	lost	GEO012 11,15 blue dragon	try 1 (uaf auto): its first turn, lightning breath down a line: TORNILEE 51 -> DEAD, MALTIER 77 -> 0 DYING; dragon 57/80 after one MM + one blow; uapr 4.0	20
+2026-12-25T17:09:10-05:00	player_631	heirs	reload	GEO012 11,15 blue dragon	slot F door 11,16	20
+2026-12-25T17:13:27-05:00	player_631	heirs	won	GEO012 11,15 blue dragon	try 2 (after one loss), uaf auto --kind set, 1.2 min, nobody down; 978 XP each; key of ire (var 1 = 1); slot E	20

@@ -14703,6 +14703,22 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 630 (2026-12-25, run player_631): Heirs, the shield returned; GEO012 DRAGON CAVE begun (giants, dragon)
+
+- **Kallithrea** (GEO008 19,20 -> GEO025 e31): TAKE ITEMS MACE +3, SHIELD +3, RING OF PROT +3 (SHARE the money); ARDERIEL
+  leaves; quest 2 = 255, flag 10 (var 29) back. Readied: BARBARUS shield and ring +3, CLARANA mace +3, NIVLOC ring +1,
+  STRANILLA darts. VIEW ITEMS: one Down per `ual` call (several in one call are lost); unready the old shield / ring
+  first, then RDY the new one. TRADE: the item's row, T, the member, S.
+- **Yemandra** (3,27): YES; TORNILEE joins (his +2 kit and potion waived as the NPC's own). Keep 10,27 -> town 15,4 ->
+  9,0 -> overland; **the dragon cave is 12,6** (Up, Left from the town).
+- **GEO012:** entry 0,9; **1,10 8 hill giants** won first try (uaf auto --kind set, 5.8 min); the safe room 3,23 (FIX,
+  rest). **11,15 blue dragon** (door 11,16, Minor Globe, Bless, Prayer): try 1 lost (first turn breath: TORNILEE dead,
+  MALTIER dying), `start.sh F` (a fight can't LOAD), try 2 won in 1.2 min, key of ire.
+- Coach 50 restarted :95 at 17:04 by mistake (the hall's menu); `l`, `h`, `b` loaded H back.
+- Slots: B entry 0,9; A giants won; H 3,23; F door 11,16; E dragon won; **D `p631_geo012_safe_3_23_after_dragon`: the
+  next start.** DOSBox :95 pid 91506.
+- No difference from the original; no code change.
+
 ## Player 629 (2026-12-25, run player_630): Heirs, GEO011 done: the shield (key fight won, rakshasas by live edit)
 
 - Coach 49's tools installed (16:16: :95 closed by pid, `install.sh`, `start.sh G`).
