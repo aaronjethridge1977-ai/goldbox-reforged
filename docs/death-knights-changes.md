@@ -561,6 +561,18 @@ choice, read only); NO: THE DREAD WOLF VANISHES! (zu3 equal but the clock: autow
 Knights event fight opened with a SCRIPT ERROR (the footprint cursor asked the fight for its squares before it existed;
 combat_screen.gd, Combat.cells_at); nothing on screen changed.
 
+**Vingaard's street (Combat 230, lab combat230):** a square's byte without bit 7 runs event byte & 127 too, so every
+street square (37) runs event 37 (ECL1.33 0x95E9): 1 in 8 PEOPLE HURRY PAST. (seen in both), else a count [4C09] against
+RANDOM 75 at night (150 by day) brings A GANG STOPS YOU. With [4C09] poked to 200 (1,1 facing N, a refused step): the TOLL
+GATE (120 STEEL, PAY?; f/s1_1, a second run s2_1), YES: WHO WILL BUY? SELECT, ' PASS, FRIENDS.' / THEY HURRY OFF. (sy0-sy2);
+NO: THUGS ACCOST YOU! and fight set 3 on the street: the arena's 1,250 cells and the fourteen places equal slot for slot
+(places_street_*, arena_street_*); [4C59] 1: YOU OWE ROAD TAX. (rt_1), 2: 'OOPS! PASS, FRIENDS.' (op_1); with [4C53] 0:
+KNOW YOU A MAN IN DARK ROBES, NAMED SEBAS? YES, 'WHERE BE HE?' TELL TRUTH LIE, 'THANKS. PASS, FRIENDS.' (lk_1-lk1);
+LOOKING FOR SOMEONE? YES, 'WHO?' SEBAS DREAM MERCHANT OTHER: DREAM MERCHANT, HIS SIGN IS A HALF-CLOSED EYE. (lf1_1-lf1);
+OTHER, ENTER A NAME., ARIELA typed letter by letter, 'SHE'S NOT HERE YET. PASS, FRIENDS.' (lo0-lo9). All equal but the
+mini-map (ours by the dice, rerun until the same branch). Not compared: event 36's DARK FIGURES LURK HERE. (RANDOM 30, 1 in 31,
+the first time only), LIE's fight (set 6), SEBAS' 'ISN'T EVERYONE?'.
+
 **The temple's cure lines (Combat 229, lab combat229; the original on :90 from slot E at 2,5, the game speed DS:0x8C3D
 poked to 200 so each line holds 20 s; ours on combat229/gameW2, Combat 228's gameW with SIR LOIN's shield cursed, .JNK
 byte 0x36):** **CURE DISEASE does nothing and says nothing** at any speed (f/c1, a second look d0 by H): the temple's
