@@ -676,7 +676,7 @@ Files not listed: whoever needs them asks here first.
 
 
 ## Requests to another lane
-- 2026-12-25 13:27 · P256 · desk → combat · **Silver Blades: Delayed Blast Fireball from a scroll did nothing.** Should go off at once, as Fireball but stronger (silver-blades-spells.md). Rebuild, DOSBox, ours. · open
+- 2026-12-25 13:27 · P256 · desk → combat · **Silver Blades: Delayed Blast Fireball from a scroll, and cast from memory, does nothing.** Should go off at once, as Fireball but stronger (silver-blades-spells.md). Rebuild, DOSBox, ours. · open
 
 
 - 2026-12-25 11:44 · P255 · desk → main · **A rare hang opening the save menu** (Silver Blades). Maybe in his recording .lab/jeremy-recordings/p255/ (12-25 11:15, unconfirmed). Also a brief hang on EXIT TO DOS, at that recording's end. Jeremy: may be his busy PC (load slow too): low priority. · open
