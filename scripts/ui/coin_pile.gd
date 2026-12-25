@@ -82,6 +82,11 @@ static func share(party: Array[PartyMember], pile: PackedInt32Array) -> PackedIn
 		return _share_fixed(party, pile, n)
 	var each := []
 	var rest := []
+	# Death Knights (game.json share_clamps; Combat 233, DOSBox Cerberus' rug, 1000 steel SHARED: BAND AIDA, carrying
+	# 2606 over her ceiling, kept her 3 jewelry, f/V20 against f/W3; Talonius' Pools money.pas CheckOverload, read only:
+	# takable 0 once over): a member over the ceiling takes nothing, and the second pass gives nothing to one either.
+	# Pool's wrap (bug #9) had given her (top - load) & 0xFFFF jewelry, 64783.
+	var clamp := bool(GameData.game().get("share_clamps", false))
 	for c in 7:
 		each.append((pile[c] / n) & 0xFFFF)
 		rest.append((pile[c] % n) & 0xFFFF)
@@ -92,6 +97,8 @@ static func share(party: Array[PartyMember], pile: PackedInt32Array) -> PackedIn
 			var top := m.max_load() & 0xFFFF
 			if ((m.load_word + int(each[c])) & 0xFFFF) > top:
 				var fit := (top - m.load_word) & 0xFFFF
+				if clamp and m.load_word > top:
+					fit = 0
 				m.money[c] = (m.money[c] + fit) & 0xFFFF
 				m.raise_load(fit)
 				rest[c] = (int(rest[c]) + int(each[c]) - fit) & 0xFFFF
@@ -107,6 +114,8 @@ static func share(party: Array[PartyMember], pile: PackedInt32Array) -> PackedIn
 			continue
 		for m in party:
 			var room := ((m.max_load() & 0xFFFF) - m.load_word) & 0xFFFF
+			if clamp and m.load_word > (m.max_load() & 0xFFFF):
+				room = 0
 			if room == 0:
 				continue
 			var give := mini(int(rest[c]), room)
