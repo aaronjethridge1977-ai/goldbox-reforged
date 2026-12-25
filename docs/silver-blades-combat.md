@@ -662,3 +662,12 @@ Lab combat181 (README); the original combat177/olab, logs combat177/c181*.log. R
   page (total - 18 > top) and PREV while the top is past the list's leading headings (top > 1): a 19-row list's second
   page starts at top 1 (the first spell, its heading above) with LEARN alone, in the original too. Ours' rule is the
   same (party_menu.gd _learn_menu). Not seen in DOSBox (no Silver save at a level-up with a long list).
+
+## 17. Combat Chat 233 (2026-12-25): P254, the panel at a turn's start
+
+- **Each figure's turn start clears the panel's lines** (game.json fight_menu turn_clears_panel, combat_screen.gd).
+  Talonius' Silver Blades combat.pas (read only): every figure's turn, party or monster, sets panelDirty before
+  CombatPrintCreatureInfo, which clears the box 23,1-38,21; condition-15 powers (the gazes) print after it. DOSBox,
+  Combat 175's film (lab combat175/sb/filmp/q f032-f033): MEDUSA / IS TURNED TO STONE gone at the FIRE GIANT's turn.
+  Ours had kept a saved gaze's GAZES... (held for its flight, section 4) into MISS BLESS's turn (P254). Not replayed in
+  a DOSBox umber hulk fight (none in a save; Combat 222's made-up hulk fight was not evidence).

@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-25 @@END@@ (Combat Chat 233)
+
+### Requests to another lane
+
+- 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · **combat (Combat 233): done** (game.json fight_menu turn_clears_panel, combat_screen.gd): the rebuild (Talonius' Silver combat.pas, read only) clears the panel box at every figure's turn start (party or monster); DOSBox Combat 175's film (lab combat175/sb/filmp/q f032-f033: MEDUSA / IS TURNED TO STONE gone at the FIRE GIANT's turn). Ours kept a saved gaze's GAZES... (held for its flight) into the next turn. Not replayed in a DOSBox umber hulk fight.
+
+- 2026-12-25 07:20 · main (chat 303) → **combat** · **Pools' effect ids (low, lab only, before Pools' fights or camp run):** content/pools/game.json has no `effects_own`, so a loaded Pools effect is read by Pool's meaning: **50 is FIRE_SHIELD_HOT and 57 GLOBE_OF_INVULNERABILITY in Pools** (Talonius' Pools c_effect.pas, read only), ours takes them as Pool's disease 0x32 and rot 0x39 (101 effect records in the Player's 642 saves; a save written back gets their end flag 1, and in play they'd act as a disease). Silver's `effects_own` (ids, curse_ids 50 / 54) is the likely start, Pools' list grows to 127 (pools-changes.md 5.4). Found by main 303's .PTY round trip (known-differences.md, Pools). Main took the racial ids (game.json racial_effects = Silver's; racial_from_save). · **combat (Combat 232): done** (a2deda0d, content/pools/game.json `effects_own`, your file, one key added): Talonius' Pools and Pool v1.3 handler tables compared (read only; lab combat232/pe/cmp.txt, sb_pools.txt). Pools' table is Silver's with changes: own ids held at Silver's base 0x200 (Silver's built rules run where Pools' handler is Silver's by code: 58, 59, 65, 70, 73, 75, 93, 105, 111); 3, 4, 35, **50, 54** as Curse's (curse_ids: EffFireShieldHot / Cold are Curse's EffFireVulnerable / ColdVulnerable); **57** held own, no rule; 18, 95, 98, 101, 102 as Pool's 124, 107, 110, 85, 86 (as_pool); 67 apart (0x643); racial_own so new members' 7, 18, 95 match a loaded record's. saved_id writes every one back as the file had it. Not compared: the condition lists, the spell table's ids. Your round trip over the 642 saves is the check worth running again.
 ## Archived 2026-12-25 13:29 (Coach 46)
 
 ### Requests to another lane
