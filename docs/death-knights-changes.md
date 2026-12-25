@@ -821,7 +821,8 @@ routines (*rebuild*, read only), which agree.
   (lab combat223/tools, raw operands): the scripts write the window only at 0x1B + n (ECL1.36's spent cast) and 0xC3
   (ECL1.35 0x80E8, the store-money path: 0 into the steel word); ours does both as the original, so its Pool-book path
   for 0x20-0x70 (party_member.gd set_record_byte) is never reached in DKK: no change. Reads: ECL3.99 0x1AB2 copies
-  0xA5 + n (open: what DKK's read routine gives there).
+  0xA5 + n, which DKK's read routine (0x72E2) takes from record 0x32 + n (the thief skills; 0 in every non-thief of the
+  saves); ours reads the same bytes (party_member.gd thief_skill under the record map): equal.
 - **A neutral god's and a Red robe's training (Combat 225, DOSBox as above, slot E reloaded):** BOO BEGONE poked to god 5
   (neutral) with 500,000 XP, 8 to 9: slots 5 5 4 3 to 7 6 4 3 1 (the good clerics 6 6 4 3 1), spells 144 146 147 148
   known; LUNA TICK poked to robe 2 (Red), 7 to 8 at 355,759: the experience cut to 349,999 (the Red row's level 9 less
