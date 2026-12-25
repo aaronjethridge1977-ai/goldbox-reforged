@@ -133,3 +133,5 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-25T03:51:47	player_606	darkqueen	set	tof L1 arbalest fight 20	BEHOLDER x1		1	won	6.0	hand		BOO on the arbalest killed one; bows + BOO melee; nobody hurt
 2026-12-25T04:07:03	player_606	darkqueen	set	tof L1 lair fight 11	BEHOLDER x4		1	lost	10.0	hand		death ray killed SIR round 2; fear on 3
 2026-12-25T04:08:25	player_606	darkqueen	set	tof L1 lair fight 11	BEHOLDER x4		1	skipped	2.0	edit		live edit round 1 (card 17), XP by the game
+2026-12-25T04:37:32	player_608	darkqueen	set	tof-level2-f24	DARK WIZARD x3, PURPLE WORM x4		1	lost	7.0	hand		SIR killed by a DBF; 2 wizards PWK'd
+2026-12-25T04:48:07	player_608	darkqueen	set	tof-level2-f24	DARK WIZARD x3, PURPLE WORM x4		2	won	12.0	hand		by hand to the last wizard stunned; worm mop-up by fight.py auto at the context line; SIR unconscious

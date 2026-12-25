@@ -283,3 +283,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T04:08:25-05:00	player_606	darkqueen	done	tof_l1_beholders	arbalest won (fight 20), lair passed by live edit	12
 2026-12-25T04:10:54-05:00	player_607	darkqueen	start	tof-level2	Player 607	12
 2026-12-25T04:18:33-05:00	player_607	darkqueen	done	tof-level1	up stair 91 (L1 18,22 -> L2 6,9); the ladder was single-use	12
+2026-12-25T04:26:46-05:00	player_608	darkqueen	start	tof-level2	T20 wizards	12
+2026-12-25T04:33:37-05:00	player_608	darkqueen	start	tof-level2-f24	the wizards 4,8	12
+2026-12-25T04:37:31-05:00	player_608	darkqueen	lost	tof-level2-f24	try 1: SIR killed by the 3rd wizard's 2nd DBF (2 wizards PWK'd)	12
+2026-12-25T04:37:31-05:00	player_608	darkqueen	reload	tof-level2-f24	slot F	12
+2026-12-25T04:48:07-05:00	player_608	darkqueen	won	tof-level2-f24	try 2: 3 wizards (2 PWK, 1 PWS), 4 worms; SIR at 0 (unconscious), nobody dead	12
