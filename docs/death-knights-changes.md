@@ -737,10 +737,20 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
   (BAND AIDA f/e00 MOVE AIM USE CAST QUICK, BOO BEGONE e430 MOVE AIM USE CAST GUARD QUICK; with undead loaded TURN
   shows: combat220 m30, combat221 u31; Pools combat.pas CombatMenu with eclvm.pas LOAD MONSTER, as Champions'): the
   undead level is the record's 0x31 (MON1CHA: GHOUL 3 ... LICH 12; SKEL WARRIOR, DEATH KNIGHT and the dragons 0).
-  Ours offered TURN in every fight: fixed (fight_menu turn_loads_at 0x31). **Open: the dragons' places**: the original
-  set the three blue dragons apart (AIM: ranges 2, 6, 8 from BAND, e21-e23; one in the first view, d40), ours set them
-  in a row before the party (ours d40, d40b with another seed). After the won fight A MOCKING LAUGH, VEXED ... VANISHES
-  and EVIL ATTACKS (d80-da0, the 9B28 branch as Combat 217's) not compared past the fight (ours' pages depend on it).
+  Ours offered TURN in every fight: fixed (fight_menu turn_loads_at 0x31). **The dragons' places (Combat 225, lab combat225):** SPRITE_START's fourth operand is
+  the set of ways the foes come from (bit 0 N, 1 E, 2 S, 3 W; kept to the next START): the bazaar's 0x899C START 2, 1,
+  255, 11 gives N, E and W. Each foe takes the next way after the last (from N on: E, W, N), its team anchored the
+  encounter distance that way (1 when it is 0 and the way isn't the party's facing), facing the party; the first line
+  holds count / (2 x the ways), and a way's slot grid starts afresh each time the way changes (Talonius' Pools
+  eclvm.pas EclSetupMonster, combatst.pas PlaceAllCreatures, read only). Ours (placement.gd place_spread, ecl.json
+  hostile_directions): the dragons at 26,11 (N, on the party's square), 34,13 (E), 20,12 (W); from BAND AIDA at 26,13
+  AIM gives 2, 6, 8 as the original's (combat225 ours/h1-h3 against combat224 f/e21-e23; the first view d40 equal but
+  who acts). Before: the three in a row before the party. After the won fight THE PARTY HAS WON, A MOCKING LAUGH,
+  VEXED ... VANISHES equal but the QoL mini-map (ours/d70-d90 against f/d70-d90), and EVIL ATTACKS' fight every cell
+  equal but the lit member (initiative's dice; ours/da0 against f/da0). **Open (display):** AIM's view on the W dragon:
+  the original's origin 20,8 (the dragon at the view's column 0, row 4; f/e22, the blue (85,85,255) pixels x 12-55, y
+  104-148), ours' 17,9 (centred); Pools' cbtmap.pas BuildViewBuffer (threshold 3) would give 17,10: none agree, so
+  DKK's GAME.OVR decides (the E dragon's view, 31,10, is equal in all three).
 - **Training (Combat 224, lab combat224; the original on :90 from slot E, Vingaard's hall at 11,5: ECL1.33 0x85D4
   'WELCOME. WILL YOU TRAIN?' YES, [7EA8] 127, PROGRAM 0; saved to F, the files compared with E's, then F put back):**
   the party menu is Pools' vertical one (column 9 from row 12, the lit line inverse, row 24 SELECT alone; f/t30) with
