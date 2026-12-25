@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 598 (2026-12-24): A41 passed by live edit (card 17, 9,761 XP each by the game); the Kings; A43 the War Council (ring of invisibility, wand of lightning)
+
+- **Run `player_599`, 23:48 - 00:06, unattended.** DOSBox :96 restarted by `./start.sh H`, **pid 1456841** (1418614
+  replaced). Run folder `runs/player_599/` (plan `plan_a41.md`, `killearly.py`, `killearly.log`).
+- **A41 by live edit:** `runs/player_599/killearly.py` = Player 596's, but it keeps polling 6 s after the first foe and
+  marks each new one (A39's fight 2 was caught mid-fill). Started at 'LOOK OUT BE -EEP- HIND YOU!' (before LOOK BEHIND
+  YOU); found the foes 33.5 s later, all 5 at once: sivaks 44CBD, 44E5B; auraks 44FF9, 45197; wizard 45335; +100 -> 6,
+  +408 (HP) -> 0, +395 -> 0. AXEL's turn: GUARD, CONTINUE BATTLE? NO: **THE PARTY HAS WON, 9,761 XP each** (by the game).
+  Treasure: money SHAREd; staff and 30 darts left.
+- **The Kings (*seen*):** ASK THE KINGS QUESTIONS -> the second King (warm breath) kicks his doppleganger, who turns
+  draconian, boasts 'bringing the ultimate evil back' and teleports away: **no fight**. Back by the teleporter at
+  dungeon 1,13 (event 90) to guest 2,2. **Slot G `ald599_kings`** (dungeon 5,13 W).
+- **A43 (*seen*):** walking to guest 7,2 ran the War Council straight away (party at palace 18,9 S, event 98): 'THESE
+  MAGIC ITEMS MIGHT HELP': **RING (of invisibility) and WAND (of lightning), taken by GRUNSCHKA** (SIR's pack is full at
+  16; TAKE goes to the lit member: Down in the member list first); 'WE SHALL ASSEMBLE IN THE NORTHEAST SHIPYARD ... THE
+  HOLY GRATHANICH'. **Slot F `ald599_a43council`.** Rested at 18,9 (no wandering monsters in the citadel): **slot E
+  `ald599_rested`**.
+- **A22 skipped** (optional; the lane's call after three edits in a row; both fighters do have +3 weapons).
+- **To the Tower:** palace 18,2 GO DOWN (5 each), ground 7,16 N: the air-lift offers only **WORKSHOP / GUEST ROOMS /
+  PALACE: no SHIPYARD yet** (block 40 8E5F has 'THE LIFT EASES TO A STOP AT THE SHIPYARDS': a flag still to find).
+  STAY. **Slot D `ald599_ground_lift`** (ground 7,17 S; everyone 5 under full). Context line: wrapped.
+- No difference from the original; no code change.
+
 ## Player 597 (2026-12-24): A41 lost twice by hand (card 17); both times an aurak's last-form explosion killed a member
 
 - **Run `player_598`, 23:15 - 23:50, unattended.** Lead 23:16: reload J and play A41 by hand (Player 596's half was
