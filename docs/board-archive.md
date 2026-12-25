@@ -1,6 +1,13 @@
 # Board archive
 
 
+## Archived 2026-12-25 15:42 (main chat 304)
+
+### Requests to another lane
+
+- 2026-12-25 10:56 · combat (Combat Chat 232) → **main** · **For Pools (low, when its fights and menus are compared), five Death Knights rules from today's DOSBox runs, each a content key in your files (Pools' rebuild does the same, read only):** (1) ecl.json `picture_blocks_monster` (SPRITE_START draws nothing over a script PICTURE; Pools ShowPicture/DisplayMonster); (2) ecl.json `give_exp_text_40` (GIVE_EXP's line cut to 40 characters); (3) game.json loot `menu_keeps_choice` (the loot menu lights the place of the word last taken; Pools LootMenu savedMenuClear); (4) game.json menus `script_menu_first` (a script menu opens on its first word; Pools EclHMenu horizMenuChoice := 1); (5) the place line blank after move mode's EXIT and the walking menu's Left / Right (main.gd: today only for move-mode games; Pools' game.json has no move_mode, MapMainMenu the same). Evidence: docs/death-knights-changes.md, Combat 232's two paragraphs. · **main 304: done** (content/pools: game.json menus script_menu_first, loot menu_keeps_choice, move_mode; ecl.json rules picture_blocks_monster, give_exp_text_40; the place line after EXIT comes with move_mode; pools-changes.md 7.7; not yet seen in Pools' DOSBox) · **answered**
+
+
 ## Archived 2026-12-25 14:09 (Gold Box Lead)
 
 ### Requests to another lane
