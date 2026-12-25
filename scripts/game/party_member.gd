@@ -373,8 +373,11 @@ static func from_bytes(d: PackedByteArray, item_data: PackedByteArray, item_stri
 	m.damage_large = m.base_damage.duplicate()
 	m.movement = m.base_movement
 	m._armor_move = m.base_movement
-	# Racial abilities are standing effects, as character creation gives them.
-	SpecialAffects.add(m, SpecialAffects.racial(m.race_id))
+	# Racial abilities are standing effects, as character creation gives them. Pools (game.json racial_from_save; main
+	# chat 303): the save's .EFX is the whole list, as the original's load reads it (an NPC dwarf of the Player's saves
+	# holds 26 and 47 and no 97; ours gave him 97 and wrote it back).
+	if not bool(GameData.game().get("racial_from_save", false)):
+		SpecialAffects.add(m, SpecialAffects.racial(m.race_id))
 	return m
 
 
