@@ -274,9 +274,28 @@ static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String, f
 	for c in ClassTables.CLASS_COUNT:
 		if th >= 0:
 			best = maxi(best, img[th + c * th_n + clampi(m.level_in(c), 0, th_n - 1)])
+	# Death Knights' recompute (GAME.OVR 0x36602; DOSBox lab combat226): the THAC0 one better for a god's cleric
+	# (thac0_plus: [god, [races] or none]: god 3; god 6 and a dwarf), seen with BAND AIDA poked god 3, cleric 9 to 10:
+	# 47 where the row gives 46 (f/u0); and the attacks (attack_levels: [classes, [above level, half attacks]...]):
+	# fighter, paladin and knight above 6 three, above 12 four, ranger above 7 three, raised only (AXEL GREASE poked
+	# 12, trained to 13: 0x57 4, f/r0).
+	var g := _g(m)
+	for plus in cfg().get("thac0_plus", []):
+		var gb := _hex("god_byte")
+		var rb := _hex("race_byte")
+		if best > 0 and gb >= 0 and gb < g.size() and int(g[gb]) == int(plus[0]) \
+				and ((plus as Array).size() < 2 or (rb >= 0 and rb < g.size() and float(g[rb]) in plus[1])):
+			best += 1
+			break
 	if best > 0:
 		m.base_thac0_60 = best
 		m.raw[0x2D] = best
+	for rule in cfg().get("attack_levels", []):
+		for c in rule[0]:
+			for pair in rule[1]:
+				if m.level_in(int(c)) > int(pair[0]) and int(pair[1]) > m.half_attacks:
+					m.half_attacks = int(pair[1])
+					m.raw[0xA1] = m.half_attacks
 	var sv := _hex("saves_at")
 	if sv < 0:
 		return
