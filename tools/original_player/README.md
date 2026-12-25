@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 602 (2026-12-25): up the flaming staircase to level 1; the gnomes' ladder to level 2
+
+- **Run `player_603`, 01:48 - 02:20, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_603/`.
+- **The staircase (event 98, 5,20) fires only on a move into its flaming wall:** face S and step (type 1 wall: 'TRY TO
+  WALK THROUGH THE FLAMING WALL?' YES); the on-move code (ECL 41, 8479 then 8582) burns the unprotected, then 'YOU
+  ASCEND'. Resist Fire on all 7 first (BAND 5, BOO 2): no damage. Lands at 19,19 on level 1.
+- **Level 1's landing zone is closed** (*code*, `local/qgeo603.py`: qgeo with wall type 7 blocked and type 1 passable):
+  its exits are shafts (type 7, 'JUMP INTO THE SHAFT?': answer NO; they drop to level 0, e.g. 23,17 N to 9,18) and
+  the gnomes' ladder (zone table A396, event 5 at 22,23, single use) to level 2 at 10,12. Squares with [003D]=0 use
+  that zone table (4 = 'FIRE ROARS DOWN UPON YOU', fight 42), not the level table: event 4 is no rest square there.
+- **The ring (siege ports 27,27; arbalest 12,27; beholders 13-15,20) is reached by level 2's shafts:** 101 at 13,13
+  lands at 25,25, 100 at 1-3,13-14 at 14,25 (tables AE3D/AE54/AE6B in ECL 41). [00A8] is the Tower's progress mask
+  (31 = all five jobs; 4 = the ports): the ports are required.
+- Wanderers on level 1, all won by `dqf auto` (handbacks on fireshadows' green fire): elementals + minions (3,085),
+  fireshadows + elementals, fire roars at 23,21 (11,592 each). FIX at 23,21 healed all; Resist Fire relearnt.
+- Slots: A `tof603_stairs` (L0 5,20), B `tof603_rest1`, C `tof603_rested` (L1 23,21), D `tof603_center` (L1 19,22),
+  **E `tof603_level2`** (L2 10,12 S, full).
+- No difference from the original; no code change.
+
 ## Player 601 (2026-12-25): the giants' hall won by hand (fight 3, one try, nobody down)
 
 - **Run `player_602`, 00:56 - 01:46, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_602/`.
