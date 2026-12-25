@@ -253,7 +253,9 @@ static func _learn_cleric_lists(m: PartyMember, list: Array, game_path: String) 
 ## hold 11 10 10 14 11 at knight levels 1 to 4 (not the table's eighth class's rows), and a fighter 2 to 3 goes 14 15 16
 ## 17 17 to 13 14 15 16 16 as the fighter's rows; a member's own offsets (KILDIRF, a kender thief: poison 16 where the
 ## row says 13) kept.
-static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String) -> void:
+## `fixed` false: the saves_fixed classes move too (Death Knights' KNIGHT CHANGE ORDER's lost level, Combat 225: DOSBox lab
+## combat225 f/h02, SIR LOIN 7 to 6 goes 10 11 12 12 13 to 11 12 13 13 14, the knight's rows; scripts/ui/knight_order.gd).
+static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String, fixed := true) -> void:
 	var img := _img(game_path)
 	var th := _hex("thac0_at")
 	var th_n := int(cfg().get("thac0_levels", 13))
@@ -271,7 +273,7 @@ static func _thac0_saves(m: PartyMember, old_levels: Array, game_path: String) -
 	var lowest := func(levels: Array) -> PackedInt32Array:
 		var s := PackedInt32Array([255, 255, 255, 255, 255])
 		for c in ClassTables.CLASS_COUNT:
-			if int(levels[c]) <= 0 or float(c) in cfg().get("saves_fixed", []):
+			if int(levels[c]) <= 0 or (fixed and float(c) in cfg().get("saves_fixed", [])):
 				continue
 			var q := sv + (c * sv_n + clampi(int(levels[c]), 1, sv_n) - 1) * 5
 			for k in 5:
