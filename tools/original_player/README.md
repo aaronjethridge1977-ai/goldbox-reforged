@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 608 (2026-12-25): rested after T20; [00A8] bit 8 confirmed; two fire ambushes on the way to the dragonloft
+
+- **Run `player_609`, 04:50 - 05:20, unattended.** DOSBox :96 **pid 2318565**. Run folder `runs/player_609/` (walk
+  helper `go.sh`: shafts NO, flaming walls YES; `q.py` prints a member's MEMORIZE queue and KEEPs; logs `w1.log`, `w2.log`).
+- **Rest at 13,14:** FIX once (SIR 0 -> 127, all full), then REST 00:17:30 learnt the queue. Gate clear (levels waiting
+  only). The "empty slots" were spells cast and queued: the queue (MEMORIZE's * rows) is learnt by REST, not by FIX.
+- **[00A8] = 15 in the save (bit 8 set),** [00B8] = 8, [00A1] = 0 (the loft not entered). **Seen on screen:** 4,8, 5,7
+  and 3,5 now read 'THE REMAINS OF BLACK MAGES' (9E35). So the event-6 squares are safe to walk now.
+- **AXEL readied the Footman's Dragonlance** (shield and sword off, VIEW AC -4). He also carries **SCROLL OF PROT DRAGON
+  BREATH** (item 249): it is for the loft.
+- **The way to the loft:** 13,14's room and the loft's side join only through the **flaming walls** (7,4 -> 8,4 E, then
+  east). Each crossing does 1-12 to every member without fire resistance (block 41's 84E5; seen 1-11). The shaft squares
+  (event 100/101/114/118) don't join them: after NO the party can leave only the way it came (9,11: W and S BLOCKED).
+- **Fire ambushes:** 11,6 (event 42) and 11,7 (event 46): each 3 fire elementals and 4 fireshadows, won by `dqf auto`
+  (9,227 XP each, jewelry shared). Green fire (effect 196) on LUNA and a gnome. Only Magic Missiles spent.
+- **Slot I `tof609_n910`** (L2 9,10 N; HP SIR 98, AXEL 102, BAND 61, BOO 74, LUNA 33 (green fire), MOONSHINE 47, GRUNSCHKA
+  100; MMs part spent, everything else full). The other slots: H `tof609_rested` (13,14, full), G `tof608_f24won`.
+- The loft (fight 26) was not started: the context line came first. No difference from the original; no code change.
+
 ## Player 607 (2026-12-25): T20 won, the wizards at L2 4,8 (fight 24), try 2, nobody dead
 
 - **Run `player_608`, 04:26 - 04:49, unattended.** DOSBox :96 **pid 2318565** (2211419 replaced on the reload). Run

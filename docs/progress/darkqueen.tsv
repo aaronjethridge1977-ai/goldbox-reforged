@@ -288,3 +288,9 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T04:37:31-05:00	player_608	darkqueen	lost	tof-level2-f24	try 1: SIR killed by the 3rd wizard's 2nd DBF (2 wizards PWK'd)	12
 2026-12-25T04:37:31-05:00	player_608	darkqueen	reload	tof-level2-f24	slot F	12
 2026-12-25T04:48:07-05:00	player_608	darkqueen	won	tof-level2-f24	try 2: 3 wizards (2 PWK, 1 PWS), 4 worms; SIR at 0 (unconscious), nobody dead	12
+2026-12-25T04:50:19-05:00	player_609	darkqueen	start	tof-l2-rest	player 609: heal after T20	12
+2026-12-25T05:00:55-05:00	player_609	darkqueen	wander	tof-l2	11,6 event 42: 3 fire elementals, 4 fireshadows	12
+2026-12-25T05:06:01-05:00	player_609	darkqueen	won	tof-l2-wander	fire elementals+fireshadows at 11,6, auto	12
+2026-12-25T05:09:43-05:00	player_609	darkqueen	wander	tof-l2	11,7 event 46 fire creatures	12
+2026-12-25T05:16:59-05:00	player_609	darkqueen	won	tof-l2-wander	fire creatures 11,7, auto	12
+2026-12-25T05:19:34-05:00	player_609	darkqueen	done	tof-l2-rest	rested at 13,14; 2 fire ambushes won on the way to the loft; at 9,10	12
