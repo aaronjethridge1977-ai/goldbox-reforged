@@ -20,6 +20,7 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | `uaf` | uafight.py | the fight tool: Dark Queen's fight.py with UA's addresses (`uaf help` for every command): `list`, `map` (the arena's walls '#', double-cost ':'), `status`, `adj`, `aim TARGET`, `cast`, `use`, `watch`, `do`, `auto [--quick]` (walks round the walls), and **`turn KEY... / turn aim T / turn cast S [T]`** (Player wish 2: the action, then only the damage lines and one table line of both sides; the full watch in `runs/<run>/watch.log`). No party gate for UA yet |
 | `uam` | uamon.py | monsters from MONST.GLB and the design's MONSTnnn overrides: `N` or `NAME` (HP, AC, THAC0, attacks, damage, level, move, saves, spells), `list [TEXT]`, `fight AREA EVENT` (a set fight's groups) |
 | `uapr` | uapr.py | the Power Rating (row 12): `SLOT MONSTER[xN] ... [--fight AREA EVENT]`, Dark Queen's `dqrace pr` on the save's party and uamon's monsters (the event's friendly groups left out; poison, drain, immunities, breath and TURN not counted: UA's not mapped). The Dutiocs fight from slot C read 3.1 (comfortable; won by `uaf auto`) |
+| `uakill` | uakill.py | card 17's **live edit** (row 17, Dark Queen's killearly): `[--wait S] [--dry]`; start it, then step onto the fight (or run it at a member's menu): every foe is marked DEAD as the fight loads and the game ends it itself (THE PARTY HAS WON, XP and treasure by the game). Foes only: the side byte AND the monster flag (allies and the party never touched). Tested both ways on the Dutiocs fight |
 | `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `xp SLOT MEMBER|all +N`, `hp SLOT MEMBER N`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
 
@@ -89,3 +90,8 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   `uafight map` marks '#' walls and ':' double cost; `auto` / `step_to` plan round the walls from the first step.
 - **A member's status in the save (Coach 46):** the byte at name-2, as in combat (DEAD 6 after a snake's poison, HP 0,
   the can-act byte +286 cleared); `uasheet` prints it.
+- **The live edit (Coach 46, uakill):** the Dutiocs fight from slot C: foes marked at load (69 s after the start, the
+  walk included) and mid-fight (at a member's menu, then END: CONTINUE BATTLE? at once) both ended in THE PARTY HAS
+  WON with XP by the game (2,770 each with all six up). **The side byte is not a foe test while a fight loads:** it read
+  1 on five of the party, and the first version marked them DEAD; the monster flag at name-1 (1 on monsters only) now
+  gates it.
