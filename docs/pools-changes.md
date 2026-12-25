@@ -153,8 +153,8 @@ sensibly from the shipped CHRDATA1-6.SAV at these Pools offsets):
 | Cure Disease uses (Silver) / poison count (Pools) | 0x6D | 0xAF (meaning changes; **open**) |
 | age (word) | 0x6E | 0xB0 |
 | max HP | 0x70 | 0xB2 |
-| known spells | 0x71 [117] | 0xB3 **[125]** (ids 1-117 the same spells) |
-| attack level (Silver) | 0xE6 | - (Pools 0x130: highest level) |
+| known spells | 0x71 [117] | 0xB3 **[126]** (ids 1-117 the same spells; 126 at 0x130: section 7.1) |
+| attack level (Silver) | 0xE6 | - (Pools 0x130 is spell 126's known byte: section 7.1) |
 | icon size | 0xE7 | 0x131 |
 | saves | 0xE8 [5] | 0x132 |
 | base movement | 0xED | 0x137 |
@@ -276,7 +276,7 @@ add-character menu):
 - **Dropped / reset:** copper, silver, electrum, gold (no exchange); memorized spells (all
   clear); Silver's attack level, drained levels/HP, use-Strength, xp award and the Silver
   spares; the peak levels, old XP and old max HP start at 0 (so no Restoration of a drain
-  taken in Silver); highest level (0x130) and the can-level flag start at 0; pointers
+  taken in Silver); spell 126's known byte (0x130; section 7.1) and the can-level flag start at 0; pointers
   cleared; creature type and immunities set to 2 (**open**: what 2 means in each).
 - **Recomputed:** dual level = the highest old level for a human, else 0; max HP from
   Constitution again, and if that comes out lower the difference is added to rolled HP
@@ -1015,7 +1015,13 @@ records; read only) and headless in ours (lab `data/c302/t302a`). Task 2's order
   `p231_inn3` on: his levels (29), his XP at that save, 150; the event that set them is not identified (a drain healed
   by Restoration fits; not filmed). Kept in the game record.
 - 0x13A is 0 in every record (clerics too: not a turn-undead level in play, or never set); 0x130 is 1 in 198 records,
-  all magic-users past level 22 (NESSA from 23), 0 otherwise: **open**.
+  all magic-users past level 22 (NESSA from 23), 0 otherwise: **settled (main 302, a second look): spell 126's known
+  byte** (the known list runs 0xB3-0x130, ids 1-126, not 1-125; 126 is MONSTER SUMMONING, magic-user level 9; Talonius'
+  Pools spell table and its spell loops to 126, read only). Over the Player's saves (`.lab/player/saves/pools`, 2,935
+  distinct records) all 142 with 0x130 set know 123-125 too (POWER WORD BLIND, METEOR SWARM, POWER WORD KILL); 292
+  know 124 / 125 and not 126. Not a highest level: section 2's "Pools 0x130: highest level" and the import's "highest
+  level (0x130) starts at 0" mean this byte (0 is right: no Silver spell is 126). record.json unchanged (the engine's
+  known list holds ids up to 56).
 - 0x1EB (magic resistance) holds 88 for SILK and 255 in the Player's cheat saves (`p192_*`, `p213_*`); 0x1EC (the
   can-level flag) toggles 0 / 1 between saves of the same member.
 
