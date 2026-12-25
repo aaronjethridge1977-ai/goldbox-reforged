@@ -48,7 +48,9 @@ import dqmon
 # 8) saved 7 of 7. 220 (the owlbear's): "HUGS X" (its second form, 2D6) seen only after its claws hit (4 of 7 hits,
 # never after a miss, 9): each hug leaves 221 on the member. 223 (the hell hound's): "BREATHES FIRE" at one member every
 # turn it had one in reach (5 of 5, 6 of 6), 7 damage (its level), 3 on a save, a bite besides some turns. 219
-# (efreeti): not fire immunity (a Fireball did 16, 8 on a save) and a sword hurt it: its meaning still unknown.
+# (efreeti, Coach 53): fire resistance: a fire spell does 1 less a die, never under its dice count, then the save
+# halves (lab nest, six efreeti, 219 cleared in RAM on three; one roll a Fireball: 6d6 rolled 20, 219 took 14 and 7
+# on a save, cleared 10 on a save; 5d6 rolled 8, 219 took 5, cleared 8). A sword hurt it as usual.
 UA_FX = {
 	18: ('resists charm 30%', 'code'), 37: ('blinks (it phases about the arena)', 'code'),
 	40: ("the rakshasa's protection (by the rule: spells under 8th level do nothing)", 'code'),
@@ -59,7 +61,7 @@ UA_FX = {
 	216: ('rises again: downed (dying or dead) by a weapon it gets 218, and stands at full HP when that runs out; 225 / 226 regenerate it', 'seen'),
 	218: ('the count to rising again (rounds left, seen 4-13)', 'seen'),
 	217: ('fire keeps it down: downed by fire it gets no 218 (regenerates to full, stays down)', 'seen'),
-	219: ("? an efreeti's trait (not fire immunity: a Fireball hurt it, seen)", 'rule'),
+	219: ("the efreeti's fire resistance: a fire spell 1 less a die, never under its dice count", 'seen'),
 	220: ("the owlbear's hug: after a claw hit, its second form (2D6); leaves 221 on the member", 'seen'),
 	221: ('hugged by an owlbear (on the member; some stay after the fight)', 'seen'),
 	223: ("the hell hound's fire breath: every round at one member, its level in damage (7), half on a save", 'seen'),

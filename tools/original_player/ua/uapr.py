@@ -65,6 +65,25 @@ def ua_offense(dqrace):
 	dqrace.their_offense = their_offense
 
 
+FIRE_DICE = {'Fireball': lambda lv: min(lv, 10), 'Delayed Blast Fireball': lambda lv: lv, 'Flame Strike': lambda lv: 6,
+	'Meteor Swarm': lambda lv: 40}	# the dice of each fire spell dqrace counts (Meteor Swarm: 4 balls of 10d4)
+
+
+def ua_fire_resist(dqrace):
+	"""dqrace.spell_dmg with UA's efreeti fire resistance (219, Coach 53, seen): a fire spell does 1 less a die, never
+	under its dice count, before the save halves it (two Fireballs in the lab nest, one roll for every target: 6d6 rolled
+	20, the efreeti with 219 took 14 and 7 on a save, one with 219 cleared took 10 on a save; 5d6 rolled 8: 219 took 5,
+	cleared 8). Counted as 0.75 x the dice less (the save at 50%), never under 0.75 x the dice."""
+	base = dqrace.spell_dmg
+
+	def spell_dmg(sp, lv, m):
+		v = base(sp, lv, m)
+		if v and v[0] and sp in FIRE_DICE and 219 in {f.get('id') for f in m.get('effects', [])}:
+			n = FIRE_DICE[sp](lv); v = (max(0.75 * n, v[0] - 0.75 * n), v[1])
+		return v
+	dqrace.spell_dmg = spell_dmg
+
+
 def turn_table():
 	"""UA's turning table from CKIT.EXE (Coach 47): 13 undead levels x 11 cleric columns, signed (the d20 needed, under
 	0 destroys, 99 never), found by its first row and checked by dqrace's shape test; the same bytes as DQK.EXE's."""
@@ -160,7 +179,7 @@ def main(a):
 	for k, w in UA_SEVERE.items(): dqrace.SEVERE.setdefault(k, w)
 	dqrace._TT[:] = [turn_table()]	# UA's own table (CKIT.EXE), not DQK.EXE's
 	dqrace.LETHAL |= UA_LETHAL
-	ua_offense(dqrace)
+	ua_offense(dqrace); ua_fire_resist(dqrace)
 	opts, pos, i = [], [], 0
 	while i < len(a):
 		x = a[i]
@@ -225,6 +244,8 @@ def main(a):
 		if 224 in ids: print('THREATS %s: a hit holds a human or half-elf who fails a save (PARALYZED, 10 rounds) and the next hit slays '
 			'the held member (seen: 4 of 5 held and slain; elves no roll): kill them at range, Hold / Sleep do nothing (undead)' % m['name'])
 		if 223 in ids: print('THREATS %s: breathes fire every round at one member, %d damage (its level), half on a save (seen): counted' % (m['name'], m['hd']))
+		if 219 in ids: print('THREATS %s: resists fire: 1 less a die of a fire spell, never under the dice (seen, effect 219): '
+			'a Fireball does about 70%; counted' % m['name'])
 		if 220 in ids: print('THREATS %s: hugs after its claws hit (2D6, its second attack form, counted)' % m['name'])
 	return rc
 
