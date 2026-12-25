@@ -1928,7 +1928,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				var dirs := ["ui_up", "ui_right", "ui_down", "ui_left"]
 				for d in 4:
 					if event.is_action(dirs[d]):
-						_kov_step(d)
+						_kov_step(d * 2)
 						break
 		elif _vm.on_overland and (event.is_action("ui_up") or event.is_action("ui_right") \
 				or event.is_action("ui_down") or event.is_action("ui_left")):
@@ -3425,6 +3425,9 @@ func _sync_position_to_vm(direction: int, keep_square: bool = false) -> void:
 	_vm.write_byte(EclVM.PARTY_X, _pos.x)
 	_vm.write_byte(EclVM.PARTY_Y, _pos.y)
 	_vm.write_byte(EclVM.PARTY_DIR, direction)
+	var raw := OriginalSave.raw_facing_cell()
+	if raw >= 0 and _vm.mem[EclVM.VIEW_3D] != 0:
+		_vm.mem[raw] = (direction & 3) * 2     # Pools: the 3D facing is the raw one doubled; the area map keeps its own
 	# Main chat 191: on Curse's overland map (0x4BE6 = 0) no map is up: the square's byte stays as loaded (check 704).
 	var kept := _square_kept and _vm.read_byte(EclVM.PARTY_X) == _pos.x and _vm.read_byte(EclVM.PARTY_Y) == _pos.y
 	# Main chat 225 (check 902, Combat Chat 129, DOSBox: 4.35's init puts the party at 10,1 by WRITE_MEM after a lost
@@ -6256,15 +6259,32 @@ func _kov_map_up() -> bool:
 	return _vm.read_byte(String(c.get("flag", "0")).hex_to_int()) != 0 and _vm.mem[EclVM.VIEW_3D] == 0
 
 
-func _kov_step(d: int) -> void:
+## The map of the lands' eight headings, 0 north to 7 north-west (Talonius' Pools explore.pas, read only).
+const KOV_DELTA: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1),
+		Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
+## Pools (game.json overland_walk diagonals): Home, PgUp, PgDn and End head the four diagonals (keypad 7, 9, 3, 1).
+const KOV_DIAGONAL_KEYS := {KEY_HOME: 7, KEY_PAGEUP: 1, KEY_PAGEDOWN: 3, KEY_END: 5, KEY_KP_7: 7, KEY_KP_9: 1,
+		KEY_KP_3: 3, KEY_KP_1: 5}
+
+
+## One step on the map of the lands at heading h (0-7: 0 north, 2 east, 4 south, 6 west).
+## Pools (main chat 305; game.json overland_walk, Talonius' Pools explore.pas MapMainMenu, MovePartyWilderness and
+## eclvm.pas GameLoop, read only): the heading is the party's raw facing (bank 0's 0x23, which ECL1.17's on-move reads
+## through ON_GOSUB for its eight tables, and writes 255 to 0x03 to refuse); `edge_clamps`: a step past the 38 by 15
+## window keeps the edge's cell and still takes the 12 hours (newCol / newRow clamped), where Champions' refuses it.
+func _kov_step(h: int) -> void:
 	var c := _kov_cfg()
 	var from := Vector2i(_vm.read_byte(String(c.get("x", "0")).hex_to_int()), _vm.read_byte(String(c.get("y", "0")).hex_to_int()))
-	var to := from + DungeonView.DELTA[d]
-	if to.x < 0 or to.y < 0 or to.x > int(c.get("max_x", 37)) or to.y > int(c.get("max_y", 14)):
-		return
-	_vm.write_byte(String(c.get("heading", "0")).hex_to_int(), d * 2)
-	if bool(c.get("heading_is_facing", false)):
-		_facing = d as DungeonView.Dir     # the map's arrow turns the party (heading_is_facing)
+	var to := from + KOV_DELTA[h & 7]
+	var mx := int(c.get("max_x", 37))
+	var my := int(c.get("max_y", 14))
+	if to.x < 0 or to.y < 0 or to.x > mx or to.y > my:
+		if not bool(c.get("edge_clamps", false)):
+			return
+		to = Vector2i(clampi(to.x, 0, mx), clampi(to.y, 0, my))
+	_vm.write_byte(String(c.get("heading", "0")).hex_to_int(), h & 7)
+	if bool(c.get("heading_is_facing", false)) and h % 2 == 0:
+		_facing = (h / 2) as DungeonView.Dir     # the map's arrow turns the party (heading_is_facing)
 	_vm.write_byte(EclVM.MOVEMENT_BLOCK, 0)
 	_message.text = ""
 	_kov_from = to
@@ -6347,8 +6367,12 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 					var hd := _vm.read_byte(String(kc.get("heading", "0")).hex_to_int())
 					if bool(kc.get("heading_is_facing", false)):
 						hd = int(_facing) * 2
-					if hd % 2 == 0 and hd < 8:
-						_kov_step(hd / 2)
+					if hd < 8 and (hd % 2 == 0 or bool(kc.get("diagonals", false))):
+						_kov_step(hd)
+			return true
+		if _kov() and bool(_kov_cfg().get("diagonals", false)) and KOV_DIAGONAL_KEYS.has(key):
+			if _kov_from.x < 0:
+				_kov_step(int(KOV_DIAGONAL_KEYS[key]))
 			return true
 		if event.is_action("ui_up") or event.is_action("ui_down") or event.is_action("ui_left") or event.is_action("ui_right"):
 			return false

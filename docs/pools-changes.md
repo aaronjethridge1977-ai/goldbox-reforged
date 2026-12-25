@@ -1163,3 +1163,32 @@ until Pools' fights run.
   EXIT back. The area map's MOVE ENCAMP not built (known-differences.md). With it, Combat 232's request: game.json
   menus `script_menu_first`, loot `menu_keeps_choice`, ecl.json rules `picture_blocks_monster`, `give_exp_text_40`
   (Death Knights' DOSBox rules, Pools' rebuild the same; not seen in Pools' DOSBox yet).
+
+**7.8 The area map's walk (main chat 305; lab only, `GBR_GAME=pools`).**
+- **The walk** (game.json `overland_walk`, `move_escape_leaves`; Talonius' Pools explore.pas MapMainMenu,
+  MovePartyWilderness, ResolveMovement and eclvm.pas GameLoop, read only; ECL1.17 by `tools/ecl.py --pools`): on the
+  area map (0x22 = 0) with the map pane on (0x24, ECL1.17's init writes 1) the walking menu is MOVE ENCAMP, MOVE's EXIT.
+  An arrow, or Home / PgUp / PgDn / End for the four diagonals, sets the party's raw facing and ends the menu; the
+  block's on-move runs (ECL1.17 0x8116: ON_GOSUB by **0x23, the raw facing 0-7**, to eight tables of the cell ahead,
+  then 255 to **0x03, the movement state**, to refuse), then the cell (0x25 / 0x26) moves one that way (clamped to
+  0-37 / 0-14) and 12 hours pass, then the square's script (entry 1: the places' names and DO YOU ENTER?, the
+  encounter roll at 0x8BB6). A refused step takes no time. Esc in move mode leaves it and takes the step at the
+  facing. Move mode stays on after a step. Blocks 25, 51 and 80 (the other area maps) read 0x23 the same way; no 3D
+  block reads it.
+- **Ours:** ecl.json routes **0x03 to the engine's MOVEMENT_BLOCK** (also the 3D step's refusal, unrouted before) and
+  **0x23 to 0x49EA** (Champions' heading cell); main.gd `_kov_step` takes eight headings (`KOV_DELTA`), the diagonal
+  keys (`diagonals`), `edge_clamps`; the save keeps the raw facing (game.json save `raw_facing`: the load puts .PTY
+  0x402 there, a save on the area map writes it back; the bank image keeps the bank's own byte at 0x23; a 3D sync
+  writes the facing doubled).
+- **Checked against the original** (pdlab, the Player's `p168u_overland_71`, `data/c305/pd305/run.sh` + `walk.py`:
+  bank 0's cells and rows 15-24 after each key; ours headless in `data/c305/t305a`, `peek=D024:2`): m, Up, Right,
+  PgUp, PgDn, End: **7,1 -> 7,0 (CRATER OF VERDIGRIS.) -> 8,0 -> PgUp refused, no time -> 9,1 -> 8,2 (STEADING NEAR
+  DRAGONHORN GAP. DO YOU ENTER? YES NO)**, 12 hours a step, equal in both (`walk4_`, `t305a/w6.log`); a second look,
+  m, Right, Esc, m, Home, Down: **8,1, Esc steps on to 9,1 and shows MOVE ENCAMP, Home 8,0 (CRATER), Down 8,1**,
+  equal (`esc_`, `t305a/w5_1.log`; ours' other two runs rolled ECL1.17's own encounters at 9,1 and 8,1: dice). Bank 0
+  after the load still 1,024 of 1,024 for `p231_inn3` and `p168u_overland_71`; the round trip (`t305a/rt5.gd`,
+  `rt5_all2.txt`) .PTY 642 of 642 **with the 18 area-map saves' diagonal facings now compared**, and main 303's
+  101 effect end-flag differences gone (Combat 232's `effects_own`).
+- **Open:** the area map's screen (the original: the whole-width map picture with the party's mark, no party list;
+  ours' windowed shots under GBR_GAME=pools still come out blank on :89, chat 304's note, so not compared).
+
