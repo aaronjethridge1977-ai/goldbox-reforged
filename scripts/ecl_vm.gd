@@ -2259,6 +2259,10 @@ func _exec(ins: Dictionary) -> void:
 		"YES_NO":
 			# Death Knights (Combat Chat 210; Pools' table 0x22): YES NO on row 24, YES lit (DOSBox, the same opening's
 			# DO YOU WISH TO REST?: cap n7.png); the answer in choose().
+			# Combat 230 (DOSBox lab combat230 f/b0, a second look a_1: Vingaard's 1,0, ECL1.33 0x9950 NO, then 0x9996
+			# 'THEN LEAVE.' DO IT?): YES lit again, not the NO just taken (Talonius' Pools menucore.pas YesNoMenu sets
+			# the choice to its default each time, read only).
+			menu_hl = 0
 			_pause_for_menu({}, ["YES", "NO"])
 			_menu_kind = "yes_no"
 		"CLEAR_TEXT_EXIT":
