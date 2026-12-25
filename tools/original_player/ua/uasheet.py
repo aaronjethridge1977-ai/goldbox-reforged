@@ -484,6 +484,7 @@ def cmd_waive(argv):
 	if len(argv) != 2 or not argv[1].strip(): print('usage: uasheet.py waive "LINE (or a part of one)" "REASON"'); return 2
 	path, how = source_save(); v = verdict(open(path, 'rb').read())
 	hit = [x for h in GATE for x in v[h] if argv[0] == x] or [x for h in GATE for x in v[h] if argv[0].lower() in x.lower()]
+	if len(set(hit)) == 1: hit = hit[:1]	# the same line twice (two like items): one waiver covers both (Coach 49)
 	if len(hit) != 1: print('%d lines of the gate match %r%s' % (len(hit), argv[0], ':\n  ' + '\n  '.join(hit) if hit else '')); return 4
 	import time
 	with open(waivers_path(), 'a', encoding='utf-8') as o:

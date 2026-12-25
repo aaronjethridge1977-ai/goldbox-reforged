@@ -37,10 +37,18 @@ import dqmon
 # Effect ids UA carries that dqmon.FX lacks or names only by the Krynn rule. *code*: the id's meaning in the Gold Box
 # numbering as Talonius' Pools of Darkness reconstruction gives it (read for the numbering only) and it fits UA's
 # carriers; *rule*: UA's own id (past PoD's list) or one PoD lacks: the AD&D rule for its carriers, a '?' in front;
-# *seen*: watched in a UA fight (Coach 48: the snake nest with a lab override MONST066.DAT carrying the id: 216 on six
-# snakes set to 5 HP: no healing while up; each one downed got a 218 entry (word 4-10, one off a round), and two rose
-# at 20 / 20 HP, OKAY, when it ran out, one DYING and one long DEAD; two others held at 1 for rounds, not seen to rise.
-# 224 on the same snakes: a hit on CLARANA (half-elf) paralysed nothing: left a '?').
+# *seen*: watched in a UA fight (Coach 48-49: the snake nest with a lab override MONST066.DAT: the snake's record with
+# the id, or the carrier's whole record). 216 / 217 (Coach 48-49, the snakes at 5 HP): each one downed got 225 (a count
+# of 3 rounds) then 226 (3 HP back a round, up to full, dead or not); downed by a weapon it also got 218 (rounds, seen
+# 4-13, one off a round) and rose OKAY at full HP when that ran out (seen three times; one rose, fled, was cut down and
+# got a new 218 at once); downed by a Fireball (two) it got no 218 and stayed down at full HP: 217 is fire keeping it
+# dead. 224 (the ghoul's whole record, Coach 49): a hit on a human or half-elf rolls a save ("IS UNAFFECTED") or "IS
+# PARALYZED BY POISON" (effect 52, dur 10): seen four of five members held, then the next hit "SLAYS HELPLESS ... WITH
+# ONE CRUEL BLOW" (to 0 HP, DYING); the elf (STRANILLA, ~8 hits) had no roll; LADY ILLIS (paladin, protection from evil
+# 8) saved 7 of 7. 220 (the owlbear's): "HUGS X" (its second form, 2D6) seen only after its claws hit (4 of 7 hits,
+# never after a miss, 9): each hug leaves 221 on the member. 223 (the hell hound's): "BREATHES FIRE" at one member every
+# turn it had one in reach (5 of 5, 6 of 6), 7 damage (its level), 3 on a save, a bite besides some turns. 219
+# (efreeti): not fire immunity (a Fireball did 16, 8 on a save) and a sword hurt it: its meaning still unknown.
 UA_FX = {
 	18: ('resists charm 30%', 'code'), 37: ('blinks (it phases about the arena)', 'code'),
 	40: ("the rakshasa's protection (by the rule: spells under 8th level do nothing)", 'code'),
@@ -48,11 +56,15 @@ UA_FX = {
 	59: ('? a petrifying-gaze trait (basilisk, medusa, dracolisk)', 'rule'), 65: ('petrifying touch', 'code'),
 	80: ('a luck stone', 'code'), 82: ('a blessed crossbow bolt kills it', 'code'), 89: ('a magic cloak', 'code'),
 	99: ("the bulette's rake", 'code'), 105: ("a ranger's bonus damage against giants", 'code'),
-	216: ('rises again: downed (dying or dead) it gets 218, and at full HP when that runs out', 'seen'),
-	218: ('the count to rising again (its word: rounds left, seen 4-10, one off a round)', 'seen'), 217: ('? the troll: only fire or acid keeps it dead', 'rule'),
-	219: ("? an efreeti's trait (fire)", 'rule'), 220: ("? the owlbear's hug", 'rule'),
-	223: ("? the hell hound's fire breath (not counted as breath by uapr)", 'rule'),
-	224: ("? the ghoul's paralysing touch (elves immune)", 'rule'),
+	216: ('rises again: downed (dying or dead) by a weapon it gets 218, and stands at full HP when that runs out; 225 / 226 regenerate it', 'seen'),
+	218: ('the count to rising again (rounds left, seen 4-13)', 'seen'),
+	217: ('fire keeps it down: downed by fire it gets no 218 (regenerates to full, stays down)', 'seen'),
+	219: ("? an efreeti's trait (not fire immunity: a Fireball hurt it, seen)", 'rule'),
+	220: ("the owlbear's hug: after a claw hit, its second form (2D6); leaves 221 on the member", 'seen'),
+	221: ('hugged by an owlbear (on the member; some stay after the fight)', 'seen'),
+	223: ("the hell hound's fire breath: every round at one member, its level in damage (7), half on a save", 'seen'),
+	224: ("the ghoul's paralysing touch: a hit on a non-elf, save or held (52, 10 rounds); the next hit slays the held member", 'seen'),
+	225: ('regeneration starts in (rounds: 3)', 'seen'), 226: ('regenerates 3 HP a round', 'seen'),
 }
 FX_AT = 430	# the effect ids: the record's last 20 bytes
 
