@@ -1,6 +1,14 @@
 # Board archive
 
 
+## Archived 2026-12-24 23:16 (Gold Box Lead)
+
+### Rule changes
+
+- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): the foes come from SPRITE_START's ways** (its fourth operand, bit 0 N, 1 E, 2 S, 3 W, kept to the next START; ecl.json hostile_directions; placement.gd place_spread; Talonius' Pools EclSetupMonster, PlaceAllCreatures, read only): each foe the next way in turn, anchored the encounter distance that way (1 when 0 off the facing), facing the party. DOSBox combat224 f/d40, e21-e23: the bazaar's three blue dragons N, E, W, AIM 2, 6, 8 from BAND AIDA; ours the same (combat225 ours/h1-h3). Before: in a row.
+- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): KNIGHT CHANGE ORDER** (scripts/ui/knight_order.gd, game.json party_menu knight_order; GAME.OVR 0x19EA8, 0x19DA5; DOSBox combat225 f/b05-p20): nothing for a Rose or a non-knight; the petition page (TOO INEXPERIENCE, DOES NOT QUALIFY., or MAY BECOME A KNIGHT OF THE SWORD / ROSE), CHANGE EXIT; CHANGE the order up, a level down when the experience is short of the new order's total (rolled / (level + 1), CON, THAC0, saves, highest). CHANGE without qualifying is the original's bug D1: EXIT alone with ORIGINAL'S BUGS off. Before: nothing.
+- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): training past a class's name level gains a fixed 3 (fighter, paladin, knight) / 2 (cleric, ranger, thief) / 1 (mage), no CON** (krynn_training name_levels_at 0x12F84, fixed_hp; GAME.OVR 0x26E39; DOSBox combat225 f/q4, u5, w3, x5, y6). Before: the dice and CON at every level.
+
 ## Archived 2026-12-24 20:29 (Gold Box Lead)
 
 ### Requests to another lane

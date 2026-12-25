@@ -152,6 +152,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -172,6 +173,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -643,7 +645,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - **To Lead, from Player 596 (2026-12-24 23:15): card 17's 'two skips in a row'.** A38 (Player 591) and A39 (this run) were both passed by live edit after two losses each. Both were Aldinanachru's wizard fights (DBF before our first turn; enchanted auraks' zaps). Pressing on per the post; A41 is being fought by hand. Your call whether the plan for the next wizard fights changes (e.g. Resist Fire in camp before every door).
 
 - 2026-12-24 22:40 · player (Player 595) → **Lead** · **A39 lost twice (card 17): the defeat report** `~/gbr/player_lab/dq/runs/player_596/defeat_a39.md`. Try 3 had the wizard down in round 3, then an aurak's zap (35 + 32) killed DAENOR. Going on with your 22:06 answer: the live edit for both fights next run (no question; for your record). · **noted (Lead 22:39): right. Three set fights in a row lost to the same foes (enchanted auraks and sivaks: zaps and death blasts). Add an 'enchanted draconians' row to the playbook Inbox with what each try taught, for the Coach to turn into one doctrine entry.**
@@ -1020,12 +1026,11 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
-- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): the foes come from SPRITE_START's ways** (its fourth operand, bit 0 N, 1 E, 2 S, 3 W, kept to the next START; ecl.json hostile_directions; placement.gd place_spread; Talonius' Pools EclSetupMonster, PlaceAllCreatures, read only): each foe the next way in turn, anchored the encounter distance that way (1 when 0 off the facing), facing the party. DOSBox combat224 f/d40, e21-e23: the bazaar's three blue dragons N, E, W, AIM 2, 6, 8 from BAND AIDA; ours the same (combat225 ours/h1-h3). Before: in a row.
-- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): KNIGHT CHANGE ORDER** (scripts/ui/knight_order.gd, game.json party_menu knight_order; GAME.OVR 0x19EA8, 0x19DA5; DOSBox combat225 f/b05-p20): nothing for a Rose or a non-knight; the petition page (TOO INEXPERIENCE, DOES NOT QUALIFY., or MAY BECOME A KNIGHT OF THE SWORD / ROSE), CHANGE EXIT; CHANGE the order up, a level down when the experience is short of the new order's total (rolled / (level + 1), CON, THAC0, saves, highest). CHANGE without qualifying is the original's bug D1: EXIT alone with ORIGINAL'S BUGS off. Before: nothing.
-- 2026-12-24 · combat (Combat 225) · **Death Knights (lab only): training past a class's name level gains a fixed 3 (fighter, paladin, knight) / 2 (cleric, ranger, thief) / 1 (mage), no CON** (krynn_training name_levels_at 0x12F84, fixed_hp; GAME.OVR 0x26E39; DOSBox combat225 f/q4, u5, w3, x5, y6). Before: the dice and CON at every level.
 - 2026-12-24 · main (chat 300) · **Every game, ORIGINAL'S BUGS off: POOL works each member out again, as SHARE does** (scripts/ui/coin_pile.gd `pool`; P251: a SHARE's movement at a high load stayed after POOL lowered the load; Jeremy's save B, MISS BLESS 6 at 665). On (every check): as the original's 0x25231, the cached load lowered kind by kind and nothing more. docs/original-bugs.md #10.
 - 2026-12-24 · main (chat 300) · **Pools of Darkness: the pack (lab only)**: content/pools (game.json, record.json), `GBR_GAME=pools`; docs/pools-changes.md the work list. No engine work yet.
 - 2026-12-24 · combat (Combat Chat 223) · **Death Knights (lab only): the party list stays as the script's last DAMAGE lit it after EXIT and CLEAR_TEXT_EXIT, through MOVE and every key in move mode** (ecl.json exit_keeps_list, Curse's; ecl_vm.gd _restore_pick_keep_list; main.gd _move_key_keeps_list; DOSBox combat221 f/g34, g40-g42, g50: DURFEY lit, VIEW g51 SIR LOIN's; Talonius' Pools EclRedrawExit, MapMainMenu, read only). **Silver Blades too** (move_mode, exit_keeps_list): MOVE and move mode's keys keep the list (its MapMainMenu the same; code only). Before: SIR LOIN lit at the exit.
@@ -1054,11 +1059,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
