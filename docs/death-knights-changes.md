@@ -565,6 +565,15 @@ oursY/z10 but the first to act: SIR LOIN in the original, MOONSHINE in ours, the
 pages after the fight ('BRING MORE COURAGE NEXT TIME!' on a loss, 0x9B8E). Lab note: a step blocked by a wall runs the
 square's own event again in the original (oent2.sh at 11,10 facing N, f/y_1), which is how the fight was first found.
 
+**The rooms of event 33 (Combat 229, lab combat229; 8,11 from 9,11 facing W, square byte 161; ECL1.33 0x8AE6):** a
+count in [4C10]; the first visit puts [4C57] (Sebas' cell, slot E 1) into [7F79] for ON_GOTO 0x8B06, so slot E gets EMPTY.
+(0x9C09; f/a4); the second picks a room at random (0x8BA4), later ones A WORKROOM. With [4C57] poked 3: PRIESTS HOLD AN
+EVIL RITE., DELAY, 'HEATHENS!' (both gone at once at game speed 0) and fight set 8 ([4C58] 8, 0x9AD5): four ROGUEs, a
+BLACK WIZARD and three PATRIARCHs. The arena all 1,250 cells and the fourteen places equal slot for slot (the party at
+28,13 27,12 29,14 30,13 29,12 31,14; the foes at 26,12 27,13 25,11 28,14 25,12 26,13 24,11 27,14: places_priests_orig.txt,
+places_priests_ours.txt, arena_priests_*.txt); the first to act the dice's (BOO BEGONE, LUNA TICK in ours: f/b40 against
+oursP/b40, so the views differ). Equal, no change. Not compared: MEN STAND AT A TABLE's question (0) and the TOUGHS (2).
+
 **Sebas' hideout, a shop's BUY and the leave question (Combat 228, lab combat228; the original on :90 from slot E with
 oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
 (square byte 150) at 12,14, entered only from the east (13,14 facing W). **0x4C57 = 3:** KILL THE FRIENDS OF SEBAS! (gone
