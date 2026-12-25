@@ -1154,3 +1154,8 @@ until Pools' fights run.
   party (15,0 W) and starts Rolf's welcome. *seen*: the Player's `p163a_start` (the original's save at the party menu
   before the adventure) holds exactly 7,13 E, 0x16 0, 0x22 1, 0x27 3, 0x39 10, 0x12 4. Ours headless: 15,0 W, the
   welcome in colour 14, YES, the tour from 11,2 S. Not compared in DOSBox page by page yet.
+- **The walking menu** (game.json `move_mode`, *seen*: the original's boots, main 303's `pd303/<save>/A/boot.txt` row
+  24): MOVE AREA CAST VIEW ENCAMP SEARCH LOOK in a 3D area, as Silver's; ours headless the same, MOVE's EXIT, a step,
+  EXIT back. The area map's MOVE ENCAMP not built (known-differences.md). With it, Combat 232's request: game.json
+  menus `script_menu_first`, loot `menu_keeps_choice`, ecl.json rules `picture_blocks_monster`, `give_exp_text_40`
+  (Death Knights' DOSBox rules, Pools' rebuild the same; not seen in Pools' DOSBox yet).
