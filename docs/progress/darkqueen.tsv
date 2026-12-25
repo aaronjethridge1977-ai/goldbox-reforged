@@ -326,3 +326,12 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T09:24:52-05:00	player_617	darkqueen	reload	tower-L3-f30	slot D tof617_f30door	14
 2026-12-25T09:27:22-05:00	player_617	darkqueen	edit	tower-L3-f30	live edit (killlive.py, 19 foes marked round 1); the game's own end: 36,465 XP each, 46 gems, 1078 steel, a TWO-HANDED SWORD; slot E tof617_f30won	14
 2026-12-25T09:27:23-05:00	player_617	darkqueen	done	tower-L3-f30		14
+2026-12-25T09:31:33-05:00	player_618	darkqueen	start	ToF L3 fight 31	player_618, slot E	14
+2026-12-25T09:46:46-05:00	player_618	darkqueen	wander	ToF L3	fire elementals x3, fireshadows x4 at 25,11 rest, auto, won	14
+2026-12-25T09:56:15-05:00	player_618	darkqueen	wander	ToF L3	fire elemental, minions x3, fireshadows x3 at 25,11 rest, auto, won	14
+2026-12-25T09:57:50-05:00	player_618	darkqueen	reload	ToF L3	slot C: walked onto 25,9 (event 101, the windship: LEAP ABOARD/WAIT) by a misread map; back to 25,11	15
+2026-12-25T10:03:48-05:00	player_618	darkqueen	wander	ToF L3	black patrol (5 rogues, 4 ench. baaz, 2 dark wizards, 2 auraks) at 21,8 rest: lost on auto (DBFs, lightning)	15
+2026-12-25T10:03:48-05:00	player_618	darkqueen	reload	ToF L3	slot I camp_player_618_095824 (21,8, before the rest)	15
+2026-12-25T10:12:58-05:00	player_618	darkqueen	start	ToF L3 fight 31 try 1	by hand, slot B	15
+2026-12-25T10:31:40-05:00	player_618	darkqueen	lost	ToF L3 fight 31	try 1 by hand: LUNA dead in round 2 (aurak DBF 12-48 a member, Ice Storm 15, two aurak blows 18+18)	15
+2026-12-25T10:31:40-05:00	player_618	darkqueen	reload	ToF L3 fight 31	slot B tof618_f31door (25,11, buffed)	15

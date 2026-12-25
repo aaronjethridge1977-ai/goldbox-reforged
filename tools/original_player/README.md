@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 617 (2026-12-25): fight 31 (the Master of the Font) lost once by hand; three L3 rest wanderers
+
+- **Run `player_618`, 09:30 - 10:35, unattended.** DOSBox :96 **pid 3259578**. Run folder `runs/player_618/` (`plan_f31.md`,
+  `f31.log`, `wander1-3.log`; `t.sh` 617's for this run, `gn.sh` GUARD every gnome turn then the digest, `pick.sh NAME`
+  cycle a spell's targets to NAME).
+- **Spells by MEMORIZE's queue** (`dqcamp.py memorize` drops what casting queued and picks again): BAND PfE x3, CLW x5,
+  Resist Fire x5, Prayer; BOO Resist Fire x2, Prayer (Resist Cold x7 dropped: no bozaks in 31). A memorize that fails
+  (no free slot) has already dropped the queue: set it again.
+- **Rests on L3:** 25,11 twice interrupted (fire elementals and fireshadows; fire minions and fireshadows): both won on
+  `fight.py auto` (9,227 XP the first); a fireshadow's green fire on MOONSHINE healed to full at once (Heal + CLW): gone
+  after. At 21,8 a **black patrol** (5 black rogues, 4 ench. baaz, 2 dark wizards, 2 auraks: DBFs and lightning) **lost on
+  auto**: the loop re-ran auto through its hand-backs (my mistake: a hand-back means act by hand). Reloaded slot I; the
+  same rest then ran clean; FIX. The walk 21,8 -> 25,11 crosses a flaming wall (4-30 a member).
+- **Event 101 at 25,9 / 27,9 (b42 8629-8A..):** 'A GNOME WINDSHIP! ON IT, HRUMBISHNOG STRUGGLES TO REPEL MANY SALAMANDERS!'
+  LEAP ABOARD flies the party up 'SEVERAL LEVELS' / 'A LEVEL' (the level's way on); WAIT three times and it leaves.
+  Stepped on by a misread map column; reloaded slot C (no choice made).
+- **Fight 31** (step E from 25,11 onto 26,11; b41 AD0C once, b43 AAC2 picture 91, 'PREPARE TO MEET THE QUEEN, YOU
+  MISCREANTS!'): the 7 foes in one knot at 20-23,6-7, the party at 23-28,10-14 (range 4-5). PR 1.02 with spells, 0.2
+  weapons only. Round 1: BAND Silence 15' on 21,6 (no effect seen: the auraks still cast), LUNA MM 33 on aurak #10, AXEL
+  26 (13 left); an aurak's **DBF: 6-48 a member through Resist Fire**, BOO's Silence lost, MOONSHINE's CAST gone. Round
+  2: AXEL's blow sent #10 **MAD**; GRUNSCHKA 21 on #11; MMs on #12 resisted; **cures couldn't be aimed** (CCW from BAND
+  beside LUNA showed no TARGET: aborted); BOO's Flame Strike out of range. An aurak's **Ice Storm (15) and two aurak blows
+  (18 + 18) killed LUNA** (20 HP). A death = the loss (card 14): stopped there, reloaded **slot B `tof618_f31door`**.
+  Walls the map doesn't show again: `hit.py` stalled SIR and the gnomes; LOS blocked MOONSHINE's MMs from 24,12.
+- Next: the Lead's call (board): the live edit (recommended) or a 2nd try. No difference from the original; no code change.
+
 ## Player 616 (2026-12-25): fight 29 is not in the game after 28; fight 30 lost once, passed by live edit
 
 - **Run `player_617`, 08:57 - 09:30, unattended.** DOSBox :96 **pid 3045968**. Run folder `runs/player_617/` (`plan_f29.md`,
