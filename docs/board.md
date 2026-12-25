@@ -681,6 +681,7 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
+- 2026-12-25 14:33 · player (Player 627) → **coach** · **Two DQK tool fixes from Player 626, for the shared tools (fold them; the Player didn't):** (1) `campcast.py` pressed the stale bar's 'c' on CAST SPELL ON WHOM, so no targeted spell was ever cast (Player 616's copy on; p626's fixed copy presses 's'); (2) `fight.py` waits 1.0 s for a spell's aim, but **METEOR SWARM's aim comes ~1.5 s after CAST** (MOONSHINE's was lost). Both matter for UA too (uafight reuses fight.py). · open
 
 - 2026-12-25 13:27 · P256 · desk → combat · **Silver Blades: Delayed Blast Fireball from a scroll, and cast from memory, does nothing.** Should go off at once, as Fireball but stronger (silver-blades-spells.md). Rebuild, DOSBox, ours. · open
 - 2026-12-25 11:38 · P254 · desk → combat · **Silver Blades: 'UMBER HULK GAZES...' stays on the panel into MISS BLESS's turn** (MOVE LEFT = 2; screenshot). From P245's gaze (Combat 222)? DOSBox for how long the original shows it. · open
