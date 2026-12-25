@@ -89,6 +89,10 @@ class Who(fight.Who):
 
 
 fight.Who = Who
+# UA's effect ids on the combat records (Coach 47, the snake nest: every snake's list held 64 at load, the members it
+# killed 55; the Gold Box numbering, uamon.py's specials).
+fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: 'RESISTS SLEEP AND CHARM 90%',
+	18: 'RESISTS CHARM 30%', 105: "A RANGER'S BONUS AGAINST GIANTS"})
 _combatants = fight.combatants
 
 
