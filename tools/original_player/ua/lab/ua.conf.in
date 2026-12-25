@@ -1,0 +1,22 @@
+# The UA lab's DOSBox (written by install.sh from tools/original_player/ua/lab/ua.conf.in: @ROOT@ = the game copy)
+[sdl]
+fullscreen = false
+output = texture
+texture_renderer = software
+windowresolution = 640x400
+[render]
+aspect = off
+[dosbox]
+machine = svga_s3
+[cpu]
+core = normal
+cpu_cycles = 15000
+[mixer]
+nosound = true
+[mouse]
+builtin_dos_mouse_driver = false
+[autoexec]
+mount c "@ROOT@"
+c:
+cd \
+ckit SB220 SI7 RB330

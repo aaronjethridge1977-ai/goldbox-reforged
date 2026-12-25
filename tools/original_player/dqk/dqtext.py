@@ -3,7 +3,9 @@
 exactly, no OCR: an 8x8 cell (x on the 8-pixel grid, any y) with two colours is matched against GAME.FON's lowercase
 glyphs (the game draws them as small capitals: rows 0,1,3,4,6,8,9 of 12). Lines are the y's that read the most
 letters, 8+ pixels apart; pictures read as blanks. Prints 'y: text' (game y; the menu bar is y 189).
---colour: after each line, the runs' ink colours (a highlighted name or menu letter). Coach 34."""
+--colour: after each line, the runs' ink colours (a highlighted name or menu letter). Coach 34.
+Button bars (game y 168-199) are also read at any x (Unlimited Adventures draws each button's letters off the grid,
+one offset per button); that read is kept where it finds more letters than the grid's. Coach 44."""
 import os, sys
 from PIL import Image
 FON = os.environ.get('DQ_FON', '/home/aaron/gbr/player_lab/dqroot/DISK1/GAME.FON')
@@ -47,6 +49,33 @@ def _cell(b):
 	return None
 
 
+BAR = (168, 200)	# the rows where a button bar may sit off the 8-pixel grid
+
+
+def _free(a, y, x0, x1):
+	"""Row y read at any x: glyphs matched left to right, 1 pixel at a time; (string, cells) on the 8-px columns of each
+	glyph's x (rounded), a blank between words that sit 3+ pixels apart."""
+	out = {}; x = x0; last = None
+	while x + 8 <= x1:
+		c = _cell([r[x:x + 8] for r in a[y:y + 8]])
+		if c and c[0] != ' ':
+			cx = (x + 4) // 8
+			if last is not None and cx <= last: cx = last + 1
+			out[cx] = c; last = cx; x += 8
+		else: x += 1
+	if not out: return '', []
+	n = max(out) + 1
+	cells = [out.get(i) for i in range(n)]
+	return ''.join(c[0] if c else ' ' for c in cells), cells
+
+
+def _clean(s):
+	words = s.split(' '); al = [any(ch.isalnum() for ch in w) for w in words]
+	# lone marks are a picture's cells; a mark between two words on the line ('RANGE = 17') is text
+	keep = [al[i] or (w and any(al[:i][-3:]) and any(al[i + 1:i + 4])) for i, w in enumerate(words)]
+	return ' '.join(w if k else ' ' * len(w) for w, k in zip(words, keep))
+
+
 def read(path, box=None):
 	"""[(y, text, [(x0, x1, ink colour)])], top to bottom. path: a PNG or a PIL image. box: (x0, y0, x1, y1) in game
 	pixels, only that part (x on the 8-pixel grid; the text keeps its columns: blanks to the left of x0)."""
@@ -55,12 +84,12 @@ def read(path, box=None):
 	a = _game(path, box)
 	for y in range(y0, min(y1, H) - 7):
 		cells = [_cell([r[cx * 8:cx * 8 + 8] for r in a[y:y + 8]]) if cx >= x0 // 8 else None for cx in range(min(x1, W) // 8)]
-		s = ''.join(c[0] if c else ' ' for c in cells)
-		words = s.split(' '); al = [any(ch.isalnum() for ch in w) for w in words]
-		# lone marks are a picture's cells; a mark between two words on the line ('RANGE = 17') is text
-		keep = [al[i] or (w and any(al[:i][-3:]) and any(al[i + 1:i + 4])) for i, w in enumerate(words)]
-		s = ' '.join(w if k else ' ' * len(w) for w, k in zip(words, keep))
+		s = _clean(''.join(c[0] if c else ' ' for c in cells))
 		n = sum(ch.isalnum() for ch in s)
+		if BAR[0] <= y < BAR[1]:
+			fs, fc = _free(a, y, x0, min(x1, W))
+			fs = _clean(fs); fn = sum(ch.isalnum() for ch in fs)
+			if fn > n: s, n, cells = fs, fn, fc
 		if n: rows[y] = (n, s.rstrip(), cells)
 	out = []; taken = []
 	for y in sorted(rows, key=lambda y: (-rows[y][0], y)):
