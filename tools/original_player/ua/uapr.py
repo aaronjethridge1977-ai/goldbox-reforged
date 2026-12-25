@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""uapr.py: the Power Rating for Unlimited Adventures (Heirs to Skull Crag) (Coach 46, row 12): Dark Queen's
+`dqrace.py pr` fed UA's party (uasheet: the save) and UA's monsters (uamon: MONST.GLB and the design's overrides).
+
+  uapr.py SLOT MONSTER[xN] ... [--fight AREA EVENT] [dqrace pr's options: --area N --no-area --no-spells --front N
+          --thac0 10|foes|own --level N --field TEXT]
+  MONSTER: a uamon name (any part; '_' for a space) or number, xN for N of them; --fight AREA EVENT adds a set fight's
+  groups (uamon.py fight AREA EVENT; its friendly groups, e.g. Sir Dutiocs, are named and left out). SLOT: a save letter or a .CSV path.
+
+What goes in (each side's rows are written to $UA_LAB/runs/<run>/pr/, party.json and one file a monster):
+- the party: each member who is OKAY with HP above 0 (the others are listed and left out): HP now, AC, THAC0 (the
+  record's), attacks a round (name+75 / 2), damage dice (the record's +293 / +295 / +297: STR and weapon in), the
+  highest level, the spells in memory (cast ones not counted), in the front unless a magic-user only.
+- a monster: HP (the record's, at the save's difficulty: byte 0x26, x (N + 1) / 4 as DQK until seen otherwise), AC,
+  THAC0, attacks (+75 / 2 of +77 d +79 + 81, and a second form at +76 / +78 / +80 / +82 when set), level, class levels
+  and spells. A class-built monster (AC 10 and 1D2 in the file: Sir Dutiocs, the road guards) fights with its items:
+  its row is flagged, rate it from its panel instead (uafight list).
+Not counted (UA's not mapped yet): special attacks and defences (poison, level drain, immunities: no weapon-plus or
+spell immunity is applied), TURN UNDEAD (UA's table not read: no cleric turns), breath. The rating reads as dqrace's:
+(PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk.
+Settings: uacore.py (UA_ROOT, UA_LAB).
+"""
+import json, os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _d in ('../dqk', '.'):	# dqrace: git's dqk folder, or its copy installed beside the ua tools
+	_p = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), _d))
+	if os.path.exists(os.path.join(_p, 'dqrace.py')) and _p not in sys.path: sys.path.append(_p)
+import uacore as u
+import uasheet, uamon
+
+PRE = uasheet.PRE
+
+
+def party_rows(d):
+	sp = uasheet.spells(); out, left = [], []
+	for c in uasheet.members(d):
+		n = c['off'] + PRE
+		if c['status'] != 0 or c['hp'] <= 0:
+			left.append('%s (%s, HP %d)' % (c['name'], uasheet.status_s(c), c['hp'])); continue
+		cl = list(c['lv'])
+		cls = 'mage' if cl == ['magic-user'] else next((k for k in cl if k != 'magic-user'), 'fighter')
+		b = c['dmg'][2]; b = b - 256 if b > 127 else b
+		out.append(dict(name=c['name'], hp=c['hp'], ac=c['ac'], thac0=c['thac0'], attacks=d[n + 75] / 2 or 1,
+			dice=[c['dmg'][0], c['dmg'][1], b], plus=0, level=max(c['lv'].values() or [c['level']]), cls=cls,
+			spells=[sp[x] for x in c['mem'] if x < 128 and x < len(sp)], saves=c['saves'], front=cls != 'mage', turn=0))
+	return out, left
+
+
+def monster_row(r):
+	f = uamon.fields(r); r = bytes(r) + b'\0' * 450; n = uamon.N
+	def s8(x): return x - 256 if x > 127 else x
+	at = [(r[n + 75] / 2, r[n + 77], r[n + 79], s8(r[n + 81])), (r[n + 76] / 2, r[n + 78], r[n + 80], s8(r[n + 82]))]
+	built = f['ac'] == 10 and (f['dice'], f['sides']) == (1, 2)
+	return dict(name=f['name'], hp=f['hp'], ac=f['ac'], thac0=f['thac0'], hd=f['level'], levels=list(f['lv'].values()),
+		cls=(next(iter(f['lv'])) if f['lv'] else None), spells=f['spells'], undead=0, immune=[], effects=[],
+		attacks=[dict(n=a[0], dice='%dd%d%s' % (a[1], a[2], ('%+d' % a[3]) if a[3] else ''), avg=a[1] * (a[2] + 1) / 2 + a[3])
+			for a in at if a[0] and a[1] and a[2]], class_built=built)
+
+
+def main(a):
+	if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
+	import dqrace
+	opts, pos, i = [], [], 0
+	while i < len(a):
+		x = a[i]
+		if x == '--fight': pos.append(('fight', int(a[i + 1]), int(a[i + 2]))); i += 3; continue
+		if x in ('--area', '--field', '--front', '--level', '--thac0'): opts += a[i:i + 2]; i += 2; continue
+		if x.startswith('--'): opts.append(x); i += 1; continue
+		pos.append(x); i += 1
+	if not pos or not isinstance(pos[0], str): sys.exit('usage: uapr.py SLOT MONSTER[xN] ... [--fight AREA EVENT]')
+	p = u.save_path(pos[0]); d = open(p, 'rb').read()
+	run = os.path.join(u.LAB, 'runs', os.environ.get('LEAD_RUN', 'run'), 'pr'); os.makedirs(run, exist_ok=True)
+	party, left = party_rows(d)
+	if not party: sys.exit('uapr: no member able to fight in %s' % p)
+	pj = os.path.join(run, 'party.json'); json.dump(party, open(pj, 'w'), indent=1)
+	lib, over = uamon.library(); margs = []; built = []; allies = []
+
+	def add(k, cnt):
+		row = monster_row(lib[k]); f = os.path.join(run, 'mon%03d.json' % k); json.dump(row, open(f, 'w'), indent=1)
+		margs.append('%sx%d' % (f, cnt))
+		if row['class_built']: built.append(row['name'])
+	for x in pos[1:]:
+		if isinstance(x, tuple):
+			import uabook
+			ev = uabook.area(x[1])['events'][x[2]]
+			for j in range(1, 7):
+				c, mk = ev.get('count_%d' % j), ev.get('monster_%d' % j)
+				if c and mk in lib and ev.get('friendly_%d' % j): allies.append('%d %s' % (c, uamon.fields(lib[mk])['name']))
+				elif c and mk in lib: add(mk, c)
+			continue
+		nm, cnt = (x.rsplit('x', 1) if 'x' in x and x.rsplit('x', 1)[1].isdigit() else (x, '1'))
+		add(uamon.find(lib, nm.replace('_', ' ')), int(cnt))
+	if not margs: sys.exit('uapr: no monsters given (a --fight event with no foes? see uabook.py event AREA EVENT: the fight may be its chain\'s next event)')
+	if '--level' not in opts:
+		lv = d[0x26]; opts += ['--level', str(lv if 1 <= lv <= 5 else 3)]
+	print('uapr: %s (GEO%03d) %d members%s' % (os.path.basename(p), d[u.SAVE_AREA], len(party),
+		('; left out: ' + ', '.join(left)) if left else ''))
+	if allies: print('uapr: on the party\'s side (the event\'s friendly groups; not counted for us): ' + ', '.join(allies))
+	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
+	print('uapr: not counted: poison, drain, immunities, breath, TURN UNDEAD (UA\'s tables not read)')
+	return dqrace.cmd_pr([pj] + margs + opts)
+
+
+if __name__ == '__main__':
+	sys.exit(main(sys.argv[1:]))
