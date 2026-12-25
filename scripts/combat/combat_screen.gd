@@ -2331,12 +2331,23 @@ static func save_skip_party(on: bool) -> void:
 	cf.save(GameData.SETTINGS_PATH)
 
 
-func _show_aim() -> void:
+## `from`: NEXT / PREV's last figure in the list (-1 at the aim's start). With fight_menu aim_flight (Death Knights) the
+## step flies the aim from that figure's square to the new one first (AdvanceAimTarget's CombatAnimateMovingIcon: the
+## flight's view rule, combat.gd view_flight), then the view comes within 3 (DisplayMapViewCentered). Talonius' Pools
+## cbtacts.pas, read only; Pool, Curse and Silver's rebuilds animate the same. DOSBox, Combat 226 (combat224 f/e21-e23,
+## BAND AIDA's AIM at Kalaman's blue dragons): N 26,11 to W 20,12 leaves the view at 20,8 (the flight's midpoint 23,11
+## - 3), W to E 34,13 (14 apart) at 31,10; ours centred on W (17,9).
+func _show_aim(from := -1) -> void:
 	_selected = _aim_list[_aim_index]
 	_aim_cell = _combatants[_selected].cell
 	_spell_cell = _aim_cell
 	if _combat.curse_view() and _combat.map_visible:
+		var flight: bool = GameData.game().get("fight_menu", {}).get("aim_flight", false)
+		if flight and from >= 0 and from < _combatants.size():
+			_combat.view_flight(_combatants[from].cell, _aim_cell)
 		_combat.view_scroll(_aim_cell, 3)     # Curse's aim menu centres on its figure (cbtacts.pas, Combat Chat 104)
+		if flight:
+			_view = _combat.view     # the model's view is the screen's (else the stale one re-centres below)
 	if OS.has_environment("AIMDBG"):     # lab: each aim step's figure, cell, range and TARGET (Combat Chat 64)
 		print("AIMSTEP %d %s %s range %d target %s tl %d near %d" % [_aim_index, _combatants[_selected].who.name,
 			_aim_cell, _combat.range_of(_combatants[_combat.active], _combatants[_selected]), _can_target(),
@@ -2589,11 +2600,13 @@ func _aim_input(event: InputEvent, key: Key) -> void:
 	_pick = items.find(choice)
 	match choice:
 		"NEXT":
+			var was: int = _aim_list[_aim_index]
 			_aim_index = (_aim_index + 1) % _aim_list.size()
-			_show_aim()
+			_show_aim(was)
 		"PREV":
+			var was: int = _aim_list[_aim_index]
 			_aim_index = (_aim_index + _aim_list.size() - 1) % _aim_list.size()
-			_show_aim()
+			_show_aim(was)
 		"MANUAL":
 			_cmode = "manual"
 			_refresh()
@@ -3682,6 +3695,7 @@ func _refresh() -> void:
 					if at2.x >= 0 and at2.y >= 0 and at2.x < size and at2.y < size:
 						img.blend_rect(dim, Rect2i(Vector2i.ZERO, dim.get_size()), at2)
 	# The art faces right; combatants facing a westward direction are drawn mirrored.
+	var box_footprint: bool = GameData.game().get("fight_menu", {}).get("box_footprint", false)
 	for i in _combatants.size():
 		var e: Dictionary = _combatants[i]
 		if _skulls.has(i):
@@ -3696,7 +3710,15 @@ func _refresh() -> void:
 		if i == _selected and _cmode != "manual" and not (_box_off and e.get("quick", false)) and not _panel_kept and not _bare and not _opening \
 				and not (_cmode == "move" and _move_stepped) \
 				and not _asking_flame and not _asking_flame_abort:
-			_bevel(img, at)
+			if box_footprint:
+				# DisplayMapViewCentered sets the cursor's size to the figure's, and DrawCursorCell draws the cursor on
+				# each square of the footprint (Talonius' Pools cbtmap.pas, read only). DOSBox, Combat 226 (combat224
+				# f/e210, e220): Kalaman's blue dragons aimed at, four boxes behind each (the top-left's black right
+				# edge at x 30-31, the top-right's white left edge at 32-33). Before: one box on the top-left square.
+				for p in _combat.cells(e):
+					_bevel(img, (p - _view) * CELL)
+			else:
+				_bevel(img, at)
 		if i == _posed:
 			icon = _attack_icon(e)
 		if icon:
