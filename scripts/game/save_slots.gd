@@ -67,7 +67,9 @@ static func set_label(game_path: String, slot: String, label: String, quick_path
 ## One of the original's saved games.
 static func read_game(game_path: String, letter: String) -> Dictionary:
 	letter = letter.to_upper()
-	var path := GameData.real_path(GameData.save_folder(game_path).path_join(GameData.save_file(letter)))
+	# The folder once a slot (P255, main chat 304): save_folder reads the game's setup file and lists its folder.
+	var folder := GameData.save_folder(game_path)
+	var path := GameData.real_path(folder.path_join(GameData.save_file(letter)))
 	var e := {"kind": "game", "slot": letter, "path": path, "exists": FileAccess.file_exists(path)}
 	if not e.exists:
 		return e
@@ -103,16 +105,15 @@ static func read_game(game_path: String, letter: String) -> Dictionary:
 		var n := s[o]
 		if n <= 0 or n > 12:
 			continue
-		var stem := GameData.save_folder(game_path).path_join(s.slice(o + 1, o + 1 + n).get_string_from_ascii())
+		var stem := folder.path_join(s.slice(o + 1, o + 1 + n).get_string_from_ascii())
 		var rec := GameData.read_bytes(stem + "." + RecordMap.record_extension())
 		if rec.size() >= RecordMap.game_size():     # a name whose file is gone: the load skips it too
 			party.append(_member(RecordMap.to_engine(rec)))
 	e.party = party
-	e.companion = CompanionSave.state(game_path, letter)
-	var extra := CompanionSave.read(game_path, letter, true)
-	var visited = extra.get("visited", {})
-	e.map = visited is Dictionary and (visited as Dictionary).size() > 0
-	e.label = String(extra.get("label", ""))
+	var extra := CompanionSave.summary(game_path, letter)    # one parse, kept while the file stays (P255)
+	e.companion = String(extra.state)
+	e.map = bool(extra.map)
+	e.label = String(extra.label)
 	_place(e, cell)
 	e.ok = true
 	return e
