@@ -16,7 +16,8 @@ and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/
 | `uab` | uabook.py | the Heirs book from the files: `areas`, `area N [--short]`, `event N E [--save S]` (each event [ran] / [not run], the vars' values), `state SLOT [N]` (vars by name, events run per area), `square N X Y [--save S]`, `rest N`, `find TEXT`, `monsters`, `graph`, `route` |
 | `uaw` | uawalk.py | `where` (square, area from RAM, zone and rest rule, the event here); `go X Y` round every event square (refuses, exit 4, when it can't: `--through` after checking them); `steps NNEE`; `route X Y`; `safe` (nearest safe rest squares); `map [R]` |
 | `uac` | uacamp.py | camp: `party`; `fix`; `rest` (**the rest gate from the zone**: forbidden exit 4, a wanderer's chance exit 7 unless `--unsafe "REASON"`, safe: rests; saves first to slot I); `memorize`; `spells`; `buffs "WHO:SPELL[:TARGET], ..."` (Player wish 4); `save SLOT NAME` (EXIT PLAY? NO); `load SLOT` (LOAD ANYWAY? YES, the hall's BEGIN); `leave` |
-| `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
+| `uas` | uasheet.py | the party from a save: `[SLOT]` (class and levels, HP now / max, AC, THAC0, XP, money, spells in memory), `show SLOT MEMBER`, `items SLOT [MEMBER]` (VIEW's names and the full ones), `item N` (a treasure id), `ram` (HP now / max from the live game) |
+| `uae` | uaedit.py | card 17's skip by edit: `ran SLOT AREA EVENT [1/0]` (an event's 'ran' bit), `var SLOT V VALUE`, `xp SLOT MEMBER|all +N`, `hp SLOT MEMBER N`, `copy FROM TO`; backs the file up first; then `uac load SLOT` |
 | `ual` | dqlook.py | keys, then the screen's text |
 
 Shared: `uacore.py` (settings, screen, RAM: the PSP from CKIT's memory block, the square at PSP+0x3E454). The install
@@ -57,4 +58,12 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   **The LOAD list showed A-I only** (J, written outside the game while it ran, was not offered and its letter did
   nothing): edit a slot the game already lists. Late events: Lunit's and Dutiocs' texts came well after the walking
   bar was back; `go` now watches 2 s on an event square.
-- Not yet found: item names (built from the EXE's word tables; row 8).
+- **The member records (Coach 45; uasheet.py's docstring has the map):** DQK's record with a 96-byte head (DQK
+  104) and 18-byte items (DQK 17): from byte 1039, 398 bytes, then the items (count at name+97, as DQK's +201), then a
+  10-byte effects list (DQK 9). Fields checked against VIEW, CAST and the camp list on seven members (XP, money,
+  age, encumbrance, race, class, sex, alignment, stats, HP, AC, THAC0, damage, levels, items, spells). **HP now is
+  name+299, max name+33**: an edit 78 -> 70 gave VIEW's 70/78; an XP edit +1000 showed in VIEW after LOAD. Item and
+  spell names come from far-pointer tables in CKIT.EXE (found by the strings, read at run time); treasure id N is
+  ITEM.DAT record N-1 (the book now names them: GEO008 e77 LONG SWORD +2, GAUNTLETS OF OGRE POWER, CLOAK OF PROT +2).
+  RAM keeps the same 398-byte records in a chain (Barbarus at 0x4FBA0 in the lab): `uacamp party` shows HP max from it.
+- Not yet found: the status byte (OKAY / UNCONSCIOUS / DEAD: no member was down).

@@ -5,10 +5,13 @@ Every edit copies the file first to $UA_LAB/saves/edit_<time>_<slot>/ and prints
   uaedit.py ran SLOT AREA EVENT [1|0]   set (default) or clear area AREA's event EVENT's 'ran' bit: a once event
                                         with its bit set does not run again (seen: see the README)
   uaedit.py var SLOT V VALUE            set var V (0-63: keys 0-7, special items 8-19, quests and flags 20-63)
+  uaedit.py xp SLOT MEMBER|all +N|N     add N XP (+N) or set it (N) for one member or all (the record's XP at
+                                        name-28, uasheet.py); the game trains from it at a hall as usual
+  uaedit.py hp SLOT MEMBER N            HP now to N (at most the max)
   uaedit.py copy FROM TO                copy slot FROM to slot TO (the CSV and the VAULT file)
 
 A won set fight by edit (card 17): `ran` on the fight's event and on each event of its chain that the fight would
-have run (uabook event N E --save S shows the chain and what ran), then the XP (uasheet.py xp) and the treasure by
+have run (uabook event N E --save S shows the chain and what ran), then the XP (uaedit.py xp) and the treasure by
 hand. Load the slot in the game after the edit (the game reads the file at LOAD; a running game keeps its own copy).
 Settings: uacore.py (UA_ROOT, UA_LAB).
 """
@@ -44,6 +47,19 @@ def main(a):
 		slot, v, x = a[1], int(a[2]), int(a[3])
 		if not 0 <= v < 64 or not 0 <= x < 256: sys.exit('uaedit: var 0-63, value 0-255')
 		write(slot, [(u.SAVE_VARS + v, x)])
+	elif c in ('xp', 'hp'):
+		import struct, uasheet
+		slot = a[1]; d = u.save_bytes(slot); ms = uasheet.members(d)
+		who = ms if a[2].lower() == 'all' else [uasheet.find(ms, a[2])]
+		ch = []
+		for m in who:
+			n = m['off'] + uasheet.PRE
+			if c == 'xp':
+				v = m['xp'] + int(a[3]) if a[3].startswith('+') else int(a[3])
+				print('%s XP %d -> %d' % (m['name'], m['xp'], v)); ch += [(n - 28 + k, b) for k, b in enumerate(struct.pack('<I', v))]
+			else:
+				v = min(int(a[3]), m['hpmax']); print('%s HP %d -> %d (max %d)' % (m['name'], m['hp'], v, m['hpmax'])); ch.append((n + 299, v))
+		write(slot, ch)
 	elif c == 'copy':
 		f, t = u.save_path(a[1]), u.save_path(a[2])
 		for x, y in ((f, t), (f.replace('SAVGAM', 'VAULT').replace('.CSV', '.DAT'), t.replace('SAVGAM', 'VAULT').replace('.CSV', '.DAT'))):
