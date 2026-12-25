@@ -243,3 +243,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T22:37:40-05:00	player_596	darkqueen	loss	Aldinanachru	A39 try 3 lost (loss 2): DAENOR killed by an aurak's zap after the wizard fell; defeat report; next the live edit	9
 2026-12-24T22:55:51-05:00	player_597	darkqueen	edit	Aldinanachru	A39 passed by live edit (card 17): both fights' foes marked dead in RAM before their 1st turn (status +100 -> 6, HP +408 -> 0, in play +395 -> 0); the game's own win gave 14,128 + 14,678 XP each, 46 gems, 6 jewelry, 880 steel; TELL THE KING TO HALT, DIVE OUT OF THE WAY; slot F ald597_a39won 1,6 N	10
 2026-12-24T23:13:16-05:00	player_597	darkqueen	fight	Aldinanachru	A40 teleporter taken; A41 (LOOK BEHIND YOU: 2 ench. sivaks, 2 ench. auraks, dark wizard) left mid-fight at the context line: wizard PWK'd, sivaks dead; auraks 72 and 20 left; MOONSHINE 0 HP (unconscious), AXEL 11; fallback slot J ald597_a40tele	10
+2026-12-24T23:16:43-05:00	player_598	darkqueen	reload	Aldinanachru	A41: slot J per Lead 23:16 (fresh try by hand)	10
+2026-12-24T23:21:36-05:00	player_598	darkqueen	start	Aldinanachru	A41 try (by hand)	10
+2026-12-24T23:34:46-05:00	player_598	darkqueen	lost	Aldinanachru	A41 try 1 (by hand): AXEL killed by aurak #12's last-form explosion (67-72 magic to all 4 adjacent, round 6); wizard PWK'd r1, both sivaks and both auraks' 1st forms killed	10
+2026-12-24T23:35:37-05:00	player_598	darkqueen	start	Aldinanachru	A41 try 2 (slot H)	10
+2026-12-24T23:45:54-05:00	player_598	darkqueen	lost	Aldinanachru	A41 try 2 (by hand): BOO killed by aurak #11's last-form explosion (zap 29 + 78); everyone else stepped clear; all foes gone. Loss 2 of 2: live edit next run	10

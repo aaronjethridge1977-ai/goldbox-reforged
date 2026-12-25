@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 597 (2026-12-24): A41 lost twice by hand (card 17); both times an aurak's last-form explosion killed a member
+
+- **Run `player_598`, 23:15 - 23:50, unattended.** Lead 23:16: reload J and play A41 by hand (Player 596's half was
+  `fight.py auto`). **DOSBox :96 pid 1418614** (the old 1294883 is gone). Plan `runs/player_598/plan_a41.md`; logs
+  `a41.log` (try 1), `a41t2.log` (try 2); defeat report `defeat_a41.md`; turn helper `t.sh`.
+- **Slot H `ald598_a41buffed`** = slot J with the doorstep buffs (camp: Resist Fire on all 8 from BAND x5, BOO x2, SIR;
+  Fire Shield on LUNA and MOONSHINE (`dql c` at FLAME TYPE); Globe on MOONSHINE, Minor Globe on LUNA; Prayer; Bless).
+  The party gate refuses the spent slots: waived (`waivers.tsv`, run player_598).
+- **Both tries:** MOONSHINE (first turn) PWK slew the dark wizard; MM on a sivak did nothing; sivaks dead by round 2 to
+  blows (burst 3-17 through Resist Fire); the Globed mages took none of the auraks' fireballs (12-15 on the rest).
+  A member hit before his turn has no CAST (BOO drank his Potion of Extra Healing: +8). Arena: row 10 and 28,11 are
+  wall; the moves in combat are keys (kp1-9, arrows), `d` = DONE, then `g`.
+- **The aurak cycle:** 0 -> GOES MAD (20 HP) -> 0 -> RISES IN A NEW FORM (20 HP, blows do 0) -> zaps 29-45 -> on its turn
+  2-3 rounds later EXPLODES: 67-78 magic to every adjacent member (2 away: nothing; the blast also hit the other aurak 20).
+  **Try 1:** nobody moved off: AXEL killed. **Try 2:** all clear of #12 (it hurt no one); #11 rose beside BOO and a
+  walled-in DAENOR; BOO spent his last Heal on DAENOR, was zapped 95 -> 26 and killed by the blast (78).
+- Two losses: A41 goes to the live edit next run (killearly.py from `runs/player_597/`). No difference from the
+  original; no code change.
+
 ## Player 596 (2026-12-24): A39 passed by live edit (card 17); A40 taken; A41 left live mid-fight at the context line
 
 - **Run `player_597`, 22:50 - 23:15, unattended.** DOSBox :96 restarted, **pid 1294883** (the old 1253606 is gone).
