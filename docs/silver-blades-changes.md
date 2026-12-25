@@ -1952,7 +1952,12 @@ the lair) with FLEE: YOU RUN AWAY. and the PRESS; a gem stockpile (event 44, 0x8
 LEFT.; the cavern (event 63, 0x8DC7: PICTURE 114, YOU ENTER A LARGE CAVERN WITH THE BODIES OF DEAD MINERS ... THIS
 MUST BE THE PLACE THE MINERS TALKED ABOUT., the PRESS, then A GROUP OF MONSTERS POUR THROUGH THE OPENING AND ATTACK.
 with no pause and the fight at once in both). **Equal** (*seen*).
-Not taken: TELL TRUTH and LIE (both to the same fight, 0x8977) and the barrier item's page after it (0x8992), the
+TELL TRUTH and LIE (event 2's TALK; `l9t.txt`, `l9l.txt`, `way9t.sh`, `way9l.sh`; ours `keys9tl.txt`, `keys9l.txt`,
+`ourstl/`): TRUTH: AFTER YOU TELL HIM ABOUT WHY YOU ARE HERE, HE SPEAKS, 'I'LL HELP YOU MEET YOUR MAKER!' (the original
+shot mid-typing; ours goes on to THEY ATTACK! and the PRESS); LIE: the fight at once in both (ours' line ... THE LEADER
+JUST LAUGHS AT YOU AND ATTACKS. goes by with no pause, as the original's), the same monsters and party placed alike, the
+first to move by the dice. **Equal** (*seen*, 6 frames, flagged only by the mini-map and the fight's first mover).
+Not taken: the barrier item's page after it (0x8992), the
 lairs' and the cavern's pages after their fights (0x8C7A-0x8D33, 0x8EEE: flags and the refresh); the minotaurs at the
 temple entrance (0x8F61); level 9's events 18, 21, 22, 25, 30, 33, 43 and level 10's other lairs and hulks (the same
 routines on other squares).
