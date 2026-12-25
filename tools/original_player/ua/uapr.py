@@ -125,7 +125,7 @@ def surprise_lines(ev, party, groups):
 			+ ('At distance 0 every foe can reach: about %.0f HP by blows (of %d)%s' % (blows, hp,
 			('; %.1f poisonous hits: about %.1f members dead (the save vs poison fails %.0f%% of the time)' % (hits, hits * fail, 100 * fail)) if hits else '')
 			if dist == 0 else 'At distance %d: their free round moves them up (missiles and spells reach)' % dist)
-			+ '. Seen in the snake nest (GEO008 e33): 2 of 7, then 1 of 6, then 0 of 6 dead before our first turn (about 1 a time).')
+			+ '. Seen in the snake nest (GEO008 e33): 2 of 7, 1 of 6, 0 of 6, 0 of 5 dead before our first turn (Coach 48-49: 0.75 a time).')
 	elif sp == 2:
 		out.append('SURPRISE the monsters are surprised (the event\'s flag): our round 1 comes free (buffs, or blasts at distance %d)' % dist)
 	if ev.get('turning_harder'):
