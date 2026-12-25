@@ -330,6 +330,11 @@ func _refresh() -> void:
 			var words := _learn_menu()
 			# Death Knights: LEARN right after the colon (menus choose_spell_col 13, as its camp lists; f/th1).
 			_scr.menu_line(24, words, int(GameData.game().get("menus", {}).get("choose_spell_col", 14)), EclVM.menu_lit(words.size()))
+		"knight_order":
+			for ln in _knight.get("lines", []):
+				_scr.text(int(ln[0]), int(ln[1]), String(ln[2]), GameScreen.GREEN)
+			var kw := _knight_words()
+			_scr.menu_line(24, kw, 0, EclVM.menu_lit(kw.size()))
 		"change_class":
 			# Curse's PICK NEW CLASS (DOSBox, lab data/c185/cc k02): the label magenta on row 2, the classes from row 3, the
 			# lit one in inverse; SELECT EXIT on row 24, SELECT lit.
@@ -412,14 +417,29 @@ func _refresh() -> void:
 
 
 const CHANGE_MENU := ["SELECT", "EXIT"]
+var _knight := {}     # KNIGHT CHANGE ORDER's page (KnightOrder.page)
+
+
+## CHANGE EXIT; EXIT alone for a member who doesn't qualify while ORIGINAL'S BUGS is off (the original changes him too).
+func _knight_words() -> Array:
+	return ["CHANGE", "EXIT"] if bool(_knight.get("qualified", false)) or OriginalBugs.on() else ["EXIT"]
 
 
 ## HUMAN CHANGE CLASSES (Curse; ClassChange): the classes the lit member may take, or "<NAME> DOESN'T QUALIFY." (red
 ## on white) for a moment.
 func _change_class() -> void:
 	var m := _who()
+	if m != null and game_path != "" and KnightOrder.active():
+		# Death Knights' KNIGHT CHANGE ORDER (Combat 225; KnightOrder): the petition page, or nothing.
+		_knight = KnightOrder.page(m, game_path)
+		if _knight.is_empty():
+			return
+		_mode = "knight_order"
+		EclVM.menu_hl = 0
+		_refresh()
+		return
 	if m == null or game_path == "" or bool(_menu_cfg().get("change_class_unbuilt", false)):
-		return     # Death Knights' KNIGHT CHANGE ORDER: shown as the original's, the change itself not built (Combat 224)
+		return
 	_classes = ClassChange.choices(m, game_path)
 	if _classes.is_empty():
 		# PrintAndPause: game speed x 0.1 s, as ADD's notes (main chat 218, DOSBox at Tilverton's hall, MATHEW at Wisdom 14:
@@ -993,6 +1013,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				_who().learn_spell(_list[_cursor])
 				_note.text = "%s LEARNS %s." % [_who().name, spells.names[_list[_cursor]].to_upper()]
 				_after_train_step()
+		"knight_order":
+			var kw := _knight_words()
+			if key == KEY_LEFT or key == KEY_RIGHT or key == KEY_COMMA or key == KEY_PERIOD:
+				EclVM.menu_step(kw.size(), -1 if key in [KEY_LEFT, KEY_COMMA] else 1)
+				_refresh()
+			elif "CHANGE" in kw and (key == KEY_C or (enter and kw[EclVM.menu_lit(kw.size())] == "CHANGE")):
+				KnightOrder.apply(_who(), game_path)
+				_who().recalculate(types)
+				_show_menu()
+			elif key == KEY_E or esc or (enter and kw[EclVM.menu_lit(kw.size())] == "EXIT"):
+				_show_menu()
 		"change_class":
 			if (up or down) and not _classes.is_empty():
 				_cursor = posmod(_cursor + (1 if down else -1), _classes.size())

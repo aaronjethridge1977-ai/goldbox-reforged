@@ -754,7 +754,7 @@ adds none yet. Each is to come from GAME.OVR read in our lab and from DOSBox, as
 - **Training (Combat 224, lab combat224; the original on :90 from slot E, Vingaard's hall at 11,5: ECL1.33 0x85D4
   'WELCOME. WILL YOU TRAIN?' YES, [7EA8] 127, PROGRAM 0; saved to F, the files compared with E's, then F put back):**
   the party menu is Pools' vertical one (column 9 from row 12, the lit line inverse, row 24 SELECT alone; f/t30) with
-  KNIGHT CHANGE ORDER after TRAIN CHARACTER (Pools' change-class line; the change itself not built: **open**); TRAIN
+  KNIGHT CHANGE ORDER after TRAIN CHARACTER (Pools' change-class line; the change: the next bullet); TRAIN
   asks PICK CHARACTER SELECT (SELECT alone; t50, t62), then '<NAME> WILL BECOME: / A LEVEL n <CLASS>' (the name in its
   list colour, the class word from START.EXE 0xC58D: MAGE, FIGHTER, CLERIC) and DO YOU WISH TO TRAIN? with YES lit
   (t70). Five members trained (*save*, every byte of .GAM and .WIZ read): **AXEL GREASE** fighter 8 to 9: THAC0 byte
@@ -789,6 +789,22 @@ Player's door save (`.lab/for-jeremy/deathknights-durfey`, slot F), all six memb
 each member's menu in both rounds; the Up/Down rule and BANDAGE's condition also in the Pools rebuild's menu and combat
 routines (*rebuild*, read only), which agree.
 
+- **KNIGHT CHANGE ORDER (Combat 225, lab combat225; GAME.OVR 0x19EA8 the petition, 0x19DA5 the change; DOSBox on :90
+  from slot E in Vingaard's hall, SIR LOIN's record poked in memory, f/b05-p20):** nothing for a member with no knight
+  level (0x4C) or a Rose (order 0x22 = 3; combat224 f/k3); else a page: the name centred on row 3, IS PETITIONING TO
+  BECOME A (7, 5), KNIGHT OF THE SWORD / ROSE (10, 7), and on row 9 <NAME> IS TOO INEXPERIENCE (the data's 20
+  characters; knight level under 3 / 4 or the experience under the Sword's 12,000 / the Rose's 27,000: their rows'
+  totals at that level), <NAME> DOES NOT QUALIFY. (an ability, the first byte of each pair from 0x10, under DS:0x5A4's
+  12 9 13 9 10 3 / 0x5AA's 15 10 13 12 15 3), or <NAME> MAY BECOME A / KNIGHT OF THE <ORDER> (row 11); row 24 CHANGE
+  EXIT in every case. **CHANGE checks nothing again** (f/e01: DOES NOT QUALIFY, CHANGE, order 1 to 2: an original bug,
+  docs/original-bugs.md D1): the order one up; experience under the new order's total for the knight's level drops a
+  level: rolled HP - rolled / (level + 1) (2 past 9), max HP - that - CON's bonus (none past 9), HP no more than the
+  max, THAC0, saves (the knight's rows: they move) and the highest level for the new level, the can-level-up byte again
+  (f/h02: 7 at 150,000 to Sword 6, rolled 66 to 58, max 94 to 82, THAC0 46 to 45, saves 10 11 12 12 13 to 11 12 13 13
+  14, highest 6; with 407,990 only the order). EXIT or Esc: nothing (k20). Ours (scripts/ui/knight_order.gd, game.json
+  party_menu knight_order): every page pixel-equal (oursA-D k20 against b05, e01, n01) and the saved .GAM's bytes as the
+  original's memory after CHANGE (A: order 2, 0xC6 1; B: as h02); ORIGINAL'S BUGS off: EXIT alone for one who doesn't
+  qualify (oursE).
 - **Two rows, 23 and 24, both from column 0.** Row 23: the words before the `@`; row 24: the rest. The query is empty.
   MOONSHINE (mage): `MOVE AIM USE CAST GUARD QUICK` / `DELAY VIEW SPEED END` (e3.png). Words are spaced by one blank.
 - **Colours:** each word's capital letter (its hotkey) **white**, the rest of the word **green** (the string's lower
