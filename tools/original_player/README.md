@@ -14705,7 +14705,7 @@ open
 
 ## Player 607 (2026-12-25): T20 won, the wizards at L2 4,8 (fight 24), try 2, nobody dead
 
-- **Run `player_608`, 04:26 - 04:52, unattended.** DOSBox :96 **pid 2318565** (2211419 replaced on the reload). Run
+- **Run `player_608`, 04:26 - 04:49, unattended.** DOSBox :96 **pid 2318565** (2211419 replaced on the reload). Run
   folder `runs/player_608/` (plan and both tries `plan_f24.md`; logs `f24.log`, `f24auto.log`; turn helper `t.sh`).
 - **Doorstep at L2 4,9** (camp): Resist Fire on BAND (SIR's only one; the clerics' 2nd-level slots are full, so no more
   without casting them off), Fire Shield (COLD) on LUNA and MOONSHINE, Globe on MOONSHINE, Resist Cold on all 7 (BAND),
