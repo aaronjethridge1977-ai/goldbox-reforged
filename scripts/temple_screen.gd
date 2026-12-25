@@ -567,7 +567,7 @@ func pools_cure() -> String:
 	if why != "":
 		_mode = "anyway"
 		_pick = 1        # NO lit (f/th20)
-		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [why, GameScreen.GREEN]]
+		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.name_color(m)], [why, GameScreen.GREEN]]
 		_note.text = "%s %s" % [m.name, why]
 		_refresh()
 		return why
@@ -627,8 +627,11 @@ func _pools_work(m: PartyMember, name: String) -> void:
 		"CURE BLINDNESS":
 			_drop_affects(m, _fx([BLIND]))
 		"CURE DISEASE":
-			words = ["IS CURED"] if _drop_affects(m, _fx(POOLS_DISEASES)) else ["IS NOT DISEASED"]
-			m.refresh_cache()
+			# Death Knights' temple calls an empty routine here (heal_page empty_cures; GAME.OVR 0x48E3 -> 0x426B; DOSBox
+			# Combat 229 f/c1, d0 at game speed 200: nothing said, nothing changed).
+			if not "CURE DISEASE" in _page.get("empty_cures", []):
+				words = ["IS CURED"] if _drop_affects(m, _fx(POOLS_DISEASES)) else ["IS NOT DISEASED"]
+				m.refresh_cache()
 		"CURE LIGHT WOUNDS":
 			_pools_restore(m, _d8(1))
 		"CURE SERIOUS WOUNDS":
@@ -666,9 +669,13 @@ func _pools_work(m: PartyMember, name: String) -> void:
 				m.refresh_cache()
 				words = ["IS RAISED"]
 		"REMOVE CURSE":
-			# The spell (magic.pas SpellRemoveCurse): the curse's effect, else the first cursed item unreadied.
-			if _drop_affects(m, _fx([0x24])):
-				words = ["IS UN-CURSED"]
+			# The spell (magic.pas SpellRemoveCurse): an effect, else the first cursed item unreadied (still cursed). The
+			# effect it takes is not the one the temple asks about (heal_page curse_spell_drops: Death Knights' GAME.OVR
+			# 0x4587 asks about 0x24, its spell 0x2CD35 takes 0x2B, saying IS CURED. at 0x31165 and then IS UNCURSED).
+			var drop := int(_page.get("curse_spell_drops", 0x24))
+			if _drop_affects(m, _fx([drop])):
+				words = [String(_page.get("cured_line", "IS CURED.")), String(_page.get("uncursed", "IS UN-CURSED"))] \
+						if _page.has("curse_spell_drops") else ["IS UN-CURSED"]
 			else:
 				for it in m.items:
 					if it.cursed:
@@ -771,8 +778,11 @@ var _cured_first: Array = []
 func _say_cure(m: PartyMember, words: Array) -> void:
 	_said_id += 1
 	var id := _said_id
+	# Death Knights' name in its list colour (Pools' DisplayCreatureName; DOSBox Combat 229 f/h10, p11: LUNA TICK, who can
+	# level up, light magenta); Silver's cyan.
+	var colour := GameScreen.name_color(m) if _pools else GameScreen.CYAN
 	for w in words:
-		_lines = [["", GameScreen.GREEN], [m.name, GameScreen.CYAN], [w, GameScreen.GREEN]]
+		_lines = [["", GameScreen.GREEN], [m.name, colour], [w, GameScreen.GREEN]]
 		_refresh()
 		if not is_inside_tree():
 			return
