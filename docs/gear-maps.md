@@ -167,8 +167,10 @@ of Speed 450 (no roll reaches it), Wand of Magic Missiles 11000, Gauntlets of Og
 
 ### Silver Blades: random treasure (a TREASURE item operand of 128 + n; main chat 165)
 
-**The rule** (Talonius' Silver Blades v1.3 EclTreasure and GenerateRandomItem, read only, our words; *code*, not yet
-filmed): 128 + n makes **n random items**, one roll table; **255 gives none**; under 128 a fixed list from ITEM<disk>.
+**The rule** (Talonius' Silver Blades v1.3 EclTreasure and GenerateRandomItem, read only, our words; *code*; **built
+by main chat 302 for P252** (scripts/game/treasure_maker.gd, rules silverblades; the tables read from START.EXE) and
+**seen** at the weeping image's trap, ECL2.65 0x861D: the original's list held two items, BROAD SWORD and HAMMER,
+ours two of the same rule; docs/silver-blades-changes.md section 52): 128 + n makes **n random items**, one roll table; **255 gives none**; under 128 a fixed list from ITEM<disk>.
 Each item: a d100:
 - **1-31, a weapon:** a second d100: 1-20 a d10 (1-2 Hammer, 3-6 Mace, 7-8 Flail, 9 Quarter Staff, 10 Staff Sling);
   21-44 a d3 (20 Darts, Quarrels, 20 Arrows); 45-60 a d20 (1-3 Javelin, 4-6 Long Bow, 7-9 Composite Long Bow, 10-12

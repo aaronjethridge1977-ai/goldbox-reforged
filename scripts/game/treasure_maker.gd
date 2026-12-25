@@ -38,12 +38,25 @@ extends RefCounted
 ##   other types: 63 and 67 entry 41, 78 and 79 entry 33, 84 and 92 entry 9, 71 a d8 (1-5 entry 17, 6-8 entry 1);
 ##   the specials' table at Curse's START.EXE DS:0x0830 (entry 1's first word), plus and save plus 1.
 
+##
+## Silver Blades' (game.json random_items rules "silverblades"; main chat 302 for P252: Talonius' Silver Blades eclvm.pas
+## EclTreasure and money.pas GenerateRandomItem, read only, our words; docs/gear-maps.md "The rule"): the kind by a d100
+## and further dice (_pick_kind_silver), the plus a d10 (1-6 +1, 7-9 +2, 10 +3), weapons and armour named plus + 110,
+## scrolls of a d3 spells (a magic-user's level a d7, a cleric's a d6) from START.EXE's spells-by-level rows (game.json
+## start_exe creation scroll_mage / scroll_cleric, one row of row_size bytes a level, 0 ends a row), 150 a spell level;
+## potions, wands, the giant's strength potion and the javelin of lightning from the specials' table (start_exe creation
+## specials: entry e is words e..e+7, entry 0's offset given), plus 1, saving plus 0. Before, Silver had no rules and
+## a TREASURE of 128 + n gave nothing (P252: the weeping image's trap, ECL2.65 0x861D).
 ## The specials' table (Pool DS:0x0970): content/<game>/game.json, start_exe.creation.specials (main chat 181).
 var DS_SPECIALS := -1
 
 var ok := false
 ## Curse's rules (game.json random_items.rules "curse").
 var curse := false
+## Silver Blades' rules (game.json random_items.rules "silverblades").
+var silver := false
+var _scroll_mage := -1
+var _scroll_cleric := -1
 var _rules: CreationRules
 
 static var _shared: TreasureMaker = null
@@ -55,9 +68,15 @@ static func shared(game_path: String) -> TreasureMaker:
 		_shared = TreasureMaker.new()
 		_shared._rules = CreationRules.shared(game_path)
 		_shared.DS_SPECIALS = GameData.ds_offset("creation", "specials")
-		_shared.curse = String(GameData.game().get("random_items", {}).get("rules", "pool")) == "curse"
+		var rules := String(GameData.game().get("random_items", {}).get("rules", "pool"))
+		_shared.curse = rules == "curse"
+		_shared.silver = rules == "silverblades"
+		_shared._scroll_mage = GameData.ds_offset("creation", "scroll_mage")
+		_shared._scroll_cleric = GameData.ds_offset("creation", "scroll_cleric")
 		# Curse's creation rules aren't all found yet (CreationRules.ok false): its data segment alone serves.
-		_shared.ok = _shared.DS_SPECIALS >= 0 and (_shared._rules.ok or (_shared.curse and _shared._rules.load_ds(game_path)))
+		_shared.ok = _shared.DS_SPECIALS >= 0 and (_shared._rules.ok or ((_shared.curse or _shared.silver) and _shared._rules.load_ds(game_path)))
+		if _shared.silver and (_shared._scroll_mage < 0 or _shared._scroll_cleric < 0):
+			_shared.ok = false
 		_shared_path = game_path
 	return _shared
 
@@ -68,9 +87,200 @@ func make(count: int, die: Callable) -> Array[GameItem]:
 	var out: Array[GameItem] = []
 	var kind := 0
 	for n in count:
+		if silver:
+			kind = _pick_kind_silver(die, kind)
+			out.push_front(GameItem.from_record(build_silver(kind, die)))
+			continue
 		kind = _pick_kind_curse(die) if curse else _pick_kind(die, kind)
 		out.push_front(GameItem.from_record(build(kind, die)))
 	return out
+
+
+## Silver Blades' kind: a d100 (1-31 a weapon by a second d100, 32-62 a magic-user's scroll, 63-70 a cleric's, 71-80 a
+## shield, 81-85 a ring of protection, 86-95 armour by a d20, 96-100 a d6 for bracers, potions, the wand, giant's
+## strength). Every die's range is covered, so `last` is never kept; it stays for the shape of Pool's rule.
+static func _pick_kind_silver(die: Callable, last: int) -> int:
+	var r: int = die.call(1, 100)
+	if r <= 31:
+		var r2: int = die.call(1, 100)
+		if r2 <= 20:
+			return _by_die(die.call(1, 10), [[2, 6], [6, 8], [8, 70], [9, 15], [10, 29]], last)
+		if r2 <= 44:
+			return [5, 12, 30][die.call(1, 3) - 1]
+		if r2 <= 60:
+			return _by_die(die.call(1, 20), [[3, 7], [6, 24], [9, 22], [12, 25], [14, 23], [17, 28], [20, 15]], last)
+		if die.call(1, 4) < 4:
+			return _by_die(die.call(1, 20), [[8, 18], [13, 17], [14, 13], [15, 16], [18, 19], [20, 20]], last)
+		return _by_die(die.call(1, 8), [[1, 1], [3, 4], [5, 9], [6, 10], [7, 14], [8, 71]], last)
+	if r <= 62:
+		return 39
+	if r <= 70:
+		return 40
+	if r <= 80:
+		return 37
+	if r <= 85:
+		return 59
+	if r <= 95:
+		return _by_die(die.call(1, 20), [[3, 31], [11, 35], [16, 36], [17, 32], [18, 33], [20, 34]], last)
+	return _by_die(die.call(1, 6), [[2, 50], [4, 47], [5, 52], [6, 53]], last)
+
+
+## The kind of the first [highest roll, kind] pair whose highest roll the die doesn't pass.
+static func _by_die(roll: int, steps: Array, last: int) -> int:
+	for s in steps:
+		if roll <= int(s[0]):
+			return int(s[1])
+	return last
+
+
+## Silver Blades' item record of `kind` (see the class notes).
+func build_silver(kind: int, die: Callable) -> PackedByteArray:
+	var rec := PackedByteArray()
+	rec.resize(GameItem.SIZE)
+	rec[0x35] = 6
+	rec[0x2E] = kind
+	var special := 0
+	if (kind >= 1 and kind <= 37) or kind in [50, 59, 70, 71]:
+		var plus := _plus_silver(die)
+		var words := [0, plus + 110, kind]
+		match kind:
+			29:
+				words = [plus + 110, 28, 29]
+				rec[0x35] = 4
+			7:
+				if die.call(1, 5) == 5:
+					special = 49
+			31:
+				words = [plus + 110, 48, 31]
+				rec[0x35] = 4
+			32, 33, 34, 35, 36:
+				words = [plus + 110, 47, kind]
+				rec[0x35] = 4
+			50:
+				plus = 4
+				words = [107, 90, 50]
+			59:
+				plus = 1
+				rec[0x33] = 1
+				words = [plus + 110, 49, 46]
+		for k in 3:
+			rec[0x2F + k] = words[k]
+		rec[0x32] = plus
+		var w := _weight_silver(kind)
+		rec.encode_u16(0x37, w[0])
+		rec[0x39] = w[1]
+		rec.encode_u16(0x3A, (plus * _price_each_silver(kind)) & 0xFFFF)
+	elif kind == 39 or kind == 40:
+		var spells: int = die.call(1, 3)
+		rec[0x2F] = spells + 99
+		rec[0x30] = 39
+		rec[0x31] = 40 if kind == 39 else 38
+		rec[0x32] = 1
+		rec.encode_u16(0x37, 25)
+		var price := 0
+		for k in range(1, spells + 1):
+			var level: int = die.call(1, 7 if kind == 39 else 6)
+			rec[0x35] = 4 if kind == 39 else 0
+			rec[0x3B + k] = _scroll_spell(_scroll_mage if kind == 39 else _scroll_cleric, 11 if kind == 39 else 10, level, die)
+			price += level * 150
+		rec.encode_u16(0x3A, price & 0xFFFF)
+	elif kind == 52:
+		special = 33
+	elif kind == 53:
+		special = 9
+	elif kind == 47:
+		special = [1, 1, 17, 17, 25, 25, 41, 41][die.call(1, 8) - 1]
+	if special != 0 and ok:
+		var wd := func(i: int) -> int: return _rules.ds_word(DS_SPECIALS + i * 2)
+		for k in 3:
+			rec[0x2F + k] = wd.call(special + k) & 0xFF
+		rec[0x32] = 1
+		rec[0x33] = 0
+		rec.encode_u16(0x37, wd.call(special + 3))
+		rec[0x39] = 0
+		rec.encode_u16(0x3A, wd.call(special + 4))
+		for k in range(1, 4):
+			rec[0x3B + k] = wd.call(special + 4 + k) & 0xFF
+	return rec
+
+
+## A spell of `level` from START.EXE's row for it (row_size bytes a row; the row's spells end at its first 0), evenly.
+func _scroll_spell(table: int, row_size: int, level: int, die: Callable) -> int:
+	var at := table + (level - 1) * row_size
+	var n := 0
+	while n < row_size and _rules.ds_byte(at + n) != 0:
+		n += 1
+	if n == 0:
+		return 0
+	return _rules.ds_byte(at + die.call(1, n) - 1)
+
+
+## Silver Blades' plus: a d10, 1-6 +1, 7-9 +2, 10 +3.
+static func _plus_silver(die: Callable) -> int:
+	var d: int = die.call(1, 10)
+	return 1 if d <= 6 else (2 if d <= 9 else 3)
+
+
+## Silver Blades' [weight, count] by kind.
+static func _weight_silver(kind: int) -> Array:
+	match kind:
+		1, 17:
+			return [75, 0]
+		6, 14, 15, 23, 25, 29, 37:
+			return [50, 0]
+		9:
+			return [125, 0]
+		8, 16, 24:
+			return [100, 0]
+		31, 70:
+			return [150, 0]
+		71:
+			return [175, 0]
+		4, 50:
+			return [10, 0]
+		5:
+			return [5, 20]
+		10, 18:
+			return [60, 0]
+		22:
+			return [80, 0]
+		7:
+			return [20, 0]
+		13:
+			return [40, 0]
+		19:
+			return [35, 0]
+		20, 32:
+			return [250, 0]
+		33:
+			return [400, 0]
+		34:
+			return [300, 0]
+		35:
+			return [350, 0]
+		36:
+			return [450, 0]
+		28, 59:
+			return [1, 0]
+	return [4, 20]
+
+
+## Silver Blades' price: the plus times this.
+static func _price_each_silver(kind: int) -> int:
+	match kind:
+		5, 12, 30:
+			return 50
+		37:
+			return 1250
+		32, 33, 50:
+			return 1500
+		34:
+			return 1750
+		35:
+			return 2000
+		36:
+			return 2500
+	return 1000
 
 
 ## GAME.OVR 0x28A9..0x2A13: the item's type.
