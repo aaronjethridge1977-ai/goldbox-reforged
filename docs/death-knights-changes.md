@@ -783,6 +783,36 @@ letter's place, IGNORE THE KUO-TOA (second look: Talonius' Pools eclvm.pas EclHM
 only): game.json menus script_menu_first, Champions' rule (ecl_vm.gd). Ours after the fix: oursX, f/X16-X18 equal.
 **Not compared:** the ship's other answers (FIGHT ANYWAY, the cell guard's branches, NO at the temple and the closet).
 
+**Cerberus at peace (Combat 233, lab combat233; the original on :90 from slot H with [4C7C] 255, the cave's end, and the
+map's 24,4; ours on combat221's dkgameI by the same keys):** the game's order: the cave's end (ECL2.50 0x9676) sets [4C7C]
+255; Gargath's tavern man then says SEE ZAKARIE ... IN NORTHEAST CERBERUS (ECL1.36 0x9265); ECL1.17 0x8475 enters Cerberus
+by ECL3.80 when [4C7C] is 255 (ECL3.84, the plain town, before); the graveyard (ECL2.64) sets [4CA5] 1, the undead's
+town, after. ECL3.80 at [4CA5] 0, walked (f/b0-o5, p0-w11, x0-I2, RA-RH, FC, GB): the main street, the main section, the
+tavern's sign and its MAYOR MURDERED (an EXIT menu after), Left / Right in the walking menu, the inn's sign and innkeeper,
+the town hall (THE TOWN HALL LOOKS DARK. ENTER? NO, then YES: EMPTY AND SILENT), the PRIVATE sign, the mayor's quarters
+(the text kept across turns), Zakarie at 1,0 (MAYOR, YES to DARGAARD KEEP, FREE THE SERVANTS, NO MORE I CAN TELL YOU,
+FAREWELL), the stocks, the armory's barricade at 13,0 E, the shop's sign, LEAVE CERBERUS? NO, the shopkeeper without and
+(poked [4C4F] 1) with the rug (six rows, row 22; SELL YES: the treasure page, SHARE, EXIT), the bazaar, a booth, the tent
+(WILL YOU ENTER? YES) and the fortune teller's YES, NO and ATTACK, the garden, rutabaga, asparagus, broccoli, a house and
+its neighbour (once), rest in the street (YOU'RE POLITELY ASKED ONLY TO SLEEP IN THE INN., camp left) and in the inn (an
+hour), LEAVE CERBERUS? YES and the map's obelisk (FOR MAYA AND SIR KARL GAARDSEN, the symbol of Paladine). All equal
+(pcmp.py) but ours' mini-map and six differences, all fixed: (1) **a closing quote alone on the next row:** Zakarie's
+"...ALL OF KRYNN.' " broke before the "'" (f/o0): the string's trailing space is its last character, so "' " is a chunk
+of its own that doesn't fit; ours cut the text's trailing spaces first (main.gd _wrap_body; game.json
+text_keeps_trailing_space; Talonius' Pools DisplayMessageWindow, read only). (2) **a treasure find's money is worth no
+experience** and (3) **a find worth none has no experience lines:** the rug's 1000 steel (TREASURE, no fight): THE PARTY
+HAS FOUND TREASURE on rows 3 and 10 only, every member's experience the same after (two runs, f/v0 = f/S0; f/K11, J0;
+f/V10-V60 against f/Y*); ours gave 285 each and drew the lines (game.json money_xp, loot xp_hidden_at_zero; Pools counts
+money, postcbt.pas, read only; the commander's gift's 80 was its +1 item's). (4) **SHARE gives nothing to a member over
+the load ceiling:** steel +425 +167 0 +120 +167 +121 0 in both, but BAND AIDA (2606 carried) kept her 3 jewelry (f/V20);
+ours' Pool SHARE, with the original's bugs on, wrapped her room to 64783 jewelry (game.json share_clamps; Pools money.pas
+CheckOverload, read only). (5) **the map of the lands' menu ignores Up and Down:** MOVE ENCAMP, Down Down, ENCAMP VIEW:
+SIR LOIN (f/W3; camp keeps its own member, f/Z61); ours moved it (overland_walk menu_keeps_member; Pools explore.pas
+MapMainMenu, read only). (6) **block 80's 3D view doesn't wrap:** at 11,2 E and 13,1 W the original draws nothing past
+the north edge, ours a far wall's 8x8 piece from the other edge (f/q17, r2; game.json view_unwrapped_blocks [0, 80];
+Pools and Silver view3d.pas GetWallType, read only). **Not compared:** the town's random fights (none at [4CA5] 0), Dave
+in the stocks (heroes only), the clock after the inn's rest beyond the frames.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR

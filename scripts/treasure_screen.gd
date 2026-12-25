@@ -445,8 +445,12 @@ func _draw_mode() -> void:
 			var row3 := found_text % "" if _won_text == FOUND_TEXT and _layout().has("found_text") else _won_text
 			if found_row <= 0 or _won_text != FOUND_TEXT or bool(_layout().get("won_row_always", false)):
 				_scr.text(1, 3, row3, GameScreen.GREEN)
-			_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
-			_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
+			# Death Knights (game.json loot xp_hidden_at_zero; Combat 233, DOSBox Cerberus' rug, two runs pixel-equal, f/v0
+			# and f/S0): a treasure find worth no experience has no experience lines, only the found line on rows 3 and 10.
+			# The commander's gift (80 each, combat212 o_tr.png) has them.
+			if not (_share_xp == 0 and _won_text == FOUND_TEXT and bool(_layout().get("xp_hidden_at_zero", false))):
+				_scr.text(1, 5, "EACH CHARACTER RECEIVES %d" % _share_xp, GameScreen.GREEN)
+				_scr.text(1, 7, "EXPERIENCE POINTS.", GameScreen.GREEN)
 			if found_row > 0:
 				# Silver Blades (game.json loot found_row; Talonius' Silver Blades postcbt.pas PostCombatSummary, read
 				# only): the won line on row 3 only after a fight, and the treasure's own line on row 10 every time, the
