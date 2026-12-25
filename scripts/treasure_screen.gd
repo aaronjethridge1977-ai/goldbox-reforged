@@ -132,6 +132,8 @@ func open(spoils: Spoils, party: Array[PartyMember], won_text: String, share: in
 			# Death Knights' vault: back from ITEMS with ITEMS lit (DOSBox, lab combat213 o_v9.png).
 			if _vault_words() and _sheet.items_only:
 				_pick = maxi(_menu().find("ITEMS"), 0)
+			elif _keeps_choice() and _mode == "menu":
+				_vault_light()      # Combat 232: VIEW lit again (f/z0)
 			if visible:
 				_refresh())
 	visible = true
@@ -157,6 +159,15 @@ func open_vault(spoils: Spoils, party: Array[PartyMember], place := "", who := 0
 ## START.EXE's length-prefixed string) on row 15.
 func _vault_words() -> bool:
 	return _vault and bool(GameData.game().get("vault", {}).get("deposit_words", false))
+
+
+## The menu lights again the place of the word last chosen from it, whatever the menus under it lit (the vault's, and with
+## game.json loot menu_keeps_choice the loot menu's). Combat 232 (Death Knights; Talonius' Pools postcbt.pas LootMenu's
+## savedMenuClear, read only; DOSBox lab combat232 f/z0: VIEW, Esc from the sheet: VIEW lit; f/zg1, zo1: TAKE, EXIT from
+## TAKE: MONEY ITEMS EXIT: TAKE lit; f/zb0: the last item taken, TAKE gone: POOL lit, the same place). Ours lit EXIT,
+## POOL and VIEW (Pool's shared light).
+func _keeps_choice() -> bool:
+	return _vault_words() or (not _vault and bool(_layout().get("menu_keeps_choice", false)))
 
 
 ## The lit member's coin kinds he holds, in the file's order (game.json vault coins).
@@ -258,7 +269,7 @@ var _vault_saved := -1
 
 
 func _vault_light() -> void:
-	if _vault_words() and _vault_saved >= 0:
+	if _keeps_choice() and _vault_saved >= 0:
 		_pick = mini(_vault_saved, _menu().size() - 1)
 
 
@@ -933,7 +944,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if choice != "COIN":
 		_pick = items.find(choice)
-	if _mode == "menu" and _vault_words():
+	if _mode == "menu" and _keeps_choice():
 		_vault_saved = _pick
 	match _mode:
 		"menu":

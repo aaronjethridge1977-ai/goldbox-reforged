@@ -2066,6 +2066,11 @@ func _award_experience(a: Array) -> void:
 			LevelFlag.refresh(pm)     # Death Knights: the can-level-up byte set again (Pools eclvm.pas)
 	var msg := "Congratulations the party gains experience!" if whole or who.is_empty() \
 			else "Congratulations %s gains experience!" % (who[0] as PartyMember).name
+	if EclScript.rule("give_exp_text_40"):
+		# Combat 232 (Death Knights, ecl.json give_exp_text_40; DOSBox lab combat232 f/zc0, zc1, zd0: ECL2.50 0x967C GIVE_EXP
+		# 1, 50000 after the death dragon's treasure prints CONGRATULATIONS THE PARTY GAINS / EXPERIEN, its first 40
+		# characters): the message goes through a 40-character string. Ours printed EXPERIENCE!.
+		msg = msg.left(40)
 	if msg_log != null:
 		msg_log.script_text(msg, true)
 	text = msg
@@ -2856,6 +2861,17 @@ func _exec(ins: Dictionary) -> void:
 			sprite_picture = _value(a[2])
 			sprite_head = _picture_head_cell()
 			sprite_hidden = picture_up and sprite_distance > 0
+			# Combat 232 (Death Knights; ecl.json picture_blocks_monster; Talonius' Pools eclvm.pas ShowPicture and
+			# eclmenu.pas DisplayMonster, read only: PICTURE n sets the monster's picture flag, and while it is set the
+			# figure and its picture aren't drawn at all, at any distance, until PICTURE 255, the refresh CALL, a fight or
+			# the script's end clear it). DOSBox lab combat232 f/h8: ECL2.50 0x8B07 PICTURE 5 (SPARK), LEAVE with
+			# [4C81] 1, then 0x8DC0 SPRITE_START 255, 0, 1, 0 and A SILENT WARRIOR SKELETON ... over SPARK's picture;
+			# ours drew the skeleton. The barracks' same START after a step (0x900A, f/r3) draws it.
+			if picture_up and EclScript.rule("picture_blocks_monster"):
+				sprite_hidden = true
+				if sprite_id == 255:
+					sprite_id = -1
+				return
 			# A figure that starts at distance 0 is the picture at once: START (GAME.OVR 0x1188) and ADVANCE
 			# (0x158C) draw through the same routine with the distance, and at 0 it draws the picture (P102,
 			# main chat 107, DOSBox: 2:15's mad man, START 15, 0, 25, shows picture 25 with his text; ours drew
@@ -2906,6 +2922,8 @@ func _exec(ins: Dictionary) -> void:
 					pic_pause = true
 					state = State.WAIT
 					delay_chars = 0
+				elif picture_up and EclScript.rule("picture_blocks_monster"):
+					sprite_hidden = true      # Combat 232: the picture flag still set, nothing drawn (see SPRITE_START)
 				else:
 					_arrived()
 		"SPRITE_OFF":
