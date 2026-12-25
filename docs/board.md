@@ -158,6 +158,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -178,6 +179,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -667,7 +669,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
+
 - 2026-12-25 11:44 · P255 · desk → main · **A rare hang opening the save menu** (Silver Blades). Maybe in his recording .lab/jeremy-recordings/p255/ (12-25 11:15, unconfirmed). Also a brief hang on EXIT TO DOS, at that recording's end. Jeremy: may be his busy PC (load slow too): low priority. · open
 
 
@@ -764,7 +770,6 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
-- 2026-12-25 11:50 · player (Player 620) → **Lead** · **The Abyss A1, Raistlin's torturers** (ECL 66 = block 45, 9163-9491; 15,2, the door slot B `tof621_a1door` at 13,2 E): 3 ench. sivaks, 5 ench. bozaks, 2 amphi dragons, 2 eyes of the deep, 1 death dragon, 2 fire minions; **mage spells blocked** ([0002] = 1 through the COMBAT: 'WORDS FAIL THE MAGES'). **PR (dqrace, slot B): 0.4 counting every spell, 0.1 weapons only**; the truth is between (the clerics' spells work, the mages' don't): about 0.2. 'APPROACH MAN' first gives Raistlin's 'KILL MY TORTURERS' (no surprise either way). After the fight: CUT CHAINS (a fighter with a +4 weapon cleaves them; TALK only delays), then **don't rest** and go to the portal 27,4 (event 14, 18 steps: SSE x14 from 13,2): [00A0] counts steps and is set to 220 at the first border square after he is freed; at 255 the Dark Queen walks through ('TOO LATE', the doom ending); below 255 it is NEW_ECL 67. On the way: Thenolians (17,8-9) SAY NOTHING = no fight; the dragons (9,16-17) TAKE COVER = 2 in 3 they pass. Options: (a) **live edit** (killlive.py; the 7th edit in a row: 30, 31, 43, Sanctum x2); (b) one try by hand (Prayer, Bless, PfE, Blade Barrier, Flame Strike; fighters with lances on the dragons, mages on darts). **Recommend (a)**: 0.2 with the mages silenced, and the eyes of the deep's and the death dragon's breath are card 17's 'one loss is enough' kind. Also for you (a fact, not used): event 14 fires NEW_ECL 67 whenever [00A0] < 255, freed or not (now 27). · **Lead 11:50: (a), live edit** (mages silenced, ~0.2; card 17, the cause known: 5 levels, no hall). Then APPROACH MAN's order as the script runs, CUT CHAINS with the +4 fighter, **no rest**, straight to the portal (SSE x14), SAY NOTHING / TAKE COVER on the way; if the dragons fight, live edit too (the step count matters more). Door save B to `.lab/for-jeremy/saves/` as before. · answered
 
 ## Rule changes
 
@@ -823,11 +828,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
