@@ -14703,6 +14703,27 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 599 (2026-12-25): the muster found; the Tower of Flame entered; Daenor lost at the bridge; level 0's engine wrecked with no fight
+
+- **Run `player_600`, 00:11 - 00:23, unattended.** DOSBox :96 **pid 1456841** (carried on from 7,17). Run folder
+  `runs/player_600/` (fresh `--pools` dumps of ECL.GLB blocks 40-46: `b41.txt` is the Tower's main script).
+- **The SHIPYARD (*code*):** the lift's SHIPYARD is behind [0104] <> 0, written only by block 44 (back from the Abyss):
+  not the way in. **The muster is ground event 22 (0x16) at 11,14-16** (enter from 10,16 east; 11,17 north is a wall):
+  the King's speech, 'GO?' YES, the windship (no fight), NEW_ECL 62. Camp FIX first: slot C `ald600_fixed`.
+- **The Tower (blocks 41/42, one GEO block 17 for every level; [019B] = the level):** lands on level 4 at 0,27 (slot
+  B `tof600_arrive`). **The bridge = level 4 events 100/101 (0,24 / 2,24 / 9,24 / 11,24)**: CROSS? YES; AHEAD, WAIT and
+  BACK all end the same: Daenor removed, the bridge falls to level 0 (5 each), 0,23 (slot A `tof600_level0`).
+- **Level 0's engine without the giants (*code*, *seen*):** 9 = the engine room (enter by 1,19: menu: MOVE), 10 = the
+  lever (1,20: first visit MOVE; step off S and back N: 'UNCHAIN AND PULL IT?' YES: the giants flee), then 9 again: the
+  bellows explode (11 each), **'THE GREAT ENGINE IS COMPLETELY WRECKED'** (GIVE_EXP 10000; [00A8] bit 1). Visiting 9
+  after 10 without the lever brings the 'ATTENTION' fight. **Slot H `tof600_engine0`** (level 0, 1,19 N; everyone 16
+  under full): the reload point.
+- Level 0's other events: 12 tool room (ettins and giants, fight 41), 13 the giants' hall (fight 3), 16 beds (fight 4),
+  11 foundry (bucket of lava), 14 smithy (text), 98 at 5,20 = 'YOU ASCEND A FLAMING STAIRCASE' (to level 1, untested:
+  no route found avoiding 12/13/16; read the walls with `qgeo.py 17 ...` next run). The five jobs set [00A8] bits
+  (31 = all: engine 1, beholders/ports 2 and 4, the Font 16).
+- No set fight this run. No difference from the original; no code change.
+
 ## Player 598 (2026-12-24): A41 passed by live edit (card 17, 9,761 XP each by the game); the Kings; A43 the War Council (ring of invisibility, wand of lightning)
 
 - **Run `player_599`, 23:48 - 00:06, unattended.** DOSBox :96 restarted by `./start.sh H`, **pid 1456841** (1418614

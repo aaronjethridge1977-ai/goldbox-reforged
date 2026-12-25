@@ -252,3 +252,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-24T23:52:21-05:00	player_599	darkqueen	edit	Aldinanachru	A41 passed by live edit (card 17): runs/player_599/killearly.py marked 5 foes (recs 44CBD 44E5B 44FF9 45197 45335) +100 ->6, +408 HP ->0, +395 ->0 at load; CONTINUE BATTLE? NO; 9761 XP each by the game	10
 2026-12-24T23:54:56-05:00	player_599	darkqueen	done	Aldinanachru	A41 (edit) and the two Kings (ASK THE KINGS QUESTIONS: the fake turns draconian and teleports away, no fight); slot G ald599_kings 5,13 W	10
 2026-12-25T00:02:51-05:00	player_599	darkqueen	done	Aldinanachru	A43 the War Council (18,9 S): RING + WAND taken by GRUNSCHKA; 'assemble in the northeast shipyard'; slot F ald599_a43council	10
+2026-12-25T00:12:17-05:00	player_600	darkqueen	start	towerofflame	Player 599: to the NE shipyard muster	10
+2026-12-25T00:22:07-05:00	player_600	darkqueen	done	towerofflame-level0-engine	lever pulled (giants fled), engine wrecked; no fight	10
