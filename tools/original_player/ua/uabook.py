@@ -21,7 +21,8 @@ Conditions (the reader's converter, strongbox-dataset ua/convert.py): 1 var held
 12 / 13 trap sensed or not, 14 / 15 invisible seen or not, 16 class, 17 race. Vars: 0-7 the keys, 8-19 the special
 items (names in GAME001.DAT), 20-63 the quests and flags. After an event: chain_when 0 always on to its chain, 2 on to
 its chain only when the event did not run (its condition failed: the 'else'), 1 only when it ran (inferred).
-UA_STATE (optional, environment): 'OFFSET' where the save keeps var 0's byte (one byte a var), for --save.
+The save's vars (--save): one byte a var from 0x44 (UA_STATE overrides). TENTATIVE (Coach 44): one var seen, var 13
+the keep pass at 0x51, 0 before Sir Dutiocs writes it and 1 after (saves B / D / E); 0x42-0x43 hold the square.
 """
 import glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -312,8 +313,8 @@ def cmd_area(argv):
 
 
 def save_state(save):
-	off = os.environ.get('UA_STATE')
-	if not save or not off: return None
+	off = os.environ.get('UA_STATE', '0x44')
+	if not save: return None
 	p = save if os.path.exists(save) else os.path.join(u.DSN, 'SAVE', 'SAVGAM%s.CSV' % save.upper())
 	return open(p, 'rb').read()[int(off, 0):int(off, 0) + 64]
 
@@ -327,8 +328,7 @@ def cmd_event(argv):
 	if vs:
 		st = save_state(save)
 		for v in vs:
-			print('  var %d = %s: %s' % (v, var_name(v), ('the save: %d' % st[v]) if st else
-				('the save\'s value: not known yet (the state bytes are row 9 of ua-tools.md; UA_STATE)' if save else 'use --save SLOT')))
+			print('  var %d = %s: %s' % (v, var_name(v), ('the save: %d (byte 0x%02X; tentative layout)' % (st[v], int(os.environ.get('UA_STATE', '0x44'), 0) + v)) if st else 'use --save SLOT'))
 
 
 def cmd_square(argv):
