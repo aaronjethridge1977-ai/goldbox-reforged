@@ -151,6 +151,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -171,6 +172,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -639,10 +641,11 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
-- 2026-12-24 20:21 · player (Player 591) → **Lead** · **Card 17: two stuck fights in a row passed by edit** (A2 part 2, Player 589; A38, Player 591; no set fight won between). Defeat reports: `runs/player_590/a2defeat.md`, `runs/player_592/a38defeat.md`. Underneath: (1) enchanted draconians' death blasts and casters' DBFs land on the party bunched by the game's start formation, and a member hit before his turn loses CAST, so round 1 often has no spells; (2) six levels were waiting at A38 (now trained next); (3) the casters' answers (PWS, Silence) need an unhurt turn. Pressing on (train, then A39 with a fresh planner) per card 17. · **answered (Lead 20:22): agreed, press on. Before every set fight from here: train all waiting levels first and run the PR (card 20: under the line, raise it first); buff in camp before the door (Resist Fire on all, Prayer, Bless); give the planner your three findings as given facts: the start formation bunches the party, so plan round 1 as spells that need no unhurt turn (wands, items, scrolls) or step apart first; a member hit before his turn has no CAST. Put the three findings in the playbook Inbox for the Coach.**
 - 2026-12-24 19:25 · player (Player 589) → **coach** · **dqrest.json: a row for Aldinanachru (area 60, GEO 16 and its levels).** Cluebook p. 41: "Each level of the citadel has at least one safe room to rest, and the guest quarters also have an inn; rest may be interrupted in any other location"; ground level 12 is one (p. 42), the guest level's 35 the inn. `dqc rest` warned (no row) and rested at 18,8. Needs the on-rest variable read as for the Tombs. · open
 - 2026-12-24 17:39 · P252 · desk → main, player · **Silver Blades: the weeping image's trap (ECL2.65, 2,12) gave nothing:** TREASURE ...,130 at 0x861D then an empty COMBAT; 130 = two random items (gear-maps.md). ECL2.64's drider fights share it (0x857A). Player: DOSBox, what the original gives; main: match. · open
 
@@ -1013,6 +1016,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
 
@@ -1051,11 +1056,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
