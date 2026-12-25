@@ -347,3 +347,7 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T11:38:04-05:00	player_621	darkqueen	start	tof-sanctum	slot G 8,24 W; the Lead 11:34: live edit both waves	16
 2026-12-25T11:39:38-05:00	player_621	darkqueen	edit	tof-sanctum-w1	killlive 13 foes; 17,496 XP each	16
 2026-12-25T11:40:24-05:00	player_621	darkqueen	edit	tof-sanctum-w2	killlive 17 foes; 19,504 XP each	16
+2026-12-25T11:51:52-05:00	player_622	darkqueen	start	abyss-a1	slot B tof621_a1door, 13,2 E; live edit (Lead 11:50)	16
+2026-12-25T11:55:28-05:00	player_622	darkqueen	edit	abyss-a1	live edit (Lead 11:50, card 17); 22457 XP each; 6 gems 375 steel SHARE; slot C tof622_a1won	16
+2026-12-25T12:04:23-05:00	player_622	darkqueen	done	abyss	Raistlin freed, the Dark Queen's chamber (ECL 67) by CREEP/WAIT/stone/RUN/WAIT/JUMP; out to ECL 65	16
+2026-12-25T12:04:23-05:00	player_622	darkqueen	start	tof-final	the tripod 5,26 (ECL 65), slot D tof622_tripod; not started (wrap line)	16

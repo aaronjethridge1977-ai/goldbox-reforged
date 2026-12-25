@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 621 (2026-12-25): A1 passed by live edit; Raistlin freed; the Dark Queen's chamber passed; out of the Abyss to the last fight's door
+
+- **Run `player_622`, 11:50 - 12:05, unattended.** DOSBox :96 **pid 3430218** (start.sh restarted it). Run folder
+  `runs/player_622/` (`kill_a1.log`, `portal.log`, `b46.txt` ECL 67, `b44.txt` ECL 65).
+- **Into A1:** 14,2 -> 15,2 is a wall from the W; the way in is N, E, S (14,1, 15,1: event 12, a sound only). 15,2 runs the
+  texts to APPROACH MAN (`a`), Returns to COMBAT. **Passed by live edit** (Lead 11:50, (a)): `killlive.py` (needs `T`
+  exported) marked the 15 foes (and 10 stale status-9 records from an earlier fight); GUARD, CONTINUE BATTLE? NO:
+  **22,457 XP each**, 6 gems, 375 steel (SHARE). CUT CHAINS (`c`; SIR cleaves them), KNOW YOU WHO I AM? YES, the speech.
+  **[00A0] is set to 210** at 9C1C (save byte 0x9F; not 220). Slot C `tof622_a1won` (15,2). Door save for Jeremy:
+  `.lab/for-jeremy/saves/darkqueen-abyss-a1/`.
+- **Out of the cell:** the cell's walls are closed on the map (BFS: no route); W, W walks out through the illusory wall to
+  13,2. Then SS + E x14 to 27,4 (16 steps, no rest): a wanderer at 13,3 ('MORE OF THE DARK QUEEN'S MINIONS'), killed by
+  Raistlin's word (no fight). 27,4 = NEW_ECL 67.
+- **The Dark Queen's chamber (ECL 67 = GLB block 46; *code* + *seen*), all menus, no combat:** CREEP, LEFT (either), CREEP,
+  WAIT (JUMP only gets Raistlin's 'NOT YET'), Raistlin's stone misses, **THROW STONE**: the thrower's [0418] against a
+  random member's; a miss counts, **two misses = the doom ending**. BOO (DEX 19) missed, GRUNSCHKA hit: so [0418] is
+  not DEX; STR or CON fit (GRUNSCHKA top on both). Then **RUN TO THE PORTAL**, Raistlin vs Takhisis, FIREBALL? NO (it
+  does nothing), **WAIT** (JUMP here = one member dies in the portal, then the end), ghouls 20 each and the bell 6 each,
+  **JUMP THROUGH THE PORTAL** -> NEW_ECL 65. ATTACK anywhere = death.
+- **ECL 65 (block 44):** back in the Tower of Flame at 5,26 (block 17), the Grathanich's tripod, GIVE_EXP; INVESTIGATE THE
+  TRIPOD? -> climb -> TOUCH = **the last fight** (A8C8: chromatic dragon + black, blue, red, green, white heads; a flight
+  brings it back). With [00BB] 1 a rest here is 99% interrupted (A722) into the same fight. Declined (NO); **slot D
+  `tof622_tripod`** (5,26 N; HP 35-117, not full). Door save for Jeremy: `.lab/for-jeremy/saves/darkqueen-final-dragon/`.
+- Next: the last fight (the Lead's call, board). No difference from the original; no code change.
+
 ## Player 620 (2026-12-25): the Sanctum passed by live edit (both waves); into the Abyss, saved at A1's door
 
 - **Run `player_621`, 11:35 - 11:50, unattended.** DOSBox :96 **pid 3270134**. Run folder `runs/player_621/` (`kill_w1.log`,
