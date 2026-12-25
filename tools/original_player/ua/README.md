@@ -3,8 +3,9 @@
 Built by Coach 44 (2026-12-25) from the gap table in `docs/strategy/ua-tools.md`. UA is Dark Queen's engine laid out
 again: these tools reuse `../dqk/dqtext.py` (the same GAME.FON; it now reads button bars off the 8-px grid) and
 `../dqk/fight.py`'s RAM reader, and read the design's files with our own strongbox-dataset reader (`uaformat.py`,
-`walk.py`; private repo). **Until the Lead names the reader's home** (board, Coach 43's request) the tools import it
-from `UA_READER`, default the Coach lab's clone `~/gbr/player_lab/coach_ua/sbd/ua`.
+`walk.py`; private repo) from a **pinned, read-only clone: `~/gbr/player_lab/shared/strongbox-dataset` at commit
+`6e3530a`** (the Lead's answer, 2026-12-25 09:35; `READER_COMMIT` in uacore.py, checked by install.sh; `UA_READER`
+overrides the folder). To move the pin: checkout the new commit there, change `READER_COMMIT`, note it here.
 
 Install: `install.sh` (tools to `~/gbr/player_lab/shared/ua`, the lab `~/gbr/player_lab/ua` with its own game copy
 and `ua.conf`; display **:95**, never :96, the Dark Queen run's). Then `. ~/gbr/player_lab/ua/env.sh` in each command.

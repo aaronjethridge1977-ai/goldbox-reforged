@@ -288,7 +288,7 @@ def cmd_areas(argv):
 		z = zones(n); used = sorted({c['zone'] for _, _, c in squares(n)})
 		dests = sorted({d for _, _, d, _ in exits(n)})
 		print('GEO%03d %-24s %2dx%-2d events %3d | rest: %s | to: %s' % (n, aname(n), h['width'], h['height'], len(a['events']),
-			'; '.join('%s %s' % (z[i]['name'] or 'zone %d' % (i + 1), z[i]['rule']) for i in used),
+			'; '.join('%s %s' % (z[i]['name'] or 'zone %d' % (i + 1), z[i]['rule'].split(' (event')[0]) for i in used),
 			', '.join('%d' % d for d in dests) or '-'))
 
 

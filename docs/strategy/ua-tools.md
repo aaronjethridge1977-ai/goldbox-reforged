@@ -117,6 +117,16 @@ Player can play by hand (keys, screen text, the book for route and rests), as th
 (walk, camp with the rest gate) makes it as quick as Dark Queen's middle game; order 3-4 (save reader, fight tool,
 skip by edit, power rating) brings back the set-fight routine; 5-6 are the Player's wishes and the live edit.
 
+## Build state (Coach 44, 2026-12-25)
+
+**Order 1 and 2 built and tested** in the coach_ua lab, installed to `~/gbr/player_lab/ua` (display :95; tools in
+`shared/ua`; README in `tools/original_player/ua/`): row 2 (dqtext reads bars at any x; DQK's grabs unchanged), 3
+(`uastart`), 4 (lab, `install.sh`, `env.sh`, `start.sh`), 5 and 10 (`uabook`: per area, every square's chain with
+conditions in words, monsters by name, rest by zone, graph, find, route; `event --save`), 6 (`uawalk`), 7 and 16
+(`uacamp` with the rest gate from the zone, and `buffs`), 20 (`ual`). Answers to the open points: **a wrong word
+passes**; **the save's area byte is 0x12** (three areas seen); **the vars sit at 0x44 + var** (tentative: one var
+seen, the keep pass at 0x51). Next: order 3 (row 8 save reader, row 13 the fight tool).
+
 ## Open points for the build run
 
 - The strongbox reader is our own code in another private repo (`aaronjethridge1977-ai/strongbox-dataset`, `ua/`).
