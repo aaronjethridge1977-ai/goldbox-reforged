@@ -446,6 +446,7 @@ var arrival_keeps_line := false
 
 ## Runs an entry point to completion or until a menu.
 func start(entry: int) -> State:
+	pos_dirty = false
 	moves += 1
 	var sc: Dictionary = GameData.game().get("status_cells", {})
 	start_status = [] if sc.is_empty() else [read_var(String(sc["x"]).hex_to_int()),
@@ -969,6 +970,11 @@ var prev_ifc := 4
 
 
 ## A script's write that the refresh CALL cares about (see draw_dirty, place_hold).
+## Death Knights (rule exit_redraws_moved): a script wrote the party's square or facing since the view was last drawn
+## (Pools' WriteGbvm sets the picture state dirty on cells 0x33, 0x34 and 0x10, so UpdateEclDisplay draws the view).
+var pos_dirty := false
+
+
 func _note_redraw(addr: int, value: int) -> void:
 	if addr == 0x49FB:
 		if state == State.RUNNING and running_entry != 4 and place_drawn.is_empty() and mem[addr] != value & 0xFF:
@@ -980,6 +986,7 @@ func _note_redraw(addr: int, value: int) -> void:
 		# took the move as drawn and showed the new square.
 		if addr in [PARTY_X, PARTY_Y, PARTY_DIR] and state == State.RUNNING and mem[addr] != value & 0xFF:
 			view_redrawn = false
+			pos_dirty = true
 		draw_dirty = true
 		dirty_from_damage = false
 		dirty_kept = true
@@ -2264,8 +2271,13 @@ func _exec(ins: Dictionary) -> void:
 			# 12,12, PICTURE 86, ..., SUBTRACT 1 from C04C, CLEAR_TEXT_EXIT: the original draws 12,11 S, ours kept 12,12's
 			# view): with a picture or figure up, UpdateEclDisplay draws the view at the party's square (Pools
 			# eclmenu.pas UpdateEclDisplay, read only), so a script's move since the last redraw shows.
-			if gfx_shown or picture_up or sprite_id >= 0:
+			# Combat 229 (DOSBox lab combat229 f/c42, a second run c52: Vingaard's 8,11, ECL1.33 0x8B52 YES, 0x8BBA writes
+			# the old square into C04B / C04C, 0x8BC8 CLEAR_TEXT_EXIT: 9,11 W drawn with the room's door ahead; ours kept
+			# 8,11's room): a script's move marks the view dirty (Talonius' Pools eclmenu.pas WriteGbvm, read only), so
+			# the exit draws it with no picture up (rule exit_redraws_moved).
+			if gfx_shown or picture_up or sprite_id >= 0 or (pos_dirty and EclScript.rule("exit_redraws_moved")):
 				view_redrawn = true
+				pos_dirty = false
 				# Combat 221 (DOSBox lab combat221 f/g34: ECL2.49 0x8E1E after DAMAGE's hit lines blanked it, PICTURE 78
 				# up): the redraw prints the place line again (UpdateEclDisplay's PrintMiscInfo); ours left it blank.
 				place_blank = []

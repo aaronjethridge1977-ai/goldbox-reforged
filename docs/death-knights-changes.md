@@ -572,7 +572,14 @@ EVIL RITE., DELAY, 'HEATHENS!' (both gone at once at game speed 0) and fight set
 BLACK WIZARD and three PATRIARCHs. The arena all 1,250 cells and the fourteen places equal slot for slot (the party at
 28,13 27,12 29,14 30,13 29,12 31,14; the foes at 26,12 27,13 25,11 28,14 25,12 26,13 24,11 27,14: places_priests_orig.txt,
 places_priests_ours.txt, arena_priests_*.txt); the first to act the dice's (BOO BEGONE, LUNA TICK in ours: f/b40 against
-oursP/b40, so the views differ). Equal, no change. Not compared: MEN STAND AT A TABLE's question (0) and the TOUGHS (2).
+oursP/b40, so the views differ). Equal, no change. **With [4C57] 0:** MEN STAND AT A TABLE., ANGRY, THEY DEMAND YOU LEAVE.
+DO IT? (f/c3_1, d40 equal but the mini-map); NO: fight set 4 (six ROGUEs, a BLACK MAGE and a BLACK WIZARD), the arena and
+the fourteen places equal (places_men_*.txt, arena_men_*.txt). **YES differed, fixed:** 0x8BBA writes the old square into
+C04B / C04C and 0x8BC8 CLEAR_TEXT_EXIT draws 9,11 W with the room's door ahead (f/c42; a second run c52 the same); ours
+kept 8,11's room on screen (Pool's stale view after a script's move, main chat 110). Talonius' Pools eclmenu.pas WriteGbvm
+(read only) marks the picture state dirty on a write to the party's x, y or facing, so UpdateEclDisplay draws the view at
+the exit: ecl.json rule exit_redraws_moved (ecl_vm.gd pos_dirty). After: c42 equal but the mini-map (oursM3). Not
+compared: the TOUGHS (2).
 
 **Sebas' hideout, a shop's BUY and the leave question (Combat 228, lab combat228; the original on :90 from slot E with
 oent2.sh's bank pokes; ours on combat225's gameR, `mem=` at the engine's address, 0x4C57 at 0x4A57):** Sebas is event 22
