@@ -539,6 +539,28 @@ w7, w10 but HP from the dice and the party list's HP; the saved F: SIR LOIN knig
 by Combat 229, below), a real blindness, curse, poison or stoning (no save has one), RESTORATION's HP
 back (old maximum 0x6A is 0 in every save).
 
+**Vingaard's other pages (Combat 230, lab combat230; the original on :90 from slot E, `oent2.sh` with bank pokes; ours on
+combat225's gameR):** **event 33's TOUGHS** ([4C57] 2, 8,11 from 9,11 W): TOUGHS LOITER HERE., the leave question, NO
+fight set 4 (f/t_1, t0, t1 equal but the mini-map and the first to act). **Its random second visit** ([4C10] 1): RANDOM 5
+is 0..5 (Pool's GAME.OVR 0xF7A and Talonius' Pools EclRandom, read only); the original gave A WORKROOM., TOUGHS, MEN, the
+priests' fight and EMPTY. across eleven runs (q.log; with [4C57] poked to 9 no WORKROOM in five, as 1 in 6 allows). **Event
+38 at 1,0** (MEN BLOCK YOUR WAY, entered from 1,15 S across the map's edge: 1,0's north barrier is 1, so the original
+wraps; f/a_1): NO, 'THEN LEAVE.' DO IT? **lights YES again** (f/b0, a second run c0), ours kept the NO just taken: fixed
+(ecl_vm.gd YES_NO sets the shared light to YES; Talonius' Pools menucore.pas YesNoMenu, read only); YES there moves the
+party back to 1,15 (b1 equal); YES at the first question: RANDOM 1, 'GO AHEAD.' (d0, e0) or 'WAIT. TO PASS COSTS YOU 120
+STEEL.' PAY? (g30), both equal; PAY? NO: THUGS ACCOST YOU! and fight set 3: the arena's 1,250 cells and the fourteen places
+equal slot for slot (places_thugs_*.txt, arena_thugs_*.txt; k0 the first to act the dice's). **Event 0 at 13,5** (a refused
+step: 13,5 is walled in): A SIGN SHOWS A TWISTY ROAD TO THE EAST., A WOMAN ASKS, 'NEW IN TOWN?', NO 'NEVER MIND.' (h_1-h1);
+YES 'SOME ADVICE.', THIS IS RECORDED AS JOURNAL ENTRY 1. (j0-j4): equal but the mini-map. **Events 12 and 26** (A WORKROOM.
+at 1,3, A PLAIN ROOM. at 12,0): equal. **The dread wolf's win** (its foes poked to 1 HP, the party on QUICK; ours by
+`autowin`): THE PARTY HAS WON., 2,137 XP each, THE PARTY HAS FOUND TREASURE (zs0 equal), VIEW TAKE POOL EXIT, EXIT: THERE IS
+STILL TREASURE LEFT with NO lit (zu0 equal); **YES brings the menu back with EXIT lit** (zu1; Enter then takes EXIT again,
+zu2), ours lit VIEW: fixed (game.json loot ask_yes_keeps_lit; Talonius' Pools postcbt.pas LootMenu keeps the menu's own
+choice, read only); NO: THE DREAD WOLF VANISHES! (zu3 equal but the clock: autowin fights no rounds). Not compared: event
+41's WOMEN PASS YOU IN THE HALL. (3 in 151), 'BRING MORE COURAGE NEXT TIME!' (a lost fight). **Also fixed:** every Death
+Knights event fight opened with a SCRIPT ERROR (the footprint cursor asked the fight for its squares before it existed;
+combat_screen.gd, Combat.cells_at); nothing on screen changed.
+
 **The temple's cure lines (Combat 229, lab combat229; the original on :90 from slot E at 2,5, the game speed DS:0x8C3D
 poked to 200 so each line holds 20 s; ours on combat229/gameW2, Combat 228's gameW with SIR LOIN's shield cursed, .JNK
 byte 0x36):** **CURE DISEASE does nothing and says nothing** at any speed (f/c1, a second look d0 by H): the temple's
