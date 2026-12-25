@@ -1046,6 +1046,8 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 ## Rule changes
 
+- 2026-12-25 · combat (Combat Chat 231) · **Death Knights (lab only): PARTY_CHECK as Silver Blades' (least, most, mean, found), the window's 0x19 (Charisma, record 0x1B) and 0x72 (race, record 0x20) from the member's record**, so the map of the lands' TALK can succeed (ecl.json party_check_silver, window_game; DOSBox slot H, ECL1.17 0x8E44: 15, 18, 17, 0; GAME.OVR 0x72E2). Before: every TALK turned to a fight.
+- 2026-12-25 · combat (Combat Chat 231) · **Death Knights (lab only): with the 3D view off, the shop's and the temple's EXIT keep the script's picture** (game.json closing_keeps_picture_off_3d, main.gd _closing_keeps_picture: a small change in the shared core; DOSBox slot H, the merchant caravan's PIC 83 and the pilgrims' PIC 85, f/p32, r42). Before: the last 3D square was drawn.
 - 2026-12-25 · combat (Combat Chat 230) · **Death Knights (lab only): YES_NO lights YES every time** (ecl_vm.gd; DOSBox Vingaard's 1,0: NO to 'WANT TO GO IN?', then 'THEN LEAVE.' DO IT? with YES lit, f/b0, c0; Talonius' Pools YesNoMenu, read only). Before: the word last taken stayed lit.
 - 2026-12-25 · combat (Combat Chat 230) · **Death Knights (lab only): YES to THERE IS STILL TREASURE LEFT brings the loot menu back on its own lit word** (EXIT; game.json loot ask_yes_keeps_lit, treasure_screen.gd; DOSBox the dread wolf's win, f/zu1, zu2; Talonius' Pools LootMenu, read only). Before: VIEW lit.
 - 2026-12-25 · combat (Combat Chat 230) · **Every game with box_footprint (Death Knights): no SCRIPT ERROR at an event fight's opening** (combat_screen.gd: the footprint cursor took Combat.cells_at before the fight existed). Nothing on screen changed.
