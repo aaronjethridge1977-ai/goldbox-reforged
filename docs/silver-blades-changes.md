@@ -1926,7 +1926,7 @@ fails (the ceiling's damage), EVIL LAUGHTER..., then VIEW TAKE POOL EXIT; TAKE l
 DARTS (`wt1.png`): **equal but the dice** (*seen*). Before, ours' treasure page had nothing to take. Game state;
 main path (Jeremy's Dungeon).
 
-## 53. The Mines' level 9: the barrier's guards, the guards' block, a gem stockpile, the umber hulks (main chat 302, 2026-12-25)
+## 53. The Mines' levels 9 and 10: the barrier's guards, the guards' block and lairs, gem stockpiles, the umber hulks, the cavern (main chat 302, 2026-12-25)
 
 Lab `data/c302/st302/` (`l9b.txt`, `l9h.txt`, `way9b.sh`, `op/` the original's frames; `keys9b.txt`, `ours9b/` ours,
 `cmpdir.txt`). The original on olab (:91) from save G to level 9 by chat 301's way (`st301/way51.sh`), then `ev52.py`
@@ -1946,8 +1946,16 @@ the shot; every text row and menu the same):
   n), EXIT's THERE IS STILL TREASURE LEFT. ... YES NO, NO back to the walk.
 - Event 11 (the umber hulks, 0x8BDC -> 0x9525): PART OF THE WALL COLLAPSES IN AND A GROUP OF UMBER HULKS SURGE THROUGH
   THE OPENING., then THEY ATTACK! and the fight (the fight itself is Combat's).
-Not taken: TELL TRUTH and LIE (both to the same fight, 0x8977) and the barrier item's page after it (0x8992); events
-18, 21, 22, 25, 30, 33, 43 (the same routines on other squares); level 10's.
+**Level 10** (0x4C05 = 1; `l10.txt`, `way10.sh`; ours `keys10.txt`, `ours10/`; `cmp10/`: 8 frames, 1 flagged, the XP
+number): a lair (event 4, ECL2.51 0x8C62 -> 0x8EFB: the guards' block page, its monsters from the table at 0x99D9 by
+the lair) with FLEE: YOU RUN AWAY. and the PRESS; a gem stockpile (event 44, 0x8D40) to NO at THERE IS STILL TREASURE
+LEFT.; the cavern (event 63, 0x8DC7: PICTURE 114, YOU ENTER A LARGE CAVERN WITH THE BODIES OF DEAD MINERS ... THIS
+MUST BE THE PLACE THE MINERS TALKED ABOUT., the PRESS, then A GROUP OF MONSTERS POUR THROUGH THE OPENING AND ATTACK.
+with no pause and the fight at once in both). **Equal** (*seen*).
+Not taken: TELL TRUTH and LIE (both to the same fight, 0x8977) and the barrier item's page after it (0x8992), the
+lairs' and the cavern's pages after their fights (0x8C7A-0x8D33, 0x8EEE: flags and the refresh); the minotaurs at the
+temple entrance (0x8F61); level 9's events 18, 21, 22, 25, 30, 33, 43 and level 10's other lairs and hulks (the same
+routines on other squares).
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
