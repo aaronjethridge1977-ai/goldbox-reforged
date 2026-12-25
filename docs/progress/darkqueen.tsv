@@ -294,3 +294,8 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T05:09:43-05:00	player_609	darkqueen	wander	tof-l2	11,7 event 46 fire creatures	12
 2026-12-25T05:16:59-05:00	player_609	darkqueen	won	tof-l2-wander	fire creatures 11,7, auto	12
 2026-12-25T05:19:34-05:00	player_609	darkqueen	done	tof-l2-rest	rested at 13,14; 2 fire ambushes won on the way to the loft; at 9,10	12
+2026-12-25T05:24:56-05:00	player_610	darkqueen	start	tower-of-flame-L2	player_610: heal then T21	12
+2026-12-25T05:35:26-05:00	player_610	darkqueen	wander	tower-of-flame-L2	black patrol interrupted rest at 13,14: auto handback, BAND/LUNA dying, gnomes dead	12
+2026-12-25T05:35:26-05:00	player_610	darkqueen	reload	tower-of-flame-L2	slot I tof610_prerest after the patrol	12
+2026-12-25T05:48:47-05:00	player_610	darkqueen	start	T21-dragonloft	fight 26, door save F tof610_f26door, PR 1.0, no hall in reach	12
+2026-12-25T06:03:27-05:00	player_610	darkqueen	reload	T21-dragonloft	unfinished at the context line (not a loss): 2 priests and red #9, black #10 dead, nobody dead; next run reloads F tof610_f26door	12
