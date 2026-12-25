@@ -727,6 +727,45 @@ EDGE OF A STEEP PRECIPICE. THE TUNNEL CONTINUES ..., IT APPEARS THAT MAYA FLEW O
 Left in the cave: the rope bridge (12,6) and its crossing, the altar's treasure (9,7), the huge shapes (random 15%),
 SPARK the red dragon (1,4, 2,6), the courtyard, SIR KARL, Maya's fall and the death dragon, the lair.
 
+**The dragon pit's cave from 12,4 on (Combat 232, lab combat232; the original on :90 from Combat 231's state, ours on
+combat221's dkgameI by the same walk from H, oursS4; the huge shapes' fight pinned off; flags poked alike in both for each
+branch):** ECL2.50's square events (block 50 is in GEO2): 1,4 the corridor of mounds (11), 2,9 / 2,10 SPARK (12), 2,6 the
+temple's huge shapes (10), 15,14 the cave mouth (16), 14,11 the nightmares (17), 15,12 the barracks (18), 4,12 SIR KARL
+(24), 3,10 SIR KARL at the corner and the dread wolf (25), 6,8 the courtyard (26, open sky), 11,8 the lair (27), 12,6 the
+rope bridge (30), 9,7 the altar (9); the squares of 64+ swap the wall set as the party walks through them (the on-move
+handler 0x80E3: E LOAD_WALLS 3, the cave's rock; W 7, the temple's stone; DS:0xC078 3 / 7). **Compared, equal:** THE
+CLOYING SCENT ...; SPARK's page (PIC 5), 'FREE ME ...' FREE INTERROGATE LEAVE, INTERROGATE's 'I KNOW THAT SIR KARL IS JUST
+EAST ...' and FREE DRAGON LEAVE, FREE ('THANK YOU MORTALS! I KNOW ...', 'I SHALL BE ON MY WAY OUT.'), LEAVE with the dread
+wolf alive (URKK!, the wolf's page PIC 24, the event ends) and with it dead ([4C81] 1: the skeletons' fight, 2857 XP);
+ENTERING DISTURBS THE HUGE SHAPES ... and its fight (1314); THE DRAGON YOU RELEASED LIES IN A SMOKING PILE., THE CAVE ENDS IN
+AN OPEN MOUTH ... CLIMB DOWN? NO and YES (ENERGY ERUPTS ..., DAMAGE 4d6: one roll for every member, three pages); the
+walking menu's Right moving the light (five to ENCAMP) and the camp; the nightmares (2701) and the barracks (2746);
+YOU COME UPON SIR KARL ... HE LEAVES THROUGH THE NORTH DOOR. (PIC 77); SIR KARL PAUSES AT THE CORNER ..., THE EVIL BEAST
+FORMS ... (the wolf's picture after the refresh CALL), the fight (3665) and THE DREAD WOLF LIES AT YOUR FEET ...; the
+courtyard, Maya (PIC 96), SIR KARL (PIC 77), the lance (PIC 114), the death dragon's page and fight (1285), SILENCE
+DESCENDS ... (PIC 76), the lance's treasure page (285 XP each: Krynn's treasure experience), FOOTMAN'S DRAGONLANCE taken; the
+lair (TREASURE LIES SCATTERED ABOUT., 38314 XP each, PLATE MAIL, LEATHER ARMOR, SHORT BOW), THERE IS STILL TREASURE LEFT ...
+NO; the rope bridge (YOU FIND A COILED ROPE BRIDGE ... DO YOU CROSS? NO: the text and move mode stay; DO YOU WISH TO CROSS
+THE CHASM? YES: 12,4 N, the event at 12,4 not run; the precipice's LUCKILY, THE ROPE BRIDGE IS STILL HERE. YES: 12,6 S); the
+altar (2092 XP, CLER SCROLL 3 SPELL, WHITE MU SCROLL, SHIELD, PLATE MAIL). Ours differs only by its mini-map, the clock, the
+dice's HP and its QoL place line, wrapped beside the mini-map at 15,14. **Five differences, fixed:** (1) **SPARK's LEAVE
+with the wolf dead drew the skeleton over SPARK:** 0x8B07 PICTURE 5, then 0x8DC0 SPRITE_START 255, 0, 1, 0 with no refresh
+between: the original keeps SPARK (f/h8); the barracks' same START after a step draws the skeleton (f/r3). Pools' ShowPicture
+sets the monster's picture flag and DisplayMonster draws nothing while it is set (Talonius' Pools eclvm.pas, eclmenu.pas,
+read only): ecl.json picture_blocks_monster. (2) **The place line a DAMAGE blanked came back at move mode's EXIT:** after the
+cave mouth's hits, Enter on move mode's EXIT and the walking menu's Left / Right leave it blank in the original (f/n3, o1),
+Up (the member above) draws it (o2) (Pools explore.pas MapMainMenu, read only: no PrintMiscInfo for those); ours drew it
+(main.gd, the move-mode games: Silver Blades and Champions too, from the code). (3) **ESC in the camp menu** is EXIT in both
+(ours' lab key was wrong; no change). (4) **The loot menu's light:** the original lights again the place of the word last
+chosen from it: VIEW after the sheet (f/z0), TAKE after TAKE: MONEY ITEMS EXIT (zg1, zo1), POOL at TAKE's place once the
+last item went (zb0) (Pools postcbt.pas LootMenu's savedMenuClear, read only); ours lit EXIT, POOL, VIEW: game.json loot
+menu_keeps_choice (treasure_screen.gd, the vault's rule). (5) **GIVE_EXP's message is cut to 40 characters:** 0x967C
+GIVE_EXP 1, 50000 prints CONGRATULATIONS THE PARTY GAINS / EXPERIEN (f/zc0, zc1, zd0); ours EXPERIENCE!: ecl.json
+give_exp_text_40 (the one-member message cut the same way: code only). Ours after the fixes (oursS4, oursT2): equal.
+**Not compared:** the huge shapes' random fight (pinned off), the rest-interrupted patrol, the fights' openings (dice),
+YOUR ESCAPE IS CUT OFF. (fleeing the wolf), the death dragon's flight branch (YOU SUCCEED IN FLEEING ...), the
+DO YOU CONTINUE? leaving page from inside.
+
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
 lit over the walking menu (g34) through M, Left, Right and Esc in move mode (g40, g41, g42, g50); VIEW (g51) is SIR
