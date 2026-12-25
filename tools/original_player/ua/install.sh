@@ -2,7 +2,7 @@
 # install.sh [--lab DIR] [--tools DIR] [--game DIR]: install the Player's UA tools from git and set up the UA lab
 # (Coach 44). Refuses while a Player run is live and the lab's DOSBox is up.
 #   tools -> DIR (default ~/gbr/player_lab/shared/ua): every ua tool, each copied to .new and moved, with its own
-#            copies of ../dqk's dqtext.py, fight.py (the RAM reader) and dqlook.py (shared/dqk is never touched)
+#            copies of ../dqk's dqtext.py, fight.py (the RAM reader), dqlook.py and dqrace.py (uapr's rating) (shared/dqk is never touched)
 #   lab   -> DIR (default ~/gbr/player_lab/ua): runs/ saves/ notes/ local/ run/ made if missing; env.sh, start.sh,
 #            README.md (replaced each time); ua.conf written once from lab/ua.conf.in
 #   game  -> the game copy $LAB/uaroot, made once (never overwritten) from --game DIR (default the Coach lab's
@@ -22,7 +22,7 @@ mkdir -p "$TOOLS"
 put() { cp "$1" "$2.new" && mv "$2.new" "$2"; }
 n=0
 for f in "$G"/*.py "$G"/README.md; do put "$f" "$TOOLS/$(basename "$f")"; n=$((n+1)); done
-for f in dqtext.py fight.py dqlook.py; do put "$G/../dqk/$f" "$TOOLS/$f"; done	# UA's own copies (shared/dqk untouched)
+for f in dqtext.py fight.py dqlook.py dqrace.py; do put "$G/../dqk/$f" "$TOOLS/$f"; done	# UA's own copies (shared/dqk untouched)
 mkdir -p "$LAB"/runs "$LAB"/saves "$LAB"/notes "$LAB"/local "$LAB"/run
 put "$G/lab/env.sh" "$LAB/env.sh"; put "$G/lab/start.sh" "$LAB/start.sh"; put "$G/lab/README.md" "$LAB/README.md"
 if [ ! -d "$LAB/uaroot" ]; then
