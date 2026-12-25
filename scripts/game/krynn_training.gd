@@ -136,6 +136,7 @@ static func train(m: PartyMember, game_path: String, classes: Array[int], rng: R
 	m.raise_highest()
 	_thac0_saves(m, old_levels, game_path)
 	_thief_skills(m, game_path)
+	_class_mask(m, game_path)
 	# The hit points.
 	var dice: Array = cfg().get("hit_dice", [])
 	var hp := 0
@@ -345,6 +346,30 @@ static func _thief_skills(m: PartyMember, game_path: String) -> void:
 		if k < 5:
 			v += int(img[da + dex * 5 + k + 1])
 		m.raw[0x77 + k] = v & 0xFF
+
+
+## Death Knights' class mask after training (GAME.OVR 0x36705, the recompute's next step): the record's 0x6B is the sum
+## of class_bits_at (DS:0x728A by class: cleric 2, the second 32, fighter 8, paladin 64, ranger 128, mage 1, thief 4,
+## knight 16)
+## over the classes held, then every readied item no class held may use (ITEMS' class flags) and not cursed is unreadied.
+## DOSBox lab combat227: AXEL GREASE with a poked thief level, 8 to 12 (recAXEL1.bin); BAND AIDA 2 to 6 (recBAND1.bin).
+static func _class_mask(m: PartyMember, game_path: String) -> void:
+	var at := _hex("class_bits_at")
+	if at < 0:
+		return
+	var img := _img(game_path)
+	var mask := 0
+	for c in ClassTables.CLASS_COUNT:
+		if m.level_in(c) > 0:
+			mask += int(img[at + c])
+	m.class_flags = mask
+	m.raw[0xB0] = mask & 0xFF
+	var types := ItemTypes.load_file(game_path)
+	if types == null:
+		return
+	for it in m.items:
+		if it.readied and not it.cursed and (types.class_flags(it.type) & mask) == 0:
+			it.readied = false
 
 
 ## The Constitution's hit-point bonus for class `c`: con_bonus "fighters" (classes) take "fighter" ([lowest CON, bonus]
