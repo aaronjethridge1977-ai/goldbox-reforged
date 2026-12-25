@@ -1855,7 +1855,7 @@ hammer; `cast_outside` adds "<NAME> GAINS AN ITEM", shown as the other name line
 true, a second time false, at 16 items false). Curse is from its reconstruction (the same routine as the two seen).
 **In a fight** the line is Combat's (combat_spells.gd, combat.gd's round-end remake: the board's request).
 
-## 51. The Dungeon's secret word (66) and keys (64, 65); the staff of Oswulf's pieces (49, 50) (main chat 301, 2026-12-24)
+## 51. The Dungeon's secret word (66) and keys (64, 65); the staff of Oswulf's pieces (49, 50); level 9's canary (51) (main chat 301, 2026-12-24)
 
 Lab `data/c301/st301/` (`w66.txt`, `w66b.txt`, `ev66*.log`, `op/` the original's frames; `keys66.txt`, `ours66/`
 ours, `cmpdir.txt`). The original on olab (:91) by chat 285's `way66.sh` (save G to 66 at 0,7 W), then `ev52.py`
@@ -1889,6 +1889,13 @@ LEFT ... NO), then THE RING OF TYR WARMLY GLOWS AND A PIECE OF WOOD GLOWS IN ANS
 STAFF OF OSWULF., and with 0x4C84 239, ALL OF THE PIECES. A first try poked level 5's 1,1 (another storage room,
 0x8510: its treasure, no piece); the six other pieces' squares run the same two routines (0x9474, 0x9646) and
 were not walked.
+
+**Level 9's canary and tainted air** (ECL2.51 0x96D2, byte 32 at 15,6 from 14,6 E; `st301/c51.txt`, `keys51.txt`,
+`ours51/`): 13 frames, 10 equal. With a canary (item 54) in the party: YOUR CANARY CHURPS, THEN DIES. / WHAT DO YOU
+DO? STAY RUN; RUN: YOU RUN AWAY. and the party back one square (50,50 E). Without it (the canary destroyed): THE AIR
+SEEMS TO BE TAINTED IN THIS AREA. / YOU CANNOT BREATHE ..., then every member IS HIT FOR n POINTS OF DAMAGE., the same
+lines in the same order and pages; the three frames that differ show only the dice (the damage rolled and the HP
+left). STAY was not taken.
 
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
