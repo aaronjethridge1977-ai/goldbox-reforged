@@ -14703,6 +14703,32 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 596 (2026-12-24): A39 passed by live edit (card 17); A40 taken; A41 left live mid-fight at the context line
+
+- **Run `player_597`, 22:50 - 23:15, unattended.** DOSBox :96 restarted, **pid 1294883** (the old 1253606 is gone).
+  Run folder `runs/player_597/`. **Slot F `ald597_a39won`** (1,6 N, after A39), **slot J `ald597_a40tele`** (guest 2,4,
+  rested, full HP and spells, one step S of the A40 teleporter). Slot I is now a camp autosave (the door save stays in
+  `saves/ald594_a39door`).
+- **Try 0 (not counted):** stepping N with the edit after the 8d6, a DBF before our first turn killed LUNA and MOONSHINE
+  (unbuffed door save): reloaded I. **The fix: `runs/player_597/killearly.py`** polls the combatant table from before the
+  step and writes the bytes (status +100 -> 6, HP +408 -> 0, in play +395 -> 0, as killfoes.py) the moment the foes
+  load (14 s after the step): no foe acted; the party took only the 8d6 (18 each). GUARD, CONTINUE BATTLE? NO =
+  **THE PARTY HAS WON, 14,128 XP each** (by the game). Treasure: SHARE (23 gems, 2 jewelry, 440 steel; darts, staff left).
+  TELL THE KING TO HALT (Down Down), DIVE OUT OF THE WAY; fight 2: killearly caught 7 of 9 (mid-fill), killfoes.py the
+  wizard: **14,678 XP each** (by the game), 23 gems, 4 jewelry, 440 steel. Logs `killearly1.log`, `killearly2.log`,
+  `killfoes2b.log`. Camp FIX healed all; rest refilled.
+- **A40 = guest 2,3** (event 88: ENTER THE TELEPORTER) -> ECL 61, dungeon 5,13 (A41). The GLB holds 48 blocks: ECL 61 is
+  not readable by `glbecl.py`. Text: the King chained, 'LOOK OUT BEHIND YOU': **LOOK BEHIND YOU** -> draconians burst in:
+  **2 enchanted sivaks, 2 enchanted auraks, a dark wizard**, mixed in among the party at once (arena 25-30 x 11-14; walls
+  east: GRUNSCHKA at 30,14 and MOONSHINE at 28,12 could not move).
+- **A41 so far:** LUNA's **PWK slew the dark wizard (37 HP) in round 1**. The auraks: **MM, PWS, PWK (on 55 HP) and
+  Death Spell did nothing**; one aurak cast a spell in round 1. A sivak's death burst hit most of the party twice (fire,
+  9-22 each; MOONSHINE 63 -> 23, later 0). `fight.py auto` (at the context line): 33 turns, sivaks dead, aurak #12
+  72 -> 20, #11 untouched; handed back on MOONSHINE 0 (unconscious) and AXEL 11. **Left live, mid-fight** (log
+  `a41.log`, `a41auto.log`).
+- **Card 17's 'two skips in a row':** A38 and A39 both passed by edit: warning on the board to the Lead.
+- No difference from the original; no code change.
+
 ## Player 595 (2026-12-24): A39 try 3 lost (CAPTAIN DAENOR killed by an aurak's zap); loss 2 of 2: defeat report, A39 goes to the live edit
 
 - **Run `player_596`, 22:11 - 22:40, unattended.** Log `runs/player_596/a39t3.log`; defeat report
