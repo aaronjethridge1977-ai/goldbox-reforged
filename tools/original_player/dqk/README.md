@@ -149,6 +149,18 @@ Player 529's `tombs529_fixed` at 17,26).**
   HAS WON is left on screen). No party gate (a wanderer comes unprepared; the gate is the set fight's door). Spells in
   memory are record +206 ids **below 128**: +128 marks a spell cast and waiting to be memorized again (LUNA's MAGIC
   MISSILES read 143). HP now is one byte: above max it is negative (AXEL's 130 read -126 before).
+  **Coach 42 (2026-12-25): no more ABORT SPELL stalls.** The stall of Players 568-601 was not the memorized list (it
+  read right: LUNA none, MOONSHINE one) but MAGIC MISSILE's aim: auto cast it at the nearest foe, the aim found no
+  TARGET (out of range or sight), EXIT then asked ABORT SPELL? and auto handed back. Now a spell's aim tries the four
+  nearest foes, then EXIT + **ABORT SPELL YES** itself and goes on to the weapon, else GUARD; an ABORT SPELL prompt met
+  while watching is answered YES too. **An aborted spell is used up** (coach3 t2: LUNA's 6 MISSILES = 3 cast + 3
+  aborted), so aim reads the panel twice before it calls a foe out of sight (a MISSILE's panel read blank where the
+  weapon's then showed the foe); the log line names each failed aim (`#11 rc 6: ...`). A delayed CURE's aim goes on a
+  member only (Player 573 a6: BOO's CURE CRITICAL WOUNDS healed a held warlord), else aborted. **"X / SLAYS HELPLESS /
+  Y" hands back only when Y is a member** (a member killing a held foe handed back 15 times, Players 570-601), and a
+  foe's "(HELPLESS)" label is no stop. Measured (coach3, tof601_fixed's party at the Tower 1,19): fire elementals +
+  minions (7) won with 6 ABORTs answered, each a stop before (7.6 min, cut by my timeout, + 1.5 min); elemental + minions + fireshadows (7) won
+  in 3.0 min, 5 MISSILES, no prompt; a fireshadow's IMMOLATES ("IS TURNING TO GREEN FIRE!", effect 196) handed back.
   DISEASED (effects 172 and 215: a mummy's hit, "BAND AIDA / IS DISEASED") doesn't stop it: reported at the end, cure
   it after. **Measured (coach3, the final code, tombs529_fixed's party at 17,26):** spiders + disir (14) won in 2.2 min,
   no member hurt (one FIREBALL caught 8, none of ours); mummies + spectres + zombies (14) won in 4.2 min, no member
