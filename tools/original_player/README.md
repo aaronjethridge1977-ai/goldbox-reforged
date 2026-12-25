@@ -14703,6 +14703,31 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 603 (2026-12-25): down the shaft into level 1's ring; the draconians won by hand (fight 14, one try, nobody down)
+
+- **Run `player_604`, 02:18 - 02:50, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_604/`
+  (`b43.txt`, `b44.txt`: the fight ECLs with --pools).
+- **Level 2's arrival cell (10,12) opens W** (type-9 door; `dqw steps` reported BLOCKED on the door's first step, but a plain
+  Up key went through: check `dqw where` after a BLOCKED at a door). Its N wall is a fatal shaft ('THESE HOLES DROP
+  STRAIGHT OUT OF THE TOWER': event ids over 105 take 83F0): answer NO.
+- **The ring's shaft is event 101 at 14,13** (the post's 13,13 is the shaft square itself): face W into its type-7 wall,
+  JUMP? YES; 3-17 damage each (83C1); lands at L1 25,25. FIX after.
+- **Level 1's events are 0-based** in ECL 41's ON_GOTO at 9596: 27,27 = 17 the ports (9C7B, no precondition), 26,25 = 19
+  the hammering, **26,26 = 20 the draconians** (9F15, fight 14), 12,27 = 18 the arbalest, 24,27 = 26 (A32E). The arch S of
+  26,25 is the only way to 27,26 and 27,27: fight 14 comes before the ports.
+- **The fight table** (*code*): ECL 41 sets [019E] and NEW_ECL 64 = GLB block 43 (ids are block + 21; block 44 is id 65);
+  its foes are five (id, count) byte tables at AC9F/ACD2, AD05/AD38, AD6B/AD9E, ADD1/AE04, AE37/AE6A indexed by the fight
+  number; gnome warriors join if [00A4] > 0. Fight 14: sivak x3, bozak x2, aurak x2 (plain), enchanted kapak x3,
+  enchanted bozak x2 (PR 2.8). 16: black rogue x6, id 24 x4, ench. bozak x2, dark wizard x4, id 85 x1.
+- **Fight 14 by hand:** Resist Fire on all 7, Bless on 6, PfE, Minor Globes at the door. Two knots 6-10 squares off:
+  LUNA's and MOONSHINE's Fireballs killed 2 sivaks, 2 bozaks, a kapak, left both auraks low; Flame Strike, melee and MMs
+  did the rest; Dispel Magic on both enchanted bozaks before the blows (no recoil seen). **Auraks: 1st death leaves them
+  mad at 20 HP; the 2nd leaves them at 20 HP untouchable (hits for 0), then they blow up** on their neighbours: walk
+  everyone 2+ away (the field is a diagonal strip between lava; diagonal moves: Next/Prior keys) and GUARD. Nobody down;
+  money left. About 13 minutes.
+- Slots: F `tof604_shaft` (L2 14,13), G `tof604_dracdoor` (L1 26,25), **H `tof604_dracwon`** (L1 26,26 S, hurt).
+- No difference from the original; no code change.
+
 ## Player 602 (2026-12-25): up the flaming staircase to level 1; the gnomes' ladder to level 2
 
 - **Run `player_603`, 01:48 - 02:20, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_603/`.
