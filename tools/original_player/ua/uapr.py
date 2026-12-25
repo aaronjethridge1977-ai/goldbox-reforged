@@ -10,7 +10,7 @@
 What goes in (each side's rows are written to $UA_LAB/runs/<run>/pr/, party.json and one file a monster):
 - the party: each member who is OKAY with HP above 0 (the others are listed and left out): HP now, AC, THAC0 (the
   record's), attacks a round (name+75 / 2), damage dice (the record's +293 / +295 / +297: STR and weapon in), the
-  highest level, the spells in memory (cast ones not counted), in the front unless a magic-user only.
+  highest level, the spells in memory (cast ones not counted), in the front unless a magic-user only, the turning level.
 - a monster: HP (the record's, at the save's difficulty: byte 0x26, x (N + 1) / 4 as DQK until seen otherwise), AC,
   THAC0, attacks (+75 / 2 of +77 d +79 + 81, and a second form at +76 / +78 / +80 / +82 when set), level, class levels
   and spells. A class-built monster (AC 10 and 1D2 in the file: Sir Dutiocs, the road guards) fights with its items:
@@ -19,7 +19,8 @@ Coach 47: the specials go in (uamon's effect ids, the Gold Box numbering dqrace 
 save-or-die chance a hit), level drain (101, 102), breath (84 85 90 91 96), immunities and halving (weapons without a
 plus / under +2 / +3, fire, cold, electricity: dqmon's IMMUNE / HALF), the undead level (sleep, hold, charm do
 nothing). Flagged only, their damage not counted: a petrifying gaze or touch (58, 65), the ghoul's paralysis (224), the
-hell hound's breath (223). Not counted: TURN UNDEAD (UA's table not read: no cleric turns). The rating reads as dqrace's:
+hell hound's breath (223). TURN UNDEAD (Coach 47): dqrace's turning on UA's own table (CKIT.EXE, the same 13 x 11
+bytes as DQK.EXE's), a cleric at its level and a paladin at its level - 2 (the AD&D rule; not seen in a UA fight yet). The rating reads as dqrace's:
 (PR party / PR fight)^2: 1 a coin flip, 2 comfortable, 4+ a slam dunk.
 Settings: uacore.py (UA_ROOT, UA_LAB).
 """
@@ -38,6 +39,15 @@ UA_SEVERE = {58: 'petrifying gaze', 65: 'petrifying touch', 224: 'paralysing tou
 UA_LETHAL = {58, 65, 223}
 
 
+def turn_table():
+	"""UA's turning table from CKIT.EXE (Coach 47): 13 undead levels x 11 cleric columns, signed (the d20 needed, under
+	0 destroys, 99 never), found by its first row and checked by dqrace's shape test; the same bytes as DQK.EXE's."""
+	e = uasheet.exe(); at = e.find(bytes([99, 10, 7, 4, 1, 1, 0, 0, 255, 255, 255]))
+	if at < 0: return None
+	t = [[x - 256 if x > 127 else x for x in e[at + 11 * i:at + 11 * i + 11]] for i in range(13)]
+	return t if all(r[0] == 99 for r in t) and t[12][1] == 99 else None
+
+
 def party_rows(d):
 	sp = uasheet.spells(); out, left = [], []
 	for c in uasheet.members(d):
@@ -49,7 +59,8 @@ def party_rows(d):
 		b = c['dmg'][2]; b = b - 256 if b > 127 else b
 		out.append(dict(name=c['name'], hp=c['hp'], ac=c['ac'], thac0=c['thac0'], attacks=d[n + 75] / 2 or 1,
 			dice=[c['dmg'][0], c['dmg'][1], b], plus=0, level=max(c['lv'].values() or [c['level']]), cls=cls,
-			spells=[sp[x] for x in c['mem'] if x < 128 and x < len(sp)], saves=c['saves'], front=cls != 'mage', turn=0))
+			spells=[sp[x] for x in c['mem'] if x < 128 and x < len(sp)], saves=c['saves'], front=cls != 'mage',
+			turn=max(c['lv'].get('cleric', 0), c['lv'].get('paladin', 0) - 2, 0)))
 	return out, left
 
 
@@ -70,6 +81,7 @@ def main(a):
 	import dqrace
 	# UA's lethal and disabling specials dqrace's lists lack (flagged in its threats; their damage not counted):
 	for k, w in UA_SEVERE.items(): dqrace.SEVERE.setdefault(k, w)
+	dqrace._TT[:] = [turn_table()]	# UA's own table (CKIT.EXE), not DQK.EXE's
 	dqrace.LETHAL |= UA_LETHAL
 	opts, pos, i = [], [], 0
 	while i < len(a):
@@ -110,7 +122,8 @@ def main(a):
 		('; left out: ' + ', '.join(left)) if left else ''))
 	if allies: print('uapr: on the party\'s side (the event\'s friendly groups; not counted for us): ' + ', '.join(allies))
 	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
-	print('uapr: not counted: TURN UNDEAD (UA\'s table not read); stone (gaze, touch) and the hell hound\'s breath flagged only')
+	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) and the hell hound\'s breath flagged only' % (
+		'read' if dqrace._TT[0] else 'NOT FOUND: no turning counted'))
 	rc = dqrace.cmd_pr([pj] + margs + opts)
 	for m in rows:
 		le, di = dqrace.threats(m, 'lethal'), dqrace.threats(m, 'disable')
