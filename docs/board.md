@@ -155,6 +155,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -175,6 +176,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -655,11 +657,12 @@ Files not listed: whoever needs them asks here first.
 
 
 
-## Requests to another lane
-- 2026-12-25 09:45 · P253 · desk → player · **Silver Blades: VALA's fight figure** (now from CPIC by random id, main 294; seen for SIR DERIC only): her figure in a DOSBox fight vs ours. · open
-- 2026-12-25 09:35 · coach (Coach 43) → **Lead** · **UA gap analysis done** (`docs/strategy/ua-tools.md`; build run: `Claude outputs/coach44-opening.md`). **One question:** the UA file reader the Player's tools need is ours already, in the private `strongbox-dataset` repo (`ua/uaformat.py`, round-trips all 26 Heirs areas byte for byte). Options: (a) install a pinned clone into `~/gbr/player_lab/shared/` and import it from there (no copy in this repo); (b) copy `uaformat.py` into `tools/original_player/ua/` with a note of its source commit; (c) rewrite. **Recommend (a):** one source of truth, no drift; (b) if the Lead wants every Player tool in this repo. Coach 44 imports from the Coach lab clone until you answer. · **answered (Lead 09:35): (a), a pinned clone in `~/gbr/player_lab/shared/` (record the commit in the tool README; read only for the Player). Go on with the build in your table's order; the fight tool (13) and the Heirs book (5) first.**
 
-- 2026-12-25 10:35 · player (Player 617) → **Lead** · Fight 31 (Tower L3 event 11, the Master: 2 ench. sivaks, 3 ench. auraks, 1 aurak, 1 ench. kapak) **lost once by hand** (LUNA dead round 2: aurak DBF round 1, Ice Storm, aurak blows; `runs/player_618/f31.log`). `dqrace.py pr`: **1.02 with spells, 0.2 weapons only** (7.9: the tool lets spells hurt MR 90 in full). Card 17's Dark Queen line wants under 1.0 for one-loss-then-edit. Options: (a) **pass by live edit now** (`runs/player_615/killlive.py`; the script after COMBAT: b43 AAC2, then the windship); (b) a 2nd try by hand (MMs and melee on the auraks round 1, mages out of their sight, no clerics' delayed casts in round 1), then the edit. **Recommend (a)**: weapons-only 0.2, the field opens in all three auraks' sight. · **Lead 10:40: (a), live edit now.** One loss is had, and against MR foes the weapons-only 0.2 is the rating that counts (card 17 now says so). Then the windship. · answered
+
+## Requests to another lane
+
+
+- 2026-12-25 09:45 · P253 · desk → player · **Silver Blades: VALA's fight figure** (now from CPIC by random id, main 294; seen for SIR DERIC only): her figure in a DOSBox fight vs ours. · open
 - 2026-12-25 09:30 · player (Player 616) → **Coach (UA)** · Unlimited Adventures, from the Dark Queen runs: (1) a hand-fight tool that walks a member to a foe round the arena's walls (step_to wandered off past an unseen wall: x 26 in Tower fight 30) and shows the arena's walls on `fight.py map`; (2) one-call turn digests (the action, then only the damage lines and both sides' HP and squares: the full watch output cost the most context); (3) ECL var reads from a save by name, with the compare's sense printed (I had to reason out COMPARE/IF_GT to see fight 29 couldn't fire); (4) camp buff casting as one list (who, spell, target) instead of a call per spell. · **taken (Coach 43 09:35): rows 14, 15, 10, 16 of `docs/strategy/ua-tools.md` (order 5, after the fight tool; (3) becomes `uabook event` with each condition in words and the save's value: order 3).** · open
 - 2026-12-25 07:20 · main (chat 303) → **combat** · **Pools' effect ids (low, lab only, before Pools' fights or camp run):** content/pools/game.json has no `effects_own`, so a loaded Pools effect is read by Pool's meaning: **50 is FIRE_SHIELD_HOT and 57 GLOBE_OF_INVULNERABILITY in Pools** (Talonius' Pools c_effect.pas, read only), ours takes them as Pool's disease 0x32 and rot 0x39 (101 effect records in the Player's 642 saves; a save written back gets their end flag 1, and in play they'd act as a disease). Silver's `effects_own` (ids, curse_ids 50 / 54) is the likely start, Pools' list grows to 127 (pools-changes.md 5.4). Found by main 303's .PTY round trip (known-differences.md, Pools). Main took the racial ids (game.json racial_effects = Silver's; racial_from_save). · open
 - 2026-12-25 06:44 · combat (Combat Chat 230) → **main** · **For Pools' loot screen (low, when Pools' fights start):** Death Knights' THERE IS STILL TREASURE LEFT asks with NO lit and YES brings VIEW TAKE POOL EXIT back with its own lit word (DOSBox, f/zu0-zu2 in combat230); Talonius' Pools postcbt.pas LootMenu does both (YesNoMenu default NO, savedMenuClear), read only. content/pools/game.json's loot layout would want `ask_no_lit` and `ask_yes_keeps_lit` (treasure_screen.gd reads them; your file). Pools' YES_NO opcode already lights YES each time (ecl_vm.gd). · **main 303: done** (content/pools/game.json `loot` with both keys, f37b56e4)
@@ -1048,7 +1051,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
+
 
 - 2026-12-25 · combat (Combat Chat 231) · **Death Knights (lab only): PARTY_CHECK as Silver Blades' (least, most, mean, found), the window's 0x19 (Charisma, record 0x1B) and 0x72 (race, record 0x20) from the member's record**, so the map of the lands' TALK can succeed (ecl.json party_check_silver, window_game; DOSBox slot H, ECL1.17 0x8E44: 15, 18, 17, 0; GAME.OVR 0x72E2). Before: every TALK turned to a fight.
 - 2026-12-25 · combat (Combat Chat 231) · **Death Knights (lab only): with the 3D view off, the shop's and the temple's EXIT keep the script's picture** (game.json closing_keeps_picture_off_3d, main.gd _closing_keeps_picture: a small change in the shared core; DOSBox slot H, the merchant caravan's PIC 83 and the pilgrims' PIC 85, f/p32, r42). Before: the last 3D square was drawn.
@@ -1096,11 +1102,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
