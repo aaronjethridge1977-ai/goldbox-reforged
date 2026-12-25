@@ -14703,6 +14703,25 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 601 (2026-12-25): the giants' hall won by hand (fight 3, one try, nobody down)
+
+- **Run `player_602`, 00:56 - 01:46, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder `runs/player_602/`.
+- **Resting at 2,16 (lava floor) draws a wanderer every few hours** ('CREATURES OF FLAME ERUPT FROM THE LAVA': fire
+  elementals, minions, fireshadows; five fights, all won by `dqf auto`, 3,085-9,227 XP each). `local/restloop.sh N`:
+  FIX + REST, on a break auto (ABORT SPELL: y, GUARD; CONTINUE BATTLE: NO), leave the money, again; one clean rest after.
+  Fireshadows put effect id 196 on BOO (auto hands back; gone after FIX).
+- **BAND's 1st level holds RESIST COLD x7, no RESIST FIRE** (only SIR has one): the doorstep was Resist Cold on all 7
+  (lets Cone/Ice Storm land near ours), SIR's Resist Fire on BAND, Minor Globe on both mages, Prayer, Bless (single
+  target in camp: BOO's on SIR, SIR's three on AXEL, GRUNSCHKA, BAND).
+- **The hall (event 13, fight 3) by hand, one try, nobody down:** 2 ettins, 5 fire giants, 4 salamanders, 3 FIRE GNT
+  SHAMAN, 2 FIRE GNT MAGE, two knots (east in contact, west 6-9 away; a mage and a shaman close in round 1). MOONSHINE
+  PWK'd the shaman at 3; four Hold Monsters (4 targets each; a target out of sight doesn't count, pick another) held 7 of
+  16 (2 mages unaffected once, salamanders unaffected); each held foe died to one blow; MMs (24-32) finished the mages.
+  6,912 XP each; money only. About 12 minutes.
+- Then 9,20 and 5,20 (event 98) with no fight; no 'YOU ASCEND' text seen on arrival: **slot A `tof602_stairs`** (5,20 W:
+  the reload point); B `tof602_hallwon` (9,18), C `tof602_halldoor` (9,17), D `tof602_rested` (2,16).
+- No difference from the original; no code change.
+
 ## Player 600 (2026-12-25): a wandering fire fight; the tool room's giants won by hand (fight 41, one try, nobody down)
 
 - **Run `player_601`, 00:24 - 00:55, unattended.** DOSBox :96 **pid 1456841** (carried on). Run folder

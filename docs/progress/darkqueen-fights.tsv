@@ -109,3 +109,14 @@ time	run	game	kind	area	foes	pr	tries	result	minutes	mode	turns	note
 2026-12-25T00:32:02	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x1		1	prompt	0.3	auto	2	
 2026-12-25T00:33:28	player_601	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x1		1	won	1.3	auto	8	
 2026-12-25T00:54:07	player_601	darkqueen	set	tof_toolroom41		0	1	won	25.0	hand		
+2026-12-25T00:59:31	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x3, FIRESHADOW x3		1	handback	0.9	auto	6	
+2026-12-25T01:00:38	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x1, FIRESHADOW x3		1	prompt	1.0	auto	6	
+2026-12-25T01:00:40	player_602	darkqueen	wander	block 17	FIRESHADOW x3		1	prompt	0.0	auto	0	
+2026-12-25T01:02:24	player_602	darkqueen	wander	block 17	FIRESHADOW x3		1	won	1.6	auto	13	
+2026-12-25T01:06:56	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x5, FIRE MINION x2		1	won	3.7	auto	33	
+2026-12-25T01:13:34	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x3, FIRESHADOW x4		1	won	5.8	auto	45	
+2026-12-25T01:17:51	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x1, FIRE MINION x3, FIRESHADOW x3		1	handback	3.4	auto	27	
+2026-12-25T01:20:03	player_602	darkqueen	wander	block 17	FIRESHADOW x2		1	won	2.0	auto	18	
+2026-12-25T01:21:58	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x3, FIRESHADOW x4		1	handback	1.3	auto	9	
+2026-12-25T01:25:42	player_602	darkqueen	wander	block 17	FIRE ELEMENTAL x3, FIRESHADOW x3		1	won	3.7	auto	28	
+2026-12-25T01:44:08	player_602	darkqueen	set	tof-giants-hall			1	won	12.0	hand		
