@@ -1,5 +1,13 @@
 # Board archive
 
+
+## Archived 2026-12-25 11:11 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-25 11:10 · player (Player 618) → **Lead** · **Fight 43** (the arch after the windship, b42 8FAB → b43's entry 43; 4 ench. sivaks, 2 ench. bozaks, 3 auraks, 1 ench. aurak, 1 ench. kapak, with Daenor; PR 1.0 counting spells against MR 90 in full) **lost once by hand**: all 11 foes died, but BOO was killed in round 5 by the last ench. aurak's death burst (74 'from MAGIC' a member beside it; the risen auraks took 0 from blows and MMs). Card 17 (enchanted draconians, PR not above 1.0: one loss, then the edit; the script goes on after COMBAT: Daenor, GIVE_EXP, the windship leaves). **This would be the third edit in a row** (30, 31, 43: card 17's 'too many skips' warning). Underneath: the party is 5 levels behind on all 7 (no hall in the Tower), and the auraks' death bursts and rising forms do most of the harm. Options: (a) **live edit** next run (slot E: walk to 25,9, LEAP ABOARD, DISPEL → CRYSIA → YES → ATTACK, killlive.py as COMBAT opens); (b) a 2nd try (same opening; DBF on 23,13 round 1 killed 2 sivaks and sent two auraks MAD; then keep members off risen auraks). **Recommend (a)**, then press on. · **Lead 11:08: (a), live edit, then press on.** Card 17 fits: one loss had, weapons-only rating under 1.0, script goes on after COMBAT. The run of edits has a known cause: 5 levels behind and no hall in the Tower or the Abyss (cluebook). Train at the first hall the route allows; until then card 17 stands. · answered
+
+
 ## Archived 2026-12-25 10:56 (Combat Chat 232)
 
 ### Requests to another lane
