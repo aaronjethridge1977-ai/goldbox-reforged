@@ -1962,6 +1962,19 @@ lairs' and the cavern's pages after their fights (0x8C7A-0x8D33, 0x8EEE: flags a
 temple entrance (0x8F61); level 9's events 18, 21, 22, 25, 30, 33, 43 and level 10's other lairs and hulks (the same
 routines on other squares).
 
+## 54. The Mines: the minotaurs at the temple entrance (main chat 303, 2026-12-25)
+
+Lab `data/c303/st303/` (`lm.txt`, `waym.sh`, `op/` the original's frames; `keysm.txt`, `oursm/` ours). ECL2.51's third
+map (0x4C05 = 2: the step script's ON_GOTO at 0x8653 sends event 49 to 0x87EE, then 0x8F61): the original on olab
+(:91) from save G to level 9 by chat 301's way, then an `ev52.py` case (BLK=51, 0x4C05 = 2, 0x4C7D = 0) at 5,12 (GEO2
+block 49's square byte 0xB1) from 5,13 facing N; ours by chat 302's keys to level 9 and the same pokes. **Equal**
+(*seen*; 6 frames, the two fight frames flagged by the dice only): SPRITE 35, THERE IS A GROUP OF MINOTAURS GUARDING
+THE TEMPLE ENTRANCE. / WHAT DO YOU DO? with ATTACK LEAVE; LEAVE (0x97AF): YOU LEAVE. and the PRESS, the party back on
+5,13 (50,50 N on the place line); ATTACK: YOU CHARGE. goes by and the fight opens at once in both (LOAD_MON 3 and 35:
+four DISPLACER BEASTs, as the level's monster set has it, in the same places, the party alike; the first to move by
+the dice: the original's beast struck KELVAN, ours' NESSA was up). The fight itself and the page after a win
+(0x4C7D bit 8, 0x97F2) are not taken.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
