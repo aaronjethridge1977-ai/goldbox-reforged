@@ -1907,6 +1907,25 @@ arrival or load and a script's move, sky or colour write, cleared by the refresh
 pending). After: `ours51sf/` st4 shows the line (rows 14-15: the wrap beside our automap), `ours51f/` c33e4 still
 blank.
 
+## 52. Random treasure: a TREASURE of 128 + n gave nothing in ours (P252; main chat 302, 2026-12-25)
+
+Jeremy's report (P252, through the desk): the weeping image's trap in the Dungeon (ECL2.65, 2,12; the event at
+0x84DE, TREASURE 0, 0, 0, 0, 0, 0, 0, 130 at 0x861D, then COMBAT with no monsters) gave nothing. **Cause:** ours'
+random treasure (scripts/game/treasure_maker.gd) had Pool's and Curse's rules only, and Silver's game.json named no
+specials' table, so the maker was off and every 128 + n list (docs/gear-maps.md "Where": 31 TREASUREs, the Mines',
+the Dungeon's, the drider base's, the castle's) made no item. **Fixed:** the rules silverblades (Talonius' Silver
+Blades EclTreasure and GenerateRandomItem, read only, our code; gear-maps.md "The rule"), with the original's own
+tables read from START.EXE's unpacked image (game.json start_exe creation: specials 0xE848, entry 1's words 95 94 53
+1 400 3 99 0 at 0xE84A; scroll_cleric 0x1362D, rows of 10; scroll_mage 0x1367D, rows of 11; each found once in the
+image). A headless run of 30,000 items (lab `data/c302/st302/t.gd`, `items30k.txt`): every kind of the rule,
+the javelin of lightning 37 in 189 javelins, bracers AC 6 at 6000, the wand at 5500 (its bytes 60-61: 30, 65).
+**DOSBox** (olab :91, `st302/way65w.sh`: save G to 64, the stairs at 12,0 to 65 (`s65.txt`), then `w65.txt` from
+1,12 facing E one step to 2,12): the image's pages, GARRET finds the trap, WHO WILL DISARM THE TRAP?, the disarm
+fails (the ceiling's damage), EVIL LAUGHTER..., then VIEW TAKE POOL EXIT; TAKE lists **BROAD SWORD, HAMMER**
+(`op/wt1.png`). Ours (`keys65w.txt`, `ours65w/`): the same pages to VIEW TAKE POOL EXIT; TAKE lists POTION, 20
+DARTS (`wt1.png`): **equal but the dice** (*seen*). Before, ours' treasure page had nothing to take. Game state;
+main path (Jeremy's Dungeon).
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
