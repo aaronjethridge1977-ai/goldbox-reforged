@@ -47,6 +47,7 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
   fight.py do KEY... [watch's options]
                                 press the keys (keys.py names: g = GUARD, b = BANDAGE, d = DELAY ...), then watch
   fight.py auto [--quick] [--fb N] [--heal F] [--stop F] [--max S] [--log FILE] [--area TEXT] [--no-record] [--keep]
+                [--walk-mages] [--kind set]
                                 a wandering fight to its end with no model turns (Coach 41; card 19): fighters on the
                                 nearest foe (walking in round walls met), mages FIREBALL on N (3) foes clear of the
                                 party else MAGIC MISSILE (in memory, on one of the 4 nearest foes it can aim at, else
@@ -56,6 +57,9 @@ running game's memory (DOSBox's emulated RAM, through /proc/PID/mem) and the scr
                                 or STALLED, 4 timeout (--max, 1200 s), 2 not in a fight. --quick: the game's QUICK for
                                 every member, SPACE back at the stop line. Writes a line to fights.tsv (dqfights.py).
                                 No party gate (a wanderer comes unprepared). README "Fewer random fights".
+                                --walk-mages: a mage with FIREBALL or MAGIC MISSILE and no foe in range or sight walks
+                                toward the nearest foe and stops 3 squares short (Player 627; Coach 49: not yet tried
+                                in a fight). --kind set: fights.tsv's kind for a set fight (default wander).
   THE PARTY GATE: aim, cast, use and do first run dqsheet's gate (exit 7 and the open lines while the party
   leaves strength unused: dqsheet.py fix / ready / waive; tools/original_player/README.md, "The party gate").
   Exit 7 from the gate prints PARTY GATE first; cast's and use's own exit 7 (not in the list) don't.
@@ -438,6 +442,9 @@ def cmd_cast(m, a):
 	print('cast: %s' % row)
 	keys('c', 'wait=1.0')
 	t, bar = screen()
+	for _ in range(8):	# a slow aim: METEOR SWARM's comes ~1.5 s after CAST (Player 626: MOONSHINE's was lost)
+		if 'SPELL:' in bar or 'AIM' in bar.split()[:1]: break
+		time.sleep(0.25); t, bar = screen()
 	print('bar: %s' % bar)
 	if 'SPELL:' in bar and ('NEXT' in bar or 'MANUAL' in bar):
 		if rest and not rest[0].startswith('--'): return cmd_aim(m, rest)
@@ -725,11 +732,12 @@ def path_step(grid, start, goal_sqs):
 	return None
 
 
-def step_to(m, me, foe, n=12):
+def step_to(m, me, foe, n=12, stop=1):
 	"""Walk me toward foe by a shortest path round combatants and the walls met so far (a refused step marks its square:
 	Coach 41, coach3, a shambling mound behind walls). Once a step is taken the bar is MOVE/ATTACK and the attack is a
 	move into the foe's square (coach3: AXEL's Left into a disir hit twice), as player_lab/dq/local/stepto.py (Player
-	525) does. 'adjacent' (no step taken: aim), 'attacked', 'spent' or 'stuck'."""
+	525) does. 'adjacent' (no step taken: aim), 'attacked', 'spent' or 'stuck'. STOP > 1 (a mage walking into spell
+	range, Player 627): stop that far from the foe, no attack: 'near' (no step needed: 'adjacent')."""
 	moved = False
 	for i in range(n + 1):
 		cs = combatants(m); cur = next((w for w in cs if w.id == me.id), None)
@@ -739,6 +747,7 @@ def step_to(m, me, foe, n=12):
 		if not cur or not f: return 'stuck'
 		tx, ty = min(f.squares(), key=lambda s: dist((cur.x, cur.y), s))
 		dx = (tx > cur.x) - (tx < cur.x); dy = (ty > cur.y) - (ty < cur.y)
+		if stop > 1 and dist((cur.x, cur.y), (tx, ty)) <= stop: return 'near' if moved else 'adjacent'
 		if dist((cur.x, cur.y), (tx, ty)) <= 1:
 			if not moved: return 'adjacent'
 			keys(KDIR[(dx, dy)], 'wait=0.5'); return 'attacked'
@@ -749,6 +758,10 @@ def step_to(m, me, foe, n=12):
 		if w2 and (w2.x, w2.y) == (cur.x, cur.y):	# refused: a wall (CAN'T GO THERE)
 			BLOCKED.add((cur.x + d[0], cur.y + d[1])); moved = 'MOVE/ATTACK' in screen()[1]
 	return 'stuck'
+
+
+MAGE_NEAR = 3	# a mage walking into spell range stops this many squares from the nearest foe
+WALK_MAGES = [False]	# auto --walk-mages (Player 627; Coach 49: not yet tried in a fight)
 
 
 def auto_turn(m, me, pend, fb, heal):
@@ -785,7 +798,15 @@ def auto_turn(m, me, pend, fb, heal):
 			why = 'MAGIC MISSILE: no foe in range or sight (aborted; %s)' % ' ;; '.join(AIMLOG)
 		r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])	# a sling, a staff, a dagger in reach
 		if r == 0: return '%s: attacks #%d %s' % (why, foe.id, foe.name), 0
-		back_to_menu(); end_turn(); return 'GUARD (%s; no foe in weapon reach)' % why, 0
+		back_to_menu()
+		if WALK_MAGES[0] and ('FIREBALL' in mem or 'MAGIC MISSILE' in mem) and reach(me, foe) > MAGE_NEAR:	# walk into range (Player 627:
+			st = step_to(m, me, foe, stop=MAGE_NEAR)	# STRANILLA stood at the start square all the Dutiocs fight)
+			if st in ('near', 'spent', 'stuck'):
+				if 'MOVE/ATTACK' in screen()[1]: keys('d', 'wait=0.6')	# DONE: end the move where it got
+				a2 = actor(m)	# DQK's DONE ends the turn; UA's returns to the member's menu (Coach 46): end it there
+				if a2 and a2.id == me.id and 'MOVE/ATTACK' not in screen()[1]: end_turn()
+				return '%s: moved toward #%d %s (%s; stops %d short)' % (why, foe.id, foe.name, st, MAGE_NEAR), 0
+		end_turn(); return 'GUARD (%s; no foe in weapon reach)' % why, 0
 	r, o = quiet(cmd_aim, m, ['#%d' % foe.id, '--no-watch'])
 	if r == 0: return 'attacks #%d %s' % (foe.id, foe.name), 0
 	back_to_menu()
@@ -877,6 +898,7 @@ def cmd_auto(m, a):
 	opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
 	maxs = opt('--max', 1200.0); fb = opt('--fb', 3); heal = opt('--heal', 1 / 3); stop = opt('--stop', 1 / 4)
 	logf = opt('--log', ''); quick = '--quick' in a; area = opt('--area', os.environ.get('DQ_AREA', ''))
+	WALK_MAGES[0] = '--walk-mages' in a; kind = opt('--kind', 'wander')	# fights.tsv's kind: 'set' for a set fight (Player 627)
 	t0 = time.time(); pend = {}; turns = 0; result = None
 	cs = combatants(m)
 	down0 = {w.id for w in cs if w.side == PARTY_SIDE and (w.status != 0 or w.hp < w.hpmax * stop)}
@@ -995,7 +1017,7 @@ def cmd_auto(m, a):
 		'  '.join('%s %d/%d%s' % (w.name.split()[0], w.hp, w.hpmax, '' if w.status == 0 else ' ' + w.st()) for w in ps)))
 	if '--no-record' not in a:
 		import dqfights
-		dqfights.add('wander', area or 'block %s' % _block(m), foes=foes0, result=result, minutes=mins,
+		dqfights.add(kind, area or 'block %s' % _block(m), foes=foes0, result=result, minutes=mins,
 			mode='quick' if quick else 'auto', turns=turns)
 	return code
 
