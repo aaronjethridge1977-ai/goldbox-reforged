@@ -671,8 +671,8 @@ exit the original's list stays as DAMAGE drew it (DURFEY lit, f/g34, and after a
 LOIN again (VIEW, f/g51: Pools' EXIT restores the LOAD_CHAR'd member); ours lights SIR LOIN at once. After the tunnel's
 NEW_ECL 17 the map's party mark stands a row up (y 75) until Esc's redraw puts it at the tower (y 83, f/p50, p60);
 ours keeps y 75. The random undead fight's first page (0x8B7B START [7F7A], 2, ...) not met in ours (quieted).
-**Next on the path:** the map of the lands from H (the tower behind; Vingaard's pages after the hiding man; the dragons'
-branch), a .PTY writer, LOAD_WALLS' slots 1-3.
+**Next on the path:** the dragon pit's cave (ECL2.50) from 12,4 on: the rope bridge, SPARK, SIR KARL, the death dragon
+(Combat 231 compared its first pages); the kuo-toan ship (ECL2.65); a .PTY writer; LOAD_WALLS' slots 1-3.
 
 **The map of the lands after the tunnel (Combat 222, lab combat222; the original on :90):** from H, MOVE and four
 Rights and three Ups: pixel-equal step by step (f/b0-c1) until ours met a random A DRAGON PATROL SWOOPS DOWN (c2: the
@@ -684,6 +684,47 @@ ResolveMovement then takes MovePartyWilderness's step; E leaves with none. **The
 the Esc step went north, refused. Built: overland_walk escape_steps, heading_is_facing (main.gd _move_menu_key,
 _sync_position_to_vm, _kov_step: a map arrow turns the party too); ours' p60 now pixel-equal. So the "mark a row up"
 of Combat 221 was this step, not a stale mark.
+
+**The map of the lands' encounters and places (Combat 231, lab combat231; the original on :90 from slot H, ours on
+combat221's dkgameI, whose H is the original's):** the dice reached by pinning: in the original the loaded ECL1.17 sits at
+linear 0x49F00 (bank 0x7C00 at 0x49900), and opin.py turns a RANDOM into a WRITE_MEM of the wanted value; ours takes the
+same pins (srcR, HEAD + lab keys rnd= and code=). The encounter roll (0x8B20) comes when the step count [4C39] is 4 or more
+and the die is under 20; 0x8B4C's 5 is the undead and 6 the friendly branch, which by day goes to the undead unless the
+party are heroes ([4CD0]; patched 0x8FBC to reach it); the region tables are picked by [4C38] from 0 (both games). The
+night is an hour over 14 ([4BC9]). **Compared, pixel-equal:** THERE IS A PARTY OF HUMANS IN THE DISTANCE., MONSTERS,
+DRAGONS (at night), ATTACK FLEE TALK WAIT; FLEE's YOU ESCAPE! and YOU TRY TO FLEE, BUT YOU CANNOT ESCAPE THEM. (escape when
+the roll is at least 20 x the difficulty); TALK's YOU TALK TO THEM. / THEY PASS BY AND LEAVE YOU ALONE., the 1000 XP and
+ONE RELATES A STORY, 'SOME CRAZY DWARF ... (f/e0-e5); THEY DON'T UNDERSTAND YOU. (monsters); WAIT's YOU WAIT AND WATCH.;
+YOU STUMBLE INTO A GROUP OF MONSTERS.; the friendly five: A WANDERING CARAVAN OF PEOPLE PASS BY., the merchant caravan
+(DO YOU ACCEPT? NO; YES: THEY SET UP A TEMPORARY STOCKADE., the shop BUY VIEW POOL APPRAISE EXIT, THE MERCHANTS
+DISMANTLE THE WALLS.), the aged adventurers' training (the hall, BEGIN ADVENTURING, THEY COLLECT THEIR THINGS AND MOVE
+ON.), the pilgrims (the temple HEAL VIEW POOL APPRAISE EXIT, THEY BLESS YOU AND MOVE ON.), the camp (THE PARTY MAKES CAMP,
+REST); THE MOUNTAINS ARE TOO HIGH!!!, YOU DON'T HAVE A BOAT!!!, A DRAGON PATROL SWOOPS DOWN AND ATTACKS. (x 9 or less, y 6
+or less, [4C7C] not 255) and its leadership page; thirteen places' pages with DO YOU ENTER? NO (the cave, Dargaard Keep,
+Quazle, the Cerberus graveyard, Cerberus, the strange town, Throtl Keep, Cekos, Turef, the beached ship's two pages, the
+farming village, the strange house, the faeries' two pages and their YES NO); the kuo-toans' two pages and the ship's first
+(ECL2.65, YOU ARE LED TO A TINY CELL). Ours differs only by its QoL mini-map, and where the party was poked onto a square the
+original keeps the old mark drawn (my pokes). **Two differences, fixed:** (1) **TALK always became a fight in ours:** ECL1.17
+0x8E44 PARTY_CHECK [7C19] (Charisma) writes the least, the most, the mean and a found flag, Silver Blades' routine (its
+outputs moved to 0x7F83-6 in memory: 15, 18, 17, 0 for DURFEY's 15 and six 18s; unmoved, [7F82] 54 = 3 x 18, a second run),
+and the talk succeeds when RANDOM 99 is over 105 - 3 x the most; ours ran Pool's two-key PARTY_CHECK, wrote nothing and
+attacked. GAME.OVR 0x72E2, DKK's window read: 0x14-0x1A are the current abilities at record 0x11 + 2 x (off - 0x14), so 0x19
+is record 0x1B; 0x72 the race (record 0x20; ECL2.66, 3.99: code only). ecl.json party_check_silver, window_game. (2) **The
+shop's and temple's EXIT drew the last 3D square** where the original keeps the script's picture (PIC 83, PIC 85) under
+THE MERCHANTS DISMANTLE THE WALLS. / THEY BLESS YOU AND MOVE ON. until PICTURE 112 (f/p32, r42; Talonius' Pools
+ShopMainMenu and EclCombat, read only: no redraw out of a dungeon): game.json closing_keeps_picture_off_3d. **Not compared:**
+the fights' openings (the field's scenery and the first member by the dice, as before), MONSTERS DISTURB YOUR REST and the
+other rest pages (a flash before the fight), YOU HIDE UNDER SOME ROCKS (a fled patrol fight), DAVE'S CHALLENGE (no square).
+
+**The dragon pit's cave (ECL2.50; Combat 231, lab combat231; entered from H at the map's 5,2, [4C7C] poked to 1, the
+flag Sebas sets):** YOU HAVE ENTERED A MUSTY CAVE. at 15,8 W; a walk of 12 steps through a door to 13,2; YOU LOCATE THE
+DOOR IN THE WEST WALL DESCRIBED BY SEBAS. and Maya's 'I THINK I NOTED ANOTHER WAY INSIDE...' (PIC 96); 10,2's THE DOOR
+OPENS UP INTO THE CRUMBLING REMAINS...; 11,0's WIGHTS ARE STALKING ... and the fight (won: the original by Alt-X, ours by
+autowin), THE PARTY HAS WON. EACH CHARACTER RECEIVES 737, then 'THIS WAS SIR BREGEN ...' (PIC 74); 10,4's vestments, 8,3's
+skeletons, 9,5's THE DREAD WOLF WALKS OUT OF THIN AIR. and AS THE WOLF DISAPPEARS ..., its fight and won page: all equal but
+ours' mini-map. Not compared: the clock after a fight (the original's Alt-X came a round in: 14:01 against ours' 13:59).
+Left in the cave: the rope bridge and precipice (12,4; 4C7F), the altar's treasure (9,7), the huge shapes (random 15%),
+SPARK the red dragon (1,4, 2,6), the courtyard, SIR KARL, Maya's fall and the death dragon, the lair.
 
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
 0x8DE0 LOAD_CHAR DURFEY, DAMAGE 160, 8, 6, 0, 128 (DURFEY lit), ..., 0x8E1E CLEAR_TEXT_EXIT: the original keeps DURFEY
