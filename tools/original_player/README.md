@@ -14703,6 +14703,29 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 588 (2026-12-24): A2 try 2: thieflords won cleanly, the draconians stopped mid-fight (SIR 14, LUNA 13); reload C
+
+- **Run `player_589`, 18:38 - 19:05, unattended; wrapped at the context line.** DOSBox :96 **pid 602595** (`./start.sh C`)
+  at **18,7 S (GEO 16)**, full HP and spells, Daenor in. **Slot C = `ald589_ready`** (the same point as 588's, plus the
+  gear moves below). D `over587_lava`, B `baior587_rested`.
+- **Gear (*seen*):** BOO READY WAND (ICE STORM) -> **WRONG CLASS** (a cleric). LUNA's RED MU SCROLL 2 SPELLS -> GRUNSCHKA
+  (AXEL was full at 16), BOO's wand -> LUNA; LUNA READY it -> **YOUR HANDS ARE FULL!** (two wands readied: Fireballs,
+  Paralyzation): carried unreadied. Gate waivers logged. BAND has his own MACE OF DISRUPTION (readied); BOO has a second.
+- **The audience fires at 18,8 (event 97) going S**, not at 18,6/18,7 (18,6 and 18,3 tried: nothing). Same talk.
+- **Part 1 won in 4 rounds, nobody below 78:** LUNA Fireball 27,16 (went off at once this time: 13 caught), MOONSHINE's
+  CAST gone after a sling hit (the bar drops CAST for a member hurt this round): NECKLACE at 30,15 = 2-5 a missile (weak);
+  LUNA Fireball 28,16 killed 7; fighters and MMs finished. BOO's Prayer and Bless (BOO's reaches all but SIR) carried
+  into part 2. GRUNSCHKA can't step E from 27,11 (the diagonal wall). 375 steel taken.
+- **Part 2 (fresh planner's plan `runs/player_589/a2p2plan.md`):** all seven are ENCHANTED. MOONSHINE's Fireball at
+  32,18 hurt 2 of 7 (the rest unhurt); the **aurak reached BAND (29,13) in its first move**. LUNA's Wand of Fireballs: a
+  bozak's area spell (electricity 13-16 each) hit most of the party; the **enchanted sivak's death blast** (killed by
+  GRUNSCHKA at 26,13) hit the whole party, mages 2 squares off too: LUNA 37 -> 13, SIR 98 -> 47 (then 14). After an area hit
+  **no one hurt that round has CAST**. LUNA's MM on the aurak did nothing. Aurak at 20 (before its 1st death), sivak 63,
+  bozaks 54 and 29 left: stopped at the context line, reloaded C (`dqfl`: try 2 lost).
+- **Next try:** **spread the party before the knot arrives** (the blasts reach members 2 squares off); kill the enchanted sivaks with **MMs from range only** (no member within 2); heal early (both
+  clerics' casting goes as soon as an area spell lands: cast cures before the knot closes). Hold Monsters/Death Spell untried.
+  No difference from the original; no code change.
+
 ## Player 587 (2026-12-24): Daenor joins; A2 part 1 won, part 2 lost (AXEL killed by the aurak's blast); reload C
 
 - **Run `player_588`, 17:56 - 18:40, unattended; wrapped at the context line.** DOSBox :96 **pid 504142** (restarted by
