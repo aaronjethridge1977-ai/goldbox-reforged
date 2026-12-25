@@ -14703,6 +14703,28 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 607 (2026-12-25): T20 won, the wizards at L2 4,8 (fight 24), try 2, nobody dead
+
+- **Run `player_608`, 04:26 - 04:52, unattended.** DOSBox :96 **pid 2318565** (2211419 replaced on the reload). Run
+  folder `runs/player_608/` (plan and both tries `plan_f24.md`; logs `f24.log`, `f24auto.log`; turn helper `t.sh`).
+- **Doorstep at L2 4,9** (camp): Resist Fire on BAND (SIR's only one; the clerics' 2nd-level slots are full, so no more
+  without casting them off), Fire Shield (COLD) on LUNA and MOONSHINE, Globe on MOONSHINE, Resist Cold on all 7 (BAND),
+  Prayer. Slot **F `tof608_f24door`**. The gate's three spent-slot lines waived. **Unused before the fight:** MOONSHINE
+  had 6 empty 1st-level slots, LUNA empty 3rd-5th: memorize them at the next rest.
+- **Fight 24's start ('ENCIRCLE YOU', the same both tries):** party in a row 24-30,13, gnomes row 14; wizards #10 at
+  27,12 (beside SIR/BAND), #9 at 20,12, #8 at 34,13; worms 2x2 at 25,11, 21,13, 35,13, 35,11. Dark wizard (dqmon 50):
+  shield, mirror images, protection from missiles, both fire shields, iron skin, Globe, mind blank (blows take images
+  and hit back 24-30 a blow).
+- **Power Word Kill slays a dark wizard** (LUNA on #10, MOONSHINE on #8, both tries); out of reach at range 5. **Power
+  Word Stun reached #9 at range 5: STUNNED** (try 2). **The mages' Fire Shield (cold) took nothing from three DBFs**;
+  unresisted members took 48 (96 on a failed save), Resist Fire 24, BOO's ring 28.
+- **Try 1 lost:** #9 lived two rounds; his second DBF killed SIR (76 -> 0). **Try 2 won:** the same Power Words; #9's
+  DBF put SIR at 0 DYING (BOO BANDAGE), BOO Heal self, LUNA PWS #9; the worms and the stunned #9 by `fight.py auto`
+  (at the context line; it hands back on a member low): **won, 7,558 XP each**; treasure junk (darts, staves), money
+  shared. 'THE GNOMES WITH YOU SIP HEALING POTIONS'. **Slot G `tof608_f24won`** (L2 4,8 N; SIR 0 HP unconscious).
+- [00A8] bit 8 not yet checked (next run: an event-6 square should read 'THE REMAINS OF BLACK MAGES').
+- No difference from the original; no code change.
+
 ## Player 606 (2026-12-25): back up to level 2 by stair 91 (the gnomes' ladder is single-use); level 2's wizard fights read
 
 - **Run `player_607`, 04:10 - 04:25, unattended.** DOSBox :96 **pid 2211419** (carried on). FIX at 13,20 (`--unsafe`,
