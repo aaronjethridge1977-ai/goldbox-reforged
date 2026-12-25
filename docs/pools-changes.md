@@ -1127,3 +1127,24 @@ until Pools' fights run.
   the walking screen the same (`boot.txt`), and in memory bank 0 (1,024 bytes), the square and all six records (510
   bytes each, from DS:0x9CF2's list) byte-equal; the original works the combat cache out again at its load, so
   ours' zeroed dice don't reach it. Second look: `p168u_overland_71` (the area map, 3D flag 0): the same, all equal.
+
+**7.7 The LOAD and the first area (main chat 304; lab only, `GBR_GAME=pools`).**
+- **main.gd's LOAD of a Pools save** (`load_original_save`, layout `byte_bank`; Talonius' Pools saveload.pas LoadGame and
+  eclvm.pas GameLoop, read only): one data set (ECL1, GEO1, WALLDEF1), so no set byte; the members from the names at
+  0x40C; bank 0 through `OriginalSave.bank_from_pty` (every byte into the byte bank, each routed cell into its engine
+  home, the square from 0x400); **the block is bank 0's 0x16** (areaScriptId, now routed to the engine's CURRENT_BLOCK
+  0x49F2: 0 is the start script 16, as GameLoop's default; NEW ECL writes the block left there and the new block's init
+  its own, as Silver's 0x4BF2) and **the 3D map bank 0's 0x13** (mapId, routed to AREA_MAP_ID 0x49C5: LOAD FILES 0x21
+  writes it, below 0x7F in a 3D area; LoadGame's Load3DMap reads it); the 3D view from 0x22 (VIEW_3D); then the block's
+  init runs through (game.json save `load_init_waits`, GameLoop's CallEclScript(vmRun[5])). ECL1.16's init opens with
+  COMPARE [0016], 16 / IF_EQ EXIT: a save in block 16 must find 16 there.
+- **Checked against the original** (pdlab, main 303's boots of the Player's saves, `data/c303/pd303/<save>/A/mem.txt`:
+  bank 0 in memory once the walking menu is up; ours headless, lab `data/c304/t304a`, key `bank`, bank 0 as a save
+  would write it after the load's init): **`p231_inn3`** (3D, block 64, map 64, 12,11 E): 1,024 of 1,024 bytes equal,
+  the save's bank unchanged in both; **`p168u_overland_71`** (the area map, block 17, map 32, 0,1 W): 1,024 of 1,024
+  equal, and the init's two writes (0x2B / 0x2C, the rest period and chance) made by both.
+- **PRINT's colour** (ecl.json rules `print_colour` 0x0039; Talonius' Pools eclvm.pas EclPrint, read only): PRINT and
+  PRINT_CLEAR draw in bank 0's 0x39, 10 when 0 or over 15 (Silver always 10). ECL1 writes 14 (a speaker's words) 778
+  times and 0 698 times. Ours: the colour of the PRINT that began the box (`EclVM.text_colour`, GameScreen
+  `message_colour`); a PRINT appended in another colour keeps the box's (known-differences.md). p231_inn3 holds 14 at
+  0x39, so ECL1.16's DRAGONS DESCEND, entered from it, draws yellow.

@@ -520,6 +520,8 @@ func frame_main(view_frame: bool = true, overland: bool = false) -> void:
 ## (an event picture there sits in the usual framed view).
 ## The walking screen's row-24 menu starts here (main sets it per menu: Curse's PARLAY has a one-space prompt).
 var menu_col := 0
+## The message box's colour (main sets it: Pools' PRINT colour, bank 0's 0x39; main chat 304).
+var message_colour := GREEN
 
 
 func draw_walk(view: Image, party: Array, selected: int, place: String, lines: PackedStringArray,
@@ -552,7 +554,7 @@ func draw_walk(view: Image, party: Array, selected: int, place: String, lines: P
 		place = place.left(cut)
 		text(29 - time.length(), 14, time, GREEN)
 	text(17, 15, place, GREEN)
-	text_box(lines, GREEN, white_line)
+	text_box(lines, message_colour, white_line)
 	if not menu.is_empty():
 		menu_line(24, menu, menu_col, menu_selected)
 	if "ENCAMP" in menu:

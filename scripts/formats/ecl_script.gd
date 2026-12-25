@@ -183,6 +183,12 @@ static func rule(name: String) -> bool:
 	return bool(_rules.get(name, false))
 
 
+## A rule's value (ecl.json "rules"), `default` when the game has none.
+static func rule_value(name: String, default: Variant = null) -> Variant:
+	_load_game()
+	return _rules.get(name, default)
+
+
 ## The game-record byte a script's read of the character window's `off` gives (ecl.json window_game; Champions, main
 ## chat 269), -1 when the window has no such entry.
 static func window_game(off: int) -> int:
