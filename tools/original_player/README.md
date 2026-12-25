@@ -14703,6 +14703,30 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 626 (2026-12-25): the last fight (try 1 lost, live edit); THE END
+
+- **Run `player_627`, 13:39 - 14:30, unattended.** DOSBox :96 **pid 3796341** (`start.sh H` restarted it). Run folder
+  `runs/player_627/` (`plan_final.md`, `final.log` every screen, `f1.log` the false start, `f2.log` try 1, `f3.log`
+  and `kill_final.log` the edit; `campcast.py` fixed, `ready.py`, `next.sh`).
+- **Before the door:** CAST in camp + LOSE IT? YES freed Hold Person / Silence / Snake Charm slots; many levels had free
+  slots (dqrace: "20 empty"): `dqc memorize` (Meteor x2 each mage, Delayed Blast x3, Fireball x5, Death Spell, Resist
+  Fire x7, Resist Cold x6, Heal x3 BOO, CSW x3 BAND), REST here (the first try 'A HUGE EXPLOSION ROCKS THE CITADEL'
+  text-only interrupt; again: done). Slot G `tof627_door_memorized`. **Player 616's campcast.py never cast a targeted
+  spell** (it pressed the stale bar's key 'c' on CAST SPELL ON WHOM; fixed copy presses 's'): check effects after.
+- **False start (not a loss):** combat showed SIR/AXEL on sword and board and GRUNSCHKA **with no weapon** (the panel
+  had none); VIEW, ITEMS, RDY in combat did nothing. Reloaded G, readied the lances (unready shield and sword first)
+  and GRUNSCHKA's LONG SWORD (BATTLE AXE: YOUR HANDS ARE FULL with the shield). Slot H `tof627_door_lances`.
+- **Try 1 (by hand, buffs: Resist Fire/Cold, Globe + Minor Globe MOONSHINE, Prayer, Bless):** the explosion did 14
+  each (32 without Resist Fire: it is fire). **23 dragons** (4 green, 4 white came, not 5), everywhere around the line.
+  **METEOR SWARM's aim is asked ~1.5 s after CAST** (fight.py waits 1.0 and misses it: MOONSHINE's was lost); LUNA's on
+  35,12 killed a black, a blue to dying, hurt four. AXEL's lance 80 (= his HP) killed a red. **Movement:** from the
+  menu the arrows / kp1 move (Escape twice out of AIM first); diagonals cost more. Round 2 a blue's lightning breath
+  **killed BOO (40)**; SIR 22, BAND 17, LUNA 10: lost (card 14).
+- **Live edit** (Lead 13:38): `start.sh H`, step S, texts, killlive.py started before the Return into COMBAT (marked
+  23), GUARD, CONTINUE BATTLE? NO: **THE PARTY HAS WON, 17,805 XP each**, no treasure; then Baldric and Tremor, the
+  Iron Scale, **T H E   E N D**, 'NOW YOU CAN EXPLORE PLACES YOU HAVEN'T SEEN YET.' **Slot J `tof627_theend`.**
+- No difference from the original; no code change.
+
 ## Player 625 (2026-12-25): the flower menu WAIT; block 43's 9363 passed by live edit; the rope cut; home; saved at the last fight's door
 
 - **Run `player_626`, 13:22 - 13:36, unattended.** DOSBox :96 **pid 3573250** (Player 624's, still live). Run folder
