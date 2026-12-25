@@ -151,6 +151,17 @@ party gate (`uasheet gate / waive`, run by uafight's aim / cast / use / do / tur
 TURN for uapr (UA's specials and turn table not mapped); spell slots and XP tables for the gate (no SPELLS / LEVELS
 lines yet).
 
+**Coach 47 (2026-12-25):** the gaps order 4 left, all done. **Monster specials** (uamon, uapr): MONST.GLB's last 20
+bytes (+430) are effect ids in the Gold Box numbering (dqmon's FX names them, UA_FX the rest), a second attack form
+(the snakes' bite, the troll's 2D6), the XP word (name-12) and the undead level (name-6); uapr feeds them to dqrace
+(poison, drain, breath, immunities, halving, undead) and prints THREATS a monster; seen: every snake's combat record
+held 64 as the nest loaded, the dead 55 POISONED; XP checked in two fights. **The gate's SPELLS and LEVELS WAITING**
+(uasheet): CKIT.EXE's spell records and XP tables found by shape; the record's known bits (+243), slots (+259) and a
+cast spell's id + 128; LEVELS WAITING names the design's training events; checked: 70,001 XP, the hall offered fighter
+7. **TURN** (uapr): CKIT.EXE holds DQK.EXE's turning table byte for byte. **UNCONSCIOUS / DYING** in the save: both
+saved as 4 after a won fight. Open: the race's level limits; TURN not yet seen in a UA fight; the snake nest rates 5.1
+but its set surprise round killed two of seven by poison (the rating doesn't model surprise).
+
 ## Open points for the build run
 
 - The strongbox reader is our own code in another private repo (`aaronjethridge1977-ai/strongbox-dataset`, `ua/`).
