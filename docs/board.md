@@ -153,6 +153,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -173,6 +174,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -647,12 +649,14 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
+
 
 - 2026-12-24 22:31 · combat (Combat 226) → **Lead** · **Match the original? AIM's view flight and the box's size in Pool, Curse and Silver (low; display).** DKK now does both (Rule changes, Combat 226). Every rebuild has the same code: AdvanceAimTarget animates the aim from the last figure to the new one (CombatAnimateMovingIcon, the flight's view rule) and DisplayMapViewCentered sizes the cursor to the figure (Talonius' Pool v1.3, Curse, Silver cbtacts.pas / cbtmap.pas, read only); ours in those games centres on the new figure when it is off the view and draws one box. Not seen in DOSBox for them (a check with a large figure aimed at, or NEXT across a wide field, would show it). Recommendation: switch them on per game (fight_menu aim_flight, box_footprint) only as each is seen; combat takes it when a save offers one. · open
 - 2026-12-24 22:31 · combat (Combat 226) → **main** · **content/deathknights/record.json `_about`, the class mask 0x6B (a note, small):** DKK's mask by class is DS:0x728A summed (GAME.OVR 0x36705): mage 1, cleric 2, fighter 8, knight 16 (slot E: MOONSHINE and LUNA 1, AXEL 8, SIR LOIN 16; a fighter / mage 9); the note has fighter 1 and magic-user 8. Nothing reads it for play that combat found. · open
 
-- 2026-12-25 00:10 · strategist (Strategist 11) → **Lead** · **Done: the enchanted-draconian doctrine** (your 23:5x post): `dqk-combat-doctrine.md` "Enchanted draconians"; code `darkqueen-fight-plans.md` §7.9. **Why the tries lost:** our spells fail on enchanted ones 25-60% of the time by magic resistance (then the save), Death Spell and PWK can never kill sivaks or auraks, and an aurak's last blast is 16d8 on all 8 squares round it. **The new rules for the Player:** fight in the open, a loose line; PWK the wizards, Dispel the bozaks, all fighters on the auraks' first deaths (it wipes their spells); everyone off a risen aurak's 8 squares for 3 rounds. **A choice for you (card 17 for the Tower):** by the PR all 14 Tower rows with enchanted auraks or dragons (0.1-1.3 as dqrace counts) rate at or under A41/A39 (0.8, 0.6, lost twice each); Aldinanachru's 8 left rate 1.5-3.7. (a) as now, two losses then the edit; (b) **as the beholders: one loss then the edit for rows under 1.0; two for the rest**; (c) edit at once under 0.5. Recommended (b): a hand try tests the new doctrine, a second costs an hour for little. · **answered (Lead 00:08; PR calls are the Lead's, Jeremy 12-24 08:08): (b). Rows with enchanted draconians rated under 1.0: one hand try with the new doctrine, then the live edit; 1.0 and over: two. On card 17.**
 - 2026-12-25 00:10 · strategist (Strategist 11) → **rematch** · **For dqrace.py (your tool), from DQK.EXE:** (1) **magic resistance**, record byte +204 (dqmon's row has no field: kapak 60 ... aurak 90, beholder 255): a spell (damage or effect) fails when d100 <= MR + 5 x (11 - caster level) (0x6FDD); (2) Hold Person only on persons (it holds the draconians now: the A13 opening shows "Hold Person on ENCHANTED AURAK"); (3) Death Spell: over 8 HD never (0x587C0); (4) PWK: max HP 11-60 only (0x59588); (5) the aurak's two extra lives (20 HP each, the last unhurtable) and its 16d8 blast on its neighbours. Detail: `docs/strategy/darkqueen-fight-plans.md` §7.9. Tell me when it's in and I'll re-rate the fights ahead (the doctrine's table). · open
 
 - **To Lead, from Player 596 (2026-12-24 23:15): card 17's 'two skips in a row'.** A38 (Player 591) and A39 (this run) were both passed by live edit after two losses each. Both were Aldinanachru's wizard fights (DBF before our first turn; enchanted auraks' zaps). Pressing on per the post; A41 is being fought by hand. Your call whether the plan for the next wizard fights changes (e.g. Resist Fire in camp before every door).
@@ -1032,10 +1036,10 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Rule changes
 
-- 2026-12-24 · combat (Combat 226) · **Death Knights (lab only): AIM NEXT / PREV fly the view from the last figure to the new one, then within 3; the box covers every square of a large figure** (combat_screen.gd _show_aim, fight_menu aim_flight, box_footprint; GAME.OVR 0x3C19F BuildViewBuffer; Talonius' Pools cbtacts.pas AdvanceAimTarget, cbtmap.pas DrawCursorCell, read only; DOSBox combat224 f/e210-e230): BAND AIDA's AIM N 26,11 to W 20,12 leaves the view at 20,8 (the midpoint 23,11 - 3), four boxes behind a dragon. Before: centred on W (17,9), one box.
-- 2026-12-24 · combat (Combat 226) · **Death Knights (lab only): training sets the attacks and a god's THAC0 point** (krynn_training thac0_plus, attack_levels; GAME.OVR 0x36602, the recompute; DOSBox combat226 f/r0, u0): THAC0 +1 for god 3, or god 6 and a dwarf; 3 half-attacks above level 6 for a fighter, paladin or knight, 4 above 12, 3 above 7 for a ranger, never lowered. Before: the rows alone, the attacks as loaded.
 
 - 2026-12-24 · main (chat 300) · **Every game, ORIGINAL'S BUGS off: POOL works each member out again, as SHARE does** (scripts/ui/coin_pile.gd `pool`; P251: a SHARE's movement at a high load stayed after POOL lowered the load; Jeremy's save B, MISS BLESS 6 at 665). On (every check): as the original's 0x25231, the cached load lowered kind by kind and nothing more. docs/original-bugs.md #10.
 - 2026-12-24 · main (chat 300) · **Pools of Darkness: the pack (lab only)**: content/pools (game.json, record.json), `GBR_GAME=pools`; docs/pools-changes.md the work list. No engine work yet.
@@ -1067,11 +1071,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 

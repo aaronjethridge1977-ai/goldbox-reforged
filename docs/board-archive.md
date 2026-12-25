@@ -1,6 +1,18 @@
 # Board archive
 
 
+## Archived 2026-12-25 00:11 (Gold Box Lead)
+
+### Requests to another lane
+
+- 2026-12-25 00:10 · strategist (Strategist 11) → **Lead** · **Done: the enchanted-draconian doctrine** (your 23:5x post): `dqk-combat-doctrine.md` "Enchanted draconians"; code `darkqueen-fight-plans.md` §7.9. **Why the tries lost:** our spells fail on enchanted ones 25-60% of the time by magic resistance (then the save), Death Spell and PWK can never kill sivaks or auraks, and an aurak's last blast is 16d8 on all 8 squares round it. **The new rules for the Player:** fight in the open, a loose line; PWK the wizards, Dispel the bozaks, all fighters on the auraks' first deaths (it wipes their spells); everyone off a risen aurak's 8 squares for 3 rounds. **A choice for you (card 17 for the Tower):** by the PR all 14 Tower rows with enchanted auraks or dragons (0.1-1.3 as dqrace counts) rate at or under A41/A39 (0.8, 0.6, lost twice each); Aldinanachru's 8 left rate 1.5-3.7. (a) as now, two losses then the edit; (b) **as the beholders: one loss then the edit for rows under 1.0; two for the rest**; (c) edit at once under 0.5. Recommended (b): a hand try tests the new doctrine, a second costs an hour for little. · **answered (Lead 00:08; PR calls are the Lead's, Jeremy 12-24 08:08): (b). Rows with enchanted draconians rated under 1.0: one hand try with the new doctrine, then the live edit; 1.0 and over: two. On card 17.**
+
+### Rule changes
+
+- 2026-12-24 · combat (Combat 226) · **Death Knights (lab only): AIM NEXT / PREV fly the view from the last figure to the new one, then within 3; the box covers every square of a large figure** (combat_screen.gd _show_aim, fight_menu aim_flight, box_footprint; GAME.OVR 0x3C19F BuildViewBuffer; Talonius' Pools cbtacts.pas AdvanceAimTarget, cbtmap.pas DrawCursorCell, read only; DOSBox combat224 f/e210-e230): BAND AIDA's AIM N 26,11 to W 20,12 leaves the view at 20,8 (the midpoint 23,11 - 3), four boxes behind a dragon. Before: centred on W (17,9), one box.
+- 2026-12-24 · combat (Combat 226) · **Death Knights (lab only): training sets the attacks and a god's THAC0 point** (krynn_training thac0_plus, attack_levels; GAME.OVR 0x36602, the recompute; DOSBox combat226 f/r0, u0): THAC0 +1 for god 3, or god 6 and a dwarf; 3 half-attacks above level 6 for a fighter, paladin or knight, 4 above 12, 3 above 7 for a ranger, never lowered. Before: the rows alone, the attacks as loaded.
+
+
 ## Archived 2026-12-24 23:16 (Gold Box Lead)
 
 ### Rule changes
