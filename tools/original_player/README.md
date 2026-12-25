@@ -14703,6 +14703,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 612 (2026-12-25): T24 Dahmia done, up the bed shaft to level 3; L3's fights read from code
+
+- **Run `player_613`, 07:07 - 07:18, unattended.** DOSBox :96 **pid 2701874**. Run folder `runs/player_613/`. No fight.
+- **Dahmia's cell (L2 1,2, event 5):** stepping onto 1,2 gives only 'HIGH ABOVE YOU, A SHAFT...': ECL 42 94A2 wants
+  [009A] = 9, the wall ahead (Pools' 0x32; PSP+0x3EDD3 = 9 facing S) as block 41's on-move left it, and an event that
+  loads block 42 resets [0097], so the step in never sets it. **Face S on 1,2 and press forward (walk into the door):**
+  'THIS PRISON DOOR IS THICK...'. Slot E `tof613_dahmiadoor` (1,1). SHOUT, 'SIR', UNLOCK YES, MENTION YES, **ELEA**
+  (200 XP), FOLLOW YES -> **L3 16,1 E. Slot A `tof613_l3`** (full HP and spells).
+- **Level 3 = block 17's quadrant x16-27, y0-11; its events from block 41's A396 table** (event 1 the hall's clawed
+  feet, 3 fire platform **down to L2: 23,6, avoid**, 4 at 24,0 fight 42 once, 6 corpses, 7 the shrine doorway at 21,7:
+  LISTEN YES sets [00B6] 1, then ATTACK / DEFEND / MOVE; 8 at 21,8 fight 28 only if [00B6] is 1; 9 at 20,10 and 22,10
+  fight 29 if 1; 10 at 21,10 fight 30 if 2; 11 at 26,10-11 fight 31 the Master). **Foes (block 43's tables at AC9F..):**
+  28: 4 ench. sivaks, 4 ench. baaz, 6 ench. traags, 3 sivaks ('SACRILEGE!' sets [00B6] 2); 29: 3 sivaks, 4 ench.
+  traags, 3 bozaks, 2 ench. bozaks, 1 ench. sivak; 30: 6 ench. auraks, 5 ench. sivaks, 3 ench. kapaks, 5 ench. bozaks
+  (treasure); 31: 2 ench. sivaks, 3 ench. auraks, 1 aurak, 1 ench. kapak.
+- No difference from the original; no code change.
+
 ## Player 611 (2026-12-25): healed after T21; T22 gate and T23 rune set aside (no thief, no Detect Invisibility); T24 next
 
 - **Run `player_612`, 06:47 - 07:06, unattended.** DOSBox :96 **pid 2678740**. Run folder `runs/player_612/`.
