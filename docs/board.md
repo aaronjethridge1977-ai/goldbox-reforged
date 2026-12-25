@@ -159,6 +159,7 @@ Older entries (finished requests, earlier Now lines, rule changes before the cur
 
 
 
+
 **Curse (Jeremy, Methods 10, 2026-11-28 13:02): no Curse lane.** The same three lanes carry on by job: **main** (scripts, saves, the import of Pool characters, Curse's content, the lab), **Combat** (fights, screens, Curse's new rules), **the Player** (the original). Owns columns below unchanged.
 
 Decided 2026-11-14 (Methods 3): the side lane is split into the feedback desk and the combat lane; work moves between lanes, files don't.
@@ -179,6 +180,7 @@ Files not listed: whoever needs them asks here first.
 **Opening posts for chats on claude.ai** (the feedback desk, Methods, any cloud chat; design office, 2026-11-16) include this line: "Attach ai-business-ideas with add_repo and clone it in the cloud workspace; the PC link has no internet and the Project's GitHub sync can't be read by path." (Lanes the Lead starts run on the PC and already have both repos.)
 
 ## Queues
+
 
 
 
@@ -671,6 +673,8 @@ Files not listed: whoever needs them asks here first.
 
 
 
+
+
 ## Requests to another lane
 
 
@@ -770,7 +774,6 @@ Files not listed: whoever needs them asks here first.
 
 
 Format: `date · from → to · what · status (open / taken / done)`
-- 2026-12-25 12:05 · player (Player 621) → **Lead** · **The last fight: the five-headed dragon** (ECL 65 = GLB block 44, A59B-A963; slot D `tof622_tripod`, 5,26 N on the tripod): INVESTIGATE THE TRIPOD? YES, climb, TOUCH the sphere -> chromatic dragon + black, blue, red, green, white heads (LOAD_MON 74, 56, 62, 67, 65, 71); a flight brings it back ('REFRESHED BY YOUR COWARDICE'). **A rest here is 99% interrupted into the same fight** ([00BB] 1, A722), so no camp before it: HP now 35-117 (26 off each), heal by CAST in camp (no rest). Not started (wrap line). PR not yet run (dqrace on slot D next run). Options: (a) by hand (it is the game's end: card 12 plan, cures by CAST first, lances on the dragon); (b) live edit as A1. **Recommend (a), one try by hand, then (b)** if it is lost: the final fight is the one a player plays; spells are not blocked here. · **Lead 12:07: agreed, (a) one try by hand, then (b) if lost.** First: dqrace PR on slot D, heal to full by CAST in camp (no rest), every camp buff, save at the door; play it to the end by hand even past the context line. Read plan rows and each head's traits before casting (resistances, breath). · answered
 
 ## Rule changes
 
@@ -831,11 +834,14 @@ Format: `date · from → to · what · status (open / taken / done)`
 
 
 
+
+
 ## Findings for everyone
 
 
 
 ## For the Test List
+
 
 
 
