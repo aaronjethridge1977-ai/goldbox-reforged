@@ -1975,6 +1975,34 @@ four DISPLACER BEASTs, as the level's monster set has it, in the same places, th
 the dice: the original's beast struck KELVAN, ours' NESSA was up). The fight itself and the page after a win
 (0x4C7D bit 8, 0x97F2) are not taken.
 
+## 55. The Mines: the staff of Oswulf's other pieces (49, 50) (main chat 304, 2026-12-25)
+
+Lab `data/c304/st304/` (`p49.txt`, `p50.txt` the cases; `way49p.sh`, `way49q.sh`, `way50p.sh` the original on olab
+from save G by st301's ways; `op_49a/`, `op_49c/`, `op/` its frames, `op49m/`, `op50m/` renamed to ours' order;
+`keys49p.txt`, `keys50p.txt`, `ours49p/`, `ours50p/` ours, `cmpdir.txt` in each). The pieces' squares are SEARCH or
+step events of GEO2 map 48 (one map for levels 1-8; the level is 0x4C05 = 0x4C69 less 1 or 5), each poked to its
+level with the Ring of Tyr (0x4C85 = 1) and no piece yet (0x4C84 = 0), and the fight before it marked as fought where
+there is one (Combat's fights left out). **Equal** (*seen*; 28 frames, none flagged outside rows 14-15, the same keys
+to the same pages in both):
+- **Level 2's barracks** (ECL2.49 0x8640, byte 0xC0 at 10,2 from 10,3 N; 0x4C72 = 32: the chests' guards fought):
+  the step's THE MINERS USED THIS ROOM AS A BARRACKS ... WHAT DO YOU DO? SEARCH IGNORE, SEARCH: THE RING OF TYR GLOWS
+  WARMLY ... YOU HAVE FOUND PART OF THE STAFF OF OSWULF. (0x86CC).
+- **Level 3's wyvern lair** (0x8A85, byte 0xC2 at 7,10 from 7,9 S; 0x4C73 = 2: the lair won): the piece's page on the
+  step itself (0x8B46 -> 0x8B7A); S on its PRESS does nothing.
+- **Level 4's pouch** (0x8C6D, byte 0xA8 at 8,11 from 9,11 W through the door; the west side lets a party through to
+  another square, so a start on the pouch's square itself went astray): A LARGE POUCH LIES ON THE GROUND ..., S and the
+  page's E / N do nothing, EACH CHARACTER RECEIVES 1758 EXPERIENCE POINTS. / THE PARTY HAS FOUND TREASURE!, VIEW TAKE
+  POOL SHARE EXIT, EXIT, THERE IS STILL TREASURE LEFT ... YES NO, NO: the piece (0x8CE9).
+- **Level 7's dead mage** (ECL2.50 0x8B5B, byte 0xC1 at 13,2 from 12,2 E; 0x4C77 = 64: the umber hulks fought):
+  THERE IS SIGNS OF A RECENT BATTLE ..., THERE IS A DEAD BLACK CIRCLE MAGE ... SEARCH IGNORE, SEARCH: THE RING OF TYR
+  WARMLY GLOWS AND A PIECE OF WOOD GLOWS IN ANSWER. / YOU HAVE FOUND A PIECE OF THE STAFF OF OSWULF. (0x8CCA).
+- **Level 8, Oswulf's tomb** (0x8D4C, the same 7,10 as level 3's lair, 0x4C05 = 3): YOU ARE IN OSWULF'S TOMB ...,
+  ON CLOSER EXAMINATION, YOU SEE AN OPEN CHEST FILLED WITH EQUIPMENT., the experience page, the treasure menu, EXIT,
+  NO: the piece (0x8E09).
+With section 51's two, seven of the eight pieces are seen equal; the eighth is Vala's (level 6, ECL2.50 0x8880,
+after her join: Combat's, with the treasures). Not taken: the fights before three of them (the chests' guards, the
+wyverns, the umber hulks: Combat's), the treasures' items.
+
 ## Checklist by unit (Curse -> Silver Blades; first pass)
 
 Counts only, from `rcmp250.tsv` (the two rebuilds are written separately, so "changed" often means rewritten, not a
