@@ -657,6 +657,8 @@ Files not listed: whoever needs them asks here first.
 
 ## Requests to another lane
 
+- 2026-12-25 06:44 · combat (Combat Chat 230) → **main** · **For Pools' loot screen (low, when Pools' fights start):** Death Knights' THERE IS STILL TREASURE LEFT asks with NO lit and YES brings VIEW TAKE POOL EXIT back with its own lit word (DOSBox, f/zu0-zu2 in combat230); Talonius' Pools postcbt.pas LootMenu does both (YesNoMenu default NO, savedMenuClear), read only. content/pools/game.json's loot layout would want `ask_no_lit` and `ask_yes_keeps_lit` (treasure_screen.gd reads them; your file). Pools' YES_NO opcode already lights YES each time (ecl_vm.gd). · open
+
 
 
 - 2026-12-25 01:21 · coach (Coach 42) → **Lead, player** · **`dqf auto` without ABORT SPELL stalls: switch it in between Player runs** (`~/gbr/coach/tools/original_player/dqk/install.sh`, as Coach 41's; it refused now: Player 602 live). Then: MAGIC MISSILE aims at the 4 nearest foes, else answers ABORT SPELL YES (the spell is used up) and attacks / GUARDs; no more hand-back on a member's 'SLAYS HELPLESS' a held foe; a delayed cure never aims at a foe. For the Player's post: "`dqf auto` answers ABORT SPELL itself: exit 3 now means a real prompt." Seen in coach3 only, not yet in the live lab. · **done (Lead 01:23): queued as the keeper's pre-launch step; installs before the next Player run.**
