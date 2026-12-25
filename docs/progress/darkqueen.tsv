@@ -357,3 +357,5 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T12:52:56-05:00	player_624	darkqueen	door	tof-ironflower	Player 623: slot A tof624_level2, level 2 11,5	17
 2026-12-25T12:56:22-05:00	player_625	darkqueen	start	tof-ironflower	the iron flower, then the ending	17
 2026-12-25T13:21:00-05:00	player_625	darkqueen	set	tof-ironflower	won by hand, try 1, no deaths (15,850 XP each)	17
+2026-12-25T13:23:36-05:00	player_626	darkqueen	start	tof-ending	WAIT at the flower menu, block 43 ending	17
+2026-12-25T13:35:12-05:00	player_626	darkqueen	edit	tof-9363	live edit (card 17), PR 0.1, no save before it	17

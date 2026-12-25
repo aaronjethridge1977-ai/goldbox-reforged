@@ -14703,6 +14703,26 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 625 (2026-12-25): the flower menu WAIT; block 43's 9363 passed by live edit; the rope cut; home; saved at the last fight's door
+
+- **Run `player_626`, 13:22 - 13:36, unattended.** DOSBox :96 **pid 3573250** (Player 624's, still live). Run folder
+  `runs/player_626/` (`ending.log` every screen, `kill_9363.log`, `b37.txt` ECL 58, `b39.txt` ECL 60 the palace).
+- **The menu (*code*):** [00C4] (set only by ATTACK's win) is read once, block 43 8F9A: one line of text ('A TROOP OF
+  GNOMES FLIES BY' vs 'YOU AND THE GNOMES'). **WAIT.** Block 43's own menu at 912B: WAIT too (91D1 skipped).
+- **9363 (unavoidable, no save before it: one script from the flower on)** passed by live edit, no try (PR 0.5 full,
+  0.1 hurt and spent; question to the Lead on the board): `runs/player_615/killlive.py` before Return, GUARD, CONTINUE
+  BATTLE? NO: **12,717 XP each** by the game, money SHARE. Grapple shot: WHO = GRUNSCHKA: **THE ROPE IS CUT** (500 XP).
+- **Home:** the flight, Hrumbishnog (TELL HIM? YES), Aldinanachru's reception (ECL 61 -> NEW_ECL 58, map 16 at 12,15).
+  Slot E `tof626_home`. FIX once: all full (rest here: bit 128 squares refuse; else 25% interrupted by text only).
+  Slot D `tof626_home_rested`. Lift at 7,17 N: PALACE -> 18,2.
+- **The palace's last events (block 39 = ECL 60, *code*):** info byte 0x60 + n: 96 crowd, 97 Daenor and Crysia, 98
+  banquet, 99 Firebreath, 100 the hours fly by, **101 (16,11 19,11 17,12 18,12) = 9C1D: the King's speech, the
+  explosion (DAMAGE 5d10-type to all), Tremor, Baldric, then COMBAT: 8 gnome warriors with us, 5 each blue, red, black,
+  green, white dragons (PR 0.3 at full)**; no IF after COMBAT: Baldric's duel, the Iron Scale ([0073] 1), THE END,
+  [0106] 1 'NOW YOU CAN EXPLORE'. 102 (17,3 18,3) a line only. Walked 18,2 -> 18,11 (96-100 read). **Slot F
+  `tof626_finaldoor`** (18,11 S, full HP and spells). Wrapped at the context line (no set fight started).
+- No difference from the original; no code change.
+
 ## Player 624 (2026-12-25): the iron flower won by hand, first try; stopped live at the ATTACK / WAIT / LEAVE menu
 
 - **Run `player_625`, 12:55 - 13:21, unattended.** DOSBox :96 **pid 3573250**. Run folder `runs/player_625/`
