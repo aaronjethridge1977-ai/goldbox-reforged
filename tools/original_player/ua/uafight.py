@@ -92,7 +92,12 @@ fight.Who = Who
 # UA's effect ids on the combat records (Coach 47, the snake nest: every snake's list held 64 at load, the members it
 # killed 55; the Gold Box numbering, uamon.py's specials).
 fight.EFFECTS.update({55: 'POISONED', 64: 'POISON (its hit: save or die)', 95: 'RESISTS SLEEP AND CHARM 90%',
-	18: 'RESISTS CHARM 30%', 105: "A RANGER'S BONUS AGAINST GIANTS"})
+	18: 'RESISTS CHARM 30%', 105: "A RANGER'S BONUS AGAINST GIANTS",
+	# Coach 49 (the nest with lab overrides): a ghoul's touch held a member with 52 (dur 10); an owlbear's hug left 221
+	# (one a hug, str the member's own id; some stay after the fight and in the save; the member still acts); a downed
+	# troll 225 (3 rounds) then 226 (3 HP back a round), 218 its count to rising (216 / 217).
+	52: 'PARALYSED (a ghoul\'s touch)', 221: 'HUGGED (an owlbear)', 218: 'RISES AGAIN IN (rounds)',
+	225: 'REGENERATES IN (rounds)', 226: 'REGENERATES 3 HP A ROUND'})
 _combatants = fight.combatants
 
 

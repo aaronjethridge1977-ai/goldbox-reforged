@@ -122,6 +122,25 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   (its word 4, 7, 9, 10: one off a round); two rose at 20 / 20 HP, OKAY, as it ran out (one DYING, one DEAD for
   rounds); two held at 1 for rounds. The fight ended (won) with those two still down. uamon names 216 / 218 *seen*; uapr
   prints a THREATS line for 216. 224 (the ghoul's): one hit on CLARANA, a half-elf, paralysed nothing (left a '?').
+- **The other specials by the override (Coach 49):** MONST066.DAT holding the snake's record with the ids, or a
+  carrier's whole 450-byte record (ghoul, owlbear, hell hound, efreeti: six of them in the nest); slot D re-armed each
+  time and put back, the override deleted after. **217 (troll):** with 216 + 217 on snakes at 5 HP, every one downed got
+  225 (3 rounds) then 226 (3 HP back a round, up to full, dying or dead); downed by a weapon (four) it also got 218
+  (seen up to 13) and rose OKAY at full HP when that ran out (one rose, fled in panic, was cut down from behind and got
+  a new 218 at once); downed by CLARANA's Fireball (two) it got no 218 and lay at full HP to the fight's end: fire
+  keeps it down. All down, the game asks CONTINUE BATTLE?: YES lets the counts run; NO ends it won. **224 (ghoul):** a
+  hit on a human or half-elf rolls a save ("IS UNAFFECTED") or "IS PARALYZED BY POISON" (effect **52**, dur 10, str 12);
+  the next hit "SLAYS HELPLESS ... WITH ONE CRUEL BLOW" (to 0, DYING): MALTIER, BARBARUS, CLARANA (half-elf, held on her
+  second hit) and TORNILEE held and slain; STRANILLA (elf, ~8 hits) had no roll at all; LADY ILLIS (paladin, with
+  protection from evil 8) saved 7 of 7. The status byte stays OKAY while held. **220 (owlbear):** its second form
+  (2D6) shows as "OWL BEAR / HUGS X", seen only after its claws hit (4 of 7 hits, never after a miss, 9); each hug leaves
+  **221** on the member (str the member's own combat id, dur 0); after the fight some stayed (BARBARUS four, CLARANA one)
+  and went into the save; BARBARUS still took every turn in the next fight. **223 (hell hound):** "BREATHES FIRE" at one
+  member every turn it had one in reach (5 of 5, 6 of 6), 7 damage (its level), 3 on a save, a bite besides some
+  turns. **219 (efreeti):** not fire immunity (a Fireball did 16, 8 on a save) and a sword hurt it: still '?'. GAME
+  SPEED in a fight (SPEED, SLOWER) keeps each message up longer. uamon names them, uafight's status too (52, 218, 221,
+  225, 226); uapr counts 223 and 224 (six ghouls against slot D's party: 30.9 -> 2.5 without TURN; six hell hounds
+  13.1 -> 3.2). **uasheet waive** takes a line that appears twice (two like items) with one reason.
 - **UNCONSCIOUS and DYING in the save (Coach 47):** in the snake nest TORNILEE was set UNCONSCIOUS (HP 0) and
   STRANILLA DYING (HP -2) in RAM, then the fight was won by uakill: both shared the XP (2,940 / 6: only the dead
   NIVLOC left out), and the save (`saves/c47_down`) held 4 UNCONSCIOUS at name-2 for both, STRANILLA's HP still -2:

@@ -171,6 +171,13 @@ snake nest with a lab override giving the snakes an undead level): level 1 all t
 (the event's flag: party or monsters surprised; poison deaths in their free round; seen 2, 1, 0 in the nest) and the
 fight's turning penalty flagged.
 
+**Coach 49 (2026-12-25):** the remaining effect ids by the override (the carrier's whole record in MONST066.DAT for
+the ghoul, owlbear, hell hound and efreeti): **217** fire keeps a troll down (no 218; 225 / 226 its regeneration);
+**224** the ghoul's touch holds a non-elf who fails a save (52) and the next hit slays; **220** the owlbear hugs after a
+claw hit (221 left on the member, some into the save); **223** the hell hound breathes every round (its level, half on
+a save); **219** still '?' (not fire immunity). uamon / uafight name them; uapr counts 223 and 224; uasheet waive takes a
+doubled line.
+
 ## Open points for the build run
 
 - The strongbox reader is our own code in another private repo (`aaronjethridge1977-ai/strongbox-dataset`, `ua/`).

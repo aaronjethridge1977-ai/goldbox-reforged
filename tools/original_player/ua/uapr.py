@@ -18,8 +18,9 @@ What goes in (each side's rows are written to $UA_LAB/runs/<run>/pr/, party.json
 Coach 47: the specials go in (uamon's effect ids, the Gold Box numbering dqrace already reads): poison (64, 86: the
 save-or-die chance a hit), level drain (101, 102), breath (84 85 90 91 96), immunities and halving (weapons without a
 plus / under +2 / +3, fire, cold, electricity: dqmon's IMMUNE / HALF), the undead level (sleep, hold, charm do
-nothing). Flagged only, their damage not counted: a petrifying gaze or touch (58, 65), the ghoul's paralysis (224), the
-hell hound's breath (223). TURN UNDEAD (Coach 47): dqrace's turning on UA's own table (CKIT.EXE, the same 13 x 11
+nothing). Flagged only, their damage not counted: a petrifying gaze or touch (58, 65). Counted since Coach 49 (seen in
+lab fights): the hell hound's breath (223: 0.75 x its level a round), the ghoul's touch (224: a held non-elf is slain by
+the next hit, counted as save-or-die). TURN UNDEAD (Coach 47): dqrace's turning on UA's own table (CKIT.EXE, the same 13 x 11
 bytes as DQK.EXE's), a cleric at its level and a paladin at its level - 2 (the AD&D rule). Seen in a UA fight (Coach 48,
 the snake nest with the snakes' undead byte set by a lab override): level 1, LADY ILLIS (turns as 4): all six IS TURNED
 (RUNNING, off the field, 0 XP); level 10, CLARANA (5): NOTHING HAPPENS; TURN only in a fight with undead. SURPRISE
@@ -39,8 +40,28 @@ import uasheet, uamon
 PRE = uasheet.PRE
 
 
-UA_SEVERE = {58: 'petrifying gaze', 65: 'petrifying touch', 224: 'paralysing touch?', 223: 'fire breath?'}
-UA_LETHAL = {58, 65, 223}
+UA_SEVERE = {58: 'petrifying gaze', 65: 'petrifying touch', 224: 'paralysing touch (the held member slain by the next hit)',
+	223: 'fire breath (its level a round)'}
+UA_LETHAL = {58, 65, 223, 224}
+
+
+def ua_offense(dqrace):
+	"""dqrace.their_offense with UA's two seen specials counted (Coach 49): the hell hound's breath (223: every round at
+	one member, its level in damage, half on a save: 0.75 x level) and the ghoul's touch (224: a hit on a non-elf holds
+	unless the member saves, and the next hit slays: as save-or-die poison, the elves left out), both ignoring armour."""
+	base = dqrace.their_offense
+
+	def their_offense(ms, party):
+		w = base(ms, party); ex = 0.0; up = [c for c in party if c.get('up', True)]
+		avg = dqrace.avg_member(party); share = sum(not c.get('elf') for c in party) / max(1, len(party))
+		fail = sum(min(1.0, max(0.0, (c['saves'][0] - 1) / 20)) for c in party if not c.get('elf')) / max(1, sum(not c.get('elf') for c in party))
+		for m in ms:
+			if m['left'] <= 0: continue
+			ids = {f.get('id') for f in m.get('effects', [])}
+			if 223 in ids: ex += 0.75 * m['hd']
+			if 224 in ids: ex += sum(t['n'] * dqrace.p_hit(m['thac0'], 0) for t in m['attacks']) * share * fail * avg
+		return w + ex * dqrace.no_armour(up, dqrace.blows_of(ms))
+	dqrace.their_offense = their_offense
 
 
 def turn_table():
@@ -64,7 +85,7 @@ def party_rows(d):
 		out.append(dict(name=c['name'], hp=c['hp'], ac=c['ac'], thac0=c['thac0'], attacks=d[n + 75] / 2 or 1,
 			dice=[c['dmg'][0], c['dmg'][1], b], plus=0, level=max(c['lv'].values() or [c['level']]), cls=cls,
 			spells=[sp[x] for x in c['mem'] if x < 128 and x < len(sp)], saves=c['saves'], front=cls != 'mage',
-			turn=max(c['lv'].get('cleric', 0), c['lv'].get('paladin', 0) - 2, 0)))
+			turn=max(c['lv'].get('cleric', 0), c['lv'].get('paladin', 0) - 2, 0), elf=d[n - 8] == 0))	# CKIT's races: Elf first
 	return out, left
 
 
@@ -120,6 +141,7 @@ def main(a):
 	for k, w in UA_SEVERE.items(): dqrace.SEVERE.setdefault(k, w)
 	dqrace._TT[:] = [turn_table()]	# UA's own table (CKIT.EXE), not DQK.EXE's
 	dqrace.LETHAL |= UA_LETHAL
+	ua_offense(dqrace)
 	opts, pos, i = [], [], 0
 	while i < len(a):
 		x = a[i]
@@ -159,7 +181,7 @@ def main(a):
 		('; left out: ' + ', '.join(left)) if left else ''))
 	if allies: print('uapr: on the party\'s side (the event\'s friendly groups; not counted for us): ' + ', '.join(allies))
 	if built: print('uapr: class-built (rated from the file\'s AC 10 / 1D2: low): ' + ', '.join(sorted(set(built))))
-	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) and the hell hound\'s breath flagged only' % (
+	print('uapr: TURN UNDEAD from CKIT.EXE\'s table (%s); stone (gaze, touch) flagged only' % (
 		'read' if dqrace._TT[0] else 'NOT FOUND: no turning counted'))
 	rc = dqrace.cmd_pr([pj] + margs + opts)
 	if any(m['undead'] for m in rows):
@@ -174,8 +196,13 @@ def main(a):
 		if le or di or im or m['undead']:
 			print('THREATS %s: lethal: %s; disabling: %s%s%s' % (m['name'], ', '.join(le) or '-', ', '.join(di) or '-',
 				('; immune: ' + im) if im else '', ('; undead %d (sleep, hold, charm do nothing)' % m['undead']) if m['undead'] else ''))
-		if 216 in ids: print('THREATS %s: rises again at full HP 4-10 rounds after it goes down, dying or dead (seen, effect 216; '
-			'217 "only fire or acid keeps it dead" not seen): the fight ends only when every foe is down at once' % m['name'])
+		if 216 in ids: print('THREATS %s: rises again at full HP 4-13 rounds after a weapon downs it, dying or dead (seen, effect 216)%s: '
+			'the fight ends only when every foe is down at once' % (m['name'], '; downed by fire it stays down (217, seen: Fireball)'
+			if 217 in ids else ''))
+		if 224 in ids: print('THREATS %s: a hit holds a human or half-elf who fails a save (PARALYZED, 10 rounds) and the next hit slays '
+			'the held member (seen: 4 of 5 held and slain; elves no roll): kill them at range, Hold / Sleep do nothing (undead)' % m['name'])
+		if 223 in ids: print('THREATS %s: breathes fire every round at one member, %d damage (its level), half on a save (seen): counted' % (m['name'], m['hd']))
+		if 220 in ids: print('THREATS %s: hugs after its claws hit (2D6, its second attack form, counted)' % m['name'])
 	return rc
 
 
