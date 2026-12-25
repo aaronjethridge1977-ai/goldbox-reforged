@@ -117,6 +117,11 @@ puts its own copies of `../dqk/dqtext.py`, `fight.py` and `dqlook.py` beside the
   0) killed 2 of 7, then 1 of 6, then 0 of 6 before the party's first turn; uapr's SURPRISE line expects 0.5. A fight
   event's `turning_harder` (1-3 on 18 Heirs events, the endgame's) is UAHELP's "undead are more difficult to turn by"
   (Pools' rebuild lowers the turning column by its area penalty; UA's use not seen): uapr flags it.
+- **Effect 216, the troll's (Coach 48):** the same override, the snakes carrying 216 and 224 instead of 64, their HP
+  set to 5 in RAM as the fight loaded. Up, they did not heal (four rounds). Each one downed got a new effect **218**
+  (its word 4, 7, 9, 10: one off a round); two rose at 20 / 20 HP, OKAY, as it ran out (one DYING, one DEAD for
+  rounds); two held at 1 for rounds. The fight ended (won) with those two still down. uamon names 216 / 218 *seen*; uapr
+  prints a THREATS line for 216. 224 (the ghoul's): one hit on CLARANA, a half-elf, paralysed nothing (left a '?').
 - **UNCONSCIOUS and DYING in the save (Coach 47):** in the snake nest TORNILEE was set UNCONSCIOUS (HP 0) and
   STRANILLA DYING (HP -2) in RAM, then the fight was won by uakill: both shared the XP (2,940 / 6: only the dead
   NIVLOC left out), and the save (`saves/c47_down`) held 4 UNCONSCIOUS at name-2 for both, STRANILLA's HP still -2:

@@ -170,9 +170,12 @@ def main(a):
 	for m in rows:
 		le, di = dqrace.threats(m, 'lethal'), dqrace.threats(m, 'disable')
 		im = ', '.join(m['immune'] + ['half from ' + h for h in m['half']])
+		ids = {e.get('id') for e in m['effects']}
 		if le or di or im or m['undead']:
 			print('THREATS %s: lethal: %s; disabling: %s%s%s' % (m['name'], ', '.join(le) or '-', ', '.join(di) or '-',
 				('; immune: ' + im) if im else '', ('; undead %d (sleep, hold, charm do nothing)' % m['undead']) if m['undead'] else ''))
+		if 216 in ids: print('THREATS %s: rises again at full HP 4-10 rounds after it goes down, dying or dead (seen, effect 216; '
+			'217 "only fire or acid keeps it dead" not seen): the fight ends only when every foe is down at once' % m['name'])
 	return rc
 
 
