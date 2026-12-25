@@ -10,6 +10,10 @@ CKIT.EXE at run time.
   uasheet.py items SLOT [MEMBER]    every item, by member
   uasheet.py ram                    the party from RAM (the live game): name, HP now / max, AC, THAC0
   uasheet.py item N                 treasure item N (as the book's 'items 96 233' give them: ITEM.DAT record N-1)
+  uasheet.py gate [SLOT]            the party gate (dqsheet's shape; uafight's aim / cast / use / do run it): exit 7 while
+                                    DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged; HURT warns only
+                                    (SLOT: default $UA_SAVE, else the newest slot written)
+  uasheet.py waive "LINE" "REASON"  log a reason for a gate line ($UA_LAB/waivers.tsv; a changed line is a new line)
 MEMBER: a name or its start, any case.
 
 The record (seen in coach_ua, Coach 45: the save's bytes against VIEW, CAST and the camp list for seven members; HP
@@ -252,8 +256,85 @@ def cmd_item(argv):
 	print('item %d: %s (VIEW before identified: %s) type %d wt %d value %d bonus %d' % (n, full_name(r), shown_name(r), r[0], u16(r, 4), u16(r, 6), r[8]))
 
 
+# --- the party gate (dqsheet's shape, Coach 46): the party uses all the strength it owns (Jeremy, 2026-12-23) ---
+GATE = ('DOWN', 'UNIDENTIFIED', 'UNREADIED')
+WORN = {35: 'banded mail', 36: 'plate mail', 37: 'shield', 41: 'helm', 50: 'bracers', 59: 'ring', 61: 'elfin chain',
+	75: 'cloak'}	# ITEM.DAT types seen worn in the lab's saves (Coach 46): an unreadied one with none of its kind readied
+
+
+def verdict(d):
+	"""{head: [lines]}: DOWN (a member not OKAY in the save), UNIDENTIFIED (an item with a word still hidden),
+	UNREADIED (an item not readied with a higher bonus than a readied one of the same ITEM.DAT type, same member; or a
+	magic worn item (WORN) with none of its kind readied),
+	HURT (HP under max: a warning only). UA's spell slots and XP tables are not read: no SPELLS or LEVELS lines."""
+	v = {h: [] for h in GATE + ('HURT',)}
+	for c in members(d):
+		if c['status'] != 0: v['DOWN'].append('%s: %s (HP %d/%d): raise or heal before a fight' % (c['name'], status_s(c), c['hp'], c['hpmax']))
+		elif c['hp'] < c['hpmax']: v['HURT'].append('%s: HP %d/%d' % (c['name'], c['hp'], c['hpmax']))
+		ready = [r for r in c['items'] if r[10]]
+		for r in c['items']:
+			if shown_name(r) != full_name(r) and r[11] & 0x06: v['UNIDENTIFIED'].append('%s: %s' % (c['name'], shown_name(r)))
+			if not r[10] and r[8]:
+				low = [x for x in ready if x[0] == r[0] and x[8] < r[8]]
+				if low: v['UNREADIED'].append('%s: %s (bonus %d) not readied, %s (bonus %d) is' % (c['name'], full_name(r), r[8],
+					full_name(low[0]), low[0][8]))
+				elif r[0] in WORN and not any(x[0] == r[0] for x in ready):
+					v['UNREADIED'].append('%s: %s not readied, none of its kind is%s' % (c['name'], full_name(r),
+						' (a two-handed weapon readied stops a shield: waive it)' if r[0] == 37 else ''))
+	return v
+
+
+def waivers_path(): return os.path.join(u.LAB, 'waivers.tsv')
+
+
+def waivers():
+	out = {}
+	if os.path.exists(waivers_path()):
+		for ln in open(waivers_path(), encoding='utf-8'):
+			f = ln.rstrip('\n').split('\t')
+			if len(f) >= 4: out[f[2]] = f[3]
+	return out
+
+
+def source_save():
+	"""(path, how): $UA_SAVE, else the newest slot written."""
+	if os.environ.get('UA_SAVE'): return u.save_path(os.environ['UA_SAVE']), '$UA_SAVE'
+	return newest(), 'the newest slot written'
+
+
+def gate(path=None):
+	"""(ok, text): refused while DOWN, UNIDENTIFIED or UNREADIED hold a line with no reason logged (uasheet.py waive)."""
+	how = 'given'
+	if not path: path, how = source_save()
+	if not path or not os.path.exists(path): return False, 'PARTY GATE: no save (%s)' % how
+	v = verdict(open(path, 'rb').read()); w = waivers()
+	open_ = [(h, x) for h in GATE for x in v[h] if x not in w]
+	head = 'PARTY GATE (uasheet, %s: %s)' % (how, os.path.basename(path))
+	if open_:
+		return False, '\n'.join([head + ': REFUSED, %d lines open. Fix them (READY in VIEW, identify, raise / heal), then '
+			'save, or log a reason for each: uasheet.py waive "LINE" "REASON".' % len(open_)] + ['  %s: %s' % hx for hx in open_])
+	return True, '\n'.join([head + ': clear' + (' (%d waived)' % sum(x in w for h in GATE for x in v[h]))] +
+		['  HURT (warning only): ' + x for x in v['HURT']])
+
+
+def cmd_gate(argv):
+	ok, t = gate(u.save_path(argv[0]) if argv else None); print(t); return 0 if ok else 7
+
+
+def cmd_waive(argv):
+	if len(argv) != 2 or not argv[1].strip(): print('usage: uasheet.py waive "LINE (or a part of one)" "REASON"'); return 2
+	path, how = source_save(); v = verdict(open(path, 'rb').read())
+	hit = [x for h in GATE for x in v[h] if argv[0] == x] or [x for h in GATE for x in v[h] if argv[0].lower() in x.lower()]
+	if len(hit) != 1: print('%d lines of the gate match %r%s' % (len(hit), argv[0], ':\n  ' + '\n  '.join(hit) if hit else '')); return 4
+	import time
+	with open(waivers_path(), 'a', encoding='utf-8') as o:
+		o.write('%s\t%s\t%s\t%s\n' % (time.strftime('%Y-%m-%d %H:%M'), os.environ.get('LEAD_RUN', ''), hit[0], argv[1].replace('\t', ' ').replace('\n', ' ')))
+	print('waived (%s): %s' % (waivers_path(), hit[0])); return 0
+
+
 def main(argv):
 	if argv and argv[0] in ('-h', '--help'): print(__doc__); return 0
+	if argv and argv[0] in ('gate', 'waive'): return {'gate': cmd_gate, 'waive': cmd_waive}[argv[0]](argv[1:])
 	if not argv or argv[0] not in ('show', 'items', 'ram', 'item'): cmd_party(argv); return 0
 	{'show': cmd_show, 'items': cmd_items, 'ram': cmd_ram, 'item': cmd_item}[argv[0]](argv[1:]); return 0
 
