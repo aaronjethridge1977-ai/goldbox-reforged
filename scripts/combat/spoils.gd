@@ -83,7 +83,12 @@ static func gather(defeated: Array, script_money: Array, script_items: Array[Gam
 	var counted := theirs.size() if missiles > 0 else theirs.size() + s.items.size()
 	theirs.append_array(s.items)
 	s.items = theirs
-	worth += s.money_worth()
+	if bool(GameData.game().get("money_xp", true)):
+		worth += s.money_worth()
+	# Death Knights (game.json money_xp false; Combat 233, DOSBox Cerberus' rug, ECL3.80 0x91BF TREASURE 1000 steel,
+	# two runs: SIR LOIN's 606658 the same after, f/K11 and f/J0; the commander's gift's 80 each was its +1 item's 400
+	# over five): the pile's money is worth no experience. Pools counts it (postcbt.pas DetermineLootExp, read only).
+	# Not yet seen: a fight's dropped coins.
 	for k in counted:
 		if s.items[k].plus > 0:
 			worth += s.items[k].plus * ITEM_PLUS_XP

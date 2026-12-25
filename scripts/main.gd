@@ -6132,7 +6132,12 @@ func _show() -> void:
 		sky_code = int(_vm.place_drawn["sky"][1 if sky_cell == EclVM.SKY_INDOORS else 0])
 	_dungeon.sky_color = _sky_colours()[sky_code & 15]
 	# Chat 121 (GAME.OVR 0x2ED72): the view reads off-map squares at the map's other edge but in blocks 0 and 10.
-	_dungeon.wrap = int(e.id) != 0 and int(e.id) != 10
+	# Death Knights: 0 and 80 (game.json view_unwrapped_blocks; Combat 233, DOSBox Cerberus ECL3.80: 11,2 E and 13,1 W
+	# show no far wall past the north edge, f/q17, f/r2; Talonius' Pools and Silver view3d.pas GetWallType, read only).
+	_dungeon.wrap = true
+	for b in GameData.game().get("view_unwrapped_blocks", [0, 10]):
+		if int(b) == int(e.id):
+			_dungeon.wrap = false
 	_dungeon.set_backdrop(_vm.backdrop_ground, _vm.backdrop_line)
 	_dungeon.sky_pics = DungeonView.load_sky(_game_path)    # Curse's backdrop pictures (main chat 192)
 	_dungeon.back_pics = DungeonView.load_back(_game_path, _vm.wall_set)    # Death Knights' (Combat Chat 210)
@@ -6359,6 +6364,13 @@ func _move_menu_key(event: InputEventKey, key: int) -> bool:
 		return true
 	if _party.is_empty():
 		return false
+	if _kov() and bool(_kov_cfg().get("menu_keeps_member", false)) and (event.is_action("ui_up") \
+			or event.is_action("ui_down") or key in [KEY_HOME, KEY_END] or key in WALK_FIRST_MEMBER_KEYS):
+		# Death Knights (game.json overland_walk menu_keeps_member; Combat 233, DOSBox slot H on the map of the lands: MOVE
+		# ENCAMP, Down Down, ENCAMP VIEW showed SIR LOIN, f/W3; camp keeps its own member, BAND AIDA after camp's Down
+		# Down, EXIT, ENCAMP VIEW, f/Z61; Talonius' Pools explore.pas MapMainMenu, read only: the area map's menu does
+		# nothing with an extended key). Ours moved the member.
+		return true
 	var at := clampi(_vm.selected, 0, _party.size() - 1)
 	if event.is_action("ui_up"):
 		at = posmod(at - 1, _party.size())
@@ -6498,7 +6510,7 @@ func _draw_screen() -> void:
 			if p > cut:
 				moved.append(p - cut)
 		seams = moved
-	var lines := PrintWrap.lines(shown, 38, seams)
+	var lines := _wrap_body(shown, seams, body)
 	var hidden := _typing_hidden()
 	if hidden > 0:
 		lines = _hide_typed(lines, hidden)      # P176: still typing
@@ -6548,7 +6560,7 @@ func _draw_screen() -> void:
 		# VM laid them out (a leading blank row stripped from `lines` shifts them). Main chat 206 (DOSBox, Curse 4.34's
 		# teleporter: DAMAGE, then the script's one-word PRESS menu): they stay white under a script's menu (the
 		# message text then carries the menu's words after the body).
-		var all_rows := PrintWrap.lines(body.strip_edges(false, true), 38, _vm.seams_of(body))
+		var all_rows := _wrap_body(body.strip_edges(false, true), _vm.seams_of(body), body)
 		var shift := all_rows.size() - lines.size()
 		var top := maxi(lines.size() - 6, 0)
 		for i in range(maxi(_vm.white_from - shift, top), lines.size()):
@@ -6621,6 +6633,27 @@ var _ov_shown := false
 
 
 ## Curse off the 3D view (0x4BE6 = 0): the overland map or a city's village picture; no area map is up.
+## The walking screen's text rows: `shown` (the body, its trailing spaces and line breaks cut) laid out by PrintWrap.
+## Death Knights (game.json text_keeps_trailing_space; Combat 233, DOSBox Cerberus' Zakarie, ECL3.80 0x983E's
+## "...KRYNN.' ", frame o0): the last string's trailing space stays its last character, so the "'" before it is a chunk
+## that no longer fits row 20 and goes alone to row 21 (Talonius' Pools DisplayMessageWindow, read only). Ours had cut
+## the space, so the "'" was the string's last character and stayed on row 20. A row made only by those spaces isn't drawn.
+func _wrap_body(shown: String, seams: PackedInt32Array, body: String) -> PackedStringArray:
+	var lines := PrintWrap.lines(shown, 38, seams)
+	if not bool(GameData.game().get("text_keeps_trailing_space", false)):
+		return lines
+	var right := body.strip_edges(false, true)
+	var tail := body.substr(right.length())
+	var kept := tail.length() - tail.lstrip(" ").length()
+	if kept == 0:
+		return lines
+	var n := lines.size()
+	lines = PrintWrap.lines(shown + " ".repeat(kept), 38, seams)
+	while lines.size() > n and lines[lines.size() - 1] == "":
+		lines.remove_at(lines.size() - 1)
+	return lines
+
+
 func _off_3d() -> bool:
 	return CurseOverland.active() and (_vm.view_held if _vm.view_held >= 0 else _vm.mem[EclVM.VIEW_3D]) == 0
 
