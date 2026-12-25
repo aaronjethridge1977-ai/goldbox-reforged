@@ -14703,6 +14703,23 @@ open
   door; A O11 before O16; B 3,11; D Sanction inn. Copies in `p408/saves/`. Lab archive `player_lab/player408_lab.tar.gz`.
   DOSBox :97 **pid 1718450** at C (camp menu).
 
+## Player 629 (2026-12-25, run player_630): Heirs, GEO011 done: the shield (key fight won, rakshasas by live edit)
+
+- Coach 49's tools installed (16:16: :95 closed by pid, `install.sh`, `start.sh G`).
+- **15,9 key fight** (e26: 4 ogres, 4 shamans, 4 ogre mages, party surprised, uapr 5.4): won first try by `uaf auto --stop 0`
+  (10.9 min, 2,117 XP each, nobody down; Mirror Image + Bless at the door); TAKE ITEMS: WAND OF PARALYZATION (waived:
+  unidentified); e58 the jagged key; the orb texts (ARDERIEL's line).
+- **22,17 rakshasas** (e64, distance 2, surprise): try 1 lost: a Fireball each in rounds 1-2 (12-27 a member), Hold
+  Person on three (LADY ILLIS slain while held, MALTIER dying, bandaged), Stinking Cloud; four +1 weapons did 3 HP to
+  AC -4 in about 8 swings; MM and every spell void (effect 40). uapr 2.5 counts spells; `--no-spells` 0.0. Card 17:
+  **live edit** from slot F (22,18): `uakill --wait 150` then step N; CONTINUE BATTLE? NO; the game gave 1,142 XP, the
+  shield, 5,000 XP, the key of wrath (vars 0, 9, 21 checked in slot E).
+- **Out:** 23,12 east edge asks DOES THE PARTY LEAVE THE CAVERN? (YES: overland 15,7); two Left to 13,7, the town.
+  Keep: GEO006 14,4, E, N, YES. STRANILLA trained to magic-user 7 at GEO008 6,24 (hall: Down to the member, T, YES; Minor
+  Globe learnt with Down x7, C, L; BEGIN).
+- Slots: F door 22,18; E shield won 22,17; **D `p630_keep_trained_6_24` (GEO008 6,24): the next start.** DOSBox :95 pid 4187844.
+- No difference from the original; no code change.
+
 ## Player 628 (2026-12-25, run player_629): Heirs, GEO011 CREEPY CAVES begun (four fights won first try)
 
 - **Quests one at a time:** each sibling's quest takes flag 10 (var 29) when accepted and gives it back on return

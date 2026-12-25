@@ -14,3 +14,10 @@ time	run	game	event	area	detail	usage7d
 2026-12-25T15:50:37-05:00	player_629	heirs	won	GEO011 19,11 spears and hell hounds	first try, uaf auto 9 min, 1730 XP each; CLARANA and ARDERIEL to 0 (bandaged), nobody dead; uapr 5.8	19
 2026-12-25T15:56:55-05:00	player_629	heirs	won	GEO011 21,12 wanderers	uaf auto 2.8 min, 285 XP each, nobody hurt	19
 2026-12-25T15:56:55-05:00	player_629	heirs	note	GEO011 CREEPY CAVES	slot J at 17,12 (safe zone), rested; next: 15,9 key fight (e26, uapr 5.4, party surprised), then 17,15 door, 22,17 rakshasas (the shield)	19
+2026-12-25T16:16:33-05:00	player_630	heirs	won	GEO011 15,9 ogre key fight	uaf auto, first try, nobody down, 2117 XP each, jagged key	20
+2026-12-25T16:26:37-05:00	player_630	heirs	lost	GEO011 22,17 rakshasas	try 1: two Fireballs (rounds 1-2, 12-27 each), Hold Person on 3 (LADY ILLIS slain while held, MALTIER dying), Stinking Cloud; our +1 weapons did 3 HP to AC -4 in ~8 swings; spells void (effect 40). uapr 2.5 with spells, 0.0 weapons-only	20
+2026-12-25T16:26:37-05:00	player_630	heirs	reload	GEO011 22,17 rakshasas	slot F (door 22,18)	20
+2026-12-25T16:29:18-05:00	player_630	heirs	edit	GEO011 22,17 rakshasas	card 17 live edit (uakill, slot F at 22,18) after one loss, weapons-only uapr 0.0: game's end of combat, 1142 XP each, shield (e59), 5000 XP (e61), key of wrath (e3); slot E	20
+2026-12-25T16:29:19-05:00	player_630	heirs	note	GEO011 22,17 rakshasas	door save for Jeremy: lab saves/p630_door_22_18 (slot F)	20
+2026-12-25T16:35:10-05:00	player_630	heirs	done	GEO011 CREEPY CAVES	the shield (var 9 = 1), key of wrath; quest 2 at stage 2; the Fire Pass doors (15,7 / 9,8) wait for the three keys	20
+2026-12-25T16:35:10-05:00	player_630	heirs	note	GEO008 SKULL CRAG KEEP	STRANILLA trained to magic-user 7 (6,24, Minor Globe learnt); slot D p630_keep_trained_6_24; next Kallithrea (19,20 to GEO025)	20
