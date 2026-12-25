@@ -733,6 +733,11 @@ def cmd_pr(a):
 		print('        leaves their PR %.0f of %.0f%s' % (f2, r['fp'], '  -> our round 1 ends this' if f2 < 0.5 else ''))
 		print('        their round 1 (%s) leaves ours %.0f of %.0f' % (', '.join(why) or 'blows only, once in contact',
 			pp2, r['pp']))
+		br = max([m['hp'] for m in ms if m['left'] > 0 and {f.get('id') for f in m.get('effects', [])} & {84, 85, 90, 91, 96}] + [0])
+		dead = [c['name'] for c in party if c.get('up', True) and br and c['hp'] <= br]	# a breath does its HP (half on a save)
+		if pp2 < 0.5 * r['pp'] or dead:	# UA Player 630: a blue dragon rated 'comfortable' / 4.0 killed TORNILEE in its first turn
+			print('WARNING the ratio leaves round 1 out: their opening takes %.0f%% of ours%s' % (100 * (1 - pp2 / max(1, r['pp'])),
+				('; a full breath (%d) kills %s: spread out, Protection from Dragon Breath or Resist, or close first' % (br, ', '.join(dead))) if dead else ''))
 	if ratio < 2:
 		print('RAISE IT (before tactics, then a skip):')
 		for t, p2 in raise_list(party, ms, area, src):

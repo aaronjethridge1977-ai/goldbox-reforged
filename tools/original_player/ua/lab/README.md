@@ -11,6 +11,8 @@ Dark Queen run's); `start.sh` starts Xvfb there if it is not up.
 
 Then each command: `. ~/gbr/player_lab/ua/env.sh; <command>` (`$T` = the tools, `$R` = this run's folder).
 
+Inside a fight (a lost one, a retry), `uac load` can't reach the slot: `start.sh SLOT` again (it reboots; Player 630).
+
 ## The slots in the game copy (from the Coach lab, 2026-12-25)
 
 | slot | where |
