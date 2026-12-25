@@ -721,9 +721,10 @@ flag Sebas sets):** YOU HAVE ENTERED A MUSTY CAVE. at 15,8 W; a walk of 12 steps
 DOOR IN THE WEST WALL DESCRIBED BY SEBAS. and Maya's 'I THINK I NOTED ANOTHER WAY INSIDE...' (PIC 96); 10,2's THE DOOR
 OPENS UP INTO THE CRUMBLING REMAINS...; 11,0's WIGHTS ARE STALKING ... and the fight (won: the original by Alt-X, ours by
 autowin), THE PARTY HAS WON. EACH CHARACTER RECEIVES 737, then 'THIS WAS SIR BREGEN ...' (PIC 74); 10,4's vestments, 8,3's
-skeletons, 9,5's THE DREAD WOLF WALKS OUT OF THIN AIR. and AS THE WOLF DISAPPEARS ..., its fight and won page: all equal but
-ours' mini-map. Not compared: the clock after a fight (the original's Alt-X came a round in: 14:01 against ours' 13:59).
-Left in the cave: the rope bridge and precipice (12,4; 4C7F), the altar's treasure (9,7), the huge shapes (random 15%),
+skeletons, 9,5's THE DREAD WOLF WALKS OUT OF THIN AIR. and AS THE WOLF DISAPPEARS ..., its fight and won page; the walking menu's arrows (Up and Down pick the member, as ours); 12,4's YOU HAVE REACHED THE
+EDGE OF A STEEP PRECIPICE. THE TUNNEL CONTINUES ..., IT APPEARS THAT MAYA FLEW OVER THE CHASM., YOU CAN FIND NO WAY ACROSS.
+(the huge shapes' 15% fight pinned off at 0x822D): all equal but ours' mini-map. Not compared: the clock after a fight (the original's Alt-X came a round in: 14:01 against ours' 13:59).
+Left in the cave: the rope bridge (12,6) and its crossing, the altar's treasure (9,7), the huge shapes (random 15%),
 SPARK the red dragon (1,4, 2,6), the courtyard, SIR KARL, Maya's fall and the death dragon, the lair.
 
 **The list kept as DAMAGE drew it (Combat 223, lab combat223; the original's frames combat221 f/g33-g51):** ECL2.49
